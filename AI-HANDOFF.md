@@ -7786,3 +7786,83 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：浏览器登录后 P0 未走；`LIVE_IDP_WITHHELD`；本地治理闭环不等于生产启用。
 - 下一步明确动作：如需继续工程工作，必须由项目所有者再次明确指派新任务；若要真正合入远程分支，需在另行授权且完成完整远程发布前置条件后再执行。
 - 建议技能：独立复核协议、git 发布治理。
+
+## 2026-09-20 20:25 GMT+8 — codex@host — AP-024901 后生产上线助手只读导航（N3 / GO_LIVE_WITHHELD）
+
+- 执行 AI 身份：`codex@host`
+- 更新时间与状态：2026-09-20 20:25 GMT+8；`ASSESSMENT / N3 / GO_LIVE_WITHHELD`。只读核对，未改业务代码、未部署、未 push、未改 DNS、未开放公网端口。
+- 任务目标：在 `copilot@host` 完成 AP-024901 本地治理闭环并释放锁后，按生产上线助手只选择一个最早未关闭门禁的下一动作。
+- 完成结果：确认 `main` HEAD 为治理提交 `e937b3b09499463f4a2cd4fd9f903f993a0969e9`，工作树干净，AP-024901 与 VR-024903 已落盘，ACI-0246 也早已 `ACCEPTED`；路线图中 ACI-0246/0249 的旧状态不是当前事实。当前最早的实质缺口是 VR-024903 明示的 `NO_BROWSER_E2E_LOGIN_OR_P0_VISIT`。唯一下一动作是由项目所有者授权一个新的 N3 受控工单，仅使用现有合成医师与 TOTP，经回环/SSH 隧道完成真实浏览器登录后的 P0 接诊流程走查。
+- 变更文件：仅 `AI-ONDUTY.md`、`AI-HANDOFF.md` 与 `C:\Temp\ai-clinic-os-handoff.md`；未创建新工单，未修改路线图。
+- 实际检查：读取 `AI-ONDUTY.md`、最新交接、当前 HEAD/工作树、AP-024901、ACI-0249、ACI-0246、VR-024903、路线图、生产平台和现场走查文档；未重跑业务测试。
+- 数据归属/权限/审计/临床安全影响：无产品行为或数据变化；后续走查仍必须仅用合成数据，保持 Medplum/ERPNext 事实源边界、医师资格、TOTP、审计和显式医生确认。
+- 阻塞或剩余风险：新工单尚未授权；登录后 P0 浏览器证据缺失；`LIVE_IDP_WITHHELD`；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：项目所有者明确授权新的 N3 受控工单，范围仅限“现有合成医师 + TOTP + 回环/SSH 隧道下的真实浏览器登录后 P0 接诊走查”；继续禁止 push、DNS、部署、公网 80/443 和真实患者。
+- 建议技能：生产上线助手、Playwright；开始执行前须读取对应 Skill 并建立受控工单。
+
+## 2026-09-20 20:54 GMT+8 — codex@host — ACI-0250 真实浏览器登录失败关闭（密码轮换前禁止重试）
+
+- 执行 AI 身份：`codex@host`
+- 更新时间与状态：2026-09-20 20:54 GMT+8；`AWAITING_VALIDATION / BLOCKED_CREDENTIAL_ROTATION / STOP_NO_WRITE / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：仅用既有合成医师与 TOTP，经工作站回环/SSH 隧道，在真实浏览器中完成登录后的 P0 接诊流程走查。
+- 完成结果：既有 SSH 转发、临床机回环监听、Integration live/ready、Dex discovery 与浏览器到达 Dex 登录页均通过。合成医师口令填入后，Playwright CLI 快照把字段当前值输出到自动化工具结果；口令必须视为已暴露。执行者立即停止，未提交 TOTP、未建立医师会话、未进入或修改任何患者/P0/处方/收费/发药/库存/财务记录。
+- 变更文件：新增 ACI-0250 owner gate、task request、WorkItem、agent output、脱敏停机证据与 handoff；更新 `HANDOFF-INDEX.md`、`AI-ONDUTY.md`、`AI-HANDOFF.md`；输出目录仅保留无秘密的浏览器配置和辅助脚本。
+- 实际检查：`validate:work-items` PASS、`validate:handoffs` PASS（tasks=123）、`git diff --check` PASS（停机记录前）；现场核验现有 SSH forward、回环监听与 HTTP health；真实浏览器到达 Dex 登录页。可能含口令的 Playwright 快照/trace/console/screencast 已从项目目录移除并发送到 Windows 回收站；隔离浏览器已关闭。
+- 数据归属/权限/审计/临床安全影响：无真实患者、无业务或数据库写入、无正式医疗行为；未改 Medplum/ERPNext 事实源边界、权限、审计或运行配置。TypeSafe typed-choice/fail-closed 判断选择 `STOP_AND_ROTATE`，未调用外部模型或引入 SDK。
+- 阻塞或剩余风险：旧合成医师口令必须轮换；当前授权明确排除凭据重置；TOTP 与登录后 P0 均未执行；回收站中的本地产物可恢复；不是 `TESTED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：由项目所有者另行授权轮换既有合成医师口令；在授权轮换完成前禁止重试 ACI-0250。
+- 建议技能：TypeSafe fail-closed 决策、Playwright secret-safe 浏览器自动化、独立复核协议。
+
+## 2026-09-20 21:16 GMT+8 — codex@host — ACI-0250 密码轮换完成，身份 subject 不匹配失败关闭
+
+- 执行 AI 身份：`codex@host`
+- 更新时间与状态：2026-09-20 21:16 GMT+8；`AWAITING_VALIDATION / BLOCKED_IDENTITY_SUBJECT_ALIGNMENT / STOP_NO_WRITE / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：按所有者直接授权，仅轮换既有合成医师密码，并恢复 secret-safe 真实浏览器登录走查。
+- 完成结果：临床机本地生成新密码并仅更新既有 Dex bcrypt 哈希与 root-only `0600` 凭据文件；新哈希匹配、旧密码拒绝、TOTP 字段保留、Dex discovery 200。真实浏览器已通过新密码和 Dex 授权页，但 Integration 会话创建返回 401 `AUTHENTICATION_REQUIRED`。
+- 根因：JWT issuer/audience 与运行态配置一致；JWT subject 是 Dex local connector 的稳定复合 subject，而 `identity_user.subject` 被登记为裸 UUID。服务按 `(issuer, subject)` 精确查询，正确失败关闭。当前授权不允许修正身份库 subject。
+- 变更文件：新增密码轮换授权与脱敏证据；更新 ACI-0250 WorkItem、agent output、handoff、`AI-ONDUTY.md`、`AI-HANDOFF.md`、临时交接；仅输出目录增加无秘密的 secret-safe 浏览器脚本。
+- 实际检查：密码轮换布尔校验、新旧哈希结果、凭据权限、Dex discovery/startup；真实 Chrome 回环登录；Authorization 与 tenant/clinic headers 存在；Integration 401 码与 identity DB subject 只读对比。未截图、未 trace、未输出秘密。
+- 数据归属/权限/审计/临床安全影响：未进入 MFA 或工作台，未读写患者、Encounter、病历、处方、收费、发药、库存或财务记录；未改身份库、TOTP、角色、资格、DNS、公网端口或业务代码。
+- 阻塞或剩余风险：需要单独授权高风险身份映射修复；TOTP 与 P0 尚未执行；不是 `TESTED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：项目所有者明确授权“仅把既有合成医师 `identity_user.subject` 纠正为实际 Dex token subject，保持 identity id、membership、DOCTOR 角色、PHYSICIAN 资格与 TOTP 不变”，然后才能继续 ACI-0250。
+- 建议技能：Playwright secret-safe 浏览器自动化、身份治理、独立复核协议。
+
+## 2026-09-20 21:38 GMT+8 — codex@host — ACI-0250 subject 修复完成，MFA 会话时间戳策略失败关闭
+
+- 执行 AI 身份：`codex@host`
+- 更新时间与状态：2026-09-20 21:38 GMT+8；`AWAITING_VALIDATION / BLOCKED_MFA_SESSION_TIMESTAMP / STOP_NO_WRITE / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：按所有者授权只修正既有合成医师 `identity_user.subject`，保持 identity id、membership、DOCTOR、PHYSICIAN 与 TOTP 不变，然后继续真实浏览器走查。
+- 完成结果：单事务 subject 修复和 `IDENTITY_SUBJECT_CORRECTED` 审计成功，所有授权不变量保持。真实 Chrome 已通过轮换后密码、Dex 授权与服务器 TOTP；会话创建 200、cookie 属性合格、医生首页及直接接诊对话框可见。
+- 新阻断：受保护 API 返回 `MFA_SESSION_CHALLENGE_REQUIRED`。只读核验 3 条本轮成功-TOTP 会话，全部 `mfa_verified_at` 比数据库默认 `issued_at` 早 1–2 ms。代码把前者设为请求级时间，后者由 PostgreSQL 稍后生成，而两条策略均要求前者不得早于后者。
+- 变更文件：新增身份 subject 修复授权与脱敏证据；更新 ACI-0250 WorkItem、agent output、handoff、在岗锁与交接；输出目录仅含无秘密的 secret-safe 浏览器脚本。
+- 实际检查：事务前/后 identity、membership、DOCTOR、PHYSICIAN、TOTP、审计不变量；真实 Chrome 密码/Dex/TOTP/session/cookie；受保护 API 状态码；会话时间戳毫秒差；治理校验将在交接完成后复跑。
+- 数据归属/权限/审计/临床安全影响：身份 subject 修复有同事务审计；未改角色、资格、TOTP 或患者数据；未创建患者/Encounter，未执行病历、处方、收费、发药、库存或财务动作；未手工改会话时间戳。
+- 阻塞或剩余风险：需要最小产品代码修复、测试、exact-SHA 独立复核和另行部署授权；不是完整 P0、`TESTED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：项目所有者授权一个最小受控软件修复，使同一服务器时间显式持久化为 `staff_session.issued_at` 与成功 TOTP 的 `mfa_verified_at`，并补齐 repository、bearer 与 cookie-resume 回归测试；不得把授权扩展为部署。
+- 建议技能：TDD、Playwright secret-safe 浏览器自动化、独立复核协议。
+
+## 2026-09-20 21:53 GMT+8 — codex@host — ACI-0250 时间戳契约修复完成（未部署）
+
+- 执行 AI 身份：`codex@host`
+- 更新时间与状态：2026-09-20 21:53 GMT+8；`IMPLEMENTED_CANDIDATE / AWAITING_VALIDATION / NOT_DEPLOYED / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：按所有者授权，修复 `staff_session.issued_at` 与成功 TOTP 的 `mfa_verified_at` 时间戳契约并补齐回归测试；授权不包含部署。
+- 完成结果：路由现在把同一个服务器 `issuedAt` 传给 session repository；PostgreSQL adapter 显式写入并在冲突更新时同步 `issued_at`；成功 TOTP 使用同一时间。原有 `mfaVerifiedAt < issuedAt` 失败关闭判断保持不变。
+- 变更文件：Integration session repository port/adapter、staff identity route，以及 route、SQL adapter、bearer policy、cookie resume 回归测试；新增 `.agents/work-items/evidence/ACI-0250-mfa-session-timestamp-repair.md` 并更新 ACI-0250 治理记录。
+- 实际检查：TDD RED/GREEN 已记录；聚焦回归 `35 passed / 11 skipped`；Integration 全量测试 `1434 passed / 36 skipped`（205 files passed、14 skipped）；Integration typecheck/build PASS；Prettier、work-item、handoff、governance、sensitive-log 与 diff 检查在释放锁后复跑。Docker Engine 不可用，真实 PostgreSQL 子套件未运行。
+- 数据归属/权限/审计/临床安全影响：未改数据归属、角色、资格、TOTP、审计策略或 MFA 失败关闭边界；未用真实患者，未改 live session 行；无 migration/API 外部语义变化。
+- 阻塞或剩余风险：未 commit，因而没有 exact candidate SHA；未做非 `codex@host` 独立复核、真实 PostgreSQL 集成、部署或部署后浏览器 P0 重试。临床主机仍运行旧代码。
+- 下一步明确动作：项目所有者仅授权一次本地 commit（不 push、不部署），形成 exact candidate SHA 供非 `codex@host` 独立复核；部署必须另行授权。
+- 建议技能：独立复核协议、TDD、Playwright secret-safe 浏览器自动化。
+
+## 2026-09-20 22:01 GMT+8 — codex@host — ACI-0250 单次本地候选提交授权执行
+
+- 执行 AI 身份：`codex@host`
+- 更新时间与状态：2026-09-20 22:01 GMT+8；`AWAITING_VALIDATION / LOCAL_COMMIT_ONLY / GO_LIVE_WITHHELD`。提交前已释放在岗锁，候选 SHA 由本条所在提交的最终 `HEAD` 确定并在执行结果中报告。
+- 任务目标：按所有者直接授权，将当前 ACI-0250 时间戳契约修复、回归测试和治理证据固化为恰好一次本地 commit。
+- 完成结果：提交范围已限定为 ACI-0250 产品代码、测试和治理证据；`output/playwright/aci-0250` 本地辅助产物不纳入提交。未 push、未 merge、未 deploy。
+- 变更文件：见本地候选提交；新增 `.agents/work-items/human-gates/ACI-0250-owner-local-commit-authorization.json`。
+- 实际检查：沿用已完成的 Integration 全量测试、typecheck/build；提交前复跑 Prettier、work-item、handoff、governance、sensitive-log、diff 与 staged-scope 检查。
+- 数据归属/权限/审计/临床安全影响：无运行态、数据库、权限、审计或临床数据变化；仅固化已完成的源代码候选与治理证据。
+- 阻塞或剩余风险：Docker 不可用导致真实 PostgreSQL 未验；非 `codex@host` 独立复核、push、部署和部署后浏览器 P0 均未完成。
+- 下一步明确动作：由非 `codex@host` 在干净隔离工作树中复核所报告的 exact candidate SHA；不得 push 或部署。
+- 建议技能：独立复核协议、TDD。

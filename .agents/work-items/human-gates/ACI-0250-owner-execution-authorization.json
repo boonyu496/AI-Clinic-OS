@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0250-EXEC-N3-POST-LOGIN-P0-20260920",
+  "work_item_id": "ACI-0250",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-20T20:31:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "授权新的 N3 受控工单，仅用现有合成医师与 TOTP，经回环/SSH 隧道完成真实浏览器登录后的 P0 接诊流程走查，并要求 codex@host 开始执行",
+  "recording_clerk": "codex@host",
+  "scope": "Use the existing host-only synthetic physician and TOTP to exercise the post-login Doctor Web P0 visit flow in a real browser through workstation SSH forwards and loopback-only clinical listeners. Synthetic data only.",
+  "authorized_actions": [
+    "Create ACI-0250 controlled work item and governance evidence",
+    "Open workstation SSH local forwards only to the clinical host loopback Doctor Web, Integration, and Dex endpoints needed by the existing hostname flow",
+    "Read the existing host-only synthetic physician credentials without printing, logging, copying to git, or persisting them beyond the isolated session",
+    "Submit the existing synthetic physician password and current TOTP only to the loopback-routed clinical Dex login flow",
+    "Exercise the post-login P0 Doctor Web path with synthetic patient data only",
+    "Capture redacted screenshots, snapshots, console/network summaries, and fail-closed evidence",
+    "Stop at AWAITING_VALIDATION for a non-codex@host independent review"
+  ],
+  "not_authorized": [
+    "Do not change public DNS for clinic.boonai.cn",
+    "Do not open public 80/443 or any database/service port",
+    "Do not git commit or push",
+    "Do not deploy, rebuild hosts, recreate containers, or change runtime configuration",
+    "Do not import, search, or chart real patients",
+    "Do not create new users, reset credentials, disable MFA, or expose passwords/TOTP seeds",
+    "Do not perform real medical acts, real billing, real dispensing, real stock posting, or production enablement",
+    "Do not self-accept or claim E2E-VERIFIED, CONTROLLED_PILOT_READY, or PRODUCTION-READY"
+  ],
+  "final_acceptance_gate": "HIGH: codex@host implementer self-test stops at AWAITING_VALIDATION; a different AI must independently review the exact evidence set before owner acceptance."
+}

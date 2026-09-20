@@ -2,13 +2,13 @@
 
 - status: FREE
 - principal: none
-- claimed_at:
-- last_activity_at: 2026-09-20T20:20:00+08:00
+- claimed_at: none
+- last_activity_at: 2026-09-20T22:01:58+08:00
 - current_task: none
 - allowed_paths: none
-- initial_sha: 0721db852fcbb365e1a8b55895214ecf87f3dc10
-- takeover_note: AP-024901 was recorded as accepted by project_owner@ai-clinic-os; the approval is limited to local governance evidence and local merge authorization only. No push, no deploy, no DNS change, no public 80/443 exposure.
-- result_pointer: .agents/work-items/approvals/ACI-0249-owner-final-acceptance.json
-- remaining_risks: GO_LIVE_WITHHELD; browser post-login P0 not walked; no production enablement; local merge only
-- next_action: human owner or next qualified agent may continue only with explicit direction; no push or production action without separate approval.
-- next_claimable_task: post-merge validation or follow-up roadmap tasks under explicit human owner direction
+- initial_sha: e937b3b09499463f4a2cd4fd9f903f993a0969e9
+- takeover_note: codex@host prepared the single owner-authorized local candidate commit scope; push, merge, deployment and self-acceptance remain excluded.
+- result_pointer: .agents/work-items/evidence/ACI-0250-mfa-session-timestamp-repair.md
+- remaining_risks: real PostgreSQL run, independent review, deployment and post-deploy browser verification remain outstanding; GO_LIVE_WITHHELD
+- next_action: a non-codex@host reviewer validates the exact SHA of the local commit containing this record.
+- next_claimable_task: ACI-0250 independent exact-SHA review by a non-codex@host principal

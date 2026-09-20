@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0250-LOCAL-COMMIT-20260920",
+  "work_item_id": "ACI-0250",
+  "approval_type": "OWNER_LOCAL_COMMIT_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-20T22:01:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "授权一次仅本地 commit",
+  "recording_clerk": "codex@host",
+  "scope": "Create exactly one local commit containing the current ACI-0250 timestamp-contract repair, regression tests and governed evidence so an independent reviewer can validate an exact candidate SHA.",
+  "authorized_actions": [
+    "Stage only ACI-0250 product-code, regression-test and governance/evidence files",
+    "Create exactly one local git commit on the current branch",
+    "Report the resulting exact candidate SHA",
+    "Leave local browser helper artifacts uncommitted"
+  ],
+  "not_authorized": [
+    "Do not push, merge, tag or deploy",
+    "Do not include credentials, TOTP secrets, session tokens or patient data",
+    "Do not change runtime configuration, live database rows, DNS or public ports",
+    "Do not self-validate or self-accept the high-risk candidate"
+  ],
+  "final_acceptance_gate": "HIGH: the resulting exact SHA remains AWAITING_VALIDATION for a non-codex@host independent review; deployment requires a separate later owner authorization."
+}

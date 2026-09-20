@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0250-REPAIR-MFA-SESSION-TIMESTAMP-20260920",
+  "work_item_id": "ACI-0250",
+  "approval_type": "OWNER_SOFTWARE_REPAIR_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-20T21:45:53+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "授权 codex@host 修复 staff_session.issued_at 与 mfa_verified_at 的时间戳契约并补齐回归测试；不包含部署",
+  "recording_clerk": "codex@host",
+  "scope": "Implement the smallest source-code repair so a successfully TOTP-verified staff session persists one server-issued timestamp consistently as both staff_session.issued_at and mfa_verified_at, with route, repository, bearer-policy and cookie-resume regression coverage.",
+  "authorized_actions": [
+    "Extend the staff-session repository input contract with issuedAt",
+    "Persist issued_at explicitly on INSERT and conflict update using that input",
+    "Pass the route's existing issuedAt value to session persistence",
+    "Add or adjust focused route, PostgreSQL repository, bearer-policy and cookie-resume regression tests",
+    "Run focused tests, integration package typecheck/build and applicable governance checks",
+    "Prepare an exact candidate and stop at AWAITING_VALIDATION"
+  ],
+  "not_authorized": [
+    "Do not deploy or copy the repair to the clinical host",
+    "Do not modify live staff_session rows to bypass policy",
+    "Do not change MFA acceptance policy, clock-skew policy, TOTP secrets, identity mappings, roles or qualifications",
+    "Do not modify unrelated services, migrations or product behavior",
+    "Do not use real patient data",
+    "Do not push, self-accept or claim E2E-VERIFIED or PRODUCTION-READY"
+  ],
+  "final_acceptance_gate": "HIGH: implementation and local tests stop at AWAITING_VALIDATION for a non-codex@host exact-SHA review; deployment requires a later separate owner authorization."
+}

@@ -32,6 +32,9 @@ function sessionRepo(input: {
   tokenHash: string;
   revokedAt?: Date | null;
   expiresAt?: Date;
+  issuedAt?: Date;
+  mfaVerifiedAt?: Date | null;
+  confirmedTotp?: boolean;
 }): StaffIdentityLifecycleRepository {
   const session = {
     id: "session-1",
@@ -39,9 +42,9 @@ function sessionRepo(input: {
     clinicId: SCOPE.clinicId,
     subjectId: "synthetic-user-1",
     identitySessionHash: "a".repeat(64),
-    issuedAt: new Date("2026-08-20T23:00:00.000Z"),
+    issuedAt: input.issuedAt ?? new Date("2026-08-20T23:00:00.000Z"),
     expiresAt: input.expiresAt ?? new Date("2026-08-21T12:00:00.000Z"),
-    mfaVerifiedAt: null,
+    mfaVerifiedAt: input.mfaVerifiedAt ?? null,
     revokedAt: input.revokedAt ?? null,
     revokedReason: null,
     revokedBy: null,
@@ -49,6 +52,25 @@ function sessionRepo(input: {
   return {
     findSessionByResumeTokenHash: vi.fn(async ({ resumeTokenHash }) =>
       resumeTokenHash === input.tokenHash ? session : undefined,
+    ),
+    findConfirmedTotpEnrollment: vi.fn(async () =>
+      input.confirmedTotp
+        ? {
+            id: "totp-1",
+            tenantId: SCOPE.tenantId,
+            clinicId: SCOPE.clinicId,
+            subjectId: "synthetic-user-1",
+            sealedSecret: {
+              ciphertext: Buffer.from("sealed"),
+              iv: Buffer.alloc(12),
+              authTag: Buffer.alloc(16),
+            },
+            status: "CONFIRMED",
+            createdAt: syntheticIdentityClock,
+            confirmedAt: syntheticIdentityClock,
+            lastVerifiedAt: syntheticIdentityClock,
+          }
+        : undefined,
     ),
   } as unknown as StaffIdentityLifecycleRepository;
 }
@@ -98,5 +120,31 @@ describe("CookieResumePrincipalResolver", () => {
         },
       }),
     ).rejects.toMatchObject({ code: "SESSION_REVOKED" });
+  });
+
+  it("resumes a confirmed MFA session when issue and verification share one timestamp", async () => {
+    const issued = issueStaffSessionResumeToken();
+    const verifiedAt = new Date("2026-08-20T23:00:00.000Z");
+    const resolver = new CookieResumePrincipalResolver(
+      failingOidc(),
+      sessionRepo({
+        tokenHash: issued.tokenHash,
+        issuedAt: verifiedAt,
+        mfaVerifiedAt: verifiedAt,
+        confirmedTotp: true,
+      }),
+      new InMemoryIdentityDomainRepository([syntheticIdentityDomainSnapshot()]),
+      { mfaEnforcementEnabled: true, clock: () => syntheticIdentityClock },
+    );
+
+    await expect(
+      resolver.resolve({
+        headers: {
+          cookie: `${STAFF_SESSION_COOKIE_NAME}=${issued.token}`,
+          "x-tenant-id": SCOPE.tenantId,
+          "x-clinic-id": SCOPE.clinicId,
+        },
+      }),
+    ).resolves.toMatchObject({ id: "synthetic-user-1" });
   });
 });

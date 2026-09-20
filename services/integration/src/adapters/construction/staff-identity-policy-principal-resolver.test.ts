@@ -28,7 +28,10 @@ function principal(): AuthenticatedPrincipal {
   };
 }
 
-function activeSession(mfaVerifiedAt: Date | null = null) {
+function activeSession(
+  mfaVerifiedAt: Date | null = null,
+  issuedAt = new Date("2026-08-23T07:00:00.000Z"),
+) {
   return {
     id: "session-record-1",
     tenantId: "tenant-a",
@@ -38,7 +41,7 @@ function activeSession(mfaVerifiedAt: Date | null = null) {
       "https://idp.example.test",
       "oidc-session-1",
     ),
-    issuedAt: new Date("2026-08-23T07:00:00.000Z"),
+    issuedAt,
     expiresAt: new Date("2026-08-23T09:00:00.000Z"),
     mfaVerifiedAt,
     revokedAt: null,
@@ -188,10 +191,10 @@ describe("StaffIdentityPolicyPrincipalResolver", () => {
     ).rejects.toMatchObject({ statusCode: 401, code: "MFA_REQUIRED" });
   });
 
-  it("allows a confirmed enrollment when server-side MFA enforcement is enabled", async () => {
+  it("allows a confirmed enrollment when issue and MFA verification share one timestamp", async () => {
     const inner: PrincipalResolver = { resolve: async () => principal() };
     const repository = {
-      findSessionByIdentitySessionHash: async () => activeSession(NOW),
+      findSessionByIdentitySessionHash: async () => activeSession(NOW, NOW),
       findConfirmedTotpEnrollment: async () => ({
         id: "totp-1",
         tenantId: "tenant-a",

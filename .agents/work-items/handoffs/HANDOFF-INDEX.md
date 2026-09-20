@@ -11,6 +11,7 @@
 
 | Task ID  | WorkItem 状态       | 当前治理结论                                                                                                                                                                                           |
 | -------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| ACI-0250 | AWAITING_VALIDATION | 时间戳契约本地候选与回归已完成；所有者已授权一次本地 commit，禁止 push/部署；Docker 不可用导致真实 PostgreSQL 未验；下一步由非 codex@host 独立复核 exact SHA                                      |
 | ACI-0209 | ACCEPTED            | VR-020901 PASS（antigravity@host）；R0 保护 Cursor 医生端候选；所有者最终验收并授权合入                                                                                                                |
 | ACI-0210 | ACCEPTED            | VR-021001 PASS（antigravity@host）；R1 治理：D-03 密钥改 PLATFORM_ADMIN；ADR-031 已接受；所有者最终验收并授权合入                                                                                      |
 | ACI-0211 | ACCEPTED            | VR-021101 PASS（antigravity@host）；R1 运行时：平台管理员密钥 API、讯飞 ASR 与大模型可切换；所有者最终验收并授权合入                                                                                   |

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0250-REPAIR-SYNTHETIC-SUBJECT-20260920",
+  "work_item_id": "ACI-0250",
+  "approval_type": "OWNER_IDENTITY_SUBJECT_REPAIR_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-20T21:20:48+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "仅修正现有合成医师 identity_user.subject，保持 identity id、membership、DOCTOR 角色、PHYSICIAN 资格与 TOTP 不变；修复后继续 ACI-0250 浏览器走查",
+  "recording_clerk": "codex@host",
+  "scope": "Correct only the existing synthetic physician identity_user.subject from the bare UUID to the exact stable subject observed in the validated Dex token. Preserve identity id, issuer, status, version, membership, DOCTOR role, PHYSICIAN qualification, TOTP and every other row. Append an authentication audit event in the same transaction, then resume the already-authorized secret-safe browser walkthrough.",
+  "authorized_actions": [
+    "Lock and update only identity_user.subject for identity id 02490000-0000-4000-8000-000000000001 when issuer, current bare-UUID subject and ACTIVE status exactly match the preflight",
+    "Append one authentication_audit_event for the controlled identity subject correction in the same database transaction",
+    "Verify identity id, issuer, status, identity version and created_at are unchanged",
+    "Verify membership, active DOCTOR role, active PHYSICIAN qualification and confirmed TOTP counts and references are unchanged",
+    "Resume ACI-0250 secret-safe real-browser password, Dex approval, TOTP and synthetic-only P0 walkthrough"
+  ],
+  "not_authorized": [
+    "Do not create, merge or disable users, memberships, roles, qualifications or TOTP enrollments",
+    "Do not modify identity id, issuer, email, password, TOTP secret, tenant, clinic, role, qualification or practitioner reference",
+    "Do not print or persist passwords, TOTP material, tokens, cookies, browser storage or patient payloads",
+    "Do not use real patient data or perform real clinical, billing, dispensing, inventory or financial acts",
+    "Do not change DNS, public ports, unrelated runtime configuration, containers or code",
+    "Do not commit, push, deploy, self-accept or claim E2E-VERIFIED or PRODUCTION-READY"
+  ],
+  "final_acceptance_gate": "HIGH: subject repair and browser walkthrough remain implementation evidence only and stop at AWAITING_VALIDATION for a different principal."
+}

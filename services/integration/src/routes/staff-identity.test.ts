@@ -134,7 +134,7 @@ function inMemoryRepository(): StaffIdentityLifecycleRepository & {
         clinicId: input.clinicId,
         subjectId: input.subjectId,
         identitySessionHash: input.identitySessionHash,
-        issuedAt: FIXED_NOW,
+        issuedAt: input.issuedAt,
         expiresAt: input.expiresAt,
         mfaVerifiedAt: input.mfaVerifiedAt,
         revokedAt: null,
@@ -718,9 +718,10 @@ describe("staff identity lifecycle API", () => {
       payload: { mfaCode: code },
     });
     expect(created.statusCode).toBe(200);
-    expect([...repository.sessions.values()][0]?.mfaVerifiedAt).toEqual(
-      FIXED_NOW,
-    );
+    expect([...repository.sessions.values()][0]).toMatchObject({
+      issuedAt: FIXED_NOW,
+      mfaVerifiedAt: FIXED_NOW,
+    });
   });
 
   it("fails session creation closed when MFA encryption is unavailable", async () => {

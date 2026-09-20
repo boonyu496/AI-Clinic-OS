@@ -1,0 +1,107 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0250a001-2009-4a50-a250-202031000000",
+  "work_item_id": "ACI-0250",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "doctor-workspace",
+  "correlation_id": "0250a001-2009-4a50-a250-202031000001",
+  "causation_id": "0250a001-2009-4a50-a250-202031000002",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "CLN-PROD-001",
+    "clinic_id": "CLN-MAIN-001",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0250-owner-execution-authorization.json",
+        "integrity_sha256": "0250aa0100000000000000000000000000000000000000000000000000000250",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized synthetic-only post-login P0 browser walkthrough through loopback and SSH forwards."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0250aa0100000000000000000000000000000000000000000000000000000250"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0250-owner-execution-authorization.json",
+      "integrity_sha256": "0250aa0100000000000000000000000000000000000000000000000000000250",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0250-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["exact_candidate_sha", "independent_validation_report"]
+      }
+    ]
+  },
+  "objective": "Using only the existing host-only synthetic physician and TOTP, complete as much of the Doctor Web post-login P0 visit path as safely possible in a real browser through workstation SSH forwards and clinical loopback-only listeners. Record observed facts, failures, degradation, and stop conditions without changing runtime configuration or using real patient data.",
+  "non_goals": [
+    "No public DNS or public 80/443 changes",
+    "No git commit or push",
+    "No deployment, container recreation, host rebuild, configuration repair, or credential reset",
+    "No real patient data or real clinical, billing, dispensing, inventory, or financial acts",
+    "No E2E-VERIFIED, CONTROLLED_PILOT_READY, or PRODUCTION-READY claim",
+    "No implementer self-acceptance"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/23-PRODUCTION-PLATFORM.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "output/playwright/aci-0250/**"
+  ],
+  "forbidden_actions": [
+    "No public DNS change or public port exposure",
+    "No secrets, passwords, TOTP seeds, session tokens, patient payloads, prescriptions, or raw browser storage in git or ordinary logs",
+    "No real patient lookup or charting",
+    "No runtime mutation beyond creating and closing the workstation SSH forwarding process and isolated browser session",
+    "No commit, push, deploy, host rebuild, container recreation, or MFA bypass",
+    "No self-acceptance or production-readiness claim"
+  ],
+  "inputs": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0250-owner-execution-authorization.json",
+      "integrity_sha256": "0250aa0100000000000000000000000000000000000000000000000000000250",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "validation",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0249-independent-review-0721db8.json",
+      "integrity_sha256": "0250aa0200000000000000000000000000000000000000000000000000000250",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "Real-browser evidence for password, TOTP, session establishment, and each reached P0 step",
+    "Redacted screenshots/snapshots and console/network summaries without secrets or patient data",
+    "Deterministic continue/fail-closed/stop decisions for each observed branch",
+    "ACI-0250 implementer handoff and AWAITING_VALIDATION status"
+  ],
+  "acceptance_criteria": [
+    "Only the existing synthetic physician and synthetic patient records are used",
+    "Password and current TOTP are submitted only to the loopback-routed clinical Dex flow and never printed or persisted in evidence",
+    "Browser establishes a qualified physician session or records the exact fail-closed boundary",
+    "The reached P0 path is documented step by step with screenshots/snapshots and no unsupported E2E claim",
+    "Public DNS, public 80/443, remote runtime configuration, databases, and real records remain unchanged",
+    "Implementation stops at AWAITING_VALIDATION for independent review"
+  ],
+  "fallback": "On certificate barrier, credential rejection, MFA failure, authorization failure, unexpected real data, audit failure, clinical write ambiguity, or any request for production mutation, stop immediately, close the isolated browser/tunnel as appropriate, preserve redacted evidence, and remain GO_LIVE_WITHHELD.",
+  "integrity_sha256": "0250aa0300000000000000000000000000000000000000000000000000000250"
+}

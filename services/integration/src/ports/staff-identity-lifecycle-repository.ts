@@ -85,6 +85,7 @@ export interface RegisterStaffSessionInput {
   subjectId: string;
   identitySessionHash: string;
   resumeTokenHash?: string;
+  issuedAt: Date;
   expiresAt: Date;
   mfaVerifiedAt: Date | null;
   correlationId: string;

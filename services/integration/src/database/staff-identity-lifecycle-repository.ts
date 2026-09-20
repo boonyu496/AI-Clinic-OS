@@ -289,10 +289,11 @@ export class PostgresStaffIdentityLifecycleRepository implements StaffIdentityLi
       const result = await transaction.query<Record<string, unknown>>(
         `INSERT INTO staff_session (
           id, tenant_id, clinic_id, subject_id, identity_session_hash,
-          resume_token_hash, expires_at, mfa_verified_at
-        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+          resume_token_hash, issued_at, expires_at, mfa_verified_at
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
         ON CONFLICT (tenant_id, clinic_id, identity_session_hash)
         DO UPDATE SET
+          issued_at = EXCLUDED.issued_at,
           expires_at = EXCLUDED.expires_at,
           mfa_verified_at = EXCLUDED.mfa_verified_at,
           resume_token_hash = EXCLUDED.resume_token_hash
@@ -304,6 +305,7 @@ export class PostgresStaffIdentityLifecycleRepository implements StaffIdentityLi
           input.subjectId,
           input.identitySessionHash,
           input.resumeTokenHash ?? null,
+          input.issuedAt.toISOString(),
           input.expiresAt.toISOString(),
           input.mfaVerifiedAt?.toISOString() ?? null,
         ],

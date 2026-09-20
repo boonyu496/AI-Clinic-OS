@@ -2,6 +2,7 @@ import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { Pool } from "pg";
 import {
   PostgresSqlDatabase,
+  type SqlExecutor,
   type TransactionalSqlExecutor,
 } from "./encounter-note-repository.js";
 import { PostgresStaffIdentityLifecycleRepository } from "./staff-identity-lifecycle-repository.js";
@@ -28,6 +29,62 @@ function failIdentityAuditWrites(
       ),
   };
 }
+
+describe("PostgresStaffIdentityLifecycleRepository session timestamp contract", () => {
+  it("persists one authoritative issue time for a TOTP-verified session", async () => {
+    const issuedAt = new Date("2026-09-20T13:30:00.000Z");
+    let sessionInsert: { text: string; values: readonly unknown[] } | undefined;
+    const transaction: SqlExecutor = {
+      async query<Row>(text: string, values: readonly unknown[]) {
+        if (text.includes("INSERT INTO staff_session")) {
+          sessionInsert = { text, values };
+          if (!text.includes("issued_at")) {
+            throw new Error("issued_at was not explicitly persisted");
+          }
+          return {
+            rows: [
+              {
+                id: "session-1",
+                tenant_id: "tenant-a",
+                clinic_id: "clinic-a",
+                subject_id: "doctor-1",
+                identity_session_hash: "a".repeat(64),
+                issued_at: values[6],
+                expires_at: values[7],
+                mfa_verified_at: values[8],
+                revoked_at: null,
+                revoked_reason: null,
+                revoked_by: null,
+              } as Row,
+            ],
+          };
+        }
+        return { rows: [] };
+      },
+    };
+    const database: TransactionalSqlExecutor = {
+      query: transaction.query,
+      transaction: async (work) => work(transaction),
+    };
+    const repository = new PostgresStaffIdentityLifecycleRepository(database);
+
+    const session = await repository.registerSession({
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      subjectId: "doctor-1",
+      identitySessionHash: "a".repeat(64),
+      issuedAt,
+      expiresAt: new Date("2026-09-20T14:30:00.000Z"),
+      mfaVerifiedAt: issuedAt,
+      correlationId: "session-timestamp-contract",
+    });
+
+    expect(session.issuedAt).toEqual(issuedAt);
+    expect(session.mfaVerifiedAt).toEqual(issuedAt);
+    expect(sessionInsert?.values[6]).toBe(issuedAt.toISOString());
+    expect(sessionInsert?.values[8]).toBe(issuedAt.toISOString());
+  });
+});
 
 describeWithPostgres(
   "PostgresStaffIdentityLifecycleRepository integration",
@@ -298,6 +355,7 @@ describeWithPostgres(
           clinicId: "clinic-a",
           subjectId: "doctor-1",
           identitySessionHash: "e".repeat(64),
+          issuedAt: new Date("2026-08-23T08:00:00.000Z"),
           expiresAt: new Date("2026-08-23T12:00:00.000Z"),
           mfaVerifiedAt: null,
           correlationId: "session-register-rollback",
@@ -326,6 +384,7 @@ describeWithPostgres(
         clinicId: "clinic-a",
         subjectId: "doctor-1",
         identitySessionHash: "f".repeat(64),
+        issuedAt: new Date("2026-08-23T08:00:00.000Z"),
         expiresAt: new Date("2026-08-23T12:00:00.000Z"),
         mfaVerifiedAt: null,
         correlationId: "session-register-before-revoke-rollback",
@@ -424,6 +483,7 @@ describeWithPostgres(
         clinicId: "clinic-a",
         subjectId: "doctor-1",
         identitySessionHash: "c".repeat(64),
+        issuedAt: new Date("2026-08-23T08:00:00.000Z"),
         expiresAt: new Date("2026-08-23T12:00:00.000Z"),
         mfaVerifiedAt: new Date("2026-08-23T08:00:00.000Z"),
         correlationId: "session-register-1",

@@ -1,0 +1,172 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0250a010-2009-4a50-a250-202054000010",
+  "work_item_id": "ACI-0250",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "doctor-workspace",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0250a001-2009-4a50-a250-202031000001",
+  "causation_id": "0250a001-2009-4a50-a250-202031000002",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0250-owner-execution-authorization.json",
+        "integrity_sha256": "0250aa0100000000000000000000000000000000000000000000000000000250",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized synthetic-only post-login P0 browser walkthrough through loopback and SSH forwards; credential reset was explicitly excluded."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0250aa0100000000000000000000000000000000000000000000000000000250"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0250-browser-login-stop.md",
+      "integrity_sha256": "0250aa0500000000000000000000000000000000000000000000000000000250",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Redacted loopback/browser preflight and credential-exposure stop evidence."
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0250-credential-rotation-and-subject-mismatch.md",
+      "integrity_sha256": "0250aa1100000000000000000000000000000000000000000000000000000250",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner-authorized password rotation passed; browser callback failed closed on the Dex subject versus identity-domain subject mismatch."
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0250-subject-repair-mfa-session-timestamp-block.md",
+      "integrity_sha256": "0250aa1200000000000000000000000000000000000000000000000000000250",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Audited subject repair passed; password and TOTP succeeded, then session policy failed closed on a 1-2 ms issued_at ordering defect."
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0250-mfa-session-timestamp-repair.md",
+      "integrity_sha256": "0250aa1300000000000000000000000000000000000000000000000000000250",
+      "classification": "NO_PATIENT_DATA",
+      "note": "TDD evidence for explicit issued_at persistence and equal-timestamp acceptance across repository, route, bearer and cookie-resume paths; not deployed."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0250-CREDENTIAL-ROTATION",
+        "when": "BEFORE_RESUME",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "AUTHORIZE_OR_REJECT_ROTATION",
+        "evidence_kinds": [
+          "credential_rotation_receipt",
+          "secret_free_browser_retry"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "The candidate commit containing this record implements the authorized source repair: one route-issued timestamp is explicitly persisted as staff_session.issued_at and successful-TOTP mfa_verified_at, while the existing fail-closed policy remains unchanged. Focused regressions, the full Integration test suite, typecheck and build pass. Docker was unavailable, so the real PostgreSQL sub-suite remained skipped. No push, deployment or live browser retry occurred; the clinical host remains on the old behavior. Not INTEGRATION-VERIFIED, E2E-VERIFIED or PRODUCTION-READY.",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0250-browser-login-stop.md",
+      "integrity_sha256": "0250aa0500000000000000000000000000000000000000000000000000000250",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0250-credential-rotation-and-subject-mismatch.md",
+      "integrity_sha256": "0250aa1100000000000000000000000000000000000000000000000000000250",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0250-subject-repair-mfa-session-timestamp-block.md",
+      "integrity_sha256": "0250aa1200000000000000000000000000000000000000000000000000000250",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0250-mfa-session-timestamp-repair.md",
+      "integrity_sha256": "0250aa1300000000000000000000000000000000000000000000000000000250",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "BrowserCredentialExposureStop@ACI-0250",
+    "StaffSessionTimestampContract@ACI-0250"
+  ],
+  "risk_and_fallback": "The local source repair and regressions pass, but no real PostgreSQL run, independent exact-SHA review, push, deployment or live retry has occurred. Keep the clinical host unchanged, do not rewrite live staff_session rows, and retain STOP_NO_WRITE and GO_LIVE_WITHHELD. The next gated action is a non-codex@host review of the exact commit containing this record; deployment requires another later authorization.",
+  "handoff": {
+    "next_agents": ["orchestrator", "verification-release"],
+    "acceptance_conditions": [
+      "a non-codex@host reviewer validates the exact candidate SHA",
+      "project owner separately authorizes deployment of that validated exact SHA to the clinical host",
+      "a retried browser workflow uses secret-safe automation that never snapshots populated password or TOTP fields",
+      "a non-codex@host reviewer validates the redacted evidence before any acceptance"
+    ],
+    "blocked_by": [
+      "the high-risk exact candidate still requires non-codex@host independent review",
+      "Docker Engine is unavailable locally, so real PostgreSQL integration tests did not run",
+      "deployment remains unauthorized and protected live P0 APIs remain on the prior fail-closed behavior"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0250-owner-execution-authorization.json",
+        "integrity_sha256": "0250aa0100000000000000000000000000000000000000000000000000000250",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Execution only; credential reset, independent review, and final acceptance remain outstanding."
+      },
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0250-owner-mfa-session-timestamp-repair-authorization.json",
+        "integrity_sha256": "0250aa1400000000000000000000000000000000000000000000000000000250",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized the minimal timestamp-contract source repair and regression tests; deployment remains excluded."
+      },
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0250-owner-local-commit-authorization.json",
+        "integrity_sha256": "0250aa1500000000000000000000000000000000000000000000000000000250",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized exactly one local candidate commit; push, merge, deployment and self-acceptance remain excluded."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/codex-host",
+      "integrity_sha256": "0250aa0800000000000000000000000000000000000000000000000000000250",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/reviewer-independent",
+      "integrity_sha256": "0250aa0900000000000000000000000000000000000000000000000000000250",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "0250aa1000000000000000000000000000000000000000000000000000000250",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0250aa0600000000000000000000000000000000000000000000000000000250"
+}

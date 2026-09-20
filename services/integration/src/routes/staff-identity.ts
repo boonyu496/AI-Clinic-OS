@@ -622,6 +622,7 @@ export function registerStaffIdentityRoutes(
         subjectId: principal.id,
         identitySessionHash: principalSessionHash(principal),
         resumeTokenHash: resume.tokenHash,
+        issuedAt,
         expiresAt,
         mfaVerifiedAt,
         correlationId: request.id,
