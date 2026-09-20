@@ -1,0 +1,23 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "AP-024801",
+  "work_item_id": "ACI-0248",
+  "task_request_id": "TR-0248",
+  "validation_report_id": "VR-024804",
+  "approver_principal": "project_owner@ai-clinic-os",
+  "approval_timestamp": "2026-09-20T08:02:00+08:00",
+  "decision": "ACCEPTED",
+  "recorded_by": "antigravity@host",
+  "authorization_scope": "BEIJING_DUAL_HOST_PRODUCTION_BOM_AND_DELIVERY_MERGE",
+  "candidate_sha": "7f37e46c2f327993be06e65ee71e9aebb600ebe5",
+  "merge_target_branch": "main",
+  "excluded_authorizations": [
+    "PRODUCTION_ENABLEMENT",
+    "REAL_PATIENT_DATA",
+    "REAL_PROVIDER",
+    "PUSH_AND_DEPLOY",
+    "DNS_CHANGE",
+    "HOST_REBUILD"
+  ],
+  "notes": "项目所有者在当前会话明确指令「确认授权验收合入 SHA 7f37e46c2f327993be06e65ee71e9aebb600ebe5」。antigravity@host 独立复核 VR-024804 PASS，代为记录所有者最终验收决定，接受北京双机纯净生产平台物料清单切片并授权合入 main。生产启用严格保持 WITHHELD，不等于 PRODUCTION-READY。"
+}

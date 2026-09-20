@@ -7176,3 +7176,71 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   - `git diff --check 24cf94a..HEAD` PASS；`git diff --check f2d0f220..HEAD` PASS
 - 下一步明确动作：由非 `cursor@host`（指定 `antigravity@host`）在干净目录检出 `7f37e46c2f327993be06e65ee71e9aebb600ebe5` 做七步法复核。未经另授不 push/deploy。
 - 建议技能：独立复核七步法。
+
+## 2026-09-20 07:55 GMT+8 — antigravity@host — ACI-0248 七步法独立复核通过（PASS / AWAITING_HUMAN_GATE）
+
+- 执行 AI 身份：`antigravity@host`（独立第三方复核，非实施者 `codex@host`，亦非提交冻结者/返修者 `cursor@host`）。
+- 更新时间与状态：2026-09-20 07:55 GMT+8；**PASS / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD**。未 push、未 SSH、未部署、未改 DNS。绝非 `PRODUCTION-READY`。
+- 任务目标：严格遵循 `INDEPENDENT-REVIEW-PROTOCOL.md` 七步法，在干净隔离工作树中对 ACI-0248 修复后候选 SHA `7f37e46c2f327993be06e65ee71e9aebb600ebe5`（父提交 `24cf94a833e3045a2efbf016db2a98c458a2d599`）执行对抗性独立复核，核验 VR-024803 两项阻断的消除情况及全量门禁。
+- 完成结果：签发正式独立复核报告 `VR-024804`（`.agents/work-items/validation-reports/ACI-0248-independent-review-7f37e46.md` 与 `.json`）。
+  1. VR-024803 两项阻断项核实已彻底解决：`git diff --check 24cf94a..HEAD` 与 `f2d0f220..HEAD` 退出码均为 0；`corepack pnpm run format:check` 退出码为 0，All matched files use Prettier code style!；
+  2. 独立运行全量质量门禁流水线：`corepack pnpm run verify` 全部 16 项门禁（治理四检、部署安全扫描、运维演练五项、依赖审计、格式检查、ESLint、类型检查、业务单元测试 47 文件 256 项全绿、构建全绿）一次性通过；
+  3. 对抗性负例：Compose 空环境变量拦截、示例 env 空占位拦截均成功 Fail-Closed；合成变量下正向语法解析合规；
+  4. 判定裁决：PASS / AWAITING_HUMAN_GATE，移交项目所有者执行人类门禁裁决。
+- 变更文件：
+  - 新增：`.agents/work-items/validation-reports/ACI-0248-independent-review-7f37e46.md`
+  - 新增：`.agents/work-items/validation-reports/ACI-0248-independent-review-7f37e46.json`
+  - 更新：`.agents/work-items/handoffs/ACI-0248.md`
+  - 追加：`AI-HANDOFF.md`
+  - 覆盖：`C:\Temp\ai-clinic-os-handoff.md`
+  - 更新：`AI-ONDUTY.md`（复核完成，恢复为 FREE）
+- 实际检查（在 `C:\Temp\clinic-aci0248-review-7f37e46` 隔离工作树中独立执行）：
+  - `git rev-parse HEAD` -> `7f37e46c2f327993be06e65ee71e9aebb600ebe5` PASS
+  - `git log -1 --pretty=format:"%P"` -> `24cf94a833e3045a2efbf016db2a98c458a2d599` PASS
+  - `git diff --check 24cf94a..HEAD` -> PASS（退出码 0，4 处尾随空格已清除）
+  - `git diff --check f2d0f220..HEAD` -> PASS（退出码 0）
+  - `corepack pnpm run format:check` -> PASS（退出码 0，Prettier 格式差异已解决）
+  - `corepack pnpm run test:production-platform` -> 2 files / 18 passed PASS
+  - `validate-production-bom.mjs`（self-test + catalog） -> PASS
+  - `validate:deployment-security` -> PASS（development/test scope only）
+  - 治理脚本核验（governance, work-items, handoffs, sensitive-logs） -> 全部 PASS
+  - 业务测试套件 `test` -> 47 files / 256 passed PASS
+  - `typecheck` -> 全项目通过 PASS
+  - `lint` -> 0 error 0 warning PASS
+  - `build` -> 全部包构建通过 PASS
+  - 运维演练套件自测（recovery, migration, rehearsal, pilot, golive） -> 全部 PASS
+  - 依赖安全审计 `audit:dependencies` -> 无已知漏洞 PASS
+  - 全流水线 `verify` -> 16 项门禁全绿 PASS
+  - 对抗性负例：Compose 环境变量缺失/空占位拦截全部 Fail-Closed PASS
+- 数据归属/权限/审计/临床安全影响：未改产品业务代码、未改数据归属与权限逻辑。真实患者 FORBIDDEN，DNS/重装/密钥/部署均 WITHHELD。
+- 阻塞或剩余风险：北京云端主机未在腾讯云控制台纯净重装；真实集成联调、真实密钥与端到端流量仍在后续工单；未经另行书面授权严禁 push、SSH、部署或修改 DNS。
+- 下一步明确动作：
+  1. 项目所有者（`project_owner@ai-clinic-os`）对 ACI-0248 执行人类门禁审查（APR-ACI0248-EXEC-20260919 最终验收）；
+  2. 未经另授不 push、不 SSH、不部署、不改 DNS。
+- 建议技能：人类门禁审查与移交。
+
+## 2026-09-20 08:05 GMT+8 — project_owner@ai-clinic-os / antigravity@host — ACI-0248 所有者最终验收与交付合入（ACCEPTED）
+
+- 执行 AI 身份：`project_owner@ai-clinic-os`（所有者授权） / `antigravity@host`（代为记录治理事实）。
+- 更新时间与状态：2026-09-20 08:05 GMT+8；**ACCEPTED / DELIVERY_MERGED / GO_LIVE_WITHHELD**。未 push、未 SSH、未部署、未改 DNS。绝非 `PRODUCTION-READY`。
+- 任务目标：响应项目所有者「确认授权验收合入 SHA 7f37e46c2f327993be06e65ee71e9aebb600ebe5」明确指令，正式落盘人类门禁最终验收记录，将工单 ACI-0248 晋级为 ACCEPTED 并完成交付合入。
+- 完成结果：
+  1. 签发所有者最终验收记录：`.agents/work-items/approvals/ACI-0248-owner-final-acceptance.json`（AP-024801，DECISION: ACCEPTED）；
+  2. 工单状态更新：`.agents/work-items/ACI-0248.json` 正式更新为 `status: "ACCEPTED"`，并关联 `validation_report_ref`（VR-024804）与 `final_acceptance_ref`（AP-024801）；
+  3. 更新单项交接与索引：`.agents/work-items/handoffs/ACI-0248.md` 记录最终验收完成；
+  4. Candidate SHA `7f37e46c2f327993be06e65ee71e9aebb600ebe5` 确认验收合入 main 交付基线；未 push 远程，保持本地受控；
+  5. 治理验证：`check-governance`、`check-work-items`、`check-handoffs`、`check-sensitive-logs`、`format:check`、`git diff --check` 全部 PASS。
+- 变更文件：
+  - 新增：`.agents/work-items/approvals/ACI-0248-owner-final-acceptance.json`
+  - 更新：`.agents/work-items/ACI-0248.json`
+  - 更新：`.agents/work-items/handoffs/ACI-0248.md`
+  - 追加：`AI-HANDOFF.md`
+  - 覆盖：`C:\Temp\ai-clinic-os-handoff.md`
+  - 更新：`AI-ONDUTY.md`（状态恢复为 FREE）
+- 数据归属/权限/审计/临床安全影响：未改业务代码，未改数据归属与权限逻辑。真实患者 FORBIDDEN，DNS/重装/密钥/部署均 WITHHELD。
+- 阻塞或剩余风险：北京云端主机未在腾讯云控制台纯净重装；真实集成联调、真实密钥与端到端流量未开始；未经另行书面授权严禁 push、SSH、部署或修改 DNS。
+- 下一步明确动作：
+  1. 当前阶段已转入 **N2 生产环境未装配**；
+  2. 由项目所有者在腾讯云控制台对北京双机（`82.156.85.60`、`154.8.237.187`）执行 Debian 12 纯净重装与 Swap 配置（见 [infra/docker/production/host-prep-clean-reinstall.md](file:///d:/chengxu/Clinic%20Management%20System/infra/docker/production/host-prep-clean-reinstall.md)）；
+  3. 未经另授不 push、不 SSH、不部署、不改 DNS。
+- 建议技能：生产环境纯净重装与运维交接。

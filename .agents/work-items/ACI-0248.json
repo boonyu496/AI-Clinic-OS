@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0248",
   "title": "准备北京双机纯净生产平台物料清单、映射配置及员工身份规划（D-02-B / T-06 / T-01）",
   "construction_phase": "RELEASE_PREP",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -60,6 +60,14 @@
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0248.json",
     "integrity_sha256": "0248aa0600000000000000000000000000000000000000000000000000000248"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0248-independent-review-7f37e46.json",
+    "integrity_sha256": "709d559d611e236c6a7be78b72ac6a3010157bed42fc03af934e95893b04b654"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0248-owner-final-acceptance.json",
+    "integrity_sha256": "e8b04d4704a26c3bfe1257c5c7974f5dac75e43a36b4ee835bb80a9cee931da8"
   },
   "integrity_sha256": "0248aa0400000000000000000000000000000000000000000000000000000248"
 }
