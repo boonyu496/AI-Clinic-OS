@@ -55,6 +55,13 @@
       "integrity_sha256": "0250aa1300000000000000000000000000000000000000000000000000000250",
       "classification": "NO_PATIENT_DATA",
       "note": "TDD evidence for explicit issued_at persistence and equal-timestamp acceptance across repository, route, bearer and cookie-resume paths; not deployed."
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0250-independent-review-c977a6f.md",
+      "integrity_sha256": "a9218ed3ed2bad45464afe20a75d3e3345aa181618eb4459ab46d0e3cee33efd",
+      "classification": "NO_PATIENT_DATA",
+      "note": "VR-025001 independently returned FAIL / REQUEST_CHANGES only for Prettier on two governance files; product contract and regression checks passed."
     }
   ],
   "approval_plan": {
@@ -74,7 +81,7 @@
     ]
   },
   "claim_status": "IMPLEMENTED_CANDIDATE",
-  "summary": "The candidate commit containing this record implements the authorized source repair: one route-issued timestamp is explicitly persisted as staff_session.issued_at and successful-TOTP mfa_verified_at, while the existing fail-closed policy remains unchanged. Focused regressions, the full Integration test suite, typecheck and build pass. Docker was unavailable, so the real PostgreSQL sub-suite remained skipped. No push, deployment or live browser retry occurred; the clinical host remains on the old behavior. Not INTEGRATION-VERIFIED, E2E-VERIFIED or PRODUCTION-READY.",
+  "summary": "VR-025001 independently verified the timestamp contract, fail-closed policy and regressions but returned FAIL / REQUEST_CHANGES because two candidate governance files failed Prettier. The owner-authorized remediation mechanically formats only those two files and creates a new local candidate for re-review. Docker remains unavailable, so the real PostgreSQL sub-suite is unverified. No push, deployment or live browser retry occurred; the clinical host remains on the old behavior. Not INTEGRATION-VERIFIED, E2E-VERIFIED or PRODUCTION-READY.",
   "artifacts": [
     {
       "kind": "test",
@@ -98,6 +105,12 @@
       "kind": "test",
       "uri": "repo://.agents/work-items/evidence/ACI-0250-mfa-session-timestamp-repair.md",
       "integrity_sha256": "0250aa1300000000000000000000000000000000000000000000000000000250",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0250-independent-review-c977a6f.md",
+      "integrity_sha256": "a9218ed3ed2bad45464afe20a75d3e3345aa181618eb4459ab46d0e3cee33efd",
       "classification": "NO_PATIENT_DATA"
     }
   ],
@@ -144,6 +157,13 @@
         "integrity_sha256": "0250aa1500000000000000000000000000000000000000000000000000000250",
         "classification": "NO_PATIENT_DATA",
         "note": "Owner authorized exactly one local candidate commit; push, merge, deployment and self-acceptance remain excluded."
+      },
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0250-owner-prettier-repair-authorization.json",
+        "integrity_sha256": "0250aa1600000000000000000000000000000000000000000000000000000250",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized only the two VR-025001 formatting repairs and one new local candidate commit; no product-code change, push or deployment."
       }
     ]
   },

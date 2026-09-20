@@ -7866,3 +7866,29 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：Docker 不可用导致真实 PostgreSQL 未验；非 `codex@host` 独立复核、push、部署和部署后浏览器 P0 均未完成。
 - 下一步明确动作：由非 `codex@host` 在干净隔离工作树中复核所报告的 exact candidate SHA；不得 push 或部署。
 - 建议技能：独立复核协议、TDD。
+
+## 2026-09-20 22:20 GMT+8 — cursor@host — ACI-0250 exact SHA 独立复核 FAIL（VR-025001）
+
+- 执行 AI 身份：`cursor@host`（非实施者；实施者为 `codex@host`）
+- 更新时间与状态：2026-09-20 22:20 GMT+8；`AWAITING_VALIDATION / FAIL / REQUEST_CHANGES / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：对 exact SHA `c977a6f8913c661ed5e162505426abb0e2446697`（父提交 `e937b3b09499463f4a2cd4fd9f903f993a0969e9`）做七步法隔离独立复核。
+- 完成结果：隔离 worktree 检出匹配。23 个变更路径均在 `allowed_paths`。MFA 时间戳契约静态审查通过：同一 `issuedAt` 显式持久化，`mfaVerifiedAt < issuedAt` 未放宽。聚焦回归 35 passed / 11 skipped；Integration 1434 passed / 36 skipped；typecheck/build/治理/敏感日志/`git diff --check` 通过。候选集 `npx prettier --check` 失败，判定 `FAIL / REQUEST_CHANGES`。未改候选业务代码，未 push，未部署。
+- 变更文件：新增 `.agents/work-items/validation-reports/ACI-0250-independent-review-c977a6f.md` 与 `.json`（VR-025001）；更新 `AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查：隔离 `corepack pnpm install --frozen-lockfile`；`git rev-parse`/`diff --check`；prettier 候选 23 文件；治理四检；staff-identity 四文件回归；Integration 全量测试；typecheck；build。真实 PostgreSQL 子套件因无 `TEST_DATABASE_URL` 跳过。
+- 数据归属/权限/审计/临床安全影响：复核只读候选代码与测试；未改 Medplum/ERPNext、角色、资格、TOTP、live session、DNS 或公网端口。
+- 阻塞或剩余风险：P1 Prettier 两文件；真库/部署/登录后 P0 浏览器仍 UNVERIFIED；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：实施者 `codex@host` 仅对 `.agents/work-items/task-requests/ACI-0250.json` 与 `.agents/work-items/handoffs/HANDOFF-INDEX.md` 执行 `npx prettier --write`，本地提交新 SHA（禁止 push/部署），再交非实施者隔离复核新 SHA。不得放宽 MFA 失败关闭比较。
+- 建议技能：独立复核协议、Prettier 格式门禁。
+
+## 2026-09-20 22:23 GMT+8 — codex@host — ACI-0250 VR-025001 两文件格式返修
+
+- 执行 AI 身份：`codex@host`
+- 更新时间与状态：2026-09-20 22:23 GMT+8；`AWAITING_VALIDATION / REQUEST_CHANGES_REPAIRED / LOCAL_COMMIT_ONLY / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：按所有者指令执行 VR-025001，只格式化 `.agents/work-items/task-requests/ACI-0250.json` 与 `.agents/work-items/handoffs/HANDOFF-INDEX.md`，生成新本地候选。
+- 完成结果：task request 仅将长数组按 Prettier 折行；handoff index 仅调整 Markdown 表格空格。产品代码、MFA 比较、测试与运行态均未改变。保留并纳入 `cursor@host` 的 VR-025001 报告。
+- 变更文件：上述两个格式文件；VR-025001 `.md/.json`；返修授权、ACI-0250 WorkItem/agent output/handoff、`AI-ONDUTY.md`、`AI-HANDOFF.md`。
+- 实际检查：对两个阻断文件 `prettier --check`、候选差异 `git diff --check`、work-item/handoff/governance/sensitive-log 检查和 staged-scope 检查；结果在提交前复核。
+- 数据归属/权限/审计/临床安全影响：纯格式与治理记录；未改产品逻辑、数据归属、角色、资格、TOTP、审计、live session 或患者数据。
+- 阻塞或剩余风险：新 exact SHA 尚待非 `codex@host` 独立复核；真实 PostgreSQL、部署和部署后浏览器 P0 仍未验证。
+- 下一步明确动作：由非 `codex@host` 在干净隔离工作树复核本条所在新候选提交；不得 push 或部署。
+- 建议技能：独立复核协议、Prettier 格式门禁。

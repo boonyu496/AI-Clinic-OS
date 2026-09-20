@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0250-PRETTIER-REPAIR-20260920",
+  "work_item_id": "ACI-0250",
+  "approval_type": "OWNER_REQUEST_CHANGES_REPAIR_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-20T22:22:15+08:00",
+  "authorization_source": "direct owner instruction in the current conversation after VR-025001",
+  "owner_instruction_summary": "请你执行",
+  "recording_clerk": "codex@host",
+  "scope": "Apply only the two formatting repairs requested by VR-025001, preserve the independent review evidence, and create one new local candidate commit for re-review.",
+  "authorized_actions": [
+    "Run Prettier write only on .agents/work-items/task-requests/ACI-0250.json",
+    "Run Prettier write only on .agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "Preserve and commit VR-025001 review evidence and handoff records",
+    "Run formatting, governance, sensitive-log and diff checks",
+    "Create one new local candidate commit and report its exact SHA"
+  ],
+  "not_authorized": [
+    "Do not change product code, MFA policy or live session rows",
+    "Do not push, merge, tag or deploy",
+    "Do not use real patient data",
+    "Do not self-review or self-accept the new high-risk candidate"
+  ],
+  "final_acceptance_gate": "HIGH: stop at AWAITING_VALIDATION and send the new exact SHA to a non-codex@host independent reviewer."
+}

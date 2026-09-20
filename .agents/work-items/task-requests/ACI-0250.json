@@ -44,7 +44,10 @@
         "when": "BEFORE_ACCEPTANCE",
         "approver_role": "PROJECT_OWNER",
         "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
-        "evidence_kinds": ["exact_candidate_sha", "independent_validation_report"]
+        "evidence_kinds": [
+          "exact_candidate_sha",
+          "independent_validation_report"
+        ]
       }
     ]
   },

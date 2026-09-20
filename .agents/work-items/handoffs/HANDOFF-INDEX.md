@@ -11,7 +11,7 @@
 
 | Task ID  | WorkItem 状态       | 当前治理结论                                                                                                                                                                                           |
 | -------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| ACI-0250 | AWAITING_VALIDATION | 时间戳契约本地候选与回归已完成；所有者已授权一次本地 commit，禁止 push/部署；Docker 不可用导致真实 PostgreSQL 未验；下一步由非 codex@host 独立复核 exact SHA                                      |
+| ACI-0250 | AWAITING_VALIDATION | 时间戳契约本地候选与回归已完成；所有者已授权一次本地 commit，禁止 push/部署；Docker 不可用导致真实 PostgreSQL 未验；下一步由非 codex@host 独立复核 exact SHA                                           |
 | ACI-0209 | ACCEPTED            | VR-020901 PASS（antigravity@host）；R0 保护 Cursor 医生端候选；所有者最终验收并授权合入                                                                                                                |
 | ACI-0210 | ACCEPTED            | VR-021001 PASS（antigravity@host）；R1 治理：D-03 密钥改 PLATFORM_ADMIN；ADR-031 已接受；所有者最终验收并授权合入                                                                                      |
 | ACI-0211 | ACCEPTED            | VR-021101 PASS（antigravity@host）；R1 运行时：平台管理员密钥 API、讯飞 ASR 与大模型可切换；所有者最终验收并授权合入                                                                                   |
@@ -49,7 +49,7 @@
 | ACI-0245 | ACCEPTED            | VR-024501 PASS（antigravity@host）；exact SHA d3c17c4；返修实施 18fa77a；AP-024501 所有者最终验收；医师会签门 BLOCKED；已合入 main 交付基线                                                            |
 | ACI-0246 | ACCEPTED            | VR-024601 PASS（antigravity@host）；exact SHA cb32a4a；实施 e0d9782；AP-024601 所有者最终验收；生产启用 WITHHELD；已合入 main 交付基线                                                                 |
 | ACI-0247 | ACCEPTED            | VR-024701 PASS（antigravity@host）；修复四类质量门禁；所有者最终验收 AP-024701 并授权合入 main；生产启用 WITHHELD                                                                                      |
-| ACI-0249 | AWAITING_VALIDATION | VR-024902 FAIL 已修尾随空格/Prettier；待 antigravity@host 对新 SHA 隔离复核 VR-024903；不是 PRODUCTION-READY                                                                                                 |
+| ACI-0249 | AWAITING_VALIDATION | VR-024902 FAIL 已修尾随空格/Prettier；待 antigravity@host 对新 SHA 隔离复核 VR-024903；不是 PRODUCTION-READY                                                                                           |
 | ACI-0248 | ACCEPTED            | 软件切片已验收；双机 Compose 已起；VR-024807/VR-024808 独立复核 PASS；自愈验证 SELF_HEAL_VERIFIED；生产启用保持 GO_LIVE_WITHHELD；不是 PRODUCTION-READY                                                |
 | ACI-0235 | ACCEPTED            | VR-023503 PASS（antigravity@host）；WP-4.2 诊所自有方剂录入软件切片；所有者最终验收 AP-023501 并授权合入 main；真库交错 UNVERIFIED                                                                     |
 | ACI-0234 | ACCEPTED            | antigravity@host 独立复核 VR-023403 PASS；项目所有者授权 AP-023401；代码 SHA `69226503c95d5105af29221ea7431f531f8bad78` 已合入 main；真实 Postgres 交错 UNVERIFIED；不是 WP-4.2，不是 PRODUCTION-READY |
