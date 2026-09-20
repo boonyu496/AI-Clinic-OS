@@ -1,0 +1,142 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-024903",
+  "work_item_id": "ACI-0249",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "CLN-PROD-001",
+    "clinic_id": "CLN-MAIN-001"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "ISOLATED_CHECKOUT_AND_LIVE_FORENSIC_INDEPENDENT_REVIEW",
+  "commit_or_tree_ref": "0721db852fcbb365e1a8b55895214ecf87f3dc10",
+  "parent_commit": "0206c9ce3864e37191483d7e37d41ae91243aab3",
+  "base_commit": "7b42cd04e52ca215aed8ab0108b0c8e0965bf44b",
+  "isolation_worktree": "C:\\Temp\\clinic-aci0249-review-0721db8",
+  "reviewed_artifacts": [
+    ".agents/work-items/ACI-0249.json",
+    ".agents/work-items/agent-outputs/ACI-0249.json",
+    ".agents/work-items/evidence/ACI-0249-hostname-walkthrough.md",
+    ".agents/work-items/evidence/ACI-0249-n3-loopback-walkthrough.md",
+    ".agents/work-items/evidence/ACI-0249-synthetic-staff-totp.md",
+    ".agents/work-items/handoffs/ACI-0249.md",
+    "infra/docker/production/compose.clinical.yml",
+    "infra/docker/production/dex.yaml.example",
+    "infra/docker/production/nginx.clinic.boonai.cn.loopback.conf.example",
+    "infra/docker/production/staff-identity-plan.md"
+  ],
+  "verifications": [
+    {
+      "target": "protocol exact candidate sha and parent isolation",
+      "check": "git rev-parse HEAD and parent commit in isolated clean worktree",
+      "expected": "HEAD=0721db852fcbb365e1a8b55895214ecf87f3dc10, Parent=0206c9ce3864e37191483d7e37d41ae91243aab3",
+      "actual": "HEAD and parent commit matched 100% in C:\\Temp\\clinic-aci0249-review-0721db8",
+      "status": "PASS"
+    },
+    {
+      "target": "git diff whitespace check",
+      "check": "git diff --check base..HEAD has no trailing whitespace or merge conflict markers",
+      "expected": "exit code 0, no trailing whitespace",
+      "actual": "git diff --check 7b42cd04..0721db8 passed with exit code 0; all trailing spaces eliminated",
+      "status": "PASS"
+    },
+    {
+      "target": "code style and formatting check",
+      "check": "npx prettier --check on candidate modified evidence files",
+      "expected": "all candidate evidence files formatted cleanly according to Prettier",
+      "actual": "Prettier code style check passed on all touched candidate evidence files",
+      "status": "PASS"
+    },
+    {
+      "target": "repository compose oidc audience alignment (VR-024901 P1-2)",
+      "check": "compose.clinical.yml OIDC_AUDIENCE matches live host runtime (ai-clinic-doctor-web)",
+      "expected": "OIDC_AUDIENCE: ai-clinic-doctor-web",
+      "actual": "OIDC_AUDIENCE: ai-clinic-doctor-web verified in compose.clinical.yml",
+      "status": "PASS"
+    },
+    {
+      "target": "governance checks in isolated worktree",
+      "check": "check-work-items, check-handoffs, check-governance",
+      "expected": "all scripts PASS",
+      "actual": "CONSTRUCTION_WORK_ITEMS=PASS, HANDOFF_CONTINUITY=PASS (tasks=122), AGENT_GOVERNANCE_CONSTRUCTION=PASS",
+      "status": "PASS"
+    },
+    {
+      "target": "production platform bom validator and test suite",
+      "check": "validate-production-bom.mjs and test:production-platform",
+      "expected": "BOM PASS, vitest 18/18 PASS",
+      "actual": "BOM PASS (software catalog only), vitest 18/18 PASS in isolated worktree",
+      "status": "PASS"
+    },
+    {
+      "target": "clinical host nginx listening binds",
+      "check": "ports 80, 443, 8080 bound only to loopback and docker bridges",
+      "expected": "127.0.0.1:80/443/8080, 172.17.0.1:443, 172.18.0.1:443; no 0.0.0.0:80/443",
+      "actual": "ss -lntp verified only 127.0.0.1 and 172.17.0.1/172.18.0.1 bound; 0.0.0.0:80/443 completely absent",
+      "status": "PASS"
+    },
+    {
+      "target": "repository secrets gate",
+      "check": "dex.yaml.example and repo files contain no passwords or totp seeds",
+      "expected": "no staticPasswords, no plaintext passwords, no totp seeds in git",
+      "actual": "dex.yaml.example has enablePasswordDB: true, no staticPasswords; secrets check PASS",
+      "status": "PASS"
+    },
+    {
+      "target": "clinical host credential storage",
+      "check": "credentials stored only on host in root 0600 file",
+      "expected": "/root/aci0249-synthetic-physician-login.txt mode 0600 root:root",
+      "actual": "-rw------- 1 root root 542 Sep 20 17:47 /root/aci0249-synthetic-physician-login.txt verified",
+      "status": "PASS"
+    },
+    {
+      "target": "postgres identity domain records",
+      "check": "identity_user, membership, role, qualification, and confirmed TOTP",
+      "expected": "user 02490000-0000-4000-8000-000000000001 ACTIVE, CLN-PROD-001/CLN-MAIN-001, DOCTOR, PHYSICIAN, staff_mfa_totp CONFIRMED",
+      "actual": "all rows independently queried and verified in clinic_integration database; encrypted TOTP confirmed",
+      "status": "PASS"
+    },
+    {
+      "target": "integration container dex discovery over https",
+      "check": "fetch https://clinic.boonai.cn/dex/.well-known/openid-configuration and /keys inside container",
+      "expected": "returns issuer https://clinic.boonai.cn/dex and JWKS keys",
+      "actual": "node inside integration container successfully fetched discovery (issuer match) and JWKS (1 key)",
+      "status": "PASS"
+    },
+    {
+      "target": "clinical and operations host perimeter probes",
+      "check": "all public HTTP/HTTPS ports fail-closed from workstation",
+      "expected": "HTTP 000 on 82.156.85.60:80/443/8080/3001/5556 and 154.8.237.187:80/443/8104/3306",
+      "actual": "all probes returned HTTP 000 (DROP/timeout); Baota absent; DNS does not point to dual hosts",
+      "status": "PASS"
+    },
+    {
+      "target": "clinical medplum patient data boundary",
+      "check": "zero real patient records in medplum database",
+      "expected": "all patients synthetic",
+      "actual": "5 patients total, 5 matching 合成患者-*, 0 non-synthetic",
+      "status": "PASS"
+    },
+    {
+      "target": "operations erpnext database ledger watermarks",
+      "check": "zero drift in sales invoice, payment entry, stock entry, bin qty",
+      "expected": "sinv=4 (ACC-SINV-2026-00004), pay=3, ste=4 (MAT-STE-2026-00004), Bin Stores - CLN=73.0",
+      "actual": "sinv=4, pay=3, ste=4, Bin=73.0 exactly verified in _5097540fc825678b",
+      "status": "PASS"
+    }
+  ],
+  "overall_status": "PASS",
+  "conclusion": "PASS / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD",
+  "evidence_grade": "EXACT_SHA_ISOLATED_CHECKOUT_AND_LIVE_FORENSIC_VERIFIED",
+  "remediation_actions": [],
+  "remaining_risks": [
+    "NO_BROWSER_E2E_LOGIN_OR_P0_VISIT",
+    "LIVE_IDP_WITHHELD",
+    "GO_LIVE_WITHHELD",
+    "NO_PUBLIC_DNS_OR_PORTS_80_443",
+    "IMPLEMENTER_MUST_NOT_SELF_ACCEPT"
+  ]
+}

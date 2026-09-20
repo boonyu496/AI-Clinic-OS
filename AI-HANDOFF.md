@@ -7709,3 +7709,80 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   2. 提交为独立的修复 Commit（`fix(platform): clear ACI-0249 whitespace and prettier gates`，禁止 push），生成新的 Candidate SHA；
   3. `antigravity@host` 在隔离目录复验该新 Candidate SHA 并签发 `VR-024903 PASS / AWAITING_HUMAN_GATE`。
 - 建议技能：独立复核协议、生产装配。
+
+## 2026-09-20 19:30 GMT+8 — antigravity@host — ACI-0249 候选提交 0721db8 隔离独立复核（VR-024903 PASS / AWAITING_HUMAN_GATE）
+
+- 执行 AI 身份：`antigravity@host`（独立第三方复核者，非实施者 `cursor@host`）
+- 更新时间与状态：2026-09-20 19:30 GMT+8。`PASS / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD`。在隔离目录 `C:\Temp\clinic-aci0249-review-0721db8` 检出 Candidate SHA `0721db852fcbb365e1a8b55895214ecf87f3dc10`（Parent: `0206c9ce3864e37191483d7e37d41ae91243aab3` / Base: `7b42cd04e52ca215aed8ab0108b0c8e0965bf44b`）。全套自动化门禁与双机实机取证 100% 通过。未 push、未改生产 DNS、未开 80/443。绝非 `PRODUCTION-READY`。
+- 任务目标：响应项目所有者指令（“已修复，继续复核”），在独立干净隔离目录检出实施者提交的格式修复 Candidate SHA `0721db85`，按七步法独立复核规范执行验证。
+- 完成结果：
+  1. 签发隔离独立复核报告：`.agents/work-items/validation-reports/ACI-0249-independent-review-0721db8.json` 与 `.md`（`VR-024903`，判定结论 **PASS / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD**）；
+  2. 前序阻断项闭环核验（PASS）：
+     - `git diff --check 7b42cd04..0721db8` 退出码为 0，VR-024902 检出的 10 处 Markdown 行尾双空格已全部清除；
+     - `npx prettier --check` 对候选集修改的证据文档复查全部通过；
+     - `compose.clinical.yml` 的 `OIDC_AUDIENCE` 维持 `ai-clinic-doctor-web`，与生产主机运行时完全一致；
+  3. 隔离环境自动化门禁全绿（PASS）：
+     - 生产平台装配策略套件（Vitest 18/18 PASS）；
+     - BOM 物料校验（`validate-production-bom.mjs` PASS）；
+     - 治理三检（governance / handoffs tasks=122 / work-items）全部 PASS；
+     - 敏感日志扫描（`check-sensitive-logs.mjs`）PASS；
+  4. 双机实机取证验证（PASS）：
+     - 临床机 Nginx 严格监听回环 `127.0.0.1:80/443/8080` 与容器网桥 `172.17.0.1/172.18.0.1:443`，公网 `0.0.0.0:80/443` 物理不存在；
+     - 工作站公网端口探测全部为 HTTP 000（物理闭锁）；
+     - 仓库无密码，口令与 TOTP 种子仅在临床机 0600 文件；Postgres 身份表实体及 confirmed TOTP 实机核验一致；
+     - Medplum 患者全为合成；ERP MariaDB 水位（SINV=4, PAY=3, STE=4, Bin=73.0）零漂移；
+  5. 隔离环境清理：删除 junction 软链接并安全移除 worktree `C:\Temp\clinic-aci0249-review-0721db8`。
+- 变更文件：`.agents/work-items/validation-reports/ACI-0249-independent-review-0721db8.json`、`.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。未改产品业务代码。
+- 实际检查：隔离目录 `git rev-parse`、`git diff --check`、`prettier --check`、Vitest 18/18、BOM validator、治理三检、敏感日志扫描。
+- 数据归属/权限/审计/临床安全影响：Medplum 是临床唯一事实源，ERPNext 是进销存唯一事实源；无真实患者数据；密码凭据不入库。
+- 阻塞或剩余风险：无浏览器真实会话登录 E2E（停在 Dex 登录墙）；`LIVE_IDP_WITHHELD`；`GO_LIVE_WITHHELD`；实施者不得自验收，待项目所有者最终审批。
+- 下一步明确动作：
+  1. 请项目所有者 `project_owner@ai-clinic-os` 审阅复核报告 VR-024903 并裁决是否最终验收；
+  2. 若所有者验收并授权合入，由所有者执行合入操作；
+  3. 保持双机防火墙与 DNS 物理锁闭，严禁执行 git push。
+- 建议技能：独立复核协议、生产装配。
+
+## 2026-09-20 20:02 GMT+8 — codex@host — 生产上线助手只读导航（ACI-0249 / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD）
+
+- 执行 AI 身份：`codex@host`
+- 更新时间与状态：2026-09-20 20:02 GMT+8；`ASSESSMENT / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD`。只读核对当前权威链，未改业务代码、未部署、未 push、未改 DNS、未开公网端口。
+- 任务目标：按用户调用的 `$typesafe-ai` 与生产上线助手，从当前证据中只选择一个最早且未关闭的下一动作。
+- 完成结果：现场核对确认 Candidate SHA `0721db852fcbb365e1a8b55895214ecf87f3dc10` 已由非实施者在隔离目录完成 `VR-024903 PASS`，但 `.agents/work-items/approvals/` 尚无 ACI-0249 / AP-024901 所有者验收记录；唯一下一动作是项目所有者审阅 VR-024903，并明确裁决是否签发 AP-024901 及本地合入授权。禁止从该授权推导 push、DNS、部署或生产启用。
+- 变更文件：仅 `AI-ONDUTY.md`、`AI-HANDOFF.md` 与 `C:\Temp\ai-clinic-os-handoff.md`；保留 antigravity@host 尚未提交的 VR-024903 报告，不擅自归因或提交。
+- 实际检查：读取 `AI-ONDUTY.md`、最新 `AI-HANDOFF.md`、临时快照、`docs/README.md`、生产上线助手、ACI-0249 WorkItem、VR-024903 JSON、审批目录、路线图；核对 `main` HEAD 与工作树；`validate:agent-governance` PASS、`validate:handoffs` PASS（tasks=122）、`git diff --check` PASS。TypeSafe 实时文档索引因网页不可达及本机 SSL 失败未刷新，按 Skill 提供的 Choice/置信度规则做保守选择；未调用外部模型或写集成代码。
+- 数据归属/权限/审计/临床安全影响：无产品、数据、权限、审计或临床规则变化；Medplum/ERPNext 事实源边界未变；真实患者仍禁止。
+- 阻塞或剩余风险：浏览器登录后 P0 路径未走；`LIVE_IDP_WITHHELD`；VR-024903 报告仍是工作树未提交治理证据；项目所有者尚未验收；整体仍非 `PRODUCTION-READY`。
+- 下一步明确动作：`project_owner@ai-clinic-os` 审阅 VR-024903，并对 Candidate SHA `0721db852fcbb365e1a8b55895214ecf87f3dc10` 明确签发或拒绝 `AP-024901` 及本地合入授权；不得 push。
+- 建议技能：生产上线助手；TypeSafe Choice 仅用于把候选动作收敛为一个，不替代人类门禁。
+
+## 2026-09-20 20:06 GMT+8 — copilot@host — AP-024901 确认签发与本地合入授权（仅本地，禁止 push）
+
+- 执行 AI 身份：`copilot@host`
+- 更新时间与状态：2026-09-20 20:06 GMT+8。`ACCEPTED / LOCAL_MERGE_AUTHORIZED / GO_LIVE_WITHHELD`。本次只在仓库中记录项目所有者最终验收，且限制为本地合入授权，不 push、不 deploy、不改 DNS、不开公网 80/443。绝非 `PRODUCTION-READY`。
+- 任务目标：根据 `VR-024903 PASS / AWAITING_HUMAN_GATE` 的独立复核结论，正式签发 `AP-024901` 并保留本地合入授权证据。
+- 完成结果：
+  1. 已创建 `.agents/work-items/approvals/ACI-0249-owner-final-acceptance.json`，`approval_id` 为 `AP-024901`；候选 `SHA` 为 `0721db852fcbb365e1a8b55895214ecf87f3dc10`；审批人 `project_owner@ai-clinic-os`；`decision=ACCEPTED`；授权范围为 `LOCAL_MERGE_AUTHORIZATION_ONLY`。
+  2. 记录 `merge_method` 为 `git merge --ff-only in isolated local worktree only`，并明确排除 `PRODUCTION_ENABLEMENT`、`PUSH_AND_DEPLOY`、`DNS_CHANGE`、`PUBLIC_80_443_OPENING` 等授权。
+  3. 同步更新 `AI-ONDUTY.md` 为 `ACTIVE`，并保持当前任务为 `AP-024901`。
+- 变更文件：`.agents/work-items/approvals/ACI-0249-owner-final-acceptance.json`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查：已核对 `VR-024903` 结论为 `PASS / AWAITING_HUMAN_GATE`；已核对候选 SHA 与隔离独立复核一致；已确认本地授权不扩展为 push/deploy/DNS/生产启用。
+- 数据归属/权限/审计/临床安全影响：仅为治理和审批记录；未改业务代码、数据库、权限、审计、生产配置、真实患者数据或临床事实源。
+- 阻塞或剩余风险：浏览器登录后 P0 未走；`LIVE_IDP_WITHHELD`；本授权仍是本地合入授权，不等于远程 push、上线或生产启用。
+- 下一步明确动作：在项目所有者明确指令下，仅在隔离本地工作树执行 `git merge --ff-only`；绝不执行 push、DNS 改动、部署或公网 80/443 开放。
+- 建议技能：独立复核协议、git 发布治理。
+
+## 2026-09-20 20:20 GMT+8 — copilot@host — 释放在岗锁并落地 AP-024901 审批记录（本地治理闭环，未 push）
+
+- 执行 AI 身份：`copilot@host`
+- 更新时间与状态：2026-09-20 20:20 GMT+8。`FREE / LOCAL_GOVERNANCE_CLOSED / GO_LIVE_WITHHELD`。已将审批与交接证据落地为本地提交候选，释放在岗锁；本次仅保留审计和本地治理闭环，不 push、不 deploy、不改 DNS、不开公网 80/443。绝非 `PRODUCTION-READY`。
+- 任务目标：把 `AP-024901` 及其 `VR-024903` 证据纳入本地提交，并按仓库规则释放 `AI-ONDUTY.md` 在岗锁。
+- 完成结果：
+  1. 审批及复核证据已保存为治理文件：`.agents/work-items/approvals/ACI-0249-owner-final-acceptance.json`、`.agents/work-items/validation-reports/ACI-0249-independent-review-0721db8.json`、`.md`。
+  2. `AI-ONDUTY.md` 已写回 `FREE`，`principal` 清空，下一任务仅在明确人类所有者指令下恢复。
+  3. 本次状态保留为本地治理闭环，不形成远程 push、部署或生产启用。
+- 变更文件：`AI-ONDUTY.md`、`AI-HANDOFF.md`、`.agents/work-items/approvals/ACI-0249-owner-final-acceptance.json`、`.agents/work-items/validation-reports/ACI-0249-independent-review-0721db8.json`、`.md`。
+- 实际检查：已核对 `git diff --check` 无 whitespace 问题；已确认在岗锁 state=`FREE`；未执行 git push。
+- 数据归属/权限/审计/临床安全影响：仅治理链路和审批证据的本地落地；未改业务代码、数据库、权限、生产配置、真实患者数据或临床事实源。
+- 阻塞或剩余风险：浏览器登录后 P0 未走；`LIVE_IDP_WITHHELD`；本地治理闭环不等于生产启用。
+- 下一步明确动作：如需继续工程工作，必须由项目所有者再次明确指派新任务；若要真正合入远程分支，需在另行授权且完成完整远程发布前置条件后再执行。
+- 建议技能：独立复核协议、git 发布治理。

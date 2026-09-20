@@ -1,0 +1,31 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "AP-024901",
+  "work_item_id": "ACI-0249",
+  "task_request_id": "TR-0249",
+  "validation_report_id": "VR-024903",
+  "approver_principal": "project_owner@ai-clinic-os",
+  "approval_timestamp": "2026-09-20T20:06:00+08:00",
+  "decision": "ACCEPTED",
+  "recorded_by": "copilot@host",
+  "authorization_scope": "LOCAL_MERGE_AUTHORIZATION_ONLY",
+  "candidate_sha": "0721db852fcbb365e1a8b55895214ecf87f3dc10",
+  "merge_target_branch": "main",
+  "merge_method": "git merge --ff-only in isolated local worktree only",
+  "authorized_actions": [
+    "Accept the independent review VR-024903 as current evidence for ACI-0249",
+    "Authorize a local fast-forward merge to main only in a clean isolated worktree",
+    "Preserve the no-push, no-DNS, no-deploy, no-public-80-443, no-production-enablement constraints",
+    "Record the final owner decision without changing runtime or business data"
+  ],
+  "excluded_authorizations": [
+    "PRODUCTION_ENABLEMENT",
+    "REAL_PATIENT_DATA",
+    "REAL_PROVIDER",
+    "PUSH_AND_DEPLOY",
+    "DNS_CHANGE",
+    "HOST_REBUILD",
+    "PUBLIC_80_443_OPENING"
+  ],
+  "notes": "项目所有者在当前会话明确签发 AP-024901，并授权以本地合入方式继续处理候选 SHA 0721db852fcbb365e1a8b55895214ecf87f3dc10。该授权仅限本地 fast-forward 合入，严禁 push、DNS 变更、部署、生产启用和真实患者访问。VR-024903 为当前唯一有效独立复核结论，且整体仍保持 GO_LIVE_WITHHELD。"
+}
