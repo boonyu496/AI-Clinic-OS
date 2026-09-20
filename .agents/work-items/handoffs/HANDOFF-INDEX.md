@@ -48,7 +48,7 @@
 | ACI-0245 | ACCEPTED            | VR-024501 PASS（antigravity@host）；exact SHA d3c17c4；返修实施 18fa77a；AP-024501 所有者最终验收；医师会签门 BLOCKED；已合入 main 交付基线                                                            |
 | ACI-0246 | ACCEPTED            | VR-024601 PASS（antigravity@host）；exact SHA cb32a4a；实施 e0d9782；AP-024601 所有者最终验收；生产启用 WITHHELD；已合入 main 交付基线                                                                 |
 | ACI-0247 | ACCEPTED            | VR-024701 PASS（antigravity@host）；修复四类质量门禁；所有者最终验收 AP-024701 并授权合入 main；生产启用 WITHHELD                                                                                      |
-| ACI-0248 | ACCEPTED            | VR-024804 PASS；AP-024801 所有者验收合入 `7f37e46c`；2026-09-20 已配置 Swap+Docker CE 基线；未启动业务栈/未改 DNS；不是 PRODUCTION-READY                                                               |
+| ACI-0248 | ACCEPTED            | 软件切片已验收；8104 隧道已启用；HOST_KEY_CONSOLE_VERIFIED；FIREWALL_HOST_CLOSED；IMAGE_DIGEST_HOST_PINNED；COMPOSE_STARTED；EMPTY_SITE_CREATED；SELF_HEAL_UNVERIFIED；不是 PRODUCTION-READY           |
 | ACI-0235 | ACCEPTED            | VR-023503 PASS（antigravity@host）；WP-4.2 诊所自有方剂录入软件切片；所有者最终验收 AP-023501 并授权合入 main；真库交错 UNVERIFIED                                                                     |
 | ACI-0234 | ACCEPTED            | antigravity@host 独立复核 VR-023403 PASS；项目所有者授权 AP-023401；代码 SHA `69226503c95d5105af29221ea7431f531f8bad78` 已合入 main；真实 Postgres 交错 UNVERIFIED；不是 WP-4.2，不是 PRODUCTION-READY |
 

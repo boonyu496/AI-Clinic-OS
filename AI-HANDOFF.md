@@ -7278,3 +7278,159 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   2. 下一步建议推进 N2 阶段中的跨机 autossh 自愈隧道配置与免密公钥交换（依据 `infra/docker/production/cross-host-tunnel.md`）；
   3. 未经另行书面授权严禁 push、改 DNS、启动业务容器或装宝塔。
 - 建议技能：生产装配 runbook、跨机自愈隧道。
+
+## 2026-09-20 09:40 GMT+8 — cursor@host — N2-2 单向 clinic-erp-tunnel（8104 only / GO_LIVE_WITHHELD）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-20 09:40 GMT+8；跨机单向 autossh 已启用。未 push、未改 DNS、未启动 production Compose。绝非 `PRODUCTION-READY`。
+- 任务目标：核验并执行 N2-2。按 `infra/docker/production/cross-host-tunnel.md` 装配，不执行请求中的双向服务与数据库端口转发。
+- 完成结果：
+  1. 核验结论：N2-2 作为下一步正确；`autossh-to-erp.service` / `autossh-to-clinical.service` 以及 3306/5432/8000/6379 互通与目录不符，已拒绝；
+  2. 临床机：专用 `clinic-tunnel` 用户、`/etc/clinic-os/tunnel_ed25519`、`known_hosts`、`tunnel.env`；`clinic-erp-tunnel.service` active/enabled；监听 `127.0.0.1:8104`；
+  3. 经营机：受限 `tunnel` 账号，`authorized_keys` 含 `restrict,port-forwarding,permitopen="127.0.0.1:8104",from="82.156.85.60"`；sshd `PermitOpen 127.0.0.1:8104`；
+  4. 经营机公网 8104/3306/5432/8000/6379 从临床机探测为 CLOSED；SSH 22 OPEN；额外转发 3306 被 `administratively prohibited`；
+  5. `frappe.ping` 因 ERP Compose 未启动而失败，属预期。
+- 变更文件：`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`、`.agents/work-items/handoffs/ACI-0248.md`、`.agents/work-items/handoffs/HANDOFF-INDEX.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md`。未提交。私钥未入库、未写入聊天正文。
+- 实际检查：unit active；loopback 8104 ACCEPT；permitopen 负例 PASS；未创建反向隧道 unit。
+- 数据归属/权限/审计/临床安全影响：未改产品代码。未把 MariaDB/Postgres/Redis 送出经营机/临床机边界。未改 DNS。真实患者 FORBIDDEN。
+- 阻塞或剩余风险：ERP 未监听，ping 未做；防火墙来源收口与生产镜像/env/Compose 仍 WITHHELD。经营机主机键以工作站 known_hosts 与主机公钥 SHA256 交叉核对，控制台指纹核验仍建议补做。
+- 下一步明确动作：须另授才能做防火墙收口、生产镜像 digest、主机 env 或 Compose 启动。未经另授不 push、不改 DNS、不转发数据库端口。
+- 建议技能：生产装配 runbook。
+
+## 2026-09-20 10:10 GMT+8 — cursor@host — N2-2 复核修复（闭环验收仍不通过 / GO_LIVE_WITHHELD）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-20 10:10 GMT+8。复核四条均成立。已改目录与路线图用语。未关闭主机键控制台门禁，未做自愈演练，未 push、未改 DNS。绝非 `PRODUCTION-READY`。
+- 任务目标：审查 N2-2 独立复核是否需要修复，并只修文档/语义漂移。
+- 完成结果：
+  1. 主机键：工作站交叉核对降级为 **MUST 未闭合**，不再写成“建议”；控制台核验仍须所有者完成；
+  2. 目录第 4 节：`ExitOnForwardFailure` 只保证本地转发监听；远端 ERP 未监听时 unit 可保持 active；`tunnel active` ≠ ERP ready；
+  3. 只称 **持久隧道已启用**，**不是** 自愈已验证（未中断 tunnel 会话，Integration 未在场）；
+  4. 同步 `cross-host-tunnel.md` 状态行与 `NEXT-TASK-ROADMAP.md` ACI-0248 行（已重装/已启用 8104；工单 ACCEPTED）。
+- 变更文件：`infra/docker/production/cross-host-tunnel.md`、`docs/governance/NEXT-TASK-ROADMAP.md`、`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`、BOM 测试、交接文件。未提交。
+- 未做：腾讯云控制台指纹核对、sshd 中断自愈演练、防火墙收口、Compose 启动。
+- 数据归属/权限/审计/临床安全影响：未改产品代码或数据归属。真实患者 FORBIDDEN。
+- 阻塞或剩余风险：HOST_KEY_CONSOLE_VERIFY_MUST；SELF_HEAL_UNVERIFIED；经营机 INPUT 仍 ACCEPT，端口不通不是主机防火墙已收口。
+- 下一步明确动作：所有者在控制台核验经营机 SSH 指纹。其后另授防火墙/镜像/env/Compose。未经另授不 push、不改 DNS。
+- 建议技能：生产装配 runbook。
+
+## 2026-09-20 10:16 GMT+8 — cursor@host — N2-2 剩余目录漂移（开始修 / GO_LIVE_WITHHELD）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-20 10:16 GMT+8。复核四条文档修复已齐。未关闭主机键控制台门禁，未做自愈演练，未 push、未改 DNS。绝非 `PRODUCTION-READY`。
+- 任务目标：按「开始修」补齐仍写「全禁 SSH / LIVE_*_WITHHELD」的权威文档。
+- 完成结果：
+  1. `infra/docker/production/README.md` 改为 `TUNNEL_LISTENER_ENABLED / HOST_KEY_CONSOLE_VERIFY_MUST / SELF_HEAL_UNVERIFIED / GO_LIVE_WITHHELD`；不再写本工单未授权 SSH/重装；
+  2. `host-prep-clean-reinstall.md` 改为 `LIVE_REBUILD_DONE / FIREWALL_UNVERIFIED`；区分已执行与须另授；
+  3. `docs/23-PRODUCTION-PLATFORM.md` 与 `docs/README.md` 同步：重装/SSH 隧道已授权执行，push/DNS/Compose 仍锁；
+  4. BOM 测试锁定 README/host-prep 不得回退。`test:production-platform` 18/18 PASS。
+- 变更文件：上述文档 + `beijing-dual-host-production-bom.test.ts` + 交接。未提交。
+- 未做：腾讯云控制台指纹核对、tunnel 会话自愈演练、防火墙收口、Compose 启动。Compose YAML 仍标 `LIVE_ASSEMBLY_WITHHELD`（业务栈未起，正确）。
+- 数据归属/权限/审计/临床安全影响：未改产品代码或数据归属。真实患者 FORBIDDEN。
+- 阻塞或剩余风险：HOST_KEY_CONSOLE_VERIFY_MUST；SELF_HEAL_UNVERIFIED；经营机 INPUT 仍 ACCEPT。
+- 下一步明确动作：所有者在腾讯云控制台核验经营机 SSH 指纹。其后另授防火墙/镜像/env/Compose。如需入库，另授本地 commit；未经另授不 push、不改 DNS。
+- 建议技能：生产装配 runbook。
+
+## 2026-09-20 10:28 GMT+8 — cursor@host — 经营机主机键控制台核验操作说明（门禁仍开）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-20 10:28 GMT+8。只回答所有者操作路径。HOST_KEY_CONSOLE_VERIFY_MUST 仍未闭合。未 SSH、未改主机、未提交。绝非 `PRODUCTION-READY`。
+- 任务目标：说明如何用腾讯云控制台独立通道核验经营机 `154.8.237.187` 的 sshd 主机键指纹。
+- 完成结果：控制台无指纹字段；须用 VNC 或自动化助手免密登录后执行 `ssh-keygen -l -E sha256 -f /etc/ssh/ssh_host_ed25519_key.pub`。OrcaTerm SSH / 工作站 known_hosts 不算闭合。登录密钥对页不是主机键。
+- 变更文件：本交接。未改产品代码。
+- 下一步明确动作：所有者按上述路径核验后回复是否与临床机 `/etc/clinic-os/known_hosts` 一致（只贴 `SHA256:...`，不要贴私钥）。
+- 建议技能：无。
+## 2026-09-20 10:42 GMT+8 — cursor@host — 主机键核验路径纠偏（门禁仍开）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-20 10:42 GMT+8。所有者在经营机 `VM-0-5-debian` 上执行了临床机路径 `/etc/clinic-os/known_hosts`，文件不存在属预期。HOST_KEY_CONSOLE_VERIFY_MUST 仍未闭合。未 SSH、未改主机。绝非 `PRODUCTION-READY`。
+- 任务目标：纠正核验命令：经营机读 `/etc/ssh/ssh_host_ed25519_key.pub`；临床机 `VM-0-10-debian` 再读 `/etc/clinic-os/known_hosts`。
+- 完成结果：只给操作说明。未闭合门禁。
+- 下一步明确动作：所有者在当前经营机控制台会话执行正确命令，再登录临床机比对 `SHA256`。
+- 建议技能：无。
+
+## 2026-09-20 11:25 GMT+8 — cursor@host — 主机键独立通道核验闭合（SELF_HEAL_UNVERIFIED / GO_LIVE_WITHHELD）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-20 11:25 GMT+8。所有者确认两条 `SHA256` 指纹一致。注释不同属预期。`HOST_KEY_CONSOLE_VERIFIED`。未做自愈演练。未 push、未改 DNS。绝非 `PRODUCTION-READY`。
+- 任务目标：解释 `ssh-keygen -l` 注释不是指纹，并记录独立通道比对结果。
+- 完成结果：经营机主机公钥注释 `root@VM-0-5-debian`，临床机 `known_hosts` 注释 `154.8.237.187`；指纹哈希一致即匹配。已同步目录/路线图/BOM 测试。
+- 变更文件：`cross-host-tunnel.md`、`README.md`、`host-prep-clean-reinstall.md`、`NEXT-TASK-ROADMAP.md`、`docs/15`、`docs/23`、BOM 测试、交接。未提交。
+- 数据归属/权限/审计/临床安全影响：未改产品代码。真实患者 FORBIDDEN。
+- 阻塞或剩余风险：SELF_HEAL_UNVERIFIED；防火墙未收口；Compose 未起。
+- 下一步明确动作：另授防火墙/镜像/env/Compose；自愈演练须另授且不得锁死 root SSH。未经另授不 push、不改 DNS。
+- 建议技能：生产装配 runbook。
+
+## 2026-09-20 11:46 GMT+8 — cursor@host — 防火墙收口 + 主机 env；Compose 因无 digest 失败关闭（GO_LIVE_WITHHELD）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-20 11:46 GMT+8。`FIREWALL_HOST_CLOSED` / `HOST_ENV_SEEDED` / `IMAGE_DIGEST_UNAVAILABLE` / `COMPOSE_FAIL_CLOSED`。未改 DNS、未 push、未开 80/443、未装宝塔。绝非 `PRODUCTION-READY`。
+- 任务目标：按所有者授权执行防火墙收口、镜像 digest、主机 env、Compose。
+- 完成结果：
+  1. 两台主机 iptables `CLINIC-OS-INPUT` + systemd `clinic-os-firewall.service`：22 来源受限；经营机另放行临床机 22 以保隧道；未开 80/443；
+  2. 主机 env 与临床机 Postgres TLS（SAN `integration-postgres`）已生成，权限收紧，未回传仓库、未写入聊天；
+  3. 仓库无 CI 发布的 production Integration / ERPNext+Marley `@sha256:` digest。未使用 lab/cloud-test 镜像；
+  4. `docker compose config` 失败关闭（经营机缺 `PROD_ERPNEXT_IMAGE`；临床机缺 digest 与 ERP 映射/API 键）。`docker ps` 为空。
+- 变更文件：生产目录状态、路线图、docs/15、docs/23、BOM 测试、交接。未提交。
+- 实际检查：`test:production-platform` 18/18 PASS；两台 SSH 收口后仍可重连；隧道 unit active；无宝塔。
+- 数据归属/权限/审计/临床安全影响：未改产品代码。真实患者 FORBIDDEN。未把数据库端口送出公网。
+- 阻塞或剩余风险：SELF_HEAL_UNVERIFIED；生产镜像未发布；云控制台安全组/轻量防火墙未在本轮核对；临床机 ERP API 键须等空站点。
+- 下一步明确动作：发布流水线产出 production 镜像 digest 并写入主机 env 后，再起经营机 Compose → 空站点 → 临床机 Compose。未经另授不 push、不改 DNS、不开放 80/443。
+- 建议技能：生产镜像发布 runbook。
+
+## 2026-09-20 12:00 GMT+8 — antigravity@host — 防火墙/主机env/失败关闭实机复核与下一步判定（CONFIRMED / GO_LIVE_WITHHELD）
+
+- 执行 AI 身份：`antigravity@host`
+- 更新时间与状态：2026-09-20 12:00 GMT+8；`FIREWALL_CLOSED` / `HOST_ENV_SEEDED` / `COMPOSE_FAIL_CLOSED_CONFIRMED` / `GO_LIVE_WITHHELD`。实机独立复核全绿，下一步拓扑确认。未 push、未改 DNS、未启动容器。绝非 `PRODUCTION-READY`。
+- 任务目标：对防火墙收口、主机 env 权限及证书 SAN、跨机 8104 隧道状态、Compose 未启动之“失败关闭（Fail-closed）”事实及下一步推进拓扑进行独立实机复核与判定。
+- 完成结果：
+  1. 防火墙收口实测 PASS：两台主机 `clinic-os-firewall.service` 均处于 active 状态；`CLINIC-OS-INPUT` 链仅放行指定来源 IP 访问 22；经营机额外放行临床机（82.156.85.60/32）访问 22，确保 8104 隧道不被阻断；公网 80/443 及数据库端口均 DROP；
+  2. 主机 env 与 TLS 证书实测 PASS：`/etc/clinic-os/clinical.env` 与 `operations.env` 权限均为 `600`（`root:root`）；临床机 Postgres TLS 证书 `/etc/clinic-os/postgres-tls/tls.crt` 的 SAN 明确包含 `DNS:integration-postgres`；无私钥或真实凭证泄漏；
+  3. 跨机隧道实测 PASS：临床机 `clinic-erp-tunnel.service` active，`127.0.0.1:8104` 持续监听；
+  4. 失败关闭（Fail-closed）事实确认 PASS：现场实机执行 `docker compose config` 验证，经营机因缺失 `PROD_ERPNEXT_IMAGE` 失败关闭，临床机因缺失 `PROD_INTEGRATION_IMAGE` 及 ERP 凭据/站点映射键失败关闭；两台主机 `docker ps -a` 严格为空，未降级或使用任何测试镜像偷跑；
+  5. 下一步推进拓扑判定 CORRECT：先经 CI/发布流水线构建 Integration 与 ERPNext/Marley 生产镜像并锁定 `@sha256:` digest -> 回填主机 env -> 启动经营机 Compose -> 初始化空站点并获取 ERP API Key/Secret -> 回填临床机 env -> 启动临床机 Compose。
+- 实际检查：两台主机直接 SSH 取证全部 PASS，`corepack pnpm run test:production-platform` 18/18 PASS。
+- 数据归属/权限/审计/临床安全影响：未改业务代码与数据归属。真实患者 FORBIDDEN，未把数据库端口暴露公网，DNS/真实密钥/业务容器启动均 WITHHELD。
+- 阻塞或剩余风险：CI 发布流水线未产出生产镜像 digest；跨机隧道自愈演练未完成（SELF_HEAL_UNVERIFIED）；空站点未建；云控制台外层安全组未在本次对账；GO_LIVE_WITHHELD。
+- 下一步明确动作：
+  1. 发布流水线产出带 sha256 digest 的 production 镜像；
+  2. 将镜像 digest 写入主机 env；
+  3. 待所有者授权后按拓扑顺序启动经营机 Compose → 创建空站点获取凭据 → 配置临床机 env → 启动临床机 Compose；
+  4. 未经另行书面授权严禁 push、改 DNS、开放 80/443 或装宝塔。
+- 建议技能：生产镜像发布流水线、Docker Compose 生产编排。
+
+## 2026-09-20 13:10 GMT+8 — cursor@host — 主机侧镜像 digest + 经营机空站点 + 临床机 Compose（GO_LIVE_WITHHELD）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-20 13:10 GMT+8。`IMAGE_DIGEST_HOST_PINNED` / `COMPOSE_STARTED` / `EMPTY_SITE_CREATED` / `SELF_HEAL_UNVERIFIED` / `GO_LIVE_WITHHELD`。未 push、未改 DNS、未开 80/443。绝非 `PRODUCTION-READY`。高风险装配由其他 AI 独立复审，实施者不得自验收。
+- 任务目标：先产出 Integration 与 ERPNext/Marley `@sha256:` digest 写入主机 env，再按经营机 Compose → 空站点 → 临床机 Compose 顺序启动。
+- 完成结果：
+  1. 工作站无 Docker。北京主机访问 Docker Hub / GitHub 超时；已配腾讯云 `registry-mirrors`。Marley `v16.5.1` commit `fe0af928` 在工作站检出后拷入经营机构建上下文，未入库。
+  2. 临床机 Integration：`clinic-os/production-integration:v0.2.0@sha256:fdad548d1de2a1a0157ca1a178caa91852e7950c533448d112f248020a6c065e`。
+  3. 经营机 ERPNext+Marley：官方 `frappe/erpnext:v16.32.0@sha256:481168fa7ba34bb9803e80139dff6df80bc161352cc7b478ae90b0c0da814f90` 加 healthcare 层 `clinic-os/production-erpnext-marley:v16.32.0-marley-16.5.1@sha256:2d04aabdd8b622f6bf3db808356c55c6b870b3bf7a66c2958cfe372341ebbbf0`。含 `nginx-entrypoint.sh`。未用 lab/cloud-test Dockerfile。
+  4. 经营机空站点 `erp.internal` 已装 erpnext+healthcare。公司 `Clinic` / 客户 `Walk-in`，**不是** `AI Clinic Synthetic`。API 键写入主机 mapping，未回传仓库、未写入聊天。
+  5. 经营机 `127.0.0.1:8104` `Host: erp.internal` `frappe.ping` → pong；临床机经隧道同端口同样 pong。
+  6. 临床机 Compose 已起：Integration `/health/live` 为 ok；Medplum/Dex/Postgres 在跑。Medplum 超级管理员 Client ID 须为 UUID（示例占位名会导致 `Invalid id`）。Postgres TLS 目录须 0755、私钥 0600 uid 70。
+- 变更文件：`infra/docker/production/Dockerfile.integration`、`Dockerfile.erpnext`、`register-healthcare.py`、`release-production-images.md`、compose `pull_policy: never`、BOM 校验/测试、README/host-prep/docs/23/路线图/工单交接。未提交。
+- 实际检查：`test:production-platform` 18/18 PASS。未跑产品 E2E、未跑自愈演练、未做云控制台安全组对账。
+- 数据归属/权限/审计/临床安全影响：未改临床产品规则。真实患者 FORBIDDEN。ERP 仍只经 8104 回环。IAM 仍为 `production_verified`；Dex issuer 的公网 DNS 未授。
+- 阻塞或剩余风险：默认仓库是 `Goods In Transit - CLN` 而非 Stores，发药路径可能不对仓；Marley desk 资源未在镜像内 `bench build`；2C4G 可能 OOM；SELF_HEAL_UNVERIFIED；无公网 TLS。
+- 下一步明确动作：其他 AI 独立复审本轮主机装配。未经另授不 push、不改 DNS、不开放 80/443、不做自愈演练（不得停全部 sshd）。可选：另授本地 commit 未提交的 Dockerfile/文档。
+- 建议技能：生产装配独立复核。
+## 2026-09-20 13:28 GMT+8 — antigravity@host — 北京双机装配独立实机复核与仓库修复（LIVE_ASSEMBLY_VERIFIED / WAREHOUSE_ALIGNED / GO_LIVE_WITHHELD）
+
+- 执行 AI 身份：`antigravity@host`
+- 更新时间与状态：2026-09-20 13:28 GMT+8；`LIVE_ASSEMBLY_VERIFIED` / `WAREHOUSE_ALIGNED` / `SELF_HEAL_UNVERIFIED` / `GO_LIVE_WITHHELD`。实机独立复核全绿，仓库对齐已执行。未 push、未改 DNS、未开 80/443。绝非 `PRODUCTION-READY`，绝非 T-06 完成。
+- 任务目标：对实施者 `cursor@host` 启动的双机装配（镜像 digest、空站点、临床 Compose）执行独立实机复核，并推进锁定中可执行项（将对错的发药仓库修复为实际库房 `Stores - CLN`）。
+- 完成结果：
+  1. 镜像 Digest 实测 PASS：临床机 Integration 为 `clinic-os/production-integration:v0.2.0@sha256:fdad548d1de2a1a0157ca1a178caa91852e7950c533448d112f248020a6c065e`；经营机 ERPNext/Marley 为 `clinic-os/production-erpnext-marley:v16.32.0-marley-16.5.1@sha256:2d04aabdd8b622f6bf3db808356c55c6b870b3bf7a66c2958cfe372341ebbbf0`（基于官方 `frappe/erpnext:v16.32.0` 与 Marley `fe0af928`，未用 lab 镜像）；
+  2. 经营机运行与空站点实测 PASS：9 容器健康，仅绑 `127.0.0.1:8104`；`Host: erp.internal` `frappe.ping` 返回 pong；空站点装载 `erpnext` + `healthcare`；公司 `Clinic`、客户 `Walk-in`、Stock Settings 默认库房为 `Stores - CLN`；API 键未入库；
+  3. 临床机运行与跨机隧道实测 PASS：6 容器健康，仅绑 `127.0.0.1:3001` 与 `127.0.0.1:5556`；Integration `/health/live` 为 ok，`/health/ready` 7 项检查全绿；回环 8104 跨机隧道 `frappe.ping` 返回 pong；Medplum Client ID 为有效 UUID；Postgres TLS 目录 0755、私钥 0600 uid 70；
+  4. 防火墙收口实测 PASS：两台主机 `CLINIC-OS-INPUT` 均 active，仅放行工作站 22（经营机另放行临床机 22 用于隧道），未开 80/443，数据库端口均不暴露；
+  5. 锁定项执行已完成：将临床机 `/etc/clinic-os/clinical.env` 与 `erpnext-mapping.env` 中的 `ERPNEXT_WAREHOUSE` 从在途仓（`Goods In Transit - CLN`）纠正为实际库房（`Stores - CLN`），安全重建 Integration 容器，实机确认生效且健康检查 PASS。
+- 变更文件：`.agents/work-items/validation-reports/ACI-0248-independent-review-live-assembly.md` 与 `.json`；`.agents/work-items/handoffs/ACI-0248.md`；`AI-HANDOFF.md`；`AI-ONDUTY.md`；`C:\Temp\ai-clinic-os-handoff.md`。主机配置：临床机 env 仓库纠正。未触碰业务产品代码。
+- 实际检查：两台主机直接 SSH 取证验证全部 PASS；`corepack pnpm run test:production-platform` 18/18 PASS；`node infra/docker/production/validate-production-bom.mjs` PASS；`git diff --check` PASS；Prettier 格式检查 PASS。
+- 数据归属/权限/审计/临床安全影响：未改业务产品代码与数据归属。修正发药路径库房指向，避免发药时扣减在途仓（Goods In Transit）引发账实不符。真实患者 FORBIDDEN，公网端口与 DNS 严格保持锁定。
+- 阻塞或剩余风险：SELF_HEAL_UNVERIFIED；Marley desk 资源未在镜像内 build（不影响 REST API）；2C4G OOM 风险；未 push、未改 DNS、未开放 80/443；绝非 `PRODUCTION-READY`。
+- 下一步明确动作：由项目所有者审阅本轮独立复核与装配结果；如需入库本地物料，另行书面授权本地 commit；未经另授严禁 push、改 DNS、开放 80/443 或停掉经营机全部 sshd。
+- 建议技能：生产装配独立复核、Docker Compose 生产运维。

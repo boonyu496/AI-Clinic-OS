@@ -84,6 +84,9 @@ export function validateProductionBomFiles(files) {
     "clinic-erp-tunnel.service.example",
     "tunnel.env.example",
     "init/00-create-dex-database.sh",
+    "Dockerfile.integration",
+    "Dockerfile.erpnext",
+    "register-healthcare.py",
   ]) {
     invariant(Boolean(files[name]), `Missing production BOM file: ${name}`);
   }
@@ -99,10 +102,39 @@ export function validateProductionBomFiles(files) {
     "Clinical Compose must require a production Integration image",
   );
   invariant(
+    files["Dockerfile.integration"].includes("filter @ai-clinic/integration") &&
+      files["Dockerfile.integration"].includes("deploy --prod"),
+    "Production Integration Dockerfile must build and deploy the Integration package",
+  );
+  invariant(
+    !files["Dockerfile.integration"].includes("seed-cloud-test-practitioner"),
+    "Production Integration image must not include cloud-test seed scripts",
+  );
+  invariant(
+    files["Dockerfile.erpnext"].includes("frappe/erpnext:v16.32.0"),
+    "Production ERP image must start from official frappe/erpnext v16.32.0",
+  );
+  invariant(
+    files["Dockerfile.erpnext"].includes("apps/healthcare") &&
+      files["Dockerfile.erpnext"].includes(
+        "pip install --quiet -e apps/healthcare",
+      ),
+    "Production ERP image must include Marley",
+  );
+  invariant(
+    !files["Dockerfile.erpnext"].includes("erpnext-lab-entrypoint"),
+    "Production ERP image must not use the lab entrypoint",
+  );
+  invariant(
     operations.includes(
       "image: ${PROD_ERPNEXT_IMAGE:?PROD_ERPNEXT_IMAGE must be pinned by digest}",
     ),
     "Operations Compose must require a production ERPNext/Marley image",
+  );
+  invariant(
+    clinical.includes("pull_policy: never") &&
+      operations.includes("pull_policy: never"),
+    "Host-built production images must not be pulled from a public registry",
   );
 
   for (const service of [

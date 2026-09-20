@@ -1,0 +1,16 @@
+# Production Frappe + ERPNext + Marley image.
+# Base is the official frappe/erpnext multi-process image (nginx-entrypoint.sh).
+# Not the synthetic lab image. Does not create a site at build time.
+# Official image already includes git. Marley is copied at the pinned commit
+# because Beijing hosts cannot reach GitHub. Skip `bench build --app healthcare`
+# here: Marley patient_portal Rollup needs a live site `common_site_config.json`.
+# Site assets can be built after empty-site creation if the desk UI is required.
+ARG ERPNEXT_BASE=frappe/erpnext:v16.32.0
+FROM ${ERPNEXT_BASE}
+
+USER frappe
+WORKDIR /home/frappe/frappe-bench
+COPY --chown=frappe:frappe register-healthcare.py /tmp/register-healthcare.py
+COPY --chown=frappe:frappe marley /home/frappe/frappe-bench/apps/healthcare
+RUN ./env/bin/python /tmp/register-healthcare.py \
+  && ./env/bin/pip install --quiet -e apps/healthcare

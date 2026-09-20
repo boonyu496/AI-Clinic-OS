@@ -1,0 +1,87 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-024805",
+  "work_item_id": "ACI-0248",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "LIVE_HOST_INSPECTION",
+  "commit_or_tree_ref": "d1576137c229ad7720b6eb1525e02bd8a60c611e (uncommitted assembly updates)",
+  "verifications": [
+    {
+      "target": "82.156.85.60 (clinical)",
+      "check": "Integration Image Digest",
+      "expected": "clinic-os/production-integration:v0.2.0@sha256:fdad548d1de2a1a0157ca1a178caa91852e7950c533448d112f248020a6c065e",
+      "status": "PASS"
+    },
+    {
+      "target": "154.8.237.187 (operations)",
+      "check": "ERPNext Marley Image Digest",
+      "expected": "clinic-os/production-erpnext-marley:v16.32.0-marley-16.5.1@sha256:2d04aabdd8b622f6bf3db808356c55c6b870b3bf7a66c2958cfe372341ebbbf0",
+      "status": "PASS"
+    },
+    {
+      "target": "154.8.237.187 (operations)",
+      "check": "Frappe Ping Host: erp.internal",
+      "expected": "{\"message\":\"pong\"}",
+      "status": "PASS"
+    },
+    {
+      "target": "154.8.237.187 (operations)",
+      "check": "Empty Site Master Data",
+      "expected": "Company: Clinic (CLN), Customer: Walk-in, default_warehouse: Stores - CLN",
+      "status": "PASS"
+    },
+    {
+      "target": "82.156.85.60 (clinical)",
+      "check": "Integration Health",
+      "expected": "/health/live ok, /health/ready ok (7 checks passed)",
+      "status": "PASS"
+    },
+    {
+      "target": "82.156.85.60 (clinical)",
+      "check": "Cross-host tunnel to 8104",
+      "expected": "{\"message\":\"pong\"}",
+      "status": "PASS"
+    },
+    {
+      "target": "82.156.85.60 (clinical)",
+      "check": "Medplum Client ID UUID format",
+      "expected": "36-char valid UUID",
+      "status": "PASS"
+    },
+    {
+      "target": "82.156.85.60 (clinical)",
+      "check": "Postgres TLS Permissions",
+      "expected": "dir 0755, tls.key 0600 uid 70 gid 70",
+      "status": "PASS"
+    },
+    {
+      "target": "Both hosts",
+      "check": "Firewall CLINIC-OS-INPUT",
+      "expected": "active, no 80/443, no public db ports",
+      "status": "PASS"
+    },
+    {
+      "target": "82.156.85.60 (clinical)",
+      "check": "Warehouse Mapping Fix",
+      "expected": "ERPNEXT_WAREHOUSE updated from Goods In Transit - CLN to Stores - CLN and verified in container",
+      "status": "PASS"
+    }
+  ],
+  "overall_status": "PASS",
+  "conclusion": "LIVE_ASSEMBLY_VERIFIED / WAREHOUSE_ALIGNED / GO_LIVE_WITHHELD",
+  "remaining_risks": [
+    "GO_LIVE_WITHHELD",
+    "SELF_HEAL_UNVERIFIED",
+    "NO_PUBLIC_DNS_OR_PORTS_80_443",
+    "MARLEY_DESK_ASSETS_UNBUILT",
+    "2C4G_OOM_RISK"
+  ]
+}

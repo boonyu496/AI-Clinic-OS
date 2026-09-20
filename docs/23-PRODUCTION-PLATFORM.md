@@ -20,7 +20,7 @@
 
 | 物料            | 路径                                                          | 说明                                                                       |
 | --------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| 目录说明        | `infra/docker/production/README.md`                           | 双机分工、硬红线、未授权不得执行                                           |
+| 目录说明        | `infra/docker/production/README.md`                           | 双机分工、硬红线；主机侧部分步骤已授权执行                                 |
 | 临床机 Compose  | `infra/docker/production/compose.clinical.yml`                | Doctor Web 静态站由主机 Nginx 提供；Integration/Medplum/Dex/Postgres/Redis |
 | 经营机 Compose  | `infra/docker/production/compose.operations.yml`              | ERPNext/Marley 多进程拓扑 + MariaDB/Redis；端口仅 `127.0.0.1:8104`         |
 | 环境变量占位    | `clinical.env.example` / `operations.env.example`             | 空密钥；必需变量缺失时 Compose 配置失败，填好文件禁止提交                  |
@@ -31,7 +31,9 @@
 | 主机 Nginx 示例 | `infra/docker/production/nginx.clinic.boonai.cn.conf.example` | TLS 1.2/1.3；证书来自 runtime secrets；DNS 仍锁闭                          |
 | 物料自检        | `infra/docker/production/validate-production-bom.mjs`         | 拒绝 lab 运行物、缺失接线、非回环端口与仓库内密钥夹具                      |
 
-未获另行授权前：不得 SSH 两台主机、不得在控制台重装、不得 `git push`、不得改 DNS、不得导入真实患者。
+已获授权并执行（2026-09-20）：控制台 Debian 12 重装、Swap/Docker、单向 8104 隧道、主机防火墙收口、主机 env、主机侧镜像 digest、经营机 Compose、空站点 `erp.internal`、临床机 Compose。未开 80/443。
+
+仍未获另行授权：`git push`、改 DNS、开放 80/443、导入真实患者。主机键独立通道核验已闭合（`HOST_KEY_CONSOLE_VERIFIED`）。这不是 `PRODUCTION-READY`。
 
 ## 3. 如何自检
 

@@ -8,6 +8,7 @@ name: clinic-os-production-operations
 
 x-erpnext-runtime: &erpnext-runtime
   image: ${PROD_ERPNEXT_IMAGE:?PROD_ERPNEXT_IMAGE must be pinned by digest}
+  pull_policy: never
   restart: unless-stopped
   volumes:
     - prod-operations-erpnext-sites:/home/frappe/frappe-bench/sites
@@ -95,6 +96,7 @@ services:
 
   erpnext-configurator:
     image: ${PROD_ERPNEXT_IMAGE:?PROD_ERPNEXT_IMAGE must be pinned by digest}
+    pull_policy: never
     depends_on:
       mariadb:
         condition: service_healthy

@@ -1,6 +1,7 @@
 # 跨机自愈加密通道（ACI-0248）
 
-状态：`DRAFT / TUNNEL_CATALOG_ONLY / LIVE_ASSEMBLY_WITHHELD`
+状态：`DRAFT / TUNNEL_LISTENER_ENABLED / HOST_KEY_CONSOLE_VERIFIED / SELF_HEAL_UNVERIFIED / GO_LIVE_WITHHELD`
+证据上限：主机侧 **持久隧道已启用**（临床机 `127.0.0.1:8104` 本地转发已建立）。**不是** 自愈已验证、**不是** ERP ready、**不是** `INTEGRATION-VERIFIED`、**不是** `PRODUCTION-READY`。
 临床机 Integration 访问经营机 ERPNext 的唯一规划路径：由 `systemd` 托管的非交互 autossh 本地转发，把经营机 `127.0.0.1:8104` 映射到临床机 `127.0.0.1:8104`。经营机 ERP、MariaDB 和 Redis 不绑定公网。
 
 禁止：临时手工 `ssh -L`、关闭主机密钥校验、口令登录、开放公网 8104/3306、把隧道私钥提交到 Git。
@@ -29,7 +30,11 @@ Integration container
 | `known_hosts`    | `0644`     | 经营机 SSH 主机公钥；指纹须与云控制台/第二可信通道核对      |
 | systemd unit     | root-owned | 复制 `clinic-erp-tunnel.service.example` 后再由人类批准启用 |
 
-`known_hosts` 不得只靠当前网络会话盲信。可采集候选主机键，但启用前必须用腾讯云控制台或另一可信通道核对指纹。
+`known_hosts` **MUST NOT** 只靠当前网络会话盲信。可采集候选主机键，但 **启用前 MUST** 用腾讯云控制台或另一独立可信通道核对指纹，并把核对结果记入交接。工作站 `known_hosts` 与同一次 SSH 读到的主机公钥交叉比对 **不算** 闭合该门禁。
+
+`ssh-keygen -l` 输出是：位数 `SHA256:`指纹 注释 `(算法)`。**只比指纹**。注释是标签：主机公钥文件常为 `root@主机名`，`known_hosts` 常为 IP；注释不同是预期，不算不匹配。
+
+2026-09-20 所有者独立通道核验：经营机 `/etc/ssh/ssh_host_ed25519_key.pub` 与临床机 `/etc/clinic-os/known_hosts` 的 ED25519 `SHA256` 指纹一致；注释分别为 `root@VM-0-5-debian` 与 `154.8.237.187`。状态：`HOST_KEY_CONSOLE_VERIFIED`。这 **不是** 自愈已验证，也 **不是** 隧道闭环验收通过。
 
 ## 3. 经营机最小转发账号
 
@@ -53,15 +58,21 @@ sshd 对该账号保持口令登录关闭，并限制来源为临床机公网地
 - `Restart=always`
 - 启动前检查私钥和 `known_hosts` 非空
 
-`OPERATIONS_HOST` 缺失、私钥/主机键缺失、远端 8104 不可达或转发建立失败时，unit 必须保持失败并重试；Integration 的 ERP writer 同时保持失败关闭，不得伪造库存、收费或对账成功。
+语义必须分开，禁止把 `systemctl is-active` 当成 ERP 可用：
 
-## 5. 装配后验证（另行部署授权后）
+- `OPERATIONS_HOST` 缺失、私钥/`known_hosts` 缺失、SSH 会话建立失败，或**本机** `127.0.0.1:8104` 转发监听未能建立时，unit **MUST** 失败并按 `Restart=always` 重试。`ExitOnForwardFailure=yes` 只覆盖这一层。
+- 远端 ERP 进程未监听 `127.0.0.1:8104` 时，autossh unit **可以保持 active**（本地转发口已占用）。此时临床机回环 8104 可被连上，随后通道被对端重置；`frappe.ping` 失败。这 **不是** unit 故障，也 **不是** ERP ready。
+- Integration 的 ERP writer **MUST** 在 ERP 不可达时失败关闭，不得因 tunnel unit active 而伪造库存、收费或对账成功。
+
+## 5. 装配后验证
+
+所有者已授权 N2-2 主机侧装配后，可执行 1–3 与 5。第 4、6 步仍须 ERP/Integration 在场，且第 6 步须另授；**不得**为演练而长时间停掉经营机整段 `sshd`（会锁死运维登录）。
 
 1. `systemd-analyze verify /etc/systemd/system/clinic-erp-tunnel.service`
 2. `systemctl enable --now clinic-erp-tunnel.service`
-3. `systemctl is-active clinic-erp-tunnel.service`
-4. 在临床机只读请求 `http://127.0.0.1:8104/api/method/frappe.ping`
-5. 确认经营机公网 8104/3306 不可达
-6. 主动停止经营机 SSH，确认 unit 自动重连且 Integration 报依赖不可用，不产生写入成功回执
+3. `systemctl is-active clinic-erp-tunnel.service` — 只证明持久转发已启用，不证明自愈，不证明 ERP ready
+4. 经营机 ERP 监听后，在临床机只读请求 `http://127.0.0.1:8104/api/method/frappe.ping`
+5. 确认经营机公网 8104/3306 不可达。公网不通若仅因无监听或云侧边界，**不算**主机防火墙已收口
+6. 自愈演练（另授）：中断 **tunnel 会话**（不要关死 root SSH），确认 unit 自动重连；Integration 报依赖不可用且不产生写入成功回执。`NRestarts=0` 时只能写 **持久隧道已启用**，不得写 **自愈已验证**
 
-未获另行部署授权前，不执行上述命令，不 SSH 两台主机。
+未获对应步骤授权前，不执行该步骤，不改 DNS，不启动业务 Compose。

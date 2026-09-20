@@ -29,6 +29,10 @@ describe("ACI-0248 Beijing dual-host production BOM files", () => {
         "host-prep-clean-reinstall.md",
         "cross-host-tunnel.md",
         "staff-identity-plan.md",
+        "Dockerfile.integration",
+        "Dockerfile.erpnext",
+        "release-production-images.md",
+        "register-healthcare.py",
       ]),
     );
 
@@ -67,7 +71,8 @@ describe("ACI-0248 Beijing dual-host production BOM files", () => {
     expect(operations).toContain("erpnext-queue-short:");
     expect(operations).toContain("erpnext-queue-long:");
     expect(operations).toContain("erpnext-scheduler:");
-    expect(operations).toContain("Not PRODUCTION-READY");
+    expect(clinical).toContain("pull_policy: never");
+    expect(operations).toContain("pull_policy: never");
   });
 
   it("requires console Debian 12 reinstall, swap sizes, and a self-healing tunnel", () => {
@@ -76,14 +81,32 @@ describe("ACI-0248 Beijing dual-host production BOM files", () => {
     const identity = readProduction("staff-identity-plan.md");
     const dex = readProduction("dex.yaml.example");
     const env = readProduction("clinical.env.example");
+    const readme = readProduction("README.md");
+
+    expect(readme).toContain("HOST_KEY_CONSOLE_VERIFIED");
+    expect(readme).not.toContain("HOST_KEY_CONSOLE_VERIFY_MUST");
+    expect(readme).toContain("FIREWALL_HOST_CLOSED");
+    expect(readme).toContain("IMAGE_DIGEST_HOST_PINNED");
+    expect(readme).toContain("COMPOSE_STARTED");
+    expect(readme).not.toContain("LIVE_ASSEMBLY_WITHHELD");
+    expect(readme).not.toContain("本工单 **未授权** SSH、重装");
 
     expect(prep).toContain("Debian 12");
     expect(prep).toContain("8 GiB");
     expect(prep).toContain("4 GiB");
     expect(prep).toContain("宝塔");
+    expect(prep).toContain("FIREWALL_HOST_CLOSED");
+    expect(prep).toContain("IMAGE_DIGEST_HOST_PINNED");
+    expect(prep).not.toContain("LIVE_REBUILD_WITHHELD");
+    expect(prep).not.toContain("本工单实施者 **MUST NOT** SSH 这两台主机");
     expect(tunnel).toContain("Restart=always");
     expect(tunnel).toContain("127.0.0.1:8104");
     expect(tunnel).toContain("手工");
+    expect(tunnel).toContain("HOST_KEY_CONSOLE_VERIFIED");
+    expect(tunnel).not.toContain("HOST_KEY_CONSOLE_VERIFY_MUST");
+    expect(tunnel).toContain("ERP ready");
+    expect(tunnel).toContain("持久隧道已启用");
+    expect(tunnel).toContain("SELF_HEAL_UNVERIFIED");
     expect(identity).toContain("TOTP");
     expect(identity).toContain("physician-01@clinic.local");
     expect(identity).toContain("不得");

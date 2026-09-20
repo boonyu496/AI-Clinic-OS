@@ -168,6 +168,7 @@ services:
 
   integration:
     image: ${PROD_INTEGRATION_IMAGE:?PROD_INTEGRATION_IMAGE must be pinned by digest}
+    pull_policy: never
     depends_on:
       integration-postgres:
         condition: service_healthy
