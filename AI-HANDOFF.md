@@ -7892,3 +7892,29 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：新 exact SHA 尚待非 `codex@host` 独立复核；真实 PostgreSQL、部署和部署后浏览器 P0 仍未验证。
 - 下一步明确动作：由非 `codex@host` 在干净隔离工作树复核本条所在新候选提交；不得 push 或部署。
 - 建议技能：独立复核协议、Prettier 格式门禁。
+
+## 2026-09-20 22:31 GMT+8 — cursor@host — ACI-0250 exact SHA 独立复核 PASS（VR-025002）
+
+- 执行 AI 身份：`cursor@host`（非实施者；实施者为 `codex@host`）
+- 更新时间与状态：2026-09-20 22:31 GMT+8；`PASS / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：对 exact SHA `44fc8be9f5b9dd40eb1d50be0a7e5e259b7169b7`（父提交 `c977a6f8913c661ed5e162505426abb0e2446697`）做七步法隔离独立复核。
+- 完成结果：VR-025001 的两处 Prettier 阻断已关闭。相对父提交无 Integration 产品代码变化；MFA `mfaVerifiedAt < issuedAt` 未放宽。隔离 prettier、`git diff --check`、治理、聚焦回归 35 passed / 11 skipped、Integration 1434 passed / 36 skipped、typecheck/build 全部通过。判定 `PASS / AWAITING_HUMAN_GATE`。未 merge、未 push、未部署。
+- 变更文件：新增 `.agents/work-items/validation-reports/ACI-0250-independent-review-44fc8be.md` 与 `.json`（VR-025002）；更新 `AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查：隔离 `corepack pnpm install --frozen-lockfile`；SHA/父提交/路径；相对父提交产品 diff 为空；P1 两文件与全候选集 prettier；治理四检；staff-identity 回归；Integration 全量；typecheck；build。真实 PostgreSQL 仍 skip。
+- 数据归属/权限/审计/临床安全影响：复核只读候选代码与测试；未改 Medplum/ERPNext、角色、资格、TOTP、live session、DNS 或公网端口。
+- 阻塞或剩余风险：真库/部署/登录后 P0 浏览器仍 UNVERIFIED；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：项目所有者审阅 VR-025002，决定是否对软件切片做最终验收。部署、push、公网 DNS/80/443 必须另行授权；实施者不得自验收。
+- 建议技能：所有者人类门禁；部署授权若批准后再用独立复核协议与 Playwright secret-safe。
+
+## 2026-09-20 22:36 GMT+8 — cursor@host — AP-025001 所有者验收合入（本地 main，未 push）
+
+- 执行 AI 身份：`cursor@host`（记录书记员；实施者 `codex@host`；复核者 `cursor@host`；批准者 `project_owner@ai-clinic-os`）
+- 更新时间与状态：2026-09-20 22:36 GMT+8；`ACCEPTED / LOCAL_MAIN / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：按所有者「授权验收合入」登记 AP-025001，将 ACI-0250 软件切片标为已验收，并确认候选 SHA 已在本地 `main`。
+- 完成结果：签发 `.agents/work-items/approvals/ACI-0250-owner-final-acceptance.json`。工单 `ACCEPTED`，引用 VR-025002。候选 SHA `44fc8be9f5b9dd40eb1d50be0a7e5e259b7169b7` 已是本地 `main` 祖先。未 push、未部署、未改 DNS、未开放公网 80/443。
+- 变更文件：AP-025001、VR-025002 报告、ACI-0250 WorkItem/handoff/index、`docs/governance/NEXT-TASK-ROADMAP.md`、`AI-ONDUTY.md`、`AI-HANDOFF.md`。
+- 实际检查：`check-work-items`、`check-handoffs`、prettier 与 `git diff --check` 在提交前复跑。未重跑 Integration 测试。
+- 数据归属/权限/审计/临床安全影响：仅治理记录；未改产品代码、角色、资格、TOTP、live session、患者数据或运行配置。
+- 阻塞或剩余风险：真实 PostgreSQL、部署、登录后浏览器 P0 仍 UNVERIFIED；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：部署与登录后 P0 浏览器重试必须由所有者另行授权；禁止自行 push。
+- 建议技能：生产上线助手；Playwright secret-safe 浏览器自动化。

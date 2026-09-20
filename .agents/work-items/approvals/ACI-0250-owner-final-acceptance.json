@@ -1,0 +1,32 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "AP-025001",
+  "work_item_id": "ACI-0250",
+  "task_request_id": "TR-0250",
+  "validation_report_id": "VR-025002",
+  "approver_principal": "project_owner@ai-clinic-os",
+  "approval_timestamp": "2026-09-20T22:34:00+08:00",
+  "decision": "ACCEPTED",
+  "recorded_by": "cursor@host",
+  "authorization_scope": "LOCAL_MERGE_AUTHORIZATION_ONLY",
+  "candidate_sha": "44fc8be9f5b9dd40eb1d50be0a7e5e259b7169b7",
+  "merge_target_branch": "main",
+  "merge_method": "candidate SHA already present as local main HEAD; record owner acceptance commit on main only",
+  "authorized_actions": [
+    "Accept independent review VR-025002 as current evidence for ACI-0250",
+    "Mark WorkItem ACI-0250 ACCEPTED",
+    "Record the owner decision on local main without rewriting product code",
+    "Preserve no-push, no-DNS, no-deploy, no-public-80-443, no-production-enablement constraints"
+  ],
+  "excluded_authorizations": [
+    "PRODUCTION_ENABLEMENT",
+    "REAL_PATIENT_DATA",
+    "REAL_PROVIDER",
+    "PUSH_AND_DEPLOY",
+    "DNS_CHANGE",
+    "HOST_REBUILD",
+    "PUBLIC_80_443_OPENING",
+    "LIVE_SESSION_ROW_REWRITE"
+  ],
+  "notes": "项目所有者在当前会话明确签发「授权验收合入」。cursor@host 作为记录书记员登记 AP-025001。被验收对象为独立复核 VR-025002 PASS 的 exact SHA 44fc8be9f5b9dd40eb1d50be0a7e5e259b7169b7。该 SHA 已在本地 main。本授权仅限软件切片最终验收与本地合入记录，严禁 push、DNS 变更、部署、生产启用和真实患者访问。真实 PostgreSQL 与部署后浏览器 P0 仍 UNVERIFIED。GO_LIVE_WITHHELD。"
+}

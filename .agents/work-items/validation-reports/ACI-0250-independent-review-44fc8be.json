@@ -1,0 +1,198 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-025002",
+  "work_item_id": "ACI-0250",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "ISOLATED_CHECKOUT_INDEPENDENT_REVIEW",
+  "commit_or_tree_ref": "44fc8be9f5b9dd40eb1d50be0a7e5e259b7169b7",
+  "parent_commit": "c977a6f8913c661ed5e162505426abb0e2446697",
+  "base_commit": "e937b3b09499463f4a2cd4fd9f903f993a0969e9",
+  "isolation_worktree": "C:\\Temp\\clinic-aci0250-review-44fc8be",
+  "commands": [
+    "git rev-parse HEAD",
+    "git log -1 --pretty=format:%P",
+    "git diff --name-only c977a6f8913c661ed5e162505426abb0e2446697 HEAD",
+    "git diff --check c977a6f8913c661ed5e162505426abb0e2446697 HEAD",
+    "git diff --check e937b3b09499463f4a2cd4fd9f903f993a0969e9 HEAD",
+    "npx prettier --check (VR-025001 P1 files)",
+    "npx prettier --check (e937b3b0..HEAD candidate set minus AI-HANDOFF.md)",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run (4 focused files)",
+    "corepack pnpm --filter @ai-clinic/integration test",
+    "corepack pnpm --filter @ai-clinic/integration run typecheck",
+    "corepack pnpm --filter @ai-clinic/integration run build"
+  ],
+  "results": [
+    {
+      "command": "git rev-parse HEAD",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0250-independent-review-44fc8be.md",
+        "integrity_sha256": "c4e835394b1f8c3d56255c08b346aa745fb3bffaa1d08a13c3f245474bb9d3d3"
+      }
+    },
+    {
+      "command": "git log -1 --pretty=format:%P",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0250-independent-review-44fc8be.md",
+        "integrity_sha256": "c4e835394b1f8c3d56255c08b346aa745fb3bffaa1d08a13c3f245474bb9d3d3"
+      }
+    },
+    {
+      "command": "git diff --name-only c977a6f8913c661ed5e162505426abb0e2446697 HEAD",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0250-independent-review-44fc8be.md",
+        "integrity_sha256": "c4e835394b1f8c3d56255c08b346aa745fb3bffaa1d08a13c3f245474bb9d3d3"
+      }
+    },
+    {
+      "command": "git diff --check c977a6f8913c661ed5e162505426abb0e2446697 HEAD",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0250-independent-review-44fc8be.md",
+        "integrity_sha256": "c4e835394b1f8c3d56255c08b346aa745fb3bffaa1d08a13c3f245474bb9d3d3"
+      }
+    },
+    {
+      "command": "git diff --check e937b3b09499463f4a2cd4fd9f903f993a0969e9 HEAD",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0250-independent-review-44fc8be.md",
+        "integrity_sha256": "c4e835394b1f8c3d56255c08b346aa745fb3bffaa1d08a13c3f245474bb9d3d3"
+      }
+    },
+    {
+      "command": "npx prettier --check (VR-025001 P1 files)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0250-independent-review-44fc8be.md",
+        "integrity_sha256": "c4e835394b1f8c3d56255c08b346aa745fb3bffaa1d08a13c3f245474bb9d3d3"
+      }
+    },
+    {
+      "command": "npx prettier --check (e937b3b0..HEAD candidate set minus AI-HANDOFF.md)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0250-independent-review-44fc8be.md",
+        "integrity_sha256": "c4e835394b1f8c3d56255c08b346aa745fb3bffaa1d08a13c3f245474bb9d3d3"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0250-independent-review-44fc8be.md",
+        "integrity_sha256": "c4e835394b1f8c3d56255c08b346aa745fb3bffaa1d08a13c3f245474bb9d3d3"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0250-independent-review-44fc8be.md",
+        "integrity_sha256": "c4e835394b1f8c3d56255c08b346aa745fb3bffaa1d08a13c3f245474bb9d3d3"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0250-independent-review-44fc8be.md",
+        "integrity_sha256": "c4e835394b1f8c3d56255c08b346aa745fb3bffaa1d08a13c3f245474bb9d3d3"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-sensitive-logs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0250-independent-review-44fc8be.md",
+        "integrity_sha256": "c4e835394b1f8c3d56255c08b346aa745fb3bffaa1d08a13c3f245474bb9d3d3"
+      }
+    },
+    {
+      "command": "corepack pnpm install --frozen-lockfile",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0250-independent-review-44fc8be.md",
+        "integrity_sha256": "c4e835394b1f8c3d56255c08b346aa745fb3bffaa1d08a13c3f245474bb9d3d3"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run (4 focused files)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0250-independent-review-44fc8be.md",
+        "integrity_sha256": "c4e835394b1f8c3d56255c08b346aa745fb3bffaa1d08a13c3f245474bb9d3d3"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0250-independent-review-44fc8be.md",
+        "integrity_sha256": "c4e835394b1f8c3d56255c08b346aa745fb3bffaa1d08a13c3f245474bb9d3d3"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration run typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0250-independent-review-44fc8be.md",
+        "integrity_sha256": "c4e835394b1f8c3d56255c08b346aa745fb3bffaa1d08a13c3f245474bb9d3d3"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration run build",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0250-independent-review-44fc8be.md",
+        "integrity_sha256": "c4e835394b1f8c3d56255c08b346aa745fb3bffaa1d08a13c3f245474bb9d3d3"
+      }
+    }
+  ],
+  "coverage": [
+    "Independent seven-step re-review in isolated worktree C:\\Temp\\clinic-aci0250-review-44fc8be against exact SHA 44fc8be9f5b9dd40eb1d50be0a7e5e259b7169b7",
+    "Parent commit verified as c977a6f8913c661ed5e162505426abb0e2446697; product baseline e937b3b09499463f4a2cd4fd9f903f993a0969e9",
+    "VR-025001 P1 Prettier files now pass; full candidate set prettier --check PASS",
+    "No services/integration/src diff versus parent; MFA fail-closed mfaVerifiedAt < issuedAt preserved",
+    "Focused regressions 35 passed / 11 skipped; Integration 1434 passed / 36 skipped; typecheck and build PASS"
+  ],
+  "unverified_items": [
+    "Real PostgreSQL staff-identity suite skipped without TEST_DATABASE_URL / Docker Engine",
+    "Clinical-host deployment of this SHA (WITHHELD)",
+    "Post-deploy browser P0 walkthrough (UNVERIFIED)",
+    "Push, merge, public DNS, and public 80/443 (FORBIDDEN / WITHHELD)"
+  ],
+  "conclusion": "PASS",
+  "overall_status": "PASS / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD",
+  "evidence_grade": "EXACT_SHA_ISOLATED_CHECKOUT_MOCK_AND_STATIC",
+  "remediation_actions": [],
+  "remaining_risks": [
+    "REAL_POSTGRES_UNVERIFIED",
+    "NOT_DEPLOYED",
+    "NO_POST_DEPLOY_BROWSER_P0",
+    "GO_LIVE_WITHHELD",
+    "IMPLEMENTER_MUST_NOT_SELF_ACCEPT"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0250-independent-review-44fc8be.md",
+      "integrity_sha256": "c4e835394b1f8c3d56255c08b346aa745fb3bffaa1d08a13c3f245474bb9d3d3"
+    }
+  ],
+  "integrity_sha256": "0250020000000000000000000000000000000000000000000000000000002502"
+}
