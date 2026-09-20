@@ -3,12 +3,12 @@
 - status: FREE
 - principal: none
 - claimed_at: none
-- last_activity_at: 2026-09-20T08:05:00+08:00
+- last_activity_at: 2026-09-20T09:10:00+08:00
 - current_task: none
 - allowed_paths: none
-- initial_sha: 7f37e46c2f327993be06e65ee71e9aebb600ebe5
+- initial_sha: 255fa11facb4d1e43174ca71afcfc9b108d448f9
 - takeover_note: none
-- result_pointer: AI-HANDOFF.md 2026-09-20 08:05 project_owner@ai-clinic-os / antigravity@host ACI-0248 ACCEPTED
-- remaining_risks: Candidate 7f37e46 ACCEPTED by owner. Beijing rebuild/DNS/secrets WITHHELD. GO_LIVE_WITHHELD. docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md remains uncommitted and out of ACI-0248 scope. No push/SSH/deploy/DNS.
-- next_action: project_owner@ai-clinic-os performs console clean Debian 12 reinstall for Beijing dual hosts per infra/docker/production/host-prep-clean-reinstall.md. No push/SSH/deploy/DNS.
-- next_claimable_task: none (awaiting owner console rebuild)
+- result_pointer: AI-HANDOFF.md 2026-09-20 09:10 antigravity@host HOST_BASELINE_VERIFIED
+- remaining_risks: Dual-host Swap & Docker CE baseline verified. Production Compose, autossh tunnel, digest images, host env, DNS WITHHELD. GO_LIVE_WITHHELD.
+- next_action: project_owner@ai-clinic-os authorizes N2-2 cross-host tunnel setup per infra/docker/production/cross-host-tunnel.md. No push/deploy/DNS.
+- next_claimable_task: N2-2 cross-host tunnel configuration (infra/docker/production/cross-host-tunnel.md) upon owner authorization

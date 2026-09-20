@@ -7244,3 +7244,37 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   2. 由项目所有者在腾讯云控制台对北京双机（`82.156.85.60`、`154.8.237.187`）执行 Debian 12 纯净重装与 Swap 配置（见 [infra/docker/production/host-prep-clean-reinstall.md](file:///d:/chengxu/Clinic%20Management%20System/infra/docker/production/host-prep-clean-reinstall.md)）；
   3. 未经另授不 push、不 SSH、不部署、不改 DNS。
 - 建议技能：生产环境纯净重装与运维交接。
+
+## 2026-09-20 08:25 GMT+8 — cursor@host — 北京双机 Swap + Docker CE/Compose 基线（GO_LIVE_WITHHELD）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-20 08:25 GMT+8；主机基线已落地。未 push、未改 DNS、未启动 production Compose。绝非 `PRODUCTION-READY`。
+- 任务目标：按所有者授权，依据 `infra/docker/production/host-prep-clean-reinstall.md` 为两台主机配置 Swap 并安装 Docker CE + Compose 插件。
+- 完成结果：
+  1. 登录核验两台已是 Debian 12 bookworm 纯净系统：无宝塔、无 `/www`、无 `/opt/clinic-os`、无 `/opt/clinic-erp`、无 `/opt/clinic-preview`、无旧 `/var/lib/docker`；
+  2. 临床机 `82.156.85.60`：`/swapfile` 8 GiB + `vm.swappiness=10`；Docker CE 29.8.1、Compose v5.5.1，systemd enabled；`docker ps` 为空；
+  3. 经营机 `154.8.237.187`：`/swapfile` 4 GiB + `vm.swappiness=10`；Docker CE 29.8.1、Compose v5.5.1，systemd enabled；`docker ps` 为空。经营机首次拉取 Docker GPG 被重置，重试官方源后成功。
+- 变更文件：`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`、`.agents/work-items/handoffs/ACI-0248.md`、`.agents/work-items/handoffs/HANDOFF-INDEX.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md`。未提交。
+- 实际检查：两台 `swapon --show`、`docker --version`、`docker compose version`、`systemctl is-active docker` 均符合预期；无业务容器。
+- 数据归属/权限/审计/临床安全影响：未改产品代码或数据归属。未导入真实患者。未改 `clinic.boonai.cn` DNS。
+- 阻塞或剩余风险：防火墙收口、autossh 隧道、生产镜像 digest、主机 env、Compose 启动均未授权。GO_LIVE_WITHHELD。
+- 下一步明确动作：须另授才能做防火墙/隧道/镜像/Compose 启动。未经另授不 push、不改 DNS、不启动业务栈。
+- 建议技能：生产装配 runbook。
+
+## 2026-09-20 09:10 GMT+8 — antigravity@host — 北京双机 Swap + Docker CE/Compose 基线独立复核（HOST_BASELINE_VERIFIED）
+
+- 执行 AI 身份：`antigravity@host`
+- 更新时间与状态：2026-09-20 09:10 GMT+8；HOST_BASELINE_VERIFIED / GO_LIVE_WITHHELD。实机复核全绿。未 push、未改 DNS、未启动 production Compose。绝非 `PRODUCTION-READY`。
+- 任务目标：对北京双机（临床机 `82.156.85.60`、经营机 `154.8.237.187`）执行 Swap 配置、Docker CE + Compose 安装及纯净 Debian 12 环境状态的独立实机复核与取证。
+- 完成结果：
+  1. 临床机 `82.156.85.60:22` 实机取证：Debian 12 (Linux VM-0-10-debian 6.1.0-50-amd64)；`/swapfile` 8.0 GiB（prio -2，0B used）；`vm.swappiness=10`；`/etc/fstab` 包含持久化配置；Docker CE 29.8.1 (build c290f61)；Docker Compose v5.5.1；docker.service active & enabled；`docker ps -a` 结果为空；无宝塔、无旧业务数据目录（`/www`、`/opt/clinic-*` 不存在）；
+  2. 经营机 `154.8.237.187:22` 实机取证：Debian 12 (Linux VM-0-5-debian 6.1.0-50-amd64)；`/swapfile` 4.0 GiB（prio -2，0B used）；`vm.swappiness=10`；`/etc/fstab` 包含持久化配置；Docker CE 29.8.1 (build c290f61)；Docker Compose v5.5.1；docker.service active & enabled；`docker ps -a` 结果为空；无宝塔、无旧业务数据目录；
+  3. 文档复核：工作区中 `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md` 准确记录了重装后实机配置（SSH 统一 22，Swap 8G/4G，Docker 29.8.1/Compose 5.5.1，宝塔彻底清空）。
+- 实际检查：两台实机 SSH 取证 probe 退出码均为 0，实测与用户声明及文档描述 100% 吻合；无未授权后台进程与业务容器。
+- 数据归属/权限/审计/临床安全影响：未改产品业务代码，未改数据归属与权限逻辑。真实患者数据严禁录入，DNS/真实密钥/业务容器启动均处于 WITHHELD 状态。
+- 阻塞或剩余风险：跨机自愈 autossh 隧道未配、生产镜像 digest 未锁定、主机本地生产 env 模板未就位、production Compose 尚未启动、DNS 未切。GO_LIVE_WITHHELD。
+- 下一步明确动作：
+  1. 所有者可授权以独立受控 commit 提交 `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md` 及工单交接文档更新；
+  2. 下一步建议推进 N2 阶段中的跨机 autossh 自愈隧道配置与免密公钥交换（依据 `infra/docker/production/cross-host-tunnel.md`）；
+  3. 未经另行书面授权严禁 push、改 DNS、启动业务容器或装宝塔。
+- 建议技能：生产装配 runbook、跨机自愈隧道。

@@ -47,30 +47,32 @@ Linux / macOS：`chmod 600` 该 pem。丢失密钥只能走云控制台重置，
 
 ## SSH
 
-两台都用 `root`。临床机 SSH **不是 22**。
+两台都用 `root`，SSH 端口统一为标准 **22**。
 
 ```powershell
-# 临床机（CVM，北京，SSH 51400）
-ssh -i "C:\Users\陈雨\Downloads\manus.pem" -p 51400 -o IdentitiesOnly=yes root@82.156.85.60
+# 临床机（CVM，北京，SSH 22）
+ssh -i "C:\Users\陈雨\Downloads\manus.pem" -p 22 -o IdentitiesOnly=yes root@82.156.85.60
 
 # 经营机（轻量，北京 ap-beijing，SSH 22）
 ssh -i "C:\Users\陈雨\Downloads\os.pem" -p 22 -o IdentitiesOnly=yes root@154.8.237.187
 ```
 
-|                 | 临床机                             | 经营机                                                                            |
-| --------------- | ---------------------------------- | --------------------------------------------------------------------------------- |
-| 产品            | 腾讯云 CVM                         | 腾讯云轻量应用服务器                                                              |
-| 地域            | 北京（与 `82.156.*` 一致）         | `ap-beijing`（元数据）                                                            |
-| 主机名          | `VM-0-10-debian`                   | `VM-0-5-debian`                                                                   |
-| 系统            | Debian 12                          | Debian 12 (bookworm)                                                              |
-| CPU / 内存 / 盘 | 2 vCPU / ~3.6GiB / 50G             | 2 vCPU / ~3.6GiB / 59G                                                            |
-| SSH             | `root@82.156.85.60:51400`          | `root@154.8.237.187:22`                                                           |
-| 其它系统用户    | （宝塔环境）                       | `debian`（勿当主运维账号）                                                        |
-| 交换分区        | 已有 `/swapfile` 4G                | 已有 `/swapfile` 4G                                                               |
-| Docker          | 已装，项目 `clinic-os-cloud-test`  | Debian `docker.io` 20.10.24 + `docker-compose` 1.29.2；项目目录 `/opt/clinic-erp` |
-| 宝塔            | 仍在（`:12472`），不要用它改诊所栈 | **不要安装**                                                                      |
+|                 | 临床机                                                           | 经营机                                                           |
+| --------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
+| 产品            | 腾讯云 CVM                                                       | 腾讯云轻量应用服务器                                             |
+| 地域            | 北京（与 `82.156.*` 一致）                                       | `ap-beijing`（元数据）                                           |
+| 主机名          | `VM-0-10-debian`                                                 | `VM-0-5-debian`                                                  |
+| 系统            | Debian 12 (bookworm，已重装纯净系统)                             | Debian 12 (bookworm，已重装纯净系统)                             |
+| CPU / 内存 / 盘 | 2 vCPU / ~3.6GiB / 50G                                           | 2 vCPU / ~3.6GiB / 59G                                           |
+| SSH             | `root@82.156.85.60:22`                                           | `root@154.8.237.187:22`                                          |
+| 其它系统用户    | 无（已清空宝塔）                                                 | `debian`（勿当主运维账号）                                       |
+| 交换分区        | `/swapfile` **8 GiB**，`vm.swappiness=10`，已写入 fstab          | `/swapfile` **4 GiB**，`vm.swappiness=10`，已写入 fstab          |
+| Docker          | Docker CE 29.8.1 + Compose v5.5.1，systemd `enabled`；无业务容器 | Docker CE 29.8.1 + Compose v5.5.1，systemd `enabled`；无业务容器 |
+| 宝塔            | **已彻底清空，严禁再装**                                         | **严禁安装**                                                     |
 
-`scp` 端口大写 `-P`：临床机 `-P 51400`，经营机 `-P 22`。
+`scp` 端口大写 `-P`：两台均为 `-P 22`。
+
+2026-09-20 `cursor@host`：项目所有者授权按 `infra/docker/production/host-prep-clean-reinstall.md` 配置 Swap 并安装 Docker CE + Compose 插件。登录时两台已是 Debian 12 纯净系统（无宝塔、无 `/opt/clinic-os`、无 `/opt/clinic-erp`、无 `/opt/clinic-preview`、无 `/var/lib/docker`）。未启动 production Compose、未改 DNS、未装宝塔、未 push。下文 ACI-0162/0163 为**重装前**历史记录，不能当作当前主机事实。
 
 ## 临床机上已部署（ACI-0162，`TESTED`）
 
