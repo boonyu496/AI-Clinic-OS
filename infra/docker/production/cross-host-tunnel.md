@@ -1,7 +1,7 @@
 # 跨机自愈加密通道（ACI-0248）
 
-状态：`DRAFT / TUNNEL_LISTENER_ENABLED / HOST_KEY_CONSOLE_VERIFIED / SELF_HEAL_UNVERIFIED / GO_LIVE_WITHHELD`
-证据上限：主机侧 **持久隧道已启用**（临床机 `127.0.0.1:8104` 本地转发已建立）。**不是** 自愈已验证、**不是** ERP ready、**不是** `INTEGRATION-VERIFIED`、**不是** `PRODUCTION-READY`。
+状态：`DRAFT / TUNNEL_LISTENER_ENABLED / HOST_KEY_CONSOLE_VERIFIED / SELF_HEAL_VERIFIED / GO_LIVE_WITHHELD`
+证据上限：主机侧 **持久隧道已启用且自愈已验证**（`VR-024808 PASS / AP-024803 ACCEPTED`）；2026-09-20 `cursor@host` 演练中断 tunnel 会话，systemd 自动重连（`NRestarts=1`），由 `antigravity@host` 穿透实机复核通过。**不是** `PRODUCTION-READY`。
 临床机 Integration 访问经营机 ERPNext 的唯一规划路径：由 `systemd` 托管的非交互 autossh 本地转发，把经营机 `127.0.0.1:8104` 映射到临床机 `127.0.0.1:8104`。经营机 ERP、MariaDB 和 Redis 不绑定公网。
 
 禁止：临时手工 `ssh -L`、关闭主机密钥校验、口令登录、开放公网 8104/3306、把隧道私钥提交到 Git。
@@ -74,5 +74,9 @@ sshd 对该账号保持口令登录关闭，并限制来源为临床机公网地
 4. 经营机 ERP 监听后，在临床机只读请求 `http://127.0.0.1:8104/api/method/frappe.ping`
 5. 确认经营机公网 8104/3306 不可达。公网不通若仅因无监听或云侧边界，**不算**主机防火墙已收口
 6. 自愈演练（另授）：中断 **tunnel 会话**（不要关死 root SSH），确认 unit 自动重连；Integration 报依赖不可用且不产生写入成功回执。`NRestarts=0` 时只能写 **持久隧道已启用**，不得写 **自愈已验证**
+
+2026-09-20 15:28 GMT+8 `cursor@host` 按所有者「批准授权执行」做第 6 步：仅 `kill` 临床机 `clinic-erp-tunnel` 的 ssh 子进程 `280128`，未停经营机 `sshd`。中断期间宿主与 Integration 对 `127.0.0.1:8104` / `host.docker.internal:8104` 均为 `ECONNREFUSED`；约 8 秒后 unit `active`，`NRestarts=1`，新 MainPID `352669`，宿主与容器 `frappe.ping` 恢复 `pong`。经营机发票/出库水位仍为 `ACC-SINV-2026-00004` / `MAT-STE-2026-00004`。证据：`.agents/work-items/evidence/ACI-0248-selfheal-rehearsal.md`。
+
+2026-09-20 16:30 GMT+8 `antigravity@host` 完成非实施者独立实机复核（`VR-024808 PASS / AP-024803 ACCEPTED`）：实测双机证实 `NRestarts=1`，journalctl 记录中断 6 秒后自动重连成功；`frappe.ping` 与容器内连通性恢复 pong；经营机 `sshd` 保持 16h+ 稳定运行；ERPNext MariaDB 水位（SINV=4, PAY=3, STE=4, Bin=73.0）零漂移；公网全部业务端口 HTTP 000 拒绝。跨机自愈正式晋级为 **`SELF_HEAL_VERIFIED`**。生产启用仍严格保持 `GO_LIVE_WITHHELD`。未改 DNS、未 push、未开 80/443。
 
 未获对应步骤授权前，不执行该步骤，不改 DNS，不启动业务 Compose。

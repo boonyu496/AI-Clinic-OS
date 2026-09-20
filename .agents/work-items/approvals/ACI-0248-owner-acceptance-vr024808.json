@@ -1,0 +1,31 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "AP-024803",
+  "work_item_id": "ACI-0248",
+  "validation_report_id": "VR-024808",
+  "reviewed_report_id": "VR-024808",
+  "approver_principal": "project_owner@ai-clinic-os",
+  "approval_timestamp": "2026-09-20T16:35:00+08:00",
+  "decision": "ACCEPTED",
+  "recorded_by": "antigravity@host",
+  "authorization_source": "direct owner instruction in the current Antigravity conversation",
+  "owner_instruction_summary": "我授权批准合入。",
+  "authorization_scope": "ACCEPT_VR_024808_AND_COMMIT_DUAL_HOST_EVIDENCE",
+  "candidate_sha": "3f3fa00e988eebe67439075383e0d70d77a300ce",
+  "authorized_actions": [
+    "Accept independent live review VR-024808 of dual-host tunnel self-heal rehearsal as current SoR evidence",
+    "Mark tunnel self-heal gate as SELF_HEAL_VERIFIED in work item and governance docs",
+    "Commit dual-host assembly, smoke test, and self-heal validation evidence to local main branch"
+  ],
+  "excluded_authorizations": [
+    "PRODUCTION_ENABLEMENT",
+    "REAL_PATIENT_DATA",
+    "PUSH_TO_REMOTE",
+    "DNS_CHANGE",
+    "OPEN_PUBLIC_80_443",
+    "STOP_ALL_SSHD",
+    "BAOTA_INSTALL",
+    "SECTION_13_SIGNATURES"
+  ],
+  "notes": "Owner accepted VR-024808 independent live review and authorized local commit of dual-host validation evidence. Production enablement remains strictly WITHHELD. Do not push to remote origin."
+}

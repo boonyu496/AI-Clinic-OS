@@ -57,19 +57,19 @@ ssh -i "C:\Users\陈雨\Downloads\manus.pem" -p 22 -o IdentitiesOnly=yes root@82
 ssh -i "C:\Users\陈雨\Downloads\os.pem" -p 22 -o IdentitiesOnly=yes root@154.8.237.187
 ```
 
-|                 | 临床机                                                                                    | 经营机                                                                    |
-| --------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| 产品            | 腾讯云 CVM                                                                                | 腾讯云轻量应用服务器                                                      |
-| 地域            | 北京（与 `82.156.*` 一致）                                                                | `ap-beijing`（元数据）                                                    |
-| 主机名          | `VM-0-10-debian`                                                                          | `VM-0-5-debian`                                                           |
-| 系统            | Debian 12 (bookworm，已重装纯净系统)                                                      | Debian 12 (bookworm，已重装纯净系统)                                      |
-| CPU / 内存 / 盘 | 2 vCPU / ~3.6GiB / 50G                                                                    | 2 vCPU / ~3.6GiB / 59G                                                    |
-| SSH             | `root@82.156.85.60:22`                                                                    | `root@154.8.237.187:22`                                                   |
-| 其它系统用户    | 无（已清空宝塔）                                                                          | `debian`（勿当主运维账号）                                                |
-| 交换分区        | `/swapfile` **8 GiB**，`vm.swappiness=10`，已写入 fstab                                   | `/swapfile` **4 GiB**，`vm.swappiness=10`，已写入 fstab                   |
-| Docker          | Docker CE 29.8.1 + Compose v5.5.1，systemd `enabled`；无业务容器                          | Docker CE 29.8.1 + Compose v5.5.1，systemd `enabled`；无业务容器          |
-| 宝塔            | **已彻底清空，严禁再装**                                                                  | **严禁安装**                                                              |
-| 跨机隧道        | 持久 `clinic-erp-tunnel`：回环 `127.0.0.1:8104`；**不是** ERP ready / **不是** 自愈已验证 | 受限 `tunnel`；`PermitOpen 127.0.0.1:8104`；主机键独立通道核验 **已闭合** |
+|                 | 临床机                                                                                      | 经营机                                                                    |
+| --------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| 产品            | 腾讯云 CVM                                                                                  | 腾讯云轻量应用服务器                                                      |
+| 地域            | 北京（与 `82.156.*` 一致）                                                                  | `ap-beijing`（元数据）                                                    |
+| 主机名          | `VM-0-10-debian`                                                                            | `VM-0-5-debian`                                                           |
+| 系统            | Debian 12 (bookworm，已重装纯净系统)                                                        | Debian 12 (bookworm，已重装纯净系统)                                      |
+| CPU / 内存 / 盘 | 2 vCPU / ~3.6GiB / 50G                                                                      | 2 vCPU / ~3.6GiB / 59G                                                    |
+| SSH             | `root@82.156.85.60:22`                                                                      | `root@154.8.237.187:22`                                                   |
+| 其它系统用户    | 无（已清空宝塔）                                                                            | `debian`（勿当主运维账号）                                                |
+| 交换分区        | `/swapfile` **8 GiB**，`vm.swappiness=10`，已写入 fstab                                     | `/swapfile` **4 GiB**，`vm.swappiness=10`，已写入 fstab                   |
+| Docker          | Docker CE 29.8.1 + Compose v5.5.1，systemd `enabled`；无业务容器                            | Docker CE 29.8.1 + Compose v5.5.1，systemd `enabled`；无业务容器          |
+| 宝塔            | **已彻底清空，严禁再装**                                                                    | **严禁安装**                                                              |
+| 跨机隧道        | 持久 `clinic-erp-tunnel`：回环 `127.0.0.1:8104`；自愈已验证（`VR-024808 PASS / AP-024803`） | 受限 `tunnel`；`PermitOpen 127.0.0.1:8104`；主机键独立通道核验 **已闭合** |
 
 `scp` 端口大写 `-P`：两台均为 `-P 22`。
 
@@ -80,6 +80,10 @@ ssh -i "C:\Users\陈雨\Downloads\os.pem" -p 22 -o IdentitiesOnly=yes root@154.8
 2026-09-20 `cursor@host`：所有者独立通道核验经营机 ED25519 主机键：`/etc/ssh/ssh_host_ed25519_key.pub` 与临床机 `/etc/clinic-os/known_hosts` 的 `SHA256` 指纹一致。`ssh-keygen -l` 注释不同（`root@VM-0-5-debian` vs `154.8.237.187`）是标签，不算不匹配。状态 `HOST_KEY_CONSOLE_VERIFIED`。**不是** 自愈已验证。未改 DNS、未 push。
 
 2026-09-20 `cursor@host`：所有者授权防火墙收口、镜像 digest、主机 env、Compose。两台主机 iptables `CLINIC-OS-INPUT` 已启用（22 来源受限；经营机另放行临床机 22；未开 80/443）。主机 env 已生成且未回传仓库。仓库与主机均无已发布的 `PROD_INTEGRATION_IMAGE` / `PROD_ERPNEXT_IMAGE` `@sha256:` digest，`docker compose config` 失败关闭，`docker ps` 为空。未改 DNS、未 push、未装宝塔。**不是** `PRODUCTION-READY`。
+
+2026-09-20 `cursor@host`：所有者指令「批准授权执行」后验收 VR-024807，并做隧道第 6 步自愈演练（只杀 ssh 子进程，未停 sshd）。`NRestarts=1`，约 8 秒恢复 `pong`。实施者自测，保持 **不是** 自愈已验证，直至非 `cursor@host` 独立复核。未改 DNS、未 push、未开 80/443。
+
+2026-09-20 `antigravity@host`：完成自愈演练非实施者独立实机复核（`VR-024808 PASS / AP-024803 ACCEPTED`）。实测验证 `NRestarts=1`，journalctl 记录中断 6 秒内自动拉起，`frappe.ping` 与 Integration `/health/live`、`/health/ready` 恢复 ok；经营机 `sshd` 16h+ 持续运行未受影响；ERP MariaDB 水位（SINV=4, PAY=3, STE=4, Bin=73.0）完全一致零漂移；公网全部端口 HTTP 000。状态正式晋级为 **`SELF_HEAL_VERIFIED`**。生产启用仍保持 `GO_LIVE_WITHHELD`。未改 DNS、未 push、未开 80/443。
 
 ## 临床机上已部署（ACI-0162，`TESTED`）
 

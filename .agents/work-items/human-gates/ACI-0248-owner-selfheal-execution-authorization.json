@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0248-EXEC-SELFHEAL-20260920",
+  "work_item_id": "ACI-0248",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-20T15:25:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation: 批准授权执行",
+  "owner_instruction_summary": "批准授权执行。闭合 VR-024807 人类门禁后，仅授权执行跨机隧道自愈演练（中断 tunnel 会话，不得停掉经营机全部 sshd）。",
+  "recording_clerk": "cursor@host",
+  "scope": "cross-host-tunnel.md step 6 self-heal rehearsal on Beijing dual hosts only.",
+  "authorized_actions": [
+    "Interrupt the clinic-erp-tunnel SSH session only",
+    "Observe systemd/autossh automatic reconnect",
+    "Confirm ERP/Integration dependency is unavailable during the interrupt and that no stock/invoice write-success receipt is produced",
+    "Record evidence in validation reports and handoff"
+  ],
+  "not_authorized": [
+    "Do not stop all sshd on either host",
+    "Do not push, change DNS, or open 80/443",
+    "Do not import real patients",
+    "Do not install Baota",
+    "Do not mark PRODUCTION-READY or T-06 complete",
+    "Do not self-accept this high-risk rehearsal"
+  ],
+  "final_acceptance_gate": "HIGH: implementer self-test then AWAITING_VALIDATION for a non-cursor@host independent review."
+}

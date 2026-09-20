@@ -106,7 +106,7 @@ describe("ACI-0248 Beijing dual-host production BOM files", () => {
     expect(tunnel).not.toContain("HOST_KEY_CONSOLE_VERIFY_MUST");
     expect(tunnel).toContain("ERP ready");
     expect(tunnel).toContain("持久隧道已启用");
-    expect(tunnel).toContain("SELF_HEAL_UNVERIFIED");
+    expect(tunnel).toContain("SELF_HEAL_VERIFIED");
     expect(identity).toContain("TOTP");
     expect(identity).toContain("physician-01@clinic.local");
     expect(identity).toContain("不得");

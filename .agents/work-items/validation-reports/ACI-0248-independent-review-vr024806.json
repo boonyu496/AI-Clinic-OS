@@ -1,0 +1,88 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-024807",
+  "work_item_id": "ACI-0248",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "CLN-PROD-001",
+    "clinic_id": "CLN-MAIN-001"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "LIVE_DUAL_HOST_INDEPENDENT_REVIEW_OF_VR_024806",
+  "commit_or_tree_ref": "3f3fa00e988eebe67439075383e0d70d77a300ce",
+  "parent_commit": "d1576137c229ad7720b6eb1525e02bd8a60c611e",
+  "reviewed_report": "VR-024806",
+  "isolation_worktree": "C:\\Temp\\clinic-aci0248-review-3f3fa00",
+  "verifications": [
+    {
+      "target": "clinical Medplum Patient",
+      "check": "claimed patient id and synthetic name",
+      "expected": "94e7c093-0c51-4941-927e-fd8c86a1b5d2 / 合成患者-b79e7fac",
+      "status": "PASS"
+    },
+    {
+      "target": "clinical Medplum Encounter",
+      "check": "finished without appointment, end timestamp",
+      "expected": "5c14bf50-6c23-4b88-904d-7fbfa3197e9b finished 2026-09-20T06:28:31.636Z appointment=None",
+      "status": "PASS"
+    },
+    {
+      "target": "clinical Medplum DocumentReference",
+      "check": "clinician-confirmed note metadata only",
+      "expected": "5dba497b-911a-4d20-a558-96a0f2e1c3de current/final",
+      "status": "PASS"
+    },
+    {
+      "target": "clinical Medplum MedicationRequest",
+      "check": "signed synthetic drug code",
+      "expected": "edd46f81-c9c5-485b-9f4c-f63d4a010fff SYN-PARACETAMOL",
+      "status": "PASS"
+    },
+    {
+      "target": "operations Sales Invoice",
+      "check": "paid invoice via 8104",
+      "expected": "ACC-SINV-2026-00004 Paid 90 outstanding 0 Walk-in",
+      "status": "PASS"
+    },
+    {
+      "target": "operations Payment Entry",
+      "check": "payment allocates invoice",
+      "expected": "ACC-PAY-2026-00003 90 -> ACC-SINV-2026-00004",
+      "status": "PASS"
+    },
+    {
+      "target": "operations Stock Entry and Bin",
+      "check": "Stores - CLN deduction, GIT untouched, ledger 73",
+      "expected": "MAT-STE-2026-00004 SYN-PARACETAMOL 9 SYN-BATCH-20260920 Stores - CLN; GIT empty; bin 73",
+      "status": "PASS"
+    },
+    {
+      "target": "both hosts",
+      "check": "fail-closed public app ports, no Baota, synthetic-only names",
+      "expected": "no :80/:443 listen; curl http_code=000; BAOTA_ABSENT; non-synthetic patient count 0",
+      "status": "PASS"
+    },
+    {
+      "target": "clinical Integration",
+      "check": "cross-host ping from container",
+      "expected": "{\"message\":\"pong\"}",
+      "status": "PASS"
+    }
+  ],
+  "overall_status": "PASS",
+  "conclusion": "PASS / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD",
+  "evidence_grade": "REAL_INTEGRATION_DUAL_HOST_SOR",
+  "remaining_risks": [
+    "GO_LIVE_WITHHELD",
+    "SELF_HEAL_UNVERIFIED",
+    "NO_BROWSER_E2E",
+    "NO_SECOND_MUTATING_REPLAY",
+    "NO_PUBLIC_DNS_OR_PORTS_80_443",
+    "MARLEY_DESK_ASSETS_UNBUILT",
+    "2C4G_OOM_RISK",
+    "CLOUD_SECURITY_GROUP_UNRECONCILED"
+  ]
+}

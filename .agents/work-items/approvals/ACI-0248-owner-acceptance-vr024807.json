@@ -1,0 +1,30 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "AP-024802",
+  "work_item_id": "ACI-0248",
+  "validation_report_id": "VR-024807",
+  "reviewed_report_id": "VR-024806",
+  "approver_principal": "project_owner@ai-clinic-os",
+  "approval_timestamp": "2026-09-20T15:25:00+08:00",
+  "decision": "ACCEPTED",
+  "recorded_by": "cursor@host",
+  "authorization_source": "direct owner instruction in the current Cursor conversation",
+  "owner_instruction_summary": "批准授权执行",
+  "authorization_scope": "ACCEPT_VR_024807_AND_EXECUTE_TUNNEL_SELF_HEAL_REHEARSAL",
+  "candidate_sha": "3f3fa00e988eebe67439075383e0d70d77a300ce",
+  "authorized_actions": [
+    "Accept independent live review VR-024807 of dual-host synthetic smoke test VR-024806 as current SoR evidence",
+    "Execute cross-host-tunnel.md step 6: interrupt the tunnel session only, confirm unit/autossh reconnect, confirm Integration/ERP dependency fails closed without a write-success receipt"
+  ],
+  "excluded_authorizations": [
+    "PRODUCTION_ENABLEMENT",
+    "REAL_PATIENT_DATA",
+    "PUSH_AND_DEPLOY",
+    "DNS_CHANGE",
+    "OPEN_PUBLIC_80_443",
+    "STOP_ALL_SSHD",
+    "BAOTA_INSTALL",
+    "SECTION_13_SIGNATURES"
+  ],
+  "notes": "Owner accepted VR-024807 and authorized execution of the next N2 remaining technical gate: tunnel self-heal rehearsal. Implementer must not stop operations sshd, must not claim PRODUCTION-READY, and must stop at AWAITING_VALIDATION for a non-implementer review of the rehearsal."
+}

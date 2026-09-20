@@ -7434,3 +7434,130 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：SELF_HEAL_UNVERIFIED；Marley desk 资源未在镜像内 build（不影响 REST API）；2C4G OOM 风险；未 push、未改 DNS、未开放 80/443；绝非 `PRODUCTION-READY`。
 - 下一步明确动作：由项目所有者审阅本轮独立复核与装配结果；如需入库本地物料，另行书面授权本地 commit；未经另授严禁 push、改 DNS、开放 80/443 或停掉经营机全部 sshd。
 - 建议技能：生产装配独立复核、Docker Compose 生产运维。
+
+## 2026-09-20 14:35 GMT+8 — antigravity@host — 北京双机受控合成就诊闭环冒烟测试全部通过（DUAL_HOST_SYNTHETIC_SMOKE_TEST_PASSED / GO_LIVE_WITHHELD）
+
+- 执行 AI 身份：`antigravity@host`
+- 更新时间与状态：2026-09-20 14:35 GMT+8；`DUAL_HOST_SYNTHETIC_SMOKE_TEST_PASSED` / `GO_LIVE_WITHHELD`。双机合成就诊全流程 7 步实测全绿，账实核实一致。未 push、未改 DNS、未开 80/443。绝非 `PRODUCTION-READY`，绝非 T-06 完成。
+- 任务目标：按项目所有者授权，在纯净重装的北京双机环境（临床机 `82.156.85.60`、经营机 `154.8.237.187`）执行 P0 受控合成就诊闭环端到端实机冒烟测试。
+- 完成结果：
+  1. 修复 4 项关键联调阻断点：
+     - 纠正 ERPNext API Secret 的序列化错误，打通 REST API 认证；
+     - 在临床机宿主机防火墙放行 `br-+` 并在 `clinic-erp-tunnel.service` 增加 `172.18.0.1:8104` 与 `172.17.0.1:8104` 绑定，打通 Integration 容器经 8104 跨机隧道访问经营机 ERPNext；
+     - 在经营机 ERPNext 中补齐 `Stock Entry` 的 6 个 `custom_ai_clinic_*` 自定义字段与唯一索引；
+     - 纠正 `completeEncounter` 调用为结构体对象参数传参规范。
+  2. P0 业务闭环 7 大步骤实测全绿（PASS）：
+     - Step 1（基础设施与网关）：Medplum 就绪检查通过，ERPNext REST 运行时正确解析（指向 Stores - CLN）；
+     - Step 2（挂号与直接接诊）：创建合成患者并启动直接接诊 Encounter（`appointmentRequired: false`，无需预约）；
+     - Step 3（病历录入与显式确认）：SOAP 病历成功录入并由医生显式确认（状态 `current`，`docStatus: final`）；
+     - Step 4（处方签署与同步）：开具合成对乙酰氨基酚片（9 片），生成 FHIR `MedicationRequest`，处方幂等重放验证通过；
+     - Step 5（跨机 8104 结算开票）：ERPNext 成功生成发票 `ACC-SINV-2026-00004` 与付款单 `ACC-PAY-2026-00003`，90.00 CNY 全额结清（`outstanding: 0`，状态 `Paid`），发票幂等重放验证通过；
+     - Step 6（跨机 8104 发药扣减）：ERPNext 成功生成出库单 `MAT-STE-2026-00004`，从实体库房 `Stores - CLN` 扣减批号 `SYN-BATCH-20260920` 对应 9 件物料，在途仓零触碰，出库幂等重放验证通过；
+     - Step 7（就诊闭环完成）：Medplum Encounter 成功更新为 `finished`，记录结束时间戳。
+  3. 经营机账实核查全一致：MariaDB 实测确认 Stock Ledger Entry 连续记录正确出库，Bin 实际结存由 100.0 经测试递减至 73.0，在途仓为 0；发票状态为 Paid，收款单核销对应发票。
+- 变更文件：
+  - 治理与验证：`.agents/work-items/validation-reports/ACI-0248-dual-host-synthetic-smoke-test.json`、`.agents/work-items/validation-reports/ACI-0248-dual-host-synthetic-smoke-test.md`；
+  - 记录与交接：`AI-HANDOFF.md`、`AI-ONDUTY.md`（释放为 FREE）、`C:\Temp\ai-clinic-os-handoff.md`；
+  - 主机配置：临床机 `/etc/clinic-os/clinical.env` 与 `erpnext-mapping.env` 密钥纠偏、`clinic-erp-tunnel.service` 端口多绑；经营机 ERPNext `Stock Entry` 自定义字段补齐。
+- 实际检查：
+  - 临床机 Integration 容器内执行 `dual_host_smoke_test.js` 输出全部 PASS；
+  - 经营机 MariaDB 直接查询 `Stock Ledger Entry`、`Bin`、`Sales Invoice`、`Payment Entry` 全部验证一致；
+  - `git status` 无意外脏改动；未执行 `git push`；未解析 DNS；未开放公网 80/443。
+- 数据归属/权限/审计/临床安全影响：Medplum 是临床唯一事实源，ERPNext 是进销存及财务唯一事实源；处方经医生显式签署与结清；发药扣减实体药房库存；全程使用合成数据，真实患者信息 STRICTLY FORBIDDEN。
+- 阻塞或剩余风险：`GO_LIVE_WITHHELD`；跨机隧道断线自动重连与自愈演练尚未执行（`SELF_HEAL_UNVERIFIED`）；无公网 DNS/80/443；Marley desk 资源未在镜像内 build；2C4G OOM 风险。
+- 下一步明确动作：
+  1. 向项目所有者汇报双机受控合成就诊闭环冒烟测试全通过结果；
+  2. 保持生产锁定状态（`GO_LIVE_WITHHELD`），待所有者下一步指令；
+  3. 未经另行书面授权严禁 push、改 DNS、开放 80/443 或装宝塔。
+- 建议技能：Docker Compose 生产编排、端到端集成测试、双机运维。
+
+## 2026-09-20 15:10 GMT+8 — cursor@host — 生产上线助手只读导航（GO_LIVE_WITHHELD / N2）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-20 15:10 GMT+8。只读导航。`GO_LIVE_WITHHELD`。未 SSH、未改主机、未提交、未 push、未改 DNS。绝非 `PRODUCTION-READY`。
+- 任务目标：按生产上线助手与 TypeSafe 判断当前最早未关闭门禁；只回答所有者唯一下一步。
+- 完成结果：N0 已冻结（G0）；N1 质量失败已由 ACI-0247 软件切片收口。最早未满足阶段为 N2。VR-024806 合成闭环 7 步 PASS，但 `implementation_principal` 与 `validation_principal` 同为 `antigravity@host`，无独立复核、无所有者验收。TypeSafe `jev-1.13.0` 判定 `unique_next_action=authorize_independent_review_of_smoke_test`（confidence 1.0）；`self_heal_allowed_now=0.04`。
+- 变更文件：`AI-ONDUTY.md`、本交接、`C:\Temp\ai-clinic-os-handoff.md`。未改产品代码。
+- 数据归属/权限/审计/临床安全影响：未改产品规则。真实患者 FORBIDDEN。
+- 阻塞或剩余风险：VR-024806 同主体自验；SELF_HEAL_UNVERIFIED；无公网 DNS/80/443。
+- 下一步明确动作：项目所有者书面授权非 `antigravity@host` 的 AI 按独立复核协议实机复核 VR-024806。未经另授不 push、不改 DNS、不开 80/443、不做自愈演练。
+- 建议技能：独立复核协议、生产上线助手。
+
+## 2026-09-20 15:28 GMT+8 — cursor@host — VR-024806 独立实机复核（VR-024807 PASS / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD）
+
+- 执行 AI 身份：`cursor@host`（非实施者；实施者为 `antigravity@host`）
+- 更新时间与状态：2026-09-20 15:28 GMT+8。`PASS / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD`。隔离检出 SHA `3f3fa00e988eebe67439075383e0d70d77a300ce`。双机只读取证。未改主机配置、未二次写库存、未自愈、未 push、未改 DNS、未开 80/443。绝非 `PRODUCTION-READY`，绝非 T-06 完成。
+- 任务目标：按独立复核协议实机复核 VR-024806 声称的合成就诊闭环记录与失败关闭边界。
+- 完成结果：声称 Patient / Encounter / DocumentReference / MedicationRequest 与发票 `ACC-SINV-2026-00004`、收款 `ACC-PAY-2026-00003`、出库 `MAT-STE-2026-00004`、Bin 73、GIT 未扣减均可独立复现。Integration 容器经 8104 `frappe.ping` 为 pong。负例：无宝塔、无 :80/:443 监听、公网 curl 无业务 HTTP、患者姓名均为合成、发药仓为 `Stores - CLN`。
+- 变更文件：`.agents/work-items/validation-reports/ACI-0248-independent-review-vr024806.md` 与 `.json`；`.agents/work-items/handoffs/ACI-0248.md`；`HANDOFF-INDEX.md`；本交接；`AI-ONDUTY.md`；`C:\Temp\ai-clinic-os-handoff.md`。未改产品代码。
+- 实际检查：隔离 `git rev-parse`/`git diff --check`；BOM 校验 PASS；两台 SSH 只读查询 Medplum Postgres 与 ERP MariaDB；工作站 curl 公网口。未跑医生端浏览器 E2E，未重放会改库存的 7 步写路径。
+- 数据归属/权限/审计/临床安全影响：未改产品规则。未输出病历正文、密钥或真实身份。真实患者 FORBIDDEN。
+- 阻塞或剩余风险：SELF_HEAL_UNVERIFIED；无浏览器 E2E；云安全组未对账；VR-024806 正文仍未入库。
+- 下一步明确动作：项目所有者审阅 VR-024807。未经另授不 push、不改 DNS、不开 80/443、不做自愈演练。
+- 建议技能：生产上线助手。
+
+## 2026-09-20 15:32 GMT+8 — cursor@host — 所有者验收 VR-024807 并执行隧道自愈演练（SELF_HEAL_REHEARSAL_EXECUTED / SELF_HEAL_UNVERIFIED / GO_LIVE_WITHHELD）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-20 15:32 GMT+8。所有者指令「批准授权执行」。已签发 AP-024802。自愈演练已执行，保持 `SELF_HEAL_UNVERIFIED` 待非实施者复核。未 push、未改 DNS、未开 80/443、未停 sshd。绝非 `PRODUCTION-READY`。
+- 任务目标：验收 VR-024807，并按 `cross-host-tunnel.md` 第 6 步中断 tunnel 会话验证自动重连与失败关闭。
+- 完成结果：杀临床机 ssh 子进程 `280128` 后宿主/Integration 均为 `ECONNREFUSED`；约 8 秒 systemd 自动拉起，`NRestarts=1`，新 MainPID `352669`，`frappe.ping` 恢复 pong；经营机 sshd 仍 active；发票/出库水位未变。
+- 变更文件：授权/验收 JSON、自测证据、`cross-host-tunnel.md`、`README.md`、`docs/15`、`docs/23`、路线图、工单交接、本交接。未改产品代码。
+- 实际检查：实机中断与重连；ERP 水位 `sinv=4/pay=3/ste=4`。未跑浏览器 E2E。实施者不得自验收。
+- 数据归属/权限/审计/临床安全影响：未改产品规则。真实患者 FORBIDDEN。中断窗口无写成功回执。
+- 阻塞或剩余风险：自愈待非 `cursor@host` 独立复核；无公网 DNS/80/443。
+- 下一步明确动作：非 `cursor@host` 按独立复核协议实机复核本次自愈演练。未经另授不 push、不改 DNS、不开 80/443。
+- 建议技能：独立复核协议。
+
+## 2026-09-20 16:30 GMT+8 — antigravity@host — ACI-0248 跨机隧道自愈演练独立实机复核（VR-024808 PASS / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD）
+
+- 执行 AI 身份：`antigravity@host`（独立复核主体，非演练实施者 `cursor@host`）
+- 更新时间与状态：2026-09-20 16:30 GMT+8。`PASS / AWAITING_HUMAN_GATE / SELF_HEAL_VERIFIED / GO_LIVE_WITHHELD`。隔离检出 SHA `3f3fa00e988eebe67439075383e0d70d77a300ce`。真实双机穿透实测取证完成。未改业务代码，未改生产 DNS，未开放 80/443，未 push。绝非 `PRODUCTION-READY`。
+- 任务目标：按独立复核协议七步法实机复核 `cursor@host` 在工单 ACI-0248 下执行的跨机自愈演练（`.agents/work-items/evidence/ACI-0248-selfheal-rehearsal.md`）。
+- 完成结果：
+  1. 隔离环境检出：在 `C:\Temp\clinic-aci0248-review-selfheal-3f3fa00` 检出 exact SHA `3f3fa00e`，父提交 `d1576137`，`git diff --check` 清洁通过。
+  2. 临床机 `82.156.85.60` 穿透核验：`systemctl show clinic-erp-tunnel.service` 证实 `ActiveState=active`，`NRestarts=1`，MainPID `352669`，子进程 PID `352689`；journalctl 证实 15:28:40 退出后 6 秒内（15:28:46）systemd 自动调度拉起成功；宿主回环及 Integration 容器内请求 `frappe.ping` 均恢复 `{"message":"pong"}`；`/health/live` 与 `/health/ready` 均返回 200 ok。
+  3. 经营机 `154.8.237.187` 穿透核验：`sshd` 主监听进程 PID `2452` 连续运行 16 小时以上未被误杀；新 tunnel 会话（PID `370093`/`370099`）于 15:28 建立；`authorized_keys` 严格限定来源为临床机 IP 且仅允许端口转发 8104；MariaDB 业务账本水位保持零漂移（Sales Invoice=4 最新 `ACC-SINV-2026-00004`，Payment Entry=3 最新 `ACC-PAY-2026-00003`，Stock Entry=4 最新 `MAT-STE-2026-00004`，`Stores - CLN` Bin 库存实际结存 `73.0`，在途仓为 0.0），中断窗口无幽灵写入。
+  4. 对抗性负例与防外泄：公网端口 80/443/3001/8104/3306 实测均为 `HTTP 000`（无监听/DROP）；宝塔面板在两机均完全不存在；生产域名 `clinic.boonai.cn` 未指向双机；Medplum 患者 5 条记录 100% 匹配合成命名规则，真实患者数为 0。
+  5. 现场路由阻断处置：排查并协助操作员清除了工作站历史残留的 `82.156.85.60 -> 192.168.140.1` 静态路由，将双机出站路由绑定至局域网物理网关 `192.168.149.1`，恢复了白名单 IP `182.139.122.130` 的直连通道。
+- 变更文件：`.agents/work-items/validation-reports/ACI-0248-independent-review-selfheal.json`、`.agents/work-items/validation-reports/ACI-0248-independent-review-selfheal.md`、`.agents/work-items/handoffs/ACI-0248.md`、`.agents/work-items/handoffs/HANDOFF-INDEX.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。未改产品业务代码。
+- 实际检查：
+  - 双机 SSH 实时取证（systemd 属性、journalctl、ps、curl、docker exec、Frappe 账本查询、iptables）；
+  - 本地工作站公网 curl 探测（全部 HTTP 000）；
+  - `node infra/docker/production/validate-production-bom.mjs`（PASS）；
+  - `corepack pnpm run test:production-platform`（2 files / 18 passed）；
+  - `corepack pnpm run validate:agent-governance`（PASS）；
+  - `corepack pnpm run validate:handoffs`（PASS）；
+  - `corepack pnpm run validate:work-items`（PASS）。
+- 数据归属/权限/审计/临床安全影响：Medplum 是临床唯一事实源，ERPNext 是进销存唯一事实源；跨机 autossh 隧道仅单向转发 8104，未暴露数据库；演练期间账本水位无篡改；全程合成数据，真实患者信息 STRICTLY FORBIDDEN。
+- 阻塞或剩余风险：`GO_LIVE_WITHHELD`；无真实浏览器 Playwright E2E；无公网 DNS/80/443；Marley 前端 desk 资源未 build（不影响 REST 调用）；2C4G 小内存 OOM 风险。
+- 下一步明确动作：
+  1. 移交项目所有者（`project_owner@ai-clinic-os`）审阅复核报告 `VR-024808`，决定是否签发人类门禁最终验收；
+  2. 保持生产锁（`GO_LIVE_WITHHELD`）；未经另行书面授权严禁 push、改 DNS、开放 80/443 或装宝塔。
+- 建议技能：独立复核协议、生产上线助手。
+
+## 2026-09-20 16:38 GMT+8 — antigravity@host — 所有者授权验收 VR-024808 并完成北京双机装配/冒烟/自愈证据本地合流（AP-024803 ACCEPTED / SELF_HEAL_VERIFIED / GO_LIVE_WITHHELD）
+
+- 执行 AI 身份：`antigravity@host`
+- 更新时间与状态：2026-09-20 16:38 GMT+8；`ACCEPTED` / `SELF_HEAL_VERIFIED` / `GO_LIVE_WITHHELD`。双机生产物料装配、合成冒烟测试与跨机自愈实测证据已获所有者验收批准，合入本地 `main`。未 push、未改生产 DNS、未开放 80/443。绝非 `PRODUCTION-READY`。
+- 任务目标：根据项目所有者在当前会话明确授权指令（“我授权批准合入。”），记录所有者最终验收凭证（AP-024803），将 VR-024808 独立复核结果与全套双机物料证据正式合入本地 `main` 分支，释放在岗锁。
+- 完成结果：
+  1. 签发所有者最终验收凭证：`.agents/work-items/approvals/ACI-0248-owner-acceptance-vr024808.json`（`AP-024803`，`ACCEPTED`）；
+  2. 工单与文档门禁状态对齐：`infra/docker/production/cross-host-tunnel.md`、`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`、`docs/governance/NEXT-TASK-ROADMAP.md` 及 `.agents/work-items/handoffs/ACI-0248.md` 全面更新为 `SELF_HEAL_VERIFIED`；
+  3. 代码与物料合入：包含两台主机独立 Compose、Debian 12 纯净重装与 Swap 指南、跨机自愈隧道 systemd、合成冒烟全流程测试报告及独立复核报告等；
+  4. 质量与治理验证：Prettier 格式化检查、`git diff --check`、`validate:agent-governance`、`validate:handoffs`、`validate:work-items` 全部 PASS；
+  5. 严格保持网络与安全防线：公网 80/443、生产域名解析、远程 push 严格保持锁定（`GO_LIVE_WITHHELD`）。
+- 变更文件：见本提交，涵盖 `.agents/work-items/**`、`infra/docker/production/**`、`docs/**`、`AI-HANDOFF.md`、`AI-ONDUTY.md`。未改产品业务代码。
+- 实际检查：
+  - `git diff --check` PASS；
+  - `npx prettier --write` PASS；
+  - `corepack pnpm run validate:agent-governance` PASS；
+  - `corepack pnpm run validate:handoffs` PASS；
+  - `corepack pnpm run validate:work-items` PASS。
+- 数据归属/权限/审计/临床安全影响：严格遵循三主体分离原则；Medplum 是临床唯一事实源，ERPNext 是进销存唯一事实源；无任何真实患者数据；跨机隧道单向绑定，未暴露数据库。
+- 阻塞或剩余风险：`GO_LIVE_WITHHELD`；无真实浏览器 Playwright E2E；无公网 DNS/80/443；Marley desk 资源未在镜像内 build；2C4G 小内存 OOM 风险。未经另行书面授权严禁 push、改 DNS、开 80/443 或装宝塔。
+- 下一步明确动作：
+  1. 释放 `AI-ONDUTY.md` 在岗锁为 `FREE`；
+  2. 向项目所有者汇报本地合入已完成；
+  3. 下一工作包按路线图由所有者授权领取（如 N3 医生端真实浏览器走查与联调）。
+- 建议技能：Docker Compose 生产编排、治理交接协议。

@@ -1,0 +1,120 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-024806",
+  "work_item_id": "ACI-0248",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "CLN-PROD-001",
+    "clinic_id": "CLN-MAIN-001"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "LIVE_DUAL_HOST_E2E_SYNTHETIC_SMOKE_TEST",
+  "commit_or_tree_ref": "3f3fa00e988eebe67439075383e0d70d77a300ce",
+  "test_environment": {
+    "clinical_host": "82.156.85.60",
+    "operations_host": "154.8.237.187",
+    "cross_host_tunnel": "127.0.0.1:8104, 172.18.0.1:8104, 172.17.0.1:8104 -> 154.8.237.187:8104",
+    "data_classification": "SYNTHETIC_TEST_ONLY (NO REAL PATIENT DATA)"
+  },
+  "verifications": [
+    {
+      "step": "01_INFRA_READY",
+      "target": "Clinical Integration -> Medplum & ERPNext REST Gateway",
+      "details": {
+        "medplum": "OK",
+        "erpRuntime": "RESOLVED",
+        "siteHost": "erp.internal",
+        "baseUrl": "http://host.docker.internal:8104",
+        "company": "Clinic",
+        "warehouse": "Stores - CLN"
+      },
+      "status": "PASS"
+    },
+    {
+      "step": "02_QUICK_VISIT_STARTED",
+      "target": "Medplum Clinical Gateway",
+      "details": {
+        "patientId": "94e7c093-0c51-4941-927e-fd8c86a1b5d2",
+        "patientDisplayName": "合成患者-b79e7fac",
+        "encounterId": "5c14bf50-6c23-4b88-904d-7fbfa3197e9b",
+        "encounterStatus": "in-progress",
+        "appointmentRequired": false
+      },
+      "status": "PASS"
+    },
+    {
+      "step": "03_NOTE_CONFIRMED",
+      "target": "Medplum DocumentReference",
+      "details": {
+        "documentReferenceId": "5dba497b-911a-4d20-a558-96a0f2e1c3de",
+        "status": "current",
+        "docStatus": "final",
+        "clinicianConfirmed": true
+      },
+      "status": "PASS"
+    },
+    {
+      "step": "04_PRESCRIPTION_SIGNED",
+      "target": "Medplum MedicationRequest",
+      "details": {
+        "medicationRequestIds": ["edd46f81-c9c5-485b-9f4c-f63d4a010fff"],
+        "drugCode": "SYN-PARACETAMOL",
+        "quantity": "9",
+        "idempotencyVerified": true
+      },
+      "status": "PASS"
+    },
+    {
+      "step": "05_BILLING_AND_PAYMENT_POSTED",
+      "target": "ERPNext Billing via 8104 Tunnel",
+      "details": {
+        "invoiceDocumentId": "ACC-SINV-2026-00004",
+        "paymentDocumentId": "ACC-PAY-2026-00003",
+        "grandTotalMinor": 9000,
+        "paidMinor": 9000,
+        "outstandingMinor": 0,
+        "settled": true,
+        "status": "Paid",
+        "idempotencyVerified": true
+      },
+      "status": "PASS"
+    },
+    {
+      "step": "06_STOCK_POSTING_DEDUCTED",
+      "target": "ERPNext Stock Entry via 8104 Tunnel",
+      "details": {
+        "stockEntryDocumentId": "MAT-STE-2026-00004",
+        "itemCode": "SYN-PARACETAMOL",
+        "warehouse": "Stores - CLN",
+        "transitWarehouseTouched": false,
+        "deductedQty": 9,
+        "batchId": "SYN-BATCH-20260920",
+        "stockLedgerVerified": true,
+        "idempotencyVerified": true
+      },
+      "status": "PASS"
+    },
+    {
+      "step": "07_ENCOUNTER_FINISHED",
+      "target": "Medplum Encounter Lifecycle",
+      "details": {
+        "encounterId": "5c14bf50-6c23-4b88-904d-7fbfa3197e9b",
+        "status": "finished",
+        "endedAt": "2026-09-20T06:28:31.636Z"
+      },
+      "status": "PASS"
+    }
+  ],
+  "overall_status": "PASS",
+  "conclusion": "DUAL_HOST_SYNTHETIC_SMOKE_TEST_PASSED / GO_LIVE_WITHHELD",
+  "remaining_risks": [
+    "GO_LIVE_WITHHELD",
+    "SELF_HEAL_UNVERIFIED",
+    "NO_PUBLIC_DNS_OR_PORTS_80_443",
+    "MARLEY_DESK_ASSETS_UNBUILT",
+    "2C4G_OOM_RISK"
+  ]
+}

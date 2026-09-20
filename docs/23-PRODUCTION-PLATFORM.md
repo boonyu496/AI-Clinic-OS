@@ -31,9 +31,9 @@
 | 主机 Nginx 示例 | `infra/docker/production/nginx.clinic.boonai.cn.conf.example` | TLS 1.2/1.3；证书来自 runtime secrets；DNS 仍锁闭                          |
 | 物料自检        | `infra/docker/production/validate-production-bom.mjs`         | 拒绝 lab 运行物、缺失接线、非回环端口与仓库内密钥夹具                      |
 
-已获授权并执行（2026-09-20）：控制台 Debian 12 重装、Swap/Docker、单向 8104 隧道、主机防火墙收口、主机 env、主机侧镜像 digest、经营机 Compose、空站点 `erp.internal`、临床机 Compose。未开 80/443。
+已获授权并执行（2026-09-20）：控制台 Debian 12 重装、Swap/Docker、单向 8104 隧道、主机防火墙收口、主机 env、主机侧镜像 digest、经营机 Compose、空站点 `erp.internal`、临床机 Compose；VR-024807 已由所有者验收；隧道会话自愈演练已由 `cursor@host` 执行（待非实施者复核）。未开 80/443。
 
-仍未获另行授权：`git push`、改 DNS、开放 80/443、导入真实患者。主机键独立通道核验已闭合（`HOST_KEY_CONSOLE_VERIFIED`）。这不是 `PRODUCTION-READY`。
+仍未获另行授权：`git push`、改 DNS、开放 80/443、导入真实患者。主机键独立通道核验已闭合（`HOST_KEY_CONSOLE_VERIFIED`）。自愈保持 `SELF_HEAL_UNVERIFIED` 直至独立复核。这不是 `PRODUCTION-READY`。
 
 ## 3. 如何自检
 

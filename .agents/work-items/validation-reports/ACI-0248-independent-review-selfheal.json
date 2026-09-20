@@ -1,0 +1,88 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-024808",
+  "work_item_id": "ACI-0248",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "CLN-PROD-001",
+    "clinic_id": "CLN-MAIN-001"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "LIVE_DUAL_HOST_INDEPENDENT_REVIEW_OF_SELFHEAL_REHEARSAL",
+  "commit_or_tree_ref": "3f3fa00e988eebe67439075383e0d70d77a300ce",
+  "parent_commit": "d1576137c229ad7720b6eb1525e02bd8a60c611e",
+  "reviewed_report": "ACI-0248-selfheal-rehearsal.md",
+  "authorization_ref": "APR-ACI0248-EXEC-SELFHEAL-20260920 / AP-024802",
+  "isolation_worktree": "C:\\Temp\\clinic-aci0248-review-selfheal-3f3fa00",
+  "verifications": [
+    {
+      "target": "clinical systemd clinic-erp-tunnel.service",
+      "check": "NRestarts=1, auto-reconnect timing, PID transition",
+      "expected": "ActiveState=active, NRestarts=1, MainPID=352669, child ssh=352689, restart window ~6s",
+      "actual": "ActiveState=active, NRestarts=1, MainPID=352669, child ssh=352689, journal confirms kill at 15:28:40 and restart at 15:28:46",
+      "status": "PASS"
+    },
+    {
+      "target": "clinical host and integration container ERP connectivity",
+      "check": "loopback and container-level frappe.ping",
+      "expected": "host loopback 8104 and host.docker.internal:8104 return {\"message\":\"pong\"}",
+      "actual": "both host loopback and container fetch return {\"message\":\"pong\"}",
+      "status": "PASS"
+    },
+    {
+      "target": "clinical integration service health endpoints",
+      "check": "GET /health/live and /health/ready",
+      "expected": "live ok, ready ok, erpPlatform=configured, clinicErpHttp=configured",
+      "actual": "live status 200 ok, ready status 200 ok with all 7 checks configured/production_verified",
+      "status": "PASS"
+    },
+    {
+      "target": "operations host sshd listener integrity",
+      "check": "sshd listener not interrupted during rehearsal",
+      "expected": "sshd MainPID=2452 uninterrupted, tunnel session 370093/370099 active",
+      "actual": "sshd MainPID=2452 running 16h+, tunnel session 370093/370099 active since 15:28",
+      "status": "PASS"
+    },
+    {
+      "target": "operations host tunnel account least privilege",
+      "check": "authorized_keys restrictions",
+      "expected": "restrict,port-forwarding,permitopen=\"127.0.0.1:8104\",from=\"82.156.85.60\"",
+      "actual": "restrict,port-forwarding,permitopen=\"127.0.0.1:8104\",from=\"82.156.85.60\" verified",
+      "status": "PASS"
+    },
+    {
+      "target": "operations ERPNext MariaDB watermarks and ledger consistency",
+      "check": "no phantom writes, watermarks unchanged during/after interrupt",
+      "expected": "sinv=4 (ACC-SINV-2026-00004), pay=3 (ACC-PAY-2026-00003), ste=4 (MAT-STE-2026-00004), Bin Stores - CLN=73.0, GIT=0.0",
+      "actual": "sinv=4 (ACC-SINV-2026-00004 Paid 90), pay=3 (ACC-PAY-2026-00003), ste=4 (MAT-STE-2026-00004 Material Issue), Bin=73.0",
+      "status": "PASS"
+    },
+    {
+      "target": "both hosts perimeter fail-closed and security",
+      "check": "public app ports 80/443/8104/3306/3001, Baota absent, DNS withheld",
+      "expected": "all public HTTP curl http_code=000, Baota absent, clinic.boonai.cn not pointing to dual hosts",
+      "actual": "all public targets HTTP 000, Baota absent on both hosts, DNS resolves to local stub 198.18.0.64",
+      "status": "PASS"
+    },
+    {
+      "target": "clinical Medplum patient privacy",
+      "check": "all patient records synthetic",
+      "expected": "non-synthetic patient count = 0",
+      "actual": "5 total, 5 synthetic (^(合成|SYN|synthetic)), 0 non-synthetic",
+      "status": "PASS"
+    }
+  ],
+  "overall_status": "PASS",
+  "conclusion": "PASS / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD",
+  "evidence_grade": "REAL_INTEGRATION_DUAL_HOST_LIVE_REHEARSAL_VERIFIED",
+  "remaining_risks": [
+    "GO_LIVE_WITHHELD",
+    "NO_BROWSER_E2E",
+    "NO_PUBLIC_DNS_OR_PORTS_80_443",
+    "MARLEY_DESK_ASSETS_UNBUILT",
+    "2C4G_OOM_RISK"
+  ]
+}
