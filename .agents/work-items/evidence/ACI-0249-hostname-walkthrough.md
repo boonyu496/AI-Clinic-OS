@@ -1,8 +1,8 @@
 # ACI-0249 主机名联调：https://clinic.boonai.cn（回环/SSH，非公网 DNS）
 
-状态：`HOSTNAME_WALKTHROUGH_REACHED_DEX / LIVE_IDP_WITHHELD / GO_LIVE_WITHHELD`  
-实施者：`cursor@host`  
-时间：2026-09-20 17:21 +08:00  
+状态：`HOSTNAME_WALKTHROUGH_REACHED_DEX / LIVE_IDP_WITHHELD / GO_LIVE_WITHHELD`
+实施者：`cursor@host`
+时间：2026-09-20 17:21 +08:00
 所有者授权：`.agents/work-items/human-gates/ACI-0249-owner-hostname-walkthrough-authorization.json`
 
 ## 要不要进真实 clinic.boonai.cn？

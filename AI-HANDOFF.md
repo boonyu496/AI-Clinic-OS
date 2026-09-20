@@ -7667,3 +7667,45 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：实施者不得自验收；登录后 P0 未走；`GO_LIVE_WITHHELD`。
 - 下一步明确动作：`antigravity@host` 在隔离目录检出本提交 SHA，出具 VR-024902。未经另授不 push。
 - 建议技能：独立复核协议。
+
+## 2026-09-20 19:14 GMT+8 — cursor@host — ACI-0249 修复 VR-024902 尾随空格与 Prettier（本地 commit / 禁止 push）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-20 19:14 GMT+8。`IMPLEMENTED_CANDIDATE / AWAITING_VALIDATION / GO_LIVE_WITHHELD`。已按所有者「继续修复」清除 VR-024902 指出的尾随空格与 Prettier 差异。未 push、未改 DNS、未开公网 80/443。绝非 `PRODUCTION-READY`。
+- 任务目标：关闭 VR-024902 阻断项（`git diff --check` 尾随空格与 Prettier）。
+- 完成结果：对 3 个证据 Markdown 去掉行尾空格；对 `ACI-0249.json` 与合成员工证据跑 Prettier；纳入 VR-024902 报告。
+- 变更文件：见本提交。未把口令或 TOTP 种子写入仓库。
+- 实际检查：`git diff --check`；`npx prettier --check` 针对被点名文件 PASS；治理三检与 BOM / production-platform 测试。未跑登录后浏览器 P0。
+- 数据归属/权限/审计/临床安全影响：无产品行为变化。
+- 阻塞或剩余风险：实施者不得自验收；登录后 P0 未走；`GO_LIVE_WITHHELD`。
+- 下一步明确动作：`antigravity@host` 隔离检出本提交 SHA，出具 VR-024903。未经另授不 push。
+- 建议技能：独立复核协议。
+
+## 2026-09-20 18:52 GMT+8 — antigravity@host — ACI-0249 候选提交 0206c9c 隔离独立复核（VR-024902 FAIL / REQUEST_CHANGES）
+
+- 执行 AI 身份：`antigravity@host`（独立第三方复核者，非实施者 `cursor@host`）
+- 更新时间与状态：2026-09-20 18:52 GMT+8。`FAIL / REQUEST_CHANGES / AWAITING_VALIDATION / GO_LIVE_WITHHELD`。隔离目录检出 Candidate SHA `0206c9ce3864e37191483d7e37d41ae91243aab3`（Parent: `7b42cd04e52ca215aed8ab0108b0c8e0965bf44b`）。双机穿透实测与平台测试全绿；因 git diff --check 尾随空格与 Prettier 格式差异判定阻断。未 push、未改生产 DNS、未开 80/443。绝非 `PRODUCTION-READY`。
+- 任务目标：响应项目所有者指令（“重新复核”），在独立干净隔离目录检出实施者提交的 Candidate SHA `0206c9ce`，依据《非实施者独立复核操作规范与标准流程》（`INDEPENDENT-REVIEW-PROTOCOL.md`）执行全套七步法独立复核。
+- 完成结果：
+  1. 签发隔离独立复核报告：`.agents/work-items/validation-reports/ACI-0249-independent-review-0206c9c.json` 与 `.md`（`VR-024902`，判定结论 **FAIL / REQUEST_CHANGES**）；
+  2. 前序阻断项复验（PASS）：
+     - P1-1（exact SHA）：在 `C:\Temp\clinic-aci0249-review-0206c9c` 成功检出 `0206c9ce`，父提交确为 `7b42cd04`；
+     - P1-2（OIDC_AUDIENCE 漂移）：仓库 `compose.clinical.yml` 已对齐为 `ai-clinic-doctor-web`，与双机运行时一致；
+  3. 新阻断项清单（FAIL）：
+     - `git diff --check 7b42cd04..HEAD` 失败：在 `.agents/work-items/evidence/ACI-0249-hostname-walkthrough.md`（第 3、4、5 行）、`ACI-0249-n3-loopback-walkthrough.md`（第 3、4、5 行）、`ACI-0249-synthetic-staff-totp.md`（第 3、4、5、14 行）发现 10 处 Markdown 换行双空格（trailing whitespace）；
+     - Prettier 样式检查告警：`.agents/work-items/agent-outputs/ACI-0249.json` 与 `evidence/ACI-0249-synthetic-staff-totp.md` 存在格式排版差异；
+  4. 隔离环境自动化测试与实机取证（全部通过）：
+     - 隔离运行 `test:production-platform`（Vitest 18/18 PASS）；
+     - `validate-production-bom.mjs` PASS；
+     - 治理三检（governance / handoffs tasks=122 / work-items）PASS；
+     - 临床机 `ss` 仅监听 `127.0.0.1:80/443/8080` 及网桥 `443`，`0.0.0.0:80/443` 完全不存在；工作站探测全部公网端口返回 HTTP 000（DROP）；
+     - 仓库无密码，口令及 TOTP 种子仅在主机 0600 文件；Postgres 身份表实体及 confirmed TOTP 实机核验一致；Medplum 患者全为合成；ERP MariaDB 水位（SINV=4, PAY=3, STE=4, Bin=73.0）零漂移。
+- 变更文件：`.agents/work-items/validation-reports/ACI-0249-independent-review-0206c9c.json`、`.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。未改产品业务代码。
+- 实际检查：隔离目录 `git rev-parse`、`git diff --check`、`prettier --check`、Vitest 18/18、BOM validator、治理三检、双机 SSH 穿透实测。
+- 数据归属/权限/审计/临床安全影响：Medplum 是临床唯一事实源，ERPNext 是进销存唯一事实源；无真实患者数据；密码凭据不入库。
+- 阻塞或剩余风险：10 处尾随空格与 2 处 Prettier 格式差异；无浏览器真实会话登录 E2E（停在 Dex 登录墙）；`LIVE_IDP_WITHHELD`；`GO_LIVE_WITHHELD`。
+- 下一步明确动作：
+  1. 实施者 `cursor@host` 运行 Prettier 格式化并清除 3 个 Markdown 证据文件的尾随空格；
+  2. 提交为独立的修复 Commit（`fix(platform): clear ACI-0249 whitespace and prettier gates`，禁止 push），生成新的 Candidate SHA；
+  3. `antigravity@host` 在隔离目录复验该新 Candidate SHA 并签发 `VR-024903 PASS / AWAITING_HUMAN_GATE`。
+- 建议技能：独立复核协议、生产装配。

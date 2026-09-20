@@ -1,8 +1,8 @@
 # ACI-0249 主机合成医师 + TOTP（口令未入库）
 
-状态：`HOST_SYNTHETIC_PHYSICIAN_PROVISIONED / TOTP_CONFIRMED / AWAITING_VALIDATION / GO_LIVE_WITHHELD`  
-实施者：`cursor@host`  
-时间：2026-09-20 17:52 +08:00  
+状态：`HOST_SYNTHETIC_PHYSICIAN_PROVISIONED / TOTP_CONFIRMED / AWAITING_VALIDATION / GO_LIVE_WITHHELD`
+实施者：`cursor@host`
+时间：2026-09-20 17:52 +08:00
 所有者授权：`.agents/work-items/human-gates/ACI-0249-owner-synthetic-staff-totp-authorization.json`
 
 绝非 `E2E-VERIFIED`，绝非 `PRODUCTION-READY`。未提交浏览器口令走查。实施者不得自验收。
@@ -11,21 +11,21 @@
 
 所有者指令：「只在主机上建合成员工 + TOTP（口令不得入库）」。
 
-已做：临床机 Dex 合成医师、Integration 身份域行、服务端已确认 TOTP、主机 0600 凭据文件。  
+已做：临床机 Dex 合成医师、Integration 身份域行、服务端已确认 TOTP、主机 0600 凭据文件。
 未做：公网 DNS、公网 80/443、git push、真实患者、真实员工、登录后 P0 浏览器走查。
 
 ## 主机事实（无密钥）
 
-| 项 | 值 |
-| --- | --- |
-| 邮箱 | `physician-01@clinic.local` |
-| Dex / identity `userID` | `02490000-0000-4000-8000-000000000001` |
-| Issuer | `https://clinic.boonai.cn/dex` |
-| 租户 / 诊所 | `CLN-PROD-001` / `CLN-MAIN-001` |
-| 角色 / 资格 | `DOCTOR` / `PHYSICIAN` |
-| TOTP | `staff_mfa_totp.status=CONFIRMED` |
-| 凭据文件 | `/root/aci0249-synthetic-physician-login.txt` mode `600` |
-| 仓库 Dex | `infra/docker/production/dex.yaml.example` **无** `staticPasswords` |
+| 项                      | 值                                                                  |
+| ----------------------- | ------------------------------------------------------------------- |
+| 邮箱                    | `physician-01@clinic.local`                                         |
+| Dex / identity `userID` | `02490000-0000-4000-8000-000000000001`                              |
+| Issuer                  | `https://clinic.boonai.cn/dex`                                      |
+| 租户 / 诊所             | `CLN-PROD-001` / `CLN-MAIN-001`                                     |
+| 角色 / 资格             | `DOCTOR` / `PHYSICIAN`                                              |
+| TOTP                    | `staff_mfa_totp.status=CONFIRMED`                                   |
+| 凭据文件                | `/root/aci0249-synthetic-physician-login.txt` mode `600`            |
+| 仓库 Dex                | `infra/docker/production/dex.yaml.example` **无** `staticPasswords` |
 
 明文口令与 TOTP 种子只写在上述主机文件，未写入 git、未写入本证据、未写入交接正文。
 

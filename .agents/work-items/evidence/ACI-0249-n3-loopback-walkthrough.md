@@ -1,8 +1,8 @@
 # ACI-0249 实施者自测：N3 医生端回环/SSH 走查
 
-状态：`IMPLEMENTED_CANDIDATE / LOGIN_WALL / LIVE_IDP_WITHHELD / GO_LIVE_WITHHELD`  
-实施者：`cursor@host`  
-时间：2026-09-20 16:55 +08:00  
+状态：`IMPLEMENTED_CANDIDATE / LOGIN_WALL / LIVE_IDP_WITHHELD / GO_LIVE_WITHHELD`
+实施者：`cursor@host`
+时间：2026-09-20 16:55 +08:00
 证据上限：真实浏览器打开员工登录壳并点到 OIDC 跳转。**不是** P0 就诊闭环浏览器 E2E，**不是** `E2E-VERIFIED`，**不是** `PRODUCTION-READY`。
 
 ## 授权与红线

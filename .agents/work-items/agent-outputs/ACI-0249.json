@@ -81,9 +81,7 @@
       "classification": "NO_PATIENT_DATA"
     }
   ],
-  "contracts_produced": [
-    "DoctorWebLoopbackWalkthrough@ACI-0249"
-  ],
+  "contracts_produced": ["DoctorWebLoopbackWalkthrough@ACI-0249"],
   "risk_and_fallback": "If review finds a public 0.0.0.0:80/443 business listener, a DNS change, committed passwords/TOTP seeds, or a PRODUCTION-READY claim, reject. Browser login after Dex+TOTP was not walked.",
   "handoff": {
     "next_agents": ["verification-release"],
