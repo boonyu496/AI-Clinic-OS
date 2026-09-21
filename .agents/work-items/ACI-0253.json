@@ -73,7 +73,11 @@
     "uri": "repo://.agents/work-items/approvals/ACI-0253-owner-final-acceptance.json",
     "integrity_sha256": "ed372c38f0539b8c70fecffb5c4a7e2117ee0a3ac566ad378af5c1a94d5e972"
   },
+  "deployment_evidence_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0253-clinical-host-deploy-3d90d08.md",
+    "integrity_sha256": "3deb87bd6ccc9e38fa457564a0e3102a48df266b73853e38e0422937df8ddae2"
+  },
   "candidate_sha": "3d90d0872abea248c891c50ad49dee27bca1ca03",
-  "notes": "Owner accepted AP-025301 after independent exact-SHA review VR-025301 by copilot@host. ACI-0253 is ACCEPTED on local main only. The two minimal repairs preserve explicit clinical confirmation, tenant/clinic authorization, read audit and ERP write mapping fail-closed boundaries. Real deployment, browser P0, PostgreSQL/ERP interleaving and production enablement remain unverified. GO_LIVE_WITHHELD.",
+  "notes": "Owner accepted AP-025301 after independent exact-SHA review VR-025301 by copilot@host. ACI-0253 is ACCEPTED on local main and exact SHA 3d90d08 is DEPLOYED_SYNTHETIC_HOST / HEALTH_VERIFIED on the clinical test host. The two minimal repairs preserve explicit clinical confirmation, tenant/clinic authorization, read audit and ERP write mapping fail-closed boundaries. Browser P0, PostgreSQL/ERP interleaving and production enablement remain unverified. GO_LIVE_WITHHELD.",
   "integrity_sha256": "0253aa0400000000000000000000000000000000000000000000000000000253"
 }
