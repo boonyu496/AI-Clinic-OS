@@ -16,15 +16,15 @@
     "authorization_proof": {
       "proof_ref": {
         "kind": "decision",
-        "uri": "repo://.agents/work-items/human-gates/ACI-0251-owner-visible-golden-dx-p0-rerun-authorization-20260921.json",
-        "integrity_sha256": "7eee2f587d1ac9d845975c123d93f60297d2e19a70cc0feebc6f40d97b7d9fe0",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0251-owner-vr025105-rework-authorization-20260921.json",
+        "integrity_sha256": "339d298f94409b7dab6f3b67c451bc97e45c60ee546e898e3a6dc971fa4fdc9d",
         "classification": "NO_PATIENT_DATA",
-        "note": "Owner authorized adjusting the walkthrough selector to the visible golden diagnosis pill, then rerunning complete synthetic-host browser P0."
+        "note": "Owner authorized VR-025105 rework: run-bound receipts, separate FEFO and billing 403, disambiguate AP-025101, and freeze a local candidate."
       },
       "issuer": "project_owner@ai-clinic-os",
       "policy_version": "2.0.0",
       "expires_at": "2026-12-31T00:00:00Z",
-      "scope_hash": "7eee2f587d1ac9d845975c123d93f60297d2e19a70cc0feebc6f40d97b7d9fe0"
+      "scope_hash": "339d298f94409b7dab6f3b67c451bc97e45c60ee546e898e3a6dc971fa4fdc9d"
     }
   },
   "evidence": [
@@ -76,6 +76,20 @@
       "integrity_sha256": "e4ca0b50b7d4b1243363edac6ef45bc855d55e2ddafd96423096828ffe8a521d",
       "classification": "NO_PATIENT_DATA",
       "note": "Visible golden diagnosis pill signed successfully. Complete P0 failed closed at L4 drug-catalog suggestions with GET /drugs 200 and zero visible options. Prescription drafts remain 0."
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0251-synthetic-catalog-p0-rx-stop.md",
+      "integrity_sha256": "16f826bd89cdb5dd22bc45247283de47d88811f7b03143ccb2625c325be63e7f",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Synthetic LOCAL_MVP catalog and owner-confirmed SYN-PARACETAMOL mapping were seeded. Real Chrome signed a PARACETAMOL prescription. Dispense/billing failed closed. Integration was not rebuilt."
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0251-vr025105-rework-receipts.md",
+      "integrity_sha256": "2d7fdd36f50f5f23ca27922ebb6792f2a20b9ca0a186fc8a129b3fe32bb95e43",
+      "classification": "NO_PATIENT_DATA",
+      "note": "VR-025105 rework receipts: window-bound catalog/mapping audit/SIGNED hashes; GET-only FEFO INVENTORY_CLINIC_TIMEZONE_NOT_ESTABLISHED vs billing 403 CLINIC_ERP_MAPPING_SCOPE_MISMATCH."
     }
   ],
   "approval_plan": {
@@ -92,7 +106,26 @@
     ]
   },
   "claim_status": "BLOCKED",
-  "summary": "Owner authorized a selector change to the visible golden diagnosis pill and a complete synthetic P0 rerun. Real Chrome Dex/TOTP/session, Quick Visit, formal note and formal diagnosis confirmation passed. The run failed closed at prescription_catalog_option because GET /drugs 200 returned no visible suggestions on the L4 prescription page. Dispensing and billing were not reached. AWAITING_VALIDATION and GO_LIVE_WITHHELD remain active.",
+  "summary": "VR-025105 rework captured run-bound receipts. Window-scoped catalog_window=1, mapping ATTEMPTED/SUCCEEDED, prescription_signed_window=3, downstream zeros. GET-only FEFO returned HTTP 200 with block INVENTORY_CLINIC_TIMEZONE_NOT_ESTABLISHED; GET /billing/service-items returned 403 CLINIC_ERP_MAPPING_SCOPE_MISMATCH. AP-025101 remains previous-scope only. AWAITING_VALIDATION and GO_LIVE_WITHHELD remain active.",
+  "base_sha": "c41db1856fe2861d4ad1807224ca468f5e659508",
+  "changed_paths": [
+    ".agents/work-items/ACI-0251.json",
+    ".agents/work-items/agent-outputs/ACI-0251.json",
+    ".agents/work-items/evidence/ACI-0251-synthetic-catalog-p0-rx-stop.md",
+    ".agents/work-items/evidence/ACI-0251-vr025105-rework-receipts.md",
+    ".agents/work-items/handoffs/ACI-0251.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/human-gates/ACI-0251-owner-synthetic-catalog-p0-rx-continuation-authorization-20260921.json",
+    ".agents/work-items/human-gates/ACI-0251-owner-vr025105-rework-authorization-20260921.json",
+    ".agents/work-items/validation-reports/ACI-0251-codex-independent-review-catalog-rx.json",
+    ".agents/work-items/validation-reports/ACI-0251-codex-independent-review-catalog-rx.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "output/playwright/aci-0251/load-and-run.cjs",
+    "output/playwright/aci-0251/secret-safe-p0.cjs"
+  ],
   "artifacts": [
     {
       "kind": "test",
@@ -135,6 +168,18 @@
       "uri": "repo://.agents/work-items/evidence/ACI-0251-visible-golden-dx-p0-stop.md",
       "integrity_sha256": "e4ca0b50b7d4b1243363edac6ef45bc855d55e2ddafd96423096828ffe8a521d",
       "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0251-synthetic-catalog-p0-rx-stop.md",
+      "integrity_sha256": "16f826bd89cdb5dd22bc45247283de47d88811f7b03143ccb2625c325be63e7f",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0251-vr025105-rework-receipts.md",
+      "integrity_sha256": "2d7fdd36f50f5f23ca27922ebb6792f2a20b9ca0a186fc8a129b3fe32bb95e43",
+      "classification": "NO_PATIENT_DATA"
     }
   ],
   "contracts_produced": [
@@ -149,7 +194,9 @@
       "a non-cursor@host reviewer independently validates the evidence"
     ],
     "blocked_by": [
-      "GET /v1/drugs returned 200 but the visible L4 catalog listbox showed no options for the P0 search term",
+      "Independent non-cursor@host review of the new candidate is outstanding",
+      "GET dispense-verification HTTP 200 with FEFO_BLOCK_CODE=INVENTORY_CLINIC_TIMEZONE_NOT_ESTABLISHED; no recommended batch",
+      "GET /v1/billing/service-items HTTP 403 CLINIC_ERP_MAPPING_SCOPE_MISMATCH is a separate fail-closed surface",
       "Dispensing, stock posting, billing and encounter completion remain unverified"
     ]
   },
@@ -198,6 +245,20 @@
         "integrity_sha256": "7eee2f587d1ac9d845975c123d93f60297d2e19a70cc0feebc6f40d97b7d9fe0",
         "classification": "NO_PATIENT_DATA",
         "note": "Visible golden diagnosis selector and complete P0 rerun only; independent review and final acceptance remain outstanding."
+      },
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0251-owner-synthetic-catalog-p0-rx-continuation-authorization-20260921.json",
+        "integrity_sha256": "f3c56f6c0318187233788d8f65632e049c5e19e765266e6be07bc6e179295c27",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Synthetic catalog seed and P0 prescription continuation only; aligning CLINIC_ERP_* UUIDs, independent review and final acceptance remain outstanding."
+      },
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0251-owner-vr025105-rework-authorization-20260921.json",
+        "integrity_sha256": "339d298f94409b7dab6f3b67c451bc97e45c60ee546e898e3a6dc971fa4fdc9d",
+        "classification": "NO_PATIENT_DATA",
+        "note": "VR-025105 rework only; independent review of the new candidate and final acceptance remain outstanding."
       }
     ]
   },

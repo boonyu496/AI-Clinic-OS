@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0251-VR025105-REWORK-20260921",
+  "work_item_id": "ACI-0251",
+  "approval_type": "OWNER_REQUEST_CHANGES_REWORK_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-21T18:53:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "返修：ACI-0251",
+  "recording_clerk": "cursor@host",
+  "scope": "Address VR-025105 REQUEST_CHANGES for the synthetic catalog and P0 prescription continuation only. Produce run-bound redacted receipts, separate FEFO evidence from billing 403, disambiguate the prior AP-025101 acceptance pointer, and freeze the ACI-0251 evidence pack as a local candidate commit. Do not align CLINIC_ERP_*, rebuild Integration, or resume dispense/billing writes.",
+  "authorized_actions": [
+    "Record this owner 返修 instruction as a human gate",
+    "Read-only live probe of Integration Postgres catalog, mapping, mapping audit, prescription_draft and downstream counts for CLN-PROD-001 / CLN-MAIN-001, emitting identifier hashes only",
+    "Read-only docker logs and GET-only capture of /v1/encounters/:id/dispense-verification and /v1/billing/service-items metadata (status, error/block code, correlation_id) without POST dispensing, stock or billing",
+    "Establish workstation loopback SSH tunnel and isolated real Chrome only if a GET-only session is required to capture FEFO/billing receipts",
+    "Update ACI-0251 evidence, WorkItem, AgentOutput, handoffs and related governance docs",
+    "Create a local candidate commit of ACI-0251 evidence/governance files only, without pushing",
+    "Close loopback SSH tunnel upon completion"
+  ],
+  "not_authorized": [
+    "No product source changes",
+    "No aligning CLINIC_ERP_TENANT_ID or CLINIC_ERP_CLINIC_ID",
+    "No Integration rebuild or container recreate",
+    "No POST dispense verification, stock posting, billing charge, payment or encounter completion",
+    "No push to remote repositories",
+    "No DNS modifications",
+    "No opening public ports",
+    "No modifying Nginx configuration",
+    "No real patient data",
+    "No force-click of visually-hidden test controls",
+    "No implementer self-acceptance",
+    "No PRODUCTION-READY claim; GO_LIVE_WITHHELD remains active"
+  ],
+  "prerequisites": [
+    "VR-025105 FAIL / REQUEST_CHANGES / AWAITING_VALIDATION / GO_LIVE_WITHHELD",
+    "Prior catalog/P0 continuation authorization remains in force for the existing synthetic rows",
+    "ACI-0255 current switch remains live"
+  ],
+  "final_acceptance_gate": "HIGH: stop at AWAITING_VALIDATION for non-cursor@host independent review of the new candidate. Do not reuse AP-025101 as current-scope final acceptance."
+}

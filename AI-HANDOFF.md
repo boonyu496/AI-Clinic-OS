@@ -8327,6 +8327,39 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   2. 合成药品目录补充后，另行授权继续 P0 处方链路；
   3. 其余工作项见 NEXT-TASK-ROADMAP.md。
 
+## 2026-09-21 16:55 GMT+8 — cursor@host — ACI-0251 补充合成药品目录并续跑 P0 处方/发药/收费
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-21 16:55 GMT+8；`ACI-0251_PARTIAL_PASS / FAIL_CLOSED_CLINIC_ERP_MAPPING_SCOPE_MISMATCH / AWAITING_VALIDATION / GO_LIVE_WITHHELD`。已关闭工作站回环 SSH 转发并释放在岗锁。
+- 任务目标：按所有者授权补充合成药品目录，并将隔离真实 Chrome P0 继续到处方签署、发药、库存过账、收费与结束接诊。不得 push、改 DNS、开放公网、修改 Nginx、重建 Integration、force-click 隐藏控件或使用真实患者数据。
+- 完成结果：
+  1. 现网探测后写入 LOCAL_MVP 目录一项（`clinical_code=PARACETAMOL`，检索词覆盖「对乙酰氨基酚」）并确认唯一映射到现网 `SYN-PARACETAMOL`；未新建第二 SKU；
+  2. 真实 Chrome 正式签方 PASS（`PRESCRIPTION_SIGNED=PASS`，`prescription_draft` SIGNED=3）；
+  3. 发药核验因无 FEFO 推荐保持禁用；`GET /v1/billing/service-items` 返回 403 `CLINIC_ERP_MAPPING_SCOPE_MISMATCH`（`CLINIC_ERP_*` 仍为 UUID，不等于 `CLN-PROD-001` / `CLN-MAIN-001`）；
+  4. 发药/库存/收费仍为 0。公网 80/443 DROP；Nginx 哈希未变；Integration 未重建。
+- 变更文件：新增人类门禁与本轮停止证据；更新 ACI-0251 工单/交接/AgentOutput、HANDOFF-INDEX、路线图、合成主机清单、`output/playwright/aci-0251/secret-safe-p0.cjs`、`AI-ONDUTY.md`、`AI-HANDOFF.md`。未改产品源码、未 commit、未 push。
+- 实际检查：远端 live/ready/Dex/ERP pong/公网 DROP；真实 Chrome 走查签方 PASS 后发药/收费失败关闭；Postgres 只读对账见证据。治理校验在收尾执行。
+- 数据归属/权限/审计/临床安全影响：仅合成作用域新增会话、患者确认、Encounter、正式病历/诊断、正式签方与目录/映射审计；未发药、未扣库、未收费；无真实患者、无秘密落盘。
+- 阻塞或剩余风险：诊所-ERP 站点作用域 UUID 与请求 `CLN-PROD-001`/`CLN-MAIN-001` 不一致；完整发药/收费未打通；独立复核与最终验收未做；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：由非 `cursor@host` 独立复核目录种子、映射审计与签方证据。若要对齐 `CLINIC_ERP_TENANT_ID`/`CLINIC_ERP_CLINIC_ID`（同一镜像、不重建），须项目所有者另行授权。禁止未经授权 push、DNS、公网端口、Nginx 改写、Integration 重建或 force-click 隐藏控件。
+- 建议技能：独立复核协议；随后若授权对齐 CLINIC_ERP_* 再用 Playwright secret-safe。
+
+## 2026-09-21 17:15 GMT+8 — codex@host — ACI-0251 合成目录/映射/签方证据独立复核
+
+- 执行 AI 身份：`codex@host`
+- 更新时间与状态：2026-09-21 17:15 GMT+8；`VR-025105 FAIL / REQUEST_CHANGES / AWAITING_VALIDATION / GO_LIVE_WITHHELD`。
+- 任务目标：非 `cursor@host` 独立复核本轮目录种子、唯一映射审计、正式签方、发药/收费失败关闭与下游零写入证据；不修改产品代码或远端状态。
+- 完成结果：
+  1. exact SHA `3d90d08` / parent `87a12a0` / clean detached worktree、授权/证据/AgentOutput SHA-256、脚本防绕过边界与静态 403 合同核验通过；
+  2. 隔离定向测试 4 文件 52/52 PASS；Integration/Doctor Web typecheck、定向 Prettier、脚本语法、治理三检与敏感日志扫描 PASS；
+  3. 当前不签发独立 PASS：本轮证据与治理仍未固定到新 candidate commit；仓库没有 run-bound 的脱敏浏览器/API/数据库/审计收据；实机只读连接因可用公钥被拒与配置端口超时未完成；
+  4. FEFO 无推荐与 billing 403 是两个独立阻断，现有证据不足以证明对齐 `CLINIC_ERP_*` 会解除 FEFO；WorkItem 的 `acceptance_ref` 仍指向上一阶段 AP-025101。
+- 变更文件：新增 `VR-025105` Markdown/JSON；更新 ACI-0251 WorkItem、单项 handoff、HANDOFF-INDEX、`AI-ONDUTY.md`、`AI-HANDOFF.md` 与 `C:\Temp\ai-clinic-os-handoff.md`。未改产品源码、未改主机、未 commit、未 push。
+- 数据归属/权限/审计/临床安全影响：只读复核与治理记录；未访问真实患者；未写 Medplum/ERPNext；未降低 SSH 主机键校验；未改密钥、Nginx、DNS、公网端口、容器或 `CLINIC_ERP_*`。
+- 阻塞或剩余风险：目录/映射审计/签方/下游零写入仍为实施者申报、运行态未独立重算；FEFO 根因未解析；完整 P0 未闭环；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。隔离 worktree 的 Git 注册已清除，但策略阻止递归删除安装依赖后残留的 `C:\Temp\clinic-aci0251-review-codex-3d90d08`，未改用跨 shell 强删。
+- 下一步明确动作：先固定本轮证据为 exact candidate/parent 范围，补 run marker/标识哈希绑定的脱敏只读收据，再由非 `cursor@host` 可信通道穿透复核。对齐 `CLINIC_ERP_*` 与续跑仍须所有者另行授权。
+- 建议技能：独立复核协议、Playwright secret-safe（仅在另行授权重跑时）。
+
 ## 2026-09-21 18:20 GMT+8 — codex@host — ACI-0227 验收缺口独立复核
 
 - 执行 AI 身份：`codex@host`
@@ -8360,3 +8393,20 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：ADR-035、临床阈值/来源许可/医师会签、`clinic.p0.tcm-core` 生产钉扎、L4/L5、push、deploy、E2E 与 go-live 均未授权或未验证。不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`；`GO_LIVE_WITHHELD` 仍有效。
 - 下一步明确动作：若需 push、临床会签、ADR 接受或生产启用，分别建立新授权与验证链；本次到本地 main 提交为止。
 - 建议技能：独立复核协议；临床会签阶段使用药物安全与知识来源专项流程。
+
+## 2026-09-21 19:10 GMT+8 — cursor@host — ACI-0251 VR-025105 返修
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-21 19:10 GMT+8；`ACI-0251_REWORK_RECEIPTS_CAPTURED / AWAITING_VALIDATION / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：按所有者「返修：ACI-0251」处理 `VR-025105`：固化 candidate、补 run-bound 脱敏收据、分开 FEFO 与收费 403、拆开 AP-025101。不得对齐 `CLINIC_ERP_*`、重建 Integration、POST 发药/库存/收费、push 或自验收。
+- 完成结果：
+  1. 窗 `2026-09-21 16:32–16:56 +08` 只读重算：`catalog_window=1`、`mapping_active=1`、映射 ATTEMPTED/SUCCEEDED、`prescription_signed_window=3`、发药/库存/收费=0；
+  2. GET-only 真实 Chrome：`GET .../dispense-verification` HTTP 200，`FEFO_BLOCK_CODE=INVENTORY_CLINIC_TIMEZONE_NOT_ESTABLISHED`；`GET /v1/billing/service-items` HTTP 403 `CLINIC_ERP_MAPPING_SCOPE_MISMATCH`；
+  3. WorkItem 以 `previous_acceptance_ref` 保留 AP-025101，当前续跑无最终验收；
+  4. 本地 candidate 相对 parent `c41db1856fe2861d4ad1807224ca468f5e659508` 固定 ACI-0251 证据包。未 push。
+- 变更文件：返修门禁与收据、ACI-0251 工单/AgentOutput/交接、VR-025105 文件纳入 candidate、走查脚本 GET-only、HANDOFF-INDEX、路线图、合成主机清单、`AI-ONDUTY.md`、`AI-HANDOFF.md`。未改产品源码。ACI-0254 未跟踪文件未纳入。
+- 实际检查：live/ready 200、回环 HTTPS/Dex 200、ERP pong 200、公网 80/443 DROP、Nginx 哈希未变、GET-only 后 `staff_session=24` 且下游仍为 0。治理校验在收尾执行。
+- 数据归属/权限/审计/临床安全影响：只读重算与 GET-only；无新签方、发药、扣库、收费；无真实患者、无秘密落盘。
+- 阻塞或剩余风险：独立复核未做；对齐 `CLINIC_ERP_*` 与续跑发药/收费仍须新授权；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：非 `cursor@host` 在干净 detached worktree 复核本 candidate（parent `c41db18`）。禁止未经授权 push、DNS、公网、Nginx 改写、Integration 重建或对齐 `CLINIC_ERP_*`。
+- 建议技能：独立复核协议。

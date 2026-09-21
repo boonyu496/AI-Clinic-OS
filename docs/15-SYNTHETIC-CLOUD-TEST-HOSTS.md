@@ -109,6 +109,10 @@ ssh -i "C:\Users\陈雨\Downloads\os.pem" -p 22 -o IdentitiesOnly=yes root@154.8
 
 2026-09-21 `cursor@host`：项目所有者授权调整走查选择器至可见金色诊断条并重跑完整 P0。真实 Chrome 正式诊断签署 PASS；进入可见 L4「处方签署」后 `GET /v1/drugs` 200 但无可见建议项，失败关闭。未 force-click 隐藏控件。对账 `staff_session` 10→18，`prescription_draft=0`。公网 80/443 DROP；Nginx 哈希未变。**不是** `E2E-VERIFIED`，结论保持 `GO_LIVE_WITHHELD`。
 
+2026-09-21 `cursor@host`：项目所有者授权补充合成药品目录并继续 P0 处方/发药/收费。已为 `CLN-PROD-001` / `CLN-MAIN-001` 写入 LOCAL_MVP 目录与到现网 `SYN-PARACETAMOL` 的唯一映射。真实 Chrome 正式签方 PASS。发药核验无 FEFO 推荐保持禁用；`GET /v1/billing/service-items` 403 `CLINIC_ERP_MAPPING_SCOPE_MISMATCH`（`CLINIC_ERP_*` 仍为 UUID）。未重建 Integration。公网 80/443 DROP；Nginx 哈希未变。**不是** `E2E-VERIFIED`，结论保持 `GO_LIVE_WITHHELD`。
+
+2026-09-21 `cursor@host`：按「返修：ACI-0251」处理 `VR-025105`。只读重算窗内目录/映射审计/3 条 SIGNED；GET-only 捕获 FEFO `INVENTORY_CLINIC_TIMEZONE_NOT_ESTABLISHED`（HTTP 200）与收费 403 `CLINIC_ERP_MAPPING_SCOPE_MISMATCH` 为两条失败关闭面。未对齐 `CLINIC_ERP_*`，未 POST 发药/库存/收费。AP-025101 仅覆盖上一阶段目录为空停止。**不是** `E2E-VERIFIED`，结论保持 `GO_LIVE_WITHHELD`。
+
 ## 临床机上已部署（ACI-0162，`TESTED`）
 
 源码树：`/opt/clinic-os`（compose：`infra/docker/compose.cloud-test.yml`）。

@@ -1,0 +1,116 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-025105",
+  "work_item_id": "ACI-0251",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "EXACT_SHA_ISOLATED_STATIC_REVIEW_AND_RUNTIME_EVIDENCE_PREFLIGHT",
+  "commit_or_tree_ref": "3d90d0872abea248c891c50ad49dee27bca1ca03",
+  "parent_commit": "87a12a021076874399016fddca33d9fd1b599586",
+  "isolation_worktree": "C:\\Temp\\clinic-aci0251-review-codex-3d90d08",
+  "results": [
+    {
+      "check": "exact SHA / parent / clean detached worktree / diff check",
+      "status": "PASS"
+    },
+    {
+      "check": "authorization, stop evidence and AgentOutput hashes",
+      "status": "PASS"
+    },
+    {
+      "check": "anti-circumvention script review",
+      "status": "PASS",
+      "detail": "No force-click, DOM write injection or direct write-API substitute was found."
+    },
+    {
+      "check": "targeted Integration tests",
+      "status": "PASS",
+      "value": "4 files / 52 tests"
+    },
+    {
+      "check": "Integration and Doctor Web typecheck",
+      "status": "PASS"
+    },
+    {
+      "check": "targeted Prettier and helper syntax",
+      "status": "PASS"
+    },
+    {
+      "check": "governance, work-item, handoff and sensitive-log checks",
+      "status": "PASS"
+    },
+    {
+      "check": "review subject fixed to candidate commit",
+      "status": "FAIL",
+      "detail": "The runtime evidence and governance continuation remain uncommitted in the shared dirty worktree; 3d90d08 fixes product code only."
+    },
+    {
+      "check": "independent live database / ERP / audit recomputation",
+      "status": "BLOCKED",
+      "detail": "Port 22 was reachable but available keys were rejected; configured port 51400 timed out. No host-key weakening or remote mutation was attempted."
+    },
+    {
+      "check": "FEFO root-cause attribution",
+      "status": "FAIL",
+      "detail": "Billing reported CLINIC_ERP_MAPPING_SCOPE_MISMATCH, while FEFO only reported no recommendation; the evidence does not contain the FEFO response metadata or exclusion reason."
+    },
+    {
+      "check": "current-scope final acceptance reference",
+      "status": "FAIL",
+      "detail": "WorkItem acceptance_ref still points to AP-025101 for the earlier catalog-empty stop, not this continuation."
+    }
+  ],
+  "coverage": [
+    "Exact product SHA and parent checked in an isolated detached worktree.",
+    "Authorization, stop-evidence and AgentOutput SHA-256 values independently recomputed.",
+    "Browser helper reviewed for hidden-control forcing and direct write-API bypass.",
+    "Billing scope-mismatch contract and related route/domain tests independently checked.",
+    "Governance and sensitive-log checks executed in the shared repository."
+  ],
+  "unverified_items": [
+    "The runtime catalog row, unique active mapping and ATTEMPTED/SUCCEEDED audit rows were not independently queried.",
+    "The claimed real-Chrome prescription signing and SIGNED=3 counts were not independently recomputed.",
+    "The claimed zero dispense, stock and billing rows were not independently recomputed.",
+    "The FEFO no-recommendation cause remains unresolved and is not proven to equal the billing scope mismatch.",
+    "This is not E2E-VERIFIED and not PRODUCTION-READY."
+  ],
+  "conclusion": "FAIL / REQUEST_CHANGES",
+  "overall_status": "AWAITING_VALIDATION / GO_LIVE_WITHHELD",
+  "evidence_grade": "STATIC_AND_GOVERNANCE_VERIFIED_RUNTIME_UNVERIFIED",
+  "remediation_actions": [
+    "Fix the continuation evidence and governance changes to an exact candidate/parent commit with an explicit changed-path list.",
+    "Provide redacted, run-bound read-only receipts for catalog, mapping audit, prescription status and downstream zero-write reconciliation.",
+    "Capture FEFO endpoint status, error/exclusion reason and correlation ID separately from the billing 403.",
+    "Separate the prior AP-025101 acceptance reference from the current continuation acceptance state.",
+    "Repeat read-only live verification by a non-cursor reviewer before any owner acceptance."
+  ],
+  "remaining_risks": [
+    "RUNTIME_EVIDENCE_NOT_INDEPENDENTLY_RECOMPUTED",
+    "FEFO_ROOT_CAUSE_UNRESOLVED",
+    "CURRENT_SCOPE_ACCEPTANCE_AMBIGUOUS",
+    "FULL_P0_INCOMPLETE",
+    "GO_LIVE_WITHHELD"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0251-codex-independent-review-catalog-rx.md",
+      "integrity_sha256": "8bf4adcc2c365e70a71299a978de9d81e6ac073ac407c0333d4fa86d8b77f01c"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0251-synthetic-catalog-p0-rx-stop.md",
+      "integrity_sha256": "16f826bd89cdb5dd22bc45247283de47d88811f7b03143ccb2625c325be63e7f"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0251-owner-synthetic-catalog-p0-rx-continuation-authorization-20260921.json",
+      "integrity_sha256": "f3c56f6c0318187233788d8f65632e049c5e19e765266e6be07bc6e179295c27"
+    }
+  ],
+  "integrity_sha256": "8bf4adcc2c365e70a71299a978de9d81e6ac073ac407c0333d4fa86d8b77f01c"
+}

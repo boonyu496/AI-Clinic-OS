@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0251-SYNTHETIC-CATALOG-P0-RX-CONTINUATION-20260921",
+  "work_item_id": "ACI-0251",
+  "approval_type": "OWNER_RUNTIME_WALKTHROUGH_RESUME_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-21T16:32:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "补充合成药品目录 → 再次授权继续 P0 处方/发药/收费链路",
+  "recording_clerk": "cursor@host",
+  "scope": "For synthetic clinic CLN-PROD-001 / CLN-MAIN-001 only, seed the minimum LOCAL_MVP catalog item that matches the existing P0 search term, bind it only to an already existing synthetic ERP item after live probe, then resume the isolated real-Chrome P0 prescription, dispensing, stock and billing path through the workstation loopback SSH tunnel.",
+  "authorized_actions": [
+    "Read-only live probe of Integration drug_catalog_item, clinical_drug_erp_item_mapping, and existing synthetic ERP item/stock/price identities without printing secrets",
+    "Insert one synthetic LOCAL_MVP catalog item plus optional dose profile for 对乙酰氨基酚 with signed-pack clinical_code PARACETAMOL in CLN-PROD-001 / CLN-MAIN-001",
+    "Owner-confirmed unique mapping of that catalog UUID to an already existing synthetic ERP item code found by live probe, with mapping audit rows",
+    "If live probe shows the existing synthetic ERP item lacks sellable stock or Standard Selling price, add only the minimum synthetic stock/price needed for FEFO and billing, without creating a second SKU",
+    "Read existing root-only synthetic physician credential file without storing or printing secrets",
+    "Establish workstation loopback SSH tunnel and run isolated real Chrome browser session",
+    "Continue P0 prescription, dispensing, stock posting, billing and encounter completion while every server gate permits it",
+    "Record redacted statuses and identifier hashes without clinical text or secrets",
+    "Close loopback SSH tunnel upon completion"
+  ],
+  "not_authorized": [
+    "No product source changes",
+    "No guessing ERP item codes from Chinese names when no live synthetic item exists",
+    "No creating a new ERP SKU if an existing synthetic item can be reused",
+    "No push to remote repositories",
+    "No DNS modifications",
+    "No opening public ports",
+    "No modifying Nginx configuration",
+    "No rebuilding Integration",
+    "No real patient data",
+    "No force-click of visually-hidden test controls or direct API injection in place of explicit clinician UI",
+    "No PRODUCTION-READY claim; GO_LIVE_WITHHELD remains active"
+  ],
+  "prerequisites": [
+    "ACI-0251 prior visible golden diagnosis P0 stop accepted as FAIL_CLOSED_PRESCRIPTION_CATALOG / GO_LIVE_WITHHELD",
+    "ACI-0255 current switch remains live",
+    "Integration 3d90d08 running with health/ready OK and ERP tunnel pong OK"
+  ],
+  "final_acceptance_gate": "HIGH: stop at AWAITING_VALIDATION for non-implementer independent review."
+}
