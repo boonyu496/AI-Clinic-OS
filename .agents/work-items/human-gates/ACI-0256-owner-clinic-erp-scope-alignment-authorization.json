@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0256-CLINIC-ERP-SCOPE-ALIGNMENT-20260921",
+  "work_item_id": "ACI-0256",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-21T20:12:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "授权对齐 CLINIC_ERP_*",
+  "recording_clerk": "cursor@host",
+  "scope": "On the synthetic clinical host, change Integration CLINIC_ERP_TENANT_ID and CLINIC_ERP_CLINIC_ID to CLN-PROD-001 and CLN-MAIN-001 using the currently running Integration image. Recreate the same-image container if required for env reload. Capture GET-only billing evidence. Do not rebuild the image.",
+  "authorized_actions": [
+    "Backup /etc/clinic-os/clinical.env and change only CLINIC_ERP_TENANT_ID and CLINIC_ERP_CLINIC_ID to CLN-PROD-001 / CLN-MAIN-001",
+    "Recreate the Integration container from the currently pinned image without docker build",
+    "Verify live/ready, public 80/443 DROP, Nginx config hash unchanged, and container env equality",
+    "GET-only verify GET /v1/billing/service-items is no longer 403 CLINIC_ERP_MAPPING_SCOPE_MISMATCH",
+    "Optionally GET-only observe dispense-verification FEFO block code without writing"
+  ],
+  "not_authorized": [
+    "No Integration image rebuild or Dockerfile build",
+    "No Nginx listen/config rewrite",
+    "No DNS change, public 80/443 opening, or push",
+    "No POST dispense, stock posting, billing charge, payment, or encounter completion",
+    "No changing CLINIC_TIMEZONE, warehouse, customer, identity, TOTP, or physician bindings",
+    "No merging untracked ACI-0254 files",
+    "No real patient data",
+    "No PRODUCTION-READY or E2E-VERIFIED claim; GO_LIVE_WITHHELD remains active",
+    "No implementer self-acceptance"
+  ],
+  "prerequisites": [
+    "ACI-0251 catalog/Rx-sign fail-closed milestone accepted via AP-025102",
+    "Owner instruction 授权对齐 CLINIC_ERP_* in the current conversation",
+    "Current Integration image digest remains the deployed 3d90d08 baseline"
+  ],
+  "final_acceptance_gate": "HIGH: stop at AWAITING_VALIDATION for a non-cursor@host independent review."
+}

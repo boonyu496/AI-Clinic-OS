@@ -1,0 +1,62 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0256",
+  "title": "同一镜像对齐 CLINIC_ERP_* 到 CLN-PROD-001 / CLN-MAIN-001",
+  "construction_phase": "RELEASE_PREP",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "doctor-workspace",
+  "objective": "按所有者授权，在临床测试主机把 Integration 的 CLINIC_ERP_TENANT_ID / CLINIC_ERP_CLINIC_ID 对齐为 CLN-PROD-001 / CLN-MAIN-001，使用当前运行镜像且不重建，并用 GET-only 确认收费不再返回 403 CLINIC_ERP_MAPPING_SCOPE_MISMATCH。",
+  "non_goals": [
+    "不重建 Integration 镜像或修改产品源码",
+    "不 POST 发药、库存过账、收费或结束接诊",
+    "不改 Nginx、DNS、公网端口，不 push",
+    "不改 CLINIC_TIMEZONE、库位、客户或医师绑定",
+    "不合入 ACI-0254 未跟踪文件"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "output/playwright/aci-0256/**"
+  ],
+  "forbidden_actions": [
+    "禁止 docker build 或更换 Integration digest",
+    "禁止 POST 发药/库存/收费写入",
+    "禁止 DNS、公网 80/443、Nginx 改写、push",
+    "禁止秘密或真实患者进入证据",
+    "禁止实施者自验收"
+  ],
+  "acceptance_criteria": [
+    "容器 CLINIC_ERP_TENANT_ID 等于 CLN-PROD-001",
+    "容器 CLINIC_ERP_CLINIC_ID 等于 CLN-MAIN-001",
+    "Integration 镜像 digest 与对齐前相同",
+    "GET /v1/billing/service-items 不再返回 403 CLINIC_ERP_MAPPING_SCOPE_MISMATCH",
+    "公网 80/443 保持 DROP",
+    "停在 AWAITING_VALIDATION 交非 cursor@host 复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "reviewer.independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0256-owner-clinic-erp-scope-alignment-authorization.json",
+    "integrity_sha256": "0ce88108df43950c217c3b0d62758a58c52e2aa823a1f08e0e62450e3e62f7a3"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0256.json",
+    "integrity_sha256": "0256aa0100000000000000000000000000000000000000000000000000000256"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0256.json",
+    "integrity_sha256": "0256aa0600000000000000000000000000000000000000000000000000000256"
+  },
+  "integrity_sha256": "0256aa0600000000000000000000000000000000000000000000000000000256"
+}

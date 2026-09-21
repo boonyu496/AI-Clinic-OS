@@ -1,0 +1,85 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-025601",
+  "work_item_id": "ACI-0256",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "STATIC_GOVERNANCE",
+  "commit_or_tree_ref": "working-tree untracked (no product code change; env-only alignment on clinical host)",
+  "commands": [
+    "SHA-256 verification of evidence file and authorization gate",
+    "Existence check of all 7 expected ACI-0256 files",
+    "ACI-0254 segregation check: zero ACI-0254 files in ACI-0256 scope",
+    "Static acceptance criteria verification from evidence file",
+    "Static source grep: UNIT_CONVERSION_NOT_ESTABLISHED in dispensing.ts and inventory-batch-read-model.ts",
+    "validate:agent-governance, validate:work-items, validate:handoffs, scan:sensitive-logs",
+    "Playwright helper node --check syntax",
+    "Targeted Prettier on 6 ACI-0256 governance files"
+  ],
+  "results": [
+    {
+      "command": "SHA-256 integrity for evidence and authorization gate",
+      "status": "PASS",
+      "detail": "evidence 8fb9f53e... and auth gate 0ce88108... both match AgentOutput declarations"
+    },
+    {
+      "command": "File completeness and ACI-0254 segregation",
+      "status": "PASS",
+      "detail": "All 7 expected ACI-0256 files present; ACI-0254 files fully segregated"
+    },
+    {
+      "command": "Acceptance criteria (tenant, clinic, digest, billing 200, public DROP, zero writes)",
+      "status": "PASS",
+      "detail": "All 7 acceptance criteria satisfied per evidence file"
+    },
+    {
+      "command": "FEFO new fail-closed surface (UNIT_CONVERSION_NOT_ESTABLISHED)",
+      "status": "PASS",
+      "detail": "Confirmed as expected second fail-closed surface; timezone block resolved; unit conversion outside authorization scope"
+    },
+    {
+      "command": "validate:agent-governance, validate:work-items, validate:handoffs, scan:sensitive-logs",
+      "status": "PASS",
+      "detail": "agents=13 schemas=5; tasks=129; sensitive-log PASS"
+    },
+    {
+      "command": "Playwright helper syntax and Prettier",
+      "status": "PASS",
+      "detail": "node --check PASS; prettier --check PASS on 6 files"
+    }
+  ],
+  "coverage": [
+    "Authorization gate integrity and implementer/reviewer separation confirmed.",
+    "All 7 ACI-0256 files present; ACI-0254 files not mixed in.",
+    "Evidence-based acceptance criteria: same-image digest, two-line env alignment, billing GET 200, public DROP, zero downstream writes.",
+    "Static source confirms UNIT_CONVERSION_NOT_ESTABLISHED as second independent fail-closed surface (dispensing.ts, inventory-batch-read-model.ts).",
+    "Timezone block resolved per evidence line 57 (not reappearing after alignment).",
+    "Full governance four-check PASS; helper syntax PASS; targeted Prettier PASS."
+  ],
+  "unverified_items": [
+    "Live server env values and image digest not independently re-verified by SSH (no access).",
+    "FEFO unit conversion not fixed; outside this authorization scope.",
+    "Dispense, stock posting, billing and encounter completion not executed.",
+    "Not complete P0 E2E verification; GO_LIVE_WITHHELD remains active.",
+    "Not PRODUCTION-READY."
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0256-antigravity-independent-review.md",
+      "integrity_sha256": "208a36d32726e878044a5a9d66ef1c809be7cd647c0cf0795360e196eb57bb2c"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0256-clinic-erp-scope-alignment.md",
+      "integrity_sha256": "8fb9f53e0a2fe321d88211df16bfc56e4c1944c65c1dc48e951a7a7dc02aef50"
+    }
+  ],
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}

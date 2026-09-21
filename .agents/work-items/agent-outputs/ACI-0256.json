@@ -1,0 +1,111 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0256a010-2026-4256-a256-202609212028",
+  "work_item_id": "ACI-0256",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "doctor-workspace",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0256a001-2026-4256-a256-000000000002",
+  "causation_id": "0256a001-2026-4256-a256-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0256-owner-clinic-erp-scope-alignment-authorization.json",
+        "integrity_sha256": "0ce88108df43950c217c3b0d62758a58c52e2aa823a1f08e0e62450e3e62f7a3",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized aligning CLINIC_ERP_TENANT_ID / CLINIC_ERP_CLINIC_ID to CLN-PROD-001 / CLN-MAIN-001 on the same Integration image without rebuild."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0ce88108df43950c217c3b0d62758a58c52e2aa823a1f08e0e62450e3e62f7a3"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0256-clinic-erp-scope-alignment.md",
+      "integrity_sha256": "8fb9f53e0a2fe321d88211df16bfc56e4c1944c65c1dc48e951a7a7dc02aef50",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Same-image env alignment, GET-only billing HTTP 200, downstream write zeros, and observed FEFO UNIT_CONVERSION_NOT_ESTABLISHED."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0256-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["external_receipt", "independent_review"]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "Clinical-host Integration CLINIC_ERP_TENANT_ID / CLINIC_ERP_CLINIC_ID were aligned to CLN-PROD-001 / CLN-MAIN-001 on unchanged image sha256:01a8cfaf5ab2042f3cc6e28b2ff85da60aa299e3ac4edc75a5be50c06d0f70da. GET /v1/billing/service-items returned HTTP 200 and no longer 403 CLINIC_ERP_MAPPING_SCOPE_MISMATCH. Dispense/stock/billing writes remain 0. GET-only FEFO now fails closed on UNIT_CONVERSION_NOT_ESTABLISHED. Stop at AWAITING_VALIDATION; GO_LIVE_WITHHELD.",
+  "artifacts": [
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0256-clinic-erp-scope-alignment.md",
+      "integrity_sha256": "8fb9f53e0a2fe321d88211df16bfc56e4c1944c65c1dc48e951a7a7dc02aef50",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": ["ClinicErpScopeAlignmentSameImage@ACI-0256"],
+  "risk_and_fallback": "Keep GO_LIVE_WITHHELD. Roll back by restoring /etc/clinic-os/clinical.env.bak-aci0256-20260921201739 and recreating the same Integration image. Do not POST dispense/stock/billing, rebuild the image, rewrite Nginx, or treat this as E2E-VERIFIED or PRODUCTION-READY. FEFO unit conversion remains fail-closed.",
+  "handoff": {
+    "next_agents": ["verification-release", "orchestrator"],
+    "acceptance_conditions": [
+      "a reviewer who is not cursor@host independently verifies same-image digest, two-line env change, billing GET 200, and zero downstream writes",
+      "implementer self-acceptance remains forbidden"
+    ],
+    "blocked_by": [
+      "implementer self-acceptance is forbidden",
+      "push, DNS and public 80/443 remain unauthorized",
+      "FEFO UNIT_CONVERSION_NOT_ESTABLISHED is outside this authorization"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0256-owner-clinic-erp-scope-alignment-authorization.json",
+        "integrity_sha256": "0ce88108df43950c217c3b0d62758a58c52e2aa823a1f08e0e62450e3e62f7a3",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner granted the same-image CLINIC_ERP_* alignment; independent review remains outstanding."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "0256aa0800000000000000000000000000000000000000000000000000000256",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/reviewer-independent",
+      "integrity_sha256": "0256aa0900000000000000000000000000000000000000000000000000000256",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "0256aa1000000000000000000000000000000000000000000000000000000256",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0256aa0600000000000000000000000000000000000000000000000000000256"
+}

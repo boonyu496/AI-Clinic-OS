@@ -115,6 +115,8 @@ ssh -i "C:\Users\陈雨\Downloads\os.pem" -p 22 -o IdentitiesOnly=yes root@154.8
 
 2026-09-21 `cursor@host`：`VR-025107` PASS 后按所有者授权合入。`AP-025102` 接受 candidate `55dc9d02`（parent `c41db18`）的目录/映射/正式签方失败关闭里程碑。未 push、未对齐 `CLINIC_ERP_*`、未开放公网。**不是** `E2E-VERIFIED`，结论保持 `GO_LIVE_WITHHELD`。
 
+2026-09-21 `cursor@host`：项目所有者授权对齐 `CLINIC_ERP_*`。临床机 `/etc/clinic-os/clinical.env` 仅将 `CLINIC_ERP_TENANT_ID` / `CLINIC_ERP_CLINIC_ID` 从 UUID 改为 `CLN-PROD-001` / `CLN-MAIN-001`，并以同一 Integration 镜像 `sha256:01a8cfaf…0f70da` recreate（`--no-build`）。GET `/v1/billing/service-items` HTTP 200，不再 403 `CLINIC_ERP_MAPPING_SCOPE_MISMATCH`。发药 GET-only 观察为 `UNIT_CONVERSION_NOT_ESTABLISHED`。发药/库存/收费写入仍为 0。公网 80/443 DROP；Nginx 哈希未变。**不是** `E2E-VERIFIED`，结论保持 `GO_LIVE_WITHHELD`。
+
 ## 临床机上已部署（ACI-0162，`TESTED`）
 
 源码树：`/opt/clinic-os`（compose：`infra/docker/compose.cloud-test.yml`）。

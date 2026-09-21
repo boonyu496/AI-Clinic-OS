@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-025601",
+  "work_item_id": "ACI-0256",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-21T20:31:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation: 请复核ACI-0256，如果通过就授权合入",
+  "recording_clerk": "antigravity@host",
+  "accepted_candidate": {
+    "note": "ACI-0256 is a working-tree env-only alignment with no product source code commit. Acceptance covers the env alignment evidence and governance pack as declared in the working tree.",
+    "evidence_ref": "repo://.agents/work-items/evidence/ACI-0256-clinic-erp-scope-alignment.md",
+    "evidence_sha256": "8fb9f53e0a2fe321d88211df16bfc56e4c1944c65c1dc48e951a7a7dc02aef50"
+  },
+  "accepted_validation_report": {
+    "report_id": "VR-025601",
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0256-antigravity-independent-review.md",
+    "integrity_sha256": "208a36d32726e878044a5a9d66ef1c809be7cd647c0cf0795360e196eb57bb2c",
+    "conclusion": "PASS"
+  },
+  "scope_accepted": "CLINIC_ERP_TENANT_ID / CLINIC_ERP_CLINIC_ID aligned to CLN-PROD-001 / CLN-MAIN-001 on same Integration image. Billing GET 200 confirmed. Downstream writes zero. FEFO UNIT_CONVERSION_NOT_ESTABLISHED remains open (outside this authorization).",
+  "not_accepted": [
+    "FEFO unit conversion fix",
+    "POST dispense, stock, billing, payment or encounter completion",
+    "push to remote repository",
+    "DNS change, public port opening, Nginx rewrite, or Integration image rebuild"
+  ],
+  "merge_authorization": {
+    "authorized": true,
+    "merge_scope": "Selectively stage and commit ACI-0256 governance files only (work item, agent output, evidence, handoff, human gate, task request, playwright script, validation report, acceptance record). Do NOT include ACI-0254 untracked files.",
+    "merge_method": "selective git add + commit to local main; no push",
+    "post_merge_gate": "GO_LIVE_WITHHELD remains active"
+  },
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}

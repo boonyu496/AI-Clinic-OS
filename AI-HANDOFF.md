@@ -8449,3 +8449,50 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：发药/扣库/收费未打通；对齐 `CLINIC_ERP_*` 须新授权；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
 - 下一步明确动作：若需对齐 `CLINIC_ERP_*`、续跑发药/收费、push 或合入 ACI-0254，分别建立新授权。
 - 建议技能：独立复核协议；续跑时 Playwright secret-safe。
+
+## 2026-09-21 20:12 GMT+8 — cursor@host — 生产上线助手只读导航
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-21 20:12 GMT+8；`ASSESSMENT / GO_LIVE_WITHHELD / N3`。未上岗，未改产品代码。
+- 任务目标：按生产上线助手只读启动协议核查当前权威状态链，只给项目所有者一个最早未关闭的下一动作。
+- 完成结果：当前最早未关闭门禁是项目所有者授权对齐临床测试主机 Integration 的 `CLINIC_ERP_TENANT_ID` / `CLINIC_ERP_CLINIC_ID` 为 `CLN-PROD-001` / `CLN-MAIN-001`（同一镜像、不重建）。ACI-0251 目录/签方里程碑已由 AP-025102 接受（candidate `55dc9d02`，本地 HEAD `3541573`）；收费仍 403 `CLINIC_ERP_MAPPING_SCOPE_MISMATCH`；发药仍 `INVENTORY_CLINIC_TIMEZONE_NOT_ESTABLISHED`，现有证据不足以证明对齐后 FEFO 自动解除。
+- 变更文件：`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`、`AI-ONDUTY.md`（保持 FREE，只更新指针）。未 commit、未 push。
+- 实际检查：读取生产上线助手、`AI-ONDUTY.md`、`AI-HANDOFF.md` 最后一条、临时交接、`docs/README.md`、2026-09-19 历史汇总（仅快照）、go-live policy、ACI-0251/0254/0255 WorkItem、AP-025102、路线图与 HANDOFF-INDEX；核对 Git `main` HEAD `3541573`（含已接受 candidate `55dc9d02`）、`origin/main` 超前 84、工作树仅 ACI-0254 治理与 `output/playwright` 未跟踪。TypeSafe Choice 文档已读；未调用外部模型。未运行测试，因本次仅只读治理核查。
+- 数据归属/权限/审计/临床安全影响：只读导航；未访问真实患者；未写 Medplum/ERPNext；未改密钥、Nginx、DNS、公网端口或容器。
+- 阻塞或剩余风险：完整 P0 发药/扣库/收费未打通；ACI-0254 治理记录仍未跟踪；HANDOFF-INDEX 中 ACI-0255 仍写 `VALIDATED_CANDIDATE`，与 WorkItem `ACCEPTED` 冲突，以 WorkItem/AP-025501 为准；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：项目所有者发出「授权对齐 CLINIC_ERP_*」；未授权前不得改环境、续跑写入、push 或合入 ACI-0254。
+- 建议技能：生产上线助手；授权后另开受控工单，用 Playwright secret-safe 只验证合成范围。
+
+## 2026-09-21 20:28 GMT+8 — cursor@host — ACI-0256 同一镜像对齐 CLINIC_ERP_*
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-21 20:28 GMT+8；`ACI-0256_AWAITING_VALIDATION / BILLING_GET_200 / GO_LIVE_WITHHELD`。已关闭工作站回环 SSH 转发并释放在岗锁。
+- 任务目标：按所有者「授权对齐 CLINIC_ERP_*」，在同一 Integration 镜像上把 `CLINIC_ERP_TENANT_ID` / `CLINIC_ERP_CLINIC_ID` 改为 `CLN-PROD-001` / `CLN-MAIN-001`，GET-only 确认收费不再 403。不得重建镜像、POST 发药/库存/收费、push、改 DNS 或开放公网。
+- 完成结果：
+  1. 仅两行 env 变更；容器 recreate 后镜像仍为 `sha256:01a8cfaf5ab2042f3cc6e28b2ff85da60aa299e3ac4edc75a5be50c06d0f70da`；
+  2. `GET /v1/billing/service-items` HTTP 200，`BILLING_ERROR_CODE=none`；
+  3. 发药 GET-only 观察 `FEFO_BLOCK_CODE=UNIT_CONVERSION_NOT_ESTABLISHED`；发药/库存/收费写入仍为 0；
+  4. 公网 80/443 DROP；Nginx 哈希未变。
+- 变更文件：ACI-0256 工单/授权/任务请求/AgentOutput/证据/交接、HANDOFF-INDEX、路线图、合成主机清单、`output/playwright/aci-0256/**`、`AI-ONDUTY.md`、`AI-HANDOFF.md`。未改产品源码。ACI-0254 未跟踪文件未纳入。
+- 实际检查：live/ready 200、回环 HTTPS/Dex 200、ERP pong 200、公网 DROP、Nginx 哈希未变、真实 Chrome GET-only 收费 200。治理校验在收尾执行。
+- 数据归属/权限/审计/临床安全影响：仅合成作用域环境映射对齐与只读 GET；无新签方、发药、扣库、收费；无真实患者、无秘密落盘。
+- 阻塞或剩余风险：单位换算失败关闭仍阻断发药；独立复核未做；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：非 `cursor@host` 独立复核 ACI-0256。禁止未经授权 POST 发药/库存/收费、push、DNS、公网或镜像重建。
+- 建议技能：独立复核协议。
+
+## 2026-09-21 20:28 GMT+8 — cursor@host — ACI-0256 同一镜像对齐 CLINIC_ERP_*
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-21 20:28 GMT+8；`ACI-0256_AWAITING_VALIDATION / BILLING_GET_200 / GO_LIVE_WITHHELD`。已关闭工作站回环 SSH 转发并释放在岗锁。
+- 任务目标：按所有者「授权对齐 CLINIC_ERP_*」，在同一 Integration 镜像上把 `CLINIC_ERP_TENANT_ID` / `CLINIC_ERP_CLINIC_ID` 改为 `CLN-PROD-001` / `CLN-MAIN-001`，GET-only 确认收费不再 403。不得重建镜像、POST 发药/库存/收费、push、改 DNS 或开放公网。
+- 完成结果：
+  1. 仅两行 env 变更；容器 recreate 后镜像仍为 `sha256:01a8cfaf5ab2042f3cc6e28b2ff85da60aa299e3ac4edc75a5be50c06d0f70da`；
+  2. `GET /v1/billing/service-items` HTTP 200，`BILLING_ERROR_CODE=none`；
+  3. 发药 GET-only 观察 `FEFO_BLOCK_CODE=UNIT_CONVERSION_NOT_ESTABLISHED`；发药/库存/收费写入仍为 0；
+  4. 公网 80/443 DROP；Nginx 哈希未变。
+- 变更文件：ACI-0256 工单/授权/任务请求/AgentOutput/证据/交接、HANDOFF-INDEX、路线图、合成主机清单、`output/playwright/aci-0256/**`、`AI-ONDUTY.md`、`AI-HANDOFF.md`。未改产品源码。ACI-0254 未跟踪文件未纳入。
+- 实际检查：live/ready 200、回环 HTTPS/Dex 200、ERP pong 200、公网 DROP、Nginx 哈希未变、真实 Chrome GET-only 收费 200。治理校验在收尾执行。
+- 数据归属/权限/审计/临床安全影响：仅合成作用域环境映射对齐与只读 GET；无新签方、发药、扣库、收费；无真实患者、无秘密落盘。
+- 阻塞或剩余风险：单位换算失败关闭仍阻断发药；独立复核未做；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：非 `cursor@host` 独立复核 ACI-0256。禁止未经授权 POST 发药/库存/收费、push、DNS、公网或镜像重建。
+- 建议技能：独立复核协议。

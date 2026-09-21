@@ -11,6 +11,7 @@
 
 | Task ID  | WorkItem 状态       | 当前治理结论                                                                                                                                                                                                                    |
 | -------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ACI-0256 | AWAITING_VALIDATION | 同一镜像对齐 `CLINIC_ERP_TENANT_ID`/`CLINIC_ERP_CLINIC_ID` 为 `CLN-PROD-001`/`CLN-MAIN-001`；收费 GET 200，不再 403 `CLINIC_ERP_MAPPING_SCOPE_MISMATCH`；发药观察 `UNIT_CONVERSION_NOT_ESTABLISHED`；未 push；GO_LIVE_WITHHELD  |
 | ACI-0255 | VALIDATED_CANDIDATE | exact SHA `3d90d08` Doctor Web 已用生产 OIDC + CLN-PROD-001/CLN-MAIN-001 重打包；远端实机穿透复核 VR-025502（copilot）/ VR-025503（antigravity）全部 PASS；转交所有者门禁；未 push；GO_LIVE_WITHHELD                            |
 | ACI-0254 | ACCEPTED            | exact SHA `3d90d08` Doctor Web 已用生产 OIDC 编译期环境重打包并切换 `current` 为 `aci0254-3d90d08-oidc-20260921`（`index-DEpMKIjJ.js`）；VR-025402 PASS；所有者验收 AP-025401；未 push；GO_LIVE_WITHHELD                        |
 | ACI-0253 | ACCEPTED            | exact SHA `3d90d0872abea248c891c50ad49dee27bca1ca03` 已在本地 main；VR-025301 / AP-025301 完成；Integration digest `sha256:01a8cfaf…0f70da` 仍运行；Doctor Web 现网静态包已由 ACI-0255 切换；未 push；GO_LIVE_WITHHELD          |
