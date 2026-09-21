@@ -8299,3 +8299,31 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：诊所药品目录对 P0 检索词无可见建议项；完整 P0 未打通；独立复核与最终验收未做；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
 - 下一步明确动作：由非 `cursor@host` 独立复核。若需更换检索词或补齐合成药品目录，须项目所有者另行授权。禁止未经授权 push、DNS、公网端口、Nginx 改写、Integration 重建或 force-click 隐藏控件。
 - 建议技能：独立复核协议；随后若授权目录对齐再用 Playwright secret-safe。
+
+## 2026-09-21 16:29:00 +08:00｜ACI-0251 治理记录合入 main + 最终验收（antigravity@host）
+
+- 状态：ACCEPTED（部分通过：FAIL_CLOSED_PRESCRIPTION_CATALOG；保持 GO_LIVE_WITHHELD）
+- 任务目标：对 ACI-0251 最新执行证据（可见金色诊断条 P0 走查）执行独立复核（VR-025104-R2），通过后按所有者授权合入 main。
+- 完成结果：
+  - 独立复核 VR-025104-R2 裁决：ACCEPTED / FAIL_CLOSED_PRESCRIPTION_CATALOG / GO_LIVE_WITHHELD
+  - 最终验收记录：AP-025101（owner，2026-09-21T16:28:00+08:00）
+  - 提交 SHA：2b54e5c（父：479a5b6）
+  - 纳入文件：27 个（19 新增 + 8 更新），1244 行新增
+  - P0 里程碑：登录/Dex/TOTP/Session/Quick Visit/正式病历/POST conditions/可见金色诊断条签署 — 全部 PASS（首次完整通过诊断签署）
+  - 失败关闭：GET /v1/drugs 200 但无可见 option；prescription_draft=0；下游全部为 0
+  - 无 force-click，无 API 注入，无真实患者，无公网开放
+- 变更文件：见提交 2b54e5c；未改产品业务代码；未 push；未改 DNS
+- 实际执行检查：
+  - 证据 SHA-256 与 agent-output 登记值 100% 一致
+  - git log 确认 2b54e5c 落在 main 顶端
+- 数据归属/权限/审计/临床安全影响：纯治理文件；无真实患者；GO_LIVE_WITHHELD 严格维持
+- 阻塞或剩余风险：
+  1. 处方目录可见 option 缺失（合成药品目录需补充，或调整搜索词）
+  2. 处方/发药/库存/收费 P0 链路未验证
+  3. ACI-0254 治理记录仍未合入（另行授权）
+  4. 严禁 push / 改 DNS / 开放公网端口
+- 下一步明确动作：
+  1. ACI-0254 授权合入（如需）；
+  2. 合成药品目录补充后，另行授权继续 P0 处方链路；
+  3. 其余工作项见 NEXT-TASK-ROADMAP.md。
+
