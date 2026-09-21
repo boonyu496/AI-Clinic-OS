@@ -7958,6 +7958,19 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 下一步明确动作：由非 `cursor@host` 独立复核 ACI-0252 证据；通过后由项目所有者另行授权恢复合成 P0 浏览器走查。
 - 建议技能：独立复核协议、Playwright secret-safe 浏览器自动化。
 
+## 2026-09-21 11:34 GMT+8 — copilot@host — ACI-0253 授权验收合入
+
+- 执行 AI 身份：`copilot@host`（记录验收；实施主体 `codex@host`；独立复核主体 `copilot@host`）。
+- 更新时间与状态：2026-09-21 11:34 +08:00；`ACCEPTED / LOCAL_MAIN / GO_LIVE_WITHHELD`。在岗锁保持 `FREE`。
+- 任务目标：按项目所有者“授权验收合入”指令，将 ACI-0253 精确候选本地合入并登记独立复核与所有者验收。
+- 完成结果：候选已合入 `main`，exact SHA 为 `3d90d0872abea248c891c50ad49dee27bca1ca03`；干净隔离 worktree 中 VR-025301 通过；登记 AP-025301；ACI-0253 状态更新为 `ACCEPTED（仅本地 main）`。
+- 实际检查：隔离 worktree exact SHA/父提交/15 个路径范围、`git diff --check`、UI 目标回归 1/1、Billing/authorization 50/50；此前全套 Integration 1437/36 skipped、Doctor Web 256/256、typecheck/build 证据保持有效。
+- 变更文件：ACI-0253 验收报告、审批记录、工单/交接索引与路线图；未 push、未部署、未打开 SSH 转发、未重跑真实浏览器。
+- 数据归属/权限/审计/临床安全影响：未写入 Patient/Encounter、病历、处方、收费、发药或库存；正式确认和 ERP 写入失败关闭边界保持不变。
+- 阻塞或剩余风险：真实部署、真实浏览器 P0、真实 PostgreSQL/ERP 交错及生产启用未验证；ACI-0251 仍为 `AWAITING_VALIDATION`；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：若继续推进，须另行授权部署和合成浏览器 P0 重跑；保持 `GO_LIVE_WITHHELD`，禁止未经授权 push、DNS、公网端口或 ERP 映射改写。
+- 建议技能：Playwright secret-safe 浏览器自动化、生产部署独立验证流程。
+
 ## 2026-09-21 07:58 GMT+8 — antigravity@host — ACI-0252 非实施者独立实机复核通过（VR-025201）
 
 - 执行 AI 身份：`antigravity@host`
@@ -7983,3 +7996,67 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：真实浏览器 P0 接诊流程重试未在本次授权内执行；主机 `CLINIC_ERP_TENANT_ID` / `CLINIC_ERP_CLINIC_ID` 仍为 UUID，与医师作用域字符串不同；Medplum 中 PractitionerRole 资源尚未创建；**不是** `E2E-VERIFIED` 或 `PRODUCTION-READY`，结论保持 `GO_LIVE_WITHHELD`。
 - 下一步明确动作：项目所有者可另行授权通过回环/SSH 隧道恢复合成环境 N3 真实浏览器登录后 P0 接诊走查（如恢复 ACI-0251 或启动新工作项）。严禁 push origin，严禁开放公网 80/443 或修改 DNS。
 - 建议技能：Playwright secret-safe 浏览器自动化、生产上线助手。
+
+## 2026-09-21 09:18 GMT+8 — codex@host — 生产上线助手只读核查
+
+- 执行 AI 身份：`codex@host`
+- 更新时间与状态：2026-09-21 09:18 GMT+8；`READ_ONLY_ASSESSMENT / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：按生产上线助手只读启动协议核查当前权威状态链，只给项目所有者一个最早未关闭的下一动作。
+- 完成结果：确认 ACI-0252 已经 VR-025201 独立复核 PASS、AP-025201 所有者验收并在本地 main 终态 `ACCEPTED`；其已关闭 ACI-0251 遇到的 platform-clinic 生命周期缺口。当前最早可推进且未获授权的动作是恢复 ACI-0251，通过现有回环/SSH 隧道继续合成环境 N3 真实浏览器登录后 P0 接诊走查。
+- 变更文件：仅 `AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md` 协作记录；未改产品代码、运行配置、工单状态或外部系统。
+- 实际检查：读取生产上线助手、`AI-ONDUTY.md`、`AI-HANDOFF.md` 最新记录、临时交接、`docs/README.md`、历史汇总评估、当前路线图、ACI-0251/0252 WorkItem、VR/AP/执行授权；核对 Git HEAD `87a12a021076874399016fddca33d9fd1b599586`、origin 差异与工作树。未运行测试，因本次仅做只读治理核查。
+- 数据归属/权限/审计/临床安全影响：无业务数据读写；Medplum/FHIR 与 ERPNext 数据归属不变；未触碰身份、资格、TOTP、审计、患者、处方、收费、库存或正式医疗行为。
+- 阻塞或剩余风险：ACI-0251 浏览器 P0 重试仍需项目所有者单独授权；ERP UUID 映射差异和 PractitionerRole 缺失仍须在走查中按门禁失败关闭；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：项目所有者仅授权恢复 ACI-0251，经现有回环/SSH 隧道继续合成环境 N3 真实浏览器登录后 P0 接诊走查；继续禁止真实患者、push、部署、DNS 与公网 80/443 变更。
+- 建议技能：生产上线助手、Playwright secret-safe 浏览器自动化。
+
+## 2026-09-21 09:53 GMT+8 — codex@host — ACI-0251 合成 N3 浏览器 P0 恢复走查失败关闭
+
+- 执行 AI 身份：`codex@host`
+- 更新时间与状态：2026-09-21 09:53 GMT+8；`PARTIAL_PASS / BLOCKED_HIDDEN_CLINICAL_ACTION / AWAITING_VALIDATION / GO_LIVE_WITHHELD`。已关闭工作站回环/SSH 转发并释放在岗锁。
+- 任务目标：依据项目所有者恢复授权，通过现有回环/SSH 隧道继续 ACI-0251 合成环境 N3 真实浏览器 P0 接诊走查。
+- 完成结果：合成医师密码、Dex 授权、TOTP、受保护会话与 Doctor Workspace 均通过；原 `423 CLINIC_NOT_OPERATIONAL` 已关闭；仅创建 1 个唯一标记的合成 Patient 与 1 个 Encounter，并通过“继续接诊”精确恢复同一 Encounter、未重复创建。当前部署的 Doctor Workspace 将“保存医生草稿”和“确认正式病历”置于视觉隐藏操作栏，故在 `note_save` 阶段失败关闭，未强制点击、注入 DOM 或改用直写 API；同时观察到该 Encounter 的 `billing-status` 返回 403。精确范围对账为病历草稿、处方草稿、发药核验、库存过账、收费记录均 0。
+- 变更文件：新增 `.agents/work-items/human-gates/ACI-0251-owner-resume-authorization-20260921.json`、`.agents/work-items/evidence/ACI-0251-resumed-browser-p0-stop.md`；更新 `.agents/work-items/ACI-0251.json`、`.agents/work-items/agent-outputs/ACI-0251.json`、`.agents/work-items/handoffs/ACI-0251.md`、`.agents/work-items/handoffs/HANDOFF-INDEX.md`、`output/playwright/aci-0251/secret-safe-p0.cjs`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。未改产品代码、运行配置、部署、DNS 或公网端口。
+- 实际检查：远端 live/ready/Dex discovery 均 HTTP 200；ERP 隧道 `frappe.ping` PASS；合法诊所无凭据 Patient POST 返回 401 而非 423；真实 Chrome 合成登录、MFA、会话、工作台、Patient 创建/确认、Encounter 创建及精确恢复通过；Integration Postgres 精确范围下游五类记录均为 0；脚本 `node --check` PASS；WorkItem、handoff、治理、敏感日志四项检查、目标 Prettier 与 `git diff --check` 全部 PASS。
+- 数据归属/权限/审计/临床安全影响：仅 Medplum/FHIR 新增 1 个合成 Patient 与 1 个合成 Encounter；ERPNext 未写入；没有病历正文、诊断、处方、收费、发药、库存或就诊完成正式动作；无真实患者、秘密、令牌、截图、trace 或 storage state 落盘；所有门禁保持失败关闭。
+- 阻塞或剩余风险：显式病历保存/确认控件不可见，SOLO 医师读取 `billing-status` 为 403；尚未覆盖处方、收费、发药、库存扣减与就诊完成；实施者不得自验收；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：由非 `codex@host` 的独立复核者先核验本轮证据、脚本哈希与精确范围对账；若确认阻塞属实，再由项目所有者另行授权修复可见且键盘可达的病历保存/确认控件及 `billing-status` 403。禁止未经授权 push、部署、DNS 或公网 80/443 变更。
+- 建议技能：Playwright secret-safe 浏览器自动化、项目高风险独立复核流程。
+
+## 2026-09-21 10:08 GMT+8 — copilot@host — ACI-0251 非实施者独立复核
+
+- 执行 AI 身份：`copilot@host`（独立复核者；实施者 `codex@host`）。
+- 更新时间与状态：2026-09-21 10:08 +08:00；`FAIL / REQUEST_CHANGES / AWAITING_VALIDATION / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：按独立复核协议核验 ACI-0251 恢复浏览器证据、脚本哈希、精确作用域对账和治理链，不执行新的浏览器写入或部署。
+- 完成结果：新增 `.agents/work-items/validation-reports/ACI-0251-copilot-independent-review-20260921.md`（`VR-025101`）。实测恢复证据 SHA-256 为 `317b059e4131739c8327427dce1041f1840b6699c5c41914354bcc2a7c04f7bd`，与 AgentOutput 一致；辅助脚本 SHA-256 为 `976d2096ec3f35513af2f50c3e17c7c11bf4737769877db18fd60c09e6409927`，与证据一致。确认病历保存/正式确认控件不可见导致核心 P0 阻断，确认 `billing-status` 403 尚未形成闭合权限结论；确认五类下游写入均为 0。
+- 变更文件：`.agents/work-items/validation-reports/ACI-0251-copilot-independent-review-20260921.md`、`.agents/work-items/handoffs/ACI-0251.md`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查：`corepack pnpm validate:work-items`、`validate:handoffs`、`validate:agent-governance`、目标报告与锁文件 Prettier、`git diff --check` 全部 PASS；未重新连接临床主机、未打开 SSH 转发、未执行 Patient/Encounter 或任何临床/经营写入。
+- 数据归属/权限/审计/临床安全影响：未改变任何业务数据；未放宽权限、未绕过审计或临床确认；失败关闭和 `STOP_NO_WRITE` 保持有效。登录、MFA、Patient/Encounter 成功不构成完整 P0 或上线证据。
+- 阻塞或剩余风险：病历保存/正式确认控件不可见；SOLO 医生 `billing-status` 返回 403；处方、收费、发药、库存和完成就诊未验证；不得推进为 `VALIDATED_CANDIDATE`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：项目所有者另行授权最小产品修复工单；修复后绑定新 exact SHA，先由非实施者复核，再恢复 ACI-0251 浏览器 P0 走查。禁止未经授权 push、部署、DNS 或公网端口变更。
+- 建议技能：Playwright secret-safe 浏览器自动化、项目高风险独立复核流程。
+
+## 2026-09-21 11:02 GMT+8 — cursor@host — ACI-0253 最小返修验证收口
+
+- 执行 AI 身份：`cursor@host`（收口；产品实施者 `codex@host`）
+- 更新时间与状态：2026-09-21 11:02 GMT+8；`IMPLEMENTED_CANDIDATE / AWAITING_VALIDATION / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：按项目所有者指令继续 Codex 未完成的 ACI-0253，完成剩余验证与治理收口，不扩大范围。
+- 完成结果：核对 Codex 两项最小修复未放宽安全边界：病历动作栏仅移除 `visually-hidden`，正式确认门禁不变；`getEncounterStatus()` 只读租户/诊所隔离的 Integration 存储，ERP 写入仍要求精确映射。产品文件 SHA-256 与 Codex 证据表一致。独立复跑 UI 目标回归、Billing/authorization 50 项、Integration 1437、doctor-web 单 worker 256、两端 typecheck/build 全部通过。工单转入 `AWAITING_VALIDATION`。未 commit、未 push、未部署、未重跑浏览器写入。
+- 变更文件：Codex 已落地的产品/测试/契约切片保持不变；本轮收口更新 `.agents/work-items/ACI-0253.json`、`agent-outputs/ACI-0253.json`、`evidence/ACI-0253-minimal-repair-candidate.md`、`handoffs/ACI-0253.md`、`handoffs/HANDOFF-INDEX.md`、`docs/governance/NEXT-TASK-ROADMAP.md`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查：目标 UI 回归 PASS；Billing/authorization 50 PASS；Integration 205 files / 1437 tests PASS（36 skipped）；doctor-web `--maxWorkers=1` 47 files / 256 tests PASS；两端 typecheck/build PASS；目标 Prettier、`git diff --check` 与治理脚本在收尾复跑。
+- 数据归属/权限/审计/临床安全影响：未改 Medplum/ERPNext 数据归属；未扩张角色权限；正式病历仍需医生显式确认；收费写入/ERP 读写仍失败关闭；`BILLING_CHARGE_READ` 审计正负例保持。无真实患者、无秘密落盘。
+- 阻塞或剩余风险：本轮授权禁止 commit，故尚无新 exact SHA；本地单测不能证明现网 UI 或现网 403 已消失；主机 ERP 写入映射仍可能阻断后续收费写入；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：项目所有者另行授权封装 exact SHA；由既非 `codex@host` 也非 `cursor@host` 的独立复核者在干净隔离检出中复核。禁止未经授权 push、部署、DNS 或公网 80/443 变更。
+- 建议技能：独立复核协议；随后若授权浏览器复跑再用 Playwright secret-safe。
+
+## 2026-09-21 11:13 GMT+8 — copilot@host — ACI-0253 本地候选独立预复核
+
+- 执行 AI 身份：`copilot@host`（独立预复核者；实施主体 `codex@host`，收口执行者 `cursor@host`）。
+- 更新时间与状态：2026-09-21 11:13 +08:00；`LOCAL_BEHAVIOR_PASS / FORMAL_VALIDATION_BLOCKED / AWAITING_VALIDATION / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：复核 ACI-0253 两项最小修复的本地行为、安全边界、测试证据和候选文件哈希，不执行 commit、push、部署或真实浏览器写入。
+- 完成结果：确认病历动作栏仅移除隐藏类，保存/正式确认门禁未放宽；确认收费状态只读聚合不调用 ERP，收费写入仍要求映射，错误 scope/AI 在 provider 前拒绝。新增 `.agents/work-items/validation-reports/ACI-0253-copilot-independent-review-20260921.md`（`VR-025301-PRE`）。
+- 实际检查：UI 目标 1/1；Billing/authorization 50/50；Integration 1437 passed / 36 skipped；Doctor Web 单 worker 256/256；两端 typecheck/build、目标 Prettier、`git diff --check` 及候选文件哈希均通过。
+- 未验证与阻塞：共享工作树无 exact SHA，不能按独立复核协议签发正式 PASS；未部署、未重跑现网浏览器、未验证真实 PostgreSQL/ERP 交错；不得将本地候选升级为 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 数据归属/权限/审计/临床安全影响：未写入 Patient/Encounter、病历、处方、收费、发药或库存；未扩张权限，ERP 写入映射继续失败关闭。
+- 下一步明确动作：项目所有者另行授权封装精确文件集合为新 exact SHA，再由既非 `codex@host` 也非 `cursor@host` 的复核者在干净隔离检出中正式复核；之后另行授权部署和浏览器 P0 重跑。
+- 建议技能：独立复核协议、Playwright secret-safe 浏览器自动化。

@@ -1,0 +1,33 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "AP-025301",
+  "work_item_id": "ACI-0253",
+  "task_request_id": "0253a001-2009-4a53-202304000000",
+  "validation_report_id": "VR-025301",
+  "approver_principal": "project_owner@ai-clinic-os",
+  "approval_timestamp": "2026-09-21T11:32:00+08:00",
+  "decision": "ACCEPTED",
+  "recorded_by": "copilot@host",
+  "authorization_scope": "LOCAL_SOFTWARE_MERGE_ACCEPTANCE_ONLY",
+  "candidate_sha": "3d90d0872abea248c891c50ad49dee27bca1ca03",
+  "merge_target_branch": "main",
+  "merge_method": "candidate SHA already present as local main HEAD; record owner acceptance on main only",
+  "authorized_actions": [
+    "Accept independent review VR-025301 as current verified evidence for ACI-0253",
+    "Mark WorkItem ACI-0253 ACCEPTED",
+    "Record the owner decision on local main without rewriting product code",
+    "Preserve no-push, no-deploy, no-DNS, no-public-80-443 and no-production-enablement constraints"
+  ],
+  "excluded_authorizations": [
+    "PRODUCTION_ENABLEMENT",
+    "REAL_PATIENT_DATA",
+    "REAL_PROVIDER",
+    "PUSH_AND_DEPLOY",
+    "DNS_CHANGE",
+    "HOST_REBUILD",
+    "PUBLIC_80_443_OPENING",
+    "BROWSER_P0_RETRY",
+    "ERP_MAPPING_UUID_REMAP"
+  ],
+  "notes": "项目所有者在当前会话明确指示「授权验收合入」。被验收对象为 exact SHA 3d90d0872abea248c891c50ad49dee27bca1ca03 及独立复核 VR-025301。该验收仅限本地软件切片与治理工件合入；真实部署、浏览器 P0、真实 PostgreSQL/ERP 交错和生产启用仍未验证。GO_LIVE_WITHHELD。"
+}

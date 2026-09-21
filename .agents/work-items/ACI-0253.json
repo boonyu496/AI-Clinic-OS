@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0253",
   "title": "修复 Doctor Workspace 病历操作可见性与 SOLO 收费状态边界",
   "construction_phase": "RELEASE_PREP",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -65,6 +65,15 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0253.json",
     "integrity_sha256": "82586074bc742f6d37f31345c6a0c826eec7f0e3eb415ba73da99aee6a46af8a"
   },
-  "notes": "codex@host implemented the two minimal repairs. cursor@host took over remaining verification by owner instruction, independently reran UI/Billing regressions, doctor-web 256, Integration 1437, typechecks and builds, and stopped at AWAITING_VALIDATION / GO_LIVE_WITHHELD. Product hashes were unchanged. No commit, push, deployment or browser rerun. Independent review requires a later owner-authorized exact SHA and a reviewer who is neither codex@host nor cursor@host.",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0253-independent-review-3d90d08.md",
+    "integrity_sha256": "4fd474027ea18fc4b91883faa3135eab5bfaa39dcd6f1b5770b16a4139866966"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0253-owner-final-acceptance.json",
+    "integrity_sha256": "ed372c38f0539b8c70fecffb5c4a7e2117ee0a3ac566ad378af5c1a94d5e972"
+  },
+  "candidate_sha": "3d90d0872abea248c891c50ad49dee27bca1ca03",
+  "notes": "Owner accepted AP-025301 after independent exact-SHA review VR-025301 by copilot@host. ACI-0253 is ACCEPTED on local main only. The two minimal repairs preserve explicit clinical confirmation, tenant/clinic authorization, read audit and ERP write mapping fail-closed boundaries. Real deployment, browser P0, PostgreSQL/ERP interleaving and production enablement remain unverified. GO_LIVE_WITHHELD.",
   "integrity_sha256": "0253aa0400000000000000000000000000000000000000000000000000000253"
 }
