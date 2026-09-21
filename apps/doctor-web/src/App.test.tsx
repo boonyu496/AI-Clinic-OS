@@ -688,9 +688,22 @@ describe("Doctor Web patient slice", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("尚未保存可确认的草稿")).toBeInTheDocument();
     expect(screen.getByText("尚未保存可签署的处方草稿")).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: "确认正式病历" }),
-    ).toBeInTheDocument();
+    const saveNoteButton = screen.getByRole("button", {
+      name: "保存医生草稿",
+    });
+    const confirmNoteButton = screen.getByRole("button", {
+      name: "确认正式病历",
+    });
+    expect(saveNoteButton).toBeInTheDocument();
+    expect(confirmNoteButton).toBeInTheDocument();
+    expect(saveNoteButton.closest(".visit-action-bar")).not.toHaveClass(
+      "visually-hidden",
+    );
+    expect(confirmNoteButton.closest(".visit-action-bar")).not.toHaveClass(
+      "visually-hidden",
+    );
+    expect(saveNoteButton).not.toHaveAttribute("tabindex", "-1");
+    expect(confirmNoteButton).not.toHaveAttribute("tabindex", "-1");
     expect(
       screen.getByText("仅草稿 · 保存不会成为正式病历"),
     ).toBeInTheDocument();

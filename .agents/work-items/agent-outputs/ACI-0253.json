@@ -1,0 +1,144 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0253a010-0921-4a50-a253-202609211030",
+  "work_item_id": "ACI-0253",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "doctor-workspace",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0253a001-0921-4a50-a253-202609211015",
+  "causation_id": "0253a001-0921-4a50-a253-202609211014",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0253-owner-minimal-repair-authorization.json",
+        "integrity_sha256": "031bf50886523db857de577346143f577bcd9dc0fd535a51cd8f8a2d62f9a496",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized the minimal product repair after VR-025101 FAIL / REQUEST_CHANGES."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "031bf50886523db857de577346143f577bcd9dc0fd535a51cd8f8a2d62f9a496"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0253-minimal-repair-candidate.md",
+      "integrity_sha256": "2970b813505785e59c9bedab8b432dd9e4f4312a7b69c4df0422234e26583802",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Red-to-green UI and Billing regressions, full package tests, typechecks, builds, lint and exact file hashes. cursor@host independently reran remaining verification after owner-requested takeover."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0253-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["test", "code_diff", "independent_review"]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "The existing note save and formal-confirm actions are visible and remain native keyboard-reachable buttons with unchanged clinical state gates. Encounter billing-status now reads only the tenant/clinic-scoped Integration store and no longer requires the unrelated ERP write mapping; the documented SOLO doctor action remains audited, while wrong-scope and non-staff callers fail before provider access. All ERP reads and writes continue to require exact mapping. Relevant and full package tests, typechecks, builds and targeted lint passed. cursor@host independently reran the remaining doctor-web suite, Integration suite, typechecks and builds after owner-requested takeover; product hashes were unchanged. The local candidate is not deployed, not committed, and remains GO_LIVE_WITHHELD.",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+      "integrity_sha256": "8a3bf51d9b26fae0910c3a06892633ca7cb156dfe91476519aaaf8fcb80bdc1e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/adapters/billing/durable-erp-billing-provider.ts",
+      "integrity_sha256": "6bcb15d471bdccfaaa229c75e3a4f378c987660c1c82f7a869d54a62e3837c7c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://apps/doctor-web/src/App.test.tsx",
+      "integrity_sha256": "cd2b08e3e96eab4cf747646fa58498b1701a69187d0078232aca32a3d8b7968a",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/adapters/billing/durable-erp-billing-provider.test.ts",
+      "integrity_sha256": "4650ecbb846f43e48a2a9907d400c7e477f919229c8b209b4f5a3b79dc1c4787",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/routes/billing.test.ts",
+      "integrity_sha256": "756e7888e5338eab6eababfe5c3d457c08463aab341eab2bd0f0063bf6e31758",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0253-minimal-repair-candidate.md",
+      "integrity_sha256": "2970b813505785e59c9bedab8b432dd9e4f4312a7b69c4df0422234e26583802",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "VisibleClinicalNoteActions@ACI-0253",
+    "ScopedEncounterBillingStatusRead@ACI-0253"
+  ],
+  "risk_and_fallback": "Keep GO_LIVE_WITHHELD. This candidate is not deployed, does not align the host ERP write mapping, and cannot support a runtime or E2E claim. On regression, restore the original action-bar class and the original provider mapping precondition; do not weaken authorization, audit, clinician confirmation or ERP write isolation.",
+  "handoff": {
+    "next_agents": ["verification-release", "orchestrator"],
+    "acceptance_conditions": [
+      "package the exact candidate file set into a new exact SHA without unrelated dirty-tree changes",
+      "a reviewer who is neither codex@host nor cursor@host independently reruns the UI and Billing positive and negative tests in a clean isolated checkout",
+      "review confirms all ERP read and write operations other than the scoped local Encounter-status aggregate still require exact clinic mapping"
+    ],
+    "blocked_by": [
+      "owner authorization for this repair forbids commit, so the candidate is not yet packaged as a new exact commit SHA",
+      "production deployment and browser rerun require separate authorization"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0253-owner-minimal-repair-authorization.json",
+        "integrity_sha256": "031bf50886523db857de577346143f577bcd9dc0fd535a51cd8f8a2d62f9a496",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Implementation only; exact-SHA packaging, independent review, deployment, runtime validation and final acceptance remain outstanding."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/codex-host",
+      "integrity_sha256": "0253aa0800000000000000000000000000000000000000000000000000000253",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/reviewer-independent",
+      "integrity_sha256": "0253aa0900000000000000000000000000000000000000000000000000000253",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "0253aa1000000000000000000000000000000000000000000000000000000253",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0253aa0600000000000000000000000000000000000000000000000000000253"
+}

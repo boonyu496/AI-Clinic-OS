@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0253-MINIMAL-REPAIR-20260921",
+  "work_item_id": "ACI-0253",
+  "decision": "APPROVED_FOR_IMPLEMENTATION",
+  "issuer": "project_owner@ai-clinic-os",
+  "recorded_by": "codex@host",
+  "recorded_at": "2026-09-21T10:14:29+08:00",
+  "source": "current_conversation",
+  "owner_instruction": "返修：复核结论：FAIL / REQUEST_CHANGES",
+  "scope": [
+    "Make the existing Doctor Workspace note-save and formal-note-confirm actions visible, keyboard reachable and semantically explicit without changing their clinical state gates",
+    "Close the documented SOLO doctor billing-status boundary with route-level positive and negative tests and preserve tenant, clinic, Encounter and audit fail-closed behavior",
+    "Produce a local exact-SHA-ready implementation candidate and redacted evidence for independent non-codex@host review"
+  ],
+  "exclusions": [
+    "No real patient data or production clinical or operational write",
+    "No force-click, DOM injection, direct write API or weakening of clinician confirmation, authorization, audit or ERP mapping isolation",
+    "No production host configuration change, deployment, DNS, public-port change, commit, push, merge, self-review or production-readiness claim"
+  ],
+  "safe_default": "STOP_NO_WRITE_AND_KEEP_GO_LIVE_WITHHELD"
+}

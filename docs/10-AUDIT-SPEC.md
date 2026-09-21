@@ -77,6 +77,8 @@ ADR-008 补充 01 要求 patient-level 读取事件保存经服务端验证的 c
 
 收费与付款写入使用 `BILLING_CHARGE_CREATE`、`BILLING_CHARGE_POST` 与 `BILLING_PAYMENT_RECORD`。作废、退款与日结读取使用 `BILLING_CHARGE_VOID`、`BILLING_REFUND_RECORD` 与 `BILLING_DAILY_SUMMARY_READ`。事件记录 actor、role、tenant、clinic、charge/payment/refund 标识、correlation ID、操作结果与失败码；不得记录金额原文、价目名称、患者姓名、退款原因原文或原始幂等键。审计未配置或写入失败时，过账、付款、作废、退款与日结读取必须 `503` fail-closed，严禁向客户端返回成功收费单或日结。
 
+ACI-0253：`GET /v1/encounters/:encounterId/billing-status` 继续使用 `BILLING_CHARGE_READ` 的 `ATTEMPTED` / `SUCCEEDED` / `FAILED` 事件，保存 actor、当前 tenant/clinic、Encounter 引用、correlation ID 与结果，不保存金额、收费行或患者正文。读取审计失败必须 503，且不得返回聚合状态；ERP 写入映射尚未对齐时，该只读聚合仍只能访问当前 tenant/clinic 的本地持久化记录，不产生 ERP 调用或经营写入。
+
 今日任务板读取使用 `TODAY_BOARD_READ`。事件记录 actor、role、tenant、clinic、营业日、correlation ID 与操作结果；不得记录患者姓名、病历正文、处方行、金额或库存数量。审计未配置或写入失败时必须 `503` fail-closed，严禁向客户端返回待办。ACI-0183 读取时叠加随访引用仍记入该 `TODAY_BOARD_READ` 事件，不得为看板再写 `FOLLOW_UP_LIST`；正式随访列表仍走 `/v1/follow-ups` 的 fail-closed 审计。
 
 库存效期提醒读取使用 `INVENTORY_REMINDER_READ`。事件记录 actor、role、tenant、clinic、营业日、correlation ID 与操作结果；不得记录数量、药品名、批次号或库位正文。审计未配置或写入失败时必须 `503` fail-closed，严禁返回提醒列表。

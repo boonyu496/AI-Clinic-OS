@@ -154,7 +154,8 @@ export class DurableErpBillingProvider implements BillingProvider {
   }
 
   async getEncounterStatus(context: RequestContext, encounterId: string) {
-    this.requireMapped(context);
+    // This read is served only from the tenant/clinic-scoped Integration store.
+    // ERP mapping remains mandatory for every operation that reads or writes ERP.
     return summarizeEncounterBilling(
       encounterId,
       await this.store.listByClinic(context),

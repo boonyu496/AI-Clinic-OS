@@ -128,6 +128,29 @@ describe("DurableErpBillingProvider", () => {
     ).rejects.toMatchObject({ code: "CLINIC_ERP_MAPPING_SCOPE_MISMATCH" });
   });
 
+  it("reads the scoped local encounter status before an ERP mapping is aligned", async () => {
+    const writer = writerSpy();
+    const provider = new DurableErpBillingProvider(
+      new MemoryChargeStore(),
+      new InMemoryErpNextPriceReader(),
+      writer,
+      mapping,
+    );
+
+    await expect(
+      provider.getEncounterStatus(
+        { tenantId: "CLN-PROD-001", clinicId: "CLN-MAIN-001" },
+        "encounter-current",
+      ),
+    ).resolves.toEqual({
+      encounterId: "encounter-current",
+      status: "NOT_STARTED",
+      chargeCount: 0,
+    });
+    expect(writer.postInvoice).not.toHaveBeenCalled();
+    expect(writer.queryInvoice).not.toHaveBeenCalled();
+  });
+
   it("creates, posts and cash-pays a charge through the ERP writer", async () => {
     const writer = writerSpy();
     const provider = new DurableErpBillingProvider(

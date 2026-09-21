@@ -605,7 +605,7 @@ function ManualNoteDraft({
             </div>
           )}
         </form>
-        <div className="v4-soap-micro-actions visit-action-bar visually-hidden">
+        <div className="v4-soap-micro-actions visit-action-bar">
           {!readOnly ? (
             <div className="v4-soap-actions-cluster">
               <Button

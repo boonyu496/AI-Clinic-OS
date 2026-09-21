@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0253",
+  "title": "修复 Doctor Workspace 病历操作可见性与 SOLO 收费状态边界",
+  "construction_phase": "RELEASE_PREP",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "doctor-workspace",
+  "objective": "按 VR-025101 REQUEST_CHANGES 仅修复两项阻断：让现有病历草稿保存与正式病历确认控件可见且键盘可达，并闭合 SOLO 医生读取当前 Encounter 收费状态的授权、作用域、审计与 ERP 映射结论。",
+  "non_goals": [
+    "不重设计医生工作台，不改变病历状态机或自动确认正式病历",
+    "不新增或泛化角色权限，不绕过 tenant/clinic/Encounter、审计或 ERP 映射隔离",
+    "不改生产主机配置，不部署，不重跑浏览器写入，不 commit、不 push、不自验收"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+    "apps/doctor-web/src/App.test.tsx",
+    "services/integration/src/routes/billing.ts",
+    "services/integration/src/routes/billing.test.ts",
+    "services/integration/src/domain/authorization-actions.ts",
+    "services/integration/src/domain/authorization.test.ts",
+    "services/integration/src/clinic-erp-mapping.ts",
+    "services/integration/src/clinic-erp-mapping.test.ts",
+    "services/integration/src/adapters/billing/durable-erp-billing-provider.ts",
+    "services/integration/src/adapters/billing/durable-erp-billing-provider.test.ts",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:\\Temp\\ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止 force-click、DOM 注入或直调临床写 API 充当 UI 验收",
+    "禁止自动正式确认病历或弱化医师资格、权限与审计",
+    "禁止跨租户收费读取、伪造收费状态或弱化 ERP 映射隔离",
+    "禁止真实患者、生产写入、部署、DNS、公网端口、push 或实施者自验收"
+  ],
+  "acceptance_criteria": [
+    "可重复 UI 回归测试在修复前捕获隐藏操作栏，修复后证明两项动作可见且键盘可达",
+    "匹配作用域的 SOLO 医生可读取当前 Encounter 收费状态，错误作用域与非员工主体仍返回 403",
+    "ERP 映射不匹配继续失败关闭且不伪造 NOT_STARTED、PAID 或其它经营事实",
+    "正式病历确认、收费读取审计、租户诊所隔离与敏感日志检查保持通过",
+    "候选停在 AWAITING_VALIDATION 并移交非 codex@host 独立复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "reviewer.independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0253-owner-minimal-repair-authorization.json",
+    "integrity_sha256": "031bf50886523db857de577346143f577bcd9dc0fd535a51cd8f8a2d62f9a496"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0253.json",
+    "integrity_sha256": "93ec1a1f917293b7b4db5bbbe1ac0d355a4395620293c266cffe62e901df5b92"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0253.json",
+    "integrity_sha256": "82586074bc742f6d37f31345c6a0c826eec7f0e3eb415ba73da99aee6a46af8a"
+  },
+  "notes": "codex@host implemented the two minimal repairs. cursor@host took over remaining verification by owner instruction, independently reran UI/Billing regressions, doctor-web 256, Integration 1437, typechecks and builds, and stopped at AWAITING_VALIDATION / GO_LIVE_WITHHELD. Product hashes were unchanged. No commit, push, deployment or browser rerun. Independent review requires a later owner-authorized exact SHA and a reviewer who is neither codex@host nor cursor@host.",
+  "integrity_sha256": "0253aa0400000000000000000000000000000000000000000000000000000253"
+}

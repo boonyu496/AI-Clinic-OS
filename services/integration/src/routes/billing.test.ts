@@ -268,6 +268,104 @@ describe("ACI-0129 billing charges and payments", () => {
     expect(response.body).not.toContain("serviceNameSnapshot");
   });
 
+  it("allows an in-scope SOLO doctor to read billing status with append-only audit", async () => {
+    const scope = { tenantId: "tenant-a", clinicId: "clinic-a" };
+    const { app, audit } = memoryApp(
+      doctorPrincipal({
+        roleAssignments: [
+          { role: "DOCTOR", ...scope, active: true },
+          { role: "CLINIC_ADMIN", ...scope, active: true },
+        ],
+        clinicalQualifications: [{ type: "PHYSICIAN", ...scope, active: true }],
+      }),
+    );
+
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-solo/billing-status",
+      headers,
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.json().data.status).toEqual({
+      encounterId: "encounter-solo",
+      status: "NOT_STARTED",
+      chargeCount: 0,
+    });
+    expect(audit.records).toMatchObject([
+      {
+        action: "BILLING_CHARGE_READ",
+        outcome: "ATTEMPTED",
+        actorId: "doctor-1",
+        actorRole: "DOCTOR",
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+      },
+      {
+        action: "BILLING_CHARGE_READ",
+        outcome: "SUCCEEDED",
+        actorId: "doctor-1",
+        actorRole: "DOCTOR",
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+      },
+    ]);
+  });
+
+  it("denies a wrong-scope doctor before reading encounter billing status", async () => {
+    const provider = providerSpy();
+    const app = buildApp({
+      billingProvider: provider,
+      billingAuditRepository: new InMemoryBillingAuditRepository(),
+      principalResolver: {
+        resolve: vi.fn().mockResolvedValue(
+          doctorPrincipal({
+            roleAssignments: [
+              {
+                role: "DOCTOR",
+                tenantId: "tenant-b",
+                clinicId: "clinic-a",
+                active: true,
+              },
+            ],
+            clinicMemberships: [
+              { tenantId: "tenant-b", clinicId: "clinic-a", active: true },
+            ],
+          }),
+        ),
+      },
+    });
+    apps.push(app);
+
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-solo/billing-status",
+      headers,
+    });
+
+    expect(response.statusCode).toBe(403);
+    expect(response.json().error.code).toBe("BILLING_ACCESS_FORBIDDEN");
+    expect(provider.getEncounterStatus).not.toHaveBeenCalled();
+
+    const aiProvider = providerSpy();
+    const aiApp = buildApp({
+      billingProvider: aiProvider,
+      billingAuditRepository: new InMemoryBillingAuditRepository(),
+      principalResolver: { resolve: vi.fn().mockResolvedValue(aiPrincipal()) },
+    });
+    apps.push(aiApp);
+
+    const aiResponse = await aiApp.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-solo/billing-status",
+      headers,
+    });
+
+    expect(aiResponse.statusCode).toBe(403);
+    expect(aiResponse.json().error.code).toBe("BILLING_ACCESS_FORBIDDEN");
+    expect(aiProvider.getEncounterStatus).not.toHaveBeenCalled();
+  });
+
   it("creates a posted charge from ERP prices and records partial then full payment", async () => {
     const { app, audit } = memoryApp();
     const created = await app.inject({

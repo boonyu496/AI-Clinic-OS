@@ -1,0 +1,104 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0253a001-0921-4a50-a253-202609211014",
+  "work_item_id": "ACI-0253",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "doctor-workspace",
+  "correlation_id": "0253a001-0921-4a50-a253-202609211015",
+  "causation_id": "0253a001-0921-4a50-a253-202609211016",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0253-owner-minimal-repair-authorization.json",
+        "integrity_sha256": "031bf50886523db857de577346143f577bcd9dc0fd535a51cd8f8a2d62f9a496",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized the minimal repair after VR-025101 FAIL / REQUEST_CHANGES."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "031bf50886523db857de577346143f577bcd9dc0fd535a51cd8f8a2d62f9a496"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "review",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0251-copilot-independent-review-20260921.md",
+      "integrity_sha256": "4a89bbbaef14823a9ff30363bacff33d7c05bb57d2d5a78bdd0a214e275a0cbc",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0253-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["test", "code_diff", "independent_review"]
+      }
+    ]
+  },
+  "objective": "Make the existing clinical-note save and formal-confirm controls visibly and keyboard accessible, and close the SOLO doctor billing-status boundary without weakening tenant, clinic, Encounter, audit or ERP mapping isolation.",
+  "non_goals": [
+    "No redesign of the Doctor Workspace or change to note state transitions",
+    "No new billing role, broad role grant, direct ERP access or synthetic NOT_STARTED fallback",
+    "No production host configuration change, deployment, browser write rerun, commit, push, merge or self-acceptance"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+    "apps/doctor-web/src/App.test.tsx",
+    "services/integration/src/routes/billing.ts",
+    "services/integration/src/routes/billing.test.ts",
+    "services/integration/src/domain/authorization-actions.ts",
+    "services/integration/src/domain/authorization.test.ts",
+    "services/integration/src/clinic-erp-mapping.ts",
+    "services/integration/src/clinic-erp-mapping.test.ts",
+    "services/integration/src/adapters/billing/durable-erp-billing-provider.ts",
+    "services/integration/src/adapters/billing/durable-erp-billing-provider.test.ts",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:\\Temp\\ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "No force-click, DOM injection or direct clinical write API as UI acceptance",
+    "No automatic formal-note confirmation or bypass of physician qualification and audit",
+    "No cross-tenant billing status, ERP mapping relaxation or business-data leakage",
+    "No real patient data, production mutation, deployment, DNS, public-port, push or self-review action"
+  ],
+  "inputs": [
+    {
+      "kind": "review",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0251-copilot-independent-review-20260921.md",
+      "integrity_sha256": "4a89bbbaef14823a9ff30363bacff33d7c05bb57d2d5a78bdd0a214e275a0cbc",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "Visible and keyboard-reachable clinical-note save and formal-confirm actions with unchanged state gates",
+    "Route-level proof that an in-scope SOLO doctor can read the scoped Encounter billing status and out-of-scope callers still fail closed",
+    "Explicit evidence separating caller authorization from host ERP mapping configuration",
+    "ACI-0253 implementation evidence and handoff at AWAITING_VALIDATION"
+  ],
+  "acceptance_criteria": [
+    "A deterministic UI regression test fails on the hidden action bar and passes after the minimal repair",
+    "A matching-scope SOLO doctor receives the scoped billing status while wrong-scope and non-staff principals remain 403",
+    "A mapping mismatch remains fail closed and is not converted to a fabricated billing state",
+    "Clinical note confirmation, billing read audit and tenant/clinic isolation tests remain green",
+    "Implementation stops at AWAITING_VALIDATION for a non-codex@host reviewer"
+  ],
+  "fallback": "If the deployed 403 cannot be closed without host configuration alignment, keep GO_LIVE_WITHHELD, document the exact configuration gate, and do not weaken server authorization or ERP mapping isolation."
+}
