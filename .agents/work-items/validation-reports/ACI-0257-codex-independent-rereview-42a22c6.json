@@ -1,0 +1,107 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-025703",
+  "work_item_id": "ACI-0257",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "ISOLATED_EXACT_SHA_WITH_LIVE_GET_ONLY",
+  "commit_or_tree_ref": "42a22c6e64d1433f9a28c6d47bf59be017e70c5c",
+  "parent_ref": "a70c685f49ca0384de0828be09f66bc7e0ee3bd9",
+  "commands": [
+    "isolated git exact SHA, parent, clean status, changed paths and diff check",
+    "node output/playwright/aci-0257/verify-hashes.cjs",
+    "validate:agent-governance",
+    "validate:work-items",
+    "validate:handoffs",
+    "check-sensitive-logs --self-test and formal scan",
+    "Node --check, bash -n and Python AST parse",
+    "targeted Prettier --check",
+    "reviewer SSH fingerprint, ACL, fail-closed and authorized-key restriction checks",
+    "live Item/UOM readback and downstream count baseline",
+    "load-and-run-get-only.cjs with owner-provisioned out-of-repo pack",
+    "downstream count reconciliation and direct public 80/443 probes"
+  ],
+  "results": [
+    {
+      "command": "Exact SHA isolation and scope",
+      "status": "PASS",
+      "detail": "Detached clean HEAD 42a22c6, parent a70c685, 14 allowed task paths, git diff --check pass."
+    },
+    {
+      "command": "External reference SHA-256 recomputation",
+      "status": "PASS",
+      "detail": "Twelve WorkItem/AgentOutput references match their actual files."
+    },
+    {
+      "command": "Governance, syntax and sensitive-data checks",
+      "status": "PASS",
+      "detail": "Agent governance, work items, handoffs, sensitive self-test/formal scan, Node, shell and Python syntax all pass."
+    },
+    {
+      "command": "Reviewer input portability and fail-closed behavior",
+      "status": "PASS",
+      "detail": "Out-of-repo inputs exist, known_hosts fingerprint matches the recorded ED25519 value, missing env exits before SSH, and StrictHostKeyChecking=yes succeeds with the supplied file."
+    },
+    {
+      "command": "Independent live Item/UOM and FEFO",
+      "status": "PASS",
+      "detail": "SYN-PARACETAMOL is enabled and batch-managed with stock_uom Nos; Nos/tablet/pian factors are all 1; FEFO is READY, UNIQUE, block none, requestedUnit pian, with recommendation and preview present."
+    },
+    {
+      "command": "Zero downstream writes",
+      "status": "PASS",
+      "detail": "staff_session changed 28 to 29; prescription draft/signed stayed 4/3; dispense_verification, stock_posting and billing_charge stayed zero."
+    },
+    {
+      "command": "Public 80/443 boundary",
+      "status": "PASS",
+      "detail": "With local proxy explicitly bypassed, both direct-IP probes time out with HTTP 000, consistent with DROP."
+    },
+    {
+      "command": "Targeted Prettier",
+      "status": "FAIL",
+      "detail": ".agents/work-items/handoffs/HANDOFF-INDEX.md and docs/governance/NEXT-TASK-ROADMAP.md are not formatted."
+    },
+    {
+      "command": "Reviewer SSH least privilege",
+      "status": "FAIL",
+      "detail": "The claimed read-only identity provides unrestricted root shell access with no authorized_keys options; known_hosts ACL permits broad modification; the helper executes install -d -m 700 /root."
+    }
+  ],
+  "coverage": [
+    "Exact candidate fixation and changed-path scope",
+    "External reference integrity",
+    "Governance, syntax, formatting and sensitive-data gates",
+    "Reviewer SSH identity, known_hosts trust and fail-closed inputs",
+    "Live Item/UOM readback, browser FEFO GET and count reconciliation",
+    "Public direct-IP boundary"
+  ],
+  "unverified_items": [
+    "A server-enforced read-only reviewer credential was not available.",
+    "No authorized_keys, SSH daemon, Nginx, DNS or firewall configuration was changed.",
+    "No dispense, stock posting, billing, payment or encounter completion was executed.",
+    "No complete P0 E2E, production or site validation was performed.",
+    "GO_LIVE_WITHHELD remains active."
+  ],
+  "conclusion": "FAIL",
+  "decision": "REQUEST_CHANGES",
+  "merge_authorized": false,
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0257-codex-independent-rereview-42a22c6.md",
+      "integrity_sha256": "ae4a8c17e5e7fcbe9d2505bec741a943b75275458f8c57f18cb662843d96dab8"
+    },
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0257.json",
+      "integrity_sha256": "0f83d75b406a9e0adb67c9046214ebec0580c01060a77b4e88c232af40cfc875"
+    }
+  ],
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}

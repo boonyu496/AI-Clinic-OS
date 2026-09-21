@@ -85,3 +85,12 @@
 - 走查说明：`output/playwright/aci-0257/REVIEWER-LIVE.md`。仓库外受控包：`C:\Temp\aci0257-reviewer-readonly\`（含 identity 与 `known_hosts`，不入库）。临床机 ED25519 指纹 `SHA256:ls0q2GcLR10/v8k04nLys/oqyi0i3qibNIYnr10nloc`。
 - 实施者对本机 helper 的 smoke（**不是**独立复核）：缺 env / 路径不存在均 exit 1；带受控包 GET-only exit 0，`FEFO_BLOCK_CODE=none`，`FEFO_REQUESTED_UNIT=片`，`FEFO_CORRELATION=a1c9ecf1-635e-4db3-8a89-7c539885b6d6`。计数：`staff_session=28`（登录会话 +1），`prescription_draft=4`，`prescription_signed=3`，`dispense_verification=0`，`stock_posting=0`，`billing_charge=0`。
 - 独立 live Item/UOM、GET-only FEFO 与零下游写入仍须非 `cursor@host` 使用同一仓库外包完成。
+
+## 9. VR-025703 返修
+
+- `VR-025703` 对 exact SHA `42a22c6e64d1433f9a28c6d47bf59be017e70c5c` 裁决 `FAIL / REQUEST_CHANGES`：`HANDOFF-INDEX.md` 与 `NEXT-TASK-ROADMAP.md` Prettier 失败；仓库外包 identity 实为无服务端限制的 root shell；`known_hosts` ACL 过宽；helper 含 `install -d -m 700 /root`。
+- 已对上述两份治理文档执行 Prettier。helper 只发送 `aci0257-read-login` 与 `aci0257-read-encounter`，不再发送 `install`/`chmod`。
+- 临床机新增独立 reviewer 公钥，`authorized_keys` 为 `restrict,command=/usr/local/sbin/aci0257-reviewer-readonly.sh`；未改动既有 operator 公钥。Allowlist 脚本与仓库 `output/playwright/aci-0257/reviewer-forced-command.sh` 一致。
+- 仓库外包改为 `clinical-reviewer-restricted`；已移除 unrestricted pack copy；`known_hosts` ACL 仅为当前主体 `(R)`，无 `Authenticated Users`。
+- 实施者权限负例与 helper smoke（**不是**独立复核）：缺 env / 错误 host key 均 exit 1；受限 key 对 `id`/`uname` 返回 `ACI0257_SSH_DENIED`；GET-only `FEFO_BLOCK_CODE=none`，`FEFO_CORRELATION=19cfe305-7133-4d1e-acf4-633c490ab244`。计数：`staff_session=30`，`prescription_draft=4`，`prescription_signed=3`，`dispense_verification=0`，`stock_posting=0`，`billing_charge=0`。
+- 独立复核仍须非 `cursor@host` 在新 exact SHA 上重跑静态门禁、权限负例与 live GET-only。

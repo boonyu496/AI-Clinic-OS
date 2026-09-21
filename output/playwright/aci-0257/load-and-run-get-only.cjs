@@ -61,9 +61,7 @@ function parseCreds(raw) {
   return values;
 }
 
-const raw = ssh(
-  'install -d -m 700 /root && test -f /root/aci0249-synthetic-physician-login.txt && test "$(stat -c %a /root/aci0249-synthetic-physician-login.txt)" = 600 && cat /root/aci0249-synthetic-physician-login.txt',
-);
+const raw = ssh("aci0257-read-login");
 const creds = parseCreds(raw);
 const email = creds.email || creds.idp_email || "physician-01@clinic.local";
 const password = creds.idp_password;
@@ -77,9 +75,7 @@ env.ACI251_EMAIL = email;
 env.ACI251_PASSWORD = password;
 env.ACI251_TOTP_SECRET = totpSecret;
 env.ACI251_RECEIPT_ONLY = "1";
-const encounterId = ssh(
-  'test -f /root/aci0251-receipt-encounter.id && test "$(stat -c %a /root/aci0251-receipt-encounter.id)" = 600 && tr -d "\\r\\n" < /root/aci0251-receipt-encounter.id',
-).trim();
+const encounterId = ssh("aci0257-read-encounter").trim();
 if (!encounterId) {
   throw new Error("receipt-only resume encounter was not found");
 }

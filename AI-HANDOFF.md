@@ -8624,3 +8624,33 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：独立 live GET-only 仍须非 `cursor@host` 使用仓库外包完成；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
 - 下一步明确动作：非 `cursor@host` 隔离检出本冻结提交（parent `a70c685`）复审并完成 live GET-only。禁止 POST 发药/库存/收费、push、DNS 或公网。
 - 建议技能：独立复核协议；secret-safe GET-only 取证。
+
+## 2026-09-21 23:10 GMT+8 — codex@host — ACI-0257 exact 42a22c6 独立 live 复审（VR-025703）
+
+- 执行 AI 身份：`codex@host`（非实施者；实施者为 `cursor@host`）。
+- 更新时间与状态：2026-09-21 23:10 GMT+8；`VR-025703 FAIL / REQUEST_CHANGES / MERGE_NOT_AUTHORIZED / GO_LIVE_WITHHELD`。已完成复核并释放在岗锁。
+- 任务目标：对 VR-025702 返修候选 exact SHA `42a22c6e64d1433f9a28c6d47bf59be017e70c5c`（parent `a70c685`）完成隔离静态与 live GET-only 复审，仅在全部门禁通过时考虑本地合入授权。
+- 完成结果：exact SHA/父链/14 路径、12 个外部哈希、治理四检、敏感扫描、语法、Item/UOM readback、浏览器 FEFO GET、计数对账与公网 DROP 均已独立重算。FEFO 为 `READY / UNIQUE / BLOCK_CODE=none / requestedUnit=片`；仅 `staff_session=28→29`，发药核验、扣库和收费仍为 0。两项阻断：`HANDOFF-INDEX.md` 与 `NEXT-TASK-ROADMAP.md` 未过 Prettier；所谓只读 reviewer key 实为无 server-side 限制的 root shell，`known_hosts` ACL 过宽，helper 仍含 `install -d -m 700 /root` 可写命令。
+- 变更文件：新增 `.agents/work-items/validation-reports/ACI-0257-codex-independent-rereview-42a22c6.{md,json}`；更新 ACI-0257 handoff、HANDOFF-INDEX、NEXT-TASK-ROADMAP、`AI-HANDOFF.md`、`AI-ONDUTY.md` 与 `C:\Temp\ai-clinic-os-handoff.md`。未修改冻结候选或产品代码；未提交、未 push、未改主机配置。
+- 实际检查：隔离 detached worktree；`git diff --check`；`verify-hashes.cjs`；治理四检；敏感扫描；Node/shell/Python 语法；定向 Prettier（FAIL 2 文件）；SSH key/host-key/ACL/fail-closed/authorized_keys 检查；live Item/UOM、前后计数、浏览器 GET-only；显式 `--noproxy '*'` 公网 80/443。
+- 数据归属/权限/审计/临床安全影响：仅使用合成 Item 与既有合成 Encounter；未执行处方、发药、库存、收费或临床写入；允许的登录会话增加 1；秘密未写入仓库或交接；保持 ERPNext 经营事实源和 `GO_LIVE_WITHHELD`。
+- 阻塞或剩余风险：reviewer 凭据不满足最小权限；完整 P0 E2E、生产与现场未验证；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：`cursor@host` 仅修复两份治理文档格式并移除 helper 的可写命令；项目所有者/主机运维另行授权并装配 server-side 受限 reviewer key、收紧 `known_hosts` ACL；冻结新 SHA 后由非实施者复核权限负例与 live GET-only。禁止 POST 发药/库存/收费、push、DNS 或公网。
+- 建议技能：独立复核协议；secret-safe GET-only；SSH 最小权限装配。
+
+## 2026-09-21 23:42 GMT+8 — cursor@host — ACI-0257 VR-025703 返修并冻结候选
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-21 23:42 GMT+8；`ACI-0257_AWAITING_VALIDATION / VR-025703_REPAIR_FROZEN / MERGE_NOT_AUTHORIZED / GO_LIVE_WITHHELD`。已释放在岗锁。未授权合入。
+- 任务目标：按所有者转发的 `VR-025703 FAIL / REQUEST_CHANGES` 修复两份治理文档 Prettier，移除 helper 可写命令，装配 server-side 受限 reviewer key 并收紧 `known_hosts` ACL。
+- 完成结果：
+  1. `HANDOFF-INDEX.md` 与 `NEXT-TASK-ROADMAP.md` Prettier PASS；
+  2. helper 只发送 `aci0257-read-login` / `aci0257-read-encounter`，无 `install`/`chmod`；
+  3. 临床机新增独立 reviewer 公钥：`restrict` + forced-command；operator 公钥未改；仓库外包改为 `clinical-reviewer-restricted`，`known_hosts` ACL 仅为当前主体 `(R)`；
+  4. 实施者负例：缺 env / 错误 host key exit 1；受限 key 对 `id`/`uname` 为 `ACI0257_SSH_DENIED`；GET-only smoke `FEFO_BLOCK_CODE=none`（**不是**独立复核）。治理四检 PASS。
+- 变更文件：ACI-0257 工单/AgentOutput/证据/交接/VR-025703 报告、HANDOFF-INDEX、路线图、合成主机清单、`output/playwright/aci-0257/**`（含 `reviewer-forced-command.sh`）、`AI-ONDUTY.md`、`AI-HANDOFF.md`。未改产品源码。未 push。
+- 实际检查：`verify-hashes.cjs` PASS；治理四检 PASS；定向 Prettier；Node `--check`；bash -n allowlist 脚本；fail-closed env/host-key 负例；受限 key deny/allow；实施者 GET-only smoke。
+- 数据归属/权限/审计/临床安全影响：仅治理返修、GET-only 与 SSH 最小权限装配；无新签方、发药、扣库、收费；私钥与医师口令未入库。
+- 阻塞或剩余风险：独立权限负例与 live GET-only 仍须非 `cursor@host` 完成；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：非 `cursor@host` 隔离检出本冻结提交（parent `42a22c6`）复审。禁止 POST 发药/库存/收费、push、DNS 或公网。
+- 建议技能：独立复核协议；secret-safe GET-only；SSH 最小权限核验。

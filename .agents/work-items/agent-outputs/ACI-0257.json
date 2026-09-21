@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "message_id": "0257a011-2026-4257-a257-202609212200",
+  "message_id": "0257a011-2026-4257-a257-202609212340",
   "work_item_id": "ACI-0257",
   "message_type": "AGENT_OUTPUT",
   "producer": "doctor-workspace",
@@ -31,9 +31,9 @@
     {
       "kind": "external_receipt",
       "uri": "repo://.agents/work-items/evidence/ACI-0257-fefo-uom-pian.md",
-      "integrity_sha256": "bf8ed1c704037a3afabbd613504608c9d262652974d24cf5cb3f28e9808d84d0",
+      "integrity_sha256": "eb737653908804cfc7c814ed2fa77c6e4806b106bfa858cd667f792bb13fa88a",
       "classification": "NO_PATIENT_DATA",
-      "note": "Item-scoped UOM 片 factor 1, GET-only FEFO block none, VR-025702 helper/Prettier repair notes. Downstream writes zero except recorded login session."
+      "note": "Item-scoped UOM 片 factor 1, GET-only FEFO block none, VR-025703 Prettier and restricted-SSH repair notes. Downstream writes zero except recorded login sessions."
     },
     {
       "kind": "decision",
@@ -44,10 +44,10 @@
     },
     {
       "kind": "independent_review",
-      "uri": "repo://.agents/work-items/validation-reports/ACI-0257-codex-independent-rereview-a70c685.md",
-      "integrity_sha256": "d0844d0df07d0c15cb914c922389eea479ab953dc287b1188d2fb2b1219e385c",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0257-codex-independent-rereview-42a22c6.md",
+      "integrity_sha256": "ae4a8c17e5e7fcbe9d2505bec741a943b75275458f8c57f18cb662843d96dab8",
       "classification": "NO_PATIENT_DATA",
-      "note": "VR-025702 FAIL / REQUEST_CHANGES on exact SHA a70c685; this candidate repairs Prettier and reviewer-portable SSH inputs only."
+      "note": "VR-025703 FAIL / REQUEST_CHANGES on exact SHA 42a22c6; this candidate repairs Prettier, helper allowlist, and server-restricted reviewer SSH."
     }
   ],
   "approval_plan": {
@@ -64,18 +64,18 @@
     ]
   },
   "claim_status": "IMPLEMENTED_CANDIDATE",
-  "summary": "VR-025702 repair: Prettier verify-hashes.cjs; GET-only helper requires ACI0257_SSH_IDENTITY_FILE and ACI0257_SSH_KNOWN_HOSTS, fail-closed, StrictHostKeyChecking=yes, no repo default key, no accept-new. Out-of-repo pack is C:\\Temp\\aci0257-reviewer-readonly\\ and is not in git. Parent SHA for this freeze is a70c685. SYN-PARACETAMOL still has Item-scoped UOM 片@1 matching tablet@1 and stock_uom Nos. Implementer helper smoke is not independent live. Stop at AWAITING_VALIDATION; GO_LIVE_WITHHELD; MERGE_NOT_AUTHORIZED until rereview.",
+  "summary": "VR-025703 repair: Prettier HANDOFF-INDEX.md and NEXT-TASK-ROADMAP.md; GET-only helper sends only aci0257-read-login and aci0257-read-encounter; clinical host authorized_keys now has a separate restrict+forced-command reviewer key; pack known_hosts ACL is owner-only read. Parent SHA for this freeze is 42a22c6. Implementer smoke and deny probes are not independent live. Stop at AWAITING_VALIDATION; GO_LIVE_WITHHELD; MERGE_NOT_AUTHORIZED until rereview.",
   "artifacts": [
     {
       "kind": "external_receipt",
       "uri": "repo://.agents/work-items/evidence/ACI-0257-fefo-uom-pian.md",
-      "integrity_sha256": "bf8ed1c704037a3afabbd613504608c9d262652974d24cf5cb3f28e9808d84d0",
+      "integrity_sha256": "eb737653908804cfc7c814ed2fa77c6e4806b106bfa858cd667f792bb13fa88a",
       "classification": "NO_PATIENT_DATA"
     },
     {
       "kind": "test",
       "uri": "repo://output/playwright/aci-0257/load-and-run-get-only.cjs",
-      "integrity_sha256": "c5fe9b38f7ed0aaa904285a941868ccbddd86a6c1f5c1def49047495e7d65214",
+      "integrity_sha256": "82a3d2818929008fcc4701bdf6c2d4e55b9e4a0506717f00ac17f1cf08cdc2b9",
       "classification": "NO_PATIENT_DATA"
     },
     {
@@ -93,22 +93,28 @@
     {
       "kind": "test",
       "uri": "repo://output/playwright/aci-0257/REVIEWER-LIVE.md",
-      "integrity_sha256": "28a0fc5f9f931f2c3012d4f4d399144281d4aaa87d7a1b6a79d197713e3f2526",
+      "integrity_sha256": "4d0243dee4691728b5ad24451e213da4abc7be1dcbfa045d02c3a572d9029a8d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://output/playwright/aci-0257/reviewer-forced-command.sh",
+      "integrity_sha256": "aa9e7c631067734bcc55adb3ec0ff7e3f57e8e38b77817925e3674fb3467096f",
       "classification": "NO_PATIENT_DATA"
     }
   ],
   "contracts_produced": ["SynParacetamolPianUomFactor1@ACI-0257"],
-  "risk_and_fallback": "Keep GO_LIVE_WITHHELD. Roll back by removing the SYN-PARACETAMOL UOM Conversion Detail row 片; do not change stock_uom. Do not POST dispense/stock/billing, rebuild Integration, rewrite Nginx, or treat this as E2E-VERIFIED or PRODUCTION-READY.",
+  "risk_and_fallback": "Keep GO_LIVE_WITHHELD. Roll back by removing the SYN-PARACETAMOL UOM Conversion Detail row 片; do not change stock_uom. Disable the reviewer authorized_keys line and /usr/local/sbin/aci0257-reviewer-readonly.sh if the restricted key must be withdrawn. Do not POST dispense/stock/billing, rebuild Integration, rewrite Nginx, or treat this as E2E-VERIFIED or PRODUCTION-READY.",
   "handoff": {
     "next_agents": ["verification-release", "orchestrator"],
     "acceptance_conditions": [
-      "a reviewer who is not cursor@host independently verifies this frozen candidate SHA, parent a70c685, real external hashes, Prettier on verify-hashes.cjs, env-driven fail-closed SSH/known_hosts GET-only helper, 片@1 matching tablet@1, unchanged stock_uom, FEFO_BLOCK_CODE=none, and zero downstream writes",
+      "a reviewer who is not cursor@host independently verifies this frozen candidate SHA, parent 42a22c6, real external hashes, Prettier on HANDOFF-INDEX.md and NEXT-TASK-ROADMAP.md, allowlisted helper commands, server-restricted reviewer key that cannot run a general shell, 片@1 matching tablet@1, unchanged stock_uom, FEFO_BLOCK_CODE=none, and zero downstream writes",
       "implementer self-acceptance remains forbidden"
     ],
     "blocked_by": [
-      "VR-025702 REQUEST_CHANGES until rereview of the frozen SHA",
+      "VR-025703 REQUEST_CHANGES until rereview of the frozen SHA",
       "implementer self-acceptance is forbidden",
-      "independent live GET-only still required of a non-cursor@host reviewer using owner-provisioned out-of-repo credentials",
+      "independent permission negatives and live GET-only still required of a non-cursor@host reviewer using the restricted out-of-repo identity",
       "push, DNS and public 80/443 remain unauthorized",
       "POST dispense/stock/billing remains unauthorized"
     ]

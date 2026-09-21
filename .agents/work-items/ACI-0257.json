@@ -55,8 +55,8 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0257.json",
-    "integrity_sha256": "0f83d75b406a9e0adb67c9046214ebec0580c01060a77b4e88c232af40cfc875"
+    "integrity_sha256": "5a6d76c5b4a0b0029785e2795094743b448ed32c1a13dab515bba19583243622"
   },
-  "notes": "VR-025702 REQUEST_CHANGES repair. Parent SHA a70c685. Owner gate hash unchanged. GET-only helper is env-driven fail-closed SSH/known_hosts; out-of-repo pack is C:\\Temp\\aci0257-reviewer-readonly\\. Independent live GET-only rerun is still required of a non-cursor@host reviewer. MERGE_NOT_AUTHORIZED until rereview.",
+  "notes": "VR-025703 REQUEST_CHANGES repair. Parent SHA 42a22c6. Owner gate hash unchanged. GET-only helper is allowlisted; reviewer SSH is restrict+forced-command; known_hosts ACL is owner-only read. Independent permission negatives and live GET-only rerun required of a non-cursor@host reviewer. MERGE_NOT_AUTHORIZED until rereview.",
   "integrity_sha256": "0257aa0600000000000000000000000000000000000000000000000000000257"
 }
