@@ -1,0 +1,112 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-022706",
+  "work_item_id": "ACI-0227",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "60ff8703d5aafd07d50c84afb74a81d4858c6424 (parent f2f4bd0b40ffb533af872ccfcf8d2cbbd91770e0; base e8cfc76ad81425d67c15c9bc4b9e7cd4d5261a12)",
+  "commands": [
+    "clean detached exact-SHA and parent/base/changed-path verification",
+    "corepack pnpm install --frozen-lockfile",
+    "base-to-candidate Prettier and ESLint",
+    "targeted Integration Vitest 8 files/59 tests",
+    "Integration tsc --noEmit and full Vitest 163 files/1092 tests",
+    "Python ingestion scaffold 4 tests",
+    "candidate governance, work-item and sensitive-log validators",
+    "current governance prerequisite validators",
+    "candidate migration runner against isolated PostgreSQL 16.15",
+    "PostgreSQL scope, uniqueness, composite-FK, audit and transaction probes",
+    "dedicated PostgreSQL DDL rollback probe",
+    "ADR-035, L4 route and production-pin boundary inspection"
+  ],
+  "results": [
+    {
+      "command": "clean detached exact-SHA and parent/base/changed-path verification",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r6.md",
+        "integrity_sha256": "fa8b8608df2e4f9ef22ab05f975930f0b1ae909d431309242dc32bfcdcb2db06"
+      }
+    },
+    {
+      "command": "static checks and candidate test suites",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r6.md",
+        "integrity_sha256": "fa8b8608df2e4f9ef22ab05f975930f0b1ae909d431309242dc32bfcdcb2db06"
+      }
+    },
+    {
+      "command": "fail-closed medication and TCM negative regressions",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r6.md",
+        "integrity_sha256": "fa8b8608df2e4f9ef22ab05f975930f0b1ae909d431309242dc32bfcdcb2db06"
+      }
+    },
+    {
+      "command": "candidate migration runner against isolated PostgreSQL 16.15",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r6.md",
+        "integrity_sha256": "fa8b8608df2e4f9ef22ab05f975930f0b1ae909d431309242dc32bfcdcb2db06"
+      }
+    },
+    {
+      "command": "PostgreSQL scope, uniqueness, composite-FK, audit, transaction and DDL rollback probes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r6.md",
+        "integrity_sha256": "fa8b8608df2e4f9ef22ab05f975930f0b1ae909d431309242dc32bfcdcb2db06"
+      }
+    },
+    {
+      "command": "ACI-0226 governance prerequisite closure and current governance validators",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r6.md",
+        "integrity_sha256": "fa8b8608df2e4f9ef22ab05f975930f0b1ae909d431309242dc32bfcdcb2db06"
+      }
+    },
+    {
+      "command": "ADR-035, L4 route and production-pin boundary inspection",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r6.md",
+        "integrity_sha256": "fa8b8608df2e4f9ef22ab05f975930f0b1ae909d431309242dc32bfcdcb2db06"
+      }
+    }
+  ],
+  "coverage": [
+    "Exact candidate, parent and base verified in a clean detached worktree; parent changed paths match AgentOutput",
+    "Candidate formatting, lint, types, targeted and full Integration tests, Python scaffold and fail-closed regressions pass",
+    "Physical PostgreSQL 16.15 ran all candidate migrations through 0048 with matching recorded checksum",
+    "Tenant and clinic scope, same-scope uniqueness, one-active-dataset, composite child FK, audit NOT NULL and transaction rollback pass",
+    "Dedicated database dropped all seven 0048 tables in documented reverse order with zero target tables remaining",
+    "ACI-0226 historical handoff prerequisite is present and accepted in the current governance state",
+    "ADR-035 remains Proposed; no L4 route or TCM production pin is introduced"
+  ],
+  "unverified_items": [
+    "Existing 10 test files and 20 tests skipped by the Integration suite are not counted as pass",
+    "Clinical thresholds, toxicity applicability provenance, licensing, maintainer ruling and physician sign-off are not tested",
+    "Provider, live NMPA, GitHub content import, browser E2E and deployment are not tested",
+    "Current whole-repository verify has no single clean-commit all-green result because later unrelated ACI-0251 governance is not frozen at 09a637f",
+    "No ADR acceptance, TCM production pin, L4/L5 authorization, merge, push, deploy or production readiness is granted"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r6.md",
+      "integrity_sha256": "fa8b8608df2e4f9ef22ab05f975930f0b1ae909d431309242dc32bfcdcb2db06"
+    }
+  ],
+  "integrity_sha256": "7b4b9f4729c7d0228fac70844488d4ef5b7682542a3ee9d1d2149e311bb9a1de"
+}

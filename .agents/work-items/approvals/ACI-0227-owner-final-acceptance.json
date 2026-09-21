@@ -1,0 +1,31 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "AP-022701",
+  "work_item_id": "ACI-0227",
+  "task_request_id": "0227a022-6022-4602-8602-260227022701",
+  "validation_report_id": "VR-022706",
+  "approver_principal": "project_owner@ai-clinic-os",
+  "approval_timestamp": "2026-09-21T18:28:30+08:00",
+  "decision": "ACCEPTED",
+  "recorded_by": "codex@host",
+  "authorization_scope": "SOFTWARE_CANDIDATE_ACCEPTANCE_AND_LOCAL_MAIN_MERGE_ONLY",
+  "candidate_sha": "60ff8703d5aafd07d50c84afb74a81d4858c6424",
+  "authorized_actions": [
+    "Accept independent review VR-022706 as the final validation evidence for ACI-0227",
+    "Mark WorkItem ACI-0227 ACCEPTED",
+    "Record and commit the ACI-0227 validation and acceptance governance evidence to local main",
+    "Preserve the exact candidate software already present in the main ancestry without rewriting unrelated source"
+  ],
+  "excluded_authorizations": [
+    "ADR_035_ACCEPTANCE",
+    "CLINICAL_RULE_SIGNOFF",
+    "TCM_PRODUCTION_PIN",
+    "L4_OR_L5_ENABLEMENT",
+    "REAL_PATIENT_DATA",
+    "PUSH_OR_REMOTE_MERGE",
+    "DEPLOYMENT",
+    "PRODUCTION_ENABLEMENT",
+    "GO_LIVE"
+  ],
+  "notes": "项目所有者在当前会话明确指示「授权批准合入」。该授权接受 VR-022706 对 exact candidate 60ff8703d5aafd07d50c84afb74a81d4858c6424 的独立复核结论，并授权把 ACI-0227 验证与最终验收治理证据提交到本地 main。候选源码此前已进入 main 历史，本次不重复改写源码。ADR-035、临床会签、生产钉扎、L4/L5、push、deploy 与 go-live 均不在本授权范围。"
+}

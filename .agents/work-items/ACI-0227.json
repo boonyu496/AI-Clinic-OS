@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0227",
   "title": "用药知识 Phase 1 数据基础设施（先安全规则）",
   "construction_phase": "SAFETY",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -65,5 +65,9 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0227.json",
     "integrity_sha256": "7013761c8b41937ef203369257b92c5edfa0dec64487b30854e12e5f54cbe18b"
   },
-  "integrity_sha256": "88e5b82cf61fa108f03511d991d7633920f7c0c0e650a13a4c9270da6f91b6c4"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0227-independent-review-r6.json",
+    "integrity_sha256": "7b4b9f4729c7d0228fac70844488d4ef5b7682542a3ee9d1d2149e311bb9a1de"
+  },
+  "integrity_sha256": "d952461b4c6811d1e052d6a85a16e23037bf92c15ee251f76cc4fe83e9aded67"
 }

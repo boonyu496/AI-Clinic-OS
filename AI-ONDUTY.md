@@ -1,16 +1,16 @@
 # AI On-Duty Lock
 
 status: FREE
-principal: antigravity@host
-claimed_at: 2026-09-21T16:26:00+08:00
-last_activity_at: 2026-09-21T16:29:00+08:00
-released_at: 2026-09-21T16:29:00+08:00
-current_task: DONE — ACI-0251 独立复核 VR-025104-R2 通过，验收 AP-025101，治理记录合入 main (2b54e5c)
-allowed_paths: .agents/work-items/**, AI-ONDUTY.md, AI-HANDOFF.md, docs/**
-initial_sha: 479a5b6
-result_sha: 2b54e5c
-takeover_note: none
-result_pointer: .agents/work-items/ACI-0251.json (status ACCEPTED)
-remaining_risks: GO_LIVE_WITHHELD; 处方/发药/库存/收费 P0 未完成; ACI-0254 治理记录未合入; 禁止 push/DNS/公网
-next_action: 所有者决定是否授权 ACI-0254 合入，或补充合成药品目录后继续 P0 处方链路。
-next_claimable_task: ACI-0254 合入（待授权）或 P0 处方链路（待合成目录补充 + 授权）
+principal: codex@host
+claimed_at: 2026-09-21T18:28:30+08:00
+last_activity_at: 2026-09-21T18:33:00+08:00
+released_at: 2026-09-21T18:33:00+08:00
+current_task: DONE — ACI-0227 AP-022701 ACCEPTED; owner authorized local-main merge
+allowed_paths: .agents/work-items/ACI-0227.json, .agents/work-items/approvals/ACI-0227-owner-final-acceptance.json, .agents/work-items/handoffs/ACI-0227.md, .agents/work-items/handoffs/HANDOFF-INDEX.md, .agents/work-items/human-gates/ACI-0227-owner-validation-gap-closure-authorization-20260921.json, .agents/work-items/validation-reports/ACI-0227-independent-review-r6.md, .agents/work-items/validation-reports/ACI-0227-independent-review-r6.json, AI-ONDUTY.md, AI-HANDOFF.md, C:\Temp\ai-clinic-os-handoff.md
+initial_sha: 09a637f79bef53776c745f1ba86b26c89c78f0c8
+result_sha: 60ff8703d5aafd07d50c84afb74a81d4858c6424
+takeover_note: Project owner explicitly authorized approval and local-main merge after VR-022706 PASS; unrelated dirty ACI-0251/0254 work preserved with selective staging.
+result_pointer: .agents/work-items/approvals/ACI-0227-owner-final-acceptance.json (AP-022701 ACCEPTED)
+remaining_risks: Final acceptance does not authorize clinical sign-off, ADR-035 acceptance, production pin, L4, push, deploy, E2E or go-live
+next_action: If push, clinical sign-off, ADR acceptance or production enablement is desired, create a separate authorization and validation chain.
+next_claimable_task: another roadmap-authorized item

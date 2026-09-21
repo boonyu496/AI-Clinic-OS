@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0227-VALIDATION-GAP-CLOSURE-20260921",
+  "work_item_id": "ACI-0227",
+  "approval_type": "OWNER_VALIDATION_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-21T17:27:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "执行 ACI-0227 验收缺口",
+  "recording_clerk": "codex@host",
+  "scope": "Independently validate the frozen ACI-0227 candidate 60ff8703d5aafd07d50c84afb74a81d4858c6424 and its now-resolved governance prerequisite; use an isolated ephemeral PostgreSQL instance to test migration 0048, tenant/clinic scope, uniqueness and rollback behavior; issue a new ValidationReport and update governance handoff records.",
+  "authorized_actions": [
+    "Create clean detached local worktrees for the exact historical candidate and the current committed governance baseline",
+    "Install frozen dependencies without modifying lockfiles",
+    "Start an isolated local Docker Desktop engine if needed for an ephemeral PostgreSQL validation container",
+    "Run migration 0048 and synthetic tenant/clinic, uniqueness, transaction rollback and cleanup probes with no real patient data",
+    "Run targeted and full software/governance checks proportionate to the HIGH risk slice",
+    "Write an independent ValidationReport and update ACI-0227 governance handoffs"
+  ],
+  "not_authorized": [
+    "No production or synthetic-host deployment",
+    "No remote push or merge",
+    "No production pin or clinical signoff of clinic.p0.tcm-core",
+    "No live NMPA ingestion, external provider activation or real patient data",
+    "No change to the accepted clinic.p0.core v1 rule pack",
+    "No L4 or L5 production enablement",
+    "No PRODUCTION-READY or GO_LIVE claim"
+  ],
+  "final_acceptance_gate": "HIGH: an independent PASS may advance only to explicit project-owner final acceptance; the reviewer must not self-accept."
+}

@@ -8327,3 +8327,36 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   2. 合成药品目录补充后，另行授权继续 P0 处方链路；
   3. 其余工作项见 NEXT-TASK-ROADMAP.md。
 
+## 2026-09-21 18:20 GMT+8 — codex@host — ACI-0227 验收缺口独立复核
+
+- 执行 AI 身份：`codex@host`
+- 更新时间与状态：2026-09-21 18:20 GMT+8；`VR-022706 PASS / VALIDATED_CANDIDATE / AWAITING_HUMAN_GATE`。
+- 任务目标：复核 ACI-0227 exact candidate `60ff8703d5aafd07d50c84afb74a81d4858c6424` 的剩余验收缺口，重点补齐 ACI-0226 治理前置与真实 PostgreSQL 0048 migration/scope/uniqueness/rollback；不修改候选业务代码，不自行最终验收、merge、push、deploy 或上线。
+- 完成结果：
+  1. 干净 detached candidate 的 parent/changed_paths/diff、29 文件 Prettier、10 TS ESLint、tsc、定向 59 tests、Integration 1092 tests、Python 4 tests 全部 PASS；
+  2. WSL `/tmp` 普通用户临时 PostgreSQL 16.15 对空库执行 candidate 全量迁移至 0048 PASS；0048 文件与迁移账本 SHA-256 一致；7 表/14 个 scope NOT NULL、同 scope SHA、单 ACTIVE、复合 FK、audit scope、事务回滚及独立库 DDL rollback 均 PASS；
+  3. ACI-0226 已在当前基线 ACCEPTED 且 handoff 存在；当前共享治理树只读四检 PASS。candidate 历史 handoff FAIL 与当前 clean `09a637f` 后续无关 ACI-0251 门禁失败均如实保留，不冒充单一 clean-commit 全仓全绿；
+  4. 签发 `VR-022706` PASS，将 ACI-0227 推进 `VALIDATED_CANDIDATE / AWAITING_HUMAN_GATE`。
+- 变更文件：新增 ACI-0227 validation-gap 授权记录与 VR-022706 Markdown/JSON；更新 ACI-0227 WorkItem、单项 handoff、HANDOFF-INDEX、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。未改产品源码、未 commit、未 push。
+- 实际检查：见 `VR-022706`；Docker Desktop 因本地 Unix socket/reparse-point 故障不可用，未用 mock 替代真库；改用仅监听本机回环的临时 PostgreSQL 16.15，完成后停止并清理临时集群。
+- 数据归属/权限/审计/临床安全影响：仅合成 SQL 探针与治理记录；未访问真实患者、Medplum/ERPNext、远程或共享数据库；未更改知识数据归属、权限或生产审计路径。`clinic.p0.tcm-core` 未会签、未生产钉扎。
+- 阻塞或剩余风险：等待项目所有者人工门禁；临床阈值、来源许可、维护人裁定、医师会签、live NMPA/GitHub 正文、Provider、浏览器 E2E、部署均未验证。不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`，`GO_LIVE_WITHHELD` 仍有效。
+- 下一步明确动作：`project_owner@ai-clinic-os` 审阅 VR-022706 后决定是否另行签发 ACI-0227 最终验收；ADR-035、生产钉扎、L4/L5、merge/push/deploy 各自仍需明确授权。
+- 建议技能：独立复核协议；如后续进入临床会签，另用药物安全/知识来源专项流程。
+
+## 2026-09-21 18:28 GMT+8 — codex@host — ACI-0227 项目所有者最终验收并合入本地 main
+
+- 执行 AI 身份：`codex@host`（记录项目所有者决定）
+- 更新时间与状态：2026-09-21 18:28 GMT+8；`AP-022701 ACCEPTED / ACI-0227 ACCEPTED / LOCAL_MAIN_MERGE_AUTHORIZED`。
+- 任务目标：按项目所有者“授权批准合入”的明确指示，接受 `VR-022706`，记录最终验收并把 ACI-0227 验证/验收治理证据提交到本地 main；保护 ACI-0251/0254 等无关共享脏树改动。
+- 完成结果：
+  1. 新增 `ACI-0227-owner-final-acceptance.json`（AP-022701），接受 exact candidate `60ff8703d5aafd07d50c84afb74a81d4858c6424` 与 VR-022706；
+  2. ACI-0227 WorkItem、单项 handoff 与 HANDOFF-INDEX 更新为 `ACCEPTED`；候选源码此前已进入 main 历史，本次不重复改写业务源码；
+  3. 仅选择性暂存并提交 ACI-0227 文件和共享文件中的 ACI-0227 hunks，不带入 ACI-0251/0254 等无关未提交内容；
+  4. 未 push、未 deploy、未改运行环境。
+- 变更文件：ACI-0227 WorkItem、AP-022701、validation-gap 授权、VR-022706 Markdown/JSON、ACI-0227 handoff、HANDOFF-INDEX 中 ACI-0227 行、AI-ONDUTY、AI-HANDOFF 中 ACI-0227 两条记录、临时交接快照。
+- 实际检查：WorkItem/ValidationReport schema 与自哈希、治理三检、敏感日志扫描、Prettier、`git diff --check`；提交后复核 commit 路径与未提交无关改动保留情况。
+- 数据归属/权限/审计/临床安全影响：治理状态变更，不改产品代码、Medplum、ERPNext 或真实患者数据；不改变知识归属、权限或审计边界。
+- 阻塞或剩余风险：ADR-035、临床阈值/来源许可/医师会签、`clinic.p0.tcm-core` 生产钉扎、L4/L5、push、deploy、E2E 与 go-live 均未授权或未验证。不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`；`GO_LIVE_WITHHELD` 仍有效。
+- 下一步明确动作：若需 push、临床会签、ADR 接受或生产启用，分别建立新授权与验证链；本次到本地 main 提交为止。
+- 建议技能：独立复核协议；临床会签阶段使用药物安全与知识来源专项流程。
