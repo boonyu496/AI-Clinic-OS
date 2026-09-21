@@ -58,5 +58,13 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0256.json",
     "integrity_sha256": "0256aa0600000000000000000000000000000000000000000000000000000256"
   },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0256-antigravity-independent-review.json",
+    "integrity_sha256": "5b6124cf0771416fbdafc0b43bdc9d01d67fd83cf3a87c708c5fc42540a8049c"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0256-owner-final-acceptance.json",
+    "integrity_sha256": "e52cba69d5611f2e42888cf0b672d09140d8ba562696d17b2c219e4d9e52b7cd"
+  },
   "integrity_sha256": "0256aa0600000000000000000000000000000000000000000000000000000256"
 }
