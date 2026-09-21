@@ -25,15 +25,15 @@
 
 ## 3. 隔离环境检查
 
-| 检查 | 结果 |
-| --- | --- |
-| exact HEAD / parent | **PASS**，`3d90d08` / `87a12a0` |
-| 提交范围 | **PASS**，15 个授权路径 |
-| `git diff --check HEAD^ HEAD` | **PASS** |
-| UI 目标回归 | **PASS**，1 passed / 36 skipped |
-| Billing/authorization 目标回归 | **PASS**，50 passed |
-| 本地前置全套证据 | **PASS**，Integration 1437 passed / 36 skipped；Doctor Web 256/256；typecheck/build 通过 |
-| 真实部署/浏览器 | **未执行**，本轮授权排除 |
+| 检查                           | 结果                                                                                     |
+| ------------------------------ | ---------------------------------------------------------------------------------------- |
+| exact HEAD / parent            | **PASS**，`3d90d08` / `87a12a0`                                                          |
+| 提交范围                       | **PASS**，15 个授权路径                                                                  |
+| `git diff --check HEAD^ HEAD`  | **PASS**                                                                                 |
+| UI 目标回归                    | **PASS**，1 passed / 36 skipped                                                          |
+| Billing/authorization 目标回归 | **PASS**，50 passed                                                                      |
+| 本地前置全套证据               | **PASS**，Integration 1437 passed / 36 skipped；Doctor Web 256/256；typecheck/build 通过 |
+| 真实部署/浏览器                | **未执行**，本轮授权排除                                                                 |
 
 ## 4. 未验证边界
 
