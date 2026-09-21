@@ -1,0 +1,71 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-025502",
+  "work_item_id": "ACI-0255",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "EVIDENCE_REVIEW_ISOLATED_CHECKOUT_HASH_AND_P0_BOUNDARY",
+  "commit_or_tree_ref": "3d90d0872abea248c891c50ad49dee27bca1ca03",
+  "parent_commit": "87a12a021076874399016fddca33d9fd1b599586",
+  "isolation_worktree": "C:\\Temp\\clinic-aci0255-review-copilot-3d90d08",
+  "results": [
+    { "check": "exact SHA / tree / parent / clean worktree", "status": "PASS" },
+    { "check": "candidate diff check", "status": "PASS" },
+    {
+      "check": "local build archive hash",
+      "status": "PASS",
+      "value": "a96d3dcddd0bf0e82e6efa2d75dc59415dc1a0e3a5a17919b85d293b6c465c67"
+    },
+    { "check": "ACI-0255 evidence hashes", "status": "PASS" },
+    {
+      "check": "tenant/OIDC/static boundary claims",
+      "status": "PASS_BY_EXTERNAL_RECEIPT"
+    },
+    {
+      "check": "ACI-0251 fail-closed P0 boundary",
+      "status": "PASS_PARTIAL_P0"
+    },
+    { "check": "governance checks", "status": "PASS" }
+  ],
+  "coverage": [
+    "Independent exact-SHA checkout and clean-tree verification.",
+    "Independent hash verification of the ACI-0255 local archive and repository evidence.",
+    "Independent review of the ACI-0251 post-ACI-0255 browser stop evidence and browser script safety boundary.",
+    "No force-click, hidden-control bypass, patient data access, DNS, public-port, push or Integration change accepted."
+  ],
+  "unverified_items": [
+    "Remote current symlink and runtime health were not re-probed in this review.",
+    "Full diagnosis, prescription, dispensing, stock, billing and visit-completion P0 remain unverified.",
+    "Not E2E-VERIFIED and not PRODUCTION-READY."
+  ],
+  "conclusion": "PASS",
+  "overall_status": "PASS / VALIDATED_CANDIDATE / GO_LIVE_WITHHELD",
+  "evidence_grade": "EXACT_SHA_ISOLATED_CHECKOUT_ARCHIVE_HASH_AND_EXTERNAL_RECEIPT_REVIEW",
+  "remediation_actions": [
+    "Keep ACI-0251 AWAITING_VALIDATION; if P0 resumes, use the visible golden diagnosis entry with new owner authorization and no force-click."
+  ],
+  "remaining_risks": [
+    "REMOTE_RUNTIME_NOT_REPROBED",
+    "PARTIAL_P0_ONLY",
+    "GO_LIVE_WITHHELD",
+    "IMPLEMENTER_MUST_NOT_SELF_ACCEPT"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0255-oidc-tenant-static-rebuild-switch.md",
+      "integrity_sha256": "a8e1e7c7a0f41b969d2f6aa212cbe03218beae475636b86b3870d825ff273f2a"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0251-post-aci0255-browser-p0-stop.md",
+      "integrity_sha256": "2f83e561571f4379a2393dd91ff5941dee867299d9403d121c3aa3d36cf50a14"
+    }
+  ],
+  "integrity_sha256": "0255020000000000000000000000000000000000000000000000000000002502"
+}

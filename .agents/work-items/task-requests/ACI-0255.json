@@ -1,0 +1,93 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0255a001-2009-4255-a255-000000000001",
+  "work_item_id": "ACI-0255",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "doctor-workspace",
+  "correlation_id": "0255a001-2009-4255-a255-000000000002",
+  "causation_id": "0255a001-2009-4255-a255-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0255-owner-oidc-tenant-static-rebuild-authorization.json",
+        "integrity_sha256": "3ac7a4194185395d56c25a4bb9c0c91fc356a87089a734a131c31a734fa8bf90",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized 3d90d08 Doctor Web rebuild with production OIDC and CLN-PROD-001 / CLN-MAIN-001 compile-time env, then current switch."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "3ac7a4194185395d56c25a4bb9c0c91fc356a87089a734a131c31a734fa8bf90"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0251-post-aci0254-cursor-browser-p0-stop.md",
+      "integrity_sha256": "425ddaa294620cb2ad112f64f71d232ee06018329c10838945dfd35c50114c67",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0255-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["external_receipt", "independent_review"]
+      }
+    ]
+  },
+  "objective": "Rebuild Doctor Web from exact SHA 3d90d08 with production OIDC plus VITE_CLINIC_TENANT_ID=CLN-PROD-001 and VITE_CLINIC_ID=CLN-MAIN-001, then switch the synthetic host current release.",
+  "non_goals": [
+    "No product source change",
+    "No DNS, public port, push or Integration rebuild",
+    "No mixed old JS or runtime frontend injection"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "output/playwright/aci-0255/**"
+  ],
+  "forbidden_actions": [
+    "No secret in evidence",
+    "No real patient write",
+    "No mixed old JS or runtime OIDC injection",
+    "No implementer self-acceptance"
+  ],
+  "inputs": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0255-owner-oidc-tenant-static-rebuild-authorization.json",
+      "integrity_sha256": "3ac7a4194185395d56c25a4bb9c0c91fc356a87089a734a131c31a734fa8bf90",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "Redacted rebuild and switch evidence",
+    "AWAITING_VALIDATION status"
+  ],
+  "acceptance_criteria": [
+    "Baked production OIDC strings exist in the new static package",
+    "Baked CLN-PROD-001 and CLN-MAIN-001 exist; tenant-local and clinic-local are 0",
+    "Note actions remain visible",
+    "Loopback HTTPS and Dex remain 200",
+    "Public 80/443 remain DROP",
+    "Implementation stops at AWAITING_VALIDATION"
+  ],
+  "fallback": "On SHA mismatch, public-port opening, mixed old JS, or need for Nginx rewrite, stop and keep GO_LIVE_WITHHELD.",
+  "integrity_sha256": "0255aa0100000000000000000000000000000000000000000000000000000255"
+}

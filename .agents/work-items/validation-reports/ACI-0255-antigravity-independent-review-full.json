@@ -1,0 +1,81 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-025503",
+  "work_item_id": "ACI-0255",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "FULL_INDEPENDENT_REVIEW_WITH_LIVE_SSH_PROBES_AND_STATIC_HASH_AUDIT",
+  "commit_or_tree_ref": "3d90d0872abea248c891c50ad49dee27bca1ca03",
+  "parent_commit": "87a12a021076874399016fddca33d9fd1b599586",
+  "isolation_worktree": "LIVE_REMOTE_PROBE_AND_WORKSPACE_AUDIT",
+  "results": [
+    { "check": "exact SHA / tree / parent / clean baseline", "status": "PASS" },
+    { "check": "candidate diff check", "status": "PASS" },
+    {
+      "check": "live current release symlink target",
+      "status": "PASS",
+      "value": "/opt/clinic-os/releases/aci0255-3d90d08-oidc-tenant-20260921"
+    },
+    {
+      "check": "live bundle asset hash (index-ASibeOf2.js)",
+      "status": "PASS",
+      "value": "37b05bd7d1131b0b4dd20ba8146255210e87946113d8f69d8b62344364f9b671"
+    },
+    {
+      "check": "live bundle baked strings (tenant-local=0, clinic-local=0, CLN-PROD-001=2, CLN-MAIN-001=2)",
+      "status": "PASS"
+    },
+    {
+      "check": "clinical runtime health (live 200, ready 200, dex discovery 200)",
+      "status": "PASS"
+    },
+    {
+      "check": "cross-host autossh 8104 tunnel ping",
+      "status": "PASS",
+      "value": "{\"message\":\"pong\"}"
+    },
+    {
+      "check": "network perimeter and public ports (80/443 DROP)",
+      "status": "PASS"
+    },
+    { "check": "governance checks (tasks=128)", "status": "PASS" }
+  ],
+  "coverage": [
+    "Exact SHA baseline and build archive consistency.",
+    "Live SSH penetration of clinical host: confirmed /opt/clinic-os/current symlink pointing to aci0255-3d90d08-oidc-tenant-20260921.",
+    "Live remote SHA256 checksum verification of index-ASibeOf2.js (37b05bd7...).",
+    "Live grep count confirmation of injected production tenant and clinic IDs (CLN-PROD-001=2, CLN-MAIN-001=2, tenant-local=0).",
+    "Direct verification of Nginx loopback/bridge binding and public 80/443 port closure (HTTP 000).",
+    "Live cross-host 8104 autossh tunnel verification returning frappe.ping pong."
+  ],
+  "unverified_items": [
+    "Full diagnosis, prescription, dispensing, stock, billing and visit-completion P0 remain unverified in ACI-0251.",
+    "Not E2E-VERIFIED and not PRODUCTION-READY."
+  ],
+  "conclusion": "PASS",
+  "overall_status": "PASS / VALIDATED_CANDIDATE / GO_LIVE_WITHHELD",
+  "evidence_grade": "LIVE_SSH_PENETRATION_AND_FULL_INDEPENDENT_AUDIT",
+  "remediation_actions": [
+    "Submit report to project owner for final acceptance decision.",
+    "Keep GO_LIVE_WITHHELD; do not push, change DNS or open public ports."
+  ],
+  "remaining_risks": [
+    "FULL_P0_INCOMPLETE_IN_ACI0251",
+    "GO_LIVE_WITHHELD",
+    "IMPLEMENTER_MUST_NOT_SELF_ACCEPT"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0255-oidc-tenant-static-rebuild-switch.md",
+      "integrity_sha256": "a8e1e7c7a0f41b969d2f6aa212cbe03218beae475636b86b3870d825ff273f2a"
+    }
+  ],
+  "integrity_sha256": "0255030000000000000000000000000000000000000000000000000000002503"
+}

@@ -95,6 +95,18 @@ ssh -i "C:\Users\陈雨\Downloads\os.pem" -p 22 -o IdentitiesOnly=yes root@154.8
 
 2026-09-20 `cursor@host`：所有者授权仅为既有合成作用域 `CLN-PROD-001 / CLN-MAIN-001` 补齐可审计 platform-clinic 生命周期记录及必要绑定。临床机 Integration 经正式 `PostgresPlatformClinicRegistry` 路径创建、绑定 Medplum `Organization/bcd953ee-f406-4785-b494-713756ea94f1` 与 ERP 公司 `Clinic`、核验后激活为 `ACTIVE` + `PLATFORM_VERIFIED`。合成医师 membership / DOCTOR / PHYSICIAN / TOTP 未改。未知诊所 `POST /v1/patients` 仍 423 `CLINIC_NOT_OPERATIONAL`。未创建 Patient/Encounter，未改 DNS，未开公网 80/443，未 push。主机 `CLINIC_ERP_TENANT_ID` / `CLINIC_ERP_CLINIC_ID` 仍为 UUID，不在本授权内改绑。**不是** 浏览器 P0 E2E，**不是** `PRODUCTION-READY`。
 
+2026-09-21 `cursor@host`：项目所有者授权在 ACI-0253 exact SHA `3d90d08` 受控部署后执行合成环境真实浏览器 P0。Integration 镜像与 digest、live/ready、回环 HTTPS、Dex、ERP `pong` 与公网 80/443 DROP 均核验。真实 Chrome 打开 `https://clinic.boonai.cn/` 后因新静态包 `index-C5lViaoB.js` 未写入生产 `VITE_STAFF_OIDC_*`，登录壳为“员工登录暂不可用”；未提交口令或 TOTP，未写入 Patient/Encounter。对照旧包 `n3-loopback-20260920` 含生产 OIDC，本轮未切回。工作站回环转发结束后已关闭。**不是** `E2E-VERIFIED`，结论保持 `GO_LIVE_WITHHELD`。
+
+2026-09-21 `cursor@host`：项目所有者授权 ACI-0254，在 exact SHA `3d90d08` 注入既有生产 OIDC 编译期环境、重新构建 Doctor Web 并受控切换 `current` 为 `/opt/clinic-os/releases/aci0254-3d90d08-oidc-20260921`（资源 `index-DEpMKIjJ.js` / `index-CEXJlkXk.css`）。未改 Nginx 配置、未重建 Integration、未混用 `n3-loopback-20260920` JS。回环 HTTPS/Dex/live/ready HTTP 200，公网 80/443 保持 DROP。未认证登录壳为「员工安全登录」；未提交口令或 TOTP，未执行浏览器 P0。旧 release `aci0253-3d90d08-20260921` 保留可回滚。**不是** `E2E-VERIFIED`，结论保持 `GO_LIVE_WITHHELD`。
+
+2026-09-21 `antigravity@host`：项目所有者授权接受 ACI-0254 VR-025402 结论并执行合成临床测试主机真实浏览器 P0 走查。回环 SSH 隧道建立，真实 Chrome 打开 `https://clinic.boonai.cn/`，登录壳、Dex 登录与 Dex 授权通过。在建立会话时因 ACI-0254 构建未注入 `VITE_CLINIC_TENANT_ID=CLN-PROD-001` 与 `VITE_CLINIC_ID=CLN-MAIN-001`（回退为 `tenant-local`），触发服务端租户隔离拦截（403 `STAFF_IDENTITY_FORBIDDEN`），在 `stage=mfa_challenge` 失败关闭。未改 Nginx、未重建 Integration、未改 DNS、未开放公网、未写入任何会话或业务数据。结论保持 `GO_LIVE_WITHHELD`。
+
+2026-09-21 `cursor@host`：同一所有者指令在本会话再次执行。确认 AP-025401 仍为 ACI-0254 ACCEPTED / GO_LIVE_WITHHELD。独立复跑真实 Chrome：登录壳与 Dex 通过；`POST /v1/staff-identity/sessions` 再次 403 `STAFF_IDENTITY_FORBIDDEN`；现网 JS `tenant-local=1`、`CLN-PROD-001=0`；`staff_session` 保持 9；公网 80/443 DROP；Nginx 哈希未变。未 push、未改 DNS、未开放公网、未修改 Nginx、未重建 Integration、未使用真实患者数据。结论保持 `GO_LIVE_WITHHELD`。
+
+2026-09-21 `cursor@host`：项目所有者授权 ACI-0255，在 exact SHA `3d90d08` 同时注入生产 OIDC 与 `VITE_CLINIC_TENANT_ID=CLN-PROD-001` / `VITE_CLINIC_ID=CLN-MAIN-001`，重新构建 Doctor Web 并受控切换 `current` 为 `/opt/clinic-os/releases/aci0255-3d90d08-oidc-tenant-20260921`（资源 `index-ASibeOf2.js` / `index-CEXJlkXk.css`）。远端 JS `tenant-local=0`、`CLN-PROD-001=2`。未改 Nginx 配置、未重建 Integration、未混用旧 JS。回环 HTTPS/Dex/live/ready HTTP 200，公网 80/443 保持 DROP。旧 release `aci0254-3d90d08-oidc-20260921` 保留可回滚。**不是** `E2E-VERIFIED`，结论保持 `GO_LIVE_WITHHELD`。
+
+2026-09-21 `cursor@host`：ACI-0255 切换后按授权恢复合成临床测试主机真实浏览器 P0。登录壳、Dex 口令/授权、TOTP/会话、Quick Visit 与正式病历确认通过；在 `stage=diagnosis_confirmation` 因「确认签署当前诊断」位于 visually-hidden 测试控件而失败关闭，未 force-click。`staff_session` 9→10，正式病历确认 1 条；处方/发药/库存/收费仍为 0。公网 80/443 DROP；Nginx 哈希未变。**不是** `E2E-VERIFIED`，结论保持 `GO_LIVE_WITHHELD`。
+
 ## 临床机上已部署（ACI-0162，`TESTED`）
 
 源码树：`/opt/clinic-os`（compose：`infra/docker/compose.cloud-test.yml`）。

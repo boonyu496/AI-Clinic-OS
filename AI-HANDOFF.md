@@ -8083,3 +8083,172 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：ACI-0251 浏览器 P0 仍未复跑；真实 PostgreSQL/ERP 交错与生产启用未验证；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
 - 下一步明确动作：释放在岗锁，等待非实施者独立复核部署证据；后续浏览器 P0 只能经另行所有者授权。
 - 建议技能：部署后独立复核、Playwright secret-safe 浏览器自动化。
+
+## 2026-09-21 12:20 GMT+8 — copilot@host — ACI-0251 部署后浏览器证据独立复核
+
+- 执行 AI 身份：`copilot@host`；状态：`FAIL / REQUEST_CHANGES / AWAITING_VALIDATION / GO_LIVE_WITHHELD`。复核期间未重跑浏览器，当前锁将在收尾后释放。
+- 复核结果：确认 exact SHA `3d90d08` 的 Integration digest、live/ready、回环 HTTPS、Dex、ERP pong、401 门禁和公网边界证据一致；确认真实 Chrome 因 Doctor Web 静态包缺少生产 `VITE_STAFF_OIDC_*` 在登录壳 `open_app` 失败关闭。
+- 安全结果：未提交口令/TOTP，未建立会话，未创建或恢复 Patient/Encounter，未产生病历、处方、收费、发药或库存写入；未发现绕过门禁。
+- 独立报告：`.agents/work-items/validation-reports/ACI-0251-copilot-independent-review-3d90d08.md`（`VR-025102`）。
+- 下一步：项目所有者另行授权同一 exact SHA 带生产 OIDC 编译期环境重打包 Doctor Web；修复后由非 `cursor@host` 复核，再恢复浏览器 P0。ACI-0251 不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+
+## 2026-09-21 12:10 GMT+8 — cursor@host — ACI-0251 3d90d08 合成浏览器 P0 登录未配置失败关闭
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-21 12:10 GMT+8；`FAIL_CLOSED_OIDC_UNCONFIGURED / AWAITING_VALIDATION / GO_LIVE_WITHHELD`。已关闭工作站回环/SSH 转发并释放在岗锁。
+- 任务目标：按项目所有者“已部署。下一步由你执行合成环境真实浏览器登录后 P0 接诊走查”指令，对已部署 exact SHA `3d90d08` 执行 secret-safe 真实 Chrome 合成 P0。
+- 完成结果：现网 Integration digest、live/ready、回环 HTTPS、Dex、ERP `pong` 与公网 80/443 DROP 均核验；部署 JS 已去掉病历动作栏 `visually-hidden`。真实 Chrome 打开 `https://clinic.boonai.cn/` 后因新静态包未写入生产 `VITE_STAFF_OIDC_*`，登录壳为“员工登录暂不可用”。未提交口令/TOTP，未建立会话，未写入 Patient/Encounter。未切回旧 OIDC 静态包，也未改 Nginx。
+- 变更文件：新增所有者授权、停止证据、load-and-run 辅助脚本；更新 ACI-0251 WorkItem/agent-output/handoff/index、路线图与合成主机清单；`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。未改产品代码、运行配置、部署、DNS 或公网端口。
+- 实际检查：远端镜像/digest/live/ready/Dex/ERP/凭据 mode 600；本地回环 80/443/8080 HTTP 200；无凭据 Patient POST 401；部署 JS 含“保存医生草稿”且 `visit-action-bar visually-hidden` 为 0；真实 Chrome 登录壳文案核验；`node --check`；走查后关闭转发。
+- 数据归属/权限/审计/临床安全影响：本轮无 Medplum/ERPNext 写入；正式确认与 ERP 写入映射失败关闭边界未改；无真实患者、无秘密落盘。
+- 阻塞或剩余风险：现网 Doctor Web 静态包缺生产 OIDC；切回 `n3-loopback-20260920` 会恢复登录但再次隐藏病历动作；完整 P0 未验证；实施者不得自验收；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：由非 `cursor@host` 独立复核本证据；确认后由项目所有者另行授权，用生产 OIDC 编译期环境按 exact SHA `3d90d08` 重打包 Doctor Web 并受控切换 `current`，再恢复合成浏览器 P0。禁止未经授权 push、DNS、公网端口、混用旧 JS 或注入前端配置。
+- 建议技能：独立复核协议；随后若授权静态重打包再用生产部署独立验证流程。
+
+## 2026-09-21 13:00 GMT+8 — cursor@host — ACI-0254 生产 OIDC 静态重打包并切换 current
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-21 13:00 GMT+8；`STATIC_REBUILD_SWITCHED / LOGIN_SHELL_CONFIGURED / AWAITING_VALIDATION / GO_LIVE_WITHHELD`。已关闭工作站回环转发并释放在岗锁。
+- 任务目标：按所有者授权，在 exact SHA `3d90d08` 注入既有生产 OIDC 编译期环境、重新构建 Doctor Web 并受控切换；不包含浏览器 P0。
+- 完成结果：隔离工作树在 `3d90d0872abea248c891c50ad49dee27bca1ca03` 构建出 `index-DEpMKIjJ.js`；`/opt/clinic-os/current` 指向 `aci0254-3d90d08-oidc-20260921`。新 JS 含生产 issuer/client/auth/token/redirect，preview Dex 与隐藏病历动作栏为 0。未认证登录壳为「员工安全登录」。Integration digest 与 Nginx 配置未改。未提交凭据，未写入 Patient/Encounter。
+- 变更文件：`.agents/work-items/ACI-0254.json`、授权/任务请求/AgentOutput/证据/交接、`HANDOFF-INDEX.md`、`docs/governance/NEXT-TASK-ROADMAP.md`、`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`、`output/playwright/aci-0254/login-shell.cjs`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。未改产品源码。
+- 实际检查：远端文件哈希与本地一致；回环 HTTPS/Dex/live/ready HTTP 200；公网 80/443 DROP；headless Chrome 未认证登录壳；`node --check`；走查后关闭转发。
+- 数据归属/权限/审计/临床安全影响：本轮无 Medplum/ERPNext 写入；正式确认与 ERP 写入映射失败关闭边界未改；无真实患者、无秘密落盘。
+- 阻塞或剩余风险：实施者不得自验收；浏览器 P0 未授权；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：由非 `cursor@host` 独立复核 ACI-0254 证据与哈希；确认后再由项目所有者另行授权合成浏览器 P0。禁止未经授权 push、DNS、公网端口、混用旧 JS 或注入前端配置。
+- 建议技能：独立复核协议；随后若授权浏览器 P0 再用 Playwright secret-safe。
+
+## 2026-09-21 13:35 GMT+8 — copilot@host — ACI-0254 重打包与 current 切换独立复核
+
+- 执行 AI 身份：`copilot@host`；状态：`PASS / VALIDATED_CANDIDATE / GO_LIVE_WITHHELD`。复核完成后释放在岗锁。
+- 任务目标：独立复核 exact SHA `3d90d0872abea248c891c50ad49dee27bca1ca03` 的生产 OIDC 静态重打包、current 切换和脱敏运行收据。
+- 完成结果：在 `C:\Temp\clinic-aci0254-review-copilot-3d90d08` 独立 detached worktree 核对 HEAD/tree/parent/clean 状态与 diff check；task request、owner gate、agent output、外部证据和登录壳脚本哈希闭合；未发现混用旧 JS、运行时注入、超授权写入或秘密泄露证据。签发 `VR-025402`，工单转 `VALIDATED_CANDIDATE`，等待项目所有者人类门禁。
+- 变更文件：ACI-0254 工单与交接、`.agents/work-items/validation-reports/ACI-0254-copilot-independent-review-3d90d08.md`、`.json`；未改产品源码、主机、DNS、Integration、数据库或真实数据。
+- 实际检查：独立 exact SHA/tree/parent/clean checkout、`git diff --check`、证据 SHA-256、`node --check`、`validate:agent-governance`、`validate:work-items`、`validate:handoffs`；最终治理校验结果待锁释放后执行。
+- 数据归属/权限/审计/临床安全影响：仅治理证据变更；无真实患者或经营数据写入，浏览器 P0、正式临床动作和上线授权仍保持关闭。
+- 阻塞或剩余风险：未重新 SSH 重算远端 release 哈希；未执行浏览器 P0；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`；保持 `GO_LIVE_WITHHELD`。
+- 下一步明确动作：项目所有者审阅 `VR-025402` 并接受、拒绝或要求返修；任何浏览器 P0、push、DNS 或公网端口操作须另行授权。
+- 建议技能：独立复核协议；后续若获批浏览器 P0，使用 Playwright secret-safe。
+
+## 2026-09-21 14:05 GMT+8 — antigravity@host — ACI-0254 验收闭环与合成测试主机真实浏览器 P0 走查失败关闭
+
+- 执行 AI 身份：`antigravity@host`
+- 更新时间与状态：2026-09-21 14:05 GMT+8；`ACI-0254_ACCEPTED / ACI-0251_FAIL_CLOSED_STAFF_IDENTITY_FORBIDDEN / AWAITING_VALIDATION / GO_LIVE_WITHHELD`。已释放工作站回环 SSH 转发并在岗锁释放为 FREE。
+- 任务目标：
+  1. 响应项目所有者指令「接受 ACI-0254 的 VR-025402 独立复核结论，保持 GO_LIVE_WITHHELD」；
+  2. 依授权在合成临床测试主机执行安全隔离的真实 Chrome 浏览器 P0 走查；严格遵守不得 push、改 DNS、开放公网端口、修改 Nginx、重建 Integration 或使用真实患者数据。
+- 完成结果：
+  1. 闭环 ACI-0254：出具项目所有者最终验收记录 `.agents/work-items/approvals/ACI-0254-owner-final-acceptance.json`（`AP-025401`），工单状态正式流转为 `ACCEPTED`，保持 `GO_LIVE_WITHHELD`；
+  2. 登记所有者对 ACI-0251 的真实浏览器走查恢复授权人类门禁工件 `.agents/work-items/human-gates/ACI-0251-owner-browser-p0-rebuilt-oidc-authorization-20260921.json`；
+  3. 执行合成临床测试主机（`82.156.85.60`）真实 Chrome 浏览器走查：
+     - 前置核验：健康检查 `/health/live` 与 `/health/ready` 均 200 OK、Dex discovery 200 OK、ERP 跨机隧道 `pong` 正常、公网 80/443 DROP（HTTP 000 timeout）、未认证登录壳 `login-shell.cjs` PASS（显示「员工安全登录」与「使用员工账号登录」）；
+     - 真实 Chrome 登录与 MFA：工作站回环 SSH 隧道（443/80/8080）正常转发，Dex 邮箱/密码登录成功（`DEX_PASSWORD=PASS`），Dex 授权同意成功（`DEX_APPROVAL=PASS`）；
+     - 失败关闭点：在回调阶段前端建立会话请求 `POST /api/v1/staff-identity/sessions` 时，Integration 服务端返回 HTTP 403 `STAFF_IDENTITY_FORBIDDEN`，走查脚本在 `stage=mfa_challenge` 失败关闭。未写入任何会话、患者、病历、处方或收费数据；
+  4. 阻断根因定位：
+     - 现网合成医师 `physician-01@clinic.local` 归属于生产合成作用域 `CLN-PROD-001` / `CLN-MAIN-001`；
+     - ACI-0254 在重打包 Doctor Web 时仅注入了 6 个 `VITE_STAFF_OIDC_*` 编译期变量，遗漏了 `VITE_CLINIC_TENANT_ID=CLN-PROD-001` 与 `VITE_CLINIC_ID=CLN-MAIN-001`；
+     - 前端 `apps/doctor-web/src/api/clinic-api.ts`（L582–583）编译期回退为默认值 `tenant-local` / `clinic-local`，导致请求头向服务端提交了 `tenant-local`；
+     - 服务端严格租户隔离防线生效（Fail-Closed），正确拦截非本租户人员建立会话并抛出 `STAFF_IDENTITY_FORBIDDEN`；
+  5. 写入后实机只读对账：
+     - Integration PostgreSQL 查询核验：`staff_session` 新增 0（保持历史 9 笔不变），`patient_confirmation_receipt` 新增 0（保持历史 1 笔不变），病历/处方/发药/库存/收费新增均为 0；
+  6. 严格红线遵守：
+     - 未 push、未改动 DNS、未开放公网端口（80/443 持续 DROP）、未改动 Nginx、未重建 Integration、未触碰真实患者数据；走查结束后已立即释放工作站 SSH 隧道（443/80/8080）。
+- 变更文件：
+  - 新增：`.agents/work-items/approvals/ACI-0254-owner-final-acceptance.json`、`.agents/work-items/human-gates/ACI-0251-owner-browser-p0-rebuilt-oidc-authorization-20260921.json`、`.agents/work-items/evidence/ACI-0251-post-aci0254-browser-p0-stop.md`
+  - 更新：`.agents/work-items/ACI-0251.json`、`.agents/work-items/ACI-0254.json`、`.agents/work-items/handoffs/ACI-0251.md`、`.agents/work-items/handoffs/ACI-0254.md`、`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - 远程主机检查：uptime/live/ready/Dex/ERP ping/公网 DROP 全部符合预期；
+  - 真实 Chrome 走查：`open_app` PASS、`dex_password` PASS、`dex_approval` PASS、`POST /sessions` 403 失败关闭；
+  - 远端 PostgreSQL 对账：所有核心表新增均为 0；
+  - 治理四检：`check-governance` (PASS), `check-work-items` (PASS), `check-handoffs` (PASS, tasks=127), `check-sensitive-logs` (PASS)；
+  - 质量检查：Prettier 100% PASS，`git diff --check` 100% PASS。
+- 数据归属/权限/审计/临床安全影响：
+  - 严格保持 Medplum 与 ERPNext 事实源隔离，未写入任何业务数据；
+  - 403 阻断证明服务端多租户隔离防线有效拦截跨租户访问请求；
+  - 口令与 TOTP 仅在隔离子进程内存处理，提交后立即清除，无凭据或真实数据落盘；
+  - 保持 `GO_LIVE_WITHHELD`，非生产就绪。
+- 阻塞或剩余风险：
+  - Doctor Web 现网静态包编译期租户环境变量缺失，阻断合成医师登录进入 Doctor Workspace；
+  - 浏览器 P0 就诊全流程（接诊、病历、处方、发药、库存、收费、完成就诊）尚未打通；
+  - 不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：
+  - 由项目所有者另行授权：在 exact SHA `3d90d08` 基础上，**完整注入生产 OIDC 与生产合成租户环境变量**（`VITE_CLINIC_TENANT_ID=CLN-PROD-001` 与 `VITE_CLINIC_ID=CLN-MAIN-001`），重新编译 Doctor Web 静态包并受控切换 `current`，再恢复浏览器 P0 走查；
+  - 保持 `FREE` 在岗锁，等待所有者指示。
+- 建议技能：生产部署独立验证流程、Playwright secret-safe 浏览器自动化。
+
+## 2026-09-21 14:25 GMT+8 — cursor@host — 确认 ACI-0254 验收并独立复跑合成浏览器 P0
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-21 14:25 GMT+8；`ACI-0254_ACCEPTED / ACI-0251_FAIL_CLOSED_STAFF_IDENTITY_FORBIDDEN / AWAITING_VALIDATION / GO_LIVE_WITHHELD`。已关闭工作站回环 SSH 转发并释放在岗锁。
+- 任务目标：
+  1. 响应项目所有者指令「接受 ACI-0254 的 VR-025402 独立复核结论，保持 GO_LIVE_WITHHELD」；
+  2. 依授权在合成临床测试主机执行真实 Chrome 浏览器 P0 走查；不得 push、改 DNS、开放公网端口、修改 Nginx、重建 Integration 或使用真实患者数据。
+- 完成结果：
+  1. 确认既有 `AP-025401` 已记录同一所有者验收指令；本会话未重复签发验收编号，并为 ACI-0254 补登记 `final_acceptance_ref`；工单保持 `ACCEPTED / GO_LIVE_WITHHELD`；
+  2. 独立复跑真实 Chrome：登录壳 PASS、Dex 口令 PASS、Dex 授权 PASS；`POST /v1/staff-identity/sessions` 返回 403 `STAFF_IDENTITY_FORBIDDEN`（correlation_id `a3938a85-542e-4528-b822-ee87c353d05c`），在 `stage=mfa_challenge` 失败关闭；
+  3. 现网 JS `index-DEpMKIjJ.js` 实测 `tenant-local=1`、`clinic-local=1`、`CLN-PROD-001=0`、`CLN-MAIN-001=0`；Integration digest 与 ACI-0254 证据一致；公网 80/443 DROP；Nginx 哈希未变；
+  4. 走查前后 `staff_session=9`、`patient_confirmation_receipt=1`，病历/处方/发药/库存/收费计数均为 0。
+- 变更文件：新增 `.agents/work-items/evidence/ACI-0251-post-aci0254-cursor-browser-p0-stop.md`；更新 ACI-0251/0254 工单与交接、AgentOutput、HANDOFF-INDEX、路线图、合成主机清单、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。未改产品源码、未 commit、未 push。
+- 实际检查：远端 live/ready/Dex/ERP pong/公网 DROP PASS；登录壳 PASS；真实 Chrome 走查 FAIL_CLOSED；Postgres 只读对账零新增；`node --check` PASS。治理校验在收尾执行。
+- 数据归属/权限/审计/临床安全影响：无 Medplum/ERPNext 业务写入；403 证明服务端租户隔离失败关闭有效；无真实患者、无秘密落盘；正式确认与 ERP 写入映射边界未改。
+- 阻塞或剩余风险：现网静态包缺生产合成租户编译期环境；完整 P0 未打通；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：由项目所有者另行授权，在 exact SHA `3d90d08` 同时注入生产 OIDC 与 `VITE_CLINIC_TENANT_ID=CLN-PROD-001` / `VITE_CLINIC_ID=CLN-MAIN-001` 后重打包并切换 current，再恢复浏览器 P0。禁止未经授权 push、DNS、公网端口、Nginx 或 Integration 重建。
+- 建议技能：生产部署独立验证流程、Playwright secret-safe 浏览器自动化。
+
+## 2026-09-21 15:10 GMT+8 — cursor@host — ACI-0255 租户静态重打包切换并恢复合成浏览器 P0
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-21 15:10 GMT+8；`ACI-0255_AWAITING_VALIDATION / ACI-0251_FAIL_CLOSED_DIAGNOSIS_CONFIRMATION / GO_LIVE_WITHHELD`。已关闭工作站回环 SSH 转发并释放在岗锁。
+- 任务目标：按所有者授权，在 exact SHA `3d90d08` 同时注入生产 OIDC 与 `VITE_CLINIC_TENANT_ID=CLN-PROD-001` / `VITE_CLINIC_ID=CLN-MAIN-001`，重打包 Doctor Web 并切换 `current`，再恢复合成临床测试主机真实浏览器 P0。不得 push、改 DNS、开放公网、修改 Nginx、重建 Integration 或使用真实患者数据。
+- 完成结果：
+  1. 隔离工作树在 exact SHA `3d90d0872abea248c891c50ad49dee27bca1ca03` 编译 Doctor Web；`current` 切换为 `/opt/clinic-os/releases/aci0255-3d90d08-oidc-tenant-20260921`（`index-ASibeOf2.js` SHA-256 `37b05bd7…`）；远端 JS tenant-local=0、clinic-local=0、CLN-PROD-001=2、CLN-MAIN-001=2；
+  2. Integration digest 未变；Nginx 配置哈希未变；live/ready/Dex/ERP pong HTTP 200；公网 80/443 DROP；
+  3. 真实 Chrome P0：登录壳、Dex 口令/授权、TOTP/会话、Quick Visit 与正式病历确认 PASS；在 `stage=diagnosis_confirmation` 因「确认签署当前诊断」位于 visually-hidden 测试控件失败关闭，未 force-click；
+  4. 对账：`staff_session` 9→10，`patient_confirmation_receipt` 1→2，`encounter_note_draft=1`，`encounter_note_revision=1`；处方/发药/库存/收费仍为 0。
+- 变更文件：新增 ACI-0255 工单/授权/TaskRequest/AgentOutput/证据/交接；新增 `.agents/work-items/evidence/ACI-0251-post-aci0255-browser-p0-stop.md` 与 ACI-0251 对应人类门禁；更新 ACI-0251 工单与交接、HANDOFF-INDEX、路线图、合成主机清单、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。未改产品源码、未 commit、未 push。
+- 实际检查：远端 live/ready/Dex/ERP pong/公网 DROP PASS；编入字符串核验 PASS；真实 Chrome 走查 PARTIAL_PASS 后 FAIL_CLOSED；Postgres 只读对账见上。治理校验在收尾执行。
+- 数据归属/权限/审计/临床安全影响：仅合成作用域新增一笔会话、一次患者确认与正式病历确认；未签署正式诊断，未进入处方/发药/收费；无真实患者、无秘密落盘；未改 Medplum/ERPNext 边界。
+- 阻塞或剩余风险：诊断签署可见入口与脚本期望按钮名称不一致；完整 P0 未打通；独立复核与最终验收未做；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：由非 `cursor@host` 独立复核 ACI-0255 静态包哈希与本轮 P0 证据。若确认诊断入口仅因隐藏测试控件不可见，再由项目所有者另行授权最小脚本或可见入口对齐。禁止未经授权 push、DNS、公网端口、Nginx 改写、Integration 重建或 force-click 隐藏控件。
+- 建议技能：独立复核协议；随后若授权诊断入口对齐再用 Playwright secret-safe。
+
+## 2026-09-21 15:35 GMT+8 — copilot@host — ACI-0255 与 ACI-0251 独立复核
+
+- 执行 AI 身份：`copilot@host`；状态：ACI-0255 `PASS / VALIDATED_CANDIDATE / GO_LIVE_WITHHELD`；ACI-0251 `PASS_PARTIAL_EVIDENCE / FAIL_CLOSED / REQUEST_CHANGES_FOR_FULL_P0 / AWAITING_VALIDATION / GO_LIVE_WITHHELD`。
+- 任务目标：独立核对 ACI-0255 exact SHA `3d90d08` 的 OIDC/租户静态包与 current 切换证据，并复核 ACI-0251 本轮真实浏览器停止证据。
+- 完成结果：独立 worktree 核对 HEAD/tree/parent/clean 状态；本地 ACI-0255 归档 SHA-256 与收据一致；AgentOutput、外部证据与关键授权哈希一致。源码与脚本复核确认诊断金色条为可见入口，「确认签署当前诊断」位于隐藏测试控件；未发现 force-click、DOM/API 绕过或下游越权写入。
+- 变更文件：ACI-0255 工单/交接、两份 ACI-0255 复核报告；ACI-0251 两份复核报告与交接记录；未改产品源码、主机、DNS、Integration、数据库或真实数据。
+- 实际检查：exact SHA/tree/parent、归档与收据 SHA-256、`node --check`、work-items、handoffs、agent-governance、Prettier、`git diff --check` 均通过。
+- 数据归属/权限/审计/临床安全影响：仅新增治理复核记录；真实浏览器本轮仅新增合成会话、患者确认和正式病历确认，处方/发药/库存/收费为 0；无真实患者或秘密写入。
+- 阻塞或剩余风险：完整 P0 未完成；远端 current 未由本轮重新 SSH 探测；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`；`GO_LIVE_WITHHELD`。
+- 下一步明确动作：项目所有者审阅 `VR-025502`；ACI-0251 仅在另行授权后将脚本改为可见金色诊断入口并重跑全流程，禁止 force-click 隐藏控件。
+- 建议技能：独立复核协议；后续获批后使用 Playwright secret-safe。
+
+## 2026-09-21 15:45 GMT+8 — antigravity@host — ACI-0255 生产租户包实机穿透与 ACI-0251 浏览器停止完整独立复核（VR-025503 PASS / VR-025104 PARTIAL_PASS / GO_LIVE_WITHHELD）
+
+- 执行 AI 身份：`antigravity@host`；状态：ACI-0255 `PASS / VALIDATED_CANDIDATE / GO_LIVE_WITHHELD`；ACI-0251 `PASS_PARTIAL_EVIDENCE / FAIL_CLOSED / REQUEST_CHANGES_FOR_FULL_P0 / AWAITING_VALIDATION / GO_LIVE_WITHHELD`。实机现场穿透审计全部闭环。
+- 任务目标：接续 `copilot@host` 的桌面审计，开展包含两台主机实机现场 SSH 穿透核验、静态包及哈希比对、Postgres 数据库对账、跨机 8104 隧道验证及 ACI-0251 停止边界复验在内的完整独立复核（Full Independent Review）。
+- 完成结果：
+  1. ACI-0255 实机穿透核验（VR-025503 PASS）：
+     - 临床机 `/opt/clinic-os/current` 软链接确凿指向 `/opt/clinic-os/releases/aci0255-3d90d08-oidc-tenant-20260921`；
+     - `site/assets/index-ASibeOf2.js` 实机 SHA256 值为 `37b05bd7d1131b0b4dd20ba8146255210e87946113d8f69d8b62344364f9b671`，与收据 100% 精准吻合；
+     - 注入租户核验：`tenant-local` 计数 0、`clinic-local` 计数 0、`CLN-PROD-001` 计数 2、`CLN-MAIN-001` 计数 2；
+     - 运行时健康：`live` 200、`ready` 200（7 项配置均 ok）、Dex discovery 200；
+     - 跨机隧道：宿主 `curl http://127.0.0.1:8104/api/method/frappe.ping` 返回 `{"message":"pong"}`；
+     - 公网闭锁：公网 80/443 探测物理返回 HTTP 000（DROP）。
+  2. ACI-0251 数据库实机对账与停止证据（VR-025104 PASS_PARTIAL_EVIDENCE）：
+     - Postgres `staff_session`：由 9 增至 **10**（登录会话创建成功）；
+     - `patient_confirmation_receipt`：由 1 增至 **2**（Quick Visit 患者确认成功）；
+     - `encounter_note_draft`：**1**；`encounter_note_revision`：**1**；
+     - 下游正式数据全部为 0：`prescription_draft=0`、`dispense_verification=0`、`stock_posting=0`、`billing_charge=0`；
+     - 源码与走查停止边界审查：确认「确认签署当前诊断」封装在 `details.visually-hidden` 测试控件中，可见入口为金色诊断条；走查脚本因定位隐藏控件超时而安全停止；无 force-click，无绕过 UI 直接调 API，属合规的失败关闭（Fail-closed）；
+     - 但完整 P0 全流程尚未打通，严禁宣称完整 P0 通过，严禁宣称 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 变更文件：新增 `VR-025503`（JSON/MD）、`VR-025104`（JSON/MD）；更新 `HANDOFF-INDEX.md`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。未改产品业务代码。
+- 实际检查：两台主机直接 SSH 穿透核验全部 PASS；`test:production-platform` 18/18 PASS；治理四检全部 PASS；Prettier PASS；`git diff --check` PASS。
+- 数据归属/权限/审计/临床安全影响：仅新增治理复核报告；无真实患者数据；未突破 Medplum/ERPNext 事实源边界；严格保持 `GO_LIVE_WITHHELD`。
+- 阻塞或剩余风险：完整 P0 未完成；走查脚本需调整为定位可见金色诊断条；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：
+  1. 请项目所有者审阅 `VR-025502` / `VR-025503` 并对 ACI-0255 裁决是否签发最终验收（AP-025501）；
+  2. ACI-0251 仅在项目所有者另行授权后，将走查脚本调整为定位可见金色诊断条并重跑，严禁 force-click 隐藏控件；
+  3. 未经另行书面授权严禁 push、改 DNS、开放公网端口或使用真实患者数据。
+- 建议技能：独立复核协议、Playwright secret-safe。

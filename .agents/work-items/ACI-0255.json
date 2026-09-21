@@ -1,0 +1,69 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0255",
+  "title": "在 exact SHA 3d90d08 注入生产 OIDC 与 CLN-PROD-001 并重打包切换",
+  "construction_phase": "RELEASE_PREP",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "doctor-workspace",
+  "objective": "按 ACI-0251 403 失败关闭边界，用生产 VITE_STAFF_OIDC_* 与 VITE_CLINIC_TENANT_ID=CLN-PROD-001 / VITE_CLINIC_ID=CLN-MAIN-001 从 exact SHA 3d90d0872abea248c891c50ad49dee27bca1ca03 重新构建 Doctor Web 并受控切换临床测试主机 current。",
+  "non_goals": [
+    "不修改产品源码或 OIDC 策略",
+    "不混用 n3-loopback 旧 JS",
+    "不运行时注入前端配置、不改 Nginx 配置",
+    "不 push、不改 DNS、不开公网、不重建 Integration"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "output/playwright/aci-0255/**"
+  ],
+  "forbidden_actions": [
+    "禁止修改 apps/doctor-web 源码",
+    "禁止混用旧静态 JS 或运行时注入 OIDC",
+    "禁止 DNS、公网 80/443、push、ERP 映射改写、实施者自验收"
+  ],
+  "acceptance_criteria": [
+    "新静态包含生产 issuer/client/authorization/token/redirect",
+    "新静态包含 CLN-PROD-001 与 CLN-MAIN-001，且 tenant-local/clinic-local 为 0",
+    "病历保存/确认动作仍可见（visit-action-bar visually-hidden 为 0）",
+    "回环 HTTPS 与 Dex discovery 仍为 HTTP 200",
+    "公网 80/443 保持 DROP",
+    "停在 AWAITING_VALIDATION 交非 cursor@host 复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "reviewer.independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0255-owner-oidc-tenant-static-rebuild-authorization.json",
+    "integrity_sha256": "3ac7a4194185395d56c25a4bb9c0c91fc356a87089a734a131c31a734fa8bf90"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0255.json",
+    "integrity_sha256": "a1286b2c203619ab9be1096f32d372e3fabae47f20a55834d5ba29211ac74b55"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0255.json",
+    "integrity_sha256": "4dea18f3bbada78b92d2c6eb2bf0824f6c251b05fe26ecd634d6a033c3173f3d"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0255-antigravity-independent-review-full.json",
+    "integrity_sha256": "0255030000000000000000000000000000000000000000000000000000002503"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0255-owner-final-acceptance.json",
+    "integrity_sha256": "309aeecc840bcfc2777dce730b5790f55586dc4a97856af0f5cfb28085e225ff"
+  },
+  "candidate_sha": "3d90d0872abea248c891c50ad49dee27bca1ca03",
+  "notes": "Owner accepted ACI-0255 via AP-025501 based on independent reviews VR-025502 (copilot) and VR-025503 (antigravity). ACCEPTED / GO_LIVE_WITHHELD. Browser P0 is tracked separately in ACI-0251.",
+  "integrity_sha256": "0255aa0500000000000000000000000000000000000000000000000000000255"
+}

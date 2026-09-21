@@ -1,0 +1,28 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "AP-025501",
+  "work_item_id": "ACI-0255",
+  "task_request_id": "0255a001-2009-4255-a255-000000000001",
+  "validation_report_id": "VR-025503",
+  "approver_principal": "project_owner@ai-clinic-os",
+  "approval_timestamp": "2026-09-21T15:48:00+08:00",
+  "decision": "ACCEPTED",
+  "recorded_by": "antigravity@host",
+  "authorization_scope": "OIDC_TENANT_STATIC_REBUILD_SWITCH_ACCEPTANCE_ONLY",
+  "candidate_sha": "3d90d0872abea248c891c50ad49dee27bca1ca03",
+  "authorized_actions": [
+    "Accept independent reviews VR-025502 and VR-025503 as verified evidence for ACI-0255",
+    "Mark WorkItem ACI-0255 ACCEPTED",
+    "Record owner decision on local main without rewriting product code",
+    "Preserve no-push, no-DNS, no-public-port, no-nginx-mod, no-integration-rebuild, no-real-patient-data and GO_LIVE_WITHHELD constraints"
+  ],
+  "excluded_authorizations": [
+    "PRODUCTION_ENABLEMENT",
+    "REAL_PATIENT_DATA",
+    "PUSH_AND_DEPLOY",
+    "DNS_CHANGE",
+    "HOST_REBUILD",
+    "PUBLIC_80_443_OPENING"
+  ],
+  "notes": "项目所有者在当前会话明确指示「ACI-0255 授权合入」。被验收对象为 exact SHA 3d90d0872abea248c891c50ad49dee27bca1ca03 的生产 OIDC 与正式租户静态重打包与 current 切换证据及独立复核 VR-025502（copilot）/ VR-025503（antigravity 实机穿透）。该验收仅限本切片本地合流；保持 GO_LIVE_WITHHELD。"
+}
