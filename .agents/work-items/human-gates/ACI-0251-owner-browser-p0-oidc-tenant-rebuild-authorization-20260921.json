@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0251-OIDC-TENANT-BROWSER-P0-20260921",
+  "work_item_id": "ACI-0251",
+  "approval_type": "OWNER_RUNTIME_WALKTHROUGH_RESUME_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-21T14:55:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "授权：在 exact SHA 3d90d08 上同时注入生产 OIDC 与 VITE_CLINIC_TENANT_ID=CLN-PROD-001 / VITE_CLINIC_ID=CLN-MAIN-001，重打包 Doctor Web 并切换 current，再恢复浏览器 P0。",
+  "recording_clerk": "cursor@host",
+  "scope": "After the ACI-0255 current switch, resume ACI-0251 through workstation loopback/SSH tunnel to the synthetic clinical host using existing synthetic physician credentials and uniquely marked synthetic P0 records.",
+  "authorized_actions": [
+    "Read existing root-only synthetic physician credential file on clinical host without storing or printing secrets",
+    "Establish workstation loopback SSH tunnel and run isolated real Chrome browser session",
+    "Log in through Dex and MFA with existing synthetic physician account",
+    "Execute full P0 clinic flow while every server gate permits it",
+    "Record redacted statuses and identifier hashes without clinical text or secrets",
+    "Close loopback SSH tunnel upon completion"
+  ],
+  "not_authorized": [
+    "No push to remote repositories",
+    "No DNS modifications",
+    "No opening public ports",
+    "No modifying Nginx configuration",
+    "No rebuilding Integration",
+    "No real patient data",
+    "No force-click or direct API injection in place of explicit clinician UI",
+    "No PRODUCTION-READY claim; GO_LIVE_WITHHELD remains active"
+  ],
+  "prerequisites": [
+    "ACI-0255 current switch completed with baked production OIDC and CLN-PROD-001 / CLN-MAIN-001",
+    "Integration 3d90d08 running with health/ready OK and ERP tunnel pong OK"
+  ],
+  "final_acceptance_gate": "HIGH: stop at AWAITING_VALIDATION for non-implementer independent review."
+}

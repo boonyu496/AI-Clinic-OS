@@ -16,15 +16,15 @@
     "authorization_proof": {
       "proof_ref": {
         "kind": "decision",
-        "uri": "repo://.agents/work-items/human-gates/ACI-0251-owner-execution-authorization.json",
-        "integrity_sha256": "0251aa0100000000000000000000000000000000000000000000000000000251",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0251-owner-visible-golden-dx-p0-rerun-authorization-20260921.json",
+        "integrity_sha256": "7eee2f587d1ac9d845975c123d93f60297d2e19a70cc0feebc6f40d97b7d9fe0",
         "classification": "NO_PATIENT_DATA",
-        "note": "Owner authorized post-deployment synthetic-only N3 browser P0 execution."
+        "note": "Owner authorized adjusting the walkthrough selector to the visible golden diagnosis pill, then rerunning complete synthetic-host browser P0."
       },
       "issuer": "project_owner@ai-clinic-os",
       "policy_version": "2.0.0",
       "expires_at": "2026-12-31T00:00:00Z",
-      "scope_hash": "0251aa0100000000000000000000000000000000000000000000000000000251"
+      "scope_hash": "7eee2f587d1ac9d845975c123d93f60297d2e19a70cc0feebc6f40d97b7d9fe0"
     }
   },
   "evidence": [
@@ -34,6 +34,48 @@
       "integrity_sha256": "0251aa0500000000000000000000000000000000000000000000000000000251",
       "classification": "NO_PATIENT_DATA",
       "note": "Secret-safe real-browser login, TOTP and protected-session checks passed; the P0 write path failed closed before Patient creation because the exact synthetic clinic scope lacks an operational registry row."
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0251-resumed-browser-p0-stop.md",
+      "integrity_sha256": "317b059e4131739c8327427dce1041f1840b6699c5c41914354bcc2a7c04f7bd",
+      "classification": "NO_PATIENT_DATA",
+      "note": "After ACI-0252 acceptance, the original 423 blocker was closed and one synthetic Patient/Encounter was created. The real-browser run failed closed at hidden note save/confirm controls; exact-scope reconciliation found zero downstream note, prescription, dispensing, stock or billing rows."
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0251-post-3d90d08-browser-p0-stop.md",
+      "integrity_sha256": "ba7c1d2cb541b7567fcb12dad29e426b6424da06d5cb90fdf60c7c7f7846c944",
+      "classification": "NO_PATIENT_DATA",
+      "note": "After the 3d90d08 deploy, real Chrome stopped at the unconfigured OIDC login shell. No Dex password, TOTP, session, Patient or Encounter writes occurred."
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0251-post-aci0254-browser-p0-stop.md",
+      "integrity_sha256": "0b304b2f7d1847353782ff99f0c65c01908de67be7db039aabd78ec17c4cd05e",
+      "classification": "NO_PATIENT_DATA",
+      "note": "antigravity@host first post-ACI-0254 real Chrome run failed closed at 403 STAFF_IDENTITY_FORBIDDEN; zero new sessions or clinical writes."
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0251-post-aci0254-cursor-browser-p0-stop.md",
+      "integrity_sha256": "425ddaa294620cb2ad112f64f71d232ee06018329c10838945dfd35c50114c67",
+      "classification": "NO_PATIENT_DATA",
+      "note": "cursor@host independent rerun after the same owner instruction failed closed at POST /v1/staff-identity/sessions 403 STAFF_IDENTITY_FORBIDDEN; zero new sessions or clinical writes."
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0251-post-aci0255-browser-p0-stop.md",
+      "integrity_sha256": "2f83e561571f4379a2393dd91ff5941dee867299d9403d121c3aa3d36cf50a14",
+      "classification": "NO_PATIENT_DATA",
+      "note": "After ACI-0255 tenant-env rebuild, Dex/TOTP/session, Quick Visit and formal note confirmation passed; diagnosis confirmation control was not visible and the run failed closed. Prescription, dispensing and billing were not reached."
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0251-visible-golden-dx-p0-stop.md",
+      "integrity_sha256": "e4ca0b50b7d4b1243363edac6ef45bc855d55e2ddafd96423096828ffe8a521d",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Visible golden diagnosis pill signed successfully. Complete P0 failed closed at L4 drug-catalog suggestions with GET /drugs 200 and zero visible options. Prescription drafts remain 0."
     }
   ],
   "approval_plan": {
@@ -50,27 +92,65 @@
     ]
   },
   "claim_status": "BLOCKED",
-  "summary": "On the deployed exact SHA, real-browser password, Dex approval, TOTP, staff-session creation, protected-session APIs and qualified Doctor Workspace all passed. Synthetic patient search returned 200, but patient creation returned 423 CLINIC_NOT_OPERATIONAL because the exact tenant/clinic scope has no platform_clinic_registry row. The run stopped before Patient or Encounter creation and made no downstream clinical, billing, dispensing or inventory writes. AWAITING_VALIDATION and GO_LIVE_WITHHELD remain active.",
+  "summary": "Owner authorized a selector change to the visible golden diagnosis pill and a complete synthetic P0 rerun. Real Chrome Dex/TOTP/session, Quick Visit, formal note and formal diagnosis confirmation passed. The run failed closed at prescription_catalog_option because GET /drugs 200 returned no visible suggestions on the L4 prescription page. Dispensing and billing were not reached. AWAITING_VALIDATION and GO_LIVE_WITHHELD remain active.",
   "artifacts": [
     {
       "kind": "test",
       "uri": "repo://.agents/work-items/evidence/ACI-0251-post-deploy-browser-p0-stop.md",
       "integrity_sha256": "0251aa0500000000000000000000000000000000000000000000000000000251",
       "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0251-resumed-browser-p0-stop.md",
+      "integrity_sha256": "317b059e4131739c8327427dce1041f1840b6699c5c41914354bcc2a7c04f7bd",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0251-post-3d90d08-browser-p0-stop.md",
+      "integrity_sha256": "ba7c1d2cb541b7567fcb12dad29e426b6424da06d5cb90fdf60c7c7f7846c944",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0251-post-aci0254-browser-p0-stop.md",
+      "integrity_sha256": "0b304b2f7d1847353782ff99f0c65c01908de67be7db039aabd78ec17c4cd05e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0251-post-aci0254-cursor-browser-p0-stop.md",
+      "integrity_sha256": "425ddaa294620cb2ad112f64f71d232ee06018329c10838945dfd35c50114c67",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0251-post-aci0255-browser-p0-stop.md",
+      "integrity_sha256": "2f83e561571f4379a2393dd91ff5941dee867299d9403d121c3aa3d36cf50a14",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0251-visible-golden-dx-p0-stop.md",
+      "integrity_sha256": "e4ca0b50b7d4b1243363edac6ef45bc855d55e2ddafd96423096828ffe8a521d",
+      "classification": "NO_PATIENT_DATA"
     }
   ],
-  "contracts_produced": ["PostDeployStaffSessionRuntimeEvidence@ACI-0251"],
-  "risk_and_fallback": "Do not bypass the clinic operational guard and do not remap the synthetic physician to another clinic. Keep STOP_NO_WRITE and GO_LIVE_WITHHELD until the owner separately authorizes an audited platform-clinic lifecycle alignment for the existing synthetic scope and an independent reviewer validates the evidence.",
+  "contracts_produced": [
+    "PostDeployStaffSessionRuntimeEvidence@ACI-0251",
+    "SyntheticP0ResumeEvidence@ACI-0251"
+  ],
+  "risk_and_fallback": "Do not force-click visually-hidden diagnosis or prescription test controls, mix old JS, or claim E2E-VERIFIED. Keep STOP_NO_WRITE and GO_LIVE_WITHHELD.",
   "handoff": {
     "next_agents": ["verification-release", "orchestrator"],
     "acceptance_conditions": [
       "redacted browser evidence exists",
-      "a non-codex@host reviewer independently validates the evidence"
+      "a non-cursor@host reviewer independently validates the evidence"
     ],
     "blocked_by": [
-      "platform_clinic_registry has no row for CLN-PROD-001 / CLN-MAIN-001",
-      "the Integration operational guard returns 423 CLINIC_NOT_OPERATIONAL before the Patient gateway",
-      "creating or activating the clinic lifecycle record is outside the current execution-only authorization"
+      "GET /v1/drugs returned 200 but the visible L4 catalog listbox showed no options for the P0 search term",
+      "Dispensing, stock posting, billing and encounter completion remain unverified"
     ]
   },
   "approval_status": {
@@ -83,13 +163,48 @@
         "integrity_sha256": "0251aa0100000000000000000000000000000000000000000000000000000251",
         "classification": "NO_PATIENT_DATA",
         "note": "Execution only; independent review and final acceptance remain outstanding."
+      },
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0251-owner-resume-authorization-20260921.json",
+        "integrity_sha256": "a718efff8509333b874a4e05daaac045f695fda4ae5e9638c0ed93d472dd8f1f",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Resume execution only; product repair, independent review and final acceptance remain outstanding."
+      },
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0251-owner-post-3d90d08-browser-p0-authorization.json",
+        "integrity_sha256": "3b434033a4150b51acbd8230ad79433a07e99759062de76c8af65c55e52fa64d",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Post-3d90d08 execution only; Doctor Web OIDC rebuild, independent review and final acceptance remain outstanding."
+      },
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0251-owner-browser-p0-rebuilt-oidc-authorization-20260921.json",
+        "integrity_sha256": "4a0e09be65da13869daf780b7cb9686d3cb224fd8ff9a3cc4e585ad55e6b958a",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Post-ACI-0254 execution only; compile-time tenant env rebuild, independent review and final acceptance remain outstanding."
+      },
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0251-owner-browser-p0-oidc-tenant-rebuild-authorization-20260921.json",
+        "integrity_sha256": "f7c00789041be62e79d1675c0378f8f68237383370c9967ff81b1803c56f3edf",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Post-ACI-0255 execution only; independent review and final acceptance remain outstanding."
+      },
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0251-owner-visible-golden-dx-p0-rerun-authorization-20260921.json",
+        "integrity_sha256": "7eee2f587d1ac9d845975c123d93f60297d2e19a70cc0feebc6f40d97b7d9fe0",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Visible golden diagnosis selector and complete P0 rerun only; independent review and final acceptance remain outstanding."
       }
     ]
   },
   "segregation_attestation": {
     "implementation_principal_ref": {
       "kind": "audit",
-      "uri": "secure://principals/implementation/codex-host",
+      "uri": "secure://principals/implementation/cursor-host",
       "integrity_sha256": "0251aa0800000000000000000000000000000000000000000000000000000251",
       "classification": "NO_PATIENT_DATA"
     },

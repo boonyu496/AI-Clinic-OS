@@ -1,0 +1,80 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-025104",
+  "work_item_id": "ACI-0251",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "FULL_INDEPENDENT_REVIEW_WITH_LIVE_DB_AUDIT_AND_BROWSER_STOP_VERIFICATION",
+  "commit_or_tree_ref": "3d90d0872abea248c891c50ad49dee27bca1ca03",
+  "parent_commit": "87a12a021076874399016fddca33d9fd1b599586",
+  "isolation_worktree": "LIVE_REMOTE_PROBE_AND_WORKSPACE_AUDIT",
+  "results": [
+    {
+      "check": "live PostgreSQL staff_session counter",
+      "status": "PASS",
+      "value": "10 (incremented by 1)"
+    },
+    {
+      "check": "live PostgreSQL patient_confirmation_receipt counter",
+      "status": "PASS",
+      "value": "2 (incremented by 1)"
+    },
+    {
+      "check": "live PostgreSQL encounter_note_draft & revision counters",
+      "status": "PASS",
+      "value": "draft=1, revision=1"
+    },
+    {
+      "check": "live downstream tables (prescription_draft, dispense_verification, stock_posting, billing_charge)",
+      "status": "PASS",
+      "value": "all exactly 0"
+    },
+    {
+      "check": "diagnosis confirmation stop cause",
+      "status": "FAIL_CLOSED_CONFIRMED",
+      "detail": "Target button '确认签署当前诊断' located inside details.visually-hidden test component; visible entry is golden diagnosis bar."
+    },
+    {
+      "check": "anti-circumvention check (no force-click, no API bypass)",
+      "status": "PASS"
+    }
+  ],
+  "coverage": [
+    "Direct live SSH PostgreSQL database probe on clinical host.",
+    "Verified counters: staff_session increased from 9 to 10; patient_confirmation_receipt increased from 1 to 2; encounter_note_draft=1; encounter_note_revision=1.",
+    "Confirmed zero ghost records or downstream leaks: prescription_draft=0, dispense_verification=0, stock_posting=0, billing_charge=0.",
+    "Source code inspection of Doctor Workspace: confirmed '确认签署当前诊断' is inside details.visually-hidden while visible UI entry is golden bar.",
+    "Confirmed that browser script stopped cleanly on timeout without force-clicking or bypassing UI via direct API calls."
+  ],
+  "unverified_items": [
+    "Full diagnosis signing, prescription, dispensing, stock deduction, billing and visit completion remain unverified.",
+    "Not E2E-VERIFIED and not PRODUCTION-READY."
+  ],
+  "conclusion": "PASS_PARTIAL_EVIDENCE / FAIL_CLOSED / REQUEST_CHANGES_FOR_FULL_P0",
+  "overall_status": "AWAITING_VALIDATION / GO_LIVE_WITHHELD",
+  "evidence_grade": "LIVE_DATABASE_PENETRATION_AND_BROWSER_CODE_AUDIT",
+  "remediation_actions": [
+    "Update walkthrough script to locate the visible golden diagnosis bar instead of the visually-hidden test control.",
+    "Do NOT force-click hidden elements and do NOT bypass the UI via direct API calls.",
+    "Re-run full P0 visit flow only upon explicit owner authorization."
+  ],
+  "remaining_risks": [
+    "FULL_P0_INCOMPLETE",
+    "GO_LIVE_WITHHELD",
+    "IMPLEMENTER_MUST_NOT_SELF_ACCEPT"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0251-post-aci0255-browser-p0-stop.md",
+      "integrity_sha256": "2f83e561571f4379a2393dd91ff5941dee867299d9403d121c3aa3d36cf50a14"
+    }
+  ],
+  "integrity_sha256": "0251040000000000000000000000000000000000000000000000000000002504"
+}

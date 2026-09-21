@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0251-RESUME-P0-20260921",
+  "work_item_id": "ACI-0251",
+  "approval_type": "OWNER_RUNTIME_WALKTHROUGH_RESUME_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-21T09:23:35+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "授权恢复 ACI-0251，通过现有回环/SSH 隧道继续合成环境 N3 浏览器 P0 接诊走查",
+  "recording_clerk": "codex@host",
+  "scope": "Resume the existing ACI-0251 secret-safe real-browser walkthrough through the existing loopback/SSH tunnel, using only the existing synthetic physician and uniquely marked synthetic P0 records after ACI-0252 lifecycle alignment acceptance.",
+  "authorized_actions": [
+    "Read the existing root-only synthetic physician credential file without printing its contents",
+    "Use the existing workstation loopback/SSH tunnel and isolated real Chrome session",
+    "Create and use only uniquely marked synthetic patient and encounter records required by the P0 flow",
+    "Exercise explicit synthetic note, diagnosis, prescription, billing, dispensing, stock and completion actions only while every server gate permits them",
+    "Record redacted statuses and identifier hashes without clinical text or secrets"
+  ],
+  "not_authorized": [
+    "No real patient lookup or write",
+    "No password or TOTP rotation, MFA bypass, identity, role, qualification or live-row change",
+    "No runtime configuration change, container recreation, deployment, DNS change or public port opening",
+    "No push, merge, self-acceptance or production-readiness claim",
+    "No continuation after ambiguous identity, audit, safety, inventory, billing or reconciliation state"
+  ],
+  "prerequisites": [
+    "ACI-0252 is ACCEPTED under AP-025201",
+    "The synthetic clinic scope is ACTIVE and PLATFORM_VERIFIED",
+    "The previous 423 CLINIC_NOT_OPERATIONAL blocker is closed without physician remapping"
+  ],
+  "final_acceptance_gate": "HIGH: stop at AWAITING_VALIDATION for a non-codex@host independent review."
+}

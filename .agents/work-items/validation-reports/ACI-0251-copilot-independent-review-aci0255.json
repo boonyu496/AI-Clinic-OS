@@ -1,0 +1,45 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-025103",
+  "work_item_id": "ACI-0251",
+  "risk_level": "HIGH",
+  "validation_principal": "copilot@host",
+  "implementation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "EVIDENCE_REVIEW_P0_FAIL_CLOSED_BOUNDARY",
+  "commit_or_tree_ref": "3d90d0872abea248c891c50ad49dee27bca1ca03",
+  "results": [
+    { "check": "OIDC/Dex/TOTP/session", "status": "PASS_BY_EVIDENCE" },
+    {
+      "check": "Quick Visit and formal note confirmation",
+      "status": "PASS_BY_EVIDENCE"
+    },
+    { "check": "diagnosis confirmation", "status": "FAIL_CLOSED_NOT_REACHED" },
+    {
+      "check": "prescription/dispensing/stock/billing",
+      "status": "UNVERIFIED_ZERO_WRITES"
+    },
+    { "check": "force-click or hidden-control bypass", "status": "NOT_FOUND" },
+    { "check": "tenant/clinic scope", "status": "PASS_BY_ACI0255_AND_EVIDENCE" }
+  ],
+  "conclusion": "PASS_PARTIAL_EVIDENCE_FAIL_CLOSED_REQUEST_CHANGES_FOR_FULL_P0",
+  "overall_status": "AWAITING_VALIDATION / GO_LIVE_WITHHELD",
+  "evidence_grade": "REAL_BROWSER_PARTIAL_P0_FAIL_CLOSED",
+  "unverified_items": [
+    "Formal diagnosis signing",
+    "Prescription signing",
+    "Dispensing and stock posting",
+    "Billing settlement",
+    "Visit completion"
+  ],
+  "remediation_actions": [
+    "Use the visible golden diagnosis control in a separately authorized rerun; never force-click the visually-hidden test control."
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0251-post-aci0255-browser-p0-stop.md",
+      "integrity_sha256": "2f83e561571f4379a2393dd91ff5941dee867299d9403d121c3aa3d36cf50a14"
+    }
+  ],
+  "integrity_sha256": "0251030000000000000000000000000000000000000000000000000000002503"
+}

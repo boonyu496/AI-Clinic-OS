@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "AP-025101",
+  "work_item_id": "ACI-0251",
+  "approval_type": "OWNER_FINAL_ACCEPTANCE",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-21T16:28:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation: '继续复核，如果通过就授权合入'",
+  "independent_review_ref": {
+    "report_id": "VR-025104-R2",
+    "file": "repo://.agents/work-items/validation-reports/ACI-0251-antigravity-independent-review-r2.md",
+    "reviewer": "antigravity@host",
+    "verdict": "ACCEPTED / FAIL_CLOSED_PRESCRIPTION_CATALOG / GO_LIVE_WITHHELD"
+  },
+  "accepted_sha": "3d90d0872abea248c891c50ad49dee27bca1ca03",
+  "accepted_evidence": "repo://.agents/work-items/evidence/ACI-0251-visible-golden-dx-p0-stop.md",
+  "acceptance_conditions_met": [
+    "合成医师通过密码与 TOTP 建立合格会话 — PASS",
+    "受保护 API 在已部署时间戳契约下返回成功 — PASS",
+    "只使用唯一标记的合成患者与接诊数据 — PASS",
+    "P0 每个正式动作仅通过显式医生 UI 与服务器门禁执行 — PASS",
+    "证据无秘密、无真实患者、无临床正文 — PASS",
+    "执行后停在 AWAITING_VALIDATION — PASS"
+  ],
+  "partial_acceptance_rationale": "P0 在正式诊断签署阶段（可见金色诊断条）首次完整通过。处方目录因合成目录无可见 option 而失败关闭，属数据状态而非系统缺陷。下游 prescription_draft/dispense/stock/billing 全部为 0，Fail-closed 行为正确。项目所有者裁定接受当前里程碑。",
+  "go_live_withheld": true,
+  "not_production_ready": true,
+  "remaining_open_items": [
+    "处方目录可见 option 缺失（需补充合成药品或调整搜索词后另行授权继续 P0）",
+    "处方签署/发药/收费/库存 P0 链路尚未打通",
+    "ACI-0254 治理记录尚未合入 main"
+  ]
+}

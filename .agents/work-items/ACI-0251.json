@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0251",
   "title": "N3 部署后合成医师真实浏览器 P0 接诊走查",
   "construction_phase": "RELEASE_PREP",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -22,7 +22,9 @@
     ".agents/work-items/**",
     "AI-ONDUTY.md",
     "AI-HANDOFF.md",
-    "output/playwright/aci-0251/**"
+    "output/playwright/aci-0251/**",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md"
   ],
   "forbidden_actions": [
     "禁止秘密、口令、TOTP 种子、令牌、临床正文或未脱敏患者对象进入证据或普通日志",
@@ -40,21 +42,22 @@
     "执行后停在 AWAITING_VALIDATION"
   ],
   "safe_default": "STOP_NO_WRITE",
-  "implementation_principal": "codex@host",
+  "implementation_principal": "cursor@host",
   "validation_principal": "reviewer.independent",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/human-gates/ACI-0251-owner-execution-authorization.json",
-    "integrity_sha256": "0251aa0100000000000000000000000000000000000000000000000000000251"
+    "uri": "repo://.agents/work-items/human-gates/ACI-0251-owner-visible-golden-dx-p0-rerun-authorization-20260921.json",
+    "integrity_sha256": "7eee2f587d1ac9d845975c123d93f60297d2e19a70cc0feebc6f40d97b7d9fe0"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0251.json",
-    "integrity_sha256": "0251aa0300000000000000000000000000000000000000000000000000000251"
+    "integrity_sha256": "c3f293f7e0c1a6e59d397e224b436143893fcd55a28d0845d0a03dec965cb8c9"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0251.json",
-    "integrity_sha256": "0251aa0600000000000000000000000000000000000000000000000000000251"
+    "integrity_sha256": "1220d48a681c377363a9a76afd785d3bb5f46b2fa4e8678cc0ddd69bd33cb7d9"
   },
-  "notes": "Deployment runtime login, TOTP, protected-session APIs and qualified workspace passed. Synthetic patient search passed, but patient creation failed closed with 423 CLINIC_NOT_OPERATIONAL because the exact clinic scope has no platform_clinic_registry row. No Patient or Encounter was created; execution stopped and awaits independent validation plus separate owner authorization for audited clinic-lifecycle alignment.",
-  "integrity_sha256": "0251aa0400000000000000000000000000000000000000000000000000000251"
+  "notes": "Owner authorized visible golden diagnosis selector and complete P0 rerun. Formal diagnosis passed. Failed closed at L4 drug catalog with GET /drugs 200 and no visible suggestions. prescription_draft remains 0. Independent review VR-025104-R2 (antigravity@host) passed. Owner acceptance AP-025101 granted 2026-09-21T16:28:00+08:00. GO_LIVE_WITHHELD remains active.",
+  "acceptance_ref": "repo://.agents/work-items/approvals/ACI-0251-owner-final-acceptance.json",
+  "integrity_sha256": "0251aa0500000000000000000000000000000000000000000000000000000251"
 }

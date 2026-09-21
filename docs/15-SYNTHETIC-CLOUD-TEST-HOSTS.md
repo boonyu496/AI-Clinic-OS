@@ -107,6 +107,8 @@ ssh -i "C:\Users\陈雨\Downloads\os.pem" -p 22 -o IdentitiesOnly=yes root@154.8
 
 2026-09-21 `cursor@host`：ACI-0255 切换后按授权恢复合成临床测试主机真实浏览器 P0。登录壳、Dex 口令/授权、TOTP/会话、Quick Visit 与正式病历确认通过；在 `stage=diagnosis_confirmation` 因「确认签署当前诊断」位于 visually-hidden 测试控件而失败关闭，未 force-click。`staff_session` 9→10，正式病历确认 1 条；处方/发药/库存/收费仍为 0。公网 80/443 DROP；Nginx 哈希未变。**不是** `E2E-VERIFIED`，结论保持 `GO_LIVE_WITHHELD`。
 
+2026-09-21 `cursor@host`：项目所有者授权调整走查选择器至可见金色诊断条并重跑完整 P0。真实 Chrome 正式诊断签署 PASS；进入可见 L4「处方签署」后 `GET /v1/drugs` 200 但无可见建议项，失败关闭。未 force-click 隐藏控件。对账 `staff_session` 10→18，`prescription_draft=0`。公网 80/443 DROP；Nginx 哈希未变。**不是** `E2E-VERIFIED`，结论保持 `GO_LIVE_WITHHELD`。
+
 ## 临床机上已部署（ACI-0162，`TESTED`）
 
 源码树：`/opt/clinic-os`（compose：`infra/docker/compose.cloud-test.yml`）。

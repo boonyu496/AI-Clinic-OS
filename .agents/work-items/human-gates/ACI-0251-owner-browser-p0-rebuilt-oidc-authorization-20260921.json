@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0251-REBUILT-OIDC-BROWSER-P0-20260921",
+  "work_item_id": "ACI-0251",
+  "approval_type": "OWNER_RUNTIME_WALKTHROUGH_RESUME_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-21T13:55:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "接受 ACI-0254 的 VR-025402 独立复核结论，保持 GO_LIVE_WITHHELD。另授权在合成临床测试主机上执行浏览器 P0 走查；不得 push、改 DNS、开放公网端口、修改 Nginx、重建 Integration 或使用真实患者数据。",
+  "recording_clerk": "antigravity@host",
+  "scope": "After ACI-0254 acceptance and keeping GO_LIVE_WITHHELD, resume ACI-0251 through workstation loopback/SSH tunnel to synthetic clinical test host (82.156.85.60) using existing synthetic physician credentials and uniquely marked synthetic P0 records.",
+  "authorized_actions": [
+    "Read existing root-only synthetic physician credential file on clinical host without storing or printing secrets",
+    "Establish workstation loopback SSH tunnel (127.0.0.1:443/80/8080) and run isolated real Chrome browser session",
+    "Log in through Dex and MFA with existing synthetic physician account",
+    "Execute full P0 clinic flow: Quick Visit, formal note confirmation, formal diagnosis confirmation, prescription drafting and signing, dispensing verification and stock posting, billing creation and settlement, and explicit encounter completion",
+    "Record redacted statuses, identifier hashes and read-only reconciliation without clinical text, secrets, or traces",
+    "Close loopback SSH tunnel upon completion"
+  ],
+  "not_authorized": [
+    "No push to remote repositories",
+    "No DNS modifications",
+    "No opening public ports (80/443 must remain DROP)",
+    "No modifying Nginx configuration",
+    "No rebuilding Integration service",
+    "No real patient data or external identity queries",
+    "No force-click or direct API injection in place of explicit clinician UI",
+    "No claim of PRODUCTION-READY; GO_LIVE_WITHHELD remains active"
+  ],
+  "prerequisites": [
+    "ACI-0254 ACCEPTED with production OIDC Doctor Web package active at /opt/clinic-os/current",
+    "Integration 3d90d08 running with health/ready OK and ERP tunnel pong OK",
+    "Synthetic clinic scope ACTIVE and PLATFORM_VERIFIED"
+  ],
+  "final_acceptance_gate": "HIGH: stop at AWAITING_VALIDATION for non-implementer independent review."
+}

@@ -8282,3 +8282,20 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   3. 其余工作项见 NEXT-TASK-ROADMAP.md。
 - 建议技能：无特别需求
 
+
+## 2026-09-21 16:22 GMT+8 — cursor@host — ACI-0251 可见金色诊断条选择器并重跑完整 P0
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-21 16:22 GMT+8；`ACI-0251_FAIL_CLOSED_PRESCRIPTION_CATALOG / AWAITING_VALIDATION / GO_LIVE_WITHHELD`。已关闭工作站回环 SSH 转发并释放在岗锁。
+- 任务目标：按所有者授权调整浏览器走查选择器，定位可见金色诊断条，并重跑完整合成 P0。不得 push、改 DNS、开放公网、修改 Nginx、重建 Integration、force-click 隐藏控件或使用真实患者数据。
+- 完成结果：
+  1. 走查脚本改为点击可见 `button.v4-dx-golden-pill`；正式诊断签署 PASS（`POST /conditions` 200，可见「已医生签署确认」）；
+  2. 处方改走可见「前往手工开方（处方签署）」进入 L4「处方签署」页；`GET /v1/drugs` 200，药品建议列表无可见选项，在 `prescription_catalog_option` 失败关闭；
+  3. 未 force-click 隐藏「确认签署当前诊断」或隐藏 `<option>请选择</option>`；`prescription_draft` 仍为 0；
+  4. 对账：`staff_session` 10→18，病历草稿/修订 1→9；发药/库存/收费仍为 0。公网 80/443 DROP；Nginx 哈希未变。
+- 变更文件：新增人类门禁与本轮停止证据；更新 ACI-0251 工单/交接/AgentOutput、HANDOFF-INDEX、路线图、合成主机清单、`output/playwright/aci-0251/secret-safe-p0.cjs`、`AI-ONDUTY.md`、`AI-HANDOFF.md`。未改产品源码、未 commit、未 push。
+- 实际检查：远端 live/ready/Dex/ERP pong/公网 DROP；真实 Chrome 走查 PARTIAL_PASS 后 FAIL_CLOSED；Postgres 只读对账见上。治理校验在收尾执行。
+- 数据归属/权限/审计/临床安全影响：仅合成作用域新增会话、患者确认、Encounter、正式病历与正式诊断；未签方、未发药、未收费；无真实患者、无秘密落盘。
+- 阻塞或剩余风险：诊所药品目录对 P0 检索词无可见建议项；完整 P0 未打通；独立复核与最终验收未做；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：由非 `cursor@host` 独立复核。若需更换检索词或补齐合成药品目录，须项目所有者另行授权。禁止未经授权 push、DNS、公网端口、Nginx 改写、Integration 重建或 force-click 隐藏控件。
+- 建议技能：独立复核协议；随后若授权目录对齐再用 Playwright secret-safe。
