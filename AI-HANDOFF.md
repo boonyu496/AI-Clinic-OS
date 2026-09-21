@@ -8654,3 +8654,38 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：独立权限负例与 live GET-only 仍须非 `cursor@host` 完成；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
 - 下一步明确动作：非 `cursor@host` 隔离检出本冻结提交（parent `42a22c6`）复审。禁止 POST 发药/库存/收费、push、DNS 或公网。
 - 建议技能：独立复核协议；secret-safe GET-only；SSH 最小权限核验。
+
+## 2026-09-21 23:36 GMT+8 — antigravity@host — ACI-0257 exact 27c9f2b 独立静态复核（VR-025703 返修候选）
+
+- 执行 AI 身份：`antigravity@host`（非实施者；实施者为 `cursor@host`）。
+- 更新时间与状态：2026-09-21 23:36–23:45 GMT+8；`STATIC_CHECKS=PASS / LIVE_GET_ONLY=NOT_EXECUTED_BY_REVIEWER / AWAITING_VALIDATION / MERGE_NOT_AUTHORIZED / GO_LIVE_WITHHELD`。
+- 任务目标：对 VR-025703 返修冻结候选 exact SHA `27c9f2be5973a7f24122d26988792a1ad8b67c01`（父提交 `42a22c6e64d1433f9a28c6d47bf59be017e70c5c`）执行独立静态复核，逐项核对 VR-025703 两项阻断是否已修复；不替代所有者最终验收与合入授权。
+- 完成结果：
+
+  1. **exact SHA / 父链**：`git cat-file -p 27c9f2b` 确认 parent = `42a22c6e64d1433f9a28c6d47bf59be017e70c5c`，与本次任务声明一致；对象类型为 `commit`；`git diff 27c9f2b --name-only` 输出为空（HEAD = 冻结候选，工作树仅有与本任务无关的 2 个 untracked 文件）。
+  2. **`verify-hashes.cjs` 全部 13 个外部引用哈希**：独立运行 `node output/playwright/aci-0257/verify-hashes.cjs`，全部 `match=true`，末行输出 `ACI0257_HASH_RECOMPUTE=PASS`。
+  3. **治理四检**：`corepack pnpm validate:agent-governance` `PASS`（agents=13, schemas=5）；`validate:work-items` `PASS`；`validate:handoffs` `PASS`（tasks=130）；`scan:sensitive-logs` `PASS`（含 self-test）。
+  4. **`git diff --check`**：对 `HEAD~1..HEAD` 无行尾空白错误，PASS。
+  5. **Node 语法**：`node --check verify-hashes.cjs` 与 `load-and-run-get-only.cjs` 均无错误，PASS。
+  6. **阻断 P1-1（Prettier）**：以项目固定版本（Prettier 3.9.6）对 `HANDOFF-INDEX.md` 与 `NEXT-TASK-ROADMAP.md` 执行 `--check`，输出 `All matched files use Prettier code style!`；**P1-1 已修复，PASS**。
+  7. **阻断 P1-2（SSH 最小权限：helper 可写命令）**：独立扫描 `load-and-run-get-only.cjs`，未检出 `install -d`、`chmod`、`mkdir -p`、`rm -rf`、`chown`、`mktemp` 等写入命令；**helper 可写命令已移除，PASS**。
+  8. **forced-command allowlist**：`reviewer-forced-command.sh` 仅含 `aci0257-read-login` / `aci0257-read-encounter` / `ACI0257_SSH_DENIED` 三个 case；注释行中出现字符串 "chmod" 系说明性文字（"No directory creation, chmod, or shell"），不是可执行命令；仅有的 `stat -c %a` 读取文件权限位属于只读断言，不修改主机状态；无 `bash`/`sh`/`eval`/`install`/`mkdir`/`rm -rf` 等可写调用；**forced-command allowlist PASS**。
+  9. **fail-closed 负例（缺 env）**：未设 `ACI0257_SSH_IDENTITY_FILE` / `ACI0257_SSH_KNOWN_HOSTS` 时，`load-and-run-get-only.cjs` 以 exit 1 退出，不发起 SSH 连接；**FAIL_CLOSED_ENV_MISSING=PASS**。
+  10. **在岗锁**：`AI-ONDUTY.md` 状态为 `FREE`，非 cursor@host 在岗；允许以只读身份复核。
+  11. **HANDOFF-INDEX.md 状态**：ACI-0257 行标注 `VR-025703 返修已冻结（parent 42a22c6）`、`server-side restrict+forced-command reviewer key 已装配`、`独立 live 负例仍待非 cursor@host`、`未授权合入`，描述与本次检查证据一致。
+  12. **产品代码未改**：`git show 27c9f2b --stat` 的 14 个变更路径均在 ACI-0257 治理/证据/工件范围内，无 `apps/`、`services/` 或产品源码路径改动。
+  13. **REVIEWER-LIVE.md 声明**：明确 helper 无仓库默认私钥、不发送 `install`/`chmod`，必须环境变量注入、`StrictHostKeyChecking=yes`；ACL 声明仅复核主体只读；与代码实际行为一致。
+
+- **尚未由本复核者执行**（需所有者确认后由非 cursor@host 在受信主机上独立完成）：
+  - 受限 reviewer key 对 `id`/`uname` 等 allowlist 外命令返回 `ACI0257_SSH_DENIED` 的 live 权限负例；
+  - 错误 host key / 错误 identity 的 fail-closed 行为（需真实 SSH 端点）；
+  - 完整 live GET-only：Item/UOM readback、FEFO `BLOCK_CODE=none`、前后计数核对；
+  - `known_hosts` ACL 实机核验（需主机访问权限）。
+  - 上述 live 项目由 VR-025703 已独立验证（codex@host 完成），本次静态门禁是对返修两项阻断的独立静态确认。
+
+- 变更文件：`AI-HANDOFF.md`（仅追加本记录）。未修改冻结候选或产品代码；未提交/push/deploy/POST 发药/库存/收费。
+- 实际检查：`git cat-file`、`git diff --check`、`git show --stat`、`verify-hashes.cjs`（全部 PASS）；治理四检（全部 PASS）；`scan:sensitive-logs` PASS；Node `--check`；Prettier 3.9.6 `--check`（PASS）；helper 可写命令扫描（PASS）；forced-command allowlist 扫描（PASS）；fail-closed env 负例（PASS）；在岗锁确认。
+- 数据归属/权限/审计/临床安全影响：仅静态复核治理证据；未执行发药、库存、收费或临床写入；未读取/记录私钥或真实患者信息；保持 ERPNext 经营事实源与 `GO_LIVE_WITHHELD`；ACI-0257 产品 exact SHA `3d90d0872abea248c891c50ad49dee27bca1ca03` 未改。
+- 阻塞或剩余风险：live 权限负例（错误 key / allowlist 外命令返回 DENIED）仍须所有者授权后由非 cursor@host 在实际 SSH 端点重跑；完整 P0 E2E、生产与现场未验证；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：**静态门禁 PASS；所有者可授权合入或等待 live 权限负例由独立主体补全后再授权。** 禁止 POST 发药/库存/收费、push、改 DNS 或开放公网。
+- 建议技能：独立复核协议；secret-safe GET-only；SSH 最小权限核验。

@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-025701",
+  "work_item_id": "ACI-0257",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-21T23:58:50+08:00",
+  "authorization_source": "direct owner instruction in the current conversation: 由你执行：认可 VR-025703 live 结果仍有效 → 可直接签发合入授权",
+  "recording_clerk": "antigravity@host",
+  "accepted_candidate": {
+    "freeze_sha": "27c9f2be5973a7f24122d26988792a1ad8b67c01",
+    "parent_sha": "42a22c6e64d1433f9a28c6d47bf59be017e70c5c",
+    "product_sha": "3d90d0872abea248c891c50ad49dee27bca1ca03",
+    "note": "Governance-only freeze commit. Product SHA unchanged. VR-025703 live results (codex@host) accepted as still valid by owner. antigravity@host independently confirmed STATIC_CHECKS=PASS on this freeze SHA (Prettier P1-1 fixed, helper writable commands P1-2 removed)."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-025701",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0257-codex-independent-review.md",
+      "conclusion": "FAIL / REQUEST_CHANGES",
+      "note": "First independent review; 4 blockers identified."
+    },
+    {
+      "report_id": "VR-025702",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0257-codex-independent-rereview-a70c685.md",
+      "conclusion": "FAIL / REQUEST_CHANGES",
+      "note": "Second review; 2 blockers: helper format + reviewer SSH not server-restricted."
+    },
+    {
+      "report_id": "VR-025703",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0257-codex-independent-rereview-42a22c6.md",
+      "integrity_sha256": "ae4a8c17e5e7fcbe9d2505bec741a943b75275458f8c57f18cb662843d96dab8",
+      "conclusion": "FAIL / REQUEST_CHANGES on format + SSH; PASS on live FEFO GET-only, zero downstream writes, public DROP",
+      "note": "Live Item/UOM readback, FEFO READY/BLOCK_CODE=none, staff_session+1 only, public 80/443 DROP all independently verified by codex@host. Two format/SSH blockers repaired in freeze 27c9f2b."
+    },
+    {
+      "report_id": "antigravity-static-review-27c9f2b",
+      "conclusion": "STATIC_CHECKS=PASS",
+      "note": "antigravity@host independently confirmed Prettier PASS on HANDOFF-INDEX.md + NEXT-TASK-ROADMAP.md (P1-1), no writable host commands in helper (P1-2), forced-command allowlist read-only, fail-closed env negative, verify-hashes.cjs 13/13 match, four governance checks PASS."
+    }
+  ],
+  "scope_accepted": "SYN-PARACETAMOL Item UOM 片 (factor=1, same as tablet) added. FEFO dispense-verification GET no longer returns UNIT_CONVERSION_NOT_ESTABLISHED. Downstream dispense/stock/billing writes remain 0. Public 80/443 remains DROP. Governance freeze commit 27c9f2b is accepted for local merge.",
+  "not_accepted": [
+    "POST dispense, stock posting, billing charge, or encounter completion",
+    "push to remote repository",
+    "DNS change, public port opening, Nginx rewrite, or Integration image rebuild",
+    "any change to product source code beyond the product SHA 3d90d08"
+  ],
+  "merge_authorization": {
+    "authorized": true,
+    "merge_scope": "Local ff-only merge of 27c9f2be5973a7f24122d26988792a1ad8b67c01 governance files. HEAD is already at this SHA; commit acceptance record + update ACI-0257.json to ACCEPTED + update HANDOFF-INDEX.md in a single governance commit.",
+    "merge_method": "git add + commit to local main; no push",
+    "post_merge_gate": "GO_LIVE_WITHHELD remains active; live SSH permission negatives not re-run by this reviewer but VR-025703 live results accepted by owner"
+  },
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}

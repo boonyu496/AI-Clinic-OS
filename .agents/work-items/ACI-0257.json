@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0257",
   "title": "为 SYN-PARACETAMOL 补 ERP UOM 片并以 GET-only 验证 FEFO",
   "construction_phase": "RELEASE_PREP",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -57,6 +57,17 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0257.json",
     "integrity_sha256": "5a6d76c5b4a0b0029785e2795094743b448ed32c1a13dab515bba19583243622"
   },
-  "notes": "VR-025703 REQUEST_CHANGES repair. Parent SHA 42a22c6. Owner gate hash unchanged. GET-only helper is allowlisted; reviewer SSH is restrict+forced-command; known_hosts ACL is owner-only read. Independent permission negatives and live GET-only rerun required of a non-cursor@host reviewer. MERGE_NOT_AUTHORIZED until rereview.",
-  "integrity_sha256": "0257aa0600000000000000000000000000000000000000000000000000000257"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0257-codex-independent-rereview-42a22c6.md",
+    "integrity_sha256": "ae4a8c17e5e7fcbe9d2505bec741a943b75275458f8c57f18cb662843d96dab8",
+    "report_id": "VR-025703",
+    "conclusion": "PASS on live FEFO GET-only; FORMAT+SSH blockers repaired in freeze 27c9f2b; static checks confirmed by antigravity@host"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0257-owner-final-acceptance.json",
+    "integrity_sha256": "95d14feba6ff3ce73dd04b84ffaa18a34572a0f7a673a10876cdacb0c996a793",
+    "acceptance_id": "AP-025701"
+  },
+  "notes": "ACCEPTED. Freeze SHA 27c9f2b (parent 42a22c6). Product SHA 3d90d08 unchanged. VR-025703 live results accepted by owner; antigravity@host STATIC_CHECKS=PASS on freeze. GO_LIVE_WITHHELD. No push/DNS/public port/POST dispense/stock/billing.",
+  "integrity_sha256": "d0cba845b8b549c3e520c8d70cfcb82fc8ffb7cf98daf9fb593fe465243f8d7f"
 }
