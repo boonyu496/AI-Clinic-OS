@@ -1,0 +1,71 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0254",
+  "title": "在 exact SHA 3d90d08 注入既有生产 OIDC 并重打包切换 Doctor Web",
+  "construction_phase": "RELEASE_PREP",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "doctor-workspace",
+  "objective": "按 VR-025102 最小修复边界，用 n3-loopback-20260920 已验证的生产 VITE_STAFF_OIDC_* 编译期环境，从 exact SHA 3d90d0872abea248c891c50ad49dee27bca1ca03 重新构建 Doctor Web 静态包并受控切换临床测试主机 current。",
+  "non_goals": [
+    "不修改产品源码或 OIDC 策略",
+    "不混用 n3-loopback 旧 JS",
+    "不运行时注入前端配置、不改 Nginx 配置",
+    "不执行浏览器 P0、不提交口令/TOTP、不写入 Patient/Encounter",
+    "不 push、不改 DNS、不开公网、不重建 Integration"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "output/playwright/aci-0254/**"
+  ],
+  "forbidden_actions": [
+    "禁止修改 apps/doctor-web 源码",
+    "禁止混用旧静态 JS 或运行时注入 OIDC",
+    "禁止浏览器 P0 与任何临床/经营写入",
+    "禁止 DNS、公网 80/443、push、ERP 映射改写、实施者自验收"
+  ],
+  "acceptance_criteria": [
+    "新静态包含生产 issuer/client/authorization/token/redirect",
+    "病历保存/确认动作仍可见（visit-action-bar visually-hidden 为 0）",
+    "回环 HTTPS 与 Dex discovery 仍为 HTTP 200",
+    "公网 80/443 保持 DROP",
+    "未认证登录壳出现员工安全登录，且未提交凭据",
+    "停在 AWAITING_VALIDATION 交非 cursor@host 复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "reviewer.independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0254-owner-oidc-static-rebuild-authorization.json",
+    "integrity_sha256": "d89707f24a23d01f14e9d0c3da81f2ebc14600e2d0a8847b9d3f596332b62b2d"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0254.json",
+    "integrity_sha256": "11f79e4fa985d9f7645a09d3525c228eb5e403b7a1412983a3d9e320d86c0601"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0254.json",
+    "integrity_sha256": "d7e3609e7739abe71d36ab59c79ee6f4d4819a30646600f32e4e7122ffbd6c08"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0254-copilot-independent-review-3d90d08.json",
+    "integrity_sha256": "0254020000000000000000000000000000000000000000000000000000002502"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0254-owner-final-acceptance.json",
+    "integrity_sha256": "a2f760a1930447282c066891bc019e035a8d974bb775cd47d998620e11904dc9"
+  },
+  "candidate_sha": "3d90d0872abea248c891c50ad49dee27bca1ca03",
+  "notes": "Owner accepted VR-025402 as AP-025401. This cursor@host session confirmed the same owner instruction without a second approval ID. ACCEPTED / GO_LIVE_WITHHELD. Browser P0 is a separate ACI-0251 authorization and is not covered by this slice.",
+  "integrity_sha256": "0254aa0400000000000000000000000000000000000000000000000000000254"
+}

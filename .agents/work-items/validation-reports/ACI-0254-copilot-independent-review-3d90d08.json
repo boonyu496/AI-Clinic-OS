@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-025402",
+  "work_item_id": "ACI-0254",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "EVIDENCE_REVIEW_ISOLATED_CHECKOUT_HASH_AND_GOVERNANCE",
+  "commit_or_tree_ref": "3d90d0872abea248c891c50ad49dee27bca1ca03",
+  "parent_commit": "87a12a021076874399016fddca33d9fd1b599586",
+  "isolation_worktree": "C:\\Temp\\clinic-aci0254-review-copilot-3d90d08",
+  "commands": [
+    "git worktree add --detach C:\\Temp\\clinic-aci0254-review-copilot-3d90d08 3d90d0872abea248c891c50ad49dee27bca1ca03",
+    "git rev-parse HEAD",
+    "git rev-parse HEAD^{tree}",
+    "git rev-parse HEAD^",
+    "git status --porcelain=v1 --untracked-files=all",
+    "git diff --check HEAD^ HEAD",
+    "Get-FileHash -Algorithm SHA256 (ACI-0254 evidence files and login-shell.cjs)",
+    "node --check output/playwright/aci-0254/login-shell.cjs",
+    "corepack pnpm validate:agent-governance",
+    "corepack pnpm validate:work-items",
+    "corepack pnpm validate:handoffs",
+    "git diff --check"
+  ],
+  "results": [
+    { "check": "exact SHA / tree / parent", "status": "PASS" },
+    { "check": "isolated clean worktree", "status": "PASS" },
+    { "check": "candidate diff check", "status": "PASS" },
+    { "check": "authorization and scope", "status": "PASS" },
+    { "check": "referenced evidence hashes", "status": "PASS" },
+    { "check": "login-shell helper syntax", "status": "PASS" },
+    { "check": "governance checks", "status": "PASS" }
+  ],
+  "coverage": [
+    "Exact SHA was independently checked in an isolated detached worktree.",
+    "Owner authorization was checked against the requested rebuild and current-switch boundary.",
+    "The external receipt was checked for OIDC strings, note-action visibility, health, Dex, public-port DROP, login shell and forbidden-action statements.",
+    "No browser P0, credential submission, patient write, DNS change, public-port opening, push or production-ready claim was accepted."
+  ],
+  "unverified_items": [
+    "Remote release directory was not independently re-hashed in this review.",
+    "Browser P0 and authenticated clinical workflow remain unauthorized and unverified.",
+    "This is not E2E-VERIFIED or PRODUCTION-READY."
+  ],
+  "conclusion": "PASS",
+  "overall_status": "PASS / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD",
+  "evidence_grade": "EXACT_SHA_ISOLATED_CHECKOUT_AND_EXTERNAL_RECEIPT_REVIEW",
+  "remediation_actions": [],
+  "remaining_risks": [
+    "REMOTE_RELEASE_HASH_NOT_INDEPENDENTLY_RECHECKED",
+    "NO_BROWSER_P0",
+    "GO_LIVE_WITHHELD",
+    "IMPLEMENTER_MUST_NOT_SELF_ACCEPT"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0254-copilot-independent-review-3d90d08.md",
+      "integrity_sha256": "81091bcfd403123889a6335bc692274c67a0e979cb62d385bb30558a0c1e3fdc"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0254-oidc-static-rebuild-switch.md",
+      "integrity_sha256": "0555cb5d7c40efb6475f211fd62276d1adbb7fdcbae424905021c5e32741ca61"
+    }
+  ],
+  "integrity_sha256": "0254020000000000000000000000000000000000000000000000000000002502"
+}

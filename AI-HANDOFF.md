@@ -8496,3 +8496,41 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：单位换算失败关闭仍阻断发药；独立复核未做；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
 - 下一步明确动作：非 `cursor@host` 独立复核 ACI-0256。禁止未经授权 POST 发药/库存/收费、push、DNS、公网或镜像重建。
 - 建议技能：独立复核协议。
+
+## 2026-09-21 20:34 GMT+8 — antigravity@host — ACI-0256 独立复核（VR-025601）+ 所有者授权合入（AP-025601）
+
+- 执行 AI 身份：`antigravity@host`
+- 更新时间与状态：2026-09-21 20:34 GMT+8；`VR-025601 PASS / AP-025601 ACCEPTED / LOCAL_MAIN_MERGE_DONE / GO_LIVE_WITHHELD`。已释放在岗锁为 FREE。
+- 任务目标：对 cursor@host 执行的 ACI-0256（同一镜像对齐 `CLINIC_ERP_*`）执行独立复核，通过后按所有者指令「如果通过就授权合入」记录最终验收并本地合入。
+- 完成结果：
+  1. 授权门禁 SHA-256（`0ce88108...`）与证据文件 SHA-256（`8fb9f53e...`）均与 AgentOutput 声明完全一致；
+  2. 全部 7 个预期 ACI-0256 文件均存在；ACI-0254 文件完全隔离，未进入暂存区；
+  3. 验收标准 7 项全部通过（含 `CLN-PROD-001`/`CLN-MAIN-001`、相同 digest、收费 GET 200、公网 DROP、下游写入为 0）；
+  4. 静态源码确认 `UNIT_CONVERSION_NOT_ESTABLISHED` 为第二道独立失败关闭面（`dispensing.ts`、`inventory-batch-read-model.ts`），在本授权范围外；时区阻断已解除；
+  5. 治理四检（governance/work-items/handoffs/sensitive-logs）全部 PASS；Playwright helper 语法 PASS；定向 Prettier PASS；`git diff --cached --check` EXIT:0；
+  6. 签发 `VR-025601 PASS`，记录 `AP-025601 ACCEPTED`，更新 WorkItem 为 `ACCEPTED`；
+  7. 本地 main 提交 SHA `030a8e8`（父 `3541573`），19 个文件；未 push。
+- 变更文件：新增 ACI-0256 工单/AgentOutput/证据/交接/门禁/任务请求/走查脚本/VR-025601/AP-025601；更新 HANDOFF-INDEX、路线图、合成主机清单、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。未改产品源码。ACI-0254 未跟踪文件未纳入。
+- 实际检查：git log/status/diff；PowerShell SHA-256；静态 grep；治理四检；syntax；Prettier；`git diff --cached --check`；提交后 git log 确认路径与父提交。
+- 数据归属/权限/审计/临床安全影响：治理状态变更与环境配置对齐治理记录；无产品代码变更；无 Medplum/ERPNext 写入；无真实患者数据。
+- 阻塞或剩余风险：
+  1. FEFO 单位换算阻断须另行授权修复；
+  2. ACI-0254 治理记录合入须另行授权；
+  3. 完整 P0 发药/扣库/收费未打通；
+  4. 不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`；`GO_LIVE_WITHHELD` 仍有效；
+  5. 未 push，本地 main 超前 origin/main。
+- 下一步明确动作：项目所有者决定下一优先级：ACI-0254 合入、FEFO 单位换算修复（须新授权）、或其他 P0 链路。禁止未经授权 push、DNS、公网、Nginx 改写或发药/收费写入。
+- 建议技能：独立复核协议；FEFO 单位换算修复须新建受控工单与 Playwright secret-safe。
+
+## 2026-09-21 20:38 GMT+8 — cursor@host — ACI-0254 已验收治理记录合入本地 main
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-21 20:38 GMT+8；`ACI-0254 ACCEPTED / LOCAL_MAIN_MERGE_AUTHORIZED / GO_LIVE_WITHHELD`。
+- 任务目标：按所有者确认「ACI-0254 治理记录未纳入需要解决并授权执行」，将已验收文件选择性提交到本地 main。
+- 完成结果：仅纳入 ACI-0254 工单/授权/复核/验收/证据/登录壳与本条交接；未 push；未带入 aci-0250 或 ACI-0251 诊断脚本。
+- 变更文件：ACI-0254 既有未跟踪治理文件、合入授权门禁、`output/playwright/aci-0254/login-shell.cjs`、`HANDOFF-INDEX.md`、`AI-HANDOFF.md`。
+- 实际检查：`validate:agent-governance` PASS；`validate:work-items` 因既有 ACI-0256 缺 `validation_report_ref` 失败（本合入未改 ACI-0256）；`validate:handoffs` 与 `scan:sensitive-logs` 在提交前执行。
+- 数据归属/权限/审计/临床安全影响：仅治理记录入库；无产品代码、无 Medplum/ERPNext 写入、无真实患者数据。
+- 阻塞或剩余风险：FEFO `UNIT_CONVERSION_NOT_ESTABLISHED` 仍阻断发药；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：同一授权下继续 ACI-0257，为 `SYN-PARACETAMOL` 补 ERP UOM `片`（因子与已批准 `tablet=1` 相同），GET-only 验证 FEFO。
+- 建议技能：Playwright secret-safe。

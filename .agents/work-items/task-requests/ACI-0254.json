@@ -1,0 +1,92 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0254a001-2009-4254-a254-000000000001",
+  "work_item_id": "ACI-0254",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "doctor-workspace",
+  "correlation_id": "0254a001-2009-4254-a254-000000000002",
+  "causation_id": "0254a001-2009-4254-a254-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0254-owner-oidc-static-rebuild-authorization.json",
+        "integrity_sha256": "d89707f24a23d01f14e9d0c3da81f2ebc14600e2d0a8847b9d3f596332b62b2d",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized the 3d90d08 Doctor Web production OIDC compile-time rebuild and current switch only."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "d89707f24a23d01f14e9d0c3da81f2ebc14600e2d0a8847b9d3f596332b62b2d"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0251-copilot-independent-review-3d90d08.md",
+      "integrity_sha256": "0ea04dc54cc3be10dce38eca387dc8caf3aea4cec09d848e3500b2c753bb70c8",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0254-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["external_receipt", "independent_review"]
+      }
+    ]
+  },
+  "objective": "Rebuild Doctor Web from exact SHA 3d90d08 with the existing production OIDC compile-time environment and switch the synthetic host current release without running browser P0.",
+  "non_goals": [
+    "No product source change",
+    "No browser P0",
+    "No DNS, public port, push or Integration rebuild"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "output/playwright/aci-0254/**"
+  ],
+  "forbidden_actions": [
+    "No secret in evidence",
+    "No real patient write",
+    "No mixed old JS or runtime OIDC injection",
+    "No browser P0"
+  ],
+  "inputs": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0254-owner-oidc-static-rebuild-authorization.json",
+      "integrity_sha256": "d89707f24a23d01f14e9d0c3da81f2ebc14600e2d0a8847b9d3f596332b62b2d",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "Redacted rebuild and switch evidence",
+    "AWAITING_VALIDATION status"
+  ],
+  "acceptance_criteria": [
+    "Baked production OIDC strings exist in the new static package",
+    "Note actions remain visible",
+    "Loopback HTTPS and Dex remain 200",
+    "Login shell shows 员工安全登录 without credentials",
+    "Implementation stops at AWAITING_VALIDATION"
+  ],
+  "fallback": "On SHA mismatch, public-port opening, mixed old JS, credential submission or need for Nginx rewrite, stop and keep GO_LIVE_WITHHELD.",
+  "integrity_sha256": "ac55152df99a470f2736e013c40383d5c382611994b1c2a6623bf594ff6963d4"
+}

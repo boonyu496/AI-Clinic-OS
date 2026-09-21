@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0254-LOCAL-MAIN-MERGE-20260921",
+  "work_item_id": "ACI-0254",
+  "approval_type": "OWNER_LOCAL_MAIN_MERGE_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-21T20:35:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "确认 ACI-0254 治理记录未纳入需要解决，并授权执行",
+  "recording_clerk": "cursor@host",
+  "scope": "Selectively commit the already accepted ACI-0254 governance, evidence, independent review and login-shell files to local main. Do not push, deploy, rewrite Nginx, rebuild Integration, or mix unrelated playwright dumps.",
+  "authorized_actions": [
+    "Record this owner merge authorization",
+    "Stage only ACI-0254 work-item files and output/playwright/aci-0254/**",
+    "Commit to local main with GO_LIVE_WITHHELD preserved"
+  ],
+  "not_authorized": [
+    "No push to remote repositories",
+    "No DNS, public 80/443, Nginx rewrite or Integration rebuild",
+    "No product source changes",
+    "No real patient data",
+    "No mixing output/playwright/aci-0250 or aci-0251 diagnose scripts",
+    "No PRODUCTION-READY or E2E-VERIFIED claim"
+  ],
+  "prerequisites": [
+    "VR-025402 PASS",
+    "AP-025401 ACCEPTED",
+    "ACI-0254 WorkItem already ACCEPTED"
+  ],
+  "final_acceptance_gate": "HIGH: this commits already-accepted governance evidence only."
+}

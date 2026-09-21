@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0254-OIDC-STATIC-REBUILD-3D90D08-20260921",
+  "work_item_id": "ACI-0254",
+  "approval_type": "OWNER_STATIC_REBUILD_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-21T12:49:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "授权在 exact SHA 3d90d08 上注入既有生产 OIDC 编译期环境、重新构建 Doctor Web 并受控切换，不包含浏览器 P0",
+  "recording_clerk": "cursor@host",
+  "scope": "Rebuild Doctor Web from exact SHA 3d90d0872abea248c891c50ad49dee27bca1ca03 using the already verified n3-loopback-20260920 production VITE_STAFF_OIDC_* compile-time values, then switch /opt/clinic-os/current on the synthetic clinical host only.",
+  "authorized_actions": [
+    "Build Doctor Web from exact SHA 3d90d08 with the existing production OIDC compile-time environment",
+    "Upload a new static release and atomically switch /opt/clinic-os/current",
+    "nginx -t and reload without changing Nginx configuration",
+    "Verify baked OIDC strings, note-action visibility, loopback HTTPS, Dex discovery and public-port DROP",
+    "Optionally inspect the unauthenticated login shell for 员工安全登录 without submitting credentials"
+  ],
+  "not_authorized": [
+    "No browser P0 walkthrough, Dex password, TOTP, session, Patient or Encounter write",
+    "No product source change, mixed old JS, runtime frontend config injection or OIDC policy change",
+    "No Nginx listen/config rewrite, DNS change, public 80/443 opening, push, merge or production-readiness claim",
+    "No Integration container rebuild, ERP mapping change or identity/TOTP rotation"
+  ],
+  "prerequisites": [
+    "VR-025102 FAIL / REQUEST_CHANGES",
+    "ACI-0253 exact SHA 3d90d08 remains the deployed Integration baseline"
+  ],
+  "final_acceptance_gate": "HIGH: stop at AWAITING_VALIDATION for a non-cursor@host independent review."
+}

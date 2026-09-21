@@ -1,0 +1,116 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0254a010-0921-4254-a254-202609211300",
+  "work_item_id": "ACI-0254",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "doctor-workspace",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0254a001-2009-4254-a254-000000000002",
+  "causation_id": "0254a001-2009-4254-a254-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0254-owner-oidc-static-rebuild-authorization.json",
+        "integrity_sha256": "d89707f24a23d01f14e9d0c3da81f2ebc14600e2d0a8847b9d3f596332b62b2d",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized the 3d90d08 Doctor Web production OIDC compile-time rebuild and current switch only."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "d89707f24a23d01f14e9d0c3da81f2ebc14600e2d0a8847b9d3f596332b62b2d"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0254-oidc-static-rebuild-switch.md",
+      "integrity_sha256": "0555cb5d7c40efb6475f211fd62276d1adbb7fdcbae424905021c5e32741ca61",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Redacted rebuild, hash, switch, health and unauthenticated login-shell evidence. No credentials."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0254-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["external_receipt", "independent_review"]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "Doctor Web was rebuilt from exact SHA 3d90d0872abea248c891c50ad49dee27bca1ca03 with the already verified production VITE_STAFF_OIDC_* compile-time values and switched to /opt/clinic-os/releases/aci0254-3d90d08-oidc-20260921. The new bundle contains issuer/client/authorization/token/redirect, keeps note-action strings visible, and the unauthenticated login shell shows 员工安全登录 without credentials. Integration image, Nginx config, DNS and public ports were not changed. Browser P0 was not run. Stop at AWAITING_VALIDATION; GO_LIVE_WITHHELD.",
+  "artifacts": [
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0254-oidc-static-rebuild-switch.md",
+      "integrity_sha256": "0555cb5d7c40efb6475f211fd62276d1adbb7fdcbae424905021c5e32741ca61",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://output/playwright/aci-0254/login-shell.cjs",
+      "integrity_sha256": "c58c076790897597376195d157613444e8d535b1472b9323e8571266e78e4c28",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": ["DoctorWebProductionOidcCompileTimeBundle@ACI-0254"],
+  "risk_and_fallback": "Keep GO_LIVE_WITHHELD. Roll back with ln -sfn /opt/clinic-os/releases/aci0253-3d90d08-20260921 /opt/clinic-os/current if the new bundle regresses. Do not mix n3 JS, inject runtime frontend config, rewrite Nginx, or treat this as E2E-VERIFIED or PRODUCTION-READY. Browser P0 requires a separate owner authorization after non-cursor@host review.",
+  "handoff": {
+    "next_agents": ["verification-release", "orchestrator"],
+    "acceptance_conditions": [
+      "a reviewer who is not cursor@host independently verifies baked OIDC hashes, current symlink, health checks and the unauthenticated login shell",
+      "browser P0 remains unauthorized until a separate owner gate"
+    ],
+    "blocked_by": [
+      "implementer self-acceptance is forbidden",
+      "browser P0, push, DNS and public 80/443 remain unauthorized"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0254-owner-oidc-static-rebuild-authorization.json",
+        "integrity_sha256": "d89707f24a23d01f14e9d0c3da81f2ebc14600e2d0a8847b9d3f596332b62b2d",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner granted the static rebuild and current switch only; independent review and browser P0 remain outstanding."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "0254aa0800000000000000000000000000000000000000000000000000000254",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/reviewer-independent",
+      "integrity_sha256": "0254aa0900000000000000000000000000000000000000000000000000000254",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "0254aa1000000000000000000000000000000000000000000000000000000254",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "be34f31404d71a2d4414dd1003dcee51f7c618a7972145d5fab7cf0dabec474f"
+}
