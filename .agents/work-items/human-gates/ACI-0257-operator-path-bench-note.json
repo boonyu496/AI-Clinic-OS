@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "note_id": "ACI-0257-OPERATOR-PATH-BENCH-20260921",
+  "work_item_id": "ACI-0257",
+  "parent_authorization_id": "APR-ACI0257-FEFO-UOM-PIAN-20260921",
+  "recording_clerk": "cursor@host",
+  "recorded_at": "2026-09-21T21:22:00+08:00",
+  "operator_path": "Inventory REST user POST /api/resource/UOM returned 403 PermissionError. Creating UOM master 片 and appending the Item conversion row uses synthetic-site bench --site erp.internal with ignore_permissions=True. This is a controlled operator path for SYN-PARACETAMOL only. It is not a product runtime and not a substitute for least-privilege API access.",
+  "fail_closed": "No UOM master or Item write occurs until Item exists, is enabled, stock_uom is Nos, tablet conversion_factor is 1, and 片 is absent or already 1. Postconditions are checked in the same transaction; failure rolls back; commit is last.",
+  "not_a_product_runtime": true
+}

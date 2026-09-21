@@ -1,0 +1,103 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-025701",
+  "work_item_id": "ACI-0257",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "STATIC_GOVERNANCE_WITH_LIVE_READ_BLOCKED",
+  "commit_or_tree_ref": "UNFROZEN_WORKING_TREE_AT_e31cf5bfedbe435c10a25eadc17efe50ec87b1d7",
+  "commands": [
+    "SHA-256 verification of authorization, evidence, TaskRequest, AgentOutput and GET-only helper",
+    "validate:agent-governance",
+    "validate:work-items",
+    "validate:handoffs",
+    "check-sensitive-logs --self-test and formal scan",
+    "node --check output/playwright/aci-0257/load-and-run-get-only.cjs",
+    "bash -n on five ACI-0257 shell scripts",
+    "Python AST parse of bench-add-pian-uom.py",
+    "targeted Prettier --check",
+    "git diff --check",
+    "SSH strict-host-key read-only probe attempt"
+  ],
+  "results": [
+    {
+      "command": "Authorization and implementation evidence SHA-256",
+      "status": "PASS",
+      "detail": "Authorization 56c9d7b6... and evidence 9cc18628... match declared values."
+    },
+    {
+      "command": "TaskRequest, AgentOutput and GET-only helper SHA-256",
+      "status": "FAIL",
+      "detail": "All three external references use placeholder hashes and mismatch the actual files."
+    },
+    {
+      "command": "Candidate fixation",
+      "status": "FAIL",
+      "detail": "ACI-0257 exists only in the shared dirty worktree; no exact candidate SHA and parent SHA were supplied."
+    },
+    {
+      "command": "Bench fail-closed review",
+      "status": "FAIL",
+      "detail": "Global UOM creation precedes tablet/item precondition checks; commit precedes stock_uom postcondition handling."
+    },
+    {
+      "command": "Governance validation",
+      "status": "FAIL",
+      "detail": "Agent governance PASS, but work-item and handoff checks fail on pre-existing ACI-0256 acceptance-state inconsistencies."
+    },
+    {
+      "command": "Sensitive log scan and syntax checks",
+      "status": "PASS",
+      "detail": "Sensitive scan, JSON parse, Node syntax, bash -n, Python AST and git diff --check pass."
+    },
+    {
+      "command": "Targeted Prettier",
+      "status": "FAIL",
+      "detail": "ACI-0257 evidence, HANDOFF-INDEX and NEXT-TASK-ROADMAP require formatting."
+    },
+    {
+      "command": "Independent live GET-only verification",
+      "status": "BLOCKED",
+      "detail": "The documented private key is absent and the current port-22 host key is not in the trusted inventory; strict host-key verification was not bypassed."
+    }
+  ],
+  "coverage": [
+    "Owner authorization and evidence-file integrity",
+    "Candidate file syntax and sensitive-data boundary",
+    "External reference hash consistency",
+    "Fail-closed ordering and transaction handling in the operator script",
+    "Repository governance and formatting gates"
+  ],
+  "unverified_items": [
+    "Current live ERP Item/UOM state was not independently read back.",
+    "GET-only FEFO response and zero downstream writes were not independently rerun.",
+    "No dispense, stock posting, billing, payment or encounter completion was executed.",
+    "No complete P0 E2E, production or site validation was performed.",
+    "GO_LIVE_WITHHELD remains active."
+  ],
+  "conclusion": "FAIL",
+  "decision": "REQUEST_CHANGES",
+  "merge_authorized": false,
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0257-codex-independent-review.md",
+      "integrity_sha256": "65855e731e212e1b7947b460781bfa36451e88c26dcc6d72a1faae7800f197f9"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0257-owner-fefo-uom-authorization.json",
+      "integrity_sha256": "56c9d7b6e63dd6438c5f9883b8ddab433d0bdad0e62d1de0a3c12d7dd15c3fc3"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0257-fefo-uom-pian.md",
+      "integrity_sha256": "9cc18628119ab1146823875598b670d2c0c9bae36f66ed7cdef4ac3a294668a"
+    }
+  ],
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}

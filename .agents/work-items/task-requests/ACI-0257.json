@@ -1,0 +1,96 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0257a001-2026-4257-a257-000000000001",
+  "work_item_id": "ACI-0257",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "doctor-workspace",
+  "correlation_id": "0257a001-2026-4257-a257-000000000002",
+  "causation_id": "0257a001-2026-4257-a257-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0257-owner-fefo-uom-authorization.json",
+        "integrity_sha256": "56c9d7b6e63dd6438c5f9883b8ddab433d0bdad0e62d1de0a3c12d7dd15c3fc3",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized adding SYN-PARACETAMOL Item UOM 片 with the already-present tablet conversion_factor 1, then GET-only FEFO verification."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "56c9d7b6e63dd6438c5f9883b8ddab433d0bdad0e62d1de0a3c12d7dd15c3fc3"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0256-clinic-erp-scope-alignment.md",
+      "integrity_sha256": "8fb9f53e0a2fe321d88211df16bfc56e4c1944c65c1dc48e951a7a7dc02aef50",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Prior GET-only FEFO failed closed on UNIT_CONVERSION_NOT_ESTABLISHED with requestedUnit 片."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0257-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["external_receipt", "independent_review"]
+      }
+    ]
+  },
+  "objective": "Add Item-scoped UOM 片 on existing SYN-PARACETAMOL using the already-present tablet conversion_factor 1, then GET-only verify FEFO is no longer UNIT_CONVERSION_NOT_ESTABLISHED.",
+  "non_goals": [
+    "No invented global 盒/板/片 ratio",
+    "No stock_uom change, new SKU, product-code change, or Integration rebuild",
+    "No POST dispense, stock, billing or encounter completion",
+    "No DNS, public port, Nginx rewrite or push"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "output/playwright/aci-0257/**"
+  ],
+  "forbidden_actions": [
+    "No secret in evidence",
+    "No real patient write",
+    "No Integration image rebuild",
+    "No implementer self-acceptance"
+  ],
+  "inputs": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0257-owner-fefo-uom-authorization.json",
+      "integrity_sha256": "56c9d7b6e63dd6438c5f9883b8ddab433d0bdad0e62d1de0a3c12d7dd15c3fc3",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "Redacted SYN-PARACETAMOL UOM evidence",
+    "GET-only FEFO result",
+    "AWAITING_VALIDATION status"
+  ],
+  "acceptance_criteria": [
+    "SYN-PARACETAMOL Item UOM includes 片 with conversion_factor 1 matching existing tablet",
+    "stock_uom is unchanged",
+    "GET dispense-verification is not UNIT_CONVERSION_NOT_ESTABLISHED",
+    "No POST dispense, stock or billing writes",
+    "Public 80/443 remain DROP",
+    "Implementation stops at AWAITING_VALIDATION"
+  ],
+  "fallback": "If tablet conversion_factor is missing or not 1, stop without adding 片. Keep GO_LIVE_WITHHELD.",
+  "integrity_sha256": "0257aa0100000000000000000000000000000000000000000000000000000257"
+}

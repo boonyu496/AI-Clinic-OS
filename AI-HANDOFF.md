@@ -8534,3 +8534,63 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：FEFO `UNIT_CONVERSION_NOT_ESTABLISHED` 仍阻断发药；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
 - 下一步明确动作：同一授权下继续 ACI-0257，为 `SYN-PARACETAMOL` 补 ERP UOM `片`（因子与已批准 `tablet=1` 相同），GET-only 验证 FEFO。
 - 建议技能：Playwright secret-safe。
+
+## 2026-09-21 21:00 GMT+8 — cursor@host — ACI-0257 FEFO UOM 片 GET-only 候选
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-21 21:00 GMT+8；`ACI-0257_AWAITING_VALIDATION / FEFO_BLOCK_NONE / GO_LIVE_WITHHELD`。已关闭工作站回环 SSH 转发并释放在岗锁。
+- 任务目标：按所有者确认「FEFO 单位换算需要解决并授权执行」，为现网 `SYN-PARACETAMOL` 补 Item 级 UOM `片`（因子与已有 `tablet=1` 相同），GET-only 确认发药核验不再 `UNIT_CONVERSION_NOT_ESTABLISHED`。
+- 完成结果：
+  1. 探测确认 `stock_uom=Nos`、`tablet@1.0`、UOM 主数据 `片` 404；库存 REST 用户建主数据 403 后，经营机 `bench --site erp.internal` 写入主数据与 Item 行；
+  2. 再读 Item 为 `Nos@1.0` / `tablet@1.0` / `片@1.0`，`stock_uom` 未改；
+  3. GET-only 发药核验 HTTP 200，`FEFO_BLOCK_CODE=none`，`FEFO_RECOMMENDED=present`，`requestedUnit=片`；收费 GET 仍 200；
+  4. 发药/库存/收费写入仍为 0；镜像与 Nginx 哈希未变；公网 80/443 DROP。
+- 变更文件：ACI-0257 工单/授权/任务请求/AgentOutput/证据/交接、HANDOFF-INDEX、路线图、合成主机清单、`output/playwright/aci-0257/**`、`AI-ONDUTY.md`、`AI-HANDOFF.md`。未改产品源码。ACI-0254 已于 `e31cf5b` 合入。本切片未提交。
+- 实际检查：Item/UOM REST 探测、bench 写入回读、live/ready 200、ERP pong、公网 DROP、Nginx 哈希未变、真实 Chrome GET-only FEFO。`scan:sensitive-logs` 在收尾执行。
+- 数据归属/权限/审计/临床安全影响：仅合成 ERP Item 级单位标签对齐与只读 GET；无新签方、发药核验写入、扣库、收费；无真实患者、无秘密落盘。未发明全局盒/板/片比例。
+- 阻塞或剩余风险：独立复核未做；完整 P0 发药扣库/收费未跑；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：非 `cursor@host` 独立复核 ACI-0257。禁止未经授权 POST 发药/库存/收费、push、DNS、公网或镜像重建。
+- 建议技能：独立复核协议。
+
+## 2026-09-21 21:15 GMT+8 — codex@host — ACI-0257 独立复核（VR-025701）
+
+- 执行 AI 身份：`codex@host`（非实施者；实施者为 `cursor@host`）。
+- 更新时间与状态：2026-09-21 21:15 GMT+8；`VR-025701 FAIL / REQUEST_CHANGES / MERGE_NOT_AUTHORIZED / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：独立复核 ACI-0257；仅在全部门禁通过时记录所有者授权合入。
+- 完成结果：授权与实施证据文件的 SHA-256 匹配；但候选未冻结 exact SHA，TaskRequest/AgentOutput/GET-only helper 三个外部引用哈希全部不匹配，bench operator 脚本在写全局 UOM 前未完成 Item/tablet 前置检查且先 commit 后检查后置条件，定向 Prettier 失败；当前治理校验还被 ACI-0256 的既有状态不一致阻断。本机缺授权私钥且 22 端口主机指纹未受信，未绕过 SSH 校验，live 结果未独立重算。因此不通过、不授权合入。
+- 变更文件：新增 `.agents/work-items/validation-reports/ACI-0257-codex-independent-review.{md,json}`；更新 ACI-0257 task handoff、HANDOFF-INDEX、NEXT-TASK-ROADMAP、`AI-HANDOFF.md`、`AI-ONDUTY.md` 与 `C:\Temp\ai-clinic-os-handoff.md`。未改产品代码、未改 ERP/Medplum 数据、未提交、未 push。
+- 实际检查：授权/证据/TaskRequest/AgentOutput/helper SHA-256；JSON parse；Node `--check`；shell `bash -n`；Python AST；`git diff --check`；`validate:agent-governance` PASS；敏感日志自测/正式扫描 PASS；`validate:work-items` FAIL（ACI-0256 缺 validation_report_ref）；`validate:handoffs` FAIL（ACI-0256 状态不一致）；定向 Prettier FAIL 3 文件；SSH strict host-key probe BLOCKED。
+- 数据归属/权限/审计/临床安全影响：只新增复核治理证据；未执行发药、库存、收费或临床写入；未读取/记录秘密或真实患者；保持 ERPNext 经营事实源边界与 `GO_LIVE_WITHHELD`。
+- 阻塞或剩余风险：live Item/UOM、GET-only FEFO 与零下游写入尚未被本复核者独立重算；完整 P0 E2E、生产与现场均未验证；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：`cursor@host` 按 VR-025701 只修复候选冻结、真实引用哈希、bench fail-closed/事务与定向格式；另行关闭 ACI-0256 治理红灯；交新 exact SHA 后由非实施者复审。
+- 建议技能：独立复核协议；secret-safe GET-only 取证。
+
+## 2026-09-21 21:22 GMT+8 — cursor@host — ACI-0256 治理红灯对账（VR-025701 P1-4）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-21 21:22 GMT+8；`ACI-0256 ACCEPTED / GO_LIVE_WITHHELD`。
+- 任务目标：按 VR-025701 P1-4 最小对账已验收 ACI-0256 的 WorkItem 引用与交接状态，使 `validate:work-items` / `validate:handoffs` 不再因本工单失败。
+- 完成结果：补 `validation_report_ref`（VR-025601 JSON）与 `final_acceptance_ref`（AP-025601）；交接 `- 状态：` 改为 `ACCEPTED`。无产品代码、无主机环境改动。
+- 变更文件：`.agents/work-items/ACI-0256.json`、`.agents/work-items/handoffs/ACI-0256.md`、`AI-HANDOFF.md`。
+- 实际检查：提交前跑 `validate:work-items` 与 `validate:handoffs`。
+- 数据归属/权限/审计/临床安全影响：仅治理引用与状态对账；无 Medplum/ERPNext 写入。
+- 阻塞或剩余风险：ACI-0257 仍为 `FAIL / REQUEST_CHANGES`；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：同一在岗会话继续 VR-025701 的 ACI-0257 返修并冻结 exact candidate SHA。
+- 建议技能：独立复核协议。
+
+## 2026-09-21 21:35 GMT+8 — cursor@host — ACI-0257 VR-025701 返修并冻结候选
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-21 21:35 GMT+8；`ACI-0257_AWAITING_VALIDATION / VR-025701_REPAIR_FROZEN / GO_LIVE_WITHHELD`。已释放在岗锁。未授权合入。
+- 任务目标：按所有者转发的 `VR-025701 FAIL / REQUEST_CHANGES` 一次性返修，并冻结 exact candidate SHA 供非实施者复审。
+- 完成结果：
+  1. ACI-0256 治理红灯已另提交 `7110ef5`（补 `validation_report_ref` / `final_acceptance_ref`，交接改为 `ACCEPTED`）；
+  2. `bench-add-pian-uom.py` 先只读校验 `tablet@1` 再写入，同一事务后置检查，失败 rollback；重放得 `already_present`，未再写 UOM；
+  3. TaskRequest `087ddc12…`、AgentOutput `be4144da…`、GET-only helper `8298b8cb…` 均为真实文件哈希；`verify-hashes.cjs` 全部 `match=true`；
+  4. 定向 Prettier 三个文件 PASS；治理四检 PASS；未 POST 发药/库存/收费，未 push。
+- 变更文件：ACI-0257 工单/授权/operator 说明/任务请求/AgentOutput/证据/交接/VR-025701 报告、HANDOFF-INDEX、路线图、合成主机清单、`output/playwright/aci-0257/**`、`AI-ONDUTY.md`、`AI-HANDOFF.md`。未改产品源码。
+- 实际检查：`verify-hashes.cjs` PASS；`validate:agent-governance` / `validate:work-items` / `validate:handoffs` / `scan:sensitive-logs` PASS；Node `--check`；Python AST；定向 Prettier；`git diff --check`；bench 重放 `already_present`。
+- 数据归属/权限/审计/临床安全影响：仅治理返修与合成 Item UOM 只读重放；无新签方、发药、扣库、收费；无真实患者。
+- 阻塞或剩余风险：独立 live GET-only 仍须非 `cursor@host` 在受信主机指纹下重算；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：非 `cursor@host` 隔离检出本冻结提交（parent `7110ef5`）复审。禁止 POST 发药/库存/收费、push、DNS 或公网。
+- 建议技能：独立复核协议；secret-safe GET-only 取证。

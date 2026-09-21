@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0257-FEFO-UOM-PIAN-20260921",
+  "work_item_id": "ACI-0257",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-21T20:35:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "确认 FEFO 单位换算 UNIT_CONVERSION_NOT_ESTABLISHED 需要解决，并授权执行",
+  "recording_clerk": "cursor@host",
+  "scope": "On the synthetic ERP Item SYN-PARACETAMOL only, add the Chinese UOM label 片 with the same conversion_factor already present for tablet. GET-only verify FEFO no longer fails closed on UNIT_CONVERSION_NOT_ESTABLISHED. Do not invent a new packaging ratio, change stock_uom, create a SKU, rebuild Integration, or POST dispense/stock/billing.",
+  "authorized_actions": [
+    "Read SYN-PARACETAMOL stock_uom and Item UOM rows",
+    "Ensure Frappe UOM master 片 exists if missing",
+    "Add Item UOM 片 only when tablet already exists with conversion_factor 1",
+    "GET-only verify dispense-verification FEFO is no longer UNIT_CONVERSION_NOT_ESTABLISHED",
+    "Record redacted evidence and stop at AWAITING_VALIDATION"
+  ],
+  "not_authorized": [
+    "No invented global 盒/板/片 ratio",
+    "No stock_uom change, new SKU, product-code change, or Integration rebuild",
+    "No POST dispense, stock posting, billing charge, payment, or encounter completion",
+    "No DNS, public 80/443, Nginx rewrite, or push",
+    "No real patient data",
+    "No PRODUCTION-READY or E2E-VERIFIED claim; GO_LIVE_WITHHELD remains active",
+    "No implementer self-acceptance"
+  ],
+  "prerequisites": [
+    "ACI-0256 CLINIC_ERP_* alignment accepted via AP-025601",
+    "Owner instruction confirming FEFO unit conversion must be solved and authorizing execution",
+    "Existing SYN-PARACETAMOL tablet conversion_factor remains 1"
+  ],
+  "final_acceptance_gate": "HIGH: stop at AWAITING_VALIDATION for a non-cursor@host independent review."
+}

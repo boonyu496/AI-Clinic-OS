@@ -1,0 +1,62 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0257",
+  "title": "为 SYN-PARACETAMOL 补 ERP UOM 片并以 GET-only 验证 FEFO",
+  "construction_phase": "RELEASE_PREP",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "doctor-workspace",
+  "objective": "按所有者授权，仅在现网 SYN-PARACETAMOL 上补 Item 级 UOM 片，因子与已存在的 tablet=1 相同，然后 GET-only 确认发药核验不再因 UNIT_CONVERSION_NOT_ESTABLISHED 失败关闭。",
+  "non_goals": [
+    "不发明全局盒/板/片比例",
+    "不改 stock_uom、不新建 SKU、不改产品代码、不重建 Integration",
+    "不 POST 发药、库存过账、收费或结束接诊",
+    "不改 Nginx、DNS、公网端口，不 push"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "output/playwright/aci-0257/**"
+  ],
+  "forbidden_actions": [
+    "禁止发明包装比例或改 stock_uom",
+    "禁止 POST 发药/库存/收费写入",
+    "禁止 DNS、公网 80/443、Nginx 改写、push",
+    "禁止秘密或真实患者进入证据",
+    "禁止实施者自验收"
+  ],
+  "acceptance_criteria": [
+    "SYN-PARACETAMOL 含 UOM 片且 conversion_factor 与现有 tablet 同为 1",
+    "stock_uom 未改",
+    "GET dispense-verification 不再返回 UNIT_CONVERSION_NOT_ESTABLISHED",
+    "发药/库存/收费写入仍为 0",
+    "公网 80/443 保持 DROP",
+    "停在 AWAITING_VALIDATION 交非 cursor@host 复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "reviewer.independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0257-owner-fefo-uom-authorization.json",
+    "integrity_sha256": "56c9d7b6e63dd6438c5f9883b8ddab433d0bdad0e62d1de0a3c12d7dd15c3fc3"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0257.json",
+    "integrity_sha256": "087ddc12a57b9b66c7cd8dca2e5b6bdae2391650f37c05793b73e226369ab9e0"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0257.json",
+    "integrity_sha256": "be4144da59a9f252538b0ace02ddbb176598d6bf060f51f9077f616c83af047f"
+  },
+  "notes": "VR-025701 REQUEST_CHANGES repair. Parent SHA 7110ef5. Owner gate hash unchanged. Bench operator path recorded separately. Independent live GET-only rerun is still required of a non-cursor@host reviewer. MERGE_NOT_AUTHORIZED until rereview.",
+  "integrity_sha256": "0257aa0600000000000000000000000000000000000000000000000000000257"
+}

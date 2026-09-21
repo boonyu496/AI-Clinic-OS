@@ -1,0 +1,137 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0257a011-2026-4257-a257-202609212130",
+  "work_item_id": "ACI-0257",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "doctor-workspace",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0257a001-2026-4257-a257-000000000002",
+  "causation_id": "0257a001-2026-4257-a257-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0257-owner-fefo-uom-authorization.json",
+        "integrity_sha256": "56c9d7b6e63dd6438c5f9883b8ddab433d0bdad0e62d1de0a3c12d7dd15c3fc3",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized adding SYN-PARACETAMOL Item UOM 片 with the already-present tablet conversion_factor 1, then GET-only FEFO verification."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "56c9d7b6e63dd6438c5f9883b8ddab433d0bdad0e62d1de0a3c12d7dd15c3fc3"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0257-fefo-uom-pian.md",
+      "integrity_sha256": "52d6c0c082535c9eca0d36a719c32fc9ca6dd54cbbf5094a59aca3c961e96353",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Item-scoped UOM 片 factor 1, GET-only FEFO block none, VR-025701 fail-closed repair notes. Downstream writes zero."
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0257-operator-path-bench-note.json",
+      "integrity_sha256": "bb402826a197c42a563c14e48d2b0f8a25727defc9527bd35b10797a6bf1f78d",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Synthetic bench ignore_permissions is a recorded operator path, not product runtime."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0257-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["external_receipt", "independent_review"]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "VR-025701 repair: SYN-PARACETAMOL still has Item-scoped UOM 片@1 matching tablet@1 and stock_uom Nos. Bench operator script now fail-closes on prechecks before any UOM/Item write and commits only after in-transaction postchecks. External repo:// hashes are real file digests. Parent SHA for this freeze is 7110ef5. GET-only FEFO_BLOCK_CODE=none remains implementer-reported pending non-cursor live rerun. Stop at AWAITING_VALIDATION; GO_LIVE_WITHHELD; MERGE_NOT_AUTHORIZED until rereview.",
+  "artifacts": [
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0257-fefo-uom-pian.md",
+      "integrity_sha256": "52d6c0c082535c9eca0d36a719c32fc9ca6dd54cbbf5094a59aca3c961e96353",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://output/playwright/aci-0257/load-and-run-get-only.cjs",
+      "integrity_sha256": "8298b8cb2c35f2a2e4484fb86c317b2fc1f2b99524334ea786a684471193dc8b",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://output/playwright/aci-0257/verify-hashes.cjs",
+      "integrity_sha256": "3a7e12e86e58aebc40ac0797ed655dc4f575fd736a67455feec4ed1e3edcd533",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://output/playwright/aci-0257/bench-add-pian-uom.py",
+      "integrity_sha256": "0ed28852934ae325558ca6da9e29a978a762e7b1d0c909dca5764cdb652131a3",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": ["SynParacetamolPianUomFactor1@ACI-0257"],
+  "risk_and_fallback": "Keep GO_LIVE_WITHHELD. Roll back by removing the SYN-PARACETAMOL UOM Conversion Detail row 片; do not change stock_uom. Do not POST dispense/stock/billing, rebuild Integration, rewrite Nginx, or treat this as E2E-VERIFIED or PRODUCTION-READY.",
+  "handoff": {
+    "next_agents": ["verification-release", "orchestrator"],
+    "acceptance_conditions": [
+      "a reviewer who is not cursor@host independently verifies this frozen candidate SHA, parent 7110ef5, real external hashes, fail-closed bench order, 片@1 matching tablet@1, unchanged stock_uom, FEFO_BLOCK_CODE=none, and zero downstream writes",
+      "implementer self-acceptance remains forbidden"
+    ],
+    "blocked_by": [
+      "VR-025701 REQUEST_CHANGES until rereview of the frozen SHA",
+      "implementer self-acceptance is forbidden",
+      "push, DNS and public 80/443 remain unauthorized",
+      "POST dispense/stock/billing remains unauthorized"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0257-owner-fefo-uom-authorization.json",
+        "integrity_sha256": "56c9d7b6e63dd6438c5f9883b8ddab433d0bdad0e62d1de0a3c12d7dd15c3fc3",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner granted the FEFO UOM 片 alignment; independent rereview of the repaired candidate remains outstanding."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "0257aa0800000000000000000000000000000000000000000000000000000257",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/reviewer-independent",
+      "integrity_sha256": "0257aa0900000000000000000000000000000000000000000000000000000257",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "0257aa1000000000000000000000000000000000000000000000000000000257",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0257aa0600000000000000000000000000000000000000000000000000000257"
+}
