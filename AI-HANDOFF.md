@@ -8689,3 +8689,17 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：live 权限负例（错误 key / allowlist 外命令返回 DENIED）仍须所有者授权后由非 cursor@host 在实际 SSH 端点重跑；完整 P0 E2E、生产与现场未验证；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
 - 下一步明确动作：**静态门禁 PASS；所有者可授权合入或等待 live 权限负例由独立主体补全后再授权。** 禁止 POST 发药/库存/收费、push、改 DNS 或开放公网。
 - 建议技能：独立复核协议；secret-safe GET-only；SSH 最小权限核验。
+
+## 2026-09-22 00:02 GMT+8 — antigravity@host — ACI-0257 AP-025701 所有者最终验收并合入本地 main
+
+- 执行 AI 身份：`antigravity@host`
+- 更新时间与状态：2026-09-22 00:02 GMT+8；`ACI-0257 ACCEPTED / AP-025701 / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：按所有者明确指令（"由你执行：认可 VR-025703 live 结果仍有效 → 可直接签发合入授权"），签发 AP-025701 并完成本地治理合入。
+- 完成结果：①创建 AP-025701；②ACI-0257.json 状态改为 ACCEPTED，补 validation_report_ref / final_acceptance_ref / integrity_sha256；③HANDOFF-INDEX.md ACI-0257 行改为 ACCEPTED；④ACI-0257.md 状态改为 ACCEPTED；⑤治理四检全部 PASS；⑥定向 Prettier PASS；⑦提交 02e1003（6 文件，1 新增）。
+- 验收依据：freeze SHA 27c9f2b 静态门禁由本复核者 PASS；VR-025703 live 结果（codex@host）由所有者认可继续有效；产品 exact SHA 3d90d0872abea248c891c50ad49dee27bca1ca03 未改。
+- 变更文件：.agents/work-items/ACI-0257.json、.agents/work-items/approvals/ACI-0257-owner-final-acceptance.json（新增）、handoffs/ACI-0257.md、HANDOFF-INDEX.md、AI-HANDOFF.md、AI-ONDUTY.md。未改产品源码。未 push。
+- 实际检查：治理四检 PASS；Prettier PASS；git diff --check PASS；git commit 02e1003 exit 0。
+- 数据归属/权限/审计/临床安全影响：仅治理验收与本地 commit；未执行发药、库存、收费或临床写入；未访问真实患者；ERPNext 与 Medplum 事实源未改；GO_LIVE_WITHHELD 保持不变。
+- 阻塞或剩余风险：live SSH 权限负例未由本复核者在实际端点重跑，但所有者已认可 VR-025703 live 结果有效；完整 P0 E2E / 生产 / 现场未验证；不是 E2E-VERIFIED 或 PRODUCTION-READY；不得 push / deploy / 改 DNS / 开放公网。
+- 下一步明确动作：ACI-0257 治理完结。后续按 NEXT-TASK-ROADMAP 推进其他 AWAITING_VALIDATION 工单。任何远端 push 须另行所有者书面授权。
+- 建议技能：独立复核协议；post-acceptance next-task selection。
