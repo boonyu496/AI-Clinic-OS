@@ -8060,3 +8060,26 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 数据归属/权限/审计/临床安全影响：未写入 Patient/Encounter、病历、处方、收费、发药或库存；未扩张权限，ERP 写入映射继续失败关闭。
 - 下一步明确动作：项目所有者另行授权封装精确文件集合为新 exact SHA，再由既非 `codex@host` 也非 `cursor@host` 的复核者在干净隔离检出中正式复核；之后另行授权部署和浏览器 P0 重跑。
 - 建议技能：独立复核协议、Playwright secret-safe 浏览器自动化。
+
+## 2026-09-21 11:42 GMT+8 — cursor@host — 生产上线助手只读导航
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-21 11:42 GMT+8；`READ_ONLY_ASSESSMENT / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：按生产上线助手只读启动协议核查当前权威状态链，只给项目所有者一个最早未关闭的下一动作。
+- 完成结果：确认 ACI-0253 产品 exact SHA `3d90d0872abea248c891c50ad49dee27bca1ca03` 已经 VR-025301 独立复核、AP-025301 所有者验收并在本地 main 祖先中；HEAD `9a86144` 仅多治理记录，产品文件与 `3d90d08` 一致。临床测试主机仍部署 `44fc8be`。ACI-0251 仍为 `AWAITING_VALIDATION`（VR-025101 FAIL / REQUEST_CHANGES）。当前最早未关闭动作是项目所有者单独授权将该 exact SHA 受控部署到临床测试主机合成环境。
+- 变更文件：仅 `AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md` 协作记录；未改产品代码、运行配置、工单状态或外部系统。
+- 实际检查：读取生产上线助手、`AI-ONDUTY.md`、`AI-HANDOFF.md`、临时交接、`docs/README.md`、历史汇总评估、当前路线图、ACI-0251/0253 WorkItem、VR-025101、AP-025301、部署记录；核对 Git HEAD `9a86144a09842562ac3789d5391fe5afafac79bc`、`origin/main` 超前 75、工作树仅 ACI-0251 证据与 `output/` 未跟踪。未运行测试，因本次仅做只读治理核查。
+- 数据归属/权限/审计/临床安全影响：无业务数据读写；Medplum/FHIR 与 ERPNext 数据归属不变；未触碰身份、资格、TOTP、审计、患者、处方、收费、库存或正式医疗行为。
+- 阻塞或剩余风险：现网仍是旧 UI，浏览器 P0 会再次卡在隐藏病历动作；ERP UUID 映射差异仍须失败关闭；共享工作树有 ACI-0251 未提交证据，不得 reset/clean；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：项目所有者仅授权将 exact SHA `3d90d0872abea248c891c50ad49dee27bca1ca03` 受控部署到临床测试主机合成环境；继续禁止真实患者、push、DNS、公网 80/443、ERP 映射改写，以及在部署前恢复浏览器 P0。
+- 建议技能：生产上线助手、生产部署独立验证流程。
+
+## 2026-09-21 11:50 GMT+8 — copilot@host — ACI-0253 受控部署完成
+
+- 执行 AI 身份：`copilot@host`；状态：`DEPLOYED_SYNTHETIC_HOST / HEALTH_VERIFIED / GO_LIVE_WITHHELD`。
+- 任务目标：按所有者授权，将 exact SHA `3d90d0872abea248c891c50ad49dee27bca1ca03` 部署到临床测试主机合成环境。
+- 完成结果：Integration 镜像 `clinic-os/production-integration:3d90d08@sha256:01a8cfaf5ab2042f3cc6e28b2ff85da60aa299e3ac4edc75a5be50c06d0f70da` 已运行；Doctor Web release `/opt/clinic-os/releases/aci0253-3d90d08-20260921` 已切换；live/ready 与 HTTPS 回环均 HTTP 200。
+- 证据与影响：部署证据见 `.agents/work-items/evidence/ACI-0253-clinical-host-deploy-3d90d08.md`；未 push、未改 DNS、未开放公网端口、未修改 ERP 映射，未重跑真实浏览器或写入临床数据。
+- 阻塞或剩余风险：ACI-0251 浏览器 P0 仍未复跑；真实 PostgreSQL/ERP 交错与生产启用未验证；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：释放在岗锁，等待非实施者独立复核部署证据；后续浏览器 P0 只能经另行所有者授权。
+- 建议技能：部署后独立复核、Playwright secret-safe 浏览器自动化。
