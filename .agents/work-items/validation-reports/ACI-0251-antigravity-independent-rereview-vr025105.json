@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-025107",
+  "work_item_id": "ACI-0251",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "STATIC_GOVERNANCE",
+  "commit_or_tree_ref": "55dc9d02c55238232bf9e56ee6b18873cef45103 (parent c41db1856fe2861d4ad1807224ca468f5e659508; deployed product 3d90d0872abea248c891c50ad49dee27bca1ca03)",
+  "predecessor_report": "VR-025106 (codex@host, 2026-09-21 19:15-19:25 +08:00)",
+  "commands": [
+    "git cat-file / git log: exact SHA, parent, commit message",
+    "git diff --name-only: 16 changed-path verification vs AgentOutput declaration",
+    "git diff --check: whitespace and conflict marker check",
+    "SHA-256 verification of rework receipts, rework authorization gate, catalog-rx review JSON",
+    "Cross-reference: receipt hashes vs codex report hashes (catalog, mapping, audit, encounter, patient, FEFO block, billing error)",
+    "Static source grep: INVENTORY_CLINIC_TIMEZONE_NOT_ESTABLISHED and CLINIC_ERP_MAPPING_SCOPE_MISMATCH as distinct code paths",
+    "validate:agent-governance, validate:work-items, validate:handoffs, scan:sensitive-logs",
+    "Playwright helper node --check syntax",
+    "Targeted Prettier on 8 candidate governance files"
+  ],
+  "results": [
+    {
+      "command": "exact candidate SHA, parent, commit message",
+      "status": "PASS",
+      "detail": "55dc9d02 exists as commit; parent c41db18 confirmed; no divergence"
+    },
+    {
+      "command": "16 changed-path diff vs AgentOutput declaration",
+      "status": "PASS",
+      "detail": "git diff --name-only exact match; git diff --check EXIT:0"
+    },
+    {
+      "command": "SHA-256 integrity for rework receipts, authorization gate, catalog-rx JSON",
+      "status": "PASS",
+      "detail": "All three hashes match declared values exactly"
+    },
+    {
+      "command": "Receipt vs codex cross-reference (8 identifier hashes)",
+      "status": "PASS",
+      "detail": "catalog/mapping/audit/encounter/patient hashes and FEFO/billing codes all consistent"
+    },
+    {
+      "command": "Static fail-closed surface independence (FEFO vs billing)",
+      "status": "PASS",
+      "detail": "dispensing.ts:306,373 (FEFO, HTTP 200) and durable-erp-billing-provider.ts:379 (billing, HTTP 403) are distinct code paths"
+    },
+    {
+      "command": "validate:agent-governance, validate:work-items, validate:handoffs, scan:sensitive-logs",
+      "status": "PASS",
+      "detail": "agents=13 schemas=5; work-items PASS; tasks=128; sensitive-log PASS"
+    },
+    {
+      "command": "Playwright helper syntax and Prettier",
+      "status": "PASS",
+      "detail": "node --check PASS on 2 helpers; prettier --check PASS on 8 governance files"
+    }
+  ],
+  "coverage": [
+    "Exact governance candidate verified: SHA, parent, commit, 16 changed-paths, whitespace.",
+    "Artifact integrity chain: rework receipts, authorization gate, and catalog-rx predecessor report hashes all match.",
+    "Receipt-to-codex cross-reference: catalog row, mapping row, 2 audit events, encounter and patient hashes for SIGNED row 3, FEFO block code, and billing error code are mutually consistent.",
+    "Static source confirms FEFO and billing are two independent fail-closed surfaces with distinct error codes, HTTP status codes, and source files.",
+    "Governance four-check (governance, work-items, handoffs, sensitive-logs) PASS; helper syntax PASS; targeted Prettier PASS.",
+    "Runtime evidence (PostgreSQL read-only recompute, Chrome GET-only replay, Integration full Vitest, typecheck) delegated to VR-025106 (codex@host) and not independently repeated in this review."
+  ],
+  "unverified_items": [
+    "Runtime PostgreSQL recomputation not independently repeated (delegated to VR-025106).",
+    "Real Chrome GET-only FEFO/billing replay not independently repeated (delegated to VR-025106).",
+    "Integration full Vitest (1437 tests) and typechecks not independently repeated (delegated to VR-025106).",
+    "CLINIC_ERP_TENANT_ID / CLINIC_ERP_CLINIC_ID were not aligned; no Integration rebuild.",
+    "FEFO stopped before ERP batch, warehouse, expiry and unit-conversion reads.",
+    "Dispense verification, stock posting, billing, payment and encounter completion not executed.",
+    "This is not complete P0 E2E verification, not PRODUCTION-READY; GO_LIVE_WITHHELD remains active.",
+    "Current-scope project-owner final acceptance remains outstanding; AP-025101 is previous-scope only."
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0251-antigravity-independent-rereview-vr025105.md",
+      "integrity_sha256": "b56c652019d7c224070063d7558194f4180f7deab3b44bf44d69015d93e51398"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0251-vr025105-rework-receipts.md",
+      "integrity_sha256": "2d7fdd36f50f5f23ca27922ebb6792f2a20b9ca0a186fc8a129b3fe32bb95e43"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0251-codex-independent-rereview-vr025105.md",
+      "predecessor_note": "VR-025106 runtime evidence accepted as prior independent review"
+    }
+  ],
+  "integrity_sha256": "b56c652019d7c224070063d7558194f4180f7deab3b44bf44d69015d93e51398"
+}

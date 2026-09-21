@@ -3,14 +3,14 @@
 status: FREE
 principal: none
 claimed_at: null
-last_activity_at: 2026-09-21T19:10:00+08:00
-released_at: 2026-09-21T19:10:00+08:00
+last_activity_at: 2026-09-21T20:10:00+08:00
+released_at: 2026-09-21T20:10:00+08:00
 current_task: none
 allowed_paths: none
-initial_sha: c41db1856fe2861d4ad1807224ca468f5e659508
+initial_sha: 55dc9d02c55238232bf9e56ee6b18873cef45103
 result_sha: null
 takeover_note: none
-result_pointer: AI-HANDOFF.md — 2026-09-21 19:10 GMT+8 cursor@host ACI-0251 VR-025105 rework
-remaining_risks: GO_LIVE_WITHHELD; independent review of new candidate outstanding; CLINIC_ERP_* alignment and dispense/billing writes still require a new owner gate; no push/DNS/public 80/443/Nginx rewrite/Integration rebuild
-next_action: Independent non-cursor@host review of the ACI-0251 candidate (parent c41db18) using the run-bound receipts. Do not align CLINIC_ERP_* without a new owner gate.
-next_claimable_task: Independent review of ACI-0251 VR-025105 rework candidate
+result_pointer: AI-HANDOFF.md — 2026-09-21 20:10 GMT+8 cursor@host ACI-0251 AP-025102 local merge
+remaining_risks: GO_LIVE_WITHHELD; CLINIC_ERP_* alignment and dispense/billing still require a new owner gate; no push/DNS/public 80/443/Nginx rewrite/Integration rebuild
+next_action: If CLINIC_ERP_* alignment, P0 dispense/billing continuation, push or ACI-0254 merge is desired, create a separate authorization.
+next_claimable_task: owner-authorized CLINIC_ERP_* alignment, ACI-0254 governance merge, or another roadmap item

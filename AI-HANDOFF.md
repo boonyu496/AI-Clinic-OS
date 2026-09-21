@@ -8410,3 +8410,42 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：独立复核未做；对齐 `CLINIC_ERP_*` 与续跑发药/收费仍须新授权；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
 - 下一步明确动作：非 `cursor@host` 在干净 detached worktree 复核本 candidate（parent `c41db18`）。禁止未经授权 push、DNS、公网、Nginx 改写、Integration 重建或对齐 `CLINIC_ERP_*`。
 - 建议技能：独立复核协议。
+
+## 2026-09-21 20:06 GMT+8 — antigravity@host — ACI-0251 VR-025105 返修独立复核（VR-025107）
+
+- 执行 AI 身份：`antigravity@host`
+- 更新时间与状态：2026-09-21 20:06 GMT+8；`VR-025107 PASS / VALIDATED_CANDIDATE / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD`。已释放在岗锁为 FREE。
+- 任务目标：接替 `codex@host`，对 cursor@host 的 VR-025105 返修成果（candidate `55dc9d02`，parent `c41db18`）执行治理层独立复核，不做实机重运行。
+- 完成结果：
+  1. Exact candidate commit 存在，SHA/parent/changed-paths（16 条）与 AgentOutput 声明完全一致；`git diff --check` EXIT:0；
+  2. 三个关键文件 SHA-256（收据 `2d7fdd36...`、授权门禁 `339d298f...`、前序 catalog-rx JSON `c473da1c...`）全部与引用一致；
+  3. 收据 ↔ codex 报告交叉比对：目录/映射/审计/encounter/patient 哈希及 FEFO block code、billing error code 全部一致（8 项）；
+  4. 静态源码确认 `INVENTORY_CLINIC_TIMEZONE_NOT_ESTABLISHED`（`dispensing.ts`）与 `CLINIC_ERP_MAPPING_SCOPE_MISMATCH`（`durable-erp-billing-provider.ts`）为两条独立失败关闭面；
+  5. 治理四检（agent-governance/work-items/handoffs/sensitive-logs）全部 PASS；Playwright helper 语法 PASS；定向 Prettier PASS。
+- 变更文件：新增 `VR-025107` Markdown 与 JSON；更新 `AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。未改产品源码、未改主机、未 commit、未 push。
+- 实际检查：git cat-file/log/diff；PowerShell SHA-256；收据与报告交叉比对；静态 grep；脚本语法；治理脚本；定向 Prettier。
+- 数据归属/权限/审计/临床安全影响：只读治理复核；未访问真实患者；未写 Medplum/ERPNext；未改密钥/Nginx/DNS/公网端口/容器/`CLINIC_ERP_*`。
+- 阻塞或剩余风险：
+  1. 最终验收待 `project_owner@ai-clinic-os` 审阅 `VR-025107`；
+  2. 运行时证据（PostgreSQL 重算、Chrome GET-only、Integration 全量 Vitest）已由 `VR-025106`（codex）完成，本轮不重复；
+  3. 对齐 `CLINIC_ERP_*` 与续跑发药/收费须新授权；
+  4. 不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`；`GO_LIVE_WITHHELD` 仍有效。
+- 下一步明确动作：`project_owner@ai-clinic-os` 审阅 `VR-025107` 并决定是否接受 candidate `55dc9d02` 的当前轮验收。对齐 `CLINIC_ERP_*` 与续跑须新建授权与独立复核链。禁止未经授权 push、DNS、公网、Nginx 改写或 Integration 重建。
+- 建议技能：独立复核协议；续跑时使用 Playwright secret-safe（须另行授权）。
+
+## 2026-09-21 20:10 GMT+8 — cursor@host — ACI-0251 VR-025107 通过后所有者最终验收并本地合入
+
+- 执行 AI 身份：`cursor@host`（记录项目所有者决定）
+- 更新时间与状态：2026-09-21 20:10 GMT+8；`AP-025102 ACCEPTED / ACI-0251 ACCEPTED / LOCAL_MAIN_MERGE_AUTHORIZED / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：核验 `VR-025107` 为 PASS 后，按所有者「如果 VR-025107 通过复核就进行授权合入」记录最终验收，并把本轮独立复核与验收治理记录提交到本地 main。
+- 完成结果：
+  1. 确认 `VR-025107` 裁决为 `PASS / VALIDATED_CANDIDATE / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD`；前序 `VR-025106` 亦为 PASS；
+  2. 新增 `AP-025102`，接受 candidate `55dc9d02c55238232bf9e56ee6b18873cef45103`（parent `c41db18`）；
+  3. WorkItem 置为 `ACCEPTED`；`AP-025101` 保持 previous-scope；
+  4. 仅选择性提交 ACI-0251 复核/验收文件，不带入 ACI-0254 未跟踪内容；未 push。
+- 变更文件：AP-025102、VR-025106/VR-025107、合入授权门禁、ACI-0251 工单/交接、HANDOFF-INDEX、路线图、合成主机清单、`AI-ONDUTY.md`、`AI-HANDOFF.md`。未改产品源码。
+- 实际检查：治理三检、敏感日志扫描、Prettier、`git diff --check`；提交后核对路径与无关未跟踪文件保留。
+- 数据归属/权限/审计/临床安全影响：治理状态变更；无产品代码、无 Medplum/ERPNext 写入、无真实患者数据。
+- 阻塞或剩余风险：发药/扣库/收费未打通；对齐 `CLINIC_ERP_*` 须新授权；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：若需对齐 `CLINIC_ERP_*`、续跑发药/收费、push 或合入 ACI-0254，分别建立新授权。
+- 建议技能：独立复核协议；续跑时 Playwright secret-safe。

@@ -113,6 +113,8 @@ ssh -i "C:\Users\陈雨\Downloads\os.pem" -p 22 -o IdentitiesOnly=yes root@154.8
 
 2026-09-21 `cursor@host`：按「返修：ACI-0251」处理 `VR-025105`。只读重算窗内目录/映射审计/3 条 SIGNED；GET-only 捕获 FEFO `INVENTORY_CLINIC_TIMEZONE_NOT_ESTABLISHED`（HTTP 200）与收费 403 `CLINIC_ERP_MAPPING_SCOPE_MISMATCH` 为两条失败关闭面。未对齐 `CLINIC_ERP_*`，未 POST 发药/库存/收费。AP-025101 仅覆盖上一阶段目录为空停止。**不是** `E2E-VERIFIED`，结论保持 `GO_LIVE_WITHHELD`。
 
+2026-09-21 `cursor@host`：`VR-025107` PASS 后按所有者授权合入。`AP-025102` 接受 candidate `55dc9d02`（parent `c41db18`）的目录/映射/正式签方失败关闭里程碑。未 push、未对齐 `CLINIC_ERP_*`、未开放公网。**不是** `E2E-VERIFIED`，结论保持 `GO_LIVE_WITHHELD`。
+
 ## 临床机上已部署（ACI-0162，`TESTED`）
 
 源码树：`/opt/clinic-os`（compose：`infra/docker/compose.cloud-test.yml`）。

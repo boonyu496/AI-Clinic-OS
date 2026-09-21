@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0251",
   "title": "N3 部署后合成医师真实浏览器 P0 接诊走查",
   "construction_phase": "RELEASE_PREP",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -46,8 +46,8 @@
   "validation_principal": "reviewer.independent",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/human-gates/ACI-0251-owner-vr025105-rework-authorization-20260921.json",
-    "integrity_sha256": "339d298f94409b7dab6f3b67c451bc97e45c60ee546e898e3a6dc971fa4fdc9d"
+    "uri": "repo://.agents/work-items/human-gates/ACI-0251-owner-vr025107-acceptance-merge-authorization-20260921.json",
+    "integrity_sha256": "8d615ea119c7f1392653da80508ff55eaf70df096296cd8f6a14b8be21c31e5f"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0251.json",
@@ -57,15 +57,19 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0251.json",
     "integrity_sha256": "d2ea883cab0f0fcb9e49e7fc5f8d2a1ee76558502b9c0883d7d1c7e2015c61ca"
   },
-  "notes": "VR-025105 rework captured window-bound catalog/mapping/SIGNED receipts and separated FEFO INVENTORY_CLINIC_TIMEZONE_NOT_ESTABLISHED from billing 403 CLINIC_ERP_MAPPING_SCOPE_MISMATCH. AP-025101 remains previous-scope only and is not current-scope final acceptance. Independent review of the new candidate is outstanding. GO_LIVE_WITHHELD remains active.",
+  "notes": "Owner accepted candidate 55dc9d02 via AP-025102 after VR-025107 PASS (antigravity) with predecessor VR-025106 PASS (codex). Catalog/mapping/formal-sign fail-closed milestone only. AP-025101 remains previous-scope. GO_LIVE_WITHHELD remains active.",
   "previous_acceptance_ref": {
     "uri": "repo://.agents/work-items/approvals/ACI-0251-owner-final-acceptance.json",
     "integrity_sha256": "859fa361602f79755627c0903450da9f7760961ec956aa1287c0d17cf3889e18",
-    "note": "AP-025101 accepted only the prior catalog-empty fail-close (visible golden diagnosis). It does not accept the catalog seed, Rx continuation, or this rework."
+    "note": "AP-025101 accepted only the prior catalog-empty fail-close (visible golden diagnosis)."
   },
   "validation_report_ref": {
-    "uri": "repo://.agents/work-items/validation-reports/ACI-0251-codex-independent-review-catalog-rx.json",
-    "integrity_sha256": "c473da1c99f2020f44df428e16514d208463307bd861f10818c886bdc13d3f7e"
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0251-antigravity-independent-rereview-vr025105.json",
+    "integrity_sha256": "e122c27449817df65d03412f905a7caac3824f1841ba3f54701199260e455cb1"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0251-owner-final-acceptance-catalog-rx-rework.json",
+    "integrity_sha256": "344a2cbe51a481a57b7872ee1f4eb0d27c544f8096c914e21cc28e70e5615c94"
   },
   "integrity_sha256": "0251aa0500000000000000000000000000000000000000000000000000000251"
 }

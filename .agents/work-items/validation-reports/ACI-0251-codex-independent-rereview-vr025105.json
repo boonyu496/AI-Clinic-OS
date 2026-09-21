@@ -1,0 +1,111 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-025106",
+  "work_item_id": "ACI-0251",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "55dc9d02c55238232bf9e56ee6b18873cef45103 (parent c41db1856fe2861d4ad1807224ca468f5e659508; deployed product 3d90d0872abea248c891c50ad49dee27bca1ca03)",
+  "commands": [
+    "clean detached exact-SHA, parent, diff and changed-path verification",
+    "SHA-256 verification of authorization, AgentOutput, prior report, receipts and previous acceptance",
+    "read-only PostgreSQL recomputation of catalog, mapping audit, signed prescriptions and downstream zero rows",
+    "real Chrome secret-safe receipt-only FEFO and billing GET replay",
+    "remote current, asset, image, Nginx, health, ERP tunnel and public DROP verification",
+    "targeted and full Integration Vitest",
+    "Integration and Doctor Web typecheck",
+    "governance, handoff, work-item, sensitive-log, helper syntax and Prettier checks"
+  ],
+  "results": [
+    {
+      "command": "exact candidate, parent, changed paths and referenced artifact hashes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0251-codex-independent-rereview-vr025105.md",
+        "integrity_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "command": "independent read-only PostgreSQL run-window recomputation",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0251-codex-independent-rereview-vr025105.md",
+        "integrity_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "command": "real Chrome GET-only FEFO and billing replay",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0251-codex-independent-rereview-vr025105.md",
+        "integrity_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "command": "post-browser downstream zero-write reconciliation",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0251-codex-independent-rereview-vr025105.md",
+        "integrity_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "command": "remote deployed-state and network boundary verification",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0251-codex-independent-rereview-vr025105.md",
+        "integrity_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "command": "targeted 26 tests, full Integration 1437 tests and both typechecks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0251-codex-independent-rereview-vr025105.md",
+        "integrity_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "command": "governance, sensitive-log, helper syntax and formatting checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0251-codex-independent-rereview-vr025105.md",
+        "integrity_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    }
+  ],
+  "coverage": [
+    "Exact governance candidate and parent verified in a clean detached worktree; all 16 declared changed paths match the commit diff.",
+    "Catalog row, unique active mapping, ATTEMPTED/SUCCEEDED audit, three window-bound signed prescriptions and zero downstream rows independently recomputed in the live Integration PostgreSQL database.",
+    "Real Chrome receipt-only flow independently reproduced FEFO INVENTORY_CLINIC_TIMEZONE_NOT_ESTABLISHED and billing CLINIC_ERP_MAPPING_SCOPE_MISMATCH as distinct fail-closed surfaces.",
+    "Deployed asset, Integration image, Nginx hash, health endpoints, ERP tunnel and public port closure independently checked.",
+    "Static contracts, targeted and full Integration regressions, types, governance, secret scan and formatting checked."
+  ],
+  "unverified_items": [
+    "ERP scope variables were not aligned and no Integration container was rebuilt or recreated.",
+    "FEFO stopped before ERP batch, warehouse, expiry, available-quantity and unit-conversion reads.",
+    "Dispense verification, stock posting, billing, payment and encounter completion were not executed.",
+    "Fourteen Integration test files and 36 tests reported skipped and are not counted as pass.",
+    "This is not complete P0 E2E verification, not production readiness and does not lift GO_LIVE_WITHHELD.",
+    "Current-scope project-owner final acceptance remains outstanding; AP-025101 is previous-scope only."
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0251-codex-independent-rereview-vr025105.md",
+      "integrity_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0251-vr025105-rework-receipts.md",
+      "integrity_sha256": "2d7fdd36f50f5f23ca27922ebb6792f2a20b9ca0a186fc8a129b3fe32bb95e43"
+    }
+  ],
+  "integrity_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

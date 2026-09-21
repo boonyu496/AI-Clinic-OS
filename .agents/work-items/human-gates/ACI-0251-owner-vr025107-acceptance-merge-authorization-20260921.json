@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0251-VR025107-ACCEPTANCE-MERGE-20260921",
+  "work_item_id": "ACI-0251",
+  "approval_type": "OWNER_FINAL_ACCEPTANCE_AND_LOCAL_MAIN_MERGE_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-21T20:08:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "如果VR-025107通过复核就 进行授权合入",
+  "recording_clerk": "cursor@host",
+  "scope": "If and only if VR-025107 independently concluded PASS, accept the ACI-0251 catalog/mapping/Rx-sign fail-closed candidate 55dc9d02 and commit the independent-review plus owner-acceptance governance records to local main. Do not push, deploy, align CLINIC_ERP_*, or resume dispense/billing writes.",
+  "authorized_actions": [
+    "Verify VR-025107 conclusion is PASS / VALIDATED_CANDIDATE / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD",
+    "Record owner final acceptance AP-025102 for candidate 55dc9d02 based on VR-025107, with VR-025106 as predecessor runtime evidence",
+    "Mark WorkItem ACI-0251 ACCEPTED for this continuation scope only",
+    "Selectively commit ACI-0251 validation reports, acceptance, handoffs and shared-governance hunks to local main",
+    "Preserve unrelated untracked ACI-0254 files"
+  ],
+  "not_authorized": [
+    "No product source changes",
+    "No aligning CLINIC_ERP_TENANT_ID or CLINIC_ERP_CLINIC_ID",
+    "No Integration rebuild",
+    "No POST dispense, stock, billing or encounter completion",
+    "No push to remote repositories",
+    "No DNS modifications",
+    "No opening public ports",
+    "No modifying Nginx configuration",
+    "No real patient data",
+    "No PRODUCTION-READY or E2E-VERIFIED claim; GO_LIVE_WITHHELD remains active"
+  ],
+  "prerequisites": [
+    "VR-025107 PASS by antigravity@host",
+    "VR-025106 PASS by codex@host",
+    "Candidate 55dc9d02 already present on local main"
+  ],
+  "final_acceptance_gate": "HIGH: this is owner final acceptance of the current fail-closed milestone only."
+}

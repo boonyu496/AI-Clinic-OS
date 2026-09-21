@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "AP-025102",
+  "work_item_id": "ACI-0251",
+  "approval_type": "OWNER_FINAL_ACCEPTANCE",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-21T20:08:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation: '如果VR-025107通过复核就 进行授权合入'",
+  "recording_clerk": "cursor@host",
+  "independent_review_ref": {
+    "report_id": "VR-025107",
+    "file": "repo://.agents/work-items/validation-reports/ACI-0251-antigravity-independent-rereview-vr025105.md",
+    "reviewer": "antigravity@host",
+    "verdict": "PASS / VALIDATED_CANDIDATE / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD"
+  },
+  "predecessor_independent_review_ref": {
+    "report_id": "VR-025106",
+    "file": "repo://.agents/work-items/validation-reports/ACI-0251-codex-independent-rereview-vr025105.md",
+    "reviewer": "codex@host",
+    "verdict": "PASS / VALIDATED_CANDIDATE / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD"
+  },
+  "accepted_sha": "55dc9d02c55238232bf9e56ee6b18873cef45103",
+  "accepted_parent_sha": "c41db1856fe2861d4ad1807224ca468f5e659508",
+  "accepted_evidence": "repo://.agents/work-items/evidence/ACI-0251-vr025105-rework-receipts.md",
+  "acceptance_conditions_met": [
+    "VR-025107 independently concluded PASS — PASS",
+    "Exact candidate 55dc9d02 / parent c41db18 / 16 changed_paths verified — PASS",
+    "Window-bound catalog, unique mapping audit and three SIGNED prescriptions independently recomputed — PASS",
+    "FEFO INVENTORY_CLINIC_TIMEZONE_NOT_ESTABLISHED and billing 403 CLINIC_ERP_MAPPING_SCOPE_MISMATCH recorded as distinct fail-closed surfaces — PASS",
+    "Zero dispense, stock and billing writes — PASS",
+    "GO_LIVE_WITHHELD remains active — PASS"
+  ],
+  "partial_acceptance_rationale": "Owner accepted the current catalog/mapping/formal-sign fail-closed milestone after VR-025107 PASS, with VR-025106 as the predecessor runtime rereview. This does not accept complete P0 dispensing, stock posting, billing or encounter completion, and does not supersede GO_LIVE_WITHHELD. AP-025101 remains previous-scope only.",
+  "go_live_withheld": true,
+  "not_production_ready": true,
+  "remaining_open_items": [
+    "Aligning CLINIC_ERP_TENANT_ID / CLINIC_ERP_CLINIC_ID requires a new owner gate",
+    "Dispense verification, stock posting, billing and encounter completion remain unverified",
+    "ACI-0254 governance records remain untracked and out of this merge",
+    "No push, DNS change, public 80/443, Nginx rewrite or Integration rebuild"
+  ]
+}
