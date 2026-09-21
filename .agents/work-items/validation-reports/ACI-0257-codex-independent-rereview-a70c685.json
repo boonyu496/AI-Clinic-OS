@@ -1,0 +1,101 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-025702",
+  "work_item_id": "ACI-0257",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "ISOLATED_EXACT_SHA_WITH_LIVE_READ_BLOCKED",
+  "commit_or_tree_ref": "a70c685f49ca0384de0828be09f66bc7e0ee3bd9",
+  "parent_ref": "7110ef51c24e4726ec855c0c085889577a2acf23",
+  "commands": [
+    "isolated git exact SHA, parent, clean status, changed paths and diff check",
+    "node output/playwright/aci-0257/verify-hashes.cjs",
+    "five independent fake-frappe fail-closed transaction probes",
+    "validate:agent-governance",
+    "validate:work-items",
+    "validate:handoffs",
+    "check-sensitive-logs --self-test and formal scan",
+    "Node --check, bash -n and Python AST parse",
+    "targeted Prettier --check",
+    "public 80/443 timeout probes",
+    "load-and-run-get-only.cjs reviewer execution attempt"
+  ],
+  "results": [
+    {
+      "command": "Exact SHA isolation and scope",
+      "status": "PASS",
+      "detail": "Detached clean HEAD a70c685, parent 7110ef5, 22 allowed task paths, git diff --check pass."
+    },
+    {
+      "command": "External reference SHA-256 recomputation",
+      "status": "PASS",
+      "detail": "Ten WorkItem/AgentOutput references match their actual files."
+    },
+    {
+      "command": "Bench fail-closed review and adversarial probes",
+      "status": "PASS",
+      "detail": "Missing tablet and conflicting pian are zero-write; already-present is zero-write; failed postcheck rolls back without commit; success commits last."
+    },
+    {
+      "command": "Governance and sensitive-data checks",
+      "status": "PASS",
+      "detail": "Agent governance, work items, handoffs, sensitive self-test and formal scan all pass."
+    },
+    {
+      "command": "Syntax checks",
+      "status": "PASS",
+      "detail": "Node helpers, shell scripts and bench Python syntax pass."
+    },
+    {
+      "command": "Targeted Prettier",
+      "status": "FAIL",
+      "detail": "output/playwright/aci-0257/verify-hashes.cjs is not formatted."
+    },
+    {
+      "command": "Independent live GET-only verification",
+      "status": "BLOCKED",
+      "detail": "Helper hardcodes a missing private-key path and current clinical-host port-22 key is not trusted; execution exits 255 before credential retrieval."
+    },
+    {
+      "command": "Public 80/443 boundary",
+      "status": "PASS",
+      "detail": "Both direct-IP probes time out with HTTP 000, consistent with DROP."
+    }
+  ],
+  "coverage": [
+    "Exact candidate fixation and changed-path scope",
+    "External reference integrity",
+    "Operator-script fail-closed ordering and transaction behavior",
+    "Governance, syntax, formatting and sensitive-data gates",
+    "Public direct-IP boundary"
+  ],
+  "unverified_items": [
+    "Current live ERP Item/UOM state was not independently read back.",
+    "GET-only FEFO and zero downstream writes were not independently rerun.",
+    "Preview health endpoints were not independently established from this reviewer host.",
+    "No dispense, stock posting, billing, payment or encounter completion was executed.",
+    "No complete P0 E2E, production or site validation was performed.",
+    "GO_LIVE_WITHHELD remains active."
+  ],
+  "conclusion": "FAIL",
+  "decision": "REQUEST_CHANGES",
+  "merge_authorized": false,
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0257-codex-independent-rereview-a70c685.md",
+      "integrity_sha256": "d0844d0df07d0c15cb914c922389eea479ab953dc287b1188d2fb2b1219e385c"
+    },
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0257.json",
+      "integrity_sha256": "be4144da59a9f252538b0ace02ddbb176598d6bf060f51f9077f616c83af047f"
+    }
+  ],
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}

@@ -1,10 +1,27 @@
 "use strict";
 
 const { execFileSync, spawnSync } = require("node:child_process");
+const fs = require("node:fs");
 const path = require("node:path");
 
-const PEM = "C:\\Users\\陈雨\\Downloads\\manus.pem";
-const HOST = "root@82.156.85.60";
+function requiredExistingPath(name) {
+  const value = process.env[name];
+  if (!value || !String(value).trim()) {
+    throw new Error(
+      `${name} is required; fail closed without a reviewer-local path`,
+    );
+  }
+  const resolved = path.resolve(String(value).trim());
+  if (!fs.existsSync(resolved)) {
+    throw new Error(`${name} path does not exist`);
+  }
+  return resolved;
+}
+
+const identityFile = requiredExistingPath("ACI0257_SSH_IDENTITY_FILE");
+const knownHosts = requiredExistingPath("ACI0257_SSH_KNOWN_HOSTS");
+const host = process.env.ACI0257_SSH_HOST || "root@82.156.85.60";
+const emptyKnownHosts = process.platform === "win32" ? "NUL" : "/dev/null";
 const SCRIPT = path.join(__dirname, "..", "aci-0251", "secret-safe-p0.cjs");
 
 function ssh(remoteCommand) {
@@ -12,7 +29,7 @@ function ssh(remoteCommand) {
     "ssh",
     [
       "-i",
-      PEM,
+      identityFile,
       "-p",
       "22",
       "-o",
@@ -21,7 +38,13 @@ function ssh(remoteCommand) {
       "BatchMode=yes",
       "-o",
       "ConnectTimeout=15",
-      HOST,
+      "-o",
+      "StrictHostKeyChecking=yes",
+      "-o",
+      `UserKnownHostsFile=${knownHosts}`,
+      "-o",
+      "GlobalKnownHostsFile=" + emptyKnownHosts,
+      host,
       remoteCommand,
     ],
     { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },

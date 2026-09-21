@@ -57,6 +57,8 @@ ssh -i "C:\Users\陈雨\Downloads\manus.pem" -p 22 -o IdentitiesOnly=yes root@82
 ssh -i "C:\Users\陈雨\Downloads\os.pem" -p 22 -o IdentitiesOnly=yes root@154.8.237.187
 ```
 
+ACI-0257 独立 live GET-only **不**把上表私钥路径写进 helper。复核者必须设置 `ACI0257_SSH_IDENTITY_FILE` 与 `ACI0257_SSH_KNOWN_HOSTS`，指向所有者经仓库外渠道下发的已存在路径。实施者工作站的受控包为 `C:\Temp\aci0257-reviewer-readonly\`（不入库）。SSH 选项为 `StrictHostKeyChecking=yes`，禁止 `accept-new`。临床机 ED25519 指纹（控制台核验 `/etc/ssh/ssh_host_ed25519_key.pub`）：`SHA256:ls0q2GcLR10/v8k04nLys/oqyi0i3qibNIYnr10nloc`。说明见 `output/playwright/aci-0257/REVIEWER-LIVE.md`。
+
 |                 | 临床机                                                                                      | 经营机                                                                    |
 | --------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
 | 产品            | 腾讯云 CVM                                                                                  | 腾讯云轻量应用服务器                                                      |

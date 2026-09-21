@@ -76,3 +76,12 @@
 - 外部引用改为真实 SHA-256；本证据文件在定向 Prettier 后会得到新哈希。
 - 返修后重放 bench：`APPLY_STATUS=already_present`，`STOCK_UOM=Nos`，`tablet@1.0`，`片@1.0`；无新的 UOM 主数据写入。
 - 实施者未把 live GET-only 当作独立复核证据。独立 live 重算仍须非 `cursor@host` 在受信主机指纹下执行。
+
+## 8. VR-025702 返修
+
+- `VR-025702` 对 exact SHA `a70c685f49ca0384de0828be09f66bc7e0ee3bd9` 裁决 `FAIL / REQUEST_CHANGES`：`verify-hashes.cjs` Prettier 失败；GET-only helper 硬编码本机不存在的私钥路径，临床机 host key 未受信，实际退出 255。
+- 已对 `output/playwright/aci-0257/verify-hashes.cjs` 执行 Prettier；helper 不再硬编码私钥。
+- `load-and-run-get-only.cjs` 现在要求 `ACI0257_SSH_IDENTITY_FILE` 与 `ACI0257_SSH_KNOWN_HOSTS` 为已存在的复核者本机路径，缺失则 fail closed；`StrictHostKeyChecking=yes`，不使用 `accept-new`，无仓库默认密钥。
+- 走查说明：`output/playwright/aci-0257/REVIEWER-LIVE.md`。仓库外受控包：`C:\Temp\aci0257-reviewer-readonly\`（含 identity 与 `known_hosts`，不入库）。临床机 ED25519 指纹 `SHA256:ls0q2GcLR10/v8k04nLys/oqyi0i3qibNIYnr10nloc`。
+- 实施者对本机 helper 的 smoke（**不是**独立复核）：缺 env / 路径不存在均 exit 1；带受控包 GET-only exit 0，`FEFO_BLOCK_CODE=none`，`FEFO_REQUESTED_UNIT=片`，`FEFO_CORRELATION=a1c9ecf1-635e-4db3-8a89-7c539885b6d6`。计数：`staff_session=28`（登录会话 +1），`prescription_draft=4`，`prescription_signed=3`，`dispense_verification=0`，`stock_posting=0`，`billing_charge=0`。
+- 独立 live Item/UOM、GET-only FEFO 与零下游写入仍须非 `cursor@host` 使用同一仓库外包完成。

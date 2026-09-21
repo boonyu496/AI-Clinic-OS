@@ -7,7 +7,10 @@ const path = require("node:path");
 const ROOT = path.resolve(__dirname, "..", "..", "..");
 
 function sha256File(absPath) {
-  return crypto.createHash("sha256").update(fs.readFileSync(absPath)).digest("hex");
+  return crypto
+    .createHash("sha256")
+    .update(fs.readFileSync(absPath))
+    .digest("hex");
 }
 
 function repoPath(uri) {
@@ -31,7 +34,10 @@ function checkRef(label, ref) {
 }
 
 const workItem = JSON.parse(
-  fs.readFileSync(path.join(ROOT, ".agents", "work-items", "ACI-0257.json"), "utf8"),
+  fs.readFileSync(
+    path.join(ROOT, ".agents", "work-items", "ACI-0257.json"),
+    "utf8",
+  ),
 );
 const agentOutput = JSON.parse(
   fs.readFileSync(
