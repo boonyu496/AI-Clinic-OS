@@ -8252,3 +8252,33 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   2. ACI-0251 仅在项目所有者另行授权后，将走查脚本调整为定位可见金色诊断条并重跑，严禁 force-click 隐藏控件；
   3. 未经另行书面授权严禁 push、改 DNS、开放公网端口或使用真实患者数据。
 - 建议技能：独立复核协议、Playwright secret-safe。
+
+## 2026-09-21 15:52:00 +08:00｜ACI-0255 治理记录合入 main（antigravity@host）
+
+- 状态：IMPLEMENTED（本地治理记录合入；不是 PRODUCTION-READY）
+- 任务目标：按项目所有者两次明确授权（"ACI-0255 授权合入"），将 ACI-0255 全套治理记录提交到 main。
+- 完成结果：
+  - 提交 SHA：ccca794（父：bd096f）
+  - 纳入文件（共 16 文件，934 行新增）：
+    - ACI-0255 工单 / 任务请求 / 代理产出 JSON
+    - 最终验收记录 AP-025501
+    - 证据：oidc-tenant-static-rebuild-switch.md
+    - 人工门：owner 重建授权
+    - 复核报告：antigravity 独立复核（JSON/MD）+ copilot 独立复核（JSON/MD）
+    - 交接：ACI-0255.md + HANDOFF-INDEX.md（状态 → ACCEPTED）
+    - AI-HANDOFF.md（本条追加）、AI-ONDUTY.md（FREE）
+    - docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md、docs/governance/NEXT-TASK-ROADMAP.md
+  - AI-ONDUTY.md 已释放为 FREE
+- 变更文件：见上；未改产品业务代码；未 push；未改 DNS；未开公网端口
+- 实际执行检查：git log --oneline 确认 ccca794 落在 main 顶端；git status --short 无 ACI-0255 残留未跟踪文件
+- 数据归属/权限/审计/临床安全影响：纯治理文件提交；无真实患者数据；不突破 Medplum/ERPNext 事实源边界；GO_LIVE_WITHHELD 严格维持
+- 阻塞或剩余风险：
+  1. ACI-0254 治理记录（含复核报告、验收等）仍为未跟踪文件，尚未提交——如需合入，请另行授权；
+  2. ACI-0251 完整 P0 走查仍未完成（走查脚本定位隐藏控件超时，需调整选择器后另行授权重跑）；
+  3. 不得 push、改 DNS、开放公网端口；GO_LIVE_WITHHELD 不变。
+- 下一步明确动作：
+  1. 若项目所有者需要 ACI-0254 治理记录也合入 main，请发送"ACI-0254 授权合入"；
+  2. 若需继续 ACI-0251 P0 走查，请另行授权并确认选择器策略；
+  3. 其余工作项见 NEXT-TASK-ROADMAP.md。
+- 建议技能：无特别需求
+
