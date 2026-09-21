@@ -1,0 +1,106 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0251a001-2009-4a50-a251-202304000000",
+  "work_item_id": "ACI-0251",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "doctor-workspace",
+  "correlation_id": "0251a001-2009-4a50-a251-202304000001",
+  "causation_id": "0251a001-2009-4a50-a251-202304000002",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "CLN-PROD-001",
+    "clinic_id": "CLN-MAIN-001",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0251-owner-execution-authorization.json",
+        "integrity_sha256": "0251aa0100000000000000000000000000000000000000000000000000000251",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized the post-deployment synthetic-only N3 real-browser P0 walkthrough."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0251aa0100000000000000000000000000000000000000000000000000000251"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0251-owner-execution-authorization.json",
+      "integrity_sha256": "0251aa0100000000000000000000000000000000000000000000000000000251",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0250-clinical-host-deploy-44fc8be.md",
+      "integrity_sha256": "0251aa0200000000000000000000000000000000000000000000000000000251",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0251-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["redacted_browser_evidence", "independent_review"]
+      }
+    ]
+  },
+  "objective": "Verify the deployed staff-session timestamp repair and safely walk the authenticated synthetic P0 visit path in a real browser through loopback/SSH, recording reached states without secrets or real patient data.",
+  "non_goals": [
+    "No public DNS or public port change",
+    "No deployment or runtime configuration repair",
+    "No real patient, provider or financial data",
+    "No push, merge, self-acceptance or production-readiness claim"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "output/playwright/aci-0251/**"
+  ],
+  "forbidden_actions": [
+    "No secret, password, TOTP seed, token, clinical text or unredacted patient object in repository or ordinary logs",
+    "No real patient lookup or write",
+    "No MFA bypass, identity correction, role change or live session rewrite",
+    "No remote config change, container recreation, deployment, push, DNS or public port opening",
+    "No continuation through a failed audit, safety, inventory, billing or authorization gate"
+  ],
+  "inputs": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0251-owner-execution-authorization.json",
+      "integrity_sha256": "0251aa0100000000000000000000000000000000000000000000000000000251",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0250-clinical-host-deploy-44fc8be.md",
+      "integrity_sha256": "0251aa0200000000000000000000000000000000000000000000000000000251",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "Secret-free login, MFA, session and protected-API evidence",
+    "Stepwise P0 browser outcome with synthetic reconciliation identifiers or hashes only",
+    "ACI-0251 handoff and AWAITING_VALIDATION status"
+  ],
+  "acceptance_criteria": [
+    "Existing synthetic physician and confirmed TOTP establish a qualified session",
+    "Protected APIs succeed with the deployed timestamp contract",
+    "Only uniquely marked synthetic patient and encounter data are used",
+    "Each formal P0 action occurs only through explicit clinician UI and server-side gates",
+    "Secrets and clinical text never enter evidence or tool output",
+    "Implementation stops at AWAITING_VALIDATION"
+  ],
+  "fallback": "On secret exposure, non-synthetic data, certificate failure, credential/MFA rejection, authorization/audit/safety/inventory/billing ambiguity or need for runtime repair, stop, close the browser, preserve redacted evidence and retain GO_LIVE_WITHHELD.",
+  "integrity_sha256": "0251aa0300000000000000000000000000000000000000000000000000000251"
+}

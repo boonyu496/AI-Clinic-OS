@@ -1,0 +1,69 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0252",
+  "title": "为现有合成作用域补齐可审计 platform-clinic 生命周期记录",
+  "construction_phase": "RELEASE_PREP",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "identity-governance",
+  "objective": "仅为既有合成作用域 CLN-PROD-001 / CLN-MAIN-001 补齐可审计的 platform-clinic 生命周期记录及必要 Medplum/ERP 绑定，并经正式路径激活；不得改绑医师或绕过运营门禁。",
+  "non_goals": [
+    "不改绑、合并或修改现有合成医师身份、membership、DOCTOR、PHYSICIAN 或 TOTP",
+    "不绕过或弱化 CLINIC_NOT_OPERATIONAL 运营门禁",
+    "不创建 Patient 或 Encounter，不继续 P0 接诊",
+    "不改产品代码、容器、DNS、公网端口，不 push，不自验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md"
+  ],
+  "forbidden_actions": [
+    "禁止秘密、令牌、临床正文或未脱敏患者对象进入证据或普通日志",
+    "禁止改绑或修改现有合成医师",
+    "禁止绕过或弱化运营门禁",
+    "禁止创建 Patient 或 Encounter",
+    "禁止产品代码、部署、DNS、公网端口、push 或实施者自验收"
+  ],
+  "acceptance_criteria": [
+    "精确合成作用域存在可审计的 platform-clinic 生命周期记录",
+    "激活前已登记并核验必要的 Medplum Organization 与 ERP 公司绑定",
+    "诊所仅通过正式生命周期迁移到 ACTIVE",
+    "现有合成医师不变量保持不变",
+    "非 ACTIVE 诊所仍返回 423 CLINIC_NOT_OPERATIONAL",
+    "执行后停在 AWAITING_VALIDATION"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0252-owner-lifecycle-alignment-authorization.json",
+    "integrity_sha256": "0252aa0100000000000000000000000000000000000000000000000000000252"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0252.json",
+    "integrity_sha256": "0252aa0300000000000000000000000000000000000000000000000000000252"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0252.json",
+    "integrity_sha256": "0252aa0600000000000000000000000000000000000000000000000000000252"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0252-independent-review.json",
+    "integrity_sha256": "392d057a42ce7e13791b15753a1171e618707265face928e6469343a8991ede1"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0252-owner-final-acceptance.json",
+    "integrity_sha256": "2319083cb05a6ecb17ffc2d6abb2415b0fab40bd69228ef14ad03bd4988ecf71"
+  },
+  "notes": "Owner accepted AP-025201 after independent review VR-025201 PASS by antigravity@host. Official repository path created, bound, verified and activated CLN-PROD-001 / CLN-MAIN-001. Physician invariants unchanged. Operational guard still returns 423 for a non-ACTIVE clinic. Zero patients created. Browser P0 retry and ERP mapping UUID alignment were not authorized. ACCEPTED on local main only. GO_LIVE_WITHHELD.",
+  "integrity_sha256": "0252aa0400000000000000000000000000000000000000000000000000000252"
+}

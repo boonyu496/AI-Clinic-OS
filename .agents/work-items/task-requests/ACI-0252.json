@@ -1,0 +1,102 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0252a001-2009-4a50-a252-202304000000",
+  "work_item_id": "ACI-0252",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "identity-governance",
+  "correlation_id": "0252a001-2009-4a50-a252-202304000001",
+  "causation_id": "0252a001-2009-4a50-a252-202304000002",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "CLN-PROD-001",
+    "clinic_id": "CLN-MAIN-001",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0252-owner-lifecycle-alignment-authorization.json",
+        "integrity_sha256": "0252aa0100000000000000000000000000000000000000000000000000000252",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized audited platform-clinic lifecycle alignment for the existing synthetic scope only."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0252aa0100000000000000000000000000000000000000000000000000000252"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0252-owner-lifecycle-alignment-authorization.json",
+      "integrity_sha256": "0252aa0100000000000000000000000000000000000000000000000000000252",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0251-post-deploy-browser-p0-stop.md",
+      "integrity_sha256": "0251aa0500000000000000000000000000000000000000000000000000000251",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0252-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["redacted_runtime_evidence", "independent_review"]
+      }
+    ]
+  },
+  "objective": "Fill auditable platform-clinic lifecycle records and required Medplum/ERP bindings for the existing synthetic scope CLN-PROD-001 / CLN-MAIN-001 without remapping the physician or bypassing the operational guard.",
+  "non_goals": [
+    "No physician remapping or role/qualification/TOTP change",
+    "No operational-guard bypass or product-code change",
+    "No Patient or Encounter write and no P0 continuation",
+    "No DNS, public port, deploy, push or production-readiness claim"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md"
+  ],
+  "forbidden_actions": [
+    "No secret, token, clinical text or unredacted patient object in repository or ordinary logs",
+    "No remap or alteration of the existing synthetic physician",
+    "No bypass or weakening of CLINIC_NOT_OPERATIONAL",
+    "No Patient or Encounter creation",
+    "No product code, container, DNS, public-port, push or self-acceptance action"
+  ],
+  "inputs": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0252-owner-lifecycle-alignment-authorization.json",
+      "integrity_sha256": "0252aa0100000000000000000000000000000000000000000000000000000252",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "Redacted proof that CLN-PROD-001 / CLN-MAIN-001 is ACTIVE with verified bindings",
+    "Proof that the synthetic physician identity invariants are unchanged",
+    "Proof that the operational guard still fail-closes for a non-ACTIVE clinic",
+    "ACI-0252 handoff and AWAITING_VALIDATION status"
+  ],
+  "acceptance_criteria": [
+    "The exact synthetic tenant/clinic has an auditable platform-clinic lifecycle record",
+    "Required Medplum Organization and ERP company bindings are recorded and verified before activation",
+    "Clinic status is ACTIVE only through the official lifecycle transitions",
+    "Existing synthetic physician membership, DOCTOR role, PHYSICIAN qualification and TOTP remain unchanged",
+    "The operational guard still returns 423 CLINIC_NOT_OPERATIONAL for a non-ACTIVE clinic",
+    "Implementation stops at AWAITING_VALIDATION"
+  ],
+  "fallback": "On identity drift, unverifiable bindings, audit-write failure, unexpected extra-scope rows or any need to remap the physician or weaken the guard, stop, preserve redacted evidence and retain GO_LIVE_WITHHELD.",
+  "integrity_sha256": "0252aa0300000000000000000000000000000000000000000000000000000252"
+}

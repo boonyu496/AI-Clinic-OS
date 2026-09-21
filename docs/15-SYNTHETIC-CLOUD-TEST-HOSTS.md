@@ -91,6 +91,10 @@ ssh -i "C:\Users\陈雨\Downloads\os.pem" -p 22 -o IdentitiesOnly=yes root@154.8
 
 2026-09-20 `cursor@host`：所有者授权「只在主机上建合成员工 + TOTP（口令不得入库）」。临床机已开通合成医师 `physician-01@clinic.local`（Dex `userID`/`identity_user.id` `02490000-0000-4000-8000-000000000001`），租户 `CLN-PROD-001` / 诊所 `CLN-MAIN-001`，角色 `DOCTOR`，资格 `PHYSICIAN`，`staff_mfa_totp` 为 `CONFIRMED`。明文口令与 TOTP 种子只在 `/root/aci0249-synthetic-physician-login.txt`（0600），未入库、未写入证据正文。主机 Dex 有 `staticPasswords`；仓库 `dex.yaml.example` 仍无。主机 Integration `OIDC_AUDIENCE=ai-clinic-doctor-web`，容器内 `https://clinic.boonai.cn/dex/.well-known/openid-configuration` 返回 200。Nginx 另绑 Docker 网桥 `172.17.0.1:443` 与 `172.18.0.1:443` 供 JWKS，不是 `0.0.0.0`。公网 80/443 仍 HTTP 000。未做登录后浏览器 P0。不是 `PRODUCTION-READY`。
 
+2026-09-20 `antigravity@host`：项目所有者授权（`APR-ACI0250-OWNER-DEPLOY-44FC8BE-20260920`）将已验收的 exact SHA `44fc8be9f5b9dd40eb1d50be0a7e5e259b7169b7` 受控部署至临床测试主机合成环境。主机端通过 `Dockerfile.integration` 构建生成新镜像 `clinic-os/production-integration:44fc8be`（digest `sha256:0eba6330cbfa3e2c7cca07ef46012a6cdede3e31f274bfc9d80f0fd64caf49da`），并锁定至 `/etc/clinic-os/clinical.env`。Integration 容器已受控 recreate 重启；实测验证：`staff_session.issued_at` 与 `mfa_verified_at` 单源一致性契约已在容器内生效；`/health/live` 与 `/health/ready`（7 项检查）全部 PASS；回环 Nginx HTTPS/8080 反代正常；Dex 与跨机 8104 ERPNext 隧道连接正常；公网全部端口 HTTP 000 保持 DROP；生产 DNS 保持未解析。未 push、未改动 live session 历史行、未触碰真实患者数据。**不是** `PRODUCTION-READY`，结论保持 `GO_LIVE_WITHHELD`。
+
+2026-09-20 `cursor@host`：所有者授权仅为既有合成作用域 `CLN-PROD-001 / CLN-MAIN-001` 补齐可审计 platform-clinic 生命周期记录及必要绑定。临床机 Integration 经正式 `PostgresPlatformClinicRegistry` 路径创建、绑定 Medplum `Organization/bcd953ee-f406-4785-b494-713756ea94f1` 与 ERP 公司 `Clinic`、核验后激活为 `ACTIVE` + `PLATFORM_VERIFIED`。合成医师 membership / DOCTOR / PHYSICIAN / TOTP 未改。未知诊所 `POST /v1/patients` 仍 423 `CLINIC_NOT_OPERATIONAL`。未创建 Patient/Encounter，未改 DNS，未开公网 80/443，未 push。主机 `CLINIC_ERP_TENANT_ID` / `CLINIC_ERP_CLINIC_ID` 仍为 UUID，不在本授权内改绑。**不是** 浏览器 P0 E2E，**不是** `PRODUCTION-READY`。
+
 ## 临床机上已部署（ACI-0162，`TESTED`）
 
 源码树：`/opt/clinic-os`（compose：`infra/docker/compose.cloud-test.yml`）。

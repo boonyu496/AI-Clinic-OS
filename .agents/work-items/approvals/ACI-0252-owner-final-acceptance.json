@@ -1,0 +1,33 @@
+{
+  "schema_version": "2.1.0",
+  "approval_id": "AP-025201",
+  "work_item_id": "ACI-0252",
+  "task_request_id": "0252a001-2009-4a50-a252-202304000000",
+  "validation_report_id": "VR-025201",
+  "approver_principal": "project_owner@ai-clinic-os",
+  "approval_timestamp": "2026-09-21T08:04:40+08:00",
+  "decision": "ACCEPTED",
+  "recorded_by": "antigravity@host",
+  "authorization_scope": "RUNTIME_LIFECYCLE_ALIGNMENT_ACCEPTANCE_ONLY",
+  "candidate_sha": "01fbf3bf6e61189aa83c7b2c5c240ee3aecd6382",
+  "merge_target_branch": "main",
+  "merge_method": "candidate SHA already present as local main HEAD; record owner acceptance commit on main only",
+  "authorized_actions": [
+    "Accept independent review VR-025201 as current verified evidence for ACI-0252",
+    "Mark WorkItem ACI-0252 ACCEPTED",
+    "Record the owner decision on local main without rewriting product code",
+    "Preserve no-push, no-DNS, no-public-80-443, no-production-enablement constraints"
+  ],
+  "excluded_authorizations": [
+    "PRODUCTION_ENABLEMENT",
+    "REAL_PATIENT_DATA",
+    "REAL_PROVIDER",
+    "PUSH_AND_DEPLOY",
+    "DNS_CHANGE",
+    "HOST_REBUILD",
+    "PUBLIC_80_443_OPENING",
+    "BROWSER_P0_RETRY",
+    "ERP_MAPPING_UUID_REMAP"
+  ],
+  "notes": "项目所有者在当前会话明确指示「授权批准合入」。antigravity@host 作为记录书记员登记 AP-025201。被验收对象为独立复核 VR-025201 PASS 的 ACI-0252 现网生命周期对齐证据及治理工件。本授权仅限合成作用域生命周期对齐工作项最终验收与本地合入记录，严禁 push、DNS 变更、生产启用和真实患者访问。浏览器 P0 走查须另行授权。GO_LIVE_WITHHELD。"
+}

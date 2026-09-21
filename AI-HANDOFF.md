@@ -7918,3 +7918,68 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：真实 PostgreSQL、部署、登录后浏览器 P0 仍 UNVERIFIED；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
 - 下一步明确动作：部署与登录后 P0 浏览器重试必须由所有者另行授权；禁止自行 push。
 - 建议技能：生产上线助手；Playwright secret-safe 浏览器自动化。
+
+## 2026-09-20 22:55 GMT+8 — antigravity@host — exact SHA 44fc8be 受控部署到临床测试主机完成
+
+- 执行 AI 身份：`antigravity@host`
+- 更新时间与状态：2026-09-20 22:55 GMT+8；`DEPLOYED_SYNTHETIC_HOST / VERIFIED / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：按项目所有者「授权将已验收的 exact SHA 44fc8be9f5b9dd40eb1d50be0a7e5e259b7169b7 受控部署到临床主机合成环境」指令，完成临床主机生产 Integration 镜像构建、摘要锁定、受控重启与穿透核验。
+- 完成结果：生成 `APR-ACI0250-OWNER-DEPLOY-44FC8BE-20260920` 门禁与实机取证报告。在临床主机（`82.156.85.60`）通过 `Dockerfile.integration` 构建生成镜像 `clinic-os/production-integration:44fc8be`（digest `sha256:0eba6330cbfa3e2c7cca07ef46012a6cdede3e31f274bfc9d80f0fd64caf49da`）；`/etc/clinic-os/clinical.env` 备份后锁定新摘要；Integration 容器受控 recreate 重启成功；实机穿透确认容器内 `staff_session.issued_at` 与 `mfa_verified_at` 单源一致性生效；`/health/live` 与 `/health/ready`（7 项子检查）全部 PASS；回环 Nginx HTTPS 与 8080 反代正常；Dex 与跨机 8104 ERPNext 隧道连接正常；外围公网 9 端口实测全 DROP；工作站 DNS 保持本地解析。未 push、未改动 live session 历史行、未触碰真实患者数据。
+- 变更文件：`.agents/work-items/human-gates/ACI-0250-owner-deploy-authorization.json`、`.agents/work-items/evidence/ACI-0250-clinical-host-deploy-44fc8be.md`、`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查：本地与远端 tarball sha256 比对（`931a4d56...` 完全一致）；Docker build 退出码 0；运行态容器代码 grep 取证；容器内 `/health/live` 与 `/health/ready` curl 200；回环 Nginx /api/ 反代 curl 200；Dex openid-configuration curl 200；ERPNext 隧道 frappe.ping 返回 pong；外围公网 9 端口 TCP 对抗性测试（全部 False/DROP）；`Resolve-DnsName clinic.boonai.cn`（未改公网）；Prettier 格式检查 PASS；四项治理脚本检查 PASS；`git diff --check` PASS。
+- 数据归属/权限/审计/临床安全影响：未改业务领域数据归属；仅部署已在 AP-025001 验收合入的时间戳契约修复；数据库中历史 3 条会话记录保持只读未篡改；未录入真实患者或真实处方；公网端口与 DNS 保持阻断。
+- 阻塞或剩余风险：部署后浏览器 P0 走查尚待执行；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`；结论保持 `GO_LIVE_WITHHELD`。
+- 下一步明确动作：项目所有者可授权使用回环/SSH 隧道恢复 N3 真实浏览器登录后 P0 接诊流程走查；继续保持禁止 push、禁止公网开放、禁止真实数据。
+- 建议技能：Playwright secret-safe 浏览器自动化、生产上线助手。
+
+## 2026-09-20 23:20 GMT+8 — codex@host — ACI-0251 部署后真实浏览器 P0 走查失败关闭
+
+- 执行 AI 身份：`codex@host`
+- 更新时间与状态：2026-09-20 23:20 GMT+8；`PARTIAL_PASS / AWAITING_VALIDATION / BLOCKED_CLINIC_OPERATIONAL_REGISTRY / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：按项目所有者授权，仅使用现有合成医师与 TOTP，经回环/SSH 隧道对已部署 exact SHA `44fc8be9f5b9dd40eb1d50be0a7e5e259b7169b7` 执行 N3 真实浏览器登录与 P0 接诊走查。
+- 完成结果：真实浏览器密码、Dex 授权、TOTP、staff session、会话 cookie、受保护 API 与具备资格的 Doctor Workspace 均通过；合成患者检索返回 200。患者创建被运营门禁以 423 `CLINIC_NOT_OPERATIONAL` 失败关闭，浏览器随即停止。严格只读查询确认 `platform_clinic_registry` 不存在 `CLN-PROD-001 / CLN-MAIN-001` 行。未创建 Patient、Encounter，也未进入病历、处方、收费、发药、库存扣减或就诊完成步骤。
+- 变更文件：新增 ACI-0251 WorkItem、授权、task request、agent output、handoff、脱敏运行证据与本地 secret-safe Playwright 辅助脚本；更新 handoff index、`AI-ONDUTY.md`、`AI-HANDOFF.md` 与 `C:\Temp\ai-clinic-os-handoff.md`。未修改产品代码或运行时配置。
+- 实际检查：回环监听与凭据文件 `root:root 0600`；真实浏览器密码/Dex/TOTP；`sessions/current` 200；`today-board` 200；合成患者 search 200；patient create 423；精确作用域只读 registry 查询零行；Prettier、work-item、handoff、governance、sensitive-log 与 `git diff --check` 在收尾时复跑。
+- 数据归属/权限/审计/临床安全影响：Medplum/FHIR 与 ERPNext 数据归属未变；未改身份、membership、DOCTOR 角色、PHYSICIAN 资格或 TOTP；运营门禁按设计失败关闭；证据无秘密、无真实患者、无临床正文。
+- 阻塞或剩余风险：完整 P0 未通过；高风险证据待非 `codex@host` 独立复核；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`；保持 `GO_LIVE_WITHHELD`。
+- 下一步明确动作：项目所有者另行授权仅为既有合成作用域 `CLN-PROD-001 / CLN-MAIN-001` 补齐可审计的 platform-clinic 生命周期记录及必要绑定；不得改绑合成医师或绕过运营门禁。
+- 建议技能：生产上线助手、独立复核协议、Playwright secret-safe 浏览器自动化。
+
+## 2026-09-20 23:48 GMT+8 — cursor@host — ACI-0252 合成诊所生命周期对齐完成
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-20 23:48 GMT+8；`PARTIAL_PASS / AWAITING_VALIDATION / LIFECYCLE_ALIGNED / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：按项目所有者授权，仅为既有合成作用域 `CLN-PROD-001 / CLN-MAIN-001` 补齐可审计的 platform-clinic 生命周期记录及必要绑定；不得改绑医师或绕过运营门禁。
+- 完成结果：经已部署 Integration 镜像内 `PostgresPlatformClinicRegistry` 正式路径创建 `PENDING_CONFIGURATION`，绑定 Medplum `Organization/bcd953ee-f406-4785-b494-713756ea94f1` 与 ERP 公司 `Clinic`，核验后激活为 `ACTIVE` + `PLATFORM_VERIFIED`（`status_version=4`）。四条生命周期审计已写入。合成医师 membership / DOCTOR / PHYSICIAN / TOTP 指纹前后一致。未知诊所无会话 `POST /v1/patients` 仍 423 `CLINIC_NOT_OPERATIONAL`；已激活作用域返回 401，未创建 Patient/Encounter。
+- 变更文件：新增 ACI-0252 WorkItem、授权、task request、agent output、handoff 与脱敏证据；更新 handoff index、`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`、`docs/governance/NEXT-TASK-ROADMAP.md`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。未改产品代码、容器、DNS 或公网端口。
+- 实际检查：只读身份/registry/Medplum Organization 核验；ERP 公司 `Clinic` 存在；正式 create/bind/verify/activate；身份不变量复读；未知诊所 423；已激活作用域 401；治理校验在收尾复跑。
+- 数据归属/权限/审计/临床安全影响：Medplum 仅新增合成 Organization；ERP 公司引用指向既有 `Clinic`；未改医师身份、角色、资格或 TOTP；运营门禁未绕过、未弱化；无真实患者、无正式医疗行为。
+- 阻塞或剩余风险：待非 `cursor@host` 独立复核；浏览器 P0 重试未授权；主机 `CLINIC_ERP_TENANT_ID` / `CLINIC_ERP_CLINIC_ID` 仍为 UUID，收费/发药映射可能后续失败关闭；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：由非 `cursor@host` 独立复核 ACI-0252 证据；通过后由项目所有者另行授权恢复合成 P0 浏览器走查。
+- 建议技能：独立复核协议、Playwright secret-safe 浏览器自动化。
+
+## 2026-09-21 07:58 GMT+8 — antigravity@host — ACI-0252 非实施者独立实机复核通过（VR-025201）
+
+- 执行 AI 身份：`antigravity@host`
+- 更新时间与状态：2026-09-21 07:58 GMT+8；`PASS / VALIDATED_CANDIDATE / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：按项目所有者「独立复核 ACI-0252」指令，由非实施者独立 AI 对 ACI-0252 现网生命周期对齐证据执行七步法隔离独立复核与对抗性实机核验。
+- 完成结果：签署并签发正式独立复核报告 `VR-025201`（`.md` 与 `.json`）。通过 SSH 实机穿透核验确认：临床测试主机（`82.156.85.60`）Postgres 中 `platform_tenant_registry` 与 `platform_clinic_registry` 已补齐 `CLN-PROD-001 / CLN-MAIN-001`，状态为 `ACTIVE`（`status_version=4`，`is_primary=true`），`PLATFORM_VERIFIED`；4 条生命周期审计记录（创建→绑定→核验→激活）完整存在且角色均为 `PLATFORM_ADMIN`；Medplum `Organization/bcd953ee-f406-4785-b494-713756ea94f1` 确存，ERP 公司 `Clinic` 确存；合成医师（`02490000-...-0001`、`CLN-PROD-001 / CLN-MAIN-001`、`DOCTOR`、`PHYSICIAN`、TOTP `CONFIRMED`）未被篡改；对抗性负例探针验证未知诊所 `POST /v1/patients` 返回 423 `CLINIC_NOT_OPERATIONAL`（Fail-Closed 严格生效），已激活诊所返回 401 `AUTHENTICATION_REQUIRED`（无凭据拒绝且零写入）；Medplum 中 Patient 与 Encounter 资源零新增（保持历史 5 条）。四项治理脚本、Prettier 及 `git diff --check` 全部 PASS。技术裁决 `PASS`，工单置为 `VALIDATED_CANDIDATE` 移交人类门禁。未 push、未开公网 80/443、未改 DNS。
+- 变更文件：新增 `.agents/work-items/validation-reports/ACI-0252-independent-review.json`、`.agents/work-items/validation-reports/ACI-0252-independent-review.md`；更新 `.agents/work-items/ACI-0252.json`、`.agents/work-items/handoffs/HANDOFF-INDEX.md`、`docs/governance/NEXT-TASK-ROADMAP.md`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查：直连两台云主机取证；Postgres 租户/诊所/审计/身份/TOTP 表查询；Medplum Organization/PractitionerRole/Patient/Encounter 资源查询；ERPNext 公司查询；未知诊所 423 探针；合法诊所 401 探针；`/health/live` 与 `/health/ready` 探针；`check-work-items.mjs`；`check-handoffs.mjs`；`check-governance.mjs`；`check-sensitive-logs.mjs`；Prettier 格式检查；`git diff --check`。
+- 数据归属/权限/审计/临床安全影响：Medplum/FHIR 与 ERPNext 数据所有权未变；未修改医师身份、角色、资格或 TOTP；生命周期审计完整留痕；运营门禁严格 fail-closed；无真实患者数据，零新增临床事实；无密钥泄露。
+- 阻塞或剩余风险：浏览器 P0 重试未在本单授权内执行；临床主机环境 `CLINIC_ERP_TENANT_ID` / `CLINIC_ERP_CLINIC_ID` 仍为 UUID，与医师作用域字符串不同；Medplum 中 PractitionerRole 资源仍未创建（404）；公网 DNS 未解析，公网 80/443 保持 DROP；**不是** `E2E-VERIFIED` 或 `PRODUCTION-READY`，结论保持 `GO_LIVE_WITHHELD`。
+- 下一步明确动作：请项目所有者审阅 VR-025201 报告，决定是否完成 ACI-0252 人类门禁最终验收；随后可另行授权通过回环/SSH 隧道恢复合成环境 N3 浏览器登录后 P0 接诊走查。禁止实施者自验收，禁止未经授权 push。
+- 建议技能：项目所有者人类门禁、Playwright secret-safe 浏览器自动化。
+
+## 2026-09-21 08:10 GMT+8 — antigravity@host — AP-025201 所有者最终验收并合入本地 main
+
+- 执行 AI 身份：`antigravity@host`（记录书记员；实施者 `cursor@host`；复核者 `antigravity@host`；批准者 `project_owner@ai-clinic-os`）
+- 更新时间与状态：2026-09-21 08:10 GMT+8；`ACCEPTED / LOCAL_MAIN / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：按项目所有者「授权批准合入」指令，登记所有者最终验收文件 AP-025201，将工单 ACI-0252 推进至终态 ACCEPTED 并本地合入 main。
+- 完成结果：签署并归档 `.agents/work-items/approvals/ACI-0252-owner-final-acceptance.json`（`AP-025201`，自哈希有效）；工单 `.agents/work-items/ACI-0252.json` 状态变更为 `ACCEPTED` 并挂载 `final_acceptance_ref` 与自哈希；同步更新交接索引 `HANDOFF-INDEX.md`、工单交接 `ACI-0252.md` 与任务路线图 `NEXT-TASK-ROADMAP.md`；四项治理脚本（work-items、handoffs、governance、sensitive-logs）与 Prettier 检查全部 PASS；执行本地受控 git commit（不 push、不改远端、不开公网 80/443、不改 DNS）。
+- 变更文件：`.agents/work-items/approvals/ACI-0252-owner-final-acceptance.json`、`.agents/work-items/ACI-0252.json`、`.agents/work-items/handoffs/HANDOFF-INDEX.md`、`.agents/work-items/handoffs/ACI-0252.md`、`docs/governance/NEXT-TASK-ROADMAP.md`、`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查：四项治理脚本全 PASS；Prettier 格式检查全 PASS；`git diff --check` PASS；本地受控提交生成。
+- 数据归属/权限/审计/临床安全影响：仅登记所有者治理验收记录；未改动业务代码、角色、资格、TOTP、live session、患者数据或运行配置；严格三权分立，实施者无自验收。
+- 阻塞或剩余风险：真实浏览器 P0 接诊流程重试未在本次授权内执行；主机 `CLINIC_ERP_TENANT_ID` / `CLINIC_ERP_CLINIC_ID` 仍为 UUID，与医师作用域字符串不同；Medplum 中 PractitionerRole 资源尚未创建；**不是** `E2E-VERIFIED` 或 `PRODUCTION-READY`，结论保持 `GO_LIVE_WITHHELD`。
+- 下一步明确动作：项目所有者可另行授权通过回环/SSH 隧道恢复合成环境 N3 真实浏览器登录后 P0 接诊走查（如恢复 ACI-0251 或启动新工作项）。严禁 push origin，严禁开放公网 80/443 或修改 DNS。
+- 建议技能：Playwright secret-safe 浏览器自动化、生产上线助手。

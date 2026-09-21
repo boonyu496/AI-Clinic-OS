@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0252-CLINIC-LIFECYCLE-ALIGNMENT-20260920",
+  "work_item_id": "ACI-0252",
+  "approval_type": "OWNER_RUNTIME_LIFECYCLE_ALIGNMENT_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-20T23:32:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "授权为现有合成作用域 CLN-PROD-001 / CLN-MAIN-001 补齐可审计的 platform-clinic 生命周期记录及必要绑定；不得改绑医师或绕过运营门禁。",
+  "recording_clerk": "cursor@host",
+  "scope": "Create auditable platform tenant/clinic lifecycle records and the required Medplum Organization plus ERP company bindings for the existing synthetic scope CLN-PROD-001 / CLN-MAIN-001, then activate through the official PENDING_CONFIGURATION -> bind -> verify -> ACTIVE path.",
+  "authorized_actions": [
+    "Read-only inspect platform_clinic_registry, platform_tenant_registry, identity invariants, Medplum Organization and ERP company references for the existing synthetic scope",
+    "Create the missing platform tenant and primary clinic lifecycle rows for CLN-PROD-001 / CLN-MAIN-001 through the existing audited registry repository",
+    "Record and verify the existing Medplum Organization and ERP company bindings required to activate that clinic",
+    "Activate the clinic only after bindings are verified",
+    "Prove the operational guard still returns 423 CLINIC_NOT_OPERATIONAL for a non-ACTIVE clinic",
+    "Record redacted evidence without secrets, tokens or patient payloads"
+  ],
+  "not_authorized": [
+    "Do not remap, rebind, merge or alter the existing synthetic physician identity, membership, DOCTOR role, PHYSICIAN qualification or TOTP",
+    "Do not bypass, weaken or disable the clinic operational write guard",
+    "Do not use fake or unverified external-system references",
+    "Do not create Patient or Encounter records or continue the P0 visit path",
+    "Do not change DNS, public ports, product code, containers, image digest or live session history",
+    "Do not push, merge, self-accept or claim E2E-VERIFIED or PRODUCTION-READY"
+  ],
+  "final_acceptance_gate": "HIGH: stop at AWAITING_VALIDATION for a non-cursor@host independent review."
+}

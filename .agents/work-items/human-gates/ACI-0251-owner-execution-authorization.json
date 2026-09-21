@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0251-POST-DEPLOY-BROWSER-P0-20260920",
+  "work_item_id": "ACI-0251",
+  "approval_type": "OWNER_RUNTIME_WALKTHROUGH_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-20T23:04:54+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "授权使用现有合成医师与 TOTP，经回环/SSH 隧道执行部署后的 N3 真实浏览器登录及 P0 接诊流程走查",
+  "recording_clerk": "codex@host",
+  "scope": "Use the existing synthetic physician, confirmed TOTP, loopback/SSH forwarding and a real isolated browser to exercise the post-deployment synthetic P0 visit workflow.",
+  "authorized_actions": [
+    "Read the existing root-only synthetic physician credential file without printing its contents",
+    "Use the existing workstation SSH forwards and isolated real Chrome session",
+    "Create and use only uniquely marked synthetic patient and encounter records when required by the P0 flow",
+    "Exercise explicit synthetic note, diagnosis, prescription, billing, dispensing, stock and completion actions only while every server gate permits them",
+    "Record redacted status and reconciliation identifiers without clinical text or secrets"
+  ],
+  "not_authorized": [
+    "No real patient lookup or write",
+    "No password or TOTP rotation, MFA bypass, identity, role, qualification or live-row change",
+    "No runtime configuration change, container recreation, deployment, DNS change or public port opening",
+    "No push, merge or production-readiness claim",
+    "No continuation after ambiguous identity, audit, safety, inventory or financial state"
+  ],
+  "final_acceptance_gate": "HIGH: stop at AWAITING_VALIDATION for a non-codex@host independent review."
+}

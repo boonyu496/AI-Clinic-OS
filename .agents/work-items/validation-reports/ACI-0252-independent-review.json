@@ -1,0 +1,189 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-025201",
+  "work_item_id": "ACI-0252",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INTEGRATION",
+  "commit_or_tree_ref": "01fbf3bf6e61189aa83c7b2c5c240ee3aecd6382",
+  "commands": [
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "npx prettier --check (ACI-0252 affected files)",
+    "git diff --check",
+    "psql -d clinic_integration -c SELECT FROM platform_tenant_registry",
+    "psql -d clinic_integration -c SELECT FROM platform_clinic_registry",
+    "psql -d clinic_integration -c SELECT FROM platform_clinic_lifecycle_audit_event",
+    "psql -d clinic_integration -c SELECT FROM identity and staff tables",
+    "psql -d medplum -c SELECT FROM Organization and PractitionerRole",
+    "psql -d medplum -c SELECT count and lastUpdated FROM Patient and Encounter",
+    "frappe python -c frappe.get_all(Company)",
+    "curl -X POST /v1/patients for unknown clinic 423 probe",
+    "curl -X POST /v1/patients for activated clinic 401 probe",
+    "curl /health/live and /health/ready"
+  ],
+  "results": [
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0252-independent-review.md",
+        "integrity_sha256": "f4d41d15bf13f95785c12dbaed566595cf1582c7e96f78ddce48fb3ef73ed9f8"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0252-independent-review.md",
+        "integrity_sha256": "f4d41d15bf13f95785c12dbaed566595cf1582c7e96f78ddce48fb3ef73ed9f8"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0252-independent-review.md",
+        "integrity_sha256": "f4d41d15bf13f95785c12dbaed566595cf1582c7e96f78ddce48fb3ef73ed9f8"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-sensitive-logs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0252-independent-review.md",
+        "integrity_sha256": "f4d41d15bf13f95785c12dbaed566595cf1582c7e96f78ddce48fb3ef73ed9f8"
+      }
+    },
+    {
+      "command": "npx prettier --check (ACI-0252 affected files)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0252-independent-review.md",
+        "integrity_sha256": "f4d41d15bf13f95785c12dbaed566595cf1582c7e96f78ddce48fb3ef73ed9f8"
+      }
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0252-independent-review.md",
+        "integrity_sha256": "f4d41d15bf13f95785c12dbaed566595cf1582c7e96f78ddce48fb3ef73ed9f8"
+      }
+    },
+    {
+      "command": "psql -d clinic_integration -c SELECT FROM platform_tenant_registry",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0252-independent-review.md",
+        "integrity_sha256": "f4d41d15bf13f95785c12dbaed566595cf1582c7e96f78ddce48fb3ef73ed9f8"
+      }
+    },
+    {
+      "command": "psql -d clinic_integration -c SELECT FROM platform_clinic_registry",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0252-independent-review.md",
+        "integrity_sha256": "f4d41d15bf13f95785c12dbaed566595cf1582c7e96f78ddce48fb3ef73ed9f8"
+      }
+    },
+    {
+      "command": "psql -d clinic_integration -c SELECT FROM platform_clinic_lifecycle_audit_event",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0252-independent-review.md",
+        "integrity_sha256": "f4d41d15bf13f95785c12dbaed566595cf1582c7e96f78ddce48fb3ef73ed9f8"
+      }
+    },
+    {
+      "command": "psql -d clinic_integration -c SELECT FROM identity and staff tables",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0252-independent-review.md",
+        "integrity_sha256": "f4d41d15bf13f95785c12dbaed566595cf1582c7e96f78ddce48fb3ef73ed9f8"
+      }
+    },
+    {
+      "command": "psql -d medplum -c SELECT FROM Organization and PractitionerRole",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0252-independent-review.md",
+        "integrity_sha256": "f4d41d15bf13f95785c12dbaed566595cf1582c7e96f78ddce48fb3ef73ed9f8"
+      }
+    },
+    {
+      "command": "psql -d medplum -c SELECT count and lastUpdated FROM Patient and Encounter",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0252-independent-review.md",
+        "integrity_sha256": "f4d41d15bf13f95785c12dbaed566595cf1582c7e96f78ddce48fb3ef73ed9f8"
+      }
+    },
+    {
+      "command": "frappe python -c frappe.get_all(Company)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0252-independent-review.md",
+        "integrity_sha256": "f4d41d15bf13f95785c12dbaed566595cf1582c7e96f78ddce48fb3ef73ed9f8"
+      }
+    },
+    {
+      "command": "curl -X POST /v1/patients for unknown clinic 423 probe",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0252-independent-review.md",
+        "integrity_sha256": "f4d41d15bf13f95785c12dbaed566595cf1582c7e96f78ddce48fb3ef73ed9f8"
+      }
+    },
+    {
+      "command": "curl -X POST /v1/patients for activated clinic 401 probe",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0252-independent-review.md",
+        "integrity_sha256": "f4d41d15bf13f95785c12dbaed566595cf1582c7e96f78ddce48fb3ef73ed9f8"
+      }
+    },
+    {
+      "command": "curl /health/live and /health/ready",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0252-independent-review.md",
+        "integrity_sha256": "f4d41d15bf13f95785c12dbaed566595cf1582c7e96f78ddce48fb3ef73ed9f8"
+      }
+    }
+  ],
+  "coverage": [
+    "Independent verification of live PostgreSQL registry tables on 82.156.85.60: CLN-PROD-001 tenant and CLN-MAIN-001 clinic ACTIVE with status_version=4 and PLATFORM_VERIFIED",
+    "Independent verification of 4 sequential platform clinic lifecycle audit events with actor_role=PLATFORM_ADMIN",
+    "Independent verification of Medplum Organization bcd953ee-f406-4785-b494-713756ea94f1 and ERPNext site erp.internal Company Clinic",
+    "Independent verification of unchanged synthetic physician invariants (02490000-...-0001, CLN-PROD-001/CLN-MAIN-001, DOCTOR, PHYSICIAN, CONFIRMED)",
+    "Adversarial live fail-closed probe: unknown clinic POST /v1/patients returns 423 CLINIC_NOT_OPERATIONAL",
+    "Adversarial live authentication probe: activated clinic POST /v1/patients returns 401 AUTHENTICATION_REQUIRED with zero patient writes",
+    "Live health probes /health/live and /health/ready both return 200 OK with all 7 readiness checks ok/configured",
+    "Zero patient or encounter records created during ACI-0252; count remains at 5 historic test fixtures",
+    "Governance scripts check-work-items, check-handoffs, check-governance, check-sensitive-logs, Prettier and git diff --check all PASS"
+  ],
+  "unverified_items": [
+    "Browser P0 walkthrough retry was not authorized under ACI-0252 and remains unperformed",
+    "Host clinical.env CLINIC_ERP_TENANT_ID and CLINIC_ERP_CLINIC_ID remain UUIDs distinct from CLN-PROD-001 / CLN-MAIN-001",
+    "Medplum PractitionerRole resource remains 404 (practitioner role count is 0)",
+    "Public DNS remains withheld and public 80/443 remain DROP"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0252-independent-review.md",
+      "integrity_sha256": "f4d41d15bf13f95785c12dbaed566595cf1582c7e96f78ddce48fb3ef73ed9f8"
+    }
+  ],
+  "integrity_sha256": "0252010000000000000000000000000000000000000000000000000000002521"
+}

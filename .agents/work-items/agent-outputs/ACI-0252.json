@@ -1,0 +1,111 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0252a010-2009-4a50-a252-202304000010",
+  "work_item_id": "ACI-0252",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "identity-governance",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0252a001-2009-4a50-a252-202304000001",
+  "causation_id": "0252a001-2009-4a50-a252-202304000002",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "CLN-PROD-001",
+    "clinic_id": "CLN-MAIN-001",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0252-owner-lifecycle-alignment-authorization.json",
+        "integrity_sha256": "0252aa0100000000000000000000000000000000000000000000000000000252",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized audited platform-clinic lifecycle alignment for the existing synthetic scope only."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0252aa0100000000000000000000000000000000000000000000000000000252"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0252-clinic-lifecycle-alignment.md",
+      "integrity_sha256": "0252aa0500000000000000000000000000000000000000000000000000000252",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Existing synthetic scope now has an ACTIVE, PLATFORM_VERIFIED clinic lifecycle record. Physician invariants are unchanged. The operational guard still returns 423 for a non-ACTIVE clinic."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0252-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["redacted_runtime_evidence", "independent_review"]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED",
+  "summary": "The existing synthetic scope CLN-PROD-001 / CLN-MAIN-001 now has an auditable platform-clinic lifecycle record. Official repository transitions created PENDING_CONFIGURATION, recorded and verified Medplum Organization plus ERP company Clinic bindings, then activated the clinic to ACTIVE. The synthetic physician membership, DOCTOR role, PHYSICIAN qualification and TOTP were unchanged. An unauthenticated patient POST still returns 423 CLINIC_NOT_OPERATIONAL for an unknown clinic and 401 AUTHENTICATION_REQUIRED for the activated clinic. No Patient or Encounter was created. AWAITING_VALIDATION and GO_LIVE_WITHHELD remain active.",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0252-clinic-lifecycle-alignment.md",
+      "integrity_sha256": "0252aa0500000000000000000000000000000000000000000000000000000252",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": ["PlatformClinicLifecycleAlignmentEvidence@ACI-0252"],
+  "risk_and_fallback": "Do not treat this as E2E-VERIFIED or PRODUCTION-READY. Host CLINIC_ERP_TENANT_ID/CLINIC_ERP_CLINIC_ID remain UUIDs distinct from the physician scope strings; billing/dispense mapping was not authorized. Independent non-cursor@host review is required before any P0 browser retry.",
+  "handoff": {
+    "next_agents": ["verification-release", "orchestrator"],
+    "acceptance_conditions": [
+      "redacted lifecycle evidence exists",
+      "a non-cursor@host reviewer independently validates the evidence"
+    ],
+    "blocked_by": [
+      "independent validation is outstanding",
+      "browser P0 retry is outside this authorization",
+      "ERP HTTP mapping UUIDs are still distinct from CLN-PROD-001 / CLN-MAIN-001"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0252-owner-lifecycle-alignment-authorization.json",
+        "integrity_sha256": "0252aa0100000000000000000000000000000000000000000000000000000252",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Lifecycle alignment execution only; independent review and final acceptance remain outstanding."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "0252aa0800000000000000000000000000000000000000000000000000000252",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/reviewer-independent",
+      "integrity_sha256": "0252aa0900000000000000000000000000000000000000000000000000000252",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "0252aa1000000000000000000000000000000000000000000000000000000252",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0252aa0600000000000000000000000000000000000000000000000000000252"
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0250-OWNER-DEPLOY-44FC8BE-20260920",
+  "work_item_id": "ACI-0250",
+  "approval_type": "OWNER_DEPLOY_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-20T22:39:03+08:00",
+  "authorization_source": "direct owner instruction in current conversation",
+  "owner_instruction_summary": "授权将已验收的 exact SHA 44fc8be9f5b9dd40eb1d50be0a7e5e259b7169b7 受控部署到临床主机合成环境",
+  "recording_clerk": "antigravity@host",
+  "candidate_sha": "44fc8be9f5b9dd40eb1d50be0a7e5e259b7169b7",
+  "target_host": "82.156.85.60",
+  "target_environment": "SYNTHETIC_CLOUD_TEST_CLINICAL_HOST",
+  "authorized_actions": [
+    "Build production integration image from exact SHA 44fc8be on clinical host using infra/docker/production/Dockerfile.integration",
+    "Pin new image digest in host /etc/clinic-os/clinical.env",
+    "Recreate integration container with zero external downtime and verify health endpoints",
+    "Verify staff_session.issued_at single-source timestamp contract in deployed container",
+    "Verify loopback Nginx proxy, Dex discovery, and cross-host ERPNext tunnel",
+    "Verify public firewall ports remain dropped and public DNS remains withheld"
+  ],
+  "not_authorized": [
+    "Do not push to origin or any remote git repository",
+    "Do not modify public DNS clinic.boonai.cn",
+    "Do not open public ports 80/443 or database ports",
+    "Do not import or use real patient data",
+    "Do not modify historical live session rows in database",
+    "Do not mark PRODUCTION-READY or lift GO_LIVE_WITHHELD"
+  ],
+  "notes": "项目所有者在当前会话明确签发「授权将已验收的 exact SHA 44fc8be9f5b9dd40eb1d50be0a7e5e259b7169b7 受控部署到临床主机合成环境」。antigravity@host 执行受控部署并登记本授权门禁。部署后所有公网防火墙封闭，DNS 保持未解析，GO_LIVE_WITHHELD。"
+}

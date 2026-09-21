@@ -1,0 +1,60 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0251",
+  "title": "N3 部署后合成医师真实浏览器 P0 接诊走查",
+  "construction_phase": "RELEASE_PREP",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "doctor-workspace",
+  "objective": "使用现有合成医师与 TOTP，经回环/SSH 隧道验证已部署修复，并在真实隔离浏览器中按失败关闭边界走查合成 P0 接诊流程。",
+  "non_goals": [
+    "不使用真实患者、真实诊疗、真实收费或真实库存",
+    "不修改密码、TOTP、身份、角色、资格或历史会话",
+    "不改运行配置、不重新部署、不改 DNS 或公网端口",
+    "不 commit、不 push、不自验收、不宣称生产就绪"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "output/playwright/aci-0251/**"
+  ],
+  "forbidden_actions": [
+    "禁止秘密、口令、TOTP 种子、令牌、临床正文或未脱敏患者对象进入证据或普通日志",
+    "禁止查询或写入真实患者",
+    "禁止绕过 MFA、权限、审计、Safety、库存或收费门禁",
+    "禁止远端配置修改、容器重建、部署、push、DNS 或公网端口开放",
+    "禁止实施者自验收"
+  ],
+  "acceptance_criteria": [
+    "现有合成医师通过密码与 TOTP 建立合格会话",
+    "受保护 API 在已部署时间戳契约下返回成功",
+    "只使用唯一标记的合成患者与接诊数据",
+    "P0 每个正式动作仅通过显式医生 UI 与服务器门禁执行",
+    "证据无秘密、无真实患者、无临床正文",
+    "执行后停在 AWAITING_VALIDATION"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "reviewer.independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0251-owner-execution-authorization.json",
+    "integrity_sha256": "0251aa0100000000000000000000000000000000000000000000000000000251"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0251.json",
+    "integrity_sha256": "0251aa0300000000000000000000000000000000000000000000000000000251"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0251.json",
+    "integrity_sha256": "0251aa0600000000000000000000000000000000000000000000000000000251"
+  },
+  "notes": "Deployment runtime login, TOTP, protected-session APIs and qualified workspace passed. Synthetic patient search passed, but patient creation failed closed with 423 CLINIC_NOT_OPERATIONAL because the exact clinic scope has no platform_clinic_registry row. No Patient or Encounter was created; execution stopped and awaits independent validation plus separate owner authorization for audited clinic-lifecycle alignment.",
+  "integrity_sha256": "0251aa0400000000000000000000000000000000000000000000000000000251"
+}
