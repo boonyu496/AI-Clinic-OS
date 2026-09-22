@@ -8769,3 +8769,16 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：`WAITING_INTAKE` 投影未关闭时仍可能被结转；现网仍是旧 Integration；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
 - 下一步明确动作：非 `cursor@host` 隔离检出本冻结提交（parent `7a62cc6`）重跑 exact-SHA 复核。禁止实施者自验收。禁止 push、部署、改 DNS 或开放公网。
 - 建议技能：独立复核协议。
+
+## 2026-09-22 10:00 GMT+8 — cursor@host — ACI-0259 记录 exact candidate SHA
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-22 10:00 GMT+8；`ACI-0259_AWAITING_VALIDATION / FROZEN_CANDIDATE / GO_LIVE_WITHHELD`。已释放在岗锁。未授权合入。
+- 任务目标：把 VR-025901 要求的 exact candidate SHA / parent SHA / 变更路径写入交接，供非 `cursor@host` 隔离复审。
+- 完成结果：产品候选 exact SHA `61331142eea709b63b43ba40d449d61a28ff23eb`；父提交 `7a62cc62378dd34c09310a53317b1eb928f9c696`。本条只记录 SHA，不改产品口径。未部署、未 push。
+- 变更文件：ACI-0259 交接、HANDOFF-INDEX、路线图、`AI-HANDOFF.md`、`AI-ONDUTY.md`。产品六文件与 ADR/合同仍以 `6133114` 为准。
+- 实际检查：`git rev-parse HEAD` 冻结提交为 `61331142eea709b63b43ba40d449d61a28ff23eb`；`git rev-parse HEAD^` 为 `7a62cc62378dd34c09310a53317b1eb928f9c696`；`git diff --name-only 7a62cc6..6133114` 共 20 路径。
+- 数据归属/权限/审计/临床安全影响：仅治理戳记；未写 Medplum/ERPNext；未结束接诊。
+- 阻塞或剩余风险：`WAITING_INTAKE` 投影未关闭时仍可能被结转；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：非 `cursor@host` 隔离检出 `61331142eea709b63b43ba40d449d61a28ff23eb`（parent `7a62cc62378dd34c09310a53317b1eb928f9c696`）重跑独立复核。禁止实施者自验收。禁止 push、部署、改 DNS 或开放公网。
+- 建议技能：独立复核协议。
