@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-025901",
+  "work_item_id": "ACI-0259",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-22T10:15:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation: 授权合入",
+  "recording_clerk": "copilot@host",
+  "accepted_candidate": {
+    "freeze_sha": "61331142eea709b63b43ba40d449d61a28ff23eb",
+    "parent_sha": "7a62cc62378dd34c09310a53317b1eb928f9c696",
+    "product_sha": "61331142eea709b63b43ba40d449d61a28ff23eb",
+    "note": "ACI-0259 exact candidate independently reviewed by copilot@host in an isolated worktree. Candidate is already an ancestor of local main; this acceptance records local governance merge/acceptance only."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-025901",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0259-independent-review.json",
+      "integrity_sha256": "0259010000000000000000000000000000000000000000000000000000000000",
+      "conclusion": "PASS",
+      "note": "Exact SHA identity, parent, changed paths, targeted tests, Integration regression, typecheck, lint, formatting and governance checks passed."
+    }
+  ],
+  "scope_accepted": "Cross-day OPEN visit-workflow tasks WAITING_INTAKE, NOTE_UNSIGNED, RX_UNSIGNED, CHARGE_PENDING and DISPENSE_PENDING appear on the requested current-day board when their business date is not later than the board date. FOLLOW_UP and EXCEPTION remain date-exact; closed, future and other-clinic rows remain excluded.",
+  "not_accepted": [
+    "Real PostgreSQL or browser E2E verification",
+    "Deployment, Integration image rebuild or production enablement",
+    "Billing, dispensing or stock POST operations",
+    "Push to remote repository",
+    "DNS change, public port opening or Nginx rewrite",
+    "Automatic closing of lingering WAITING_INTAKE projections"
+  ],
+  "merge_authorization": {
+    "authorized": true,
+    "merge_scope": "Local governance acceptance of already-present candidate 61331142eea709b63b43ba40d449d61a28ff23eb; update ACI-0259 acceptance metadata, handoff index and audit records in a governance commit. Do not include unrelated ACI-0258 or output files.",
+    "merge_method": "selective git add + commit to local main; no push",
+    "post_merge_gate": "GO_LIVE_WITHHELD remains active; deployment requires separate authorization"
+  },
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}

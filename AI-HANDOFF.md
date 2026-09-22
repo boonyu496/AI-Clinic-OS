@@ -7509,6 +7509,31 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 下一步明确动作：非 `cursor@host` 按独立复核协议实机复核本次自愈演练。未经另授不 push、不改 DNS、不开 80/443。
 - 建议技能：独立复核协议。
 
+## 2026-09-22 10:15 GMT+8 — copilot@host — ACI-0259 所有者验收与本地合入
+
+- 执行 AI 身份：`copilot@host`
+- 更新时间与状态：2026-09-22 10:15 GMT+8；`ACCEPTED / AP-025901 / GO_LIVE_WITHHELD`。
+- 任务目标：执行项目所有者“授权合入”指令。
+- 完成结果：记录 owner-final-acceptance `AP-025901`；更新 ACI-0259 为 `ACCEPTED`；更新 Task Handoff 与 HANDOFF-INDEX。候选 exact SHA `61331142eea709b63b43ba40d449d61a28ff23eb` 已在本地 `main` 历史中，因此未重复合并产品提交，仅追加治理验收记录。
+- 变更文件：`.agents/work-items/approvals/ACI-0259-owner-final-acceptance.json`、ACI-0259 工单/交接/索引、`AI-HANDOFF.md`。未包含 ACI-0258 或 Playwright 输出。
+- 实际检查：此前 exact-SHA 独立复核 VR-025901 已通过；本次执行治理校验、格式检查、空白检查，并提交本地治理 commit。
+- 数据归属/权限/审计/临床安全影响：仅本地治理验收；未写 Medplum/ERPNext，未执行收费、发药、扣库或部署；`GO_LIVE_WITHHELD` 保持。
+- 阻塞或剩余风险：真实 PostgreSQL、浏览器 E2E、生产部署仍未验证；`WAITING_INTAKE` 遗留 OPEN 投影可能继续跨日；任何 push、部署、DNS 或公网开放需另行授权。
+- 下一步明确动作：保留本地治理验收结果，等待另行部署授权。
+- 建议技能：治理验收；独立复核协议。
+
+## 2026-09-22 10:08 GMT+8 — copilot@host — ACI-0259 exact-SHA 独立复核
+
+- 执行 AI 身份：`copilot@host`
+- 更新时间与状态：2026-09-22 10:08 GMT+8；`VALIDATED_CANDIDATE / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：按 exact SHA `61331142eea709b63b43ba40d449d61a28ff23eb` 重审 ACI-0259。
+- 完成结果：在全新隔离 worktree 核对 parent `7a62cc62378dd34c09310a53317b1eb928f9c696`、变更路径及 `git diff --check`；定向测试 13/13、Integration 全量 1439 passed/36 skipped、类型/Lint/Prettier、治理校验和敏感日志扫描均通过。`VR-025901` 更新为 `PASS`。
+- 变更文件：ValidationReport、ACI-0259 工单状态、Task Handoff、HANDOFF-INDEX、AI-ONDUTY 和本交接记录。未改产品源码，未合入。
+- 数据归属/权限/审计/临床安全影响：仅独立代码/治理复核；未访问真实患者，未写 Medplum/ERPNext，未执行收费/发药/扣库、部署、push、DNS 或公网变更。
+- 阻塞或剩余风险：等待项目所有者人工验收；未验证真实 PostgreSQL、浏览器 E2E 或生产环境；`WAITING_INTAKE` 遗留 OPEN 投影仍可能跨日显示；`GO_LIVE_WITHHELD` 不变。
+- 下一步明确动作：项目所有者审阅 `VR-025901` 并决定是否验收；不得自动合入或部署。
+- 建议技能：独立复核协议；项目所有者人工验收。
+
 ## 2026-09-22 08:32 GMT+8 — copilot@host — ACI-0259 独立复核
 
 - 执行 AI 身份：`copilot@host`

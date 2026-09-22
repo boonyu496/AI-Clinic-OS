@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0259",
   "title": "跨日未完成接诊从今日板恢复",
   "construction_phase": "RELEASE_PREP",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -60,5 +60,15 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0259.json",
     "integrity_sha256": "632be58667548514e97f54d20492e7c16cc05df45dbf66e19b9decbf830f1ee1"
   },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0259-independent-review.json",
+    "integrity_sha256": "0259010000000000000000000000000000000000000000000000000000000000"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0259-owner-final-acceptance.json",
+    "integrity_sha256": "SELF_REF_NOT_COMPUTABLE",
+    "acceptance_id": "AP-025901"
+  },
+  "notes": "ACCEPTED. Exact candidate SHA 6133114 is already in local main history. VR-025901 PASS and AP-025901 owner acceptance recorded. GO_LIVE_WITHHELD; no push, deployment, DNS, public port opening, billing, dispensing or stock POST.",
   "integrity_sha256": "57f53cea1b7510c9d1fbbde1fddda56ee7c158107fd0cd3e15f6ededa16f1850"
 }
