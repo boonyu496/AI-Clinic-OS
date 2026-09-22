@@ -16,3 +16,10 @@ AI-HANDOFF.md
 
 # Dex footer is a Go html/template fragment of closing tags, not a standalone HTML document.
 infra/docker/cloud-test/dex-web/templates/footer.html
+
+# Synthetic test walkthrough helpers archive with frozen checksum ledger
+output/
+
+# Governance artifacts with integrity hash verification
+.agents/work-items/
+

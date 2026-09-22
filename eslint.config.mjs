@@ -1,4 +1,4 @@
-﻿import js from "@eslint/js";
+import js from "@eslint/js";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
@@ -16,6 +16,7 @@ export default tseslint.config(
       "**/.agents-v2-backup-20260817/**",
       "**/.p0-note-draft-backup/**",
       "**/.p0-note-draft-frontend-backup/**",
+      "output/**",
     ],
   },
   {

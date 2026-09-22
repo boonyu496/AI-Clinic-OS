@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0266",
+  "title": "N1 发布候选质量门禁收口（ESLint 与 Prettier 忽略配置修复）",
+  "construction_phase": "RELEASE_PREP",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "orchestrator",
+  "objective": "按所有者授权，将 output/** 补充至 eslint.config.mjs ignores 清单，并将 output/ 与 .agents/work-items/ 补充至 .prettierignore 清单；保护 output/playwright/ 已由 ACI-0265 冻结的 40 项 SHA-256 文件哈希台账不被篡改；使全仓 pnpm lint 与 pnpm format:check 达到 0 错误全绿；不修改任何产品业务代码，不 push，保持 GO_LIVE_WITHHELD。",
+  "non_goals": [
+    "不修改核心临床与业务领域代码",
+    "不对 output/playwright/ 执行 prettier --write 或改动任何脚本字节",
+    "不执行远程 git push",
+    "不修改 DNS 或 Nginx 配置",
+    "不宣称 PRODUCTION-READY 或解除 GO_LIVE_WITHHELD",
+    "实施者不得自验收"
+  ],
+  "allowed_paths": [
+    "eslint.config.mjs",
+    ".prettierignore",
+    ".agents/**",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:\\Temp\\ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止对 output/playwright/ 执行格式化改写",
+    "禁止修改业务代码",
+    "禁止远程 push 或修改生产端口",
+    "禁止实施者自验收"
+  ],
+  "acceptance_criteria": [
+    "eslint.config.mjs 正确排除 output/**",
+    ".prettierignore 正确排除 output/ 与 .agents/work-items/",
+    "corepack pnpm lint 0 errors 通过",
+    "corepack pnpm format:check 通过",
+    "output/playwright/ 40 项哈希台账 100% 保持吻合",
+    "全仓四检通过"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0266-owner-n1-lint-prettier-authorization.json",
+    "integrity_sha256": "06cdba5847dc67bf724570445751dd7290bd65017c17f2b780610d82196d29cd"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0266.json",
+    "integrity_sha256": "f8f731945b783fe77a59586be1df309720bf049d71553c925475180d26322617"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0266.json",
+    "integrity_sha256": "2df81d4f1df93c7a41e45b4a2ecfb103d1ce8992f5ea1da0d73ce53fa3aedb84"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0266-independent-review.json",
+    "integrity_sha256": "0266010000000000000000000000000000000000000000000000000000000000"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0266-owner-final-acceptance.json",
+    "integrity_sha256": "SELF_REF_NOT_COMPUTABLE",
+    "acceptance_id": "AP-026601"
+  },
+  "notes": "ACCEPTED via AP-026601 after VR-026601 PASS. Local N1 RC frozen at product SHA 10fec9f plus ESLint/Prettier ignore overlay. Playwright ledger 40/40 retained. GO_LIVE_WITHHELD; no git tag, no product push, no PRODUCTION-READY claim.",
+  "integrity_sha256": "0266aa0300000000000000000000000000000000000000000000000000000266"
+}

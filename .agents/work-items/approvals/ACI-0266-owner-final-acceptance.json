@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-026601",
+  "work_item_id": "ACI-0266",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-23T00:28:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation: 对 ACI-0266 出具独立复核报告 VR-026601。复核通过后，授权签发最终验收 AP-026601，正式冻结 N1 发布候选（Release Candidate）。",
+  "recording_clerk": "cursor@host",
+  "accepted_candidate": {
+    "n1_release_candidate": "LOCAL_N1_RC_FROZEN",
+    "product_sha": "10fec9f5dbd690fa9e632a783a4a29f4a1a13398",
+    "parent_sha": "bd7110eab5e0eb771fe19b793d054d2eb1967a6d",
+    "tooling_overlay": [
+      "eslint.config.mjs ignores output/**",
+      ".prettierignore excludes output/ and .agents/work-items/"
+    ],
+    "quality_gates": "lint 0/0, format:check PASS, typecheck PASS, build PASS, audit 0 high, doctor-web 256 PASS, integration 1442 PASS, governance four PASS",
+    "playwright_ledger": "40/40 MATCH",
+    "go_live_decision": "SYNTHETIC_TEST_ONLY blockedCount=12",
+    "note": "VR-026601 independently reran N1 quality gates on product SHA 10fec9f plus the authorized tooling overlay. This freezes a local N1 Release Candidate for governance. It does not create a git tag, push to remote, lift GO_LIVE_WITHHELD, or claim PRODUCTION-READY."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-026601",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0266-independent-review.json",
+      "integrity_sha256": "0266010000000000000000000000000000000000000000000000000000000000",
+      "conclusion": "PASS",
+      "note": "Independent cursor@host review confirmed ignore-list scope, 40/40 hash ledger, full quality-gate rerun and go-live still withheld."
+    }
+  ],
+  "n1_rc_freeze": {
+    "frozen": true,
+    "freeze_kind": "LOCAL_GOVERNANCE_FREEZE",
+    "product_sha": "10fec9f5dbd690fa9e632a783a4a29f4a1a13398",
+    "git_tag": "NOT_CREATED",
+    "remote_push": "NOT_AUTHORIZED",
+    "immutable_image_digest": "WITHHELD",
+    "sbom": "WITHHELD",
+    "license_inventory": "WITHHELD",
+    "go_live": "WITHHELD"
+  },
+  "scope_accepted": "Accept ACI-0266 quality-gate closure and freeze the local N1 Release Candidate at product SHA 10fec9f with the accepted ESLint/Prettier ignore overlay. Preserve GO_LIVE_WITHHELD.",
+  "not_accepted": [
+    "Production deployment or production traffic",
+    "Real patient data or production IAM",
+    "PRODUCTION-READY status",
+    "Push to remote repository",
+    "Creation of an immutable git tag or GitHub release",
+    "DNS, Nginx or public-port change",
+    "IMAGE_DIGEST, SBOM or LICENSE_INVENTORY as produced artifacts",
+    "Lifting GO_LIVE_WITHHELD"
+  ],
+  "merge_authorization": {
+    "authorized": true,
+    "merge_scope": "Local governance acceptance metadata, ACI-0266 work item status, handoff, navigation index and N1 RC freeze record only; no product push or tag.",
+    "merge_method": "selective local governance update; no product push",
+    "post_merge_gate": "GO_LIVE_WITHHELD remains active; production use, remote freeze tag and image digest pinning require separate authorization"
+  },
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}

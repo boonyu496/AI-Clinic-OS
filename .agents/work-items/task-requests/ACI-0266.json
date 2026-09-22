@@ -1,0 +1,57 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0266a001-2026-4266-a266-000000000001",
+  "work_item_id": "ACI-0266",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "orchestrator",
+  "correlation_id": "0266a001-2026-4266-a266-000000000002",
+  "causation_id": "0266a001-2026-4266-a266-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0266-owner-n1-lint-prettier-authorization.json",
+        "integrity_sha256": "06cdba5847dc67bf724570445751dd7290bd65017c17f2b780610d82196d29cd",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized tooling configuration adjustment for release candidate gate closure."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0266a00100000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "evidence": [],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0266-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["independent_review"]
+      }
+    ]
+  },
+  "description": "Adjust eslint.config.mjs and .prettierignore to exclude output/ and .agents/work-items/ from static linters, achieving 0 errors in pnpm lint and pnpm format:check while protecting frozen SHA-256 walkthrough script hashes.",
+  "requested_actions": [
+    "Add output/** to eslint.config.mjs ignores",
+    "Add output/ and .agents/work-items/ to .prettierignore",
+    "Run pnpm lint and pnpm format:check to verify clean output",
+    "Verify output/playwright/README.md 40/40 ledger match"
+  ],
+  "constraints": [
+    "Do not modify files under output/playwright/",
+    "Do not modify application code in apps/, services/, packages/",
+    "Do not push to remote",
+    "Keep GO_LIVE_WITHHELD active"
+  ]
+}

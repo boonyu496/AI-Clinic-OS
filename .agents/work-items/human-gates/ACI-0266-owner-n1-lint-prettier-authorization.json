@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0266-N1-QUALITY-GATES-20260923",
+  "work_item_id": "ACI-0266",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-23T00:06:27+08:00",
+  "authorization_source": "direct owner instruction in current conversation: 批准创建并执行 ACI-0266，修复 ESLint 与 Prettier 忽略配置以闭环 N1 全量质量门禁",
+  "owner_instruction_summary": "创建并执行 ACI-0266，修复 eslint.config.mjs 与 .prettierignore 忽略清单，闭环 N1 全量质量与代码风格门禁。",
+  "recording_clerk": "antigravity@host",
+  "scope": "Tooling configuration adjustment for release candidate gate closure: exclude output/** from eslint.config.mjs and exclude output/ and .agents/work-items/ from .prettierignore, preserving frozen SHA-256 hashes of synthetic walkthrough scripts and integrity hashes of governance artifacts.",
+  "authorized_actions": [
+    "Add output/** to ignores in eslint.config.mjs",
+    "Add output/ and .agents/work-items/ to .prettierignore",
+    "Run lint and format:check to verify 0 errors",
+    "Verify output/playwright/README.md 40/40 ledger match",
+    "Update work item, agent output, handoff and roadmap tracking"
+  ],
+  "not_authorized": [
+    "No running prettier --write on output/playwright/ or modifying walkthrough helper script contents",
+    "No modifying core clinical, business or UI code in apps/, services/, packages/",
+    "No git push to remote",
+    "No modifying DNS or Nginx configurations",
+    "No opening public 80/443 on test hosts",
+    "No claiming PRODUCTION-READY or lifting GO_LIVE_WITHHELD",
+    "No implementer self-acceptance"
+  ],
+  "prerequisites": [
+    "All prior Release Prep items ACI-0249 through ACI-0265 ACCEPTED in delivery baseline",
+    "Working tree clean on SHA 10fec9f5dbd690fa9e632a783a4a29f4a1a13398"
+  ],
+  "final_acceptance_gate": "HIGH: stop at AWAITING_VALIDATION for independent review before owner final acceptance."
+}

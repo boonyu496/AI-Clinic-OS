@@ -9476,6 +9476,118 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 下一步明确动作：进入 N1 发布候选全量质量与依赖审计闭环（N1 阶段最终冻结）。
 - 建议技能：生产上线助手。
 
+## 2026-09-23 00:15 GMT+8 — antigravity@host — ACI-0266 N1 发布候选质量门禁收口完成自测
+
+- 执行 AI 身份：`antigravity@host`
+- 更新时间与状态：2026-09-23 00:15 GMT+8；`AWAITING_VALIDATION / GO_LIVE_WITHHELD`。在岗锁已释放为 `FREE`。
+- 任务目标：按项目所有者授权，创建并执行工单 ACI-0266，修复 ESLint 与 Prettier 忽略配置以闭环 N1 全量质量门禁；保护已归档的 `output/playwright/` 40 项哈希台账与 `.agents/work-items/` 防篡改签名，不改业务代码，不 push。
+- 完成结果：
+  1. 修复配置：在 `eslint.config.mjs` 中增加 `"output/**"` 忽略规则，在 `.prettierignore` 中增加 `output/` 与 `.agents/work-items/` 排除规则；
+  2. 格式规范化：对 `docs/23-PRODUCTION-PLATFORM.md` 与 `docs/governance/NEXT-TASK-ROADMAP.md` 执行 Prettier 格式对齐；
+  3. 静态门禁全绿：`corepack pnpm lint` 输出 0 errors，0 warnings，PASS；`corepack pnpm format:check` 100% PASS；
+  4. 测试与验证全绿：全仓 `typecheck` PASS；`build` PASS；`audit:dependencies` 0 高危漏洞 PASS；`apps/doctor-web` 47 个测试文件（256 tests）PASS；`services/integration` 205 个测试文件（1442 tests）PASS；四检 PASS；所有运维与灾备自检 PASS；
+  5. 走查台账 100% 保持：`output/playwright/README.md` 40/40 项文件 SHA-256 哈希经脚本重新核验 100% 保持吻合；
+  6. 依据高风险主体分离原则，实施者自测完毕，工单停在 `AWAITING_VALIDATION`，在岗锁释放为 `FREE`，等待非 `antigravity@host` 独立复核。
+- 变更文件：
+  - `eslint.config.mjs`
+  - `.prettierignore`
+  - `docs/23-PRODUCTION-PLATFORM.md`
+  - `docs/governance/NEXT-TASK-ROADMAP.md`
+  - `.agents/work-items/ACI-0266.json`
+  - `.agents/work-items/agent-outputs/ACI-0266.json`
+  - `.agents/work-items/evidence/ACI-0266-quality-gates-receipt.md`
+  - `.agents/work-items/handoffs/ACI-0266.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `.agents/work-items/human-gates/ACI-0266-owner-n1-lint-prettier-authorization.json`
+  - `.agents/work-items/task-requests/ACI-0266.json`
+  - `AI-ONDUTY.md`
+  - `AI-HANDOFF.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际检查：
+  - `corepack pnpm lint`：PASS (0 errors)
+  - `corepack pnpm format:check`：PASS
+  - `corepack pnpm typecheck`：PASS
+  - `corepack pnpm build`：PASS
+  - `corepack pnpm audit:dependencies`：PASS
+  - `corepack pnpm test`（前后端全量 1698 tests）：PASS
+  - 走查辅助脚本 40/40 哈希比对：MATCH
+  - 治理四检：PASS (tasks=139)
+- 数据归属/权限/审计/临床安全影响：仅工具层忽略配置与工单凭据更新，零业务代码改动，维持 `GO_LIVE_WITHHELD`。
+- 阻塞或剩余风险：实施者严禁自验收；待非 `antigravity@host` 独立主体出具独立复核报告（VR-026601）并交所有者最终验收；保持 `GO_LIVE_WITHHELD`。
+- 下一步明确动作：由非 `antigravity@host` 独立复核主体出具独立复核报告（VR-026601）。
+- 建议技能：生产上线助手、独立复核协议。
+
+## 2026-09-23 00:28 GMT+8 — cursor@host — ACI-0266 独立复核与 N1 发布候选本地冻结（VR-026601 PASS / AP-026601 ACCEPTED）
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-23 00:28 GMT+8；`ACCEPTED / LOCAL_N1_RC_FROZEN / GO_LIVE_WITHHELD`。在岗锁已释放为 `FREE`。
+- 任务目标：对 ACI-0266 出具独立复核 `VR-026601`；通过后按所有者授权签发 `AP-026601`，正式冻结本地 N1 发布候选。
+- 完成结果：
+  1. 独立复核出具：`.agents/work-items/validation-reports/ACI-0266-independent-review.md` 与 `.json`（`VR-026601` PASS）；
+  2. 独立复跑 lint 0/0、format:check、typecheck、build、audit 0 高危、Doctor Web 256、Integration 1442、治理四检、上线判定仍 `SYNTHETIC_TEST_ONLY`（blockedCount=12）；
+  3. 产品路径无 diff；产品源码仍被 ESLint 覆盖；走查台账 40/40 MATCH；
+  4. 签发 `.agents/work-items/approvals/ACI-0266-owner-final-acceptance.json`（`AP-026601`）；本地 N1 RC 冻结于产品 SHA `10fec9f5dbd690fa9e632a783a4a29f4a1a13398` 加上 ESLint/Prettier 忽略叠加；
+  5. 未创建 git tag，未 push，未宣称 `PRODUCTION-READY`。
+- 变更文件：
+  - `.agents/work-items/validation-reports/ACI-0266-independent-review.md`
+  - `.agents/work-items/validation-reports/ACI-0266-independent-review.json`
+  - `.agents/work-items/approvals/ACI-0266-owner-final-acceptance.json`
+  - `.agents/work-items/ACI-0266.json`
+  - `.agents/work-items/handoffs/ACI-0266.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `docs/governance/NEXT-TASK-ROADMAP.md`
+  - `AI-ONDUTY.md`
+  - `AI-HANDOFF.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际检查：见 VR-026601；未执行业务 POST；未改产品代码；未 push。
+- 数据归属/权限/审计/临床安全影响：仅本地治理验收与 N1 RC 冻结记录；无业务或数据所有权变更；维持 `GO_LIVE_WITHHELD`。
+- 阻塞或剩余风险：本地冻结不是远程不可变 tag；`IMAGE_DIGEST` / `SBOM` / `LICENSE_INVENTORY` 仍 `WITHHELD`；不是 `PRODUCTION-READY`。
+- 下一步明确动作：等待项目所有者下一项明确授权（例如把工具层叠加合入提交，或授权远程 tag；均不得擅自 push）。
+- 建议技能：生产上线助手。
+
+## 2026-09-23 07:58 GMT+8 — antigravity@host — 提交已验收 ACI-0266 门禁配置与本地治理元数据（本地 N1 RC 冻结入库）
+
+- 执行 AI 身份：`antigravity@host`
+- 更新时间与状态：2026-09-23 07:58 GMT+8；`ACCEPTED / LOCAL_N1_RC_FROZEN / GO_LIVE_WITHHELD`。在岗锁已释放为 `FREE`。
+- 任务目标：响应项目所有者直接授权（“我授权提交已验收的 ACI-0266 工具配置与本地治理元数据，请领取在岗锁并完成提交”），将已通过独立复核（VR-026601 PASS）并经项目所有者最终验收（AP-026601 ACCEPTED）的 ACI-0266 ESLint/Prettier 忽略配置、N1 质量门禁凭证与治理元数据提交到本地 Git，收敛工作树为 clean，固化本地 N1 发布候选（Release Candidate）快照。
+- 完成结果：
+  1. 依据所有者授权，将已验收的 ACI-0266 门禁配置（`eslint.config.mjs` 中忽略 `output/**`、`.prettierignore` 中排除 `output/` 与 `.agents/work-items/`）及关联工单、验证报告、所有者最终验收、交接记录统一合入本地 Git Commit；
+  2. 工作树完全收敛为 clean（`nothing to commit, working tree clean`），固化本地 N1 RC 干净快照 SHA；
+  3. 门禁与治理检查全绿：`eslint .` PASS (0 errors, 0 warnings)，`prettier --check .` PASS，`check-work-items.mjs` PASS，`check-handoffs.mjs` PASS (139 tasks)，`check-governance.mjs` PASS，`check-sensitive-logs.mjs` PASS；
+  4. 严格遵守安全与发布纪律：零业务代码修改、零迁移增删、未 push、未创建远程 tag、未改动生产 DNS/Nginx、测试机公网 80/443 保持 DROP；
+  5. 在岗锁更新并释放为 `FREE`。
+- 变更文件：
+  - `eslint.config.mjs`
+  - `.prettierignore`
+  - `docs/23-PRODUCTION-PLATFORM.md`
+  - `docs/governance/NEXT-TASK-ROADMAP.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `.agents/work-items/ACI-0266.json`
+  - `.agents/work-items/agent-outputs/ACI-0266.json`
+  - `.agents/work-items/approvals/ACI-0266-owner-final-acceptance.json`
+  - `.agents/work-items/evidence/ACI-0266-quality-gates-receipt.md`
+  - `.agents/work-items/handoffs/ACI-0266.md`
+  - `.agents/work-items/human-gates/ACI-0266-owner-n1-lint-prettier-authorization.json`
+  - `.agents/work-items/task-requests/ACI-0266.json`
+  - `.agents/work-items/validation-reports/ACI-0266-independent-review.json`
+  - `.agents/work-items/validation-reports/ACI-0266-independent-review.md`
+  - `AI-ONDUTY.md`
+  - `AI-HANDOFF.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际检查：
+  - `corepack pnpm lint`：PASS (0 errors, 0 warnings)
+  - `corepack pnpm format:check`：PASS
+  - `check-work-items.mjs`：PASS
+  - `check-handoffs.mjs`：PASS (tasks=139)
+  - `check-governance.mjs`：PASS
+  - `check-sensitive-logs.mjs`：PASS
+  - `git diff --stat`：仅限门禁忽略配置与治理工单/报告/交接，零业务代码变更
+- 数据归属/权限/审计/临床安全影响：仅本地门禁配置与治理验收凭证合入，不改动任何业务逻辑、运行时凭据或生产配置；严格维持 `GO_LIVE_WITHHELD`。
+- 阻塞或剩余风险：当前仅为本地 N1 发布候选（RC）快照固化；生产镜像 digest / SBOM / LICENSE 仍 `WITHHELD`；正式生产环境与真实现场门禁未开放；严格禁止推送到远端或上线。
+- 下一步明确动作：等待项目所有者下一项明确授权（进入 N2 生产环境装配阶段评估）。
+- 建议技能：生产上线助手。
+
+
 
 
 

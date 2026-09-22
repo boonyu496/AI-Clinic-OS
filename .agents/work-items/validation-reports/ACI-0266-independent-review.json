@@ -1,0 +1,148 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-026601",
+  "work_item_id": "ACI-0266",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "STATIC_AND_REPO_QUALITY_GATE_RERUN",
+  "commit_or_tree_ref": "UNFROZEN_TOOLING_OVERLAY_ON_10fec9f5dbd690fa9e632a783a4a29f4a1a13398",
+  "parent_commit": "bd7110eab5e0eb771fe19b793d054d2eb1967a6d",
+  "conclusion": "PASS / AWAITING_HUMAN_GATE",
+  "commands": [
+    "git rev-parse HEAD; git diff --name-only HEAD",
+    "node:crypto SHA-256 of authorization, TaskRequest, AgentOutput, evidence and playwright ledger",
+    "corepack pnpm lint",
+    "corepack pnpm format:check",
+    "corepack pnpm typecheck",
+    "corepack pnpm build",
+    "corepack pnpm audit:dependencies",
+    "corepack pnpm --filter @ai-clinic/doctor-web test",
+    "corepack pnpm --filter @ai-clinic/integration test",
+    "corepack pnpm exec eslint apps/doctor-web/src services/integration/src --max-warnings 0",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test and formal scan",
+    "node infra/security/validate-deployment-security.mjs --self-test and baseline",
+    "node scripts/migration-lab/run-migration-lab.mjs --self-test",
+    "node infra/operations/recovery-lab/run-recovery-drill.mjs --self-test",
+    "node testing/rehearsal/run-p0-rehearsal.mjs --self-test",
+    "node infra/operations/pilot-monitor/run-pilot-monitor.mjs --self-test",
+    "node infra/operations/go-live-decision/run-go-live-decision.mjs --self-test"
+  ],
+  "results": [
+    {
+      "check": "product path isolation",
+      "status": "PASS",
+      "details": "no git diff under apps/, services/, packages/ or infra/"
+    },
+    {
+      "check": "eslint ignore is output-only",
+      "status": "PASS",
+      "details": "output/** added; targeted eslint of apps/doctor-web/src and services/integration/src still PASS with --max-warnings 0"
+    },
+    {
+      "check": "prettier ignore protects frozen hashes",
+      "status": "PASS",
+      "details": "output/ and .agents/work-items/ excluded; format:check PASS; playwright ledger 40/40 MATCH"
+    },
+    {
+      "check": "declared artifact hashes",
+      "status": "PASS",
+      "details": "authorization, TaskRequest, AgentOutput and quality receipt 4/4 MATCH"
+    },
+    {
+      "check": "corepack pnpm lint",
+      "status": "PASS",
+      "details": "0 errors, 0 warnings"
+    },
+    {
+      "check": "corepack pnpm format:check",
+      "status": "PASS",
+      "details": "All matched files use Prettier code style"
+    },
+    {
+      "check": "corepack pnpm typecheck",
+      "status": "PASS",
+      "details": "integration, ui and doctor-web tsc --noEmit"
+    },
+    {
+      "check": "corepack pnpm build",
+      "status": "PASS",
+      "details": "integration tsc build and doctor-web vite production build"
+    },
+    {
+      "check": "corepack pnpm audit:dependencies",
+      "status": "PASS",
+      "details": "No known vulnerabilities found"
+    },
+    {
+      "check": "doctor-web tests",
+      "status": "PASS",
+      "details": "47 files, 256 tests passed"
+    },
+    {
+      "check": "integration tests",
+      "status": "PASS",
+      "details": "205 files passed, 14 skipped; 1442 passed, 36 skipped"
+    },
+    {
+      "check": "governance four checks",
+      "status": "PASS",
+      "details": "check-governance PASS; check-work-items PASS; check-handoffs PASS tasks=139; sensitive-logs PASS"
+    },
+    {
+      "check": "go-live decision remains withheld",
+      "status": "PASS",
+      "details": "SYNTHETIC_TEST_ONLY; blockedCount=12; PRODUCTION-READY not claimed"
+    }
+  ],
+  "coverage": [
+    "ESLint and Prettier ignore-list scope versus product source",
+    "Frozen output/playwright SHA-256 ledger",
+    "Independent rerun of lint, format, typecheck, build, audit, unit/integration tests and governance gates",
+    "Go-live decision still fail-closed"
+  ],
+  "unverified_items": [
+    "Tooling overlay is not an exact git commit or immutable tag.",
+    "No remote push, GitHub tag or independent fetch/checkout of a freeze tag.",
+    "IMAGE_DIGEST, SBOM and LICENSE_INVENTORY remain WITHHELD.",
+    "No real PostgreSQL, Medplum/FHIR, ERPNext/Marley, production IAM, hardware or production traffic verification.",
+    "No browser E2E was executed by the reviewer."
+  ],
+  "business_writes_performed_by_reviewer": false,
+  "n1_rc_freeze_recommendation": {
+    "eligible": true,
+    "product_sha": "10fec9f5dbd690fa9e632a783a4a29f4a1a13398",
+    "freeze_kind": "LOCAL_GOVERNANCE_FREEZE",
+    "git_tag": "NOT_CREATED",
+    "go_live": "WITHHELD"
+  },
+  "next_action": "Project owner final acceptance AP-026601 and local N1 RC freeze",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0266-independent-review.md",
+      "integrity_sha256": "1cef5d49b0d93505d5a14a902e252b2a5d0f5270b72835efd5c2b64517730c09"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0266-owner-n1-lint-prettier-authorization.json",
+      "integrity_sha256": "06cdba5847dc67bf724570445751dd7290bd65017c17f2b780610d82196d29cd"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0266-quality-gates-receipt.md",
+      "integrity_sha256": "307714c88c8e06eed708b84454866d25eefcf87ef8cdabd0f685986fbd44ae11"
+    },
+    {
+      "uri": "repo://output/playwright/README.md",
+      "integrity_sha256": "3c97a2f195130439dbc0301efed219e371ff4dcf59b16f60b82c937ae1cad0cc"
+    }
+  ],
+  "integrity_sha256": "0266010000000000000000000000000000000000000000000000000000000000"
+}
