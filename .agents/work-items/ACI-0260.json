@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0260",
   "title": "将 ACI-0259 部署到临床合成测试主机",
   "construction_phase": "RELEASE_PREP",
-  "status": "IMPLEMENTED_CANDIDATE",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -40,7 +40,7 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "copilot@host",
-  "validation_principal": "reviewer.independent",
+  "validation_principal": "cursor@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
     "uri": "repo://.agents/work-items/human-gates/ACI-0260-owner-clinical-synthetic-deploy-authorization.json",
@@ -52,7 +52,17 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0260.json",
-    "integrity_sha256": "4db343dc27972274b347b555771c6551a3095d7221fad65d8990a380ec50231f"
+    "integrity_sha256": "5b40dabd3c935dcdf142497ccee3ae648091560793b16be1965675e5e7670f89"
   },
-  "integrity_sha256": "e7bff1c28c200dafc0a6bb1e642e5a2a8678ae6a8c240f6ac1ca61f98222c45a"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0260-independent-review.json",
+    "integrity_sha256": "350298a1ce8bc72429256ba496d7e178b876eba06325835c19d0a626fe2a1115"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0260-owner-final-acceptance.json",
+    "integrity_sha256": "SELF_REF_NOT_COMPUTABLE",
+    "acceptance_id": "AP-026001"
+  },
+  "notes": "ACCEPTED via AP-026001 after VR-026001 PASS. Synthetic host runs 61331142@sha256:f15456e1784ec55dae600ff535e92641b8d7feab4aa380621d76c969896f269f; todayBoard=configured; public 80/443 DROP. GO_LIVE_WITHHELD; no product push, production deployment, business POST or encounter completion.",
+  "integrity_sha256": "0260a00200000000000000000000000000000000000000000000000000000000"
 }

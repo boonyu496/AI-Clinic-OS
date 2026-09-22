@@ -8808,6 +8808,13 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 下一步明确动作：非 `cursor@host` 独立复核本失败关闭。所有者另行决定：授权同一合成日新开含签方接诊并续跑三步，或授权产品变更以恢复跨日未完成接诊。禁止 push、改 DNS 或开放公网。
 - 建议技能：独立复核协议；生产上线助手。
 
+## 2026-09-22 17:13 GMT+8｜copilot@host — ACI-0260 VR-026001 所有者验收
+
+- 状态：`ACCEPTED / GO_LIVE_WITHHELD`。
+- 完成结果：根据项目所有者「VR-026001 授权批准合入」记录 AP-026001。ACI-0260 的 exact SHA `61331142` 合成主机部署已通过非实施者 live 独立复核并被接受；镜像摘要为 `sha256:f15456e1784ec55dae600ff535e92641b8d7feab4aa380621d76c969896f269f`。
+- 检查与结果：VR-026001 PASS；工单、交接、路线图和 owner acceptance 已更新。未 push、未部署新版本、未执行业务 POST、未改 DNS/Nginx/公网端口。
+- 下一步明确动作：如需继续 ACI-0261，必须另行取得明确的合成业务写入授权，不自动执行收费、发药或扣库。
+
 ## 2026-09-22 08:15 GMT+8 — cursor@host — ACI-0259 跨日未完成接诊今日板恢复
 
 - 执行 AI 身份：`cursor@host`
@@ -8860,3 +8867,77 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：完整 P0 收费/发药/扣库写入未做；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
 - 下一步明确动作：项目所有者签发「授权部署 ACI-0259 SHA `6133114` 到临床合成测试主机」；未授权前不得部署、POST、push、改 DNS 或开放公网。
 - 建议技能：生产上线助手；授权后另开受控工单做受控部署，不得夹带收费/发药/扣库 POST。
+
+## 2026-09-22 11:35 GMT+8 — cursor@host — ACI-0261 恢复后合成接诊剩余写入失败关闭
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-22 11:35 GMT+8；`ACI-0261_AWAITING_VALIDATION / FAIL_CLOSED_FEFO_ALLOCATION_IDENTITY_UNSTABLE / GO_LIVE_WITHHELD`。已关闭工作站回环 SSH 转发并释放在岗锁。
+- 任务目标：按所有者授权，在 SHA `61331142` 今日板上恢复既有合成已签 Encounter，并按收费 → 发药核验 → 库存过账顺序写入。不结束接诊。
+- 完成结果：今日板恢复 PASS。收费创建/过账/现金结清，`billing_charge=1` `POSTED|PAID`。发药 POST 两次 409 `FEFO_ALLOCATION_MISMATCH`；连续 FEFO GET 的 `sourceVersion` 固定为 `erpnext-batch-read-v1`，`validUntil` 每次变化。库存未写。接诊未结束。公网 80/443 DROP。
+- 变更文件：ACI-0261 工单/授权/任务请求/AgentOutput/证据/交接、HANDOFF-INDEX、路线图、合成主机清单、`output/playwright/aci-0261/**`、`AI-ONDUTY.md`、`AI-HANDOFF.md`。未改产品源码。未 commit、未 push。
+- 实际检查：`validate:agent-governance` / `validate:work-items` / `validate:handoffs` / `scan:sensitive-logs` PASS；Node `--check` 脚本通过；回环 HTTPS/Dex 200；live/ready 200；ERP `pong`；公网 80/443 连接超时。未跑全量 Integration 套件；未再 POST 发药。
+- 数据归属/权限/审计/临床安全影响：仅合成范围。收费已过账到 Integration durable 仓储；未写发药核验或 ERP 库存事务；未写新的 Medplum 临床事实；未结束接诊；无真实患者。
+- 阻塞或剩余风险：现网 FEFO identity 把时钟 `validUntil` 算进相等比较，POST 无法对齐 GET 推荐。15 条 `WAITING_INTAKE` 残留投影仍结转。不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：非 `cursor@host` 独立复核本失败关闭。产品修复须另行授权。禁止实施者自验收。禁止 push、改 DNS 或开放公网。
+- 建议技能：独立复核协议；生产上线助手。
+
+## 2026-09-22 13:36 GMT+8｜copilot@host — ACI-0261 exact-SHA 独立复核
+
+- 状态：`PASS / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD`。
+- 任务目标：按 exact SHA `61331142eea709b63b43ba40d449d61a28ff23eb` 独立复核 ACI-0261 FEFO 失败关闭结果。
+- 完成结果：在干净 detached worktree `C:\Temp\clinic-aci0261-review-6133114` 核对 HEAD、父提交和差异；确认 Reader 每次生成动态 `validUntil`，完整 FEFO identity 严格比较会在该字段漂移时返回 `FEFO_ALLOCATION_MISMATCH`；失败发生在发药核验持久化前，库存过账要求已有核验，因此保持零发药/零扣库。已生成 `VR-026101` Markdown/JSON ValidationReport。
+- 变更文件：`.agents/work-items/validation-reports/ACI-0261-independent-review.md`、`.agents/work-items/validation-reports/ACI-0261-independent-review.json`、`AI-ONDUTY.md`、`AI-HANDOFF.md`；未修改产品源码、迁移、部署、DNS、公网端口或真实数据。
+- 检查与结果：候选 exact SHA/父提交/干净树/diff check PASS；Integration 定向 4 文件 32 项 PASS；Integration 全量 205 文件中 14 跳过、1439 PASS/36 跳过；Integration typecheck PASS；治理、工单、交接、敏感日志 PASS；独立 validUntil 漂移探针 1 项 PASS；公网 80/443 只读检查均不可达；报告 JSON 解析与 Prettier PASS。外部浏览器/数据库回执已审阅但本轮未用凭据重放。
+- 数据归属/权限/审计/临床安全影响：仅合成证据复核；Medplum/FHIR 与 ERPNext/Marley 事实源未新增写入；发药/库存失败关闭和审计边界保持；无真实患者数据。
+- 阻塞或剩余风险：FEFO identity 的时钟字段导致当前 GET 推荐无法稳定提交；修复必须另开授权产品工单并重新独立复核。ACI-0260 部署复核可能仍待完成；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：项目所有者审阅 `VR-026101`；在另行授权并修复前不得重试发药、扣库、结束接诊、push、部署、改 DNS 或开放公网。
+- 建议技能：生产上线助手、独立复核协议。
+
+## 2026-09-22 16:20 GMT+8｜copilot@host — ACI-0262 所有者验收与本地治理合入
+
+- 状态：`ACCEPTED / LOCAL_GOVERNANCE_MERGED / GO_LIVE_WITHHELD`。
+- 完成结果：记录 AP-026201。候选 exact SHA `f3cf017b781a4823c5644f385a1340115ec3cd7d` 已经是本地 `main` HEAD，因此无需新的 Git merge；ACI-0262 工单、交接索引和路线图已更新为 `ACCEPTED`。
+- 检查与结果：工单校验已通过；未 push、未部署、未 live 发药/扣库、未改 DNS/Nginx/公网端口。
+- 下一步明确动作：如需部署或重试 live 发药/扣库，必须另行取得明确授权；继续保持 `GO_LIVE_WITHHELD`。
+
+## 2026-09-22 14:52 GMT+8 — cursor@host — ACI-0262 FEFO 分配身份排除 TTL 漂移
+
+- 执行 AI 身份：`cursor@host`（按所有者指令接续 `codex@host` 在途 ACI-0262）。
+- 更新时间与状态：2026-09-22 14:52 GMT+8；`ACI-0262_AWAITING_VALIDATION / LOCAL_TESTED / NOT_FROZEN / GO_LIVE_WITHHELD`。已释放在岗锁。未授权合入、部署或 live 发药。
+- 任务目标：修复 VR-026101 确认的 FEFO `validUntil` 时钟漂移缺陷；只排除 TTL 截止时间的业务身份相等比较，保留 POST 实时 ERP 重读与全部安全门禁。
+- 完成结果：
+  1. 域比较由整对象 `JSON.stringify` 改为业务字段相等，忽略 Reader 每次生成的 `validUntil`；
+  2. 仅 TTL 相差 100ms 时核验 `READY_TO_VERIFY`；来源版本、营业日、批次、库位、效期、数量、单位、换算版本不一致仍失败关闭；
+  3. 路由测试证明 GET 推荐后 POST 仍调用 Reader 2 次，TTL 变化不阻断核验，且 `stockMutated=false`；
+  4. ADR-014、ERP 数据模型与 Integration 合同已同步。未部署、未 push、未 live POST。
+- 变更文件：`services/integration/src/domain/dispensing.ts` 及测试、`services/integration/src/routes/dispensing.test.ts`、ADR-014、`docs/04-ERPNEXT-DATA-MODEL.md`、`docs/05-INTEGRATION-CONTRACT.md`、ACI-0262 工单/授权/任务请求/AgentOutput/证据/交接、HANDOFF-INDEX、路线图、`AI-ONDUTY.md`、`AI-HANDOFF.md`。保留共享脏树中的 ACI-0261 与 `output/playwright/**`。未 commit、未 push。
+- 实际检查：Integration 全量 Vitest 1442 passed / 36 skipped；Integration typecheck PASS；治理四检 PASS；定向 Prettier PASS。未跑浏览器 E2E；未登录临床测试主机；未 POST 发药/库存。
+- 数据归属/权限/审计/临床安全影响：只改 Integration 发药核验身份比较。ERPNext 仍是库存事实源；Medplum 未写。过期/隔离/召回/数量/换算/租户诊所/授权/审计门禁未放宽。核验成功仍不扣库存。
+- 阻塞或剩余风险：exact SHA 未冻结，独立复核前不得验收。现网仍是旧比较逻辑。`codex@host` 起草了产品比较修复，也不得做本候选最终验收。不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：项目所有者授权冻结候选提交后，由非 `cursor@host`（且最好非 `codex@host`）按 exact SHA 独立复核。禁止 live 发药、扣库、结束接诊、push、部署、改 DNS 或开放公网。禁止实施者自验收。
+- 建议技能：独立复核协议。
+
+## 2026-09-22 16:05 GMT+8｜copilot@host — ACI-0262 候选冻结与 exact-SHA 独立复核
+
+- 状态：`PASS / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD`。
+- 任务目标：按所有者授权冻结 ACI-0262 候选提交，并由非 `cursor@host`、非 `codex@host` 的主体独立复核 FEFO 分配身份修复。
+- 完成结果：冻结 exact SHA `f3cf017b781a4823c5644f385a1340115ec3cd7d`，父提交 `efb58e2e5eb495b3d11d7baa2acf16415184cf5f`；提交仅含 6 个授权路径。独立 detached worktree 复核确认 `validUntil` 不再参与业务身份相等，POST 仍实时重读 ERP，其余身份字段继续失败关闭。
+- 变更文件：候选提交的 6 个授权产品/合同路径；新增 `.agents/work-items/validation-reports/ACI-0262-independent-review.md`、`.agents/work-items/validation-reports/ACI-0262-independent-review.json`，并追加 ACI-0262/root/临时交接；未部署、未 push、未改 DNS/Nginx/公网端口、未 live 写入。
+- 检查与结果：定向 2 文件 19 项 PASS；Integration 全量 205 文件中 14 跳过、1442 PASS/36 跳过；typecheck、候选 lint、Prettier、治理/工单/交接/敏感日志均 PASS；报告 JSON/格式 PASS。
+- 数据归属/权限/审计/临床安全影响：仅修复 Integration 发药核验身份比较；ERPNext/Marley 仍为库存事实源，未写 Medplum 或 ERP；授权、租户/诊所、过期/隔离/召回、数量、单位换算、审计和库存前置门禁未放宽；无真实患者数据。
+- 阻塞或剩余风险：未验证真实 PostgreSQL、Medplum/FHIR、ERPNext/Marley、生产 IAM、浏览器 E2E 或生产流量；候选未部署，不能称 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：项目所有者审阅 `VR-026201`；在接受并另行授权部署前，不得 live 重试发药/扣库、结束接诊、push、部署、改 DNS 或开放公网。
+- 建议技能：生产上线助手、独立复核协议。
+
+## 2026-09-22 17:10 GMT+8 — cursor@host — ACI-0260 独立部署复核
+
+- 执行 AI 身份：`cursor@host`（非实施者；实施者为 `copilot@host`）。
+- 更新时间与状态：2026-09-22 17:10 GMT+8；`VR-026001 PASS / VALIDATED_CANDIDATE / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：独立复核 ACI-0260 部署证据：exact SHA `61331142eea709b63b43ba40d449d61a28ff23eb`、Integration 镜像摘要、健康检查、今日板配置与公网 80/443 关闭状态。
+- 完成结果：隔离 worktree HEAD/父提交/干净树 PASS。临床机独立 SSH 确认运行镜像 `clinic-os/production-integration:61331142@sha256:f15456e1784ec55dae600ff535e92641b8d7feab4aa380621d76c969896f269f`；`health/live` 与 `health/ready` HTTP 200，`todayBoard=configured`；回环 HTTPS 与 Dex discovery HTTP 200；无 `0.0.0.0:80/443`；工作站公网 80/443 连接超时。未业务 POST、未 push、未改 DNS/Nginx。
+- 变更文件：VR-026001 Markdown/JSON、独立 live 取证、ACI-0260 工单/交接、HANDOFF-INDEX、路线图、合成主机清单、`AI-ONDUTY.md`、`AI-HANDOFF.md`。未改产品源码。
+- 实际检查：隔离 `git rev-parse`/`diff --check`；独立 SSH 镜像/env/live/ready/listen；工作站 noproxy 公网超时；治理四检。未重跑 ACI-0259 全量测试（已由 VR-025901 覆盖）。
+- 数据归属/权限/审计/临床安全影响：只读主机核验；未写 Medplum/ERP；未打印密钥。
+- 阻塞或剩余风险：主机 `/opt/clinic-os` 不是 git 仓库，源码 SHA 以镜像 tag/digest 为准。本地已验收的 ACI-0262 `f3cf017` 尚未部署。不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：项目所有者审阅 `VR-026001`。禁止 push、改 DNS、开放公网或未经授权部署新 SHA。
+- 建议技能：独立复核协议；生产上线助手。

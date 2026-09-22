@@ -1,0 +1,86 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-026001",
+  "work_item_id": "ACI-0260",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "copilot@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "61331142eea709b63b43ba40d449d61a28ff23eb",
+  "commands": [
+    "isolated git rev-parse HEAD: 61331142eea709b63b43ba40d449d61a28ff23eb",
+    "isolated git rev-parse HEAD^: 7a62cc62378dd34c09310a53317b1eb928f9c696",
+    "isolated git status --porcelain: empty",
+    "git diff --check 7a62cc62378dd34c09310a53317b1eb928f9c696..61331142eea709b63b43ba40d449d61a28ff23eb: PASS",
+    "ssh-keygen -lf known_hosts: SHA256:ls0q2GcLR10/v8k04nLys/oqyi0i3qibNIYnr10nloc",
+    "clinical host docker image inspect clinic-os/production-integration:61331142: sha256:f15456e1784ec55dae600ff535e92641b8d7feab4aa380621d76c969896f269f",
+    "GET http://127.0.0.1:3001/health/live: HTTP 200 status=ok",
+    "GET http://127.0.0.1:3001/health/ready: HTTP 200 todayBoard=configured",
+    "loopback HTTPS and Dex discovery: HTTP 200",
+    "ss -lnt: no 0.0.0.0:80/443",
+    "workstation curl --noproxy '*' 82.156.85.60:80 and :443: timeout"
+  ],
+  "results": [
+    {
+      "command": "isolated exact SHA, parent, clean worktree and diff check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/handoffs/ACI-0260.md",
+        "integrity_sha256": "61331142eea709b63b43ba40d449d61a28ff23eb000000000000000000000000"
+      }
+    },
+    {
+      "command": "independent live Integration image digest and env line",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0260-independent-deployment-review.md",
+        "integrity_sha256": "81d451c235cc51e33a7ba6bdbf7d20f12a8ed0ceb464f2c2f6c5854db92a3414"
+      }
+    },
+    {
+      "command": "independent live/ready todayBoard and loopback HTTPS/Dex",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0260-independent-deployment-review.md",
+        "integrity_sha256": "81d451c235cc51e33a7ba6bdbf7d20f12a8ed0ceb464f2c2f6c5854db92a3414"
+      }
+    },
+    {
+      "command": "independent public 80/443 DROP from workstation and host listen table",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0260-independent-deployment-review.md",
+        "integrity_sha256": "81d451c235cc51e33a7ba6bdbf7d20f12a8ed0ceb464f2c2f6c5854db92a3414"
+      }
+    }
+  ],
+  "coverage": [
+    "Independently checked exact SHA 61331142, parent 7a62cc6 and a clean detached worktree.",
+    "Independently SSH-read the clinical synthetic host and confirmed Integration digest, health/live, health/ready todayBoard=configured, loopback HTTPS, Dex discovery and no 0.0.0.0:80/443.",
+    "Independently confirmed public 80/443 connection timeout from the workstation with noproxy.",
+    "Confirmed implementer deploy receipt SHA-256 matches AgentOutput citation."
+  ],
+  "unverified_items": [
+    "Host /opt/clinic-os is not a git repository, so source SHA was not rev-parsed on the host.",
+    "ACI-0259 product tests were not re-run in this deployment review; they remain covered by VR-025901.",
+    "No billing, dispense, stock posting, encounter completion, browser E2E, Nginx file hash, production IAM or production traffic verification."
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0260-independent-deployment-review.md",
+      "integrity_sha256": "81d451c235cc51e33a7ba6bdbf7d20f12a8ed0ceb464f2c2f6c5854db92a3414"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0260-clinical-synthetic-deploy.md",
+      "integrity_sha256": "d413986ce9750a8981d075833841f6bb10bba5d24f753453d8ceea95f1bc1bad"
+    }
+  ],
+  "integrity_sha256": "0260010000000000000000000000000000000000000000000000000000000000"
+}

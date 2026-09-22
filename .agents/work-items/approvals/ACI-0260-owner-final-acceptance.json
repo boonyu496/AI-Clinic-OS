@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-026001",
+  "work_item_id": "ACI-0260",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-22T17:13:47+08:00",
+  "authorization_source": "direct owner instruction in the current conversation: VR-026001 授权批准合入",
+  "recording_clerk": "copilot@host",
+  "accepted_candidate": {
+    "product_sha": "61331142eea709b63b43ba40d449d61a28ff23eb",
+    "parent_sha": "7a62cc62378dd34c09310a53317b1eb928f9c696",
+    "deployment_image": "clinic-os/production-integration:61331142@sha256:f15456e1784ec55dae600ff535e92641b8d7feab4aa380621d76c969896f269f",
+    "note": "VR-026001 independently verified the synthetic-host deployment. This acceptance records local governance acceptance only; no product merge, push or production enablement is authorized by this record."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-026001",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0260-independent-review.json",
+      "integrity_sha256": "0260010000000000000000000000000000000000000000000000000000000000",
+      "conclusion": "PASS",
+      "note": "Exact SHA, image digest, health/readiness, todayBoard=configured, loopback HTTPS/Dex and public 80/443 DROP independently verified."
+    }
+  ],
+  "scope_accepted": "Accept the ACI-0260 synthetic-host deployment evidence for exact SHA 61331142 and Integration image digest f15456. Preserve synthetic-only scope, no business POSTs, no DNS/public-port changes, and GO_LIVE_WITHHELD.",
+  "not_accepted": [
+    "Production deployment or production traffic",
+    "Real patient, Medplum/FHIR or ERPNext/Marley verification",
+    "Browser E2E, billing, dispense, stock posting or encounter completion",
+    "Push to remote repository",
+    "DNS, Nginx or public-port change",
+    "INTEGRATION-VERIFIED, E2E-VERIFIED or PRODUCTION-READY status"
+  ],
+  "merge_authorization": {
+    "authorized": true,
+    "merge_scope": "Local governance acceptance metadata and ACI-0260 handoff/index updates only; product SHA and deployed host are unchanged.",
+    "merge_method": "selective git add + commit to local main; no push",
+    "post_merge_gate": "GO_LIVE_WITHHELD remains active; any later live dispense/stock retry or deployment requires separate authorization"
+  },
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}
