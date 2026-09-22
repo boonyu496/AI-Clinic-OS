@@ -1,0 +1,96 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0264a001-2026-4264-a264-000000000001",
+  "work_item_id": "ACI-0264",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "doctor-workspace",
+  "correlation_id": "0264a001-2026-4264-a264-000000000002",
+  "causation_id": "0264a001-2026-4264-a264-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0264-owner-encounter-completion-authorization.json",
+        "integrity_sha256": "pending-auth-hash",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized completing the synthetic Encounter 0460428f-77bc-4cb6-b94a-3b8912c82654."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "pending-scope-hash"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0261-remaining-p0-success.md",
+      "integrity_sha256": "pending-receipt-hash",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0261 completed dispense verification and ERP stock posting on the target Encounter."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0264-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["external_receipt", "independent_review"]
+      }
+    ]
+  },
+  "objective": "Execute encounter completion for synthetic Encounter 0460428f-77bc-4cb6-b94a-3b8912c82654 on clinical test host (82.156.85.60) via loopback/SSH real browser. Verify all prerequisites (PAID billing, dispense verification, ERP stock posting) hold, trigger completeEncounter via UI, verify POST /v1/encounters/:id/complete 200 and Encounter status becomes finished in Medplum.",
+  "non_goals": [
+    "No new Patient or Encounter creation",
+    "No new prescription or medication order",
+    "No Nginx, DNS, public port or push",
+    "No real patient data or implementer self-acceptance"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "output/playwright/aci-0264/**"
+  ],
+  "forbidden_actions": [
+    "No secret in evidence",
+    "No real patient write",
+    "No new patient creation",
+    "No implementer self-acceptance"
+  ],
+  "inputs": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0264-owner-encounter-completion-authorization.json",
+      "integrity_sha256": "pending-input-hash",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "Redacted encounter completion evidence",
+    "Confirmation of Medplum Encounter status=finished",
+    "AWAITING_VALIDATION status"
+  ],
+  "acceptance_criteria": [
+    "Target Encounter 0460428f-77bc-4cb6-b94a-3b8912c82654 resumed from today board",
+    "Billing is PAID, dispense verification exists, ERP stock posting exists",
+    "Encounter completion triggered via UI with dialog confirmation",
+    "POST /v1/encounters/:id/complete succeeds with 200",
+    "Medplum Encounter status verified as finished",
+    "Implementation stops at AWAITING_VALIDATION"
+  ],
+  "fallback": "If prerequisites are not met or completion fails, fail closed without side effects. Keep GO_LIVE_WITHHELD.",
+  "integrity_sha256": "0264a00100000000000000000000000000000000000000000000000000000000"
+}

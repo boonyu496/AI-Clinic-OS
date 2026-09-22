@@ -1,0 +1,95 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0261a001-2026-4261-a261-000000000001",
+  "work_item_id": "ACI-0261",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "doctor-workspace",
+  "correlation_id": "0261a001-2026-4261-a261-000000000002",
+  "causation_id": "0261a001-2026-4261-a261-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0261-owner-synthetic-p0-restored-writes-authorization.json",
+        "integrity_sha256": "720cd8cfe2ee0483b9bc1ca0b8e000795e61f5c9de058d1732532ade58b96432",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized billing, then dispense verification, then stock posting on the restored synthetic Encounter."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "720cd8cfe2ee0483b9bc1ca0b8e000795e61f5c9de058d1732532ade58b96432"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0260-clinical-synthetic-deploy.md",
+      "integrity_sha256": "d413986ce9750a8981d075833841f6bb10bba5d24f753453d8ceea95f1bc1bad",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0260 deployed SHA 61331142 to the clinical synthetic host; independent deploy review may still be pending."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0261-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["external_receipt", "independent_review"]
+      }
+    ]
+  },
+  "objective": "After the existing synthetic signed Encounter can be resumed from the today board on SHA 61331142, run remaining P0 writes in order: billing charge create/post/cash settle, dispense verification, then ERP stock posting. Synthetic scope only.",
+  "non_goals": [
+    "No new Patient or Encounter",
+    "No encounter completion",
+    "No Nginx, DNS, public port or push",
+    "No real patient data or implementer self-acceptance"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "output/playwright/aci-0261/**"
+  ],
+  "forbidden_actions": [
+    "No secret in evidence",
+    "No real patient write",
+    "No encounter completion",
+    "No implementer self-acceptance"
+  ],
+  "inputs": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0261-owner-synthetic-p0-restored-writes-authorization.json",
+      "integrity_sha256": "720cd8cfe2ee0483b9bc1ca0b8e000795e61f5c9de058d1732532ade58b96432",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "Redacted today-board resume evidence",
+    "Redacted billing, dispense and stock POST outcomes or fail-closed stop",
+    "AWAITING_VALIDATION status"
+  ],
+  "acceptance_criteria": [
+    "Resume only the authorized existing synthetic Encounter from today's board; fail closed without POSTs if it is absent",
+    "Billing create/post/cash settle then dispense verification then stock posting, or documented fail-closed stop",
+    "Encounter remains incomplete",
+    "No live deploy beyond current host, push, DNS or public 80/443 change",
+    "Implementation stops at AWAITING_VALIDATION"
+  ],
+  "fallback": "If the Encounter is still absent from today's board, stop with no POSTs. Keep GO_LIVE_WITHHELD.",
+  "integrity_sha256": "b9f679a26053c6de8988b5a10d2a4ca1d68fe94ec9708d373324f5282f436572"
+}

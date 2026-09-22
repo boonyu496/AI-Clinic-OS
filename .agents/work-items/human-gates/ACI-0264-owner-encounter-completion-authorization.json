@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0264-ENCOUNTER-COMPLETION-20260922",
+  "work_item_id": "ACI-0264",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-22T22:31:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation: 授权执行 ACI-0264",
+  "owner_instruction_summary": "在临床合成测试主机上，对已结清收费、已核验发药、已扣减 ERP 库存的合成 Encounter 0460428f-77bc-4cb6-b94a-3b8912c82654 执行最终的完结接诊操作（Encounter Completion），验证状态流转为 finished 并从今日板归档。",
+  "recording_clerk": "antigravity@host",
+  "scope": "Execute encounter completion for synthetic Encounter 0460428f-77bc-4cb6-b94a-3b8912c82654 on clinical test host (82.156.85.60) via loopback/SSH real browser. Verify all prerequisites (PAID billing, dispense verification, ERP stock posting) hold before completion. Verify Encounter status in Medplum transitions to finished and board archives. No new patient, no new prescription, no push, no DNS, no public 80/443.",
+  "authorized_actions": [
+    "Confirm target Encounter is present on today board and prerequisites (billing PAID, dispense_verification, stock_posting) exist",
+    "Resume that Encounter via loopback/SSH real Chrome",
+    "Click complete encounter button (handling confirmation dialog)",
+    "Verify POST /v1/encounters/:id/complete succeeds with HTTP 200",
+    "Verify Encounter status becomes finished in Medplum",
+    "Record redacted verification and stop at AWAITING_VALIDATION"
+  ],
+  "not_authorized": [
+    "No new Patient or Encounter creation",
+    "No new prescription or medication order",
+    "No real patient data",
+    "No product source change, Nginx rewrite, DNS, public 80/443, or push",
+    "No PRODUCTION-READY or E2E-VERIFIED claim; GO_LIVE_WITHHELD remains active",
+    "No implementer self-acceptance"
+  ],
+  "prerequisites": [
+    "ACI-0261 accepted via AP-026101: billing PAID, dispense_verification posted (6429ec61), ERP stock posted (4541f6db / MAT-STE-2026-00005)",
+    "Synthetic host running f3cf017 with todayBoard=configured and all health checks green"
+  ],
+  "final_acceptance_gate": "HIGH: stop at AWAITING_VALIDATION for an independent reviewer review."
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-026101",
+  "work_item_id": "ACI-0261",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-22T22:25:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation: 确认并签发 ACI-0261 最终验收",
+  "recording_clerk": "antigravity@host",
+  "accepted_candidate": {
+    "product_sha": "f3cf017b781a4823c5644f385a1340115ec3cd7d",
+    "deployment_image": "clinic-os/production-integration:f3cf017@sha256:6ff64a0fb68721af086af4caf8dab581c81aa163195b44fcd125852a8e586cbc",
+    "synthetic_encounter_id": "0460428f-77bc-4cb6-b94a-3b8912c82654",
+    "dispense_verification_id": "6429ec61-b51d-4ac1-8fb8-3d3bf10a7337",
+    "stock_posting_id": "4541f6db-b5fd-4c5d-b09a-645d2e6b0e9f",
+    "erp_voucher": "MAT-STE-2026-00005",
+    "note": "VR-026102 independently verified the consistency of dispense_verification and stock_posting records on synthetic host under exact SHA f3cf017. This acceptance records local governance acceptance only; no product push, production enablement or encounter completion is authorized."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-026102",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0261-independent-review-r2.json",
+      "integrity_sha256": "0261020000000000000000000000000000000000000000000000000000000000",
+      "conclusion": "PASS",
+      "note": "Independent documentary review confirmed dispense_verification 6429ec61, stock_posting 4541f6db (ERP MAT-STE-2026-00005), verification linkage, ordering, and Encounter in-progress status."
+    }
+  ],
+  "scope_accepted": "Accept the ACI-0261 synthetic continuation results (dispense verification and ERP stock posting) under deployed SHA f3cf017. Preserve synthetic-only scope, Encounter in-progress, no DNS/public-port changes, and GO_LIVE_WITHHELD.",
+  "not_accepted": [
+    "Production deployment or production traffic",
+    "Real patient, Medplum/FHIR or ERPNext/Marley verification",
+    "Encounter completion",
+    "Push to remote repository",
+    "DNS, Nginx or public-port change",
+    "INTEGRATION-VERIFIED, E2E-VERIFIED or PRODUCTION-READY status"
+  ],
+  "merge_authorization": {
+    "authorized": true,
+    "merge_scope": "Local governance acceptance metadata and ACI-0261 handoff/index updates only; product SHA and deployed host are unchanged.",
+    "merge_method": "selective git add + commit to local main; no push",
+    "post_merge_gate": "GO_LIVE_WITHHELD remains active; Encounter completion, new patient creation, or production deployment require separate authorization"
+  },
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}

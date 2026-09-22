@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0264",
+  "title": "已扣库合成接诊最终完结走查（Encounter Completion）",
+  "construction_phase": "RELEASE_PREP",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "doctor-workspace",
+  "objective": "按所有者授权，在临床合成测试主机上，对已结清收费、已核验发药、已扣减 ERP 库存的合成 Encounter 0460428f-77bc-4cb6-b94a-3b8912c82654 执行最终的完结接诊操作（Encounter Completion），验证状态由 in-progress 流转为 finished 并从今日板归档。仅合成范围，不新建患者，不改产品代码，不 push。",
+  "non_goals": [
+    "不新建 Patient 或 Encounter",
+    "不创建新处方或修改诊疗记录",
+    "不改产品源码、不改 Nginx/DNS/公网端口，不 push",
+    "不使用真实患者，实施者不得自验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "output/playwright/aci-0264/**"
+  ],
+  "forbidden_actions": [
+    "禁止新建患者或创建新处方",
+    "禁止 DNS、公网 80/443、Nginx 改写、push",
+    "禁止秘密或真实患者进入证据",
+    "禁止实施者自验收"
+  ],
+  "acceptance_criteria": [
+    "目标 Encounter 在今日板中恢复且满足完成接诊的前置条件（收费 PAID、发药已核验、库存已扣减）",
+    "通过医生工作台触发完成接诊（带确认弹窗交互）",
+    "POST /v1/encounters/:id/complete 返回 200 成功",
+    "Medplum 中目标 Encounter 状态流转为 finished",
+    "今日任务板不再将该已完成接诊列入进行中任务",
+    "公网 80/443 保持 DROP",
+    "独立复核通过后停在 AWAITING_HUMAN_GATE，交项目所有者签收"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0264-owner-encounter-completion-authorization.json",
+    "integrity_sha256": "983becbd6e90298064ec77992898a2236872298cb81e984983f66f4e717816ed"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0264.json",
+    "integrity_sha256": "0264a00100000000000000000000000000000000000000000000000000000000"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0264.json",
+    "integrity_sha256": "ba56c13363bbefcaec0efd008bc271abcc2934f64381f35662fa01d2c064e48b"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0264-independent-review.json",
+    "integrity_sha256": "e3236f6c72b561915f1ff00237de93365dde248b098c56cfcc03d6d84008fca3",
+    "report_id": "VR-026401",
+    "conclusion": "PASS"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0264-owner-final-acceptance.json",
+    "acceptance_id": "AP-026401",
+    "conclusion": "ACCEPTED"
+  },
+  "notes": "ACCEPTED via AP-026401 after VR-026401 PASS. Synthetic Encounter 0460428f-77bc-4cb6-b94a-3b8912c82654 flowed from in-progress to finished; billing, dispense verification, stock posting and ERP voucher MAT-STE-2026-00005 remained present. GO_LIVE_WITHHELD; no product push, production enablement, DNS/Nginx or public-port change.",
+  "integrity_sha256": "0264a00400000000000000000000000000000000000000000000000000000000"
+}

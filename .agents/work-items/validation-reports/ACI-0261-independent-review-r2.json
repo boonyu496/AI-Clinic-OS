@@ -1,0 +1,57 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-026102",
+  "work_item_id": "ACI-0261",
+  "risk_level": "HIGH",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "DOCUMENTARY_EXTERNAL_RECEIPT_REVIEW",
+  "conclusion": "PASS / AWAITING_HUMAN_GATE",
+  "checks": [
+    {
+      "check": "success receipt and task handoff key-field consistency",
+      "status": "PASS",
+      "details": "dispense ID, stock posting ID, Encounter ID, ERP voucher, verification link, status and ordering agree"
+    },
+    {
+      "check": "dispense verification to stock posting ordering",
+      "status": "PASS",
+      "details": "dispense 2026-09-22 13:54:37.072078+00 precedes stock 2026-09-22 13:54:37.228296+00"
+    },
+    {
+      "check": "Encounter completion boundary",
+      "status": "PASS_FROM_RECEIPT",
+      "details": "receipt and handoff report Encounter status in-progress"
+    },
+    {
+      "check": "public 80/443 boundary",
+      "status": "PASS_FROM_RECEIPT",
+      "details": "receipt and handoff retain public ports closed"
+    },
+    {
+      "check": "fresh clinical-host read-only query",
+      "status": "UNVERIFIED",
+      "details": "SSH default endpoint rejected public key; controlled port 51400 timed out; no retry with credentials or bypass"
+    }
+  ],
+  "reviewed_facts": {
+    "dispense_verification_id": "6429ec61-b51d-4ac1-8fb8-3d3bf10a7337",
+    "stock_posting_id": "4541f6db-b5fd-4c5d-b09a-645d2e6b0e9f",
+    "encounter_id": "0460428f-77bc-4cb6-b94a-3b8912c82654",
+    "erp_document_id": "MAT-STE-2026-00005",
+    "stock_status": "POSTED",
+    "stock_mutated": true,
+    "encounter_status": "in-progress"
+  },
+  "business_writes_performed_by_reviewer": false,
+  "unverified_boundaries": [
+    "No fresh live PostgreSQL query",
+    "No fresh Medplum/FHIR query",
+    "No fresh ERPNext query",
+    "No browser replay",
+    "No production IAM, hardware or production traffic verification"
+  ],
+  "next_action": "Project owner performs human gate; keep GO_LIVE_WITHHELD and do not repeat business writes",
+  "integrity_sha256": "pending-local-report-hash"
+}

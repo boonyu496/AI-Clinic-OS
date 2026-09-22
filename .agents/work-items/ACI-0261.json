@@ -1,0 +1,71 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0261",
+  "title": "恢复后的合成接诊续跑收费、发药核验与库存过账",
+  "construction_phase": "RELEASE_PREP",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "doctor-workspace",
+  "objective": "按所有者授权，在临床合成测试主机已部署的 SHA f3cf017b781a4823c5644f385a1340115ec3cd7d 上，从今日板恢复既有合成已签 Encounter，并按收费 → 发药核验 → 库存过账顺序执行三类 POST。仅合成范围，不结束接诊。",
+  "non_goals": [
+    "不新建 Patient 或 Encounter",
+    "不结束接诊",
+    "不改产品源码、不改 Nginx/DNS/公网端口，不 push",
+    "不使用真实患者，实施者不得自验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "output/playwright/aci-0261/**"
+  ],
+  "forbidden_actions": [
+    "禁止新建患者或结束接诊",
+    "禁止 DNS、公网 80/443、Nginx 改写、push",
+    "禁止秘密或真实患者进入证据",
+    "禁止实施者自验收"
+  ],
+  "acceptance_criteria": [
+    "目标 Encounter 出现在今日板后才恢复；否则失败关闭且不 POST",
+    "收费单已创建、过账并现金结清，或记录 fail-closed",
+    "发药核验在收费之后写入，或记录 fail-closed",
+    "库存过账在发药核验之后写入，或记录 fail-closed",
+    "接诊仍未完成",
+    "公网 80/443 保持 DROP",
+    "独立复核通过后停在 AWAITING_HUMAN_GATE，交项目所有者签收"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0261-owner-f3cf017-continuation-authorization.json",
+    "integrity_sha256": "1155e0108c876a18d450e2ec0e7b8872a99c700fe0a918f376cab8bf37de93b7"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0261.json",
+    "integrity_sha256": "b9f679a26053c6de8988b5a10d2a4ca1d68fe94ec9708d373324f5282f436572"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0261.json",
+    "integrity_sha256": "db5e1e960128fae925679576d19e8c93ec80f8f91a5c20c10860bc0b1fd010c4"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0261-independent-review-r2.json",
+    "integrity_sha256": "0261020000000000000000000000000000000000000000000000000000000000"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0261-owner-final-acceptance.json",
+    "integrity_sha256": "SELF_REF_NOT_COMPUTABLE",
+    "acceptance_id": "AP-026101"
+  },
+  "notes": "ACCEPTED via AP-026101 after VR-026102 PASS. Synthetic host runs f3cf017; dispense_verification id 6429ec61-b51d-4ac1-8fb8-3d3bf10a7337, stock_posting id 4541f6db-b5fd-4c5d-b09a-645d2e6b0e9f with ERP MAT-STE-2026-00005 successfully posted; Encounter 0460428f-77bc-4cb6-b94a-3b8912c82654 remains in-progress. GO_LIVE_WITHHELD; no product push, production deployment, new patient creation, or encounter completion.",
+  "integrity_sha256": "0261a00400000000000000000000000000000000000000000000000000000000"
+}

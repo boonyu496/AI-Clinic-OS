@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0265-RELEASE-PREP-CLEANUP-20260922",
+  "work_item_id": "ACI-0265",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-22T23:15:38+08:00",
+  "authorization_source": "direct owner instruction in current conversation: 启动生产发布前物料与配置清理（包含对 output/playwright/ 等构建临时产物的归档清理、环境变量模板与发布清单核对）并授权",
+  "owner_instruction_summary": "启动生产发布前物料与配置清理：对 output/playwright/ 等构建走查临时产物进行安全扫描与归档清理，核对全仓环境变量模板，核对发布清单与供应链合规基线。",
+  "recording_clerk": "antigravity@host",
+  "scope": "Artifact archival and configuration audit for release prep: inventory and archive output/playwright/ synthetic test helpers without breaking integrity SHA references, audit all .env.example and container env templates across repository, run release supply chain and security gates, keep GO_LIVE_WITHHELD active.",
+  "authorized_actions": [
+    "Inventory and audit all output/playwright/ subdirectories and test helpers",
+    "Create output/playwright/README.md as frozen synthetic walkthrough archive",
+    "Audit all environment variable templates for sensitive data leaks and consistency",
+    "Run release supply chain dependency audit, sensitive log scan, deployment security and migration tests",
+    "Update governance tracking and handoff records"
+  ],
+  "not_authorized": [
+    "No modifying core clinical or business domain code",
+    "No git push to remote",
+    "No modifying DNS or Nginx configurations",
+    "No opening public 80/443 on cloud synthetic test hosts",
+    "No claiming PRODUCTION-READY or lifting GO_LIVE_WITHHELD",
+    "No implementer self-acceptance"
+  ],
+  "prerequisites": [
+    "All prior Release Prep items ACI-0249 through ACI-0264 ACCEPTED in delivery baseline",
+    "Repository four governance checks PASS"
+  ],
+  "final_acceptance_gate": "HIGH: stop at AWAITING_VALIDATION for independent review before owner final acceptance."
+}

@@ -1,0 +1,117 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0264a021-2026-4264-a264-202609222245",
+  "work_item_id": "ACI-0264",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "doctor-workspace",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0264a001-2026-4264-a264-000000000002",
+  "causation_id": "0264a001-2026-4264-a264-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0264-owner-encounter-completion-authorization.json",
+        "integrity_sha256": "983becbd6e90298064ec77992898a2236872298cb81e984983f66f4e717816ed",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized ACI-0264 synthetic encounter completion walkthrough on deployed f3cf017."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "983becbd6e90298064ec77992898a2236872298cb81e984983f66f4e717816ed"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0264-encounter-completion-success.md",
+      "integrity_sha256": "9e297477ef03a1ac0b1726f0e162e3f32ed09ba71c8f4957c39e0bd2b9014366",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Real Chrome completed encounter completion walkthrough: resume today-board visit -> clear blockers with posted dispense -> POST /complete 200 -> Medplum DB finished status."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0264-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["external_receipt", "independent_review"]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "Owner authorized ACI-0264 encounter completion walkthrough. Playwright flow succeeded end-to-end: Dex login -> MFA -> Qualified Workspace -> Resume Synthetic Encounter (0460428f-77bc-4cb6-b94a-3b8912c82654) -> Prereq Billing PAID -> Settlement & Dispense Tab -> DispensePanel loaded with posted stock -> Complete Stage navigated -> Blockers NONE -> Button enabled -> window.confirm accepted -> POST /v1/encounters/:id/complete 200 -> UI showed completed state. Clinical PostgreSQL verified: medplum_encounter_status=finished, stock_posting=1, dispense_verification=1, billing_charge=1. Stopping at AWAITING_VALIDATION for independent review; GO_LIVE_WITHHELD.",
+  "artifacts": [
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0264-encounter-completion-success.md",
+      "integrity_sha256": "9e297477ef03a1ac0b1726f0e162e3f32ed09ba71c8f4957c39e0bd2b9014366",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://output/playwright/aci-0264/complete-p0.cjs",
+      "integrity_sha256": "35ac7cbf7842e07987ce87a6d34db1ab65c77f00d0c295f9a67a09f370a6d36b",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "SyntheticCompletedEncounterClosedLoop@ACI-0264"
+  ],
+  "risk_and_fallback": "Keep GO_LIVE_WITHHELD. Independent review by an independent principal (e.g. copilot@host or codex@host) is required before final acceptance.",
+  "handoff": {
+    "next_agents": ["verification-release", "orchestrator"],
+    "acceptance_conditions": [
+      "an independent reviewer verifies live Encounter status is finished in Medplum, UI completion status, and public DROP",
+      "implementer self-acceptance remains forbidden"
+    ],
+    "blocked_by": [
+      "push, DNS and public 80/443 remain unauthorized"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": true,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0264-owner-encounter-completion-authorization.json",
+        "integrity_sha256": "983becbd6e90298064ec77992898a2236872298cb81e984983f66f4e717816ed",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized ACI-0264 synthetic encounter completion walkthrough."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/antigravity-host",
+      "integrity_sha256": "0264aa1800000000000000000000000000000000000000000000000000000264",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/reviewer-independent",
+      "integrity_sha256": "0264aa1900000000000000000000000000000000000000000000000000000264",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "0264aa2000000000000000000000000000000000000000000000000000000264",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0264a02100000000000000000000000000000000000000000000000000000024"
+}

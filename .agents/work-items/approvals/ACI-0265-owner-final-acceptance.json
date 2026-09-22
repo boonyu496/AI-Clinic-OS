@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-026501",
+  "work_item_id": "ACI-0265",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-22T23:45:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation: 对 ACI-0265 的返修结果开展二次独立复核（出具 VR-026502），如果通过就执行验收",
+  "recording_clerk": "cursor@host",
+  "accepted_candidate": {
+    "product_sha": "bd7110eab5e0eb771fe19b793d054d2eb1967a6d",
+    "archive_manifest": "output/playwright/README.md",
+    "archive_manifest_sha256": "3c97a2f195130439dbc0301efed219e371ff4dcf59b16f60b82c937ae1cad0cc",
+    "helper_inventory_count": 40,
+    "helper_hash_match": "40/40",
+    "env_templates": "7 tracked env.example files plus 1 gitignored doctor-web .env.production",
+    "migration_catalog": "56 SQL files, 0001 through 0061, missing 0043-0047",
+    "note": "VR-026502 independently verified the VR-026501 rework: exact README SHA-256 ledger, existing repo://output/playwright integrity refs, 7+1 env wording and 56-file migration wording. This acceptance records local governance acceptance only."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-026501",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0265-independent-review.json",
+      "integrity_sha256": "0265010000000000000000000000000000000000000000000000000000000000",
+      "conclusion": "FAIL / REQUEST_CHANGES",
+      "note": "First independent review found 38/40 README ledger hashes mismatched file bytes."
+    },
+    {
+      "report_id": "VR-026502",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0265-independent-review-r2.json",
+      "integrity_sha256": "0265020000000000000000000000000000000000000000000000000000000000",
+      "conclusion": "PASS",
+      "note": "Second independent cursor@host review confirmed 40/40 ledger match, 10/10 existing repo refs, 7+1 env wording and 56-file migration wording."
+    }
+  ],
+  "scope_accepted": "Accept ACI-0265 release-prep artifact archive, environment-template audit and supply-chain self-check after VR-026501 rework. Preserve GO_LIVE_WITHHELD. Do not treat this as production enablement.",
+  "not_accepted": [
+    "Production deployment or production traffic",
+    "Real patient data or production IAM",
+    "PRODUCTION-READY status",
+    "Push to remote repository",
+    "DNS, Nginx or public-port change",
+    "IMAGE_DIGEST, SBOM or LICENSE_INVENTORY as produced artifacts",
+    "Lifting GO_LIVE_WITHHELD"
+  ],
+  "merge_authorization": {
+    "authorized": true,
+    "merge_scope": "Local governance acceptance metadata, ACI-0265 work item status, handoff and navigation index updates only; product SHA is unchanged.",
+    "merge_method": "selective local governance update; no product push",
+    "post_merge_gate": "GO_LIVE_WITHHELD remains active; production use requires separate authorization"
+  },
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}

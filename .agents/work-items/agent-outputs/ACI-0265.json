@@ -1,0 +1,137 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0265a021-2026-4265-a265-202609222338",
+  "work_item_id": "ACI-0265",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "orchestrator",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0265a001-2026-4265-a265-000000000002",
+  "causation_id": "0265a001-2026-4265-a265-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0265-owner-release-prep-cleanup-authorization.json",
+        "integrity_sha256": "76f18ec4ea15e7bcfa7a3fad976ca5cf6c8577e1712f30a39052e019cd46d908",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized release prep cleanup and audit."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "76f18ec4ea15e7bcfa7a3fad976ca5cf6c8577e1712f30a39052e019cd46d908"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "audit",
+      "uri": "repo://output/playwright/README.md",
+      "integrity_sha256": "3c97a2f195130439dbc0301efed219e371ff4dcf59b16f60b82c937ae1cad0cc",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Frozen synthetic walkthrough helper archive manifest covering 8 task subdirectories and 40 exact hashes."
+    },
+    {
+      "kind": "audit",
+      "uri": "repo://.agents/work-items/evidence/ACI-0265-env-templates-audit.md",
+      "integrity_sha256": "6509d78149153cced3c4a7af26c981282e9baf2d8c07830b8ea0bcf19666d035",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Comprehensive audit report covering 7 tracked environment templates plus 1 gitignored frontend file."
+    },
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0265-release-supply-chain-check.md",
+      "integrity_sha256": "933cebf2144b5e53ab99c297f7de77749847c73a3f1c418498f93f22239b8974",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Automated test execution receipts for dependency audit, sensitive log scan, deployment security, and 56 migration files."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0265-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["independent_review"]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "Completed release preparation artifact archival and configuration audits under owner authorization, and resolved VR-026501 rework feedback. output/playwright/ test helpers inventoried (40 files with exact 64-char node:crypto SHA-256 matching disk bytes and prior work-item references); README.md archive manifest updated. 7 tracked environment templates + 1 gitignored frontend file audited with zero leakage. Production dependency audit (pnpm audit --prod --audit-level=high) passed with 0 vulnerabilities; sensitive log scan passed; deployment security self-test passed; supply-chain policy passed; migration manifest recorded as 56 SQL files (0001-0061, missing 0043-0047, lab self-test passed). Stopping at AWAITING_VALIDATION for independent re-review; GO_LIVE_WITHHELD.",
+  "artifacts": [
+    {
+      "kind": "audit",
+      "uri": "repo://output/playwright/README.md",
+      "integrity_sha256": "3c97a2f195130439dbc0301efed219e371ff4dcf59b16f60b82c937ae1cad0cc",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "audit",
+      "uri": "repo://.agents/work-items/evidence/ACI-0265-env-templates-audit.md",
+      "integrity_sha256": "6509d78149153cced3c4a7af26c981282e9baf2d8c07830b8ea0bcf19666d035",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0265-release-supply-chain-check.md",
+      "integrity_sha256": "933cebf2144b5e53ab99c297f7de77749847c73a3f1c418498f93f22239b8974",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ReleasePrepArtifactAndConfigAudit@ACI-0265"
+  ],
+  "risk_and_fallback": "Keep GO_LIVE_WITHHELD. Independent re-review by an independent principal (non-antigravity@host, non-cursor@host) is required before final acceptance.",
+  "handoff": {
+    "next_agents": ["verification-release", "orchestrator"],
+    "acceptance_conditions": [
+      "independent reviewer verifies output/playwright/ README exact hashes (40/40 match), env audit 7+1 scope, and 56 migration count",
+      "implementer self-acceptance remains forbidden"
+    ],
+    "blocked_by": [
+      "push, DNS and public 80/443 remain unauthorized"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": true,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0265-owner-release-prep-cleanup-authorization.json",
+        "integrity_sha256": "76f18ec4ea15e7bcfa7a3fad976ca5cf6c8577e1712f30a39052e019cd46d908",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized release prep cleanup and audit."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/antigravity-host",
+      "integrity_sha256": "0265aa1800000000000000000000000000000000000000000000000000000265",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/reviewer-independent",
+      "integrity_sha256": "0265aa1900000000000000000000000000000000000000000000000000000265",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "0265aa2000000000000000000000000000000000000000000000000000000265",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0265a02100000000000000000000000000000000000000000000000000000026"
+}

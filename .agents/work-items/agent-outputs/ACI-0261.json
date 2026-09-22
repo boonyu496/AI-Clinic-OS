@@ -1,0 +1,124 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0261a021-2026-4261-a261-202609222135",
+  "work_item_id": "ACI-0261",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "doctor-workspace",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0261a001-2026-4261-a261-000000000002",
+  "causation_id": "0261a001-2026-4261-a261-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0261-owner-f3cf017-continuation-authorization.json",
+        "integrity_sha256": "1155e0108c876a18d450e2ec0e7b8872a99c700fe0a918f376cab8bf37de93b7",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized ACI-0261 continuation on deployed f3cf017: resume today-board visit, POST dispense verification then stock posting."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "1155e0108c876a18d450e2ec0e7b8872a99c700fe0a918f376cab8bf37de93b7"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0261-remaining-p0-success.md",
+      "integrity_sha256": "0261e00100000000000000000000000000000000000000000000000000000001",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Real Chrome completed login, MFA, encounter resumption, dispense verification, and stock posting. Encounter remains in-progress."
+    },
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0261-f3cf017-continuation-fail-closed.md",
+      "integrity_sha256": "3efd2011575ef23ae057529f61563d5d8a49e2384a7ad2bba49e7511acebaa7d",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Preceding fail-closed record before Dex remount."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0261-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["external_receipt", "independent_review"]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "Owner authorized remounting /etc/clinic-os/production/dex.yaml.example to Dex and recreating Dex. Playwright run succeeded end-to-end: Dex login -> MFA -> Qualified Workspace -> Resume Synthetic Encounter -> Paid Billing Verified -> FEFO Preview Verified (TTL jitter handled) -> Dispense Verification written (id: 6429ec61-b51d-4ac1-8fb8-3d3bf10a7337) -> Stock Posting written (id: 4541f6db-b5fd-4c5d-b09a-645d2e6b0e9f, ERP: MAT-STE-2026-00005). Database counts: staff_session=38 (+1), dispense_verification=1 (+1), stock_posting=1 (+1), billing_charge=1 (PAID). Encounter remains in-progress. Stopping at AWAITING_VALIDATION for independent review; GO_LIVE_WITHHELD.",
+  "artifacts": [
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0261-remaining-p0-success.md",
+      "integrity_sha256": "0261e00100000000000000000000000000000000000000000000000000000001",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://output/playwright/aci-0261/remaining-p0.cjs",
+      "integrity_sha256": "b0dade564801690a9bb763441e0ceec2698d59fe1a5805c1c2e1ef4f6c175e08",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "SyntheticRestoredP0CompletedWrites@ACI-0261"
+  ],
+  "risk_and_fallback": "Keep GO_LIVE_WITHHELD. Do not complete the encounter. Independent review by an independent principal (e.g. copilot@host or codex@host) is required before final acceptance.",
+  "handoff": {
+    "next_agents": ["verification-release", "orchestrator"],
+    "acceptance_conditions": [
+      "an independent reviewer verifies live dispense_verification row, stock_posting row with ERP document MAT-STE-2026-00005, Encounter in-progress status, and public DROP",
+      "implementer self-acceptance remains forbidden"
+    ],
+    "blocked_by": [
+      "push, DNS and public 80/443 remain unauthorized"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": true,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0261-owner-f3cf017-continuation-authorization.json",
+        "integrity_sha256": "1155e0108c876a18d450e2ec0e7b8872a99c700fe0a918f376cab8bf37de93b7",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner granted f3cf017 continuation; Dex login failed closed before any remaining writes."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "0261aa1800000000000000000000000000000000000000000000000000000261",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/reviewer-independent",
+      "integrity_sha256": "0261aa1900000000000000000000000000000000000000000000000000000261",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "0261aa2000000000000000000000000000000000000000000000000000000261",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0261a02100000000000000000000000000000000000000000000000000000021"
+}

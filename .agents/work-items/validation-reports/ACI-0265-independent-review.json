@@ -1,0 +1,153 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-026501",
+  "work_item_id": "ACI-0265",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "STATIC_GOVERNANCE_WORKING_TREE_REVIEW",
+  "commit_or_tree_ref": "UNFROZEN_WORKING_TREE_AT_bd7110eab5e0eb771fe19b793d054d2eb1967a6d",
+  "conclusion": "FAIL",
+  "decision": "REQUEST_CHANGES",
+  "merge_authorized": false,
+  "commands": [
+    "node:crypto SHA-256 recompute of output/playwright inventory versus README ledger",
+    "node:crypto SHA-256 of authorization, TaskRequest, AgentOutput, evidence files and README.md",
+    "corepack pnpm audit:dependencies",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test and formal scan",
+    "node infra/security/validate-deployment-security.mjs --self-test and baseline",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/release-supply-chain-policy.test.ts",
+    "node scripts/migration-lab/run-migration-lab.mjs --self-test",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs"
+  ],
+  "results": [
+    {
+      "command": "Declared artifact SHA-256 (authorization, TaskRequest, AgentOutput, two evidence files, README.md file hash)",
+      "status": "PASS",
+      "detail": "6/6 declared file hashes match disk."
+    },
+    {
+      "command": "README SHA-256 ledger versus file bytes",
+      "status": "FAIL",
+      "detail": "40 inventoried files; 2 match; 38 mismatch; every mismatch shares the first 56 hex characters and differs in the last 8."
+    },
+    {
+      "command": "Existing accepted repo://output/playwright integrity refs versus file bytes",
+      "status": "PASS",
+      "detail": "10/10 AgentOutput refs match current files; files were not rewritten. 8/10 diverge from the README ledger."
+    },
+    {
+      "command": "Plaintext credential scan of output/playwright helpers",
+      "status": "PASS",
+      "detail": "Helpers read passwords and TOTP from environment or runtime injection; no hardcoded secrets or PHI."
+    },
+    {
+      "command": "Environment template audit",
+      "status": "PASS",
+      "detail": "7 committed env.example templates have empty or change-me-local-only secrets; gitignored doctor-web .env.production contains public PKCE OIDC values only."
+    },
+    {
+      "command": "corepack pnpm audit:dependencies",
+      "status": "PASS",
+      "detail": "No known vulnerabilities found"
+    },
+    {
+      "command": "check-sensitive-logs self-test and formal scan",
+      "status": "PASS",
+      "detail": "SENSITIVE_LOG_SCAN_SELFTEST=PASS; SENSITIVE_LOG_SCAN=PASS"
+    },
+    {
+      "command": "validate-deployment-security self-test and baseline",
+      "status": "PASS",
+      "detail": "ACI-0134 deployment security baseline: PASS (development/test scope only)"
+    },
+    {
+      "command": "release-supply-chain-policy.test.ts",
+      "status": "PASS",
+      "detail": "4 passed (4)"
+    },
+    {
+      "command": "run-migration-lab.mjs --self-test",
+      "status": "PASS",
+      "detail": "ACI-0135 migration lab self-test: PASS. Catalog has 56 SQL files from 0001 through 0061 with 0043-0047 absent; evidence must not claim contiguous numbering."
+    },
+    {
+      "command": "governance four checks",
+      "status": "PASS",
+      "detail": "check-governance PASS; check-work-items PASS; check-handoffs PASS tasks=138; sensitive-logs PASS"
+    }
+  ],
+  "coverage": [
+    "Owner authorization, TaskRequest, AgentOutput, evidence files and archive manifest integrity",
+    "output/playwright inventory completeness and secret boundary",
+    "Conflict check against already-accepted repo://output/playwright integrity hashes",
+    "Committed environment templates and gitignored frontend production env",
+    "Independent rerun of dependency audit, sensitive-log scan, deployment security, supply-chain policy tests and migration lab",
+    "Repository governance gates"
+  ],
+  "unverified_items": [
+    "No exact candidate SHA was frozen; review used the shared uncommitted working tree against product HEAD bd7110e.",
+    "IMAGE_DIGEST, SBOM and LICENSE_INVENTORY remain WITHHELD.",
+    "No real PostgreSQL, Medplum/FHIR, ERPNext/Marley, production IAM, hardware or production traffic verification.",
+    "No browser E2E and no business POST were executed by the reviewer."
+  ],
+  "change_requests": [
+    {
+      "id": "P1-1",
+      "severity": "BLOCKING",
+      "summary": "Recompute the README SHA-256 ledger with node:crypto so all 40 helper hashes match file bytes and existing AgentOutput refs.",
+      "must_not": [
+        "Rewrite any output/playwright helper other than README.md",
+        "Pad, truncate or invent the last 8 hex characters of a digest"
+      ]
+    },
+    {
+      "id": "P2-1",
+      "severity": "DOC",
+      "summary": "Align the 7 committed env.example templates versus the extra gitignored apps/doctor-web/.env.production file in work item, evidence and handoff wording."
+    },
+    {
+      "id": "P2-2",
+      "severity": "DOC",
+      "summary": "Correct the migration evidence: 56 SQL files, 0001 through 0061, missing 0043-0047; do not claim contiguous numbering and do not add or delete migrations."
+    }
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0265-independent-review.md",
+      "integrity_sha256": "9c7cb471fa7c4e02e39105969b032b8e8f3b3c876158d2ae8957c27ef89d8d7f"
+    },
+    {
+      "uri": "repo://output/playwright/README.md",
+      "integrity_sha256": "a63a9ccaa2613bcf58014e0581d8041e63c77482fcb00c13cb0d91ba9daae60f"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0265-owner-release-prep-cleanup-authorization.json",
+      "integrity_sha256": "76f18ec4ea15e7bcfa7a3fad976ca5cf6c8577e1712f30a39052e019cd46d908"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0265-env-templates-audit.md",
+      "integrity_sha256": "7b334e882dd6992ac15f73ff41de99a2b306f45aa73534a8e0da6c17058b0cec"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0265-release-supply-chain-check.md",
+      "integrity_sha256": "98fb8f9ae912a34e44df826a9afe3c276d09dcf812016010d70c8cfafddb0a6e"
+    }
+  ],
+  "next_action": "Implementer antigravity@host repairs P1-1 and P2 wording; keep AWAITING_VALIDATION; non-antigravity@host and non-cursor@host rereview required before owner acceptance.",
+  "prohibited_until_next_gate": [
+    "Do not accept, merge, push or deploy",
+    "Do not rewrite output/playwright helpers other than README.md",
+    "Do not claim PRODUCTION-READY or lift GO_LIVE_WITHHELD",
+    "Do not change DNS, Nginx or public 80/443"
+  ],
+  "integrity_sha256": "0265010000000000000000000000000000000000000000000000000000000000"
+}

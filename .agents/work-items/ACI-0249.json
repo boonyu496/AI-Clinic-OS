@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0249",
   "title": "N3 医生端真实浏览器走查与联调（北京双机回环/SSH 隧道）",
   "construction_phase": "RELEASE_PREP",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -61,5 +61,18 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0249.json",
     "integrity_sha256": "0249aa0600000000000000000000000000000000000000000000000000000249"
   },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0249-independent-review-0721db8.json",
+    "integrity_sha256": "05a7adeae34f6135623aaa731af309d2d0861515a73bb9839afc74e5c3703fef",
+    "report_id": "VR-024903",
+    "conclusion": "PASS"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0249-owner-final-acceptance.json",
+    "integrity_sha256": "36e18c115be5332bb5b41849ee31d27cf89b7c1131cb7dfe3ddfde190c2b838b",
+    "acceptance_id": "AP-024901",
+    "conclusion": "ACCEPTED"
+  },
+  "notes": "ACCEPTED via AP-024901 after VR-024903 PASS. exact SHA 0721db852fcbb365e1a8b55895214ecf87f3dc10 is present in local main history. GO_LIVE_WITHHELD; no push, DNS change, public 80/443 opening, or production enablement.",
   "integrity_sha256": "0249aa0400000000000000000000000000000000000000000000000000000249"
 }

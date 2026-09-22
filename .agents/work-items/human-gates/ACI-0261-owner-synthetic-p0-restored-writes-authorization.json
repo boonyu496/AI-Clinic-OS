@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0261-SYNTHETIC-P0-RESTORED-WRITES-20260922",
+  "work_item_id": "ACI-0261",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-22T11:12:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "授权在恢复后的合成接诊上续跑收费 → 发药核验 → 库存过账。",
+  "recording_clerk": "cursor@host",
+  "scope": "On the existing synthetic signed Encounter after it can be resumed from the today board on the clinical synthetic test host running ACI-0259 SHA 61331142eea709b63b43ba40d449d61a28ff23eb, perform only synthetic billing (create, post, cash settle), dispense verification, and stock posting, in that order, through explicit clinician UI. No new patient, no encounter completion, no push, no DNS, no public 80/443.",
+  "authorized_actions": [
+    "Confirm the existing synthetic signed Encounter is listed on today's board after the ACI-0260 Integration deploy; fail closed without POSTs if it is not",
+    "Resume that Encounter via loopback/SSH real Chrome",
+    "POST synthetic billing charge create, post, and cash payment",
+    "POST synthetic dispense verification after billing",
+    "POST synthetic ERP stock posting after dispense verification",
+    "Record redacted counts and HTTP outcomes and stop at AWAITING_VALIDATION"
+  ],
+  "not_authorized": [
+    "No new Patient or Encounter",
+    "No encounter completion",
+    "No real patient data",
+    "No product source change, Nginx rewrite, DNS, public 80/443, or push",
+    "No PRODUCTION-READY or E2E-VERIFIED claim; GO_LIVE_WITHHELD remains active",
+    "No implementer self-acceptance"
+  ],
+  "prerequisites": [
+    "ACI-0258 fail-closed because the Encounter was absent from the 2026-09-22 today board; AP-025801 accepted that evidence",
+    "ACI-0259 today-board carry-forward accepted via AP-025901 at SHA 61331142eea709b63b43ba40d449d61a28ff23eb",
+    "ACI-0260 deployed that SHA to the clinical synthetic test host as IMPLEMENTED_CANDIDATE; independent deploy review may still be pending and does not waive fail-closed resume"
+  ],
+  "final_acceptance_gate": "HIGH: stop at AWAITING_VALIDATION for a non-cursor@host independent review."
+}

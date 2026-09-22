@@ -1,0 +1,92 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0265a001-2026-4265-a265-000000000001",
+  "work_item_id": "ACI-0265",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "orchestrator",
+  "correlation_id": "0265a001-2026-4265-a265-000000000002",
+  "causation_id": "0265a001-2026-4265-a265-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0265-owner-release-prep-cleanup-authorization.json",
+        "integrity_sha256": "76f18ec4ea15e7bcfa7a3fad976ca5cf6c8577e1712f30a39052e019cd46d908",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized release prep cleanup of output/playwright/ artifacts, env templates audit and release supply chain verification."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0265a00100000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "evidence": [],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0265-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["independent_review"]
+      }
+    ]
+  },
+  "objective": "Execute release preparation artifact cleanup and configuration verification: inventory and safely archive output/playwright/ synthetic test helpers without breaking controlled integrity SHA references, audit all repository .env.example and container env templates, run automated dependency audit and release supply chain gates, and maintain GO_LIVE_WITHHELD.",
+  "non_goals": [
+    "No product business code modification",
+    "No deleting files referenced by repo:// integrity hashes",
+    "No git push to remote",
+    "No DNS, Nginx, or public port changes",
+    "No claiming PRODUCTION-READY or lifting GO_LIVE_WITHHELD"
+  ],
+  "allowed_paths": [
+    ".agents/**",
+    "docs/**",
+    "output/playwright/**",
+    ".env.example",
+    ".gitignore",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:\\Temp\\ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "No secrets in evidence",
+    "No modifying domain code",
+    "No git push",
+    "No implementer self-acceptance"
+  ],
+  "inputs": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0265-owner-release-prep-cleanup-authorization.json",
+      "integrity_sha256": "76f18ec4ea15e7bcfa7a3fad976ca5cf6c8577e1712f30a39052e019cd46d908",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "output/playwright/README.md archive manifest",
+    "Environment variable templates audit report",
+    "Release supply chain and security scan results",
+    "Work item updated to AWAITING_VALIDATION"
+  ],
+  "acceptance_criteria": [
+    "output/playwright/ has all walkthrough helpers inventoried and verified free of plaintext credentials",
+    "output/playwright/README.md created with directory governance and SHA inventory",
+    "All 7 environment variable templates audited with zero secret leaks and proper comments",
+    "pnpm audit:dependencies passes with 0 vulnerabilities",
+    "Sensitive log scan and deployment security tests pass",
+    "Governance four checks pass 100%"
+  ],
+  "fallback": "If any secret or unexpected state is detected, fail closed and withhold release prep. Keep GO_LIVE_WITHHELD.",
+  "integrity_sha256": "0265a00100000000000000000000000000000000000000000000000000000000"
+}

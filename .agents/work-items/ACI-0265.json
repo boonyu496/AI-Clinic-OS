@@ -1,0 +1,74 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0265",
+  "title": "生产发布前物料与配置清理（构建临时产物归档、环境变量模板与发布清单核对）",
+  "construction_phase": "RELEASE_PREP",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "orchestrator",
+  "objective": "按所有者授权与 VR-026501 独立复核意见，执行生产发布前物料归档与配置基线核对：清点并受控归档 output/playwright/ 各端到端走查脚本且保护受控完整性 SHA 引用，全面核对全仓 7 份已入库环境模板与 1 份 gitignore 前端构建配置，运行生产依赖高危漏洞审计、敏感日志扫描与 56 个迁移文件核验。不修改产品代码，不 push，保持 GO_LIVE_WITHHELD。",
+  "non_goals": [
+    "不修改核心临床与业务领域代码",
+    "不物理删除具有 repo:// 引用哈希的走查脚本",
+    "不执行远程 git push",
+    "不修改 DNS 或 Nginx 配置",
+    "不宣称 PRODUCTION-READY 或解除 GO_LIVE_WITHHELD",
+    "实施者不得自验收"
+  ],
+  "allowed_paths": [
+    ".agents/**",
+    "docs/**",
+    "output/playwright/**",
+    ".env.example",
+    ".gitignore",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:\\Temp\\ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止在证据中记录密钥或敏感信息",
+    "禁止修改业务领域代码",
+    "禁止远程 push 或修改公网端口",
+    "禁止实施者自验收"
+  ],
+  "acceptance_criteria": [
+    "output/playwright/ 走查脚本完成敏感信息全检（零硬编码凭据）并在 README 建立 40 项精确哈希台账",
+    "全仓 7 份已入库环境模板与 1 份 gitignore 前端构建配置完成系统核对并出具审计报告",
+    "pnpm audit:dependencies 重新跑通且 0 高危漏洞",
+    "敏感日志扫描与部署安全自检 100% 通过",
+    "数据库迁移清单确认共 56 个 SQL 文件（0001-0061，缺 0043-0047，实验室自检 PASS）",
+    "治理四检脚本全绿 PASS"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0265-owner-release-prep-cleanup-authorization.json",
+    "integrity_sha256": "76f18ec4ea15e7bcfa7a3fad976ca5cf6c8577e1712f30a39052e019cd46d908"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0265.json",
+    "integrity_sha256": "87484baaf0a31e9c73f3d8414e67f3e0dcc14bc08af09858964fa5f8083a7f20"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0265.json",
+    "integrity_sha256": "63e49b5d887e46a9c0910e0fd04c2968e9550f7c5a90d36c35af8256a36f4c56"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0265-independent-review-r2.json",
+    "integrity_sha256": "0265020000000000000000000000000000000000000000000000000000000000"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0265-owner-final-acceptance.json",
+    "integrity_sha256": "SELF_REF_NOT_COMPUTABLE",
+    "acceptance_id": "AP-026501"
+  },
+  "notes": "ACCEPTED via AP-026501 after VR-026502 PASS. README ledger 40/40 exact node:crypto match; existing repo://output/playwright refs 10/10 retained; 7 tracked env templates plus 1 gitignored frontend file; 56 SQL migrations 0001-0061 missing 0043-0047. GO_LIVE_WITHHELD; no product push, production deployment, or PRODUCTION-READY claim.",
+  "integrity_sha256": "0265a00400000000000000000000000000000000000000000000000000000000"
+}

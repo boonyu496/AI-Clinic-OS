@@ -1,0 +1,89 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-026101",
+  "work_item_id": "ACI-0261",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "61331142eea709b63b43ba40d449d61a28ff23eb",
+  "parent_commit": "7a62cc62378dd34c09310a53317b1eb928f9c696",
+  "isolated_worktree": "C:\\Temp\\clinic-aci0261-review-6133114",
+  "commands": [
+    "corepack pnpm install --frozen-lockfile: PASS",
+    "targeted Vitest: 4 files, 32 passed",
+    "Integration Vitest: 205 files passed, 14 skipped; 1439 passed, 36 skipped",
+    "@ai-clinic/integration typecheck: PASS",
+    "validate:agent-governance: PASS",
+    "validate:work-items: PASS",
+    "validate:handoffs: PASS",
+    "scan:sensitive-logs: PASS",
+    "independent FEFO validUntil drift probe: 1 passed",
+    "public port check: 82.156.85.60:80=false; 82.156.85.60:443=false"
+  ],
+  "results": [
+    {
+      "check": "exact SHA, parent, clean worktree and diff check",
+      "status": "PASS"
+    },
+    {
+      "check": "FEFO identity strict-match negative case",
+      "status": "PASS",
+      "evidence": "validUntil-only drift returns FEFO_ALLOCATION_MISMATCH"
+    },
+    {
+      "check": "dispense persistence ordering",
+      "status": "PASS",
+      "evidence": "gate executes before audit and dispense repository save"
+    },
+    {
+      "check": "stock posting prerequisite",
+      "status": "PASS",
+      "evidence": "stock posting requires existing dispense verification and live FEFO checks"
+    },
+    {
+      "check": "ACI-0261 external receipt consistency",
+      "status": "PASS",
+      "evidence_ref": "repo://.agents/work-items/evidence/ACI-0261-remaining-p0-fail-closed.md"
+    }
+  ],
+  "coverage": [
+    "Reviewed owner authorization, task request, AgentOutput, task handoff and baseline contracts.",
+    "Independently checked exact candidate identity, parent, clean checkout, targeted tests, full Integration regression and typecheck.",
+    "Independently exercised the FEFO adversarial case in a temporary review-only test file; the probe is not part of the candidate tree.",
+    "Confirmed candidate SHA contains ACI-0259 today-board changes, not ACI-0261 product changes."
+  ],
+  "external_receipt_review": {
+    "status": "REVIEWED_NOT_RERUN",
+    "evidence_ref": "repo://.agents/work-items/evidence/ACI-0261-remaining-p0-fail-closed.md",
+    "reported_facts": [
+      "today-board resume succeeded",
+      "billing is POSTED|PAID",
+      "dispense verification returned 409 FEFO_ALLOCATION_MISMATCH twice",
+      "dispense_verification and stock_posting remain zero",
+      "encounter remains incomplete",
+      "public 80/443 remain dropped"
+    ]
+  },
+  "unverified_items": [
+    "No fresh live browser/database replay was performed because review did not use external credentials.",
+    "No real PostgreSQL, Medplum/FHIR, ERPNext/Marley, production IAM, hardware or production traffic verification.",
+    "ACI-0260 independent deployment review may still be pending."
+  ],
+  "conclusion": "PASS / AWAITING_HUMAN_GATE",
+  "next_action": "Project owner reviews VR-026101; keep ACI-0261 AWAITING_VALIDATION and GO_LIVE_WITHHELD.",
+  "prohibited_until_next_gate": [
+    "Do not retry dispense POST",
+    "Do not post stock",
+    "Do not complete encounter",
+    "Do not push, deploy, change DNS or open public 80/443",
+    "Do not fix FEFO identity in this work item"
+  ],
+  "integrity_sha256": "0261010000000000000000000000000000000000000000000000000000000000"
+}

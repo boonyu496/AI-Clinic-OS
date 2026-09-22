@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-026401",
+  "work_item_id": "ACI-0264",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-22T23:05:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation: 复核通过后我授权进行 ACI-0264 的最终验收",
+  "recording_clerk": "copilot@host",
+  "accepted_candidate": {
+    "product_sha": "f3cf017b781a4823c5644f385a1340115ec3cd7d",
+    "deployment_image": "clinic-os/production-integration:f3cf017@sha256:6ff64a0fb68721af086af4caf8dab581c81aa163195b44fcd125852a8e586cbc",
+    "synthetic_encounter_id": "0460428f-77bc-4cb6-b94a-3b8912c82654",
+    "pre_completion_status": "in-progress",
+    "post_completion_status": "finished",
+    "dispense_verification_count": 1,
+    "stock_posting_count": 1,
+    "billing_charge_count": 1,
+    "erp_voucher": "MAT-STE-2026-00005",
+    "note": "VR-026401 independently verified the real synthetic completion flow, read-only database status, prerequisites, UI completion state and today-board recheck. This acceptance records local governance acceptance only."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-026401",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0264-independent-review.json",
+      "integrity_sha256": "SELF_REF_NOT_COMPUTABLE",
+      "conclusion": "PASS",
+      "note": "Independent copilot@host review confirmed Encounter finished, prerequisite business records retained, POST /complete 200, UI completion and public boundary evidence."
+    }
+  ],
+  "scope_accepted": "Accept ACI-0264 synthetic encounter completion on deployed SHA f3cf017, including finished Encounter persistence and today-board archive recheck. Preserve GO_LIVE_WITHHELD and synthetic-only scope.",
+  "not_accepted": [
+    "Production deployment or production traffic",
+    "Real patient data or production IAM",
+    "PRODUCTION-READY status",
+    "Push to remote repository",
+    "DNS, Nginx or public-port change",
+    "New patient, prescription, billing, dispense or stock operation"
+  ],
+  "merge_authorization": {
+    "authorized": true,
+    "merge_scope": "Local governance acceptance metadata, ACI-0264 work item status, handoff and navigation index updates only; product SHA and deployed host are unchanged.",
+    "merge_method": "selective local governance update; no product push",
+    "post_merge_gate": "GO_LIVE_WITHHELD remains active; production use and any new clinical action require separate authorization"
+  },
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}

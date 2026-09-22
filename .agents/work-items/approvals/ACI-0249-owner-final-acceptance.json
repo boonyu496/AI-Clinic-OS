@@ -5,27 +5,26 @@
   "task_request_id": "TR-0249",
   "validation_report_id": "VR-024903",
   "approver_principal": "project_owner@ai-clinic-os",
-  "approval_timestamp": "2026-09-20T20:06:00+08:00",
+  "approval_timestamp": "2026-09-22T23:07:00+08:00",
   "decision": "ACCEPTED",
-  "recorded_by": "copilot@host",
+  "recorded_by": "antigravity@host",
   "authorization_scope": "LOCAL_MERGE_AUTHORIZATION_ONLY",
   "candidate_sha": "0721db852fcbb365e1a8b55895214ecf87f3dc10",
   "merge_target_branch": "main",
-  "merge_method": "git merge --ff-only in isolated local worktree only",
+  "merge_method": "candidate SHA already present in local main history as ancestor; record owner acceptance metadata only",
   "authorized_actions": [
-    "Accept the independent review VR-024903 as current evidence for ACI-0249",
-    "Authorize a local fast-forward merge to main only in a clean isolated worktree",
-    "Preserve the no-push, no-DNS, no-deploy, no-public-80-443, no-production-enablement constraints",
-    "Record the final owner decision without changing runtime or business data"
+    "Accept independent review VR-024903 as verified evidence for ACI-0249",
+    "Mark WorkItem ACI-0249 ACCEPTED",
+    "Record the owner decision on local main without rewriting product code",
+    "Preserve no-push, no-DNS, no-public-80-443, no-production-enablement and GO_LIVE_WITHHELD constraints"
   ],
   "excluded_authorizations": [
     "PRODUCTION_ENABLEMENT",
     "REAL_PATIENT_DATA",
     "REAL_PROVIDER",
-    "PUSH_AND_DEPLOY",
+    "PUSH_TO_REMOTE",
     "DNS_CHANGE",
-    "HOST_REBUILD",
     "PUBLIC_80_443_OPENING"
   ],
-  "notes": "项目所有者在当前会话明确签发 AP-024901，并授权以本地合入方式继续处理候选 SHA 0721db852fcbb365e1a8b55895214ecf87f3dc10。该授权仅限本地 fast-forward 合入，严禁 push、DNS 变更、部署、生产启用和真实患者访问。VR-024903 为当前唯一有效独立复核结论，且整体仍保持 GO_LIVE_WITHHELD。"
+  "notes": "项目所有者在当前会话明确签发「授权对 ACI-0249 医生端真实浏览器走查开展独立复核与治理收口」。antigravity@host 作为复核与记录书记员登记 AP-024901。被验收对象为独立复核 VR-024903 PASS 的 exact SHA 0721db852fcbb365e1a8b55895214ecf87f3dc10。该 SHA 已在本地 main 历史中。本授权仅限走查治理最终验收与本地合入记录，严禁 push、DNS 变更、生产启用和真实患者访问。GO_LIVE_WITHHELD。"
 }

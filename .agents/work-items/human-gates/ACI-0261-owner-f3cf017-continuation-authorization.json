@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0261-F3CF017-CONTINUATION-20260922",
+  "work_item_id": "ACI-0261",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-22T21:22:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation: 授权后接续执行 ACI-0261（在已部署 f3cf017 的合成测试环境中从今日板恢复接诊，触发真实浏览器 POST 完成发药核验与库存过账）",
+  "owner_instruction_summary": "在已部署 exact SHA f3cf017 的临床合成测试主机上，从今日板恢复既有合成已签 Encounter，用真实浏览器 POST 完成发药核验与库存过账。收费已结清，不重复收费，不结束接诊。",
+  "recording_clerk": "cursor@host",
+  "scope": "Continue ACI-0261 remaining synthetic writes on the clinical synthetic test host now running ACI-0262 exact SHA f3cf017b781a4823c5644f385a1340115ec3cd7d (image clinic-os/production-integration:f3cf017). Resume the existing billed synthetic Encounter from the today board, then POST dispense verification and ERP stock posting in that order through explicit clinician UI. No new patient, no encounter completion, no push, no DNS, no public 80/443.",
+  "authorized_actions": [
+    "Confirm the existing synthetic signed Encounter remains listed on today's board; fail closed without new POSTs if it is not",
+    "Resume that Encounter via loopback/SSH real Chrome",
+    "Skip billing when already PAID",
+    "POST synthetic dispense verification after billing PAID",
+    "POST synthetic ERP stock posting after dispense verification persists",
+    "Record redacted counts and HTTP outcomes and stop at AWAITING_VALIDATION"
+  ],
+  "not_authorized": [
+    "No new Patient or Encounter",
+    "No encounter completion",
+    "No real patient data",
+    "No product source change, Nginx rewrite, DNS, public 80/443, or push",
+    "No PRODUCTION-READY or E2E-VERIFIED claim; GO_LIVE_WITHHELD remains active",
+    "No implementer self-acceptance"
+  ],
+  "prerequisites": [
+    "ACI-0261 first run billed the restored Encounter to PAID; dispense failed closed on FEFO validUntil identity drift (VR-026101 PASS)",
+    "ACI-0262 FEFO TTL identity fix accepted via AP-026201 at exact SHA f3cf017b781a4823c5644f385a1340115ec3cd7d",
+    "ACI-0263 deployed that SHA to the clinical synthetic host; VR-026301 PASS; AP-026301 ACCEPTED"
+  ],
+  "final_acceptance_gate": "HIGH: stop at AWAITING_VALIDATION for a non-cursor@host independent review."
+}

@@ -131,6 +131,8 @@ ACI-0257 独立 live GET-only **不**把上表私钥路径写进 helper。复核
 
 2026-09-22 `cursor@host`：独立复核 ACI-0263 部署证据（`VR-026301 PASS`）。隔离检出 exact SHA `f3cf017b781a4823c5644f385a1340115ec3cd7d`。临床机 Integration 运行镜像 `clinic-os/production-integration:f3cf017@sha256:6ff64a0fb68721af086af4caf8dab581c81aa163195b44fcd125852a8e586cbc`；`health/live` 与 `health/ready` HTTP 200，`todayBoard=configured`；回环 HTTPS 与 Dex discovery HTTP 200；无 `0.0.0.0:80/443`；工作站公网 80/443 连接超时。同一分钟 compose recreate 了 Dex 与 Integration Postgres 容器（镜像未重建，Postgres 数据卷保留）；Medplum 未动。未业务 POST、未改 Nginx/DNS。**不是** `E2E-VERIFIED`，结论保持 `GO_LIVE_WITHHELD`。
 
+2026-09-22 `cursor@host`：所有者授权 ACI-0261 在已部署 `f3cf017` 上续跑发药核验与库存过账。真实 Chrome 登录壳 PASS；Dex 两次拒绝合成医师口令。现网 Dex 挂载仓库 `dex.yaml.example`（无 `physician-01@clinic.local`）；主机仍保留 ACI-0249 口令文件与含该账号的 `/etc/clinic-os/production/dex.yaml.example`。未改 Dex、未 MFA、未业务 POST。`staff_session=37`，`dispense_verification=0`，`stock_posting=0`，收费仍 `PAID`。公网 80/443 DROP。**不是** `E2E-VERIFIED`，结论保持 `GO_LIVE_WITHHELD`。
+
 ## 临床机上已部署（ACI-0162，`TESTED`）
 
 源码树：`/opt/clinic-os`（compose：`infra/docker/compose.cloud-test.yml`）。
