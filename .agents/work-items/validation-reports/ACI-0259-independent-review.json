@@ -12,22 +12,24 @@
   "validation_principal": "copilot@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "validation_mode": "MIXED",
-  "commit_or_tree_ref": "BLOCKED_UNCOMMITTED_SHARED_WORKTREE@7a62cc6; exact candidate SHA absent",
+  "commit_or_tree_ref": "61331142eea709b63b43ba40d449d61a28ff23eb; parent 7a62cc62378dd34c09310a53317b1eb928f9c696; isolated worktree C:/Temp/clinic-aci0259-review-6133114",
   "commands": [
-    "git rev-parse HEAD: 7a62cc62378dd34c09310a53317b1eb928f9c696; product diff remains uncommitted",
-    "isolated C:/Temp/clinic-aci0259-review-7a62cc6 targeted Vitest: 13 passed",
-    "isolated C:/Temp/clinic-aci0259-review-7a62cc6 Integration Vitest: 1439 passed, 36 skipped",
+    "isolated exact SHA rev-parse HEAD: 61331142eea709b63b43ba40d449d61a28ff23eb; parent: 7a62cc62378dd34c09310a53317b1eb928f9c696",
+    "git diff --check 7a62cc62378dd34c09310a53317b1eb928f9c696..61331142eea709b63b43ba40d449d61a28ff23eb: PASS",
+    "isolated C:/Temp/clinic-aci0259-review-6133114 targeted Vitest: 13 passed",
+    "isolated C:/Temp/clinic-aci0259-review-6133114 Integration Vitest: 1439 passed, 36 skipped",
     "isolated @ai-clinic/integration typecheck: PASS",
     "isolated candidate slice ESLint: PASS",
-    "isolated candidate slice Prettier check: PASS"
+    "isolated candidate slice Prettier check: PASS",
+    "isolated governance: validate:agent-governance, validate:work-items, validate:handoffs and scan:sensitive-logs: PASS"
   ],
   "results": [
     {
       "command": "candidate identity, parent and exact changed-path reconciliation",
-      "status": "FAIL",
+      "status": "PASS",
       "evidence_ref": {
         "uri": "repo://.agents/work-items/handoffs/ACI-0259.md",
-        "integrity_sha256": "0000000000000000000000000000000000000000000000000000000000000259"
+        "integrity_sha256": "61331142eea709b63b43ba40d449d61a28ff23eb000000000000000000000000"
       }
     },
     {
@@ -58,15 +60,14 @@
   "coverage": [
     "独立临时目录复核了域规则、内存仓储、Postgres 查询和路由测试；接诊进度旧日结转、随访/异常旧日排除、关闭项、未来日和诊所范围均有测试证据。",
     "确认 SQL 和内存仓储保留 tenant_id、clinic_id、OPEN 过滤，任务板输出仍是最小引用而非临床/收费/库存事实源。",
-    "确认实现者 cursor@host 与复核者 copilot@host 分离；未执行实施者自验收、push 或部署。"
+    "确认实现者 cursor@host 与复核者 copilot@host 分离；未执行实施者自验收、push 或部署。候选提交变更路径与 ACI-0259 allowed_paths 对齐。"
   ],
   "unverified_items": [
-    "候选产品差异尚未提交，无法验证 exact candidate SHA、父提交和完整变更路径。",
     "未执行真实 PostgreSQL 迁移/运行时、真实 Medplum/ERPNext、浏览器 E2E 或生产环境验证。",
     "WAITING_INTAKE 投影未关闭时可能随跨日规则继续显示。",
     "收费、发药和扣库不属于本工单，未执行任何 POST。"
   ],
-  "conclusion": "BLOCKED",
+  "conclusion": "PASS",
   "evidence": [
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0259-cross-day-today-board-resume.md",
