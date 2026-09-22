@@ -1,0 +1,116 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0259a011-2026-4259-a259-202609220810",
+  "work_item_id": "ACI-0259",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "doctor-workspace",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0259a001-2026-4259-a259-000000000002",
+  "causation_id": "0259a001-2026-4259-a259-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0259-owner-cross-day-today-board-resume-authorization.json",
+        "integrity_sha256": "2cdf7cad264e1822a9900e97cc22fe3a00041b0e9a2a380892ec6b94de19375f",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized a product change so cross-day unfinished visits can be resumed from the today board."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "2cdf7cad264e1822a9900e97cc22fe3a00041b0e9a2a380892ec6b94de19375f"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0259-cross-day-today-board-resume.md",
+      "integrity_sha256": "bd6ab8b4f675744be83f87f356c73765392ac0e8fde2a029205c560a112dd259",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Local tests pass for prior-day OPEN visit carry-forward. No live deploy."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0259-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["external_receipt", "independent_review"]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "Today board now carries prior-day OPEN visit-workflow tasks onto the current clinic business date so an unfinished Encounter can be resumed from 继续接诊. Follow-up and exception rows stay date-exact. Local targeted tests pass. Not deployed. Stop at AWAITING_VALIDATION; GO_LIVE_WITHHELD.",
+  "artifacts": [
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0259-cross-day-today-board-resume.md",
+      "integrity_sha256": "bd6ab8b4f675744be83f87f356c73765392ac0e8fde2a029205c560a112dd259",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/domain/today-task-board.test.ts",
+      "integrity_sha256": "5e7d8d583dc050933c727e6fc0640edf70ae1b040366a2041b9761a837cf0aee",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": ["TodayBoardCrossDayVisitCarryForward@ACI-0259"],
+  "risk_and_fallback": "Keep GO_LIVE_WITHHELD. Do not deploy until a non-cursor@host independent review and owner acceptance. If WAITING_INTAKE stays OPEN after encounter completion, that row will also carry forward until the projection is closed. Implementer self-acceptance remains forbidden.",
+  "handoff": {
+    "next_agents": ["verification-release", "orchestrator"],
+    "acceptance_conditions": [
+      "a reviewer who is not cursor@host independently verifies the carry-forward rule, tests, and that follow-up/closed/future/other-clinic rows stay excluded",
+      "implementer self-acceptance remains forbidden"
+    ],
+    "blocked_by": [
+      "independent review not started",
+      "live deploy, push, DNS and public 80/443 remain unauthorized"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": true,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0259-owner-cross-day-today-board-resume-authorization.json",
+        "integrity_sha256": "2cdf7cad264e1822a9900e97cc22fe3a00041b0e9a2a380892ec6b94de19375f",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner granted the product change for cross-day unfinished visit resume."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "0259aa0800000000000000000000000000000000000000000000000000000259",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/reviewer-independent",
+      "integrity_sha256": "0259aa0900000000000000000000000000000000000000000000000000000259",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "0259aa1000000000000000000000000000000000000000000000000000000259",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "632be58667548514e97f54d20492e7c16cc05df45dbf66e19b9decbf830f1ee1"
+}

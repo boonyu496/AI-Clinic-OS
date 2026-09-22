@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0259-CROSS-DAY-TODAY-BOARD-RESUME-20260922",
+  "work_item_id": "ACI-0259",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-22T07:58:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "授权改产品，让跨日未完成接诊能从今日板恢复",
+  "recording_clerk": "cursor@host",
+  "scope": "Change the today-board product so an unfinished Encounter from a prior clinic business day can be resumed from today's board. Local software slice only. Do not deploy live, push, change DNS, or open public 80/443. Do not complete the Encounter. Implementer must not self-accept.",
+  "authorized_actions": [
+    "Change today-board domain and adapters so prior-day OPEN visit-workflow tasks appear on today's board",
+    "Add tests that a prior-day OPEN unfinished visit is listed and closed, future, follow-up, and other-clinic rows stay excluded",
+    "Update the today-board ADR and integration contract to match the new visibility rule",
+    "Stop at AWAITING_VALIDATION for a non-cursor@host independent review"
+  ],
+  "not_authorized": [
+    "No live deploy, Integration rebuild, Nginx rewrite, DNS, public 80/443, or push",
+    "No new Patient unless separately authorized",
+    "No encounter completion",
+    "No billing, dispense, or stock POST under this ticket",
+    "No PRODUCTION-READY or E2E-VERIFIED claim; GO_LIVE_WITHHELD remains active",
+    "No implementer self-acceptance"
+  ],
+  "prerequisites": [
+    "ACI-0258 failed closed because the existing signed synthetic Encounter was absent from the 2026-09-22 today board",
+    "Owner chose product change over a same-day new signed visit"
+  ],
+  "final_acceptance_gate": "HIGH: stop at AWAITING_VALIDATION for a non-cursor@host independent review."
+}

@@ -1,6 +1,7 @@
 import {
   assembleTodayBoard,
   businessDateInClinicTimezone,
+  isVisibleOnTodayBoard,
   type TodayTaskBoard,
   type TodayTaskBoardQuery,
   type TodayTaskRef,
@@ -32,12 +33,12 @@ export class InMemoryTodayTaskProjectionRepository implements TodayTaskProjectio
     context: RequestContext,
     businessDate: string,
   ): Promise<TodayTaskRef[]> {
-    return [...this.tasks.values()].filter(
-      (task) =>
-        task.status === "OPEN" &&
-        task.tenantId === context.tenantId &&
-        task.clinicId === context.clinicId &&
-        task.businessDate === businessDate,
+    return [...this.tasks.values()].filter((task) =>
+      isVisibleOnTodayBoard(task, {
+        tenantId: context.tenantId,
+        clinicId: context.clinicId,
+        businessDate,
+      }),
     );
   }
 

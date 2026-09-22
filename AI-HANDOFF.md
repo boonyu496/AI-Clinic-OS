@@ -7509,6 +7509,19 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 下一步明确动作：非 `cursor@host` 按独立复核协议实机复核本次自愈演练。未经另授不 push、不改 DNS、不开 80/443。
 - 建议技能：独立复核协议。
 
+## 2026-09-22 08:32 GMT+8 — copilot@host — ACI-0259 独立复核
+
+- 执行 AI 身份：`copilot@host`
+- 更新时间与状态：2026-09-22 08:32 GMT+8；`BLOCKED / AWAITING_VALIDATION / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：对 `cursor@host` 实施的 ACI-0259 跨日今日板本地切片进行非实施者独立复核。
+- 完成结果：在独立临时目录复核当前六个实现/测试文件。接诊进度 `OPEN` 跨日结转、随访/异常旧日排除、关闭项、未来日和诊所范围过滤均符合代码与测试预期；未发现业务逻辑阻断项。由于产品差异仍未提交，无法固定 exact candidate SHA、父提交和完整变更路径，不能签发正式 `PASS`。
+- 变更文件：`.agents/work-items/validation-reports/ACI-0259-independent-review.md`、`.agents/work-items/validation-reports/ACI-0259-independent-review.json`、`.agents/work-items/handoffs/ACI-0259.md`、`AI-ONDUTY.md`。未改产品实现。
+- 实际检查：独立定向 Vitest `13 passed`；Integration 全量 `1439 passed / 36 skipped`；Integration typecheck、切片 ESLint、Prettier 均 PASS；`corepack pnpm validate:work-items` PASS。
+- 数据归属/权限/审计/临床安全影响：仅本地代码与治理复核；未写 Medplum/ERPNext，未访问真实患者，未执行收费、发药、扣库、部署、push、DNS 或公网端口变更；任务板仍是工作视图。
+- 阻塞或剩余风险：正式 exact-SHA 复核待实施者先固化候选提交；未验证真实 PostgreSQL/浏览器 E2E/生产环境；`WAITING_INTAKE` 投影未关闭时仍可能被结转；`GO_LIVE_WITHHELD` 不变。
+- 下一步明确动作：保持 ACI-0259 `AWAITING_VALIDATION`；候选提交后由非 `cursor@host` 在全新隔离目录重新复核。禁止 push、部署、改 DNS 或开放公网。
+- 建议技能：独立复核协议；Integration 定向测试；治理工单校验。
+
 ## 2026-09-20 16:30 GMT+8 — antigravity@host — ACI-0248 跨机隧道自愈演练独立实机复核（VR-024808 PASS / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD）
 
 - 执行 AI 身份：`antigravity@host`（独立复核主体，非演练实施者 `cursor@host`）
@@ -8703,3 +8716,56 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：live SSH 权限负例未由本复核者在实际端点重跑，但所有者已认可 VR-025703 live 结果有效；完整 P0 E2E / 生产 / 现场未验证；不是 E2E-VERIFIED 或 PRODUCTION-READY；不得 push / deploy / 改 DNS / 开放公网。
 - 下一步明确动作：ACI-0257 治理完结。后续按 NEXT-TASK-ROADMAP 推进其他 AWAITING_VALIDATION 工单。任何远端 push 须另行所有者书面授权。
 - 建议技能：独立复核协议；post-acceptance next-task selection。
+
+## 2026-09-22 00:08 GMT+8 — cursor@host — 生产上线助手只读导航
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-22 00:08 GMT+8；`ASSESSMENT / GO_LIVE_WITHHELD / N3`。短暂上岗仅写交接，未改产品代码。
+- 任务目标：按生产上线助手只读启动协议核查当前权威状态链，只给项目所有者一个最早未关闭的下一动作。
+- 完成结果：ACI-0257 已由 AP-025701 验收（freeze `27c9f2b`，验收 commit `02e1003`，锁释放 commit `7a62cc6`）；产品 SHA 仍为 `3d90d0872abea248c891c50ad49dee27bca1ca03`。收费 GET 与 FEFO GET-only 均已关闭（ACI-0256 / ACI-0257）；AP-025701 明确不接受 POST 发药/扣库/收费。当前最早未关闭门禁是项目所有者签发新受控工单，授权在现有合成患者/已签处方上续跑合成 P0 的收费、发药核验与库存过账。
+- 变更文件：`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`、`AI-ONDUTY.md`。未 commit、未 push。
+- 实际检查：读取生产上线助手、`AI-ONDUTY.md`、`AI-HANDOFF.md` 最后一条、临时交接、`docs/README.md`、2026-09-19 历史汇总（仅快照）、go-live policy、ACI-0251/0255/0257 WorkItem、AP-025701、路线图与 HANDOFF-INDEX；核对 Git `main` HEAD `7a62cc6`、`origin/main` 超前 92、工作树仅 `output/playwright` 未跟踪。TypeSafe Choice/Confidence 文档已读；未调用外部模型。未运行测试，因本次仅只读治理核查。
+- 证据冲突（不以滞后文档覆盖 WorkItem/验收）：`NEXT-TASK-ROADMAP` 仍写 ACI-0257/0255/0251 与 ACI-0201～0207 为 `AWAITING_VALIDATION`，但对应 WorkItem JSON 均为 `ACCEPTED`（ACI-0255 的 HANDOFF-INDEX 仍为 `VALIDATED_CANDIDATE`，以 WorkItem/AP-025501 为准）；ACI-0249 仍为真实 `AWAITING_VALIDATION`，但已被 ACI-0250/0251 的现网 P0 链取代，关闭它不能打通发药/收费。
+- 数据归属/权限/审计/临床安全影响：只读导航；未访问真实患者；未写 Medplum/ERPNext；未改密钥、Nginx、DNS、公网端口或容器。
+- 阻塞或剩余风险：完整 P0 收费/发药/扣库写入未做；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：项目所有者签发「授权续跑合成 P0 收费/发药/扣库」；未授权前不得 POST、push、改 DNS 或开放公网。
+- 建议技能：生产上线助手；授权后另开受控工单，用 Playwright secret-safe 只验证合成范围。
+
+## 2026-09-22 00:26 GMT+8 — cursor@host — ACI-0258 合成 P0 剩余写入失败关闭
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-22 00:26 GMT+8；`ACI-0258_AWAITING_VALIDATION / FAIL_CLOSED_RESUME_NOT_ON_TODAY_BOARD / GO_LIVE_WITHHELD`。已关闭工作站回环 SSH 转发并释放在岗锁。
+- 任务目标：按所有者授权，在现有合成患者/已签处方、产品 SHA `3d90d08` 上续跑收费 → 发药核验 → 库存过账。
+- 完成结果：真实 Chrome 登录 PASS；既有 Encounter workspace HTTP 200。2026-09-22 今日板条目为 0，目标 Encounter 不在板上，无「继续接诊」按钮。未新建患者/接诊，未 POST 收费/发药/扣库，未结束接诊。`staff_session` 30→32；下游写入仍为 0。公网 80/443 DROP。
+- 变更文件：ACI-0258 工单/授权/任务请求/AgentOutput/证据/交接、HANDOFF-INDEX、路线图、合成主机清单、`output/playwright/aci-0258/**`、`AI-ONDUTY.md`、`AI-HANDOFF.md`。未改产品源码。未 commit、未 push。
+- 实际检查：`validate:agent-governance` / `validate:work-items` / `validate:handoffs` / `scan:sensitive-logs` PASS；Node `--check`；回环 HTTPS/Dex 200；live/ready 200。
+- 数据归属/权限/审计/临床安全影响：仅合成登录会话 +2；无新签方、收费、发药、扣库；无真实患者；ERPNext 与 Medplum 事实源未写经营/发药事务。
+- 阻塞或剩余风险：跨日未完成接诊无法从今日板恢复；完整 P0 收费/发药/扣库未跑；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：非 `cursor@host` 独立复核本失败关闭。所有者另行决定：授权同一合成日新开含签方接诊并续跑三步，或授权产品变更以恢复跨日未完成接诊。禁止 push、改 DNS 或开放公网。
+- 建议技能：独立复核协议；生产上线助手。
+
+## 2026-09-22 08:15 GMT+8 — cursor@host — ACI-0259 跨日未完成接诊今日板恢复
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-22 08:15 GMT+8；`ACI-0259_AWAITING_VALIDATION / LOCAL_TESTED / NOT_DEPLOYED / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：按所有者授权改产品，使跨日未完成接诊能从今日板恢复。
+- 完成结果：今日板域规则 `isVisibleOnTodayBoard` 将仍为 `OPEN` 且营业日不晚于看板日的接诊进度任务（候诊/待签病历/待签方/待收费/待发药）结转到今日板；`FOLLOW_UP` 与 `EXCEPTION` 仍只展示当日；关闭项、未来日、其他诊所不进入。内存仓储与 Postgres `listOpen` 采用同一口径。未部署、未 push、未跑收费/发药/扣库。
+- 变更文件：`services/integration/src/domain/today-task-board.ts` 及测试、内存仓储、Postgres 投影仓储及测试、`today-board` 路由测试、ADR-020、`docs/05-INTEGRATION-CONTRACT.md`、ACI-0259 工单/授权/任务请求/AgentOutput/证据/交接、HANDOFF-INDEX、路线图、`AI-ONDUTY.md`、`AI-HANDOFF.md`。未 commit、未 push。
+- 实际检查：定向 Vitest 13/13 PASS（`today-task-board` / `today-task-projection-repository` / `today-board` 路由）；治理四检 PASS。未跑全量 Integration 套件；未做浏览器 E2E；未登录临床测试主机。
+- 数据归属/权限/审计/临床安全影响：任务板仍是工作视图，不是病历/收费/库存事实源。未写 Medplum/ERPNext。权限与读审计未改。未结束接诊。
+- 阻塞或剩余风险：若已完成接诊的 `WAITING_INTAKE` 投影未关闭，也会被结转。现网仍是旧 Integration，合成 P0 收费三步仍未恢复。不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：非 `cursor@host` 独立复核 ACI-0259。复核通过并由所有者验收后，才可另行授权部署。禁止实施者自验收。禁止 push、改 DNS 或开放公网。
+- 建议技能：独立复核协议。
+
+## 2026-09-22 09:55 GMT+8 — cursor@host — ACI-0259 冻结产品候选
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-22 09:55 GMT+8；`ACI-0259_AWAITING_VALIDATION / FROZEN_CANDIDATE / NOT_DEPLOYED / GO_LIVE_WITHHELD`。已释放在岗锁。未授权合入。
+- 任务目标：按 `VR-025901 BLOCKED` 的一次性修复要求，在不改变业务范围的前提下固化 ACI-0259 产品候选提交，供非 `cursor@host` 按 exact SHA 重审。
+- 完成结果：跨日 OPEN 接诊进度结转实现未改业务口径；父提交 `7a62cc62378dd34c09310a53317b1eb928f9c696`；本冻结提交即为产品候选。未部署、未 push。
+- 变更文件：`services/integration/src/domain/today-task-board.ts` 及测试、内存仓储、Postgres 投影仓储及测试、`today-board` 路由测试、ADR-020、`docs/05-INTEGRATION-CONTRACT.md`、ACI-0259 工单/授权/任务请求/AgentOutput/证据/交接/VR-025901、HANDOFF-INDEX、路线图、`AI-ONDUTY.md`、`AI-HANDOFF.md`。未纳入 ACI-0258 未跟踪文件、`docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md` 与 `output/playwright/**`。未 push。
+- 实际检查：定向 Vitest 13/13 PASS；`validate:agent-governance` / `validate:work-items` / `validate:handoffs` / `scan:sensitive-logs` PASS；定向 Prettier PASS；`git diff --check` PASS。未跑全量 Integration 套件（VR-025901 隔离全量 1439 passed / 36 skipped 已记录）；未做浏览器 E2E；未登录临床测试主机。
+- 数据归属/权限/审计/临床安全影响：任务板仍是工作视图，不是病历/收费/库存事实源。未写 Medplum/ERPNext。未结束接诊。未改权限或读审计合同。
+- 阻塞或剩余风险：`WAITING_INTAKE` 投影未关闭时仍可能被结转；现网仍是旧 Integration；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：非 `cursor@host` 隔离检出本冻结提交（parent `7a62cc6`）重跑 exact-SHA 复核。禁止实施者自验收。禁止 push、部署、改 DNS 或开放公网。
+- 建议技能：独立复核协议。

@@ -32,6 +32,11 @@ describe("PostgresTodayTaskProjectionRepository", () => {
       expect.stringContaining("ops_today_task_projection"),
       ["tenant-a", "clinic-a", "2026-09-08"],
     );
+    const sql = String(query.mock.calls[0]?.[0]);
+    expect(sql).toContain("business_date <= $3::date");
+    expect(sql).toContain("WAITING_INTAKE");
+    expect(sql).toContain("FOLLOW_UP");
+    expect(sql).toContain("business_date = $3::date");
     expect(tasks).toEqual([
       projectTodayTask({
         id: "11111111-1111-4111-8111-111111111111",

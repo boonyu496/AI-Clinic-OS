@@ -15,6 +15,14 @@ export const todayTaskKinds = [
 
 export type TodayTaskKind = (typeof todayTaskKinds)[number];
 
+export const todayTaskCarryForwardKinds = [
+  "WAITING_INTAKE",
+  "NOTE_UNSIGNED",
+  "RX_UNSIGNED",
+  "CHARGE_PENDING",
+  "DISPENSE_PENDING",
+] as const satisfies readonly TodayTaskKind[];
+
 export const todayTaskExceptionCodes = [
   "PRINT_FAILED",
   "INVENTORY_EXCEPTION",
@@ -263,18 +271,38 @@ function sortItems(items: TodayTaskBoardItem[]): TodayTaskBoardItem[] {
   });
 }
 
+export function isVisibleOnTodayBoard(
+  task: TodayTaskRef,
+  scope: {
+    tenantId: string;
+    clinicId: string;
+    businessDate: string;
+  },
+): boolean {
+  if (task.status !== "OPEN") return false;
+  if (task.tenantId !== scope.tenantId) return false;
+  if (task.clinicId !== scope.clinicId) return false;
+  if (task.businessDate > scope.businessDate) return false;
+  if (
+    (todayTaskCarryForwardKinds as readonly TodayTaskKind[]).includes(task.kind)
+  ) {
+    return true;
+  }
+  return task.businessDate === scope.businessDate;
+}
+
 export function assembleTodayBoard(input: {
   tenantId: string;
   clinicId: string;
   businessDate: string;
   tasks: readonly TodayTaskRef[];
 }): TodayTaskBoard {
-  const open = input.tasks.filter(
-    (task) =>
-      task.status === "OPEN" &&
-      task.tenantId === input.tenantId &&
-      task.clinicId === input.clinicId &&
-      task.businessDate === input.businessDate,
+  const open = input.tasks.filter((task) =>
+    isVisibleOnTodayBoard(task, {
+      tenantId: input.tenantId,
+      clinicId: input.clinicId,
+      businessDate: input.businessDate,
+    }),
   );
 
   const buckets = {

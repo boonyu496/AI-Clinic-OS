@@ -349,6 +349,91 @@ describe("today board routes", () => {
     expect(degradedBody.data.board.counts.noteUnsigned).toBe(1);
   });
 
+  it("carries prior-day open visit work onto the requested board date", async () => {
+    const repository = new InMemoryTodayTaskProjectionRepository();
+    const audit = new InMemoryTodayTaskBoardAuditRepository();
+    repository.seed(
+      projectTodayTask({
+        id: "task-prior-intake",
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        businessDate: "2026-09-21",
+        kind: "WAITING_INTAKE",
+        sourceKind: "ENCOUNTER",
+        sourceId: "enc-prior",
+        encounterId: "enc-prior",
+        patientId: "pat-prior",
+        status: "OPEN",
+        openedAt: "2026-09-21T08:00:00.000Z",
+      }),
+    );
+    repository.seed(
+      projectTodayTask({
+        id: "task-prior-follow",
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        businessDate: "2026-09-21",
+        kind: "FOLLOW_UP",
+        sourceKind: "FOLLOW_UP_TASK",
+        sourceId: "follow-old",
+        encounterId: "enc-prior",
+        patientId: "pat-prior",
+        status: "OPEN",
+        openedAt: "2026-09-21T09:00:00.000Z",
+      }),
+    );
+    repository.seed(
+      projectTodayTask({
+        id: "task-closed-prior",
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        businessDate: "2026-09-21",
+        kind: "WAITING_INTAKE",
+        sourceKind: "ENCOUNTER",
+        sourceId: "enc-closed-prior",
+        encounterId: "enc-closed-prior",
+        patientId: "pat-closed",
+        status: "CLOSED",
+        openedAt: "2026-09-21T01:00:00.000Z",
+        closedAt: "2026-09-21T02:00:00.000Z",
+      }),
+    );
+    const app = buildApp({
+      principalResolver: resolverOf(doctorPrincipal()),
+      todayTaskBoardProvider: new InMemoryTodayTaskBoardProvider(repository),
+      todayTaskBoardAuditRepository: audit,
+    });
+    apps.push(app);
+
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/ops/today-board?date=2026-09-22",
+      headers,
+    });
+    expect(response.statusCode).toBe(200);
+    const body = response.json() as {
+      data: {
+        board: {
+          counts: Record<string, number>;
+          buckets: { waitingIntake: Array<{ encounterId: string }> };
+        };
+      };
+    };
+    expect(body.data.board.counts).toEqual({
+      waitingIntake: 1,
+      noteUnsigned: 0,
+      rxUnsigned: 0,
+      chargePending: 0,
+      dispensePending: 0,
+      followUp: 0,
+      exceptions: 0,
+    });
+    expect(body.data.board.buckets.waitingIntake[0]?.encounterId).toBe(
+      "enc-prior",
+    );
+    expect(JSON.stringify(body)).not.toMatch(/主诉|amountMinor|阿莫西林/);
+  });
+
   it("rejects malformed dates before reading projections", async () => {
     const { app, audit } = memoryApp();
     const response = await app.inject({

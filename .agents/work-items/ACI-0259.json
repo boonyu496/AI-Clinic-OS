@@ -1,0 +1,64 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0259",
+  "title": "跨日未完成接诊从今日板恢复",
+  "construction_phase": "RELEASE_PREP",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "doctor-workspace",
+  "objective": "按所有者授权，改今日板产品，使跨日仍为 OPEN 的未完成接诊出现在今日板并可恢复。仅本地软件切片，不部署、不自验收。",
+  "non_goals": [
+    "不部署、不重建 Integration、不改 Nginx/DNS/公网端口，不 push",
+    "不结束接诊",
+    "本工单不 POST 收费、发药或扣库",
+    "不使用真实患者，实施者不得自验收"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/today-task-board.ts",
+    "services/integration/src/domain/today-task-board.test.ts",
+    "services/integration/src/adapters/today-board/in-memory-today-task-board.ts",
+    "services/integration/src/database/today-task-projection-repository.ts",
+    "services/integration/src/database/today-task-projection-repository.test.ts",
+    "services/integration/src/routes/today-board.test.ts",
+    "docs/adr/ADR-020-TODAY-TASK-BOARD-PROJECTION.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止 live 部署、DNS、公网 80/443、Nginx 改写、push",
+    "禁止结束接诊",
+    "禁止秘密或真实患者进入证据",
+    "禁止实施者自验收"
+  ],
+  "acceptance_criteria": [
+    "昨日 OPEN 未完成接诊出现在今日板",
+    "关闭项、未来日、随访、异常与其他诊所行按规则排除",
+    "公网 80/443 保持 DROP",
+    "停在 AWAITING_VALIDATION 交非 cursor@host 复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "reviewer.independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0259-owner-cross-day-today-board-resume-authorization.json",
+    "integrity_sha256": "2cdf7cad264e1822a9900e97cc22fe3a00041b0e9a2a380892ec6b94de19375f"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0259.json",
+    "integrity_sha256": "eddf46b2ba69e72bff26bd4850500f3ca5ea030f791913936360d644c93c9642"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0259.json",
+    "integrity_sha256": "632be58667548514e97f54d20492e7c16cc05df45dbf66e19b9decbf830f1ee1"
+  },
+  "integrity_sha256": "57f53cea1b7510c9d1fbbde1fddda56ee7c158107fd0cd3e15f6ededa16f1850"
+}

@@ -149,9 +149,11 @@ describe("today task board projection", () => {
           closedAt: "2026-09-08T02:00:00.000Z",
         }),
         task({
-          id: "other-day",
+          id: "other-day-follow-up",
           businessDate: "2026-09-07",
-          sourceId: "note-old",
+          kind: "FOLLOW_UP",
+          sourceKind: "FOLLOW_UP_TASK",
+          sourceId: "follow-old",
         }),
         task({
           id: "other-clinic",
@@ -174,6 +176,92 @@ describe("today task board projection", () => {
     });
     expect(board.buckets.noteUnsigned).toHaveLength(1);
     expect(board.buckets.followUp).toHaveLength(1);
+    expect(JSON.stringify(board)).not.toMatch(/主诉|amountMinor|阿莫西林/);
+  });
+
+  it("carries prior-day open visit work onto today's board", () => {
+    const board = assembleTodayBoard({
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      businessDate: "2026-09-22",
+      tasks: [
+        task({
+          id: "yesterday-intake",
+          businessDate: "2026-09-21",
+          kind: "WAITING_INTAKE",
+          sourceKind: "ENCOUNTER",
+          sourceId: "enc-prior",
+          encounterId: "enc-prior",
+          openedAt: "2026-09-21T08:00:00.000Z",
+        }),
+        task({
+          id: "yesterday-note",
+          businessDate: "2026-09-21",
+          kind: "NOTE_UNSIGNED",
+          sourceKind: "NOTE",
+          sourceId: "note-prior",
+          encounterId: "enc-prior",
+          openedAt: "2026-09-21T08:10:00.000Z",
+        }),
+        task({
+          id: "yesterday-follow",
+          businessDate: "2026-09-21",
+          kind: "FOLLOW_UP",
+          sourceKind: "FOLLOW_UP_TASK",
+          sourceId: "follow-old",
+          openedAt: "2026-09-21T09:00:00.000Z",
+        }),
+        task({
+          id: "yesterday-exception",
+          businessDate: "2026-09-21",
+          kind: "EXCEPTION",
+          sourceKind: "PRINT",
+          sourceId: "print-old",
+          exceptionCode: "PRINT_FAILED",
+          openedAt: "2026-09-21T09:30:00.000Z",
+        }),
+        task({
+          id: "tomorrow-intake",
+          businessDate: "2026-09-23",
+          kind: "WAITING_INTAKE",
+          sourceKind: "ENCOUNTER",
+          sourceId: "enc-future",
+          encounterId: "enc-future",
+          openedAt: "2026-09-23T00:00:00.000Z",
+        }),
+        task({
+          id: "closed-yesterday",
+          businessDate: "2026-09-21",
+          kind: "WAITING_INTAKE",
+          sourceKind: "ENCOUNTER",
+          sourceId: "enc-done",
+          encounterId: "enc-done",
+          status: "CLOSED",
+          openedAt: "2026-09-21T01:00:00.000Z",
+          closedAt: "2026-09-21T02:00:00.000Z",
+        }),
+        task({
+          id: "today-charge",
+          businessDate: "2026-09-22",
+          kind: "CHARGE_PENDING",
+          sourceKind: "CHARGE",
+          sourceId: "chg-today",
+          openedAt: "2026-09-22T01:00:00.000Z",
+        }),
+      ],
+    });
+
+    expect(board.counts).toEqual({
+      waitingIntake: 1,
+      noteUnsigned: 1,
+      rxUnsigned: 0,
+      chargePending: 1,
+      dispensePending: 0,
+      followUp: 0,
+      exceptions: 0,
+    });
+    expect(board.buckets.waitingIntake[0]?.encounterId).toBe("enc-prior");
+    expect(board.buckets.noteUnsigned[0]?.sourceId).toBe("note-prior");
     expect(JSON.stringify(board)).not.toMatch(/主诉|amountMinor|阿莫西林/);
   });
 

@@ -1,0 +1,100 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0259a001-2026-4259-a259-000000000001",
+  "work_item_id": "ACI-0259",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "doctor-workspace",
+  "correlation_id": "0259a001-2026-4259-a259-000000000002",
+  "causation_id": "0259a001-2026-4259-a259-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0259-owner-cross-day-today-board-resume-authorization.json",
+        "integrity_sha256": "2cdf7cad264e1822a9900e97cc22fe3a00041b0e9a2a380892ec6b94de19375f",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized a product change so cross-day unfinished visits can be resumed from the today board."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "2cdf7cad264e1822a9900e97cc22fe3a00041b0e9a2a380892ec6b94de19375f"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0258-remaining-p0-fail-closed.md",
+      "integrity_sha256": "aefe27e6293195013425ec352918e00fb0db9d885b228e380052a2e13d667c19",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0258 failed closed because the existing signed Encounter was absent from the 2026-09-22 today board."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0259-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["external_receipt", "independent_review"]
+      }
+    ]
+  },
+  "objective": "Change the today board so prior-day OPEN unfinished visit-workflow tasks appear on today's board and can be resumed. Local software slice only.",
+  "non_goals": [
+    "No live deploy, Integration rebuild, Nginx, DNS, public port or push",
+    "No encounter completion",
+    "No billing, dispense or stock POST under this ticket",
+    "No real patient data or implementer self-acceptance"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/today-task-board.ts",
+    "services/integration/src/domain/today-task-board.test.ts",
+    "services/integration/src/adapters/today-board/in-memory-today-task-board.ts",
+    "services/integration/src/database/today-task-projection-repository.ts",
+    "services/integration/src/database/today-task-projection-repository.test.ts",
+    "services/integration/src/routes/today-board.test.ts",
+    "docs/adr/ADR-020-TODAY-TASK-BOARD-PROJECTION.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "No secret in evidence",
+    "No live deploy or push",
+    "No encounter completion",
+    "No implementer self-acceptance"
+  ],
+  "inputs": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0259-owner-cross-day-today-board-resume-authorization.json",
+      "integrity_sha256": "2cdf7cad264e1822a9900e97cc22fe3a00041b0e9a2a380892ec6b94de19375f",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "Domain and adapter carry-forward of prior-day OPEN visit tasks",
+    "Failing-then-passing tests for cross-day resume without follow-up or closed leakage",
+    "AWAITING_VALIDATION status"
+  ],
+  "acceptance_criteria": [
+    "A prior-day OPEN unfinished visit appears on today's board",
+    "Closed, future, follow-up, exception and other-clinic rows stay excluded as specified",
+    "No live deploy, push, DNS or public 80/443 change",
+    "Implementation stops at AWAITING_VALIDATION"
+  ],
+  "fallback": "If the projection for the unfinished encounter is already CLOSED, stop and report; do not invent a second encounter list. Keep GO_LIVE_WITHHELD.",
+  "integrity_sha256": "eddf46b2ba69e72bff26bd4850500f3ca5ea030f791913936360d644c93c9642"
+}

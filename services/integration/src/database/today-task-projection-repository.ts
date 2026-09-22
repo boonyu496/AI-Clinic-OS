@@ -83,8 +83,23 @@ export class PostgresTodayTaskProjectionRepository implements TodayTaskProjectio
        FROM ops_today_task_projection
        WHERE tenant_id = $1
          AND clinic_id = $2
-         AND business_date = $3::date
-         AND status = 'OPEN'`,
+         AND status = 'OPEN'
+         AND (
+           (
+             task_kind IN (
+               'WAITING_INTAKE',
+               'NOTE_UNSIGNED',
+               'RX_UNSIGNED',
+               'CHARGE_PENDING',
+               'DISPENSE_PENDING'
+             )
+             AND business_date <= $3::date
+           )
+           OR (
+             task_kind IN ('FOLLOW_UP', 'EXCEPTION')
+             AND business_date = $3::date
+           )
+         )`,
       [context.tenantId, context.clinicId, businessDate],
     );
     return result.rows.map(toRef);
