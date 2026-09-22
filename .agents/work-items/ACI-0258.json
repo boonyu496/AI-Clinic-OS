@@ -1,0 +1,71 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0258",
+  "title": "合成 P0 剩余收费、发药核验与库存过账",
+  "construction_phase": "RELEASE_PREP",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "doctor-workspace",
+  "objective": "按所有者授权，在现有合成患者/已签处方与产品 SHA 3d90d0872abea248c891c50ad49dee27bca1ca03 上，通过真实浏览器续跑收费、发药核验与库存过账三类 POST。仅合成范围，不结束接诊。",
+  "non_goals": [
+    "不新建 Patient 或 Encounter",
+    "不结束接诊",
+    "不改产品源码、不重建 Integration、不改 Nginx/DNS/公网端口，不 push",
+    "不使用真实患者，实施者不得自验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "output/playwright/aci-0258/**"
+  ],
+  "forbidden_actions": [
+    "禁止新建患者或结束接诊",
+    "禁止 DNS、公网 80/443、Nginx 改写、push",
+    "禁止秘密或真实患者进入证据",
+    "禁止实施者自验收"
+  ],
+  "acceptance_criteria": [
+    "恢复既有合成 Encounter，无新患者/接诊",
+    "收费单已创建、过账并现金结清",
+    "发药核验在收费之后写入",
+    "库存过账在发药核验之后写入",
+    "接诊仍未完成",
+    "公网 80/443 保持 DROP",
+    "停在 AWAITING_VALIDATION 交非 cursor@host 复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "reviewer.independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0258-owner-synthetic-p0-remaining-writes-authorization.json",
+    "integrity_sha256": "d3da6029a755adaa8498c2ce370c82eb6fd657b55400c7b65f8aa51c84cb94d0"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0258.json",
+    "integrity_sha256": "c8bb881e25368b74324017d7e94042a40769eeb44ca2e955454437344ba1aafe"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0258.json",
+    "integrity_sha256": "7485427789228a5329b1025e6bf9f6950cb5a3faf515d9d8456396f16543b745"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0258-independent-review.json",
+    "integrity_sha256": "0258010000000000000000000000000000000000000000000000000000000000"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0258-owner-final-acceptance.json",
+    "integrity_sha256": "SELF_REF_NOT_COMPUTABLE",
+    "acceptance_id": "AP-025801"
+  },
+  "notes": "ACCEPTED. VR-025801 independently confirmed fail-closed before billing, dispense or stock POST; all three redacted counts remained zero. GO_LIVE_WITHHELD; no new writes, push or deployment authorized.",
+  "integrity_sha256": "40c5f5fae03f7866fb4fd09cccead3c9453206bfaba344979ece7c8f0f5875ab"
+}

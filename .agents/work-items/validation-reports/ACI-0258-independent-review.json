@@ -1,0 +1,86 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-025801",
+  "work_item_id": "ACI-0258",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "synthetic evidence run 2026-09-22 00:14-00:25; product SHA 3d90d0872abea248c891c50ad49dee27bca1ca03",
+  "commands": [
+    "Read ACI-0258 redacted evidence receipt and owner authorization: PASS",
+    "Read AgentOutput and confirmed evidence hash aefe27e6293195013425ec352918e00fb0db9d885b228e380052a2e13d667c19: PASS",
+    "Read-only script inspection: resume gate precedes billing, dispense and stock POST branches: PASS",
+    "corepack pnpm validate:work-items: PASS",
+    "corepack pnpm validate:handoffs: PASS",
+    "corepack pnpm scan:sensitive-logs: PASS"
+  ],
+  "results": [
+    {
+      "command": "authorized synthetic Encounter workspace read and requested 2026-09-22 today-board probe",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0258-remaining-p0-fail-closed.md",
+        "integrity_sha256": "aefe27e6293195013425ec352918e00fb0db9d885b228e380052a2e13d667c19"
+      }
+    },
+    {
+      "command": "resume fail-closed: TODAY_BOARD_ITEMS=0, TODAY_BOARD_HAS_TARGET=false, SAFE_ERROR=authorized synthetic encounter is not on today's board",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0258-remaining-p0-fail-closed.md",
+        "integrity_sha256": "aefe27e6293195013425ec352918e00fb0db9d885b228e380052a2e13d667c19"
+      }
+    },
+    {
+      "command": "redacted database reconciliation: dispense_verification 0, stock_posting 0, billing_charge 0 after run",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0258-remaining-p0-fail-closed.md",
+        "integrity_sha256": "aefe27e6293195013425ec352918e00fb0db9d885b228e380052a2e13d667c19"
+      }
+    },
+    {
+      "command": "public perimeter: 82.156.85.60:80/443 HTTP 000 DROP",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0258-remaining-p0-fail-closed.md",
+        "integrity_sha256": "aefe27e6293195013425ec352918e00fb0db9d885b228e380052a2e13d667c19"
+      }
+    }
+  ],
+  "coverage": [
+    "独立复核确认既有合成 Encounter 可读，但不在 2026-09-22 今日板；恢复失败发生在任何收费、发药或扣库 POST 之前。",
+    "独立复核确认 billing charge、dispense verification、stock posting 三类计数在运行前后均为 0；无新 Patient、Encounter 或接诊结束。",
+    "独立检查浏览器脚本：三类 POST 分支均位于 resume_visit 成功之后，失败关闭路径只记录脱敏错误并停止。",
+    "确认公网 80/443 保持 DROP，未执行写入、部署、push 或 DNS 操作。"
+  ],
+  "unverified_items": [
+    "未重新登录或重放真实浏览器会话；本报告仅复核既有脱敏收据和只读脚本路径。",
+    "未验证完整收费、发药、库存成功链路；本工单在恢复阶段失败关闭。",
+    "未验证生产环境；不是 E2E-VERIFIED 或 PRODUCTION-READY。",
+    "项目所有者仍须决定同日新建合成接诊，或另行授权产品变更恢复跨日接诊。"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0258-remaining-p0-fail-closed.md",
+      "integrity_sha256": "aefe27e6293195013425ec352918e00fb0db9d885b228e380052a2e13d667c19"
+    },
+    {
+      "uri": "repo://output/playwright/aci-0258/remaining-p0.cjs",
+      "integrity_sha256": "23630d62cf97351c943b04a186d220847c7ecdbce93f7f890f52ab7bea64fb64"
+    },
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0258.json",
+      "integrity_sha256": "7485427789228a5329b1025e6bf9f6950cb5a3faf515d9d8456396f16543b745"
+    }
+  ],
+  "integrity_sha256": "0258010000000000000000000000000000000000000000000000000000000000"
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-025801",
+  "work_item_id": "ACI-0258",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-22T10:35:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation: 授权批准合入",
+  "recording_clerk": "copilot@host",
+  "accepted_candidate": {
+    "product_sha": "3d90d0872abea248c891c50ad49dee27bca1ca03",
+    "note": "Acceptance covers the ACI-0258 fail-closed synthetic evidence package only. No billing, dispense verification or stock posting write occurred."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-025801",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0258-independent-review.json",
+      "integrity_sha256": "0258010000000000000000000000000000000000000000000000000000000000",
+      "conclusion": "PASS",
+      "note": "Independent review confirmed resume failed before all three POST branches and redacted reconciliation remained zero for billing_charge, dispense_verification and stock_posting."
+    }
+  ],
+  "scope_accepted": "Synthetic P0 remaining-write attempt failed closed because the existing signed Encounter was absent from the 2026-09-22 today board. No billing, dispense or stock write was performed; public 80/443 remained DROP.",
+  "not_accepted": [
+    "Successful billing, dispense verification or stock posting",
+    "Creation of a new Patient or Encounter",
+    "Encounter completion",
+    "Real patient data",
+    "Push, deployment, DNS change, Nginx rewrite or public port opening",
+    "Production-ready or E2E-verified status",
+    "Any new POST without separate owner authorization"
+  ],
+  "merge_authorization": {
+    "authorized": true,
+    "merge_scope": "Local governance acceptance of the ACI-0258 evidence package only: work item, AgentOutput, evidence, handoff, human gate, task request, validation reports and acceptance record. Do not include unrelated ACI-0259 or output changes.",
+    "merge_method": "selective git add + commit to local main; no push",
+    "post_merge_gate": "GO_LIVE_WITHHELD remains active; any same-day new synthetic Encounter or product change requires separate authorization"
+  },
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}

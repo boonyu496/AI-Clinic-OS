@@ -7509,6 +7509,32 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 下一步明确动作：非 `cursor@host` 按独立复核协议实机复核本次自愈演练。未经另授不 push、不改 DNS、不开 80/443。
 - 建议技能：独立复核协议。
 
+## 2026-09-22 10:27 GMT+8 — copilot@host — ACI-0258 失败关闭证据独立复核
+
+- 执行 AI 身份：`copilot@host`
+- 更新时间与状态：2026-09-22 10:27 GMT+8；`VALIDATED_CANDIDATE / VR-025801 PASS / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：独立确认 ACI-0258 未发生收费、发药或扣库写入。
+- 完成结果：复核脱敏浏览器收据、只读数据库计数和脚本边界。目标 Encounter 不在 2026-09-22 今日板，流程在 `resume_visit` 失败关闭；`billing_charge=0`、`dispense_verification=0`、`stock_posting=0`，三类 POST 分支未被进入。
+- 变更文件：ACI-0258 ValidationReport JSON/Markdown、工单、交接、HANDOFF-INDEX、AI-ONDUTY。未执行任何 POST，未改产品代码。
+- 实际检查：工单/交接/敏感日志治理检查 PASS；证据及脚本哈希与 AgentOutput 对账通过。
+- 数据归属/权限/审计/临床安全影响：仅合成证据的只读复核；未访问或记录真实患者，未写 Medplum/ERPNext；公网 80/443 仍 DROP。
+- 阻塞或剩余风险：收费、发药和库存成功链路未验证；等待项目所有者人工验收。所有者仍需另行授权同日新建合成接诊或产品变更。`GO_LIVE_WITHHELD` 保持。
+- 下一步明确动作：项目所有者审阅 `VR-025801` 并决定是否验收；禁止重新执行三类 POST、结束接诊、push、部署或改 DNS。
+- 建议技能：独立复核协议；合成 P0 失败关闭复核。
+
+## 2026-09-22 10:35 GMT+8 — copilot@host — ACI-0258 所有者验收与本地合入
+
+- 执行 AI 身份：`copilot@host`
+- 更新时间与状态：2026-09-22 10:35 GMT+8；`ACCEPTED / AP-025801 / GO_LIVE_WITHHELD`。
+- 任务目标：执行项目所有者“授权批准合入”指令。
+- 完成结果：记录 `AP-025801`，将 ACI-0258 更新为 `ACCEPTED`，并同步 Task Handoff 与 HANDOFF-INDEX。验收仅覆盖失败关闭证据：未发生收费、发药或扣库写入。
+- 变更文件：ACI-0258 owner-final-acceptance、工单、交接、HANDOFF-INDEX、`AI-HANDOFF.md`。未包含 ACI-0259 或其他输出文件。
+- 实际检查：此前 `VR-025801 PASS` 已确认 `billing_charge=0`、`dispense_verification=0`、`stock_posting=0`；本次将运行治理、格式和空白检查，并提交本地治理记录。
+- 数据归属/权限/审计/临床安全影响：仅本地治理验收；未写 Medplum/ERPNext，未执行任何三类 POST 或部署；`GO_LIVE_WITHHELD` 保持。
+- 阻塞或剩余风险：成功收费/发药/库存链路仍未验证；同日新建合成接诊或产品变更须另行授权；不得 push、改 DNS 或开放公网。
+- 下一步明确动作：保留本地验收结果，等待另行授权决定后续合成写入或产品变更。
+- 建议技能：治理验收；独立复核协议。
+
 ## 2026-09-22 10:15 GMT+8 — copilot@host — ACI-0259 所有者验收与本地合入
 
 - 执行 AI 身份：`copilot@host`

@@ -1,0 +1,134 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0258a011-2026-4258-a258-202609220025",
+  "work_item_id": "ACI-0258",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "doctor-workspace",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0258a001-2026-4258-a258-000000000002",
+  "causation_id": "0258a001-2026-4258-a258-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0258-owner-synthetic-p0-remaining-writes-authorization.json",
+        "integrity_sha256": "d3da6029a755adaa8498c2ce370c82eb6fd657b55400c7b65f8aa51c84cb94d0",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized synthetic remaining P0 writes: billing, then dispense verification, then stock posting."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "d3da6029a755adaa8498c2ce370c82eb6fd657b55400c7b65f8aa51c84cb94d0"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0258-remaining-p0-fail-closed.md",
+      "integrity_sha256": "aefe27e6293195013425ec352918e00fb0db9d885b228e380052a2e13d667c19",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Existing signed Encounter is readable but absent from 2026-09-22 today board. No billing, dispense or stock POSTs."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0258-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "external_receipt",
+          "independent_review"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "Authorized remaining P0 writes failed closed before any billing, dispense or stock POST: the existing synthetic signed Encounter is readable (workspace HTTP 200) but not listed on the 2026-09-22 today board, and resuming it would require either a new Encounter or a product change. Stop at AWAITING_VALIDATION; GO_LIVE_WITHHELD.",
+  "artifacts": [
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0258-remaining-p0-fail-closed.md",
+      "integrity_sha256": "aefe27e6293195013425ec352918e00fb0db9d885b228e380052a2e13d667c19",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://output/playwright/aci-0258/load-and-run-remaining.cjs",
+      "integrity_sha256": "0cc5bdb4884d9a181fd153dc1aad6733be1eb40ca3306d7a2773cfdaaad8f24d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://output/playwright/aci-0258/remaining-p0.cjs",
+      "integrity_sha256": "23630d62cf97351c943b04a186d220847c7ecdbce93f7f890f52ab7bea64fb64",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "SyntheticRemainingP0FailClosedTodayBoard@ACI-0258"
+  ],
+  "risk_and_fallback": "Keep GO_LIVE_WITHHELD. Do not create a new Patient or Encounter under this authorization. Do not POST billing, dispense or stock. Independent review by a non-cursor@host principal is required. Owner must authorize a same-day new synthetic visit with signing, or a product change to resume cross-day in-progress encounters.",
+  "handoff": {
+    "next_agents": [
+      "verification-release",
+      "orchestrator"
+    ],
+    "acceptance_conditions": [
+      "a reviewer who is not cursor@host independently verifies workspace HTTP 200, empty 2026-09-22 today board, zero billing/dispense/stock writes, and public DROP",
+      "implementer self-acceptance remains forbidden"
+    ],
+    "blocked_by": [
+      "existing signed Encounter is not on today's board",
+      "new Encounter and encounter completion remain unauthorized",
+      "push, DNS and public 80/443 remain unauthorized"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": true,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0258-owner-synthetic-p0-remaining-writes-authorization.json",
+        "integrity_sha256": "d3da6029a755adaa8498c2ce370c82eb6fd657b55400c7b65f8aa51c84cb94d0",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner granted remaining synthetic P0 writes; the run failed closed before those writes."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "0258aa0800000000000000000000000000000000000000000000000000000258",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/reviewer-independent",
+      "integrity_sha256": "0258aa0900000000000000000000000000000000000000000000000000000258",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "0258aa1000000000000000000000000000000000000000000000000000000258",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "7485427789228a5329b1025e6bf9f6950cb5a3faf515d9d8456396f16543b745"
+}
