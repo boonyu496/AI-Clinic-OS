@@ -121,6 +121,16 @@ ACI-0257 独立 live GET-only **不**把上表私钥路径写进 helper。复核
 
 2026-09-21 `cursor@host`：项目所有者授权修复 FEFO `UNIT_CONVERSION_NOT_ESTABLISHED`。现网 `SYN-PARACETAMOL` 在保持 `stock_uom=Nos` 与 `tablet@1` 的前提下补 Item 级 UOM `片@1`（UOM 主数据原先 404）。GET-only 发药核验 HTTP 200，`FEFO_BLOCK_CODE=none`，推荐批次 present。发药/库存/收费写入仍为 0。未重建 Integration，未改 Nginx/DNS/公网。**不是** `E2E-VERIFIED`，结论保持 `GO_LIVE_WITHHELD`。
 
+2026-09-22 `cursor@host`：项目所有者授权 ACI-0258，在现有合成已签处方上续跑收费 → 发药核验 → 库存过账。真实 Chrome 登录与 workspace GET 200；2026-09-22 今日板为空且不含该 Encounter，失败关闭。`staff_session` 30→32；发药/库存/收费写入仍为 0。公网 80/443 DROP；Nginx 哈希未变。**不是** `E2E-VERIFIED`，结论保持 `GO_LIVE_WITHHELD`。
+
+2026-09-22 `cursor@host`：项目所有者授权 ACI-0261，在 ACI-0260 已部署 SHA `61331142` 上从今日板恢复既有合成已签 Encounter 并续跑收费 → 发药核验 → 库存过账。今日板含目标 Encounter；收费 `POSTED/PAID`。发药 POST 409 `FEFO_ALLOCATION_MISMATCH`：连续 FEFO GET 的 `sourceVersion` 固定、`validUntil` 每次变化。库存未写；接诊未结束。`dispense_verification=0`，`stock_posting=0`，`billing_charge=1`。公网 80/443 DROP；Nginx 哈希未变。**不是** `E2E-VERIFIED`，结论保持 `GO_LIVE_WITHHELD`。
+
+2026-09-22 `cursor@host`：独立复核 ACI-0260 部署证据（`VR-026001 PASS`）。隔离检出 exact SHA `61331142eea709b63b43ba40d449d61a28ff23eb`。临床机 Integration 运行镜像 `clinic-os/production-integration:61331142@sha256:f15456e1784ec55dae600ff535e92641b8d7feab4aa380621d76c969896f269f`；`health/live` 与 `health/ready` HTTP 200，`todayBoard=configured`；回环 HTTPS 与 Dex discovery HTTP 200；无 `0.0.0.0:80/443`；工作站公网 80/443 连接超时。未业务 POST、未改 Nginx/DNS。**不是** `E2E-VERIFIED`，结论保持 `GO_LIVE_WITHHELD`。
+
+2026-09-22 `antigravity@host`：项目所有者授权部署 ACI-0262（exact SHA `f3cf017`，FEFO TTL 修复）。临床机 Integration 运行镜像 `clinic-os/production-integration:f3cf017`（digest `sha256:6ff64a0fb68721af086af4caf8dab581c81aa163195b44fcd125852a8e586cbc`）；`health/live` 与 `health/ready` HTTP 200，`todayBoard=configured`；回环与 Docker 网桥监听正常，公网 80/443 关闭。未执行发药/扣库写入。**不是** `E2E-VERIFIED`，结论保持 `GO_LIVE_WITHHELD`。
+
+2026-09-22 `cursor@host`：独立复核 ACI-0263 部署证据（`VR-026301 PASS`）。隔离检出 exact SHA `f3cf017b781a4823c5644f385a1340115ec3cd7d`。临床机 Integration 运行镜像 `clinic-os/production-integration:f3cf017@sha256:6ff64a0fb68721af086af4caf8dab581c81aa163195b44fcd125852a8e586cbc`；`health/live` 与 `health/ready` HTTP 200，`todayBoard=configured`；回环 HTTPS 与 Dex discovery HTTP 200；无 `0.0.0.0:80/443`；工作站公网 80/443 连接超时。同一分钟 compose recreate 了 Dex 与 Integration Postgres 容器（镜像未重建，Postgres 数据卷保留）；Medplum 未动。未业务 POST、未改 Nginx/DNS。**不是** `E2E-VERIFIED`，结论保持 `GO_LIVE_WITHHELD`。
+
 ## 临床机上已部署（ACI-0162，`TESTED`）
 
 源码树：`/opt/clinic-os`（compose：`infra/docker/compose.cloud-test.yml`）。

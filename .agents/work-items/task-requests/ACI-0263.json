@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0263a001-2026-0922-4263-a263-000000000001",
+  "work_item_id": "ACI-0263",
+  "message_type": "TASK_REQUEST",
+  "producer": "project_owner@ai-clinic-os",
+  "consumer": ["antigravity@host", "verification-release"],
+  "correlation_id": "0263a001-2026-0922-4263-a263-000000000002",
+  "causation_id": "0263a001-2026-0922-4263-a263-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "authorization_proof": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0263-owner-clinical-synthetic-deploy-authorization.json",
+    "integrity_sha256": "b9ee447d4a1541a6b8da4b833bc42e5534807d8462f1b4b4098ed194036bbae3"
+  },
+  "objective": "Deploy exact SHA f3cf017b781a4823c5644f385a1340115ec3cd7d to the clinical synthetic test host and rebuild Integration only so that FEFO allocation identity excludes TTL jitter during synthetic dispense verification.",
+  "non_goals": [
+    "No production enablement",
+    "No public DNS or ports",
+    "No billing/dispense/stock POST",
+    "No real patient data",
+    "No encounter completion"
+  ],
+  "acceptance_criteria": [
+    "Exact source SHA f3cf017 verified",
+    "Integration rebuilt and recreated only",
+    "live/ready and todayBoard readiness verified",
+    "public perimeter remains DROP",
+    "rollback state recorded"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "expected_outputs": [
+    "redacted deployment receipt",
+    "health/readiness receipt",
+    "rollback reference",
+    "independent deployment review"
+  ],
+  "integrity_sha256": "0263000100000000000000000000000000000000000000000000000000000001"
+}

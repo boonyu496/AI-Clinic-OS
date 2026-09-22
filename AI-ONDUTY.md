@@ -3,14 +3,14 @@
 status: FREE
 principal: none
 claimed_at: null
-last_activity_at: 2026-09-22T17:10:00+08:00
-released_at: 2026-09-22T17:10:00+08:00
+last_activity_at: 2026-09-22T21:20:00+08:00
+released_at: 2026-09-22T21:20:00+08:00
 current_task: none
 allowed_paths: none
-initial_sha: f3cf017b781a4823c5644f385a1340115ec3cd7d
-result_sha: f3cf017b781a4823c5644f385a1340115ec3cd7d
-takeover_note: cursor@host independently reviewed ACI-0260 deployment evidence; implementer remains copilot@host
-result_pointer: .agents/work-items/validation-reports/ACI-0260-independent-review.md
-remaining_risks: GO_LIVE_WITHHELD; ACI-0260 awaits owner final acceptance; host still runs 61331142 not later local SHAs; no live dispense/stock retry, push, deploy, DNS, public-port, or encounter completion authorization
-next_action: separately authorize any follow-on business POST or later deployment; keep GO_LIVE_WITHHELD
-next_claimable_task: separately authorized ACI-0261 synthetic follow-on gate
+initial_sha: 9eea5e2bf812c51d5769afc8baefaf72f35958a0
+result_sha: 5049459d3e00d276f263cdfe953fc8b3d78a77b6
+takeover_note: ACI-0263 经项目所有者指令 AP-026301 验收合入完成；工单 ACCEPTED
+result_pointer: AI-HANDOFF.md 末条（2026-09-22 21:20 GMT+8）
+remaining_risks: GO_LIVE_WITHHELD; 现网 f3cf017 运行中；ACI-0261 live 写入待有配额 AI 续跑；禁止 push、改 DNS、开放公网 80/443
+next_action: 有浏览器配额 AI 可在另行授权后接续 ACI-0261 live 发药核验 + 库存过账
+next_claimable_task: ACI-0261 续跑

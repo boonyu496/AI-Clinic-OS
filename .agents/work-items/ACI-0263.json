@@ -1,0 +1,68 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0263",
+  "title": "将 ACI-0262 (f3cf017) 部署到临床合成测试主机",
+  "construction_phase": "RELEASE_PREP",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "按项目所有者当前授权，将已验收 exact SHA f3cf017b781a4823c5644f385a1340115ec3cd7d 的 FEFO TTL 修复切片部署到临床合成测试主机，并重建 Integration 以消除发药核验时的 TTL 比较阻断。",
+  "non_goals": [
+    "不改生产 DNS、不开放公网 80/443、不修改 Nginx 配置",
+    "不使用真实患者、不结束接诊、不执行收费/发药/扣库 POST",
+    "不 push、不部署到生产环境、不重建 Dex、Medplum、Postgres 或 Redis",
+    "不改变 ERP 映射或未跟踪密钥"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md"
+  ],
+  "forbidden_actions": [
+    "禁止真实患者或真实生产流量",
+    "禁止收费、发药、库存过账或结束接诊",
+    "禁止 DNS、公网端口、Nginx 改写或 push",
+    "禁止打印、提交或写入证据的密钥"
+  ],
+  "acceptance_criteria": [
+    "临床机 Integration 镜像由 exact SHA f3cf017 构建并受控重建",
+    "health/live 与 health/ready 成功，todayBoard=configured",
+    "回环与 Docker 监听正常，公网 80/443 保持 DROP",
+    "既有合成数据与未跟踪 env 保留，未执行业务写入",
+    "部署证据脱敏并记录可回滚的部署前镜像/源码状态"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0263-owner-clinical-synthetic-deploy-authorization.json",
+    "integrity_sha256": "b9ee447d4a1541a6b8da4b833bc42e5534807d8462f1b4b4098ed194036bbae3"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0263.json",
+    "integrity_sha256": "52f537ebbce8c4b23f170c6e4b13594daf273653f7fa9260fa586c8d0bf5104a"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0263.json",
+    "integrity_sha256": "29e40d9570e3dd0206a646809a24b24cfd52bba23181ad2b3ca70169cda4338c"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0263-independent-review.json",
+    "integrity_sha256": "1603f5e6357003783b3a946e1572ddde6a6c7cd18953239470a67187797b7e8b"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0263-owner-final-acceptance.json",
+    "integrity_sha256": "SELF_REF_NOT_COMPUTABLE",
+    "acceptance_id": "AP-026301"
+  },
+  "notes": "ACCEPTED via AP-026301 after VR-026301 PASS. Synthetic host runs f3cf017@sha256:6ff64a0fb68721af086af4caf8dab581c81aa163195b44fcd125852a8e586cbc; todayBoard=configured; public 80/443 DROP. Same-minute Dex/integration-postgres container recreate noted, images unchanged, volume retained. GO_LIVE_WITHHELD; no product push, production deployment, business POST or encounter completion.",
+  "integrity_sha256": "0263a00400000000000000000000000000000000000000000000000000000000"
+}

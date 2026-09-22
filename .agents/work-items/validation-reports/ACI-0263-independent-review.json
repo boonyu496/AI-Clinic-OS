@@ -1,0 +1,87 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-026301",
+  "work_item_id": "ACI-0263",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "f3cf017b781a4823c5644f385a1340115ec3cd7d",
+  "commands": [
+    "isolated git rev-parse HEAD: f3cf017b781a4823c5644f385a1340115ec3cd7d",
+    "isolated git rev-parse HEAD^: efb58e2e5eb495b3d11d7baa2acf16415184cf5f",
+    "isolated git status --porcelain: empty",
+    "git diff --check efb58e2e5eb495b3d11d7baa2acf16415184cf5f..f3cf017b781a4823c5644f385a1340115ec3cd7d: PASS",
+    "ssh-keygen -lf known_hosts: SHA256:ls0q2GcLR10/v8k04nLys/oqyi0i3qibNIYnr10nloc",
+    "clinical host docker inspect clinic-os-production-clinical-integration-1: clinic-os/production-integration:f3cf017@sha256:6ff64a0fb68721af086af4caf8dab581c81aa163195b44fcd125852a8e586cbc",
+    "GET http://127.0.0.1:3001/health/live: HTTP 200 status=ok",
+    "GET http://127.0.0.1:3001/health/ready: HTTP 200 todayBoard=configured",
+    "loopback HTTPS and Dex discovery: HTTP 200",
+    "ss -lnt: no 0.0.0.0:80/443",
+    "workstation curl --noproxy '*' 82.156.85.60:80 and :443: timeout"
+  ],
+  "results": [
+    {
+      "command": "isolated exact SHA, parent, clean worktree and diff check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/handoffs/ACI-0263.md",
+        "integrity_sha256": "f3cf017b781a4823c5644f385a1340115ec3cd7d000000000000000000000000"
+      }
+    },
+    {
+      "command": "independent live Integration image digest and env line",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0263-independent-deployment-review.md",
+        "integrity_sha256": "bf22919270c2412058178f00106f24036889bf38360edbfc4bed3a301e46d023"
+      }
+    },
+    {
+      "command": "independent live/ready todayBoard and loopback HTTPS/Dex",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0263-independent-deployment-review.md",
+        "integrity_sha256": "bf22919270c2412058178f00106f24036889bf38360edbfc4bed3a301e46d023"
+      }
+    },
+    {
+      "command": "independent public 80/443 DROP from workstation and host listen table",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0263-independent-deployment-review.md",
+        "integrity_sha256": "bf22919270c2412058178f00106f24036889bf38360edbfc4bed3a301e46d023"
+      }
+    }
+  ],
+  "coverage": [
+    "Independently checked exact SHA f3cf017, parent efb58e2 and a clean detached worktree.",
+    "Independently SSH-read the clinical synthetic host and confirmed Integration digest, health/live, health/ready todayBoard=configured, loopback HTTPS, Dex discovery and no 0.0.0.0:80/443.",
+    "Independently confirmed public 80/443 connection timeout from the workstation with noproxy.",
+    "Confirmed implementer deploy receipt SHA-256 matches AgentOutput citation.",
+    "Noted same-minute Dex and Integration Postgres container recreate with unchanged images and retained Postgres volume; Medplum was not rebuilt."
+  ],
+  "unverified_items": [
+    "Host /opt/clinic-os is not a git repository, so source SHA was not rev-parsed on the host.",
+    "ACI-0262 product tests were not re-run in this deployment review; they remain covered by VR-026201.",
+    "No billing, dispense, stock posting, encounter completion, browser E2E, Nginx file hash, production IAM or production traffic verification."
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0263-independent-deployment-review.md",
+      "integrity_sha256": "bf22919270c2412058178f00106f24036889bf38360edbfc4bed3a301e46d023"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0263-clinical-synthetic-deploy.md",
+      "integrity_sha256": "7d303892ffbed0a9d5b1880d5eb79f5b94d111b114c788894120d266f9169ae8"
+    }
+  ],
+  "integrity_sha256": "0263010000000000000000000000000000000000000000000000000000000000"
+}

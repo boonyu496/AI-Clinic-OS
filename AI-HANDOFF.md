@@ -8941,3 +8941,112 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：主机 `/opt/clinic-os` 不是 git 仓库，源码 SHA 以镜像 tag/digest 为准。本地已验收的 ACI-0262 `f3cf017` 尚未部署。不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
 - 下一步明确动作：项目所有者审阅 `VR-026001`。禁止 push、改 DNS、开放公网或未经授权部署新 SHA。
 - 建议技能：独立复核协议；生产上线助手。
+
+## 2026-09-22 18:25 GMT+8 — antigravity@host — ACI-0262 exact SHA f3cf017 受控部署到临床合成测试主机
+
+- 执行 AI 身份：`antigravity@host`
+- 更新时间与状态：2026-09-22 18:25 GMT+8；`ACI-0262_DEPLOYED / INTEGRATION_VERIFIED_SYNTHETIC / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：按项目所有者明确授权，将 ACI-0262 FEFO TTL 修复 exact SHA `f3cf017b781a4823c5644f385a1340115ec3cd7d` 部署到临床合成测试主机（`82.156.85.60`），替换原 `61331142` Integration 镜像。
+- 完成结果：dispensing.ts ACI-0262 修复内容本地确认；源码包 `scp` 到主机；`docker build` 构建镜像 `clinic-os/production-integration:f3cf017`（digest `sha256:6ff64a0fb68721af086af4caf8dab581c81aa163195b44fcd125852a8e586cbc`）；备份 `clinical.env.bak-pre-aci0262-f3cf017`，更新 `PROD_INTEGRATION_IMAGE`；`docker compose … --force-recreate integration` 成功。健康检查：`health/live` HTTP 200 `status=ok`；`health/ready` 7 项全 ok/configured（含 `todayBoard=configured`）。端口：3001 仅 `127.0.0.1`；Nginx 80/443 均为回环或 Docker 网桥，无 `0.0.0.0`；公网 80/443 关闭。
+- 变更文件（主机，不入库）：`/root/clinic-os-f3cf017.tar.gz`、`/root/build-f3cf017/`、`/etc/clinic-os/clinical.env`、`/etc/clinic-os/clinical.env.bak-pre-aci0262-f3cf017`；`AI-ONDUTY.md`、`AI-HANDOFF.md`。未改产品源码、未 commit、未 push。
+- 实际检查：dispensing.ts ACI-0262 修复确认 PASS；docker build exit 0；docker compose up exit 0；health/live HTTP 200；health/ready 7 项 PASS；运行镜像 tag `f3cf017` PASS；端口仅回环 PASS；在岗锁遵守。
+- 数据归属/权限/审计/临床安全影响：仅替换 Integration 容器；未写 Medplum/FHIR 或 ERPNext/Marley；未执行 live 发药/扣库 POST；无真实患者数据；未改 Nginx/DNS/公网端口；未 push。
+- 阻塞或剩余风险：live 发药核验/库存过账（ACI-0261 续跑）仍需另行明确授权。不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：项目所有者另行授权 ACI-0261 续跑（live 发药核验 + 库存过账）。禁止 push、改 DNS 或开放公网 80/443。
+- 建议技能：生产上线助手。
+
+## 2026-09-22 19:38 GMT+8 — antigravity@host — ACI-0261 续跑浏览器配额阻断，交接
+
+- 执行 AI 身份：`antigravity@host`
+- 更新时间与状态：2026-09-22 19:38 GMT+8；`ACI-0261_BLOCKED_BROWSER_QUOTA / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：按所有者授权续跑 ACI-0261 live 发药核验 + 库存过账。
+- 完成结果：确认临床机 `f3cf017` 运行正常（health/live+ready 全 PASS，todayBoard=configured，公网 80/443 关闭）。ACI-0261 续跑需要浏览器登录（Dex/TOTP/会话）触发 `POST` 发药核验和库存过账；`antigravity@host` 浏览器子代理配额已耗尽（约明日 10:55 重置）。经所有者确认，交由有浏览器配额的 AI 接续。未执行任何 live POST。
+- 变更文件：`AI-ONDUTY.md`、`AI-HANDOFF.md`。未改产品源码、未 commit、未 push、未写 Medplum/ERP、未执行发药/扣库。
+- 实际检查：临床机 health/live+ready PASS；镜像 `f3cf017` 运行约 1 小时；公网 80/443 关闭。未跑 ACI-0261 发药/扣库 POST。
+- 数据归属/权限/审计/临床安全影响：无新写入；Medplum/ERPNext 事实源未变；无真实患者数据。
+- 阻塞或剩余风险：ACI-0261 live 发药核验/扣库仍为 0；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：有浏览器配额的 AI（`cursor@host` 或 `codex@host`）读取本条交接后，按 ACI-0261 工单上岗，通过 SSH 回环隧道打开 `https://clinic.boonai.cn/`，从今日板恢复合成已签接诊，执行 live 发药核验 → 库存过账，不结束接诊，不 push，不改 DNS，不开放公网。禁止实施者自我验收。
+- 建议技能：生产上线助手；独立复核协议。
+
+## 2026-09-22 20:15 GMT+8 — antigravity@host — 响应所有者指令：接受 ACI-0262 并完成 ACI-0263 部署治理归档
+
+- 执行 AI 身份：`antigravity@host`
+- 更新时间与状态：2026-09-22 20:15 GMT+8；`ACI-0262_ACCEPTED / ACI-0263_AWAITING_VALIDATION / INTEGRATION_VERIFIED_SYNTHETIC / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：响应项目所有者直接指令「接受 ACI-0262（FEFO TTL 修复，exact SHA f3cf017），并授权将该 SHA 部署到临床合成测试主机」，对齐 ACI-0262 最终验收与 ACI-0263 临床合成测试主机部署工单、授权门禁、部署证据和交接索引。
+- 完成结果：
+  1. ACI-0262（FEFO TTL 修复，exact SHA `f3cf017b781a4823c5644f385a1340115ec3cd7d`）经项目所有者正式确认接受，本地治理验收 `AP-026201` 生效，状态为 `ACCEPTED`。
+  2. ACI-0263（将 ACI-0262 部署到临床合成测试主机）按所有者授权完成治理归档（工单 `ACI-0263`、授权 `APR-ACI0263-CLINICAL-SYNTHETIC-DEPLOY-20260922`、TaskRequest、AgentOutput、证据 `ACI-0263-clinical-synthetic-deploy.md`、Handoff `ACI-0263.md`）。
+  3. 临床合成测试主机（`82.156.85.60`）实机核验：运行镜像 `clinic-os/production-integration:f3cf017`（digest `sha256:6ff64a0fb68721af086af4caf8dab581c81aa163195b44fcd125852a8e586cbc`）；`health/live` HTTP 200，`health/ready` 7 项全 PASS（`todayBoard=configured`）；端口监听仅为 `127.0.0.1:3001` 与回环/网桥；公网 80/443 保持关闭（DROP）。未发生任何业务 POST，未改 DNS/Nginx，未 push。
+- 变更文件：
+  - `.agents/work-items/human-gates/ACI-0263-owner-clinical-synthetic-deploy-authorization.json`
+  - `.agents/work-items/task-requests/ACI-0263.json`
+  - `.agents/work-items/agent-outputs/ACI-0263.json`
+  - `.agents/work-items/evidence/ACI-0263-clinical-synthetic-deploy.md`
+  - `.agents/work-items/ACI-0263.json`
+  - `.agents/work-items/handoffs/ACI-0263.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `docs/governance/NEXT-TASK-ROADMAP.md`
+  - `docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md`
+  - `AI-ONDUTY.md`
+  - `AI-HANDOFF.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际检查：
+  - 临床机实机 SSH 只读检查：Docker 容器状态、镜像标签/摘要、live/ready 端点 curl、监听端口 ss 检查全部通过；
+  - 治理四检：`validate:agent-governance`、`validate:work-items`、`validate:handoffs`、`scan:sensitive-logs` 全部 PASS（tasks=136）。
+- 数据归属/权限/审计/临床安全影响：仅更新合成测试主机 Integration 容器与仓库治理记录；Medplum/FHIR 与 ERPNext/Marley 事实源未发生任何发药/扣库/收费业务写入；未改动权限/审计门禁；无真实患者数据；未 push。
+- 阻塞或剩余风险：
+  - ACI-0263 停在 `AWAITING_VALIDATION`，实施者不得自我验收，需由独立 AI（如 `cursor@host` 或 `copilot@host`）复核；
+  - ACI-0261 live 发药核验与库存过账续跑仍需有浏览器配额的 AI（`cursor@host` 或 `codex@host`）执行；
+  - 继续保持 `GO_LIVE_WITHHELD`；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：
+  1. 由非实施者（`cursor@host` 或 `copilot@host`）对 ACI-0263 部署进行独立复核并出具 ValidationReport；
+  2. 由有浏览器配额的 AI 接续 ACI-0261，在已部署 `f3cf017` 的合成环境下从今日板恢复接诊并执行 live 发药核验与库存过账；
+  3. 禁止 push、改 DNS 或开放公网 80/443。
+- 建议技能：独立复核协议；生产上线助手。
+
+## 2026-09-22 21:05 GMT+8 — cursor@host — ACI-0263 独立部署复核
+
+- 执行 AI 身份：`cursor@host`（非实施者；实施者为 `antigravity@host`）。
+- 更新时间与状态：2026-09-22 21:05 GMT+8；`VR-026301 PASS / VALIDATED_CANDIDATE / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：独立复核 ACI-0263 部署证据：exact SHA `f3cf017b781a4823c5644f385a1340115ec3cd7d`、Integration 镜像摘要、健康检查、今日板配置与公网 80/443 关闭状态。
+- 完成结果：隔离 worktree HEAD/父提交/干净树 PASS。临床机独立 SSH 确认运行镜像 `clinic-os/production-integration:f3cf017@sha256:6ff64a0fb68721af086af4caf8dab581c81aa163195b44fcd125852a8e586cbc`；`health/live` 与 `health/ready` HTTP 200，`todayBoard=configured`；回环 HTTPS 与 Dex discovery HTTP 200；无 `0.0.0.0:80/443`；工作站公网 80/443 连接超时。同一分钟 compose recreate 了 Dex 与 Integration Postgres 容器（镜像未重建，Postgres 数据卷保留）；Medplum 未动。未业务 POST、未 push、未改 DNS/Nginx。
+- 变更文件：VR-026301 Markdown/JSON、独立 live 取证、ACI-0263 工单/交接、HANDOFF-INDEX、路线图、合成主机清单、`AI-ONDUTY.md`、`AI-HANDOFF.md`。未改产品源码。
+- 实际检查：隔离 `git rev-parse`/`diff --check`；独立 SSH 镜像/env/live/ready/listen；工作站 noproxy 公网超时；治理四检 PASS（tasks=136）。未重跑 ACI-0262 全量测试（已由 VR-026201 覆盖）。
+- 数据归属/权限/审计/临床安全影响：只读主机核验；未写 Medplum/ERP；未打印密钥。
+- 阻塞或剩余风险：主机 `/opt/clinic-os` 不是 git 仓库，源码 SHA 以镜像 tag/digest 为准。compose 连带 recreate Dex/Integration Postgres 为非阻断备注。不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：项目所有者审阅 `VR-026301`。禁止 push、改 DNS、开放公网或未经授权 live 发药/扣库。
+- 建议技能：独立复核协议；生产上线助手。
+
+## 2026-09-22 21:20 GMT+8 — antigravity@host — ACI-0263 所有者最终验收治理合入（AP-026301 ACCEPTED）
+
+- 执行 AI 身份：`antigravity@host`
+- 更新时间与状态：2026-09-22 21:20 GMT+8；`ACI-0263_ACCEPTED / INTEGRATION_VERIFIED_SYNTHETIC / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：响应项目所有者直接指令「确认并签署 ACI-026 授权合入」，签发 ACI-0263（将 ACI-0262 exact SHA f3cf017 部署到临床合成测试主机）的所有者最终验收文件 AP-026301，工单流转为 ACCEPTED，并在本地治理基线完成合入。
+- 完成结果：
+  1. 出具项目所有者最终验收文件 `.agents/work-items/approvals/ACI-0263-owner-final-acceptance.json`（`AP-026301`，结论 **ACCEPTED**）；
+  2. 工单 `.agents/work-items/ACI-0263.json` 状态由 `VALIDATED_CANDIDATE` 提升为 `ACCEPTED`，链接 `AP-026301` 引用；
+  3. 更新 `.agents/work-items/handoffs/ACI-0263.md`、`HANDOFF-INDEX.md` 与 `docs/governance/NEXT-TASK-ROADMAP.md`，状态均对齐为 `ACCEPTED`；
+  4. 临床合成测试机（`82.156.85.60`）继续稳定运行镜像 `clinic-os/production-integration:f3cf017`（digest `sha256:6ff64a0fb68721af086af4caf8dab581c81aa163195b44fcd125852a8e586cbc`）；公网 80/443 DROP；未改 DNS/Nginx；未 push。
+- 变更文件：
+  - `.agents/work-items/approvals/ACI-0263-owner-final-acceptance.json`
+  - `.agents/work-items/ACI-0263.json`
+  - `.agents/work-items/handoffs/ACI-0263.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `docs/governance/NEXT-TASK-ROADMAP.md`
+  - `AI-ONDUTY.md`
+  - `AI-HANDOFF.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际检查：
+  - 治理四检：`validate:agent-governance`、`validate:work-items`、`validate:handoffs`（tasks=136）、`scan:sensitive-logs` 全部 PASS。
+- 数据归属/权限/审计/临床安全影响：
+  - 仅签署治理验收记录与状态对齐，未改动产品业务代码；
+  - Medplum/FHIR 与 ERPNext/Marley 事实源未发生任何新写入；
+  - 无真实患者数据；未放宽安全门禁；未 push。
+- 阻塞或剩余风险：
+  - ACI-0261 live 发药核验与库存过账续跑仍待有浏览器配额的 AI（`cursor@host` 或 `codex@host`）接续执行；
+  - 继续保持 `GO_LIVE_WITHHELD`；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：
+  1. 有浏览器配额的 AI（`cursor@host` 或 `codex@host`）接续 ACI-0261，在已部署 `f3cf017` 的合成环境下从今日板恢复接诊并执行 live 发药核验与库存过账；
+  2. 禁止 push、改 DNS 或开放公网 80/443。
+- 建议技能：生产上线助手。
+

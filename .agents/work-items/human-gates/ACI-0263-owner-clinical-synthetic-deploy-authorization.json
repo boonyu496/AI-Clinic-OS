@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0263-CLINICAL-SYNTHETIC-DEPLOY-20260922",
+  "work_item_id": "ACI-0263",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-22T20:00:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation: 接受 ACI-0262（FEFO TTL 修复，exact SHA f3cf017），并授权将该 SHA 部署到临床合成测试主机。",
+  "owner_instruction_summary": "接受 ACI-0262（FEFO TTL 修复，exact SHA f3cf017），并授权将该 SHA 部署到临床合成测试主机（重建 Integration 容器）。",
+  "recording_clerk": "antigravity@host",
+  "scope": "Deploy exact SHA f3cf017b781a4823c5644f385a1340115ec3cd7d to the clinical synthetic test host 82.156.85.60, rebuild and recreate only the Integration container, preserve existing synthetic data and untracked secrets, verify health and today-board readiness, and keep public DNS/80/443 unchanged.",
+  "authorized_actions": [
+    "Verify exact candidate SHA f3cf017b781a4823c5644f385a1340115ec3cd7d locally",
+    "Build and deploy Integration image clinic-os/production-integration:f3cf017 on clinical synthetic test host 82.156.85.60",
+    "Recreate only the Integration container",
+    "Run loopback health, readiness, today-board configuration and perimeter checks",
+    "Record redacted deployment evidence and preserve rollback state"
+  ],
+  "not_authorized": [
+    "No production deployment or production enablement",
+    "No DNS, public 80/443, Nginx rewrite or push",
+    "No real patient data",
+    "No billing, dispense, stock posting or encounter completion POST",
+    "No Dex, Medplum, Postgres or Redis rebuild"
+  ],
+  "final_acceptance_gate": "Stop after deployment and health evidence; independent review remains required before any further clinical synthetic writes."
+}
