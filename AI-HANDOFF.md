@@ -7522,6 +7522,19 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 下一步明确动作：项目所有者审阅 `VR-025801` 并决定是否验收；禁止重新执行三类 POST、结束接诊、push、部署或改 DNS。
 - 建议技能：独立复核协议；合成 P0 失败关闭复核。
 
+## 2026-09-22 11:22 GMT+8 — copilot@host — ACI-0260 临床合成测试主机部署
+
+- 执行 AI 身份：`copilot@host`
+- 更新时间与状态：2026-09-22 11:22 GMT+8；`IMPLEMENTED_CANDIDATE / DEPLOYED_SYNTHETIC_HOST / HEALTH_VERIFIED / GO_LIVE_WITHHELD`。已释放在岗锁。
+- 任务目标：按项目所有者授权，将 ACI-0259 exact SHA `61331142eea709b63b43ba40d449d61a28ff23eb` 部署到临床合成测试主机并重建 Integration。
+- 完成结果：临床机 `82.156.85.60` 使用 `Dockerfile.integration` 构建镜像 `clinic-os/production-integration:61331142@sha256:f15456e1784ec55dae600ff535e92641b8d7feab4aa380621d76c969896f269f`，仅重建 Integration。live/ready 200，`todayBoard=configured`，回环 HTTPS/Dex 200，公网 80/443 未监听；旧镜像 `3d90d08` 与 env 备份保留。
+- 变更文件：ACI-0260 工单、授权、任务请求、AgentOutput、部署证据、Task Handoff、HANDOFF-INDEX、AI-ONDUTY。未包含 ACI-0258/0259 未相关输出，未改产品源码。
+- 实际检查：归档 SHA-256 校验；远端构建成功；容器仅 Integration recreate；live/ready、回环 HTTPS、Dex 和 `ss` 监听边界 PASS。未执行业务 POST。
+- 数据归属/权限/审计/临床安全影响：仅合成测试主机部署；未访问真实患者，未写 Medplum/ERPNext 业务事实；收费、发药、库存和接诊完成均未执行。
+- 阻塞或剩余风险：独立部署复核尚未完成；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`；`GO_LIVE_WITHHELD` 不变。任何业务 POST、push、DNS 或公网开放需另行授权。
+- 下一步明确动作：由非 `copilot@host` 独立复核 ACI-0260 部署证据和主机健康状态。
+- 建议技能：独立部署复核；合成云主机运行手册。
+
 ## 2026-09-22 10:35 GMT+8 — copilot@host — ACI-0258 所有者验收与本地合入
 
 - 执行 AI 身份：`copilot@host`
@@ -8833,3 +8846,17 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
 - 阻塞或剩余风险：`WAITING_INTAKE` 投影未关闭时仍可能被结转；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
 - 下一步明确动作：非 `cursor@host` 隔离检出 `61331142eea709b63b43ba40d449d61a28ff23eb`（parent `7a62cc62378dd34c09310a53317b1eb928f9c696`）重跑独立复核。禁止实施者自验收。禁止 push、部署、改 DNS 或开放公网。
 - 建议技能：独立复核协议。
+
+## 2026-09-22 10:56 GMT+8 — cursor@host — 生产上线助手只读导航
+
+- 执行 AI 身份：`cursor@host`
+- 更新时间与状态：2026-09-22 10:56 GMT+8；`ASSESSMENT / GO_LIVE_WITHHELD / N3`。短暂上岗仅写交接，未改产品代码。
+- 任务目标：按生产上线助手只读启动协议核查当前权威状态链，只给项目所有者一个最早未关闭的下一动作。
+- 完成结果：ACI-0258 已由 AP-025801 验收失败关闭（三类 POST 仍为 0）。ACI-0259 已由 VR-025901 PASS / AP-025901 验收本地合入，产品 SHA `61331142eea709b63b43ba40d449d61a28ff23eb` 在本地 main，但 AP-025901 明确不接受部署。现网仍是旧 Integration，跨日接诊无法从今日板恢复。当前最早未关闭门禁是项目所有者签发新受控工单，授权把该 SHA 部署到临床合成测试主机。
+- 变更文件：`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`、`AI-ONDUTY.md`。未 commit、未 push。
+- 实际检查：读取生产上线助手、`AI-ONDUTY.md`、`AI-HANDOFF.md` 末条与 10:08–10:35 插入记录、临时交接、`docs/README.md`、2026-09-19 历史汇总（仅快照）、go-live policy、ACI-0258/0259 WorkItem、AP-025801/AP-025901、HANDOFF-INDEX 与路线图；核对 Git `main` HEAD `87e3b02`、`origin/main` 超前 97、工作树含 `docs/15` 修改与 `output/playwright` 未跟踪。未运行测试，因本次仅只读治理核查。
+- 证据冲突（不以滞后文档覆盖 WorkItem/验收）：`AI-ONDUTY.md` 与临时快照仍写 ACI-0258 `VALIDATED_CANDIDATE` 待验收，但 WorkItem/AP-025801 已为 `ACCEPTED`；`NEXT-TASK-ROADMAP` 仍写 ACI-0258/0259 为 `AWAITING_VALIDATION`，以 WorkItem/验收为准。
+- 数据归属/权限/审计/临床安全影响：只读导航；未访问真实患者；未写 Medplum/ERPNext；未改密钥、Nginx、DNS、公网端口或容器。
+- 阻塞或剩余风险：完整 P0 收费/发药/扣库写入未做；不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 下一步明确动作：项目所有者签发「授权部署 ACI-0259 SHA `6133114` 到临床合成测试主机」；未授权前不得部署、POST、push、改 DNS 或开放公网。
+- 建议技能：生产上线助手；授权后另开受控工单做受控部署，不得夹带收费/发药/扣库 POST。

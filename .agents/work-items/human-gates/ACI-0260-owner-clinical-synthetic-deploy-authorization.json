@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0260-CLINICAL-SYNTHETIC-DEPLOY-20260922",
+  "work_item_id": "ACI-0260",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-22T11:05:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "授权把 ACI-0259 产品 SHA 61331142eea709b63b43ba40d449d61a28ff23eb 部署到临床合成测试主机（重建 Integration），好让跨日未完成接诊出现在今日板。",
+  "recording_clerk": "copilot@host",
+  "scope": "Deploy exact SHA 61331142eea709b63b43ba40d449d61a28ff23eb to the clinical synthetic test host 82.156.85.60, rebuild only Integration, preserve existing synthetic data and untracked secrets, verify health and today-board readiness, and keep public DNS/80/443 unchanged.",
+  "authorized_actions": [
+    "Create a temporary exact-SHA source archive locally",
+    "Transfer and install the source on the clinical synthetic test host",
+    "Rebuild and recreate only the Integration container",
+    "Run loopback health, readiness, today-board configuration and perimeter checks",
+    "Record redacted deployment evidence and preserve rollback state"
+  ],
+  "not_authorized": [
+    "No production deployment or production enablement",
+    "No DNS, public 80/443, Nginx rewrite or push",
+    "No real patient data",
+    "No billing, dispense, stock posting or encounter completion POST",
+    "No Dex, Medplum, Postgres or Redis rebuild"
+  ],
+  "final_acceptance_gate": "Stop after deployment and health evidence; independent review remains required before any further clinical synthetic writes."
+}

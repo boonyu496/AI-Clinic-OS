@@ -1,0 +1,39 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0260a011-2026-0922-4260-a260-000000000011",
+  "work_item_id": "ACI-0260",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "copilot@host",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0260a001-2026-0922-4260-a260-000000000002",
+  "causation_id": "0260a001-2026-0922-4260-a260-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "evidence": [
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0260-clinical-synthetic-deploy.md",
+      "integrity_sha256": "d413986ce9750a8981d075833841f6bb10bba5d24f753453d8ceea95f1bc1bad",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Exact SHA 61331142 deployed to clinical synthetic host; Integration-only rebuild and health checks passed."
+    }
+  ],
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0259 exact SHA 61331142 was deployed to the clinical synthetic test host. Only Integration was rebuilt; live/ready, todayBoard, loopback HTTPS and Dex passed; public 80/443 remained closed. No clinical or financial writes were performed.",
+  "risk_and_fallback": "Keep GO_LIVE_WITHHELD. Independent deployment review is required. Roll back PROD_INTEGRATION_IMAGE to the backed-up 3d90d08 digest and recreate only Integration if health or today-board verification fails.",
+  "handoff": {
+    "next_agents": ["verification-release", "orchestrator"],
+    "acceptance_conditions": [
+      "independent reviewer verifies image digest, health/readiness, todayBoard=configured and public perimeter",
+      "no business POSTs are performed under ACI-0260"
+    ],
+    "blocked_by": ["independent deployment review", "GO_LIVE_WITHHELD"]
+  },
+  "approval_status": { "state": "GRANTED", "safe_default_active": true },
+  "integrity_sha256": "0000000000000000000000000000000000000000000000000000000000000260"
+}

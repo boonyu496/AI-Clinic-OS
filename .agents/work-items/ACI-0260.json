@@ -1,0 +1,58 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0260",
+  "title": "将 ACI-0259 部署到临床合成测试主机",
+  "construction_phase": "RELEASE_PREP",
+  "status": "IMPLEMENTED_CANDIDATE",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "copilot@host",
+  "objective": "按项目所有者当前授权，将已验收 exact SHA 61331142eea709b63b43ba40d449d61a28ff23eb 的今日板跨日结转切片部署到临床合成测试主机，并重建 Integration 以恢复跨日未完成接诊今日板显示。",
+  "non_goals": [
+    "不改生产 DNS、不开放公网 80/443、不修改 Nginx 配置",
+    "不使用真实患者、不结束接诊、不执行收费/发药/扣库 POST",
+    "不 push、不部署到生产环境、不重建 Dex、Medplum、Postgres 或 Redis",
+    "不改变 ERP 映射或未跟踪密钥"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "output/playwright/aci-0260/**"
+  ],
+  "forbidden_actions": [
+    "禁止真实患者或真实生产流量",
+    "禁止收费、发药、库存过账或结束接诊",
+    "禁止 DNS、公网端口、Nginx 改写或 push",
+    "禁止打印、提交或写入证据的密钥"
+  ],
+  "acceptance_criteria": [
+    "临床机 Integration 镜像由 exact SHA 61331142 构建并受控重建",
+    "health/live 与 health/ready 成功，todayBoard=configured",
+    "回环 HTTPS 与 Dex discovery 成功，公网 80/443 保持 DROP",
+    "既有合成数据与未跟踪 env 保留，未执行业务写入",
+    "部署证据脱敏并记录可回滚的部署前镜像/源码状态"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "copilot@host",
+  "validation_principal": "reviewer.independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0260-owner-clinical-synthetic-deploy-authorization.json",
+    "integrity_sha256": "9002ec9acc38a3675b1766c2f37634e0ce323133e8c46afddf03935827749a37"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0260.json",
+    "integrity_sha256": "d82502bcef49865c7d9cd17a87c1d7296d6f786635ccadcacecc2032bef6cfb4"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0260.json",
+    "integrity_sha256": "4db343dc27972274b347b555771c6551a3095d7221fad65d8990a380ec50231f"
+  },
+  "integrity_sha256": "e7bff1c28c200dafc0a6bb1e642e5a2a8678ae6a8c240f6ac1ca61f98222c45a"
+}
