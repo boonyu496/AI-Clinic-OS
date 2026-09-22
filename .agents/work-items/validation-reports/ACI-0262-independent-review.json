@@ -1,0 +1,85 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-026201",
+  "work_item_id": "ACI-0262",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "secondary_implementation_principal": "codex@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "f3cf017b781a4823c5644f385a1340115ec3cd7d",
+  "parent_commit": "efb58e2e5eb495b3d11d7baa2acf16415184cf5f",
+  "isolated_worktree": "C:\\Temp\\clinic-aci0262-review-f3cf017",
+  "changed_paths": [
+    "docs/04-ERPNEXT-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/adr/ADR-014-ERP-BATCH-FEFO-AND-ITEM-SCOPED-UNIT-CONVERSION.md",
+    "services/integration/src/domain/dispensing.test.ts",
+    "services/integration/src/domain/dispensing.ts",
+    "services/integration/src/routes/dispensing.test.ts"
+  ],
+  "commands": [
+    "corepack pnpm install --frozen-lockfile: PASS",
+    "targeted Vitest: 2 files, 19 passed",
+    "Integration Vitest: 205 files passed, 14 skipped; 1442 passed, 36 skipped",
+    "@ai-clinic/integration typecheck: PASS",
+    "candidate Prettier: PASS",
+    "candidate ESLint: PASS",
+    "validate:agent-governance: PASS",
+    "validate:work-items: PASS",
+    "validate:handoffs: PASS",
+    "scan:sensitive-logs: PASS"
+  ],
+  "results": [
+    {
+      "check": "exact SHA, parent, clean detached worktree, diff check and allowed paths",
+      "status": "PASS"
+    },
+    {
+      "check": "validUntil-only drift",
+      "status": "PASS",
+      "evidence": "domain regression permits READY_TO_VERIFY when only submitted TTL differs"
+    },
+    {
+      "check": "remaining FEFO identity fields",
+      "status": "PASS",
+      "evidence": "asOfDate, batch ID/number, expiry, quantity, base unit and conversion version mismatches fail closed; existing sourceVersion and warehouse negatives remain covered"
+    },
+    {
+      "check": "fresh ERP read on POST",
+      "status": "PASS",
+      "evidence": "route regression changes validUntil between GET and POST and asserts Reader called twice"
+    },
+    {
+      "check": "scope and contract documentation",
+      "status": "PASS",
+      "evidence": "ERP data model, integration contract and ADR-014 synchronized"
+    }
+  ],
+  "coverage": [
+    "Reviewed ACI-0262 work item, task request, owner authorization, AgentOutput, evidence and handoff.",
+    "Independently inspected the FEFO comparison and route call chain in exact SHA.",
+    "Confirmed the candidate does not include live deployment or external write actions.",
+    "Confirmed validUntil remains payload metadata while business identity fields remain strict."
+  ],
+  "unverified_items": [
+    "No real PostgreSQL, Medplum/FHIR, ERPNext/Marley, production IAM, browser E2E or production traffic verification.",
+    "Candidate has not been deployed to the clinical synthetic host.",
+    "No live dispense or stock POST was retried."
+  ],
+  "conclusion": "PASS / AWAITING_HUMAN_GATE",
+  "next_action": "Project owner reviews VR-026201; keep ACI-0262 AWAITING_VALIDATION and GO_LIVE_WITHHELD.",
+  "prohibited_until_next_gate": [
+    "Do not retry live dispense or stock posting",
+    "Do not deploy, push, change DNS, change Nginx or open public 80/443",
+    "Do not complete the encounter",
+    "Do not claim INTEGRATION-VERIFIED, E2E-VERIFIED or PRODUCTION-READY"
+  ],
+  "integrity_sha256": "0262010000000000000000000000000000000000000000000000000000000000"
+}

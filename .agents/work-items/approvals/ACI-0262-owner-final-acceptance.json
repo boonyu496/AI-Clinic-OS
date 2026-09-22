@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-026201",
+  "work_item_id": "ACI-0262",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-22T16:20:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation: 授权合入",
+  "recording_clerk": "copilot@host",
+  "accepted_candidate": {
+    "freeze_sha": "f3cf017b781a4823c5644f385a1340115ec3cd7d",
+    "parent_sha": "efb58e2e5eb495b3d11d7baa2acf16415184cf5f",
+    "product_sha": "f3cf017b781a4823c5644f385a1340115ec3cd7d",
+    "note": "ACI-0262 exact candidate independently reviewed by copilot@host in an isolated worktree. Candidate is already the local main HEAD; this acceptance records local governance merge/acceptance only."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-026201",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0262-independent-review.json",
+      "integrity_sha256": "0262010000000000000000000000000000000000000000000000000000000000",
+      "conclusion": "PASS",
+      "note": "Exact SHA identity, parent, six allowed changed paths, FEFO negative cases, fresh ERP read regression, Integration regression, typecheck, lint, formatting and governance checks passed."
+    }
+  ],
+  "scope_accepted": "Exclude only clock-derived validUntil drift from FEFO allocation identity equality. Preserve fresh POST-time ERP read and strict source version, as-of date, batch, warehouse, expiry, quantity, base unit, conversion version, authorization, tenant/clinic, audit, expiry, quarantine, recall and stock-posting gates.",
+  "not_accepted": [
+    "Real PostgreSQL, Medplum/FHIR, ERPNext/Marley or production IAM verification",
+    "Clinical synthetic host deployment or image rebuild",
+    "Live dispense or stock posting retry",
+    "Encounter completion",
+    "Push to remote repository",
+    "DNS, Nginx or public port change",
+    "INTEGRATION-VERIFIED, E2E-VERIFIED or PRODUCTION-READY status"
+  ],
+  "merge_authorization": {
+    "authorized": true,
+    "merge_scope": "Local governance acceptance of already-present candidate f3cf017b781a4823c5644f385a1340115ec3cd7d; commit ACI-0262 acceptance metadata and handoff evidence to local main. Do not include unrelated ACI-0261 or output files.",
+    "merge_method": "selective git add + commit to local main; no push",
+    "post_merge_gate": "GO_LIVE_WITHHELD remains active; deployment and any live dispense/stock retry require separate authorization"
+  },
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0262",
+  "title": "FEFO 分配身份排除动态 TTL 漂移",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "dispense-financial-reconciliation",
+  "objective": "按所有者授权修复 VR-026101 已确认的 FEFO validUntil 时钟漂移缺陷；只排除 TTL 截止时间的业务身份相等比较，保留 POST 时实时 ERP 重读与全部安全门禁。",
+  "non_goals": [
+    "不执行 live 发药、库存写入、结束接诊、部署、push、DNS、Nginx 或公网端口变更",
+    "不削弱过期、隔离、召回、FEFO 顺序、数量、单位换算、映射、租户诊所、授权或审计门禁",
+    "不使用真实患者，实施者不得自验收"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/dispensing.ts",
+    "services/integration/src/domain/dispensing.test.ts",
+    "services/integration/src/routes/dispensing.test.ts",
+    "docs/04-ERPNEXT-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/adr/ADR-014-ERP-BATCH-FEFO-AND-ITEM-SCOPED-UNIT-CONVERSION.md",
+    ".agents/work-items/**",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止 live POST、部署、push、DNS、Nginx 或公网 80/443 变更",
+    "禁止绕过实时 ERP 重读或 FEFO 安全门禁",
+    "禁止秘密或患者数据进入证据",
+    "禁止实施者自验收"
+  ],
+  "acceptance_criteria": [
+    "仅 validUntil 漂移且实时分配其余字段一致时允许发药核验进入后续事务",
+    "来源版本、批次、效期、库位、数量、单位、换算版本与营业日不一致继续失败关闭",
+    "路由测试证明 POST 仍进行实时 ERP 重读",
+    "本地回归和治理检查通过",
+    "停在 AWAITING_VALIDATION 交非 cursor@host 独立复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "reviewer.independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0262-owner-fefo-allocation-identity-repair-authorization.json",
+    "integrity_sha256": "b7b917a6487aaccecbd53c190e7e51c32e16a2ffbdcbeb6281b242f6fceb0ac0"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0262.json",
+    "integrity_sha256": "959225eac3b98826b6d8d0f5a5c09b2eb2d4a1513b474c3fda596c2e07f7d84a"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0262.json",
+    "integrity_sha256": "dfb88ce7ea1a7a5b32f54c67b049962bc98c4d6648dbdf9559b459cd130f7945"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0262-independent-review.json",
+    "integrity_sha256": "0262010000000000000000000000000000000000000000000000000000000000"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0262-owner-final-acceptance.json",
+    "integrity_sha256": "SELF_REF_NOT_COMPUTABLE",
+    "acceptance_id": "AP-026201"
+  },
+  "notes": "ACCEPTED via AP-026201 after VR-026201 PASS. Exact SHA f3cf017b781a4823c5644f385a1340115ec3cd7d is already local main HEAD; local governance acceptance recorded, no push. GO_LIVE_WITHHELD; no live dispense/stock retry, deploy, DNS or public-port change; not INTEGRATION-VERIFIED, E2E-VERIFIED or PRODUCTION-READY.",
+  "integrity_sha256": "0262a00200000000000000000000000000000000000000000000000000000000"
+}

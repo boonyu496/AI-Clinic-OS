@@ -1,0 +1,117 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0262a011-2026-4262-a262-202609221450",
+  "work_item_id": "ACI-0262",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "dispense-financial-reconciliation",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0262a001-2026-4262-a262-000000000002",
+  "causation_id": "0262a001-2026-4262-a262-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0262-owner-fefo-allocation-identity-repair-authorization.json",
+        "integrity_sha256": "b7b917a6487aaccecbd53c190e7e51c32e16a2ffbdcbeb6281b242f6fceb0ac0",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized the separately scoped FEFO allocation identity repair after VR-026101."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "b7b917a6487aaccecbd53c190e7e51c32e16a2ffbdcbeb6281b242f6fceb0ac0"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0262-fefo-allocation-identity-ttl.md",
+      "integrity_sha256": "9bc1f972dce7f73945e1b5e820678ce9021dbb422684f937e3410b0cf608425f",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Local tests pass for validUntil-only FEFO identity drift. No live dispense."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0262-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["test", "independent_review"]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "FEFO verification no longer treats clock-derived validUntil drift as allocation identity change. POST still re-reads live ERP and fail-closes on source version, as-of date, batch, warehouse, expiry, quantity, unit, or conversion version mismatch. Local Integration tests pass. Not deployed. Stop at AWAITING_VALIDATION; GO_LIVE_WITHHELD.",
+  "artifacts": [
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0262-fefo-allocation-identity-ttl.md",
+      "integrity_sha256": "9bc1f972dce7f73945e1b5e820678ce9021dbb422684f937e3410b0cf608425f",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/domain/dispensing.test.ts",
+      "integrity_sha256": "74d6ce469763cc829a37ddba4dbf20e38503a636abdc839de3154f00daac4924",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": ["FefoAllocationIdentityTtlExclusion@ACI-0262"],
+  "risk_and_fallback": "Keep GO_LIVE_WITHHELD. Do not retry live dispense or stock posting until a non-cursor@host independent review, owner acceptance, and a separately authorized deploy. Codex@host drafted the product comparison change and must not accept this candidate. Implementer self-acceptance remains forbidden.",
+  "handoff": {
+    "next_agents": ["verification-release", "orchestrator"],
+    "acceptance_conditions": [
+      "a reviewer who is not cursor@host independently verifies validUntil-only drift is accepted, remaining identity fields still fail closed, and POST still re-reads ERP",
+      "implementer self-acceptance remains forbidden"
+    ],
+    "blocked_by": [
+      "exact candidate SHA not frozen",
+      "independent review not started",
+      "live dispense, stock posting, deploy, push, DNS and public 80/443 remain unauthorized"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": true,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0262-owner-fefo-allocation-identity-repair-authorization.json",
+        "integrity_sha256": "b7b917a6487aaccecbd53c190e7e51c32e16a2ffbdcbeb6281b242f6fceb0ac0",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner granted the FEFO allocation identity repair; not final acceptance."
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/implementation/cursor-host",
+      "integrity_sha256": "0262aa0800000000000000000000000000000000000000000000000000000262",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/validation/reviewer-independent",
+      "integrity_sha256": "0262aa0900000000000000000000000000000000000000000000000000000262",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "audit",
+      "uri": "secure://principals/approval/project-owner",
+      "integrity_sha256": "0262aa1000000000000000000000000000000000000000000000000000000262",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0262aa1100000000000000000000000000000000000000000000000000000262"
+}

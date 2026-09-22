@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0262-FEFO-ALLOCATION-IDENTITY-REPAIR-20260922",
+  "work_item_id": "ACI-0262",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-22T14:31:00+08:00",
+  "authorization_source": "direct owner instruction in the current conversation",
+  "owner_instruction_summary": "授权工单FEFO 修复。",
+  "recording_clerk": "codex@host",
+  "scope": "Repair the local FEFO allocation identity defect confirmed by VR-026101 so a POST can compare a fresh live ERP allocation with the prior GET recommendation without treating a clock-derived TTL deadline as business identity. Preserve every expiry, quarantine, recall, quantity, unit conversion, tenant/clinic, authorization, audit, live ERP re-read, and stock-posting prerequisite. Local product slice only; stop at AWAITING_VALIDATION.",
+  "authorized_actions": [
+    "Add a failing regression that reproduces validUntil-only drift between the submitted GET recommendation and the fresh POST-time ERP allocation",
+    "Make the smallest domain fix that excludes TTL deadline drift from allocation identity equality while preserving the fresh live ERP re-read",
+    "Add route-level regression coverage and synchronize the FEFO contract documentation",
+    "Run proportionate local tests and stop at AWAITING_VALIDATION for a non-codex@host exact-SHA review"
+  ],
+  "not_authorized": [
+    "No live dispense, stock posting, encounter completion, deployment, push, DNS, Nginx, or public 80/443 change",
+    "No weakening of expiry, quarantine, recall, FEFO ordering, quantity, unit conversion, authorization, audit, tenant/clinic, or negative-stock gates",
+    "No real patient data",
+    "No PRODUCTION-READY, INTEGRATION-VERIFIED, or E2E-VERIFIED claim; GO_LIVE_WITHHELD remains active",
+    "No implementer self-acceptance"
+  ],
+  "prerequisites": [
+    "VR-026101 independently confirmed that validUntil-only drift causes FEFO_ALLOCATION_MISMATCH before dispense persistence",
+    "ACI-0261 remains AWAITING_VALIDATION with zero dispense verification and zero stock posting",
+    "ERPNext/Marley remains the inventory source of truth and Integration must perform a fresh live read before verification"
+  ],
+  "final_acceptance_gate": "HIGH: freeze an exact candidate SHA and stop at AWAITING_VALIDATION for a non-codex@host independent review."
+}

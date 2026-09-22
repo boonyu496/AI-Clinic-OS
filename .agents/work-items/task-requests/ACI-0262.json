@@ -1,0 +1,106 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0262a001-2026-4262-a262-000000000001",
+  "work_item_id": "ACI-0262",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "dispense-financial-reconciliation",
+  "correlation_id": "0262a001-2026-4262-a262-000000000002",
+  "causation_id": "0262a001-2026-4262-a262-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0262-owner-fefo-allocation-identity-repair-authorization.json",
+        "integrity_sha256": "b7b917a6487aaccecbd53c190e7e51c32e16a2ffbdcbeb6281b242f6fceb0ac0",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized the separately scoped FEFO product repair after VR-026101."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "b7b917a6487aaccecbd53c190e7e51c32e16a2ffbdcbeb6281b242f6fceb0ac0"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0261-independent-review.json",
+      "integrity_sha256": "f8594d2bc74e8c3cd8e5fe181cc0969898929e99cdf227ae925097890927c7d6",
+      "classification": "NO_PATIENT_DATA",
+      "note": "VR-026101 independently reproduced the validUntil-only FEFO allocation identity mismatch."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0262-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["test", "independent_review"]
+      }
+    ]
+  },
+  "objective": "Repair FEFO verification so clock-derived validUntil drift alone does not change allocation identity, while a fresh POST-time ERP read and every safety, scope, authorization, audit, quantity, expiry, and unit-conversion gate remain mandatory.",
+  "non_goals": [
+    "No live dispense or inventory write, deployment, push, DNS, Nginx, public port, or encounter completion",
+    "No Reader TTL bucketing or invented ERP version unless the minimal identity fix proves insufficient",
+    "No relaxation of expiry, quarantine, recall, FEFO ordering, quantity, unit conversion, mapping, tenant/clinic, authorization, or audit gates",
+    "No real patient data or implementer self-acceptance"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/dispensing.ts",
+    "services/integration/src/domain/dispensing.test.ts",
+    "services/integration/src/routes/dispensing.test.ts",
+    "docs/04-ERPNEXT-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/adr/ADR-014-ERP-BATCH-FEFO-AND-ITEM-SCOPED-UNIT-CONVERSION.md",
+    ".agents/work-items/**",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "No live POST, deploy, push, DNS, Nginx, or public 80/443 change",
+    "No bypass of fresh ERP read or FEFO safety gates",
+    "No secret or patient data in evidence",
+    "No implementer self-acceptance"
+  ],
+  "inputs": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0262-owner-fefo-allocation-identity-repair-authorization.json",
+      "integrity_sha256": "b7b917a6487aaccecbd53c190e7e51c32e16a2ffbdcbeb6281b242f6fceb0ac0",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0261-independent-review.json",
+      "integrity_sha256": "f8594d2bc74e8c3cd8e5fe181cc0969898929e99cdf227ae925097890927c7d6",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "Failing-then-passing domain regression for validUntil-only drift",
+    "Route-level GET recommendation to POST verification regression with changing TTL deadline",
+    "Small domain fix and synchronized FEFO contract documentation",
+    "AWAITING_VALIDATION exact-SHA candidate handoff"
+  ],
+  "acceptance_criteria": [
+    "validUntil-only drift no longer returns FEFO_ALLOCATION_MISMATCH when the fresh live allocation is otherwise identical",
+    "source version, batch, expiry, warehouse, quantity, unit, conversion version, and as-of-date mismatches remain rejected",
+    "POST verification still performs a fresh ERP read before persistence",
+    "No live dispense, stock, deploy, push, DNS, or public-port action occurs",
+    "Implementation stops at AWAITING_VALIDATION for a non-codex@host exact-SHA review"
+  ],
+  "fallback": "If the defect cannot be fixed without weakening the fresh ERP read or another FEFO safety gate, revert the product change, retain the red regression evidence, and stop with no live write.",
+  "integrity_sha256": "0262a00100000000000000000000000000000000000000000000000000000000"
+}
