@@ -438,11 +438,22 @@ export function fefoAllocationIdentityFromPreview(
   };
 }
 
-function identityEquals(
+function allocationIdentityEquals(
   left: FefoAllocationIdentity,
   right: FefoAllocationIdentity,
 ): boolean {
-  return JSON.stringify(left) === JSON.stringify(right);
+  // validUntil is Reader TTL metadata generated per live read, not ERP batch identity.
+  return (
+    left.sourceVersion === right.sourceVersion &&
+    left.asOfDate === right.asOfDate &&
+    left.batchId === right.batchId &&
+    left.batchNumber === right.batchNumber &&
+    left.warehouseCode === right.warehouseCode &&
+    left.expiryDate === right.expiryDate &&
+    left.allocatedBaseQuantity === right.allocatedBaseQuantity &&
+    left.baseStockUnit === right.baseStockUnit &&
+    left.conversionTableVersion === right.conversionTableVersion
+  );
 }
 
 export function evaluateFefoAllocationMatch(input: {
@@ -485,7 +496,7 @@ export function evaluateFefoAllocationMatch(input: {
       message: dispenseUiCopy.allocationMismatch,
     };
   }
-  if (!identityEquals(submitted, expected)) {
+  if (!allocationIdentityEquals(submitted, expected)) {
     return {
       allowed: false,
       code: "FEFO_ALLOCATION_MISMATCH",

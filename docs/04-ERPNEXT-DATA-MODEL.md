@@ -33,6 +33,7 @@
 - FEFO 读预览按诊所本地日期排除已过期、隔离、召回、零可用量和基础单位不一致的批次，再按效期、库位、批号、批次 ID 稳定排序。该预览不执行库存预留或扣减。
 - 当前真实生产换算行仍未配置；合成 fixture 不得写入生产。ACI-0166 装配了 REST transport，但仍不是 `INTEGRATION-VERIFIED`。详细决定见 [ADR-014](./adr/ADR-014-ERP-BATCH-FEFO-AND-ITEM-SCOPED-UNIT-CONVERSION.md)。
 - ACI-0166 在诊所 ERP HTTP 组成齐全时用 REST 读取 `Item` / `Batch` / `get_batch_qty`，只投影映射库位内的批次。`stock_uom` 作为基础库存单位；`UOM Conversion Detail` 只提供该 Item 的直接 `factorToBase`，不链式推导、不按名称猜测盒/板/片。`Batch.disabled` 映射为 `QUARANTINED`；没有批准字段时不发明 `RECALLED`。数量只接受可精确表示的十进制字符串。Integration 不保存第二套库存余额。
+- ACI-0262 将 `validUntil` 保留为读快照 TTL 和追溯字段，但不把其每次读取的时钟漂移当成 FEFO 分配身份变化。发药 POST 仍须实时重读 ERP；来源版本、营业日、批次、库位、效期、分配数量、基础单位或换算表版本变化时继续失败关闭。
 
 ## ACI-0166 发药核验仓储
 

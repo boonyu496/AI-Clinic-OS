@@ -325,4 +325,50 @@ describe("dispense verification gate", () => {
       }),
     ).toMatchObject({ allowed: false, code: "FEFO_ALLOCATION_MISMATCH" });
   });
+
+  it("accepts a fresh live FEFO allocation when only the submitted TTL deadline differs", () => {
+    const current = confirmation();
+    const identity = current.lines[0]!.fefoAllocationIdentity;
+
+    expect(
+      evaluateDispenseVerification({
+        draft: signedDraft(),
+        confirmation: confirmation({
+          fefoAllocationIdentity: {
+            ...identity,
+            validUntil: "2026-09-06T16:34:59.900Z",
+          },
+        }),
+        fefoByLineId: fefoMap(),
+      }),
+    ).toMatchObject({ allowed: true, code: "READY_TO_VERIFY" });
+  });
+
+  it("still fail-closes when live FEFO business identity fields differ", () => {
+    const identity = confirmation().lines[0]!.fefoAllocationIdentity;
+    const mismatches: Array<Partial<typeof identity>> = [
+      { asOfDate: "2026-09-08" },
+      { batchId: "batch-other" },
+      { batchNumber: "LOT-OTHER" },
+      { expiryDate: "2026-11-01" },
+      { allocatedBaseQuantity: "9" },
+      { baseStockUnit: "盒" },
+      { conversionTableVersion: "synthetic-uom-v0" },
+    ];
+
+    for (const patch of mismatches) {
+      expect(
+        evaluateDispenseVerification({
+          draft: signedDraft(),
+          confirmation: confirmation({
+            fefoAllocationIdentity: {
+              ...identity,
+              ...patch,
+            },
+          }),
+          fefoByLineId: fefoMap(),
+        }),
+      ).toMatchObject({ allowed: false, code: "FEFO_ALLOCATION_MISMATCH" });
+    }
+  });
 });

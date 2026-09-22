@@ -605,6 +605,54 @@ describe("dispense verification API", () => {
     expect(reader.readBatchInventory).toHaveBeenCalled();
   });
 
+  it("re-reads ERP on POST without treating a changed TTL deadline as a changed FEFO allocation", async () => {
+    const reader = inventoryReader();
+    reader.readBatchInventory
+      .mockResolvedValueOnce(
+        snapshot({ validUntil: "2026-09-06T16:35:00.000Z" }),
+      )
+      .mockResolvedValueOnce(
+        snapshot({ validUntil: "2026-09-06T16:35:00.128Z" }),
+      );
+    const app = await appWith({ erpNextInventoryReader: reader });
+
+    const preview = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers,
+    });
+    expect(preview.statusCode).toBe(200);
+    const recommendedIdentity =
+      preview.json().data.fefoPreview.lines[0].recommendedIdentity;
+    expect(recommendedIdentity.validUntil).toBe("2026-09-06T16:35:00.000Z");
+
+    const verified = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers,
+      payload: {
+        ...confirmation,
+        lines: [
+          {
+            ...confirmation.lines[0],
+            fefoAllocationIdentity: recommendedIdentity,
+          },
+        ],
+      },
+    });
+
+    expect(verified.statusCode).toBe(200);
+    expect(verified.json()).toMatchObject({
+      data: {
+        verification: {
+          stockPostingStatus: "NOT_POSTED",
+          stockMutated: false,
+        },
+      },
+    });
+    expect(reader.readBatchInventory).toHaveBeenCalledTimes(2);
+  });
+
   it("does not query ERP on GET when the catalog item is unmapped", async () => {
     const { InMemoryClinicalDrugErpMappingRepository } =
       await import("../adapters/construction/in-memory-clinical-drug-erp-mapping-repository.js");
