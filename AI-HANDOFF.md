@@ -10664,3 +10664,16 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
 - 阻塞或剩余风险：`VR-027006` 为 FAIL；`AP-027001` 不得签署。生产持续 RPO、上海 COS/KMS 与生产就绪继续 WITHHELD。
 - 下一步明确动作：实施者让演练脚本写出的 `pg_hba.conf` 可被 PostgreSQL 操作系统用户读取，并断言重载真正装入 reject 规则。新的 `medplum` 与 `clinic_int` 会话必须让两段 `VR-027005` 写入失败，行数不得增加。不要把 `pg_reload_conf()` 返回真当作成功，也不要对引导角色执行 `NOSUPERUSER`。ACI-0270 继续 `AWAITING_VALIDATION`，生产网络继续 `GO_LIVE_WITHHELD`。
 - 建议技能：独立复核协议、生产上线助手。
+
+## 2026-09-23 20:49 GMT+8 — codex@host — ACI-0270 VR-027006 返修候选冻结
+
+- 执行 AI 身份：`codex@host`（所有者确认前一 AI 已停止后接管实施；不是独立复核者）。
+- 更新时间与状态：2026-09-23 20:49 GMT+8；`AWAITING_VALIDATION / IMPLEMENTED_AND_LOCAL_HBA_TESTED / GO_LIVE_WITHHELD`。
+- 任务目标：修复 `VR-027006` 所指 `pg_hba.conf` 不可读及伪成功重载，不对引导角色执行 `NOSUPERUSER`。
+- 完成结果：保留 `antigravity@host` 的未提交返修与 `cursor@host` 的 `VR-027006 FAIL` 报告；将 HBA 临时文件在替换前设为 `postgres:postgres 0600`，替换后验证属主和权限；重载前检查 `pg_hba_file_rules` 的 local/IPv4/IPv6 三条 reject 与全文件零错误；重载后要求管理员新连接出现明确的 HBA reject。新增直接调用该脚本改写命令的 PostgreSQL 16/17 隔离集成测试。新代码候选 `99a4445c726752ca5e469499d706b8a7a5c07573`，Parent `9a401570432e4ae71d677ccd0cc2e616336fb777`，脚本 SHA-256 `b5efbcddb23caaef7c6d979531663caa8ceb2a427349a79a1ac7bf0f906ad640`。
+- 变更文件：`infra/operations/recovery-lab/run-t05-production-backup-restore-drill.mjs`、`test-t05-postgres-hba-lockdown.mjs`、`.agents/work-items/ACI-0270.json`、该工单的 evidence/handoff/index、`docs/governance/NEXT-TASK-ROADMAP.md`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`；承接的 `VR-027006` md/json 原裁决不变。
+- 实际执行的检查及结果：先在两份官方镜像重现 `root:root 0600`、`pg_reload_conf()=t`、管理员仍可连接和服务器未重载日志；修复后两版本测试均 PASS：文件属主/权限正确、三条规则解析无误、两段超级用户攻击连接被拒绝、原有行数 1、探针表 0、只读 `SELECT 1` 成功、重载日志无失败，隔离容器/卷/网络清零。`--self-test`、`test:recovery-drill`、`test:offsite-restore` 8/8、`test:production-platform` 18/18、lint、typecheck、format、治理三检、敏感日志扫描、部署安全基线、`git diff --check` 均 PASS。完整三流生产 dump/restore、MariaDB 锁定、生产构建与新候选独立复核未运行。
+- 数据归属/权限/审计/临床安全影响：仅修改隔离恢复实验室的 PostgreSQL 认证锁定；不改 Medplum/ERPNext 数据归属、业务权限、审计、临床规则、迁移或 API；未读取真实患者/经营记录，未连接生产主机、COS/KMS、DNS 或防火墙。
+- 阻塞或剩余风险：本轮是实施者自测，`VR-027006` 对旧候选的 FAIL 仍有效；新候选未独立复核，不得签署 `AP-027001`。生产持续 RPO 仍未测量，上海 COS/KMS 和 `PRODUCTION-READY` 继续 WITHHELD。
+- 下一步明确动作：由非 `antigravity@host`、非 `codex@host` 的独立 AI 在干净 detached 工作树检出新候选 exact SHA，按 `VR-027006` 复测 HBA 三规则、日志、两段攻击、`VR-027004` 三条先前语句、行数与只读查询，出具新 ValidationReport。保持工单 `AWAITING_VALIDATION`。
+- 建议技能：独立复核协议、生产上线助手。

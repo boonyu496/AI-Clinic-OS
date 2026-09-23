@@ -65,6 +65,6 @@
     "uri": "repo://.agents/work-items/validation-reports/ACI-0270-independent-review.json",
     "integrity_sha256": "4ebe056bd8b2bd8eafa4558d3b3918997c7749c641e44802f609fe87fbf29485"
   },
-  "notes": "VR-027006 FAIL applies to candidate 54c1f625b8b031060d3ff1f975597c62cfa8b73d. Owner authorized codex@host to take over antigravity@host's uncommitted rework. The drill now gives pg_hba.conf to postgres before replacement, checks pg_hba_file_rules for the three reject rules and zero errors, and requires an exact HBA rejection from a new admin connection. An isolated PostgreSQL 16/17 integration test passed; full three-stream production drill and independent exact-SHA review remain outstanding. AWAITING_VALIDATION and GO_LIVE_WITHHELD remain; AP-027001 is not authorized.",
+  "notes": "VR-027006 FAIL applies to old candidate 54c1f625b8b031060d3ff1f975597c62cfa8b73d. Owner authorized codex@host to take over antigravity@host's uncommitted rework. New code candidate 99a4445c726752ca5e469499d706b8a7a5c07573 gives pg_hba.conf to postgres before replacement, checks three reject rules and zero errors, and requires an exact HBA rejection from a new admin connection. An isolated PostgreSQL 16/17 integration test passed; full three-stream production drill and independent exact-SHA review remain outstanding. AWAITING_VALIDATION and GO_LIVE_WITHHELD remain; AP-027001 is not authorized.",
   "integrity_sha256": "0270aa0200000000000000000000000000000000000000000000000000000270"
 }
