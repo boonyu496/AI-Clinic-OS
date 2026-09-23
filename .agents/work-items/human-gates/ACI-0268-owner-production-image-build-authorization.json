@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0268-PROD-IMAGE-BUILD-20260923",
+  "work_item_id": "ACI-0268",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-23T11:31:00+08:00",
+  "authorization_source": "direct owner approval of implementation_plan.md in response to user request: execute ACI-0268 to build production Frappe + ERPNext + Marley image from pinned frappe/erpnext:v16.32.0 and marley v16.5.1 (commit fe0af92825f3ad303dae4c6e241aa876ffd70841), extract immutable @sha256: repository digest, verify container runtime and BOM contract compliance.",
+  "owner_instruction_summary": "授权执行 ACI-0268：在本地基于候选 SHA 60ee5e637adfff40fa403b32b14ad47c7767727c 构建生产 ERPNext + Marley 镜像，提取不可变 @sha256: digest 钉扎，验证容器运行时与 BOM 契约，停在 AWAITING_VALIDATION 等待独立复核。",
+  "recording_clerk": "antigravity@host",
+  "scope": "Build production Frappe + ERPNext + Marley image from official base frappe/erpnext:v16.32.0 and pinned marley commit fe0af92825f3ad303dae4c6e241aa876ffd70841 using infra/docker/production/Dockerfile.erpnext and register-healthcare.py, verify container runtime environment and validate BOM contract.",
+  "authorized_actions": [
+    "Run docker build with infra/docker/production/Dockerfile.erpnext, register-healthcare.py, and pinned marley v16.5.1",
+    "Extract immutable sha256 repository digest of the built image",
+    "Verify container runtime environment (Python, frappe, erpnext, healthcare apps, filesystem layout)",
+    "Run validate-production-bom.mjs to verify software catalog and digest format",
+    "Record evidence, agent output, handoff and roadmap tracking"
+  ],
+  "not_authorized": [
+    "No push to remote registry or git origin",
+    "No modifying core business or clinical code in apps/, services/, packages/",
+    "No copying third-party marley code into git repository working tree",
+    "No modifying DNS or Nginx configurations",
+    "No opening public 80/443 on test or production hosts",
+    "No connecting to real patient data or external production provider secrets",
+    "No claiming PRODUCTION-READY or lifting GO_LIVE_WITHHELD",
+    "No implementer self-acceptance"
+  ],
+  "prerequisites": [
+    "Working tree clean at SHA 60ee5e637adfff40fa403b32b14ad47c7767727c",
+    "Marley v16.5.1 verified at commit fe0af92825f3ad303dae4c6e241aa876ffd70841",
+    "Official base image frappe/erpnext:v16.32.0 available",
+    "Local Docker Desktop daemon active and responsive"
+  ],
+  "final_acceptance_gate": "HIGH: stop at AWAITING_VALIDATION for independent review before owner final acceptance."
+}

@@ -9896,7 +9896,116 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   3. 未经所有者另行授权前，严禁 push、主机 env 钉扎、Compose 重建或部署。
 - 建议技能：生产上线助手。
 
+## 2026-09-23 13:25 GMT+8 — antigravity@host — ACI-0268 生产 ERPNext + Marley 镜像构建与 Digest 钉扎（AWAITING_VALIDATION）
 
+- 执行 AI 身份：`antigravity@host`（实施者；严禁自我验收）
+- 更新时间与状态：2026-09-23 13:25 GMT+8；`AWAITING_VALIDATION / GO_LIVE_WITHHELD`。在岗锁已释放为 `FREE`。
+- 任务目标：响应项目所有者直接授权（`APR-ACI0268-PROD-IMAGE-BUILD-20260923`），基于官方基础镜像 `frappe/erpnext:v16.32.0` 与 Marley `v16.5.1`（commit `fe0af92825f3ad303dae4c6e241aa876ffd70841`），使用生产 Dockerfile（`infra/docker/production/Dockerfile.erpnext`）和 `register-healthcare.py` 在本地构建生产 ERPNext + Marley 容器镜像，提取不可变 digest 钉扎，验证容器运行时执行与 BOM 契约，停在 `AWAITING_VALIDATION` 等待独立复核。
+- 完成结果：
+  1. 本地生产镜像构建成功：
+     - 基础镜像：`frappe/erpnext:v16.32.0`（Image ID `sha256:481168fa7ba34bb9803e80139dff6df80bc161352cc7b478ae90b0c0da814f90`）
+     - Marley 应用源码：版本 `v16.5.1`，commit `fe0af92825f3ad303dae4c6e241aa876ffd70841`
+     - 目标镜像 Tag：`clinic-os/production-erpnext-marley:60ee5e637adf`（12 位精确前缀；另含 7 位别名 `clinic-os/production-erpnext-marley:60ee5e6`）
+     - 镜像 Image ID：`sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54`
+     - 不可变 RepoDigest：`clinic-os/production-erpnext-marley@sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54`
+     - 目标架构：`linux/amd64`
+     - OCI 标签：注入 `org.opencontainers.image.revision=60ee5e637adfff40fa403b32b14ad47c7767727c`、`org.opencontainers.image.source=https://github.com/boonyu496/AI-Clinic-OS`、`org.opencontainers.image.title=clinic-os/production-erpnext-marley`
+  2. 容器运行时验证：
+     - Python 版本：`3.14.2`
+     - 应用包版本：`frappe 16.31.0`，`erpnext 16.32.0`，`healthcare 16.5.1`
+     - 应用注册文件核验：`sites/apps.txt` 注册 `frappe`, `erpnext`, `healthcare`；`sites/apps.json` 完备登记 healthcare `is_repo: false`，commit `fe0af92825f3ad303dae4c6e241aa876ffd70841`，branch `v16.5.1`
+     - 负例检验：`/usr/local/bin/erpnext-lab-entrypoint` 确不存在（`LAB_ENTRYPOINT_ABSENT`）；`sites/` 目录未预建合成站点（仅包含 `apps.json`, `apps.txt`, `common_site_config.json`）
+  3. BOM 与契约符合性核验：
+     - `validate-production-bom.mjs` PASS（`software catalog only`）
+     - `validate-production-bom.mjs --self-test` PASS
+     - 不可变 Digest 契约格式验证：`validateRuntimeImageReference` PASS
+  4. 工单凭据与治理对账：
+     - 创建工单 `.agents/work-items/ACI-0268.json`（状态 `AWAITING_VALIDATION`）
+     - 创建凭据 `.agents/work-items/evidence/ACI-0268-production-image-digest-receipt.md`
+     - 创建产出 `.agents/work-items/agent-outputs/ACI-0268.json`
+     - 创建交接 `.agents/work-items/handoffs/ACI-0268.md`
+     - 更新索引 `HANDOFF-INDEX.md` 与 `NEXT-TASK-ROADMAP.md`
+  5. 严格遵守主体隔离：实施者 `antigravity@host` 严禁自我验收。工单维持 `AWAITING_VALIDATION`，在岗锁释放为 `FREE`。
+- 变更文件：
+  - `.agents/work-items/ACI-0268.json`
+  - `.agents/work-items/agent-outputs/ACI-0268.json`
+  - `.agents/work-items/evidence/ACI-0268-production-image-digest-receipt.md`
+  - `.agents/work-items/handoffs/ACI-0268.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `docs/governance/NEXT-TASK-ROADMAP.md`
+  - `AI-ONDUTY.md`
+  - `AI-HANDOFF.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - Docker 构建：`docker build --no-cache` 输出 code 0，产出 `clinic-os/production-erpnext-marley:60ee5e637adf`；
+  - 镜像 Inspect：`Id=sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54`，RepoDigest `clinic-os/production-erpnext-marley@sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54`，Architecture `amd64`；
+  - 容器环境运行测试：Python 3.14.2 导入 `frappe` (16.31.0), `erpnext` (16.32.0), `healthcare` (16.5.1) 全部 PASS；
+  - 负例检验：lab entrypoint ABSENT PASS；未预建合成站点 PASS；
+  - BOM 契约：`validate-production-bom.mjs` PASS，`--self-test` PASS，`validateRuntimeImageReference` PASS；
+  - 治理门禁四检：`check-governance.mjs` PASS, `check-work-items.mjs` PASS, `check-handoffs.mjs` PASS (tasks=141), `check-sensitive-logs.mjs` PASS；
+  - Prettier：全量格式检查 PASS；
+  - 未 push 到任何远程仓库，未向生产机写入 env 或重建 Compose。
+- 数据归属/权限/审计/临床安全影响：
+  - 仅本地生产镜像构建工程加固、不可变 digest 钉扎与治理凭据归档，零业务逻辑与数据模型改动；
+  - 严格保持 Medplum 与 ERPNext 边界；
+  - 维持 `GO_LIVE_WITHHELD`；非生产就绪，严禁向远程 Registry 推送或向主机环境部署。
+- 阻塞或剩余风险：
+  - 本次仅为本地 Docker Desktop 镜像构建与 digest 提取，未发布到远程 Registry，未写入云主机 `/etc/clinic-os`；
+  - 实施者不得自验收，待独立复核主体（如 `cursor@host` 或 `codex@host`）出具独立复核报告 `VR-026801`；
+  - SBOM 与许可证清单仍 WITHHELD。
+- 下一步明确动作：
+  1. 换用独立复核主体（如 `cursor@host` 或 `codex@host`）领取在岗锁，对 ACI-0268 从 exact SHA 执行独立复核并出具报告 `VR-026801`；
+  2. 复核通过并由所有者验收前，严禁 push、部署或上线。
+- 建议技能：生产上线助手、独立复核协议。
+
+## 2026-09-23 13:39 GMT+8 — codex@host — ACI-0268 独立复核 VR-026801 PASS
+
+- 执行 AI 身份：`codex@host`（独立复核者；实施者为 `antigravity@host`）。
+- 更新时间与状态：2026-09-23 13:39 GMT+8；`VALIDATED_CANDIDATE / VR-026801 PASS / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD`。
+- 任务目标：对 ACI-0268 本地生产 ERPNext + Marley 镜像 digest 钉扎执行非实施者 exact-SHA 独立复核，出具 `VR-026801`。
+- 完成结果：隔离 worktree 锁定 SHA `60ee5e637adfff40fa403b32b14ad47c7767727c`及父提交 `8a94193048b9266bba3642a000167c147923b974`；Marley 官方上游 `v16.5.1` / `fe0af928...` 与实施上下文 872/872 文件逐字节一致；独立无缓存重建后，原镜像与对照镜像的 Healthcare 目录 872 文件 / 1124 路径在内容、权限、所有者、类型与链接拓扑上 0 差异；签发 `.agents/work-items/validation-reports/ACI-0268-independent-review.md` 与 `.json`。
+- 变更文件：上述报告、`.agents/work-items/ACI-0268.json`、`handoffs/ACI-0268.md`、`HANDOFF-INDEX.md`、`NEXT-TASK-ROADMAP.md`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查及结果：独立 Docker `--no-cache` 构建、镜像 inspect、运行时版本/注册/负例、治理工件哈希 4/4、digest 正负例、BOM self-test/catalog、生产平台 18 测试、部署安全三检与 Prettier 均 PASS。全提交 `git diff --check` 仅报已验收 ACI-0267 治理提交的 `AI-HANDOFF.md` 末尾空行，本工单构建输入无 whitespace error，记为非阻断卫生告警。
+- 数据归属/权限/审计/临床安全影响：仅复核本地发布镜像与治理记录，未改业务代码或数据模型，未接触真实患者数据。
+- 阻塞或剩余风险：独立重建产生不同 digest `sha256:92968ff9...`，不证明可重复 digest 构建；未 push registry、未写生产主机 env、未重建 Compose；SBOM、镜像签名与许可证冻结仍 WITHHELD；隔离 worktree 已注销，但两个 `C:\Temp\clinic-aci0268-*` 临时目录因宿主策略拒绝递归删除而保留；不是 `PRODUCTION-READY`。
+- 下一步明确动作：由 `project_owner@ai-clinic-os` 执行最终人类门禁。未另行授权前严禁 push、生产主机 env 钉扎、Compose 重建、开放 80/443、DNS 变更或上线。
+- 建议技能：生产上线助手、独立复核协议。
+
+## 2026-09-23 14:05 GMT+8 — antigravity@host — ACI-0268 所有者最终验收闭环与本地合入（ACCEPTED）
+
+- 执行 AI 身份：`antigravity@host`（实施、所有者验收记录人，与独立复核人 `codex@host` 严格主体分离）
+- 更新时间与状态：2026-09-23 14:05 GMT+8；`ACCEPTED / GO_LIVE_WITHHELD`。在岗锁将释放为 `FREE`。
+- 任务目标：响应项目所有者直接授权（“对 ACI-0268 授权验收合入”），执行 ACI-0268 所有者最终验收，记录 `AP-026801`，工单流转为 `ACCEPTED`，完成本地治理提交合入。
+- 完成结果：
+  1. 审批工件落盘：创建 `.agents/work-items/approvals/ACI-0268-owner-final-acceptance.json`（`AP-026801`），记录项目所有者基于 `VR-026801 PASS` 签署的最终验收；
+  2. 工单状态闭环：`.agents/work-items/ACI-0268.json` 状态由 `VALIDATED_CANDIDATE` 更新为 `ACCEPTED`，引用 `VR-026801` 与 `AP-026801`；
+  3. 镜像摘要固定：本地镜像 `clinic-os/production-erpnext-marley:60ee5e637adf`（别名 `60ee5e6`）RepoDigest / Image ID 钉扎为 `sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54`，架构 `linux/amd64`，基础镜像 `frappe/erpnext:v16.32.0`，Marley `v16.5.1`（commit `fe0af92825f3ad303dae4c6e241aa876ffd70841`）；
+  4. 治理与索引更新：`handoffs/ACI-0268.md`、`HANDOFF-INDEX.md`、`NEXT-TASK-ROADMAP.md` 同步流转为 `ACCEPTED`；
+  5. 质量与治理验证：BOM 检查 PASS（`software catalog only`），治理四检 PASS (tasks=141)，Prettier 100% PASS；
+  6. 本地提交合入：生成治理合入提交，严禁 push，维持 `GO_LIVE_WITHHELD`。
+- 变更文件：
+  - `.agents/work-items/approvals/ACI-0268-owner-final-acceptance.json`
+  - `.agents/work-items/ACI-0268.json`
+  - `.agents/work-items/handoffs/ACI-0268.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `docs/governance/NEXT-TASK-ROADMAP.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际检查及结果：`check-governance.mjs` PASS，`check-work-items.mjs` PASS，`check-handoffs.mjs` PASS (tasks=141), `check-sensitive-logs.mjs` PASS，Prettier PASS，`validate-production-bom.mjs` PASS；未 push，未部署，未改 DNS/Nginx。
+- 数据归属/权限/审计/临床安全影响：
+  - 仅本地生产镜像构建工程加固、不可变 digest 钉扎与治理凭据闭环，零业务逻辑与数据模型改动；
+  - 严格保持 Medplum 与 ERPNext 边界；
+  - 维持 `GO_LIVE_WITHHELD`；非生产就绪，严禁向远程 Registry 推送或向主机环境部署。
+- 阻塞或剩余风险：
+  - 本次仅为本地 ERPNext + Marley 镜像 digest 钉扎，未发布到远程 Registry，未写入云主机 `/etc/clinic-os`；
+  - SBOM、镜像签名与许可证清单仍 WITHHELD；
+  - 独立重建存在非确定性 digest 漂移，未达到完全确定性构建。
+- 下一步明确动作：
+  1. 释放在岗锁为 `FREE`；
+  2. 依照 `NEXT-TASK-ROADMAP.md` 路线图推进后续发布准备任务；
+  3. 未经所有者另行授权前，严禁 push、主机 env 钉扎、Compose 重建或部署。
+- 建议技能：生产上线助手。
 
 
 

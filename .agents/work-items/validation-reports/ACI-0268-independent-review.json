@@ -1,0 +1,134 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-026801",
+  "work_item_id": "ACI-0268",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "60ee5e637adfff40fa403b32b14ad47c7767727c",
+  "parent_commit": "8a94193048b9266bba3642a000167c147923b974",
+  "conclusion": "PASS",
+  "decision": "AWAITING_HUMAN_GATE",
+  "merge_authorized": false,
+  "commands": [
+    "git worktree add --detach C:\\Temp\\clinic-aci0268-review-60ee5e637adf 60ee5e637adfff40fa403b32b14ad47c7767727c",
+    "git clone --no-checkout https://github.com/earthians/marley.git",
+    "git checkout --detach fe0af92825f3ad303dae4c6e241aa876ffd70841 and git archive",
+    "SHA-256 tree comparison of implementation Marley context against upstream exact commit export",
+    "docker build --no-cache -t clinic-os/production-erpnext-marley:vr-026801-review",
+    "docker image inspect original and independent review images",
+    "container runtime imports, apps.txt/apps.json checks, negative artifact checks and tree comparison",
+    "node infra/docker/production/validate-production-bom.mjs --self-test",
+    "node infra/docker/production/validate-production-bom.mjs",
+    "corepack pnpm test:production-platform",
+    "corepack pnpm validate:deployment-security",
+    "corepack pnpm format:check",
+    "git diff --check 8a94193048b9266bba3642a000167c147923b974..60ee5e637adfff40fa403b32b14ad47c7767727c"
+  ],
+  "results": [
+    {
+      "check": "Exact SHA and parent",
+      "status": "PASS",
+      "detail": "Detached clean worktree at 60ee5e637adfff40fa403b32b14ad47c7767727c; parent 8a94193048b9266bba3642a000167c147923b974."
+    },
+    {
+      "check": "Upstream Marley identity and input bytes",
+      "status": "PASS",
+      "detail": "Official upstream tag v16.5.1 resolves to fe0af92825f3ad303dae4c6e241aa876ffd70841. Implementation context versus upstream export: 872 files, 0 extra, 0 missing, 0 different. Dockerfile and register script SHA-256 match exact-SHA worktree."
+    },
+    {
+      "check": "Original image identity",
+      "status": "PASS",
+      "detail": "Id and RepoDigest sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54; linux/amd64; OCI revision is the full baseline SHA."
+    },
+    {
+      "check": "Independent no-cache rebuild and runtime comparison",
+      "status": "PASS",
+      "detail": "Review build exited 0. Original and review images have 872 healthcare files and 1124 paths with zero content, permission, ownership, type or symlink topology differences; registration and editable-install metadata match."
+    },
+    {
+      "check": "Runtime versions and forbidden artifacts",
+      "status": "PASS",
+      "detail": "Python 3.14.2, frappe 16.31.0, erpnext 16.32.0, healthcare 16.5.1. apps.txt/apps.json match. Lab entrypoint, Marley .git and prebuilt lab.localhost site are absent."
+    },
+    {
+      "check": "Digest contract positive and negative",
+      "status": "PASS",
+      "detail": "Immutable @sha256 reference accepted; tag-only mutable reference rejected."
+    },
+    {
+      "check": "Declared governance artifact SHA-256",
+      "status": "PASS",
+      "detail": "Owner authorization, TaskRequest, AgentOutput and build receipt match their declared hashes 4/4."
+    },
+    {
+      "check": "BOM, production platform, deployment security and formatting",
+      "status": "PASS",
+      "detail": "BOM self-test and catalog pass; production platform 2 files / 18 tests pass; deployment security three checks pass; Prettier passes."
+    },
+    {
+      "check": "Full candidate diff whitespace check",
+      "status": "WARN",
+      "detail": "Only AI-HANDOFF.md end-of-file blank line in the already accepted ACI-0267 governance commit. ACI-0268 build inputs have no whitespace error and full Prettier passes."
+    }
+  ],
+  "coverage": [
+    "Exact baseline SHA and parent",
+    "Official upstream Marley tag and commit identity",
+    "Byte identity of all 872 Marley source files used by the implementation build",
+    "Independent no-cache image rebuild",
+    "Original image digest, OCI labels, architecture and official base resolution",
+    "Healthcare file contents and filesystem metadata against independent rebuild",
+    "Runtime package versions and Frappe app registration",
+    "Absence of lab entrypoint, embedded Git metadata and prebuilt synthetic site",
+    "Immutable image reference fail-closed behavior",
+    "Declared governance artifact hashes and software-catalog gates"
+  ],
+  "warnings": [
+    "The independent rebuild produced digest sha256:92968ff9f6b54cef8650778a84a1141d1b81e06f4f98ac9d1f36832bd6fa7032, so the current build does not prove reproducible identical digests from identical source content.",
+    "git diff --check on the full baseline commit reports an unrelated trailing blank line in AI-HANDOFF.md; this is outside the ACI-0268 build inputs."
+  ],
+  "unverified_items": [
+    "The image has not been pushed to or pulled from a remote registry.",
+    "The image is not loaded or pinned in the production operations host environment and Compose was not recreated.",
+    "SBOM, image signature, frozen license inventory and reproducible digest build remain WITHHELD.",
+    "No real ERPNext site, database, browser E2E, patient data or production traffic was used.",
+    "This PASS does not authorize push, deployment, DNS/Nginx/public-port changes or lifting GO_LIVE_WITHHELD."
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0268-independent-review.md",
+      "integrity_sha256": "ba275c5e01ee0b282d02ebb280995092e24cefb04d591caa63ddd343c8afb38b"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0268-owner-production-image-build-authorization.json",
+      "integrity_sha256": "9e920327b758a83d4f5e621fe42bbbda0588113a1be8ec305cedc25fee40af6c"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0268.json",
+      "integrity_sha256": "374c730ddd6c0a5f0dfbb4a38cab7415022c69cfd70edfbf0d27c918f8c0383a"
+    },
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0268.json",
+      "integrity_sha256": "acf31d99556234ed0975f7ac78b226cfda67d2e6b29d310387cb6a94ff8aeafe"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0268-production-image-digest-receipt.md",
+      "integrity_sha256": "96ef97e072315deb79451633a752cb2d00d0f569add875c1eee1d10986218319"
+    }
+  ],
+  "next_action": "Project owner may perform final human acceptance for this local ERPNext + Marley image digest only. Push, production host env pinning, Compose recreation, public ports and DNS remain separately gated.",
+  "prohibited_until_next_gate": [
+    "Do not push the image or git",
+    "Do not write the digest into /etc/clinic-os or recreate production containers",
+    "Do not claim PRODUCTION-READY or lift GO_LIVE_WITHHELD"
+  ],
+  "integrity_sha256": "0268010000000000000000000000000000000000000000000000000000000000"
+}

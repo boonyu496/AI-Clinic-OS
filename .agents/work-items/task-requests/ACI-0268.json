@@ -1,0 +1,59 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0268a001-2026-4268-a268-000000000001",
+  "work_item_id": "ACI-0268",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "orchestrator",
+  "correlation_id": "0268a001-2026-4268-a268-000000000002",
+  "causation_id": "0268a001-2026-4268-a268-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0268-owner-production-image-build-authorization.json",
+        "integrity_sha256": "9e920327b758a83d4f5e621fe42bbbda0588113a1be8ec305cedc25fee40af6c",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized production ERPNext + Marley image build and pinning digest locally."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "9e920327b758a83d4f5e621fe42bbbda0588113a1be8ec305cedc25fee40af6c"
+    }
+  },
+  "evidence": [],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0268-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["independent_review"]
+      }
+    ]
+  },
+  "description": "Build production Frappe + ERPNext + Marley image from official base frappe/erpnext:v16.32.0 and pinned marley commit fe0af92825f3ad303dae4c6e241aa876ffd70841 using infra/docker/production/Dockerfile.erpnext and register-healthcare.py, verify container runtime execution, extract immutable sha256 repository digest, and validate BOM contract compliance.",
+  "requested_actions": [
+    "Run docker build with infra/docker/production/Dockerfile.erpnext, register-healthcare.py, and pinned marley v16.5.1",
+    "Inspect built image to extract exact @sha256: digest and image ID",
+    "Verify container runtime execution with Python import checks, app registry verification, and negative checks",
+    "Run validate-production-bom.mjs to verify software catalog and digest format",
+    "Record evidence, agent output, handoff and roadmap tracking"
+  ],
+  "constraints": [
+    "Do not push to remote registry or git origin",
+    "Do not copy third-party marley source into git repository",
+    "Do not modify core clinical or business code in apps/, services/, packages/",
+    "Do not modify DNS or Nginx configurations",
+    "Keep GO_LIVE_WITHHELD active"
+  ]
+}

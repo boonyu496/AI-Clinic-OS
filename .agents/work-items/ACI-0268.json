@@ -1,0 +1,71 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0268",
+  "title": "N2 生产 ERPNext + Marley 镜像构建与 Digest 钉扎",
+  "construction_phase": "RELEASE_PREP",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "orchestrator",
+  "objective": "按所有者授权，基于基线 SHA 60ee5e637adfff40fa403b32b14ad47c7767727c，使用生产 Dockerfile（infra/docker/production/Dockerfile.erpnext）、register-healthcare.py 与 Marley v16.5.1（commit fe0af92825f3ad303dae4c6e241aa876ffd70841）在本地构建生产 ERPNext + Marley 镜像，注入 OCI 标签，提取不可变 @sha256: digest（sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54），验证容器运行时（Python 3.14.2，frappe 16.31.0，erpnext 16.32.0，healthcare 16.5.1；apps.txt/apps.json 注册；负例检验无 lab 入口与预建站点）与 BOM 契约符合性自检；不 push，维持 GO_LIVE_WITHHELD，经 VR-026801 独立复核 PASS 与 AP-026801 所有者最终验收完成闭环。",
+  "non_goals": [
+    "不向任何远程 registry 或 git origin 执行 push",
+    "不修改生产环境 DNS、Nginx 反代或防火墙规则",
+    "不向主机 /etc/clinic-os 写入生产环境变量",
+    "不接触真实患者数据或生产供应商密钥",
+    "不直接宣称 PRODUCTION-READY 或解除 GO_LIVE_WITHHELD",
+    "实施者不得自验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "infra/docker/production/**",
+    "docs/governance/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:\\Temp\\ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止推送到远程镜像仓库",
+    "禁止修改业务代码",
+    "禁止擅自变更公网端口或 DNS",
+    "禁止实施者自验收"
+  ],
+  "acceptance_criteria": [
+    "基于官方基础镜像 frappe/erpnext:v16.32.0 与 Marley v16.5.1（fe0af92825f3ad303dae4c6e241aa876ffd70841）产出 clinic-os/production-erpnext-marley:60ee5e637adf 成功",
+    "提取不可变 @sha256: repo digest（sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54）并符合契约正则",
+    "容器运行时验证通过（Python 3.14.2，frappe 16.31.0，erpnext 16.32.0，healthcare 16.5.1；apps.txt 与 apps.json 注册无误；负例检验无 lab 入口与预建合成站点）",
+    "validate-production-bom.mjs 校验通过",
+    "完成工单与凭据登记，经独立复核通过与所有者最终验收完成流转"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0268-owner-production-image-build-authorization.json",
+    "integrity_sha256": "9e920327b758a83d4f5e621fe42bbbda0588113a1be8ec305cedc25fee40af6c"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0268.json",
+    "integrity_sha256": "374c730ddd6c0a5f0dfbb4a38cab7415022c69cfd70edfbf0d27c918f8c0383a"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0268.json",
+    "integrity_sha256": "acf31d99556234ed0975f7ac78b226cfda67d2e6b29d310387cb6a94ff8aeafe"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0268-independent-review.json",
+    "integrity_sha256": "437c747cf00e1086a61db6081442d1b654ac4ab17d48ce93057b610094949eb3"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0268-owner-final-acceptance.json",
+    "integrity_sha256": "13fb4534099a0d2abb5ab7847da79143dafc5375176ad1b5887ff7943c4f8cdb",
+    "acceptance_id": "AP-026801"
+  },
+  "notes": "ACCEPTED via AP-026801 after VR-026801 PASS. Local production ERPNext + Marley image digest pinned to sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54 (12-char tag 60ee5e637adf, alias 60ee5e6) on baseline SHA 60ee5e637adfff40fa403b32b14ad47c7767727c. Verified upstream Marley v16.5.1 commit fe0af92825f3ad303dae4c6e241aa876ffd70841 872 files byte identity, container runtime execution, apps registration, absence of lab entrypoint, and BOM software catalog PASS. GO_LIVE_WITHHELD; no remote registry push, no production host pin, no PRODUCTION-READY claim.",
+  "integrity_sha256": "0268aa0100000000000000000000000000000000000000000000000000000268"
+}

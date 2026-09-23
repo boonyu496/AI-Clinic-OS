@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0268a021-2026-4268-a268-202609230001",
+  "work_item_id": "ACI-0268",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "orchestrator",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0268a001-2026-4268-a268-000000000002",
+  "causation_id": "0268a001-2026-4268-a268-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0268-owner-production-image-build-authorization.json",
+        "integrity_sha256": "9e920327b758a83d4f5e621fe42bbbda0588113a1be8ec305cedc25fee40af6c",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized production ERPNext + Marley image build and pinning digest locally."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "9e920327b758a83d4f5e621fe42bbbda0588113a1be8ec305cedc25fee40af6c"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0268-production-image-digest-receipt.md",
+      "integrity_sha256": "96ef97e072315deb79451633a752cb2d00d0f569add875c1eee1d10986218319",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Production ERPNext + Marley image build receipt, container runtime verification (frappe 16.31.0, erpnext 16.32.0, healthcare 16.5.1), negative checks and BOM validation evidence."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0268-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["independent_review"]
+      }
+    ]
+  },
+  "summary": "Completed ACI-0268 production Frappe + ERPNext + Marley image build from official base frappe/erpnext:v16.32.0 and Marley v16.5.1 (commit fe0af92825f3ad303dae4c6e241aa876ffd70841) using infra/docker/production/Dockerfile.erpnext and register-healthcare.py with OCI labels. Pinned immutable digest: clinic-os/production-erpnext-marley@sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54, bound to 12-char tag clinic-os/production-erpnext-marley:60ee5e637adf (alias 60ee5e6). Verified container runtime execution (Python 3.14.2, frappe 16.31.0, erpnext 16.32.0, healthcare 16.5.1; apps.txt and apps.json registrations; negative checks: lab entrypoint absent, no synthetic site pre-built). Validated BOM contract compliance via validate-production-bom.mjs and self-test. Stopped at AWAITING_VALIDATION for independent review.",
+  "deliverables": [
+    {
+      "path": ".agents/work-items/evidence/ACI-0268-production-image-digest-receipt.md",
+      "description": "Image build receipt and runtime verification record"
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0268.json",
+      "description": "Task request for ACI-0268"
+    },
+    {
+      "path": ".agents/work-items/human-gates/ACI-0268-owner-production-image-build-authorization.json",
+      "description": "Owner authorization human gate"
+    }
+  ],
+  "risks": [
+    "Image exists in local Docker daemon only; has not been pushed to any remote registry.",
+    "BOM software catalog passes locally; production host operations.env deployment is still withheld.",
+    "GO_LIVE_WITHHELD remains active."
+  ],
+  "next_recommended_action": "Independent AI review by an independent principal (e.g. cursor@host or codex@host) to verify image build receipt, digest format, container runtime checks, and governance continuity (VR-026801)."
+}
