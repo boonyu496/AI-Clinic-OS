@@ -10743,3 +10743,51 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
 - 下一步明确动作：进入 N3 试点前其他门禁检查（如告警、现场设备与纸质应急预案走查）。禁止开放生产网络或推送到远端。
 - 建议技能：生产上线助手、`handoff`。
 
+## 2026-09-23 21:25 GMT+8 — antigravity@host — ACI-0271 N3 试点前其他门禁（告警值守/设备/纸质应急走查规约与自动化审计）实施自测完成待独立复核
+
+- 执行 AI 身份：`antigravity@host`（实施者；独立复核主体须非 `antigravity@host`，工单提名 `cursor@host` 或 `codex@host`；审批人为项目所有者）。
+- 更新时间与状态：2026-09-23 21:25 GMT+8；`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE / GO_LIVE_WITHHELD`。
+- 任务目标：根据用户指令“开始执行：N3 试点前其他门禁（如告警与值守、现场设备走查、纸质连续性应急走查）”，立项并实施 ACI-0271。实现试点前门禁自动化审计脚本与自测试，编制现场行动包（含 5 类标准应急纸质单据规约、设备走查与告警值守登记表），建立完整取证与工单套件，停在 AWAITING_VALIDATION 等待独立 AI 复核。
+- 完成结果：
+  1. 设立工作分支 `candidate/aci-0271-n3-pre-pilot-gates`，登记人类执行授权 `ACI-0271-owner-n3-pre-pilot-gates-authorization.json`、任务请求 `task-requests/ACI-0271.json` 及工单定义 `ACI-0271.json`；
+  2. 实现试点前门禁自动化审计脚本 `infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs`，并在 `package.json` 添加 `test:pre-pilot-gates`。包含 6 项门禁断言：T-01 生产凭据无占位符、T-04 告警与值守规约齐全、T-05 备份加密演练已通过且锁定已验证、T-06 双机镜像不可变钉扎生效、T-08 设备无关（标准打印/HID 扫码无自动过账/重打加盖副本标记）、Go-Live Policy 决策断言（未授权生产上线/未授权试点）；
+  3. 编写 `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md`，提供完整现场单据标准：PAPER-VISIT（手工接诊单）、PAPER-RX（应急手写处方笺，双人签名）、PAPER-CHARGE（应急手写收据）、PAPER-DISPENSE（应急发药台账，双人核验）、PAPER-RECONCILE（系统恢复后双人录入与销账凭证），以及 T-08 现场设备走查表、T-04 告警值守登记表与 §13.1 准入核查表；
+  4. 审计脚本与自测均实测通过（`node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs --self-test` PASS）；
+  5. 产出取证收据 `evidence/ACI-0271-n3-pre-pilot-gates-receipt.md`、实施产出 `agent-outputs/ACI-0271.json` 与工单交接 `handoffs/ACI-0271.md`；更新 `HANDOFF-INDEX.md` 与 `NEXT-TASK-ROADMAP.md`；
+  6. 严格执行主体隔离，停在 `AWAITING_VALIDATION`，释放在岗锁为 `FREE`。
+- 变更文件：
+  - `.agents/work-items/human-gates/ACI-0271-owner-n3-pre-pilot-gates-authorization.json`
+  - `.agents/work-items/task-requests/ACI-0271.json`
+  - `.agents/work-items/ACI-0271.json`
+  - `.agents/work-items/evidence/ACI-0271-n3-pre-pilot-gates-receipt.md`
+  - `.agents/work-items/agent-outputs/ACI-0271.json`
+  - `.agents/work-items/handoffs/ACI-0271.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs`
+  - `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md`
+  - `docs/governance/NEXT-TASK-ROADMAP.md`
+  - `package.json`
+  - `AI-ONDUTY.md`
+  - `AI-HANDOFF.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - `node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs --self-test`：PASS；
+  - `node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs`：PASS（6/6 gates verified）；
+  - `check-governance.mjs`：PASS；
+  - `check-work-items.mjs`：PASS；
+  - `check-handoffs.mjs`：PASS；
+  - `check-sensitive-logs.mjs`：PASS。
+- 数据归属/权限/审计/临床安全影响：
+  - Medplum 为临床唯一事实源，ERPNext 为经营/库存唯事实源，应急纸质单据在系统恢复后必须通过双人复核同步录入；
+  - 严禁替人类医生或项目所有者代签现场走查或 §13.1 准入核查；
+  - 保持 `GO_LIVE_WITHHELD`；公网 80/443 DROP、生产 DNS 未解析保持闭锁；不向远程执行 push。
+- 阻塞或剩余风险：
+  - 实施主体 `antigravity@host` 严格遵守主体隔离，工单维持 `AWAITING_VALIDATION`，严禁自我复核与自我验收；
+  - 现场物理设备走查（打印机/扫码枪接线）与纸质表单实物打印须由现场人员物理执行；
+  - §13.1 试点启动审批与 13.2 正式上线签字仍保持 WITHHELD / FORBIDDEN。
+- 下一步明确动作：
+  1. 换用独立复核主体（如 `cursor@host` 或 `codex@host`）在干净 detached 工作树检出 ACI-0271 候选提交 `49d4ef72d9c192448e9eaa4fac5aab6315815034`；
+  2. 独立复核主体执行门禁复测，出具独立复核报告 `VR-027101`；
+  3. 通过后由项目所有者审阅决定是否执行最终验收。
+- 建议技能：独立复核协议、生产上线助手、`handoff`。
+
