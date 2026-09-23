@@ -50,18 +50,18 @@
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
     "uri": "repo://.agents/work-items/human-gates/ACI-0272-owner-field-pack-adaptation-authorization.json",
-    "integrity_sha256": "6c76410623835bf481f5a708b3989f56ea53e43e3a576478dff12d8052f59a7d"
+    "integrity_sha256": "0bb9c68c5f279cd8692ec106500a8c355da34655e4f3841c74f8b0812daeecf3"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0272.json",
-    "integrity_sha256": "1fa9c9f805ed097a97f6c0ad9afeeb199159886413cf22d802a0b38c992c711c"
+    "integrity_sha256": "32a49861de8b74841ebf7b98925c6d39896ec6fea5d128d40d2922a2d4df1ef2"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0272.json",
-    "integrity_sha256": "462078c704a5b320a2f3736f690f60e878b3716e74bb2f02257d8cabc23d9f26"
+    "integrity_sha256": "b528e8a447d9b72092f9b16bb55ec7d43949cb60dcc2fbfc2ef29710d94cbf98"
   },
-  "notes": "VR-027201 independently reviewed candidate 01af1152f5024f4b1d23a613d2822c7c4065d78d and decided FAIL / REQUEST_CHANGES. Mode A still requires an explicit dispense confirmation and engineering gates passed, but unverified alert delivery is marked complete and the authorization record contains an unmasked mobile number. Status remains AWAITING_VALIDATION. Final acceptance is not issued. GO_LIVE_WITHHELD remains active.",
-  "integrity_sha256": "c9e184fec61a60908ca1bc9cdfdae5a1f71ff29dbeef72de89585fcfda4fd94f",
+  "notes": "VR-027201 independently reviewed candidate 01af1152 and requested changes. antigravity@host remediated findings: reset unverified alert channels to REGISTERED_NOT_VERIFIED / WITHHELD without completion assertions, masked mobile numbers in authorization records, and clarified Mode A electronic records as internal system facts with paper continuity. Status remains AWAITING_VALIDATION pending fresh independent review. GO_LIVE_WITHHELD remains active.",
+  "integrity_sha256": "2f11bca5a98bca94a90a72de13cb22cd2357a3a1f1b43f3dea0d88e2ec6b3778",
   "validation_report_ref": {
     "uri": "repo://.agents/work-items/validation-reports/ACI-0272-independent-review.json",
     "integrity_sha256": "bab1f1ddcd2e6619ad1e785c36f4e63fa056e8aca553d69acdd680bd73d02bbd"

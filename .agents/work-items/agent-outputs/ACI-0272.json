@@ -20,14 +20,14 @@
       "proof_ref": {
         "kind": "decision",
         "uri": "repo://.agents/work-items/human-gates/ACI-0272-owner-field-pack-adaptation-authorization.json",
-        "integrity_sha256": "6c76410623835bf481f5a708b3989f56ea53e43e3a576478dff12d8052f59a7d",
+        "integrity_sha256": "0bb9c68c5f279cd8692ec106500a8c355da34655e4f3841c74f8b0812daeecf3",
         "classification": "NO_PATIENT_DATA",
         "note": "Owner authorized adapting N3 field pack for dual-mode equipment operation supporting manual stock dispensing without hardware devices, configuring technical on-call contact and alert email chenboon333@outlook.com."
       },
       "issuer": "project_owner@ai-clinic-os",
       "policy_version": "2.0.0",
       "expires_at": "2026-12-31T00:00:00Z",
-      "scope_hash": "6c76410623835bf481f5a708b3989f56ea53e43e3a576478dff12d8052f59a7d"
+      "scope_hash": "0bb9c68c5f279cd8692ec106500a8c355da34655e4f3841c74f8b0812daeecf3"
     }
   },
   "evidence": [],
@@ -46,7 +46,7 @@
       }
     ]
   },
-  "summary": "Adapted docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md for dual-mode equipment operation: Mode A allows clinics without barcode scanners or dedicated prescription printers to perform manual dispensing and stock issuing directly through the Doctor Web interface, while Mode B maintains optional peripheral support. Configured technical on-call contact platform admin (boon) and bound primary alert email to chenboon333@outlook.com. Verified that run-n3-pre-pilot-gates-audit.mjs passes all self-tests and normal audits without regression.",
+  "summary": "Adapted docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md for dual-mode equipment operation (Mode A manual stock dispensing vs Mode B peripherals); resolved VR-027201 findings by resetting alert channels to unverified REGISTERED_NOT_VERIFIED / WITHHELD without completion assertions, masking mobile phone numbers in authorization records, and clarifying Mode A electronic records as internal system facts while preserving paper continuity for offline/emergency; verified N3 audit suite passes without regression.",
   "deliverables": [
     {
       "path": "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
@@ -63,5 +63,5 @@
     "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
     "docs/governance/NEXT-TASK-ROADMAP.md"
   ],
-  "integrity_sha256": "72ba66ff441c2faeecaf6dbdade9d9fd6b16803dbc96ff9604187bbab4db1e63"
+  "integrity_sha256": "043146393ede8350bf7e772e5ccbb68a33a9c36a8a846378ba6e1139d1f0fda6"
 }

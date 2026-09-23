@@ -17,14 +17,14 @@
       "proof_ref": {
         "kind": "decision",
         "uri": "repo://.agents/work-items/human-gates/ACI-0272-owner-field-pack-adaptation-authorization.json",
-        "integrity_sha256": "6c76410623835bf481f5a708b3989f56ea53e43e3a576478dff12d8052f59a7d",
+        "integrity_sha256": "0bb9c68c5f279cd8692ec106500a8c355da34655e4f3841c74f8b0812daeecf3",
         "classification": "NO_PATIENT_DATA",
         "note": "Owner authorized adapting N3 field pack for dual-mode equipment operation supporting manual stock dispensing without hardware devices, configuring technical on-call contact and alert email chenboon333@outlook.com."
       },
       "issuer": "project_owner@ai-clinic-os",
       "policy_version": "2.0.0",
       "expires_at": "2026-12-31T00:00:00Z",
-      "scope_hash": "6c76410623835bf481f5a708b3989f56ea53e43e3a576478dff12d8052f59a7d"
+      "scope_hash": "0bb9c68c5f279cd8692ec106500a8c355da34655e4f3841c74f8b0812daeecf3"
     }
   },
   "evidence": [],
