@@ -10919,3 +10919,39 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   3. 通过后由项目所有者审阅决定是否执行最终验收。
 - 建议技能：独立复核协议、生产上线助手、`handoff`。
 
+## 2026-09-23 22:37 GMT+8 — codex@host — ACI-0271 VR-027103 第三轮独立复核
+
+- 执行 AI 身份：`codex@host`（与实施者 `antigravity@host` 分离）。
+- 更新时间与状态：`FAIL / REQUEST_CHANGES`；工单保持 `AWAITING_VALIDATION`，`GO_LIVE_WITHHELD` 不变。
+- 任务目标：在干净 detached 工作树检出 exact SHA `2fe92ebc9190e319970e32206c73fe26e3c32478`，执行第三轮独立实测并出具 `VR-027103`。
+- 完成结果：缺 Vitest 负例现已正确拒绝；但可注入同编号伪 PASS T-05 报告使审计返回 `ok:true`；`format:check` 因路线图失败；AgentOutput changed_paths 与实际提交 diff 不符。独立报告见 `.agents/work-items/validation-reports/ACI-0271-independent-review-r3.md/.json`；候选实现未修改。
+- 变更文件：第三轮复核报告 `.md/.json`、`.agents/work-items/ACI-0271.json`、`.agents/work-items/handoffs/ACI-0271.md`、`.agents/work-items/handoffs/HANDOFF-INDEX.md`、`docs/governance/NEXT-TASK-ROADMAP.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查：exact SHA/父提交、clean detached、`git diff --check`、AP/VR 引用哈希及规范自哈希通过；正常审计和专项五检通过；无依赖负例正确退出 1；伪 PASS 报告负例错误放行；lint/typecheck/build、治理五检通过；format:check 退出 1；全仓 test 通过（Integration 1442 passed/36 skipped、Doctor Web 256 passed、design tokens 4 passed）。
+- 数据归属/权限/审计/临床安全影响：未访问真实患者、Medplum/ERPNext 或生产环境；风险是 T-05 未绑定实际已验收报告而被假阳性提升。未代签医生/所有者或第 13.1/13.2 节现场批准。
+- 阻塞或剩余风险：真实告警送达、打印扫码、纸质实物、医生现场走查与生产身份/FHIR/ERP 未实测；不得最终验收、merge、push、deploy、开放公网或解除 `GO_LIVE_WITHHELD`。
+- 下一步明确动作：实施者按 `VR-027103` 核对报告字节 SHA/exact candidate/脚本哈希，修复格式门禁与 changed_paths，提交新 exact SHA，再由非实施者独立复核。
+- 建议技能：`karpathy-guidelines`、独立复核协议；返修前按多 AI 协作协议重新认领在岗锁。
+
+## 2026-09-23 23:02 GMT+8 — cursor@host — ACI-0271 VR-027103 返修完成冻结候选（72b67ac3）待独立复核
+
+- 执行 AI 身份：`cursor@host`（本轮返修实施者；独立复核主体须非 `cursor@host`，可为 `codex@host` 或 `antigravity@host`；审批人为项目所有者）。
+- 更新时间与状态：2026-09-23 23:02 GMT+8；`AWAITING_VALIDATION / REWORK_CANDIDATE_FROZEN / GO_LIVE_WITHHELD`。
+- 任务目标：按 `VR-027103`（`FAIL / REQUEST_CHANGES`）修复 T-05 同编号伪 PASS 放行、`format:check` 失败，以及 AgentOutput `changed_paths` 与提交 diff 不符。
+- 完成结果：
+  1. `verifyT05AcceptedEvidence` 改为核验 `AP-027001.accepted_validation_chain[0]` 的 `repo://` URI 与原始字节 SHA-256，再核对报告 `commit_or_tree_ref`、`reviewed_script_sha256` 与 `conclusion`。同编号伪 PASS、错候选 SHA、错脚本哈希与缺字段均拒绝签发 `N3_PRE_PILOT_GATES_AUDITED`。
+  2. `docs/governance/NEXT-TASK-ROADMAP.md` 已通过全仓 `corepack pnpm format:check`。
+  3. AgentOutput `changed_paths` 与候选 `72b67ac3a0440a1963b759da712ffaa3cb378203` 的 `git diff --name-only HEAD^ HEAD` 9 条路径一致。临时快照 `C:\Temp\ai-clinic-os-handoff.md` 不在该清单内。
+  4. 工单保持 `AWAITING_VALIDATION`。本交接提交不是复核对象。
+- 变更文件：候选提交含审计脚本、路线图、工单、AgentOutput、取证收据、ACI-0271 交接与索引、`VR-027103` 报告 `.md/.json`。本交接另提交 `AI-HANDOFF.md` 与 `AI-ONDUTY.md`。临时快照见 `C:\Temp\ai-clinic-os-handoff.md`。
+- 实际执行的检查及结果：
+  - `node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs --self-test`：PASS（含伪 PASS、错 SHA、错脚本哈希与缺字段拒绝）；
+  - 普通 CLI：PASS，`ok:true`，`t05RecoveryLabEvidence:PASS_ACCEPTED_EVIDENCE`，`GO_LIVE_WITHHELD`；
+  - `corepack pnpm format:check`：PASS；
+  - `corepack pnpm lint`：PASS；
+  - `check-governance.mjs`、`check-work-items.mjs`、`check-handoffs.mjs`、`check-sensitive-logs.mjs`、`validate-deployment-security.mjs`：PASS；
+  - `git diff --check`：PASS；
+  - 未重跑 `typecheck`、`build` 与全仓 `corepack pnpm test`。
+- 数据归属/权限/审计/临床安全影响：未读取或修改患者、Medplum 或 ERPNext 业务数据。纸质单据仍是离线证据。T-05 门禁不再接受同编号伪 PASS 报告。未代签医生、所有者或第 13.1/13.2 节批准。公网 80/443 与生产 DNS 未改。未 push。
+- 阻塞或剩余风险：现场设备、纸质实物、真实告警送达、医生走查、生产身份与 FHIR/ERP 仍未实测。不得最终验收、merge、push、deploy、开放公网或解除 `GO_LIVE_WITHHELD`。实施者不得自验收。
+- 下一步明确动作：由非 `cursor@host` 在干净 detached 工作树检出 exact SHA `72b67ac3a0440a1963b759da712ffaa3cb378203`（父提交 `2f21e2691ff3259e264e63cc6abfbdbdf980b471`），复测伪 PASS / 错 SHA / 错脚本哈希、`format:check` 与 `changed_paths`，出具下一轮独立复核。不要复核其后的交接提交。
+- 建议技能：`karpathy-guidelines`、独立复核协议。

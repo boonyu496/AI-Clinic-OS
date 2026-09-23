@@ -2,15 +2,15 @@
 
 status: FREE
 principal: none
-claimed_at: none
-released_at: 2026-09-23T22:25:00+08:00
-last_activity_at: 2026-09-23T22:25:00+08:00
+claimed_at: 2026-09-23T22:50:00+08:00
+released_at: 2026-09-23T23:02:00+08:00
+last_activity_at: 2026-09-23T23:02:00+08:00
 current_task: none
 allowed_paths: none
-initial_sha: cbea6fbd5603051bd4d6d8081ae64ef06c70684f
-result_sha: 2fe92ebc9190e319970e32206c73fe26e3c32478
+initial_sha: 2f21e2691ff3259e264e63cc6abfbdf980b471
+result_sha: 72b67ac3a0440a1963b759da712ffaa3cb378203
 takeover_note: none
 result_pointer: candidate/aci-0271-n3-pre-pilot-gates
-remaining_risks: physical clinic devices & real doctor walk-through unverified on-site; paper continuity offline drill pending physical clinic execution; GO_LIVE_WITHHELD
-next_action: independent review of ACI-0271 round 2 remediation candidate 2fe92ebc by non-antigravity AI (cursor@host or codex@host) in clean detached worktree
-next_claimable_task: ACI-0271-independent-review
+remaining_risks: VR-027103 remediation candidate 72b67ac3 awaits independent rereview by a non-cursor principal; physical clinic execution and human sign-off WITHHELD; GO_LIVE_WITHHELD
+next_action: independent review of exact SHA 72b67ac3a0440a1963b759da712ffaa3cb378203 by non-cursor@host in a clean detached worktree; do not review the later handoff commit
+next_claimable_task: ACI-0271 independent rereview after VR-027103 remediation
