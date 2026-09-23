@@ -11,7 +11,7 @@
 
 | Task ID  | WorkItem 状态       | 当前治理结论                                                                                                                                                                                                                                                    |
 | -------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ACI-0271 | AWAITING_VALIDATION | VR-027101 对 `49d4ef72` 裁定 FAIL / REQUEST_CHANGES：聚合审计假阳性、lint 失败、§13.1 状态及纸质表单缺口；候选待返修，现场走查与 13.1 待签署，GO_LIVE_WITHHELD |
+| ACI-0271 | AWAITING_VALIDATION | VR-027102 二轮返修完成：FULL_AUDIT fail-closed 门禁、AP-027001 真实验收证据聚合、§13.1 降级为合成/静态；待新 exact SHA 经由非实施者独立三轮复核，现场走查与 13.1 待签署，GO_LIVE_WITHHELD |
 | ACI-0270 | ACCEPTED            | VR-027007 PASS（cursor@host，candidate `99a4445`）；AP-027001 所有者最终验收并授权合入本地 main；pg_hba.conf 认证层锁定验证通过；生产持续 RPO 未测量，上海 COS/KMS 维持 WITHHELD；GO_LIVE_WITHHELD |
 | ACI-0269 | ACCEPTED            | VR-026901 PASS（codex@host）；AP-026901 所有者最终验收。双机 exact digest 与运行容器身份、env 单行 pin、Compose、Integration 7/7、Dex、ERP 本机/隧道 ping、公网端口和 DNS 负例独立实测通过；未开公网、未改 DNS；GO_LIVE_WITHHELD |
 | ACI-0268 | ACCEPTED            | VR-026801 PASS（codex@host）；AP-026801 所有者最终验收。本地 digest `sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54` 钉扎；上游 872 源文件一致、容器运行时、BOM 与 18 项平台测试通过；未 push、未部署；GO_LIVE_WITHHELD |

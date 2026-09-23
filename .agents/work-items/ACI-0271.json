@@ -59,12 +59,12 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0271.json",
-    "integrity_sha256": "412b4c71a80af01e54df48a62b37746cd97461cb579a50bca73c454125b693d1"
+    "integrity_sha256": "d5a62596109751cdc8b9fb108e01a6258ece8e4a1912d801709e578501df3540"
   },
   "validation_report_ref": {
-    "uri": "repo://.agents/work-items/validation-reports/ACI-0271-independent-review.json",
-    "integrity_sha256": "4b2d667de5baba77349ea546d1fecbca7e4010028ed2e32405ea0ac41d24b48b"
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0271-independent-review-r2.json",
+    "integrity_sha256": "fcb3c8fa7b3d5533aa8c6cc4f9fcd84bfb01dcebaf5de8bab4dab419cb97cb8d"
   },
-  "notes": "VR-027101 independently reviewed candidate 49d4ef72d9c192448e9eaa4fac5aab6315815034 (FAIL / REQUEST_CHANGES). Implementation reworked: run-n3-pre-pilot-gates-audit.mjs dynamically binds root and aggregates real gate checks with negative missing-root rejection; eslint 0 errors; docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md updated with PAPER-CHARGE pricing, PAPER-RECONCILE structured table, Section 13.1 aligned with 9 items (status PENDING_HUMAN_GATE / WITHHELD), Section 13.2 observation separated, and indexed in docs/README.md as DRAFT. Status remains AWAITING_VALIDATION; GO_LIVE_WITHHELD remains active.",
-  "integrity_sha256": "0271aa0200000000000000000000000000000000000000000000000000000271"
+  "notes": "VR-027102 independently reviewed candidate 563a3e14 and decided FAIL / REQUEST_CHANGES. Remediated in round 2: fail-closed vitest check, AP-027001 accepted evidence aggregation, 6 self-test negative assertions, section 13.1 evidence grades downgraded to synthetic/static only, changed_paths added, and canonical compact self-integrity hashes applied. Status remains AWAITING_VALIDATION and GO_LIVE_WITHHELD remains active.",
+  "integrity_sha256": "e229b60b9c576be1344f389fc8cbcebcccf794fa6a75a19fa3f4cfee64e03729"
 }

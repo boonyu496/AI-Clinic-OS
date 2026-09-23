@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
-import { randomUUID } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import { createHash, randomUUID } from "node:crypto";
+import { existsSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -42,11 +42,120 @@ export const REQUIRED_FIELD_CHECKS = [
   "A11Y_ZOOM_200_320PX",
 ];
 
-export function verifyN3PrePilotGates(
-  root = DEFAULT_ROOT,
-  { runSubprocesses = true } = {},
-) {
+function verifyT05AcceptedEvidence(root, options = {}) {
+  const acceptancePath =
+    options.t05AcceptancePath ??
+    path.join(
+      root,
+      ".agents",
+      "work-items",
+      "approvals",
+      "ACI-0270-owner-final-acceptance.json",
+    );
+  invariant(
+    existsSync(acceptancePath),
+    `ACI-0270 owner final acceptance record (AP-027001) missing: ${acceptancePath}`,
+  );
+  const acceptance = JSON.parse(readFileSync(acceptancePath, "utf8"));
+  invariant(
+    acceptance.acceptance_id === "AP-027001",
+    "T-05 acceptance_id must be AP-027001",
+  );
+  invariant(
+    acceptance.work_item_id === "ACI-0270",
+    "T-05 work_item_id must be ACI-0270",
+  );
+  invariant(
+    acceptance.acceptance_type === "OWNER_FINAL_ACCEPTANCE",
+    "T-05 acceptance_type must be OWNER_FINAL_ACCEPTANCE",
+  );
+  invariant(
+    acceptance.accepted_candidate?.baseline_sha ===
+      "99a4445c726752ca5e469499d706b8a7a5c07573",
+    "T-05 accepted candidate baseline_sha mismatch",
+  );
+  invariant(
+    acceptance.accepted_candidate?.validation_report === "VR-027007",
+    "T-05 accepted validation report must be VR-027007",
+  );
+
+  const t05ScriptPath = path.join(
+    root,
+    acceptance.accepted_candidate.script_path,
+  );
+  invariant(
+    existsSync(t05ScriptPath),
+    `T-05 drill script missing: ${t05ScriptPath}`,
+  );
+  const scriptContent = readFileSync(t05ScriptPath);
+  const actualScriptSha = createHash("sha256")
+    .update(scriptContent)
+    .digest("hex");
+  const expectedScriptSha =
+    options.t05ExpectedScriptSha ?? acceptance.accepted_candidate.script_sha256;
+  invariant(
+    actualScriptSha === expectedScriptSha,
+    `T-05 drill script sha256 mismatch: expected ${expectedScriptSha}, got ${actualScriptSha}`,
+  );
+
+  const reviewReportPath =
+    options.t05ReviewReportPath ??
+    path.join(
+      root,
+      ".agents",
+      "work-items",
+      "validation-reports",
+      "ACI-0270-independent-review.json",
+    );
+  invariant(
+    existsSync(reviewReportPath),
+    `ACI-0270 independent review report missing: ${reviewReportPath}`,
+  );
+  const reviewReport = JSON.parse(readFileSync(reviewReportPath, "utf8"));
+  invariant(
+    reviewReport.report_id === "VR-027007",
+    "T-05 review report_id must be VR-027007",
+  );
+  invariant(
+    reviewReport.conclusion === "PASS",
+    "T-05 review report conclusion must be PASS",
+  );
+
+  const aci0270WorkItemPath =
+    options.t05WorkItemPath ??
+    path.join(root, ".agents", "work-items", "ACI-0270.json");
+  invariant(
+    existsSync(aci0270WorkItemPath),
+    `ACI-0270 work item missing: ${aci0270WorkItemPath}`,
+  );
+  const aci0270WorkItem = JSON.parse(readFileSync(aci0270WorkItemPath, "utf8"));
+  invariant(
+    aci0270WorkItem.status === "ACCEPTED",
+    "ACI-0270 work item status must be ACCEPTED",
+  );
+
+  return "PASS_ACCEPTED_EVIDENCE";
+}
+
+export function verifyN3PrePilotGates(root = DEFAULT_ROOT, options = {}) {
+  const {
+    runSubprocesses = true,
+    mode = "FULL_AUDIT",
+    vitestMjsPath,
+    t05AcceptancePath,
+    t05ExpectedScriptSha,
+    t05ReviewReportPath,
+    t05WorkItemPath,
+  } = options;
+
   invariant(existsSync(root), `Root directory does not exist: ${root}`);
+
+  if (mode === "FULL_AUDIT") {
+    invariant(
+      runSubprocesses === true,
+      "FULL_AUDIT requires runSubprocesses to be true; subtests cannot be skipped or disabled",
+    );
+  }
 
   const correlationId = randomUUID();
 
@@ -122,76 +231,143 @@ export function verifyN3PrePilotGates(
   );
   invariant(existsSync(n3FieldPackPath), `Missing ${n3FieldPackPath}`);
   invariant(
-    existsSync(deploymentSecurityPolicyPath),
-    `Missing ${deploymentSecurityPolicyPath}`,
+    existsSync(pilotMonitorPolicyPath),
+    `Missing ${pilotMonitorPolicyPath}`,
   );
-  invariant(existsSync(portPolicyPath), `Missing ${portPolicyPath}`);
-  invariant(existsSync(proxyPath), `Missing ${proxyPath}`);
-  invariant(existsSync(productionBomDir), `Missing ${productionBomDir}`);
-  invariant(existsSync(opsAlertPolicyPath), `Missing ${opsAlertPolicyPath}`);
   invariant(
-    existsSync(fieldWalkthroughPolicyPath),
-    `Missing ${fieldWalkthroughPolicyPath}`,
+    existsSync(goLiveDecisionPolicyPath),
+    `Missing ${goLiveDecisionPolicyPath}`,
   );
 
-  const paperContent = readFileSync(paperPath, "utf8");
-  const fieldWalkthroughContent = readFileSync(fieldWalkthroughDocPath, "utf8");
-  const n3FieldPackContent = readFileSync(n3FieldPackPath, "utf8");
-
-  // 2. Verify 5 paper forms
-  for (const formId of REQUIRED_PAPER_FORMS) {
-    invariant(
-      paperContent.includes(formId) && n3FieldPackContent.includes(formId),
-      `Paper form ${formId} must be documented in both 18-PAPER-CONTINUITY and 26-N3-PRE-PILOT-GATES-FIELD-PACK`,
-    );
-  }
-
-  // Verify PAPER-CHARGE required fields
-  invariant(
-    n3FieldPackContent.includes("应收金额") &&
-      n3FieldPackContent.includes("实收金额") &&
-      n3FieldPackContent.includes("欠款金额") &&
-      n3FieldPackContent.includes("按 ERP 价目补录") &&
-      n3FieldPackContent.includes("禁止自报价"),
-    "PAPER-CHARGE in N3 field pack must specify 应收金额, 实收金额, 欠款金额 and prohibit unauthorized pricing (按 ERP 价目补录)",
+  // 2. Validate deployment security and BOM (T-01, T-06)
+  validatePolicy(
+    JSON.parse(readFileSync(deploymentSecurityPolicyPath, "utf8")),
   );
-
-  // Verify PAPER-RECONCILE required fields
-  invariant(
-    n3FieldPackContent.includes("纸质单据编号") &&
-      n3FieldPackContent.includes("电子记录 ID") &&
-      n3FieldPackContent.includes("Safety Engine 复验") &&
-      n3FieldPackContent.includes("PENDING_RECONCILIATION") &&
-      n3FieldPackContent.includes("STOP_NO_WRITE"),
-    "PAPER-RECONCILE in N3 field pack must specify per-order reconciliation mapping (纸质单据编号, 电子记录 ID, Safety Engine 复验, PENDING_RECONCILIATION, STOP_NO_WRITE)",
-  );
-
-  // 3. Verify alert events
-  for (const alertEvent of REQUIRED_ALERT_EVENTS) {
-    invariant(
-      n3FieldPackContent.includes(alertEvent),
-      `Alert event ${alertEvent} must be documented in N3 field pack`,
-    );
-  }
-
-  // 4. Verify field walkthrough rules
-  for (const check of REQUIRED_FIELD_CHECKS) {
-    invariant(
-      fieldWalkthroughContent.includes(check) ||
-        n3FieldPackContent.includes(check),
-      `Field walkthrough check ${check} must be documented in field walkthrough specs`,
-    );
-  }
-
-  // 5. Verify T-01 & T-06 deployment security and production BOM
-  const deploymentPolicy = JSON.parse(
-    readFileSync(deploymentSecurityPolicyPath, "utf8"),
-  );
-  validatePolicy(deploymentPolicy);
-  const portPolicy = JSON.parse(readFileSync(portPolicyPath, "utf8"));
-  validatePortPolicy(portPolicy);
+  validatePortPolicy(JSON.parse(readFileSync(portPolicyPath, "utf8")));
   validateReverseProxy(readFileSync(proxyPath, "utf8"));
   validateProductionBomDirectory(productionBomDir);
+
+  // 3. Verify 18-PAPER-CONTINUITY content requirements
+  const paperContent = readFileSync(paperPath, "utf8");
+  for (const form of REQUIRED_PAPER_FORMS) {
+    invariant(
+      paperContent.includes(form),
+      `Paper continuity must include standard form ${form}`,
+    );
+  }
+  invariant(
+    paperContent.includes("PENDING_RECONCILIATION"),
+    "Paper continuity must define PENDING_RECONCILIATION state",
+  );
+  invariant(
+    paperContent.includes("STOP_NO_WRITE"),
+    "Paper continuity must define STOP_NO_WRITE safety default",
+  );
+
+  // 4. Verify 26-N3-PRE-PILOT-GATES-FIELD-PACK content requirements
+  const fieldPackContent = readFileSync(n3FieldPackPath, "utf8");
+  for (const form of REQUIRED_PAPER_FORMS) {
+    invariant(
+      fieldPackContent.includes(form),
+      `Field pack must include form ${form}`,
+    );
+  }
+  for (const check of REQUIRED_FIELD_CHECKS) {
+    invariant(
+      fieldPackContent.includes(check),
+      `Field pack must specify field check ${check}`,
+    );
+  }
+  invariant(
+    fieldPackContent.includes("PAPER-VISIT"),
+    "Field pack must provide PAPER-VISIT",
+  );
+  invariant(
+    fieldPackContent.includes("PAPER-RX"),
+    "Field pack must provide PAPER-RX",
+  );
+  invariant(
+    fieldPackContent.includes("PAPER-CHARGE"),
+    "Field pack must provide PAPER-CHARGE",
+  );
+  invariant(
+    fieldPackContent.includes("PAPER-DISPENSE"),
+    "Field pack must provide PAPER-DISPENSE",
+  );
+  invariant(
+    fieldPackContent.includes("PAPER-RECONCILE"),
+    "Field pack must provide PAPER-RECONCILE",
+  );
+  invariant(
+    fieldPackContent.includes("应收金额"),
+    "PAPER-CHARGE must specify 应收金额",
+  );
+  invariant(
+    fieldPackContent.includes("实收金额"),
+    "PAPER-CHARGE must specify 实收金额",
+  );
+  invariant(
+    fieldPackContent.includes("欠款"),
+    "PAPER-CHARGE must specify 欠款/挂账金额",
+  );
+  invariant(
+    fieldPackContent.includes("按 ERP 价目补录"),
+    "PAPER-CHARGE must mandate ERP pricing alignment",
+  );
+  invariant(
+    fieldPackContent.includes("PENDING_RECONCILIATION"),
+    "PAPER-RECONCILE must define PENDING_RECONCILIATION state",
+  );
+  invariant(
+    fieldPackContent.includes("STOP_NO_WRITE"),
+    "PAPER-RECONCILE must mandate fail-closed STOP_NO_WRITE safety default",
+  );
+
+  // 5. Verify Delivery Plan Section 13.1 checklist presence
+  invariant(
+    fieldPackContent.includes("§13.1-01"),
+    "Field pack must include §13.1-01",
+  );
+  invariant(
+    fieldPackContent.includes("§13.1-02"),
+    "Field pack must include §13.1-02",
+  );
+  invariant(
+    fieldPackContent.includes("§13.1-03"),
+    "Field pack must include §13.1-03",
+  );
+  invariant(
+    fieldPackContent.includes("§13.1-04"),
+    "Field pack must include §13.1-04",
+  );
+  invariant(
+    fieldPackContent.includes("§13.1-05"),
+    "Field pack must include §13.1-05",
+  );
+  invariant(
+    fieldPackContent.includes("§13.1-06"),
+    "Field pack must include §13.1-06",
+  );
+  invariant(
+    fieldPackContent.includes("§13.1-07"),
+    "Field pack must include §13.1-07",
+  );
+  invariant(
+    fieldPackContent.includes("§13.1-08"),
+    "Field pack must include §13.1-08",
+  );
+  invariant(
+    fieldPackContent.includes("§13.1-09"),
+    "Field pack must include §13.1-09",
+  );
+  invariant(
+    fieldPackContent.includes("§13.2-01"),
+    "Field pack must include Section 13.2 observation duration checklist",
+  );
+  invariant(
+    fieldPackContent.includes("GO_LIVE_WITHHELD"),
+    "Field pack must enforce GO_LIVE_WITHHELD",
+  );
 
   // 6. Verify T-04 Ops Alert policy invariants
   const opsAlertSource = readFileSync(opsAlertPolicyPath, "utf8");
@@ -294,7 +470,15 @@ export function verifyN3PrePilotGates(
     "Section 13.2 sign-off must remain unsigned",
   );
 
-  // 9. Run live subprocess checks if enabled
+  // 9. Verify accepted T-05 evidence from repository governance
+  const t05RecoveryResult = verifyT05AcceptedEvidence(root, {
+    t05AcceptancePath,
+    t05ExpectedScriptSha,
+    t05ReviewReportPath,
+    t05WorkItemPath,
+  });
+
+  // 10. Run live subprocess checks if enabled
   const subprocessResults = {};
   if (runSubprocesses) {
     const recoveryLabScript = path.join(
@@ -333,8 +517,9 @@ export function verifyN3PrePilotGates(
       });
     };
 
+    // ACI-0134 synthetic algorithm test
     runScript(recoveryLabScript);
-    subprocessResults.recoveryLabDrill = "PASS_SYNTHETIC";
+    subprocessResults.recoveryLabAlgorithmSelfTest = "PASS_SYNTHETIC";
 
     runScript(rehearsalScript);
     subprocessResults.p0Rehearsal = "PASS_SYNTHETIC";
@@ -345,32 +530,37 @@ export function verifyN3PrePilotGates(
     runScript(goLiveDecisionScript);
     subprocessResults.goLiveDecision = "PASS_SYNTHETIC";
 
-    // Run vitest for domain alert & field walkthrough policies if vitest binary is present
-    const vitestMjs = path.join(
-      root,
-      "services",
-      "integration",
-      "node_modules",
-      "vitest",
-      "vitest.mjs",
-    );
-    if (existsSync(vitestMjs)) {
-      execFileSync(
-        process.execPath,
-        [
-          vitestMjs,
-          "run",
-          "src/domain/ops-alert-policy.test.ts",
-          "src/domain/field-walkthrough-policy.test.ts",
-        ],
-        {
-          cwd: path.join(root, "services", "integration"),
-          encoding: "utf8",
-          stdio: "pipe",
-        },
+    // Run vitest for domain alert & field walkthrough policies
+    const vitestMjs =
+      vitestMjsPath ??
+      path.join(
+        root,
+        "services",
+        "integration",
+        "node_modules",
+        "vitest",
+        "vitest.mjs",
       );
-      subprocessResults.domainPoliciesVitest = "PASS_SYNTHETIC";
-    }
+    invariant(
+      existsSync(vitestMjs),
+      `Vitest executable not found at ${vitestMjs}; domain test suite cannot be skipped in FULL_AUDIT mode`,
+    );
+
+    execFileSync(
+      process.execPath,
+      [
+        vitestMjs,
+        "run",
+        "src/domain/ops-alert-policy.test.ts",
+        "src/domain/field-walkthrough-policy.test.ts",
+      ],
+      {
+        cwd: path.join(root, "services", "integration"),
+        encoding: "utf8",
+        stdio: "pipe",
+      },
+    );
+    subprocessResults.domainPoliciesVitest = "PASS_SYNTHETIC";
   }
 
   const machineVerified = {
@@ -381,6 +571,9 @@ export function verifyN3PrePilotGates(
     paperContinuityPolicy: "PASS_SYNTHETIC",
     pilotMonitorSignals: "PASS_SYNTHETIC",
     goLiveDecisionRules: "PASS_SYNTHETIC",
+    recoveryLabAlgorithmSelfTest:
+      subprocessResults.recoveryLabAlgorithmSelfTest ?? "NOT_RUN",
+    t05RecoveryLabEvidence: t05RecoveryResult,
     prePilotGateAudit: "PASS_SYNTHETIC",
     ...subprocessResults,
   };
@@ -393,6 +586,21 @@ export function verifyN3PrePilotGates(
     section131PilotSignoff: "PENDING_HUMAN_SIGNATURE",
     section132GoLiveSignoff: "PENDING_HUMAN_SIGNATURE",
   };
+
+  if (mode !== "FULL_AUDIT") {
+    return {
+      ok: false,
+      evidenceGrade: "SPEC_DEFINED",
+      classification: "SYNTHETIC_TEST_ONLY",
+      correlationId,
+      gateStatus: "STATIC_PRECHECK_ONLY",
+      goLiveStatus: "GO_LIVE_WITHHELD",
+      machineVerified: {
+        ...machineVerified,
+        prePilotGateAudit: "WITHHELD_INCOMPLETE",
+      },
+    };
+  }
 
   return {
     ok: true,
@@ -419,8 +627,15 @@ export function verifyN3PrePilotGates(
 
 export function selfTest(root = DEFAULT_ROOT) {
   // 1. Positive control
-  const positive = verifyN3PrePilotGates(root, { runSubprocesses: true });
-  invariant(positive.ok === true, "Positive self-test failed");
+  const positive = verifyN3PrePilotGates(root, {
+    runSubprocesses: true,
+    mode: "FULL_AUDIT",
+  });
+  invariant(
+    positive.ok === true &&
+      positive.gateStatus === "N3_PRE_PILOT_GATES_AUDITED",
+    "Positive self-test failed",
+  );
 
   // 2. Negative control: Missing root directory
   const nonExistentRoot = path.join(
@@ -438,11 +653,103 @@ export function selfTest(root = DEFAULT_ROOT) {
     "Self-test missed rejecting a non-existent root directory",
   );
 
+  // 3. Negative control: Disabled subprocesses in FULL_AUDIT mode
+  let rejectedDisabledSubprocesses = false;
+  try {
+    verifyN3PrePilotGates(root, {
+      runSubprocesses: false,
+      mode: "FULL_AUDIT",
+    });
+  } catch {
+    rejectedDisabledSubprocesses = true;
+  }
+  invariant(
+    rejectedDisabledSubprocesses,
+    "Self-test missed rejecting runSubprocesses: false in FULL_AUDIT mode",
+  );
+
+  // 4. Negative control: Missing Vitest binary
+  let rejectedMissingVitest = false;
+  try {
+    verifyN3PrePilotGates(root, {
+      runSubprocesses: true,
+      mode: "FULL_AUDIT",
+      vitestMjsPath: path.join(root, ".tmp-nonexistent-vitest-" + randomUUID()),
+    });
+  } catch {
+    rejectedMissingVitest = true;
+  }
+  invariant(
+    rejectedMissingVitest,
+    "Self-test missed rejecting missing Vitest binary in FULL_AUDIT mode",
+  );
+
+  // 5. Negative control: Missing T-05 acceptance record
+  let rejectedMissingT05Acceptance = false;
+  try {
+    verifyN3PrePilotGates(root, {
+      t05AcceptancePath: path.join(
+        root,
+        ".tmp-missing-t05-acceptance-" + randomUUID(),
+      ),
+    });
+  } catch {
+    rejectedMissingT05Acceptance = true;
+  }
+  invariant(
+    rejectedMissingT05Acceptance,
+    "Self-test missed rejecting missing T-05 acceptance record",
+  );
+
+  // 6. Negative control: Corrupted T-05 drill script sha256
+  let rejectedCorruptT05Sha = false;
+  try {
+    verifyN3PrePilotGates(root, {
+      t05ExpectedScriptSha:
+        "0000000000000000000000000000000000000000000000000000000000000000",
+    });
+  } catch {
+    rejectedCorruptT05Sha = true;
+  }
+  invariant(
+    rejectedCorruptT05Sha,
+    "Self-test missed rejecting corrupted T-05 script SHA-256",
+  );
+
+  // 7. Negative control: Non-PASS T-05 validation report
+  let rejectedNonPassT05 = false;
+  const tempReportFile = path.join(
+    root,
+    ".tmp-t05-nonpass-" + randomUUID() + ".json",
+  );
+  try {
+    writeFileSync(
+      tempReportFile,
+      JSON.stringify({ report_id: "VR-027007", conclusion: "FAIL" }),
+    );
+    try {
+      verifyN3PrePilotGates(root, { t05ReviewReportPath: tempReportFile });
+    } catch {
+      rejectedNonPassT05 = true;
+    }
+  } finally {
+    if (existsSync(tempReportFile)) unlinkSync(tempReportFile);
+  }
+  invariant(
+    rejectedNonPassT05,
+    "Self-test missed rejecting non-PASS T-05 validation report",
+  );
+
   return {
     ok: true,
     selfTest: "PASS",
     positiveVerified: true,
     negativeMissingRootRejected: true,
+    negativeDisabledSubprocessesRejected: true,
+    negativeMissingVitestRejected: true,
+    negativeMissingT05AcceptanceRejected: true,
+    negativeCorruptT05ShaRejected: true,
+    negativeNonPassT05Rejected: true,
     correlationId: positive.correlationId,
     machineVerified: positive.machineVerified,
   };

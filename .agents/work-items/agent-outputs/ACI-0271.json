@@ -1,10 +1,13 @@
 {
   "schema_version": "2.0.0",
-  "message_id": "0271a021-2026-4271-a271-202609230002",
+  "message_id": "0271a021-2026-4271-a271-202609230003",
   "work_item_id": "ACI-0271",
   "message_type": "AGENT_OUTPUT",
   "producer": "orchestrator",
-  "consumer": ["verification-release", "orchestrator"],
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
   "correlation_id": "0271a001-2026-4271-a271-000000000002",
   "causation_id": "0271a001-2026-4271-a271-000000000003",
   "risk_level": "HIGH",
@@ -31,9 +34,9 @@
     {
       "kind": "external_receipt",
       "uri": "repo://.agents/work-items/evidence/ACI-0271-n3-pre-pilot-gates-receipt.md",
-      "integrity_sha256": "6c3aa81b597088e674d75a532dae6406f71f64f6d6b95b0f22543202e5ee2480",
+      "integrity_sha256": "ac0151d486d5e649c617be8188c97b0b9fc46a6992051ebce589638aa2c62cb5",
       "classification": "NO_PATIENT_DATA",
-      "note": "N3 pre-pilot gates audit and field pack receipt R1. Self-test passed for real aggregation of ops alerts, field device walk-through rules, paper continuity 5 emergency forms with pricing and reconciliation, pilot monitor signals, and go-live decision rules, with negative missing-root rejection."
+      "note": "N3 pre-pilot gates audit and field pack receipt R2. Self-test passed for real aggregation of ops alerts, field device walk-through rules, paper continuity 5 emergency forms with pricing and reconciliation, pilot monitor signals, go-live decision rules, AP-027001 T-05 accepted evidence, and 6 negative rejection assertions."
     }
   ],
   "approval_plan": {
@@ -45,20 +48,36 @@
         "when": "BEFORE_ACCEPTANCE",
         "approver_role": "PROJECT_OWNER",
         "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
-        "evidence_kinds": ["independent_review"]
+        "evidence_kinds": [
+          "independent_review"
+        ]
       }
     ]
   },
-  "summary": "Completed ACI-0271 rework after VR-027101. Updated run-n3-pre-pilot-gates-audit.mjs with real aggregation of T-01/04/05/06/08, dynamic root parameter, negative missing-root rejection, zero unused imports/variables (100% eslint pass), and CLI direct execution. Updated docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md with PAPER-CHARGE pricing fields, PAPER-RECONCILE structured per-order table, Section 13.1 aligned with 9 items (status PENDING_HUMAN_GATE / WITHHELD), Section 13.2 observation separated, and indexed in docs/README.md as DRAFT. Stopped at AWAITING_VALIDATION for independent re-review.",
+  "summary": "Completed ACI-0271 remediation after VR-027102. Fixed run-n3-pre-pilot-gates-audit.mjs with fail-closed checks for missing vitest and disabled subprocesses, real T-05 AP-027001 acceptance evidence aggregation, and 6 negative self-test assertions. Updated docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md Section 13.1 evidence grades to SYNTHETIC_TEST_ONLY and SYNTHETIC_AND_STATIC_ONLY. Added changed_paths and canonical compact self-integrity hash. Stopped at AWAITING_VALIDATION for third-round independent review.",
   "deliverables": [
     {
       "path": "infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs",
-      "description": "N3 pre-pilot gates automated audit runner and validator with real aggregation, dynamic root, and --self-test CLI option"
+      "description": "N3 pre-pilot gates automated audit runner and validator with real aggregation, dynamic root, fail-closed vitest check, and --self-test CLI option"
     },
     {
       "path": "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
       "description": "N3 pre-pilot gates field action pack, printable emergency forms, physical device walkthrough checklist, and Section 13.1/13.2 checklists"
     }
   ],
-  "integrity_sha256": "0271b00200000000000000000000000000000000000000000000000000000271"
+  "changed_paths": [
+    "infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs",
+    "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
+    "docs/README.md",
+    ".agents/work-items/evidence/ACI-0271-n3-pre-pilot-gates-receipt.md",
+    ".agents/work-items/agent-outputs/ACI-0271.json",
+    ".agents/work-items/ACI-0271.json",
+    ".agents/work-items/handoffs/ACI-0271.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:\\\\Temp\\\\ai-clinic-os-handoff.md"
+  ],
+  "integrity_sha256": "a8917f450f5fd06f25dfc4385efa7bb12951c0d8a6b9f1fb73c8a3404bf667d3"
 }
