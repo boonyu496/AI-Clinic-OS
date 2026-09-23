@@ -1,117 +1,111 @@
-# ACI-0270 T-05 实测独立复核报告
+# ACI-0270 T-05 独立复核报告
 
-- 报告编号：`VR-027001`
+- 报告编号：`VR-027002`
 - 工单：`ACI-0270`
+- 风险：`HIGH`
 - 实施主体：`antigravity@host`
 - 独立复核主体：`codex@host`
 - 审批主体：`project_owner@ai-clinic-os`
-- 复核时间：2026-09-23 16:11–16:17 +08:00
-- 仓库 HEAD：`e1467c36ea9d717dbe39a5addf628f8cce918f4d`
-- 父提交：`60ee5e637adfff40fa403b32b14ad47c7767727c`
-- 被审脚本 SHA-256：`b59eccc909051ebdb5adce7198fa82355fd793d837712cd28b12046dedea6df7`
-- 候选状态：未跟踪工作树文件，无 exact candidate commit
+- 复核时间：2026-09-23 16:54–17:10 +08:00
+- Candidate Commit：`c0408b96baca8396850e0f4a2f08d5a3aa375f61`
+- Parent Commit：`e1467c36ea9d717dbe39a5addf628f8cce918f4d`
+- 复核工作树：`C:\Temp\clinic-aci0270-review-c0408b9`，detached 且复核前后 `git status --short` 为空
+- 被审脚本 SHA-256：`b7cda0bb2215450554a73c575052191eecc9077df0f4ff9b62386ad3125181e1`
+- 被审 Compose SHA-256：`58d2f44b6a1125bc2db2332b5a1d4cfce244892c304d72c9fa2110a971f5cfa8`
 
 ## 裁决
 
 **`FAIL / REQUEST_CHANGES / AWAITING_VALIDATION / GO_LIVE_WITHHELD`**
 
-本轮不能签发 `PASS`。实施凭证所称“生产备份、隔离恢复与 RPO/RTO 实测达标”不被当前实现支持：ACI-0270 脚本把三份数据库 dump 读取到本机内存后，只执行 AES-256-GCM 加解密和前 1 MiB SQL 文本正则检查；没有创建隔离 PostgreSQL/MariaDB、没有执行 `pg_restore` / `psql` / `mariadb` 导入、没有查询恢复后的表或行，也没有验证只读状态。因此它证明的是瞬时内存加密往返，不是数据库恢复。
+本轮已在干净 detached 工作树绑定 exact Candidate SHA，并完成仓库门禁、实机只读探测与隔离数据库写入负例。候选修复了前版的 exact-SHA、SSH host key、真实数据库导入和基本清理问题，但仍不能签发 `PASS`：三个恢复目标都保持默认可写；独立负例在 Medplum PostgreSQL、Integration PostgreSQL 和 ERPNext MariaDB 中均成功执行 `CREATE TABLE`。这直接违反所有者授权与 WorkItem 中的“隔离只读恢复 / post-restore read-only state”要求。
 
-更严重的是，被审脚本包含明文 MariaDB 高权限凭据并使用 `StrictHostKeyChecking=no`。这同时违反仓库 secret lifecycle、主机身份信任和最小权限要求。复核者没有运行该生产脚本，也没有使用其中凭据；必须把该凭据按已暴露处理，由所有者/安全运维在仓库外轮换并完成撤销证据。
+此外，MariaDB 备份口令虽然不再以字面量进入仓库，但远端 shell 会在执行前把它展开到 `docker exec -e MYSQL_PWD=<secret>` 的进程参数；本地恢复又把临时 root 口令拼入 `-p<secret>` 参数。候选关于“CLI、进程列表绝对零明文密码”的结论不成立。脚本还会在当前 ACL 对普通已认证用户开放的 `C:\Temp` 下落地加密工件，只设置 POSIX `mode: 0600`，没有验证或收紧 Windows ACL。
 
-实施脚本将三个顺序导出耗时之和命名为 RPO，将纯内存解密耗时命名为 RTO。RPO 不是导出命令运行时长，RTO 也不可能在未启动数据库、未导入、未查询和未验证服务可用性的情况下成立。仓库权威策略明确拒绝生产环境的这一测量声明，并保持真实 COS、KMS 与实测生产 RPO 为 WITHHELD。
+生产持续 RPO 仍被候选正确标为 `UNMEASURED_PRODUCTION_OBJECTIVE`，上海 COS/KMS 仍为 `WITHHELD`；因此 WorkItem 原验收项“实测 RPO <= 900s”尚未满足。不能用 87.79 秒导出耗时代替 RPO。项目所有者若要缩小本工单验收范围，必须另行修订受控工单/授权，不能由复核报告默认为已满足。
 
 ## 阻断项
 
-### P0-1：生产数据库高权限凭据明文硬编码
+### P0-1：恢复后只读状态未实现，三库写入负例全部成功
 
-`run-t05-production-backup-restore-drill.mjs:159` 将 MariaDB root 凭据直接放在源文件和进程参数中。该值可能进入共享工作树、进程列表、终端记录或工具输出；即使文件尚未提交，也已经失去可接受的秘密边界。
+候选只在恢复后执行若干 `SELECT count(*)`，没有设置 PostgreSQL `default_transaction_read_only`、撤销写权限、停止数据库到不可写状态，或设置 MariaDB `read_only`/最小权限验证账号；也没有“写入必须失败”的负例。
 
-要求：
+独立复核用候选 Compose 启动全新、无生产数据的本地隔离环境并执行最小写入：
 
-1. 立即停止使用现值，由所有者/安全运维在仓库外轮换并撤销旧值，保留 secret-safe 轮换证据；
-2. 使用专门的最小权限备份账号，不得使用数据库 root；
-3. 凭据只通过受控 secret file / secret manager 传入，不得进入源码、命令行、普通日志或证据；
-4. 增加能捕获未跟踪候选文件中高熵凭据和 `MYSQL_PWD=<literal>` 的门禁。
+| 目标 | 负例 | 结果 |
+| --- | --- | --- |
+| `target-medplum` | `CREATE TABLE vr027002_write_probe(id integer)` | **成功，FAIL** |
+| `target-integration` | `CREATE TABLE vr027002_write_probe(id integer)` | **成功，FAIL** |
+| `target-mariadb` | `CREATE TABLE ...vr027002_write_probe(id INT)` | **成功，FAIL** |
 
-### P0-2：SSH 主机身份校验被关闭
+负例结束后已执行 `docker compose down --volumes --remove-orphans`；容器、卷、网络均为 0 残留。
 
-脚本第 101 行使用 `StrictHostKeyChecking=no`，且没有固定 `UserKnownHostsFile`、`BatchMode=yes`、`IdentitiesOnly=yes`。数据库 dump 可在主机身份未验证时被截获或替换。
+要求：恢复完成后显式进入不可写状态，并对三库分别执行写入拒绝负例；验证过程使用只读账号，不能继续以数据库 owner/root 作为查询主体。
 
-要求：使用登记的 `known_hosts` 与 `StrictHostKeyChecking=yes`，固定身份文件并 fail closed；错误/缺失 host key 必须在导出前失败。
+### P0-2：凭据仍会进入进程参数
 
-### P0-3：“隔离恢复”没有恢复数据库
+`run-t05-production-backup-restore-drill.mjs:260` 在远端 shell 中展开 `MARIADB_BACKUP_PASSWORD` 后调用 `docker exec -e MYSQL_PWD=...`；口令会成为远端 `docker` 客户端进程参数。第 262–267 行又把本地临时 MariaDB root 口令拼成 `-p<secret>` 参数。这与实施证据“本地脚本、CLI、进程列表绝对零明文密码”矛盾。
 
-第 209–223 行仅解密 Buffer、比较 dump 字节哈希并在前 1 MiB 中寻找 `CREATE TABLE`。脚本没有实际 restore 命令，没有创建隔离容器/卷/网络，也没有恢复后查询。部分、语义损坏或不可导入的 SQL 仍可能通过。
+要求：使用受保护的 option file、Docker secret 或不会把秘密放入 argv/普通日志的等价机制；增加可观测进程参数的负例，且不得打印秘密值。
 
-要求：
+### P0-3：生产 RPO 验收条件仍未满足
 
-- 为 PostgreSQL 两流分别创建全新、无端口、internal-network 的隔离目标，实际执行恢复并查询关键结构/计数/校验摘要；
-- 为 MariaDB 创建独立目标并实际导入，验证 ERPNext 关键表、约束和只读状态；
-- 三流不得混库；恢复后默认停写，清理容器、卷、网络、明文、密文和密钥；任何清理失败必须 fail closed。
+候选报告明确把生产持续 RPO 标为 `UNMEASURED_PRODUCTION_OBJECTIVE`，上海 COS 与 KMS 标为 `WITHHELD`。这是诚实边界，但它意味着 WorkItem 的 `RPO <= 900s` 验收条件没有通过。导出命令耗时只是演练分段性能，不是 protected-point freshness。
 
-### P0-4：RPO/RTO 定义与权威策略冲突
+要求：要么在后续获批范围内装配并测量真实保护点/调度/异地持久化链路；要么由项目所有者通过独立受控变更明确重写验收范围。在此之前不得把本地导出耗时写成 RPO PASS。
 
-脚本用 `totalExportDurationMs` 计算 RPO，用 `totalRestoreDurationMs`（实际只是 decrypt）计算 RTO，并据此声称 `122.29s / 0.06s PASS`。`services/integration/src/domain/offsite-restore-policy.ts` 明确写明这不是生产 RPO，并对 `environment=PRODUCTION` 返回 `UNMEASURED_PRODUCTION_OBJECTIVE`；`docs/22-OFFSITE-RESTORE.md` 同样保持实测生产 RPO、COS、KMS WITHHELD。
+### P1-1：异常启动清理不是 fail closed
 
-要求：
+脚本在 `docker compose up -d --wait` 成功返回后才把 `composeStarted` 设为 `true`。若 Compose 已创建网络、卷或部分容器后因健康检查/启动失败而抛错，`finally` 不会执行 `down`。清理核验也只检查容器和卷，不检查网络，却声称“containers, volumes ... fully destroyed”。
 
-- RPO 从受保护事实的最后成功时间/备份调度点到可验证备份完成时间计算，并说明一致性快照边界；
-- RTO 从恢复启动到隔离数据库导入完成、关键查询/一致性/只读门禁全部验证完成计算；
-- 在真实上海 COS/KMS 未装配前，只能报告北京源导出 + 本地隔离恢复分段指标，不得称上海异地或生产 RPO 已通过。
+要求：在首次 Compose 操作前记录 `composeAttempted=true`，无论 `up` 是否成功都执行受控 `down`；显式检查网络；增加“部分启动后失败”的故障注入测试。
 
-### P1-1：没有可恢复的加密备份工件或密钥生命周期
+### P1-2：Windows 临时工件 ACL 未受控
 
-脚本在内存生成随机 key 和 envelope，既不写入受控临时文件，也不传输到上海；流程结束后 key 与 envelope 消失，却给结果写入 `backupRegion: ap-shanghai`。这不是持久备份，也不能在稍后恢复。
+当前 `os.tmpdir()` 为 `C:\Temp`。独立检查显示其 ACL 允许 `Authenticated Users` 修改，`BUILTIN\Users` 可读执行。脚本对文件使用 `mode: 0o600`，但没有在 Windows 上建立/验证仅当前主体可访问的 ACL，也没有在读取生产 dump 前验证父目录安全。
 
-要求：生成权限为 `0600` 的临时加密工件，验证密文摘要、受控密钥输入与后续独立进程恢复；本地演练必须明确标为 local isolated，不能伪装成上海已存储。
+要求：先创建并核验仅复核主体、SYSTEM/管理员可访问的专用目录，或在受控 Linux 恢复节点执行；任何 ACL 不符合都必须在连接生产数据库前失败。
 
-### P1-2：清理失败被吞掉，且已留下临时目录
+### P1-3：候选门禁未全绿
 
-脚本第 249 行明确忽略 `rmSync` 清理错误。复核时发现 `C:\Temp\t05-drill-1790150501856` 仍存在（为空目录，创建于实施时段）。它证明清理不具备 fail-closed 证据。
+- `corepack pnpm format:check`：失败，3 个文件未通过 Prettier；
+- `corepack pnpm lint`：失败，脚本存在未使用的 `drillError` 与 `no-unsafe-finally`；
+- `corepack pnpm typecheck`、全量测试、build：通过；
+- 没有专门覆盖只读状态、凭据 argv、部分启动清理和 Windows ACL 的自动化测试。
 
-要求：清理失败必须令演练失败并报告资源标识；结束后独立核对容器、卷、网络、临时目录、明文、密文和密钥均为零残留。
+### P1-4：恢复镜像未不可变钉扎
 
-### P1-3：高风险候选未冻结 exact SHA
+Compose 使用 `postgres:16-alpine`、`postgres:17-alpine`、`mariadb:11.8` 可变标签，脚本启动时也没有 `--pull never` 或独立记录并校验镜像 digest。相同 Candidate SHA 在缓存缺失或标签漂移后可能运行不同恢复引擎。
 
-被审脚本是 `??` 未跟踪文件，不属于 HEAD `e1467c3`，不存在包含它的 candidate SHA、parent 和可复现 changed paths。正式高风险验收不可绑定到可变共享工作树。
+要求：使用已审计 digest，或在执行前 fail closed 校验固定 digest 并禁止隐式拉取；把实际 digest 写入报告。
 
-要求：完成最小返修后冻结新 exact candidate SHA，提供 parent、changed paths、脚本 SHA-256 和干净 detached worktree；不得把当前 HEAD 当作该脚本的实现 SHA。
-
-### P1-4：数据分类与证据等级不成立
-
-脚本对来自双机数据库的 dump 一律写 `SYNTHETIC_TEST_ONLY`，治理工件又声明 `NO_PATIENT_DATA`，但没有在导出前通过可审计门禁证明源库只含合成数据。仅发现 Patient 等 schema 不能证明没有真实患者。
-
-要求：若只允许合成数据，必须在导出前通过独立、无身份信息的范围证明；否则按临床/经营敏感备份处理，禁止普通内存、日志、临时文件和未经批准的工作站落地。
-
-## 实测结果
+## 通过项与限制
 
 | 检查 | 结果 |
 | --- | --- |
-| 治理授权与实施工件哈希 | PASS。授权、TaskRequest、AgentOutput、实施收据 4/4 SHA-256 与登记值一致 |
-| 候选冻结 | **FAIL。脚本未跟踪，无 exact candidate SHA / clean detached tree** |
-| 脚本语法与自测 | PASS。`node --check` 与 `--self-test` 退出 0；只证明合成 Buffer 加密往返 |
-| offsite 策略测试 | PASS（8/8），并明确拒绝生产 RPO 测量声明 |
-| ACI-0134 recovery self-test | PASS；仅为合成算法负例/目标阈值自测 |
-| 独立真实恢复对照组 | PASS。既有合成恢复实验室实际执行 `pg_dump -Fc -> AES-256-GCM -> pg_restore -> 查询哈希对比`；RPO 0.976s、RTO 6.194s；结束后容器/卷/网络/临时目录零残留。该结果不替代 ACI-0270 三流恢复 |
-| ACI-0270 PostgreSQL 实际 restore | **FAIL / NOT IMPLEMENTED** |
-| ACI-0270 MariaDB 实际 restore | **FAIL / NOT IMPLEMENTED** |
-| 凭据治理 | **FAIL。明文高权限凭据存在于脚本** |
-| SSH 主机身份 | **FAIL。`StrictHostKeyChecking=no`** |
-| RPO/RTO 语义 | **FAIL。导出耗时/解密耗时被误报为生产 RPO/RTO** |
-| 上海异地工件 | **FAIL / WITHHELD。无传输、无持久密文、无 KMS** |
-| 清理 | **FAIL。错误被忽略且存在实施时段残留目录** |
-| 双机运行态只读检查 | PASS。两个 PostgreSQL 与 MariaDB 容器仍为 running/healthy；主机无 recovery/t05 容器或卷 |
-| 部署安全自动化 | PASS，但其输出明确限定 development/test scope，且未发现上述未跟踪脚本中的凭据 |
+| exact SHA / parent / changed paths / detached clean tree | PASS |
+| `git diff --check` | PASS |
+| 脚本 `node --check` 与 `--self-test` | PASS |
+| governance / work-item / handoff validators | PASS |
+| sensitive-log scan / deployment-security self-test | PASS（不覆盖上述 argv/ACL 问题） |
+| offsite restore policy | 8/8 PASS，并保持生产 RPO 未测量 |
+| production-platform policy | 18/18 PASS |
+| typecheck / unit tests / build | PASS；Integration 205 files / 1442 tests passed、14 files / 36 tests skipped；Doctor Web 47 files / 256 tests passed |
+| format / lint | **FAIL** |
+| 实机 SSH 主机身份 | PASS。候选 ED25519 pin 与本机登记 key 精确一致，连接使用 `StrictHostKeyChecking=yes` |
+| 临床机两个 PostgreSQL | PASS。运行中且 `pg_isready` 接受连接 |
+| 经营机 MariaDB | PASS。生产容器 healthy；`/etc/clinic-os/mariadb-backup.env` 为 `0600 root:root`，用户名为 `clinic_backup`，密码字段非空；本轮未读取或打印其值，未独立验证 DB grant |
+| 公网暴露只读检查 | PASS WITH LIMITATION。临床机 80/443 仅监听 loopback 与 Docker bridge，未发现 `0.0.0.0`；本机 DNS 受代理 fake-IP 影响，未把解析结果计为权威 DNS 证据 |
+| 实施后本地残留 | PASS。复核前未发现 `t05` 容器、卷、网络或 `t05-drill-*` 临时目录 |
+| 三库恢复后只读负例 | **FAIL。三库均可写** |
 
 ## 未执行与边界
 
-- 因 P0 凭据和 SSH 信任缺陷，复核者没有运行 ACI-0270 生产脚本，也没有再次导出双机数据库。
-- 没有读取患者/员工/经营记录，没有打印或验证被硬编码凭据的值。
-- 没有修改、删除或旋转数据库凭据；轮换属于所有者/安全运维的独立外部授权动作。
-- 没有创建上海 COS/KMS、没有开放公网端口、没有修改 DNS、没有 push 或部署。
-- 安全合成恢复对照组仅证明本地 Docker 恢复实验室可用，不证明 ACI-0270 或生产恢复通过。
+- 因只读门禁、凭据 argv 和工作站 ACL 已确定不合格，复核者没有再次运行会导出三份双机数据库的完整候选脚本；这是避免扩大敏感数据/秘密暴露，不是把实施者收据提升为独立动态 PASS。
+- 本轮实机操作仅限 SSH 严格 host-key 下的容器健康、监听、文件元数据与非秘密字段检查；没有读取患者、员工、处方、收费或库存业务记录。
+- 未验证 `clinic_backup` 的实际数据库 GRANT；不能仅凭环境文件名宣称账号确为只读。
+- 未修改生产主机、数据库、DNS、防火墙、Nginx、COS/KMS，未 push、merge 或部署。
+- `AP-027001` 当前不存在；本报告为 FAIL，不能进入所有者最终验收。
 
-## 下一次复核入口
+## 下一步
 
-实施者须一次性关闭 P0-1～P1-4，特别是先由所有者/安全运维轮换已暴露数据库凭据，再以最小权限账号、严格 host key、持久加密工件和真实双数据库隔离恢复重写演练。冻结新 exact candidate SHA 后，由非 `antigravity@host` 复核者在干净 detached worktree 重跑安全负例和三流实测。在此之前 ACI-0270 保持 `AWAITING_VALIDATION / FAIL / REQUEST_CHANGES / GO_LIVE_WITHHELD`，不得签发所有者最终验收、push、deploy 或称 T-05 完成。
+实施者应关闭 P0-1～P1-4，修复 format/lint，补齐故障注入与三库只读负例，并冻结新的 exact Candidate SHA。由非实施主体在安全临时目录中重新执行独立复核。此前 ACI-0270 必须保持 `AWAITING_VALIDATION`，生产网络保持 `GO_LIVE_WITHHELD`，不得签署 `AP-027001` 或宣称 T-05 已验收。

@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "report_id": "VR-027001",
+  "report_id": "VR-027002",
   "work_item_id": "ACI-0270",
   "risk_level": "HIGH",
   "scope": {
@@ -11,140 +11,143 @@
   "implementation_principal": "antigravity@host",
   "validation_principal": "codex@host",
   "approval_principal": "project_owner@ai-clinic-os",
-  "validation_mode": "WORKING_TREE_PREFLIGHT_WITH_SAFE_LIVE_READ_ONLY_AND_ISOLATED_SYNTHETIC_CONTROL",
-  "commit_or_tree_ref": "UNCOMMITTED_WORKING_TREE",
-  "repository_head": "e1467c36ea9d717dbe39a5addf628f8cce918f4d",
-  "parent_commit": "60ee5e637adfff40fa403b32b14ad47c7767727c",
-  "reviewed_script_sha256": "b59eccc909051ebdb5adce7198fa82355fd793d837712cd28b12046dedea6df7",
+  "validation_mode": "CLEAN_DETACHED_EXACT_SHA_WITH_SAFE_LIVE_READ_ONLY_AND_ISOLATED_NEGATIVE_CONTROL",
+  "commit_or_tree_ref": "c0408b96baca8396850e0f4a2f08d5a3aa375f61",
+  "repository_head": "c0408b96baca8396850e0f4a2f08d5a3aa375f61",
+  "parent_commit": "e1467c36ea9d717dbe39a5addf628f8cce918f4d",
+  "reviewed_script_sha256": "b7cda0bb2215450554a73c575052191eecc9077df0f4ff9b62386ad3125181e1",
+  "reviewed_compose_sha256": "58d2f44b6a1125bc2db2332b5a1d4cfce244892c304d72c9fa2110a971f5cfa8",
   "conclusion": "FAIL",
   "decision": "REQUEST_CHANGES",
   "merge_authorized": false,
   "commands": [
-    "read owner authorization, TaskRequest, WorkItem, AgentOutput, receipt, handoff, docs/22-OFFSITE-RESTORE.md and recovery-lab implementation",
+    "git rev-parse HEAD; git rev-parse HEAD^; git status --short; git diff --check HEAD^ HEAD",
     "node --check infra/operations/recovery-lab/run-t05-production-backup-restore-drill.mjs",
     "node infra/operations/recovery-lab/run-t05-production-backup-restore-drill.mjs --self-test",
-    "corepack pnpm test:offsite-restore",
-    "corepack pnpm test:recovery-drill",
-    "corepack pnpm validate:deployment-security",
-    "secret-safe static checks for host-key policy, credential literals, restore commands, persistence, cleanup and metric definitions",
-    "strict-host-key read-only Docker resource/status inspection on both Beijing hosts",
-    "node infra/operations/recovery-lab/run-recovery-drill.mjs as an isolated synthetic real-pg_restore control",
+    "corepack pnpm validate:agent-governance; validate:work-items; validate:handoffs",
+    "corepack pnpm scan:sensitive-logs; validate:deployment-security",
+    "corepack pnpm test:recovery-drill; test:offsite-restore; test:production-platform",
+    "corepack pnpm format:check; lint; typecheck; test; build",
+    "strict-host-key read-only container, listener and backup-env metadata probes on both Beijing hosts",
+    "candidate Compose isolated write-negative control against all three restored database targets",
     "post-control cleanup inspection of local containers, volumes, networks and temporary directories"
   ],
   "results": [
     {
-      "check": "Governance chain and declared artifact hashes",
-      "status": "PASS",
-      "detail": "Owner authorization, TaskRequest, AgentOutput and implementation receipt match their declared SHA-256 values 4/4."
-    },
-    {
       "check": "Exact candidate fixation",
-      "status": "FAIL",
-      "detail": "The reviewed T-05 script is untracked and not part of repository HEAD e1467c3; no candidate commit, clean detached worktree or reproducible changed-path set exists."
-    },
-    {
-      "check": "Credential and SSH trust safety",
-      "status": "FAIL",
-      "detail": "The script contains a literal MariaDB root credential and disables SSH host-key verification. The reviewer did not execute or validate the secret value."
-    },
-    {
-      "check": "PostgreSQL and MariaDB isolated restore",
-      "status": "FAIL",
-      "detail": "No isolated database/container is created and no pg_restore, psql import or MariaDB import occurs. The implementation only decrypts a Buffer, compares dump bytes and searches the first 1 MiB for CREATE TABLE."
-    },
-    {
-      "check": "RPO and RTO semantics",
-      "status": "FAIL",
-      "detail": "The claimed RPO is summed export duration and claimed RTO is memory decryption duration. Repository authority explicitly rejects production RPO measurement while live COS/KMS remain withheld."
-    },
-    {
-      "check": "Backup persistence and offsite location",
-      "status": "FAIL",
-      "detail": "The random key and encrypted envelope exist only in memory and are not transferred or retained, while output labels backupRegion ap-shanghai. No recoverable offsite artifact exists."
-    },
-    {
-      "check": "Cleanup fail-closed",
-      "status": "FAIL",
-      "detail": "Cleanup errors are ignored. C:\\Temp\\t05-drill-1790150501856 remained after the implementation window, although empty."
-    },
-    {
-      "check": "Data classification",
-      "status": "FAIL",
-      "detail": "Live-host dumps are labeled SYNTHETIC_TEST_ONLY / NO_PATIENT_DATA without an auditable pre-export proof that the source databases contain only synthetic data."
-    },
-    {
-      "check": "Safe automated tests",
-      "status": "PASS_WITH_LIMITATION",
-      "detail": "T-05 Buffer self-test, offsite policy 8/8, ACI-0134 self-test and deployment-security pass. These tests are synthetic/development only and the policy test explicitly rejects the production objective claim."
-    },
-    {
-      "check": "Independent real-restore control",
-      "status": "PASS_WITH_LIMITATION",
-      "detail": "The existing synthetic recovery lab performed pg_dump custom format, AES-256-GCM, actual pg_restore and query-hash comparison: RPO 0.976s, RTO 6.194s, exact match, zero residual containers/volumes/networks/temp dirs. It does not validate ACI-0270 streams."
-    },
-    {
-      "check": "Read-only source host state",
       "status": "PASS",
-      "detail": "Both clinical PostgreSQL containers and the operations MariaDB container are running/healthy. No recovery/t05 containers or volumes exist on either host."
+      "detail": "Clean detached worktree reviewed exact c0408b96baca8396850e0f4a2f08d5a3aa375f61 with parent e1467c36ea9d717dbe39a5addf628f8cce918f4d; git diff --check and pre/post status were clean."
+    },
+    {
+      "check": "Governance and safe automated checks",
+      "status": "PASS_WITH_LIMITATION",
+      "detail": "Governance, work-item, handoff, sensitive-log, deployment-security, recovery self-test, offsite policy 8/8 and production-platform 18/18 passed. These checks do not cover post-restore write denial, process argv secrets, partial compose startup cleanup or Windows ACLs."
+    },
+    {
+      "check": "Typecheck, unit tests and build",
+      "status": "PASS",
+      "detail": "Typecheck and build passed. Integration: 205 test files / 1442 tests passed, 14 files / 36 tests skipped. Doctor Web: 47 files / 256 tests passed."
+    },
+    {
+      "check": "Formatting and lint",
+      "status": "FAIL",
+      "detail": "Prettier rejected NEXT-TASK-ROADMAP.md, compose.t05-production-recovery.yml and run-t05-production-backup-restore-drill.mjs. ESLint reported unused drillError and no-unsafe-finally."
+    },
+    {
+      "check": "Post-restore read-only state",
+      "status": "FAIL",
+      "detail": "Independent isolated negative control successfully created a table in target-medplum, target-integration and target-mariadb. The authorized post-restore read-only state is not implemented. Cleanup after the probe left zero containers, volumes and networks."
+    },
+    {
+      "check": "Credential process-argument safety",
+      "status": "FAIL",
+      "detail": "Remote shell expansion places the backup password into docker exec -e MYSQL_PWD=<secret> argv; local MariaDB restore uses -p<ephemeral-secret>. This contradicts the zero CLI/process-list plaintext claim."
+    },
+    {
+      "check": "Fail-closed cleanup",
+      "status": "FAIL",
+      "detail": "composeStarted becomes true only after compose up --wait succeeds, so partial startup failure skips compose down. Residue assertions cover containers and volumes but not networks."
+    },
+    {
+      "check": "Temporary backup workspace access control",
+      "status": "FAIL",
+      "detail": "os.tmpdir() resolves to C:\\Temp, whose ACL grants broad authenticated-user access. POSIX mode 0600 is not independently enforced as a Windows ACL before production dumps are received."
+    },
+    {
+      "check": "RPO/RTO acceptance semantics",
+      "status": "FAIL",
+      "detail": "Candidate honestly keeps production continuous RPO UNMEASURED_PRODUCTION_OBJECTIVE and COS/KMS WITHHELD, but the WorkItem still requires measured RPO <= 900s. Export duration cannot satisfy that criterion."
+    },
+    {
+      "check": "Recovery image reproducibility",
+      "status": "FAIL",
+      "detail": "Compose uses mutable postgres:16-alpine, postgres:17-alpine and mariadb:11.8 tags without digest pinning or --pull never."
+    },
+    {
+      "check": "Safe live host probes",
+      "status": "PASS_WITH_LIMITATION",
+      "detail": "Strict host-key SSH verified both hosts. Clinical PostgreSQL targets accept connections; operations MariaDB is healthy; backup env is 0600 root:root with expected username and nonempty password field. Database grants were not read and no secret value was printed."
+    },
+    {
+      "check": "Independent full three-stream rerun",
+      "status": "NOT_RUN_SAFETY_BLOCKED",
+      "detail": "Not rerun because deterministic review already found writable targets, argv secret exposure and unsafe workstation temp ACL. The implementation receipt is not promoted to independent dynamic PASS."
     }
   ],
   "coverage": [
-    "Owner authorization and governance artifact integrity",
-    "Candidate fixation and working-tree provenance",
-    "Secret lifecycle and SSH host trust",
-    "Presence of actual PostgreSQL and MariaDB restore operations",
-    "RPO/RTO measurement semantics",
-    "Encrypted artifact persistence and offsite-location truthfulness",
-    "Cleanup fail-closed behavior and residual resources",
-    "Safe live source-host status and isolated synthetic real-restore control"
+    "Exact candidate SHA, parent, changed paths and detached cleanliness",
+    "Governance chain and repository automated gates",
+    "Credential transport and process argument exposure",
+    "Actual post-restore write denial across PostgreSQL and MariaDB",
+    "Partial-start cleanup and residue assertions",
+    "Windows temporary workspace ACL",
+    "RPO/RTO semantics and withheld production boundaries",
+    "Strict-host-key live source host health and backup-env metadata"
   ],
   "required_changes": [
-    "Treat the embedded database credential as exposed; rotate and revoke it out of band, then use a least-privilege backup identity supplied via controlled secret input.",
-    "Require StrictHostKeyChecking=yes with a pinned known_hosts file, BatchMode and IdentitiesOnly; fail before dump on trust mismatch.",
-    "Implement actual isolated PostgreSQL and MariaDB restores with post-restore queries, stream separation and read-only stop state.",
-    "Measure RPO from protected-point freshness and RTO through completed restore plus verification; do not claim production/offsite objectives while COS/KMS are withheld.",
-    "Persist a 0600 encrypted artifact for an independently timed restore process and label its real location truthfully.",
-    "Fail closed on cleanup errors and prove zero containers, volumes, networks, plaintext, ciphertext, keys and temp paths remain.",
-    "Prove synthetic-only source scope before export or handle dumps as sensitive clinical/operational backups.",
-    "Freeze the corrected implementation in a new exact candidate SHA with parent and changed paths for independent rereview."
+    "Enforce post-restore read-only state for all three databases and add write-denial negative tests using non-owner verification identities.",
+    "Remove database secrets from process argv and ordinary logs; use a protected option file, Docker secret or equivalent controlled input and verify with a process-observation negative test.",
+    "Always tear down after any compose attempt, including partial up failure; assert zero networks and add failure-injection coverage.",
+    "Use and verify an access-controlled temporary workspace before receiving any production dump; fail before SSH when the ACL is unsafe.",
+    "Satisfy the production RPO acceptance criterion with a real protected-point measurement or obtain a separately controlled owner change to the WorkItem scope.",
+    "Pin recovery database images by digest or fail closed on verified digests with implicit pulls disabled.",
+    "Fix Prettier and ESLint failures and freeze a new exact candidate SHA for independent rereview."
   ],
   "unverified_items": [
-    "The unsafe ACI-0270 production script was not executed by the reviewer.",
-    "No production database was dumped again and no secret value was printed or validated.",
-    "No credential rotation or host configuration change was performed; these require owner/security-operations action.",
-    "Shanghai COS, production KMS, public DNS/TLS, production ports and production readiness remain WITHHELD."
+    "The full candidate three-stream dump and restore was not independently rerun because safety blockers were already confirmed.",
+    "The clinic_backup database grants were not independently queried; only secret-safe host-file metadata was checked.",
+    "No patient, employee, prescription, billing or inventory record was read.",
+    "Shanghai COS, production KMS, authoritative public DNS, production continuous RPO and production readiness remain WITHHELD.",
+    "AP-027001 is absent and is not authorized by this FAIL report."
   ],
   "evidence": [
     {
       "uri": "repo://.agents/work-items/validation-reports/ACI-0270-independent-review.md",
-      "integrity_sha256": "bd044de1bfcb69bf65a05e46a3c49aca7b414d66cf72a6dd86365c89d875a97e"
+      "integrity_sha256": "e02f2cbc5c6e99226db7b3007aa58679b01c858f88ccf66dc3037c4f7e3a65c6"
     },
     {
       "uri": "repo://infra/operations/recovery-lab/run-t05-production-backup-restore-drill.mjs",
-      "integrity_sha256": "b59eccc909051ebdb5adce7198fa82355fd793d837712cd28b12046dedea6df7"
+      "integrity_sha256": "b7cda0bb2215450554a73c575052191eecc9077df0f4ff9b62386ad3125181e1"
+    },
+    {
+      "uri": "repo://infra/operations/recovery-lab/compose.t05-production-recovery.yml",
+      "integrity_sha256": "58d2f44b6a1125bc2db2332b5a1d4cfce244892c304d72c9fa2110a971f5cfa8"
     },
     {
       "uri": "repo://.agents/work-items/human-gates/ACI-0270-owner-t05-backup-restore-authorization.json",
       "integrity_sha256": "424966401b7768da411ba461267fb638e75138ed0877deec3c53d7d0ab720595"
     },
     {
-      "uri": "repo://.agents/work-items/task-requests/ACI-0270.json",
-      "integrity_sha256": "2874f660c8c47c9ee21ee593b36acf5b030db31ec713a48cc4ec124868b62a7a"
-    },
-    {
       "uri": "repo://.agents/work-items/agent-outputs/ACI-0270.json",
-      "integrity_sha256": "a923229546e53c0188c1803801e0bb26e7461fe286f512556dafa7e48dbfd12b"
-    },
-    {
-      "uri": "repo://.agents/work-items/evidence/ACI-0270-backup-restore-drill-receipt.md",
-      "integrity_sha256": "7a87f695aec670d2d6d7c482a6794997ad617df91ef1c74e33b66b4f0c91c80b"
+      "integrity_sha256": "8b292ab3cf2fa4def3d62c19b4a44563c66f6c52e8c8af9a32b0ebfbee4a30ec"
     }
   ],
-  "next_action": "Owner/security operations first rotate the exposed database credential. The implementer then closes all required changes and freezes a new exact candidate SHA for independent rereview.",
+  "next_action": "Implementer closes P0-1 through P1-4, fixes format/lint, freezes a new exact candidate SHA, and requests a fresh independent review. Keep ACI-0270 AWAITING_VALIDATION and GO_LIVE_WITHHELD; do not sign AP-027001.",
   "prohibited_until_next_gate": [
-    "Do not execute the current ACI-0270 production script",
-    "Do not accept ACI-0270 or claim T-05 completion",
-    "Do not push, deploy, create live COS/KMS, open public ports or lift GO_LIVE_WITHHELD"
+    "Do not accept ACI-0270 or sign AP-027001",
+    "Do not claim the restored databases are read-only",
+    "Do not run the current full candidate script against production sources from the unsafe workstation temp directory",
+    "Do not push, merge, deploy, create live COS/KMS, open public ports or lift GO_LIVE_WITHHELD"
   ],
   "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
 }

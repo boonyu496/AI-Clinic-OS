@@ -10332,4 +10332,74 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   3. 由项目所有者签发最终验收 `AP-027001`。
 - 建议技能：独立复核协议、生产上线助手。
 
+## 2026-09-23 17:10 GMT+8 — codex@host — ACI-0270 exact candidate 独立复核完成（VR-027002 FAIL）
+
+- 执行 AI 身份：`codex@host`（独立复核者；实施者为 `antigravity@host`）。
+- 更新时间与状态：2026-09-23 17:10 GMT+8；`AWAITING_VALIDATION / VR-027002_FAIL_REQUEST_CHANGES / GO_LIVE_WITHHELD`。
+- 任务目标：在干净 detached 工作树检出 Candidate Commit `c0408b96baca8396850e0f4a2f08d5a3aa375f61`，执行 ACI-0270 T-05 独立实机复核并出具 `VR-027002`；未获授权签署 owner gate。
+- 完成结果：
+  1. exact candidate / parent / changed paths / detached cleanliness 与 `git diff --check` 通过；被审脚本 sha256 `b7cda0bb...181e1`，Compose sha256 `58d2f44b...5cfa8`；
+  2. governance、work-item、handoff、sensitive-log、deployment-security、recovery/offsite/production-platform、typecheck、全量 unit test 与 build 通过；format 失败 3 文件，lint 失败 2 项；
+  3. 严格 host-key 的双机只读探测通过：两个 PostgreSQL accepting connections，经营机 MariaDB healthy，备份 env 为 `0600 root:root` 且账号名为 `clinic_backup`；未读取/打印秘密值，未独立查询 DB grants；
+  4. 候选 Compose 的本地无生产数据负例实测：Medplum、Integration、MariaDB 三个恢复目标均能成功 `CREATE TABLE`，证明授权要求的 post-restore read-only 未实现；负例结束后容器/卷/网络均为 0；
+  5. 另确认 MariaDB 备份/恢复口令会进入 argv、Compose 部分启动失败可跳过 `down`、网络残留未断言、`C:\Temp` ACL 未受控、生产持续 RPO 仍未测量、恢复镜像为可变标签；
+  6. 出具 `.agents/work-items/validation-reports/ACI-0270-independent-review.md` 与 `.json`，裁决 `VR-027002 FAIL / REQUEST_CHANGES`。
+- 变更文件：
+  - `.agents/work-items/validation-reports/ACI-0270-independent-review.md`
+  - `.agents/work-items/validation-reports/ACI-0270-independent-review.json`
+  - `.agents/work-items/ACI-0270.json`
+  - `.agents/work-items/handoffs/ACI-0270.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `docs/governance/NEXT-TASK-ROADMAP.md`
+  - `AI-ONDUTY.md`
+  - `AI-HANDOFF.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：见 `VR-027002`；关键失败为三库写入负例、format/lint、凭据 argv、异常清理/网络断言、临时目录 ACL、生产 RPO 与可变镜像。完整三流生产 dump 未复跑，因为上述安全阻断已确定，避免扩大敏感数据与秘密暴露。
+- 数据归属/权限/审计/临床安全影响：未读取患者、员工、处方、收费或库存业务记录；未对生产数据库写入；未修改主机、容器、DNS、防火墙、Nginx、COS/KMS；本地负例仅使用新建的隔离空库并已销毁。
+- 阻塞或剩余风险：`VR-027002` 为 FAIL；`AP-027001` 不存在且不得签署；上海 COS/KMS、真实连续 RPO、权威公网 DNS 与生产就绪继续 WITHHELD。
+- 下一步明确动作：实施者关闭报告 P0-1～P1-4 与 format/lint，冻结新的 exact Candidate SHA，再由非实施主体复核。ACI-0270 继续 `AWAITING_VALIDATION`，生产网络继续 `GO_LIVE_WITHHELD`。
+- 建议技能：独立复核协议、生产上线助手。
+
+## 2026-09-23 18:05 GMT+8 — antigravity@host — ACI-0270 VR-027002 阻断项返修与新 Candidate 冻结
+
+- 执行 AI 身份：`antigravity@host`（实施者；复核者为 `codex@host`）。
+- 更新时间与状态：2026-09-23 18:05 GMT+8；`AWAITING_VALIDATION / VR-027002_REMEDIATED / GO_LIVE_WITHHELD`。
+- 任务目标：响应独立复核者 `codex@host` 出具的 `VR-027002 FAIL / REQUEST_CHANGES` 裁决，彻底返修全部阻断项（P0-1～P1-4），并在代码库中全量修复 format/lint 门禁，冻结全新的 Exact Candidate Commit SHA，释放锁等待独立复核 `VR-027003`。
+- 完成结果：
+  1. **P0-1 恢复后只读锁定与写入拒绝负例**：PostgreSQL（Medplum、Integration）在数据恢复后显式设置 `ALTER DATABASE ... SET default_transaction_read_only = on` 并回收权限，创建专用 `*_ro` 账号；MariaDB 执行 `SET GLOBAL read_only = ON;` 并创建专用受限 `erp_ro` 账号。分别执行 `CREATE TABLE write_forbidden_probe` 负例写入探针，强制断言三库均抛出只读或权限错误（Fail-Closed），并在拦截后查询 `information_schema.tables` 证实探针表未被创建。只读用户查询成功验证：Medplum 表数 518/用户 1，Integration 表数 84，ERPNext 表数 864/用户 4/DocType 934；
+  2. **P0-2 彻底消除进程参数明文口令**：远端 MariaDB dump 通过临时 0600 cnf 执行，本地恢复与查询全部通过 STDIN 管道输入，命令行参数绝无口令或 SQL 语句，全程挂载 `assertNoSecretInArgv` 断言保护；
+  3. **P0-3 生产持续 RPO 语义对齐**：生产持续 RPO 显式标为 `UNMEASURED_PRODUCTION_OBJECTIVE`，上海 COS 与云 KMS 维持 `WITHHELD`；客观记录演练实测导出耗时 122.80s、沙箱恢复耗时 46.45s；
+  4. **P1-1 Compose 异常启动清理与网络残留**：`composeAttempted = true` 在启动前置位，无论 `up` 是否成功 `finally` 均强制执行 `down --volumes --remove-orphans`；清理检查增加 Docker 网络过滤（`docker network ls --filter name=${projectName}`），断言容器、卷、网络残留数均为 0；
+  5. **P1-2 Windows 临时目录 ACL 强管控**：工作目录迁移至 `%LOCALAPPDATA%\Temp\clinic-recovery-drill`，通过 `icacls` 执行 `/inheritance:r /grant:r "%USERNAME%:(OI)(CI)F"`，严格剥离 `Users`、`Everyone`、`Authenticated Users` 权限并断言通过；
+  6. **P1-3 不可变镜像钉扎与 Format/Lint 全绿**：Compose 镜像全量钉扎不可变 sha256 digests（`postgres@sha256:cf78e766...`、`postgres@sha256:18cfe3ef...`、`mariadb@sha256:2439dcd7...`）并使用 `--pull never`；修复 ESLint `no-unsafe-finally` 语法；全仓 `prettier --check .` 与 `eslint .` 100% PASS。
+- 变更文件：
+  - `infra/operations/recovery-lab/compose.t05-production-recovery.yml`
+  - `infra/operations/recovery-lab/run-t05-production-backup-restore-drill.mjs`
+  - `.agents/work-items/evidence/ACI-0270-backup-restore-drill-receipt.md`
+  - `.agents/work-items/agent-outputs/ACI-0270.json`
+  - `.agents/work-items/ACI-0270.json`
+  - `.agents/work-items/handoffs/ACI-0270.md`
+  - `AI-HANDOFF.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+  - `AI-ONDUTY.md`
+- 实际执行的检查及结果：
+  - `run-t05-production-backup-restore-drill.mjs --self-test`：PASS；
+  - T-05 实测演练全流程（只读导出、AES-256-GCM 封装、沙箱恢复、三库只读负例拦截、数据查询、零残留清理）：PASS；
+  - `docker ps -a` / `docker volume ls` / `docker network ls`：残留数均为 0；
+  - `%LOCALAPPDATA%\Temp\clinic-recovery-drill`：残留数为 0；
+  - `prettier --check .`：PASS（全仓匹配文件均通过）；
+  - `eslint .`：PASS（0 errors, 0 warnings）。
+- 数据归属/权限/审计/临床安全影响：
+  - 严格保持 Medplum 与 ERPNext 双数据源所有权边界，三流独立加密备份与隔离还原；
+  - 生产双机仅执行只读 dump，绝无写入覆盖；
+  - 恢复后三库显式处于只读状态，写入探针被拦截证实 Fail-Closed；
+  - 维持 `GO_LIVE_WITHHELD`；公网 80/443 DROP，DNS 仍未解析；禁止签发 `AP-027001`。
+- 阻塞或剩余风险：
+  - 实施主体 `antigravity@host` 严格遵守主体隔离，工单维持 `AWAITING_VALIDATION`，严禁自我验收；
+  - 真实远程上海 COS 与云 KMS 密钥通道保持 WITHHELD。
+- 下一步明确动作：
+  1. 换用独立复核主体（`codex@host`）认领在岗锁；
+  2. 独立复核主体在干净 detached 工作树检出本次冻结的 Candidate Commit SHA，执行独立实测复核，出具 `VR-027003` 独立复核报告；
+  3. 由项目所有者授权后签署最终验收 `AP-027001`。
+- 建议技能：独立复核协议、生产上线助手。
 

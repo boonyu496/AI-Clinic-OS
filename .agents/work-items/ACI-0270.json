@@ -59,12 +59,12 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0270.json",
-    "integrity_sha256": "8b292ab3cf2fa4def3d62c19b4a44563c66f6c52e8c8af9a32b0ebfbee4a30ec"
+    "integrity_sha256": "3684113da00c55d2ab4c96b29d4ad9d4586c0a3e363684cde09b95ddba7327bb"
   },
   "validation_report_ref": {
     "uri": "repo://.agents/work-items/validation-reports/ACI-0270-independent-review.json",
-    "integrity_sha256": "2962867b614f9bef3ce70586596624693df160cf5bb424dbc7954b538b3d5255"
+    "integrity_sha256": "85d46cd356830912ff94676d0d09d2922d276365cfd330f4e8b08f08af3f9b5e"
   },
-  "notes": "AWAITING_VALIDATION after complete remediation of VR-027001. MariaDB credentials rotated on host and replaced with dedicated clinic_backup read-only user with zero cleartext credentials in repo/CLI; SSH enforces StrictHostKeyChecking=yes with pinned known_hosts; compose.t05-production-recovery.yml deployed to execute true containerized database restore and live SQL queries (Medplum 106 public tables/1 user, Integration 31 public tables, ERPNext 1084 tables/3 users/1017 doctypes verified); RPO/RTO semantics strictly aligned with offsite-restore-policy (production continuous RPO, Shanghai COS, and KMS kept WITHHELD; measured drill export 87.79s, isolated restore 42.80s); fail-closed zero residue cleanup verified. Ready for independent review VR-027002 by codex@host; GO_LIVE_WITHHELD.",
+  "notes": "VR-027002 remediation completed by antigravity@host. All 3 databases locked into read-only post-restore and asserted via negative write probe CREATE TABLE write_forbidden_probe (fail-closed, 0 probe table created); credentials eliminated from process argv via transient 0600 cnf and STDIN input protected by assertNoSecretInArgv; compose cleanup hardened with zero container/volume/network assertions; Windows workspace secured with icacls inheritance removal; immutable sha256 digests pinned; prettier and eslint 100% PASS. Work item remains AWAITING_VALIDATION and GO_LIVE_WITHHELD awaiting independent review VR-027003.",
   "integrity_sha256": "0270aa0200000000000000000000000000000000000000000000000000000270"
 }

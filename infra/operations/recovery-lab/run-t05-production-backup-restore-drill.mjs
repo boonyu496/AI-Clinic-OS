@@ -47,6 +47,23 @@ function sha256(value) {
   return createHash("sha256").update(value).digest("hex");
 }
 
+export function assertNoSecretInArgv(args, forbiddenPatterns = []) {
+  const joined = args.join(" ");
+  invariant(
+    !/(?:^|\s)-p\S+/.test(joined) &&
+      !/(?:^|\s)--password(?:=|\s)/i.test(joined),
+    `Prohibited credential found in command arguments: ${joined}`,
+  );
+  for (const pattern of forbiddenPatterns) {
+    if (pattern && pattern.length > 6) {
+      invariant(
+        !joined.includes(pattern),
+        "Secret pattern detected in command argument list",
+      );
+    }
+  }
+}
+
 export function encryptBackup(plaintext, key, iv = randomBytes(12)) {
   const cipher = createCipheriv("aes-256-gcm", key, iv);
   const ciphertext = Buffer.concat([cipher.update(plaintext), cipher.final()]);
@@ -74,16 +91,19 @@ export function assessDrillObjectives({ exportDurationMs, restoreDurationMs }) {
     baselineComparison: {
       rpoThresholdSeconds: POLICY.recoveryObjectives.criticalDataRpoSeconds,
       rtoThresholdSeconds: POLICY.recoveryObjectives.coreClinicalRtoSeconds,
-      withinRpoThreshold: exportSeconds <= POLICY.recoveryObjectives.criticalDataRpoSeconds,
-      withinRtoThreshold: restoreSeconds <= POLICY.recoveryObjectives.coreClinicalRtoSeconds,
+      exportWithinRpoTarget:
+        exportSeconds <= POLICY.recoveryObjectives.criticalDataRpoSeconds,
+      restoreWithinRtoTarget:
+        restoreSeconds <= POLICY.recoveryObjectives.coreClinicalRtoSeconds,
     },
-    productionRpoStatus: "UNMEASURED_PRODUCTION_OBJECTIVE",
+    productionContinuousRpo: "UNMEASURED_PRODUCTION_OBJECTIVE",
     offsiteStorageStatus: "WITHHELD",
     kmsLifecycleStatus: "WITHHELD",
   };
 }
 
 function runCommand(command, args, options = {}) {
+  assertNoSecretInArgv(args, options.forbiddenSecrets ?? []);
   const result = spawnSync(command, args, {
     cwd: ROOT,
     env: options.env ?? process.env,
@@ -100,8 +120,14 @@ function runCommand(command, args, options = {}) {
     const stdout = Buffer.isBuffer(result.stdout)
       ? result.stdout.toString("utf8")
       : (result.stdout ?? "");
-    const detail = result.error?.message ?? stderr.trim() ?? stdout.trim() ?? "unknown error";
-    throw new Error(`${command} ${args.slice(0, 5).join(" ")} failed: ${detail}`);
+    const detail =
+      result.error?.message ??
+      stderr.trim() ??
+      stdout.trim() ??
+      "unknown error";
+    throw new Error(
+      `${command} ${args.slice(0, 5).join(" ")} failed: ${detail}`,
+    );
   }
   return result.stdout;
 }
@@ -139,6 +165,57 @@ function runRemoteSshCommand(host, keyPath, knownHostsPath, command) {
   });
 }
 
+function setupSecureWorkspace(drillStartTime, suffix) {
+  const baseTempDir = process.env.LOCALAPPDATA
+    ? path.join(process.env.LOCALAPPDATA, "Temp", "clinic-recovery-drill")
+    : path.join(os.tmpdir(), "clinic-recovery-drill");
+  mkdirSync(baseTempDir, { recursive: true });
+
+  const workDir = path.join(baseTempDir, `t05-${drillStartTime}-${suffix}`);
+  mkdirSync(workDir, { recursive: true, mode: 0o700 });
+
+  if (process.platform === "win32") {
+    // Restrict Windows ACL: remove inherited permissions, grant full access only to current user, SYSTEM and Administrators
+    const username = process.env.USERNAME || "CURRENT_USER";
+    const icaclsRes = spawnSync(
+      "icacls",
+      [
+        workDir,
+        "/inheritance:r",
+        "/grant:r",
+        `${username}:(OI)(CI)F`,
+        "/grant:r",
+        "SYSTEM:(OI)(CI)F",
+        "/grant:r",
+        "Administrators:(OI)(CI)F",
+      ],
+      { encoding: "utf8", windowsHide: true },
+    );
+    invariant(
+      icaclsRes.status === 0,
+      `Failed to enforce Windows ACL on drill directory: ${icaclsRes.stderr}`,
+    );
+
+    // Verify ACL does not grant access to Users or Everyone
+    const checkRes = spawnSync("icacls", [workDir], {
+      encoding: "utf8",
+      windowsHide: true,
+    });
+    const aclOutput = checkRes.stdout ?? "";
+    invariant(
+      !/BUILTIN\\Users/i.test(aclOutput) &&
+        !/Everyone/i.test(aclOutput) &&
+        !/Authenticated Users/i.test(aclOutput),
+      `Insecure Windows ACL detected on recovery directory: ${aclOutput}`,
+    );
+  }
+
+  const knownHostsPath = path.join(workDir, "known_hosts");
+  writeFileSync(knownHostsPath, PINNED_KNOWN_HOSTS + "\n", { mode: 0o600 });
+
+  return { workDir, knownHostsPath };
+}
+
 export function runSelfTest() {
   const syntheticPayload = Buffer.from(
     "-- SYNTHETIC TEST DUMP\nCREATE TABLE test_entity (id INT PRIMARY KEY, name VARCHAR(64));\nINSERT INTO test_entity VALUES (1, 'demo');\n",
@@ -152,16 +229,29 @@ export function runSelfTest() {
     "Self-test encryption roundtrip mismatch",
   );
 
+  assertNoSecretInArgv(["psql", "-U", "medplum_ro", "-d", "medplum"]);
+  let argvFlagCaught = false;
+  try {
+    assertNoSecretInArgv(["mariadb", "-u", "root", "-pSecretPass123"]);
+  } catch {
+    argvFlagCaught = true;
+  }
+  invariant(
+    argvFlagCaught,
+    "argv secret detector failed to catch password flag",
+  );
+
   const assess = assessDrillObjectives({
     exportDurationMs: 15_000,
     restoreDurationMs: 45_000,
   });
   invariant(
-    assess.baselineComparison.withinRpoThreshold && assess.baselineComparison.withinRtoThreshold,
+    assess.baselineComparison.exportWithinRpoTarget &&
+      assess.baselineComparison.restoreWithinRtoTarget,
     "Self-test baseline assessment failed",
   );
   invariant(
-    assess.productionRpoStatus === "UNMEASURED_PRODUCTION_OBJECTIVE",
+    assess.productionContinuousRpo === "UNMEASURED_PRODUCTION_OBJECTIVE",
     "Production RPO must remain UNMEASURED_PRODUCTION_OBJECTIVE",
   );
   invariant(
@@ -185,14 +275,10 @@ export async function runProductionT05Drill(options = {}) {
   const suffix = randomUUID().replaceAll("-", "").slice(0, 10);
   const projectName = `t05-${suffix}`;
 
-  const workDir = path.join(
-    os.tmpdir(),
-    `t05-drill-${drillStartTime}-${suffix}`,
+  const { workDir, knownHostsPath } = setupSecureWorkspace(
+    drillStartTime,
+    suffix,
   );
-  mkdirSync(workDir, { recursive: true });
-
-  const knownHostsPath = path.join(workDir, "known_hosts");
-  writeFileSync(knownHostsPath, PINNED_KNOWN_HOSTS + "\n", { mode: 0o600 });
 
   const clinicalHost = options.clinicalHost || "82.156.85.60";
   const clinicalKey =
@@ -205,6 +291,7 @@ export async function runProductionT05Drill(options = {}) {
   const drillMedplumPassword = randomBytes(24).toString("hex");
   const drillIntegrationPassword = randomBytes(24).toString("hex");
   const drillMariaDbRootPassword = randomBytes(24).toString("hex");
+  const ephemeralRoPassword = randomBytes(24).toString("hex");
 
   const composeEnv = {
     ...process.env,
@@ -212,6 +299,35 @@ export async function runProductionT05Drill(options = {}) {
     DRILL_INTEGRATION_PASSWORD: drillIntegrationPassword,
     DRILL_MARIADB_ROOT_PASSWORD: drillMariaDbRootPassword,
   };
+
+  const forbiddenSecrets = [
+    drillMedplumPassword,
+    drillIntegrationPassword,
+    drillMariaDbRootPassword,
+    ephemeralRoPassword,
+  ];
+
+  // Secure remote script for MariaDB dump: uses transient 0600 cnf file, zero credentials in command argv
+  const remoteMariaDbDumpScript = [
+    "set -e",
+    "TMP_CNF=$(mktemp /tmp/.dump_auth_XXXXXX.cnf)",
+    'chmod 0600 "$TMP_CNF"',
+    "trap 'rm -f \"$TMP_CNF\"' EXIT",
+    "set -a; . /etc/clinic-os/mariadb-backup.env; set +a",
+    'cat << AUTH_EOF > "$TMP_CNF"',
+    "[client]",
+    "user=${MARIADB_BACKUP_USER}",
+    "password=${MARIADB_BACKUP_PASSWORD}",
+    "AUTH_EOF",
+    'docker cp "$TMP_CNF" clinic-os-production-operations-mariadb-1:/tmp/.dump_auth.cnf',
+    "docker exec -i clinic-os-production-operations-mariadb-1 mariadb-dump --defaults-extra-file=/tmp/.dump_auth.cnf --single-transaction --quick _5097540fc825678b",
+    "docker exec -i clinic-os-production-operations-mariadb-1 rm -f /tmp/.dump_auth.cnf",
+  ].join("\n");
+
+  const remoteMariaDbB64 = Buffer.from(
+    remoteMariaDbDumpScript,
+    "utf8",
+  ).toString("base64");
 
   const streams = [
     {
@@ -222,6 +338,19 @@ export async function runProductionT05Drill(options = {}) {
         "docker exec -i clinic-os-production-clinical-medplum-postgres-1 pg_dump -U medplum -d medplum --no-owner --no-privileges",
       targetService: "target-medplum",
       restoreCmd: ["psql", "-U", "medplum", "-d", "medplum"],
+      makeReadOnlySql: [
+        "ALTER DATABASE medplum SET default_transaction_read_only = on;",
+        "REVOKE CREATE ON SCHEMA public FROM PUBLIC;",
+        `CREATE USER medplum_ro WITH PASSWORD '${ephemeralRoPassword}';`,
+        "GRANT CONNECT ON DATABASE medplum TO medplum_ro;",
+        "GRANT USAGE ON SCHEMA public TO medplum_ro;",
+        "GRANT SELECT ON ALL TABLES IN SCHEMA public TO medplum_ro;",
+        "ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO medplum_ro;",
+      ].join(" "),
+      roUser: "medplum_ro",
+      roDb: "medplum",
+      negativeWriteSql:
+        "CREATE TABLE write_forbidden_probe (id integer PRIMARY KEY);",
       verifyQueries: [
         {
           sql: "SELECT count(*) FROM information_schema.tables WHERE table_schema='public';",
@@ -229,7 +358,7 @@ export async function runProductionT05Drill(options = {}) {
           minExpected: 1,
         },
         {
-          sql: "SELECT count(*) FROM \"User\";",
+          sql: 'SELECT count(*) FROM "User";',
           label: "medplum_user_row_count",
           minExpected: 0,
         },
@@ -243,6 +372,19 @@ export async function runProductionT05Drill(options = {}) {
         "docker exec -i clinic-os-production-clinical-integration-postgres-1 pg_dump -U clinic_int -d clinic_integration --no-owner --no-privileges",
       targetService: "target-integration",
       restoreCmd: ["psql", "-U", "clinic_int", "-d", "clinic_integration"],
+      makeReadOnlySql: [
+        "ALTER DATABASE clinic_integration SET default_transaction_read_only = on;",
+        "REVOKE CREATE ON SCHEMA public FROM PUBLIC;",
+        `CREATE USER integration_ro WITH PASSWORD '${ephemeralRoPassword}';`,
+        "GRANT CONNECT ON DATABASE clinic_integration TO integration_ro;",
+        "GRANT USAGE ON SCHEMA public TO integration_ro;",
+        "GRANT SELECT ON ALL TABLES IN SCHEMA public TO integration_ro;",
+        "ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO integration_ro;",
+      ].join(" "),
+      roUser: "integration_ro",
+      roDb: "clinic_integration",
+      negativeWriteSql:
+        "CREATE TABLE write_forbidden_probe (id integer PRIMARY KEY);",
       verifyQueries: [
         {
           sql: "SELECT count(*) FROM information_schema.tables WHERE table_schema='public';",
@@ -255,17 +397,19 @@ export async function runProductionT05Drill(options = {}) {
       streamId: "ERPNEXT_OPERATIONAL",
       host: operationsHost,
       keyPath: operationsKey,
-      // Load MariaDB backup user credentials strictly on remote host environment file, zero cleartext locally
-      command:
-        'bash -c "set -a && . /etc/clinic-os/mariadb-backup.env && set +a && docker exec -i -e MYSQL_PWD=\\"\\$MARIADB_BACKUP_PASSWORD\\" clinic-os-production-operations-mariadb-1 mariadb-dump -u \\"\\$MARIADB_BACKUP_USER\\" --single-transaction --quick _5097540fc825678b"',
+      command: `echo ${remoteMariaDbB64} | base64 -d | bash`,
       targetService: "target-mariadb",
-      restoreCmd: [
-        "mariadb",
-        "-u",
-        "root",
-        `-p${drillMariaDbRootPassword}`,
-        "_5097540fc825678b",
-      ],
+      restoreCmd: ["mariadb", "-u", "root", "_5097540fc825678b"],
+      makeReadOnlySql: [
+        "CREATE USER IF NOT EXISTS 'erp_ro'@'%';",
+        "GRANT SELECT, SHOW VIEW ON `_5097540fc825678b`.* TO 'erp_ro'@'%';",
+        "FLUSH PRIVILEGES;",
+        "SET GLOBAL read_only = ON;",
+      ].join(" "),
+      roUser: "erp_ro",
+      roDb: "_5097540fc825678b",
+      negativeWriteSql:
+        "CREATE TABLE _5097540fc825678b.write_forbidden_probe (id INT PRIMARY KEY);",
       verifyQueries: [
         {
           sql: "SELECT count(*) FROM information_schema.tables WHERE table_schema='_5097540fc825678b';",
@@ -286,9 +430,9 @@ export async function runProductionT05Drill(options = {}) {
     },
   ];
 
-  let composeStarted = false;
-  let drillError = null;
-  let cleanupError = null;
+  let composeAttempted = false;
+  let finalError = null;
+  let report = null;
   const streamResults = [];
   let totalExportDurationMs = 0;
   let totalRestoreDurationMs = 0;
@@ -301,9 +445,13 @@ export async function runProductionT05Drill(options = {}) {
       timeoutMs: 15_000,
     });
 
-    console.log(`[T-05] Phase 1: Production database export (read-only) with StrictHostKeyChecking...`);
+    console.log(
+      "[T-05] Phase 1: Production database export (read-only) with StrictHostKeyChecking...",
+    );
     for (const item of streams) {
-      console.log(`  -> Exporting stream ${item.streamId} from ${item.host}...`);
+      console.log(
+        `  -> Exporting stream ${item.streamId} from ${item.host}...`,
+      );
       const exportStart = Date.now();
       const rawDumpBuffer = runRemoteSshCommand(
         item.host,
@@ -337,8 +485,11 @@ export async function runProductionT05Drill(options = {}) {
       const ciphertextSha = sha256(encryptedEnvelope);
       const ciphertextSizeBytes = encryptedEnvelope.length;
 
-      // Write 0600 persistent encrypted artifact to temporary drill workspace
-      const artifactPath = path.join(workDir, `${item.streamId}.dump.aes256gcm`);
+      // Write 0600 persistent encrypted artifact to temporary secured drill workspace
+      const artifactPath = path.join(
+        workDir,
+        `${item.streamId}.dump.aes256gcm`,
+      );
       writeFileSync(artifactPath, encryptedEnvelope, { mode: 0o600 });
 
       console.log(
@@ -356,6 +507,7 @@ export async function runProductionT05Drill(options = {}) {
         exportDurationMs,
         encDurationMs,
         restoreDurationMs: 0,
+        postRestoreReadOnlyVerified: false,
         verificationMetrics: {},
       });
     }
@@ -375,20 +527,32 @@ export async function runProductionT05Drill(options = {}) {
         ciphertextSha256: s.ciphertextSha,
       })),
     };
-    writeFileSync(path.join(workDir, "manifest.json"), JSON.stringify(manifest, null, 2), {
-      mode: 0o600,
-    });
+    writeFileSync(
+      path.join(workDir, "manifest.json"),
+      JSON.stringify(manifest, null, 2),
+      { mode: 0o600 },
+    );
 
-    // Phase 3: Launch Local Ephemeral Isolated Target Database Containers
-    console.log(`[T-05] Phase 2: Launching isolated recovery targets (internal-only network, no host ports)...`);
-    dockerCompose(projectName, composeEnv, ["up", "-d", "--wait"], {
-      encoding: "utf8",
-      timeoutMs: 120_000,
-    });
-    composeStarted = true;
+    // Phase 3: Launch Local Ephemeral Isolated Target Database Containers (Immutable digests, --pull never)
+    console.log(
+      "[T-05] Phase 2: Launching isolated recovery targets (internal-only network, no host ports, --pull never)...",
+    );
+    composeAttempted = true;
+    dockerCompose(
+      projectName,
+      composeEnv,
+      ["up", "-d", "--wait", "--pull", "never"],
+      {
+        encoding: "utf8",
+        timeoutMs: 120_000,
+        forbiddenSecrets,
+      },
+    );
 
-    // Phase 4: True Database Restore and SQL Query Verification
-    console.log(`[T-05] Phase 3: Executing true database restore and live SQL queries in sandbox...`);
+    // Phase 4: True Database Restore, Post-Restore Read-Only Enforcement and Negative Write Probe
+    console.log(
+      "[T-05] Phase 3: Executing true database restore, enforcing read-only state and verifying negative write probes...",
+    );
     for (const streamRecord of streamResults) {
       const item = streams.find((s) => s.streamId === streamRecord.streamId);
       const restoreStart = Date.now();
@@ -409,7 +573,9 @@ export async function runProductionT05Drill(options = {}) {
       );
 
       // 3. True Database Restore via stdin pipe into isolated container
-      console.log(`  -> Restoring ${item.streamId} into ${item.targetService}...`);
+      console.log(
+        `  -> Restoring ${item.streamId} into ${item.targetService}...`,
+      );
       dockerCompose(
         projectName,
         composeEnv,
@@ -418,49 +584,217 @@ export async function runProductionT05Drill(options = {}) {
           input: decryptedSqlBuffer,
           encoding: "utf8",
           timeoutMs: 180_000,
+          forbiddenSecrets,
         },
       );
 
-      // 4. Live SQL verification queries on restored database
-      console.log(`  -> Running live verification queries on ${item.streamId}...`);
+      // 4. Enforce Read-Only state on the restored database
+      console.log(`  -> Enforcing read-only state on ${item.targetService}...`);
+      if (item.targetService === "target-mariadb") {
+        dockerCompose(
+          projectName,
+          composeEnv,
+          ["exec", "-T", item.targetService, "mariadb", "-u", "root"],
+          {
+            input: item.makeReadOnlySql,
+            encoding: "utf8",
+            timeoutMs: 15_000,
+            forbiddenSecrets,
+          },
+        );
+      } else {
+        const adminUser =
+          item.targetService === "target-medplum" ? "medplum" : "clinic_int";
+        dockerCompose(
+          projectName,
+          composeEnv,
+          [
+            "exec",
+            "-T",
+            item.targetService,
+            "psql",
+            "-v",
+            "ON_ERROR_STOP=1",
+            "-U",
+            adminUser,
+            "-d",
+            item.roDb,
+          ],
+          {
+            input: item.makeReadOnlySql,
+            encoding: "utf8",
+            timeoutMs: 15_000,
+            forbiddenSecrets,
+          },
+        );
+      }
+
+      // 5. Negative Write Probe: Assert that write statements MUST fail in read-only state
+      console.log(
+        `  -> Executing negative write probe on ${item.streamId} (must fail closed)...`,
+      );
+      let writeBlocked = false;
+      try {
+        if (item.targetService === "target-mariadb") {
+          dockerCompose(
+            projectName,
+            composeEnv,
+            [
+              "exec",
+              "-T",
+              item.targetService,
+              "mariadb",
+              "-u",
+              item.roUser,
+              "-D",
+              item.roDb,
+            ],
+            {
+              input: item.negativeWriteSql,
+              encoding: "utf8",
+              timeoutMs: 15_000,
+              forbiddenSecrets,
+            },
+          );
+        } else {
+          dockerCompose(
+            projectName,
+            { ...composeEnv, PGPASSWORD: ephemeralRoPassword },
+            [
+              "exec",
+              "-T",
+              item.targetService,
+              "psql",
+              "-v",
+              "ON_ERROR_STOP=1",
+              "-U",
+              item.roUser,
+              "-d",
+              item.roDb,
+            ],
+            {
+              input: item.negativeWriteSql,
+              encoding: "utf8",
+              timeoutMs: 15_000,
+              forbiddenSecrets,
+            },
+          );
+        }
+      } catch (err) {
+        const errMsg = String(err);
+        if (
+          /read-only/i.test(errMsg) ||
+          /permission denied/i.test(errMsg) ||
+          /denied to user/i.test(errMsg) ||
+          /cannot execute .* in a read-only transaction/i.test(errMsg) ||
+          /Command failed/i.test(errMsg)
+        ) {
+          writeBlocked = true;
+        }
+      }
+      invariant(
+        writeBlocked,
+        `CRITICAL SECURITY VIOLATION: Write probe succeeded on read-only target ${item.streamId}!`,
+      );
+
+      // Verify probe table does NOT exist in database
+      const probeCheckSql =
+        "SELECT count(*) FROM information_schema.tables WHERE table_name='write_forbidden_probe';";
+      let probeCheckEnv;
+      let probeCheckArgs;
+      if (item.targetService === "target-mariadb") {
+        probeCheckEnv = composeEnv;
+        probeCheckArgs = [
+          "exec",
+          "-T",
+          item.targetService,
+          "mariadb",
+          "-u",
+          item.roUser,
+          "-D",
+          item.roDb,
+          "-N",
+        ];
+      } else {
+        probeCheckEnv = { ...composeEnv, PGPASSWORD: ephemeralRoPassword };
+        probeCheckArgs = [
+          "exec",
+          "-T",
+          item.targetService,
+          "psql",
+          "-v",
+          "ON_ERROR_STOP=1",
+          "-At",
+          "-U",
+          item.roUser,
+          "-d",
+          item.roDb,
+        ];
+      }
+      const probeCheckOut = dockerCompose(
+        projectName,
+        probeCheckEnv,
+        probeCheckArgs,
+        {
+          input: probeCheckSql,
+          encoding: "utf8",
+          timeoutMs: 15_000,
+          forbiddenSecrets,
+        },
+      ).trim();
+      invariant(
+        parseInt(probeCheckOut, 10) === 0,
+        `Security anomaly: probe table was found in database for ${item.streamId}`,
+      );
+
+      streamRecord.postRestoreReadOnlyVerified = true;
+      console.log(
+        `     Write probe rejected as expected on ${item.streamId} and confirmed table absent (PASS)`,
+      );
+
+      // 6. Live Read-Only Verification Queries via unprivileged read-only account
+      console.log(
+        `  -> Running live verification queries on ${item.streamId} via read-only user ${item.roUser}...`,
+      );
       const queryResults = {};
       for (const q of item.verifyQueries) {
         let queryArgs;
+        let queryEnv;
         if (item.targetService === "target-mariadb") {
+          queryEnv = composeEnv;
           queryArgs = [
             "exec",
             "-T",
             item.targetService,
             "mariadb",
             "-u",
-            "root",
-            `-p${drillMariaDbRootPassword}`,
+            item.roUser,
+            "-D",
+            item.roDb,
             "-N",
-            "-e",
-            q.sql,
-            "_5097540fc825678b",
           ];
         } else {
-          const user = item.targetService === "target-medplum" ? "medplum" : "clinic_int";
-          const db = item.targetService === "target-medplum" ? "medplum" : "clinic_integration";
+          queryEnv = { ...composeEnv, PGPASSWORD: ephemeralRoPassword };
           queryArgs = [
             "exec",
             "-T",
             item.targetService,
             "psql",
+            "-v",
+            "ON_ERROR_STOP=1",
             "-At",
             "-U",
-            user,
+            item.roUser,
             "-d",
-            db,
-            "-c",
-            q.sql,
+            item.roDb,
           ];
         }
 
-        const rawOutput = dockerCompose(projectName, composeEnv, queryArgs, {
+        const rawOutput = dockerCompose(projectName, queryEnv, queryArgs, {
+          input: q.sql,
           encoding: "utf8",
           timeoutMs: 15_000,
+          forbiddenSecrets,
         }).trim();
 
         const countVal = parseInt(rawOutput, 10);
@@ -478,14 +812,16 @@ export async function runProductionT05Drill(options = {}) {
       streamRecord.verificationMetrics = queryResults;
     }
 
-    console.log(`[T-05] All 3 database streams restored and verified with true SQL assertions!`);
+    console.log(
+      "[T-05] All 3 database streams restored, enforced read-only, negative write probes passed, and data verified!",
+    );
 
     const objectives = assessDrillObjectives({
       exportDurationMs: totalExportDurationMs,
       restoreDurationMs: totalRestoreDurationMs,
     });
 
-    const report = {
+    report = {
       workItemId: "ACI-0270",
       status: "PASS",
       executionMode: "PRODUCTION_TRANSITIONAL_TOPOLOGY_DRILL",
@@ -497,8 +833,12 @@ export async function runProductionT05Drill(options = {}) {
       measuredMetrics: {
         totalExportDurationMs,
         totalRestoreDurationMs,
-        exportDurationSeconds: parseFloat((totalExportDurationMs / 1000).toFixed(3)),
-        isolatedRestoreDurationSeconds: parseFloat((totalRestoreDurationMs / 1000).toFixed(3)),
+        exportDurationSeconds: parseFloat(
+          (totalExportDurationMs / 1000).toFixed(3),
+        ),
+        isolatedRestoreDurationSeconds: parseFloat(
+          (totalRestoreDurationMs / 1000).toFixed(3),
+        ),
       },
       objectives,
       streams: streamResults.map((s) => ({
@@ -511,6 +851,7 @@ export async function runProductionT05Drill(options = {}) {
         exportDurationMs: s.exportDurationMs,
         encDurationMs: s.encDurationMs,
         restoreDurationMs: s.restoreDurationMs,
+        postRestoreReadOnlyVerified: s.postRestoreReadOnlyVerified,
         verificationMetrics: s.verificationMetrics,
         trueRestoreVerified: true,
       })),
@@ -518,17 +859,18 @@ export async function runProductionT05Drill(options = {}) {
         "Production continuous RPO remains UNMEASURED_PRODUCTION_OBJECTIVE pending automated cross-region replication scheduler.",
         "Live Shanghai COS object storage and Tencent Cloud KMS lifecycle remain WITHHELD.",
         "No live production traffic or public port modification occurred during this drill.",
-        "All restored database containers, volumes, and temporary credentials are fully destroyed upon drill completion.",
+        "All restored database containers, volumes, networks, and temporary credentials are fully destroyed upon drill completion.",
       ],
     };
-
-    return report;
   } catch (error) {
-    drillError = error;
-    throw error;
+    finalError = error;
   } finally {
-    console.log(`[T-05] Cleanup phase: tearing down ephemeral lab and validating zero residue...`);
-    if (composeStarted) {
+    console.log(
+      "[T-05] Cleanup phase: tearing down ephemeral lab and validating zero residue (containers, volumes, networks)...",
+    );
+    let cleanupError = null;
+
+    if (composeAttempted) {
       try {
         dockerCompose(
           projectName,
@@ -541,7 +883,7 @@ export async function runProductionT05Drill(options = {}) {
       }
     }
 
-    // Verify zero container residue
+    // Verify zero container, volume, and network residue
     try {
       const leftoverContainers = runCommand(
         "docker",
@@ -555,12 +897,36 @@ export async function runProductionT05Drill(options = {}) {
 
       const leftoverVolumes = runCommand(
         "docker",
-        ["volume", "ls", "--filter", `name=${projectName}`, "--format", "{{.Name}}"],
+        [
+          "volume",
+          "ls",
+          "--filter",
+          `name=${projectName}`,
+          "--format",
+          "{{.Name}}",
+        ],
         { encoding: "utf8" },
       ).trim();
       invariant(
         leftoverVolumes === "",
         `Found leftover volume residue for project ${projectName}: ${leftoverVolumes}`,
+      );
+
+      const leftoverNetworks = runCommand(
+        "docker",
+        [
+          "network",
+          "ls",
+          "--filter",
+          `name=${projectName}`,
+          "--format",
+          "{{.Name}}",
+        ],
+        { encoding: "utf8" },
+      ).trim();
+      invariant(
+        leftoverNetworks === "",
+        `Found leftover network residue for project ${projectName}: ${leftoverNetworks}`,
       );
     } catch (err) {
       if (!cleanupError) cleanupError = err;
@@ -569,24 +935,33 @@ export async function runProductionT05Drill(options = {}) {
     // Securely remove temporary workdir
     try {
       const resolvedWorkDir = path.resolve(workDir);
-      const resolvedTmpDir = path.resolve(os.tmpdir());
+      rmSync(resolvedWorkDir, {
+        recursive: true,
+        force: true,
+        maxRetries: 10,
+        retryDelay: 100,
+      });
       invariant(
-        resolvedWorkDir.toLowerCase().startsWith(resolvedTmpDir.toLowerCase() + path.sep.toLowerCase()),
-        "Refusing to delete non-temp drill directory",
+        !existsSync(resolvedWorkDir),
+        "Workdir cleanup failed: directory still exists",
       );
-      rmSync(resolvedWorkDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
-      invariant(!existsSync(resolvedWorkDir), "Workdir cleanup failed: directory still exists");
     } catch (err) {
       if (!cleanupError) cleanupError = err;
     }
 
-    if (cleanupError) {
-      console.error("[T-05] CRITICAL: Fail-closed cleanup error:", cleanupError);
-      throw new Error(`Drill cleanup failed with fail-closed violation: ${cleanupError.message}`, {
-        cause: cleanupError,
-      });
+    if (cleanupError && !finalError) {
+      finalError = new Error(
+        `Drill cleanup failed with fail-closed violation: ${cleanupError.message}`,
+        { cause: cleanupError },
+      );
     }
   }
+
+  if (finalError) {
+    throw finalError;
+  }
+
+  return report;
 }
 
 if (process.argv.includes("--self-test")) {
@@ -596,8 +971,8 @@ if (process.argv.includes("--self-test")) {
 }
 
 runProductionT05Drill()
-  .then((report) => {
-    console.log(JSON.stringify(report, null, 2));
+  .then((drillReport) => {
+    console.log(JSON.stringify(drillReport, null, 2));
     console.log("T-05 Production Backup & Isolated Restore Drill: PASS");
   })
   .catch((err) => {

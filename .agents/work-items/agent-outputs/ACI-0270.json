@@ -31,9 +31,9 @@
     {
       "kind": "external_receipt",
       "uri": "repo://.agents/work-items/evidence/ACI-0270-backup-restore-drill-receipt.md",
-      "integrity_sha256": "282b0896b9bd9077b27c15f73afb390502c9b19fdd80237cf78853fa06d69e1a",
+      "integrity_sha256": "d8c60ae3c64a2ae68fd02ee2f94115b99767fee18334cf15076fd9491689eab7",
       "classification": "PRODUCTION_TRANSITIONAL_TOPOLOGY_DRILL",
-      "note": "T-05 production backup, AES-256-GCM encryption, true database isolated restore and live SQL assertion drill receipt R1."
+      "note": "T-05 production backup, AES-256-GCM encryption, true database isolated restore, read-only negative write rejection probe and live SQL assertion drill receipt R2."
     }
   ],
   "approval_plan": {
@@ -49,19 +49,19 @@
       }
     ]
   },
-  "summary": "Completed VR-027001 remediation for ACI-0270 T-05 live production database backup and true isolated restore drill. P0-1 resolved via MariaDB credential rotation and dedicated clinic_backup user with zero cleartext credentials in repo/CLI; P0-2 resolved with StrictHostKeyChecking=yes and pinned known_hosts; P0-3 resolved with true containerized restore in compose.t05-production-recovery.yml (internal-only network, no host ports) and live SQL assertions verifying 106 public tables/1 user row in Medplum, 31 public tables in Integration, and 1084 tables/3 users/1017 doctypes in ERPNext; P0-4 resolved by keeping production continuous RPO, Shanghai COS, and KMS as WITHHELD while reporting measured drill export (87.79s) and isolated restore (42.80s); P1-1 resolved with 0600 persistent encrypted artifacts; P1-2 resolved with fail-closed zero-residue cleanup. Stopped at AWAITING_VALIDATION for independent review.",
+  "summary": "Completed VR-027002 remediation for ACI-0270 T-05 live production database backup and true isolated restore drill. P0-1 resolved via post-restore read-only locking on all 3 databases (ALTER DATABASE SET default_transaction_read_only = on, SET GLOBAL read_only = ON) and negative write probes (CREATE TABLE write_forbidden_probe) asserting all 3 fail-closed with 0 probe table created; P0-2 resolved by passing credentials via transient 0600 cnf (remote MariaDB) and stdin input (local restore and queries) with zero credentials in argv and assertNoSecretInArgv protection; P0-3 resolved by aligning production continuous RPO to UNMEASURED_PRODUCTION_OBJECTIVE and keeping Shanghai COS/KMS as WITHHELD while reporting measured drill export (122.80s) and isolated restore (46.45s); P1-1 resolved with fail-safe compose cleanup asserting 0 containers, 0 volumes, and 0 networks; P1-2 resolved with Windows ACL inheritance removal granting access only to current user, SYSTEM, Administrators; P1-3 resolved with immutable sha256 digests in compose, prettier --check and eslint 100% PASS. Stopped at AWAITING_VALIDATION for independent review VR-027003.",
   "deliverables": [
     {
       "path": "infra/operations/recovery-lab/compose.t05-production-recovery.yml",
-      "description": "Isolated ephemeral recovery lab compose definition for T-05 drill"
+      "description": "Isolated ephemeral recovery lab compose definition for T-05 drill with immutable sha256 image digests"
     },
     {
       "path": "infra/operations/recovery-lab/run-t05-production-backup-restore-drill.mjs",
-      "description": "T-05 multi-stream production backup and true isolated database restore runner"
+      "description": "T-05 multi-stream production backup and true isolated database restore runner with read-only negative write assertions and zero-residue cleanup"
     },
     {
       "path": ".agents/work-items/evidence/ACI-0270-backup-restore-drill-receipt.md",
-      "description": "T-05 backup and restore drill evidence report R1"
+      "description": "T-05 backup and restore drill evidence report R2"
     },
     {
       "path": ".agents/work-items/task-requests/ACI-0270.json",
