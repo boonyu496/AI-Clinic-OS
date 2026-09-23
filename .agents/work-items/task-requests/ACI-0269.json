@@ -1,0 +1,60 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0269a001-2026-4269-a269-000000000001",
+  "work_item_id": "ACI-0269",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "orchestrator",
+  "correlation_id": "0269a001-2026-4269-a269-000000000002",
+  "causation_id": "0269a001-2026-4269-a269-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0269-owner-host-distribution-authorization.json",
+        "integrity_sha256": "5d9ba09bb1f448be279a32246e98e5132fc68c2efa983c6ccc5f06c3638188d1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized distributing production images to target hosts, pinning digests into host /etc/clinic-os/*.env, and performing Compose precheck."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "5d9ba09bb1f448be279a32246e98e5132fc68c2efa983c6ccc5f06c3638188d1"
+    }
+  },
+  "evidence": [],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0269-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["independent_review"]
+      }
+    ]
+  },
+  "description": "Distribute local production Integration and ERPNext+Marley container images to Beijing dual hosts (clinical 82.156.85.60, operations 154.8.237.187), pin immutable @sha256: digests into host /etc/clinic-os/*.env, execute production Compose configuration and startup precheck, without exposing public ports 80/443 or modifying DNS.",
+  "requested_actions": [
+    "Export local verified production images (Integration 8a94193048b9@sha256:58da48d3... and ERPNext+Marley 60ee5e637adf@sha256:8e5fdae5...)",
+    "Transfer and load images into host Docker daemon on 82.156.85.60 and 154.8.237.187",
+    "Update /etc/clinic-os/clinical.env and /etc/clinic-os/operations.env to pin PROD_INTEGRATION_IMAGE and PROD_ERPNEXT_IMAGE immutable digests",
+    "Run docker compose config and controlled precheck on target hosts",
+    "Verify health status and boundary confinement (public 80/443 DROP, DNS withheld)",
+    "Record evidence, agent output, handoff and roadmap tracking"
+  ],
+  "constraints": [
+    "Do not modify DNS or Nginx configurations",
+    "Do not open public 80/443 on clinical or operations host",
+    "Do not push to git origin or public Docker registry",
+    "Do not modify core clinical or business code in apps/, services/, packages/",
+    "Keep GO_LIVE_WITHHELD active"
+  ]
+}

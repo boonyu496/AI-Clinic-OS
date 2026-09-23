@@ -1,0 +1,74 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0269a021-2026-4269-a269-202609230001",
+  "work_item_id": "ACI-0269",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "orchestrator",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0269a001-2026-4269-a269-000000000002",
+  "causation_id": "0269a001-2026-4269-a269-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0269-owner-host-distribution-authorization.json",
+        "integrity_sha256": "5d9ba09bb1f448be279a32246e98e5132fc68c2efa983c6ccc5f06c3638188d1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized distributing production images to target hosts, pinning digests into host /etc/clinic-os/*.env, and performing Compose precheck."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "5d9ba09bb1f448be279a32246e98e5132fc68c2efa983c6ccc5f06c3638188d1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0269-production-image-distribution-receipt.md",
+      "integrity_sha256": "e5deb950a63b9f89180574cfd743ecbba7aee65445af382c0393fd2c6801512c",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Production images distribution receipt, host loading verification, /etc/clinic-os/*.env digest pinning, Compose recreation precheck, health checks, and public perimeter closure."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0269-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["independent_review"]
+      }
+    ]
+  },
+  "summary": "Completed ACI-0269 distribution of verified production images to Beijing dual hosts (clinical 82.156.85.60, operations 154.8.237.187). Both images loaded with exact matching RepoDigest and Image IDs (Integration clinic-os/production-integration:8a94193048b9@sha256:58da48d3... and ERPNext+Marley clinic-os/production-erpnext-marley:60ee5e637adf@sha256:8e5fdae5...). Updated and pinned /etc/clinic-os/clinical.env and /etc/clinic-os/operations.env. Controlled Compose recreations executed successfully. Verified container runtime, live/ready checks (7/7 ok), Dex discovery, cross-host tunnel ping, and public port confinement (80/443 closed/dropped). Stopped at AWAITING_VALIDATION for independent review.",
+  "deliverables": [
+    {
+      "path": ".agents/work-items/evidence/ACI-0269-production-image-distribution-receipt.md",
+      "description": "Production image distribution and Compose precheck evidence"
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0269.json",
+      "description": "Task request for ACI-0269"
+    },
+    {
+      "path": ".agents/work-items/ACI-0269.json",
+      "description": "Work item definition for ACI-0269"
+    }
+  ],
+  "constraints_checked": [
+    "No modifying DNS records for clinic.boonai.cn",
+    "No opening public 80/443 on clinical or operations host",
+    "No pushing to git origin or public Docker registry",
+    "No modifying core business or clinical code in apps/, services/, packages/",
+    "GO_LIVE_WITHHELD remains active"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-026901",
+  "work_item_id": "ACI-0269",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-23T15:53:00+08:00",
+  "authorization_source": "direct owner instruction in current conversation: 对 ACI-0269执行实机独立复核完成，现在授权执行最终验收",
+  "recording_clerk": "antigravity@host",
+  "accepted_candidate": {
+    "baseline_sha": "e1467c36ea9d717dbe39a5addf628f8cce918f4d",
+    "parent_sha": "60ee5e637adfff40fa403b32b14ad47c7767727c",
+    "clinical_host": "82.156.85.60 (VM-0-10-debian)",
+    "operations_host": "154.8.237.187 (VM-0-5-debian)",
+    "clinical_image": "clinic-os/production-integration:8a94193048b9@sha256:58da48d316d9175b8594d83229654771f670a9b5eb83e2709944fac0ea958139",
+    "operations_image": "clinic-os/production-erpnext-marley:60ee5e637adf@sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+    "validation_report": "VR-026901",
+    "note": "VR-026901 independently verified the byte-exact digests, OCI revisions, and running container IDs on both Beijing hosts, the minimal single-line immutable pin in /etc/clinic-os/*.env, Compose preflight pass, loopback health and cross-host tunnel ping pass, source-bound external closed ports and absent public DNS A records. This acceptance records local governance acceptance only. It does not open public 80/443 ports, configure production DNS, admit real patients, or lift GO_LIVE_WITHHELD."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-026901",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0269-independent-review.json",
+      "integrity_sha256": "4ab37de96c8167e5bfeb67806cd1d00812dc7b4cc7b0d2ba0e9e297001a2d3cc",
+      "conclusion": "PASS",
+      "note": "Independent codex@host review confirmed dual-host exact image digests, container runtime identities, minimal env pinning, Compose preflight, health/tunnel live connectivity, and public confinement."
+    }
+  ],
+  "scope_accepted": "Accept ACI-0269 dual-host production image distribution, immutable digest pinning in /etc/clinic-os/*.env, and Compose preflight on baseline SHA e1467c36ea9d717dbe39a5addf628f8cce918f4d. Preserve GO_LIVE_WITHHELD.",
+  "not_accepted": [
+    "Public production traffic or DNS resolution",
+    "Real patient data or production clinical operation",
+    "PRODUCTION-READY status",
+    "Opening public ports 80/443 or removing firewall restrictions",
+    "Push to remote repository or public image registry",
+    "Lifting GO_LIVE_WITHHELD"
+  ],
+  "merge_authorization": {
+    "authorized": true,
+    "merge_scope": "Local governance acceptance metadata, ACI-0269 work item status, handoff, roadmap index and approval record only; no remote push.",
+    "merge_method": "selective local governance commit; no remote push",
+    "post_merge_gate": "GO_LIVE_WITHHELD remains active; N3 pre-pilot gates require separate authorization"
+  },
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}

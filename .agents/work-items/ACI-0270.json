@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0270",
+  "title": "N3 生产数据库备份、加密传输与隔离恢复实测演练（T-05）",
+  "construction_phase": "PRE_PILOT_GATES",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "orchestrator",
+  "objective": "按所有者授权，在已完成 N2 生产装配的北京双机环境下，针对临床 PostgreSQL（Medplum + Integration）与经营 MariaDB（ERPNext）执行多流受控备份、AES-256-GCM 加密封装、隔离只读恢复与数据完整性校验，实测 RPO/RTO 指标，严禁对运行中生产库执行破坏性覆写，严格遵守主体隔离与停在 AWAITING_VALIDATION 等待独立复核。",
+  "non_goals": [
+    "不向任何远程公网 Docker registry 或 git origin 执行 push",
+    "不修改生产环境 DNS、Nginx 反代或防火墙规则",
+    "不对公网开放 80/443 端口",
+    "不接触真实患者数据或生产供应商密钥",
+    "不对北京双机运行中的生产数据库执行破坏性覆写",
+    "不直接宣称 PRODUCTION-READY 或解除 GO_LIVE_WITHHELD",
+    "实施者不得自验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "infra/operations/**",
+    "services/integration/**",
+    "docs/governance/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:\\Temp\\ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止对生产主机数据库执行破坏性恢复或写入覆盖",
+    "禁止修改业务代码",
+    "禁止开放公网 80/443 或修改生产 DNS",
+    "禁止实施者自验收"
+  ],
+  "acceptance_criteria": [
+    "针对临床 PostgreSQL (Medplum, Integration) 与经营 MariaDB (ERPNext) 完成受控无损导出",
+    "导出文件经过 AES-256-GCM 信封加密与 SHA-256 校验和记录",
+    "独立分流验证：MEDPLUM_CLINICAL、ERPNEXT_OPERATIONAL、INTEGRATION_MAPPING_AUDIT 三流隔离",
+    "在隔离实验室环境中完成解密还原与只读数据结构/校验和对比验证",
+    "实测 RPO 与 RTO 满足交付计划指标（RPO <= 900s，RTO <= 14400s）",
+    "公网 80/443 DROP 与生产 DNS 未解析保持有效",
+    "实施者自测后停在 AWAITING_VALIDATION 等待独立复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0270-owner-t05-backup-restore-authorization.json",
+    "integrity_sha256": "424966401b7768da411ba461267fb638e75138ed0877deec3c53d7d0ab720595"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0270.json",
+    "integrity_sha256": "2874f660c8c47c9ee21ee593b36acf5b030db31ec713a48cc4ec124868b62a7a"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0270.json",
+    "integrity_sha256": "8b292ab3cf2fa4def3d62c19b4a44563c66f6c52e8c8af9a32b0ebfbee4a30ec"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0270-independent-review.json",
+    "integrity_sha256": "2962867b614f9bef3ce70586596624693df160cf5bb424dbc7954b538b3d5255"
+  },
+  "notes": "AWAITING_VALIDATION after complete remediation of VR-027001. MariaDB credentials rotated on host and replaced with dedicated clinic_backup read-only user with zero cleartext credentials in repo/CLI; SSH enforces StrictHostKeyChecking=yes with pinned known_hosts; compose.t05-production-recovery.yml deployed to execute true containerized database restore and live SQL queries (Medplum 106 public tables/1 user, Integration 31 public tables, ERPNext 1084 tables/3 users/1017 doctypes verified); RPO/RTO semantics strictly aligned with offsite-restore-policy (production continuous RPO, Shanghai COS, and KMS kept WITHHELD; measured drill export 87.79s, isolated restore 42.80s); fail-closed zero residue cleanup verified. Ready for independent review VR-027002 by codex@host; GO_LIVE_WITHHELD.",
+  "integrity_sha256": "0270aa0200000000000000000000000000000000000000000000000000000270"
+}

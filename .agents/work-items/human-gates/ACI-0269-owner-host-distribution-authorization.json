@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0269-HOST-DISTRIBUTION-20260923",
+  "work_item_id": "ACI-0269",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-23T14:41:30+08:00",
+  "authorization_source": "direct owner approval in response to user request: 授权立项并开展 [ACI-0269]：生产镜像向目标主机分发、写入主机 /etc/clinic-os/*.env 不可变 Digest 钉扎、并受控启动生产 Compose 预检",
+  "owner_instruction_summary": "授权立项并开展 ACI-0269：将本地已构建钉扎的生产 Integration 与 ERPNext+Marley 镜像分发至北京双机（临床机 82.156.85.60 与经营机 154.8.237.187），向主机 /etc/clinic-os/*.env 写入对应不可变 @sha256: Digest 钉扎，受控执行 production Compose 预检，停在 AWAITING_VALIDATION 等待独立复核与验收。",
+  "recording_clerk": "antigravity@host",
+  "scope": "Distribute local production Integration and ERPNext+Marley container images to Beijing dual hosts (clinical 82.156.85.60, operations 154.8.237.187), pin immutable @sha256: digests into host /etc/clinic-os/*.env, execute production Compose configuration and startup precheck, without exposing public ports 80/443 or modifying DNS.",
+  "authorized_actions": [
+    "Export/transfer local verified production images (Integration 8a94193048b9@sha256:58da48d3... and ERPNext+Marley 60ee5e637adf@sha256:8e5fdae5...) to target hosts",
+    "Load images into host Docker daemon and verify Image ID and repo digest match exactly",
+    "Update /etc/clinic-os/clinical.env and /etc/clinic-os/operations.env to pin PROD_INTEGRATION_IMAGE and PROD_ERPNEXT_IMAGE immutable digests",
+    "Execute docker compose config and controlled precheck on target hosts",
+    "Verify health status and boundary confinement (public 80/443 DROP, DNS withheld)",
+    "Record evidence, agent output, handoff and roadmap tracking"
+  ],
+  "not_authorized": [
+    "No modifying DNS records for clinic.boonai.cn",
+    "No opening public 80/443 on clinical or operations host",
+    "No pushing to git origin or public Docker registry",
+    "No modifying core business or clinical code in apps/, services/, packages/",
+    "No connecting to real patient data or external production provider secrets",
+    "No claiming PRODUCTION-READY or lifting GO_LIVE_WITHHELD",
+    "No implementer self-acceptance"
+  ],
+  "prerequisites": [
+    "ACI-0267 and ACI-0268 accepted with verified local immutable image digests",
+    "Dual hosts Debian 12 clean environment active with Swap and Docker CE",
+    "Host firewall allowlist accessible from workstation"
+  ],
+  "final_acceptance_gate": "HIGH: stop at AWAITING_VALIDATION for independent review before owner final acceptance."
+}

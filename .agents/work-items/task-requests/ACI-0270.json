@@ -1,0 +1,65 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0270a001-2026-4270-a270-000000000001",
+  "work_item_id": "ACI-0270",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "orchestrator",
+  "correlation_id": "0270a001-2026-4270-a270-000000000002",
+  "causation_id": "0270a001-2026-4270-a270-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0270-owner-t05-backup-restore-authorization.json",
+        "integrity_sha256": "424966401b7768da411ba461267fb638e75138ed0877deec3c53d7d0ab720595",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized conducting T-05 database backup, AES-256-GCM envelope encryption, isolated laboratory restore, integrity comparison, and RPO/RTO benchmark under the post-N2 Beijing dual-host production assembly."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "424966401b7768da411ba461267fb638e75138ed0877deec3c53d7d0ab720595"
+    }
+  },
+  "evidence": [],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0270-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["independent_review"]
+      }
+    ]
+  },
+  "description": "Conduct T-05 multi-stream production database backup, AES-256-GCM envelope encryption, isolated laboratory restore, integrity comparison, and measured RPO/RTO benchmark under the post-N2 Beijing dual-host production assembly, without destructive overwrites to running production stores, public port opening, or DNS modification.",
+  "requested_actions": [
+    "Perform non-destructive multi-stream database dumps on clinical PostgreSQL (Medplum, Integration) and operations MariaDB (ERPNext)",
+    "Apply AES-256-GCM envelope encryption and SHA-256 integrity digest pinning to backup artifacts",
+    "Verify stream separation: MEDPLUM_CLINICAL, ERPNEXT_OPERATIONAL, INTEGRATION_MAPPING_AUDIT",
+    "Execute isolated restore in clean temporary containers / recovery-lab environment",
+    "Verify round-trip data integrity, checksum matching, and post-restore read-only state",
+    "Measure and benchmark RPO and RTO against targets (RPO <= 900s, RTO <= 14400s)",
+    "Record evidence, agent output, handoff and roadmap tracking, stopping at AWAITING_VALIDATION"
+  ],
+  "forbidden_actions": [
+    "No destructive restoration or overwrite of running production databases on Beijing dual hosts",
+    "No opening public 80/443 on clinical or operations host",
+    "No modifying DNS records for clinic.boonai.cn",
+    "No pushing to git origin or public Docker registry",
+    "No connecting to real patient data or external production secrets",
+    "No claiming PRODUCTION-READY or lifting GO_LIVE_WITHHELD",
+    "No implementer self-acceptance"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}

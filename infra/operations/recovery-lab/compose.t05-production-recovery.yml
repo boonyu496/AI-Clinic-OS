@@ -1,0 +1,62 @@
+name: ai-clinic-os-t05-recovery-lab
+
+# ACI-0270 T-05 production backup isolated restore drill.
+# All services run on an internal-only network with NO exposed host ports.
+# All database passwords are generated in-memory dynamically for each ephemeral drill.
+
+services:
+  target-medplum:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: medplum
+      POSTGRES_USER: medplum
+      POSTGRES_PASSWORD: ${DRILL_MEDPLUM_PASSWORD:?required}
+    volumes:
+      - medplum-target-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medplum && psql -U medplum -d medplum -c 'SELECT 1;'"]
+      interval: 1s
+      timeout: 3s
+      retries: 45
+    networks:
+      - t05-isolated
+
+  target-integration:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: clinic_integration
+      POSTGRES_USER: clinic_int
+      POSTGRES_PASSWORD: ${DRILL_INTEGRATION_PASSWORD:?required}
+    volumes:
+      - integration-target-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clinic_int && psql -U clinic_int -d clinic_integration -c 'SELECT 1;'"]
+      interval: 1s
+      timeout: 3s
+      retries: 45
+    networks:
+      - t05-isolated
+
+  target-mariadb:
+    image: mariadb:11.8
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DRILL_MARIADB_ROOT_PASSWORD:?required}
+      MARIADB_DATABASE: _5097540fc825678b
+    volumes:
+      - mariadb-target-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h localhost -u root -p$${MARIADB_ROOT_PASSWORD} && mariadb -u root -p$${MARIADB_ROOT_PASSWORD} -e 'USE _5097540fc825678b;'"]
+      interval: 1s
+      timeout: 3s
+      retries: 45
+    networks:
+      - t05-isolated
+
+networks:
+  t05-isolated:
+    internal: true
+
+volumes:
+  medplum-target-data:
+  integration-target-data:
+  mariadb-target-data:

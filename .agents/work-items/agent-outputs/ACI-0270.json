@@ -1,0 +1,72 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0270a021-2026-4270-a270-202609230002",
+  "work_item_id": "ACI-0270",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "orchestrator",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0270a001-2026-4270-a270-000000000002",
+  "causation_id": "0270a001-2026-4270-a270-000000000003",
+  "risk_level": "HIGH",
+  "classification": "PRODUCTION_TRANSITIONAL_TOPOLOGY_DRILL",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0270-owner-t05-backup-restore-authorization.json",
+        "integrity_sha256": "424966401b7768da411ba461267fb638e75138ed0877deec3c53d7d0ab720595",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized conducting T-05 database backup, AES-256-GCM envelope encryption, isolated laboratory restore, integrity comparison, and RPO/RTO benchmark under the post-N2 Beijing dual-host production assembly."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "424966401b7768da411ba461267fb638e75138ed0877deec3c53d7d0ab720595"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0270-backup-restore-drill-receipt.md",
+      "integrity_sha256": "282b0896b9bd9077b27c15f73afb390502c9b19fdd80237cf78853fa06d69e1a",
+      "classification": "PRODUCTION_TRANSITIONAL_TOPOLOGY_DRILL",
+      "note": "T-05 production backup, AES-256-GCM encryption, true database isolated restore and live SQL assertion drill receipt R1."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0270-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["independent_review"]
+      }
+    ]
+  },
+  "summary": "Completed VR-027001 remediation for ACI-0270 T-05 live production database backup and true isolated restore drill. P0-1 resolved via MariaDB credential rotation and dedicated clinic_backup user with zero cleartext credentials in repo/CLI; P0-2 resolved with StrictHostKeyChecking=yes and pinned known_hosts; P0-3 resolved with true containerized restore in compose.t05-production-recovery.yml (internal-only network, no host ports) and live SQL assertions verifying 106 public tables/1 user row in Medplum, 31 public tables in Integration, and 1084 tables/3 users/1017 doctypes in ERPNext; P0-4 resolved by keeping production continuous RPO, Shanghai COS, and KMS as WITHHELD while reporting measured drill export (87.79s) and isolated restore (42.80s); P1-1 resolved with 0600 persistent encrypted artifacts; P1-2 resolved with fail-closed zero-residue cleanup. Stopped at AWAITING_VALIDATION for independent review.",
+  "deliverables": [
+    {
+      "path": "infra/operations/recovery-lab/compose.t05-production-recovery.yml",
+      "description": "Isolated ephemeral recovery lab compose definition for T-05 drill"
+    },
+    {
+      "path": "infra/operations/recovery-lab/run-t05-production-backup-restore-drill.mjs",
+      "description": "T-05 multi-stream production backup and true isolated database restore runner"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0270-backup-restore-drill-receipt.md",
+      "description": "T-05 backup and restore drill evidence report R1"
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0270.json",
+      "description": "Task request for ACI-0270"
+    }
+  ],
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0270-T05-BACKUP-RESTORE-20260923",
+  "work_item_id": "ACI-0270",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-23T15:56:42+08:00",
+  "authorization_source": "direct owner instruction in current conversation: 批准立项并开展 [ACI-0270]：T-05 生产数据库备份、加密传输与隔离恢复实测演练",
+  "owner_instruction_summary": "批准立项并开展 ACI-0270：在已完成装配的生产双机环境下，针对 PostgreSQL（Medplum + Integration）与 MariaDB（ERPNext）执行多流受控备份、AES-256-GCM 加密封装、隔离只读恢复与数据完整性校验，实测 RPO/RTO 指标，严禁对运行中生产库执行破坏性覆写，严格遵守主体隔离与停在 AWAITING_VALIDATION 等待独立复核。",
+  "recording_clerk": "antigravity@host",
+  "scope": "Conduct T-05 multi-stream production database backup, AES-256-GCM envelope encryption, isolated laboratory restore, integrity comparison, and measured RPO/RTO benchmark under the post-N2 Beijing dual-host production assembly, without destructive overwrites to running production stores, public port opening, or DNS modification.",
+  "authorized_actions": [
+    "Perform non-destructive multi-stream database dumps on clinical PostgreSQL (Medplum, Integration) and operations MariaDB (ERPNext)",
+    "Apply AES-256-GCM envelope encryption and SHA-256 integrity digest pinning to backup artifacts",
+    "Verify stream separation: MEDPLUM_CLINICAL, ERPNEXT_OPERATIONAL, INTEGRATION_MAPPING_AUDIT",
+    "Execute isolated restore in clean temporary containers / recovery-lab environment",
+    "Verify round-trip data integrity, checksum matching, and post-restore read-only state",
+    "Measure and benchmark RPO and RTO against targets (RPO <= 900s, RTO <= 14400s)",
+    "Record evidence, agent output, handoff and roadmap tracking, stopping at AWAITING_VALIDATION"
+  ],
+  "not_authorized": [
+    "No destructive restoration or overwrite of running production databases on Beijing dual hosts",
+    "No opening public 80/443 on clinical or operations host",
+    "No modifying DNS records for clinic.boonai.cn",
+    "No pushing to git origin or public Docker registry",
+    "No connecting to real patient data or external production secrets",
+    "No claiming PRODUCTION-READY or lifting GO_LIVE_WITHHELD",
+    "No implementer self-acceptance"
+  ],
+  "prerequisites": [
+    "ACI-0269 accepted with dual hosts running immutable images and verified healthchecks",
+    "Host firewall allowlist accessible from workstation",
+    "Clean recovery lab and temporary isolated environment available"
+  ],
+  "final_acceptance_gate": "HIGH: stop at AWAITING_VALIDATION for independent review before owner final acceptance."
+}

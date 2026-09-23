@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0269",
+  "title": "N2 生产镜像向目标主机分发、/etc/clinic-os/*.env Digest 钉扎与 Compose 预检",
+  "construction_phase": "RELEASE_PREP",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "orchestrator",
+  "objective": "按所有者授权，将本地已验证的生产 Integration 镜像（clinic-os/production-integration:8a94193048b9@sha256:58da48d316d9175b8594d83229654771f670a9b5eb83e2709944fac0ea958139）与 ERPNext+Marley 生产镜像（clinic-os/production-erpnext-marley:60ee5e637adf@sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54）分发至北京双机（临床机 82.156.85.60 与经营机 154.8.237.187），在主机写入 /etc/clinic-os/*.env 不可变 @sha256: digest 钉扎，执行生产 Compose 配置与启动预检，核验证书、健康检查与公网闭锁边界，经独立复核与所有者验收完成流转。",
+  "non_goals": [
+    "不向任何远程公网 Docker registry 或 git origin 执行 push",
+    "不修改生产环境 DNS、Nginx 反代或防火墙规则",
+    "不对公网开放 80/443 端口",
+    "不接触真实患者数据或生产供应商密钥",
+    "不直接宣称 PRODUCTION-READY 或解除 GO_LIVE_WITHHELD",
+    "实施者不得自验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "infra/docker/production/**",
+    "docs/governance/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:\\Temp\\ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止推送到公网镜像仓库或 git origin",
+    "禁止修改业务代码",
+    "禁止开放公网 80/443 或修改生产 DNS",
+    "禁止实施者自验收"
+  ],
+  "acceptance_criteria": [
+    "生产 Integration 镜像与 ERPNext+Marley 镜像成功加载至目标主机 Docker",
+    "主机端 docker images 确认 RepoDigest/Image ID 与本地完全一致",
+    "临床机 /etc/clinic-os/clinical.env 正确钉扎 PROD_INTEGRATION_IMAGE 不可变 digest",
+    "经营机 /etc/clinic-os/operations.env 正确钉扎 PROD_ERPNEXT_IMAGE 不可变 digest",
+    "双机生产 Compose 配置校验通过（docker compose config 通过且不拉取外部未经验证镜像）",
+    "受控预检运行健康检查全部 PASS，公网 80/443 DROP 保持有效",
+    "实施者自测后停在 AWAITING_VALIDATION 等待独立复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0269-owner-host-distribution-authorization.json",
+    "integrity_sha256": "5d9ba09bb1f448be279a32246e98e5132fc68c2efa983c6ccc5f06c3638188d1"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0269.json",
+    "integrity_sha256": "b52694c0ec393b4b00547ff4e84178c89b0cca8a022302b7b6fb8a9adb21dc96"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0269.json",
+    "integrity_sha256": "00e2b3273e00945789e8cd3b7cf4b25580e84f8260df9669b7ba2180b0e4022d"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0269-independent-review.json",
+    "integrity_sha256": "4ab37de96c8167e5bfeb67806cd1d00812dc7b4cc7b0d2ba0e9e297001a2d3cc"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0269-owner-final-acceptance.json",
+    "integrity_sha256": "8f0af629a352b49adaf3548b6b26e5909f9cc36f6f1b0e95e089bd1664e615a8",
+    "acceptance_id": "AP-026901"
+  },
+  "notes": "ACCEPTED via AP-026901 after VR-026901 PASS. Dual-host production image distribution, immutable digest pinning in /etc/clinic-os/*.env, and Compose preflight accepted on baseline SHA e1467c36ea9d717dbe39a5addf628f8cce918f4d. Independent codex@host live-host review verified exact Integration sha256:58da48d3... and ERPNext+Marley sha256:8e5fdae5... digests on running containers, 0600 root:root minimal env pinning, Compose config, Integration 7/7 ready, ERP ping, closed public ports and absent public DNS A records. GO_LIVE_WITHHELD; no remote registry push, no public 80/443 open, no DNS change, no PRODUCTION-READY claim.",
+  "integrity_sha256": "0269aa0100000000000000000000000000000000000000000000000000000269"
+}

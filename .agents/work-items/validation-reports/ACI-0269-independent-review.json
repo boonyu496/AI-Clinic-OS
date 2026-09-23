@@ -1,0 +1,128 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-026901",
+  "work_item_id": "ACI-0269",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "LIVE_HOST_READ_ONLY",
+  "commit_or_tree_ref": "e1467c36ea9d717dbe39a5addf628f8cce918f4d",
+  "parent_commit": "60ee5e637adfff40fa403b32b14ad47c7767727c",
+  "conclusion": "PASS",
+  "decision": "AWAITING_HUMAN_GATE",
+  "merge_authorized": false,
+  "commands": [
+    "SSH with BatchMode, IdentitiesOnly, StrictHostKeyChecking=yes, fixed UserKnownHostsFile and source bind 192.168.150.130",
+    "docker image inspect and docker container inspect on both target hosts",
+    "grep only PROD_INTEGRATION_IMAGE / PROD_ERPNEXT_IMAGE plus permission and redacted backup hash comparison",
+    "docker compose --env-file /etc/clinic-os/*.env -f /etc/clinic-os/production/compose.*.yml config --quiet",
+    "GET-only Integration live/ready, loopback HTTPS, Dex discovery and ERP frappe.ping probes",
+    "systemctl is-active/show clinic-erp-tunnel.service and ss -lntH listener inspection",
+    "source-bound external TCP negative probes and host resolver DNS checks",
+    "node infra/docker/production/validate-production-bom.mjs --self-test",
+    "corepack pnpm test:production-platform",
+    "corepack pnpm validate:deployment-security",
+    "git diff --check 60ee5e637adfff40fa403b32b14ad47c7767727c..e1467c36ea9d717dbe39a5addf628f8cce918f4d"
+  ],
+  "results": [
+    {
+      "check": "Governance chain and artifact hashes",
+      "status": "PASS",
+      "detail": "Implementation, validation and approval principals are separated. Owner authorization, TaskRequest, AgentOutput and implementation receipt match their declared SHA-256 values 4/4."
+    },
+    {
+      "check": "Clinical image and running container identity",
+      "status": "PASS",
+      "detail": "Image Id, RepoDigest and running Integration container .Image are sha256:58da48d316d9175b8594d83229654771f670a9b5eb83e2709944fac0ea958139; OCI revision 8a94193048b9266bba3642a000167c147923b974; full tag plus digest pin matches."
+    },
+    {
+      "check": "Operations image and running container identity",
+      "status": "PASS",
+      "detail": "Image Id and RepoDigest are sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54; OCI revision 60ee5e637adfff40fa403b32b14ad47c7767727c; backend, frontend, websocket, queue-short, queue-long and scheduler container .Image values all match."
+    },
+    {
+      "check": "Environment pin minimality",
+      "status": "PASS",
+      "detail": "Both env files are 0600 root:root with exactly one target pin. After excluding that pin, current and pre-ACI-0269 backup SHA-256 values match on each host."
+    },
+    {
+      "check": "Compose configuration and source provenance",
+      "status": "PASS_WITH_WARNING",
+      "detail": "Both config --quiet checks pass and custom images resolve to immutable digests. Operations Compose blob matches e1467c3. Clinical /etc Compose is a pre-existing host overlay with documented CA and host-gateway adaptations and does not match the repository blob; runtime and confinement checks pass."
+    },
+    {
+      "check": "Health, TLS and cross-host tunnel",
+      "status": "PASS",
+      "detail": "Integration live/ready HTTP 200 with 7/7 checks, loopback HTTPS and Dex discovery HTTP 200, local and tunneled ERP ping pong, tunnel active. Loopback certificate CN clinic.boonai.cn is valid 2026-09-20 through 2026-10-20 but is self-signed."
+    },
+    {
+      "check": "Public exposure and DNS negative checks",
+      "status": "PASS",
+      "detail": "Ten source-bound business-port probes across both hosts time out; listeners are loopback, Docker bridge or container internal only; both host resolvers return no clinic.boonai.cn A record."
+    },
+    {
+      "check": "Local production platform regressions",
+      "status": "PASS",
+      "detail": "BOM validator self-test passes; production-platform runs 2 files / 18 tests passing; deployment-security self-test, baseline and loopback scanner self-test pass; candidate diff whitespace check passes."
+    }
+  ],
+  "coverage": [
+    "Strict known-host identity and read-only access to both Beijing hosts",
+    "Loaded image Id, RepoDigest, OCI revision and running container identity",
+    "Single-line immutable env pin and redacted before/after minimality",
+    "Compose parse and resolved custom image references",
+    "Integration live/ready and Dex loopback routing",
+    "ERP local and cross-host tunneled ping",
+    "Loopback/bridge listener confinement, external port negatives and DNS negative",
+    "Local BOM, production-platform and deployment-security regression gates"
+  ],
+  "warnings": [
+    "Clinical host /etc Compose is a pre-existing host-specific overlay and does not byte-match the current repository Compose; it should be explicitly versioned or reconciled in a later controlled slice.",
+    "Target-host transfer archives have already been removed, so target archive bytes could not be rehashed; loaded image identities and running container Ids were independently verified instead.",
+    "The review did not replay or observe implementation-time network events; it proves current immutable pins and running state and performed no pull.",
+    "The current loopback TLS certificate is short-lived and self-signed, not a public production trust-chain proof."
+  ],
+  "unverified_items": [
+    "Owner final acceptance remains pending.",
+    "Image signing, SBOM and remote registry publish/pull are not verified.",
+    "Public DNS, publicly trusted TLS, 80/443 enablement and real production traffic remain withheld.",
+    "No real patient data, real-staff full flow, browser P0 E2E, backup restore, field training or controlled pilot was performed.",
+    "This PASS does not authorize push, DNS/firewall changes, public exposure or lifting GO_LIVE_WITHHELD."
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0269-independent-review.md",
+      "integrity_sha256": "953b94611357865318c021309cf4bad2f4b56ddfbb71f92495818e986631e670"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0269-owner-host-distribution-authorization.json",
+      "integrity_sha256": "5d9ba09bb1f448be279a32246e98e5132fc68c2efa983c6ccc5f06c3638188d1"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0269.json",
+      "integrity_sha256": "b52694c0ec393b4b00547ff4e84178c89b0cca8a022302b7b6fb8a9adb21dc96"
+    },
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0269.json",
+      "integrity_sha256": "00e2b3273e00945789e8cd3b7cf4b25580e84f8260df9669b7ba2180b0e4022d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0269-production-image-distribution-receipt.md",
+      "integrity_sha256": "e5deb950a63b9f89180574cfd743ecbba7aee65445af382c0393fd2c6801512c"
+    }
+  ],
+  "next_action": "Project owner may perform final human acceptance for the verified dual-host image distribution, immutable pins and preflight evidence only. DNS, public ports, real data and GO_LIVE remain separately gated.",
+  "prohibited_until_next_gate": [
+    "Do not push git or images",
+    "Do not change DNS, firewall, Nginx or public ports",
+    "Do not introduce real patient data or production traffic",
+    "Do not claim PRODUCTION-READY or lift GO_LIVE_WITHHELD"
+  ],
+  "integrity_sha256": "0269010000000000000000000000000000000000000000000000000000000000"
+}
