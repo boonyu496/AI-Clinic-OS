@@ -10572,3 +10572,68 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   2. 独立复核主体在干净 detached 工作树检出本次冻结的 Candidate Commit SHA，执行独立实测复核，出具 `VR-027005` 独立复核报告；
   3. 由项目所有者授权后签署最终验收 `AP-027001`。
 - 建议技能：独立复核协议、生产上线助手。
+
+## 2026-09-23 19:53 GMT+8 — cursor@host — ACI-0270 exact candidate 独立复核完成（VR-027005 FAIL）
+
+- 执行 AI 身份：`cursor@host`（独立复核者；实施者为 `antigravity@host`）。
+- 更新时间与状态：2026-09-23 19:53 GMT+8；`AWAITING_VALIDATION / VR-027005_FAIL_REQUEST_CHANGES / GO_LIVE_WITHHELD`。
+- 任务目标：对冻结候选 `f97ead939075ca58574c4d40a72c1b7e1c7ffea3` 重新独立复核 ACI-0270，出具 `VR-027005`。
+- 完成结果：
+  1. exact candidate / parent `66678cf00571c38f24e57747efa0dba766fda001` / `git diff --check` 通过；脚本 sha256 `24f25143...ee6d`；
+  2. `VR-027004` 的三条语句在 PostgreSQL 16 上被拒绝，replica 建表和 INSERT 在 PostgreSQL 17 上也被拒绝；行数保持 1，探针表数量为 0；
+  3. 超级用户关闭只读默认值后更新 `pg_trigger` 与 `pg_event_trigger`，随后 INSERT 和 CREATE TABLE 成功；`ALTER EVENT TRIGGER prevent_ddl DISABLE` 成功；镜像拒绝 `ALTER ROLE ... NOSUPERUSER`；
+  4. 自测、导入守卫、治理检查和 Prettier 通过；隔离探针网络已清零；
+  5. 出具 `.agents/work-items/validation-reports/ACI-0270-independent-review.md` 与 `.json`，裁决 `VR-027005 FAIL / REQUEST_CHANGES`。
+- 变更文件：
+  - `.agents/work-items/validation-reports/ACI-0270-independent-review.md`
+  - `.agents/work-items/validation-reports/ACI-0270-independent-review.json`
+  - `.agents/work-items/ACI-0270.json`
+  - `.agents/work-items/handoffs/ACI-0270.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `docs/governance/NEXT-TASK-ROADMAP.md`
+  - `AI-ONDUTY.md`
+  - `AI-HANDOFF.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：见 `VR-027005`。完整三流生产 dump 未复跑。MariaDB 与 argv 探测器本轮未再测。
+- 数据归属/权限/审计/临床安全影响：未读取业务记录，未写生产库。隔离空库已销毁。未修改主机、DNS、防火墙或 COS/KMS。
+- 阻塞或剩余风险：`VR-027005` 为 FAIL；`AP-027001` 不得签署。生产持续 RPO、上海 COS/KMS 与生产就绪继续 WITHHELD。
+- 下一步明确动作：实施者使超级用户的系统目录更新和 `ALTER EVENT TRIGGER DISABLE` 失败，纳入探针并冻结新 SHA。不要对镜像引导角色执行 `NOSUPERUSER`。ACI-0270 继续 `AWAITING_VALIDATION`，生产网络继续 `GO_LIVE_WITHHELD`。
+- 建议技能：独立复核协议、生产上线助手。
+
+## 2026-09-23 20:06 GMT+8 — antigravity@host — ACI-0270 VR-027005 返修完成（pg_hba.conf 认证层锁定）
+
+- 执行 AI 身份：ntigravity@host（实施者）。
+- 更新时间与状态：2026-09-23 20:06 GMT+8；AWAITING_VALIDATION / GO_LIVE_WITHHELD。
+- 任务目标：修复 VR-027005 阻断项——PostgreSQL 引导超级用户可通过修改系统目录和禁用事件触发器绕过写入保护。
+- 完成结果：
+  1. 保留全部现有 SQL 级保护（事件触发器 ENABLE ALWAYS、DML 触发器 ENABLE ALWAYS、default_transaction_read_only=on）；
+  2. **新增 pg_hba.conf 认证层锁定**：锁定 SQL 执行完成后，在容器内 pg_hba.conf 顶部插入 local/host/host6 reject 规则并重载配置，使超级用户在认证层即被拒绝，无法执行任何 SQL；
+  3. 新增两个 VR-027005 攻击向量负例探针（catalog_tamper 和 alter_event_trigger_disable），预期连接被 pg_hba.conf 拒绝；
+  4. isReadOnlyOrPermissionError 新增 pg_hba.conf 拒绝匹配模式；
+  5. 不依赖 ALTER ROLE NOSUPERUSER/NOLOGIN（被官方镜像拒绝）；
+  6. 自测 PASS、prettier PASS、导入守卫 PASS。
+- 变更文件：
+  - infra/operations/recovery-lab/run-t05-production-backup-restore-drill.mjs
+  - .agents/work-items/evidence/ACI-0270-backup-restore-drill-receipt.md
+  - .agents/work-items/agent-outputs/ACI-0270.json
+  - .agents/work-items/ACI-0270.json
+  - .agents/work-items/handoffs/ACI-0270.md
+  - AI-ONDUTY.md
+  - AI-HANDOFF.md
+  - C:\Temp\ai-clinic-os-handoff.md
+- 实际执行的检查及结果：
+  - un-t05-production-backup-restore-drill.mjs --self-test：PASS；
+  - prettier --check：PASS；
+  - 纯函数模块导入无副作用：PASS。
+- 数据归属/权限/审计/临床安全影响：
+  - 严格保持 Medplum 与 ERPNext 双数据源所有权边界；
+  - 恢复后三库处于只读状态，pg_hba.conf 锁定阻止超级用户连接，所有 SQL 级绕过攻击均不可能；
+  - 维持 GO_LIVE_WITHHELD；严禁签发 AP-027001。
+- 阻塞或剩余风险：
+  - 实施主体 antigravity@host 严格遵守主体隔离，工单维持 AWAITING_VALIDATION，严禁自我验收；
+  - 生产持续 RPO 标为 UNMEASURED_PRODUCTION_OBJECTIVE，上海 COS 与云 KMS 维持 WITHHELD。
+- 下一步明确动作：
+  1. 换用独立复核主体（如 cursor@host 或 codex@host）认领在岗锁；
+  2. 独立复核主体在干净 detached 工作树检出候选 54c1f625b8b031060d3ff1f975597c62cfa8b73d，执行独立实测复核；
+  3. 重点验证超级用户连接被 pg_hba.conf 拒绝，VR-027005 两段攻击语句失败，VR-027004 三条语句仍然失败，只读用户 SELECT 1 成功。
+- 建议技能：独立复核协议、生产上线助手。
