@@ -1,0 +1,106 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027101",
+  "work_item_id": "ACI-0271",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "49d4ef72d9c192448e9eaa4fac5aab6315815034",
+  "commands": [
+    "git worktree add --detach C:\\Temp\\clinic-aci0271-review-49d4ef72 49d4ef72d9c192448e9eaa4fac5aab6315815034",
+    "git rev-parse HEAD; git rev-parse HEAD^; git status --short; git diff --check HEAD^..HEAD",
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm test:pre-pilot-gates; node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs",
+    "verifyN3PrePilotGates('C:/Temp/aci0271-definitely-missing-root') negative control",
+    "corepack pnpm test:alert-ops; corepack pnpm test:field-walkthrough; corepack pnpm test:pilot-monitor; corepack pnpm test:p0-rehearsal; corepack pnpm test:go-live-decision",
+    "corepack pnpm format:check; corepack pnpm lint; corepack pnpm typecheck; corepack pnpm build",
+    "corepack pnpm validate:agent-governance; corepack pnpm validate:work-items; corepack pnpm validate:handoffs; corepack pnpm scan:sensitive-logs; corepack pnpm validate:deployment-security",
+    "corepack pnpm test; rerun two failed Doctor Web test files; corepack pnpm test without parallel build",
+    "Compare docs/26 against docs/18, docs/README, Delivery Plan section 13.1 and docs/31 Phase 6"
+  ],
+  "results": [
+    {
+      "command": "Exact candidate fixation and referenced artifact hashes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0271-independent-review.md",
+        "integrity_sha256": "927da3ba588e2404aff61210bf85c863b87767f4461ca4d5734f8c3f7cc99df3"
+      }
+    },
+    {
+      "command": "N3 audit aggregation and nonexistent-root negative control",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs",
+        "integrity_sha256": "5cc2820985ac26efe4b077028ef2d2c90e4d45dc7eb7f3a227321c7839f00b51"
+      }
+    },
+    {
+      "command": "corepack pnpm lint",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs",
+        "integrity_sha256": "5cc2820985ac26efe4b077028ef2d2c90e4d45dc7eb7f3a227321c7839f00b51"
+      }
+    },
+    {
+      "command": "Field pack comparison with accepted baseline",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
+        "integrity_sha256": "07fa8e67ca1cfb82399ef5ed013b0da0b8abbcbb501aaf393ad35f104dfd26d0"
+      }
+    },
+    {
+      "command": "Specialty gates, format, typecheck, build, governance and second full test run",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0271-independent-review.md",
+        "integrity_sha256": "927da3ba588e2404aff61210bf85c863b87767f4461ca4d5734f8c3f7cc99df3"
+      }
+    },
+    {
+      "command": "First full monorepo test run",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0271-independent-review.md",
+        "integrity_sha256": "927da3ba588e2404aff61210bf85c863b87767f4461ca4d5734f8c3f7cc99df3"
+      }
+    }
+  ],
+  "coverage": [
+    "Exact SHA, clean detached tree, changed paths and referenced artifact hashes",
+    "Synthetic specialty gates and false-positive negative control",
+    "Engineering and governance checks, including one full test retry",
+    "Paper continuity fields, field-pack status claims and section 13.1 alignment"
+  ],
+  "unverified_items": [
+    "No real alert delivery or on-call response was measured.",
+    "No production IAM, FHIR, ERP, backup RPO or physical device was independently exercised.",
+    "No doctor field walkthrough, paper printout/drill, section 13.1 or section 13.2 signature was performed.",
+    "No real patient data, deployment, remote push, public port or DNS was touched. GO_LIVE_WITHHELD remains active."
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0271-independent-review.md",
+      "integrity_sha256": "927da3ba588e2404aff61210bf85c863b87767f4461ca4d5734f8c3f7cc99df3"
+    },
+    {
+      "uri": "repo://infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs",
+      "integrity_sha256": "5cc2820985ac26efe4b077028ef2d2c90e4d45dc7eb7f3a227321c7839f00b51"
+    },
+    {
+      "uri": "repo://docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
+      "integrity_sha256": "07fa8e67ca1cfb82399ef5ed013b0da0b8abbcbb501aaf393ad35f104dfd26d0"
+    }
+  ],
+  "integrity_sha256": "7107ce3590f8525e22d6aa106c2e2832aae79c397fb8784bc975d5f8ab63fc64"
+}

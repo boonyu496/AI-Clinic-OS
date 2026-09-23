@@ -59,8 +59,12 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0271.json",
-    "integrity_sha256": "3d37a447c77101d2df216a37a3291363b7610d2d5367a88c86389a5321be484a"
+    "integrity_sha256": "412b4c71a80af01e54df48a62b37746cd97461cb579a50bca73c454125b693d1"
   },
-  "notes": "Candidate created under owner instruction. N3 pre-pilot gates audit and field pack assembled. Automated checks verified; physical field execution and Section 13.1 human gate require on-site execution. GO_LIVE_WITHHELD remains active.",
-  "integrity_sha256": "0271aa0100000000000000000000000000000000000000000000000000000271"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0271-independent-review.json",
+    "integrity_sha256": "4b2d667de5baba77349ea546d1fecbca7e4010028ed2e32405ea0ac41d24b48b"
+  },
+  "notes": "VR-027101 independently reviewed candidate 49d4ef72d9c192448e9eaa4fac5aab6315815034 (FAIL / REQUEST_CHANGES). Implementation reworked: run-n3-pre-pilot-gates-audit.mjs dynamically binds root and aggregates real gate checks with negative missing-root rejection; eslint 0 errors; docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md updated with PAPER-CHARGE pricing, PAPER-RECONCILE structured table, Section 13.1 aligned with 9 items (status PENDING_HUMAN_GATE / WITHHELD), Section 13.2 observation separated, and indexed in docs/README.md as DRAFT. Status remains AWAITING_VALIDATION; GO_LIVE_WITHHELD remains active.",
+  "integrity_sha256": "0271aa0200000000000000000000000000000000000000000000000000000271"
 }

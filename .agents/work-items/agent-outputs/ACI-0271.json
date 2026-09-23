@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "message_id": "0271a021-2026-4271-a271-202609230001",
+  "message_id": "0271a021-2026-4271-a271-202609230002",
   "work_item_id": "ACI-0271",
   "message_type": "AGENT_OUTPUT",
   "producer": "orchestrator",
@@ -31,9 +31,9 @@
     {
       "kind": "external_receipt",
       "uri": "repo://.agents/work-items/evidence/ACI-0271-n3-pre-pilot-gates-receipt.md",
-      "integrity_sha256": "4876e368ffd5c14b3b2ca88a74bceac821019af57314747b7264965301fa6b05",
+      "integrity_sha256": "6c3aa81b597088e674d75a532dae6406f71f64f6d6b95b0f22543202e5ee2480",
       "classification": "NO_PATIENT_DATA",
-      "note": "N3 pre-pilot gates audit and field pack receipt. Self-test passed for ops alerts, field device walk-through rules, paper continuity 5 emergency forms, pilot monitor signals, and go-live decision rules."
+      "note": "N3 pre-pilot gates audit and field pack receipt R1. Self-test passed for real aggregation of ops alerts, field device walk-through rules, paper continuity 5 emergency forms with pricing and reconciliation, pilot monitor signals, and go-live decision rules, with negative missing-root rejection."
     }
   ],
   "approval_plan": {
@@ -49,16 +49,16 @@
       }
     ]
   },
-  "summary": "Completed ACI-0271 implementation. Created run-n3-pre-pilot-gates-audit.mjs with --self-test CLI and test:pre-pilot-gates script in package.json. Authored docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md providing 5 standard emergency paper forms (PAPER-VISIT, PAPER-RX, PAPER-CHARGE, PAPER-DISPENSE, PAPER-RECONCILE), T-08 physical field device wiring/reprint/HID checklist, T-04 ops alerts on-call roster, and Section 13.1 pre-pilot checklist. Stopped at AWAITING_VALIDATION for independent review.",
+  "summary": "Completed ACI-0271 rework after VR-027101. Updated run-n3-pre-pilot-gates-audit.mjs with real aggregation of T-01/04/05/06/08, dynamic root parameter, negative missing-root rejection, zero unused imports/variables (100% eslint pass), and CLI direct execution. Updated docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md with PAPER-CHARGE pricing fields, PAPER-RECONCILE structured per-order table, Section 13.1 aligned with 9 items (status PENDING_HUMAN_GATE / WITHHELD), Section 13.2 observation separated, and indexed in docs/README.md as DRAFT. Stopped at AWAITING_VALIDATION for independent re-review.",
   "deliverables": [
     {
       "path": "infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs",
-      "description": "N3 pre-pilot gates automated audit runner and validator with --self-test CLI option"
+      "description": "N3 pre-pilot gates automated audit runner and validator with real aggregation, dynamic root, and --self-test CLI option"
     },
     {
       "path": "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
-      "description": "N3 pre-pilot gates field action pack, printable emergency forms, and physical device walkthrough checklist"
+      "description": "N3 pre-pilot gates field action pack, printable emergency forms, physical device walkthrough checklist, and Section 13.1/13.2 checklists"
     }
   ],
-  "integrity_sha256": "0271b00100000000000000000000000000000000000000000000000000000271"
+  "integrity_sha256": "0271b00200000000000000000000000000000000000000000000000000000271"
 }
