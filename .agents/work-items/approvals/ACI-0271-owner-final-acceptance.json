@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-027101",
+  "work_item_id": "ACI-0271",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-23T23:25:00+08:00",
+  "authorization_source": "direct owner instruction in current conversation: 对 ACI-0271 批准授权签收和合入",
+  "recording_clerk": "antigravity@host",
+  "accepted_candidate": {
+    "baseline_sha": "72b67ac3a0440a1963b759da712ffaa3cb378203",
+    "parent_sha": "2f21e2691ff3259e264e63cc6abfbdbdf980b471",
+    "script_path": "infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs",
+    "script_sha256": "9c7137b332ecb7dfaf82cbb77adfe358ee9ece53e3bcd515bfad60d3023530af",
+    "validation_report": "VR-027104",
+    "note": "VR-027104 independently verified in clean detached tree that exact candidate 72b67ac3 binds T-05 accepted report bytes, exact candidate SHA, script SHA, and PASS conclusion, and fail-closed controls reject same-id forged reports, wrong SHAs, and missing fields. Full monorepo tests, lint, format, typecheck, build, governance and security checks pass. This acceptance records local governance acceptance only. It does not open public 80/443 ports, configure production DNS, admit real patients, or lift GO_LIVE_WITHHELD. Physical clinic execution, printer/scanner walkthrough, paper continuity drill, and section 13.1/13.2 human signatures remain WITHHELD."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-027104",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0271-independent-review-r4.json",
+      "integrity_sha256": "1b6c73a6e1a42c5d3346e736dcf55521e3eea0f73ffca6a56e7d2e970d06d98b",
+      "conclusion": "PASS",
+      "note": "Independent copilot@host review confirmed exact candidate binding, fail-closed negative controls, 9/9 changed_paths match, and clean detached verification."
+    }
+  ],
+  "scope_accepted": "Accept ACI-0271 N3 pre-pilot gates audit and field pack verification candidate 72b67ac3a0440a1963b759da712ffaa3cb378203. Preserve GO_LIVE_WITHHELD.",
+  "not_accepted": [
+    "Public production traffic or DNS resolution",
+    "Real patient data or production clinical operation",
+    "PRODUCTION-READY status",
+    "Opening public ports 80/443 or removing firewall restrictions",
+    "Push to remote repository or public image registry",
+    "Lifting GO_LIVE_WITHHELD",
+    "Section 13.1 pilot launch sign-off or Section 13.2 go-live sign-off",
+    "Physical clinic equipment cabling, printer/scanner verification, and paper continuity drill"
+  ],
+  "merge_authorization": {
+    "authorized": true,
+    "merge_scope": "Local governance acceptance metadata, ACI-0271 work item status, handoff, roadmap index and approval record; candidate commit already in local history; no remote push.",
+    "merge_method": "local governance commit; no remote push",
+    "post_merge_gate": "GO_LIVE_WITHHELD remains active; physical clinic walkthrough and section 13.1 pilot gate require separate authorization"
+  },
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}

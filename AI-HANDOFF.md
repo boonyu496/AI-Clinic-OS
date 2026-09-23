@@ -10955,3 +10955,57 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
 - 阻塞或剩余风险：现场设备、纸质实物、真实告警送达、医生走查、生产身份与 FHIR/ERP 仍未实测。不得最终验收、merge、push、deploy、开放公网或解除 `GO_LIVE_WITHHELD`。实施者不得自验收。
 - 下一步明确动作：由非 `cursor@host` 在干净 detached 工作树检出 exact SHA `72b67ac3a0440a1963b759da712ffaa3cb378203`（父提交 `2f21e2691ff3259e264e63cc6abfbdbdf980b471`），复测伪 PASS / 错 SHA / 错脚本哈希、`format:check` 与 `changed_paths`，出具下一轮独立复核。不要复核其后的交接提交。
 - 建议技能：`karpathy-guidelines`、独立复核协议。
+
+## 2026-09-23 23:22 GMT+8 — copilot@host — ACI-0271 VR-027104 独立复核通过，等待人类门禁
+
+- 执行 AI 身份：`copilot@host`（经项目负责人明确授权接管 `VR-027104`；与实施者 `cursor@host` 分离）。
+- 更新时间与状态：`VALIDATED_CANDIDATE / PASS / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD`。
+- 任务目标：在 clean detached exact-SHA 工作树复核候选 `72b67ac3a0440a1963b759da712ffaa3cb378203`，完成 VR-027104。
+- 完成结果：T-05 已绑定 AP-027001 报告 URI、原始字节哈希、接受候选 SHA、被审脚本哈希与 PASS 结论；同编号伪 PASS、错误候选/脚本 SHA 与缺字段负例均 fail closed。候选格式、Lint、TypeScript、Build、全仓测试、敏感日志、部署安全、治理校验和 `changed_paths` 9/9 对账全部通过；签发 `.agents/work-items/validation-reports/ACI-0271-independent-review-r4.md/.json`，结论 `PASS / AWAITING_HUMAN_GATE`。
+- 变更文件：VR-027104 报告 `.md/.json`、ACI-0271 工单状态/报告引用、ACI-0271 Task 交接、交接索引、路线图、`AI-HANDOFF.md`、`AI-ONDUTY.md` 与临时交接快照。未修改候选业务代码。
+- 实际执行的检查及结果：`corepack pnpm install --frozen-lockfile` PASS；N3 self-test、`test:pre-pilot-gates`、正常 FULL_AUDIT PASS；Integration 1442 passed/36 skipped、Doctor Web 256 passed、design tokens 4 passed；Lint、Prettier、typecheck、build、治理三检、敏感日志与部署安全 PASS。
+- 数据归属/权限/审计/临床安全影响：仅治理与独立证据文件变更；未访问真实患者、Medplum、ERPNext 或生产数据。现场打印/扫码、纸质断网演练、医生走查、§13.1/13.2 人类签署、生产身份与真实外部集成均未验证；不解除 `GO_LIVE_WITHHELD`，不构成 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 阻塞或剩余风险：等待项目负责人最终人类门禁；现场物理执行和正式签字仍 WITHHELD。禁止由本复核替代现场签署，禁止未经授权 merge、push、deploy。
+- 下一步明确动作：项目负责人审阅 VR-027104；若批准，另按治理流程执行本地接受/后续动作，继续保留 `GO_LIVE_WITHHELD`。
+- 建议技能：`karpathy-guidelines`、独立复核协议、`handoff`。
+
+## 2026-09-23 23:28 GMT+8 — antigravity@host — ACI-0271 项目所有者最终验收 AP-027101 与本地治理合入
+
+- 执行 AI 身份：`antigravity@host`（记录项目所有者明确授权签收与本地合入）。
+- 更新时间与状态：`ACCEPTED / AP-027101 / GO_LIVE_WITHHELD`。
+- 任务目标：响应项目所有者直接指令“对 ACI-0271 批准授权签收和合入”，完成 AP-027101 项目所有者最终验收登记，将 ACI-0271 工单流转至 `ACCEPTED` 并完成本地治理合入。
+- 完成结果：
+  1. 签发项目所有者最终验收记录 `.agents/work-items/approvals/ACI-0271-owner-final-acceptance.json`（编号 `AP-027101`），绑定 exact candidate `72b67ac3a0440a1963b759da712ffaa3cb378203` 与独立复核报告 `VR-027104`（`PASS`）；
+  2. 工单 `.agents/work-items/ACI-0271.json` 状态跃迁为 `ACCEPTED`，补齐 `final_acceptance_ref` 与验收备注，更新规范紧凑自哈希；
+  3. 更新 Task 交接 `.agents/work-items/handoffs/ACI-0271.md`、交接索引 `HANDOFF-INDEX.md` 与看板 `docs/governance/NEXT-TASK-ROADMAP.md`；
+  4. 全量运行治理校验（agent-governance、work-items、handoffs、format:check）全部 PASS。
+- 变更文件：
+  - `.agents/work-items/approvals/ACI-0271-owner-final-acceptance.json`（新增）
+  - `.agents/work-items/validation-reports/ACI-0271-independent-review-r4.json`（新增，由 copilot@host 交付）
+  - `.agents/work-items/validation-reports/ACI-0271-independent-review-r4.md`（新增，由 copilot@host 交付）
+  - `.agents/work-items/ACI-0271.json`
+  - `.agents/work-items/handoffs/ACI-0271.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `docs/governance/NEXT-TASK-ROADMAP.md`
+  - `AI-ONDUTY.md`
+  - `AI-HANDOFF.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - `corepack pnpm validate:agent-governance`：PASS；
+  - `corepack pnpm validate:work-items`：PASS；
+  - `corepack pnpm validate:handoffs`：PASS；
+  - `corepack pnpm format:check`：PASS；
+  - `git diff --check`：PASS。
+- 数据归属/权限/审计/临床安全影响：
+  - 仅治理与验收记录更新，未修改业务代码，未访问真实患者、Medplum 或 ERPNext 业务数据；
+  - 纸质单据仍为离线应急凭证，不取代正式源系统事实；
+  - 现场物理打印机/扫码枪走查、纸质实物印制、断网演练及交付计划 §13.1/13.2 人类签署仍保持 WITHHELD / FORBIDDEN；
+  - 公网 80/443 DROP、生产 DNS 未解析保持有效；未 push 远端；维持 `GO_LIVE_WITHHELD`。
+- 阻塞或剩余风险：
+  - 现场物理设备接线、打印扫码实机操作与纸质单据实物需诊所现场人员执行；
+  - 交付计划第 13.1 节试点启动包需人类责任人正式签字；
+  - 保持 `GO_LIVE_WITHHELD`，严禁未经单独授权执行远程 push、生产部署或公网放行。
+- 下一步明确动作：
+  - 按 `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md` 准备诊所现场打印机、扫码枪与纸质单据物理走查物料；
+  - 等待项目所有者下达下一工作项指令。
+- 建议技能：`karpathy-guidelines`、`handoff`。

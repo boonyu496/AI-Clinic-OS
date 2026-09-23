@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0271",
   "title": "N3 试点前门禁核验（告警与值守、现场设备走查、纸质连续性应急）",
   "construction_phase": "PRE_PILOT_GATES",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -62,9 +62,14 @@
     "integrity_sha256": "050b82fea77598c5adbe4f9be05fd5aa0258521770f701841390b51ef4b050ad"
   },
   "validation_report_ref": {
-    "uri": "repo://.agents/work-items/validation-reports/ACI-0271-independent-review-r3.json",
-    "integrity_sha256": "f57e4cccb433d0f4a7e69e1ff33008fcac05ba6b3f030efa119d50181edd1b36"
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0271-independent-review-r4.json",
+    "integrity_sha256": "1b6c73a6e1a42c5d3346e736dcf55521e3eea0f73ffca6a56e7d2e970d06d98b"
   },
-  "notes": "VR-027103 reviewed candidate 2fe92ebc9190e319970e32206c73fe26e3c32478 and decided FAIL / REQUEST_CHANGES. cursor@host remediated T-05 report byte binding, roadmap Prettier failure and AgentOutput changed_paths. Status remains AWAITING_VALIDATION. GO_LIVE_WITHHELD remains active. The implementer must not self-accept.",
-  "integrity_sha256": "e57eb66e346d9c5da6e050cd64cd777dfc648581c19e59b6a91e7092e4feb3c7"
+  "notes": "ACCEPTED via AP-027101 after VR-027104 PASS. Exact candidate 72b67ac3a0440a1963b759da712ffaa3cb378203 verified pre-pilot gate aggregation with bound T-05 accepted evidence, fail-closed controls for forged reports and missing dependencies, and clean detached monorepo checks. Status is ACCEPTED; candidate merged to local main history. GO_LIVE_WITHHELD remains active. Physical clinic execution, printer/scanner walkthrough, paper continuity drill, and section 13.1/13.2 human signatures remain WITHHELD.",
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0271-owner-final-acceptance.json",
+    "integrity_sha256": "015deabc822b41ced6e1bdfaffa34ce035754be19ea4957b455adc2abf452e34",
+    "acceptance_id": "AP-027101"
+  },
+  "integrity_sha256": "4db21ccb422ee7983410d86b456171b88820a57b7137bd83eb66caf04b8feaff"
 }

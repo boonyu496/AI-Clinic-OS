@@ -1,0 +1,51 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027104",
+  "work_item_id": "ACI-0271",
+  "risk_level": "HIGH",
+  "scope": {"scope_type": "PROJECT", "tenant_id": "GLOBAL", "clinic_id": "GLOBAL"},
+  "implementation_principal": "cursor@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "CLEAN_DETACHED_EXACT_SHA_WITH_ISOLATED_NEGATIVE_CONTROL",
+  "commit_or_tree_ref": "72b67ac3a0440a1963b759da712ffaa3cb378203",
+  "repository_head": "72b67ac3a0440a1963b759da712ffaa3cb378203",
+  "parent_commit": "2f21e2691ff3259e264e63cc6abfbdbdf980b471",
+  "commands": [
+    "git worktree add --detach C:\\Temp\\clinic-aci0271-review-72b67ac3 72b67ac3a0440a1963b759da712ffaa3cb378203",
+    "corepack pnpm install --frozen-lockfile",
+    "node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs --self-test; corepack pnpm test:pre-pilot-gates",
+    "node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs",
+    "corepack pnpm validate:agent-governance; corepack pnpm validate:work-items; corepack pnpm validate:handoffs",
+    "corepack pnpm lint; corepack pnpm format:check; corepack pnpm typecheck; corepack pnpm build",
+    "corepack pnpm scan:sensitive-logs; corepack pnpm validate:deployment-security; corepack pnpm test",
+    "git diff --name-only HEAD^ HEAD compared with AgentOutput.changed_paths"
+  ],
+  "results": [
+    {"command": "Exact SHA, parent, detached clean, diff check", "status": "PASS"},
+    {"command": "T-05 bound report bytes, candidate SHA and script SHA", "status": "PASS"},
+    {"command": "Same-id forged PASS, wrong candidate/script SHA and missing fields", "status": "PASS_FAIL_CLOSED"},
+    {"command": "N3 self-test, FULL_AUDIT and pre-pilot test", "status": "PASS"},
+    {"command": "Governance, format, lint, typecheck, build, sensitive logs and deployment security", "status": "PASS"},
+    {"command": "Full monorepo tests", "status": "PASS"}
+  ],
+  "coverage": [
+    "Exact candidate binding and nine-path changed_paths reconciliation",
+    "Normal N3 audit and adversarial T-05 fail-closed controls",
+    "Repository engineering, governance and full monorepo regression checks"
+  ],
+  "unverified_items": [
+    "Real PostgreSQL 16/17 recovery drill, Medplum, ERPNext, production IAM and live alert delivery",
+    "Physical printer/scanner, paper continuity drill, doctor walkthrough and human section 13.1/13.2 signatures",
+    "Production deployment, remote push, DNS/public-port changes and real patient data"
+  ],
+  "conclusion": "PASS",
+  "decision": "PASS / AWAITING_HUMAN_GATE",
+  "go_live_status": "GO_LIVE_WITHHELD",
+  "evidence": [
+    {"uri": "repo://.agents/work-items/validation-reports/ACI-0271-independent-review-r4.md", "integrity_sha256": "7bf69f78f87eff03b80d59b994153d9ff39ac200cf369fede0aa5678930fa3c6"},
+    {"uri": "repo://infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs", "integrity_sha256": "9c7137b332ecb7dfaf82cbb77adfe358ee9ece53e3bcd515bfad60d3023530af"},
+    {"uri": "repo://docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md", "integrity_sha256": "8ae2a0d4aec18c216803f33ee0d084ff494b12469042eb0fa7f908fd64a26b48"}
+  ],
+  "integrity_sha256": "63f360f48a152e6ef8ad9c3e7c155e013dfdc510cd69bb40347c199de8cbea6a"
+}
