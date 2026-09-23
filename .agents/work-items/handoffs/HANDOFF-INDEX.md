@@ -11,7 +11,7 @@
 
 | Task ID  | WorkItem 状态       | 当前治理结论                                                                                                                                                                                                                                                    |
 | -------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ACI-0272 | AWAITING_VALIDATION | VR-027201 阻断项已由 antigravity@host 返修（撤回告警完成态表述改回未验证、授权记录手机号脱敏、模式 A 留痕表述规范与引用/自哈希对账重算）；新 candidate SHA 待独立复核 VR-027202；不签发最终验收；现场走查与 §13.1 仍 WITHHELD；GO_LIVE_WITHHELD |
+| ACI-0272 | AWAITING_VALIDATION | VR-027202 PASS / AWAITING_HUMAN_GATE（cursor@host，candidate `2f77f990`）。VR-027201 三项已关闭。未最终验收；现场走查与 §13.1 仍 WITHHELD；GO_LIVE_WITHHELD |
 | ACI-0271 | ACCEPTED            | VR-027104 对 exact candidate `72b67ac3` 独立复核 PASS；AP-027101 项目所有者最终验收并授权合入本地 main；T-05 报告字节/候选 SHA/脚本哈希、格式门禁与 changed_paths 均通过。现场走查与 §13.1/13.2 人类签署仍待完成，GO_LIVE_WITHHELD |
 | ACI-0270 | ACCEPTED            | VR-027007 PASS（cursor@host，candidate `99a4445`）；AP-027001 所有者最终验收并授权合入本地 main；pg_hba.conf 认证层锁定验证通过；生产持续 RPO 未测量，上海 COS/KMS 维持 WITHHELD；GO_LIVE_WITHHELD |
 | ACI-0269 | ACCEPTED            | VR-026901 PASS（codex@host）；AP-026901 所有者最终验收。双机 exact digest 与运行容器身份、env 单行 pin、Compose、Integration 7/7、Dex、ERP 本机/隧道 ping、公网端口和 DNS 负例独立实测通过；未开公网、未改 DNS；GO_LIVE_WITHHELD |

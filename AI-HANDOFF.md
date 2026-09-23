@@ -11111,3 +11111,16 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   - 由非 `antigravity@host` 独立复核 exact SHA `2f77f9905a21969636fff4f768195cd13d3d0c65`，出具 `VR-027202` 独立复核报告；
   - 若复核通过，再交由项目所有者进行最终验收裁决。
 - 建议技能：`karpathy-guidelines`、独立复核协议。
+
+## 2026-09-24 00:25 GMT+8 — cursor@host — ACI-0272 第二轮独立复核 VR-027202
+
+- 执行 AI 身份：`cursor@host`（与实施者 `antigravity@host` 分离）。
+- 更新时间与状态：`PASS / AWAITING_HUMAN_GATE`；工单保持 `AWAITING_VALIDATION`，`GO_LIVE_WITHHELD` 不变。未签发最终验收。
+- 任务目标：在干净 detached 工作树复核 exact SHA `2f77f9905a21969636fff4f768195cd13d3d0c65`，对照 `VR-027201` 三项返修并签发 `VR-027202`。
+- 完成结果：告警完成态已撤回，本候选授权记录与现场包已脱敏，模式 A 不再把电子留痕写成法定依据。8 条 `changed_paths` 与提交差异一致。审计自测、普通 CLI、`format:check`、`lint` 和治理检查通过。报告见 `.agents/work-items/validation-reports/ACI-0272-independent-review-r2.md` 与同名 JSON。候选实现未修改。
+- 变更文件：`VR-027202` 报告 `.md/.json`、`.agents/work-items/ACI-0272.json`、`.agents/work-items/handoffs/ACI-0272.md`、`.agents/work-items/handoffs/HANDOFF-INDEX.md`、`docs/governance/NEXT-TASK-ROADMAP.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查：exact SHA、父提交 `f9032e86`、clean detached、`git diff --check`、路径对账和引用哈希 PASS；N3 自测与普通 CLI PASS；格式、lint、治理五项和部署安全 PASS。未重跑 `typecheck`、`build` 和全仓测试。
+- 数据归属/权限/审计/临床安全影响：未访问真实患者、Medplum、ERPNext 或生产环境。未代签医生或第 13.1/13.2 节批准。`01af1152` 历史 blob 仍含旧明文号码，本候选未重写历史，本记录不复述该号码。
+- 阻塞或剩余风险：现场设备、纸质实物、告警送达、医生走查仍未实测。任务请求自身 `integrity_sha256` 仍是立项时的非内容占位值，工单引用的是该文件原始字节哈希且本轮匹配。不得在本轮之后把复核者的 PASS 直接写成最终验收，除非项目所有者另行裁决。不得 merge、push、deploy 或解除 `GO_LIVE_WITHHELD`。
+- 下一步明确动作：由项目所有者决定是否对候选 `2f77f9905a21969636fff4f768195cd13d3d0c65` 做最终验收。验收范围不得包含现场签署、公网开放或解除 `GO_LIVE_WITHHELD`。
+- 建议技能：`karpathy-guidelines`、独立复核协议。

@@ -1,0 +1,100 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027202",
+  "work_item_id": "ACI-0272",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "CLEAN_DETACHED_EXACT_SHA",
+  "commit_or_tree_ref": "2f77f9905a21969636fff4f768195cd13d3d0c65",
+  "repository_head": "2f77f9905a21969636fff4f768195cd13d3d0c65",
+  "parent_commit": "f9032e8617024cbcf36c570a444f6914fffe19d1",
+  "commands": [
+    "git worktree add --detach C:\\Temp\\clinic-aci0272-review-2f77f990 2f77f9905a21969636fff4f768195cd13d3d0c65",
+    "git rev-parse HEAD; git rev-parse HEAD~1; git status --short; git diff --check HEAD~1 HEAD; git diff --name-only HEAD~1 HEAD",
+    "corepack pnpm install --frozen-lockfile",
+    "node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs --self-test",
+    "node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs",
+    "corepack pnpm format:check; corepack pnpm lint",
+    "validate:agent-governance; validate:work-items; validate:handoffs; scan:sensitive-logs; validate:deployment-security",
+    "VR-027201 phrase, masking, hash and changed_paths inspection"
+  ],
+  "results": [
+    {
+      "command": "Exact SHA, parent, clean detached, diff check and changed_paths",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0272-independent-review-r2.md",
+        "integrity_sha256": "2fd312683a4209f931bf06332e28bff9adbb813f78835b236def8e478e879a29"
+      }
+    },
+    {
+      "command": "VR-027201 alert completion claims removed",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0272-independent-review-r2.md",
+        "integrity_sha256": "2fd312683a4209f931bf06332e28bff9adbb813f78835b236def8e478e879a29"
+      }
+    },
+    {
+      "command": "Authorization and field-pack phone masking in this candidate",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0272-independent-review-r2.md",
+        "integrity_sha256": "2fd312683a4209f931bf06332e28bff9adbb813f78835b236def8e478e879a29"
+      }
+    },
+    {
+      "command": "Mode A wording no longer calls the electronic record the statutory basis",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0272-independent-review-r2.md",
+        "integrity_sha256": "2fd312683a4209f931bf06332e28bff9adbb813f78835b236def8e478e879a29"
+      }
+    },
+    {
+      "command": "N3 self-test, full audit, format, lint, governance and deployment security",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0272-independent-review-r2.md",
+        "integrity_sha256": "2fd312683a4209f931bf06332e28bff9adbb813f78835b236def8e478e879a29"
+      }
+    }
+  ],
+  "coverage": [
+    "Exact candidate 2f77f990, parent f9032e86, clean detached tree and eight-path changed_paths",
+    "Closure of the three VR-027201 findings",
+    "N3 audit and engineering gates for an unchanged audit script"
+  ],
+  "unverified_items": [
+    "No alert delivery, cloud-monitor attachment, physical printer, scanner, paper drill, doctor walkthrough or section 13.1/13.2 signature was tested.",
+    "typecheck, build and the full monorepo test suite were not rerun because this candidate does not change application code or the audit script.",
+    "Commit 01af1152 still contains the earlier unmasked mobile blob. This candidate does not rewrite history.",
+    "task-requests/ACI-0272.json integrity_sha256 remains the pre-existing non-content placeholder. The work-item file reference matches the raw bytes.",
+    "GO_LIVE_WITHHELD remains active. This PASS report does not record owner final acceptance."
+  ],
+  "conclusion": "PASS",
+  "decision": "PASS / AWAITING_HUMAN_GATE",
+  "go_live_status": "GO_LIVE_WITHHELD",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0272-independent-review-r2.md",
+      "integrity_sha256": "2fd312683a4209f931bf06332e28bff9adbb813f78835b236def8e478e879a29"
+    },
+    {
+      "uri": "repo://docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
+      "integrity_sha256": "a6bb239f5372b6c61af0eabe84d2f281d30cabb670a233efc416d0e719f8e5b7"
+    },
+    {
+      "uri": "repo://infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs",
+      "integrity_sha256": "9c7137b332ecb7dfaf82cbb77adfe358ee9ece53e3bcd515bfad60d3023530af"
+    }
+  ],
+  "integrity_sha256": "2c3f2158f1d2e10c9b56bcc4c02e1bba49ce186dec9285e822789276ee6865d3"
+}
