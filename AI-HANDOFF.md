@@ -10791,3 +10791,65 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   3. 通过后由项目所有者审阅决定是否执行最终验收。
 - 建议技能：独立复核协议、生产上线助手、`handoff`。
 
+## 2026-09-23 21:35 GMT+8 — codex@host — ACI-0271 exact-SHA 独立复核 VR-027101
+
+- 更新时间与状态：`FAIL / REQUEST_CHANGES`；工单保持 `AWAITING_VALIDATION`，`GO_LIVE_WITHHELD` 不变。
+- 任务目标：在 clean detached 工作树独立复核候选 `49d4ef72d9c192448e9eaa4fac5aab6315815034` 的 N3 自动审计、现场包和工程/治理门禁。
+- 完成结果：确认父提交 `b5b31d436e3126aaf5a361184df993b8e566903c`、工作树干净、引用文件 SHA-256 匹配；出具 `.agents/work-items/validation-reports/ACI-0271-independent-review.md` 和 `.json`。候选脚本未聚合专项门禁，缺失根目录负例仍返回成功；普通 CLI 不执行审计；`lint` 4 errors；第 13.1 节表格误标 PASS、纸质表单字段缺失，详见报告。未改候选代码。
+- 变更文件：独立复核报告 `.md/.json`、`.agents/work-items/ACI-0271.json`（仅关联失败报告并保持 `AWAITING_VALIDATION`）、`.agents/work-items/handoffs/ACI-0271.md`、`.agents/work-items/handoffs/HANDOFF-INDEX.md`、`docs/governance/NEXT-TASK-ROADMAP.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md` 与 `C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查：detached exact SHA 与 `git diff --check` PASS；`test:pre-pilot-gates` 退出 0 但审计逻辑 FAIL；五项专项测试 PASS；`format:check`、`typecheck`、`build` 及五项治理/安全检查 PASS；`lint` FAIL（4 errors）；全仓测试首轮 Doctor Web 2 项失败，两个文件单独复跑与无并行构建的全仓复跑 PASS。未把首轮波动误判为候选回归。
+- 数据归属/权限/审计/临床安全：没有读取或改动患者、临床或 ERP 业务数据；纸质单仅为离线证据，Medplum/ERPNext 仍各持正式事实；安全缺口是失败门禁被误报通过和逐单对账字段不足。本复核不签署医生、所有者或第 13.1/13.2 节批准。
+- 阻塞或剩余风险：真实告警送达、生产身份与平台、打印扫码、纸质实物、医生现场走查及人类签字未验证；不得 merge、push、部署、开放端口或解除 `GO_LIVE_WITHHELD`。
+- 下一步明确动作：由实施者按 `VR-027101` 一次性修复聚合审计/负例、ESLint、§13.1 证据状态和纸质字段，提交新 exact SHA，交由非实施者重新在 clean detached 工作树复核。
+- 建议技能：`karpathy-guidelines`、独立复核协议；若另行实施返修，按仓库多 AI 协作协议重新认领在岗锁。
+
+## 2026-09-23 21:55 GMT+8 — antigravity@host — ACI-0271 VR-027101 返修完成冻结候选（563a3e14）待独立二轮复核
+
+- 执行 AI 身份：`antigravity@host`（实施者；独立复核主体须非 `antigravity@host`，工单提名 `cursor@host` 或 `codex@host`；审批人为项目所有者）。
+- 更新时间与状态：2026-09-23 21:55 GMT+8；`AWAITING_VALIDATION / REWORK_CANDIDATE_FROZEN / GO_LIVE_WITHHELD`。
+- 任务目标：响应用户指令“请修复，你需要先制定计划后再执行修复”，针对独立复核报告 `VR-027101`（裁决：`FAIL / REQUEST_CHANGES`）完成 ACI-0271 的五项必须返修项，生成并通过自测的新候选提交，停在 `AWAITING_VALIDATION` 等待独立主体二轮复核。
+- 完成结果：
+  1. **[P0] 聚合审计脚本真机检与负例修复**：重构 `run-n3-pre-pilot-gates-audit.mjs`，所有路径基于动态 `root` 形参解析；真实聚合调用部署安全/BOM（T-01/T-06）、警报规约（T-04）、恢复演练 selfTest（T-05）、现场走查规约评估（T-08）、桌面彩排 selfTest、试点监控 selfTest、上线决策 selfTest；`--self-test` 补充不存在根目录负例测试（抛出拒绝断言）；支持 CLI 直接执行（无参数直接运行全量审计输出 JSON）；
+  2. **[P1] 工程门禁修复**：清理 4 处未使用的变量与导入，消费 `root` 形参，全仓 `corepack pnpm lint` 100% PASS（0 errors, 0 warnings）；
+  3. **[P1] 交付计划第 13.1 节与 13.2 节对齐**：重构 `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md` 准入清单，严格对照交付计划 §13.1 官方 9 项清单，明确区分软件切片验证状态与人类签字待办状态（综合状态保持 `PENDING_HUMAN_GATE / WITHHELD`，严禁提前打 PASS）；将 5 日门诊高峰连续观察期移入第 13.2 节转正式生产清单；
+  4. **[P1] 纸质单据最低基线字段补齐**：`PAPER-CHARGE` 补齐应收、实收、欠款三项金额字段，明确标注按 ERP 价目补录；`PAPER-RECONCILE` 重构为结构化逐单明细表（含 Safety Engine 复验、电子记录 ID、差异说明与挂起状态），强化 fail-closed（任何差异保持 `PENDING_RECONCILIATION / STOP_NO_WRITE`，禁止静默覆盖）；
+  5. **[P2] 文档索引与保留期依据**：`docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md` 状态改为 `DRAFT` 并编入 `docs/README.md`；纸质原件留存期改为依据病案法规与 ADR-026 / 18-PAPER-CONTINUITY，由人类合规负责人最终签署确定，未核定前全量封存留存，禁止销毁；
+  6. 重新执行全量门禁与自测试（`npm run test:pre-pilot-gates`、`test:alert-ops`、`test:field-walkthrough`、`test:pilot-monitor`、`test:p0-rehearsal`、`test:go-live-decision` 及治理四检），全部 PASS；
+  7. 候选提交冻结为 `563a3e148990789a366ccb1e23df47610ae20871`，释放在岗锁为 `FREE`。
+- 变更文件：
+  - `infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs`
+  - `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md`
+  - `docs/README.md`
+  - `.agents/work-items/evidence/ACI-0271-n3-pre-pilot-gates-receipt.md`
+  - `.agents/work-items/agent-outputs/ACI-0271.json`
+  - `.agents/work-items/ACI-0271.json`
+  - `.agents/work-items/handoffs/ACI-0271.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `docs/governance/NEXT-TASK-ROADMAP.md`
+  - `AI-ONDUTY.md`
+  - `AI-HANDOFF.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - `corepack pnpm lint`：PASS（0 problems）；
+  - `node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs --self-test`：PASS；
+  - `node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs`：PASS（全量聚合 13 项机检指标）；
+  - `corepack pnpm test:alert-ops`：PASS；
+  - `corepack pnpm test:field-walkthrough`：PASS；
+  - `corepack pnpm test:pilot-monitor`：PASS；
+  - `corepack pnpm test:p0-rehearsal`：PASS；
+  - `corepack pnpm test:go-live-decision`：PASS；
+  - `check-governance.mjs`、`check-work-items.mjs`、`check-handoffs.mjs`、`check-sensitive-logs.mjs`：全部 PASS。
+- 数据归属/权限/审计/临床安全影响：
+  - 严格保持 Medplum 与 ERPNext 双核心事实源边界；
+  - 纸质单据与对账台账补齐后强化了线下到线上的强约束，处方补录必须医生显式操作且过 Safety Engine，禁止护士/AI 代签；
+  - 双机公网 80/443 DROP、生产 DNS 未解析保持闭锁；维持 `GO_LIVE_WITHHELD`；未 push 远端。
+- 阻塞或剩余风险：
+  - 实施主体 `antigravity@host` 严格遵守主体隔离，工单维持 `AWAITING_VALIDATION`，严禁自我复核与自我验收；
+  - 诊所现场物理走查、真实设备接线、纸质单据实物印制与人类签字待现场执行；
+  - 交付计划 §13.1 试点启动审批与 13.2 正式上线签字仍保持 WITHHELD / FORBIDDEN。
+- 下一步明确动作：
+  1. 换用独立复核主体（如 `cursor@host` 或 `codex@host`）在干净 detached 工作树检出 ACI-0271 返修候选提交 `563a3e148990789a366ccb1e23df47610ae20871`；
+  2. 独立复核主体复测门禁与负例，出具独立复核报告 `VR-027102`；
+  3. 通过后由项目所有者审阅决定是否执行最终验收。
+- 建议技能：独立复核协议、生产上线助手、`handoff`。
+
