@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0270",
   "title": "N3 生产数据库备份、加密传输与隔离恢复实测演练（T-05）",
   "construction_phase": "PRE_PILOT_GATES",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -63,8 +63,13 @@
   },
   "validation_report_ref": {
     "uri": "repo://.agents/work-items/validation-reports/ACI-0270-independent-review.json",
-    "integrity_sha256": "4ebe056bd8b2bd8eafa4558d3b3918997c7749c641e44802f609fe87fbf29485"
+    "integrity_sha256": "34add3ccc9ecb0bbffd22885c8f63b72e3e359c7bed34869f3c107a71bab4265"
   },
-  "notes": "VR-027006 FAIL applies to old candidate 54c1f625b8b031060d3ff1f975597c62cfa8b73d. Owner authorized codex@host to take over antigravity@host's uncommitted rework. New code candidate 99a4445c726752ca5e469499d706b8a7a5c07573 gives pg_hba.conf to postgres before replacement, checks three reject rules and zero errors, and requires an exact HBA rejection from a new admin connection. An isolated PostgreSQL 16/17 integration test passed; full three-stream production drill and independent exact-SHA review remain outstanding. AWAITING_VALIDATION and GO_LIVE_WITHHELD remain; AP-027001 is not authorized.",
-  "integrity_sha256": "0270aa0200000000000000000000000000000000000000000000000000000270"
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0270-owner-final-acceptance.json",
+    "integrity_sha256": "f5e6867d3198ecb524d075f77ee611ca49c1d09aecc588a83951d08fd4210ec8",
+    "acceptance_id": "AP-027001"
+  },
+  "notes": "ACCEPTED via AP-027001 after VR-027007 PASS. Exact candidate 99a4445c726752ca5e469499d706b8a7a5c07573 verified pg_hba.conf mode 600 postgres:postgres with three reject rules and rejected new admin sessions on PostgreSQL 16 and 17. Pre-rewrite statement rejection and zero probe table presence confirmed. Status is ACCEPTED; candidate merged to local main. GO_LIVE_WITHHELD remains active. Production continuous RPO, Shanghai COS and KMS remain WITHHELD.",
+  "integrity_sha256": "0270aa0300000000000000000000000000000000000000000000000000000270"
 }

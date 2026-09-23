@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-027001",
+  "work_item_id": "ACI-0270",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-23T21:08:00+08:00",
+  "authorization_source": "direct owner instruction in current conversation: 对VR-027007执行验收合入",
+  "recording_clerk": "antigravity@host",
+  "accepted_candidate": {
+    "baseline_sha": "99a4445c726752ca5e469499d706b8a7a5c07573",
+    "parent_sha": "9a401570432e4ae71d677ccd0cc2e616336fb777",
+    "script_path": "infra/operations/recovery-lab/run-t05-production-backup-restore-drill.mjs",
+    "script_sha256": "b5efbcddb23caaef7c6d979531663caa8ceb2a427349a79a1ac7bf0f906ad640",
+    "validation_report": "VR-027007",
+    "note": "VR-027007 independently verified that the exported HBA command generates postgres:postgres mode 600 pg_hba.conf, three reject rules parse with zero errors, and new admin sessions are rejected on both PostgreSQL 16 and 17. VR-027004 statements still fail before that rewrite. This acceptance records local governance acceptance only. It does not open public 80/443 ports, configure production DNS, admit real patients, or lift GO_LIVE_WITHHELD. Production continuous RPO remains unmeasured, and Shanghai COS and KMS remain WITHHELD."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-027007",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0270-independent-review.json",
+      "integrity_sha256": "34add3ccc9ecb0bbffd22885c8f63b72e3e359c7bed34869f3c107a71bab4265",
+      "conclusion": "PASS",
+      "note": "Independent cursor@host review confirmed pg_hba.conf owner/mode, three reject rules, admin session connection rejection, pre-rewrite statement rejection, and zero probe table presence."
+    }
+  ],
+  "scope_accepted": "Accept ACI-0270 T-05 recovery lab PostgreSQL HBA lockdown verification candidate 99a4445c726752ca5e469499d706b8a7a5c07573. Preserve GO_LIVE_WITHHELD.",
+  "not_accepted": [
+    "Public production traffic or DNS resolution",
+    "Real patient data or production clinical operation",
+    "PRODUCTION-READY status",
+    "Opening public ports 80/443 or removing firewall restrictions",
+    "Push to remote repository or public image registry",
+    "Lifting GO_LIVE_WITHHELD",
+    "Unmeasured continuous production RPO",
+    "Shanghai COS and KMS enablement"
+  ],
+  "merge_authorization": {
+    "authorized": true,
+    "merge_scope": "Local governance acceptance metadata, ACI-0270 work item status, handoff, roadmap index and approval record, and candidate commit fast-forward to local main; no remote push.",
+    "merge_method": "local fast-forward merge of candidate 99a4445c726752ca5e469499d706b8a7a5c07573 to main; no remote push",
+    "post_merge_gate": "GO_LIVE_WITHHELD remains active; N3 pre-pilot gates require separate authorization"
+  },
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "report_id": "VR-027006",
+  "report_id": "VR-027007",
   "work_item_id": "ACI-0270",
   "risk_level": "HIGH",
   "scope": {
@@ -8,88 +8,86 @@
     "tenant_id": "GLOBAL",
     "clinic_id": "GLOBAL"
   },
-  "implementation_principal": "antigravity@host",
+  "implementation_principal": "codex@host",
   "validation_principal": "cursor@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "validation_mode": "CLEAN_DETACHED_EXACT_SHA_WITH_ISOLATED_NEGATIVE_CONTROL",
-  "commit_or_tree_ref": "54c1f625b8b031060d3ff1f975597c62cfa8b73d",
-  "repository_head": "54c1f625b8b031060d3ff1f975597c62cfa8b73d",
-  "parent_commit": "f97ead939075ca58574c4d40a72c1b7e1c7ffea3",
-  "reviewed_script_sha256": "08ba4dab12a541706398a8b259ad5bf441158bb7a29ff1ca3412ce8ee4e0ff97",
-  "conclusion": "FAIL",
-  "decision": "REQUEST_CHANGES",
+  "commit_or_tree_ref": "99a4445c726752ca5e469499d706b8a7a5c07573",
+  "repository_head": "99a4445c726752ca5e469499d706b8a7a5c07573",
+  "parent_commit": "9a401570432e4ae71d677ccd0cc2e616336fb777",
+  "reviewed_script_sha256": "b5efbcddb23caaef7c6d979531663caa8ceb2a427349a79a1ac7bf0f906ad640",
+  "conclusion": "PASS",
+  "decision": "AWAITING_HUMAN_GATE",
   "merge_authorized": false,
   "commands": [
-    "git worktree add --detach C:\\Temp\\clinic-aci0270-review-54c1f62 54c1f625b8b031060d3ff1f975597c62cfa8b73d",
-    "git diff --check f97ead939075ca58574c4d40a72c1b7e1c7ffea3..HEAD",
-    "node --check, --self-test, and import probe of the drill script",
+    "git worktree add --detach C:\\Temp\\clinic-aci0270-review-99a4445 99a4445c726752ca5e469499d706b8a7a5c07573",
+    "git diff --check 9a401570432e4ae71d677ccd0cc2e616336fb777..HEAD",
+    "node --check, --self-test, and exported-command import of the drill script",
+    "node infra/operations/recovery-lab/test-t05-postgres-hba-lockdown.mjs",
+    "independent PostgreSQL 16 and 17 probe using buildPostgresHbaRejectCommand plus VR-027004 statements",
     "governance, work-item and handoff checks on the candidate tree",
-    "prettier --check of the changed drill script",
-    "isolated PostgreSQL 16 and 17 negative controls using the candidate pg_hba rewrite"
+    "prettier --check and eslint of the drill script and HBA integration test"
   ],
   "results": [
     {
       "check": "Exact candidate fixation",
       "status": "PASS",
-      "detail": "Detached HEAD was 54c1f625b8b031060d3ff1f975597c62cfa8b73d, parent f97ead939075ca58574c4d40a72c1b7e1c7ffea3, and git diff --check was clean. Later commits 61bf67a and 9a40157 do not change the drill script."
+      "detail": "Detached HEAD was 99a4445c726752ca5e469499d706b8a7a5c07573, parent 9a401570432e4ae71d677ccd0cc2e616336fb777, and git diff --check was clean. Later commit 0c1d83b7b6af4e010cf7e8f4db3f369fdd50b78a does not change the drill script."
+    },
+    {
+      "check": "pg_hba lockdown",
+      "status": "PASS",
+      "detail": "The candidate rewrite left pg_hba.conf as postgres:postgres mode 600. Three reject rules parsed with zero errors. After reload, new medplum and clinic_int sessions received pg_hba.conf rejects connection for both attack statements and for TCP. The server log did not contain pg_hba.conf was not reloaded. kept_row stayed 1 and write_forbidden_probe stayed 0. Read-only SELECT 1 succeeded."
     },
     {
       "check": "VR-027004 named statements",
       "status": "PASS",
-      "detail": "Before the pg_hba rewrite, CREATE after clearing default_transaction_read_only, CREATE under session_replication_role=replica, and INSERT were rejected on PostgreSQL 16 and 17."
+      "detail": "Before the pg_hba rewrite, CREATE and INSERT after clearing default_transaction_read_only, including session_replication_role=replica, were rejected on PostgreSQL 16 and 17."
     },
     {
-      "check": "pg_hba lockdown",
-      "status": "FAIL",
-      "detail": "The rewritten pg_hba.conf was root:root mode 0600. The server logged Permission denied and pg_hba.conf was not reloaded, while pg_reload_conf() returned true. Both VR-027005 attack statements then succeeded. kept_row became 2 and write_forbidden_probe count became 1."
-    },
-    {
-      "check": "Import guard, self-test, prettier and governance",
+      "check": "Candidate integration test, self-test, lint and governance",
       "status": "PASS",
-      "detail": "Self-test passed. Importing the module did not start the drill. Candidate governance checks passed. Prettier accepted the changed script. Full-repo ESLint was not rerun in the dependency-free worktree."
+      "detail": "test-t05-postgres-hba-lockdown.mjs passed for target-medplum and target-integration. Self-test passed. Import did not start the production drill. Prettier and ESLint passed for the two changed scripts. Candidate governance checks passed. Full typecheck, full unit tests and the production build were not rerun."
     },
     {
       "check": "Isolated lab cleanup",
       "status": "PASS",
-      "detail": "Containers vr027006-pg16 and vr027006-pg17 and network vr027006 were removed. The network filter was empty afterward."
+      "detail": "The candidate test removed its compose project. Independent containers vr027007-pg16 and vr027007-pg17 and network vr027007 were removed. The network filter was empty afterward."
     }
   ],
   "coverage": [
     "Exact candidate SHA and parent",
-    "Candidate pg_hba.conf rewrite and reload on PostgreSQL 16 and 17",
+    "Candidate pg_hba rewrite, ownership, parsed rules, reload log and new-session rejection",
     "VR-027005 catalog update and ALTER EVENT TRIGGER DISABLE",
     "VR-027004 statements before the hba rewrite",
-    "Import side effect, self-test, prettier and governance"
+    "Candidate integration test, self-test, prettier, eslint and governance"
   ],
-  "required_changes": [
-    "The drill's own pg_hba.conf rewrite must leave a file the PostgreSQL OS user can read. After reload, the server log must not contain 'pg_hba.conf was not reloaded', and pg_hba_file_rules must list the three reject rules with a null error. pg_reload_conf() returning true is not sufficient. A new medplum session and a new clinic_int session must then fail both the catalog update plus INSERT/CREATE TABLE and ALTER EVENT TRIGGER prevent_ddl DISABLE. Existing row count must not increase and the probe table count must stay 0. The VR-027004 statements must still fail and the read-only user SELECT 1 must succeed. Do not use ALTER ROLE NOSUPERUSER on the image bootstrap user."
-  ],
+  "required_changes": [],
   "unverified_items": [
     "The full three-stream production dump and restore was not independently rerun.",
     "MariaDB lock and argv detector were not re-executed in this round.",
-    "Full-repo ESLint, unit tests and production build were not rerun.",
+    "Full typecheck, full unit tests and the production build were not rerun.",
     "No patient, employee, prescription, billing or inventory record was read.",
     "Shanghai COS, production KMS, production continuous RPO and production readiness remain WITHHELD.",
-    "AP-027001 is absent and is not authorized by this FAIL report.",
-    "A reviewer-applied chown made the same three rules reject ordinary SQL sessions. That step is outside the candidate and is not a pass. Physical replication could still run IDENTIFY_SYSTEM and could not run SQL."
+    "AP-027001 is absent and is not authorized by this PASS report.",
+    "Physical replication connections were not retested in this round."
   ],
   "evidence": [
     {
       "uri": "repo://.agents/work-items/validation-reports/ACI-0270-independent-review.md",
-      "integrity_sha256": "f19a248f34f051308337581d1ede46d46b8f034737d39d228ffcaa43b8dbf17f"
+      "integrity_sha256": "cf4d85d396cc8c69ade3b08559a7b65b5dc3ebe259f849a7e180c40826593648"
     },
     {
       "uri": "repo://infra/operations/recovery-lab/run-t05-production-backup-restore-drill.mjs",
-      "integrity_sha256": "08ba4dab12a541706398a8b259ad5bf441158bb7a29ff1ca3412ce8ee4e0ff97"
+      "integrity_sha256": "b5efbcddb23caaef7c6d979531663caa8ceb2a427349a79a1ac7bf0f906ad640"
     }
   ],
-  "next_action": "Implementer makes the drill-written pg_hba.conf readable by the PostgreSQL OS user, asserts the reload actually loaded the reject rules, and rechecks both VR-027005 attack statements on medplum and clinic_int. Keep ACI-0270 AWAITING_VALIDATION and GO_LIVE_WITHHELD; do not sign AP-027001.",
+  "next_action": "Project owner reviews VR-027007. Do not sign AP-027001, do not lift GO_LIVE_WITHHELD, and do not treat this report as a completed three-stream production restore or a measured production RPO.",
   "prohibited_until_next_gate": [
-    "Do not accept ACI-0270 or sign AP-027001",
-    "Do not claim the restored PostgreSQL databases reject the bootstrap superuser",
-    "Do not treat pg_reload_conf() returning true as proof that pg_hba.conf was reloaded",
-    "Do not remove SUPERUSER from the image bootstrap role; that statement is rejected by the image",
-    "Do not push, merge, deploy, create live COS/KMS, open public ports or lift GO_LIVE_WITHHELD"
+    "Do not sign AP-027001 from this review",
+    "Do not claim production readiness or a measured production continuous RPO",
+    "Do not open Shanghai COS or cloud KMS from this review",
+    "Do not push, merge, deploy, open public ports or lift GO_LIVE_WITHHELD"
   ],
   "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
 }

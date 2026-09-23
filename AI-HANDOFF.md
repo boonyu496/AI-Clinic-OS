@@ -10677,3 +10677,69 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
 - 阻塞或剩余风险：本轮是实施者自测，`VR-027006` 对旧候选的 FAIL 仍有效；新候选未独立复核，不得签署 `AP-027001`。生产持续 RPO 仍未测量，上海 COS/KMS 和 `PRODUCTION-READY` 继续 WITHHELD。
 - 下一步明确动作：由非 `antigravity@host`、非 `codex@host` 的独立 AI 在干净 detached 工作树检出新候选 exact SHA，按 `VR-027006` 复测 HBA 三规则、日志、两段攻击、`VR-027004` 三条先前语句、行数与只读查询，出具新 ValidationReport。保持工单 `AWAITING_VALIDATION`。
 - 建议技能：独立复核协议、生产上线助手。
+
+## 2026-09-23 20:58 GMT+8 — cursor@host — ACI-0270 exact candidate 独立复核完成（VR-027007 PASS）
+
+- 执行 AI 身份：`cursor@host`（独立复核者；本候选实施者为 `codex@host`）。
+- 更新时间与状态：2026-09-23 20:58 GMT+8；`VALIDATED_CANDIDATE / VR-027007_PASS / AWAITING_HUMAN_GATE / GO_LIVE_WITHHELD`。
+- 任务目标：对冻结候选 `99a4445c726752ca5e469499d706b8a7a5c07573` 独立复核 ACI-0270 的 `pg_hba.conf` 返修，出具 `VR-027007`。
+- 完成结果：
+  1. exact candidate / parent `9a401570432e4ae71d677ccd0cc2e616336fb777` / `git diff --check` 通过；脚本 sha256 `b5efbcdd...d640`；其后 `0c1d83b` 不改演练脚本；
+  2. 脚本改写命令写出的 `pg_hba.conf` 为 `postgres:postgres` 模式 `600`；三条 reject 规则解析且错误数为 0；重载后 `medplum` 与 `clinic_int` 的新会话被 `pg_hba.conf rejects connection` 拒绝；`127.0.0.1` 同样被拒绝；日志没有 `was not reloaded`；
+  3. `VR-027004` 的建表和 INSERT 语句在改写前失败；`kept_row` 为 1，探针表为 0；只读 `SELECT 1` 成功；
+  4. 候选集成测试、自测、这两个脚本的 Prettier 与 ESLint、候选树治理检查通过；隔离容器和网络已删除；
+  5. 出具 `.agents/work-items/validation-reports/ACI-0270-independent-review.md` 与 `.json`，裁决 `VR-027007 PASS / AWAITING_HUMAN_GATE`。旧候选的 `VR-027006 FAIL` 保留。
+- 变更文件：
+  - `.agents/work-items/validation-reports/ACI-0270-independent-review.md`
+  - `.agents/work-items/validation-reports/ACI-0270-independent-review.json`
+  - `.agents/work-items/ACI-0270.json`
+  - `.agents/work-items/handoffs/ACI-0270.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `docs/governance/NEXT-TASK-ROADMAP.md`
+  - `AI-ONDUTY.md`
+  - `AI-HANDOFF.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：见 `VR-027007`。完整三流生产 dump、MariaDB、argv、全仓类型检查、全仓单元测试和生产构建未复跑。
+- 数据归属/权限/审计/临床安全影响：未读取业务记录，未写生产库。隔离空库已销毁。未修改主机、DNS、防火墙或 COS/KMS。未改业务数据归属、权限、审计、临床规则、迁移或 API。
+- 阻塞或剩余风险：`AP-027001` 不得由复核者签署。生产持续 RPO、上海 COS/KMS 与生产就绪继续 WITHHELD。`GO_LIVE_WITHHELD` 不变。
+- 下一步明确动作：项目所有者审阅 `VR-027007`。不要把本报告当作完整三流生产恢复或已测量的生产持续 RPO。ACI-0270 进入 `VALIDATED_CANDIDATE`，等待人类门禁，生产网络继续 `GO_LIVE_WITHHELD`。
+- 建议技能：独立复核协议、生产上线助手。
+
+## 2026-09-23 21:12 GMT+8 — antigravity@host — ACI-0270 所有者最终验收（AP-027001）与合入 main
+
+- 执行 AI 身份：`antigravity@host`（录入所有者最终验收并合入；实施者为 `codex@host`；独立复核者为 `cursor@host`）。
+- 更新时间与状态：2026-09-23 21:12 GMT+8；`ACCEPTED / AP-027001_ACCEPTED / VR-027007_PASS / GO_LIVE_WITHHELD`。
+- 任务目标：响应项目所有者在会话中“对VR-027007执行验收合入”的直接指令，录入 ACI-0270 所有者最终验收文件 `AP-027001`，将工单推进至 `ACCEPTED`，并将包含已独立复核候选 `99a4445c726752ca5e469499d706b8a7a5c07573` 及治理记录合入本地 `main` 分支。
+- 完成结果：
+  1. 建立所有者最终验收记录 `.agents/work-items/approvals/ACI-0270-owner-final-acceptance.json`（`AP-027001`），核实 candidate commit `99a4445`、parent `9a40157` 与 `VR-027007 PASS` 链条；
+  2. 更新 `.agents/work-items/ACI-0270.json` 状态为 `ACCEPTED`，写入 `final_acceptance_ref` 与更新说明；
+  3. 更新工单交接 `.agents/work-items/handoffs/ACI-0270.md`、`HANDOFF-INDEX.md` 与 `docs/governance/NEXT-TASK-ROADMAP.md`；
+  4. 治理三检（`check-governance.mjs`、`check-work-items.mjs`、`check-handoffs.mjs`）全部 PASS；
+  5. 本地分支合入 `main`；维持 `GO_LIVE_WITHHELD`；释放在岗锁。
+- 变更文件：
+  - `.agents/work-items/approvals/ACI-0270-owner-final-acceptance.json`
+  - `.agents/work-items/ACI-0270.json`
+  - `.agents/work-items/handoffs/ACI-0270.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `docs/governance/NEXT-TASK-ROADMAP.md`
+  - `AI-ONDUTY.md`
+  - `AI-HANDOFF.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - `check-governance.mjs`：PASS（13 agents, 5 schemas）；
+  - `check-work-items.mjs`：PASS（CONSTRUCTION_WORK_ITEMS=PASS）；
+  - `check-handoffs.mjs`：PASS（HANDOFF_CONTINUITY=PASS, tasks=143）；
+  - 格式与文件哈希比对通过。未向远端执行 push。
+- 数据归属/权限/审计/临床安全影响：
+  - 严格保持 Medplum 与 ERPNext 双数据源所有权边界；
+  - 仅录入治理验收记录，未修改业务数据，未访问真实患者数据；
+  - 双机公网端口 80/443 DROP、生产 DNS 未解析保持闭锁；
+  - 维持 `GO_LIVE_WITHHELD`，未签署 13.1 试点或 13.2 上线授权。
+- 阻塞或剩余风险：
+  - 生产持续 RPO 仍未测量（`UNMEASURED_PRODUCTION_OBJECTIVE`）；
+  - 上海 COS 与云 KMS 维持 `WITHHELD`；
+  - `GO_LIVE_WITHHELD` 保持生效；
+  - 真实试点前其他门禁（告警、现场走查、纸质连续性）尚未走查。
+- 下一步明确动作：进入 N3 试点前其他门禁检查（如告警、现场设备与纸质应急预案走查）。禁止开放生产网络或推送到远端。
+- 建议技能：生产上线助手、`handoff`。
+
