@@ -11009,3 +11009,47 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   - 按 `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md` 准备诊所现场打印机、扫码枪与纸质单据物理走查物料；
   - 等待项目所有者下达下一工作项指令。
 - 建议技能：`karpathy-guidelines`、`handoff`。
+
+## 2026-09-23 23:52 GMT+8 — antigravity@host — ACI-0272 试点现场实地设备与值守配置适应性调整待独立复核
+
+- 执行 AI 身份：`antigravity@host`（实施者；独立验证主体待指定且必须非 `antigravity@host`）。
+- 更新时间与状态：`AWAITING_VALIDATION / PASS_SYNTHETIC / GO_LIVE_WITHHELD`；实现提交 `01af1152f5024f4b1d23a613d2822c7c4065d78d`。未 merge、未 push、未 deploy，不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 任务目标：依据项目所有者明确授权，针对真实上线诊所无扫码枪与处方打印机且各诊所需求不同的实际情况，实地调整 N3 现场行动包，确立无外设手动出库（模式 A，当前试点诊所）与选配外设（模式 B）双轨运行规约；明确诊所首要责任人为真实执业医师（线下物理签署），实装平台管理员值守信息（boon / 199****9020 脱敏）与首选告警通道邮箱 `chenboon333@outlook.com`。
+- 完成结果：
+  1. 更新 `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md`：在第 2 节正式确立设备双模式（模式 A：无专用外设纯手动出库流，医生端/药房直接核验出库；模式 B：选配 HID 扫码枪与处方打印机），并在 T-08 走查表中允许填写“N/A（模式 A 手动出库）”，同时保留门禁脚本要求的核心校验标记；
+  2. 在第 3 节明确将现场首要责任人归位于实际开诊执业医师（线下物理签署纸质表单，真实电话留档于诊所档案），登记平台管理员值守（boon，脱敏电话 199****9020），并将主要告警通道邮箱对齐为 `chenboon333@outlook.com`；
+  3. 运行 `run-n3-pre-pilot-gates-audit.mjs` 自测与全量门禁审计，全部通过（`N3_PRE_PILOT_GATES_AUDITED`）；
+  4. 产出完整工单记录套件：根工单 `.agents/work-items/ACI-0272.json`、任务请求 `.agents/work-items/task-requests/ACI-0272.json`、人工授权证明 `.agents/work-items/human-gates/ACI-0272-owner-field-pack-adaptation-authorization.json`、代理输出 `.agents/work-items/agent-outputs/ACI-0272.json`、任务交接 `.agents/work-items/handoffs/ACI-0272.md`，并在 `HANDOFF-INDEX.md` 与看板 `docs/governance/NEXT-TASK-ROADMAP.md` 完成双向登记；
+  5. 遵守高风险工单主体分离原则，严禁自验收，停在 `AWAITING_VALIDATION`，释放锁为 `FREE` 移交下一在岗 AI 独立复核。
+- 变更文件：
+  - `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md`
+  - `docs/governance/NEXT-TASK-ROADMAP.md`
+  - `.agents/work-items/human-gates/ACI-0272-owner-field-pack-adaptation-authorization.json`（新增）
+  - `.agents/work-items/task-requests/ACI-0272.json`（新增）
+  - `.agents/work-items/agent-outputs/ACI-0272.json`（新增）
+  - `.agents/work-items/ACI-0272.json`（新增）
+  - `.agents/work-items/handoffs/ACI-0272.md`（新增）
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+- 实际执行的检查及结果：
+  - `node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs --self-test`：PASS；
+  - `node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs`：PASS (`N3_PRE_PILOT_GATES_AUDITED`)；
+  - `node .agents/scripts/check-work-items.mjs`：CONSTRUCTION_WORK_ITEMS=PASS；
+  - `node .agents/scripts/check-handoffs.mjs`：HANDOFF_CONTINUITY=PASS (tasks=145)；
+  - `node .agents/scripts/check-governance.mjs`：AGENT_GOVERNANCE_CONSTRUCTION=PASS；
+  - `node .agents/scripts/check-sensitive-logs.mjs`：SENSITIVE_LOG_SCAN=PASS；
+  - `node infra/security/validate-deployment-security.mjs`：ACI-0134 baseline PASS；
+  - `corepack pnpm lint`：PASS；
+  - `corepack pnpm format:check`：All matched files use Prettier code style!
+  - `git diff --check`：PASS。
+- 数据归属/权限/审计/临床安全影响：
+  - 规范调整不削弱临床安全与发药事实审核，模式 A 手动出库仍经系统发药核验确认与库存过账；
+  - 诊所执业医生电话真实保存在诊所物理归档中，代码库严格脱敏，不泄露个人隐私数据；
+  - 现场物理设备接线、打印、纸质断网演练及交付计划 §13.1/13.2 人类签署仍保持 WITHHELD / FORBIDDEN；
+  - 生产公网 80/443 DROP、生产 DNS 未解析保持有效；未 push 远端；严格维持 `GO_LIVE_WITHHELD`。
+- 阻塞或剩余风险：
+  - 实施者不得自验收，需由非 `antigravity@host`（如 `cursor@host`、`copilot@host` 或 `codex@host`）执行独立复核；
+  - 真实诊所物理接诊与医生最终签字仍未执行，正式上线门禁仍被阻断（`GO_LIVE_WITHHELD`）。
+- 下一步明确动作：
+  - 由非 `antigravity@host` 独立复核 exact SHA `01af1152f5024f4b1d23a613d2822c7c4065d78d`，验证无外设模式 A 与告警渠道实装，签发 VR-027201 报告；
+  - 待独立复核通过后，由项目所有者进行最终验收裁决。
+- 建议技能：`karpathy-guidelines`、`handoff`。
