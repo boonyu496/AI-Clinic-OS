@@ -1,0 +1,63 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0271a001-2026-4271-a271-000000000001",
+  "work_item_id": "ACI-0271",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "orchestrator",
+  "correlation_id": "0271a001-2026-4271-a271-000000000002",
+  "causation_id": "0271a001-2026-4271-a271-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0271-owner-n3-pre-pilot-gates-authorization.json",
+        "integrity_sha256": "5159beb9e57c0c337eb5db1f95ccb444925714afaa2b90647e82e6da59958eb1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized assembling and verifying N3 pre-pilot gates covering T-04 operations alerts, T-08 field devices and accessibility walk-through catalogs, and paper continuity emergency protocols under post-T05 baseline b5b31d4."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "5159beb9e57c0c337eb5db1f95ccb444925714afaa2b90647e82e6da59958eb1"
+    }
+  },
+  "evidence": [],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0271-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["independent_review"]
+      }
+    ]
+  },
+  "description": "Assemble and verify N3 pre-pilot gates covering T-04 operations alerts, T-08 field devices and accessibility walk-through catalogs, and paper continuity emergency protocols under post-T05 baseline b5b31d4, providing an end-to-end automated audit script, standard printable emergency form specifications, and doctor/staff sign-off checklists, without claiming physical completion or lifting GO_LIVE_WITHHELD.",
+  "requested_actions": [
+    "Assemble and execute automated audit script covering ops alerts, field device policies, paper continuity monitors, and go-live decision rules",
+    "Establish printable emergency form specifications (PAPER-VISIT, PAPER-RX, PAPER-CHARGE, PAPER-DISPENSE, PAPER-RECONCILE)",
+    "Document T-08 physical field device wiring, test print/reprint, barcode scanner HID, and A11Y zoom/contrast walk-through checklist",
+    "Document T-04 on-call roster, contact escalation tree, and webhook/notification configuration template",
+    "Cross-reference delivery plan Section 13.1 pre-pilot checklist and 31-plan Phase 6 gate criteria",
+    "Record evidence, agent output, handoff, and roadmap tracking, stopping at AWAITING_VALIDATION"
+  ],
+  "forbidden_actions": [
+    "No signing Section 13.1 or 13.2 pilot/go-live approvals on behalf of human clinic leaders",
+    "No claiming physical field walkthrough or doctor sign-off is completed before real on-site execution",
+    "No opening public ports 80/443 or modifying production DNS",
+    "No pushing to git origin or modifying production database data",
+    "No admitting real patients or using production PHI",
+    "No claiming PRODUCTION-READY or lifting GO_LIVE_WITHHELD",
+    "No implementer self-acceptance"
+  ],
+  "integrity_sha256": "0271a00100000000000000000000000000000000000000000000000000000271"
+}

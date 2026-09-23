@@ -1,0 +1,64 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0271a021-2026-4271-a271-202609230001",
+  "work_item_id": "ACI-0271",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "orchestrator",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0271a001-2026-4271-a271-000000000002",
+  "causation_id": "0271a001-2026-4271-a271-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0271-owner-n3-pre-pilot-gates-authorization.json",
+        "integrity_sha256": "5159beb9e57c0c337eb5db1f95ccb444925714afaa2b90647e82e6da59958eb1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized assembling and verifying N3 pre-pilot gates covering T-04 operations alerts, T-08 field devices and accessibility walk-through catalogs, and paper continuity emergency protocols under post-T05 baseline b5b31d4."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "5159beb9e57c0c337eb5db1f95ccb444925714afaa2b90647e82e6da59958eb1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0271-n3-pre-pilot-gates-receipt.md",
+      "integrity_sha256": "4876e368ffd5c14b3b2ca88a74bceac821019af57314747b7264965301fa6b05",
+      "classification": "NO_PATIENT_DATA",
+      "note": "N3 pre-pilot gates audit and field pack receipt. Self-test passed for ops alerts, field device walk-through rules, paper continuity 5 emergency forms, pilot monitor signals, and go-live decision rules."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0271-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["independent_review"]
+      }
+    ]
+  },
+  "summary": "Completed ACI-0271 implementation. Created run-n3-pre-pilot-gates-audit.mjs with --self-test CLI and test:pre-pilot-gates script in package.json. Authored docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md providing 5 standard emergency paper forms (PAPER-VISIT, PAPER-RX, PAPER-CHARGE, PAPER-DISPENSE, PAPER-RECONCILE), T-08 physical field device wiring/reprint/HID checklist, T-04 ops alerts on-call roster, and Section 13.1 pre-pilot checklist. Stopped at AWAITING_VALIDATION for independent review.",
+  "deliverables": [
+    {
+      "path": "infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs",
+      "description": "N3 pre-pilot gates automated audit runner and validator with --self-test CLI option"
+    },
+    {
+      "path": "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
+      "description": "N3 pre-pilot gates field action pack, printable emergency forms, and physical device walkthrough checklist"
+    }
+  ],
+  "integrity_sha256": "0271b00100000000000000000000000000000000000000000000000000000271"
+}

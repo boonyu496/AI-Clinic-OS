@@ -1,0 +1,66 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0271",
+  "title": "N3 试点前门禁核验（告警与值守、现场设备走查、纸质连续性应急）",
+  "construction_phase": "PRE_PILOT_GATES",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "按所有者授权，在已完成 N2 生产装配与 T-05 备份隔离恢复演练的基础上，实装与验证 N3 试点前门禁核验套件与现场行动包，覆盖 T-04 告警与值守、T-08 现场设备与 A11Y 走查目录、纸质连续性应急单据与断网演练规范，构建端到端预检审计脚本与现场走查行动指南，严格遵守主体隔离与停在 AWAITING_VALIDATION 等待独立复核。",
+  "non_goals": [
+    "不代替诊所现场人员假装完成物理设备接线或医生现场签字",
+    "不对公网开放 80/443 端口或修改生产 DNS",
+    "不向任何远程公网 Docker registry 或 git origin 执行 push",
+    "不接触真实患者数据或修改生产环境数据",
+    "不直接签署第 13.1 节试点启动包或第 13.2 节上线签字",
+    "不宣称 PRODUCTION-READY 或解除 GO_LIVE_WITHHELD",
+    "实施者不得自验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/**",
+    "infra/operations/**",
+    "package.json",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:\\Temp\\ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止代填人类医生或所有者签名",
+    "禁止修改业务代码",
+    "禁止开放公网 80/443 或修改生产 DNS",
+    "禁止推送到远程 git 仓库或远程镜像源",
+    "禁止解除 GO_LIVE_WITHHELD",
+    "禁止实施者自验收"
+  ],
+  "acceptance_criteria": [
+    "构建并运行 N3 试点前门禁预检脚本（run-n3-pre-pilot-gates-audit.mjs），全量聚合并通过 ops 告警、现场走查、纸质监控、桌面彩排与上线决策策略",
+    "产出 N3 现场行动指南（docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md），包含 5 张标准纸质应急单据、设备走查检查表与值守联系人登记表",
+    "对齐交付计划第 13.1 节与 31 计划 Phase 6 准入清单，清晰划分已机检验证项与现场待执行签署项",
+    "全量工程与治理门禁（governance、work-items、handoffs、sensitive-logs、deployment-security、prettier、eslint）100% PASS",
+    "实施者自测后停在 AWAITING_VALIDATION 等待独立复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "reviewer.independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0271-owner-n3-pre-pilot-gates-authorization.json",
+    "integrity_sha256": "5159beb9e57c0c337eb5db1f95ccb444925714afaa2b90647e82e6da59958eb1"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0271.json",
+    "integrity_sha256": "3350b0be36fdb040f4244d5169d6b59b0eff46827cc401223cd411654c8d066a"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0271.json",
+    "integrity_sha256": "3d37a447c77101d2df216a37a3291363b7610d2d5367a88c86389a5321be484a"
+  },
+  "notes": "Candidate created under owner instruction. N3 pre-pilot gates audit and field pack assembled. Automated checks verified; physical field execution and Section 13.1 human gate require on-site execution. GO_LIVE_WITHHELD remains active.",
+  "integrity_sha256": "0271aa0100000000000000000000000000000000000000000000000000000271"
+}

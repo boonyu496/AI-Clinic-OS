@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0271-N3-PRE-PILOT-GATES-20260923",
+  "work_item_id": "ACI-0271",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-23T21:16:00+08:00",
+  "authorization_source": "direct owner instruction in current conversation: 开始执行： N3 试点前其他门禁（如告警与值守、现场设备走查、纸质连续性应急走查",
+  "owner_instruction_summary": "批准立项并开展 ACI-0271：整理与实装 N3 试点前门禁核验套件与现场行动包，覆盖 T-04 告警与值守、T-08 现场设备与 A11Y 走查目录、纸质连续性应急单据与断网演练规范，构建端到端预检审计脚本与现场走查行动指南，严格遵守主体隔离与停在 AWAITING_VALIDATION 等待独立复核。",
+  "recording_clerk": "antigravity@host",
+  "scope": "Assemble and verify N3 pre-pilot gates covering T-04 operations alerts, T-08 field devices and accessibility walk-through catalogs, and paper continuity emergency protocols under post-T05 baseline b5b31d4, providing an end-to-end automated audit script, standard printable emergency form specifications, and doctor/staff sign-off checklists, without claiming physical completion or lifting GO_LIVE_WITHHELD.",
+  "authorized_actions": [
+    "Assemble and execute automated audit script covering ops alerts, field device policies, paper continuity monitors, and go-live decision rules",
+    "Establish printable emergency form specifications (PAPER-VISIT, PAPER-RX, PAPER-CHARGE, PAPER-DISPENSE, PAPER-RECONCILE)",
+    "Document T-08 physical field device wiring, test print/reprint, barcode scanner HID, and A11Y zoom/contrast walk-through checklist",
+    "Document T-04 on-call roster, contact escalation tree, and webhook/notification configuration template",
+    "Cross-reference delivery plan Section 13.1 pre-pilot checklist and 31-plan Phase 6 gate criteria",
+    "Record evidence, agent output, handoff, and roadmap tracking, stopping at AWAITING_VALIDATION"
+  ],
+  "not_authorized": [
+    "No signing Section 13.1 or 13.2 pilot/go-live approvals on behalf of human clinic leaders",
+    "No claiming physical field walkthrough or doctor sign-off is completed before real on-site execution",
+    "No opening public ports 80/443 or modifying production DNS",
+    "No pushing to git origin or modifying production database data",
+    "No admitting real patients or using production PHI",
+    "No claiming PRODUCTION-READY or lifting GO_LIVE_WITHHELD",
+    "No implementer self-acceptance"
+  ],
+  "prerequisites": [
+    "ACI-0270 accepted (T-05 isolated restore verified)",
+    "Candidate branch created from clean main baseline",
+    "Pre-pilot gate test suites available locally"
+  ],
+  "final_acceptance_gate": "HIGH: stop at AWAITING_VALIDATION for independent review before owner final acceptance."
+}
