@@ -11124,3 +11124,47 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
 - 阻塞或剩余风险：现场设备、纸质实物、告警送达、医生走查仍未实测。任务请求自身 `integrity_sha256` 仍是立项时的非内容占位值，工单引用的是该文件原始字节哈希且本轮匹配。不得在本轮之后把复核者的 PASS 直接写成最终验收，除非项目所有者另行裁决。不得 merge、push、deploy 或解除 `GO_LIVE_WITHHELD`。
 - 下一步明确动作：由项目所有者决定是否对候选 `2f77f9905a21969636fff4f768195cd13d3d0c65` 做最终验收。验收范围不得包含现场签署、公网开放或解除 `GO_LIVE_WITHHELD`。
 - 建议技能：`karpathy-guidelines`、独立复核协议。
+
+## 2026-09-24 00:30 GMT+8 — antigravity@host — ACI-0272 项目所有者最终验收 AP-027201 与本地 main 基线合入
+
+- 执行 AI 身份：`antigravity@host`（记录项目所有者明确授权签收与本地合入）。
+- 更新时间与状态：`ACCEPTED / AP-027201 / GO_LIVE_WITHHELD`。
+- 任务目标：响应项目所有者直接指令“复核已经通过，我授权你签收”，完成 AP-027201 项目所有者最终验收登记，将 ACI-0272 工单流转至 `ACCEPTED`，并将候选分支快进合并到本地 main 交付基线。
+- 完成结果：
+  1. 签发项目所有者最终验收记录 `.agents/work-items/approvals/ACI-0272-owner-final-acceptance.json`（编号 `AP-027201`），绑定 candidate `2f77f9905a21969636fff4f768195cd13d3d0c65` 与独立复核报告 `VR-027202`（`PASS`）；
+  2. 工单 `.agents/work-items/ACI-0272.json` 状态跃迁为 `ACCEPTED`，补齐 `final_acceptance_ref` 与验收备注，更新规范紧凑自哈希；
+  3. 更新 Task 交接 `.agents/work-items/handoffs/ACI-0272.md`、交接索引 `HANDOFF-INDEX.md` 与看板 `docs/governance/NEXT-TASK-ROADMAP.md`；
+  4. 全量运行治理与安全门禁校验全部 PASS；
+  5. 本地 main 分支快进合并包含 ACI-0272 全部返修与治理提交；
+  6. 严格维持 `GO_LIVE_WITHHELD`，未向远程仓库 push，未开放公网 80/443。
+- 变更文件：
+  - `.agents/work-items/approvals/ACI-0272-owner-final-acceptance.json`（新增）
+  - `.agents/work-items/ACI-0272.json`
+  - `.agents/work-items/handoffs/ACI-0272.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `docs/governance/NEXT-TASK-ROADMAP.md`
+  - `AI-ONDUTY.md`
+  - `AI-HANDOFF.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - `corepack pnpm validate:work-items`：PASS；
+  - `corepack pnpm validate:handoffs`：PASS (tasks=145)；
+  - `corepack pnpm validate:agent-governance`：PASS；
+  - `node .agents/scripts/check-sensitive-logs.mjs`：PASS；
+  - `node infra/security/validate-deployment-security.mjs`：PASS；
+  - `corepack pnpm format:check`：PASS；
+  - `corepack pnpm lint`：PASS；
+  - `git diff --check`：PASS。
+- 数据归属/权限/审计/临床安全影响：
+  - 仅治理与验收记录更新，未修改业务代码，未访问真实患者、Medplum 或 ERPNext 业务数据；
+  - 模式 A 免外设纯手动出库与模式 B 外设选配规约已通过独立复核并正式进入交付基线；
+  - 现场物理打印机/扫码枪走查、纸质实物印制、断网演练及交付计划 §13.1/13.2 人类签署仍保持 WITHHELD / FORBIDDEN；
+  - 公网 80/443 DROP、生产 DNS 未解析保持有效；未 push 远端；维持 `GO_LIVE_WITHHELD`。
+- 阻塞或剩余风险：
+  - 现场物理设备接线、打印扫码实机操作与纸质单据实物需诊所现场人员执行；
+  - 交付计划第 13.1 节试点启动包需人类责任人正式签字；
+  - 保持 `GO_LIVE_WITHHELD`，严禁未经单独授权执行远程 push、生产部署或公网放行。
+- 下一步明确动作：
+  - 按 `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md` 准备诊所现场打印机、扫码枪与纸质单据物理走查物料；
+  - 等待项目所有者下达下一工作项指令。
+- 建议技能：`karpathy-guidelines`、`handoff`。

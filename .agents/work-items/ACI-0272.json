@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0272",
   "title": "N3 现场行动包适配（免外设纯手动出库与值守告警信息实装）",
   "construction_phase": "PRE_PILOT_GATES",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -60,8 +60,12 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0272.json",
     "integrity_sha256": "b528e8a447d9b72092f9b16bb55ec7d43949cb60dcc2fbfc2ef29710d94cbf98"
   },
-  "notes": "VR-027202 independently reviewed candidate 2f77f9905a21969636fff4f768195cd13d3d0c65 and decided PASS / AWAITING_HUMAN_GATE. The three VR-027201 findings are closed. Status remains AWAITING_VALIDATION. Owner final acceptance is not recorded. GO_LIVE_WITHHELD remains active.",
-  "integrity_sha256": "6c03e929d45c49c8f449117e0b422e4f29a315f619dca67b8568f8dea925aa82",
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0272-owner-final-acceptance.json",
+    "integrity_sha256": "06f9a91545b2869dba90dc23f98a7717888756790c7ace86404e5368798299bb"
+  },
+  "notes": "Project owner granted final acceptance (AP-027201) after VR-027202 independent review passed on candidate 2f77f9905a21969636fff4f768195cd13d3d0c65. Status transitioned to ACCEPTED. Physical clinic execution and section 13.1/13.2 human sign-offs remain WITHHELD. GO_LIVE_WITHHELD remains active.",
+  "integrity_sha256": "0ec56c30dfb4aa07e98240bedb6659024d4831e4edc3ce0f347cebaa41dacdbb",
   "validation_report_ref": {
     "uri": "repo://.agents/work-items/validation-reports/ACI-0272-independent-review-r2.json",
     "integrity_sha256": "f349d30ec4ff7c6185f6acddd3cd789d2b32e5e302803683ae2e00b000f2aabb"

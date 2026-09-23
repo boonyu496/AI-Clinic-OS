@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-027201",
+  "work_item_id": "ACI-0272",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-24T00:26:00+08:00",
+  "authorization_source": "direct owner instruction in current conversation: 复核已经通过，我授权你签收",
+  "recording_clerk": "antigravity@host",
+  "accepted_candidate": {
+    "baseline_sha": "2f77f9905a21969636fff4f768195cd13d3d0c65",
+    "parent_sha": "f9032e8617024cbcf36c570a444f6914fffe19d1",
+    "field_pack_path": "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
+    "field_pack_sha256": "a6bb239f5372b6c61af0eabe84d2f281d30cabb670a233efc416d0e719f8e5b7",
+    "validation_report": "VR-027202",
+    "note": "VR-027202 independently verified in clean detached tree that candidate 2f77f99 resolves all VR-027201 findings: unverified alert channels reset to REGISTERED_NOT_VERIFIED / WITHHELD without completion assertions, mobile numbers masked in authorization records, and Mode A electronic records clarified as internal system facts with paper continuity. Exact candidate, parent, diff check, 8-path changed_paths, self-hashes, and reference hashes all match. Engineering gates and N3 pre-pilot gate audit pass 100%. This acceptance records local governance acceptance only. It does not open public 80/443 ports, configure production DNS, admit real patients, or lift GO_LIVE_WITHHELD. Physical clinic execution, printer/scanner walkthrough, paper continuity drill, and section 13.1/13.2 human signatures remain WITHHELD."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-027202",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0272-independent-review-r2.json",
+      "integrity_sha256": "f349d30ec4ff7c6185f6acddd3cd789d2b32e5e302803683ae2e00b000f2aabb",
+      "conclusion": "PASS",
+      "note": "Independent cursor@host review confirmed VR-027201 findings closed, 8/8 changed_paths match, exact SHA binding, and clean detached verification."
+    }
+  ],
+  "scope_accepted": "Accept ACI-0272 N3 pre-pilot field pack dual-mode adaptation, on-call contact configuration, and primary alert email registration candidate 2f77f9905a21969636fff4f768195cd13d3d0c65. Preserve GO_LIVE_WITHHELD.",
+  "not_accepted": [
+    "Public production traffic or DNS resolution",
+    "Real patient data or production clinical operation",
+    "PRODUCTION-READY status",
+    "Opening public ports 80/443 or removing firewall restrictions",
+    "Push to remote repository or public image registry",
+    "Lifting GO_LIVE_WITHHELD",
+    "Section 13.1 pilot launch sign-off or Section 13.2 go-live sign-off",
+    "Physical clinic equipment cabling, printer/scanner verification, and paper continuity drill"
+  ],
+  "merge_authorization": {
+    "authorized": true,
+    "merge_scope": "Local governance acceptance metadata, ACI-0272 work item status, handoff, roadmap index and approval record; candidate commit already in local history; fast-forward merge to local main; no remote push.",
+    "merge_method": "local governance commit and fast-forward main; no remote push",
+    "post_merge_gate": "GO_LIVE_WITHHELD remains active; physical clinic walkthrough and section 13.1 pilot gate require separate authorization"
+  },
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}
