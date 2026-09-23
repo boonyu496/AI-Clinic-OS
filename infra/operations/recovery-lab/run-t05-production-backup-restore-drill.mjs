@@ -15,6 +15,8 @@ import {
 } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import process from "node:process";
+import { fileURLToPath } from "node:url";
 
 const ROOT = process.cwd();
 const POLICY_FILE = path.join(
@@ -49,17 +51,41 @@ function sha256(value) {
 
 export function assertNoSecretInArgv(args, forbiddenPatterns = []) {
   const joined = args.join(" ");
-  invariant(
-    !/(?:^|\s)-p\S+/.test(joined) &&
-      !/(?:^|\s)--password(?:=|\s)/i.test(joined),
-    `Prohibited credential found in command arguments: ${joined}`,
-  );
+
+  // Reject separated or attached -p parameter
+  if (/(?:^|\s)-p(?:\S+)?(?:\s|$)/.test(joined)) {
+    throw new Error(
+      "Prohibited credential parameter (-p) detected in command arguments",
+    );
+  }
+
+  // Reject --password or --password=...
+  if (/(?:^|\s)--password(?:=|\s|$)/i.test(joined)) {
+    throw new Error(
+      "Prohibited credential parameter (--password) detected in command arguments",
+    );
+  }
+
+  // Reject MYSQL_PWD=
+  if (/MYSQL_PWD=/i.test(joined)) {
+    throw new Error(
+      "Prohibited credential parameter (MYSQL_PWD=) detected in command arguments",
+    );
+  }
+
+  // Reject PGPASSWORD=
+  if (/PGPASSWORD=/i.test(joined)) {
+    throw new Error(
+      "Prohibited credential parameter (PGPASSWORD=) detected in command arguments",
+    );
+  }
+
+  // Reject any explicit forbidden secret pattern (no secret or pattern in error message)
   for (const pattern of forbiddenPatterns) {
-    if (pattern && pattern.length > 6) {
-      invariant(
-        !joined.includes(pattern),
-        "Secret pattern detected in command argument list",
-      );
+    if (pattern && typeof pattern === "string" && pattern.length > 0) {
+      if (joined.includes(pattern)) {
+        throw new Error("Secret pattern detected in command argument list");
+      }
     }
   }
 }
@@ -230,16 +256,90 @@ export function runSelfTest() {
   );
 
   assertNoSecretInArgv(["psql", "-U", "medplum_ro", "-d", "medplum"]);
-  let argvFlagCaught = false;
+  assertNoSecretInArgv(["mariadb", "-u", "root", "-D", "_5097540fc825678b"]);
+
+  const forbiddenSecret = "SecretPass123";
+  const forbiddenShortSecret = "secret"; // length 6
+
+  // 1. Attached -p
+  let caught = false;
   try {
-    assertNoSecretInArgv(["mariadb", "-u", "root", "-pSecretPass123"]);
-  } catch {
-    argvFlagCaught = true;
+    assertNoSecretInArgv(["mariadb", "-u", "root", `-p${forbiddenSecret}`]);
+  } catch (err) {
+    caught = true;
+    invariant(
+      !err.message.includes(forbiddenSecret),
+      "Error message must not leak password (attached -p)",
+    );
   }
-  invariant(
-    argvFlagCaught,
-    "argv secret detector failed to catch password flag",
-  );
+  invariant(caught, "argv secret detector failed to catch attached -p");
+
+  // 2. Separated -p
+  caught = false;
+  try {
+    assertNoSecretInArgv(["mariadb", "-u", "root", "-p", forbiddenSecret]);
+  } catch (err) {
+    caught = true;
+    invariant(
+      !err.message.includes(forbiddenSecret),
+      "Error message must not leak password (separated -p)",
+    );
+  }
+  invariant(caught, "argv secret detector failed to catch separated -p");
+
+  // 3. MYSQL_PWD=
+  caught = false;
+  try {
+    assertNoSecretInArgv([
+      "docker",
+      "exec",
+      "-e",
+      `MYSQL_PWD=${forbiddenSecret}`,
+      "mariadb-dump",
+    ]);
+  } catch (err) {
+    caught = true;
+    invariant(
+      !err.message.includes(forbiddenSecret),
+      "Error message must not leak password (MYSQL_PWD=)",
+    );
+  }
+  invariant(caught, "argv secret detector failed to catch MYSQL_PWD=");
+
+  // 4. PGPASSWORD=
+  caught = false;
+  try {
+    assertNoSecretInArgv([
+      "docker",
+      "exec",
+      "-e",
+      `PGPASSWORD=${forbiddenSecret}`,
+      "psql",
+    ]);
+  } catch (err) {
+    caught = true;
+    invariant(
+      !err.message.includes(forbiddenSecret),
+      "Error message must not leak password (PGPASSWORD=)",
+    );
+  }
+  invariant(caught, "argv secret detector failed to catch PGPASSWORD=");
+
+  // 5. Length 6 forbidden secret
+  caught = false;
+  try {
+    assertNoSecretInArgv(
+      ["psql", "-U", forbiddenShortSecret, "-c", "SELECT 1;"],
+      [forbiddenShortSecret],
+    );
+  } catch (err) {
+    caught = true;
+    invariant(
+      !err.message.includes(forbiddenShortSecret),
+      "Error message must not leak forbidden secret",
+    );
+  }
+  invariant(caught, "argv secret detector failed to catch length 6 secret");
 
   const assess = assessDrillObjectives({
     exportDurationMs: 15_000,
@@ -338,19 +438,22 @@ export async function runProductionT05Drill(options = {}) {
         "docker exec -i clinic-os-production-clinical-medplum-postgres-1 pg_dump -U medplum -d medplum --no-owner --no-privileges",
       targetService: "target-medplum",
       restoreCmd: ["psql", "-U", "medplum", "-d", "medplum"],
+      adminUser: "medplum",
       makeReadOnlySql: [
         "ALTER DATABASE medplum SET default_transaction_read_only = on;",
         "REVOKE CREATE ON SCHEMA public FROM PUBLIC;",
+        "DROP USER IF EXISTS medplum_ro;",
         `CREATE USER medplum_ro WITH PASSWORD '${ephemeralRoPassword}';`,
         "GRANT CONNECT ON DATABASE medplum TO medplum_ro;",
         "GRANT USAGE ON SCHEMA public TO medplum_ro;",
         "GRANT SELECT ON ALL TABLES IN SCHEMA public TO medplum_ro;",
         "ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO medplum_ro;",
-      ].join(" "),
+        "CREATE OR REPLACE FUNCTION abort_any_ddl() RETURNS event_trigger LANGUAGE plpgsql AS 'BEGIN RAISE EXCEPTION ''database is read-only: DDL operations are forbidden''; END;';",
+        "DROP EVENT TRIGGER IF EXISTS prevent_ddl;",
+        "CREATE EVENT TRIGGER prevent_ddl ON ddl_command_start EXECUTE FUNCTION abort_any_ddl();",
+      ].join("\n"),
       roUser: "medplum_ro",
       roDb: "medplum",
-      negativeWriteSql:
-        "CREATE TABLE write_forbidden_probe (id integer PRIMARY KEY);",
       verifyQueries: [
         {
           sql: "SELECT count(*) FROM information_schema.tables WHERE table_schema='public';",
@@ -372,19 +475,22 @@ export async function runProductionT05Drill(options = {}) {
         "docker exec -i clinic-os-production-clinical-integration-postgres-1 pg_dump -U clinic_int -d clinic_integration --no-owner --no-privileges",
       targetService: "target-integration",
       restoreCmd: ["psql", "-U", "clinic_int", "-d", "clinic_integration"],
+      adminUser: "clinic_int",
       makeReadOnlySql: [
         "ALTER DATABASE clinic_integration SET default_transaction_read_only = on;",
         "REVOKE CREATE ON SCHEMA public FROM PUBLIC;",
+        "DROP USER IF EXISTS integration_ro;",
         `CREATE USER integration_ro WITH PASSWORD '${ephemeralRoPassword}';`,
         "GRANT CONNECT ON DATABASE clinic_integration TO integration_ro;",
         "GRANT USAGE ON SCHEMA public TO integration_ro;",
         "GRANT SELECT ON ALL TABLES IN SCHEMA public TO integration_ro;",
         "ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO integration_ro;",
-      ].join(" "),
+        "CREATE OR REPLACE FUNCTION abort_any_ddl() RETURNS event_trigger LANGUAGE plpgsql AS 'BEGIN RAISE EXCEPTION ''database is read-only: DDL operations are forbidden''; END;';",
+        "DROP EVENT TRIGGER IF EXISTS prevent_ddl;",
+        "CREATE EVENT TRIGGER prevent_ddl ON ddl_command_start EXECUTE FUNCTION abort_any_ddl();",
+      ].join("\n"),
       roUser: "integration_ro",
       roDb: "clinic_integration",
-      negativeWriteSql:
-        "CREATE TABLE write_forbidden_probe (id integer PRIMARY KEY);",
       verifyQueries: [
         {
           sql: "SELECT count(*) FROM information_schema.tables WHERE table_schema='public';",
@@ -400,16 +506,17 @@ export async function runProductionT05Drill(options = {}) {
       command: `echo ${remoteMariaDbB64} | base64 -d | bash`,
       targetService: "target-mariadb",
       restoreCmd: ["mariadb", "-u", "root", "_5097540fc825678b"],
+      adminUser: "root",
       makeReadOnlySql: [
         "CREATE USER IF NOT EXISTS 'erp_ro'@'%';",
         "GRANT SELECT, SHOW VIEW ON `_5097540fc825678b`.* TO 'erp_ro'@'%';",
-        "FLUSH PRIVILEGES;",
+        "REVOKE SUPER, READ_ONLY ADMIN ON *.* FROM 'root'@'localhost', 'root'@'%';",
+        "REVOKE CREATE, INSERT, UPDATE, DELETE, DROP, ALTER ON *.* FROM 'root'@'localhost', 'root'@'%';",
         "SET GLOBAL read_only = ON;",
-      ].join(" "),
+        "FLUSH PRIVILEGES;",
+      ].join("\n"),
       roUser: "erp_ro",
       roDb: "_5097540fc825678b",
-      negativeWriteSql:
-        "CREATE TABLE _5097540fc825678b.write_forbidden_probe (id INT PRIMARY KEY);",
       verifyQueries: [
         {
           sql: "SELECT count(*) FROM information_schema.tables WHERE table_schema='_5097540fc825678b';",
@@ -629,77 +736,138 @@ export async function runProductionT05Drill(options = {}) {
         );
       }
 
-      // 5. Negative Write Probe: Assert that write statements MUST fail in read-only state
+      // 5. Negative Write Probe: Assert that write statements MUST fail in read-only state for BOTH admin and read-only users
       console.log(
-        `  -> Executing negative write probe on ${item.streamId} (must fail closed)...`,
-      );
-      let writeBlocked = false;
-      try {
-        if (item.targetService === "target-mariadb") {
-          dockerCompose(
-            projectName,
-            composeEnv,
-            [
-              "exec",
-              "-T",
-              item.targetService,
-              "mariadb",
-              "-u",
-              item.roUser,
-              "-D",
-              item.roDb,
-            ],
-            {
-              input: item.negativeWriteSql,
-              encoding: "utf8",
-              timeoutMs: 15_000,
-              forbiddenSecrets,
-            },
-          );
-        } else {
-          dockerCompose(
-            projectName,
-            { ...composeEnv, PGPASSWORD: ephemeralRoPassword },
-            [
-              "exec",
-              "-T",
-              item.targetService,
-              "psql",
-              "-v",
-              "ON_ERROR_STOP=1",
-              "-U",
-              item.roUser,
-              "-d",
-              item.roDb,
-            ],
-            {
-              input: item.negativeWriteSql,
-              encoding: "utf8",
-              timeoutMs: 15_000,
-              forbiddenSecrets,
-            },
-          );
-        }
-      } catch (err) {
-        const errMsg = String(err);
-        if (
-          /read-only/i.test(errMsg) ||
-          /permission denied/i.test(errMsg) ||
-          /denied to user/i.test(errMsg) ||
-          /cannot execute .* in a read-only transaction/i.test(errMsg) ||
-          /Command failed/i.test(errMsg)
-        ) {
-          writeBlocked = true;
-        }
-      }
-      invariant(
-        writeBlocked,
-        `CRITICAL SECURITY VIOLATION: Write probe succeeded on read-only target ${item.streamId}!`,
+        `  -> Executing negative write probes on ${item.streamId} (both admin and read-only users must fail closed)...`,
       );
 
-      // Verify probe table does NOT exist in database
+      const isReadOnlyOrPermissionError = (errMsg) => {
+        return (
+          /cannot execute .* in a read-only transaction/i.test(errMsg) ||
+          /database is read-only/i.test(errMsg) ||
+          /permission denied/i.test(errMsg) ||
+          /denied to user/i.test(errMsg) ||
+          /The MariaDB server is running with the --read-only option/i.test(
+            errMsg,
+          ) ||
+          /Access denied/i.test(errMsg) ||
+          /ERROR 1290/i.test(errMsg)
+        );
+      };
+
+      const executeNegativeProbe = ({ user, sql, password, label }) => {
+        let probeBlocked = false;
+        try {
+          if (item.targetService === "target-mariadb") {
+            dockerCompose(
+              projectName,
+              composeEnv,
+              [
+                "exec",
+                "-T",
+                item.targetService,
+                "mariadb",
+                "-u",
+                user,
+                "-D",
+                item.roDb,
+              ],
+              {
+                input: sql,
+                encoding: "utf8",
+                timeoutMs: 15_000,
+                forbiddenSecrets,
+              },
+            );
+          } else {
+            const env = password
+              ? { ...composeEnv, PGPASSWORD: password }
+              : composeEnv;
+            dockerCompose(
+              projectName,
+              env,
+              [
+                "exec",
+                "-T",
+                item.targetService,
+                "psql",
+                "-v",
+                "ON_ERROR_STOP=1",
+                "-U",
+                user,
+                "-d",
+                item.roDb,
+              ],
+              {
+                input: sql,
+                encoding: "utf8",
+                timeoutMs: 15_000,
+                forbiddenSecrets,
+              },
+            );
+          }
+        } catch (err) {
+          const caughtErrorMsg = String(err.message ?? err);
+          if (isReadOnlyOrPermissionError(caughtErrorMsg)) {
+            probeBlocked = true;
+          } else {
+            throw new Error(
+              `Negative write probe [${label}] on ${item.streamId} failed with non-permission error: ${caughtErrorMsg}`,
+              { cause: err },
+            );
+          }
+        }
+        invariant(
+          probeBlocked,
+          `CRITICAL SECURITY VIOLATION: Write probe [${label}] unexpectedly succeeded for user ${user} on ${item.streamId}!`,
+        );
+      };
+
+      // A. Admin user write probes:
+      if (item.targetService === "target-mariadb") {
+        executeNegativeProbe({
+          user: item.adminUser,
+          sql: "CREATE TABLE _5097540fc825678b.write_forbidden_probe (id INT PRIMARY KEY);\n",
+          label: "admin_direct_create_table",
+        });
+      } else {
+        executeNegativeProbe({
+          user: item.adminUser,
+          sql: "CREATE TABLE write_forbidden_probe (id integer PRIMARY KEY);\n",
+          label: "admin_direct_create_table",
+        });
+        executeNegativeProbe({
+          user: item.adminUser,
+          sql: "SET default_transaction_read_only = off;\nCREATE TABLE write_forbidden_probe (id integer PRIMARY KEY);\n",
+          label: "admin_bypass_attempt_create_table",
+        });
+      }
+
+      // B. Read-only user write probes:
+      if (item.targetService === "target-mariadb") {
+        executeNegativeProbe({
+          user: item.roUser,
+          sql: "CREATE TABLE _5097540fc825678b.write_forbidden_probe (id INT PRIMARY KEY);\n",
+          label: "ro_direct_create_table",
+        });
+      } else {
+        executeNegativeProbe({
+          user: item.roUser,
+          password: ephemeralRoPassword,
+          sql: "CREATE TABLE write_forbidden_probe (id integer PRIMARY KEY);\n",
+          label: "ro_direct_create_table",
+        });
+        executeNegativeProbe({
+          user: item.roUser,
+          password: ephemeralRoPassword,
+          sql: "SET default_transaction_read_only = off;\nCREATE TABLE write_forbidden_probe (id integer PRIMARY KEY);\n",
+          label: "ro_bypass_attempt_create_table",
+        });
+      }
+
+      // C. Confirm probe table was NEVER created (must be 0 in information_schema)
       const probeCheckSql =
-        "SELECT count(*) FROM information_schema.tables WHERE table_name='write_forbidden_probe';";
+        "SELECT count(table_name) FROM information_schema.tables WHERE table_name='write_forbidden_probe';\n";
       let probeCheckEnv;
       let probeCheckArgs;
       if (item.targetService === "target-mariadb") {
@@ -747,9 +915,52 @@ export async function runProductionT05Drill(options = {}) {
         `Security anomaly: probe table was found in database for ${item.streamId}`,
       );
 
+      // D. Verify SELECT 1 succeeds for read-only account
+      let select1Args;
+      let select1Env;
+      if (item.targetService === "target-mariadb") {
+        select1Env = composeEnv;
+        select1Args = [
+          "exec",
+          "-T",
+          item.targetService,
+          "mariadb",
+          "-u",
+          item.roUser,
+          "-D",
+          item.roDb,
+          "-N",
+        ];
+      } else {
+        select1Env = { ...composeEnv, PGPASSWORD: ephemeralRoPassword };
+        select1Args = [
+          "exec",
+          "-T",
+          item.targetService,
+          "psql",
+          "-v",
+          "ON_ERROR_STOP=1",
+          "-At",
+          "-U",
+          item.roUser,
+          "-d",
+          item.roDb,
+        ];
+      }
+      const select1Out = dockerCompose(projectName, select1Env, select1Args, {
+        input: "SELECT 1;\n",
+        encoding: "utf8",
+        timeoutMs: 15_000,
+        forbiddenSecrets,
+      }).trim();
+      invariant(
+        select1Out.includes("1"),
+        `SELECT 1 failed for read-only user on ${item.streamId}: got '${select1Out}'`,
+      );
+
       streamRecord.postRestoreReadOnlyVerified = true;
       console.log(
-        `     Write probe rejected as expected on ${item.streamId} and confirmed table absent (PASS)`,
+        `     All negative write probes (admin and ro) rejected as expected on ${item.streamId}, table absent confirmed, and SELECT 1 succeeded (PASS)`,
       );
 
       // 6. Live Read-Only Verification Queries via unprivileged read-only account
@@ -964,18 +1175,26 @@ export async function runProductionT05Drill(options = {}) {
   return report;
 }
 
-if (process.argv.includes("--self-test")) {
-  const res = runSelfTest();
-  console.log(`T-05 Recovery Drill Self-Test: ${res.status}`);
-  process.exit(0);
-}
+const isMainModule = Boolean(
+  process.argv[1] &&
+  path.resolve(fileURLToPath(import.meta.url)).toLowerCase() ===
+    path.resolve(process.argv[1]).toLowerCase(),
+);
 
-runProductionT05Drill()
-  .then((drillReport) => {
-    console.log(JSON.stringify(drillReport, null, 2));
-    console.log("T-05 Production Backup & Isolated Restore Drill: PASS");
-  })
-  .catch((err) => {
-    console.error("T-05 Drill Failed:", err);
-    process.exit(1);
-  });
+if (isMainModule) {
+  if (process.argv.includes("--self-test")) {
+    const res = runSelfTest();
+    console.log(`T-05 Recovery Drill Self-Test: ${res.status}`);
+    process.exit(0);
+  }
+
+  runProductionT05Drill()
+    .then((drillReport) => {
+      console.log(JSON.stringify(drillReport, null, 2));
+      console.log("T-05 Production Backup & Isolated Restore Drill: PASS");
+    })
+    .catch((err) => {
+      console.error("T-05 Drill Failed:", err);
+      process.exit(1);
+    });
+}

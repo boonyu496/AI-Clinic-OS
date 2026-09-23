@@ -31,9 +31,9 @@
     {
       "kind": "external_receipt",
       "uri": "repo://.agents/work-items/evidence/ACI-0270-backup-restore-drill-receipt.md",
-      "integrity_sha256": "d8c60ae3c64a2ae68fd02ee2f94115b99767fee18334cf15076fd9491689eab7",
+      "integrity_sha256": "c111715450ae0dd527e2b2aa4ba481900439e9edc235c8b78830aa37757709f3",
       "classification": "PRODUCTION_TRANSITIONAL_TOPOLOGY_DRILL",
-      "note": "T-05 production backup, AES-256-GCM encryption, true database isolated restore, read-only negative write rejection probe and live SQL assertion drill receipt R2."
+      "note": "T-05 production backup, AES-256-GCM encryption, true database isolated restore, read-only negative write rejection probe and live SQL assertion drill receipt R3."
     }
   ],
   "approval_plan": {
@@ -49,7 +49,7 @@
       }
     ]
   },
-  "summary": "Completed VR-027002 remediation for ACI-0270 T-05 live production database backup and true isolated restore drill. P0-1 resolved via post-restore read-only locking on all 3 databases (ALTER DATABASE SET default_transaction_read_only = on, SET GLOBAL read_only = ON) and negative write probes (CREATE TABLE write_forbidden_probe) asserting all 3 fail-closed with 0 probe table created; P0-2 resolved by passing credentials via transient 0600 cnf (remote MariaDB) and stdin input (local restore and queries) with zero credentials in argv and assertNoSecretInArgv protection; P0-3 resolved by aligning production continuous RPO to UNMEASURED_PRODUCTION_OBJECTIVE and keeping Shanghai COS/KMS as WITHHELD while reporting measured drill export (122.80s) and isolated restore (46.45s); P1-1 resolved with fail-safe compose cleanup asserting 0 containers, 0 volumes, and 0 networks; P1-2 resolved with Windows ACL inheritance removal granting access only to current user, SYSTEM, Administrators; P1-3 resolved with immutable sha256 digests in compose, prettier --check and eslint 100% PASS. Stopped at AWAITING_VALIDATION for independent review VR-027003.",
+  "summary": "Completed VR-027003 remediation for ACI-0270 T-05 live production database backup and true isolated restore drill. P0-1 resolved via DDL event triggers (prevent_ddl) intercepting PostgreSQL superusers even after SET default_transaction_read_only = off, and stripping SUPER, READ_ONLY ADMIN, and write privileges from MariaDB root under read_only=ON, with negative write probes asserting all admin and read-only users fail-closed with 0 probe table created; P1-1 resolved with assertNoSecretInArgv rejecting separated -p, attached -p, MYSQL_PWD=, PGPASSWORD=, and arbitrary secret patterns without leaking secret contents in error messages; P1-2 resolved with isMainModule guard preventing production drill execution on module import; quality gates (prettier, eslint, typecheck, tests) 100% PASS. Stopped at AWAITING_VALIDATION for independent review.",
   "deliverables": [
     {
       "path": "infra/operations/recovery-lab/compose.t05-production-recovery.yml",
