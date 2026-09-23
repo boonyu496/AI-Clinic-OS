@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027201",
+  "work_item_id": "ACI-0272",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "CLEAN_DETACHED_EXACT_SHA",
+  "commit_or_tree_ref": "01af1152f5024f4b1d23a613d2822c7c4065d78d",
+  "repository_head": "01af1152f5024f4b1d23a613d2822c7c4065d78d",
+  "parent_commit": "e2e5fafae19608d2a4be57bb4587e1f79814746a",
+  "commands": [
+    "git worktree add --detach C:\\Temp\\clinic-aci0272-review-01af1152 01af1152f5024f4b1d23a613d2822c7c4065d78d",
+    "git rev-parse HEAD; git rev-parse HEAD^; git status --short; git diff --check HEAD^..HEAD; git diff --name-only HEAD^..HEAD",
+    "corepack pnpm install --frozen-lockfile",
+    "node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs --self-test",
+    "node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs",
+    "corepack pnpm format:check; corepack pnpm lint",
+    "validate:agent-governance; validate:work-items; validate:handoffs; scan:sensitive-logs; validate:deployment-security",
+    "canonical self-hash, reference hash, changed_paths and field-pack claim inspection"
+  ],
+  "results": [
+    {
+      "command": "Exact SHA, parent, clean detached, diff check and changed_paths",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0272-independent-review.md",
+        "integrity_sha256": "eb386167ac8fea87927362e99056abecdbe403dd28a7fa62a910a5948fb378e6"
+      }
+    },
+    {
+      "command": "Mode A keeps explicit dispense confirmation and scanner prohibitions",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0272-independent-review.md",
+        "integrity_sha256": "eb386167ac8fea87927362e99056abecdbe403dd28a7fa62a910a5948fb378e6"
+      }
+    },
+    {
+      "command": "Alert and production-monitor completion claims",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0272-independent-review.md",
+        "integrity_sha256": "eb386167ac8fea87927362e99056abecdbe403dd28a7fa62a910a5948fb378e6"
+      }
+    },
+    {
+      "command": "Authorization record phone masking",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0272-independent-review.md",
+        "integrity_sha256": "eb386167ac8fea87927362e99056abecdbe403dd28a7fa62a910a5948fb378e6"
+      }
+    },
+    {
+      "command": "N3 self-test, full audit, format, lint, governance and deployment security",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0272-independent-review.md",
+        "integrity_sha256": "eb386167ac8fea87927362e99056abecdbe403dd28a7fa62a910a5948fb378e6"
+      }
+    }
+  ],
+  "coverage": [
+    "Exact candidate, parent, clean detached tree and eight-path changed_paths reconciliation",
+    "Mode A manual dispense wording, paper continuity markers and section 13.1 withheld table",
+    "Alert completion claims, authorization phone masking, N3 audit and engineering gates"
+  ],
+  "unverified_items": [
+    "No alert delivery, cloud-monitor attachment or production contact configuration was tested.",
+    "No physical printer, scanner, paper drill, doctor walkthrough or section 13.1/13.2 signature was performed.",
+    "typecheck, build and the full monorepo test suite were not rerun because this candidate does not change application code or the audit script.",
+    "GO_LIVE_WITHHELD remains active. This FAIL report does not authorize final acceptance."
+  ],
+  "conclusion": "FAIL",
+  "decision": "FAIL / REQUEST_CHANGES",
+  "go_live_status": "GO_LIVE_WITHHELD",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0272-independent-review.md",
+      "integrity_sha256": "eb386167ac8fea87927362e99056abecdbe403dd28a7fa62a910a5948fb378e6"
+    },
+    {
+      "uri": "repo://docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
+      "integrity_sha256": "352ab156d827c7b474e3a04189a8b65e5e267070ef3313acd3c563fda0c1a30e"
+    },
+    {
+      "uri": "repo://infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs",
+      "integrity_sha256": "9c7137b332ecb7dfaf82cbb77adfe358ee9ece53e3bcd515bfad60d3023530af"
+    }
+  ],
+  "integrity_sha256": "e02a858568f9f2be7695ee9577023db9f86cea6734bba424da6b0027292d3d31"
+}

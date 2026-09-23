@@ -46,7 +46,7 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "antigravity@host",
-  "validation_principal": "reviewer.independent",
+  "validation_principal": "cursor@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
     "uri": "repo://.agents/work-items/human-gates/ACI-0272-owner-field-pack-adaptation-authorization.json",
@@ -60,6 +60,10 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0272.json",
     "integrity_sha256": "462078c704a5b320a2f3736f690f60e878b3716e74bb2f02257d8cabc23d9f26"
   },
-  "notes": "Implemented dual-mode equipment adaptation (Mode A manual stock dispensing without hardware devices) in docs/26, configured technical on-call lead (platform admin boon) with masked public phone, and bound primary alert email to chenboon333@outlook.com. All automated pre-pilot gate audits pass. Stopping at AWAITING_VALIDATION for independent review.",
-  "integrity_sha256": "cde3150deeeaf827c3e59c34a7664460595f9dd555220495a4761d92b4183477"
+  "notes": "VR-027201 independently reviewed candidate 01af1152f5024f4b1d23a613d2822c7c4065d78d and decided FAIL / REQUEST_CHANGES. Mode A still requires an explicit dispense confirmation and engineering gates passed, but unverified alert delivery is marked complete and the authorization record contains an unmasked mobile number. Status remains AWAITING_VALIDATION. Final acceptance is not issued. GO_LIVE_WITHHELD remains active.",
+  "integrity_sha256": "c9e184fec61a60908ca1bc9cdfdae5a1f71ff29dbeef72de89585fcfda4fd94f",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0272-independent-review.json",
+    "integrity_sha256": "bab1f1ddcd2e6619ad1e785c36f4e63fa056e8aca553d69acdd680bd73d02bbd"
+  }
 }

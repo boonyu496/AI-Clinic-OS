@@ -11053,3 +11053,16 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   - 由非 `antigravity@host` 独立复核 exact SHA `01af1152f5024f4b1d23a613d2822c7c4065d78d`，验证无外设模式 A 与告警渠道实装，签发 VR-027201 报告；
   - 待独立复核通过后，由项目所有者进行最终验收裁决。
 - 建议技能：`karpathy-guidelines`、`handoff`。
+
+## 2026-09-24 00:01 GMT+8 — cursor@host — ACI-0272 独立复核 VR-027201
+
+- 执行 AI 身份：`cursor@host`（与实施者 `antigravity@host` 分离）。
+- 更新时间与状态：`FAIL / REQUEST_CHANGES`；工单保持 `AWAITING_VALIDATION`，`GO_LIVE_WITHHELD` 不变。未签发最终验收。
+- 任务目标：在干净 detached 工作树复核 exact SHA `01af1152f5024f4b1d23a613d2822c7c4065d78d`，签发 `VR-027201`；仅当裁决为 PASS 时才记录所有者最终验收。
+- 完成结果：模式 A 仍要求人工点击确认发药，扫描禁止自动发药/收费的语句仍在，8 条 `changed_paths` 与提交 diff 一致，自哈希与引用哈希匹配。审计自测、普通 CLI、`format:check`、`lint` 和治理/部署安全检查通过。阻断项是值守表把未实测告警和云监控写成已开通，以及授权记录含未脱敏 11 位手机号。报告见 `.agents/work-items/validation-reports/ACI-0272-independent-review.md` 与同名 JSON。候选实现未修改。
+- 变更文件：`VR-027201` 报告 `.md/.json`、`.agents/work-items/ACI-0272.json`、`.agents/work-items/handoffs/ACI-0272.md`、`.agents/work-items/handoffs/HANDOFF-INDEX.md`、`docs/governance/NEXT-TASK-ROADMAP.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查：exact SHA/父提交、clean detached、`git diff --check`、路径对账和哈希 PASS；N3 自测与普通 CLI PASS；格式、lint、治理五项和部署安全 PASS。未重跑 `typecheck`、`build` 和全仓测试，因为候选不修改应用代码或审计脚本。
+- 数据归属/权限/审计/临床安全影响：未访问真实患者、Medplum、ERPNext 或生产环境。未代签医生或第 13.1/13.2 节批准。风险是未投递的告警被标成已开通，以及授权记录中的未脱敏手机号。不在本记录中复述该号码。
+- 阻塞或剩余风险：现场设备、纸质实物、告警送达、医生走查仍未实测。不得最终验收、merge、push、deploy 或解除 `GO_LIVE_WITHHELD`。
+- 下一步明确动作：由实施者 `antigravity@host` 按 `VR-027201` 把告警改回未验证登记、脱敏授权记录中的手机号，并修正“法定依据”措辞，提交新 exact SHA。下一轮独立复核须非 `antigravity@host`。本轮不补记最终验收。
+- 建议技能：`karpathy-guidelines`、独立复核协议。
