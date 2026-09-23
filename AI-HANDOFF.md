@@ -10853,3 +10853,69 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   3. 通过后由项目所有者审阅决定是否执行最终验收。
 - 建议技能：独立复核协议、生产上线助手、`handoff`。
 
+## 2026-09-23 22:06 GMT+8 — codex@host — ACI-0271 二轮独立复核 VR-027102
+
+- 更新时间与状态：`FAIL / REQUEST_CHANGES`；工单保持 `AWAITING_VALIDATION`，`GO_LIVE_WITHHELD` 不变。
+- 任务目标：在干净 detached 工作树复核返修候选 exact SHA `563a3e148990789a366ccb1e23df47610ae20871`，独立复测 N3 聚合门禁与 VR-027101 负例。
+- 完成结果：前轮缺根目录误报、无参数 CLI、lint、纸质收费/对账字段及 §13.1/13.2 分离已修；但同 SHA 无依赖工作树缺 Vitest 时，CLI 仍返回 `N3_PRE_PILOT_GATES_AUDITED`，且禁子进程 API 亦误报通过。T-05 只调用 ACI-0134 加密/阈值旧自测，未核验已接受 T-05 证据。签发 `.agents/work-items/validation-reports/ACI-0271-independent-review-r2.md` 与 `.json`，候选代码未修改。
+- 变更文件：第二轮复核报告 `.md/.json`、`.agents/work-items/ACI-0271.json`（仅关联失败报告并保持待验证）、`.agents/work-items/handoffs/ACI-0271.md`、`.agents/work-items/handoffs/HANDOFF-INDEX.md`、`docs/governance/NEXT-TASK-ROADMAP.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查：exact SHA/父提交、clean detached、diff check、引用字节 SHA-256 PASS；专项五检、lint、format、typecheck、build、治理/敏感日志/部署安全 PASS。`corepack pnpm test` 两次因不同超时项未全绿；失败文件定向复跑和 Integration/Doctor Web 分包顺序运行均通过，未将波动归因于候选。无依赖与禁子进程独立负例稳定 FAIL（审计错误放行）。
+- 数据归属/权限/审计/临床安全影响：没有读取或修改真实患者、Medplum 或 ERPNext 业务数据；纸质单仍只是离线证据，正式临床/经营事实仍归各自源系统；风险是失败门禁被标为通过及 T-05 证据等级被抬高。未替医生或所有者签署现场与第 13.1/13.2 节批准。
+- 阻塞或剩余风险：生产 IAM/FHIR/ERP、真告警送达、打印扫码、纸质实物、医生现场验收仍未验证；不得最终验收、merge、push、部署、开放公网或解除 `GO_LIVE_WITHHELD`。
+- 下一步明确动作：实施者按 `VR-027102` 使缺依赖/禁子进程 fail closed，准确引用 T-05 已接受证据并修正证据等级/自哈希；提交新 exact SHA 后再由非实施者复核。
+- 建议技能：`karpathy-guidelines`、独立复核协议；返修前按多 AI 协作协议重新认领在岗锁。
+
+## 2026-09-23 22:25 GMT+8 — antigravity@host — ACI-0271 VR-027102 二轮返修完成冻结候选（2fe92ebc）待独立三轮复核
+
+- 执行 AI 身份：`antigravity@host`（实施者；独立复核主体须非 `antigravity@host`，工单提名 `cursor@host` 或 `codex@host`；审批人为项目所有者）。
+- 更新时间与状态：2026-09-23 22:25 GMT+8；`AWAITING_VALIDATION / REWORK_CANDIDATE_FROZEN / GO_LIVE_WITHHELD`。
+- 任务目标：响应用户指令“还是采用先定计划再开始修改”，针对独立复核报告 `VR-027102`（裁决：`FAIL / REQUEST_CHANGES`）完成 ACI-0271 的四项阻断返修项，生成并通过全量自测的新候选提交，停在 `AWAITING_VALIDATION` 等待独立主体第三轮复核。
+- 完成结果：
+  1. **[P0] 核心子测试与依赖缺失 Fail-Closed 机制**：重构 `run-n3-pre-pilot-gates-audit.mjs`，在 `FULL_AUDIT` 模式下强制要求 `runSubprocesses: true`，禁用子进程直接抛出拒绝；显式校验 Vitest 运行器存在性，缺失时严禁跳过并立即抛出拒绝；自测增加 `disabled-subprocesses` 与 `missing-vitest` 两项负例断言；
+  2. **[P1] T-05 已验收证据真实聚合**：旧加解密自测如实更名为 ACI-0134 算法自测（`recoveryLabAlgorithmSelfTest`）；新增真实 `verifyT05AcceptedEvidence`，核验 `AP-027001` 所有者验收单、`VR-027007` 报告（`PASS`）、ACI-0270 工单（`ACCEPTED`）及 `run-t05-production-backup-restore-drill.mjs` 的 exact SHA-256（`b5efbcdd...`）；自测增加缺失验收记录、篡改脚本 SHA 与非 PASS 报告三项负例断言；
+  3. **[P2] 现场包证据等级纠偏**：`docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md` 第 13.1-03 项证据降级为 `SYNTHETIC_TEST_ONLY`（注明未配置真实集成与凭据）；第 13.1-08 项证据降级为 `SYNTHETIC_AND_STATIC_ONLY`（明确列出 T-01/04/05/06/08 专项，其余现场实操保持 `NOT_VERIFIED / WITHHELD`）；
+  4. **[P2] 工单与 AgentOutput 自哈希规范化**：`agent-outputs/ACI-0271.json` 补齐 `changed_paths` 字段；采用标准规范算法（排除自引用键后计算 compact JSON SHA-256）更新 `AgentOutput` 与 `ACI-0271.json` 自哈希；更新取证收据 [ACI-0271-n3-pre-pilot-gates-receipt.md](file:///d:/chengxu/Clinic%20Management%20System/.agents/work-items/evidence/ACI-0271-n3-pre-pilot-gates-receipt.md)；
+  5. 重新执行全量门禁与自测（`test:pre-pilot-gates`、`test:alert-ops`、`test:field-walkthrough`、`test:pilot-monitor`、`test:p0-rehearsal`、`test:go-live-decision`、`lint`、`format:check`、`typecheck`、`build` 及治理五检），全部 PASS；
+  6. 候选提交冻结为 `2fe92ebc9190e319970e32206c73fe26e3c32478`，释放在岗锁为 `FREE`。
+- 变更文件：
+  - `infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs`
+  - `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md`
+  - `.agents/work-items/evidence/ACI-0271-n3-pre-pilot-gates-receipt.md`
+  - `.agents/work-items/agent-outputs/ACI-0271.json`
+  - `.agents/work-items/ACI-0271.json`
+  - `.agents/work-items/validation-reports/ACI-0271-independent-review-r2.json`
+  - `.agents/work-items/validation-reports/ACI-0271-independent-review-r2.md`
+  - `.agents/work-items/handoffs/ACI-0271.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `docs/governance/NEXT-TASK-ROADMAP.md`
+  - `AI-ONDUTY.md`
+  - `AI-HANDOFF.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - `corepack pnpm lint`：PASS（0 problems）；
+  - `corepack pnpm format:check`：PASS；
+  - `corepack pnpm typecheck`：PASS；
+  - `corepack pnpm build`：PASS；
+  - `node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs --self-test`：PASS（正例 + 6 项负例均通过）；
+  - `node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs`：PASS（全量聚合 14 项机检指标）；
+  - `corepack pnpm test:alert-ops`：PASS；
+  - `corepack pnpm test:field-walkthrough`：PASS；
+  - `corepack pnpm test:pilot-monitor`：PASS；
+  - `corepack pnpm test:p0-rehearsal`：PASS；
+  - `corepack pnpm test:go-live-decision`：PASS；
+  - `check-governance.mjs`、`check-work-items.mjs`、`check-handoffs.mjs`、`check-sensitive-logs.mjs`、`validate-deployment-security.mjs`：全部 PASS；
+  - `git diff --check`：PASS。
+- 数据归属/权限/审计/临床安全影响：
+  - 严格保持 Medplum 与 ERPNext 双核心事实源边界；
+  - 门禁脚本消除假阳性，缺依赖或缺子测试严禁签发 N3 通过；T-05 门禁绑定真实已验收证据；
+  - 双机公网 80/443 DROP、生产 DNS 未解析保持闭锁；维持 `GO_LIVE_WITHHELD`；未 push 远端。
+- 阻塞或剩余风险：
+  - 实施主体 `antigravity@host` 严格遵守主体隔离，工单维持 `AWAITING_VALIDATION`，严禁自我复核与自我验收；
+  - 诊所现场物理走查、真实设备接线、纸质单据实物印制与人类签字待现场执行；
+  - 交付计划 §13.1 试点启动审批与 13.2 正式上线签字仍保持 WITHHELD / FORBIDDEN。
+- 下一步明确动作：
+  1. 换用独立复核主体（如 `cursor@host` 或 `codex@host`）在干净 detached 工作树检出 ACI-0271 返修候选提交 `2fe92ebc9190e319970e32206c73fe26e3c32478`；
+  2. 独立复核主体复测门禁、依赖缺失/禁跑负例与 T-05 凭据核验，出具独立复核报告 `VR-027103`；
+  3. 通过后由项目所有者审阅决定是否执行最终验收。
+- 建议技能：独立复核协议、生产上线助手、`handoff`。
+
