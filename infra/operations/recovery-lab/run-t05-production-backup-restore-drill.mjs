@@ -440,6 +440,7 @@ export async function runProductionT05Drill(options = {}) {
       restoreCmd: ["psql", "-U", "medplum", "-d", "medplum"],
       adminUser: "medplum",
       makeReadOnlySql: [
+        "SET default_transaction_read_only = off;",
         "ALTER DATABASE medplum SET default_transaction_read_only = on;",
         "REVOKE CREATE ON SCHEMA public FROM PUBLIC;",
         "DROP USER IF EXISTS medplum_ro;",
@@ -448,9 +449,12 @@ export async function runProductionT05Drill(options = {}) {
         "GRANT USAGE ON SCHEMA public TO medplum_ro;",
         "GRANT SELECT ON ALL TABLES IN SCHEMA public TO medplum_ro;",
         "ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO medplum_ro;",
-        "CREATE OR REPLACE FUNCTION abort_any_ddl() RETURNS event_trigger LANGUAGE plpgsql AS 'BEGIN RAISE EXCEPTION ''database is read-only: DDL operations are forbidden''; END;';",
+        "CREATE OR REPLACE FUNCTION abort_any_dml() RETURNS trigger LANGUAGE plpgsql AS 'BEGIN RAISE EXCEPTION ''database is read-only: table modifications are forbidden'' USING ERRCODE = ''read_only_sql_transaction''; END;';",
+        "DO $$ DECLARE r RECORD; BEGIN FOR r IN (SELECT tablename FROM pg_tables WHERE schemaname = 'public') LOOP EXECUTE format('DROP TRIGGER IF EXISTS prevent_dml ON public.%I;', r.tablename); EXECUTE format('CREATE TRIGGER prevent_dml BEFORE INSERT OR UPDATE OR DELETE OR TRUNCATE ON public.%I FOR EACH STATEMENT EXECUTE FUNCTION abort_any_dml();', r.tablename); EXECUTE format('ALTER TABLE public.%I ENABLE ALWAYS TRIGGER prevent_dml;', r.tablename); END LOOP; END; $$;",
+        "CREATE OR REPLACE FUNCTION abort_any_ddl() RETURNS event_trigger LANGUAGE plpgsql AS 'BEGIN RAISE EXCEPTION ''database is read-only: DDL operations are forbidden'' USING ERRCODE = ''read_only_sql_transaction''; END;';",
         "DROP EVENT TRIGGER IF EXISTS prevent_ddl;",
         "CREATE EVENT TRIGGER prevent_ddl ON ddl_command_start EXECUTE FUNCTION abort_any_ddl();",
+        "ALTER EVENT TRIGGER prevent_ddl ENABLE ALWAYS;",
       ].join("\n"),
       roUser: "medplum_ro",
       roDb: "medplum",
@@ -477,6 +481,7 @@ export async function runProductionT05Drill(options = {}) {
       restoreCmd: ["psql", "-U", "clinic_int", "-d", "clinic_integration"],
       adminUser: "clinic_int",
       makeReadOnlySql: [
+        "SET default_transaction_read_only = off;",
         "ALTER DATABASE clinic_integration SET default_transaction_read_only = on;",
         "REVOKE CREATE ON SCHEMA public FROM PUBLIC;",
         "DROP USER IF EXISTS integration_ro;",
@@ -485,9 +490,12 @@ export async function runProductionT05Drill(options = {}) {
         "GRANT USAGE ON SCHEMA public TO integration_ro;",
         "GRANT SELECT ON ALL TABLES IN SCHEMA public TO integration_ro;",
         "ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO integration_ro;",
-        "CREATE OR REPLACE FUNCTION abort_any_ddl() RETURNS event_trigger LANGUAGE plpgsql AS 'BEGIN RAISE EXCEPTION ''database is read-only: DDL operations are forbidden''; END;';",
+        "CREATE OR REPLACE FUNCTION abort_any_dml() RETURNS trigger LANGUAGE plpgsql AS 'BEGIN RAISE EXCEPTION ''database is read-only: table modifications are forbidden'' USING ERRCODE = ''read_only_sql_transaction''; END;';",
+        "DO $$ DECLARE r RECORD; BEGIN FOR r IN (SELECT tablename FROM pg_tables WHERE schemaname = 'public') LOOP EXECUTE format('DROP TRIGGER IF EXISTS prevent_dml ON public.%I;', r.tablename); EXECUTE format('CREATE TRIGGER prevent_dml BEFORE INSERT OR UPDATE OR DELETE OR TRUNCATE ON public.%I FOR EACH STATEMENT EXECUTE FUNCTION abort_any_dml();', r.tablename); EXECUTE format('ALTER TABLE public.%I ENABLE ALWAYS TRIGGER prevent_dml;', r.tablename); END LOOP; END; $$;",
+        "CREATE OR REPLACE FUNCTION abort_any_ddl() RETURNS event_trigger LANGUAGE plpgsql AS 'BEGIN RAISE EXCEPTION ''database is read-only: DDL operations are forbidden'' USING ERRCODE = ''read_only_sql_transaction''; END;';",
         "DROP EVENT TRIGGER IF EXISTS prevent_ddl;",
         "CREATE EVENT TRIGGER prevent_ddl ON ddl_command_start EXECUTE FUNCTION abort_any_ddl();",
+        "ALTER EVENT TRIGGER prevent_ddl ENABLE ALWAYS;",
       ].join("\n"),
       roUser: "integration_ro",
       roDb: "clinic_integration",
@@ -841,6 +849,119 @@ export async function runProductionT05Drill(options = {}) {
           sql: "SET default_transaction_read_only = off;\nCREATE TABLE write_forbidden_probe (id integer PRIMARY KEY);\n",
           label: "admin_bypass_attempt_create_table",
         });
+        executeNegativeProbe({
+          user: item.adminUser,
+          sql: "SET session_replication_role = replica;\nSET default_transaction_read_only = off;\nCREATE TABLE write_forbidden_probe (id integer PRIMARY KEY);\n",
+          label: "admin_replica_bypass_create_table",
+        });
+
+        // DML probe on existing table: ensure post-lock INSERT is forbidden and row count never increases
+        let existingTable = "";
+        try {
+          existingTable = dockerCompose(
+            projectName,
+            composeEnv,
+            [
+              "exec",
+              "-T",
+              item.targetService,
+              "psql",
+              "-v",
+              "ON_ERROR_STOP=1",
+              "-At",
+              "-U",
+              item.adminUser,
+              "-d",
+              item.roDb,
+              "-c",
+              "SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename LIMIT 1;",
+            ],
+            {
+              encoding: "utf8",
+              timeoutMs: 15_000,
+              forbiddenSecrets,
+            },
+          ).trim();
+        } catch {
+          existingTable = "";
+        }
+
+        if (existingTable) {
+          let countBefore = -1;
+          try {
+            const countOut = dockerCompose(
+              projectName,
+              composeEnv,
+              [
+                "exec",
+                "-T",
+                item.targetService,
+                "psql",
+                "-v",
+                "ON_ERROR_STOP=1",
+                "-At",
+                "-U",
+                item.adminUser,
+                "-d",
+                item.roDb,
+                "-c",
+                `SELECT count(*) FROM public."${existingTable}";`,
+              ],
+              {
+                encoding: "utf8",
+                timeoutMs: 15_000,
+                forbiddenSecrets,
+              },
+            ).trim();
+            countBefore = parseInt(countOut, 10);
+          } catch {
+            countBefore = -1;
+          }
+
+          executeNegativeProbe({
+            user: item.adminUser,
+            sql: `SET default_transaction_read_only = off;\nINSERT INTO public."${existingTable}" SELECT * FROM public."${existingTable}" LIMIT 1;\n`,
+            label: "admin_bypass_attempt_insert_existing_table",
+          });
+
+          executeNegativeProbe({
+            user: item.adminUser,
+            sql: `SET session_replication_role = replica;\nSET default_transaction_read_only = off;\nINSERT INTO public."${existingTable}" SELECT * FROM public."${existingTable}" LIMIT 1;\n`,
+            label: "admin_replica_bypass_insert_existing_table",
+          });
+
+          if (countBefore >= 0) {
+            const countAfterOut = dockerCompose(
+              projectName,
+              composeEnv,
+              [
+                "exec",
+                "-T",
+                item.targetService,
+                "psql",
+                "-v",
+                "ON_ERROR_STOP=1",
+                "-At",
+                "-U",
+                item.adminUser,
+                "-d",
+                item.roDb,
+                "-c",
+                `SELECT count(*) FROM public."${existingTable}";`,
+              ],
+              {
+                encoding: "utf8",
+                timeoutMs: 15_000,
+                forbiddenSecrets,
+              },
+            ).trim();
+            const countAfter = parseInt(countAfterOut, 10);
+            invariant(
+              countAfter === countBefore,
+              `Security anomaly: row count on ${existingTable} increased from ${countBefore} to ${countAfter} after negative probe!`,
+            );
+          }
+        }
       }
 
       // B. Read-only user write probes:
@@ -862,6 +983,12 @@ export async function runProductionT05Drill(options = {}) {
           password: ephemeralRoPassword,
           sql: "SET default_transaction_read_only = off;\nCREATE TABLE write_forbidden_probe (id integer PRIMARY KEY);\n",
           label: "ro_bypass_attempt_create_table",
+        });
+        executeNegativeProbe({
+          user: item.roUser,
+          password: ephemeralRoPassword,
+          sql: "SET session_replication_role = replica;\nSET default_transaction_read_only = off;\nCREATE TABLE write_forbidden_probe (id integer PRIMARY KEY);\n",
+          label: "ro_replica_bypass_create_table",
         });
       }
 

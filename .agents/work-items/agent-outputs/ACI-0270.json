@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "message_id": "0270a021-2026-4270-a270-202609230002",
+  "message_id": "0270a021-2026-4270-a270-202609230003",
   "work_item_id": "ACI-0270",
   "message_type": "AGENT_OUTPUT",
   "producer": "orchestrator",
@@ -31,9 +31,9 @@
     {
       "kind": "external_receipt",
       "uri": "repo://.agents/work-items/evidence/ACI-0270-backup-restore-drill-receipt.md",
-      "integrity_sha256": "c111715450ae0dd527e2b2aa4ba481900439e9edc235c8b78830aa37757709f3",
+      "integrity_sha256": "e0715a9ad1d4c50d3f1bbf1a624c531d3b09026eb0bdbd3ac9e3fd7b547b327c",
       "classification": "PRODUCTION_TRANSITIONAL_TOPOLOGY_DRILL",
-      "note": "T-05 production backup, AES-256-GCM encryption, true database isolated restore, read-only negative write rejection probe and live SQL assertion drill receipt R3."
+      "note": "T-05 production backup, AES-256-GCM encryption, true database isolated restore, read-only negative write rejection probe and live SQL assertion drill receipt R4."
     }
   ],
   "approval_plan": {
@@ -49,7 +49,7 @@
       }
     ]
   },
-  "summary": "Completed VR-027003 remediation for ACI-0270 T-05 live production database backup and true isolated restore drill. P0-1 resolved via DDL event triggers (prevent_ddl) intercepting PostgreSQL superusers even after SET default_transaction_read_only = off, and stripping SUPER, READ_ONLY ADMIN, and write privileges from MariaDB root under read_only=ON, with negative write probes asserting all admin and read-only users fail-closed with 0 probe table created; P1-1 resolved with assertNoSecretInArgv rejecting separated -p, attached -p, MYSQL_PWD=, PGPASSWORD=, and arbitrary secret patterns without leaking secret contents in error messages; P1-2 resolved with isMainModule guard preventing production drill execution on module import; quality gates (prettier, eslint, typecheck, tests) 100% PASS. Stopped at AWAITING_VALIDATION for independent review.",
+  "summary": "Completed VR-027004 remediation for ACI-0270 T-05 live production database backup and true isolated restore drill. P0-2 resolved via ALTER EVENT TRIGGER prevent_ddl ENABLE ALWAYS (blocking session_replication_role=replica DDL bypass) and dynamically attaching prevent_dml table triggers with ENABLE ALWAYS to all public tables (blocking INSERT/UPDATE/DELETE/TRUNCATE even if default_transaction_read_only=off or in replica mode); augmented negative write probes asserting replica DDL and post-lock DML rejection with 0 probe table created and 0 row count increase on existing tables; quality gates 100% PASS. Stopped at AWAITING_VALIDATION for independent review.",
   "deliverables": [
     {
       "path": "infra/operations/recovery-lab/compose.t05-production-recovery.yml",

@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "report_id": "VR-027003",
+  "report_id": "VR-027004",
   "work_item_id": "ACI-0270",
   "risk_level": "HIGH",
   "scope": {
@@ -12,122 +12,91 @@
   "validation_principal": "cursor@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "validation_mode": "CLEAN_DETACHED_EXACT_SHA_WITH_ISOLATED_NEGATIVE_CONTROL",
-  "commit_or_tree_ref": "f09fb406a13b814513dc918b89297b8e23ab5eff",
-  "repository_head": "f09fb406a13b814513dc918b89297b8e23ab5eff",
-  "parent_commit": "c0408b96baca8396850e0f4a2f08d5a3aa375f61",
-  "reviewed_script_sha256": "2c8dedf7e40c57f36cf5adad8f9c35e22b0de2ff811c8bb228905ac57a801e5b",
+  "commit_or_tree_ref": "66678cf00571c38f24e57747efa0dba766fda001",
+  "repository_head": "66678cf00571c38f24e57747efa0dba766fda001",
+  "parent_commit": "f09fb406a13b814513dc918b89297b8e23ab5eff",
+  "reviewed_script_sha256": "72b3cd11a8460336b9dfe756c9033645c4dd70f8e1ccb8d5b1e4c0bd7034d93f",
   "reviewed_compose_sha256": "0f103ba128ba69f7830ff7a1d8d83d06a06c93d98b18ed65cbc87a294c034508",
   "conclusion": "FAIL",
   "decision": "REQUEST_CHANGES",
   "merge_authorized": false,
   "commands": [
-    "git worktree add --detach C:\\Temp\\clinic-aci0270-review-f09fb40 f09fb406a13b814513dc918b89297b8e23ab5eff",
-    "git rev-parse HEAD; git log -1 --pretty=%P; git diff --check c0408b96..HEAD; git diff --name-only c0408b96..HEAD",
+    "git worktree add --detach C:\\Temp\\clinic-aci0270-review-66678cf 66678cf00571c38f24e57747efa0dba766fda001",
+    "git rev-parse HEAD; git diff --check f09fb406..HEAD; git diff --name-only f09fb406..HEAD",
     "node --check infra/operations/recovery-lab/run-t05-production-backup-restore-drill.mjs",
     "node infra/operations/recovery-lab/run-t05-production-backup-restore-drill.mjs --self-test",
-    "corepack pnpm format:check",
-    "corepack pnpm lint",
-    "corepack pnpm typecheck",
-    "corepack pnpm validate:agent-governance; validate:work-items; validate:handoffs; scan:sensitive-logs; validate:deployment-security",
-    "corepack pnpm test:recovery-drill; test:offsite-restore; test:production-platform",
-    "isolated compose up --pull never with candidate lock SQL and admin/read-only write probes",
-    "failed healthcheck compose up followed by down --volumes --remove-orphans and network residue check",
-    "Windows icacls reproduction of the candidate workspace ACL",
-    "assertNoSecretInArgv negative cases for glued -p, split -p, and MYSQL_PWD"
+    "node import probe against the drill module",
+    "prettier --check and eslint on the changed drill script and candidate governance files",
+    "node .agents/scripts/check-governance.mjs; check-work-items.mjs; check-handoffs.mjs",
+    "isolated compose negative control for PostgreSQL admin DDL bypass, DML insert, and MariaDB root re-grant"
   ],
   "results": [
     {
       "check": "Exact candidate fixation",
       "status": "PASS",
-      "detail": "Detached worktree HEAD was f09fb406a13b814513dc918b89297b8e23ab5eff, parent c0408b96baca8396850e0f4a2f08d5a3aa375f61, and git diff --check was clean."
+      "detail": "Detached worktree HEAD was 66678cf00571c38f24e57747efa0dba766fda001, parent f09fb406a13b814513dc918b89297b8e23ab5eff, and git diff --check was clean."
     },
     {
-      "check": "Formatting, lint, typecheck and related policy tests",
+      "check": "Named PostgreSQL CREATE denial and MariaDB admin denial",
       "status": "PASS",
-      "detail": "prettier --check, eslint, typecheck, governance, work-items, handoffs, sensitive-log scan, deployment-security, recovery self-test, offsite-restore 8/8 and production-platform 18/18 passed. Full pnpm test and build were not rerun."
+      "detail": "SET default_transaction_read_only=off followed by CREATE TABLE is rejected by the event trigger. MariaDB root cannot CREATE TABLE, cannot SET GLOBAL read_only=OFF, and cannot GRANT SUPER or READ_ONLY ADMIN back to itself."
     },
     {
-      "check": "Post-restore read-only state",
+      "check": "PostgreSQL administrative write lock",
       "status": "FAIL",
-      "detail": "Read-only roles rejected CREATE TABLE, but Medplum and Integration superusers succeeded after SET default_transaction_read_only=off, and MariaDB root succeeded while global read_only=ON. The candidate probe only uses the read-only roles."
+      "detail": "medplum INSERT succeeds after clearing default_transaction_read_only. Both medplum and clinic_int CREATE TABLE write_forbidden_probe succeeds after SET session_replication_role=replica, which suppresses the event trigger."
     },
     {
-      "check": "Credential process-argument safety",
-      "status": "PASS_WITH_LIMITATION",
-      "detail": "Drill command arrays do not contain the production or ephemeral passwords. assertNoSecretInArgv misses split -p and MYSQL_PWD argv, and its glued -p error includes the secret."
-    },
-    {
-      "check": "Fail-closed cleanup and networks",
+      "check": "argv detector and import guard",
       "status": "PASS",
-      "detail": "A failed up left the project network, three containers and three volumes. compose down --volumes --remove-orphans removed all of them. The candidate sets composeAttempted before up."
+      "detail": "Self-test covers attached -p, split -p, MYSQL_PWD=, PGPASSWORD= and a 6-character secret without leaking the value. Importing the module from another script did not start the production drill."
     },
     {
-      "check": "Temporary backup workspace access control",
+      "check": "Formatting, lint and governance on the candidate",
       "status": "PASS",
-      "detail": "The candidate icacls command left allow ACEs only for the current user, SYSTEM and Administrators. Parent CodexSandboxUsers read access was not inherited."
+      "detail": "Changed files passed Prettier. The drill script passed ESLint. Governance, work-item and handoff checks passed on the candidate tree. Full-repo eslint, unit tests and build were not rerun."
     },
     {
-      "check": "Recovery image reproducibility",
+      "check": "Isolated lab cleanup",
       "status": "PASS",
-      "detail": "Local images matched the pinned digests and reported PostgreSQL 16.15, PostgreSQL 17.11 and MariaDB 11.8.9. Startup used --pull never."
-    },
-    {
-      "check": "Import side effect",
-      "status": "FAIL",
-      "detail": "Importing the drill module starts runProductionT05Drill. An accidental import began a read-only pg_dump and was killed before any dump artifact was written."
-    },
-    {
-      "check": "Independent full three-stream rerun",
-      "status": "NOT_RUN_SAFETY_BLOCKED",
-      "detail": "Not rerun. The empty isolated lab already showed the administrative write paths succeed, so another production dump was not justified."
+      "detail": "Both probe projects were removed with down --volumes --remove-orphans and left no containers, volumes or networks."
     }
   ],
   "coverage": [
-    "Exact candidate SHA, parent, changed paths and detached cleanliness",
-    "Repository format, lint, typecheck, governance and related policy tests",
-    "Administrative and read-only write denial on all three recovery engines",
-    "Process argument secret detector and actual drill argv",
-    "Partial compose startup cleanup and network residue",
-    "Windows temporary workspace ACL",
-    "Pinned image digests",
-    "Module import side effect"
+    "Exact candidate SHA and parent",
+    "PostgreSQL admin DDL, event-trigger bypass and DML",
+    "MariaDB root write, read_only toggle and privilege re-grant",
+    "argv detector self-test and import side effect",
+    "Formatting and governance checks for the candidate delta"
   ],
   "required_changes": [
-    "After the candidate lock SQL, CREATE TABLE write_forbidden_probe must fail for medplum, clinic_int and MariaDB root, including PostgreSQL SET default_transaction_read_only=off followed by CREATE TABLE. Read-only roles must still fail the write and succeed at SELECT 1. Probe table count must be 0. Generic command failure must not count as denial.",
-    "assertNoSecretInArgv must reject split -p, MYSQL_PWD= and PGPASSWORD= without echoing the secret, and the self-test must cover those cases.",
-    "runProductionT05Drill must run only when the file is the main module. Importing it must not open SSH."
+    "After the lock SQL, medplum and clinic_int must fail all three statements: SET default_transaction_read_only=off plus CREATE TABLE write_forbidden_probe; SET session_replication_role=replica plus that CREATE TABLE; and SET default_transaction_read_only=off plus INSERT into a table that existed before the lock. Probe table count must stay 0 and the pre-lock row count must not increase. Read-only roles must still fail CREATE TABLE and succeed at SELECT 1."
   ],
   "unverified_items": [
     "The full three-stream production dump and restore was not independently rerun.",
-    "An accidental import started a read-only pg_dump against 82.156.85.60; it was killed before a dump file was written, and the partial workspace was deleted.",
     "No patient, employee, prescription, billing or inventory record was read.",
-    "Full unit tests and production build were not rerun in this review.",
+    "Full-repo ESLint, unit tests and production build were not rerun.",
     "Shanghai COS, production KMS, authoritative public DNS, production continuous RPO and production readiness remain WITHHELD.",
     "AP-027001 is absent and is not authorized by this FAIL report."
   ],
   "evidence": [
     {
       "uri": "repo://.agents/work-items/validation-reports/ACI-0270-independent-review.md",
-      "integrity_sha256": "087b21f0893538a46100dba89954eb6d30e96daf618d51c1059702a49b7281c7"
+      "integrity_sha256": "2d8e0aad7f2636381cef3579701879e2f502a9133f95a4b39b4b4e3bb02cf850"
     },
     {
       "uri": "repo://infra/operations/recovery-lab/run-t05-production-backup-restore-drill.mjs",
-      "integrity_sha256": "2c8dedf7e40c57f36cf5adad8f9c35e22b0de2ff811c8bb228905ac57a801e5b"
+      "integrity_sha256": "72b3cd11a8460336b9dfe756c9033645c4dd70f8e1ccb8d5b1e4c0bd7034d93f"
     },
     {
       "uri": "repo://infra/operations/recovery-lab/compose.t05-production-recovery.yml",
       "integrity_sha256": "0f103ba128ba69f7830ff7a1d8d83d06a06c93d98b18ed65cbc87a294c034508"
-    },
-    {
-      "uri": "repo://.agents/work-items/human-gates/ACI-0270-owner-t05-backup-restore-authorization.json",
-      "integrity_sha256": "424966401b7768da411ba461267fb638e75138ed0877deec3c53d7d0ab720595"
     }
   ],
-  "next_action": "Implementer fixes administrative write denial, the argv detector, and the import-time production drill. Freeze a new exact candidate SHA. Keep ACI-0270 AWAITING_VALIDATION and GO_LIVE_WITHHELD; do not sign AP-027001.",
+  "next_action": "Implementer closes the PostgreSQL superuser DDL bypass and DML write, adds the three negative statements to the drill, and freezes a new exact candidate SHA. Keep ACI-0270 AWAITING_VALIDATION and GO_LIVE_WITHHELD; do not sign AP-027001.",
   "prohibited_until_next_gate": [
     "Do not accept ACI-0270 or sign AP-027001",
-    "Do not claim the restored databases are read-only",
-    "Do not import the drill module in a context that can reach the production hosts",
+    "Do not claim the restored PostgreSQL databases are read-only",
     "Do not push, merge, deploy, create live COS/KMS, open public ports or lift GO_LIVE_WITHHELD"
   ],
   "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"

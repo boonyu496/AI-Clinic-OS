@@ -59,12 +59,12 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0270.json",
-    "integrity_sha256": "4ef70b1e5be101be091469cc45bd2352b6eab1fe88481abdfa0c9cdbb02886e0"
+    "integrity_sha256": "bb9f023699c8aecea12c7aafde585a39d17d079bd4c75f10ab85744cac36f797"
   },
   "validation_report_ref": {
     "uri": "repo://.agents/work-items/validation-reports/ACI-0270-independent-review.json",
-    "integrity_sha256": "d8988fa971d33526bf5e85458c4f707a630c42a32efd5e6f4566fb0feddcd681"
+    "integrity_sha256": "08b7a255c34ee1f61069e87026f4b648afd8bc213f7ce5689151cafbe3f29efd"
   },
-  "notes": "VR-027003 FAIL remediation completed by antigravity@host. PostgreSQL event triggers block superuser DDL even after SET default_transaction_read_only = off; MariaDB root stripped of SUPER, READ_ONLY ADMIN, and write privileges under read_only=ON. Negative probes cover both admin and read-only users, confirming fail-closed and 0 probe table created with successful SELECT 1. assertNoSecretInArgv hardened against separated/attached -p, MYSQL_PWD=, PGPASSWORD= with zero credential leakage in error messages. isMainModule guard added to prevent production drill on import. All quality gates pass. Work item remains AWAITING_VALIDATION and GO_LIVE_WITHHELD awaiting independent review. AP-027001 is not authorized.",
+  "notes": "VR-027004 remediation completed by antigravity@host. PostgreSQL prevent_ddl event trigger upgraded to ENABLE ALWAYS (blocking session_replication_role=replica DDL bypass). prevent_dml table triggers with ENABLE ALWAYS attached dynamically to all public tables (blocking post-lock INSERT/UPDATE/DELETE/TRUNCATE even if default_transaction_read_only=off or in replica mode). Drill negative probes assert replica DDL and post-lock DML rejection with 0 probe table created and 0 row count increase on existing tables. Work item remains AWAITING_VALIDATION and GO_LIVE_WITHHELD. AP-027001 is not authorized.",
   "integrity_sha256": "0270aa0200000000000000000000000000000000000000000000000000000270"
 }
