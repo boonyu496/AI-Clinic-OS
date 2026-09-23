@@ -34,9 +34,9 @@
     {
       "kind": "external_receipt",
       "uri": "repo://.agents/work-items/evidence/ACI-0271-n3-pre-pilot-gates-receipt.md",
-      "integrity_sha256": "ac0151d486d5e649c617be8188c97b0b9fc46a6992051ebce589638aa2c62cb5",
+      "integrity_sha256": "3c528d6cb9377e979b648898d113613e6898116ec5cafda161695d41ae671a78",
       "classification": "NO_PATIENT_DATA",
-      "note": "N3 pre-pilot gates audit and field pack receipt R2. Self-test passed for real aggregation of ops alerts, field device walk-through rules, paper continuity 5 emergency forms with pricing and reconciliation, pilot monitor signals, go-live decision rules, AP-027001 T-05 accepted evidence, and 6 negative rejection assertions."
+      "note": "N3 pre-pilot gates audit receipt R3. T-05 reports must match AP-027001 bound bytes, exact candidate SHA and reviewed script hash. Forged same-id PASS, wrong candidate SHA and wrong script hash are rejected. Format check passed. changed_paths lists this commit only."
     }
   ],
   "approval_plan": {
@@ -54,7 +54,7 @@
       }
     ]
   },
-  "summary": "Completed ACI-0271 remediation after VR-027102. Fixed run-n3-pre-pilot-gates-audit.mjs with fail-closed checks for missing vitest and disabled subprocesses, real T-05 AP-027001 acceptance evidence aggregation, and 6 negative self-test assertions. Updated docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md Section 13.1 evidence grades to SYNTHETIC_TEST_ONLY and SYNTHETIC_AND_STATIC_ONLY. Added changed_paths and canonical compact self-integrity hash. Stopped at AWAITING_VALIDATION for third-round independent review.",
+  "summary": "Remediated ACI-0271 after VR-027103. T-05 verification now checks the AP-027001 report URI and raw SHA-256, then the exact candidate SHA, reviewed script hash and PASS conclusion. Same-id forged PASS, wrong SHA and wrong script hash fail closed. Roadmap formatting passes Prettier. changed_paths matches this commit diff and excludes the temp handoff snapshot. Status remains AWAITING_VALIDATION.",
   "deliverables": [
     {
       "path": "infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs",
@@ -66,18 +66,15 @@
     }
   ],
   "changed_paths": [
-    "infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs",
-    "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
-    "docs/README.md",
-    ".agents/work-items/evidence/ACI-0271-n3-pre-pilot-gates-receipt.md",
-    ".agents/work-items/agent-outputs/ACI-0271.json",
     ".agents/work-items/ACI-0271.json",
+    ".agents/work-items/agent-outputs/ACI-0271.json",
+    ".agents/work-items/evidence/ACI-0271-n3-pre-pilot-gates-receipt.md",
     ".agents/work-items/handoffs/ACI-0271.md",
     ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/validation-reports/ACI-0271-independent-review-r3.json",
+    ".agents/work-items/validation-reports/ACI-0271-independent-review-r3.md",
     "docs/governance/NEXT-TASK-ROADMAP.md",
-    "AI-ONDUTY.md",
-    "AI-HANDOFF.md",
-    "C:\\\\Temp\\\\ai-clinic-os-handoff.md"
+    "infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs"
   ],
-  "integrity_sha256": "a8917f450f5fd06f25dfc4385efa7bb12951c0d8a6b9f1fb73c8a3404bf667d3"
+  "integrity_sha256": "07d0bb36729c25274fe1e7c388f2a245e9727619be1d29c1f8b6b577b0c72974"
 }

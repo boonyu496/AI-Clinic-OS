@@ -42,6 +42,73 @@ export const REQUIRED_FIELD_CHECKS = [
   "A11Y_ZOOM_200_320PX",
 ];
 
+const GIT_SHA_HEX = /^[a-f0-9]{40}$/;
+const SHA256_HEX = /^[a-f0-9]{64}$/;
+const ZERO_GIT_SHA = "0".repeat(40);
+const ZERO_SHA256 = "0".repeat(64);
+
+function sha256Bytes(bytes) {
+  return createHash("sha256").update(bytes).digest("hex");
+}
+
+function resolveRepoUri(root, uri) {
+  invariant(
+    typeof uri === "string" && uri.startsWith("repo://"),
+    "T-05 validation report URI must use repo://",
+  );
+  const relative = uri.slice("repo://".length).replaceAll("\\", "/");
+  const segments = relative.split("/").filter((part) => part.length > 0);
+  invariant(
+    segments.length > 0 &&
+      segments.every((part) => part !== "." && part !== ".."),
+    "T-05 validation report URI must stay inside the repository",
+  );
+  const resolved = path.resolve(root, ...segments);
+  const relativeToRoot = path.relative(path.resolve(root), resolved);
+  invariant(
+    relativeToRoot.length > 0 &&
+      !relativeToRoot.startsWith("..") &&
+      !path.isAbsolute(relativeToRoot),
+    "T-05 validation report URI resolved outside the repository",
+  );
+  return resolved;
+}
+
+function assertT05ReportFields(acceptance, reviewReport, bound) {
+  invariant(
+    reviewReport &&
+      typeof reviewReport === "object" &&
+      !Array.isArray(reviewReport),
+    "T-05 review report must be a JSON object",
+  );
+  invariant(
+    typeof reviewReport.report_id === "string" &&
+      reviewReport.report_id === bound.report_id &&
+      reviewReport.report_id ===
+        acceptance.accepted_candidate?.validation_report,
+    "T-05 review report_id does not match the acceptance record",
+  );
+  invariant(
+    reviewReport.conclusion === "PASS" &&
+      reviewReport.conclusion === bound.conclusion,
+    "T-05 review conclusion must be PASS and match the acceptance record",
+  );
+  invariant(
+    typeof reviewReport.commit_or_tree_ref === "string" &&
+      GIT_SHA_HEX.test(reviewReport.commit_or_tree_ref) &&
+      reviewReport.commit_or_tree_ref ===
+        acceptance.accepted_candidate?.baseline_sha,
+    "T-05 review commit_or_tree_ref does not match the accepted candidate",
+  );
+  invariant(
+    typeof reviewReport.reviewed_script_sha256 === "string" &&
+      SHA256_HEX.test(reviewReport.reviewed_script_sha256) &&
+      reviewReport.reviewed_script_sha256 ===
+        acceptance.accepted_candidate?.script_sha256,
+    "T-05 reviewed_script_sha256 does not match the accepted script hash",
+  );
+}
+
 function verifyT05AcceptedEvidence(root, options = {}) {
   const acceptancePath =
     options.t05AcceptancePath ??
@@ -88,9 +155,7 @@ function verifyT05AcceptedEvidence(root, options = {}) {
     `T-05 drill script missing: ${t05ScriptPath}`,
   );
   const scriptContent = readFileSync(t05ScriptPath);
-  const actualScriptSha = createHash("sha256")
-    .update(scriptContent)
-    .digest("hex");
+  const actualScriptSha = sha256Bytes(scriptContent);
   const expectedScriptSha =
     options.t05ExpectedScriptSha ?? acceptance.accepted_candidate.script_sha256;
   invariant(
@@ -98,27 +163,64 @@ function verifyT05AcceptedEvidence(root, options = {}) {
     `T-05 drill script sha256 mismatch: expected ${expectedScriptSha}, got ${actualScriptSha}`,
   );
 
-  const reviewReportPath =
-    options.t05ReviewReportPath ??
-    path.join(
-      root,
-      ".agents",
-      "work-items",
-      "validation-reports",
-      "ACI-0270-independent-review.json",
-    );
+  const chain = acceptance.accepted_validation_chain;
+  invariant(
+    Array.isArray(chain) && chain.length > 0,
+    "T-05 accepted_validation_chain is missing",
+  );
+  const bound = chain[0];
+  invariant(
+    bound?.report_id === acceptance.accepted_candidate.validation_report,
+    "T-05 acceptance chain[0] must be the accepted validation report",
+  );
+  invariant(
+    typeof bound.uri === "string" && bound.uri.startsWith("repo://"),
+    "T-05 bound report URI is missing",
+  );
+  invariant(
+    typeof bound.integrity_sha256 === "string" &&
+      SHA256_HEX.test(bound.integrity_sha256),
+    "T-05 bound report integrity_sha256 is missing",
+  );
+  invariant(
+    bound.conclusion === "PASS",
+    "T-05 bound report conclusion must be PASS",
+  );
+
+  const boundReportPath = resolveRepoUri(root, bound.uri);
+  invariant(
+    existsSync(boundReportPath),
+    `T-05 bound review report missing: ${boundReportPath}`,
+  );
+  const boundBytes = readFileSync(boundReportPath);
+  const boundSha = sha256Bytes(boundBytes);
+  invariant(
+    boundSha === bound.integrity_sha256,
+    `T-05 bound report sha256 mismatch: expected ${bound.integrity_sha256}, got ${boundSha}`,
+  );
+
+  const reviewReportPath = options.t05ReviewReportPath ?? boundReportPath;
   invariant(
     existsSync(reviewReportPath),
-    `ACI-0270 independent review report missing: ${reviewReportPath}`,
+    `T-05 review report missing: ${reviewReportPath}`,
   );
-  const reviewReport = JSON.parse(readFileSync(reviewReportPath, "utf8"));
+  const reportBytes = readFileSync(reviewReportPath);
+  const actualReportSha = sha256Bytes(reportBytes);
   invariant(
-    reviewReport.report_id === "VR-027007",
-    "T-05 review report_id must be VR-027007",
+    actualReportSha === bound.integrity_sha256,
+    `T-05 review report sha256 mismatch: expected ${bound.integrity_sha256}, got ${actualReportSha}`,
   );
+
+  let reviewReport;
+  try {
+    reviewReport = JSON.parse(reportBytes.toString("utf8"));
+  } catch {
+    throw new Error("T-05 review report is not valid JSON");
+  }
+  assertT05ReportFields(acceptance, reviewReport, bound);
   invariant(
-    reviewReport.conclusion === "PASS",
-    "T-05 review report conclusion must be PASS",
+    reviewReport.reviewed_script_sha256 === actualScriptSha,
+    "T-05 reviewed_script_sha256 does not match drill script bytes",
   );
 
   const aci0270WorkItemPath =
@@ -625,6 +727,32 @@ export function verifyN3PrePilotGates(root = DEFAULT_ROOT, options = {}) {
   };
 }
 
+function expectInjectedT05ReportRejected(root, payload, label) {
+  const tempReportFile = path.join(
+    root,
+    ".tmp-t05-reject-" + randomUUID() + ".json",
+  );
+  let rejected;
+  try {
+    writeFileSync(tempReportFile, JSON.stringify(payload));
+    try {
+      const result = verifyN3PrePilotGates(root, {
+        t05ReviewReportPath: tempReportFile,
+      });
+      rejected =
+        result?.ok !== true ||
+        result?.gateStatus !== "N3_PRE_PILOT_GATES_AUDITED";
+    } catch {
+      rejected = true;
+    }
+  } catch {
+    rejected = true;
+  } finally {
+    if (existsSync(tempReportFile)) unlinkSync(tempReportFile);
+  }
+  invariant(rejected === true, label);
+}
+
 export function selfTest(root = DEFAULT_ROOT) {
   // 1. Positive control
   const positive = verifyN3PrePilotGates(root, {
@@ -740,6 +868,92 @@ export function selfTest(root = DEFAULT_ROOT) {
     "Self-test missed rejecting non-PASS T-05 validation report",
   );
 
+  const acceptance = JSON.parse(
+    readFileSync(
+      path.join(
+        root,
+        ".agents",
+        "work-items",
+        "approvals",
+        "ACI-0270-owner-final-acceptance.json",
+      ),
+      "utf8",
+    ),
+  );
+  const bound = acceptance.accepted_validation_chain[0];
+  const realReport = JSON.parse(
+    readFileSync(resolveRepoUri(root, bound.uri), "utf8"),
+  );
+
+  // 8. Same report id and PASS verdict, with zero candidate and script hashes.
+  expectInjectedT05ReportRejected(
+    root,
+    {
+      report_id: "VR-027007",
+      conclusion: "PASS",
+      commit_or_tree_ref: ZERO_GIT_SHA,
+      reviewed_script_sha256: ZERO_SHA256,
+    },
+    "Self-test missed rejecting a same-id forged PASS T-05 report",
+  );
+
+  // 9. Accepted report bytes altered to the wrong candidate SHA.
+  expectInjectedT05ReportRejected(
+    root,
+    { ...realReport, commit_or_tree_ref: ZERO_GIT_SHA },
+    "Self-test missed rejecting a T-05 report with the wrong candidate SHA",
+  );
+
+  // 10. Accepted report bytes altered to the wrong reviewed script hash.
+  expectInjectedT05ReportRejected(
+    root,
+    { ...realReport, reviewed_script_sha256: ZERO_SHA256 },
+    "Self-test missed rejecting a T-05 report with the wrong script SHA",
+  );
+
+  const missingCandidate = { ...realReport };
+  delete missingCandidate.commit_or_tree_ref;
+  let rejectedMissingCandidateSha = false;
+  try {
+    assertT05ReportFields(acceptance, missingCandidate, bound);
+  } catch {
+    rejectedMissingCandidateSha = true;
+  }
+  invariant(
+    rejectedMissingCandidateSha,
+    "Self-test missed rejecting a T-05 report that omits commit_or_tree_ref",
+  );
+
+  let rejectedWrongFieldSha = false;
+  try {
+    assertT05ReportFields(
+      acceptance,
+      { ...realReport, commit_or_tree_ref: ZERO_GIT_SHA },
+      bound,
+    );
+  } catch {
+    rejectedWrongFieldSha = true;
+  }
+  invariant(
+    rejectedWrongFieldSha,
+    "Self-test missed rejecting a parsed T-05 report with the wrong candidate SHA",
+  );
+
+  let rejectedWrongFieldScript = false;
+  try {
+    assertT05ReportFields(
+      acceptance,
+      { ...realReport, reviewed_script_sha256: ZERO_SHA256 },
+      bound,
+    );
+  } catch {
+    rejectedWrongFieldScript = true;
+  }
+  invariant(
+    rejectedWrongFieldScript,
+    "Self-test missed rejecting a parsed T-05 report with the wrong script SHA",
+  );
+
   return {
     ok: true,
     selfTest: "PASS",
@@ -750,6 +964,10 @@ export function selfTest(root = DEFAULT_ROOT) {
     negativeMissingT05AcceptanceRejected: true,
     negativeCorruptT05ShaRejected: true,
     negativeNonPassT05Rejected: true,
+    negativeForgedPassT05Rejected: true,
+    negativeWrongCandidateShaT05Rejected: true,
+    negativeWrongScriptShaT05Rejected: true,
+    negativeMissingCandidateShaRejected: true,
     correlationId: positive.correlationId,
     machineVerified: positive.machineVerified,
   };

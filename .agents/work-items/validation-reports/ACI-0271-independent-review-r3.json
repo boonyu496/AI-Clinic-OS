@@ -1,0 +1,106 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027103",
+  "work_item_id": "ACI-0271",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "CLEAN_DETACHED_EXACT_SHA_WITH_ISOLATED_NEGATIVE_CONTROL",
+  "commit_or_tree_ref": "2fe92ebc9190e319970e32206c73fe26e3c32478",
+  "repository_head": "2fe92ebc9190e319970e32206c73fe26e3c32478",
+  "parent_commit": "cbea6fbd5603051bd4d6d8081ae64ef06c70684f",
+  "commands": [
+    "git worktree add --detach C:\\Temp\\clinic-aci0271-review-2fe92ebc 2fe92ebc9190e319970e32206c73fe26e3c32478",
+    "git rev-parse HEAD; git rev-parse HEAD^; git status --short; git diff --check HEAD^..HEAD; git diff --name-only HEAD^..HEAD",
+    "corepack pnpm install --frozen-lockfile",
+    "node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs; corepack pnpm test:pre-pilot-gates",
+    "node run-n3-pre-pilot-gates-audit.mjs from exact-SHA no-dependencies worktree",
+    "verifyN3PrePilotGates(process.cwd(), {t05ReviewReportPath: isolated forged VR-027007 fixture})",
+    "corepack pnpm test:alert-ops; corepack pnpm test:field-walkthrough; corepack pnpm test:pilot-monitor; corepack pnpm test:p0-rehearsal; corepack pnpm test:go-live-decision",
+    "corepack pnpm lint; corepack pnpm format:check; corepack pnpm typecheck; corepack pnpm build",
+    "corepack pnpm validate:agent-governance; corepack pnpm validate:work-items; corepack pnpm validate:handoffs; corepack pnpm scan:sensitive-logs; corepack pnpm validate:deployment-security",
+    "corepack pnpm test; independent artifact and canonical self-hash checks"
+  ],
+  "results": [
+    {
+      "command": "Exact-SHA clean detached fixation and actual changed-path enumeration",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0271-independent-review-r3.md",
+        "integrity_sha256": "a944675e03dc37eba8f9f6ce29aba562cc5225567c2edc7532f733f73218dc2a"
+      }
+    },
+    {
+      "command": "Missing-Vitest full-audit fail-closed negative control",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0271-independent-review-r3.md",
+        "integrity_sha256": "a944675e03dc37eba8f9f6ce29aba562cc5225567c2edc7532f733f73218dc2a"
+      }
+    },
+    {
+      "command": "Forged VR-027007 report with wrong candidate and script hashes",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0271-independent-review-r3.md",
+        "integrity_sha256": "a944675e03dc37eba8f9f6ce29aba562cc5225567c2edc7532f733f73218dc2a"
+      }
+    },
+    {
+      "command": "AgentOutput changed_paths compared with git diff HEAD^ HEAD",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0271-independent-review-r3.md",
+        "integrity_sha256": "a944675e03dc37eba8f9f6ce29aba562cc5225567c2edc7532f733f73218dc2a"
+      }
+    },
+    {
+      "command": "corepack pnpm format:check",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0271-independent-review-r3.md",
+        "integrity_sha256": "a944675e03dc37eba8f9f6ce29aba562cc5225567c2edc7532f733f73218dc2a"
+      }
+    },
+    {
+      "command": "Specialty gates, lint, typecheck, build, governance checks and full monorepo tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0271-independent-review-r3.md",
+        "integrity_sha256": "a944675e03dc37eba8f9f6ce29aba562cc5225567c2edc7532f733f73218dc2a"
+      }
+    }
+  ],
+  "coverage": [
+    "Exact candidate and parent, clean detached review trees, actual changed paths and artifact hashes",
+    "Normal full audit, audit self-test, missing-dependency fail-closed and forged accepted-report negative control",
+    "Synthetic specialty gates, engineering and governance checks, full monorepo test suite"
+  ],
+  "unverified_items": [
+    "No real PostgreSQL 16/17 T-05 drill, Medplum, ERPNext, production IAM or live alert delivery was rerun.",
+    "No physical printer/scanner, paper drill, real doctor sign-off or section 13.1/13.2 signature was performed.",
+    "No production deployment, push, DNS/public-port change or real patient data was touched. GO_LIVE_WITHHELD remains active."
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0271-independent-review-r3.md",
+      "integrity_sha256": "a944675e03dc37eba8f9f6ce29aba562cc5225567c2edc7532f733f73218dc2a"
+    },
+    {
+      "uri": "repo://infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs",
+      "integrity_sha256": "f5d66832256a2f41953ba28a6a575445c86ac2f11a2c4f7f7816728ebe9b081e"
+    },
+    {
+      "uri": "repo://docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
+      "integrity_sha256": "8ae2a0d4aec18c216803f33ee0d084ff494b12469042eb0fa7f908fd64a26b48"
+    }
+  ],
+  "integrity_sha256": "20969d2a5fcabf23bfcd8d425e9a1f057fc13bf5be6d31934481605372fe7876"
+}

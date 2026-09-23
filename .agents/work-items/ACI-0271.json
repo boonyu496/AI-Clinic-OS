@@ -46,7 +46,7 @@
     "实施者自测后停在 AWAITING_VALIDATION 等待独立复核"
   ],
   "safe_default": "STOP_NO_WRITE",
-  "implementation_principal": "antigravity@host",
+  "implementation_principal": "cursor@host",
   "validation_principal": "reviewer.independent",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
@@ -59,12 +59,12 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0271.json",
-    "integrity_sha256": "d5a62596109751cdc8b9fb108e01a6258ece8e4a1912d801709e578501df3540"
+    "integrity_sha256": "050b82fea77598c5adbe4f9be05fd5aa0258521770f701841390b51ef4b050ad"
   },
   "validation_report_ref": {
-    "uri": "repo://.agents/work-items/validation-reports/ACI-0271-independent-review-r2.json",
-    "integrity_sha256": "fcb3c8fa7b3d5533aa8c6cc4f9fcd84bfb01dcebaf5de8bab4dab419cb97cb8d"
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0271-independent-review-r3.json",
+    "integrity_sha256": "f57e4cccb433d0f4a7e69e1ff33008fcac05ba6b3f030efa119d50181edd1b36"
   },
-  "notes": "VR-027102 independently reviewed candidate 563a3e14 and decided FAIL / REQUEST_CHANGES. Remediated in round 2: fail-closed vitest check, AP-027001 accepted evidence aggregation, 6 self-test negative assertions, section 13.1 evidence grades downgraded to synthetic/static only, changed_paths added, and canonical compact self-integrity hashes applied. Status remains AWAITING_VALIDATION and GO_LIVE_WITHHELD remains active.",
-  "integrity_sha256": "e229b60b9c576be1344f389fc8cbcebcccf794fa6a75a19fa3f4cfee64e03729"
+  "notes": "VR-027103 reviewed candidate 2fe92ebc9190e319970e32206c73fe26e3c32478 and decided FAIL / REQUEST_CHANGES. cursor@host remediated T-05 report byte binding, roadmap Prettier failure and AgentOutput changed_paths. Status remains AWAITING_VALIDATION. GO_LIVE_WITHHELD remains active. The implementer must not self-accept.",
+  "integrity_sha256": "e57eb66e346d9c5da6e050cd64cd777dfc648581c19e59b6a91e7092e4feb3c7"
 }
