@@ -63,8 +63,8 @@
   },
   "validation_report_ref": {
     "uri": "repo://.agents/work-items/validation-reports/ACI-0270-independent-review.json",
-    "integrity_sha256": "08b7a255c34ee1f61069e87026f4b648afd8bc213f7ce5689151cafbe3f29efd"
+    "integrity_sha256": "b9d722c20752061289923888314c5b613ac317ddc0ac24f6d6752eec938a59be"
   },
-  "notes": "VR-027004 remediation completed by antigravity@host. PostgreSQL prevent_ddl event trigger upgraded to ENABLE ALWAYS (blocking session_replication_role=replica DDL bypass). prevent_dml table triggers with ENABLE ALWAYS attached dynamically to all public tables (blocking post-lock INSERT/UPDATE/DELETE/TRUNCATE even if default_transaction_read_only=off or in replica mode). Drill negative probes assert replica DDL and post-lock DML rejection with 0 probe table created and 0 row count increase on existing tables. Work item remains AWAITING_VALIDATION and GO_LIVE_WITHHELD. AP-027001 is not authorized.",
+  "notes": "VR-027005 remediated by antigravity@host. Fix: after SQL-level protections (event triggers ENABLE ALWAYS, DML triggers ENABLE ALWAYS, default_transaction_read_only=on), pg_hba.conf reject rules are inserted at the top of the file and reloaded, blocking the bootstrap superuser from connecting at authentication layer. Two new negative probes verify catalog tampering and ALTER EVENT TRIGGER DISABLE attacks fail with pg_hba.conf connection rejection. All VR-027003/VR-027004 remediations preserved. New candidate awaiting independent review. Work item remains AWAITING_VALIDATION and GO_LIVE_WITHHELD. AP-027001 is not authorized.",
   "integrity_sha256": "0270aa0200000000000000000000000000000000000000000000000000000270"
 }

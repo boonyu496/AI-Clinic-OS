@@ -31,9 +31,9 @@
     {
       "kind": "external_receipt",
       "uri": "repo://.agents/work-items/evidence/ACI-0270-backup-restore-drill-receipt.md",
-      "integrity_sha256": "e0715a9ad1d4c50d3f1bbf1a624c531d3b09026eb0bdbd3ac9e3fd7b547b327c",
+      "integrity_sha256": "799c598e6456ddbcae565e19e53defcfd5f889e2f65c3c5d9f21df89aa5b784a",
       "classification": "PRODUCTION_TRANSITIONAL_TOPOLOGY_DRILL",
-      "note": "T-05 production backup, AES-256-GCM encryption, true database isolated restore, read-only negative write rejection probe and live SQL assertion drill receipt R4."
+      "note": "T-05 production backup, AES-256-GCM encryption, true database isolated restore, read-only negative write rejection probe and live SQL assertion drill receipt R5. VR-027005 pg_hba.conf lockdown remediation."
     }
   ],
   "approval_plan": {
@@ -49,7 +49,7 @@
       }
     ]
   },
-  "summary": "Completed VR-027004 remediation for ACI-0270 T-05 live production database backup and true isolated restore drill. P0-2 resolved via ALTER EVENT TRIGGER prevent_ddl ENABLE ALWAYS (blocking session_replication_role=replica DDL bypass) and dynamically attaching prevent_dml table triggers with ENABLE ALWAYS to all public tables (blocking INSERT/UPDATE/DELETE/TRUNCATE even if default_transaction_read_only=off or in replica mode); augmented negative write probes asserting replica DDL and post-lock DML rejection with 0 probe table created and 0 row count increase on existing tables; quality gates 100% PASS. Stopped at AWAITING_VALIDATION for independent review.",
+  "summary": "Completed VR-027005 remediation for ACI-0270 T-05 drill. P0-1 resolved via pg_hba.conf authentication-layer lockdown: after SQL-level protections are applied, pg_hba.conf reject rules block the bootstrap superuser from connecting at all, preventing catalog tampering (UPDATE pg_trigger/pg_event_trigger) and ALTER EVENT TRIGGER DISABLE bypass attacks. Two new negative probes verify these VR-027005 attack vectors fail with connection rejection. All prior VR-027003/VR-027004 remediations preserved. Stopped at AWAITING_VALIDATION for independent review.",
   "deliverables": [
     {
       "path": "infra/operations/recovery-lab/compose.t05-production-recovery.yml",

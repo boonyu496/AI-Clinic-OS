@@ -759,7 +759,9 @@ export async function runProductionT05Drill(options = {}) {
             errMsg,
           ) ||
           /Access denied/i.test(errMsg) ||
-          /ERROR 1290/i.test(errMsg)
+          /ERROR 1290/i.test(errMsg) ||
+          /pg_hba\.conf rejects connection/i.test(errMsg) ||
+          /FATAL.*reject/i.test(errMsg)
         );
       };
 
@@ -962,6 +964,128 @@ export async function runProductionT05Drill(options = {}) {
             );
           }
         }
+      }
+
+      // pg_hba.conf lockdown: reject superuser connections at authentication layer.
+      // After SQL-level protections (event triggers, DML triggers, read-only defaults)
+      // are verified above, we block the bootstrap superuser from connecting at all.
+      // This prevents catalog tampering (UPDATE pg_trigger/pg_event_trigger) and
+      // ALTER EVENT TRIGGER DISABLE bypass attacks identified in VR-027005.
+      if (item.targetService !== "target-mariadb") {
+        console.log(
+          `  -> Locking pg_hba.conf to reject superuser ${item.adminUser} connections on ${item.targetService}...`,
+        );
+
+        const hbaConfPath = "/var/lib/postgresql/data/pg_hba.conf";
+
+        // Verify the hba_file path matches our expectation
+        const actualHbaPath = dockerCompose(
+          projectName,
+          composeEnv,
+          [
+            "exec",
+            "-T",
+            item.targetService,
+            "psql",
+            "-v",
+            "ON_ERROR_STOP=1",
+            "-At",
+            "-U",
+            item.adminUser,
+            "-d",
+            item.roDb,
+            "-c",
+            "SHOW hba_file;",
+          ],
+          {
+            encoding: "utf8",
+            timeoutMs: 15_000,
+            forbiddenSecrets,
+          },
+        ).trim();
+        invariant(
+          actualHbaPath === hbaConfPath,
+          `Unexpected pg_hba.conf path: expected ${hbaConfPath}, got ${actualHbaPath}`,
+        );
+
+        // Insert reject rules at the top of pg_hba.conf (first-match-wins).
+        // Three rules cover local (Unix socket), IPv4, and IPv6 connections.
+        const rejectCmd = [
+          "set -e",
+          `TMPF=$(mktemp)`,
+          `printf 'local all ${item.adminUser} reject\\nhost all ${item.adminUser} 0.0.0.0/0 reject\\nhost all ${item.adminUser} ::/0 reject\\n' | cat - "${hbaConfPath}" > "$TMPF"`,
+          `mv "$TMPF" "${hbaConfPath}"`,
+        ].join(" && ");
+
+        dockerCompose(
+          projectName,
+          composeEnv,
+          ["exec", "-T", item.targetService, "sh", "-c", rejectCmd],
+          {
+            encoding: "utf8",
+            timeoutMs: 15_000,
+            forbiddenSecrets,
+          },
+        );
+
+        // Reload PostgreSQL configuration to activate the new pg_hba.conf rules.
+        // This psql connection still uses the OLD rules (pre-reload) for authentication.
+        // After pg_reload_conf() returns, all NEW connections by the admin user are rejected.
+        dockerCompose(
+          projectName,
+          composeEnv,
+          [
+            "exec",
+            "-T",
+            item.targetService,
+            "psql",
+            "-v",
+            "ON_ERROR_STOP=1",
+            "-At",
+            "-U",
+            item.adminUser,
+            "-d",
+            item.roDb,
+            "-c",
+            "SELECT pg_reload_conf();",
+          ],
+          {
+            encoding: "utf8",
+            timeoutMs: 15_000,
+            forbiddenSecrets,
+          },
+        );
+
+        // Superuser bypass attack probes from VR-027005:
+        // These MUST fail with pg_hba.conf connection rejection.
+        console.log(
+          `  -> Executing superuser bypass attack probes on ${item.streamId} (must fail with pg_hba.conf rejection)...`,
+        );
+
+        // Probe 1: Catalog tampering — disable triggers via direct system catalog
+        // updates, then attempt DDL and DML (VR-027005 P0-1 attack vector 1)
+        executeNegativeProbe({
+          user: item.adminUser,
+          sql: [
+            "SET default_transaction_read_only = off;",
+            "UPDATE pg_trigger SET tgenabled = 'D' WHERE tgname = 'prevent_dml';",
+            "UPDATE pg_event_trigger SET evtenabled = 'D' WHERE evtname = 'prevent_ddl';",
+            "CREATE TABLE write_forbidden_probe (id integer PRIMARY KEY);",
+            "",
+          ].join("\n"),
+          label: "admin_superuser_catalog_tamper",
+        });
+
+        // Probe 2: ALTER EVENT TRIGGER DISABLE (VR-027005 P0-1 attack vector 2)
+        executeNegativeProbe({
+          user: item.adminUser,
+          sql: "SET default_transaction_read_only = off;\nALTER EVENT TRIGGER prevent_ddl DISABLE;\n",
+          label: "admin_alter_event_trigger_disable",
+        });
+
+        console.log(
+          `     pg_hba.conf lockdown verified: superuser ${item.adminUser} cannot connect on ${item.streamId} (PASS)`,
+        );
       }
 
       // B. Read-only user write probes:
