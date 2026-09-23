@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0267-PROD-IMAGE-BUILD-20260923",
+  "work_item_id": "ACI-0267",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-23T10:15:00+08:00",
+  "authorization_source": "direct owner approval of implementation_plan.md in response to VR-026702 findings: hermetic build repair, new exact candidate SHA 8a94193048b9266bba3642a000167c147923b974, clean rebuild and new digest extraction.",
+  "owner_instruction_summary": "授权执行 VR-026702 返修，在本地形成新的 exact candidate SHA 8a94193048b9266bba3642a000167c147923b974，使用隔离的 Docker 构建上下文构建生产 Integration 镜像并提取新不可变 @sha256: digest。",
+  "recording_clerk": "antigravity@host",
+  "scope": "Build production Integration image from exact candidate SHA 8a94193048b9266bba3642a000167c147923b974 using infra/docker/production/Dockerfile.integration with root .dockerignore, verify container runtime and validate BOM contract.",
+  "authorized_actions": [
+    "Run docker build with infra/docker/production/Dockerfile.integration and root .dockerignore",
+    "Extract immutable sha256 repository digest of the built image",
+    "Verify container runtime environment (Node.js, filesystem layout)",
+    "Run validate-production-bom.mjs to verify software catalog and digest format",
+    "Run verify-hermetic-integration-build.mjs to verify ignored-file contamination regression",
+    "Record evidence, agent output, handoff and roadmap tracking"
+  ],
+  "not_authorized": [
+    "No push to remote registry or git origin",
+    "No modifying core business or clinical code in apps/, services/, packages/",
+    "No modifying DNS or Nginx configurations",
+    "No opening public 80/443 on test or production hosts",
+    "No connecting to real patient data or external production provider secrets",
+    "No claiming PRODUCTION-READY or lifting GO_LIVE_WITHHELD",
+    "No implementer self-acceptance"
+  ],
+  "prerequisites": [
+    "Hermetic build fixes cleanly committed at SHA 8a94193048b9266bba3642a000167c147923b974",
+    "Local Docker Desktop daemon active and responsive",
+    "Working tree clean before task execution"
+  ],
+  "final_acceptance_gate": "HIGH: stop at AWAITING_VALIDATION for independent review before owner final acceptance."
+}

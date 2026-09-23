@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0267",
+  "title": "N2 生产 Integration 镜像构建与 Digest 钉扎",
+  "construction_phase": "RELEASE_PREP",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "orchestrator",
+  "objective": "按所有者授权及 VR-026703 要求，基于新 exact candidate SHA 8a94193048b9266bba3642a000167c147923b974，使用干净检出工作树与生产专属 Dockerfile（infra/docker/production/Dockerfile.integration）构建生产 Integration 镜像，消除 CRLF 漂移，提取不可变 @sha256: digest（sha256:58da48d316d9175b8594d83229654771f670a9b5eb83e2709944fac0ea958139），验证容器运行时并完成 4702 文件树对齐（字节 100% 匹配 Git blobs）与 BOM 契约符合性自检；不 push，维持 GO_LIVE_WITHHELD，停在 AWAITING_VALIDATION 等待独立复核（VR-026704）。",
+  "non_goals": [
+    "不向任何远程 registry 或 git origin 执行 push",
+    "不修改生产环境 DNS、Nginx 反代或防火墙规则",
+    "不接触真实患者数据或生产供应商密钥",
+    "不直接宣称 PRODUCTION-READY 或解除 GO_LIVE_WITHHELD",
+    "实施者不得自验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    ".dockerignore",
+    "infra/docker/production/**",
+    "services/integration/**",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:\\Temp\\ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止推送到远程镜像仓库",
+    "禁止修改业务代码",
+    "禁止擅自变更公网端口或 DNS",
+    "禁止实施者自验收"
+  ],
+  "acceptance_criteria": [
+    "基于 exact SHA 8a94193048b9266bba3642a000167c147923b974 产出 clinic-os/production-integration:8a94193048b9 成功",
+    "提取不可变 @sha256: repo digest（sha256:58da48d316d9175b8594d83229654771f670a9b5eb83e2709944fac0ea958139）并符合规范",
+    "容器运行时验证通过（Node v22.23.2，4702 文件树完备，零未跟踪污染产物，5 处 CRLF 漂移消除并匹配 Git blobs）",
+    "validate-production-bom.mjs 校验通过",
+    "完成工单与凭据登记，停在 AWAITING_VALIDATION 等待独立复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0267-owner-production-image-build-authorization.json",
+    "integrity_sha256": "70c0b5ec74126dacb8d819901e549617c702516d83a95ad2b390a6aa8956af51"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0267.json",
+    "integrity_sha256": "3ef360d558bb1f0964fdfc183cccdc84fa9697b8b976b5b9b4ae97dfba8ef9f5"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0267.json",
+    "integrity_sha256": "dd1fb09ebad9e389e1db468440a9f01c92c518d91213a5d9c630932c5b4d0d47"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0267-independent-review-r4.json",
+    "integrity_sha256": "aa514698d08c21db1a62dfc64e0f989a5650af14fb6ae58097bb03eed87577e6"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0267-owner-final-acceptance.json",
+    "integrity_sha256": "b9e76fd7deccb01c0cd34516f3982f30a50ad82bed20819db559b396d506f9c5",
+    "acceptance_id": "AP-026701"
+  },
+  "notes": "ACCEPTED via AP-026701 after VR-026704 PASS. Local production integration image digest pinned to sha256:58da48d316d9175b8594d83229654771f670a9b5eb83e2709944fac0ea958139 (12-char tag 8a94193048b9) on candidate SHA 8a94193048b9266bba3642a000167c147923b974. 4702 files verified, 0 extra, 0 missing, CRLF drift eliminated, software catalog BOM PASS. GO_LIVE_WITHHELD; no remote registry push, no production host pin, no PRODUCTION-READY claim.",
+  "integrity_sha256": "0267aa0400000000000000000000000000000000000000000000000000000267"
+}

@@ -1,0 +1,127 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-026701",
+  "work_item_id": "ACI-0267",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "90861c77d0bf58d48276f8d03566a60c01f7c7bf",
+  "conclusion": "FAIL",
+  "decision": "REQUEST_CHANGES",
+  "merge_authorized": false,
+  "commands": [
+    "git rev-parse HEAD; git cat-file -t 90861c7b80a1d638708c2a3e0bfeefc8bc9a882e; git diff --name-only HEAD -- apps services packages infra",
+    "node:crypto SHA-256 of authorization, TaskRequest, AgentOutput and image receipt",
+    "docker image inspect clinic-os/production-integration:90861c7",
+    "docker run --rm clinic-os/production-integration:90861c7 node -v",
+    "docker run --rm clinic-os/production-integration:90861c7 ls -la /app",
+    "node infra/docker/production/validate-production-bom.mjs",
+    "docker manifest inspect clinic-os/production-integration:90861c7"
+  ],
+  "results": [
+    {
+      "command": "Declared artifact SHA-256 (authorization, TaskRequest, AgentOutput, image receipt)",
+      "status": "PASS",
+      "detail": "4/4 declared file hashes match disk."
+    },
+    {
+      "command": "docker image inspect clinic-os/production-integration:90861c7",
+      "status": "PASS",
+      "detail": "Id and RepoDigests are sha256:53a7ce4d310aa69f409c60393d8bf34aaca81ddd0b61757449194b1730f45fae; linux/amd64; Created 2026-09-23T00:22:02Z."
+    },
+    {
+      "command": "docker run node -v and ls /app",
+      "status": "PASS",
+      "detail": "Node v22.23.2. /app contains dist, migrations, node_modules, package.json, resources, scripts, src, tsconfig.json."
+    },
+    {
+      "command": "git cat-file -t declared baseline 90861c7b80a1d638708c2a3e0bfeefc8bc9a882e",
+      "status": "FAIL",
+      "detail": "bad object. HEAD is 90861c77d0bf58d48276f8d03566a60c01f7c7bf. The image tag uses only the shared 7-character prefix 90861c7."
+    },
+    {
+      "command": "git diff --name-only HEAD -- apps services packages infra",
+      "status": "PASS",
+      "detail": "No product-path diff against HEAD 90861c77d0bf58d48276f8d03566a60c01f7c7bf. This does not bind the image to the nonexistent declared SHA."
+    },
+    {
+      "command": "node infra/docker/production/validate-production-bom.mjs",
+      "status": "PASS",
+      "detail": "ACI-0248 production BOM: PASS (software catalog only). Runtime env digest pin was not exercised."
+    },
+    {
+      "command": "docker manifest inspect clinic-os/production-integration:90861c7",
+      "status": "FAIL",
+      "detail": "Registry access denied. The digest is local to this Docker daemon and is not a published registry reference."
+    }
+  ],
+  "coverage": [
+    "Local image id, repo digest, architecture and creation time",
+    "Container Node version and /app layout",
+    "Declared authorization, TaskRequest, AgentOutput and receipt hashes",
+    "Source commit identity versus current HEAD",
+    "Production BOM software catalog without host env files"
+  ],
+  "unverified_items": [
+    "Image has no embedded git revision label, so byte identity with HEAD 90861c77d0bf58d48276f8d03566a60c01f7c7bf is inferred from a clean product tree and build time, not proven inside the image.",
+    "Digest is not pushed to a registry and is not loaded on 82.156.85.60 or 154.8.237.187.",
+    "SBOM and LICENSE_INVENTORY remain WITHHELD.",
+    "No production host env pin, container recreate, DNS change or public port change was performed."
+  ],
+  "change_requests": [
+    {
+      "id": "P1-1",
+      "severity": "BLOCKING",
+      "summary": "Replace nonexistent baseline 90861c7b80a1d638708c2a3e0bfeefc8bc9a882e with HEAD 90861c77d0bf58d48276f8d03566a60c01f7c7bf in the work item, authorization, receipt, agent output, handoff and roadmap.",
+      "must_not": [
+        "Rebuild the image unless the product tree changes",
+        "Push the image or git",
+        "Write the digest into production host env or recreate containers"
+      ]
+    },
+    {
+      "id": "P1-2",
+      "severity": "BLOCKING",
+      "summary": "Add a local tag of at least 12 hex characters, clinic-os/production-integration:90861c77d0bf, so the tag is not the ambiguous 7-character prefix.",
+      "must_not": [
+        "Delete the verified image id sha256:53a7ce4d310aa69f409c60393d8bf34aaca81ddd0b61757449194b1730f45fae"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0267-independent-review.md",
+      "integrity_sha256": "d675d944b5e56d33b1b87453c46da6b4bf12ac131cd44b7e08bacc86675b9ccd"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0267-owner-production-image-build-authorization.json",
+      "integrity_sha256": "6c056ceea1efca8fb57b18f14c8c35cb5514d5c00a09d9e6bd94f06b6f80482a"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0267.json",
+      "integrity_sha256": "48a268401e099a9f8519a1e9a29c7dc2b3da2ba1fef2c1522f67bdf6f3996190"
+    },
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0267.json",
+      "integrity_sha256": "3485dc23367ed2f2a05f7650c99a574ffaa7b63e3026f5a40177919a36f4a6d1"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0267-production-image-digest-receipt.md",
+      "integrity_sha256": "a6b98ef06b4446668b7871765b83a2a760d5bb4ff4d59067dab41f36909bbd71"
+    }
+  ],
+  "next_action": "Implementer antigravity@host corrects the source SHA and retags the local image. A reviewer other than antigravity@host and cursor@host must rereview before owner acceptance.",
+  "prohibited_until_next_gate": [
+    "Do not accept, push or deploy",
+    "Do not write this digest into /etc/clinic-os or recreate production containers",
+    "Do not claim PRODUCTION-READY or lift GO_LIVE_WITHHELD"
+  ],
+  "integrity_sha256": "0267010000000000000000000000000000000000000000000000000000000000"
+}

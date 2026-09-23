@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-026701",
+  "work_item_id": "ACI-0267",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-23T11:22:00+08:00",
+  "authorization_source": "direct owner instruction in current conversation: 独立复核成功，现在授权你执行最终验收合入",
+  "recording_clerk": "antigravity@host",
+  "accepted_candidate": {
+    "product_sha": "8a94193048b9266bba3642a000167c147923b974",
+    "parent_sha": "90861c77d0bf58d48276f8d03566a60c01f7c7bf",
+    "image_tag_12": "clinic-os/production-integration:8a94193048b9",
+    "image_tag_alias": "clinic-os/production-integration:8a94193",
+    "image_digest": "sha256:58da48d316d9175b8594d83229654771f670a9b5eb83e2709944fac0ea958139",
+    "architecture": "linux/amd64",
+    "node_version": "v22.23.2",
+    "app_files_count": 4702,
+    "hermetic_build": "Root .dockerignore created, Dockerfile.integration and package.json pre-build dist cleanup implemented, verify-hermetic-integration-build.mjs sentinel regression test added, 5 tracked files normalized to LF matching git blobs byte-for-byte",
+    "note": "VR-026704 independently verified the exact-SHA clean rebuild, 4702/4702 files (0 extra, 0 missing, only prunedAt in .modules.yaml differed), 5/5 git blob byte matching, zero dist pollution or sentinels, and software catalog BOM PASS. This acceptance records local governance acceptance only. It does not push to remote registry, write digest to production hosts, or lift GO_LIVE_WITHHELD."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-026701",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0267-independent-review.json",
+      "integrity_sha256": "4cd79f47e2c01376c4f598dc4b34f84b237aaba94d1fb061390005fbf03d965f",
+      "conclusion": "FAIL / REQUEST_CHANGES",
+      "note": "First independent review found declared baseline was not a git object and tag was 7 characters."
+    },
+    {
+      "report_id": "VR-026702",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0267-independent-review-r2.json",
+      "integrity_sha256": "15353ee892c70bdd8b820c759bb02f0011ff92d4be79a9a44b926068284ba608",
+      "conclusion": "FAIL / REQUEST_CHANGES",
+      "note": "Second independent codex@host review found 48 stale dist files in candidate image, requiring hermetic build fixes."
+    },
+    {
+      "report_id": "VR-026703",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0267-independent-review-r3.json",
+      "integrity_sha256": "c2f0e4a2cb51089aecfb1a760674ba6f56057700def0a9666ab550dadbb57959",
+      "conclusion": "FAIL / REQUEST_CHANGES",
+      "note": "Third independent cursor@host review found dist pollution cleared, but 5 tracked files had CRLF line endings, requiring clean checkout rebuild."
+    },
+    {
+      "report_id": "VR-026704",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0267-independent-review-r4.json",
+      "integrity_sha256": "aa514698d08c21db1a62dfc64e0f989a5650af14fb6ae58097bb03eed87577e6",
+      "conclusion": "PASS",
+      "note": "Fourth independent cursor@host review confirmed 4702 files matching exact SHA, 0 extra, 0 missing, LF line endings matching git blobs, zero dist pollution, software catalog BOM PASS."
+    }
+  ],
+  "scope_accepted": "Accept ACI-0267 production integration image build, hermetic build configuration, and immutable local digest pinning (sha256:58da48d316d9175b8594d83229654771f670a9b5eb83e2709944fac0ea958139) on candidate SHA 8a94193048b9266bba3642a000167c147923b974. Preserve GO_LIVE_WITHHELD.",
+  "not_accepted": [
+    "Production deployment or production traffic",
+    "Real patient data or production IAM",
+    "PRODUCTION-READY status",
+    "Push to remote repository or public image registry",
+    "DNS, Nginx or public-port change",
+    "Writing digest to production host environment (/etc/clinic-os)",
+    "Recreating containers on 82.156.85.60 or 154.8.237.187",
+    "SBOM and LICENSE_INVENTORY as finished production artifacts",
+    "Lifting GO_LIVE_WITHHELD"
+  ],
+  "merge_authorization": {
+    "authorized": true,
+    "merge_scope": "Local governance acceptance metadata, ACI-0267 work item status, handoff, roadmap index and approval record only; no remote push or production host write.",
+    "merge_method": "selective local governance commit; no remote push",
+    "post_merge_gate": "GO_LIVE_WITHHELD remains active; N2 remaining image builds (ERPNext+Marley) and remote registry push require separate authorization"
+  },
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}

@@ -1,0 +1,104 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-026704",
+  "work_item_id": "ACI-0267",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "8a94193048b9266bba3642a000167c147923b974",
+  "parent_commit": "90861c77d0bf58d48276f8d03566a60c01f7c7bf",
+  "prior_report_id": "VR-026703",
+  "conclusion": "PASS",
+  "decision": "AWAITING_HUMAN_GATE",
+  "merge_authorized": false,
+  "commands": [
+    "git rev-parse HEAD",
+    "docker image inspect clinic-os/production-integration:8a94193048b9",
+    "sha256sum comparison of /app against clinic-os/production-integration:vr-026703-review",
+    "git show blob SHA-256 comparison for the five previously drifted paths",
+    "node infra/docker/production/validate-production-bom.mjs",
+    "node:crypto SHA-256 of authorization, TaskRequest, AgentOutput, receipt and VR-026703 JSON"
+  ],
+  "results": [
+    {
+      "command": "Declared artifact SHA-256",
+      "status": "PASS",
+      "detail": "authorization, TaskRequest, AgentOutput, receipt and VR-026703 JSON 5/5 match."
+    },
+    {
+      "command": "docker image inspect clinic-os/production-integration:8a94193048b9",
+      "status": "PASS",
+      "detail": "Id and RepoDigests sha256:58da48d316d9175b8594d83229654771f670a9b5eb83e2709944fac0ea958139; linux/amd64; OCI revision is the full SHA; Node v22.23.2."
+    },
+    {
+      "command": "Compare /app to prior exact-SHA clean rebuild vr-026703-review",
+      "status": "PASS",
+      "detail": "4702 files, 0 extra, 0 missing. The only difference is node_modules/.modules.yaml prunedAt."
+    },
+    {
+      "command": "Five tracked files versus git blobs",
+      "status": "PASS",
+      "detail": "0001, 0002, 0003, 0006 and verify-isolated-postgres.ps1 match full git blob SHA-256 and are LF."
+    },
+    {
+      "command": "node infra/docker/production/validate-production-bom.mjs",
+      "status": "PASS",
+      "detail": "ACI-0248 production BOM: PASS (software catalog only)."
+    }
+  ],
+  "coverage": [
+    "Exact SHA and parent",
+    "New local image id, tags and OCI revision",
+    "Full /app comparison against the prior independent clean rebuild",
+    "Byte identity of the five previously CRLF paths against git blobs",
+    "Absence of dist sentinel and diagnosis-code-candidates.js",
+    "Declared governance artifact hashes and software-catalog BOM"
+  ],
+  "unverified_items": [
+    "pnpm prunedAt changes the image id on a later rebuild of the same commit.",
+    "Digest is local to this Docker daemon and is not a published registry reference.",
+    "Image is not loaded on 82.156.85.60 or 154.8.237.187 and is not written to host env.",
+    "SBOM and LICENSE_INVENTORY remain WITHHELD.",
+    "This PASS does not authorize push, deployment, DNS changes or lifting GO_LIVE_WITHHELD."
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0267-independent-review-r4.md",
+      "integrity_sha256": "c5b3dba8cef15458b7cf664582d344801e913189ae22935b79db690c7a2aa0a2"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0267-owner-production-image-build-authorization.json",
+      "integrity_sha256": "70c0b5ec74126dacb8d819901e549617c702516d83a95ad2b390a6aa8956af51"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0267.json",
+      "integrity_sha256": "3ef360d558bb1f0964fdfc183cccdc84fa9697b8b976b5b9b4ae97dfba8ef9f5"
+    },
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0267.json",
+      "integrity_sha256": "dd1fb09ebad9e389e1db468440a9f01c92c518d91213a5d9c630932c5b4d0d47"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0267-production-image-digest-receipt.md",
+      "integrity_sha256": "81abd38b676b7ecf064f0e422d318bfb901255d7fb9026138905adbe13fb4cef"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0267-independent-review-r3.json",
+      "integrity_sha256": "c2f0e4a2cb51089aecfb1a760674ba6f56057700def0a9666ab550dadbb57959"
+    }
+  ],
+  "next_action": "Project owner may issue final acceptance for this local Integration image digest only. Push, host env pin, compose recreate, public ports and DNS remain unauthorized.",
+  "prohibited_until_next_gate": [
+    "Do not push the image or git",
+    "Do not write the digest into /etc/clinic-os or recreate production containers",
+    "Do not claim PRODUCTION-READY or lift GO_LIVE_WITHHELD"
+  ],
+  "integrity_sha256": "0267040000000000000000000000000000000000000000000000000000000000"
+}

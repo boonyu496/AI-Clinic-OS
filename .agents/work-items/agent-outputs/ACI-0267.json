@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0267a021-2026-4267-a267-202609230025",
+  "work_item_id": "ACI-0267",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "orchestrator",
+  "consumer": ["verification-release", "orchestrator"],
+  "correlation_id": "0267a001-2026-4267-a267-000000000002",
+  "causation_id": "0267a001-2026-4267-a267-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0267-owner-production-image-build-authorization.json",
+        "integrity_sha256": "70c0b5ec74126dacb8d819901e549617c702516d83a95ad2b390a6aa8956af51",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized hermetic production Integration image build and pinning digest locally."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "70c0b5ec74126dacb8d819901e549617c702516d83a95ad2b390a6aa8956af51"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0267-production-image-digest-receipt.md",
+      "integrity_sha256": "81abd38b676b7ecf064f0e422d318bfb901255d7fb9026138905adbe13fb4cef",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Production integration image clean worktree rebuild receipt, runtime verification, 4702-file tree check, CRLF elimination and BOM validation evidence."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0267-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["independent_review"]
+      }
+    ]
+  },
+  "summary": "Completed ACI-0267 clean detached worktree rebuild from exact candidate SHA 8a94193048b9266bba3642a000167c147923b974 using infra/docker/production/Dockerfile.integration with root .dockerignore. Eliminated CRLF line-ending drift on 5 tracked files; verified byte lengths and SHA-256 sums match Git blobs 100%. Pinned base image to node:22-bookworm-slim@sha256:48e4b67d85f87bd551df43704e24d252f56cc5f8e9718841aace50f19948f0f9 and injected OCI revision label. Pinned immutable digest: clinic-os/production-integration@sha256:58da48d316d9175b8594d83229654771f670a9b5eb83e2709944fac0ea958139, bound to 12-char tag clinic-os/production-integration:8a94193048b9. Verified container runtime execution (Node v22.23.2, 4702 files in /app, zero untracked ignored dist files, all files byte-matched to Git blobs). Validated BOM contract compliance via validate-production-bom.mjs and passed verify-hermetic-integration-build.mjs. Stopped at AWAITING_VALIDATION for independent review (VR-026704).",
+  "deliverables": [
+    {
+      "path": ".agents/work-items/evidence/ACI-0267-production-image-digest-receipt.md",
+      "description": "Image build receipt and runtime verification record"
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0267.json",
+      "description": "Task request for ACI-0267"
+    },
+    {
+      "path": ".agents/work-items/human-gates/ACI-0267-owner-production-image-build-authorization.json",
+      "description": "Owner authorization human gate"
+    }
+  ],
+  "risks": [
+    "Image exists in local Docker daemon only; has not been pushed to any remote registry.",
+    "BOM software catalog passes locally; production environment host deployment is still withheld.",
+    "GO_LIVE_WITHHELD remains active."
+  ],
+  "next_recommended_action": "Independent AI review by third principal (neither antigravity@host nor cursor@host, e.g. codex@host or copilot@host) to verify clean rebuild receipt, image digest format, runtime checks and governance continuity (VR-026704)."
+}

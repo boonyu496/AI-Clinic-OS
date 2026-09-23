@@ -1,0 +1,59 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0267a001-2026-4267-a267-000000000001",
+  "work_item_id": "ACI-0267",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "orchestrator",
+  "correlation_id": "0267a001-2026-4267-a267-000000000002",
+  "causation_id": "0267a001-2026-4267-a267-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0267-owner-production-image-build-authorization.json",
+        "integrity_sha256": "70c0b5ec74126dacb8d819901e549617c702516d83a95ad2b390a6aa8956af51",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized hermetic production Integration image build and pinning digest locally."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "70c0b5ec74126dacb8d819901e549617c702516d83a95ad2b390a6aa8956af51"
+    }
+  },
+  "evidence": [],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0267-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["independent_review"]
+      }
+    ]
+  },
+  "description": "Build production Integration image from exact candidate SHA 8a94193048b9266bba3642a000167c147923b974 using infra/docker/production/Dockerfile.integration with root .dockerignore, verify runtime container execution, extract immutable sha256 repository digest, and validate BOM contract compliance.",
+  "requested_actions": [
+    "Run docker build with infra/docker/production/Dockerfile.integration and root .dockerignore",
+    "Inspect built image to extract exact @sha256: digest and image ID",
+    "Verify container runtime execution with node -v and filesystem checks",
+    "Run validate-production-bom.mjs to verify software catalog and digest format",
+    "Run verify-hermetic-integration-build.mjs to verify ignored-file contamination regression",
+    "Record evidence, agent output, handoff and roadmap tracking"
+  ],
+  "constraints": [
+    "Do not push to remote registry or git origin",
+    "Do not modify core clinical or business code in apps/, services/, packages/",
+    "Do not modify DNS or Nginx configurations",
+    "Keep GO_LIVE_WITHHELD active"
+  ]
+}

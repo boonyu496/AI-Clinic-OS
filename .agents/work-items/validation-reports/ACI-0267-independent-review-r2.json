@@ -1,0 +1,159 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-026702",
+  "work_item_id": "ACI-0267",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "DETACHED_EXACT_SHA_DOCKER_REREVIEW",
+  "commit_or_tree_ref": "90861c77d0bf58d48276f8d03566a60c01f7c7bf",
+  "parent_commit": "10fec9f5dbd690fa9e632a783a4a29f4a1a13398",
+  "prior_report_id": "VR-026701",
+  "conclusion": "FAIL / REQUEST_CHANGES",
+  "commands": [
+    "git worktree add --detach C:\\Temp\\clinic-aci0267-rereview-90861c77 90861c77d0bf58d48276f8d03566a60c01f7c7bf",
+    "git rev-parse HEAD; git show -s --format=%P HEAD; git diff --check parent..HEAD",
+    "docker info --format '{{json .ServerVersion}}'",
+    "docker image inspect clinic-os/production-integration:90861c77d0bf",
+    "docker run --rm --entrypoint node clinic-os/production-integration:90861c77d0bf -v",
+    "docker build --file infra/docker/production/Dockerfile.integration --tag clinic-os/production-integration:vr-026702-review .",
+    "find /app -type f -exec sha256sum and independent path/hash comparison for candidate versus review image",
+    "node infra/docker/production/validate-production-bom.mjs",
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm test:production-platform",
+    "corepack pnpm test:release-supply-chain",
+    "corepack pnpm typecheck",
+    "corepack pnpm lint",
+    "corepack pnpm format:check",
+    "corepack pnpm audit:dependencies",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test and formal scan"
+  ],
+  "results": [
+    {
+      "check": "exact SHA and parent in detached worktree",
+      "status": "PASS",
+      "details": "HEAD 90861c77d0bf58d48276f8d03566a60c01f7c7bf; parent 10fec9f5dbd690fa9e632a783a4a29f4a1a13398"
+    },
+    {
+      "check": "VR-026701 full-SHA wording repair",
+      "status": "PASS",
+      "details": "Current ACI-0267 work item, authorization, request, output, receipt and handoff reference the valid full SHA"
+    },
+    {
+      "check": "VR-026701 12-character tag repair",
+      "status": "PASS",
+      "details": "90861c7 and 90861c77d0bf tags resolve to local image and RepoDigest sha256:53a7ce4d310aa69f409c60393d8bf34aaca81ddd0b61757449194b1730f45fae"
+    },
+    {
+      "check": "declared artifact hashes",
+      "status": "PASS",
+      "details": "authorization, TaskRequest, AgentOutput, image receipt and VR-026701 JSON 5/5 match their references"
+    },
+    {
+      "check": "Docker runtime and application layout",
+      "status": "PASS",
+      "details": "Docker Server 29.5.3; linux/amd64; Node v22.23.2; dist, migrations, node_modules and package.json present"
+    },
+    {
+      "check": "detached exact-SHA independent rebuild",
+      "status": "FAIL",
+      "details": "Review image digest sha256:c660271232f71b0e3beca2fde210b6c896a0873ec8826e333fc3286c65eb90bd; candidate and clean rebuild application trees differ"
+    },
+    {
+      "check": "candidate image /app path and content comparison",
+      "status": "FAIL",
+      "details": "Candidate 4750 files and tree hash 52cd1e6ec05077b194c52e67c6b0921b427dc3c6e5d511123bdee103b41ea0f9; clean rebuild 4702 files and tree hash f9d4ef6d48183b9174eaae19919a0efa527bb89f9ebf5c83dcf50d8fabcfdf76; 48 candidate-only and 6 content-changed paths"
+    },
+    {
+      "check": "ignored build-output contamination proof",
+      "status": "FAIL",
+      "details": "Candidate /app/dist/domain/diagnosis-code-candidates.js matches ignored shared-tree services/integration/dist byte-for-byte at sha256 c552ed0d5c5a7290e87b32422be077482f552d998c1d978c909f1de604167a74; file is absent from Git and clean rebuild"
+    },
+    {
+      "check": "software catalog BOM",
+      "status": "PASS",
+      "details": "ACI-0248 production BOM: PASS (software catalog only)"
+    },
+    {
+      "check": "production platform tests",
+      "status": "PASS",
+      "details": "2 test files, 18 tests"
+    },
+    {
+      "check": "release supply chain tests",
+      "status": "PASS",
+      "details": "1 test file, 4 tests"
+    },
+    {
+      "check": "typecheck, lint, format and dependency audit",
+      "status": "PASS",
+      "details": "Workspace typecheck PASS; ESLint PASS; Prettier PASS; no known production dependency vulnerabilities"
+    },
+    {
+      "check": "governance and sensitive-log checks",
+      "status": "PASS",
+      "details": "WorkItem PASS; handoff PASS tasks=140; governance PASS; sensitive-log self-test and formal scan PASS"
+    },
+    {
+      "check": "git diff --check parent..candidate",
+      "status": "OBSERVATION",
+      "details": "Inherited EOF blank-line warnings in .prettierignore and AI-HANDOFF.md; format:check passes and neither path enters the Docker application COPY scope"
+    }
+  ],
+  "blocking_findings": [
+    {
+      "id": "P1-1",
+      "summary": "Production Docker build is non-hermetic and copied ignored stale services/integration/dist files into the candidate image",
+      "impact": "The local digest cannot be attributed to exact candidate SHA 90861c77; untracked code is shipped in /app",
+      "minimum_repair": "Exclude working-tree artifacts from build context, clean integration dist before compile, pin the base image digest and record full OCI revision on a new exact-SHA candidate"
+    },
+    {
+      "id": "P1-2",
+      "summary": "Old digest must be superseded by a clean rebuild and a zero-difference independent image tree comparison",
+      "impact": "Retagging the contaminated image does not close source identity or release supply-chain provenance",
+      "minimum_repair": "Rebuild from the new clean detached candidate, rerun artifact/runtime/BOM checks, add a sentinel contamination regression, and require 0 extra, 0 missing and 0 changed /app files in independent review"
+    }
+  ],
+  "coverage": [
+    "VR-026701 full SHA and tag repairs",
+    "Local Docker image identity, runtime and filesystem layout",
+    "Independent clean exact-SHA rebuild",
+    "Full /app regular-file path and SHA-256 comparison",
+    "Ignored build-output contamination negative case",
+    "Production platform and release supply-chain software tests",
+    "Typecheck, lint, format and production dependency audit"
+  ],
+  "unverified_items": [
+    "No remote registry push or pull was performed.",
+    "No production-host env digest pinning or Compose recreation was performed.",
+    "No SSH, DNS, Nginx, public 80/443, patient data or production provider access was performed.",
+    "No real PostgreSQL, Medplum/FHIR, ERPNext/Marley, browser E2E or production traffic verification was performed.",
+    "SBOM and frozen license inventory remain WITHHELD."
+  ],
+  "business_writes_performed_by_reviewer": false,
+  "next_action": "Implementer creates a controlled hermetic-build repair at a new exact SHA, rebuilds a new local digest, and requests non-implementer rereview; keep AWAITING_VALIDATION and GO_LIVE_WITHHELD.",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0267-independent-review-r2.md",
+      "integrity_sha256": "9235115992acd8e71381bdacc4bcdd379b72e86bb1e450c8e072c9973e931857"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0267-production-image-digest-receipt.md",
+      "integrity_sha256": "414ccc0d807b9d3a885242df461ca23978789439db4f6843c5c07d9443b02b25"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0267-independent-review.json",
+      "integrity_sha256": "4cd79f47e2c01376c4f598dc4b34f84b237aaba94d1fb061390005fbf03d965f"
+    }
+  ],
+  "integrity_sha256": "0267020000000000000000000000000000000000000000000000000000000000"
+}

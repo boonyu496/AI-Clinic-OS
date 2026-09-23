@@ -1,0 +1,110 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-026703",
+  "work_item_id": "ACI-0267",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "8a94193048b9266bba3642a000167c147923b974",
+  "parent_commit": "90861c77d0bf58d48276f8d03566a60c01f7c7bf",
+  "prior_report_id": "VR-026702",
+  "conclusion": "FAIL",
+  "decision": "REQUEST_CHANGES",
+  "merge_authorized": false,
+  "commands": [
+    "git worktree add --detach C:\\Temp\\clinic-aci0267-rereview-8a941930 8a94193048b9266bba3642a000167c147923b974",
+    "docker image inspect clinic-os/production-integration:8a94193048b9",
+    "docker build --no-cache --file infra/docker/production/Dockerfile.integration --build-arg REVISION=8a94193048b9266bba3642a000167c147923b974 --tag clinic-os/production-integration:vr-026703-review .",
+    "find /app -type f -exec sha256sum and compare candidate versus detached rebuild",
+    "git show 8a94193048b9266bba3642a000167c147923b974:services/integration/migrations/0001_create_integration_id_mapping.sql",
+    "node:crypto SHA-256 of authorization, TaskRequest, AgentOutput, receipt and VR-026702 JSON"
+  ],
+  "results": [
+    {
+      "command": "Declared artifact SHA-256",
+      "status": "PASS",
+      "detail": "authorization, TaskRequest, AgentOutput, image receipt and VR-026702 JSON 5/5 match their references."
+    },
+    {
+      "command": "docker image inspect candidate 8a94193048b9",
+      "status": "PASS",
+      "detail": "Id and RepoDigests sha256:41752a39c58914890615ef6b89625bc2c2bdac8f3560277600cd767a89d7f78c; linux/amd64; OCI revision is the full candidate SHA; Node v22.23.2; 4702 files."
+    },
+    {
+      "command": "detached exact-SHA rebuild with planted dist sentinels",
+      "status": "PASS",
+      "detail": "Review image sha256:a8f0de645831d82e65ddd3f3166641d3070488d0732730d8d0db8e76653f8240. Sentinel and diagnosis-code-candidates.js are absent. 0 extra and 0 missing paths versus the candidate."
+    },
+    {
+      "command": "candidate file bytes versus git blobs",
+      "status": "FAIL",
+      "detail": "Five tracked files in the candidate image are CRLF copies of the assume-unchanged shared worktree. The git blobs and the clean rebuild are LF. node_modules/.modules.yaml differs only by pnpm prunedAt."
+    }
+  ],
+  "coverage": [
+    "Exact SHA detached worktree and parent",
+    "Candidate image id, tags, OCI revision and Node version",
+    "No-cache rebuild with untracked dist sentinels",
+    "Full /app path and SHA-256 comparison",
+    "Line-ending comparison against git blobs",
+    "Declared governance artifact hashes"
+  ],
+  "unverified_items": [
+    "Image digest is not reproducible across builds because pnpm writes prunedAt into node_modules/.modules.yaml.",
+    "Digest is not pushed to a registry and is not loaded on the production hosts.",
+    "SBOM and LICENSE_INVENTORY remain WITHHELD.",
+    "No production host env pin, DNS change or public port change was performed."
+  ],
+  "change_requests": [
+    {
+      "id": "P1-1",
+      "severity": "BLOCKING",
+      "summary": "Rebuild from a clean checkout of 8a94193048b9266bba3642a000167c147923b974 so the five tracked files match the LF git blobs, not the assume-unchanged CRLF worktree.",
+      "must_not": [
+        "Build from the shared worktree while those paths remain assume-unchanged CRLF",
+        "Copy the review image digest sha256:a8f0de645831d82e65ddd3f3166641d3070488d0732730d8d0db8e76653f8240 as the candidate pin",
+        "Push the image or git, or write the digest into production host env"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0267-independent-review-r3.md",
+      "integrity_sha256": "e6f797b16231b66742da386f8e837dc65414b431767b96d1c893f80fcf1b62e3"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/ACI-0267-owner-production-image-build-authorization.json",
+      "integrity_sha256": "70c0b5ec74126dacb8d819901e549617c702516d83a95ad2b390a6aa8956af51"
+    },
+    {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0267.json",
+      "integrity_sha256": "3ef360d558bb1f0964fdfc183cccdc84fa9697b8b976b5b9b4ae97dfba8ef9f5"
+    },
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0267.json",
+      "integrity_sha256": "e48dab5bcf683400d9309f03d2cf3dde08509feaab17245a0d1e7d6f47a8b5f8"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0267-production-image-digest-receipt.md",
+      "integrity_sha256": "ed7469da4064a3484691759f464955690a5849b97cd49ad9174b3139870eb6bd"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0267-independent-review-r2.json",
+      "integrity_sha256": "15353ee892c70bdd8b820c759bb02f0011ff92d4be79a9a44b926068284ba608"
+    }
+  ],
+  "next_action": "Implementer antigravity@host rebuilds from a clean exact-SHA checkout and records the new digest. A reviewer other than antigravity@host and cursor@host must rereview before owner acceptance.",
+  "prohibited_until_next_gate": [
+    "Do not accept, push or deploy",
+    "Do not keep sha256:41752a39c58914890615ef6b89625bc2c2bdac8f3560277600cd767a89d7f78c as the exact-SHA pin",
+    "Do not claim PRODUCTION-READY or lift GO_LIVE_WITHHELD"
+  ],
+  "integrity_sha256": "0267030000000000000000000000000000000000000000000000000000000000"
+}
