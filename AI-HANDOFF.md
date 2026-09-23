@@ -10622,7 +10622,7 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   - AI-HANDOFF.md
   - C:\Temp\ai-clinic-os-handoff.md
 - 实际执行的检查及结果：
-  - un-t05-production-backup-restore-drill.mjs --self-test：PASS；
+un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   - prettier --check：PASS；
   - 纯函数模块导入无副作用：PASS。
 - 数据归属/权限/审计/临床安全影响：
@@ -10636,4 +10636,31 @@ eadDevice、heartbeat 与 setActiveEncounter，暴露 POST /v1/clinical-scribe/c
   1. 换用独立复核主体（如 cursor@host 或 codex@host）认领在岗锁；
   2. 独立复核主体在干净 detached 工作树检出候选 54c1f625b8b031060d3ff1f975597c62cfa8b73d，执行独立实测复核；
   3. 重点验证超级用户连接被 pg_hba.conf 拒绝，VR-027005 两段攻击语句失败，VR-027004 三条语句仍然失败，只读用户 SELECT 1 成功。
+- 建议技能：独立复核协议、生产上线助手。
+
+## 2026-09-23 20:20 GMT+8 — cursor@host — ACI-0270 exact candidate 独立复核完成（VR-027006 FAIL）
+
+- 执行 AI 身份：`cursor@host`（独立复核者；实施者为 `antigravity@host`）。
+- 更新时间与状态：2026-09-23 20:20 GMT+8；`AWAITING_VALIDATION / VR-027006_FAIL_REQUEST_CHANGES / GO_LIVE_WITHHELD`。
+- 任务目标：对冻结候选 `54c1f625b8b031060d3ff1f975597c62cfa8b73d` 独立复核 ACI-0270 的 `pg_hba.conf` 返修，出具 `VR-027006`。
+- 完成结果：
+  1. exact candidate / parent `f97ead939075ca58574c4d40a72c1b7e1c7ffea3` / `git diff --check` 通过；脚本 sha256 `08ba4dab...ff97`；其后 `61bf67a` 与 `9a40157` 不改演练脚本；
+  2. `VR-027004` 的三条语句在改写 `pg_hba.conf` 之前，于 PostgreSQL 16 和 17 上被拒绝；
+  3. 候选改写把 `pg_hba.conf` 写成 `root:root` 模式 `0600`。服务器日志为 Permission denied 和 `pg_hba.conf was not reloaded`，`pg_reload_conf()` 仍返回真。两段超级用户写入成功，`kept_row` 变为 2，探针表数量为 1；
+  4. 自测、导入守卫、候选树治理检查和 Prettier 通过；隔离容器与网络已删除；
+  5. 出具 `.agents/work-items/validation-reports/ACI-0270-independent-review.md` 与 `.json`，裁决 `VR-027006 FAIL / REQUEST_CHANGES`。
+- 变更文件：
+  - `.agents/work-items/validation-reports/ACI-0270-independent-review.md`
+  - `.agents/work-items/validation-reports/ACI-0270-independent-review.json`
+  - `.agents/work-items/ACI-0270.json`
+  - `.agents/work-items/handoffs/ACI-0270.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `docs/governance/NEXT-TASK-ROADMAP.md`
+  - `AI-ONDUTY.md`
+  - `AI-HANDOFF.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：见 `VR-027006`。完整三流生产 dump 未复跑。MariaDB 与 argv 探测器本轮未再测。全仓 ESLint、单元测试和生产构建未重跑。
+- 数据归属/权限/审计/临床安全影响：未读取业务记录，未写生产库。隔离空库已销毁。未修改主机、DNS、防火墙或 COS/KMS。
+- 阻塞或剩余风险：`VR-027006` 为 FAIL；`AP-027001` 不得签署。生产持续 RPO、上海 COS/KMS 与生产就绪继续 WITHHELD。
+- 下一步明确动作：实施者让演练脚本写出的 `pg_hba.conf` 可被 PostgreSQL 操作系统用户读取，并断言重载真正装入 reject 规则。新的 `medplum` 与 `clinic_int` 会话必须让两段 `VR-027005` 写入失败，行数不得增加。不要把 `pg_reload_conf()` 返回真当作成功，也不要对引导角色执行 `NOSUPERUSER`。ACI-0270 继续 `AWAITING_VALIDATION`，生产网络继续 `GO_LIVE_WITHHELD`。
 - 建议技能：独立复核协议、生产上线助手。

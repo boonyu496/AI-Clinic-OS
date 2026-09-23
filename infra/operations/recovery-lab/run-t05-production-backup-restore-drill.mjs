@@ -166,6 +166,19 @@ function dockerCompose(projectName, env, args, options = {}) {
   );
 }
 
+export function buildPostgresHbaRejectCommand(adminUser, hbaConfPath) {
+  return [
+    "set -e",
+    `TMPF=$(mktemp)`,
+    `trap 'rm -f "$TMPF"' EXIT`,
+    `printf 'local all ${adminUser} reject\\nhost all ${adminUser} 0.0.0.0/0 reject\\nhost all ${adminUser} ::/0 reject\\n' | cat - "${hbaConfPath}" > "$TMPF"`,
+    `chown postgres:postgres "$TMPF"`,
+    `chmod 600 "$TMPF"`,
+    `mv "$TMPF" "${hbaConfPath}"`,
+    `test "$(stat -c '%U:%G %a' "${hbaConfPath}")" = 'postgres:postgres 600'`,
+  ].join(" && ");
+}
+
 function runRemoteSshCommand(host, keyPath, knownHostsPath, command) {
   const sshArgs = [
     "-b",
@@ -1010,12 +1023,12 @@ export async function runProductionT05Drill(options = {}) {
 
         // Insert reject rules at the top of pg_hba.conf (first-match-wins).
         // Three rules cover local (Unix socket), IPv4, and IPv6 connections.
-        const rejectCmd = [
-          "set -e",
-          `TMPF=$(mktemp)`,
-          `printf 'local all ${item.adminUser} reject\\nhost all ${item.adminUser} 0.0.0.0/0 reject\\nhost all ${item.adminUser} ::/0 reject\\n' | cat - "${hbaConfPath}" > "$TMPF"`,
-          `mv "$TMPF" "${hbaConfPath}"`,
-        ].join(" && ");
+        // docker compose exec runs as root in both official PostgreSQL images.
+        // Set ownership on the temporary file before replacing the live file.
+        const rejectCmd = buildPostgresHbaRejectCommand(
+          item.adminUser,
+          hbaConfPath,
+        );
 
         dockerCompose(
           projectName,
@@ -1028,10 +1041,50 @@ export async function runProductionT05Drill(options = {}) {
           },
         );
 
-        // Reload PostgreSQL configuration to activate the new pg_hba.conf rules.
-        // This psql connection still uses the OLD rules (pre-reload) for authentication.
-        // After pg_reload_conf() returns, all NEW connections by the admin user are rejected.
-        dockerCompose(
+        // Parse the replaced file while the old rules still allow this admin session.
+        // pg_hba_file_rules catches unreadable files and malformed rules before reload.
+        const hbaRules = dockerCompose(
+          projectName,
+          composeEnv,
+          [
+            "exec",
+            "-T",
+            item.targetService,
+            "psql",
+            "-v",
+            "ON_ERROR_STOP=1",
+            "-At",
+            "-F",
+            "|",
+            "-U",
+            item.adminUser,
+            "-d",
+            item.roDb,
+            "-c",
+            "SELECT line_number, type, database::text, user_name::text, address, netmask, auth_method, coalesce(error, '') FROM pg_hba_file_rules WHERE line_number <= 3 ORDER BY line_number; SELECT count(*) FROM pg_hba_file_rules WHERE error IS NOT NULL;",
+          ],
+          {
+            encoding: "utf8",
+            timeoutMs: 15_000,
+            forbiddenSecrets,
+          },
+        )
+          .trimEnd()
+          .split(/\r?\n/);
+        const expectedHbaRules = [
+          `1|local|{all}|{${item.adminUser}}|||reject|`,
+          `2|host|{all}|{${item.adminUser}}|0.0.0.0|0.0.0.0|reject|`,
+          `3|host|{all}|{${item.adminUser}}|::|::|reject|`,
+          "0",
+        ];
+        invariant(
+          JSON.stringify(hbaRules) === JSON.stringify(expectedHbaRules),
+          `pg_hba.conf rules are unreadable, malformed, or not the expected three reject rules on ${item.targetService}`,
+        );
+
+        // A true return from pg_reload_conf() means the signal was sent; the
+        // new connection below proves the reject rules were actually loaded.
+        const reloadResult = dockerCompose(
           projectName,
           composeEnv,
           [
@@ -1054,6 +1107,66 @@ export async function runProductionT05Drill(options = {}) {
             timeoutMs: 15_000,
             forbiddenSecrets,
           },
+        );
+        invariant(
+          reloadResult.trim() === "t",
+          `PostgreSQL rejected pg_reload_conf() on ${item.targetService}`,
+        );
+
+        // VR-027006: pg_reload_conf() returns true even when reload fails silently
+        // (e.g. Permission denied on pg_hba.conf). We MUST functionally verify
+        // that the admin user can no longer connect by attempting a new connection
+        // and asserting it is rejected.
+        console.log(
+          `  -> Verifying pg_hba.conf reload: admin user ${item.adminUser} must be rejected...`,
+        );
+        let adminConnectionBlocked = false;
+        try {
+          dockerCompose(
+            projectName,
+            composeEnv,
+            [
+              "exec",
+              "-T",
+              item.targetService,
+              "psql",
+              "-v",
+              "ON_ERROR_STOP=1",
+              "-At",
+              "-U",
+              item.adminUser,
+              "-d",
+              item.roDb,
+              "-c",
+              "SELECT 1;",
+            ],
+            {
+              encoding: "utf8",
+              timeoutMs: 15_000,
+              forbiddenSecrets,
+            },
+          );
+        } catch (err) {
+          const errMsg = String(err.message ?? err);
+          if (
+            errMsg.includes(
+              `pg_hba.conf rejects connection for host "[local]", user "${item.adminUser}", database "${item.roDb}"`,
+            )
+          ) {
+            adminConnectionBlocked = true;
+          } else {
+            throw new Error(
+              `pg_hba.conf reload verification got unexpected error: ${errMsg}`,
+              { cause: err },
+            );
+          }
+        }
+        invariant(
+          adminConnectionBlocked,
+          `CRITICAL: pg_hba.conf lockdown ineffective — admin user ${item.adminUser} can still connect after reload on ${item.targetService}. Check file ownership (must be postgres:postgres) and server log for reload errors.`,
+        );
+        console.log(
+          `     pg_hba.conf reload verified: admin user ${item.adminUser} connection rejected (PASS)`,
         );
 
         // Superuser bypass attack probes from VR-027005:

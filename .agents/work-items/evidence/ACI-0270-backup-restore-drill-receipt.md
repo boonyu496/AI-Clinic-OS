@@ -1,50 +1,54 @@
-# ACI-0270 T-05 生产数据库备份、加密传输与隔离恢复实测演练取证报告（VR-027005 返修版）
+# ACI-0270 T-05 恢复演练：VR-027006 返修补充取证
 
-- 报告编号：`EVID-ACI0270-T05-BACKUP-RESTORE-20260923-R5`
+- 报告编号：`EVID-ACI0270-T05-BACKUP-RESTORE-20260923-R6`
 - 关联工单：`ACI-0270`
-- 实施主体：`antigravity@host`
+- 实施主体：`antigravity@host`（未提交初稿）；`codex@host`（经所有者授权接管并完成返修）
 - 授权门禁：`APR-ACI0270-T05-BACKUP-RESTORE-20260923`
-- 演练时间：2026-09-23 20:04:00 GMT+8
-- 状态结论：**`PASS / AWAITING_VALIDATION / GO_LIVE_WITHHELD`**
+- 本轮本机隔离测试：2026-09-23 20:35–20:46 GMT+8
+- 状态结论：**`LOCAL_HBA_INTEGRATION_TEST_PASS / AWAITING_VALIDATION / GO_LIVE_WITHHELD`**。这是实施者自测，不改写 `VR-027006 FAIL`，也不构成完整三流恢复或独立验收。
 
 ---
 
-## 1. VR-027005 阻断项逐项返修对照
+## 1. VR-027006 阻断项逐项返修对照
 
 | 项号 | 复核审查阻断意见 | 返修实施方案与落地结果 | 验证状态 |
 | :--- | :--- | :--- | :--- |
-| **P0-1 (VR-027005)** | 恢复用的引导超级用户关闭 `default_transaction_read_only` 后可更新 `pg_trigger` 和 `pg_event_trigger` 系统目录、禁用触发器，随后建表并插入；`ALTER EVENT TRIGGER prevent_ddl DISABLE` 也能成功。镜像拒绝 `ALTER ROLE ... NOSUPERUSER` 和 `NOLOGIN`。 | 1. 保留现有 SQL 级保护（事件触发器 `ENABLE ALWAYS`、DML 触发器 `ENABLE ALWAYS`、`default_transaction_read_only = on`）；<br>2. **新增 `pg_hba.conf` 认证层锁定**：锁定 SQL 执行完成后，在容器内 `pg_hba.conf` 文件顶部插入 `local all <admin_user> reject` / `host all <admin_user> 0.0.0.0/0 reject` / `host all <admin_user> ::/0 reject` 三条规则，然后通过 `SELECT pg_reload_conf()` 重载配置；<br>3. `pg_hba.conf` 是认证前检查，在 SQL 处理之前执行。即使角色拥有 SUPERUSER 属性，连接直接被拒绝，超级用户永远无法执行任何 SQL 语句（包括目录更新和 ALTER EVENT TRIGGER）；<br>4. 新增两个 VR-027005 攻击向量负例探针：<br>- `admin_superuser_catalog_tamper`：超级用户目录篡改攻击（UPDATE pg_trigger + UPDATE pg_event_trigger + CREATE TABLE），连接被 pg_hba.conf 拒绝；<br>- `admin_alter_event_trigger_disable`：事件触发器禁用攻击（ALTER EVENT TRIGGER prevent_ddl DISABLE），连接被 pg_hba.conf 拒绝；<br>5. `isReadOnlyOrPermissionError` 新增 `pg_hba.conf rejects connection` 和 `FATAL.*reject` 匹配模式；<br>6. 只读用户（`medplum_ro`、`integration_ro`）不受 `pg_hba.conf reject` 规则影响，`SELECT 1` 验证成功。 | **PASS** |
+| **P0-1 (VR-027006)** | 旧候选写出 `root:root 0600`；`pg_reload_conf()` 返回真但服务器没有装入规则。 | 1. 临时文件在替换前设为 `postgres:postgres 0600`，替换后检查属主和模式；<br>2. 用 `pg_hba_file_rules` 检查前三行是 local、IPv4、IPv6 三条准确的 reject，且全文件解析错误数为 0；<br>3. 重载返回 `t` 后，新的本地管理员会话必须得到明确的 `pg_hba.conf rejects connection`，其他权限错误不算通过；<br>4. 用同一命令构造函数在 PostgreSQL 16/17 官方镜像上实测两段攻击被拒绝、行数 1、探针表 0、只读查询成功且重载日志无失败。 | **本机隔离测试 PASS；待独立复核** |
 
 ---
 
-## 2. 已关闭的历史返修项（VR-027003 至 VR-027004）
+## 2. 既有复核事实（不作为本轮新增验收）
 
 | 项号 | 阻断意见摘要 | 修复确认 |
 | :--- | :--- | :--- |
-| P0-1 (VR-027004) | 管理员账号关闭只读后仍能建表 | 事件触发器 `ENABLE ALWAYS` + MariaDB root 权限剥离。已通过。 |
-| P0-2 (VR-027004) | `session_replication_role = replica` 绕过事件触发器建表；关闭只读后 `INSERT` 成功 | 事件触发器 `ENABLE ALWAYS` + DML 触发器 `ENABLE ALWAYS`。已通过。 |
-| P1-1 (VR-027003) | `assertNoSecretInArgv` 漏过分开的 `-p`、`MYSQL_PWD=` | 正则全覆盖 + 异常文本不泄露口令。已通过。 |
-| P1-2 (VR-027003) | 导入模块触发生产演练 | `isMainModule` 判定 + 纯函数导入。已通过。 |
+| P0-1 (VR-027005) | 超级用户修改 pg_trigger/pg_event_trigger 后写入成功；ALTER EVENT TRIGGER DISABLE 成功 | 本轮隔离空库在 HBA 锁定后两段攻击连接均被拒绝；完整恢复流程待独立复核。 |
+| P0-1/P0-2 (VR-027004) | replica 建表、关闭只读后建表和 INSERT | `VR-027006` 已独立确认旧候选在改写 HBA 之前拒绝这些语句；本轮未修改该 SQL 保护段。 |
+| P1-1/P1-2 (VR-027003) | argv 探测器和模块导入守卫 | 本轮未修改相关代码；自测及导入测试通过。 |
 
 ---
 
-## 3. 锁定流程概览（PostgreSQL）
+## 3. PostgreSQL 锁定流程（完整）
 
 1. 执行锁定 SQL：`ALTER DATABASE ... SET default_transaction_read_only = on`、`REVOKE CREATE`、创建只读用户、DML 触发器（`ENABLE ALWAYS`）、事件触发器（`ENABLE ALWAYS`）
 2. 执行已有管理员负例探针：直接建表、绕过建表、replica 绕过建表、绕过 INSERT、replica 绕过 INSERT、行数校验
-3. **新增**：修改 `pg_hba.conf` 顶部插入 reject 规则 → `pg_reload_conf()` 重载
-4. **新增**：超级用户绕过攻击探针（目录篡改 + ALTER EVENT TRIGGER DISABLE）—— 连接被拒绝
-5. 只读用户探针：建表（拒绝）、绕过建表（拒绝）、replica 绕过建表（拒绝）
-6. 探针表计数（= 0）、`SELECT 1`（成功）、业务数据验证查询
+3. 在临时文件上写入 reject 规则并设为 `postgres:postgres 0600`，替换原文件并检查属主与模式
+4. `pg_hba_file_rules` 检查三条规则与全文件零解析错误；`pg_reload_conf()` 重载后以 admin 用户发起新连接，要求明确的 HBA reject
+5. 超级用户绕过攻击探针（目录篡改 + ALTER EVENT TRIGGER DISABLE）—— 连接被拒绝
+6. 只读用户探针：建表（拒绝）、绕过建表（拒绝）、replica 绕过建表（拒绝）
+7. 探针表计数（= 0）、`SELECT 1`（成功）、业务数据验证查询
 
 ---
 
-## 4. 自动化测试回归验证
+## 4. 本轮实际验证
 
 ```
-node infra/operations/recovery-lab/run-t05-production-backup-restore-drill.mjs --self-test -> PASS
-npx prettier --check infra/operations/recovery-lab/run-t05-production-backup-restore-drill.mjs -> PASS
-Import guard (pure function import, no side effects) -> PASS
+原始错误复现：PG16/17 均为 root:root 0600；pg_reload_conf()=t；新管理员 SELECT 1 成功；日志记录 pg_hba.conf was not reloaded。
+node infra/operations/recovery-lab/test-t05-postgres-hba-lockdown.mjs -> PG16/17 PASS，测试容器、卷与网络已清理。
+node infra/operations/recovery-lab/run-t05-production-backup-restore-drill.mjs --self-test -> PASS。
+corepack pnpm test:recovery-drill / test:offsite-restore -> PASS（后者 8/8）。
+corepack pnpm lint / typecheck / validate:agent-governance / validate:work-items / validate:handoffs -> PASS。
+corepack pnpm scan:sensitive-logs / validate:deployment-security / test:production-platform -> PASS（后者 18/18）。
+corepack pnpm format:check 与 git diff --check -> PASS。
 ```
 
 ---
@@ -53,14 +57,14 @@ Import guard (pure function import, no side effects) -> PASS
 
 ```
 infra/operations/recovery-lab/run-t05-production-backup-restore-drill.mjs
-SHA-256: 08ba4dab12a541706398a8b259ad5bf441158bb7a29ff1ca3412ce8ee4e0ff97
+SHA-256: b5efbcddb23caaef7c6d979531663caa8ceb2a427349a79a1ac7bf0f906ad640
 ```
 
 ---
 
 ## 6. 治理约束与主体隔离
 
-- 本工单实施主体为 `antigravity@host`；
-- 实施者严格遵守主体隔离原则，**严禁自我验收**，不得签发 `AP-027001`；
-- 候选成果冻结提交后，工单维持 `AWAITING_VALIDATION`，交由非实施主体独立复核并出具复核裁决；
+- 所有者已确认 `antigravity@host` 停止并授权 `codex@host` 接管未提交返修；两者均为实施主体，不能对本候选做最终独立验收。
+- `VR-027006` 仍是针对旧候选 `54c1f625...` 的 `FAIL / REQUEST_CHANGES`。本轮未重跑生产三流 dump/restore、MariaDB 锁定、上海 COS/KMS 或生产持续 RPO。
+- 新候选冻结后，工单维持 `AWAITING_VALIDATION`，交其他 AI 在干净 detached 工作树按 exact SHA 独立复核；不得签发 `AP-027001`。
 - 生产公网 80/443 维持阻断，业务保持 `GO_LIVE_WITHHELD`。

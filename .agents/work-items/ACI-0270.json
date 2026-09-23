@@ -46,8 +46,8 @@
     "实施者自测后停在 AWAITING_VALIDATION 等待独立复核"
   ],
   "safe_default": "STOP_NO_WRITE",
-  "implementation_principal": "antigravity@host",
-  "validation_principal": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
     "uri": "repo://.agents/work-items/human-gates/ACI-0270-owner-t05-backup-restore-authorization.json",
@@ -63,8 +63,8 @@
   },
   "validation_report_ref": {
     "uri": "repo://.agents/work-items/validation-reports/ACI-0270-independent-review.json",
-    "integrity_sha256": "b9d722c20752061289923888314c5b613ac317ddc0ac24f6d6752eec938a59be"
+    "integrity_sha256": "4ebe056bd8b2bd8eafa4558d3b3918997c7749c641e44802f609fe87fbf29485"
   },
-  "notes": "VR-027005 remediated by antigravity@host. Fix: after SQL-level protections (event triggers ENABLE ALWAYS, DML triggers ENABLE ALWAYS, default_transaction_read_only=on), pg_hba.conf reject rules are inserted at the top of the file and reloaded, blocking the bootstrap superuser from connecting at authentication layer. Two new negative probes verify catalog tampering and ALTER EVENT TRIGGER DISABLE attacks fail with pg_hba.conf connection rejection. All VR-027003/VR-027004 remediations preserved. New candidate awaiting independent review. Work item remains AWAITING_VALIDATION and GO_LIVE_WITHHELD. AP-027001 is not authorized.",
+  "notes": "VR-027006 FAIL applies to candidate 54c1f625b8b031060d3ff1f975597c62cfa8b73d. Owner authorized codex@host to take over antigravity@host's uncommitted rework. The drill now gives pg_hba.conf to postgres before replacement, checks pg_hba_file_rules for the three reject rules and zero errors, and requires an exact HBA rejection from a new admin connection. An isolated PostgreSQL 16/17 integration test passed; full three-stream production drill and independent exact-SHA review remain outstanding. AWAITING_VALIDATION and GO_LIVE_WITHHELD remain; AP-027001 is not authorized.",
   "integrity_sha256": "0270aa0200000000000000000000000000000000000000000000000000000270"
 }

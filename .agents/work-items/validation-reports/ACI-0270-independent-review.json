@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "report_id": "VR-027004",
+  "report_id": "VR-027006",
   "work_item_id": "ACI-0270",
   "risk_level": "HIGH",
   "scope": {
@@ -12,91 +12,83 @@
   "validation_principal": "cursor@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "validation_mode": "CLEAN_DETACHED_EXACT_SHA_WITH_ISOLATED_NEGATIVE_CONTROL",
-  "commit_or_tree_ref": "66678cf00571c38f24e57747efa0dba766fda001",
-  "repository_head": "66678cf00571c38f24e57747efa0dba766fda001",
-  "parent_commit": "f09fb406a13b814513dc918b89297b8e23ab5eff",
-  "reviewed_script_sha256": "72b3cd11a8460336b9dfe756c9033645c4dd70f8e1ccb8d5b1e4c0bd7034d93f",
-  "reviewed_compose_sha256": "0f103ba128ba69f7830ff7a1d8d83d06a06c93d98b18ed65cbc87a294c034508",
+  "commit_or_tree_ref": "54c1f625b8b031060d3ff1f975597c62cfa8b73d",
+  "repository_head": "54c1f625b8b031060d3ff1f975597c62cfa8b73d",
+  "parent_commit": "f97ead939075ca58574c4d40a72c1b7e1c7ffea3",
+  "reviewed_script_sha256": "08ba4dab12a541706398a8b259ad5bf441158bb7a29ff1ca3412ce8ee4e0ff97",
   "conclusion": "FAIL",
   "decision": "REQUEST_CHANGES",
   "merge_authorized": false,
   "commands": [
-    "git worktree add --detach C:\\Temp\\clinic-aci0270-review-66678cf 66678cf00571c38f24e57747efa0dba766fda001",
-    "git rev-parse HEAD; git diff --check f09fb406..HEAD; git diff --name-only f09fb406..HEAD",
-    "node --check infra/operations/recovery-lab/run-t05-production-backup-restore-drill.mjs",
-    "node infra/operations/recovery-lab/run-t05-production-backup-restore-drill.mjs --self-test",
-    "node import probe against the drill module",
-    "prettier --check and eslint on the changed drill script and candidate governance files",
-    "node .agents/scripts/check-governance.mjs; check-work-items.mjs; check-handoffs.mjs",
-    "isolated compose negative control for PostgreSQL admin DDL bypass, DML insert, and MariaDB root re-grant"
+    "git worktree add --detach C:\\Temp\\clinic-aci0270-review-54c1f62 54c1f625b8b031060d3ff1f975597c62cfa8b73d",
+    "git diff --check f97ead939075ca58574c4d40a72c1b7e1c7ffea3..HEAD",
+    "node --check, --self-test, and import probe of the drill script",
+    "governance, work-item and handoff checks on the candidate tree",
+    "prettier --check of the changed drill script",
+    "isolated PostgreSQL 16 and 17 negative controls using the candidate pg_hba rewrite"
   ],
   "results": [
     {
       "check": "Exact candidate fixation",
       "status": "PASS",
-      "detail": "Detached worktree HEAD was 66678cf00571c38f24e57747efa0dba766fda001, parent f09fb406a13b814513dc918b89297b8e23ab5eff, and git diff --check was clean."
+      "detail": "Detached HEAD was 54c1f625b8b031060d3ff1f975597c62cfa8b73d, parent f97ead939075ca58574c4d40a72c1b7e1c7ffea3, and git diff --check was clean. Later commits 61bf67a and 9a40157 do not change the drill script."
     },
     {
-      "check": "Named PostgreSQL CREATE denial and MariaDB admin denial",
+      "check": "VR-027004 named statements",
       "status": "PASS",
-      "detail": "SET default_transaction_read_only=off followed by CREATE TABLE is rejected by the event trigger. MariaDB root cannot CREATE TABLE, cannot SET GLOBAL read_only=OFF, and cannot GRANT SUPER or READ_ONLY ADMIN back to itself."
+      "detail": "Before the pg_hba rewrite, CREATE after clearing default_transaction_read_only, CREATE under session_replication_role=replica, and INSERT were rejected on PostgreSQL 16 and 17."
     },
     {
-      "check": "PostgreSQL administrative write lock",
+      "check": "pg_hba lockdown",
       "status": "FAIL",
-      "detail": "medplum INSERT succeeds after clearing default_transaction_read_only. Both medplum and clinic_int CREATE TABLE write_forbidden_probe succeeds after SET session_replication_role=replica, which suppresses the event trigger."
+      "detail": "The rewritten pg_hba.conf was root:root mode 0600. The server logged Permission denied and pg_hba.conf was not reloaded, while pg_reload_conf() returned true. Both VR-027005 attack statements then succeeded. kept_row became 2 and write_forbidden_probe count became 1."
     },
     {
-      "check": "argv detector and import guard",
+      "check": "Import guard, self-test, prettier and governance",
       "status": "PASS",
-      "detail": "Self-test covers attached -p, split -p, MYSQL_PWD=, PGPASSWORD= and a 6-character secret without leaking the value. Importing the module from another script did not start the production drill."
-    },
-    {
-      "check": "Formatting, lint and governance on the candidate",
-      "status": "PASS",
-      "detail": "Changed files passed Prettier. The drill script passed ESLint. Governance, work-item and handoff checks passed on the candidate tree. Full-repo eslint, unit tests and build were not rerun."
+      "detail": "Self-test passed. Importing the module did not start the drill. Candidate governance checks passed. Prettier accepted the changed script. Full-repo ESLint was not rerun in the dependency-free worktree."
     },
     {
       "check": "Isolated lab cleanup",
       "status": "PASS",
-      "detail": "Both probe projects were removed with down --volumes --remove-orphans and left no containers, volumes or networks."
+      "detail": "Containers vr027006-pg16 and vr027006-pg17 and network vr027006 were removed. The network filter was empty afterward."
     }
   ],
   "coverage": [
     "Exact candidate SHA and parent",
-    "PostgreSQL admin DDL, event-trigger bypass and DML",
-    "MariaDB root write, read_only toggle and privilege re-grant",
-    "argv detector self-test and import side effect",
-    "Formatting and governance checks for the candidate delta"
+    "Candidate pg_hba.conf rewrite and reload on PostgreSQL 16 and 17",
+    "VR-027005 catalog update and ALTER EVENT TRIGGER DISABLE",
+    "VR-027004 statements before the hba rewrite",
+    "Import side effect, self-test, prettier and governance"
   ],
   "required_changes": [
-    "After the lock SQL, medplum and clinic_int must fail all three statements: SET default_transaction_read_only=off plus CREATE TABLE write_forbidden_probe; SET session_replication_role=replica plus that CREATE TABLE; and SET default_transaction_read_only=off plus INSERT into a table that existed before the lock. Probe table count must stay 0 and the pre-lock row count must not increase. Read-only roles must still fail CREATE TABLE and succeed at SELECT 1."
+    "The drill's own pg_hba.conf rewrite must leave a file the PostgreSQL OS user can read. After reload, the server log must not contain 'pg_hba.conf was not reloaded', and pg_hba_file_rules must list the three reject rules with a null error. pg_reload_conf() returning true is not sufficient. A new medplum session and a new clinic_int session must then fail both the catalog update plus INSERT/CREATE TABLE and ALTER EVENT TRIGGER prevent_ddl DISABLE. Existing row count must not increase and the probe table count must stay 0. The VR-027004 statements must still fail and the read-only user SELECT 1 must succeed. Do not use ALTER ROLE NOSUPERUSER on the image bootstrap user."
   ],
   "unverified_items": [
     "The full three-stream production dump and restore was not independently rerun.",
-    "No patient, employee, prescription, billing or inventory record was read.",
+    "MariaDB lock and argv detector were not re-executed in this round.",
     "Full-repo ESLint, unit tests and production build were not rerun.",
-    "Shanghai COS, production KMS, authoritative public DNS, production continuous RPO and production readiness remain WITHHELD.",
-    "AP-027001 is absent and is not authorized by this FAIL report."
+    "No patient, employee, prescription, billing or inventory record was read.",
+    "Shanghai COS, production KMS, production continuous RPO and production readiness remain WITHHELD.",
+    "AP-027001 is absent and is not authorized by this FAIL report.",
+    "A reviewer-applied chown made the same three rules reject ordinary SQL sessions. That step is outside the candidate and is not a pass. Physical replication could still run IDENTIFY_SYSTEM and could not run SQL."
   ],
   "evidence": [
     {
       "uri": "repo://.agents/work-items/validation-reports/ACI-0270-independent-review.md",
-      "integrity_sha256": "2d8e0aad7f2636381cef3579701879e2f502a9133f95a4b39b4b4e3bb02cf850"
+      "integrity_sha256": "f19a248f34f051308337581d1ede46d46b8f034737d39d228ffcaa43b8dbf17f"
     },
     {
       "uri": "repo://infra/operations/recovery-lab/run-t05-production-backup-restore-drill.mjs",
-      "integrity_sha256": "72b3cd11a8460336b9dfe756c9033645c4dd70f8e1ccb8d5b1e4c0bd7034d93f"
-    },
-    {
-      "uri": "repo://infra/operations/recovery-lab/compose.t05-production-recovery.yml",
-      "integrity_sha256": "0f103ba128ba69f7830ff7a1d8d83d06a06c93d98b18ed65cbc87a294c034508"
+      "integrity_sha256": "08ba4dab12a541706398a8b259ad5bf441158bb7a29ff1ca3412ce8ee4e0ff97"
     }
   ],
-  "next_action": "Implementer closes the PostgreSQL superuser DDL bypass and DML write, adds the three negative statements to the drill, and freezes a new exact candidate SHA. Keep ACI-0270 AWAITING_VALIDATION and GO_LIVE_WITHHELD; do not sign AP-027001.",
+  "next_action": "Implementer makes the drill-written pg_hba.conf readable by the PostgreSQL OS user, asserts the reload actually loaded the reject rules, and rechecks both VR-027005 attack statements on medplum and clinic_int. Keep ACI-0270 AWAITING_VALIDATION and GO_LIVE_WITHHELD; do not sign AP-027001.",
   "prohibited_until_next_gate": [
     "Do not accept ACI-0270 or sign AP-027001",
-    "Do not claim the restored PostgreSQL databases are read-only",
+    "Do not claim the restored PostgreSQL databases reject the bootstrap superuser",
+    "Do not treat pg_reload_conf() returning true as proof that pg_hba.conf was reloaded",
+    "Do not remove SUPERUSER from the image bootstrap role; that statement is rejected by the image",
     "Do not push, merge, deploy, create live COS/KMS, open public ports or lift GO_LIVE_WITHHELD"
   ],
   "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"

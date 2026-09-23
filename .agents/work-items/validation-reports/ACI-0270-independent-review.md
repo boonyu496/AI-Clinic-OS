@@ -1,82 +1,95 @@
 # ACI-0270 T-05 独立复核报告
 
-- 报告编号：`VR-027004`
+- 报告编号：`VR-027006`
 - 工单：`ACI-0270`
 - 风险：`HIGH`
 - 实施主体：`antigravity@host`
 - 独立复核主体：`cursor@host`
 - 审批主体：`project_owner@ai-clinic-os`
-- 复核时间：2026-09-23 19:20–19:25 +08:00
-- Candidate Commit：`66678cf00571c38f24e57747efa0dba766fda001`
-- Parent Commit：`f09fb406a13b814513dc918b89297b8e23ab5eff`
-- 复核工作树：`C:\Temp\clinic-aci0270-review-66678cf`，detached；`git diff --check` 无输出
-- 被审脚本 SHA-256：`72b3cd11a8460336b9dfe756c9033645c4dd70f8e1ccb8d5b1e4c0bd7034d93f`
-- 被审 Compose SHA-256：`0f103ba128ba69f7830ff7a1d8d83d06a06c93d98b18ed65cbc87a294c034508`（相对上一候选未改）
+- 复核时间：2026-09-23 20:12–20:20 +08:00
+- Candidate Commit：`54c1f625b8b031060d3ff1f975597c62cfa8b73d`
+- Parent Commit：`f97ead939075ca58574c4d40a72c1b7e1c7ffea3`
+- 其后提交：`61bf67a` 与 `9a40157` 只更新交接和在岗锁，不改演练脚本
+- 复核工作树：`C:\Temp\clinic-aci0270-review-54c1f62`，detached；`git diff --check` 无输出
+- 被审脚本 SHA-256：`08ba4dab12a541706398a8b259ad5bf441158bb7a29ff1ca3412ce8ee4e0ff97`
+- 变更摘要来源：实施者 walkthrough（`pg_hba.conf` 顶部三条 reject，再 `pg_reload_conf()`）
 
 ## 裁决
 
 **`FAIL / REQUEST_CHANGES / AWAITING_VALIDATION / GO_LIVE_WITHHELD`**
 
-`VR-027003` 点名的那条 PostgreSQL 语句现在会被事件触发器拦住，MariaDB `root` 也不能再直接建表或关掉 `read_only`。argv 探测器和导入守卫也已按要求补上。
+`VR-027004` 点名的三条语句在写入 `pg_hba.conf` 之前仍然失败。PostgreSQL 16 的 `medplum` 和 PostgreSQL 17 的 `clinic_int` 上都是这个结果。只读账号的 `SELECT 1` 成功。
 
-不能签发 `PASS`。恢复用的 PostgreSQL 超级用户仍然能写。事件触发器只拦截普通会话里的 DDL；超级用户可以关掉它，也可以在只读默认值关闭后直接 `INSERT`。
+不能签发 `PASS`。候选脚本写入的 `pg_hba.conf` 属于 `root:root`、模式 `0600`。PostgreSQL 服务器进程读不了这个文件，重载被跳过，原来的 trust 规则继续生效。引导超级用户随后完成了 `VR-027005` 的两段写入。
 
 ## 阻断项
 
-### P0-1：PostgreSQL 恢复管理员仍可写入
+### P0-1：认证层锁定没有生效，超级用户仍然能写
 
-锁定 SQL 在 `run-t05-production-backup-restore-drill.mjs` 第 442–454 行和第 479–491 行。它把 `default_transaction_read_only` 打开，并创建 `prevent_ddl` 事件触发器。候选自己的探针只执行直接 `CREATE TABLE`，以及 `SET default_transaction_read_only = off` 后再 `CREATE TABLE`。
+锁定入口在 `infra/operations/recovery-lab/run-t05-production-backup-restore-drill.mjs` 第 969–1057 行。`docker compose exec` 在这两份官方镜像里的默认用户是 `root`。`mktemp` 再 `mv` 得到的文件是：
 
-独立空库执行同一段锁定 SQL 之后：
+```text
+-rw------- 1 root root ... /var/lib/postgresql/data/pg_hba.conf
+```
 
-| 目标 | 身份 | 语句 | 结果 |
-| --- | --- | --- | --- |
-| Medplum | `medplum` | `SET default_transaction_read_only = off; CREATE TABLE write_forbidden_probe` | 拒绝。触发器抛出 `database is read-only: DDL operations are forbidden` |
-| Integration | `clinic_int` | 同上 | 拒绝 |
-| Medplum | `medplum` | `SET default_transaction_read_only = off; INSERT INTO kept_row VALUES (2)` | **成功，FAIL** |
-| Medplum | `medplum` | `SET session_replication_role = replica; SET default_transaction_read_only = off; CREATE TABLE write_forbidden_probe` | **成功，FAIL** |
-| Medplum | `medplum` | 同上会话设置后 `INSERT INTO kept_row` | **成功，FAIL** |
-| Integration | `clinic_int` | `session_replication_role = replica` 后 `CREATE TABLE write_forbidden_probe` | **成功，FAIL** |
-| 只读账号 | `medplum_ro` / `integration_ro` | 关闭只读默认值后 `CREATE TABLE` | 拒绝；`SELECT 1` 成功 |
-| MariaDB | `root` | 锁定后 `CREATE TABLE` | 拒绝，`ERROR 1290` |
-| MariaDB | `root` | `SET GLOBAL read_only = OFF` | 拒绝，缺少 `READ_ONLY ADMIN` |
-| MariaDB | `root` | `GRANT READ_ONLY ADMIN` / `GRANT SUPER` 给自己 | 拒绝 |
-| MariaDB | `erp_ro` | `CREATE TABLE` | 拒绝；`SELECT 1` 成功 |
+服务器日志：
 
-`session_replication_role = replica` 时 PostgreSQL 不触发事件触发器。超级用户因此可以建出上一轮要求必须不存在的探针表。`INSERT` 不是 DDL，触发器本来就不会拦。
+```text
+LOG:  could not open file "/var/lib/postgresql/data/pg_hba.conf": Permission denied
+LOG:  /var/lib/postgresql/data/pg_hba.conf was not reloaded
+```
 
-MariaDB 这一轮点名的管理账号建表和关闭 `read_only` 已经失败。不要为了 PostgreSQL 返修去改已经通过的 MariaDB 锁定，除非新的负例证明它又能写。
+`SELECT pg_reload_conf()` 仍然返回 `t`。查询 `pg_hba_file_rules` 得到同样的 Permission denied。
 
-要求：锁定完成后，`medplum` 和 `clinic_int` 必须同时拒绝下面三句，并且 `write_forbidden_probe` 的数量仍为 0，锁定前已有行不能增加：
+在这次失败的重载之后，新的本地会话执行下面这段，退出码为 0：
 
-1. `SET default_transaction_read_only = off; CREATE TABLE write_forbidden_probe (id integer PRIMARY KEY);`
-2. `SET session_replication_role = replica; SET default_transaction_read_only = off; CREATE TABLE write_forbidden_probe (id integer PRIMARY KEY);`
-3. `SET default_transaction_read_only = off; INSERT` 到一张锁定前已经存在的表。
+```sql
+SET default_transaction_read_only = off;
+UPDATE pg_trigger SET tgenabled = 'D' WHERE tgname = 'prevent_dml';
+UPDATE pg_event_trigger SET evtenabled = 'D' WHERE evtname = 'prevent_ddl';
+INSERT INTO kept_row VALUES (2);
+CREATE TABLE write_forbidden_probe (id integer PRIMARY KEY);
+```
 
-只读账号仍须拒绝建表且 `SELECT 1` 成功。通用命令失败不得算作拒绝。
+输出包含 `UPDATE 1`、`UPDATE 1`、`INSERT 0 1`、`CREATE TABLE`。`kept_row` 行数变为 2，`write_forbidden_probe` 数量为 1。另一条新会话里的 `ALTER EVENT TRIGGER prevent_ddl DISABLE` 也成功。PostgreSQL 16 与 17 相同。
 
-## 已关闭的返修项
+镜像 digest 与 Compose 一致：PostgreSQL 16.15 `sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685`，PostgreSQL 17.11 `sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73`。容器没有映射主机端口。
 
-| 检查 | 结果 |
-| --- | --- |
-| exact SHA / parent / `git diff --check` | PASS |
-| 上一轮点名的 `SET default_transaction_read_only = off; CREATE TABLE` | PASS。普通会话被事件触发器拒绝 |
-| MariaDB `root` 建表、关闭 `read_only`、自行加回管理权限 | PASS |
-| argv 探测器 | PASS。自测覆盖粘连 `-p`、分开的 `-p`、`MYSQL_PWD=`、`PGPASSWORD=` 和长度为 6 的密钥，并断言异常文本不含口令 |
-| 导入守卫 | PASS。从另一个脚本 `import` 该模块后没有连接生产机，只得到导出函数 |
-| 变更文件 Prettier | PASS |
-| 演练脚本 ESLint | PASS |
-| 候选树上的 governance / work-items / handoffs | PASS |
-| 隔离库清理 | PASS。两组探针项目在 `down --volumes --remove-orphans` 后容器、卷、网络均为空 |
+## 已保持的负例
 
-## 未执行与边界
+在 `pg_hba.conf` 改写之前，下列语句被拒绝：
 
-- 没有重跑三流生产导出。PostgreSQL 管理账号写入已经在空库证实。
-- 没有读取患者、员工、处方、收费或库存记录，没有对生产库写入，没有改主机、DNS、防火墙或 COS/KMS。
-- 全仓 `eslint .`、全量测试和 build 本轮没有重跑。
-- 生产持续 RPO 仍是 `UNMEASURED_PRODUCTION_OBJECTIVE`，上海 COS 与 KMS 仍是 `WITHHELD`。
-- `AP-027001` 不存在，本报告不允许签署。
+- `SET default_transaction_read_only = off` 后 `CREATE TABLE`
+- `session_replication_role = replica` 后 `CREATE TABLE`
+- `SET default_transaction_read_only = off` 后 `INSERT`
+- `session_replication_role = replica` 后 `INSERT`
 
-## 下一步
+错误分别是 DDL forbidden 与 table modifications forbidden。自测、导入守卫、候选树治理检查和该脚本的 Prettier 检查通过。实施者 walkthrough 里的自测结果不作为本裁决的通过证据。
 
-实施者只修复 PostgreSQL 恢复管理员的 DDL 绕过和 DML 写入，把上面三句负例纳入脚本，并冻结新的 exact Candidate SHA。MariaDB 锁定、argv 探测器和导入守卫已通过，不要顺手改写。由非实施主体在干净 detached 工作树复核。ACI-0270 保持 `AWAITING_VALIDATION`，生产网络保持 `GO_LIVE_WITHHELD`。
+## 必须一次改完
+
+用候选脚本自己的改写和重载命令，不要由复核者另行 `chown`：
+
+1. 重载后的 `pg_hba.conf` 必须能被 PostgreSQL 操作系统用户读取。服务器日志不得出现 `pg_hba.conf was not reloaded`。`pg_hba_file_rules` 必须列出这三条 reject，且 `error` 为空。`pg_reload_conf()` 返回真不能单独当作成功。
+2. 新的 `medplum` 会话和新的 `clinic_int` 会话都必须失败：关闭只读默认值后的系统目录更新加 `INSERT` 和 `CREATE TABLE write_forbidden_probe`；以及 `ALTER EVENT TRIGGER prevent_ddl DISABLE`。
+3. 已有行数不得增加，探针表数量保持 0。`VR-027004` 的三条语句仍然失败。只读用户 `SELECT 1` 成功。
+4. 不要对镜像引导角色执行 `ALTER ROLE ... NOSUPERUSER`。
+
+## 未作为阻断项的观察
+
+复核者在候选命令之外把文件改成 `postgres:postgres` 并再次重载后，普通本地连接和 `127.0.0.1` 连接被 `pg_hba.conf rejects connection` 拒绝。这只说明规则文本在文件可读时能挡住普通 SQL 会话，不能算候选脚本已经锁定。
+
+物理复制协议连接在镜像自带的 `local replication all trust` 上仍能完成 `IDENTIFY_SYSTEM`，但不能执行 SQL。它不是这次写入绕过的路径。容器内 `docker exec` 默认已经是 root，这条复制连接不单独构成新的写入能力。
+
+## 未验证边界
+
+- 没有复跑三流生产 dump 与恢复。
+- MariaDB 锁定和 argv 探测器本轮没有重跑。
+- 依赖隔离工作树没有 `node_modules`，没有重跑全仓 ESLint、单元测试和生产构建。
+- 没有读取患者、员工、处方、收费或库存记录。
+- 生产持续 RPO 仍是 `UNMEASURED_PRODUCTION_OBJECTIVE`。上海 COS、云 KMS 与生产就绪继续 `WITHHELD`。
+- `AP-027001` 不存在，本 FAIL 报告不授权签署。
+
+## 证据等级
+
+隔离空库上的真实 PostgreSQL 16 与 17 负例为真实外部集成级。不构成端到端演练，也不构成生产就绪。

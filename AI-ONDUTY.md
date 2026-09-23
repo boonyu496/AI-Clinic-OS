@@ -1,16 +1,16 @@
 # AI On-Duty Lock
 
-status: FREE
-principal: antigravity@host
-claimed_at: 2026-09-23T20:03:00+08:00
-last_activity_at: 2026-09-23T20:08:00+08:00
-released_at: 2026-09-23T20:08:00+08:00
-current_task: ACI-0270 VR-027005 rework complete — pg_hba.conf lockdown
-allowed_paths: none while FREE
-initial_sha: f97ead939075ca58574c4d40a72c1b7e1c7ffea3
-result_sha: 54c1f625b8b031060d3ff1f975597c62cfa8b73d
-takeover_note: none
-result_pointer: AI-HANDOFF.md VR-027005 rework entry; .agents/work-items/evidence/ACI-0270-backup-restore-drill-receipt.md
-remaining_risks: VR-027005 rework awaiting independent review; production continuous RPO UNMEASURED; Shanghai COS and KMS WITHHELD; GO_LIVE_WITHHELD; AP-027001 must not be signed
-next_action: non-implementer independent reviewer checks out candidate 54c1f625b8b031060d3ff1f975597c62cfa8b73d in a clean detached worktree and verifies superuser connection rejected by pg_hba.conf, VR-027005 attack vectors fail, VR-027004 probes still fail, RO user SELECT 1 succeeds
-next_claimable_task: ACI-0270-independent-review
+status: ACTIVE
+principal: codex@host
+claimed_at: 2026-09-23T20:34:14+08:00
+last_activity_at: 2026-09-23T20:46:00+08:00
+released_at:
+current_task: ACI-0270 VR-027006 rework — fix pg_hba.conf ownership and reload verification
+allowed_paths: infra/operations/recovery-lab/run-t05-production-backup-restore-drill.mjs, infra/operations/recovery-lab/**, .agents/work-items/**, AI-HANDOFF.md, AI-ONDUTY.md, docs/governance/NEXT-TASK-ROADMAP.md, C:\Temp\ai-clinic-os-handoff.md
+initial_sha: 9a401570432e4ae71d677ccd0cc2e616336fb777
+result_sha:
+takeover_note: Project owner confirmed antigravity@host stopped and authorized codex@host to take over its uncommitted ACI-0270 changes on 2026-09-23 20:34 +08:00; preserve and classify existing modifications.
+result_pointer:
+remaining_risks:
+next_action:
+next_claimable_task:
