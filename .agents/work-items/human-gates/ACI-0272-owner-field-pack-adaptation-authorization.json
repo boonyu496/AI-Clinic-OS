@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0272-N3-FIELD-PACK-ADAPTATION-20260923",
+  "work_item_id": "ACI-0272",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-23T23:45:00+08:00",
+  "authorization_source": "direct owner instruction in current conversation: 批准 implementation_plan.md 并明确：扫码枪 处方打印机 这两个设备都没有，而且有些诊所可能需要，有些诊所不需要，这个需要调整方案，没有设备的就手动出库；诊所首要责任人以真实上线诊所医生为准；技术值守为平台管理员（boon，19911819020）；告警通知首选邮箱：chenboon333@outlook.com",
+  "owner_instruction_summary": "批准立项并开展 ACI-0272：将 N3 现场行动包与单据规约升级为双模支持（模式 A 免外设纯手动出库 vs 模式 B 可选外设增强模式），明确无扫码枪与处方打印机的小微诊所通过工作台界面原生手动出库并完成发药扣库；实装平台管理员值守通讯录与指定告警邮箱 chenboon333@outlook.com；停在 AWAITING_VALIDATION 等待独立复核。",
+  "recording_clerk": "antigravity@host",
+  "scope": "Adapt docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md for dual-mode equipment operation supporting manual stock dispensing without hardware devices, configure technical on-call lead and alert email chenboon333@outlook.com, verify N3 pre-pilot gate audit suite, and maintain GO_LIVE_WITHHELD.",
+  "authorized_actions": [
+    "Update docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md to formalize Mode A (manual stock-out without scanner/printer) and Mode B (enhanced peripheral mode)",
+    "Update T-08 field walkthrough checklist allowing N/A for scanner/dedicated printer under Mode A",
+    "Record technical on-call contact platform admin (boon) and primary doctor role with masked public git phone representation",
+    "Configure primary alert notification email to chenboon333@outlook.com",
+    "Verify run-n3-pre-pilot-gates-audit.mjs and full governance validation suites",
+    "Stop at AWAITING_VALIDATION for independent review"
+  ],
+  "not_authorized": [
+    "No signing Section 13.1 or 13.2 pilot/go-live approvals on behalf of human clinic leaders",
+    "No committing unmasked private physician mobile numbers to public git repository",
+    "No opening public ports 80/443 or modifying production DNS",
+    "No pushing to git origin or modifying production database data",
+    "No admitting real patients or using production PHI",
+    "No claiming PRODUCTION-READY or lifting GO_LIVE_WITHHELD",
+    "No implementer self-acceptance"
+  ],
+  "prerequisites": [
+    "ACI-0271 accepted (AP-027101 merged into main at e2e5faf)",
+    "run-n3-pre-pilot-gates-audit.mjs passing"
+  ],
+  "final_acceptance_gate": "HIGH: stop at AWAITING_VALIDATION for independent review before owner final acceptance."
+}

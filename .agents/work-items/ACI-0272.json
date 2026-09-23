@@ -1,0 +1,65 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0272",
+  "title": "N3 现场行动包适配（免外设纯手动出库与值守告警信息实装）",
+  "construction_phase": "PRE_PILOT_GATES",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "响应项目所有者直接裁定，在已完成 N3 试点前门禁预检脚本与行动指南构建（ACI-0271）的基础上，将现场行动包升级为双模支持（模式 A 免外设纯手动出库 vs 模式 B 可选外设增强模式），消除不切实际的硬件门槛；实装平台管理员值守通讯录并将首选告警邮箱配置为 chenboon333@outlook.com；保持主体隔离并停在 AWAITING_VALIDATION 等待独立复核。",
+  "non_goals": [
+    "不代替诊所现场人员假装完成物理设备接线或医生现场签字",
+    "不对公网开放 80/443 端口或修改生产 DNS",
+    "不向任何远程公网 Docker registry 或 git origin 执行 push",
+    "不接触真实患者数据或修改生产环境数据",
+    "不直接签署第 13.1 节试点启动包或第 13.2 节上线签字",
+    "不宣称 PRODUCTION-READY 或解除 GO_LIVE_WITHHELD",
+    "实施者不得自验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:\\Temp\\ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止代填人类医生或所有者签名",
+    "禁止将真实医生未脱敏私人手机号提交至公共 git 仓库",
+    "禁止修改业务代码",
+    "禁止开放公网 80/443 或修改生产 DNS",
+    "禁止推送到远程 git 仓库或远程镜像源",
+    "禁止解除 GO_LIVE_WITHHELD",
+    "禁止实施者自验收"
+  ],
+  "acceptance_criteria": [
+    "更新 docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md，正式支持模式 A 免外设纯手动出库与模式 B 可选增强外设双模方案",
+    "走查表 D-02~D-05 支持模式 A 标记 N/A，重点核验工作台免外设手动出库流程顺畅",
+    "值守表明确登记平台管理员（boon）技术值守，电话按脱敏格式记录，首选告警邮箱登记为 chenboon333@outlook.com",
+    "N3 预检审计脚本与全量治理门禁 100% PASS",
+    "实施者自测后停在 AWAITING_VALIDATION 等待独立复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "reviewer.independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0272-owner-field-pack-adaptation-authorization.json",
+    "integrity_sha256": "6c76410623835bf481f5a708b3989f56ea53e43e3a576478dff12d8052f59a7d"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0272.json",
+    "integrity_sha256": "1fa9c9f805ed097a97f6c0ad9afeeb199159886413cf22d802a0b38c992c711c"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0272.json",
+    "integrity_sha256": "462078c704a5b320a2f3736f690f60e878b3716e74bb2f02257d8cabc23d9f26"
+  },
+  "notes": "Implemented dual-mode equipment adaptation (Mode A manual stock dispensing without hardware devices) in docs/26, configured technical on-call lead (platform admin boon) with masked public phone, and bound primary alert email to chenboon333@outlook.com. All automated pre-pilot gate audits pass. Stopping at AWAITING_VALIDATION for independent review.",
+  "integrity_sha256": "cde3150deeeaf827c3e59c34a7664460595f9dd555220495a4761d92b4183477"
+}
