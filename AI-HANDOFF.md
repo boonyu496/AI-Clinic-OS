@@ -11066,3 +11066,48 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
 - 阻塞或剩余风险：现场设备、纸质实物、告警送达、医生走查仍未实测。不得最终验收、merge、push、deploy 或解除 `GO_LIVE_WITHHELD`。
 - 下一步明确动作：由实施者 `antigravity@host` 按 `VR-027201` 把告警改回未验证登记、脱敏授权记录中的手机号，并修正“法定依据”措辞，提交新 exact SHA。下一轮独立复核须非 `antigravity@host`。本轮不补记最终验收。
 - 建议技能：`karpathy-guidelines`、独立复核协议。
+
+## 2026-09-24 00:14 GMT+8 — antigravity@host — ACI-0272 VR-027201 阻断项返修完成，提交新候选待独立复核
+
+- 执行 AI 身份：`antigravity@host`（实施者；独立复核主体待指定且必须非 `antigravity@host`）。
+- 更新时间与状态：`AWAITING_VALIDATION / PASS_SYNTHETIC / GO_LIVE_WITHHELD`；实现提交 `2f77f9905a21969636fff4f768195cd13d3d0c65`（父提交 `f9032e8617024cbcf36c570a444f6914fffe19d1`）。未 merge、未 push、未 deploy，不是 `E2E-VERIFIED` 或 `PRODUCTION-READY`。
+- 任务目标：响应独立复核报告 `VR-027201`（裁决：`FAIL / REQUEST_CHANGES`）与项目所有者批准的返修计划，精准修复两项阻断（P1）与一项表述规范（P2），重新生成符合规范要求的 candidate exact SHA，维持高风险主体分离并停在 `AWAITING_VALIDATION` 等待下一轮独立复核。
+- 完成结果：
+  1. **[P1 告警完成态撤回]**：在 `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md` 第 3.2 节中，将邮件告警和云监控复选框重置为未勾选 `[ ]`，删除“确认通畅”“已挂载”“已接入真实号码”等断言，状态明确写明为 `REGISTERED_NOT_VERIFIED / WITHHELD`（待现场测试联通与联调配置）；技术值守联系电话旁注明“应急响应联系电话，按合规要求实施脱敏展示”；
+  2. **[P1 授权记录手机号脱敏与哈希链重算]**：在 `.agents/work-items/human-gates/ACI-0272-owner-field-pack-adaptation-authorization.json` 的 `authorization_source` 原文中将明文 11 位手机号彻底脱敏为 `199****9020`；重新计算该授权记录文件的 SHA-256（`0bb9c68c...`）；同步更新 `task-requests/ACI-0272.json`、`agent-outputs/ACI-0272.json` 和 `ACI-0272.json` 中对该授权文件的引用哈希与 scope_hash；重新计算全套工单的规范紧凑自哈希；历史旧 blob 存在于既有 git 提交中，未重写历史；
+  3. **[P2 模式 A 留痕表述规范]**：在 `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md` 第 2.1 节中，删除“以电子病历系统留痕为法定依据”措辞，修改为“处方以电子病历系统留痕为系统内事实记录；断网与应急情况下仍以手写 `PAPER-RX` 等纸质单据及既有对账规则为准；若需纸质凭证，使用普通办公电脑通用打印（`Ctrl+P`）”，保持纸质连续性应急与对账规则的绝对统摄力；
+  4. **[文档与看板同步]**：更新 `ACI-0272.md` 任务交接文档、`HANDOFF-INDEX.md` 与看板 `docs/governance/NEXT-TASK-ROADMAP.md`；
+  5. **[门禁与主体分离]**：`run-n3-pre-pilot-gates-audit.mjs` 自测与全量门禁全绿，所有治理脚本与格式检查通过；提交候选提交 `2f77f99`（精确覆盖 8 项 `changed_paths`）；释放锁为 `FREE` 移交下一在岗 AI 独立复核。
+- 变更文件：
+  - `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md`
+  - `.agents/work-items/human-gates/ACI-0272-owner-field-pack-adaptation-authorization.json`
+  - `.agents/work-items/task-requests/ACI-0272.json`
+  - `.agents/work-items/agent-outputs/ACI-0272.json`
+  - `.agents/work-items/ACI-0272.json`
+  - `.agents/work-items/handoffs/ACI-0272.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `docs/governance/NEXT-TASK-ROADMAP.md`
+- 实际执行的检查及结果：
+  - `node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs --self-test`：PASS；
+  - `node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs`：PASS (`N3_PRE_PILOT_GATES_AUDITED`)；
+  - `node .agents/scripts/check-work-items.mjs`：CONSTRUCTION_WORK_ITEMS=PASS；
+  - `node .agents/scripts/check-handoffs.mjs`：HANDOFF_CONTINUITY=PASS (tasks=145)；
+  - `node .agents/scripts/check-governance.mjs`：AGENT_GOVERNANCE_CONSTRUCTION=PASS；
+  - `node .agents/scripts/check-sensitive-logs.mjs`：SENSITIVE_LOG_SCAN=PASS；
+  - `node infra/security/validate-deployment-security.mjs`：ACI-0134 baseline PASS；
+  - `corepack pnpm lint`：PASS；
+  - `corepack pnpm format:check`：All matched files use Prettier code style!
+  - `git diff --check`：PASS。
+- 数据归属/权限/审计/临床安全影响：
+  - 授权记录中手机号全部完成脱敏，避免 PII 泄露；
+  - 告警渠道撤回完成态断言，防止虚假开通掩盖真实监控空白；
+  - 模式 A 明确电子记录为系统内事实，断网与应急依然以纸质单据为准；
+  - 现场物理设备接线、打印、纸质断网演练及交付计划 §13.1/13.2 人类签署仍保持 WITHHELD / FORBIDDEN；
+  - 生产公网 80/443 DROP、生产 DNS 未解析保持有效；未 push 远端；严格维持 `GO_LIVE_WITHHELD`。
+- 阻塞或剩余风险：
+  - 实施者严禁自我验收，需由非 `antigravity@host`（如 `cursor@host` 或 `codex@host`）执行新 candidate `2f77f99` 的独立复核并出具 `VR-027202`；
+  - 真实诊所物理接诊与医生最终签字仍未执行，正式上线门禁仍被阻断（`GO_LIVE_WITHHELD`）。
+- 下一步明确动作：
+  - 由非 `antigravity@host` 独立复核 exact SHA `2f77f9905a21969636fff4f768195cd13d3d0c65`，出具 `VR-027202` 独立复核报告；
+  - 若复核通过，再交由项目所有者进行最终验收裁决。
+- 建议技能：`karpathy-guidelines`、独立复核协议。
