@@ -1,0 +1,18 @@
+{
+  "work_item_id": "ACI-0278",
+  "correlationId": "corr-aci0278-mufjyd7u-c62feb",
+  "timestamp": "2026-09-24T13:13:36.266Z",
+  "topology": {
+    "clinicalHost": "82.156.85.60",
+    "operationsHost": "154.8.237.187"
+  },
+  "files": {
+    "01-medplum-encounter.json": "7b20f3aa83a8a2d666cecaa94953aa046f92ef92fd913fb274cbabdee49da836",
+    "02-medplum-medication-request.json": "f70f3e05a78222825f97a7a70e607ed96cb6b133e76b561606a892a755391e6e",
+    "03-medplum-medication-dispense.json": "e28d83f03a40437bb7d7ae8d1fd32872b0da8d919076bff68be42088587c6621",
+    "04-erpnext-sales-invoice.json": "9ed0fb0be9d54adf74fd9d42626a069b69183bfba3b9044814c1b4ab09dcc7d7",
+    "05-erpnext-payment-entry.json": "c025b01c6f49ffe8df2f80d8d3488c52f46063cd962a0d525bc36de3e4c4e81f",
+    "06-erpnext-stock-entry.json": "929a255d34dc4735d04a9fbe2f25f511b67477eee90d4bdc3b56cbe3265fef29",
+    "07-watermark-reconciliation.json": "4e6574f7882ef6a5842daa96e14f444a58943b0ed0e23df0aad291d7712d5816"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "resourceType": "MedicationDispense",
+  "status": "completed",
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "code": "CLINIC-DRUG",
+        "display": "处方发药"
+      }
+    ],
+    "text": "处方发药"
+  },
+  "subject": {
+    "reference": "Patient/1c3c1d88-2d62-45b8-995a-0a82b7bdf567"
+  },
+  "context": {
+    "reference": "Encounter/a749515d-2b92-4536-816d-09637cd7be41"
+  },
+  "performer": [
+    {
+      "actor": {
+        "reference": "Practitioner/02490000-0000-4000-8000-000000000001"
+      }
+    }
+  ],
+  "authorizingPrescription": [
+    {
+      "reference": "MedicationRequest/f457ab1f-880d-41da-aebf-29acd85eedb6"
+    }
+  ],
+  "whenHandedOver": "2026-09-24T13:13:10.116Z",
+  "identifier": [
+    {
+      "system": "https://ai-clinic.local/fhir/tag/idempotency",
+      "value": "idemp-disp-mufjyd7u-c62feb"
+    },
+    {
+      "system": "https://ai-clinic.local/erp/stock-entry",
+      "value": "MAT-STE-2026-00008"
+    }
+  ],
+  "meta": {
+    "tag": [
+      {
+        "system": "https://ai-clinic.local/fhir/tag/clinic-scope",
+        "code": "CLN-PROD-001:CLN-MAIN-001"
+      },
+      {
+        "system": "https://ai-clinic.local/fhir/tag/idempotency",
+        "code": "idemp-disp-mufjyd7u-c62feb"
+      }
+    ],
+    "versionId": "3935235e-d3a6-4bdc-9128-b2d33a9251ea",
+    "lastUpdated": "2026-09-24T13:13:10.121Z",
+    "author": {
+      "reference": "ClientApplication/24c6f1d7-3b8a-4197-b7f9-7b4ae1d654bd",
+      "display": "Default Super Admin Client"
+    },
+    "project": "ae8ea9aa-9443-4e72-9b7a-c9e844eba127",
+    "compartment": [
+      {
+        "reference": "Project/ae8ea9aa-9443-4e72-9b7a-c9e844eba127"
+      },
+      {
+        "reference": "Patient/1c3c1d88-2d62-45b8-995a-0a82b7bdf567"
+      }
+    ]
+  },
+  "id": "bb2c5a60-3a51-47f2-a70d-0a0563215686"
+}

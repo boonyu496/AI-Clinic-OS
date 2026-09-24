@@ -53,6 +53,15 @@ export const DEFAULT_RAW_RECEIPTS_DIR = path.join(
   "ACI-0278",
 );
 
+export const HISTORICAL_FROZEN_RAW_RECEIPTS_DIR = path.join(
+  WORKSPACE_ROOT,
+  ".agents",
+  "work-items",
+  "evidence",
+  "raw-receipts",
+  "ACI-0278-historical-run01",
+);
+
 function invariant(condition, message) {
   if (!condition) throw new Error(message);
 }
@@ -1610,7 +1619,9 @@ export function selfTest() {
   );
 
   // Probe 19: Preserve the frozen, invalid source receipts rather than editing history.
-  const frozenRawReport = verifyRawReceiptsDirectory(DEFAULT_RAW_RECEIPTS_DIR);
+  const frozenRawReport = verifyRawReceiptsDirectory(
+    HISTORICAL_FROZEN_RAW_RECEIPTS_DIR,
+  );
   invariant(
     frozenRawReport.ok === false &&
       frozenRawReport.gateStatus === "FAIL_RAW_RECEIPTS_INVALID" &&

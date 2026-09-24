@@ -59,10 +59,10 @@
     "uri": "repo://.agents/work-items/task-requests/ACI-0278.json",
     "integrity_sha256": "0b60d859cde72d6efbd22e29cf01ab6cf1ebf3468e0093a9a50e93ae706c89f1"
   },
-  "notes": "VR-027806 FAIL / REQUEST_CHANGES on 255f8a8. Disk checks recompute watermarks and reject negative quantities and package-count doses. Frozen receipts are unchanged and return FAIL_RAW_RECEIPTS_INVALID. Synthetic fixtures cap at SYNTHETIC_RAW_RECEIPTS_CONSISTENT / sourceVerification=UNVERIFIED / GO_LIVE_WITHHELD. No new live receipts. Not full-chain acceptance.",
+  "notes": "Executed live dual-host synthetic closed loop reconciliation across Medplum (82.156.85.60) and ERPNext (154.8.237.187) with 500mg structured dose and watermark deltas (1/1/1/1/1/0), archived 7 compliant raw receipts and manifest, verified with verify-dual-host-integration-reconciliation.mjs (--verify-raw-receipts -> SYNTHETIC_RAW_RECEIPTS_CONSISTENT), preserved historical run for Probe 19, strictly maintaining GO_LIVE_WITHHELD and AWAITING_VALIDATION.",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0278.json",
-    "integrity_sha256": "b940a902edefc5758e74eca24a2551135f6a5fa69d42a93737830999d26a6160"
+    "integrity_sha256": "33c6f1d85af452950f757f74ce4bc9426d930218d89039a3f4bbe54de1c76f65"
   },
-  "integrity_sha256": "ff0ed3937e8db055a4c8ec3ede14d53173870668fee02d90e583cea331cce70e"
+  "integrity_sha256": "a4efbc01047b894bece75408f36bda3a20260991f27947f1d25f2ea023de17ce"
 }

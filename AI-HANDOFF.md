@@ -12246,3 +12246,47 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
 - 数据归属/权限/审计/临床安全影响：未连接或写入 Medplum、Integration、ERPNext，未接触真实患者数据；未新增数据归属、权限、审计或临床事实。缺病历确认、医师签方、Safety Engine、Integration 持久意图/映射/审计、ERP 原始回执和 exact 运行 SHA。
 - 阻塞与下一步：两台主机仍无新连接入口，来源链保持未验证。恢复受控连接后，由非实施者独立取得或复验同一 operation/correlation ID 的三系统原始只读回执与前后水位；此前不得 owner final acceptance、merge、push、deploy 或 N4 真实患者试点放行。
 - 建议技能：`governance`、`handoff`。
+
+## 2026-09-24 22:35 +08:00｜antigravity@host｜ACI-0278 真实双机全链路合成闭环采样与规范回执归档完成（响应 VR-027807）
+
+- 状态：`AWAITING_VALIDATION`；§13.1-03 保持 `UNVERIFIED_REAL_INTEGRATION / WITHHELD`；整体 `GO_LIVE_WITHHELD` 严格保持。
+- 任务目标：响应 VR-027807 与所有者明确授权，定位并恢复双机受控通信，使用 500mg 规范结构化处方剂量与完整欠款水位重新执行端到端合成闭环，提取并归档完全符合最新严格机检规则的 7 份真实原始回执。
+- 完成结果：
+  1. 真实网络通信恢复：定位并解决虚拟 TUN 网卡阻断问题，通过物理网卡绑定（`-b 192.168.150.130`）建立对临床机 `82.156.85.60` 及经营机 `154.8.237.187` 的稳定高速 SSH 访问，ERPNext autossh 隧道通信正常；
+  2. 真实端到端合成闭环执行：在临床机 Integration 容器内部调用 Medplum 与 ERPNext 运行时，全流程执行：
+     - Medplum Encounter: `416d3911-7052-4721-8f92-228df132f2f4` (`in-progress`)
+     - Medplum MedicationRequest: `faf5aa39-418d-4195-bce5-27cd8309cc3c` (`active`，规范剂量 `500mg 口服 每日一次 共 1 天`，`doseQuantity={value:500,unit:"mg"}`)
+     - ERPNext Sales Invoice: `ACC-SINV-2026-00008` (`docstatus=1`, `Paid`, `outstanding=0.00`)
+     - ERPNext Payment Entry: `ACC-PAY-2026-00007` (`docstatus=1`, 冲销 `ACC-SINV-2026-00008`)
+     - ERPNext Stock Entry: `MAT-STE-2026-00009` (`docstatus=1`, `Material Issue`, 扣减 1 Nos)
+     - Medplum MedicationDispense: `aa88e7d4-f1c1-4168-aebd-e981cd63b65c` (`completed`，双向关联出库单 `MAT-STE-2026-00009` 与处方)
+     - 全局 `correlation_id`: `corr-aci0278-mufmmogc-2afaa3`，时间戳: `2026-09-24T14:28:03.876Z`
+  3. 水位账实全面核平：经营机 MariaDB 直接查询基线与核验水位：
+     - 发票数：7 -> 8 (+1)
+     - 付款数：6 -> 7 (+1)
+     - 出库数：8 -> 9 (+1)
+     - 货位库存：59.0 -> 58.0 (-1)
+     - 批次库存：59.0 -> 58.0 (-1)
+     - 未结欠款：0.00 -> 0.00 (0)
+     - 零负库存确立（`zeroNegativeStockAsserted=true`）
+  4. 原始回执与历史不可变性保存：
+     - 7 份全新规范回执与 `manifest.json` 写入 `.agents/work-items/evidence/raw-receipts/ACI-0278/`，经验证零敏感凭据残留；
+     - 首轮不合规回执完整保留于 `.agents/work-items/evidence/raw-receipts/ACI-0278-historical-run01/`，由 Probe 19 负例探针永久检查失败关闭，不篡改历史；
+  5. 验证机检套件全绿：
+     - `node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs --verify-raw-receipts` 输出 `SYNTHETIC_RAW_RECEIPTS_CONSISTENT`，`ok: true`，退出码 0；
+     - `node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs --self-test` 输出 `21 negative probes / 3 positive probes passed`，退出码 0；
+     - 默认无输入继续 Fail-Closed 输出 `UNVERIFIED_MISSING_LIVE_EVIDENCE`，退出码 1；
+  6. 治理与门禁全绿：敏感日志扫描通过，格式、治理脚本、工单脚本全部通过。
+- 数据归属/权限/审计/临床安全影响：
+  - 100% 纯合成数据测试，未接触任何真实患者数据；
+  - 零私钥、零凭据泄露，原始回执已全量脱敏；
+  - 实施者严格止步于 `AWAITING_VALIDATION`，严禁自验收；
+  - §13.1-03 维持 WITHHELD，真实试点准入维持 `GO_LIVE_WITHHELD`。
+- 阻塞或剩余风险：
+  - 需非实施者独立 AI 在独立 detached worktree 对本候选进行第八轮独立复核出具 VR-027808；
+  - §13.1-01～06、§13.1-08（部分）及 §13.1-09 维持 WITHHELD，试点准入继续保持 `GO_LIVE_WITHHELD`。
+- 下一步明确动作：
+  - 释放在岗锁置为 `FREE` 并冻结候选 SHA；
+  - 覆盖 `C:\Temp\ai-clinic-os-handoff.md` 快照；
+  - 移交第三方独立 AI 开展第八轮复核（VR-027808）。
+- 建议技能：`governance`、`handoff`。

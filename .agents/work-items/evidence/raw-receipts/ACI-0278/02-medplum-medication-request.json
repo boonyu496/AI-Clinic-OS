@@ -3,15 +3,15 @@
   "status": "active",
   "intent": "order",
   "subject": {
-    "reference": "Patient/1c3c1d88-2d62-45b8-995a-0a82b7bdf567"
+    "reference": "Patient/95fda6f6-fdb9-4a31-ad85-d36da2dbf76c"
   },
   "encounter": {
-    "reference": "Encounter/a749515d-2b92-4536-816d-09637cd7be41"
+    "reference": "Encounter/416d3911-7052-4721-8f92-228df132f2f4"
   },
   "requester": {
     "reference": "Practitioner/02490000-0000-4000-8000-000000000001"
   },
-  "authoredOn": "2026-09-24T13:13:09.187Z",
+  "authoredOn": "2026-09-24T14:28:02.837Z",
   "medicationCodeableConcept": {
     "coding": [
       {
@@ -23,7 +23,7 @@
   },
   "dosageInstruction": [
     {
-      "text": "500片 口服 每日一次 共 1 天 总量 1盒",
+      "text": "500mg 口服 每日一次 共 1 天",
       "route": {
         "text": "口服"
       },
@@ -31,13 +31,23 @@
         "code": {
           "text": "每日一次"
         }
-      }
+      },
+      "doseAndRate": [
+        {
+          "doseQuantity": {
+            "value": 500,
+            "unit": "mg",
+            "system": "http://unitsofmeasure.org",
+            "code": "mg"
+          }
+        }
+      ]
     }
   ],
   "identifier": [
     {
       "system": "https://ai-clinic.local/fhir/tag/idempotency",
-      "value": "idemp-rx-mufjyd7u-c62feb:0"
+      "value": "idemp-rx-mufmmogc-2afaa3:0"
     }
   ],
   "meta": {
@@ -48,11 +58,11 @@
       },
       {
         "system": "https://ai-clinic.local/fhir/tag/idempotency",
-        "code": "idemp-rx-mufjyd7u-c62feb"
+        "code": "idemp-rx-mufmmogc-2afaa3"
       }
     ],
-    "versionId": "0a4b4779-f382-4beb-8f53-3fff6ac1913d",
-    "lastUpdated": "2026-09-24T13:13:09.196Z",
+    "versionId": "6d219e45-b43e-4b1e-8ff6-5db236b999f7",
+    "lastUpdated": "2026-09-24T14:28:02.876Z",
     "author": {
       "reference": "ClientApplication/24c6f1d7-3b8a-4197-b7f9-7b4ae1d654bd",
       "display": "Default Super Admin Client"
@@ -63,9 +73,9 @@
         "reference": "Project/ae8ea9aa-9443-4e72-9b7a-c9e844eba127"
       },
       {
-        "reference": "Patient/1c3c1d88-2d62-45b8-995a-0a82b7bdf567"
+        "reference": "Patient/95fda6f6-fdb9-4a31-ad85-d36da2dbf76c"
       }
     ]
   },
-  "id": "f457ab1f-880d-41da-aebf-29acd85eedb6"
+  "id": "faf5aa39-418d-4195-bce5-27cd8309cc3c"
 }
