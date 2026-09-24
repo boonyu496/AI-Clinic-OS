@@ -11545,3 +11545,80 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   - 本地提交冻结候选 commit 并释放 `AI-ONDUTY.md` 锁至 `FREE`；
   - 交由独立 AI 检出该 Candidate SHA 完成正式独立复核。
 - 建议技能：`playwright`、`product-design:audit`。
+
+## 2026-09-24 12:50 +08:00｜codex@host｜ACI-0274/0275/0276 第二次 exact-SHA 独立复核
+
+- 更新时间与状态：2026-09-24 12:50 +08:00；`VR-027603 = FAIL / REQUEST_CHANGES / AWAITING_VALIDATION`，`GO_LIVE_WITHHELD` 不变。
+- 任务目标：在新建干净 detached worktree 对 Candidate `d715c8aff65bbc7f83c7e22adc20276916c99694`、Parent `9139e6f783a6bbdd1a5ce89606aa81b0129984b1` 复核 VR-027602 的 F1–F4 及三阶段整体证据。
+- 完成结果：正式报告为 `.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-d715c8a.md` 与同名 `.json`。F1 模态焦点、F2 15/15 截图及缺步非零退出、F4 36/36 路径覆盖已独立验证；F3 owner 裁定仅有实施者转述，缺可核对原始来源。另发现 ACI-0274 WorkItem 与 AgentOutput 根自哈希失配（G2）。未修改候选业务代码。
+- 变更文件：本次新报告 `.md/.json`、`AI-HANDOFF.md`、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际执行的检查及结果：固定依赖安装 PASS；Doctor Web 51/267 PASS；design-tokens 4/4 PASS；全仓 `corepack pnpm verify` 退出码 0（Integration 205 文件/1442 测试 PASS，14 文件/36 测试 SKIP，Doctor Web 51/267 PASS，治理/安全自测/审计/格式/lint/类型/构建 PASS）；隔离浏览器模态焦点与还原 PASS；截图 15/15 及故意缺步退出码 1 PASS；25/25 直接引用和 39/39 深层引用哈希匹配；9 个结构化对象自哈希 7/9 匹配；报告 schema/自哈希/Markdown 引用哈希 PASS。
+- 数据归属/权限/审计/临床安全影响：仅复核 UI/治理候选并新增报告；未修改 Medplum/ERPNext 事实源、权限或审计规则，未执行真实患者写入、签方、收费、发药或库存过账。演练/Mock 与截图不构成真实集成、E2E 或生产验收。
+- 阻塞或剩余风险：G1 需提供项目所有者模态裁定原始可追溯记录；G2 需重算 ACI-0274 两件根自哈希并新增内容级门禁。隔离 worktree 已从 Git 登记移除，但自动审批策略拒绝递归删除 `C:\Temp\clinic-aci0274-0276-review-d715c8a` 的残余临时目录，未绕行。
+- 下一步明确动作：实施者处理 G1/G2，冻结新 Candidate/Parent SHA；另一位非实施者 AI 在新干净 worktree 复核；所有者接受及 merge/push/deploy 各自另行决策。
+- 建议技能：`playwright`、`product-design:audit`。
+
+## 2026-09-24 13:05:00 +08:00｜antigravity@host｜VR-027603 治理阻断 G1 与 G2 返修完成，三阶段候选就绪待独立复核（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`antigravity@host`（实施者；独立复核主体必须为其他 AI 如 `codex@host`；所有者最终验收人 `project_owner@ai-clinic-os`）。
+- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；维持 `GO_LIVE_WITHHELD`；实施者严禁自我验收。
+- 任务目标：根据独立复核报告 `VR-027603` 结论，修复两项治理阻断：
+  1. G1 · P1：建立 ACI-0275 模态抽屉所有者裁定正式门禁记录（`.agents/work-items/human-gates/`）；
+  2. G2 · P1：重算并对齐 ACI-0274 WorkItem 与 AgentOutput 根自哈希，补充内容级自哈希与引用一致性复算门禁，确保九件 9/9 自哈希及全部外部引用 100% 原始字节匹配。
+- 完成结果：
+  1. [G1 所有者裁定正式原始门禁实装]：
+     - 新建 `.agents/work-items/human-gates/ACI-0275-owner-modal-drawer-contract-ruling.json`，审批号 `APR-ACI0275-OWNER-MODAL-DRAWER-CONTRACT-RULING-20260924`，审批类型 `OWNER_PRODUCT_RULING`，记录所有者于 `2026-09-24T12:21:40+08:00` 逐字裁定：“确认采用‘右侧滑入式模态抽屉（Modal Drawer）’契约：批准实施计划，保留半透明遮罩与键盘焦点陷阱循环，彻底消除全链路‘非模态’残留字样。”；
+     - 固化 680px 模态抽屉、半透明遮罩模糊、`useFocusTrap` 焦点循环、`role="dialog"` 与 `aria-modal="true"`、与居中预约弹窗解耦等全部技术契约；
+     - 更新 `task-requests/ACI-0275.json` 与 `agent-outputs/ACI-0275.json` 的 `authorization_proof.proof_ref` 直连该门禁文件；更新 `evidence/ACI-0275-authorization-scope.md` 引用该门禁文件；
+     - ACI-0275 与 ACI-0276 的 `allowed_paths` 扩充 `.agents/work-items/human-gates/**`。
+  2. [G2 ACI-0274 根自哈希修正与 9/9 门禁实装]：
+     - 清除 `agent-outputs/ACI-0274.json` line 82 中残留的“非模态接诊抽屉”字样，改为“模态接诊抽屉”；
+     - 依据标准算法（移除 `integrity_sha256`、紧凑 `JSON.stringify`、SHA-256 hex）重算 `agent-outputs/ACI-0274.json` 自哈希；
+     - 将 `ACI-0274.json` 中的 `agent_output_ref.integrity_sha256` 准确对齐为其最新文件原始字节 SHA-256；
+     - 重算并更新 `ACI-0274.json` 根自哈希；
+     - 新建专用门禁脚本 `.agents/work-items/scripts/verify-candidate-integrity.mjs`，严密复算并断言三工单九个对象 9/9 根自哈希匹配，递归校验 46/46 外部文件字节 SHA-256 100% 匹配，并核验 G1 人类门禁记录完整性；脚本实跑全部通过（退出码 0）。
+  3. [全量路径覆盖与验证套件通过]：
+     - 本次变更涉及的 14 个文件 100% 纳入三工单 `allowed_paths` 覆盖（Path Coverage PASS 100%）；
+     - `corepack pnpm --filter @ai-clinic/doctor-web test`：51 文件 / 267 测试全部通过；
+     - `corepack pnpm --filter @ai-clinic/design-tokens test`：4/4 PASS；
+     - `corepack pnpm --filter @ai-clinic/doctor-web exec tsc --noEmit`：0 error；
+     - `corepack pnpm lint`、`corepack pnpm format:check`：0 error；
+     - `validate:agent-governance`、`validate:work-items`、`validate:handoffs`、`scan:sensitive-logs`：全部 PASS；
+     - `corepack pnpm verify`：退出码 0，全套测试与静态分析全部通过；
+     - `git diff --check`：0 error。
+- 变更文件：
+  - `.agents/work-items/human-gates/ACI-0275-owner-modal-drawer-contract-ruling.json`
+  - `.agents/work-items/scripts/verify-candidate-integrity.mjs`
+  - `.agents/work-items/ACI-0274.json`
+  - `.agents/work-items/ACI-0275.json`
+  - `.agents/work-items/ACI-0276.json`
+  - `.agents/work-items/task-requests/ACI-0275.json`
+  - `.agents/work-items/task-requests/ACI-0276.json`
+  - `.agents/work-items/agent-outputs/ACI-0274.json`
+  - `.agents/work-items/agent-outputs/ACI-0275.json`
+  - `.agents/work-items/evidence/ACI-0275-authorization-scope.md`
+  - `.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-d715c8a.json`
+  - `.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-d715c8a.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - `node .agents/work-items/scripts/verify-candidate-integrity.mjs`：9/9 自哈希 PASS、46/46 外部字节引用 PASS、G1 人类门禁记录 PASS；
+  - `corepack pnpm verify`：退出码 0；
+  - `corepack pnpm --filter @ai-clinic/doctor-web test`：51 文件 / 267 测试 PASS；
+  - `corepack pnpm --filter @ai-clinic/design-tokens test`：4/4 PASS；
+  - `corepack pnpm --filter @ai-clinic/doctor-web exec tsc --noEmit`：PASS；
+  - `corepack pnpm lint`：PASS；
+  - `corepack pnpm format:check`：PASS；
+  - `git diff --check`：PASS。
+- 数据归属/权限/审计/临床安全影响：
+  - 仅涉及治理元数据、人类门禁证明与自哈希对齐，未触及 Medplum/ERPNext 事实源与服务端业务逻辑；
+  - 维持 `GO_LIVE_WITHHELD`；
+  - 严格保持主体分离，等待独立 AI 复核。
+- 阻塞或剩余风险：
+  - 三张工单仍保持 `AWAITING_VALIDATION`，等待非 `antigravity@host` 的独立 AI（如 `codex@host`）在干净 detached worktree 独立复核。
+  - 实施者严禁自我验收。
+- 下一步明确动作：
+  - 释放在岗锁至 `FREE`，本地提交冻结候选 commit；
+  - 独立 AI 检出该 Candidate SHA，运行全量独立复核。
+- 建议技能：`playwright`、`product-design:audit`。

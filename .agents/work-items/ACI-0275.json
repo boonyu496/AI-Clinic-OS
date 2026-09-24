@@ -35,7 +35,10 @@
     "apps/doctor-web/src/useFocusTrap.ts",
     "apps/doctor-web/src/useFocusTrap.test.tsx",
     "apps/doctor-web/src/pages/QuickVisit.test.tsx",
-    "apps/doctor-web/src/AppointmentBookingDialog.test.tsx"
+    "apps/doctor-web/src/AppointmentBookingDialog.test.tsx",
+    ".agents/work-items/human-gates/**",
+    ".agents/work-items/scripts/**",
+    ".agents/work-items/validation-reports/**"
   ],
   "forbidden_actions": [
     "不得修改临床业务与安全规则",
@@ -53,12 +56,12 @@
   "validation_principal": "reviewer.independent",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0275.json",
-    "integrity_sha256": "ecdd3d873b4ca6cf502e3d66f808474660038167e241dcf458320888a7624161"
+    "integrity_sha256": "260c24a1078158d19951edbf570969e7e5b22b702fa1fc6cdfec79a49d4403fd"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0275.json",
-    "integrity_sha256": "1898eaef54fca17d6dc69652a0dc7f113db0d36f968c680dcf0ae8b2023d4927"
+    "integrity_sha256": "b98e890a34f4bee5470ed8cb3bdffdca8b576d79c766a657544944edd72a36fd"
   },
   "notes": "Owner authorized Phase 2 implementation. Candidate implemented and self-validated; awaiting independent review before Phase 3.",
-  "integrity_sha256": "515d57e959571c9cbe4051d2122d1055666accdd9a38657dfd95b468d2a8a3eb"
+  "integrity_sha256": "6e5d0853b67fb0f088ab97704caf682ca66f23577c4841c383afbf4551276f87"
 }

@@ -19,15 +19,15 @@
     "authorization_proof": {
       "proof_ref": {
         "kind": "decision",
-        "uri": "repo://.agents/work-items/evidence/ACI-0275-authorization-scope.md",
-        "integrity_sha256": "d30d004c7b18c7655b2a012c36384c957264fce1ee069e34dfef197d1ac25a2d",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0275-owner-modal-drawer-contract-ruling.json",
+        "integrity_sha256": "6f0151a99ced7d8d81cc9d17175bba3521832a1b9fe5caa4587004fd7cf2eaf0",
         "classification": "NO_PATIENT_DATA",
-        "note": "Owner authorized Phase 2: Core Clinic Calm Intelligent Cockpit (Epic persistent safety storyboard, modal Quick Visit drawer, TypeSafe Jev system one micro-interactions)."
+        "note": "Owner product ruling adopting 680px right-sliding Modal Drawer contract for ACI-0275 Quick Visit (APR-ACI0275-OWNER-MODAL-DRAWER-CONTRACT-RULING-20260924)."
       },
       "issuer": "project_owner@ai-clinic-os",
       "policy_version": "2.0.0",
       "expires_at": "2026-12-31T00:00:00Z",
-      "scope_hash": "d30d004c7b18c7655b2a012c36384c957264fce1ee069e34dfef197d1ac25a2d"
+      "scope_hash": "6f0151a99ced7d8d81cc9d17175bba3521832a1b9fe5caa4587004fd7cf2eaf0"
     }
   },
   "evidence": [
@@ -106,25 +106,25 @@
     "implementation_principal_ref": {
       "kind": "decision",
       "uri": "repo://.agents/work-items/evidence/ACI-0275-authorization-scope.md",
-      "integrity_sha256": "d30d004c7b18c7655b2a012c36384c957264fce1ee069e34dfef197d1ac25a2d",
+      "integrity_sha256": "f1338b50a1139e96945313d202d7113157aa5e923da103bf649321563d20a058",
       "classification": "NO_PATIENT_DATA",
       "note": "Owner authorized Phase 2: Core Clinic Calm Intelligent Cockpit (Epic persistent safety storyboard, modal Quick Visit drawer, TypeSafe Jev system one micro-interactions)."
     },
     "validation_principal_ref": {
       "kind": "decision",
       "uri": "repo://.agents/work-items/evidence/ACI-0275-authorization-scope.md",
-      "integrity_sha256": "d30d004c7b18c7655b2a012c36384c957264fce1ee069e34dfef197d1ac25a2d",
+      "integrity_sha256": "f1338b50a1139e96945313d202d7113157aa5e923da103bf649321563d20a058",
       "classification": "NO_PATIENT_DATA",
       "note": "Owner authorized Phase 2: Core Clinic Calm Intelligent Cockpit (Epic persistent safety storyboard, modal Quick Visit drawer, TypeSafe Jev system one micro-interactions)."
     },
     "approval_principal_ref": {
       "kind": "decision",
-      "uri": "repo://.agents/work-items/evidence/ACI-0275-authorization-scope.md",
-      "integrity_sha256": "d30d004c7b18c7655b2a012c36384c957264fce1ee069e34dfef197d1ac25a2d",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0275-owner-modal-drawer-contract-ruling.json",
+      "integrity_sha256": "6f0151a99ced7d8d81cc9d17175bba3521832a1b9fe5caa4587004fd7cf2eaf0",
       "classification": "NO_PATIENT_DATA",
-      "note": "Owner authorized Phase 2: Core Clinic Calm Intelligent Cockpit (Epic persistent safety storyboard, modal Quick Visit drawer, TypeSafe Jev system one micro-interactions)."
+      "note": "Owner product ruling adopting 680px right-sliding Modal Drawer contract for ACI-0275 Quick Visit (APR-ACI0275-OWNER-MODAL-DRAWER-CONTRACT-RULING-20260924)."
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "c9b1dcd39b98502d1c0c55e9570ced0dd40c853c5a984ca2c4677d114042e075"
+  "integrity_sha256": "f868cb5c27d20a6e32a844c0f406544042e92fbfc3b4da85877c0bfb09b2c16f"
 }

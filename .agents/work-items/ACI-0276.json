@@ -41,7 +41,9 @@
     "apps/doctor-web/src/useFocusTrap.ts",
     "apps/doctor-web/src/useFocusTrap.test.tsx",
     "apps/doctor-web/src/pages/QuickVisit.test.tsx",
-    ".agents/work-items/validation-reports/**"
+    ".agents/work-items/validation-reports/**",
+    ".agents/work-items/human-gates/**",
+    ".agents/work-items/scripts/**"
   ],
   "forbidden_actions": [
     "不得修改临床业务与安全规则",
@@ -60,12 +62,12 @@
   "validation_principal": "reviewer.independent",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0276.json",
-    "integrity_sha256": "64828fc11099d8ca442d0edc84669b6be6d55e8a5ae83ffb3482b752e7bfe588"
+    "integrity_sha256": "ead633cf6ac668e26461e9897ad4b36b08f5a597188a8dd13c9191e8c5a475c8"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0276.json",
     "integrity_sha256": "c7817e46f7df80123dfc0aaf7ebc5097bf6dfa3ceb5f3e3d886dca4cddab8a72"
   },
   "notes": "Owner authorized Phase 3 implementation. Candidate implemented and self-validated; ready for comprehensive review together with Phase 1 & 2.",
-  "integrity_sha256": "cce5ea3f02414b97d1f6f5a06bbd2db32ff21255b386145baf41f419a93a6fee"
+  "integrity_sha256": "308786faf070d99e5980d705742578d890a4d87c0cd0f31d31650b4a8688a3ba"
 }

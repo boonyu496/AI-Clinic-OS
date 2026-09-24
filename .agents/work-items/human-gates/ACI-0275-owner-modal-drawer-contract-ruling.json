@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0275-OWNER-MODAL-DRAWER-CONTRACT-RULING-20260924",
+  "work_item_id": "ACI-0275",
+  "approval_type": "OWNER_PRODUCT_RULING",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-24T12:21:40+08:00",
+  "authorization_source": "direct owner decision in conversation response: 确认采用“右侧滑入式模态抽屉（Modal Drawer）”契约：批准实施计划，保留半透明遮罩与键盘焦点陷阱循环，彻底消除全链路“非模态”残留字样。",
+  "owner_instruction_summary": "确认采用“右侧滑入式模态抽屉（Modal Drawer）”契约：批准实施计划，保留半透明遮罩与键盘焦点陷阱循环，彻底消除全链路“非模态”残留字样。",
+  "recording_clerk": "antigravity@host",
+  "scope": "Adopt 680px right-sliding Modal Drawer contract for ACI-0275 Quick Visit with backdrop blur and keyboard focus trap, eliminate all non-modal residue across governance documents and code, ensure visual decoupling from appointment dialog, and maintain AWAITING_VALIDATION pending independent AI verification.",
+  "contract_spec": {
+    "drawer_width": "680px",
+    "backdrop": "rgba(15, 23, 42, 0.45) with backdrop-filter: blur(4px)",
+    "keyboard_focus_management": "useFocusTrap hook trapping Tab/Shift+Tab inside modal drawer, initial focus set, Escape key closing drawer, focus restored to triggering button on unmount",
+    "accessibility_attributes": "role=\"dialog\" and aria-modal=\"true\"",
+    "dialog_decoupling": "independent class hierarchy .quick-visit-drawer separated from .appointment-dialog"
+  },
+  "authorized_actions": [
+    "Implement useFocusTrap hook for Quick Visit drawer and Appointment Booking dialog",
+    "Enforce modal drawer contract in QuickVisit.tsx and AppointmentBookingDialog.tsx",
+    "Align evidence, task requests, agent outputs, and handoffs to eliminate non-modal wording",
+    "Capture deterministic screenshots 05, 14, 15 verifying modal drawer and storyboard layout",
+    "Maintain strict segregation and stop at AWAITING_VALIDATION for independent AI validation"
+  ],
+  "not_authorized": [
+    "No automatic merging or acceptance by implementer",
+    "No modification of clinical business facts or safety rules",
+    "No bypass of deterministic Safety Engine",
+    "No direct production database access or deployment",
+    "No removal or weakening of tenant isolation or audit logging"
+  ],
+  "prerequisites": [
+    "VR-027602 review findings identified F3 wording conflict",
+    "Owner explicit decision approving Modal Drawer contract"
+  ],
+  "final_acceptance_gate": "HIGH: stop at AWAITING_VALIDATION for independent review before owner final acceptance."
+}

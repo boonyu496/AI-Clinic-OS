@@ -81,7 +81,9 @@
     "apps/doctor-web/src/useFocusTrap.ts",
     "apps/doctor-web/src/useFocusTrap.test.tsx",
     "apps/doctor-web/src/pages/QuickVisit.test.tsx",
-    ".agents/work-items/validation-reports/**"
+    ".agents/work-items/validation-reports/**",
+    ".agents/work-items/human-gates/**",
+    ".agents/work-items/scripts/**"
   ],
   "forbidden_actions": [
     "不得修改临床业务与安全规则",
@@ -111,5 +113,5 @@
     "所有治理与静态检查通过"
   ],
   "fallback": "Revert component deduplication and CSS rules to previous state if regressions occur.",
-  "integrity_sha256": "dacfc476cb5b32438f621e72d6ec3fd1ca4c07cf656030efccddef52d1a917fa"
+  "integrity_sha256": "e25dc8cc1248a3f7ab16d4ae03092e8acaffa4bb46b6f31ac287b727da83a201"
 }

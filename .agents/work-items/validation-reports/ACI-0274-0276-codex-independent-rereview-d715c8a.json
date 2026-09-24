@@ -1,0 +1,166 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027603",
+  "work_item_id": "ACI-0276",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "d715c8aff65bbc7f83c7e22adc20276916c99694 (parent 9139e6f783a6bbdd1a5ce89606aa81b0129984b1; combined ACI-0274/0275/0276)",
+  "commands": [
+    "detached exact Candidate/Parent and git diff --check",
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm --filter @ai-clinic/doctor-web test (51 files, 267 tests)",
+    "corepack pnpm --filter @ai-clinic/design-tokens test (4 tests)",
+    "corepack pnpm typecheck; corepack pnpm lint; corepack pnpm format:check",
+    "corepack pnpm validate:agent-governance; validate:work-items; validate:handoffs; scan:sensitive-logs",
+    "corepack pnpm --filter @ai-clinic/doctor-web build",
+    "corepack pnpm verify (full synthetic and static gate)",
+    "independent 15/15 screenshot probe and missing-step negative probe",
+    "independent browser modal keyboard focus probe",
+    "source reference raw-byte hashes 25/25 and deep references 39/39",
+    "ACI-0274 WorkItem/AgentOutput root self-hash content verification",
+    "owner modal decision primary-source verification",
+    "real OIDC/Medplum/ERPNext integration and production E2E"
+  ],
+  "results": [
+    {
+      "command": "detached exact Candidate/Parent and git diff --check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-d715c8a.md",
+        "integrity_sha256": "6feecec965120284c8df647ecc062cdd2edf14c35ca65c3a16599856e503e6d0"
+      }
+    },
+    {
+      "command": "corepack pnpm install --frozen-lockfile",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-d715c8a.md",
+        "integrity_sha256": "6feecec965120284c8df647ecc062cdd2edf14c35ca65c3a16599856e503e6d0"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web test (51 files, 267 tests)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-d715c8a.md",
+        "integrity_sha256": "6feecec965120284c8df647ecc062cdd2edf14c35ca65c3a16599856e503e6d0"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/design-tokens test (4 tests)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-d715c8a.md",
+        "integrity_sha256": "6feecec965120284c8df647ecc062cdd2edf14c35ca65c3a16599856e503e6d0"
+      }
+    },
+    {
+      "command": "corepack pnpm typecheck; corepack pnpm lint; corepack pnpm format:check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-d715c8a.md",
+        "integrity_sha256": "6feecec965120284c8df647ecc062cdd2edf14c35ca65c3a16599856e503e6d0"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:agent-governance; validate:work-items; validate:handoffs; scan:sensitive-logs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-d715c8a.md",
+        "integrity_sha256": "6feecec965120284c8df647ecc062cdd2edf14c35ca65c3a16599856e503e6d0"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web build",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-d715c8a.md",
+        "integrity_sha256": "6feecec965120284c8df647ecc062cdd2edf14c35ca65c3a16599856e503e6d0"
+      }
+    },
+    {
+      "command": "corepack pnpm verify (full synthetic and static gate)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-d715c8a.md",
+        "integrity_sha256": "6feecec965120284c8df647ecc062cdd2edf14c35ca65c3a16599856e503e6d0"
+      }
+    },
+    {
+      "command": "independent 15/15 screenshot probe and missing-step negative probe",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-d715c8a.md",
+        "integrity_sha256": "6feecec965120284c8df647ecc062cdd2edf14c35ca65c3a16599856e503e6d0"
+      }
+    },
+    {
+      "command": "independent browser modal keyboard focus probe",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-d715c8a.md",
+        "integrity_sha256": "6feecec965120284c8df647ecc062cdd2edf14c35ca65c3a16599856e503e6d0"
+      }
+    },
+    {
+      "command": "source reference raw-byte hashes 25/25 and deep references 39/39",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-d715c8a.md",
+        "integrity_sha256": "6feecec965120284c8df647ecc062cdd2edf14c35ca65c3a16599856e503e6d0"
+      }
+    },
+    {
+      "command": "ACI-0274 WorkItem/AgentOutput root self-hash content verification",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-d715c8a.md",
+        "integrity_sha256": "6feecec965120284c8df647ecc062cdd2edf14c35ca65c3a16599856e503e6d0"
+      }
+    },
+    {
+      "command": "owner modal decision primary-source verification",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-d715c8a.md",
+        "integrity_sha256": "6feecec965120284c8df647ecc062cdd2edf14c35ca65c3a16599856e503e6d0"
+      }
+    },
+    {
+      "command": "real OIDC/Medplum/ERPNext integration and production E2E",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-d715c8a.md",
+        "integrity_sha256": "6feecec965120284c8df647ecc062cdd2edf14c35ca65c3a16599856e503e6d0"
+      }
+    }
+  ],
+  "coverage": [
+    "ACI-0274/0275/0276 exact SHA and 36 changed paths",
+    "VR-027602 F1-F4 repair verification",
+    "51-file Doctor Web and 205-file Integration test suites",
+    "15 committed screenshots and isolated fresh recapture",
+    "Root object self-hashes and owner authorization provenance"
+  ],
+  "unverified_items": [
+    "Owner modal decision primary record is not present in the candidate",
+    "Two ACI-0274 root self-hashes do not match current JSON content",
+    "Real OIDC, Medplum, ERPNext, PostgreSQL and production E2E"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-d715c8a.md",
+      "integrity_sha256": "6feecec965120284c8df647ecc062cdd2edf14c35ca65c3a16599856e503e6d0"
+    }
+  ],
+  "integrity_sha256": "45eedb15717a041cfd0aa772e9529eb11b91b5ecb7fc44c5cfff636a2253cea8"
+}

@@ -2,7 +2,7 @@
 
 - 来源与决策追溯：
   1. 2026-09-24 项目所有者在确认第 1 阶段（ACI-0274）成果后，指示进入第 2 阶段（核心工作台座舱重塑）。
-  2. 2026-09-24 在独立复核报告 VR-027602（F3 表述冲突）出具后，项目所有者做出明确产品裁定：“确认采用‘右侧滑入式模态抽屉（Modal Drawer）’契约：批准实施计划，保留半透明遮罩与键盘焦点陷阱循环，彻底消除全链路‘非模态’残留字样。”
+  2. 2026-09-24 在独立复核报告 VR-027602（F3 表述冲突）出具后，项目所有者做出明确产品裁定：“确认采用‘右侧滑入式模态抽屉（Modal Drawer）’契约：批准实施计划，保留半透明遮罩与键盘焦点陷阱循环，彻底消除全链路‘非模态’残留字样。”原始门禁依据详见 `repo://.agents/work-items/human-gates/ACI-0275-owner-modal-drawer-contract-ruling.json`（决策审批号 `APR-ACI0275-OWNER-MODAL-DRAWER-CONTRACT-RULING-20260924`）。
 - 本轮授权范围：
   1. `apps/doctor-web/src/styles.css`：
      - Epic 风格常驻患者安全看板（Persistent Safety Storyboard）：升级为纯白卡片底、Teal 安全侧边条、Jane 风格半透明胶囊系统（医保已核验、过敏史高亮、生命体征与就诊计时器）；

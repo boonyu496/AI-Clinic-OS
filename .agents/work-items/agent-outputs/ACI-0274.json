@@ -79,7 +79,7 @@
     "ClinicCalmDesignTokens@ACI-0274",
     "WorkspaceChromeResponsiveStyles@ACI-0274"
   ],
-  "risk_and_fallback": "第 2 阶段（常驻患者看板与非模态接诊抽屉）及后续 UI 变更需在独立复核与所有者明确指令后开展；若出现回归，可通过恢复 CSS 令牌和规则回退。",
+  "risk_and_fallback": "第 2 阶段（常驻患者看板与模态接诊抽屉）及后续 UI 变更需在独立复核与所有者明确指令后开展；若出现回归，可通过恢复 CSS 令牌和规则回退。",
   "handoff": {
     "next_agents": [
       "verification-release"
@@ -120,5 +120,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "7f6d1829cb769d1e6b605af2984ff0431d842d0ffe130da0f7f723f5cb5b2896"
+  "integrity_sha256": "a22ff28f80ee91d857a071a2dbd080edc78351091a7a22aaad6e9157bd3843fd"
 }

@@ -52,8 +52,8 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0274.json",
-    "integrity_sha256": "51e2eecd9d0e1ac762a98dc0182afedb4416b9ceced87ec8aec4eb2aa81b4a5a"
+    "integrity_sha256": "74f5a38ac0e285982b0a2d7f5293145733cec4e25b3edacac77abd7663425e55"
   },
   "notes": "Owner authorized Phase 1 implementation. Candidate implemented and self-validated; awaiting independent review before Phase 2.",
-  "integrity_sha256": "d48772f1e2f46da8ee86830ecb183b3740bc000e18f0a5485378cb1de99c731e"
+  "integrity_sha256": "108a017ecfdbeb48b39d8b18a0da7fffad0751a3e68b01eb714cb8430135ec63"
 }
