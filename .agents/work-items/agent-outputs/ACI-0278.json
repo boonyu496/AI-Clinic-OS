@@ -34,7 +34,7 @@
     {
       "kind": "evidence_receipt",
       "uri": "repo://.agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
-      "integrity_sha256": "dbf6fcaeb814d05ac70b2568ef7f001052720e06f0d0fe564681b338de29d49c"
+      "integrity_sha256": "1c934a53a8c9d64d129c66dcf9fbff1d9b48719eaee7166e0f66702ab94d0ec8"
     },
     {
       "kind": "evidence_receipt",
@@ -57,15 +57,15 @@
       }
     ]
   },
-  "summary": "Executed live dual-host synthetic closed loop via official Integration HTTP endpoints (/v1/...) with physician MFA credentials on Clinical Host 82.156.85.60 and Operations Host 154.8.237.187. Verified complete clinical confirmation (SOAP note draft confirmed to Rev 0 in Integration Postgres + DocumentReference in Medplum), explicit physician prescription sign-off with 500mg structured dose and Safety Engine ABSTAINED audit trail, billing charge posted to ERP Sales Invoice ACC-SINV-2026-00015 (Paid), payment posted to ACC-PAY-2026-00014, dispense verification (FEFO batch SYN-BATCH-20260920), stock deducted via ERP Material Issue MAT-STE-2026-00011, and Medplum MedicationDispense. Reconciled watermarks (baseline 14/13/10/57/57/0 -> final 15/14/11/56/56/0, deltas +1/+1/+1/-1/-1/0) with zero negative stock. Same-operation idempotency replays and failure-blocking probes verified. Captured running OCI image revisions (Integration 8a94193048b9@sha256:58da48d316d9... and ERPNext 60ee5e637adf@sha256:8e5fdae51b16...). Archived raw receipts and Integration Postgres records in raw-receipts/ACI-0278/, verified via verify-dual-host-integration-reconciliation.mjs --verify-raw-receipts (SYNTHETIC_RAW_RECEIPTS_CONSISTENT) and --self-test (21 negative / 3 positive probes pass). Fixed G1 changed_paths discrepancy. ACI-0278 remains AWAITING_VALIDATION, §13.1-03 and pilot remain WITHHELD.",
+  "summary": "Executed Round 10 controlled remediation responding to VR-027809 findings: (F1) Upgraded verify-dual-host-integration-reconciliation.mjs to fail closed on tampering of any of the 12 receipt files with byte SHA-256 and structural cross-reference checks, adding negative probes 25-29 (26 negative / 3 positive probes pass); (F2) Aligned idempotency keys to actual live execution key idemp-0278-356739-*, archived raw 409 failure-blocking receipts 08 and 09 with delta 0 / negativeStockPrevented / forgedBatchRejected audit invariants, and archived summary receipt 10 for all 5 same-operation replays; (G1) Corrected DocumentReference ID to 3ad37aeb-c3ff-4456-b232-1f9ca0c992a6 and dispense verification to SELF_DISPENSE_VERIFIED in evidence doc; synchronized governance hashes with exact 11 changed_paths. ACI-0278 strictly remains AWAITING_VALIDATION; §13.1-03 and pilot remain WITHHELD.",
   "deliverables": [
     {
       "path": ".agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
-      "description": "Evidence document recording live dual-host closed loop execution, raw receipt hashes, and watermark delta reconciliation"
+      "description": "Evidence document recording live dual-host closed loop execution, aligned idempotency keys (idemp-0278-356739-*), 409 failure blocking responses, and watermark delta reconciliation"
     },
     {
       "path": ".agents/work-items/evidence/raw-receipts/ACI-0278/",
-      "description": "Directory of 7 compliant raw JSON receipts, 2 additional evidence files, and manifest from live Medplum and ERPNext test execution"
+      "description": "Directory of 10 compliant raw JSON receipts, 2 system record snapshots (DocumentReference & Integration Postgres 8 tables), and manifest from live dual-host execution"
     },
     {
       "path": ".agents/work-items/evidence/raw-receipts/ACI-0278-historical-run01/",
@@ -73,26 +73,21 @@
     },
     {
       "path": "infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs",
-      "description": "Dual-host verification script with verifyRawReceiptsDirectory, --verify-raw-receipts CLI mode, 21 adversarial negative probes, and fail-closed zero input"
+      "description": "Dual-host verification script with fail-closed checks across all 12 receipt files, 26 adversarial negative probes, and --verify-raw-receipts CLI mode"
     }
   ],
   "changed_paths": [
     ".agents/work-items/ACI-0278.json",
     ".agents/work-items/agent-outputs/ACI-0278.json",
     ".agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/01-medplum-encounter.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/02-medplum-medication-request.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/03-medplum-medication-dispense.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/04-erpnext-sales-invoice.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/05-erpnext-payment-entry.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/06-erpnext-stock-entry.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/07-watermark-reconciliation.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/integration-postgres-records.json",
+    ".agents/work-items/evidence/raw-receipts/ACI-0278/08-failure-probe-over-deduction-blocked.json",
+    ".agents/work-items/evidence/raw-receipts/ACI-0278/09-failure-probe-forged-batch-blocked.json",
+    ".agents/work-items/evidence/raw-receipts/ACI-0278/10-idempotency-replay-summary.json",
     ".agents/work-items/evidence/raw-receipts/ACI-0278/manifest.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/medplum-document-reference.json",
     ".agents/work-items/handoffs/ACI-0278.md",
     ".agents/work-items/handoffs/HANDOFF-INDEX.md",
-    "AI-HANDOFF.md"
+    "AI-HANDOFF.md",
+    "infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs"
   ],
-  "integrity_sha256": "0753eec1ac41bd21b7e182bcf55e76db1ab77d8340f70803f87d4f42bd14b8c4"
+  "integrity_sha256": "304367589b11d3b8872ec41bfc3d421d8ac4f4d8b604d15214a202b0e283ba5c"
 }

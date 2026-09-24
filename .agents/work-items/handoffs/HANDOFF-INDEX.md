@@ -9,7 +9,7 @@
 
 ## 当前未关闭 WorkItem
 
-| ACI-0278 | AWAITING_VALIDATION | antigravity@host 已完成 VR-027808 阻断项（F1/F2/G1）受控返修：正式 Integration 接口 + 执业医师凭据执行合成闭环，补齐病历确认、医师签方与 Safety Engine 留痕、三系统全量持久记录与 7 份原始回执/manifest（SYNTHETIC_RAW_RECEIPTS_CONSISTENT）；同笔单据幂等与异常阻断通过；修正 AgentOutput changed_paths 与 exact commit 16 项对齐；§13.1-03 保持 UNVERIFIED_REAL_INTEGRATION / WITHHELD，试点保持 GO_LIVE_WITHHELD，待第九轮独立复核 VR-027809。 |
+| ACI-0278 | AWAITING_VALIDATION | Round 10 已针对性完成 VR-027809 阻断项修复：验证器升级全 12 份文件 SHA-256 与结构/跨系统关联强校验及 26 项对抗负例（F1）、对齐实际执行幂等键 idemp-0278-356739-* 并归档 08/09 阻断原件与 10 重放汇总（F2）、对齐 DocumentReference ID 与自核自调核验类型（G1）。§13.1-03 保持 UNVERIFIED_REAL_INTEGRATION / WITHHELD，试点 GO_LIVE_WITHHELD。 |
 | ACI-0277 | ACCEPTED | VR-027704 独立复核 PASS（状态逐项对齐，docs/26 与 SECTION-13-1 一致）；项目所有者正式下达最终验收（AP-027701）。真实试点保持 GO_LIVE_WITHHELD。 |
 | ACI-0276 | ACCEPTED | VR-027604 exact SHA fa393d4 独立复核 CONDITIONAL_PASS，项目所有者本轮直接授权验收并核认模态契约（AP-027601）；本地 main 已含候选。服务器部署目标与连通性待确认；GO_LIVE_WITHHELD。 |
 | ACI-0275 | ACCEPTED | VR-027604 exact SHA fa393d4 独立复核 CONDITIONAL_PASS，项目所有者本轮直接授权验收并核认模态契约（AP-027501）；本地 main 已含候选。服务器部署目标与连通性待确认；GO_LIVE_WITHHELD。 |

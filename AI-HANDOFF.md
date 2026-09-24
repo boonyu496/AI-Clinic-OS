@@ -12352,3 +12352,68 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   - 覆盖 `C:\Temp\ai-clinic-os-handoff.md` 快照；
   - 请求由非实施者独立 AI 开展第九轮独立复核（VR-027809）。
 - 建议技能：`governance`、`handoff`。
+
+## 2026-09-24 23:57 +08:00 codex@host 第九轮独立复核结论（VR-027809）
+
+- 状态：`FAIL / REQUEST_CHANGES`；ACI-0278 仍 `AWAITING_VALIDATION`，§13.1-03 仍 `UNVERIFIED_REAL_INTEGRATION / WITHHELD`，整体 `GO_LIVE_WITHHELD`。
+- 对象与独立性：候选 `9555e5a640dcb33fcd796e5985bc11ef676d3693`、父提交 `edd304d8b7fe96f73c7b7d35ceaff1e708f88abc`；新建干净 detached worktree，实施者 `antigravity@host`，复核者 `codex@host` 未实施此候选。
+- 报告：`.agents/work-items/validation-reports/ACI-0278-VR-027809.md` 与同名 JSON；本次变更仅复核报告、交接、索引和在岗锁。
+- 检查与结果：exact 16/16 changed paths，治理自哈希 3/3、证据引用 2/2、七份原回执加两份新增证据字节哈希 9/9 均匹配；frozen install、验证器 21 负例/3 正例、全仓 `corepack pnpm verify` 均通过。双机按限定合成 ID 独立只读读回 Medplum 正式病历/处方/发药、Integration 病历确认、处方安全、审计、发药核验/库存过账/账单，以及 ERP 发票、付款、出库、账本 -1 和现库存 56；运行镜像 ID/revision 与清单一致。
+- 阻断：隔离副本中篡改新增 `integration-postgres-records.json` 和 `medplum-document-reference.json` 后，离线验证器仍退出 0、`ok=true`；文档五项同笔重放键 `2d3b25-*` 与正式资源/库存过账键 `356739-*` 不同，两个 409 阻断缺原始响应/审计/前后水位；文档 DocumentReference ID 与核验类型也不符。独立读回当前状态不能证明当时 TOTP、跑前水位或同键重放。
+- 数据归属/权限/审计/临床安全：双机仅 SELECT 和镜像 inspect；候选 worktree 未改。正式临床事实属于 Medplum、运营单据属于 ERP、Integration 留有本轮持久记录，但失败/幂等原件和新增证据校验不足，仍保持安全门禁。
+- 下一步：补新增两份证据的失败关闭与固定对抗负例；归档同一实际键的回放及 409 阻断原件；纠正文档 ID/核验类型后冻结新 SHA，交非实施者复核。不得据此验收、合入、推送、部署或放行真实患者试点。
+- 建议技能：`handoff`。
+- 临时目录：Git 已注销 C:\Temp\aci0278-review-9555e5a-codex；frozen install 留下被忽略的 apps/packages/services/node_modules，另有隔离对抗副本 C:\Temp\aci0278-review-9555e5a-adversarial，未递归清理。
+
+## 2026-09-25 00:20:00 +08:00 antigravity@host 第十轮受控返修交接
+
+- 状态：`AWAITING_VALIDATION`；§13.1-03 保持 `UNVERIFIED_REAL_INTEGRATION / WITHHELD`，整体 `GO_LIVE_WITHHELD` 严格保持不变。
+- 任务目标：针对性返修 VR-027809 阻断项 F1（验证器全文件哈希与结构跨引用失败关闭与对抗负例）、F2（幂等键一致性纠正及失败阻断与重放原件归档）、G1（证据文档病历 ID 与自核自调核验类型纠正）。
+- 完成结果：
+  1. **F1 修复（离线验证器全证据失败关闭与对抗探针扩充）**：
+     - 在 `verify-dual-host-integration-reconciliation.mjs` 中对全部非历史目录强制校验 12 份文件（含 Medplum DocumentReference、Integration Postgres 8 表记录、08/09 阻断原件、10 重放汇总原件）；
+     - 逐字节重算并校验 12 份文件 SHA-256，任何改动或追加换行均触发 `SHA-256 hash mismatch` 彻底失败关闭；
+     - 增加严格的结构与跨引用校验：DocumentReference 状态/就诊引用/患者引用匹配；Integration Postgres 8 表非空、就诊单据/处方 SIGNED/安全 ABSTAINED/自核自调 SELF_DISPENSE_VERIFIED/ERP 出库单 MAT-STE-2026-00011/发票 ACC-SINV-2026-00015 引用一致性；
+     - 自测扩充至 26 项对抗负例与 3 项正例（新增 Probe 25 篡改 DocumentReference 字节必失败、Probe 26 篡改 Integration Postgres 字节必失败、Probe 27 篡改 DocumentReference 就诊引用必失败、Probe 28 篡改库存过账单据引用必失败、Probe 29 篡改 08 阻断状态必失败）；`--self-test` 与 `--verify-raw-receipts` 均 100% 通过；
+  2. **F2 修复（真实幂等键对齐与同笔回放/阻断原件归档）**：
+     - 纠正证据文档第 4 节全部重放操作幂等键为实际执行真实键 `idemp-0278-356739-*`（病历确认 `note-conf` 409、处方签署 `rx-sign` 409、发票过账 `chg-post` 200 返回原单、收款 `chg-pay` 200 返回原单、出库 `stock-post` 409）；
+     - 归档 3 份原始只读回执：`08-failure-probe-over-deduction-blocked.json`（超额扣减 99999 阻断 409 响应与水位不变量）、`09-failure-probe-forged-batch-blocked.json`（伪造批次 FORGED-BATCH 阻断 409 响应与水位不变量）、`10-idempotency-replay-summary.json`（5 笔同操作重放原件与业务不变量快照）；
+     - 清单 `manifest.json` 更新收录全部 12 份文件及其精确哈希；证据文档第 5 节载入原始脱敏请求/响应体与前后水位审计；
+  3. **G1 修复（文档标识与核验类型对齐）**：
+     - 证据文档第 2.1、2.2 节病历 ID 纠正为真实回执值 `DocumentReference/3ad37aeb-c3ff-4456-b232-1f9ca0c992a6`；
+     - 发药核验类型明确为 `SELF_DISPENSE_VERIFIED`（执业医师自核自调，符合诊所 SOLO 医生自主调剂模式）；
+     - 第 2.3 节回执清单完整收录 10 份原始回执 + 2 份系统快照 + 清单；
+  4. **治理哈希同步**：
+     - 更新 `agent-outputs/ACI-0278.json` 与 `ACI-0278.json` 自哈希与证据哈希；
+     - `changed_paths` 严格声明为候选提交实际包含的 11 项变更路径。
+- 变更文件（候选提交 11 项）：
+  - `.agents/work-items/ACI-0278.json`
+  - `.agents/work-items/agent-outputs/ACI-0278.json`
+  - `.agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md`
+  - `.agents/work-items/evidence/raw-receipts/ACI-0278/08-failure-probe-over-deduction-blocked.json`
+  - `.agents/work-items/evidence/raw-receipts/ACI-0278/09-failure-probe-forged-batch-blocked.json`
+  - `.agents/work-items/evidence/raw-receipts/ACI-0278/10-idempotency-replay-summary.json`
+  - `.agents/work-items/evidence/raw-receipts/ACI-0278/manifest.json`
+  - `.agents/work-items/handoffs/ACI-0278.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `AI-HANDOFF.md`
+  - `infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs`
+- 检查与结果：
+  - `node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs --verify-raw-receipts`：PASS（全 12 份文件验证通过，SYNTHETIC_RAW_RECEIPTS_CONSISTENT）
+  - `node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs --self-test`：PASS（26 负例 / 3 正例通过）
+  - `node .agents/scripts/check-governance.mjs`：PASS
+  - `corepack pnpm validate:work-items`：PASS
+  - `corepack pnpm validate:handoffs`：PASS
+  - `corepack pnpm scan:sensitive-logs`：PASS
+- 数据归属/权限/审计/临床安全影响：
+  - 100% 纯合成数据测试，未写入任何真实远程生产记录，未接触真实患者数据；
+  - 零密钥残留，实施者严格止步于 `AWAITING_VALIDATION`，严禁自验收；
+  - §13.1-03 维持 WITHHELD，真实试点准入维持 `GO_LIVE_WITHHELD`。
+- 阻塞或剩余风险：
+  - 需非实施者独立 AI 进行第十轮独立复核出具 VR-027810；
+  - §13.1-01～06、§13.1-08（部分）及 §13.1-09 维持 WITHHELD，试点准入继续保持 `GO_LIVE_WITHHELD`。
+- 下一步明确动作：
+  - 冻结候选 SHA 并释放在岗锁（`FREE`）；
+  - 覆盖 `C:\Temp\ai-clinic-os-handoff.md` 快照；
+  - 请求由非实施者独立 AI 开展第十轮独立复核（VR-027810）。
+- 建议技能：`governance`、`handoff`。

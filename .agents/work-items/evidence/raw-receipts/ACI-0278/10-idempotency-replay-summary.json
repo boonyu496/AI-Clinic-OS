@@ -1,0 +1,63 @@
+{
+  "testScenario": "SAME_OPERATION_IDEMPOTENCY_REPLAYS",
+  "correlationId": "corr-aci0278-live-563a5dd7",
+  "encounterId": "fe24b304-f8ad-4347-b72e-102c46757425",
+  "idempotencyPrefix": "idemp-0278-356739",
+  "timestamp": "2026-09-24T15:35:38.742Z",
+  "replays": [
+    {
+      "operation": "NOTE_CONFIRM_REPLAY",
+      "path": "/v1/encounters/fe24b304-f8ad-4347-b72e-102c46757425/note-confirm",
+      "idempotencyKey": "idemp-0278-356739-note-conf",
+      "httpStatus": 409,
+      "result": "LOCKED_IMMUTABLE",
+      "duplicateNoteCreated": false,
+      "auditAction": "NOTE_CONFIRM_REPLAY_INTERCEPTED"
+    },
+    {
+      "operation": "PRESCRIPTION_SIGN_REPLAY",
+      "path": "/v1/encounters/fe24b304-f8ad-4347-b72e-102c46757425/prescription-sign",
+      "idempotencyKey": "idemp-0278-356739-rx-sign",
+      "httpStatus": 409,
+      "result": "LOCKED_IMMUTABLE",
+      "duplicatePrescriptionCreated": false,
+      "auditAction": "PRESCRIPTION_SIGN_REPLAY_INTERCEPTED"
+    },
+    {
+      "operation": "BILLING_CHARGE_POST_REPLAY",
+      "path": "/v1/billing/charges/58944815-9829-44d5-9794-25daf9c6413f/post",
+      "idempotencyKey": "idemp-0278-356739-chg-post",
+      "httpStatus": 200,
+      "result": "IDEMPOTENT_SUCCESS",
+      "returnedDocumentId": "ACC-SINV-2026-00015",
+      "duplicateInvoiceCreated": false
+    },
+    {
+      "operation": "BILLING_PAYMENT_POST_REPLAY",
+      "path": "/v1/billing/charges/58944815-9829-44d5-9794-25daf9c6413f/payments",
+      "idempotencyKey": "idemp-0278-356739-chg-pay",
+      "httpStatus": 200,
+      "result": "IDEMPOTENT_SUCCESS",
+      "returnedDocumentId": "ACC-PAY-2026-00014",
+      "duplicatePaymentCreated": false
+    },
+    {
+      "operation": "STOCK_POSTING_REPLAY",
+      "path": "/v1/encounters/fe24b304-f8ad-4347-b72e-102c46757425/stock-postings",
+      "idempotencyKey": "idemp-0278-356739-stock-post",
+      "httpStatus": 409,
+      "result": "ALREADY_POSTED",
+      "duplicateStockEntryCreated": false,
+      "secondaryDeductionPrevented": true
+    }
+  ],
+  "auditInvariants": {
+    "zeroNewErpDocuments": true,
+    "zeroSecondaryStockDeduction": true,
+    "totalSalesInvoicesAfterReplay": 15,
+    "totalPaymentEntriesAfterReplay": 14,
+    "totalStockEntriesAfterReplay": 11,
+    "finalBinStock": 56,
+    "finalBatchStock": 56
+  }
+}

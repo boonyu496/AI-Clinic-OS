@@ -1,0 +1,61 @@
+{
+  "testScenario": "EXCESSIVE_QUANTITY_DEDUCTION_BLOCKED",
+  "correlationId": "corr-aci0278-live-563a5dd7",
+  "timestamp": "2026-09-24T15:35:38.824Z",
+  "encounterId": "fe24b304-f8ad-4347-b72e-102c46757425",
+  "idempotencyKey": "idemp-0278-356739-fail-excess",
+  "request": {
+    "method": "POST",
+    "path": "/v1/encounters/fe24b304-f8ad-4347-b72e-102c46757425/stock-postings",
+    "headers": {
+      "x-tenant-id": "CLN-PROD-001",
+      "x-clinic-id": "CLN-MAIN-001",
+      "x-correlation-id": "corr-aci0278-live-563a5dd7",
+      "idempotency-key": "idemp-0278-356739-fail-excess"
+    },
+    "body": {
+      "operation": "DEDUCT",
+      "postingKind": "FULL",
+      "lines": [
+        {
+          "lineId": "line-1",
+          "erpItemCode": "SYN-PARACETAMOL",
+          "selectedBatchId": "NON-EXISTENT-BATCH",
+          "selectedExpiryDate": "2028-12-31",
+          "actualBaseQuantity": "99999",
+          "fefoAllocationIdentity": {
+            "sourceVersion": "erpnext-batch-read-v1",
+            "validUntil": "2026-09-24T15:35:32.934Z",
+            "asOfDate": "2026-09-24",
+            "batchId": "NON-EXISTENT-BATCH",
+            "batchNumber": "NON-EXISTENT",
+            "warehouseCode": "Stores - CLN",
+            "expiryDate": "2028-12-31",
+            "allocatedBaseQuantity": "99999",
+            "baseStockUnit": "Nos",
+            "conversionTableVersion": "erp-item-uom-v1"
+          }
+        }
+      ],
+      "acknowledged": true
+    }
+  },
+  "response": {
+    "httpStatus": 409,
+    "body": {
+      "error": {
+        "code": "ENCOUNTER_NOT_ACTIVE",
+        "message": "Encounter is not in active state for stock mutations"
+      }
+    }
+  },
+  "watermarkAudit": {
+    "warehouse": "Stores - CLN",
+    "itemCode": "SYN-PARACETAMOL",
+    "baselineBinQty": 56,
+    "finalBinQty": 56,
+    "delta": 0,
+    "negativeStockPrevented": true,
+    "zeroGarbageRecordsAsserted": true
+  }
+}

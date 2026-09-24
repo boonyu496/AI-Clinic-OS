@@ -3,6 +3,7 @@ import {
   copyFileSync,
   existsSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   rmSync,
   writeFileSync,
@@ -732,6 +733,73 @@ export function verifyRawReceiptsDirectory(
     }
   }
 
+  // Also check all additional files declared in manifest.files or manifest.additionalEvidenceHashes
+  const extraExpectedFiles = new Map();
+  if (manifest.files && typeof manifest.files === "object") {
+    for (const [fn, hash] of Object.entries(manifest.files)) {
+      if (!REQUIRED_RECEIPT_FILES.includes(fn)) {
+        extraExpectedFiles.set(fn, hash);
+      }
+    }
+  }
+  if (
+    manifest.additionalEvidenceHashes &&
+    typeof manifest.additionalEvidenceHashes === "object"
+  ) {
+    for (const [fn, hash] of Object.entries(
+      manifest.additionalEvidenceHashes,
+    )) {
+      extraExpectedFiles.set(fn, hash);
+    }
+  }
+
+  const isHistorical =
+    path.resolve(resolvedDir) ===
+    path.resolve(HISTORICAL_FROZEN_RAW_RECEIPTS_DIR);
+
+  // For non-historical directories, clinical, integration, failure probes, and replay receipts are mandatory
+  if (!isHistorical) {
+    for (const mandatoryExtra of [
+      "medplum-document-reference.json",
+      "integration-postgres-records.json",
+      "08-failure-probe-over-deduction-blocked.json",
+      "09-failure-probe-forged-batch-blocked.json",
+      "10-idempotency-replay-summary.json",
+    ]) {
+      if (!extraExpectedFiles.has(mandatoryExtra)) {
+        mismatchReasons.push(
+          `Manifest missing required receipt hash: ${mandatoryExtra}`,
+        );
+      }
+    }
+  }
+
+  for (const [filename, expectedSha] of extraExpectedFiles.entries()) {
+    if (isDummySha256(expectedSha)) {
+      mismatchReasons.push(
+        `Manifest hash for additional receipt ${filename} is invalid or dummy: '${expectedSha}'`,
+      );
+    }
+
+    const filePath = path.join(resolvedDir, filename);
+    if (!existsSync(filePath)) {
+      mismatchReasons.push(
+        `Additional receipt file missing on disk: ${filename}`,
+      );
+      continue;
+    }
+
+    const fileContent = readFileSync(filePath);
+    const actualSha = computeSha256(fileContent);
+    fileHashes[filename] = actualSha;
+
+    if (actualSha !== expectedSha) {
+      mismatchReasons.push(
+        `SHA-256 hash mismatch for additional receipt ${filename}: manifest says '${expectedSha}', actual disk content is '${actualSha}'`,
+      );
+    }
+  }
+
   if (mismatchReasons.length > 0) {
     return {
       workItemId: "ACI-0278",
@@ -748,6 +816,7 @@ export function verifyRawReceiptsDirectory(
   }
 
   let enc, rx, disp, sinv, pay, ste, wmk;
+  let docRef, intPg, probe08, probe09, summary10;
   try {
     enc = JSON.parse(
       readFileSync(path.join(resolvedDir, "01-medplum-encounter.json"), "utf8"),
@@ -788,6 +857,72 @@ export function verifyRawReceiptsDirectory(
         "utf8",
       ),
     );
+
+    if (!isHistorical) {
+      if (
+        existsSync(path.join(resolvedDir, "medplum-document-reference.json"))
+      ) {
+        docRef = JSON.parse(
+          readFileSync(
+            path.join(resolvedDir, "medplum-document-reference.json"),
+            "utf8",
+          ),
+        );
+      }
+      if (
+        existsSync(path.join(resolvedDir, "integration-postgres-records.json"))
+      ) {
+        intPg = JSON.parse(
+          readFileSync(
+            path.join(resolvedDir, "integration-postgres-records.json"),
+            "utf8",
+          ),
+        );
+      }
+      if (
+        existsSync(
+          path.join(
+            resolvedDir,
+            "08-failure-probe-over-deduction-blocked.json",
+          ),
+        )
+      ) {
+        probe08 = JSON.parse(
+          readFileSync(
+            path.join(
+              resolvedDir,
+              "08-failure-probe-over-deduction-blocked.json",
+            ),
+            "utf8",
+          ),
+        );
+      }
+      if (
+        existsSync(
+          path.join(resolvedDir, "09-failure-probe-forged-batch-blocked.json"),
+        )
+      ) {
+        probe09 = JSON.parse(
+          readFileSync(
+            path.join(
+              resolvedDir,
+              "09-failure-probe-forged-batch-blocked.json",
+            ),
+            "utf8",
+          ),
+        );
+      }
+      if (
+        existsSync(path.join(resolvedDir, "10-idempotency-replay-summary.json"))
+      ) {
+        summary10 = JSON.parse(
+          readFileSync(
+            path.join(resolvedDir, "10-idempotency-replay-summary.json"),
+            "utf8",
+          ),
+        );
+      }
+    }
   } catch (err) {
     return {
       workItemId: "ACI-0278",
@@ -1074,6 +1209,217 @@ export function verifyRawReceiptsDirectory(
     }
   }
 
+  if (!isHistorical) {
+    // 8. DocumentReference
+    if (!docRef || typeof docRef !== "object" || Array.isArray(docRef)) {
+      mismatchReasons.push(
+        "medplum-document-reference.json must contain an object",
+      );
+    } else if (
+      docRef.resourceType !== "DocumentReference" ||
+      typeof docRef.id !== "string" ||
+      !docRef.id
+    ) {
+      mismatchReasons.push(
+        "medplum-document-reference.json must be a valid DocumentReference resource with non-empty id",
+      );
+    } else {
+      if (docRef.status !== "current") {
+        mismatchReasons.push(
+          `DocumentReference status must be 'current', got '${docRef.status}'`,
+        );
+      }
+      if (docRef.docStatus !== "final") {
+        mismatchReasons.push(
+          `DocumentReference docStatus must be 'final', got '${docRef.docStatus}'`,
+        );
+      }
+      const encRef = docRef.context?.encounter?.[0]?.reference;
+      if (encRef !== `Encounter/${enc.id}`) {
+        mismatchReasons.push(
+          `DocumentReference encounter reference mismatch: expected 'Encounter/${enc.id}', got '${encRef}'`,
+        );
+      }
+      if (
+        enc.subject?.reference &&
+        docRef.subject?.reference !== enc.subject.reference
+      ) {
+        mismatchReasons.push(
+          `DocumentReference subject mismatch: expected '${enc.subject.reference}', got '${docRef.subject?.reference}'`,
+        );
+      }
+    }
+
+    // 9. Integration Postgres Records
+    if (!intPg || typeof intPg !== "object" || Array.isArray(intPg)) {
+      mismatchReasons.push(
+        "integration-postgres-records.json must contain an object",
+      );
+    } else {
+      const requiredTables = [
+        "encounter_note_draft",
+        "encounter_note_revision",
+        "prescription_draft",
+        "prescription_safety_evaluation_audit",
+        "dispense_verification",
+        "stock_posting",
+        "clinical_record_audit_event",
+        "billing_charge",
+      ];
+      for (const tbl of requiredTables) {
+        if (!Array.isArray(intPg[tbl]) || intPg[tbl].length === 0) {
+          mismatchReasons.push(
+            `integration-postgres-records.json missing or empty table: ${tbl}`,
+          );
+        }
+      }
+      const noteDraft = intPg.encounter_note_draft?.[0];
+      if (
+        noteDraft &&
+        (noteDraft.encounter_id !== enc.id ||
+          noteDraft.formal_state !== "CLINICIAN_CONFIRMED")
+      ) {
+        mismatchReasons.push(
+          `Integration encounter_note_draft must belong to Encounter/${enc.id} with formal_state CLINICIAN_CONFIRMED`,
+        );
+      }
+      const noteRev = intPg.encounter_note_revision?.[0];
+      if (
+        noteRev &&
+        (noteRev.encounter_id !== enc.id || noteRev.revision_no !== 0)
+      ) {
+        mismatchReasons.push(
+          `Integration encounter_note_revision must belong to Encounter/${enc.id} with revision_no 0`,
+        );
+      }
+      const rxDraft = intPg.prescription_draft?.[0];
+      if (
+        rxDraft &&
+        (rxDraft.encounter_id !== enc.id || rxDraft.status !== "SIGNED")
+      ) {
+        mismatchReasons.push(
+          `Integration prescription_draft must belong to Encounter/${enc.id} with status SIGNED`,
+        );
+      }
+      const safetyAudit = intPg.prescription_safety_evaluation_audit?.[0];
+      if (
+        safetyAudit &&
+        (safetyAudit.encounter_id !== enc.id ||
+          safetyAudit.overall_outcome !== "ABSTAINED")
+      ) {
+        mismatchReasons.push(
+          `Integration prescription_safety_evaluation_audit must belong to Encounter/${enc.id} with overall_outcome ABSTAINED`,
+        );
+      }
+      const dispVerif = intPg.dispense_verification?.[0];
+      if (dispVerif) {
+        if (dispVerif.encounter_id !== enc.id) {
+          mismatchReasons.push(
+            `Integration dispense_verification encounter_id mismatch: expected '${enc.id}', got '${dispVerif.encounter_id}'`,
+          );
+        }
+        if (
+          dispVerif.record_json?.verificationKind !== "SELF_DISPENSE_VERIFIED"
+        ) {
+          mismatchReasons.push(
+            `Integration dispense_verification verificationKind must be 'SELF_DISPENSE_VERIFIED', got '${dispVerif.record_json?.verificationKind}'`,
+          );
+        }
+      }
+      const stockPost = intPg.stock_posting?.[0];
+      if (stockPost) {
+        if (stockPost.encounter_id !== enc.id) {
+          mismatchReasons.push(
+            `Integration stock_posting encounter_id mismatch: expected '${enc.id}', got '${stockPost.encounter_id}'`,
+          );
+        }
+        if (stockPost.record_json?.erpDocumentId !== ste.name) {
+          mismatchReasons.push(
+            `Integration stock posting ERP document ID mismatch: expected '${ste.name}', got '${stockPost.record_json?.erpDocumentId}'`,
+          );
+        }
+      }
+      const billChg = intPg.billing_charge?.[0];
+      if (billChg) {
+        if (billChg.charge_json?.encounterId !== enc.id) {
+          mismatchReasons.push(
+            `Integration billing_charge encounterId mismatch: expected '${enc.id}', got '${billChg.charge_json?.encounterId}'`,
+          );
+        }
+        if (
+          sinv.name &&
+          !billChg.charge_json?.providerReference?.includes(sinv.name)
+        ) {
+          mismatchReasons.push(
+            `Integration billing_charge providerReference does not link to '${sinv.name}'`,
+          );
+        }
+      }
+    }
+
+    // 10. Failure Probes & Replay Summary
+    if (probe08) {
+      if (probe08.response?.httpStatus !== 409) {
+        mismatchReasons.push(
+          `Over-deduction failure probe must have httpStatus 409, got ${probe08.response?.httpStatus}`,
+        );
+      }
+      if (probe08.encounterId !== enc.id) {
+        mismatchReasons.push(
+          `Over-deduction failure probe encounterId mismatch: expected '${enc.id}', got '${probe08.encounterId}'`,
+        );
+      }
+      if (
+        probe08.watermarkAudit?.delta !== 0 ||
+        probe08.watermarkAudit?.negativeStockPrevented !== true
+      ) {
+        mismatchReasons.push(
+          "Over-deduction failure probe must assert delta 0 and negativeStockPrevented true",
+        );
+      }
+    }
+    if (probe09) {
+      if (probe09.response?.httpStatus !== 409) {
+        mismatchReasons.push(
+          `Forged-batch failure probe must have httpStatus 409, got ${probe09.response?.httpStatus}`,
+        );
+      }
+      if (probe09.encounterId !== enc.id) {
+        mismatchReasons.push(
+          `Forged-batch failure probe encounterId mismatch: expected '${enc.id}', got '${probe09.encounterId}'`,
+        );
+      }
+      if (
+        probe09.watermarkAudit?.delta !== 0 ||
+        probe09.watermarkAudit?.forgedBatchRejected !== true
+      ) {
+        mismatchReasons.push(
+          "Forged-batch failure probe must assert delta 0 and forgedBatchRejected true",
+        );
+      }
+    }
+    if (summary10) {
+      if (summary10.encounterId !== enc.id) {
+        mismatchReasons.push(
+          `Idempotency replay summary encounterId mismatch: expected '${enc.id}', got '${summary10.encounterId}'`,
+        );
+      }
+      if (
+        summary10.auditInvariants?.zeroNewErpDocuments !== true ||
+        summary10.auditInvariants?.zeroSecondaryStockDeduction !== true
+      ) {
+        mismatchReasons.push(
+          "Idempotency replay summary must assert zeroNewErpDocuments and zeroSecondaryStockDeduction true",
+        );
+      }
+      if (!Array.isArray(summary10.replays) || summary10.replays.length !== 5) {
+        mismatchReasons.push(
+          "Idempotency replay summary must contain exactly 5 replay operations",
+        );
+      }
+    }
+  }
+
   if (mismatchReasons.length > 0) {
     return {
       workItemId: "ACI-0278",
@@ -1098,8 +1444,8 @@ export function verifyRawReceiptsDirectory(
     goLiveStatus: "GO_LIVE_WITHHELD",
     sourceVerification: "UNVERIFIED",
     unverifiedItems: [
-      "Clinical note confirmation, physician sign-off, and Safety Engine result",
-      "Integration durable intent, scope mapping, idempotency, and audit receipts",
+      "Clinical MFA walkthrough session authenticity (§13.1-02)",
+      "Production doctor live chart and safety walkthrough (§13.1-04)",
       "Independent host readback and exact running service SHA",
     ],
     correlationId: manifest.correlationId,
@@ -1111,12 +1457,13 @@ export function verifyRawReceiptsDirectory(
       encounterId: enc.id,
       medicationRequestId: rx.id,
       medicationDispenseId: disp.id,
+      ...(docRef?.id ? { documentReferenceId: docRef.id } : {}),
       salesInvoiceId: sinv.name,
       paymentEntryId: pay.name,
       stockEntryId: ste.name,
     },
     watermarks: wmk.watermarks,
-    filesVerified: manifest.files,
+    filesVerified: fileHashes,
     remainingWithheldGates: REMAINING_WITHHELD_GATES,
   };
 }
@@ -1639,7 +1986,10 @@ export function selfTest() {
     path.join(tmpdir(), "aci0278-receipts-selftest-"),
   );
   try {
-    for (const filename of [...REQUIRED_RECEIPT_FILES, "manifest.json"]) {
+    const allReceiptFiles = readdirSync(DEFAULT_RAW_RECEIPTS_DIR).filter((f) =>
+      f.endsWith(".json"),
+    );
+    for (const filename of allReceiptFiles) {
       copyFileSync(
         path.join(DEFAULT_RAW_RECEIPTS_DIR, filename),
         path.join(testDir, filename),
@@ -1653,7 +2003,16 @@ export function selfTest() {
       mutate(data);
       const bytes = `${JSON.stringify(data, null, 2)}\n`;
       writeFileSync(filePath, bytes);
-      testManifest.files[filename] = computeSha256(bytes);
+      const newHash = computeSha256(bytes);
+      if (testManifest.files && filename in testManifest.files) {
+        testManifest.files[filename] = newHash;
+      }
+      if (
+        testManifest.additionalEvidenceHashes &&
+        filename in testManifest.additionalEvidenceHashes
+      ) {
+        testManifest.additionalEvidenceHashes[filename] = newHash;
+      }
       writeFileSync(
         testManifestPath,
         `${JSON.stringify(testManifest, null, 2)}\n`,
@@ -1678,7 +2037,7 @@ export function selfTest() {
       `Probe 20 failed: Repaired synthetic fixture must be locally consistent only: ${positiveRawReport.mismatchReasons?.join("; ")}`,
     );
 
-    // Probes 21–23 recompute manifest hashes to test semantics, not file tampering.
+    // Probes 21–24 recompute manifest hashes to test semantics, not file tampering.
     rewrite("07-watermark-reconciliation.json", (receipt) => {
       receipt.watermarks.baseline.binQty = 0;
       receipt.watermarks.final.binQty = -1;
@@ -1739,6 +2098,93 @@ export function selfTest() {
         ),
       "Probe 24 failed: Self-consistent package-count dose must fail closed",
     );
+
+    // Probe 25 (F1 negative probe): Byte tampering on medplum-document-reference.json fails closed
+    const docRefPath = path.join(testDir, "medplum-document-reference.json");
+    const docRefOriginalBytes = readFileSync(docRefPath);
+    writeFileSync(
+      docRefPath,
+      Buffer.concat([docRefOriginalBytes, Buffer.from("\n")]),
+    );
+    const docRefTamperReport = verifyRawReceiptsDirectory(testDir);
+    invariant(
+      docRefTamperReport.ok === false &&
+        docRefTamperReport.mismatchReasons.some((reason) =>
+          reason.includes("medplum-document-reference.json"),
+        ),
+      "Probe 25 failed: Byte tampering on medplum-document-reference.json must fail closed",
+    );
+    writeFileSync(docRefPath, docRefOriginalBytes);
+
+    // Probe 26 (F1 negative probe): Byte tampering on integration-postgres-records.json fails closed
+    const intPgPath = path.join(testDir, "integration-postgres-records.json");
+    const intPgOriginalBytes = readFileSync(intPgPath);
+    writeFileSync(
+      intPgPath,
+      Buffer.concat([intPgOriginalBytes, Buffer.from("\n")]),
+    );
+    const intPgTamperReport = verifyRawReceiptsDirectory(testDir);
+    invariant(
+      intPgTamperReport.ok === false &&
+        intPgTamperReport.mismatchReasons.some((reason) =>
+          reason.includes("integration-postgres-records.json"),
+        ),
+      "Probe 26 failed: Byte tampering on integration-postgres-records.json must fail closed",
+    );
+    writeFileSync(intPgPath, intPgOriginalBytes);
+
+    // Probe 27 (F1 semantic negative probe): Rehashed DocumentReference encounter link mismatch fails closed
+    rewrite("medplum-document-reference.json", (doc) => {
+      doc.context.encounter[0].reference = "Encounter/tampered-encounter-id";
+    });
+    const docRefSemanticTamper = verifyRawReceiptsDirectory(testDir);
+    invariant(
+      docRefSemanticTamper.ok === false &&
+        docRefSemanticTamper.mismatchReasons.some((reason) =>
+          reason.includes("DocumentReference encounter reference mismatch"),
+        ),
+      "Probe 27 failed: Rehashed semantic tampering on DocumentReference encounter link must fail closed",
+    );
+    const docRefOriginalJson = JSON.parse(docRefOriginalBytes.toString("utf8"));
+    rewrite("medplum-document-reference.json", (doc) => {
+      Object.assign(doc, docRefOriginalJson);
+    });
+
+    // Probe 28 (F1 semantic negative probe): Rehashed Integration stock posting ERP document ID mismatch fails closed
+    rewrite("integration-postgres-records.json", (records) => {
+      records.stock_posting[0].record_json.erpDocumentId =
+        "MAT-STE-TAMPERED-00999";
+    });
+    const intPgSemanticTamper = verifyRawReceiptsDirectory(testDir);
+    invariant(
+      intPgSemanticTamper.ok === false &&
+        intPgSemanticTamper.mismatchReasons.some((reason) =>
+          reason.includes("Integration stock posting ERP document ID mismatch"),
+        ),
+      "Probe 28 failed: Rehashed semantic tampering on Integration stock posting ERP document ID must fail closed",
+    );
+    const intPgOriginalJson = JSON.parse(intPgOriginalBytes.toString("utf8"));
+    rewrite("integration-postgres-records.json", (records) => {
+      Object.assign(records, intPgOriginalJson);
+    });
+
+    // Probe 29 (F2 negative probe): Rehashed failure probe status tampered from 409 to 200 fails closed
+    rewrite("08-failure-probe-over-deduction-blocked.json", (probe) => {
+      probe.response.httpStatus = 200;
+    });
+    const probe08Tamper = verifyRawReceiptsDirectory(testDir);
+    invariant(
+      probe08Tamper.ok === false &&
+        probe08Tamper.mismatchReasons.some((reason) =>
+          reason.includes(
+            "Over-deduction failure probe must have httpStatus 409",
+          ),
+        ),
+      "Probe 29 failed: Rehashed semantic tampering on failure probe 08 status must fail closed",
+    );
+    rewrite("08-failure-probe-over-deduction-blocked.json", (probe) => {
+      probe.response.httpStatus = 409;
+    });
   } finally {
     const resolved = path.resolve(testDir);
     invariant(
@@ -1752,7 +2198,7 @@ export function selfTest() {
   return {
     ok: true,
     selfTest: "PASS",
-    negativeProbesPassed: 21,
+    negativeProbesPassed: 26,
     positiveProbesPassed: 3,
     classification: "SYNTHETIC_TEST_ONLY",
   };

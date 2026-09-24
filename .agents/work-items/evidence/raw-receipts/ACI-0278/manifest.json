@@ -9,7 +9,12 @@
     "04-erpnext-sales-invoice.json": "25121bc7842139b5f874bc103592feccedce3a76ea7d513c38ed82f5609d52a7",
     "05-erpnext-payment-entry.json": "da111f65e1ba45a1e8f4f69a85f2f7bca957f3875b0a3aa46b7e7ff73570474f",
     "06-erpnext-stock-entry.json": "36bbb731bd3eab90ef3ba8eb3e95c5d02da78c1a24783af9210e6f375a160661",
-    "07-watermark-reconciliation.json": "73a1ed05b6638b13cfe054d5ed66b5235634f8aae75db5e4de292b9640cbf55b"
+    "07-watermark-reconciliation.json": "73a1ed05b6638b13cfe054d5ed66b5235634f8aae75db5e4de292b9640cbf55b",
+    "08-failure-probe-over-deduction-blocked.json": "766e13e869a9c4c26c9a639b5509107e072f25937770fa616c8f8f473be8269a",
+    "09-failure-probe-forged-batch-blocked.json": "32486c07bdce1533e36789dbcbb912e88acade3dd6c4f038fca6d88e1b0105c8",
+    "10-idempotency-replay-summary.json": "15b8f48995ba26f90555dc210ea6793271efc257d311593c74735e7f4c56030a",
+    "medplum-document-reference.json": "0616430fc0b4cdcc8796e631529a4a562b5707c5a1f74eeb5b42fe081c2c8a47",
+    "integration-postgres-records.json": "a6ecae10812fd1d3c8cf42ccfb9941565f966f81b0a0de88126f2b7301644343"
   },
   "runtimeImageRevisions": {
     "clinicalIntegration": {
@@ -23,10 +28,16 @@
   },
   "additionalEvidence": {
     "medplumDocumentReference": "medplum-document-reference.json",
-    "integrationPostgresRecords": "integration-postgres-records.json"
+    "integrationPostgresRecords": "integration-postgres-records.json",
+    "overDeductionBlocked": "08-failure-probe-over-deduction-blocked.json",
+    "forgedBatchBlocked": "09-failure-probe-forged-batch-blocked.json",
+    "idempotencyReplays": "10-idempotency-replay-summary.json"
   },
   "additionalEvidenceHashes": {
     "medplum-document-reference.json": "0616430fc0b4cdcc8796e631529a4a562b5707c5a1f74eeb5b42fe081c2c8a47",
-    "integration-postgres-records.json": "a6ecae10812fd1d3c8cf42ccfb9941565f966f81b0a0de88126f2b7301644343"
+    "integration-postgres-records.json": "a6ecae10812fd1d3c8cf42ccfb9941565f966f81b0a0de88126f2b7301644343",
+    "08-failure-probe-over-deduction-blocked.json": "766e13e869a9c4c26c9a639b5509107e072f25937770fa616c8f8f473be8269a",
+    "09-failure-probe-forged-batch-blocked.json": "32486c07bdce1533e36789dbcbb912e88acade3dd6c4f038fca6d88e1b0105c8",
+    "10-idempotency-replay-summary.json": "15b8f48995ba26f90555dc210ea6793271efc257d311593c74735e7f4c56030a"
   }
 }

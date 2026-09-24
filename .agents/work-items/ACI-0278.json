@@ -59,10 +59,10 @@
     "uri": "repo://.agents/work-items/task-requests/ACI-0278.json",
     "integrity_sha256": "0b60d859cde72d6efbd22e29cf01ab6cf1ebf3468e0093a9a50e93ae706c89f1"
   },
-  "notes": "Executed live dual-host synthetic closed loop via official Integration HTTP endpoints (/v1/...) with physician MFA credentials on Clinical Host (82.156.85.60) and Operations Host (154.8.237.187), confirming SOAP note revision 0 and DocumentReference, prescription sign-off with 500mg structured dose and Safety Engine audit, ERP billing (ACC-SINV-2026-00015 Paid), payment (ACC-PAY-2026-00014), dispense verification, stock deduction (MAT-STE-2026-00011), and MedicationDispense. Watermarks reconciled (baseline 14/13/10/57/57/0 -> final 15/14/11/56/56/0, deltas +1/+1/+1/-1/-1/0) with zero negative stock. Idempotency replays and failure blocking verified. 7 raw receipts + Integration Postgres records archived and verified by verify-dual-host-integration-reconciliation.mjs (--verify-raw-receipts -> SYNTHETIC_RAW_RECEIPTS_CONSISTENT; --self-test -> 21 negative / 3 positive probes pass). Fixed G1 changed_paths discrepancy. Strictly maintaining GO_LIVE_WITHHELD and AWAITING_VALIDATION.",
+  "notes": "Executed Round 10 controlled remediation responding to VR-027809 findings: (F1) Upgraded verify-dual-host-integration-reconciliation.mjs to fail closed on tampering of any of the 12 receipt files with byte SHA-256 and structural cross-reference checks, adding negative probes 25-29 (26 negative / 3 positive probes pass); (F2) Aligned idempotency keys to actual live execution key idemp-0278-356739-*, archived raw 409 failure-blocking receipts 08 and 09 with delta 0 / negativeStockPrevented / forgedBatchRejected audit invariants, and archived summary receipt 10 for all 5 same-operation replays; (G1) Corrected DocumentReference ID to 3ad37aeb-c3ff-4456-b232-1f9ca0c992a6 and dispense verification to SELF_DISPENSE_VERIFIED in evidence doc; synchronized governance hashes with exact 11 changed_paths. ACI-0278 strictly remains AWAITING_VALIDATION; §13.1-03 and pilot remain WITHHELD.",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0278.json",
-    "integrity_sha256": "e62845c5212775413908a7816ac6eada1ea4c73f145c438fb95fa4ac755ba05f"
+    "integrity_sha256": "3508570ab6ca01ee8271acaf1c1887804b43cb42825a3a23b4af76e5833b2867"
   },
-  "integrity_sha256": "b3b7abc7363253837482484b1ee2eedd2ad4272191fc6ac5586972eeffebdc6c"
+  "integrity_sha256": "09b72fa732bacf434bdd254beae1774168dc37d9121e1421f7c58f9e17532678"
 }
