@@ -9,9 +9,9 @@
 
 ## 当前未关闭 WorkItem
 
-| ACI-0276 | AWAITING_VALIDATION | 旗舰诊疗座舱第 3 阶段返修已完成：护士端与收费发药页信息重塑、去重清洗（F-06），补充护士专用卡片与唯一收费免责说明定向回归测试，49测试文件/261测试全通；全量外部引用哈希 100% 原始字节重算对齐；15张截图单轮次统一重新捕获；待候选冻结提交与独立复核。 |
-| ACI-0275 | AWAITING_VALIDATION | 旗舰诊疗座舱第 2 阶段返修已完成：常驻安全看板（Epic Storyboard）与右侧滑入式模态抽屉（Modal Drawer）无障碍契约对齐；抽屉与居中预约弹窗样式彻底解耦；补充搜索候选分诊与预约弹窗截图验证；待独立复核。 |
-| ACI-0274 | AWAITING_VALIDATION | 旗舰诊疗座舱第 1 阶段返修已完成：Clinic Calm 设计令牌底座升级与顶栏/响应式视觉修复（F-01, F-02, F-03）；修复大号/特大号字号下侧栏遮挡主内容问题（.app-shell 动态 auto 列排版）；新增排版断言；待独立复核。 |
+| ACI-0276 | ACCEPTED | VR-027604 exact SHA fa393d4 独立复核 CONDITIONAL_PASS，项目所有者本轮直接授权验收并核认模态契约（AP-027601）；本地 main 已含候选。服务器部署目标与连通性待确认；GO_LIVE_WITHHELD。 |
+| ACI-0275 | ACCEPTED | VR-027604 exact SHA fa393d4 独立复核 CONDITIONAL_PASS，项目所有者本轮直接授权验收并核认模态契约（AP-027501）；本地 main 已含候选。服务器部署目标与连通性待确认；GO_LIVE_WITHHELD。 |
+| ACI-0274 | ACCEPTED | VR-027604 exact SHA fa393d4 独立复核 CONDITIONAL_PASS，项目所有者本轮直接授权验收并核认模态契约（AP-027401）；本地 main 已含候选。服务器部署目标与连通性待确认；GO_LIVE_WITHHELD。 |
 | ACI-0273 | AWAITING_VALIDATION | 视觉 UI 设计 Agent 跨 AI 提示词与本机 Codex Skill 候选已创建；仅完成结构、格式和实施者静态推演，待其他 AI 独立复核；尚无本轮员工端视觉巡检或新设计方向验收。 |
 | ACI-0272 | ACCEPTED            | VR-027202 对 exact candidate 2f77f99 独立复核 PASS（cursor@host）；AP-027201 项目所有者最终验收并授权合入本地 main；现场行动包双模适配、值守电话脱敏与告警未验证标识生效；现场走查与 §13.1/13.2 人类签署仍待完成，GO_LIVE_WITHHELD |
 | ACI-0271 | ACCEPTED            | VR-027104 对 exact candidate `72b67ac3` 独立复核 PASS；AP-027101 项目所有者最终验收并授权合入本地 main；T-05 报告字节/候选 SHA/脚本哈希、格式门禁与 changed_paths 均通过。现场走查与 §13.1/13.2 人类签署仍待完成，GO_LIVE_WITHHELD |

@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0275",
   "title": "旗舰诊疗座舱第 2 阶段：常驻患者安全看板（Storyboard）与右侧滑入式模态抽屉（Modal Drawer）",
   "construction_phase": "CONSTRUCTION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "MODERATE",
   "scope": {
     "scope_type": "PROJECT",
@@ -62,6 +62,15 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0275.json",
     "integrity_sha256": "b98e890a34f4bee5470ed8cb3bdffdca8b576d79c766a657544944edd72a36fd"
   },
-  "notes": "Owner authorized Phase 2 implementation. Candidate implemented and self-validated; awaiting independent review before Phase 3.",
-  "integrity_sha256": "6e5d0853b67fb0f088ab97704caf682ca66f23577c4841c383afbf4551276f87"
+  "notes": "Owner accepted three-stage cockpit redesign in current conversation via AP-027501 after VR-027604 CONDITIONAL_PASS; current owner instruction ratifies ACI-0275 modal drawer ruling. Candidate fa393d4bc2b82906250188d99f9c90ac8e4ce2d3 already in local main. Server deployment pending target/access verification; GO_LIVE_WITHHELD remains.",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-fa393d4.json",
+    "integrity_sha256": "18e7cbfdcfdc25a52b7da33615d05067e98cf0ffa40252c075c4d9d4835d8d59"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0275-owner-modal-drawer-contract-ruling.json",
+    "integrity_sha256": "6f0151a99ced7d8d81cc9d17175bba3521832a1b9fe5caa4587004fd7cf2eaf0"
+  },
+  "integrity_sha256": "006873c63adee691a5cfa32c841122ea4d03f84d1cd1fbdbcf40581e2661dd3d"
 }

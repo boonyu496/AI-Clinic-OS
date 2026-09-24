@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0274",
   "title": "旗舰诊疗座舱第 1 阶段：Clinic Calm 设计令牌底座升级与顶栏/响应式视觉修复",
   "construction_phase": "CONSTRUCTION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "MODERATE",
   "scope": {
     "scope_type": "PROJECT",
@@ -54,6 +54,11 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0274.json",
     "integrity_sha256": "74f5a38ac0e285982b0a2d7f5293145733cec4e25b3edacac77abd7663425e55"
   },
-  "notes": "Owner authorized Phase 1 implementation. Candidate implemented and self-validated; awaiting independent review before Phase 2.",
-  "integrity_sha256": "108a017ecfdbeb48b39d8b18a0da7fffad0751a3e68b01eb714cb8430135ec63"
+  "notes": "Owner accepted three-stage cockpit redesign in current conversation via AP-027401 after VR-027604 CONDITIONAL_PASS; current owner instruction ratifies ACI-0275 modal drawer ruling. Candidate fa393d4bc2b82906250188d99f9c90ac8e4ce2d3 already in local main. Server deployment pending target/access verification; GO_LIVE_WITHHELD remains.",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-fa393d4.json",
+    "integrity_sha256": "18e7cbfdcfdc25a52b7da33615d05067e98cf0ffa40252c075c4d9d4835d8d59"
+  },
+  "integrity_sha256": "6b3b0d11e1ac3ec5c6f826e4978300ad8501971b6972d795b756518741dd01a0"
 }

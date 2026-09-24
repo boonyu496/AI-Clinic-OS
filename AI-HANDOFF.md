@@ -11622,3 +11622,15 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   - 释放在岗锁至 `FREE`，本地提交冻结候选 commit；
   - 独立 AI 检出该 Candidate SHA，运行全量独立复核。
 - 建议技能：`playwright`、`product-design:audit`。
+
+## 2026-09-24 13:15 +08:00｜codex@host｜ACI-0274/0275/0276 fa393d4 exact-SHA 独立复核
+
+- 更新时间与状态：2026-09-24 13:15 +08:00；`VR-027604 = CONDITIONAL_PASS / AWAITING_HUMAN_GATE`，`GO_LIVE_WITHHELD` 不变。
+- 任务目标：在干净 detached worktree 独立检出 `fa393d4bc2b82906250188d99f9c90ac8e4ce2d3`，复核三阶段候选及前轮 G1/G2，出具综合 ValidationReport。
+- 完成结果：Parent `d715c8aff65bbc7f83c7e22adc20276916c99694` 精确匹配；14/14 changed paths 覆盖；独立复算 9/9 根自哈希、46/46 外部原始字节引用通过；ACI-0275 正式裁定记录存在、哈希与实现契约一致，但本轮未取得其所述 owner 原始对话，需本人核认。详见 `.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-fa393d4.md/.json`。
+- 变更文件：本次仅新增上述 ValidationReport 两件，追加本条 `AI-HANDOFF.md`，更新 `AI-ONDUTY.md` 并覆盖 `C:\Temp\ai-clinic-os-handoff.md`；未改候选业务代码与三个 WorkItem。隔离 worktree 已从 Git 登记移除，残余临时目录删除被自动审批策略拒绝。
+- 实际检查：`corepack pnpm install --frozen-lockfile` PASS；`corepack pnpm --filter @ai-clinic/doctor-web test` 51 文件 / 267 测试 PASS；`corepack pnpm verify` 退出码 0（Integration 205 文件通过/14 跳过，1442 测试通过/36 跳过）；15/15 浏览器截图独立重拍并查看 05/14/15；`git diff --check` PASS；报告 JSON Schema、自哈希和证据引用 PASS。
+- 数据归属/权限/审计/临床安全影响：候选仅治理元数据变更；未改 Medplum/ERPNext 事实源、服务端权限、审计、Safety Engine、迁移/API；本轮未连接真实平台或执行临床动作，合成测试不能证明真实集成、E2E 或生产就绪。
+- 阻塞或剩余风险：owner 原始裁定对话未由复核者独立取证；候选三个 WorkItem 仍为 `AWAITING_VALIDATION`；完整临床流程和真实系统集成未验证；候选完整性脚本尚未接入常规 `pnpm verify`。
+- 下一步明确动作：项目所有者核认 ACI-0275 裁定记录与其原始决定一致，决定正式接受；随后按治理流程更新 WorkItem 状态。merge、push、deploy 分别授权。
+- 建议技能：`playwright`、`product-design:audit`。

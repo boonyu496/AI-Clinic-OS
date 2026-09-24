@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-027401",
+  "work_item_id": "ACI-0274",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-24T13:20:36+08:00",
+  "authorization_source": "direct owner instruction in current conversation: 授权验收合入，部署到服务器，我现在打开服务器测试",
+  "recording_clerk": "codex@host",
+  "accepted_candidate": {
+    "baseline_sha": "fa393d4bc2b82906250188d99f9c90ac8e4ce2d3",
+    "parent_sha": "d715c8aff65bbc7f83c7e22adc20276916c99694",
+    "validation_report": "VR-027604",
+    "note": "Exact-SHA clean detached review: Doctor Web 51 files / 267 tests, full verify, 9/9 root hashes, 46/46 references, and 15/15 fresh screenshots passed. VR-027604 was CONDITIONAL_PASS only because the original ACI-0275 owner conversation was unavailable to reviewer. The owner's current direct acceptance ratifies the modal drawer decision and closes that human confirmation condition for local governance acceptance. No real integration or production E2E is claimed."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-027604",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-fa393d4.json",
+      "integrity_sha256": "18e7cbfdcfdc25a52b7da33615d05067e98cf0ffa40252c075c4d9d4835d8d59",
+      "conclusion": "CONDITIONAL_PASS",
+      "note": "Owner current acceptance satisfies the report's required human ratification; technical findings remain as recorded."
+    }
+  ],
+  "scope_accepted": "Accept ACI-0274 as part of the three-stage Doctor Web cockpit redesign at exact candidate fa393d4bc2b82906250188d99f9c90ac8e4ce2d3; adopt ACI-0275 right-side modal drawer contract and local main integration. Server test deployment was requested but target and reachability must be verified separately.",
+  "not_accepted": [
+    "PRODUCTION-READY status or lifting GO_LIVE_WITHHELD",
+    "Real patient data or formal production clinical use",
+    "Unverified complete clinical E2E, OIDC, Medplum, ERPNext, dispensing or billing behavior",
+    "Broad remote push of 138 unrelated ahead commits",
+    "Production DNS or public firewall changes without a confirmed deployment target"
+  ],
+  "merge_authorization": {
+    "authorized": true,
+    "merge_scope": "Local main governance acceptance for ACI-0274/0275/0276; candidate fa393d4 is already main HEAD.",
+    "merge_method": "commit review and acceptance metadata on local main; no branch merge needed",
+    "post_merge_gate": "Server deployment only to user-confirmed target after access and rollback preflight; GO_LIVE_WITHHELD remains."
+  },
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}

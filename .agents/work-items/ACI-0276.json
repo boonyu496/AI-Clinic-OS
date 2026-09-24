@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0276",
   "title": "旗舰诊疗座舱第 3 阶段：护士端与收费发药页信息重塑、去重清洗与 Jev 深入微视觉",
   "construction_phase": "CONSTRUCTION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "MODERATE",
   "scope": {
     "scope_type": "PROJECT",
@@ -68,6 +68,11 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0276.json",
     "integrity_sha256": "c7817e46f7df80123dfc0aaf7ebc5097bf6dfa3ceb5f3e3d886dca4cddab8a72"
   },
-  "notes": "Owner authorized Phase 3 implementation. Candidate implemented and self-validated; ready for comprehensive review together with Phase 1 & 2.",
-  "integrity_sha256": "308786faf070d99e5980d705742578d890a4d87c0cd0f31d31650b4a8688a3ba"
+  "notes": "Owner accepted three-stage cockpit redesign in current conversation via AP-027601 after VR-027604 CONDITIONAL_PASS; current owner instruction ratifies ACI-0275 modal drawer ruling. Candidate fa393d4bc2b82906250188d99f9c90ac8e4ce2d3 already in local main. Server deployment pending target/access verification; GO_LIVE_WITHHELD remains.",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-fa393d4.json",
+    "integrity_sha256": "18e7cbfdcfdc25a52b7da33615d05067e98cf0ffa40252c075c4d9d4835d8d59"
+  },
+  "integrity_sha256": "ff5934e3d7c6a649c06d109a5d5d37b12701fed1347634d65890ccf4c0af7750"
 }
