@@ -11693,3 +11693,15 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   - 安排独立 AI（如 `codex@host`）执行 ACI-0277 独立复核；
   - 提示人类责任人打印并签署《第 13.1 节 试点启动准入签署包》。
 - 建议技能：`code-reviewer`、`handoff`。
+
+## 2026-09-24 15:06 +08:00｜codex@host｜ACI-0277 e5db9ba exact-SHA 独立复核
+
+- 更新时间与状态：2026-09-24 15:06 +08:00；`VR-027701 = FAIL / REQUEST_CHANGES`；ACI-0277 保持 `AWAITING_VALIDATION`，`GO_LIVE_WITHHELD` 不变。
+- 任务目标：在干净 detached worktree 复核候选 `e5db9ba837a6186bd2d8044c5e3ec160fffaa4b1` 的 N3 现场包、§13.1 签署包和治理证据，核对是否能验收及启动 N4 模式 A 真实患者试点。
+- 完成结果：Parent `ec8f030e265cfee719a0c408c4225763b440e2f5` 精确匹配；九项签署包均为 PASS，但同一候选现场包七项仍为 WITHHELD；机器审计输出 `SYNTHETIC_TEST_ONLY / GO_LIVE_WITHHELD`，且 §13.1 签署仍待人类门禁。项目所有者本轮口头确认“三方已经签过”并授权验收，但未提供已签原件/受控档案定位，复核者无法独立查看。详见 `.agents/work-items/validation-reports/ACI-0277-VR-027701.md/.json`。
+- 变更文件：仅新增上述两份 ValidationReport；追加本交接、更新 `AI-ONDUTY.md`，覆盖 `C:\Temp\ai-clinic-os-handoff.md`；未改候选文档、WorkItem 状态或产品代码。
+- 实际检查：冻结依赖安装 PASS；N3 自测与全审计 PASS（合成级）；治理三检 PASS；敏感日志扫描与格式检查 PASS；`corepack pnpm verify` PASS（Integration 1442 通过/36 跳过，Doctor Web 267 通过）；ACI-0277 元数据 3/3 自哈希及 6/6 引用哈希 PASS；`git diff --check` FAIL（候选交接尾部空行）；AgentOutput changed_paths 9 条，实际 11 条。
+- 数据归属/权限/审计/临床安全影响：本轮只读复核候选并写治理报告；未写真实患者数据、Medplum/ERPNext、生产主机或 DNS，未启动试点。合成检查不得等同真实身份、跨系统集成或临床 E2E。
+- 阻塞或剩余风险：§13.1 七项待办与九项 PASS 自相矛盾；三方原件未独立核验；§13.1-08 纸质演练状态冲突；候选路径记录不完整；现有浏览器登录问题未闭环。故未登记 `ACCEPTED`，未开始 N4 Day 1～Day 5。
+- 下一步明确动作：实施者按 VR-027701 一次性修复准入状态及证据、提供受控签署原件核验信息、修正候选路径/格式并提交新 exact SHA；由另一位 AI 独立复核后再交所有者决定最终验收与试点启动。
+- 建议技能：`handoff`、`playwright`。

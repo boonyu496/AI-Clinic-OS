@@ -1,0 +1,106 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027701",
+  "work_item_id": "ACI-0277",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "e5db9ba837a6186bd2d8044c5e3ec160fffaa4b1",
+  "repository_head": "e5db9ba837a6186bd2d8044c5e3ec160fffaa4b1",
+  "parent_commit": "ec8f030e265cfee719a0c408c4225763b440e2f5",
+  "commands": [
+    "git worktree add --detach C:\\Temp\\clinic-aci0277-review-e5db9ba e5db9ba837a6186bd2d8044c5e3ec160fffaa4b1",
+    "git rev-parse HEAD; git rev-list --parents -n 1 HEAD; git status --porcelain=v1; git diff --check ec8f030e..HEAD; git diff --name-only ec8f030e..HEAD",
+    "corepack pnpm install --frozen-lockfile",
+    "node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs --self-test",
+    "node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs",
+    "corepack pnpm validate:work-items; corepack pnpm validate:handoffs; corepack pnpm validate:agent-governance",
+    "corepack pnpm scan:sensitive-logs; corepack pnpm format:check",
+    "corepack pnpm verify",
+    "Independent ACI-0277 self-hash, reference byte-hash, changed-path and Section 13.1 status reconciliation"
+  ],
+  "results": [
+    {
+      "command": "Exact-SHA detached clean worktree, parent and dependency installation",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0277-VR-027701.md",
+        "integrity_sha256": "3ea63e1c3d8294a4a05bdf0300f78c1c1dc5a0d9f66b9f95e4861bde4e160660"
+      }
+    },
+    {
+      "command": "N3 self-test and full audit; governance three checks; sensitive logs and format",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0277-VR-027701.md",
+        "integrity_sha256": "3ea63e1c3d8294a4a05bdf0300f78c1c1dc5a0d9f66b9f95e4861bde4e160660"
+      }
+    },
+    {
+      "command": "corepack pnpm verify, including integration and doctor-web tests and build",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0277-VR-027701.md",
+        "integrity_sha256": "3ea63e1c3d8294a4a05bdf0300f78c1c1dc5a0d9f66b9f95e4861bde4e160660"
+      }
+    },
+    {
+      "command": "Section 13.1 nine-row PASS claims against field pack WITHHELD rows and audit pending human gates",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0277-VR-027701.md",
+        "integrity_sha256": "3ea63e1c3d8294a4a05bdf0300f78c1c1dc5a0d9f66b9f95e4861bde4e160660"
+      }
+    },
+    {
+      "command": "Three-party wet-signature independent verification",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0277-VR-027701.md",
+        "integrity_sha256": "3ea63e1c3d8294a4a05bdf0300f78c1c1dc5a0d9f66b9f95e4861bde4e160660"
+      }
+    },
+    {
+      "command": "AgentOutput changed_paths reconciliation and git diff --check",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0277-VR-027701.md",
+        "integrity_sha256": "3ea63e1c3d8294a4a05bdf0300f78c1c1dc5a0d9f66b9f95e4861bde4e160660"
+      }
+    }
+  ],
+  "coverage": [
+    "Exact candidate and parent SHA, isolated checkout and changed paths",
+    "N3 synthetic audit, governance checks and candidate metadata integrity",
+    "Section 13.1 field pack, signature pack and evidence consistency"
+  ],
+  "unverified_items": [
+    "Owner stated in this task that all three human principals have signed, but no signed copy, controlled archive locator or signatures were independently inspected.",
+    "No real production IAM and cross-role E2E, real FHIR/ERP integration, paper continuity drill or physical field verification was independently rerun.",
+    "No real patient data, remote deployment, DNS, public-port, production database or N4 Day 1-5 operation was touched. GO_LIVE_WITHHELD remains in force."
+  ],
+  "conclusion": "FAIL",
+  "decision": "FAIL / REQUEST_CHANGES / AWAITING_VALIDATION / GO_LIVE_WITHHELD",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0277-VR-027701.md",
+      "integrity_sha256": "3ea63e1c3d8294a4a05bdf0300f78c1c1dc5a0d9f66b9f95e4861bde4e160660"
+    },
+    {
+      "uri": "repo://docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
+      "integrity_sha256": "28fa68406130567b2aaf72d0143a2e7b96468119e1b9d3dd71853833fa8b4937"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md",
+      "integrity_sha256": "6e8a5adbb584002e21efb2c34c6ffcdc86799a64ab92edf1656d41a44f605fd4"
+    }
+  ],
+  "integrity_sha256": "21559fcb67dc7b5c39a9572650724e7e8a068c0274a1fbc5de56ab1ceee4a4c9"
+}
