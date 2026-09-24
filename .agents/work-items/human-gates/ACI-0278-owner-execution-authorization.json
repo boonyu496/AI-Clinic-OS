@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0278-SEC131-03-REAL-INTEGRATION-AUTHORIZATION-20260924",
+  "work_item_id": "ACI-0278",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-24T16:02:48+08:00",
+  "authorization_source": "direct owner instruction in current conversation: 确认启动，先制定计划再开始实施。 -> 计划制定后所有者确认启动",
+  "owner_instruction_summary": "批准开展 ACI-0278：推进真实生产环境的认证对接、双机真实集成与剩余门禁项攻坚（交付计划第 13.1 节门禁 §13.1-03）。在双机测试环境中核验分离权限认证凭据，执行合成数据全链路（接诊、正式签方、收费开票、发药核验、库存过账）、幂等性回放、异常安全阻断及跨系统全量对账，更新 docs/26 与 Section 13.1 签署包，严格保持 GO_LIVE_WITHHELD，实施者停在 AWAITING_VALIDATION 等待独立复核。",
+  "recording_clerk": "antigravity@host",
+  "scope": "Verify real service authentication credentials and execute live dual-host synthetic cross-system integration, contract, idempotency, failure, and reconciliation verification for Section 13.1 gate §13.1-03 while maintaining GO_LIVE_WITHHELD.",
+  "authorized_actions": [
+    "Verify dual-host connectivity and separate ERP API credentials (Stock User and Sales User) over secure SSH tunnel (127.0.0.1:8104)",
+    "Verify Integration runtime assembly and /health/ready reporting erpPlatform=configured and clinicErpHttp=configured",
+    "Execute synthetic cross-system clinical-to-operational workflow (Quick Visit, Note Confirm, Rx Sign, Billing Charge, Dispense Verify, Stock Deduct)",
+    "Execute idempotency replay and failure block / zero-negative-stock validation",
+    "Execute end-to-end reconciliation across Medplum, Integration Postgres, and ERPNext MariaDB",
+    "Record verified evidence in .agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
+    "Update §13.1-03 in docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md and SECTION-13-1-PILOT-SIGN-OFF-PACK.md to VERIFIED_PASS while maintaining overall GO_LIVE_WITHHELD",
+    "Stop at AWAITING_VALIDATION for independent review"
+  ],
+  "not_authorized": [
+    "No opening public ports 80/443 or modifying production DNS",
+    "No committing credentials, private keys, or API secrets into git repository or evidence texts",
+    "No admitting real patients or using production PHI",
+    "No pushing to git origin or modifying production databases",
+    "No claiming PRODUCTION-READY or lifting GO_LIVE_WITHHELD",
+    "No implementer self-acceptance"
+  ],
+  "prerequisites": [
+    "ACI-0277 accepted (AP-027701)",
+    "Double host SSH tunnel active (127.0.0.1:8104)",
+    "Integration runtime configured"
+  ],
+  "final_acceptance_gate": "HIGH: stop at AWAITING_VALIDATION for independent review before owner final acceptance."
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0278",
+  "title": "交付计划第 13.1 节 §13.1-03 双机真实跨系统认证、合同、幂等与对账核验闭环",
+  "construction_phase": "PRE_PILOT_GATES",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "dispense-financial-reconciliation",
+  "objective": "在双机测试环境中核验分离权限认证凭据，执行合成数据全链路（接诊、正式签方、收费开票、发药核验、库存过账）、幂等性回放、异常安全阻断及跨系统全量对账，更新 docs/26 与 Section 13.1 签署包，严格保持 GO_LIVE_WITHHELD，实施者停在 AWAITING_VALIDATION 等待独立复核。",
+  "non_goals": [
+    "不对公网开放 80/443 端口或修改生产 DNS",
+    "不接触真实患者数据或修改生产环境数据",
+    "不将真实凭据、私钥或 API Secret 提交至 git 仓库或写入证据文本",
+    "不向任何远程公网 Docker registry 或 git origin 执行 push",
+    "不直接宣称 CONTROLLED_PILOT_READY 或 PRODUCTION-READY",
+    "实施者不得自验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:\\\\Temp\\\\ai-clinic-os-handoff.md",
+    "infra/**",
+    "services/integration/**",
+    "apps/doctor-web/**"
+  ],
+  "forbidden_actions": [
+    "禁止开放公网 80/443 或修改生产 DNS",
+    "禁止在 git 或证据中硬编码凭据与私钥",
+    "禁止使用真实患者数据",
+    "禁止推送到远程 git 仓库或远程镜像源",
+    "禁止解除 GO_LIVE_WITHHELD",
+    "禁止实施者自验收"
+  ],
+  "acceptance_criteria": [
+    "双机 autossh 隧道 (127.0.0.1:8104) 连通，frappe.ping 返回 pong",
+    "Integration 容器装配分离权限凭据，/api/health/ready 呈现 erpPlatform=configured 与 clinicErpHttp=configured",
+    "合成全链路跨机执行成功（接诊、正式签方、开票收费、发药核验、扣库过账）",
+    "幂等性与异常阻断验证通过，零负库存",
+    "Medplum、Postgres 与 ERPNext MariaDB 水位全量对账核平",
+    "更新 docs/26 与 SECTION-13-1 签署包中 §13.1-03 为 VERIFIED_PASS，整体保持 GO_LIVE_WITHHELD",
+    "实机证据入库，自测通过后停在 AWAITING_VALIDATION 等待独立复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "reviewer.independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0278-owner-execution-authorization.json",
+    "integrity_sha256": "74edee4ce36565100f1b47fca9b571de5b6f2aa007d7c075c1afb036ad4bd516"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0278.json",
+    "integrity_sha256": "0b60d859cde72d6efbd22e29cf01ab6cf1ebf3468e0093a9a50e93ae706c89f1"
+  },
+  "notes": "Owner authorized real credentials and dual-host cross-system integration verification for §13.1-03.",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0278.json",
+    "integrity_sha256": "f52385887b10dcbf83b0a9686e7e21efd849cf549fe564a4870fd4fc47311652"
+  },
+  "integrity_sha256": "d55a7ba8c40a11c524239daa9c27bc61737d7d9877caf57fd2d2007f13f98f91"
+}

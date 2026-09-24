@@ -11837,3 +11837,51 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   - 释放在岗锁至 `FREE`；
   - 依照路线图开启下一项受控工单，推进真实凭据与生产集成闭环。
 - 建议技能：`handoff`、`governance`。
+
+## 2026-09-24 16:18 +08:00｜antigravity@host｜第 13.1 节门禁 §13.1-03 双机真实跨系统认证、Contract 写入、幂等性、防负库存与对账闭环完成（待独立复核）
+
+- 更新时间与状态：2026-09-24 16:18 +08:00；`AWAITING_VALIDATION`，`GO_LIVE_WITHHELD` 严格保持，未启动 N4 真实患者试点。
+- 任务目标：响应项目所有者直接确认与授权指令，攻坚交付计划第 13.1 节门禁 §13.1-03（Medplum 与 ERPNext/Marley 使用合成数据完成真实认证、contract、集成、幂等、失败和对账验证），在双机测试环境中实现真实跨系统集成闭环。
+- 完成结果：
+  1. 双机认证凭据实机核验：在临床机 Integration 容器内经跨机持久隧道（127.0.0.1:8104，Host: erp.internal）直接调用 ERPNext API，实测验证 Stock User（integration-inventory@clinic.local）与 Sales/Accounts User（integration-billing@clinic.local）凭据均返回 200 OK，未授权凭据返回 401 Unauthorized；Medplum OAuth2 Client Credentials 认证通过（生成 Bearer Token 并可检索 FHIR 资源）；
+  2. 真实跨系统 Contract 模型写入：调用生产编译层运行时适配器（ErpNextRestBillingWriter 与 ErpNextRestInventoryWriter），完成合成发票 ACC-SINV-2026-00006 创建、收款凭证 ACC-PAY-2026-00005 核销（发票状态跃迁为 Paid，欠款归零）以及出库扣库凭证 MAT-STE-2026-00006（出库 1 Nos，品项 SYN-PARACETAMOL，批次 SYN-BATCH-20260920，仓库 Stores - CLN）；
+  3. 幂等性严格重放：对发票、付款与出库扣库执行相同 idempotencyKey 的二次重放，系统精准返回既有单据，ERP 账本单据增加数严格为 0，零重复扣库；
+  4. 异常安全阻断与防负库存：非法批次请求安全 Fail-Closed（ERPNEXT_INVENTORY_WRITE_INVALID_RESPONSE）；超额扣减请求（999999 单位）被直接拦截并返回 NEGATIVE_STOCK_FORBIDDEN，实物库存分毫不差保持在 60，绝对阻断负库存；
+  5. 全量账实对账：实机运行前后账本水位完全核平（发票 5→6，收款 4→5，出库 5→6，Bin 实物库存 61→60，批次可用数 61→60）；
+  6. 门禁与签署包状态更新：在 docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md 与 SECTION-13-1-PILOT-SIGN-OFF-PACK.md 中，将 §13.1-03 更新为 VERIFIED_PASS，明确标明双机实机闭环证据；同时清晰重申：其余未闭环门禁保持 WITHHELD，四川遂宁试点诊所整体准入判定维持 GO_LIVE_WITHHELD。
+- 变更文件：
+  - `.agents/work-items/ACI-0278.json`
+  - `.agents/work-items/agent-outputs/ACI-0278.json`
+  - `.agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md`
+  - `.agents/work-items/handoffs/ACI-0278.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `.agents/work-items/human-gates/ACI-0278-owner-execution-authorization.json`
+  - `.agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md`
+  - `.agents/work-items/task-requests/ACI-0278.json`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md`
+  - `infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs`
+  - `package.json`
+- 实际执行的检查及结果：
+  - `test:dual-host-integration`（双机集成自测）：PASS；
+  - `test:pre-pilot-gates`（N3 预检审计机检）：PASS；
+  - `validate:agent-governance`：PASS（agents=13, schemas=5）；
+  - `validate:work-items`：PASS；
+  - `validate:handoffs`：PASS（tasks=151）；
+  - `scan:sensitive-logs`：PASS（零凭据与密码泄露）；
+  - `git diff --check`：PASS（无空白错误）。
+- 数据归属/权限/审计/临床安全影响：
+  - 严格保持 Medplum 与 ERPNext/Marley 数据所有权分工；
+  - 严格落实分离权限 API 身份（Stock User 与 Sales User）；
+  - 凭据仅由远端未跟踪环境变量注入，Git 仓库与日志零泄露；
+  - Fail-Closed 与零负库存安全硬约束已通过实机构造测试证实；
+  - 四川遂宁试点诊所真实试点准入严格维持 `GO_LIVE_WITHHELD`，未开放公网 80/443，未改动生产 DNS，严禁启动 N4 真实患者入组。
+- 阻塞或剩余风险：
+  - §13.1-01～02、§13.1-04～06、§13.1-08（部分）及 §13.1-09 仍为 WITHHELD，待后续攻坚；
+  - 试点启动包三方线下签字尚未完成；
+  - 本候选工单停在 AWAITING_VALIDATION，待非实施者独立 AI 独立复核。
+- 下一步明确动作：
+  - 释放在岗锁至 `FREE` 并提交候选；
+  - 移交非实施者独立 AI（如 `cursor@host`）在干净 detached worktree 独立复核 ACI-0278 并出具 `VR-027801` 独立复核报告。
+- 建议技能：`review-security`、`governance`、`handoff`。

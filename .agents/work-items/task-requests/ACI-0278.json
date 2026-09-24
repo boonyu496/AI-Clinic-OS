@@ -1,0 +1,66 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0278a001-2026-4278-a278-000000000001",
+  "work_item_id": "ACI-0278",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "orchestrator",
+  "correlation_id": "0278a001-2026-4278-a278-000000000002",
+  "causation_id": "0278a001-2026-4278-a278-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0278-owner-execution-authorization.json",
+        "integrity_sha256": "74edee4ce36565100f1b47fca9b571de5b6f2aa007d7c075c1afb036ad4bd516",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized dual-host real cross-system integration credentials, contract, and reconciliation verification for §13.1-03."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "74edee4ce36565100f1b47fca9b571de5b6f2aa007d7c075c1afb036ad4bd516"
+    }
+  },
+  "evidence": [],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0278-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review"
+        ]
+      }
+    ]
+  },
+  "description": "Verify real service authentication credentials and execute live dual-host synthetic cross-system integration, contract, idempotency, failure, and reconciliation verification for Section 13.1 gate §13.1-03 while maintaining GO_LIVE_WITHHELD.",
+  "requested_actions": [
+    "Verify dual-host connectivity and separate ERP API credentials over secure SSH tunnel (127.0.0.1:8104)",
+    "Verify Integration runtime assembly and /health/ready reporting erpPlatform=configured and clinicErpHttp=configured",
+    "Execute synthetic cross-system clinical-to-operational workflow (Quick Visit, Note Confirm, Rx Sign, Billing Charge, Dispense Verify, Stock Deduct)",
+    "Execute idempotency replay and failure block / zero-negative-stock validation",
+    "Execute end-to-end reconciliation across Medplum, Integration Postgres, and ERPNext MariaDB",
+    "Record verified evidence in .agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
+    "Update §13.1-03 in docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md and SECTION-13-1-PILOT-SIGN-OFF-PACK.md to VERIFIED_PASS while maintaining overall GO_LIVE_WITHHELD",
+    "Stop at AWAITING_VALIDATION for independent review"
+  ],
+  "forbidden_actions": [
+    "No opening public ports 80/443 or modifying production DNS",
+    "No committing credentials, private keys, or API secrets into git repository or evidence texts",
+    "No admitting real patients or using production PHI",
+    "No pushing to git origin or modifying production databases",
+    "No claiming PRODUCTION-READY or lifting GO_LIVE_WITHHELD",
+    "No implementer self-acceptance"
+  ],
+  "integrity_sha256": "3ab1179cf1a407090c0901779dc8c8604ac980314d8ba938879e909c9bfe6311"
+}

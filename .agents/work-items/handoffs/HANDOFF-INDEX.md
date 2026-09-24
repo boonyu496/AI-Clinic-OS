@@ -9,6 +9,7 @@
 
 ## 当前未关闭 WorkItem
 
+| ACI-0278 | AWAITING_VALIDATION | §13.1-03 双机真实跨系统认证（Stock User / Sales & Accounts User）、Contract 写入（发票/收款/扣库）、幂等重放、防负库存阻断与账本水位对账完成；现场包与签署包 §13.1-03 更新为 VERIFIED_PASS；待独立复核；GO_LIVE_WITHHELD。 |
 | ACI-0277 | ACCEPTED | VR-027704 独立复核 PASS（状态逐项对齐，docs/26 与 SECTION-13-1 一致）；项目所有者正式下达最终验收（AP-027701）。真实试点保持 GO_LIVE_WITHHELD。 |
 | ACI-0276 | ACCEPTED | VR-027604 exact SHA fa393d4 独立复核 CONDITIONAL_PASS，项目所有者本轮直接授权验收并核认模态契约（AP-027601）；本地 main 已含候选。服务器部署目标与连通性待确认；GO_LIVE_WITHHELD。 |
 | ACI-0275 | ACCEPTED | VR-027604 exact SHA fa393d4 独立复核 CONDITIONAL_PASS，项目所有者本轮直接授权验收并核认模态契约（AP-027501）；本地 main 已含候选。服务器部署目标与连通性待确认；GO_LIVE_WITHHELD。 |
