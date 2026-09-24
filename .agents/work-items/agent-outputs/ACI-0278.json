@@ -35,6 +35,11 @@
       "kind": "evidence_receipt",
       "uri": "repo://.agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
       "integrity_sha256": "e1b0702cad37f72269bbfb98f68776ff45522f8bc5dcb185b7bc3c24df98d806"
+    },
+    {
+      "kind": "evidence_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0278-VR-027806-remediation.md",
+      "integrity_sha256": "a55eafb77e39a57a2443b8da102a5afbf20511ca9ee5f98c67483abc4123e8ad"
     }
   ],
   "approval_plan": {
@@ -52,38 +57,32 @@
       }
     ]
   },
-  "summary": "Completed ACI-0278 live dual-host synthetic closed loop execution across Medplum (82.156.85.60) and ERPNext (154.8.237.187) via autossh tunnel 127.0.0.1:8104 using pure synthetic data (tenant CLN-PROD-001, clinic CLN-MAIN-001, drug SYN-PARACETAMOL, batch SYN-BATCH-20260920). Archived 7 raw JSON receipts and manifest into .agents/work-items/evidence/raw-receipts/ACI-0278/ (zero credentials/tokens). Enhanced verify-dual-host-integration-reconciliation.mjs with --verify-raw-receipts producing SYNTHETIC_DUAL_HOST_VERIFIED, and expanded self-test to 16 negative probes and 3 positive probes. MariaDB ledger watermarks verified delta +1/+1/+1/-1/-1/0 with zero negative stock. Stopped at AWAITING_VALIDATION and strictly maintained GO_LIVE_WITHHELD.",
+  "summary": "Software remediation of VR-027806 by codex@host, continued by cursor@host under owner authorization. Disk receipt checks now recompute watermark deltas, reject missing or negative quantities, and reject package-count doses. Frozen historical receipts are unchanged and fail closed with FAIL_RAW_RECEIPTS_INVALID. Repaired synthetic fixtures cap at SYNTHETIC_RAW_RECEIPTS_CONSISTENT / sourceVerification=UNVERIFIED / GO_LIVE_WITHHELD. SSH to both registered hosts timed out at banner; no new Medplum, Integration, or ERP receipts. Not full-chain acceptance.",
   "deliverables": [
     {
-      "path": ".agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
-      "description": "Evidence document recording live dual-host closed loop execution, raw receipt hashes, and watermark delta reconciliation"
+      "path": ".agents/work-items/evidence/ACI-0278-VR-027806-remediation.md",
+      "description": "Remediation note: fail-closed disk checks, preserved historical receipts, and the remaining unverified source chain"
     },
     {
-      "path": ".agents/work-items/evidence/raw-receipts/ACI-0278/",
-      "description": "Directory of 7 frozen raw JSON receipts and manifest from live Medplum and ERPNext test execution"
+      "path": ".agents/work-items/validation-reports/ACI-0278-VR-027806.md",
+      "description": "Independent review VR-027806 FAIL / REQUEST_CHANGES against candidate 255f8a8"
     },
     {
       "path": "infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs",
-      "description": "Dual-host verification script with verifyRawReceiptsDirectory, --verify-raw-receipts CLI mode, 16 adversarial negative probes, and fail-closed zero input"
+      "description": "Disk receipt mode recomputes watermarks, rejects negative quantities and package-count doses, and caps success at SYNTHETIC_RAW_RECEIPTS_CONSISTENT / UNVERIFIED"
     }
   ],
   "changed_paths": [
     ".agents/work-items/ACI-0278.json",
     ".agents/work-items/agent-outputs/ACI-0278.json",
-    ".agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/01-medplum-encounter.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/02-medplum-medication-request.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/03-medplum-medication-dispense.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/04-erpnext-sales-invoice.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/05-erpnext-payment-entry.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/06-erpnext-stock-entry.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/07-watermark-reconciliation.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/manifest.json",
+    ".agents/work-items/evidence/ACI-0278-VR-027806-remediation.md",
     ".agents/work-items/handoffs/ACI-0278.md",
     ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/validation-reports/ACI-0278-VR-027806.json",
+    ".agents/work-items/validation-reports/ACI-0278-VR-027806.md",
     "AI-HANDOFF.md",
     "AI-ONDUTY.md",
     "infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs"
   ],
-  "integrity_sha256": "d17e5e1cddd589d1eec8c4274e6eb68ba6dbfdfe612d9717e7fea403ffc7eb14"
+  "integrity_sha256": "0ba2f179518048e0203f83447a4d96d920ccb914504790a1248496e8d2b613cf"
 }

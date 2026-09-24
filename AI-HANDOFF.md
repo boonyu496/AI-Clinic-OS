@@ -12212,3 +12212,27 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   - 覆盖 `C:\Temp\ai-clinic-os-handoff.md` 快照；
   - 移交第三方独立 AI 开展第六轮复核（VR-027806）。
 - 建议技能：`governance`、`handoff`。
+
+## 2026-09-24 21:36 +08:00 codex@host｜ACI-0278 第六轮独立复核（VR-027806）
+
+- 状态：FAIL / REQUEST_CHANGES；工单 AWAITING_VALIDATION；§13.1-03 UNVERIFIED_REAL_INTEGRATION / WITHHELD；整体 GO_LIVE_WITHHELD。
+- 任务目标：在干净 detached worktree 独立复核候选 `255f8a8cb93dcc5c1eb0d5f1d0582add4261dd9a`，出具 `VR-027806`。
+- 完成结果：报告位于 `.agents/work-items/validation-reports/ACI-0278-VR-027806.md` 与同名 JSON。隔离副本中将 Bin/Batch 最终库存改成负数、将处方剂量改成异常数量并重算清单哈希，磁盘验证器两次仍报 `SYNTHETIC_DUAL_HOST_VERIFIED`。冻结处方原件写成 `500片`，与 500mg 规格不符；七份回执未覆盖病历确认与 Integration 持久意图、映射、审计原件，来源和运行 SHA 未独立复验。
+- 变更文件：上述报告两份、`.agents/work-items/handoffs/ACI-0278.md`、`.agents/work-items/handoffs/HANDOFF-INDEX.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md`；覆盖 `C:\Temp\ai-clinic-os-handoff.md`。候选代码和回执未修改。
+- 实际检查：exact SHA/父 SHA/16 路径/干净 detached/diff check 通过；治理自哈希 3/3、回执清单字节哈希 7/7 通过；内置 16 负例/3 正例自测通过；独立两项负例失败；frozen install、format、lint、typecheck、治理/工单/交接、敏感日志、N3 合成门禁通过。本轮未做全仓 verify 或双机远程只读核验。
+- 数据归属/权限/审计/临床安全影响：本轮仅本地合成证据复核，未接触真实患者或远程凭据；缺医师明确确认、Integration 审计/映射和非负库存校验，不能提升临床与经营证据等级。
+- 阻塞与下一步：先修复磁盘回执模式的水位动态重算、非负断言及异常处方拦截，补全同一操作 ID/exact 运行 SHA 的 Medplum 确认、Integration、ERP 原始只读证据，再冻结新候选供独立复核。不得验收、合入或放行试点。
+- 建议技能：无专用技能；按仓库治理流程独立复核。
+- 临时目录：Git 已注销 `C:\Temp\aci0278-review-255f8a8-codex`；frozen install 留下被忽略的 apps、packages、services、node_modules，因此前同类递归清理曾被自动审批拒绝，本轮未重试。
+
+## 2026-09-24 21:55 +08:00｜cursor@host｜ACI-0278 VR-027806 软件返修
+
+- 更新时间与状态：2026-09-24 21:55 +08:00；ACI-0278 保持 AWAITING_VALIDATION；§13.1-03 保持 UNVERIFIED_REAL_INTEGRATION / WITHHELD；整体 GO_LIVE_WITHHELD。本轮只完成软件返修，不是全链路验收。
+- 任务目标：按所有者授权接续 `codex@host` 已开始的 VR-027806 返修。锁当时仍为 ACTIVE 且未满 60 分钟；接管依据是所有者指令，不是过期锁规则。
+- 完成结果：磁盘回执从前后值重算水位，拒绝缺失、非数字和负值；结构化剂量单位限于 mg/g/mcg/ug/µg/ml/mL/IU，并与文本开头一致，因此自洽的 `500000片` 也会失败。冻结七份回执和历史证据正文未改。工单说明不再把 `SYNTHETIC_DUAL_HOST_VERIFIED` 当作当前结论。成功上限是 `SYNTHETIC_RAW_RECEIPTS_CONSISTENT / sourceVerification=UNVERIFIED`。
+- 变更文件：`verify-dual-host-integration-reconciliation.mjs`；VR-027806 报告两份；返修补记；ACI-0278 工单、AgentOutput、专项交接与索引；`AI-HANDOFF.md`；`AI-ONDUTY.md`。
+- 实际检查：`--self-test` PASS（21 项负例、3 项正例）；冻结目录 `--verify-raw-receipts` 退出码 1，`FAIL_RAW_RECEIPTS_INVALID`；默认 CLI 退出码 1。治理自哈希与引用哈希已按紧凑 JSON 算法重算。未运行全仓 `pnpm verify`、格式全量、Lint 或远程核对。
+- 数据归属/权限/审计/临床安全影响：未改 Medplum/ERP 数据所有权，未写远程主机，未使用真实患者。`500片`、`1盒` 与出库 `1 Nos` 没有已测试的换算；`status=active` 不是医师确认。
+- 阻塞或剩余风险：双机 SSH 在 banner 阶段超时。所有者未提供新入口，本会话未重试。缺病历确认、医师签方、Safety Engine、Integration 持久意图/映射/审计和 exact 运行 SHA。
+- 下一步明确动作：冻结本返修提交，交非实施者独立复核软件改动。不得验收、合入或放行试点。恢复受控连接后再采集同一操作 ID 的新合成原件。
+- 建议技能：governance、handoff。

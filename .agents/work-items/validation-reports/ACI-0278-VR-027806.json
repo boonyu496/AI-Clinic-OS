@@ -1,0 +1,127 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027806",
+  "work_item_id": "ACI-0278",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "255f8a8cb93dcc5c1eb0d5f1d0582add4261dd9a",
+  "commands": [
+    "git rev-parse HEAD and HEAD^; git status --porcelain=v1; git diff --check HEAD^..HEAD; compare 16 changed paths",
+    "Recompute 3 governance self-hashes, referenced byte hashes, and 7 receipt-manifest file hashes",
+    "node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs --verify-raw-receipts and --self-test",
+    "Independent temp-copy adversarial probes: negative stock and anomalous prescription dosage with recomputed manifest hashes",
+    "Default no-input verifier CLI",
+    "corepack pnpm install --frozen-lockfile; format:check; lint; typecheck; governance/work-item/handoff validation; sensitive log scan; test:pre-pilot-gates",
+    "Check docs/26 and Section 13.1 sign-off WITHHELD alignment",
+    "Independent dual-host read-only source and Integration durable-intent verification",
+    "corepack pnpm verify"
+  ],
+  "results": [
+    {
+      "command": "git rev-parse HEAD and HEAD^; git status --porcelain=v1; git diff --check HEAD^..HEAD; compare 16 changed paths",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027806.md",
+        "integrity_sha256": "df42ce6a713de3f015256d0ad7e20afafc6557c6bae8b8b86858d6f4f961f04e"
+      }
+    },
+    {
+      "command": "Recompute 3 governance self-hashes, referenced byte hashes, and 7 receipt-manifest file hashes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027806.md",
+        "integrity_sha256": "df42ce6a713de3f015256d0ad7e20afafc6557c6bae8b8b86858d6f4f961f04e"
+      }
+    },
+    {
+      "command": "node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs --verify-raw-receipts and --self-test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027806.md",
+        "integrity_sha256": "df42ce6a713de3f015256d0ad7e20afafc6557c6bae8b8b86858d6f4f961f04e"
+      }
+    },
+    {
+      "command": "Independent temp-copy adversarial probes: negative stock and anomalous prescription dosage with recomputed manifest hashes",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027806.md",
+        "integrity_sha256": "df42ce6a713de3f015256d0ad7e20afafc6557c6bae8b8b86858d6f4f961f04e"
+      }
+    },
+    {
+      "command": "Default no-input verifier CLI",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027806.md",
+        "integrity_sha256": "df42ce6a713de3f015256d0ad7e20afafc6557c6bae8b8b86858d6f4f961f04e"
+      }
+    },
+    {
+      "command": "corepack pnpm install --frozen-lockfile; format:check; lint; typecheck; governance/work-item/handoff validation; sensitive log scan; test:pre-pilot-gates",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027806.md",
+        "integrity_sha256": "df42ce6a713de3f015256d0ad7e20afafc6557c6bae8b8b86858d6f4f961f04e"
+      }
+    },
+    {
+      "command": "Check docs/26 and Section 13.1 sign-off WITHHELD alignment",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027806.md",
+        "integrity_sha256": "df42ce6a713de3f015256d0ad7e20afafc6557c6bae8b8b86858d6f4f961f04e"
+      }
+    },
+    {
+      "command": "Independent dual-host read-only source and Integration durable-intent verification",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027806.md",
+        "integrity_sha256": "df42ce6a713de3f015256d0ad7e20afafc6557c6bae8b8b86858d6f4f961f04e"
+      }
+    },
+    {
+      "command": "corepack pnpm verify",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027806.md",
+        "integrity_sha256": "df42ce6a713de3f015256d0ad7e20afafc6557c6bae8b8b86858d6f4f961f04e"
+      }
+    }
+  ],
+  "coverage": [
+    "Exact candidate and parent in clean detached worktree; 16 changed paths",
+    "Governance self-hashes, referenced byte hashes and seven receipt-manifest byte hashes",
+    "Disk receipt verifier baseline and independent negative-stock and unsafe-dosage adversarial probes",
+    "Frozen install, formatting, lint, typecheck, governance and pre-pilot synthetic gates",
+    "Section 13.1-03 UNVERIFIED_REAL_INTEGRATION / WITHHELD and GO_LIVE_WITHHELD alignment"
+  ],
+  "unverified_items": [
+    "Disk receipt verifier accepts negative final Bin and Batch inventory after manifest hash recomputation",
+    "Disk receipt verifier accepts anomalous prescription dosage and frozen receipt already says 500 tablets rather than 500 mg",
+    "No confirmed clinical note or Integration Postgres durable intent, mapping, idempotency, authorization and audit original receipts",
+    "No independent live host read-only source check or exact running service SHA verification",
+    "Full pnpm verify not run in this sixth review because deterministic blocking failures were reproduced"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027806.md",
+      "integrity_sha256": "df42ce6a713de3f015256d0ad7e20afafc6557c6bae8b8b86858d6f4f961f04e"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
+      "integrity_sha256": "e1b0702cad37f72269bbfb98f68776ff45522f8bc5dcb185b7bc3c24df98d806"
+    }
+  ],
+  "integrity_sha256": "2ff0c35d9dc8d253dfd1a6f53959f202e0c2c0bc1d9a70767c3e81ee88870d3d"
+}

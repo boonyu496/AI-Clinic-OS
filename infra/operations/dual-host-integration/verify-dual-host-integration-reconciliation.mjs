@@ -1,5 +1,13 @@
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -592,9 +600,8 @@ export function generateVerificationReport(liveEvidence = null) {
 }
 
 /**
- * Verifies frozen raw host receipts and reconciliation evidence in the specified directory.
- * Fails closed if the directory, manifest, or any raw receipt file is missing, corrupted,
- * has a SHA mismatch, has invalid cross-references, or exhibits non-zero ledger mismatches.
+ * Checks consistency of archived receipt files; it does not authenticate their host origin.
+ * Fails closed on missing files, hash mismatches, invalid cross-references, or bad watermarks.
  */
 export function verifyRawReceiptsDirectory(
   receiptsDir = DEFAULT_RAW_RECEIPTS_DIR,
@@ -639,6 +646,19 @@ export function verifyRawReceiptsDirectory(
       gateStatus: "FAIL_RAW_RECEIPTS_MANIFEST_CORRUPT",
       goLiveStatus: "GO_LIVE_WITHHELD",
       error: `Failed to parse manifest.json: ${err.message}`,
+      remainingWithheldGates: REMAINING_WITHHELD_GATES,
+    };
+  }
+
+  if (!manifest || typeof manifest !== "object" || Array.isArray(manifest)) {
+    return {
+      workItemId: "ACI-0278",
+      gateId: "§13.1-03",
+      classification: "SYNTHETIC_TEST_ONLY",
+      ok: false,
+      gateStatus: "FAIL_RAW_RECEIPTS_MANIFEST_CORRUPT",
+      goLiveStatus: "GO_LIVE_WITHHELD",
+      error: "manifest.json must contain an object",
       remainingWithheldGates: REMAINING_WITHHELD_GATES,
     };
   }
@@ -772,6 +792,24 @@ export function verifyRawReceiptsDirectory(
     };
   }
 
+  if (
+    [enc, rx, disp, sinv, pay, ste, wmk].some(
+      (receipt) =>
+        !receipt || typeof receipt !== "object" || Array.isArray(receipt),
+    )
+  ) {
+    return {
+      workItemId: "ACI-0278",
+      gateId: "§13.1-03",
+      classification: "SYNTHETIC_TEST_ONLY",
+      ok: false,
+      gateStatus: "FAIL_RAW_RECEIPTS_CORRUPT_JSON",
+      goLiveStatus: "GO_LIVE_WITHHELD",
+      error: "Each receipt JSON file must contain an object",
+      remainingWithheldGates: REMAINING_WITHHELD_GATES,
+    };
+  }
+
   // 1. Encounter
   if (
     enc.resourceType !== "Encounter" ||
@@ -796,6 +834,40 @@ export function verifyRawReceiptsDirectory(
     if (rx.encounter?.reference !== `Encounter/${enc.id}`) {
       mismatchReasons.push(
         `Prescription encounter reference mismatch: expected 'Encounter/${enc.id}', got '${rx.encounter?.reference}'`,
+      );
+    }
+    const instruction = rx.dosageInstruction?.[0];
+    const dose = instruction?.doseAndRate?.[0]?.doseQuantity;
+    const textDose =
+      typeof instruction?.text === "string"
+        ? instruction.text.match(/^\s*(\d+(?:\.\d+)?)\s*([^\d\s]+)/u)
+        : null;
+    const doseUnit = typeof dose?.unit === "string" ? dose.unit.trim() : "";
+    const structuredDoseUnits = new Set([
+      "mg",
+      "g",
+      "mcg",
+      "ug",
+      "µg",
+      "ml",
+      "mL",
+      "IU",
+    ]);
+    if (
+      !Array.isArray(rx.dosageInstruction) ||
+      rx.dosageInstruction.length !== 1 ||
+      !Array.isArray(instruction?.doseAndRate) ||
+      instruction.doseAndRate.length !== 1 ||
+      typeof dose?.value !== "number" ||
+      !Number.isFinite(dose.value) ||
+      dose.value <= 0 ||
+      !structuredDoseUnits.has(doseUnit) ||
+      !textDose ||
+      Number(textDose[1]) !== dose.value ||
+      textDose[2] !== doseUnit
+    ) {
+      mismatchReasons.push(
+        "MedicationRequest dosage requires a positive structured doseQuantity in mg, g, mcg, ml, or IU matching the leading dose in dosageInstruction.text; package counts and clinician sign-off are not dose evidence",
       );
     }
   }
@@ -925,34 +997,66 @@ export function verifyRawReceiptsDirectory(
       "07-watermark-reconciliation.json missing watermarks object",
     );
   } else {
-    const d = wmk.watermarks.deltas;
-    if (!d) {
-      mismatchReasons.push("Watermark deltas missing");
-    } else {
-      if (d.salesInvoiceDelta !== 1)
-        mismatchReasons.push(
-          `Watermark salesInvoiceDelta expected 1, got ${d.salesInvoiceDelta}`,
-        );
-      if (d.paymentEntryDelta !== 1)
-        mismatchReasons.push(
-          `Watermark paymentEntryDelta expected 1, got ${d.paymentEntryDelta}`,
-        );
-      if (d.stockEntryDelta !== 1)
-        mismatchReasons.push(
-          `Watermark stockEntryDelta expected 1, got ${d.stockEntryDelta}`,
-        );
-      if (d.binStockDeductionDelta !== 1)
-        mismatchReasons.push(
-          `Watermark binStockDeductionDelta expected 1, got ${d.binStockDeductionDelta}`,
-        );
-      if (d.batchDeductionDelta !== 1)
-        mismatchReasons.push(
-          `Watermark batchDeductionDelta expected 1, got ${d.batchDeductionDelta}`,
-        );
-      if (d.unpaidBalanceDelta !== 0)
-        mismatchReasons.push(
-          `Watermark unpaidBalanceDelta expected 0, got ${d.unpaidBalanceDelta}`,
-        );
+    const { baseline, final, deltas } = wmk.watermarks;
+    const countKeys = ["salesInvoices", "payments", "stockEntries"];
+    const amountKeys = ["binQty", "batchQty", "unpaidBalance"];
+    const watermarkStart = mismatchReasons.length;
+    for (const key of countKeys) {
+      for (const [label, values] of [
+        ["baseline", baseline],
+        ["final", final],
+      ]) {
+        if (!Number.isInteger(values?.[key]) || values[key] < 0) {
+          mismatchReasons.push(
+            `Watermark ${label}.${key} must be a non-negative integer`,
+          );
+        }
+      }
+    }
+    for (const key of amountKeys) {
+      for (const [label, values] of [
+        ["baseline", baseline],
+        ["final", final],
+      ]) {
+        if (
+          typeof values?.[key] !== "number" ||
+          !Number.isFinite(values[key]) ||
+          values[key] < 0
+        ) {
+          mismatchReasons.push(
+            `Watermark ${label}.${key} must be a non-negative finite number`,
+          );
+        }
+      }
+    }
+    if (mismatchReasons.length === watermarkStart) {
+      const calculated = {
+        salesInvoiceDelta: final.salesInvoices - baseline.salesInvoices,
+        paymentEntryDelta: final.payments - baseline.payments,
+        stockEntryDelta: final.stockEntries - baseline.stockEntries,
+        binStockDeductionDelta: baseline.binQty - final.binQty,
+        batchDeductionDelta: baseline.batchQty - final.batchQty,
+        unpaidBalanceDelta: final.unpaidBalance - baseline.unpaidBalance,
+      };
+      for (const [key, expected] of Object.entries({
+        salesInvoiceDelta: 1,
+        paymentEntryDelta: 1,
+        stockEntryDelta: 1,
+        binStockDeductionDelta: 1,
+        batchDeductionDelta: 1,
+        unpaidBalanceDelta: 0,
+      })) {
+        if (
+          Math.abs(calculated[key] - expected) > 1e-9 ||
+          typeof deltas?.[key] !== "number" ||
+          !Number.isFinite(deltas[key]) ||
+          Math.abs(deltas[key] - calculated[key]) > 1e-9
+        ) {
+          mismatchReasons.push(
+            `Watermark ${key} does not match baseline/final and expected ${expected}`,
+          );
+        }
+      }
     }
     if (wmk.zeroNegativeStockAsserted !== true) {
       mismatchReasons.push(
@@ -981,8 +1085,14 @@ export function verifyRawReceiptsDirectory(
     gateId: "§13.1-03",
     classification: "SYNTHETIC_TEST_ONLY",
     ok: true,
-    gateStatus: "SYNTHETIC_DUAL_HOST_VERIFIED",
+    gateStatus: "SYNTHETIC_RAW_RECEIPTS_CONSISTENT",
     goLiveStatus: "GO_LIVE_WITHHELD",
+    sourceVerification: "UNVERIFIED",
+    unverifiedItems: [
+      "Clinical note confirmation, physician sign-off, and Safety Engine result",
+      "Integration durable intent, scope mapping, idempotency, and audit receipts",
+      "Independent host readback and exact running service SHA",
+    ],
     correlationId: manifest.correlationId,
     timestamp: manifest.timestamp,
     receiptsDirectory: path
@@ -1499,52 +1609,139 @@ export function selfTest() {
     "Probe 18 failed: Gate status must be FAIL_RAW_RECEIPTS_MANIFEST_MISSING",
   );
 
-  // Probe 19: Positive raw receipts verification against DEFAULT_RAW_RECEIPTS_DIR
-  const positiveRawReport = verifyRawReceiptsDirectory(
-    DEFAULT_RAW_RECEIPTS_DIR,
-  );
+  // Probe 19: Preserve the frozen, invalid source receipts rather than editing history.
+  const frozenRawReport = verifyRawReceiptsDirectory(DEFAULT_RAW_RECEIPTS_DIR);
   invariant(
-    positiveRawReport.ok === true,
-    `Probe 19 failed: Frozen raw receipts must verify cleanly, reasons: ${positiveRawReport.mismatchReasons?.join("; ")}`,
+    frozenRawReport.ok === false &&
+      frozenRawReport.gateStatus === "FAIL_RAW_RECEIPTS_INVALID" &&
+      frozenRawReport.mismatchReasons.some((reason) =>
+        reason.includes("dosage"),
+      ) &&
+      frozenRawReport.mismatchReasons.some((reason) =>
+        reason.includes("unpaidBalance"),
+      ),
+    "Probe 19 failed: Frozen receipts with ambiguous dose and missing balance must fail closed",
   );
-  invariant(
-    positiveRawReport.gateStatus === "SYNTHETIC_DUAL_HOST_VERIFIED",
-    "Probe 19 failed: Valid raw receipts must yield SYNTHETIC_DUAL_HOST_VERIFIED",
+
+  // Probe 20: Only a repaired synthetic fixture may pass local consistency checks.
+  const testDir = mkdtempSync(
+    path.join(tmpdir(), "aci0278-receipts-selftest-"),
   );
-  invariant(
-    positiveRawReport.classification === "SYNTHETIC_TEST_ONLY",
-    "Probe 19 failed: Must classify as SYNTHETIC_TEST_ONLY",
-  );
-  invariant(
-    positiveRawReport.goLiveStatus === "GO_LIVE_WITHHELD",
-    "Probe 19 failed: Must maintain GO_LIVE_WITHHELD",
-  );
-  invariant(
-    positiveRawReport.verifiedDocuments.salesInvoiceId ===
-      "ACC-SINV-2026-00007",
-    "Probe 19 failed: Sales invoice ID must match ACC-SINV-2026-00007",
-  );
-  invariant(
-    positiveRawReport.verifiedDocuments.paymentEntryId === "ACC-PAY-2026-00006",
-    "Probe 19 failed: Payment entry ID must match ACC-PAY-2026-00006",
-  );
-  invariant(
-    positiveRawReport.verifiedDocuments.stockEntryId === "MAT-STE-2026-00008",
-    "Probe 19 failed: Stock entry ID must match MAT-STE-2026-00008",
-  );
-  invariant(
-    positiveRawReport.watermarks.deltas.salesInvoiceDelta === 1,
-    "Probe 19 failed: Sales invoice delta must be 1",
-  );
-  invariant(
-    positiveRawReport.watermarks.deltas.binStockDeductionDelta === 1,
-    "Probe 19 failed: Bin deduction delta must be 1",
-  );
+  try {
+    for (const filename of [...REQUIRED_RECEIPT_FILES, "manifest.json"]) {
+      copyFileSync(
+        path.join(DEFAULT_RAW_RECEIPTS_DIR, filename),
+        path.join(testDir, filename),
+      );
+    }
+    const testManifestPath = path.join(testDir, "manifest.json");
+    const testManifest = JSON.parse(readFileSync(testManifestPath, "utf8"));
+    const rewrite = (filename, mutate) => {
+      const filePath = path.join(testDir, filename);
+      const data = JSON.parse(readFileSync(filePath, "utf8"));
+      mutate(data);
+      const bytes = `${JSON.stringify(data, null, 2)}\n`;
+      writeFileSync(filePath, bytes);
+      testManifest.files[filename] = computeSha256(bytes);
+      writeFileSync(
+        testManifestPath,
+        `${JSON.stringify(testManifest, null, 2)}\n`,
+      );
+    };
+    rewrite("02-medplum-medication-request.json", (rx) => {
+      rx.dosageInstruction[0].text = "500mg 口服 每日一次 共 1 天";
+      rx.dosageInstruction[0].doseAndRate = [
+        { doseQuantity: { value: 500, unit: "mg" } },
+      ];
+    });
+    rewrite("07-watermark-reconciliation.json", (receipt) => {
+      receipt.watermarks.baseline.unpaidBalance = 0;
+      receipt.watermarks.final.unpaidBalance = 0;
+    });
+    const positiveRawReport = verifyRawReceiptsDirectory(testDir);
+    invariant(
+      positiveRawReport.ok === true &&
+        positiveRawReport.gateStatus === "SYNTHETIC_RAW_RECEIPTS_CONSISTENT" &&
+        positiveRawReport.sourceVerification === "UNVERIFIED" &&
+        positiveRawReport.goLiveStatus === "GO_LIVE_WITHHELD",
+      `Probe 20 failed: Repaired synthetic fixture must be locally consistent only: ${positiveRawReport.mismatchReasons?.join("; ")}`,
+    );
+
+    // Probes 21–23 recompute manifest hashes to test semantics, not file tampering.
+    rewrite("07-watermark-reconciliation.json", (receipt) => {
+      receipt.watermarks.baseline.binQty = 0;
+      receipt.watermarks.final.binQty = -1;
+      receipt.watermarks.baseline.batchQty = 0;
+      receipt.watermarks.final.batchQty = -1;
+    });
+    const negativeStock = verifyRawReceiptsDirectory(testDir);
+    invariant(
+      negativeStock.ok === false &&
+        negativeStock.mismatchReasons.some((reason) =>
+          reason.includes("final.binQty"),
+        ) &&
+        negativeStock.mismatchReasons.some((reason) =>
+          reason.includes("final.batchQty"),
+        ),
+      "Probe 21 failed: Rehashed negative stock must fail closed",
+    );
+    rewrite("07-watermark-reconciliation.json", (receipt) => {
+      receipt.watermarks.baseline.binQty = 60;
+      receipt.watermarks.final.binQty = 59;
+      receipt.watermarks.baseline.batchQty = 60;
+      receipt.watermarks.final.batchQty = 59;
+      receipt.watermarks.deltas.binStockDeductionDelta = 99;
+    });
+    const contradictoryDelta = verifyRawReceiptsDirectory(testDir);
+    invariant(
+      contradictoryDelta.ok === false &&
+        contradictoryDelta.mismatchReasons.some((reason) =>
+          reason.includes("binStockDeductionDelta"),
+        ),
+      "Probe 22 failed: Rehashed contradictory delta must fail closed",
+    );
+    rewrite("07-watermark-reconciliation.json", (receipt) => {
+      receipt.watermarks.deltas.binStockDeductionDelta = 1;
+    });
+    rewrite("02-medplum-medication-request.json", (rx) => {
+      rx.dosageInstruction[0].text = "500000片 口服 每日一次";
+    });
+    const anomalousDose = verifyRawReceiptsDirectory(testDir);
+    invariant(
+      anomalousDose.ok === false &&
+        anomalousDose.mismatchReasons.some((reason) =>
+          reason.includes("dosage"),
+        ),
+      "Probe 23 failed: Rehashed contradictory prescription dose must fail closed",
+    );
+    rewrite("02-medplum-medication-request.json", (rx) => {
+      rx.dosageInstruction[0].text = "500000片 口服 每日一次";
+      rx.dosageInstruction[0].doseAndRate = [
+        { doseQuantity: { value: 500000, unit: "片" } },
+      ];
+    });
+    const packageCountDose = verifyRawReceiptsDirectory(testDir);
+    invariant(
+      packageCountDose.ok === false &&
+        packageCountDose.mismatchReasons.some((reason) =>
+          reason.includes("dosage"),
+        ),
+      "Probe 24 failed: Self-consistent package-count dose must fail closed",
+    );
+  } finally {
+    const resolved = path.resolve(testDir);
+    invariant(
+      path.dirname(resolved) === path.resolve(tmpdir()) &&
+        path.basename(resolved).startsWith("aci0278-receipts-selftest-"),
+      "Unsafe self-test cleanup path",
+    );
+    rmSync(resolved, { recursive: true, force: true });
+  }
 
   return {
     ok: true,
     selfTest: "PASS",
-    negativeProbesPassed: 16,
+    negativeProbesPassed: 21,
     positiveProbesPassed: 3,
     classification: "SYNTHETIC_TEST_ONLY",
   };
