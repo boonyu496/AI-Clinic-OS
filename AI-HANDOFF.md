@@ -11634,3 +11634,15 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
 - 阻塞或剩余风险：owner 原始裁定对话未由复核者独立取证；候选三个 WorkItem 仍为 `AWAITING_VALIDATION`；完整临床流程和真实系统集成未验证；候选完整性脚本尚未接入常规 `pnpm verify`。
 - 下一步明确动作：项目所有者核认 ACI-0275 裁定记录与其原始决定一致，决定正式接受；随后按治理流程更新 WorkItem 状态。merge、push、deploy 分别授权。
 - 建议技能：`playwright`、`product-design:audit`。
+
+## 2026-09-24 13:32 +08:00｜codex@host｜ACI-0274/0275/0276 所有者验收、本地合入与临床机静态站部署
+
+- 更新时间与状态：2026-09-24 13:32 +08:00；`ACCEPTED / DEPLOYED_LOOPBACK_STATIC / GO_LIVE_WITHHELD`。项目所有者在本轮明确指令“授权验收合入，部署到服务器，我现在打开服务器测试”。
+- 任务目标：验收 exact candidate `fa393d4bc2b82906250188d99f9c90ac8e4ce2d3` 的三阶段改版，提交本地 main 治理证据，并部署至仓库拓扑指定的临床机 Doctor Web 回环站供测试。
+- 完成结果：登记 `AP-027401`、`AP-027501`、`AP-027601`，三 WorkItem 为 `ACCEPTED`；复核与验收治理提交 `ef38cfbe8fd902694ab6e85108f38a8d6d09b526`。候选代码原已在 main，无额外分支合并，未 push。干净 detached `fa393d4` 构建静态包后，仅将临床机 `/opt/clinic-os/current` 从旧 release 原子切至 `/opt/clinic-os/releases/aci0274-0276-fa393d4-oidc-tenant-20260924`，旧 release 保留。部署细节见 `.agents/work-items/evidence/ACI-0274-0276-acceptance-deploy-20260924.md`。
+- 变更文件：三份 owner-final-acceptance、三 WorkItem、三 Task handoff、HANDOFF-INDEX、VR-027604 两件、上述部署证据、`AI-HANDOFF.md`、`AI-ONDUTY.md` 与 `C:\Temp\ai-clinic-os-handoff.md`；未改候选产品代码、Nginx 配置、Integration/Dex、数据库、DNS、防火墙。
+- 实际检查：`corepack pnpm verify` 退出码 0（Doctor Web 51/267、Integration 205 文件通过/14 跳过、1442 测试通过/36 跳过）；9/9 自哈希、50/50 外部引用通过；构建归档与远端文件 SHA-256 一致；`nginx -t` PASS；新首页/CSS/JS 经回环 HTTPS 返回 200 且内容哈希一致；Integration live/ready 与 Dex discovery 200；公网 80/443 无监听；旧 release 可回退。
+- 数据归属/权限/审计/临床安全影响：仅静态 Doctor Web 改版与治理状态；未做真实患者读写、临床正式动作、跨系统集成或生产启用。`SYNTHETIC_TEST_ONLY`、`GO_LIVE_WITHHELD` 不变。
+- 阻塞或剩余风险：域名在工作站解析为 127.0.0.1 且公网 80/443 关闭；现有证书自签名。自动审批策略拒绝后台启动本地 SSH 浏览器隧道，未绕行；本轮仅静态/HTTP 核验，未做真实浏览器登录或完整 E2E。用户需自行使用既有受控通道或手动建立转发后测试。
+- 下一步明确动作：用户在同一工作站建立到临床机回环 443 的 SSH 转发，打开 `https://clinic.boonai.cn/` 走查；如页面异常，先核对报告与 release 哈希，必要时按证据文档把 current 原子切回 ACI-0255 旧 release。正式上线仍需独立门禁。
+- 建议技能：`playwright`、`build-web-apps:frontend-testing-debugging`。
