@@ -12139,3 +12139,16 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   - 释放在岗锁置为 `FREE` 并冻结候选 SHA；
   - 移交第三方独立 AI 复审。
 - 建议技能：`governance`、`handoff`。
+
+## 2026-09-24 20:53 +08:00｜codex@host｜ACI-0278 第五轮独立复核限定范围通过
+
+- 更新时间与状态：2026-09-24 20:53 +08:00；VR-027805 为 CONDITIONAL_PASS，仅限 F1 软件返修与治理/格式；ACI-0278 保持 AWAITING_VALIDATION，§13.1-03 保持 UNVERIFIED_REAL_INTEGRATION / WITHHELD，整体 GO_LIVE_WITHHELD。
+- 任务目标：在干净独立 detached worktree 对 exact SHA `6f6727a187d9f084c8ca145aa49596eb8e309578` 执行第五轮独立复核，检查 VR-027804 F1、治理哈希、准入状态和全量本地门禁。
+- 完成结果：8/8 changed_paths 匹配。上一轮全零哈希/缺 ERP host 假通过已被拒绝；正确 ERP host 加自报非 dummy 回执只返回 SYNTHETIC_RECONCILIATION_PASS，任何自报真实通过均被拒绝。G1 自哈希 3/3、引用哈希 4/4；F2/F3 通过。报告为 `.agents/work-items/validation-reports/ACI-0278-VR-027805.md` 与同名 JSON；未改候选业务代码。
+- 变更文件：新增 VR-027805 两份报告；追加 `.agents/work-items/handoffs/ACI-0278.md` 与本交接；更新 `.agents/work-items/handoffs/HANDOFF-INDEX.md`、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查：exact SHA/父 SHA、干净 detached 状态、8/8 路径、治理三份 JSON 自哈希和四处引用字节哈希；frozen install、14 项内置负例、六项独立矩阵、默认 CLI 退出码、N3 合成审计、全量 `corepack pnpm verify`。verify 退出码 0；Integration 1442 通过/36 跳过，医生端 267 通过，构建完成。未做远程双机与真实数据库只读核对。
+- 数据归属/权限/审计/临床安全影响：未接触远程主机、凭据、真实数据库或真实患者数据；未修改业务实现、租户权限、审计或库存规则。离线脚本不再把自报摘要升级为真实集成通过。
+- 阻塞或剩余风险：完整 Medplum→Integration→ERP 全链路原始只读回执缺失；内部自报 PASS_VERIFIED 子项不能作真实来源证据；跳过测试不算通过。
+- 下一步明确动作：受控合成数据范围冻结 Medplum 正式临床资源、Integration durable intent/映射/发药核验、ERP 正式单据/库存水位原始只读回执，绑定 exact 运行 SHA 与同一操作/关联 ID，再由非实施者核对。保持整项工单和真实试点门禁 WITHHELD。
+- 建议技能：governance、handoff。
+- 临时 worktree 收尾：Git 已注销 `C:\Temp\aci0278-review-6f6727a-codex`；安装/构建留下 `apps`、`packages`、`services`、`node_modules` 忽略目录。此前同类递归清理被自动审批拒绝，本轮未重试。

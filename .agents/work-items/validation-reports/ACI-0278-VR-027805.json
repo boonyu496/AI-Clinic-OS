@@ -1,0 +1,117 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027805",
+  "work_item_id": "ACI-0278",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "6f6727a187d9f084c8ca145aa49596eb8e309578",
+  "commands": [
+    "git rev-parse HEAD; git rev-parse HEAD^; git status --porcelain=v1; git diff --check HEAD^..HEAD",
+    "Compare changed_paths and verify three JSON self-hashes and four reference byte hashes",
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm test:dual-host-integration and independent receipt-status matrix",
+    "Check Section 13.1 sign-off pack and docs/26 WITHHELD status",
+    "corepack pnpm test:pre-pilot-gates; N3 full synthetic audit",
+    "corepack pnpm verify",
+    "Independent read-only verification of full Medplum to Integration to ERP original receipt chain"
+  ],
+  "results": [
+    {
+      "command": "git rev-parse HEAD; git rev-parse HEAD^; git status --porcelain=v1; git diff --check HEAD^..HEAD",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027805.md",
+        "integrity_sha256": "04447df0a4777aa24e39f2d75a7a3d236a541ab55e3d059831067cd965166331"
+      }
+    },
+    {
+      "command": "Compare changed_paths and verify three JSON self-hashes and four reference byte hashes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027805.md",
+        "integrity_sha256": "04447df0a4777aa24e39f2d75a7a3d236a541ab55e3d059831067cd965166331"
+      }
+    },
+    {
+      "command": "corepack pnpm install --frozen-lockfile",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027805.md",
+        "integrity_sha256": "04447df0a4777aa24e39f2d75a7a3d236a541ab55e3d059831067cd965166331"
+      }
+    },
+    {
+      "command": "corepack pnpm test:dual-host-integration and independent receipt-status matrix",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027805.md",
+        "integrity_sha256": "04447df0a4777aa24e39f2d75a7a3d236a541ab55e3d059831067cd965166331"
+      }
+    },
+    {
+      "command": "Check Section 13.1 sign-off pack and docs/26 WITHHELD status",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027805.md",
+        "integrity_sha256": "04447df0a4777aa24e39f2d75a7a3d236a541ab55e3d059831067cd965166331"
+      }
+    },
+    {
+      "command": "corepack pnpm test:pre-pilot-gates; N3 full synthetic audit",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027805.md",
+        "integrity_sha256": "04447df0a4777aa24e39f2d75a7a3d236a541ab55e3d059831067cd965166331"
+      }
+    },
+    {
+      "command": "corepack pnpm verify",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027805.md",
+        "integrity_sha256": "04447df0a4777aa24e39f2d75a7a3d236a541ab55e3d059831067cd965166331"
+      }
+    },
+    {
+      "command": "Independent read-only verification of full Medplum to Integration to ERP original receipt chain",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027805.md",
+        "integrity_sha256": "04447df0a4777aa24e39f2d75a7a3d236a541ab55e3d059831067cd965166331"
+      }
+    }
+  ],
+  "coverage": [
+    "Exact candidate 6f6727a and parent dd11062, clean detached worktree and eight changed paths",
+    "F1 fourteen built-in negative probes, two synthetic positive probes and six independent receipt-status cases",
+    "G1 three canonical governance self-hashes and four referenced file byte hashes",
+    "F2 Section 13.1-03 WITHHELD consistency across sign-off pack and docs/26",
+    "F3 frozen install, full verify including audit, formatting, lint, typecheck, tests and build"
+  ],
+  "unverified_items": [
+    "Complete Medplum to Integration to ERP original clinical-to-operational live receipts remain absent",
+    "No remote host login, real database read or write, or real patient data used",
+    "Integration Vitest suite reported 36 skipped tests; skipped tests do not count as verified",
+    "Section 13.1-03 and overall GO_LIVE_WITHHELD remain; candidate remediation is not full WorkItem acceptance"
+  ],
+  "conclusion": "CONDITIONAL_PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027805.md",
+      "integrity_sha256": "04447df0a4777aa24e39f2d75a7a3d236a541ab55e3d059831067cd965166331"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
+      "integrity_sha256": "6861681152c312655da4b73d4b73ceb5d247194d37aa286ba7f74b4747fd69b0"
+    }
+  ],
+  "integrity_sha256": "6c220035339017d04664790088b9b70e11a0630a23311c3833a48146f02522b2"
+}
