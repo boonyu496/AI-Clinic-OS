@@ -21,6 +21,29 @@ import { fileURLToPath } from "node:url";
  */
 
 const DEFAULT_ROOT = process.cwd();
+const WORKSPACE_ROOT = path.resolve(
+  fileURLToPath(import.meta.url),
+  "../../../..",
+);
+
+export const REQUIRED_RECEIPT_FILES = [
+  "01-medplum-encounter.json",
+  "02-medplum-medication-request.json",
+  "03-medplum-medication-dispense.json",
+  "04-erpnext-sales-invoice.json",
+  "05-erpnext-payment-entry.json",
+  "06-erpnext-stock-entry.json",
+  "07-watermark-reconciliation.json",
+];
+
+export const DEFAULT_RAW_RECEIPTS_DIR = path.join(
+  WORKSPACE_ROOT,
+  ".agents",
+  "work-items",
+  "evidence",
+  "raw-receipts",
+  "ACI-0278",
+);
 
 function invariant(condition, message) {
   if (!condition) throw new Error(message);
@@ -568,6 +591,417 @@ export function generateVerificationReport(liveEvidence = null) {
   };
 }
 
+/**
+ * Verifies frozen raw host receipts and reconciliation evidence in the specified directory.
+ * Fails closed if the directory, manifest, or any raw receipt file is missing, corrupted,
+ * has a SHA mismatch, has invalid cross-references, or exhibits non-zero ledger mismatches.
+ */
+export function verifyRawReceiptsDirectory(
+  receiptsDir = DEFAULT_RAW_RECEIPTS_DIR,
+) {
+  const resolvedDir = path.resolve(receiptsDir);
+  if (!existsSync(resolvedDir)) {
+    return {
+      workItemId: "ACI-0278",
+      gateId: "§13.1-03",
+      classification: "SYNTHETIC_TEST_ONLY",
+      ok: false,
+      gateStatus: "FAIL_RAW_RECEIPTS_DIR_NOT_FOUND",
+      goLiveStatus: "GO_LIVE_WITHHELD",
+      error: `Raw receipts directory not found: ${resolvedDir}`,
+      remainingWithheldGates: REMAINING_WITHHELD_GATES,
+    };
+  }
+
+  const manifestPath = path.join(resolvedDir, "manifest.json");
+  if (!existsSync(manifestPath)) {
+    return {
+      workItemId: "ACI-0278",
+      gateId: "§13.1-03",
+      classification: "SYNTHETIC_TEST_ONLY",
+      ok: false,
+      gateStatus: "FAIL_RAW_RECEIPTS_MANIFEST_MISSING",
+      goLiveStatus: "GO_LIVE_WITHHELD",
+      error: `Raw receipts manifest.json not found at ${manifestPath}`,
+      remainingWithheldGates: REMAINING_WITHHELD_GATES,
+    };
+  }
+
+  let manifest;
+  try {
+    manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+  } catch (err) {
+    return {
+      workItemId: "ACI-0278",
+      gateId: "§13.1-03",
+      classification: "SYNTHETIC_TEST_ONLY",
+      ok: false,
+      gateStatus: "FAIL_RAW_RECEIPTS_MANIFEST_CORRUPT",
+      goLiveStatus: "GO_LIVE_WITHHELD",
+      error: `Failed to parse manifest.json: ${err.message}`,
+      remainingWithheldGates: REMAINING_WITHHELD_GATES,
+    };
+  }
+
+  const mismatchReasons = [];
+
+  if (manifest.work_item_id !== "ACI-0278") {
+    mismatchReasons.push(
+      `manifest.work_item_id mismatch: expected 'ACI-0278', got '${manifest.work_item_id}'`,
+    );
+  }
+  if (
+    typeof manifest.correlationId !== "string" ||
+    !manifest.correlationId.trim()
+  ) {
+    mismatchReasons.push("manifest.correlationId must be a non-empty string");
+  }
+  if (
+    typeof manifest.timestamp !== "string" ||
+    Number.isNaN(Date.parse(manifest.timestamp))
+  ) {
+    mismatchReasons.push("manifest.timestamp must be a valid ISO string");
+  }
+  if (!manifest.files || typeof manifest.files !== "object") {
+    mismatchReasons.push("manifest.files must be an object");
+  }
+
+  const isDummySha256 = (h) =>
+    typeof h !== "string" || !/^[0-9a-f]{64}$/.test(h) || /^(.)\1{63}$/.test(h);
+
+  const fileHashes = {};
+  for (const filename of REQUIRED_RECEIPT_FILES) {
+    const expectedSha = manifest.files?.[filename];
+    if (!expectedSha) {
+      mismatchReasons.push(
+        `Manifest missing hash entry for required file: ${filename}`,
+      );
+      continue;
+    }
+    if (isDummySha256(expectedSha)) {
+      mismatchReasons.push(
+        `Manifest hash for ${filename} is invalid or dummy: '${expectedSha}'`,
+      );
+    }
+
+    const filePath = path.join(resolvedDir, filename);
+    if (!existsSync(filePath)) {
+      mismatchReasons.push(
+        `Required receipt file missing on disk: ${filename}`,
+      );
+      continue;
+    }
+
+    const fileContent = readFileSync(filePath);
+    const actualSha = computeSha256(fileContent);
+    fileHashes[filename] = actualSha;
+
+    if (actualSha !== expectedSha) {
+      mismatchReasons.push(
+        `SHA-256 hash mismatch for ${filename}: manifest says '${expectedSha}', actual disk content is '${actualSha}'`,
+      );
+    }
+  }
+
+  if (mismatchReasons.length > 0) {
+    return {
+      workItemId: "ACI-0278",
+      gateId: "§13.1-03",
+      classification: "SYNTHETIC_TEST_ONLY",
+      ok: false,
+      gateStatus: "FAIL_RAW_RECEIPTS_INVALID",
+      goLiveStatus: "GO_LIVE_WITHHELD",
+      correlationId: manifest?.correlationId ?? "UNKNOWN",
+      timestamp: manifest?.timestamp ?? "UNKNOWN",
+      mismatchReasons,
+      remainingWithheldGates: REMAINING_WITHHELD_GATES,
+    };
+  }
+
+  let enc, rx, disp, sinv, pay, ste, wmk;
+  try {
+    enc = JSON.parse(
+      readFileSync(path.join(resolvedDir, "01-medplum-encounter.json"), "utf8"),
+    );
+    rx = JSON.parse(
+      readFileSync(
+        path.join(resolvedDir, "02-medplum-medication-request.json"),
+        "utf8",
+      ),
+    );
+    disp = JSON.parse(
+      readFileSync(
+        path.join(resolvedDir, "03-medplum-medication-dispense.json"),
+        "utf8",
+      ),
+    );
+    sinv = JSON.parse(
+      readFileSync(
+        path.join(resolvedDir, "04-erpnext-sales-invoice.json"),
+        "utf8",
+      ),
+    );
+    pay = JSON.parse(
+      readFileSync(
+        path.join(resolvedDir, "05-erpnext-payment-entry.json"),
+        "utf8",
+      ),
+    );
+    ste = JSON.parse(
+      readFileSync(
+        path.join(resolvedDir, "06-erpnext-stock-entry.json"),
+        "utf8",
+      ),
+    );
+    wmk = JSON.parse(
+      readFileSync(
+        path.join(resolvedDir, "07-watermark-reconciliation.json"),
+        "utf8",
+      ),
+    );
+  } catch (err) {
+    return {
+      workItemId: "ACI-0278",
+      gateId: "§13.1-03",
+      classification: "SYNTHETIC_TEST_ONLY",
+      ok: false,
+      gateStatus: "FAIL_RAW_RECEIPTS_CORRUPT_JSON",
+      goLiveStatus: "GO_LIVE_WITHHELD",
+      error: `Failed to parse receipt JSON file: ${err.message}`,
+      remainingWithheldGates: REMAINING_WITHHELD_GATES,
+    };
+  }
+
+  // 1. Encounter
+  if (
+    enc.resourceType !== "Encounter" ||
+    typeof enc.id !== "string" ||
+    !enc.id
+  ) {
+    mismatchReasons.push(
+      "01-medplum-encounter.json must be a valid Encounter resource with non-empty id",
+    );
+  }
+
+  // 2. MedicationRequest
+  if (
+    rx.resourceType !== "MedicationRequest" ||
+    typeof rx.id !== "string" ||
+    !rx.id
+  ) {
+    mismatchReasons.push(
+      "02-medplum-medication-request.json must be a valid MedicationRequest resource with non-empty id",
+    );
+  } else {
+    if (rx.encounter?.reference !== `Encounter/${enc.id}`) {
+      mismatchReasons.push(
+        `Prescription encounter reference mismatch: expected 'Encounter/${enc.id}', got '${rx.encounter?.reference}'`,
+      );
+    }
+  }
+
+  // 3. MedicationDispense
+  if (
+    disp.resourceType !== "MedicationDispense" ||
+    typeof disp.id !== "string" ||
+    !disp.id
+  ) {
+    mismatchReasons.push(
+      "03-medplum-medication-dispense.json must be a valid MedicationDispense resource with non-empty id",
+    );
+  } else {
+    if (disp.status !== "completed") {
+      mismatchReasons.push(
+        `MedicationDispense status must be 'completed', got '${disp.status}'`,
+      );
+    }
+    const hasRxRef = disp.authorizingPrescription?.some(
+      (p) => p.reference === `MedicationRequest/${rx.id}`,
+    );
+    if (!hasRxRef) {
+      mismatchReasons.push(
+        `MedicationDispense authorizingPrescription does not reference 'MedicationRequest/${rx.id}'`,
+      );
+    }
+    if (disp.context?.reference !== `Encounter/${enc.id}`) {
+      mismatchReasons.push(
+        `MedicationDispense context reference mismatch: expected 'Encounter/${enc.id}', got '${disp.context?.reference}'`,
+      );
+    }
+  }
+
+  // 4. Sales Invoice
+  if (sinv.doctype !== "Sales Invoice" || !sinv.name?.startsWith("ACC-SINV-")) {
+    mismatchReasons.push(
+      `04-erpnext-sales-invoice.json must be Sales Invoice starting with ACC-SINV-, got '${sinv.name}'`,
+    );
+  } else {
+    if (sinv.docstatus !== 1) {
+      mismatchReasons.push(
+        `Sales invoice docstatus must be 1 (Submitted), got ${sinv.docstatus}`,
+      );
+    }
+    if (sinv.status !== "Paid") {
+      mismatchReasons.push(
+        `Sales invoice status must be 'Paid', got '${sinv.status}'`,
+      );
+    }
+    if (sinv.outstanding_amount !== 0) {
+      mismatchReasons.push(
+        `Sales invoice outstanding_amount must be 0, got ${sinv.outstanding_amount}`,
+      );
+    }
+    if (sinv.custom_ai_clinic_correlation_id !== manifest.correlationId) {
+      mismatchReasons.push(
+        `Sales invoice correlation ID mismatch: expected '${manifest.correlationId}', got '${sinv.custom_ai_clinic_correlation_id}'`,
+      );
+    }
+  }
+
+  // 5. Payment Entry
+  if (pay.doctype !== "Payment Entry" || !pay.name?.startsWith("ACC-PAY-")) {
+    mismatchReasons.push(
+      `05-erpnext-payment-entry.json must be Payment Entry starting with ACC-PAY-, got '${pay.name}'`,
+    );
+  } else {
+    if (pay.docstatus !== 1) {
+      mismatchReasons.push(
+        `Payment entry docstatus must be 1 (Submitted), got ${pay.docstatus}`,
+      );
+    }
+    const settlesInvoice = pay.references?.some(
+      (r) => r.reference_name === sinv.name,
+    );
+    if (!settlesInvoice) {
+      mismatchReasons.push(
+        `Payment entry does not reference sales invoice '${sinv.name}'`,
+      );
+    }
+    if (pay.custom_ai_clinic_correlation_id !== manifest.correlationId) {
+      mismatchReasons.push(
+        `Payment entry correlation ID mismatch: expected '${manifest.correlationId}', got '${pay.custom_ai_clinic_correlation_id}'`,
+      );
+    }
+  }
+
+  // 6. Stock Entry
+  if (ste.doctype !== "Stock Entry" || !ste.name?.startsWith("MAT-STE-")) {
+    mismatchReasons.push(
+      `06-erpnext-stock-entry.json must be Stock Entry starting with MAT-STE-, got '${ste.name}'`,
+    );
+  } else {
+    if (ste.docstatus !== 1) {
+      mismatchReasons.push(
+        `Stock entry docstatus must be 1 (Submitted), got ${ste.docstatus}`,
+      );
+    }
+    if (ste.purpose !== "Material Issue") {
+      mismatchReasons.push(
+        `Stock entry purpose must be 'Material Issue', got '${ste.purpose}'`,
+      );
+    }
+    if (ste.custom_ai_clinic_correlation_id !== manifest.correlationId) {
+      mismatchReasons.push(
+        `Stock entry correlation ID mismatch: expected '${manifest.correlationId}', got '${ste.custom_ai_clinic_correlation_id}'`,
+      );
+    }
+  }
+
+  // Dispense -> Stock Entry Linkage
+  if (ste.name) {
+    const linksStockEntry =
+      disp.identifier?.some((i) => i.value === ste.name) ||
+      disp.note?.some((n) => n.text?.includes(ste.name));
+    if (!linksStockEntry) {
+      mismatchReasons.push(
+        `MedicationDispense does not link to Stock Entry '${ste.name}' in identifier or note`,
+      );
+    }
+  }
+
+  // 7. Watermarks
+  if (!wmk.watermarks || typeof wmk.watermarks !== "object") {
+    mismatchReasons.push(
+      "07-watermark-reconciliation.json missing watermarks object",
+    );
+  } else {
+    const d = wmk.watermarks.deltas;
+    if (!d) {
+      mismatchReasons.push("Watermark deltas missing");
+    } else {
+      if (d.salesInvoiceDelta !== 1)
+        mismatchReasons.push(
+          `Watermark salesInvoiceDelta expected 1, got ${d.salesInvoiceDelta}`,
+        );
+      if (d.paymentEntryDelta !== 1)
+        mismatchReasons.push(
+          `Watermark paymentEntryDelta expected 1, got ${d.paymentEntryDelta}`,
+        );
+      if (d.stockEntryDelta !== 1)
+        mismatchReasons.push(
+          `Watermark stockEntryDelta expected 1, got ${d.stockEntryDelta}`,
+        );
+      if (d.binStockDeductionDelta !== 1)
+        mismatchReasons.push(
+          `Watermark binStockDeductionDelta expected 1, got ${d.binStockDeductionDelta}`,
+        );
+      if (d.batchDeductionDelta !== 1)
+        mismatchReasons.push(
+          `Watermark batchDeductionDelta expected 1, got ${d.batchDeductionDelta}`,
+        );
+      if (d.unpaidBalanceDelta !== 0)
+        mismatchReasons.push(
+          `Watermark unpaidBalanceDelta expected 0, got ${d.unpaidBalanceDelta}`,
+        );
+    }
+    if (wmk.zeroNegativeStockAsserted !== true) {
+      mismatchReasons.push(
+        "zeroNegativeStockAsserted must be true in watermark reconciliation",
+      );
+    }
+  }
+
+  if (mismatchReasons.length > 0) {
+    return {
+      workItemId: "ACI-0278",
+      gateId: "§13.1-03",
+      classification: "SYNTHETIC_TEST_ONLY",
+      ok: false,
+      gateStatus: "FAIL_RAW_RECEIPTS_INVALID",
+      goLiveStatus: "GO_LIVE_WITHHELD",
+      correlationId: manifest.correlationId,
+      timestamp: manifest.timestamp,
+      mismatchReasons,
+      remainingWithheldGates: REMAINING_WITHHELD_GATES,
+    };
+  }
+
+  return {
+    workItemId: "ACI-0278",
+    gateId: "§13.1-03",
+    classification: "SYNTHETIC_TEST_ONLY",
+    ok: true,
+    gateStatus: "SYNTHETIC_DUAL_HOST_VERIFIED",
+    goLiveStatus: "GO_LIVE_WITHHELD",
+    correlationId: manifest.correlationId,
+    timestamp: manifest.timestamp,
+    receiptsDirectory: path
+      .relative(WORKSPACE_ROOT, resolvedDir)
+      .replace(/\\/g, "/"),
+    verifiedDocuments: {
+      encounterId: enc.id,
+      medicationRequestId: rx.id,
+      medicationDispenseId: disp.id,
+      salesInvoiceId: sinv.name,
+      paymentEntryId: pay.name,
+      stockEntryId: ste.name,
+    },
+    watermarks: wmk.watermarks,
+    filesVerified: manifest.files,
+    remainingWithheldGates: REMAINING_WITHHELD_GATES,
+  };
+}
+
 export function selfTest() {
   invariant(
     SECTION_13_1_03_CONTRACT.gateId === "§13.1-03",
@@ -1041,11 +1475,77 @@ export function selfTest() {
     "Probe 16 failed: Invoice delta must be 1",
   );
 
+  // Probe 17: Non-existent directory must fail closed
+  const missingDirProbe = verifyRawReceiptsDirectory(
+    "non-existent-receipts-dir-xyz",
+  );
+  invariant(
+    missingDirProbe.ok === false,
+    "Probe 17 failed: Non-existent receipts directory must fail closed",
+  );
+  invariant(
+    missingDirProbe.gateStatus === "FAIL_RAW_RECEIPTS_DIR_NOT_FOUND",
+    "Probe 17 failed: Gate status must be FAIL_RAW_RECEIPTS_DIR_NOT_FOUND",
+  );
+
+  // Probe 18: Missing manifest in directory must fail closed
+  const missingManifestProbe = verifyRawReceiptsDirectory(WORKSPACE_ROOT);
+  invariant(
+    missingManifestProbe.ok === false,
+    "Probe 18 failed: Directory missing manifest must fail closed",
+  );
+  invariant(
+    missingManifestProbe.gateStatus === "FAIL_RAW_RECEIPTS_MANIFEST_MISSING",
+    "Probe 18 failed: Gate status must be FAIL_RAW_RECEIPTS_MANIFEST_MISSING",
+  );
+
+  // Probe 19: Positive raw receipts verification against DEFAULT_RAW_RECEIPTS_DIR
+  const positiveRawReport = verifyRawReceiptsDirectory(
+    DEFAULT_RAW_RECEIPTS_DIR,
+  );
+  invariant(
+    positiveRawReport.ok === true,
+    `Probe 19 failed: Frozen raw receipts must verify cleanly, reasons: ${positiveRawReport.mismatchReasons?.join("; ")}`,
+  );
+  invariant(
+    positiveRawReport.gateStatus === "SYNTHETIC_DUAL_HOST_VERIFIED",
+    "Probe 19 failed: Valid raw receipts must yield SYNTHETIC_DUAL_HOST_VERIFIED",
+  );
+  invariant(
+    positiveRawReport.classification === "SYNTHETIC_TEST_ONLY",
+    "Probe 19 failed: Must classify as SYNTHETIC_TEST_ONLY",
+  );
+  invariant(
+    positiveRawReport.goLiveStatus === "GO_LIVE_WITHHELD",
+    "Probe 19 failed: Must maintain GO_LIVE_WITHHELD",
+  );
+  invariant(
+    positiveRawReport.verifiedDocuments.salesInvoiceId ===
+      "ACC-SINV-2026-00007",
+    "Probe 19 failed: Sales invoice ID must match ACC-SINV-2026-00007",
+  );
+  invariant(
+    positiveRawReport.verifiedDocuments.paymentEntryId === "ACC-PAY-2026-00006",
+    "Probe 19 failed: Payment entry ID must match ACC-PAY-2026-00006",
+  );
+  invariant(
+    positiveRawReport.verifiedDocuments.stockEntryId === "MAT-STE-2026-00008",
+    "Probe 19 failed: Stock entry ID must match MAT-STE-2026-00008",
+  );
+  invariant(
+    positiveRawReport.watermarks.deltas.salesInvoiceDelta === 1,
+    "Probe 19 failed: Sales invoice delta must be 1",
+  );
+  invariant(
+    positiveRawReport.watermarks.deltas.binStockDeductionDelta === 1,
+    "Probe 19 failed: Bin deduction delta must be 1",
+  );
+
   return {
     ok: true,
     selfTest: "PASS",
-    negativeProbesPassed: 14,
-    positiveProbesPassed: 2,
+    negativeProbesPassed: 16,
+    positiveProbesPassed: 3,
     classification: "SYNTHETIC_TEST_ONLY",
   };
 }
@@ -1061,6 +1561,15 @@ if (isDirect) {
     console.log("ACI-0278 dual-host integration self-test: PASS");
     console.log(JSON.stringify(result));
     process.exit(0);
+  } else if (process.argv.includes("--verify-raw-receipts")) {
+    const flagIdx = process.argv.indexOf("--verify-raw-receipts");
+    const customDir =
+      process.argv[flagIdx + 1] && !process.argv[flagIdx + 1].startsWith("--")
+        ? path.resolve(process.argv[flagIdx + 1])
+        : DEFAULT_RAW_RECEIPTS_DIR;
+    const report = verifyRawReceiptsDirectory(customDir);
+    console.log(JSON.stringify(report, null, 2));
+    process.exit(report.ok ? 0 : 1);
   } else {
     const report = generateVerificationReport();
     console.log(JSON.stringify(report, null, 2));

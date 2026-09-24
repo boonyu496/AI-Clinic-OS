@@ -1,0 +1,33 @@
+{
+  "correlationId": "corr-aci0278-mufjyd7u-c62feb",
+  "timestamp": "2026-09-24T13:13:36.266Z",
+  "topology": {
+    "clinicalHost": "82.156.85.60",
+    "operationsHost": "154.8.237.187"
+  },
+  "watermarks": {
+    "baseline": {
+      "salesInvoices": 6,
+      "payments": 5,
+      "stockEntries": 7,
+      "binQty": 60,
+      "batchQty": 60
+    },
+    "final": {
+      "salesInvoices": 7,
+      "payments": 6,
+      "stockEntries": 8,
+      "binQty": 59,
+      "batchQty": 59
+    },
+    "deltas": {
+      "salesInvoiceDelta": 1,
+      "paymentEntryDelta": 1,
+      "stockEntryDelta": 1,
+      "binStockDeductionDelta": 1,
+      "batchDeductionDelta": 1,
+      "unpaidBalanceDelta": 0
+    }
+  },
+  "zeroNegativeStockAsserted": true
+}

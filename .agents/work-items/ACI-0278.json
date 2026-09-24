@@ -59,10 +59,10 @@
     "uri": "repo://.agents/work-items/task-requests/ACI-0278.json",
     "integrity_sha256": "0b60d859cde72d6efbd22e29cf01ab6cf1ebf3468e0093a9a50e93ae706c89f1"
   },
-  "notes": "Remediated VR-027804 finding F1: bound ERP host check to operationsHost ('154.8.237.187'), blocked all-zero and repeated dummy hashes, removed VERIFIED_PASS branch ensuring script strictly outputs SYNTHETIC_RECONCILIATION_PASS with GO_LIVE_WITHHELD, and aligned canonical self-hashes.",
+  "notes": "Executed Path A live dual-host synthetic closed loop reconciliation across Medplum (82.156.85.60) and ERPNext (154.8.237.187), archived 7 clean raw receipts and manifest, verified with verify-dual-host-integration-reconciliation.mjs (--verify-raw-receipts -> SYNTHETIC_DUAL_HOST_VERIFIED), strictly maintaining GO_LIVE_WITHHELD and AWAITING_VALIDATION.",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0278.json",
-    "integrity_sha256": "912b725d231406c4470b63aba31bfaaedc7d019d96d3fb0acda1b412a398aa8a"
+    "integrity_sha256": "0b1f286d85d4eb919f6888fed374c53998b4c34ceb20290894886182af7a4eb2"
   },
-  "integrity_sha256": "b8d80a6383c1218c7f79aa4c77f2b5db0bb000c7936ffc4340940d1e77fed5b9"
+  "integrity_sha256": "71bab04176dfcc889d82a79a9297aea46b501a5b6b8d0c4d08009fbbc6fb0d04"
 }

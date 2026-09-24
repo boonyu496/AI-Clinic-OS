@@ -12152,3 +12152,63 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
 - 下一步明确动作：受控合成数据范围冻结 Medplum 正式临床资源、Integration durable intent/映射/发药核验、ERP 正式单据/库存水位原始只读回执，绑定 exact 运行 SHA 与同一操作/关联 ID，再由非实施者核对。保持整项工单和真实试点门禁 WITHHELD。
 - 建议技能：governance、handoff。
 - 临时 worktree 收尾：Git 已注销 `C:\Temp\aci0278-review-6f6727a-codex`；安装/构建留下 `apps`、`packages`、`services`、`node_modules` 忽略目录。此前同类递归清理被自动审批拒绝，本轮未重试。
+
+## 2026-09-24 21:30 +08:00｜antigravity@host｜ACI-0278 路径 A 真实全链路合成闭环与回执归档完成（AWAITING_VALIDATION）
+
+- 更新时间与状态：2026-09-24 21:30 +08:00；状态：AWAITING_VALIDATION（路径 A 真实闭环执行与回执归档完成，等待第六轮独立复核 VR-027806）；§13.1-03 维持 UNVERIFIED_REAL_INTEGRATION / WITHHELD，真实试点整体准入 GO_LIVE_WITHHELD 严格保持。
+- 任务目标：响应 VR-027805 核心复核意见与项目所有者“批准路径 A，先制定计划再实施”的授权指令，执行路径 A，完成跨北京双机网络全链路端到端真实合成闭环，归档 7 份原始只读回执，并为验证器增加 `--verify-raw-receipts` 离线校验能力。
+- 完成结果：
+  1. 真实合成闭环执行：通过 autossh 隧道 `127.0.0.1:8104` 与 Medplum API，使用纯合成数据（租户 `CLN-PROD-001`、诊所 `CLN-MAIN-001`、合成药 `SYN-PARACETAMOL`、合成批次 `SYN-BATCH-20260920`）执行闭环，生成：
+     - Medplum Encounter: `a749515d-2b92-4536-816d-09637cd7be41` (`in-progress`)
+     - Medplum MedicationRequest: `f457ab1f-880d-41da-aebf-29acd85eedb6` (`active`)
+     - ERPNext Sales Invoice: `ACC-SINV-2026-00007` (`docstatus=1`, `Paid`, `outstanding=0.00`)
+     - ERPNext Payment Entry: `ACC-PAY-2026-00006` (`docstatus=1`, 冲销 `ACC-SINV-2026-00007`)
+     - ERPNext Stock Entry: `MAT-STE-2026-00008` (`docstatus=1`, `Material Issue`, 扣减 1 Nos)
+     - Medplum MedicationDispense: `bb2c5a60-3a51-47f2-a70d-0a0563215686` (`completed`, 关联 `MAT-STE-2026-00008` 与处方)
+     - 全局 `correlation_id`: `corr-aci0278-mufjyd7u-c62feb`
+  2. 原始回执归档：7 份真实原始 JSON 回执与 `manifest.json` 归档于 `.agents/work-items/evidence/raw-receipts/ACI-0278/`，经检验 100% 零密钥与敏感信息残留；
+  3. 水位账实核平：MariaDB 账本行数与实物库存核平（发票 6->7 [+1]，收款 5->6 [+1]，出库 7->8 [+1]，库存 60.0->59.0 [-1]，批次 60.0->59.0 [-1]，欠款为 0），零负库存；
+  4. 验证器机检升级：在 `verify-dual-host-integration-reconciliation.mjs` 中新增 `verifyRawReceiptsDirectory`，实现磁盘文件 SHA-256 逐字节重算、全字段跨系统关联校验与业务水位差值核对；CLI 支持 `--verify-raw-receipts` 输出 `SYNTHETIC_DUAL_HOST_VERIFIED`（`ok: true, goLiveStatus: GO_LIVE_WITHHELD`）；默认零输入保持 Fail-Closed（退出码 1）；`--self-test` 扩充至 16 项负例探针与 3 项正例探针；
+  5. 治理哈希对齐：按仓库规范重新计算 WorkItem、AgentOutput 自哈希，16 处变更路径精确对齐。
+- 变更文件（16 个）：
+  - `.agents/work-items/ACI-0278.json`
+  - `.agents/work-items/agent-outputs/ACI-0278.json`
+  - `.agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md`
+  - `.agents/work-items/evidence/raw-receipts/ACI-0278/01-medplum-encounter.json`
+  - `.agents/work-items/evidence/raw-receipts/ACI-0278/02-medplum-medication-request.json`
+  - `.agents/work-items/evidence/raw-receipts/ACI-0278/03-medplum-medication-dispense.json`
+  - `.agents/work-items/evidence/raw-receipts/ACI-0278/04-erpnext-sales-invoice.json`
+  - `.agents/work-items/evidence/raw-receipts/ACI-0278/05-erpnext-payment-entry.json`
+  - `.agents/work-items/evidence/raw-receipts/ACI-0278/06-erpnext-stock-entry.json`
+  - `.agents/work-items/evidence/raw-receipts/ACI-0278/07-watermark-reconciliation.json`
+  - `.agents/work-items/evidence/raw-receipts/ACI-0278/manifest.json`
+  - `.agents/work-items/handoffs/ACI-0278.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - `infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs`
+- 实际执行的检查及结果：
+  - `node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs --verify-raw-receipts`：PASS（`SYNTHETIC_DUAL_HOST_VERIFIED`）；
+  - `corepack pnpm test:dual-host-integration`（含 16 组对抗负例自测及 3 组正例）：PASS；
+  - 默认无输入 CLI 退出码 1：PASS；
+  - `corepack pnpm test:pre-pilot-gates`：PASS；
+  - `node .agents/scripts/check-governance.mjs`：PASS；
+  - `node .agents/scripts/check-work-items.mjs`：PASS；
+  - `node .agents/scripts/check-handoffs.mjs`：PASS；
+  - 自哈希与引用字节哈希完整断言：PASS；
+  - `corepack pnpm scan:sensitive-logs`：PASS；
+  - `corepack pnpm format:check`：PASS；
+  - `git diff --check`：PASS。
+- 数据归属/权限/审计/临床安全影响：
+  - 100% 纯合成数据测试，未接触任何真实患者数据；
+  - 零私钥、零凭据泄露，原始回执已全量脱敏；
+  - 实施者严格止步于 `AWAITING_VALIDATION`，严禁自验收；
+  - §13.1-03 维持 WITHHELD，真实试点准入维持 `GO_LIVE_WITHHELD`。
+- 阻塞或剩余风险：
+  - 需非实施者独立 AI（如 `codex@host` 或 `cursor@host`）在独立 detached worktree 对本候选进行第六轮独立复核出具 VR-027806；
+  - §13.1-01～06、§13.1-08（部分）及 §13.1-09 维持 WITHHELD，试点准入继续保持 `GO_LIVE_WITHHELD`。
+- 下一步明确动作：
+  - 释放在岗锁置为 `FREE` 并冻结候选 SHA；
+  - 覆盖 `C:\Temp\ai-clinic-os-handoff.md` 快照；
+  - 移交第三方独立 AI 开展第六轮复核（VR-027806）。
+- 建议技能：`governance`、`handoff`。

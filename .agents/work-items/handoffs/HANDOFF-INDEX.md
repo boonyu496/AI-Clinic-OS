@@ -9,7 +9,7 @@
 
 ## 当前未关闭 WorkItem
 
-| ACI-0278 | AWAITING_VALIDATION | VR-027805 第五轮独立复核 CONDITIONAL_PASS：F1 假通过软件返修、G1 自哈希、F2 状态、F3 格式及本地全量 verify 通过；完整 Medplum→Integration→ERP 原始只读回执尚缺，§13.1-03 保持 UNVERIFIED_REAL_INTEGRATION / WITHHELD，整体 GO_LIVE_WITHHELD。 |
+| ACI-0278 | AWAITING_VALIDATION | 路径 A 真实合成闭环与原始只读回执归档已完成（7 份回执已入库、--verify-raw-receipts 通过 SYNTHETIC_DUAL_HOST_VERIFIED、19 项探针自测通过）；待独立 AI 开展第六轮复核 VR-027806，§13.1-03 与试点准入维持 WITHHELD。 |
 | ACI-0277 | ACCEPTED | VR-027704 独立复核 PASS（状态逐项对齐，docs/26 与 SECTION-13-1 一致）；项目所有者正式下达最终验收（AP-027701）。真实试点保持 GO_LIVE_WITHHELD。 |
 | ACI-0276 | ACCEPTED | VR-027604 exact SHA fa393d4 独立复核 CONDITIONAL_PASS，项目所有者本轮直接授权验收并核认模态契约（AP-027601）；本地 main 已含候选。服务器部署目标与连通性待确认；GO_LIVE_WITHHELD。 |
 | ACI-0275 | ACCEPTED | VR-027604 exact SHA fa393d4 独立复核 CONDITIONAL_PASS，项目所有者本轮直接授权验收并核认模态契约（AP-027501）；本地 main 已含候选。服务器部署目标与连通性待确认；GO_LIVE_WITHHELD。 |

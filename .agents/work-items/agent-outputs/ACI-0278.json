@@ -34,7 +34,7 @@
     {
       "kind": "evidence_receipt",
       "uri": "repo://.agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
-      "integrity_sha256": "6861681152c312655da4b73d4b73ceb5d247194d37aa286ba7f74b4747fd69b0"
+      "integrity_sha256": "e1b0702cad37f72269bbfb98f68776ff45522f8bc5dcb185b7bc3c24df98d806"
     }
   ],
   "approval_plan": {
@@ -52,26 +52,38 @@
       }
     ]
   },
-  "summary": "Completed ACI-0278 round 4 controlled remediation addressing VR-027804 finding F1. Hardened verify-dual-host-integration-reconciliation.mjs to bind ERP host check to SECTION_13_1_03_CONTRACT.topology.operationsHost ('154.8.237.187'), requiring erp.host to be a string strictly equal to operationsHost; blocked all-zero and repeated-character dummy hashes via isDummySha256; completely removed the VERIFIED_PASS return branch from the offline script so that any valid synthetic reconciliation input strictly returns SYNTHETIC_RECONCILIATION_PASS with classification SYNTHETIC_TEST_ONLY and goLiveStatus GO_LIVE_WITHHELD; expanded adversarial negative probes to 14 and positive probes to 2; recomputed canonical self-hashes; strictly maintained GO_LIVE_WITHHELD.",
+  "summary": "Completed ACI-0278 live dual-host synthetic closed loop execution across Medplum (82.156.85.60) and ERPNext (154.8.237.187) via autossh tunnel 127.0.0.1:8104 using pure synthetic data (tenant CLN-PROD-001, clinic CLN-MAIN-001, drug SYN-PARACETAMOL, batch SYN-BATCH-20260920). Archived 7 raw JSON receipts and manifest into .agents/work-items/evidence/raw-receipts/ACI-0278/ (zero credentials/tokens). Enhanced verify-dual-host-integration-reconciliation.mjs with --verify-raw-receipts producing SYNTHETIC_DUAL_HOST_VERIFIED, and expanded self-test to 16 negative probes and 3 positive probes. MariaDB ledger watermarks verified delta +1/+1/+1/-1/-1/0 with zero negative stock. Stopped at AWAITING_VALIDATION and strictly maintained GO_LIVE_WITHHELD.",
   "deliverables": [
     {
       "path": ".agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
-      "description": "Evidence document recording dual-host authentication, live contract writes, idempotency, failure blocking, and VR-027803 remediation boundaries"
+      "description": "Evidence document recording live dual-host closed loop execution, raw receipt hashes, and watermark delta reconciliation"
+    },
+    {
+      "path": ".agents/work-items/evidence/raw-receipts/ACI-0278/",
+      "description": "Directory of 7 frozen raw JSON receipts and manifest from live Medplum and ERPNext test execution"
     },
     {
       "path": "infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs",
-      "description": "Dual-host verification script with operationsHost binding, dummy-hash rejection, removal of VERIFIED_PASS branch, fail-closed multi-system raw receipt enforcement, and 14 adversarial negative probes"
+      "description": "Dual-host verification script with verifyRawReceiptsDirectory, --verify-raw-receipts CLI mode, 16 adversarial negative probes, and fail-closed zero input"
     }
   ],
   "changed_paths": [
     ".agents/work-items/ACI-0278.json",
     ".agents/work-items/agent-outputs/ACI-0278.json",
     ".agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
+    ".agents/work-items/evidence/raw-receipts/ACI-0278/01-medplum-encounter.json",
+    ".agents/work-items/evidence/raw-receipts/ACI-0278/02-medplum-medication-request.json",
+    ".agents/work-items/evidence/raw-receipts/ACI-0278/03-medplum-medication-dispense.json",
+    ".agents/work-items/evidence/raw-receipts/ACI-0278/04-erpnext-sales-invoice.json",
+    ".agents/work-items/evidence/raw-receipts/ACI-0278/05-erpnext-payment-entry.json",
+    ".agents/work-items/evidence/raw-receipts/ACI-0278/06-erpnext-stock-entry.json",
+    ".agents/work-items/evidence/raw-receipts/ACI-0278/07-watermark-reconciliation.json",
+    ".agents/work-items/evidence/raw-receipts/ACI-0278/manifest.json",
     ".agents/work-items/handoffs/ACI-0278.md",
     ".agents/work-items/handoffs/HANDOFF-INDEX.md",
     "AI-HANDOFF.md",
     "AI-ONDUTY.md",
     "infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs"
   ],
-  "integrity_sha256": "ae81f013859e43887c6efcf7db83ef1d70dba031dd575c491ea67783111ba1e6"
+  "integrity_sha256": "d17e5e1cddd589d1eec8c4274e6eb68ba6dbfdfe612d9717e7fea403ffc7eb14"
 }
