@@ -1,0 +1,103 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "5bca42c0-f026-4db9-81c3-55f502684cfa",
+  "work_item_id": "ACI-0273",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "requirements-governance",
+  "correlation_id": "f37611b4-fcd4-443b-8015-0115b5a847c9",
+  "causation_id": "f9bfb8c2-02f4-4a97-bfcb-e0022c68c394",
+  "risk_level": "MEDIUM",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/evidence/ACI-0273-authorization-scope.md",
+        "integrity_sha256": "9b499fed5f396190ad7572db5ecc1fb4473e99b030e4026b8a70af47ee3a6094",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Current owner message authorizes creation of the agent prompt and Codex Skill only."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "9b499fed5f396190ad7572db5ecc1fb4473e99b030e4026b8a70af47ee3a6094"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/evidence/ACI-0273-authorization-scope.md",
+      "integrity_sha256": "9b499fed5f396190ad7572db5ecc1fb4473e99b030e4026b8a70af47ee3a6094",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Current owner message authorizes creation of the agent prompt and Codex Skill only."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "READ_ONLY",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0273-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "创建覆盖全部员工端的跨 AI 视觉 UI 设计 Agent 提示词和本机可调用 Codex Skill；要求真实截图、跨页面共因分析、所有者先选方向及受控分批实施。",
+  "non_goals": [
+    "本轮不改实际员工端 UI 或 Figma 文件",
+    "不注册生产自主运行时 Agent",
+    "不 merge、push、部署或签发最终验收"
+  ],
+  "allowed_paths": [
+    "docs/governance/VISUAL-UI-DESIGN-AGENT.md",
+    "docs/README.md",
+    ".agents/work-items/ACI-0273.json",
+    ".agents/work-items/task-requests/ACI-0273.json",
+    ".agents/work-items/agent-outputs/ACI-0273.json",
+    ".agents/work-items/evidence/ACI-0273-*.md",
+    ".agents/work-items/handoffs/ACI-0273.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md",
+    "C:/Users/陈雨/.codex/skills/clinic-visual-ui-designer/**"
+  ],
+  "forbidden_actions": [
+    "不得把创建 Agent 解读为业务 UI 改造授权",
+    "不得以旧截图或构建成功宣称视觉验收",
+    "不得合并签方、收费、发药或库存正式动作",
+    "不得实施者自我最终验收、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/evidence/ACI-0273-authorization-scope.md",
+      "integrity_sha256": "9b499fed5f396190ad7572db5ecc1fb4473e99b030e4026b8a70af47ee3a6094",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Current owner message authorizes creation of the agent prompt and Codex Skill only."
+    }
+  ],
+  "expected_outputs": [
+    "cross-AI prompt document",
+    "Codex SKILL.md and openai.yaml",
+    "self-validation evidence and governed handoff"
+  ],
+  "acceptance_criteria": [
+    "跨 AI 提示词能在真实截图、系统级共因和缺失视觉访问之间明确区分证据",
+    "Codex Skill 结构校验通过并能以 $clinic-visual-ui-designer 调用",
+    "保留 V2 现行依据，设计方向获所有者确认后才进入业务 UI 修改",
+    "完成三个代表性决策的有界自检并保留未测范围",
+    "治理和格式检查通过，候选交其他 AI 独立复核"
+  ],
+  "fallback": "Remain read-only for future UI work until owner direction and independent review; report missing visual access as blocked.",
+  "integrity_sha256": "6d99e175fd3c6cd2ad9329108de7addac2eaf646fdb17bcabe0a39e1615c3fb9"
+}

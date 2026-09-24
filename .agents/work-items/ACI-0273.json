@@ -1,0 +1,60 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0273",
+  "title": "全员工端视觉 UI 设计 Agent 跨 AI 提示词与 Codex Skill",
+  "construction_phase": "GOVERNANCE",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "requirements-governance",
+  "objective": "创建覆盖全部员工端的跨 AI 视觉 UI 设计 Agent 提示词和本机可调用 Codex Skill；要求真实截图、跨页面共因分析、所有者先选方向及受控分批实施。",
+  "non_goals": [
+    "本轮不改实际员工端 UI 或 Figma 文件",
+    "不注册生产自主运行时 Agent",
+    "不 merge、push、部署或签发最终验收"
+  ],
+  "allowed_paths": [
+    "docs/governance/VISUAL-UI-DESIGN-AGENT.md",
+    "docs/README.md",
+    ".agents/work-items/ACI-0273.json",
+    ".agents/work-items/task-requests/ACI-0273.json",
+    ".agents/work-items/agent-outputs/ACI-0273.json",
+    ".agents/work-items/evidence/ACI-0273-*.md",
+    ".agents/work-items/handoffs/ACI-0273.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md",
+    "C:/Users/陈雨/.codex/skills/clinic-visual-ui-designer/**"
+  ],
+  "forbidden_actions": [
+    "不得把创建 Agent 解读为业务 UI 改造授权",
+    "不得以旧截图或构建成功宣称视觉验收",
+    "不得合并签方、收费、发药或库存正式动作",
+    "不得实施者自我最终验收、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "跨 AI 提示词能在真实截图、系统级共因和缺失视觉访问之间明确区分证据",
+    "Codex Skill 结构校验通过并能以 $clinic-visual-ui-designer 调用",
+    "保留 V2 现行依据，设计方向获所有者确认后才进入业务 UI 修改",
+    "完成三个代表性决策的有界自检并保留未测范围",
+    "治理和格式检查通过，候选交其他 AI 独立复核"
+  ],
+  "safe_default": "READ_ONLY",
+  "implementation_principal": "codex@host",
+  "validation_principal": "reviewer.independent",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0273.json",
+    "integrity_sha256": "871249914ec7851849b5764986ebc82594d136e7fac7c74016e925a9b6e02db9"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0273.json",
+    "integrity_sha256": "0dd01d80fa97b29f27633ebe138b9d6606c63e4558f998f963481f28a02b0b15"
+  },
+  "notes": "Owner directly requested implementation of the agreed agent plan. This candidate installs instructions only; UI redesign, Figma authority change, merge, push and deploy remain outside this task.",
+  "integrity_sha256": "edd9f6c3fd8d594f6f70ad1d233fb39855b000b124516ed7429ed23e6eaf6fc6"
+}
