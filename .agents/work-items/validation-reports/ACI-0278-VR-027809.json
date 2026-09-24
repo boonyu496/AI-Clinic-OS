@@ -1,0 +1,59 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027809",
+  "work_item_id": "ACI-0278",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "9555e5a640dcb33fcd796e5985bc11ef676d3693",
+  "parent_commit": "edd304d8b7fe96f73c7b7d35ceaff1e708f88abc",
+  "commands": [
+    "Exact candidate and parent in new clean detached worktree; git diff --check and changed-path comparison",
+    "Recompute three governance self-hashes, two evidence references, and nine receipt byte hashes",
+    "Frozen install; raw receipt verifier; 21-negative/3-positive self-test; isolated additional-evidence tamper probes",
+    "Independent exact-ID read-only Medplum and Integration Postgres queries on clinical host",
+    "Independent exact-ID read-only ERPNext MariaDB queries on operations host",
+    "Read-only running OCI image IDs and revision labels on both hosts",
+    "corepack pnpm verify"
+  ],
+  "results": [
+    { "command": "Exact SHA, parent, clean detached worktree, diff check and changed paths", "status": "PASS", "detail": "16 actual paths match AgentOutput.changed_paths" },
+    { "command": "Governance and receipt hashes", "status": "PASS", "detail": "3/3 self-hashes, 2/2 evidence references, seven primary and two additional receipt hashes match" },
+    { "command": "Raw receipt verifier and self-test", "status": "PASS", "detail": "Normal input SYNTHETIC_RAW_RECEIPTS_CONSISTENT/sourceVerification=UNVERIFIED; 21 negative and 3 positive probes pass" },
+    { "command": "Independent additional-evidence tamper probes", "status": "FAIL", "detail": "Tampering integration-postgres-records.json, then both new evidence files, still gives exit 0 and ok=true despite manifest hash mismatch" },
+    { "command": "Independent dual-host exact-ID readback", "status": "PASS", "detail": "Formal Medplum, Integration and ERP records exist; running image IDs/revisions match manifest; current ERP stock and document totals match candidate final snapshot" },
+    { "command": "Same-operation idempotency and 409 safety-block originals", "status": "FAIL", "detail": "Documented replay keys differ from formal record keys, and failure responses/audit/watermark originals are absent" },
+    { "command": "Evidence document source IDs and verification kind", "status": "FAIL", "detail": "DocumentReference prefix differs from actual readback; SELF_DISPENSE_VERIFIED is described as dual-person verification" },
+    { "command": "corepack pnpm verify", "status": "PASS", "detail": "Governance, format, lint, typecheck, audit, tests and build pass; Integration 1442 passed/36 skipped, doctor web 267 passed" },
+    { "command": "Authoritative field-pack gate", "status": "PASS", "detail": "Section 13.1-03 remains UNVERIFIED_REAL_INTEGRATION/WITHHELD and overall GO_LIVE_WITHHELD" }
+  ],
+  "coverage": [
+    "Exact-SHA candidate diff and governance integrity",
+    "Receipt manifest byte integrity and adversarial tampering of the two newly added files",
+    "Independent Medplum, Integration Postgres and ERPNext exact-ID read-only source checks",
+    "Runtime image IDs and OCI revision labels",
+    "Full local repository verification and authoritative gate alignment"
+  ],
+  "unverified_items": [
+    "Same-key replay of this run's formal operations and zero duplicate side effects",
+    "Raw 409 rejection, audit and before/after source watermarks for oversized stock and forged batch probes",
+    "Independent evidence of the claimed Dex TOTP physician session at action time",
+    "Independent pre-run baseline readback; only final stock and document totals were observed"
+  ],
+  "conclusion": "FAIL",
+  "scope_limit": "REQUEST_CHANGES; formal synthetic records independently exist, but evidence verification and same-operation failure/idempotency proof remain insufficient; ACI-0278 AWAITING_VALIDATION and pilot WITHHELD",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027809.md",
+      "integrity_sha256": "d6e56a81821a82bcc0a4672b02fbff61f20e899deab16a92d4aa11d70e8282e4"
+    }
+  ],
+  "integrity_sha256": "db82d0d5d22b3f310cc4e19c178dc65b19a18f4adfede1908087da32f18d90d0"
+}
