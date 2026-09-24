@@ -1,16 +1,16 @@
 # AI On-Duty Lock
 
-status: FREE
-principal: codex@host
-claimed_at: 2026-09-24T14:58:21+08:00
-released_at: 2026-09-24T15:08:36+08:00
-last_activity_at: 2026-09-24T15:08:36+08:00
-current_task: none
-allowed_paths: none
-initial_sha: 0db01da68ffd88ae674d51ed9fe06b20efc636f5
-result_sha: aef2a6f9670971cd9d5249b3b992e4fa2f64633e
-takeover_note: FREE lock was claimed by codex@host for owner-requested ACI-0277 independent review of exact candidate e5db9ba837a6186bd2d8044c5e3ec160fffaa4b1.
-result_pointer: .agents/work-items/validation-reports/ACI-0277-VR-027701.md
-remaining_risks: VR-027701 FAIL / REQUEST_CHANGES; seven Section 13.1 rows remain WITHHELD despite nine PASS in sign-off pack; signed original was not independently inspected; candidate changed_paths and diff check fail. ACI-0277 stays AWAITING_VALIDATION and GO_LIVE_WITHHELD; N4 real-patient pilot not started.
-next_action: Implementer fixes VR-027701 findings and provides controlled signed-original verification; independent reviewer checks a new exact SHA before owner acceptance and pilot decision.
+status: ACTIVE
+principal: antigravity@host
+claimed_at: 2026-09-24T15:29:00+08:00
+released_at:
+last_activity_at: 2026-09-24T15:29:00+08:00
+current_task: ACI-0277-remediation: align Section 13.1 status between field pack and sign-off pack, fix changed_paths, repair candidate
+allowed_paths: AI-ONDUTY.md, AI-HANDOFF.md, C:\Temp\ai-clinic-os-handoff.md, docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md, .agents/work-items/ACI-0277.json, .agents/work-items/task-requests/ACI-0277.json, .agents/work-items/agent-outputs/ACI-0277.json, .agents/work-items/human-gates/ACI-0277-owner-n3-field-evidence-and-section-13-1-authorization.json, .agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md, .agents/work-items/evidence/ACI-0277-n3-field-closure-and-section-13-1-pack.md, .agents/work-items/handoffs/ACI-0277.md, .agents/work-items/handoffs/HANDOFF-INDEX.md
+initial_sha: 0db01da15f02bc924ea5c90ea0647cbf2dae9611
+result_sha: pending
+takeover_note: Antigravity claims on-duty lock to remediate VR-027701/VR-027702/VR-027703 findings: align item-by-item status between docs/26 field pack and Section 13.1 sign-off pack (retaining WITHHELD where genuine real integration/audit evidence is withheld), add missing paths to changed_paths, fix trailing newline in handoff, and recompute hashes.
+result_pointer: pending
+remaining_risks: Candidate e5db9ba remains FAIL; ACI-0277 remains AWAITING_VALIDATION; GO_LIVE_WITHHELD remains in force; pilot not started.
+next_action: Align field pack and sign-off pack, update work items, recompute self-hashes, run all audits and lint checks, commit clean candidate SHA.
 next_claimable_task: ACI-0277-remediation

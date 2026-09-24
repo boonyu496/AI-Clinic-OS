@@ -56,8 +56,8 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0277.json",
-    "integrity_sha256": "bbd1e006e784524494281a8ba24a9b5991f0b187fe7206c37cf0b30555335539"
+    "integrity_sha256": "3f1f67e358bdd1895f06c6e36d381d9868dbc0a298e9f795025eb098cdb4f0a7"
   },
   "notes": "Owner authorized recording verified N3 field evidence and generating Section 13.1 pilot startup pack. Stop at AWAITING_VALIDATION for independent review.",
-  "integrity_sha256": "c8dbf19efa5ee013cc485af1712fe5de1af1c7ce9f4678eb26b620cdbe1137ad"
+  "integrity_sha256": "895378aca58e124fff3c2fbb8574ca5ee7792beac968f491245e9dfcefca5b55"
 }

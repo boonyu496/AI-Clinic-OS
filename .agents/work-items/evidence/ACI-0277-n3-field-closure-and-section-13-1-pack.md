@@ -16,8 +16,8 @@
 | **G-01** | 纸质单据实物备置记录 | 5 类标准应急纸质单据（`PAPER-VISIT`, `PAPER-RX`, `PAPER-CHARGE`, `PAPER-DISPENSE`, `PAPER-RECONCILE`）已由项目所有者确认在诊所现场实物印制并桌面备用，桌面停写/对账演练流程已具备 | **PASS** |
 | **G-02** | 模式 A 现场实机走查与医生手签 | 目标主治执业医生已在诊所实操电脑完成实机走查；确认免外设手动选择批号发药顺畅、大字号 16/19/22px 及 200%/320px 缩放无截断、Tab 焦点切换正常；已在线下纸质走查表亲笔手签 | **PASS** |
 | **G-03** | 邮件告警通道联通实测 | 项目所有者已在腾讯云可观测平台（云监控）完成告警通知模板配置，关联首选接收邮箱 `chenboon333@outlook.com`，邮件通知渠道配置就绪 | **PASS** |
-| **G-04** | 现场行动包 `docs/26` 更新 | [docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md](file:///d:/chengxu/Clinic%20Management%20System/docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md) 同步将 D-01~D-08、告警渠道状态与 §13.1-07/08 更新为现场已核验状态（`VERIFIED_PASS`） | **PASS** |
-| **G-05** | 第 13.1 节试点启动包生成 | 生成 [.agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md](file:///d:/chengxu/Clinic%20Management%20System/.agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md)，完整固化机构信息、极简人员模型、9 项准入前置核验对照、Fail-Closed 停写/逐单对账守则与三方签署栏 | **PASS** |
+| **G-04** | 现场行动包 `docs/26` 更新与状态对齐 | [docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md](file:///d:/chengxu/Clinic%20Management%20System/docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md) 同步将 D-01~D-08、告警渠道更新；§13.1-07 标记为 `VERIFIED_PASS`，§13.1-08 标记为 `PARTIAL_FIELD_VERIFIED (WITHHELD)`，§13.1-01～06、09 严格保持 `WITHHELD`（尤其 §13.1-03 保持 `UNVERIFIED_REAL_INTEGRATION`） | **PASS** |
+| **G-05** | 第 13.1 节试点启动包生成与逐项对齐 | 生成 [.agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md](file:///d:/chengxu/Clinic%20Management%20System/.agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md)，逐项与 `docs/26` 严格对齐（不虚标通过），明确判定为 `ADMISSION_WITHHELD / GO_LIVE_WITHHELD`，保留标准三方签名位并注明 9 项真实达成前严禁放行 | **PASS** |
 | **G-06** | 门禁审计脚本机检 | 运行 `infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs`（`--self-test` 及全量机检）退出码 0，14 项机器验证全绿（`PASS_SYNTHETIC` 与 `PASS_ACCEPTED_EVIDENCE`） | **PASS** |
 
 ---

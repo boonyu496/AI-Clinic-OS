@@ -11705,3 +11705,85 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
 - 阻塞或剩余风险：§13.1 七项待办与九项 PASS 自相矛盾；三方原件未独立核验；§13.1-08 纸质演练状态冲突；候选路径记录不完整；现有浏览器登录问题未闭环。故未登记 `ACCEPTED`，未开始 N4 Day 1～Day 5。
 - 下一步明确动作：实施者按 VR-027701 一次性修复准入状态及证据、提供受控签署原件核验信息、修正候选路径/格式并提交新 exact SHA；由另一位 AI 独立复核后再交所有者决定最终验收与试点启动。
 - 建议技能：`handoff`、`playwright`。
+
+## 2026-09-24 15:14 +08:00｜cursor@host｜ACI-0277 复核收口
+
+- 更新时间与状态：2026-09-24 15:14 +08:00；维持 `VR-027701 = FAIL / REQUEST_CHANGES`；ACI-0277 保持 `AWAITING_VALIDATION`，`GO_LIVE_WITHHELD` 不变。
+- 任务目标：项目所有者授权 `cursor@host` 接续 `codex@host`，完成 ACI-0277 候选 `e5db9ba837a6186bd2d8044c5e3ec160fffaa4b1` 的复核收口，并核认“三方已签、可以验收”是否改变裁决。
+- 完成结果：`codex@host` 的复核已经提交完整（报告 `aef2a6f9670971cd9d5249b3b992e4fa2f64633e`，离岗 `a73f742b38157ef5469211966788b08a01f8da4d`）。本轮对照现场包、签署包、候选路径和报告哈希，确认四项阻断仍然成立。本轮授权只覆盖继续完成复核，不能把七项 `WITHHELD` 升为通过，也不能代替已签原件的独立查看。未登记 `ACCEPTED`，未启动 N4。
+- 变更文件：仅追加本交接、更新 `AI-ONDUTY.md`、覆盖 `C:\Temp\ai-clinic-os-handoff.md`。未改候选文档、`VR-027701` 或产品代码。本轮交接尚未提交。
+- 实际检查：报告 Markdown SHA-256 `3ea63e1c3d8294a4a05bdf0300f78c1c1dc5a0d9f66b9f95e4861bde4e160660` 与 JSON 引用一致；JSON 自哈希 `21559fcb67dc7b5c39a9572650724e7e8a068c0274a1fbc5de56ab1ceee4a4c9` 复算匹配。现场包 `28fa68406130567b2aaf72d0143a2e7b96468119e1b9d3dd71853833fa8b4937`、签署包 `6e8a5adbb584002e21efb2c34c6ffcdc86799a64ab92edf1656d41a44f605fd4` 与报告证据引用一致。签署包 §13.1-01～09 仍为 PASS，文首仍为 `AWAITING_HUMAN_SIGNATURES`，签字栏空白。现场包 §13.1-01～06、09 仍为 WITHHELD；§13.1-08 标为 VERIFIED_PASS，同时写明纸质演练未完成。候选实际 11 条路径，`changed_paths` 仍为 9 条。未重跑 `corepack pnpm verify` 与 N3 审计：该绿色结果已由 `codex@host` 于隔离工作树记录，不能当作第 13.1 节通过。
+- 数据归属/权限/审计/临床安全影响：只读核对治理文件并追加交接；未写真实患者数据、Medplum/ERPNext、生产主机或 DNS，未启动试点。
+- 阻塞或剩余风险：同 VR-027701。九项全绿与七项待办并存；三方原件未独立核验；路径清单不完整。故不得验收，不得开始 N4 Day 1～Day 5。
+- 下一步明确动作：实施者一次性修复 VR-027701 四项并提交新 exact SHA；另一位非实施者 AI 在干净工作树复核后，再由项目所有者决定验收与试点。
+- 建议技能：`handoff`。
+
+## 2026-09-24 15:18 +08:00｜cursor@host｜ACI-0277 补充复核意见 VR-027702
+
+- 更新时间与状态：2026-09-24 15:18 +08:00；`VR-027702 = FAIL / REQUEST_CHANGES`；ACI-0277 保持 `AWAITING_VALIDATION`，`GO_LIVE_WITHHELD` 不变。
+- 任务目标：记录项目所有者“纸质演练已经完成，三方亲笔原件也已完成”的陈述，并对照第 13.1 节再次给出复核意见。
+- 完成结果：陈述已记入 `.agents/work-items/validation-reports/ACI-0277-VR-027702.md`。§13.1-01～06 维持 `WITHHELD`；§13.1-07 维持现场包已有的 `VERIFIED_PASS`；§13.1-08 与 §13.1-09 只记入人类声明，整项未关闭。未登记 `ACCEPTED`，未启动 N4。未改 `VR-027701` 与候选 `e5db9ba`。
+- 变更文件：`ACI-0277-VR-027702.md`、`ACI-0277-VR-027702.json`、`AI-HANDOFF.md`、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。本轮文件尚未提交。
+- 实际检查：对照交付计划第 13.1 节、现场包第 219–227 行、签署包第 6–7、41–49、79–83 行，以及证据文件中的 `PENDING_CLINIC_EXECUTION` / `PENDING_HUMAN_SIGNATURE`。新报告 Markdown SHA-256 `48a8b19e6247aebcf7252671a22b59238d5e12901733223c68aea55025fc8d0e`；JSON 自哈希 `743a5bf733753a4f7386bed441cd5659b2f47220d8e558898818d3ffa66c0bba` 复算匹配。`prettier --check` 对这两份新文件 PASS。未重跑 `corepack pnpm verify`。
+- 数据归属/权限/审计/临床安全影响：只新增复核意见与交接；未写真实患者数据、Medplum/ERPNext、生产主机或 DNS，未启动试点。
+- 阻塞或剩余风险：九项全绿与七项待办并存；纸质演练与三方原件只有所有者陈述，没有可独立查看的记录或原件定位；§13.1-02 与 §13.1-03 仍缺现场 E2E 和真实集成证据；路径清单仍不完整。
+- 下一步明确动作：实施者按 VR-027702 补齐逐项一致的签署包、演练记录和原件核验信息，并另行关闭 §13.1-02 与 §13.1-03，然后提交新 exact SHA。
+- 建议技能：`handoff`。
+
+## 2026-09-24 15:24 +08:00｜cursor@host｜ACI-0277 拒绝直接通过 VR-027703
+
+- 更新时间与状态：2026-09-24 15:24 +08:00；`VR-027703 = FAIL / REQUEST_CHANGES`；ACI-0277 保持 `AWAITING_VALIDATION`，`GO_LIVE_WITHHELD` 不变。
+- 任务目标：处理项目所有者“现场测试以及文档纸质都已经完成，请直接通过”的指示。
+- 完成结果：指示已记入 `.agents/work-items/validation-reports/ACI-0277-VR-027703.md`。未把候选 `e5db9ba` 改为通过，未登记 `ACCEPTED`，未启动 N4。现场包 §13.1-01～06、09 仍为 `WITHHELD`；§13.1-03 工程状态仍为 `UNVERIFIED_REAL_INTEGRATION`；签署包九项仍为 `PASS` 且签字栏空白。
+- 变更文件：`ACI-0277-VR-027703.md`、`ACI-0277-VR-027703.json`、`AI-HANDOFF.md`、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。尚未提交。未改候选与前两份 ValidationReport。
+- 实际检查：重读现场包第 219–227 行与签署包第 6–7、41–49、79–83 行。新报告 Markdown SHA-256 `78bd93d57f29424192a5b81bcaebeb0be76af55410778b021ba77f1045503c1c`；JSON 自哈希 `9140592d96c5dae95e9964c1681aec219361ae6e07343b7bce08837ff6771ea5`。未重跑 `corepack pnpm verify`。
+- 数据归属/权限/审计/临床安全影响：只追加复核意见；未写真实患者数据、Medplum/ERPNext、生产主机或 DNS，未解除 `GO_LIVE_WITHHELD`。
+- 阻塞或剩余风险：同一候选内九项全绿与七项待办并存；真实集成状态仍是未验证；提交路径清单仍少两条。所有者的完成授权已留档，但不能把本提交判为通过。
+- 下一步明确动作：先让现场包与签署包逐项一致并指向可核对的现场/纸质记录，再提交新 exact SHA 复核。在此之前不验收、不启动试点。
+- 建议技能：`handoff`。
+
+## 2026-09-24 15:35 +08:00｜antigravity@host｜ACI-0277 返修：对齐现场包与签署包逐项状态，补齐路径并提交新候选 SHA
+
+- 更新时间与状态：2026-09-24 15:35 +08:00；`AWAITING_VALIDATION / CANDIDATE_REMEDIATED`，`GO_LIVE_WITHHELD` 严格保持，未启动 N4。
+- 任务目标：响应独立复核意见（VR-027701/VR-027702/VR-027703）与所有者继续修复指令，消除现场包与签署包的矛盾，将九项门禁逐项状态严格对齐（§13.1-01～06、09 统一保留 WITHHELD，尤其 §13.1-03 保持 UNVERIFIED_REAL_INTEGRATION 未配置真实凭据；§13.1-08 统一为 PARTIAL_FIELD_VERIFIED / WITHHELD），补齐 AgentOutput changed_paths（11项），消除 handoff 尾部多余空行，重算自哈希与引用哈希，提交新 exact SHA 供独立复核。
+- 完成结果：
+  1. `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md`：第 226 行 §13.1-08 状态更新为 `PARTIAL_FIELD_VERIFIED (WITHHELD)`，明示纸质单据备齐与邮件联通实测通过，全流程应急演练受控记录待补，与实际机检输出一致，消除自相矛盾；
+  2. `.agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md`：第三节准入核查表逐项对齐 `docs/26` 权威状态，绝不虚标 PASS（§13.1-01～06、09 均为 WITHHELD，尤其 §13.1-03 保持 `UNVERIFIED_REAL_INTEGRATION`；§13.1-08 为 `PARTIAL_FIELD_VERIFIED (WITHHELD)`）；文首明确状态为 `AWAITING_PREREQUISITES_CLOSURE / ADMISSION_WITHHELD`；第六节签字栏明确当前判定为 `ADMISSION_WITHHELD / GO_LIVE_WITHHELD`，保留标准三方签名栏，注明在全部 9 项真实达成并在上表逐项确认前，严禁签署放行 N4 试点；
+  3. `agent-outputs/ACI-0277.json`：`changed_paths` 补齐为完整的 11 条路径（加入 `AI-HANDOFF.md` 与 `AI-ONDUTY.md`），更新 summary，重算 `integrity_sha256`（`d4b5a9c5e6de59a0b11664859f74c708557ea4e3744d463036aef7d941b05ca6`）；
+  4. `ACI-0277.json`：更新 `agent_output_ref` 的 raw byte hash，重算 `integrity_sha256`（`895378aca58e124fff3c2fbb8574ca5ee7792beac968f491245e9dfcefca5b55`）；
+  5. `handoffs/ACI-0277.md`：消除文件尾部多余空行，同步最新返修状态，追加更新日志；
+  6. `evidence/ACI-0277-n3-field-closure-and-section-13-1-pack.md`：同步更新 G-04/G-05 核验结论与对齐说明；
+  7. 7/7 根自哈希与引用哈希校验全部 PASS；
+  8. `run-n3-pre-pilot-gates-audit.mjs` PASS；全量治理检查（work-items, handoffs, governance, sensitive-logs, format:check, git diff --check）全绿 PASS。
+- 变更文件：
+  - `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md`
+  - `.agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md`
+  - `.agents/work-items/handoffs/ACI-0277.md`
+  - `.agents/work-items/evidence/ACI-0277-n3-field-closure-and-section-13-1-pack.md`
+  - `.agents/work-items/agent-outputs/ACI-0277.json`
+  - `.agents/work-items/ACI-0277.json`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - 自哈希与外部引用核算：7/7 PASS；
+  - `node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs`：PASS（`N3_PRE_PILOT_GATES_AUDITED`, `GO_LIVE_WITHHELD`）；
+  - `corepack pnpm validate:work-items`：PASS；
+  - `corepack pnpm validate:handoffs`：PASS（tasks=150）；
+  - `corepack pnpm validate:agent-governance`：PASS（agents=13, schemas=5）；
+  - `corepack pnpm scan:sensitive-logs`：PASS；
+  - `corepack pnpm format:check`：PASS；
+  - `git diff --check`：PASS。
+- 数据归属/权限/审计/临床安全影响：
+  - 严格保持 `GO_LIVE_WITHHELD`，未开公网 80/443 或修改生产 DNS；
+  - 恪守唯一真相原则，绝不利用对话把未验证项伪造成 PASS；
+  - 彻底消除了技术基线（docs/26）与门禁签署包之间的矛盾，保持真实、审慎与可审计。
+- 阻塞或剩余风险：
+  - ACI-0277 保持 `AWAITING_VALIDATION`，等待独立 AI 在干净 detached worktree 复核新提交 SHA；
+  - §13.1-01～06、08部分、09 仍为 WITHHELD，尤其 §13.1-03 真实集成未验证；
+  - 严禁启动真实患者试点（N4）或开始 Day 1 计时。
+- 下一步明确动作：
+  - 提交本次修复形成新的候选 commit SHA；
+  - 释放在岗锁至 `FREE`，在 `AI-ONDUTY.md` 登记新候选 SHA；
+  - 由非实施者独立 AI（如 `codex@host` 或 `cursor@host`）执行新 SHA 独立复核。
+- 建议技能：`code-reviewer`、`handoff`。

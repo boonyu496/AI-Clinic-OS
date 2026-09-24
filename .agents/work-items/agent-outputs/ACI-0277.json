@@ -52,7 +52,7 @@
       }
     ]
   },
-  "summary": "Recorded project owner-verified N3 field evidence: paper continuity forms prepared in clinic, Mode A field walkthrough signed by physician, and Tencent Cloud alert email verified; updated docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md; generated Section 13.1 admission sign-off document (.agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md); confirmed N3 pre-pilot gate audit suite passes with 0 error.",
+  "summary": "Recorded project owner-verified N3 field evidence: paper continuity forms prepared in clinic, Mode A field walkthrough signed by physician, and Tencent Cloud alert email verified; updated docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md; generated Section 13.1 admission sign-off document (.agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md) with item-by-item statuses aligned to docs/26 (retaining WITHHELD for unverified items including §13.1-03 real integration, and maintaining GO_LIVE_WITHHELD); confirmed N3 pre-pilot gate audit suite passes with 0 error.",
   "deliverables": [
     {
       "path": "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
@@ -72,7 +72,9 @@
     ".agents/work-items/human-gates/ACI-0277-owner-n3-field-evidence-and-section-13-1-authorization.json",
     ".agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md",
     ".agents/work-items/task-requests/ACI-0277.json",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
     "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md"
   ],
-  "integrity_sha256": "c60dd28c0067f36e1bda1562d669f97cc41ca6f90736fcd4d895e796982ed275"
+  "integrity_sha256": "d4b5a9c5e6de59a0b11664859f74c708557ea4e3744d463036aef7d941b05ca6"
 }

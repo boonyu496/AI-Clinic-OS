@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027702",
+  "work_item_id": "ACI-0277",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "e5db9ba837a6186bd2d8044c5e3ec160fffaa4b1",
+  "repository_head": "a73f742b38157ef5469211966788b08a01f8da4d",
+  "parent_commit": "ec8f030e265cfee719a0c408c4225763b440e2f5",
+  "commands": [
+    "Read VR-027701, Section 13.1 field pack rows 219-227, sign-off pack rows 6-7 and 41-49 and 79-83, evidence audit pending gates, delivery plan section 13.1",
+    "Record owner statement at 2026-09-24T15:16+08:00 that the authorized paper drill and three-party wet-ink originals are complete"
+  ],
+  "results": [
+    {
+      "command": "Owner attestation recorded for paper drill completion and three-party wet-ink originals",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0277-VR-027702.md",
+        "integrity_sha256": "48a8b19e6247aebcf7252671a22b59238d5e12901733223c68aea55025fc8d0e"
+      }
+    },
+    {
+      "command": "Independent inspection of signed original, drill record, and Section 13.1 row alignment",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0277-VR-027702.md",
+        "integrity_sha256": "48a8b19e6247aebcf7252671a22b59238d5e12901733223c68aea55025fc8d0e"
+      }
+    }
+  ],
+  "coverage": [
+    "Owner statements of 2026-09-24 15:16 +08 mapped onto Section 13.1 rows",
+    "Unchanged candidate e5db9ba sign-off pack, field pack, and VR-027701 findings"
+  ],
+  "unverified_items": [
+    "No signed original, controlled archive locator, signature dates, or signed-file hash was inspected.",
+    "No paper-drill execution record with participants, result, and archive location was inspected.",
+    "Production IAM E2E and real FHIR/ERP integration remain unverified. pnpm verify was not rerun."
+  ],
+  "conclusion": "FAIL",
+  "decision": "FAIL / REQUEST_CHANGES / AWAITING_VALIDATION / GO_LIVE_WITHHELD",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0277-VR-027702.md",
+      "integrity_sha256": "48a8b19e6247aebcf7252671a22b59238d5e12901733223c68aea55025fc8d0e"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0277-VR-027701.md",
+      "integrity_sha256": "3ea63e1c3d8294a4a05bdf0300f78c1c1dc5a0d9f66b9f95e4861bde4e160660"
+    },
+    {
+      "uri": "repo://docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
+      "integrity_sha256": "28fa68406130567b2aaf72d0143a2e7b96468119e1b9d3dd71853833fa8b4937"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md",
+      "integrity_sha256": "6e8a5adbb584002e21efb2c34c6ffcdc86799a64ab92edf1656d41a44f605fd4"
+    }
+  ],
+  "integrity_sha256": "743a5bf733753a4f7386bed441cd5659b2f47220d8e558898818d3ffa66c0bba"
+}

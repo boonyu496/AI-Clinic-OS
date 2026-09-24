@@ -1,0 +1,65 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027703",
+  "work_item_id": "ACI-0277",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "STATIC",
+  "commit_or_tree_ref": "e5db9ba837a6186bd2d8044c5e3ec160fffaa4b1",
+  "repository_head": "a73f742b38157ef5469211966788b08a01f8da4d",
+  "parent_commit": "ec8f030e265cfee719a0c408c4225763b440e2f5",
+  "commands": [
+    "Re-read field pack Section 13.1 rows and sign-off pack status after owner instruction to pass directly"
+  ],
+  "results": [
+    {
+      "command": "Owner instruction to pass on-site tests and paper documents recorded",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0277-VR-027703.md",
+        "integrity_sha256": "78bd93d57f29424192a5b81bcaebeb0be76af55410778b021ba77f1045503c1c"
+      }
+    },
+    {
+      "command": "Direct PASS on candidate e5db9ba while field pack WITHHELD rows contradict sign-off PASS rows",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0277-VR-027703.md",
+        "integrity_sha256": "78bd93d57f29424192a5b81bcaebeb0be76af55410778b021ba77f1045503c1c"
+      }
+    }
+  ],
+  "coverage": [
+    "Owner pass instruction of 2026-09-24 15:22 +08",
+    "Unchanged Section 13.1 field pack and sign-off pack text"
+  ],
+  "unverified_items": [
+    "On-site tests and paper originals were attested by the owner and were not independently inspected.",
+    "Real FHIR/ERP integration remains UNVERIFIED_REAL_INTEGRATION in the field pack.",
+    "No N4 pilot was started. GO_LIVE_WITHHELD remains."
+  ],
+  "conclusion": "FAIL",
+  "decision": "FAIL / REQUEST_CHANGES / AWAITING_VALIDATION / GO_LIVE_WITHHELD",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0277-VR-027703.md",
+      "integrity_sha256": "78bd93d57f29424192a5b81bcaebeb0be76af55410778b021ba77f1045503c1c"
+    },
+    {
+      "uri": "repo://docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
+      "integrity_sha256": "28fa68406130567b2aaf72d0143a2e7b96468119e1b9d3dd71853833fa8b4937"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md",
+      "integrity_sha256": "6e8a5adbb584002e21efb2c34c6ffcdc86799a64ab92edf1656d41a44f605fd4"
+    }
+  ],
+  "integrity_sha256": "9140592d96c5dae95e9964c1681aec219361ae6e07343b7bce08837ff6771ea5"
+}
