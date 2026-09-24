@@ -113,20 +113,25 @@ ERPNext 账本水位统计对照（由验证脚本动态计算差值与业务不
 
 ---
 
-## 六、VR-027801 与 VR-027802 复核响应与待补全链路边界
+## 六、VR-027801 至 VR-027803 复核响应与待补全链路边界
 
-依据独立复核 `VR-027801` 与 `VR-027802` 的审查意见，实施者完成如下受控修正与边界澄清：
+依据独立复核 `VR-027801`、`VR-027802` 与 `VR-027803` 的审查意见，实施者完成如下受控修正与边界澄清：
 
 1. **验证工具深层加固与负例硬化（F1）**：
    - 验证脚本 `infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs` 彻底杜绝伪造状态提升，严禁覆盖调用方未提供或显式失败的项；
    - 强断言水位必须为非负整数（`Number.isInteger(v) && v >= 0`），绝对阻断负库存；
    - 强断言单据必须具备合法官方单据 ID（`ACC-SINV-*`, `ACC-PAY-*`, `MAT-STE-*`）与对应映射版本；
    - 强断言 `auditTrailAligned === true` 以及调用方绑定的 `correlationId` 和 `timestamp`；
-   - 脚本 CLI 入口在输出未通过时强制以退出码 1 退出；
-   - `--self-test` 内置 11 组对抗性负例（含负库存、缺失单据 ID、失败幂等、失败故障阻断、审计未对齐等全部 VR-027802 探针），确保无法被伪造通过。
-2. **签署包全篇状态彻底统一为 WITHHELD（F2）**：
-   - 修正 `SECTION-13-1-PILOT-SIGN-OFF-PACK.md` 标题区第 7 行与签署前总述第 79 行遗留痕迹，整份文档标题、表格、签署总述与 `docs/26` 逐字对齐，明确声明 §13.1-01～§13.1-06（含 §13.1-03）及 §13.1-09 均处于 `WITHHELD`；
+   - **彻底阻断凭自报标志生成通过**：废除仅凭 `verifiedRealHostReceipt` 布尔值或真值提升等级的逻辑；若提供 `verifiedRealHostReceipt` 必须为 strict boolean（拒绝 `"false"` 等字符串伪装）；若自报为 `true`，必须提供完整的 `realHostReceipts` 多系统原始回执（包含 Medplum、Integration、ERPNext 的原始 SHA-256 哈希、拓扑与单据 ID 绑定），否则判定为 `UNVERIFIED_FORGED_RECEIPT_CLAIM` 并拒绝；
+   - 在无真实多系统原始回执时，合成摘要最高只能输出 `SYNTHETIC_RECONCILIATION_PASS`（维持 `GO_LIVE_WITHHELD`），绝不可输出 `VERIFIED_PASS`；
+   - `--self-test` 内置扩充至 14 组对抗性负例探针与 2 组正例探针，全面覆盖负库存、字符串 `"false"`、自报无回执、损坏回执、失败幂等/故障等场景；
+   - 脚本 CLI 入口在输出未通过时强制以退出码 1 退出。
+2. **治理自哈希与引用哈希严格对齐（G1）**：
+   - 严格采用仓库规范（`verify-candidate-integrity.mjs`）：`delete copy.integrity_sha256;` 后进行紧凑无缩进 `JSON.stringify(copy)` UTF-8 SHA-256 计算根自哈希；
+   - 保持 4 处文件引用原始字节哈希 100% 匹配。
+3. **签署包全篇状态彻底统一为 WITHHELD（F2）**：
+   - 整份签署包标题、表格、签署总述与 `docs/26` 逐字对齐，明确声明 §13.1-01～§13.1-06（含 §13.1-03）及 §13.1-09 均处于 `WITHHELD`；
    - 当前已冻结证据验证了 ERPNext 单据写入契约与 Token 获取，但**未包含**由 Medplum `Encounter` 创建、病历确认（`Composition`/`DocumentReference`）、正式签方（`MedicationRequest`）到 Integration 业务映射与发药核验的真实跨系统全量链路原始日志与查询回执；
    - 因此，**§13.1-03 在准入文件（docs/26 与 SECTION-13-1）中严格维持 `UNVERIFIED_REAL_INTEGRATION / WITHHELD`**，不虚报、不早报。
-3. **准入判定（NON-NEGOTIABLE）**：
+4. **准入判定（NON-NEGOTIABLE）**：
    - 四川遂宁试点诊所整体准入判定严格维持 **`GO_LIVE_WITHHELD`**。严禁启动 N4 真实患者入组。

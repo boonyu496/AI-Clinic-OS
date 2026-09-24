@@ -380,16 +380,151 @@ export function generateVerificationReport(liveEvidence = null) {
     }
   }
 
+  // 8. Real host receipt verification
+  // Disallow promoting to VERIFIED_PASS based on a caller-supplied boolean flag alone.
+  if (liveEvidence.verifiedRealHostReceipt !== undefined) {
+    if (typeof liveEvidence.verifiedRealHostReceipt !== "boolean") {
+      mismatchReasons.push(
+        `verifiedRealHostReceipt must be a boolean if provided, observed ${typeof liveEvidence.verifiedRealHostReceipt} (${JSON.stringify(liveEvidence.verifiedRealHostReceipt)})`,
+      );
+    }
+  }
+
+  let realReceiptsVerified = false;
+  const receipts = liveEvidence.realHostReceipts;
+  if (receipts !== undefined) {
+    if (!receipts || typeof receipts !== "object") {
+      mismatchReasons.push("realHostReceipts must be an object if provided");
+    } else {
+      // Medplum receipt
+      const medplum = receipts.medplum;
+      if (!medplum || typeof medplum !== "object") {
+        mismatchReasons.push("Missing realHostReceipts.medplum");
+      } else {
+        if (
+          typeof medplum.encounterId !== "string" ||
+          !medplum.encounterId.trim()
+        ) {
+          mismatchReasons.push(
+            "Missing or empty realHostReceipts.medplum.encounterId",
+          );
+        }
+        if (
+          typeof medplum.medicationRequestId !== "string" ||
+          !medplum.medicationRequestId.trim()
+        ) {
+          mismatchReasons.push(
+            "Missing or empty realHostReceipts.medplum.medicationRequestId",
+          );
+        }
+        if (
+          typeof medplum.rawResourceSha256 !== "string" ||
+          !/^[0-9a-f]{64}$/.test(medplum.rawResourceSha256)
+        ) {
+          mismatchReasons.push(
+            "realHostReceipts.medplum.rawResourceSha256 must be a 64-char hex SHA-256",
+          );
+        }
+        if (medplum.host !== SECTION_13_1_03_CONTRACT.topology.clinicalHost) {
+          mismatchReasons.push(
+            `realHostReceipts.medplum.host mismatch: expected '${SECTION_13_1_03_CONTRACT.topology.clinicalHost}', observed '${medplum.host}'`,
+          );
+        }
+      }
+
+      // Integration receipt
+      const integration = receipts.integration;
+      if (!integration || typeof integration !== "object") {
+        mismatchReasons.push("Missing realHostReceipts.integration");
+      } else {
+        if (
+          typeof integration.intentId !== "string" ||
+          !integration.intentId.trim()
+        ) {
+          mismatchReasons.push(
+            "Missing or empty realHostReceipts.integration.intentId",
+          );
+        }
+        if (
+          typeof integration.mappingAuditSha256 !== "string" ||
+          !/^[0-9a-f]{64}$/.test(integration.mappingAuditSha256)
+        ) {
+          mismatchReasons.push(
+            "realHostReceipts.integration.mappingAuditSha256 must be a 64-char hex SHA-256",
+          );
+        }
+        if (integration.correlationId !== liveEvidence.correlationId) {
+          mismatchReasons.push(
+            `realHostReceipts.integration.correlationId mismatch: expected '${liveEvidence.correlationId}', observed '${integration.correlationId}'`,
+          );
+        }
+      }
+
+      // ERPNext receipt
+      const erp = receipts.erpnext;
+      if (!erp || typeof erp !== "object") {
+        mismatchReasons.push("Missing realHostReceipts.erpnext");
+      } else {
+        if (erp.invoiceName !== docs?.salesInvoice?.id) {
+          mismatchReasons.push(
+            `realHostReceipts.erpnext.invoiceName mismatch: expected '${docs?.salesInvoice?.id}', observed '${erp.invoiceName}'`,
+          );
+        }
+        if (erp.paymentName !== docs?.paymentEntry?.id) {
+          mismatchReasons.push(
+            `realHostReceipts.erpnext.paymentName mismatch: expected '${docs?.paymentEntry?.id}', observed '${erp.paymentName}'`,
+          );
+        }
+        if (erp.stockEntryName !== docs?.stockEntry?.id) {
+          mismatchReasons.push(
+            `realHostReceipts.erpnext.stockEntryName mismatch: expected '${docs?.stockEntry?.id}', observed '${erp.stockEntryName}'`,
+          );
+        }
+        if (
+          typeof erp.rawResponseSha256 !== "string" ||
+          !/^[0-9a-f]{64}$/.test(erp.rawResponseSha256)
+        ) {
+          mismatchReasons.push(
+            "realHostReceipts.erpnext.rawResponseSha256 must be a 64-char hex SHA-256",
+          );
+        }
+        if (erp.host !== SECTION_13_1_03_CONTRACT.topology.erpHost) {
+          mismatchReasons.push(
+            `realHostReceipts.erpnext.host mismatch: expected '${SECTION_13_1_03_CONTRACT.topology.erpHost}', observed '${erp.host}'`,
+          );
+        }
+      }
+
+      if (mismatchReasons.length === 0) {
+        realReceiptsVerified = true;
+      }
+    }
+  }
+
+  // Reject caller claiming verifiedRealHostReceipt === true without valid realHostReceipts
+  if (liveEvidence.verifiedRealHostReceipt === true && !realReceiptsVerified) {
+    mismatchReasons.push(
+      "Real host receipt claimed without verifiable multi-system raw receipts (Medplum, Integration, ERPNext)",
+    );
+  }
+
   const correlationId = liveEvidence.correlationId ?? "UNKNOWN";
   const timestamp = liveEvidence.timestamp ?? "UNKNOWN";
 
   if (mismatchReasons.length > 0) {
+    const isForgedClaim = mismatchReasons.some(
+      (r) =>
+        r.includes("Real host receipt claimed") ||
+        r.includes("verifiedRealHostReceipt must be a boolean"),
+    );
     return {
       workItemId: "ACI-0278",
       gateId: "§13.1-03",
       classification: "SYNTHETIC_TEST_ONLY",
       ok: false,
-      gateStatus: "FAIL_RECONCILIATION_MISMATCH",
+      gateStatus: isForgedClaim
+        ? "UNVERIFIED_FORGED_RECEIPT_CLAIM"
+        : "FAIL_RECONCILIATION_MISMATCH",
       goLiveStatus: "GO_LIVE_WITHHELD",
       correlationId,
       timestamp,
@@ -399,12 +534,15 @@ export function generateVerificationReport(liveEvidence = null) {
     };
   }
 
+  const isRealHostPass = realReceiptsVerified === true;
   return {
     workItemId: "ACI-0278",
     gateId: "§13.1-03",
-    classification: "SYNTHETIC_TEST_ONLY",
+    classification: isRealHostPass
+      ? "DUAL_HOST_INTEGRATION_VERIFIED"
+      : "SYNTHETIC_TEST_ONLY",
     ok: true,
-    gateStatus: liveEvidence.verifiedRealHostReceipt
+    gateStatus: isRealHostPass
       ? "VERIFIED_PASS"
       : "SYNTHETIC_RECONCILIATION_PASS",
     goLiveStatus: "GO_LIVE_WITHHELD",
@@ -436,6 +574,7 @@ export function generateVerificationReport(liveEvidence = null) {
       finalWatermarks: final,
       reconciliationDeltas: deltas,
       documents: docs,
+      realHostReceipts: isRealHostPass ? receipts : undefined,
     },
     remainingWithheldGates: REMAINING_WITHHELD_GATES,
   };
@@ -537,7 +676,6 @@ export function selfTest() {
     correlationId: "corr-aci0278-valid-test-01",
     timestamp: "2026-09-24T12:00:00Z",
     auditTrailAligned: true,
-    verifiedRealHostReceipt: true,
     credentialsVerified: {
       medplumOAuth2ClientCredentials: { status: "PASS_VERIFIED" },
       erpStockUser: { status: "PASS_VERIFIED" },
@@ -758,27 +896,149 @@ export function selfTest() {
     "Probe 11 failed: Missing correlationId must fail closed",
   );
 
-  // Probe 12: Positive probe with full valid live evidence yields VERIFIED_PASS
+  // Probe 12 (VR-027803 negative probe): string "false" for verifiedRealHostReceipt
+  const stringFalseProbe = generateVerificationReport({
+    ...validTemplate,
+    verifiedRealHostReceipt: "false",
+  });
+  invariant(
+    stringFalseProbe.ok === false,
+    "Probe 12 failed: string 'false' for verifiedRealHostReceipt must fail closed",
+  );
+  invariant(
+    stringFalseProbe.gateStatus === "UNVERIFIED_FORGED_RECEIPT_CLAIM",
+    "Probe 12 failed: string 'false' must yield UNVERIFIED_FORGED_RECEIPT_CLAIM",
+  );
+  invariant(
+    stringFalseProbe.mismatchReasons.some((r) =>
+      r.includes("verifiedRealHostReceipt must be a boolean"),
+    ),
+    "Probe 12 failed: Must specify verifiedRealHostReceipt must be boolean",
+  );
+
+  // Probe 13 (VR-027803 negative probe): verifiedRealHostReceipt=true without realHostReceipts
+  const forgedPassProbe = generateVerificationReport({
+    ...validTemplate,
+    verifiedRealHostReceipt: true,
+  });
+  invariant(
+    forgedPassProbe.ok === false,
+    "Probe 13 failed: verifiedRealHostReceipt=true without realHostReceipts must fail closed",
+  );
+  invariant(
+    forgedPassProbe.gateStatus === "UNVERIFIED_FORGED_RECEIPT_CLAIM",
+    "Probe 13 failed: missing realHostReceipts must yield UNVERIFIED_FORGED_RECEIPT_CLAIM",
+  );
+  invariant(
+    forgedPassProbe.mismatchReasons.some((r) =>
+      r.includes(
+        "Real host receipt claimed without verifiable multi-system raw receipts",
+      ),
+    ),
+    "Probe 13 failed: Must specify missing verifiable multi-system raw receipts",
+  );
+
+  // Probe 14 (VR-027803 negative probe): Corrupted/invalid realHostReceipts
+  const corruptedReceiptProbe = generateVerificationReport({
+    ...validTemplate,
+    realHostReceipts: {
+      medplum: {
+        encounterId: "enc-sim-001",
+        medicationRequestId: "med-sim-001",
+        rawResourceSha256: "not-a-valid-sha256",
+        host: SECTION_13_1_03_CONTRACT.topology.clinicalHost,
+      },
+      integration: {
+        intentId: "intent-sim-001",
+        mappingAuditSha256: "a".repeat(64),
+        correlationId: validTemplate.correlationId,
+      },
+      erpnext: {
+        invoiceName: validTemplate.documents.salesInvoice.id,
+        paymentName: validTemplate.documents.paymentEntry.id,
+        stockEntryName: validTemplate.documents.stockEntry.id,
+        rawResponseSha256: "b".repeat(64),
+        host: "wrong-erp-host.local",
+      },
+    },
+  });
+  invariant(
+    corruptedReceiptProbe.ok === false,
+    "Probe 14 failed: Corrupted realHostReceipts must fail closed",
+  );
+  invariant(
+    corruptedReceiptProbe.gateStatus !== "VERIFIED_PASS",
+    "Probe 14 failed: Corrupted realHostReceipts must never yield VERIFIED_PASS",
+  );
+
+  // Probe 15: Positive synthetic reconciliation test yields SYNTHETIC_RECONCILIATION_PASS
   const validReport = generateVerificationReport(validTemplate);
   invariant(
     validReport.ok === true,
-    "Probe 12 failed: Complete valid evidence must yield ok === true",
+    "Probe 15 failed: Complete valid synthetic evidence must yield ok === true",
   );
   invariant(
-    validReport.gateStatus === "VERIFIED_PASS",
-    "Probe 12 failed: Complete valid evidence must yield VERIFIED_PASS",
+    validReport.gateStatus === "SYNTHETIC_RECONCILIATION_PASS",
+    "Probe 15 failed: Synthetic evidence without real host receipts must yield SYNTHETIC_RECONCILIATION_PASS",
+  );
+  invariant(
+    validReport.classification === "SYNTHETIC_TEST_ONLY",
+    "Probe 15 failed: Synthetic evidence must classify as SYNTHETIC_TEST_ONLY",
+  );
+  invariant(
+    validReport.goLiveStatus === "GO_LIVE_WITHHELD",
+    "Probe 15 failed: Synthetic evidence must maintain GO_LIVE_WITHHELD",
   );
   invariant(
     validReport.reconciliationEvidence.reconciliationDeltas
       .salesInvoiceDelta === 1,
-    "Probe 12 failed: Invoice delta must be 1",
+    "Probe 15 failed: Invoice delta must be 1",
+  );
+
+  // Probe 16: Positive real receipts evidence yields VERIFIED_PASS and DUAL_HOST_INTEGRATION_VERIFIED
+  const validRealReceiptsTemplate = {
+    ...validTemplate,
+    realHostReceipts: {
+      medplum: {
+        encounterId: "enc-sim-001",
+        medicationRequestId: "med-sim-001",
+        rawResourceSha256: "c".repeat(64),
+        host: SECTION_13_1_03_CONTRACT.topology.clinicalHost,
+      },
+      integration: {
+        intentId: "intent-sim-001",
+        mappingAuditSha256: "d".repeat(64),
+        correlationId: validTemplate.correlationId,
+      },
+      erpnext: {
+        invoiceName: validTemplate.documents.salesInvoice.id,
+        paymentName: validTemplate.documents.paymentEntry.id,
+        stockEntryName: validTemplate.documents.stockEntry.id,
+        rawResponseSha256: "e".repeat(64),
+        host: SECTION_13_1_03_CONTRACT.topology.erpHost,
+      },
+    },
+  };
+  const verifiedReport = generateVerificationReport(validRealReceiptsTemplate);
+  invariant(
+    verifiedReport.ok === true,
+    "Probe 16 failed: Complete valid real receipts evidence must yield ok === true",
+  );
+  invariant(
+    verifiedReport.gateStatus === "VERIFIED_PASS",
+    "Probe 16 failed: Complete valid real receipts evidence must yield VERIFIED_PASS",
+  );
+  invariant(
+    verifiedReport.classification === "DUAL_HOST_INTEGRATION_VERIFIED",
+    "Probe 16 failed: Real receipts evidence must classify as DUAL_HOST_INTEGRATION_VERIFIED",
   );
 
   return {
     ok: true,
     selfTest: "PASS",
-    negativeProbesPassed: 11,
-    positiveProbePassed: true,
+    negativeProbesPassed: 14,
+    positiveSyntheticProbePassed: true,
+    positiveRealReceiptProbePassed: true,
     classification: "SYNTHETIC_TEST_ONLY",
   };
 }

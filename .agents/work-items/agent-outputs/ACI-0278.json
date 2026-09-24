@@ -34,7 +34,7 @@
     {
       "kind": "evidence_receipt",
       "uri": "repo://.agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
-      "integrity_sha256": "eab77e8644d8bf0805fa1c96a33c839c944b63d32f268f3a526a3884dbc14cd7"
+      "integrity_sha256": "34fbcf152a048f8cb6265aeb3a74b399166b30333bf3e13c0af356cf3f75e0a7"
     }
   ],
   "approval_plan": {
@@ -52,19 +52,15 @@
       }
     ]
   },
-  "summary": "Completed ACI-0278 round 2 controlled remediation addressing VR-027802 findings F1-F2. Hardened verify-dual-host-integration-reconciliation.mjs to forbid forged pass statuses, negative stock, missing document IDs, missing mapping versions, and missing caller-bound correlationId/timestamp; CLI exits non-zero on unverified/failed outputs; added 11 adversarial negative probes to --self-test (F1); aligned Section 13.1 pilot sign-off pack text by updating lines 7 and 79 to state §13.1-01~06 (including §13.1-03) and §13.1-09 are WITHHELD, eliminating all internal text contradictions (F2); updated evidence doc; strictly maintained GO_LIVE_WITHHELD.",
+  "summary": "Completed ACI-0278 round 3 controlled remediation addressing VR-027803 findings F1 and G1. Hardened verify-dual-host-integration-reconciliation.mjs to forbid forged real-host receipt flags (including boolean true without raw receipts and truthy string 'false'), requiring multi-system raw receipts (Medplum, Integration, ERPNext) for any real pass while returning SYNTHETIC_RECONCILIATION_PASS for synthetic evidence; expanded --self-test to 14 adversarial negative probes and 2 positive probes (F1); aligned canonical self-hash calculation across ACI-0278 governance records (G1); strictly maintained GO_LIVE_WITHHELD.",
   "deliverables": [
     {
       "path": ".agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
-      "description": "Evidence document recording dual-host authentication, live contract writes, idempotency, failure blocking, and VR-027802 remediation boundaries"
+      "description": "Evidence document recording dual-host authentication, live contract writes, idempotency, failure blocking, and VR-027803 remediation boundaries"
     },
     {
       "path": "infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs",
-      "description": "Dual-host verification script with fail-closed non-negative stock enforcement, document ID checks, and 11 adversarial negative probes"
-    },
-    {
-      "path": ".agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md",
-      "description": "Section 13.1 pilot startup admission sign-off pack with all text sections aligned to WITHHELD and overall GO_LIVE_WITHHELD"
+      "description": "Dual-host verification script with fail-closed multi-system raw receipt enforcement, non-negative stock checks, and 14 adversarial negative probes"
     }
   ],
   "changed_paths": [
@@ -73,10 +69,9 @@
     ".agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
     ".agents/work-items/handoffs/ACI-0278.md",
     ".agents/work-items/handoffs/HANDOFF-INDEX.md",
-    ".agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md",
     "AI-HANDOFF.md",
     "AI-ONDUTY.md",
     "infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs"
   ],
-  "integrity_sha256": "0e628ff4aac734161d6ba4138e354762700f37c0eac0f2c7a0ad51a2b1c11b0c"
+  "integrity_sha256": "50d5eeade928899cff56b3ddfc3b8db1d051a31a2a439a6ee446771a4adcaf49"
 }

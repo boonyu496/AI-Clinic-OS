@@ -9,7 +9,7 @@
 
 ## 当前未关闭 WorkItem
 
-| ACI-0278 | AWAITING_VALIDATION | VR-027803 第三轮独立复核 FAIL：F1 自报 verifiedRealHostReceipt 可令无真实回执的摘要输出 VERIFIED_PASS；WorkItem 与 AgentOutput 自哈希不匹配。F2 签署包状态对齐、F3 格式通过；§13.1-03 与整体试点仍 WITHHELD。等待受控返修及新 exact SHA。 |
+| ACI-0278 | AWAITING_VALIDATION | antigravity@host 完成 VR-027803 第三轮返修：F1 强化验证器阻断自报回执与伪装字符串，强制多系统回执校验并扩充 14 组负例；G1 按紧凑算法对齐自哈希；等待独立复核 VR-027804。GO_LIVE_WITHHELD。 |
 | ACI-0277 | ACCEPTED | VR-027704 独立复核 PASS（状态逐项对齐，docs/26 与 SECTION-13-1 一致）；项目所有者正式下达最终验收（AP-027701）。真实试点保持 GO_LIVE_WITHHELD。 |
 | ACI-0276 | ACCEPTED | VR-027604 exact SHA fa393d4 独立复核 CONDITIONAL_PASS，项目所有者本轮直接授权验收并核认模态契约（AP-027601）；本地 main 已含候选。服务器部署目标与连通性待确认；GO_LIVE_WITHHELD。 |
 | ACI-0275 | ACCEPTED | VR-027604 exact SHA fa393d4 独立复核 CONDITIONAL_PASS，项目所有者本轮直接授权验收并核认模态契约（AP-027501）；本地 main 已含候选。服务器部署目标与连通性待确认；GO_LIVE_WITHHELD。 |

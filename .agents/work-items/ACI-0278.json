@@ -62,7 +62,7 @@
   "notes": "Remediated VR-027802 findings F1-F2: hardened verifier against forged statuses, negative stock, and missing doc IDs; aligned Section 13.1 text across entire sign-off pack.",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0278.json",
-    "integrity_sha256": "9c7c3d1961bae5a75e6418b4ed31e45b352aebf6ca0999aa9afe4a4908f932cd"
+    "integrity_sha256": "d532a33469888b177145bb545911c8debfd442445bc300e6074ea920abe2887d"
   },
-  "integrity_sha256": "0b269a65b1c83ccd833456b7c03241b7aea3599b07184f8594ba435b67d869f2"
+  "integrity_sha256": "d4890270b8e3c6909d5591949b82a7ee519874aa14271c0e3ce1c4bbdb7707c6"
 }
