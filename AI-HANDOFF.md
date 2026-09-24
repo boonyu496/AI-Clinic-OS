@@ -12236,3 +12236,13 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
 - 阻塞或剩余风险：双机 SSH 在 banner 阶段超时。所有者未提供新入口，本会话未重试。缺病历确认、医师签方、Safety Engine、Integration 持久意图/映射/审计和 exact 运行 SHA。
 - 下一步明确动作：冻结本返修提交，交非实施者独立复核软件改动。不得验收、合入或放行试点。恢复受控连接后再采集同一操作 ID 的新合成原件。
 - 建议技能：governance、handoff。
+
+## 2026-09-24 22:15 +08:00｜copilot@host｜ACI-0278 第七轮独立复核（VR-027807）
+
+- 状态：`CONDITIONAL_PASS`，仅限软件返修、合成/离线验证和治理边界；工单继续 `AWAITING_VALIDATION`，§13.1-03 继续 `UNVERIFIED_REAL_INTEGRATION / WITHHELD`，试点继续 `GO_LIVE_WITHHELD`。
+- 任务目标：在干净 detached worktree 复核 exact SHA `13b3d9303307ede2ec9287ba14f0845648998b88`，不验收工单、不放行试点。
+- 完成结果：新增 `.agents/work-items/validation-reports/ACI-0278-VR-027807.md` 与同名 JSON。水位/剂量返修通过独立检查；冻结七份回执仍以 `FAIL_RAW_RECEIPTS_INVALID` 失败关闭；默认无输入以 `UNVERIFIED_MISSING_LIVE_EVIDENCE` 失败关闭。报告明确软件条件通过不等于真实集成通过。
+- 实际检查：exact SHA/父提交、detached clean、10/10 路径、WorkItem/AgentOutput 自哈希、frozen install、format、Lint、typecheck、治理/工单/交接、敏感日志、双机验证器自测、N3 门禁及四项独立重算篡改探针均通过。`corepack pnpm verify` 未运行。
+- 数据归属/权限/审计/临床安全影响：未连接或写入 Medplum、Integration、ERPNext，未接触真实患者数据；未新增数据归属、权限、审计或临床事实。缺病历确认、医师签方、Safety Engine、Integration 持久意图/映射/审计、ERP 原始回执和 exact 运行 SHA。
+- 阻塞与下一步：两台主机仍无新连接入口，来源链保持未验证。恢复受控连接后，由非实施者独立取得或复验同一 operation/correlation ID 的三系统原始只读回执与前后水位；此前不得 owner final acceptance、merge、push、deploy 或 N4 真实患者试点放行。
+- 建议技能：`governance`、`handoff`。

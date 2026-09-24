@@ -9,7 +9,7 @@
 
 ## 当前未关闭 WorkItem
 
-| ACI-0278 | AWAITING_VALIDATION | VR-027806 对 255f8a8 为 FAIL / REQUEST_CHANGES。软件返修已让磁盘回执重算水位并拒绝负库存与包装数量剂量；冻结原件失败关闭。最高仅 SYNTHETIC_RAW_RECEIPTS_CONSISTENT / UNVERIFIED。双机 SSH banner 超时，无新原件。§13.1-03 保持 UNVERIFIED_REAL_INTEGRATION / WITHHELD，试点 GO_LIVE_WITHHELD，等待非实施者复核。 |
+| ACI-0278 | AWAITING_VALIDATION | VR-027807 第七轮独立复核（copilot@host）CONDITIONAL_PASS：软件返修与水位/剂量加固通过独立篡改探针；双机无新连接入口，§13.1-03 维持 UNVERIFIED_REAL_INTEGRATION / WITHHELD，试点保持 GO_LIVE_WITHHELD。 |
 | ACI-0277 | ACCEPTED | VR-027704 独立复核 PASS（状态逐项对齐，docs/26 与 SECTION-13-1 一致）；项目所有者正式下达最终验收（AP-027701）。真实试点保持 GO_LIVE_WITHHELD。 |
 | ACI-0276 | ACCEPTED | VR-027604 exact SHA fa393d4 独立复核 CONDITIONAL_PASS，项目所有者本轮直接授权验收并核认模态契约（AP-027601）；本地 main 已含候选。服务器部署目标与连通性待确认；GO_LIVE_WITHHELD。 |
 | ACI-0275 | ACCEPTED | VR-027604 exact SHA fa393d4 独立复核 CONDITIONAL_PASS，项目所有者本轮直接授权验收并核认模态契约（AP-027501）；本地 main 已含候选。服务器部署目标与连通性待确认；GO_LIVE_WITHHELD。 |

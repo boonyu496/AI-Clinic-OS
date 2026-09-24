@@ -1,0 +1,66 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027807",
+  "work_item_id": "ACI-0278",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "13b3d9303307ede2ec9287ba14f0845648998b88",
+  "parent_commit": "cafe27f8d3e3f8bf08f49985486d9b6aff581d6d",
+  "commands": [
+    "git rev-parse HEAD and parent; git status --porcelain=v1; git diff --check parent..HEAD; compare changed paths",
+    "Recompute WorkItem and AgentOutput compact JSON self-hashes",
+    "corepack pnpm install --frozen-lockfile",
+    "node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs --self-test",
+    "node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs --verify-raw-receipts",
+    "Default verifier CLI with no input",
+    "Independent rehashed receipt probes: negative stock, missing unpaid balance, package-count dose, contradictory delta",
+    "corepack pnpm format:check; corepack pnpm lint; corepack pnpm typecheck",
+    "corepack pnpm validate:agent-governance; validate:work-items; validate:handoffs; scan:sensitive-logs",
+    "corepack pnpm test:dual-host-integration; corepack pnpm test:pre-pilot-gates",
+    "Independent live dual-host read-only source and exact running SHA verification",
+    "corepack pnpm verify"
+  ],
+  "results": [
+    { "command": "Exact SHA, parent, detached clean worktree, diff check, and changed paths", "status": "PASS", "detail": "10/10 paths match AgentOutput.changed_paths" },
+    { "command": "WorkItem and AgentOutput self-hashes", "status": "PASS", "detail": "2/2 match" },
+    { "command": "corepack pnpm install --frozen-lockfile", "status": "PASS", "detail": "267 packages" },
+    { "command": "Dual-host verifier self-test", "status": "PASS", "detail": "21 negative probes and 3 positive probes; SYNTHETIC_TEST_ONLY" },
+    { "command": "Frozen raw receipts verification", "status": "PASS", "detail": "Expected fail-closed exit 1; FAIL_RAW_RECEIPTS_INVALID" },
+    { "command": "Default no-input verifier", "status": "PASS", "detail": "Expected fail-closed exit 1; UNVERIFIED_MISSING_LIVE_EVIDENCE" },
+    { "command": "Independent rehashed receipt probes", "status": "PASS", "detail": "Negative stock, missing unpaid balance, package-count dose, and contradictory delta all rejected" },
+    { "command": "Format, lint, typecheck, governance, work-item, handoff, sensitive-log, dual-host and pre-pilot checks", "status": "PASS" },
+    { "command": "Independent live dual-host source, running SHA, and three-system original receipts", "status": "NOT_RUN", "detail": "No new connection entry; source chain remains unverified" },
+    { "command": "corepack pnpm verify", "status": "NOT_RUN", "detail": "Focused checks were sufficient for this software-remediation review; not claimed as full verification" }
+  ],
+  "coverage": [
+    "Exact candidate and parent in clean detached worktree",
+    "Dynamic watermark recomputation and dose/package-count fail-closed behavior",
+    "Frozen receipt preservation and expected invalid result",
+    "Synthetic-only classification and GO_LIVE_WITHHELD enforcement",
+    "Governance, formatting, lint, typecheck, and relevant gate checks"
+  ],
+  "unverified_items": [
+    "No new SSH session or independent live read from either registered host",
+    "No independently verified Medplum clinical confirmation or physician sign-off",
+    "No Integration Postgres durable intent, clinic mapping, idempotency, audit, or dispense-verification originals",
+    "No independent ERPNext MariaDB original receipts or exact running service SHA",
+    "Full corepack pnpm verify not run"
+  ],
+  "conclusion": "CONDITIONAL_PASS",
+  "scope_limit": "Software remediation only; not ACI-0278 acceptance and not pilot approval",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027807.md",
+      "integrity_sha256": "18dc3cca2344076ba5355208f61282491c5228ec7e4378486a9c5683c1778e68"
+    }
+  ],
+  "integrity_sha256": "16c10959b7db54aa2b0288f522375bb3bbc631902ea80b5ae368cf04ceda8cb5"
+}
