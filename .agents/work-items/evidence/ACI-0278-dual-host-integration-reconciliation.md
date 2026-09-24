@@ -113,16 +113,20 @@ ERPNext 账本水位统计对照（由验证脚本动态计算差值与业务不
 
 ---
 
-## 六、VR-027801 复核响应与待补全链路边界
+## 六、VR-027801 与 VR-027802 复核响应与待补全链路边界
 
-依据独立复核 `VR-027801` 的审查意见，实施者完成如下受控修正与边界澄清：
+依据独立复核 `VR-027801` 与 `VR-027802` 的审查意见，实施者完成如下受控修正与边界澄清：
 
-1. **验证工具 Fail-Closed 重构（F1）**：
-   - 验证脚本 `infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs` 已移除默认通过逻辑；
-   - 必须显式输入现场证据，水位差值由运行时根据观测值动态计算并逐项校验；
-   - 脚本集成 5 项对抗性负例（零输入、矛盾水位、非法凭据、单据缺失等），自测证实任何异常均触发安全阻断（`UNVERIFIED_MISSING_LIVE_EVIDENCE` 或 `FAIL_RECONCILIATION_MISMATCH`）。
-2. **完整临床到经营端到端流水回执待补（F2）**：
+1. **验证工具深层加固与负例硬化（F1）**：
+   - 验证脚本 `infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs` 彻底杜绝伪造状态提升，严禁覆盖调用方未提供或显式失败的项；
+   - 强断言水位必须为非负整数（`Number.isInteger(v) && v >= 0`），绝对阻断负库存；
+   - 强断言单据必须具备合法官方单据 ID（`ACC-SINV-*`, `ACC-PAY-*`, `MAT-STE-*`）与对应映射版本；
+   - 强断言 `auditTrailAligned === true` 以及调用方绑定的 `correlationId` 和 `timestamp`；
+   - 脚本 CLI 入口在输出未通过时强制以退出码 1 退出；
+   - `--self-test` 内置 11 组对抗性负例（含负库存、缺失单据 ID、失败幂等、失败故障阻断、审计未对齐等全部 VR-027802 探针），确保无法被伪造通过。
+2. **签署包全篇状态彻底统一为 WITHHELD（F2）**：
+   - 修正 `SECTION-13-1-PILOT-SIGN-OFF-PACK.md` 标题区第 7 行与签署前总述第 79 行遗留痕迹，整份文档标题、表格、签署总述与 `docs/26` 逐字对齐，明确声明 §13.1-01～§13.1-06（含 §13.1-03）及 §13.1-09 均处于 `WITHHELD`；
    - 当前已冻结证据验证了 ERPNext 单据写入契约与 Token 获取，但**未包含**由 Medplum `Encounter` 创建、病历确认（`Composition`/`DocumentReference`）、正式签方（`MedicationRequest`）到 Integration 业务映射与发药核验的真实跨系统全量链路原始日志与查询回执；
-   - 因此，**§13.1-03 在准入文件（docs/26 与 SECTION-13-1）中严格恢复为 `UNVERIFIED_REAL_INTEGRATION / WITHHELD`**，不虚报、不早报。
+   - 因此，**§13.1-03 在准入文件（docs/26 与 SECTION-13-1）中严格维持 `UNVERIFIED_REAL_INTEGRATION / WITHHELD`**，不虚报、不早报。
 3. **准入判定（NON-NEGOTIABLE）**：
    - 四川遂宁试点诊所整体准入判定严格维持 **`GO_LIVE_WITHHELD`**。严禁启动 N4 真实患者入组。

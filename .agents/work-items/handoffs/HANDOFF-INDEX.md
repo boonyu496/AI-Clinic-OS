@@ -9,7 +9,7 @@
 
 ## 当前未关闭 WorkItem
 
-| ACI-0278 | AWAITING_VALIDATION | codex@host 二次独立复核 VR-027802：FAIL / REQUEST_CHANGES。F1 仍接受无来源回执、负库存、缺单据 ID 的自报摘要并生成 VERIFIED_PASS；F2 签署包总述仍称 §13.1-03 已通过，虽表格行为 WITHHELD；F3 格式通过。GO_LIVE_WITHHELD。 |
+| ACI-0278 | AWAITING_VALIDATION | antigravity@host 完成 VR-027802 第二轮返修：F1 强化验证器阻断无来源凭证/负库存/缺单据/失败状态并加入 11 项负例自测；F2 纠偏签署包总述与表格保持 WITHHELD 一致；等待独立复核 VR-027803。GO_LIVE_WITHHELD。 |
 | ACI-0277 | ACCEPTED | VR-027704 独立复核 PASS（状态逐项对齐，docs/26 与 SECTION-13-1 一致）；项目所有者正式下达最终验收（AP-027701）。真实试点保持 GO_LIVE_WITHHELD。 |
 | ACI-0276 | ACCEPTED | VR-027604 exact SHA fa393d4 独立复核 CONDITIONAL_PASS，项目所有者本轮直接授权验收并核认模态契约（AP-027601）；本地 main 已含候选。服务器部署目标与连通性待确认；GO_LIVE_WITHHELD。 |
 | ACI-0275 | ACCEPTED | VR-027604 exact SHA fa393d4 独立复核 CONDITIONAL_PASS，项目所有者本轮直接授权验收并核认模态契约（AP-027501）；本地 main 已含候选。服务器部署目标与连通性待确认；GO_LIVE_WITHHELD。 |

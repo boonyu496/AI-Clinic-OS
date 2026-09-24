@@ -11983,3 +11983,45 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
 - Git 已注销 C:\Temp\aci0278-rereview-d4270b3-codex；git worktree list 不再列出该路径。
 - frozen pnpm install 留下 apps、packages、services、node_modules 忽略目录。前次同类递归清理被自动审批策略以 blocked by policy 拒绝，本轮未重复该被拒动作，残留目录保留。
 - VR-027802 仍为 FAIL / REQUEST_CHANGES；ACI-0278 保持 AWAITING_VALIDATION，GO_LIVE_WITHHELD 保持。
+
+## 2026-09-24 18:35 +08:00｜antigravity@host｜ACI-0278 VR-027802 第二轮返修完成
+
+- 更新时间与状态：2026-09-24 18:35 +08:00；状态：AWAITING_VALIDATION（返修完成，等待第三轮独立复核 VR-027803）；§13.1-03 维持 UNVERIFIED_REAL_INTEGRATION / WITHHELD，真实试点整体准入 GO_LIVE_WITHHELD 严格保持。
+- 任务目标：根据 VR-027802 报告受控修复 F1（强化对账验证器，阻断假通过、负库存、缺单据 ID 及未经验证的幂等/故障状态）与 F2（彻底对齐 SECTION-13-1-PILOT-SIGN-OFF-PACK.md 总述与门禁表格，消除“已通过”矛盾表述）。
+- 完成结果：
+  - F1 验证器硬化：`verify-dual-host-integration-reconciliation.mjs` 移除硬编码兜底状态改写；严格断言必须显式提供 `idempotencyVerified === "PASS_VERIFIED"`、`failureHandlingVerified === "PASS_VERIFIED"`、`auditTrailAligned === "PASS_VERIFIED"`；强制断言水位置必须为非负整数（彻底阻断负库存，如 `-5 -> -6`）；强制校验真实业务单据前缀（`ACC-SINV-*`, `ACC-PAY-*`, `MAT-STE-*`）；校验必须包含调用者传入的 `correlationId` 和 `timestamp`；保护 CLI 入口（`isDirect`），并在验证未通过时以退出码 1 退出。新增扩充至 11 组内置对抗负例自测（覆盖负库存、失败/未知幂等与故障状态、伪造单据编号、缺少调用链路追踪等）。
+  - F2 签署包表述纠偏：`SECTION-13-1-PILOT-SIGN-OFF-PACK.md` 第 7 行与第 79 行总述严格对齐，纠正旧有宣称，明确 §13.1-01～06（含 §13.1-03）与 §13.1-09 均为 WITHHELD，全篇仅 §13.1-07 自动化预演 PASS。
+  - 工单台账同步：更新证据文件、工单本体 `ACI-0278.json`、交付产物 `agent-outputs/ACI-0278.json`、专项交接 `handoffs/ACI-0278.md` 及索引 `HANDOFF-INDEX.md`，自哈希与字节哈希精确重新计算并校验一致。
+- 变更文件（9 个）：
+  - `.agents/work-items/ACI-0278.json`
+  - `.agents/work-items/agent-outputs/ACI-0278.json`
+  - `.agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md`
+  - `.agents/work-items/handoffs/ACI-0278.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `.agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - `infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs`
+- 实际执行的检查及结果：
+  - `test:dual-host-integration`（含 11 组对抗负例自测及对抗测试）：PASS；
+  - `test:pre-pilot-gates`（N3 预检审计自测）：PASS；
+  - `node .agents/scripts/check-governance.mjs`：PASS；
+  - `node .agents/scripts/check-work-items.mjs`：PASS；
+  - `node .agents/scripts/check-handoffs.mjs`：PASS；
+  - `corepack pnpm scan:sensitive-logs`：PASS；
+  - `corepack pnpm format:check`：PASS；
+  - `git diff --check`：PASS。
+- 数据归属/权限/审计/临床安全影响：
+  - Medplum 与 ERPNext 双系统数据边界与权威所有权不变；
+  - 严禁假通过，验证器阻断一切不完整或矛盾凭据；
+  - §13.1-03 与双机真实试点门禁严格保持 WITHHELD，严防非授权上线。
+- 阻塞或剩余风险：
+  - §13.1-01～06、§13.1-08（部分）及 §13.1-09 维持 WITHHELD；
+  - 仍需第三方独立 AI（如 `codex@host` 或 `cursor@host`）在隔离 clean worktree 执行独立复核出具 VR-027803；
+  - 真实双机全链路端到端数据流水录入与审计核验仍待双机实际完成。
+- 下一步明确动作：
+  - 运行全量门禁检查；
+  - 提交返修候选 commit；
+  - 释放在岗锁置为 `FREE` 并冻结候选 SHA；
+  - 移交第三方独立 AI 复审。
+- 建议技能：`governance`、`handoff`。

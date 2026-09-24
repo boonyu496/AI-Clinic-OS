@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "message_id": "0278a021-2026-4278-a278-202609240002",
+  "message_id": "0278a021-2026-4278-a278-202609240003",
   "work_item_id": "ACI-0278",
   "message_type": "AGENT_OUTPUT",
   "producer": "orchestrator",
@@ -34,7 +34,7 @@
     {
       "kind": "evidence_receipt",
       "uri": "repo://.agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
-      "integrity_sha256": "bb279960350782e388d6eb708fdbeb506bc21f3aa208b874285bd682148444bf"
+      "integrity_sha256": "eab77e8644d8bf0805fa1c96a33c839c944b63d32f268f3a526a3884dbc14cd7"
     }
   ],
   "approval_plan": {
@@ -52,23 +52,19 @@
       }
     ]
   },
-  "summary": "Completed ACI-0278 controlled remediation addressing VR-027801 findings F1-F3. Refactored verify-dual-host-integration-reconciliation.mjs to dynamically compute watermark deltas, assert business invariants, fail closed on missing/contradictory data, and integrated 5 adversarial negative probes in --self-test (F1); aligned §13.1-03 status across docs/26 and Section 13.1 sign-off pack by restoring it to UNVERIFIED_REAL_INTEGRATION / WITHHELD pending complete live-host clinical-to-operational receipts (F2); updated evidence doc ACI-0278-dual-host-integration-reconciliation.md with truthful verification boundaries; formatted AI-ONDUTY.md and handoffs to pass Prettier and git diff --check (F3); strictly maintained GO_LIVE_WITHHELD.",
+  "summary": "Completed ACI-0278 round 2 controlled remediation addressing VR-027802 findings F1-F2. Hardened verify-dual-host-integration-reconciliation.mjs to forbid forged pass statuses, negative stock, missing document IDs, missing mapping versions, and missing caller-bound correlationId/timestamp; CLI exits non-zero on unverified/failed outputs; added 11 adversarial negative probes to --self-test (F1); aligned Section 13.1 pilot sign-off pack text by updating lines 7 and 79 to state §13.1-01~06 (including §13.1-03) and §13.1-09 are WITHHELD, eliminating all internal text contradictions (F2); updated evidence doc; strictly maintained GO_LIVE_WITHHELD.",
   "deliverables": [
     {
       "path": ".agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
-      "description": "Evidence document recording dual-host authentication, live contract writes, idempotency, failure blocking, and VR-027801 remediation boundaries"
+      "description": "Evidence document recording dual-host authentication, live contract writes, idempotency, failure blocking, and VR-027802 remediation boundaries"
     },
     {
       "path": "infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs",
-      "description": "Dual-host verification script with fail-closed dynamic delta reconciliation, invariant checks, and 5 adversarial negative probes"
-    },
-    {
-      "path": "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
-      "description": "Field pack aligning §13.1-03 status as UNVERIFIED_REAL_INTEGRATION / WITHHELD pending complete live receipts"
+      "description": "Dual-host verification script with fail-closed non-negative stock enforcement, document ID checks, and 11 adversarial negative probes"
     },
     {
       "path": ".agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md",
-      "description": "Section 13.1 pilot startup admission sign-off pack with §13.1-03 aligned to UNVERIFIED_REAL_INTEGRATION / WITHHELD and overall GO_LIVE_WITHHELD"
+      "description": "Section 13.1 pilot startup admission sign-off pack with all text sections aligned to WITHHELD and overall GO_LIVE_WITHHELD"
     }
   ],
   "changed_paths": [
@@ -80,8 +76,7 @@
     ".agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md",
     "AI-HANDOFF.md",
     "AI-ONDUTY.md",
-    "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
     "infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs"
   ],
-  "integrity_sha256": "58be3b2ab0d836a2f4c2c4bd632a04a01b68cf4041786fa492bafe9dcfcb4ab4"
+  "integrity_sha256": "0e628ff4aac734161d6ba4138e354762700f37c0eac0f2c7a0ad51a2b1c11b0c"
 }

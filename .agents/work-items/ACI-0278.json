@@ -59,10 +59,10 @@
     "uri": "repo://.agents/work-items/task-requests/ACI-0278.json",
     "integrity_sha256": "0b60d859cde72d6efbd22e29cf01ab6cf1ebf3468e0093a9a50e93ae706c89f1"
   },
-  "notes": "Remediated VR-027801 findings F1-F3: refactored verifier script with fail-closed dynamic reconciliation and negative probes, aligned §13.1-03 to WITHHELD across packs pending full-chain receipts, repaired format.",
+  "notes": "Remediated VR-027802 findings F1-F2: hardened verifier against forged statuses, negative stock, and missing doc IDs; aligned Section 13.1 text across entire sign-off pack.",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0278.json",
-    "integrity_sha256": "56db7c027158e240740b675e9528c2aebe41f4b62a4d54470d6be88f522e4d54"
+    "integrity_sha256": "9c7c3d1961bae5a75e6418b4ed31e45b352aebf6ca0999aa9afe4a4908f932cd"
   },
-  "integrity_sha256": "02e785278b63b6f6f22eb39642293013295eacd07476a3698b8ddd8745eac014"
+  "integrity_sha256": "0b269a65b1c83ccd833456b7c03241b7aea3599b07184f8594ba435b67d869f2"
 }

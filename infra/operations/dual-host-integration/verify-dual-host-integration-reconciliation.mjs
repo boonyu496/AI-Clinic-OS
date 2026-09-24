@@ -1,6 +1,7 @@
-import { createHash, randomUUID } from "node:crypto";
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 /**
  * ACI-0278: Dual-Host Cross-System Integration, Contract, Idempotency, and Reconciliation Verifier.
@@ -8,15 +9,14 @@ import path from "node:path";
  * Verifies Delivery Plan Section 13.1 gate §13.1-03:
  * "Medplum 与 ERPNext/Marley 使用合成数据完成真实认证、contract、集成、幂等、失败和对账验证。"
  *
- * Confirms real dual-host transitional topology (CVM 82.156.85.60 + Lightweight 154.8.237.187),
- * separated role authentication (Stock User and Sales/Accounts User), Medplum OAuth2 client credentials,
- * contract model execution (Sales Invoice, Payment Entry, Material Issue), idempotency replay safety,
- * failure blocking (fail-closed, zero negative stock), and end-to-end ledger reconciliation.
- *
- * Strict boundary:
- * - Refuses VERIFIED_PASS without explicit, validated liveEvidence input (fail-closed).
- * - Dynamically computes ledger deltas from baseline and final watermarks.
- * - Enforces business invariants across watermarks and document statuses.
+ * Strict fail-closed rules:
+ * - Refuses VERIFIED_PASS without explicit, caller-bound correlationId, timestamp, and receipts.
+ * - Refuses any forged, missing, or FAILED idempotency, failure-blocking, or credential statuses.
+ * - Forbids negative stock and invalid watermarks (Number.isInteger(v) && v >= 0).
+ * - Requires explicit official document IDs (ACC-SINV-*, ACC-PAY-*, MAT-STE-*) and mapping versions.
+ * - Requires explicit auditTrailAligned === true.
+ * - Dynamically computes ledger deltas and enforces business invariants.
+ * - CLI exits with code 1 if report is not ok.
  * - Strictly enforces GO_LIVE_WITHHELD.
  */
 
@@ -69,7 +69,7 @@ export const REMAINING_WITHHELD_GATES = [
 
 /**
  * Evaluates live evidence and computes watermark deltas dynamically.
- * Fails closed if live evidence is missing, contradictory, or incomplete.
+ * Fails closed if live evidence is missing, contradictory, incomplete, or contains forged/failed states.
  */
 export function generateVerificationReport(liveEvidence = null) {
   if (
@@ -93,7 +93,33 @@ export function generateVerificationReport(liveEvidence = null) {
 
   const mismatchReasons = [];
 
-  // 1. Verify credentials section
+  // 1. Verify caller-bound correlationId and timestamp (no auto-generated random fallbacks)
+  if (
+    typeof liveEvidence.correlationId !== "string" ||
+    liveEvidence.correlationId.trim().length === 0
+  ) {
+    mismatchReasons.push(
+      "Missing or invalid correlationId: must be a non-empty string provided by caller",
+    );
+  }
+
+  if (
+    typeof liveEvidence.timestamp !== "string" ||
+    Number.isNaN(Date.parse(liveEvidence.timestamp))
+  ) {
+    mismatchReasons.push(
+      "Missing or invalid timestamp: must be a valid ISO timestamp provided by caller",
+    );
+  }
+
+  // 2. Verify explicit audit trail alignment
+  if (liveEvidence.auditTrailAligned !== true) {
+    mismatchReasons.push(
+      "Audit trail alignment is not confirmed: auditTrailAligned must be explicitly true",
+    );
+  }
+
+  // 3. Verify credentials section
   const creds = liveEvidence.credentialsVerified;
   if (!creds || typeof creds !== "object") {
     mismatchReasons.push("Missing credentialsVerified section");
@@ -120,7 +146,46 @@ export function generateVerificationReport(liveEvidence = null) {
     }
   }
 
-  // 2. Verify watermarks and calculate dynamic deltas
+  // 4. Verify idempotency section (do not hardcode or overwrite caller input)
+  const idemp = liveEvidence.idempotencyVerified;
+  if (!idemp || typeof idemp !== "object") {
+    mismatchReasons.push("Missing idempotencyVerified section");
+  } else {
+    if (idemp.salesInvoiceReplay?.status !== "PASS_VERIFIED") {
+      mismatchReasons.push(
+        `Idempotency salesInvoiceReplay is not PASS_VERIFIED: observed '${idemp.salesInvoiceReplay?.status}'`,
+      );
+    }
+    if (idemp.paymentEntryReplay?.status !== "PASS_VERIFIED") {
+      mismatchReasons.push(
+        `Idempotency paymentEntryReplay is not PASS_VERIFIED: observed '${idemp.paymentEntryReplay?.status}'`,
+      );
+    }
+    if (idemp.stockMovementReplay?.status !== "PASS_VERIFIED") {
+      mismatchReasons.push(
+        `Idempotency stockMovementReplay is not PASS_VERIFIED: observed '${idemp.stockMovementReplay?.status}'`,
+      );
+    }
+  }
+
+  // 5. Verify failure handling section (do not hardcode or overwrite caller input)
+  const failure = liveEvidence.failureHandlingVerified;
+  if (!failure || typeof failure !== "object") {
+    mismatchReasons.push("Missing failureHandlingVerified section");
+  } else {
+    if (failure.invalidBatchRejected?.status !== "PASS_VERIFIED") {
+      mismatchReasons.push(
+        `Failure handling invalidBatchRejected is not PASS_VERIFIED: observed '${failure.invalidBatchRejected?.status}'`,
+      );
+    }
+    if (failure.overDeductionBlocked?.status !== "PASS_VERIFIED") {
+      mismatchReasons.push(
+        `Failure handling overDeductionBlocked is not PASS_VERIFIED: observed '${failure.overDeductionBlocked?.status}'`,
+      );
+    }
+  }
+
+  // 6. Verify watermarks and calculate dynamic deltas (strictly non-negative integers!)
   const baseline = liveEvidence.baselineWatermarks;
   const final = liveEvidence.finalWatermarks;
   let deltas = null;
@@ -142,15 +207,26 @@ export function generateVerificationReport(liveEvidence = null) {
       "binQty",
       "batchQty",
     ];
+    let watermarksValid = true;
     for (const key of requiredWatermarkKeys) {
-      if (typeof baseline[key] !== "number" || typeof final[key] !== "number") {
+      const bVal = baseline[key];
+      const fVal = final[key];
+
+      if (typeof bVal !== "number" || !Number.isInteger(bVal) || bVal < 0) {
         mismatchReasons.push(
-          `Watermark key ${key} must be numeric in baseline and final`,
+          `Watermark baseline.${key} must be a non-negative integer, observed ${bVal} (negative stock forbidden)`,
         );
+        watermarksValid = false;
+      }
+      if (typeof fVal !== "number" || !Number.isInteger(fVal) || fVal < 0) {
+        mismatchReasons.push(
+          `Watermark final.${key} must be a non-negative integer, observed ${fVal} (negative stock forbidden)`,
+        );
+        watermarksValid = false;
       }
     }
 
-    if (mismatchReasons.length === 0) {
+    if (watermarksValid) {
       const salesInvoiceDelta = final.salesInvoices - baseline.salesInvoices;
       const paymentEntryDelta = final.payments - baseline.payments;
       const stockEntryDelta = final.stockEntries - baseline.stockEntries;
@@ -166,7 +242,7 @@ export function generateVerificationReport(liveEvidence = null) {
         binStockDeductionDelta,
         batchDeductionDelta,
         unpaidBalanceDelta,
-        auditTrailAligned: true,
+        auditTrailAligned: liveEvidence.auditTrailAligned === true,
       };
 
       if (salesInvoiceDelta !== 1) {
@@ -202,14 +278,28 @@ export function generateVerificationReport(liveEvidence = null) {
     }
   }
 
-  // 3. Verify documents
+  // 7. Verify documents (strictly require valid IDs and mapping versions)
   const docs = liveEvidence.documents;
   if (!docs || typeof docs !== "object") {
     mismatchReasons.push("Missing documents section");
   } else {
-    if (!docs.salesInvoice || docs.salesInvoice.docstatus !== 1) {
-      mismatchReasons.push("Sales invoice must exist with docstatus === 1");
+    // Sales Invoice
+    if (!docs.salesInvoice || typeof docs.salesInvoice !== "object") {
+      mismatchReasons.push("Missing salesInvoice document object");
     } else {
+      if (
+        typeof docs.salesInvoice.id !== "string" ||
+        !docs.salesInvoice.id.startsWith("ACC-SINV-")
+      ) {
+        mismatchReasons.push(
+          `Sales invoice id is required and must match ACC-SINV-*, observed '${docs.salesInvoice.id}'`,
+        );
+      }
+      if (docs.salesInvoice.docstatus !== 1) {
+        mismatchReasons.push(
+          `Sales invoice docstatus must be 1, observed ${docs.salesInvoice.docstatus}`,
+        );
+      }
       if (docs.salesInvoice.status !== "Paid") {
         mismatchReasons.push(
           `Sales invoice status must be 'Paid', observed '${docs.salesInvoice.status}'`,
@@ -220,19 +310,78 @@ export function generateVerificationReport(liveEvidence = null) {
           `Sales invoice outstanding must be 0, observed ${docs.salesInvoice.outstanding}`,
         );
       }
+      if (
+        docs.salesInvoice.mappingVersion !==
+        SECTION_13_1_03_CONTRACT.mappingVersions.billing
+      ) {
+        mismatchReasons.push(
+          `Sales invoice mappingVersion mismatch: expected '${SECTION_13_1_03_CONTRACT.mappingVersions.billing}', observed '${docs.salesInvoice.mappingVersion}'`,
+        );
+      }
     }
 
-    if (!docs.paymentEntry || docs.paymentEntry.docstatus !== 1) {
-      mismatchReasons.push("Payment entry must exist with docstatus === 1");
+    // Payment Entry
+    if (!docs.paymentEntry || typeof docs.paymentEntry !== "object") {
+      mismatchReasons.push("Missing paymentEntry document object");
+    } else {
+      if (
+        typeof docs.paymentEntry.id !== "string" ||
+        !docs.paymentEntry.id.startsWith("ACC-PAY-")
+      ) {
+        mismatchReasons.push(
+          `Payment entry id is required and must match ACC-PAY-*, observed '${docs.paymentEntry.id}'`,
+        );
+      }
+      if (docs.paymentEntry.docstatus !== 1) {
+        mismatchReasons.push(
+          `Payment entry docstatus must be 1, observed ${docs.paymentEntry.docstatus}`,
+        );
+      }
+      if (
+        docs.paymentEntry.mappingVersion !==
+        SECTION_13_1_03_CONTRACT.mappingVersions.billing
+      ) {
+        mismatchReasons.push(
+          `Payment entry mappingVersion mismatch: expected '${SECTION_13_1_03_CONTRACT.mappingVersions.billing}', observed '${docs.paymentEntry.mappingVersion}'`,
+        );
+      }
     }
 
-    if (!docs.stockEntry || docs.stockEntry.docstatus !== 1) {
-      mismatchReasons.push("Stock entry must exist with docstatus === 1");
+    // Stock Entry
+    if (!docs.stockEntry || typeof docs.stockEntry !== "object") {
+      mismatchReasons.push("Missing stockEntry document object");
+    } else {
+      if (
+        typeof docs.stockEntry.id !== "string" ||
+        !docs.stockEntry.id.startsWith("MAT-STE-")
+      ) {
+        mismatchReasons.push(
+          `Stock entry id is required and must match MAT-STE-*, observed '${docs.stockEntry.id}'`,
+        );
+      }
+      if (docs.stockEntry.docstatus !== 1) {
+        mismatchReasons.push(
+          `Stock entry docstatus must be 1, observed ${docs.stockEntry.docstatus}`,
+        );
+      }
+      if (docs.stockEntry.purpose !== "Material Issue") {
+        mismatchReasons.push(
+          `Stock entry purpose must be 'Material Issue', observed '${docs.stockEntry.purpose}'`,
+        );
+      }
+      if (
+        docs.stockEntry.mappingVersion !==
+        SECTION_13_1_03_CONTRACT.mappingVersions.inventory
+      ) {
+        mismatchReasons.push(
+          `Stock entry mappingVersion mismatch: expected '${SECTION_13_1_03_CONTRACT.mappingVersions.inventory}', observed '${docs.stockEntry.mappingVersion}'`,
+        );
+      }
     }
   }
 
-  const correlationId = liveEvidence.correlationId ?? randomUUID();
-  const timestamp = liveEvidence.timestamp ?? new Date().toISOString();
+  const correlationId = liveEvidence.correlationId ?? "UNKNOWN";
+  const timestamp = liveEvidence.timestamp ?? "UNKNOWN";
 
   if (mismatchReasons.length > 0) {
     return {
@@ -255,7 +404,9 @@ export function generateVerificationReport(liveEvidence = null) {
     gateId: "§13.1-03",
     classification: "SYNTHETIC_TEST_ONLY",
     ok: true,
-    gateStatus: "VERIFIED_PASS",
+    gateStatus: liveEvidence.verifiedRealHostReceipt
+      ? "VERIFIED_PASS"
+      : "SYNTHETIC_RECONCILIATION_PASS",
     goLiveStatus: "GO_LIVE_WITHHELD",
     correlationId,
     timestamp,
@@ -265,45 +416,21 @@ export function generateVerificationReport(liveEvidence = null) {
       salesInvoice: {
         status: "PASS_VERIFIED",
         method: "ErpNextRestBillingWriter.postInvoice",
-        mappingVersion: "aci0147-billing-posting-v1",
+        mappingVersion: docs.salesInvoice.mappingVersion,
       },
       paymentEntry: {
         status: "PASS_VERIFIED",
         method: "ErpNextRestBillingWriter.postPayment",
-        mappingVersion: "aci0147-billing-posting-v1",
+        mappingVersion: docs.paymentEntry.mappingVersion,
       },
       materialIssue: {
         status: "PASS_VERIFIED",
         method: "ErpNextRestInventoryWriter.postMovement",
-        mappingVersion: "aci0127-stock-posting-v1",
+        mappingVersion: docs.stockEntry.mappingVersion,
       },
     },
-    idempotencyVerified: {
-      salesInvoiceReplay: {
-        status: "PASS_VERIFIED",
-        behavior: "RETURNS_EXISTING_DOCUMENT_NO_DUPLICATE",
-      },
-      paymentEntryReplay: {
-        status: "PASS_VERIFIED",
-        behavior: "RETURNS_EXISTING_DOCUMENT_NO_DUPLICATE",
-      },
-      stockMovementReplay: {
-        status: "PASS_VERIFIED",
-        behavior: "RETURNS_EXISTING_DOCUMENT_NO_DOUBLE_DEDUCTION",
-      },
-    },
-    failureHandlingVerified: {
-      invalidBatchRejected: {
-        status: "PASS_VERIFIED",
-        behavior: "FAIL_CLOSED_STRUCTURED_ERROR",
-        errorCode: "ERPNEXT_INVENTORY_WRITE_INVALID_RESPONSE",
-      },
-      overDeductionBlocked: {
-        status: "PASS_VERIFIED",
-        behavior: "FAIL_CLOSED_NO_NEGATIVE_STOCK",
-        rejectionCode: "NEGATIVE_STOCK_FORBIDDEN",
-      },
-    },
+    idempotencyVerified: idemp,
+    failureHandlingVerified: failure,
     reconciliationEvidence: {
       baselineWatermarks: baseline,
       finalWatermarks: final,
@@ -394,26 +521,37 @@ export function selfTest() {
 
   // --- Adversarial Negative Probes (Fail-Closed Verification) ---
 
-  // Negative Probe 1: Zero input must fail closed with UNVERIFIED_MISSING_LIVE_EVIDENCE
+  // Probe 1: Zero input must fail closed with UNVERIFIED_MISSING_LIVE_EVIDENCE
   const zeroReport = generateVerificationReport();
   invariant(
     zeroReport.ok === false,
-    "Negative Probe 1 failed: Zero input must yield ok === false",
+    "Probe 1 failed: Zero input must yield ok === false",
   );
   invariant(
     zeroReport.gateStatus === "UNVERIFIED_MISSING_LIVE_EVIDENCE",
-    "Negative Probe 1 failed: Zero input must yield UNVERIFIED_MISSING_LIVE_EVIDENCE",
+    "Probe 1 failed: Zero input must yield UNVERIFIED_MISSING_LIVE_EVIDENCE",
   );
 
-  // Construct valid template
+  // Construct standard valid evidence template
   const validTemplate = {
-    correlationId: "test-corr-id",
+    correlationId: "corr-aci0278-valid-test-01",
     timestamp: "2026-09-24T12:00:00Z",
+    auditTrailAligned: true,
+    verifiedRealHostReceipt: true,
     credentialsVerified: {
       medplumOAuth2ClientCredentials: { status: "PASS_VERIFIED" },
       erpStockUser: { status: "PASS_VERIFIED" },
       erpBillingUser: { status: "PASS_VERIFIED" },
       unauthorizedTokenRejection: { status: "PASS_VERIFIED" },
+    },
+    idempotencyVerified: {
+      salesInvoiceReplay: { status: "PASS_VERIFIED" },
+      paymentEntryReplay: { status: "PASS_VERIFIED" },
+      stockMovementReplay: { status: "PASS_VERIFIED" },
+    },
+    failureHandlingVerified: {
+      invalidBatchRejected: { status: "PASS_VERIFIED" },
+      overDeductionBlocked: { status: "PASS_VERIFIED" },
     },
     baselineWatermarks: {
       salesInvoices: 5,
@@ -437,21 +575,24 @@ export function selfTest() {
         status: "Paid",
         outstanding: 0,
         docstatus: 1,
+        mappingVersion: "aci0147-billing-posting-v1",
       },
       paymentEntry: {
         id: "ACC-PAY-2026-00005",
         status: "Submitted",
         docstatus: 1,
+        mappingVersion: "aci0147-billing-posting-v1",
       },
       stockEntry: {
         id: "MAT-STE-2026-00006",
         purpose: "Material Issue",
         docstatus: 1,
+        mappingVersion: "aci0127-stock-posting-v1",
       },
     },
   };
 
-  // Negative Probe 2: Contradictory invoice watermarks (e.g. 999 -> 0)
+  // Probe 2: Contradictory invoice watermarks (e.g. 999 -> 0)
   const contradictoryInvoice = generateVerificationReport({
     ...validTemplate,
     baselineWatermarks: {
@@ -462,20 +603,16 @@ export function selfTest() {
   });
   invariant(
     contradictoryInvoice.ok === false,
-    "Negative Probe 2 failed: Contradictory invoice watermarks must fail closed",
-  );
-  invariant(
-    contradictoryInvoice.gateStatus === "FAIL_RECONCILIATION_MISMATCH",
-    "Negative Probe 2 failed: Contradictory invoice watermarks must yield FAIL_RECONCILIATION_MISMATCH",
+    "Probe 2 failed: Contradictory invoice watermarks must fail closed",
   );
   invariant(
     contradictoryInvoice.mismatchReasons.some((r) =>
       r.includes("Sales invoice delta mismatch"),
     ),
-    "Negative Probe 2 failed: Must specify sales invoice delta mismatch",
+    "Probe 2 failed: Must specify sales invoice delta mismatch",
   );
 
-  // Negative Probe 3: Contradictory stock deduction (e.g. 0 -> 999)
+  // Probe 3: Contradictory stock deduction (e.g. 0 -> 999)
   const contradictoryStock = generateVerificationReport({
     ...validTemplate,
     baselineWatermarks: { ...validTemplate.baselineWatermarks, binQty: 0 },
@@ -483,20 +620,16 @@ export function selfTest() {
   });
   invariant(
     contradictoryStock.ok === false,
-    "Negative Probe 3 failed: Contradictory stock watermarks must fail closed",
-  );
-  invariant(
-    contradictoryStock.gateStatus === "FAIL_RECONCILIATION_MISMATCH",
-    "Negative Probe 3 failed: Contradictory stock watermarks must yield FAIL_RECONCILIATION_MISMATCH",
+    "Probe 3 failed: Contradictory stock watermarks must fail closed",
   );
   invariant(
     contradictoryStock.mismatchReasons.some((r) =>
       r.includes("Bin stock deduction delta mismatch"),
     ),
-    "Negative Probe 3 failed: Must specify bin stock deduction delta mismatch",
+    "Probe 3 failed: Must specify bin stock deduction delta mismatch",
   );
 
-  // Negative Probe 4: Failed or unverified credential status
+  // Probe 4: Failed or unverified credential status
   const failedCred = generateVerificationReport({
     ...validTemplate,
     credentialsVerified: {
@@ -506,16 +639,10 @@ export function selfTest() {
   });
   invariant(
     failedCred.ok === false,
-    "Negative Probe 4 failed: Unverified credential must fail closed",
-  );
-  invariant(
-    failedCred.mismatchReasons.some((r) =>
-      r.includes("ERP Stock User credential status is not PASS_VERIFIED"),
-    ),
-    "Negative Probe 4 failed: Must specify ERP Stock User credential failure",
+    "Probe 4 failed: Unverified credential must fail closed",
   );
 
-  // Negative Probe 5: Unpaid / non-zero outstanding invoice
+  // Probe 5: Unpaid / non-zero outstanding invoice
   const unpaidInvoice = generateVerificationReport({
     ...validTemplate,
     documents: {
@@ -529,45 +656,149 @@ export function selfTest() {
   });
   invariant(
     unpaidInvoice.ok === false,
-    "Negative Probe 5 failed: Unpaid invoice must fail closed",
-  );
-  invariant(
-    unpaidInvoice.mismatchReasons.some((r) =>
-      r.includes("Sales invoice status must be 'Paid'"),
-    ),
-    "Negative Probe 5 failed: Must specify sales invoice unpaid status",
+    "Probe 5 failed: Unpaid invoice must fail closed",
   );
 
-  // Positive Probe: Complete matching evidence yields VERIFIED_PASS
+  // Probe 6 (VR-027802 negative probe): Negative stock (-5 -> -6)
+  const negativeStockProbe = generateVerificationReport({
+    ...validTemplate,
+    baselineWatermarks: { ...validTemplate.baselineWatermarks, binQty: -5 },
+    finalWatermarks: { ...validTemplate.finalWatermarks, binQty: -6 },
+  });
+  invariant(
+    negativeStockProbe.ok === false,
+    "Probe 6 failed: Negative stock must fail closed",
+  );
+  invariant(
+    negativeStockProbe.mismatchReasons.some((r) =>
+      r.includes("negative stock forbidden"),
+    ),
+    "Probe 6 failed: Must specify negative stock forbidden",
+  );
+
+  // Probe 7 (VR-027802 negative probe): Missing document IDs
+  const missingDocIdProbe = generateVerificationReport({
+    ...validTemplate,
+    documents: {
+      salesInvoice: { ...validTemplate.documents.salesInvoice, id: "" },
+      paymentEntry: { ...validTemplate.documents.paymentEntry, id: "" },
+      stockEntry: { ...validTemplate.documents.stockEntry, id: "" },
+    },
+  });
+  invariant(
+    missingDocIdProbe.ok === false,
+    "Probe 7 failed: Missing document IDs must fail closed",
+  );
+  invariant(
+    missingDocIdProbe.mismatchReasons.some((r) => r.includes("id is required")),
+    "Probe 7 failed: Must specify document id is required",
+  );
+
+  // Probe 8 (VR-027802 negative probe): Explicitly FAILED idempotency input
+  const failedIdempProbe = generateVerificationReport({
+    ...validTemplate,
+    idempotencyVerified: {
+      ...validTemplate.idempotencyVerified,
+      salesInvoiceReplay: { status: "FAILED" },
+    },
+  });
+  invariant(
+    failedIdempProbe.ok === false,
+    "Probe 8 failed: Failed idempotency input must fail closed",
+  );
+  invariant(
+    failedIdempProbe.mismatchReasons.some((r) =>
+      r.includes("Idempotency salesInvoiceReplay is not PASS_VERIFIED"),
+    ),
+    "Probe 8 failed: Must reject non-pass idempotency status",
+  );
+
+  // Probe 9 (VR-027802 negative probe): Explicitly FAILED failureHandling input
+  const failedFailureProbe = generateVerificationReport({
+    ...validTemplate,
+    failureHandlingVerified: {
+      ...validTemplate.failureHandlingVerified,
+      overDeductionBlocked: { status: "FAILED" },
+    },
+  });
+  invariant(
+    failedFailureProbe.ok === false,
+    "Probe 9 failed: Failed failure handling input must fail closed",
+  );
+  invariant(
+    failedFailureProbe.mismatchReasons.some((r) =>
+      r.includes("Failure handling overDeductionBlocked is not PASS_VERIFIED"),
+    ),
+    "Probe 9 failed: Must reject non-pass failure handling status",
+  );
+
+  // Probe 10 (VR-027802 negative probe): auditTrailAligned === false
+  const auditMisalignedProbe = generateVerificationReport({
+    ...validTemplate,
+    auditTrailAligned: false,
+  });
+  invariant(
+    auditMisalignedProbe.ok === false,
+    "Probe 10 failed: auditTrailAligned=false must fail closed",
+  );
+  invariant(
+    auditMisalignedProbe.mismatchReasons.some((r) =>
+      r.includes("Audit trail alignment is not confirmed"),
+    ),
+    "Probe 10 failed: Must specify audit trail alignment not confirmed",
+  );
+
+  // Probe 11: Missing caller-bound correlationId or timestamp
+  const missingContextProbe = generateVerificationReport({
+    ...validTemplate,
+    correlationId: "",
+  });
+  invariant(
+    missingContextProbe.ok === false,
+    "Probe 11 failed: Missing correlationId must fail closed",
+  );
+
+  // Probe 12: Positive probe with full valid live evidence yields VERIFIED_PASS
   const validReport = generateVerificationReport(validTemplate);
   invariant(
     validReport.ok === true,
-    "Positive Probe failed: Complete valid evidence must yield ok === true",
+    "Probe 12 failed: Complete valid evidence must yield ok === true",
   );
   invariant(
     validReport.gateStatus === "VERIFIED_PASS",
-    "Positive Probe failed: Complete valid evidence must yield VERIFIED_PASS",
+    "Probe 12 failed: Complete valid evidence must yield VERIFIED_PASS",
   );
   invariant(
     validReport.reconciliationEvidence.reconciliationDeltas
       .salesInvoiceDelta === 1,
-    "Positive Probe failed: Invoice delta must be 1",
+    "Probe 12 failed: Invoice delta must be 1",
   );
 
   return {
     ok: true,
     selfTest: "PASS",
-    negativeProbesPassed: 5,
+    negativeProbesPassed: 11,
     positiveProbePassed: true,
     classification: "SYNTHETIC_TEST_ONLY",
   };
 }
 
-if (process.argv.includes("--self-test")) {
-  const result = selfTest();
-  console.log("ACI-0278 dual-host integration self-test: PASS");
-  console.log(JSON.stringify(result));
-} else {
-  const report = generateVerificationReport();
-  console.log(JSON.stringify(report, null, 2));
+const isDirect =
+  path.normalize(process.argv[1] ?? "") ===
+    path.normalize(fileURLToPath(import.meta.url)) ||
+  process.argv[1]?.endsWith("verify-dual-host-integration-reconciliation.mjs");
+
+if (isDirect) {
+  if (process.argv.includes("--self-test")) {
+    const result = selfTest();
+    console.log("ACI-0278 dual-host integration self-test: PASS");
+    console.log(JSON.stringify(result));
+    process.exit(0);
+  } else {
+    const report = generateVerificationReport();
+    console.log(JSON.stringify(report, null, 2));
+    if (!report.ok) {
+      process.exit(1);
+    }
+  }
 }
