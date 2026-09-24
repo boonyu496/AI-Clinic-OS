@@ -12081,3 +12081,16 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   - 释放在岗锁置为 `FREE` 并冻结候选 SHA；
   - 移交第三方独立 AI 复审。
 - 建议技能：`governance`、`handoff`。
+
+## 2026-09-24 19:49 +08:00｜codex@host｜ACI-0278 第四轮独立复核 FAIL
+
+- 更新时间与状态：2026-09-24 19:49 +08:00；VR-027804 为 FAIL / REQUEST_CHANGES；ACI-0278 保持 AWAITING_VALIDATION，§13.1-03 保持 UNVERIFIED_REAL_INTEGRATION / WITHHELD，整体 GO_LIVE_WITHHELD。
+- 任务目标：在干净独立 detached worktree 对 exact SHA `3029abf678873efed0cab5a970b51a35044f8735` 执行第四轮独立复核，检查 F1/G1、对抗负例、门禁状态与格式。
+- 完成结果：8/8 changed_paths 匹配。F1 的无回执自报标志已被拒绝，但自填多系统字段、虚构单据和全零哈希且省略 ERP host 仍输出 VERIFIED_PASS；正确经营机 host 反因 `topology.erpHost` 未定义而被拒绝。G1 三份根自哈希与四处引用哈希匹配；F2 门禁状态、F3 格式通过。已出具 `.agents/work-items/validation-reports/ACI-0278-VR-027804.md` 与同名 JSON；未改候选业务代码。
+- 变更文件：新增 VR-027804 两份报告；追加 `.agents/work-items/handoffs/ACI-0278.md` 与本交接；更新 `.agents/work-items/handoffs/HANDOFF-INDEX.md`、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查：exact SHA/父 SHA、干净 detached 状态、8/8 路径、治理三份 JSON 自哈希及四处引用字节哈希；frozen install、14 项内置负例、独立假回执与 ERP host 正反探针、默认 CLI 退出码、N3 合成审计、治理/交接/敏感日志、全量格式、Lint、typecheck、`git diff --check`。假回执与正确 host 探针 FAIL，其余所列检查 PASS。未运行完整 `pnpm verify`、远程双机与真实数据库核对。
+- 数据归属/权限/审计/临床安全影响：未接触远程主机、凭据、真实数据库或真实患者数据；未修改业务实现、租户权限、审计或库存规则。阻断无来源真实集成通过声明。
+- 阻塞或剩余风险：F1 假通过及真实 ERP host 假拒绝；完整 Medplum→Integration→ERP 全链路原始回执缺失。
+- 下一步明确动作：实施者受控修复 F1，缺独立来源时不得输出 VERIFIED_PASS，修正 ERP host 字段并补反例；冻结新 exact SHA 后由非实施者复核。§13.1-03 与整体准入保持 WITHHELD。
+- 建议技能：governance、handoff。
+- 临时 worktree 收尾：Git 已注销 `C:\Temp\aci0278-review-3029abf-codex`；安装留下 `apps`、`packages`、`services`、`node_modules` 忽略目录。此前同类递归清理被自动审批拒绝，本轮未重试。
