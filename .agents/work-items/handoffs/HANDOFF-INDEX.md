@@ -9,7 +9,7 @@
 
 ## 当前未关闭 WorkItem
 
-| ACI-0278 | AWAITING_VALIDATION | Round 10 已针对性完成 VR-027809 阻断项修复：验证器升级全 12 份文件 SHA-256 与结构/跨系统关联强校验及 26 项对抗负例（F1）、对齐实际执行幂等键 idemp-0278-356739-* 并归档 08/09 阻断原件与 10 重放汇总（F2）、对齐 DocumentReference ID 与自核自调核验类型（G1）。§13.1-03 保持 UNVERIFIED_REAL_INTEGRATION / WITHHELD，试点 GO_LIVE_WITHHELD。 |
+| ACI-0278 | AWAITING_VALIDATION | VR-027810 对 exact 候选 c16ce13 独立复核 FAIL / REQUEST_CHANGES：12 份文件字节校验、11/11 路径和本地 verify 通过；但两项库存负例实际均返回 ENCOUNTER_NOT_ACTIVE，未触及负库存/伪批次规则。重新计算清单哈希后，验证器仍接受无关 409 原因和错误重放键。§13.1-03 保持 UNVERIFIED_REAL_INTEGRATION / WITHHELD，试点 GO_LIVE_WITHHELD。 |
 | ACI-0277 | ACCEPTED | VR-027704 独立复核 PASS（状态逐项对齐，docs/26 与 SECTION-13-1 一致）；项目所有者正式下达最终验收（AP-027701）。真实试点保持 GO_LIVE_WITHHELD。 |
 | ACI-0276 | ACCEPTED | VR-027604 exact SHA fa393d4 独立复核 CONDITIONAL_PASS，项目所有者本轮直接授权验收并核认模态契约（AP-027601）；本地 main 已含候选。服务器部署目标与连通性待确认；GO_LIVE_WITHHELD。 |
 | ACI-0275 | ACCEPTED | VR-027604 exact SHA fa393d4 独立复核 CONDITIONAL_PASS，项目所有者本轮直接授权验收并核认模态契约（AP-027501）；本地 main 已含候选。服务器部署目标与连通性待确认；GO_LIVE_WITHHELD。 |

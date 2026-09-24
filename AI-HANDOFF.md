@@ -12417,3 +12417,15 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   - 覆盖 `C:\Temp\ai-clinic-os-handoff.md` 快照；
   - 请求由非实施者独立 AI 开展第十轮独立复核（VR-027810）。
 - 建议技能：`governance`、`handoff`。
+
+## 2026-09-25 00:25 +08:00 codex@host 第十轮独立复核结论（VR-027810）
+
+- 状态：`FAIL / REQUEST_CHANGES`；ACI-0278 仍 `AWAITING_VALIDATION`，§13.1-03 仍 `UNVERIFIED_REAL_INTEGRATION / WITHHELD`，整体 `GO_LIVE_WITHHELD`。
+- 对象与独立性：候选 `c16ce13eb808c527ccba292a9db02b44292060d0`，父提交 `fb980ddc1c401616e53755d725e11fa3e369d7db`；全新干净 detached worktree；实施者 `antigravity@host`，复核者 `codex@host` 未实施此提交。
+- 报告/文件：`.agents/work-items/validation-reports/ACI-0278-VR-027810.md` 与同名 JSON；同步本交接、索引、AI-HANDOFF、在岗锁与系统临时快照。候选工作树未改。
+- 检查：exact changed paths 11/11、治理自哈希 3/3、证据引用 2/2、清单 12/12 字节哈希通过；正常验证器输出 `SYNTHETIC_RAW_RECEIPTS_CONSISTENT / sourceVerification=UNVERIFIED`，内置 26 负例/3 正例通过。frozen install 与全仓 `corepack pnpm verify` 通过，Integration 1442 通过/36 跳过、医生端 267 通过。双机限定合成 ID 只读确认 Medplum、Integration、ERP 正式记录和库存账 -1、现库存 56，运行镜像身份匹配。
+- 阻断：08 超额扣减回执同时使用不存在批次，08 与 09 伪批次回执的实际 409 原因均为 `ENCOUNTER_NOT_ACTIVE`，发生于 finished Encounter，无法证明负库存或批次真实性门禁。隔离副本字节篡改会失败；但重新计算清单哈希后把 08 原因改为 `AUTH_DENIED` 或把 10 重放键改为 `UNRELATED-KEY`，验证器仍退出 0、`ok=true`。十号回执为汇总断言，缺每笔原始响应/独立前后读回；clinical record audit 8 条没有 failure_code。
+- 数据归属/权限/审计/临床安全：只对合成 ID 做三系统 SELECT 与镜像 inspect，未写入远程业务系统。正式临床/经营资源存在不能替代目标安全负例与同键幂等证据。
+- 下一步：在新受控合成 active Encounter 中，分别用真实有效批次超额扣减、有效数量伪造批次，固定目标错误码、拒绝审计及前后只读水位；补五项同键回放原始响应并加入重算哈希后的语义负例。冻结新 SHA 交非实施者复核。不得据当前报告验收、合入、推送、部署或开放真实患者试点。
+- 建议技能：`handoff`。
+- 临时目录：Git 已注销 `C:\Temp\aci0278-review-c16ce13-codex`；frozen install 的忽略目录仍在。隔离负例副本 `C:\Temp\aci0278-review-c16ce13-adversarial` 保留，未递归清理。

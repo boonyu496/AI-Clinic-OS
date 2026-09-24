@@ -1,0 +1,58 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027810",
+  "work_item_id": "ACI-0278",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "c16ce13eb808c527ccba292a9db02b44292060d0",
+  "parent_commit": "fb980ddc1c401616e53755d725e11fa3e369d7db",
+  "commands": [
+    "Exact candidate and parent in new clean detached worktree; git diff --check and 11 changed-path comparison",
+    "Recompute three governance self-hashes, two evidence references, and twelve receipt byte hashes",
+    "Frozen install; raw receipt verifier; 26-negative/3-positive self-test",
+    "Isolated byte-tamper, rehashed wrong-block-reason and rehashed wrong-replay-key probes",
+    "Independent exact-ID read-only Medplum and Integration Postgres queries on clinical host",
+    "Independent exact-ID read-only ERPNext MariaDB queries on operations host and running OCI image inspections",
+    "corepack pnpm verify"
+  ],
+  "results": [
+    { "command": "Exact SHA, parent, clean detached worktree, diff check and changed paths", "status": "PASS", "detail": "11 actual paths match AgentOutput.changed_paths" },
+    { "command": "Governance and receipt hashes", "status": "PASS", "detail": "3/3 self-hashes, 2/2 evidence references, 12/12 receipt hashes" },
+    { "command": "Verifier normal input, self-test and byte-tamper probe", "status": "PASS", "detail": "Normal input SYNTHETIC_RAW_RECEIPTS_CONSISTENT/sourceVerification=UNVERIFIED; 26 negative and 3 positive probes pass; extra-file byte tamper exits 1" },
+    { "command": "Oversized-stock and forged-batch proof", "status": "FAIL", "detail": "Both actual 409 responses have ENCOUNTER_NOT_ACTIVE for finished Encounter; oversized test also uses nonexistent batch, so neither target stock rule is isolated" },
+    { "command": "Independent rehashed semantic probes", "status": "FAIL", "detail": "Unrelated AUTH_DENIED block reason and UNRELATED-KEY replay value still give exit 0 and ok=true after manifest hashes are updated" },
+    { "command": "Independent dual-host exact-ID readback and runtime identity", "status": "PASS", "detail": "Current Medplum, Integration and ERP records, stock ledger -1/current stock 56 and running image IDs/revisions match candidate; no observed clinical-record failure audit" },
+    { "command": "corepack pnpm verify", "status": "PASS", "detail": "Governance, format, lint, typecheck, audit, tests and build pass; Integration 1442 passed/36 skipped, doctor web 267 passed" },
+    { "command": "Authoritative field-pack gate", "status": "PASS", "detail": "Section 13.1-03 remains UNVERIFIED_REAL_INTEGRATION/WITHHELD and overall GO_LIVE_WITHHELD" }
+  ],
+  "coverage": [
+    "Exact-SHA candidate diff and governance integrity",
+    "All twelve manifest receipt hashes and isolated semantic tampering with rehashed manifest",
+    "Independent current-state read-only Medplum, Integration Postgres and ERPNext queries",
+    "Runtime image IDs and OCI revision labels",
+    "Full local repository verification and gate alignment"
+  ],
+  "unverified_items": [
+    "Negative-stock rejection while Encounter is active and batch is otherwise valid",
+    "Forged-batch rejection while Encounter is active and quantity is otherwise valid",
+    "Original per-operation same-key replay responses, before/after source watermarks and failure audit",
+    "Historical Dex TOTP session authenticity and independently measured pre-run baseline"
+  ],
+  "conclusion": "FAIL",
+  "scope_limit": "REQUEST_CHANGES; byte-integrity remediation passed but target safety negative tests were blocked by inactive Encounter and semantic verifier still accepts wrong reasons and replay keys; ACI-0278 AWAITING_VALIDATION and pilot WITHHELD",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027810.md",
+      "integrity_sha256": "ebc2abae9e73925d5bfff769b8291b272b96d424768b1327e344c403f8ca7723"
+    }
+  ],
+  "integrity_sha256": "654306f4bf2ed67ed9dc2034c0ab37e8ad1e9264034c9aefff8d5602cb1e0fd4"
+}
