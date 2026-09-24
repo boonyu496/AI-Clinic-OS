@@ -3,19 +3,19 @@
   "status": "active",
   "intent": "order",
   "subject": {
-    "reference": "Patient/95fda6f6-fdb9-4a31-ad85-d36da2dbf76c"
+    "reference": "Patient/3015088d-b2c8-430b-a06e-01ee08e1f830"
   },
   "encounter": {
-    "reference": "Encounter/416d3911-7052-4721-8f92-228df132f2f4"
+    "reference": "Encounter/fe24b304-f8ad-4347-b72e-102c46757425"
   },
   "requester": {
     "reference": "Practitioner/02490000-0000-4000-8000-000000000001"
   },
-  "authoredOn": "2026-09-24T14:28:02.837Z",
+  "authoredOn": "2026-09-24T15:35:36.707Z",
   "medicationCodeableConcept": {
     "coding": [
       {
-        "code": "SYN-PARACETAMOL",
+        "code": "PARACETAMOL",
         "display": "对乙酰氨基酚片 500mg"
       }
     ],
@@ -29,7 +29,7 @@
       },
       "timing": {
         "code": {
-          "text": "每日一次"
+          "text": "一次"
         }
       },
       "doseAndRate": [
@@ -47,7 +47,7 @@
   "identifier": [
     {
       "system": "https://ai-clinic.local/fhir/tag/idempotency",
-      "value": "idemp-rx-mufmmogc-2afaa3:0"
+      "value": "idemp-0278-356739-rx-sign:0"
     }
   ],
   "meta": {
@@ -58,11 +58,11 @@
       },
       {
         "system": "https://ai-clinic.local/fhir/tag/idempotency",
-        "code": "idemp-rx-mufmmogc-2afaa3"
+        "code": "idemp-0278-356739-rx-sign"
       }
     ],
-    "versionId": "6d219e45-b43e-4b1e-8ff6-5db236b999f7",
-    "lastUpdated": "2026-09-24T14:28:02.876Z",
+    "versionId": "2989ecaf-5e68-43f4-931a-eddc60b808b5",
+    "lastUpdated": "2026-09-24T15:35:36.713Z",
     "author": {
       "reference": "ClientApplication/24c6f1d7-3b8a-4197-b7f9-7b4ae1d654bd",
       "display": "Default Super Admin Client"
@@ -73,9 +73,9 @@
         "reference": "Project/ae8ea9aa-9443-4e72-9b7a-c9e844eba127"
       },
       {
-        "reference": "Patient/95fda6f6-fdb9-4a31-ad85-d36da2dbf76c"
+        "reference": "Patient/3015088d-b2c8-430b-a06e-01ee08e1f830"
       }
     ]
   },
-  "id": "faf5aa39-418d-4195-bce5-27cd8309cc3c"
+  "id": "0e0aee23-2129-4fec-86b3-e3681aa8be9c"
 }

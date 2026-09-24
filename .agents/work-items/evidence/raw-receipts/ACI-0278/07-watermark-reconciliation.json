@@ -1,25 +1,20 @@
 {
-  "workItemId": "ACI-0278",
-  "gateId": "§13.1-03",
-  "correlationId": "corr-aci0278-mufmmogc-2afaa3",
-  "timestamp": "2026-09-24T14:28:03.876Z",
-  "database": "MariaDB 10.6 (erp.internal)",
   "watermarks": {
     "baseline": {
-      "salesInvoices": 7,
-      "payments": 6,
-      "stockEntries": 8,
-      "binQty": 59,
-      "batchQty": 59,
-      "unpaidBalance": 0
+      "salesInvoices": 14,
+      "payments": 13,
+      "stockEntries": 10,
+      "binQty": 57,
+      "batchQty": 57,
+      "unpaidBalance": 0.0
     },
     "final": {
-      "salesInvoices": 8,
-      "payments": 7,
-      "stockEntries": 9,
-      "binQty": 58,
-      "batchQty": 58,
-      "unpaidBalance": 0
+      "salesInvoices": 15,
+      "payments": 14,
+      "stockEntries": 11,
+      "binQty": 56,
+      "batchQty": 56,
+      "unpaidBalance": 0.0
     },
     "deltas": {
       "salesInvoiceDelta": 1,
@@ -27,7 +22,7 @@
       "stockEntryDelta": 1,
       "binStockDeductionDelta": 1,
       "batchDeductionDelta": 1,
-      "unpaidBalanceDelta": 0
+      "unpaidBalanceDelta": 0.0
     }
   },
   "zeroNegativeStockAsserted": true

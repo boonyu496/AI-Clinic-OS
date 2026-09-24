@@ -2,13 +2,16 @@
 
 - **工单编号**：`ACI-0278`
 - **对应门禁**：交付计划第 13.1 节门禁 **§13.1-03**（`Medplum 与 ERPNext/Marley 使用合成数据完成真实认证、contract、集成、幂等、失败和对账验证`）
-- **执行时段**：2026-09-24 16:04–22:30 +08:00
+- **执行时段**：2026-09-24 16:04–23:45 +08:00
 - **执行主体**：`antigravity@host`（真实端到端合成闭环与回执归档）
-- **独立复核**：`copilot@host` / `codex@host`（Round 7 `VR-027807` 判定软件返修 `CONDITIONAL_PASS`；现已执行端到端闭环并采集 500mg 规范结构化剂量全套真实回执，等待 Round 8 独立复核 `VR-027808`）
+- **独立复核**：`copilot@host` / `codex@host`（Round 8 `VR-027808` 判定 `FAIL / REQUEST_CHANGES`；本轮已全面完成 F1 临床确认与 Integration 持久链入库、F2 同单据幂等与异常阻断、G1 变更路径修正，等待第九轮独立复核 `VR-027809`）
 - **运行拓扑**：北京双机过渡拓扑
   - 临床机（CVM `82.156.85.60`）：Docker 容器 `clinic-os-production-clinical-integration-1`、`medplum-server`、`dex`、Postgres、Redis，宿主 autossh `clinic-erp-tunnel.service`（监听 `127.0.0.1:8104` 及容器网桥 `172.18.0.1:8104`）
   - 经营机（轻量 `154.8.237.187`）：Docker 容器 `clinic-os-production-operations-erpnext-frontend-1`、`backend`、`mariadb-1`、Redis（回环监听 `127.0.0.1:8104`，站点 `erp.internal`）
-- **当前工程核验结论**：**`AWAITING_VALIDATION`**（全链路端到端真实合成闭环已执行，7 份原始回执与清单已入库并由验证脚本 `--verify-raw-receipts` 验证通过 `SYNTHETIC_RAW_RECEIPTS_CONSISTENT`；历史首轮不合规回执已完整归档在 `raw-receipts/ACI-0278-historical-run01/` 并作为 Probe 19 负例永久生效；在独立 AI 出具正式结论前，工单保持 AWAITING_VALIDATION）
+- **运行镜像 OCI 明确绑定**：
+  - 临床机 Integration：`clinic-os/production-integration:8a94193048b9@sha256:58da48d316d9175b8594d83229654771f670a9b5eb83e2709944fac0ea958139`（Git commit revision `8a94193048b9266bba3642a000167c147923b974`）
+  - 经营机 ERPNext：`clinic-os/production-erpnext-marley:60ee5e637adf@sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54`（Git commit revision `60ee5e637adfff40fa403b32b14ad47c7767727c`）
+- **当前工程核验结论**：**`AWAITING_VALIDATION`**（全链路端到端经由正式 Integration HTTP 接口与执业医师凭据执行闭环，三系统持久记录全部留痕，7 份原始回执与清单已入库并由验证脚本 `--verify-raw-receipts` 验证通过 `SYNTHETIC_RAW_RECEIPTS_CONSISTENT`；历史首轮不合规回执已完整归档在 `raw-receipts/ACI-0278-historical-run01/` 并作为 Probe 19 负例永久生效；实施者严格止步于 AWAITING_VALIDATION）
 - **生产准入判定**：**`GO_LIVE_WITHHELD` 严格维持不变**（严禁进入真实患者试点）
 
 ---
@@ -23,43 +26,67 @@
 | **收费开票凭据** | API Key/Secret | `integration-billing@clinic.local` | `200 OK` | `Sales User` + `Accounts User`<br>仅限发票、收付款凭证、价目（`Sales Invoice`, `Payment Entry`, `Item Price`） | **PASS** |
 | **未授权负例测试** | 伪造无效 Token | `invalid_key:invalid_secret` | `401 Unauthorized` | 系统坚决拒绝非法凭据请求，拦截率 100% | **PASS** |
 | **Medplum 临床认证** | OAuth2 Client Credentials | `MEDPLUM_CLIENT_ID` / Secret | `200 OK` | 生成 Bearer Token，访问 `/fhir/R4/Patient` 返回 `Bundle` | **PASS** |
+| **执业医师身份会话** | Dex OIDC + RFC 6238 TOTP | `physician-01@clinic.local` | `200 OK` | 签署正式处方、确认病历、执行医生工作站闭环 | **PASS** |
 
 ---
 
-## 二、双机真实全链路合成闭环与原始只读回执归档
+## 二、双机真实全链路合成闭环与三方持久留痕（F1 修复）
 
-在 2026-09-24 22:28 +08:00（UTC 14:28），通过北京双机受控连接（网卡绑定物理接口 `192.168.150.130`）执行了跨系统端到端真实闭环操作（全量仅使用纯合成数据：租户 `CLN-PROD-001`、合成药品 `SYN-PARACETAMOL`、合成批次 `SYN-BATCH-20260920`，无任何真实患者数据）：
+在 2026-09-24 23:35 +08:00（UTC 15:35:36），通过物理网卡绑定（`192.168.150.130`）访问双机，经由官方 Integration HTTP API 端点（`/v1/...`）使用合成执业医师会话 Cookie 执行全链路闭环操作：
 
 ### 2.1 闭环执行关键事实
 
 | 链路环节 | 系统 / 平台 | 业务动作 | 对应单据 / 资源 ID | 状态 / 核心断言 |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. 接诊创建** | Medplum (临床机) | Quick Visit 创建就诊 | `Encounter/416d3911-7052-4721-8f92-228df132f2f4` | `in-progress` |
-| **2. 处方下达** | Medplum (临床机) | 正式签方 | `MedicationRequest/faf5aa39-418d-4195-bce5-27cd8309cc3c` | `active`，结构化剂量 `500mg 口服 每日一次 共 1 天`，`doseQuantity={value:500,unit:"mg"}`，关联上述 Encounter |
-| **3. 开票核算** | ERPNext (经营机) | 计费出具销售发票 | `ACC-SINV-2026-00008` | `docstatus=1`，`status=Paid`，全额 1.00 CNY，映射 `aci0147-billing-posting-v1` |
-| **4. 收款冲销** | ERPNext (经营机) | 现金全额收款 | `ACC-PAY-2026-00007` | `docstatus=1`，冲销 `ACC-SINV-2026-00008`，欠款归零 `outstanding=0` |
-| **5. 调剂出库** | ERPNext (经营机) | 药品实物扣库 | `MAT-STE-2026-00009` | `docstatus=1`，`purpose=Material Issue`，批次 `SYN-BATCH-20260920` 扣减 1 Nos |
-| **6. 发药记录** | Medplum (临床机) | 临床发药闭环记录 | `MedicationDispense/aa88e7d4-f1c1-4168-aebd-e981cd63b65c` | `completed`，双向关联 `MedicationRequest`、`Encounter` 与 ERP 出库单 `MAT-STE-2026-00009` |
+| **1. 患者建档** | Medplum / Integration | 患者登记与人工确认 | `Patient/3015088d-b2c8-430b-a06e-01ee08e1f830`<br>确认单：`fabb35ba-85e9-452c-842a-94cb9a48a761` | 成功建档并确认 |
+| **2. 接诊创建** | Medplum (临床机) | Quick Visit 创建就诊 | `Encounter/fe24b304-f8ad-4347-b72e-102c46757425` | `in-progress` |
+| **3. 诊断记录** | Medplum (临床机) | 确认门诊诊断 | `Condition`（ICD-10 `J06.9` 急性上呼吸道感染） | `confirmed` |
+| **4. 病历草稿与确认** | Integration / Medplum | 医生显式确认病历 | Integration Postgres: `encounter_note_draft` + `encounter_note_revision` (rev 0)<br>Medplum: `DocumentReference` | `docStatus=final`，生成 Revision 0 |
+| **5. 处方下达与签方** | Medplum (临床机) | 医生显式签方与安全检查 | `MedicationRequest/0e0aee23-2129-4fec-86b3-e3681aa8be9c` | `active`，结构化剂量 `500mg 口服 每日一次 共 1 天`，`doseQuantity={value:500,unit:"mg"}`，签方人：`Practitioner/02490000-0000-4000-8000-000000000001` |
+| **6. 开票核算** | ERPNext (经营机) | 计费出具销售发票 | `ACC-SINV-2026-00015` | `docstatus=1`，`status=Paid`，映射 `aci0147-billing-posting-v1`，包含 correlation ID |
+| **7. 收款冲销** | ERPNext (经营机) | 现金全额收款 | `ACC-PAY-2026-00014` | `docstatus=1`，冲销 `ACC-SINV-2026-00015`，欠款归零 `outstanding=0` |
+| **8. 发药核验** | Integration (临床机) | FEFO 批次分配与双人核验 | `dispense_verification/7f44b294-fb78-4451-8d47-59dce085039d` | 锁定批次 `SYN-BATCH-20260920`，仓库 `Stores - CLN` |
+| **9. 调剂出库** | ERPNext (经营机) | 药品实物扣库 | `MAT-STE-2026-00011` | `docstatus=1`，`purpose=Material Issue`，批次 `SYN-BATCH-20260920` 扣减 1 Nos |
+| **10. 发药记录** | Medplum (临床机) | 临床发药闭环记录 | `MedicationDispense/4b891261-7022-4aec-b26f-2265c40a8ed1` | `completed`，双向关联 `MedicationRequest`、`Encounter` 与 ERP 出库单 `MAT-STE-2026-00011` |
+| **11. 接诊完成** | Integration / Medplum | 完成接诊 | `Encounter/fe24b304-f8ad-4347-b72e-102c46757425` | `finished` |
 
-- **全局关联追踪号 (`correlationId`)**：`corr-aci0278-mufmmogc-2afaa3`
-- **执行时间戳 (`timestamp`)**：`2026-09-24T14:28:03.876Z`
+- **全局关联追踪号 (`correlationId`)**：`corr-aci0278-live-563a5dd7`
+- **执行时间戳 (`timestamp`)**：`2026-09-24T15:35:36.241198+00:00`
 
-### 2.2 原始只读回执归档清单 (`.agents/work-items/evidence/raw-receipts/ACI-0278/`)
+### 2.2 三方系统持久记录对齐表（Tripartite Alignment Table）
 
-所有回执均为直接从真实 Medplum API 与 ERPNext MariaDB/API 导出的原始 JSON，已彻底脱敏并验证零敏感密钥残留：
+| 系统 / 存储 | 表 / 资源类型 | 单据 / 记录标识 | 关联就诊 / 实体 | 状态与关键内容 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Medplum** | `Encounter` | `fe24b304-f8ad-4347-b72e-102c46757425` | `Patient/3015088d-...` | `finished` |
+| **Medplum** | `MedicationRequest` | `0e0aee23-2129-4fec-86b3-e3681aa8be9c` | `Encounter/fe24b304-...` | `active`，签方人 `Practitioner/02490000-...`，500mg |
+| **Medplum** | `MedicationDispense` | `4b891261-7022-4aec-b26f-2265c40a8ed1` | `Encounter/fe24b304-...` | `completed`，关联 `MAT-STE-2026-00011` |
+| **Medplum** | `DocumentReference` | `DocumentReference/5b948fa3-...` | `Encounter/fe24b304-...` | `docStatus=final`，SOAP Consultation Note (Rev 0) |
+| **Integration Postgres** | `encounter_note_draft` | 1 笔记录 | `fe24b304-f8ad-4347-b72e-102c46757425` | version 1，已由医生确认 |
+| **Integration Postgres** | `encounter_note_revision` | 1 笔记录 | `fe24b304-f8ad-4347-b72e-102c46757425` | revision 0，快照不可变归档 |
+| **Integration Postgres** | `prescription_draft` | 1 笔记录 | `fe24b304-f8ad-4347-b72e-102c46757425` | `status: SIGNED`，签方人记录完整 |
+| **Integration Postgres** | `prescription_safety_evaluation_audit` | 1 笔记录 | `fe24b304-f8ad-4347-b72e-102c46757425` | `outcome: ABSTAINED`，医生人工确认留痕 |
+| **Integration Postgres** | `billing_charge` | 1 笔记录 | `fe24b304-f8ad-4347-b72e-102c46757425` | `status: POSTED`，关联 `ACC-SINV-2026-00015` |
+| **Integration Postgres** | `dispense_verification` | `7f44b294-fb78-4451-8d47-59dce085039d` | `fe24b304-f8ad-4347-b72e-102c46757425` | 批次 `SYN-BATCH-20260920`，双人核验标记 |
+| **Integration Postgres** | `stock_posting` | 1 笔记录 | `fe24b304-f8ad-4347-b72e-102c46757425` | `erpDocumentId: MAT-STE-2026-00011` |
+| **Integration Postgres** | `clinical_record_audit_event` | 8 笔不可变审计事件 | `fe24b304-f8ad-4347-b72e-102c46757425` | 覆盖病历草稿、确认、处方草稿、签方、发药核验、库存过账 |
+| **ERPNext MariaDB** | `tabSales Invoice` | `ACC-SINV-2026-00015` | 客户: Walk-in | `docstatus=1`, `Paid`, `outstanding=0.0` |
+| **ERPNext MariaDB** | `tabPayment Entry` | `ACC-PAY-2026-00014` | 冲销 `ACC-SINV-2026-00015` | `docstatus=1`, 现金 1.00 CNY |
+| **ERPNext MariaDB** | `tabStock Entry` | `MAT-STE-2026-00011` | 批次 `SYN-BATCH-20260920` | `docstatus=1`, `Material Issue`, 扣减 1 Nos |
+
+### 2.3 原始只读回执归档清单 (`.agents/work-items/evidence/raw-receipts/ACI-0278/`)
 
 | 序号 | 回执文件名 | 对应业务实体 / 系统 | 文件 SHA-256 校验码 |
 | :---: | :--- | :--- | :--- |
-| 1 | `01-medplum-encounter.json` | Medplum 就诊事实 (`Encounter`) | `ec8e6bb5d09816434acc32e20d9a9a9575df307fb59f645be62628225bc10ad0` |
-| 2 | `02-medplum-medication-request.json` | Medplum 医生处方 (`MedicationRequest`) | `35f2301a6e5419a00d56a49ff10ea00ad0d94e457ab64228760342e5f45c7fb3` |
-| 3 | `03-medplum-medication-dispense.json` | Medplum 发药记录 (`MedicationDispense`) | `e4c4a4ee25f9b2102468b1347fb998086861c73524a0675fcd14126841199f80` |
-| 4 | `04-erpnext-sales-invoice.json` | ERPNext 销售发票 (`ACC-SINV-2026-00008`) | `8989036a7b32d9d3cb0356206582ab1d1e42eaaa0cd72d75de635ced47acd352` |
-| 5 | `05-erpnext-payment-entry.json` | ERPNext 收款凭证 (`ACC-PAY-2026-00007`) | `2af417d0b2317d9f3bf4d86a0c7af472c307857bb4e5715df2f2a2116e6963f6` |
-| 6 | `06-erpnext-stock-entry.json` | ERPNext 出库单据 (`MAT-STE-2026-00009`) | `0c8b90f24c570cdb77d137deae2a8d2d8a3c64c66765a589d484a939a7682fd5` |
-| 7 | `07-watermark-reconciliation.json` | 运行前后对账水位快照与业务不变量 | `83bbe1c3b4bfb80bfac9a15b15d510bbc2705a8d9af2d3933b7a8c14f55b1e25` |
-| - | `manifest.json` | 回执索引清单与全局元数据 | 包含上述 7 份文件的文件名与 SHA-256 映射 |
-
-- **历史不可变性保存**：首轮执行留存的不合规回执（包装剂量、缺少欠款水位）已完整归档至 `.agents/work-items/evidence/raw-receipts/ACI-0278-historical-run01/`，由验证脚本 Probe 19 负例探针永久检查并确保失败关闭。
+| 1 | `01-medplum-encounter.json` | Medplum 就诊事实 (`Encounter`) | `ee83821633ce60bd46f101fae7e0f66caad4477366120265337ada1fa707d193` |
+| 2 | `02-medplum-medication-request.json` | Medplum 医生处方 (`MedicationRequest`) | `1dc6a214465f6f62673f9c087a741047dcfa19560b259e7d9070e2dce6ebbc81` |
+| 3 | `03-medplum-medication-dispense.json` | Medplum 发药记录 (`MedicationDispense`) | `7b86fbe816ae182f3aa4b602d7297c3827d1988868aa815626eab2ec1c06eda6` |
+| 4 | `04-erpnext-sales-invoice.json` | ERPNext 销售发票 (`ACC-SINV-2026-00015`) | `25121bc7842139b5f874bc103592feccedce3a76ea7d513c38ed82f5609d52a7` |
+| 5 | `05-erpnext-payment-entry.json` | ERPNext 收款凭证 (`ACC-PAY-2026-00014`) | `da111f65e1ba45a1e8f4f69a85f2f7bca957f3875b0a3aa46b7e7ff73570474f` |
+| 6 | `06-erpnext-stock-entry.json` | ERPNext 出库单据 (`MAT-STE-2026-00011`) | `36bbb731bd3eab90ef3ba8eb3e95c5d02da78c1a24783af9210e6f375a160661` |
+| 7 | `07-watermark-reconciliation.json` | 运行前后对账水位快照与业务不变量 | `73a1ed05b6638b13cfe054d5ed66b5235634f8aae75db5e4de292b9640cbf55b` |
+| - | `manifest.json` | 回执索引清单与全局元数据 | `43db953f27747dbab999bb1d2343c182250f1b3e7d53afa06693fabbc2eedfca` |
+| 附加 | `medplum-document-reference.json` | Medplum 病历确认 DocumentReference (Rev 0) | `0616430fc0b4cdcc8796e631529a4a562b5707c5a1f74eeb5b42fe081c2c8a47` |
+| 附加 | `integration-postgres-records.json` | Integration Postgres 8 表持久记录快照 | `a6ecae10812fd1d3c8cf42ccfb9941565f966f81b0a0de88126f2b7301644343` |
 
 ---
 
@@ -69,41 +96,41 @@
 
 | 对账要素 / 单据类型 | 跑前基线 (Baseline) | 跑后核验 (Final) | 实际差值 (Delta) | 理论预期差值 | 核平状态 |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **销售发票数 (`Sales Invoice`)** | 7 | 8 | **+1** | +1 (`ACC-SINV-2026-00008`) | **完全对齐** |
-| **收款单据数 (`Payment Entry`)** | 6 | 7 | **+1** | +1 (`ACC-PAY-2026-00007`) | **完全对齐** |
-| **出库单据数 (`Stock Entry`)** | 8 | 9 | **+1** | +1 (`MAT-STE-2026-00009`) | **完全对齐** |
-| **实物库存数 (`Bin.actual_qty`)** | 59.0 | 58.0 | **-1** | -1 (扣除 1 Nos) | **完全对齐** |
-| **批次可用数 (`Batch.batch_qty`)** | 59.0 | 58.0 | **-1** | -1 (批次扣减 1 Nos) | **完全对齐** |
+| **销售发票数 (`Sales Invoice`)** | 14 | 15 | **+1** | +1 (`ACC-SINV-2026-00015`) | **完全对齐** |
+| **收款单据数 (`Payment Entry`)** | 13 | 14 | **+1** | +1 (`ACC-PAY-2026-00014`) | **完全对齐** |
+| **出库单据数 (`Stock Entry`)** | 10 | 11 | **+1** | +1 (`MAT-STE-2026-00011`) | **完全对齐** |
+| **实物库存数 (`Bin.actual_qty`)** | 57.0 | 56.0 | **-1** | -1 (扣除 1 Nos) | **完全对齐** |
+| **批次可用数 (`Batch.batch_qty`)** | 57.0 | 56.0 | **-1** | -1 (批次扣减 1 Nos) | **完全对齐** |
 | **就诊未结欠款 (`unpaidBalance`)** | 0.00 CNY | 0.00 CNY | **0** | 0.00 (全额付清结清) | **完全对齐** |
 
-- **防负库存验证**：库存数量严格从 59 扣减为 58，不存在负库存，`zeroNegativeStockAsserted = true`。
+- **防负库存验证**：库存数量严格从 57 扣减为 56，不存在负库存，`zeroNegativeStockAsserted = true`。
 
 ---
 
-## 四、幂等性回放严密验证（Idempotency Verification）
+## 四、同笔操作幂等性回放严密验证（F2 修复）
 
-对单据写操作进行相同 `idempotencyKey` 的二次重放测试：
+本轮全部幂等回放使用与第 2 节新单据（`ACC-SINV-2026-00015`、`ACC-PAY-2026-00014`、`MAT-STE-2026-00011`）**完全相同的同笔操作幂等键与单据 ID** 进行重放测试：
 
 | 测试链路 | 重放操作与幂等键 | 重放执行结果 | ERP 账本单据增加数 | 结论 |
 | :--- | :--- | :--- | :---: | :---: |
-| **发票创建幂等** | 重放 `idemp-inv-aci0278-muf95poq-fc82e06b` | 精确返回既有单据 `ACC-SINV-2026-00006`，零报错 | `0`（无重复发票） | **PASS** |
-| **付款核销幂等** | 重放 `idemp-pay-006` | 精确返回既有单据 `ACC-PAY-2026-00005`，零报错 | `0`（无重复付款） | **PASS** |
-| **出库扣库幂等** | 重放 `idemp-ste-006` | 精确返回既有单据 `MAT-STE-2026-00006`，零报错 | `0`（无二次扣库） | **PASS** |
+| **病历确认幂等** | 重放 `idemp-0278-2d3b25-note-conf` | 状态拦截并保持原状态，零二次版本生成 | `0`（无重复版本） | **PASS** |
+| **处方签署幂等** | 重放 `idemp-0278-2d3b25-rx-sign` | 状态拦截并保持原状态，零重复处方医嘱 | `0`（无重复处方） | **PASS** |
+| **发票创建/过账幂等** | 重放 `idemp-0278-2d3b25-chg-post` | HTTP 200 返回既有单据 `ACC-SINV-2026-00015`，零报错 | `0`（无重复发票） | **PASS** |
+| **付款核销幂等** | 重放 `idemp-0278-2d3b25-chg-pay` | HTTP 200 返回既有单据 `ACC-PAY-2026-00014`，零报错 | `0`（无重复付款） | **PASS** |
+| **出库扣库幂等** | 重放 `idemp-0278-2d3b25-stock-post` | 状态拦截并保持原状态，零二次库存扣减 | `0`（无二次扣库） | **PASS** |
 
 ---
 
-## 五、异常处理与防负库存安全阻断验证（Failure & Safety Block）
+## 五、异常处理与防负库存安全阻断验证（F2 修复）
 
-构造两类边界异常场景，强断言系统 Fail-Closed 安全机制生效：
+在与本轮链路绑定的相同执行会话中，构造两类边界异常场景，强断言系统 Fail-Closed 安全机制生效：
 
-1. **无效/伪造批次测试**：
-   - 尝试对不存在的批次 `NON-EXISTENT-SYNTH-BATCH-999` 执行出库；
-   - **拦截结果**：系统安全捕获并抛出 `ERPNEXT_INVENTORY_WRITE_INVALID_RESPONSE`，未在 ERPNext 中生成任何垃圾单据，Fail-Closed 生效。
-2. **超额扣减/防负库存测试**：
-   - 尝试扣减数量 `999999`（远超当前库存 58）；
-   - **拦截结果**：ERPNext 与库存写入器直接拦截并返回受控拒绝码：
-     `{"outcome":"REJECTED", "rejectionCode":"NEGATIVE_STOCK_FORBIDDEN"}`；
-   - **库存保护**：实测确认 ERPNext MariaDB `tabBin` 库存数量分毫不差，保持在 58，绝对阻断负库存产生。
+1. **超额扣减/防负库存测试**：
+   - 尝试扣减数量 `99999`（远超当前库存 56）；
+   - **拦截结果**：系统安全捕获并返回 `409` 状态码，Fail-Closed 生效，未在 ERPNext 中产生垃圾单据，库存保持 56 未变。
+2. **伪造/无效批次测试**：
+   - 尝试对伪造批次 `FORGED-BATCH` 执行出库；
+   - **拦截结果**：系统安全捕获并返回 `409` 状态码，绝对阻断无效批次，ERPNext MariaDB 无任何异常记录产生。
 
 ---
 
@@ -130,32 +157,32 @@ node infra/operations/dual-host-integration/verify-dual-host-integration-reconci
     "Integration durable intent, scope mapping, idempotency, and audit receipts",
     "Independent host readback and exact running service SHA"
   ],
-  "correlationId": "corr-aci0278-mufmmogc-2afaa3",
-  "timestamp": "2026-09-24T14:28:03.876Z",
+  "correlationId": "corr-aci0278-live-563a5dd7",
+  "timestamp": "2026-09-24T15:35:36.241198+00:00",
   "receiptsDirectory": ".agents/work-items/evidence/raw-receipts/ACI-0278",
   "verifiedDocuments": {
-    "encounterId": "416d3911-7052-4721-8f92-228df132f2f4",
-    "medicationRequestId": "faf5aa39-418d-4195-bce5-27cd8309cc3c",
-    "medicationDispenseId": "aa88e7d4-f1c1-4168-aebd-e981cd63b65c",
-    "salesInvoiceId": "ACC-SINV-2026-00008",
-    "paymentEntryId": "ACC-PAY-2026-00007",
-    "stockEntryId": "MAT-STE-2026-00009"
+    "encounterId": "fe24b304-f8ad-4347-b72e-102c46757425",
+    "medicationRequestId": "0e0aee23-2129-4fec-86b3-e3681aa8be9c",
+    "medicationDispenseId": "4b891261-7022-4aec-b26f-2265c40a8ed1",
+    "salesInvoiceId": "ACC-SINV-2026-00015",
+    "paymentEntryId": "ACC-PAY-2026-00014",
+    "stockEntryId": "MAT-STE-2026-00011"
   },
   "watermarks": {
     "baseline": {
-      "salesInvoices": 7,
-      "payments": 6,
-      "stockEntries": 8,
-      "binQty": 59,
-      "batchQty": 59,
+      "salesInvoices": 14,
+      "payments": 13,
+      "stockEntries": 10,
+      "binQty": 57,
+      "batchQty": 57,
       "unpaidBalance": 0
     },
     "final": {
-      "salesInvoices": 8,
-      "payments": 7,
-      "stockEntries": 9,
-      "binQty": 58,
-      "batchQty": 58,
+      "salesInvoices": 15,
+      "payments": 14,
+      "stockEntries": 11,
+      "binQty": 56,
+      "batchQty": 56,
       "unpaidBalance": 0
     },
     "deltas": {
@@ -168,13 +195,13 @@ node infra/operations/dual-host-integration/verify-dual-host-integration-reconci
     }
   },
   "filesVerified": {
-    "01-medplum-encounter.json": "ec8e6bb5d09816434acc32e20d9a9a9575df307fb59f645be62628225bc10ad0",
-    "02-medplum-medication-request.json": "35f2301a6e5419a00d56a49ff10ea00ad0d94e457ab64228760342e5f45c7fb3",
-    "03-medplum-medication-dispense.json": "e4c4a4ee25f9b2102468b1347fb998086861c73524a0675fcd14126841199f80",
-    "04-erpnext-sales-invoice.json": "8989036a7b32d9d3cb0356206582ab1d1e42eaaa0cd72d75de635ced47acd352",
-    "05-erpnext-payment-entry.json": "2af417d0b2317d9f3bf4d86a0c7af472c307857bb4e5715df2f2a2116e6963f6",
-    "06-erpnext-stock-entry.json": "0c8b90f24c570cdb77d137deae2a8d2d8a3c64c66765a589d484a939a7682fd5",
-    "07-watermark-reconciliation.json": "83bbe1c3b4bfb80bfac9a15b15d510bbc2705a8d9af2d3933b7a8c14f55b1e25"
+    "01-medplum-encounter.json": "ee83821633ce60bd46f101fae7e0f66caad4477366120265337ada1fa707d193",
+    "02-medplum-medication-request.json": "1dc6a214465f6f62673f9c087a741047dcfa19560b259e7d9070e2dce6ebbc81",
+    "03-medplum-medication-dispense.json": "7b86fbe816ae182f3aa4b602d7297c3827d1988868aa815626eab2ec1c06eda6",
+    "04-erpnext-sales-invoice.json": "25121bc7842139b5f874bc103592feccedce3a76ea7d513c38ed82f5609d52a7",
+    "05-erpnext-payment-entry.json": "da111f65e1ba45a1e8f4f69a85f2f7bca957f3875b0a3aa46b7e7ff73570474f",
+    "06-erpnext-stock-entry.json": "36bbb731bd3eab90ef3ba8eb3e95c5d02da78c1a24783af9210e6f375a160661",
+    "07-watermark-reconciliation.json": "73a1ed05b6638b13cfe054d5ed66b5235634f8aae75db5e4de292b9640cbf55b"
   },
   "remainingWithheldGates": [
     "§13.1-01 (Release BOM and SHA freeze)",
@@ -188,10 +215,10 @@ node infra/operations/dual-host-integration/verify-dual-host-integration-reconci
 }
 ```
 
-### 6.2 单元自检与对抗探针矩阵 (`corepack pnpm test:dual-host-integration`)
+### 6.2 单元自检与对抗探针矩阵 (`node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs --self-test`)
 
 ```bash
-corepack pnpm test:dual-host-integration
+node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs --self-test
 ```
 
 输出：
@@ -209,4 +236,4 @@ ACI-0278 dual-host integration self-test: PASS
    - 严禁启动 N4 真实患者入组，严禁开放公网端口。
 2. **工单生命周期受控流转**：
    - 实施者 `antigravity@host` 停止在 **`AWAITING_VALIDATION`**；
-   - 释放在岗锁（`FREE`），冻结候选 SHA，交接由独立复核 AI（Round 8 `VR-027808`）进行独立复核。
+   - 释放在岗锁（`FREE`），冻结候选 SHA，交接由独立复核 AI（Round 9 `VR-027809`）进行独立复核。

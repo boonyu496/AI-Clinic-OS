@@ -1,16 +1,17 @@
 {
   "resourceType": "Encounter",
-  "status": "in-progress",
+  "status": "finished",
   "class": {
     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
     "code": "AMB",
     "display": "ambulatory"
   },
   "subject": {
-    "reference": "Patient/95fda6f6-fdb9-4a31-ad85-d36da2dbf76c"
+    "reference": "Patient/3015088d-b2c8-430b-a06e-01ee08e1f830"
   },
   "period": {
-    "start": "2026-09-24T14:28:02.717Z"
+    "start": "2026-09-24T15:35:36.354Z",
+    "end": "2026-09-24T15:35:38.039Z"
   },
   "meta": {
     "tag": [
@@ -20,11 +21,15 @@
       },
       {
         "system": "https://ai-clinic.local/fhir/tag/idempotency",
-        "code": "059df17a239e3bf07de22ff6d9905054bc3d1c112bea8101a8229dc25bec9da9"
+        "code": "db771fd9b30a50c1bb95c01d04c7154b40fc79b1f7084f0a36ffaf0536c9c2c6"
+      },
+      {
+        "system": "https://ai-clinic.local/fhir/tag/idempotency",
+        "code": "4b4bd5a542b367917ad7f82749061f921fac6bad55af207116df66cd31f3aca1"
       }
     ],
-    "versionId": "6b30843f-85cf-46b7-997a-dc206284c3bf",
-    "lastUpdated": "2026-09-24T14:28:02.764Z",
+    "versionId": "fcfe345d-afcd-4144-bf4d-ed3f6eafa1fd",
+    "lastUpdated": "2026-09-24T15:35:38.192Z",
     "author": {
       "reference": "ClientApplication/24c6f1d7-3b8a-4197-b7f9-7b4ae1d654bd",
       "display": "Default Super Admin Client"
@@ -35,9 +40,9 @@
         "reference": "Project/ae8ea9aa-9443-4e72-9b7a-c9e844eba127"
       },
       {
-        "reference": "Patient/95fda6f6-fdb9-4a31-ad85-d36da2dbf76c"
+        "reference": "Patient/3015088d-b2c8-430b-a06e-01ee08e1f830"
       }
     ]
   },
-  "id": "416d3911-7052-4721-8f92-228df132f2f4"
+  "id": "fe24b304-f8ad-4347-b72e-102c46757425"
 }

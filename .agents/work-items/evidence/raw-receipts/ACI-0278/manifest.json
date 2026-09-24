@@ -1,25 +1,32 @@
 {
   "work_item_id": "ACI-0278",
-  "workItemId": "ACI-0278",
-  "gateId": "§13.1-03",
-  "correlationId": "corr-aci0278-mufmmogc-2afaa3",
-  "timestamp": "2026-09-24T14:28:03.876Z",
-  "classification": "SYNTHETIC_TEST_ONLY",
-  "topology": {
-    "clinicalHost": "82.156.85.60",
-    "operationsHost": "154.8.237.187",
-    "tunnelService": "clinic-erp-tunnel.service",
-    "tunnelPort": 8104,
-    "erpSiteHost": "erp.internal"
-  },
+  "correlationId": "corr-aci0278-live-563a5dd7",
+  "timestamp": "2026-09-24T15:35:36.241198+00:00",
   "files": {
-    "01-medplum-encounter.json": "ec8e6bb5d09816434acc32e20d9a9a9575df307fb59f645be62628225bc10ad0",
-    "02-medplum-medication-request.json": "35f2301a6e5419a00d56a49ff10ea00ad0d94e457ab64228760342e5f45c7fb3",
-    "03-medplum-medication-dispense.json": "e4c4a4ee25f9b2102468b1347fb998086861c73524a0675fcd14126841199f80",
-    "04-erpnext-sales-invoice.json": "8989036a7b32d9d3cb0356206582ab1d1e42eaaa0cd72d75de635ced47acd352",
-    "05-erpnext-payment-entry.json": "2af417d0b2317d9f3bf4d86a0c7af472c307857bb4e5715df2f2a2116e6963f6",
-    "06-erpnext-stock-entry.json": "0c8b90f24c570cdb77d137deae2a8d2d8a3c64c66765a589d484a939a7682fd5",
-    "07-watermark-reconciliation.json": "83bbe1c3b4bfb80bfac9a15b15d510bbc2705a8d9af2d3933b7a8c14f55b1e25"
+    "01-medplum-encounter.json": "ee83821633ce60bd46f101fae7e0f66caad4477366120265337ada1fa707d193",
+    "02-medplum-medication-request.json": "1dc6a214465f6f62673f9c087a741047dcfa19560b259e7d9070e2dce6ebbc81",
+    "03-medplum-medication-dispense.json": "7b86fbe816ae182f3aa4b602d7297c3827d1988868aa815626eab2ec1c06eda6",
+    "04-erpnext-sales-invoice.json": "25121bc7842139b5f874bc103592feccedce3a76ea7d513c38ed82f5609d52a7",
+    "05-erpnext-payment-entry.json": "da111f65e1ba45a1e8f4f69a85f2f7bca957f3875b0a3aa46b7e7ff73570474f",
+    "06-erpnext-stock-entry.json": "36bbb731bd3eab90ef3ba8eb3e95c5d02da78c1a24783af9210e6f375a160661",
+    "07-watermark-reconciliation.json": "73a1ed05b6638b13cfe054d5ed66b5235634f8aae75db5e4de292b9640cbf55b"
   },
-  "goLiveStatus": "GO_LIVE_WITHHELD"
+  "runtimeImageRevisions": {
+    "clinicalIntegration": {
+      "image": "clinic-os/production-integration:8a94193048b9@sha256:58da48d316d9175b8594d83229654771f670a9b5eb83e2709944fac0ea958139",
+      "commitRevision": "8a94193048b9266bba3642a000167c147923b974"
+    },
+    "operationsErpnext": {
+      "image": "clinic-os/production-erpnext-marley:60ee5e637adf@sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+      "commitRevision": "60ee5e637adfff40fa403b32b14ad47c7767727c"
+    }
+  },
+  "additionalEvidence": {
+    "medplumDocumentReference": "medplum-document-reference.json",
+    "integrationPostgresRecords": "integration-postgres-records.json"
+  },
+  "additionalEvidenceHashes": {
+    "medplum-document-reference.json": "0616430fc0b4cdcc8796e631529a4a562b5707c5a1f74eeb5b42fe081c2c8a47",
+    "integration-postgres-records.json": "a6ecae10812fd1d3c8cf42ccfb9941565f966f81b0a0de88126f2b7301644343"
+  }
 }
