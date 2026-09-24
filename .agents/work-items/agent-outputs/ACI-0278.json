@@ -34,7 +34,7 @@
     {
       "kind": "evidence_receipt",
       "uri": "repo://.agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
-      "integrity_sha256": "34fbcf152a048f8cb6265aeb3a74b399166b30333bf3e13c0af356cf3f75e0a7"
+      "integrity_sha256": "6861681152c312655da4b73d4b73ceb5d247194d37aa286ba7f74b4747fd69b0"
     }
   ],
   "approval_plan": {
@@ -52,7 +52,7 @@
       }
     ]
   },
-  "summary": "Completed ACI-0278 round 3 controlled remediation addressing VR-027803 findings F1 and G1. Hardened verify-dual-host-integration-reconciliation.mjs to forbid forged real-host receipt flags (including boolean true without raw receipts and truthy string 'false'), requiring multi-system raw receipts (Medplum, Integration, ERPNext) for any real pass while returning SYNTHETIC_RECONCILIATION_PASS for synthetic evidence; expanded --self-test to 14 adversarial negative probes and 2 positive probes (F1); aligned canonical self-hash calculation across ACI-0278 governance records (G1); strictly maintained GO_LIVE_WITHHELD.",
+  "summary": "Completed ACI-0278 round 4 controlled remediation addressing VR-027804 finding F1. Hardened verify-dual-host-integration-reconciliation.mjs to bind ERP host check to SECTION_13_1_03_CONTRACT.topology.operationsHost ('154.8.237.187'), requiring erp.host to be a string strictly equal to operationsHost; blocked all-zero and repeated-character dummy hashes via isDummySha256; completely removed the VERIFIED_PASS return branch from the offline script so that any valid synthetic reconciliation input strictly returns SYNTHETIC_RECONCILIATION_PASS with classification SYNTHETIC_TEST_ONLY and goLiveStatus GO_LIVE_WITHHELD; expanded adversarial negative probes to 14 and positive probes to 2; recomputed canonical self-hashes; strictly maintained GO_LIVE_WITHHELD.",
   "deliverables": [
     {
       "path": ".agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
@@ -60,7 +60,7 @@
     },
     {
       "path": "infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs",
-      "description": "Dual-host verification script with fail-closed multi-system raw receipt enforcement, non-negative stock checks, and 14 adversarial negative probes"
+      "description": "Dual-host verification script with operationsHost binding, dummy-hash rejection, removal of VERIFIED_PASS branch, fail-closed multi-system raw receipt enforcement, and 14 adversarial negative probes"
     }
   ],
   "changed_paths": [
@@ -73,5 +73,5 @@
     "AI-ONDUTY.md",
     "infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs"
   ],
-  "integrity_sha256": "50d5eeade928899cff56b3ddfc3b8db1d051a31a2a439a6ee446771a4adcaf49"
+  "integrity_sha256": "ae81f013859e43887c6efcf7db83ef1d70dba031dd575c491ea67783111ba1e6"
 }

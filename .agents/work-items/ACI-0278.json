@@ -59,10 +59,10 @@
     "uri": "repo://.agents/work-items/task-requests/ACI-0278.json",
     "integrity_sha256": "0b60d859cde72d6efbd22e29cf01ab6cf1ebf3468e0093a9a50e93ae706c89f1"
   },
-  "notes": "Remediated VR-027802 findings F1-F2: hardened verifier against forged statuses, negative stock, and missing doc IDs; aligned Section 13.1 text across entire sign-off pack.",
+  "notes": "Remediated VR-027804 finding F1: bound ERP host check to operationsHost ('154.8.237.187'), blocked all-zero and repeated dummy hashes, removed VERIFIED_PASS branch ensuring script strictly outputs SYNTHETIC_RECONCILIATION_PASS with GO_LIVE_WITHHELD, and aligned canonical self-hashes.",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0278.json",
-    "integrity_sha256": "d532a33469888b177145bb545911c8debfd442445bc300e6074ea920abe2887d"
+    "integrity_sha256": "912b725d231406c4470b63aba31bfaaedc7d019d96d3fb0acda1b412a398aa8a"
   },
-  "integrity_sha256": "d4890270b8e3c6909d5591949b82a7ee519874aa14271c0e3ce1c4bbdb7707c6"
+  "integrity_sha256": "b8d80a6383c1218c7f79aa4c77f2b5db0bb000c7936ffc4340940d1e77fed5b9"
 }
