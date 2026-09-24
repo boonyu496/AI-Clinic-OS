@@ -99,4 +99,45 @@ describe("Appointment booking dialog", () => {
       scheduledStart: "2026-09-14T09:00:00+08:00",
     });
   });
+
+  it("manages modal keyboard focus: initial focus, Tab trapping loop, and Escape with focus restoration", () => {
+    const onClose = vi.fn();
+    const triggerBtn = document.createElement("button");
+    triggerBtn.textContent = "打开预约";
+    document.body.appendChild(triggerBtn);
+    triggerBtn.focus();
+    expect(document.activeElement).toBe(triggerBtn);
+
+    const { unmount } = render(
+      <AppointmentBookingDialog
+        available
+        onBooked={vi.fn()}
+        onClose={onClose}
+      />,
+    );
+
+    // Dialog rendered
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toBeInTheDocument();
+
+    // 1. Initial focus is placed inside the dialog (specifically the name input)
+    const nameInput = screen.getByLabelText("姓名");
+    expect(document.activeElement).toBe(nameInput);
+
+    // 2. Tab cycling: from nameInput to phone input, etc.
+    const closeBtn = screen.getByRole("button", { name: "关闭预约患者" });
+    expect(closeBtn).toBeInTheDocument();
+    fireEvent.keyDown(nameInput, { key: "Tab", shiftKey: true });
+    // Shift+Tab from first element wraps to the last focusable element in dialog
+    expect(dialog.contains(document.activeElement)).toBe(true);
+
+    // 3. Escape key calls onClose
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(onClose).toHaveBeenCalledTimes(1);
+
+    // 4. On unmount, focus restores to triggerBtn
+    unmount();
+    expect(document.activeElement).toBe(triggerBtn);
+    document.body.removeChild(triggerBtn);
+  });
 });

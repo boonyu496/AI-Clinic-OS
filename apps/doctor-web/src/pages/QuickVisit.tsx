@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@ai-clinic/ui";
+import { useFocusTrap } from "../useFocusTrap";
 import {
   confirmPatient,
   registerPatient,
@@ -35,15 +36,10 @@ export function QuickVisit({
   const [error, setError] = useState<string>();
   const idempotencyKeys = useRef(new Map<string, string>());
 
-  useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        onClose();
-      }
-    }
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [onClose]);
+  const dialogRef = useFocusTrap<HTMLDivElement>({
+    onEscape: onClose,
+    initialFocusSelector: "input[name='name']",
+  });
 
   async function findPatients(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -153,7 +149,9 @@ export function QuickVisit({
       aria-labelledby="quick-visit-title"
       aria-modal="true"
       className="dialog-backdrop dialog-backdrop--drawer"
+      ref={dialogRef}
       role="dialog"
+      tabIndex={-1}
     >
       <section className="quick-visit-dialog">
         <header className="dialog-header">

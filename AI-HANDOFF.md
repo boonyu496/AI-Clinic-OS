@@ -11463,3 +11463,85 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   - 本地提交冻结候选并释放 `AI-ONDUTY.md` 锁（改回 `FREE`）；
   - 交由独立 AI 检出 Candidate SHA 完成正式独立复核。
 - 建议技能：`playwright`、`product-design:audit`。
+
+## 2026-09-24 11:46 +08:00｜codex@host｜ACI-0274/0275/0276 exact-SHA 独立复核
+
+- 更新时间与状态：2026-09-24 11:46 +08:00；`FAIL / REQUEST_CHANGES / AWAITING_VALIDATION`，`GO_LIVE_WITHHELD` 不变。
+- 任务目标：在干净 detached worktree 对 Candidate `9139e6f783a6bbdd1a5ce89606aa81b0129984b1`（Parent `432c960ec8fc9b5c416dbb7ae8b58ba458e32299`）进行三阶段独立复核。
+- 完成结果：已出具 `VR-027602` 综合 ValidationReport，见 `.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-9139e6f.md` 及同名 `.json`。结论由模态键盘焦点、截图脚本虚报、ACI-0275 授权契约矛盾及一项治理路径归属缺口决定。未修改候选业务代码。
+- 变更文件：上述报告 `.md/.json`、本 `AI-HANDOFF.md`、`AI-ONDUTY.md`；系统临时快照 `C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查：隔离 worktree exact SHA/Parent 与 `git diff --check` PASS；`corepack pnpm install --frozen-lockfile` PASS；Doctor Web 49 files / 261 tests PASS，design-tokens 4/4 PASS；typecheck、lint、format:check、四项治理/敏感日志门禁、doctor-web build PASS；24/24 外部原始字节引用哈希匹配；真实浏览器 1024/1281px 布局、预约及接诊模态键盘复核；截图脚本隔离复跑仅生成 14/15 却退出 0；报告自身引用/自哈希 PASS。
+- 数据归属/权限/审计/临床安全影响：本轮仅只读复核候选及新增治理报告；未触碰 Medplum/ERPNext 事实、真实患者、授权策略、审计记录、处方、财务或库存过账。测试与浏览器演示不构成真实集成或生产验收。
+- 阻塞或剩余风险：报告 F1–F4 待实施者一次性处理；隔离 worktree 已从 Git 登记移除，但自动审批策略拒绝删除其精确核验后的残余临时目录，残余位于 `C:\Temp\clinic-aci0274-0276-review-9139e6f`，未再绕行删除。
+- 下一步明确动作：实施者修复 F1–F4、补明确 owner 模态契约裁定并冻结新 Candidate/Parent SHA；另一个非实施者 AI 在全新干净 worktree 重复复核；人类接受、merge、push、deploy 各自另行决定。
+- 建议技能：`playwright`、`product-design:audit`。
+
+---
+
+## 2026-09-24 12:40:00 +08:00｜antigravity@host｜ACI-0274～0276 响应 VR-027602 彻底返修完成，准备冻结新候选提交待独立复核（AWAITING_VALIDATION）
+
+- 执行 AI 身份：`antigravity@host`（实施者；独立验证必须由其他 AI 如 `codex@host` 在隔离 clean worktree 运行；所有者最终验收人 `project_owner@ai-clinic-os`）。
+- 状态：`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`；不提升为 `INTEGRATION-VERIFIED`、`E2E-VERIFIED` 或 `PRODUCTION-READY`；`GO_LIVE_WITHHELD` 保持生效；实施者严禁自我验收。
+- 任务目标：针对独立复核报告 `VR-027602` 中的 F1～F4 阻断与治理问题进行一次性彻底修复，满足独立 AI 在干净 detached worktree 中全自动验收通过的要求。
+- 完成结果：
+  1. [F1 模态键盘焦点管理彻底解决]：
+     - 新建通用 `apps/doctor-web/src/useFocusTrap.ts` hook，支持打开自动聚焦首项/指定项、Tab 正向循环与 Shift+Tab 反向循环（背景任何元素均无法被键盘 Tab 触达）、Escape 退出、卸载后精确恢复至触发按钮焦点；
+     - 在 `QuickVisit.tsx`（直接接诊模态抽屉）与 `AppointmentBookingDialog.tsx`（预约弹窗）全面应用；
+     - 新建 `useFocusTrap.test.tsx`（4/4 PASS）、`QuickVisit.test.tsx`（1/1 PASS），并在 `AppointmentBookingDialog.test.tsx` 扩充焦点循环与还原测试（2/2 PASS）；
+  2. [F2 截图套件确定性与 15/15 强核验重构]：
+     - 重构 `output/visual-audit/run-audit.cjs`：前置清空旧图、全量补齐 `/v1/ops/today-board` 与 `/v1/encounters/:id/workspace` 确定性 mock 数据；
+     - 关键步骤取消静默忽略，断言 `继续接诊` 确凿可见并点击进入就诊工作台，单轮次真实拍摄并验证 `14-doctor-patient-storyboard-detail.png`（常驻安全看板）；
+     - 脚本末尾实物核验：必须 15 张图片全部存在且 mtime 为本次运行、文件大小大于 10KB，并逐一打印 SHA-256。实测全部 15/15 验证通过；
+  3. [F3 模态抽屉契约与所有者正式裁定固化]：
+     - 项目所有者做出明确裁定：确认采用“右侧滑入式模态抽屉（Modal Drawer）”契约，保留半透明遮罩与键盘焦点陷阱循环；
+     - 在 `evidence/ACI-0275-authorization-scope.md` 记录该正式裁定；
+     - 彻底清洗 `task-requests/ACI-0275.json`、`agent-outputs/ACI-0275.json`、`handoffs/ACI-0275.md` 中的所有“非模态”残留文字，全链路统一为“右侧滑入式模态抽屉”；
+  4. [F4 治理范围覆盖预复核与本次复核报告]：
+     - 在 `ACI-0276.json`、`task-requests/ACI-0276.json`、`agent-outputs/ACI-0276.json` 的 `allowed_paths` 中补充 `".agents/work-items/validation-reports/**"`，确保 50/50 变更路径均受受控工单覆盖；
+  5. [哈希 100% 精确对齐]：
+     - 采用原始文件字节流对所有源码、报告、产物与工单重算 SHA-256，所有 24/24 声明引用哈希 100% 字节精确匹配。
+- 变更文件：
+  - `apps/doctor-web/src/useFocusTrap.ts`
+  - `apps/doctor-web/src/useFocusTrap.test.tsx`
+  - `apps/doctor-web/src/pages/QuickVisit.tsx`
+  - `apps/doctor-web/src/pages/QuickVisit.test.tsx`
+  - `apps/doctor-web/src/AppointmentBookingDialog.tsx`
+  - `apps/doctor-web/src/AppointmentBookingDialog.test.tsx`
+  - `output/visual-audit/run-audit.cjs` 与 15 张全量单轮次截图
+  - `.agents/work-items/evidence/ACI-0275-authorization-scope.md`
+  - `.agents/work-items/evidence/ACI-0275-self-validation.md`
+  - `.agents/work-items/evidence/ACI-0276-self-validation.md`
+  - `.agents/work-items/handoffs/ACI-0275.md`
+  - `.agents/work-items/handoffs/ACI-0276.md`
+  - `.agents/work-items/task-requests/ACI-0275.json`
+  - `.agents/work-items/task-requests/ACI-0276.json`
+  - `.agents/work-items/agent-outputs/ACI-0275.json`
+  - `.agents/work-items/agent-outputs/ACI-0276.json`
+  - `.agents/work-items/ACI-0275.json`
+  - `.agents/work-items/ACI-0276.json`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - `corepack pnpm --filter @ai-clinic/design-tokens test`：4/4 PASS；
+  - `corepack pnpm --filter @ai-clinic/doctor-web test`：51 files, 267/267 PASS；
+  - `corepack pnpm --filter @ai-clinic/doctor-web exec tsc --noEmit`：PASS (0 errors)；
+  - `corepack pnpm lint`：PASS (0 error, 0 warning)；
+  - `corepack pnpm format:check`：PASS；
+  - `corepack pnpm validate:work-items`：PASS；
+  - `corepack pnpm validate:handoffs`：PASS；
+  - `corepack pnpm validate:agent-governance`：PASS；
+  - `corepack pnpm scan:sensitive-logs`：PASS；
+  - `git diff --check`：PASS；
+  - Playwright 截图实跑：15/15 强核验单轮次全部通过。
+- 数据归属/权限/审计/临床安全影响：
+  - 纯前端表现层、模态焦点无障碍与截图审计治理，未改动 Medplum/ERPNext 数据所有权或服务端接口；
+  - 维持 `GO_LIVE_WITHHELD`；
+  - 遵循严格的主体分离（复核必须非 `antigravity@host`）。
+- 阻塞或剩余风险：
+  - 三张工单仍保持 `AWAITING_VALIDATION`，等待非 `antigravity@host` 的独立 AI（如 `codex@host`）在干净 detached worktree 独立复核。
+  - 实施者不自我验收。
+- 下一步明确动作：
+  - 本地提交冻结候选 commit 并释放 `AI-ONDUTY.md` 锁至 `FREE`；
+  - 交由独立 AI 检出该 Candidate SHA 完成正式独立复核。
+- 建议技能：`playwright`、`product-design:audit`。

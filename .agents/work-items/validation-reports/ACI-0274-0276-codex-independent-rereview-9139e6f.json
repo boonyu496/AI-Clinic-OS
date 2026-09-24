@@ -1,0 +1,149 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027602",
+  "work_item_id": "ACI-0276",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "9139e6f783a6bbdd1a5ce89606aa81b0129984b1 (parent 432c960ec8fc9b5c416dbb7ae8b58ba458e32299; combined ACI-0274/0275/0276)",
+  "commands": [
+    "exact detached SHA / parent / git diff --check",
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm --filter @ai-clinic/doctor-web test (49 files / 261 tests)",
+    "corepack pnpm --filter @ai-clinic/design-tokens test (4/4)",
+    "corepack pnpm typecheck",
+    "corepack pnpm lint",
+    "corepack pnpm format:check",
+    "corepack pnpm validate:agent-governance / validate:work-items / validate:handoffs / scan:sensitive-logs",
+    "corepack pnpm --filter @ai-clinic/doctor-web build",
+    "independent raw-byte reference hashes (24/24)",
+    "isolated browser modal keyboard focus and screenshot audit probe",
+    "real OIDC / Medplum / ERPNext integration or production E2E"
+  ],
+  "results": [
+    {
+      "command": "exact detached SHA / parent / git diff --check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-9139e6f.md",
+        "integrity_sha256": "3b26dd5b03b68ae7d8bae01ec8c438ae00f2d8f22fdae97df0afe26f7750a087"
+      }
+    },
+    {
+      "command": "corepack pnpm install --frozen-lockfile",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-9139e6f.md",
+        "integrity_sha256": "3b26dd5b03b68ae7d8bae01ec8c438ae00f2d8f22fdae97df0afe26f7750a087"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web test (49 files / 261 tests)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-9139e6f.md",
+        "integrity_sha256": "3b26dd5b03b68ae7d8bae01ec8c438ae00f2d8f22fdae97df0afe26f7750a087"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/design-tokens test (4/4)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-9139e6f.md",
+        "integrity_sha256": "3b26dd5b03b68ae7d8bae01ec8c438ae00f2d8f22fdae97df0afe26f7750a087"
+      }
+    },
+    {
+      "command": "corepack pnpm typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-9139e6f.md",
+        "integrity_sha256": "3b26dd5b03b68ae7d8bae01ec8c438ae00f2d8f22fdae97df0afe26f7750a087"
+      }
+    },
+    {
+      "command": "corepack pnpm lint",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-9139e6f.md",
+        "integrity_sha256": "3b26dd5b03b68ae7d8bae01ec8c438ae00f2d8f22fdae97df0afe26f7750a087"
+      }
+    },
+    {
+      "command": "corepack pnpm format:check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-9139e6f.md",
+        "integrity_sha256": "3b26dd5b03b68ae7d8bae01ec8c438ae00f2d8f22fdae97df0afe26f7750a087"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:agent-governance / validate:work-items / validate:handoffs / scan:sensitive-logs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-9139e6f.md",
+        "integrity_sha256": "3b26dd5b03b68ae7d8bae01ec8c438ae00f2d8f22fdae97df0afe26f7750a087"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web build",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-9139e6f.md",
+        "integrity_sha256": "3b26dd5b03b68ae7d8bae01ec8c438ae00f2d8f22fdae97df0afe26f7750a087"
+      }
+    },
+    {
+      "command": "independent raw-byte reference hashes (24/24)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-9139e6f.md",
+        "integrity_sha256": "3b26dd5b03b68ae7d8bae01ec8c438ae00f2d8f22fdae97df0afe26f7750a087"
+      }
+    },
+    {
+      "command": "isolated browser modal keyboard focus and screenshot audit probe",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-9139e6f.md",
+        "integrity_sha256": "3b26dd5b03b68ae7d8bae01ec8c438ae00f2d8f22fdae97df0afe26f7750a087"
+      }
+    },
+    {
+      "command": "real OIDC / Medplum / ERPNext integration or production E2E",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-9139e6f.md",
+        "integrity_sha256": "3b26dd5b03b68ae7d8bae01ec8c438ae00f2d8f22fdae97df0afe26f7750a087"
+      }
+    }
+  ],
+  "coverage": [
+    "ACI-0274/0275/0276 exact SHA and 50 changed paths",
+    "Doctor Web unit tests, static checks and build",
+    "15 committed screenshots and independent 14/15 browser recapture probe",
+    "Quick Visit and appointment modal keyboard behavior",
+    "Three WorkItem governance reference chains"
+  ],
+  "unverified_items": [
+    "Real OIDC, Medplum, ERPNext, PostgreSQL and patient data",
+    "Full clinical E2E, production host and go-live gates",
+    "Storyboard screenshot in independent recapture",
+    "Owner approval of modal contract given contradictory non-modal records"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0274-0276-codex-independent-rereview-9139e6f.md",
+      "integrity_sha256": "3b26dd5b03b68ae7d8bae01ec8c438ae00f2d8f22fdae97df0afe26f7750a087"
+    }
+  ],
+  "integrity_sha256": "2ee9abddca58333f78e46ebd692223272b1a17627bac9a9d4233fa617a0ad53f"
+}

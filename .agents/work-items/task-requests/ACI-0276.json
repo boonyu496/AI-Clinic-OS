@@ -77,7 +77,11 @@
     ".agents/work-items/handoffs/HANDOFF-INDEX.md",
     "AI-ONDUTY.md",
     "AI-HANDOFF.md",
-    "C:/Temp/ai-clinic-os-handoff.md"
+    "C:/Temp/ai-clinic-os-handoff.md",
+    "apps/doctor-web/src/useFocusTrap.ts",
+    "apps/doctor-web/src/useFocusTrap.test.tsx",
+    "apps/doctor-web/src/pages/QuickVisit.test.tsx",
+    ".agents/work-items/validation-reports/**"
   ],
   "forbidden_actions": [
     "不得修改临床业务与安全规则",
@@ -100,12 +104,12 @@
     "Real browser screenshots in output/visual-audit/"
   ],
   "acceptance_criteria": [
-    "doctor-web 单元/无障碍测试全数通过（256/256）",
+    "doctor-web 单元/无障碍测试全数通过（267/267）",
     "design-tokens 单元测试全数通过（4/4）",
     "F-06 冗余清洗完成，护士端与收费发药页无重复提示/按钮",
     "全局 StatusBadge 呈现 Jane 半透明胶囊质感",
     "所有治理与静态检查通过"
   ],
   "fallback": "Revert component deduplication and CSS rules to previous state if regressions occur.",
-  "integrity_sha256": "d5bce1b33c6ccba5b7ccb531dbcedbcc419b16c83e546a6ec6dbbc626ddeadcb"
+  "integrity_sha256": "dacfc476cb5b32438f621e72d6ec3fd1ca4c07cf656030efccddef52d1a917fa"
 }

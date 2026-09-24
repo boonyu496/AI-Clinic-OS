@@ -37,7 +37,11 @@
     ".agents/work-items/handoffs/HANDOFF-INDEX.md",
     "AI-ONDUTY.md",
     "AI-HANDOFF.md",
-    "C:/Temp/ai-clinic-os-handoff.md"
+    "C:/Temp/ai-clinic-os-handoff.md",
+    "apps/doctor-web/src/useFocusTrap.ts",
+    "apps/doctor-web/src/useFocusTrap.test.tsx",
+    "apps/doctor-web/src/pages/QuickVisit.test.tsx",
+    ".agents/work-items/validation-reports/**"
   ],
   "forbidden_actions": [
     "不得修改临床业务与安全规则",
@@ -45,7 +49,7 @@
     "不得实施者自我最终验收、push 或 deploy"
   ],
   "acceptance_criteria": [
-    "doctor-web 单元/无障碍测试全数通过（261/261）",
+    "doctor-web 单元/无障碍测试全数通过（267/267）",
     "design-tokens 单元测试全数通过（4/4）",
     "F-06 冗余清洗完成，护士端与收费发药页无重复提示/按钮，回归测试全数通过",
     "全局 StatusBadge 呈现 Jane 半透明胶囊质感",
@@ -56,12 +60,12 @@
   "validation_principal": "reviewer.independent",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0276.json",
-    "integrity_sha256": "32e69e752cc7c7595c34192e03d3bf604d58d5b8f9cd11ee0d30de989f4fec14"
+    "integrity_sha256": "64828fc11099d8ca442d0edc84669b6be6d55e8a5ae83ffb3482b752e7bfe588"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0276.json",
-    "integrity_sha256": "cb2a0d26bad9f3a62f60a002ca28b0a50da5b5f4d9ab7d71e27401135b84b942"
+    "integrity_sha256": "c7817e46f7df80123dfc0aaf7ebc5097bf6dfa3ceb5f3e3d886dca4cddab8a72"
   },
   "notes": "Owner authorized Phase 3 implementation. Candidate implemented and self-validated; ready for comprehensive review together with Phase 1 & 2.",
-  "integrity_sha256": "c604a3f23d8c3523e72d511aeeb81f4157943792f0b59d720ca5f7a72384d97a"
+  "integrity_sha256": "cce5ea3f02414b97d1f6f5a06bbd2db32ff21255b386145baf41f419a93a6fee"
 }

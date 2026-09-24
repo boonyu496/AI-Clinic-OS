@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@ai-clinic/ui";
+import { useFocusTrap } from "./useFocusTrap";
 import {
   confirmPatient,
   createAppointment,
@@ -40,13 +41,10 @@ export function AppointmentBookingDialog({
   const [booked, setBooked] = useState<AppointmentSummary>();
   const keys = useRef(new Map<string, string>());
 
-  useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") onClose();
-    }
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [onClose]);
+  const dialogRef = useFocusTrap<HTMLDivElement>({
+    onEscape: onClose,
+    initialFocusSelector: "input[name='name']",
+  });
 
   async function findPatients(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -118,7 +116,9 @@ export function AppointmentBookingDialog({
       aria-labelledby="appointment-booking-title"
       aria-modal="true"
       className="dialog-backdrop"
+      ref={dialogRef}
       role="dialog"
+      tabIndex={-1}
     >
       <section className="appointment-booking-dialog dialog-card">
         <header className="dialog-header">
@@ -157,6 +157,7 @@ export function AppointmentBookingDialog({
                 姓名
                 <input
                   autoComplete="off"
+                  name="name"
                   onChange={(event) => setName(event.target.value)}
                   value={name}
                 />

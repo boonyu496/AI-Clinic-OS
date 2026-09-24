@@ -34,7 +34,7 @@
     {
       "kind": "test",
       "uri": "repo://.agents/work-items/evidence/ACI-0276-self-validation.md",
-      "integrity_sha256": "7916e4e892eea4342da7d2c92c368e6ec0e99a12cf004aaa03cd35e07acfb795",
+      "integrity_sha256": "e76f0a34975ddaede146c5fa75efe5d05803836270a3c75a6b1688372d4319f4",
       "classification": "NO_PATIENT_DATA"
     }
   ],
@@ -54,7 +54,7 @@
     ]
   },
   "claim_status": "IMPLEMENTED_CANDIDATE",
-  "summary": "完成旗舰诊疗座舱第 3 阶段：护士端工作台与收费发药页信息重塑与去重清洗（F-06彻底修复），补充护士端专用卡片与唯一收费免责说明定向回归测试，全局 StatusBadge 升级为 Jane App 半透明彩色胶囊体系，护士卡片与收费发药步骤条现代化，融入 TypeSafe Jev System One 微视觉。261 项测试与 15 张真实浏览器截图全数通过。",
+  "summary": "完成旗舰诊疗座舱第 3 阶段：护士端与收费发药页信息重塑、去重清洗与 Jev 深入微视觉，并针对复核报告完成截图确定性生成核验（15/15）与治理范围全覆盖。全部 267 项测试及 15 张真实截图实跑通过。",
   "artifacts": [
     {
       "kind": "source",
@@ -149,5 +149,5 @@
     },
     "independent_attested": true
   },
-  "integrity_sha256": "7b6dfc3bc38839e4c4fcc76cd907d3fb4adb9ca2db5e28392f0c07319de7460d"
+  "integrity_sha256": "aa4551dada585a4fcfa162fb3be56cf8481d3160da10410ae972ce267bbd2d85"
 }
