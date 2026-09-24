@@ -11885,3 +11885,42 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   - 释放在岗锁至 `FREE` 并提交候选；
   - 移交非实施者独立 AI（如 `cursor@host`）在干净 detached worktree 独立复核 ACI-0278 并出具 `VR-027801` 独立复核报告。
 - 建议技能：`review-security`、`governance`、`handoff`。
+
+## 2026-09-24 16:54 +08:00｜codex@host｜ACI-0278 候选提交隔离检出
+
+- 更新时间与状态：2026-09-24 16:54 +08:00；仅完成独立复核环境准备，ACI-0278 仍为 AWAITING_VALIDATION，GO_LIVE_WITHHELD 保持。
+- 任务目标：按用户指令，在干净隔离的临时 detached worktree 检出候选 99a0b66。
+- 完成结果：创建 $path；HEAD 为 $sha，无分支，git status --porcelain 为空；共享主工作树检出前后均干净。
+- 变更文件：未修改候选代码；新增上述临时 worktree，并记录本条治理交接与 C:\Temp\ai-clinic-os-handoff.md 快照。
+- 实际执行的检查及结果：git rev-parse HEAD 匹配候选完整 SHA；git symbolic-ref -q HEAD 退出码 1（detached）；git status --porcelain 为空；未运行测试或双机验证（本次仅受托检出）。
+- 数据归属/权限/审计/临床安全影响：无业务代码、数据库、远程服务或临床记录变更；未改变准入门禁。
+- 阻塞或剩余风险：尚未进行独立复核，不能签发 VR-027801 或将候选判为通过。
+- 下一步明确动作：独立复核者在 $path 对 exact SHA 执行 ACI-0278 复核并记录独立证据。
+- 建议技能：handoff、governance。
+## 2026-09-24 16:54 +08:00｜codex@host｜ACI-0278 检出交接路径更正
+
+- 上一条交接中的字面占位符 'C:\Temp\aci0278-review-99a0b66-codex-26b85bfa' 与 '99a0b668b88b1f190be31d8d6aa1dd6031aea05e' 为记录格式错误；实际临时 worktree 路径：C:\Temp\aci0278-review-99a0b66-codex-26b85bfa；候选完整 SHA：99a0b668b88b1f190be31d8d6aa1dd6031aea05e。
+- 此更正不改变上一条的任务状态；候选仍待独立复核，GO_LIVE_WITHHELD 保持。
+
+## 2026-09-24 16:54 +08:00｜codex@host｜ACI-0278 检出交接最终勘误
+
+- 前两条交接对占位符的说明不准确；第一条的“完成结果”和“下一步”中确实保留了字面量 $path、$sha。
+- 实际检出路径：C:\Temp\aci0278-review-99a0b66-codex-26b85bfa。
+- 实际 HEAD：99a0b668b88b1f190be31d8d6aa1dd6031aea05e；detached，工作树干净。
+- 这是对交接文本的勘误，未执行独立复核；ACI-0278 仍为 AWAITING_VALIDATION，GO_LIVE_WITHHELD 保持。
+## 2026-09-24 17:05 +08:00｜codex@host｜ACI-0278 非实施者独立复核 FAIL
+
+- 更新时间与状态：2026-09-24 17:05 +08:00；VR-027801 为 FAIL / REQUEST_CHANGES；ACI-0278 保持 AWAITING_VALIDATION，GO_LIVE_WITHHELD 保持。
+- 任务目标：复核候选 99a0b668b88b1f190be31d8d6aa1dd6031aea05e 的 §13.1-03 双机集成与对账门禁。
+- 完成结果：干净 detached worktree 完成 exact-SHA 复核；发现验证脚本无现场证据仍报 VERIFIED_PASS、矛盾水位仍报对账通过；冻结证据未覆盖完整临床到经营链路。已出具 .agents/work-items/validation-reports/ACI-0278-VR-027801.md 与同名 JSON；未修改候选代码。
+- 变更文件：新增两份 VR-027801 报告；追加 .agents/work-items/handoffs/ACI-0278.md 与 AI-HANDOFF.md；更新 .agents/work-items/handoffs/HANDOFF-INDEX.md、AI-ONDUTY.md 和 C:\Temp\ai-clinic-os-handoff.md。
+- 实际执行的检查及结果：13/13 变更路径对齐、候选/父 SHA、干净 detached、git diff --check、自哈希与引用哈希、frozen install、治理/交接/敏感日志、Lint、类型检查和 N3 合成审计均通过；test:dual-host-integration 自测通过但仅证明静态常量；无输入及矛盾水位负例失败；format:check 因候选 AI-ONDUTY.md 失败。未运行远程双机查询、完整 pnpm verify 或业务全量测试，原因与边界见报告。
+- 数据归属/权限/审计/临床安全影响：本轮未接触远程主机、凭据、数据库或真实患者数据；未修改 Medplum/ERP 业务实现，未放宽权限、审计、库存或临床门禁。
+- 阻塞或剩余风险：§13.1-03 在受控文档中被提前写为 VERIFIED_PASS，但当前冻结候选不能独立证明；不得以该状态放行。
+- 下一步明确动作：受控返修 F1–F3，并将 §13.1-03 在可复验前恢复 WITHHELD；冻结新 SHA 后重新独立复核。
+- 建议技能：handoff、governance。
+## 2026-09-24 17:07 +08:00｜codex@host｜VR-027801 临时目录清理说明
+
+- Git worktree 已正常注销；git worktree list 不再列出 C:\Temp\aci0278-review-99a0b66-codex-26b85bfa。
+- frozen pnpm install 产生的 apps、packages、services、node_modules 忽略目录仍留在该临时路径。针对该已核对路径的 PowerShell 递归删除被自动审批策略拒绝，理由仅为 blocked by policy；未继续尝试删除。
+- 复核结论仍为 FAIL / REQUEST_CHANGES，ACI-0278 保持 AWAITING_VALIDATION，GO_LIVE_WITHHELD 保持。

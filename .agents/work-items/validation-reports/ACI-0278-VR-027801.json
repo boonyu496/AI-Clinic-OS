@@ -1,0 +1,134 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027801",
+  "work_item_id": "ACI-0278",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "99a0b668b88b1f190be31d8d6aa1dd6031aea05e",
+  "commands": [
+    "git rev-parse HEAD; git rev-parse HEAD^; git status --porcelain=v1; git diff --check HEAD^..HEAD",
+    "Compare git diff --name-only HEAD^..HEAD with AgentOutput.changed_paths; verify WorkItem, TaskRequest, AgentOutput self-hashes and referenced byte hashes",
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm test:dual-host-integration",
+    "node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs (without liveEvidence)",
+    "generateVerificationReport with contradictory 999->0 invoice and 0->999 stock watermarks",
+    "corepack pnpm validate:agent-governance; corepack pnpm validate:work-items; corepack pnpm validate:handoffs",
+    "corepack pnpm scan:sensitive-logs; corepack pnpm lint; corepack pnpm typecheck",
+    "node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs",
+    "corepack pnpm format:check"
+  ],
+  "results": [
+    {
+      "command": "git rev-parse HEAD; git rev-parse HEAD^; git status --porcelain=v1; git diff --check HEAD^..HEAD",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027801.md",
+        "integrity_sha256": "7b60d1e6ce3178c5567c3dd211bdf1bb2d743c6056e00198c8ca4b3bbb6d7661"
+      }
+    },
+    {
+      "command": "Compare git diff --name-only HEAD^..HEAD with AgentOutput.changed_paths; verify WorkItem, TaskRequest, AgentOutput self-hashes and referenced byte hashes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027801.md",
+        "integrity_sha256": "7b60d1e6ce3178c5567c3dd211bdf1bb2d743c6056e00198c8ca4b3bbb6d7661"
+      }
+    },
+    {
+      "command": "corepack pnpm install --frozen-lockfile",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027801.md",
+        "integrity_sha256": "7b60d1e6ce3178c5567c3dd211bdf1bb2d743c6056e00198c8ca4b3bbb6d7661"
+      }
+    },
+    {
+      "command": "corepack pnpm test:dual-host-integration",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027801.md",
+        "integrity_sha256": "7b60d1e6ce3178c5567c3dd211bdf1bb2d743c6056e00198c8ca4b3bbb6d7661"
+      }
+    },
+    {
+      "command": "node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs (without liveEvidence)",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027801.md",
+        "integrity_sha256": "7b60d1e6ce3178c5567c3dd211bdf1bb2d743c6056e00198c8ca4b3bbb6d7661"
+      }
+    },
+    {
+      "command": "generateVerificationReport with contradictory 999->0 invoice and 0->999 stock watermarks",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027801.md",
+        "integrity_sha256": "7b60d1e6ce3178c5567c3dd211bdf1bb2d743c6056e00198c8ca4b3bbb6d7661"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:agent-governance; corepack pnpm validate:work-items; corepack pnpm validate:handoffs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027801.md",
+        "integrity_sha256": "7b60d1e6ce3178c5567c3dd211bdf1bb2d743c6056e00198c8ca4b3bbb6d7661"
+      }
+    },
+    {
+      "command": "corepack pnpm scan:sensitive-logs; corepack pnpm lint; corepack pnpm typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027801.md",
+        "integrity_sha256": "7b60d1e6ce3178c5567c3dd211bdf1bb2d743c6056e00198c8ca4b3bbb6d7661"
+      }
+    },
+    {
+      "command": "node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027801.md",
+        "integrity_sha256": "7b60d1e6ce3178c5567c3dd211bdf1bb2d743c6056e00198c8ca4b3bbb6d7661"
+      }
+    },
+    {
+      "command": "corepack pnpm format:check",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027801.md",
+        "integrity_sha256": "7b60d1e6ce3178c5567c3dd211bdf1bb2d743c6056e00198c8ca4b3bbb6d7661"
+      }
+    }
+  ],
+  "coverage": [
+    "Exact candidate and parent SHA, 13 changed paths, clean detached worktree",
+    "Governance self-hashes and referenced evidence file byte hashes",
+    "Dual-host verifier no-input and contradictory-watermark negative probes",
+    "Synthetic N3 audit, work-item governance, sensitive-log, lint, typecheck, and formatting gates"
+  ],
+  "unverified_items": [
+    "No independent read-only Medplum/Integration/ERP runtime receipts for the complete clinical-to-operational workflow",
+    "No reproducible remote host or database reconciliation and no live write execution in this review",
+    "Full pnpm verify and unrelated domain tests not run because blocking negative probes already failed",
+    "GO_LIVE_WITHHELD remains in force; §13.1-03 lacks independent acceptance evidence"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027801.md",
+      "integrity_sha256": "7b60d1e6ce3178c5567c3dd211bdf1bb2d743c6056e00198c8ca4b3bbb6d7661"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
+      "integrity_sha256": "6f0229235a6fff703af68f35b8f966e21adf4036ec2e1af723331a4ee9622ddc"
+    }
+  ],
+  "integrity_sha256": "11db60a89404790f2d2943bf9f503929a244dec6590867c4d0a4802ca89f2e7e"
+}

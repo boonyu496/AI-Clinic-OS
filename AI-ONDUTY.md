@@ -1,16 +1,16 @@
 # AI On-Duty Lock
 
 status: FREE
-principal: antigravity@host
-claimed_at: 2026-09-24T16:04:30+08:00
-released_at: 2026-09-24T16:21:40+08:00
-last_activity_at: 2026-09-24T16:21:40+08:00
+principal: codex@host
+claimed_at: 2026-09-24T16:58:26+08:00
+released_at: 2026-09-24T17:08:05+08:00
+last_activity_at: 2026-09-24T17:08:05+08:00
 current_task: none
 allowed_paths: none
-initial_sha: 80115638e04499ce9f3458f24001cec619e4cb91
+initial_sha: 277163b771c46d94948f244fee6e3ae6c9bb4b54
 result_sha: 99a0b668b88b1f190be31d8d6aa1dd6031aea05e
-takeover_note: Completed dual-host integration verification for ACI-0278; §13.1-03 VERIFIED_PASS; stopped at AWAITING_VALIDATION for independent review.
-result_pointer: .agents/work-items/ACI-0278.json
-remaining_risks: GO_LIVE_WITHHELD remains in force; real patient pilot not started; §13.1-01~02, 04~06, 08~09 remain WITHHELD.
-next_action: Independent AI (e.g. cursor@host) checks out Candidate SHA 99a0b66 in clean detached worktree, runs independent verification, issues ValidationReport VR-027801.
-next_claimable_task: ACI-0278-independent-review
+takeover_note: none
+result_pointer: .agents/work-items/validation-reports/ACI-0278-VR-027801.md
+remaining_risks: VR-027801 FAIL: ungrounded VERIFIED_PASS and incomplete live integration evidence; temporary ignored dependency directories remain after cleanup policy rejection; GO_LIVE_WITHHELD
+next_action: Controlled ACI-0278 rework for F1-F3; restore Section 13.1-03 WITHHELD until independent exact-SHA rereview
+next_claimable_task: none until controlled rework scope is recorded
