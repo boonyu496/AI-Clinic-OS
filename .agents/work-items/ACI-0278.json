@@ -59,10 +59,10 @@
     "uri": "repo://.agents/work-items/task-requests/ACI-0278.json",
     "integrity_sha256": "0b60d859cde72d6efbd22e29cf01ab6cf1ebf3468e0093a9a50e93ae706c89f1"
   },
-  "notes": "Executed Round 10 controlled remediation responding to VR-027809 findings: (F1) Upgraded verify-dual-host-integration-reconciliation.mjs to fail closed on tampering of any of the 12 receipt files with byte SHA-256 and structural cross-reference checks, adding negative probes 25-29 (26 negative / 3 positive probes pass); (F2) Aligned idempotency keys to actual live execution key idemp-0278-356739-*, archived raw 409 failure-blocking receipts 08 and 09 with delta 0 / negativeStockPrevented / forgedBatchRejected audit invariants, and archived summary receipt 10 for all 5 same-operation replays; (G1) Corrected DocumentReference ID to 3ad37aeb-c3ff-4456-b232-1f9ca0c992a6 and dispense verification to SELF_DISPENSE_VERIFIED in evidence doc; synchronized governance hashes with exact 11 changed_paths. ACI-0278 strictly remains AWAITING_VALIDATION; §13.1-03 and pilot remain WITHHELD.",
+  "notes": "Executed Round 11 controlled remediation responding to VR-027810 findings: (F1) Executed over-deduction and forged-batch failure probes on an active (in-progress) synthetic encounter d6b60c30-38fa-4577-a162-ad7b0587efb5, capturing target domain error codes QUANTITY_EXCEEDS_REMAINING and BATCH_MISMATCH with zero negative stock and zero garbage records; (F2) Upgraded verify-dual-host-integration-reconciliation.mjs with strict business semantic checks on failure probes and replay keys, adding negative probes 30-32 (29 negative / 3 positive probes pass); archived complete 12-file raw receipt pack from live dual-host execution; synchronized governance hashes with exact 20 changed_paths. ACI-0278 strictly remains AWAITING_VALIDATION; §13.1-03 and pilot remain WITHHELD.",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0278.json",
-    "integrity_sha256": "3508570ab6ca01ee8271acaf1c1887804b43cb42825a3a23b4af76e5833b2867"
+    "integrity_sha256": "d6369baf4b43b83ae8edd608bf2259fb17639783b6a30a84d6645803c7a9e5fa"
   },
-  "integrity_sha256": "09b72fa732bacf434bdd254beae1774168dc37d9121e1421f7c58f9e17532678"
+  "integrity_sha256": "1ab1b707822434e732f568551fb38b3d0fe91540c9a862e9ee380b1df5a5e75e"
 }

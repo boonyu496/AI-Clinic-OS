@@ -1,17 +1,17 @@
 {
   "testScenario": "FORGED_BATCH_DEDUCTION_BLOCKED",
-  "correlationId": "corr-aci0278-live-563a5dd7",
-  "timestamp": "2026-09-24T15:35:38.905Z",
-  "encounterId": "fe24b304-f8ad-4347-b72e-102c46757425",
-  "idempotencyKey": "idemp-0278-356739-fail-forged",
+  "correlationId": "corr-aci0278-live-fe87c871",
+  "timestamp": "2026-09-24T16:57:36.464721+00:00",
+  "encounterId": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+  "idempotencyKey": "idemp-0278-3cc8f5-fail-forged",
   "request": {
     "method": "POST",
-    "path": "/v1/encounters/fe24b304-f8ad-4347-b72e-102c46757425/stock-postings",
+    "path": "/v1/encounters/d6b60c30-38fa-4577-a162-ad7b0587efb5/stock-postings",
     "headers": {
       "x-tenant-id": "CLN-PROD-001",
       "x-clinic-id": "CLN-MAIN-001",
-      "x-correlation-id": "corr-aci0278-live-563a5dd7",
-      "idempotency-key": "idemp-0278-356739-fail-forged"
+      "x-correlation-id": "corr-aci0278-live-fe87c871",
+      "idempotency-key": "idemp-0278-3cc8f5-fail-forged"
     },
     "body": {
       "operation": "DEDUCT",
@@ -25,8 +25,8 @@
           "actualBaseQuantity": "1",
           "fefoAllocationIdentity": {
             "sourceVersion": "erpnext-batch-read-v1",
-            "validUntil": "2026-09-24T15:35:32.934Z",
-            "asOfDate": "2026-09-24",
+            "validUntil": "2026-09-24T17:02:36.006Z",
+            "asOfDate": "2026-09-25",
             "batchId": "FORGED-BATCH",
             "batchNumber": "FORGED-BATCH",
             "warehouseCode": "Stores - CLN",
@@ -44,8 +44,10 @@
     "httpStatus": 409,
     "body": {
       "error": {
-        "code": "ENCOUNTER_NOT_ACTIVE",
-        "message": "Encounter is not in active state for stock mutations"
+        "code": "BATCH_MISMATCH",
+        "message": "过账批次与已核验批次不一致。",
+        "correlationId": "corr-aci0278-live-fe87c871",
+        "retryable": false
       }
     }
   },
@@ -53,8 +55,8 @@
     "warehouse": "Stores - CLN",
     "itemCode": "SYN-PARACETAMOL",
     "attemptedBatchId": "FORGED-BATCH",
-    "baselineBatchQty": 56,
-    "finalBatchQty": 56,
+    "baselineBatchQty": 55,
+    "finalBatchQty": 55,
     "delta": 0,
     "forgedBatchRejected": true,
     "zeroGarbageRecordsAsserted": true

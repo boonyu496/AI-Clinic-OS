@@ -1,43 +1,44 @@
 {
   "work_item_id": "ACI-0278",
-  "correlationId": "corr-aci0278-live-563a5dd7",
-  "timestamp": "2026-09-24T15:35:36.241198+00:00",
-  "files": {
-    "01-medplum-encounter.json": "ee83821633ce60bd46f101fae7e0f66caad4477366120265337ada1fa707d193",
-    "02-medplum-medication-request.json": "1dc6a214465f6f62673f9c087a741047dcfa19560b259e7d9070e2dce6ebbc81",
-    "03-medplum-medication-dispense.json": "7b86fbe816ae182f3aa4b602d7297c3827d1988868aa815626eab2ec1c06eda6",
-    "04-erpnext-sales-invoice.json": "25121bc7842139b5f874bc103592feccedce3a76ea7d513c38ed82f5609d52a7",
-    "05-erpnext-payment-entry.json": "da111f65e1ba45a1e8f4f69a85f2f7bca957f3875b0a3aa46b7e7ff73570474f",
-    "06-erpnext-stock-entry.json": "36bbb731bd3eab90ef3ba8eb3e95c5d02da78c1a24783af9210e6f375a160661",
-    "07-watermark-reconciliation.json": "73a1ed05b6638b13cfe054d5ed66b5235634f8aae75db5e4de292b9640cbf55b",
-    "08-failure-probe-over-deduction-blocked.json": "766e13e869a9c4c26c9a639b5509107e072f25937770fa616c8f8f473be8269a",
-    "09-failure-probe-forged-batch-blocked.json": "32486c07bdce1533e36789dbcbb912e88acade3dd6c4f038fca6d88e1b0105c8",
-    "10-idempotency-replay-summary.json": "15b8f48995ba26f90555dc210ea6793271efc257d311593c74735e7f4c56030a",
-    "medplum-document-reference.json": "0616430fc0b4cdcc8796e631529a4a562b5707c5a1f74eeb5b42fe081c2c8a47",
-    "integration-postgres-records.json": "a6ecae10812fd1d3c8cf42ccfb9941565f966f81b0a0de88126f2b7301644343"
+  "correlationId": "corr-aci0278-live-fe87c871",
+  "timestamp": "2026-09-24T16:57:34.667346+00:00",
+  "topology": {
+    "clinicalHost": "82.156.85.60",
+    "operationsHost": "154.8.237.187",
+    "sshTunnel": "127.0.0.1:8104 -> 154.8.237.187:8104 (PermitOpen: 127.0.0.1:8104)",
+    "networkBoundary": "All public HTTP ports closed (DROP/HTTP 000). Dedicated loopback/SSH tunnel only."
   },
-  "runtimeImageRevisions": {
+  "runningImages": {
     "clinicalIntegration": {
-      "image": "clinic-os/production-integration:8a94193048b9@sha256:58da48d316d9175b8594d83229654771f670a9b5eb83e2709944fac0ea958139",
-      "commitRevision": "8a94193048b9266bba3642a000167c147923b974"
+      "image": "clinic-os/production-integration:8a941930",
+      "digest": "sha256:58da48d316d9175b8594d83229654771f670a9b5eb83e2709944fac0ea958139",
+      "gitRevision": "8a94193048b9266bba3642a000167c147923b974"
     },
-    "operationsErpnext": {
-      "image": "clinic-os/production-erpnext-marley:60ee5e637adf@sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
-      "commitRevision": "60ee5e637adfff40fa403b32b14ad47c7767727c"
+    "operationsErpNext": {
+      "image": "clinic-os/production-erpnext:60ee5e63",
+      "digest": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+      "gitRevision": "60ee5e637adfff40fa403b32b14ad47c7767727c"
     }
   },
-  "additionalEvidence": {
-    "medplumDocumentReference": "medplum-document-reference.json",
-    "integrationPostgresRecords": "integration-postgres-records.json",
-    "overDeductionBlocked": "08-failure-probe-over-deduction-blocked.json",
-    "forgedBatchBlocked": "09-failure-probe-forged-batch-blocked.json",
-    "idempotencyReplays": "10-idempotency-replay-summary.json"
+  "files": {
+    "01-medplum-encounter.json": "e2b17e08db58af9937eeda914b19e1d1645de4f0f886922e72f1e7a4f7897f41",
+    "02-medplum-medication-request.json": "5e6a43f649c9148203c2bfd1ae85e6418f5976159ca9c8eb5315122a38d45fd2",
+    "03-medplum-medication-dispense.json": "98450819457b2536998a9547185e8a2061ad6b6e955ea12f03c64f346b994d6a",
+    "04-erpnext-sales-invoice.json": "ea3137969049d31a61ef4ad60f842a0143c6b698adf716b53924c25bc2987f94",
+    "05-erpnext-payment-entry.json": "37774076660064fa5318bee2c91cc2aa4d5b36046a88a7a24f67921bc4af7d73",
+    "06-erpnext-stock-entry.json": "cb8352aa2267016d50536c4a566315925ebc43a67a62d2e1992cb482302949e3",
+    "07-watermark-reconciliation.json": "2fc27ede60db19716b4e145cd57820a81e10fb17553f1e4adad15e2f8da5aaad",
+    "08-failure-probe-over-deduction-blocked.json": "2b51d0b4bcac87f02a15891ee8857ba55279cd993d7744f93d7c558ce03ad220",
+    "09-failure-probe-forged-batch-blocked.json": "a6887d5553a0fc39c680c2e44b74e85b59f9bc3263559e5b2263d511339feea6",
+    "10-idempotency-replay-summary.json": "2225e2a6c70905e9e1f673f02559b6126f9e2f7db6e852a255ec527c02793f14",
+    "medplum-document-reference.json": "9a871aa6c46a59940e762d9f9627a9cd52c4fff37fbb6795655368bf448a7bf3",
+    "integration-postgres-records.json": "78b4f5c33e1f80f8f4e5b837087e97eb70204b9d33a22bca3f288eb12e00140d"
   },
   "additionalEvidenceHashes": {
-    "medplum-document-reference.json": "0616430fc0b4cdcc8796e631529a4a562b5707c5a1f74eeb5b42fe081c2c8a47",
-    "integration-postgres-records.json": "a6ecae10812fd1d3c8cf42ccfb9941565f966f81b0a0de88126f2b7301644343",
-    "08-failure-probe-over-deduction-blocked.json": "766e13e869a9c4c26c9a639b5509107e072f25937770fa616c8f8f473be8269a",
-    "09-failure-probe-forged-batch-blocked.json": "32486c07bdce1533e36789dbcbb912e88acade3dd6c4f038fca6d88e1b0105c8",
-    "10-idempotency-replay-summary.json": "15b8f48995ba26f90555dc210ea6793271efc257d311593c74735e7f4c56030a"
+    "08-failure-probe-over-deduction-blocked.json": "2b51d0b4bcac87f02a15891ee8857ba55279cd993d7744f93d7c558ce03ad220",
+    "09-failure-probe-forged-batch-blocked.json": "a6887d5553a0fc39c680c2e44b74e85b59f9bc3263559e5b2263d511339feea6",
+    "10-idempotency-replay-summary.json": "2225e2a6c70905e9e1f673f02559b6126f9e2f7db6e852a255ec527c02793f14",
+    "medplum-document-reference.json": "9a871aa6c46a59940e762d9f9627a9cd52c4fff37fbb6795655368bf448a7bf3",
+    "integration-postgres-records.json": "78b4f5c33e1f80f8f4e5b837087e97eb70204b9d33a22bca3f288eb12e00140d"
   }
 }

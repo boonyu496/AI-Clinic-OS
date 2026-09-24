@@ -12429,3 +12429,67 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
 - 下一步：在新受控合成 active Encounter 中，分别用真实有效批次超额扣减、有效数量伪造批次，固定目标错误码、拒绝审计及前后只读水位；补五项同键回放原始响应并加入重算哈希后的语义负例。冻结新 SHA 交非实施者复核。不得据当前报告验收、合入、推送、部署或开放真实患者试点。
 - 建议技能：`handoff`。
 - 临时目录：Git 已注销 `C:\Temp\aci0278-review-c16ce13-codex`；frozen install 的忽略目录仍在。隔离负例副本 `C:\Temp\aci0278-review-c16ce13-adversarial` 保留，未递归清理。
+
+## 2026-09-25 01:15 +08:00 antigravity@host 第十一轮受控返修完成（响应 VR-027810 阻断项 F1/F2）
+
+- 状态：`AWAITING_VALIDATION`；§13.1-03 保持 `UNVERIFIED_REAL_INTEGRATION / WITHHELD`，整体 `GO_LIVE_WITHHELD` 严格保持不变。
+- 任务目标：针对性返修 VR-027810 阻断项：
+  1. F1：在活动状态就诊（`in-progress`）执行超额扣减与伪造批次探针，分别获得目标领域错误码与拒绝审计事实；
+  2. F2：离线验证器升级严格业务语义校验（错误码、批号、数量、重放前缀与 5 笔操作），并在自检中增加 Probe 30、31、32 对抗负例（重算清单哈希后篡改错误码或重放键必失败关闭，负例探针增至 29 项）。
+- 完成结果：
+  1. **F1 真实活动就诊实机闭环与目标错误码固定**：
+     - 在北京双机环境使用全新合成就诊 `Encounter/d6b60c30-38fa-4577-a162-ad7b0587efb5`（就诊活动期 `in-progress`、接诊医生会话绑定 `02490000-0000-4000-8000-000000000001`）执行闭环；
+     - 探针 08（超额扣减）：使用合法批次 `SYN-BATCH-20260920` 尝试扣减 `99999`，获得 HTTP 409 `QUANTITY_EXCEEDS_REMAINING`（"本次数量超过可发剩余，不能扣减。"），前后库存 55，delta = 0，防负库存生效；
+     - 探针 09（伪造批次）：使用伪造批次 `FORGED-BATCH` 尝试扣减 `1`，获得 HTTP 409 `BATCH_MISMATCH`（"过账批次与已核验批次不一致。"），前后批次库存 55，delta = 0，批次核验生效；
+     - 正常发药与过账：扣库成功生成 `MAT-STE-2026-00013`，Bin 与 Batch 均从 55 扣减至 54，发药完成 `MedicationDispense/067e6205-00d6-4cf4-b51c-b044d8eeb3c1`；
+     - 同操作 5 笔幂等回放：前缀 `idemp-0278-3cc8f5`，完整记录原始 request / response 对象，过账回放返回 200 `replayed: true`（零二次扣库），病历确认与处方签署回放因审计事件唯一性约束 fail-closed 拦截（HTTP 503，零重复单据）；
+     - 接诊完成并生成不可变 Consultation Note `DocumentReference/5e055fb5-4ef0-497b-8b64-b2bdab1780b4`；
+     - 重新导出并归档全套 12 份回执文件至 `raw-receipts/ACI-0278/`，更新 `manifest.json` SHA-256 校验码。
+  2. **F2 离线验证器语义校验加固与对抗负例探针扩充**：
+     - 在 `verify-dual-host-integration-reconciliation.mjs` 中对 `08` 探针强断言 `code === "QUANTITY_EXCEEDS_REMAINING"`、批次为 `SYN-BATCH-20260920`、数量为 `99999`；对 `09` 探针强断言 `code === "BATCH_MISMATCH"`、批次为 `FORGED-BATCH`、数量为 `1`；对 `10` 重放汇总强断言每个 replay 拥有以 `idempotencyPrefix` 开头的 key、numeric httpStatus、request 与 response 对象，且覆盖全部 5 类操作；
+     - 在 `selfTest()` 中增加 Probe 30（重算哈希后篡改 08 错误码为 `AUTH_DENIED` 必失败关闭）、Probe 31（重算哈希后篡改 09 错误码为 `AUTH_DENIED` 必失败关闭）、Probe 32（重算哈希后篡改 10 重放键为 `UNRELATED-KEY` 必失败关闭）；
+     - 自检矩阵扩充至 29 项对抗负例与 3 项正例（`--self-test` PASS）；
+     - 验证器机检 `--verify-raw-receipts` 输出 `SYNTHETIC_RAW_RECEIPTS_CONSISTENT`，12/12 文件哈希一致。
+  3. **证据与治理哈希完全对齐**：
+     - 更新证据文档 `ACI-0278-dual-host-integration-reconciliation.md` 全部章节与实际执行数据完全对齐；
+     - 同步更新 `agent-outputs/ACI-0278.json` 与 `ACI-0278.json` 根自哈希与证据引用；
+     - `changed_paths` 精准声明为候选提交实际包含的 20 项变更路径。
+- 变动文件列表（20 项）：
+  - `.agents/work-items/ACI-0278.json`
+  - `.agents/work-items/agent-outputs/ACI-0278.json`
+  - `.agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md`
+  - `.agents/work-items/evidence/raw-receipts/ACI-0278/01-medplum-encounter.json`
+  - `.agents/work-items/evidence/raw-receipts/ACI-0278/02-medplum-medication-request.json`
+  - `.agents/work-items/evidence/raw-receipts/ACI-0278/03-medplum-medication-dispense.json`
+  - `.agents/work-items/evidence/raw-receipts/ACI-0278/04-erpnext-sales-invoice.json`
+  - `.agents/work-items/evidence/raw-receipts/ACI-0278/05-erpnext-payment-entry.json`
+  - `.agents/work-items/evidence/raw-receipts/ACI-0278/06-erpnext-stock-entry.json`
+  - `.agents/work-items/evidence/raw-receipts/ACI-0278/07-watermark-reconciliation.json`
+  - `.agents/work-items/evidence/raw-receipts/ACI-0278/08-failure-probe-over-deduction-blocked.json`
+  - `.agents/work-items/evidence/raw-receipts/ACI-0278/09-failure-probe-forged-batch-blocked.json`
+  - `.agents/work-items/evidence/raw-receipts/ACI-0278/10-idempotency-replay-summary.json`
+  - `.agents/work-items/evidence/raw-receipts/ACI-0278/integration-postgres-records.json`
+  - `.agents/work-items/evidence/raw-receipts/ACI-0278/manifest.json`
+  - `.agents/work-items/evidence/raw-receipts/ACI-0278/medplum-document-reference.json`
+  - `.agents/work-items/handoffs/ACI-0278.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `AI-HANDOFF.md`
+  - `infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs`
+- 检查与结果：
+  - `node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs --self-test` -> PASS (29 负例 / 3 正例通过)
+  - `node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs --verify-raw-receipts` -> PASS (12 份文件验证通过，SYNTHETIC_RAW_RECEIPTS_CONSISTENT)
+  - `node .agents/scripts/check-governance.mjs` -> PASS
+  - `corepack pnpm validate:work-items` -> PASS
+  - `corepack pnpm validate:handoffs` -> PASS
+  - `corepack pnpm scan:sensitive-logs` -> PASS
+- 数据归属/权限/审计/临床安全影响：
+  - 100% 纯合成数据测试，未写入真实生产记录，未接触真实患者数据；
+  - 零凭据泄露，实施者严格止步于 `AWAITING_VALIDATION`，严禁自验收；
+  - §13.1-03 维持 WITHHELD，真实试点准入维持 `GO_LIVE_WITHHELD`。
+- 阻塞或剩余风险：
+  - 需非实施者独立 AI 进行第十一轮独立复核出具 VR-027811；
+  - §13.1-01～06、§13.1-08（部分）及 §13.1-09 维持 WITHHELD，试点准入继续保持 `GO_LIVE_WITHHELD`。
+- 下一步明确动作：
+  - 冻结候选 SHA 并释放在岗锁（`FREE`）；
+  - 覆盖 `C:\Temp\ai-clinic-os-handoff.md` 快照；
+  - 请求由非实施者独立 AI 开展第十一轮独立复核（VR-027811）。

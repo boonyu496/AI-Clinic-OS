@@ -34,7 +34,7 @@
     {
       "kind": "evidence_receipt",
       "uri": "repo://.agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
-      "integrity_sha256": "1c934a53a8c9d64d129c66dcf9fbff1d9b48719eaee7166e0f66702ab94d0ec8"
+      "integrity_sha256": "a749a0c419180bc7714d8a22a9472e8a36a523f04ef82ba10f561bfa9b56b8ff"
     },
     {
       "kind": "evidence_receipt",
@@ -57,11 +57,11 @@
       }
     ]
   },
-  "summary": "Executed Round 10 controlled remediation responding to VR-027809 findings: (F1) Upgraded verify-dual-host-integration-reconciliation.mjs to fail closed on tampering of any of the 12 receipt files with byte SHA-256 and structural cross-reference checks, adding negative probes 25-29 (26 negative / 3 positive probes pass); (F2) Aligned idempotency keys to actual live execution key idemp-0278-356739-*, archived raw 409 failure-blocking receipts 08 and 09 with delta 0 / negativeStockPrevented / forgedBatchRejected audit invariants, and archived summary receipt 10 for all 5 same-operation replays; (G1) Corrected DocumentReference ID to 3ad37aeb-c3ff-4456-b232-1f9ca0c992a6 and dispense verification to SELF_DISPENSE_VERIFIED in evidence doc; synchronized governance hashes with exact 11 changed_paths. ACI-0278 strictly remains AWAITING_VALIDATION; §13.1-03 and pilot remain WITHHELD.",
+  "summary": "Executed Round 11 controlled remediation responding to VR-027810 findings: (F1) Executed over-deduction and forged-batch failure probes on an active (in-progress) synthetic encounter d6b60c30-38fa-4577-a162-ad7b0587efb5, successfully capturing target domain error codes QUANTITY_EXCEEDS_REMAINING and BATCH_MISMATCH with zero negative stock and zero garbage records; (F2) Upgraded verify-dual-host-integration-reconciliation.mjs with strict business semantic checks on failure probes and replay keys, adding negative probes 30-32 (29 negative / 3 positive probes pass); archived complete 12-file raw receipt pack from live dual-host execution; synchronized governance hashes with exact 20 changed_paths. ACI-0278 strictly remains AWAITING_VALIDATION; §13.1-03 and pilot remain WITHHELD.",
   "deliverables": [
     {
       "path": ".agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
-      "description": "Evidence document recording live dual-host closed loop execution, aligned idempotency keys (idemp-0278-356739-*), 409 failure blocking responses, and watermark delta reconciliation"
+      "description": "Evidence document recording live dual-host closed loop execution on active encounter d6b60c30-38fa-4577-a162-ad7b0587efb5, aligned idempotency keys (idemp-0278-3cc8f5-*), 409 failure blocking responses (QUANTITY_EXCEEDS_REMAINING and BATCH_MISMATCH), and watermark delta reconciliation"
     },
     {
       "path": ".agents/work-items/evidence/raw-receipts/ACI-0278/",
@@ -73,21 +73,30 @@
     },
     {
       "path": "infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs",
-      "description": "Dual-host verification script with fail-closed checks across all 12 receipt files, 26 adversarial negative probes, and --verify-raw-receipts CLI mode"
+      "description": "Dual-host verification script with fail-closed checks across all 12 receipt files, 29 adversarial negative probes, and --verify-raw-receipts CLI mode"
     }
   ],
   "changed_paths": [
     ".agents/work-items/ACI-0278.json",
     ".agents/work-items/agent-outputs/ACI-0278.json",
     ".agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
+    ".agents/work-items/evidence/raw-receipts/ACI-0278/01-medplum-encounter.json",
+    ".agents/work-items/evidence/raw-receipts/ACI-0278/02-medplum-medication-request.json",
+    ".agents/work-items/evidence/raw-receipts/ACI-0278/03-medplum-medication-dispense.json",
+    ".agents/work-items/evidence/raw-receipts/ACI-0278/04-erpnext-sales-invoice.json",
+    ".agents/work-items/evidence/raw-receipts/ACI-0278/05-erpnext-payment-entry.json",
+    ".agents/work-items/evidence/raw-receipts/ACI-0278/06-erpnext-stock-entry.json",
+    ".agents/work-items/evidence/raw-receipts/ACI-0278/07-watermark-reconciliation.json",
     ".agents/work-items/evidence/raw-receipts/ACI-0278/08-failure-probe-over-deduction-blocked.json",
     ".agents/work-items/evidence/raw-receipts/ACI-0278/09-failure-probe-forged-batch-blocked.json",
     ".agents/work-items/evidence/raw-receipts/ACI-0278/10-idempotency-replay-summary.json",
+    ".agents/work-items/evidence/raw-receipts/ACI-0278/integration-postgres-records.json",
     ".agents/work-items/evidence/raw-receipts/ACI-0278/manifest.json",
+    ".agents/work-items/evidence/raw-receipts/ACI-0278/medplum-document-reference.json",
     ".agents/work-items/handoffs/ACI-0278.md",
     ".agents/work-items/handoffs/HANDOFF-INDEX.md",
     "AI-HANDOFF.md",
     "infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs"
   ],
-  "integrity_sha256": "304367589b11d3b8872ec41bfc3d421d8ac4f4d8b604d15214a202b0e283ba5c"
+  "integrity_sha256": "bca1118f728853100e9b654e04800bed91033da4eccec5fc77d072cdd5217912"
 }

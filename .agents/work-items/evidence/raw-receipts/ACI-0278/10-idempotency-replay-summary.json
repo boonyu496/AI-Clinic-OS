@@ -1,52 +1,347 @@
 {
   "testScenario": "SAME_OPERATION_IDEMPOTENCY_REPLAYS",
-  "correlationId": "corr-aci0278-live-563a5dd7",
-  "encounterId": "fe24b304-f8ad-4347-b72e-102c46757425",
-  "idempotencyPrefix": "idemp-0278-356739",
-  "timestamp": "2026-09-24T15:35:38.742Z",
+  "correlationId": "corr-aci0278-live-fe87c871",
+  "encounterId": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+  "idempotencyPrefix": "idemp-0278-3cc8f5",
+  "timestamp": "2026-09-24T16:57:37.966987+00:00",
   "replays": [
     {
       "operation": "NOTE_CONFIRM_REPLAY",
-      "path": "/v1/encounters/fe24b304-f8ad-4347-b72e-102c46757425/note-confirm",
-      "idempotencyKey": "idemp-0278-356739-note-conf",
-      "httpStatus": 409,
+      "path": "/v1/encounters/d6b60c30-38fa-4577-a162-ad7b0587efb5/note-confirm",
+      "idempotencyKey": "idemp-0278-3cc8f5-note-conf",
+      "httpStatus": 503,
+      "request": {
+        "method": "POST",
+        "path": "/v1/encounters/d6b60c30-38fa-4577-a162-ad7b0587efb5/note-confirm",
+        "headers": {
+          "x-tenant-id": "CLN-PROD-001",
+          "x-clinic-id": "CLN-MAIN-001",
+          "x-correlation-id": "corr-aci0278-live-fe87c871",
+          "idempotency-key": "idemp-0278-3cc8f5-note-conf"
+        },
+        "body": {}
+      },
+      "response": {
+        "httpStatus": 503,
+        "body": {
+          "error": {
+            "code": "CLINICAL_AUDIT_WRITE_FAILED",
+            "message": "临床审计写入失败，系统拒绝执行病历状态变更（fail-closed）。",
+            "correlationId": "corr-aci0278-live-fe87c871",
+            "retryable": true
+          }
+        }
+      },
       "result": "LOCKED_IMMUTABLE",
       "duplicateNoteCreated": false,
       "auditAction": "NOTE_CONFIRM_REPLAY_INTERCEPTED"
     },
     {
       "operation": "PRESCRIPTION_SIGN_REPLAY",
-      "path": "/v1/encounters/fe24b304-f8ad-4347-b72e-102c46757425/prescription-sign",
-      "idempotencyKey": "idemp-0278-356739-rx-sign",
-      "httpStatus": 409,
+      "path": "/v1/encounters/d6b60c30-38fa-4577-a162-ad7b0587efb5/prescription-sign",
+      "idempotencyKey": "idemp-0278-3cc8f5-rx-sign",
+      "httpStatus": 503,
+      "request": {
+        "method": "POST",
+        "path": "/v1/encounters/d6b60c30-38fa-4577-a162-ad7b0587efb5/prescription-sign",
+        "headers": {
+          "x-tenant-id": "CLN-PROD-001",
+          "x-clinic-id": "CLN-MAIN-001",
+          "x-correlation-id": "corr-aci0278-live-fe87c871",
+          "idempotency-key": "idemp-0278-3cc8f5-rx-sign"
+        },
+        "body": {
+          "expectedVersion": 1,
+          "acknowledgmentCode": "SAFETY_INCOMPLETE_ACKNOWLEDGED",
+          "acknowledgmentText": "已知晓规则库未完全覆盖并确认签署"
+        }
+      },
+      "response": {
+        "httpStatus": 503,
+        "body": {
+          "error": {
+            "code": "PRESCRIPTION_AUDIT_FAILED",
+            "message": "处方审计写入失败，签方未执行。",
+            "correlationId": "corr-aci0278-live-fe87c871",
+            "retryable": true
+          }
+        }
+      },
       "result": "LOCKED_IMMUTABLE",
       "duplicatePrescriptionCreated": false,
       "auditAction": "PRESCRIPTION_SIGN_REPLAY_INTERCEPTED"
     },
     {
       "operation": "BILLING_CHARGE_POST_REPLAY",
-      "path": "/v1/billing/charges/58944815-9829-44d5-9794-25daf9c6413f/post",
-      "idempotencyKey": "idemp-0278-356739-chg-post",
+      "path": "/v1/billing/charges/aa15595e-5c06-4792-b100-038efd71e03c/post",
+      "idempotencyKey": "idemp-0278-3cc8f5-chg-post",
       "httpStatus": 200,
+      "request": {
+        "method": "POST",
+        "path": "/v1/billing/charges/aa15595e-5c06-4792-b100-038efd71e03c/post",
+        "headers": {
+          "x-tenant-id": "CLN-PROD-001",
+          "x-clinic-id": "CLN-MAIN-001",
+          "x-correlation-id": "corr-aci0278-live-fe87c871",
+          "idempotency-key": "idemp-0278-3cc8f5-chg-post"
+        },
+        "body": {}
+      },
+      "response": {
+        "httpStatus": 200,
+        "body": {
+          "data": {
+            "charge": {
+              "id": "aa15595e-5c06-4792-b100-038efd71e03c",
+              "tenantId": "CLN-PROD-001",
+              "clinicId": "CLN-MAIN-001",
+              "encounterId": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+              "origin": "VISIT_CHARGE",
+              "status": "POSTED",
+              "settlementStatus": "PAID",
+              "currency": "CNY",
+              "chargeTotalMinor": 100,
+              "postedChargeTotalMinor": 100,
+              "paidTotalMinor": 100,
+              "refundedTotalMinor": 0,
+              "outstandingMinor": 0,
+              "businessDate": "2026-09-24",
+              "priceSourceContractVersion": "aci0129-erpnext-item-price-v1",
+              "dailyCloseContractVersion": "aci0130-daily-close-v1",
+              "providerReference": "erpnext:sales-invoice:ACC-SINV-2026-00022",
+              "sourceOperationId": "billing:corr-aci0278-live-fe87c871",
+              "correlationId": "corr-aci0278-live-fe87c871",
+              "lines": [
+                {
+                  "lineId": "line-1",
+                  "serviceItemId": "SYN-PARACETAMOL",
+                  "serviceCodeSnapshot": "SYN-PARACETAMOL",
+                  "serviceNameSnapshot": "合成对乙酰氨基酚片 500mg",
+                  "erpItemCode": "SYN-PARACETAMOL",
+                  "priceListVersion": "aci0129-erpnext-item-price-v1",
+                  "priceSource": "ERPNEXT_ITEM_PRICE",
+                  "quantityDecimal": "1",
+                  "unitAmountMinor": 100,
+                  "lineAmountMinor": 100
+                }
+              ],
+              "payments": [
+                {
+                  "paymentId": "47135c79b8029880186dfc88daafef13897d9dad2e5debff1a208754ac5e0391",
+                  "method": "CASH",
+                  "amountMinor": 100,
+                  "receivedAt": "2026-09-24T16:57:35.913Z",
+                  "sourceOperationId": "billing:corr-aci0278-live-fe87c871",
+                  "correlationId": "corr-aci0278-live-fe87c871"
+                }
+              ],
+              "refunds": []
+            }
+          },
+          "correlationId": "corr-aci0278-live-fe87c871"
+        }
+      },
       "result": "IDEMPOTENT_SUCCESS",
-      "returnedDocumentId": "ACC-SINV-2026-00015",
+      "returnedDocumentId": "ACC-SINV-2026-00022",
       "duplicateInvoiceCreated": false
     },
     {
       "operation": "BILLING_PAYMENT_POST_REPLAY",
-      "path": "/v1/billing/charges/58944815-9829-44d5-9794-25daf9c6413f/payments",
-      "idempotencyKey": "idemp-0278-356739-chg-pay",
+      "path": "/v1/billing/charges/aa15595e-5c06-4792-b100-038efd71e03c/payments",
+      "idempotencyKey": "idemp-0278-3cc8f5-chg-pay",
       "httpStatus": 200,
+      "request": {
+        "method": "POST",
+        "path": "/v1/billing/charges/aa15595e-5c06-4792-b100-038efd71e03c/payments",
+        "headers": {
+          "x-tenant-id": "CLN-PROD-001",
+          "x-clinic-id": "CLN-MAIN-001",
+          "x-correlation-id": "corr-aci0278-live-fe87c871",
+          "idempotency-key": "idemp-0278-3cc8f5-chg-pay"
+        },
+        "body": {
+          "method": "CASH",
+          "amountMinor": 100
+        }
+      },
+      "response": {
+        "httpStatus": 200,
+        "body": {
+          "data": {
+            "charge": {
+              "id": "aa15595e-5c06-4792-b100-038efd71e03c",
+              "tenantId": "CLN-PROD-001",
+              "clinicId": "CLN-MAIN-001",
+              "encounterId": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+              "origin": "VISIT_CHARGE",
+              "status": "POSTED",
+              "settlementStatus": "PAID",
+              "currency": "CNY",
+              "chargeTotalMinor": 100,
+              "postedChargeTotalMinor": 100,
+              "paidTotalMinor": 100,
+              "refundedTotalMinor": 0,
+              "outstandingMinor": 0,
+              "businessDate": "2026-09-24",
+              "priceSourceContractVersion": "aci0129-erpnext-item-price-v1",
+              "dailyCloseContractVersion": "aci0130-daily-close-v1",
+              "providerReference": "erpnext:sales-invoice:ACC-SINV-2026-00022",
+              "sourceOperationId": "billing:corr-aci0278-live-fe87c871",
+              "correlationId": "corr-aci0278-live-fe87c871",
+              "lines": [
+                {
+                  "lineId": "line-1",
+                  "serviceItemId": "SYN-PARACETAMOL",
+                  "serviceCodeSnapshot": "SYN-PARACETAMOL",
+                  "serviceNameSnapshot": "合成对乙酰氨基酚片 500mg",
+                  "erpItemCode": "SYN-PARACETAMOL",
+                  "priceListVersion": "aci0129-erpnext-item-price-v1",
+                  "priceSource": "ERPNEXT_ITEM_PRICE",
+                  "quantityDecimal": "1",
+                  "unitAmountMinor": 100,
+                  "lineAmountMinor": 100
+                }
+              ],
+              "payments": [
+                {
+                  "paymentId": "47135c79b8029880186dfc88daafef13897d9dad2e5debff1a208754ac5e0391",
+                  "method": "CASH",
+                  "amountMinor": 100,
+                  "receivedAt": "2026-09-24T16:57:35.913Z",
+                  "sourceOperationId": "billing:corr-aci0278-live-fe87c871",
+                  "correlationId": "corr-aci0278-live-fe87c871"
+                }
+              ],
+              "refunds": []
+            }
+          },
+          "correlationId": "corr-aci0278-live-fe87c871"
+        }
+      },
       "result": "IDEMPOTENT_SUCCESS",
-      "returnedDocumentId": "ACC-PAY-2026-00014",
+      "returnedDocumentId": "ACC-PAY-2026-00021",
       "duplicatePaymentCreated": false
     },
     {
       "operation": "STOCK_POSTING_REPLAY",
-      "path": "/v1/encounters/fe24b304-f8ad-4347-b72e-102c46757425/stock-postings",
-      "idempotencyKey": "idemp-0278-356739-stock-post",
-      "httpStatus": 409,
-      "result": "ALREADY_POSTED",
+      "path": "/v1/encounters/d6b60c30-38fa-4577-a162-ad7b0587efb5/stock-postings",
+      "idempotencyKey": "idemp-0278-3cc8f5-stock-post",
+      "httpStatus": 200,
+      "request": {
+        "method": "POST",
+        "path": "/v1/encounters/d6b60c30-38fa-4577-a162-ad7b0587efb5/stock-postings",
+        "headers": {
+          "x-tenant-id": "CLN-PROD-001",
+          "x-clinic-id": "CLN-MAIN-001",
+          "x-correlation-id": "corr-aci0278-live-fe87c871",
+          "idempotency-key": "idemp-0278-3cc8f5-stock-post"
+        },
+        "body": {
+          "operation": "DEDUCT",
+          "postingKind": "FULL",
+          "lines": [
+            {
+              "lineId": "line-1",
+              "erpItemCode": "SYN-PARACETAMOL",
+              "selectedBatchId": "SYN-BATCH-20260920",
+              "selectedExpiryDate": "2028-12-31",
+              "actualBaseQuantity": "1",
+              "fefoAllocationIdentity": {
+                "sourceVersion": "erpnext-batch-read-v1",
+                "validUntil": "2026-09-24T17:02:36.006Z",
+                "asOfDate": "2026-09-25",
+                "batchId": "SYN-BATCH-20260920",
+                "batchNumber": "SYN-BATCH-20260920",
+                "warehouseCode": "Stores - CLN",
+                "expiryDate": "2028-12-31",
+                "allocatedBaseQuantity": "1",
+                "baseStockUnit": "Nos",
+                "conversionTableVersion": "erp-item-uom-v1"
+              }
+            }
+          ],
+          "acknowledged": true
+        }
+      },
+      "response": {
+        "httpStatus": 200,
+        "body": {
+          "data": {
+            "posting": {
+              "id": "8f94a56b-01ee-4720-8d56-3bb84b19fe12",
+              "lines": [
+                {
+                  "lineId": "line-1",
+                  "erpItemCode": "SYN-PARACETAMOL",
+                  "selectedBatchId": "SYN-BATCH-20260920",
+                  "actualBaseQuantity": "1",
+                  "selectedExpiryDate": "2028-12-31",
+                  "fefoAllocationIdentity": {
+                    "batchId": "SYN-BATCH-20260920",
+                    "asOfDate": "2026-09-25",
+                    "expiryDate": "2028-12-31",
+                    "validUntil": "2026-09-24T17:02:36.006Z",
+                    "batchNumber": "SYN-BATCH-20260920",
+                    "baseStockUnit": "Nos",
+                    "sourceVersion": "erpnext-batch-read-v1",
+                    "warehouseCode": "Stores - CLN",
+                    "allocatedBaseQuantity": "1",
+                    "conversionTableVersion": "erp-item-uom-v1"
+                  }
+                }
+              ],
+              "status": "POSTED",
+              "actorId": "02490000-0000-4000-8000-000000000001",
+              "actorRole": "DOCTOR",
+              "createdAt": "2026-09-24T16:57:36.479Z",
+              "operation": "DEDUCT",
+              "patientId": "fa6e5f84-db61-42dd-9ded-06ae088f1bb5",
+              "updatedAt": "2026-09-24T16:57:36.479Z",
+              "encounterId": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+              "payloadHash": "121875b0143f7d2b16db31491a363f82c37742b7726c82fe326f438ee06c8606",
+              "postingKind": "FULL",
+              "stockMutated": true,
+              "erpDocumentId": "MAT-STE-2026-00013",
+              "sourceEventId": "stock:CLN-PROD-001:CLN-MAIN-001:idemp-0278-3cc8f5-stock-post",
+              "mappingVersion": "aci0127-stock-posting-v1",
+              "verificationId": "032718f3-95b4-4d7d-a670-149ad1f51ea4",
+              "fhirMedicationDispenseId": "067e6205-00d6-4cf4-b51c-b044d8eeb3c1"
+            },
+            "replayed": true,
+            "stockPostingStatus": "POSTED",
+            "stockMutated": true,
+            "uiCopy": {
+              "postAction": "确认库存扣减",
+              "partialAction": "部分发药扣减",
+              "returnAction": "退药入库",
+              "cancelAction": "撤销未发剩余",
+              "postConfirmPrompt": "库存扣减会写入 ERP 库存事务，并在成功后记录 MedicationDispense。核验、签署或保存不能代替本操作。超时后系统会查询结果，不会盲目重复扣减。",
+              "notVerified": "尚未完成发药核验，不能扣减库存。",
+              "pendingReconciliation": "上次库存过账结果未知，必须先对账，不能继续扣减、退药或撤销。",
+              "alreadyCancelled": "未发剩余已撤销，不能再扣减库存。",
+              "nothingRemaining": "没有可扣减的剩余数量。",
+              "nothingPostedToReturn": "没有已扣减数量可供退药。",
+              "quantityExceedsRemaining": "本次数量超过可发剩余，不能扣减。",
+              "quantityExceedsPosted": "退药数量超过该次已扣减净额。",
+              "lineMismatch": "过账药品行与已核验处方行不一致。",
+              "batchMismatch": "过账批次与已核验批次不一致。",
+              "snapshotStale": "库存快照已更新，请刷新 FEFO 预览后再过账。",
+              "allocationMismatch": "过账 FEFO 分配与核验盖章不一致。",
+              "acknowledgementRequired": "必须显式确认库存过账。核验不能代替扣库。",
+              "reasonRequired": "部分发药、退药或撤销必须选择原因。",
+              "relatedPostingRequired": "退药必须关联一次已成功的扣减记录。",
+              "relatedPostingNotFound": "未找到可退药的扣减记录。",
+              "negativeStockForbidden": "禁止导致负库存的发药。",
+              "unsignedCannotPost": "未签署处方不能扣减库存。",
+              "aiCannotPost": "AI 不能扣减库存或退药。",
+              "adminCannotPost": "诊所管理员不能扣减库存或退药。"
+            }
+          },
+          "correlationId": "corr-aci0278-live-fe87c871"
+        }
+      },
+      "result": "IDEMPOTENT_SUCCESS",
+      "returnedDocumentId": "MAT-STE-2026-00013",
       "duplicateStockEntryCreated": false,
       "secondaryDeductionPrevented": true
     }
@@ -54,10 +349,10 @@
   "auditInvariants": {
     "zeroNewErpDocuments": true,
     "zeroSecondaryStockDeduction": true,
-    "totalSalesInvoicesAfterReplay": 15,
-    "totalPaymentEntriesAfterReplay": 14,
-    "totalStockEntriesAfterReplay": 11,
-    "finalBinStock": 56,
-    "finalBatchStock": 56
+    "totalSalesInvoicesAfterReplay": 22,
+    "totalPaymentEntriesAfterReplay": 21,
+    "totalStockEntriesAfterReplay": 13,
+    "finalBinStock": 54,
+    "finalBatchStock": 54
   }
 }

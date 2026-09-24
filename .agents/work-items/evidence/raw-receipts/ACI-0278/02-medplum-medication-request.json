@@ -3,15 +3,15 @@
   "status": "active",
   "intent": "order",
   "subject": {
-    "reference": "Patient/3015088d-b2c8-430b-a06e-01ee08e1f830"
+    "reference": "Patient/fa6e5f84-db61-42dd-9ded-06ae088f1bb5"
   },
   "encounter": {
-    "reference": "Encounter/fe24b304-f8ad-4347-b72e-102c46757425"
+    "reference": "Encounter/d6b60c30-38fa-4577-a162-ad7b0587efb5"
   },
   "requester": {
     "reference": "Practitioner/02490000-0000-4000-8000-000000000001"
   },
-  "authoredOn": "2026-09-24T15:35:36.707Z",
+  "authoredOn": "2026-09-24T16:57:35.199Z",
   "medicationCodeableConcept": {
     "coding": [
       {
@@ -47,7 +47,7 @@
   "identifier": [
     {
       "system": "https://ai-clinic.local/fhir/tag/idempotency",
-      "value": "idemp-0278-356739-rx-sign:0"
+      "value": "idemp-0278-3cc8f5-rx-sign:0"
     }
   ],
   "meta": {
@@ -58,11 +58,11 @@
       },
       {
         "system": "https://ai-clinic.local/fhir/tag/idempotency",
-        "code": "idemp-0278-356739-rx-sign"
+        "code": "idemp-0278-3cc8f5-rx-sign"
       }
     ],
-    "versionId": "2989ecaf-5e68-43f4-931a-eddc60b808b5",
-    "lastUpdated": "2026-09-24T15:35:36.713Z",
+    "versionId": "7ef0ef00-a3c5-4a02-b582-ece98cdb92da",
+    "lastUpdated": "2026-09-24T16:57:35.203Z",
     "author": {
       "reference": "ClientApplication/24c6f1d7-3b8a-4197-b7f9-7b4ae1d654bd",
       "display": "Default Super Admin Client"
@@ -73,9 +73,9 @@
         "reference": "Project/ae8ea9aa-9443-4e72-9b7a-c9e844eba127"
       },
       {
-        "reference": "Patient/3015088d-b2c8-430b-a06e-01ee08e1f830"
+        "reference": "Patient/fa6e5f84-db61-42dd-9ded-06ae088f1bb5"
       }
     ]
   },
-  "id": "0e0aee23-2129-4fec-86b3-e3681aa8be9c"
+  "id": "750dd478-7f31-427a-9d8d-bd2a6bbce0b8"
 }

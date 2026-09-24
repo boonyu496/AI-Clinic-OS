@@ -1364,6 +1364,26 @@ export function verifyRawReceiptsDirectory(
           `Over-deduction failure probe must have httpStatus 409, got ${probe08.response?.httpStatus}`,
         );
       }
+      if (
+        probe08.response?.body?.error?.code !== "QUANTITY_EXCEEDS_REMAINING"
+      ) {
+        mismatchReasons.push(
+          `Over-deduction failure probe error code mismatch: expected 'QUANTITY_EXCEEDS_REMAINING', got '${probe08.response?.body?.error?.code}'`,
+        );
+      }
+      if (
+        probe08.request?.body?.lines?.[0]?.selectedBatchId !==
+        "SYN-BATCH-20260920"
+      ) {
+        mismatchReasons.push(
+          `Over-deduction failure probe must target valid batch SYN-BATCH-20260920, got '${probe08.request?.body?.lines?.[0]?.selectedBatchId}'`,
+        );
+      }
+      if (probe08.request?.body?.lines?.[0]?.actualBaseQuantity !== "99999") {
+        mismatchReasons.push(
+          `Over-deduction failure probe must request excessive quantity 99999, got '${probe08.request?.body?.lines?.[0]?.actualBaseQuantity}'`,
+        );
+      }
       if (probe08.encounterId !== enc.id) {
         mismatchReasons.push(
           `Over-deduction failure probe encounterId mismatch: expected '${enc.id}', got '${probe08.encounterId}'`,
@@ -1382,6 +1402,23 @@ export function verifyRawReceiptsDirectory(
       if (probe09.response?.httpStatus !== 409) {
         mismatchReasons.push(
           `Forged-batch failure probe must have httpStatus 409, got ${probe09.response?.httpStatus}`,
+        );
+      }
+      if (probe09.response?.body?.error?.code !== "BATCH_MISMATCH") {
+        mismatchReasons.push(
+          `Forged-batch failure probe error code mismatch: expected 'BATCH_MISMATCH', got '${probe09.response?.body?.error?.code}'`,
+        );
+      }
+      if (
+        probe09.request?.body?.lines?.[0]?.selectedBatchId !== "FORGED-BATCH"
+      ) {
+        mismatchReasons.push(
+          `Forged-batch failure probe must target forged batch FORGED-BATCH, got '${probe09.request?.body?.lines?.[0]?.selectedBatchId}'`,
+        );
+      }
+      if (probe09.request?.body?.lines?.[0]?.actualBaseQuantity !== "1") {
+        mismatchReasons.push(
+          `Forged-batch failure probe must request valid quantity 1, got '${probe09.request?.body?.lines?.[0]?.actualBaseQuantity}'`,
         );
       }
       if (probe09.encounterId !== enc.id) {
@@ -1404,6 +1441,12 @@ export function verifyRawReceiptsDirectory(
           `Idempotency replay summary encounterId mismatch: expected '${enc.id}', got '${summary10.encounterId}'`,
         );
       }
+      const prefix = summary10.idempotencyPrefix;
+      if (typeof prefix !== "string" || !prefix.startsWith("idemp-0278-")) {
+        mismatchReasons.push(
+          `Idempotency replay summary must have idempotencyPrefix starting with 'idemp-0278-', got '${prefix}'`,
+        );
+      }
       if (
         summary10.auditInvariants?.zeroNewErpDocuments !== true ||
         summary10.auditInvariants?.zeroSecondaryStockDeduction !== true
@@ -1416,6 +1459,52 @@ export function verifyRawReceiptsDirectory(
         mismatchReasons.push(
           "Idempotency replay summary must contain exactly 5 replay operations",
         );
+      } else {
+        const expectedOperations = new Set([
+          "NOTE_CONFIRM_REPLAY",
+          "PRESCRIPTION_SIGN_REPLAY",
+          "BILLING_CHARGE_POST_REPLAY",
+          "BILLING_PAYMENT_POST_REPLAY",
+          "STOCK_POSTING_REPLAY",
+        ]);
+        const observedOperations = new Set();
+        for (const replay of summary10.replays) {
+          if (!replay || typeof replay !== "object") {
+            mismatchReasons.push("Replay entry must be an object");
+            continue;
+          }
+          observedOperations.add(replay.operation);
+          if (
+            typeof replay.idempotencyKey !== "string" ||
+            !replay.idempotencyKey.startsWith(prefix)
+          ) {
+            mismatchReasons.push(
+              `Idempotency replay key mismatch: expected prefix '${prefix}', got '${replay.idempotencyKey}'`,
+            );
+          }
+          if (typeof replay.httpStatus !== "number") {
+            mismatchReasons.push(
+              `Idempotency replay '${replay.operation}' missing numeric httpStatus, got '${replay.httpStatus}'`,
+            );
+          }
+          if (!replay.request || typeof replay.request !== "object") {
+            mismatchReasons.push(
+              `Idempotency replay '${replay.operation}' missing request object`,
+            );
+          }
+          if (!replay.response || typeof replay.response !== "object") {
+            mismatchReasons.push(
+              `Idempotency replay '${replay.operation}' missing response object`,
+            );
+          }
+        }
+        for (const op of expectedOperations) {
+          if (!observedOperations.has(op)) {
+            mismatchReasons.push(
+              `Idempotency replay summary missing expected operation: '${op}'`,
+            );
+          }
+        }
       }
     }
   }
@@ -2185,6 +2274,60 @@ export function selfTest() {
     rewrite("08-failure-probe-over-deduction-blocked.json", (probe) => {
       probe.response.httpStatus = 409;
     });
+
+    // Probe 30 (F2 negative probe): Rehashed failure probe 08 error code tampered to AUTH_DENIED fails closed
+    rewrite("08-failure-probe-over-deduction-blocked.json", (probe) => {
+      probe.response.body.error.code = "AUTH_DENIED";
+    });
+    const probe08CodeTamper = verifyRawReceiptsDirectory(testDir);
+    invariant(
+      probe08CodeTamper.ok === false &&
+        probe08CodeTamper.mismatchReasons.some((reason) =>
+          reason.includes(
+            "Over-deduction failure probe error code mismatch: expected 'QUANTITY_EXCEEDS_REMAINING'",
+          ),
+        ),
+      "Probe 30 failed: Rehashed semantic tampering on failure probe 08 error code must fail closed",
+    );
+    rewrite("08-failure-probe-over-deduction-blocked.json", (probe) => {
+      probe.response.body.error.code = "QUANTITY_EXCEEDS_REMAINING";
+    });
+
+    // Probe 31 (F2 negative probe): Rehashed failure probe 09 error code tampered to AUTH_DENIED fails closed
+    rewrite("09-failure-probe-forged-batch-blocked.json", (probe) => {
+      probe.response.body.error.code = "AUTH_DENIED";
+    });
+    const probe09CodeTamper = verifyRawReceiptsDirectory(testDir);
+    invariant(
+      probe09CodeTamper.ok === false &&
+        probe09CodeTamper.mismatchReasons.some((reason) =>
+          reason.includes(
+            "Forged-batch failure probe error code mismatch: expected 'BATCH_MISMATCH'",
+          ),
+        ),
+      "Probe 31 failed: Rehashed semantic tampering on failure probe 09 error code must fail closed",
+    );
+    rewrite("09-failure-probe-forged-batch-blocked.json", (probe) => {
+      probe.response.body.error.code = "BATCH_MISMATCH";
+    });
+
+    // Probe 32 (F2 negative probe): Rehashed summary 10 replay idempotencyKey tampered to UNRELATED-KEY fails closed
+    let originalReplayKey = "";
+    rewrite("10-idempotency-replay-summary.json", (summary) => {
+      originalReplayKey = summary.replays[0].idempotencyKey;
+      summary.replays[0].idempotencyKey = "UNRELATED-KEY-12345";
+    });
+    const replayKeyTamper = verifyRawReceiptsDirectory(testDir);
+    invariant(
+      replayKeyTamper.ok === false &&
+        replayKeyTamper.mismatchReasons.some((reason) =>
+          reason.includes("Idempotency replay key mismatch: expected prefix"),
+        ),
+      "Probe 32 failed: Rehashed semantic tampering on idempotency replay key must fail closed",
+    );
+    rewrite("10-idempotency-replay-summary.json", (summary) => {
+      summary.replays[0].idempotencyKey = originalReplayKey;
+    });
   } finally {
     const resolved = path.resolve(testDir);
     invariant(
@@ -2198,7 +2341,7 @@ export function selfTest() {
   return {
     ok: true,
     selfTest: "PASS",
-    negativeProbesPassed: 26,
+    negativeProbesPassed: 29,
     positiveProbesPassed: 3,
     classification: "SYNTHETIC_TEST_ONLY",
   };
