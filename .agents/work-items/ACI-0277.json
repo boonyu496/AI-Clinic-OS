@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0277",
   "title": "N3 现场证据闭环与交付计划第 13.1 节试点启动包签署表生成",
   "construction_phase": "PRE_PILOT_GATES",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -59,5 +59,9 @@
     "integrity_sha256": "3f1f67e358bdd1895f06c6e36d381d9868dbc0a298e9f795025eb098cdb4f0a7"
   },
   "notes": "Owner authorized recording verified N3 field evidence and generating Section 13.1 pilot startup pack. Stop at AWAITING_VALIDATION for independent review.",
-  "integrity_sha256": "895378aca58e124fff3c2fbb8574ca5ee7792beac968f491245e9dfcefca5b55"
+  "integrity_sha256": "1e651240e8eff76153d6d63d923c6ac7aee7a887f907e1ef3efd032e72205fb1",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0277-VR-027704.json",
+    "integrity_sha256": "61718a32c7d3da27b294e7ec7c95e573f9ddd5d36973d3b984760df312354525"
+  }
 }

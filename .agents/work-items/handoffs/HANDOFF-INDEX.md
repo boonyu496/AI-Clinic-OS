@@ -9,7 +9,7 @@
 
 ## 当前未关闭 WorkItem
 
-| ACI-0277 | AWAITING_VALIDATION | N3 现场证据闭环（纸质单据备置、模式 A 现场实机走查手签、腾讯云邮件告警已实测）与第 13.1 节试点启动包已生成；待非 antigravity@host 独立复核及三方人类亲笔签署，GO_LIVE_WITHHELD。 |
+| ACI-0277 | ACCEPTED | VR-027704 独立复核 PASS（状态逐项对齐，docs/26 与 SECTION-13-1 一致）；项目所有者正式下达最终验收（AP-027701）。真实试点保持 GO_LIVE_WITHHELD。 |
 | ACI-0276 | ACCEPTED | VR-027604 exact SHA fa393d4 独立复核 CONDITIONAL_PASS，项目所有者本轮直接授权验收并核认模态契约（AP-027601）；本地 main 已含候选。服务器部署目标与连通性待确认；GO_LIVE_WITHHELD。 |
 | ACI-0275 | ACCEPTED | VR-027604 exact SHA fa393d4 独立复核 CONDITIONAL_PASS，项目所有者本轮直接授权验收并核认模态契约（AP-027501）；本地 main 已含候选。服务器部署目标与连通性待确认；GO_LIVE_WITHHELD。 |
 | ACI-0274 | ACCEPTED | VR-027604 exact SHA fa393d4 独立复核 CONDITIONAL_PASS，项目所有者本轮直接授权验收并核认模态契约（AP-027401）；本地 main 已含候选。服务器部署目标与连通性待确认；GO_LIVE_WITHHELD。 |

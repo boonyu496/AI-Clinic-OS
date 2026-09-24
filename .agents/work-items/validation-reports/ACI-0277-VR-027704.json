@@ -1,0 +1,80 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027704",
+  "work_item_id": "ACI-0277",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "6198f33d83eb9cb6b57697921726ac3ad078eab2",
+  "repository_head": "6198f33d83eb9cb6b57697921726ac3ad078eab2",
+  "parent_commit": "a73f742b38157ef5469211966788b08a01f8da4d",
+  "commands": [
+    "git worktree add --detach C:\\\\Temp\\\\clinic-aci0277-review-6198f33 6198f33d83eb9cb6b57697921726ac3ad078eab2",
+    "git rev-parse HEAD; git rev-parse HEAD^; git status --porcelain=v1; git diff --check a73f742..HEAD; git diff --name-only a73f742..HEAD",
+    "corepack pnpm install --frozen-lockfile",
+    "node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs --self-test",
+    "node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs",
+    "corepack pnpm validate:work-items; corepack pnpm validate:handoffs; corepack pnpm validate:agent-governance; corepack pnpm scan:sensitive-logs; corepack pnpm format:check"
+  ],
+  "results": [
+    {
+      "command": "Exact SHA detached worktree, Section 13.1 row alignment, 11-path ledger and diff check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0277-VR-027704.md",
+        "integrity_sha256": "bf757b24b843d145eb856f6f0b5e9c21d128546a94be4a0f3768136837964750"
+      }
+    },
+    {
+      "command": "N3 self-test and full audit remain SYNTHETIC_TEST_ONLY and GO_LIVE_WITHHELD",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0277-VR-027704.md",
+        "integrity_sha256": "bf757b24b843d145eb856f6f0b5e9c21d128546a94be4a0f3768136837964750"
+      }
+    },
+    {
+      "command": "Governance, handoff, sensitive-log and format checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0277-VR-027704.md",
+        "integrity_sha256": "bf757b24b843d145eb856f6f0b5e9c21d128546a94be4a0f3768136837964750"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate 6198f33 Section 13.1 field pack and sign-off pack row alignment",
+    "changed_paths against the original 11-file implementation set and this commit diff",
+    "N3 synthetic audit and governance checks in a clean detached worktree"
+  ],
+  "unverified_items": [
+    "Full corepack pnpm verify was not rerun.",
+    "Section 13.1-01 through 06 and 09 remain WITHHELD. Section 13.1-03 remains UNVERIFIED_REAL_INTEGRATION. Section 13.1-08 remains PARTIAL_FIELD_VERIFIED and WITHHELD.",
+    "No real patient pilot, production credential, DNS, or public-port change was performed. GO_LIVE_WITHHELD remains.",
+    "Commit 6198f33 contains four prior validation-report files that are outside the 11-item changed_paths list."
+  ],
+  "conclusion": "PASS",
+  "decision": "PASS / AWAITING_VALIDATION / GO_LIVE_WITHHELD",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0277-VR-027704.md",
+      "integrity_sha256": "bf757b24b843d145eb856f6f0b5e9c21d128546a94be4a0f3768136837964750"
+    },
+    {
+      "uri": "repo://docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
+      "integrity_sha256": "50594d159f1246b3a6ba640d44b02f7cbe72018c80c9f95357dd8ebb175d5559"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md",
+      "integrity_sha256": "7cc87b80b128f0bbf29ed6d1d8f9330018be2d38ffabd44274effa2e6feadc9e"
+    }
+  ],
+  "integrity_sha256": "0370d9aaa1df2478caa4b9fcc5dac448483bfe980fd3397e42c29d6b494d96ee"
+}

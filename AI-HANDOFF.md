@@ -11787,3 +11787,53 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   - 释放在岗锁至 `FREE`，在 `AI-ONDUTY.md` 登记新候选 SHA；
   - 由非实施者独立 AI（如 `codex@host` 或 `cursor@host`）执行新 SHA 独立复核。
 - 建议技能：`code-reviewer`、`handoff`。
+
+## 2026-09-24 15:44 +08:00｜cursor@host｜ACI-0277 候选 6198f33 独立复核 VR-027704
+
+- 更新时间与状态：2026-09-24 15:44 +08:00；`VR-027704 = PASS / AWAITING_VALIDATION / GO_LIVE_WITHHELD`。不登记 `ACCEPTED`，不启动 N4。
+- 任务目标：在干净 detached worktree 复核返修候选 `6198f33d83eb9cb6b57697921726ac3ad078eab2`，核验第 13.1 节状态对齐、11 项 `changed_paths`、尾部空白、N3 机检与治理检查。
+- 完成结果：现场包与签署包九项状态一致。§13.1-01～06、09 为 `WITHHELD`；§13.1-03 为 `UNVERIFIED_REAL_INTEGRATION`；§13.1-08 为 `PARTIAL_FIELD_VERIFIED (WITHHELD)`；§13.1-07 为 `VERIFIED_PASS`。11 条路径与原始实施差异 `ec8f030..e5db9ba` 一致。`git diff --check` PASS。N3 自测与全审计 PASS，结论仍为 `SYNTHETIC_TEST_ONLY / GO_LIVE_WITHHELD`。治理三检、敏感日志和格式检查 PASS。详见 `.agents/work-items/validation-reports/ACI-0277-VR-027704.md`。
+- 变更文件：`ACI-0277-VR-027704.md`、`ACI-0277-VR-027704.json`、`AI-HANDOFF.md`、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。未改候选 `6198f33`。本轮报告尚未提交。
+- 实际检查：冻结依赖安装 PASS；N3 `--self-test` 与全量审计退出码 0；`validate:work-items`、`validate:handoffs`（tasks=150）、`validate:agent-governance`（agents=13, schemas=5）、`scan:sensitive-logs`、`format:check` 均 PASS。WorkItem / TaskRequest / AgentOutput 自哈希及三处引用哈希 PASS。未跑全量 `corepack pnpm verify`。
+- 数据归属/权限/审计/临床安全影响：只读复核并新增复核报告；未写真实患者数据、Medplum/ERPNext、生产主机或 DNS，未解除 `GO_LIVE_WITHHELD`。
+- 阻塞或剩余风险：准入项本身仍未关闭。本提交还包含 4 个先前复核报告文件，不在 11 条 `changed_paths` 中；这不构成放行证据。
+- 下一步明确动作：维持 `GO_LIVE_WITHHELD`。真实试点仍要等 §13.1-01～06、08、09 有可核对证据后再提交新候选。所有者验收与启动 N4 分开决定。
+- 建议技能：`handoff`。
+
+## 2026-09-24 15:50 +08:00｜antigravity@host｜记录项目所有者正式验收 ACI-0277（AP-027701），闭环工单状态为 ACCEPTED
+
+- 更新时间与状态：2026-09-24 15:50 +08:00；`ACCEPTED / CLOSED`，`GO_LIVE_WITHHELD` 严格保持，未启动 N4 真实患者试点。
+- 任务目标：响应项目所有者直接指令“授权验收 ACI-0277（VR-027704 PASS）”，记录所有者最终验收决策（AP-027701），将 ACI-0277 状态闭环为 ACCEPTED。
+- 完成结果：
+  1. 落盘所有者最终验收文件 `.agents/work-items/approvals/ACI-0277-owner-final-acceptance.json`（`AP-027701`）；
+  2. 更新 `.agents/work-items/ACI-0277.json`，关联独立复核报告 `VR-027704`（`PASS`），工单状态由 `AWAITING_VALIDATION` 更新为 `ACCEPTED`，重新计算根自哈希通过；
+  3. 同步更新任务交接 `.agents/work-items/handoffs/ACI-0277.md` 与交接索引 `HANDOFF-INDEX.md`，将 ACI-0277 标记为 `ACCEPTED`；
+  4. 严格保持安全门禁：未开放公网 80/443、未改动生产 DNS、未启动 N4 真实患者试点，`GO_LIVE_WITHHELD` 继续生效；
+  5. 全量治理检查（work-items, handoffs, governance, sensitive-logs, format:check, git diff --check）全绿 PASS。
+- 变更文件：
+  - `.agents/work-items/approvals/ACI-0277-owner-final-acceptance.json`
+  - `.agents/work-items/ACI-0277.json`
+  - `.agents/work-items/handoffs/ACI-0277.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - `corepack pnpm validate:work-items`：PASS；
+  - `corepack pnpm validate:handoffs`：PASS（tasks=150）；
+  - `corepack pnpm validate:agent-governance`：PASS（agents=13, schemas=5）；
+  - `corepack pnpm scan:sensitive-logs`：PASS；
+  - `corepack pnpm format:check`：PASS；
+  - `git diff --check`：PASS。
+- 数据归属/权限/审计/临床安全影响：
+  - 仅涉及治理验收记录与状态闭环，未触及生产运行时与真实数据库；
+  - 严格保持 `GO_LIVE_WITHHELD`；
+  - 明确真实患者试点（N4）仍受控关闭，后续需依规推进未闭环的门禁。
+- 阻塞或剩余风险：
+  - §13.1-01～06、08部分、09 仍为 WITHHELD，尤其 §13.1-03 真实集成未验证；
+  - 试点准入仍锁闭，禁止真实患者入组。
+- 下一步明确动作：
+  - 提交本次验收与治理提交；
+  - 释放在岗锁至 `FREE`；
+  - 依照路线图开启下一项受控工单，推进真实凭据与生产集成闭环。
+- 建议技能：`handoff`、`governance`。

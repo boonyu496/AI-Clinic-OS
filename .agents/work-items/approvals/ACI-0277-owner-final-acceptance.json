@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-027701",
+  "work_item_id": "ACI-0277",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-24T15:48:00+08:00",
+  "authorization_source": "direct owner instruction in current conversation: 授权验收 ACI-0277（VR-027704 PASS）",
+  "recording_clerk": "antigravity@host",
+  "accepted_candidate": {
+    "baseline_sha": "6198f33d83eb9cb6b57697921726ac3ad078eab2",
+    "parent_sha": "a73f742b38157ef5469211966788b08a01f8da4d",
+    "validation_report": "VR-027704",
+    "note": "VR-027704 independently verified in clean detached worktree C:\\Temp\\clinic-aci0277-review-6198f33 that candidate 6198f33 perfectly aligns Section 13.1 field pack (docs/26) and sign-off pack (SECTION-13-1-PILOT-SIGN-OFF-PACK.md) row by row. Withheld items remain truthfully WITHHELD (especially §13.1-03 UNVERIFIED_REAL_INTEGRATION). 11 changed paths verified. N3 pre-pilot gate audit passes 100%. This acceptance records local governance acceptance of ACI-0277. It does NOT open public 80/443 ports, configure production DNS, admit real patients, or lift GO_LIVE_WITHHELD. Real patient pilot remains WITHHELD."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-027704",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0277-VR-027704.json",
+      "integrity_sha256": "61718a32c7d3da27b294e7ec7c95e573f9ddd5d36973d3b984760df312354525",
+      "conclusion": "PASS",
+      "note": "Independent cursor@host review confirmed item-by-item status alignment, 11-path changed_paths ledger, and clean detached verification."
+    }
+  ],
+  "scope_accepted": "Accept ACI-0277 N3 field evidence closure (paper forms prepared, Mode A walkthrough signed, alert email verified) and Section 13.1 pilot startup admission pack alignment at candidate 6198f33d83eb9cb6b57697921726ac3ad078eab2. Preserve GO_LIVE_WITHHELD.",
+  "not_accepted": [
+    "Public production traffic or DNS resolution",
+    "Real patient data or production clinical operation",
+    "PRODUCTION-READY status",
+    "Opening public ports 80/443 or removing firewall restrictions",
+    "Push to remote repository or public image registry",
+    "Lifting GO_LIVE_WITHHELD",
+    "Starting N4 real patient pilot",
+    "Claiming §13.1-01~06 or 09 have passed before genuine evidence is produced"
+  ],
+  "merge_authorization": {
+    "authorized": true,
+    "merge_scope": "Local governance acceptance metadata, ACI-0277 work item status, handoff, roadmap index and approval record; candidate commit already in local history; fast-forward merge to local main; no remote push.",
+    "merge_method": "local governance commit on main; no remote push",
+    "post_merge_gate": "GO_LIVE_WITHHELD remains active; N4 real patient pilot requires genuine verification of remaining §13.1 items and three-party physical sign-off."
+  },
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}

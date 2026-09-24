@@ -1,16 +1,16 @@
 # AI On-Duty Lock
 
-status: FREE
+status: ACTIVE
 principal: antigravity@host
-claimed_at: 2026-09-24T15:29:00+08:00
-released_at: 2026-09-24T15:36:00+08:00
-last_activity_at: 2026-09-24T15:36:00+08:00
-current_task: none
-allowed_paths: none
-initial_sha: 0db01da15f02bc924ea5c90ea0647cbf2dae9611
-result_sha: 6198f33d83eb9cb6b57697921726ac3ad078eab2
-takeover_note: Antigravity remediated VR-027701/VR-027702/VR-027703: aligned item-by-item status between docs/26 field pack and Section 13.1 sign-off pack (retaining WITHHELD for unverified items including §13.1-03 real integration, and maintaining GO_LIVE_WITHHELD), completed 11 changed_paths in AgentOutput, fixed trailing newline in handoff, and recomputed all self-hashes. Committed candidate 6198f33 ready for independent review.
-result_pointer: .agents/work-items/ACI-0277.json
-remaining_risks: ACI-0277 remains AWAITING_VALIDATION; GO_LIVE_WITHHELD remains in force; pilot not started; independent review by non-antigravity AI required.
-next_action: Independent AI checks out Candidate SHA 6198f33 in clean detached worktree, runs independent verification, issues ValidationReport.
-next_claimable_task: ACI-0277-independent-rereview
+claimed_at: 2026-09-24T15:48:30+08:00
+released_at:
+last_activity_at: 2026-09-24T15:48:30+08:00
+current_task: ACI-0277-owner-final-acceptance: record AP-027701 and set ACI-0277 to ACCEPTED based on VR-027704 PASS
+allowed_paths: AI-ONDUTY.md, AI-HANDOFF.md, C:\Temp\ai-clinic-os-handoff.md, .agents/work-items/approvals/ACI-0277-owner-final-acceptance.json, .agents/work-items/ACI-0277.json, .agents/work-items/handoffs/ACI-0277.md, .agents/work-items/handoffs/HANDOFF-INDEX.md, .agents/work-items/validation-reports/ACI-0277-VR-027704.md, .agents/work-items/validation-reports/ACI-0277-VR-027704.json
+initial_sha: 46910c9b4157b1e6e96b7042a7c0f6a1478c0521
+result_sha: pending
+takeover_note: Project owner explicitly instructed '授权验收 ACI-0277（VR-027704 PASS）'. Antigravity claims on-duty lock to record owner final acceptance AP-027701, update work item and handoff status to ACCEPTED, preserve GO_LIVE_WITHHELD, and release lock.
+result_pointer: pending
+remaining_risks: GO_LIVE_WITHHELD remains in force; pilot not started; §13.1-01~06 and 09 remain WITHHELD (especially §13.1-03 real integration).
+next_action: Record AP-027701, update ACI-0277 to ACCEPTED, update handoff index, run governance validation, commit, release lock.
+next_claimable_task: next-roadmap-work-item
