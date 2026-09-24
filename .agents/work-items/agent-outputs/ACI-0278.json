@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "message_id": "0278a021-2026-4278-a278-202609240001",
+  "message_id": "0278a021-2026-4278-a278-202609240002",
   "work_item_id": "ACI-0278",
   "message_type": "AGENT_OUTPUT",
   "producer": "orchestrator",
@@ -34,7 +34,7 @@
     {
       "kind": "evidence_receipt",
       "uri": "repo://.agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
-      "integrity_sha256": "6f0229235a6fff703af68f35b8f966e21adf4036ec2e1af723331a4ee9622ddc"
+      "integrity_sha256": "bb279960350782e388d6eb708fdbeb506bc21f3aa208b874285bd682148444bf"
     }
   ],
   "approval_plan": {
@@ -52,23 +52,23 @@
       }
     ]
   },
-  "summary": "Completed dual-host real cross-system integration credentials, contract, idempotency, failure block, and reconciliation verification for Delivery Plan Section 13.1 gate §13.1-03. Verified separated role authentication (Stock User and Sales/Accounts User) over persistent autossh tunnel (127.0.0.1:8104) and Medplum OAuth2 client credentials; executed live synthetic write transactions (Sales Invoice ACC-SINV-2026-00006 Paid, Payment Entry ACC-PAY-2026-00005, Material Issue MAT-STE-2026-00006); verified idempotency replay (same documents returned, zero duplicate records); verified failure handling (invalid batch rejected fail-closed, over-deduction rejected with NEGATIVE_STOCK_FORBIDDEN and zero negative stock); verified end-to-end ledger reconciliation (Sales Invoices 5->6, Payments 4->5, Stock Entries 5->6, Bin Qty 61->60, Batch Qty 61->60); updated docs/26 and Section 13.1 sign-off pack with §13.1-03 VERIFIED_PASS; all audit suites and self-tests pass; strictly maintained GO_LIVE_WITHHELD.",
+  "summary": "Completed ACI-0278 controlled remediation addressing VR-027801 findings F1-F3. Refactored verify-dual-host-integration-reconciliation.mjs to dynamically compute watermark deltas, assert business invariants, fail closed on missing/contradictory data, and integrated 5 adversarial negative probes in --self-test (F1); aligned §13.1-03 status across docs/26 and Section 13.1 sign-off pack by restoring it to UNVERIFIED_REAL_INTEGRATION / WITHHELD pending complete live-host clinical-to-operational receipts (F2); updated evidence doc ACI-0278-dual-host-integration-reconciliation.md with truthful verification boundaries; formatted AI-ONDUTY.md and handoffs to pass Prettier and git diff --check (F3); strictly maintained GO_LIVE_WITHHELD.",
   "deliverables": [
     {
       "path": ".agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
-      "description": "Comprehensive evidence document recording dual-host authentication, live contract writes, idempotency, failure blocking, and reconciliation ledger deltas"
+      "description": "Evidence document recording dual-host authentication, live contract writes, idempotency, failure blocking, and VR-027801 remediation boundaries"
     },
     {
       "path": "infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs",
-      "description": "Dual-host cross-system verification and reporting script supporting self-test and structured reporting"
+      "description": "Dual-host verification script with fail-closed dynamic delta reconciliation, invariant checks, and 5 adversarial negative probes"
     },
     {
       "path": "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
-      "description": "Updated field pack marking §13.1-03 as VERIFIED_PASS backed by ACI-0278 dual-host evidence"
+      "description": "Field pack aligning §13.1-03 status as UNVERIFIED_REAL_INTEGRATION / WITHHELD pending complete live receipts"
     },
     {
       "path": ".agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md",
-      "description": "Section 13.1 pilot startup admission sign-off pack updated with §13.1-03 verified pass while maintaining GO_LIVE_WITHHELD"
+      "description": "Section 13.1 pilot startup admission sign-off pack with §13.1-03 aligned to UNVERIFIED_REAL_INTEGRATION / WITHHELD and overall GO_LIVE_WITHHELD"
     }
   ],
   "changed_paths": [
@@ -77,14 +77,11 @@
     ".agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
     ".agents/work-items/handoffs/ACI-0278.md",
     ".agents/work-items/handoffs/HANDOFF-INDEX.md",
-    ".agents/work-items/human-gates/ACI-0278-owner-execution-authorization.json",
     ".agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md",
-    ".agents/work-items/task-requests/ACI-0278.json",
     "AI-HANDOFF.md",
     "AI-ONDUTY.md",
     "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
-    "infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs",
-    "package.json"
+    "infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs"
   ],
-  "integrity_sha256": "60b846322a09f059f71e4b82cbc8c98788a6b33b30444d7f2e4e435297000390"
+  "integrity_sha256": "58be3b2ab0d836a2f4c2c4bd632a04a01b68cf4041786fa492bafe9dcfcb4ab4"
 }

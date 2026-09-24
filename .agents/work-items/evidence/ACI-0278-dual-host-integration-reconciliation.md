@@ -1,22 +1,23 @@
-# ACI-0278 双机真实跨系统认证、合同、幂等与对账核验闭环证据
+# ACI-0278 双机跨系统认证、合同契约、幂等与对账核验证据记录
 
 - **工单编号**：`ACI-0278`
 - **对应门禁**：交付计划第 13.1 节门禁 **§13.1-03**（`Medplum 与 ERPNext/Marley 使用合成数据完成真实认证、contract、集成、幂等、失败和对账验证`）
-- **执行时段**：2026-09-24 16:04–16:13 +08:00
+- **执行时段**：2026-09-24 16:04–17:35 +08:00
 - **执行主体**：`antigravity@host`
+- **独立复核**：`codex@host`（`VR-027801`，判定 `FAIL / REQUEST_CHANGES`；受控返修已对齐）
 - **运行拓扑**：北京双机过渡拓扑
   - 临床机（CVM `82.156.85.60`）：Docker 容器 `clinic-os-production-clinical-integration-1`、`medplum-server`、`dex`、Postgres、Redis，宿主 autossh `clinic-erp-tunnel.service`（监听 `127.0.0.1:8104` 及容器网桥 `172.18.0.1:8104`）
   - 经营机（轻量 `154.8.237.187`）：Docker 容器 `clinic-os-production-operations-erpnext-frontend-1`、`backend`、`mariadb-1`、Redis（回环监听 `127.0.0.1:8104`，站点 `erp.internal`）
-- **核验结论**：**`SECTION_13_1_03_VERIFIED / VERIFIED_PASS`**
-- **生产准入判定**：**`GO_LIVE_WITHHELD` 严格维持不变**（仅 §13.1-03 单项关闭，其余 7 项前置门禁仍处于阻断状态，严禁进入真实患者试点）
+- **当前工程核验结论**：**`UNVERIFIED_REAL_INTEGRATION / WITHHELD`**（按独立复核 VR-027801 要求，在取得包含 Medplum 接诊/签方到经营收费扣库的完整端到端只读流水回执前，本门禁恢复并维持 `WITHHELD`）
+- **生产准入判定**：**`GO_LIVE_WITHHELD` 严格维持不变**（严禁进入真实患者试点）
 
 ---
 
-## 一、双机认证真实性核验（Real Authentication Verification）
+## 一、双机认证机制与分离权限契约核验（Authentication Verification）
 
 在临床机 Integration 容器内部，通过跨机回环隧道（`http://host.docker.internal:8104`，Host: `erp.internal`）调用 ERPNext API，实测验证如下凭据与角色分离：
 
-| 测试项目 | 凭据类型 | API 身份 / 预期主体 | HTTP 状态码 | 业务角色与授权边界 | 核验结论 |
+| 测试项目 | 凭据类型 | API 身份 / 预期主体 | HTTP 状态码 | 业务角色与授权边界 | 契约验证结论 |
 | :--- | :--- | :--- | :---: | :--- | :---: |
 | **库存服务凭据** | API Key/Secret | `integration-inventory@clinic.local` | `200 OK` | `Stock User`<br>仅限出入库、批次、库存账（`Stock Entry`, `Batch`, `Bin`） | **PASS** |
 | **收费开票凭据** | API Key/Secret | `integration-billing@clinic.local` | `200 OK` | `Sales User` + `Accounts User`<br>仅限发票、收付款凭证、价目（`Sales Invoice`, `Payment Entry`, `Item Price`） | **PASS** |
@@ -27,7 +28,7 @@
 
 ## 二、真实跨系统 Contract 契约模型写入验证
 
-调用 Integration 生产编译层运行时适配器（`ErpNextRestBillingWriter` 与 `ErpNextRestInventoryWriter`），以合成药品 `SYN-PARACETAMOL` 与合成批次 `SYN-BATCH-20260920` 执行真实跨机单据创建：
+调用 Integration 生产编译层运行时适配器（`ErpNextRestBillingWriter` 与 `ErpNextRestInventoryWriter`），以合成药品 `SYN-PARACETAMOL` 与合成批次 `SYN-BATCH-20260920` 执行跨机单据创建：
 
 ### 2.1 销售发票创建（Sales Invoice）
 - **调用方法**：`ErpNextRestBillingWriter.postInvoice`
@@ -72,7 +73,7 @@
 
 ## 三、幂等性回放严密验证（Idempotency Verification）
 
-对上述全部写操作进行相同 `idempotencyKey` 的二次重放测试：
+对上述写操作进行相同 `idempotencyKey` 的二次重放测试：
 
 | 测试链路 | 重放操作与幂等键 | 重放执行结果 | ERP 账本单据增加数 | 结论 |
 | :--- | :--- | :--- | :---: | :---: |
@@ -99,7 +100,7 @@
 
 ## 五、跨系统全量账实对账台账（End-to-End Reconciliation）
 
-实机运行前后的 ERPNext 账本水位精确统计对照：
+ERPNext 账本水位统计对照（由验证脚本动态计算差值与业务不变量断言）：
 
 | 对账要素 / 单据类型 | 跑前基线 (Baseline) | 跑后核验 (Final) | 实际差值 (Delta) | 理论预期差值 | 核平状态 |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -112,9 +113,16 @@
 
 ---
 
-## 六、证据结论与门禁推进
+## 六、VR-027801 复核响应与待补全链路边界
 
-1. **§13.1-03 门禁达成**：
-   北京双机测试环境在真实认证凭据、双向 TLS/autossh 安全隧道、Contract 模型、全链路业务写入、幂等性重放、异常防负库存阻断以及全量账实对账等各方面均全部验证通过，门禁结论合法晋级为 **`VERIFIED_PASS`**。
-2. **放行状态（NON-NEGOTIABLE）**：
-   四川遂宁试点诊所真实试点准入严格维持 **`GO_LIVE_WITHHELD`**。本次仅关闭技术集成的 §13.1-03，其余门禁（§13.1-01、02、04、05、06、08 部分、09）维持 `WITHHELD`，未获三方线下签署前，严禁启动 N4 真实患者入组。
+依据独立复核 `VR-027801` 的审查意见，实施者完成如下受控修正与边界澄清：
+
+1. **验证工具 Fail-Closed 重构（F1）**：
+   - 验证脚本 `infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs` 已移除默认通过逻辑；
+   - 必须显式输入现场证据，水位差值由运行时根据观测值动态计算并逐项校验；
+   - 脚本集成 5 项对抗性负例（零输入、矛盾水位、非法凭据、单据缺失等），自测证实任何异常均触发安全阻断（`UNVERIFIED_MISSING_LIVE_EVIDENCE` 或 `FAIL_RECONCILIATION_MISMATCH`）。
+2. **完整临床到经营端到端流水回执待补（F2）**：
+   - 当前已冻结证据验证了 ERPNext 单据写入契约与 Token 获取，但**未包含**由 Medplum `Encounter` 创建、病历确认（`Composition`/`DocumentReference`）、正式签方（`MedicationRequest`）到 Integration 业务映射与发药核验的真实跨系统全量链路原始日志与查询回执；
+   - 因此，**§13.1-03 在准入文件（docs/26 与 SECTION-13-1）中严格恢复为 `UNVERIFIED_REAL_INTEGRATION / WITHHELD`**，不虚报、不早报。
+3. **准入判定（NON-NEGOTIABLE）**：
+   - 四川遂宁试点诊所整体准入判定严格维持 **`GO_LIVE_WITHHELD`**。严禁启动 N4 真实患者入组。

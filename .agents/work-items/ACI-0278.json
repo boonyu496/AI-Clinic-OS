@@ -44,8 +44,8 @@
     "合成全链路跨机执行成功（接诊、正式签方、开票收费、发药核验、扣库过账）",
     "幂等性与异常阻断验证通过，零负库存",
     "Medplum、Postgres 与 ERPNext MariaDB 水位全量对账核平",
-    "更新 docs/26 与 SECTION-13-1 签署包中 §13.1-03 为 VERIFIED_PASS，整体保持 GO_LIVE_WITHHELD",
-    "实机证据入库，自测通过后停在 AWAITING_VALIDATION 等待独立复核"
+    "更新 docs/26 与 SECTION-13-1 签署包中 §13.1-03 为 UNVERIFIED_REAL_INTEGRATION / WITHHELD（待全链路现场回执），整体保持 GO_LIVE_WITHHELD",
+    "实机证据与对抗性负例自测入库，修复 F1-F3 后停在 AWAITING_VALIDATION 等待独立复核"
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "antigravity@host",
@@ -59,10 +59,10 @@
     "uri": "repo://.agents/work-items/task-requests/ACI-0278.json",
     "integrity_sha256": "0b60d859cde72d6efbd22e29cf01ab6cf1ebf3468e0093a9a50e93ae706c89f1"
   },
-  "notes": "Owner authorized real credentials and dual-host cross-system integration verification for §13.1-03.",
+  "notes": "Remediated VR-027801 findings F1-F3: refactored verifier script with fail-closed dynamic reconciliation and negative probes, aligned §13.1-03 to WITHHELD across packs pending full-chain receipts, repaired format.",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0278.json",
-    "integrity_sha256": "f52385887b10dcbf83b0a9686e7e21efd849cf549fe564a4870fd4fc47311652"
+    "integrity_sha256": "56db7c027158e240740b675e9528c2aebe41f4b62a4d54470d6be88f522e4d54"
   },
-  "integrity_sha256": "d55a7ba8c40a11c524239daa9c27bc61737d7d9877caf57fd2d2007f13f98f91"
+  "integrity_sha256": "02e785278b63b6f6f22eb39642293013295eacd07476a3698b8ddd8745eac014"
 }

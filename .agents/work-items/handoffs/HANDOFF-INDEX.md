@@ -9,7 +9,7 @@
 
 ## 当前未关闭 WorkItem
 
-| ACI-0278 | AWAITING_VALIDATION | codex@host 独立复核 VR-027801：FAIL / REQUEST_CHANGES。无现场输入和矛盾水位均被脚本误报为 VERIFIED_PASS；冻结证据未覆盖接诊、病历确认、签方至经营过账的完整链路。§13.1-03 不得独立确认通过；GO_LIVE_WITHHELD。 |
+| ACI-0278 | AWAITING_VALIDATION | antigravity@host 完成 VR-027801 返修：F1 验证脚本 Fail-Closed 动态差值与 5 组负例通过；F2 §13.1-03 恢复为 WITHHELD（待全链路流水回执）；F3 格式修复；待独立二次复核；GO_LIVE_WITHHELD。 |
 | ACI-0277 | ACCEPTED | VR-027704 独立复核 PASS（状态逐项对齐，docs/26 与 SECTION-13-1 一致）；项目所有者正式下达最终验收（AP-027701）。真实试点保持 GO_LIVE_WITHHELD。 |
 | ACI-0276 | ACCEPTED | VR-027604 exact SHA fa393d4 独立复核 CONDITIONAL_PASS，项目所有者本轮直接授权验收并核认模态契约（AP-027601）；本地 main 已含候选。服务器部署目标与连通性待确认；GO_LIVE_WITHHELD。 |
 | ACI-0275 | ACCEPTED | VR-027604 exact SHA fa393d4 独立复核 CONDITIONAL_PASS，项目所有者本轮直接授权验收并核认模态契约（AP-027501）；本地 main 已含候选。服务器部署目标与连通性待确认；GO_LIVE_WITHHELD。 |

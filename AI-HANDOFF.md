@@ -11924,3 +11924,46 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
 - Git worktree 已正常注销；git worktree list 不再列出 C:\Temp\aci0278-review-99a0b66-codex-26b85bfa。
 - frozen pnpm install 产生的 apps、packages、services、node_modules 忽略目录仍留在该临时路径。针对该已核对路径的 PowerShell 递归删除被自动审批策略拒绝，理由仅为 blocked by policy；未继续尝试删除。
 - 复核结论仍为 FAIL / REQUEST_CHANGES，ACI-0278 保持 AWAITING_VALIDATION，GO_LIVE_WITHHELD 保持。
+
+## 2026-09-24 17:35 +08:00｜antigravity@host｜ACI-0278 受控返修完成（响应 VR-027801 阻断项 F1–F3，待二次独立复核）
+
+- 更新时间与状态：2026-09-24 17:35 +08:00；`AWAITING_VALIDATION`，`GO_LIVE_WITHHELD` 严格保持，未启动 N4 真实患者试点。
+- 任务目标：响应独立复核报告 VR-027801 阻断项 F1–F3（无现场输入或矛盾水位误报通过、冻结证据未覆盖完整临床到经营流水回执、格式检查失败），执行全面受控返修。
+- 完成结果：
+  1. F1 修复：重构 `infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs`，实行 Fail-Closed 机制，无现场输入时坚决返回 `UNVERIFIED_MISSING_LIVE_EVIDENCE`；实时根据输入动态计算水位差值并逐项断言业务不变量；集成 5 组对抗性负例（零输入、999->0 矛盾发票水位、0->999 矛盾库存水位、非法凭据状态、未付款单据），`--self-test` 严格自测通过；
+  2. F2 修复：门禁状态与冻结证据严格回退对齐，在 `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md` 与 `SECTION-13-1-PILOT-SIGN-OFF-PACK.md` 中将 §13.1-03 恢复为 `UNVERIFIED_REAL_INTEGRATION / WITHHELD`（待全链路真实只读流水回执）；更新取证文件明确标注当前边界；
+  3. F3 修复：全面纠正 Markdown 与文件格式，`corepack pnpm format:check` 与 `git diff --check` 100% 绿色通过；
+  4. 治理同步：同步更新 WorkItem、AgentOutput 自哈希与引用哈希，10 项变更路径与 `git diff 4218229..HEAD` 精准对齐。
+- 变更文件（10 项）：
+  - `.agents/work-items/ACI-0278.json`
+  - `.agents/work-items/agent-outputs/ACI-0278.json`
+  - `.agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md`
+  - `.agents/work-items/handoffs/ACI-0278.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `.agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md`
+  - `infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs`
+- 实际执行的检查及结果：
+  - `test:dual-host-integration`（含 5 组对抗负例自测）：PASS；
+  - `test:pre-pilot-gates`（N3 预检审计机检）：PASS；
+  - `validate:agent-governance`：PASS（agents=13, schemas=5）；
+  - `validate:work-items`：PASS；
+  - `validate:handoffs`：PASS（tasks=151）；
+  - `scan:sensitive-logs`：PASS（零凭据泄露）；
+  - `corepack pnpm format:check`：PASS；
+  - `git diff --check`：PASS（零空白错误）。
+- 数据归属/权限/审计/临床安全影响：
+  - 严格保持 Medplum 与 ERPNext 数据所有权划分；
+  - 修复验证脚本使得无真实证据或矛盾数据绝对无法误报通过；
+  - §13.1-03 诚实回退为 `WITHHELD`，零提前放行；
+  - 四川遂宁试点诊所真实试点准入严格维持 `GO_LIVE_WITHHELD`，严禁启动 N4 真实患者入组。
+- 阻塞或剩余风险：
+  - §13.1-01～06、§13.1-08（部分）及 §13.1-09 维持 WITHHELD；
+  - 试点启动包三方线下签字尚未完成；
+  - 本返修候选工单停在 AWAITING_VALIDATION，待非实施者独立 AI 进行二次独立复核。
+- 下一步明确动作：
+  - 在岗锁释放在 `FREE` 并冻结新候选提交 SHA；
+  - 移交非实施者独立 AI（如 `cursor@host` 或 `codex@host`）在干净 detached worktree 独立复核 ACI-0278 返修候选并出具二次独立复核报告。
+- 建议技能：`review-security`、`governance`、`handoff`。
