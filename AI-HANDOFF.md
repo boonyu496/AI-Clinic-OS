@@ -11967,3 +11967,19 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   - 在岗锁释放在 `FREE` 并冻结新候选提交 SHA；
   - 移交非实施者独立 AI（如 `cursor@host` 或 `codex@host`）在干净 detached worktree 独立复核 ACI-0278 返修候选并出具二次独立复核报告。
 - 建议技能：`review-security`、`governance`、`handoff`。
+## 2026-09-24 18:23 +08:00｜codex@host｜ACI-0278 返修候选二次独立复核 FAIL
+
+- 更新时间与状态：2026-09-24 18:23 +08:00；VR-027802 为 FAIL / REQUEST_CHANGES；ACI-0278 保持 AWAITING_VALIDATION，§13.1-03 保持 UNVERIFIED_REAL_INTEGRATION / WITHHELD，整体 GO_LIVE_WITHHELD 保持。
+- 任务目标：在干净 detached worktree 复核 d4270b3 的 F1–F3、对抗负例、门禁状态及格式。
+- 完成结果：候选和父 SHA 固定；10/10 变更路径一致。F1 独立伪造摘要仍触发 VERIFIED_PASS（负库存、无单据 ID、失败幂等/故障输入被改写为通过）；F2 签署包总述仍将 §13.1-03 称为已通过实机核验；F3 格式通过。报告为 .agents/work-items/validation-reports/ACI-0278-VR-027802.md 与同名 JSON。未改候选代码。
+- 变更文件：新增 VR-027802 两份报告；追加 .agents/work-items/handoffs/ACI-0278.md 与 AI-HANDOFF.md；更新 .agents/work-items/handoffs/HANDOFF-INDEX.md、AI-ONDUTY.md、C:\Temp\ai-clinic-os-handoff.md。
+- 实际检查：exact-SHA detached 工作树、10/10 changed_paths、git diff --check、自哈希/引用字节哈希、frozen install、五项内置负例、自建六项矩阵、N3 合成审计、治理/交接、敏感日志、全量 format:check、Lint、typecheck 均执行；内置负例 PASS，自建伪造摘要负例与签署包全篇状态对齐 FAIL。未运行远程双机查询、完整 pnpm verify 或业务全量测试，原因与边界见报告。
+- 数据归属/权限/审计/临床安全影响：未接触远程主机、凭据、数据库或真实患者数据；未修改业务实现、权限、审计或库存策略。继续阻断未经证据支持的真实集成通过声明。
+- 阻塞或剩余风险：验证脚本仍可生成假通过，签署包状态自相矛盾，完整临床至经营只读流水仍未入库。
+- 下一步明确动作：受控返修 F1/F2，维护 §13.1-03 WITHHELD 与 GO_LIVE_WITHHELD；冻结新 SHA 后再次独立复核。
+- 建议技能：handoff、governance。
+## 2026-09-24 18:24 +08:00｜codex@host｜VR-027802 临时 worktree 清理说明
+
+- Git 已注销 C:\Temp\aci0278-rereview-d4270b3-codex；git worktree list 不再列出该路径。
+- frozen pnpm install 留下 apps、packages、services、node_modules 忽略目录。前次同类递归清理被自动审批策略以 blocked by policy 拒绝，本轮未重复该被拒动作，残留目录保留。
+- VR-027802 仍为 FAIL / REQUEST_CHANGES；ACI-0278 保持 AWAITING_VALIDATION，GO_LIVE_WITHHELD 保持。

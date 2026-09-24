@@ -1,0 +1,116 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027802",
+  "work_item_id": "ACI-0278",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "d4270b3eec509325fd4aab38774af8f6d0bf79f2",
+  "commands": [
+    "git rev-parse HEAD; git rev-parse HEAD^; git status --porcelain=v1; git diff --check HEAD^..HEAD",
+    "Compare git diff --name-only HEAD^..HEAD with AgentOutput.changed_paths and verify self/reference hashes",
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm test:dual-host-integration and independent negative matrix",
+    "Check docs/26 and Section 13.1 sign-off pack row, header, and pre-signature summary",
+    "corepack pnpm test:pre-pilot-gates; N3 full synthetic audit",
+    "corepack pnpm validate:agent-governance; validate:work-items; validate:handoffs; scan:sensitive-logs",
+    "corepack pnpm format:check; corepack pnpm lint; corepack pnpm typecheck"
+  ],
+  "results": [
+    {
+      "command": "git rev-parse HEAD; git rev-parse HEAD^; git status --porcelain=v1; git diff --check HEAD^..HEAD",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027802.md",
+        "integrity_sha256": "66b8928d1cf6849b622bf674a412c9e2c09194af1f7381104c1be76b77749297"
+      }
+    },
+    {
+      "command": "Compare git diff --name-only HEAD^..HEAD with AgentOutput.changed_paths and verify self/reference hashes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027802.md",
+        "integrity_sha256": "66b8928d1cf6849b622bf674a412c9e2c09194af1f7381104c1be76b77749297"
+      }
+    },
+    {
+      "command": "corepack pnpm install --frozen-lockfile",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027802.md",
+        "integrity_sha256": "66b8928d1cf6849b622bf674a412c9e2c09194af1f7381104c1be76b77749297"
+      }
+    },
+    {
+      "command": "corepack pnpm test:dual-host-integration and independent negative matrix",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027802.md",
+        "integrity_sha256": "66b8928d1cf6849b622bf674a412c9e2c09194af1f7381104c1be76b77749297"
+      }
+    },
+    {
+      "command": "Check docs/26 and Section 13.1 sign-off pack row, header, and pre-signature summary",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027802.md",
+        "integrity_sha256": "66b8928d1cf6849b622bf674a412c9e2c09194af1f7381104c1be76b77749297"
+      }
+    },
+    {
+      "command": "corepack pnpm test:pre-pilot-gates; N3 full synthetic audit",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027802.md",
+        "integrity_sha256": "66b8928d1cf6849b622bf674a412c9e2c09194af1f7381104c1be76b77749297"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:agent-governance; validate:work-items; validate:handoffs; scan:sensitive-logs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027802.md",
+        "integrity_sha256": "66b8928d1cf6849b622bf674a412c9e2c09194af1f7381104c1be76b77749297"
+      }
+    },
+    {
+      "command": "corepack pnpm format:check; corepack pnpm lint; corepack pnpm typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027802.md",
+        "integrity_sha256": "66b8928d1cf6849b622bf674a412c9e2c09194af1f7381104c1be76b77749297"
+      }
+    }
+  ],
+  "coverage": [
+    "Exact candidate d4270b3 and parent 4218229, clean detached worktree, 10 changed paths",
+    "F1 built-in five negative probes and independent forged-summary bypass with negative stock and failed idempotency/failure input",
+    "F2 full Section 13.1 sign-off pack row, header, and pre-signature summary consistency",
+    "F3 frozen dependency install, full format check, diff check, lint, typecheck, governance and synthetic N3 audit"
+  ],
+  "unverified_items": [
+    "Complete Medplum to Integration to ERP clinical-to-operational live receipts remain absent",
+    "No remote host login, database read or write, or real patient data used in this review",
+    "Full pnpm verify and unrelated business suites not run after deterministic F1 and F2 blockers",
+    "GO_LIVE_WITHHELD remains; Section 13.1-03 must stay UNVERIFIED_REAL_INTEGRATION / WITHHELD"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027802.md",
+      "integrity_sha256": "66b8928d1cf6849b622bf674a412c9e2c09194af1f7381104c1be76b77749297"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
+      "integrity_sha256": "bb279960350782e388d6eb708fdbeb506bc21f3aa208b874285bd682148444bf"
+    }
+  ],
+  "integrity_sha256": "e08b5aa0c3179b6be76c059bc314dbaeacc66b7aff8acbfd08fa593678a2baa0"
+}
