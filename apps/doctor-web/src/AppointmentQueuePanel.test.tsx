@@ -112,4 +112,33 @@ describe("Appointment queue", () => {
     expect(onDirectVisit).toHaveBeenCalledOnce();
     expect(onBook).not.toHaveBeenCalled();
   });
+
+  it("hides duplicate primary actions bar when hideActionsBar prop is passed", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        jsonResponse({
+          data: {
+            appointments: [],
+          },
+        }),
+      ),
+    );
+
+    render(
+      <AppointmentQueuePanel
+        hideActionsBar
+        onBook={vi.fn()}
+        onDirectVisit={vi.fn()}
+      />,
+    );
+
+    expect(
+      screen.queryByRole("region", { name: "候诊快捷操作" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "＋ 直接接诊" }),
+    ).not.toBeInTheDocument();
+    expect(await screen.findByText("当天没有待处理预约")).toBeInTheDocument();
+  });
 });

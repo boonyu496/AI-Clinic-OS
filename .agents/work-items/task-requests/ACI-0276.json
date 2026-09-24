@@ -1,0 +1,111 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "e9c81210-91bf-4b32-9cb7-6d43e571e31c",
+  "work_item_id": "ACI-0276",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "requirements-governance",
+  "correlation_id": "c8e32a19-5219-4ce4-89d0-2d167e92f123",
+  "causation_id": "a1cfc9d3-13f5-4b98-cfcb-f1133d79d405",
+  "risk_level": "MEDIUM",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/evidence/ACI-0276-authorization-scope.md",
+        "integrity_sha256": "683142380c069794bbdff4844941be87968f540ff31278fad8a8c2d4f350be0e",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized Phase 3: Nurse care workspace visual upgrade, billing/dispense deduplication and status pills, and TypeSafe Jev low-confidence wavy underline styling."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "683142380c069794bbdff4844941be87968f540ff31278fad8a8c2d4f350be0e"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/evidence/ACI-0276-authorization-scope.md",
+      "integrity_sha256": "683142380c069794bbdff4844941be87968f540ff31278fad8a8c2d4f350be0e",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner authorized Phase 3: Nurse care workspace visual upgrade, billing/dispense deduplication and status pills, and TypeSafe Jev low-confidence wavy underline styling."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "READ_ONLY",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0276-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "实现旗舰诊疗座舱第 3 阶段：护士端与收费发药页信息重塑、去重清洗与 Jev 深入微视觉。",
+  "non_goals": [
+    "不修改临床业务事实逻辑",
+    "不修改认证与权限规则",
+    "不触碰生产数据库",
+    "不 push 或 deploy"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/src/workspace/BillingShellPage.tsx",
+    "apps/doctor-web/src/AppointmentQueuePanel.tsx",
+    "apps/doctor-web/src/workspace/NurseWorkspaceView.tsx",
+    "packages/ui/src/styles.css",
+    "apps/doctor-web/src/styles.css",
+    "apps/doctor-web/src/AppointmentQueuePanel.test.tsx",
+    "apps/doctor-web/src/workspace/NurseWorkspaceView.test.tsx",
+    "apps/doctor-web/src/workspace/BillingShellPage.test.tsx",
+    "apps/doctor-web/src/a11y-layout.test.tsx",
+    "output/visual-audit/**",
+    ".agents/work-items/ACI-0276.json",
+    ".agents/work-items/task-requests/ACI-0276.json",
+    ".agents/work-items/agent-outputs/ACI-0276.json",
+    ".agents/work-items/evidence/ACI-0276-*.md",
+    ".agents/work-items/handoffs/ACI-0276.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "不得修改临床业务与安全规则",
+    "不得合并签方、收费、发药或库存正式动作",
+    "不得实施者自我最终验收、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/evidence/ACI-0276-authorization-scope.md",
+      "integrity_sha256": "683142380c069794bbdff4844941be87968f540ff31278fad8a8c2d4f350be0e",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner authorized Phase 3: Nurse care workspace visual upgrade, billing/dispense deduplication and status pills, and TypeSafe Jev low-confidence wavy underline styling."
+    }
+  ],
+  "expected_outputs": [
+    "Deduplicated billing notice and nurse toolbar buttons",
+    "Jane translucent status capsules in packages/ui/src/styles.css",
+    "Nurse CTA and billing stepper modernizations in apps/doctor-web/src/styles.css",
+    "Real browser screenshots in output/visual-audit/"
+  ],
+  "acceptance_criteria": [
+    "doctor-web 单元/无障碍测试全数通过（256/256）",
+    "design-tokens 单元测试全数通过（4/4）",
+    "F-06 冗余清洗完成，护士端与收费发药页无重复提示/按钮",
+    "全局 StatusBadge 呈现 Jane 半透明胶囊质感",
+    "所有治理与静态检查通过"
+  ],
+  "fallback": "Revert component deduplication and CSS rules to previous state if regressions occur.",
+  "integrity_sha256": "d5bce1b33c6ccba5b7ccb531dbcedbcc419b16c83e546a6ec6dbbc626ddeadcb"
+}

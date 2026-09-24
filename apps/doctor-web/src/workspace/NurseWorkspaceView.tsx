@@ -96,6 +96,7 @@ export function NurseWorkspaceView({
         </div>
       </div>
       <AppointmentQueuePanel
+        hideActionsBar
         onBook={onOpenAppointmentBooking}
         onDirectVisit={onOpenQuickVisit}
         refreshToken={appointmentRefreshToken}

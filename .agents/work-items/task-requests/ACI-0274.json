@@ -1,0 +1,102 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "c8942071-70bf-4d51-8288-fa07f6fbb1a9",
+  "work_item_id": "ACI-0274",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "requirements-governance",
+  "correlation_id": "f4c93a02-86f3-4cf1-9b16-562e8471bd70",
+  "causation_id": "f9bfb8c2-02f4-4a97-bfcb-e0022c68c394",
+  "risk_level": "MEDIUM",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/evidence/ACI-0274-authorization-scope.md",
+        "integrity_sha256": "c8efd184251732987bff4e4fbedd2a57ab0b95db6806d638e4525be61bd66d81",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized Phase 1: Clinic Calm design tokens and top-bar/responsive visual bug fixes."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "c8efd184251732987bff4e4fbedd2a57ab0b95db6806d638e4525be61bd66d81"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/evidence/ACI-0274-authorization-scope.md",
+      "integrity_sha256": "c8efd184251732987bff4e4fbedd2a57ab0b95db6806d638e4525be61bd66d81",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner authorized Phase 1: Clinic Calm design tokens and top-bar/responsive visual bug fixes."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "READ_ONLY",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0274-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "objective": "实现旗舰诊疗座舱第 1 阶段：Clinic Calm 设计令牌底座升级与顶栏/响应式视觉修复（F-01, F-02, F-03）。",
+  "non_goals": [
+    "不修改临床业务事实逻辑",
+    "不修改认证与权限规则",
+    "不触碰生产数据库",
+    "不 push 或 deploy"
+  ],
+  "allowed_paths": [
+    "packages/design-tokens/tokens.css",
+    "apps/doctor-web/src/styles.css",
+    ".agents/work-items/ACI-0274.json",
+    ".agents/work-items/task-requests/ACI-0274.json",
+    ".agents/work-items/agent-outputs/ACI-0274.json",
+    ".agents/work-items/evidence/ACI-0274-*.md",
+    ".agents/work-items/handoffs/ACI-0274.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "不得修改临床业务与安全规则",
+    "不得合并签方、收费、发药或库存正式动作",
+    "不得实施者自我最终验收、push 或 deploy"
+  ],
+  "inputs": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/evidence/ACI-0274-authorization-scope.md",
+      "integrity_sha256": "c8efd184251732987bff4e4fbedd2a57ab0b95db6806d638e4525be61bd66d81",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner authorized Phase 1: Clinic Calm design tokens and top-bar/responsive visual bug fixes."
+    }
+  ],
+  "expected_outputs": [
+    "Clinic Calm tokens in packages/design-tokens/tokens.css",
+    "WorkspaceChrome and utility bar responsive styles in apps/doctor-web/src/styles.css",
+    "Self-validation evidence and governed handoff"
+  ],
+  "acceptance_criteria": [
+    "design-tokens 与 doctor-web 单元/无障碍测试全数通过",
+    "特大字号 22px 下时钟、字号控件与医生头像完整可见（修复 F-01）",
+    "1024px 视口下顶栏控件不被挤出截断（修复 F-02）",
+    "药品目录与管理员不可用等错误横幅告警色彩温和化（修复 F-03）",
+    "所有治理与静态检查通过"
+  ],
+  "fallback": "Revert CSS adjustments to previous tokens if regressions occur; report issues to owner.",
+  "integrity_sha256": "090ab3f0feb40d51fec2557b0298cfc2ff57bfc2f7feedfc7571d167729fd5bd"
+}

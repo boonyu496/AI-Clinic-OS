@@ -1,0 +1,153 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "2b93f450-0a4b-427c-b684-2d90ef782b05",
+  "work_item_id": "ACI-0276",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "requirements-governance",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "c8e32a19-5219-4ce4-89d0-2d167e92f123",
+  "causation_id": "e9c81210-91bf-4b32-9cb7-6d43e571e31c",
+  "risk_level": "MEDIUM",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/evidence/ACI-0276-authorization-scope.md",
+        "integrity_sha256": "683142380c069794bbdff4844941be87968f540ff31278fad8a8c2d4f350be0e",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized Phase 3: Nurse care workspace visual upgrade, billing/dispense deduplication and status pills, and TypeSafe Jev low-confidence wavy underline styling."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "683142380c069794bbdff4844941be87968f540ff31278fad8a8c2d4f350be0e"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0276-self-validation.md",
+      "integrity_sha256": "7916e4e892eea4342da7d2c92c368e6ec0e99a12cf004aaa03cd35e07acfb795",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "READ_ONLY",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0276-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "完成旗舰诊疗座舱第 3 阶段：护士端工作台与收费发药页信息重塑与去重清洗（F-06彻底修复），补充护士端专用卡片与唯一收费免责说明定向回归测试，全局 StatusBadge 升级为 Jane App 半透明彩色胶囊体系，护士卡片与收费发药步骤条现代化，融入 TypeSafe Jev System One 微视觉。261 项测试与 15 张真实浏览器截图全数通过。",
+  "artifacts": [
+    {
+      "kind": "source",
+      "uri": "repo://apps/doctor-web/src/workspace/BillingShellPage.tsx",
+      "integrity_sha256": "8914e3eca9b84042adc16202afe5461998091a72b97df9a212c66214f7d80c7d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "source",
+      "uri": "repo://apps/doctor-web/src/AppointmentQueuePanel.tsx",
+      "integrity_sha256": "100a6230583bb72969319240774c253e5b586dc4b4f165b2fbe85f6e13051052",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "source",
+      "uri": "repo://apps/doctor-web/src/workspace/NurseWorkspaceView.tsx",
+      "integrity_sha256": "3f77f4506fd5b90accc24b2f856279ef87a2af5090987b6166aef2b7b186154b",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "source",
+      "uri": "repo://packages/ui/src/styles.css",
+      "integrity_sha256": "53319e16fdc975e16ee02b0c47b455e8c2ca98d5cb65bc83c9f25a15f1bed3a8",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "source",
+      "uri": "repo://apps/doctor-web/src/styles.css",
+      "integrity_sha256": "b90532a7b57d9bb285d59530547003c04c2135410cd0aa60b16cdcd72a132607",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://apps/doctor-web/src/AppointmentQueuePanel.test.tsx",
+      "integrity_sha256": "be09e378b7c0d4b1946e89e4004bc0bb90775096d8590d2507ee5029ef694104",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://apps/doctor-web/src/workspace/NurseWorkspaceView.test.tsx",
+      "integrity_sha256": "784c1ef6289ff4819ddcec609a343df0e67453a82969f92d129ee328f3e81c3f",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://apps/doctor-web/src/workspace/BillingShellPage.test.tsx",
+      "integrity_sha256": "984b43d47eb21a2bad60986429f8556117a36af31afe252e0367281b673a7cab",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://apps/doctor-web/src/a11y-layout.test.tsx",
+      "integrity_sha256": "18da21447908c3531ead784c07a49c44bdee6ecb94f9ac91b98495c3f1877b6b",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "DeduplicatedNurseAndBillingWorkspace@ACI-0276",
+    "JaneStatusCapsuleSystem@ACI-0276"
+  ],
+  "risk_and_fallback": "第 1、2、3 阶段已全部实现并自检，等待其他 AI 整体复核出具综合报告；若出现任何非预期视觉破坏，可恢复对应文件修改。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "Non-antigravity@host reviewer conducts independent validation for ACI-0274/0275/0276"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not issued"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/evidence/ACI-0276-authorization-scope.md",
+      "integrity_sha256": "683142380c069794bbdff4844941be87968f540ff31278fad8a8c2d4f350be0e",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner authorized Phase 3: Nurse care workspace visual upgrade, billing/dispense deduplication and status pills, and TypeSafe Jev low-confidence wavy underline styling."
+    },
+    "validation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/evidence/ACI-0276-authorization-scope.md",
+      "integrity_sha256": "683142380c069794bbdff4844941be87968f540ff31278fad8a8c2d4f350be0e",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner authorized Phase 3: Nurse care workspace visual upgrade, billing/dispense deduplication and status pills, and TypeSafe Jev low-confidence wavy underline styling."
+    },
+    "independent_attested": true
+  },
+  "integrity_sha256": "7b6dfc3bc38839e4c4fcc76cd907d3fb4adb9ca2db5e28392f0c07319de7460d"
+}

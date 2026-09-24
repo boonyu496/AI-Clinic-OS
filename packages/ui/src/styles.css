@@ -80,36 +80,43 @@
 
 .clinic-status {
   align-items: center;
-  border-radius: var(--clinic-radius-pill);
+  border-radius: var(--clinic-radius-pill, 9999px);
   display: inline-flex;
   font-size: var(--clinic-font-size-caption);
-  font-weight: 500;
+  font-weight: 600;
   gap: var(--clinic-space-1);
   line-height: var(--clinic-line-height-caption);
-  padding: 3px var(--clinic-space-2);
+  padding: 3px var(--clinic-space-2-5, 10px);
+  border: 1px solid transparent;
+  transition: all 0.15s ease-in-out;
 }
 
 .clinic-status--neutral {
-  background: var(--clinic-color-background);
-  color: var(--clinic-color-text-secondary);
+  background: var(--clinic-pill-bg-neutral, rgba(241, 245, 249, 0.7));
+  border-color: var(--clinic-pill-border-neutral, rgba(226, 232, 240, 0.8));
+  color: var(--clinic-pill-text-neutral, #475569);
 }
 
 .clinic-status--success {
-  background: #e8f5ee;
-  color: var(--clinic-color-success);
+  background: var(--clinic-pill-bg-success, rgba(220, 252, 231, 0.7));
+  border-color: var(--clinic-pill-border-success, rgba(187, 247, 208, 0.8));
+  color: var(--clinic-pill-text-success, #15803d);
 }
 
 .clinic-status--warning {
-  background: #fff5df;
-  color: var(--clinic-color-warning);
+  background: var(--clinic-pill-bg-warning, rgba(254, 243, 199, 0.7));
+  border-color: var(--clinic-pill-border-warning, rgba(253, 230, 138, 0.8));
+  color: var(--clinic-pill-text-warning, #92400e);
 }
 
 .clinic-status--danger {
-  background: #fbeaea;
-  color: var(--clinic-color-danger);
+  background: var(--clinic-pill-bg-danger, rgba(254, 226, 226, 0.7));
+  border-color: var(--clinic-pill-border-danger, rgba(254, 202, 202, 0.8));
+  color: var(--clinic-pill-text-danger, #b91c1c);
 }
 
 .clinic-status--info {
-  background: #eaf2fb;
-  color: var(--clinic-color-info);
+  background: var(--clinic-pill-bg-info, rgba(224, 242, 254, 0.7));
+  border-color: var(--clinic-pill-border-info, rgba(186, 230, 253, 0.8));
+  color: var(--clinic-pill-text-info, #0369a1);
 }

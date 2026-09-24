@@ -85,10 +85,6 @@ export function BillingShellPage({
           )}
         </aside>
       </div>
-
-      <p className="billing-shell-page__notice">
-        收费是经营记录，不是临床记录或处方。此页复用既有收费、付款、退款、发药核验与库存过账接口，不会编造已支付或已同步成功。
-      </p>
     </section>
   );
 }

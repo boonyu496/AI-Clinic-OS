@@ -120,7 +120,7 @@ export function AppointmentBookingDialog({
       className="dialog-backdrop"
       role="dialog"
     >
-      <section className="quick-visit-dialog">
+      <section className="appointment-booking-dialog dialog-card">
         <header className="dialog-header">
           <div>
             <p className="eyebrow">员工预约</p>

@@ -1,0 +1,60 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0275",
+  "title": "旗舰诊疗座舱第 2 阶段：常驻患者安全看板（Storyboard）与右侧滑入式模态抽屉（Modal Drawer）",
+  "construction_phase": "CONSTRUCTION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "requirements-governance",
+  "objective": "实现旗舰诊疗座舱第 2 阶段：常驻患者安全看板（Storyboard）与右侧滑入式模态抽屉（Modal Drawer）。",
+  "non_goals": [
+    "不修改临床业务事实逻辑",
+    "不修改认证与权限规则",
+    "不触碰生产数据库",
+    "不 push 或 deploy"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/src/pages/QuickVisit.tsx",
+    "apps/doctor-web/src/AppointmentBookingDialog.tsx",
+    "apps/doctor-web/src/styles.css",
+    "output/visual-audit/**",
+    ".agents/work-items/ACI-0275.json",
+    ".agents/work-items/task-requests/ACI-0275.json",
+    ".agents/work-items/agent-outputs/ACI-0275.json",
+    ".agents/work-items/evidence/ACI-0275-*.md",
+    ".agents/work-items/handoffs/ACI-0275.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "不得修改临床业务与安全规则",
+    "不得合并签方、收费、发药或库存正式动作",
+    "不得实施者自我最终验收、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "doctor-web 单元/无障碍测试全数通过（261/261）",
+    "常驻患者安全看板在就诊态清晰展示患者信息与 Jane 风格状态胶囊",
+    "直接接诊采用右侧 680px 模态抽屉，且与居中预约弹窗样式彻底解耦",
+    "所有治理与静态检查通过"
+  ],
+  "safe_default": "READ_ONLY",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "reviewer.independent",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0275.json",
+    "integrity_sha256": "3a3fe6201f311eed7b7cf47f10030fde7692f672fa7323055e47d8396cc4a038"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0275.json",
+    "integrity_sha256": "24176dc06911873b02e572c44e055de456ed7b1adb110341c7b1a9c64f50e7da"
+  },
+  "notes": "Owner authorized Phase 2 implementation. Candidate implemented and self-validated; awaiting independent review before Phase 3.",
+  "integrity_sha256": "760661eb86aa7a330c3e9c4f74b596bbd73e5cf00bd0911cf5321586ecaf2efd"
+}

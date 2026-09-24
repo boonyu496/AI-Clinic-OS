@@ -1,0 +1,124 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "2661d4a0-72fb-4e1b-801a-8bb7c664b4c7",
+  "work_item_id": "ACI-0274",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "requirements-governance",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "f4c93a02-86f3-4cf1-9b16-562e8471bd70",
+  "causation_id": "c8942071-70bf-4d51-8288-fa07f6fbb1a9",
+  "risk_level": "MEDIUM",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/evidence/ACI-0274-authorization-scope.md",
+        "integrity_sha256": "c8efd184251732987bff4e4fbedd2a57ab0b95db6806d638e4525be61bd66d81",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized Phase 1: Clinic Calm design tokens and top-bar/responsive visual bug fixes."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "c8efd184251732987bff4e4fbedd2a57ab0b95db6806d638e4525be61bd66d81"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0274-self-validation.md",
+      "integrity_sha256": "8d13b34ef515fde119cda4eec3d118cee8251c5aa28cb3e8f61328e0361c5ef0",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "READ_ONLY",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0274-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "完成旗舰诊疗座舱第 1 阶段：设计令牌底座升级为 Clinic Calm（温润 Slate 中性色、Medical Teal 品牌主色、Jane 风格半透明胶囊系统、柔和微弥散阴影系统），并修复医生端顶栏与侧边栏响应式视觉缺陷（F-01 特大字号 22px 控件挤出、F-02 1024px 视口截断、F-03 错误提示大红粉红底生硬感）。全部 256 项医生端测试、4 项设计令牌测试与 13 张真实浏览器截图验证通过。",
+  "artifacts": [
+    {
+      "kind": "source",
+      "uri": "repo://packages/design-tokens/tokens.css",
+      "integrity_sha256": "a4baeb184a2d02a63bcae30f97fc975ae0660c99a132dbf8e1513217842db15a",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "source",
+      "uri": "repo://apps/doctor-web/src/styles.css",
+      "integrity_sha256": "b90532a7b57d9bb285d59530547003c04c2135410cd0aa60b16cdcd72a132607",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://apps/doctor-web/src/a11y-layout.test.tsx",
+      "integrity_sha256": "18da21447908c3531ead784c07a49c44bdee6ecb94f9ac91b98495c3f1877b6b",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ClinicCalmDesignTokens@ACI-0274",
+    "WorkspaceChromeResponsiveStyles@ACI-0274"
+  ],
+  "risk_and_fallback": "第 2 阶段（常驻患者看板与非模态接诊抽屉）及后续 UI 变更需在独立复核与所有者明确指令后开展；若出现回归，可通过恢复 CSS 令牌和规则回退。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "Non-antigravity@host reviewer conducts independent validation"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not issued"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/evidence/ACI-0274-authorization-scope.md",
+      "integrity_sha256": "c8efd184251732987bff4e4fbedd2a57ab0b95db6806d638e4525be61bd66d81",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner authorized Phase 1: Clinic Calm design tokens and top-bar/responsive visual bug fixes."
+    },
+    "validation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/evidence/ACI-0274-authorization-scope.md",
+      "integrity_sha256": "c8efd184251732987bff4e4fbedd2a57ab0b95db6806d638e4525be61bd66d81",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner authorized Phase 1: Clinic Calm design tokens and top-bar/responsive visual bug fixes."
+    },
+    "approval_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/evidence/ACI-0274-authorization-scope.md",
+      "integrity_sha256": "c8efd184251732987bff4e4fbedd2a57ab0b95db6806d638e4525be61bd66d81",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner authorized Phase 1: Clinic Calm design tokens and top-bar/responsive visual bug fixes."
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "7f6d1829cb769d1e6b605af2984ff0431d842d0ffe130da0f7f723f5cb5b2896"
+}

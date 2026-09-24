@@ -39,10 +39,12 @@ const statusCopy = {
 };
 
 export function AppointmentQueuePanel({
+  hideActionsBar = false,
   onBook,
   onDirectVisit,
   refreshToken = 0,
 }: {
+  hideActionsBar?: boolean;
   onBook: () => void;
   onDirectVisit: () => void;
   refreshToken?: number;
@@ -163,16 +165,18 @@ export function AppointmentQueuePanel({
 
   return (
     <section aria-label="预约与候诊队列">
-      <section className="primary-actions" aria-label="候诊快捷操作">
-        <Button onClick={onDirectVisit} variant="primary">
-          ＋ 直接接诊
-        </Button>
-        <Button onClick={onDirectVisit}>搜索患者</Button>
-        <Button disabled={status !== "ready"} onClick={onBook}>
-          ＋ 预约患者
-        </Button>
-        <span>预约是可选入口；接诊仍须再次人工确认患者。</span>
-      </section>
+      {!hideActionsBar && (
+        <section className="primary-actions" aria-label="候诊快捷操作">
+          <Button onClick={onDirectVisit} variant="primary">
+            ＋ 直接接诊
+          </Button>
+          <Button onClick={onDirectVisit}>搜索患者</Button>
+          <Button disabled={status !== "ready"} onClick={onBook}>
+            ＋ 预约患者
+          </Button>
+          <span>预约是可选入口；接诊仍须再次人工确认患者。</span>
+        </section>
+      )}
 
       <Card
         className="appointment-board"

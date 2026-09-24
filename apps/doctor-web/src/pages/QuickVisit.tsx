@@ -152,7 +152,7 @@ export function QuickVisit({
     <div
       aria-labelledby="quick-visit-title"
       aria-modal="true"
-      className="dialog-backdrop"
+      className="dialog-backdrop dialog-backdrop--drawer"
       role="dialog"
     >
       <section className="quick-visit-dialog">

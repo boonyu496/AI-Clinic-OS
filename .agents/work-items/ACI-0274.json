@@ -1,0 +1,59 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0274",
+  "title": "旗舰诊疗座舱第 1 阶段：Clinic Calm 设计令牌底座升级与顶栏/响应式视觉修复",
+  "construction_phase": "CONSTRUCTION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "requirements-governance",
+  "objective": "实现旗舰诊疗座舱第 1 阶段：Clinic Calm 设计令牌底座升级与顶栏/响应式视觉修复（F-01, F-02, F-03）。",
+  "non_goals": [
+    "不修改临床业务事实逻辑",
+    "不修改认证与权限规则",
+    "不触碰生产数据库",
+    "不 push 或 deploy"
+  ],
+  "allowed_paths": [
+    "packages/design-tokens/tokens.css",
+    "apps/doctor-web/src/styles.css",
+    ".agents/work-items/ACI-0274.json",
+    ".agents/work-items/task-requests/ACI-0274.json",
+    ".agents/work-items/agent-outputs/ACI-0274.json",
+    ".agents/work-items/evidence/ACI-0274-*.md",
+    ".agents/work-items/handoffs/ACI-0274.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "不得修改临床业务与安全规则",
+    "不得合并签方、收费、发药或库存正式动作",
+    "不得实施者自我最终验收、push 或 deploy"
+  ],
+  "acceptance_criteria": [
+    "design-tokens 与 doctor-web 单元/无障碍测试全数通过",
+    "特大字号 22px 下时钟、字号控件与医生头像完整可见（修复 F-01）",
+    "1024px 视口下顶栏控件不被挤出截断（修复 F-02）",
+    "药品目录与管理员不可用等错误横幅告警色彩温和化（修复 F-03）",
+    "所有治理与静态检查通过"
+  ],
+  "safe_default": "READ_ONLY",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "reviewer.independent",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0274.json",
+    "integrity_sha256": "e9b306d5962712a56e9eb1eb52ffe0409e43d824de6f052e6b9076026256b625"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0274.json",
+    "integrity_sha256": "51e2eecd9d0e1ac762a98dc0182afedb4416b9ceced87ec8aec4eb2aa81b4a5a"
+  },
+  "notes": "Owner authorized Phase 1 implementation. Candidate implemented and self-validated; awaiting independent review before Phase 2.",
+  "integrity_sha256": "d48772f1e2f46da8ee86830ecb183b3740bc000e18f0a5485378cb1de99c731e"
+}

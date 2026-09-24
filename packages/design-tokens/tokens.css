@@ -5,35 +5,64 @@
   --clinic-font-sans:
     "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
 
-  --clinic-color-primary-600: #057d78;
-  --clinic-color-primary-500: #06948e;
-  --clinic-color-primary-100: #c6f1ef;
-  --clinic-color-primary-50: #f0fcfa;
+  /* Clinic Calm 核心主色与渐变 */
+  --clinic-color-primary-700: #0f766e;
+  --clinic-color-primary-600: #0d9488;
+  --clinic-color-primary-500: #14b8a6;
+  --clinic-color-primary-100: #ccfbf1;
+  --clinic-color-primary-50: #f0fdfa;
 
-  --clinic-color-text-primary: #102a43;
-  --clinic-color-text-secondary: #5d7284;
-  --clinic-color-text-muted: #526685;
-  --clinic-color-border: #d1dee5;
-  --clinic-color-background: #e2ebea;
+  /* Clinic Calm 中性背景与文本 (Warm Slate) */
+  --clinic-color-text-primary: #0f172a;
+  --clinic-color-text-secondary: #475569;
+  --clinic-color-text-muted: #64748b;
+  --clinic-color-border: #e2e8f0;
+  --clinic-color-border-subtle: rgba(226, 232, 240, 0.8);
+  --clinic-color-background: #f8fafc;
   --clinic-color-surface: #ffffff;
-  --clinic-color-surface-subtle: #f0f7f6;
+  --clinic-color-surface-subtle: #f1f5f9;
 
-  --clinic-color-success: #087a5a;
-  --clinic-color-warning: #a85a00;
-  --clinic-color-danger: #b51d2b;
-  --clinic-color-info: #3159a5;
+  /* 语义色彩 */
+  --clinic-color-success: #059669;
+  --clinic-color-warning: #d97706;
+  --clinic-color-danger: #e11d48;
+  --clinic-color-info: #0284c7;
 
-  --clinic-color-ai-background: #f3eeff;
-  --clinic-color-ai-border: #d9d0fa;
-  --clinic-color-ai-text: #4830c8;
+  /* AI 辅助视觉规范 (淡紫/置信度微流光) */
+  --clinic-color-ai-background: #faf5ff;
+  --clinic-color-ai-border: #e9d5ff;
+  --clinic-color-ai-text: #7c3aed;
+  --clinic-color-ai-glow: rgba(124, 58, 237, 0.15);
 
-  --clinic-color-sidebar: #061d22;
-  --clinic-color-sidebar-text: #ffffff;
-  --clinic-color-sidebar-muted: #9ec5c9;
-  --clinic-color-sidebar-active: #0e545b;
+  /* 侧边栏 (Slate 900 柔和暗色，消除纯黑压抑) */
+  --clinic-color-sidebar: #0f172a;
+  --clinic-color-sidebar-text: #f8fafc;
+  --clinic-color-sidebar-muted: #94a3b8;
+  --clinic-color-sidebar-active: #134e4a;
   --clinic-color-sidebar-active-text: #ffffff;
   --clinic-color-brand-mark: #0d9488;
   --clinic-color-brand-mark-text: #ffffff;
+
+  /* Jane 风格轻量半透明胶囊系统 (Translucent Status Pills) */
+  --clinic-pill-bg-success: rgba(220, 252, 231, 0.7);
+  --clinic-pill-text-success: #15803d;
+  --clinic-pill-border-success: rgba(187, 247, 208, 0.8);
+
+  --clinic-pill-bg-ai: rgba(243, 238, 255, 0.7);
+  --clinic-pill-text-ai: #6b21a8;
+  --clinic-pill-border-ai: rgba(216, 180, 254, 0.8);
+
+  --clinic-pill-bg-warning: rgba(254, 243, 199, 0.7);
+  --clinic-pill-text-warning: #92400e;
+  --clinic-pill-border-warning: rgba(253, 230, 138, 0.8);
+
+  --clinic-pill-bg-danger: rgba(254, 226, 226, 0.7);
+  --clinic-pill-text-danger: #b91c1c;
+  --clinic-pill-border-danger: rgba(254, 202, 202, 0.8);
+
+  --clinic-pill-bg-neutral: rgba(241, 245, 249, 0.7);
+  --clinic-pill-text-neutral: #475569;
+  --clinic-pill-border-neutral: rgba(226, 232, 240, 0.8);
 
   --clinic-color-success-soft: #e2f5ec;
   --clinic-color-warning-soft: #fff2de;
@@ -70,8 +99,14 @@
   --clinic-font-size-display: calc(28px * var(--font-scale));
   --clinic-line-height-display: calc(36px * var(--font-scale));
 
-  --clinic-shadow-overlay: 0 16px 48px rgb(23 33 38 / 16%);
-  --clinic-focus-ring: 0 0 0 3px rgb(5 125 120 / 22%);
+  /* 柔和微弥散阴影系统 (Soft Elevation) */
+  --clinic-shadow-card:
+    0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --clinic-shadow-card-hover:
+    0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+  --clinic-shadow-overlay:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --clinic-focus-ring: 0 0 0 3px rgba(13, 148, 136, 0.25);
 }
 
 :root[data-font-scale="standard"] {

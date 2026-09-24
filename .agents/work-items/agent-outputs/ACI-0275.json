@@ -1,0 +1,124 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "1a82f340-9a3b-417c-b684-2d90ef781a94",
+  "work_item_id": "ACI-0275",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "requirements-governance",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "b7e21a08-4109-4ce4-89d0-1c056d81e012",
+  "causation_id": "e5192080-87ef-4d32-9cb7-6d43e571e21b",
+  "risk_level": "MEDIUM",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/evidence/ACI-0275-authorization-scope.md",
+        "integrity_sha256": "81e186a10ae3a401cd36308373f6d7fe97e556a418cadff7b66a9ec8c0c54a6e",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized Phase 2: Core Clinic Calm Intelligent Cockpit (Epic persistent safety storyboard, non-modal Quick Visit drawer, TypeSafe Jev system one micro-interactions)."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "81e186a10ae3a401cd36308373f6d7fe97e556a418cadff7b66a9ec8c0c54a6e"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0275-self-validation.md",
+      "integrity_sha256": "7f926a6b2088f4aedb085c6deb941c8295a5ebce4da337a9e1cc11b36c7b9e45",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "READ_ONLY",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0275-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_validation_report"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "完成旗舰诊疗座舱第 2 阶段：落地 Epic 风格常驻患者安全看板（Storyboard）与右侧滑入式模态抽屉（Modal Drawer），抽屉与预约弹窗样式彻底解耦，融入 TypeSafe Jev（System One）微交互。全部 261 项医生端测试与真实浏览器高保真截图实测通过。",
+  "artifacts": [
+    {
+      "kind": "source",
+      "uri": "repo://apps/doctor-web/src/pages/QuickVisit.tsx",
+      "integrity_sha256": "e584cd60d9c3b21d9e15663a667b9a60f420dcd9f2dfb5e436e355d1e1e43e91",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "source",
+      "uri": "repo://apps/doctor-web/src/AppointmentBookingDialog.tsx",
+      "integrity_sha256": "ec7a78ef61a72d04c2882d5c66fc35441b715ff9fcd174cbd613beec35f3b901",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "source",
+      "uri": "repo://apps/doctor-web/src/styles.css",
+      "integrity_sha256": "b90532a7b57d9bb285d59530547003c04c2135410cd0aa60b16cdcd72a132607",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "EpicPatientSafetyStoryboard@ACI-0275",
+    "ModalQuickVisitDrawer@ACI-0275"
+  ],
+  "risk_and_fallback": "第 3 阶段（双视窗同屏联动与交互动效精调）需待独立复核与所有者明确指令后开展；若出现回归，可通过恢复 CSS 规则回退。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "Non-antigravity@host reviewer conducts independent validation"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not issued"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/evidence/ACI-0275-authorization-scope.md",
+      "integrity_sha256": "81e186a10ae3a401cd36308373f6d7fe97e556a418cadff7b66a9ec8c0c54a6e",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner authorized Phase 2: Core Clinic Calm Intelligent Cockpit (Epic persistent safety storyboard, non-modal Quick Visit drawer, TypeSafe Jev system one micro-interactions)."
+    },
+    "validation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/evidence/ACI-0275-authorization-scope.md",
+      "integrity_sha256": "81e186a10ae3a401cd36308373f6d7fe97e556a418cadff7b66a9ec8c0c54a6e",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner authorized Phase 2: Core Clinic Calm Intelligent Cockpit (Epic persistent safety storyboard, non-modal Quick Visit drawer, TypeSafe Jev system one micro-interactions)."
+    },
+    "approval_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/evidence/ACI-0275-authorization-scope.md",
+      "integrity_sha256": "c57406f99833e3849a3a56464a58c2c1423aee9e27eb5f4317ae166e8c7b4094",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner authorized Phase 2: Core Clinic Calm Intelligent Cockpit (Epic persistent safety storyboard, non-modal Quick Visit drawer, TypeSafe Jev system one micro-interactions)."
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "e0f08b9a33dd6e7cd902b8a0a3c0942d22cdfb6c2043b7dccf17a6f268c8076e"
+}

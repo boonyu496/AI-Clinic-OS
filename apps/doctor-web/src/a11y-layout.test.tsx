@@ -100,6 +100,12 @@ describe("Doctor Web accessibility layout contract", () => {
     expect(styles).toContain(".perspective-switcher");
   });
 
+  it("uses dynamic auto columns for .app-shell so side navigation does not overlap main content under font scaling", () => {
+    expect(styles).toMatch(
+      /\.app-shell\s*\{[\s\S]*grid-template-columns:\s*auto minmax\(0,\s*1fr\)\s*!important/m,
+    );
+  });
+
   it("eliminates unscaled component heights and hardcoded body font pixels", () => {
     expect(styles).not.toMatch(/(?:^|[^-\w])height:\s*\d+px/m);
     expect(styles).not.toMatch(/font-size:\s*\d+px/);
