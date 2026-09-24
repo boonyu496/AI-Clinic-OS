@@ -1,0 +1,89 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027811",
+  "work_item_id": "ACI-0278",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "df72063c41be89179d1ba8044f4dc42c462f7455",
+  "parent_commit": "b356569f6183e6998ef0c4f3e8de0870c1815758",
+  "commands": [
+    "Exact candidate and parent in new clean detached worktree; git diff --check and 20 changed-path comparison",
+    "Recompute three governance self-hashes, two evidence references, and twelve receipt byte hashes",
+    "Frozen install; raw receipt verifier; 29-negative/3-positive self-test",
+    "Isolated rehashed replay-response semantic tamper probe",
+    "Independent exact-ID read-only Medplum and Integration Postgres queries on clinical host",
+    "Independent exact-ID read-only ERPNext MariaDB queries on operations host and running image inspections",
+    "corepack pnpm verify"
+  ],
+  "results": [
+    {
+      "command": "Exact SHA, parent, clean detached worktree, diff check and changed paths",
+      "status": "PASS",
+      "detail": "20 actual paths match AgentOutput.changed_paths"
+    },
+    {
+      "command": "Governance and receipt hashes",
+      "status": "PASS",
+      "detail": "3/3 self-hashes, 2/2 evidence references, 12/12 receipt hashes"
+    },
+    {
+      "command": "Oversized-stock and forged-batch probes",
+      "status": "PASS",
+      "detail": "Active Encounter; 409 QUANTITY_EXCEEDS_REMAINING and BATCH_MISMATCH; no probe stock delta"
+    },
+    {
+      "command": "Five same-key replay responses",
+      "status": "FAIL",
+      "detail": "NOTE_CONFIRM_REPLAY and PRESCRIPTION_SIGN_REPLAY returned HTTP 503 audit errors; only billing, payment and stock returned HTTP 200"
+    },
+    {
+      "command": "Independent rehashed semantic probe",
+      "status": "FAIL",
+      "detail": "Changing note replay response error code to AUTH_DENIED and updating both manifest hashes still exits 0 with ok=true"
+    },
+    {
+      "command": "Independent dual-host exact-ID readback and runtime identity",
+      "status": "PASS",
+      "detail": "One note revision, signed prescription, stock posting, verification and charge; extra clinical replay audit attempts; ERP target documents exist, stock ledger -1 and Bin 54; running image IDs match manifest"
+    },
+    {
+      "command": "corepack pnpm verify",
+      "status": "PASS",
+      "detail": "Governance, format, lint, typecheck, audit, tests and build pass; Integration 1442 passed/36 skipped, doctor web 267 passed"
+    },
+    {
+      "command": "Authoritative field-pack gate",
+      "status": "PASS",
+      "detail": "Section 13.1-03 remains UNVERIFIED_REAL_INTEGRATION/WITHHELD and overall GO_LIVE_WITHHELD"
+    }
+  ],
+  "coverage": [
+    "Exact-SHA candidate diff and governance integrity",
+    "All twelve manifest receipt hashes and isolated rehashed replay-response tampering",
+    "Independent current-state read-only Medplum, Integration Postgres and ERPNext queries",
+    "Runtime image IDs",
+    "Full local repository verification and gate alignment"
+  ],
+  "unverified_items": [
+    "Successful same-key note-confirm and prescription-sign replay with stable original result",
+    "Per-operation independently measured pre/post replay baseline and source audit",
+    "Historical Dex TOTP session authenticity and independently measured pre-run baseline"
+  ],
+  "conclusion": "FAIL",
+  "scope_limit": "REQUEST_CHANGES; two of five same-key clinical replays return HTTP 503, while semantic verifier accepts failed responses; ACI-0278 AWAITING_VALIDATION and pilot WITHHELD",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027811.md",
+      "integrity_sha256": "dd5dbec74b6b1bd178bf88b2aa088a103f12c2749125524301d4a07e8d244e18"
+    }
+  ],
+  "integrity_sha256": "de71258157bd2c3de7a2d729b54f80c55559b0ac242c5b148d950895002dee41"
+}

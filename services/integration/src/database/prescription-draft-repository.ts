@@ -51,6 +51,8 @@ interface PrescriptionDraftRow {
   safety_snapshot_json: SafetyFactSnapshot | string | null;
   signed_at: Date | string | null;
   signed_by: string | null;
+  sign_acknowledgment_code: string | null;
+  sign_acknowledgment_text: string | null;
   medication_request_ids: string[] | string | null;
   idempotency_key_hash: string;
   decline_reason_code: PrescriptionDraft["declineReasonCode"] | null;
@@ -64,7 +66,8 @@ const RETURNING_COLUMNS = `
   safety_content_hash, safety_result_hash, safety_rule_pack_id,
   safety_rule_pack_version, safety_rule_pack_content_hash, safety_evaluated_at,
   safety_snapshot_hash, safety_snapshot_json,
-  signed_at, signed_by, medication_request_ids, decline_reason_code,
+  signed_at, signed_by, sign_acknowledgment_code, sign_acknowledgment_text,
+  medication_request_ids, decline_reason_code,
   decline_reason_detail, idempotency_key_hash, updated_at`;
 
 function hash(value: string): string {
@@ -377,6 +380,20 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
       const signKeyHash = hash(`prescription-sign:${input.idempotencyKey}`);
       if (existing.status === "SIGNED") {
         if (existing.idempotency_key_hash === signKeyHash) {
+          if (
+            existing.signed_by !== input.actorId ||
+            existing.sign_acknowledgment_code !==
+              (input.sign.acknowledgmentCode ?? null) ||
+            existing.sign_acknowledgment_text !==
+              (input.sign.acknowledgmentText ?? null)
+          ) {
+            throw new AppError(
+              409,
+              "IDEMPOTENCY_KEY_REUSED",
+              "同一幂等键不能用于不同签方人或确认内容。",
+              false,
+            );
+          }
           return toDraft(existing);
         }
         throw new AppError(

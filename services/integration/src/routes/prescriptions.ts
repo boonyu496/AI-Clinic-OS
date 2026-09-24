@@ -775,7 +775,10 @@ export function registerPrescriptionRoutes(
         idempotencyKey: key,
         operationId,
       });
-      return { data: { prescription: signed }, correlationId: request.id };
+      return {
+        data: { prescription: signed, replayed: signedReplay },
+        correlationId: request.id,
+      };
     } catch (error) {
       await appendAuditOrThrow(audit, {
         ...context,

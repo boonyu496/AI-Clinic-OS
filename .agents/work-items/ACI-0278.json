@@ -48,7 +48,7 @@
     "实机证据与对抗性负例自测入库，修复 F1-F3 后停在 AWAITING_VALIDATION 等待独立复核"
   ],
   "safe_default": "STOP_NO_WRITE",
-  "implementation_principal": "antigravity@host",
+  "implementation_principal": "codex@host",
   "validation_principal": "reviewer.independent",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
@@ -59,10 +59,10 @@
     "uri": "repo://.agents/work-items/task-requests/ACI-0278.json",
     "integrity_sha256": "0b60d859cde72d6efbd22e29cf01ab6cf1ebf3468e0093a9a50e93ae706c89f1"
   },
-  "notes": "Executed Round 11 controlled remediation responding to VR-027810 findings: (F1) Executed over-deduction and forged-batch failure probes on an active (in-progress) synthetic encounter d6b60c30-38fa-4577-a162-ad7b0587efb5, capturing target domain error codes QUANTITY_EXCEEDS_REMAINING and BATCH_MISMATCH with zero negative stock and zero garbage records; (F2) Upgraded verify-dual-host-integration-reconciliation.mjs with strict business semantic checks on failure probes and replay keys, adding negative probes 30-32 (29 negative / 3 positive probes pass); archived complete 12-file raw receipt pack from live dual-host execution; synchronized governance hashes with exact 20 changed_paths. ACI-0278 strictly remains AWAITING_VALIDATION; §13.1-03 and pilot remain WITHHELD.",
+  "notes": "VR-027811 F1/F2 software remediation by codex@host: exact same-operation clinical audit success replay now checks scoped actor/resource identity; note and prescription repositories reject cross-actor or changed sign acknowledgment replay; verifier rejects historical 503 clinical replay responses and requires five-operation original-resource and pre/post readback semantics. Local verification passed. No new live dual-host run or deployment; ACI-0278 remains AWAITING_VALIDATION and Section 13.1-03 / GO_LIVE_WITHHELD remain in force. Implementer cannot independently accept this candidate.",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0278.json",
-    "integrity_sha256": "d6369baf4b43b83ae8edd608bf2259fb17639783b6a30a84d6645803c7a9e5fa"
+    "integrity_sha256": "32d9c7cee97c8ffca91ee4f3c35cfc2110472d4ea52f062f2869c59bee71962f"
   },
-  "integrity_sha256": "1ab1b707822434e732f568551fb38b3d0fe91540c9a862e9ee380b1df5a5e75e"
+  "integrity_sha256": "4ce9444a79f242debe723f4fb44defafac24e12d6a68c26cae3146042bbad623"
 }

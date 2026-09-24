@@ -40,6 +40,16 @@
       "kind": "evidence_receipt",
       "uri": "repo://.agents/work-items/evidence/ACI-0278-VR-027806-remediation.md",
       "integrity_sha256": "a55eafb77e39a57a2443b8da102a5afbf20511ca9ee5f98c67483abc4123e8ad"
+    },
+    {
+      "kind": "evidence_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0278-VR-027811-remediation.md",
+      "integrity_sha256": "61b6dda372fcfd2e03ecbaa5e9d534462b8bf29f246b38cd8e11fa8aade2168d"
+    },
+    {
+      "kind": "evidence_receipt",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027811.md",
+      "integrity_sha256": "dd5dbec74b6b1bd178bf88b2aa088a103f12c2749125524301d4a07e8d244e18"
     }
   ],
   "approval_plan": {
@@ -57,7 +67,7 @@
       }
     ]
   },
-  "summary": "Executed Round 11 controlled remediation responding to VR-027810 findings: (F1) Executed over-deduction and forged-batch failure probes on an active (in-progress) synthetic encounter d6b60c30-38fa-4577-a162-ad7b0587efb5, successfully capturing target domain error codes QUANTITY_EXCEEDS_REMAINING and BATCH_MISMATCH with zero negative stock and zero garbage records; (F2) Upgraded verify-dual-host-integration-reconciliation.mjs with strict business semantic checks on failure probes and replay keys, adding negative probes 30-32 (29 negative / 3 positive probes pass); archived complete 12-file raw receipt pack from live dual-host execution; synchronized governance hashes with exact 20 changed_paths. ACI-0278 strictly remains AWAITING_VALIDATION; §13.1-03 and pilot remain WITHHELD.",
+  "summary": "VR-027811 F1/F2 software remediation by codex@host: scoped same-operation clinical success-audit replay, doctor and sign-acknowledgment binding, explicit prescription replay result, and fail-closed five-operation receipt verification. Frozen historical 503 receipts remain invalid. Local full verify and 36-negative/3-positive verifier self-test passed; no redeployment or new dual-host synthetic replay. ACI-0278 remains AWAITING_VALIDATION; Section 13.1-03 and pilot remain WITHHELD.",
   "deliverables": [
     {
       "path": ".agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
@@ -73,30 +83,32 @@
     },
     {
       "path": "infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs",
-      "description": "Dual-host verification script with fail-closed checks across all 12 receipt files, 29 adversarial negative probes, and --verify-raw-receipts CLI mode"
+      "description": "Fail-closed dual-host receipt verifier with five-operation replay semantics, unchanged historical failure receipts and 36 adversarial negative probes"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0278-VR-027811-remediation.md",
+      "description": "VR-027811 F1/F2 software remediation, local checks, unchanged failing historical receipts and remaining live replay gate"
     }
   ],
   "changed_paths": [
     ".agents/work-items/ACI-0278.json",
     ".agents/work-items/agent-outputs/ACI-0278.json",
-    ".agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/01-medplum-encounter.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/02-medplum-medication-request.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/03-medplum-medication-dispense.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/04-erpnext-sales-invoice.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/05-erpnext-payment-entry.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/06-erpnext-stock-entry.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/07-watermark-reconciliation.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/08-failure-probe-over-deduction-blocked.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/09-failure-probe-forged-batch-blocked.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/10-idempotency-replay-summary.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/integration-postgres-records.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/manifest.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/medplum-document-reference.json",
+    ".agents/work-items/evidence/ACI-0278-VR-027811-remediation.md",
     ".agents/work-items/handoffs/ACI-0278.md",
     ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/validation-reports/ACI-0278-VR-027811.json",
+    ".agents/work-items/validation-reports/ACI-0278-VR-027811.md",
     "AI-HANDOFF.md",
-    "infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs"
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/10-AUDIT-SPEC.md",
+    "infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs",
+    "services/integration/src/database/clinical-record-audit-repository.test.ts",
+    "services/integration/src/database/clinical-record-audit-repository.ts",
+    "services/integration/src/database/encounter-note-repository.test.ts",
+    "services/integration/src/database/encounter-note-repository.ts",
+    "services/integration/src/database/prescription-draft-repository.test.ts",
+    "services/integration/src/database/prescription-draft-repository.ts",
+    "services/integration/src/routes/prescriptions.ts"
   ],
-  "integrity_sha256": "bca1118f728853100e9b654e04800bed91033da4eccec5fc77d072cdd5217912"
+  "integrity_sha256": "32d9c7cee97c8ffca91ee4f3c35cfc2110472d4ea52f062f2869c59bee71962f"
 }

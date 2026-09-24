@@ -1455,36 +1455,94 @@ export function verifyRawReceiptsDirectory(
           "Idempotency replay summary must assert zeroNewErpDocuments and zeroSecondaryStockDeduction true",
         );
       }
+      if (
+        summary10.auditInvariants?.totalSalesInvoicesAfterReplay !==
+          wmk.watermarks?.final?.salesInvoices ||
+        summary10.auditInvariants?.totalPaymentEntriesAfterReplay !==
+          wmk.watermarks?.final?.payments ||
+        summary10.auditInvariants?.totalStockEntriesAfterReplay !==
+          wmk.watermarks?.final?.stockEntries ||
+        summary10.auditInvariants?.finalBinStock !==
+          wmk.watermarks?.final?.binQty ||
+        summary10.auditInvariants?.finalBatchStock !==
+          wmk.watermarks?.final?.batchQty
+      ) {
+        mismatchReasons.push(
+          "Idempotency replay final watermarks must match reconciled source totals",
+        );
+      }
       if (!Array.isArray(summary10.replays) || summary10.replays.length !== 5) {
         mismatchReasons.push(
           "Idempotency replay summary must contain exactly 5 replay operations",
         );
       } else {
-        const expectedOperations = new Set([
-          "NOTE_CONFIRM_REPLAY",
-          "PRESCRIPTION_SIGN_REPLAY",
-          "BILLING_CHARGE_POST_REPLAY",
-          "BILLING_PAYMENT_POST_REPLAY",
-          "STOCK_POSTING_REPLAY",
-        ]);
+        const chargeId = intPg?.billing_charge?.[0]?.charge_id;
+        const expectedOperations = {
+          NOTE_CONFIRM_REPLAY: {
+            suffix: "note-conf",
+            path: `/v1/encounters/${enc.id}/note-confirm`,
+          },
+          PRESCRIPTION_SIGN_REPLAY: {
+            suffix: "rx-sign",
+            path: `/v1/encounters/${enc.id}/prescription-sign`,
+          },
+          BILLING_CHARGE_POST_REPLAY: {
+            suffix: "chg-post",
+            path: `/v1/billing/charges/${chargeId}/post`,
+          },
+          BILLING_PAYMENT_POST_REPLAY: {
+            suffix: "chg-pay",
+            path: `/v1/billing/charges/${chargeId}/payments`,
+          },
+          STOCK_POSTING_REPLAY: {
+            suffix: "stock-post",
+            path: `/v1/encounters/${enc.id}/stock-postings`,
+          },
+        };
         const observedOperations = new Set();
         for (const replay of summary10.replays) {
           if (!replay || typeof replay !== "object") {
             mismatchReasons.push("Replay entry must be an object");
             continue;
           }
+          const expected = expectedOperations[replay.operation];
+          if (!expected || observedOperations.has(replay.operation)) {
+            mismatchReasons.push(
+              `Idempotency replay unexpected or duplicate operation: '${replay.operation}'`,
+            );
+            continue;
+          }
           observedOperations.add(replay.operation);
+          const expectedKey = `${prefix}-${expected.suffix}`;
           if (
-            typeof replay.idempotencyKey !== "string" ||
-            !replay.idempotencyKey.startsWith(prefix)
+            replay.idempotencyKey !== expectedKey ||
+            replay.request?.headers?.["idempotency-key"] !== expectedKey
           ) {
             mismatchReasons.push(
-              `Idempotency replay key mismatch: expected prefix '${prefix}', got '${replay.idempotencyKey}'`,
+              `Idempotency replay key mismatch: expected '${expectedKey}', got '${replay.idempotencyKey}' and request header '${replay.request?.headers?.["idempotency-key"]}'`,
             );
           }
-          if (typeof replay.httpStatus !== "number") {
+          if (
+            replay.path !== expected.path ||
+            replay.request?.path !== expected.path ||
+            replay.request?.method !== "POST" ||
+            replay.request?.headers?.["x-tenant-id"] !==
+              intPg?.encounter_note_revision?.[0]?.tenant_id ||
+            replay.request?.headers?.["x-clinic-id"] !==
+              intPg?.encounter_note_revision?.[0]?.clinic_id
+          ) {
             mismatchReasons.push(
-              `Idempotency replay '${replay.operation}' missing numeric httpStatus, got '${replay.httpStatus}'`,
+              `Idempotency replay '${replay.operation}' request path, method or scope mismatch`,
+            );
+          }
+          if (
+            replay.httpStatus !== 200 ||
+            replay.response?.httpStatus !== 200 ||
+            replay.response?.body?.error ||
+            replay.result !== "IDEMPOTENT_SUCCESS"
+          ) {
+            mismatchReasons.push(
+              `Idempotency replay '${replay.operation}' must return HTTP 200 with successful original result`,
             );
           }
           if (!replay.request || typeof replay.request !== "object") {
@@ -1497,8 +1555,87 @@ export function verifyRawReceiptsDirectory(
               `Idempotency replay '${replay.operation}' missing response object`,
             );
           }
+          const data = replay.response?.body?.data;
+          const finalReadback = {
+            salesInvoices: wmk.watermarks?.final?.salesInvoices,
+            payments: wmk.watermarks?.final?.payments,
+            stockEntries: wmk.watermarks?.final?.stockEntries,
+            binQty: wmk.watermarks?.final?.binQty,
+            batchQty: wmk.watermarks?.final?.batchQty,
+            noteRevisions: intPg?.encounter_note_revision?.length,
+            signedPrescriptions: intPg?.prescription_draft?.filter(
+              (draft) => draft.status === "SIGNED",
+            ).length,
+            stockPostings: intPg?.stock_posting?.length,
+          };
+          if (
+            !replay.readback?.before ||
+            !replay.readback?.after ||
+            Object.entries(finalReadback).some(
+              ([field, expectedValue]) =>
+                replay.readback.before[field] !== expectedValue ||
+                replay.readback.after[field] !== expectedValue,
+            )
+          ) {
+            mismatchReasons.push(
+              `Idempotency replay '${replay.operation}' requires equal pre/post source readback matching final reconciled totals`,
+            );
+          }
+          if (replay.operation === "NOTE_CONFIRM_REPLAY") {
+            if (
+              data?.replayed !== true ||
+              data?.revision?.id !== intPg?.encounter_note_revision?.[0]?.id ||
+              data?.note?.id !== intPg?.encounter_note_draft?.[0]?.id ||
+              replay.duplicateNoteCreated !== false
+            ) {
+              mismatchReasons.push(
+                "Note replay must return original note and revision",
+              );
+            }
+          } else if (replay.operation === "PRESCRIPTION_SIGN_REPLAY") {
+            if (
+              data?.replayed !== true ||
+              data?.prescription?.id !== intPg?.prescription_draft?.[0]?.id ||
+              data?.prescription?.status !== "SIGNED" ||
+              !data?.prescription?.medicationRequestIds?.includes(rx.id) ||
+              replay.duplicatePrescriptionCreated !== false
+            ) {
+              mismatchReasons.push(
+                "Prescription replay must return original signed request",
+              );
+            }
+          } else if (replay.operation === "BILLING_CHARGE_POST_REPLAY") {
+            if (
+              data?.charge?.id !== chargeId ||
+              replay.returnedDocumentId !== sinv.name ||
+              replay.duplicateInvoiceCreated !== false
+            ) {
+              mismatchReasons.push(
+                "Charge replay must return original invoice",
+              );
+            }
+          } else if (replay.operation === "BILLING_PAYMENT_POST_REPLAY") {
+            if (
+              data?.charge?.id !== chargeId ||
+              replay.returnedDocumentId !== pay.name ||
+              replay.duplicatePaymentCreated !== false
+            ) {
+              mismatchReasons.push(
+                "Payment replay must return original payment",
+              );
+            }
+          } else if (
+            data?.replayed !== true ||
+            data?.posting?.id !== intPg?.stock_posting?.[0]?.id ||
+            data?.posting?.erpDocumentId !== ste.name ||
+            replay.returnedDocumentId !== ste.name ||
+            replay.duplicateStockEntryCreated !== false ||
+            replay.secondaryDeductionPrevented !== true
+          ) {
+            mismatchReasons.push("Stock replay must return original posting");
+          }
         }
-        for (const op of expectedOperations) {
+        for (const op of Object.keys(expectedOperations)) {
           if (!observedOperations.has(op)) {
             mismatchReasons.push(
               `Idempotency replay summary missing expected operation: '${op}'`,
@@ -2070,6 +2207,23 @@ export function selfTest() {
     "Probe 19 failed: Frozen receipts with ambiguous dose and missing balance must fail closed",
   );
 
+  const archivedReplayReport = verifyRawReceiptsDirectory(
+    DEFAULT_RAW_RECEIPTS_DIR,
+  );
+  invariant(
+    archivedReplayReport.ok === false &&
+      archivedReplayReport.mismatchReasons.some(
+        (reason) =>
+          reason.includes("NOTE_CONFIRM_REPLAY") && reason.includes("HTTP 200"),
+      ) &&
+      archivedReplayReport.mismatchReasons.some(
+        (reason) =>
+          reason.includes("PRESCRIPTION_SIGN_REPLAY") &&
+          reason.includes("HTTP 200"),
+      ),
+    "Archived 503 clinical replays must fail closed rather than become accepted evidence",
+  );
+
   // Probe 20: Only a repaired synthetic fixture may pass local consistency checks.
   const testDir = mkdtempSync(
     path.join(tmpdir(), "aci0278-receipts-selftest-"),
@@ -2117,6 +2271,79 @@ export function selfTest() {
       receipt.watermarks.baseline.unpaidBalance = 0;
       receipt.watermarks.final.unpaidBalance = 0;
     });
+    // The archived live replays failed with 503. Repair only the isolated
+    // self-test fixture so a valid future receipt shape has a positive control.
+    const fixturePg = JSON.parse(
+      readFileSync(
+        path.join(testDir, "integration-postgres-records.json"),
+        "utf8",
+      ),
+    );
+    const fixtureRx = JSON.parse(
+      readFileSync(
+        path.join(testDir, "02-medplum-medication-request.json"),
+        "utf8",
+      ),
+    );
+    const fixtureInvoice = JSON.parse(
+      readFileSync(path.join(testDir, "04-erpnext-sales-invoice.json"), "utf8"),
+    );
+    const fixtureWatermarks = JSON.parse(
+      readFileSync(
+        path.join(testDir, "07-watermark-reconciliation.json"),
+        "utf8",
+      ),
+    );
+    rewrite("10-idempotency-replay-summary.json", (summary) => {
+      const note = summary.replays.find(
+        (replay) => replay.operation === "NOTE_CONFIRM_REPLAY",
+      );
+      note.httpStatus = 200;
+      note.response = {
+        httpStatus: 200,
+        body: {
+          data: {
+            replayed: true,
+            note: { id: fixturePg.encounter_note_draft[0].id },
+            revision: { id: fixturePg.encounter_note_revision[0].id },
+          },
+        },
+      };
+      note.result = "IDEMPOTENT_SUCCESS";
+      const prescription = summary.replays.find(
+        (replay) => replay.operation === "PRESCRIPTION_SIGN_REPLAY",
+      );
+      prescription.httpStatus = 200;
+      prescription.response = {
+        httpStatus: 200,
+        body: {
+          data: {
+            replayed: true,
+            prescription: {
+              id: fixturePg.prescription_draft[0].id,
+              status: "SIGNED",
+              medicationRequestIds: [fixtureRx.id],
+            },
+          },
+        },
+      };
+      prescription.result = "IDEMPOTENT_SUCCESS";
+      const readback = {
+        salesInvoices: fixtureWatermarks.watermarks.final.salesInvoices,
+        payments: fixtureWatermarks.watermarks.final.payments,
+        stockEntries: fixtureWatermarks.watermarks.final.stockEntries,
+        binQty: fixtureWatermarks.watermarks.final.binQty,
+        batchQty: fixtureWatermarks.watermarks.final.batchQty,
+        noteRevisions: fixturePg.encounter_note_revision.length,
+        signedPrescriptions: fixturePg.prescription_draft.filter(
+          (draft) => draft.status === "SIGNED",
+        ).length,
+        stockPostings: fixturePg.stock_posting.length,
+      };
+      for (const replay of summary.replays) {
+        replay.readback = { before: readback, after: readback };
+      }
+    });
     const positiveRawReport = verifyRawReceiptsDirectory(testDir);
     invariant(
       positiveRawReport.ok === true &&
@@ -2125,6 +2352,90 @@ export function selfTest() {
         positiveRawReport.goLiveStatus === "GO_LIVE_WITHHELD",
       `Probe 20 failed: Repaired synthetic fixture must be locally consistent only: ${positiveRawReport.mismatchReasons?.join("; ")}`,
     );
+
+    rewrite("10-idempotency-replay-summary.json", (summary) => {
+      summary.replays[0].httpStatus = 503;
+      summary.replays[0].response.httpStatus = 503;
+    });
+    invariant(
+      verifyRawReceiptsDirectory(testDir).mismatchReasons.some(
+        (reason) =>
+          reason.includes("NOTE_CONFIRM_REPLAY") && reason.includes("HTTP 200"),
+      ),
+      "Rehashed 503 replay response must fail closed",
+    );
+    rewrite("10-idempotency-replay-summary.json", (summary) => {
+      summary.replays[0].httpStatus = 200;
+      summary.replays[0].response.httpStatus = 200;
+    });
+
+    rewrite("10-idempotency-replay-summary.json", (summary) => {
+      summary.replays[0].request.headers["idempotency-key"] = "other-key";
+    });
+    invariant(
+      verifyRawReceiptsDirectory(testDir).mismatchReasons.some((reason) =>
+        reason.includes("Idempotency replay key mismatch"),
+      ),
+      "Rehashed request-header replay key must fail closed",
+    );
+    rewrite("10-idempotency-replay-summary.json", (summary) => {
+      summary.replays[0].request.headers["idempotency-key"] =
+        summary.replays[0].idempotencyKey;
+    });
+
+    rewrite("10-idempotency-replay-summary.json", (summary) => {
+      summary.replays[2].returnedDocumentId = "WRONG-INVOICE";
+    });
+    invariant(
+      verifyRawReceiptsDirectory(testDir).mismatchReasons.some((reason) =>
+        reason.includes("Charge replay must return original invoice"),
+      ),
+      "Rehashed wrong replay document must fail closed",
+    );
+    rewrite("10-idempotency-replay-summary.json", (summary) => {
+      summary.replays[2].returnedDocumentId = fixtureInvoice.name;
+    });
+
+    rewrite("10-idempotency-replay-summary.json", (summary) => {
+      summary.replays[1].operation = "NOTE_CONFIRM_REPLAY";
+    });
+    invariant(
+      verifyRawReceiptsDirectory(testDir).mismatchReasons.some((reason) =>
+        reason.includes("duplicate operation"),
+      ),
+      "Rehashed duplicate replay operation must fail closed",
+    );
+    rewrite("10-idempotency-replay-summary.json", (summary) => {
+      summary.replays[1].operation = "PRESCRIPTION_SIGN_REPLAY";
+    });
+
+    rewrite("10-idempotency-replay-summary.json", (summary) => {
+      summary.replays[0].response.body.error = { code: "AUTH_DENIED" };
+    });
+    invariant(
+      verifyRawReceiptsDirectory(testDir).mismatchReasons.some(
+        (reason) =>
+          reason.includes("NOTE_CONFIRM_REPLAY") && reason.includes("HTTP 200"),
+      ),
+      "Rehashed error body under HTTP 200 must fail closed",
+    );
+    rewrite("10-idempotency-replay-summary.json", (summary) => {
+      delete summary.replays[0].response.body.error;
+    });
+
+    rewrite("10-idempotency-replay-summary.json", (summary) => {
+      delete summary.replays[0].readback;
+    });
+    invariant(
+      verifyRawReceiptsDirectory(testDir).mismatchReasons.some((reason) =>
+        reason.includes("requires equal pre/post source readback"),
+      ),
+      "Rehashed missing per-operation readback must fail closed",
+    );
+    rewrite("10-idempotency-replay-summary.json", (summary) => {
+      const original = summary.replays[1].readback;
+      summary.replays[0].readback = original;
+    });
 
     // Probes 21–24 recompute manifest hashes to test semantics, not file tampering.
     rewrite("07-watermark-reconciliation.json", (receipt) => {
@@ -2321,7 +2632,7 @@ export function selfTest() {
     invariant(
       replayKeyTamper.ok === false &&
         replayKeyTamper.mismatchReasons.some((reason) =>
-          reason.includes("Idempotency replay key mismatch: expected prefix"),
+          reason.includes("Idempotency replay key mismatch: expected"),
         ),
       "Probe 32 failed: Rehashed semantic tampering on idempotency replay key must fail closed",
     );
@@ -2341,7 +2652,7 @@ export function selfTest() {
   return {
     ok: true,
     selfTest: "PASS",
-    negativeProbesPassed: 29,
+    negativeProbesPassed: 36,
     positiveProbesPassed: 3,
     classification: "SYNTHETIC_TEST_ONLY",
   };

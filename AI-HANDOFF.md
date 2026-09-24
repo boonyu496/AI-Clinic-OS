@@ -12493,3 +12493,24 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   - 冻结候选 SHA 并释放在岗锁（`FREE`）；
   - 覆盖 `C:\Temp\ai-clinic-os-handoff.md` 快照；
   - 请求由非实施者独立 AI 开展第十一轮独立复核（VR-027811）。
+## 2026-09-25 01:21 +08:00 codex@host 第十一轮独立复核结论（VR-027811）
+
+- 状态：`FAIL / REQUEST_CHANGES`；ACI-0278 保持 `AWAITING_VALIDATION`，§13.1-03 保持 `UNVERIFIED_REAL_INTEGRATION / WITHHELD`，整体 `GO_LIVE_WITHHELD`。
+- 任务目标与对象：独立复核 `antigravity@host` 候选 `df72063c41be89179d1ba8044f4dc42c462f7455`（父 `b356569f6183e6998ef0c4f3e8de0870c1815758`）；在新建干净 detached worktree 检出，复核者未实施候选。
+- 完成结果/变更文件：新增 `.agents/work-items/validation-reports/ACI-0278-VR-027811.md` 与同名 JSON；更新本交接、`HANDOFF-INDEX.md`、`AI-HANDOFF.md`、在岗锁与 `C:\Temp\ai-clinic-os-handoff.md`。候选工作树未改。
+- 检查与结果：20/20 changed paths、3/3 治理自哈希、2/2 证据引用、12/12 回执字节哈希通过；活动就诊库存探针得到 `QUANTITY_EXCEEDS_REMAINING` / `BATCH_MISMATCH`，探针库存未变。正常验证器与内置 29 负例/3 正例通过；但同键重放 5 项中病历确认、处方签署返回 HTTP 503 审计失败。隔离副本修改病历重放错误码为 `AUTH_DENIED` 并重算两处清单哈希后，验证器仍退出 0、`ok=true`。frozen install 与全仓 `corepack pnpm verify` 通过（Integration 1442 通过/36 跳过，医生端 267 通过）；双机限定合成 ID SELECT/镜像 inspect 确认正式资源只有一套、目标库存账 -1/Bin 54，同时临床审计有额外 ATTEMPTED 与签方 FAILED。
+- 数据归属/权限/审计/临床安全影响：本轮仅对合成 ID 做远程只读核验，未改正式临床、ERP、权限或审计数据；当前无重复单据不等于同键临床操作可成功重放。不得因本地机检绿灯解除高风险门禁。
+- 阻塞与剩余风险：报告 F1 为病历确认/处方签署重放 503，F2 为验证器接受失败响应；历史 Dex/TOTP 会话及每笔回放前的独立基线本轮未重建。
+- 下一步明确动作：实施者按报告 F1 增加受限的已完成同键操作查询与稳定成功响应，保留首次审计失败关闭；按 F2 校验五项完整请求/响应、成功码、原单据与审计/水位，并加入重算哈希负例。用新合成就诊完成 5/5 成功重放后冻结新 exact SHA 交非实施者复核。不得据本报告验收、合入、推送、部署或开放真实患者试点。
+- 建议技能：`handoff`、`karpathy-guidelines`。
+
+## 2026-09-25 01:39 +08:00 codex@host VR-027811 F1/F2 受控软件返修
+
+- 状态：`IMPLEMENTED / TESTED / AWAITING_VALIDATION`；§13.1-03 仍 `UNVERIFIED_REAL_INTEGRATION / WITHHELD`，整体 `GO_LIVE_WITHHELD`。本执行者不得对自己的候选作最终验收。
+- 目标与起点：按 `.agents/work-items/validation-reports/ACI-0278-VR-027811.md` 修复两项同键临床重放 503 与验证器接受失败响应；从 `180a47e0a6c2ff404de4b7144f78568d077afcbb` 新建隔离分支 `codex/aci-0278-vr027811-repair`，保护共享树已有报告/交接改动。
+- 结果与变更文件：见 `.agents/work-items/evidence/ACI-0278-VR-027811-remediation.md`、本候选 Git diff 及 AgentOutput changed_paths。临床审计成功终态只复用同一操作/身份/资源；病历与签方拒绝跨医生或变化确认内容的同键重放；处方响应增加 `replayed`；验证器逐项固定成功响应、原单据及前后读回。历史 503 回执未改，机检按预期失败关闭。
+- 实际检查：frozen install PASS；Integration 定向 78 通过；全仓 `corepack pnpm verify` PASS（Integration 1448 通过/36 跳过，医生端 267 通过）；验证器内置 36 负例/3 正例 PASS；归档原回执 `FAIL_RAW_RECEIPTS_INVALID` 为预期；最终格式、治理与 diff 检查见提交前输出。
+- 数据归属/权限/审计/临床安全：仅修改 Integration 幂等/最小审计与本地证据验证；未更改 Medplum 临床事实所有权、ERP 库存事实所有权、医师权限、安全规则或审计失败关闭。未部署、未改远程业务数据、未推送、未开放真实患者试点。
+- 阻塞/剩余风险：未用新运行镜像在双机执行受控合成 5/5 回放；旧回执两项 503 和逐项读回缺失不能充当通过证据。现场身份、前后源水位与回放审计需新回执和非实施者核验。
+- 下一步：冻结本分支候选 exact SHA，由未实施本候选的 AI 在新建干净 detached worktree 独立复核代码、对抗负例与门禁。新实机合成回执须按另行部署/运行授权执行并再次独立对账；不得把软件测试标为 §13.1-03 验收。
+- 建议技能：`karpathy-guidelines`、`handoff`。

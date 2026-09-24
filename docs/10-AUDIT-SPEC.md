@@ -152,3 +152,7 @@ ACI-0179 正式诊断确认复用 `clinical_write_intent` / `clinical_write_audi
 - 临床写 intent 一旦进入 `OUTCOME_UNKNOWN`，迟到的普通失败不得把它改成 `FAILED` 或移出待对账集合；只允许精确外部事实追加成功/对账事件。
 - 正式处方本体已签署而 `SUCCEEDED` 审计失败时，请求保持 503 失败关闭；同一签方幂等键重试可重新追加 `ATTEMPTED` / `SUCCEEDED` 并返回既有签署结果，不再次写 MedicationRequest。不同 key 仍冲突。
 - 收款和退款 timeout-after-success 的业务重试复用相同 ERP 操作身份；审计和普通日志不得记录原始业务幂等键、患者内容、ERP 凭据或远端异常正文。
+
+## ACI-0278 临床成功审计重放
+
+`clinical_record_audit_event` 的 `SUCCEEDED` 终态按 `operation_id + event_type` 去重。只有原审计事件的 tenant、clinic、actor、role、patient、encounter、resource type 与 resource ID 与重试完全一致时，重复的成功写入可视为已记录；任一不符、查不到原事件或审计库不可用均失败关闭。重放 `ATTEMPTED` 可作为追加的尝试记录，不得因此生成第二份 `SUCCEEDED` 或新的临床/库存事实。不能把 503 审计失败响应标记成幂等成功；首次写入与未知结果恢复仍遵循原审计与对账门禁。

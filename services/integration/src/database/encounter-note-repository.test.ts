@@ -353,6 +353,36 @@ describe("PostgresEncounterNoteRepository", () => {
     });
   });
 
+  it("rejects replaying another clinician's confirmation key", async () => {
+    const db = database([
+      {
+        rows: [
+          {
+            encounter_id: "encounter-1",
+            patient_id: "patient-1",
+            confirmed_by: "another-clinician",
+          },
+        ],
+      },
+    ]);
+    const repository = new PostgresEncounterNoteRepository(db);
+
+    await expect(
+      repository.confirmNote({
+        context: baseInput.context,
+        encounterId: "encounter-1",
+        patientId: "patient-1",
+        actorId: "dev-clinician-1",
+        idempotencyKey: "confirm-key-1",
+        correlationId: "correlation-2",
+      }),
+    ).rejects.toMatchObject<AppError>({
+      code: "IDEMPOTENCY_KEY_REUSED",
+      statusCode: 409,
+    });
+    expect(db.query).toHaveBeenCalledOnce();
+  });
+
   it("rejects confirming a voided note with 409 NOTE_ALREADY_VOIDED", async () => {
     const voidedDraft = row({
       formal_state: "ENTERED_IN_ERROR",

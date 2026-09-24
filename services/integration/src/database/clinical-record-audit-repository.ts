@@ -38,12 +38,14 @@ export class PostgresClinicalRecordAuditRepository implements ClinicalRecordAudi
   constructor(private readonly database: SqlExecutor) {}
 
   async append(input: ClinicalRecordAuditInput): Promise<void> {
-    await this.database.query(
+    const terminalSuccess = input.outcome === "SUCCEEDED" && input.operationId;
+    const inserted = await this.database.query<{ id: string }>(
       `INSERT INTO clinical_record_audit_event (
         id, tenant_id, clinic_id, event_type, actor_id, actor_role, patient_id,
         encounter_id, resource_type, resource_id, correlation_id, resource_hash,
         operation_id, failure_code
-      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)`,
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+      ${terminalSuccess ? "ON CONFLICT DO NOTHING RETURNING id" : "RETURNING id"}`,
       [
         randomUUID(),
         input.tenantId,
@@ -61,5 +63,39 @@ export class PostgresClinicalRecordAuditRepository implements ClinicalRecordAudi
         input.failureCode ?? null,
       ],
     );
+    if (!terminalSuccess || inserted.rows.length > 0) return;
+
+    const existing = await this.database.query<{
+      tenant_id: string;
+      clinic_id: string;
+      actor_id: string;
+      actor_role: string;
+      patient_id: string;
+      encounter_id: string | null;
+      resource_type: string | null;
+      resource_id: string | null;
+    }>(
+      `SELECT tenant_id, clinic_id, actor_id, actor_role, patient_id,
+              encounter_id, resource_type, resource_id
+       FROM clinical_record_audit_event
+       WHERE operation_id = $1 AND event_type = $2`,
+      [input.operationId, clinicalRecordEventType(input)],
+    );
+    const prior = existing.rows[0];
+    if (
+      !prior ||
+      prior.tenant_id !== input.tenantId ||
+      prior.clinic_id !== input.clinicId ||
+      prior.actor_id !== input.actorId ||
+      prior.actor_role !== input.actorRole ||
+      prior.patient_id !== input.patientId ||
+      prior.encounter_id !== (input.encounterId ?? null) ||
+      prior.resource_type !== (input.resourceType ?? null) ||
+      prior.resource_id !== (input.resourceId ?? null)
+    ) {
+      throw new Error(
+        "Clinical audit success replay does not match original operation",
+      );
+    }
   }
 }

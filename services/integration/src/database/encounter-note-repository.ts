@@ -406,6 +406,18 @@ export class PostgresEncounterNoteRepository implements EncounterNoteRepository 
       );
       const replayRow = replay.rows[0];
       if (replayRow) {
+        if (
+          replayRow.encounter_id !== input.encounterId ||
+          replayRow.patient_id !== input.patientId ||
+          replayRow.confirmed_by !== input.actorId
+        ) {
+          throw new AppError(
+            409,
+            "IDEMPOTENCY_KEY_REUSED",
+            "同一幂等键不能用于其他病历或确认人。",
+            false,
+          );
+        }
         const note = await this.lockDraftRow(transaction, input);
         return {
           revision: toRevision(replayRow),

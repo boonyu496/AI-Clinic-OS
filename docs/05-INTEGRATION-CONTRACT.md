@@ -280,3 +280,7 @@ ACI-0187 将 intent 终态转换限定为单调状态：只有 `PENDING` 可被�
   - 若查询到生效说明书，为候选注入出处证据并标记 `instructionStatus: "CONFIRMED"`；证据哈希 `contentSha256` 严禁空串；说明书缺少 `minDurationDays` 时不得伪造疗程。
   - 若未查询到生效说明书，显式标记 `instructionStatus: "NOT_ESTABLISHED"`；严禁在无生效说明书时向医生推荐伪造剂量。
   - 点选候选写入处方草稿（`apply` 端点）：若候选未建立标准疗程（缺少 `durationDays`），安全引擎判定阻断且端点拒绝写入（409），绝不将硬编码的 `durationDays: "3"` 写入处方草稿。
+
+## ACI-0278 同键临床重放返修约束
+
+`POST /v1/encounters/:encounterId/note-confirm` 与 `POST /v1/encounters/:encounterId/prescription-sign` 在同一受权医生、tenant/clinic、患者、就诊及原 `Idempotency-Key` 下，须返回原不可变资源和 `replayed: true`（HTTP 200）。不同医生或签方确认内容改变时返回 `409 IDEMPOTENCY_KEY_REUSED`；不同键对既有确认或签署状态仍由状态门禁拒绝。病历本地确认后 Medplum 同步失败时，原键重试仍须补同步，不得只读本地状态后提前成功。成功审计重放只可复用同一 operation、actor、scope、resource 的原终态事件；首次必需审计失败仍返回 503。归档中的两项 503 回放维持失败证据，直至新合成实机回执完成 5/5 成功重放与独立对账。
