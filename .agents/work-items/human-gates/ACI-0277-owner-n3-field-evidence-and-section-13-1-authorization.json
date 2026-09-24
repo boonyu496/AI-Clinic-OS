@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0277-N3-FIELD-EVIDENCE-AND-SEC131-AUTHORIZATION-20260924",
+  "work_item_id": "ACI-0277",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-24T14:36:13+08:00",
+  "authorization_source": "direct owner instruction in current conversation: 授权立即认领在岗锁，执行上述 N3 现场证据闭环与《第 13.1 节试点启动包》生成",
+  "owner_instruction_summary": "批准开展 ACI-0277：将项目所有者在现场实操确认的“纸质单据实物备置”、“模式 A 诊所终端实机走查与医生手签”以及“腾讯云邮件告警实测”三项事实固化入库，更新 docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md，运行 N3 门禁审计机检，并出具交付计划第 13.1 节试点启动准入签署表，停在 AWAITING_VALIDATION 等待独立复核与三方人类签署。",
+  "recording_clerk": "antigravity@host",
+  "scope": "Record verified N3 field evidence (paper continuity forms prepared, Mode A live clinic walkthrough signed, Tencent Cloud alert email verified), run n3 pre-pilot gate audit suite, create Section 13.1 pilot admission sign-off pack, and maintain GO_LIVE_WITHHELD.",
+  "authorized_actions": [
+    "Update docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md to reflect verified status for paper forms, Mode A field walkthrough, and alert email notification",
+    "Create .agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md for Section 13.1 admission sign-off",
+    "Verify run-n3-pre-pilot-gates-audit.mjs and ensure full governance verification passes",
+    "Record evidence receipt in .agents/work-items/evidence/ACI-0277-n3-field-closure-and-section-13-1-pack.md",
+    "Stop at AWAITING_VALIDATION for independent review and human sign-off"
+  ],
+  "not_authorized": [
+    "No signing Section 13.1 or 13.2 pilot/go-live approvals on behalf of human clinic leaders",
+    "No committing unmasked private physician mobile numbers to public git repository",
+    "No opening public ports 80/443 or modifying production DNS",
+    "No pushing to git origin or modifying production database data",
+    "No admitting real patients or using production PHI before human signatures",
+    "No claiming PRODUCTION-READY or lifting GO_LIVE_WITHHELD",
+    "No implementer self-acceptance"
+  ],
+  "prerequisites": [
+    "ACI-0272 accepted (AP-027201)",
+    "run-n3-pre-pilot-gates-audit.mjs passing"
+  ],
+  "final_acceptance_gate": "HIGH: stop at AWAITING_VALIDATION for independent review before owner final acceptance."
+}

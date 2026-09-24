@@ -1,0 +1,63 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0277",
+  "title": "N3 现场证据闭环与交付计划第 13.1 节试点启动包签署表生成",
+  "construction_phase": "PRE_PILOT_GATES",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "将项目所有者在现场实操确认的“纸质单据实物备置”、“模式 A 诊所终端实机走查与医生手签”以及“腾讯云邮件告警实测”三项事实固化入库，更新 docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md，运行 N3 门禁审计机检，并出具交付计划第 13.1 节试点启动准入签署表，停在 AWAITING_VALIDATION 等待独立复核与三方人类签署。",
+  "non_goals": [
+    "不代替诊所三方人类负责人在第 13.1 节签署表上代签字",
+    "不对公网开放 80/443 端口或修改生产 DNS",
+    "不向任何远程公网 Docker registry 或 git origin 执行 push",
+    "不接触真实患者数据或修改生产环境数据",
+    "不直接宣称 CONTROLLED_PILOT_READY 或 PRODUCTION-READY",
+    "实施者不得自验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:\\Temp\\ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止代填人类医生或所有者签名",
+    "禁止将真实医生未脱敏私人手机号提交至公共 git 仓库",
+    "禁止修改业务代码",
+    "禁止开放公网 80/443 或修改生产 DNS",
+    "禁止推送到远程 git 仓库或远程镜像源",
+    "禁止解除 GO_LIVE_WITHHELD",
+    "禁止实施者自验收"
+  ],
+  "acceptance_criteria": [
+    "更新 docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md，将纸质单据、模式 A 走查与邮件告警标记为已实测通过",
+    "生成 .agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md 作为第 13.1 节准入签署表",
+    "N3 预检审计脚本与全量治理门禁 100% PASS",
+    "实施者自测后停在 AWAITING_VALIDATION 等待独立复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "reviewer.independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0277-owner-n3-field-evidence-and-section-13-1-authorization.json",
+    "integrity_sha256": "ef3f3924e83eeff0b6721a4b113ba1c931993e3de6901b31a38ab0d1cee3185c"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0277.json",
+    "integrity_sha256": "2811c8429279059b0327006b612ed4634b5d571513028047bea1277039d98a0e"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0277.json",
+    "integrity_sha256": "bbd1e006e784524494281a8ba24a9b5991f0b187fe7206c37cf0b30555335539"
+  },
+  "notes": "Owner authorized recording verified N3 field evidence and generating Section 13.1 pilot startup pack. Stop at AWAITING_VALIDATION for independent review.",
+  "integrity_sha256": "c8dbf19efa5ee013cc485af1712fe5de1af1c7ce9f4678eb26b620cdbe1137ad"
+}

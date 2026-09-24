@@ -1,0 +1,64 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0277a001-2026-4277-a277-000000000001",
+  "work_item_id": "ACI-0277",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "orchestrator",
+  "correlation_id": "0277a001-2026-4277-a277-000000000002",
+  "causation_id": "0277a001-2026-4277-a277-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0277-owner-n3-field-evidence-and-section-13-1-authorization.json",
+        "integrity_sha256": "ef3f3924e83eeff0b6721a4b113ba1c931993e3de6901b31a38ab0d1cee3185c",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized recording verified N3 field evidence and generating Section 13.1 pilot startup pack."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "ef3f3924e83eeff0b6721a4b113ba1c931993e3de6901b31a38ab0d1cee3185c"
+    }
+  },
+  "evidence": [],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0277-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review"
+        ]
+      }
+    ]
+  },
+  "description": "Record verified N3 field evidence (paper continuity forms prepared, Mode A live clinic walkthrough signed, Tencent Cloud alert email verified), run n3 pre-pilot gate audit suite, create Section 13.1 pilot admission sign-off pack, and maintain GO_LIVE_WITHHELD.",
+  "requested_actions": [
+    "Update docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md to reflect verified status for paper forms, Mode A field walkthrough, and alert email notification",
+    "Create .agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md for Section 13.1 admission sign-off",
+    "Verify run-n3-pre-pilot-gates-audit.mjs and full governance validation suites",
+    "Record evidence receipt in .agents/work-items/evidence/ACI-0277-n3-field-closure-and-section-13-1-pack.md",
+    "Stop at AWAITING_VALIDATION for independent review and human sign-off"
+  ],
+  "forbidden_actions": [
+    "No signing Section 13.1 or 13.2 pilot/go-live approvals on behalf of human clinic leaders",
+    "No committing unmasked private physician mobile numbers to public git repository",
+    "No opening public ports 80/443 or modifying production DNS",
+    "No pushing to git origin or modifying production database data",
+    "No admitting real patients or using production PHI",
+    "No claiming PRODUCTION-READY or lifting GO_LIVE_WITHHELD",
+    "No implementer self-acceptance"
+  ],
+  "integrity_sha256": "149abb6bae8374e401e6cce5e37b621a62dac07b6bbd66496c1f575d4b0be4fc"
+}

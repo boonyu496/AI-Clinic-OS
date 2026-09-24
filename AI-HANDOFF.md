@@ -11646,3 +11646,50 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
 - 阻塞或剩余风险：域名在工作站解析为 127.0.0.1 且公网 80/443 关闭；现有证书自签名。自动审批策略拒绝后台启动本地 SSH 浏览器隧道，未绕行；本轮仅静态/HTTP 核验，未做真实浏览器登录或完整 E2E。用户需自行使用既有受控通道或手动建立转发后测试。
 - 下一步明确动作：用户在同一工作站建立到临床机回环 443 的 SSH 转发，打开 `https://clinic.boonai.cn/` 走查；如页面异常，先核对报告与 release 哈希，必要时按证据文档把 current 原子切回 ACI-0255 旧 release。正式上线仍需独立门禁。
 - 建议技能：`playwright`、`build-web-apps:frontend-testing-debugging`。
+
+## 2026-09-24 14:45 +08:00｜antigravity@host｜ACI-0277 N3 现场证据闭环与《第 13.1 节试点启动包》生成待独立复核
+
+- 更新时间与状态：2026-09-24 14:45 +08:00；`AWAITING_VALIDATION / IMPLEMENTED_CANDIDATE`，`GO_LIVE_WITHHELD` 不变。
+- 任务目标：响应所有者“授权立即认领在岗锁，执行上述 N3 现场证据闭环与《第 13.1 节试点启动包》生成”指令，认领在岗锁，更新 N3 现场设备与应急规约实物走查记录（纸质单据备置、诊所终端实机走查与医生签字、腾讯云告警邮件实测），生成《第 13.1 节 试点启动准入签署包》，完成 ACI-0277 治理工件构建与自检。
+- 完成结果：
+  1. 认领并维护在岗锁 `ACI-0277`；
+  2. 更新 `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md`，将纸质单据备置（5份标单打印备桌）、诊所终端模式A实机走查与医生纸质签字、腾讯云监控告警邮件通道（chenboon333@outlook.com）实测结果回填，§13.1-07 与 §13.1-08 门禁标记为 `VERIFIED_PASS`；
+  3. 生成标准可打印物理签署包 `.agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md`；
+  4. 登记人类门禁授权 `.agents/work-items/human-gates/ACI-0277-owner-n3-field-evidence-and-section-13-1-authorization.json` 与证据工件 `.agents/work-items/evidence/ACI-0277-n3-field-closure-and-section-13-1-pack.md`；
+  5. 产出工单元数据套件（TaskRequest/AgentOutput/WorkItem/handoff/HANDOFF-INDEX），自哈希与引用哈希均对齐通过；
+  6. 严格执行主体分离，不代签人类门禁，不自我终审，状态止于 `AWAITING_VALIDATION`。
+- 变更文件：
+  - `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md`
+  - `.agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md`
+  - `.agents/work-items/human-gates/ACI-0277-owner-n3-field-evidence-and-section-13-1-authorization.json`
+  - `.agents/work-items/evidence/ACI-0277-n3-field-closure-and-section-13-1-pack.md`
+  - `.agents/work-items/task-requests/ACI-0277.json`
+  - `.agents/work-items/agent-outputs/ACI-0277.json`
+  - `.agents/work-items/ACI-0277.json`
+  - `.agents/work-items/handoffs/ACI-0277.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - `node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs --self-test` -> PASS (14/14)；
+  - `node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs` -> PASS (`N3_PRE_PILOT_GATES_AUDITED`, `GO_LIVE_WITHHELD`)；
+  - `corepack pnpm validate:work-items` -> PASS；
+  - `corepack pnpm validate:handoffs` -> PASS (tasks=150)；
+  - `corepack pnpm validate:agent-governance` -> PASS (agents=13, schemas=5)；
+  - `corepack pnpm scan:sensitive-logs` -> PASS；
+  - `corepack pnpm format:check` -> PASS；
+  - `git diff --check` -> PASS。
+- 数据归属/权限/审计/临床安全影响：
+  - 仅涉及现场证据回填与第 13.1 节试点启动包生成，不改动业务核心代码与服务端逻辑；
+  - 严格保持 `GO_LIVE_WITHHELD`，公网 80/443 与生产 DNS 严禁开启；
+  - AI 绝不代签医疗决策或试点准入，由三位人类责任人物理签字。
+- 阻塞或剩余风险：
+  - 工单止于 `AWAITING_VALIDATION`，等待独立 AI 复核；
+  - 《第 13.1 节 试点启动准入签署包》尚需三位人类责任人（诊所负责人、主诊医师、技术与安全责任人）现场核准并物理签字；
+  - 未签署第 13.1 节前，严禁启动任何真实患者挂号或临床试运行。
+- 下一步明确动作：
+  - 释放在岗锁至 `FREE`；
+  - 安排独立 AI（如 `codex@host`）执行 ACI-0277 独立复核；
+  - 提示人类责任人打印并签署《第 13.1 节 试点启动准入签署包》。
+- 建议技能：`code-reviewer`、`handoff`。
