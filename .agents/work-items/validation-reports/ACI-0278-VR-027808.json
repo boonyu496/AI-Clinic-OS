@@ -1,0 +1,57 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027808",
+  "work_item_id": "ACI-0278",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "b61c55cda47fac3c27b564f69958586d6e5653a3",
+  "parent_commit": "363c30b8ea9a2329cc8c9b97fb15c48f033324b9",
+  "commands": [
+    "Clean detached worktree exact SHA, parent, tracked status and git diff --check",
+    "Compare exact commit paths with AgentOutput.changed_paths",
+    "Recompute three governance self-hashes, two evidence reference hashes, and both seven-file raw receipt manifests",
+    "Frozen install; raw receipt verifier on current and historical sets; no-input CLI; 21-negative/3-positive self-test",
+    "Read-only exact-ID queries on Medplum, Integration Postgres, and ERPNext MariaDB via registered dual-host SSH",
+    "Read-only running container image IDs and OCI revision labels",
+    "corepack pnpm verify"
+  ],
+  "results": [
+    { "command": "Exact SHA, parent, clean detached worktree, diff check", "status": "PASS" },
+    { "command": "AgentOutput.changed_paths", "status": "FAIL", "detail": "23 actual paths versus 24 declared; AI-ONDUTY.md is extra" },
+    { "command": "Governance and raw receipt hashes", "status": "PASS", "detail": "3/3 self-hashes, 2/2 evidence references, current 7/7 and historical 7/7 manifest hashes" },
+    { "command": "Raw receipt verifier and self-test", "status": "PASS", "detail": "Current SYNTHETIC_RAW_RECEIPTS_CONSISTENT/sourceVerification=UNVERIFIED; historical and no-input fail closed; 21 negative and 3 positive probes pass" },
+    { "command": "Independent dual-host read-only reconciliation", "status": "FAIL", "detail": "Medplum and ERP records exist, but same-encounter formal note, Integration safety, intent, mapping, audit, dispensing and posting records are absent; same-run idempotency and block evidence absent" },
+    { "command": "corepack pnpm verify", "status": "PASS", "detail": "Governance, format, lint, typecheck, audit, tests and build pass; Integration 1442 passed/36 skipped, doctor web 267 passed" },
+    { "command": "Authoritative Section 13.1 and docs/26 gates", "status": "PASS", "detail": "UNVERIFIED_REAL_INTEGRATION/WITHHELD and GO_LIVE_WITHHELD retained" }
+  ],
+  "coverage": [
+    "Candidate and parent exact SHA in a clean detached independent worktree",
+    "Current and historical receipt byte integrity and synthetic verifier behavior",
+    "Independent Medplum, Integration Postgres and ERPNext exact-ID read-only queries",
+    "Running Integration and ERPNext OCI revision labels",
+    "Full local repository verification and gate state alignment"
+  ],
+  "unverified_items": [
+    "Clinician-confirmed note and physician sign-off for this Encounter",
+    "Same-operation Integration durable intent, safety evaluation, ID mapping, audit, dispense verification, billing and stock posting",
+    "Same-run idempotency replay and abnormal-action block originals",
+    "Pre-run source watermarks and independent provenance binding in the candidate manifest"
+  ],
+  "conclusion": "FAIL",
+  "scope_limit": "REQUEST_CHANGES; synthetic ERP and Medplum existence independently confirmed, but ACI-0278 remains AWAITING_VALIDATION; Section 13.1-03 and pilot remain WITHHELD",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027808.md",
+      "integrity_sha256": "a29ca4166e13622f306b74221c7b8f338df19caa9df0a330bc4b725671b22e35"
+    }
+  ],
+  "integrity_sha256": "e86c32330ccb950f68bbf37c2d284891e3c893675dccc11f9048d60e184e78c0"
+}
