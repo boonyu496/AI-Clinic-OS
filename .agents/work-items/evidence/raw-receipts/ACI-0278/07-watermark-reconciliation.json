@@ -1,22 +1,22 @@
 {
-  "correlationId": "corr-aci0278-live-fe87c871",
-  "timestamp": "2026-09-24T16:57:34.667346+00:00",
-  "encounterId": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+  "correlationId": "corr-aci0278-live-9876494a",
+  "timestamp": "2026-09-25T03:32:24.162272+00:00",
+  "encounterId": "1de64cec-2e5e-463b-9397-2680a3e55ec8",
   "watermarks": {
     "baseline": {
-      "salesInvoices": 21,
-      "payments": 20,
-      "stockEntries": 12,
-      "binQty": 55,
-      "batchQty": 55,
+      "salesInvoices": 25,
+      "payments": 22,
+      "stockEntries": 14,
+      "binQty": 53.0,
+      "batchQty": 53.0,
       "unpaidBalance": 0
     },
     "final": {
-      "salesInvoices": 22,
-      "payments": 21,
-      "stockEntries": 13,
-      "binQty": 54,
-      "batchQty": 54,
+      "salesInvoices": 26,
+      "payments": 23,
+      "stockEntries": 15,
+      "binQty": 52.0,
+      "batchQty": 52.0,
       "unpaidBalance": 0
     },
     "deltas": {

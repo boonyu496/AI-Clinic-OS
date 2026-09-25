@@ -1,7 +1,8 @@
 {
   "work_item_id": "ACI-0278",
-  "correlationId": "corr-aci0278-live-fe87c871",
-  "timestamp": "2026-09-24T16:57:34.667346+00:00",
+  "gate_id": "§13.1-03",
+  "correlationId": "corr-aci0278-live-9876494a",
+  "timestamp": "2026-09-25T03:32:24.162272+00:00",
   "topology": {
     "clinicalHost": "82.156.85.60",
     "operationsHost": "154.8.237.187",
@@ -10,9 +11,9 @@
   },
   "runningImages": {
     "clinicalIntegration": {
-      "image": "clinic-os/production-integration:8a941930",
+      "image": "clinic-os/production-integration:952600a",
       "digest": "sha256:58da48d316d9175b8594d83229654771f670a9b5eb83e2709944fac0ea958139",
-      "gitRevision": "8a94193048b9266bba3642a000167c147923b974"
+      "gitRevision": "952600ae2a6ac7d1f468ca2aef07ec81a1faba47"
     },
     "operationsErpNext": {
       "image": "clinic-os/production-erpnext:60ee5e63",
@@ -21,24 +22,24 @@
     }
   },
   "files": {
-    "01-medplum-encounter.json": "e2b17e08db58af9937eeda914b19e1d1645de4f0f886922e72f1e7a4f7897f41",
-    "02-medplum-medication-request.json": "5e6a43f649c9148203c2bfd1ae85e6418f5976159ca9c8eb5315122a38d45fd2",
-    "03-medplum-medication-dispense.json": "98450819457b2536998a9547185e8a2061ad6b6e955ea12f03c64f346b994d6a",
-    "04-erpnext-sales-invoice.json": "ea3137969049d31a61ef4ad60f842a0143c6b698adf716b53924c25bc2987f94",
-    "05-erpnext-payment-entry.json": "37774076660064fa5318bee2c91cc2aa4d5b36046a88a7a24f67921bc4af7d73",
-    "06-erpnext-stock-entry.json": "cb8352aa2267016d50536c4a566315925ebc43a67a62d2e1992cb482302949e3",
-    "07-watermark-reconciliation.json": "2fc27ede60db19716b4e145cd57820a81e10fb17553f1e4adad15e2f8da5aaad",
-    "08-failure-probe-over-deduction-blocked.json": "2b51d0b4bcac87f02a15891ee8857ba55279cd993d7744f93d7c558ce03ad220",
-    "09-failure-probe-forged-batch-blocked.json": "a6887d5553a0fc39c680c2e44b74e85b59f9bc3263559e5b2263d511339feea6",
-    "10-idempotency-replay-summary.json": "2225e2a6c70905e9e1f673f02559b6126f9e2f7db6e852a255ec527c02793f14",
-    "medplum-document-reference.json": "9a871aa6c46a59940e762d9f9627a9cd52c4fff37fbb6795655368bf448a7bf3",
-    "integration-postgres-records.json": "78b4f5c33e1f80f8f4e5b837087e97eb70204b9d33a22bca3f288eb12e00140d"
+    "01-medplum-encounter.json": "4210dd9927f2fff03d080d3957babb75ca0cbc43c9117365866a61183f82ccd4",
+    "02-medplum-medication-request.json": "4cdd85330e6b5e4b0574e13b4fc296b5b3d1db150e5a5f9423c1adb366a1e5c8",
+    "03-medplum-medication-dispense.json": "66089f4e4336850c33df27c8a383c4e066a13e9368607f5b5fb98492ef4d764f",
+    "04-erpnext-sales-invoice.json": "c75da3b37cae52766fbf6953d0c7e30b231b77943f08a6d15fc6e06b47e99e63",
+    "05-erpnext-payment-entry.json": "f86dc8597c40dac0148296d6616656698bc0f1f0026dc82a0e040aec288a3e14",
+    "06-erpnext-stock-entry.json": "a1bcb72ee5920a1c6c9b53c1bd37d7ca3b4eb778fc40b2e66a6cfe679b1d743b",
+    "07-watermark-reconciliation.json": "cf6bbc5598b97687dfcf14dcae84c8fef74abf8ae901f824f03c30b1658636ef",
+    "08-failure-probe-over-deduction-blocked.json": "fd6238feee228d9dc2fcc7717c87d690e58e96f4778cef54bf230b66c4ce6955",
+    "09-failure-probe-forged-batch-blocked.json": "48c15c07fab8e16f803e34a1e5759a652bc8e705ccd493e3a577abff490e5c1b",
+    "10-idempotency-replay-summary.json": "efe09a6992d4cbafcf4f5cd36a93958d305e88d60ae2e6b7be8c55713c539661",
+    "medplum-document-reference.json": "008736037df80a68407da5ae3aabf20a7af3ba717b37daef88ab4ee65736b1a4",
+    "integration-postgres-records.json": "68500638411e8cc01ccbe0a88d2fc0e1a9ec5cec02d35a43801cd81a305ca680"
   },
   "additionalEvidenceHashes": {
-    "08-failure-probe-over-deduction-blocked.json": "2b51d0b4bcac87f02a15891ee8857ba55279cd993d7744f93d7c558ce03ad220",
-    "09-failure-probe-forged-batch-blocked.json": "a6887d5553a0fc39c680c2e44b74e85b59f9bc3263559e5b2263d511339feea6",
-    "10-idempotency-replay-summary.json": "2225e2a6c70905e9e1f673f02559b6126f9e2f7db6e852a255ec527c02793f14",
-    "medplum-document-reference.json": "9a871aa6c46a59940e762d9f9627a9cd52c4fff37fbb6795655368bf448a7bf3",
-    "integration-postgres-records.json": "78b4f5c33e1f80f8f4e5b837087e97eb70204b9d33a22bca3f288eb12e00140d"
+    "08-failure-probe-over-deduction-blocked.json": "fd6238feee228d9dc2fcc7717c87d690e58e96f4778cef54bf230b66c4ce6955",
+    "09-failure-probe-forged-batch-blocked.json": "48c15c07fab8e16f803e34a1e5759a652bc8e705ccd493e3a577abff490e5c1b",
+    "10-idempotency-replay-summary.json": "efe09a6992d4cbafcf4f5cd36a93958d305e88d60ae2e6b7be8c55713c539661",
+    "medplum-document-reference.json": "008736037df80a68407da5ae3aabf20a7af3ba717b37daef88ab4ee65736b1a4",
+    "integration-postgres-records.json": "68500638411e8cc01ccbe0a88d2fc0e1a9ec5cec02d35a43801cd81a305ca680"
   }
 }

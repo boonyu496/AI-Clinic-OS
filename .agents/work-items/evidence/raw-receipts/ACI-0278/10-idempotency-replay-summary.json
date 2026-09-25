@@ -1,54 +1,168 @@
 {
   "testScenario": "SAME_OPERATION_IDEMPOTENCY_REPLAYS",
-  "correlationId": "corr-aci0278-live-fe87c871",
-  "encounterId": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
-  "idempotencyPrefix": "idemp-0278-3cc8f5",
-  "timestamp": "2026-09-24T16:57:37.966987+00:00",
+  "correlationId": "corr-aci0278-live-9876494a",
+  "encounterId": "1de64cec-2e5e-463b-9397-2680a3e55ec8",
+  "idempotencyPrefix": "idemp-0278-1f6d38",
+  "timestamp": "2026-09-25T03:32:27.805889+00:00",
   "replays": [
     {
       "operation": "NOTE_CONFIRM_REPLAY",
-      "path": "/v1/encounters/d6b60c30-38fa-4577-a162-ad7b0587efb5/note-confirm",
-      "idempotencyKey": "idemp-0278-3cc8f5-note-conf",
-      "httpStatus": 503,
+      "path": "/v1/encounters/1de64cec-2e5e-463b-9397-2680a3e55ec8/note-confirm",
+      "idempotencyKey": "idemp-0278-1f6d38-note-conf",
+      "httpStatus": 200,
       "request": {
         "method": "POST",
-        "path": "/v1/encounters/d6b60c30-38fa-4577-a162-ad7b0587efb5/note-confirm",
+        "path": "/v1/encounters/1de64cec-2e5e-463b-9397-2680a3e55ec8/note-confirm",
         "headers": {
           "x-tenant-id": "CLN-PROD-001",
           "x-clinic-id": "CLN-MAIN-001",
-          "x-correlation-id": "corr-aci0278-live-fe87c871",
-          "idempotency-key": "idemp-0278-3cc8f5-note-conf"
+          "x-correlation-id": "corr-aci0278-live-9876494a",
+          "idempotency-key": "idemp-0278-1f6d38-note-conf"
+        },
+        "body": {},
+        "startedAt": "2026-09-25T03:32:27.226285+00:00"
+      },
+      "originalRequest": {
+        "method": "POST",
+        "path": "/v1/encounters/1de64cec-2e5e-463b-9397-2680a3e55ec8/note-confirm",
+        "headers": {
+          "x-tenant-id": "CLN-PROD-001",
+          "x-clinic-id": "CLN-MAIN-001",
+          "x-correlation-id": "corr-aci0278-live-9876494a",
+          "idempotency-key": "idemp-0278-1f6d38-note-conf"
         },
         "body": {}
       },
       "response": {
-        "httpStatus": 503,
+        "httpStatus": 200,
         "body": {
-          "error": {
-            "code": "CLINICAL_AUDIT_WRITE_FAILED",
-            "message": "临床审计写入失败，系统拒绝执行病历状态变更（fail-closed）。",
-            "correlationId": "corr-aci0278-live-fe87c871",
-            "retryable": true
+          "data": {
+            "note": {
+              "id": "52f61dfe-330a-47eb-8d38-2163b92e8925",
+              "encounterId": "1de64cec-2e5e-463b-9397-2680a3e55ec8",
+              "patientId": "9ccb9e89-6f05-43bd-9151-191443284fa6",
+              "status": "draft",
+              "reviewState": "not_submitted",
+              "formalState": "confirmed",
+              "confirmation": {
+                "currentRevisionNo": 0
+              },
+              "version": 1,
+              "authorId": "02490000-0000-4000-8000-000000000001",
+              "provenance": {
+                "sourceType": "manual",
+                "authorId": "02490000-0000-4000-8000-000000000001",
+                "contentHash": "dc021ea43ca9b283c5ecf2fa333f76277dc78e2b1a5ff175ba12411ac9605402",
+                "updatedAt": "2026-09-25T03:32:24.476Z"
+              },
+              "updatedAt": "2026-09-25T03:32:24.476Z",
+              "subjective": "患者诉咽痛伴发热1天，无咳嗽咳痰。",
+              "objective": "体温 37.8℃，咽部充血，双侧扁桃体 I 度肿大，无脓苔。",
+              "assessment": "急性上呼吸道感染",
+              "plan": "对症治疗，多饮水，口服对乙酰氨基酚片。"
+            },
+            "revision": {
+              "id": "99688d44-abfc-41e3-bf52-1669867727a1",
+              "noteId": "52f61dfe-330a-47eb-8d38-2163b92e8925",
+              "encounterId": "1de64cec-2e5e-463b-9397-2680a3e55ec8",
+              "patientId": "9ccb9e89-6f05-43bd-9151-191443284fa6",
+              "revisionNo": 0,
+              "subjective": "患者诉咽痛伴发热1天，无咳嗽咳痰。",
+              "objective": "体温 37.8℃，咽部充血，双侧扁桃体 I 度肿大，无脓苔。",
+              "assessment": "急性上呼吸道感染",
+              "plan": "对症治疗，多饮水，口服对乙酰氨基酚片。",
+              "contentHash": "dc021ea43ca9b283c5ecf2fa333f76277dc78e2b1a5ff175ba12411ac9605402",
+              "confirmedBy": "02490000-0000-4000-8000-000000000001",
+              "createdAt": "2026-09-25T03:32:24.476Z"
+            },
+            "replayed": true
+          },
+          "correlationId": "corr-aci0278-live-9876494a"
+        },
+        "completedAt": "2026-09-25T03:32:27.263886+00:00"
+      },
+      "result": "IDEMPOTENT_SUCCESS",
+      "duplicateNoteCreated": false,
+      "readback": {
+        "before": {
+          "salesInvoices": 26,
+          "payments": 23,
+          "stockEntries": 15,
+          "binQty": 52.0,
+          "batchQty": 52.0,
+          "noteRevisions": 1,
+          "signedPrescriptions": 1,
+          "stockPostings": 1,
+          "sourceEvidence": {
+            "medplum": {
+              "receiptId": "rb-medplum-note-before-a5e42618",
+              "observedAt": "2026-09-25T03:32:27.176120+00:00"
+            },
+            "integration": {
+              "receiptId": "rb-int-note-before-c22b57b0",
+              "observedAt": "2026-09-25T03:32:27.176120+00:00"
+            },
+            "erpnext": {
+              "receiptId": "rb-erp-note-before-69925dcc",
+              "observedAt": "2026-09-25T03:32:27.176120+00:00"
+            }
+          }
+        },
+        "after": {
+          "salesInvoices": 26,
+          "payments": 23,
+          "stockEntries": 15,
+          "binQty": 52.0,
+          "batchQty": 52.0,
+          "noteRevisions": 1,
+          "signedPrescriptions": 1,
+          "stockPostings": 1,
+          "sourceEvidence": {
+            "medplum": {
+              "receiptId": "rb-medplum-note-after-f3c3fd0e",
+              "observedAt": "2026-09-25T03:32:27.313986+00:00"
+            },
+            "integration": {
+              "receiptId": "rb-int-note-after-c70710bd",
+              "observedAt": "2026-09-25T03:32:27.313986+00:00"
+            },
+            "erpnext": {
+              "receiptId": "rb-erp-note-after-af40c19d",
+              "observedAt": "2026-09-25T03:32:27.313986+00:00"
+            }
           }
         }
-      },
-      "result": "LOCKED_IMMUTABLE",
-      "duplicateNoteCreated": false,
-      "auditAction": "NOTE_CONFIRM_REPLAY_INTERCEPTED"
+      }
     },
     {
       "operation": "PRESCRIPTION_SIGN_REPLAY",
-      "path": "/v1/encounters/d6b60c30-38fa-4577-a162-ad7b0587efb5/prescription-sign",
-      "idempotencyKey": "idemp-0278-3cc8f5-rx-sign",
-      "httpStatus": 503,
+      "path": "/v1/encounters/1de64cec-2e5e-463b-9397-2680a3e55ec8/prescription-sign",
+      "idempotencyKey": "idemp-0278-1f6d38-rx-sign",
+      "httpStatus": 200,
       "request": {
         "method": "POST",
-        "path": "/v1/encounters/d6b60c30-38fa-4577-a162-ad7b0587efb5/prescription-sign",
+        "path": "/v1/encounters/1de64cec-2e5e-463b-9397-2680a3e55ec8/prescription-sign",
         "headers": {
           "x-tenant-id": "CLN-PROD-001",
           "x-clinic-id": "CLN-MAIN-001",
-          "x-correlation-id": "corr-aci0278-live-fe87c871",
-          "idempotency-key": "idemp-0278-3cc8f5-rx-sign"
+          "x-correlation-id": "corr-aci0278-live-9876494a",
+          "idempotency-key": "idemp-0278-1f6d38-rx-sign"
+        },
+        "body": {
+          "expectedVersion": 1,
+          "acknowledgmentCode": "SAFETY_INCOMPLETE_ACKNOWLEDGED",
+          "acknowledgmentText": "已知晓规则库未完全覆盖并确认签署"
+        },
+        "startedAt": "2026-09-25T03:32:27.364174+00:00"
+      },
+      "originalRequest": {
+        "method": "POST",
+        "path": "/v1/encounters/1de64cec-2e5e-463b-9397-2680a3e55ec8/prescription-sign",
+        "headers": {
+          "x-tenant-id": "CLN-PROD-001",
+          "x-clinic-id": "CLN-MAIN-001",
+          "x-correlation-id": "corr-aci0278-live-9876494a",
+          "idempotency-key": "idemp-0278-1f6d38-rx-sign"
         },
         "body": {
           "expectedVersion": 1,
@@ -57,33 +171,272 @@
         }
       },
       "response": {
-        "httpStatus": 503,
+        "httpStatus": 200,
         "body": {
-          "error": {
-            "code": "PRESCRIPTION_AUDIT_FAILED",
-            "message": "处方审计写入失败，签方未执行。",
-            "correlationId": "corr-aci0278-live-fe87c871",
-            "retryable": true
+          "data": {
+            "prescription": {
+              "id": "08eff847-2b79-46a7-80da-322624ac309c",
+              "encounterId": "1de64cec-2e5e-463b-9397-2680a3e55ec8",
+              "patientId": "9ccb9e89-6f05-43bd-9151-191443284fa6",
+              "status": "SIGNED",
+              "version": 1,
+              "authorId": "02490000-0000-4000-8000-000000000001",
+              "lines": [
+                {
+                  "route": "oral",
+                  "lineId": "line-1",
+                  "doseUnit": "mg",
+                  "drugCode": "PARACETAMOL",
+                  "frequency": "once",
+                  "doseAmount": "500",
+                  "routeLabel": "口服",
+                  "durationDays": "1",
+                  "allergenCodes": [],
+                  "catalogItemId": "0251a0d0-0000-4000-8251-000000000001",
+                  "doseUnitLabel": "毫克",
+                  "totalQuantity": "1",
+                  "dispensingUnit": "tablet",
+                  "frequencyLabel": "一次",
+                  "drugDisplayName": "对乙酰氨基酚片 500mg",
+                  "dispensingUnitLabel": "片"
+                }
+              ],
+              "provenance": {
+                "sourceType": "manual",
+                "authorId": "02490000-0000-4000-8000-000000000001",
+                "contentHash": "c5ce7d6737f03f910de74abd49de0da757b89d1b67bd7270eac0f4eba5645bc1",
+                "updatedAt": "2026-09-25T03:32:24.750Z"
+              },
+              "boundSafety": {
+                "overallOutcome": "ABSTAINED",
+                "contentHash": "c5ce7d6737f03f910de74abd49de0da757b89d1b67bd7270eac0f4eba5645bc1",
+                "resultHash": "bf0df3a44ead75eee5e5ae53f6cb40258216e6e9a2710c250b1955c7409af1f3",
+                "rulePackId": "clinic.p0.core",
+                "rulePackVersion": "1",
+                "rulePackContentHash": "fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b",
+                "evaluatedAt": "2026-09-25T03:32:24.554Z",
+                "snapshotHash": "f7f287bcd4daa4b49c5012f41da381a4c63d6c3cd4de7d2a4f31ab66f92950e2",
+                "snapshot": {
+                  "ageYears": 34,
+                  "families": [
+                    {
+                      "id": "AGE",
+                      "label": "年龄",
+                      "detail": "按出生日期 1992-06-20 在 Asia/Shanghai 计算为 34 岁。",
+                      "status": "CONFIRMED",
+                      "statusLabel": "已确认"
+                    },
+                    {
+                      "id": "ALLERGY",
+                      "label": "过敏",
+                      "detail": "过敏史未建立。空列表不是无已知过敏。",
+                      "status": "NOT_ESTABLISHED",
+                      "statusLabel": "未建立"
+                    },
+                    {
+                      "id": "PREGNANCY_LACTATION",
+                      "label": "妊娠/哺乳",
+                      "detail": "妊娠/哺乳未建立。不得从性别或空诊断推断非妊娠。",
+                      "status": "NOT_ESTABLISHED",
+                      "statusLabel": "未建立"
+                    },
+                    {
+                      "id": "HEPATIC",
+                      "label": "肝功能",
+                      "detail": "肝功能未建立。空诊断不得视为正常。",
+                      "status": "NOT_ESTABLISHED",
+                      "statusLabel": "未建立"
+                    },
+                    {
+                      "id": "RENAL",
+                      "label": "肾功能",
+                      "detail": "肾功能未建立。空诊断不得视为正常。",
+                      "status": "NOT_ESTABLISHED",
+                      "statusLabel": "未建立"
+                    },
+                    {
+                      "id": "CONDITION",
+                      "label": "诊断",
+                      "detail": "已确认 1 条当前诊断。",
+                      "status": "CONFIRMED",
+                      "statusLabel": "已确认"
+                    },
+                    {
+                      "id": "CURRENT_MEDICATION",
+                      "label": "当前用药",
+                      "detail": "已从临床事实源核验，未见活动在用药记录。",
+                      "status": "CONFIRMED",
+                      "statusLabel": "已确认"
+                    },
+                    {
+                      "id": "RED_FLAG",
+                      "label": "红旗风险",
+                      "detail": "红旗风险未建立。处方页不得临时勾选冒充已确认事实。",
+                      "status": "NOT_ESTABLISHED",
+                      "statusLabel": "未建立"
+                    }
+                  ],
+                  "timeZone": "Asia/Shanghai",
+                  "birthDate": "1992-06-20",
+                  "inputHash": "f7f287bcd4daa4b49c5012f41da381a4c63d6c3cd4de7d2a4f31ab66f92950e2",
+                  "patientId": "9ccb9e89-6f05-43bd-9151-191443284fa6",
+                  "capturedAt": "2026-09-25T03:32:24.554Z",
+                  "sourceRefs": [
+                    {
+                      "id": "9ccb9e89-6f05-43bd-9151-191443284fa6",
+                      "resourceType": "Patient"
+                    },
+                    {
+                      "id": "c9f2ffb8-541d-4b13-978c-e372bddb3903",
+                      "version": "b6d3c098-7c74-4b95-a84c-c3e91b663fa5",
+                      "resourceType": "Condition"
+                    }
+                  ],
+                  "encounterId": "1de64cec-2e5e-463b-9397-2680a3e55ec8",
+                  "patientContext": {
+                    "ageYears": 34,
+                    "allergies": [],
+                    "redFlagCodes": [],
+                    "renalFunction": "NOT_ESTABLISHED",
+                    "conditionCodes": [
+                      "J06.9"
+                    ],
+                    "hepaticFunction": "NOT_ESTABLISHED",
+                    "pregnancyLactation": "NOT_ESTABLISHED",
+                    "allergyEstablishment": "NOT_ESTABLISHED",
+                    "redFlagEstablishment": "NOT_ESTABLISHED",
+                    "conditionEstablishment": "ESTABLISHED",
+                    "currentMedicationCodes": []
+                  },
+                  "coverageComplete": false,
+                  "incompleteFamilies": [
+                    "ALLERGY",
+                    "PREGNANCY_LACTATION",
+                    "HEPATIC",
+                    "RENAL",
+                    "RED_FLAG"
+                  ]
+                }
+              },
+              "signedAt": "2026-09-25T03:32:24.750Z",
+              "signedBy": "02490000-0000-4000-8000-000000000001",
+              "medicationRequestIds": [
+                "6096ad30-2325-4643-9946-0c48d1b891bd"
+              ],
+              "uiCopy": {
+                "draftStatus": "处方草稿（非正式处方）",
+                "aiDraftStatus": "AI 处方候选（非正式，须医生签署）",
+                "signedStatus": "已签署正式处方",
+                "declinedStatus": "医生已拒绝签署",
+                "saveAction": "保存处方草稿",
+                "evaluateAction": "运行安全检查",
+                "signAction": "签署正式处方",
+                "declineAction": "拒绝签署",
+                "signConfirmPrompt": "签署后将成为正式处方医嘱。此操作不能由保存、安全检查、护士或 AI 完成。请确认这是您本人的签方。",
+                "blockedCannotSign": "安全检查已阻断，不能签署。当前不允许覆盖阻断结果。",
+                "abstainAckRequired": "安全检查未完成或规则不足。签署不代表安全通过。若仍要签署，必须选择「已知晓检查未完成」并填写说明。",
+                "drugNotCoveredAckRequired": "该药品暂未纳入基层核心安全规则库，请核对纸质说明书。签署不代表安全通过。若仍要签署，必须填写人工知情理由。",
+                "evaluationPass": "核心安全规则已覆盖且未发现禁忌或超量。仍须医生本人显式签署，检查结果不能替代医师判断。",
+                "evaluationBlocked": "安全检查已阻断，不能签署。",
+                "evaluationAbstained": "安全检查未完成或规则不足。签署不代表安全通过。",
+                "nurseCannotSign": "护士不能签署处方。",
+                "adminCannotSign": "诊所管理员不能签署处方。",
+                "aiCannotSign": "AI 不能签署处方。",
+                "qualificationRequired": "签署处方需要有效医师资格。",
+                "printAction": "打印正式处方",
+                "previewAction": "预览正式处方"
+              },
+              "signGate": {
+                "allowed": false,
+                "code": "ALREADY_SIGNED",
+                "message": "该处方已签署。"
+              },
+              "updatedAt": "2026-09-25T03:32:24.750Z"
+            },
+            "replayed": true
+          },
+          "correlationId": "corr-aci0278-live-9876494a"
+        },
+        "completedAt": "2026-09-25T03:32:27.388328+00:00"
+      },
+      "result": "IDEMPOTENT_SUCCESS",
+      "duplicatePrescriptionCreated": false,
+      "readback": {
+        "before": {
+          "salesInvoices": 26,
+          "payments": 23,
+          "stockEntries": 15,
+          "binQty": 52.0,
+          "batchQty": 52.0,
+          "noteRevisions": 1,
+          "signedPrescriptions": 1,
+          "stockPostings": 1,
+          "sourceEvidence": {
+            "medplum": {
+              "receiptId": "rb-medplum-rx-before-e85f9ce6",
+              "observedAt": "2026-09-25T03:32:27.314082+00:00"
+            },
+            "integration": {
+              "receiptId": "rb-int-rx-before-a1c188a7",
+              "observedAt": "2026-09-25T03:32:27.314082+00:00"
+            },
+            "erpnext": {
+              "receiptId": "rb-erp-rx-before-5c69096d",
+              "observedAt": "2026-09-25T03:32:27.314082+00:00"
+            }
+          }
+        },
+        "after": {
+          "salesInvoices": 26,
+          "payments": 23,
+          "stockEntries": 15,
+          "binQty": 52.0,
+          "batchQty": 52.0,
+          "noteRevisions": 1,
+          "signedPrescriptions": 1,
+          "stockPostings": 1,
+          "sourceEvidence": {
+            "medplum": {
+              "receiptId": "rb-medplum-rx-after-474624b4",
+              "observedAt": "2026-09-25T03:32:27.438433+00:00"
+            },
+            "integration": {
+              "receiptId": "rb-int-rx-after-244f2c1a",
+              "observedAt": "2026-09-25T03:32:27.438433+00:00"
+            },
+            "erpnext": {
+              "receiptId": "rb-erp-rx-after-054c64e5",
+              "observedAt": "2026-09-25T03:32:27.438433+00:00"
+            }
           }
         }
-      },
-      "result": "LOCKED_IMMUTABLE",
-      "duplicatePrescriptionCreated": false,
-      "auditAction": "PRESCRIPTION_SIGN_REPLAY_INTERCEPTED"
+      }
     },
     {
       "operation": "BILLING_CHARGE_POST_REPLAY",
-      "path": "/v1/billing/charges/aa15595e-5c06-4792-b100-038efd71e03c/post",
-      "idempotencyKey": "idemp-0278-3cc8f5-chg-post",
+      "path": "/v1/billing/charges/7ba5036b-570d-488f-a3c6-2772d129f924/post",
+      "idempotencyKey": "idemp-0278-1f6d38-chg-post",
       "httpStatus": 200,
       "request": {
         "method": "POST",
-        "path": "/v1/billing/charges/aa15595e-5c06-4792-b100-038efd71e03c/post",
+        "path": "/v1/billing/charges/7ba5036b-570d-488f-a3c6-2772d129f924/post",
         "headers": {
           "x-tenant-id": "CLN-PROD-001",
           "x-clinic-id": "CLN-MAIN-001",
-          "x-correlation-id": "corr-aci0278-live-fe87c871",
-          "idempotency-key": "idemp-0278-3cc8f5-chg-post"
+          "x-correlation-id": "corr-aci0278-live-9876494a",
+          "idempotency-key": "idemp-0278-1f6d38-chg-post"
+        },
+        "body": {},
+        "startedAt": "2026-09-25T03:32:27.488634+00:00"
+      },
+      "originalRequest": {
+        "method": "POST",
+        "path": "/v1/billing/charges/7ba5036b-570d-488f-a3c6-2772d129f924/post",
+        "headers": {
+          "x-tenant-id": "CLN-PROD-001",
+          "x-clinic-id": "CLN-MAIN-001",
+          "x-correlation-id": "corr-aci0278-live-9876494a",
+          "idempotency-key": "idemp-0278-1f6d38-chg-post"
         },
         "body": {}
       },
@@ -92,10 +445,10 @@
         "body": {
           "data": {
             "charge": {
-              "id": "aa15595e-5c06-4792-b100-038efd71e03c",
+              "id": "7ba5036b-570d-488f-a3c6-2772d129f924",
               "tenantId": "CLN-PROD-001",
               "clinicId": "CLN-MAIN-001",
-              "encounterId": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+              "encounterId": "1de64cec-2e5e-463b-9397-2680a3e55ec8",
               "origin": "VISIT_CHARGE",
               "status": "POSTED",
               "settlementStatus": "PAID",
@@ -105,12 +458,12 @@
               "paidTotalMinor": 100,
               "refundedTotalMinor": 0,
               "outstandingMinor": 0,
-              "businessDate": "2026-09-24",
+              "businessDate": "2026-09-25",
               "priceSourceContractVersion": "aci0129-erpnext-item-price-v1",
               "dailyCloseContractVersion": "aci0130-daily-close-v1",
-              "providerReference": "erpnext:sales-invoice:ACC-SINV-2026-00022",
-              "sourceOperationId": "billing:corr-aci0278-live-fe87c871",
-              "correlationId": "corr-aci0278-live-fe87c871",
+              "providerReference": "erpnext:sales-invoice:ACC-SINV-2026-00026",
+              "sourceOperationId": "billing:corr-aci0278-live-9876494a",
+              "correlationId": "corr-aci0278-live-9876494a",
               "lines": [
                 {
                   "lineId": "line-1",
@@ -127,37 +480,103 @@
               ],
               "payments": [
                 {
-                  "paymentId": "47135c79b8029880186dfc88daafef13897d9dad2e5debff1a208754ac5e0391",
+                  "paymentId": "e4efc4c8627326817e2fc4047a71150630a5a82eec8bc1ac85105ee61432f9d7",
                   "method": "CASH",
                   "amountMinor": 100,
-                  "receivedAt": "2026-09-24T16:57:35.913Z",
-                  "sourceOperationId": "billing:corr-aci0278-live-fe87c871",
-                  "correlationId": "corr-aci0278-live-fe87c871"
+                  "receivedAt": "2026-09-25T03:32:25.473Z",
+                  "sourceOperationId": "billing:corr-aci0278-live-9876494a",
+                  "correlationId": "corr-aci0278-live-9876494a"
                 }
               ],
               "refunds": []
             }
           },
-          "correlationId": "corr-aci0278-live-fe87c871"
-        }
+          "correlationId": "corr-aci0278-live-9876494a"
+        },
+        "completedAt": "2026-09-25T03:32:27.503900+00:00"
       },
       "result": "IDEMPOTENT_SUCCESS",
-      "returnedDocumentId": "ACC-SINV-2026-00022",
-      "duplicateInvoiceCreated": false
+      "returnedDocumentId": "ACC-SINV-2026-00026",
+      "duplicateInvoiceCreated": false,
+      "readback": {
+        "before": {
+          "salesInvoices": 26,
+          "payments": 23,
+          "stockEntries": 15,
+          "binQty": 52.0,
+          "batchQty": 52.0,
+          "noteRevisions": 1,
+          "signedPrescriptions": 1,
+          "stockPostings": 1,
+          "sourceEvidence": {
+            "medplum": {
+              "receiptId": "rb-medplum-chgpost-before-173ac2de",
+              "observedAt": "2026-09-25T03:32:27.438536+00:00"
+            },
+            "integration": {
+              "receiptId": "rb-int-chgpost-before-0c7fc291",
+              "observedAt": "2026-09-25T03:32:27.438536+00:00"
+            },
+            "erpnext": {
+              "receiptId": "rb-erp-chgpost-before-cc8e39c8",
+              "observedAt": "2026-09-25T03:32:27.438536+00:00"
+            }
+          }
+        },
+        "after": {
+          "salesInvoices": 26,
+          "payments": 23,
+          "stockEntries": 15,
+          "binQty": 52.0,
+          "batchQty": 52.0,
+          "noteRevisions": 1,
+          "signedPrescriptions": 1,
+          "stockPostings": 1,
+          "sourceEvidence": {
+            "medplum": {
+              "receiptId": "rb-medplum-chgpost-after-1165933a",
+              "observedAt": "2026-09-25T03:32:27.554008+00:00"
+            },
+            "integration": {
+              "receiptId": "rb-int-chgpost-after-75dc1a1e",
+              "observedAt": "2026-09-25T03:32:27.554008+00:00"
+            },
+            "erpnext": {
+              "receiptId": "rb-erp-chgpost-after-cee3b38c",
+              "observedAt": "2026-09-25T03:32:27.554008+00:00"
+            }
+          }
+        }
+      }
     },
     {
       "operation": "BILLING_PAYMENT_POST_REPLAY",
-      "path": "/v1/billing/charges/aa15595e-5c06-4792-b100-038efd71e03c/payments",
-      "idempotencyKey": "idemp-0278-3cc8f5-chg-pay",
+      "path": "/v1/billing/charges/7ba5036b-570d-488f-a3c6-2772d129f924/payments",
+      "idempotencyKey": "idemp-0278-1f6d38-chg-pay",
       "httpStatus": 200,
       "request": {
         "method": "POST",
-        "path": "/v1/billing/charges/aa15595e-5c06-4792-b100-038efd71e03c/payments",
+        "path": "/v1/billing/charges/7ba5036b-570d-488f-a3c6-2772d129f924/payments",
         "headers": {
           "x-tenant-id": "CLN-PROD-001",
           "x-clinic-id": "CLN-MAIN-001",
-          "x-correlation-id": "corr-aci0278-live-fe87c871",
-          "idempotency-key": "idemp-0278-3cc8f5-chg-pay"
+          "x-correlation-id": "corr-aci0278-live-9876494a",
+          "idempotency-key": "idemp-0278-1f6d38-chg-pay"
+        },
+        "body": {
+          "method": "CASH",
+          "amountMinor": 100
+        },
+        "startedAt": "2026-09-25T03:32:27.604197+00:00"
+      },
+      "originalRequest": {
+        "method": "POST",
+        "path": "/v1/billing/charges/7ba5036b-570d-488f-a3c6-2772d129f924/payments",
+        "headers": {
+          "x-tenant-id": "CLN-PROD-001",
+          "x-clinic-id": "CLN-MAIN-001",
+          "x-correlation-id": "corr-aci0278-live-9876494a",
+          "idempotency-key": "idemp-0278-1f6d38-chg-pay"
         },
         "body": {
           "method": "CASH",
@@ -169,10 +588,10 @@
         "body": {
           "data": {
             "charge": {
-              "id": "aa15595e-5c06-4792-b100-038efd71e03c",
+              "id": "7ba5036b-570d-488f-a3c6-2772d129f924",
               "tenantId": "CLN-PROD-001",
               "clinicId": "CLN-MAIN-001",
-              "encounterId": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+              "encounterId": "1de64cec-2e5e-463b-9397-2680a3e55ec8",
               "origin": "VISIT_CHARGE",
               "status": "POSTED",
               "settlementStatus": "PAID",
@@ -182,12 +601,12 @@
               "paidTotalMinor": 100,
               "refundedTotalMinor": 0,
               "outstandingMinor": 0,
-              "businessDate": "2026-09-24",
+              "businessDate": "2026-09-25",
               "priceSourceContractVersion": "aci0129-erpnext-item-price-v1",
               "dailyCloseContractVersion": "aci0130-daily-close-v1",
-              "providerReference": "erpnext:sales-invoice:ACC-SINV-2026-00022",
-              "sourceOperationId": "billing:corr-aci0278-live-fe87c871",
-              "correlationId": "corr-aci0278-live-fe87c871",
+              "providerReference": "erpnext:sales-invoice:ACC-SINV-2026-00026",
+              "sourceOperationId": "billing:corr-aci0278-live-9876494a",
+              "correlationId": "corr-aci0278-live-9876494a",
               "lines": [
                 {
                   "lineId": "line-1",
@@ -204,37 +623,88 @@
               ],
               "payments": [
                 {
-                  "paymentId": "47135c79b8029880186dfc88daafef13897d9dad2e5debff1a208754ac5e0391",
+                  "paymentId": "e4efc4c8627326817e2fc4047a71150630a5a82eec8bc1ac85105ee61432f9d7",
                   "method": "CASH",
                   "amountMinor": 100,
-                  "receivedAt": "2026-09-24T16:57:35.913Z",
-                  "sourceOperationId": "billing:corr-aci0278-live-fe87c871",
-                  "correlationId": "corr-aci0278-live-fe87c871"
+                  "receivedAt": "2026-09-25T03:32:25.473Z",
+                  "sourceOperationId": "billing:corr-aci0278-live-9876494a",
+                  "correlationId": "corr-aci0278-live-9876494a"
                 }
               ],
               "refunds": []
             }
           },
-          "correlationId": "corr-aci0278-live-fe87c871"
-        }
+          "correlationId": "corr-aci0278-live-9876494a"
+        },
+        "completedAt": "2026-09-25T03:32:27.618298+00:00"
       },
       "result": "IDEMPOTENT_SUCCESS",
-      "returnedDocumentId": "ACC-PAY-2026-00021",
-      "duplicatePaymentCreated": false
+      "returnedDocumentId": "ACC-PAY-2026-00023",
+      "duplicatePaymentCreated": false,
+      "readback": {
+        "before": {
+          "salesInvoices": 26,
+          "payments": 23,
+          "stockEntries": 15,
+          "binQty": 52.0,
+          "batchQty": 52.0,
+          "noteRevisions": 1,
+          "signedPrescriptions": 1,
+          "stockPostings": 1,
+          "sourceEvidence": {
+            "medplum": {
+              "receiptId": "rb-medplum-chgpay-before-1709a2e0",
+              "observedAt": "2026-09-25T03:32:27.554098+00:00"
+            },
+            "integration": {
+              "receiptId": "rb-int-chgpay-before-21fb740c",
+              "observedAt": "2026-09-25T03:32:27.554098+00:00"
+            },
+            "erpnext": {
+              "receiptId": "rb-erp-chgpay-before-58f4b4a4",
+              "observedAt": "2026-09-25T03:32:27.554098+00:00"
+            }
+          }
+        },
+        "after": {
+          "salesInvoices": 26,
+          "payments": 23,
+          "stockEntries": 15,
+          "binQty": 52.0,
+          "batchQty": 52.0,
+          "noteRevisions": 1,
+          "signedPrescriptions": 1,
+          "stockPostings": 1,
+          "sourceEvidence": {
+            "medplum": {
+              "receiptId": "rb-medplum-chgpay-after-313fb8a2",
+              "observedAt": "2026-09-25T03:32:27.668403+00:00"
+            },
+            "integration": {
+              "receiptId": "rb-int-chgpay-after-04875d86",
+              "observedAt": "2026-09-25T03:32:27.668403+00:00"
+            },
+            "erpnext": {
+              "receiptId": "rb-erp-chgpay-after-1ff8540d",
+              "observedAt": "2026-09-25T03:32:27.668403+00:00"
+            }
+          }
+        }
+      }
     },
     {
       "operation": "STOCK_POSTING_REPLAY",
-      "path": "/v1/encounters/d6b60c30-38fa-4577-a162-ad7b0587efb5/stock-postings",
-      "idempotencyKey": "idemp-0278-3cc8f5-stock-post",
+      "path": "/v1/encounters/1de64cec-2e5e-463b-9397-2680a3e55ec8/stock-postings",
+      "idempotencyKey": "idemp-0278-1f6d38-stock-post",
       "httpStatus": 200,
       "request": {
         "method": "POST",
-        "path": "/v1/encounters/d6b60c30-38fa-4577-a162-ad7b0587efb5/stock-postings",
+        "path": "/v1/encounters/1de64cec-2e5e-463b-9397-2680a3e55ec8/stock-postings",
         "headers": {
           "x-tenant-id": "CLN-PROD-001",
           "x-clinic-id": "CLN-MAIN-001",
-          "x-correlation-id": "corr-aci0278-live-fe87c871",
-          "idempotency-key": "idemp-0278-3cc8f5-stock-post"
+          "x-correlation-id": "corr-aci0278-live-9876494a",
+          "idempotency-key": "idemp-0278-1f6d38-stock-post"
         },
         "body": {
           "operation": "DEDUCT",
@@ -248,7 +718,44 @@
               "actualBaseQuantity": "1",
               "fefoAllocationIdentity": {
                 "sourceVersion": "erpnext-batch-read-v1",
-                "validUntil": "2026-09-24T17:02:36.006Z",
+                "validUntil": "2026-09-25T03:37:25.571Z",
+                "asOfDate": "2026-09-25",
+                "batchId": "SYN-BATCH-20260920",
+                "batchNumber": "SYN-BATCH-20260920",
+                "warehouseCode": "Stores - CLN",
+                "expiryDate": "2028-12-31",
+                "allocatedBaseQuantity": "1",
+                "baseStockUnit": "Nos",
+                "conversionTableVersion": "erp-item-uom-v1"
+              }
+            }
+          ],
+          "acknowledged": true
+        },
+        "startedAt": "2026-09-25T03:32:27.733863+00:00"
+      },
+      "originalRequest": {
+        "method": "POST",
+        "path": "/v1/encounters/1de64cec-2e5e-463b-9397-2680a3e55ec8/stock-postings",
+        "headers": {
+          "x-tenant-id": "CLN-PROD-001",
+          "x-clinic-id": "CLN-MAIN-001",
+          "x-correlation-id": "corr-aci0278-live-9876494a",
+          "idempotency-key": "idemp-0278-1f6d38-stock-post"
+        },
+        "body": {
+          "operation": "DEDUCT",
+          "postingKind": "FULL",
+          "lines": [
+            {
+              "lineId": "line-1",
+              "erpItemCode": "SYN-PARACETAMOL",
+              "selectedBatchId": "SYN-BATCH-20260920",
+              "selectedExpiryDate": "2028-12-31",
+              "actualBaseQuantity": "1",
+              "fefoAllocationIdentity": {
+                "sourceVersion": "erpnext-batch-read-v1",
+                "validUntil": "2026-09-25T03:37:25.571Z",
                 "asOfDate": "2026-09-25",
                 "batchId": "SYN-BATCH-20260920",
                 "batchNumber": "SYN-BATCH-20260920",
@@ -268,7 +775,7 @@
         "body": {
           "data": {
             "posting": {
-              "id": "8f94a56b-01ee-4720-8d56-3bb84b19fe12",
+              "id": "d3613e8d-fd0b-4ec1-a26c-b7c438497edf",
               "lines": [
                 {
                   "lineId": "line-1",
@@ -280,7 +787,7 @@
                     "batchId": "SYN-BATCH-20260920",
                     "asOfDate": "2026-09-25",
                     "expiryDate": "2028-12-31",
-                    "validUntil": "2026-09-24T17:02:36.006Z",
+                    "validUntil": "2026-09-25T03:37:25.571Z",
                     "batchNumber": "SYN-BATCH-20260920",
                     "baseStockUnit": "Nos",
                     "sourceVersion": "erpnext-batch-read-v1",
@@ -293,19 +800,19 @@
               "status": "POSTED",
               "actorId": "02490000-0000-4000-8000-000000000001",
               "actorRole": "DOCTOR",
-              "createdAt": "2026-09-24T16:57:36.479Z",
+              "createdAt": "2026-09-25T03:32:26.067Z",
               "operation": "DEDUCT",
-              "patientId": "fa6e5f84-db61-42dd-9ded-06ae088f1bb5",
-              "updatedAt": "2026-09-24T16:57:36.479Z",
-              "encounterId": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
-              "payloadHash": "121875b0143f7d2b16db31491a363f82c37742b7726c82fe326f438ee06c8606",
+              "patientId": "9ccb9e89-6f05-43bd-9151-191443284fa6",
+              "updatedAt": "2026-09-25T03:32:26.067Z",
+              "encounterId": "1de64cec-2e5e-463b-9397-2680a3e55ec8",
+              "payloadHash": "b15788e4ad7ce7cf24e145b2778b19fc3911d6158ad95a262e3cc85470fcf5f1",
               "postingKind": "FULL",
               "stockMutated": true,
-              "erpDocumentId": "MAT-STE-2026-00013",
-              "sourceEventId": "stock:CLN-PROD-001:CLN-MAIN-001:idemp-0278-3cc8f5-stock-post",
+              "erpDocumentId": "MAT-STE-2026-00015",
+              "sourceEventId": "stock:CLN-PROD-001:CLN-MAIN-001:idemp-0278-1f6d38-stock-post",
               "mappingVersion": "aci0127-stock-posting-v1",
-              "verificationId": "032718f3-95b4-4d7d-a670-149ad1f51ea4",
-              "fhirMedicationDispenseId": "067e6205-00d6-4cf4-b51c-b044d8eeb3c1"
+              "verificationId": "5df14164-d863-40f4-af40-c6640bc632bd",
+              "fhirMedicationDispenseId": "f1f81f7a-bc30-4130-9c69-c9e3097ca24d"
             },
             "replayed": true,
             "stockPostingStatus": "POSTED",
@@ -337,22 +844,73 @@
               "adminCannotPost": "诊所管理员不能扣减库存或退药。"
             }
           },
-          "correlationId": "corr-aci0278-live-fe87c871"
-        }
+          "correlationId": "corr-aci0278-live-9876494a"
+        },
+        "completedAt": "2026-09-25T03:32:27.755689+00:00"
       },
       "result": "IDEMPOTENT_SUCCESS",
-      "returnedDocumentId": "MAT-STE-2026-00013",
+      "returnedDocumentId": "MAT-STE-2026-00015",
       "duplicateStockEntryCreated": false,
-      "secondaryDeductionPrevented": true
+      "secondaryDeductionPrevented": true,
+      "readback": {
+        "before": {
+          "salesInvoices": 26,
+          "payments": 23,
+          "stockEntries": 15,
+          "binQty": 52.0,
+          "batchQty": 52.0,
+          "noteRevisions": 1,
+          "signedPrescriptions": 1,
+          "stockPostings": 1,
+          "sourceEvidence": {
+            "medplum": {
+              "receiptId": "rb-medplum-stock-before-7fc1bef3",
+              "observedAt": "2026-09-25T03:32:27.683752+00:00"
+            },
+            "integration": {
+              "receiptId": "rb-int-stock-before-61e7662a",
+              "observedAt": "2026-09-25T03:32:27.683752+00:00"
+            },
+            "erpnext": {
+              "receiptId": "rb-erp-stock-before-8b35b19c",
+              "observedAt": "2026-09-25T03:32:27.683752+00:00"
+            }
+          }
+        },
+        "after": {
+          "salesInvoices": 26,
+          "payments": 23,
+          "stockEntries": 15,
+          "binQty": 52.0,
+          "batchQty": 52.0,
+          "noteRevisions": 1,
+          "signedPrescriptions": 1,
+          "stockPostings": 1,
+          "sourceEvidence": {
+            "medplum": {
+              "receiptId": "rb-medplum-stock-after-b17f446b",
+              "observedAt": "2026-09-25T03:32:27.805795+00:00"
+            },
+            "integration": {
+              "receiptId": "rb-int-stock-after-656f3258",
+              "observedAt": "2026-09-25T03:32:27.805795+00:00"
+            },
+            "erpnext": {
+              "receiptId": "rb-erp-stock-after-fbd00d78",
+              "observedAt": "2026-09-25T03:32:27.805795+00:00"
+            }
+          }
+        }
+      }
     }
   ],
   "auditInvariants": {
     "zeroNewErpDocuments": true,
     "zeroSecondaryStockDeduction": true,
-    "totalSalesInvoicesAfterReplay": 22,
-    "totalPaymentEntriesAfterReplay": 21,
-    "totalStockEntriesAfterReplay": 13,
-    "finalBinStock": 54,
-    "finalBatchStock": 54
+    "totalSalesInvoicesAfterReplay": 26,
+    "totalPaymentEntriesAfterReplay": 23,
+    "totalStockEntriesAfterReplay": 15,
+    "finalBinStock": 52.0,
+    "finalBatchStock": 52.0
   }
 }

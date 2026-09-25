@@ -1,0 +1,48 @@
+{
+  "resourceType": "Encounter",
+  "status": "finished",
+  "class": {
+    "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+    "code": "AMB",
+    "display": "ambulatory"
+  },
+  "subject": {
+    "reference": "Patient/fa6e5f84-db61-42dd-9ded-06ae088f1bb5"
+  },
+  "period": {
+    "start": "2026-09-24T16:57:34.863Z",
+    "end": "2026-09-24T16:57:37.785Z"
+  },
+  "meta": {
+    "tag": [
+      {
+        "system": "https://ai-clinic.local/fhir/tag/clinic-scope",
+        "code": "CLN-PROD-001:CLN-MAIN-001"
+      },
+      {
+        "system": "https://ai-clinic.local/fhir/tag/idempotency",
+        "code": "3adf18ebef688215ef2af325aa60296c0b2d9eae77f497d322b4e08b6f157e97"
+      },
+      {
+        "system": "https://ai-clinic.local/fhir/tag/idempotency",
+        "code": "02f8d6064bfdbc5636fa8e3c8107d9cf5ad6beace8f6212798b59f31f56166cb"
+      }
+    ],
+    "versionId": "c9c02f19-22b9-4415-abc0-d937c2a60c2f",
+    "lastUpdated": "2026-09-24T16:57:37.869Z",
+    "author": {
+      "reference": "ClientApplication/24c6f1d7-3b8a-4197-b7f9-7b4ae1d654bd",
+      "display": "Default Super Admin Client"
+    },
+    "project": "ae8ea9aa-9443-4e72-9b7a-c9e844eba127",
+    "compartment": [
+      {
+        "reference": "Project/ae8ea9aa-9443-4e72-9b7a-c9e844eba127"
+      },
+      {
+        "reference": "Patient/fa6e5f84-db61-42dd-9ded-06ae088f1bb5"
+      }
+    ]
+  },
+  "id": "d6b60c30-38fa-4577-a162-ad7b0587efb5"
+}
