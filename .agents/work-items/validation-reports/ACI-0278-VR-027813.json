@@ -1,0 +1,112 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027813",
+  "work_item_id": "ACI-0278",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "952600ae2a6ac7d1f468ca2aef07ec81a1faba47",
+  "parent_commit": "f384115168e34d471f48cb65704c652599a6db95",
+  "commands": [
+    "git rev-parse HEAD and parent; git status --porcelain=v1; git diff --check parent..HEAD; compare changed paths",
+    "Recompute WorkItem and AgentOutput compact JSON self-hashes and 3 evidence reference integrity hashes",
+    "Targeted repository, route, gateway, and audit unit/integration tests (5 test files, 103 tests)",
+    "node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs --self-test",
+    "node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs --verify-raw-receipts",
+    "corepack pnpm --filter @ai-clinic/integration test",
+    "corepack pnpm --filter @ai-clinic/doctor-web test",
+    "corepack pnpm --filter @ai-clinic/doctor-web typecheck; corepack pnpm --filter @ai-clinic/integration typecheck",
+    "corepack pnpm format:check; corepack pnpm lint; corepack pnpm validate:deployment-security",
+    "node .agents/scripts/check-governance.mjs; corepack pnpm validate:work-items; corepack pnpm validate:handoffs; corepack pnpm scan:sensitive-logs",
+    "Operational drills and rehearsal self-tests (recovery drill, migration lab, p0 rehearsal, pilot monitor, go-live decision)",
+    "corepack pnpm build"
+  ],
+  "results": [
+    {
+      "command": "Exact SHA, parent, detached clean worktree, diff check, and changed paths",
+      "status": "PASS",
+      "detail": "25/25 paths match AgentOutput.changed_paths with zero whitespace or conflict errors"
+    },
+    {
+      "command": "WorkItem and AgentOutput self-hashes and evidence reference integrity",
+      "status": "PASS",
+      "detail": "2/2 self-hashes and 3/3 evidence hashes match byte-for-byte"
+    },
+    {
+      "command": "Targeted repository, route, gateway, and audit tests (5 files)",
+      "status": "PASS",
+      "detail": "103 targeted tests pass: prescription intent reservation, conditional line creates, CAS draft checks, failure audit appends"
+    },
+    {
+      "command": "Dual-host verifier self-test",
+      "status": "PASS",
+      "detail": "39 negative probes and 3 positive probes pass; SYNTHETIC_TEST_ONLY"
+    },
+    {
+      "command": "Frozen raw receipts verification",
+      "status": "PASS",
+      "detail": "Expected fail-closed exit 1; FAIL_RAW_RECEIPTS_INVALID strictly blocks historical invalid receipts"
+    },
+    {
+      "command": "Full Integration package test suite",
+      "status": "PASS",
+      "detail": "207 test files passed | 14 skipped, 1454 tests passed | 36 skipped"
+    },
+    {
+      "command": "Doctor Web test suite",
+      "status": "PASS",
+      "detail": "51 test files passed, 267 tests passed"
+    },
+    {
+      "command": "Typecheck, format, lint, and deployment security",
+      "status": "PASS",
+      "detail": "Doctor Web and Integration tsc --noEmit pass; Prettier, ESLint, and loopback security pass"
+    },
+    {
+      "command": "Governance, work-item, handoff, and sensitive log checks",
+      "status": "PASS",
+      "detail": "check-governance, check-work-items, check-handoffs (151 tasks), and check-sensitive-logs pass"
+    },
+    {
+      "command": "Operational drills and rehearsals self-tests (5 suites)",
+      "status": "PASS",
+      "detail": "Recovery drill, migration lab, p0 rehearsal, pilot monitor, and go-live decision self-tests pass"
+    },
+    {
+      "command": "Full workspace build",
+      "status": "PASS",
+      "detail": "Integration distribution build and Doctor Web production Vite build complete successfully"
+    }
+  ],
+  "coverage": [
+    "Exact candidate 952600ae2a6ac7d1f468ca2aef07ec81a1faba47 and parent in clean detached worktree",
+    "Formal prescription intent reservation (F1) preventing cross-binding and stale medication request reuse",
+    "Multi-line scoped conditional creation and post-create atomic verification (F2) preventing partial/half-signed prescriptions",
+    "CAS status checks and item count assertion (F3) preventing concurrent duplicate sign calls",
+    "Verifier 39-probe adversarial validation (F4) rejecting altered payloads, amounts, missing readbacks, and contradictory terminals",
+    "Migration 0063 (F5) allowing appended failure audits so repeated 409 rejections remain 409 and are not masked as 503",
+    "Evidence document objective transparency (F6) and governance allowed_paths synchronization (G1)",
+    "Full workspace regression suites and Section 13.1-03 WITHHELD enforcement"
+  ],
+  "unverified_items": [
+    "Dual-host live deployment of candidate commit 952600ae2a6ac7d1f468ca2aef07ec81a1faba47",
+    "Fresh live 5/5 HTTP 200 replay receipts and per-operation readback data on real test hosts (82.156.85.60 / 154.8.237.187)",
+    "Human gate acceptance of Section 13.1-03 by project_owner@ai-clinic-os"
+  ],
+  "conclusion": "CONDITIONAL_PASS",
+  "scope_limit": "Software remediation only (findings F1-F6/G1 verified); live dual-host replay receipts pending execution on test hosts; ACI-0278 remains AWAITING_VALIDATION, Section 13.1-03 WITHHELD, and pilot GO_LIVE_WITHHELD",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027813.md",
+      "integrity_sha256": "b419b48bbaa042d9f8ded2e9bce583e154315b964d3aa459fa57dd492cac575d"
+    }
+  ],
+  "integrity_sha256": "609cf6f27311cf4773f24b0a932cca573077079daa9ec326935cdd94058af9f4"
+}

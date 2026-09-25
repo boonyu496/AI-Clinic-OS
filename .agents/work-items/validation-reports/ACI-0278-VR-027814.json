@@ -1,0 +1,74 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027814",
+  "work_item_id": "ACI-0278",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "874975be2326ca8e51c3f0f6b2e8c1a0d7bd39da",
+  "parent_commit": "952600ae2a6ac7d1f468ca2aef07ec81a1faba47",
+  "commands": [
+    "git rev-parse HEAD and parent; git status --porcelain=v1; git diff --check parent..HEAD; compare changed_paths",
+    "Recompute WorkItem and AgentOutput compact JSON self-hashes and evidence file hashes",
+    "node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs --self-test",
+    "node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs --verify-raw-receipts",
+    "Read-only clinical host docker inspect, docker diff, and Integration Postgres SELECT",
+    "Read-only Medplum Postgres SELECT for encounter, medication request, dispense, and document reference",
+    "Read-only operations host docker inspect and ERPNext SELECT for invoice, payment, stock entry, bin, and batch"
+  ],
+  "results": [
+    {
+      "command": "Exact SHA, clean detached worktree, and changed paths",
+      "status": "FAIL",
+      "detail": "HEAD 874975be parent 952600ae and porcelain empty. changed_paths declares 57 paths against 33 parent-diff paths (24 extras). diff --check reports new blank line at EOF in ACI-0278.md:436 and AI-HANDOFF.md:12558."
+    },
+    {
+      "command": "WorkItem and AgentOutput self-hashes and evidence reference integrity",
+      "status": "PASS",
+      "detail": "Both compact self-hashes match. Three evidence file hashes match. agent_output_ref matches the AgentOutput raw file hash."
+    },
+    {
+      "command": "Dual-host verifier self-test and current receipt consistency",
+      "status": "PASS",
+      "detail": "Self-test 39 negative and 3 positive probes PASS. --verify-raw-receipts returns SYNTHETIC_RAW_RECEIPTS_CONSISTENT with sourceVerification UNVERIFIED and GO_LIVE_WITHHELD. The 19-line verifier delta only retargets historical 503 receipts and adds the live-directory positive check."
+    },
+    {
+      "command": "Independent readback of synthetic clinical, audit, and ERP records",
+      "status": "PASS",
+      "detail": "Sign intent, 10 audit rows, Medplum resource statuses, invoice ACC-SINV-2026-00026, payment ACC-PAY-2026-00023, stock entry MAT-STE-2026-00015, and current bin/batch quantity 52 match the receipts. Each of four operation ids has one SUCCEEDED and zero FAILED. Success-only unique index is present."
+    },
+    {
+      "command": "Running clinical image attestation",
+      "status": "FAIL",
+      "detail": "Manifest claims tag clinic-os/production-integration:952600a and gitRevision 952600ae for digest sha256:58da48d316d9175b8594d83229654771f670a9b5eb83e2709944fac0ea958139. The host tag for that digest is 8a94193048b9 (ACI-0267). No 952600a tag exists. /app/dist is a writable overlay started 2026-09-25T03:19:32Z; four dist files match the remediation worktree build but are not identified by the attested digest."
+    }
+  ],
+  "coverage": [
+    "Exact candidate 874975be2326ca8e51c3f0f6b2e8c1a0d7bd39da in a clean detached worktree",
+    "Live synthetic encounter, prescription sign intent, audit terminals, Medplum resources, and ERP invoice payment stock quantities",
+    "Clinical image digest versus tag, git object, container start time, and dist overlay hashes",
+    "Offline verifier self-test and raw-receipt consistency without lifting sourceVerification or GO_LIVE_WITHHELD"
+  ],
+  "unverified_items": [
+    "Fresh production image build of 952600ae in the clean review checkout",
+    "Full workspace pnpm verify rerun for this receipt-only delta",
+    "Human gate acceptance of Section 13.1-03 by project_owner@ai-clinic-os",
+    "Offline verifier sourceVerification remains UNVERIFIED by design"
+  ],
+  "conclusion": "FAIL",
+  "scope_limit": "Receipt authenticity and audit invariants only. Business records and audit terminals read back; running image attestation and changed_paths fail. ACI-0278 remains AWAITING_VALIDATION. Section 13.1-03 remains UNVERIFIED_REAL_INTEGRATION / WITHHELD. Pilot remains GO_LIVE_WITHHELD. No push and no merge.",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027814.md",
+      "integrity_sha256": "ce316763aa8e6f71c5f4792941fb93b732e098070a711872a03fbb8fcf9eff39"
+    }
+  ],
+  "integrity_sha256": "a2cd1cc1db5ec20cdc2814eb30e18c68dffe2b6a0c058378867d7c565590c373"
+}

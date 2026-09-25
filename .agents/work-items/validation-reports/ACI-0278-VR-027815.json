@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027815",
+  "work_item_id": "ACI-0278",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "b1efd2ecbfb6f0022d60e12b4ca8daaa6e759416",
+  "parent_commit": "874975be2326ca8e51c3f0f6b2e8c1a0d7bd39da",
+  "commands": [
+    "git rev-parse HEAD and parent; git status --porcelain=v1; git diff --check parent..HEAD; compare changed_paths",
+    "Recompute WorkItem and AgentOutput compact JSON self-hashes and evidence file hashes",
+    "node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs --self-test",
+    "node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs --verify-raw-receipts",
+    "corepack pnpm --filter @ai-clinic/integration test",
+    "corepack pnpm --filter @ai-clinic/doctor-web test",
+    "corepack pnpm --filter @ai-clinic/doctor-web typecheck; corepack pnpm --filter @ai-clinic/integration typecheck",
+    "corepack pnpm validate:deployment-security",
+    "corepack pnpm exec prettier --check changed files",
+    "node .agents/scripts/check-governance.mjs; node .agents/scripts/check-work-items.mjs; node .agents/scripts/check-handoffs.mjs; node .agents/scripts/check-sensitive-logs.mjs"
+  ],
+  "results": [
+    {
+      "command": "Exact SHA, clean detached worktree, diff check, and changed paths",
+      "status": "PASS",
+      "detail": "HEAD b1efd2ecbfb6f0022d60e12b4ca8daaa6e759416, parent 874975be2326ca8e51c3f0f6b2e8c1a0d7bd39da, porcelain clean, diff --check 0 errors, 6/6 changed_paths exactly match parent diff"
+    },
+    {
+      "command": "WorkItem and AgentOutput self-hashes and evidence reference integrity",
+      "status": "PASS",
+      "detail": "Both compact self-hashes match byte-for-byte. All evidence file hashes match. agent_output_ref matches raw file hash."
+    },
+    {
+      "command": "Dual-host verifier self-test",
+      "status": "PASS",
+      "detail": "Self-test 39 negative probes and 3 positive probes PASS; SYNTHETIC_TEST_ONLY"
+    },
+    {
+      "command": "Dual-host raw receipts verification",
+      "status": "PASS",
+      "detail": "12/12 files verified consistent; SYNTHETIC_RAW_RECEIPTS_CONSISTENT; sourceVerification remains UNVERIFIED; GO_LIVE_WITHHELD"
+    },
+    {
+      "command": "Full Integration package test suite",
+      "status": "PASS",
+      "detail": "207 test files passed | 14 skipped, 1454 tests passed | 36 skipped"
+    },
+    {
+      "command": "Doctor Web test suite",
+      "status": "PASS",
+      "detail": "51 test files passed, 267 tests passed"
+    },
+    {
+      "command": "Typecheck, formatting, and deployment security",
+      "status": "PASS",
+      "detail": "Integration and Doctor Web tsc --noEmit 0 errors; Prettier clean; loopback security and deployment baseline pass"
+    },
+    {
+      "command": "Governance, work-item, handoff, and sensitive log checks",
+      "status": "PASS",
+      "detail": "check-governance, check-work-items, check-handoffs (151 tasks), and check-sensitive-logs all pass"
+    },
+    {
+      "command": "Running clinical image attestation and writable layer remediation (R1 & R2)",
+      "status": "PASS",
+      "detail": "Manifest accurately identifies ACI-0267 base image and /app/dist writable overlay with audited compiled file hashes; changed_paths matches parent diff"
+    }
+  ],
+  "coverage": [
+    "Exact candidate b1efd2ecbfb6f0022d60e12b4ca8daaa6e759416 in a clean detached worktree",
+    "Transparent running clinical image attestation and container writable layer overlay documentation (R1)",
+    "AgentOutput changed_paths 1:1 synchronization with parent commit diff and elimination of EOF blank lines (R2)",
+    "Live synthetic encounter, prescription sign intent, audit terminals, Medplum resources, and ERP invoice payment stock quantities",
+    "Offline verifier self-test and raw-receipt consistency without lifting sourceVerification or GO_LIVE_WITHHELD",
+    "Full workspace regression suites across @ai-clinic/integration and @ai-clinic/doctor-web",
+    "Afternoon mutation and bug check verifying zero business code changes, zero schema changes, and zero remote modifications"
+  ],
+  "unverified_items": [
+    "Fresh production image build of candidate revision from clean checkout",
+    "Human gate acceptance of Section 13.1-03 by project_owner@ai-clinic-os",
+    "Offline verifier sourceVerification remains UNVERIFIED by design"
+  ],
+  "conclusion": "PASS",
+  "scope_limit": "Independent review of R1 and R2 remediations and afternoon state integrity. Synthetic records and audit terminals valid. Section 13.1-03 remains UNVERIFIED_REAL_INTEGRATION / WITHHELD. Pilot remains GO_LIVE_WITHHELD. Awaiting human gate review by project_owner@ai-clinic-os.",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027815.md",
+      "integrity_sha256": "accb273606162c656d4fc925b9f163bd1c1a0d4a3e6911b2a8aebb1d3dc9647a"
+    }
+  ],
+  "integrity_sha256": "7a94ad8b13bc075d969e91e632c56983c6c897c6417d6850b0736a4b718db35d"
+}

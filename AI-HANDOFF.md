@@ -12564,3 +12564,47 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
 - 实际检查：离线验证器 39 负例/3 正例通过，当前回执本地一致但 sourceVerification=UNVERIFIED；治理哈希与差分在冻结提交前复核。未重放闭环、重新部署、推送或合入。
 - 数据归属/权限/审计/临床安全：未修改业务代码、权限、审计或患者数据；现场只读结果沿用 VR-027814，不提升门禁。
 - 剩余风险与下一步：镜像摘要不证明候选代码构建来源；由非实施者在干净 detached worktree 复核新 exact SHA。建议技能：独立复核规程、karpathy-guidelines。
+
+## 2026-09-25 17:50 +08:00 antigravity@host ACI-0278 所有者最终验收 AP-027801 与分支合入
+
+- 更新时间与状态：2026-09-25 17:50 +08:00；工单 ACI-0278 状态跃迁至 ACCEPTED；Section 13.1 §13.1-03 严格保持 UNVERIFIED_REAL_INTEGRATION / WITHHELD，真实患者试点严格保持 GO_LIVE_WITHHELD。
+- 任务目标：按项目所有者指令（“起草/生成所有者验收批准文件 AP-027801 并将工单置为 ACCEPTED；随后按规程将 b1efd2e 合并至 main。”），在 VR-027815 独立复核（PASS）后，起草并签署所有者最终验收文件 AP-027801，将工单 ACI-0278 置为 ACCEPTED，将候选分支 codex/aci-0278-comprehensive-remediation（exact SHA b1efd2ecbfb6f0022d60e12b4ca8daaa6e759416）fast-forward 合并至本地 main，合入验收治理凭据与复核报告链。
+- 完成结果：
+  1. 所有者最终验收凭证入库：`.agents/work-items/approvals/ACI-0278-owner-final-acceptance.json`（`AP-027801`，引用 `VR-027815` 及哈希 `d178e84f60ebe3670770c6d110686e72d2d56b33af6c07235de638971d265652`）；
+  2. 工单 `.agents/work-items/ACI-0278.json` 状态置为 `ACCEPTED`，引用 `VR-027815.json`，自哈希更新为 `e09c971487976b716b010f8b13403ddf64ceba04714dee32fd22c1bebbdd05a3`；
+  3. 独立复核报告完整入库：`ACI-0278-VR-027813`（`cursor@host` 阻塞）、`ACI-0278-VR-027814`（`antigravity@host` 阻塞 R1/R2）、`ACI-0278-VR-027815`（`antigravity@host` PASS）；
+  4. 候选分支代码 `b1efd2ecbfb6f0022d60e12b4ca8daaa6e759416` 已通过 `git merge --ff-only` 干净合入本地 `main`；
+  5. 导航索引 `.agents/work-items/handoffs/HANDOFF-INDEX.md` 与工单交接 `.agents/work-items/handoffs/ACI-0278.md` 同步更新为 `ACCEPTED`。
+- 变更文件：
+  - `AI-ONDUTY.md`
+  - `AI-HANDOFF.md`
+  - `.agents/work-items/ACI-0278.json`
+  - `.agents/work-items/approvals/ACI-0278-owner-final-acceptance.json`
+  - `.agents/work-items/handoffs/ACI-0278.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `.agents/work-items/validation-reports/ACI-0278-VR-027813.json`
+  - `.agents/work-items/validation-reports/ACI-0278-VR-027813.md`
+  - `.agents/work-items/validation-reports/ACI-0278-VR-027814.json`
+  - `.agents/work-items/validation-reports/ACI-0278-VR-027814.md`
+  - `.agents/work-items/validation-reports/ACI-0278-VR-027815.json`
+  - `.agents/work-items/validation-reports/ACI-0278-VR-027815.md`
+- 实际执行的检查及结果：
+  - `git merge --ff-only b1efd2ecbfb6f0022d60e12b4ca8daaa6e759416` -> PASS（快进无冲突）；
+  - `node .agents/scripts/check-governance.mjs` -> PASS（AGENT_GOVERNANCE_CONSTRUCTION=PASS）；
+  - `node .agents/scripts/check-work-items.mjs` -> PASS（CONSTRUCTION_WORK_ITEMS=PASS）；
+  - `node .agents/scripts/check-handoffs.mjs` -> PASS（HANDOFF_CONTINUITY=PASS）；
+  - `node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs` -> PASS（0 sensitive pattern matches）；
+  - `git diff --check` -> PASS（0 格式/空白异常）。
+- 数据归属/权限/审计/临床安全影响：
+  - 零远程推送（未向 git origin 或公网 Docker registry 推送）；
+  - 零公网端口暴露（80/443 维持封锁，生产 DNS 未解析）；
+  - 零敏感凭据泄漏，仅操作本地治理元数据；
+  - Section 13.1 §13.1-03 严格保持 `UNVERIFIED_REAL_INTEGRATION / WITHHELD`（待真实患者试点前三方人类代表物理纸质签署）；
+  - 真实患者试点严格保持 `GO_LIVE_WITHHELD`。
+- 阻塞或剩余风险：
+  - 交付计划第 13.1 节试点启动包待人类三方负责人（诊所负责人、主治医生、技术负责人）在全部 9 项条件具备后线下手签。
+- 下一步明确动作：
+  - 释放在岗锁（`FREE`）；
+  - 提交本地 main 治理验收 commit；
+  - 接续下一项交付计划工作包。
+- 建议使用的技能：`handoff`

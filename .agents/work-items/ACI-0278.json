@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0278",
   "title": "交付计划第 13.1 节 §13.1-03 双机真实跨系统认证、合同、幂等与对账核验闭环",
   "construction_phase": "PRE_PILOT_GATES",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -61,10 +61,14 @@
     "uri": "repo://.agents/work-items/task-requests/ACI-0278.json",
     "integrity_sha256": "0b60d859cde72d6efbd22e29cf01ab6cf1ebf3468e0093a9a50e93ae706c89f1"
   },
-  "notes": "VR-027814 found the clinical digest belongs to ACI-0267 base image 8a94193048b9. Candidate 952600ae compiled dist was placed in the container writable layer; the digest does not attest a candidate image build. Round 13 synthetic receipts and 5/5 HTTP 200 replays are retained; local verifier consistency remains sourceVerification=UNVERIFIED. No replay or redeployment in this correction. ACI-0278 stays AWAITING_VALIDATION; Section 13.1-03 and pilot stay WITHHELD pending non-implementer rereview.",
+  "notes": "Project owner executed final acceptance AP-027801 following independent review VR-027815 (PASS). Candidate b1efd2ecbfb6f0022d60e12b4ca8daaa6e759416 fast-forward merged to local main. Section 13.1-03 remains UNVERIFIED_REAL_INTEGRATION / WITHHELD for production; small-clinic pilot remains GO_LIVE_WITHHELD.",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0278.json",
     "integrity_sha256": "cb215ae4480b492b4e51c30721839314beaa312604f76c7293e3cfc65b3dac22"
   },
-  "integrity_sha256": "0c0eb7af285166c5f6915b7dac28f1b80a3fb2272cc8c995ac95ba213e422598"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027815.json",
+    "integrity_sha256": "d178e84f60ebe3670770c6d110686e72d2d56b33af6c07235de638971d265652"
+  },
+  "integrity_sha256": "e09c971487976b716b010f8b13403ddf64ceba04714dee32fd22c1bebbdd05a3"
 }

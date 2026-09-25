@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-027801",
+  "work_item_id": "ACI-0278",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-25T17:46:43+08:00",
+  "authorization_source": "direct owner instruction in current conversation: 起草/生成所有者验收批准文件 AP-027801 并将工单置为 ACCEPTED；随后按规程将 b1efd2e 合并至 main。",
+  "recording_clerk": "antigravity@host",
+  "accepted_candidate": {
+    "baseline_sha": "b1efd2ecbfb6f0022d60e12b4ca8daaa6e759416",
+    "parent_sha": "874975be2326ca8e51c3f0f6b2e8c1a0d7bd39da",
+    "validation_report": "VR-027815",
+    "note": "VR-027815 independently verified in clean detached worktree C:\\Temp\\clinic-aci0278-review-b1efd2e that candidate b1efd2e completely resolves findings R1 (running image attestation and writable layer overlay transparency) and R2 (exact changed_paths synchronization with parent diff and EOF blank lines). Round 13 synthetic records, 5/5 same-key replays, 409 failure blocking responses, and watermark accounting readbacks (+1/+1/+1/-1/-1/0) are retained intact. Integration tests (1454 tests), Doctor Web tests (267 tests), verifier self-test (39 negative / 3 positive), raw receipt verification, typecheck, prettier, and governance scripts all pass 100%. This acceptance records local governance acceptance of ACI-0278. It does NOT open public 80/443 ports, configure production DNS, admit real patients, or lift GO_LIVE_WITHHELD. Section 13.1-03 and real patient pilot remain WITHHELD until formal pilot launch."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-027815",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027815.json",
+      "integrity_sha256": "d178e84f60ebe3670770c6d110686e72d2d56b33af6c07235de638971d265652",
+      "conclusion": "PASS",
+      "note": "Independent antigravity@host review confirmed R1/R2 remediation, manifest attestation, clean detached verification, and complete regression suite PASS."
+    }
+  ],
+  "scope_accepted": "Accept ACI-0278 Section 13.1 §13.1-03 dual-host real cross-system authentication, contracts, idempotency, failure blocking, and reconciliation closed loop at exact candidate b1efd2ecbfb6f0022d60e12b4ca8daaa6e759416. Preserve GO_LIVE_WITHHELD.",
+  "not_accepted": [
+    "Public production traffic or DNS resolution",
+    "Real patient data or production clinical operation",
+    "PRODUCTION-READY status",
+    "Opening public ports 80/443 or removing firewall restrictions",
+    "Push to remote repository or public image registry",
+    "Lifting GO_LIVE_WITHHELD",
+    "Starting N4 real patient pilot",
+    "Claiming §13.1-01, §13.1-02, §13.1-04~06, §13.1-08, or §13.1-09 have passed before genuine evidence is produced"
+  ],
+  "merge_authorization": {
+    "authorized": true,
+    "merge_scope": "Local governance acceptance metadata, ACI-0278 work item status set to ACCEPTED, handoff, roadmap index, and candidate branch codex/aci-0278-comprehensive-remediation (exact SHA b1efd2ecbfb6f0022d60e12b4ca8daaa6e759416) merged to local main; no remote push.",
+    "merge_method": "controlled fast-forward of candidate b1efd2e into local main followed by governance commit; no remote push",
+    "post_merge_gate": "GO_LIVE_WITHHELD remains active; Section 13.1-03 remains UNVERIFIED_REAL_INTEGRATION / WITHHELD for production; N4 real patient pilot requires genuine verification of remaining §13.1 items and three-party physical sign-off."
+  },
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}
