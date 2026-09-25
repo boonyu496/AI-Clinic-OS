@@ -22,6 +22,8 @@
   ],
   "allowed_paths": [
     ".agents/work-items/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/10-AUDIT-SPEC.md",
     "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
     "AI-ONDUTY.md",
     "AI-HANDOFF.md",
@@ -48,7 +50,7 @@
     "实机证据与对抗性负例自测入库，修复 F1-F3 后停在 AWAITING_VALIDATION 等待独立复核"
   ],
   "safe_default": "STOP_NO_WRITE",
-  "implementation_principal": "codex@host",
+  "implementation_principal": "cursor@host",
   "validation_principal": "reviewer.independent",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
@@ -59,10 +61,10 @@
     "uri": "repo://.agents/work-items/task-requests/ACI-0278.json",
     "integrity_sha256": "0b60d859cde72d6efbd22e29cf01ab6cf1ebf3468e0093a9a50e93ae706c89f1"
   },
-  "notes": "VR-027811 F1/F2 software remediation by codex@host: exact same-operation clinical audit success replay now checks scoped actor/resource identity; note and prescription repositories reject cross-actor or changed sign acknowledgment replay; verifier rejects historical 503 clinical replay responses and requires five-operation original-resource and pre/post readback semantics. Local verification passed. No new live dual-host run or deployment; ACI-0278 remains AWAITING_VALIDATION and Section 13.1-03 / GO_LIVE_WITHHELD remain in force. Implementer cannot independently accept this candidate.",
+  "notes": "F1-F6/G1 candidate continues f384115. codex@host wrote the first isolated slice and cursor@host completed reservation row checks, appended failure audits, contradictory terminal checks, closed-loop test coverage, and local verify. Formal sign intent is frozen before Medplum conditional creates. Historical receipts were not rewritten. No new dual-host run. ACI-0278 remains AWAITING_VALIDATION; Section 13.1-03 and GO_LIVE_WITHHELD remain in force. codex@host and cursor@host must not accept this candidate.",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0278.json",
-    "integrity_sha256": "32d9c7cee97c8ffca91ee4f3c35cfc2110472d4ea52f062f2869c59bee71962f"
+    "integrity_sha256": "a72a896391201645ac5cd0b832b4f562775bc6007a2e393d8c57cbfa6b240999"
   },
-  "integrity_sha256": "4ce9444a79f242debe723f4fb44defafac24e12d6a68c26cae3146042bbad623"
+  "integrity_sha256": "4abf3265920922546e91fa20e383cc236f21e7edca10bad29272b6aa4836812e"
 }

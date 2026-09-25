@@ -187,6 +187,10 @@ export interface MedplumTransport {
   createMedicationRequest(
     request: MedicationRequest,
   ): Promise<IdentifiedMedicationRequest>;
+  conditionalCreateMedicationRequest(
+    request: MedicationRequest,
+    query: string,
+  ): Promise<IdentifiedMedicationRequest>;
   searchMedicationDispenses?(
     query: Record<string, string | number>,
   ): Promise<IdentifiedMedicationDispense[]>;
@@ -419,6 +423,16 @@ class AuthenticatedMedplumTransport implements MedplumTransport {
   ): Promise<IdentifiedMedicationRequest> {
     await this.authenticate();
     const created = await this.client.createResource(request);
+    if (!created.id) throw new Error("Created MedicationRequest missing id");
+    return created as IdentifiedMedicationRequest;
+  }
+
+  async conditionalCreateMedicationRequest(
+    request: MedicationRequest,
+    query: string,
+  ): Promise<IdentifiedMedicationRequest> {
+    await this.authenticate();
+    const created = await this.client.createResourceIfNoneExist(request, query);
     if (!created.id) throw new Error("Created MedicationRequest missing id");
     return created as IdentifiedMedicationRequest;
   }
@@ -2330,75 +2344,174 @@ export class MedplumClinicalGateway
   ): Promise<FormalMedicationRequestSyncResult> {
     return this.fromMedplum(async () => {
       const scope = scopeCode(input.context);
-      const existing = await this.transport.searchMedicationRequests({
+      const requested = input.lines.map((line, index): MedicationRequest => ({
+        resourceType: "MedicationRequest",
+        status: "active",
+        intent: "order",
+        subject: { reference: `Patient/${input.patientId}` },
+        encounter: { reference: `Encounter/${input.encounterId}` },
+        requester: { reference: `Practitioner/${input.authorId}` },
+        authoredOn: new Date().toISOString(),
+        medicationCodeableConcept: {
+          coding: [{ code: line.drugCode, display: line.drugDisplayName }],
+          text: line.drugDisplayName,
+        },
+        dosageInstruction: [
+          {
+            text: [
+              `${line.doseAmount}${line.doseUnitLabel ?? line.doseUnit}`,
+              line.routeLabel ?? line.route,
+              line.frequencyLabel ?? line.frequency,
+              `共 ${line.durationDays} 天`,
+              line.totalQuantity
+                ? `总量 ${line.totalQuantity}${line.dispensingUnitLabel ?? ""}`.trim()
+                : undefined,
+            ]
+              .filter(Boolean)
+              .join(" "),
+            route: { text: line.routeLabel ?? line.route },
+            timing: { code: { text: line.frequencyLabel ?? line.frequency } },
+          },
+        ],
+        identifier: [
+          {
+            system: REQUEST_TAG_SYSTEM,
+            value: `${input.idempotencyReference}:${index}`,
+          },
+        ],
+        meta: {
+          tag: [
+            { system: SCOPE_TAG_SYSTEM, code: scope },
+            {
+              system: REQUEST_TAG_SYSTEM,
+              code: input.idempotencyReference,
+            },
+          ],
+        },
+      }));
+      const query = {
         encounter: `Encounter/${input.encounterId}`,
         subject: `Patient/${input.patientId}`,
         _tag: `${SCOPE_TAG_SYSTEM}|${scope}`,
         _count: 50,
-      });
-      const replayed = existing.filter((item) =>
+      };
+      const operationItems = (items: IdentifiedMedicationRequest[]) => {
+        if (items.length >= 50) {
+          throw new AppError(
+            502,
+            "CLINICAL_RECORD_PAGE_OVERFLOW",
+            "正式处方读回可能被截断，不能确认完整签署。",
+            true,
+          );
+        }
+        return items.filter((item) =>
+          item.meta?.tag?.some(
+            (tag) =>
+              tag.system === REQUEST_TAG_SYSTEM &&
+              tag.code === input.idempotencyReference,
+          ),
+        );
+      };
+      const matches = (
+        item: IdentifiedMedicationRequest,
+        expected: MedicationRequest,
+        index: number,
+      ) =>
+        item.status === expected.status &&
+        item.intent === expected.intent &&
+        item.subject?.reference === expected.subject?.reference &&
+        item.encounter?.reference === expected.encounter?.reference &&
+        item.requester?.reference === expected.requester?.reference &&
+        item.medicationCodeableConcept?.coding?.[0]?.code ===
+          expected.medicationCodeableConcept?.coding?.[0]?.code &&
+        item.medicationCodeableConcept?.coding?.[0]?.display ===
+          expected.medicationCodeableConcept?.coding?.[0]?.display &&
+        item.medicationCodeableConcept?.text ===
+          expected.medicationCodeableConcept?.text &&
+        item.dosageInstruction?.[0]?.text ===
+          expected.dosageInstruction?.[0]?.text &&
+        item.dosageInstruction?.[0]?.route?.text ===
+          expected.dosageInstruction?.[0]?.route?.text &&
+        item.dosageInstruction?.[0]?.timing?.code?.text ===
+          expected.dosageInstruction?.[0]?.timing?.code?.text &&
+        item.identifier?.some(
+          (identifier) =>
+            identifier.system === REQUEST_TAG_SYSTEM &&
+            identifier.value === `${input.idempotencyReference}:${index}`,
+        ) === true &&
         item.meta?.tag?.some(
-          (tag) =>
-            tag.system === REQUEST_TAG_SYSTEM &&
-            tag.code === input.idempotencyReference,
-        ),
-      );
-      if (replayed.length > 0) {
-        return {
-          medicationRequestIds: replayed.map((item) => item.id),
-        };
-      }
+          (tag) => tag.system === SCOPE_TAG_SYSTEM && tag.code === scope,
+        ) === true;
+      const check = (
+        items: IdentifiedMedicationRequest[],
+        complete: boolean,
+      ) => {
+        const byIndex = new Map<number, IdentifiedMedicationRequest>();
+        for (const item of operationItems(items)) {
+          const identifier = item.identifier?.find(
+            (candidate) => candidate.system === REQUEST_TAG_SYSTEM,
+          )?.value;
+          const index = requested.findIndex(
+            (_, candidate) =>
+              identifier === `${input.idempotencyReference}:${candidate}`,
+          );
+          if (
+            index < 0 ||
+            byIndex.has(index) ||
+            !matches(item, requested[index]!, index)
+          ) {
+            throw new AppError(
+              409,
+              "IDEMPOTENCY_KEY_REUSED",
+              "原幂等键的正式药嘱与当前签署内容不一致。",
+              false,
+            );
+          }
+          byIndex.set(index, item);
+        }
+        if (complete && byIndex.size !== requested.length) {
+          throw new AppError(
+            502,
+            "CLINICAL_FORMAL_PRESCRIPTION_INCOMPLETE",
+            "正式药嘱读回不完整，处方未签署。",
+            true,
+          );
+        }
+        return byIndex;
+      };
 
-      const createdIds: string[] = [];
-      for (const [index, line] of input.lines.entries()) {
-        const created = await this.transport.createMedicationRequest({
-          resourceType: "MedicationRequest",
-          status: "active",
-          intent: "order",
-          subject: { reference: `Patient/${input.patientId}` },
-          encounter: { reference: `Encounter/${input.encounterId}` },
-          requester: { reference: `Practitioner/${input.authorId}` },
-          authoredOn: new Date().toISOString(),
-          medicationCodeableConcept: {
-            coding: [{ code: line.drugCode, display: line.drugDisplayName }],
-            text: line.drugDisplayName,
-          },
-          dosageInstruction: [
-            {
-              text: [
-                `${line.doseAmount}${line.doseUnitLabel ?? line.doseUnit}`,
-                line.routeLabel ?? line.route,
-                line.frequencyLabel ?? line.frequency,
-                `共 ${line.durationDays} 天`,
-                line.totalQuantity
-                  ? `总量 ${line.totalQuantity}${line.dispensingUnitLabel ?? ""}`.trim()
-                  : undefined,
-              ]
-                .filter(Boolean)
-                .join(" "),
-              route: { text: line.routeLabel ?? line.route },
-              timing: { code: { text: line.frequencyLabel ?? line.frequency } },
-            },
-          ],
-          identifier: [
-            {
-              system: REQUEST_TAG_SYSTEM,
-              value: `${input.idempotencyReference}:${index}`,
-            },
-          ],
-          meta: {
-            tag: [
-              { system: SCOPE_TAG_SYSTEM, code: scope },
-              {
-                system: REQUEST_TAG_SYSTEM,
-                code: input.idempotencyReference,
-              },
-            ],
-          },
-        });
-        createdIds.push(created.id);
+      const existing = check(
+        await this.transport.searchMedicationRequests(query),
+        false,
+      );
+      for (const [index, request] of requested.entries()) {
+        if (existing.has(index)) continue;
+        const identifier = `${input.idempotencyReference}:${index}`;
+        const created = await this.transport.conditionalCreateMedicationRequest(
+          request,
+          new URLSearchParams({
+            identifier: `${REQUEST_TAG_SYSTEM}|${identifier}`,
+            _tag: `${SCOPE_TAG_SYSTEM}|${scope}`,
+          }).toString(),
+        );
+        if (!matches(created, request, index)) {
+          throw new AppError(
+            409,
+            "IDEMPOTENCY_KEY_REUSED",
+            "条件创建返回的正式药嘱与当前签署内容不一致。",
+            false,
+          );
+        }
       }
-      return { medicationRequestIds: createdIds };
+      const complete = check(
+        await this.transport.searchMedicationRequests(query),
+        true,
+      );
+      return {
+        medicationRequestIds: requested.map(
+          (_, index) => complete.get(index)!.id,
+        ),
+      };
     });
   }
 

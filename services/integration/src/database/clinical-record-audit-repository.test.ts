@@ -67,6 +67,25 @@ describe("PostgresClinicalRecordAuditRepository", () => {
     );
   });
 
+  it("appends every failed attempt instead of collapsing it into one terminal row", async () => {
+    const failed: ClinicalRecordAuditInput = {
+      ...success,
+      outcome: "FAILED",
+      failureCode: "IDEMPOTENCY_KEY_REUSED",
+    };
+    const query = vi.fn().mockResolvedValue({ rows: [{ id: "audit-1" }] });
+    const repository = new PostgresClinicalRecordAuditRepository({
+      query,
+    } as SqlExecutor);
+
+    await repository.append(failed);
+    await repository.append(failed);
+
+    expect(query).toHaveBeenCalledTimes(2);
+    expect(query.mock.calls[0]?.[0]).not.toContain("ON CONFLICT");
+    expect(query.mock.calls[1]?.[0]).not.toContain("ON CONFLICT");
+  });
+
   it("does not turn an unavailable audit store into a successful replay", async () => {
     const query = vi.fn().mockRejectedValue(new Error("audit unavailable"));
     const repository = new PostgresClinicalRecordAuditRepository({

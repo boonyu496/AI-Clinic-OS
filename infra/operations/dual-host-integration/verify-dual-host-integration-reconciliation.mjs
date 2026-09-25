@@ -1355,6 +1355,40 @@ export function verifyRawReceiptsDirectory(
           );
         }
       }
+      const auditEvents = intPg.clinical_record_audit_event ?? [];
+      const terminalsByOperation = new Map();
+      for (const event of auditEvents) {
+        const eventType = event?.event_type;
+        if (
+          typeof event?.operation_id !== "string" ||
+          typeof eventType !== "string" ||
+          (!eventType.endsWith(":SUCCEEDED") && !eventType.endsWith(":FAILED"))
+        ) {
+          continue;
+        }
+        const kinds = terminalsByOperation.get(event.operation_id) ?? new Set();
+        kinds.add(eventType.endsWith(":SUCCEEDED") ? "SUCCEEDED" : "FAILED");
+        terminalsByOperation.set(event.operation_id, kinds);
+      }
+      for (const [operationId, kinds] of terminalsByOperation) {
+        if (kinds.has("SUCCEEDED") && kinds.has("FAILED")) {
+          mismatchReasons.push(
+            `Clinical audit operation '${operationId}' cannot be both SUCCEEDED and FAILED`,
+          );
+        }
+      }
+      for (const action of ["NOTE_CONFIRM", "PRESCRIPTION_SIGN"]) {
+        const succeeded = auditEvents.some(
+          (event) =>
+            event?.event_type === `${action}:SUCCEEDED` &&
+            event?.encounter_id === enc.id,
+        );
+        if (!succeeded) {
+          mismatchReasons.push(
+            `Clinical audit must record ${action}:SUCCEEDED for Encounter/${enc.id}`,
+          );
+        }
+      }
     }
 
     // 10. Failure Probes & Replay Summary
@@ -1500,6 +1534,7 @@ export function verifyRawReceiptsDirectory(
           },
         };
         const observedOperations = new Set();
+        const observedReadbackReceipts = new Set();
         for (const replay of summary10.replays) {
           if (!replay || typeof replay !== "object") {
             mismatchReasons.push("Replay entry must be an object");
@@ -1555,6 +1590,36 @@ export function verifyRawReceiptsDirectory(
               `Idempotency replay '${replay.operation}' missing response object`,
             );
           }
+          if (
+            !replay.originalRequest ||
+            replay.originalRequest.method !== replay.request?.method ||
+            replay.originalRequest.path !== replay.request?.path ||
+            replay.originalRequest.headers?.["idempotency-key"] !==
+              expectedKey ||
+            replay.originalRequest.headers?.["x-tenant-id"] !==
+              replay.request?.headers?.["x-tenant-id"] ||
+            replay.originalRequest.headers?.["x-clinic-id"] !==
+              replay.request?.headers?.["x-clinic-id"] ||
+            JSON.stringify(replay.originalRequest.body) !==
+              JSON.stringify(replay.request?.body)
+          ) {
+            mismatchReasons.push(
+              `Idempotency replay '${replay.operation}' must match the captured original request including body`,
+            );
+          }
+          if (
+            replay.operation === "BILLING_PAYMENT_POST_REPLAY" &&
+            (replay.request?.body?.amountMinor !==
+              Math.round(pay.paid_amount * 100) ||
+              replay.originalRequest?.body?.amountMinor !==
+                Math.round(pay.paid_amount * 100) ||
+              replay.request?.body?.method?.toLowerCase() !==
+                pay.mode_of_payment?.toLowerCase())
+          ) {
+            mismatchReasons.push(
+              "Payment replay amount or method differs from the submitted ERP payment",
+            );
+          }
           const data = replay.response?.body?.data;
           const finalReadback = {
             salesInvoices: wmk.watermarks?.final?.salesInvoices,
@@ -1580,6 +1645,49 @@ export function verifyRawReceiptsDirectory(
             mismatchReasons.push(
               `Idempotency replay '${replay.operation}' requires equal pre/post source readback matching final reconciled totals`,
             );
+          }
+          const beforeEvidence = replay.readback?.before?.sourceEvidence;
+          const afterEvidence = replay.readback?.after?.sourceEvidence;
+          if (
+            !beforeEvidence ||
+            !afterEvidence ||
+            !replay.request?.startedAt ||
+            !replay.response?.completedAt ||
+            !Number.isFinite(Date.parse(replay.request.startedAt)) ||
+            !Number.isFinite(Date.parse(replay.response.completedAt)) ||
+            ![beforeEvidence, afterEvidence].every((evidence) =>
+              ["medplum", "integration", "erpnext"].every(
+                (source) =>
+                  typeof evidence[source]?.receiptId === "string" &&
+                  evidence[source].receiptId.length > 0 &&
+                  Number.isFinite(Date.parse(evidence[source]?.observedAt)),
+              ),
+            ) ||
+            ["medplum", "integration", "erpnext"].some(
+              (source) =>
+                beforeEvidence[source].receiptId ===
+                  afterEvidence[source].receiptId ||
+                Date.parse(beforeEvidence[source].observedAt) >
+                  Date.parse(replay.request.startedAt) ||
+                Date.parse(afterEvidence[source].observedAt) <
+                  Date.parse(replay.response.completedAt),
+            )
+          ) {
+            mismatchReasons.push(
+              `Idempotency replay '${replay.operation}' requires independently timed per-source pre/post readback receipts`,
+            );
+          } else {
+            for (const evidence of [beforeEvidence, afterEvidence]) {
+              for (const source of ["medplum", "integration", "erpnext"]) {
+                const receiptId = evidence[source].receiptId;
+                if (observedReadbackReceipts.has(receiptId)) {
+                  mismatchReasons.push(
+                    `Idempotency replay '${replay.operation}' reused source readback receipt '${receiptId}'`,
+                  );
+                }
+                observedReadbackReceipts.add(receiptId);
+              }
+            }
           }
           if (replay.operation === "NOTE_CONFIRM_REPLAY") {
             if (
@@ -2341,8 +2449,50 @@ export function selfTest() {
         stockPostings: fixturePg.stock_posting.length,
       };
       for (const replay of summary.replays) {
-        replay.readback = { before: readback, after: readback };
+        replay.originalRequest = structuredClone(replay.request);
+        replay.request.startedAt = "2026-09-25T01:00:00.000Z";
+        replay.response.completedAt = "2026-09-25T01:00:02.000Z";
+        const sourceEvidence = (phase, observedAt) => ({
+          medplum: {
+            receiptId: `${replay.operation}-medplum-${phase}`,
+            observedAt,
+          },
+          integration: {
+            receiptId: `${replay.operation}-integration-${phase}`,
+            observedAt,
+          },
+          erpnext: {
+            receiptId: `${replay.operation}-erpnext-${phase}`,
+            observedAt,
+          },
+        });
+        replay.readback = {
+          before: {
+            ...readback,
+            sourceEvidence: sourceEvidence(
+              "before",
+              "2026-09-25T00:59:59.000Z",
+            ),
+          },
+          after: {
+            ...readback,
+            sourceEvidence: sourceEvidence("after", "2026-09-25T01:00:03.000Z"),
+          },
+        };
       }
+    });
+    rewrite("integration-postgres-records.json", (records) => {
+      const succeeded = new Set(
+        records.clinical_record_audit_event
+          .filter((event) => String(event.event_type).endsWith(":SUCCEEDED"))
+          .map((event) => event.operation_id),
+      );
+      records.clinical_record_audit_event =
+        records.clinical_record_audit_event.filter(
+          (event) =>
+            !String(event.event_type).endsWith(":FAILED") ||
+            !succeeded.has(event.operation_id),
+        );
     });
     const positiveRawReport = verifyRawReceiptsDirectory(testDir);
     invariant(
@@ -2435,6 +2585,63 @@ export function selfTest() {
     rewrite("10-idempotency-replay-summary.json", (summary) => {
       const original = summary.replays[1].readback;
       summary.replays[0].readback = original;
+    });
+
+    rewrite("10-idempotency-replay-summary.json", (summary) => {
+      summary.replays[3].request.body.amountMinor = 9999;
+    });
+    invariant(
+      verifyRawReceiptsDirectory(testDir).mismatchReasons.some((reason) =>
+        reason.includes("Payment replay amount or method differs"),
+      ),
+      "Rehashed changed payment amount must fail closed",
+    );
+    rewrite("10-idempotency-replay-summary.json", (summary) => {
+      summary.replays[3].request.body.amountMinor = 100;
+      delete summary.replays[4].readback.before.sourceEvidence;
+      delete summary.replays[4].readback.after.sourceEvidence;
+    });
+    invariant(
+      verifyRawReceiptsDirectory(testDir).mismatchReasons.some((reason) =>
+        reason.includes(
+          "independently timed per-source pre/post readback receipts",
+        ),
+      ),
+      "Rehashed final-watermark copies without source receipt evidence must fail closed",
+    );
+    rewrite("10-idempotency-replay-summary.json", (summary) => {
+      const evidence = summary.replays[3].readback;
+      summary.replays[4].readback.before.sourceEvidence = structuredClone(
+        evidence.before.sourceEvidence,
+      );
+      summary.replays[4].readback.after.sourceEvidence = structuredClone(
+        evidence.after.sourceEvidence,
+      );
+    });
+
+    rewrite("integration-postgres-records.json", (records) => {
+      const success = records.clinical_record_audit_event.find(
+        (event) => event.event_type === "PRESCRIPTION_SIGN:SUCCEEDED",
+      );
+      records.clinical_record_audit_event.push({
+        ...success,
+        id: "contradictory-sign-failure",
+        event_type: "PRESCRIPTION_SIGN:FAILED",
+        failure_code: "PRESCRIPTION_AUDIT_FAILED",
+        resource_id: null,
+      });
+    });
+    invariant(
+      verifyRawReceiptsDirectory(testDir).mismatchReasons.some((reason) =>
+        reason.includes("cannot be both SUCCEEDED and FAILED"),
+      ),
+      "Rehashed contradictory prescription audit terminal must fail closed",
+    );
+    rewrite("integration-postgres-records.json", (records) => {
+      records.clinical_record_audit_event =
+        records.clinical_record_audit_event.filter(
+          (event) => event.id !== "contradictory-sign-failure",
+        );
     });
 
     // Probes 21–24 recompute manifest hashes to test semantics, not file tampering.
@@ -2652,7 +2859,7 @@ export function selfTest() {
   return {
     ok: true,
     selfTest: "PASS",
-    negativeProbesPassed: 36,
+    negativeProbesPassed: 39,
     positiveProbesPassed: 3,
     classification: "SYNTHETIC_TEST_ONLY",
   };

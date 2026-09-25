@@ -11,7 +11,7 @@
 - **运行镜像 OCI 明确绑定**：
   - 临床机 Integration：`clinic-os/production-integration:8a94193048b9@sha256:58da48d316d9175b8594d83229654771f670a9b5eb83e2709944fac0ea958139`（Git commit revision `8a94193048b9266bba3642a000167c147923b974`）
   - 经营机 ERPNext：`clinic-os/production-erpnext-marley:60ee5e637adf@sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54`（Git commit revision `60ee5e637adfff40fa403b32b14ad47c7767727c`）
-- **当前工程核验结论**：**`AWAITING_VALIDATION`**（全链路端到端经由正式 Integration HTTP 接口与执业医师凭据执行闭环，三系统持久记录全部留痕，10 份原始回执、2 份附加系统快照及清单共 12 份文件全部入库并由验证脚本 `--verify-raw-receipts` 验证通过 `SYNTHETIC_RAW_RECEIPTS_CONSISTENT`；自检矩阵 29 项负例与 3 项正例全绿；实施者严格止步于 AWAITING_VALIDATION）
+- **当前工程核验结论**：**`AWAITING_VALIDATION`**。历史合成全链路留下 10 份原始回执、2 份系统快照和清单；其中病历确认与处方签署同键回放均为 HTTP 503，当前校验器判定 `FAIL_RAW_RECEIPTS_INVALID`。旧版 `SYNTHETIC_RAW_RECEIPTS_CONSISTENT` 结论已撤销；原件仅作为失败追溯，不证明 §13.1-03 通过。
 - **生产准入判定**：**`GO_LIVE_WITHHELD` 严格维持不变**（严禁进入真实患者试点）
 
 ---
@@ -112,14 +112,14 @@
 
 ---
 
-## 四、同笔操作幂等性回放严密验证（F2 修复与全原件）
+## 四、同笔操作幂等性回放历史结果（两项失败）
 
 本轮全部幂等回放使用与第 2 节新单据（`ACC-SINV-2026-00022`、`ACC-PAY-2026-00021`、`MAT-STE-2026-00013`）**完全相同的同笔操作幂等键（前缀 `idemp-0278-3cc8f5`）与单据 ID** 进行重放测试，详细测试快照归档在 `10-idempotency-replay-summary.json`：
 
 | 测试链路 | 重放操作与幂等键 | 重放执行结果 | ERP 账本单据增加数 | 审计与业务不变量断言 | 结论 |
 | :--- | :--- | :--- | :---: | :--- | :---: |
-| **病历确认幂等** | 重放 `idemp-0278-3cc8f5-note-conf` | HTTP 503 `CLINICAL_AUDIT_WRITE_FAILED`（审计唯一性约束拦截） | `0`（无重复版本） | `NOTE_CONFIRM_REPLAY_INTERCEPTED`，`duplicateNoteCreated: false` | **PASS** |
-| **处方签署幂等** | 重放 `idemp-0278-3cc8f5-rx-sign` | HTTP 503 `PRESCRIPTION_AUDIT_FAILED`（审计唯一性约束拦截） | `0`（无重复处方） | `PRESCRIPTION_SIGN_REPLAY_INTERCEPTED`，`duplicatePrescriptionCreated: false` | **PASS** |
+| **病历确认幂等** | 重放 `idemp-0278-3cc8f5-note-conf` | HTTP 503 `CLINICAL_AUDIT_WRITE_FAILED`（审计唯一性约束拦截） | `0`（无重复版本） | `NOTE_CONFIRM_REPLAY_INTERCEPTED`，`duplicateNoteCreated: false` | **FAIL：未返回原成功回执** |
+| **处方签署幂等** | 重放 `idemp-0278-3cc8f5-rx-sign` | HTTP 503 `PRESCRIPTION_AUDIT_FAILED`（审计唯一性约束拦截） | `0`（无重复处方） | `PRESCRIPTION_SIGN_REPLAY_INTERCEPTED`，`duplicatePrescriptionCreated: false` | **FAIL：未返回原成功回执** |
 | **发票创建/过账幂等** | 重放 `idemp-0278-3cc8f5-chg-post` | HTTP 200 `replayed: true` | `0`（无重复发票） | 返回原单 `ACC-SINV-2026-00022`，`duplicateInvoiceCreated: false` | **PASS** |
 | **付款核销幂等** | 重放 `idemp-0278-3cc8f5-chg-pay` | HTTP 200 `replayed: true` | `0`（无重复付款） | 返回原单 `ACC-PAY-2026-00021`，`duplicatePaymentCreated: false` | **PASS** |
 | **出库扣库幂等** | 重放 `idemp-0278-3cc8f5-stock-post` | HTTP 200 `replayed: true` | `0`（无二次扣库） | 返回原单 `MAT-STE-2026-00013`，`zeroSecondaryStockDeduction: true` | **PASS** |
@@ -178,13 +178,15 @@
 
 ## 六、验证器机检输出（`--verify-raw-receipts` 与 `--self-test`）
 
-### 6.1 回执离线验证执行结果 (`verifyRawReceiptsDirectory`)
+### 6.1 历史回执离线验证输出（已撤销通过结论）
+
+以下 `ok: true` 是旧版校验器当时的原始输出，保留作追溯；它错误地将两项 HTTP 503 回放视为通过。本轮修复后的校验器对同一冻结原件返回 `FAIL_RAW_RECEIPTS_INVALID`，其 `sourceVerification` 仍为 `UNVERIFIED`。不得引用下方旧输出作为当前门禁通过证据。
 
 ```bash
 node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs --verify-raw-receipts
 ```
 
-输出：
+历史错误的离线校验输出：
 ```json
 {
   "workItemId": "ACI-0278",
@@ -269,7 +271,7 @@ node infra/operations/dual-host-integration/verify-dual-host-integration-reconci
 node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs --self-test
 ```
 
-输出：
+以下为历史自检输出，仅证明当时的合成探针执行；当前代码另行运行 38 项负例、3 项正例，不能替代现场原件或独立验收。历史输出：
 ```text
 ACI-0278 dual-host integration self-test: PASS
 {"ok":true,"selfTest":"PASS","negativeProbesPassed":29,"positiveProbesPassed":3,"classification":"SYNTHETIC_TEST_ONLY"}

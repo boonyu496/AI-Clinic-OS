@@ -12514,3 +12514,11 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
 - 阻塞/剩余风险：未用新运行镜像在双机执行受控合成 5/5 回放；旧回执两项 503 和逐项读回缺失不能充当通过证据。现场身份、前后源水位与回放审计需新回执和非实施者核验。
 - 下一步：冻结本分支候选 exact SHA，由未实施本候选的 AI 在新建干净 detached worktree 独立复核代码、对抗负例与门禁。新实机合成回执须按另行部署/运行授权执行并再次独立对账；不得把软件测试标为 §13.1-03 验收。
 - 建议技能：`karpathy-guidelines`、`handoff`。
+
+## 2026-09-25 10:24 +08:00 cursor@host F1-F6/G1 候选冻结准备
+
+- 状态：软件返修已完成本地 `corepack pnpm verify`，工单仍 `AWAITING_VALIDATION`。§13.1-03 `UNVERIFIED_REAL_INTEGRATION / WITHHELD`，整体 `GO_LIVE_WITHHELD`。`codex@host` 与 `cursor@host` 都实施过本候选，都不得自验收。
+- 对照基线：`f384115168e34d471f48cb65704c652599a6db95`。exact SHA 在共享树交接中登记。
+- 结果：签署预留、逐行条件创建、失败审计追加、回执正文/金额/来源读回和成功失败互斥校验。允许路径纳入 `docs/05` 与 `docs/10`。详见 `.agents/work-items/evidence/ACI-0278-F1-F6-remediation.md`。
+- 检查：`corepack pnpm verify` PASS（Integration 1454 通过/36 跳过，Doctor Web 267 通过）。验证器自测 39 负例/3 正例通过。旧回执按预期失败关闭。未跑真实 PostgreSQL、Medplum 并发或新双机回放；Docker 引擎不可用。
+- 下一步：非实施者按父提交 `f384115` 做独立复核。不得部署或解除门禁。

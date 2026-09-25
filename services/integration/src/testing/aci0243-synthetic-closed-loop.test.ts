@@ -37,6 +37,7 @@ import type {
   DeclinePrescriptionDraftInput,
   FindPrescriptionDraftInput,
   PrescriptionDraftRepository,
+  ReservePrescriptionSignInput,
   SavePrescriptionDraftInput,
   SignPrescriptionDraftInput,
 } from "../ports/prescription-draft-repository.js";
@@ -85,6 +86,7 @@ class MemoryPrescriptionDraftRepository implements PrescriptionDraftRepository {
   current: PrescriptionDraft | undefined;
   saveDraftCalls = 0;
   signDraftCalls = 0;
+  private signIntentKey: string | undefined;
 
   private render(draft: PrescriptionDraft): PrescriptionDraft {
     return {
@@ -114,6 +116,7 @@ class MemoryPrescriptionDraftRepository implements PrescriptionDraftRepository {
   async saveDraft(
     input: SavePrescriptionDraftInput,
   ): Promise<PrescriptionDraft> {
+    this.assertMutable();
     this.saveDraftCalls += 1;
     if (this.current?.status === "SIGNED") {
       throw new AppError(
@@ -157,6 +160,7 @@ class MemoryPrescriptionDraftRepository implements PrescriptionDraftRepository {
   async bindSafety(
     input: BindPrescriptionSafetyInput,
   ): Promise<PrescriptionDraft> {
+    this.assertMutable();
     if (!this.current) {
       throw new AppError(
         404,
@@ -179,6 +183,42 @@ class MemoryPrescriptionDraftRepository implements PrescriptionDraftRepository {
       updatedAt: new Date().toISOString(),
     };
     return this.render(this.current);
+  }
+
+  async reserveSign(input: ReservePrescriptionSignInput): Promise<void> {
+    if (
+      !this.current ||
+      this.current.encounterId !== input.encounterId ||
+      this.current.patientId !== input.patientId
+    ) {
+      throw new AppError(
+        404,
+        "PRESCRIPTION_DRAFT_NOT_FOUND",
+        "未找到当前接诊的处方草稿。",
+        false,
+      );
+    }
+    if (this.current.status === "SIGNED") return;
+    if (this.signIntentKey && this.signIntentKey !== input.idempotencyKey) {
+      throw new AppError(
+        409,
+        "IDEMPOTENCY_KEY_REUSED",
+        "同一处方已有不同的正式签署请求待对账。",
+        false,
+      );
+    }
+    if (
+      input.expectedVersion !== this.current.version ||
+      input.expectedContentHash !== this.current.provenance.contentHash
+    ) {
+      throw new AppError(
+        409,
+        "PRESCRIPTION_VERSION_CONFLICT",
+        "处方或安全检查已变化，请刷新后重新审阅。",
+        false,
+      );
+    }
+    this.signIntentKey = input.idempotencyKey;
   }
 
   async signDraft(
@@ -210,6 +250,22 @@ class MemoryPrescriptionDraftRepository implements PrescriptionDraftRepository {
     if (!gate.allowed) {
       throw new AppError(409, gate.code, gate.message, false);
     }
+    if (this.signIntentKey !== input.idempotencyKey) {
+      throw new AppError(
+        409,
+        "IDEMPOTENCY_KEY_REUSED",
+        "签署请求与已预留的草稿不一致。",
+        false,
+      );
+    }
+    if (input.medicationRequestIds.length !== this.current.lines.length) {
+      throw new AppError(
+        502,
+        "PRESCRIPTION_FORMAL_SYNC_INCOMPLETE",
+        "正式处方未逐行完整对账，草稿保持待签状态。",
+        true,
+      );
+    }
     const now = new Date().toISOString();
     this.current = {
       ...this.current,
@@ -225,6 +281,7 @@ class MemoryPrescriptionDraftRepository implements PrescriptionDraftRepository {
   async declineDraft(
     input: DeclinePrescriptionDraftInput,
   ): Promise<PrescriptionDraft> {
+    this.assertMutable();
     if (!this.current) {
       throw new AppError(
         404,
@@ -243,6 +300,17 @@ class MemoryPrescriptionDraftRepository implements PrescriptionDraftRepository {
       updatedAt: new Date().toISOString(),
     };
     return this.render(this.current);
+  }
+
+  private assertMutable(): void {
+    if (this.signIntentKey) {
+      throw new AppError(
+        409,
+        "PRESCRIPTION_SIGN_IN_PROGRESS",
+        "正式处方签署尚未对账完成，请使用原操作键恢复。",
+        false,
+      );
+    }
   }
 }
 

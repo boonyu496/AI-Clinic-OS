@@ -9,7 +9,7 @@
 
 ## 当前未关闭 WorkItem
 
-| ACI-0278 | AWAITING_VALIDATION | codex@host 完成 VR-027811 F1/F2 受控软件返修：临床同键重放的成功审计严格复用、验证器拒绝旧 503 回执并要求逐项原资源/前后读回；本地 verify 与对抗自测通过。旧实机回执仍失败，尚缺新合成 5/5 回放及非实施者独立复核。§13.1-03 仍 UNVERIFIED_REAL_INTEGRATION / WITHHELD，试点 GO_LIVE_WITHHELD。 |
+| ACI-0278 | AWAITING_VALIDATION | F1-F6/G1 软件返修本地 `corepack pnpm verify` 通过（Integration 1454/36 跳过，Doctor Web 267）。对照基线 `f384115`。旧回执仍失败关闭，无新双机回放。§13.1-03 UNVERIFIED_REAL_INTEGRATION / WITHHELD，试点 GO_LIVE_WITHHELD。codex@host 与 cursor@host 不得自验收。 |
 | ACI-0277 | ACCEPTED | VR-027704 独立复核 PASS（状态逐项对齐，docs/26 与 SECTION-13-1 一致）；项目所有者正式下达最终验收（AP-027701）。真实试点保持 GO_LIVE_WITHHELD。 |
 | ACI-0276 | ACCEPTED | VR-027604 exact SHA fa393d4 独立复核 CONDITIONAL_PASS，项目所有者本轮直接授权验收并核认模态契约（AP-027601）；本地 main 已含候选。服务器部署目标与连通性待确认；GO_LIVE_WITHHELD。 |
 | ACI-0275 | ACCEPTED | VR-027604 exact SHA fa393d4 独立复核 CONDITIONAL_PASS，项目所有者本轮直接授权验收并核认模态契约（AP-027501）；本地 main 已含候选。服务器部署目标与连通性待确认；GO_LIVE_WITHHELD。 |

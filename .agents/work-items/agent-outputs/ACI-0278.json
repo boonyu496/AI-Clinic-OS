@@ -33,23 +33,18 @@
   "evidence": [
     {
       "kind": "evidence_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0278-F1-F6-remediation.md",
+      "integrity_sha256": "f18bc33ee608cab5a37bb4fee49320771724b3a05b4d151ba45e56dfdbee9df4"
+    },
+    {
+      "kind": "evidence_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0278-comprehensive-recheck-20260925.md",
+      "integrity_sha256": "b33bb58d15a72759b8fa7a6c02f64b8b3cf79bc7db3e60b4f9fa87ca3a5abb5e"
+    },
+    {
+      "kind": "evidence_receipt",
       "uri": "repo://.agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
-      "integrity_sha256": "a749a0c419180bc7714d8a22a9472e8a36a523f04ef82ba10f561bfa9b56b8ff"
-    },
-    {
-      "kind": "evidence_receipt",
-      "uri": "repo://.agents/work-items/evidence/ACI-0278-VR-027806-remediation.md",
-      "integrity_sha256": "a55eafb77e39a57a2443b8da102a5afbf20511ca9ee5f98c67483abc4123e8ad"
-    },
-    {
-      "kind": "evidence_receipt",
-      "uri": "repo://.agents/work-items/evidence/ACI-0278-VR-027811-remediation.md",
-      "integrity_sha256": "61b6dda372fcfd2e03ecbaa5e9d534462b8bf29f246b38cd8e11fa8aade2168d"
-    },
-    {
-      "kind": "evidence_receipt",
-      "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027811.md",
-      "integrity_sha256": "dd5dbec74b6b1bd178bf88b2aa088a103f12c2749125524301d4a07e8d244e18"
+      "integrity_sha256": "b5c8e5d17f89e4ae9dd414b7a3aff9eb6422aea0aacbb622cf3cd87faaf51900"
     }
   ],
   "approval_plan": {
@@ -67,48 +62,51 @@
       }
     ]
   },
-  "summary": "VR-027811 F1/F2 software remediation by codex@host: scoped same-operation clinical success-audit replay, doctor and sign-acknowledgment binding, explicit prescription replay result, and fail-closed five-operation receipt verification. Frozen historical 503 receipts remain invalid. Local full verify and 36-negative/3-positive verifier self-test passed; no redeployment or new dual-host synthetic replay. ACI-0278 remains AWAITING_VALIDATION; Section 13.1-03 and pilot remain WITHHELD.",
+  "summary": "F1-F6/G1 software remediation by codex@host and cursor@host against baseline f384115. Formal prescription sync reserves one scoped sign intent before Medplum conditional line creates, and local SIGNED requires a complete matching readback. Failed clinical audits append; repeated invalid replays stay HTTP 409. The receipt verifier checks original payload, payment amount, source readback, and contradictory SUCCEEDED/FAILED terminals. Historical receipts stay invalid. Local corepack pnpm verify passed. No new dual-host replay. ACI-0278 remains AWAITING_VALIDATION; Section 13.1-03 and pilot remain WITHHELD. Neither implementer may accept this candidate.",
   "deliverables": [
     {
-      "path": ".agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
-      "description": "Evidence document recording live dual-host closed loop execution on active encounter d6b60c30-38fa-4577-a162-ad7b0587efb5, aligned idempotency keys (idemp-0278-3cc8f5-*), 409 failure blocking responses (QUANTITY_EXCEEDS_REMAINING and BATCH_MISMATCH), and watermark delta reconciliation"
+      "path": ".agents/work-items/evidence/ACI-0278-F1-F6-remediation.md",
+      "description": "F1-F6/G1 remediation record, local verify results, and withheld live-replay boundary"
     },
     {
-      "path": ".agents/work-items/evidence/raw-receipts/ACI-0278/",
-      "description": "Directory of 10 compliant raw JSON receipts, 2 system record snapshots (DocumentReference & Integration Postgres 8 tables), and manifest from live dual-host execution"
+      "path": "services/integration/migrations/0062_prescription_sign_intent.sql",
+      "description": "Draft columns that freeze one formal sign intent before the first Medplum write"
     },
     {
-      "path": ".agents/work-items/evidence/raw-receipts/ACI-0278-historical-run01/",
-      "description": "Preserved historical invalid raw receipts directory for adversarial Probe 19 fail-closed verification"
+      "path": "services/integration/migrations/0063_prescription_audit_failed_retries.sql",
+      "description": "Terminal audit uniqueness narrowed to SUCCEEDED so repeated FAILED attempts append"
     },
     {
       "path": "infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs",
-      "description": "Fail-closed dual-host receipt verifier with five-operation replay semantics, unchanged historical failure receipts and 36 adversarial negative probes"
-    },
-    {
-      "path": ".agents/work-items/evidence/ACI-0278-VR-027811-remediation.md",
-      "description": "VR-027811 F1/F2 software remediation, local checks, unchanged failing historical receipts and remaining live replay gate"
+      "description": "Fail-closed verifier with payload, amount, source-readback, and contradictory audit checks; 39 negative and 3 positive self-test probes"
     }
   ],
   "changed_paths": [
     ".agents/work-items/ACI-0278.json",
     ".agents/work-items/agent-outputs/ACI-0278.json",
-    ".agents/work-items/evidence/ACI-0278-VR-027811-remediation.md",
+    ".agents/work-items/evidence/ACI-0278-F1-F6-remediation.md",
+    ".agents/work-items/evidence/ACI-0278-comprehensive-recheck-20260925.md",
+    ".agents/work-items/evidence/ACI-0278-comprehensive-remediation-plan.md",
+    ".agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
     ".agents/work-items/handoffs/ACI-0278.md",
     ".agents/work-items/handoffs/HANDOFF-INDEX.md",
-    ".agents/work-items/validation-reports/ACI-0278-VR-027811.json",
-    ".agents/work-items/validation-reports/ACI-0278-VR-027811.md",
+    ".agents/work-items/validation-reports/ACI-0278-VR-027812.json",
+    ".agents/work-items/validation-reports/ACI-0278-VR-027812.md",
     "AI-HANDOFF.md",
     "docs/05-INTEGRATION-CONTRACT.md",
     "docs/10-AUDIT-SPEC.md",
     "infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs",
+    "services/integration/migrations/0062_prescription_sign_intent.sql",
+    "services/integration/migrations/0063_prescription_audit_failed_retries.sql",
+    "services/integration/src/adapters/medplum/medplum-clinical-gateway.test.ts",
+    "services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
     "services/integration/src/database/clinical-record-audit-repository.test.ts",
-    "services/integration/src/database/clinical-record-audit-repository.ts",
-    "services/integration/src/database/encounter-note-repository.test.ts",
-    "services/integration/src/database/encounter-note-repository.ts",
     "services/integration/src/database/prescription-draft-repository.test.ts",
     "services/integration/src/database/prescription-draft-repository.ts",
-    "services/integration/src/routes/prescriptions.ts"
+    "services/integration/src/ports/prescription-draft-repository.ts",
+    "services/integration/src/routes/prescriptions.test.ts",
+    "services/integration/src/routes/prescriptions.ts",
+    "services/integration/src/testing/aci0243-synthetic-closed-loop.test.ts"
   ],
-  "integrity_sha256": "32d9c7cee97c8ffca91ee4f3c35cfc2110472d4ea52f062f2869c59bee71962f"
+  "integrity_sha256": "a72a896391201645ac5cd0b832b4f562775bc6007a2e393d8c57cbfa6b240999"
 }

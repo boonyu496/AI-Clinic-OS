@@ -5,6 +5,7 @@ import {
 } from "../adapters/safety/safety-rule-packs.js";
 import { createClinicP0CoreRulePack } from "../adapters/safety/clinic-p0-core-rule-pack.js";
 import { buildApp } from "../app.js";
+import { AppError } from "../errors.js";
 import type { AuthenticatedPrincipal } from "../domain/authorization.js";
 import {
   prescriptionContentHash,
@@ -126,6 +127,7 @@ function repository(
     findDraft: vi.fn().mockResolvedValue(current),
     saveDraft: vi.fn().mockResolvedValue(current),
     bindSafety: vi.fn().mockResolvedValue(current),
+    reserveSign: vi.fn().mockResolvedValue(undefined),
     signDraft: vi.fn().mockResolvedValue(draft({ status: "SIGNED" })),
     declineDraft: vi.fn().mockResolvedValue(draft({ status: "DECLINED" })),
     ...overrides,
@@ -670,6 +672,7 @@ describe("prescription draft and sign API", () => {
       findDraft: vi
         .fn()
         .mockResolvedValueOnce(draft({ boundSafety: passedSafety() }))
+        .mockResolvedValueOnce(draft({ boundSafety: passedSafety() }))
         .mockResolvedValueOnce(signed),
       signDraft: vi.fn().mockResolvedValue(signed),
     });
@@ -708,6 +711,56 @@ describe("prescription draft and sign API", () => {
     expect(retry.json().data.prescription.status).toBe("SIGNED");
     expect(repo.signDraft).toHaveBeenCalledTimes(2);
     expect(clinicalGateway.syncFormalMedicationRequest).toHaveBeenCalledOnce();
+  });
+
+  it("keeps a repeated invalid sign replay at 409 when each failure audit is appended", async () => {
+    const signed = draft({
+      status: "SIGNED",
+      boundSafety: passedSafety(),
+      medicationRequestIds: ["mr-1"],
+    });
+    const repo = repository({
+      findDraft: vi.fn().mockResolvedValue(signed),
+      signDraft: vi
+        .fn()
+        .mockRejectedValue(
+          new AppError(
+            409,
+            "IDEMPOTENCY_KEY_REUSED",
+            "同一幂等键不能用于不同签方人或确认内容。",
+            false,
+          ),
+        ),
+    });
+    const append = vi.fn().mockResolvedValue(undefined);
+    const app = await appWith({
+      prescriptionDraftRepository: repo,
+      clinicalRecordAuditRepository: { append },
+    });
+    const signHeaders = {
+      ...headers,
+      "idempotency-key": "rx-sign-repeat-conflict",
+    };
+    const first = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/prescription-sign",
+      headers: signHeaders,
+      payload: {},
+    });
+    const second = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/prescription-sign",
+      headers: signHeaders,
+      payload: {},
+    });
+
+    expect(first.statusCode).toBe(409);
+    expect(first.json().error.code).toBe("IDEMPOTENCY_KEY_REUSED");
+    expect(second.statusCode).toBe(409);
+    expect(second.json().error.code).toBe("IDEMPOTENCY_KEY_REUSED");
+    expect(
+      append.mock.calls.filter((call) => call[0]?.outcome === "FAILED"),
+    ).toHaveLength(2);
   });
 
   it("refuses to sign when formal MedicationRequest sync is unconfigured", async () => {

@@ -20,6 +20,7 @@ import type {
   DeclinePrescriptionDraftInput,
   FindPrescriptionDraftInput,
   PrescriptionDraftRepository,
+  ReservePrescriptionSignInput,
   SavePrescriptionDraftInput,
   SignPrescriptionDraftInput,
 } from "../ports/prescription-draft-repository.js";
@@ -54,6 +55,9 @@ interface PrescriptionDraftRow {
   sign_acknowledgment_code: string | null;
   sign_acknowledgment_text: string | null;
   medication_request_ids: string[] | string | null;
+  sign_intent_key_hash: string | null;
+  sign_intent_payload_hash: string | null;
+  sign_intent_actor_id: string | null;
   idempotency_key_hash: string;
   decline_reason_code: PrescriptionDraft["declineReasonCode"] | null;
   decline_reason_detail: string | null;
@@ -68,10 +72,47 @@ const RETURNING_COLUMNS = `
   safety_snapshot_hash, safety_snapshot_json,
   signed_at, signed_by, sign_acknowledgment_code, sign_acknowledgment_text,
   medication_request_ids, decline_reason_code,
-  decline_reason_detail, idempotency_key_hash, updated_at`;
+  decline_reason_detail, idempotency_key_hash, sign_intent_key_hash,
+  sign_intent_payload_hash, sign_intent_actor_id, updated_at`;
 
 function hash(value: string): string {
   return createHash("sha256").update(value).digest("hex");
+}
+
+function signIntentPayloadHash(
+  row: PrescriptionDraftRow,
+  input: {
+    context: SavePrescriptionDraftInput["context"];
+    actorId: string;
+    sign: SignPrescriptionDraftInput["sign"];
+  },
+): string {
+  return hash(
+    JSON.stringify([
+      input.context.tenantId,
+      input.context.clinicId,
+      row.encounter_id,
+      row.patient_id,
+      input.actorId,
+      row.version,
+      row.content_hash,
+      row.safety_result_hash,
+      row.safety_snapshot_hash,
+      input.sign.acknowledgmentCode ?? null,
+      input.sign.acknowledgmentText ?? null,
+    ]),
+  );
+}
+
+function assertNoPendingSign(row: PrescriptionDraftRow): void {
+  if (row.sign_intent_key_hash) {
+    throw new AppError(
+      409,
+      "PRESCRIPTION_SIGN_IN_PROGRESS",
+      "正式处方签署尚未对账完成，请使用原操作键恢复。",
+      false,
+    );
+  }
 }
 
 function asIso(value: Date | string): string {
@@ -219,6 +260,7 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
     const current = existing.rows[0];
     if (current) {
       assertEditable(current.status);
+      assertNoPendingSign(current);
       if (
         draft.expectedVersion !== undefined &&
         draft.expectedVersion !== current.version
@@ -253,7 +295,7 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
                copied_from_json = CASE WHEN $14 THEN $13::jsonb ELSE copied_from_json END,
                updated_at = CURRENT_TIMESTAMP
            WHERE tenant_id = $1 AND clinic_id = $2 AND encounter_id = $3
-             AND version = $15
+             AND version = $15 AND sign_intent_key_hash IS NULL
            RETURNING ${RETURNING_COLUMNS}`,
         [
           input.context.tenantId,
@@ -320,6 +362,7 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
     return this.database.transaction(async (tx) => {
       const existing = await this.requireDraft(tx, input);
       assertEditable(existing.status);
+      assertNoPendingSign(existing);
       if (
         input.expectedVersion !== undefined &&
         input.expectedVersion !== existing.version
@@ -349,6 +392,7 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
              last_correlation_id = $13,
              updated_at = CURRENT_TIMESTAMP
          WHERE tenant_id = $1 AND clinic_id = $2 AND encounter_id = $3
+           AND sign_intent_key_hash IS NULL
          RETURNING ${RETURNING_COLUMNS}`,
         [
           input.context.tenantId,
@@ -368,7 +412,15 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
           input.correlationId,
         ],
       );
-      return toDraft(updated.rows[0]!);
+      if (!updated.rows[0]) {
+        throw new AppError(
+          409,
+          "PRESCRIPTION_SIGN_IN_PROGRESS",
+          "正式处方签署尚未对账完成，请使用原操作键恢复。",
+          false,
+        );
+      }
+      return toDraft(updated.rows[0]);
     });
   }
 
@@ -376,7 +428,7 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
     input: SignPrescriptionDraftInput,
   ): Promise<PrescriptionDraft> {
     return this.database.transaction(async (tx) => {
-      const existing = await this.requireDraft(tx, input);
+      const existing = await this.requireDraft(tx, input, true);
       const signKeyHash = hash(`prescription-sign:${input.idempotencyKey}`);
       if (existing.status === "SIGNED") {
         if (existing.idempotency_key_hash === signKeyHash) {
@@ -430,6 +482,34 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
           false,
         );
       }
+      if (
+        existing.sign_intent_key_hash !== signKeyHash ||
+        existing.sign_intent_actor_id !== input.actorId ||
+        existing.sign_intent_payload_hash !==
+          signIntentPayloadHash(existing, input)
+      ) {
+        throw new AppError(
+          409,
+          "IDEMPOTENCY_KEY_REUSED",
+          "签署请求与已预留的草稿、执行人或确认内容不一致。",
+          false,
+        );
+      }
+      const expectedCount = parseJson<PrescriptionLineInput[]>(
+        existing.lines_json,
+      ).length;
+      if (
+        input.medicationRequestIds.length !== expectedCount ||
+        new Set(input.medicationRequestIds).size !== expectedCount ||
+        input.medicationRequestIds.some((id) => !id)
+      ) {
+        throw new AppError(
+          502,
+          "PRESCRIPTION_FORMAL_SYNC_INCOMPLETE",
+          "正式处方未逐行完整对账，草稿保持待签状态。",
+          true,
+        );
+      }
       const updated = await tx.query<PrescriptionDraftRow>(
         `UPDATE prescription_draft
          SET status = 'SIGNED', signed_at = CURRENT_TIMESTAMP, signed_by = $4,
@@ -437,6 +517,8 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
              sign_acknowledgment_text = $7, idempotency_key_hash = $8,
              last_correlation_id = $9, updated_at = CURRENT_TIMESTAMP
          WHERE tenant_id = $1 AND clinic_id = $2 AND encounter_id = $3
+           AND patient_id = $10 AND status IN ('DRAFT', 'DRAFT_AI_GENERATED')
+           AND sign_intent_key_hash = $8
          RETURNING ${RETURNING_COLUMNS}`,
         [
           input.context.tenantId,
@@ -448,9 +530,117 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
           input.sign.acknowledgmentText ?? null,
           signKeyHash,
           input.correlationId,
+          input.patientId,
         ],
       );
+      if (!updated.rows[0]) {
+        throw new AppError(
+          409,
+          "PRESCRIPTION_SIGN_IN_PROGRESS",
+          "处方签署状态已改变，请使用原操作键重试。",
+          false,
+        );
+      }
       return toDraft(updated.rows[0]!);
+    });
+  }
+
+  async reserveSign(input: ReservePrescriptionSignInput): Promise<void> {
+    await this.database.transaction(async (tx) => {
+      const existing = await this.requireDraft(tx, input, true);
+      const keyHash = hash(`prescription-sign:${input.idempotencyKey}`);
+      if (existing.status === "SIGNED") {
+        if (
+          existing.idempotency_key_hash !== keyHash ||
+          existing.signed_by !== input.actorId ||
+          existing.sign_acknowledgment_code !==
+            (input.sign.acknowledgmentCode ?? null) ||
+          existing.sign_acknowledgment_text !==
+            (input.sign.acknowledgmentText ?? null)
+        ) {
+          throw new AppError(
+            409,
+            "IDEMPOTENCY_KEY_REUSED",
+            "已签署处方与重放请求不一致。",
+            false,
+          );
+        }
+        return;
+      }
+      assertEditable(existing.status);
+      if (
+        existing.version !== input.expectedVersion ||
+        existing.content_hash !== input.expectedContentHash ||
+        existing.safety_result_hash !==
+          (input.expectedSafetyResultHash ?? null) ||
+        existing.safety_snapshot_hash !==
+          (input.expectedSafetySnapshotHash ?? null)
+      ) {
+        throw new AppError(
+          409,
+          "PRESCRIPTION_VERSION_CONFLICT",
+          "处方或安全检查已变化，请刷新后重新审阅。",
+          false,
+        );
+      }
+      const payloadHash = signIntentPayloadHash(existing, input);
+      if (existing.sign_intent_key_hash) {
+        if (
+          existing.sign_intent_key_hash !== keyHash ||
+          existing.sign_intent_payload_hash !== payloadHash ||
+          existing.sign_intent_actor_id !== input.actorId
+        ) {
+          throw new AppError(
+            409,
+            "IDEMPOTENCY_KEY_REUSED",
+            "同一处方已有不同的正式签署请求待对账。",
+            false,
+          );
+        }
+        return;
+      }
+      const boundSafety = boundSafetyFromRow(existing);
+      const gate = evaluatePrescriptionSignGate({
+        status: existing.status,
+        contentHash: existing.content_hash,
+        lines: parseJson<PrescriptionLineInput[]>(existing.lines_json),
+        ...(boundSafety ? { boundSafety } : {}),
+        ...(input.sign.acknowledgmentCode
+          ? { acknowledgmentCode: input.sign.acknowledgmentCode }
+          : {}),
+        ...(input.sign.acknowledgmentText
+          ? { acknowledgmentText: input.sign.acknowledgmentText }
+          : {}),
+      });
+      if (!gate.allowed) {
+        throw new AppError(409, gate.code, gate.message, false);
+      }
+      const reserved = await tx.query(
+        `UPDATE prescription_draft SET sign_intent_key_hash = $5,
+           sign_intent_payload_hash = $6, sign_intent_actor_id = $7,
+           sign_intent_started_at = CURRENT_TIMESTAMP, last_correlation_id = $8
+         WHERE tenant_id = $1 AND clinic_id = $2 AND encounter_id = $3
+           AND patient_id = $4 AND sign_intent_key_hash IS NULL
+         RETURNING sign_intent_key_hash`,
+        [
+          input.context.tenantId,
+          input.context.clinicId,
+          input.encounterId,
+          input.patientId,
+          keyHash,
+          payloadHash,
+          input.actorId,
+          input.correlationId,
+        ],
+      );
+      if (!reserved.rows[0]) {
+        throw new AppError(
+          409,
+          "PRESCRIPTION_SIGN_IN_PROGRESS",
+          "正式处方签署尚未对账完成，请使用原操作键恢复。",
+          false,
+        );
+      }
     });
   }
 
@@ -460,12 +650,14 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
     return this.database.transaction(async (tx) => {
       const existing = await this.requireDraft(tx, input);
       assertEditable(existing.status);
+      assertNoPendingSign(existing);
       const updated = await tx.query<PrescriptionDraftRow>(
         `UPDATE prescription_draft
          SET status = 'DECLINED', decline_reason_code = $4,
              decline_reason_detail = $5, idempotency_key_hash = $6,
              last_correlation_id = $7, updated_at = CURRENT_TIMESTAMP
          WHERE tenant_id = $1 AND clinic_id = $2 AND encounter_id = $3
+           AND patient_id = $8 AND sign_intent_key_hash IS NULL
          RETURNING ${RETURNING_COLUMNS}`,
         [
           input.context.tenantId,
@@ -475,8 +667,17 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
           input.decline.reasonDetail ?? null,
           hash(input.idempotencyKey),
           input.correlationId,
+          input.patientId,
         ],
       );
+      if (!updated.rows[0]) {
+        throw new AppError(
+          409,
+          "PRESCRIPTION_SIGN_IN_PROGRESS",
+          "正式处方签署尚未对账完成，请使用原操作键恢复。",
+          false,
+        );
+      }
       return toDraft(updated.rows[0]!);
     });
   }
@@ -488,11 +689,13 @@ export class PostgresPrescriptionDraftRepository implements PrescriptionDraftRep
       encounterId: string;
       patientId: string;
     },
+    forUpdate = false,
   ): Promise<PrescriptionDraftRow> {
     const existing = await tx.query<PrescriptionDraftRow>(
       `SELECT ${RETURNING_COLUMNS}
        FROM prescription_draft
-       WHERE tenant_id = $1 AND clinic_id = $2 AND encounter_id = $3 AND patient_id = $4`,
+       WHERE tenant_id = $1 AND clinic_id = $2 AND encounter_id = $3 AND patient_id = $4
+       ${forUpdate ? "FOR UPDATE" : ""}`,
       [
         input.context.tenantId,
         input.context.clinicId,
