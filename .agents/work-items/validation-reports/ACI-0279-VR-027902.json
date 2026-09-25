@@ -1,0 +1,78 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027902",
+  "work_item_id": "ACI-0279",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "4debdb0eab720c01c2ac5b109340947f086a68ef",
+  "parent_commit": "9a049b0638de39e9a5e9cbc9fb90409e9929ca62",
+  "commands": [
+    "git rev-parse HEAD and parent; git status --porcelain=v1; git diff --check parent..HEAD; compare changed_paths",
+    "Recompute WorkItem, TaskRequest and AgentOutput compact self-hashes and byte references",
+    "node infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.mjs --self-test",
+    "node --test infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.test.mjs",
+    "node infra/operations/pre-pilot-gates/verify-aci0279-artifact-integrity.mjs --self-test",
+    "Independent evaluateStaffIdentityRequest probes for the former fail-open inputs",
+    "corepack pnpm install --frozen-lockfile",
+    "vitest run of four integration route contract files",
+    "integration typecheck; targeted eslint and prettier",
+    "check-governance, check-work-items, check-handoffs, check-sensitive-logs"
+  ],
+  "results": [
+    {
+      "command": "Exact SHA, clean detached worktree, and changed paths",
+      "status": "PASS",
+      "detail": "HEAD 4debdb0e parent 9a049b0, porcelain empty, diff check clean, 13/13 paths match."
+    },
+    {
+      "command": "Governance self-hashes and byte references",
+      "status": "PASS",
+      "detail": "TaskRequest, WorkItem and remediation AgentOutput compact self-hashes match. WorkItem byte references match the TaskRequest and AgentOutput files. Tamper negative passes."
+    },
+    {
+      "command": "Synthetic policy self-test and adversarial probes",
+      "status": "PASS",
+      "detail": "25/25 synthetic cases. Former fail-open inputs now deny. Bare invocation exits 1. One-line fake field pack is rejected. Output remains SYNTHETIC_POLICY_SELF_TEST_ONLY and GO_LIVE_WITHHELD."
+    },
+    {
+      "command": "Local HTTP route contract tests",
+      "status": "PASS",
+      "detail": "4 files, 97 tests passed with simulated identity and storage dependencies. Not dual-host or field E2E."
+    },
+    {
+      "command": "Typecheck, lint, format, and governance scripts",
+      "status": "PASS",
+      "detail": "Integration tsc --noEmit, targeted ESLint and Prettier, and four governance scripts pass."
+    }
+  ],
+  "coverage": [
+    "VR-027901 F1 evidence-grade separation and fail-closed invocation",
+    "VR-027901 F2 malformed session, unknown action and guest denial",
+    "VR-027901 F3 nurse encounter field step aligned with current RBAC",
+    "VR-027901 G1 TaskRequest self-hash and Q1 slice lint/format",
+    "Section 13.1-02 remains WITHHELD without field originals"
+  ],
+  "unverified_items": [
+    "Real dual-host staff TOTP, session revocation timeline and server audit originals",
+    "On-site E2E-01 through E2E-06 walkthrough and human signatures",
+    "Full-repository ESLint and Prettier beyond the changed slice",
+    "Synthetic evaluator still trusts caller-supplied role and qualifications and is not the production authorizer"
+  ],
+  "conclusion": "CONDITIONAL_PASS",
+  "scope_limit": "Remediation of VR-027901 F1-F3/G1/Q1 is confirmed at synthetic and simulated-HTTP level. ACI-0279 stays AWAITING_VALIDATION. Section 13.1-02 and pilot stay WITHHELD. No push and no merge before project_owner approval and field evidence.",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0279-VR-027902.md",
+      "integrity_sha256": "2df6b5a4d4d75d90e5150f2541af281b5ac712b11e61d3552a662dbad3a3f568"
+    }
+  ],
+  "integrity_sha256": "d346c8ed8ce0fd6b040f2335b3f27724b305c5c93be7a5794bca8265ef14e62e"
+}

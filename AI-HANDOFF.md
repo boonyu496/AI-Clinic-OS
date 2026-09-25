@@ -12691,10 +12691,120 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   - 复核通过后由项目所有者下达最终验收。
 - 建议使用的技能：`handoff`
 
-## 2026-09-25 19:15 +08:00｜codex@host｜ACI-0279 VR-027901 返修
+## 2026-09-25 18:52 +08:00 codex@host ACI-0279 独立复核 VR-027901
 
-- 状态：隔离分支候选待冻结与独立复核；WorkItem `AWAITING_VALIDATION`，§13.1-02 和试点 `WITHHELD`，`GO_LIVE_WITHHELD`。
-- 任务/结果：依 `VR-027901` 修复 F1–F3/G1/Q1。合成策略自检 25/25、本地真实 HTTP 路由契约 97/97（模拟依赖）、负例 2/2；现场表 RBAC 更正；TaskRequest 自哈希/引用修正。原 AgentOutput/证据保留，新修复回执见 `.agents/work-items/evidence/ACI-0279-vr027901-remediation.md`。
-- 变更：隔离分支 `codex/aci-0279-vr027901-remediation` 相对 `9a049b0638de39e9a5e9cbc9fb90409e9929ca62` 的差分；未改业务路由、数据库、API 或迁移。
-- 数据归属/权限/审计/临床安全：仅验证与文档；无真实患者或员工凭据；未做生产写入/双机部署/现场签署。合成与本地模拟依赖测试不证明生产 E2E。
-- 风险/下一步：冻结后由非 `codex@host` 的 AI 复核 exact SHA；真实双机员工登录/TOTP/审计及现场手签待办。建议技能：`karpathy-guidelines`。
+- 更新时间与状态：2026-09-25 18:52 +08:00；结论 FAIL / REQUEST_CHANGES。ACI-0279 维持 AWAITING_VALIDATION，§13.1-02 现场门禁 PENDING_ON_SITE_VERIFICATION / WITHHELD，试点 GO_LIVE_WITHHELD。
+- 任务目标：在全新隔离 clean detached worktree 复核候选 9a049b0638de39e9a5e9cbc9fb90409e9929ca62（父提交 21ed17668be03a71b22689922718325b93924e8d），出具独立 Validation Report。
+- 完成结果：.agents/work-items/validation-reports/ACI-0279-VR-027901.md 和 .json 已出具；指出新脚本只是脱离真实路由的合成模拟，错误会话/未知动作被放行，现场护士接诊拦截与 RBAC 不符，用例证据失真，TaskRequest 自哈希错误，切片静态格式门失败。报告列出一次性返修标准。
+- 变更文件：仅复核报告、.agents/work-items/handoffs/ACI-0279.md、HANDOFF-INDEX.md、AI-HANDOFF.md、AI-ONDUTY.md 和 C:\Temp\ai-clinic-os-handoff.md；未修改候选代码。
+- 实际检查：候选 exact SHA/父 SHA、干净 detached、11 项 changed_paths、diff check PASS；冻结依赖安装 PASS；脚本自检 18/18 PASS（仅内存模拟）；独立对抗输入 FAIL；Integration 定向 64 测试与全仓 typecheck PASS；ESLint 3 错误，Prettier 2 文件失败；治理常规检查 PASS，但未捕获 TaskRequest 自哈希错误。未做真实员工/现场/双机 E2E。
+- 数据归属/权限/审计/临床安全：未接触真实患者或修改业务状态；不把合成自检提升为真实身份与权限证明，不代签现场表；未部署、推送或合入。
+- 阻塞与下一步：实施者按 VR-027901 中 F1-F3/G1/Q1 一次性返修，冻结新 exact SHA 后由非实施者再复核。建议技能：karpathy-guidelines、独立复核规程。
+
+## 2026-09-25 19:19 +08:00 codex@host ACI-0279 VR-027901 返修候选冻结
+
+- 更新时间与状态：2026-09-25 19:19 +08:00；工单 AWAITING_VALIDATION；§13.1-02 及试点 WITHHELD，GO_LIVE_WITHHELD。
+- 任务目标与结果：在隔离分支 `codex/aci-0279-vr027901-remediation` 从父提交 `9a049b0638de39e9a5e9cbc9fb90409e9929ca62` 修复 VR-027901 F1–F3/G1/Q1；候选 exact SHA `c432c35494a0f07d9fed4c59076ab033e01461d5`。保留原复核报告与原 AgentOutput，另增修复产出和证据。
+- 变更文件：候选父差分精确 13 路径，见 `.agents/work-items/agent-outputs/ACI-0279-vr027901-remediation.json`；主工作树既有复核改动保留。无生产业务代码、迁移或 API 变更。
+- 检查：合成策略自检 25/25；本地真实 HTTP 路由契约 97/97（模拟依赖）；伪现场文档和隐式执行负例 2/2；TaskRequest 篡改负例、自哈希/字节引用、全仓 Prettier/ESLint/typecheck、治理与敏感日志检查均 PASS。新建 clean detached worktree 回读 exact SHA，13 条 changed_paths 匹配、diff check PASS。
+- 数据归属/权限/审计/临床安全：只更正验证与证据；无真实患者/员工凭据、生产写入、部署、推送、合入、真实双机/现场 E2E 或人工代签。
+- 风险/下一步：由非 `codex@host` 的复核者在干净 detached worktree 对 exact SHA 再复核。双机身份/审计回执、真实员工 TOTP、撤销时序和现场手签仍待实测归档；不得解除门禁。建议技能：`karpathy-guidelines` 或独立复核规程。
+## 2026-09-25 19:22 +08:00 codex@host ACI-0279 候选指针更正
+
+- 状态/任务：对上一交接中的 `c432c35494a0f07d9fed4c59076ab033e01461d5` 做未推送 amend，仅更正自检输出标题与模拟状态码标签；**最终候选 exact SHA 是 `4debdb0eab720c01c2ac5b109340947f086a68ef`**，父提交仍为 `9a049b0638de39e9a5e9cbc9fb90409e9929ca62`。
+- 检查/结果：新建干净 detached worktree 回读；TaskRequest 篡改负例及完整性 PASS、单行伪现场表负例 2/2 PASS、父差分 13 路径与 AgentOutput 精确匹配，`git diff --check` PASS；全仓 Prettier/ESLint/typecheck 与本地路由 97/97 在本次 amend 前通过，amend 仅改脚本输出标签且定向 Prettier/ESLint/25 项合成自检通过。
+- 数据归属/权限/审计/临床安全：无业务运行态变更；无生产写入、真实患者/员工凭据、部署/推送/合入或现场代签。ACI-0279 AWAITING_VALIDATION，§13.1-02/试点 WITHHELD，GO_LIVE_WITHHELD。
+- 下一步：非 `codex@host` 的主体对 `4debdb0eab720c01c2ac5b109340947f086a68ef` 独立复核。建议技能：`karpathy-guidelines`。
+
+## 2026-09-25 21:45 +08:00 cursor@host ACI-0279 返修独立复核 VR-027902
+
+- 更新时间与状态：2026-09-25 21:45 +08:00，`CONDITIONAL_PASS`。ACI-0279 保持 `AWAITING_VALIDATION`。§13.1-02 保持 `PENDING_ON_SITE_VERIFICATION / WITHHELD`。试点保持 `GO_LIVE_WITHHELD`。
+- 任务目标：在干净独立检出上复核返修候选 `4debdb0eab720c01c2ac5b109340947f086a68ef`（父提交 `9a049b0638de39e9a5e9cbc9fb90409e9929ca62`）。
+- 完成结果：VR-027901 的 F1–F3/G1/Q1 在合成策略与本地模拟 HTTP 契约层通过。13/13 路径与哈希一致。无双机或现场原件。
+- 变更文件：`.agents/work-items/validation-reports/ACI-0279-VR-027902.md`，`.agents/work-items/validation-reports/ACI-0279-VR-027902.json`，`.agents/work-items/handoffs/ACI-0279.md`，`.agents/work-items/handoffs/HANDOFF-INDEX.md`，`AI-HANDOFF.md`，`AI-ONDUTY.md`。
+- 实际执行的检查及结果：冻结依赖安装 PASS；合成自检 25/25；负例 2/2；完整性篡改负例 PASS；四个路由测试 97/97；Integration typecheck、切片 ESLint/Prettier 与四项治理脚本 PASS。
+- 数据归属/权限/审计/临床安全影响：未改候选业务代码，未写生产，未使用真实患者或员工凭据，未推送，未合入。合成判定器不是生产授权器。
+- 阻塞或剩余风险：真实员工 TOTP、双机会话撤销与审计原件、现场手签仍未发生。
+- 下一步明确动作：由 `project_owner@ai-clinic-os` 决定是否接受该软件切片。现场演练另案归档前不得解除 §13.1-02 或试点门禁，不得推送或合入。
+- 建议使用的技能：独立复核规程。
+## 2026-09-25 22:00 +08:00 codex@host ACI-0278 VR-027814 返修候选冻结
+
+- 状态与目标：基于 `874975be2326ca8e51c3f0f6b2e8c1a0d7bd39da` 修复 VR-027814 R1/R2；隔离分支 `codex/aci-0278-vr027814-remediation`，最终 exact SHA `5739a79c0fddcaa3929842cbb4c4bf6ff13bfa8a`，父提交 `952600ae2a6ac7d1f468ca2aef07ec81a1faba47`。ACI-0278 仍 `AWAITING_VALIDATION`，§13.1-03 / 试点 WITHHELD，`GO_LIVE_WITHHELD`。
+- 结果：临床基础镜像身份更正为 ACI-0267 标签 `8a94193048b9`、原摘要及原构建提交；运行 `/app/dist` 明确是容器可写层覆盖，列出四个回读文件哈希与进程启动时刻；ERP 镜像标签改为现场值。证据文档及 manifest 哈希同步；AgentOutput 33 条 changed_paths 与父差分精确一致，自哈希及 WorkItem 引用复算；handoff EOF 多余空行消除。12 份业务回执字节不变。
+- 实际检查：离线验证器 39 负例/3 正例 PASS；当前原始回执本地一致性 PASS，`sourceVerification=UNVERIFIED`；治理、敏感日志、Prettier 和哈希链 PASS。最终 SHA 在新建干净 detached worktree 回读，33 条路径精确匹配，`git diff --check` PASS。提交作者保留原 Round 13 实施者，返修 committer 为 `codex@host`。
+- 数据归属/权限/审计/临床安全：只修证据身份与治理声明；未接触两台主机、重放闭环、重部署、修改临床/经营记录、推送或合入。基础镜像摘要不证明覆盖层完整来源。
+- 剩余风险与下一步：由既非 `antigravity@host` 也非 `codex@host` 的主体在干净 detached worktree 独立复核 exact SHA。完整运行源码来源仍 `UNVERIFIED`，不得解除 §13.1-03 或试点门禁。建议技能：`karpathy-guidelines`。
+## 2026-09-25 22:30 +08:00 antigravity@host ACI-0279 项目所有者签收与本地合入 (AP-027901)
+
+- 更新时间与状态：2026-09-25 22:30 +08:00；工单 ACI-0279 经项目所有者最终验收置为 `ACCEPTED`。候选 commit `4debdb0eab720c01c2ac5b109340947f086a68ef` 经 fast-forward 合入本地 `main` 分支。§13.1-02 现场实操手签原件留存待办，试点准入严格保持 `GO_LIVE_WITHHELD`。
+- 任务目标：依据项目所有者指令（“复核已经通过，执行签收”），归档 independent review `VR-027902` 独立复核结果（CONDITIONAL_PASS），生成所有者最终验收文件 `AP-027901`，将工单流转为 `ACCEPTED` 并完成本地分支合入。
+- 完成结果：
+  1. 生成所有者最终验收凭证：`.agents/work-items/approvals/ACI-0279-owner-final-acceptance.json`（`AP-027901`），明确接受 exact SHA `4debdb0e` 软件切片；
+  2. 工单状态闭环：更新 `.agents/work-items/ACI-0279.json` 状态为 `ACCEPTED`，引用 `VR-027902.json` 与 `AP-027901` 并重算自哈希；
+  3. 本地合入与交接：将候选分支 `codex/aci-0279-vr027901-remediation`（`4debdb0e`）通过 fast-forward 合并入 `main`；更新 `ACI-0279.md` 与 `HANDOFF-INDEX.md`；
+  4. 安全与红线维持：零真实患者数据、未推送远程、未开放公网 80/443、生产 DNS 未解析；现场走查手签原件待真实医生签署，保持 `GO_LIVE_WITHHELD`。
+- 变更文件：
+  - `.agents/work-items/ACI-0279.json`
+  - `.agents/work-items/approvals/ACI-0279-owner-final-acceptance.json`
+  - `.agents/work-items/handoffs/ACI-0279.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `.agents/work-items/validation-reports/ACI-0279-VR-027902.json`
+  - `.agents/work-items/validation-reports/ACI-0279-VR-027902.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - `C:\\Temp\\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - `node .agents/scripts/check-governance.mjs` -> PASS
+  - `node .agents/scripts/check-work-items.mjs` -> PASS（CONSTRUCTION_WORK_ITEMS=PASS）
+  - `node .agents/scripts/check-handoffs.mjs` -> PASS（HANDOFF_CONTINUITY=PASS）
+  - `node .agents/scripts/check-sensitive-logs.mjs` -> PASS（SENSITIVE_LOG_SCAN=PASS）
+  - `git diff --check` -> PASS
+- 数据归属/权限/审计/临床安全影响：
+  - 零远程推送；零公网端口暴露；
+  - 本地 main 交付基线已包含 §13.1-02 验证套件及现场演练规程；
+  - 真实患者试点严格保持 `GO_LIVE_WITHHELD`。
+- 阻塞或剩余风险：
+  - 遂宁试点诊所主治医师及技术人员实机现场走查与手写签字原件留存待办；
+  - §13.1 其余门禁（§13.1-03～06、08部分、09）仍待推进。
+- 下一步明确动作：
+  - 释放在岗锁（`FREE`）；
+  - 提交本地 main 治理验收 commit；
+  - 接续下一项交付计划工作包。
+- 建议使用的技能：`handoff`
+
+## 2026-09-25 22:54 +08:00 antigravity@host ACI-0279 治理验收凭据提交与工作树基线收口 (AP-027901 commit)
+
+- 更新时间与状态：2026-09-25 22:54 +08:00；工单 ACI-0279 治理验收凭据已全部提交至本地 `main` 分支，工作树恢复为 clean 状态。§13.1-02 现场实机手签仍待办，真实患者试点严格保持 `GO_LIVE_WITHHELD`。
+- 任务目标：依据项目所有者指令（“执行签收：ACI-0279 治理验收凭单”），将工作树中已验收的 ACI-0279 治理凭单（`AP-027901`）、独立复核报告（`VR-027902`）、工单状态（`ACCEPTED`）及交接索引提交固化至本地 `main` 分支，完成基线收口并释放锁。
+- 完成结果：
+  1. 固化提交：将 `.agents/work-items/ACI-0279.json`、`.agents/work-items/approvals/ACI-0279-owner-final-acceptance.json`、`.agents/work-items/validation-reports/ACI-0279-VR-027902.*`、`.agents/work-items/handoffs/ACI-0279.md`、`HANDOFF-INDEX.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md` 统一打包为治理提交；
+  2. 工作树恢复干净基线，`git status` 为 clean；
+  3. 释放在岗锁：`AI-ONDUTY.md` 置为 `FREE`，`result_pointer` 指向 `AP-027901`；
+  4. 严格保持红线：未向远程 git origin 推送，未开放公网 80/443 端口，未配置生产 DNS，无真实患者数据，真实试点严格保持 `GO_LIVE_WITHHELD`。
+- 变更文件：
+  - `.agents/work-items/ACI-0279.json`
+  - `.agents/work-items/approvals/ACI-0279-owner-final-acceptance.json`
+  - `.agents/work-items/validation-reports/ACI-0279-VR-027902.json`
+  - `.agents/work-items/validation-reports/ACI-0279-VR-027902.md`
+  - `.agents/work-items/handoffs/ACI-0279.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - `node .agents/scripts/check-governance.mjs` -> PASS
+  - `node .agents/scripts/check-work-items.mjs` -> PASS
+  - `node .agents/scripts/check-handoffs.mjs` -> PASS
+  - `node .agents/scripts/check-sensitive-logs.mjs` -> PASS
+  - `git diff --check` -> PASS
+- 数据归属/权限/审计/临床安全影响：
+  - 纯治理元数据固化，无业务代码或运行时变更；
+  - 零远程推送；零公网端口暴露；
+  - 真实患者试点严格保持 `GO_LIVE_WITHHELD`。
+- 阻塞或剩余风险：
+  - §13.1-02 现场实操手签原件留存待诊所主治医师及技术人员实地完成；
+  - 交付计划第 13.1 节其余门禁待推进。
+- 下一步明确动作：
+  - 维持 `FREE` 在岗锁；
+  - 推进 N3 阶段下一项门禁（如由独立复核人开展 ACI-0278 VR-027814 返修候选独立复核，或准备线下走查实操）。
+- 建议使用的技能：`handoff`

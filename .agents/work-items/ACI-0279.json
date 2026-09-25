@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0279",
   "title": "交付计划第 13.1 节 §13.1-02 生产 IAM/MFA、角色资格、患者范围、会话撤销与越权拒绝 E2E 现场演练规程与验证套件",
   "construction_phase": "PRE_PILOT_GATES",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -47,7 +47,7 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "codex@host",
-  "validation_principal": "reviewer.independent",
+  "validation_principal": "cursor@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
     "uri": "repo://.agents/work-items/human-gates/ACI-0279-owner-execution-authorization.json",
@@ -61,6 +61,14 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0279-vr027901-remediation.json",
     "integrity_sha256": "5bd9e21287683d8706d508c6ff7a3af29e47ca0625e47fcfb8971026ce46095b"
   },
-  "notes": "VR-027901 F1-F3/G1/Q1 remediation on isolated branch. 25 synthetic cases and 97 local HTTP route tests with simulated dependencies passed. No dual-host or physical-field E2E; §13.1-02 and pilot WITHHELD; independent non-implementer review pending.",
-  "integrity_sha256": "4de63ade9675bf3f7b23f1a9c9026c4c63ce4d9e965ba71523afc8b4ccf6905c"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0279-VR-027902.json",
+    "integrity_sha256": "8dfefcf314bda0249a526a72fce52a191d2be4ca179091c6fd9fec7ea3447e8e"
+  },
+  "owner_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0279-owner-final-acceptance.json",
+    "integrity_sha256": "745d58585e68f91d59979ef042cb70a6b3bd4c1e3b19e1f407ab81b6391f676d"
+  },
+  "notes": "VR-027902 conditionally accepted by project owner (AP-027901). Exact candidate 4debdb0e merged to local main. Synthetic policy 25/25 and simulated HTTP 97/97 verified. Field E2E-01~06 remains withheld pending clinic doctor physical execution and signatures. GO_LIVE_WITHHELD.",
+  "integrity_sha256": "6a6d372a27b194db6330d4e6cc0f600e444168f3deaf3539c977bd55e65853ad"
 }

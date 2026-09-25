@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-027901",
+  "work_item_id": "ACI-0279",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-25T22:30:00+08:00",
+  "authorization_source": "direct owner instruction in current conversation: 复核已经通过，执行签收",
+  "recording_clerk": "antigravity@host",
+  "accepted_candidate": {
+    "baseline_sha": "4debdb0eab720c01c2ac5b109340947f086a68ef",
+    "parent_sha": "9a049b0638de39e9a5e9cbc9fb90409e9929ca62",
+    "validation_report": "VR-027902",
+    "note": "VR-027902 independently verified in clean detached worktree C:\\Temp\\clinic-aci0279-review-4debdb0 that candidate 4debdb0e completely resolves findings F1-F3/G1/Q1 at synthetic policy and simulated HTTP route contract level. 25/25 synthetic cases pass, 97/97 simulated HTTP tests pass, tamper negative passes, typecheck, eslint, prettier, and governance scripts pass 100%. This acceptance records local governance acceptance of ACI-0279. It does NOT open public 80/443 ports, configure production DNS, admit real patients, or lift GO_LIVE_WITHHELD. Section 13.1-02 on-site walkthrough and real patient pilot remain WITHHELD until formal clinic execution and doctor signatures are completed."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-027902",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0279-VR-027902.json",
+      "integrity_sha256": "8dfefcf314bda0249a526a72fce52a191d2be4ca179091c6fd9fec7ea3447e8e",
+      "conclusion": "CONDITIONAL_PASS",
+      "note": "Independent cursor@host review confirmed F1-F3/G1/Q1 remediation, simulated HTTP contract suite, and clean detached verification."
+    }
+  ],
+  "scope_accepted": "Accept ACI-0279 Section 13.1 §13.1-02 production IAM/MFA, role qualification, scope, session revocation, and privilege escalation E2E verification suite and field walkthrough pack at exact candidate 4debdb0eab720c01c2ac5b109340947f086a68ef. Preserve GO_LIVE_WITHHELD.",
+  "not_accepted": [
+    "Public production traffic or DNS resolution",
+    "Real patient data or production clinical operation",
+    "PRODUCTION-READY status",
+    "Opening public ports 80/443 or removing firewall restrictions",
+    "Push to remote repository or public image registry",
+    "Lifting GO_LIVE_WITHHELD",
+    "Starting N4 real patient pilot",
+    "Claiming Section 13.1-02 field walkthrough is complete prior to physical clinic execution and human doctor signatures"
+  ],
+  "merge_authorization": {
+    "authorized": true,
+    "merge_scope": "Local governance acceptance metadata, ACI-0279 work item status set to ACCEPTED, handoff, roadmap index, candidate commit 4debdb0eab720c01c2ac5b109340947f086a68ef merged to local main; no remote push.",
+    "merge_method": "controlled fast-forward of candidate 4debdb0e into local main followed by governance commit; no remote push",
+    "post_merge_gate": "GO_LIVE_WITHHELD remains active; Section 13.1-02 remains PENDING_ON_SITE_VERIFICATION / WITHHELD for production; N4 real patient pilot requires genuine verification of remaining Section 13.1 items and three-party physical sign-off."
+  },
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}
