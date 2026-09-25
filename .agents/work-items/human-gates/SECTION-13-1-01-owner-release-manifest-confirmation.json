@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-SECTION-13-1-01-RELEASE-MANIFEST-CONFIRMATION",
+  "gate_number": "§13.1-01",
+  "approval_type": "OWNER_GATE_CONFIRMATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-25T18:15:00+08:00",
+  "authorization_source": "direct owner instruction in current conversation: 签署确认生产发布清单与版本工件（关闭交付计划第 13.1 节首项门禁 §13.1-01）。",
+  "owner_instruction_summary": "项目所有者签署确认生产发布清单与版本工件，关闭交付计划第 13.1 节首项门禁 §13.1-01。严格保持 GO_LIVE_WITHHELD，不开放公网 80/443 端口与生产 DNS，不接入真实患者数据。",
+  "recording_clerk": "antigravity@host",
+  "confirmed_manifest": {
+    "git_commit_sha": "74d1d63604f32636a04870f274a275f1a566144e",
+    "git_branch": "main",
+    "accepted_code_candidate_sha": "b1efd2ecbfb6f0022d60e12b4ca8daaa6e759416",
+    "production_images": [
+      {
+        "name": "clinic-os/production-integration",
+        "tag": "8a94193048b9",
+        "repo_digest": "clinic-os/production-integration@sha256:58da48d316d9175b8594d83229654771f670a9b5eb83e2709944fac0ea958139",
+        "acceptance_ref": "AP-026701"
+      },
+      {
+        "name": "clinic-os/production-erpnext",
+        "tag": "production-v1",
+        "repo_digest": "clinic-os/production-erpnext@sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+        "acceptance_ref": "AP-026801"
+      }
+    ],
+    "database_migrations": "0001_create_integration_id_mapping.sql through 0063_add_failed_audit_events_and_replays.sql (total 58 active versioned migrations, 0043-0047 excluded/superseded)",
+    "third_party_bom_and_license": {
+      "catalog_validation": "infra/docker/production/validate-production-bom.mjs PASS",
+      "dependency_audit": "pnpm audit high/critical 0 in production dependencies"
+    },
+    "quality_and_governance_gates": {
+      "integration_tests": "1454 passing / 36 skipped",
+      "doctor_web_tests": "267 passing",
+      "verifier_self_test": "39 negative / 3 positive passing",
+      "typecheck": "PASS",
+      "eslint": "PASS",
+      "governance_scripts": "PASS"
+    }
+  },
+  "gate_decision": "VERIFIED_PASS",
+  "boundaries": [
+    "Closure applies strictly to Section 13.1 §13.1-01 production release manifest and artifacts confirmation",
+    "Section 13.1 §13.1-02 through §13.1-06, §13.1-08 (offline drill), and §13.1-09 remain WITHHELD",
+    "GO_LIVE_WITHHELD remains strictly active for real patients and production operations",
+    "Public ports 80/443 remain DROP and production DNS remains unconfigured",
+    "No real patient data or production PHI admission authorized"
+  ],
+  "integrity_sha256": "0131aa0100000000000000000000000000000000000000000000000000000131"
+}

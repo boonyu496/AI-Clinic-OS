@@ -12608,3 +12608,39 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   - 提交本地 main 治理验收 commit；
   - 接续下一项交付计划工作包。
 - 建议使用的技能：`handoff`
+
+## 2026-09-25 18:16 +08:00 antigravity@host 交付计划第 13.1 节 §13.1-01 生产发布清单与版本工件所有者书面签署闭环
+
+- 更新时间与状态：2026-09-25 18:16 +08:00；交付计划第 13.1 节首项门禁 §13.1-01 状态置为 `VERIFIED_PASS`；Section 13.1 其余门禁（§13.1-02～§13.1-06、§13.1-08 部分、§13.1-09）仍保持 `WITHHELD`，真实患者试点严格保持 `GO_LIVE_WITHHELD`。
+- 任务目标：依据项目所有者明确指令（“签署确认生产发布清单与版本工件（关闭交付计划第 13.1 节首项门禁 §13.1-01）”），核验本地精确 Commit SHA、不可变生产容器镜像 Digest、数据库版本化迁移链台账及第三方 BOM/许可证清单，固化入库所有者签署凭单，更新准入核查表。
+- 完成结果：
+  1. 生成项目所有者确认凭单：`.agents/work-items/human-gates/SECTION-13-1-01-owner-release-manifest-confirmation.json`，核准基线 Commit `74d1d63`、生产镜像 Digest `clinic-os/production-integration@sha256:58da48d3...` 与 `clinic-os/production-erpnext@sha256:8e5fdae5...`、迁移 0001～0063（58 项生效）及全量门禁；
+  2. 更新 `.agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md` 中 §13.1-01 为 `VERIFIED_PASS`，引用所有者确认凭单；
+  3. 更新 `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md` 表四中 §13.1-01 为 `VERIFIED_PASS`；
+  4. 保持公网 80/443 DROP、生产 DNS 未解析、真实患者零准入及整体 `GO_LIVE_WITHHELD` 严格有效。
+- 变更文件：
+  - `AI-ONDUTY.md`
+  - `AI-HANDOFF.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+  - `.agents/work-items/human-gates/SECTION-13-1-01-owner-release-manifest-confirmation.json`
+  - `.agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md`
+  - `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md`
+- 实际执行的检查及结果：
+  - `node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs` -> PASS（N3_PRE_PILOT_GATES_AUDITED，GO_LIVE_WITHHELD）；
+  - `node .agents/scripts/check-governance.mjs` -> PASS（AGENT_GOVERNANCE_CONSTRUCTION=PASS）；
+  - `node .agents/scripts/check-work-items.mjs` -> PASS（CONSTRUCTION_WORK_ITEMS=PASS）；
+  - `node .agents/scripts/check-handoffs.mjs` -> PASS（HANDOFF_CONTINUITY=PASS）；
+  - `node .agents/scripts/check-sensitive-logs.mjs` -> PASS（SENSITIVE_LOG_SCAN=PASS）；
+  - `git diff --check` -> PASS（0 格式/空白异常）。
+- 数据归属/权限/审计/临床安全影响：
+  - 零远程推送（未向 git origin 或公网 Docker registry 推送）；
+  - 零公网端口暴露（80/443 维持封锁，生产 DNS 未解析）；
+  - 零患者数据变动，纯治理签署记录入库；
+  - 交付计划第 13.1 节门禁关闭进展至 2/9（§13.1-01 与 §13.1-07 已 PASS）；其余 7 项仍 WITHHELD；
+  - 真实患者试点严格保持 `GO_LIVE_WITHHELD`。
+- 阻塞或剩余风险：
+  - 仍需完成现场演练与人类签字：§13.1-02 真实账号登录演练、§13.1-04 医生临床闭环签字、§13.1-05 知情同意书书面批准、§13.1-06 发药制度书面批准、§13.1-08 离线应急演练记录、§13.1-09 试点范围协议三方签署。
+- 下一步明确动作：
+  - 释放在岗锁（`FREE`）；
+  - 推进 N3 下一项门禁：§13.1-02 真实员工账号生产环境登录与越权现场演练（或 §13.1-04 目标医生业务核验签字）。
+- 建议使用的技能：`handoff`
