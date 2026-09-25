@@ -312,6 +312,20 @@ class FakeTransport implements MedplumTransport {
     return created;
   }
 
+  async conditionalCreateMedicationRequest(
+    request: MedicationRequest,
+    query: string,
+  ): Promise<IdentifiedMedicationRequest> {
+    const identifier = new URLSearchParams(query).get("identifier");
+    const [system, value] = identifier?.split("|") ?? [];
+    const existing = this.medicationRequests.find((item) =>
+      item.identifier?.some(
+        (candidate) => candidate.system === system && candidate.value === value,
+      ),
+    );
+    return existing ?? this.createMedicationRequest(request);
+  }
+
   async searchMedicationDispenses(): Promise<IdentifiedMedicationDispense[]> {
     return this.medicationDispenses;
   }
@@ -2775,5 +2789,83 @@ describe("Medplum clinical gateway", () => {
       });
       expect(notFound).toBeUndefined();
     });
+  });
+});
+
+describe("formal MedicationRequest recovery", () => {
+  const line = (drugCode: string, lineId: string) => ({
+    lineId,
+    catalogItemId: "00000000-0000-4000-8000-000000000001",
+    drugCode,
+    drugDisplayName: drugCode,
+    allergenCodes: [],
+    doseAmount: "1",
+    doseUnit: "mg" as const,
+    doseUnitLabel: "mg",
+    route: "oral" as const,
+    routeLabel: "口服",
+    frequency: "once" as const,
+    frequencyLabel: "每日一次",
+    durationDays: "1",
+    totalQuantity: "1",
+    dispensingUnit: "tablet" as const,
+    dispensingUnitLabel: "片",
+  });
+  const input = (lines: ReturnType<typeof line>[]) => ({
+    context,
+    encounterId: "encounter-1",
+    patientId: "patient-1",
+    authorId: "doctor-1",
+    lines,
+    idempotencyReference: "rx-recovery-key",
+  });
+
+  it("resumes a partially created two-line prescription before reporting success", async () => {
+    const transport = new FakeTransport();
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+    const originalCreate = transport.createMedicationRequest.bind(transport);
+    let calls = 0;
+    transport.createMedicationRequest = async (request) => {
+      calls += 1;
+      if (calls === 2) throw new Error("second line temporarily unavailable");
+      return originalCreate(request);
+    };
+    const command = input([line("DRUG-A", "a"), line("DRUG-B", "b")]);
+    await expect(
+      gateway.syncFormalMedicationRequest(command),
+    ).rejects.toBeDefined();
+    transport.createMedicationRequest = originalCreate;
+
+    const result = await gateway.syncFormalMedicationRequest(command);
+    expect(result.medicationRequestIds).toHaveLength(2);
+    expect(transport.medicationRequests).toHaveLength(2);
+  });
+
+  it("rejects a changed drug under the same formal prescription key", async () => {
+    const transport = new FakeTransport();
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+    await gateway.syncFormalMedicationRequest(input([line("DRUG-A", "a")]));
+    await expect(
+      gateway.syncFormalMedicationRequest(input([line("DRUG-B", "a")])),
+    ).rejects.toMatchObject<AppError>({ code: "IDEMPOTENCY_KEY_REUSED" });
+    expect(transport.medicationRequests).toHaveLength(1);
+  });
+
+  it("creates one formal request when identical operations race", async () => {
+    const transport = new FakeTransport();
+    const originalSearch = transport.searchMedicationRequests.bind(transport);
+    let searches = 0;
+    transport.searchMedicationRequests = async (query) => {
+      searches += 1;
+      return searches <= 2 ? [] : originalSearch(query);
+    };
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+    const command = input([line("DRUG-A", "a")]);
+    const [first, second] = await Promise.all([
+      gateway.syncFormalMedicationRequest(command),
+      gateway.syncFormalMedicationRequest(command),
+    ]);
+    expect(first.medicationRequestIds).toEqual(second.medicationRequestIds);
+    expect(transport.medicationRequests).toHaveLength(1);
   });
 });

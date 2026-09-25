@@ -738,18 +738,55 @@ export function registerPrescriptionRoutes(
       operationId,
     });
     try {
-      const medicationRequestIds = syncFormalMedicationRequest
-        ? (
-            await syncFormalMedicationRequest({
-              context,
-              encounterId: encounter.id,
-              patientId: encounter.patientId,
-              authorId: principal.id,
-              lines: existing.lines,
-              idempotencyReference: key,
-            })
-          ).medicationRequestIds
-        : (existing.medicationRequestIds ?? []);
+      if (!signedReplay) {
+        const reserveSign = requireConfigured(
+          repository.reserveSign?.bind(repository),
+          "PRESCRIPTION_SIGN_INTENT_UNCONFIGURED",
+          "正式处方签署预留尚未配置。",
+        );
+        await reserveSign({
+          context,
+          encounterId: encounter.id,
+          patientId: encounter.patientId,
+          actorId: principal.id,
+          idempotencyKey: key,
+          expectedVersion: existing.version,
+          expectedContentHash: existing.provenance.contentHash,
+          expectedSafetyResultHash: existing.boundSafety?.resultHash,
+          expectedSafetySnapshotHash: existing.boundSafety?.snapshotHash,
+          sign,
+          correlationId: request.id,
+        });
+      }
+      const current = signedReplay
+        ? existing
+        : await repository.findDraft({
+            context,
+            encounterId: encounter.id,
+            patientId: encounter.patientId,
+          });
+      if (!current) {
+        throw new AppError(
+          409,
+          "PRESCRIPTION_DRAFT_NOT_FOUND",
+          "签署预留后处方草稿不可用。",
+          false,
+        );
+      }
+      const replayed = current.status === "SIGNED";
+      const medicationRequestIds =
+        !replayed && syncFormalMedicationRequest
+          ? (
+              await syncFormalMedicationRequest({
+                context,
+                encounterId: encounter.id,
+                patientId: encounter.patientId,
+                authorId: principal.id,
+                lines: current.lines,
+                idempotencyReference: key,
+              })
+            ).medicationRequestIds
+          : (current.medicationRequestIds ?? []);
       const signed = await repository.signDraft({
         context,
         encounterId: encounter.id,
@@ -776,7 +813,7 @@ export function registerPrescriptionRoutes(
         operationId,
       });
       return {
-        data: { prescription: signed, replayed: signedReplay },
+        data: { prescription: signed, replayed },
         correlationId: request.id,
       };
     } catch (error) {

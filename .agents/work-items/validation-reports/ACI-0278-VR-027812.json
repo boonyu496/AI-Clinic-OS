@@ -1,0 +1,91 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027812",
+  "work_item_id": "ACI-0278",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "f384115168e34d471f48cb65704c652599a6db95",
+  "parent_commit": "180a47e0a6c2ff404de4b7144f78568d077afcbb",
+  "commands": [
+    "git rev-parse HEAD and parent; git status --porcelain=v1; git diff --check parent..HEAD; compare changed paths",
+    "Recompute WorkItem and AgentOutput compact JSON self-hashes and 4 evidence reference integrity hashes",
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm --filter @ai-clinic/integration test src/database/clinical-record-audit-repository.test.ts src/database/encounter-note-repository.test.ts src/database/prescription-draft-repository.test.ts",
+    "node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs --self-test",
+    "node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs --verify-raw-receipts",
+    "corepack pnpm validate:agent-governance; validate:work-items; validate:handoffs; scan:sensitive-logs",
+    "corepack pnpm verify"
+  ],
+  "results": [
+    {
+      "command": "Exact SHA, parent, detached clean worktree, diff check, and changed paths",
+      "status": "PASS",
+      "detail": "18/18 paths match AgentOutput.changed_paths"
+    },
+    {
+      "command": "WorkItem and AgentOutput self-hashes and evidence reference integrity",
+      "status": "PASS",
+      "detail": "2/2 self-hashes and 4/4 evidence hashes match"
+    },
+    {
+      "command": "corepack pnpm install --frozen-lockfile",
+      "status": "PASS",
+      "detail": "267 packages installed"
+    },
+    {
+      "command": "Targeted repository and audit unit tests (3 files)",
+      "status": "PASS",
+      "detail": "26 targeted tests pass: same-operation success reuse, cross-actor rejection, acknowledgment change rejection, audit failure fail-closed"
+    },
+    {
+      "command": "Dual-host verifier self-test",
+      "status": "PASS",
+      "detail": "36 negative probes and 3 positive probes pass; SYNTHETIC_TEST_ONLY"
+    },
+    {
+      "command": "Frozen raw receipts verification",
+      "status": "PASS",
+      "detail": "Expected fail-closed exit 1; FAIL_RAW_RECEIPTS_INVALID with 9 mismatch reasons"
+    },
+    {
+      "command": "Governance, work-item, handoff, and sensitive log checks",
+      "status": "PASS",
+      "detail": "All governance checks passed without warnings"
+    },
+    {
+      "command": "Full corepack pnpm verify (17 checks)",
+      "status": "PASS",
+      "detail": "Integration 1448 passed/36 skipped, Doctor Web 267 passed; typecheck, lint, prettier, build, security, drills pass"
+    }
+  ],
+  "coverage": [
+    "Exact candidate and parent in clean detached worktree",
+    "Audit deduplication and same-operation terminal success reuse",
+    "Note confirm and prescription sign replay actor/acknowledgment binding",
+    "Verifier 5-operation replay strict semantics and 36 adversarial probes",
+    "Frozen historical receipt preservation and fail-closed validation",
+    "Full repository verification and Section 13.1-03 WITHHELD enforcement"
+  ],
+  "unverified_items": [
+    "Dual-host live deployment of candidate commit f384115168e34d471f48cb65704c652599a6db95",
+    "Fresh live 5/5 HTTP 200 replay receipts and per-operation readback data on real test hosts",
+    "Human gate acceptance of §13.1-03 by project_owner@ai-clinic-os"
+  ],
+  "conclusion": "CONDITIONAL_PASS",
+  "scope_limit": "Software remediation only (VR-027811 F1/F2); dual-host live replay pending separate authorization; ACI-0278 remains AWAITING_VALIDATION and Section 13.1-03 WITHHELD",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027812.md",
+      "integrity_sha256": "8d792cefa9ea66cd71257f4960e874d2419cc3f259f442c76dc1c05b46b8ea15"
+    }
+  ],
+  "integrity_sha256": "10fdb3888aa918b2a70a0e4d9ba01eac56e12819ecf61837bdba2f2d674fd401"
+}

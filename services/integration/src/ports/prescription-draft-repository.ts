@@ -45,6 +45,20 @@ export interface SignPrescriptionDraftInput {
   correlationId: string;
 }
 
+export interface ReservePrescriptionSignInput {
+  context: RequestContext;
+  encounterId: string;
+  patientId: string;
+  actorId: string;
+  idempotencyKey: string;
+  expectedVersion: number;
+  expectedContentHash: string;
+  expectedSafetyResultHash?: string | undefined;
+  expectedSafetySnapshotHash?: string | undefined;
+  sign: PrescriptionSignInput;
+  correlationId: string;
+}
+
 export interface DeclinePrescriptionDraftInput {
   context: RequestContext;
   encounterId: string;
@@ -61,6 +75,8 @@ export interface PrescriptionDraftRepository {
   ): Promise<PrescriptionDraft | undefined>;
   saveDraft(input: SavePrescriptionDraftInput): Promise<PrescriptionDraft>;
   bindSafety(input: BindPrescriptionSafetyInput): Promise<PrescriptionDraft>;
+  /** Required before any external formal prescription write. */
+  reserveSign?(input: ReservePrescriptionSignInput): Promise<void>;
   signDraft(input: SignPrescriptionDraftInput): Promise<PrescriptionDraft>;
   declineDraft(
     input: DeclinePrescriptionDraftInput,

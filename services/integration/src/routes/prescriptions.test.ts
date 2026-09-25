@@ -126,6 +126,7 @@ function repository(
     findDraft: vi.fn().mockResolvedValue(current),
     saveDraft: vi.fn().mockResolvedValue(current),
     bindSafety: vi.fn().mockResolvedValue(current),
+    reserveSign: vi.fn().mockResolvedValue(undefined),
     signDraft: vi.fn().mockResolvedValue(draft({ status: "SIGNED" })),
     declineDraft: vi.fn().mockResolvedValue(draft({ status: "DECLINED" })),
     ...overrides,
@@ -669,6 +670,7 @@ describe("prescription draft and sign API", () => {
     const repo = repository({
       findDraft: vi
         .fn()
+        .mockResolvedValueOnce(draft({ boundSafety: passedSafety() }))
         .mockResolvedValueOnce(draft({ boundSafety: passedSafety() }))
         .mockResolvedValueOnce(signed),
       signDraft: vi.fn().mockResolvedValue(signed),
