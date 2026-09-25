@@ -3,13 +3,13 @@
 - **工单编号**：`ACI-0278`
 - **对应门禁**：交付计划第 13.1 节门禁 **§13.1-03**（`Medplum 与 ERPNext/Marley 使用合成数据完成真实认证、contract、集成、幂等、失败和对账验证`）
 - **执行时段**：2026-09-25 11:16–11:35 +08:00（UTC 2026-09-25T03:16:00–03:35:00）
-- **执行主体**：`antigravity@host`（经用户授权连接北京测试双机，完成候选 `952600ae2a6ac7d1f468ca2aef07ec81a1faba47` 代码构建、数据库迁移 `0062` 与 `0063` 应用、容器重启验证、Round 13 真实端到端合成闭环执行与 5/5 同键幂等回放回执采集）
-- **独立复核**：待由非实施者独立 AI（如 `codex@host` 或 `cursor@host`）执行第十四轮独立复核（`VR-027814`）。实施主体与复核主体严格物理分离。
+- **执行主体**：`antigravity@host`（经用户授权连接北京测试双机，编译候选 `952600ae2a6ac7d1f468ca2aef07ec81a1faba47` 并将 `/app/dist` 放入已有容器可写层，应用数据库迁移 `0062` 与 `0063`，重启容器验证，执行 Round 13 合成闭环与 5/5 同键回放回执采集）
+- **独立复核**：`cursor@host` 的 `VR-027814` 判定 `FAIL / REQUEST_CHANGES`；本次更正镜像身份后仍须由非实施者复核。实施者不得自验收。
 - **运行拓扑**：北京双机过渡拓扑
   - 临床机（CVM `82.156.85.60`）：Docker 容器 `clinic-os-production-clinical-integration-1`、`medplum-server`、`dex`、Postgres、Redis，宿主 autossh `clinic-erp-tunnel.service`（监听 `127.0.0.1:8104` 及容器网桥 `172.18.0.1:8104`）
   - 经营机（轻量 `154.8.237.187`）：Docker 容器 `clinic-os-production-operations-erpnext-frontend-1`、`backend`、`mariadb-1`、Redis（回环监听 `127.0.0.1:8104`，站点 `erp.internal`）
-- **运行镜像 OCI 明确绑定**：
-  - 临床机 Integration：`clinic-os/production-integration:952600a@sha256:58da48d316d9175b8594d83229654771f670a9b5eb83e2709944fac0ea958139`（Git commit revision `952600ae2a6ac7d1f468ca2aef07ec81a1faba47`，含 F1–F6/G1 返修与迁移 `0062_prescription_sign_intent.sql`、`0063_prescription_audit_failed_retries.sql`）
+- **实际基础镜像与运行代码身份**：
+  - 临床机 Integration 基础镜像：`clinic-os/production-integration:8a94193048b9@sha256:58da48d316d9175b8594d83229654771f670a9b5eb83e2709944fac0ea958139`，构建提交 `8a94193048b9266bba3642a000167c147923b974`（ACI-0267）。容器启动于 `2026-09-25T03:19:32.676260491Z`；`/app/dist` 是该容器的可写层覆盖。独立复核只确认四个运行编译文件字节与本地候选 dist 一致，其 SHA-256 记录于 `manifest.json`。上述镜像摘要**不能证明** `952600ae` 候选代码的镜像构建来源。
   - 经营机 ERPNext：`clinic-os/production-erpnext-marley:60ee5e637adf@sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54`（Git commit revision `60ee5e637adfff40fa403b32b14ad47c7767727c`）
 - **当前工程核验结论**：**`AWAITING_VALIDATION`**。Round 13 现场采集 12 份原始回执与清单，离线验证器对当前回执判定 `SYNTHETIC_RAW_RECEIPTS_CONSISTENT`，自检 39 项负例与 3 项正例全通；5 笔同键回放均为 HTTP 200 `replayed: true`。历史失败回执分别冻结在 `ACI-0278-historical-run01`（剂量模糊与欠款字段缺失）与 `ACI-0278-historical-run02`（Round 11 历史 503 回放），验证器断言历史原件必须失败关闭。
 - **生产准入判定**：**`GO_LIVE_WITHHELD` 严格维持不变**（严禁进入真实患者试点，§13.1-03 维持 `UNVERIFIED_REAL_INTEGRATION / WITHHELD` 直至独立复核与项目负责人批准）。

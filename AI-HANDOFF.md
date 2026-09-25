@@ -12556,3 +12556,11 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   - 释放在岗锁（`FREE`）；
   - 由非实施者独立 AI（如 `codex@host` 或 `cursor@host`）执行第十四轮独立复核（VR-027814）。
 
+## 2026-09-25 13:12 +08:00 codex@host ACI-0278 VR-027814 返修
+
+- 更新时间与状态：2026-09-25 13:12 +08:00；ACI-0278 AWAITING_VALIDATION，§13.1-03 UNVERIFIED_REAL_INTEGRATION / WITHHELD，试点 GO_LIVE_WITHHELD。
+- 目标：按 VR-027814 更正运行身份及治理声明，保留合成回执与全部业务数据。
+- 结果与变更文件：隔离分支修正 manifest、主证据、WorkItem、AgentOutput 及本交接；基础镜像为 ACI-0267，/app/dist 为容器可写层覆盖。
+- 实际检查：离线验证器 39 负例/3 正例通过，当前回执本地一致但 sourceVerification=UNVERIFIED；治理哈希与差分在冻结提交前复核。未重放闭环、重新部署、推送或合入。
+- 数据归属/权限/审计/临床安全：未修改业务代码、权限、审计或患者数据；现场只读结果沿用 VR-027814，不提升门禁。
+- 剩余风险与下一步：镜像摘要不证明候选代码构建来源；由非实施者在干净 detached worktree 复核新 exact SHA。建议技能：独立复核规程、karpathy-guidelines。

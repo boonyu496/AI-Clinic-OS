@@ -11,12 +11,25 @@
   },
   "runningImages": {
     "clinicalIntegration": {
-      "image": "clinic-os/production-integration:952600a",
+      "image": "clinic-os/production-integration:8a94193048b9",
       "digest": "sha256:58da48d316d9175b8594d83229654771f670a9b5eb83e2709944fac0ea958139",
-      "gitRevision": "952600ae2a6ac7d1f468ca2aef07ec81a1faba47"
+      "gitRevision": "8a94193048b9266bba3642a000167c147923b974",
+      "containerStartedAt": "2026-09-25T03:19:32.676260491Z",
+      "runtimeCode": {
+        "delivery": "container_writable_layer_overlay",
+        "path": "/app/dist",
+        "sourceCandidateRevision": "952600ae2a6ac7d1f468ca2aef07ec81a1faba47",
+        "provenanceLimit": "The digest identifies the ACI-0267 base image; the four compiled files below were observed in the writable container layer and matched local candidate dist. The digest does not attest a build of sourceCandidateRevision.",
+        "verifiedCompiledFileSha256": {
+          "prescription-draft-repository.js": "ad03c86a2b832993a85a781d8175b78cebc73810935d7183da4ee1621646940b",
+          "clinical-record-audit-repository.js": "643915dcec26e003038d2177ec14c09b048517224bc480d8b7390bda3e7c56bc",
+          "medplum-clinical-gateway.js": "35aac9c949af9c0f1ba33b323ed5d2c001bd37b2f6df35cbd5ef7097a8ff5692",
+          "prescriptions.js": "18456587effae99c4897a2a72da3b28882ad653f99de93020d83df2ba32f8476"
+        }
+      }
     },
     "operationsErpNext": {
-      "image": "clinic-os/production-erpnext:60ee5e63",
+      "image": "clinic-os/production-erpnext-marley:60ee5e637adf",
       "digest": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
       "gitRevision": "60ee5e637adfff40fa403b32b14ad47c7767727c"
     }

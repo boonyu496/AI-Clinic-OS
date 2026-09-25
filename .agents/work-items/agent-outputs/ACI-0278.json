@@ -44,7 +44,7 @@
     {
       "kind": "evidence_receipt",
       "uri": "repo://.agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
-      "integrity_sha256": "2602d7fdfe53b619e058c585960a460278216104fb1ffe95c49faa5a004f7b68"
+      "integrity_sha256": "89c738da7f4cdf3b9054f5eb3aa6806f5ae37aa8ec7372d5357d7e6d3ad68ae8"
     }
   ],
   "approval_plan": {
@@ -62,7 +62,7 @@
       }
     ]
   },
-  "summary": "antigravity@host deployed candidate 952600a (F1-F6/G1 remediations + migrations 0062 & 0063) to Beijing clinical host 82.156.85.60, executed Round 13 closed loop and captured 5/5 HTTP 200 replay receipts while active. Delta +1/+1/+1/-1/-1/0 with zero negative stock. Preserved historical 503 replays in ACI-0278-historical-run02 (asserted fail-closed in 39 negative self-test probes). Verifier --verify-raw-receipts outputs SYNTHETIC_RAW_RECEIPTS_CONSISTENT. ACI-0278 remains AWAITING_VALIDATION; Section 13.1-03 and pilot remain WITHHELD. Awaiting independent AI review (VR-027814).",
+  "summary": "VR-027814 found that the clinical OCI digest identifies ACI-0267 base image 8a94193048b9; candidate 952600ae compiled dist was overlaid in the running container writable layer and the four audited compiled files matched local dist. The digest is not candidate image-build provenance. Round 13 synthetic records, 5/5 HTTP 200 replays and accounting readbacks remain archived without replay or redeployment. Receipt verifier reports local consistency only (sourceVerification=UNVERIFIED). ACI-0278 remains AWAITING_VALIDATION; Section 13.1-03 and pilot remain WITHHELD. Awaiting independent non-implementer rereview.",
   "deliverables": [
     {
       "path": ".agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
@@ -88,61 +88,10 @@
   "changed_paths": [
     ".agents/work-items/ACI-0278.json",
     ".agents/work-items/agent-outputs/ACI-0278.json",
-    ".agents/work-items/evidence/ACI-0278-F1-F6-remediation.md",
-    ".agents/work-items/evidence/ACI-0278-VR-027811-remediation.md",
-    ".agents/work-items/evidence/ACI-0278-comprehensive-recheck-20260925.md",
-    ".agents/work-items/evidence/ACI-0278-comprehensive-remediation-plan.md",
     ".agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278-historical-run02/01-medplum-encounter.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278-historical-run02/02-medplum-medication-request.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278-historical-run02/03-medplum-medication-dispense.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278-historical-run02/04-erpnext-sales-invoice.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278-historical-run02/05-erpnext-payment-entry.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278-historical-run02/06-erpnext-stock-entry.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278-historical-run02/07-watermark-reconciliation.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278-historical-run02/08-failure-probe-over-deduction-blocked.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278-historical-run02/09-failure-probe-forged-batch-blocked.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278-historical-run02/10-idempotency-replay-summary.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278-historical-run02/integration-postgres-records.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278-historical-run02/manifest.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278-historical-run02/medplum-document-reference.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/01-medplum-encounter.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/02-medplum-medication-request.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/03-medplum-medication-dispense.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/04-erpnext-sales-invoice.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/05-erpnext-payment-entry.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/06-erpnext-stock-entry.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/07-watermark-reconciliation.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/08-failure-probe-over-deduction-blocked.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/09-failure-probe-forged-batch-blocked.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/10-idempotency-replay-summary.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/integration-postgres-records.json",
     ".agents/work-items/evidence/raw-receipts/ACI-0278/manifest.json",
-    ".agents/work-items/evidence/raw-receipts/ACI-0278/medplum-document-reference.json",
     ".agents/work-items/handoffs/ACI-0278.md",
-    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
-    ".agents/work-items/validation-reports/ACI-0278-VR-027811.json",
-    ".agents/work-items/validation-reports/ACI-0278-VR-027811.md",
-    ".agents/work-items/validation-reports/ACI-0278-VR-027812.json",
-    ".agents/work-items/validation-reports/ACI-0278-VR-027812.md",
-    "AI-HANDOFF.md",
-    "docs/05-INTEGRATION-CONTRACT.md",
-    "docs/10-AUDIT-SPEC.md",
-    "infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs",
-    "services/integration/migrations/0062_prescription_sign_intent.sql",
-    "services/integration/migrations/0063_prescription_audit_failed_retries.sql",
-    "services/integration/src/adapters/medplum/medplum-clinical-gateway.test.ts",
-    "services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
-    "services/integration/src/database/clinical-record-audit-repository.test.ts",
-    "services/integration/src/database/clinical-record-audit-repository.ts",
-    "services/integration/src/database/encounter-note-repository.test.ts",
-    "services/integration/src/database/encounter-note-repository.ts",
-    "services/integration/src/database/prescription-draft-repository.test.ts",
-    "services/integration/src/database/prescription-draft-repository.ts",
-    "services/integration/src/ports/prescription-draft-repository.ts",
-    "services/integration/src/routes/prescriptions.test.ts",
-    "services/integration/src/routes/prescriptions.ts",
-    "services/integration/src/testing/aci0243-synthetic-closed-loop.test.ts"
+    "AI-HANDOFF.md"
   ],
-  "integrity_sha256": "ff39bdf2c036d062dee21b44335f8ac151aa7dc0b51e03877fc34a1b779ccbf1"
+  "integrity_sha256": "81c42095ba3636efcdbed2822a8c263a99ceca8335e0e28620c4a6733aa2d5a1"
 }
