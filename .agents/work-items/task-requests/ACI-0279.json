@@ -1,0 +1,64 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0279a001-2026-4279-a279-000000000001",
+  "work_item_id": "ACI-0279",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "iam-audit",
+  "correlation_id": "0279a001-2026-4279-a279-000000000002",
+  "causation_id": "0279a001-2026-4279-a279-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0279-owner-execution-authorization.json",
+        "integrity_sha256": "f67f42d772a6ed93c7be7a1e7f12893e177bae3b12a68bc3c6b9e537b813d6d6",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized §13.1-02 production IAM/MFA, role qualification, scope, session revocation, and privilege escalation E2E verification suite."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "f67f42d772a6ed93c7be7a1e7f12893e177bae3b12a68bc3c6b9e537b813d6d6"
+    }
+  },
+  "evidence": [],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0279-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review"
+        ]
+      }
+    ]
+  },
+  "description": "Establish IAM/MFA, role qualification, scope isolation, session revocation, and privilege escalation E2E verification suite and field walkthrough pack for Section 13.1 gate §13.1-02 while maintaining GO_LIVE_WITHHELD.",
+  "requested_actions": [
+    "Build executable E2E verification suite infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.mjs testing all 5 security boundaries (MFA challenge, doctor qualification, nurse blocked from Rx, cross-tenant rejection, session revocation fail-closed)",
+    "Update docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md with §13.1-02 field walkthrough and sign-off procedure",
+    "Run verification suite and governance check scripts",
+    "Record verified evidence in .agents/work-items/evidence/ACI-0279-iam-mfa-scope-e2e.md",
+    "Stop at AWAITING_VALIDATION for independent review"
+  ],
+  "forbidden_actions": [
+    "No committing real staff passwords, TOTP seeds, or private keys into git repository",
+    "No admitting real patients or using production PHI",
+    "No opening public ports 80/443 or modifying production DNS",
+    "No pushing to git origin or modifying production databases",
+    "No claiming PRODUCTION-READY or lifting GO_LIVE_WITHHELD",
+    "No implementer self-acceptance",
+    "No signing Section 13.1 or 13.2 pilot approvals on behalf of human clinic staff"
+  ],
+  "integrity_sha256": "0279aa0100000000000000000000000000000000000000000000000000000279"
+}

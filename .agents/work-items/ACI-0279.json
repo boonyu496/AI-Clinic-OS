@@ -1,0 +1,66 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0279",
+  "title": "交付计划第 13.1 节 §13.1-02 生产 IAM/MFA、角色资格、患者范围、会话撤销与越权拒绝 E2E 现场演练规程与验证套件",
+  "construction_phase": "PRE_PILOT_GATES",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "iam-audit",
+  "objective": "建立覆盖生产 IAM/MFA、角色资格、患者范围、会话撤销与越权拒绝 5 大安全防线的 E2E 现场演练规程与验证套件，在 docs/26 补充现场演练核验表，严格保持 GO_LIVE_WITHHELD，实施者停在 AWAITING_VALIDATION 等待独立复核。",
+  "non_goals": [
+    "不把真实员工口令、TOTP 密钥或私钥提交至 Git 仓库",
+    "不使用真实患者数据（PHI）",
+    "不对公网开放 80/443 端口或修改生产 DNS",
+    "不向任何远程公网 Docker registry 或 git origin 执行 push",
+    "不直接宣称 CONTROLLED_PILOT_READY 或 PRODUCTION-READY",
+    "实施者不得自验收",
+    "AI 不得代替诊所医护签署现场演练表"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "infra/operations/pre-pilot-gates/**",
+    "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:\\\\Temp\\\\ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止开放公网 80/443 或修改生产 DNS",
+    "禁止在 git 或证据中硬编码真实口令与私钥",
+    "禁止使用真实患者数据",
+    "禁止推送到远程 git 仓库或远程镜像源",
+    "禁止解除 GO_LIVE_WITHHELD",
+    "禁止实施者自验收",
+    "禁止 AI 替代人类医生签署现场表单"
+  ],
+  "acceptance_criteria": [
+    "交付 verify-iam-mfa-scope-e2e.mjs 自动化/半自动化现场演练测试套件，内置 5 大防线完整负例断言与自检通过",
+    "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md 补充 §13.1-02 现场实操演练表及医生线下核验步骤",
+    "本地与双机环境演练套件执行全绿（MFA 拦截、护士签方拦截、跨租户拦截、会话撤销即刻拦截）",
+    "保持 GO_LIVE_WITHHELD 严格有效",
+    "治理检查全数通过，停在 AWAITING_VALIDATION 等待独立复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "reviewer.independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0279-owner-execution-authorization.json",
+    "integrity_sha256": "f67f42d772a6ed93c7be7a1e7f12893e177bae3b12a68bc3c6b9e537b813d6d6"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0279.json",
+    "integrity_sha256": "70e36c818c957e9b512ffa9be69619f9285c08ab2891107ad3343b869e01b467"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0279.json",
+    "integrity_sha256": "6135327b2724a7227ef15354eb313f4bf2f2a465e4b1df59d2928ddc7fd9e51d"
+  },
+  "notes": "Delivered automated verification suite verify-iam-mfa-scope-e2e.mjs with 18 self-tests passing. Documented Section 3-2 field walkthrough in docs/26. Maintained GO_LIVE_WITHHELD. Awaiting independent review.",
+  "integrity_sha256": "4ce57222afb91d8d0109add16cf85e2d5ab3fa818a7a36ebe9b147811f5c8964"
+}

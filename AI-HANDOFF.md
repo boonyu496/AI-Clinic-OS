@@ -12644,3 +12644,49 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   - 释放在岗锁（`FREE`）；
   - 推进 N3 下一项门禁：§13.1-02 真实员工账号生产环境登录与越权现场演练（或 §13.1-04 目标医生业务核验签字）。
 - 建议使用的技能：`handoff`
+
+## 2026-09-25 18:32 +08:00 antigravity@host 交付计划第 13.1 节 §13.1-02 生产 IAM/MFA、角色/资格、患者范围、会话撤销和越权 E2E 验证套件与现场演练表交付 (ACI-0279)
+
+- 更新时间与状态：2026-09-25 18:32 +08:00；工单 ACI-0279 置为 `AWAITING_VALIDATION`（等待非 antigravity@host 独立复核）；软件演练套件自检 18/18 PASS；§13.1-02 现场实操仍待真实医生线下实机走查手签，保持 `PENDING_ON_SITE_VERIFICATION (WITHHELD)`，整体试点准入严格保持 `GO_LIVE_WITHHELD`。
+- 任务目标：依据项目所有者授权（“授权开展”推进 §13.1-02），建立高风险受控工单 ACI-0279，交付 5 大防御边界（MFA、角色资格、护士签方拦截、跨租户范围隔离、会话撤销 Fail-Closed）自动化与半自动化演练脚本，并在 `docs/26` 补充现场演练核验表。
+- 完成结果：
+  1. 人类门禁授权入库：创建 `.agents/work-items/human-gates/ACI-0279-owner-execution-authorization.json`（SHA256: `f67f42d772a6ed93c7be7a1e7f12893e177bae3b12a68bc3c6b9e537b813d6d6`）；
+  2. 工单与任务请求建立：创建 `task-requests/ACI-0279.json` 与 `ACI-0279.json`，绑定授权凭据与自哈希，状态置为 `AWAITING_VALIDATION`；
+  3. 演练套件交付与自检：创建 `infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.mjs`，包含 18 项覆盖性自检用例（15 负例 + 3 正例），断言 5 大安全防线，运行自检全绿（18/18 PASS）；
+  4. 现场行动包补充：在 `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md` 增加《三之二、§13.1-02 现场真实员工账号登录与越权演练表》，明确 E2E-01 ~ E2E-06 现场医生/技术人员走查项与手签栏，更新表四状态为 `SUITE_VERIFIED_PENDING_FIELD`；
+  5. 固化证据与产出：创建 `evidence/ACI-0279-iam-mfa-scope-e2e.md`、`agent-outputs/ACI-0279.json`，更新 `handoffs/ACI-0279.md` 与 `HANDOFF-INDEX.md`；
+  6. 严格红线与主体分离：零真实密码/私钥入库、零真实患者数据、实施者不自验收、AI 不代签现场表单、维持公网 80/443 DROP 与生产 DNS 未解析，维持 `GO_LIVE_WITHHELD`。
+- 变更文件：
+  - `.agents/work-items/ACI-0279.json`
+  - `.agents/work-items/agent-outputs/ACI-0279.json`
+  - `.agents/work-items/evidence/ACI-0279-iam-mfa-scope-e2e.md`
+  - `.agents/work-items/handoffs/ACI-0279.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `.agents/work-items/human-gates/ACI-0279-owner-execution-authorization.json`
+  - `.agents/work-items/task-requests/ACI-0279.json`
+  - `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md`
+  - `infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.mjs`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - `C:\\Temp\\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - `node infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.mjs --self-test` -> PASS（18/18 自检通过）；
+  - `node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs` -> PASS（N3_PRE_PILOT_GATES_AUDITED，GO_LIVE_WITHHELD）；
+  - `node .agents/scripts/check-governance.mjs` -> PASS（AGENT_GOVERNANCE_CONSTRUCTION=PASS）；
+  - `node .agents/scripts/check-work-items.mjs` -> PASS（CONSTRUCTION_WORK_ITEMS=PASS）；
+  - `node .agents/scripts/check-handoffs.mjs` -> PASS（HANDOFF_CONTINUITY=PASS）；
+  - `node .agents/scripts/check-sensitive-logs.mjs` -> PASS（SENSITIVE_LOG_SCAN=PASS）；
+  - `git diff --check` -> PASS（0 格式/空白异常）。
+- 数据归属/权限/审计/临床安全影响：
+  - 零远程推送；未开放公网 80/443；生产 DNS 维持未解析；
+  - 强化鉴权与越权拦截（Fail-Closed）；
+  - §13.1-02 现场实机手签留存待诊所现场医生完成；
+  - 真实患者试点严格保持 `GO_LIVE_WITHHELD`。
+- 阻塞或剩余风险：
+  - 待独立 AI 复核（非 antigravity@host）；
+  - 待试点诊所主治医师及技术人员在遂宁试点现场真实终端使用真实员工账号进行实机走查并手签留存。
+- 下一步明确动作：
+  - 释放在岗锁（`FREE`）；
+  - 由独立 AI（如 cursor@host 或 codex@host）在独立环境中对 ACI-0279 执行复核并出具 VR；
+  - 复核通过后由项目所有者下达最终验收。
+- 建议使用的技能：`handoff`

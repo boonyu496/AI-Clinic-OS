@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0279-SEC131-02-IAM-MFA-SCOPE-E2E-AUTHORIZATION-20260925",
+  "work_item_id": "ACI-0279",
+  "approval_type": "OWNER_EXECUTION_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-25T18:24:30+08:00",
+  "authorization_source": "direct owner instruction in current conversation: 授权开展（推进 §13.1-02 真实员工账号生产环境登录与越权现场演练）",
+  "owner_instruction_summary": "批准开展 ACI-0279：推进交付计划第 13.1 节门禁 §13.1-02 生产 IAM/MFA、角色资格、患者范围、会话撤销与越权拒绝 E2E 现场演练规程与验证套件。建立严格覆盖 5 大安全防线的演练规程与自检套件，并在 docs/26 补充现场实操演练表，严格保持 GO_LIVE_WITHHELD，实施者停在 AWAITING_VALIDATION 等待独立复核。",
+  "recording_clerk": "antigravity@host",
+  "scope": "Establish IAM/MFA, role qualification, scope isolation, session revocation, and privilege escalation E2E verification suite and field walkthrough pack for Section 13.1 gate §13.1-02 while maintaining GO_LIVE_WITHHELD.",
+  "authorized_actions": [
+    "Build executable E2E verification suite infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.mjs testing all 5 security boundaries (MFA challenge, doctor qualification, nurse blocked from Rx, cross-tenant rejection, session revocation fail-closed)",
+    "Update docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md with §13.1-02 field walkthrough and sign-off procedure",
+    "Run verification suite and governance check scripts",
+    "Record verified evidence in .agents/work-items/evidence/ACI-0279-iam-mfa-scope-e2e.md",
+    "Stop at AWAITING_VALIDATION for independent review"
+  ],
+  "not_authorized": [
+    "No committing real staff passwords, TOTP seeds, or private keys into git repository",
+    "No admitting real patients or using production PHI",
+    "No opening public ports 80/443 or modifying production DNS",
+    "No pushing to git origin or modifying production databases",
+    "No claiming PRODUCTION-READY or lifting GO_LIVE_WITHHELD",
+    "No implementer self-acceptance",
+    "No signing Section 13.1 or 13.2 pilot approvals on behalf of human clinic staff"
+  ],
+  "prerequisites": [
+    "ACI-0278 accepted (AP-027801)",
+    "Section 13.1 §13.1-01 confirmed by owner (VERIFIED_PASS)"
+  ],
+  "final_acceptance_gate": "HIGH: stop at AWAITING_VALIDATION for independent review before owner final acceptance."
+}
