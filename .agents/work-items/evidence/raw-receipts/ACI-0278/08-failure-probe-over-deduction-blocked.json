@@ -1,17 +1,17 @@
 {
-  "testScenario": "EXCESSIVE_QUANTITY_DEDUCTION_BLOCKED",
-  "correlationId": "corr-aci0278-live-fe87c871",
-  "timestamp": "2026-09-24T16:57:36.287806+00:00",
-  "encounterId": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
-  "idempotencyKey": "idemp-0278-3cc8f5-fail-excess",
+  "testScenario": "OVER_DEDUCTION_STOCK_BLOCKED",
+  "correlationId": "corr-aci0278-live-9876494a",
+  "timestamp": "2026-09-25T03:32:25.863477+00:00",
+  "encounterId": "1de64cec-2e5e-463b-9397-2680a3e55ec8",
+  "idempotencyKey": "idemp-0278-1f6d38-fail-over",
   "request": {
     "method": "POST",
-    "path": "/v1/encounters/d6b60c30-38fa-4577-a162-ad7b0587efb5/stock-postings",
+    "path": "/v1/encounters/1de64cec-2e5e-463b-9397-2680a3e55ec8/stock-postings",
     "headers": {
       "x-tenant-id": "CLN-PROD-001",
       "x-clinic-id": "CLN-MAIN-001",
-      "x-correlation-id": "corr-aci0278-live-fe87c871",
-      "idempotency-key": "idemp-0278-3cc8f5-fail-excess"
+      "x-correlation-id": "corr-aci0278-live-9876494a",
+      "idempotency-key": "idemp-0278-1f6d38-fail-over"
     },
     "body": {
       "operation": "DEDUCT",
@@ -25,7 +25,7 @@
           "actualBaseQuantity": "99999",
           "fefoAllocationIdentity": {
             "sourceVersion": "erpnext-batch-read-v1",
-            "validUntil": "2026-09-24T17:02:36.006Z",
+            "validUntil": "2026-09-25T03:37:25.571Z",
             "asOfDate": "2026-09-25",
             "batchId": "SYN-BATCH-20260920",
             "batchNumber": "SYN-BATCH-20260920",
@@ -46,7 +46,7 @@
       "error": {
         "code": "QUANTITY_EXCEEDS_REMAINING",
         "message": "本次数量超过可发剩余，不能扣减。",
-        "correlationId": "corr-aci0278-live-fe87c871",
+        "correlationId": "corr-aci0278-live-9876494a",
         "retryable": false
       }
     }
@@ -55,8 +55,8 @@
     "warehouse": "Stores - CLN",
     "itemCode": "SYN-PARACETAMOL",
     "attemptedBatchId": "SYN-BATCH-20260920",
-    "baselineBinQty": 55,
-    "finalBinQty": 55,
+    "baselineBinQty": 53.0,
+    "finalBinQty": 53.0,
     "delta": 0,
     "negativeStockPrevented": true,
     "zeroGarbageRecordsAsserted": true

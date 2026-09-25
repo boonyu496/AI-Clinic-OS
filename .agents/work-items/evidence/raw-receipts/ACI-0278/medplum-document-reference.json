@@ -23,16 +23,16 @@
     }
   ],
   "subject": {
-    "reference": "Patient/fa6e5f84-db61-42dd-9ded-06ae088f1bb5"
+    "reference": "Patient/9ccb9e89-6f05-43bd-9151-191443284fa6"
   },
   "context": {
     "encounter": [
       {
-        "reference": "Encounter/d6b60c30-38fa-4577-a162-ad7b0587efb5"
+        "reference": "Encounter/1de64cec-2e5e-463b-9397-2680a3e55ec8"
       }
     ]
   },
-  "date": "2026-09-24T16:57:35.000Z",
+  "date": "2026-09-25T03:32:24.494Z",
   "description": "SOAP Consultation Note (Revision 0)",
   "content": [
     {
@@ -51,11 +51,11 @@
       },
       {
         "system": "https://ai-clinic.local/fhir/tag/idempotency",
-        "code": "idemp-0278-3cc8f5-note-conf"
+        "code": "idemp-0278-1f6d38-note-conf"
       }
     ],
-    "versionId": "13b2a150-7209-497d-8777-a258a13795f4",
-    "lastUpdated": "2026-09-24T16:57:35.004Z",
+    "versionId": "ebe6d69f-a8eb-4a37-bad5-19334df31fa1",
+    "lastUpdated": "2026-09-25T03:32:24.498Z",
     "author": {
       "reference": "ClientApplication/24c6f1d7-3b8a-4197-b7f9-7b4ae1d654bd",
       "display": "Default Super Admin Client"
@@ -66,9 +66,9 @@
         "reference": "Project/ae8ea9aa-9443-4e72-9b7a-c9e844eba127"
       },
       {
-        "reference": "Patient/fa6e5f84-db61-42dd-9ded-06ae088f1bb5"
+        "reference": "Patient/9ccb9e89-6f05-43bd-9151-191443284fa6"
       }
     ]
   },
-  "id": "5e055fb5-4ef0-497b-8b64-b2bdab1780b4"
+  "id": "d0add09d-20aa-4705-a36e-ec1922708050"
 }

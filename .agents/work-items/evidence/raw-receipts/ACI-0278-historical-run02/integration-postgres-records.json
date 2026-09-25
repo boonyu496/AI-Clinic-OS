@@ -1,0 +1,579 @@
+{
+  "encounter_note_draft": [
+    {
+      "id": "c458a89b-e158-4fea-97e9-6c94f5916ae0",
+      "tenant_id": "CLN-PROD-001",
+      "clinic_id": "CLN-MAIN-001",
+      "encounter_id": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+      "patient_id": "fa6e5f84-db61-42dd-9ded-06ae088f1bb5",
+      "status": "draft",
+      "version": 1,
+      "author_id": "02490000-0000-4000-8000-000000000001",
+      "subjective": "患者诉咽痛伴发热1天，无咳嗽咳痰。",
+      "objective": "体温 37.8℃，咽部充血，双侧扁桃体 I 度肿大，无脓苔。",
+      "assessment": "急性上呼吸道感染",
+      "plan": "对症治疗，多饮水，口服对乙酰氨基酚片。",
+      "content_hash": "dc021ea43ca9b283c5ecf2fa333f76277dc78e2b1a5ff175ba12411ac9605402",
+      "idempotency_key_hash": "95617a03b23eb8fe9b3e88dedd81910722327608fb73e1be3a282c49b5236ef4",
+      "last_correlation_id": "corr-aci0278-live-fe87c871",
+      "created_at": "2026-09-24T16:57:34.960959+00:00",
+      "updated_at": "2026-09-24T16:57:34.983752+00:00",
+      "formal_state": "CLINICIAN_CONFIRMED",
+      "current_revision_no": 0
+    }
+  ],
+  "encounter_note_revision": [
+    {
+      "id": "4e00ba26-3374-4d9c-ac85-79ec9fa9861c",
+      "tenant_id": "CLN-PROD-001",
+      "clinic_id": "CLN-MAIN-001",
+      "encounter_id": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+      "patient_id": "fa6e5f84-db61-42dd-9ded-06ae088f1bb5",
+      "note_id": "c458a89b-e158-4fea-97e9-6c94f5916ae0",
+      "revision_no": 0,
+      "predecessor_revision_id": null,
+      "subjective": "患者诉咽痛伴发热1天，无咳嗽咳痰。",
+      "objective": "体温 37.8℃，咽部充血，双侧扁桃体 I 度肿大，无脓苔。",
+      "assessment": "急性上呼吸道感染",
+      "plan": "对症治疗，多饮水，口服对乙酰氨基酚片。",
+      "content_hash": "dc021ea43ca9b283c5ecf2fa333f76277dc78e2b1a5ff175ba12411ac9605402",
+      "reason_code": null,
+      "reason_detail": null,
+      "confirmed_by": "02490000-0000-4000-8000-000000000001",
+      "idempotency_key_hash": "8a132a0be7b59c3a702168f752ac20c227a82152e362b505ebcf837c7611dc2f",
+      "correlation_id": "corr-aci0278-live-fe87c871",
+      "created_at": "2026-09-24T16:57:34.983752+00:00"
+    }
+  ],
+  "prescription_draft": [
+    {
+      "id": "016f4821-a8e4-416b-a7c1-f8a1134c5f66",
+      "tenant_id": "CLN-PROD-001",
+      "clinic_id": "CLN-MAIN-001",
+      "encounter_id": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+      "patient_id": "fa6e5f84-db61-42dd-9ded-06ae088f1bb5",
+      "status": "SIGNED",
+      "version": 1,
+      "author_id": "02490000-0000-4000-8000-000000000001",
+      "lines_json": [
+        {
+          "route": "oral",
+          "lineId": "line-1",
+          "doseUnit": "mg",
+          "drugCode": "PARACETAMOL",
+          "frequency": "once",
+          "doseAmount": "500",
+          "routeLabel": "口服",
+          "durationDays": "1",
+          "allergenCodes": [],
+          "catalogItemId": "0251a0d0-0000-4000-8251-000000000001",
+          "doseUnitLabel": "毫克",
+          "totalQuantity": "1",
+          "dispensingUnit": "tablet",
+          "frequencyLabel": "一次",
+          "drugDisplayName": "对乙酰氨基酚片 500mg",
+          "dispensingUnitLabel": "片"
+        }
+      ],
+      "content_hash": "c5ce7d6737f03f910de74abd49de0da757b89d1b67bd7270eac0f4eba5645bc1",
+      "source_type": "manual",
+      "original_ai_snapshot_hash": null,
+      "safety_overall_outcome": "ABSTAINED",
+      "safety_content_hash": "c5ce7d6737f03f910de74abd49de0da757b89d1b67bd7270eac0f4eba5645bc1",
+      "safety_result_hash": "bf0df3a44ead75eee5e5ae53f6cb40258216e6e9a2710c250b1955c7409af1f3",
+      "safety_rule_pack_id": "clinic.p0.core",
+      "safety_rule_pack_version": "1",
+      "safety_rule_pack_content_hash": "fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b",
+      "safety_evaluated_at": "2026-09-24T16:57:35.058+00:00",
+      "signed_at": "2026-09-24T16:57:35.214985+00:00",
+      "signed_by": "02490000-0000-4000-8000-000000000001",
+      "medication_request_ids": [
+        "750dd478-7f31-427a-9d8d-bd2a6bbce0b8"
+      ],
+      "decline_reason_code": null,
+      "decline_reason_detail": null,
+      "sign_acknowledgment_code": "SAFETY_INCOMPLETE_ACKNOWLEDGED",
+      "sign_acknowledgment_text": "已知晓规则库未完全覆盖并确认签署",
+      "idempotency_key_hash": "6fb33a41e765d05d6a9b15d34d9c66414c8bf19d0081a271be63ea3f32d25983",
+      "last_correlation_id": "corr-aci0278-live-fe87c871",
+      "created_at": "2026-09-24T16:57:35.035826+00:00",
+      "updated_at": "2026-09-24T16:57:35.214985+00:00",
+      "safety_snapshot_hash": "b3e6377455a99d674d910bb9b6b44b1556a0e0cc84464535cf75ba52b60dcfaf",
+      "safety_snapshot_json": {
+        "ageYears": 34,
+        "families": [
+          {
+            "id": "AGE",
+            "label": "年龄",
+            "detail": "按出生日期 1992-06-20 在 Asia/Shanghai 计算为 34 岁。",
+            "status": "CONFIRMED",
+            "statusLabel": "已确认"
+          },
+          {
+            "id": "ALLERGY",
+            "label": "过敏",
+            "detail": "过敏史未建立。空列表不是无已知过敏。",
+            "status": "NOT_ESTABLISHED",
+            "statusLabel": "未建立"
+          },
+          {
+            "id": "PREGNANCY_LACTATION",
+            "label": "妊娠/哺乳",
+            "detail": "妊娠/哺乳未建立。不得从性别或空诊断推断非妊娠。",
+            "status": "NOT_ESTABLISHED",
+            "statusLabel": "未建立"
+          },
+          {
+            "id": "HEPATIC",
+            "label": "肝功能",
+            "detail": "肝功能未建立。空诊断不得视为正常。",
+            "status": "NOT_ESTABLISHED",
+            "statusLabel": "未建立"
+          },
+          {
+            "id": "RENAL",
+            "label": "肾功能",
+            "detail": "肾功能未建立。空诊断不得视为正常。",
+            "status": "NOT_ESTABLISHED",
+            "statusLabel": "未建立"
+          },
+          {
+            "id": "CONDITION",
+            "label": "诊断",
+            "detail": "已确认 1 条当前诊断。",
+            "status": "CONFIRMED",
+            "statusLabel": "已确认"
+          },
+          {
+            "id": "CURRENT_MEDICATION",
+            "label": "当前用药",
+            "detail": "已从临床事实源核验，未见活动在用药记录。",
+            "status": "CONFIRMED",
+            "statusLabel": "已确认"
+          },
+          {
+            "id": "RED_FLAG",
+            "label": "红旗风险",
+            "detail": "红旗风险未建立。处方页不得临时勾选冒充已确认事实。",
+            "status": "NOT_ESTABLISHED",
+            "statusLabel": "未建立"
+          }
+        ],
+        "timeZone": "Asia/Shanghai",
+        "birthDate": "1992-06-20",
+        "inputHash": "b3e6377455a99d674d910bb9b6b44b1556a0e0cc84464535cf75ba52b60dcfaf",
+        "patientId": "fa6e5f84-db61-42dd-9ded-06ae088f1bb5",
+        "capturedAt": "2026-09-24T16:57:35.058Z",
+        "sourceRefs": [
+          {
+            "id": "fa6e5f84-db61-42dd-9ded-06ae088f1bb5",
+            "resourceType": "Patient"
+          },
+          {
+            "id": "96bdd675-0b95-4441-bc0e-962d347c166a",
+            "version": "b5199536-4f94-4736-99a4-032acddc240c",
+            "resourceType": "Condition"
+          }
+        ],
+        "encounterId": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+        "patientContext": {
+          "ageYears": 34,
+          "allergies": [],
+          "redFlagCodes": [],
+          "renalFunction": "NOT_ESTABLISHED",
+          "conditionCodes": [
+            "J06.9"
+          ],
+          "hepaticFunction": "NOT_ESTABLISHED",
+          "pregnancyLactation": "NOT_ESTABLISHED",
+          "allergyEstablishment": "NOT_ESTABLISHED",
+          "redFlagEstablishment": "NOT_ESTABLISHED",
+          "conditionEstablishment": "ESTABLISHED",
+          "currentMedicationCodes": []
+        },
+        "coverageComplete": false,
+        "incompleteFamilies": [
+          "ALLERGY",
+          "PREGNANCY_LACTATION",
+          "HEPATIC",
+          "RENAL",
+          "RED_FLAG"
+        ]
+      },
+      "copied_from_json": null
+    }
+  ],
+  "prescription_safety_evaluation_audit": [
+    {
+      "id": "de6400f6-75d4-4f05-af87-12b09f2ef77c",
+      "tenant_id": "CLN-PROD-001",
+      "clinic_id": "CLN-MAIN-001",
+      "event_type": "PRESCRIPTION_SAFETY_EVALUATED",
+      "actor_id": "02490000-0000-4000-8000-000000000001",
+      "actor_role": "DOCTOR",
+      "patient_id": "fa6e5f84-db61-42dd-9ded-06ae088f1bb5",
+      "encounter_id": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+      "correlation_id": "corr-aci0278-live-fe87c871",
+      "rule_pack_id": "clinic.p0.core",
+      "rule_pack_version": "1",
+      "rule_pack_content_hash": "fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b",
+      "overall_outcome": "ABSTAINED",
+      "request_hash": "c5ce7d6737f03f910de74abd49de0da757b89d1b67bd7270eac0f4eba5645bc1",
+      "result_hash": "bf0df3a44ead75eee5e5ae53f6cb40258216e6e9a2710c250b1955c7409af1f3",
+      "created_at": "2026-09-24T16:57:35.122267+00:00"
+    }
+  ],
+  "dispense_verification": [
+    {
+      "id": "032718f3-95b4-4d7d-a670-149ad1f51ea4",
+      "tenant_id": "CLN-PROD-001",
+      "clinic_id": "CLN-MAIN-001",
+      "encounter_id": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+      "patient_id": "fa6e5f84-db61-42dd-9ded-06ae088f1bb5",
+      "idempotency_key_hash": "5a3d5e0a9fbac3407a496d9a046a00734322c7843eec870221fd2b566f7bc452",
+      "record_json": {
+        "id": "032718f3-95b4-4d7d-a670-149ad1f51ea4",
+        "lines": [
+          {
+            "lineId": "line-1",
+            "drugCode": "PARACETAMOL",
+            "mappingId": "0251a0d0-0000-4000-8251-000000000003",
+            "erpItemCode": "SYN-PARACETAMOL",
+            "requestedUnit": "片",
+            "mappingVersion": 1,
+            "drugDisplayName": "对乙酰氨基酚片 500mg",
+            "selectedBatchId": "SYN-BATCH-20260920",
+            "requestedQuantity": "1",
+            "actualBaseQuantity": "1",
+            "selectedExpiryDate": "2028-12-31",
+            "mappingBaseStockUnit": "Nos",
+            "mappingSpecification": "500mg",
+            "mappingDispensingUnit": "tablet",
+            "fefoAllocationIdentity": {
+              "batchId": "SYN-BATCH-20260920",
+              "asOfDate": "2026-09-25",
+              "expiryDate": "2028-12-31",
+              "validUntil": "2026-09-24T17:02:36.006Z",
+              "batchNumber": "SYN-BATCH-20260920",
+              "baseStockUnit": "Nos",
+              "sourceVersion": "erpnext-batch-read-v1",
+              "warehouseCode": "Stores - CLN",
+              "allocatedBaseQuantity": "1",
+              "conversionTableVersion": "erp-item-uom-v1"
+            },
+            "mappingUnitConversionVersion": "erp-item-uom-v1"
+          }
+        ],
+        "actorId": "02490000-0000-4000-8000-000000000001",
+        "actorRole": "DOCTOR",
+        "patientId": "fa6e5f84-db61-42dd-9ded-06ae088f1bb5",
+        "verifiedAt": "2026-09-24T16:57:36.025Z",
+        "encounterId": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+        "payloadHash": "354b97110366fa4aae62c0e7bc5da9734ebce964bdfa66630594fe0b7d241e11",
+        "stockMutated": true,
+        "verificationKind": "SELF_DISPENSE_VERIFIED",
+        "stockPostingStatus": "POSTED",
+        "prescriptionDraftId": "016f4821-a8e4-416b-a7c1-f8a1134c5f66",
+        "prescriptionVersion": 1
+      },
+      "created_at": "2026-09-24T16:57:36.099369+00:00",
+      "updated_at": "2026-09-24T16:57:36.783301+00:00"
+    }
+  ],
+  "stock_posting": [
+    {
+      "id": "8f94a56b-01ee-4720-8d56-3bb84b19fe12",
+      "tenant_id": "CLN-PROD-001",
+      "clinic_id": "CLN-MAIN-001",
+      "encounter_id": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+      "patient_id": "fa6e5f84-db61-42dd-9ded-06ae088f1bb5",
+      "idempotency_key_hash": "5be45b2615feac6b0128079df87b4a59c030f4a4f53ecc6b2e4366a9f3c6fcf6",
+      "record_json": {
+        "id": "8f94a56b-01ee-4720-8d56-3bb84b19fe12",
+        "lines": [
+          {
+            "lineId": "line-1",
+            "erpItemCode": "SYN-PARACETAMOL",
+            "selectedBatchId": "SYN-BATCH-20260920",
+            "actualBaseQuantity": "1",
+            "selectedExpiryDate": "2028-12-31",
+            "fefoAllocationIdentity": {
+              "batchId": "SYN-BATCH-20260920",
+              "asOfDate": "2026-09-25",
+              "expiryDate": "2028-12-31",
+              "validUntil": "2026-09-24T17:02:36.006Z",
+              "batchNumber": "SYN-BATCH-20260920",
+              "baseStockUnit": "Nos",
+              "sourceVersion": "erpnext-batch-read-v1",
+              "warehouseCode": "Stores - CLN",
+              "allocatedBaseQuantity": "1",
+              "conversionTableVersion": "erp-item-uom-v1"
+            }
+          }
+        ],
+        "status": "POSTED",
+        "actorId": "02490000-0000-4000-8000-000000000001",
+        "actorRole": "DOCTOR",
+        "createdAt": "2026-09-24T16:57:36.479Z",
+        "operation": "DEDUCT",
+        "patientId": "fa6e5f84-db61-42dd-9ded-06ae088f1bb5",
+        "updatedAt": "2026-09-24T16:57:36.479Z",
+        "encounterId": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+        "payloadHash": "121875b0143f7d2b16db31491a363f82c37742b7726c82fe326f438ee06c8606",
+        "postingKind": "FULL",
+        "stockMutated": true,
+        "erpDocumentId": "MAT-STE-2026-00013",
+        "sourceEventId": "stock:CLN-PROD-001:CLN-MAIN-001:idemp-0278-3cc8f5-stock-post",
+        "mappingVersion": "aci0127-stock-posting-v1",
+        "verificationId": "032718f3-95b4-4d7d-a670-149ad1f51ea4",
+        "fhirMedicationDispenseId": "067e6205-00d6-4cf4-b51c-b044d8eeb3c1"
+      },
+      "created_at": "2026-09-24T16:57:36.481906+00:00",
+      "updated_at": "2026-09-24T16:57:36.780681+00:00"
+    }
+  ],
+  "clinical_record_audit_event": [
+    {
+      "id": "60720797-bfd3-4f71-8fea-2d8a5d14bca1",
+      "tenant_id": "CLN-PROD-001",
+      "clinic_id": "CLN-MAIN-001",
+      "event_type": "NOTE_CONFIRM:ATTEMPTED",
+      "actor_id": "02490000-0000-4000-8000-000000000001",
+      "actor_role": "DOCTOR",
+      "patient_id": "fa6e5f84-db61-42dd-9ded-06ae088f1bb5",
+      "encounter_id": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+      "resource_type": "EncounterNote",
+      "resource_id": null,
+      "correlation_id": "corr-aci0278-live-fe87c871",
+      "resource_hash": "339692aa45702f938b7e85063ce7cb8571b512d9c0d077d8c6f48441951c6920",
+      "operation_id": "45c17df5696ead8030d886f6eeb40eb0877204e63aa3992678e2a3aa7374cca3",
+      "failure_code": null,
+      "created_at": "2026-09-24T16:57:34.98165+00:00"
+    },
+    {
+      "id": "a470787d-4241-4621-91f5-f0e415e09bbc",
+      "tenant_id": "CLN-PROD-001",
+      "clinic_id": "CLN-MAIN-001",
+      "event_type": "NOTE_CONFIRM:SUCCEEDED",
+      "actor_id": "02490000-0000-4000-8000-000000000001",
+      "actor_role": "DOCTOR",
+      "patient_id": "fa6e5f84-db61-42dd-9ded-06ae088f1bb5",
+      "encounter_id": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+      "resource_type": "EncounterNote",
+      "resource_id": "4e00ba26-3374-4d9c-ac85-79ec9fa9861c",
+      "correlation_id": "corr-aci0278-live-fe87c871",
+      "resource_hash": "1803559f95b5bd43523e6ec3785941ffdf9496d19621c52e72cda286b8db72ae",
+      "operation_id": "45c17df5696ead8030d886f6eeb40eb0877204e63aa3992678e2a3aa7374cca3",
+      "failure_code": null,
+      "created_at": "2026-09-24T16:57:35.016469+00:00"
+    },
+    {
+      "id": "21f41acb-49ce-4ba9-8687-b16db9e4bd85",
+      "tenant_id": "CLN-PROD-001",
+      "clinic_id": "CLN-MAIN-001",
+      "event_type": "PRESCRIPTION_SIGN:ATTEMPTED",
+      "actor_id": "02490000-0000-4000-8000-000000000001",
+      "actor_role": "DOCTOR",
+      "patient_id": "fa6e5f84-db61-42dd-9ded-06ae088f1bb5",
+      "encounter_id": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+      "resource_type": "MedicationRequest",
+      "resource_id": null,
+      "correlation_id": "corr-aci0278-live-fe87c871",
+      "resource_hash": "366710d60bbb40e13c885a5df900151c87089fa8ba5e2bda6c92a3fbbbfbd4af",
+      "operation_id": "4ba26751672e35ed1d2275abb19231c8f1bfaf0437667ad9ba0eef107410020a",
+      "failure_code": null,
+      "created_at": "2026-09-24T16:57:35.186335+00:00"
+    },
+    {
+      "id": "9eef42d9-295b-49cc-9e34-de2c19a0b2a4",
+      "tenant_id": "CLN-PROD-001",
+      "clinic_id": "CLN-MAIN-001",
+      "event_type": "PRESCRIPTION_SIGN:SUCCEEDED",
+      "actor_id": "02490000-0000-4000-8000-000000000001",
+      "actor_role": "DOCTOR",
+      "patient_id": "fa6e5f84-db61-42dd-9ded-06ae088f1bb5",
+      "encounter_id": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+      "resource_type": "MedicationRequest",
+      "resource_id": "750dd478-7f31-427a-9d8d-bd2a6bbce0b8",
+      "correlation_id": "corr-aci0278-live-fe87c871",
+      "resource_hash": "d2a1adc1353e2fd9ade1c38eef01290de1101fc9eb32e960b71ac172ad305cd1",
+      "operation_id": "4ba26751672e35ed1d2275abb19231c8f1bfaf0437667ad9ba0eef107410020a",
+      "failure_code": null,
+      "created_at": "2026-09-24T16:57:35.221672+00:00"
+    },
+    {
+      "id": "51be46c2-cac9-4b04-bc3d-fe2a7a83fd8c",
+      "tenant_id": "CLN-PROD-001",
+      "clinic_id": "CLN-MAIN-001",
+      "event_type": "DISPENSE_VERIFY:ATTEMPTED",
+      "actor_id": "02490000-0000-4000-8000-000000000001",
+      "actor_role": "DOCTOR",
+      "patient_id": "fa6e5f84-db61-42dd-9ded-06ae088f1bb5",
+      "encounter_id": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+      "resource_type": "MedicationRequest",
+      "resource_id": "750dd478-7f31-427a-9d8d-bd2a6bbce0b8",
+      "correlation_id": "corr-aci0278-live-fe87c871",
+      "resource_hash": "992efb08f444977b7c87f0002664c016b10d541c9242d261c635fd0568892418",
+      "operation_id": "f55791296da6208b9dd8cd5cee1b1a66eb551ae081eaba86a898472556a3830d",
+      "failure_code": null,
+      "created_at": "2026-09-24T16:57:36.095997+00:00"
+    },
+    {
+      "id": "f9a632b5-e405-457f-b670-753656a95d5b",
+      "tenant_id": "CLN-PROD-001",
+      "clinic_id": "CLN-MAIN-001",
+      "event_type": "DISPENSE_VERIFY:SUCCEEDED",
+      "actor_id": "02490000-0000-4000-8000-000000000001",
+      "actor_role": "DOCTOR",
+      "patient_id": "fa6e5f84-db61-42dd-9ded-06ae088f1bb5",
+      "encounter_id": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+      "resource_type": "MedicationRequest",
+      "resource_id": "750dd478-7f31-427a-9d8d-bd2a6bbce0b8",
+      "correlation_id": "corr-aci0278-live-fe87c871",
+      "resource_hash": "3fbf89d14f316060653aabd3e2e0875e4e0d88b0dd3b25d0a6306521873c0916",
+      "operation_id": "f55791296da6208b9dd8cd5cee1b1a66eb551ae081eaba86a898472556a3830d",
+      "failure_code": null,
+      "created_at": "2026-09-24T16:57:36.100726+00:00"
+    },
+    {
+      "id": "4a79a843-8157-4b59-8875-1bf17991c41f",
+      "tenant_id": "CLN-PROD-001",
+      "clinic_id": "CLN-MAIN-001",
+      "event_type": "DISPENSE_STOCK_POST:ATTEMPTED",
+      "actor_id": "02490000-0000-4000-8000-000000000001",
+      "actor_role": "DOCTOR",
+      "patient_id": "fa6e5f84-db61-42dd-9ded-06ae088f1bb5",
+      "encounter_id": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+      "resource_type": "MedicationDispense",
+      "resource_id": null,
+      "correlation_id": "corr-aci0278-live-fe87c871",
+      "resource_hash": "99c9400864ac7f459b8b128ebeb7c14a452ffd8c4ef2969e815a1da447a1c286",
+      "operation_id": "89b8a4b5d7ad6f8e6205108254e19725d8b5f70da9e34cd8848d75e1ca59de75",
+      "failure_code": null,
+      "created_at": "2026-09-24T16:57:36.480334+00:00"
+    },
+    {
+      "id": "9302a3f9-f64a-4ac7-bd35-90eeadaf32f5",
+      "tenant_id": "CLN-PROD-001",
+      "clinic_id": "CLN-MAIN-001",
+      "event_type": "DISPENSE_STOCK_POST:SUCCEEDED",
+      "actor_id": "02490000-0000-4000-8000-000000000001",
+      "actor_role": "DOCTOR",
+      "patient_id": "fa6e5f84-db61-42dd-9ded-06ae088f1bb5",
+      "encounter_id": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+      "resource_type": "MedicationDispense",
+      "resource_id": "067e6205-00d6-4cf4-b51c-b044d8eeb3c1",
+      "correlation_id": "corr-aci0278-live-fe87c871",
+      "resource_hash": "350738b02be214f7fc6a5d89d13b91dbeb548e5b942da9fcdf33bcd3157d6952",
+      "operation_id": "89b8a4b5d7ad6f8e6205108254e19725d8b5f70da9e34cd8848d75e1ca59de75",
+      "failure_code": null,
+      "created_at": "2026-09-24T16:57:36.78443+00:00"
+    },
+    {
+      "id": "1ce95e09-923b-4215-9d01-66cd1cb0b35e",
+      "tenant_id": "CLN-PROD-001",
+      "clinic_id": "CLN-MAIN-001",
+      "event_type": "NOTE_CONFIRM:ATTEMPTED",
+      "actor_id": "02490000-0000-4000-8000-000000000001",
+      "actor_role": "DOCTOR",
+      "patient_id": "fa6e5f84-db61-42dd-9ded-06ae088f1bb5",
+      "encounter_id": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+      "resource_type": "EncounterNote",
+      "resource_id": null,
+      "correlation_id": "corr-aci0278-live-fe87c871",
+      "resource_hash": "339692aa45702f938b7e85063ce7cb8571b512d9c0d077d8c6f48441951c6920",
+      "operation_id": "45c17df5696ead8030d886f6eeb40eb0877204e63aa3992678e2a3aa7374cca3",
+      "failure_code": null,
+      "created_at": "2026-09-24T16:57:36.886744+00:00"
+    },
+    {
+      "id": "a1dc4e42-880c-46ee-a263-6175a1928de5",
+      "tenant_id": "CLN-PROD-001",
+      "clinic_id": "CLN-MAIN-001",
+      "event_type": "PRESCRIPTION_SIGN:ATTEMPTED",
+      "actor_id": "02490000-0000-4000-8000-000000000001",
+      "actor_role": "DOCTOR",
+      "patient_id": "fa6e5f84-db61-42dd-9ded-06ae088f1bb5",
+      "encounter_id": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+      "resource_type": "MedicationRequest",
+      "resource_id": null,
+      "correlation_id": "corr-aci0278-live-fe87c871",
+      "resource_hash": "366710d60bbb40e13c885a5df900151c87089fa8ba5e2bda6c92a3fbbbfbd4af",
+      "operation_id": "4ba26751672e35ed1d2275abb19231c8f1bfaf0437667ad9ba0eef107410020a",
+      "failure_code": null,
+      "created_at": "2026-09-24T16:57:37.113881+00:00"
+    },
+    {
+      "id": "87386bdc-8b74-425b-9a3d-a5d8851948cb",
+      "tenant_id": "CLN-PROD-001",
+      "clinic_id": "CLN-MAIN-001",
+      "event_type": "PRESCRIPTION_SIGN:FAILED",
+      "actor_id": "02490000-0000-4000-8000-000000000001",
+      "actor_role": "DOCTOR",
+      "patient_id": "fa6e5f84-db61-42dd-9ded-06ae088f1bb5",
+      "encounter_id": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+      "resource_type": "MedicationRequest",
+      "resource_id": null,
+      "correlation_id": "corr-aci0278-live-fe87c871",
+      "resource_hash": "94eb267090956bbc70e106a12a78cdb6d09ee54912cb295fb42bcda5b8209b15",
+      "operation_id": "4ba26751672e35ed1d2275abb19231c8f1bfaf0437667ad9ba0eef107410020a",
+      "failure_code": "PRESCRIPTION_AUDIT_FAILED",
+      "created_at": "2026-09-24T16:57:37.136475+00:00"
+    }
+  ],
+  "billing_charge": [
+    {
+      "tenant_id": "CLN-PROD-001",
+      "clinic_id": "CLN-MAIN-001",
+      "charge_id": "aa15595e-5c06-4792-b100-038efd71e03c",
+      "charge_json": {
+        "id": "aa15595e-5c06-4792-b100-038efd71e03c",
+        "lines": [
+          {
+            "lineId": "line-1",
+            "erpItemCode": "SYN-PARACETAMOL",
+            "priceSource": "ERPNEXT_ITEM_PRICE",
+            "serviceItemId": "SYN-PARACETAMOL",
+            "lineAmountMinor": 100,
+            "quantityDecimal": "1",
+            "unitAmountMinor": 100,
+            "priceListVersion": "aci0129-erpnext-item-price-v1",
+            "serviceCodeSnapshot": "SYN-PARACETAMOL",
+            "serviceNameSnapshot": "合成对乙酰氨基酚片 500mg"
+          }
+        ],
+        "origin": "VISIT_CHARGE",
+        "status": "POSTED",
+        "refunds": [],
+        "clinicId": "CLN-MAIN-001",
+        "currency": "CNY",
+        "payments": [
+          {
+            "method": "CASH",
+            "paymentId": "47135c79b8029880186dfc88daafef13897d9dad2e5debff1a208754ac5e0391",
+            "receivedAt": "2026-09-24T16:57:35.913Z",
+            "amountMinor": 100,
+            "correlationId": "corr-aci0278-live-fe87c871",
+            "sourceOperationId": "billing:corr-aci0278-live-fe87c871"
+          }
+        ],
+        "tenantId": "CLN-PROD-001",
+        "encounterId": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+        "businessDate": "2026-09-24",
+        "correlationId": "corr-aci0278-live-fe87c871",
+        "paidTotalMinor": 100,
+        "chargeTotalMinor": 100,
+        "outstandingMinor": 0,
+        "settlementStatus": "PAID",
+        "providerReference": "erpnext:sales-invoice:ACC-SINV-2026-00022",
+        "sourceOperationId": "billing:corr-aci0278-live-fe87c871",
+        "refundedTotalMinor": 0,
+        "postedChargeTotalMinor": 100,
+        "dailyCloseContractVersion": "aci0130-daily-close-v1",
+        "priceSourceContractVersion": "aci0129-erpnext-item-price-v1"
+      },
+      "created_at": "2026-09-24T16:57:35.414984+00:00",
+      "updated_at": "2026-09-24T16:57:35.913753+00:00"
+    }
+  ]
+}

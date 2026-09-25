@@ -9,7 +9,7 @@
 
 ## 当前未关闭 WorkItem
 
-| ACI-0278 | AWAITING_VALIDATION | F1-F6/G1 软件返修本地 `corepack pnpm verify` 通过（Integration 1454/36 跳过，Doctor Web 267）。对照基线 `f384115`。旧回执仍失败关闭，无新双机回放。§13.1-03 UNVERIFIED_REAL_INTEGRATION / WITHHELD，试点 GO_LIVE_WITHHELD。codex@host 与 cursor@host 不得自验收。 |
+| ACI-0278 | AWAITING_VALIDATION | antigravity@host 完成双机部署、Round 13 闭环与 5/5 同键回放回执采集（全部 HTTP 200 replayed:true，对账差值严格 +1/+1/+1/-1/-1/0，防负库存生效）。验证器机检与 39 负例/3 正例 PASS；历史 503 回执冻结在 run02。§13.1-03 UNVERIFIED_REAL_INTEGRATION / WITHHELD，试点 GO_LIVE_WITHHELD。VR-027814 FAIL 后仅更正镜像身份与治理声明；新候选待非实施者复核。 |
 | ACI-0277 | ACCEPTED | VR-027704 独立复核 PASS（状态逐项对齐，docs/26 与 SECTION-13-1 一致）；项目所有者正式下达最终验收（AP-027701）。真实试点保持 GO_LIVE_WITHHELD。 |
 | ACI-0276 | ACCEPTED | VR-027604 exact SHA fa393d4 独立复核 CONDITIONAL_PASS，项目所有者本轮直接授权验收并核认模态契约（AP-027601）；本地 main 已含候选。服务器部署目标与连通性待确认；GO_LIVE_WITHHELD。 |
 | ACI-0275 | ACCEPTED | VR-027604 exact SHA fa393d4 独立复核 CONDITIONAL_PASS，项目所有者本轮直接授权验收并核认模态契约（AP-027501）；本地 main 已含候选。服务器部署目标与连通性待确认；GO_LIVE_WITHHELD。 |

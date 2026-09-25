@@ -1,0 +1,81 @@
+{
+  "resourceType": "MedicationRequest",
+  "status": "active",
+  "intent": "order",
+  "subject": {
+    "reference": "Patient/fa6e5f84-db61-42dd-9ded-06ae088f1bb5"
+  },
+  "encounter": {
+    "reference": "Encounter/d6b60c30-38fa-4577-a162-ad7b0587efb5"
+  },
+  "requester": {
+    "reference": "Practitioner/02490000-0000-4000-8000-000000000001"
+  },
+  "authoredOn": "2026-09-24T16:57:35.199Z",
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "code": "PARACETAMOL",
+        "display": "对乙酰氨基酚片 500mg"
+      }
+    ],
+    "text": "对乙酰氨基酚片 500mg"
+  },
+  "dosageInstruction": [
+    {
+      "text": "500mg 口服 每日一次 共 1 天",
+      "route": {
+        "text": "口服"
+      },
+      "timing": {
+        "code": {
+          "text": "一次"
+        }
+      },
+      "doseAndRate": [
+        {
+          "doseQuantity": {
+            "value": 500,
+            "unit": "mg",
+            "system": "http://unitsofmeasure.org",
+            "code": "mg"
+          }
+        }
+      ]
+    }
+  ],
+  "identifier": [
+    {
+      "system": "https://ai-clinic.local/fhir/tag/idempotency",
+      "value": "idemp-0278-3cc8f5-rx-sign:0"
+    }
+  ],
+  "meta": {
+    "tag": [
+      {
+        "system": "https://ai-clinic.local/fhir/tag/clinic-scope",
+        "code": "CLN-PROD-001:CLN-MAIN-001"
+      },
+      {
+        "system": "https://ai-clinic.local/fhir/tag/idempotency",
+        "code": "idemp-0278-3cc8f5-rx-sign"
+      }
+    ],
+    "versionId": "7ef0ef00-a3c5-4a02-b582-ece98cdb92da",
+    "lastUpdated": "2026-09-24T16:57:35.203Z",
+    "author": {
+      "reference": "ClientApplication/24c6f1d7-3b8a-4197-b7f9-7b4ae1d654bd",
+      "display": "Default Super Admin Client"
+    },
+    "project": "ae8ea9aa-9443-4e72-9b7a-c9e844eba127",
+    "compartment": [
+      {
+        "reference": "Project/ae8ea9aa-9443-4e72-9b7a-c9e844eba127"
+      },
+      {
+        "reference": "Patient/fa6e5f84-db61-42dd-9ded-06ae088f1bb5"
+      }
+    ]
+  },
+  "id": "750dd478-7f31-427a-9d8d-bd2a6bbce0b8"
+}

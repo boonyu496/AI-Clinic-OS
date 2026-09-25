@@ -63,6 +63,15 @@ export const HISTORICAL_FROZEN_RAW_RECEIPTS_DIR = path.join(
   "ACI-0278-historical-run01",
 );
 
+export const HISTORICAL_503_REPLAYS_DIR = path.join(
+  WORKSPACE_ROOT,
+  ".agents",
+  "work-items",
+  "evidence",
+  "raw-receipts",
+  "ACI-0278-historical-run02",
+);
+
 function invariant(condition, message) {
   if (!condition) throw new Error(message);
 }
@@ -2316,7 +2325,7 @@ export function selfTest() {
   );
 
   const archivedReplayReport = verifyRawReceiptsDirectory(
-    DEFAULT_RAW_RECEIPTS_DIR,
+    HISTORICAL_503_REPLAYS_DIR,
   );
   invariant(
     archivedReplayReport.ok === false &&
@@ -2330,6 +2339,15 @@ export function selfTest() {
           reason.includes("HTTP 200"),
       ),
     "Archived 503 clinical replays must fail closed rather than become accepted evidence",
+  );
+
+  const liveReplayReport = verifyRawReceiptsDirectory(DEFAULT_RAW_RECEIPTS_DIR);
+  invariant(
+    liveReplayReport.ok === true &&
+      liveReplayReport.gateStatus === "SYNTHETIC_RAW_RECEIPTS_CONSISTENT" &&
+      liveReplayReport.sourceVerification === "UNVERIFIED" &&
+      liveReplayReport.goLiveStatus === "GO_LIVE_WITHHELD",
+    "Live synthetic receipts must pass local consistency checks",
   );
 
   // Probe 20: Only a repaired synthetic fixture may pass local consistency checks.

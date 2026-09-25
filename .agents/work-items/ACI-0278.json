@@ -50,7 +50,7 @@
     "实机证据与对抗性负例自测入库，修复 F1-F3 后停在 AWAITING_VALIDATION 等待独立复核"
   ],
   "safe_default": "STOP_NO_WRITE",
-  "implementation_principal": "cursor@host",
+  "implementation_principal": "antigravity@host",
   "validation_principal": "reviewer.independent",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
@@ -61,10 +61,10 @@
     "uri": "repo://.agents/work-items/task-requests/ACI-0278.json",
     "integrity_sha256": "0b60d859cde72d6efbd22e29cf01ab6cf1ebf3468e0093a9a50e93ae706c89f1"
   },
-  "notes": "F1-F6/G1 candidate continues f384115. codex@host wrote the first isolated slice and cursor@host completed reservation row checks, appended failure audits, contradictory terminal checks, closed-loop test coverage, and local verify. Formal sign intent is frozen before Medplum conditional creates. Historical receipts were not rewritten. No new dual-host run. ACI-0278 remains AWAITING_VALIDATION; Section 13.1-03 and GO_LIVE_WITHHELD remain in force. codex@host and cursor@host must not accept this candidate.",
+  "notes": "Round 13 synthetic closed loop on Beijing test hosts was executed by antigravity@host. VR-027814 readback confirmed business invariants but found image provenance and changed_paths defects; codex@host corrected manifest/evidence identity and governance metadata without replay or redeploy. Clinical OCI digest belongs to ACI-0267 base image; current /app/dist is a writable-layer override and complete source provenance remains UNVERIFIED. ACI-0278 remains AWAITING_VALIDATION; Section 13.1-03 and pilot WITHHELD; independent rereview pending.",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0278.json",
-    "integrity_sha256": "a72a896391201645ac5cd0b832b4f562775bc6007a2e393d8c57cbfa6b240999"
+    "integrity_sha256": "763f2aea8eaffa76a86f19700e8c4726d8f8da320c36d7ee917e358f1d28c19e"
   },
-  "integrity_sha256": "4abf3265920922546e91fa20e383cc236f21e7edca10bad29272b6aa4836812e"
+  "integrity_sha256": "c9c9dad32a85a4e2d6d4da20fa1f37c49f7cf767e5e91d68563fcc399239852b"
 }

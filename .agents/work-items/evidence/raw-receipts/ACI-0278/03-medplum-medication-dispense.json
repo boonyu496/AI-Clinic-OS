@@ -11,10 +11,10 @@
     "text": "对乙酰氨基酚片 500mg"
   },
   "subject": {
-    "reference": "Patient/fa6e5f84-db61-42dd-9ded-06ae088f1bb5"
+    "reference": "Patient/9ccb9e89-6f05-43bd-9151-191443284fa6"
   },
   "context": {
-    "reference": "Encounter/d6b60c30-38fa-4577-a162-ad7b0587efb5"
+    "reference": "Encounter/1de64cec-2e5e-463b-9397-2680a3e55ec8"
   },
   "performer": [
     {
@@ -25,18 +25,18 @@
   ],
   "authorizingPrescription": [
     {
-      "reference": "MedicationRequest/750dd478-7f31-427a-9d8d-bd2a6bbce0b8"
+      "reference": "MedicationRequest/6096ad30-2325-4643-9946-0c48d1b891bd"
     }
   ],
-  "whenHandedOver": "2026-09-24T16:57:36.764Z",
+  "whenHandedOver": "2026-09-25T03:32:26.379Z",
   "identifier": [
     {
       "system": "https://ai-clinic.local/fhir/tag/idempotency",
-      "value": "idemp-0278-3cc8f5-stock-post"
+      "value": "idemp-0278-1f6d38-stock-post"
     },
     {
       "system": "https://ai-clinic.local/erp/stock-entry",
-      "value": "MAT-STE-2026-00013"
+      "value": "MAT-STE-2026-00015"
     }
   ],
   "meta": {
@@ -47,11 +47,11 @@
       },
       {
         "system": "https://ai-clinic.local/fhir/tag/idempotency",
-        "code": "idemp-0278-3cc8f5-stock-post"
+        "code": "idemp-0278-1f6d38-stock-post"
       }
     ],
-    "versionId": "88920ef8-f5ca-4507-90ab-d93867540144",
-    "lastUpdated": "2026-09-24T16:57:36.769Z",
+    "versionId": "2e1aca48-1010-474a-b290-5cf49231af59",
+    "lastUpdated": "2026-09-25T03:32:26.383Z",
     "author": {
       "reference": "ClientApplication/24c6f1d7-3b8a-4197-b7f9-7b4ae1d654bd",
       "display": "Default Super Admin Client"
@@ -62,9 +62,9 @@
         "reference": "Project/ae8ea9aa-9443-4e72-9b7a-c9e844eba127"
       },
       {
-        "reference": "Patient/fa6e5f84-db61-42dd-9ded-06ae088f1bb5"
+        "reference": "Patient/9ccb9e89-6f05-43bd-9151-191443284fa6"
       }
     ]
   },
-  "id": "067e6205-00d6-4cf4-b51c-b044d8eeb3c1"
+  "id": "f1f81f7a-bc30-4130-9c69-c9e3097ca24d"
 }
