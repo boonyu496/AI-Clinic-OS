@@ -1,0 +1,104 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027901",
+  "work_item_id": "ACI-0279",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "9a049b0638de39e9a5e9cbc9fb90409e9929ca62",
+  "commands": [
+    "git rev-parse HEAD and parent; git status --porcelain; git diff --check parent..HEAD; compare changed_paths",
+    "corepack pnpm install --frozen-lockfile",
+    "node infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.mjs --self-test",
+    "Independent node probes for malformed MFA and expiry, missing expiry, unknown action, guest workspace, and one-line fake field pack",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/authorization.test.ts src/routes/staff-identity.test.ts src/routes/encounters.test.ts",
+    "corepack pnpm typecheck; eslint and prettier on changed script and field pack",
+    "corepack pnpm validate:work-items; validate:agent-governance; validate:handoffs; check-sensitive-logs; run-n3-pre-pilot-gates-audit",
+    "Independent SHA-256 and compact JSON self-hash verification of ACI-0279 governance chain"
+  ],
+  "results": [
+    {
+      "command": "Exact candidate, parent, clean detached worktree and paths",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0279-VR-027901.md",
+        "integrity_sha256": "f4431ea8b0a805370ea0612645683dc53fbfbf434ca5645832247f7560d64447"
+      }
+    },
+    {
+      "command": "Frozen install and synthetic self-test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0279-VR-027901.md",
+        "integrity_sha256": "f4431ea8b0a805370ea0612645683dc53fbfbf434ca5645832247f7560d64447"
+      }
+    },
+    {
+      "command": "Independent adversarial simulator and fake field-pack probes",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0279-VR-027901.md",
+        "integrity_sha256": "f4431ea8b0a805370ea0612645683dc53fbfbf434ca5645832247f7560d64447"
+      }
+    },
+    {
+      "command": "Targeted existing authorization, staff identity and Encounter tests; full typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0279-VR-027901.md",
+        "integrity_sha256": "f4431ea8b0a805370ea0612645683dc53fbfbf434ca5645832247f7560d64447"
+      }
+    },
+    {
+      "command": "Changed script ESLint and Prettier",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0279-VR-027901.md",
+        "integrity_sha256": "f4431ea8b0a805370ea0612645683dc53fbfbf434ca5645832247f7560d64447"
+      }
+    },
+    {
+      "command": "TaskRequest compact self-hash and governance reference chain",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0279-VR-027901.md",
+        "integrity_sha256": "f4431ea8b0a805370ea0612645683dc53fbfbf434ca5645832247f7560d64447"
+      }
+    },
+    {
+      "command": "Governance, handoff, sensitive-log and N3 synthetic checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0279-VR-027901.md",
+        "integrity_sha256": "f4431ea8b0a805370ea0612645683dc53fbfbf434ca5645832247f7560d64447"
+      }
+    }
+  ],
+  "coverage": [
+    "ACI-0279 exact candidate and 11 changed paths",
+    "Synthetic IAM/MFA evaluator and adversarial fail-closed probes",
+    "RBAC and Encounter contract comparison with field pack",
+    "Governance hash chain and report evidence levels"
+  ],
+  "unverified_items": [
+    "Real employee TOTP and staff-account session flow",
+    "Real HTTP principal resolution and protected route E2E",
+    "Dual-host or on-site revocation and cross-scope walkthrough",
+    "Physical clinician and operator signatures"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0279-VR-027901.md",
+      "integrity_sha256": "f4431ea8b0a805370ea0612645683dc53fbfbf434ca5645832247f7560d64447"
+    }
+  ],
+  "integrity_sha256": "34c3826e4a6a5d94abb5ea529f35eec55d28825103be2c66db2347970f1fc1e4"
+}

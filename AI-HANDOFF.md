@@ -12690,3 +12690,11 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   - 由独立 AI（如 cursor@host 或 codex@host）在独立环境中对 ACI-0279 执行复核并出具 VR；
   - 复核通过后由项目所有者下达最终验收。
 - 建议使用的技能：`handoff`
+
+## 2026-09-25 19:15 +08:00｜codex@host｜ACI-0279 VR-027901 返修
+
+- 状态：隔离分支候选待冻结与独立复核；WorkItem `AWAITING_VALIDATION`，§13.1-02 和试点 `WITHHELD`，`GO_LIVE_WITHHELD`。
+- 任务/结果：依 `VR-027901` 修复 F1–F3/G1/Q1。合成策略自检 25/25、本地真实 HTTP 路由契约 97/97（模拟依赖）、负例 2/2；现场表 RBAC 更正；TaskRequest 自哈希/引用修正。原 AgentOutput/证据保留，新修复回执见 `.agents/work-items/evidence/ACI-0279-vr027901-remediation.md`。
+- 变更：隔离分支 `codex/aci-0279-vr027901-remediation` 相对 `9a049b0638de39e9a5e9cbc9fb90409e9929ca62` 的差分；未改业务路由、数据库、API 或迁移。
+- 数据归属/权限/审计/临床安全：仅验证与文档；无真实患者或员工凭据；未做生产写入/双机部署/现场签署。合成与本地模拟依赖测试不证明生产 E2E。
+- 风险/下一步：冻结后由非 `codex@host` 的 AI 复核 exact SHA；真实双机员工登录/TOTP/审计及现场手签待办。建议技能：`karpathy-guidelines`。

@@ -1,0 +1,94 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0279a022-2026-4279-a279-202609250002",
+  "work_item_id": "ACI-0279",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "codex@host",
+  "consumer": [
+    "verification-release",
+    "project_owner"
+  ],
+  "correlation_id": "0279a001-2026-4279-a279-000000000002",
+  "causation_id": "0279a001-2026-4279-a279-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0279-owner-execution-authorization.json",
+        "integrity_sha256": "f67f42d772a6ed93c7be7a1e7f12893e177bae3b12a68bc3c6b9e537b813d6d6",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized Section 13.1-02 IAM/MFA/Roles/Scope/Revocation/Privilege-Escalation E2E field walkthrough & verification suite."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "f67f42d772a6ed93c7be7a1e7f12893e177bae3b12a68bc3c6b9e537b813d6d6"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "evidence_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0279-vr027901-remediation.md",
+      "integrity_sha256": "334521ff1986713f19ceca58846b54b3e45f7c5dfef62012420ee833a811e3b2"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0279-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review"
+        ]
+      }
+    ]
+  },
+  "summary": "VR-027901 remediation: synthetic guard fail-closed on malformed/missing session facts, unknown actions and missing scope; 25/25 synthetic cases; 97/97 local real HTTP route contract tests with simulated dependencies; field pack corrected to current nurse Encounter-create RBAC and unsigned E2E-01..06; TaskRequest hash repaired. Dual-host and physical field E2E remain unverified, GO_LIVE_WITHHELD.",
+  "deliverables": [
+    {
+      "path": "infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.mjs",
+      "description": "Explicit synthetic self-test and local HTTP route contract modes; no E2E success claim"
+    },
+    {
+      "path": "infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.test.mjs",
+      "description": "One-line fake field pack and implicit-mode negative tests"
+    },
+    {
+      "path": "infra/operations/pre-pilot-gates/verify-aci0279-artifact-integrity.mjs",
+      "description": "TaskRequest self-hash, byte reference and tamper negative check"
+    },
+    {
+      "path": "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
+      "description": "RBAC-aligned unsigned field drill and WITHHELD evidence tier"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0279-vr027901-remediation.md",
+      "description": "Execution receipt with synthetic/local/field evidence separated"
+    }
+  ],
+  "changed_paths": [
+    ".agents/work-items/ACI-0279.json",
+    ".agents/work-items/agent-outputs/ACI-0279-vr027901-remediation.json",
+    ".agents/work-items/evidence/ACI-0279-vr027901-remediation.md",
+    ".agents/work-items/handoffs/ACI-0279.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/task-requests/ACI-0279.json",
+    ".agents/work-items/validation-reports/ACI-0279-VR-027901.json",
+    ".agents/work-items/validation-reports/ACI-0279-VR-027901.md",
+    "AI-HANDOFF.md",
+    "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
+    "infra/operations/pre-pilot-gates/verify-aci0279-artifact-integrity.mjs",
+    "infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.mjs",
+    "infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.test.mjs"
+  ],
+  "integrity_sha256": "a24b3ffe6f4a5ac1b9f36bd9613c30a6f7d1e664ea8b52fd9e3929de755e82ce"
+}

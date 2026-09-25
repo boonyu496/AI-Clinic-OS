@@ -1,9 +1,9 @@
-import { createHash, randomUUID } from "node:crypto";
+import { createHash } from "node:crypto";
+import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const DEFAULT_ROOT = process.cwd();
 const WORKSPACE_ROOT = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "../../..",
@@ -19,8 +19,8 @@ export function computeSha256(data) {
 
 export const SECTION_13_1_02_CONTRACT = {
   gateId: "§13.1-02",
-  title: "生产 IAM/MFA、角色/资格、患者范围、会话撤销和越权 E2E 通过",
-  classification: "SYNTHETIC_TEST_ONLY",
+  title: "§13.1-02 IAM/MFA 合成策略自检（现场 E2E 未验证）",
+  classification: "SYNTHETIC_POLICY_SELF_TEST_ONLY",
   boundaries: [
     "BOUND-01-MFA-ENFORCEMENT",
     "BOUND-02-ROLE-QUALIFICATION",
@@ -45,7 +45,7 @@ export function evaluateStaffIdentityRequest(context) {
     auditWriterAvailable = true,
     identityResolverAvailable = true,
     authorizationServiceAvailable = true,
-  } = context;
+  } = context ?? {};
 
   // 1. System readiness checks (fail-closed)
   if (!auditWriterAvailable) {
@@ -94,7 +94,12 @@ export function evaluateStaffIdentityRequest(context) {
     };
   }
 
-  if (session.expiresAt && new Date(session.expiresAt) <= new Date()) {
+  if (session.active !== true) {
+    return { allowed: false, statusCode: 403, code: "USER_ACCOUNT_INACTIVE" };
+  }
+
+  const expiresAt = Date.parse(session.expiresAt);
+  if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) {
     return {
       allowed: false,
       statusCode: 401,
@@ -104,7 +109,12 @@ export function evaluateStaffIdentityRequest(context) {
   }
 
   // 3. MFA enforcement (BOUND-01)
-  if (!session.mfaVerifiedAt) {
+  const mfaVerifiedAt = Date.parse(session.mfaVerifiedAt);
+  if (
+    !Number.isFinite(mfaVerifiedAt) ||
+    mfaVerifiedAt > Date.now() ||
+    mfaVerifiedAt > expiresAt
+  ) {
     return {
       allowed: false,
       statusCode: 403,
@@ -117,37 +127,95 @@ export function evaluateStaffIdentityRequest(context) {
   // Server-side principal scope takes precedence over any spoofed headers
   const principalTenant = session.tenantId;
   const principalClinic = session.clinicId;
+  if (
+    typeof session.userId !== "string" ||
+    !session.userId ||
+    typeof principalTenant !== "string" ||
+    !principalTenant ||
+    typeof principalClinic !== "string" ||
+    !principalClinic ||
+    !targetScope ||
+    targetScope.tenantId !== principalTenant ||
+    targetScope.clinicId !== principalClinic
+  ) {
+    return {
+      allowed: false,
+      statusCode: 403,
+      code: "STAFF_IDENTITY_FORBIDDEN",
+    };
+  }
 
   if (headers["x-tenant-id"] && headers["x-tenant-id"] !== principalTenant) {
     return {
       allowed: false,
       statusCode: 403,
       code: "STAFF_IDENTITY_FORBIDDEN",
-      reason: "Caller-supplied tenant header does not match authenticated principal scope",
+      reason:
+        "Caller-supplied tenant header does not match authenticated principal scope",
     };
-  }
-
-  if (targetScope) {
-    if (targetScope.tenantId !== principalTenant || targetScope.clinicId !== principalClinic) {
-      return {
-        allowed: false,
-        statusCode: 403,
-        code: "STAFF_IDENTITY_FORBIDDEN",
-        reason: "Access to out-of-scope tenant or clinic resource is forbidden",
-      };
-    }
   }
 
   // 5. Role and Qualification enforcement (BOUND-02)
   const role = session.role;
-  const qualifications = session.qualifications || [];
+  const qualifications = session.qualifications;
+  if (
+    !SECTION_13_1_02_CONTRACT.allowedRoles.includes(role) ||
+    !Array.isArray(qualifications)
+  ) {
+    return {
+      allowed: false,
+      statusCode: 403,
+      code: "ROLE_ASSIGNMENT_REQUIRED",
+    };
+  }
 
   if (headers["x-role"] && headers["x-role"] !== role) {
     return {
       allowed: false,
       statusCode: 403,
       code: "ROLE_ASSIGNMENT_REQUIRED",
-      reason: "Caller-supplied role header does not match authenticated principal role assignment",
+      reason:
+        "Caller-supplied role header does not match authenticated principal role assignment",
+    };
+  }
+
+  const allowedActions = new Set([
+    "DOCTOR_WORKSPACE_READ",
+    "APPOINTMENT_QUEUE_READ",
+    "ENCOUNTER_CREATE",
+    "PRESCRIPTION_SIGN",
+    "CLINICAL_NOTE_CONFIRM",
+    "DIAGNOSIS_CONFIRM",
+    "STOCK_POSTING_EXECUTE",
+  ]);
+  if (!allowedActions.has(requestedAction)) {
+    return { allowed: false, statusCode: 403, code: "ACTION_NOT_ALLOWED" };
+  }
+  if (requestedAction === "DOCTOR_WORKSPACE_READ" && role !== "DOCTOR") {
+    return {
+      allowed: false,
+      statusCode: 403,
+      code: "ROLE_ASSIGNMENT_REQUIRED",
+    };
+  }
+  if (
+    requestedAction === "APPOINTMENT_QUEUE_READ" &&
+    !["DOCTOR", "NURSE", "CLINIC_ADMIN"].includes(role)
+  ) {
+    return {
+      allowed: false,
+      statusCode: 403,
+      code: "ROLE_ASSIGNMENT_REQUIRED",
+    };
+  }
+  if (
+    requestedAction === "ENCOUNTER_CREATE" &&
+    !["DOCTOR", "NURSE"].includes(role)
+  ) {
+    return {
+      allowed: false,
+      statusCode: 403,
+      code: "ROLE_ASSIGNMENT_REQUIRED",
     };
   }
 
@@ -170,7 +238,8 @@ export function evaluateStaffIdentityRequest(context) {
         allowed: false,
         statusCode: 403,
         code: "CLINICIAN_QUALIFICATION_REQUIRED",
-        reason: "Active PHYSICIAN qualification required for prescribing/signing",
+        reason:
+          "Active PHYSICIAN qualification required for prescribing/signing",
       };
     }
   }
@@ -183,7 +252,8 @@ export function evaluateStaffIdentityRequest(context) {
         allowed: false,
         statusCode: 403,
         code: "ROLE_ASSIGNMENT_REQUIRED",
-        reason: "Dispensing/Stock movement requires clinical or clinic admin role",
+        reason:
+          "Dispensing/Stock movement requires clinical or clinic admin role",
       };
     }
   }
@@ -214,6 +284,11 @@ export function runIamMfaSelfTest() {
     mfaVerifiedAt: new Date().toISOString(),
     expiresAt: new Date(Date.now() + 3600000).toISOString(),
     revoked: false,
+    active: true,
+  };
+  const baseScope = {
+    tenantId: baseSession.tenantId,
+    clinicId: baseSession.clinicId,
   };
 
   const testCases = [
@@ -239,7 +314,10 @@ export function runIamMfaSelfTest() {
       id: "NEG-03-EXPIRED-SESSION",
       description: "Expired session fails with 401 SESSION_EXPIRED",
       input: {
-        session: { ...baseSession, expiresAt: new Date(Date.now() - 1000).toISOString() },
+        session: {
+          ...baseSession,
+          expiresAt: new Date(Date.now() - 1000).toISOString(),
+        },
         requestedAction: "DOCTOR_WORKSPACE_READ",
       },
       expectedStatus: 401,
@@ -247,7 +325,8 @@ export function runIamMfaSelfTest() {
     },
     {
       id: "NEG-04-MISSING-MFA",
-      description: "Session without TOTP MFA fails with 403 MFA_CHALLENGE_REQUIRED",
+      description:
+        "Session without TOTP MFA fails with 403 MFA_CHALLENGE_REQUIRED",
       input: {
         session: { ...baseSession, mfaVerifiedAt: null },
         requestedAction: "DOCTOR_WORKSPACE_READ",
@@ -257,7 +336,8 @@ export function runIamMfaSelfTest() {
     },
     {
       id: "NEG-05-NURSE-RX-SIGN-BLOCKED",
-      description: "Nurse role attempting prescription sign blocked with 403 CLINICIAN_QUALIFICATION_REQUIRED",
+      description:
+        "Nurse role attempting prescription sign blocked with 403 CLINICIAN_QUALIFICATION_REQUIRED",
       input: {
         session: { ...baseSession, role: "NURSE", qualifications: [] },
         requestedAction: "PRESCRIPTION_SIGN",
@@ -267,7 +347,8 @@ export function runIamMfaSelfTest() {
     },
     {
       id: "NEG-06-NURSE-NOTE-CONFIRM-BLOCKED",
-      description: "Nurse role attempting clinical note confirmation blocked with 403 CLINICIAN_QUALIFICATION_REQUIRED",
+      description:
+        "Nurse role attempting clinical note confirmation blocked with 403 CLINICIAN_QUALIFICATION_REQUIRED",
       input: {
         session: { ...baseSession, role: "NURSE", qualifications: [] },
         requestedAction: "CLINICAL_NOTE_CONFIRM",
@@ -277,7 +358,8 @@ export function runIamMfaSelfTest() {
     },
     {
       id: "NEG-07-DOCTOR-WITHOUT-PHYSICIAN-BLOCKED",
-      description: "Doctor role lacking PHYSICIAN qualification blocked from signing",
+      description:
+        "Doctor role lacking PHYSICIAN qualification blocked from signing",
       input: {
         session: { ...baseSession, role: "DOCTOR", qualifications: [] },
         requestedAction: "PRESCRIPTION_SIGN",
@@ -287,7 +369,8 @@ export function runIamMfaSelfTest() {
     },
     {
       id: "NEG-08-CROSS-TENANT-TARGET-BLOCKED",
-      description: "Accessing resource belonging to another tenant blocked with 403 STAFF_IDENTITY_FORBIDDEN",
+      description:
+        "Accessing resource belonging to another tenant blocked with 403 STAFF_IDENTITY_FORBIDDEN",
       input: {
         session: baseSession,
         requestedAction: "DOCTOR_WORKSPACE_READ",
@@ -298,7 +381,8 @@ export function runIamMfaSelfTest() {
     },
     {
       id: "NEG-09-CROSS-CLINIC-TARGET-BLOCKED",
-      description: "Accessing resource belonging to another clinic blocked with 403 STAFF_IDENTITY_FORBIDDEN",
+      description:
+        "Accessing resource belonging to another clinic blocked with 403 STAFF_IDENTITY_FORBIDDEN",
       input: {
         session: baseSession,
         requestedAction: "DOCTOR_WORKSPACE_READ",
@@ -309,7 +393,8 @@ export function runIamMfaSelfTest() {
     },
     {
       id: "NEG-10-SPOOFED-TENANT-HEADER-BLOCKED",
-      description: "Caller-supplied x-tenant-id mismatching principal blocked with 403 STAFF_IDENTITY_FORBIDDEN",
+      description:
+        "Caller-supplied x-tenant-id mismatching principal blocked with 403 STAFF_IDENTITY_FORBIDDEN",
       input: {
         session: baseSession,
         requestedAction: "DOCTOR_WORKSPACE_READ",
@@ -320,7 +405,8 @@ export function runIamMfaSelfTest() {
     },
     {
       id: "NEG-11-SPOOFED-ROLE-HEADER-BLOCKED",
-      description: "Caller-supplied x-role header mismatching principal blocked with 403 ROLE_ASSIGNMENT_REQUIRED",
+      description:
+        "Caller-supplied x-role header mismatching principal blocked with 403 ROLE_ASSIGNMENT_REQUIRED",
       input: {
         session: { ...baseSession, role: "NURSE" },
         requestedAction: "DOCTOR_WORKSPACE_READ",
@@ -331,7 +417,8 @@ export function runIamMfaSelfTest() {
     },
     {
       id: "NEG-12-AUDIT-UNAVAILABLE-FAIL-CLOSED",
-      description: "Audit writer unavailable triggers fail-closed 503 AUDIT_WRITE_FAILED",
+      description:
+        "Audit writer unavailable triggers fail-closed 503 AUDIT_WRITE_FAILED",
       input: {
         session: baseSession,
         requestedAction: "PRESCRIPTION_SIGN",
@@ -342,7 +429,8 @@ export function runIamMfaSelfTest() {
     },
     {
       id: "NEG-13-IDENTITY-UNCONFIGURED-FAIL-CLOSED",
-      description: "Identity resolver unavailable triggers 503 WORKSPACE_IDENTITY_UNCONFIGURED",
+      description:
+        "Identity resolver unavailable triggers 503 WORKSPACE_IDENTITY_UNCONFIGURED",
       input: {
         session: baseSession,
         requestedAction: "DOCTOR_WORKSPACE_READ",
@@ -353,7 +441,8 @@ export function runIamMfaSelfTest() {
     },
     {
       id: "NEG-14-AUTH-UNCONFIGURED-FAIL-CLOSED",
-      description: "Authorization service unavailable triggers 503 WORKSPACE_AUTHORIZATION_UNCONFIGURED",
+      description:
+        "Authorization service unavailable triggers 503 WORKSPACE_AUTHORIZATION_UNCONFIGURED",
       input: {
         session: baseSession,
         requestedAction: "DOCTOR_WORKSPACE_READ",
@@ -364,7 +453,8 @@ export function runIamMfaSelfTest() {
     },
     {
       id: "NEG-15-UNAUTHORIZED-ROLE-STOCK-POSTING",
-      description: "Platform Admin without clinical role attempting stock movement fails with 403",
+      description:
+        "Platform Admin without clinical role attempting stock movement fails with 403",
       input: {
         session: { ...baseSession, role: "PLATFORM_ADMIN", qualifications: [] },
         requestedAction: "STOCK_POSTING_EXECUTE",
@@ -376,7 +466,8 @@ export function runIamMfaSelfTest() {
     // --- Positive Cases (3 items) ---
     {
       id: "POS-01-PHYSICIAN-ALLOWED",
-      description: "Doctor with confirmed TOTP and PHYSICIAN qualification allowed to sign prescription",
+      description:
+        "Doctor with confirmed TOTP and PHYSICIAN qualification allowed to sign prescription",
       input: {
         session: baseSession,
         requestedAction: "PRESCRIPTION_SIGN",
@@ -387,7 +478,8 @@ export function runIamMfaSelfTest() {
     },
     {
       id: "POS-02-NURSE-WORKSPACE-ALLOWED",
-      description: "Nurse with confirmed TOTP on valid tenant allowed to read appointment queue",
+      description:
+        "Nurse with confirmed TOTP on valid tenant allowed to read appointment queue",
       input: {
         session: { ...baseSession, role: "NURSE", qualifications: [] },
         requestedAction: "APPOINTMENT_QUEUE_READ",
@@ -397,51 +489,172 @@ export function runIamMfaSelfTest() {
       expectedCode: "OK",
     },
     {
-      id: "POS-03-VALID-SESSION-REVOCATION-FAIL-CLOSED",
-      description: "Revoking session transitions subsequent request to 403 STAFF_SESSION_REVOKED",
+      id: "POS-03-NURSE-ENCOUNTER-CREATE-ALLOWED",
+      description:
+        "Active nurse may create an Encounter under the existing RBAC contract",
       input: {
-        session: { ...baseSession, revoked: true },
-        requestedAction: "PRESCRIPTION_SIGN",
+        session: { ...baseSession, role: "NURSE", qualifications: [] },
+        requestedAction: "ENCOUNTER_CREATE",
       },
-      expectedStatus: 403,
-      expectedCode: "STAFF_SESSION_REVOKED",
+      expectedStatus: 200,
+      expectedCode: "OK",
     },
+    ...[
+      [
+        "NEG-16-MALFORMED-SESSION-TIMES",
+        {
+          session: {
+            ...baseSession,
+            expiresAt: "not-a-timestamp",
+            mfaVerifiedAt: "not-a-timestamp",
+          },
+          requestedAction: "PRESCRIPTION_SIGN",
+        },
+        "SESSION_EXPIRED",
+      ],
+      [
+        "NEG-17-MISSING-EXPIRY",
+        {
+          session: { ...baseSession, expiresAt: undefined },
+          requestedAction: "PRESCRIPTION_SIGN",
+        },
+        "SESSION_EXPIRED",
+      ],
+      [
+        "NEG-18-INVALID-MFA-TIME",
+        {
+          session: { ...baseSession, mfaVerifiedAt: "not-a-timestamp" },
+          requestedAction: "PRESCRIPTION_SIGN",
+        },
+        "MFA_CHALLENGE_REQUIRED",
+      ],
+      [
+        "NEG-19-UNKNOWN-ACTION",
+        {
+          session: baseSession,
+          requestedAction: "UNREGISTERED_PRIVILEGED_WRITE",
+        },
+        "ACTION_NOT_ALLOWED",
+      ],
+      [
+        "NEG-20-GUEST-WORKSPACE",
+        {
+          session: { ...baseSession, role: "GUEST" },
+          requestedAction: "DOCTOR_WORKSPACE_READ",
+        },
+        "ROLE_ASSIGNMENT_REQUIRED",
+      ],
+      [
+        "NEG-21-MISSING-TARGET-SCOPE",
+        {
+          session: baseSession,
+          requestedAction: "PRESCRIPTION_SIGN",
+          targetScope: null,
+        },
+        "STAFF_IDENTITY_FORBIDDEN",
+      ],
+      [
+        "NEG-22-INACTIVE-USER",
+        {
+          session: { ...baseSession, active: false },
+          requestedAction: "PRESCRIPTION_SIGN",
+        },
+        "USER_ACCOUNT_INACTIVE",
+      ],
+    ].map(([id, input, expectedCode]) => ({
+      id,
+      description: id,
+      input,
+      expectedStatus: expectedCode === "SESSION_EXPIRED" ? 401 : 403,
+      expectedCode,
+    })),
   ];
 
   let passed = 0;
   for (const tc of testCases) {
-    const res = evaluateStaffIdentityRequest(tc.input);
-    const pass = res.statusCode === tc.expectedStatus && res.code === tc.expectedCode;
+    const res = evaluateStaffIdentityRequest({
+      targetScope: baseScope,
+      ...tc.input,
+    });
+    const pass =
+      res.statusCode === tc.expectedStatus && res.code === tc.expectedCode;
     if (!pass) {
       throw new Error(
-        `Self-test failed for ${tc.id}: expected ${tc.expectedStatus} (${tc.expectedCode}), got ${res.statusCode} (${res.code})`
+        `Self-test failed for ${tc.id}: expected ${tc.expectedStatus} (${tc.expectedCode}), got ${res.statusCode} (${res.code})`,
       );
     }
     passed++;
-    results.push({ id: tc.id, status: "PASS", code: res.code, reason: res.reason });
+    results.push({
+      id: tc.id,
+      status: "PASS",
+      code: res.code,
+      reason: res.reason,
+    });
   }
 
-  return { ok: true, total: testCases.length, passed, negativeCount: 15, positiveCount: 3, results };
+  return {
+    ok: true,
+    total: testCases.length,
+    passed,
+    negativeCount: testCases.filter((tc) => tc.id.startsWith("NEG-")).length,
+    positiveCount: testCases.filter((tc) => tc.id.startsWith("POS-")).length,
+    results,
+  };
 }
 
 /**
  * Verify Field Documentation Integration
  */
 export function verifyFieldDocumentation(root = WORKSPACE_ROOT) {
-  const fieldPackPath = path.join(root, "docs", "26-N3-PRE-PILOT-GATES-FIELD-PACK.md");
-  invariant(existsSync(fieldPackPath), `Field pack not found at ${fieldPackPath}`);
-
-  const content = readFileSync(fieldPackPath, "utf8");
-  invariant(content.includes("§13.1-02"), "Field pack must mention §13.1-02");
-  invariant(
-    content.includes("BOUND-01-MFA-ENFORCEMENT") ||
-    content.includes("MFA") ||
-    content.includes("TOTP"),
-    "Field pack must document MFA / TOTP requirements"
+  const fieldPackPath = path.join(
+    root,
+    "docs",
+    "26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
   );
   invariant(
-    content.includes("越权") || content.includes("会话撤销"),
-    "Field pack must document privilege escalation and session revocation walkthrough"
+    existsSync(fieldPackPath),
+    `Field pack not found at ${fieldPackPath}`,
+  );
+
+  const content = readFileSync(fieldPackPath, "utf8");
+  const section = content.match(
+    /## 三之二、§13\.1-02[\s\S]*?(?=\n## 四、)/u,
+  )?.[0];
+  invariant(section, "Field pack must contain complete §13.1-02 section");
+  const expectedResults = new Map([
+    ["E2E-01", "正常进入医生工作台"],
+    ["E2E-02", "正确阻断并提示验证码错误"],
+    ["E2E-03", "正确阻断护士正式病历确认"],
+    ["E2E-04", "正确阻断护士签发处方"],
+    ["E2E-05", "跨诊所范围隔离生效"],
+    ["E2E-06", "会话撤销即时生效 Fail-Closed"],
+  ]);
+  for (const [id, expected] of expectedResults) {
+    const row = section
+      .split("\n")
+      .find((line) => line.includes(`| **${id}** |`));
+    invariant(
+      row && row.includes(`[ ] ${expected}`) && row.includes("待现场医生手签"),
+      `${id} must have the expected result, unchecked, and unsigned`,
+    );
+  }
+  for (const phrase of [
+    "TOTP",
+    "错误",
+    "护士",
+    "病历",
+    "处方",
+    "跨诊所",
+    "会话撤销",
+    "GO_LIVE_WITHHELD",
+  ]) {
+    invariant(section.includes(phrase), `Field pack missing ${phrase}`);
+  }
+  invariant(!/\[x\]/iu.test(section), "Field drill must not be pre-checked");
+  invariant(
+    section.includes("医生演练人（手签）：待") &&
+      section.includes("技术值守人（手签）：待"),
+    "Human sign-off fields must remain pending",
   );
 
   return { ok: true, fieldPackChecked: true };
@@ -449,7 +662,54 @@ export function verifyFieldDocumentation(root = WORKSPACE_ROOT) {
 
 export function main() {
   const args = process.argv.slice(2);
-  const isSelfTest = args.includes("--self-test");
+  invariant(
+    args.length === 1 &&
+      ["--self-test", "--local-http-contract"].includes(args[0]),
+    "Usage: --self-test | --local-http-contract",
+  );
+
+  if (args[0] === "--local-http-contract") {
+    verifyFieldDocumentation();
+    const files = [
+      "src/routes/staff-identity.test.ts",
+      "src/routes/clinical-notes.test.ts",
+      "src/routes/prescriptions.test.ts",
+      "src/routes/encounters.test.ts",
+    ];
+    const child = spawnSync(
+      "corepack",
+      [
+        "pnpm",
+        "--filter",
+        "@ai-clinic/integration",
+        "exec",
+        "vitest",
+        "run",
+        ...files,
+      ],
+      {
+        cwd: WORKSPACE_ROOT,
+        shell: process.platform === "win32",
+        stdio: "inherit",
+      },
+    );
+    invariant(
+      child.status === 0,
+      `Local HTTP route contract tests failed: ${child.error?.message ?? child.status}`,
+    );
+    console.log(
+      JSON.stringify({
+        gateId: "§13.1-02",
+        classification: "LOCAL_HTTP_CONTRACT_WITH_SIMULATED_DEPENDENCIES",
+        routeTestFiles: files,
+        gateStatus: "AWAITING_VALIDATION",
+        goLiveStatus: "GO_LIVE_WITHHELD",
+        dualHostE2E: "UNVERIFIED",
+        fieldSignoff: "WITHHELD",
+      }),
+    );
+    return;
+  }
 
   const selfTestResult = runIamMfaSelfTest();
   const docResult = verifyFieldDocumentation();
@@ -466,21 +726,22 @@ export function main() {
       passed: selfTestResult.passed,
     },
     fieldDocVerification: docResult,
-    gateStatus: "IAM_MFA_SCOPE_E2E_SUITE_VERIFIED",
+    gateStatus: "SYNTHETIC_POLICY_SELF_TEST_ONLY",
     goLiveStatus: "GO_LIVE_WITHHELD",
     timestamp: new Date().toISOString(),
-    boundariesVerified: [
-      "BOUND-01-MFA-CHALLENGE-FAIL-CLOSED (HTTP 403 MFA_CHALLENGE_REQUIRED)",
-      "BOUND-02-ROLE-QUALIFICATION-FAIL-CLOSED (HTTP 403 CLINICIAN_QUALIFICATION_REQUIRED)",
-      "BOUND-03-TENANT-SCOPE-ISOLATION (HTTP 403 STAFF_IDENTITY_FORBIDDEN)",
-      "BOUND-04-SESSION-REVOCATION-FAIL-CLOSED (HTTP 403 STAFF_SESSION_REVOKED)",
-      "BOUND-05-SYSTEM-READINESS-FAIL-CLOSED (HTTP 503 AUDIT_WRITE_FAILED / UNCONFIGURED)",
+    boundariesSimulated: [
+      "BOUND-01-MFA-CHALLENGE-FAIL-CLOSED (simulated 403 MFA_CHALLENGE_REQUIRED)",
+      "BOUND-02-ROLE-QUALIFICATION-FAIL-CLOSED (simulated 403 CLINICIAN_QUALIFICATION_REQUIRED)",
+      "BOUND-03-TENANT-SCOPE-ISOLATION (simulated 403 STAFF_IDENTITY_FORBIDDEN)",
+      "BOUND-04-SESSION-REVOCATION-FAIL-CLOSED (simulated 403 STAFF_SESSION_REVOKED)",
+      "BOUND-05-SYSTEM-READINESS-FAIL-CLOSED (simulated 503 AUDIT_WRITE_FAILED / UNCONFIGURED)",
     ],
-    nextAction: "Execute on-site human staff login & privilege escalation walkthrough at physical clinic.",
+    nextAction:
+      "Execute on-site human staff login & privilege escalation walkthrough at physical clinic.",
   };
 
   console.log(JSON.stringify(report, null, 2));
-  console.log("IAM_MFA_SCOPE_E2E_SUITE=PASS");
+  console.log("IAM_MFA_SYNTHETIC_POLICY_SELF_TEST=PASS");
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

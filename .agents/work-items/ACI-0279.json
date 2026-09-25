@@ -41,12 +41,12 @@
   "acceptance_criteria": [
     "交付 verify-iam-mfa-scope-e2e.mjs 自动化/半自动化现场演练测试套件，内置 5 大防线完整负例断言与自检通过",
     "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md 补充 §13.1-02 现场实操演练表及医生线下核验步骤",
-    "本地与双机环境演练套件执行全绿（MFA 拦截、护士签方拦截、跨租户拦截、会话撤销即刻拦截）",
+    "本地真实 HTTP 路由契约测试执行全绿并明确模拟依赖范围；双机与现场真实员工演练须另有去敏请求/响应、服务端审计和签字原件，否则 §13.1-02 保持 WITHHELD",
     "保持 GO_LIVE_WITHHELD 严格有效",
     "治理检查全数通过，停在 AWAITING_VALIDATION 等待独立复核"
   ],
   "safe_default": "STOP_NO_WRITE",
-  "implementation_principal": "antigravity@host",
+  "implementation_principal": "codex@host",
   "validation_principal": "reviewer.independent",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
@@ -55,12 +55,12 @@
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0279.json",
-    "integrity_sha256": "70e36c818c957e9b512ffa9be69619f9285c08ab2891107ad3343b869e01b467"
+    "integrity_sha256": "d44a36a679bb5ec27fe1d761c37791e879c22bd7b1a6c6524ef8911eabb86042"
   },
   "agent_output_ref": {
-    "uri": "repo://.agents/work-items/agent-outputs/ACI-0279.json",
-    "integrity_sha256": "6135327b2724a7227ef15354eb313f4bf2f2a465e4b1df59d2928ddc7fd9e51d"
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0279-vr027901-remediation.json",
+    "integrity_sha256": "5bd9e21287683d8706d508c6ff7a3af29e47ca0625e47fcfb8971026ce46095b"
   },
-  "notes": "Delivered automated verification suite verify-iam-mfa-scope-e2e.mjs with 18 self-tests passing. Documented Section 3-2 field walkthrough in docs/26. Maintained GO_LIVE_WITHHELD. Awaiting independent review.",
-  "integrity_sha256": "4ce57222afb91d8d0109add16cf85e2d5ab3fa818a7a36ebe9b147811f5c8964"
+  "notes": "VR-027901 F1-F3/G1/Q1 remediation on isolated branch. 25 synthetic cases and 97 local HTTP route tests with simulated dependencies passed. No dual-host or physical-field E2E; §13.1-02 and pilot WITHHELD; independent non-implementer review pending.",
+  "integrity_sha256": "4de63ade9675bf3f7b23f1a9c9026c4c63ce4d9e965ba71523afc8b4ccf6905c"
 }

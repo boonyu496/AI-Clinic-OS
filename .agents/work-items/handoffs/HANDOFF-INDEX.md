@@ -9,7 +9,7 @@
 
 ## 当前未关闭 WorkItem
 
-| ACI-0279 | AWAITING_VALIDATION | 交付计划 §13.1-02 自动化套件（verify-iam-mfa-scope-e2e.mjs）18 项自检 PASS（15 负例 + 3 正例）；docs/26 补充三之二现场演练表；维持 GO_LIVE_WITHHELD，待独立复核（非 antigravity@host）。 |
+| ACI-0279 | AWAITING_VALIDATION | VR-027901 FAIL 后由 codex@host 隔离返修；25 项合成自检、本地 HTTP 契约 97 项（模拟依赖），现场表与哈希修正；§13.1-02/试点 WITHHELD，待非实施者复核 exact SHA。 |
 | ACI-0278 | ACCEPTED | VR-027815 独立复核 PASS（antigravity@host 在干净 detached worktree 复核 R1/R2 整改无误，全量回归测试 100% 通过）；项目所有者最终验收（AP-027801）；候选 b1efd2e 合入本地 main。§13.1-03 维持 UNVERIFIED_REAL_INTEGRATION / WITHHELD，真实试点保持 GO_LIVE_WITHHELD。 |
 | ACI-0277 | ACCEPTED | VR-027704 独立复核 PASS（状态逐项对齐，docs/26 与 SECTION-13-1 一致）；项目所有者正式下达最终验收（AP-027701）。真实试点保持 GO_LIVE_WITHHELD。 |
 | ACI-0276 | ACCEPTED | VR-027604 exact SHA fa393d4 独立复核 CONDITIONAL_PASS，项目所有者本轮直接授权验收并核认模态契约（AP-027601）；本地 main 已含候选。服务器部署目标与连通性待确认；GO_LIVE_WITHHELD。 |
