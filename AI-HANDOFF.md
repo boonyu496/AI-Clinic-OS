@@ -12931,3 +12931,35 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
 - 下一步明确动作：
   - 推进 N3 阶段下一项门禁（如由诊所负责人书面批准 §13.1-05 患者知情同意书与隐私政策，或批准 §13.1-06 自助发药合规制度）。
 - 建议使用的技能：`handoff`
+
+## 2026-09-26 11:18 +08:00 antigravity@host §13.1-05 患者接诊录音知情同意与隐私政策归档确认与门禁关闭
+
+- 更新时间与状态：2026-09-26 11:18 +08:00；交付计划第 13.1 节门禁 §13.1-05 经项目所有者签署确认通过（`SECTION-13-1-05-owner-privacy-policy-signoff-confirmation.json`），状态置为 `VERIFIED_PASS`。交付计划第 13.1 节已完成 5/9（§13.1-01、§13.1-02、§13.1-04、§13.1-05、§13.1-07）。真实患者试点严格保持 `GO_LIVE_WITHHELD`。
+- 任务目标：依据项目所有者指令（“已完成完成纸质原件归档留存。请做好记录然后pass”），记录遂宁试点诊所管理负责人书面批准患者接诊录音知情同意书与隐私/数据留存/删除政策事实，关闭门禁 §13.1-05，并同步核查准入包与行动指南。
+- 完成结果：
+  1. 生成所有者凭证：`.agents/work-items/human-gates/SECTION-13-1-05-owner-privacy-policy-signoff-confirmation.json`，记录患者接诊录音知情同意书与隐私及数据留存/删除政策审批与纸质手签归档；
+  2. 同步准入清单：更新 `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md` 与 `.agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md` 中 §13.1-05 准入状态为 `VERIFIED_PASS`（现场已实机完成，所有者已确认）；
+  3. 严格维持红线：零真实患者数据、零远程推送、公网 80/443 DROP、生产 DNS 未解析，真实试点严格保持 `GO_LIVE_WITHHELD`。
+- 变更文件：
+  - `.agents/work-items/human-gates/SECTION-13-1-05-owner-privacy-policy-signoff-confirmation.json`
+  - `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md`
+  - `.agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - `node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs` -> PASS
+  - `node .agents/scripts/check-governance.mjs` -> PASS
+  - `node .agents/scripts/check-work-items.mjs` -> PASS
+  - `node .agents/scripts/check-handoffs.mjs` -> PASS
+  - `node .agents/scripts/check-sensitive-logs.mjs` -> PASS
+  - `git diff --check` -> PASS
+- 数据归属/权限/审计/临床安全影响：
+  - 纯治理与准入台账更新，无业务代码或运行时变更；
+  - 零远程推送；零公网端口暴露；
+  - 真实患者试点严格保持 `GO_LIVE_WITHHELD`。
+- 阻塞或剩余风险：
+  - §13.1 剩余 4 项门禁（§13.1-03 真实回执、§13.1-06 发药制度书面批准、§13.1-08 应急离线演练记录、§13.1-09 试点范围三方签署）仍待推进。
+- 下一步明确动作：
+  - 推进 N3 阶段下一项门禁（如由诊所合规负责人书面批准 §13.1-06 自助发药操作制度与经办人员权限）。
+- 建议使用的技能：`handoff`
