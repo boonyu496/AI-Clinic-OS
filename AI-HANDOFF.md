@@ -12867,3 +12867,35 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   - 维持 `FREE` 在岗锁；
   - 推进 N3 阶段下一项门禁（如由遂宁现场主治医师执行 §13.1-02 现场实操走查与纸质手签）。
 - 建议使用的技能：`handoff`
+
+## 2026-09-26 09:12 +08:00 antigravity@host §13.1-02 现场实操演练手签归档记录与门禁关闭
+
+- 更新时间与状态：2026-09-26 09:12 +08:00；交付计划第 13.1 节门禁 §13.1-02 经项目所有者签署确认通过（`SECTION-13-1-02-owner-on-site-walkthrough-confirmation.json`），状态置为 `VERIFIED_PASS`。交付计划第 13.1 节已完成 3/9（§13.1-01、§13.1-02、§13.1-07）。真实患者试点严格保持 `GO_LIVE_WITHHELD`。
+- 任务目标：依据项目所有者指令（“纸质演练表上手写签字归档我授权通过，请你记录，然后进入下一项”），记录遂宁试点诊所主治医师及技术值守人员实操走查手签原件归档事实，关闭门禁 §13.1-02，并同步核查准入包与行动指南。
+- 完成结果：
+  1. 生成所有者凭证：`.agents/work-items/human-gates/SECTION-13-1-02-owner-on-site-walkthrough-confirmation.json`，记录 E2E-01～E2E-06 走查合格及医生与技术值守人纸质手签归档确认；
+  2. 同步准入清单：更新 `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md` 与 `.agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md` 中 §13.1-02 准入状态为 `VERIFIED_PASS`（现场已实机完成，所有者已确认）；
+  3. 严格维持红线：零真实患者数据、零远程推送、公网 80/443 DROP、生产 DNS 未解析，真实试点严格保持 `GO_LIVE_WITHHELD`。
+- 变更文件：
+  - `.agents/work-items/human-gates/SECTION-13-1-02-owner-on-site-walkthrough-confirmation.json`
+  - `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md`
+  - `.agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - `node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs` -> PASS
+  - `node .agents/scripts/check-governance.mjs` -> PASS
+  - `node .agents/scripts/check-work-items.mjs` -> PASS
+  - `node .agents/scripts/check-handoffs.mjs` -> PASS
+  - `node .agents/scripts/check-sensitive-logs.mjs` -> PASS
+  - `git diff --check` -> PASS
+- 数据归属/权限/审计/临床安全影响：
+  - 纯治理与准入台账更新，无业务代码或运行时变更；
+  - 零远程推送；零公网端口暴露；
+  - 真实患者试点严格保持 `GO_LIVE_WITHHELD`。
+- 阻塞或剩余风险：
+  - §13.1 剩余 6 项门禁（§13.1-03 真实回执、§13.1-04 医生业务闭环签字、§13.1-05 知情同意书书面批准、§13.1-06 发药制度书面批准、§13.1-08 应急离线演练记录、§13.1-09 试点范围三方签署）仍待推进。
+- 下一步明确动作：
+  - 推进 N3 阶段下一项门禁（如由诊所临床负责人/主治医师执行 §13.1-04 业务闭环核验与签字，或由诊所负责人签署 §13.1-05/§13.1-06 管理制度）。
+- 建议使用的技能：`handoff`
