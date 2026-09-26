@@ -12899,3 +12899,35 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
 - 下一步明确动作：
   - 推进 N3 阶段下一项门禁（如由诊所临床负责人/主治医师执行 §13.1-04 业务闭环核验与签字，或由诊所负责人签署 §13.1-05/§13.1-06 管理制度）。
 - 建议使用的技能：`handoff`
+
+## 2026-09-26 09:47 +08:00 antigravity@host §13.1-04 医生临床业务闭环现场核验手签归档与门禁关闭
+
+- 更新时间与状态：2026-09-26 09:47 +08:00；交付计划第 13.1 节门禁 §13.1-04 经项目所有者签署确认通过（`SECTION-13-1-04-owner-doctor-clinical-signoff-confirmation.json`），状态置为 `VERIFIED_PASS`。交付计划第 13.1 节已完成 4/9（§13.1-01、§13.1-02、§13.1-04、§13.1-07）。真实患者试点严格保持 `GO_LIVE_WITHHELD`。
+- 任务目标：依据项目所有者指令（“已经完成。由诊所主治执业医生（临床负责人）在四川遂宁诊所物理现场，依照 docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md 执行 §13.1-04 正式病历确认、Safety Engine 规则拦截、正式签方、模式 A 手动发药与库存过账全业务闭环实操核验，并在纸质核验单上手写签字留存归档”），记录主治执业医生全业务闭环核验手签原件归档事实，关闭门禁 §13.1-04，并同步核查准入包与行动指南。
+- 完成结果：
+  1. 生成所有者凭证：`.agents/work-items/human-gates/SECTION-13-1-04-owner-doctor-clinical-signoff-confirmation.json`，记录病历确认、处方签署、安全拦截、模式 A 发药与库存过账 6 项核验合格及医生手签归档确认；
+  2. 同步准入清单：更新 `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md` 与 `.agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md` 中 §13.1-04 准入状态为 `VERIFIED_PASS`（现场已实机完成，所有者已确认）；
+  3. 严格维持红线：零真实患者数据、零远程推送、公网 80/443 DROP、生产 DNS 未解析，真实试点严格保持 `GO_LIVE_WITHHELD`。
+- 变更文件：
+  - `.agents/work-items/human-gates/SECTION-13-1-04-owner-doctor-clinical-signoff-confirmation.json`
+  - `docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md`
+  - `.agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - `node infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs` -> PASS
+  - `node .agents/scripts/check-governance.mjs` -> PASS
+  - `node .agents/scripts/check-work-items.mjs` -> PASS
+  - `node .agents/scripts/check-handoffs.mjs` -> PASS
+  - `node .agents/scripts/check-sensitive-logs.mjs` -> PASS
+  - `git diff --check` -> PASS
+- 数据归属/权限/审计/临床安全影响：
+  - 纯治理与准入台账更新，无业务代码或运行时变更；
+  - 零远程推送；零公网端口暴露；
+  - 真实患者试点严格保持 `GO_LIVE_WITHHELD`。
+- 阻塞或剩余风险：
+  - §13.1 剩余 5 项门禁（§13.1-03 真实回执、§13.1-05 知情同意书书面批准、§13.1-06 发药制度书面批准、§13.1-08 应急离线演练记录、§13.1-09 试点范围三方签署）仍待推进。
+- 下一步明确动作：
+  - 推进 N3 阶段下一项门禁（如由诊所负责人书面批准 §13.1-05 患者知情同意书与隐私政策，或批准 §13.1-06 自助发药合规制度）。
+- 建议使用的技能：`handoff`
