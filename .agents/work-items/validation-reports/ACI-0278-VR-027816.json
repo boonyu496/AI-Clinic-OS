@@ -1,0 +1,80 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027816",
+  "work_item_id": "ACI-0278",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "5739a79c0fddcaa3929842cbb4c4bf6ff13bfa8a",
+  "parent_commit": "952600ae2a6ac7d1f468ca2aef07ec81a1faba47",
+  "commands": [
+    "git rev-parse HEAD and parent; git status --porcelain=v1; git diff --check parent..HEAD; compare changed_paths",
+    "Recompute WorkItem and AgentOutput compact self-hashes and agent_output_ref byte hash",
+    "Compare business receipt and verifier blobs with 874975be",
+    "node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs --self-test",
+    "node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs --verify-raw-receipts",
+    "node .agents/scripts/check-governance.mjs; node .agents/scripts/check-work-items.mjs; node .agents/scripts/check-handoffs.mjs; node .agents/scripts/check-sensitive-logs.mjs",
+    "Read-only SSH docker inspect to 82.156.85.60",
+    "Read-only docker inspect, image tags, sha256sum, and docker diff on 82.156.85.60 and 154.8.237.187"
+  ],
+  "results": [
+    {
+      "command": "Exact SHA, clean detached worktree, diff check, and changed paths",
+      "status": "PASS",
+      "detail": "HEAD 5739a79c, parent 952600ae, porcelain empty, diff --check clean, 33/33 changed_paths match."
+    },
+    {
+      "command": "Governance self-hashes and receipt byte identity",
+      "status": "PASS",
+      "detail": "WorkItem and AgentOutput compact self-hashes match. agent_output_ref matches file bytes. Twelve business receipt blobs and the verifier blob match 874975be. Manifest hash 7bac826ff35acba2b94600414974f8f64f1b1b456fff66e7f43482e33cda2ea7."
+    },
+    {
+      "command": "Offline verifier self-test and raw receipts",
+      "status": "PASS",
+      "detail": "39 negative and 3 positive probes PASS. Raw receipts SYNTHETIC_RAW_RECEIPTS_CONSISTENT with sourceVerification=UNVERIFIED and GO_LIVE_WITHHELD."
+    },
+    {
+      "command": "Governance scripts on the candidate tree",
+      "status": "PASS",
+      "detail": "check-governance, check-work-items, check-handoffs (151), and check-sensitive-logs pass."
+    },
+    {
+      "command": "Fresh read-only host image attestation",
+      "status": "NOT_RUN",
+      "detail": "TCP 22 to 82.156.85.60 succeeded, then SSH banner exchange timed out twice. No new docker inspect or in-container hashes."
+    },
+    {
+      "command": "Fresh read-only host image attestation after SSH recovery",
+      "status": "PASS",
+      "detail": "Clinical container image, tag 8a94193048b9, start time, and four manifest file hashes match. docker diff shows 998 /app/dist overlay paths. ERP backend image and tag production-erpnext-marley:60ee5e637adf match. Read-only."
+    }
+  ],
+  "coverage": [
+    "VR-027814 R1 manifest and evidence image identity correction",
+    "VR-027814 R2 exact parent changed_paths and diff whitespace",
+    "Unchanged business receipt bytes and unchanged verifier fail-closed sourceVerification",
+    "Section 13.1-03 remains UNVERIFIED_REAL_INTEGRATION / WITHHELD"
+  ],
+  "unverified_items": [
+    "Running /app/dist provenance for the 994 overlay paths outside the four attested files",
+    "Full pnpm verify, integration tests, and typecheck in this clean checkout",
+    "docs/26 and the Section 13.1 sign-off pack still describe missing full-chain receipts",
+    "Human acceptance of this unmerged candidate; AP-027801 remains bound to b1efd2e and VR-027815"
+  ],
+  "conclusion": "CONDITIONAL_PASS",
+  "scope_limit": "R1/R2 identity text matches a fresh read-only host attestation for the declared image and four file hashes. The rest of the /app/dist overlay remains UNVERIFIED. This review does not replace VR-027815 or AP-027801, does not merge 5739a79c, and does not advance Section 13.1-03 or lift GO_LIVE_WITHHELD.",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027816.md",
+      "integrity_sha256": "1957e219e3567df2b362547feb998c498aea3ebea8b036e9935881bd208bf1c8"
+    }
+  ],
+  "integrity_sha256": "36b92333edb059f488f10e34d26cc1f10eca237cfa91ada444078103aa323779"
+}

@@ -12808,3 +12808,62 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   - 维持 `FREE` 在岗锁；
   - 推进 N3 阶段下一项门禁（如由独立复核人开展 ACI-0278 VR-027814 返修候选独立复核，或准备线下走查实操）。
 - 建议使用的技能：`handoff`
+
+## 2026-09-25 23:20 +08:00 cursor@host ACI-0278 VR-027814 返修候选独立复核 VR-027816
+
+- 更新时间与状态：2026-09-25 23:20 +08:00。结论 `CONDITIONAL_PASS`，仅限 R1/R2 离线声明返修。主线 ACI-0278 保持 `ACCEPTED`（`b1efd2e` / `VR-027815` / `AP-027801`）。未合入候选 `5739a79c` 未合并。§13.1-03 保持 `UNVERIFIED_REAL_INTEGRATION / WITHHELD`，试点保持 `GO_LIVE_WITHHELD`。
+- 任务目标：在干净 detached worktree 复核 VR-027814 返修候选 `5739a79c0fddcaa3929842cbb4c4bf6ff13bfa8a`（父提交 `952600ae2a6ac7d1f468ca2aef07ec81a1faba47`）。既有 `VR-027815` 已绑定另一提交 `b1efd2e`，本报告使用 `VR-027816`，避免覆盖已验收证据。
+- 完成结果：镜像身份声明与 VR-027814 要求的基础镜像、可写层覆盖和四个编译文件哈希一致；33/33 `changed_paths` 与父差分一致；12 份业务回执和验证器相对 `874975be` 字节不变；离线验证器 39 负例 / 3 正例通过，`sourceVerification=UNVERIFIED`。本轮没有新的现场回读，因此不把 §13.1-03 推进为真实集成已验证。
+- 变更文件：`.agents/work-items/validation-reports/ACI-0278-VR-027816.md`，`.agents/work-items/validation-reports/ACI-0278-VR-027816.json`，`.agents/work-items/handoffs/ACI-0278.md`，`.agents/work-items/handoffs/HANDOFF-INDEX.md`，`AI-HANDOFF.md`，`AI-ONDUTY.md`，`C:\Temp\ai-clinic-os-handoff.md`。候选代码未改。上述治理文件尚未提交。
+- 实际执行的检查及结果：干净 detached exact SHA / 父 SHA / 空 porcelain / `git diff --check` PASS；自哈希 PASS；验证器自检与原始回执 PASS；候选树上四项治理脚本 PASS。只读 SSH 到 `82.156.85.60:22` 两次在横幅交换超时，TCP 22 可达。未跑全量 `pnpm verify`。未推送，未合入，未部署。
+- 数据归属/权限/审计/临床安全影响：未改临床或经营记录，未使用新的患者数据，未把可写层覆盖提升为镜像构建证明。`GO_LIVE_WITHHELD` 保持。
+- 阻塞或剩余风险：本轮缺少新的 `docker inspect` 与容器内哈希；`docs/26` 与签署包仍写缺少完整链路回执；运行源码来源仍 `UNVERIFIED`。
+- 下一步明确动作：保持 `5739a79c` 未合入。SSH 恢复后由非实施者补只读镜像回读。在此之前不得把 §13.1-03 标为已验证，不得解除试点，不得推送。
+- 建议使用的技能：独立复核规程。
+
+## 2026-09-25 23:25 +08:00 cursor@host ACI-0278 VR-027816 只读镜像回读
+
+- 更新时间与状态：2026-09-25 23:25 +08:00。VR-027816 维持 `CONDITIONAL_PASS`。§13.1-03 维持 `UNVERIFIED_REAL_INTEGRATION / WITHHELD`，试点维持 `GO_LIVE_WITHHELD`。
+- 任务目标：SSH 横幅恢复后，对合成测试双机做只读镜像回读，对照候选 `5739a79c` 的 `manifest.json`。
+- 完成结果：临床容器 Image、Config 标签 `8a94193048b9`、启动时间 `2026-09-25T03:19:32.676260491Z` 和四个清单内编译文件哈希一致。`docker diff` 显示 `/app/dist` 下 998 个覆盖路径，清单只覆盖其中 4 个。经营容器 Image 与标签 `clinic-os/production-erpnext-marley:60ee5e637adf`、摘要 `sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54` 一致。
+- 变更文件：`.agents/work-items/validation-reports/ACI-0278-VR-027816.md`，`.agents/work-items/validation-reports/ACI-0278-VR-027816.json`，`.agents/work-items/handoffs/ACI-0278.md`，`.agents/work-items/handoffs/HANDOFF-INDEX.md`，`AI-HANDOFF.md`，`AI-ONDUTY.md`，`C:\Temp\ai-clinic-os-handoff.md`。未改候选代码，未提交。
+- 实际执行的检查及结果：临床机与经营机只读 `docker inspect` / `sha256sum` / `docker diff` 完成。未重放 HTTP，未部署，未推送，未合入。
+- 数据归属/权限/审计/临床安全影响：未写入临床或经营数据。四个已记录文件与清单一致。其余覆盖路径的来源仍 `UNVERIFIED`。`GO_LIVE_WITHHELD` 保持。
+- 阻塞或剩余风险：可写层远大于清单中的四个文件；`docs/26` 与签署包理由句仍写缺少完整链路回执；`5739a79c` 仍未合入，且不能替换 `AP-027801`。
+- 下一步明确动作：保持候选未合入。不得把 §13.1-03 标为已验证，不得解除试点，不得推送。
+- 建议使用的技能：独立复核规程。
+
+## 2026-09-26 08:36 +08:00 antigravity@host ACI-0278 VR-027816 治理复核凭据提交与基线收口
+
+- 更新时间与状态：2026-09-26 08:36 +08:00；项目所有者已确认维持候选 `5739a79c` 不予合入（保持 ACI-0278 既有 `AP-027801` 验收基线与 §13.1-03 WITHHELD 状态不变），完成 VR-027816 独立复核凭据固化并收口工作树为 clean 基线。
+- 任务目标：依据项目所有者指令（“完成的 ACI-0278-VR-027816.md 独立复核凭据及交接记录提交固化至本地 main 分支，确认维持候选 5739a79c 不予合入，收口工作树为 clean 基线”），将工作树中已完成的 VR-027816 独立复核报告、任务交接与在岗锁收口提交固化至本地 `main` 分支。
+- 完成结果：
+  1. 固化提交：将 `.agents/work-items/validation-reports/ACI-0278-VR-027816.md`、`.agents/work-items/validation-reports/ACI-0278-VR-027816.json`、`.agents/work-items/handoffs/ACI-0278.md`、`HANDOFF-INDEX.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md` 统一打包为治理提交；
+  2. 明确裁决：维持候选 `5739a79c` 不予合入 `main`，不替换既有 `AP-027801`（`b1efd2e`）验收凭单，§13.1-03 保持 `UNVERIFIED_REAL_INTEGRATION / WITHHELD`；
+  3. 恢复干净基线：提交后 `git status` 恢复为 clean；`AI-ONDUTY.md` 保持 `FREE`；
+  4. 严格维持红线：零真实患者数据、零远程推送、未开放公网 80/443、生产 DNS 未解析、试点严格保持 `GO_LIVE_WITHHELD`。
+- 变更文件：
+  - `.agents/work-items/validation-reports/ACI-0278-VR-027816.json`
+  - `.agents/work-items/validation-reports/ACI-0278-VR-027816.md`
+  - `.agents/work-items/handoffs/ACI-0278.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - `C:\Temp\ai-clinic-os-handoff.md`
+- 实际执行的检查及结果：
+  - `node .agents/scripts/check-governance.mjs` -> PASS
+  - `node .agents/scripts/check-work-items.mjs` -> PASS
+  - `node .agents/scripts/check-handoffs.mjs` -> PASS
+  - `node .agents/scripts/check-sensitive-logs.mjs` -> PASS
+  - `git diff --check` -> PASS
+- 数据归属/权限/审计/临床安全影响：
+  - 纯治理元数据固化，无业务代码或运行时变更；
+  - 零远程推送；零公网端口暴露；
+  - 真实患者试点严格保持 `GO_LIVE_WITHHELD`。
+- 阻塞或剩余风险：
+  - 遂宁试点诊所主治医师及技术人员实机现场走查与手写签字原件留存待办；
+  - §13.1 其余门禁（§13.1-02 现场手签、§13.1-03 真实回执、§13.1-04～06、08部分、09）仍待推进。
+- 下一步明确动作：
+  - 维持 `FREE` 在岗锁；
+  - 推进 N3 阶段下一项门禁（如由遂宁现场主治医师执行 §13.1-02 现场实操走查与纸质手签）。
+- 建议使用的技能：`handoff`
