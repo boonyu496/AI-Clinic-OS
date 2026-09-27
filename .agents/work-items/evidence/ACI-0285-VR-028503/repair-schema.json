@@ -1,0 +1,20 @@
+[
+  {
+    "file": "ACI-0285.json",
+    "schema": "work-item.schema.json",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "file": "agent-outputs/ACI-0285.json",
+    "schema": "agent-output.schema.json",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "file": "task-requests/ACI-0285.json",
+    "schema": "task-request.schema.json",
+    "status": "PASS",
+    "errors": []
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "work_item_id": "ACI-0285",
+  "reviewed_candidate": "95a897f6cce3b8521d800037d0b7d87f9f5ec047",
+  "implementation_principals": [
+    "antigravity@host",
+    "codex@host",
+    "cursor@host"
+  ],
+  "current_actor": "codex@host",
+  "current_role": "REPAIR_AND_VERIFICATION_NOT_FINAL_INDEPENDENT_ACCEPTANCE",
+  "pending_review_principal": "copilot@host",
+  "pending_review_status": "NOT_RUN_NOT_DISPATCHED",
+  "source": "Candidate implementation-matrix and WorkItem identify codex@host as production repair author; author cannot self-accept."
+}

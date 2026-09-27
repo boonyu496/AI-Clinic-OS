@@ -45,9 +45,7 @@
         "when": "BEFORE_ACCEPTANCE",
         "approver_role": "PROJECT_OWNER",
         "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
-        "evidence_kinds": [
-          "independent_review"
-        ]
+        "evidence_kinds": ["independent_review"]
       }
     ]
   },
@@ -72,12 +70,24 @@
     "infra/operations/pre-pilot-gates/**",
     "AI-ONDUTY.md",
     "AI-HANDOFF.md",
-    "package.json"
+    "package.json",
+    "services/integration/src/ports/patient-confirmation-gate.ts",
+    "services/integration/src/patient-confirmation-runtime*",
+    "services/integration/migrations/0064*",
+    "services/integration/src/testing/clin-core*",
+    "apps/doctor-web/src/pages/QuickVisit*",
+    "apps/doctor-web/src/workspace/PatientDirectoryPage*",
+    "apps/doctor-web/src/api/encounter-start*",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/api/clinic-api.test.ts",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/09-RBAC-PERMISSIONS.md"
   ],
   "forbidden_actions": [
     "禁止在代码、工单或测试中硬编码真实患者隐私信息（PHI）",
     "禁止在无人工消歧确认存根的情况下自动静默合并同名/重号患者",
-    "禁止绕过 DOCTOR 角色或 PHYSICIAN 资格直接创建接诊",
+    "禁止未授权主体创建接诊；Quick Visit / Encounter 创建仅限同租户同诊所服务端授权的 DOCTOR、NURSE、CLINIC_ADMIN 进行就诊登记与流程启动；创建不代表医生已接诊、诊断已确认或病历已签署，也不授予其他临床权限；正式病历确认/签署、处方签发及 ENCOUNTER_COMPLETE 仍严格禁止非 DOCTOR+PHYSICIAN 操作",
     "禁止实施者自我最终验收",
     "禁止解除 GO_LIVE_WITHHELD 或启用生产流量"
   ],
@@ -88,6 +98,13 @@
       "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
       "classification": "NO_PATIENT_DATA",
       "note": "Owner G0-02 policy ruling on SCOPE-CLIN-01 and SCOPE-CLIN-02"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0285-owner-encounter-registration-policy-ruling.json",
+      "integrity_sha256": "83f4873294094a4367ffbe221fd656348828eb14b8a88ce4320938ebdf8823c1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner Option A ruling; registration does not authorize formal clinical actions"
     }
   ],
   "expected_outputs": [
@@ -102,11 +119,12 @@
     "真实 Medplum 适配器或契约测试下合成患者建档（Patient）、检索及消歧 100% 成功",
     "同名/重复手机号检索必须返回候选并要求人工确认，严禁自动静默合并",
     "人工消歧确认必须生成防篡改持久化存根（Receipt），未持有效 Receipt 严禁创建 Encounter",
-    "无需事先预约即可发起快速接诊（Quick Visit），自动创建 FHIR Encounter（status: in-progress）",
+    "无需事先预约即可由授权角色（DOCTOR、NURSE、CLINIC_ADMIN）发起快速接诊就诊登记，自动创建 FHIR Encounter（status: in-progress）；正式病历确认/签署、处方签发及完结接诊严格保持 DOCTOR+PHYSICIAN 独占",
     "跨租户与跨诊所（tenant_id / clinic_id）患者检索、建档与接诊读写 100% 拒绝并返回 404/403",
     "审计失败时（患者确认审计或接诊创建审计）100% Fail-closed 阻断，不留脏数据",
     "通过全部治理四检与 Vitest 自动化回归套件",
     "保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效"
   ],
-  "safe_default": "STOP_NO_WRITE"
+  "fallback": "STOP_NO_WRITE：合同、授权或审计条件不满足时停止；结果不明保留原操作键并只读核对，不换键盲重试。",
+  "integrity_sha256": "76764a25c723b7ed7f60f8af18d0d4bd662f12c3261f1639ad31c5b3b8f5dbe5"
 }

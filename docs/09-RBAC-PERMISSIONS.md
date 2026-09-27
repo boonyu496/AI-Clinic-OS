@@ -1,6 +1,8 @@
 # RBAC / ABAC 权限基线
 
-状态：`DRAFT v0.1`。P0 UI 以 SOLO/MICRO 为中心，但服务端始终按权限执行，不信任前端隐藏按钮。
+状态：`BASELINE`（权限合同，与 `docs/README.md` 索引一致；不表示真实平台已验证）。P0 UI 以 SOLO/MICRO 为中心，但服务端始终按权限执行，不信任前端隐藏按钮。
+
+Quick Visit / Encounter 创建权限按所有者裁决 `APR-ACI0285-OWNER-POLICY-RULING-20260927` 明确为就诊登记与流程启动：同租户同诊所、服务端授权的 DOCTOR/NURSE/CLINIC_ADMIN 可创建；创建不代表医生已接诊、诊断已确认或病历已签署，不授予额外临床权限。正式病历确认、处方签发及 ENCOUNTER_COMPLETE 仍要求 DOCTOR + PHYSICIAN；患者人工确认、scope 和审计条件保持不变。
 
 ## P0 角色
 

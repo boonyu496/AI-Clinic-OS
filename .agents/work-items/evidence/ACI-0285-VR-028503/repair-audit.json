@@ -1,0 +1,228 @@
+{
+  "candidate": "95a897f6cce3b8521d800037d0b7d87f9f5ec047",
+  "immediate_parent": "39f137e0138b4e582265d41d30e9b431c1c177ad",
+  "claimed_parent": "45828169b04fa9385bdab56e090d48eff6169843",
+  "baseline": "45828169b04fa9385bdab56e090d48eff6169843",
+  "initial_clean_status": "M .agents/work-items/ACI-0285.json\n M .agents/work-items/agent-outputs/ACI-0285.json\n M .agents/work-items/evidence/ACI-0285-repair/implementation-matrix.md\n M .agents/work-items/task-requests/ACI-0285.json\n M docs/09-RBAC-PERMISSIONS.md",
+  "results": [
+    {
+      "file": ".agents/work-items/ACI-0285.json",
+      "kind": "self",
+      "declared": "4174ed358581fd124ca432359e65de112cd6323715efc3f560d54b9c3bd719ab",
+      "actual": "4174ed358581fd124ca432359e65de112cd6323715efc3f560d54b9c3bd719ab",
+      "status": "PASS"
+    },
+    {
+      "file": ".agents/work-items/ACI-0285.json",
+      "at": "/human_gate_record",
+      "kind": "reference",
+      "target": ".agents/work-items/human-gates/ACI-0285-owner-encounter-registration-policy-ruling.json",
+      "declared": "83f4873294094a4367ffbe221fd656348828eb14b8a88ce4320938ebdf8823c1",
+      "actual": "83f4873294094a4367ffbe221fd656348828eb14b8a88ce4320938ebdf8823c1",
+      "status": "PASS"
+    },
+    {
+      "file": ".agents/work-items/ACI-0285.json",
+      "at": "/task_request_ref",
+      "kind": "reference",
+      "target": ".agents/work-items/task-requests/ACI-0285.json",
+      "declared": "6f6d19437de14db60205885d9655b37a25f03ed3a953ae3062d0ccf1624b4b81",
+      "actual": "6f6d19437de14db60205885d9655b37a25f03ed3a953ae3062d0ccf1624b4b81",
+      "status": "PASS"
+    },
+    {
+      "file": ".agents/work-items/ACI-0285.json",
+      "at": "/agent_output_ref",
+      "kind": "reference",
+      "target": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "declared": "2f931af6bdb2af2f653b19c1719750447065065c60fcd5bb7a7f9926af7eeba3",
+      "actual": "2f931af6bdb2af2f653b19c1719750447065065c60fcd5bb7a7f9926af7eeba3",
+      "status": "PASS"
+    },
+    {
+      "file": ".agents/work-items/task-requests/ACI-0285.json",
+      "kind": "self",
+      "declared": "76764a25c723b7ed7f60f8af18d0d4bd662f12c3261f1639ad31c5b3b8f5dbe5",
+      "actual": "76764a25c723b7ed7f60f8af18d0d4bd662f12c3261f1639ad31c5b3b8f5dbe5",
+      "status": "PASS"
+    },
+    {
+      "file": ".agents/work-items/task-requests/ACI-0285.json",
+      "at": "/scope/authorization_proof/proof_ref",
+      "kind": "reference",
+      "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "declared": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "actual": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "status": "PASS"
+    },
+    {
+      "file": ".agents/work-items/task-requests/ACI-0285.json",
+      "at": "/evidence/0",
+      "kind": "reference",
+      "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "declared": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "actual": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "status": "PASS"
+    },
+    {
+      "file": ".agents/work-items/task-requests/ACI-0285.json",
+      "at": "/inputs/0",
+      "kind": "reference",
+      "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "declared": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "actual": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "status": "PASS"
+    },
+    {
+      "file": ".agents/work-items/task-requests/ACI-0285.json",
+      "at": "/inputs/1",
+      "kind": "reference",
+      "target": ".agents/work-items/human-gates/ACI-0285-owner-encounter-registration-policy-ruling.json",
+      "declared": "83f4873294094a4367ffbe221fd656348828eb14b8a88ce4320938ebdf8823c1",
+      "actual": "83f4873294094a4367ffbe221fd656348828eb14b8a88ce4320938ebdf8823c1",
+      "status": "PASS"
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "kind": "self",
+      "declared": "5ada2bd626a814f2f19bb8debf9f9d8f94b9c50b403e50e5d419f2aa18c4d0f6",
+      "actual": "5ada2bd626a814f2f19bb8debf9f9d8f94b9c50b403e50e5d419f2aa18c4d0f6",
+      "status": "PASS"
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "at": "/scope/authorization_proof/proof_ref",
+      "kind": "reference",
+      "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "declared": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "actual": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "status": "PASS"
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "at": "/evidence/0",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/production-target.json",
+      "declared": "99703d93d4ad4a4c71b92b0f6445b34b90279795650c12bdef3d4b899f919481",
+      "actual": "99703d93d4ad4a4c71b92b0f6445b34b90279795650c12bdef3d4b899f919481",
+      "status": "PASS"
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "at": "/evidence/1",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/production-target.txt",
+      "declared": "0b761ad85ebea9478a666f2b2f5e5b16a27c72d852639387ea6ffeec615eee0c",
+      "actual": "0b761ad85ebea9478a666f2b2f5e5b16a27c72d852639387ea6ffeec615eee0c",
+      "status": "PASS"
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "at": "/evidence/2",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/frontend-target.json",
+      "declared": "6d59c8e115487cc6ce0b2886420257cb73468af37daf5e0b0d43588704a9765e",
+      "actual": "6d59c8e115487cc6ce0b2886420257cb73468af37daf5e0b0d43588704a9765e",
+      "status": "PASS"
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "at": "/evidence/3",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/checks.json",
+      "declared": "5e6afc88a02c012d0d7c6f26fda2a267de8f6a7a6da20289ed379372a417c11c",
+      "actual": "5e6afc88a02c012d0d7c6f26fda2a267de8f6a7a6da20289ed379372a417c11c",
+      "status": "PASS"
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "at": "/artifacts/0",
+      "kind": "reference",
+      "target": "infra/operations/pre-pilot-gates/verify-clin-core-e2e.mjs",
+      "declared": "4aec52642401c8edf3fb781ec0b5eca37afedf443371d4a319d5ebbf23e21d42",
+      "actual": "4aec52642401c8edf3fb781ec0b5eca37afedf443371d4a319d5ebbf23e21d42",
+      "status": "PASS"
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "at": "/artifacts/1",
+      "kind": "reference",
+      "target": "infra/operations/pre-pilot-gates/verify-clin-core-e2e.test.mjs",
+      "declared": "780c94481b1d04c880acbb0bd545f2ba53b422aae5e505c263d61822e2504995",
+      "actual": "780c94481b1d04c880acbb0bd545f2ba53b422aae5e505c263d61822e2504995",
+      "status": "PASS"
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "at": "/artifacts/2",
+      "kind": "reference",
+      "target": "services/integration/src/routes/patients.test.ts",
+      "declared": "29364b26033fe7306b16d2497030dc2395894499d4bf3d8d8ab7d432c87fba5d",
+      "actual": "29364b26033fe7306b16d2497030dc2395894499d4bf3d8d8ab7d432c87fba5d",
+      "status": "PASS"
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "at": "/artifacts/3",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-repair/implementation-matrix.md",
+      "declared": "c90bd9e79fddcbcaa5ed53f8ed7ff04ecc5005333e9617930a5b5a32e26dd728",
+      "actual": "c90bd9e79fddcbcaa5ed53f8ed7ff04ecc5005333e9617930a5b5a32e26dd728",
+      "status": "PASS"
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "at": "/artifacts/4",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/root-cause-plan.md",
+      "declared": "67a55903dba40124fe8e8b16aa804b76c5d74edf9e9e85bec0be3751e0468bd3",
+      "actual": "67a55903dba40124fe8e8b16aa804b76c5d74edf9e9e85bec0be3751e0468bd3",
+      "status": "PASS"
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "at": "/approval_status/gate_receipts/0",
+      "kind": "reference",
+      "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "declared": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "actual": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "status": "PASS"
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "at": "/approval_status/gate_receipts/1",
+      "kind": "reference",
+      "target": ".agents/work-items/human-gates/ACI-0285-owner-encounter-registration-policy-ruling.json",
+      "declared": "83f4873294094a4367ffbe221fd656348828eb14b8a88ce4320938ebdf8823c1",
+      "actual": "83f4873294094a4367ffbe221fd656348828eb14b8a88ce4320938ebdf8823c1",
+      "status": "PASS"
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "at": "/segregation_attestation/implementation_principal_ref",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/reviewer-separation.json",
+      "declared": "c50819cbfae06ecf4c47e7a1bb53ac3b55cccaa773b277818898bd09f8b81855",
+      "actual": "c50819cbfae06ecf4c47e7a1bb53ac3b55cccaa773b277818898bd09f8b81855",
+      "status": "PASS"
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "at": "/segregation_attestation/validation_principal_ref",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/reviewer-separation.json",
+      "declared": "c50819cbfae06ecf4c47e7a1bb53ac3b55cccaa773b277818898bd09f8b81855",
+      "actual": "c50819cbfae06ecf4c47e7a1bb53ac3b55cccaa773b277818898bd09f8b81855",
+      "status": "PASS"
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "at": "/segregation_attestation/approval_principal_ref",
+      "kind": "reference",
+      "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "declared": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "actual": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "status": "PASS"
+    }
+  ]
+}

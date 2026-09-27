@@ -1,0 +1,58 @@
+{
+  ".agents/work-items/ACI-0285.json": [
+    {
+      "line": 65,
+      "text": "  \"safe_default\": \"STOP_NO_WRITE\","
+    },
+    {
+      "line": 77,
+      "text": "  \"agent_output_ref\": {"
+    }
+  ],
+  ".agents/work-items/task-requests/ACI-0285.json": [
+    {
+      "line": 41,
+      "text": "    \"safe_default\": \"STOP_NO_WRITE\","
+    },
+    {
+      "line": 80,
+      "text": "    \"禁止绕过 DOCTOR 角色或 PHYSICIAN 资格直接创建接诊\","
+    },
+    {
+      "line": 111,
+      "text": "  \"safe_default\": \"STOP_NO_WRITE\""
+    }
+  ],
+  ".agents/work-items/agent-outputs/ACI-0285.json": [
+    {
+      "line": 42,
+      "text": "      \"uri\": \"repo://.agents/work-items/evidence/ACI-0285-CLIN-CORE/route-contract.log\","
+    },
+    {
+      "line": 49,
+      "text": "    \"safe_default\": \"STOP_NO_WRITE\","
+    },
+    {
+      "line": 85,
+      "text": "      \"uri\": \"repo://.agents/work-items/evidence/ACI-0285-repair/implementation-matrix.md\","
+    },
+    {
+      "line": 116,
+      "text": "    \"safe_default_active\": false,"
+    },
+    {
+      "line": 154,
+      "text": "    \"separation_status\": \"VERIFIED_SEPARATE_ACTORS\""
+    },
+    {
+      "line": 156,
+      "text": "  \"status\": \"PRODUCED\","
+    }
+  ],
+  ".agents/work-items/evidence/ACI-0285-repair/implementation-matrix.md": [
+    {
+      "line": 5,
+      "text": "本文件是实施者自检，不是独立复核，也不是所有者最终验收。总状态：**PARTIAL / REQUEST_CHANGES**。R1-F07 仍待所有者裁决。真实 PostgreSQL、外部 Medplum/Dex 与浏览器验收为 **NOT_RUN**。`GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY` 保持。Candidate SHA 不写进本文件，避免提交哈希循环；提交后的绑定见主工作树 `.agents/work-items/evidence/ACI-0285-repair/candidate-binding.json`。"
+    }
+  ]
+}

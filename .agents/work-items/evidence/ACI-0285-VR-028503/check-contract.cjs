@@ -1,0 +1,13 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const w=JSON.parse(fs.readFileSync('.agents/work-items/ACI-0285.json')),t=JSON.parse(fs.readFileSync('.agents/work-items/task-requests/ACI-0285.json')),a=JSON.parse(fs.readFileSync('.agents/work-items/agent-outputs/ACI-0285.json'));
+assert.deepEqual(t.forbidden_actions,w.forbidden_actions);
+assert.deepEqual(t.acceptance_criteria,w.acceptance_criteria);
+assert.deepEqual(t.allowed_paths,w.allowed_paths);
+for(const role of ['DOCTOR','NURSE','CLINIC_ADMIN'])assert.ok(t.forbidden_actions[2].includes(role));
+assert.ok(t.forbidden_actions[2].includes('DOCTOR+PHYSICIAN'));
+assert.equal(w.status,'AWAITING_VALIDATION');
+assert.notEqual(w.implementation_principal,w.validation_principal);
+assert.equal(a.segregation_attestation.separation_status,'NOT_RUNTIME_VERIFIED');
+assert.ok(!fs.readFileSync('.agents/work-items/evidence/ACI-0285-repair/implementation-matrix.md','utf8').includes('R1-F07 仍待所有者裁决'));
+assert.ok(fs.readFileSync('docs/09-RBAC-PERMISSIONS.md','utf8').includes('状态：`BASELINE`'));
+console.log('PASS: synchronized forbidden actions/acceptance/paths; Option A; physician boundary; pending non-author acceptance; matrix/document status.');

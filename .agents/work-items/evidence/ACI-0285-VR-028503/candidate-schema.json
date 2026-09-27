@@ -1,0 +1,50 @@
+[
+  {
+    "file": "ACI-0285.json",
+    "schema": "work-item.schema.json",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "file": "agent-outputs/ACI-0285.json",
+    "schema": "agent-output.schema.json",
+    "status": "FAIL",
+    "errors": [
+      {
+        "path": "",
+        "message": "Additional properties are not allowed ('status' was unexpected)"
+      },
+      {
+        "path": "segregation_attestation/implementation_principal_ref",
+        "message": "'integrity_sha256' is a required property"
+      },
+      {
+        "path": "segregation_attestation/validation_principal_ref",
+        "message": "'integrity_sha256' is a required property"
+      },
+      {
+        "path": "segregation_attestation/separation_status",
+        "message": "'VERIFIED_SEPARATE_ACTORS' is not one of ['NOT_RUNTIME_VERIFIED', 'RUNTIME_VERIFIED_SEPARATE', 'CONFLICT_BLOCKED']"
+      }
+    ]
+  },
+  {
+    "file": "task-requests/ACI-0285.json",
+    "schema": "task-request.schema.json",
+    "status": "FAIL",
+    "errors": [
+      {
+        "path": "",
+        "message": "Additional properties are not allowed ('safe_default' was unexpected)"
+      },
+      {
+        "path": "",
+        "message": "'fallback' is a required property"
+      },
+      {
+        "path": "",
+        "message": "'integrity_sha256' is a required property"
+      }
+    ]
+  }
+]

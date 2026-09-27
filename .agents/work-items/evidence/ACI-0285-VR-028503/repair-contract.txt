@@ -1,0 +1,1 @@
+PASS: synchronized forbidden actions/acceptance/paths; Option A; physician boundary; pending non-author acceptance; matrix/document status.

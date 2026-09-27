@@ -1,0 +1,273 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-028503",
+  "work_item_id": "ACI-0285",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "95a897f6cce3b8521d800037d0b7d87f9f5ec047; immediate_parent=39f137e0138b4e582265d41d30e9b431c1c177ad; comparison_baseline=45828169b04fa9385bdab56e090d48eff6169843; AUTHOR_VERIFICATION_NOT_FINAL_INDEPENDENT_ACCEPTANCE",
+  "commands": [
+    "node infra/operations/pre-pilot-gates/verify-clin-core-e2e.mjs --self-test",
+    "node --test infra/operations/pre-pilot-gates/verify-clin-core-e2e.test.mjs",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/routes/clin-core-chain.test.ts src/routes/patients.test.ts src/routes/encounters.test.ts src/adapters/medplum/medplum-clinical-gateway.test.ts src/database/patient-confirmation-gate.test.ts src/database/patient-confirmation-audit-repository.test.ts src/domain/authorization.test.ts src/testing/clin-core-postgres.test.ts --maxWorkers=2 --reporter=json --outputFile=../../.agents/work-items/evidence/ACI-0285-VR-028503/production-target.json",
+    "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run src/api/encounter-start-recovery.test.ts src/workspace/EncounterStartRecovery.test.tsx --maxWorkers=2 --reporter=json --outputFile=../../.agents/work-items/evidence/ACI-0285-VR-028503/frontend-target.json",
+    "corepack pnpm typecheck",
+    "corepack pnpm --filter @ai-clinic/integration exec tsc -p tsconfig.clin-core-tests.json --noEmit",
+    "corepack pnpm validate:agent-governance",
+    "corepack pnpm validate:work-items",
+    "corepack pnpm validate:handoffs",
+    "corepack pnpm scan:sensitive-logs",
+    "corepack pnpm exec prettier --check .agents/work-items/ACI-0285.json .agents/work-items/agent-outputs/ACI-0285.json .agents/work-items/human-gates/ACI-0285-owner-encounter-registration-policy-ruling.json",
+    "repair governance four checks after final contract sealing",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run --maxWorkers=2 --reporter=json --outputFile=<evidence/integration-full.json>",
+    "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run --maxWorkers=2 --reporter=json --outputFile=<evidence/frontend-full.json>",
+    "original exact-SHA recursive raw-byte references and full Draft202012 Schema",
+    "repair active recursive hashes, full Draft202012 Schema, synchronized contract and explicit format check"
+  ],
+  "results": [
+    {
+      "command": "node infra/operations/pre-pilot-gates/verify-clin-core-e2e.mjs --self-test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/model.txt",
+        "integrity_sha256": "5991b60fcd8f4388cc53debfedafc7b950575613a817e2b5cec4307a1314e458"
+      }
+    },
+    {
+      "command": "node --test infra/operations/pre-pilot-gates/verify-clin-core-e2e.test.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/model-unit.txt",
+        "integrity_sha256": "2e7ead48764315df64b9a89a5d76412794cd2850c7b9abc1f45bb2c3f0cb237b"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run src/routes/clin-core-chain.test.ts src/routes/patients.test.ts src/routes/encounters.test.ts src/adapters/medplum/medplum-clinical-gateway.test.ts src/database/patient-confirmation-gate.test.ts src/database/patient-confirmation-audit-repository.test.ts src/domain/authorization.test.ts src/testing/clin-core-postgres.test.ts --maxWorkers=2 --reporter=json --outputFile=../../.agents/work-items/evidence/ACI-0285-VR-028503/production-target.json",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/production-target.txt",
+        "integrity_sha256": "0b761ad85ebea9478a666f2b2f5e5b16a27c72d852639387ea6ffeec615eee0c"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run src/api/encounter-start-recovery.test.ts src/workspace/EncounterStartRecovery.test.tsx --maxWorkers=2 --reporter=json --outputFile=../../.agents/work-items/evidence/ACI-0285-VR-028503/frontend-target.json",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/frontend-target.txt",
+        "integrity_sha256": "870315ea1361dce9639f180882282b71dff020a2875e6783e0998d37a02ce0ae"
+      }
+    },
+    {
+      "command": "corepack pnpm typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/types.txt",
+        "integrity_sha256": "4e85821492fc7dbcd147fe46e5712f1b1dd0542ac0158af7a763eb4ec8b6a043"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec tsc -p tsconfig.clin-core-tests.json --noEmit",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/clin-types.txt",
+        "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:agent-governance",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/governance.txt",
+        "integrity_sha256": "b0a4e5c806f95439815b10d5a41efbadf45da896e71c21e742e42261cc4a7456"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:work-items",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/work-items.txt",
+        "integrity_sha256": "622df4e5c3d8430762d80151c410542a142f58dab4d57fdff012bf2bd61aebbe"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:handoffs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/handoffs.txt",
+        "integrity_sha256": "8b4242c0378429189e8029e954bba5f45088c3dbf0c14725a0d3e17dad7c3f34"
+      }
+    },
+    {
+      "command": "corepack pnpm scan:sensitive-logs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/sensitive.txt",
+        "integrity_sha256": "c3842c78a1b9e63d8afc56d336c485860f807dd6915147383bbae531aafa5b16"
+      }
+    },
+    {
+      "command": "corepack pnpm exec prettier --check .agents/work-items/ACI-0285.json .agents/work-items/agent-outputs/ACI-0285.json .agents/work-items/human-gates/ACI-0285-owner-encounter-registration-policy-ruling.json",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/format.txt",
+        "integrity_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      }
+    },
+    {
+      "command": "repair governance four checks after final contract sealing",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/repair-governance-exits.json",
+        "integrity_sha256": "35d8a38f014801ba7a77b2097951def00263696368066268c0a6695f027843ec"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run --maxWorkers=2 --reporter=json --outputFile=<evidence/integration-full.json>",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/integration-full.json",
+        "integrity_sha256": "4d1aac6b995cc33c47279028fb8473a46af51162027e9668554ae2fbe13824e8"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run --maxWorkers=2 --reporter=json --outputFile=<evidence/frontend-full.json>",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/frontend-full.json",
+        "integrity_sha256": "c5bf147ba2d01cc09c71a4621111cc9cca11adbb1c88b733c0392ff6dbaf5803"
+      }
+    },
+    {
+      "command": "original exact-SHA recursive raw-byte references and full Draft202012 Schema",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/candidate-audit.json",
+        "integrity_sha256": "5f7cf96066f5d88098cce0b98af9caef4c1f55c3a556e7f2a26f5f213e44e33d"
+      }
+    },
+    {
+      "command": "repair active recursive hashes, full Draft202012 Schema, synchronized contract and explicit format check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/repair-audit.json",
+        "integrity_sha256": "95509007cfba5f975da5fad2ea0bfb247607a3660a6ba42ede7efc800f3566ef"
+      }
+    }
+  ],
+  "coverage": [
+    "CC-00: FAIL: R1-F01: active hashes/missing evidence/schema; direct parent differs from binding baseline; codex authored production repair.",
+    "CC-01: UNVERIFIED: Adapter and route regression observed passing; actual external Medplum NOT_RUN.",
+    "CC-02: UNVERIFIED: Receipt/actor/scope and audit fault-injection regression observed passing; real PostgreSQL NOT_RUN.",
+    "CC-03: FAIL: R1-F07: recorded Option A resolves policy, but candidate TaskRequest still prohibits registration roles. Production role tests observed passing.",
+    "CC-04: UNVERIFIED: Cross-scope route/adapter negatives observed passing; no new production delta.",
+    "CC-05: UNVERIFIED: Audit rollback/outcome-unknown simulated tests observed passing; real transaction proof NOT_RUN.",
+    "CC-06: UNVERIFIED: Recovery component tests observed passing; browser E2E NOT_RUN.",
+    "CC-07: FAIL: Contract drift and integrity/schema block closure despite green regressions; repaired output awaits non-author review."
+  ],
+  "unverified_items": [
+    "Independent final acceptance blocked: current actor codex@host is recorded production repair author; non-author review required",
+    "Physical PostgreSQL, external Medplum/Dex and browser E2E NOT_RUN",
+    "52 Integration skipped tests are not passed",
+    "Repair candidate self-check does not close original candidate; repair binding and clean checkout supplied separately",
+    "GO_LIVE_WITHHELD and GL-OBS-5DAY retained"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0285-VR-028503.md",
+      "integrity_sha256": "e77f9ced0b24a52d03c42fddade7b043a2bc7e18c6f7c8bd8af18b72cf6f45c3"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/candidate-audit.json",
+      "integrity_sha256": "5f7cf96066f5d88098cce0b98af9caef4c1f55c3a556e7f2a26f5f213e44e33d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/candidate-schema.json",
+      "integrity_sha256": "356f715ff83caca512a3a310c89d0f24ad544acd3a48258425c0b2884c8f261b"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/candidate-locations.json",
+      "integrity_sha256": "3ee1d8add4e927fc06a4daf62005352370904fe7638658f95c021d3473fb7f7d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/matrix-results.json",
+      "integrity_sha256": "0441c937e5310199b2cab86631658f1f6876106515ef126bf6b154dc6b44ec06"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/root-cause-plan.md",
+      "integrity_sha256": "67a55903dba40124fe8e8b16aa804b76c5d74edf9e9e85bec0be3751e0468bd3"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/repair-audit.json",
+      "integrity_sha256": "95509007cfba5f975da5fad2ea0bfb247607a3660a6ba42ede7efc800f3566ef"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/repair-schema.json",
+      "integrity_sha256": "8a5b83466b50afa2a5e304acfeea0da66c4e4699f42425483c823175cc6bbe01"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/repair-contract.txt",
+      "integrity_sha256": "e9fe27b08e060d3ae96c42f3b29eadcc9d8e28a17c115f973649c991a52c22e4"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/repair-format-check.txt",
+      "integrity_sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/reviewer-separation.json",
+      "integrity_sha256": "c50819cbfae06ecf4c47e7a1bb53ac3b55cccaa773b277818898bd09f8b81855"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/environment.json",
+      "integrity_sha256": "6c22b663d7868c0c4a25d9c171626c1ec7f59c112b28cd709655781c93c4ecf6"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/checks.json",
+      "integrity_sha256": "5e6afc88a02c012d0d7c6f26fda2a267de8f6a7a6da20289ed379372a417c11c"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/production-target.json",
+      "integrity_sha256": "99703d93d4ad4a4c71b92b0f6445b34b90279795650c12bdef3d4b899f919481"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/frontend-target.json",
+      "integrity_sha256": "6d59c8e115487cc6ce0b2886420257cb73468af37daf5e0b0d43588704a9765e"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/integration-full.json",
+      "integrity_sha256": "4d1aac6b995cc33c47279028fb8473a46af51162027e9668554ae2fbe13824e8"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/frontend-full.json",
+      "integrity_sha256": "c5bf147ba2d01cc09c71a4621111cc9cca11adbb1c88b733c0392ff6dbaf5803"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/previous-round.json",
+      "integrity_sha256": "303d96850d0caf2a699c2bba4f6c4805f96784260cddf037ba52a9460d64eb64"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/previous-round.md",
+      "integrity_sha256": "986c2a456c1bf417e8f8c6b74e9beeefc85baef3bddd10553ec11e46e5a33804"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/original-path-verification.json",
+      "integrity_sha256": "218dc76dd1f14f519142caf2b2f96d6cd96b0ca1aa3e9b3cc23ea732788421e0"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/original-candidate-binding.json",
+      "integrity_sha256": "7d0b43120326c9d39ceafb0c1225e095313512f088b2b31a05002f432fd476a4"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028503/repair-governance-exits.json",
+      "integrity_sha256": "35d8a38f014801ba7a77b2097951def00263696368066268c0a6695f027843ec"
+    }
+  ],
+  "integrity_sha256": "f6d864cc4b387d8b78caf766ec939ec2a14a45cfb6e48be6c9e4f39b1381a99d"
+}

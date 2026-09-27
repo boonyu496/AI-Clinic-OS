@@ -43,7 +43,8 @@
     "apps/doctor-web/src/api/clinic-api.ts",
     "apps/doctor-web/src/api/clinic-api.test.ts",
     "docs/05-INTEGRATION-CONTRACT.md",
-    "docs/10-AUDIT-SPEC.md"
+    "docs/10-AUDIT-SPEC.md",
+    "docs/09-RBAC-PERMISSIONS.md"
   ],
   "forbidden_actions": [
     "禁止在代码、工单或测试中硬编码真实患者隐私信息（PHI）",
@@ -64,7 +65,7 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "codex@host",
-  "validation_principal": "antigravity@host",
+  "validation_principal": "copilot@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
     "uri": "repo://.agents/work-items/human-gates/ACI-0285-owner-encounter-registration-policy-ruling.json",
@@ -72,11 +73,11 @@
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0285.json",
-    "integrity_sha256": "e2a236763e078f233ccc6106a1725ec203f07accc03fa41f3ff26658a3d13f71"
+    "integrity_sha256": "6f6d19437de14db60205885d9655b37a25f03ed3a953ae3062d0ccf1624b4b81"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0285.json",
-    "integrity_sha256": "e7d126a3b3167c84f7a599224c9595b820aaa4197a6828b08f280c58deaab003"
+    "integrity_sha256": "2f931af6bdb2af2f653b19c1719750447065065c60fcd5bb7a7f9926af7eeba3"
   },
-  "integrity_sha256": "41689c74ae07365666e7fa1f9a04f95313d85f9fc6ed11f2179d436ab9c4cc66"
+  "integrity_sha256": "4174ed358581fd124ca432359e65de112cd6323715efc3f560d54b9c3bd719ab"
 }
