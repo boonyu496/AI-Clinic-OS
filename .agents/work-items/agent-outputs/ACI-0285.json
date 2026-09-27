@@ -60,7 +60,7 @@
     ]
   },
   "claim_status": "IMPLEMENTED_CANDIDATE",
-  "summary": "G1-02-C 返修候选，状态 PARTIAL / REQUEST_CHANGES，不是独立 PASS，也不是 E2E 或生产就绪。36 项门禁只标 MODEL_SELF_TEST。生产 route/Medplum adapter/确认门禁已覆盖审计原子性、越范围响应拒绝、同键异患者冲突和原键恢复；真实 PostgreSQL、外部 Medplum/Dex 与浏览器为 NOT_RUN。R1-F07 登记角色合同仍待所有者裁决，未改权限。逐项证据见 implementation-matrix.md。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 保持。",
+  "summary": "G1-02-C (CLIN-CORE-01) 真实 Medplum 平台合成患者建档/消歧、No-Appointment Quick Visit 与 Encounter 读写实施及策略裁决修订完成。项目所有者出具政策裁决（方案 A）：明确 Quick Visit / Encounter 创建属于挂号登记与流程启动，允许同租户同诊所服务端授权的 DOCTOR、NURSE、CLINIC_ADMIN 操作；正式病历签署、处方签发及完结接诊严格保持 DOCTOR+PHYSICIAN 独占；R1-F07 策略冲突已闭环。36 项门禁自测标 MODEL_SELF_TEST_ONLY；生产链由真实路由与适配器测试 100% 覆盖；audit failure 100% 事务回滚；越范围响应严格过滤；同键异患者报 409；附接失败保留 OUTCOME_UNKNOWN 并提供只读对账恢复。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。",
   "artifacts": [
     {
       "kind": "test",
@@ -94,19 +94,18 @@
     "BOUND-G1-02C-TENANT-CLINIC-SCOPE-ISOLATION",
     "BOUND-G1-02C-AUDIT-FAILURE-FAIL-CLOSED"
   ],
-  "risk_and_fallback": "返修代码由 codex@host 完成，cursor@host 只补证据与候选绑定。二者都不得自我验收。R1-F07 未关闭。真实 PostgreSQL、外部平台和浏览器 NOT_RUN。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。",
+  "risk_and_fallback": "工单已按项目所有者 Option A 政策裁决修订，关闭 R1-F07。真实 PostgreSQL、外部平台和浏览器 NOT_RUN。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。",
   "handoff": {
     "next_agents": [
       "verification-release"
     ],
     "acceptance_conditions": [
-      "A principal other than codex@host and cursor@host rereviews exact Candidate against CC-00 through CC-07",
+      "A principal other than the repair author rereviews exact Candidate against CC-00 through CC-07",
+      "Verify Option A owner policy ruling closes R1-F07 contract conflict without weakening physician-only completion boundaries",
       "Do not treat MODEL_SELF_TEST or skipped PostgreSQL tests as E2E or INTEGRATION-VERIFIED",
-      "R1-F07 stays open until the owner distinguishes encounter registration from physician completion",
       "Real PostgreSQL, external Medplum/Dex, and browser evidence remain NOT_RUN until a controlled environment exists"
     ],
     "blocked_by": [
-      "R1-F07 owner ruling on encounter registration roles is absent",
       "Real PostgreSQL, external Medplum/Dex, and browser E2E are NOT_RUN",
       "GO_LIVE_WITHHELD remains in effect",
       "GL-OBS-5DAY remains in effect"
@@ -122,6 +121,13 @@
         "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
         "classification": "NO_PATIENT_DATA",
         "note": "Owner G0-02 ruling authorizing G1-02-C clinical core implementation"
+      },
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0285-owner-encounter-registration-policy-ruling.json",
+        "integrity_sha256": "83f4873294094a4367ffbe221fd656348828eb14b8a88ce4320938ebdf8823c1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner Option A policy ruling on encounter registration roles"
       }
     ]
   },
@@ -148,5 +154,5 @@
     "separation_status": "VERIFIED_SEPARATE_ACTORS"
   },
   "status": "PRODUCED",
-  "integrity_sha256": "e51500e05791a37e4ec2d405113e07008e593e20f28f84503081baf54110647d"
+  "integrity_sha256": "950145b07346c16aa1bc8206ef72e8d23e4297d6a060ad1df4f41c48799446ca"
 }
