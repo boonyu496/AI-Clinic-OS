@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0283",
+  "title": "IAM-PROD-01 / G1-01-A 平台管理员账号初始化、OIDC/MFA 与真实凭据托管实机装配",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "iam-audit",
+  "objective": "解决基线冲突 CONF-05（SCOPE-IAM-02 与 SCOPE-PLAT-01），为合成测试主机与生产环境提供受控 PLATFORM_ADMIN 初始化账号及实机装配工具，建立真实 Dex 与外部 Provider 密钥安全托管机制，确保平台管理员专享租户开通与凭据管理权限，严禁硬编码密钥入库。",
+  "non_goals": [
+    "不将真实员工/管理员口令、TOTP 密钥或私钥提交至 Git 仓库",
+    "不提交真实 .env 文件",
+    "不使用真实患者数据（PHI）",
+    "不对公网开放内部数据库或管理端口",
+    "不直接解除 GO_LIVE_WITHHELD 或 GL-OBS-5DAY",
+    "实施者不得自验收",
+    "不侵入 G1-01-B 的内部工作台鉴权或 G1-01-C 的端口收敛边界"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "infra/docker/production/**",
+    "infra/docker/cloud-test/**",
+    "infra/security/**",
+    "infra/operations/pre-pilot-gates/**",
+    "services/integration/src/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "package.json"
+  ],
+  "forbidden_actions": [
+    "禁止在 git 或证据中硬编码真实口令、API Key 或私钥",
+    "禁止提交真实 .env 文件",
+    "禁止开放非 443 内部数据库与管理端口",
+    "禁止解除 GO_LIVE_WITHHELD 或启用生产流量",
+    "禁止使用真实患者数据",
+    "禁止实施者自我最终验收"
+  ],
+  "acceptance_criteria": [
+    "交付受控 PLATFORM_ADMIN 账号初始化装配工具与规程（支持 Dex OIDC/MFA，凭据仅在主机受限 0600 文件或安全环境变量注入，严禁入库）",
+    "完善 Provider 密钥安全托管（PostgresProviderSecretCustody）与安全环境变量/KMS 注入契约，严禁敏感密钥输出至普通日志或响应体",
+    "提供自动化/自测套件验证平台管理员身份解析、租户开通、能力分配与越权防范（非平台管理员 100% 拒绝，海外模型 100% 拒绝）",
+    "通过全部治理与工单检查脚本（check-work-items, check-governance, check-handoffs, check-sensitive-logs）",
+    "保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0283.json",
+    "integrity_sha256": "f4f544e29ac3572b771445a381956e543d86ebc3d64c4ad1ea7a871ab2a3baa0"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0283.json",
+    "integrity_sha256": "8807ffdd1a32f62525d5d5fb27e9744291a69beaa5092ef9723cc3e97584ccb2"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0283-VR-028302.json",
+    "integrity_sha256": "aac655f2565bb0583ce4579d8c72842a3a62c00fe700bc3e00438d4839799c0f"
+  },
+  "integrity_sha256": "1aaabb14b0a6b6de9a9b89c3b6aaaebdae1b12bc3f3dd1875a581058410b9d7c"
+}

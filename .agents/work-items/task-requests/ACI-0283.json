@@ -1,0 +1,105 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0283a001-2026-4283-a283-000000000001",
+  "work_item_id": "ACI-0283",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "iam-audit",
+  "correlation_id": "0283a001-2026-4283-a283-000000000002",
+  "causation_id": "0283a001-2026-4283-a283-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-01-A PLATFORM_ADMIN bootstrap"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner G0-02 policy ruling on CONF-05"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0283-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review"
+        ]
+      }
+    ]
+  },
+  "objective": "领取 G1-01-A（IAM-PROD-01）：平台管理员账号初始化、OIDC/MFA 与真实凭据托管实机装配，解决基线冲突 CONF-05（SCOPE-IAM-02 与 SCOPE-PLAT-01）。",
+  "non_goals": [
+    "不将真实员工/管理员口令、TOTP 密钥或私钥提交至 Git 仓库",
+    "不提交真实 .env 文件",
+    "不使用真实患者数据（PHI）",
+    "不对公网开放内部数据库或管理端口",
+    "不直接解除 GO_LIVE_WITHHELD 或 GL-OBS-5DAY",
+    "实施者不得自验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "infra/docker/production/**",
+    "infra/security/**",
+    "infra/operations/pre-pilot-gates/**",
+    "services/integration/src/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "package.json"
+  ],
+  "forbidden_actions": [
+    "禁止在代码、工单或测试中硬编码真实口令、API Key 或私钥",
+    "禁止提交真实 .env 文件",
+    "禁止开放非 443 内部数据库与管理端口",
+    "禁止实施者自我最终验收",
+    "禁止解除 GO_LIVE_WITHHELD 或启用生产流量"
+  ],
+  "inputs": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner G0-02 policy ruling on CONF-05"
+    }
+  ],
+  "expected_outputs": [
+    "Hardened provision-platform-admin.sh supporting 0600 credentials, PyYAML idempotency, and fail-closed checks",
+    "Automated pre-pilot gates verification suite passing all custody assertions",
+    "Updated staff identity specification plan"
+  ],
+  "acceptance_criteria": [
+    "为合成测试主机与生产环境提供受控 PLATFORM_ADMIN 账号初始化装配套件，支持 Dex OIDC/MFA 身份映射，严禁口令与密钥入库",
+    "完善 Provider 密钥安全托管（providerSecretCustody）与安全环境变量/KMS 注入契约，严禁敏感密钥输出至普通日志",
+    "提供自动化/自测套件验证平台管理员身份解析、租户开通、能力分配与越权防范（非平台管理员 100% 拒绝）",
+    "保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效",
+    "通过全部治理四检"
+  ],
+  "fallback": "Revert to previous dry-run script state, retain stop-no-write default and notify project owner.",
+  "integrity_sha256": "e7dfc42ff0718aa2b0d25c944dee51ef5decc7850e6f1c6c1646fbffb36fb04d"
+}

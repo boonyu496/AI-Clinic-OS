@@ -1,0 +1,146 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0283b001-2026-4283-b283-000000000001",
+  "work_item_id": "ACI-0283",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "iam-audit",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0283a001-2026-4283-a283-000000000002",
+  "causation_id": "0283a001-2026-4283-a283-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-01-A PLATFORM_ADMIN bootstrap"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "audit",
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-platform-admin-custody-audit.md",
+      "integrity_sha256": "13c5776c07940ef7fe61962f749bf4c341db71d181d9f930b56c9dd727cc2e17",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Platform admin custody audit evidence"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0283-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "完成 G1-01-A（IAM-PROD-01）平台管理员账号初始化与真实凭据托管装配脚本全量返修（VR-028302）：强化 provision-platform-admin.sh（采用 PyYAML 结构化解析与幂等更新杜绝重复项、强类型参数校验与 SQL 元字符防御、事务内审计落库与生命周期保护、OIDC 真实 sub 绑定与失败非零退出），完善 staff-identity-plan.md 平台管理员规范，增强 verify-platform-admin-custody-e2e.mjs 预检自测套件（14/14 PASS，新增失败路径强行阻断与 CONFIG_ONLY 幂等执行用例），通过 integration 路由与领域单测 95/95 PASS。严格标记为 SELF_TEST_ONLY，声明实机 Dex / MFA / PostgreSQL 运行时装配仍为 REAL_RUNTIME_UNVERIFIED 待现场实机验证；GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。",
+  "artifacts": [
+    {
+      "kind": "spec",
+      "uri": "repo://infra/docker/production/staff-identity-plan.md",
+      "integrity_sha256": "108f3e03111a31574a7e7278afb7dcc7f6968d17e99cd80156399d5fd1327c3e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://infra/docker/production/provision-platform-admin.sh",
+      "integrity_sha256": "fe2486e3aca5ef776cbfcfb2fa8082afbfe6c34201b29e15c3b1acd7e7136e01",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs",
+      "integrity_sha256": "f39f8d3b83a6d2cc7849fc70e0b86a2d28875f6146a49aa85367d4af45184f7e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "audit",
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-platform-admin-custody-audit.md",
+      "integrity_sha256": "13c5776c07940ef7fe61962f749bf4c341db71d181d9f930b56c9dd727cc2e17",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "BOUND-G1-01A-ROLE-RESTRICTION",
+    "BOUND-G1-01A-CLINICAL-ISOLATION",
+    "BOUND-G1-01A-PROVIDER-SECRET-CUSTODY",
+    "BOUND-G1-01A-GEOGRAPHIC-AND-VENDOR-POLICY",
+    "BOUND-G1-01A-SENSITIVE-LOG-REDACTION",
+    "BOUND-G1-01A-PROVISIONING-AND-IDP-ASSEMBLY"
+  ],
+  "risk_and_fallback": "真实实机 Dex Authorization Code + PKCE 登录、TOTP 多因子鉴权与 PostgreSQL 物理连接保留在现场受控装配阶段验证；若装配异常，立即触发 stop-no-write 安全回退并通知所有者。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "Independent non-antigravity@host reviewer conducts secondary review and verification",
+      "All 7 issue groups R2-F01~F07 verified closed",
+      "Exact Candidate SHA and parent commit verified"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not issued",
+      "project owner AP-028301 final acceptance not performed"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-01-A PLATFORM_ADMIN bootstrap"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer antigravity@host"
+    },
+    "validation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Validator codex@host"
+    },
+    "approval_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Approver project_owner@ai-clinic-os"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "06a88b5551611ac6d465a165077b10599c102dc9c4ab715123bbe289b2b7ef30"
+}

@@ -30,6 +30,19 @@ D-01：1 名医生 + 可选 1 名护士；SOLO 时医生可兼任管理员，但
 | nurse-01        | NURSE（可选） | 不得授予 PHYSICIAN                     | 必填 | `nurse-01@clinic.local`     |
 | clinic-admin-01 | CLINIC_ADMIN  | 可与医师同一自然人兼任                 | 必填 | `admin-01@clinic.local`     |
 
+### 2.1 平台管理账号（PLATFORM_ADMIN）规格与受控装配规范（CONF-05 规范，实机运行待验证）
+
+根据 ADR-031 / ADR-039 与发布范围账本 CONF-05 规范要求，平台管理员为系统级超级管理角色，具有独立的身份与安全边界（当前完成本地契约自检，实机运行时装配仍处于 REAL_RUNTIME_UNVERIFIED 状态，待现场装配验证）：
+
+| 属性                  | 规划要求与安全基线                                                                                                                                    |
+| :-------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **专有角色**          | `PLATFORM_ADMIN`（不占用诊所医生或护士配额）                                                                                                          |
+| **临床权限隔离**      | **强行阻断**：严禁授予 `PHYSICIAN` 或 `NURSE` 资格；访问患者检索/病历等临床接口 100% 拒绝返回 403 `CLINICAL_ACCESS_FORBIDDEN`                         |
+| **核心管理职责**      | 租户与主诊所开通（`POST /v1/platform-admin/tenants`）、外部系统绑定核验（Medplum Org / ERP Company）、诊所激活/暂停/恢复、外部 Provider 密钥安全托管  |
+| **Provider 密钥托管** | 科大讯飞 ASR、国内 DeepSeek LLM 密钥经 `providerSecretCustody`（AES-256-GCM 封装）加密持久化；密钥严禁明文入表或进入普通控制台日志                    |
+| **装配执行规范**      | 使用受控初始化装配脚本 `provision-platform-admin.sh`；口令与密钥材料仅在宿主机通过安全环境变量注入或生成至 0600 本地临时凭证文件，严禁提交至 Git 仓库 |
+| **Dex OIDC/MFA 契约** | 必须由 Dex 发行带 `sub` 声明的合规 JWT，经 Integration `/v1/staff-identity/sessions` 解析验证 `workspaceRole === "PLATFORM_ADMIN"`                    |
+
 开通顺序（人类在生产 IdP 执行，本工单不执行）：
 
 1. 空库起步后开通诊所 tenant/clinic。
