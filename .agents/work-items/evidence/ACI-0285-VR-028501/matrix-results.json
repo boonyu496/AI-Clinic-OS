@@ -1,0 +1,251 @@
+{
+  "fixed_matrix_ref": ".agents/work-items/evidence/ACI-0285-VR-028501/fixed-matrix.json",
+  "requirements": [
+    {
+      "requirement_id": "CC-00",
+      "source": "INDEPENDENT-REVIEW-PROTOCOL 0.1/steps 1-2",
+      "invariant": "exact Candidate/Parent/changed_paths and immutable evidence",
+      "evidence_level": "clean detached checkout",
+      "status": "FAIL",
+      "positive_categories": [
+        "authorized same-scope normal workflow"
+      ],
+      "negative_categories": [
+        "invalid scope",
+        "missing prerequisite",
+        "dependency/audit failure",
+        "idempotent replay/changed payload"
+      ],
+      "closure_standard": "所有对象可从声明 Candidate 树取得；范围逐项一致、哈希复算一致；正式独立复核在干净 isolated exact-SHA checkout 执行。",
+      "findings": [
+        "R1-F01"
+      ],
+      "evidence_refs": [
+        "check-results.json",
+        "review-observations.json",
+        "findings.json"
+      ],
+      "required_tests": [
+        "干净 detached checkout 复算 Candidate/Parent、diff --check、实际 changed_paths、每个原始证据 raw-byte SHA 和每个治理对象自哈希；完整复跑冻结矩阵。"
+      ]
+    },
+    {
+      "requirement_id": "CC-01",
+      "source": "WorkItem acceptance 1; AGENTS data ownership",
+      "invariant": "Medplum Patient create/search; same-name duplicate/missing phone candidates",
+      "evidence_level": "adapter contract + real integration if claimed",
+      "status": "PARTIAL/FAIL",
+      "positive_categories": [
+        "authorized same-scope normal workflow"
+      ],
+      "negative_categories": [
+        "invalid scope",
+        "missing prerequisite",
+        "dependency/audit failure",
+        "idempotent replay/changed payload"
+      ],
+      "closure_standard": "逐项报告实际生产实现与原始输出；simulation/real integration/browser E2E 分栏，无模型 PASS 提升证据。；正确响应通过；所有外范围或不完整响应失败关闭，原始患者数据不外泄。",
+      "findings": [
+        "R1-F02",
+        "R1-F04"
+      ],
+      "evidence_refs": [
+        "check-results.json",
+        "review-observations.json",
+        "findings.json"
+      ],
+      "required_tests": [
+        "过期/伪造/异 actor/异 tenant/clinic receipt、同名重号缺手机号、重复键改载荷、审计异常与恢复；验证生产调用阶段确实可达。",
+        "正确 scope、错误 tenant、同 tenant 错 clinic、缺 scope、混合 Bundle、错误资源类型/缺 id；API 层证明越范围内容没有出现在 response。"
+      ]
+    },
+    {
+      "requirement_id": "CC-02",
+      "source": "WorkItem acceptance 2-3; docs/02 invariant 5",
+      "invariant": "human confirmation durable scoped actor-bound receipt; tamper/expiry/replay",
+      "evidence_level": "route + persistence and fault injection",
+      "status": "FAIL",
+      "positive_categories": [
+        "authorized same-scope normal workflow"
+      ],
+      "negative_categories": [
+        "invalid scope",
+        "missing prerequisite",
+        "dependency/audit failure",
+        "idempotent replay/changed payload"
+      ],
+      "closure_standard": "逐项报告实际生产实现与原始输出；simulation/real integration/browser E2E 分栏，无模型 PASS 提升证据。；确认/绑定审计明确失败时无新可用回执或新绑定；并发幂等一致；未知提交结果按原键对账。；同键改患者返回冲突；响应摘要、FHIR subject、回执绑定三者一致；超时重试不新增或串绑。；失败可追踪、可恢复、不重复建接诊；资源与回执最终一致，未知结果不伪装无变更或普通完整成功。",
+      "findings": [
+        "R1-F02",
+        "R1-F03",
+        "R1-F05",
+        "R1-F06"
+      ],
+      "evidence_refs": [
+        "check-results.json",
+        "review-observations.json",
+        "findings.json"
+      ],
+      "required_tests": [
+        "过期/伪造/异 actor/异 tenant/clinic receipt、同名重号缺手机号、重复键改载荷、审计异常与恢复；验证生产调用阶段确实可达。",
+        "issue/bind 审计异常回滚、重试同键、换键、并发同键、COMMIT 回执丢失的只读核实；在真实 PostgreSQL 执行同等故障与事务检查，环境缺失写 NOT_RUN。",
+        "同键同患者重放、同键异患者（各自有效 receipt）、并发竞争、响应丢失后原键重放、错误 subject/scope/status 响应；验证只保留唯一正确 FHIR Encounter。",
+        "FHIR 成功+attach失败、timeout-after-success、附接恢复同键、并发重放、过期回执后的已存在资源核实；验证界面保存原键且阻新写直到对账。"
+      ]
+    },
+    {
+      "requirement_id": "CC-03",
+      "source": "WorkItem acceptance 4; forbidden_actions 3",
+      "invariant": "No-Appointment Quick Visit; authorized doctor + PHYSICIAN; Encounter in-progress",
+      "evidence_level": "production route and adapter contract",
+      "status": "FAIL/CONTRACT_CONFLICT",
+      "positive_categories": [
+        "authorized same-scope normal workflow"
+      ],
+      "negative_categories": [
+        "invalid scope",
+        "missing prerequisite",
+        "dependency/audit failure",
+        "idempotent replay/changed payload"
+      ],
+      "closure_standard": "逐项报告实际生产实现与原始输出；simulation/real integration/browser E2E 分栏，无模型 PASS 提升证据。；同键改患者返回冲突；响应摘要、FHIR subject、回执绑定三者一致；超时重试不新增或串绑。；任务合同、文档状态、生产授权和门禁断言一致，有决策依据，仍保留医生专属正式行为边界。",
+      "findings": [
+        "R1-F02",
+        "R1-F05",
+        "R1-F07"
+      ],
+      "evidence_refs": [
+        "check-results.json",
+        "review-observations.json",
+        "findings.json"
+      ],
+      "required_tests": [
+        "过期/伪造/异 actor/异 tenant/clinic receipt、同名重号缺手机号、重复键改载荷、审计异常与恢复；验证生产调用阶段确实可达。",
+        "同键同患者重放、同键异患者（各自有效 receipt）、并发竞争、响应丢失后原键重放、错误 subject/scope/status 响应；验证只保留唯一正确 FHIR Encounter。",
+        "按批准后的角色矩阵测试 DOCTOR/无 PHYSICIAN/NURSE/CLINIC_ADMIN/PLATFORM_ADMIN，另保留 completion 与签署的 physician-only 测试。"
+      ]
+    },
+    {
+      "requirement_id": "CC-04",
+      "source": "WorkItem acceptance 5; AGENTS tenant isolation",
+      "invariant": "cross-tenant/cross-clinic deny every resource operation",
+      "evidence_level": "authorization + scoped adapter negative tests",
+      "status": "FAIL",
+      "positive_categories": [
+        "authorized same-scope normal workflow"
+      ],
+      "negative_categories": [
+        "invalid scope",
+        "missing prerequisite",
+        "dependency/audit failure",
+        "idempotent replay/changed payload"
+      ],
+      "closure_standard": "正确响应通过；所有外范围或不完整响应失败关闭，原始患者数据不外泄。",
+      "findings": [
+        "R1-F04"
+      ],
+      "evidence_refs": [
+        "check-results.json",
+        "review-observations.json",
+        "findings.json"
+      ],
+      "required_tests": [
+        "正确 scope、错误 tenant、同 tenant 错 clinic、缺 scope、混合 Bundle、错误资源类型/缺 id；API 层证明越范围内容没有出现在 response。"
+      ]
+    },
+    {
+      "requirement_id": "CC-05",
+      "source": "WorkItem acceptance 6; docs/10 audit; AGENTS integration reliability",
+      "invariant": "audit failure leaves no receipt/binding; unknown outcome safely reconcile",
+      "evidence_level": "fault injection and real transaction evidence",
+      "status": "FAIL",
+      "positive_categories": [
+        "authorized same-scope normal workflow"
+      ],
+      "negative_categories": [
+        "invalid scope",
+        "missing prerequisite",
+        "dependency/audit failure",
+        "idempotent replay/changed payload"
+      ],
+      "closure_standard": "确认/绑定审计明确失败时无新可用回执或新绑定；并发幂等一致；未知提交结果按原键对账。；同键改患者返回冲突；响应摘要、FHIR subject、回执绑定三者一致；超时重试不新增或串绑。；失败可追踪、可恢复、不重复建接诊；资源与回执最终一致，未知结果不伪装无变更或普通完整成功。",
+      "findings": [
+        "R1-F03",
+        "R1-F05",
+        "R1-F06"
+      ],
+      "evidence_refs": [
+        "check-results.json",
+        "review-observations.json",
+        "findings.json"
+      ],
+      "required_tests": [
+        "issue/bind 审计异常回滚、重试同键、换键、并发同键、COMMIT 回执丢失的只读核实；在真实 PostgreSQL 执行同等故障与事务检查，环境缺失写 NOT_RUN。",
+        "同键同患者重放、同键异患者（各自有效 receipt）、并发竞争、响应丢失后原键重放、错误 subject/scope/status 响应；验证只保留唯一正确 FHIR Encounter。",
+        "FHIR 成功+attach失败、timeout-after-success、附接恢复同键、并发重放、过期回执后的已存在资源核实；验证界面保存原键且阻新写直到对账。"
+      ]
+    },
+    {
+      "requirement_id": "CC-06",
+      "source": "WorkItem objective; SCOPE-CLIN-02",
+      "invariant": "Encounter read/write with linked vitals/allergy; degraded states preserve manual path",
+      "evidence_level": "route/adapter contract; live state if claimed",
+      "status": "PARTIAL/UNVERIFIED",
+      "positive_categories": [
+        "authorized same-scope normal workflow"
+      ],
+      "negative_categories": [
+        "invalid scope",
+        "missing prerequisite",
+        "dependency/audit failure",
+        "idempotent replay/changed payload"
+      ],
+      "closure_standard": "失败可追踪、可恢复、不重复建接诊；资源与回执最终一致，未知结果不伪装无变更或普通完整成功。",
+      "findings": [
+        "R1-F06"
+      ],
+      "evidence_refs": [
+        "check-results.json",
+        "review-observations.json",
+        "findings.json"
+      ],
+      "required_tests": [
+        "FHIR 成功+attach失败、timeout-after-success、附接恢复同键、并发重放、过期回执后的已存在资源核实；验证界面保存原键且阻新写直到对账。"
+      ]
+    },
+    {
+      "requirement_id": "CC-07",
+      "source": "WorkItem acceptance 7-8; protocol evidence tiers",
+      "invariant": "regression/governance, no simulated evidence promotion; go-live gates retained",
+      "evidence_level": "raw independent outputs and hash validation",
+      "status": "FAIL",
+      "positive_categories": [
+        "authorized same-scope normal workflow"
+      ],
+      "negative_categories": [
+        "invalid scope",
+        "missing prerequisite",
+        "dependency/audit failure",
+        "idempotent replay/changed payload"
+      ],
+      "closure_standard": "所有对象可从声明 Candidate 树取得；范围逐项一致、哈希复算一致；正式独立复核在干净 isolated exact-SHA checkout 执行。；逐项报告实际生产实现与原始输出；simulation/real integration/browser E2E 分栏，无模型 PASS 提升证据。；任务合同、文档状态、生产授权和门禁断言一致，有决策依据，仍保留医生专属正式行为边界。；三文件格式检查退出 0，artifact 引用保持一致。",
+      "findings": [
+        "R1-F01",
+        "R1-F02",
+        "R1-F07",
+        "R1-C01"
+      ],
+      "evidence_refs": [
+        "check-results.json",
+        "review-observations.json",
+        "findings.json"
+      ],
+      "required_tests": [
+        "干净 detached checkout 复算 Candidate/Parent、diff --check、实际 changed_paths、每个原始证据 raw-byte SHA 和每个治理对象自哈希；完整复跑冻结矩阵。",
+        "过期/伪造/异 actor/异 tenant/clinic receipt、同名重号缺手机号、重复键改载荷、审计异常与恢复；验证生产调用阶段确实可达。",
+        "按批准后的角色矩阵测试 DOCTOR/无 PHYSICIAN/NURSE/CLINIC_ADMIN/PLATFORM_ADMIN，另保留 completion 与签署的 physician-only 测试。",
+        "Prettier check、切片 ESLint、必要定向回归。"
+      ]
+    }
+  ]
+}

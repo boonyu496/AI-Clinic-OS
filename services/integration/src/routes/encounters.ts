@@ -241,7 +241,9 @@ function resolveAuthorizedDependencies(
 function resolveConfirmationDependencies(options: EncounterRouteOptions) {
   return {
     patientConfirmationGate: requireConfigured(
-      options.patientConfirmationGate,
+      options.patientConfirmationGate?.withAuditTransaction
+        ? options.patientConfirmationGate
+        : undefined,
       "PATIENT_CONFIRMATION_GATE_UNCONFIGURED",
       "患者确认门禁尚未配置，系统不会创建接诊。",
     ),
@@ -286,17 +288,18 @@ export function registerEncounterRoutes(
     const input = startEncounterSchema.parse(request.body);
     const encounterIdempotencyKey = idempotencyKey(request);
 
-    await confirmationDependencies.patientConfirmationGate.bindToEncounter({
-      context: dependencies.context,
-      patientId: input.patientId,
-      actorId: principal.id,
-      confirmationId: input.confirmationId,
-      encounterIdempotencyKey,
-    });
-    await requireAuditWrite(
-      () =>
-        confirmationDependencies.patientConfirmationAuditRepository.recordEncounterBinding(
-          {
+    await confirmationDependencies.patientConfirmationGate
+      .withAuditTransaction!(async (gate, audit) => {
+      await gate.bindToEncounter({
+        context: dependencies.context,
+        patientId: input.patientId,
+        actorId: principal.id,
+        confirmationId: input.confirmationId,
+        encounterIdempotencyKey,
+      });
+      await requireAuditWrite(
+        () =>
+          audit.recordEncounterBinding({
             context: dependencies.context,
             patientId: input.patientId,
             actorId: principal.id,
@@ -304,17 +307,33 @@ export function registerEncounterRoutes(
             confirmationId: input.confirmationId,
             correlationId: request.id,
             encounterIdempotencyKey,
-          },
-        ),
-      "PATIENT_CONFIRMATION_BINDING_AUDIT_FAILED",
-      "患者确认绑定审计暂时不可用，未创建接诊。",
-    );
-    const encounter = await dependencies.gateway.startEncounter(
-      dependencies.context,
-      input.patientId,
-      encounterIdempotencyKey,
-    );
+          }),
+        "PATIENT_CONFIRMATION_BINDING_AUDIT_FAILED",
+        "患者确认绑定审计暂时不可用，未创建接诊。",
+      );
+    }).catch((error: unknown) => {
+      if (
+        error &&
+        typeof error === "object" &&
+        "code" in error &&
+        error.code === "SQL_COMMIT_OUTCOME_UNKNOWN"
+      ) {
+        throw new AppError(
+          503,
+          "ENCOUNTER_START_OUTCOME_UNKNOWN",
+          "原操作提交结果不明，请保留原操作键核对，勿使用新键重试。",
+          false,
+        );
+      }
+      throw error;
+    });
+    let encounter;
     try {
+      encounter = await dependencies.gateway.startEncounter(
+        dependencies.context,
+        input.patientId,
+        encounterIdempotencyKey,
+      );
       await confirmationDependencies.patientConfirmationGate.attachBoundEncounter(
         {
           context: dependencies.context,
@@ -325,12 +344,11 @@ export function registerEncounterRoutes(
         },
       );
     } catch {
-      request.log.warn(
-        {
-          correlationId: request.id,
-          errorCode: "PATIENT_CONFIRMATION_ENCOUNTER_ATTACH_FAILED",
-        },
-        "Patient confirmation encounter attach skipped after Encounter create",
+      throw new AppError(
+        503,
+        "ENCOUNTER_START_OUTCOME_UNKNOWN",
+        "接诊结果尚未核实，请保留原操作键与患者确认回执，先核对原操作，勿另建接诊。",
+        false,
       );
     }
     if (options.todayTaskProjectionRepository) {
@@ -353,6 +371,98 @@ export function registerEncounterRoutes(
 
     return {
       data: { encounter },
+      correlationId: request.id,
+    };
+  });
+
+  app.post("/v1/encounters/start/reconcile", async (request) => {
+    const dependencies = resolveAuthorizedDependencies(
+      request,
+      options,
+      authorizationActionIds.ENCOUNTER_CREATE,
+    );
+    const principal = await dependencies.principalResolver.resolve(request);
+    requireAllowed(
+      dependencies.authorizationService,
+      principal,
+      dependencies.action,
+      dependencies.context,
+    );
+    const {
+      patientConfirmationGate: gate,
+      patientConfirmationAuditRepository: audit,
+    } = resolveConfirmationDependencies(options);
+    const input = startEncounterSchema.parse(request.body);
+    const key = idempotencyKey(request);
+    const lookup = requireConfigured(
+      gate.readEncounterRequest?.bind(gate),
+      "ENCOUNTER_RECONCILIATION_UNCONFIGURED",
+      "接诊原操作核对尚未配置。",
+    );
+    const find = requireConfigured(
+      dependencies.gateway.findStartedEncounter?.bind(dependencies.gateway),
+      "ENCOUNTER_RECONCILIATION_UNCONFIGURED",
+      "接诊原操作核对尚未配置。",
+    );
+    const original = await lookup({
+      context: dependencies.context,
+      patientId: input.patientId,
+      actorId: principal.id,
+      confirmationId: input.confirmationId,
+      encounterIdempotencyKey: key,
+    });
+    const reconcileAudit = requireConfigured(
+      audit.recordEncounterReconciliation?.bind(audit),
+      "ENCOUNTER_RECONCILIATION_UNCONFIGURED",
+      "接诊核对审计尚未配置。",
+    );
+    const encounter = await find(dependencies.context, input.patientId, key);
+    if (original.encounterId && original.encounterId !== encounter?.id) {
+      throw new AppError(
+        503,
+        "ENCOUNTER_START_OUTCOME_UNKNOWN",
+        "平台查询结果与原接诊引用不一致，请保留原操作并交由受控核对。",
+        false,
+      );
+    }
+    await requireAuditWrite(
+      () =>
+        reconcileAudit({
+          context: dependencies.context,
+          patientId: input.patientId,
+          actorId: principal.id,
+          actorRole: auditActorRole(principal, dependencies.context),
+          confirmationId: input.confirmationId,
+          correlationId: request.id,
+          encounterIdempotencyKey: key,
+          result: encounter ? "FOUND" : "ABSENT",
+          ...(encounter ? { encounterId: encounter.id } : {}),
+        }),
+      "ENCOUNTER_RECONCILIATION_AUDIT_FAILED",
+      "接诊核对审计失败，未返回核对结果。",
+    );
+    if (!encounter)
+      return {
+        data: { status: "CONFIRMED_ABSENT" as const },
+        correlationId: request.id,
+      };
+    await gate.attachBoundEncounter({
+      context: dependencies.context,
+      patientId: input.patientId,
+      actorId: principal.id,
+      confirmationId: input.confirmationId,
+      encounterId: encounter.id,
+    });
+    if (options.todayTaskProjectionRepository) {
+      await tryProjectWaitingIntake({
+        repository: options.todayTaskProjectionRepository,
+        context: dependencies.context,
+        encounter,
+        ...(options.now ? { now: options.now() } : {}),
+      });
+    }
+    return {
+      data: { status: "SUCCEEDED" as const, encounter },
       correlationId: request.id,
     };
   });

@@ -1,4 +1,9 @@
-import { useRef, useState } from "react";
+import { EncounterStartRecovery } from "../workspace/EncounterStartRecovery";
+import {
+  readPendingEncounterStart,
+  subscribeEncounterStart,
+} from "../api/encounter-start-recovery";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "@ai-clinic/ui";
 import { useFocusTrap } from "../useFocusTrap";
 import {
@@ -33,6 +38,10 @@ export function QuickVisit({
   const [candidates, setCandidates] = useState<PatientCandidate[]>([]);
   const [searched, setSearched] = useState(false);
   const [working, setWorking] = useState(false);
+  const pendingStart = useSyncExternalStore(
+    subscribeEncounterStart,
+    readPendingEncounterStart,
+  );
   const [error, setError] = useState<string>();
   const idempotencyKeys = useRef(new Map<string, string>());
 
@@ -154,6 +163,7 @@ export function QuickVisit({
       tabIndex={-1}
     >
       <section className="quick-visit-dialog">
+        <EncounterStartRecovery />
         <header className="dialog-header">
           <div>
             <p className="eyebrow">无需预约</p>
@@ -242,7 +252,11 @@ export function QuickVisit({
                     />
                   </label>
                 </div>
-                <Button disabled={working} type="submit" variant="primary">
+                <Button
+                  disabled={working || Boolean(pendingStart)}
+                  type="submit"
+                  variant="primary"
+                >
                   {working ? "正在处理…" : "搜索历史患者"}
                 </Button>
               </form>
@@ -284,7 +298,7 @@ export function QuickVisit({
                         )}
                       </div>
                       <Button
-                        disabled={working}
+                        disabled={working || Boolean(pendingStart)}
                         onClick={() => void beginEncounter(candidate)}
                       >
                         确认并接诊
@@ -292,7 +306,7 @@ export function QuickVisit({
                     </article>
                   ))}
                   <Button
-                    disabled={working}
+                    disabled={working || Boolean(pendingStart)}
                     onClick={() => void createAndBeginEncounter()}
                     variant="quiet"
                   >

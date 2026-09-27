@@ -1170,6 +1170,8 @@ export class MedplumClinicalGateway
     const patients = await this.fromMedplum(() =>
       this.transport.searchPatients(query),
     );
+    for (const patient of patients)
+      this.requireScopedPatientResponse(context, patient);
     return patients.map((patient) =>
       this.toCandidate(patient, matchFields(criteria)),
     );
@@ -1244,6 +1246,15 @@ export class MedplumClinicalGateway
       );
     }
 
+    this.requireScopedPatientResponse(context, patient);
+    if (patient.id !== patientId) {
+      throw new AppError(
+        502,
+        "CLINICAL_PLATFORM_RESPONSE_INVALID",
+        "临床平台返回了与请求不一致的患者记录。",
+        false,
+      );
+    }
     return patient;
   }
 
@@ -1302,6 +1313,36 @@ export class MedplumClinicalGateway
         conditionalTagQuery(REQUEST_TAG_SYSTEM, idempotencyCode),
       ),
     );
+    this.requireScopedPatientResponse(context, created);
+    if (
+      !created.meta?.tag?.some(
+        (tag) =>
+          tag.system === REQUEST_TAG_SYSTEM && tag.code === idempotencyCode,
+      )
+    ) {
+      throw new AppError(
+        502,
+        "CLINICAL_PLATFORM_RESPONSE_INVALID",
+        "临床平台返回的建档操作引用不一致。",
+        false,
+      );
+    }
+    const originalPayload = (value: Patient) =>
+      JSON.stringify({
+        name: value.name,
+        telecom: value.telecom ?? [],
+        gender: value.gender ?? null,
+        birthDate: value.birthDate ?? null,
+        identifier: value.identifier ?? [],
+      });
+    if (originalPayload(created) !== originalPayload(patient)) {
+      throw new AppError(
+        409,
+        "IDEMPOTENCY_CONFLICT",
+        "此建档操作键已用于不同患者资料，不能改变原请求。",
+        false,
+      );
+    }
     return this.toCandidate(created, []);
   }
 
@@ -1342,12 +1383,128 @@ export class MedplumClinicalGateway
         conditionalTagQuery(REQUEST_TAG_SYSTEM, idempotencyCode),
       ),
     );
+    if (
+      !created.meta?.tag?.some(
+        (tag) =>
+          tag.system === REQUEST_TAG_SYSTEM && tag.code === idempotencyCode,
+      )
+    ) {
+      throw new AppError(
+        502,
+        "CLINICAL_PLATFORM_RESPONSE_INVALID",
+        "临床平台返回的接诊不属于原操作。",
+        false,
+      );
+    }
+    return this.validateStartedEncounter(context, patientId, created);
+  }
+
+  private requireScopedPatientResponse(
+    context: RequestContext,
+    patient: IdentifiedPatient,
+  ): void {
+    if (
+      !patient ||
+      patient.resourceType !== "Patient" ||
+      !patient.id ||
+      !/^[A-Za-z0-9.-]{1,64}$/.test(patient.id) ||
+      !hasScope(patient, context) ||
+      patient.meta?.tag?.filter((tag) => tag.system === SCOPE_TAG_SYSTEM)
+        .length !== 1
+    ) {
+      throw new AppError(
+        502,
+        "CLINICAL_PLATFORM_RESPONSE_INVALID",
+        "临床平台返回了无效或越范围的患者记录。",
+        false,
+      );
+    }
+  }
+
+  private validateStartedEncounter(
+    context: RequestContext,
+    patientId: string,
+    encounter: IdentifiedEncounter,
+  ): EncounterSummary {
+    if (
+      !encounter ||
+      encounter.resourceType !== "Encounter" ||
+      !encounter.id ||
+      !/^[A-Za-z0-9.-]{1,64}$/.test(encounter.id) ||
+      !hasScope(encounter, context) ||
+      encounter.meta?.tag?.filter((tag) => tag.system === SCOPE_TAG_SYSTEM)
+        .length !== 1
+    ) {
+      throw new AppError(
+        502,
+        "CLINICAL_PLATFORM_RESPONSE_INVALID",
+        "临床平台返回了无效或越范围的接诊记录。",
+        false,
+      );
+    }
+    if (encounter.subject?.reference !== `Patient/${patientId}`) {
+      throw new AppError(
+        409,
+        "IDEMPOTENCY_CONFLICT",
+        "此接诊操作键已绑定其他患者，不能改变患者。",
+        false,
+      );
+    }
+    if (
+      encounter.status !== "in-progress" ||
+      !encounter.period?.start ||
+      !Number.isFinite(Date.parse(encounter.period.start))
+    ) {
+      throw new AppError(
+        502,
+        "CLINICAL_PLATFORM_RESPONSE_INVALID",
+        "临床平台返回了不完整或状态不一致的接诊记录。",
+        false,
+      );
+    }
     return {
-      id: created.id,
-      patientId: patient.id,
+      id: encounter.id,
+      patientId,
       status: "in-progress",
-      startedAt: created.period?.start ?? startedAt,
+      startedAt: encounter.period.start,
     };
+  }
+
+  async findStartedEncounter(
+    context: RequestContext,
+    patientId: string,
+    idempotencyKey: string,
+  ): Promise<EncounterSummary | undefined> {
+    await this.readPatientWithScope(context, patientId);
+    const operation = requestCode("encounter-start", context, idempotencyKey);
+    const matches = await this.fromMedplum(() =>
+      this.transport.searchEncounters({
+        _tag: `${REQUEST_TAG_SYSTEM}|${operation}`,
+        _count: 2,
+      }),
+    );
+    if (matches.length > 1)
+      throw new AppError(
+        409,
+        "IDEMPOTENCY_CONFLICT",
+        "原接诊操作存在冲突，须人工核对。",
+        false,
+      );
+    if (!matches.length) return undefined;
+    const found = matches[0]!;
+    if (
+      !found.meta?.tag?.some(
+        (tag) => tag.system === REQUEST_TAG_SYSTEM && tag.code === operation,
+      )
+    ) {
+      throw new AppError(
+        502,
+        "CLINICAL_PLATFORM_RESPONSE_INVALID",
+        "临床平台返回的接诊不属于原操作。",
+        false,
+      );
+    }
+    return this.validateStartedEncounter(context, patientId, found);
   }
 
   private async readAppointmentWithScope(

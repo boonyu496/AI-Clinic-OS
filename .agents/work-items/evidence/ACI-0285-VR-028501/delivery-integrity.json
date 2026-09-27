@@ -1,0 +1,12 @@
+{
+  "report_schema": "PASS",
+  "report_self_hash": "PASS",
+  "all_report_raw_references": "PASS",
+  "frozen_archive_input_hashes": "PASS",
+  "archived_files": 3047,
+  "archive_raw_sha256": "c47b3bd6911477a8ee3001fdcedf1402991e1dbbd28a7e1d0329fa497e04945a",
+  "final_report_schema": "PASS",
+  "final_report_self_hash": "e9d42a4d75d76dae5fd1fd11eddea92d8d9afae743326ecaa50328c05efba956",
+  "final_report_reference_count": 33,
+  "temp_cleanup": "BLOCKED_BY_AUTOMATIC_APPROVAL_POLICY; retained"
+}

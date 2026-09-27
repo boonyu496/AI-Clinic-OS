@@ -1,0 +1,53 @@
+[
+  {
+    "file": ".agents/work-items/ACI-0285.json",
+    "raw_sha256": "2e205b561bb730aef8f403212e824d346f48d53080c3c6dc8b1d2e05de0f9b51",
+    "declared_self_hash": "11f19d8ea75dadc7e290cc00bd3044d0973ce2220e08c2a3e20e839d1c668355",
+    "actual_self_hash": "01867037a206ed53d7c79847c50be3dea3f22c638811e20a3235cfe660a32a16",
+    "self_hash_status": "FAIL"
+  },
+  {
+    "file": ".agents/work-items/task-requests/ACI-0285.json",
+    "raw_sha256": "e2a236763e078f233ccc6106a1725ec203f07accc03fa41f3ff26658a3d13f71",
+    "declared_self_hash": null,
+    "actual_self_hash": null,
+    "self_hash_status": "NOT_APPLICABLE"
+  },
+  {
+    "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+    "raw_sha256": "dc5b5d64a08c0f92885b4689fefd09ae3556dc8d720ef7e9e05b6fecd2699aff",
+    "declared_self_hash": "cfecbd17ce29f1cde78d0c0c74f1f768ad6a0f59db021b480d23c15c755fdff0",
+    "actual_self_hash": "e41c1b0cd1ae7cfd00124a53c1abad66973d31413838e3215f2eac554b31533a",
+    "self_hash_status": "FAIL"
+  },
+  {
+    "file": ".agents/work-items/evidence/ACI-0285-CLIN-CORE/self-test.json",
+    "declared": "db145ef05b61456140c25d9f924c703b2962d3e9fd4bfc230b09fec984e17621",
+    "raw_sha256": "db145ef05b61456140c25d9f924c703b2962d3e9fd4bfc230b09fec984e17621",
+    "raw_hash_valid": true
+  },
+  {
+    "file": ".agents/work-items/evidence/ACI-0285-CLIN-CORE/route-contract.log",
+    "declared": "5b3d5d264e91495c189ee1714cf01493c1dd66199653c33973185f9090c04525",
+    "raw_sha256": "5b3d5d264e91495c189ee1714cf01493c1dd66199653c33973185f9090c04525",
+    "raw_hash_valid": true
+  },
+  {
+    "file": "infra/operations/pre-pilot-gates/verify-clin-core-e2e.mjs",
+    "declared": "e112ad3adfea0cb3dcc10481f02427fe1ebeaa406df0e48fc3f29ace11e0000d",
+    "raw_sha256": "e112ad3adfea0cb3dcc10481f02427fe1ebeaa406df0e48fc3f29ace11e0000d",
+    "raw_hash_valid": true
+  },
+  {
+    "file": "infra/operations/pre-pilot-gates/verify-clin-core-e2e.test.mjs",
+    "declared": "456b1fe18aef8770de7e026f6a17be48c86ec038064de8d04c0585c1162a9b6f",
+    "raw_sha256": "456b1fe18aef8770de7e026f6a17be48c86ec038064de8d04c0585c1162a9b6f",
+    "raw_hash_valid": true
+  },
+  {
+    "file": "services/integration/src/routes/patients.test.ts",
+    "declared": "703919052ba54d18e3cddc2358ea6ca1e0a9603f933ffda1ff07f7e7de7b31be",
+    "raw_sha256": "703919052ba54d18e3cddc2358ea6ca1e0a9603f933ffda1ff07f7e7de7b31be",
+    "raw_hash_valid": true
+  }
+]

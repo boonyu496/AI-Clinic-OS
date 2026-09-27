@@ -21,6 +21,11 @@ import type {
 import type { PrescriptionLineInput } from "../domain/prescription.js";
 
 export interface ClinicalGateway {
+  findStartedEncounter?(
+    context: RequestContext,
+    patientId: string,
+    idempotencyKey: string,
+  ): Promise<EncounterSummary | undefined>;
   checkReady(): Promise<void>;
   searchPatientCandidates(
     context: RequestContext,

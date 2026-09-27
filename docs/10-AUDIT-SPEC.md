@@ -162,3 +162,9 @@ ACI-0179 正式诊断确认复用 `clinical_write_intent` / `clinical_write_audi
 ## ACI-0284 邀请撤销审计（候选）
 
 STAFF_INVITATION_REVOKED 复用 append-only authentication_audit_event；含tenant/clinic、操作者、CLINIC_ADMIN角色、关联ID、数据库时间和邀请引用哈希。不记录email、邀请token或OIDC凭据。审计失败必须与PENDING→REVOKED更新一起回滚，不得先成功再异步补审计。
+
+## ACI-0285 患者确认与接诊原操作核对审计（候选）
+
+确认签发、Encounter/Appointment 请求绑定与各自 PATIENT_CONFIRMATION_* 审计共用数据库事务；审计失败不得遗留可用回执/绑定。恢复核对读取原确认/绑定审计证据，并在返回结果之前向 patient_confirmation_reconciliation_audit_event 追加 PATIENT_CONFIRMATION_RECONCILED 或 PATIENT_CONFIRMATION_ENCOUNTER_RECONCILED。该表只提供 INSERT 方法，保存 UUID、actor/role、tenant/clinic、Patient/confirmation/Encounter 最小引用、原操作散列、FOUND/ABSENT、correlation_id、UTC 时间；不存姓名、电话号码、FHIR JSON、原始幂等键。每次核对追加事件，不覆盖原确认或绑定事件；核对审计失败不返回成功/不存在结论。外部结果未知保留原引用，不伪造成功审计，不删除可能成功的临床记录。
+
+0064 的历史影响：索引验证既有行唯一性；核对审计表初始为空。没有自动修复/删除历史数据。应用回滚保持此表及既有审计；需撤销 schema 时只能在未被共享接受、审计表为空且人工确认无活动原操作的受控数据库迁移窗口处理，已有审计数据不得 DROP。该候选未执行物理数据库迁移。

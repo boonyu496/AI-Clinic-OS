@@ -1,3 +1,4 @@
+import type { PatientConfirmationIssueInput } from "../domain/patient-confirmation.js";
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import type {
@@ -26,10 +27,47 @@ function hashKey(value: string): string {
 
 function createFakeDatabase(): TransactionalSqlExecutor {
   const rows: StoredReceipt[] = [];
+  const confirmed = new Set<string>();
 
   const executor: TransactionalSqlExecutor = {
     async query<Row>(text: string, values: readonly unknown[]) {
       const sql = text.replace(/\s+/g, " ");
+      if (sql.includes("INSERT INTO patient_confirmation_audit_event")) {
+        if (values[3] === "PATIENT_CONFIRMATION_RECORDED")
+          confirmed.add(values[7] as string);
+        return { rows: [] };
+      }
+      if (sql.includes("SELECT id FROM patient_confirmation_audit_event"))
+        return {
+          rows: confirmed.has(values[2] as string)
+            ? ([{ id: "audit-1" }] as Row[])
+            : [],
+        };
+
+      if (sql.includes("AND id <> $5"))
+        return {
+          rows: rows.filter(
+            (row) =>
+              row.tenant_id === values[0] &&
+              row.clinic_id === values[1] &&
+              row.actor_id === values[2] &&
+              row.patient_id === values[3] &&
+              row.encounter_idempotency_key_hash != null &&
+              row.encounter_id == null &&
+              row.id !== values[4],
+          ) as Row[],
+        };
+      if (sql.includes("pg_advisory_xact_lock")) return { rows: [] };
+      if (sql.includes("SELECT id, patient_id, actor_id")) {
+        return {
+          rows: rows.filter(
+            (row) =>
+              row.tenant_id === values[0] &&
+              row.clinic_id === values[1] &&
+              row.encounter_idempotency_key_hash === values[2],
+          ) as Row[],
+        };
+      }
       if (sql.includes("AND issue_key_hash")) {
         const [tenantId, clinicId, issueHash] = values as string[];
         return {
@@ -161,6 +199,22 @@ function createFakeDatabase(): TransactionalSqlExecutor {
   return executor;
 }
 
+async function issueAudited(
+  gate: PostgresPatientConfirmationGate,
+  input: PatientConfirmationIssueInput,
+) {
+  return gate.withAuditTransaction(async (transactionGate, audit) => {
+    const receipt = await transactionGate.issue(input);
+    await audit.recordConfirmation({
+      ...input,
+      confirmationId: receipt.id,
+      actorRole: "DOCTOR",
+      correlationId: "gate-test-confirmation",
+    });
+    return receipt;
+  });
+}
+
 const context = { tenantId: "tenant-a", clinicId: "clinic-a" };
 
 function issueInput(overrides: Record<string, unknown> = {}) {
@@ -177,8 +231,9 @@ function issueInput(overrides: Record<string, unknown> = {}) {
 describe("PostgresPatientConfirmationGate", () => {
   it("returns the same receipt for the same scoped confirmation request", async () => {
     const gate = new PostgresPatientConfirmationGate(createFakeDatabase());
-    const first = await gate.issue(issueInput());
-    const replay = await gate.issue(
+    const first = await issueAudited(gate, issueInput());
+    const replay = await issueAudited(
+      gate,
       issueInput({ confirmationId: "123e4567-e89b-42d3-a456-426614174001" }),
     );
 
@@ -189,7 +244,7 @@ describe("PostgresPatientConfirmationGate", () => {
   it("stores only hashed idempotency keys", async () => {
     const database = createFakeDatabase();
     const gate = new PostgresPatientConfirmationGate(database);
-    await gate.issue(issueInput());
+    await issueAudited(gate, issueInput());
     const inserted = await database.query<{ issue_key_hash: string }>(
       "SELECT FROM patient_confirmation_receipt WHERE tenant_id = $1 AND clinic_id = $2 AND issue_key_hash = $3",
       [
@@ -205,7 +260,7 @@ describe("PostgresPatientConfirmationGate", () => {
 
   it("allows an idempotent retry but rejects the same receipt for another encounter request", async () => {
     const gate = new PostgresPatientConfirmationGate(createFakeDatabase());
-    const receipt = await gate.issue(issueInput());
+    const receipt = await issueAudited(gate, issueInput());
     const binding = {
       context,
       patientId: "patient-1",
@@ -226,7 +281,7 @@ describe("PostgresPatientConfirmationGate", () => {
 
   it("rejects cross-tenant receipt use", async () => {
     const gate = new PostgresPatientConfirmationGate(createFakeDatabase());
-    const receipt = await gate.issue(issueInput());
+    const receipt = await issueAudited(gate, issueInput());
 
     await expect(
       gate.bindToEncounter({
@@ -241,7 +296,7 @@ describe("PostgresPatientConfirmationGate", () => {
 
   it("rejects cross-actor receipt use", async () => {
     const gate = new PostgresPatientConfirmationGate(createFakeDatabase());
-    const receipt = await gate.issue(issueInput());
+    const receipt = await issueAudited(gate, issueInput());
 
     await expect(
       gate.bindToEncounter({
@@ -256,7 +311,7 @@ describe("PostgresPatientConfirmationGate", () => {
 
   it("rejects cross-patient receipt use", async () => {
     const gate = new PostgresPatientConfirmationGate(createFakeDatabase());
-    const receipt = await gate.issue(issueInput());
+    const receipt = await issueAudited(gate, issueInput());
 
     await expect(
       gate.bindToEncounter({
@@ -276,7 +331,7 @@ describe("PostgresPatientConfirmationGate", () => {
       createFakeDatabase(),
       () => now,
     );
-    const receipt = await gate.issue(issueInput());
+    const receipt = await issueAudited(gate, issueInput());
     now = new Date(issuedAt.getTime() + 5 * 60 * 1000);
 
     await expect(
@@ -293,7 +348,7 @@ describe("PostgresPatientConfirmationGate", () => {
   it("attaches an Encounter id for workspace display without storing demographics", async () => {
     const database = createFakeDatabase();
     const gate = new PostgresPatientConfirmationGate(database);
-    const receipt = await gate.issue(issueInput());
+    const receipt = await issueAudited(gate, issueInput());
     await gate.bindToEncounter({
       context,
       patientId: "patient-1",
@@ -347,7 +402,7 @@ describe("PostgresPatientConfirmationGate", () => {
   it("hashes and exclusively binds a receipt to one Appointment request", async () => {
     const database = createFakeDatabase();
     const gate = new PostgresPatientConfirmationGate(database);
-    const receipt = await gate.issue(issueInput());
+    const receipt = await issueAudited(gate, issueInput());
     const binding = {
       context,
       patientId: "patient-1",

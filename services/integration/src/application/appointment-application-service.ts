@@ -66,7 +66,9 @@ export class AppointmentApplicationService {
     const recordBinding =
       this.dependencies.patientConfirmationAuditRepository
         .recordAppointmentBinding;
-    if (!bind || !attach || !recordBinding) {
+    const transaction =
+      this.dependencies.patientConfirmationGate.withAuditTransaction;
+    if (!bind || !attach || !recordBinding || !transaction) {
       throw new AppError(
         503,
         "APPOINTMENT_CONFIRMATION_GATE_UNCONFIGURED",
@@ -74,29 +76,31 @@ export class AppointmentApplicationService {
         false,
       );
     }
-    await bind.call(this.dependencies.patientConfirmationGate, {
-      context: actor.context,
-      patientId: input.patientId,
-      actorId: actor.actorId,
-      confirmationId: input.confirmationId,
-      appointmentIdempotencyKey: idempotencyKey,
-    });
-    try {
-      await recordBinding.call(
-        this.dependencies.patientConfirmationAuditRepository,
-        {
+    await transaction.call(
+      this.dependencies.patientConfirmationGate,
+      async (gate, audit) => {
+        await gate.bindToAppointment!({
           context: actor.context,
           patientId: input.patientId,
           actorId: actor.actorId,
-          actorRole: actor.actorRole,
           confirmationId: input.confirmationId,
-          correlationId: actor.correlationId,
           appointmentIdempotencyKey: idempotencyKey,
-        },
-      );
-    } catch {
-      throw this.auditUnavailable();
-    }
+        });
+        try {
+          await audit.recordAppointmentBinding!({
+            context: actor.context,
+            patientId: input.patientId,
+            actorId: actor.actorId,
+            actorRole: actor.actorRole,
+            confirmationId: input.confirmationId,
+            correlationId: actor.correlationId,
+            appointmentIdempotencyKey: idempotencyKey,
+          });
+        } catch {
+          throw this.auditUnavailable();
+        }
+      },
+    );
 
     await this.audit({
       ...actor,

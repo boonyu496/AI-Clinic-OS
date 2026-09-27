@@ -264,3 +264,4 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 24. 未经另行书面授权禁止 push origin、deploy、改 DNS 或启动试点。
 
 - ACI-0284：G1-01-B / VR-028401 根因返修候选；[交接](./ACI-0284.md)，AWAITING_VALIDATION，实施codex@host，其他AI独立复核待执行。
+- ACI-0285：G1-02-C / VR-028501 根因返修候选；[交接](./ACI-0285.md)，AWAITING_VALIDATION，修复 codex@host、证据续作 cursor@host，R1-F07 未关闭，其他 AI 独立复核待执行。

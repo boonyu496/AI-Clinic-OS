@@ -231,7 +231,7 @@ function clinicalWriteStoresCheck(
 function patientConfirmationCheck(
   options: BuildAppOptions,
 ): "configured" | "unconfigured" {
-  return options.patientConfirmationGate &&
+  return options.patientConfirmationGate?.withAuditTransaction &&
     options.patientConfirmationAuditRepository
     ? "configured"
     : "unconfigured";

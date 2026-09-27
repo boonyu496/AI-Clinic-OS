@@ -77,8 +77,10 @@ function dependencies(overrides?: {
   audit?: Partial<PatientConfirmationAuditRepository>;
   encounterAudit?: Partial<EncounterAccessAuditRepository>;
 }) {
-  return {
+  const dependencies = {
     patientConfirmationGate: {
+      withAuditTransaction:
+        undefined as PatientConfirmationGate["withAuditTransaction"],
       issue: vi.fn().mockResolvedValue({
         id: confirmationId,
         patientId: "patient-1",
@@ -99,6 +101,12 @@ function dependencies(overrides?: {
       ...overrides?.encounterAudit,
     } satisfies EncounterAccessAuditRepository,
   };
+  dependencies.patientConfirmationGate.withAuditTransaction = async (work) =>
+    work(
+      dependencies.patientConfirmationGate,
+      dependencies.patientConfirmationAuditRepository,
+    );
+  return dependencies;
 }
 
 const principalResolver: PrincipalResolver = {
@@ -270,7 +278,7 @@ describe("Encounter routes (Quick Visit & Encounter read)", () => {
       expect(response.json().data.encounter.id).toBe("encounter-1");
     });
 
-    it("still creates the Encounter when confirmation encounter attach fails", async () => {
+    it("preserves unknown outcome when confirmation encounter attach fails", async () => {
       const clinicalGateway = gateway();
       const confirmationDependencies = dependencies({
         gate: {
@@ -297,9 +305,12 @@ describe("Encounter routes (Quick Visit & Encounter read)", () => {
         payload: { patientId: "patient-1", confirmationId },
       });
 
-      expect(response.statusCode).toBe(200);
+      expect(response.statusCode).toBe(503);
       expect(clinicalGateway.startEncounter).toHaveBeenCalledOnce();
-      expect(response.json().data.encounter.id).toBe("encounter-1");
+      expect(response.json().error).toMatchObject({
+        code: "ENCOUNTER_START_OUTCOME_UNKNOWN",
+        retryable: false,
+      });
     });
 
     it("writes binding audit before creating the Encounter", async () => {

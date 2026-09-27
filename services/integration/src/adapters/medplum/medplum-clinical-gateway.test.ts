@@ -864,6 +864,14 @@ describe("Medplum clinical gateway", () => {
       {
         resourceType: "Patient",
         id: "patient-1",
+        meta: {
+          tag: [
+            {
+              system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+              code: "tenant-a:clinic-a",
+            },
+          ],
+        },
         name: [{ text: "张三" }],
         telecom: [{ system: "phone", value: "13800008821" }],
       },
@@ -2867,5 +2875,201 @@ describe("formal MedicationRequest recovery", () => {
     ]);
     expect(first.medicationRequestIds).toEqual(second.medicationRequestIds);
     expect(transport.medicationRequests).toHaveLength(1);
+  });
+});
+describe("ACI-0285 scoped response and idempotent payload regression", () => {
+  const context = { tenantId: "tenant-a", clinicId: "clinic-a" };
+  const meta = {
+    tag: [
+      {
+        system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+        code: "tenant-a:clinic-a",
+      },
+    ],
+  };
+  function setup() {
+    const transport = new FakeTransport();
+    transport.patientToRead = {
+      resourceType: "Patient",
+      id: "patient-1",
+      meta,
+    };
+    return {
+      transport,
+      gateway: new MedplumClinicalGateway(
+        transport,
+        "synthetic-patient-number",
+      ),
+    };
+  }
+  for (const phone of ["synthetic-duplicate-phone", undefined])
+    it(`keeps same-name patients separate with ${phone ?? "no phone"}`, async () => {
+      const { transport, gateway } = setup();
+      transport.patients = ["p1", "p2"].map((id) => ({
+        resourceType: "Patient",
+        id,
+        meta,
+        name: [{ text: "Synthetic Same Name" }],
+        ...(phone ? { telecom: [{ system: "phone", value: phone }] } : {}),
+      }));
+      const candidates = await gateway.searchPatientCandidates(context, {
+        name: "Synthetic Same Name",
+      });
+      expect(candidates.map((p) => p.id)).toEqual(["p1", "p2"]);
+      expect(candidates.every((p) => p.requiresHumanConfirmation)).toBe(true);
+      expect(transport.createdEncounter).toBeUndefined();
+    });
+  for (const invalid of [
+    { resourceType: "Encounter" },
+    { id: "bad/id" },
+    { id: "" },
+    { meta: undefined },
+    {
+      meta: {
+        tag: [
+          {
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code: "tenant-b:clinic-a",
+          },
+        ],
+      },
+    },
+  ])
+    it(`rejects malformed/mixed Patient search ${JSON.stringify(invalid)}`, async () => {
+      const { transport, gateway } = setup();
+      transport.patients = [
+        transport.patientToRead,
+        { ...transport.patientToRead, ...invalid } as IdentifiedPatient,
+      ];
+      await expect(
+        gateway.searchPatientCandidates(context, { name: "Synthetic" }),
+      ).rejects.toMatchObject({ code: "CLINICAL_PLATFORM_RESPONSE_INVALID" });
+    });
+  it("rejects a read returning the wrong scoped Patient ID", async () => {
+    const { transport, gateway } = setup();
+    transport.patientToRead.id = "different-id";
+    await expect(
+      gateway.startEncounter(context, "patient-1", "original-key"),
+    ).rejects.toMatchObject({ code: "CLINICAL_PLATFORM_RESPONSE_INVALID" });
+    expect(transport.createdEncounter).toBeUndefined();
+  });
+  it("keeps identical Patient replay and rejects changed payload under the same key", async () => {
+    const { transport, gateway } = setup();
+    let stored: IdentifiedPatient | undefined;
+    transport.conditionalCreatePatient = async (patient) =>
+      stored ?? (stored = { ...patient, id: "original-patient" });
+    const input = { name: "Synthetic Patient", gender: "female" as const };
+    const first = await gateway.registerPatient(
+      context,
+      input,
+      "patient-original-key",
+    );
+    expect(
+      (await gateway.registerPatient(context, input, "patient-original-key"))
+        .id,
+    ).toBe(first.id);
+    for (const changed of [
+      { ...input, name: "Synthetic Changed" },
+      { ...input, birthDate: "2000-01-01" },
+      { ...input, gender: "male" as const },
+    ]) {
+      await expect(
+        gateway.registerPatient(context, changed, "patient-original-key"),
+      ).rejects.toMatchObject({ code: "IDEMPOTENCY_CONFLICT" });
+    }
+  });
+  for (const invalid of [
+    { status: "finished" },
+    { subject: { reference: "Patient/different-patient" } },
+    { period: { start: "not-a-date" } },
+    { id: "bad/id" },
+    { resourceType: "Patient" },
+    { meta: undefined },
+  ])
+    it(`rejects incompatible conditional Encounter response ${JSON.stringify(invalid)}`, async () => {
+      const { transport, gateway } = setup();
+      transport.conditionalCreateEncounter = async (encounter) =>
+        ({
+          ...encounter,
+          id: "synthetic-e",
+          ...invalid,
+        }) as IdentifiedEncounter;
+      await expect(
+        gateway.startEncounter(context, "patient-1", "original-key"),
+      ).rejects.toMatchObject({
+        code: invalid.subject
+          ? "IDEMPOTENCY_CONFLICT"
+          : "CLINICAL_PLATFORM_RESPONSE_INVALID",
+      });
+    });
+  it("reads the original scoped operation without creating a new Encounter", async () => {
+    const { transport, gateway } = setup();
+    const created = await gateway.startEncounter(
+      context,
+      "patient-1",
+      "original-key",
+    );
+    transport.encounters = [{ ...transport.createdEncounter!, id: created.id }];
+    const originalRequest = transport.createdEncounter;
+    expect(
+      await gateway.findStartedEncounter(context, "patient-1", "original-key"),
+    ).toEqual(created);
+    expect(transport.createdEncounter).toBe(originalRequest);
+    expect(transport.lastEncounterSearch?._count).toBe(2);
+    transport.encounters = [];
+    expect(
+      await gateway.findStartedEncounter(context, "patient-1", "original-key"),
+    ).toBeUndefined();
+    transport.encounters = [originalRequest!, originalRequest!].map((e, i) => ({
+      ...e,
+      id: `duplicate-${i}`,
+    }));
+    await expect(
+      gateway.findStartedEncounter(context, "patient-1", "original-key"),
+    ).rejects.toMatchObject({ code: "IDEMPOTENCY_CONFLICT" });
+  });
+});
+describe("ACI-0285 external operation and unambiguous scope tags", () => {
+  const context = { tenantId: "tenant-a", clinicId: "clinic-a" };
+  it("rejects an identical registration payload with a missing original operation tag", async () => {
+    const transport = new FakeTransport();
+    transport.conditionalCreatePatient = async (patient) => ({
+      ...patient,
+      id: "synthetic-p",
+      meta: {
+        tag: patient.meta?.tag?.filter(
+          (tag) =>
+            tag.system === "https://ai-clinic.local/fhir/tag/clinic-scope",
+        ),
+      },
+    });
+    await expect(
+      new MedplumClinicalGateway(transport, "synthetic").registerPatient(
+        context,
+        { name: "Synthetic" },
+        "original-register-key",
+      ),
+    ).rejects.toMatchObject({ code: "CLINICAL_PLATFORM_RESPONSE_INVALID" });
+  });
+  it("rejects a Patient claiming two clinic scopes", async () => {
+    const transport = new FakeTransport();
+    transport.patients = [
+      {
+        resourceType: "Patient",
+        id: "synthetic-p",
+        meta: {
+          tag: ["tenant-a:clinic-a", "tenant-b:clinic-a"].map((code) => ({
+            system: "https://ai-clinic.local/fhir/tag/clinic-scope",
+            code,
+          })),
+        },
+      },
+    ];
+    await expect(
+      new MedplumClinicalGateway(
+        transport,
+        "synthetic",
+      ).searchPatientCandidates(context, { name: "Synthetic" }),
+    ).rejects.toMatchObject({ code: "CLINICAL_PLATFORM_RESPONSE_INVALID" });
   });
 });

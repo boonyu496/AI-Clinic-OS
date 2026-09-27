@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "noEmit": true, "declaration": false },
+  "include": [
+    "src/routes/clin-core-chain.test.ts",
+    "src/testing/clin-core-postgres.test.ts"
+  ],
+  "exclude": []
+}

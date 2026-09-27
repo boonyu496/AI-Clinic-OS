@@ -1,4 +1,9 @@
-import { useRef, useState } from "react";
+import { EncounterStartRecovery } from "./EncounterStartRecovery";
+import {
+  readPendingEncounterStart,
+  subscribeEncounterStart,
+} from "../api/encounter-start-recovery";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { Button, StatusBadge } from "@ai-clinic/ui";
 import {
   confirmPatient,
@@ -62,6 +67,10 @@ export function PatientDirectoryPage({
   const [confirmationId, setConfirmationId] = useState<string>();
   const [createdPatient, setCreatedPatient] = useState<PatientCandidate>();
   const [working, setWorking] = useState(false);
+  const pendingStart = useSyncExternalStore(
+    subscribeEncounterStart,
+    readPendingEncounterStart,
+  );
   const [error, setError] = useState<string>();
   const idempotencyKeys = useRef(new Map<string, string>());
 
@@ -301,6 +310,7 @@ export function PatientDirectoryPage({
             </section>
           </aside>
 
+          <EncounterStartRecovery />
           {error && (
             <div className="form-error" role="alert">
               {error}
@@ -321,7 +331,9 @@ export function PatientDirectoryPage({
                 取消
               </Button>
               <Button
-                disabled={!available || working || !name.trim()}
+                disabled={
+                  !available || Boolean(pendingStart) || working || !name.trim()
+                }
                 type="submit"
                 variant="primary"
               >
@@ -369,7 +381,7 @@ export function PatientDirectoryPage({
           />
         </label>
         <Button
-          disabled={!available || working}
+          disabled={!available || Boolean(pendingStart) || working}
           type="submit"
           variant="primary"
         >
@@ -387,6 +399,7 @@ export function PatientDirectoryPage({
         </p>
       </aside>
 
+      <EncounterStartRecovery />
       {error && (
         <div className="form-error" role="alert">
           {error}
@@ -561,7 +574,9 @@ export function PatientDirectoryPage({
             <p>确认后用于本次就诊；该操作不会合并其他候选患者。</p>
             <div className="patient-confirm__actions">
               <Button
-                disabled={!available || working || !selected}
+                disabled={
+                  !available || Boolean(pendingStart) || working || !selected
+                }
                 onClick={() => void confirmSelected()}
                 type="button"
                 variant="primary"
@@ -569,7 +584,7 @@ export function PatientDirectoryPage({
                 人工确认患者
               </Button>
               <Button
-                disabled={!selected}
+                disabled={!selected || Boolean(pendingStart)}
                 onClick={() => setSelectedId(undefined)}
                 type="button"
                 variant="secondary"
@@ -583,7 +598,9 @@ export function PatientDirectoryPage({
             <strong>身份确认后</strong>
             <p>可直接创建本次就诊，不要求先有预约。</p>
             <Button
-              disabled={confirmedId === undefined || working}
+              disabled={
+                confirmedId === undefined || working || Boolean(pendingStart)
+              }
               onClick={() => void startVisitForConfirmed()}
               type="button"
               variant="secondary"
@@ -650,7 +667,7 @@ export function PatientDirectoryPage({
                 <h3>下一步</h3>
                 <p>确认身份后可直接创建 Encounter，不要求先有预约。</p>
                 <Button
-                  disabled={working}
+                  disabled={working || Boolean(pendingStart)}
                   onClick={() => void startVisitForConfirmed()}
                   type="button"
                   variant="primary"

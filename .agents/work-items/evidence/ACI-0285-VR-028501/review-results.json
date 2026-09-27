@@ -1,0 +1,182 @@
+{
+  "review_id": "VR-028501",
+  "timestamp": "2026-09-27T13:43:38.400824+00:00",
+  "mode": "BYTE_FROZEN_PREFLIGHT_NOT_EXACT_SHA",
+  "checks": [
+    {
+      "name": "self-test",
+      "command": "node infra/operations/pre-pilot-gates/verify-clin-core-e2e.mjs --self-test",
+      "exit_code": 0,
+      "duration_seconds": 0.44,
+      "cwd": "C:/Temp/clinic-aci0285-vr028501-frozen",
+      "status": "PASS",
+      "evidence": "self-test.log"
+    },
+    {
+      "name": "unit",
+      "command": "node --test infra/operations/pre-pilot-gates/verify-clin-core-e2e.test.mjs",
+      "exit_code": 0,
+      "duration_seconds": 0.62,
+      "cwd": "C:/Temp/clinic-aci0285-vr028501-frozen",
+      "status": "PASS",
+      "evidence": "unit.log"
+    },
+    {
+      "name": "route-contract",
+      "command": "node infra/operations/pre-pilot-gates/verify-clin-core-e2e.mjs --local-http-contract",
+      "exit_code": 0,
+      "duration_seconds": 3.98,
+      "cwd": "C:/Temp/clinic-aci0285-vr028501-frozen",
+      "status": "PASS",
+      "evidence": "route-contract.log"
+    },
+    {
+      "name": "probes",
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run src/routes/reviewer-probes.test.ts --maxWorkers=2",
+      "exit_code": 0,
+      "duration_seconds": 3.52,
+      "cwd": "C:/Temp/clinic-aci0285-vr028501-frozen",
+      "status": "PASS",
+      "evidence": "probes.log"
+    },
+    {
+      "name": "target-regression",
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run src/adapters/medplum/medplum-clinical-gateway.test.ts src/database/patient-confirmation-gate.test.ts src/database/patient-confirmation-audit-repository.test.ts src/patient-confirmation-runtime.test.ts src/routes/vitals-allergies.test.ts src/domain/authorization.test.ts --maxWorkers=2",
+      "exit_code": 0,
+      "duration_seconds": 2.36,
+      "cwd": "C:/Temp/clinic-aci0285-vr028501-frozen",
+      "status": "PASS",
+      "evidence": "target-regression.log"
+    },
+    {
+      "name": "typecheck",
+      "command": "corepack pnpm typecheck",
+      "exit_code": 0,
+      "duration_seconds": 21.05,
+      "cwd": "C:/Temp/clinic-aci0285-vr028501-frozen",
+      "status": "PASS",
+      "evidence": "typecheck.log"
+    },
+    {
+      "name": "governance",
+      "command": "corepack pnpm validate:agent-governance",
+      "exit_code": 0,
+      "duration_seconds": 1.0,
+      "cwd": "C:/Temp/clinic-aci0285-vr028501-frozen",
+      "status": "PASS",
+      "evidence": "governance.log"
+    },
+    {
+      "name": "work-items",
+      "command": "corepack pnpm validate:work-items",
+      "exit_code": 0,
+      "duration_seconds": 1.13,
+      "cwd": "C:/Temp/clinic-aci0285-vr028501-frozen",
+      "status": "PASS",
+      "evidence": "work-items.log"
+    },
+    {
+      "name": "handoffs",
+      "command": "corepack pnpm validate:handoffs",
+      "exit_code": 0,
+      "duration_seconds": 1.18,
+      "cwd": "C:/Temp/clinic-aci0285-vr028501-frozen",
+      "status": "PASS",
+      "evidence": "handoffs.log"
+    },
+    {
+      "name": "sensitive-logs",
+      "command": "corepack pnpm scan:sensitive-logs",
+      "exit_code": 0,
+      "duration_seconds": 1.69,
+      "cwd": "C:/Temp/clinic-aci0285-vr028501-frozen",
+      "status": "PASS",
+      "evidence": "sensitive-logs.log"
+    },
+    {
+      "name": "lint",
+      "command": "corepack pnpm exec eslint infra/operations/pre-pilot-gates/verify-clin-core-e2e.mjs infra/operations/pre-pilot-gates/verify-clin-core-e2e.test.mjs services/integration/src/routes/patients.test.ts",
+      "exit_code": 0,
+      "duration_seconds": 3.94,
+      "cwd": "C:/Temp/clinic-aci0285-vr028501-frozen",
+      "status": "PASS",
+      "evidence": "lint.log"
+    },
+    {
+      "name": "format",
+      "command": "corepack pnpm exec prettier --check infra/operations/pre-pilot-gates/verify-clin-core-e2e.mjs infra/operations/pre-pilot-gates/verify-clin-core-e2e.test.mjs services/integration/src/routes/patients.test.ts",
+      "exit_code": 1,
+      "duration_seconds": 1.28,
+      "cwd": "C:/Temp/clinic-aci0285-vr028501-frozen",
+      "status": "FAIL",
+      "evidence": "format.log"
+    },
+    {
+      "name": "docker",
+      "command": "docker info --format \"{{.ServerVersion}}\"",
+      "exit_code": 1,
+      "duration_seconds": 1.22,
+      "cwd": "C:/Temp/clinic-aci0285-vr028501-frozen",
+      "status": "FAIL",
+      "evidence": "docker.log"
+    },
+    {
+      "name": "install-offline",
+      "command": "corepack pnpm install --frozen-lockfile --offline",
+      "exit_code": 1,
+      "status": "FAIL",
+      "evidence": "install.log"
+    },
+    {
+      "name": "install-online",
+      "command": "corepack pnpm install --frozen-lockfile",
+      "exit_code": 0,
+      "status": "PASS",
+      "evidence": "install-online.log"
+    },
+    {
+      "name": "probes-variants",
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run src/routes/reviewer-probes.test.ts --maxWorkers=2 (10 defect-reproduction probes)",
+      "exit_code": 0,
+      "status": "FAIL",
+      "evidence": "probes-variants.log"
+    },
+    {
+      "name": "full-integration",
+      "command": "corepack pnpm --filter @ai-clinic/integration test --maxWorkers=2",
+      "exit_code": 0,
+      "status": "PASS",
+      "evidence": "full-integration.log"
+    },
+    {
+      "name": "evaluator-probes",
+      "command": "node evaluator-probes.mjs (2 forged/expired receipt variants)",
+      "exit_code": 0,
+      "status": "FAIL",
+      "evidence": "evaluator-probes.log"
+    },
+    {
+      "name": "candidate-integrity",
+      "command": "node .agents/work-items/evidence/ACI-0285-VR-028501/check-integrity.cjs",
+      "exit_code": 0,
+      "status": "FAIL",
+      "evidence": "candidate-integrity.json"
+    }
+  ],
+  "probe_note": "Exit 0 for independent probes means defect reproduction succeeded; safety invariant result is FAIL, not contract PASS.",
+  "full_integration_counts": {
+    "files_passed": 210,
+    "files_skipped": 14,
+    "tests_passed": 1503,
+    "tests_skipped": 36,
+    "reviewer_probes_included": 10
+  },
+  "not_run": [
+    "exact Candidate/Parent detached checkout",
+    "real PostgreSQL transaction probes",
+    "external Medplum/Dex",
+    "browser E2E",
+    "production"
+  ],
+  "snapshot_dependency_install": "offline failed (esbuild missing); frozen-lockfile online succeeded; no shared node_modules reuse"
+}

@@ -1,0 +1,281 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-028501",
+  "work_item_id": "ACI-0285",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "BYTE_FROZEN_PREFLIGHT_NOT_EXACT_SHA; shared_head=0dd782097a38d1666792467d74adea9c8f6a63fb; Candidate/Parent NOT_SUPPLIED",
+  "commands": [
+    "node infra/operations/pre-pilot-gates/verify-clin-core-e2e.mjs --self-test",
+    "node --test infra/operations/pre-pilot-gates/verify-clin-core-e2e.test.mjs",
+    "node infra/operations/pre-pilot-gates/verify-clin-core-e2e.mjs --local-http-contract",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/routes/reviewer-probes.test.ts --maxWorkers=2",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/adapters/medplum/medplum-clinical-gateway.test.ts src/database/patient-confirmation-gate.test.ts src/database/patient-confirmation-audit-repository.test.ts src/patient-confirmation-runtime.test.ts src/routes/vitals-allergies.test.ts src/domain/authorization.test.ts --maxWorkers=2",
+    "corepack pnpm typecheck",
+    "corepack pnpm validate:agent-governance",
+    "corepack pnpm validate:work-items",
+    "corepack pnpm validate:handoffs",
+    "corepack pnpm scan:sensitive-logs",
+    "corepack pnpm exec eslint infra/operations/pre-pilot-gates/verify-clin-core-e2e.mjs infra/operations/pre-pilot-gates/verify-clin-core-e2e.test.mjs services/integration/src/routes/patients.test.ts",
+    "corepack pnpm exec prettier --check infra/operations/pre-pilot-gates/verify-clin-core-e2e.mjs infra/operations/pre-pilot-gates/verify-clin-core-e2e.test.mjs services/integration/src/routes/patients.test.ts",
+    "docker info --format \"{{.ServerVersion}}\"",
+    "corepack pnpm install --frozen-lockfile --offline",
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/routes/reviewer-probes.test.ts --maxWorkers=2 (10 defect-reproduction probes)",
+    "corepack pnpm --filter @ai-clinic/integration test --maxWorkers=2",
+    "node evaluator-probes.mjs (2 forged/expired receipt variants)",
+    "node .agents/work-items/evidence/ACI-0285-VR-028501/check-integrity.cjs",
+    "reviewer: exact Candidate/Parent/changed_paths detached checkout (candidate not supplied)",
+    "reviewer: real PostgreSQL / external Medplum-Dex / browser E2E"
+  ],
+  "results": [
+    {
+      "command": "node infra/operations/pre-pilot-gates/verify-clin-core-e2e.mjs --self-test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/self-test.log",
+        "integrity_sha256": "65fab63a33598cca86ca32ddc42894fd5a753110d8cc0a7beb35b0f11cf5df91"
+      }
+    },
+    {
+      "command": "node --test infra/operations/pre-pilot-gates/verify-clin-core-e2e.test.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/unit.log",
+        "integrity_sha256": "11e6e3149260a8de11a41121c65f1285869f0b12729b90f45fe3a1ca06ab488a"
+      }
+    },
+    {
+      "command": "node infra/operations/pre-pilot-gates/verify-clin-core-e2e.mjs --local-http-contract",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/route-contract.log",
+        "integrity_sha256": "4e684c46bd1e76ad6e0bb3ff321ac99d1c003cdcfda2ebfdf0a488d44301a952"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run src/routes/reviewer-probes.test.ts --maxWorkers=2",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/probes.log",
+        "integrity_sha256": "426c06e12eb50d3cb1998c09b51dd6a842ac4927a8ec2d183a0b47edb3563cbf"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run src/adapters/medplum/medplum-clinical-gateway.test.ts src/database/patient-confirmation-gate.test.ts src/database/patient-confirmation-audit-repository.test.ts src/patient-confirmation-runtime.test.ts src/routes/vitals-allergies.test.ts src/domain/authorization.test.ts --maxWorkers=2",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/target-regression.log",
+        "integrity_sha256": "4a0fd19a2607141c51c930a150f8ce754875ffa325642a9592985e14d12fd391"
+      }
+    },
+    {
+      "command": "corepack pnpm typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/typecheck.log",
+        "integrity_sha256": "d3d12d12daeca157c9e86796ace70783669147cb1ad896f5db19bb7116f789b9"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:agent-governance",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/governance.log",
+        "integrity_sha256": "da900b334fa92b93746a1f071a8cc22e8ce05772a429e9eceaeec63c49e5deb2"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:work-items",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/work-items.log",
+        "integrity_sha256": "881f6a186d8f19566e30756611e5e8bab5ffdef1891b63f20aa59dc0e3081382"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:handoffs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/handoffs.log",
+        "integrity_sha256": "bab81f6e3025a98ab526447168479ff79d7cd2db187693eef8d6a354a1c7069a"
+      }
+    },
+    {
+      "command": "corepack pnpm scan:sensitive-logs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/sensitive-logs.log",
+        "integrity_sha256": "f11105a1288e71d3e3fc64dd4a158bb67cb7b59575b8de976996196255c7198a"
+      }
+    },
+    {
+      "command": "corepack pnpm exec eslint infra/operations/pre-pilot-gates/verify-clin-core-e2e.mjs infra/operations/pre-pilot-gates/verify-clin-core-e2e.test.mjs services/integration/src/routes/patients.test.ts",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/lint.log",
+        "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": "corepack pnpm exec prettier --check infra/operations/pre-pilot-gates/verify-clin-core-e2e.mjs infra/operations/pre-pilot-gates/verify-clin-core-e2e.test.mjs services/integration/src/routes/patients.test.ts",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/format.log",
+        "integrity_sha256": "21c09ee892fa5f96389fc5a99dafee64c3fa83597557654191739966d9177a96"
+      }
+    },
+    {
+      "command": "docker info --format \"{{.ServerVersion}}\"",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/docker.log",
+        "integrity_sha256": "8bf69fe59662c48af09aa8577b37b1fb78a1e3326c4c24a52aaf71745f410eae"
+      }
+    },
+    {
+      "command": "corepack pnpm install --frozen-lockfile --offline",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/install.log",
+        "integrity_sha256": "9fc30978a5cf424e2f7871cff01dcc5fa550a74e116ddfad6727ad43da1f0dc7"
+      }
+    },
+    {
+      "command": "corepack pnpm install --frozen-lockfile",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/install-online.log",
+        "integrity_sha256": "efd0fa47e9092e543a7bc41c4483d85fdd4314679547c08074836b36e4fce27d"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run src/routes/reviewer-probes.test.ts --maxWorkers=2 (10 defect-reproduction probes)",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/probes-variants.log",
+        "integrity_sha256": "b2e2739d07c0855bedbff499d63f69393e030feb862aaf842b8ecb284fa3213a"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration test --maxWorkers=2",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/full-integration.log",
+        "integrity_sha256": "97852e8eb9573127c8cd314622b28dc1add0899a17a96d6c2dbab30362fbf83f"
+      }
+    },
+    {
+      "command": "node evaluator-probes.mjs (2 forged/expired receipt variants)",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/evaluator-probes.log",
+        "integrity_sha256": "debe88501ae34544212d3e606ab6d39b2e1273be0f4bc37bc8961cce6ed015a8"
+      }
+    },
+    {
+      "command": "node .agents/work-items/evidence/ACI-0285-VR-028501/check-integrity.cjs",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/candidate-integrity.json",
+        "integrity_sha256": "95e70f486caaeb76fd85330adabb6e83a023df32825579682a27887047d285d5"
+      }
+    },
+    {
+      "command": "reviewer: exact Candidate/Parent/changed_paths detached checkout (candidate not supplied)",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/input-manifest.json",
+        "integrity_sha256": "3e6a31e654b94c66d4a439cadf04601d57891592c46d69342a11d272e2740733"
+      }
+    },
+    {
+      "command": "reviewer: real PostgreSQL / external Medplum-Dex / browser E2E",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/review-results.json",
+        "integrity_sha256": "3b5ceca1e91e96eec0cf8c20286042349d41fcd51c8ca48d54c5406bd0725270"
+      }
+    }
+  ],
+  "coverage": [
+    "CC-00: exact Candidate/Parent/changed_paths and immutable evidence; FAIL; findings=R1-F01",
+    "CC-01: Medplum Patient create/search; same-name duplicate/missing phone candidates; PARTIAL/FAIL; findings=R1-F02,R1-F04",
+    "CC-02: human confirmation durable scoped actor-bound receipt; tamper/expiry/replay; FAIL; findings=R1-F02,R1-F03,R1-F05,R1-F06",
+    "CC-03: No-Appointment Quick Visit; authorized doctor + PHYSICIAN; Encounter in-progress; FAIL/CONTRACT_CONFLICT; findings=R1-F02,R1-F05,R1-F07",
+    "CC-04: cross-tenant/cross-clinic deny every resource operation; FAIL; findings=R1-F04",
+    "CC-05: audit failure leaves no receipt/binding; unknown outcome safely reconcile; FAIL; findings=R1-F03,R1-F05,R1-F06",
+    "CC-06: Encounter read/write with linked vitals/allergy; degraded states preserve manual path; PARTIAL/UNVERIFIED; findings=R1-F06",
+    "CC-07: regression/governance, no simulated evidence promotion; go-live gates retained; FAIL; findings=R1-F01,R1-F02,R1-F07,R1-C01",
+    "10 independent production-chain defect-reproduction probes and 2 evaluator variants; these are FAIL invariants despite reproduction harness exit 0.",
+    "Full Integration: 1503 passed (includes 10 reviewer probes), 36 skipped; 210 passed files, 14 skipped."
+  ],
+  "unverified_items": [
+    "Formal exact-SHA validation NOT_RUN: no Candidate SHA, Parent SHA or complete changed_paths.",
+    "Real PostgreSQL transactions, migrations and commit-outcome recovery NOT_RUN; no Docker engine pipe.",
+    "External Medplum/Dex and browser E2E NOT_RUN; mock transport and SQL executor are simulation evidence only.",
+    "Full suite skips: 14 files / 36 tests; no claim of live coverage.",
+    "Role contract and document status conflict require controlled clarification; no permission-policy change authorized.",
+    "GO_LIVE_WITHHELD and GL-OBS-5DAY remain effective; no production readiness."
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0285-VR-028501.md",
+      "integrity_sha256": "69b6660c9c485230d930cccae623d566e6e46db8897be2cfd4e7ca434358aa87"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/input-manifest.json",
+      "integrity_sha256": "3e6a31e654b94c66d4a439cadf04601d57891592c46d69342a11d272e2740733"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/fixed-matrix.json",
+      "integrity_sha256": "9ffc2e9fd937ccf95e2defcff374f952875846ed65124b7c48e6b969eeddf450"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/matrix-results.json",
+      "integrity_sha256": "ab305cccbac47bb2d4ceaa3d1fb25d822a10180ea3821b2ac1ea64088722a652"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/findings.json",
+      "integrity_sha256": "183c7f6c522711acede5edbac7fffaebeffa912847dd22f5cbeae07423a937d9"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/review-results.json",
+      "integrity_sha256": "3b5ceca1e91e96eec0cf8c20286042349d41fcd51c8ca48d54c5406bd0725270"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/review-observations.json",
+      "integrity_sha256": "1a265467e2b30fac4618782b723f45ddab4bde71edcbdbef7f0eae8b46ee46c8"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/candidate-integrity.json",
+      "integrity_sha256": "95e70f486caaeb76fd85330adabb6e83a023df32825579682a27887047d285d5"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/input-drift.json",
+      "integrity_sha256": "c464b5d885210c16a2df060ae4c94a81fde5f2bbd25899c542a727eecc13b484"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/reviewer-probes.test.ts",
+      "integrity_sha256": "5735e4f522ce43128a47ba1721f6ba80c37097ddcba9c3eb2d030409e119cb32"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/evaluator-probes.mjs",
+      "integrity_sha256": "dd31114f003252fadf7d3c460e7a37d212b8b069fd98c869355b56e1bd3b0143"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028501/frozen-inputs.zip",
+      "integrity_sha256": "c47b3bd6911477a8ee3001fdcedf1402991e1dbbd28a7e1d0329fa497e04945a"
+    }
+  ],
+  "integrity_sha256": "e9d42a4d75d76dae5fd1fd11eddea92d8d9afae743326ecaa50328c05efba956"
+}

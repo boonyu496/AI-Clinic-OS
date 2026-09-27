@@ -1,3 +1,4 @@
+import type { PatientConfirmationGate } from "../ports/patient-confirmation-gate.js";
 import { describe, expect, it, vi } from "vitest";
 import { buildApp } from "../app.js";
 import type { AppointmentSummary } from "../domain/appointment.js";
@@ -57,7 +58,7 @@ function dependencies(
   const auditAppend =
     overrides.auditAppend ?? vi.fn().mockResolvedValue(undefined);
   const clinicalGateway = overrides.gateway ?? gateway();
-  return {
+  const dependencies = {
     options: {
       appointmentModuleEnabled: true,
       clinicalGateway,
@@ -79,6 +80,8 @@ function dependencies(
         }),
       },
       patientConfirmationGate: {
+        withAuditTransaction:
+          undefined as PatientConfirmationGate["withAuditTransaction"],
         issue: vi.fn(),
         bindToEncounter: vi.fn(),
         attachBoundEncounter: vi.fn(),
@@ -100,6 +103,14 @@ function dependencies(
     auditAppend,
     clinicalGateway,
   };
+  dependencies.options.patientConfirmationGate.withAuditTransaction = async (
+    work,
+  ) =>
+    work(
+      dependencies.options.patientConfirmationGate,
+      dependencies.options.patientConfirmationAuditRepository,
+    );
+  return dependencies;
 }
 
 const headers = {

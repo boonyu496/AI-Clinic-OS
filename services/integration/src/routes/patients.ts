@@ -128,7 +128,9 @@ function resolveAuthorizedDependencies(
 function resolveConfirmationDependencies(options: PatientRouteOptions) {
   return {
     patientConfirmationGate: requireConfigured(
-      options.patientConfirmationGate,
+      options.patientConfirmationGate?.withAuditTransaction
+        ? options.patientConfirmationGate
+        : undefined,
       "PATIENT_CONFIRMATION_GATE_UNCONFIGURED",
       "患者确认门禁尚未配置，系统不会创建接诊。",
     ),
@@ -207,32 +209,106 @@ export function registerPatientRoutes(
       patientId,
     );
 
-    const confirmation =
-      await confirmationDependencies.patientConfirmationGate.issue({
+    const confirmation = await confirmationDependencies.patientConfirmationGate
+      .withAuditTransaction!(async (gate, audit) => {
+      const receipt = await gate.issue({
         context: dependencies.context,
         patientId,
         actorId: principal.id,
         idempotencyKey: confirmationKey,
         confirmationId,
       });
-    await requireAuditWrite(
-      () =>
-        confirmationDependencies.patientConfirmationAuditRepository.recordConfirmation(
-          {
+      await requireAuditWrite(
+        () =>
+          audit.recordConfirmation({
             context: dependencies.context,
             patientId,
             actorId: principal.id,
             actorRole: auditActorRole(principal, dependencies.context),
-            confirmationId: confirmation.id,
+            confirmationId: receipt.id,
             correlationId: request.id,
-          },
-        ),
-      "PATIENT_CONFIRMATION_AUDIT_FAILED",
-      "患者确认审计暂时不可用，未返回确认回执。",
-    );
+          }),
+        "PATIENT_CONFIRMATION_AUDIT_FAILED",
+        "患者确认审计暂时不可用，确认回执未生效。",
+      );
+      return receipt;
+    }).catch((error: unknown) => {
+      if (
+        error &&
+        typeof error === "object" &&
+        "code" in error &&
+        error.code === "SQL_COMMIT_OUTCOME_UNKNOWN"
+      ) {
+        throw new AppError(
+          503,
+          "PATIENT_CONFIRMATION_OUTCOME_UNKNOWN",
+          "原操作提交结果不明，请保留原操作键核对，勿使用新键重试。",
+          false,
+        );
+      }
+      throw error;
+    });
 
     return {
       data: { confirmation },
+      correlationId: request.id,
+    };
+  });
+
+  app.post("/v1/patients/:patientId/confirm/reconcile", async (request) => {
+    const dependencies = resolveAuthorizedDependencies(
+      request,
+      options,
+      authorizationActionIds.PATIENT_CONFIRM_EXISTING,
+    );
+    const principal = await dependencies.principalResolver.resolve(request);
+    requireAllowed(
+      dependencies.authorizationService,
+      principal,
+      dependencies.action,
+      dependencies.context,
+    );
+    const { patientId } = patientConfirmationParamsSchema.parse(request.params);
+    const key = idempotencyKey(request);
+    const {
+      patientConfirmationGate: gate,
+      patientConfirmationAuditRepository: audit,
+    } = resolveConfirmationDependencies(options);
+    const lookup = requireConfigured(
+      gate.readConfirmationRequest?.bind(gate),
+      "PATIENT_CONFIRMATION_GATE_UNCONFIGURED",
+      "患者确认核对尚未配置。",
+    );
+    const reconcileAudit = requireConfigured(
+      audit.recordConfirmationReconciliation?.bind(audit),
+      "PATIENT_CONFIRMATION_AUDIT_UNCONFIGURED",
+      "患者确认核对审计尚未配置。",
+    );
+    const confirmation = await lookup({
+      context: dependencies.context,
+      patientId,
+      actorId: principal.id,
+      idempotencyKey: key,
+    });
+    await requireAuditWrite(
+      () =>
+        reconcileAudit({
+          context: dependencies.context,
+          patientId,
+          actorId: principal.id,
+          actorRole: auditActorRole(principal, dependencies.context),
+          correlationId: request.id,
+          idempotencyKey: key,
+          result: confirmation ? "FOUND" : "ABSENT",
+          ...(confirmation ? { confirmationId: confirmation.id } : {}),
+        }),
+      "PATIENT_CONFIRMATION_AUDIT_FAILED",
+      "患者确认核对审计失败，未返回核对结果。",
+    );
+    return {
+      data: confirmation
+        ? { status: "SUCCEEDED" as const, confirmation }
+        : { status: "CONFIRMED_ABSENT" as const },
       correlationId: request.id,
     };
   });

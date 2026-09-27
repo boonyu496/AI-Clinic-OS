@@ -1,3 +1,4 @@
+import type { PatientConfirmationAuditRepository } from "./patient-confirmation-audit-repository.js";
 import type {
   PatientConfirmationAppointmentAttachInput,
   PatientConfirmationAppointmentBindingInput,
@@ -9,6 +10,20 @@ import type {
 } from "../domain/patient-confirmation.js";
 
 export interface PatientConfirmationGate {
+  /** The callback and both repositories MUST share one database transaction. */
+  withAuditTransaction?<T>(
+    work: (
+      gate: PatientConfirmationGate,
+      audit: PatientConfirmationAuditRepository,
+    ) => Promise<T>,
+  ): Promise<T>;
+  readConfirmationRequest?(
+    input: Omit<PatientConfirmationIssueInput, "confirmationId">,
+  ): Promise<PatientConfirmationReceipt | undefined>;
+  readEncounterRequest?(
+    input: PatientConfirmationEncounterBindingInput,
+  ): Promise<{ encounterId: string | null }>;
+
   issue(
     input: PatientConfirmationIssueInput,
   ): Promise<PatientConfirmationReceipt>;

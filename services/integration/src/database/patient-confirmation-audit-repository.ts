@@ -44,6 +44,76 @@ function referenceHash(
 export class PostgresPatientConfirmationAuditRepository implements PatientConfirmationAuditRepository {
   constructor(private readonly database: SqlExecutor) {}
 
+  async recordConfirmationReconciliation(
+    input: Omit<PatientConfirmationAuditInput, "confirmationId"> & {
+      confirmationId?: string;
+      idempotencyKey: string;
+      result: "FOUND" | "ABSENT";
+    },
+  ): Promise<void> {
+    const hash = createHash("sha256")
+      .update(
+        JSON.stringify([
+          input.context.tenantId,
+          input.context.clinicId,
+          input.patientId,
+          input.actorId,
+          input.idempotencyKey,
+          input.result,
+          input.confirmationId ?? null,
+        ]),
+      )
+      .digest("hex");
+    await this.database.query(
+      `INSERT INTO patient_confirmation_reconciliation_audit_event (
+        id, tenant_id, clinic_id, event_type, actor_id, actor_role, patient_id,
+        confirmation_id, correlation_id, resource_hash, result, encounter_id
+       ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
+      [
+        randomUUID(),
+        input.context.tenantId,
+        input.context.clinicId,
+        "PATIENT_CONFIRMATION_RECONCILED",
+        input.actorId,
+        input.actorRole,
+        input.patientId,
+        input.confirmationId ?? null,
+        input.correlationId,
+        hash,
+        input.result,
+        null,
+      ],
+    );
+  }
+
+  async recordEncounterReconciliation(
+    input: PatientConfirmationEncounterBindingAuditInput & {
+      result: "FOUND" | "ABSENT";
+      encounterId?: string;
+    },
+  ): Promise<void> {
+    await this.database.query(
+      `INSERT INTO patient_confirmation_reconciliation_audit_event (
+         id, tenant_id, clinic_id, event_type, actor_id, actor_role, patient_id,
+         confirmation_id, correlation_id, resource_hash, result, encounter_id
+       ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
+      [
+        randomUUID(),
+        input.context.tenantId,
+        input.context.clinicId,
+        "PATIENT_CONFIRMATION_ENCOUNTER_RECONCILED",
+        input.actorId,
+        input.actorRole,
+        input.patientId,
+        input.confirmationId,
+        input.correlationId,
+        referenceHash(input, "encounter-bound"),
+        input.result,
+        input.encounterId ?? null,
+      ],
+    );
+  }
+
   async recordConfirmation(
     input: PatientConfirmationAuditInput,
   ): Promise<void> {

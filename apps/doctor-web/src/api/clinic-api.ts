@@ -1,4 +1,11 @@
 import {
+  beginEncounterStart,
+  readPendingEncounterStart,
+  markEncounterStartUnknown,
+  finishEncounterStart,
+  allowOriginalEncounterStartRetry,
+} from "./encounter-start-recovery";
+import {
   beginEncounterDraftWrite,
   blockedDraftWriteReason,
   confirmEncounterDraftWriteOutcome,
@@ -1609,23 +1616,151 @@ export async function registerClinicScribeConsentMaterial(input: {
   return response.data;
 }
 
+function startRecoveryError(): ClinicApiError {
+  return new ClinicApiError(
+    "ENCOUNTER_START_OUTCOME_UNKNOWN",
+    "原操作尚未核实，请保留操作编号并先核对原操作，不能另建接诊。",
+  );
+}
+function definiteStartRejection(error: unknown): boolean {
+  return (
+    error instanceof ClinicApiError &&
+    !error.code.includes("OUTCOME_UNKNOWN") &&
+    ((error.status !== undefined &&
+      error.status >= 400 &&
+      error.status < 500) ||
+      error.code === "PATIENT_CONFIRMATION_AUDIT_FAILED" ||
+      error.code === "PATIENT_CONFIRMATION_BINDING_AUDIT_FAILED" ||
+      error.code === "PATIENT_CONFIRMATION_GATE_UNCONFIGURED" ||
+      error.code === "CLINICAL_PLATFORM_UNCONFIGURED")
+  );
+}
+function validConfirmation(
+  value: PatientConfirmationReceipt,
+  patientId: string,
+): PatientConfirmationReceipt {
+  if (
+    !value ||
+    value.patientId !== patientId ||
+    !/^[0-9a-f-]{36}$/i.test(value.id) ||
+    !Number.isFinite(Date.parse(value.expiresAt))
+  )
+    throw startRecoveryError();
+  return value;
+}
+function validStartedEncounter(
+  value: EncounterSummary,
+  patientId: string,
+): EncounterSummary {
+  if (
+    !value ||
+    value.patientId !== patientId ||
+    !/^[A-Za-z0-9.-]{1,64}$/.test(value.id) ||
+    value.status !== "in-progress" ||
+    !Number.isFinite(Date.parse(value.startedAt))
+  )
+    throw startRecoveryError();
+  return value;
+}
 export async function confirmPatient(
   patientId: string,
   idempotencyKey: string,
 ): Promise<PatientConfirmationReceipt> {
+  if (
+    !beginEncounterStart({
+      phase: "PATIENT_CONFIRM",
+      patientId,
+      idempotencyKey,
+    })
+  )
+    throw startRecoveryError();
+  try {
+    const response = await apiRequest<{
+      data: { confirmation: PatientConfirmationReceipt };
+    }>(`/v1/patients/${encodeURIComponent(patientId)}/confirm`, {
+      method: "POST",
+      headers: { "Idempotency-Key": idempotencyKey },
+    });
+    const confirmation = validConfirmation(
+      response.data.confirmation,
+      patientId,
+    );
+    finishEncounterStart();
+    return confirmation;
+  } catch (error) {
+    if (definiteStartRejection(error)) finishEncounterStart();
+    else markEncounterStartUnknown();
+    throw error;
+  }
+}
+
+export async function reconcilePendingEncounterStart(): Promise<{
+  status: "SUCCEEDED" | "CONFIRMED_ABSENT";
+  encounter?: EncounterSummary;
+}> {
+  const original = readPendingEncounterStart();
+  if (!original || original.state === "IN_PROGRESS") throw startRecoveryError();
+  const path =
+    original.phase === "PATIENT_CONFIRM"
+      ? `/v1/patients/${encodeURIComponent(original.patientId)}/confirm/reconcile`
+      : "/v1/encounters/start/reconcile";
   const response = await apiRequest<{
-    data: { confirmation: PatientConfirmationReceipt };
-  }>(`/v1/patients/${encodeURIComponent(patientId)}/confirm`, {
+    data: {
+      status: "SUCCEEDED" | "CONFIRMED_ABSENT";
+      confirmation?: PatientConfirmationReceipt;
+      encounter?: EncounterSummary;
+    };
+  }>(path, {
     method: "POST",
-    headers: { "Idempotency-Key": idempotencyKey },
+    headers: {
+      "Idempotency-Key": original.idempotencyKey,
+      "Content-Type": "application/json",
+    },
+    ...(original.phase === "ENCOUNTER_START"
+      ? {
+          body: JSON.stringify({
+            patientId: original.patientId,
+            confirmationId: original.confirmationId,
+          }),
+        }
+      : {}),
   });
-  return response.data.confirmation;
+  if (response.data.status === "CONFIRMED_ABSENT") {
+    allowOriginalEncounterStartRetry();
+    return { status: "CONFIRMED_ABSENT" };
+  }
+  if (response.data.status !== "SUCCEEDED") throw startRecoveryError();
+  if (original.phase === "PATIENT_CONFIRM") {
+    validConfirmation(response.data.confirmation!, original.patientId);
+    finishEncounterStart();
+    return { status: "SUCCEEDED" };
+  }
+  const encounter = validStartedEncounter(
+    response.data.encounter!,
+    original.patientId,
+  );
+  finishEncounterStart();
+  return { status: "SUCCEEDED", encounter };
+}
+export async function retryPendingEncounterStart(): Promise<void> {
+  const original = readPendingEncounterStart();
+  if (!original || original.state !== "RETRY_ORIGINAL")
+    throw startRecoveryError();
+  if (original.phase === "PATIENT_CONFIRM")
+    await confirmPatient(original.patientId, original.idempotencyKey);
+  else
+    await startEncounter(
+      original.patientId,
+      original.confirmationId!,
+      original.idempotencyKey,
+    );
 }
 
 export async function registerPatient(
   input: PatientRegistrationInput,
   idempotencyKey: string,
 ): Promise<PatientCandidate> {
+  if (readPendingEncounterStart()) throw startRecoveryError();
   const response = await apiRequest<{
     data: { patient: PatientCandidate };
   }>("/v1/patients", {
@@ -2314,17 +2449,34 @@ export async function startEncounter(
   confirmationId: string,
   idempotencyKey: string,
 ): Promise<EncounterSummary> {
-  const response = await apiRequest<{
-    data: { encounter: EncounterSummary };
-  }>("/v1/encounters", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Idempotency-Key": idempotencyKey,
-    },
-    body: JSON.stringify({ patientId, confirmationId }),
-  });
-  return response.data.encounter;
+  if (
+    !beginEncounterStart({
+      phase: "ENCOUNTER_START",
+      patientId,
+      confirmationId,
+      idempotencyKey,
+    })
+  )
+    throw startRecoveryError();
+  try {
+    const response = await apiRequest<{
+      data: { encounter: EncounterSummary };
+    }>("/v1/encounters", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": idempotencyKey,
+      },
+      body: JSON.stringify({ patientId, confirmationId }),
+    });
+    const encounter = validStartedEncounter(response.data.encounter, patientId);
+    finishEncounterStart();
+    return encounter;
+  } catch (error) {
+    if (definiteStartRejection(error)) finishEncounterStart();
+    else markEncounterStartUnknown();
+    throw error;
+  }
 }
 
 export type AppointmentStatus = "booked" | "arrived" | "cancelled";

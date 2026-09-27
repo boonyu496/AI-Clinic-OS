@@ -256,7 +256,9 @@ describe("integration health", () => {
       principalResolver: doctor,
       runtimeResolverMode: "test_injected",
       protectedTrafficReady: true,
-      patientConfirmationGate: {} as PatientConfirmationGate,
+      patientConfirmationGate: {
+        withAuditTransaction: vi.fn(),
+      } as unknown as PatientConfirmationGate,
       patientConfirmationAuditRepository:
         {} as PatientConfirmationAuditRepository,
     });
@@ -434,10 +436,15 @@ describe("patient and direct encounter API", () => {
       status: "in-progress",
       startedAt: "2026-08-13T00:00:00.000Z",
     });
-    const app = buildApp({
+    const appOptions: Parameters<typeof buildApp>[0] = {
       clinicalGateway: createGateway({ startEncounter }),
       principalResolver: doctor,
       patientConfirmationGate: {
+        withAuditTransaction: async (work) =>
+          work(
+            appOptions.patientConfirmationGate!,
+            appOptions.patientConfirmationAuditRepository!,
+          ),
         issue: vi.fn(),
         bindToEncounter: vi.fn().mockResolvedValue(undefined),
         attachBoundEncounter: vi.fn().mockResolvedValue(undefined),
@@ -447,7 +454,8 @@ describe("patient and direct encounter API", () => {
         recordConfirmation: vi.fn(),
         recordEncounterBinding: vi.fn().mockResolvedValue(undefined),
       },
-    });
+    };
+    const app = buildApp(appOptions);
     apps.push(app);
 
     const response = await app.inject({
