@@ -698,12 +698,12 @@ export function runPlatformAdminCustodySelfTest() {
         { cwd: WORKSPACE_ROOT, encoding: "utf8" },
       );
 
-      // Vector 6: Client mismatch in Dex staticClients
+      // Vector 6: Client mismatch in Dex staticClients (isolated with CONFIG_ONLY to assert CLIENT_MISMATCH)
       const resWrongClient = spawnSync(
         "bash",
         [
           "-c",
-          `CLIENT_ID="unregistered-client" ROOT="${relTempDir}" DEX_FILE="${negDexFile}" CREDS_OUTPUT="${negCredsFile}" bash "${normScriptPath}"`,
+          `CONFIG_ONLY="true" CLIENT_ID="unregistered-client" ROOT="${relTempDir}" DEX_FILE="${negDexFile}" CREDS_OUTPUT="${negCredsFile}" bash "${normScriptPath}"`,
         ],
         { cwd: WORKSPACE_ROOT, encoding: "utf8" },
       );
@@ -719,6 +719,7 @@ export function runPlatformAdminCustodySelfTest() {
         (resMissingCompose.stderr || "").includes("Compose file") &&
         resUnverifiedSub.status !== 0 &&
         resWrongClient.status !== 0 &&
+        (resWrongClient.stderr || "").includes("CLIENT_MISMATCH") &&
         negDexAfter === initialDexContent &&
         !negCredsExisted;
 

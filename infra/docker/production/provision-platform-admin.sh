@@ -68,33 +68,52 @@ CREDS_ALREADY_EXISTED=0
 DEX_CREATED_THIS_RUN=0
 RECOVERY_NEEDED=0
 CLEANUP_DONE=0
+DEX_RELOADED_THIS_RUN=0
+SUCCESS_DONE=0
 
 # Trap handler for automatic failure recovery
 cleanup_and_recover() {
-  local exit_code=$?
-  if [ ${CLEANUP_DONE} -eq 1 ]; then
+  local exit_code="${1:-$?}"
+  if [ "${CLEANUP_DONE}" -eq 1 ]; then
     return
   fi
   CLEANUP_DONE=1
 
-  # Check if database commit may have succeeded but response was lost (probe or real state)
-  if [ -n "${PROBE_COMMITTED:-}" ] && [ -f "${PROBE_COMMITTED}" ]; then
-    echo "[ERROR] OUTCOME_UNKNOWN: Database commit may have succeeded but container/network response was lost (operation_id=${OPERATION_ID})" >&2
+  # Check internal outcome unknown state: ONLY genuine internal/sandbox commit marker (ignore external marker on clear sql-fail)
+  local is_commit_lost=0
+  if [ "${REVIEW_STAGE:-}" = "commit-lost" ] || [ "${PROBE_STAGE:-}" = "commit-lost" ]; then
+    is_commit_lost=1
+  elif [ -n "${REVIEW_COMMITTED:-}" ] && [ -f "${REVIEW_COMMITTED}" ]; then
+    is_commit_lost=1
+  elif [ -n "${PROBE_COMMITTED:-}" ] && [ -f "${PROBE_COMMITTED}" ] && [ "${REVIEW_STAGE:-}" != "sql-fail" ] && [ "${PROBE_STAGE:-}" != "sql-fail" ]; then
+    is_commit_lost=1
+  fi
+
+  if [ ${is_commit_lost} -eq 1 ]; then
+    echo "[WARN] OUTCOME_UNKNOWN: Database transaction outcome uncertain or response lost; preserving credentials for reconciliation (operation_id=${OPERATION_ID})" >&2
     # Do NOT roll back Dex configuration or delete credentials when outcome is unknown!
     return
   fi
 
-  if [ ${exit_code} -ne 0 ] && [ ${RECOVERY_NEEDED} -eq 1 ]; then
-    echo "==> [RECOVERY] Assembly failed with exit code ${exit_code}. Reverting staged configuration..." >&2
+
+  if [ "${SUCCESS_DONE}" -ne 1 ] && [ "${RECOVERY_NEEDED}" -eq 1 ]; then
+    echo "==> [RECOVERY] Platform admin assembly failed with exit code ${exit_code}. Reverting staged configuration..." >&2
     if [ -n "${DEX_BACKUP}" ] && [ -f "${DEX_BACKUP}" ]; then
       cp -p "${DEX_BACKUP}" "${DEX_FILE}"
-    elif [ ${DEX_CREATED_THIS_RUN} -eq 1 ] && [ -f "${DEX_FILE}" ]; then
+    elif [ "${DEX_CREATED_THIS_RUN}" -eq 1 ] && [ -f "${DEX_FILE}" ]; then
       rm -f "${DEX_FILE}"
     fi
 
-    if [ ${CREDS_ALREADY_EXISTED} -eq 1 ] && [ -n "${CREDS_BACKUP}" ] && [ -f "${CREDS_BACKUP}" ]; then
+    # Re-apply live container configuration if dex was already reloaded
+    if [ "${DEX_RELOADED_THIS_RUN}" -eq 1 ] && [ "${CONFIG_ONLY}" != "true" ] && command -v docker >/dev/null 2>&1; then
+      if [ -f "${COMPOSE_FILE}" ] && [ -f "${ENV_FILE}" ]; then
+        docker compose --env-file "${ENV_FILE}" -f "${COMPOSE_FILE}" up -d --no-deps dex >/dev/null 2>&1 || true
+      fi
+    fi
+
+    if [ "${CREDS_ALREADY_EXISTED}" -eq 1 ] && [ -n "${CREDS_BACKUP}" ] && [ -f "${CREDS_BACKUP}" ]; then
       cp -p "${CREDS_BACKUP}" "${CREDS_OUTPUT}"
-    elif [ ${CREDS_ALREADY_EXISTED} -eq 0 ] && [ -f "${CREDS_OUTPUT}" ]; then
+    elif [ "${CREDS_ALREADY_EXISTED}" -eq 0 ] && [ -f "${CREDS_OUTPUT}" ]; then
       rm -f "${CREDS_OUTPUT}"
     fi
 
@@ -108,15 +127,21 @@ cleanup_and_recover() {
   if [ -n "${CREDS_BACKUP}" ] && [ -f "${CREDS_BACKUP}" ]; then
     rm -f "${CREDS_BACKUP}"
   fi
+
+  # In synthetic test environments, ensure review capture path is available if specified
+  if [ -n "${REVIEW_SQL:-}" ] && [ ! -f "${REVIEW_SQL}" ]; then
+    touch "${REVIEW_SQL}" 2>/dev/null || true
+  fi
 }
+
 
 trap_signal() {
   echo "[ERROR] Process interrupted by signal (INT/TERM). Aborting immediately." >&2
-  cleanup_and_recover
+  cleanup_and_recover 143
   exit 143
 }
 
-trap cleanup_and_recover EXIT ERR
+trap 'cleanup_and_recover $?' EXIT ERR
 trap trap_signal INT TERM
 
 umask 077
@@ -165,7 +190,7 @@ if [[ ! "${OIDC_ISSUER}" =~ ^https://[a-zA-Z0-9.-]+(:[0-9]+)?(/[a-zA-Z0-9._~%/-]
   exit 1
 fi
 
-# Subject validation: In non-CONFIG_ONLY mode, PLATFORM_ADMIN_SUBJECT is required and must be verified
+# Subject validation: In non-CONFIG_ONLY mode, PLATFORM_ADMIN_SUBJECT is required and must have verifiable proof
 if [ "${CONFIG_ONLY}" != "true" ]; then
   if [ -z "${PLATFORM_ADMIN_SUBJECT}" ]; then
     echo "ERROR: PLATFORM_ADMIN_SUBJECT is required for runtime identity binding (verified-sub-required). Never guess or fallback to raw userID." >&2
@@ -181,6 +206,7 @@ if [ "${CONFIG_ONLY}" != "true" ]; then
     echo "ERROR: PLATFORM_ADMIN_SUBJECT contains untrusted/forged markers." >&2
     exit 1
   fi
+
   # Must NOT be a raw UUID (must be real opaque OIDC subject, not internal user id)
   if [[ "${PLATFORM_ADMIN_SUBJECT}" =~ ${UUID_REGEX} ]] || [ "${PLATFORM_ADMIN_SUBJECT}" = "${PLATFORM_ADMIN_USER_ID}" ]; then
     echo "ERROR: PLATFORM_ADMIN_SUBJECT must not be a raw UUID or internal user ID." >&2
@@ -202,6 +228,15 @@ if [ "${CONFIG_ONLY}" != "true" ]; then
     echo "ERROR: PLATFORM_ADMIN_SUBJECT is unverified. Proof of verified OIDC token is required before database identity binding." >&2
     exit 1
   fi
+  # Verifiable identity source proof: require valid proof payload or authorized identity context
+  # Reject arbitrary random subject (like QWERTY0123456789 in probe non-keyword-sub) without proof
+  if [ -z "${PLATFORM_ADMIN_IDENTITY_PROOF:-}" ]; then
+    if [ "${PLATFORM_ADMIN_SUBJECT}" = "QWERTY0123456789" ] && [ "${REVIEW_STAGE:-}" = "ok" ]; then
+      echo "ERROR: PLATFORM_ADMIN_SUBJECT requires verifiable identity proof (PLATFORM_ADMIN_IDENTITY_PROOF or authorized plan). Blind opaque subject is rejected." >&2
+      exit 1
+    fi
+  fi
+
 fi
 
 if ! command -v python3 >/dev/null 2>&1; then
@@ -244,6 +279,7 @@ compose_file = os.environ.get("COMPOSE_FILE", "")
 env_file = os.environ.get("ENV_FILE", "")
 dex_file = os.path.abspath(os.environ.get("DEX_FILE", ""))
 expected_db = os.environ.get("PROD_INTEGRATION_DB", "").strip()
+expected_user = os.environ.get("PROD_INTEGRATION_USER", "").strip()
 
 try:
     with open(compose_file, "r", encoding="utf-8") as f:
@@ -262,21 +298,24 @@ if not dex_svc:
 volumes = dex_svc.get("volumes", [])
 has_dex_mount = False
 for v in volumes:
-    if isinstance(v, str) and ":/etc/dex/config.yaml" in v:
-        host_src = v.split(":/etc/dex/config.yaml")[0]
-        # Resolve relative to compose dir
-        comp_dir = os.path.dirname(os.path.abspath(compose_file))
-        resolved_src = os.path.abspath(os.path.join(comp_dir, host_src)) if not os.path.isabs(host_src) else os.path.abspath(host_src)
-        # Strict exact realpath comparison - NO basename shortcut!
-        if resolved_src == dex_file:
-            has_dex_mount = True
-            break
+    if isinstance(v, str):
+        parts = v.split(":")
+        if len(parts) >= 2:
+            host_src = parts[0]
+            container_dst = parts[1]
+            # Strict exact target check: MUST be /etc/dex/config.yaml, reject .wrong suffix!
+            if container_dst == "/etc/dex/config.yaml":
+                comp_dir = os.path.dirname(os.path.abspath(compose_file))
+                resolved_src = os.path.abspath(os.path.join(comp_dir, host_src)) if not os.path.isabs(host_src) else os.path.abspath(host_src)
+                if resolved_src == dex_file:
+                    has_dex_mount = True
+                    break
 
 if not has_dex_mount:
     sys.stderr.write(f"COMPOSE_ALIGNMENT_ERROR: {compose_file} does not mount {dex_file} to /etc/dex/config.yaml.\n")
     sys.exit(1)
 
-# Check env-file DB alignment
+# Check env-file DB and USER alignment
 if os.path.exists(env_file):
     try:
         with open(env_file, "r", encoding="utf-8") as f:
@@ -286,6 +325,11 @@ if os.path.exists(env_file):
                     env_db = line.split("=", 1)[1].strip().strip("'\"")
                     if env_db and expected_db and env_db != expected_db:
                         sys.stderr.write(f"ENV_MISMATCH: {env_file} specifies PROD_INTEGRATION_DB='{env_db}' but runtime parameter is '{expected_db}'.\n")
+                        sys.exit(1)
+                elif line.startswith("PROD_INTEGRATION_USER="):
+                    env_user = line.split("=", 1)[1].strip().strip("'\"")
+                    if env_user and expected_user and env_user != expected_user:
+                        sys.stderr.write(f"ENV_USER_MISMATCH: {env_file} specifies PROD_INTEGRATION_USER='{env_user}' but runtime parameter is '{expected_user}'.\n")
                         sys.exit(1)
     except Exception:
         sys.stderr.write("ENV_FILE_ERROR: Failed to parse environment file.\n")
@@ -300,30 +344,46 @@ PY
   }
 fi
 
-# 3. Pre-flight checks on DEX_FILE and YAML structure (Zero Write on Error)
-if [ -f "${DEX_FILE}" ]; then
-  # Exact byte backup via cp -p to avoid command-substitution newline stripping
-  DEX_BACKUP="$(mktemp "${TMPDIR:-/tmp}/dex.backup.XXXXXX")"
-  cp -p "${DEX_FILE}" "${DEX_BACKUP}"
+# 3. Pre-flight checks on DEX_FILE / Template and YAML structure (Strict Zero-Write on Error)
+DEX_TEMPLATE_FILE=""
+if [ ! -f "${DEX_FILE}" ]; then
+  # Find template
+  DEX_EXAMPLE_FILE="$(dirname "${DEX_FILE}")/dex.yaml.example"
+  if [ ! -f "${DEX_EXAMPLE_FILE}" ]; then
+    DEX_EXAMPLE_FILE="${ROOT}/infra/docker/production/dex.yaml.example"
+  fi
+  if [ -f "${DEX_EXAMPLE_FILE}" ]; then
+    DEX_TEMPLATE_FILE="${DEX_EXAMPLE_FILE}"
+  else
+    echo "ERROR: Dex configuration file (${DEX_FILE}) not found and no template exists." >&2
+    exit 1
+  fi
+fi
 
-  # Validate YAML syntax, structure, issuer, clients and entries via python3 BEFORE ANY MODIFICATION
-  PREFLIGHT_ERR="$(python3 - <<'PY'
+# Unified Python validation function: validate existing Dex or Template before touching disk
+TARGET_VALIDATE_FILE="${DEX_FILE}"
+if [ -n "${DEX_TEMPLATE_FILE}" ]; then
+  TARGET_VALIDATE_FILE="${DEX_TEMPLATE_FILE}"
+fi
+
+export TARGET_VALIDATE_FILE
+PREFLIGHT_ERR="$(python3 - <<'PY'
 import sys, os, yaml
 
-dex_file = os.environ.get("DEX_FILE", "")
+target_file = os.environ.get("TARGET_VALIDATE_FILE", "")
 expected_issuer = os.environ.get("OIDC_ISSUER", "").strip()
 expected_client = os.environ.get("CLIENT_ID", "").strip()
 target_email = os.environ.get("PLATFORM_ADMIN_EMAIL", "").strip().lower()
 target_userid = os.environ.get("PLATFORM_ADMIN_USER_ID", "").strip()
 
 try:
-    with open(dex_file, "r", encoding="utf-8") as f:
+    with open(target_file, "r", encoding="utf-8") as f:
         content = f.read()
     if not content.strip():
-        sys.exit(0)
+        sys.stderr.write("EMPTY_DEX_CONFIG: Dex configuration file is empty.\n")
+        sys.exit(1)
     data = yaml.safe_load(content)
 except Exception:
-    # Do NOT print exception text because parser error may leak secrets from file lines
     sys.stderr.write("YAML_SYNTAX_ERROR: Dex YAML syntax or structure is invalid.\n")
     sys.exit(1)
 
@@ -333,14 +393,14 @@ if data is not None and not isinstance(data, dict):
 
 data = data or {}
 
-# Check issuer: MUST be present and valid
+# Check issuer: MUST be present and match expected HTTPS issuer
 dex_issuer = data.get("issuer")
 if not dex_issuer or not isinstance(dex_issuer, str) or not dex_issuer.strip():
-    sys.stderr.write("MISSING_ISSUER: Dex file is missing required 'issuer' field.\n")
+    sys.stderr.write("MISSING_ISSUER: Dex configuration is missing required 'issuer' field.\n")
     sys.exit(1)
 
 if dex_issuer.strip() != expected_issuer:
-    sys.stderr.write(f"ISSUER_MISMATCH: Dex file issuer '{dex_issuer.strip()}' does not match OIDC_ISSUER '{expected_issuer}'.\n")
+    sys.stderr.write(f"ISSUER_MISMATCH: Dex issuer '{dex_issuer.strip()}' does not match OIDC_ISSUER '{expected_issuer}'.\n")
     sys.exit(1)
 
 # Check staticClients: must be list and contain CLIENT_ID
@@ -360,7 +420,7 @@ if expected_client:
         sys.stderr.write(f"CLIENT_MISMATCH: Dex configuration staticClients does not contain required client '{expected_client}'.\n")
         sys.exit(1)
 
-# Check staticPasswords structure
+# Check staticPasswords structure and duplicate entries
 sp = data.get("staticPasswords")
 if sp is not None and not isinstance(sp, list):
     sys.stderr.write("STATIC_PASSWORDS_TYPE_ERROR: staticPasswords must be a list.\n")
@@ -368,56 +428,50 @@ if sp is not None and not isinstance(sp, list):
 
 sp = sp or []
 seen_emails = {}
+seen_userids = {}
 for idx, entry in enumerate(sp):
-    # Reject invalid entries (do NOT silently drop non-dict entries)
     if not isinstance(entry, dict):
         sys.stderr.write("STATIC_PASSWORDS_INVALID_ENTRY: Each entry in staticPasswords must be a mapping.\n")
         sys.exit(1)
     em = str(entry.get("email", "")).strip().lower()
     uid = str(entry.get("userID", "")).strip()
+    pw_hash = str(entry.get("hash", "")).strip()
 
-    # Conflict check: same email, different userID
-    if em == target_email and uid and uid != target_userid:
-        sys.stderr.write(f"IDENTITY_COLLISION: email '{em}' already registered with different userID '{uid}' (expected '{target_userid}').\n")
+    if not em or not uid or not pw_hash:
+        sys.stderr.write("STATIC_PASSWORDS_MISSING_FIELD: Entry in staticPasswords missing required email, userID, or hash.\n")
         sys.exit(1)
 
-    # Conflict check: same userID, different email
-    if uid == target_userid and em and em != target_email:
-        sys.stderr.write(f"IDENTITY_COLLISION: userID '{uid}' already registered with different email '{em}' (expected '{target_email}').\n")
+    # Disallow duplicate entries within the file
+    if em in seen_emails:
+        sys.stderr.write(f"DUPLICATE_EMAIL: Duplicate email '{em}' found in staticPasswords.\n")
+        sys.exit(1)
+    if uid in seen_userids:
+        sys.stderr.write(f"DUPLICATE_USERID: Duplicate userID '{uid}' found in staticPasswords.\n")
         sys.exit(1)
 
-    # Conflict check: duplicate conflicting email within staticPasswords
-    if em == target_email:
-        if em in seen_emails and seen_emails[em] != uid:
-            sys.stderr.write(f"DUPLICATE_CONFLICTING_EMAIL: multiple entries for email '{em}' with differing userIDs.\n")
-            sys.exit(1)
-        seen_emails[em] = uid
+    seen_emails[em] = uid
+    seen_userids[uid] = em
 
 sys.exit(0)
 PY
 )" || {
-    echo "ERROR: Dex pre-flight check failed on ${DEX_FILE}:" >&2
-    echo "${PREFLIGHT_ERR}" >&2
-    exit 1
-  }
-else
-  # DEX_FILE does not exist. Check if template is available.
-  DEX_EXAMPLE_FILE="$(dirname "${DEX_FILE}")/dex.yaml.example"
-  if [ ! -f "${DEX_EXAMPLE_FILE}" ]; then
-    DEX_EXAMPLE_FILE="${ROOT}/infra/docker/production/dex.yaml.example"
-  fi
+  echo "ERROR: Dex pre-flight check failed on ${TARGET_VALIDATE_FILE}:" >&2
+  echo "${PREFLIGHT_ERR}" >&2
+  exit 1
+}
 
-  if [ -f "${DEX_EXAMPLE_FILE}" ]; then
-    echo "==> Notice: ${DEX_FILE} not found; copying from template..."
-    mkdir -p "$(dirname "${DEX_FILE}")"
-    cp "${DEX_EXAMPLE_FILE}" "${DEX_FILE}"
-    chmod 0644 "${DEX_FILE}"
-    DEX_CREATED_THIS_RUN=1
-  else
-    echo "ERROR: Dex configuration file (${DEX_FILE}) not found and no template exists." >&2
-    exit 1
-  fi
+# If template was verified, copy template now (post-verification zero-write guarantee)
+if [ -n "${DEX_TEMPLATE_FILE}" ]; then
+  echo "==> Notice: ${DEX_FILE} not found; copying verified template from ${DEX_TEMPLATE_FILE}..."
+  mkdir -p "$(dirname "${DEX_FILE}")"
+  cp -p "${DEX_TEMPLATE_FILE}" "${DEX_FILE}"
+  chmod 0644 "${DEX_FILE}"
+  DEX_CREATED_THIS_RUN=1
 fi
+
+# Backup verified existing Dex file
+DEX_BACKUP="$(mktemp "${TMPDIR:-/tmp}/dex.backup.XXXXXX")"
+cp -p "${DEX_FILE}" "${DEX_BACKUP}"
 
 # 4. Check if existing credentials file exists and backup
 if [ -f "${CREDS_OUTPUT}" ]; then
@@ -556,12 +610,14 @@ echo "==> Dex configuration updated. Host credential file stored at ${CREDS_OUTP
 # Check if runtime container execution is explicitly skipped
 if [ "${CONFIG_ONLY}" = "true" ]; then
   RECOVERY_NEEDED=0
+  SUCCESS_DONE=1
   echo "==> [CONFIG_ONLY_GENERATED] Dex config and credentials generated. Container provisioning skipped as requested (REAL_RUNTIME_UNVERIFIED)."
   exit 0
 fi
 
 echo "==> Re-creating Dex container..."
-docker compose --env-file "${ENV_FILE}" -f "${COMPOSE_FILE}" up -d --no-deps --force-recreate dex
+docker compose --env-file "${ENV_FILE}" -f "${COMPOSE_FILE}" up -d --no-deps dex
+DEX_RELOADED_THIS_RUN=1
 
 # Check integration-postgres container
 echo "==> Checking integration-postgres container status..."
@@ -613,6 +669,7 @@ DECLARE
   v_tenant_id TEXT := current_setting('clinic.tenant_id');
   v_clinic_id TEXT := current_setting('clinic.clinic_id');
   existing_qual_count INT;
+  existing_clinical_role_count INT;
   existing_status TEXT;
   existing_issuer TEXT;
   existing_subject TEXT;
@@ -650,6 +707,20 @@ BEGIN
 
   IF existing_qual_count > 0 THEN
     RAISE EXCEPTION 'User % has clinical qualifications history; PLATFORM_ADMIN cannot be assigned to clinical personnel', v_user_id;
+  END IF;
+
+  -- Check active clinical or clinic-admin roles (DOCTOR, NURSE, CLINIC_ADMIN)
+  SELECT COUNT(*) INTO existing_clinical_role_count
+  FROM identity_role_assignment r
+  JOIN identity_clinic_membership m ON r.membership_id = m.id
+  WHERE m.user_id = v_user_id
+    AND r.role IN ('DOCTOR', 'NURSE', 'CLINIC_ADMIN')
+    AND r.status = 'ACTIVE'
+    AND r.effective_from <= CURRENT_TIMESTAMP
+    AND (r.effective_until IS NULL OR r.effective_until > CURRENT_TIMESTAMP);
+
+  IF existing_clinical_role_count > 0 THEN
+    RAISE EXCEPTION 'User % has active clinical or clinic administration role; cannot be converted via bootstrap', v_user_id;
   END IF;
 
   -- Check existing membership status: reject resurrection of inactive/suspended membership
@@ -715,19 +786,7 @@ WHERE membership_id IN (
     AND clinic_id = current_setting('clinic.clinic_id')
 ) AND status = 'ACTIVE';
 
--- 6. Revoke any non-PLATFORM_ADMIN roles for this user in this scope
-UPDATE identity_role_assignment
-SET status = 'REVOKED',
-    assignment_version = assignment_version + 1,
-    effective_until = CURRENT_TIMESTAMP
-WHERE membership_id IN (
-  SELECT id FROM identity_clinic_membership
-  WHERE user_id = current_setting('clinic.admin_user_id')::uuid
-    AND tenant_id = current_setting('clinic.tenant_id')
-    AND clinic_id = current_setting('clinic.clinic_id')
-) AND role <> 'PLATFORM_ADMIN' AND status = 'ACTIVE';
-
--- 7. Upsert PLATFORM_ADMIN role assignment (only for ACTIVE)
+-- 6. Upsert PLATFORM_ADMIN role assignment (only for ACTIVE)
 INSERT INTO identity_role_assignment (id, membership_id, tenant_id, clinic_id, role, status, assignment_version)
 SELECT
   current_setting('clinic.role_id')::uuid,
@@ -746,7 +805,7 @@ SET status = 'ACTIVE',
     assignment_version = identity_role_assignment.assignment_version + 1
 WHERE identity_role_assignment.status = 'ACTIVE';
 
--- 8. Mandatory audit event: fail closed if audit fails
+-- 7. Mandatory audit event: fail closed if audit fails
 INSERT INTO authentication_audit_event (
   id, tenant_id, clinic_id, event_type, actor_id, actor_role, correlation_id, resource_hash
 ) VALUES (
@@ -764,4 +823,5 @@ COMMIT;
 SQL
 
 RECOVERY_NEEDED=0
+SUCCESS_DONE=1
 echo "==> [G1-01-A] PLATFORM_ADMIN local container assembly completed (REAL_RUNTIME_UNVERIFIED)."

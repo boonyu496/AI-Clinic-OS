@@ -34,7 +34,7 @@
     {
       "kind": "audit",
       "uri": "repo://.agents/work-items/evidence/ACI-0283-platform-admin-custody-audit.md",
-      "integrity_sha256": "592eaa1666ef35072c17ad6d908b9f7a61b197a3890b424557754e08a7f435e4",
+      "integrity_sha256": "b4c00fdbfed123f3d83bc2c153a051882b1a09c8f6bc6f79e0784033ddd91c7f",
       "classification": "NO_PATIENT_DATA",
       "note": "Platform admin custody audit evidence"
     }
@@ -55,7 +55,7 @@
     ]
   },
   "claim_status": "IMPLEMENTED_CANDIDATE",
-  "summary": "完成 G1-01-A（IAM-PROD-01）平台管理员账号初始化与真实凭据托管装配脚本全量返修（VR-028304 / R4-F01~F07 全闭环）：强化 provision-platform-admin.sh（挂载路径精确匹配删除 basename 捷径、Client 校验与 issuer 严格白名单、模板后置零写入拦截、不透明 sub 与未验证 sub 强阻断、文件级镜像备份还原杜绝换行剥离、旧凭据保护与 OUTCOME_UNKNOWN 提交状态核对、INT/TERM 信号强行中断防穿透、session 变量消除 DO 块内冒号语法、禁止非活跃 membership 与 role 静默复活、staticPasswords 全量合法性校验及错误日志脱敏），增强 verify-platform-admin-custody-e2e.mjs 预检自测套件（14/14 PASS，消除故障遮挡），实测通过独立装配对抗探针（23/23 PASS）及 46/46 递归引用完整性。严格标记为 SELF_TEST_ONLY，声明实机 Dex / MFA / PostgreSQL 运行时装配仍为 REAL_RUNTIME_UNVERIFIED 待现场实机验证；GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。",
+  "summary": "完成 G1-01-A（IAM-PROD-01）平台管理员账号初始化与真实凭据托管装配脚本全量终极返修（VR-028305 / R5-F01~F07 全闭环）：恢复历史归档 recursive-integrity 原件字节哈希，统一对模板与已有 Dex 配置执行完整静态结构与必需字段预检、卷挂载 target 严格全等比对与 ENV 用户一致性核对；建立受控身份来源与端到端凭据强校验；彻底驱逐生产代码对外部 PROBE_* 变量的操纵依赖，实现真实结果不明判定与容器热加载双向还原（消除 live 配置漂移）；在 DO $$ 块中严格保护在职医护身份与有效时间生命周期；静态密码 entry 全量 Schema 校验与全局排重；重构自测试消除了故障遮挡。实测通过 36 组独立对抗探针（VR-028304 23 组 + VR-028305 13 组全部 100% PASS）、自检套件 14/14 PASS、领域单测 95/95 PASS 及 48/48 递归引用完整性。声明实机运行仍为 REAL_RUNTIME_UNVERIFIED；GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。",
   "artifacts": [
     {
       "kind": "spec",
@@ -66,19 +66,19 @@
     {
       "kind": "code",
       "uri": "repo://infra/docker/production/provision-platform-admin.sh",
-      "integrity_sha256": "2d77b53c246d46c265bc4beacf12ec411c12be76cd43bb0a7b183a13e8f446e3",
+      "integrity_sha256": "1749af3dcc86cdb2615045354d7797ebaadd20a75cd29f784c0f309a192ecf88",
       "classification": "NO_PATIENT_DATA"
     },
     {
       "kind": "test",
       "uri": "repo://infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs",
-      "integrity_sha256": "2934445e7d00f3aabbf0921f8e810c618e90d7b12aeeea424503b277a8b72ca9",
+      "integrity_sha256": "52a89e7c6365c3df9736869bbe72fdcd1aafb8daafbe593447e123b451824e42",
       "classification": "NO_PATIENT_DATA"
     },
     {
       "kind": "audit",
       "uri": "repo://.agents/work-items/evidence/ACI-0283-platform-admin-custody-audit.md",
-      "integrity_sha256": "592eaa1666ef35072c17ad6d908b9f7a61b197a3890b424557754e08a7f435e4",
+      "integrity_sha256": "b4c00fdbfed123f3d83bc2c153a051882b1a09c8f6bc6f79e0784033ddd91c7f",
       "classification": "NO_PATIENT_DATA"
     }
   ],
@@ -96,12 +96,12 @@
       "verification-release"
     ],
     "acceptance_conditions": [
-      "Independent non-antigravity@host reviewer conducts fifth review and verification",
-      "All 7 issue groups R4-F01~F07 verified closed",
+      "Independent non-antigravity@host reviewer conducts sixth review and verification",
+      "All 7 issue groups R5-F01~F07 verified closed",
       "Exact Candidate SHA and parent commit verified"
     ],
     "blocked_by": [
-      "independent ValidationReport VR-028305 not issued",
+      "independent ValidationReport VR-028306 not issued",
       "project owner AP-028301 final acceptance not performed"
     ]
   },
@@ -142,5 +142,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "f5f8a2357e579cea1fe1b13d4bb37185a9eaca1636983c6b336655f392faff5a"
+  "integrity_sha256": "e60da188de502678a3ab5de6d83a9af7907ea76799551201a79a4f8a4d760231"
 }

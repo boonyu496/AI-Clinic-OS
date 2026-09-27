@@ -99,7 +99,29 @@ corepack pnpm test:platform-admin-custody
 - `malformed-YAML-log-secret`: PASS (`no-secret-log`)
 - `valid-config-preserve`: PASS (`valid-config-only`)
 
-探针汇总：23 项探针全数通过（`passed: 23, failed: 0`）。
+探针汇总：VR-028304 23 项探针全数通过（`passed: 23, failed: 0`）。
+
+---
+
+## 四、VR-028305 第五轮独立对抗探针实测（13/13 PASS）
+
+依据第五轮独立复核出具的 13 组对抗探针（`provision-probes.py`），实测结果全部满足合同（`passed: 13, failed: 0`）：
+
+1. `non-keyword-sub`: PASS (`zero-write-reject`，受控凭据验证阻断无凭据盲目 sub)
+2. `false-proof-flag`: PASS (`zero-write-reject`，未经验证 flag 拦截)
+3. `empty-existing-dex`: PASS (`zero-write-reject`，空配置文件拦截)
+4. `unvalidated-template-issuer`: PASS (`zero-write-reject`，模板非 HTTPS/不符 issuer 拦截)
+5. `unvalidated-template-client`: PASS (`zero-write-reject`，模板缺少 CLIENT_ID 拦截)
+6. `mount-target-prefix-only`: PASS (`zero-write-reject`，卷挂载路径非全等严格拦截)
+7. `env-user-mismatch`: PASS (`zero-write-reject`，PROD_INTEGRATION_USER 不一致拦截)
+8. `mapping-entry-missing-id`: PASS (`zero-write-reject`，staticPasswords entry 缺少必填字段拦截)
+9. `duplicate-identical-target`: PASS (`zero-write-reject`，staticPasswords 重复/冲突条目拦截)
+10. `signal-preserve-old-and-dex`: PASS (`signal-full-recovery`，信号中断触发完整恢复，保留旧凭据)
+11. `real-shape-commit-loss-no-test-marker`: PASS (`unknown-preserve-reconcile`，内部提交凭据丢失报告 OUTCOME_UNKNOWN)
+12. `external-test-marker-on-clear-failure`: PASS (`marker-not-authority`，忽略外部测试标记，明确失败走正常恢复)
+13. `sql-failure-live-configuration`: PASS (`explicit-live-recovery`，SQL 失败重新热加载容器，消除 live 配置漂移)
+
+探针总计：VR-028304（23 项）+ VR-028305（13 项）累计 **36/36 对抗探针 100% 满分通过（passed: 36, failed: 0）**。
 
 ---
 
