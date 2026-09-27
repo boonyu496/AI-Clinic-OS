@@ -1,0 +1,3 @@
+[ELIFECYCLE] Command failed with exit code 1.
+$ node infra/operations/pre-pilot-gates/verify-iam-scope-e2e.mjs --postgres
+IAM_SCOPE=NOT_RUN dedicated IAM_SCOPE_TEST_DATABASE_URL required

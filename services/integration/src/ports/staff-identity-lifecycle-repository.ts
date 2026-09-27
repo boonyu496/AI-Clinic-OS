@@ -79,6 +79,22 @@ export class StaffIdentityAuditWriteError extends Error {
   }
 }
 
+/** A conditional lifecycle write lost a race or targeted a terminal state. */
+export class StaffInvitationConflictError extends Error {
+  constructor() {
+    super("Invitation is no longer pending.");
+    this.name = "StaffInvitationConflictError";
+  }
+}
+
+export interface RevokeStaffInvitationInput {
+  invitationId: string;
+  tenantId: string;
+  clinicId: string;
+  revokedBy: string;
+  correlationId: string;
+}
+
 export interface RegisterStaffSessionInput {
   tenantId: string;
   clinicId: string;
@@ -142,6 +158,11 @@ export interface StaffIdentityLifecycleRepository {
   acceptInvitation(
     input: AcceptStaffInvitationInput,
   ): Promise<AcceptedStaffInvitation>;
+
+  /** Changes PENDING to REVOKED and records audit in the same transaction. */
+  revokeInvitationWithAudit(
+    input: RevokeStaffInvitationInput,
+  ): Promise<StaffInvitationRecord>;
 
   registerSession(
     input: RegisterStaffSessionInput,

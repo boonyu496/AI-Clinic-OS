@@ -12,6 +12,7 @@ export interface IdentityLifecycleAuditInput extends AuthenticationAuditInput {
   eventType:
     | "STAFF_INVITATION_ISSUED"
     | "STAFF_INVITATION_ACCEPTED"
+    | "STAFF_INVITATION_REVOKED"
     | "MFA_TOTP_ENROLLMENT_STARTED"
     | "MFA_TOTP_CONFIRMED"
     | "SESSION_ISSUED"

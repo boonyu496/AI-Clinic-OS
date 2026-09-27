@@ -1,0 +1,2 @@
+JSON report written to C:/Users/陈雨/.codex/worktrees/g101b-iam-repair/Clinic Management System/output/iam-scope/full-final-vitest.json
+$ vitest run "--maxWorkers=2" "--reporter=json" "--outputFile=../../output/iam-scope/full-final-vitest.json"

@@ -1,0 +1,131 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-028401",
+  "work_item_id": "ACI-0284",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "STATIC_GOVERNANCE",
+  "commit_or_tree_ref": "byte-snapshot-sha256:dbe6c108a0290099efc5a3e5cff01f24fa3bf620ad5b4041a31fd3c21fb6e579",
+  "commands": [
+    "reviewer: exact Candidate/Parent/changed_paths and isolated checkout",
+    "reviewer: byte-frozen reference hashes (8/8)",
+    "reviewer: frozen self-test model (46/46; simulation only)",
+    "reviewer: four equivalent negative probes (4 incorrect allows)",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "reviewer: exact-SHA HTTP/regression/type/lint/build and real PostgreSQL/OIDC/browser"
+  ],
+  "results": [
+    {
+      "command": "reviewer: exact Candidate/Parent/changed_paths and isolated checkout",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028401/preflight-results.json",
+        "integrity_sha256": "81edc98aea8cf7de98987a960738745885aa923fc10796cc7a848ad0c761dfc1"
+      }
+    },
+    {
+      "command": "reviewer: byte-frozen reference hashes (8/8)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028401/preflight-results.json",
+        "integrity_sha256": "81edc98aea8cf7de98987a960738745885aa923fc10796cc7a848ad0c761dfc1"
+      }
+    },
+    {
+      "command": "reviewer: frozen self-test model (46/46; simulation only)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028401/preflight-results.json",
+        "integrity_sha256": "81edc98aea8cf7de98987a960738745885aa923fc10796cc7a848ad0c761dfc1"
+      }
+    },
+    {
+      "command": "reviewer: four equivalent negative probes (4 incorrect allows)",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028401/preflight-results.json",
+        "integrity_sha256": "81edc98aea8cf7de98987a960738745885aa923fc10796cc7a848ad0c761dfc1"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028401/preflight-results.json",
+        "integrity_sha256": "81edc98aea8cf7de98987a960738745885aa923fc10796cc7a848ad0c761dfc1"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028401/preflight-results.json",
+        "integrity_sha256": "81edc98aea8cf7de98987a960738745885aa923fc10796cc7a848ad0c761dfc1"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028401/preflight-results.json",
+        "integrity_sha256": "81edc98aea8cf7de98987a960738745885aa923fc10796cc7a848ad0c761dfc1"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-sensitive-logs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028401/preflight-results.json",
+        "integrity_sha256": "81edc98aea8cf7de98987a960738745885aa923fc10796cc7a848ad0c761dfc1"
+      }
+    },
+    {
+      "command": "reviewer: exact-SHA HTTP/regression/type/lint/build and real PostgreSQL/OIDC/browser",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028401/preflight-results.json",
+        "integrity_sha256": "81edc98aea8cf7de98987a960738745885aa923fc10796cc7a848ad0c761dfc1"
+      }
+    }
+  ],
+  "coverage": [
+    "Fixed contract matrix v1 B-00 through B-07; see Markdown report",
+    "F01: missing immutable candidate and range",
+    "F02: independent self-test model divergence",
+    "F03: incomplete production identity lifecycle and audit evidence",
+    "28 byte-frozen inputs; 8 reference hashes match; no formal production PASS"
+  ],
+  "unverified_items": [
+    "exact-SHA isolated HTTP/unit regression",
+    "frozen dependency install and type/lint checks",
+    "real PostgreSQL/OIDC/browser E2E",
+    "Production security behavior is not disproved by defects in the standalone simulation model",
+    "GO_LIVE_WITHHELD and GL-OBS-5DAY remain active"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0284-VR-028401.md",
+      "integrity_sha256": "156dc65b251f4d0f33970705a4dc978e7f32f02941719c8d9bf93d0ed2b106af"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028401/snapshot-manifest.json",
+      "integrity_sha256": "dbe6c108a0290099efc5a3e5cff01f24fa3bf620ad5b4041a31fd3c21fb6e579"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028401/preflight-results.json",
+      "integrity_sha256": "81edc98aea8cf7de98987a960738745885aa923fc10796cc7a848ad0c761dfc1"
+    }
+  ],
+  "integrity_sha256": "6b47b8911cabcd8be03d2175cecbf7e17381538d150917f87739b93b1767c7f4"
+}

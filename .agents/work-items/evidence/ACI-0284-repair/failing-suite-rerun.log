@@ -1,0 +1,10 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/g101b-iam-repair/Clinic Management System/services/integration
+
+
+ Test Files  2 passed (2)
+      Tests  41 passed (41)
+   Start at  20:33:17
+   Duration  2.32s (transform 2.02s, setup 0ms, import 3.04s, tests 1.06s, environment 0ms)
+
+$ vitest run "src/routes/prescriptions.test.ts" "src/routes/knowledge-clinic-formulas.test.ts" "--maxWorkers=2"

@@ -1,0 +1,142 @@
+[
+  {
+    "path": ".agents/work-items/ACI-0284.json",
+    "sha256": "4deab655f4eb5a4867eb043057cd847b78a74294dd80ced82b5a6411c50e450c",
+    "bytes": 3520
+  },
+  {
+    "path": ".agents/work-items/task-requests/ACI-0284.json",
+    "sha256": "32f68c17c68f492972f92fd1b42331e03eb33d2e8c9335012660c2fa39133953",
+    "bytes": 5009
+  },
+  {
+    "path": ".agents/work-items/agent-outputs/ACI-0284.json",
+    "sha256": "84d58e3cc6c4e53a3c12d1f228b20edc3667a98507957193d90e3d99a60290f6",
+    "bytes": 6676
+  },
+  {
+    "path": ".agents/work-items/handoffs/ACI-0284.md",
+    "sha256": "523366723fdf6475834954c055bab514754c624bef85e8775ed1022f3ef2bfed",
+    "bytes": 4890
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0284-IAM-SCOPE/self-test.json",
+    "sha256": "1532c4065a5a628621adde3d5066887d659691d49ef8988b393631531e97f9fb",
+    "bytes": 426
+  },
+  {
+    "path": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    "sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+    "bytes": 3692
+  },
+  {
+    "path": "infra/operations/pre-pilot-gates/verify-iam-scope-e2e.mjs",
+    "sha256": "cc131c5404c2a8b21495b062b08d4b180d3f3a861d35fc0947968e48183d4bc3",
+    "bytes": 28645
+  },
+  {
+    "path": "services/integration/src/routes/iam-scope-isolation.test.ts",
+    "sha256": "8784ba01605ee00668bf3ffabd37ae46fc8e03183677aa205246905845a78d6f",
+    "bytes": 17803
+  },
+  {
+    "path": "services/integration/src/routes/staff-identity.ts",
+    "sha256": "d195dfd8683314dc7f3b5aa5c9d06dfb0f3c079bcc470b1d7385f07a50b92d25",
+    "bytes": 29857
+  },
+  {
+    "path": "services/integration/src/domain/staff-identity-lifecycle.ts",
+    "sha256": "60983655591b3522cfb40c52e83d2534a8b169a8c1182adfd4199de0529b714e",
+    "bytes": 6712
+  },
+  {
+    "path": "services/integration/src/domain/authorization-workspace-shell.ts",
+    "sha256": "702858d746a9147835d225bbb0c9489005b9ac93706bbdb06934268d0eaaf5a8",
+    "bytes": 2868
+  },
+  {
+    "path": "services/integration/src/adapters/construction/staff-identity-policy-principal-resolver.ts",
+    "sha256": "9b197af2c26b593097df96b6e630f8b7d8df0bc185c22d649e06fefdceece23d",
+    "bytes": 3834
+  },
+  {
+    "path": "services/integration/src/adapters/construction/identity-domain-principal-resolver.ts",
+    "sha256": "29f23e666ceeb62b1d462c7a93649ca06884255c05a563b72a46bbc12c63cfcd",
+    "bytes": 6141
+  },
+  {
+    "path": "services/integration/src/database/staff-identity-lifecycle-repository.ts",
+    "sha256": "29a6ffd54227515393b5a97c11663b367eb962296444edff820d6526c2b637c3",
+    "bytes": 18357
+  },
+  {
+    "path": "services/integration/src/ports/staff-identity-lifecycle-repository.ts",
+    "sha256": "7327436108b3468474d91ebe874eeb8440bee4f686e46b228c99a02c3eefbd0e",
+    "bytes": 4519
+  },
+  {
+    "path": "services/integration/src/server.ts",
+    "sha256": "7de5e577ec20694f2e8e114b753a0d73747f34daf044cd2f9453bfe7bc40d02c",
+    "bytes": 26077
+  },
+  {
+    "path": "services/integration/src/app.ts",
+    "sha256": "318b2faad7acbc3ec13bc67220bdadc36e5fe0784346dc756923f633b8610c9a",
+    "bytes": 49181
+  },
+  {
+    "path": "services/integration/tsconfig.json",
+    "sha256": "ab928b07c79edc8b8a29b1aa7e540dc2845cf9b20b6b2f98af8c397b7ab8908a",
+    "bytes": 349
+  },
+  {
+    "path": "services/integration/package.json",
+    "sha256": "04f7cd3cd807d0d1b0cb8ad69de340ac3eb06110a5709bddc80b5ae72fc83fe5",
+    "bytes": 2062
+  },
+  {
+    "path": "package.json",
+    "sha256": "0a466b17b6d672fbeab14ccccc2c27ae3da552af5ec7d9b98dee5e2845c19897",
+    "bytes": 4266
+  },
+  {
+    "path": "docs/README.md",
+    "sha256": "ee5e19a881157a85f9326d80376e77927c056daab15fa871decfcc82baf21d16",
+    "bytes": 19869
+  },
+  {
+    "path": "AGENTS.md",
+    "sha256": "faf93e086231010e7f0e10128c53258fab614255414ae795eee3494e1567ab16",
+    "bytes": 23931
+  },
+  {
+    "path": "docs/05-INTEGRATION-CONTRACT.md",
+    "sha256": "3c4b12fa53d5eb5c291169e141fb3ea1bbf3d94a9d19808bcc6813b0d40abb24",
+    "bytes": 89204
+  },
+  {
+    "path": "docs/09-RBAC-PERMISSIONS.md",
+    "sha256": "1254d5518797765e051258ef5f3df1fe890feaa367c123fae9d10efadbefde81",
+    "bytes": 25135
+  },
+  {
+    "path": "docs/10-AUDIT-SPEC.md",
+    "sha256": "db0cf6eb6381c95c12a2dbefa2c2ec62267e000d6f7bf688a6f3b54ace55b349",
+    "bytes": 27253
+  },
+  {
+    "path": "docs/16-TEST-STRATEGY.md",
+    "sha256": "3dc1da9cefa53ad0fabdcba2697b52331aba6155a70226b8fb5881a6e071ebdb",
+    "bytes": 38498
+  },
+  {
+    "path": "docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md",
+    "sha256": "09a8dcb1aab84e48ecec35233b412cc88455e132ffed9cbfee76b9803ed72604",
+    "bytes": 18343
+  },
+  {
+    "path": "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "sha256": "34e46d5dd7cb0193209ccf78155a59066b4bc72c4b0f75c4504d4a821a4c7318",
+    "bytes": 7320
+  }
+]

@@ -93,6 +93,7 @@ export const authorizationActionIds = {
   CLINIC_WORKSPACE_CAPABILITY_SCOPE_READ:
     "CLINIC_WORKSPACE_CAPABILITY_SCOPE_READ",
   STAFF_INVITATION_CREATE: "STAFF_INVITATION_CREATE",
+  STAFF_INVITATION_REVOKE: "STAFF_INVITATION_REVOKE",
   MFA_TOTP_MANAGE: "MFA_TOTP_MANAGE",
   STAFF_SESSION_CREATE: "STAFF_SESSION_CREATE",
   STAFF_SESSION_SELF_REVOKE: "STAFF_SESSION_SELF_REVOKE",
@@ -528,6 +529,11 @@ export const authorizationActionCatalog: Record<
     requiredQualification: null,
   },
   [authorizationActionIds.STAFF_INVITATION_CREATE]: {
+    resourceKind: "STAFF_IDENTITY",
+    allowedRoles: ["CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.STAFF_INVITATION_REVOKE]: {
     resourceKind: "STAFF_IDENTITY",
     allowedRoles: ["CLINIC_ADMIN"],
     requiredQualification: null,

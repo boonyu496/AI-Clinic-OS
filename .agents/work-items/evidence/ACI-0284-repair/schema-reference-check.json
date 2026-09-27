@@ -1,0 +1,7 @@
+[
+  "task-request:schema+self_hash PASS",
+  "agent-output:schema+self_hash PASS",
+  "work-item:schema+self_hash PASS",
+  "all current repo references: byte hash PASS",
+  "VR-028401 original snapshot: 28/28 PASS"
+]

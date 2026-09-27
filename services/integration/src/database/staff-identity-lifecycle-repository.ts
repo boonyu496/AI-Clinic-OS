@@ -7,6 +7,7 @@ import type {
   IssueStaffInvitationInput,
   RegisterStaffSessionInput,
   RevokeStaffSessionInput,
+  RevokeStaffInvitationInput,
   StartTotpEnrollmentInput,
   StaffIdentityLifecycleRepository,
   StaffInvitationRecord,
@@ -14,7 +15,10 @@ import type {
   StaffTotpRecord,
   UpsertPendingTotpInput,
 } from "../ports/staff-identity-lifecycle-repository.js";
-import { StaffIdentityAuditWriteError } from "../ports/staff-identity-lifecycle-repository.js";
+import {
+  StaffIdentityAuditWriteError,
+  StaffInvitationConflictError,
+} from "../ports/staff-identity-lifecycle-repository.js";
 import type {
   SqlExecutor,
   TransactionalSqlExecutor,
@@ -146,6 +150,39 @@ export class PostgresStaffIdentityLifecycleRepository implements StaffIdentityLi
     return row ? mapInvitation(row) : undefined;
   }
 
+  async revokeInvitationWithAudit(
+    input: RevokeStaffInvitationInput,
+  ): Promise<StaffInvitationRecord> {
+    return this.database.transaction(async (transaction) => {
+      const result = await transaction.query<Record<string, unknown>>(
+        `UPDATE staff_invitation SET status = 'REVOKED'
+         WHERE id = $1 AND tenant_id = $2 AND clinic_id = $3
+           AND status = 'PENDING'
+         RETURNING *`,
+        [input.invitationId, input.tenantId, input.clinicId],
+      );
+      const row = result.rows[0];
+      if (!row) throw new StaffInvitationConflictError();
+      const invitation = mapInvitation(row);
+      try {
+        await new PostgresWorkspaceAccessAuditRepository(
+          transaction,
+        ).recordIdentityLifecycleEvent({
+          eventType: "STAFF_INVITATION_REVOKED",
+          tenantId: input.tenantId,
+          clinicId: input.clinicId,
+          actorId: input.revokedBy,
+          actorRole: "CLINIC_ADMIN",
+          subjectRef: invitation.id,
+          correlationId: input.correlationId,
+        });
+      } catch {
+        throw new StaffIdentityAuditWriteError();
+      }
+      return invitation;
+    });
+  }
+
   async acceptInvitation(
     input: AcceptStaffInvitationInput,
   ): Promise<AcceptedStaffInvitation> {
@@ -163,7 +200,7 @@ export class PostgresStaffIdentityLifecycleRepository implements StaffIdentityLi
         new Date(invitationRow.expires_at as string).getTime() <=
           input.acceptedAt.getTime()
       ) {
-        throw new Error("INVITATION_NOT_ACCEPTABLE");
+        throw new StaffInvitationConflictError();
       }
 
       await transaction.query(

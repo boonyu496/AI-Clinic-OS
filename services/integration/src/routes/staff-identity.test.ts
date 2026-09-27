@@ -112,6 +112,19 @@ function inMemoryRepository(): StaffIdentityLifecycleRepository & {
           invitation.invitationTokenHash === input.tokenHash,
       );
     },
+    async revokeInvitationWithAudit(input) {
+      const invitation = invitations.get(input.invitationId);
+      if (
+        !invitation ||
+        invitation.tenantId !== input.tenantId ||
+        invitation.clinicId !== input.clinicId ||
+        invitation.status !== "PENDING"
+      ) {
+        throw new Error("INVITATION_NOT_PENDING");
+      }
+      invitation.status = "REVOKED";
+      return invitation;
+    },
     async acceptInvitation(input: AcceptStaffInvitationInput) {
       const invitation = invitations.get(input.invitationId);
       if (!invitation || invitation.status !== "PENDING") {

@@ -286,3 +286,10 @@ ACI-0187 将 intent 终态转换限定为单调状态：只有 `PENDING` 可被�
 `POST /v1/encounters/:encounterId/note-confirm` 与 `POST /v1/encounters/:encounterId/prescription-sign` 在同一受权医生、tenant/clinic、患者、就诊及原 `Idempotency-Key` 下，须返回原不可变资源和 `replayed: true`（HTTP 200）。不同医生或签方确认内容改变时返回 `409 IDEMPOTENCY_KEY_REUSED`；不同键对既有确认或签署状态仍由状态门禁拒绝。病历本地确认后 Medplum 同步失败时，原键重试仍须补同步，不得只读本地状态后提前成功。成功审计重放只可复用同一 operation、actor、scope、resource 的原终态事件；首次必需审计失败仍返回 503。归档中的两项 503 回放维持失败证据，直至新合成实机回执完成 5/5 成功重放与独立对账。
 
 处方正式同步前，Integration 必须在本地草稿事务中预留同一操作键、签方人、草稿版本/内容哈希、安全结果/快照哈希和确认内容。存在未对账预留时，草稿修改、安全重绑、拒签及不同键签署返回 409；原键同载荷可恢复。每条正式 `MedicationRequest` 使用带稳定 line index 的条件创建与读回校验；部分成功只能补缺行，返回的正式资源数必须与当前草稿行数完全一致，否则保留待签署状态。条件创建、真实 Medplum 写后超时及并发行为仍需在独立运行环境核验。
+
+## ACI-0284 / G1-01-B 邀请撤销增量合同（候选，待独立复核）
+
+- POST /v1/staff-identity/invitations/:id/revoke：复用受保护身份链，动作 STAFF_INVITATION_REVOKE；仅同 tenant/clinic 的 active CLINIC_ADMIN。id 必须为 UUID；header 只选择作用域，不授予权限。
+- 仅 PENDING 可变为 REVOKED。状态更新和 STAFF_INVITATION_REVOKED 审计在同一数据库事务中提交；拒绝不存在/跨范围/终态统一返回409 INVITATION_NOT_PENDING，避免泄露其他诊所邀请。审计异常503 AUDIT_WRITE_FAILED并回滚。
+- 接受邀请仍要求一次性token和验证OIDC身份。并发接受/撤销竞争由数据库锁和PENDING条件保护，失败返回409；不增加公开自注册，不授医师资格。新增兼容API，不改表、不改历史迁移。
+- 员工禁用仍由既有服务器身份源状态判定；本候选未新增禁用管理API。Bearer及恢复Cookie每次重读状态，不把客户端角色作为权限来源。

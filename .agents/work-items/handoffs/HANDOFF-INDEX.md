@@ -262,3 +262,5 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 22. 镜像 digest、SBOM 与许可证清单须另开受控工单实际产出。
 23. T-01～T-09 仍须各走隔离候选。真正开诊走第 13.1 节。
 24. 未经另行书面授权禁止 push origin、deploy、改 DNS 或启动试点。
+
+- ACI-0284：G1-01-B / VR-028401 根因返修候选；[交接](./ACI-0284.md)，AWAITING_VALIDATION，实施codex@host，其他AI独立复核待执行。

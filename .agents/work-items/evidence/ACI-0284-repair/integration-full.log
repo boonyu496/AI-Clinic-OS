@@ -1,0 +1,5 @@
+JSON report written to C:/Users/陈雨/.codex/worktrees/g101b-iam-repair/Clinic Management System/output/iam-scope/full-vitest.json
+C:\Users\陈雨\.codex\worktrees\g101b-iam-repair\Clinic Management System\services\integration:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @ai-clinic/integration@0.2.0 test: `vitest run "--reporter=json" "--outputFile=../../output/iam-scope/full-vitest.json"`
+Exit status 1
+$ vitest run "--reporter=json" "--outputFile=../../output/iam-scope/full-vitest.json"

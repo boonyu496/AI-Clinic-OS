@@ -2,3 +2,9 @@
 * text=auto eol=lf
 
 .agents/work-items/evidence/ACI-0283-VR-028305/recursive-integrity.json -whitespace -text
+
+# Immutable ACI-0284 review inputs: preserve original byte hashes on checkout.
+.agents/work-items/evidence/ACI-0284-VR-028401/** -text -whitespace
+.agents/work-items/evidence/ACI-0284-IAM-SCOPE/** -text -whitespace
+.agents/work-items/validation-reports/ACI-0284-VR-028401.* -text -whitespace
+.agents/work-items/evidence/ACI-0284-repair/** -text -whitespace

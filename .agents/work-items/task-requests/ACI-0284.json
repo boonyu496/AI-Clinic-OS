@@ -1,0 +1,121 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0284a001-2026-4284-a284-000000000001",
+  "work_item_id": "ACI-0284",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "iam-audit",
+  "correlation_id": "0284a001-2026-4284-a284-000000000002",
+  "causation_id": "0284a001-2026-4284-a284-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-01-B IAM-SCOPE-01 implementation"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner G0-02 policy ruling on SCOPE-IAM-01 and SCOPE-IAM-03"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0284-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review"
+        ]
+      }
+    ]
+  },
+  "objective": "领取 G1-01-B（IAM-SCOPE-01）：四类内部工作台服务端鉴权隔离、邀请制与会话即时吊销（涵盖租户与诊所多环境隔离与平台管理员管理面配置装配），覆盖范围条目 SCOPE-IAM-01 与 SCOPE-IAM-03。",
+  "non_goals": [
+    "不将真实员工/管理员口令、TOTP 密钥或私钥提交至 Git 仓库",
+    "不提交真实 .env 文件",
+    "不使用真实患者数据（PHI）",
+    "不对公网开放内部数据库或管理端口",
+    "不直接解除 GO_LIVE_WITHHELD 或 GL-OBS-5DAY",
+    "实施者不得自我最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "infra/operations/pre-pilot-gates/**",
+    "services/integration/src/**",
+    "apps/doctor-web/src/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "package.json",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "services/integration/tsconfig.iam-scope-tests.json",
+    ".gitattributes"
+  ],
+  "forbidden_actions": [
+    "禁止在代码、工单或测试中硬编码真实口令、API Key 或私钥",
+    "禁止提交真实 .env 文件",
+    "禁止开放非 443 内部数据库与管理端口",
+    "禁止实施者自我最终验收",
+    "禁止解除 GO_LIVE_WITHHELD 或启用生产流量"
+  ],
+  "inputs": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner G0-02 policy ruling on SCOPE-IAM-01 and SCOPE-IAM-03"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/evidence/ACI-0284-repair/root-cause-plan.md",
+      "integrity_sha256": "db5784abf40364742484077955e7dffa02c05d9d67dee02139459ef2fecfd3d6",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "Four workspace shells (/platform-admin, /clinic-admin, /doctor, /nurse) server-side mutual exclusion authorization guard passing all negative checks",
+    "Staff invitation lifecycle and disabled public self-registration enforcement verified",
+    "Immediate session revocation fail-closed enforcement verified",
+    "Prescription signing and dispense verification separation of duty (existing SOLO policy preserved) verified",
+    "Multi-tenant scope isolation between global platform admin and clinic workspaces verified",
+    "Comprehensive pre-pilot gates verification suite passing 100% assertions"
+  ],
+  "acceptance_criteria": [
+    "四类内部工作台服务端鉴权中间件严格互相排斥（跨工作台越权 100% 拒绝返回 403）",
+    "员工邀请开户仅限 CLINIC_ADMIN 发起且严格限定 DOCTOR/NURSE/CLINIC_ADMIN，严禁公开自注册，邀请 72h 超时或撤销后立即失效",
+    "会话主动吊销或账号禁用后，后续请求 100% 即刻失效返回 401/403",
+    "处方签发仅限 DOCTOR+PHYSICIAN 独占，发药核验仅限 DOCTOR/NURSE 独占，CLINIC_ADMIN 与 PLATFORM_ADMIN 严禁签方或调剂",
+    "平台管理员（GLOBAL）与诊所工作台（精确 tenant_id/clinic_id）多环境严格隔离，平台管理员严禁读取患者临床数据，普通员工严禁调用平台管理面",
+    "通过全部治理四检与 Vitest 自动化回归套件",
+    "保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效"
+  ],
+  "fallback": "STOP_NO_WRITE: retain GO_LIVE_WITHHELD and GL-OBS-5DAY; real integration or browser gaps remain NOT_RUN; no merge/push/deploy.",
+  "integrity_sha256": "d792af7760ada7b738effee3fed403372a9027d8ccbf13e9d0be7fd48c5ea871"
+}

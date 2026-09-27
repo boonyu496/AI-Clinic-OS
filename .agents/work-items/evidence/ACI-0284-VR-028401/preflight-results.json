@@ -1,0 +1,182 @@
+{
+  "mode": "BYTE_FROZEN_STATIC_PREFLIGHT_ONLY",
+  "headIsNotCandidate": "0dd782097a38d1666792467d74adea9c8f6a63fb",
+  "candidateSha": null,
+  "parentSha": null,
+  "declaredChangedPaths": null,
+  "gitStatus": "M .agents/work-items/ACI-0283.json\n M .agents/work-items/agent-outputs/ACI-0283.json\n M .agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md\n M .agents/work-items/handoffs/ACI-0226.md\n M .agents/work-items/handoffs/ACI-0278.md\n M .agents/work-items/handoffs/ACI-0283.md\n M .agents/work-items/handoffs/HANDOFF-INDEX.md\n M .agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md\n M .agents/work-items/task-requests/ACI-0283.json\n M .gitattributes\n M AGENTS.md\n M AI-HANDOFF.md\n M AI-ONDUTY.md\n M apps/doctor-web/src/ClinicalScribeCapturePage.tsx\n M apps/doctor-web/src/RemoteClinicalScribeCard.test.tsx\n M apps/doctor-web/src/RemoteClinicalScribeCard.tsx\n M apps/doctor-web/src/api/clinic-api.ts\n M apps/doctor-web/src/api/encounter-draft-write-gate.ts\n M apps/doctor-web/src/clinical-scribe/qr-code-svg.ts\n M apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx\n M apps/doctor-web/src/styles.css\n M apps/doctor-web/src/workspace/EncounterDiagnosisPanel.tsx\n M apps/doctor-web/src/workspace/MedicationCandidatesPanel.tsx\n M apps/doctor-web/src/workspace/VisitSafetyCheckPanel.tsx\n M apps/doctor-web/src/workspace/clinic-medical-profile.ts\n M docs/05-INTEGRATION-CONTRACT.md\n M docs/09-RBAC-PERMISSIONS.md\n M docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md\n M docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md\n M docs/adr/ADR-INDEX.md\n M docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md\n M docs/governance/PRODUCTION-GO-LIVE-ASSISTANT-AGENT.md\n M infra/docker/production/provision-platform-admin.sh\n M infra/docker/production/staff-identity-plan.md\n M infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs\n M package.json\n M services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts\n M services/integration/src/adapters/medication-candidates/synthetic-medication-candidate-proposer.ts\n M services/integration/src/app.ts\n M services/integration/src/application/clinical-scribe-capture-coordinator.test.ts\n M services/integration/src/application/clinical-scribe-capture-coordinator.ts\n M services/integration/src/database/clinical-scribe-capture-repository.ts\n M services/integration/src/domain/authorization-actions.ts\n M services/integration/src/domain/clinical-scribe-capture.ts\n M services/integration/src/domain/diagnosis-code-catalog.ts\n M services/integration/src/ports/clinical-scribe-capture-repository.ts\n M services/integration/src/routes/clinical-scribe-capture.test.ts\n M services/integration/src/routes/clinical-scribe.ts\n M services/integration/src/routes/staff-identity.test.ts\n?? .agents/work-items/ACI-0281.json\n?? .agents/work-items/ACI-0282.json\n?? .agents/work-items/ACI-0284.json\n?? .agents/work-items/agent-outputs/ACI-0281.json\n?? .agents/work-items/agent-outputs/ACI-0282.json\n?? .agents/work-items/agent-outputs/ACI-0284.json\n?? .agents/work-items/approvals/ACI-0281-owner-final-acceptance.json\n?? .agents/work-items/approvals/ACI-0282-owner-final-acceptance.json\n?? .agents/work-items/approvals/ACI-0283-owner-final-acceptance.json\n?? .agents/work-items/approvals/ACI-0283-owner-final-acceptance.md\n?? .agents/work-items/evidence/ACI-0283-AP-028301/\n?? .agents/work-items/evidence/ACI-0283-AP-remediation/\n?? .agents/work-items/evidence/ACI-0283-VR-028301/\n?? .agents/work-items/evidence/ACI-0283-VR-028302/\n?? .agents/work-items/evidence/ACI-0283-VR-028307/\n?? .agents/work-items/evidence/ACI-0283-VR-028308/\n?? .agents/work-items/evidence/ACI-0283-VR-028309/\n?? .agents/work-items/evidence/ACI-0283-codex-root-repair/\n?? .agents/work-items/evidence/ACI-0283-environment-diagnosis.md\n?? .agents/work-items/evidence/ACI-0283-live-assembly/\n?? .agents/work-items/evidence/ACI-0284-IAM-SCOPE/\n?? .agents/work-items/evidence/ACI-0284-VR-028401/\n?? .agents/work-items/handoffs/ACI-0281.md\n?? .agents/work-items/handoffs/ACI-0282.md\n?? .agents/work-items/handoffs/ACI-0284.md\n?? .agents/work-items/human-gates/SECTION-13-1-03-owner-tripartite-admission-signoff-confirmation.json\n?? .agents/work-items/human-gates/SECTION-13-1-06-owner-dispense-policy-signoff-confirmation.json\n?? .agents/work-items/human-gates/SECTION-13-1-08-owner-offline-contingency-drill-confirmation.json\n?? .agents/work-items/human-gates/SECTION-13-1-09-owner-pilot-scope-agreement-confirmation.json\n?? .agents/work-items/task-requests/ACI-0281.json\n?? .agents/work-items/task-requests/ACI-0282.json\n?? .agents/work-items/task-requests/ACI-0284.json\n?? .agents/work-items/validation-reports/ACI-0278-VR-027817.json\n?? .agents/work-items/validation-reports/ACI-0278-VR-027817.md\n?? .agents/work-items/validation-reports/ACI-0281-VR-028101.json\n?? .agents/work-items/validation-reports/ACI-0281-VR-028101.md\n?? .agents/work-items/validation-reports/ACI-0282-VR-028201.json\n?? .agents/work-items/validation-reports/ACI-0282-VR-028201.md\n?? .agents/work-items/validation-reports/ACI-0283-VR-028301.json\n?? .agents/work-items/validation-reports/ACI-0283-VR-028301.md\n?? .agents/work-items/validation-reports/ACI-0283-VR-028307.json\n?? .agents/work-items/validation-reports/ACI-0283-VR-028307.md\n?? .agents/work-items/validation-reports/ACI-0283-VR-028308.json\n?? .agents/work-items/validation-reports/ACI-0283-VR-028308.md\n?? .agents/work-items/validation-reports/ACI-0283-VR-028309.json\n?? .agents/work-items/validation-reports/ACI-0283-VR-028309.md\n?? .agents/work-items/validation-reports/ACI-0283-VR-028310.json\n?? .agents/work-items/validation-reports/ACI-0283-VR-028310.md\n?? apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx\n?? apps/doctor-web/src/clinical-scribe/qr-code-svg.test.ts\n?? docs/adr/ADR-039-FULL-SYSTEM-REHEARSAL-AND-EVIDENCE-GO-LIVE-GATES.md\n?? docs/governance/FULL-SYSTEM-BEFORE-GO-LIVE-REHEARSAL-PROPOSAL.md\n?? docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json\n?? docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md\n?? infra/docker/production/platform-admin-operation.py\n?? infra/operations/pre-pilot-gates/test-platform-admin-bootstrap.py\n?? infra/operations/pre-pilot-gates/verify-iam-scope-e2e.mjs\n?? output/clinic-os-firewall.sh\n?? output/clinic-os-public.conf\n?? output/dist.tar.gz\n?? output/integration-dist.tar.gz\n?? output/playwright/capture-live-ui.cjs\n?? output/playwright/deploy-integration.cjs\n?? output/playwright/deploy-web.cjs\n?? output/playwright/evidence/\n?? output/playwright/inspect-db.cjs\n?? output/playwright/inspect-scribe-db.cjs\n?? output/playwright/n4-doctor-walkthrough/\n?? output/playwright/seed-scribe-capability.cjs\n?? output/playwright/simulate-consultation.cjs\n?? output/playwright/simulate-patient-liu-jun.cjs\n?? output/playwright/test-capability.cjs\n?? output/playwright/test-full-scribe-flow.cjs\n?? output/playwright/update-db.cjs\n?? output/playwright/update-dental-ind.cjs\n?? output/playwright/verify-scribe-restoration.cjs\n?? services/integration/src/adapters/oidc/platform-admin-bootstrap-proof.test.ts\n?? services/integration/src/adapters/oidc/platform-admin-bootstrap-proof.ts\n?? services/integration/src/routes/iam-scope-isolation.test.ts\n?? \"\\357\\201\\234\"",
+  "manifestSha256": "dbe6c108a0290099efc5a3e5cff01f24fa3bf620ad5b4041a31fd3c21fb6e579",
+  "references": [
+    {
+      "uri": "repo://infra/operations/pre-pilot-gates/verify-iam-scope-e2e.mjs",
+      "expected": "cc131c5404c2a8b21495b062b08d4b180d3f3a861d35fc0947968e48183d4bc3",
+      "actual": "cc131c5404c2a8b21495b062b08d4b180d3f3a861d35fc0947968e48183d4bc3"
+    },
+    {
+      "uri": "repo://services/integration/src/routes/iam-scope-isolation.test.ts",
+      "expected": "8784ba01605ee00668bf3ffabd37ae46fc8e03183677aa205246905845a78d6f",
+      "actual": "8784ba01605ee00668bf3ffabd37ae46fc8e03183677aa205246905845a78d6f"
+    },
+    {
+      "uri": "repo://services/integration/src/domain/authorization-workspace-shell.ts",
+      "expected": "702858d746a9147835d225bbb0c9489005b9ac93706bbdb06934268d0eaaf5a8",
+      "actual": "702858d746a9147835d225bbb0c9489005b9ac93706bbdb06934268d0eaaf5a8"
+    },
+    {
+      "uri": "repo://services/integration/src/domain/staff-identity-lifecycle.ts",
+      "expected": "60983655591b3522cfb40c52e83d2534a8b169a8c1182adfd4199de0529b714e",
+      "actual": "60983655591b3522cfb40c52e83d2534a8b169a8c1182adfd4199de0529b714e"
+    },
+    {
+      "uri": "repo://services/integration/src/routes/staff-identity.ts",
+      "expected": "d195dfd8683314dc7f3b5aa5c9d06dfb0f3c079bcc470b1d7385f07a50b92d25",
+      "actual": "d195dfd8683314dc7f3b5aa5c9d06dfb0f3c079bcc470b1d7385f07a50b92d25"
+    },
+    {
+      "uri": "repo://docs/09-RBAC-PERMISSIONS.md",
+      "expected": "1254d5518797765e051258ef5f3df1fe890feaa367c123fae9d10efadbefde81",
+      "actual": "1254d5518797765e051258ef5f3df1fe890feaa367c123fae9d10efadbefde81"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0284-IAM-SCOPE/self-test.json",
+      "expected": "1532c4065a5a628621adde3d5066887d659691d49ef8988b393631531e97f9fb",
+      "actual": "1532c4065a5a628621adde3d5066887d659691d49ef8988b393631531e97f9fb"
+    },
+    {
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "expected": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "actual": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  ],
+  "selfTest": {
+    "ok": true,
+    "total": 46,
+    "passed": 46,
+    "failed": 0,
+    "positiveCount": 10,
+    "negativeCount": 36,
+    "failures": []
+  },
+  "reviewerProbes": [
+    {
+      "id": "expiry-exact-invitation",
+      "context": {
+        "requestedAction": "STAFF_INVITATION_ACCEPT",
+        "invitation": {
+          "status": "PENDING",
+          "expiresAt": "2026-09-27T12:00:00Z"
+        },
+        "now": "2026-09-27T12:00:00Z"
+      },
+      "expectedAllowed": false,
+      "actual": {
+        "allowed": true,
+        "statusCode": 200,
+        "code": "INVITATION_ACCEPTED"
+      }
+    },
+    {
+      "id": "revoked-inviter",
+      "context": {
+        "requestedAction": "STAFF_INVITATION_CREATE",
+        "targetInvitationRole": "DOCTOR",
+        "session": {
+          "role": "CLINIC_ADMIN",
+          "status": "REVOKED",
+          "qualifications": [
+            "PHYSICIAN"
+          ],
+          "scope": {
+            "tenantId": "tenant-a",
+            "clinicId": "clinic-a"
+          },
+          "expiresAt": "2026-09-28T12:00:00Z"
+        },
+        "now": "2026-09-27T12:00:00Z"
+      },
+      "expectedAllowed": false,
+      "actual": {
+        "allowed": true,
+        "statusCode": 200,
+        "code": "INVITATION_CREATED"
+      }
+    },
+    {
+      "id": "expiry-exact-session",
+      "context": {
+        "session": {
+          "role": "DOCTOR",
+          "status": "ACTIVE",
+          "qualifications": [
+            "PHYSICIAN"
+          ],
+          "scope": {
+            "tenantId": "tenant-a",
+            "clinicId": "clinic-a"
+          },
+          "expiresAt": "2026-09-27T12:00:00Z"
+        },
+        "targetWorkspaceId": "doctor",
+        "now": "2026-09-27T12:00:00Z"
+      },
+      "expectedAllowed": false,
+      "actual": {
+        "allowed": true,
+        "statusCode": 200,
+        "code": "WORKSPACE_SHELL_GRANTED"
+      }
+    },
+    {
+      "id": "unknown-action",
+      "context": {
+        "session": {
+          "role": "DOCTOR",
+          "status": "ACTIVE",
+          "qualifications": [
+            "PHYSICIAN"
+          ],
+          "scope": {
+            "tenantId": "tenant-a",
+            "clinicId": "clinic-a"
+          },
+          "expiresAt": "2026-09-28T12:00:00Z"
+        },
+        "requestedAction": "NOT_A_REGISTERED_ACTION",
+        "now": "2026-09-27T12:00:00Z"
+      },
+      "expectedAllowed": false,
+      "actual": {
+        "allowed": true,
+        "statusCode": 200,
+        "code": "ACTION_PERMITTED"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "exitCode": 0,
+      "output": "AGENT_GOVERNANCE_CONSTRUCTION=PASS\nagents=13\nschemas=5\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DEFERRED\n"
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "exitCode": 0,
+      "output": "CONSTRUCTION_WORK_ITEMS=PASS\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DISABLED\n"
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "exitCode": 0,
+      "output": "HANDOFF_CONTINUITY=PASS\ntasks=157\n"
+    },
+    {
+      "command": "node .agents/scripts/check-sensitive-logs.mjs",
+      "exitCode": 0,
+      "output": "SENSITIVE_LOG_SCAN=PASS\n"
+    }
+  ],
+  "notRun": [
+    "exact-SHA isolated HTTP/unit regression",
+    "frozen dependency install and type/lint checks",
+    "real PostgreSQL/OIDC/browser E2E"
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "classification": "NO_PATIENT_DATA",
+  "implementation_principal": "codex@host",
+  "status": "PARTIAL_REQUEST_CHANGES_REAL_EVIDENCE_PENDING",
+  "checks": [
+    {
+      "command": "corepack pnpm test:iam-scope",
+      "started_at": "2026-09-27T12:31:17.125418+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "raw": {
+        "kind": "test",
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-repair/iam-contract.log",
+        "integrity_sha256": "c6cee9fbd78cebfc888296cda1ef524719a27f4e419987986f9f2ffd4672613c",
+        "classification": "NO_PATIENT_DATA"
+      }
+    },
+    {
+      "command": "corepack pnpm typecheck:iam-scope-tests",
+      "started_at": "2026-09-27T12:31:21.206895+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "raw": {
+        "kind": "test",
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-repair/iam-test-types.log",
+        "integrity_sha256": "c7b1b55cfb422d300d597f8224b246dc81306aa68e446efe3b831efb314b01c4",
+        "classification": "NO_PATIENT_DATA"
+      }
+    },
+    {
+      "command": "corepack pnpm typecheck",
+      "started_at": "2026-09-27T12:31:24.761985+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "raw": {
+        "kind": "test",
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-repair/workspace-types.log",
+        "integrity_sha256": "4e85821492fc7dbcd147fe46e5712f1b1dd0542ac0158af7a763eb4ec8b6a043",
+        "classification": "NO_PATIENT_DATA"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration build",
+      "started_at": "2026-09-27T12:31:39.755676+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "raw": {
+        "kind": "test",
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-repair/integration-build.log",
+        "integrity_sha256": "bb39318e0ac56a80c99ec31498e4f27f1dfa8e16785ea154e84fb97c77e10d71",
+        "classification": "NO_PATIENT_DATA"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration test --reporter=json --outputFile=../../output/iam-scope/full-vitest.json",
+      "started_at": "2026-09-27T12:31:49.895567+00:00",
+      "exit_code": 1,
+      "status": "FAIL",
+      "raw": {
+        "kind": "test",
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-repair/integration-full.log",
+        "integrity_sha256": "a0a903b960b3b2b9be0a007e246dee9ff959292e90ad417edc898341f7978a0c",
+        "classification": "NO_PATIENT_DATA"
+      }
+    },
+    {
+      "command": "corepack pnpm exec eslint infra/operations/pre-pilot-gates/verify-iam-scope-e2e.mjs services/integration/src/routes/iam-scope-isolation.test.ts services/integration/src/routes/iam-production-chain.test.ts services/integration/src/routes/iam-production-chain.postgres.test.ts services/integration/src/testing/iam-scope-chain-fixture.ts services/integration/src/routes/staff-identity.ts services/integration/src/routes/staff-identity.test.ts services/integration/src/database/staff-identity-lifecycle-repository.ts services/integration/src/domain/authorization-actions.ts services/integration/src/domain/authorization.test.ts services/integration/src/ports/staff-identity-lifecycle-repository.ts services/integration/src/ports/workspace-access-audit-repository.ts",
+      "started_at": "2026-09-27T12:32:18.965765+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "raw": {
+        "kind": "test",
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-repair/slice-eslint.log",
+        "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "classification": "NO_PATIENT_DATA"
+      }
+    },
+    {
+      "command": "corepack pnpm exec prettier --check infra/operations/pre-pilot-gates/verify-iam-scope-e2e.mjs services/integration/src/routes/iam-scope-isolation.test.ts services/integration/src/routes/iam-production-chain.test.ts services/integration/src/routes/iam-production-chain.postgres.test.ts services/integration/src/testing/iam-scope-chain-fixture.ts services/integration/src/routes/staff-identity.ts services/integration/src/routes/staff-identity.test.ts services/integration/src/database/staff-identity-lifecycle-repository.ts services/integration/src/domain/authorization-actions.ts services/integration/src/domain/authorization.test.ts services/integration/src/ports/staff-identity-lifecycle-repository.ts services/integration/src/ports/workspace-access-audit-repository.ts services/integration/tsconfig.iam-scope-tests.json package.json docs/05-INTEGRATION-CONTRACT.md docs/09-RBAC-PERMISSIONS.md docs/10-AUDIT-SPEC.md docs/16-TEST-STRATEGY.md",
+      "started_at": "2026-09-27T12:32:22.166643+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "raw": {
+        "kind": "test",
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-repair/slice-prettier.log",
+        "integrity_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+        "classification": "NO_PATIENT_DATA"
+      }
+    },
+    {
+      "command": "git diff --check",
+      "started_at": "2026-09-27T12:32:23.794686+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "raw": {
+        "kind": "test",
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-repair/git-diff-check.log",
+        "integrity_sha256": "90df302c870a552b08f0b365bbbb20af88c71f8dcfde3cc9d75c1e681540c0bc",
+        "classification": "NO_PATIENT_DATA"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration test src/routes/prescriptions.test.ts src/routes/knowledge-clinic-formulas.test.ts --maxWorkers=2",
+      "exit_code": 0,
+      "status": "PASS",
+      "raw": {
+        "kind": "test",
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-repair/failing-suite-rerun.log",
+        "integrity_sha256": "4c88af876b711be9c7d9a5b66242465dbef4bbbd57e1d6e172cff11574c52ce6",
+        "classification": "NO_PATIENT_DATA"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration test --maxWorkers=2 --reporter=json --outputFile=../../output/iam-scope/full-final-vitest.json",
+      "exit_code": 0,
+      "status": "PASS",
+      "raw": {
+        "kind": "test",
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-repair/full-final.log",
+        "integrity_sha256": "79fb58c04926ae946838805326579c8de3366738e023d0224fa28e332d4d40b5",
+        "classification": "NO_PATIENT_DATA"
+      }
+    }
+  ],
+  "integration_full": {
+    "numPassedTests": 1501,
+    "numFailedTests": 2,
+    "numPendingTests": 46,
+    "success": false
+  },
+  "real_postgres": "NOT_RUN: Docker engine and dedicated IAM_SCOPE_TEST_DATABASE_URL unavailable",
+  "real_external_oidc": "NOT_RUN",
+  "browser_e2e": "NOT_RUN",
+  "independent_review": "PENDING_FROM_NON_IMPLEMENTER",
+  "GO_LIVE_WITHHELD": true,
+  "GL_OBS_5DAY": true,
+  "final_integration_full": {
+    "numPassedTests": 1503,
+    "numFailedTests": 0,
+    "numPendingTests": 46,
+    "success": true,
+    "files": 224
+  }
+}

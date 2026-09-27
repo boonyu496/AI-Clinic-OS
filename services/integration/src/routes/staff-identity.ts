@@ -40,7 +40,10 @@ import {
   IdentityOnboardingConflictError,
 } from "../ports/identity-onboarding-repository.js";
 import type { StaffIdentityLifecycleRepository } from "../ports/staff-identity-lifecycle-repository.js";
-import { StaffIdentityAuditWriteError } from "../ports/staff-identity-lifecycle-repository.js";
+import {
+  StaffIdentityAuditWriteError,
+  StaffInvitationConflictError,
+} from "../ports/staff-identity-lifecycle-repository.js";
 import {
   isAuthenticatedIdentity,
   type VerifiedIdentityResolver,
@@ -313,6 +316,54 @@ export function registerStaffIdentityRoutes(
     };
   });
 
+  app.post("/v1/staff-identity/invitations/:id/revoke", async (request) => {
+    const { context, principal } = await resolveAuthorizedContext(
+      request,
+      options,
+      authorizationActionIds.STAFF_INVITATION_REVOKE,
+    );
+    const invitationId = z
+      .string()
+      .uuid()
+      .parse((request.params as Record<string, string>).id);
+    const repository = requireConfigured(
+      options.staffIdentityRepository,
+      "STAFF_IDENTITY_REPOSITORY_UNCONFIGURED",
+      "员工身份数据源尚未配置。",
+    );
+    try {
+      const invitation = await repository.revokeInvitationWithAudit({
+        invitationId,
+        tenantId: context.tenantId,
+        clinicId: context.clinicId,
+        revokedBy: principal.id,
+        correlationId: request.id,
+      });
+      return {
+        data: { invitationId: invitation.id, status: invitation.status },
+        correlationId: request.id,
+      };
+    } catch (error) {
+      if (error instanceof StaffIdentityAuditWriteError) {
+        throw new AppError(
+          503,
+          "AUDIT_WRITE_FAILED",
+          "邀请撤销审计失败，操作已回滚。",
+          true,
+        );
+      }
+      if (error instanceof StaffInvitationConflictError) {
+        throw new AppError(
+          409,
+          "INVITATION_NOT_PENDING",
+          "邀请不存在于当前诊所或已不再待接受。",
+          false,
+        );
+      }
+      throw error;
+    }
+  });
+
   app.post("/v1/staff-identity/invitations/accept", async (request) => {
     // Bootstrap is authorized by possession of the one-time invitation plus a
     // server-verified OIDC subject; requiring an existing staff principal here
@@ -378,6 +429,14 @@ export function registerStaffIdentityRoutes(
         correlationId: request.id,
       });
     } catch (error) {
+      if (error instanceof StaffInvitationConflictError) {
+        throw new AppError(
+          409,
+          "INVITATION_NOT_PENDING",
+          "邀请已被其他请求接受、撤销或已过期。",
+          false,
+        );
+      }
       if (error instanceof StaffIdentityAuditWriteError) {
         throw new AppError(
           503,

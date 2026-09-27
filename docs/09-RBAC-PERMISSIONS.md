@@ -167,3 +167,7 @@ ACI-0224 / ADR-033 增加平台运营动作：
 - `PLATFORM_ADMIN`、AI、跨范围、失效 membership 与调用方自报 role/scope 默认拒绝。创建时还必须重读 Encounter 并确认其 Patient 与请求一致。
 - 随访权限不授予诊断、病历确认、签方、收费、发药或患者消息权限；SOLO 复合角色仍需执行独立显式动作。
 - ACI-0183 今日任务板待随访桶复用既有 `TODAY_BOARD_READ`，不另开随访写权限；读取叠加不得调用 `FOLLOW_UP_LIST` 写审计以免拖垮整板。正式随访读写仍走 `/v1/follow-ups` 与 `FOLLOW_UP_*`。
+
+## ACI-0284 邀请撤销权限（候选）
+
+STAFF_INVITATION_REVOKE 仅允许 active CLINIC_ADMIN + 精确tenant/clinic membership。医生、护士、平台管理员、跨tenant/clinic及未知动作默认拒绝；只允许撤销待接受邀请，不得改变已开户身份或授临床资格。此增量不放宽已有签方/发药权限及SOLO政策。

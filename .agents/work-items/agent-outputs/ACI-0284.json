@@ -1,0 +1,214 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0284b001-2026-4284-b284-000000000001",
+  "work_item_id": "ACI-0284",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "iam-audit",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0284a001-2026-4284-a284-000000000002",
+  "causation_id": "0284a001-2026-4284-a284-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-01-B scope isolation implementation"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0284-repair/check-results.json",
+      "integrity_sha256": "9f54e92e0f310da1fa4d4ae081fd5c5d3543f114a0214a8cc6ea88aba6d9f5fb",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0284-repair/contract-vitest.json",
+      "integrity_sha256": "3153df978fd926436a60e7fed2997aa607094db954e6fe5f47d58eb18768fb16",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0284-repair/full-final-vitest.json",
+      "integrity_sha256": "a3506a71ca1814611af866fa8e9d4711b26625869ea2f8f9d4efa00b1786985d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0284-repair/postgres-not-run.log",
+      "integrity_sha256": "6bf6fef6eceb1d1567481a1ca23c3ce517424b90c9dafc2fa2903d247d909038",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-G101B-AUTHORIZATION",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "policy_ruling"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "PARTIAL / REQUEST_CHANGES：codex@host依据VR-028401修复F01-F03本地代码/测试与候选固化；门禁改为执行真实生产适配器/HTTP契约，新增邀请撤销同事务审计及竞争409，测试夹具和严格Schema修正。141契约测试通过；全量默认并发出现2项失败并保留原件，相关41项复跑和maxWorkers=2全量1503通过/46跳过/0失败。真实PG10项、外部OIDC、浏览器E2E均NOT_RUN，未达到完整验收。需其他AI独立复核，不自我验收，不merge/push/deploy。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://infra/operations/pre-pilot-gates/verify-iam-scope-e2e.mjs",
+      "integrity_sha256": "97cd49eab1d95889849d149e4b406534b9ea591ae4552ab38c4712719d1730e8",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/routes/iam-production-chain.test.ts",
+      "integrity_sha256": "db8c59217d4881c586d1b46c754889e93136b294ff95ec87a6d7e2db8b36711d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/routes/iam-production-chain.postgres.test.ts",
+      "integrity_sha256": "0f4e5e939cc38a6bf8f65e784b7c1147e80032889c131f3578e748f12947dadb",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/testing/iam-scope-chain-fixture.ts",
+      "integrity_sha256": "efad9f9917015cd53947195b5fc312df04d9926baf99402584d51527b6e64850",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/routes/iam-scope-isolation.test.ts",
+      "integrity_sha256": "bf988dc84edb9ce16298b4ef2d1b28d291e98bfbbed899890a2f93a8c5f04d28",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/routes/staff-identity.ts",
+      "integrity_sha256": "d6a7a72c39f068b4e29740e8961fbd3910ddd89ff0c41c4d6bd1771e16b2b195",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/database/staff-identity-lifecycle-repository.ts",
+      "integrity_sha256": "34aee99aa7e1023d555d17bb6b7d9eb08708d4ff6abeca3151ef71f30f4c878f",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/authorization-actions.ts",
+      "integrity_sha256": "ac8b17ce29b2f7c6a643be249b4bc30603e417bae7b10a5eb8a36fb091f54e5a",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "d7660a3116a868e3b7c40cb5ddaf61e42f91727998524e70798c932186ba894f",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/09-RBAC-PERMISSIONS.md",
+      "integrity_sha256": "dfbb58d9053d2c9e37ce0e34c6797920752d68dca8b3486210c3fc853328ffe8",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/evidence/ACI-0284-repair/implementation-matrix.md",
+      "integrity_sha256": "e81619aac8a34eb3f55d2a732ba1543dfa98a91d88eba88d99cb28b76362fdba",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/evidence/ACI-0284-repair/root-cause-plan.md",
+      "integrity_sha256": "db5784abf40364742484077955e7dffa02c05d9d67dee02139459ef2fecfd3d6",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "BOUND-G1-01B-WORKSPACE-SHELL-ISOLATION",
+    "BOUND-G1-01B-STAFF-INVITATION-ONLY",
+    "BOUND-G1-01B-SESSION-REVOCATION-IMMEDIACY",
+    "BOUND-G1-01B-PRESCRIPTION-DISPENSE-SEGREGATION",
+    "BOUND-G1-01B-TENANT-CLINIC-SCOPE-ISOLATION"
+  ],
+  "risk_and_fallback": "PARTIAL / REQUEST_CHANGES; local contract checks are not real PostgreSQL/OIDC/browser acceptance. Independent review and GO_LIVE_WITHHELD/GL-OBS-5DAY remain required; no owner acceptance recorded.",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "Use fixed B-00 through B-07 matrix and F01-F03; candidate binding is post-commit metadata.",
+      "Independent reviewer must be neither codex@host nor an implementer of this candidate.",
+      "Check exact Candidate/Parent/changed_paths and byte-frozen references in clean detached checkout.",
+      "Run contract/type/build/governance checks, preserve original failure and recovery evidence.",
+      "Real dedicated PostgreSQL, external OIDC and browser evidence remain NOT_RUN until actually executed."
+    ],
+    "blocked_by": [
+      "Real PostgreSQL/OIDC/browser evidence NOT_RUN",
+      "Non-implementer independent review pending",
+      "GO_LIVE_WITHHELD",
+      "GL-OBS-5DAY"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-01-B scope isolation implementation"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/evidence/ACI-0284-repair/root-cause-plan.md",
+      "integrity_sha256": "db5784abf40364742484077955e7dffa02c05d9d67dee02139459ef2fecfd3d6",
+      "classification": "NO_PATIENT_DATA",
+      "note": "codex@host repair implementer by direct owner instruction"
+    },
+    "validation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/evidence/ACI-0284-repair/root-cause-plan.md",
+      "integrity_sha256": "db5784abf40364742484077955e7dffa02c05d9d67dee02139459ef2fecfd3d6",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Other AI review pending; suggested copilot@host; no independent PASS"
+    },
+    "approval_principal_ref": {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner G0-02 ruling authorizing G1-01-B scope isolation implementation"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "f1cd1b9f2ed659dc09afbfe0224c0101a11501989a45b9f15a8d72017bf69b92"
+}

@@ -158,3 +158,7 @@ ACI-0179 正式诊断确认复用 `clinical_write_intent` / `clinical_write_audi
 `clinical_record_audit_event` 的 `SUCCEEDED` 终态按 `operation_id + event_type` 去重。只有原审计事件的 tenant、clinic、actor、role、patient、encounter、resource type 与 resource ID 与重试完全一致时，重复的成功写入可视为已记录；任一不符、查不到原事件或审计库不可用均失败关闭。重放 `ATTEMPTED` 可作为追加的尝试记录，不得因此生成第二份 `SUCCEEDED` 或新的临床/库存事实。不能把 503 审计失败响应标记成幂等成功；首次写入与未知结果恢复仍遵循原审计与对账门禁。
 
 `FAILED` 和 `OUTCOME_UNKNOWN` 是每次尝试的追加记录，允许同一 `operation_id + event_type` 出现多次；唯一索引仅覆盖 `SUCCEEDED`。不得通过去重失败事件将实际业务 409 改写为审计 503。迁移 `0063` 保留历史行；应用运行前需完成迁移，且审计数据库不可用时仍按原规则失败关闭。
+
+## ACI-0284 邀请撤销审计（候选）
+
+STAFF_INVITATION_REVOKED 复用 append-only authentication_audit_event；含tenant/clinic、操作者、CLINIC_ADMIN角色、关联ID、数据库时间和邀请引用哈希。不记录email、邀请token或OIDC凭据。审计失败必须与PENDING→REVOKED更新一起回滚，不得先成功再异步补审计。
