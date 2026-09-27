@@ -90,7 +90,7 @@
     {
       "kind": "test",
       "uri": "repo://.agents/work-items/evidence/ACI-0285-repair/implementation-matrix.md",
-      "integrity_sha256": "c90bd9e79fddcbcaa5ed53f8ed7ff04ecc5005333e9617930a5b5a32e26dd728",
+      "integrity_sha256": "f1cf73c8fdf1b86f09cee3374e528a2ca00e78f19649abe6908c6961251b94e0",
       "classification": "NO_PATIENT_DATA"
     },
     {
@@ -137,7 +137,7 @@
       {
         "kind": "approval_receipt",
         "uri": "repo://.agents/work-items/human-gates/ACI-0285-owner-encounter-registration-policy-ruling.json",
-        "integrity_sha256": "83f4873294094a4367ffbe221fd656348828eb14b8a88ce4320938ebdf8823c1",
+        "integrity_sha256": "ff598a3ccda93c2878f9d969dda7d1ba768998d34ef6f615e2677329ecbcabf4",
         "classification": "NO_PATIENT_DATA",
         "note": "Owner Option A policy ruling on encounter registration roles"
       }
@@ -167,5 +167,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "5ada2bd626a814f2f19bb8debf9f9d8f94b9c50b403e50e5d419f2aa18c4d0f6"
+  "integrity_sha256": "9e1edfa89c05560b99103f2b732399c267e0df36a4cb2664126972e348e9dd37"
 }

@@ -69,15 +69,15 @@
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
     "uri": "repo://.agents/work-items/human-gates/ACI-0285-owner-encounter-registration-policy-ruling.json",
-    "integrity_sha256": "83f4873294094a4367ffbe221fd656348828eb14b8a88ce4320938ebdf8823c1"
+    "integrity_sha256": "ff598a3ccda93c2878f9d969dda7d1ba768998d34ef6f615e2677329ecbcabf4"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0285.json",
-    "integrity_sha256": "6f6d19437de14db60205885d9655b37a25f03ed3a953ae3062d0ccf1624b4b81"
+    "integrity_sha256": "e2c377ed2ce508c6479f962d0c9c5e9f0d147a9bd2e3f7c93a39dda41137757c"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0285.json",
-    "integrity_sha256": "2f931af6bdb2af2f653b19c1719750447065065c60fcd5bb7a7f9926af7eeba3"
+    "integrity_sha256": "92bcec32584c9d801c50bf77620f9890cd13dc252dcc1fe7f678f57604dcd2bc"
   },
-  "integrity_sha256": "4174ed358581fd124ca432359e65de112cd6323715efc3f560d54b9c3bd719ab"
+  "integrity_sha256": "2b2e7b323837d8784ef621760ffdb5badfdcf2bccc4d366ccd0e537817355b4a"
 }

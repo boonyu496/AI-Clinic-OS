@@ -12,11 +12,7 @@
   "ruling_details": {
     "selection": "OPTION_A",
     "encounter_creation_nature": "INTAKE_REGISTRATION_AND_WORKFLOW_INITIATION",
-    "allowed_creation_roles": [
-      "DOCTOR",
-      "NURSE",
-      "CLINIC_ADMIN"
-    ],
+    "allowed_creation_roles": ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
     "reserved_physician_only_actions": [
       "CLINICAL_NOTE_CONFIRM_AND_SIGN",
       "PRESCRIPTION_SIGN",

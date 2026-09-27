@@ -102,7 +102,7 @@
     {
       "kind": "decision",
       "uri": "repo://.agents/work-items/human-gates/ACI-0285-owner-encounter-registration-policy-ruling.json",
-      "integrity_sha256": "83f4873294094a4367ffbe221fd656348828eb14b8a88ce4320938ebdf8823c1",
+      "integrity_sha256": "ff598a3ccda93c2878f9d969dda7d1ba768998d34ef6f615e2677329ecbcabf4",
       "classification": "NO_PATIENT_DATA",
       "note": "Owner Option A ruling; registration does not authorize formal clinical actions"
     }
@@ -126,5 +126,5 @@
     "保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效"
   ],
   "fallback": "STOP_NO_WRITE：合同、授权或审计条件不满足时停止；结果不明保留原操作键并只读核对，不换键盲重试。",
-  "integrity_sha256": "76764a25c723b7ed7f60f8af18d0d4bd662f12c3261f1639ad31c5b3b8f5dbe5"
+  "integrity_sha256": "7442b9b4a98075543b1ac74d3d172fcfed523cedde8ed82d1e87821039c90893"
 }
