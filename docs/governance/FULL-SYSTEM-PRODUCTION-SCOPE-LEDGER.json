@@ -1,11 +1,11 @@
 {
   "schema_version": "3.0.0",
-  "ledger_id": "FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER-V7",
-  "title": "最终生产系统逐项范围闭环账本（全分母核验、全量ADR映射与证据对账第7版 R7）",
+  "ledger_id": "FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER-V8",
+  "title": "最终生产系统逐项范围闭环账本（全分母核验、全量ADR映射与证据对账第8版 R8）",
   "status": "DRAFT_UNDER_REVIEW",
-  "revision": "7.0.0",
+  "revision": "8.0.0",
   "created_at": "2026-09-27T00:10:00+08:00",
-  "base_sha": "2eb8e31becbc3f371b230aefa259ba475bc8def6",
+  "base_sha": "6c7b8543515c0181df09f5330adb546c7525e2d4",
   "work_package": "REL-01 / G0-01",
   "work_item_id": "ACI-0280",
   "compiler_principal": "antigravity@host",
@@ -63,6 +63,15 @@
       "scope_items_count": 57,
       "blocking_rehearsal_count": 40,
       "notes": "第六轮 exact-SHA 独立复核指出 4 组证据与验收语义问题（TESTED 子范围与回执绑定限定、自拟方知识参考与 L4 规则启用分开登记、公网开放与未固化报告依据逐处规范化、人审版同步关键子验收与 CONF-06 修复插入位置）。已在 R7 终版全部一次性修复。"
+    },
+    {
+      "report_id": "VR-028007",
+      "conclusion": "FAIL",
+      "validator": "codex@host",
+      "date": "2026-09-27",
+      "scope_items_count": 57,
+      "blocking_rehearsal_count": 40,
+      "notes": "第七轮 exact-SHA 独立复核指出两组证据链问题（WorkItem 引用 AgentOutput 误用自哈希语义造成引用断裂、3 条保留 TESTED 的执行对象与回执错配）。已在 R8 终版全部一次性修复。"
     }
   ],
   "summary_metrics": {
@@ -116,13 +125,15 @@
       "known_gaps": "当前仅通过本地合成策略自检验证 MFA 挑战拦截、会话撤销与角色越权防护；员工邀请制开户/激活流程自检、真实 Dex/TOTP 登录链路及现场真实医护全员 MFA 实机签署仍处于 WITHHELD 状态，尚未完成。",
       "blocking_rehearsal": true,
       "owner_agent": "iam-audit",
-      "tested_subscope": "MFA 挑战拦截、角色越权防范与会话撤销自检（基于 verify-iam-mfa-scope-e2e.mjs 18 项合成策略自检；执行时间：2026-09-25T18:27:00+08:00，命令：node infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.mjs --self-test，结果：18/18 PASS；不包含员工邀请制开户/激活流程自检与现场全员 MFA 实机签署）",
+      "tested_subscope": "MFA 挑战拦截、角色越权防范与会话撤销自检（基于 ACI-0279 历史版本 9a049b0 之 verify-iam-mfa-scope-e2e.mjs 18 项合成策略自检；执行时间：2026-09-25T18:27:00+08:00，命令：node infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.mjs --self-test，结果：18/18 PASS；现行 4debdb0 版本已扩充为 25 项合成自检；不包含员工邀请制开户/激活流程自检与现场全员 MFA 实机签署）",
       "execution_report_ref": "repo://.agents/work-items/evidence/ACI-0279-iam-mfa-scope-e2e.md",
       "executed_object_ref": "repo://infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.mjs",
       "execution_details": {
         "executed_at": "2026-09-25T18:27:00+08:00",
         "command": "node infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.mjs --self-test",
-        "result": "18/18 PASS (15 negative, 3 positive)",
+        "result": "18/18 PASS (15 negative, 3 positive on commit 9a049b0; current commit 4debdb0 expands to 25/25 PASS)",
+        "historical_commit": "9a049b0",
+        "current_commit": "4debdb0",
         "uncovered": "员工邀请制开户/激活流程自检、真实 Dex/TOTP 登录全链路、现场医护工作机全员实机签署（仍为 WITHHELD）"
       }
     },
@@ -176,19 +187,19 @@
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
       "current_evidence_level": "TESTED",
       "verified_evidence_paths": [
-        ".agents/work-items/evidence/ACI-0261-remaining-p0-success.md",
+        ".agents/work-items/evidence/ACI-0266-quality-gates-receipt.md",
         "services/integration/src/routes/authorization-guard.test.ts"
       ],
       "known_gaps": "受控路由通用鉴权已测试，但在包含真实医护人员的端到端场景中尚未完成处方签发与药品调剂两权分立动作级鉴权、同处方同人负例阻断演练与现场走查。",
       "blocking_rehearsal": true,
       "owner_agent": "clinical-core",
-      "tested_subscope": "受控路由鉴权守卫基础自检（基于 authorization-guard.test.ts 覆盖 DOCTOR_WORKSPACE_READ 身份未配置、授权未配置与调用者角色头忽略 3 项路由防护；执行时间：2026-09-23T00:09:00+08:00，命令：corepack pnpm --filter @ai-clinic/integration test，结果：205 文件 1442 测试全通；签方与调剂两权分立动作级鉴权、同处方同 actor 拒绝及 ADR-015 SOLO 显式核验未在当前执行回执覆盖，现场真实两权分立端到端演练未覆盖）",
-      "execution_report_ref": "repo://.agents/work-items/evidence/ACI-0261-remaining-p0-success.md",
+      "tested_subscope": "受控路由通用鉴权防护自检（基于 authorization-guard.test.ts 覆盖 DOCTOR_WORKSPACE_READ 身份未配置、授权未配置与调用者角色头忽略 3 项路由防护；执行时间：2026-09-23T00:09:00+08:00，命令：corepack pnpm --filter @ai-clinic/integration test，结果：205 文件 1442 测试全通；签方与调剂两权分立动作级鉴权、同处方同 actor 拒绝及 ADR-015 SOLO 显式核验未在当前执行回执覆盖，现场真实两权分立端到端演练未覆盖）",
+      "execution_report_ref": "repo://.agents/work-items/evidence/ACI-0266-quality-gates-receipt.md",
       "executed_object_ref": "repo://services/integration/src/routes/authorization-guard.test.ts",
       "execution_details": {
-        "executed_at": "2026-09-22T21:57:00+08:00",
-        "command": "output/playwright/aci-0261/load-and-run-remaining.cjs",
-        "result": "SUCCESS_ALL_P0_WRITES_PERSISTED (Encounter status in-progress, dispense verified)",
+        "executed_at": "2026-09-23T00:09:00+08:00",
+        "command": "corepack pnpm --filter @ai-clinic/integration test",
+        "result": "205 files passed, 1442 tests passed, 36 skipped, 0 failed (contains authorization-guard.test.ts 3 DOCTOR_WORKSPACE_READ guard tests; browser dispense positive walkthrough separately documented in ACI-0261)",
         "uncovered": "签方与调剂两权分立动作级鉴权、同处方同 actor 拒绝及 ADR-015 SOLO 显式核验未在当前执行回执覆盖，现场真实两权分立端到端演练未覆盖"
       }
     },
@@ -1289,18 +1300,18 @@
       "current_evidence_level": "TESTED",
       "verified_evidence_paths": [
         ".agents/work-items/evidence/ACI-0265-release-supply-chain-check.md",
-        ".agents/work-items/evidence/ACI-0266-quality-gates-receipt.md"
+        "services/integration/src/domain/release-supply-chain-policy.test.ts"
       ],
       "known_gaps": "历史依赖审计与合规策略测试通过，但尚未在最终干净代码提交后重新执行全依赖审计、不可变构建哈希封锁与发布镜像指纹核验。",
       "blocking_rehearsal": true,
       "owner_agent": "platform-ops",
-      "tested_subscope": "历史第三方依赖包安全漏洞审计与 4 项供应链合规策略自检（基于 verify-release-supply-chain.mjs 与 pnpm audit；执行时间：2026-09-23T00:09:00+08:00，命令：corepack pnpm audit:dependencies && node infra/operations/pre-pilot-gates/verify-release-supply-chain.mjs，结果：PASS；不可变容器构建、最终镜像指纹核验与发布签名未在当前回执覆盖，保持 WITHHELD）",
-      "execution_report_ref": "repo://.agents/work-items/evidence/ACI-0266-quality-gates-receipt.md",
-      "executed_object_ref": "repo://infra/operations/pre-pilot-gates/verify-release-supply-chain.mjs",
+      "tested_subscope": "生产依赖漏洞审计与 4 项供应链合规策略单测自检（基于 ACI-0265 回执；执行时间：2026-09-22T23:36:00+08:00，命令：corepack pnpm audit:dependencies && vitest run src/domain/release-supply-chain-policy.test.ts，结果：audit 0 漏洞，policy test 4/4 PASS；不可变容器构建、最终镜像指纹核验与发布签名未在当前回执覆盖，保持 WITHHELD）",
+      "execution_report_ref": "repo://.agents/work-items/evidence/ACI-0265-release-supply-chain-check.md",
+      "executed_object_ref": "repo://services/integration/src/domain/release-supply-chain-policy.test.ts",
       "execution_details": {
-        "executed_at": "2026-09-23T00:09:00+08:00",
-        "command": "corepack pnpm audit:dependencies",
-        "result": "PASS (No known vulnerabilities found, supply chain gates passed)",
+        "executed_at": "2026-09-22T23:36:00+08:00",
+        "command": "corepack pnpm audit:dependencies && corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/release-supply-chain-policy.test.ts",
+        "result": "PASS (audit: 0 vulnerabilities; policy test: 4 passed)",
         "uncovered": "不可变容器构建测试、最终镜像指纹核验与发布签名未在当前回执覆盖（IMAGE_DIGEST/SBOM 等保持 WITHHELD）"
       }
     },
@@ -2277,5 +2288,5 @@
       "attribution_decision": "属于 ACI-0278 验收闭环与前序草案产物。保留为历史证据链，严禁删除或覆写。"
     }
   ],
-  "last_updated_at": "2026-09-27T10:15:00+08:00"
+  "last_updated_at": "2026-09-27T10:55:00+08:00"
 }

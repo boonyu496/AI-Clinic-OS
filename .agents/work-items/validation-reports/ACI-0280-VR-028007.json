@@ -1,0 +1,123 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-028007",
+  "work_item_id": "ACI-0280",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "validation_mode": "STATIC_GOVERNANCE",
+  "commit_or_tree_ref": "6c7b8543515c0181df09f5330adb546c7525e2d4",
+  "commands": [
+    "git exact SHA/Parent/clean/diff --check/changed_paths",
+    "node reviewer structural/hash/path probe",
+    "node reviewer R7 registration checks",
+    "node reviewer R7 semantic probe and manual evidence/ADR comparison",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.mjs --self-test"
+  ],
+  "results": [
+    {
+      "command": "git exact SHA/Parent/clean/diff --check/changed_paths",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028007.md",
+        "integrity_sha256": "b5c7ceba21bf34cf381588270ef69a0a5ffc08f546d4ba6e28574583b25d6d8b"
+      }
+    },
+    {
+      "command": "node reviewer structural/hash/path probe",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028007.md",
+        "integrity_sha256": "b5c7ceba21bf34cf381588270ef69a0a5ffc08f546d4ba6e28574583b25d6d8b"
+      }
+    },
+    {
+      "command": "node reviewer R7 registration checks",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028007.md",
+        "integrity_sha256": "b5c7ceba21bf34cf381588270ef69a0a5ffc08f546d4ba6e28574583b25d6d8b"
+      }
+    },
+    {
+      "command": "node reviewer R7 semantic probe and manual evidence/ADR comparison",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028007.md",
+        "integrity_sha256": "b5c7ceba21bf34cf381588270ef69a0a5ffc08f546d4ba6e28574583b25d6d8b"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028007.md",
+        "integrity_sha256": "b5c7ceba21bf34cf381588270ef69a0a5ffc08f546d4ba6e28574583b25d6d8b"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028007.md",
+        "integrity_sha256": "b5c7ceba21bf34cf381588270ef69a0a5ffc08f546d4ba6e28574583b25d6d8b"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028007.md",
+        "integrity_sha256": "b5c7ceba21bf34cf381588270ef69a0a5ffc08f546d4ba6e28574583b25d6d8b"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-sensitive-logs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028007.md",
+        "integrity_sha256": "b5c7ceba21bf34cf381588270ef69a0a5ffc08f546d4ba6e28574583b25d6d8b"
+      }
+    },
+    {
+      "command": "node infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.mjs --self-test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028007.md",
+        "integrity_sha256": "b5c7ceba21bf34cf381588270ef69a0a5ffc08f546d4ba6e28574583b25d6d8b"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate 6c7b8543515c0181df09f5330adb546c7525e2d4 Parent 2eb8e31becbc3f371b230aefa259ba475bc8def6 detached clean;9/9 paths",
+    "57/48/9;40/17;3TESTED/45UNVERIFIED/9NA;105paths;175links;38ADRs",
+    "3 root hashes and 3/4 byte references PASS;AgentOutput reference mismatch",
+    "R6 F02/F03/F04 fixed;F01 execution binding still incomplete;2 finding groups",
+    "26 registration checks 25PASS/1FAIL;10 targeted checks 5PASS/5FAIL;current IAM synthetic selftest25/25",
+    "Candidate governance four checks PASS;six report roots and latest R6 MD bytes PASS"
+  ],
+  "unverified_items": [
+    "完整业务测试/tsc/lint/HTTP套件未跑：文档静态复核范围",
+    "真实FHIR/ERP/数据库/Provider/主机/浏览器E2E/现场签字/生产provenance未验证",
+    "WorkItem AgentOutput字节引用错用根自哈希",
+    "3 TESTED的执行版本/回执有错配，PLAT执行对象不存在",
+    "GO_LIVE_WITHHELD与GL-OBS-5DAY有效，非owner acceptance或生产就绪"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028007.md",
+      "integrity_sha256": "b5c7ceba21bf34cf381588270ef69a0a5ffc08f546d4ba6e28574583b25d6d8b"
+    }
+  ],
+  "integrity_sha256": "358ec796af950fef03c9362ac336cd09b41954b0aff531358fb1f746d4cac182"
+}

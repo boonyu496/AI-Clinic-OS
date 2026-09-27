@@ -18,14 +18,14 @@
     "clinic_id": "GLOBAL"
   },
   "claim_status": "IMPLEMENTED_CANDIDATE",
-  "summary": "依据独立复核 VR-028006（FAIL / REQUEST_CHANGES，codex@host 出具）完成 R7 终版全面返修：为 3 条保留 TESTED（IAM-01、IAM-03、PLAT-02）严格限定已测子范围与回执绑定，将未覆盖项（邀请开户、两权分立动作级鉴权、不可变镜像构建）显式列为 WITHHELD；在 SCOPE-KNOW-02 明确分列自拟方录入/参考审核发布、L4 智能推荐、Safety 规则会签启用三组验收，明确自拟方发布为知识参考“不是 L4”，支持 SOLO 审核发布例外，强制校验 ACTIVE+APPROVED TCM_HERB 正式身份与 sourceReleaseId/sourceRowId/版本号，严格拒绝未配置诊所及西医诊所；在 CONF-05、摘要与冲突表中逐处同步公网陈述为编制者陈述/未独立验证，规范 CONF-03 外部报告转述；在 Markdown 彻底修复 CONF-06 表格位置并更新为 6 项冲突，并在人审版同步 OUTCOME_UNKNOWN、ACCEPTED/MODIFIED/REJECTED/IGNORED、sourceReleaseId 等关键子验收；升级账本版本至 7.0.0，重算全量哈希链并保持 AWAITING_VALIDATION 与上线门禁有效。",
+  "summary": "依据独立复核 VR-028007（FAIL / REQUEST_CHANGES，codex@host 出具）完成 R8 终版全面返修：修正 WorkItem 引用 AgentOutput 原始文件字节哈希语义，消除引用断裂；消除 PLAT-02 不存在的脚本声明，将 executed_object_ref 与 execution_report_ref 严格对齐至真实存在的 release-supply-chain-policy.test.ts 与 ACI-0265 回执；将 IAM-03 execution_report_ref 严格对齐至包含 205 文件 1442 测试通过记录的 ACI-0266 回执；在 IAM-01 明确绑定 18 项历史版本 9a049b0 与现行 25 项版本 4debdb0；升级账本版本至 8.0.0，重算 3 根自哈希与 4 原始字节引用哈希全链条闭合，保持 AWAITING_VALIDATION 与上线门禁有效。",
   "changed_paths": [
     ".agents/work-items/ACI-0280.json",
     ".agents/work-items/agent-outputs/ACI-0280.json",
     ".agents/work-items/handoffs/ACI-0280.md",
     ".agents/work-items/handoffs/HANDOFF-INDEX.md",
-    ".agents/work-items/validation-reports/ACI-0280-VR-028006.json",
-    ".agents/work-items/validation-reports/ACI-0280-VR-028006.md",
+    ".agents/work-items/validation-reports/ACI-0280-VR-028007.json",
+    ".agents/work-items/validation-reports/ACI-0280-VR-028007.md",
     "AI-HANDOFF.md",
     "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.json",
     "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md"
@@ -34,15 +34,15 @@
     {
       "kind": "document",
       "uri": "repo://docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.json",
-      "integrity_sha256": "1679541b6e4a3cff4f09f634d19b836f0e8babe2dd06a73f60b299839007edb3",
+      "integrity_sha256": "6728db40532195f6c9fd2e129fb7df80ae9e7584844ce32856fe24504f13648f",
       "classification": "NO_PATIENT_DATA"
     },
     {
       "kind": "document",
       "uri": "repo://docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md",
-      "integrity_sha256": "cc99613888e1c1fbc0440cc58788154626396f457851011e75051db5f7dd3bb4",
+      "integrity_sha256": "d2242869e41d0f0868250ed74d2691cd35d5a6e2e36db1129d35b1a765662c79",
       "classification": "NO_PATIENT_DATA"
     }
   ],
-  "integrity_sha256": "627117bfb3cca6409fa80b5ca3c51edbb18896cbbf9145a0b253bfbabc7b1394"
+  "integrity_sha256": "632ec62da2aeb2f5c724bb36995b8e90b10945e3947ea4ccbe932689181eda12"
 }
