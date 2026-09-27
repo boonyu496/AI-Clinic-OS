@@ -14433,3 +14433,25 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   - 由独立复核 AI（codex@host）出具第七轮独立复核报告 VR-028307；
   - 复核通过后由项目所有者进行 AP-028301 最终验收。
 - 建议使用的技能：按需 handoff，遵循 INDEPENDENT-REVIEW-PROTOCOL 0.1/0.2 节。
+
+
+## codex@host — 2026-09-27T08:55:29.546Z — ACI-0283 / VR-028307 第七轮固定矩阵独立复核 FAIL
+
+- 状态/目标：FAIL / REQUEST_CHANGES；Candidate 0dd782097a38d1666792467d74adea9c8f6a63fb，Parent 93967dc5b050463c4071fdb2d081126fc83ac1dc；实际47路径。ACI-0283保持AWAITING_VALIDATION，AP-028301未发生。
+- 完成：.agents/work-items/validation-reports/ACI-0283-VR-028307.md / .json 及 .agents/work-items/evidence/ACI-0283-VR-028307/。沿用VR-028306矩阵与稳定R6-F01～F05；R6-F01归档链、R6-F04目标双向碰撞PASS关闭，不重开；R6-F02可信身份、R6-F03结果不明/运行恢复FAIL，R6-F05未来生效静态缺口及真库证据未闭环。
+- 变更：新报告/证据、WorkItem引用及自哈希、task/root中文交接追加、C:/Temp快照及在岗锁。未修候选源码/历史报告，保留共享其他脏改动。当前用户授权的规范0.1/0.2及AGENTS入口作为方法输入单独冻结，不冒充候选包含。
+- 实测：独立detached SHA/Parent、diff --check、frozen-lockfile install PASS；14/14自检、10文件95/95模拟回归、Integration全量tsc、定向ESLint/Prettier、3类完整schema、治理4/4PASS（候选tasks154，共享交付156）。直接20/20、当前递归55/55、归档联合86/86PASS。原23+13+15重放50/51符合原断言，旧无proof normal被拒绝，不单列新业务阻断；本轮13定向同合同probe 4符合/9违反。640输入字节固定、tracked未改。报告/WorkItem schema2/2、交付引用/自哈希51/51PASS，仅证明交付。
+- 根因证据：未签名/错误iss/aud/过期JSON均接受；合成前缀或TEST_STAGE可绕过缺证明；恢复仍按PROBE/REVIEW/AUDIT变量及private-commit文件名判断；私有不匹配名回执导致误恢复/删除已提交凭据；普通名伪造标记可阻止明确失败恢复；恢复reload失败吞错、运行与磁盘分离且backup被删。TERM恢复已改善；future membership/平台role effective_from仍未核对。
+- 影响/未验证：Medplum/FHIR、ERPNext及知识事实源不变，无真实患者/凭据/临床经营写入，无API/迁移变更。Docker不可用、WSL无数据库工具；真实PostgreSQL/事务/并发/Dex/PKCE/TOTP/Provider/KMS/浏览器E2E未测。fake Docker SQL仅捕获，合成prefix仅为阶段可达取证。无SSH、commit、merge、push、deploy；GO_LIVE_WITHHELD不解除，不重新裁决ADR-039/GL-OBS-5DAY标记。
+- 材料：新private fixture受控TMPDIR随结束清理；旧重放默认/tmp可能保留合成backup，未归档凭据。旧R3已知未跟踪合成目录保留、排除输入。
+- 下一步：antigravity@host只按已冻结R6-F02/F03/F05根因闭环及原关闭证据提交新候选，不按探针变量/文件名/字符串特判；保持已关闭F01/F04，受影响才重验。独立通过后才交项目所有者AP-028301。
+- 建议技能：按需handoff；规范0.1/0.2及受控合同为执行依据。
+
+## codex@host — 2026-09-27 — ACI-0283 所有者指派根因返修实施交付
+
+- 状态/目标：IMPLEMENTED_CANDIDATE / TESTED，独立复核待执行；所有者本轮“由你直接进行修复”，codex@host由复核转为实施。基于0dd782097a38d1666792467d74adea9c8f6a63fb隔离分支codex/aci0283-root-repair，沿用R6-F01～F05矩阵，历史报告不改写，候选SHA由提交后的交付元数据绑定。
+- 完成/文件：OIDC验证器复用现有签名适配器；持久受限journal+稳定操作UUID+真实审计回执；UNKNOWN保留材料/禁止换键，恢复失败原键先恢复再重试；已有身份在IdP变更前拒绝、事务二次检查，无晋升/轮换/资格清除。新增2个OIDC模块、journal与真库测试，更新装配脚本/原自检/身份规划；细目见 .agents/work-items/evidence/ACI-0283-codex-root-repair/implementation-report.md。纳入VR-028307原件和既有所有者要求的复核规范，更新当前WorkItem/AO主体分离及哈希。
+- 实测：14/14原自检，103/103十一文件回归；25/25真实本机PostgreSQL16.15+真实TLS/JWKS/RSA合成IdP（Compose模拟）；tsc/build/ESLint/Prettier/bash-n/diff-check通过。原始JSON与source-manifest同目录；治理/schema/引用检查另附。NTFS不具POSIX权限，原自检改原生mktemp，未放宽生产0700/0600规则。
+- 影响/风险：数据事实源不变，无迁移/API改变，无真实患者/凭据写入。真实Dex/PKCE/TOTP、容器恢复、Provider/KMS与浏览器E2E仍UNVERIFIED；这是实施方证据，不签独立PASS。无merge/push/deploy/SSH，GO_LIVE_WITHHELD和GL-OBS-5DAY不变；共享其他AI脏改动保留。
+- 下一步：非实施AI（建议copilot@host，尚未派发）在干净detached候选树按固定矩阵复核，核对Candidate/Parent/完整changed_paths/不可变归档及证据等级；独立通过后才交所有者AP-028301。codex@host不得对本候选最终验收。
+- 建议技能：按需handoff；优先遵守统一复核规范0.1/0.2，不新增范围或特判探针。

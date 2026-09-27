@@ -1,0 +1,46 @@
+{
+  "schema": [
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0283-VR-028307.json",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "file": ".agents/work-items/ACI-0283.json",
+      "status": "PASS",
+      "errors": []
+    }
+  ],
+  "checks": [
+    {
+      "command": "node C:/Temp/aci0283-r7-20260927/verify-delivery.cjs",
+      "exitCode": 0,
+      "stdout": "{\"passed\":51,\"total\":51,\"allPassed\":true}\n",
+      "stderr": ""
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "exitCode": 0,
+      "stdout": "CONSTRUCTION_WORK_ITEMS=PASS\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DISABLED\n",
+      "stderr": ""
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "exitCode": 0,
+      "stdout": "AGENT_GOVERNANCE_CONSTRUCTION=PASS\nagents=13\nschemas=5\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DEFERRED\n",
+      "stderr": ""
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "exitCode": 0,
+      "stdout": "HANDOFF_CONTINUITY=PASS\ntasks=156\n",
+      "stderr": ""
+    },
+    {
+      "command": "node .agents/scripts/check-sensitive-logs.mjs",
+      "exitCode": 0,
+      "stdout": "SENSITIVE_LOG_SCAN=PASS\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "record_type": "OWNER_DIRECTED_IMPLEMENTER_CHANGE_TRANSCRIPTION_NOT_APPROVAL",
+  "work_item_id": "ACI-0283",
+  "recorded_by": "codex@host",
+  "recorded_at": "2026-09-27T09:34:03.141Z",
+  "owner_instruction": "由你直接进行修复，",
+  "source": "current Codex task owner message after VR-028307 FAIL",
+  "implementation_principal": "codex@host",
+  "proposed_validation_principal": "copilot@host",
+  "validation_assignment_status": "NOT_DISPATCHED",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "bound_parent": "0dd782097a38d1666792467d74adea9c8f6a63fb",
+  "approval_effect": "Implementation only; no AP-028301 acceptance, merge, push, deploy or runtime enablement"
+}

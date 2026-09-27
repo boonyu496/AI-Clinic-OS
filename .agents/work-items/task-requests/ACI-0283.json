@@ -70,7 +70,9 @@
     "services/integration/src/**",
     "AI-ONDUTY.md",
     "AI-HANDOFF.md",
-    "package.json"
+    "package.json",
+    "AGENTS.md",
+    "docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md"
   ],
   "forbidden_actions": [
     "禁止在代码、工单或测试中硬编码真实口令、API Key 或私钥",
@@ -101,5 +103,5 @@
     "通过全部治理四检"
   ],
   "fallback": "Revert to previous dry-run script state, retain stop-no-write default and notify project owner.",
-  "integrity_sha256": "e7dfc42ff0718aa2b0d25c944dee51ef5decc7850e6f1c6c1646fbffb36fb04d"
+  "integrity_sha256": "53e68648206b6355b0880a97a7443f97608d3476db9d1d24380f50fe3ff42730"
 }

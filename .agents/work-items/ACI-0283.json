@@ -33,7 +33,9 @@
     "services/integration/src/**",
     "AI-ONDUTY.md",
     "AI-HANDOFF.md",
-    "package.json"
+    "package.json",
+    "AGENTS.md",
+    "docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md"
   ],
   "forbidden_actions": [
     "禁止在 git 或证据中硬编码真实口令、API Key 或私钥",
@@ -51,8 +53,8 @@
     "保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效"
   ],
   "safe_default": "STOP_NO_WRITE",
-  "implementation_principal": "antigravity@host",
-  "validation_principal": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "copilot@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
     "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
@@ -60,15 +62,15 @@
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0283.json",
-    "integrity_sha256": "f4f544e29ac3572b771445a381956e543d86ebc3d64c4ad1ea7a871ab2a3baa0"
+    "integrity_sha256": "636671e502d1baa1c3bbbc0388f6c54b5f9525b64540a1ea44a6ca8bb3a02a37"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0283.json",
-    "integrity_sha256": "a784220241f1595688f7f2f40d2d54584c3a7709dea2b3bd220a6fb58ea57a6c"
+    "integrity_sha256": "28857f0e7b999fc6176bd430861fe7cdfdbd16f87150f1a1abc8ab5a5fdd2afd"
   },
   "validation_report_ref": {
-    "uri": "repo://.agents/work-items/validation-reports/ACI-0283-VR-028306.json",
-    "integrity_sha256": "b033d695f44f611dfe03bc730ef7041a9fa565aa673e0772f95d39ae85da7c2d"
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0283-VR-028307.json",
+    "integrity_sha256": "5f22ad58d17dfce69a72a33b85f7ecf97602db55ea1bcc24e751f4d22f46dc56"
   },
-  "integrity_sha256": "151bb5c4e1d5cd0966b520fe902b7b9f54fa5b102732734a76aae722946a649f"
+  "integrity_sha256": "320e6338b5a360d079c9ae75361a64a25d1fd717319c8d422b52a8f6a40daf83"
 }

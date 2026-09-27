@@ -1,0 +1,45 @@
+{
+  "parent": "0dd782097a38d1666792467d74adea9c8f6a63fb",
+  "branch": "codex/aci0283-root-repair",
+  "evidence_classification": "IMPLEMENTER_SELF_TEST_NOT_INDEPENDENT_REVIEW",
+  "files": [
+    {
+      "path": "infra/docker/production/provision-platform-admin.sh",
+      "sha256": "cc2f21510689293b15bccf16164f444066d0146695e76114b96776d4beeb95ba"
+    },
+    {
+      "path": "infra/docker/production/platform-admin-operation.py",
+      "sha256": "1af2759499ae026093a29628f3c9bc39238bc9b6bab6ece3cecdc98048996b4c"
+    },
+    {
+      "path": "infra/docker/production/staff-identity-plan.md",
+      "sha256": "3a3044e1708bf01c4b30adf16ff542403ec1e78124d44bf4af044e5b5f62053d"
+    },
+    {
+      "path": "infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs",
+      "sha256": "0bdf98a7b1d265d89c34499e616e2c855c9e293c039ed7699a277f92398573c6"
+    },
+    {
+      "path": "infra/operations/pre-pilot-gates/test-platform-admin-bootstrap.py",
+      "sha256": "497a7b5c7ad4f68a4b167d94e79d4147c34fab4e29f018c53055a3f311c88aad"
+    },
+    {
+      "path": "services/integration/src/adapters/oidc/platform-admin-bootstrap-proof.ts",
+      "sha256": "8f4c7483897823161cb5d6d273ff04a4ac50d40893116540ed15a58022715036"
+    },
+    {
+      "path": "services/integration/src/adapters/oidc/platform-admin-bootstrap-proof.test.ts",
+      "sha256": "538be306e35fb845d7595a86dd3eaa2a002f732fcc4af0b4e7b40d1dc625bcd1"
+    }
+  ],
+  "checks": [
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-codex-root-repair/integration-results.json",
+      "sha256": "644db86155ac56fc65ddc2ddce8f215e9ea86ed388601e280b75a86f92552731"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-codex-root-repair/code-check-results.json",
+      "sha256": "7c5174ff2e1b26c9aa44b32859d4236365d12d91759a41ee6de53dec51223428"
+    }
+  ]
+}

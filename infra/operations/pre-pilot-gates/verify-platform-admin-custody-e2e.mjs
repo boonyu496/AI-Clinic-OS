@@ -22,7 +22,6 @@ import {
   existsSync,
   readFileSync,
   writeFileSync,
-  mkdirSync,
   rmSync,
   statSync,
 } from "node:fs";
@@ -630,23 +629,34 @@ export function runPlatformAdminCustodySelfTest() {
   let scriptConfigOnlyPass = false;
   if (scriptExists) {
     const normScriptPath = relScriptPath.replace(/\\/g, "/");
-    const testTempDir = path.join(
-      WORKSPACE_ROOT,
-      "node_modules",
-      ".tmp-custody-audit-" + Date.now(),
-    );
-    mkdirSync(testTempDir, { recursive: true });
-
+    // Exercise POSIX permissions on the same native filesystem as the production shell.
+    const nativeTemp = spawnSync(
+      "bash",
+      ["-c", "mktemp -d /tmp/clinic-custody-test-XXXXXXXX"],
+      { encoding: "utf8" },
+    ).stdout?.trim();
+    if (
+      !nativeTemp ||
+      !/^\/tmp\/clinic-custody-test-[A-Za-z0-9]+$/.test(nativeTemp)
+    )
+      throw new Error("Native test directory unavailable");
+    const testTempDir =
+      process.platform === "win32"
+        ? spawnSync("wsl", ["--", "wslpath", "-w", nativeTemp], {
+            encoding: "utf8",
+          }).stdout.trim()
+        : nativeTemp;
+    const hostTestPath = (shellPath) =>
+      path.join(testTempDir, path.basename(shellPath));
     try {
-      const relTempDir =
-        "./" + path.relative(WORKSPACE_ROOT, testTempDir).replace(/\\/g, "/");
+      const relTempDir = nativeTemp;
 
       // TC-13 Negative: Zero-Write assertions across fail-closed vectors
       const negDexFile = `${relTempDir}/dex-neg.yaml`;
       const negCredsFile = `${relTempDir}/creds-neg.txt`;
       const initialDexContent =
         "issuer: https://example.test/dex\nenablePasswordDB: true\nstaticClients:\n  - id: ai-clinic-doctor-web\n    public: true\n";
-      writeFileSync(negDexFile, initialDexContent, "utf8");
+      writeFileSync(hostTestPath(negDexFile), initialDexContent, "utf8");
 
       // Vector 1: Invalid UUID
       const resInvalidUuid = spawnSync(
@@ -708,8 +718,8 @@ export function runPlatformAdminCustodySelfTest() {
         { cwd: WORKSPACE_ROOT, encoding: "utf8" },
       );
 
-      const negDexAfter = readFileSync(negDexFile, "utf8");
-      const negCredsExisted = existsSync(negCredsFile);
+      const negDexAfter = readFileSync(hostTestPath(negDexFile), "utf8");
+      const negCredsExisted = existsSync(hostTestPath(negCredsFile));
 
       scriptNegativePass =
         resInvalidUuid.status !== 0 &&
@@ -728,7 +738,7 @@ export function runPlatformAdminCustodySelfTest() {
       const tmpCredsFile = `${relTempDir}/creds-cfg.txt`;
       const initialMultiDex =
         "issuer: https://clinic.boonai.cn/dex\nenablePasswordDB: true\nstaticClients:\n  - id: ai-clinic-doctor-web\n    public: true\nstaticPasswords:\n  - email: other-staff@clinic.com\n    userID: 00000000-0000-4000-8000-000000000002\n    hash: $2b$12$syntheticExistingHashOther\n    username: other-staff\n";
-      writeFileSync(tmpDexFile, initialMultiDex, "utf8");
+      writeFileSync(hostTestPath(tmpDexFile), initialMultiDex, "utf8");
 
       const runConfigOnlyCmd = `CONFIG_ONLY="true" DEX_FILE="${tmpDexFile}" CREDS_OUTPUT="${tmpCredsFile}" ROOT="${relTempDir}" PLATFORM_ADMIN_EMAIL="test-admin@clinic.com" PLATFORM_ADMIN_USERNAME="test-admin" PLATFORM_ADMIN_USER_ID="00000000-0000-4000-8000-000000000099" bash "${normScriptPath}"`;
 
@@ -736,22 +746,30 @@ export function runPlatformAdminCustodySelfTest() {
         cwd: WORKSPACE_ROOT,
         encoding: "utf8",
       });
+      if (resConfigOnly1.status !== 0)
+        console.error(
+          `CONFIG_ONLY_CHECK_FAILED exit=${resConfigOnly1.status}: ${resConfigOnly1.stderr}`,
+        );
 
       if (
         resConfigOnly1.status === 0 &&
-        existsSync(tmpDexFile) &&
-        existsSync(tmpCredsFile)
+        existsSync(hostTestPath(tmpDexFile)) &&
+        existsSync(hostTestPath(tmpCredsFile))
       ) {
-        const dexContent1 = readFileSync(tmpDexFile, "utf8");
-        const credsContent1 = readFileSync(tmpCredsFile, "utf8");
-        const credsStat = statSync(tmpCredsFile);
+        const dexContent1 = readFileSync(hostTestPath(tmpDexFile), "utf8");
+        const credsContent1 = readFileSync(hostTestPath(tmpCredsFile), "utf8");
+        const credsStat = statSync(hostTestPath(tmpCredsFile));
 
         const resConfigOnly2 = spawnSync("bash", ["-c", runConfigOnlyCmd], {
           cwd: WORKSPACE_ROOT,
           encoding: "utf8",
         });
+        if (resConfigOnly2.status !== 0)
+          console.error(
+            `CONFIG_ONLY_REPLAY_FAILED exit=${resConfigOnly2.status}: ${resConfigOnly2.stderr}`,
+          );
 
-        const dexContent2 = readFileSync(tmpDexFile, "utf8");
+        const dexContent2 = readFileSync(hostTestPath(tmpDexFile), "utf8");
         const adminMatches = (
           dexContent2.match(/test-admin@clinic\.com/g) || []
         ).length;

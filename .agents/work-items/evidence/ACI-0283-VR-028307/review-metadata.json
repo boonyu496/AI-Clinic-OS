@@ -1,0 +1,644 @@
+{
+  "candidate": "0dd782097a38d1666792467d74adea9c8f6a63fb",
+  "parent": "93967dc5b050463c4071fdb2d081126fc83ac1dc",
+  "head": "0dd782097a38d1666792467d74adea9c8f6a63fb",
+  "actualParent": "93967dc5b050463c4071fdb2d081126fc83ac1dc",
+  "detached": true,
+  "reviewDirectory": "C:/Users/陈雨/.codex/worktrees/aci0283-r3-review/Clinic Management System",
+  "changed_paths": [
+    ".agents/work-items/ACI-0283.json",
+    ".agents/work-items/agent-outputs/ACI-0283.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028305/candidate-integrity.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028305/captured-sql.txt",
+    ".agents/work-items/evidence/ACI-0283-VR-028305/check-results.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028305/delivery-integrity.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028305/integrity.cjs",
+    ".agents/work-items/evidence/ACI-0283-VR-028305/provision-probes.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028305/provision-probes.py",
+    ".agents/work-items/evidence/ACI-0283-VR-028305/r4-replay.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028305/recursive-integrity.cjs",
+    ".agents/work-items/evidence/ACI-0283-VR-028305/recursive-integrity.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028305/review-input-manifest.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028305/review-metadata.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028305/run-checks.cjs",
+    ".agents/work-items/evidence/ACI-0283-VR-028305/schema-check.py",
+    ".agents/work-items/evidence/ACI-0283-VR-028305/schema-results.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028306/candidate-integrity.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028306/captured-sql.txt",
+    ".agents/work-items/evidence/ACI-0283-VR-028306/check-results.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028306/delivery-integrity.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028306/environment-check.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028306/integrity.cjs",
+    ".agents/work-items/evidence/ACI-0283-VR-028306/post-delivery-checks.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028306/provision-probes.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028306/provision-probes.py",
+    ".agents/work-items/evidence/ACI-0283-VR-028306/r4-replay.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028306/r4-replay.py",
+    ".agents/work-items/evidence/ACI-0283-VR-028306/r5-replay.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028306/r5-replay.py",
+    ".agents/work-items/evidence/ACI-0283-VR-028306/recursive-integrity.cjs",
+    ".agents/work-items/evidence/ACI-0283-VR-028306/recursive-integrity.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028306/review-input-manifest.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028306/review-metadata.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028306/run-checks.cjs",
+    ".agents/work-items/evidence/ACI-0283-VR-028306/schema-check.py",
+    ".agents/work-items/evidence/ACI-0283-VR-028306/schema-results.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028306/variant-captured-sql.txt",
+    ".agents/work-items/evidence/ACI-0283-platform-admin-custody-audit.md",
+    ".agents/work-items/handoffs/ACI-0283.md",
+    ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+    ".agents/work-items/validation-reports/ACI-0283-VR-028305.md",
+    ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+    ".agents/work-items/validation-reports/ACI-0283-VR-028306.md",
+    ".gitattributes",
+    "AI-HANDOFF.md",
+    "infra/docker/production/provision-platform-admin.sh"
+  ],
+  "diffCheck": {
+    "status": 0,
+    "signal": null,
+    "output": [
+      null,
+      "",
+      ""
+    ],
+    "pid": 22640,
+    "stdout": "",
+    "stderr": ""
+  },
+  "sourceChanges": "",
+  "install": {
+    "command": "corepack pnpm install --frozen-lockfile --ignore-scripts",
+    "exit": 0,
+    "stdout": "Scope: all 5 workspace projects\nAlready up to date\nDone in 347ms using pnpm v11.16.0",
+    "note": "Reused independent reviewer dependencies; lock unchanged; lifecycle scripts disabled."
+  },
+  "untracked": "?? \"C\\357\\200\\272/\"",
+  "untrackedExcluded": "Legacy R3 synthetic C directory; no new candidate source changes.",
+  "inputFiles": 640,
+  "probes": {
+    "total": 13,
+    "passed": 4,
+    "failed": 9
+  },
+  "direct": {
+    "total": 20,
+    "passed": 20
+  },
+  "recursive": {
+    "total": 55,
+    "passed": 55,
+    "missingUnique": []
+  },
+  "environment": "NOT_RUN real DB/Dex/Provider/KMS/browser; synthetic fake Docker only",
+  "archive": {
+    "visited": [
+      ".agents/work-items/ACI-0283.json",
+      ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      ".agents/work-items/task-requests/ACI-0283.json",
+      ".agents/work-items/agent-outputs/ACI-0283.json",
+      ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+      ".agents/work-items/evidence/ACI-0283-VR-028306/review-metadata.json",
+      ".agents/work-items/evidence/ACI-0283-VR-028306/check-results.json",
+      ".agents/work-items/evidence/ACI-0283-VR-028306/schema-results.json",
+      ".agents/work-items/evidence/ACI-0283-VR-028306/r4-replay.json",
+      ".agents/work-items/evidence/ACI-0283-VR-028306/r5-replay.json",
+      ".agents/work-items/evidence/ACI-0283-VR-028306/provision-probes.json",
+      ".agents/work-items/evidence/ACI-0283-VR-028306/recursive-integrity.json",
+      ".agents/work-items/evidence/ACI-0283-VR-028306/environment-check.json",
+      ".agents/work-items/evidence/ACI-0283-VR-028306/candidate-integrity.json",
+      ".agents/work-items/evidence/ACI-0283-VR-028306/review-input-manifest.json",
+      ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+      ".agents/work-items/evidence/ACI-0283-VR-028305/r4-replay.json",
+      ".agents/work-items/evidence/ACI-0283-VR-028305/review-metadata.json",
+      ".agents/work-items/evidence/ACI-0283-VR-028305/check-results.json",
+      ".agents/work-items/evidence/ACI-0283-VR-028305/schema-results.json",
+      ".agents/work-items/evidence/ACI-0283-VR-028305/provision-probes.json",
+      ".agents/work-items/evidence/ACI-0283-VR-028305/recursive-integrity.json",
+      ".agents/work-items/evidence/ACI-0283-VR-028305/review-input-manifest.json",
+      ".agents/work-items/evidence/ACI-0283-VR-028305/candidate-integrity.json"
+    ],
+    "total": 86,
+    "passed": 86,
+    "missingUnique": [],
+    "references": [
+      {
+        "source": ".agents/work-items/ACI-0283.json",
+        "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/ACI-0283.json",
+        "target": ".agents/work-items/task-requests/ACI-0283.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/task-requests/ACI-0283.json",
+        "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/task-requests/ACI-0283.json",
+        "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/task-requests/ACI-0283.json",
+        "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/ACI-0283.json",
+        "target": ".agents/work-items/agent-outputs/ACI-0283.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/agent-outputs/ACI-0283.json",
+        "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/agent-outputs/ACI-0283.json",
+        "target": ".agents/work-items/evidence/ACI-0283-platform-admin-custody-audit.md",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/agent-outputs/ACI-0283.json",
+        "target": "infra/docker/production/staff-identity-plan.md",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/agent-outputs/ACI-0283.json",
+        "target": "infra/docker/production/provision-platform-admin.sh",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/agent-outputs/ACI-0283.json",
+        "target": "infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/agent-outputs/ACI-0283.json",
+        "target": ".agents/work-items/evidence/ACI-0283-platform-admin-custody-audit.md",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/agent-outputs/ACI-0283.json",
+        "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/agent-outputs/ACI-0283.json",
+        "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/agent-outputs/ACI-0283.json",
+        "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/agent-outputs/ACI-0283.json",
+        "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/ACI-0283.json",
+        "target": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/review-metadata.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/check-results.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/check-results.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/check-results.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/check-results.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/check-results.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/check-results.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/check-results.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/check-results.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/check-results.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/check-results.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/schema-results.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/r4-replay.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/r5-replay.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/provision-probes.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/recursive-integrity.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/review-metadata.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/environment-check.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/validation-reports/ACI-0283-VR-028306.md",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/check-results.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/run-checks.cjs",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/schema-check.py",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/schema-results.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/integrity.cjs",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/candidate-integrity.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/recursive-integrity.cjs",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/recursive-integrity.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/r4-replay.py",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/r4-replay.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/r5-replay.py",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/r5-replay.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/provision-probes.py",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/provision-probes.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/captured-sql.txt",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/variant-captured-sql.txt",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/environment-check.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/review-input-manifest.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028306/review-metadata.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/r4-replay.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/review-metadata.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/check-results.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/check-results.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/check-results.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/check-results.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/check-results.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/check-results.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/check-results.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/check-results.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/check-results.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/check-results.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/schema-results.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/provision-probes.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/recursive-integrity.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/review-input-manifest.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/validation-reports/ACI-0283-VR-028305.md",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/check-results.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/schema-check.py",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/schema-results.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/integrity.cjs",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/run-checks.cjs",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/provision-probes.py",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/provision-probes.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/captured-sql.txt",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/recursive-integrity.cjs",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/recursive-integrity.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/r4-replay.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/candidate-integrity.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/review-input-manifest.json",
+        "exists": true,
+        "pass": true
+      },
+      {
+        "source": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+        "target": ".agents/work-items/evidence/ACI-0283-VR-028305/review-metadata.json",
+        "exists": true,
+        "pass": true
+      }
+    ]
+  },
+  "probeVariants": "Original 23+13+15 replay; private FIXTURE_* and transaction-receipt for same R6-F02/F03/F04 requirements; candidate synthetic prefix used only for stage reachability; no real identity or SQL."
+}

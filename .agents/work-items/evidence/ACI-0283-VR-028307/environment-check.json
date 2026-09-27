@@ -1,0 +1,27 @@
+[
+  {
+    "command": "docker",
+    "args": [
+      "info",
+      "--format",
+      "{{.ServerVersion}}"
+    ],
+    "exitCode": 1,
+    "stdout": "\n",
+    "stderr": "failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.\n"
+  },
+  {
+    "command": "wsl",
+    "args": [
+      "-d",
+      "Ubuntu-24.04",
+      "--",
+      "bash",
+      "-lc",
+      "command -v psql; command -v postgres; command -v initdb"
+    ],
+    "exitCode": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+]

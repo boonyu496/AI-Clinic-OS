@@ -151,6 +151,7 @@ These rules apply to the entire repository. They are enforcement rules, not opti
 - 上岗后在 `AI-ONDUTY.md` 填写统一身份（`工具@主机`）、当前主线任务、允许修改路径、起始 SHA，并把状态改为 `ACTIVE`；离岗时改回 `FREE` 并写清下一步。
 - 当前该做什么只能来自唯一真相链（`AI-ONDUTY.md` → 受控工单与交接 → `NEXT-TASK-ROADMAP.md` → 交付计划），任务须映射到交付计划工作包，MUST NOT 自行发明范围。
 - 评审按风险分级：低风险自检 + CI；中/高风险由**其他 AI** 独立复审，且实施者 MUST NOT 对自己的候选做最终验收（详见总纲第 5 节，与本文件高风险主体分离要求一致）。
+- 所有独立复核及返修 MUST 执行 `docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md` 第 0.1 节的固定合同验收矩阵与返修收敛规则，修复方同时 MUST 执行第 0.2 节的根因修复与逐项证据提交要求；沿用既有要求逐项取证，新发现映射既有条款，禁止以生产测试特判迎合探针。该规范是唯一方法定义，工具入口不重复定义规则。
 
 ## 任务交接（长期执行）
 

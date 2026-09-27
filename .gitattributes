@@ -2,3 +2,7 @@
 * text=auto eol=lf
 
 .agents/work-items/evidence/ACI-0283-VR-028305/recursive-integrity.json -whitespace -text
+
+# Immutable round-seven report originals retain their exact archived bytes.
+.agents/work-items/evidence/ACI-0283-VR-028307/** -whitespace -text
+.agents/work-items/validation-reports/ACI-0283-VR-028307.* -text
