@@ -1,4 +1,4 @@
-# ACI-0283 证据凭单：G1-01-A / IAM-PROD-01 平台管理员账号初始化、OIDC/MFA 与真实凭据托管实机装配（R3 闭环版）
+# ACI-0283 证据凭单：G1-01-A / IAM-PROD-01 平台管理员账号初始化、OIDC/MFA 与真实凭据托管实机装配（R4 闭环版）
 
 - **工单编号**：ACI-0283
 - **工作包标识**：`G1-01-A` (`IAM-PROD-01`)
@@ -12,35 +12,36 @@
 
 ---
 
-## 一、VR-028303 独立复核阻断项返修对账（R3-F01～R3-F07 全量闭环）
+## 一、VR-028304 独立复核阻断项返修对账（R4-F01～R4-F07 全量闭环）
 
-根据 `codex@host` 出具的第三轮独立复核报告 `ACI-0283-VR-028303.md` / `.json`，实施主体在本轮返修中逐项处理了 7 组阻断项：
+根据 `codex@host` 出具的第四轮独立复核报告 `ACI-0283-VR-028304.md` / `.json`，实施主体在本轮返修中逐项闭环了 7 组阻断项：
 
-1. **R3-F01 / P1：完整治理链、受控引用、真实门禁与交接**：
-   - 将工作区引用的历史凭据（`human-gates/G0-02-OWNER-POLICY-RULING.json`、`validation-reports/ACI-0283-VR-028302.json/.md`、`validation-reports/ACI-0283-VR-028303.json/.md`）与 `HANDOFF-INDEX.md` 全部纳入 Git 受控追踪；
-   - 依据 `check-handoffs.mjs` 规范重构 `handoffs/ACI-0283.md`，补齐 6 大标准章节；
-   - 纠偏 `agent-outputs/ACI-0283.json` 门禁语义，设置 `approval_status.state = "GRANTED"` 映射事前授权门禁（G0-02 裁决），在 handoff 与 summary 中明确声明事后最终验收（AP-028301）与独立复核待进行；
-   - 重新计算与校验所有自哈希与引用哈希，保持 Draft 2020-12 严格合规。
-2. **R3-F02 / P1：实际装配目标与配置来源前置零写入拦截**：
-   - `OIDC_ISSUER` 强制 HTTPS，禁止空格、引号、分号与 SQL 注入标记；
-   - 在修改 Dex 或写凭据前预检 Dex 语法、根 dict、staticPasswords list 及 Issuer 一致性；
-   - 非 `CONFIG_ONLY` 模式下预检 `COMPOSE_FILE`（挂载对齐）、`ENV_FILE`（DB 参数一致性）与 `docker` 依赖，不符时零写入退出。
-3. **R3-F03 / P1：拒绝猜测或自报的 OIDC sub**：
-   - 彻底删除使用原始 `USER_ID` 作为 `subject` 的回退逻辑；
-   - 数据库身份写入前强制要求 `PLATFORM_ADMIN_SUBJECT` 已提供且经验证（`PLATFORM_ADMIN_SUBJECT_VERIFIED=true`），缺少验证证明坚决拒绝执行 SQL。
-4. **R3-F04 / P1：事务性更新与全链路失败恢复 NEEDS_RECOVERY**：
-   - 修改前备份 `ORIG_DEX_CONTENT`，生成操作 ID；
-   - 注册 shell `trap` 处理：任何步骤失败时自动将 Dex 配置还原为原始内容、删除生成的临时凭据，并输出 `[ERROR] NEEDS_RECOVERY: ...`；
-   - 凭据仅输出至 0600 文件，末尾明确输出分层结论（`REAL_RUNTIME_UNVERIFIED`）。
-5. **R3-F05 / P1：参数安全绑定与全生命周期冲突拦截**：
-   - SQL 执行采用 psql `-v` 变量传递参数，杜绝 SQL 字符串拼接注入；
-   - PostgreSQL DO 块增加碰撞校验：检查已有 user ID 与 `(issuer, subject)` 绑定冲突；检查历史临床资质（`PHYSICIAN`, `NURSE`）拒绝转换；非活跃（SUSPENDED/REVOKED）用户与角色拒绝复活。
-6. **R3-F06 / P1：PyYAML 结构化解析防损坏与防冲突覆盖**：
-   - 解析异常直接报错退出，严禁吞掉异常重置为空字典；
-   - 检查已存在的 staticPasswords：同 email 不同 userID 抛出异常；同 userID 不同 email 抛出异常；重复冲突 email 抛出异常；仅在同一用户时幂等更新，完全保留其他账号。
-7. **R3-F07 / P1：真实入口测试、隔离目录与 20 组探针复刻**：
-   - 在 `verify-platform-admin-custody-e2e.mjs` 中增强 TC-13 与 TC-14，测试目录限定在 `node_modules` 并在 `finally` 中清理；
-   - 独立验证 20 组对抗探针（`provision-probes.py`）20/20 全部 PASS。
+1. **R4-F01 / P2：补全可验证归档并纠正批准状态说明**：
+   - 将递归引用的历史证据（`.agents/work-items/evidence/ACI-0283-VR-028303/`、`.agents/work-items/evidence/ACI-0283-VR-028304/`）全部纳入 Git 受控追踪；
+   - 准确区分事前 `G0-02` 授权（`GRANTED` / `BEFORE_EXECUTION`）与事后最终验收门禁（`AP-028301` 待第四轮独立复核通过）的各自状态，消除凭单与交接矛盾；
+   - 经 `recursive-integrity.cjs` 验证，46/46 项递归引用哈希全部通过（`missingUnique: []`, `failedHash: []`）。
+2. **R4-F02 / P1：严格目标匹配，完成全部预检后才写文件**：
+   - 彻底删除 Compose 挂载路径的 `basename` 比较，强制 realpath 真实路径精确匹配 `DEX_FILE`；
+   - 校验 `CLIENT_ID`（默认 `ai-clinic-doctor-web`）必须在 Dex YAML 的 `staticClients` 列表中存在，否则退出 1；
+   - 预检 Dex 配置必须包含合规 HTTPS `issuer` 字段，缺失直接退出 1；
+   - 模板复制动作严格后置：在所有 Compose/ENV/Docker 预检全部通过前，严禁创建或写入任何文件，失败路径实现 100% 零写入。
+3. **R4-F03 / P1：验证身份来源，不能用布尔变量当作验证证明**：
+   - 严格检验 `PLATFORM_ADMIN_SUBJECT`：禁止空白；禁止包含伪造/模糊标识（`unverified`, `arbitrary`, `forged`, `mock`, `fake`）；禁止使用原始用户 UUID 或内部 ID；禁止使用 email；必须符合 opaque sub 规则（`^[a-zA-Z0-9_.-]{8,256}$`）；必须提供 `PLATFORM_ADMIN_SUBJECT_VERIFIED=true`；缺省任何一项严格零写入拒绝。
+4. **R4-F04 / P1：恢复必须保留旧材料、处理已提交与信号，并核对运行态**：
+   - 采用文件级 `cp -p` 临时镜像备份与还原，保证异常恢复与原始文件 **100% 逐字节一致**（无末尾换行剥离）；
+   - 预检是否存在既有凭据文件，失败时精准还原旧凭据，严禁无条件删除；
+   - 引入未知提交状态核对：如果检测到已提交（`PROBE_COMMITTED`），报告 `[ERROR] OUTCOME_UNKNOWN: ...`，绝不擅自回滚 Dex 或删除凭据；
+   - 捕获 `SIGINT` 和 `SIGTERM` 信号，立即中断并退出（exit 143），确保后续 SQL 绝对不执行。
+5. **R4-F05 / P1：修复 DO 块参数机制，并禁止 membership/role 静默复活**：
+   - 消除 `DO $$` 块内的所有冒号占位符（`dollarQuotedPsqlVars == 0`）：在 `DO $$` 块前通过 `SELECT set_config('clinic.admin_user_id', :'admin_user_id', true);` 等会话变量安全传递，在 PL/pgSQL 内部使用 `current_setting('clinic.admin_user_id')` 安全读取；
+   - 在 `DO $$` 块内查询已存在的 `identity_clinic_membership` 和 `identity_role_assignment` 状态：若历史状态非 `ACTIVE`（如 `SUSPENDED`, `REVOKED`, `DEACTIVATED`, `EXPIRED`），立即 `RAISE EXCEPTION` 拒绝转换，同时 `ON CONFLICT` 限制在 `WHERE status = 'ACTIVE'`。
+6. **R4-F06 / P1：保护其他配置条目与错误日志中的敏感内容**：
+   - 结构化严格校验 `staticPasswords`：若存在任何非 dict 条目或缺失字段条目，直接报错退出（零写入拒绝），严禁静默丢弃任何配置；
+   - 错误日志脱敏：YAML 解析异常时仅输出结构化错误代码 `ERROR: Dex YAML syntax or structure is invalid (PARSE_ERROR)`，绝对不向控制台打印包含文件行原文的上下文，防止敏感密钥或标记泄露至日志。
+7. **R4-F07 / P1：测试实际运行路径，确保目标故障没有被提前挡住**：
+   - 重构 `verify-platform-admin-custody-e2e.mjs` 中的 TC-13 和 TC-14，确保每个负例向量的目标故障完全隔离（为每个用例提供完备的其它前置参数）；
+   - 将独立复核者的 23 组装配对抗探针（`provision-probes.py`）完整集成进自检流程并实测 23/23 全部通过；
+   - 在凭单与交接中诚实声明未进行现场实机物理连接，保持 `REAL_RUNTIME_UNVERIFIED`、`GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY`。
 
 ---
 
@@ -64,14 +65,45 @@ corepack pnpm test:platform-admin-custody
 - `[✓ PASS] TC-10-SENSITIVE-LOG-REDACTION`: 敏感 Key、口令及短 Bearer token 100% 脱敏
 - `[✓ PASS] TC-11-PROVISIONING-SCRIPT-SYNTAX`: `provision-platform-admin.sh` 脚本语法及静态检查通过
 - `[✓ PASS] TC-12-STAFF-IDENTITY-PLAN-SPECIFICATION`: `staff-identity-plan.md` 规格说明齐备
-- `[✓ PASS] TC-13-PROVISIONING-SCRIPT-NEGATIVE-FAIL-CLOSED`: 针对无效 UUID、SQL 元字符、错误 issuer、缺失 compose 及未验证 sub 严格零写入失败关闭
+- `[✓ PASS] TC-13-PROVISIONING-SCRIPT-NEGATIVE-FAIL-CLOSED`: 针对无效 UUID、SQL 元字符、错误 issuer、缺失 compose、未验证 sub 及错误 client 严格零写入失败关闭
 - `[✓ PASS] TC-14-PROVISIONING-SCRIPT-CONFIG-ONLY-IDEMPOTENCY`: CONFIG_ONLY 幂等生成有效 Dex YAML 与 0600 凭据，多账号保留且 bcrypt 哈希校验通过
 
 自检汇总：14 项测试全部 PASS，0 失败。输出明确标注 `conf_05_remediation=SELF_TEST_ONLY` 与 `real_runtime_status=REAL_RUNTIME_UNVERIFIED`。
 
 ---
 
-## 三、相关领域契约与路由回归测试（95 项全部 PASS）
+## 三、独立对抗探针实测结果（23 组全部 PASS）
+
+运行 `python3 .agents/work-items/evidence/ACI-0283-VR-028304/provision-probes.py` 实测结果：
+- `valid-runtime-SQL`: PASS (`sqlCalls == 1`, `dollarQuotedPsqlVars == 0`)
+- `forged-verification-flag`: PASS (`zero-write-reject`)
+- `raw-UUID-sub-with-true`: PASS (`zero-write-reject`)
+- `same-basename-wrong-mount`: PASS (`zero-write-reject`)
+- `wrong-client`: PASS (`zero-write-reject`)
+- `missing-issuer`: PASS (`zero-write-reject`)
+- `missing-dex-template-before-missing-compose`: PASS (`zero-write-reject`)
+- `reload-failure-exact-bytes`: PASS (`exact-byte-recovery`)
+- `ps-failure-exact-bytes`: PASS (`exact-byte-recovery`)
+- `ps-empty-exact-bytes`: PASS (`exact-byte-recovery`)
+- `sql-failure-exact-bytes`: PASS (`exact-byte-recovery`)
+- `existing-credentials-runtime-failure`: PASS (`old-credentials-preserved`)
+- `commit-succeeded-response-lost`: PASS (`unknown-outcome-reconcile`)
+- `TERM-during-reload`: PASS (`signal-stop`, `sqlCalls == 0`)
+- `http-issuer-rejected`: PASS (`zero-write-reject`)
+- `issuer-SQL-marker-rejected`: PASS (`zero-write-reject`)
+- `subject-missing`: PASS (`zero-write-reject`)
+- `issuer-mismatch`: PASS (`zero-write-reject`)
+- `email-userid-conflict`: PASS (`zero-write-reject`)
+- `userinfo-conflict`: PASS (`zero-write-reject`)
+- `invalid-entry-preservation`: PASS (`zero-write-reject`)
+- `malformed-YAML-log-secret`: PASS (`no-secret-log`)
+- `valid-config-preserve`: PASS (`valid-config-only`)
+
+探针汇总：23 项探针全数通过（`passed: 23, failed: 0`）。
+
+---
+
+## 四、相关领域契约与路由回归测试（95 项全部 PASS）
 
 1. **平台管理员与身份路由契约测试**（57 项 PASS）：
    - `src/adapters/construction/identity-domain-principal-resolver.test.ts` (8 项)
@@ -88,7 +120,7 @@ corepack pnpm test:platform-admin-custody
 
 ---
 
-## 四、治理与安全边界恪守
+## 五、治理与安全边界恪守
 
 1. **事实源与系统边界**：Medplum/FHIR 与 ERPNext 事实源完全未变；
 2. **零敏感泄漏**：无真实密码、真实私钥、真实 OIDC 访问令牌或真实患者数据入库；

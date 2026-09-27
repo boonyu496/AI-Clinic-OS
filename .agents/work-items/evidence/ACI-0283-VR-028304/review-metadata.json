@@ -1,0 +1,49 @@
+{
+  "candidate": "d9a123549b1b716a5596ffaa3bd7859536c8e0d0",
+  "parent": "8c91ea7caa14e081721ff2a0ba1944dd48320c8b",
+  "head": "d9a123549b1b716a5596ffaa3bd7859536c8e0d0",
+  "detached": true,
+  "reviewDirectory": "C:/Users/陈雨/.codex/worktrees/aci0283-r3-review/Clinic Management System",
+  "changed_paths": [
+    ".agents/work-items/ACI-0283.json",
+    ".agents/work-items/agent-outputs/ACI-0283.json",
+    ".agents/work-items/evidence/ACI-0283-platform-admin-custody-audit.md",
+    ".agents/work-items/handoffs/ACI-0283.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    ".agents/work-items/validation-reports/ACI-0283-VR-028302.json",
+    ".agents/work-items/validation-reports/ACI-0283-VR-028302.md",
+    ".agents/work-items/validation-reports/ACI-0283-VR-028303.json",
+    ".agents/work-items/validation-reports/ACI-0283-VR-028303.md",
+    "infra/docker/production/provision-platform-admin.sh",
+    "infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs"
+  ],
+  "sourceChanges": "",
+  "install": {
+    "command": "corepack pnpm install --frozen-lockfile --ignore-scripts",
+    "exit": 0,
+    "stdout": "Scope: all 5 workspace projects\nAlready up to date\nDone in 351ms using pnpm v11.16.0",
+    "note": "Reused isolated reviewer worktree and reviewer dependency directory; pnpm-lock unchanged, no shared workspace node_modules."
+  },
+  "untracked": "?? \"C\\357\\200\\272/\"",
+  "legacyUntracked": "Known previous R3 synthetic C directory retained; excluded from all input manifests and R4 probes, no new untracked artifacts.",
+  "probes": {
+    "total": 23,
+    "passed": 7,
+    "failed": 16
+  },
+  "direct": {
+    "total": 20,
+    "passed": 20
+  },
+  "recursive": {
+    "total": 42,
+    "passed": 18,
+    "missingUnique": 10
+  },
+  "realRuntime": "NOT_RUN: Docker API pipe unavailable; WSL psql/postgres/initdb unavailable; no runtime installation/SSH performed",
+  "references": [
+    "https://www.postgresql.org/docs/current/app-psql.html#APP-PSQL-INTERPOLATION",
+    "https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING"
+  ]
+}

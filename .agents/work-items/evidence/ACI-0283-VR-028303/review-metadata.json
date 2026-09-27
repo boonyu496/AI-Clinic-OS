@@ -1,0 +1,43 @@
+{
+  "candidate": "8c91ea7caa14e081721ff2a0ba1944dd48320c8b",
+  "parent": "5e44dea84cf81acbba88f2a7bebd85a0162f1c2b",
+  "reviewDirectory": "C:/Users/陈雨/.codex/worktrees/aci0283-r3-review/Clinic Management System",
+  "detached": true,
+  "initialStatus": "clean (observed before dependency install)",
+  "finalTrackedDiff": "",
+  "changed_paths": [
+    ".agents/work-items/ACI-0283.json",
+    ".agents/work-items/agent-outputs/ACI-0283.json",
+    ".agents/work-items/evidence/ACI-0283-platform-admin-custody-audit.md",
+    ".agents/work-items/handoffs/ACI-0283.md",
+    ".agents/work-items/task-requests/ACI-0283.json",
+    "infra/docker/production/compose.clinical.yml",
+    "infra/docker/production/provision-platform-admin.sh",
+    "infra/docker/production/staff-identity-plan.md",
+    "infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs",
+    "package.json"
+  ],
+  "branch": "detached HEAD; implementer branch not supplied",
+  "install": {
+    "command": "corepack pnpm install --frozen-lockfile --ignore-scripts",
+    "exit": 0,
+    "packages": 267,
+    "pnpm": "11.16.0",
+    "durationReported": "6.6s",
+    "note": "Independent dependency directory, pnpm content-addressed cache reuse; lifecycle scripts disabled explicitly."
+  },
+  "testGeneratedFiles": {
+    "status": "?? \"C\\357\\200\\272/\"",
+    "note": "TC-13 wrote Dex YAML and bootstrap credential under a Windows C: path interpreted as a relative WSL C directory. No tracked changes. Cleanup request rejected by automatic approval review (blocked by policy); synthetic test artifacts retained, never copied to evidence."
+  },
+  "integrity": {
+    "total": 20,
+    "passed": 10,
+    "failed": 10
+  },
+  "officialReferences": [
+    "https://github.com/dexidp/dex/blob/v2.41.1/server/oauth2.go#L322-L356",
+    "https://github.com/dexidp/dex/blob/v2.41.1/server/internal/codec.go#L8-L15"
+  ],
+  "realDatabaseTools": "WSL command -v psql/postgres/initdb returned no installed binary; no installation, containers, SSH or real runtime writes performed"
+}

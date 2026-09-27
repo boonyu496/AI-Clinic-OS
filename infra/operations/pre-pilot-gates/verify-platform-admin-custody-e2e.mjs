@@ -645,7 +645,7 @@ export function runPlatformAdminCustodySelfTest() {
       const negDexFile = `${relTempDir}/dex-neg.yaml`;
       const negCredsFile = `${relTempDir}/creds-neg.txt`;
       const initialDexContent =
-        "issuer: https://example.test/dex\nenablePasswordDB: true\nstaticClients: []\n";
+        "issuer: https://example.test/dex\nenablePasswordDB: true\nstaticClients:\n  - id: ai-clinic-doctor-web\n    public: true\n";
       writeFileSync(negDexFile, initialDexContent, "utf8");
 
       // Vector 1: Invalid UUID
@@ -678,12 +678,12 @@ export function runPlatformAdminCustodySelfTest() {
         { cwd: WORKSPACE_ROOT, encoding: "utf8" },
       );
 
-      // Vector 4: Missing compose in non-CONFIG_ONLY mode (must zero-write)
+      // Vector 4: Missing compose in non-CONFIG_ONLY mode (must isolate compose check, with valid subject)
       const resMissingCompose = spawnSync(
         "bash",
         [
           "-c",
-          `CONFIG_ONLY="false" COMPOSE_FILE="/nonexistent/compose.yml" ENV_FILE="/nonexistent/env.txt" ROOT="${relTempDir}" DEX_FILE="${negDexFile}" CREDS_OUTPUT="${negCredsFile}" bash "${normScriptPath}"`,
+          `CONFIG_ONLY="false" PLATFORM_ADMIN_SUBJECT="synthetic-valid-subject" PLATFORM_ADMIN_SUBJECT_VERIFIED="true" COMPOSE_FILE="/nonexistent/compose.yml" ENV_FILE="/nonexistent/env.txt" ROOT="${relTempDir}" DEX_FILE="${negDexFile}" CREDS_OUTPUT="${negCredsFile}" bash "${normScriptPath}"`,
         ],
         { cwd: WORKSPACE_ROOT, encoding: "utf8" },
       );
@@ -698,6 +698,16 @@ export function runPlatformAdminCustodySelfTest() {
         { cwd: WORKSPACE_ROOT, encoding: "utf8" },
       );
 
+      // Vector 6: Client mismatch in Dex staticClients
+      const resWrongClient = spawnSync(
+        "bash",
+        [
+          "-c",
+          `CLIENT_ID="unregistered-client" ROOT="${relTempDir}" DEX_FILE="${negDexFile}" CREDS_OUTPUT="${negCredsFile}" bash "${normScriptPath}"`,
+        ],
+        { cwd: WORKSPACE_ROOT, encoding: "utf8" },
+      );
+
       const negDexAfter = readFileSync(negDexFile, "utf8");
       const negCredsExisted = existsSync(negCredsFile);
 
@@ -706,7 +716,9 @@ export function runPlatformAdminCustodySelfTest() {
         resInvalidEmail.status !== 0 &&
         resInvalidIssuer.status !== 0 &&
         resMissingCompose.status !== 0 &&
+        (resMissingCompose.stderr || "").includes("Compose file") &&
         resUnverifiedSub.status !== 0 &&
+        resWrongClient.status !== 0 &&
         negDexAfter === initialDexContent &&
         !negCredsExisted;
 
@@ -714,7 +726,7 @@ export function runPlatformAdminCustodySelfTest() {
       const tmpDexFile = `${relTempDir}/dex-cfg.yaml`;
       const tmpCredsFile = `${relTempDir}/creds-cfg.txt`;
       const initialMultiDex =
-        "issuer: https://clinic.boonai.cn/dex\nenablePasswordDB: true\nstaticClients: []\nstaticPasswords:\n  - email: other-staff@clinic.com\n    userID: 00000000-0000-4000-8000-000000000002\n    hash: $2b$12$syntheticExistingHashOther\n    username: other-staff\n";
+        "issuer: https://clinic.boonai.cn/dex\nenablePasswordDB: true\nstaticClients:\n  - id: ai-clinic-doctor-web\n    public: true\nstaticPasswords:\n  - email: other-staff@clinic.com\n    userID: 00000000-0000-4000-8000-000000000002\n    hash: $2b$12$syntheticExistingHashOther\n    username: other-staff\n";
       writeFileSync(tmpDexFile, initialMultiDex, "utf8");
 
       const runConfigOnlyCmd = `CONFIG_ONLY="true" DEX_FILE="${tmpDexFile}" CREDS_OUTPUT="${tmpCredsFile}" ROOT="${relTempDir}" PLATFORM_ADMIN_EMAIL="test-admin@clinic.com" PLATFORM_ADMIN_USERNAME="test-admin" PLATFORM_ADMIN_USER_ID="00000000-0000-4000-8000-000000000099" bash "${normScriptPath}"`;

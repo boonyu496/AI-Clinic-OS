@@ -9,7 +9,7 @@
 
 ## 当前未关闭 WorkItem
 
-| ACI-0283 | AWAITING_VALIDATION | G1-01-A（IAM-PROD-01）平台管理员账号初始化、OIDC/MFA 与真实凭据托管装配脚本完成 R3-F01~F07 全量返修（14/14 自检 PASS, 20/20 合成探针 PASS, 95/95 契约与回归测试 PASS），解决 CONF-05 冲突，待第四轮独立复核；GO_LIVE_WITHHELD 严格有效。 |
+| ACI-0283 | AWAITING_VALIDATION | G1-01-A（IAM-PROD-01）平台管理员账号初始化、OIDC/MFA 与真实凭据托管装配脚本完成 R4-F01~F07 全量闭环返修（14/14 自检 PASS, 23/23 对抗探针 PASS, 46/46 递归引用 PASS, 95/95 契约回归 PASS），解决 CONF-05 冲突，待第五轮独立复核；GO_LIVE_WITHHELD 严格有效。 |
 | ACI-0282 | ACCEPTED | VR-028201 独立复核 PASS；AP-028201 项目所有者最终验收；G1-00 最终生产系统工单队列与端到端依赖图（18项子工单）编制完成；未 push、未部署；GO_LIVE_WITHHELD、GL-OBS-5DAY 严格有效。 |
 | ACI-0281 | ACCEPTED | VR-028101 独立复核 PASS；AP-028101 项目所有者最终验收；G0-02 受控政策裁决闭环，采纳 Option B 上线路径并全文批准 6 大基线冲突处置，发布 ADR-039；未 push、未部署；GO_LIVE_WITHHELD、GL-OBS-5DAY 严格有效。 |
 | ACI-0280 | ACCEPTED | VR-028008 独立复核 PASS；AP-028001 项目所有者最终验收；exact candidate `8b0fd09` 接受；57 项生产范围闭环账本（48 必交 / 9 排除，40 阻断 / 17 非阻断）静态交付闭环；未 push、未部署；GO_LIVE_WITHHELD、GL-OBS-5DAY 严格有效。 |

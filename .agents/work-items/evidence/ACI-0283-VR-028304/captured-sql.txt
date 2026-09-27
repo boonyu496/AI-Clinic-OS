@@ -1,0 +1,104 @@
+BEGIN;
+
+-- 1. Collision protection: Check if user already exists and is SUSPENDED / DEACTIVATED or has clinical qualifications
+DO $$
+DECLARE
+  existing_qual_count INT;
+  existing_status TEXT;
+  existing_issuer TEXT;
+  existing_subject TEXT;
+  collision_user_id UUID;
+BEGIN
+  -- Check ID collision with different (issuer, subject)
+  SELECT status, issuer, subject INTO existing_status, existing_issuer, existing_subject
+  FROM identity_user
+  WHERE id = :'admin_user_id'::uuid;
+
+  IF existing_status IN ('SUSPENDED', 'DEACTIVATED', 'REVOKED') THEN
+    RAISE EXCEPTION 'User % is inactive or suspended; refusal to resurrect via bootstrap', :'admin_user_id';
+  END IF;
+
+  IF existing_issuer IS NOT NULL AND (existing_issuer <> :'admin_issuer' OR existing_subject <> :'admin_subject') THEN
+    RAISE EXCEPTION 'Identity collision: user id % already bound to different (issuer, subject)', :'admin_user_id';
+  END IF;
+
+  -- Check subject collision with different user id
+  SELECT id INTO collision_user_id
+  FROM identity_user
+  WHERE issuer = :'admin_issuer' AND subject = :'admin_subject' AND id <> :'admin_user_id'::uuid;
+
+  IF collision_user_id IS NOT NULL THEN
+    RAISE EXCEPTION 'Identity collision: (issuer, subject) already bound to user %', collision_user_id;
+  END IF;
+
+  -- Check any existing active or historical clinical qualifications
+  SELECT COUNT(*) INTO existing_qual_count
+  FROM identity_qualification_projection q
+  JOIN identity_clinic_membership m ON q.membership_id = m.id
+  WHERE m.user_id = :'admin_user_id'::uuid;
+
+  IF existing_qual_count > 0 THEN
+    RAISE EXCEPTION 'User % has clinical qualifications history; PLATFORM_ADMIN cannot be assigned to clinical personnel', :'admin_user_id';
+  END IF;
+END $$;
+
+-- 2. Upsert identity_user: subject MUST BE the verified OIDC sub
+INSERT INTO identity_user (id, issuer, subject, status, identity_version)
+VALUES (:'admin_user_id'::uuid, :'admin_issuer', :'admin_subject', 'ACTIVE', 1)
+ON CONFLICT (id) DO UPDATE
+SET issuer = EXCLUDED.issuer,
+    subject = EXCLUDED.subject,
+    identity_version = identity_user.identity_version + 1
+WHERE identity_user.status = 'ACTIVE';
+
+-- 3. Upsert clinic membership (scoped to tenant and clinic)
+INSERT INTO identity_clinic_membership (id, user_id, tenant_id, clinic_id, status, membership_version)
+VALUES (:'membership_id'::uuid, :'admin_user_id'::uuid, :'tenant_id', :'clinic_id', 'ACTIVE', 1)
+ON CONFLICT (user_id, tenant_id, clinic_id) DO UPDATE
+SET status = 'ACTIVE',
+    membership_version = identity_clinic_membership.membership_version + 1;
+
+-- 4. Non-negotiable clinical safety boundary: PLATFORM_ADMIN must NOT hold physician qualifications
+UPDATE identity_qualification_projection
+SET status = 'REVOKED',
+    qualification_version = qualification_version + 1,
+    effective_until = CURRENT_TIMESTAMP
+WHERE membership_id IN (
+  SELECT id FROM identity_clinic_membership
+  WHERE user_id = :'admin_user_id'::uuid AND tenant_id = :'tenant_id' AND clinic_id = :'clinic_id'
+) AND status = 'ACTIVE';
+
+-- 5. Revoke any non-PLATFORM_ADMIN roles for this user in this scope
+UPDATE identity_role_assignment
+SET status = 'REVOKED',
+    assignment_version = assignment_version + 1,
+    effective_until = CURRENT_TIMESTAMP
+WHERE membership_id IN (
+  SELECT id FROM identity_clinic_membership
+  WHERE user_id = :'admin_user_id'::uuid AND tenant_id = :'tenant_id' AND clinic_id = :'clinic_id'
+) AND role <> 'PLATFORM_ADMIN' AND status = 'ACTIVE';
+
+-- 6. Upsert PLATFORM_ADMIN role assignment
+INSERT INTO identity_role_assignment (id, membership_id, tenant_id, clinic_id, role, status, assignment_version)
+SELECT :'role_id'::uuid, m.id, :'tenant_id', :'clinic_id', 'PLATFORM_ADMIN', 'ACTIVE', 1
+FROM identity_clinic_membership m
+WHERE m.user_id = :'admin_user_id'::uuid AND m.tenant_id = :'tenant_id' AND m.clinic_id = :'clinic_id'
+ON CONFLICT (membership_id, role) DO UPDATE
+SET status = 'ACTIVE',
+    assignment_version = identity_role_assignment.assignment_version + 1;
+
+-- 7. Mandatory audit event: fail closed if audit fails
+INSERT INTO authentication_audit_event (
+  id, tenant_id, clinic_id, event_type, actor_id, actor_role, correlation_id, resource_hash
+) VALUES (
+  :'audit_event_id'::uuid,
+  :'tenant_id',
+  :'clinic_id',
+  'PLATFORM_ADMIN_BOOTSTRAP_PROVISIONED',
+  :'admin_user_id',
+  'PLATFORM_ADMIN',
+  :'correlation_id',
+  :'resource_hash'
+);
+
+COMMIT;

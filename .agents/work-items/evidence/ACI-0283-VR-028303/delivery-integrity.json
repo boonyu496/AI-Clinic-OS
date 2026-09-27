@@ -1,0 +1,161 @@
+{
+  "classification": "REVIEW_DELIVERY_INTEGRITY_ONLY_NOT_CANDIDATE_ACCEPTANCE",
+  "checks": [
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0283-VR-028303.json",
+      "kind": "selfHash",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/ACI-0283.json",
+      "kind": "selfHash",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/evidence/ACI-0283-VR-028303/review-metadata.json",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/evidence/ACI-0283-VR-028303/check-results.json",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/evidence/ACI-0283-VR-028303/check-results.json",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/evidence/ACI-0283-VR-028303/check-results.json",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/evidence/ACI-0283-VR-028303/check-results.json",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/evidence/ACI-0283-VR-028303/check-results.json",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/evidence/ACI-0283-VR-028303/check-results.json",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/evidence/ACI-0283-VR-028303/check-results.json",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/evidence/ACI-0283-VR-028303/check-results.json",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/evidence/ACI-0283-VR-028303/check-results.json",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/evidence/ACI-0283-VR-028303/check-results.json",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/evidence/ACI-0283-VR-028303/provision-probes.json",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/evidence/ACI-0283-VR-028303/schema-results.json",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/evidence/ACI-0283-VR-028303/review-input-manifest.json",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0283-VR-028303.md",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/evidence/ACI-0283-VR-028303/check-results.json",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/evidence/ACI-0283-VR-028303/provision-probes.py",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/evidence/ACI-0283-VR-028303/provision-probes.json",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/evidence/ACI-0283-VR-028303/schema-check.py",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/evidence/ACI-0283-VR-028303/schema-results.json",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/evidence/ACI-0283-VR-028303/candidate-integrity.json",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/evidence/ACI-0283-VR-028303/review-input-manifest.json",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/evidence/ACI-0283-VR-028303/review-metadata.json",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/evidence/ACI-0283-VR-028303/run-checks.cjs",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/evidence/ACI-0283-VR-028303/integrity.cjs",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/task-requests/ACI-0283.json",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "kind": "byteReference",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0283-VR-028303.json",
+      "kind": "byteReference",
+      "pass": true
+    }
+  ],
+  "allPassed": true
+}

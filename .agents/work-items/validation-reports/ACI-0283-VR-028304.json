@@ -1,0 +1,231 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-028304",
+  "work_item_id": "ACI-0283",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "d9a123549b1b716a5596ffaa3bd7859536c8e0d0",
+  "commands": [
+    "corepack pnpm install --frozen-lockfile --ignore-scripts",
+    "corepack pnpm --config.verifyDepsBeforeRun=false test:platform-admin-custody",
+    "corepack pnpm --config.verifyDepsBeforeRun=false --filter @ai-clinic/integration test src/routes/platform-admin.test.ts src/routes/staff-identity.test.ts src/adapters/construction/identity-domain-principal-resolver.test.ts src/adapters/oidc/oidc-verified-identity-resolver.test.ts src/domain/scribe-runtime-policy.test.ts src/domain/identity-domain.test.ts src/domain/staff-identity-lifecycle.test.ts src/domain/platform-clinic-lifecycle.test.ts src/adapters/construction/production-principal-resolver-construction.test.ts src/adapters/construction/staff-identity-policy-principal-resolver.test.ts",
+    "corepack pnpm --config.verifyDepsBeforeRun=false --filter @ai-clinic/integration typecheck",
+    "corepack pnpm --config.verifyDepsBeforeRun=false exec eslint infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs",
+    "corepack pnpm --config.verifyDepsBeforeRun=false exec prettier --check package.json infra/docker/production/staff-identity-plan.md infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs .agents/work-items/ACI-0283.json .agents/work-items/agent-outputs/ACI-0283.json .agents/work-items/task-requests/ACI-0283.json",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node C:/Temp/aci0283-r4-20260927/integrity.cjs",
+    "git status --short",
+    "python3 schema-check.py (Draft202012 + format checker)",
+    "python3 provision-probes.py (23 synthetic real-shell/fake-Docker probes)",
+    "node recursive-integrity.cjs",
+    "git exact SHA/Parent/detached/changed_paths/diff --check verification"
+  ],
+  "results": [
+    {
+      "command": "corepack pnpm install --frozen-lockfile --ignore-scripts",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/review-metadata.json",
+        "integrity_sha256": "407f2437321da91aab67efe54181c5f7806f95789eeda54f28a5cafd2ad92d5a"
+      }
+    },
+    {
+      "command": "corepack pnpm --config.verifyDepsBeforeRun=false test:platform-admin-custody",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/check-results.json",
+        "integrity_sha256": "e7e11b74fda54ab3af376274edfa0bf2ba596a3191435bd4156491fcdf54fe1a"
+      }
+    },
+    {
+      "command": "corepack pnpm --config.verifyDepsBeforeRun=false --filter @ai-clinic/integration test src/routes/platform-admin.test.ts src/routes/staff-identity.test.ts src/adapters/construction/identity-domain-principal-resolver.test.ts src/adapters/oidc/oidc-verified-identity-resolver.test.ts src/domain/scribe-runtime-policy.test.ts src/domain/identity-domain.test.ts src/domain/staff-identity-lifecycle.test.ts src/domain/platform-clinic-lifecycle.test.ts src/adapters/construction/production-principal-resolver-construction.test.ts src/adapters/construction/staff-identity-policy-principal-resolver.test.ts",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/check-results.json",
+        "integrity_sha256": "e7e11b74fda54ab3af376274edfa0bf2ba596a3191435bd4156491fcdf54fe1a"
+      }
+    },
+    {
+      "command": "corepack pnpm --config.verifyDepsBeforeRun=false --filter @ai-clinic/integration typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/check-results.json",
+        "integrity_sha256": "e7e11b74fda54ab3af376274edfa0bf2ba596a3191435bd4156491fcdf54fe1a"
+      }
+    },
+    {
+      "command": "corepack pnpm --config.verifyDepsBeforeRun=false exec eslint infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/check-results.json",
+        "integrity_sha256": "e7e11b74fda54ab3af376274edfa0bf2ba596a3191435bd4156491fcdf54fe1a"
+      }
+    },
+    {
+      "command": "corepack pnpm --config.verifyDepsBeforeRun=false exec prettier --check package.json infra/docker/production/staff-identity-plan.md infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs .agents/work-items/ACI-0283.json .agents/work-items/agent-outputs/ACI-0283.json .agents/work-items/task-requests/ACI-0283.json",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/check-results.json",
+        "integrity_sha256": "e7e11b74fda54ab3af376274edfa0bf2ba596a3191435bd4156491fcdf54fe1a"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/check-results.json",
+        "integrity_sha256": "e7e11b74fda54ab3af376274edfa0bf2ba596a3191435bd4156491fcdf54fe1a"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/check-results.json",
+        "integrity_sha256": "e7e11b74fda54ab3af376274edfa0bf2ba596a3191435bd4156491fcdf54fe1a"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/check-results.json",
+        "integrity_sha256": "e7e11b74fda54ab3af376274edfa0bf2ba596a3191435bd4156491fcdf54fe1a"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-sensitive-logs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/check-results.json",
+        "integrity_sha256": "e7e11b74fda54ab3af376274edfa0bf2ba596a3191435bd4156491fcdf54fe1a"
+      }
+    },
+    {
+      "command": "node C:/Temp/aci0283-r4-20260927/integrity.cjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/check-results.json",
+        "integrity_sha256": "e7e11b74fda54ab3af376274edfa0bf2ba596a3191435bd4156491fcdf54fe1a"
+      }
+    },
+    {
+      "command": "python3 schema-check.py (Draft202012 + format checker)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/schema-results.json",
+        "integrity_sha256": "35693db3710f92152125c91e78b54a1fc5a6b21e7cacdb1371e3ffbf7516795e"
+      }
+    },
+    {
+      "command": "python3 provision-probes.py (23 synthetic real-shell/fake-Docker probes)",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/provision-probes.json",
+        "integrity_sha256": "4b23a8cadf0331d04dfff4bd71308399ca33c05dc5516a7d2397d53260c6634b"
+      }
+    },
+    {
+      "command": "node recursive-integrity.cjs",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/recursive-integrity.json",
+        "integrity_sha256": "b7081fc08a9d57f9f279a254180985a0ecc5849f410c60d3e62488a72e98c71d"
+      }
+    },
+    {
+      "command": "git exact SHA/Parent/detached/changed_paths/diff --check verification",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/review-input-manifest.json",
+        "integrity_sha256": "d587f5eb4698019797ed9d4217e945d33f5a66a52d919ee0bbb773f5bb9ce96f"
+      }
+    }
+  ],
+  "coverage": [
+    "Exact candidate d9a123549b1b716a5596ffaa3bd7859536c8e0d0 parent 8c91ea7caa14e081721ff2a0ba1944dd48320c8b; 12 changed paths recorded; isolated detached worktree, no candidate source edits.",
+    "14/14 self-tests, 95/95 targeted production-code simulated regressions, Integration tsc, ESLint/Prettier PASS.",
+    "All three complete JSON schemas, governance 4/4, direct self/byte hashes 20/20 PASS; recursive report provenance 18/42, 10 missing unique files.",
+    "23 independent stage-reachable assembly probes: 7 satisfy contract, 16 violate it; SQL template capture and official psql semantics demonstrate dollar-quoted placeholder defect without real database execution.",
+    "R4-F01 P2 provenance/attestation and R4-F02-F07 P1 runtime/security/test blockers, minimal repairs, required counterexamples and rereview criteria in Markdown."
+  ],
+  "unverified_items": [
+    "Real psql/PostgreSQL SQL execution, migrations, rollback, concurrency, audit and lost-COMMIT outcome NOT_RUN; Docker daemon unavailable and WSL PostgreSQL tools absent.",
+    "Real Dex PKCE/current TOTP/Provider/KMS/host secret custody/browser E2E/production NOT_RUN.",
+    "Full monorepo tests/build NOT_RUN: targeted 95 production-code regressions and Integration tsc completed, shell/governance only candidate changes; implementer 1456 test claim not reused as independent evidence.",
+    "ACI-0283 remains AWAITING_VALIDATION; AP-028301 not performed; G1-01-B/G1-02-A prerequisites not released.",
+    "GO_LIVE_WITHHELD/GL-OBS-5DAY preserved; no source repair, SSH, commit, merge, push or deploy.",
+    "Prior R3 synthetic untracked artifacts retained in reused worktree; no R4 synthetic credentials copied to evidence."
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0283-VR-028304.md",
+      "integrity_sha256": "6dc346dcd5823c9d007ffec1c555900df5b25fdb832eaa1a96b94362e040e215"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/check-results.json",
+      "integrity_sha256": "e7e11b74fda54ab3af376274edfa0bf2ba596a3191435bd4156491fcdf54fe1a"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/schema-check.py",
+      "integrity_sha256": "65f2138e239fe55869babcd697c6bf2804abe6355b837f9b3cd5be8c56c61d98"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/schema-results.json",
+      "integrity_sha256": "35693db3710f92152125c91e78b54a1fc5a6b21e7cacdb1371e3ffbf7516795e"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/integrity.cjs",
+      "integrity_sha256": "0df0a0372974a9d5e10e01b5ac0a5cc6b68c510f60930000372c6c56cb6bf78d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/run-checks.cjs",
+      "integrity_sha256": "a373a7f3e8bc357784db77cd33c377ffe4bad8d6b197dd5a09330025024ba5d2"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/provision-probes.py",
+      "integrity_sha256": "245355e0f61e58a5cafd615d09c6974565d6be7e932f69f433d36315b17f6190"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/provision-probes.json",
+      "integrity_sha256": "4b23a8cadf0331d04dfff4bd71308399ca33c05dc5516a7d2397d53260c6634b"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/captured-sql.txt",
+      "integrity_sha256": "8e53d1b88a5c4a493a1dd7d5e6e3b450074b4828e67c7dabca0acba5af6f1b48"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/recursive-integrity.cjs",
+      "integrity_sha256": "450d9d863cf5d0d95266844dbb38aa61b6b1ca65d407e1c7d1710fec1ede7be9"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/recursive-integrity.json",
+      "integrity_sha256": "b7081fc08a9d57f9f279a254180985a0ecc5849f410c60d3e62488a72e98c71d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/candidate-integrity.json",
+      "integrity_sha256": "394bd85ad9db9151affe3bef0f1555093898d0647ea1fbb5a7ce729dd7361277"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/review-input-manifest.json",
+      "integrity_sha256": "d587f5eb4698019797ed9d4217e945d33f5a66a52d919ee0bbb773f5bb9ce96f"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028304/review-metadata.json",
+      "integrity_sha256": "407f2437321da91aab67efe54181c5f7806f95789eeda54f28a5cafd2ad92d5a"
+    }
+  ],
+  "integrity_sha256": "c1ffac3d2b08f396e138b87e9e4cf27cd68834bbda8a398e9f24c843b3295df5"
+}
