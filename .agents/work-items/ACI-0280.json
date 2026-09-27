@@ -1,0 +1,71 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0280",
+  "title": "REL-01 / G0-01 最终生产系统逐项范围闭环账本与真实实现/验收证据差距对账",
+  "construction_phase": "GOVERNANCE",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "requirements-governance",
+  "objective": "从交付计划 §2.1/§2.2、§9/§11、已接受 ADR、所有者新增必交要求（录音转写、西药、中药、中西药合用及确定性 Safety Engine 规则）和现行工单逐条收集最终生产需求，建立机器可读（JSON）与人可审（Markdown）的双重《最终生产范围闭环账本》，对照当前代码实现、真实平台集成与验收证据逐项对账并列出全部差距。",
+  "non_goals": [
+    "不修改核心业务与临床代码",
+    "不删除或覆写现行决策策略（保留 GL-OBS-5DAY）",
+    "不使用开发 mock 冒充真实集成通过",
+    "不执行远程 git push、远程部署或修改公网端口",
+    "不直接解除 GO_LIVE_WITHHELD",
+    "实施者不得自验收",
+    "AI 不得代替人类负责人签署政策裁决"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0280.json",
+    ".agents/work-items/agent-outputs/ACI-0280.json",
+    ".agents/work-items/handoffs/ACI-0280.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/task-requests/ACI-0280.json",
+    ".agents/work-items/validation-reports/ACI-0280-VR-028001.json",
+    ".agents/work-items/validation-reports/ACI-0280-VR-028001.md",
+    ".agents/work-items/validation-reports/ACI-0280-VR-028002.json",
+    ".agents/work-items/validation-reports/ACI-0280-VR-028002.md",
+    ".agents/work-items/validation-reports/ACI-0280-VR-028003.json",
+    ".agents/work-items/validation-reports/ACI-0280-VR-028003.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.json",
+    "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md"
+  ],
+  "forbidden_actions": [
+    "禁止修改业务代码或生产数据库",
+    "禁止解除 GO_LIVE_WITHHELD 或删除 GL-OBS-5DAY",
+    "禁止在无真实证据时标记 PRODUCTION-READY 或 E2E-VERIFIED",
+    "禁止提交真实密钥、凭据或患者数据",
+    "禁止实施者自我最终验收"
+  ],
+  "acceptance_criteria": [
+    "交付机器可读 JSON 与完整人可审 Markdown 版本的《最终生产范围闭环账本》",
+    "完整覆盖交付计划 12 类 P0 能力，逐项细化至具体必交需求与边界",
+    "完整覆盖所有者新增必交项：录音转写、西药推荐、中药方剂推荐、中西药合用推荐及确定性 Safety Engine 规则",
+    "完整覆盖 ADR-001 至 ADR-038 架构与临床规则（包括 ADR-036 诊所类型、ADR-037 自拟方、ADR-038 官方基药）",
+    "完整覆盖 A11Y-01（三档字体、服务端偏好、320px 与 200% 无水平死锁、可见操作按钮）",
+    "完整覆盖交付计划 §2.2 明确排除项，标记为 EXPLICITLY_EXCLUDED 并关联决策来源，彻底闭合分母右端",
+    "对照当前实现（代码、迁移、测试、云端部署与走查记录），逐项给出真实证据等级与具体技术/环境缺口",
+    "包含当前未提交工作树资产归属对账表与基线冲突表",
+    "治理检查全绿，停在 AWAITING_VALIDATION 等待独立复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0280.json",
+    "integrity_sha256": "a5b163ed3b3f7fa6f3298c602f446e581aeeae1fe7d2290a5680a67d01a2df73"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0280.json",
+    "integrity_sha256": "1194b28a8a99ed512b68e565256810775db056d57434fe92dfe1e52bb42a2a95"
+  },
+  "integrity_sha256": "ee43da2a001f5d5d19322a2608cc6248733af619044540e3c610a8b9fc19d347"
+}

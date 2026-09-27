@@ -1,0 +1,103 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-028003",
+  "work_item_id": "ACI-0280",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "validation_mode": "STATIC_GOVERNANCE",
+  "commit_or_tree_ref": "41b93f2d94151e46d5cba5f312e54d40469480aa+untracked-ledger-json:d9b6a6ba590bf9f68a4ce89f377b81d097678202079db95d78e99f5260710fbc+ledger-md:4336b0c3b4b624692065dc68988649628947c1f98dd355bef4fd4e29770077f7",
+  "commands": [
+    "node C:/Temp/aci0280-vr028003-probe.cjs",
+    "ADR/交付计划逐项范围与证据等级内容复核",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs"
+  ],
+  "results": [
+    {
+      "command": "node C:/Temp/aci0280-vr028003-probe.cjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028003.md",
+        "integrity_sha256": "ed01ed59bf269ffaea52be28767fe1589ddb371f75cdc9ff1b0887e9a638b593"
+      }
+    },
+    {
+      "command": "ADR/交付计划逐项范围与证据等级内容复核",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028003.md",
+        "integrity_sha256": "ed01ed59bf269ffaea52be28767fe1589ddb371f75cdc9ff1b0887e9a638b593"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028003.md",
+        "integrity_sha256": "ed01ed59bf269ffaea52be28767fe1589ddb371f75cdc9ff1b0887e9a638b593"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028003.md",
+        "integrity_sha256": "ed01ed59bf269ffaea52be28767fe1589ddb371f75cdc9ff1b0887e9a638b593"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028003.md",
+        "integrity_sha256": "ed01ed59bf269ffaea52be28767fe1589ddb371f75cdc9ff1b0887e9a638b593"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-sensitive-logs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028003.md",
+        "integrity_sha256": "ed01ed59bf269ffaea52be28767fe1589ddb371f75cdc9ff1b0887e9a638b593"
+      }
+    }
+  ],
+  "coverage": [
+    "R3 51 项结构、42/9 分母、34/17 阻断计数、93 条证据路径、168 条 Markdown 链接",
+    "ADR-001 至 ADR-038 编号、来源、范围处置与必交条目内容核对",
+    "A11Y-01/02 320 CSS px、200% 与关键操作按钮范围表达",
+    "WorkItem/TaskRequest/AgentOutput 3 个根自哈希、2 个工单引用和2份账本字节哈希",
+    "所有者新增表格/拍照进货、API 预留、可选摆放位置的需求登记与当前接口静态核对"
+  ],
+  "unverified_items": [
+    "无已提交 Candidate/Parent SHA；隔离文件副本及字节哈希仅固定静态预审对象，不是正式 exact-SHA 验收",
+    "未执行业务测试、真实数据库/迁移、平台集成、Provider、浏览器/E2E、现场与灾备演练",
+    "TESTED/FIELD_VERIFIED 的历史执行及原件不由文件存在性或 owner 声明证明",
+    "共享脏工作树未切换、清理或改动业务资产；账本未修订",
+    "新增进货/位置要求待编制者纳入新版本及后续受控实现"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.json",
+      "integrity_sha256": "d9b6a6ba590bf9f68a4ce89f377b81d097678202079db95d78e99f5260710fbc"
+    },
+    {
+      "uri": "repo://docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md",
+      "integrity_sha256": "4336b0c3b4b624692065dc68988649628947c1f98dd355bef4fd4e29770077f7"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028003.md",
+      "integrity_sha256": "ed01ed59bf269ffaea52be28767fe1589ddb371f75cdc9ff1b0887e9a638b593"
+    }
+  ],
+  "integrity_sha256": "03a4d6b0da3bdf11116e8e63b415051db87a3bfc01f7cfb8061612280bc18874"
+}

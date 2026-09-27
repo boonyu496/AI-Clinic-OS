@@ -1,0 +1,49 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0280a001-2026-4280-a280-000000000001",
+  "work_item_id": "ACI-0280",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "requirements-governance",
+  "correlation_id": "0280a001-2026-4280-a280-000000000002",
+  "causation_id": "0280a001-2026-4280-a280-000000000003",
+  "risk_level": "MODERATE",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "evidence": [],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0280-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review"
+        ]
+      }
+    ]
+  },
+  "description": "登记并领取 REL-01 / G0-01 受控工单，建立最终生产系统的逐项范围账本（JSON+MD），并对照当前实现和验收证据列出客观缺口与基线冲突。",
+  "requested_actions": [
+    "收集交付计划 §2.1/§2.2、ADR-001～038 及所有者新增指令的最终生产范围全集",
+    "产出机器可读 docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.json 与人可审 docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md",
+    "对照当前代码、迁移、测试和双机运行证据逐项对账，列出 7 大核心技术/环境缺口",
+    "列出工作树未提交资产归属表与基线政策冲突表",
+    "运行治理检查脚本并停在 AWAITING_VALIDATION 等待独立复核"
+  ],
+  "forbidden_actions": [
+    "禁止修改业务代码或生产数据库",
+    "禁止删除或修改 GL-OBS-5DAY 与现行上线决策策略",
+    "禁止解除 GO_LIVE_WITHHELD",
+    "禁止虚构测试通过或未核验证据",
+    "禁止实施者自我最终验收"
+  ],
+  "integrity_sha256": "eb25b35aa5e2b8c23a9ee7be0c26f8c1af0028051d60274717c4bf1b9a693834"
+}

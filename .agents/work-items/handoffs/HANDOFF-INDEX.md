@@ -9,6 +9,7 @@
 
 ## 当前未关闭 WorkItem
 
+| ACI-0280 | AWAITING_VALIDATION | antigravity@host 完成 R4 终版返修：纠偏 ADR-024 映射（新增 SCOPE-PLAT-04 必交迁移验证）；补齐肝肾安全与弃答（SCOPE-SAFE-01/03）；落实期初应收（SCOPE-FIN-03）、HID 扫码（SCOPE-OPS-03）与待随访跨日契约（SCOPE-OPS-01）；纳入表格进货（SCOPE-DISP-08 必交）、拍照进货（SCOPE-DISP-09 必交）、API 预留（SCOPE-DISP-10）与货位摆放必交但选填（SCOPE-DISP-04）；评级诚实化（CLIN-05/A11Y-02/SEC-02/CONT-01/CONT-02/TRAIN-01 降为 UNVERIFIED，FIELD_VERIFIED 归零）；57 项分母全量闭合，待第四轮独立复核；GO_LIVE_WITHHELD。 |
 | ACI-0279 | ACCEPTED | VR-027902（cursor@host）对 exact SHA `4debdb0e` CONDITIONAL_PASS；项目所有者最终验收（AP-027901）；候选 4debdb0e 合入本地 main。§13.1-02 现场手签原件留存待办，试点保持 GO_LIVE_WITHHELD。 |
 | ACI-0278 | ACCEPTED | VR-027815 / AP-027801 仍验收已合入的 b1efd2e。未合入候选 5739a79c 的 VR-027816 为 CONDITIONAL_PASS。23:25 只读回读确认清单内镜像身份和四个文件哈希；/app/dist 另有 998 个覆盖路径未证明来源。§13.1-03 维持 UNVERIFIED_REAL_INTEGRATION / WITHHELD，真实试点保持 GO_LIVE_WITHHELD。 |
 | ACI-0277 | ACCEPTED | VR-027704 独立复核 PASS（状态逐项对齐，docs/26 与 SECTION-13-1 一致）；项目所有者正式下达最终验收（AP-027701）。真实试点保持 GO_LIVE_WITHHELD。 |

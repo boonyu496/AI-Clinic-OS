@@ -1,0 +1,2227 @@
+{
+  "schema_version": "3.0.0",
+  "ledger_id": "LEDGER-REL-01-PROD-SCOPE-V3",
+  "title": "最终生产系统逐项范围账本（全分母核验、全量ADR映射与证据对账第3版）",
+  "status": "DRAFT_UNDER_REVIEW",
+  "revision": "4.0.0",
+  "created_at": "2026-09-27T00:10:00+08:00",
+  "base_sha": "41b93f2d94151e46d5cba5f312e54d40469480aa",
+  "work_package": "REL-01 / G0-01",
+  "work_item_id": "ACI-0280",
+  "compiler_principal": "antigravity@host",
+  "validation_reports_history": [
+    {
+      "report_id": "VR-028001",
+      "principal": "cursor@host",
+      "conclusion": "FAIL"
+    },
+    {
+      "report_id": "VR-028002",
+      "principal": "copilot@host",
+      "conclusion": "FAIL / REQUEST_CHANGES"
+    },
+    {
+      "report_id": "VR-028003",
+      "principal": "codex@host",
+      "conclusion": "FAIL / REQUEST_CHANGES"
+    },
+    {
+      "report_id": "VR-028003",
+      "principal": "codex@host",
+      "conclusion": "FAIL / REQUEST_CHANGES"
+    }
+  ],
+  "summary_metrics": {
+    "total_scope_items": 57,
+    "mandatory_items": 48,
+    "explicitly_excluded_items": 9,
+    "status_breakdown": {
+      "DELIVERED": 0,
+      "IMPLEMENTED": 3,
+      "PARTIALLY_IMPLEMENTED": 38,
+      "NOT_IMPLEMENTED": 6,
+      "BLOCKED": 1,
+      "EXPLICITLY_EXCLUDED": 9
+    },
+    "evidence_level_breakdown": {
+      "INTEGRATION_VERIFIED": 0,
+      "TESTED": 33,
+      "FIELD_VERIFIED": 0,
+      "UNVERIFIED": 15,
+      "NOT_APPLICABLE": 9
+    },
+    "blocking_rehearsal_count": 39,
+    "non_blocking_rehearsal_count": 18,
+    "production_ready_items": 0,
+    "core_blockers_count": 7,
+    "adr_coverage_summary": {
+      "total_adrs": 38,
+      "mapped_mandatory": 30,
+      "mapped_mandatory_and_excluded": 1,
+      "mapped_excluded": 0,
+      "baseline_architecture": 5,
+      "superseded_development_step": 1,
+      "governance_only": 1
+    }
+  },
+  "scope_items": [
+    {
+      "item_id": "SCOPE-IAM-01",
+      "category": "身份与访问控制",
+      "subcategory": "员工邀请与登录",
+      "title": "员工邀请制开户、全员 MFA 与公开自注册禁用",
+      "requirement": "严禁员工公共自注册；平台管理员邀请首位诊所管理员，诊所管理员邀请医生/护士；全员强制启用 MFA/TOTP；停用与会话撤销服务端立即生效，禁止使用前端隐藏按钮做权限控制。",
+      "target_roles": [
+        "PLATFORM_ADMIN",
+        "CLINIC_ADMIN",
+        "DOCTOR",
+        "NURSE"
+      ],
+      "responsible_modules": [
+        "services/integration/src/auth",
+        "infra/docker/cloud-test/dex-web"
+      ],
+      "data_ownership": "Integration (Principal/Roster)",
+      "permissions_and_audit": "服务端租户/诊所鉴权，STAFF_INVITED, SESSION_REVOKED 审计落库",
+      "external_dependencies": [
+        "Dex OIDC",
+        "PostgreSQL"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        ".agents/work-items/evidence/ACI-0279-iam-mfa-scope-e2e.md",
+        "infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.mjs"
+      ],
+      "known_gaps": "端到端测试已覆盖邀请与 TOTP 验证，但真实诊所医护工作机全员 MFA 尚未实机配置，医护原件签署仍处于 WITHHELD 状态。",
+      "blocking_rehearsal": true,
+      "owner_agent": "iam-audit"
+    },
+    {
+      "item_id": "SCOPE-IAM-02",
+      "category": "身份与访问控制",
+      "subcategory": "平台管理边界",
+      "title": "平台管理、租户开通与公网安全边界",
+      "requirement": "平台管理员统一完成租户开通、诊所入驻与 ASR/LLM 第三方凭据安全托管；生产公网仅暴露反向代理 443/80 端口，严禁管理端口与内部服务公网直通。",
+      "target_roles": [
+        "PLATFORM_ADMIN"
+      ],
+      "responsible_modules": [
+        "services/integration/src/routes/platform-admin.ts",
+        "infra/docker/cloud-test"
+      ],
+      "data_ownership": "Integration (Tenant/Clinic Metadata)",
+      "permissions_and_audit": "平台超级管理员专用权限，TENANT_CREATED, PROVIDER_SECRET_UPDATED 审计落库",
+      "external_dependencies": [
+        "PostgreSQL"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+        "services/integration/src/routes/platform-admin.test.ts"
+      ],
+      "known_gaps": "docs/15 记录公网 80/443 已开放反代，但生产环境尚缺少 PLATFORM_ADMIN 独立初始化账号与生产安全凭据托管机制。",
+      "blocking_rehearsal": true,
+      "owner_agent": "iam-audit"
+    },
+    {
+      "item_id": "SCOPE-IAM-03",
+      "category": "身份与访问控制",
+      "subcategory": "两权分立",
+      "title": "处方开立与药品调剂职能硬性两权分立",
+      "requirement": "医师拥有且仅拥有开方权，调剂人员（护士/药师）拥有且仅拥有发药权；严禁同一人员对同一处方同时执行签署与调剂过账（SOLO 模式例外遵循 ADR-015 显式复核）。",
+      "target_roles": [
+        "DOCTOR",
+        "NURSE"
+      ],
+      "responsible_modules": [
+        "services/integration/src/auth/authorization-guard.ts"
+      ],
+      "data_ownership": "Integration Guard / FHIR / ERPNext",
+      "permissions_and_audit": "服务端硬编码角色互斥校验，跨角色越权强阻断并记录 SECURITY_ALERT 审计",
+      "external_dependencies": [
+        "Medplum FHIR",
+        "ERPNext"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        ".agents/work-items/evidence/ACI-0261-remaining-p0-success.md",
+        "services/integration/src/routes/authorization-guard.test.ts"
+      ],
+      "known_gaps": "两权分立逻辑已通过单元与路由防护测试，但在包含真实医护人员的端到端场景中尚未完成实机演练。",
+      "blocking_rehearsal": true,
+      "owner_agent": "clinical-core"
+    },
+    {
+      "item_id": "SCOPE-CLIN-01",
+      "category": "临床工作台与就诊闭环",
+      "subcategory": "患者身份识别",
+      "title": "患者唯一识别、同名冲突消歧与人工确认存根",
+      "requirement": "快速检索患者候选；遇同名、重号或冲突时必须返回候选列表由医护人工核对确认，严禁自动静默合并；人工确认必须生成持久化防篡改存根（Receipt）。",
+      "target_roles": [
+        "DOCTOR",
+        "NURSE"
+      ],
+      "responsible_modules": [
+        "services/integration/src/routes/patients.ts",
+        "services/integration/src/domain/patient-matching.ts"
+      ],
+      "data_ownership": "Medplum (Patient)",
+      "permissions_and_audit": "PATIENT_MATCH_CONFIRMED 存根持久化落库，包含操作人、时间、选定 ID 与候选指纹",
+      "external_dependencies": [
+        "Medplum FHIR"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "services/integration/src/routes/patients.test.ts",
+        "docs/adr/ADR-029-DURABLE-PATIENT-CONFIRMATION-RECEIPT.md"
+      ],
+      "known_gaps": "消歧算法与存根持久化已通过自动化测试，但同名患者高并发门诊场景下的人工确认流程需现场走查与真实演练。",
+      "blocking_rehearsal": true,
+      "owner_agent": "clinical-core"
+    },
+    {
+      "item_id": "SCOPE-CLIN-02",
+      "category": "临床工作台与就诊闭环",
+      "subcategory": "快速接诊",
+      "title": "快速接诊工作流与就诊记录闭环",
+      "requirement": "支持无预约直接发起快速接诊（Quick Visit），自动创建 FHIR Encounter；记录主诉、现病史与查体；支持完成接诊并推进 Encounter 状态闭环。",
+      "target_roles": [
+        "DOCTOR"
+      ],
+      "responsible_modules": [
+        "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+        "services/integration/src/routes/encounters.ts"
+      ],
+      "data_ownership": "Medplum (Encounter, Observation, Condition)",
+      "permissions_and_audit": "医生执业权限鉴权，ENCOUNTER_CREATED, ENCOUNTER_COMPLETED 审计落库",
+      "external_dependencies": [
+        "Medplum FHIR"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        ".agents/work-items/evidence/ACI-0250-browser-login-stop.md",
+        ".agents/work-items/evidence/ACI-0264-encounter-completion-success.md"
+      ],
+      "known_gaps": "快速接诊全流程在历史构建中跑通，但当前工作树包含未提交工作台代码，尚未打包为干净候选镜像进行真机复测。",
+      "blocking_rehearsal": true,
+      "owner_agent": "clinical-core"
+    },
+    {
+      "item_id": "SCOPE-CLIN-03",
+      "category": "临床工作台与就诊闭环",
+      "subcategory": "诊断确认联锁",
+      "title": "医生确诊意图捕获与未确诊安全弃答联锁",
+      "requirement": "病历中必须具备明确的医生确认诊断；当诊断未确立或处于疑似时，L4 用药推荐引擎必须强行弃答（Refuse to Guess），严禁盲目输出处方建议。",
+      "target_roles": [
+        "DOCTOR"
+      ],
+      "responsible_modules": [
+        "apps/doctor-web/src/workspace/EncounterDiagnosisPanel.tsx",
+        "services/integration/src/domain/diagnosis-code-catalog.ts"
+      ],
+      "data_ownership": "Medplum (Condition) / Integration Engine",
+      "permissions_and_audit": "DIAGNOSIS_CONFIRMED 审计，未确诊弃答事件记录 DIAGNOSIS_ABSTENTION_TRIGGERED",
+      "external_dependencies": [
+        "Medplum FHIR"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "services/integration/src/routes/medication-candidates.test.ts",
+        "docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md"
+      ],
+      "known_gaps": "未确诊弃答逻辑已单元测试，但代码中仍残留开发过渡用 synthetic-proposer，且真实确诊诊断代码库联动尚未完成。",
+      "blocking_rehearsal": true,
+      "owner_agent": "clinical-core"
+    },
+    {
+      "item_id": "SCOPE-CLIN-04",
+      "category": "临床工作台与就诊闭环",
+      "subcategory": "病历确认与补正",
+      "title": "正式病历补正追加机制（DRAFT_* → CLINICIAN_CONFIRMED → AMENDED，版本追加不覆盖）",
+      "requirement": "AI 生成病历草稿为 DRAFT_AI_GENERATED，医生显式确认为 CLINICIAN_CONFIRMED；已确认病历修改必须只能追加 AMENDED 补正版本，保留历史版本与审计痕迹，严禁原地覆盖覆写。",
+      "target_roles": [
+        "DOCTOR"
+      ],
+      "responsible_modules": [
+        "services/integration/src/routes/clinical-records.ts",
+        "services/integration/src/routes/clinical-notes.ts"
+      ],
+      "data_ownership": "Medplum (DocumentReference, Composition)",
+      "permissions_and_audit": "CLINICAL_NOTE_CONFIRMED, CLINICAL_NOTE_AMENDED 审计落库，带原版本哈希与补正版本号",
+      "external_dependencies": [
+        "Medplum FHIR"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "services/integration/src/routes/clinical-records.test.ts",
+        "services/integration/src/routes/clinical-notes.test.ts"
+      ],
+      "known_gaps": "补正追加状态机已通过接口测试，但门诊补正多版本追溯的前端界面呈现与医生签署补正流程待现场演练。",
+      "blocking_rehearsal": true,
+      "owner_agent": "clinical-core"
+    },
+    {
+      "item_id": "SCOPE-CLIN-05",
+      "category": "临床工作台与就诊闭环",
+      "subcategory": "体征与过敏史",
+      "title": "生命体征、既往病史与过敏史结构化记录与更正",
+      "requirement": "必须支持体温、血压、脉搏等生命体征及药物过敏史、既往病史的结构化录入、修改与历史版本更正，并在开方时主动联动 Safety Engine 进行硬性审查。",
+      "target_roles": [
+        "DOCTOR",
+        "NURSE"
+      ],
+      "responsible_modules": [
+        "services/integration/src/routes/clinical-records.ts",
+        "docs/adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md"
+      ],
+      "data_ownership": "Medplum (Observation, AllergyIntolerance)",
+      "permissions_and_audit": "ALLERGY_RECORDED, VITAL_SIGNS_RECORDED, ALLERGY_CORRECTED 审计落库",
+      "external_dependencies": [
+        "Medplum FHIR"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "UNVERIFIED",
+      "verified_evidence_paths": [
+        "docs/adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md",
+        "docs/adr/ADR-008-ADDENDUM-01-CORRECTION-AND-CARE-RELATIONSHIP.md"
+      ],
+      "known_gaps": "FHIR 合约与更正规范已定义，但医生工作台前端录入组件与后端生命体征存储服务待全流程贯通，无独立自动化测试覆盖，按 VRF-028003-04 实事求是降为 UNVERIFIED。",
+      "blocking_rehearsal": true,
+      "owner_agent": "clinical-core"
+    },
+    {
+      "item_id": "SCOPE-CLIN-06",
+      "category": "临床工作台与就诊闭环",
+      "subcategory": "接诊优先级边界",
+      "title": "员工侧预约与排队管理不得阻塞快速接诊",
+      "requirement": "员工侧预约与到诊排队为 P1 可选入口，绝对禁止作为创建 Encounter 的前置条件；医生随时可直接发起 Quick Visit 快速接诊。",
+      "target_roles": [
+        "CLINIC_ADMIN",
+        "DOCTOR",
+        "NURSE"
+      ],
+      "responsible_modules": [
+        "services/integration/src/routes/appointments.ts",
+        "services/integration/src/routes/encounters.ts"
+      ],
+      "data_ownership": "Medplum (Appointment, Encounter)",
+      "permissions_and_audit": "APPOINTMENT_SCHEDULED, ENCOUNTER_DIRECT_CREATED 审计落库",
+      "external_dependencies": [
+        "Medplum FHIR"
+      ],
+      "current_implementation_status": "IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "services/integration/src/routes/appointments.test.ts",
+        "services/integration/src/routes/encounters.test.ts"
+      ],
+      "known_gaps": "接口层面已验证 Direct Visit 独立性，但医生工作台在有排队患者时的抢先快速接诊体验需现场确认。",
+      "blocking_rehearsal": false,
+      "owner_agent": "clinical-core"
+    },
+    {
+      "item_id": "SCOPE-SCRIBE-01",
+      "category": "门诊环境采音与转写",
+      "subcategory": "采音控制与知情同意",
+      "title": "门诊环境采音知情同意、录音控制与 H5 扫码绑定",
+      "requirement": "门诊录音默认处于关闭状态，必须经口头/书面知情同意后显式开启；界面全程展示录音中状态；支持暂停、恢复与随时废弃；支持手机扫码 H5 绑定就诊采音。",
+      "target_roles": [
+        "DOCTOR",
+        "PATIENT"
+      ],
+      "responsible_modules": [
+        "apps/doctor-web/src/ClinicalScribeCapturePage.tsx",
+        "services/integration/src/routes/clinical-scribe-capture.ts"
+      ],
+      "data_ownership": "Integration (Capture Session / Ephemeral Buffer)",
+      "permissions_and_audit": "CONSENT_GRANTED, SCRIBE_RECORDING_STARTED, SCRIBE_DISCARDED 审计落库",
+      "external_dependencies": [
+        "PostgreSQL"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "services/integration/src/routes/clinical-scribe-capture.test.ts",
+        "docs/adr/ADR-034-REMOTE-H5-CLINICAL-SCRIBE-CAPTURE.md"
+      ],
+      "known_gaps": "移动端 H5 扫码采音卡片代码尚在未提交工作树中，尚未部署至测试机，知情同意状态机需实机走查。",
+      "blocking_rehearsal": true,
+      "owner_agent": "scribe-ai"
+    },
+    {
+      "item_id": "SCOPE-SCRIBE-02",
+      "category": "门诊环境采音与转写",
+      "subcategory": "商业 ASR 对接",
+      "title": "商业 ASR 真实云端转写与可信度对账",
+      "requirement": "对接讯飞等合规商业 ASR 接口，实现门诊语音向文字的高准确率转写，返回分词置信度与时间戳，保留不确定性标记。",
+      "target_roles": [
+        "DOCTOR"
+      ],
+      "responsible_modules": [
+        "services/integration/src/adapters/scribe/xunfei-asr-adapter.ts"
+      ],
+      "data_ownership": "Integration (Transcript Cache)",
+      "permissions_and_audit": "ASR_REQUESTED, ASR_COMPLETED 审计落库，带脱敏请求哈希与计费时长",
+      "external_dependencies": [
+        "讯飞云端 ASR API"
+      ],
+      "current_implementation_status": "BLOCKED",
+      "current_evidence_level": "UNVERIFIED",
+      "verified_evidence_paths": [
+        "services/integration/src/routes/clinical-scribe.test.ts",
+        "docs/adr/ADR-009-CLINICAL-SCRIBE-CONSENT-AND-AUDIO-LIFECYCLE.md"
+      ],
+      "known_gaps": "讯飞 ASR 在云端调用中报错 26601（应用信息/权限错误）及探测阶段见过的 26610，真实转写链路完全阻断。",
+      "blocking_rehearsal": true,
+      "owner_agent": "scribe-ai"
+    },
+    {
+      "item_id": "SCOPE-SCRIBE-03",
+      "category": "门诊环境采音与转写",
+      "subcategory": "录音数据生命周期",
+      "title": "录音及文本生命周期受控删除与 24 小时兜底",
+      "requirement": "原始录音文件在医生确认病历后立即执行安全擦除；最长保留时间不得超过 24 小时（定时任务硬兜底删除）；严禁未经许可长期持久化留存原始音频。",
+      "target_roles": [
+        "SYSTEM"
+      ],
+      "responsible_modules": [
+        "services/integration/src/jobs/audio-retention-cleanup-job.ts"
+      ],
+      "data_ownership": "Integration Local Storage / COS Bucket",
+      "permissions_and_audit": "AUDIO_PURGED 审计落库，记录删除就诊 ID、文件哈希与删除原因",
+      "external_dependencies": [
+        "PostgreSQL / File System / S3/COS"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "services/integration/src/routes/clinical-scribe.test.ts",
+        "docs/adr/ADR-009-CLINICAL-SCRIBE-CONSENT-AND-AUDIO-LIFECYCLE.md"
+      ],
+      "known_gaps": "录音到期删除调度逻辑已实现单元测试，但物理存储（如 COS/本地盘）生命周期清理与删除审计仍待双机验证。",
+      "blocking_rehearsal": true,
+      "owner_agent": "scribe-ai"
+    },
+    {
+      "item_id": "SCOPE-SCRIBE-04",
+      "category": "门诊环境采音与转写",
+      "subcategory": "转写基线标准",
+      "title": "语音转写 P0 底线为批量转写（流式转写与自动说话人分离不阻断试点边界）",
+      "requirement": "P0 门诊录音转写的最低合格底线为录音结束后的整段批量转写；实时流式低延迟转写与高精度多说话人自动分离属于增强能力，不构成阻断试点的必要条件。",
+      "target_roles": [
+        "DOCTOR"
+      ],
+      "responsible_modules": [
+        "services/integration/src/routes/clinical-scribe.ts",
+        "docs/adr/ADR-009-CLINICAL-SCRIBE-CONSENT-AND-AUDIO-LIFECYCLE.md"
+      ],
+      "data_ownership": "Integration (Transcript Buffer)",
+      "permissions_and_audit": "TRANSCRIPTION_BATCH_PROCESSED 审计落库",
+      "external_dependencies": [
+        "PostgreSQL"
+      ],
+      "current_implementation_status": "IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "docs/adr/ADR-009-CLINICAL-SCRIBE-CONSENT-AND-AUDIO-LIFECYCLE.md",
+        "services/integration/src/routes/clinical-scribe.test.ts"
+      ],
+      "known_gaps": "批量转写契约已定义，但依赖 SCOPE-SCRIBE-02 的讯飞接口阻断修复后方可端到端跑通。",
+      "blocking_rehearsal": false,
+      "owner_agent": "scribe-ai"
+    },
+    {
+      "item_id": "SCOPE-KNOW-01",
+      "category": "医学知识与候选推荐",
+      "subcategory": "西药 L4 提出器",
+      "title": "西药 L4 候选推荐与真实知识库证据追溯",
+      "requirement": "基于确诊诊断提供西药候选建议；候选必须包含证据来源、适应症依据与知识版本快照；严禁代码中残留静态假数据或 synthetic 提出器。",
+      "target_roles": [
+        "DOCTOR"
+      ],
+      "responsible_modules": [
+        "services/integration/src/adapters/medication-candidates",
+        "apps/doctor-web/src/workspace/MedicationCandidatesPanel.tsx"
+      ],
+      "data_ownership": "Knowledge Base / Integration Engine",
+      "permissions_and_audit": "MEDICATION_CANDIDATES_REQUESTED, CANDIDATE_ACCEPTED 审计落库",
+      "external_dependencies": [
+        "PostgreSQL (Knowledge Chunks)"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "services/integration/src/routes/medication-candidates.test.ts",
+        "docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md"
+      ],
+      "known_gaps": "目前代码中仍包含 synthetic-medication-candidate-proposer.ts，需替换为真实知识库检索提出器。",
+      "blocking_rehearsal": true,
+      "owner_agent": "knowledge-ai"
+    },
+    {
+      "item_id": "SCOPE-KNOW-02",
+      "category": "医学知识与候选推荐",
+      "subcategory": "中药方剂推荐",
+      "title": "中医方剂候选推荐、加减逻辑与双人会签",
+      "requirement": "所有者必交项：基于中医辨证或诊断提供经典名方候选，支持药味加减换算；所有规则必须由具备资质的临床医师与药师双人签署会签，方可发布入库生效。",
+      "target_roles": [
+        "DOCTOR",
+        "PHARMACIST"
+      ],
+      "responsible_modules": [
+        "services/integration/src/routes/knowledge-clinic-formulas.ts",
+        "docs/adr/ADR-037-CLINIC-AUTHORED-FORMULA.md"
+      ],
+      "data_ownership": "Knowledge Base (Clinic Formulas)",
+      "permissions_and_audit": "TCM_FORMULA_COSIGNED, TCM_FORMULA_APPLIED 审计落库",
+      "external_dependencies": [
+        "PostgreSQL"
+      ],
+      "current_implementation_status": "NOT_IMPLEMENTED",
+      "current_evidence_level": "UNVERIFIED",
+      "verified_evidence_paths": [
+        "services/integration/src/routes/knowledge-clinic-formulas.test.ts",
+        "docs/adr/ADR-037-CLINIC-AUTHORED-FORMULA.md"
+      ],
+      "known_gaps": "docs/31 第 10 节目前标记为可关闭，所有者要求中药必交；中医专家方剂规则包尚未经临床医师与药师双人会签。",
+      "blocking_rehearsal": true,
+      "owner_agent": "knowledge-ai"
+    },
+    {
+      "item_id": "SCOPE-KNOW-03",
+      "category": "医学知识与候选推荐",
+      "subcategory": "中西药合用禁忌",
+      "title": "中西药联合使用配伍禁忌与安全审查",
+      "requirement": "所有者必交项：当中医方剂/中成药与西药联合开立时，必须进行跨药种配伍禁忌、药代相互作用与毒副作用硬性拦截，禁止以简单弃答代替必交能力。",
+      "target_roles": [
+        "DOCTOR",
+        "PHARMACIST"
+      ],
+      "responsible_modules": [
+        "services/integration/src/domain/prescription-safety.ts",
+        "services/integration/src/routes/prescription-safety.ts"
+      ],
+      "data_ownership": "Safety Engine / Knowledge Base",
+      "permissions_and_audit": "TCM_WESTERN_INTERACTION_BLOCKED 审计落库",
+      "external_dependencies": [
+        "PostgreSQL"
+      ],
+      "current_implementation_status": "NOT_IMPLEMENTED",
+      "current_evidence_level": "UNVERIFIED",
+      "verified_evidence_paths": [
+        "services/integration/src/routes/prescription-safety.test.ts",
+        "docs/adr/ADR-011-DETERMINISTIC-SAFETY-ENGINE-AND-D04-RULE-LICENSE.md"
+      ],
+      "known_gaps": "中西药相互作用与配伍禁忌规则引擎尚未开始实现，目前仅能弃答，无法满足所有者必交要求。",
+      "blocking_rehearsal": true,
+      "owner_agent": "safety-guard"
+    },
+    {
+      "item_id": "SCOPE-KNOW-04",
+      "category": "医学知识与候选推荐",
+      "subcategory": "医学配置与基药",
+      "title": "诊所医学类型配置与国家基药目录绑定",
+      "requirement": "诊所管理员可配置诊所医学属性（西医/中医/中西医结合）；支持国家基本药物目录导入，并在开药时明确展示基药标识与医保报销属性提示。",
+      "target_roles": [
+        "CLINIC_ADMIN",
+        "DOCTOR"
+      ],
+      "responsible_modules": [
+        "services/integration/src/routes/clinic-medical-profile.ts",
+        "services/integration/src/routes/drug-catalog.ts"
+      ],
+      "data_ownership": "Integration / ERPNext Item / Knowledge Base",
+      "permissions_and_audit": "CLINIC_MEDICAL_PROFILE_UPDATED, NEDL_CATALOG_SYNCED 审计落库",
+      "external_dependencies": [
+        "Medplum FHIR",
+        "ERPNext"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "services/integration/src/routes/clinic-medical-profile.test.ts",
+        "docs/adr/ADR-038-OFFICIAL-NEDL-IDENTITY-INGEST.md"
+      ],
+      "known_gaps": "诊所医学类型软件能力与国家基药目录结构已建立，但诊所自定义药理属性映射与在架目录绑定待现场配置确认。",
+      "blocking_rehearsal": false,
+      "owner_agent": "knowledge-ai"
+    },
+    {
+      "item_id": "SCOPE-SAFE-01",
+      "category": "处方安全与签名",
+      "subcategory": "Safety Engine",
+      "title": "确定性处方安全检查引擎（过敏、禁忌、相互作用、肝肾功能不全减量、年龄/妊娠限制与缺失上下文弃答）",
+      "requirement": "处方安全检查必须由确定性结构化规则引擎执行，严禁由 LLM 提示词绕过；全面覆盖药物过敏史、配伍禁忌、相互作用、重复用药、年龄（儿童/老年）、妊娠与哺乳期用药限制；必须显式覆盖肝功能不全、肾功能不全（肌酐清除率/eGFR或肝酶指标异常）的用药禁忌与剂量折减审查；当患者必要肝肾功能上下文缺失且药品存在明确肝肾用药限制时，系统必须结构化弃答或给出阻断提示，严禁默认肝肾功能正常、严禁猜测安全剂量；医生执业权限越界与红线用药必须硬阻断。",
+      "target_roles": [
+        "DOCTOR",
+        "PHARMACIST"
+      ],
+      "responsible_modules": [
+        "services/integration/src/domain/prescription-safety.ts",
+        "services/integration/src/routes/prescription-safety.ts"
+      ],
+      "data_ownership": "Safety Engine Rule Store",
+      "permissions_and_audit": "PRESCRIPTION_SAFETY_CHECKED, SAFETY_ALERT_OVERRIDDEN 审计落库，带规则版本与阻断原因",
+      "external_dependencies": [
+        "PostgreSQL"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "services/integration/src/routes/prescription-safety.test.ts",
+        "services/integration/src/domain/prescription-safety.test.ts"
+      ],
+      "known_gaps": "过敏与禁忌规则已通过自动化路由测试，但肝功能、肾功能受损用药剂量阶梯折减规则、缺失肝肾生化指标时的结构化弃答联锁及真实复杂门诊安全套件尚未完成全量回归。",
+      "blocking_rehearsal": true,
+      "owner_agent": "safety-guard"
+    },
+    {
+      "item_id": "SCOPE-SAFE-02",
+      "category": "处方安全与签名",
+      "subcategory": "处方开立与打印",
+      "title": "显式双签名处方开立、作废与合规纸质打印",
+      "requirement": "AI 严禁代签处方；必须由医生显式确认开立并电子签署；支持打印符合卫健规范的处方笺；支持撤销/作废已开立处方，作废后保留历史追溯，严禁物理删除。",
+      "target_roles": [
+        "DOCTOR"
+      ],
+      "responsible_modules": [
+        "services/integration/src/routes/prescriptions.ts",
+        "docs/adr/ADR-013-FORMAL-PRESCRIPTION-PRINT-AND-D05-FIELD-LIST.md"
+      ],
+      "data_ownership": "Medplum (MedicationRequest)",
+      "permissions_and_audit": "PRESCRIPTION_SIGNED, PRESCRIPTION_VOIDED 审计落库",
+      "external_dependencies": [
+        "Medplum FHIR"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "services/integration/src/routes/prescriptions.test.ts",
+        "docs/adr/ADR-013-FORMAL-PRESCRIPTION-PRINT-AND-D05-FIELD-LIST.md"
+      ],
+      "known_gaps": "处方生成与显式签名逻辑已通过测试；但诊所物理打印机走查与作废重签场景仍待现场环境演练。",
+      "blocking_rehearsal": true,
+      "owner_agent": "clinical-core"
+    },
+    {
+      "item_id": "SCOPE-SAFE-03",
+      "category": "处方安全与签名",
+      "subcategory": "途径频次资质审查",
+      "title": "L4 级用药候选生成安全联锁与依据溯源（诊断未确认或肝肾状态不明绝对弃答）",
+      "requirement": "AI 用药建议仅作为临床辅助候选（L4），严禁自动代签或转正；每条候选用药必须附带循证依据来源快照与置信度；当门诊诊断未由医生确立，或患者必要肝肾功能上下文缺失且拟开具药品存在肝肾禁忌/需减量时，推荐引擎必须执行结构化弃答（Refuse to Guess）；医生针对建议执行 ACCEPTED, MODIFIED, REJECTED, IGNORED 处置，处置动作全量审计留痕。",
+      "target_roles": [
+        "DOCTOR",
+        "PHARMACIST"
+      ],
+      "responsible_modules": [
+        "services/integration/src/routes/prescription-safety.ts",
+        "docs/adr/ADR-011-DETERMINISTIC-SAFETY-ENGINE-AND-D04-RULE-LICENSE.md"
+      ],
+      "data_ownership": "Safety Engine",
+      "permissions_and_audit": "PRESCRIPTION_ROUTE_FREQUENCY_CHECKED, QUALIFICATION_BLOCK 审计落库",
+      "external_dependencies": [
+        "PostgreSQL"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "services/integration/src/routes/prescription-safety.test.ts",
+        "docs/adr/ADR-011-DETERMINISTIC-SAFETY-ENGINE-AND-D04-RULE-LICENSE.md"
+      ],
+      "known_gaps": "诊断未确认弃答逻辑已单元测试，但代码中仍保留 synthetic-proposer 过渡实现，且肝肾状态不明时的绝对弃答联锁及真实临床证据库深度集成尚未完成。",
+      "blocking_rehearsal": true,
+      "owner_agent": "safety-guard"
+    },
+    {
+      "item_id": "SCOPE-SAFE-04",
+      "category": "处方安全与签名",
+      "subcategory": "安全开关约束",
+      "title": "功能开关严禁关闭核心安全底线（宪法强制约束）",
+      "requirement": "宪法硬性约束：Feature Flags 严禁关闭医师签方确认、临床审计、人工患者匹配确认、Safety Engine 核心规则拦截、租户隔离与已过账凭证不可变性。",
+      "target_roles": [
+        "SYSTEM",
+        "PLATFORM_ADMIN"
+      ],
+      "responsible_modules": [
+        "services/integration/src/routes/authorization-guard.ts",
+        "services/integration/src/routes/prescription-safety.ts"
+      ],
+      "data_ownership": "Integration Guard Engine",
+      "permissions_and_audit": "CRITICAL_SECURITY_BOUNDARY_ENFORCED 审计硬编码生效",
+      "external_dependencies": [
+        "PostgreSQL"
+      ],
+      "current_implementation_status": "IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "services/integration/src/routes/authorization-guard.test.ts",
+        "services/integration/src/routes/prescription-safety.test.ts"
+      ],
+      "known_gaps": "核心安全拦截在代码中无开关直接绕过，但系统需在最终候选镜像中进行配置防篡改复测。",
+      "blocking_rehearsal": false,
+      "owner_agent": "safety-guard"
+    },
+    {
+      "item_id": "SCOPE-DISP-01",
+      "category": "药品进销存与调剂过账",
+      "subcategory": "临床与进销存映射",
+      "title": "临床药品与 ERPNext 进销存物料精确映射",
+      "requirement": "建立 Medplum Medication / Drug 与 ERPNext Item 之间精确的一对一绑定，包含剂型、规格、包装单位换算（如片/盒/瓶）与税率配置。",
+      "target_roles": [
+        "CLINIC_ADMIN",
+        "PHARMACIST"
+      ],
+      "responsible_modules": [
+        "services/integration/src/routes/clinical-drug-erp-mapping.ts",
+        "docs/adr/ADR-032-CLINICAL-DRUG-ERP-ITEM-MAPPING.md"
+      ],
+      "data_ownership": "Integration Mapping Table / ERPNext Item",
+      "permissions_and_audit": "DRUG_MAPPING_CREATED, DRUG_MAPPING_UPDATED 审计落库",
+      "external_dependencies": [
+        "Medplum FHIR",
+        "ERPNext"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "services/integration/src/routes/clinical-drug-erp-mapping.test.ts",
+        "docs/adr/ADR-032-CLINICAL-DRUG-ERP-ITEM-MAPPING.md"
+      ],
+      "known_gaps": "映射机制已验证，但诊所全部在架药品尚未全部完成真实物料编码对照与双向映射绑定。",
+      "blocking_rehearsal": false,
+      "owner_agent": "dispense-erp"
+    },
+    {
+      "item_id": "SCOPE-DISP-02",
+      "category": "药品进销存与调剂过账",
+      "subcategory": "批次与效期管控",
+      "title": "药品批次 FEFO 推荐、有效期拦截与负库存硬阻断",
+      "requirement": "出库调剂遵循先到期先出（FEFO）推荐；过期药品绝对禁止调剂；严禁产生负库存，库存不足时硬性阻断过账，绝不可绕过进销存账本。",
+      "target_roles": [
+        "PHARMACIST",
+        "NURSE"
+      ],
+      "responsible_modules": [
+        "services/integration/src/routes/stock-posting.ts",
+        "services/integration/src/routes/inventory-batches.ts"
+      ],
+      "data_ownership": "ERPNext (Stock Ledger / Batch)",
+      "permissions_and_audit": "FEFO_BATCH_ALLOCATED, NEGATIVE_STOCK_BLOCKED 审计落库",
+      "external_dependencies": [
+        "ERPNext"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "services/integration/src/routes/stock-posting.test.ts",
+        "services/integration/src/routes/inventory-batches.test.ts"
+      ],
+      "known_gaps": "FEFO 批次推荐及过账接口已测试；过期药品阻断与负库存硬拦截仍待在 ERPNext 实机环境进行演练复测。",
+      "blocking_rehearsal": true,
+      "owner_agent": "dispense-erp"
+    },
+    {
+      "item_id": "SCOPE-DISP-03",
+      "category": "药品进销存与调剂过账",
+      "subcategory": "发药核对与过账",
+      "title": "调剂双人复核（或 SOLO 医生确认）与发药过账",
+      "requirement": "发药必须经过实物核对；多人模式由护士/药师复核确认，SOLO 模式由医生执行二次确认弹窗；确认后调用 ERPNext 产生正式 Stock Entry 扣减库存。",
+      "target_roles": [
+        "NURSE",
+        "PHARMACIST",
+        "DOCTOR"
+      ],
+      "responsible_modules": [
+        "services/integration/src/routes/dispensing.ts",
+        "docs/adr/ADR-015-DISPENSE-VERIFICATION-AND-SOLO-NURSE-SECOND-CHECK.md"
+      ],
+      "data_ownership": "Medplum (MedicationDispense) / ERPNext (Stock Entry)",
+      "permissions_and_audit": "MEDICATION_DISPENSED 审计落库，包含调剂人、核对人、批次、实发数量",
+      "external_dependencies": [
+        "Medplum FHIR",
+        "ERPNext"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "UNVERIFIED",
+      "verified_evidence_paths": [
+        "services/integration/src/routes/dispensing.test.ts",
+        "docs/adr/ADR-015-DISPENSE-VERIFICATION-AND-SOLO-NURSE-SECOND-CHECK.md"
+      ],
+      "known_gaps": "对应 ACI-0278 材料在 VR-027817 报告中保持 sourceVerification=UNVERIFIED，拒绝认定为当前真实集成已验证。",
+      "blocking_rehearsal": true,
+      "owner_agent": "dispense-erp"
+    },
+    {
+      "item_id": "SCOPE-DISP-04",
+      "category": "药品进销存与调剂过账",
+      "subcategory": "进销存日常维护",
+      "title": "药品货位与摆放位置管理（必交功能且位置为选填项，未登记不阻断进销存与调剂）",
+      "requirement": "系统必须提供药品货位/摆放位置的查看、登记、修改与移位功能；位置登记明确为选填项：未登记货位时在界面与单据上清晰展示“未登记位置”，绝不阻断药品采购进货、库存查询、日常盘点、FEFO 推荐与处方调剂发药；后补登记或变更摆放位置不得变更实际库存数量与批次效期；货位摆放仅用于诊所物理定位引导，严禁替代或削弱 ERPNext 核心仓库（Warehouse）、公司（Company）、租户（Tenant）与诊所（Clinic）的强隔离门禁。",
+      "target_roles": [
+        "CLINIC_ADMIN",
+        "PHARMACIST"
+      ],
+      "responsible_modules": [
+        "services/integration/src/domain/inventory-batch-read-model.ts",
+        "apps/doctor-web/src/pages/DrugCatalogPage.tsx"
+      ],
+      "data_ownership": "ERPNext (Stock Entry, Purchase Receipt, Stock Reconciliation)",
+      "permissions_and_audit": "STOCK_PURCHASE_RECEIPT, STOCK_RECONCILED 审计落库",
+      "external_dependencies": [
+        "ERPNext"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "services/integration/src/domain/inventory-batch-read-model.ts",
+        "services/integration/src/routes/inventory-batches.test.ts"
+      ],
+      "known_gaps": "后端库存读模型已支持 locationCode 为空/未登记，但前端工作台摆放位置的查看、登记、修改组件及与进货/发药流程的完整端到端贯通尚未完成。",
+      "blocking_rehearsal": false,
+      "owner_agent": "dispense-erp"
+    },
+    {
+      "item_id": "SCOPE-DISP-05",
+      "category": "药品进销存与调剂过账",
+      "subcategory": "部分发药与退药",
+      "title": "部分发药、退药返库、调剂撤销与补偿事务状态机",
+      "requirement": "支持患者缺药部分调剂、发药后合规退药入库、调剂错误撤销、同品换批次调剂及 ERPNext 凭单回滚与补偿事务。",
+      "target_roles": [
+        "PHARMACIST",
+        "NURSE"
+      ],
+      "responsible_modules": [
+        "docs/adr/ADR-016-STOCK-POSTING-AND-ERP-FHIR-IDEMPOTENT-SEAM.md",
+        "services/integration/src/domain/stock-posting.ts"
+      ],
+      "data_ownership": "ERPNext / Medplum",
+      "permissions_and_audit": "STOCK_RETURNED, DISPENSE_CANCELLED 审计落库",
+      "external_dependencies": [
+        "ERPNext",
+        "Medplum FHIR"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "docs/adr/ADR-016-STOCK-POSTING-AND-ERP-FHIR-IDEMPOTENT-SEAM.md",
+        "services/integration/src/domain/stock-posting.test.ts"
+      ],
+      "known_gaps": "补偿与回滚状态机模型已建立，但部分发药拆单过账与退药原路返库在真实 ERPNext 实例中待专项演练。",
+      "blocking_rehearsal": true,
+      "owner_agent": "dispense-erp"
+    },
+    {
+      "item_id": "SCOPE-DISP-06",
+      "category": "药品进销存与调剂过账",
+      "subcategory": "药袋标签打印",
+      "title": "发药药袋标签打印与许可用药说明书匹配",
+      "requirement": "调剂完成后必须支持打印包含患者姓名、药品名、规格、用法用量、频次及日期的药袋标签，并能检索调取受许可的官方药品说明书。",
+      "target_roles": [
+        "PHARMACIST",
+        "NURSE"
+      ],
+      "responsible_modules": [
+        "docs/adr/ADR-017-DISPENSE-LABEL-PRINT-AND-LICENSED-LEAFLET.md",
+        "services/integration/src/routes/dispense-labels.ts"
+      ],
+      "data_ownership": "Medplum (DocumentReference) / Print Adapter",
+      "permissions_and_audit": "DISPENSE_LABEL_PRINTED 审计落库",
+      "external_dependencies": [
+        "PostgreSQL"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "docs/adr/ADR-017-DISPENSE-LABEL-PRINT-AND-LICENSED-LEAFLET.md",
+        "services/integration/src/routes/dispense-labels.test.ts"
+      ],
+      "known_gaps": "药袋标签渲染与官方说明书接口测试已通过，但便携标签热敏打印机实物走查与现场打印排版待演练。",
+      "blocking_rehearsal": true,
+      "owner_agent": "dispense-erp"
+    },
+    {
+      "item_id": "SCOPE-DISP-07",
+      "category": "药品进销存与调剂过账",
+      "subcategory": "召回批次阻断",
+      "title": "药品召回与质量隔离批次硬阻断",
+      "requirement": "凡被国家药监通报或诊所设为“召回/隔离”状态的药品批次，系统必须在处方开立及发药环节实施 100% 确定性硬阻断，严禁过账。",
+      "target_roles": [
+        "CLINIC_ADMIN",
+        "PHARMACIST",
+        "DOCTOR"
+      ],
+      "responsible_modules": [
+        "services/integration/src/routes/inventory-batches.ts",
+        "docs/adr/ADR-014-ERP-BATCH-FEFO-AND-ITEM-SCOPED-UNIT-CONVERSION.md"
+      ],
+      "data_ownership": "ERPNext Batch / Integration Safety Guard",
+      "permissions_and_audit": "RECALLED_BATCH_BLOCKED 审计落库",
+      "external_dependencies": [
+        "ERPNext"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "services/integration/src/routes/inventory-batches.test.ts",
+        "docs/adr/ADR-014-ERP-BATCH-FEFO-AND-ITEM-SCOPED-UNIT-CONVERSION.md"
+      ],
+      "known_gaps": "批次状态检查接口已具备，但召回批次从 ERPNext 标记同步至处方拦截前置校验的全链路演练待完成。",
+      "blocking_rehearsal": true,
+      "owner_agent": "dispense-erp"
+    },
+    {
+      "item_id": "SCOPE-DISP-08",
+      "category": "药品进销存与调剂闭环",
+      "subcategory": "表格进货导入",
+      "title": "药品采购进货表格批量导入与防重校验",
+      "requirement": "支持通过 Excel/CSV 等表格批量导入药品采购进货清单；提供导入前数据预览、药品品名/规格与 ERPNext Item 显式匹配、批号、有效期、采购数量、采购单价及单位换算严格校验；经仓管/医护人员核对确认后，原子调用 ERPNext Purchase Receipt 接口生成标准收货单，严禁直接篡改库存余额；具备基于文件哈希或批次流水号的防重复导入校验，错误行必须明确标出原因并支持局部重传；支持进货时填写或留空摆放位置。",
+      "target_roles": [
+        "CLINIC_ADMIN",
+        "NURSE"
+      ],
+      "responsible_modules": [
+        "services/integration/src/domain/inventory-batch-read-model.ts",
+        "apps/doctor-web/src/pages/DrugCatalogPage.tsx"
+      ],
+      "data_ownership": "ERPNext / Marley (Purchase Receipt, Stock Ledger Entry)",
+      "permissions_and_audit": "诊所管理员/库管权限，PURCHASE_RECEIPT_IMPORTED 审计落库",
+      "external_dependencies": [
+        "ERPNext",
+        "PostgreSQL"
+      ],
+      "current_implementation_status": "NOT_IMPLEMENTED",
+      "current_evidence_level": "UNVERIFIED",
+      "verified_evidence_paths": [
+        "apps/doctor-web/src/pages/DrugCatalogPage.tsx",
+        "services/integration/src/domain/inventory-batch-read-model.ts"
+      ],
+      "known_gaps": "表格解析、预览匹配与 ERPNext Purchase Receipt 事务调用链路待开发，防重复导入与错误行提示界面尚未实现。",
+      "blocking_rehearsal": true,
+      "owner_agent": "inventory-core"
+    },
+    {
+      "item_id": "SCOPE-DISP-09",
+      "category": "药品进销存与调剂闭环",
+      "subcategory": "拍照进货导入",
+      "title": "药品进货拍照识别草稿提取、人工确认纠正与受控过账",
+      "requirement": "支持对药品采购随货单或药品外包装拍照上传，通过 OCR/多模态能力识别提取品名、规格、批号、生产日期、有效期与数量，生成待核对入库草稿；必须完整保留识别置信度并显著高亮不确定字段，严禁在识别模糊或映射不确定时自动入库过账；必须经人工核验、手工补正并确认后，走与表格导入相同的标准 ERP 采购收货事务；凭单照片遵循受控隐私与暂存自动清理规范；支持进货时填写或留空摆放位置。",
+      "target_roles": [
+        "CLINIC_ADMIN",
+        "NURSE"
+      ],
+      "responsible_modules": [
+        "apps/doctor-web/src/pages/DrugCatalogPage.tsx",
+        "docs/05-INTEGRATION-CONTRACT.md"
+      ],
+      "data_ownership": "Integration / ERPNext",
+      "permissions_and_audit": "诊所管理员/库管权限，PURCHASE_RECEIPT_OCR_CONFIRMED 审计落库",
+      "external_dependencies": [
+        "OCR Adapter",
+        "ERPNext"
+      ],
+      "current_implementation_status": "NOT_IMPLEMENTED",
+      "current_evidence_level": "UNVERIFIED",
+      "verified_evidence_paths": [
+        "apps/doctor-web/src/pages/DrugCatalogPage.tsx",
+        "docs/05-INTEGRATION-CONTRACT.md"
+      ],
+      "known_gaps": "拍照凭单 OCR 识别适配、草稿展示纠正界面及入库过账事务尚未实现，处于待开发状态。",
+      "blocking_rehearsal": true,
+      "owner_agent": "inventory-core"
+    },
+    {
+      "item_id": "SCOPE-DISP-10",
+      "category": "药品进销存与调剂闭环",
+      "subcategory": "外部进货接口预留",
+      "title": "药品进货第三方 API 自动化对接接口预留与安全边界（所有者后续预留）",
+      "requirement": "系统在集成层与数据契约层面定义第三方医药供应链与商业 ERP 自动化进货 API 标准数据契约与适配层规范；明确本能力在 P0 阶段为仅后续预留架构边界，不开放生产特权连接与对外直接写入端口；保持接口定义桩与计划状态登记，严禁未经认证的外部系统直写库存；演练与上线不以第三方系统实时联通为前置。",
+      "target_roles": [
+        "PLATFORM_ADMIN",
+        "CLINIC_ADMIN"
+      ],
+      "responsible_modules": [
+        "docs/05-INTEGRATION-CONTRACT.md",
+        "services/integration/src/domain/inventory-batch-read-model.ts"
+      ],
+      "data_ownership": "Integration Contract / ERPNext",
+      "permissions_and_audit": "仅预留契约规范，生产严禁开放未经双向鉴权的外写通道",
+      "external_dependencies": [
+        "ERPNext"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "UNVERIFIED",
+      "verified_evidence_paths": [
+        "docs/05-INTEGRATION-CONTRACT.md",
+        "services/integration/src/domain/inventory-batch-read-model.ts"
+      ],
+      "known_gaps": "集成契约已规划外部供应链入库模型，但生产自动化对接接口为后续预留，当前版本不接入外部生产 API，评级为 UNVERIFIED。",
+      "blocking_rehearsal": false,
+      "owner_agent": "inventory-core"
+    },
+    {
+      "item_id": "SCOPE-FIN-01",
+      "category": "费用记账、支付结果与对账",
+      "subcategory": "门诊收费与欠款",
+      "title": "门诊收费、全额/部分付款、欠款管理与资金安全",
+      "requirement": "依据处方与诊疗项目生成门诊收费单；支持全额付款、部分付款与记账欠款；支持退款与作废凭证；严格使用整数分/高精度小数，禁止二进制浮点运算。",
+      "target_roles": [
+        "CASHIER",
+        "NURSE",
+        "DOCTOR"
+      ],
+      "responsible_modules": [
+        "services/integration/src/routes/billing.ts",
+        "docs/adr/ADR-018-BILLING-CHARGE-PAYMENT-AND-ITEM-PRICE.md"
+      ],
+      "data_ownership": "ERPNext (Sales Invoice, Payment Entry)",
+      "permissions_and_audit": "PAYMENT_RECORDED, REFUND_ISSUED 审计落库，带支付方式与操作人",
+      "external_dependencies": [
+        "ERPNext"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "services/integration/src/routes/billing.test.ts",
+        "docs/adr/ADR-018-BILLING-CHARGE-PAYMENT-AND-ITEM-PRICE.md"
+      ],
+      "known_gaps": "全额与部分付款记账已实现且禁止浮点运算，但多笔部分付款拆分演练与欠款催收对账尚未完成。",
+      "blocking_rehearsal": true,
+      "owner_agent": "finance-erp"
+    },
+    {
+      "item_id": "SCOPE-FIN-02",
+      "category": "费用记账、支付结果与对账",
+      "subcategory": "支出与时区日结",
+      "title": "门诊日常支出登记与时区日结对账单",
+      "requirement": "支持诊所零星运营费用登记；每日门诊结束生成时区感知（Asia/Shanghai）日结单，汇总应收、实收、退款、支出与欠款差额。",
+      "target_roles": [
+        "CASHIER",
+        "CLINIC_ADMIN"
+      ],
+      "responsible_modules": [
+        "services/integration/src/routes/billing.ts",
+        "docs/adr/ADR-019-VOID-REFUND-REVERSAL-AND-DAILY-CLOSE.md"
+      ],
+      "data_ownership": "ERPNext (Expense Entry, Journal Entry, Daily Close)",
+      "permissions_and_audit": "DAILY_CLOSE_GENERATED 审计落库，包含结账时间范围与各科目金额汇总",
+      "external_dependencies": [
+        "ERPNext"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "services/integration/src/routes/billing.test.ts",
+        "docs/adr/ADR-019-VOID-REFUND-REVERSAL-AND-DAILY-CLOSE.md"
+      ],
+      "known_gaps": "日结单生成与支出记录已支持，但跨日界时间戳边界与钱箱现金盘点差异处理需现场演练。",
+      "blocking_rehearsal": false,
+      "owner_agent": "finance-erp"
+    },
+    {
+      "item_id": "SCOPE-FIN-03",
+      "category": "财务收费与日结清算",
+      "subcategory": "期初应收导入",
+      "title": "外部期初应收（Opening AR）受控导入、租户诊所幂等与手工核销（ADR-021）",
+      "requirement": "支持诊所开业初期从外部历史系统迁移的历史期初应收账款（Opening AR）受控导入；必须以 sourceSystem + sourceId 为全局业务唯一键，实施严格的租户与诊所级幂等防重约束，严禁重复导入或跨诊所窜账；期初应收在数据模型与展示上严格区别于常规门诊基于 Item Price 的收费单；支持后续由财务人员进行手工核销、收款对账或坏账结清；严禁无凭证静默调整财务账面事实。",
+      "target_roles": [
+        "CLINIC_ADMIN"
+      ],
+      "responsible_modules": [
+        "docs/adr/ADR-021-DEVICE-AGNOSTIC-PRINT-SCAN-AND-OPENING-AR.md",
+        "services/integration/src/routes/billing.ts"
+      ],
+      "data_ownership": "ERPNext / Marley (Accounts Receivable / Opening Invoices)",
+      "permissions_and_audit": "诊所管理员/财务权限，OPENING_AR_IMPORTED, OPENING_AR_SETTLED 审计落库",
+      "external_dependencies": [
+        "ERPNext",
+        "PostgreSQL"
+      ],
+      "current_implementation_status": "NOT_IMPLEMENTED",
+      "current_evidence_level": "UNVERIFIED",
+      "verified_evidence_paths": [
+        "docs/adr/ADR-021-DEVICE-AGNOSTIC-PRINT-SCAN-AND-OPENING-AR.md",
+        "services/integration/src/routes/billing.ts"
+      ],
+      "known_gaps": "ADR-021 已定义期初应收规范，但期初数据导入工具、幂等唯一性校验与手工核销界面尚未实现，目前禁止任何非授权历史数据写入。",
+      "blocking_rehearsal": true,
+      "owner_agent": "finance-billing"
+    },
+    {
+      "item_id": "SCOPE-OPS-01",
+      "category": "运行看板与投影",
+      "subcategory": "今日待办看板",
+      "title": "诊所今日看板、医护工作台日常运营与待随访跨日只读投影",
+      "requirement": "提供诊所今日运营综合看板，展示当日接诊量、待就诊、待调剂、待结算实时统计；必须包含待随访（FOLLOW_UP）与异常处理（EXCEPTION）跨日待办任务的只读投影契约（遵循 ADR-020），严格按 tenant_id / clinic_id / practitioner 过滤，确保历史跨日待随访患者不遗漏且不混淆为当日新增就诊。",
+      "target_roles": [
+        "DOCTOR",
+        "NURSE",
+        "CLINIC_ADMIN"
+      ],
+      "responsible_modules": [
+        "services/integration/src/routes/today-board.ts",
+        "docs/adr/ADR-020-TODAY-TASK-BOARD-PROJECTION.md"
+      ],
+      "data_ownership": "Integration Read Model (Projection)",
+      "permissions_and_audit": "TODAY_BOARD_VIEWED 审计，只读投影无状态写冲突",
+      "external_dependencies": [
+        "Medplum FHIR",
+        "ERPNext",
+        "PostgreSQL"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "services/integration/src/routes/today-board.test.ts",
+        "docs/adr/ADR-020-TODAY-TASK-BOARD-PROJECTION.md"
+      ],
+      "known_gaps": "今日看板核心聚合路由已测试，但待随访（FOLLOW_UP）跨日任务只读投影的数据联动与前端过滤组件尚未完全对齐。",
+      "blocking_rehearsal": false,
+      "owner_agent": "platform-ops"
+    },
+    {
+      "item_id": "SCOPE-OPS-02",
+      "category": "运行看板与投影",
+      "subcategory": "运维告警目录",
+      "title": "生产运维实时告警目录、脱敏通知与值守升级",
+      "requirement": "覆盖服务崩溃、磁盘水位>85%、数据库连接池耗尽、ERP 认证失效、ASR 连续失败及安全审计写入失败的监控告警目录与值守通知机制。",
+      "target_roles": [
+        "PLATFORM_ADMIN",
+        "CLINIC_ADMIN"
+      ],
+      "responsible_modules": [
+        "docs/21-OPS-ALERTING.md",
+        "services/integration/src/observability/operational-logger.ts"
+      ],
+      "data_ownership": "Integration Observability Engine",
+      "permissions_and_audit": "OPS_ALERT_RAISED 审计落库，通知日志严格脱敏",
+      "external_dependencies": [
+        "PostgreSQL"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "docs/21-OPS-ALERTING.md",
+        "services/integration/src/observability/operational-logger.test.ts"
+      ],
+      "known_gaps": "告警目录与脱敏日志已规范化，但生产告警探针与 webhook 通知通道实机联动待完成配置与演练。",
+      "blocking_rehearsal": true,
+      "owner_agent": "platform-ops"
+    },
+    {
+      "item_id": "SCOPE-OPS-03",
+      "category": "门诊运营与硬件交互",
+      "subcategory": "扫码枪与打印适配",
+      "title": "USB/HID 硬件扫码输入适配、多条码候选人工确认与外设打印重试（ADR-021）",
+      "requirement": "支持通用 USB/HID 硬件条码扫码枪无驱动即插即用输入（药品条码、处方条码）；扫码后遇多条码匹配或未知条码时，必须弹出候选列表由医护人员人工核对确认，严禁扫码后直接静默触发扣减库存或收费扣款；支持热敏小票与处方笺本地打印驱动适配，具备打印机缺纸/离线失败重试机制与降级人工纸质单据提示。",
+      "target_roles": [
+        "DOCTOR",
+        "NURSE"
+      ],
+      "responsible_modules": [
+        "docs/adr/ADR-021-DEVICE-AGNOSTIC-PRINT-SCAN-AND-OPENING-AR.md",
+        "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx"
+      ],
+      "data_ownership": "Frontend UI State / Peripheral Adapter",
+      "permissions_and_audit": "医护终端权限，HARDWARE_SCAN_CONFIRMED, PRINT_RETRY_TRIGGERED 记录",
+      "external_dependencies": [
+        "USB/HID Barcode Scanner",
+        "ESC/POS Printer"
+      ],
+      "current_implementation_status": "NOT_IMPLEMENTED",
+      "current_evidence_level": "UNVERIFIED",
+      "verified_evidence_paths": [
+        "docs/adr/ADR-021-DEVICE-AGNOSTIC-PRINT-SCAN-AND-OPENING-AR.md",
+        "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx"
+      ],
+      "known_gaps": "ADR-021 已规划扫码枪监听与打印重试机制，但前端统一扫码事件拦截器、多候选消歧弹窗及打印失败状态机尚未实现。",
+      "blocking_rehearsal": true,
+      "owner_agent": "clinical-core"
+    },
+    {
+      "item_id": "SCOPE-A11Y-01",
+      "category": "无障碍与工作流可用性",
+      "subcategory": "字体档位调节与跨设备同步",
+      "title": "诊所高辨识度无障碍视觉设计、三档字体档位调节与服务端偏好同步",
+      "requirement": "严格遵循设计系统规范；提供标准（Standard）、大号（Large）、特大（Extra Large）三档字体调节；偏好持久化保存在服务端，跨设备自动同步生效；保证文本在放大后不发生布局撕裂与重叠。",
+      "target_roles": [
+        "ALL"
+      ],
+      "responsible_modules": [
+        "packages/design-tokens/tokens.css",
+        "services/integration/src/routes/display-preferences.ts"
+      ],
+      "data_ownership": "Integration (User Preferences)",
+      "permissions_and_audit": "USER_PREFERENCE_UPDATED 审计落库",
+      "external_dependencies": [
+        "PostgreSQL"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "packages/design-tokens/tokens.css",
+        "services/integration/src/routes/display-preferences.test.ts"
+      ],
+      "known_gaps": "设计令牌与用户偏好持久化接口已完成测试，但登录页字体调节入口尚未单独适配，大字体下工作台右侧面板展开时的视觉自适应与无遮挡布局待实机走查。",
+      "blocking_rehearsal": true,
+      "owner_agent": "ui-a11y"
+    },
+    {
+      "item_id": "SCOPE-A11Y-02",
+      "category": "无障碍与工作流可用性",
+      "subcategory": "窄视口与缩放死锁防范",
+      "title": "窄视口（320 CSS px）、200% 缩放无水平死锁、触控热区与关键操作按钮可见性保障",
+      "requirement": "界面必须适配 320 CSS px 窄视口宽度与浏览器 200% 缩放比例，严禁发生关键内容被遮挡或无法操作的水平滚动死锁；接诊保存、处方签署、门诊收费、调剂发药等核心临床操作按钮在窄视口与高缩放比例下必须始终可见且处于可达操作区；交互热区满足 44×44px 触控要求，核心工作流支持全键盘焦点切换与快捷键。",
+      "target_roles": [
+        "DOCTOR",
+        "NURSE",
+        "CASHIER"
+      ],
+      "responsible_modules": [
+        "packages/design-tokens/tokens.css",
+        "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx"
+      ],
+      "data_ownership": "Doctor Web UI Layer",
+      "permissions_and_audit": "无服务端独立状态",
+      "external_dependencies": [],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "UNVERIFIED",
+      "verified_evidence_paths": [
+        "packages/design-tokens/tokens.css",
+        "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx"
+      ],
+      "known_gaps": "CSS 断点与流式容器已具备，但 320px 真实移动端视口、200% 浏览器缩放下的保存/签方/发药/收费按钮可见性、无重叠横向滚动尚未完成自动化视觉截图与人工走查验收，按 VRF-028003-04 降为 UNVERIFIED。",
+      "blocking_rehearsal": true,
+      "owner_agent": "ui-a11y"
+    },
+    {
+      "item_id": "SCOPE-PLAT-01",
+      "category": "部署与不可变构建",
+      "subcategory": "双机容器架构",
+      "title": "真实双机独立容器化部署架构与数据卷持久化",
+      "requirement": "采用 Host 1（临床接入与 FHIR）+ Host 2（运营进销存 ERP）真实物理/云服务器拓扑；Docker Compose 标准容器化交付；数据卷本地命名挂载，配置数据防丢失。",
+      "target_roles": [
+        "PLATFORM_ADMIN"
+      ],
+      "responsible_modules": [
+        "infra/docker/cloud-test",
+        "services/integration"
+      ],
+      "data_ownership": "Infrastructure Level",
+      "permissions_and_audit": "HOST_DEPLOYED 部署日志留存",
+      "external_dependencies": [
+        "Docker",
+        "Linux Host OS"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "services/integration/src/testing/beijing-dual-host-production-bom.test.ts",
+        "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md"
+      ],
+      "known_gaps": "历史构建曾完成双机验证，但当前工作树处于未提交状态且包含开发过渡适配器，尚未生成最终生产干净镜像。",
+      "blocking_rehearsal": true,
+      "owner_agent": "platform-ops"
+    },
+    {
+      "item_id": "SCOPE-PLAT-02",
+      "category": "部署与不可变构建",
+      "subcategory": "供应链安全",
+      "title": "第三方依赖安全扫描、锁定与不可变构建",
+      "requirement": "全仓 pnpm-lock.yaml 严格锁定依赖版本；CI 门禁执行审计扫描；生产镜像打包包含完整代码指纹与不可变摘要，防止供应链投毒。",
+      "target_roles": [
+        "SYSTEM"
+      ],
+      "responsible_modules": [
+        "pnpm-lock.yaml",
+        "package.json"
+      ],
+      "data_ownership": "Codebase / Repository",
+      "permissions_and_audit": "DEPENDENCY_AUDIT_PASSED 门禁记录",
+      "external_dependencies": [
+        "pnpm audit"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        ".agents/work-items/evidence/ACI-0265-release-supply-chain-check.md",
+        ".agents/work-items/evidence/ACI-0266-quality-gates-receipt.md"
+      ],
+      "known_gaps": "历史依赖审计通过，但尚未在最终干净代码提交后重新执行全依赖审计与哈希封锁。",
+      "blocking_rehearsal": true,
+      "owner_agent": "platform-ops"
+    },
+    {
+      "item_id": "SCOPE-PLAT-03",
+      "category": "部署与不可变构建",
+      "subcategory": "跨系统可靠通信",
+      "title": "跨系统通信幂等、超时后成功、乱序与补偿处理",
+      "requirement": "Medplum 与 ERPNext/Marley 之间的异步或重试调用必须包含全局唯一幂等键，妥善处理网络超时后实际成功、重复投递与乱序投递，提供死信与对账补偿机制。",
+      "target_roles": [
+        "SYSTEM"
+      ],
+      "responsible_modules": [
+        "docs/05-INTEGRATION-CONTRACT.md",
+        "services/integration/src/domain/stock-posting.ts"
+      ],
+      "data_ownership": "Integration Communication Seam",
+      "permissions_and_audit": "INTEGRATION_RETRY_EXHAUSTED, COMPENSATION_DISPATCHED 审计落库",
+      "external_dependencies": [
+        "PostgreSQL",
+        "Medplum FHIR",
+        "ERPNext"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "docs/05-INTEGRATION-CONTRACT.md",
+        "services/integration/src/domain/stock-posting.test.ts"
+      ],
+      "known_gaps": "幂等键与防重检查已在核心过账路由实现，但模拟弱网超时与网络分区下的自动补偿演练仍需补充。",
+      "blocking_rehearsal": true,
+      "owner_agent": "platform-ops"
+    },
+    {
+      "item_id": "SCOPE-PLAT-04",
+      "category": "平台基础、租户隔离与审计",
+      "subcategory": "数据库初始化与迁移回滚",
+      "title": "数据库空库初始化、共享迁移前滚校验与只读对账回滚机制（ADR-024 / SEC-01 / MIG-01）",
+      "requirement": "生产系统采用空库起步原则，支持多数据库架构（PostgreSQL / MariaDB）的空库安全初始化与基线 Schema 构建；共享迁移运行器必须支持前滚幂等执行；迁移脚本校验和（Checksum）发生任何篡改或冲突时必须执行 STOP_NO_WRITE 强阻断失败关闭；支持合成测试失败事务完整回滚；提供不修改业务事实的只读对账报告机制与人类迁移回滚评审规范。",
+      "target_roles": [
+        "PLATFORM_ADMIN"
+      ],
+      "responsible_modules": [
+        "services/integration/src/database/migrations.ts",
+        "docs/adr/ADR-024-MINIMAL-MIGRATION-RECONCILE-AND-ROLLBACK.md"
+      ],
+      "data_ownership": "Platform Infrastructure / Database Schemas",
+      "permissions_and_audit": "平台运维管理员权限，SCHEMA_MIGRATION_EXECUTED, CHECKSUM_MISMATCH_STOP 审计记录",
+      "external_dependencies": [
+        "PostgreSQL",
+        "MariaDB"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "docs/adr/ADR-024-MINIMAL-MIGRATION-RECONCILE-AND-ROLLBACK.md",
+        "services/integration/src/testing/live/postgres-migrations.live.test.ts"
+      ],
+      "known_gaps": "迁移前滚与幂等已在 live 测试中验证，但 Checksum 冲突篡改注入拦截、合成失败回滚演练及跨系统只读对账报告工具尚未完成联合实测。",
+      "blocking_rehearsal": true,
+      "owner_agent": "platform-ops"
+    },
+    {
+      "item_id": "SCOPE-SEC-01",
+      "category": "安全合规与密钥管理",
+      "subcategory": "审计与脱敏",
+      "title": "安全审计日志全覆盖、失败强阻断与敏感信息脱敏",
+      "requirement": "所有高风险业务操作（开方、调剂、收费、退款、查看病历、数据导出）必须产生防篡改审计日志；若审计写入失败，业务操作必须强行失败关闭（Fail Closed）；常规日志严禁打印敏感个人信息。",
+      "target_roles": [
+        "SYSTEM"
+      ],
+      "responsible_modules": [
+        "services/integration/src/domain/sensitive-log-redaction.ts",
+        "docs/adr/ADR-022-AUDIT-COVERAGE-AND-SENSITIVE-LOG-SCAN.md"
+      ],
+      "data_ownership": "Integration Audit Log Store",
+      "permissions_and_audit": "AUDIT_RECORD_INSERTED 核心机制，审计自身具备防篡改校验",
+      "external_dependencies": [
+        "PostgreSQL"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "TESTED",
+      "verified_evidence_paths": [
+        "services/integration/src/domain/sensitive-log-redaction.test.ts",
+        "docs/adr/ADR-022-AUDIT-COVERAGE-AND-SENSITIVE-LOG-SCAN.md"
+      ],
+      "known_gaps": "本地日志脱敏与审计机制已单元测试，但全部高风险动作在生产双机环境下的审计写入失败熔断仍待演练。",
+      "blocking_rehearsal": true,
+      "owner_agent": "iam-audit"
+    },
+    {
+      "item_id": "SCOPE-SEC-02",
+      "category": "安全合规与密钥管理",
+      "subcategory": "凭据与证书生命周期",
+      "title": "TLS 证书、OIDC 私钥与系统凭据生命周期管理",
+      "requirement": "生产环境 443 端口 TLS 证书自动续期/轮转，Dex OIDC 签名公私钥定期轮替，数据库及第三方 API 凭据安全托管与受控注入。",
+      "target_roles": [
+        "PLATFORM_ADMIN"
+      ],
+      "responsible_modules": [
+        "docs/adr/ADR-023-TLS-SECRET-LIFECYCLE-AND-RECOVERY-DRILL.md",
+        "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md"
+      ],
+      "data_ownership": "Integration Secrets / Cloud Host Secrets",
+      "permissions_and_audit": "TLS_CERT_ROTATED, CREDENTIAL_ROTATED 审计落库",
+      "external_dependencies": [
+        "Let's Encrypt / Certbot / Dex"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "UNVERIFIED",
+      "verified_evidence_paths": [
+        "docs/adr/ADR-023-TLS-SECRET-LIFECYCLE-AND-RECOVERY-DRILL.md",
+        "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md"
+      ],
+      "known_gaps": "基础日志脱敏规则与 docs/15 防火墙配置已存在，但独立的网络渗透测试、真实攻防模拟与公网端到端脱敏穿透尚未实施，按 VRF-028003-04 降为 UNVERIFIED。",
+      "blocking_rehearsal": true,
+      "owner_agent": "iam-audit"
+    },
+    {
+      "item_id": "SCOPE-CONT-01",
+      "category": "业务连续性与培训",
+      "subcategory": "灾难恢复与备份",
+      "title": "灾难恢复目标实测与数据防丢失保障 (RPO≤15m, RTO≤4h)",
+      "requirement": "核心业务数据库执行周期性全量备份与实时 WAL/增量归档；灾难恢复指标必须经过真实演练验证（RPO≤15分钟，RTO≤4小时）；演练需产出有效数据一致性校验报告。",
+      "target_roles": [
+        "PLATFORM_ADMIN"
+      ],
+      "responsible_modules": [
+        "infra/scripts/backup-restore",
+        "docs/adr/ADR-023-TLS-SECRET-LIFECYCLE-AND-RECOVERY-DRILL.md"
+      ],
+      "data_ownership": "PostgreSQL / MariaDB Backup Archives",
+      "permissions_and_audit": "BACKUP_CREATED, RESTORE_DRILL_COMPLETED 记录",
+      "external_dependencies": [
+        "COS/S3",
+        "PostgreSQL pg_dump",
+        "MariaDB dump"
+      ],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "UNVERIFIED",
+      "verified_evidence_paths": [
+        "docs/adr/ADR-023-TLS-SECRET-LIFECYCLE-AND-RECOVERY-DRILL.md",
+        "services/integration/src/testing/live/postgres-migrations.live.test.ts"
+      ],
+      "known_gaps": "备份恢复流程与脚本在 ADR-023 与 docs/15 中已定义，但 15 分钟 RPO 与 4 小时 RTO 的真实恢复演练尚未在独立异地环境实测通过，无已执行报告，按 VRF-028003-04 降为 UNVERIFIED。",
+      "blocking_rehearsal": true,
+      "owner_agent": "platform-ops"
+    },
+    {
+      "item_id": "SCOPE-CONT-02",
+      "category": "业务连续性与培训",
+      "subcategory": "纸质应急连续性",
+      "title": "离线纸质单据保障与灾后补录对账机制",
+      "requirement": "诊所现场必须预备齐备的纸质处方笺、收费收据与发药登记本；当系统故障不可用时切入纯手工纸质作业；系统恢复后必须由医护进行补录并完成财务与库存平衡对账。",
+      "target_roles": [
+        "DOCTOR",
+        "NURSE",
+        "CASHIER"
+      ],
+      "responsible_modules": [
+        "docs/adr/ADR-026-PAPER-CONTINUITY-AND-PILOT-MONITOR.md",
+        "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md"
+      ],
+      "data_ownership": "Physical Paper Records / ERPNext Reconciliation",
+      "permissions_and_audit": "PAPER_FALLBACK_ACTIVATED, CATCHUP_BATCH_COMPLETED 记录",
+      "external_dependencies": [],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "UNVERIFIED",
+      "verified_evidence_paths": [
+        "docs/adr/ADR-026-PAPER-CONTINUITY-AND-PILOT-MONITOR.md",
+        "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md"
+      ],
+      "known_gaps": "诊所所有者已在现场材料中陈述纸质单据就绪，但独立可核验的现场签署原件、带哈希的受控归档与灾后手工单据补录演练记录尚未闭合，按 VRF-028003-04 实事求是归零，降为 UNVERIFIED。",
+      "blocking_rehearsal": true,
+      "owner_agent": "clinical-core"
+    },
+    {
+      "item_id": "SCOPE-TRAIN-01",
+      "category": "业务连续性与培训",
+      "subcategory": "人员培训考核",
+      "title": "诊所全员操作培训、签到存根与应急演练考核",
+      "requirement": "对首家诊所全体医生、护士、收银及管理员进行系统操作与应急预案培训；形成全员实名签到表与考核通过存根；全员掌握纸质切换与补录流程。",
+      "target_roles": [
+        "ALL"
+      ],
+      "responsible_modules": [
+        "docs/adr/ADR-025-SYNTHETIC-P0-REHEARSAL-AND-CLINIC-TRAINING.md",
+        "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md"
+      ],
+      "data_ownership": "Training Records / Compliance Files",
+      "permissions_and_audit": "STAFF_TRAINING_PASSED 签名确认",
+      "external_dependencies": [],
+      "current_implementation_status": "PARTIALLY_IMPLEMENTED",
+      "current_evidence_level": "UNVERIFIED",
+      "verified_evidence_paths": [
+        "docs/adr/ADR-025-SYNTHETIC-P0-REHEARSAL-AND-CLINIC-TRAINING.md",
+        "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md"
+      ],
+      "known_gaps": "培训大纲与操作流程已在 ADR 与 field pack 中定义，但医护人员正式闭卷考核成绩单与带哈希的操作实测合格档案尚未生成，按 VRF-028003-04 降为 UNVERIFIED。",
+      "blocking_rehearsal": true,
+      "owner_agent": "human-governance"
+    },
+    {
+      "item_id": "SCOPE-EXCL-01",
+      "category": "明确排除项",
+      "subcategory": "患者移动端应用",
+      "title": "患者自用移动 App / 微信小程序",
+      "requirement": "生产环境 P0 范围不开发面向患者个人的独立 iOS/Android App 或微信小程序；患者端交互仅限于现场口头配合、纸质单据交付及医生端展示。",
+      "target_roles": [
+        "PATIENT"
+      ],
+      "responsible_modules": [],
+      "data_ownership": "N/A",
+      "permissions_and_audit": "N/A",
+      "external_dependencies": [],
+      "current_implementation_status": "EXPLICITLY_EXCLUDED",
+      "current_evidence_level": "NOT_APPLICABLE",
+      "verified_evidence_paths": [
+        "docs/adr/ADR-001-DATA-OWNERSHIP.md"
+      ],
+      "known_gaps": "无。经架构设计明确排除。",
+      "blocking_rehearsal": false,
+      "owner_agent": "scope-gate"
+    },
+    {
+      "item_id": "SCOPE-EXCL-02",
+      "category": "明确排除项",
+      "subcategory": "患者在线服务与营销",
+      "title": "患者端在线预约、在线缴费、病历查阅、在线续方、消息推送与自动营销系统",
+      "requirement": "所有面向患者互联网端的功能（在线挂号预约、线上支付结算、健康档案自主查阅、线上问诊续方、短信/企微营销推送及自动化 CRM 营销）明确排除在上线范围之外。",
+      "target_roles": [
+        "PATIENT"
+      ],
+      "responsible_modules": [],
+      "data_ownership": "N/A",
+      "permissions_and_audit": "N/A",
+      "external_dependencies": [],
+      "current_implementation_status": "EXPLICITLY_EXCLUDED",
+      "current_evidence_level": "NOT_APPLICABLE",
+      "verified_evidence_paths": [
+        "docs/adr/ADR-001-DATA-OWNERSHIP.md"
+      ],
+      "known_gaps": "无。经产品边界与安全合规规范明确排除，自动营销已明文列入排除范围。",
+      "blocking_rehearsal": false,
+      "owner_agent": "scope-gate"
+    },
+    {
+      "item_id": "SCOPE-EXCL-03",
+      "category": "明确排除项",
+      "subcategory": "国家医保与发票直连",
+      "title": "国家医保公网直接结算与税务电子发票系统直连",
+      "requirement": "系统不直连国家医保专网结算接口，不直连金税盘开具电子发票；医保报销信息作为离线自费标识或手工记账录入，发票由诊所外部独立税控盘打印。",
+      "target_roles": [
+        "CASHIER"
+      ],
+      "responsible_modules": [],
+      "data_ownership": "N/A",
+      "permissions_and_audit": "N/A",
+      "external_dependencies": [],
+      "current_implementation_status": "EXPLICITLY_EXCLUDED",
+      "current_evidence_level": "NOT_APPLICABLE",
+      "verified_evidence_paths": [
+        "docs/adr/ADR-018-BILLING-CHARGE-PAYMENT-AND-ITEM-PRICE.md"
+      ],
+      "known_gaps": "无。直连涉及政策资质与专线硬件，经交付计划第 2.2 节明确排除。",
+      "blocking_rehearsal": false,
+      "owner_agent": "scope-gate"
+    },
+    {
+      "item_id": "SCOPE-EXCL-04",
+      "category": "明确排除项",
+      "subcategory": "第三方支付通道",
+      "title": "微信支付 / 支付宝资金清算通道直连",
+      "requirement": "系统不作为支付网关直接发起微信/支付宝资金清算请求；仅记录收费员确认的外部扫码支付结果流水号，资金结算由诊所既有收款码/POS 机完成。",
+      "target_roles": [
+        "CASHIER"
+      ],
+      "responsible_modules": [],
+      "data_ownership": "N/A",
+      "permissions_and_audit": "N/A",
+      "external_dependencies": [],
+      "current_implementation_status": "EXPLICITLY_EXCLUDED",
+      "current_evidence_level": "NOT_APPLICABLE",
+      "verified_evidence_paths": [
+        "docs/adr/ADR-018-BILLING-CHARGE-PAYMENT-AND-ITEM-PRICE.md"
+      ],
+      "known_gaps": "无。交付计划 §2.1(9) 明确规定 P0 只记录已确认支付结果，不直连第三方支付资金通道。",
+      "blocking_rehearsal": false,
+      "owner_agent": "scope-gate"
+    },
+    {
+      "item_id": "SCOPE-EXCL-05",
+      "category": "明确排除项",
+      "subcategory": "多诊所跨机构共享",
+      "title": "多机构云端集团 SaaS 租户打通与医联体数据共享",
+      "requirement": "不提供多法人主体诊所间的患者病历共享、跨机构库存调拨或集中集团化管理；坚持单诊所高自治与租户严格隔离。",
+      "target_roles": [
+        "PLATFORM_ADMIN"
+      ],
+      "responsible_modules": [],
+      "data_ownership": "N/A",
+      "permissions_and_audit": "N/A",
+      "external_dependencies": [],
+      "current_implementation_status": "EXPLICITLY_EXCLUDED",
+      "current_evidence_level": "NOT_APPLICABLE",
+      "verified_evidence_paths": [
+        "docs/adr/ADR-002-TENANT-CLINIC-BOUNDARY.md"
+      ],
+      "known_gaps": "无。宪法与 ADR-002 确立单诊所自治原则，严禁跨诊所数据渗透。",
+      "blocking_rehearsal": false,
+      "owner_agent": "scope-gate"
+    },
+    {
+      "item_id": "SCOPE-EXCL-06",
+      "category": "明确排除项",
+      "subcategory": "企业级重型中间件",
+      "title": "企业级重型中间件（Kubernetes, Kafka, Service Mesh, Data Lake, 图数据库）",
+      "requirement": "P0 严禁引入 Kubernetes 集群、Kafka 消息队列、Istio 服务网格、数据湖、Neo4j 图数据库等复杂企业级组件；一律采用 Docker Compose、PostgreSQL 与精简服务拓扑。",
+      "target_roles": [
+        "PLATFORM_ADMIN"
+      ],
+      "responsible_modules": [],
+      "data_ownership": "N/A",
+      "permissions_and_audit": "N/A",
+      "external_dependencies": [],
+      "current_implementation_status": "EXPLICITLY_EXCLUDED",
+      "current_evidence_level": "NOT_APPLICABLE",
+      "verified_evidence_paths": [
+        "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md"
+      ],
+      "known_gaps": "无。宪法产品边界强制约束，严禁技术过度设计。",
+      "blocking_rehearsal": false,
+      "owner_agent": "scope-gate"
+    },
+    {
+      "item_id": "SCOPE-EXCL-07",
+      "category": "明确排除项",
+      "subcategory": "大模型训练与微调",
+      "title": "本地微调大模型训练、LoRA 权重二次训练与真实病历回流微调",
+      "requirement": "严禁将真实门诊病历、处方数据回流用于大语言模型预训练、微调或 LoRA 权重训练；大模型仅作为无状态推理协助，知识库通过 RAG 向量检索更新。",
+      "target_roles": [
+        "SYSTEM"
+      ],
+      "responsible_modules": [],
+      "data_ownership": "N/A",
+      "permissions_and_audit": "N/A",
+      "external_dependencies": [],
+      "current_implementation_status": "EXPLICITLY_EXCLUDED",
+      "current_evidence_level": "NOT_APPLICABLE",
+      "verified_evidence_paths": [
+        "docs/adr/ADR-011-DETERMINISTIC-SAFETY-ENGINE-AND-D04-RULE-LICENSE.md"
+      ],
+      "known_gaps": "无。宪法患者隐私与知识产权硬性规定。",
+      "blocking_rehearsal": false,
+      "owner_agent": "scope-gate"
+    },
+    {
+      "item_id": "SCOPE-EXCL-08",
+      "category": "明确排除项",
+      "subcategory": "AI 自动执业禁令",
+      "title": "AI 自动执业禁令（自动签署病历、自动开方、自动发药或依库存干预临床）",
+      "requirement": "宪法强制禁令：严禁 AI 自动做出确定性医疗诊断、严禁 AI 自动签名下达正式处方、严禁 AI 自动执行调剂发药；严禁依据药品库存多寡干扰或扭曲临床用药推荐。",
+      "target_roles": [
+        "SYSTEM",
+        "AI"
+      ],
+      "responsible_modules": [
+        "services/integration/src/auth/authorization-guard.ts"
+      ],
+      "data_ownership": "N/A",
+      "permissions_and_audit": "N/A",
+      "external_dependencies": [],
+      "current_implementation_status": "EXPLICITLY_EXCLUDED",
+      "current_evidence_level": "NOT_APPLICABLE",
+      "verified_evidence_paths": [
+        "docs/adr/ADR-012-PRESCRIPTION-DRAFT-AND-EXPLICIT-SIGN.md"
+      ],
+      "known_gaps": "无。此条属于法律法规与伦理宪法级硬性禁令，绝非可选功能。",
+      "blocking_rehearsal": false,
+      "owner_agent": "scope-gate"
+    },
+    {
+      "item_id": "SCOPE-EXCL-09",
+      "category": "明确排除项",
+      "subcategory": "历史数据迁移排除",
+      "title": "大规模历史陈旧病历数据清洗与历史批量导入（遵循 D-06A 决策）",
+      "requirement": "生产系统采用空库起步原则（D-06A 决策），明确排除非标准历史陈旧病历的大规模数据清洗与自动化批量导入；历史纸质或旧系统病历在门诊首诊时由医生手工按需补录，严禁编写不可靠的脏数据迁移脚本批量污染生产 FHIR 库（与 ADR-024 必交迁移工具及 ADR-021 期初应收明确区分）。",
+      "target_roles": [
+        "PLATFORM_ADMIN",
+        "CLINIC_ADMIN"
+      ],
+      "responsible_modules": [
+        "docs/adr/ADR-024-MINIMAL-MIGRATION-RECONCILE-AND-ROLLBACK.md"
+      ],
+      "data_ownership": "N/A",
+      "permissions_and_audit": "N/A",
+      "external_dependencies": [],
+      "current_implementation_status": "EXPLICITLY_EXCLUDED",
+      "current_evidence_level": "NOT_APPLICABLE",
+      "verified_evidence_paths": [
+        "docs/adr/ADR-024-MINIMAL-MIGRATION-RECONCILE-AND-ROLLBACK.md"
+      ],
+      "known_gaps": "无。遵循生产空库起步原则与 D-06A 决策，排除非标历史病历批量清洗迁移。",
+      "blocking_rehearsal": false,
+      "owner_agent": "scope-gate"
+    }
+  ],
+  "adr_mappings": [
+    {
+      "adr_id": "ADR-001",
+      "title": "数据所有权与唯一事实来源",
+      "file_path": "docs/adr/ADR-001-DATA-OWNERSHIP.md",
+      "decision_status": "Proposed",
+      "mapped_scope_items": [
+        "SCOPE-IAM-01",
+        "SCOPE-CLIN-02",
+        "SCOPE-EXCL-01",
+        "SCOPE-EXCL-02"
+      ],
+      "scope_disposition": "BASELINE_ARCHITECTURE",
+      "notes": "确立 Medplum 临床事实与 ERPNext 经营事实三界分立架构原则。"
+    },
+    {
+      "adr_id": "ADR-002",
+      "title": "Tenant / Clinic 范围与服务器端授权边界",
+      "file_path": "docs/adr/ADR-002-TENANT-CLINIC-BOUNDARY.md",
+      "decision_status": "Proposed",
+      "mapped_scope_items": [
+        "SCOPE-IAM-01",
+        "SCOPE-IAM-02",
+        "SCOPE-EXCL-05"
+      ],
+      "scope_disposition": "BASELINE_ARCHITECTURE",
+      "notes": "确立租户与诊所硬隔离模型，排除多诊所 SaaS 跨机构共享。"
+    },
+    {
+      "adr_id": "ADR-003",
+      "title": "Medplum/FHIR 临床事实责任",
+      "file_path": "docs/adr/ADR-003-MEDPLUM-FHIR-RESPONSIBILITY.md",
+      "decision_status": "Proposed",
+      "mapped_scope_items": [
+        "SCOPE-CLIN-01",
+        "SCOPE-CLIN-02",
+        "SCOPE-CLIN-04",
+        "SCOPE-CLIN-05",
+        "SCOPE-SAFE-02",
+        "SCOPE-DISP-03"
+      ],
+      "scope_disposition": "BASELINE_ARCHITECTURE",
+      "notes": "确立 Medplum 作为患者、接诊、病历、处方等全部临床事实的唯一事实来源。"
+    },
+    {
+      "adr_id": "ADR-004",
+      "title": "ERPNext / Marley 经营事实责任",
+      "file_path": "docs/adr/ADR-004-ERPNEXT-MARLEY-RESPONSIBILITY.md",
+      "decision_status": "Proposed",
+      "mapped_scope_items": [
+        "SCOPE-DISP-01",
+        "SCOPE-DISP-02",
+        "SCOPE-DISP-04",
+        "SCOPE-DISP-05",
+        "SCOPE-FIN-01",
+        "SCOPE-FIN-02"
+      ],
+      "scope_disposition": "BASELINE_ARCHITECTURE",
+      "notes": "确立 ERPNext 作为药品商品、批次、库存出入库及财务结算账单的唯一事实来源。"
+    },
+    {
+      "adr_id": "ADR-005",
+      "title": "Integration 作为唯一跨系统边界",
+      "file_path": "docs/adr/ADR-005-INTEGRATION-BOUNDARY.md",
+      "decision_status": "Proposed",
+      "mapped_scope_items": [
+        "SCOPE-IAM-03",
+        "SCOPE-PLAT-03"
+      ],
+      "scope_disposition": "BASELINE_ARCHITECTURE",
+      "notes": "确立 Integration 作为跨 Medplum 与 ERPNext 唯一通信边界与权限防线。"
+    },
+    {
+      "adr_id": "ADR-006",
+      "title": "WP-MVP-01A 临时本地药品目录读模型",
+      "file_path": "docs/adr/ADR-006-WP-MVP-01A-LOCAL-DRUG-CATALOG-READ-MODEL.md",
+      "decision_status": "Accepted (WP-MVP-01A Only)",
+      "mapped_scope_items": [
+        "SCOPE-DISP-01",
+        "SCOPE-KNOW-04"
+      ],
+      "scope_disposition": "SUPERSEDED_DEVELOPMENT_STEP",
+      "notes": "MVP 初期读模型；生产范围已由 ADR-032 临床-ERP 映射及 ADR-038 官方基药模型承接。"
+    },
+    {
+      "adr_id": "ADR-007",
+      "title": "服务端患者确认回执与接诊前置校验",
+      "file_path": "docs/adr/ADR-007-SERVER-SIDE-PATIENT-CONFIRMATION-RECEIPT.md",
+      "decision_status": "Accepted (Dev/Test Only)",
+      "mapped_scope_items": [
+        "SCOPE-CLIN-01"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "确立患者唯一标识人工消歧确认存根机制，与 ADR-029 协同支撑 SCOPE-CLIN-01。"
+    },
+    {
+      "adr_id": "ADR-008",
+      "title": "生命体征与过敏史临床安全契约及更正补正",
+      "file_path": "docs/adr/ADR-008-VITAL-SIGNS-ALLERGY-SAFETY-CONTRACT.md",
+      "decision_status": "Accepted / Proposed (Addendum)",
+      "mapped_scope_items": [
+        "SCOPE-CLIN-05"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "结构化体征、过敏史记录、更正补正状态机与开方安全检查联动，映射至 SCOPE-CLIN-05。"
+    },
+    {
+      "adr_id": "ADR-009",
+      "title": "问诊录音同意与临时音频生命周期",
+      "file_path": "docs/adr/ADR-009-CLINICAL-SCRIBE-CONSENT-AND-AUDIO-LIFECYCLE.md",
+      "decision_status": "Accepted (Dev/Test Only)",
+      "mapped_scope_items": [
+        "SCOPE-SCRIBE-01",
+        "SCOPE-SCRIBE-02",
+        "SCOPE-SCRIBE-03",
+        "SCOPE-SCRIBE-04"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "确立采音知情同意、录音控制、讯飞 ASR 真实对接、24 小时删除与批量转写底线。"
+    },
+    {
+      "adr_id": "ADR-010",
+      "title": "药品剂量模型与 0004/0005 迁移重排",
+      "file_path": "docs/adr/ADR-010-DRUG-DOSE-MODEL-AND-MIGRATION-REMAP.md",
+      "decision_status": "Accepted (Dev/Test Only)",
+      "mapped_scope_items": [
+        "SCOPE-SAFE-01",
+        "SCOPE-DISP-01"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "规范药品单次剂量、包装换算、途径与频次数据模型及迁移重排。"
+    },
+    {
+      "adr_id": "ADR-011",
+      "title": "确定性 Safety Engine 与 D-04 第一方规则快照",
+      "file_path": "docs/adr/ADR-011-DETERMINISTIC-SAFETY-ENGINE-AND-D04-RULE-LICENSE.md",
+      "decision_status": "Accepted (Dev/Test Only)",
+      "mapped_scope_items": [
+        "SCOPE-SAFE-01",
+        "SCOPE-SAFE-03",
+        "SCOPE-KNOW-03",
+        "SCOPE-EXCL-07"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "确定性安全规则引擎架构，支持过敏、禁忌、极量、途径频次及中西药合用拦截。"
+    },
+    {
+      "adr_id": "ADR-012",
+      "title": "处方草稿状态机与医生显式签方",
+      "file_path": "docs/adr/ADR-012-PRESCRIPTION-DRAFT-AND-EXPLICIT-SIGN.md",
+      "decision_status": "Accepted (Dev/Test Only)",
+      "mapped_scope_items": [
+        "SCOPE-SAFE-02",
+        "SCOPE-EXCL-08"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "确立 AI 绝不自动签方，处方生成后由医生显式电子签名与作废追溯。"
+    },
+    {
+      "adr_id": "ADR-013",
+      "title": "正式门诊处方打印与 D-05 字段清单",
+      "file_path": "docs/adr/ADR-013-FORMAL-PRESCRIPTION-PRINT-AND-D05-FIELD-LIST.md",
+      "decision_status": "Accepted (Dev/Test Only)",
+      "mapped_scope_items": [
+        "SCOPE-SAFE-02"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "规范卫健处方笺打印字段格式、双签名展示与物理走查要求。"
+    },
+    {
+      "adr_id": "ADR-014",
+      "title": "ERP 批次 FEFO 读模型与 Item 级单位换算",
+      "file_path": "docs/adr/ADR-014-ERP-BATCH-FEFO-AND-ITEM-SCOPED-UNIT-CONVERSION.md",
+      "decision_status": "Accepted (Dev/Test Only)",
+      "mapped_scope_items": [
+        "SCOPE-DISP-02",
+        "SCOPE-DISP-07"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "批次先到期先出（FEFO）推荐、单位换算与召回/隔离批次拦截。"
+    },
+    {
+      "adr_id": "ADR-015",
+      "title": "发药核验状态机与 SOLO/护士二次核验",
+      "file_path": "docs/adr/ADR-015-DISPENSE-VERIFICATION-AND-SOLO-NURSE-SECOND-CHECK.md",
+      "decision_status": "Accepted (Dev/Test Only)",
+      "mapped_scope_items": [
+        "SCOPE-IAM-03",
+        "SCOPE-DISP-03"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "确立开方与发药硬性两权分立，护士/药师复核与 SOLO 医生二次确认发药。"
+    },
+    {
+      "adr_id": "ADR-016",
+      "title": "发药库存扣减状态机与 ERP/FHIR 幂等过账",
+      "file_path": "docs/adr/ADR-016-STOCK-POSTING-AND-ERP-FHIR-IDEMPOTENT-SEAM.md",
+      "decision_status": "Accepted (Dev/Test Only)",
+      "mapped_scope_items": [
+        "SCOPE-DISP-02",
+        "SCOPE-DISP-03",
+        "SCOPE-DISP-05",
+        "SCOPE-PLAT-03"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "ERPNext 发药过账 Stock Entry、负库存硬阻断、部分发药/退药补偿事务及幂等缝。"
+    },
+    {
+      "adr_id": "ADR-017",
+      "title": "发药标签打印与合规说明书展示",
+      "file_path": "docs/adr/ADR-017-DISPENSE-LABEL-PRINT-AND-LICENSED-LEAFLET.md",
+      "decision_status": "Accepted (Dev/Test Only)",
+      "mapped_scope_items": [
+        "SCOPE-DISP-06"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "调剂完成后药袋标签打印排版及受许可官方说明书检索展示。"
+    },
+    {
+      "adr_id": "ADR-018",
+      "title": "收费单据、Item Price 价目快照与付款/欠款",
+      "file_path": "docs/adr/ADR-018-BILLING-CHARGE-PAYMENT-AND-ITEM-PRICE.md",
+      "decision_status": "Accepted (Dev/Test Only)",
+      "mapped_scope_items": [
+        "SCOPE-FIN-01",
+        "SCOPE-EXCL-03",
+        "SCOPE-EXCL-04"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "门诊收费单、全额/部分付款、欠款管理与禁止浮点，排除医保与支付网关直连。"
+    },
+    {
+      "adr_id": "ADR-019",
+      "title": "作废、退款、冲正与日结聚合口径",
+      "file_path": "docs/adr/ADR-019-VOID-REFUND-REVERSAL-AND-DAILY-CLOSE.md",
+      "decision_status": "Accepted (Dev/Test Only)",
+      "mapped_scope_items": [
+        "SCOPE-FIN-01",
+        "SCOPE-FIN-02"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "收费单作废、退款冲正与诊所时区日结对账单聚合逻辑。"
+    },
+    {
+      "adr_id": "ADR-020",
+      "title": "今日任务板投影口径",
+      "file_path": "docs/adr/ADR-020-TODAY-TASK-BOARD-PROJECTION.md",
+      "decision_status": "Accepted (ACI-0131 Domain)",
+      "mapped_scope_items": [
+        "SCOPE-OPS-01"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "ADR-020 规定诊所今日运营看板与工作台读模型契约，包括当日接诊/调剂/结算聚合及待随访（FOLLOW_UP/EXCEPTION）跨日任务只读投影契约，映射至 SCOPE-OPS-01 与 SCOPE-CLIN-01。"
+    },
+    {
+      "adr_id": "ADR-021",
+      "title": "设备无关打印/扫码与期初应收导入",
+      "file_path": "docs/adr/ADR-021-DEVICE-AGNOSTIC-PRINT-SCAN-AND-OPENING-AR.md",
+      "decision_status": "Accepted (Dev/Test Only)",
+      "mapped_scope_items": [
+        "SCOPE-FIN-03",
+        "SCOPE-OPS-03",
+        "SCOPE-DISP-06",
+        "SCOPE-SAFE-02"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "ADR-021 规定期初应收受控导入与租户幂等映射至 SCOPE-FIN-03；USB/HID 硬件扫码与打印重试映射至 SCOPE-OPS-03；药袋与处方标签打印映射至 SCOPE-DISP-06 与 SCOPE-SAFE-02。"
+    },
+    {
+      "adr_id": "ADR-022",
+      "title": "审计覆盖汇总与敏感日志扫描门禁",
+      "file_path": "docs/adr/ADR-022-AUDIT-COVERAGE-AND-SENSITIVE-LOG-SCAN.md",
+      "decision_status": "Accepted (Dev/Test Only)",
+      "mapped_scope_items": [
+        "SCOPE-SEC-01"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "高风险操作审计日志防篡改落库、审计失败 Fail-Closed 与日志个人隐私脱敏。"
+    },
+    {
+      "adr_id": "ADR-023",
+      "title": "TLS、Secret 生命周期与隔离恢复演练",
+      "file_path": "docs/adr/ADR-023-TLS-SECRET-LIFECYCLE-AND-RECOVERY-DRILL.md",
+      "decision_status": "Accepted (Dev/Test Only)",
+      "mapped_scope_items": [
+        "SCOPE-SEC-02",
+        "SCOPE-CONT-01"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "443 TLS 证书自动续期、OIDC 私钥轮换与灾备 RPO/RTO 实测恢复要求。"
+    },
+    {
+      "adr_id": "ADR-024",
+      "title": "最小迁移/对账工具与合成回滚验证",
+      "file_path": "docs/adr/ADR-024-MINIMAL-MIGRATION-RECONCILE-AND-ROLLBACK.md",
+      "decision_status": "Accepted (Dev/Test Only)",
+      "mapped_scope_items": [
+        "SCOPE-PLAT-04",
+        "SCOPE-EXCL-09"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY_AND_EXCLUDED",
+      "notes": "ADR-024 规定共享迁移前滚、Checksum 冲突失败关闭、合成失败回滚与只读对账映射为必交项 SCOPE-PLAT-04；生产空库起步及历史非标陈旧病历清洗排除映射为 SCOPE-EXCL-09。"
+    },
+    {
+      "adr_id": "ADR-025",
+      "title": "合成 P0 全流程彩排与诊所培训材料",
+      "file_path": "docs/adr/ADR-025-SYNTHETIC-P0-REHEARSAL-AND-CLINIC-TRAINING.md",
+      "decision_status": "Accepted (Dev/Test Only)",
+      "mapped_scope_items": [
+        "SCOPE-TRAIN-01"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "全员系统操作培训、实名签到表与应急预案考核。"
+    },
+    {
+      "adr_id": "ADR-026",
+      "title": "纸质连续性流程与限量试点监控看板",
+      "file_path": "docs/adr/ADR-026-PAPER-CONTINUITY-AND-PILOT-MONITOR.md",
+      "decision_status": "Accepted (Dev/Test Only)",
+      "mapped_scope_items": [
+        "SCOPE-CONT-02"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "离线纸质单据保障、系统停写切换机制与灾后手工补录对账要求。"
+    },
+    {
+      "adr_id": "ADR-027",
+      "title": "上线与回退决策包",
+      "file_path": "docs/adr/ADR-027-GO-LIVE-AND-ROLLBACK-DECISION-PACK.md",
+      "decision_status": "Accepted (Dev/Test Only)",
+      "mapped_scope_items": [
+        "CONF-01"
+      ],
+      "scope_disposition": "GOVERNANCE_DECISION_FRAMEWORK",
+      "notes": "规定上线门禁与回退决策包，支撑五日观察门禁 GL-OBS-5DAY 治理。"
+    },
+    {
+      "adr_id": "ADR-028",
+      "title": "第一方 P0 核心安全规则包与签名加载",
+      "file_path": "docs/adr/ADR-028-FIRST-PARTY-P0-CORE-SAFETY-RULE-PACK.md",
+      "decision_status": "Accepted (Dev/Test Only)",
+      "mapped_scope_items": [
+        "SCOPE-SAFE-01",
+        "SCOPE-SAFE-03"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "第一方 P0 核心安全规则包（过敏、相互作用、极量、途径频次）定义与签名加载。"
+    },
+    {
+      "adr_id": "ADR-029",
+      "title": "生产运行时持久化患者确认回执",
+      "file_path": "docs/adr/ADR-029-DURABLE-PATIENT-CONFIRMATION-RECEIPT.md",
+      "decision_status": "Accepted (Candidate)",
+      "mapped_scope_items": [
+        "SCOPE-CLIN-01"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "同名患者人工确认防篡改回执的生产数据库持久化存储与校验。"
+    },
+    {
+      "adr_id": "ADR-030",
+      "title": "库存效期提醒（只读经营信息）",
+      "file_path": "docs/adr/ADR-030-INVENTORY-EXPIRY-REMINDERS.md",
+      "decision_status": "Accepted (Candidate)",
+      "mapped_scope_items": [
+        "SCOPE-DISP-04"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "药品近效期预警只读提示与今日看板联动。"
+    },
+    {
+      "adr_id": "ADR-031",
+      "title": "平台管理员 Provider 密钥与诊所能力分配",
+      "file_path": "docs/adr/ADR-031-PLATFORM-ADMIN-PROVIDER-SECRETS-AND-CLINIC-CAPABILITY.md",
+      "decision_status": "Accepted (Dev/Test Only)",
+      "mapped_scope_items": [
+        "SCOPE-IAM-02"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "平台管理员角色开通、ASR/LLM 密钥安全托管与诊所能力授权边界。"
+    },
+    {
+      "adr_id": "ADR-032",
+      "title": "临床目录药品与 ERP 商品显式映射",
+      "file_path": "docs/adr/ADR-032-CLINICAL-DRUG-ERP-ITEM-MAPPING.md",
+      "decision_status": "Accepted (Dev/Test Only)",
+      "mapped_scope_items": [
+        "SCOPE-DISP-01"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "Medplum 临床药品与 ERPNext Item 物料精确一对一映射与包装换算。"
+    },
+    {
+      "adr_id": "ADR-033",
+      "title": "平台租户/诊所生命周期与 Provider 运行时",
+      "file_path": "docs/adr/ADR-033-PLATFORM-TENANT-CLINIC-LIFECYCLE-AND-PROVIDER-RUNTIME.md",
+      "decision_status": "Accepted",
+      "mapped_scope_items": [
+        "SCOPE-IAM-01",
+        "SCOPE-IAM-02",
+        "SCOPE-PLAT-01"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "租户入驻、诊所生命周期状态转换与 Provider 动态运行时配置。"
+    },
+    {
+      "adr_id": "ADR-034",
+      "title": "远程 H5 临床录音采集",
+      "file_path": "docs/adr/ADR-034-REMOTE-H5-CLINICAL-SCRIBE-CAPTURE.md",
+      "decision_status": "Accepted (Implementation)",
+      "mapped_scope_items": [
+        "SCOPE-SCRIBE-01"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "医生端二维码生成与移动端扫码 H5 录音绑定采集机制。"
+    },
+    {
+      "adr_id": "ADR-035",
+      "title": "L4 用药方案候选（软件切片已接受）",
+      "file_path": "docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md",
+      "decision_status": "Accepted (Software Slice Only)",
+      "mapped_scope_items": [
+        "SCOPE-CLIN-03",
+        "SCOPE-KNOW-01",
+        "SCOPE-KNOW-03"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "L4 西药与中西药用药建议切片；要求未确诊弃答、保留证据链且不自动签方。"
+    },
+    {
+      "adr_id": "ADR-036",
+      "title": "诊所医学类型配置（软件切片）",
+      "file_path": "docs/adr/ADR-036-CLINIC-MEDICAL-PROFILE.md",
+      "decision_status": "Accepted (Software Slice Only)",
+      "mapped_scope_items": [
+        "SCOPE-KNOW-04"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "诊所医学类型（西医/中医/中西医结合）切换与药理规则边界。"
+    },
+    {
+      "adr_id": "ADR-037",
+      "title": "诊所自有方剂录入（软件切片）",
+      "file_path": "docs/adr/ADR-037-CLINIC-AUTHORED-FORMULA.md",
+      "decision_status": "Accepted (Software Slice Only)",
+      "mapped_scope_items": [
+        "SCOPE-KNOW-02"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "诊所中药自拟方录入、经典名方加减与双人会签发布规范。"
+    },
+    {
+      "adr_id": "ADR-038",
+      "title": "官方基药公开身份摄取（软件切片）",
+      "file_path": "docs/adr/ADR-038-OFFICIAL-NEDL-IDENTITY-INGEST.md",
+      "decision_status": "Accepted (Software Slice Only)",
+      "mapped_scope_items": [
+        "SCOPE-KNOW-04"
+      ],
+      "scope_disposition": "MAPPED_MANDATORY",
+      "notes": "国家基本药物公开目录数据结构摄取与标识提示。"
+    }
+  ],
+  "baseline_and_policy_conflicts": [
+    {
+      "conflict_id": "CONF-01",
+      "title": "五日观察期门槛冲突",
+      "baseline_spec": "交付计划 §13.2、D-07、ADR-027 与 go-live-decision-policy.json 规定必须连续运行 5 个工作日观察期（GL-OBS-5DAY）。",
+      "owner_proposal": "所有者要求先完成最终生产全范围交付，取消固定 5 天试点等待，以 G3 整套全系统演练 + 人工现场验收 + 等效安全证据门禁替代。",
+      "current_resolution": "草案处于 DRAFT，在 G0-02 正式决策获所有者及三方负责人批准前，GL-OBS-5DAY 依然生效并处于 WITHHELD；不可擅自修改 decision policy 脚本。"
+    },
+    {
+      "conflict_id": "CONF-02",
+      "title": "中药及中西药合用推荐可选关闭口径冲突",
+      "baseline_spec": "docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md 允许中药方剂推荐与中西药合用推荐处于‘禁用/关闭’状态。",
+      "owner_proposal": "所有者明确将中药方剂推荐与中西药合用推荐列为最终生产系统‘必交能力’，禁止以关闭或弃用状态进入最终演练。",
+      "current_resolution": "账本已将中药方剂与中西药合用推荐明确列为必交项（SCOPE-KNOW-02 / SCOPE-KNOW-03），docs/31 需在 G0-02 受控政策批准后同步修订。"
+    },
+    {
+      "conflict_id": "CONF-03",
+      "title": "Section 13.1 凭单派生结论与独立验证报告冲突",
+      "baseline_spec": "SECTION-13-1-PILOT-SIGN-OFF-PACK.md 汇总状态标注为 VERIFIED_PASS。",
+      "owner_proposal": "独立复核报告 VR-027817（针对 ACI-0278）结论为 CONDITIONAL_PASS / AWAITING_HUMAN_GATE，sourceVerification=UNVERIFIED，且 §13.1-03 保持 WITHHELD；签署包派生汇总与底层独立复核报告存在直接冲突。",
+      "current_resolution": "根据历史凭单与审计不可篡改铁律，禁止原地改写已签署的历史凭单与报告；必须在 G0-02 受控提案中发布独立的《§13.1 凭单勘误与对账记录》补充说明。"
+    },
+    {
+      "conflict_id": "CONF-04",
+      "title": "讯飞云端 ASR 调用 26601 及容器探测 26610 阻断",
+      "baseline_spec": "SCRIBE-01 语音转写必须打通真实 ASR 接口并输出高可信转写结果。",
+      "owner_proposal": "网页采音调用讯飞转写持续报错 26601（应用信息/权限错误）；早期容器探测还见过 26610；本地返修代码存在于工作树未跟踪文件，尚未部署至测试机进行真机现场闭环验证。",
+      "current_resolution": "账本将 SCOPE-SCRIBE-02 列为 BLOCKED，必须在 G1-02 阶段作为独立小工单进行部署修复与真机验证。"
+    },
+    {
+      "conflict_id": "CONF-05",
+      "title": "合成测试主机缺少 PLATFORM_ADMIN 初始化账号及凭据托管",
+      "baseline_spec": "平台管理、租户开通与 ASR/LLM 密钥托管必须由授权的 PLATFORM_ADMIN 完成。",
+      "owner_proposal": "docs/15 在 2026-09-26 记录公网 80/443 已通过反向代理打开，但当前测试环境缺少受控 PLATFORM_ADMIN 初始化账号及生产安全凭据托管机制。",
+      "current_resolution": "账本将 SCOPE-IAM-02 标记阻断演练，必须在 G1-01 阶段完成平台管理员账号与 OIDC/MFA 的实机装配。"
+    }
+  ],
+  "dirty_worktree_attributions": [
+    {
+      "group_id": "WT-SCRIBE-01",
+      "description": "移动端 H5 扫码录音采音卡片、SVG 二维码生成、采音协调器与 Integration 仓储",
+      "tracked_files": [
+        "apps/doctor-web/src/ClinicalScribeCapturePage.tsx",
+        "apps/doctor-web/src/RemoteClinicalScribeCard.tsx",
+        "apps/doctor-web/src/clinical-scribe/qr-code-svg.ts",
+        "services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts",
+        "services/integration/src/application/clinical-scribe-capture-coordinator.ts",
+        "services/integration/src/database/clinical-scribe-capture-repository.ts",
+        "services/integration/src/domain/clinical-scribe-capture.ts",
+        "services/integration/src/ports/clinical-scribe-capture-repository.ts",
+        "services/integration/src/routes/clinical-scribe.ts"
+      ],
+      "untracked_files": [
+        "apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
+        "apps/doctor-web/src/clinical-scribe/qr-code-svg.test.ts"
+      ],
+      "attribution_decision": "属于 ACI-0226 远程 H5 采音工作项的未闭环资产。保留原样，禁止 reset 或 clean；待 G1-02 小工单单独修复 ASR 26601 并进行独立复核与提交。"
+    },
+    {
+      "group_id": "WT-WORKSPACE-01",
+      "description": "医生工作台诊断面板、用药候选面板、安全检查面板与诊所医学类型前端组件",
+      "tracked_files": [
+        "apps/doctor-web/src/workspace/EncounterDiagnosisPanel.tsx",
+        "apps/doctor-web/src/workspace/MedicationCandidatesPanel.tsx",
+        "apps/doctor-web/src/workspace/VisitSafetyCheckPanel.tsx",
+        "apps/doctor-web/src/workspace/clinic-medical-profile.ts",
+        "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+        "apps/doctor-web/src/styles.css",
+        "services/integration/src/adapters/medication-candidates/synthetic-medication-candidate-proposer.ts",
+        "services/integration/src/domain/diagnosis-code-catalog.ts"
+      ],
+      "untracked_files": [],
+      "attribution_decision": "属于工作台优化与 ADR-035/036 候选实现。synthetic-proposer 属于开发过渡适配器，后续进入 G2 前必须替换为生产知识提出器，严禁打入正式镜像。"
+    },
+    {
+      "group_id": "WT-GOV-01",
+      "description": "第 13.1 节现场走查证据、VR-027817 报告、全系统上线演练提案与助手",
+      "tracked_files": [
+        ".agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md",
+        ".agents/work-items/handoffs/ACI-0226.md",
+        ".agents/work-items/handoffs/ACI-0278.md",
+        ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+        ".agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md",
+        "docs/05-INTEGRATION-CONTRACT.md",
+        "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+        "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
+        "docs/governance/PRODUCTION-GO-LIVE-ASSISTANT-AGENT.md"
+      ],
+      "untracked_files": [
+        ".agents/work-items/human-gates/SECTION-13-1-03-owner-tripartite-admission-signoff-confirmation.json",
+        ".agents/work-items/human-gates/SECTION-13-1-06-owner-dispense-policy-signoff-confirmation.json",
+        ".agents/work-items/human-gates/SECTION-13-1-08-owner-offline-contingency-drill-confirmation.json",
+        ".agents/work-items/human-gates/SECTION-13-1-09-owner-pilot-scope-agreement-confirmation.json",
+        ".agents/work-items/validation-reports/ACI-0278-VR-027817.json",
+        ".agents/work-items/validation-reports/ACI-0278-VR-027817.md",
+        "docs/governance/FULL-SYSTEM-BEFORE-GO-LIVE-REHEARSAL-PROPOSAL.md"
+      ],
+      "attribution_decision": "属于 ACI-0278 验收闭环与前序草案产物。保留为历史证据链，严禁删除或覆写。"
+    }
+  ]
+}

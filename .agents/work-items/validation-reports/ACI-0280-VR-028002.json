@@ -1,0 +1,121 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-028002",
+  "work_item_id": "ACI-0280",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "copilot@host",
+  "validation_mode": "STATIC_GOVERNANCE",
+  "commit_or_tree_ref": "41b93f2d94151e46d5cba5f312e54d40469480aa+untracked-ledger-json:a24771f2d1d4abf5d9654986914ce26d40f6fa4d35947c6519838e8786283382+ledger-md:bcf64b2f938e09a43316dd8d7157184142cf976b8e602e3a1774a65da7c5b9e9",
+  "commands": [
+    "独立解析 FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.json，枚举 scope_items、状态、证据等级、blocking_rehearsal 与 verified_evidence_paths，并与 summary_metrics 对比",
+    "对比账本 JSON/Markdown 的 51 个 scope item ID，并检查证据路径存在性与账本原始字节 SHA-256",
+    "核对 ACI-0280 WorkItem、TaskRequest、AgentOutput 根自哈希和 AgentOutput 账本文件哈希",
+    "按 ACI-0280 验收标准检查 A11Y-01 的 320px、200% 与关键操作可见性覆盖",
+    "按 ADR-001 至 ADR-038 验收标准核对账本逐项 ADR 映射",
+    "检查 FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md 中仓库相对与本机绝对链接",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs"
+  ],
+  "results": [
+    {
+      "command": "51 项 ID、状态/证据/阻断汇总复算；93 条证据路径存在性核对；JSON 与 Markdown ID 集合比对",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028002.md",
+        "integrity_sha256": "343b2bc5cbeafb3580de7a7e1c6dfee5bb3136ba66cd1ff9511a023d29988a9c"
+      }
+    },
+    {
+      "command": "ACI-0280 A11Y 与全 ADR 覆盖验收核对",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028002.md",
+        "integrity_sha256": "343b2bc5cbeafb3580de7a7e1c6dfee5bb3136ba66cd1ff9511a023d29988a9c"
+      }
+    },
+    {
+      "command": "Markdown 129 个 file:/// 本机绝对路径链接可移植性检查",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028002.md",
+        "integrity_sha256": "343b2bc5cbeafb3580de7a7e1c6dfee5bb3136ba66cd1ff9511a023d29988a9c"
+      }
+    },
+    {
+      "command": "ACI-0280 JSON 根自哈希与 AgentOutput 的两份账本文件字节哈希",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028002.md",
+        "integrity_sha256": "343b2bc5cbeafb3580de7a7e1c6dfee5bb3136ba66cd1ff9511a023d29988a9c"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028002.md",
+        "integrity_sha256": "343b2bc5cbeafb3580de7a7e1c6dfee5bb3136ba66cd1ff9511a023d29988a9c"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028002.md",
+        "integrity_sha256": "343b2bc5cbeafb3580de7a7e1c6dfee5bb3136ba66cd1ff9511a023d29988a9c"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028002.md",
+        "integrity_sha256": "343b2bc5cbeafb3580de7a7e1c6dfee5bb3136ba66cd1ff9511a023d29988a9c"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-sensitive-logs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028002.md",
+        "integrity_sha256": "343b2bc5cbeafb3580de7a7e1c6dfee5bb3136ba66cd1ff9511a023d29988a9c"
+      }
+    }
+  ],
+  "coverage": [
+    "ACI-0280 R2 账本 51 项分母：42 个必交项、9 个明确排除项、状态/证据/阻断计数与文件存在性",
+    "ACI-0280 验收条件：A11Y-01 指定的 320px、200% 缩放、关键操作可见性，以及 ADR-001 至 ADR-038 全量追溯",
+    "Markdown 人审版本的证据链接可移植性",
+    "工单、Agent 治理、handoff 与敏感日志四项治理脚本"
+  ],
+  "unverified_items": [
+    "未检出 exact committed candidate：账本是未跟踪工作树文件，以两份字节 SHA-256 固定审查对象",
+    "未登录合成主机，未调用讯飞、Medplum 或 ERPNext；未运行浏览器 E2E、真实数据库/迁移、诊所现场或灾备演练",
+    "93 条路径检查只证明当前文件存在，不证明每个文件内容足以支持对应的实现等级；历史业务证据未重跑",
+    "当前共享工作树有其他未提交文件，本轮未切换分支、清理或修改这些资产"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.json",
+      "integrity_sha256": "a24771f2d1d4abf5d9654986914ce26d40f6fa4d35947c6519838e8786283382"
+    },
+    {
+      "uri": "repo://docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md",
+      "integrity_sha256": "bcf64b2f938e09a43316dd8d7157184142cf976b8e602e3a1774a65da7c5b9e9"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028002.md",
+      "integrity_sha256": "343b2bc5cbeafb3580de7a7e1c6dfee5bb3136ba66cd1ff9511a023d29988a9c"
+    }
+  ],
+  "integrity_sha256": "aba2434e62eda945f35aa74192d591a604f8af10c37c4b67d8ad411bcca4f296"
+}

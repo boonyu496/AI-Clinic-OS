@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-028001",
+  "work_item_id": "ACI-0280",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "validation_mode": "STATIC_GOVERNANCE",
+  "commit_or_tree_ref": "41b93f2d94151e46d5cba5f312e54d40469480aa+untracked-ledger",
+  "commands": [
+    "Enumerate 38 scope_items and compare summary_metrics",
+    "Stat verified_evidence_paths and ledger byte hashes",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs"
+  ],
+  "results": [
+    {
+      "command": "Recount 38 ledger items against summary metrics",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028001.md",
+        "integrity_sha256": "2eb3e8f87af89fab3c487654a99b56697c1fb32038490108fe313f4e3616eafb"
+      }
+    },
+    {
+      "command": "Resolve verified evidence paths and artifact byte hashes",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028001.md",
+        "integrity_sha256": "2eb3e8f87af89fab3c487654a99b56697c1fb32038490108fe313f4e3616eafb"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028001.md",
+        "integrity_sha256": "2eb3e8f87af89fab3c487654a99b56697c1fb32038490108fe313f4e3616eafb"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028001.md",
+        "integrity_sha256": "2eb3e8f87af89fab3c487654a99b56697c1fb32038490108fe313f4e3616eafb"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028001.md",
+        "integrity_sha256": "2eb3e8f87af89fab3c487654a99b56697c1fb32038490108fe313f4e3616eafb"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-sensitive-logs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028001.md",
+        "integrity_sha256": "2eb3e8f87af89fab3c487654a99b56697c1fb32038490108fe313f4e3616eafb"
+      }
+    }
+  ],
+  "coverage": [
+    "30 mandatory and 8 excluded scope IDs against delivery plan sections 2.1, 2.2, 5, 6, 7, 11 and 12",
+    "ADR-007, ADR-008, ADR-009, ADR-012 through ADR-017, ADR-020, ADR-022, ADR-023, ADR-026, ADR-030, ADR-032, ADR-035, ADR-037 and ADR-038",
+    "Seven stated rehearsal gaps against docs/15, docs/31, go-live policy and repository files"
+  ],
+  "unverified_items": [
+    "No host login, iFlytek call, dual-host clinical replay or restore drill",
+    "Dirty worktree was not rebuilt as a clean candidate image",
+    "Historical ACI evidence files that exist were not re-executed"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028001.md",
+      "integrity_sha256": "2eb3e8f87af89fab3c487654a99b56697c1fb32038490108fe313f4e3616eafb"
+    },
+    {
+      "uri": "repo://docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.json",
+      "integrity_sha256": "af55a4ea81384dc70252377316659a793f26d99384dd37023db462294310f2f9"
+    },
+    {
+      "uri": "repo://docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md",
+      "integrity_sha256": "cf35b56809844eae72da1c12de136486e2d00d817969e89204809b52b7909a6e"
+    }
+  ],
+  "integrity_sha256": "5852ad7c87dcef5991c116822ab24bb2e3aa1e2de5df491a2ec71e0ef21dc293"
+}

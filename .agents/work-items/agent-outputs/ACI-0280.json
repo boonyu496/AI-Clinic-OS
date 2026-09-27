@@ -1,0 +1,53 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0280b001-2026-4280-b280-000000000001",
+  "work_item_id": "ACI-0280",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "requirements-governance",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0280a001-2026-4280-a280-000000000002",
+  "causation_id": "0280a001-2026-4280-a280-000000000001",
+  "risk_level": "MODERATE",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "依据独立复核 VR-028003（FAIL / REQUEST_CHANGES，codex@host 出具）完成 R4 终版返修：纠偏 ADR-024 映射新增 SCOPE-PLAT-04 必交迁移验证；显式补齐 SCOPE-SAFE-01/03 肝肾功能安全检查与缺失上下文弃答；落实 ADR-021/020 新增 SCOPE-FIN-03（期初应收受控导入与租户幂等）、SCOPE-OPS-03（USB/HID 扫码多候选确认与打印重试）及 SCOPE-OPS-01 待随访跨日只读投影契约；纳入所有者新增要求新增 SCOPE-DISP-08（表格进货必交）、SCOPE-DISP-09（拍照进货必交）、SCOPE-DISP-10（API 进货预留），并在 SCOPE-DISP-04 确立货位摆放必交但选填（未登记不阻断进销存与调剂）；按 VRF-028003-04 诚实化评级，将 CLIN-05、A11Y-02、SEC-02、CONT-01、CONT-02、TRAIN-01 降为 UNVERIFIED，FIELD_VERIFIED 严格归零；全量动态枚举重算 57 项分母（48 必交 + 9 排除，39 阻断 / 18 非阻断，33 TESTED / 15 UNVERIFIED / 9 NA），ADR 100% 映射与 100% 相对链接无断链；保持 AWAITING_VALIDATION 与上线门禁有效。",
+  "changed_paths": [
+    ".agents/work-items/ACI-0280.json",
+    ".agents/work-items/agent-outputs/ACI-0280.json",
+    ".agents/work-items/handoffs/ACI-0280.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/task-requests/ACI-0280.json",
+    ".agents/work-items/validation-reports/ACI-0280-VR-028001.json",
+    ".agents/work-items/validation-reports/ACI-0280-VR-028001.md",
+    ".agents/work-items/validation-reports/ACI-0280-VR-028002.json",
+    ".agents/work-items/validation-reports/ACI-0280-VR-028002.md",
+    ".agents/work-items/validation-reports/ACI-0280-VR-028003.json",
+    ".agents/work-items/validation-reports/ACI-0280-VR-028003.md",
+    "AI-HANDOFF.md",
+    "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.json",
+    "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md"
+  ],
+  "artifacts": [
+    {
+      "kind": "document",
+      "uri": "repo://docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.json",
+      "integrity_sha256": "33410349361d55c98791948dd4d0fec8ba8c41f060ea7d968f88f182c67b5906",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "document",
+      "uri": "repo://docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md",
+      "integrity_sha256": "6285f32f0390c9c3cb03face90fc21bc4840eefb38a43dc3e5bc0ab60336970c",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "integrity_sha256": "062e78109168d873019fbb907d2a731d323a42aaed6f623b25fbb0ae6a90446e"
+}
