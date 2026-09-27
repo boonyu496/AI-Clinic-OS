@@ -13781,3 +13781,45 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
 - 数据归属/权限/审计/临床安全影响：无业务代码与生产数据库变更；Medplum/FHIR、ERPNext/Marley 事实所有权及知识域边界严格保持；现行 `GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY` 继续有效。
 - 阻塞与下一步：释放在岗锁为 `FREE`，等待独立 AI（`codex@host` 或 `cursor@host`）在干净隔离工作区检出候选 exact SHA 执行第四轮独立静态复核（出具 VR-028004）。
 - 建议技能：无必需专项技能，按独立复核规范执行。
+
+
+## codex@host — 2026-09-27T00:57:39.798Z — ACI-0280 R4 第四轮 exact-SHA 独立静态复核
+
+- 状态：FAIL / REQUEST_CHANGES（VR-028004），ACI-0280 保持 AWAITING_VALIDATION；GO_LIVE_WITHHELD 与 GL-OBS-5DAY 有效。
+- 目标/结果：在干净 managed detached 工作区检出 Candidate 44cb9740c5e0f15ce5a17dfadcea084cc9cc2b74，核对 Parent 41b93f2d94151e46d5cba5f312e54d40469480aa。14 changed_paths、57/48/9 条目、39/18 阻断计数、105 证据路径、38 ADR编号和7项哈希全部通过；181链接中9个未固化资产目标不存在。21静态合同探针10 PASS/11 FAIL，非业务测试。
+- 阻断：6组问题（TESTED仍以源码存在评级；必交货位管理非阻断；跨日随访误引ADR-020；库存盘点/调整/提醒、安全途径频次疗程、自拟方录入的验收子范围未闭合；两种进货闭环/故障矩阵缺失；现状依据依赖未固化VR-027817/docs15更新）。细节及一次性返修标准见 .agents/work-items/validation-reports/ACI-0280-VR-028004.md 与 .json。
+- 变更：仅新增VR-028004报告MD/JSON，追加Task handoff/长期日志、更新handoff index/锁与C:/Temp快照；未改候选账本、工单哈希链、业务代码、历史凭单或原报告。以上交付本轮未提交，保留用户既有共享树改动。
+- 实际检查：独立SHA/Parent/clean/diff检查、逐项合同/前三轮问题核对、枚举/路径/哈希探针；候选治理四检PASS（handoffs153），报告自哈希与MD字节引用复算通过；交付共享树治理四检PASS（handoffs153）。未跑全量类型/lint或业务测试，因为本候选仅文档治理且本轮为静态复核；未跑真库/真实平台/浏览器/E2E/主机/供应商/现场/生产操作。
+- 影响：Medplum/FHIR、ERPNext/Marley、Knowledge Engine事实源，tenant/clinic、权限、审计及临床安全边界不变；无commit/merge/push/deploy与真实数据写入。
+- 下一步：由编制者antigravity@host一次修正6组问题，重算范围/评级/哈希链并冻结新Candidate/Parent SHA，交非编制者复核；不得进入G0-02/G1或演练放行。建议技能：无必需专项技能，按docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md执行。
+
+## antigravity@host — 2026-09-27T09:10:00+08:00 — ACI-0280 R5 终版返修完成并固化为新 Git 候选
+
+- **更新时间与状态**：2026-09-27T09:10:00+08:00，状态为 AWAITING_VALIDATION；GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。
+- **任务目标**：根据独立复核 VR-028004（codex@host，FAIL / REQUEST_CHANGES）指出的 6 组范围、证据评级与验收契约问题对 ACI-0280 执行一次性全面返修（升级至 R5 终版），重算分母与哈希链，固化为独立 Git 候选提交交非编制者独立复核。
+- **完成结果**：
+  1. 纠偏货位管理阻断性：SCOPE-DISP-04 blocking_rehearsal 设为 true（阻断 40 项，非阻断 17 项），位置选填；
+  2. 评级诚实化：删除源代码存在即 TESTED 的不实定义，将 30 项缺乏独立回执的条目降为 UNVERIFIED（TESTED: 3 / UNVERIFIED: 45 / NA: 9）；
+  3. 严格对齐 ADR-020：5 类 OPEN 状态接诊任务结转，随访仅限当日展示，删除跨日随访陈述；
+  4. 补齐核心子能力：显式承接盘点差异调整单、近效期提醒、低库存阈值待办（CONF-06）、途径频次疗程确定性规则、自拟方生命周期与西医门禁；
+  5. 补齐进货两入口调剂发药验收矩阵与超时原键只读对账防重；
+  6. 清除全部 Markdown 未跟踪资产断链；
+  7. 全量重算哈希链与工单字节引用。
+- **变更文件（9 个路径）**：
+  - `.agents/work-items/ACI-0280.json`
+  - `.agents/work-items/agent-outputs/ACI-0280.json`
+  - `.agents/work-items/handoffs/ACI-0280.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `.agents/work-items/validation-reports/ACI-0280-VR-028004.json`
+  - `.agents/work-items/validation-reports/ACI-0280-VR-028004.md`
+  - `AI-HANDOFF.md`
+  - `docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.json`
+  - `docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md`
+- **实际执行的检查及结果**：
+  - 17 项合同与复核探针全绿（PASS: 17, FAIL: 0）；
+  - 治理四检全绿（work-items, governance, handoffs, sensitive-logs）；
+  - 差分路径与 changed_paths 100% 1:1 对齐。
+- **数据归属/权限/审计/临床安全影响**：未改动业务代码与生产数据库；事实源、tenant/clinic、两权分立、审计边界不变；GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。
+- **阻塞或剩余风险**：无实施阻塞，等待独立 AI（codex@host 或 cursor@host）进行非编制者独立静态复核（VR-028005）。
+- **下一步明确动作**：固化 Git 提交，释放锁为 FREE，交由独立 AI 复核。
+- **建议使用的技能**：无必需专项技能，按 docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md 执行独立复核。

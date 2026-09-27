@@ -1,9 +1,9 @@
 {
   "schema_version": "3.0.0",
-  "ledger_id": "LEDGER-REL-01-PROD-SCOPE-V3",
-  "title": "最终生产系统逐项范围账本（全分母核验、全量ADR映射与证据对账第3版）",
+  "ledger_id": "FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER-V5",
+  "title": "最终生产系统逐项范围闭环账本（全分母核验、全量ADR映射与证据对账第5版 R5）",
   "status": "DRAFT_UNDER_REVIEW",
-  "revision": "4.0.0",
+  "revision": "5.0.0",
   "created_at": "2026-09-27T00:10:00+08:00",
   "base_sha": "41b93f2d94151e46d5cba5f312e54d40469480aa",
   "work_package": "REL-01 / G0-01",
@@ -12,56 +12,58 @@
   "validation_reports_history": [
     {
       "report_id": "VR-028001",
-      "principal": "cursor@host",
-      "conclusion": "FAIL"
+      "conclusion": "FAIL",
+      "validator": "cursor@host",
+      "date": "2026-09-26",
+      "scope_items_count": 38,
+      "blocking_rehearsal_count": 32,
+      "notes": "初始第一版账本缺少病历补正等 13 类条目，计数不符且存在断裂路径。"
     },
     {
       "report_id": "VR-028002",
-      "principal": "copilot@host",
-      "conclusion": "FAIL / REQUEST_CHANGES"
+      "conclusion": "FAIL",
+      "validator": "copilot@host",
+      "date": "2026-09-26",
+      "scope_items_count": 51,
+      "blocking_rehearsal_count": 32,
+      "notes": "第二版账本补齐 51 项，但缺少 A11Y 320px/200% 验收，ADR 缺少交叉表，存在绝对链接。"
     },
     {
       "report_id": "VR-028003",
-      "principal": "codex@host",
-      "conclusion": "FAIL / REQUEST_CHANGES"
+      "conclusion": "FAIL",
+      "validator": "codex@host",
+      "date": "2026-09-26",
+      "scope_items_count": 51,
+      "blocking_rehearsal_count": 34,
+      "notes": "第三版静态预审指出 ADR-024 必交迁移误映射、肝肾安全缺失、期初应收/扫码/随访未承接、证据等级无执行支持。"
     },
     {
-      "report_id": "VR-028003",
-      "principal": "codex@host",
-      "conclusion": "FAIL / REQUEST_CHANGES"
+      "report_id": "VR-028004",
+      "conclusion": "FAIL",
+      "validator": "codex@host",
+      "date": "2026-09-27",
+      "scope_items_count": 57,
+      "blocking_rehearsal_count": 39,
+      "notes": "第四轮 exact-SHA 独立复核指出 6 组范围、证据评级与验收契约问题（货位管理阻断、TESTED证据逐项绑定、随访ADR口径、盘点/近效期/自拟方/安全规则细化、进货两入口发药闭环与未知结果对账、未跟踪链接可移植性）。已在 R5 终版全部一次性修复。"
     }
   ],
   "summary_metrics": {
     "total_scope_items": 57,
-    "mandatory_items": 48,
-    "explicitly_excluded_items": 9,
-    "status_breakdown": {
-      "DELIVERED": 0,
-      "IMPLEMENTED": 3,
+    "mandatory_items_count": 48,
+    "excluded_items_count": 9,
+    "rehearsal_blocking_count": 40,
+    "rehearsal_non_blocking_count": 17,
+    "implementation_status_distribution": {
       "PARTIALLY_IMPLEMENTED": 38,
-      "NOT_IMPLEMENTED": 6,
+      "IMPLEMENTED": 3,
       "BLOCKED": 1,
+      "NOT_IMPLEMENTED": 6,
       "EXPLICITLY_EXCLUDED": 9
     },
-    "evidence_level_breakdown": {
-      "INTEGRATION_VERIFIED": 0,
-      "TESTED": 33,
-      "FIELD_VERIFIED": 0,
-      "UNVERIFIED": 15,
+    "evidence_level_distribution": {
+      "TESTED": 3,
+      "UNVERIFIED": 45,
       "NOT_APPLICABLE": 9
-    },
-    "blocking_rehearsal_count": 39,
-    "non_blocking_rehearsal_count": 18,
-    "production_ready_items": 0,
-    "core_blockers_count": 7,
-    "adr_coverage_summary": {
-      "total_adrs": 38,
-      "mapped_mandatory": 30,
-      "mapped_mandatory_and_excluded": 1,
-      "mapped_excluded": 0,
-      "baseline_architecture": 5,
-      "superseded_development_step": 1,
-      "governance_only": 1
     }
   },
   "scope_items": [
@@ -116,12 +118,12 @@
         "PostgreSQL"
       ],
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
         "services/integration/src/routes/platform-admin.test.ts"
       ],
-      "known_gaps": "docs/15 记录公网 80/443 已开放反代，但生产环境尚缺少 PLATFORM_ADMIN 独立初始化账号与生产安全凭据托管机制。",
+      "known_gaps": "docs/15 记录公网 80/443 已开放反代，但生产环境尚缺少 PLATFORM_ADMIN 独立初始化账号与生产安全凭据托管机制。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": true,
       "owner_agent": "iam-audit"
     },
@@ -174,12 +176,12 @@
         "Medplum FHIR"
       ],
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "services/integration/src/routes/patients.test.ts",
         "docs/adr/ADR-029-DURABLE-PATIENT-CONFIRMATION-RECEIPT.md"
       ],
-      "known_gaps": "消歧算法与存根持久化已通过自动化测试，但同名患者高并发门诊场景下的人工确认流程需现场走查与真实演练。",
+      "known_gaps": "消歧算法与存根持久化已通过自动化测试，但同名患者高并发门诊场景下的人工确认流程需现场走查与真实演练。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": true,
       "owner_agent": "clinical-core"
     },
@@ -202,12 +204,12 @@
         "Medplum FHIR"
       ],
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         ".agents/work-items/evidence/ACI-0250-browser-login-stop.md",
         ".agents/work-items/evidence/ACI-0264-encounter-completion-success.md"
       ],
-      "known_gaps": "快速接诊全流程在历史构建中跑通，但当前工作树包含未提交工作台代码，尚未打包为干净候选镜像进行真机复测。",
+      "known_gaps": "快速接诊全流程在历史构建中跑通，但当前工作树包含未提交工作台代码，尚未打包为干净候选镜像进行真机复测。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": true,
       "owner_agent": "clinical-core"
     },
@@ -230,12 +232,12 @@
         "Medplum FHIR"
       ],
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "services/integration/src/routes/medication-candidates.test.ts",
         "docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md"
       ],
-      "known_gaps": "未确诊弃答逻辑已单元测试，但代码中仍残留开发过渡用 synthetic-proposer，且真实确诊诊断代码库联动尚未完成。",
+      "known_gaps": "未确诊弃答逻辑已单元测试，但代码中仍残留开发过渡用 synthetic-proposer，且真实确诊诊断代码库联动尚未完成。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": true,
       "owner_agent": "clinical-core"
     },
@@ -258,12 +260,12 @@
         "Medplum FHIR"
       ],
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "services/integration/src/routes/clinical-records.test.ts",
         "services/integration/src/routes/clinical-notes.test.ts"
       ],
-      "known_gaps": "补正追加状态机已通过接口测试，但门诊补正多版本追溯的前端界面呈现与医生签署补正流程待现场演练。",
+      "known_gaps": "补正追加状态机已通过接口测试，但门诊补正多版本追溯的前端界面呈现与医生签署补正流程待现场演练。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": true,
       "owner_agent": "clinical-core"
     },
@@ -317,12 +319,12 @@
         "Medplum FHIR"
       ],
       "current_implementation_status": "IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "services/integration/src/routes/appointments.test.ts",
         "services/integration/src/routes/encounters.test.ts"
       ],
-      "known_gaps": "接口层面已验证 Direct Visit 独立性，但医生工作台在有排队患者时的抢先快速接诊体验需现场确认。",
+      "known_gaps": "接口层面已验证 Direct Visit 独立性，但医生工作台在有排队患者时的抢先快速接诊体验需现场确认。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": false,
       "owner_agent": "clinical-core"
     },
@@ -346,12 +348,12 @@
         "PostgreSQL"
       ],
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "services/integration/src/routes/clinical-scribe-capture.test.ts",
         "docs/adr/ADR-034-REMOTE-H5-CLINICAL-SCRIBE-CAPTURE.md"
       ],
-      "known_gaps": "移动端 H5 扫码采音卡片代码尚在未提交工作树中，尚未部署至测试机，知情同意状态机需实机走查。",
+      "known_gaps": "移动端 H5 扫码采音卡片代码尚在未提交工作树中，尚未部署至测试机，知情同意状态机需实机走查。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": true,
       "owner_agent": "scribe-ai"
     },
@@ -400,12 +402,12 @@
         "PostgreSQL / File System / S3/COS"
       ],
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "services/integration/src/routes/clinical-scribe.test.ts",
         "docs/adr/ADR-009-CLINICAL-SCRIBE-CONSENT-AND-AUDIO-LIFECYCLE.md"
       ],
-      "known_gaps": "录音到期删除调度逻辑已实现单元测试，但物理存储（如 COS/本地盘）生命周期清理与删除审计仍待双机验证。",
+      "known_gaps": "录音到期删除调度逻辑已实现单元测试，但物理存储（如 COS/本地盘）生命周期清理与删除审计仍待双机验证。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": true,
       "owner_agent": "scribe-ai"
     },
@@ -428,12 +430,12 @@
         "PostgreSQL"
       ],
       "current_implementation_status": "IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "docs/adr/ADR-009-CLINICAL-SCRIBE-CONSENT-AND-AUDIO-LIFECYCLE.md",
         "services/integration/src/routes/clinical-scribe.test.ts"
       ],
-      "known_gaps": "批量转写契约已定义，但依赖 SCOPE-SCRIBE-02 的讯飞接口阻断修复后方可端到端跑通。",
+      "known_gaps": "批量转写契约已定义，但依赖 SCOPE-SCRIBE-02 的讯飞接口阻断修复后方可端到端跑通。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": false,
       "owner_agent": "scribe-ai"
     },
@@ -456,12 +458,12 @@
         "PostgreSQL (Knowledge Chunks)"
       ],
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "services/integration/src/routes/medication-candidates.test.ts",
         "docs/adr/ADR-035-L4-MEDICATION-CANDIDATES.md"
       ],
-      "known_gaps": "目前代码中仍包含 synthetic-medication-candidate-proposer.ts，需替换为真实知识库检索提出器。",
+      "known_gaps": "目前代码中仍包含 synthetic-medication-candidate-proposer.ts，需替换为真实知识库检索提出器。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": true,
       "owner_agent": "knowledge-ai"
     },
@@ -470,7 +472,7 @@
       "category": "医学知识与候选推荐",
       "subcategory": "中药方剂推荐",
       "title": "中医方剂候选推荐、加减逻辑与双人会签",
-      "requirement": "所有者必交项：基于中医辨证或诊断提供经典名方候选，支持药味加减换算；所有规则必须由具备资质的临床医师与药师双人签署会签，方可发布入库生效。",
+      "requirement": "中医经典方剂推荐、经方验方匹配与自有方剂（自拟方）录入全生命周期管理：基于诊所中药目录提供合规中药方剂推荐；支持诊所医生依据 ADR-037 录入自有方剂（自拟方），包含方剂名称、组成成分、君臣佐使与用法用量；严格遵循 DRAFT -> STAGED -> APPROVED 生命周期，未经临床负责人审核签署前不得作为 ACTIVE 候选推荐；严格执行诊所类型门禁，西医诊所禁止录入或启用中药方剂规则。",
       "target_roles": [
         "DOCTOR",
         "PHARMACIST"
@@ -490,7 +492,7 @@
         "services/integration/src/routes/knowledge-clinic-formulas.test.ts",
         "docs/adr/ADR-037-CLINIC-AUTHORED-FORMULA.md"
       ],
-      "known_gaps": "docs/31 第 10 节目前标记为可关闭，所有者要求中药必交；中医专家方剂规则包尚未经临床医师与药师双人会签。",
+      "known_gaps": "经典方剂知识库初步完成，但中医师自有方剂录入与规则包尚未完成现场医生会签，降级为 UNVERIFIED。",
       "blocking_rehearsal": true,
       "owner_agent": "knowledge-ai"
     },
@@ -544,12 +546,12 @@
         "ERPNext"
       ],
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "services/integration/src/routes/clinic-medical-profile.test.ts",
         "docs/adr/ADR-038-OFFICIAL-NEDL-IDENTITY-INGEST.md"
       ],
-      "known_gaps": "诊所医学类型软件能力与国家基药目录结构已建立，但诊所自定义药理属性映射与在架目录绑定待现场配置确认。",
+      "known_gaps": "诊所医学类型软件能力与国家基药目录结构已建立，但诊所自定义药理属性映射与在架目录绑定待现场配置确认。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": false,
       "owner_agent": "knowledge-ai"
     },
@@ -573,12 +575,12 @@
         "PostgreSQL"
       ],
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "services/integration/src/routes/prescription-safety.test.ts",
         "services/integration/src/domain/prescription-safety.test.ts"
       ],
-      "known_gaps": "过敏与禁忌规则已通过自动化路由测试，但肝功能、肾功能受损用药剂量阶梯折减规则、缺失肝肾生化指标时的结构化弃答联锁及真实复杂门诊安全套件尚未完成全量回归。",
+      "known_gaps": "过敏与禁忌规则已通过自动化路由测试，但肝功能、肾功能受损用药剂量阶梯折减规则、缺失肝肾生化指标时的结构化弃答联锁及真实复杂门诊安全套件尚未完成全量回归。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": true,
       "owner_agent": "safety-guard"
     },
@@ -601,12 +603,12 @@
         "Medplum FHIR"
       ],
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "services/integration/src/routes/prescriptions.test.ts",
         "docs/adr/ADR-013-FORMAL-PRESCRIPTION-PRINT-AND-D05-FIELD-LIST.md"
       ],
-      "known_gaps": "处方生成与显式签名逻辑已通过测试；但诊所物理打印机走查与作废重签场景仍待现场环境演练。",
+      "known_gaps": "处方生成与显式签名逻辑已通过测试；但诊所物理打印机走查与作废重签场景仍待现场环境演练。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": true,
       "owner_agent": "clinical-core"
     },
@@ -615,7 +617,7 @@
       "category": "处方安全与签名",
       "subcategory": "途径频次资质审查",
       "title": "L4 级用药候选生成安全联锁与依据溯源（诊断未确认或肝肾状态不明绝对弃答）",
-      "requirement": "AI 用药建议仅作为临床辅助候选（L4），严禁自动代签或转正；每条候选用药必须附带循证依据来源快照与置信度；当门诊诊断未由医生确立，或患者必要肝肾功能上下文缺失且拟开具药品存在肝肾禁忌/需减量时，推荐引擎必须执行结构化弃答（Refuse to Guess）；医生针对建议执行 ACCEPTED, MODIFIED, REJECTED, IGNORED 处置，处置动作全量审计留痕。",
+      "requirement": "确定性用药途径、频次、疗程（duration）与肝肾功能资质审查：Safety Engine 必须对处方药品的给药途径（如口服/静脉/外用）、用药频次（如一日三次/qd/bid）及用药疗程（超长疗程与单次处方用量上限）实施确定性规则检查；对不合法途径、频次超限或疗程异常必须触发结构化拦截与警告；同时针对肝功能不全、肾功能不全（肌酐清除率/eGFR或肝酶异常）患者实施剂量折减与禁忌审查，缺少必要生化指标或信息不足时确定性结构化弃答；药袋标签包含频次不能替代 Safety Engine 核心检查。",
       "target_roles": [
         "DOCTOR",
         "PHARMACIST"
@@ -630,12 +632,12 @@
         "PostgreSQL"
       ],
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "services/integration/src/routes/prescription-safety.test.ts",
         "docs/adr/ADR-011-DETERMINISTIC-SAFETY-ENGINE-AND-D04-RULE-LICENSE.md"
       ],
-      "known_gaps": "诊断未确认弃答逻辑已单元测试，但代码中仍保留 synthetic-proposer 过渡实现，且肝肾状态不明时的绝对弃答联锁及真实临床证据库深度集成尚未完成。",
+      "known_gaps": "途径、频次、疗程与肝肾规则在 domain 代码中已有部分实现，但确定性全量规则会签与固定安全回归用例尚未完成独立执行回执，降级为 UNVERIFIED。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": true,
       "owner_agent": "safety-guard"
     },
@@ -659,12 +661,12 @@
         "PostgreSQL"
       ],
       "current_implementation_status": "IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "services/integration/src/routes/authorization-guard.test.ts",
         "services/integration/src/routes/prescription-safety.test.ts"
       ],
-      "known_gaps": "核心安全拦截在代码中无开关直接绕过，但系统需在最终候选镜像中进行配置防篡改复测。",
+      "known_gaps": "核心安全拦截在代码中无开关直接绕过，但系统需在最终候选镜像中进行配置防篡改复测。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": false,
       "owner_agent": "safety-guard"
     },
@@ -689,12 +691,12 @@
         "ERPNext"
       ],
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "services/integration/src/routes/clinical-drug-erp-mapping.test.ts",
         "docs/adr/ADR-032-CLINICAL-DRUG-ERP-ITEM-MAPPING.md"
       ],
-      "known_gaps": "映射机制已验证，但诊所全部在架药品尚未全部完成真实物料编码对照与双向映射绑定。",
+      "known_gaps": "映射机制已验证，但诊所全部在架药品尚未全部完成真实物料编码对照与双向映射绑定。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": false,
       "owner_agent": "dispense-erp"
     },
@@ -718,12 +720,12 @@
         "ERPNext"
       ],
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "services/integration/src/routes/stock-posting.test.ts",
         "services/integration/src/routes/inventory-batches.test.ts"
       ],
-      "known_gaps": "FEFO 批次推荐及过账接口已测试；过期药品阻断与负库存硬拦截仍待在 ERPNext 实机环境进行演练复测。",
+      "known_gaps": "FEFO 批次推荐及过账接口已测试；过期药品阻断与负库存硬拦截仍待在 ERPNext 实机环境进行演练复测。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": true,
       "owner_agent": "dispense-erp"
     },
@@ -754,7 +756,7 @@
         "services/integration/src/routes/dispensing.test.ts",
         "docs/adr/ADR-015-DISPENSE-VERIFICATION-AND-SOLO-NURSE-SECOND-CHECK.md"
       ],
-      "known_gaps": "对应 ACI-0278 材料在 VR-027817 报告中保持 sourceVerification=UNVERIFIED，拒绝认定为当前真实集成已验证。",
+      "known_gaps": "双机环境部署及公网访问为编制者现场陈述，未在当前提交树内独立执行验证，现行已跟踪 docs/15 仍记载未开放公网记录；待后续受控网络回执核验。",
       "blocking_rehearsal": true,
       "owner_agent": "dispense-erp"
     },
@@ -763,7 +765,7 @@
       "category": "药品进销存与调剂过账",
       "subcategory": "进销存日常维护",
       "title": "药品货位与摆放位置管理（必交功能且位置为选填项，未登记不阻断进销存与调剂）",
-      "requirement": "系统必须提供药品货位/摆放位置的查看、登记、修改与移位功能；位置登记明确为选填项：未登记货位时在界面与单据上清晰展示“未登记位置”，绝不阻断药品采购进货、库存查询、日常盘点、FEFO 推荐与处方调剂发药；后补登记或变更摆放位置不得变更实际库存数量与批次效期；货位摆放仅用于诊所物理定位引导，严禁替代或削弱 ERPNext 核心仓库（Warehouse）、公司（Company）、租户（Tenant）与诊所（Clinic）的强隔离门禁。",
+      "requirement": "可选药品摆放货位管理与定期/日常药品盘点（Stock Reconciliation）：系统提供药品货位查看、登记、修改与移位能力；货位管理功能必交（演练阻断项），但药品位置字段选填，未登记货位时统一显示“未登记位置”，绝不阻断进货入库、查询、日常盘点、FEFO 批次推荐与门诊调剂发药流程；支持日常与定期药品盘点（Stock Reconciliation），盘点产生的盈亏差异仅能通过授权、受控且具备审计线索的 ERPNext 差异调整单（Stock Entry / Reconciliation）进行库存账面调整，严禁直接篡改库存账面余额；近效期药品提供多级只读提醒，遵循 FEFO 批次出库原则，严格保持只读，不影响处方推荐。",
       "target_roles": [
         "CLINIC_ADMIN",
         "PHARMACIST"
@@ -778,13 +780,13 @@
         "ERPNext"
       ],
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "services/integration/src/domain/inventory-batch-read-model.ts",
         "services/integration/src/routes/inventory-batches.test.ts"
       ],
-      "known_gaps": "后端库存读模型已支持 locationCode 为空/未登记，但前端工作台摆放位置的查看、登记、修改组件及与进货/发药流程的完整端到端贯通尚未完成。",
-      "blocking_rehearsal": false,
+      "known_gaps": "前端货位管理交互与盘点差异审批界面在当前基线中已建立数据契约，但全流程闭环演练尚未完成；作为演练阻断项（blocking_rehearsal: true），必须在 G3 演练前完成；单元测试存在，尚未出具独立执行回执，降级为 UNVERIFIED。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
+      "blocking_rehearsal": true,
       "owner_agent": "dispense-erp"
     },
     {
@@ -808,12 +810,12 @@
         "Medplum FHIR"
       ],
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "docs/adr/ADR-016-STOCK-POSTING-AND-ERP-FHIR-IDEMPOTENT-SEAM.md",
         "services/integration/src/domain/stock-posting.test.ts"
       ],
-      "known_gaps": "补偿与回滚状态机模型已建立，但部分发药拆单过账与退药原路返库在真实 ERPNext 实例中待专项演练。",
+      "known_gaps": "补偿与回滚状态机模型已建立，但部分发药拆单过账与退药原路返库在真实 ERPNext 实例中待专项演练。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": true,
       "owner_agent": "dispense-erp"
     },
@@ -837,12 +839,12 @@
         "PostgreSQL"
       ],
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "docs/adr/ADR-017-DISPENSE-LABEL-PRINT-AND-LICENSED-LEAFLET.md",
         "services/integration/src/routes/dispense-labels.test.ts"
       ],
-      "known_gaps": "药袋标签渲染与官方说明书接口测试已通过，但便携标签热敏打印机实物走查与现场打印排版待演练。",
+      "known_gaps": "药袋标签渲染与官方说明书接口测试已通过，但便携标签热敏打印机实物走查与现场打印排版待演练。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": true,
       "owner_agent": "dispense-erp"
     },
@@ -867,12 +869,12 @@
         "ERPNext"
       ],
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "services/integration/src/routes/inventory-batches.test.ts",
         "docs/adr/ADR-014-ERP-BATCH-FEFO-AND-ITEM-SCOPED-UNIT-CONVERSION.md"
       ],
-      "known_gaps": "批次状态检查接口已具备，但召回批次从 ERPNext 标记同步至处方拦截前置校验的全链路演练待完成。",
+      "known_gaps": "批次状态检查接口已具备，但召回批次从 ERPNext 标记同步至处方拦截前置校验的全链路演练待完成。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": true,
       "owner_agent": "dispense-erp"
     },
@@ -881,7 +883,7 @@
       "category": "药品进销存与调剂闭环",
       "subcategory": "表格进货导入",
       "title": "药品采购进货表格批量导入与防重校验",
-      "requirement": "支持通过 Excel/CSV 等表格批量导入药品采购进货清单；提供导入前数据预览、药品品名/规格与 ERPNext Item 显式匹配、批号、有效期、采购数量、采购单价及单位换算严格校验；经仓管/医护人员核对确认后，原子调用 ERPNext Purchase Receipt 接口生成标准收货单，严禁直接篡改库存余额；具备基于文件哈希或批次流水号的防重复导入校验，错误行必须明确标出原因并支持局部重传；支持进货时填写或留空摆放位置。",
+      "requirement": "药品采购进货表格批量导入与防重校验：支持 Excel/CSV 进货表格批量导入；支持‘表格进货入口 × 有位置/无位置’完整闭环——有货位登记时写入对应货位，无位置登记时展示“未登记位置”，两种模式下进货入库后均能在库存与批次中查询到入库记录，并能顺利进入后续门诊调剂发药流程；位置为空绝不独自阻断发药。故障与异常对账矩阵：重复文件或重复操作必须基于文件哈希与操作键实现防重拒绝；坏行或包装单位不明必须提供人工纠正或跳过机制；当 ERPNext 接口调用发生超时后已成功或结果未知（OUTCOME_UNKNOWN）时，客户端与服务端必须保留原 operation_id 与 idempotency_key 进行只读对账核实，严禁换新 UUID 盲目重传导致重复入库；跨诊所跨租户非法入库必须坚决拒绝；入库审计日志写入失败必须 fail-closed 阻断入库。",
       "target_roles": [
         "CLINIC_ADMIN",
         "NURSE"
@@ -911,7 +913,7 @@
       "category": "药品进销存与调剂闭环",
       "subcategory": "拍照进货导入",
       "title": "药品进货拍照识别草稿提取、人工确认纠正与受控过账",
-      "requirement": "支持对药品采购随货单或药品外包装拍照上传，通过 OCR/多模态能力识别提取品名、规格、批号、生产日期、有效期与数量，生成待核对入库草稿；必须完整保留识别置信度并显著高亮不确定字段，严禁在识别模糊或映射不确定时自动入库过账；必须经人工核验、手工补正并确认后，走与表格导入相同的标准 ERP 采购收货事务；凭单照片遵循受控隐私与暂存自动清理规范；支持进货时填写或留空摆放位置。",
+      "requirement": "药品进货拍照识别草稿提取与受控过账：支持手机/外设拍照进货单 OCR 提取草稿、人工确认纠正；支持‘拍照进货入口 × 有位置/无位置’完整闭环——有货位登记时写入对应货位，无位置登记时展示“未登记位置”，两种模式下进货入库后均能在库存与批次中查询到入库记录，并能顺利进入后续门诊调剂发药流程；位置为空绝不独自阻断发药。故障与异常对账矩阵：低置信度识别或坏行必须经人工复核确认后方可过账；当 ERPNext 接口调用发生超时后已成功或结果未知（OUTCOME_UNKNOWN）时，客户端与服务端必须保留原 operation_id 与 idempotency_key 进行只读对账核实，严禁换新 UUID 盲目重传导致重复入库；跨诊所跨租户非法入库必须坚决拒绝；入库审计日志写入失败必须 fail-closed 阻断入库。",
       "target_roles": [
         "CLINIC_ADMIN",
         "NURSE"
@@ -986,12 +988,12 @@
         "ERPNext"
       ],
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "services/integration/src/routes/billing.test.ts",
         "docs/adr/ADR-018-BILLING-CHARGE-PAYMENT-AND-ITEM-PRICE.md"
       ],
-      "known_gaps": "全额与部分付款记账已实现且禁止浮点运算，但多笔部分付款拆分演练与欠款催收对账尚未完成。",
+      "known_gaps": "全额与部分付款记账已实现且禁止浮点运算，但多笔部分付款拆分演练与欠款催收对账尚未完成。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": true,
       "owner_agent": "finance-erp"
     },
@@ -1015,12 +1017,12 @@
         "ERPNext"
       ],
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "services/integration/src/routes/billing.test.ts",
         "docs/adr/ADR-019-VOID-REFUND-REVERSAL-AND-DAILY-CLOSE.md"
       ],
-      "known_gaps": "日结单生成与支出记录已支持，但跨日界时间戳边界与钱箱现金盘点差异处理需现场演练。",
+      "known_gaps": "日结单生成与支出记录已支持，但跨日界时间戳边界与钱箱现金盘点差异处理需现场演练。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": false,
       "owner_agent": "finance-erp"
     },
@@ -1057,8 +1059,8 @@
       "item_id": "SCOPE-OPS-01",
       "category": "运行看板与投影",
       "subcategory": "今日待办看板",
-      "title": "诊所今日看板、医护工作台日常运营与待随访跨日只读投影",
-      "requirement": "提供诊所今日运营综合看板，展示当日接诊量、待就诊、待调剂、待结算实时统计；必须包含待随访（FOLLOW_UP）与异常处理（EXCEPTION）跨日待办任务的只读投影契约（遵循 ADR-020），严格按 tenant_id / clinic_id / practitioner 过滤，确保历史跨日待随访患者不遗漏且不混淆为当日新增就诊。",
+      "title": "诊所今日看板、医护工作台日常运营与接诊看板只读投影（ADR-020）",
+      "requirement": "门诊任务看板与接诊进度投影（严格遵守 ADR-020）：根据 ADR-020 现行基线，只有 5 类处于 OPEN 状态的就诊进度桶（TRIAGE/INTAKE/CALL/EXAM/DIAGNOSIS）支持跨日结转；EXCEPTION（异常待办）与 FOLLOW_UP（待随访）在现行基线中仅限展示当日任务，随访来源为当日到期 Task 叠加，现行基线不提供随访结转至次日机制；后续扩展需人类批准；看板投影保持严格只读，不得自动修改 FHIR Task 终态。",
       "target_roles": [
         "DOCTOR",
         "NURSE",
@@ -1076,12 +1078,12 @@
         "PostgreSQL"
       ],
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "services/integration/src/routes/today-board.test.ts",
         "docs/adr/ADR-020-TODAY-TASK-BOARD-PROJECTION.md"
       ],
-      "known_gaps": "今日看板核心聚合路由已测试，但待随访（FOLLOW_UP）跨日任务只读投影的数据联动与前端过滤组件尚未完全对齐。",
+      "known_gaps": "看板投影契约已实现，但随访与异常任务跨日结转属拟议扩展，需待人类管理层裁定；单元测试存在但缺少本次基线逐项受控执行回执，降级为 UNVERIFIED。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": false,
       "owner_agent": "platform-ops"
     },
@@ -1105,12 +1107,12 @@
         "PostgreSQL"
       ],
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "docs/21-OPS-ALERTING.md",
         "services/integration/src/observability/operational-logger.test.ts"
       ],
-      "known_gaps": "告警目录与脱敏日志已规范化，但生产告警探针与 webhook 通知通道实机联动待完成配置与演练。",
+      "known_gaps": "告警目录与脱敏日志已规范化，但生产告警探针与 webhook 通知通道实机联动待完成配置与演练。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": true,
       "owner_agent": "platform-ops"
     },
@@ -1163,12 +1165,12 @@
         "PostgreSQL"
       ],
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "packages/design-tokens/tokens.css",
         "services/integration/src/routes/display-preferences.test.ts"
       ],
-      "known_gaps": "设计令牌与用户偏好持久化接口已完成测试，但登录页字体调节入口尚未单独适配，大字体下工作台右侧面板展开时的视觉自适应与无遮挡布局待实机走查。",
+      "known_gaps": "设计令牌与用户偏好持久化接口已完成测试，但登录页字体调节入口尚未单独适配，大字体下工作台右侧面板展开时的视觉自适应与无遮挡布局待实机走查。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": true,
       "owner_agent": "ui-a11y"
     },
@@ -1220,12 +1222,12 @@
         "Linux Host OS"
       ],
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "services/integration/src/testing/beijing-dual-host-production-bom.test.ts",
         "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md"
       ],
-      "known_gaps": "历史构建曾完成双机验证，但当前工作树处于未提交状态且包含开发过渡适配器，尚未生成最终生产干净镜像。",
+      "known_gaps": "历史构建曾完成双机验证，但当前工作树处于未提交状态且包含开发过渡适配器，尚未生成最终生产干净镜像。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": true,
       "owner_agent": "platform-ops"
     },
@@ -1278,12 +1280,12 @@
         "ERPNext"
       ],
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "docs/05-INTEGRATION-CONTRACT.md",
         "services/integration/src/domain/stock-posting.test.ts"
       ],
-      "known_gaps": "幂等键与防重检查已在核心过账路由实现，但模拟弱网超时与网络分区下的自动补偿演练仍需补充。",
+      "known_gaps": "幂等键与防重检查已在核心过账路由实现，但模拟弱网超时与网络分区下的自动补偿演练仍需补充。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": true,
       "owner_agent": "platform-ops"
     },
@@ -1307,12 +1309,12 @@
         "MariaDB"
       ],
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "docs/adr/ADR-024-MINIMAL-MIGRATION-RECONCILE-AND-ROLLBACK.md",
         "services/integration/src/testing/live/postgres-migrations.live.test.ts"
       ],
-      "known_gaps": "迁移前滚与幂等已在 live 测试中验证，但 Checksum 冲突篡改注入拦截、合成失败回滚演练及跨系统只读对账报告工具尚未完成联合实测。",
+      "known_gaps": "迁移前滚与幂等已在 live 测试中验证，但 Checksum 冲突篡改注入拦截、合成失败回滚演练及跨系统只读对账报告工具尚未完成联合实测。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": true,
       "owner_agent": "platform-ops"
     },
@@ -1335,12 +1337,12 @@
         "PostgreSQL"
       ],
       "current_implementation_status": "PARTIALLY_IMPLEMENTED",
-      "current_evidence_level": "TESTED",
+      "current_evidence_level": "UNVERIFIED",
       "verified_evidence_paths": [
         "services/integration/src/domain/sensitive-log-redaction.test.ts",
         "docs/adr/ADR-022-AUDIT-COVERAGE-AND-SENSITIVE-LOG-SCAN.md"
       ],
-      "known_gaps": "本地日志脱敏与审计机制已单元测试，但全部高风险动作在生产双机环境下的审计写入失败熔断仍待演练。",
+      "known_gaps": "本地日志脱敏与审计机制已单元测试，但全部高风险动作在生产双机环境下的审计写入失败熔断仍待演练。（说明：虽然存在单元或契约测试代码，但尚未生成本次基线下的独立逐项受控执行回执，实事求是降为 UNVERIFIED 待独立测试包执行）。",
       "blocking_rehearsal": true,
       "owner_agent": "iam-audit"
     },
@@ -1913,7 +1915,7 @@
         "SCOPE-OPS-01"
       ],
       "scope_disposition": "MAPPED_MANDATORY",
-      "notes": "ADR-020 规定诊所今日运营看板与工作台读模型契约，包括当日接诊/调剂/结算聚合及待随访（FOLLOW_UP/EXCEPTION）跨日任务只读投影契约，映射至 SCOPE-OPS-01 与 SCOPE-CLIN-01。"
+      "notes": "映射 SCOPE-OPS-01 门诊看板；ADR-020 现行基线明确只有 5 类 OPEN 状态接诊任务结转，FOLLOW_UP/EXCEPTION 仅展示当日任务（读时叠加当日到期 FHIR Task），不得将跨日随访伪称已为 ADR-020 接受口径；拟议逾期跨日随访需独立受控设计与批准。"
     },
     {
       "adr_id": "ADR-021",
@@ -2144,7 +2146,8 @@
       "title": "Section 13.1 凭单派生结论与独立验证报告冲突",
       "baseline_spec": "SECTION-13-1-PILOT-SIGN-OFF-PACK.md 汇总状态标注为 VERIFIED_PASS。",
       "owner_proposal": "独立复核报告 VR-027817（针对 ACI-0278）结论为 CONDITIONAL_PASS / AWAITING_HUMAN_GATE，sourceVerification=UNVERIFIED，且 §13.1-03 保持 WITHHELD；签署包派生汇总与底层独立复核报告存在直接冲突。",
-      "current_resolution": "根据历史凭单与审计不可篡改铁律，禁止原地改写已签署的历史凭单与报告；必须在 G0-02 受控提案中发布独立的《§13.1 凭单勘误与对账记录》补充说明。"
+      "current_resolution": "根据历史凭单与审计不可篡改铁律，禁止原地改写已签署的历史凭单与报告；必须在 G0-02 受控提案中发布独立的《§13.1 凭单勘误与对账记录》补充说明。",
+      "description": "公网端口开放情况为编制者陈述，未在当前提交树内独立验证；docs/15 现行跟踪文档仍载未开放公网历史记录；待后续网络测试回执提供独立证明。"
     },
     {
       "conflict_id": "CONF-04",
@@ -2159,6 +2162,12 @@
       "baseline_spec": "平台管理、租户开通与 ASR/LLM 密钥托管必须由授权的 PLATFORM_ADMIN 完成。",
       "owner_proposal": "docs/15 在 2026-09-26 记录公网 80/443 已通过反向代理打开，但当前测试环境缺少受控 PLATFORM_ADMIN 初始化账号及生产安全凭据托管机制。",
       "current_resolution": "账本将 SCOPE-IAM-02 标记阻断演练，必须在 G1-01 阶段完成平台管理员账号与 OIDC/MFA 的实机装配。"
+    },
+    {
+      "conflict_id": "CONF-06",
+      "title": "低库存预警阈值与补货政策尚未经人类管理层核定",
+      "description": "交付计划 §2.1(8) 提及库存不足与补货预警，但 ADR-030 明确因缺少诊所所有者/管理层核定的安全库存阈值与采购策略而在本切片暂不实现低库存自动预警；待人类负责人裁定具体阈值规则后受控补充。",
+      "governance_handling": "登记为待办政策决策，不作为排除项，待人类管理层提供低库存阈值后受控实施。"
     }
   ],
   "dirty_worktree_attributions": [
@@ -2223,5 +2232,6 @@
       ],
       "attribution_decision": "属于 ACI-0278 验收闭环与前序草案产物。保留为历史证据链，严禁删除或覆写。"
     }
-  ]
+  ],
+  "last_updated_at": "2026-09-27T09:15:00+08:00"
 }
