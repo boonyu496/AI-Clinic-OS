@@ -1,0 +1,56 @@
+{
+  "candidate": "93967dc5b050463c4071fdb2d081126fc83ac1dc",
+  "parent": "d202c381614558e92f82092cf05519c8f87d5cd9",
+  "head": "93967dc5b050463c4071fdb2d081126fc83ac1dc",
+  "actualParent": "d202c381614558e92f82092cf05519c8f87d5cd9",
+  "detached": true,
+  "reviewDirectory": "C:/Users/陈雨/.codex/worktrees/aci0283-r3-review/Clinic Management System",
+  "changed_paths": [
+    ".agents/work-items/ACI-0283.json",
+    ".agents/work-items/agent-outputs/ACI-0283.json",
+    ".agents/work-items/evidence/ACI-0283-platform-admin-custody-audit.md",
+    ".agents/work-items/handoffs/ACI-0283.md",
+    "infra/docker/production/provision-platform-admin.sh",
+    "infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs"
+  ],
+  "diffCheck": {
+    "status": 0,
+    "signal": null,
+    "output": [
+      null,
+      "",
+      ""
+    ],
+    "pid": 7220,
+    "stdout": "",
+    "stderr": ""
+  },
+  "sourceChanges": "",
+  "install": {
+    "command": "corepack pnpm install --frozen-lockfile --ignore-scripts",
+    "exit": 0,
+    "stdout": "Scope: all 5 workspace projects\nAlready up to date\nDone in 344ms using pnpm v11.16.0",
+    "note": "Reused independent reviewer dependencies; lock unchanged; lifecycle scripts disabled."
+  },
+  "untracked": "?? \"C\\357\\200\\272/\"",
+  "untrackedExcluded": "Legacy R3 synthetic C directory; no new candidate source changes.",
+  "inputFiles": 640,
+  "probes": {
+    "total": 15,
+    "passed": 9,
+    "failed": 6
+  },
+  "direct": {
+    "total": 20,
+    "passed": 19
+  },
+  "recursive": {
+    "total": 17,
+    "passed": 16,
+    "missingUnique": [
+      ".agents/work-items/validation-reports/ACI-0283-VR-028305.json"
+    ]
+  },
+  "environment": "NOT_RUN real DB/Dex/Provider/KMS/browser; synthetic fake Docker only",
+  "probeVariants": "Original R4 23 and R5 13 replay; R6 uses private AUDIT_* fixture variables instead of REVIEW_*, equivalent new sub, full-field target collisions, signal live-state assertion; candidate source unchanged."
+}

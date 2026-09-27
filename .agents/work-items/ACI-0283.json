@@ -22,6 +22,7 @@
     "不侵入 G1-01-B 的内部工作台鉴权或 G1-01-C 的端口收敛边界"
   ],
   "allowed_paths": [
+    ".gitattributes",
     ".agents/work-items/**",
     "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
     "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
@@ -63,11 +64,11 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0283.json",
-    "integrity_sha256": "4c4c4272b27337e557ae056360724a207299e28c9f498cba891688cae21f0a4f"
+    "integrity_sha256": "a784220241f1595688f7f2f40d2d54584c3a7709dea2b3bd220a6fb58ea57a6c"
   },
   "validation_report_ref": {
-    "uri": "repo://.agents/work-items/validation-reports/ACI-0283-VR-028305.json",
-    "integrity_sha256": "deafc7b41a0480e824d72639962c956dc8b244e0099415a10e27ca398091f2d2"
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0283-VR-028306.json",
+    "integrity_sha256": "b033d695f44f611dfe03bc730ef7041a9fa565aa673e0772f95d39ae85da7c2d"
   },
-  "integrity_sha256": "252eb87fc4ec39c04b104866628a67d348d63f4ad83a0786911afcaf6c0a6eb6"
+  "integrity_sha256": "151bb5c4e1d5cd0966b520fe902b7b9f54fa5b102732734a76aae722946a649f"
 }

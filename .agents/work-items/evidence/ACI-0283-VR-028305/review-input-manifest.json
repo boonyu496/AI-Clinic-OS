@@ -1,0 +1,2567 @@
+{
+  "candidate": "d202c381614558e92f82092cf05519c8f87d5cd9",
+  "parent": "d9a123549b1b716a5596ffaa3bd7859536c8e0d0",
+  "trackedDiff": "",
+  "files": [
+    {
+      "path": ".agents/schemas/agent-output.schema.json",
+      "sha256": "0e62510de364b58627c9ef8ea8cd6827a472bd91bf082e2bcbdcafe64c082b42"
+    },
+    {
+      "path": ".agents/schemas/ai-candidate-envelope.schema.json",
+      "sha256": "88eef68432b26c41e4ab8eec9963e01583f81f577944b28a6d402e205e67c8a5"
+    },
+    {
+      "path": ".agents/schemas/decision-request.schema.json",
+      "sha256": "0f807f918ba1ecf6b8299ae80f6759fa5eef0f1d38ff0bc0808e1f191e4addb2"
+    },
+    {
+      "path": ".agents/schemas/execution-ticket.schema.json",
+      "sha256": "46b764704b855bdca1172917edd52974e09bd6c7adff2fde845e3917068f5859"
+    },
+    {
+      "path": ".agents/schemas/task-request.schema.json",
+      "sha256": "9d82e266060fec26d4976450ab9aa85342df471a947261bca6fd10a8433bc2de"
+    },
+    {
+      "path": ".agents/schemas/validation-report.schema.json",
+      "sha256": "8642a7554d7ea884db8c4520c59b2d919f536f6b8ff289beb4a2a3a7e31258b6"
+    },
+    {
+      "path": ".agents/schemas/work-item.schema.json",
+      "sha256": "b3bae00474cbd2c5162ea67fd1fdacdb2fe5359fc24a3dbf3a8b2c33b6e8a615"
+    },
+    {
+      "path": ".agents/schemas/work-item.schema.v2.1.0.bak.json",
+      "sha256": "3997f51113759a0293edd32e22637f9e9e52a28279b87ced5b3e6f4cca7b1172"
+    },
+    {
+      "path": "infra/docker/production/Dockerfile.erpnext",
+      "sha256": "9d642697dc3278b886d68ce3cdafd1ec8f0ffc0e6a25fec8f140a09fdfd48fd0"
+    },
+    {
+      "path": "infra/docker/production/Dockerfile.integration",
+      "sha256": "a98a831326be63947b4c1b21d39e7f68d9d9c79a093820b52af8d319fa121a6b"
+    },
+    {
+      "path": "infra/docker/production/README.md",
+      "sha256": "56aa4ca153f4729bfc275f4a5f3b569b1069d9dde5d2e67573c77c3a9acfb0dc"
+    },
+    {
+      "path": "infra/docker/production/clinic-erp-tunnel.service.example",
+      "sha256": "01c125e5197d8ac9cbff642a75c9639bea56cca7191e9b37d901276578318fb0"
+    },
+    {
+      "path": "infra/docker/production/clinical.env.example",
+      "sha256": "8421fe7b61eb3ac555f45c31d48c6bb461d21a76b39d1490c2e036922e6958bd"
+    },
+    {
+      "path": "infra/docker/production/compose.clinical.yml",
+      "sha256": "4936b86250831c981260e74b67178ca171bd2fe4ded0763def04ef59370ac21f"
+    },
+    {
+      "path": "infra/docker/production/compose.operations.yml",
+      "sha256": "3a83802d9ca755e0e4e26cd3d680e0c9af3f1697315b34c424910a4cb390c71f"
+    },
+    {
+      "path": "infra/docker/production/cross-host-tunnel.md",
+      "sha256": "f9f265aac968ebd3cd8b5a35a3cc4a6e7e56b9677e90d5ff58525686eb5b8fc7"
+    },
+    {
+      "path": "infra/docker/production/dex.yaml.example",
+      "sha256": "13f71d094363cb15a2b9dc53162a533aa31f549ce1dcc83a2a729c41f6cc8c85"
+    },
+    {
+      "path": "infra/docker/production/host-prep-clean-reinstall.md",
+      "sha256": "c219ce60b1c13dd82a8ed89714f72cafc94e8db13e46010e97547ed46826d2f7"
+    },
+    {
+      "path": "infra/docker/production/init/00-create-dex-database.sh",
+      "sha256": "85b58dcf7ada6163d14504f2ec056b78c934f7f44290d812998a17b25c9b6975"
+    },
+    {
+      "path": "infra/docker/production/mapping.synthetic.example.json",
+      "sha256": "440fa31e1e26037580349e53429f7e95c2ee400f5bbcfae4bf10348f56a7621b"
+    },
+    {
+      "path": "infra/docker/production/nginx.clinic.boonai.cn.conf.example",
+      "sha256": "86bbb0ea1ec4c461b94a019041b3a0940bcb473cc287bd337bfd7a8f103c63d5"
+    },
+    {
+      "path": "infra/docker/production/nginx.clinic.boonai.cn.loopback.conf.example",
+      "sha256": "e56e1d138d803a1db8490a1606668939e581784b0766e2ae0cc810b0c8a56e8f"
+    },
+    {
+      "path": "infra/docker/production/operations.env.example",
+      "sha256": "39120d5824f95807b49e44ab57ae89068213ec4fe2d2fe52ba1d6f7c1261521c"
+    },
+    {
+      "path": "infra/docker/production/provision-platform-admin.sh",
+      "sha256": "2d77b53c246d46c265bc4beacf12ec411c12be76cd43bb0a7b183a13e8f446e3"
+    },
+    {
+      "path": "infra/docker/production/register-healthcare.py",
+      "sha256": "38116db1b94346f262185a3625cd8c874838567f2aae3e14d4624ba81e28f0e2"
+    },
+    {
+      "path": "infra/docker/production/release-production-images.md",
+      "sha256": "dbc281eaf545036f22a0e8644e6c22e4d04fbea22706a36e0c028bdedfe29efd"
+    },
+    {
+      "path": "infra/docker/production/staff-identity-plan.md",
+      "sha256": "108f3e03111a31574a7e7278afb7dcc7f6968d17e99cd80156399d5fd1327c3e"
+    },
+    {
+      "path": "infra/docker/production/tunnel.env.example",
+      "sha256": "06b94fe203b8dc32db97a5cefa3f5850cb8c55c8cac32a134affe3ba36222e56"
+    },
+    {
+      "path": "infra/docker/production/validate-production-bom.mjs",
+      "sha256": "fe1552b23057c27c5bb13b47928be1b68a5204ce13162cb5199d6a75baa7849e"
+    },
+    {
+      "path": "infra/docker/production/verify-hermetic-integration-build.mjs",
+      "sha256": "b7465cf59fe73e8b062fd3e26870532d32af94399bfd6b65ebe94f34b3499b76"
+    },
+    {
+      "path": "infra/operations/pre-pilot-gates/run-n3-pre-pilot-gates-audit.mjs",
+      "sha256": "9c7137b332ecb7dfaf82cbb77adfe358ee9ece53e3bcd515bfad60d3023530af"
+    },
+    {
+      "path": "infra/operations/pre-pilot-gates/verify-aci0279-artifact-integrity.mjs",
+      "sha256": "33282d29794a1920f40507027299d488e1045d4d27d0e08870e2a5cd8fd455ab"
+    },
+    {
+      "path": "infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.mjs",
+      "sha256": "3495fc7f4d9cab21d4ac02d52547e5a97d74593eb8f8a6c297b6099752d8c126"
+    },
+    {
+      "path": "infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.test.mjs",
+      "sha256": "6e969ecbb868b0982c491ad85465f10124a1937432922c7454568b76ac9cb551"
+    },
+    {
+      "path": "infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs",
+      "sha256": "2934445e7d00f3aabbf0921f8e810c618e90d7b12aeeea424503b277a8b72ca9"
+    },
+    {
+      "path": "package.json",
+      "sha256": "67b24ac47021ea704eb5f3e0967f22651d8b18185efe350fd26310ede1cb457e"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "10a082aaaba048f7241e59eb0bdc01e5f551387ab31286c53b8507edc29a8b34"
+    },
+    {
+      "path": "services/integration/migrations/0001_create_integration_id_mapping.sql",
+      "sha256": "2d57f89df90ef358a9b5f42319e14d5688ba6df911e9b21d9245174eeb472df7"
+    },
+    {
+      "path": "services/integration/migrations/0002_create_encounter_note_draft.sql",
+      "sha256": "b1af347dec15d87fcd5cce3b3c565e68f5cc0d127a983af2eb5ceb3be5fcc367"
+    },
+    {
+      "path": "services/integration/migrations/0003_create_workspace_access_audit_event.sql",
+      "sha256": "cc03af76e5c2da6cb8a646f49d0d75b231b76c0516c91c173f4daecf1d55d7c8"
+    },
+    {
+      "path": "services/integration/migrations/0004_create_drug_catalog_item.sql",
+      "sha256": "fdc1890a93cca7cc118e133c53bcd832dfcd866e536cf5d6cb1ca7b9f8efae51"
+    },
+    {
+      "path": "services/integration/migrations/0005_create_inventory_status_snapshot.sql",
+      "sha256": "7d383725c706acb49392dc993689f99662ffe0a92991ebcd223bbcff0feac9e0"
+    },
+    {
+      "path": "services/integration/migrations/0006_create_ai_draft_working_layer.sql",
+      "sha256": "f95d98b5d9de273c004c0d47ba3a0bbb1a6651dd82ebc48121a20669fef0e8c8"
+    },
+    {
+      "path": "services/integration/migrations/0007_create_authentication_audit_event.sql",
+      "sha256": "0d46026bf79146fd9f30d42c65d843c93b045a0ef597d16ea9b6363002e0b263"
+    },
+    {
+      "path": "services/integration/migrations/0008_create_patient_confirmation_audit_event.sql",
+      "sha256": "1fab4882bc2aa85fb272c014d36ddf2551ab733b9d1a7f61c9fa7ca820333d0f"
+    },
+    {
+      "path": "services/integration/migrations/0009_create_clinical_record_audit_intent.sql",
+      "sha256": "d07a38e9c96f162b5a3f8a4a9af4031f668e6ee8ec01bfa95ff3e182381607d8"
+    },
+    {
+      "path": "services/integration/migrations/0010_add_care_relationship_and_correction_audit.sql",
+      "sha256": "5b82980288414ab55e1591ddbae88a6349f4a646f51de432491bdd45d4e0d402"
+    },
+    {
+      "path": "services/integration/migrations/0011_create_note_confirmation_correction.sql",
+      "sha256": "8ad9ef7663fcd56d9e229652d52f3d207ad15e0acad8092ced1540ac97178d15"
+    },
+    {
+      "path": "services/integration/migrations/0012_create_clinical_scribe_session.sql",
+      "sha256": "3f3da7965174a63e5fd14870da8dbfa79213f3248d15bb69cbcb3f19f584f69e"
+    },
+    {
+      "path": "services/integration/migrations/0013_create_clinical_scribe_transcript.sql",
+      "sha256": "59a3182bf40c36981df5b2f84a9a15aa34974fa813e18caacd97f42fb854834b"
+    },
+    {
+      "path": "services/integration/migrations/0014_create_drug_dose_profile.sql",
+      "sha256": "03c602a4e961cb8329efce180c409022fde9e444ed77d942acf44f9ecad72af2"
+    },
+    {
+      "path": "services/integration/migrations/0015_create_prescription_safety_evaluation_audit.sql",
+      "sha256": "159365bd17fb9a0c4066d45bfa8dae31550e97f0ccdb6aa2a78914bf40dc3127"
+    },
+    {
+      "path": "services/integration/migrations/0016_create_prescription_draft.sql",
+      "sha256": "17840cf8c9f3a5b832ccaeb86e94603ccd9a2d6d0d25bdd52c2bd7a99896e546"
+    },
+    {
+      "path": "services/integration/migrations/0017_create_ops_today_task_projection.sql",
+      "sha256": "cbbcdead9181ac31fe7aa1e237f93d4bc048c88f248ab4eddf1e1f137e03c047"
+    },
+    {
+      "path": "services/integration/migrations/0018_create_ops_device_print_scan.sql",
+      "sha256": "76e8e2e92f302039d8709878f1c8c3f75a2250177138e6c5f347dda04d2f08df"
+    },
+    {
+      "path": "services/integration/migrations/0019_create_staff_identity_lifecycle.sql",
+      "sha256": "150eeec41c9da0c3c529b10f81dae4529e8e7e4e3bd849be0051d714e2768773"
+    },
+    {
+      "path": "services/integration/migrations/0020_enforce_identity_child_scope.sql",
+      "sha256": "cc2cc3c2480fb801cd1c9bff0ad8af01fbc43af84abe0d033ba28aacecec1e39"
+    },
+    {
+      "path": "services/integration/migrations/0021_create_display_preference.sql",
+      "sha256": "c223e432db530d0794e7d91406088efd446daa78580a5d86c08742a13af85aa4"
+    },
+    {
+      "path": "services/integration/migrations/0022_create_billing_charge_and_stock_posting.sql",
+      "sha256": "7e25e5223046e6e2e5d4589b123205f119236804b2c38c7c50550072f752ac1a"
+    },
+    {
+      "path": "services/integration/migrations/0023_create_dispense_verification.sql",
+      "sha256": "ffb02fbdf364e651cffcdcd57e2a9d0165f1441d76fc39abdce9357693c03b68"
+    },
+    {
+      "path": "services/integration/migrations/0024_create_patient_confirmation_receipt.sql",
+      "sha256": "873660de20651e964aa6690c8c3d489bfc85bda837b68c2e15dfadd07975d501"
+    },
+    {
+      "path": "services/integration/migrations/0025_create_ops_today_task_board_audit.sql",
+      "sha256": "1d9d4ca735dee4ec0cb850540a8a98d7e1954d3f00d789348e84a222a7c408d6"
+    },
+    {
+      "path": "services/integration/migrations/0026_add_patient_confirmation_encounter_id.sql",
+      "sha256": "e49981533c5c3fe46a3bfbd22621ae812e92130ba1799c4b904c9181bdba19d0"
+    },
+    {
+      "path": "services/integration/migrations/0027_create_appointment_workflow_audit.sql",
+      "sha256": "6ecdb9e488d75fb90c0feaf6495f7cda668fddc16b55195a6da61b8c95000613"
+    },
+    {
+      "path": "services/integration/migrations/0028_create_follow_up_audit.sql",
+      "sha256": "440fa8a50613707ea4602ba823e38cdaedaf684156365e7709e1c06c507baa59"
+    },
+    {
+      "path": "services/integration/migrations/0029_create_ops_inventory_reminder_audit.sql",
+      "sha256": "fee639db9f9ffa1fe74caf83345c9271a699690f38c36216da29002f8f82793f"
+    },
+    {
+      "path": "services/integration/migrations/0030_identity_qualification_and_credential_rotation.sql",
+      "sha256": "6f6b3e01cc89be003b668cbcf070bce8797a3f1fee19fb65ce6a8b0ab58525df"
+    },
+    {
+      "path": "services/integration/migrations/0031_clinic_scribe_runtime_custody.sql",
+      "sha256": "d83683c1c823fadcdd718b2087f4a14d9582e3a8cbc21f434ea009d01410d105"
+    },
+    {
+      "path": "services/integration/migrations/0032_platform_provider_secret_and_clinic_capability.sql",
+      "sha256": "e7ab5f6d85a676f543f1bace5d139795f91443edfdcec7895802a2237813b4c1"
+    },
+    {
+      "path": "services/integration/migrations/0033_staff_session_resume_token.sql",
+      "sha256": "5d702c8abb10ae492a8fa28091db5bc6cd7daaf471292bf3f314d4eb74e4973d"
+    },
+    {
+      "path": "services/integration/migrations/0034_prescription_safety_fact_snapshot.sql",
+      "sha256": "205eb7e99351cd9ab3bd9ec14c83013cf582ca57e414191f82cb5dfd3a1fe31f"
+    },
+    {
+      "path": "services/integration/migrations/0035_drug_catalog_clinical_code.sql",
+      "sha256": "3ba02a169fa79820a89d54dd1ad133fb500f34000199dcebfd35ce319c03a282"
+    },
+    {
+      "path": "services/integration/migrations/0036_clinical_drug_erp_item_mapping.sql",
+      "sha256": "57db8f26f7dbff0dfa080d91cb8ac07bfe777c16d59b2565ce08215b809bf678"
+    },
+    {
+      "path": "services/integration/migrations/0037_knowledge_source_catalog.sql",
+      "sha256": "0aff1aba0281479b385272e85c3501e34d02dddcf0ba85725d99f5b3cf403488"
+    },
+    {
+      "path": "services/integration/migrations/0038_platform_tenant_clinic_lifecycle.sql",
+      "sha256": "098a46aef11f4258e23ffae268064747c0e3ac93c1da8a94631c221e5500780d"
+    },
+    {
+      "path": "services/integration/migrations/0039_platform_scribe_security_remediation.sql",
+      "sha256": "bcf2b0f31b18529216b7e57a98cd8a44e6090baa243839f9d508a033c18ae6c1"
+    },
+    {
+      "path": "services/integration/migrations/0040_clinical_scribe_repeat_sessions.sql",
+      "sha256": "669748e3f7208329e9a817ef5f2b294a0c6f7b184b3cb8c3e5e341bea6ea7cf7"
+    },
+    {
+      "path": "services/integration/migrations/0041_prescription_draft_copied_from.sql",
+      "sha256": "3350145be646fb4f02a3dbfdc87d1100cd87c14d5078238f4d41cfd228230edf"
+    },
+    {
+      "path": "services/integration/migrations/0042_clinical_scribe_remote_capture.sql",
+      "sha256": "a08ee5308fdc123af2359083231dbc4b9092b8f1e7e43b12ad97509cf3ec482f"
+    },
+    {
+      "path": "services/integration/migrations/0048_knowledge_reference_catalog.sql",
+      "sha256": "f6d3735aa9c2b61afd51383b0c20349eee3741f770a448f7d74e1ac078aafbf7"
+    },
+    {
+      "path": "services/integration/migrations/0049_knowledge_release_review_audit.sql",
+      "sha256": "59f2ab4ee5b4b16812fb92797ad497f1906567ee7f9c4f7dbcdea807eb59b5c9"
+    },
+    {
+      "path": "services/integration/migrations/0050_knowledge_release_review_decision_audit.sql",
+      "sha256": "dbd45a53d6eaebc0360bebad21827b396a94f1fd547c878d168c7ad135af24c1"
+    },
+    {
+      "path": "services/integration/migrations/0051_knowledge_retrieval_chunk.sql",
+      "sha256": "bdd98676146ca00f12298eb6bcbc2c0b355b0762ce890bb37e2bdc47bed5ca15"
+    },
+    {
+      "path": "services/integration/migrations/0052_clinic_medical_profile.sql",
+      "sha256": "053b42a9d39c81cb6f0f91e102c1aa9dbfbde55cb4a8f250fc2656e2168afb7f"
+    },
+    {
+      "path": "services/integration/migrations/0053_clinic_medical_profile_operation_receipt.sql",
+      "sha256": "43caea7f49916736c1776bf0ae7efece7023945f5dcec98f283fbdf695a6209c"
+    },
+    {
+      "path": "services/integration/migrations/0054_clinic_medical_profile_write_intent.sql",
+      "sha256": "79adf70ce0a4fb720861bfdba2c372d0ce130fde42f73175929bf4006b8b6ecb"
+    },
+    {
+      "path": "services/integration/migrations/0055_knowledge_clinic_formula_author_audit.sql",
+      "sha256": "bccc8c6b217fd12e3672e34fa84fe0b24a29000f980a9fdc812f32c3121ae492"
+    },
+    {
+      "path": "services/integration/migrations/0056_knowledge_clinic_formula_operation.sql",
+      "sha256": "d7d167c064893fa93dded4fe1807dfaf51380349e7d5462a883ed04030364d8e"
+    },
+    {
+      "path": "services/integration/migrations/0057_knowledge_clinic_formula_catalog_lock.sql",
+      "sha256": "fea37dba6ef4c7264f208722d1f762841ad4621f345509f934200b6210c120c1"
+    },
+    {
+      "path": "services/integration/migrations/0058_knowledge_official_public_notice_license.sql",
+      "sha256": "9c831fe8634091cf3c6eb343ceeba0f76e3a77f9eee7789a2f98c247b9243bd4"
+    },
+    {
+      "path": "services/integration/migrations/0059_knowledge_reference_drug_instruction.sql",
+      "sha256": "42667ff9b09168fa64aa2d427221a2adcd80815e8334d24a26a83cc72076213d"
+    },
+    {
+      "path": "services/integration/migrations/0060_medication_candidate_run_audit_receipt.sql",
+      "sha256": "723a890df8d0c8b4b0ecad2fa53ca0d7e3a1156e598283c40c53d9c029ec9e91"
+    },
+    {
+      "path": "services/integration/migrations/0061_knowledge_release_revoke_audit.sql",
+      "sha256": "48e10f4720850c0cad46da19b2c6039c436be8864fd4f7692bb964a412564e9e"
+    },
+    {
+      "path": "services/integration/migrations/0062_prescription_sign_intent.sql",
+      "sha256": "b3bd0638a7917661e90e5fe6f2abc42a885d515a8df0f5f877d36516e278914d"
+    },
+    {
+      "path": "services/integration/migrations/0063_prescription_audit_failed_retries.sql",
+      "sha256": "f1000958732093f4ea459920c8864fdbea4e84e54959bd88e5c15b43921cb555"
+    },
+    {
+      "path": "services/integration/src/adapters/asr/asr-batch-transcription-provider.test.ts",
+      "sha256": "6addf17826f5f365c20c8c1b13ae3ffbff80385cd8e29753152e92c57c3ea742"
+    },
+    {
+      "path": "services/integration/src/adapters/asr/iflytek-lfasr-batch-transcription-provider.test.ts",
+      "sha256": "e8bfe67fbcdc43699d64954a3c8b3f630dc2a1a4da98c2b39bff5bb225af956a"
+    },
+    {
+      "path": "services/integration/src/adapters/asr/iflytek-lfasr-batch-transcription-provider.ts",
+      "sha256": "40742742f1e55f51522cd4cac5c85b6dbca4e8a649e66d5702b4e1346d2cd3dd"
+    },
+    {
+      "path": "services/integration/src/adapters/asr/runtime-locked-asr-batch-transcription-provider.ts",
+      "sha256": "841bdf05a6cff49adccf429c548920335c0c298e03a5200f5513f069d7d4df7d"
+    },
+    {
+      "path": "services/integration/src/adapters/asr/synthetic-fake-asr-batch-transcription-provider.ts",
+      "sha256": "b89cc8bf5c31dc858097b137d3b6e5d9c8e5da4bde1a99e47013e9452dbf5532"
+    },
+    {
+      "path": "services/integration/src/adapters/asr/validated-asr-batch-transcription-provider.ts",
+      "sha256": "dfa94bd6c8d447ab79c91425625b4686cb1f8b78d18b76f8e32e4e1a883f37b7"
+    },
+    {
+      "path": "services/integration/src/adapters/asr/wav-audio.test.ts",
+      "sha256": "bfe75205dc9abd22b0e4e2eb617adcec8e7631ab6f51fcce5ffcfb8a7f679954"
+    },
+    {
+      "path": "services/integration/src/adapters/asr/wav-audio.ts",
+      "sha256": "b5394dfa4ccc547523e233f77856b090927ee7c502d40f997701b30000b1706c"
+    },
+    {
+      "path": "services/integration/src/adapters/billing/durable-erp-billing-provider.test.ts",
+      "sha256": "4650ecbb846f43e48a2a9907d400c7e477f919229c8b209b4f5a3b79dc1c4787"
+    },
+    {
+      "path": "services/integration/src/adapters/billing/durable-erp-billing-provider.ts",
+      "sha256": "6bcb15d471bdccfaaa229c75e3a4f378c987660c1c82f7a869d54a62e3837c7c"
+    },
+    {
+      "path": "services/integration/src/adapters/billing/in-memory-billing-audit-repository.ts",
+      "sha256": "8cbf621213a9941cf952a92707a3dcc2b54cda1b5ebdbac5b7442852ecc655e8"
+    },
+    {
+      "path": "services/integration/src/adapters/billing/in-memory-billing-provider.ts",
+      "sha256": "c490d88565a78f3dba238b46231314ff75b616b20f6f868544e17dc0154ad48b"
+    },
+    {
+      "path": "services/integration/src/adapters/clinic-ops/in-memory-clinic-ops-audit-repository.ts",
+      "sha256": "4c0ee7e087dc313dd3908c92292c0809083c04dc65e57515647988a12439ab93"
+    },
+    {
+      "path": "services/integration/src/adapters/clinic-ops/in-memory-clinic-ops-device-provider.ts",
+      "sha256": "75ea9b5fec93b878506563b1a5b802ee33a6dff4de8adcbce0109931f9ffd44b"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/audited-principal-resolver.test.ts",
+      "sha256": "8274de36390d740e6b968180798b74998768f3619090fe7e30ba971989c1ce54"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/audited-principal-resolver.ts",
+      "sha256": "740a3ef6fb4b94c52e3159f30cbca932090dd5d18ac0b73b28fa9edb1223b2ac"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/cookie-resume-principal-resolver.test.ts",
+      "sha256": "dcfd3b065082f20fb5c2928c92ccdc915d2bf88c06b61ee2ca0ab6bc07e6912c"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/cookie-resume-principal-resolver.ts",
+      "sha256": "60f366dbb7b3e7df178589f026b631b93607d78a06d140a7559c079fd5b7a8f5"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/fixed-clinical-scribe-consent-material.ts",
+      "sha256": "b98c48e150706b6b406147a898a165d9aa218304482cbb69dc5112efa6fd8d63"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/fixed-principal-resolver.test.ts",
+      "sha256": "adaeb220d65387eda6e61fc7a3cb732f45122c46af7787810c120a678a58468d"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/fixed-principal-resolver.ts",
+      "sha256": "c77d49bbda4574e04989534905045072e6b9dfa7d32cddff0a8153a9232703a4"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/identity-domain-principal-resolver.test.ts",
+      "sha256": "2d2e3a0366e7810cad2c4e0f3337226b0c94cc095727df84e7c2c56e3cc6aff2"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/identity-domain-principal-resolver.ts",
+      "sha256": "29f23e666ceeb62b1d462c7a93649ca06884255c05a563b72a46bbc12c63cfcd"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/identity-domain-staff-roster-view-reader.test.ts",
+      "sha256": "046cc2183d0963b15e1aac0762a8859680e7422f31c41a20e092a114ece6dba7"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/identity-domain-staff-roster-view-reader.ts",
+      "sha256": "a431d7d2eff15116f55f4822d93c23ae2890d12b96d6ac52d4e038e0016883f5"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/implicit-workspace-capability-scope-reader.ts",
+      "sha256": "d6726a38b5a53a2bfc3cbe039fa709e3d9b05e7347fc1843526648bfa456f7b8"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/in-memory-clinic-medical-profile-repository.test.ts",
+      "sha256": "067063e5f9fb17b4abd7adea305b80455b5465f0b5763241895c0e3ce84c5686"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/in-memory-clinic-medical-profile-repository.ts",
+      "sha256": "7dc24478d806664bb4d2352865e19c2a9aa044a3152f922f41e3dd4a90536422"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/in-memory-clinical-drug-erp-mapping-repository.ts",
+      "sha256": "f09408d8718e7388991954e0ad3ff733aed2cc9c7ac95e7ef81bb9a5dbfb8cd1"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts",
+      "sha256": "291ef13ac077b314d4135efebdcddd0a80171756ef90cca2516f0748c3e7787b"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/in-memory-clinical-scribe-repository.ts",
+      "sha256": "e40995d37bb746872144781fe2b68de107efc9a92468a2db643a8504ddbad3af"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/in-memory-clinical-scribe-transcript-repository.ts",
+      "sha256": "221797e3d16e5749c3750437b6711f055bb0783d70677836d9a481476a696d5c"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/in-memory-encrypted-clinical-scribe-storage.test.ts",
+      "sha256": "1a8c7b6ec0f0b594f073c02c02c7f5b453e750439cf3d127bf553ab620db9f60"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/in-memory-encrypted-clinical-scribe-storage.ts",
+      "sha256": "9f3df25b5ba98efb771c8866abd7aeef8afdceb5c4b0bb361b390c0edebe1aff"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/in-memory-identity-domain-repository.test.ts",
+      "sha256": "93f0a5f69d2c2d357213a3d98d2c32d742b86cadc2f8dc860fab4e3bab4dd2d8"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/in-memory-identity-domain-repository.ts",
+      "sha256": "85e06c0e1a0a9e9f73a6e77ec88db648ada3fa6d7bbca88fa3fdfb06eb4383ab"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/in-memory-identity-onboarding-repository.ts",
+      "sha256": "ab476c7972154540ecd75e64689d40fc29bde71b94db0e686d17498af76012a2"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts",
+      "sha256": "2390e30af3f99311cf3222a13b57d544f2210ffeb98323464bdcda3c5eb54a75"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/in-memory-knowledge-retrieval-chunk-repository.ts",
+      "sha256": "d185a5114bf0c57d8df72c74effd0f93ad271fe03623f9cfe90940a318741712"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/in-memory-knowledge-source-catalog-repository.ts",
+      "sha256": "218d7c4cc50fffc8289c3d9f3338648732d397383fddf570769328dc3f22db24"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/in-memory-patient-confirmation-gate.test.ts",
+      "sha256": "3c9474d19221496ec6b14ec16868fee5d05d47dceadfff3d8805f5e8cb8c95d9"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/in-memory-patient-confirmation-gate.ts",
+      "sha256": "da8cd2e04d5f697bcaa941a771b0a850aeb098f033c706547cbb77046738c73c"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/in-memory-platform-clinic-registry.ts",
+      "sha256": "a1933d846e049ce7582e9b232ff7f6cfb6c82172110dbcb1c174851d7006de6f"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/in-memory-provider-secret-custody.ts",
+      "sha256": "d1722b3a0aee2f4629ba3479a950de17259f11f5e33533a9bd3048914a2de578"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/in-memory-scribe-consent-material-store.ts",
+      "sha256": "70eab2c6b80b7cd29311ba5c520c3a1b0be7838a07f614bff7fd7991ad46c629"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/mapped-clinic-profile-read-port.test.ts",
+      "sha256": "caecfd275e0273843882f33daa1407d0f3989c66e095762b13ab3f1a5e89a9ee"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/mapped-clinic-profile-read-port.ts",
+      "sha256": "8e75d40c98bd532505f93beced5c88aba4d6aa362571a74cceaa4c514214e6fb"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/production-principal-resolver-construction.test.ts",
+      "sha256": "968a9857e734f3111cf2c0de84282f724dfd8d5e553a542ccade04b0a6bc874c"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/production-principal-resolver-construction.ts",
+      "sha256": "ca2090d392fcacb3769acf33798a2d7fb5a6aba6aa6729e671d3b21706eabc31"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/staff-identity-policy-principal-resolver.test.ts",
+      "sha256": "1047e13686c134d07d486d195c6bc125783725db4ce80d153b65f045d4531ebd"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/staff-identity-policy-principal-resolver.ts",
+      "sha256": "9b197af2c26b593097df96b6e630f8b7d8df0bc185c22d649e06fefdceece23d"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/unconfigured-billing-provider.test.ts",
+      "sha256": "e8c5c3db5bce704a4946212d6a43472af06189526e77c04808ffa4b74419dd6f"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/unconfigured-billing-provider.ts",
+      "sha256": "d41e76a0d9edf4e231c138c9bf5dd9f24e671c0ec7de601877ac9c532f6f28d6"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/unconfigured-clinic-ops-device-provider.test.ts",
+      "sha256": "bfb94ec1411ef962a2769a14dea85115bbd1d170b86c58919c7499a3610b985a"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/unconfigured-clinic-ops-device-provider.ts",
+      "sha256": "c350995a3087e7fae4afdf319943188e3f55a437e776e10cda276576c608641e"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/unconfigured-clinic-profile-read-port.ts",
+      "sha256": "f28d07849c3370f823cd496bb94edbc205531b4f38f555881b652f017f867cd6"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/unconfigured-today-task-board-provider.test.ts",
+      "sha256": "80d3a81fc59d874b327677ee990290d3f2a7ecbac55d25a39c593e44905799bf"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/unconfigured-today-task-board-provider.ts",
+      "sha256": "dab31941a1cdb2a09f3df8e29f4371e5432d9633205962d04960fcac25e24761"
+    },
+    {
+      "path": "services/integration/src/adapters/deepseek/deepseek-provider-adapter.test.ts",
+      "sha256": "eec678d2e5bf4284132012fd4f89aa9256643f05cb2a4f0f682f7913428b0019"
+    },
+    {
+      "path": "services/integration/src/adapters/deepseek/deepseek-provider-adapter.ts",
+      "sha256": "656d879decd695f6e23177de9440484d0987a91329ce35803ee7a4ec94e802fd"
+    },
+    {
+      "path": "services/integration/src/adapters/dispensing/in-memory-dispense-verification-repository.ts",
+      "sha256": "41be709567c947598142d78a2e16a9fe64d4734011dd5bc894c2981119d1e9f5"
+    },
+    {
+      "path": "services/integration/src/adapters/erpnext/erpnext-rest-billing-writer.test.ts",
+      "sha256": "8f513a4dd4e2f0cfffe2d616ddad308fdc6a8f6336f2464caddfd424c67e1998"
+    },
+    {
+      "path": "services/integration/src/adapters/erpnext/erpnext-rest-billing-writer.ts",
+      "sha256": "64d43bf21cee31c06344db80492cc9e2d9b9cd3359c0e490901218ba12e5f8a2"
+    },
+    {
+      "path": "services/integration/src/adapters/erpnext/erpnext-rest-inventory-reader.test.ts",
+      "sha256": "218e4ec67b304072b949a78948ccb391a4551bd003c4618f66786a9f8cbba9b6"
+    },
+    {
+      "path": "services/integration/src/adapters/erpnext/erpnext-rest-inventory-reader.ts",
+      "sha256": "14eab7d7d1c6b7fc54f99c0c04de74a304e631fd869f2c8137d7ec16f8cb2b03"
+    },
+    {
+      "path": "services/integration/src/adapters/erpnext/erpnext-rest-inventory-writer.test.ts",
+      "sha256": "d2c0a7cbff18c1cf89cf30c55ab128cb38cf08ab5bc10b85290df35de4ee7b5d"
+    },
+    {
+      "path": "services/integration/src/adapters/erpnext/erpnext-rest-inventory-writer.ts",
+      "sha256": "1d70f9b6951b33f4ae758021be0193229ddbae2f1d6fee4460ea09f939aed331"
+    },
+    {
+      "path": "services/integration/src/adapters/erpnext/erpnext-rest-price-reader.ts",
+      "sha256": "8d6617b4093be2a4bd47a88e94cd009e33d504fd1adcb4ea96e377e69609d3ef"
+    },
+    {
+      "path": "services/integration/src/adapters/erpnext/erpnext-rest-site-fetch.test.ts",
+      "sha256": "95dc7fe2e84f8a2721676a431e44235aec604318aa8d6d50a713daccea28f6e4"
+    },
+    {
+      "path": "services/integration/src/adapters/erpnext/erpnext-rest-site-fetch.ts",
+      "sha256": "75b75a98579582d00e047f4dc09fb966f14745c00e533051bfc253d53cdb3ec2"
+    },
+    {
+      "path": "services/integration/src/adapters/erpnext/in-memory-erpnext-inventory-writer.ts",
+      "sha256": "93e513e37adda906a1676882668d308f9bfada6863552dd8e8ee85a03a1a7764"
+    },
+    {
+      "path": "services/integration/src/adapters/erpnext/in-memory-erpnext-price-reader.ts",
+      "sha256": "eee76b19daa082907b6c61d5fe8191a5f73ecea0d0e39310485f8c79f669825c"
+    },
+    {
+      "path": "services/integration/src/adapters/erpnext/validated-erpnext-inventory-reader.test.ts",
+      "sha256": "e63aff2c001e6fec639a5da731aa7e46a20eaf617108d0f93953edb02c2648d6"
+    },
+    {
+      "path": "services/integration/src/adapters/erpnext/validated-erpnext-inventory-reader.ts",
+      "sha256": "9397dc2190a9360207726461f15a094385cb2b3ce1c978fdc70b3a8d495a2118"
+    },
+    {
+      "path": "services/integration/src/adapters/inventory-reminders/in-memory-inventory-reminder-audit-repository.ts",
+      "sha256": "d47fc7e6372d64fa83cdf5679a7cc9be6c1109e3290ffbe5d95ae1b8b52641a2"
+    },
+    {
+      "path": "services/integration/src/adapters/knowledge/deterministic-knowledge-embedding-provider.ts",
+      "sha256": "01ee5b4a71ff71c81d3b26030fbf7e73138d6b2745db387b3e8d50cbca4c1b8a"
+    },
+    {
+      "path": "services/integration/src/adapters/knowledge/openai-compatible-knowledge-embedding-provider.test.ts",
+      "sha256": "f56122ae30cf09927bbae65f6b12de46d29369ec428a0c17fce14937bbbd1180"
+    },
+    {
+      "path": "services/integration/src/adapters/knowledge/openai-compatible-knowledge-embedding-provider.ts",
+      "sha256": "aaca0680dcce9bc195aea2fab364d3ca6cf1c4c88899bed9091eaea44af57952"
+    },
+    {
+      "path": "services/integration/src/adapters/knowledge/synthetic-licensed-drug-leaflet-provider.ts",
+      "sha256": "a350173ed889fd82141be279acdd44561c8a423d6602d8b5ac53178a96b05611"
+    },
+    {
+      "path": "services/integration/src/adapters/medication-candidates/in-memory-medication-candidate-apply-receipt-repository.ts",
+      "sha256": "ec534faa786576d324f0ef2edab30f22bdbb07f252c6c14f913934b3761bc971"
+    },
+    {
+      "path": "services/integration/src/adapters/medication-candidates/in-memory-medication-candidate-audit-repository.ts",
+      "sha256": "6b654e6c3f2723f4a4347b5aa922a1779d0ee194a33ab1ed5308656985c0054d"
+    },
+    {
+      "path": "services/integration/src/adapters/medication-candidates/in-memory-medication-candidate-run-repository.ts",
+      "sha256": "4c91c6f76deb84a906b6a1b678cf974464917b8386c7cb6eca8e3f86d89b6fc0"
+    },
+    {
+      "path": "services/integration/src/adapters/medication-candidates/openai-compatible-medication-candidate-proposer.ts",
+      "sha256": "219f85857bf4ce013032faf28ef2ef4f576cba717c386d2e43a38066db341da3"
+    },
+    {
+      "path": "services/integration/src/adapters/medication-candidates/synthetic-medication-candidate-proposer.ts",
+      "sha256": "2ea7d5f57026c69f1f77fb18c04f3a6d339844ed1ed01e540110db9a68beb907"
+    },
+    {
+      "path": "services/integration/src/adapters/medplum/medplum-clinical-gateway.test.ts",
+      "sha256": "f95cf34d12ee8042f7b0045d7cb6f8e76a3f10aed4feaf6a6fd30c3bbb3c42a4"
+    },
+    {
+      "path": "services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+      "sha256": "89389d01127c1a6f368bd4cb8d6417f94ca6d73702f935b7eacf5fda448a8020"
+    },
+    {
+      "path": "services/integration/src/adapters/oidc/oidc-verified-identity-resolver.test.ts",
+      "sha256": "485ee2ec795bdfc5414eea8af5e85e793b1269aa29b07e77d8aa10d6fefd5a88"
+    },
+    {
+      "path": "services/integration/src/adapters/oidc/oidc-verified-identity-resolver.ts",
+      "sha256": "518413e8f8bcc14c140707e2fe81dcb22c82d9860b970cb0642e71d9c6d0d289"
+    },
+    {
+      "path": "services/integration/src/adapters/provider/provider-outbound-policy.test.ts",
+      "sha256": "85c94b712886bcdb4fdd4db90468ac6c561183be96b3806ac98f269949e93809"
+    },
+    {
+      "path": "services/integration/src/adapters/provider/provider-outbound-policy.ts",
+      "sha256": "c0c0e44823b4012a99ad0f8d9ec3f0277dcc2d9cb500edeee88c705d08975a60"
+    },
+    {
+      "path": "services/integration/src/adapters/reliability/in-memory-stock-posting-repository.ts",
+      "sha256": "e2fab181ab5d7bf7461fba88666d670417fcd382335dbd0fa71d445de804114b"
+    },
+    {
+      "path": "services/integration/src/adapters/safety/clinic-p0-core-rule-pack.test.ts",
+      "sha256": "ebce2d105dfe1c4be0e2d92000755887013f5094f2aee2fde460796b379183ae"
+    },
+    {
+      "path": "services/integration/src/adapters/safety/clinic-p0-core-rule-pack.ts",
+      "sha256": "46eb7036f2ce47452ed0c0c54d61f62e45bad93932c2acf798bf9c5126a35570"
+    },
+    {
+      "path": "services/integration/src/adapters/safety/clinic-p0-cross-check-rule-pack.test.ts",
+      "sha256": "84e89123c3bf5c58fc80963e3b8de71b50eaa6c232147af491f7beeb6cb8ebf8"
+    },
+    {
+      "path": "services/integration/src/adapters/safety/clinic-p0-cross-check-rule-pack.ts",
+      "sha256": "b7daa872e50f858546173ea274c690d80534dcb8000ec6ad1c833927632fd0af"
+    },
+    {
+      "path": "services/integration/src/adapters/safety/clinic-p0-tcm-core-rule-pack.test.ts",
+      "sha256": "2d944df3bb28f0d8d06125cea5c0e9b81d5b9869d42887a73ecf336abf6c69f7"
+    },
+    {
+      "path": "services/integration/src/adapters/safety/clinic-p0-tcm-core-rule-pack.ts",
+      "sha256": "5cbcc43a40fa203f821949ca762f1813511bbef6723f1a7ae4dbbd32de266cfc"
+    },
+    {
+      "path": "services/integration/src/adapters/safety/in-memory-prescription-safety-audit-repository.ts",
+      "sha256": "7c4d08b499dd91917443a3f457c09fe1a7b6c4c4bd2b8eaed8db154e714c666b"
+    },
+    {
+      "path": "services/integration/src/adapters/safety/local-safety-rule-pack-provider.test.ts",
+      "sha256": "1aee6610429c1adbe6090577138768bc1a671ae8f413daf9518e4629623b03cd"
+    },
+    {
+      "path": "services/integration/src/adapters/safety/local-safety-rule-pack-provider.ts",
+      "sha256": "fe911b95312932dbfa883de79a2c3c17ad52bd596dcdb986f90b1826a22e3af0"
+    },
+    {
+      "path": "services/integration/src/adapters/safety/safety-rule-packs.ts",
+      "sha256": "0a9e10d174fe8bbd29ec1d83b14669c4c471a793fba8207d07ff9c5d4d5efc9b"
+    },
+    {
+      "path": "services/integration/src/adapters/safety/signed-clinic-rule-pack-loader.ts",
+      "sha256": "49ae6807a48b7a129a5d30fed003a9512c2949c4e054eef01161debcc0637f1e"
+    },
+    {
+      "path": "services/integration/src/adapters/scribe/openai-compatible-note-draft-generator.test.ts",
+      "sha256": "4a375c3badbff47a5c0bab20975b37dd5e4a505ed83f20d9919cd5a7cca2eb94"
+    },
+    {
+      "path": "services/integration/src/adapters/scribe/openai-compatible-note-draft-generator.ts",
+      "sha256": "e1f83011370ab28baf007e92e7f477bbaa8d8a0ca2a48d2e7bda4397fb759df0"
+    },
+    {
+      "path": "services/integration/src/adapters/scribe/runtime-locked-scribe-note-draft-generator.ts",
+      "sha256": "46ba7443a50c78914a9c392016b1bbbe4f82e5d63482873aa5a0509d5821ffc8"
+    },
+    {
+      "path": "services/integration/src/adapters/scribe/scribe-note-draft-generator.test.ts",
+      "sha256": "0144fefedc13436d629b2773242f17251983689ec6f78e855c60cb728efaccf2"
+    },
+    {
+      "path": "services/integration/src/adapters/scribe/synthetic-fake-scribe-note-draft-generator.ts",
+      "sha256": "77ed49d2361df037df9cc29f508a68d70d873af16505470b1f20cf7150268f52"
+    },
+    {
+      "path": "services/integration/src/adapters/today-board/in-memory-today-task-board-audit-repository.ts",
+      "sha256": "a3119eb7d0852e4726fef3db99b8366a3650cc25fa963284be176843e86ed7f8"
+    },
+    {
+      "path": "services/integration/src/adapters/today-board/in-memory-today-task-board.ts",
+      "sha256": "d2199932daa03759a3f5eda310705b7f27493b586fd7f1d35170e9607b613540"
+    },
+    {
+      "path": "services/integration/src/app-operational-guard.test.ts",
+      "sha256": "791a620841e2c66c0eb396070c685b8c4b57cab0c24d42bb6761274c8ba5cb7a"
+    },
+    {
+      "path": "services/integration/src/app.authentication-audit.test.ts",
+      "sha256": "e5f44cb659c36678965545a604908464e4a3d5c6723464fe2d506de1f252e132"
+    },
+    {
+      "path": "services/integration/src/app.test.ts",
+      "sha256": "4037ac76dc26ef6c58347289e6bfb653713881e2d810fbf130cee54c85264905"
+    },
+    {
+      "path": "services/integration/src/app.ts",
+      "sha256": "90a1e16b6406b298402cb8182bdab6e3c944f75f49f72205b57c24fb3237aa91"
+    },
+    {
+      "path": "services/integration/src/application/ai-draft-application-service.test.ts",
+      "sha256": "c34f8cf8e6263dabdd96431ff3768a8935bb78b3adfd536bc8608dd6bcd5c83c"
+    },
+    {
+      "path": "services/integration/src/application/ai-draft-application-service.ts",
+      "sha256": "7b0e8d124b9acf477bd42475bb9b54c75d00831302f252d147d2b506366d55cd"
+    },
+    {
+      "path": "services/integration/src/application/appointment-application-service.ts",
+      "sha256": "150cfa65bd984ba612c75de91daa9874391fcdeeb8d0ced3a4185e0171f1ec28"
+    },
+    {
+      "path": "services/integration/src/application/clinical-record-application-service.test.ts",
+      "sha256": "1602087aafafea7b88d3b2267d15cd69c931050e7255c1ad19d0aa458c63b654"
+    },
+    {
+      "path": "services/integration/src/application/clinical-record-application-service.ts",
+      "sha256": "f6ee03a92bf0fd0bb2b8f33351410370c22c6df00c6fb34f2060aea6b44b25ad"
+    },
+    {
+      "path": "services/integration/src/application/clinical-scribe-application-service.test.ts",
+      "sha256": "02872ef2fb0a1b2c8eb4357306fe5716222d680b68e817dd23ce03c147c1042d"
+    },
+    {
+      "path": "services/integration/src/application/clinical-scribe-application-service.ts",
+      "sha256": "a159eabc062e9b8c71bec00ed6f3e97296ab956d110dda0e3fea9c7c6fa51bb1"
+    },
+    {
+      "path": "services/integration/src/application/clinical-scribe-capture-coordinator.test.ts",
+      "sha256": "4ffb6329d143744ac86a0f90e69f1335cc42847ed5c52b746690e6a09afddeb3"
+    },
+    {
+      "path": "services/integration/src/application/clinical-scribe-capture-coordinator.ts",
+      "sha256": "21c5e050b5d5603e8dedb4a9dc405b935b73a9d2a1ca7510164d3b0d2933b685"
+    },
+    {
+      "path": "services/integration/src/application/clinical-scribe-provider-runtime.test.ts",
+      "sha256": "3829cfafd28d4977ddf0b9f74c976966f03e0979131b4a9e2ea3b923c9b0e04c"
+    },
+    {
+      "path": "services/integration/src/application/clinical-scribe-provider-runtime.ts",
+      "sha256": "22a7548753664a1e5da944b7a1a5b52eb247facc6740e1000d3417d6efb5b0ee"
+    },
+    {
+      "path": "services/integration/src/application/clinical-scribe-transcript-application-service.test.ts",
+      "sha256": "b497c9b7ce2bd1ec3d3ec8aadc5339511747585c57c4da51340132ea2dc64cb6"
+    },
+    {
+      "path": "services/integration/src/application/clinical-scribe-transcript-application-service.ts",
+      "sha256": "eef58900697f15d5a2e51ff41744096e81fbec755ea7cc1863cf8e8df81788dd"
+    },
+    {
+      "path": "services/integration/src/application/clinical-write-reconciler.test.ts",
+      "sha256": "8e1f1d8d26a5f86fe609d92ee7cccc21e66fb2d75c82242e0ce51fb0c9ef49f0"
+    },
+    {
+      "path": "services/integration/src/application/clinical-write-reconciler.ts",
+      "sha256": "da0c52403c26f68618ff6fa83e4cbec992d87950a4e1657e139beb407b05459d"
+    },
+    {
+      "path": "services/integration/src/application/custodied-structured-ai-provider.test.ts",
+      "sha256": "e66ebb4382e94e89d67cb7ce0310b8823398dafa0f7191ac953312eb84d2d8b1"
+    },
+    {
+      "path": "services/integration/src/application/custodied-structured-ai-provider.ts",
+      "sha256": "2470c6046a580a258eed3b23fb4d2a4f35e14beed340ee47ab9bc3eea386886f"
+    },
+    {
+      "path": "services/integration/src/application/encounter-completion-application-service.test.ts",
+      "sha256": "955a2cd10f04827a0c6d297f10ee65ce4b4309f108ee0dc4aafa754462238b83"
+    },
+    {
+      "path": "services/integration/src/application/encounter-completion-application-service.ts",
+      "sha256": "ec68b567da882da355c0e4ced3c2518bf43d34fa501a2f03cd3217ad0c2498a6"
+    },
+    {
+      "path": "services/integration/src/application/follow-up-application-service.ts",
+      "sha256": "6581853c285c548ec61c6e45546adaf4f632106b324e49e8a13edd76fb18fc14"
+    },
+    {
+      "path": "services/integration/src/application/today-task-follow-up-overlay.test.ts",
+      "sha256": "c7b786c5904a2087384f160ca9bf7215f16537c4c755846e32e78fb8981719bb"
+    },
+    {
+      "path": "services/integration/src/application/today-task-follow-up-overlay.ts",
+      "sha256": "37abe6c3e41b91d06f181aa07302f84b5af0fd1027e78a5e3c7921335840d482"
+    },
+    {
+      "path": "services/integration/src/application/today-task-projection.test.ts",
+      "sha256": "cf59a8b8f32a73a6a8e05e299d99a3871d495da37b5bd3b52932093bb79dc7f9"
+    },
+    {
+      "path": "services/integration/src/application/today-task-projection.ts",
+      "sha256": "a8353cfb08fcb3beecdaac4be4d0b0446d7b843e058adccedbe78c4618d05529"
+    },
+    {
+      "path": "services/integration/src/clinic-erp-http-runtime.test.ts",
+      "sha256": "8b80bc3f34c3eb0222d0c3a0b40f1389ad48e84cae0c0ff641e795c76cd765b7"
+    },
+    {
+      "path": "services/integration/src/clinic-erp-http-runtime.ts",
+      "sha256": "883714abdc6cf329a00b18ff020664df5fe5475c0976123a6f30d96a6755c3dd"
+    },
+    {
+      "path": "services/integration/src/clinic-erp-mapping.test.ts",
+      "sha256": "533d46697da99fe42d85492afc3b6ebf716536214db0960c353a44cf0689bdae"
+    },
+    {
+      "path": "services/integration/src/clinic-erp-mapping.ts",
+      "sha256": "926bf4b2429a2e6c9557cf25e535701348c32c0c5d93b01ffae3b77e897cd1b9"
+    },
+    {
+      "path": "services/integration/src/clinical-write-runtime.test.ts",
+      "sha256": "6e385b27a8c9019b927f756749839393f69bfc1452d09c0a6d0935de756eafbb"
+    },
+    {
+      "path": "services/integration/src/clinical-write-runtime.ts",
+      "sha256": "d7de031854f7e1f07e02d2a4764949497816534d1d79a5634d19086ccd448b37"
+    },
+    {
+      "path": "services/integration/src/config.development-write.test.ts",
+      "sha256": "b777c8df83e5fa03e09f79baa590056eec0deba87532af7d6f0a27324e28d867"
+    },
+    {
+      "path": "services/integration/src/config.test.ts",
+      "sha256": "79d22dc45840670c2157ccb1629f65b5e1b5052d8270f26d4751f14d28fc6ee8"
+    },
+    {
+      "path": "services/integration/src/config.ts",
+      "sha256": "db2ca7c39e872befccbf5c61d98af391f08fd3f6aafbce3fbc986eb0c5024831"
+    },
+    {
+      "path": "services/integration/src/database/ai-draft-repository.atomic-apply.test.ts",
+      "sha256": "8e92c676d25ca0eee1cfe8a5e4da3ac453a26d56d841fb64ea2294919405fad7"
+    },
+    {
+      "path": "services/integration/src/database/ai-draft-repository.ts",
+      "sha256": "4b661c830a1e97c09330e4683019850a3eec04fd4e088797dbaadbc367153cf4"
+    },
+    {
+      "path": "services/integration/src/database/appointment-audit-repository.test.ts",
+      "sha256": "6258561230ac0670812ae98432f20df57475fe13efcb59aca5fae6cf332840ab"
+    },
+    {
+      "path": "services/integration/src/database/appointment-audit-repository.ts",
+      "sha256": "5041517d3e8c470bc4d54d900ef3166efcf78ac120674b4565f24ade8be8efa3"
+    },
+    {
+      "path": "services/integration/src/database/assert-lifecycle-rollback-safe.ts",
+      "sha256": "efc8f68a2884613e26dd17bb8a994efa5fb0241a26ae2ab577a2e431a4cb2a41"
+    },
+    {
+      "path": "services/integration/src/database/billing-audit-repository.ts",
+      "sha256": "8d6be1e2565d3899778341107e5d9813c9cb6916e42396de4a512fc990ad13d0"
+    },
+    {
+      "path": "services/integration/src/database/billing-charge-store.ts",
+      "sha256": "01513ae89c49bc1cfcf96681fa609fe782a90ae01c7f6fbe6f51371bf014438f"
+    },
+    {
+      "path": "services/integration/src/database/billing-stock-aci0165.test.ts",
+      "sha256": "73d711adbc19c33eccf45c873cbc4b182aaf18d19d200fbd775773550f1e445e"
+    },
+    {
+      "path": "services/integration/src/database/clinic-medical-profile-repository.test.ts",
+      "sha256": "a214d8354308c5e2fbed163dc0b8588934f91c258f3e5d4bd3a765b71fd020d3"
+    },
+    {
+      "path": "services/integration/src/database/clinic-medical-profile-repository.ts",
+      "sha256": "f4248c4e9755fd8f8fff4f11e1a38e2bd01abc79ec24f9b4be22352fe1035272"
+    },
+    {
+      "path": "services/integration/src/database/clinical-access-audit-repository.test.ts",
+      "sha256": "532a572e919beb85f107f24d58d55053b8eec03ddd7026fc3f8a0ee72d7208d7"
+    },
+    {
+      "path": "services/integration/src/database/clinical-access-audit-repository.ts",
+      "sha256": "0726fb8dc12f6457693992bcad3155ef90d53982d694583c66553e67de74ad81"
+    },
+    {
+      "path": "services/integration/src/database/clinical-drug-erp-mapping-repository.ts",
+      "sha256": "aa2c8258abd20272ae78403a05aa489a99676dbdaa53a549b6fb363ff8c8d3fe"
+    },
+    {
+      "path": "services/integration/src/database/clinical-record-audit-repository.test.ts",
+      "sha256": "89c623df4553e6499b9a9876aa29724fe8baa967fe40d8221def4d7ee595ab49"
+    },
+    {
+      "path": "services/integration/src/database/clinical-record-audit-repository.ts",
+      "sha256": "983f4672a9aff82dc9e97e90d9a9272d2ba0a3f6701e63343fc2300fc9de8093"
+    },
+    {
+      "path": "services/integration/src/database/clinical-scribe-audio-storage.ts",
+      "sha256": "094b557963e82ee4ed7c18a5616551452bfd04a6c20f025936b75f12b8c51c2c"
+    },
+    {
+      "path": "services/integration/src/database/clinical-scribe-capture-repository.ts",
+      "sha256": "2d1d305f9747f1928afc851f95ed011c0fc9ba2a02d55114a9e1482168cf4a9c"
+    },
+    {
+      "path": "services/integration/src/database/clinical-scribe-repository.test.ts",
+      "sha256": "44db64b74ba34b91f115ab4c29dc9d213f5905ce98a83b0a5c7f8b436598d0a1"
+    },
+    {
+      "path": "services/integration/src/database/clinical-scribe-repository.ts",
+      "sha256": "a01cb8582f8d99898e5f9ff171b9f8ee2b834c0ca1851edf0b7fa2d7ef83f94a"
+    },
+    {
+      "path": "services/integration/src/database/clinical-scribe-transcript-repository.test.ts",
+      "sha256": "ff27c4832737415ebd2ea0e82660acc70b3c0d296a85db3a6e10ab8bab815820"
+    },
+    {
+      "path": "services/integration/src/database/clinical-scribe-transcript-repository.ts",
+      "sha256": "d1cd3c42791608db26d692c48ed03852b9416664fed15b11d3c9167a0c675c74"
+    },
+    {
+      "path": "services/integration/src/database/clinical-write-intent-repository.test.ts",
+      "sha256": "b5f942e7fe97964b155460211ae3a4249cd41cd84a7d619eef639b36dd2cd632"
+    },
+    {
+      "path": "services/integration/src/database/clinical-write-intent-repository.ts",
+      "sha256": "290c48a89391b1d1ec008fecb61599ab0a31282d78952e38fa1e047b99fdc25a"
+    },
+    {
+      "path": "services/integration/src/database/dispense-verification-repository.test.ts",
+      "sha256": "ec71f6ee433a0693ed34c523261ef0f1e721c27cd67ed555140387387f7e5404"
+    },
+    {
+      "path": "services/integration/src/database/dispense-verification-repository.ts",
+      "sha256": "8ad35f106b7dd449abc91bbfc413e7feade16e993b273a773663f6a22ee92d7e"
+    },
+    {
+      "path": "services/integration/src/database/display-preferences-repository.ts",
+      "sha256": "6633fcd85c315aa648f68574ba51c8eac9b010a254bece8398b895f1a01d1126"
+    },
+    {
+      "path": "services/integration/src/database/encounter-access-audit-repository.test.ts",
+      "sha256": "c93d53f09b00926659616e44b70dcd5d0c79250a54f280ef206af3b76425e602"
+    },
+    {
+      "path": "services/integration/src/database/encounter-access-audit-repository.ts",
+      "sha256": "1498bff178fcad70d4663e540629a09585734a25c3919fbdcf69c8cb1c842bc8"
+    },
+    {
+      "path": "services/integration/src/database/encounter-note-repository.test.ts",
+      "sha256": "46b3818dca5a293c51eccecfee607e600d9e0f76429d05e84f51eba825eb04c3"
+    },
+    {
+      "path": "services/integration/src/database/encounter-note-repository.ts",
+      "sha256": "d93ee61c0c19e39da9bc3aefb6f20f53dc6c4d289c003c42e0de23068b132552"
+    },
+    {
+      "path": "services/integration/src/database/follow-up-audit-repository.test.ts",
+      "sha256": "439cf67440817046c113a2eda169f9dc8e17fab622b16501d716f096afa837f1"
+    },
+    {
+      "path": "services/integration/src/database/follow-up-audit-repository.ts",
+      "sha256": "161f16122306e61e1d61b57aad459360473ee57f91d5bd20503969dab8a39677"
+    },
+    {
+      "path": "services/integration/src/database/id-mapping-repository.test.ts",
+      "sha256": "d742a4ef3538a9897d0e5a616fd8d97bae48522c22af602a3b974977c51a694f"
+    },
+    {
+      "path": "services/integration/src/database/id-mapping-repository.ts",
+      "sha256": "bdf539651f1a3b20c8ed0a717f4cee1299beb482845865260bf7e2781011e9af"
+    },
+    {
+      "path": "services/integration/src/database/identity-domain-repository.ts",
+      "sha256": "d8003bd718fd56aa1d68f2bea2d3472f36c8bf4e213c0adf00b42931a353e63a"
+    },
+    {
+      "path": "services/integration/src/database/identity-onboarding-repository.ts",
+      "sha256": "1b419039e37f5c6689a76a743cffbee6bf2410c79bc3975f1b37c7eb6cafecd9"
+    },
+    {
+      "path": "services/integration/src/database/inventory-reminder-audit-repository.test.ts",
+      "sha256": "9532ba9f3a804cf57cc21be3e396d57e1dda8c1b00b7c93a9553b30c930aca8b"
+    },
+    {
+      "path": "services/integration/src/database/inventory-reminder-audit-repository.ts",
+      "sha256": "e0031ad304fd1251e226683cca45a9d618885cee36da23f1da333848b013b1e9"
+    },
+    {
+      "path": "services/integration/src/database/knowledge-clinic-formula-persist.test.ts",
+      "sha256": "03fb067b69507fab7208a3e69b3c8ee8cd59c266a4147b3c5b546d034e71bd43"
+    },
+    {
+      "path": "services/integration/src/database/knowledge-drug-instruction-postgres.test.ts",
+      "sha256": "5aaa813657edf90a6dc78f5cdb232e3a08c267e8a6ab551ce858ba7975bba49f"
+    },
+    {
+      "path": "services/integration/src/database/knowledge-reference-catalog-repository.test.ts",
+      "sha256": "8a2eb1948834d654e05386aeb06ee7676fae9f8d2b1012c12189e8f556236995"
+    },
+    {
+      "path": "services/integration/src/database/knowledge-reference-catalog-repository.ts",
+      "sha256": "a08cbb29b8e4f3e7a8fb609f3dfb739a15c8cc40e51fa8759a0e4899bb8c6482"
+    },
+    {
+      "path": "services/integration/src/database/knowledge-retrieval-chunk-repository.test.ts",
+      "sha256": "4d660f50f251bdb741c22c14b024d8f9d782b654d4664b4cc7dbd46aadeb578e"
+    },
+    {
+      "path": "services/integration/src/database/knowledge-retrieval-chunk-repository.ts",
+      "sha256": "3d09f2db7c235179760e1f65617824bc04f76d34a10c29517001eb5c4f9bbb80"
+    },
+    {
+      "path": "services/integration/src/database/knowledge-source-catalog-repository.ts",
+      "sha256": "e1a0dd8726e2042023f753693ce88a87cf9ea5329a42db004126bdcf97a0f7b4"
+    },
+    {
+      "path": "services/integration/src/database/local-drug-catalog-provider.test.ts",
+      "sha256": "90ee6017a7e9f085b2ab97aaa301694c1d2ae510cfd0550481810dab153f4464"
+    },
+    {
+      "path": "services/integration/src/database/local-drug-catalog-provider.ts",
+      "sha256": "f727047a1e5ecfd40d8df5c4d324cc5670e89de4d8ed26e2fb9e2a220e516426"
+    },
+    {
+      "path": "services/integration/src/database/local-inventory-status-provider.test.ts",
+      "sha256": "0f9014eb0a38bcb5d152ebe009f4705b8a4fa6e030661d392a81351978861693"
+    },
+    {
+      "path": "services/integration/src/database/local-inventory-status-provider.ts",
+      "sha256": "c764150b3e433d7c01e0417ca089f9354db0fe25f6e999d26fb2428232ea3829"
+    },
+    {
+      "path": "services/integration/src/database/medication-candidate-store.ts",
+      "sha256": "c3c0ec2dc559839f8078bfd4ec7ad101068b2237383f8585c1984d7a9770695f"
+    },
+    {
+      "path": "services/integration/src/database/migrate.ts",
+      "sha256": "567d403a0644731a59f973778ea036b4db739aadfdea5632dc566f9deb3aaa04"
+    },
+    {
+      "path": "services/integration/src/database/migration-numbering.test.ts",
+      "sha256": "185daf76b48fd13e790f0ff4835b1f5447977d856dd9ec91bac27ee043cf773d"
+    },
+    {
+      "path": "services/integration/src/database/patient-confirmation-audit-repository.test.ts",
+      "sha256": "b9c44782799464c97cc26526f882b4d8ef4a2fb976915fbb6c6b5f45f4c20c58"
+    },
+    {
+      "path": "services/integration/src/database/patient-confirmation-audit-repository.ts",
+      "sha256": "9f1e28cb0db132513912f04f97a524674c0d2c5a8bf39e1518608161b90572eb"
+    },
+    {
+      "path": "services/integration/src/database/patient-confirmation-gate.test.ts",
+      "sha256": "acd5ac97609498e1544e8829db859d16f40a2ec52888e82f00b3c64b33fe83b4"
+    },
+    {
+      "path": "services/integration/src/database/patient-confirmation-gate.ts",
+      "sha256": "5604e94d11fdd1fd655c48d9e76527a5ac5f42ec3185965612f5f4a1eabc0bb9"
+    },
+    {
+      "path": "services/integration/src/database/platform-clinic-registry.ts",
+      "sha256": "cb3f702d28930ae0fad98206c1e5d7d29275ac204a583e11d0f9373bff81149b"
+    },
+    {
+      "path": "services/integration/src/database/prescription-draft-repository.test.ts",
+      "sha256": "3ba02afe652ed39fe1f26ab887597d2d1c8d04dc2fd8370c7dbed5ffbe854b04"
+    },
+    {
+      "path": "services/integration/src/database/prescription-draft-repository.ts",
+      "sha256": "bfaa26263b703bd667b5097134ec861402a0e5087711c47b967da6423cba2415"
+    },
+    {
+      "path": "services/integration/src/database/prescription-safety-audit-repository.ts",
+      "sha256": "cef5fc020e6812a07e10e772bb7b9c1bdcfdbe362a755e88c66681326edc550e"
+    },
+    {
+      "path": "services/integration/src/database/provider-secret-custody.ts",
+      "sha256": "17ee3e832c5b010acc72d09527c40c8918c32f8e12ce50afbf8527ee7f58fe2a"
+    },
+    {
+      "path": "services/integration/src/database/scribe-consent-material-store.ts",
+      "sha256": "03d2cfcfbdd31c5b2be530b7c287e911c8934a570590f0fbcdd99a68e121ce7c"
+    },
+    {
+      "path": "services/integration/src/database/staff-identity-lifecycle-repository.postgres.test.ts",
+      "sha256": "50ddf005cb33b143ac13c95a46a4e8ffd59c246c742e67e37fe03d229751cc52"
+    },
+    {
+      "path": "services/integration/src/database/staff-identity-lifecycle-repository.ts",
+      "sha256": "29a6ffd54227515393b5a97c11663b367eb962296444edff820d6526c2b637c3"
+    },
+    {
+      "path": "services/integration/src/database/stage-tcm-knowledge.test.ts",
+      "sha256": "a6299f57581e1d8318675442d7bea1cc06d810569843230f47824b4eb81f226a"
+    },
+    {
+      "path": "services/integration/src/database/stage-tcm-knowledge.ts",
+      "sha256": "412ecda20fe8a6e45b65979f529ec1c49a3495adff003f88502f69a7f841eee4"
+    },
+    {
+      "path": "services/integration/src/database/stage-western-knowledge.test.ts",
+      "sha256": "aa2ebb9e8d54b1ca503a747aea9aa609eab506f20956a21fa263c4acdf2f1480"
+    },
+    {
+      "path": "services/integration/src/database/stage-western-knowledge.ts",
+      "sha256": "7ebf2e9917ac450f99a85f2a9d59fa803b1765282966e2b541d5ba1a9c06b497"
+    },
+    {
+      "path": "services/integration/src/database/stock-posting-repository.ts",
+      "sha256": "dfa6bee55e9f5e645c556fbc026a3771982832936df4c104b9f8aaee41b710da"
+    },
+    {
+      "path": "services/integration/src/database/today-task-board-audit-repository.test.ts",
+      "sha256": "2b832ab6aac66cafd52c2af70966dc05fe1ff654bbd2e5e4cc245735cabaeadb"
+    },
+    {
+      "path": "services/integration/src/database/today-task-board-audit-repository.ts",
+      "sha256": "a9e42b30ef077b6cc1527f41002f622cee48e89228615fa8aa8a6177202c8918"
+    },
+    {
+      "path": "services/integration/src/database/today-task-projection-repository.test.ts",
+      "sha256": "a697868b2bfa424477f9c9bad128cf3d00046d8f6df5d5f8654706c1c28d2c43"
+    },
+    {
+      "path": "services/integration/src/database/today-task-projection-repository.ts",
+      "sha256": "fe8ad4ab2020cf0d7c2017ab45e06d4d5c6c19922928f1c3d210bfb8f61ee8d4"
+    },
+    {
+      "path": "services/integration/src/database/workspace-access-audit-repository.test.ts",
+      "sha256": "0949724337382516e0483214be379815938ef31d5ce225e45d81677876c40fef"
+    },
+    {
+      "path": "services/integration/src/database/workspace-access-audit-repository.ts",
+      "sha256": "4c33764d3fab33fb18c88a5531484872ec5439dfe85b5d13f31b8f6b4209f3e6"
+    },
+    {
+      "path": "services/integration/src/domain/ai-draft.ts",
+      "sha256": "993468dc47ce959c9fd8571e36042e354c850aef6206e38951f6ea4598f9a90f"
+    },
+    {
+      "path": "services/integration/src/domain/appointment.test.ts",
+      "sha256": "c4586c7df07b8257812e717a8a1c51a22317c0fbf02d1e421658de4fa1877c67"
+    },
+    {
+      "path": "services/integration/src/domain/appointment.ts",
+      "sha256": "c0c33c45a8f2f81e90f7ecb5ed071c9ee9341a8cd4aaa33d4cba2e8e323dc30a"
+    },
+    {
+      "path": "services/integration/src/domain/audit-coverage-catalog.test.ts",
+      "sha256": "b5040d7e403c28d6c148a930d6908b5cfd7eee5b44befaf0dfa896a5afb057c9"
+    },
+    {
+      "path": "services/integration/src/domain/audit-coverage-catalog.ts",
+      "sha256": "d09bfb85966480d1767c712c55cf7c8b67c56677f445c7918e473b4dcf4306eb"
+    },
+    {
+      "path": "services/integration/src/domain/authorization-actions.ts",
+      "sha256": "24572c0da3063b2de2910016e7d69557156f85b1d8b8444a2096b10be263aa52"
+    },
+    {
+      "path": "services/integration/src/domain/authorization-workspace-shell.test.ts",
+      "sha256": "516b9268c0584d8a85c3654bdff91386feb9a0264f1eef474d9b3fbf61bb083a"
+    },
+    {
+      "path": "services/integration/src/domain/authorization-workspace-shell.ts",
+      "sha256": "702858d746a9147835d225bbb0c9489005b9ac93706bbdb06934268d0eaaf5a8"
+    },
+    {
+      "path": "services/integration/src/domain/authorization.test.ts",
+      "sha256": "c4fcc755726271c25ee73175661b23b15bcae5800f177fe50f1cd0831f4e8be2"
+    },
+    {
+      "path": "services/integration/src/domain/authorization.ts",
+      "sha256": "78956bc73d37376be54f1b615a01b57431616a8acf3abb86d1b71816d1208c8b"
+    },
+    {
+      "path": "services/integration/src/domain/billing.test.ts",
+      "sha256": "ba239f7a184aca332be20b07b400692e23175c44caa85a180743a8cc451e35e8"
+    },
+    {
+      "path": "services/integration/src/domain/billing.ts",
+      "sha256": "d439c7f633df93832d036f2f27d799c990ab05fce5e7bb0539ee9ff776e15d27"
+    },
+    {
+      "path": "services/integration/src/domain/canonical-json-hash.ts",
+      "sha256": "25ab2d141d6bf66db2e2b915039793a1f2c0a9e9ad9fb6fd231a164a4d7a4656"
+    },
+    {
+      "path": "services/integration/src/domain/clinic-admin.ts",
+      "sha256": "30689cf71d71130ed7cf85a6d71714d21e983d75d05ff9c50876864499a459d6"
+    },
+    {
+      "path": "services/integration/src/domain/clinic-medical-profile.test.ts",
+      "sha256": "ea7f3f619a62caa649386196f3cba0aa450f9fc5e9f0ba24ef3999f6332291d9"
+    },
+    {
+      "path": "services/integration/src/domain/clinic-medical-profile.ts",
+      "sha256": "2cdc9dbbd85721c3fd58d4acd228b7a32eebed296890731743da1297e5d70a36"
+    },
+    {
+      "path": "services/integration/src/domain/clinic-ops-devices.test.ts",
+      "sha256": "1678f561598a9e0afa2c71c8a26225ba55edaf71925ba22a4bd521d06328c3c1"
+    },
+    {
+      "path": "services/integration/src/domain/clinic-ops-devices.ts",
+      "sha256": "c060ba68a2cef32f94a48d34b820dbafe782f1572329c2cc448ab80d9a924f00"
+    },
+    {
+      "path": "services/integration/src/domain/clinical-drug-erp-mapping.test.ts",
+      "sha256": "82bfe7f43c847208ee60d4aeaceeda523d70cfb16255b906f717fe0203dbc5e9"
+    },
+    {
+      "path": "services/integration/src/domain/clinical-drug-erp-mapping.ts",
+      "sha256": "144f41dd1e6a3c24e0259b50dc045612861f46fbcc0728599ae19b1fc4a0bdc3"
+    },
+    {
+      "path": "services/integration/src/domain/clinical-history.test.ts",
+      "sha256": "1a4f36cd9bb526bcbc0eee6370207530c14d4bed6aeb531d15993757ae1dce2a"
+    },
+    {
+      "path": "services/integration/src/domain/clinical-history.ts",
+      "sha256": "b8e76f48480da1012cbdea1f486c40c88287e105170999836d082064a737407c"
+    },
+    {
+      "path": "services/integration/src/domain/clinical-note.ts",
+      "sha256": "38fb0390af8079b2f5df2baf43e0a5a65ae34333a473b6a8e4f20fea9b788e32"
+    },
+    {
+      "path": "services/integration/src/domain/clinical-records.test.ts",
+      "sha256": "1adf11bf28e0a2fe18c9975d161372a5b140989e6de0c6309c450542504842de"
+    },
+    {
+      "path": "services/integration/src/domain/clinical-records.ts",
+      "sha256": "0449eb91cb87a4bb8550c44998f7e6926cd89716ab0fd4bcd3a091289ca27552"
+    },
+    {
+      "path": "services/integration/src/domain/clinical-safety-regression.suite.test.ts",
+      "sha256": "ff49b0cd35ddde637a516b6d11336b4b4817d17c6d36c486372e482e8609f803"
+    },
+    {
+      "path": "services/integration/src/domain/clinical-scribe-capture.test.ts",
+      "sha256": "3aa882f7a515da378c5f9ed00f0465a2706cb3b0255dc86319510372a769d7e3"
+    },
+    {
+      "path": "services/integration/src/domain/clinical-scribe-capture.ts",
+      "sha256": "30534d139e700ded51d0668a9697506260b0734859de0c4811728bbcad94634c"
+    },
+    {
+      "path": "services/integration/src/domain/clinical-scribe-transcript.test.ts",
+      "sha256": "34d6d4e49e27ccc23a88109925de7dfc50bc90e40dee2f2a6da1de86692711c9"
+    },
+    {
+      "path": "services/integration/src/domain/clinical-scribe-transcript.ts",
+      "sha256": "ee8e381bcf747ae897abcbc7f42451c29e371c9e476a2f3b5ed8ec386989993a"
+    },
+    {
+      "path": "services/integration/src/domain/clinical-scribe.test.ts",
+      "sha256": "4c51c0da97ed081e2b9d79ca1f01cc9c604061ecff7fbed97ad9fc0391124334"
+    },
+    {
+      "path": "services/integration/src/domain/clinical-scribe.ts",
+      "sha256": "776d875f5b0af3502495886fcea6980dd6a935884cfd7a3c7afb74d176659a33"
+    },
+    {
+      "path": "services/integration/src/domain/cross-check-rule-pack-cosign.test.ts",
+      "sha256": "d6b769dc31938ee3da936e0125fecd9e4fdfaef7935f75675b16835155da2d7d"
+    },
+    {
+      "path": "services/integration/src/domain/cross-check-rule-pack-cosign.ts",
+      "sha256": "974552ebf9bf07f775219854e836cb7bad6580a78c76ba9dee0e6822e2593dd9"
+    },
+    {
+      "path": "services/integration/src/domain/cross-formulary-catalog.ts",
+      "sha256": "a7e2c9d34f7cc00103421b907ecb390d111a57577b2b16c99e04a63c76655220"
+    },
+    {
+      "path": "services/integration/src/domain/cross-formulary.test.ts",
+      "sha256": "f05d0ca9a8ef5fcd7c62cfa6ef9f8d5a4cc680738e41de2dcbbbda21415cc375"
+    },
+    {
+      "path": "services/integration/src/domain/cross-formulary.ts",
+      "sha256": "4b759a741ff6f49b2804a3e2c99fdd60a910d3c0fe24d9c9e88a3a358297b591"
+    },
+    {
+      "path": "services/integration/src/domain/default-authorization-service.ts",
+      "sha256": "3bbef520ae35ef56b829798b2ed977689f3d642d42a7155535a6221eca21a491"
+    },
+    {
+      "path": "services/integration/src/domain/diagnosis-code-catalog.test.ts",
+      "sha256": "079c87b06119437800e51abb32fe628271a00b30ff60ea5baaa8ea354246172d"
+    },
+    {
+      "path": "services/integration/src/domain/diagnosis-code-catalog.ts",
+      "sha256": "6ec159fdf5c190dde893550dfddfc72afd4bfd9b4e74a894b6d94f7ff51bc33e"
+    },
+    {
+      "path": "services/integration/src/domain/dispense-label.test.ts",
+      "sha256": "a2b193a2cc6501cdcbf09edf5656e54812d2fb59aeb883cd3f2a9367860ca22b"
+    },
+    {
+      "path": "services/integration/src/domain/dispense-label.ts",
+      "sha256": "eff78f482a73e0e50815ec12e0b395418923e12e4e875acb43519f9b73ce681d"
+    },
+    {
+      "path": "services/integration/src/domain/dispense-leaflet.test.ts",
+      "sha256": "94918c73c51200ee4c97e1ddf11604e1573f4be5d13e62f3dee08fbdcb4ea734"
+    },
+    {
+      "path": "services/integration/src/domain/dispense-leaflet.ts",
+      "sha256": "88a5269087b582ee43d1f77a8d830a74a2b15fe087b8daccddf7c48e4cf15430"
+    },
+    {
+      "path": "services/integration/src/domain/dispensing.test.ts",
+      "sha256": "74d6ce469763cc829a37ddba4dbf20e38503a636abdc839de3154f00daac4924"
+    },
+    {
+      "path": "services/integration/src/domain/dispensing.ts",
+      "sha256": "848fc3494dcb2778097888b247f74511c42d96202e2224d0122d95917bf04fcb"
+    },
+    {
+      "path": "services/integration/src/domain/display-preferences.test.ts",
+      "sha256": "fe34151c0fe6c157c976b9e5f2cb371d35db9e698803b4228a2b9c116b3cfac4"
+    },
+    {
+      "path": "services/integration/src/domain/display-preferences.ts",
+      "sha256": "935383fc1a0d4cd6ec0d926fb0e12cd35813d25c45c7b406df4da64f7d74a5a8"
+    },
+    {
+      "path": "services/integration/src/domain/doctor-workspace.test.ts",
+      "sha256": "61ac2234ecf5d5c3cb5cd51a2beb071c756a7223afaf612a2373eb37861fe1dc"
+    },
+    {
+      "path": "services/integration/src/domain/doctor-workspace.ts",
+      "sha256": "93ba2be4e0e9013fe450a8c91bda92b844ba10dca758d161aea7c151e4f2c62b"
+    },
+    {
+      "path": "services/integration/src/domain/drug-catalog.ts",
+      "sha256": "88ef882534efb9586a4ff5aa05fdb3f2d48658ef6600be0067c4da79a07b1d97"
+    },
+    {
+      "path": "services/integration/src/domain/drug-dose.test.ts",
+      "sha256": "ff3d3dad85b16b65f9f7ef28a7a8f219cfc5257671b9345194a17de06e981bea"
+    },
+    {
+      "path": "services/integration/src/domain/drug-dose.ts",
+      "sha256": "5061acd4302e6a046d1719cc520f62f3d5b66756ed5dc34cb2015c01c6cb6341"
+    },
+    {
+      "path": "services/integration/src/domain/encounter-completion.test.ts",
+      "sha256": "2cbfd1d5d555f4352ec7cc594945ecbc8d9ff870bb9d21875e126e0d6e1500d0"
+    },
+    {
+      "path": "services/integration/src/domain/encounter-completion.ts",
+      "sha256": "88464307a7db6a0908ee592826f783aed7a00cc9062ddb5969c4f042fd96d263"
+    },
+    {
+      "path": "services/integration/src/domain/field-walkthrough-policy.test.ts",
+      "sha256": "e8b9350bc852db15011a97c0e8d57395408e83892c82bd22f13f12efc7b0c5a5"
+    },
+    {
+      "path": "services/integration/src/domain/field-walkthrough-policy.ts",
+      "sha256": "d5f758694147e10ee90bd37aaee27daf81e49fbc88d55a12b20b385a5adc4e5c"
+    },
+    {
+      "path": "services/integration/src/domain/follow-up.test.ts",
+      "sha256": "43ab977ecdfce35314bead206fa804bf57d425085a3af268b8f566014b1d4578"
+    },
+    {
+      "path": "services/integration/src/domain/follow-up.ts",
+      "sha256": "4efc05e343effb2964fb61f1169c823a581bb7213a93f98f9e28cd6d3858b907"
+    },
+    {
+      "path": "services/integration/src/domain/historical-import-policy.test.ts",
+      "sha256": "9c6a30086dded743a5e9d1e9214b902232295381c6f1e88694f0518a26375fe5"
+    },
+    {
+      "path": "services/integration/src/domain/historical-import-policy.ts",
+      "sha256": "693652314519ff9e627a9bf5fa05af3a0520c8a933529d4be3d18eaf6300869c"
+    },
+    {
+      "path": "services/integration/src/domain/identity-access.test.ts",
+      "sha256": "cf293d302fecad333771ad4decfb96277bfcd06563ad9df201c0a5173fa1fb57"
+    },
+    {
+      "path": "services/integration/src/domain/identity-access.ts",
+      "sha256": "e56b1d95c7ed25339ea7c44cd1a4830d7e08b1a87ffd44dac0c585c7a93c0ce8"
+    },
+    {
+      "path": "services/integration/src/domain/identity-domain.test.ts",
+      "sha256": "32779b94d667c50dc1053688104e1bdb2106f1bf9ca687dd85a803c2a8766e6f"
+    },
+    {
+      "path": "services/integration/src/domain/identity-domain.ts",
+      "sha256": "fb63482dab13ddfc43f5d4e41dbdee9767d5b8cd03ccce0df2d3741afbbf91ea"
+    },
+    {
+      "path": "services/integration/src/domain/inventory-batch-read-model.test.ts",
+      "sha256": "4aa6f86d93ae3310e862ad5e2187f1e13b6d615ebbed05ebcbfc293d12cfc4fc"
+    },
+    {
+      "path": "services/integration/src/domain/inventory-batch-read-model.ts",
+      "sha256": "07eae7c117f372c6b1771c402c3236aaee4f11b815d4daa13750271fe76714a6"
+    },
+    {
+      "path": "services/integration/src/domain/inventory-reminders.test.ts",
+      "sha256": "8e74344f3aec282018b2b4345154c6f566612d7cf3a012986757bb35f27755f2"
+    },
+    {
+      "path": "services/integration/src/domain/inventory-reminders.ts",
+      "sha256": "4e3dba8acd81ab977615d1811194aaa8918861e34fc9dd82d11a24ad217e38f0"
+    },
+    {
+      "path": "services/integration/src/domain/inventory-status.ts",
+      "sha256": "9c57982533a802f8b815ec664de46ad222706384c539666c0185944c3eecf34c"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-clinic-formula-entry.ts",
+      "sha256": "484ee7fb91ba29aa4222b0800ff0aca2ec673929efec6dd2699e987cf859ef17"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-clinic-formula.test.ts",
+      "sha256": "23b27775b3ec1c82f81ad7db9cafd8ac47cb8edac8a8ac116c9f6275a15a64f8"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-clinic-formula.ts",
+      "sha256": "cd0ca6955b7cb25ce6459c801151bfdd2efcf29c62437f22d8d081f70ec03d00"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-drug-instruction.test.ts",
+      "sha256": "feb2cc7630444aced1f100e5338c90c31f0966916fbaff327728abb3feebeb59"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-drug-instruction.ts",
+      "sha256": "6828737fd1ae8a217b0638801de31360aeaec5594abc34811044fbfed2949e95"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-profile.test.ts",
+      "sha256": "5858b58078e6328afa0bef9fcba8641ed972e9ccfcf1dd1faaf9d1ac703a7a28"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-profile.ts",
+      "sha256": "48bb8cb6274df204e344c1a9d0a7bfe591207809148f30f6735430a27f99cf50"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-reference-scope.test.ts",
+      "sha256": "0bd4def976fb41565622eadc7f5e0696d15e95db19b6e6f9315090609a2ff52f"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-reference-scope.ts",
+      "sha256": "8ef122f41df1c06e3c9a98a3c5601f9fba5d2fac479eb53908922de06467f35f"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-retrieval-entry.test.ts",
+      "sha256": "40cf67e251882fe12ba554940859560dc6083a2053633d4a4e0ac303324d5b87"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-retrieval-entry.ts",
+      "sha256": "cfbfb006b35e7bbe16821ce971f213c774bd4d451e67206d72e29adcdcfc0b92"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-retrieval.test.ts",
+      "sha256": "98c30e39ffb573df5434503922199283b95e4eeb228c82cb1b92b3cf68abbdd8"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-retrieval.ts",
+      "sha256": "9d86c656b47e59aac362e14035474c0e2218601727b5f4034ffdb357ff59aebe"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-review-entry.ts",
+      "sha256": "8043cc253aff0f31cc4d7f5d40fb4f24bfff2355b36f6e73571f4def502f452f"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-review.test.ts",
+      "sha256": "25b79a926de64430e83a98563fca0610c6fde2737e4b38843072385da29fb46f"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-review.ts",
+      "sha256": "9848e1eae16a577bf6541899bc549295ebb25f6b9b02199b43a64c3daf87d645"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-source-catalog.test.ts",
+      "sha256": "06a92bb1f1ce5e6921b68f85d6644e7a298d833bef0bf60a5641e14b6fcdb163"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-source-catalog.ts",
+      "sha256": "4fcd9e97d115a8a3afffd8858e9817a8a1bd7c4d123c0eb0ce01e7f9f22ce07e"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-tcm-import-entry.test.ts",
+      "sha256": "23d8938f918ae873631176c8a101abd2c16984b70aedb8ac3006ef1ed3941846"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-tcm-import-entry.ts",
+      "sha256": "9bc5ca9b977ab1d09c9f148b82ea5217f16e2efd4956d2a81cbe8aaef9cecdb7"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-tcm-ingestion.test.ts",
+      "sha256": "441985a4cb3f59e96dcb67348c513bb26e944de7a41238eb5998169966012cf2"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-tcm-ingestion.ts",
+      "sha256": "9d77eb07bc6ceecf03c66eb6e1b48a7e1ae1b9171619e36ba49943a9e163093e"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-western-import-entry.test.ts",
+      "sha256": "45d22e7434eb4c8ccc04425d8fe4acec886e98d39a7926e26a8ba4e1ff721782"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-western-import-entry.ts",
+      "sha256": "a3ed4d7dd57bcd1023bb4dc9da781ec04b2843ed2ee02f3efd8bf14ac48d1979"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-western-ingestion.test.ts",
+      "sha256": "0ddd684b68524ea184ea415bfbbdb7ea8dc8242575426110c7aefa8d3fb8e6ad"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-western-ingestion.ts",
+      "sha256": "1d3faf076fbb8c3e1b7b190ed9bd714587e655c605f836e0d0e5d27380450e86"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-western-licensed-import.test.ts",
+      "sha256": "2d1b73e807b8e46b5d11f88e42166298f55e078dd63ef8a4907db7108b8633fa"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-western-official-import-entry.test.ts",
+      "sha256": "455ad9324ca687c74bfd71775bb30f1926d9d13cd3e91759ff7f0780a4d63d84"
+    },
+    {
+      "path": "services/integration/src/domain/live-reliability-injection-policy.test.ts",
+      "sha256": "941aefddec51c08e7eef401a1a6dcd7d652763f872155d73caaa09445a9e9a41"
+    },
+    {
+      "path": "services/integration/src/domain/live-reliability-injection-policy.ts",
+      "sha256": "af990936ac7d72780d41c512e240ecf409e431a3f8fd2168116a7070a8229fb6"
+    },
+    {
+      "path": "services/integration/src/domain/medication-candidate-applicability.test.ts",
+      "sha256": "0f32d3fbd158ff8bbd5285f696d39cc7ae60d00a2d383e820cc45943e96ae404"
+    },
+    {
+      "path": "services/integration/src/domain/medication-candidate-applicability.ts",
+      "sha256": "0212d43953d3af96ca106059fbff74de827a2c3f2acbba63b534fa34d560be1c"
+    },
+    {
+      "path": "services/integration/src/domain/medication-candidate-apply.test.ts",
+      "sha256": "64f31ac3cc28453b1edc7e4ca91f58041a5225e700056e6ca1580e615f85dfa4"
+    },
+    {
+      "path": "services/integration/src/domain/medication-candidate-apply.ts",
+      "sha256": "5a6a29eb55cbd07c860505cc7d179085e2fb679bb14f853f5da92d4c9b6f88ed"
+    },
+    {
+      "path": "services/integration/src/domain/medication-candidates.test.ts",
+      "sha256": "bc4d53dd0c3383a725aef4b010c7949c08a287ddd45a9ea7145e21eb6adb8862"
+    },
+    {
+      "path": "services/integration/src/domain/medication-candidates.ts",
+      "sha256": "8fe33962742a11cfe086ad99de8fbba3884d183cf89c3548c5c8112fc6dafb42"
+    },
+    {
+      "path": "services/integration/src/domain/medication-record.test.ts",
+      "sha256": "9bbe342bc6bbfcd4a5a9e756e3890e8ff1e1efa298b596a54e286d3803406423"
+    },
+    {
+      "path": "services/integration/src/domain/medication-record.ts",
+      "sha256": "acd10e1c435d88febc9b926af0644d646d776e70572d8cf2a48a71674d23efd6"
+    },
+    {
+      "path": "services/integration/src/domain/offsite-restore-policy.test.ts",
+      "sha256": "abd87f775fc87122e66d8d1a1d3c431261e9a2ed908fca627d459ea2ec6c276a"
+    },
+    {
+      "path": "services/integration/src/domain/offsite-restore-policy.ts",
+      "sha256": "dc8348f2bc2efd169f5b80efe05794be935a204494af33409262ae685ade8cbc"
+    },
+    {
+      "path": "services/integration/src/domain/ops-alert-policy.test.ts",
+      "sha256": "c9fef9daace2c4042101d5ded88068142b193b3957f031fcb182a873e32069cf"
+    },
+    {
+      "path": "services/integration/src/domain/ops-alert-policy.ts",
+      "sha256": "45967146b7b709fac13a962e2339becd4f895d1a4a76bd4050010bc16baf9df6"
+    },
+    {
+      "path": "services/integration/src/domain/patient-confirmation.ts",
+      "sha256": "dd8305758fcfe6502cd53f67aa900e21cd691eca13977cd022d508ba78b91b64"
+    },
+    {
+      "path": "services/integration/src/domain/patient.ts",
+      "sha256": "bc5ff8b19380425597cfa0c69aec49f60f4e8a0ec8c15c7022f96000079d3b70"
+    },
+    {
+      "path": "services/integration/src/domain/platform-clinic-lifecycle.test.ts",
+      "sha256": "41748dd82436b06acb8e598388cf3fd788cee7ee479260305109316657298067"
+    },
+    {
+      "path": "services/integration/src/domain/platform-clinic-lifecycle.ts",
+      "sha256": "e99780a8b239e59e7936e395966943bbd1fc1cc309762403ac5b9e932e7e2a14"
+    },
+    {
+      "path": "services/integration/src/domain/prescription-copied-from.test.ts",
+      "sha256": "f3320a323cef2d6af77018687ad5bc1b12f3cf88e82cbc4e361646252da68c78"
+    },
+    {
+      "path": "services/integration/src/domain/prescription-print.test.ts",
+      "sha256": "00f3a5a198612dcc26f11d90b1c796870c7bbbb7e9ed816fd15ee48ae4a819b4"
+    },
+    {
+      "path": "services/integration/src/domain/prescription-print.ts",
+      "sha256": "1eaf8ff324f29127b89b282088847e02aabdfb2eb812c236e4d551bffe899328"
+    },
+    {
+      "path": "services/integration/src/domain/prescription-safety.test.ts",
+      "sha256": "9064cf5df1c6f37f8b39bd531617576524cbdb6a02a2faa54207646a63e54872"
+    },
+    {
+      "path": "services/integration/src/domain/prescription-safety.ts",
+      "sha256": "52c6a88c8236ce1ecd6847a668cb595095dd5aa05a4171f407b7022ec0312f97"
+    },
+    {
+      "path": "services/integration/src/domain/prescription-usage.test.ts",
+      "sha256": "77f3df9e68cb0fa012915e6a5c311a68b980cb0bfd5f5dafdca018e18a562da4"
+    },
+    {
+      "path": "services/integration/src/domain/prescription-usage.ts",
+      "sha256": "5274b2422ddcc256248f85be38eca9b496fd818e750ff84a613c0e5a03944542"
+    },
+    {
+      "path": "services/integration/src/domain/prescription.test.ts",
+      "sha256": "b29de8c88714b9dcbf821554831195b218d4e88d1fc4b351501acd28314cb5c5"
+    },
+    {
+      "path": "services/integration/src/domain/prescription.ts",
+      "sha256": "aac61e6131fbf260cf3a5b0ed2f757c0c4429a3e75b4bbffa583b39893840bdf"
+    },
+    {
+      "path": "services/integration/src/domain/production-platform-assembly-policy.test.ts",
+      "sha256": "d4fcd1c2dd11c39733db5b289d306388cedd7bf5739043fa50788455cc8e6a0d"
+    },
+    {
+      "path": "services/integration/src/domain/production-platform-assembly-policy.ts",
+      "sha256": "2f6f171ba48fb9a83534c2d6f5b370b4f66dbda1453d81b3fdd0f2aa6f4805d0"
+    },
+    {
+      "path": "services/integration/src/domain/r8-synthetic-coverage.test.ts",
+      "sha256": "55175d96f986542377f1a86149fde7df0599d302ed12b539c6f0c763a6cfa8c8"
+    },
+    {
+      "path": "services/integration/src/domain/release-supply-chain-policy.test.ts",
+      "sha256": "0d55acf8a600dbb4fedbe06dc611147545df79e494c53ae0d117db74a8c4c628"
+    },
+    {
+      "path": "services/integration/src/domain/release-supply-chain-policy.ts",
+      "sha256": "e989924084b85c50610e28df03bd48b454232b81b1972b97940805cffc166387"
+    },
+    {
+      "path": "services/integration/src/domain/safety-fact-snapshot.test.ts",
+      "sha256": "2bb64f9c28fc8a1fcc80046db4ad120d19ab20c441cbc974c345a510311d4c1a"
+    },
+    {
+      "path": "services/integration/src/domain/safety-fact-snapshot.ts",
+      "sha256": "17c483c858fb71f436688c5d068fd9c0ad9ef7203a9fe6d89f87a482661fd638"
+    },
+    {
+      "path": "services/integration/src/domain/safety-rule-pack-governance.test.ts",
+      "sha256": "add64b726584202ea15bd2406e4d1625d06f0004b19d0c0fc88d940185af20d2"
+    },
+    {
+      "path": "services/integration/src/domain/safety-rule-pack-governance.ts",
+      "sha256": "14ce65e7a0bce0c615ab58ce12bd324abb82618353456fd385def1a6d22f41df"
+    },
+    {
+      "path": "services/integration/src/domain/scribe-runtime-policy.test.ts",
+      "sha256": "9748feb98f64e01b13b893b54c1b9ae56763516b60aa12294328cec76af7511d"
+    },
+    {
+      "path": "services/integration/src/domain/scribe-runtime-policy.ts",
+      "sha256": "ae5dde93fe788bada023970e5c3266fe80a06a203c0da6e31e48f714bf75c909"
+    },
+    {
+      "path": "services/integration/src/domain/sensitive-log-redaction.test.ts",
+      "sha256": "8de4bdcc54e44c70fb146f3c279fcea8b343b0f72dc53afe5e4a6565fdf1a38d"
+    },
+    {
+      "path": "services/integration/src/domain/sensitive-log-redaction.ts",
+      "sha256": "fc77cd69ea2228008d74a62ced63079e2d10ae42ac7959aed880c32c08836760"
+    },
+    {
+      "path": "services/integration/src/domain/staff-identity-lifecycle.test.ts",
+      "sha256": "11119fd2e6854e8213de9937370d4577e6e294aba8070cce9007c8196cdba069"
+    },
+    {
+      "path": "services/integration/src/domain/staff-identity-lifecycle.ts",
+      "sha256": "60983655591b3522cfb40c52e83d2534a8b169a8c1182adfd4199de0529b714e"
+    },
+    {
+      "path": "services/integration/src/domain/staff-session-cookie.test.ts",
+      "sha256": "e6bd8a0df05c9b5a02627bb33c5530a78d3ea732507f2b3adc3f3c8892072fb8"
+    },
+    {
+      "path": "services/integration/src/domain/staff-session-cookie.ts",
+      "sha256": "2288cb0b78ec0fa97f4f0965ea14e8247c34587e15da7ae9a6ef966371455242"
+    },
+    {
+      "path": "services/integration/src/domain/stock-posting.test.ts",
+      "sha256": "f52984f10b204f764722e214ee2e97c8548f168c92ea7c62fd6ced5d30bcaab1"
+    },
+    {
+      "path": "services/integration/src/domain/stock-posting.ts",
+      "sha256": "3544130909e858de0a323e795ee0adf6601327812b6bd5aa2989b8ab95732860"
+    },
+    {
+      "path": "services/integration/src/domain/tcm-formula-catalog-bind.test.ts",
+      "sha256": "de2696af00a88b06f202bf9de35535e4ee8548924b35cc35db7de2c4bfb8cb55"
+    },
+    {
+      "path": "services/integration/src/domain/tcm-formula-catalog-bind.ts",
+      "sha256": "6b55f850fa3cf375a617e06322e65ac9d07a24bebdef3192edf0c8d6a9593835"
+    },
+    {
+      "path": "services/integration/src/domain/tcm-formula-expansion.test.ts",
+      "sha256": "eed4dfbad277bde68f8889a01788a2060342c14f824c7e686112cf81a983ca24"
+    },
+    {
+      "path": "services/integration/src/domain/tcm-formula-expansion.ts",
+      "sha256": "1cb15beac83fcb847d2098127e27bce011c6f1b3e0094dbf69428ca18cfd9abc"
+    },
+    {
+      "path": "services/integration/src/domain/tcm-prescription-safety.test.ts",
+      "sha256": "08767beb42817bf4349ec832a71a10570052e1c1ae8c77910f09efab1863a736"
+    },
+    {
+      "path": "services/integration/src/domain/tcm-prescription-safety.ts",
+      "sha256": "81e0e178e3c1904624dffe04d360fc068cb4a09c6ca46e4f18d73fa8ae54e823"
+    },
+    {
+      "path": "services/integration/src/domain/tcm-processing.ts",
+      "sha256": "7e676d4d30d35183759a844741c6df9fc7b5f4760cd182ac38927333d71133eb"
+    },
+    {
+      "path": "services/integration/src/domain/tcm-rule-pack-cosign.test.ts",
+      "sha256": "4dc03556950eeb9e7e967864788fdd05a766f4ac205005b5fa12f08de4b52f85"
+    },
+    {
+      "path": "services/integration/src/domain/tcm-rule-pack-cosign.ts",
+      "sha256": "3b06b4510f2f35b3c35096859996a8211cd12ba8f6cf80f2d5b22cd8c69545de"
+    },
+    {
+      "path": "services/integration/src/domain/today-task-board.test.ts",
+      "sha256": "5e7d8d583dc050933c727e6fc0640edf70ae1b040366a2041b9761a837cf0aee"
+    },
+    {
+      "path": "services/integration/src/domain/today-task-board.ts",
+      "sha256": "f538a5bf888098c7f89ae6b6dde0b4ff970ed4ec1b5b1df65e1f0f709a5a378e"
+    },
+    {
+      "path": "services/integration/src/domain/workspace-role.test.ts",
+      "sha256": "8563fcb2944014ee21a77f71c3da7f6a0af2a46791595dd5fa877e549ac57498"
+    },
+    {
+      "path": "services/integration/src/domain/workspace-role.ts",
+      "sha256": "950294a215b8d4a1b3a3acd607ddcf17263c2fc0e48633d1aeea87cdd79c2b0a"
+    },
+    {
+      "path": "services/integration/src/erpnext-runtime.test.ts",
+      "sha256": "61ad06637208cd7b78b1361e0e305c0c2e446b5800a9beee8628bdcc92d3fd45"
+    },
+    {
+      "path": "services/integration/src/erpnext-runtime.ts",
+      "sha256": "46dd619d2ceaacf68a07a7bace5764dfbaeffb7568f2fbd9289c342ced92469e"
+    },
+    {
+      "path": "services/integration/src/errors.ts",
+      "sha256": "adf55d7d0e814703cd3610bab6fe6f72ea212f539ea98102ca871413e2933205"
+    },
+    {
+      "path": "services/integration/src/observability/operational-logger.test.ts",
+      "sha256": "34ddc89c72362361c2be4aa1507454abb3ea18fa4795b945f1eff6a3c36f65c5"
+    },
+    {
+      "path": "services/integration/src/observability/operational-logger.ts",
+      "sha256": "3df8f58cf2902f4ec2f969cd9cce520420ba94c1d868878c79dd2b9a1f5bcf0f"
+    },
+    {
+      "path": "services/integration/src/observability/redacting-logger-options.ts",
+      "sha256": "bc4591ecb1e86c80747a7d85a48554ce21c3d2f98822972294cc4d679e5f4cf3"
+    },
+    {
+      "path": "services/integration/src/patient-confirmation-runtime.test.ts",
+      "sha256": "a80e86394dcf93bd1ab4c1e0b195e986f555358f3cbf323e49aedfd10a8ea82f"
+    },
+    {
+      "path": "services/integration/src/patient-confirmation-runtime.ts",
+      "sha256": "9bdbec91c435f9c221c9883e46f7a5702b6bf3533892135585ab80b849db32b8"
+    },
+    {
+      "path": "services/integration/src/ports/ai-draft-repository.ts",
+      "sha256": "649bf75c2f7edd6636269bba19056412cbc3305c1e3b6ac0ee96247f63f7ec8e"
+    },
+    {
+      "path": "services/integration/src/ports/ai-provider.ts",
+      "sha256": "d197327c54fd2303f78bcf98e001103bbb51f0a269d022a6a935c75f0f04c69e"
+    },
+    {
+      "path": "services/integration/src/ports/appointment-audit-repository.ts",
+      "sha256": "b86fd8855c7e660d27adc82c8f19e8af1f69882228ac70de6af73e4b386a43be"
+    },
+    {
+      "path": "services/integration/src/ports/asr-batch-transcription-provider.ts",
+      "sha256": "a9243facb94444d9b43b2d8656b52628df26269ca4077c3e283aa081f98dbd63"
+    },
+    {
+      "path": "services/integration/src/ports/authorization-service.ts",
+      "sha256": "b217c5101ef43f13c926ba18947776cf07bc0733b95fc6203973a7b062ceb359"
+    },
+    {
+      "path": "services/integration/src/ports/billing-audit-repository.ts",
+      "sha256": "1a89b751c5849152eaf4afae85f586cb0fc1512f4454cc1e7c1eeb0f6b88eb27"
+    },
+    {
+      "path": "services/integration/src/ports/billing-charge-store.ts",
+      "sha256": "2d0cc7aef1943cff4b74aa0d73206645ca2d3de6b801e8db02706fbd29e783f7"
+    },
+    {
+      "path": "services/integration/src/ports/billing-provider.ts",
+      "sha256": "f243f63b986073af013ef33923690663a7222ed4175f9caf11165e357089c67a"
+    },
+    {
+      "path": "services/integration/src/ports/clinic-medical-profile-repository.ts",
+      "sha256": "87eb7b9e10258bba6b01cc581d11c508dbb503e017187624bc4b72ddde453071"
+    },
+    {
+      "path": "services/integration/src/ports/clinic-ops-audit-repository.ts",
+      "sha256": "2a4dc199b9a9dd0abedbe9640df11b53e30fa7fae349766a4edd86838d510005"
+    },
+    {
+      "path": "services/integration/src/ports/clinic-ops-device-provider.ts",
+      "sha256": "c04f4cb588d20940ef8c54c217b5b610de1d86f171792774c096c8ccb0d72600"
+    },
+    {
+      "path": "services/integration/src/ports/clinic-profile-read-port.ts",
+      "sha256": "4e43c839a4e723d50739466739ab9929e0a48ca583f4d5a1c96ec52baccfd328"
+    },
+    {
+      "path": "services/integration/src/ports/clinical-access-audit-repository.ts",
+      "sha256": "d8c9bdbba5282eab82b96405553756c436b48614704251d1b0f03b894fcbb6d8"
+    },
+    {
+      "path": "services/integration/src/ports/clinical-drug-erp-mapping-repository.ts",
+      "sha256": "d01e9a0b0c0bf59625678057c2990cbec28f9c358734e501657bc1f853d1da37"
+    },
+    {
+      "path": "services/integration/src/ports/clinical-gateway.ts",
+      "sha256": "2a5f5f227780caa76b455b5abf77af1a9180f26cea5d53c17b23c50c4cc8c0cf"
+    },
+    {
+      "path": "services/integration/src/ports/clinical-record-audit-repository.ts",
+      "sha256": "61f7399c21207a2f677060a7d1b4524f3a7f72b91b8e148067692e91c038c125"
+    },
+    {
+      "path": "services/integration/src/ports/clinical-record-gateway.ts",
+      "sha256": "a2ac8b26afcd29d0333c166ac355ed96cef23a1e40a0f541501d5a988d3d5478"
+    },
+    {
+      "path": "services/integration/src/ports/clinical-scribe-audio-storage.ts",
+      "sha256": "a0116bf486ca54ff16f9adb750ece0aa9e9dffe877b39f9c6aaefe85c3061161"
+    },
+    {
+      "path": "services/integration/src/ports/clinical-scribe-capture-repository.ts",
+      "sha256": "639a9d81f0dc9e734fb64b9b6dc5a4defe4c80e250c9f3b8336e58a16b4d4d8b"
+    },
+    {
+      "path": "services/integration/src/ports/clinical-scribe-consent-material.ts",
+      "sha256": "a76a146ec4bc184577c40d3f246e22c424bf4a9fad24a3013ae88f5c9a2ed87d"
+    },
+    {
+      "path": "services/integration/src/ports/clinical-scribe-repository.ts",
+      "sha256": "3338cc1376df0b63fdad05191715c9781ac04b600a7d265182cf6fc0003dcf22"
+    },
+    {
+      "path": "services/integration/src/ports/clinical-scribe-transcript-repository.ts",
+      "sha256": "01ed87c0fb938b7537598dbcbbdeb2a91ea410b3d7e041b8b3ac8ea04a38fc89"
+    },
+    {
+      "path": "services/integration/src/ports/clinical-write-intent-repository.ts",
+      "sha256": "6bf502152fe88d1f128644c7732a81f5f39137a28ac4ea91677e7f7c6116ad5c"
+    },
+    {
+      "path": "services/integration/src/ports/dispense-verification-repository.ts",
+      "sha256": "b63306d86ac7c1c952686512598bf47dbf28c83e636937d5f746c44c8bed457d"
+    },
+    {
+      "path": "services/integration/src/ports/display-preferences-repository.ts",
+      "sha256": "d98d159d8ea29a639061512bcca2edf3a08361539451b1552e176d47a95e6047"
+    },
+    {
+      "path": "services/integration/src/ports/drug-catalog-reader.ts",
+      "sha256": "8fa87ced3e220cf1bc5823f5df4b0515e2a50c99d5a19de5c167eefbe541057a"
+    },
+    {
+      "path": "services/integration/src/ports/encounter-access-audit-repository.ts",
+      "sha256": "4d070ef88dfea50e61e2ab0cfb30ebe79cfe3d3cd80032927d4cc7ff24af1816"
+    },
+    {
+      "path": "services/integration/src/ports/encounter-note-repository.ts",
+      "sha256": "2b7eb5d48ed36343d4fbbfffecfcfa2571e63846952b2e68e43cfd76e2671aa9"
+    },
+    {
+      "path": "services/integration/src/ports/erpnext-billing-writer.ts",
+      "sha256": "fd058340e1deb321c77b51f7806287c018b268eda95fb8fd4b87caba8a941241"
+    },
+    {
+      "path": "services/integration/src/ports/erpnext-inventory-reader.ts",
+      "sha256": "1b73195215a6900a5928f34f71eef907c3238af4cbaec8bb60a70ad449b336a0"
+    },
+    {
+      "path": "services/integration/src/ports/erpnext-inventory-writer.ts",
+      "sha256": "75d3ff947904b69d5e87e967f2873e306895ed29821fadbcc1b4364898db0a20"
+    },
+    {
+      "path": "services/integration/src/ports/erpnext-price-reader.ts",
+      "sha256": "227549d0e944b843abafe109e65d62740260c0fa85d0b3fb939ee00535d6552d"
+    },
+    {
+      "path": "services/integration/src/ports/follow-up-audit-repository.ts",
+      "sha256": "f683dd83e99378b9098dbe283d0b5f600680b747632f57c35ce46758c928f585"
+    },
+    {
+      "path": "services/integration/src/ports/identity-domain-repository.ts",
+      "sha256": "d4333a9e13fa8d92eb2543766f7b82a7eb4c4b23a560ec8bb04387a24a585b17"
+    },
+    {
+      "path": "services/integration/src/ports/identity-onboarding-repository.ts",
+      "sha256": "a35a2129c2c7dc26a306ff532c74ef29cfba812b8621f8953f248020cd020234"
+    },
+    {
+      "path": "services/integration/src/ports/inventory-reminder-audit-repository.ts",
+      "sha256": "ca7601351e5bfb9105d85f7045dc1efdd6dcac03626af264136b0cb732752859"
+    },
+    {
+      "path": "services/integration/src/ports/inventory-status-reader.ts",
+      "sha256": "88ecf0c3054eae436c9c60474acb38f741acd5ea64b2ea228cd6dbcffee3fd64"
+    },
+    {
+      "path": "services/integration/src/ports/knowledge-embedding-provider.ts",
+      "sha256": "9514a91c32365a580e386b08a25a89937b73a04a568de784c3960777afad0439"
+    },
+    {
+      "path": "services/integration/src/ports/knowledge-reference-catalog-repository.ts",
+      "sha256": "dc804e0f725f4880fbd88a5328e44ecde7d253fd2b3833ee519a3aadd727ab38"
+    },
+    {
+      "path": "services/integration/src/ports/knowledge-retrieval-chunk-repository.ts",
+      "sha256": "bb84dbf177f73c49e3626b3e7472546848b41619dd923529b90201800c0194df"
+    },
+    {
+      "path": "services/integration/src/ports/knowledge-source-catalog-repository.ts",
+      "sha256": "74bd783423865be2c9f8be0d3dd2f14670257590e597b601087b21dc8f83c6fd"
+    },
+    {
+      "path": "services/integration/src/ports/licensed-drug-leaflet-provider.ts",
+      "sha256": "841881ebd1fae1513660bb648555d9d2f014ae8c78bb1f0c37823c28379bef7e"
+    },
+    {
+      "path": "services/integration/src/ports/medication-candidate-audit-repository.ts",
+      "sha256": "fa337efaca973549184668353695df14dcf7a84ba575da2319996aa61f75aaa0"
+    },
+    {
+      "path": "services/integration/src/ports/medication-candidate-proposer.ts",
+      "sha256": "fc390acf5849096ab0dd795554df4b714250327a2ac898fd9194bf7dffc106c3"
+    },
+    {
+      "path": "services/integration/src/ports/patient-confirmation-audit-repository.ts",
+      "sha256": "b15b01c4ef37bc8ddad8713221e43ef9653ecc811a3f107113d1bdcac84fcb6b"
+    },
+    {
+      "path": "services/integration/src/ports/patient-confirmation-gate.ts",
+      "sha256": "d7fb49d675fa15d968122bf56bcc471c3f300be8498d59be9f3421db0cee5013"
+    },
+    {
+      "path": "services/integration/src/ports/platform-clinic-registry.ts",
+      "sha256": "5e226ead9e30f6b9d36964c862deb2f2d0c7837792b7065fa02cf64bdf43dac3"
+    },
+    {
+      "path": "services/integration/src/ports/prescription-draft-repository.ts",
+      "sha256": "e9b42653ff3e61d07c98f2e566c38269b4adc8d5870b83fa8bd8e2663c3de862"
+    },
+    {
+      "path": "services/integration/src/ports/prescription-safety-audit-repository.ts",
+      "sha256": "32785e01d1c02d7bfc431d1d39e0cd1c251fc3d73c99f3dc55671091e89c0c0b"
+    },
+    {
+      "path": "services/integration/src/ports/principal-resolver.ts",
+      "sha256": "62b8ea51842d122aa1682ba5ebf684cdb7b29aa5deedcd2d3e3fd7bd9819c2f5"
+    },
+    {
+      "path": "services/integration/src/ports/provider-secret-custody.ts",
+      "sha256": "01adb53b5bb960c9e612c7635347d356b1e59392ba7976ad6f218ae498bad94f"
+    },
+    {
+      "path": "services/integration/src/ports/safety-rule-pack-provider.ts",
+      "sha256": "c4d039e3468b052f16fb464e11e1280d46976277529f17f6acf4824984e6b7a4"
+    },
+    {
+      "path": "services/integration/src/ports/scribe-note-draft-generator.ts",
+      "sha256": "b999d31f5b627942e8184768f34173a5fdbcbf08d33b4a3244ab85496f9b89b8"
+    },
+    {
+      "path": "services/integration/src/ports/staff-identity-lifecycle-repository.ts",
+      "sha256": "7327436108b3468474d91ebe874eeb8440bee4f686e46b228c99a02c3eefbd0e"
+    },
+    {
+      "path": "services/integration/src/ports/staff-roster-view-reader.ts",
+      "sha256": "5c2d2c797e97cc96ac68945454a2ab14d77d8cd9e44f7d6f7f9bf09c17c78f6d"
+    },
+    {
+      "path": "services/integration/src/ports/stock-posting.ts",
+      "sha256": "9e520cd492485a7c7a3c6bdc753bcc26c46e64e5b31a93b7233b50e1db6cc279"
+    },
+    {
+      "path": "services/integration/src/ports/today-task-board-audit-repository.ts",
+      "sha256": "78bb8a07a4b042d0a5a4003ac7529bfce12d05f7c4d0da8c0868b5c2e58d8acf"
+    },
+    {
+      "path": "services/integration/src/ports/today-task-board-provider.ts",
+      "sha256": "4ac85810d327a2582060f6b4c670e5f699e0b8c84fd75b45949e1c63024bcc1d"
+    },
+    {
+      "path": "services/integration/src/ports/verified-identity-resolver.ts",
+      "sha256": "62e4d867905405b80d7be2af00e964c66af042f4652a223541bbd7dac1834623"
+    },
+    {
+      "path": "services/integration/src/ports/workspace-access-audit-repository.ts",
+      "sha256": "8dae1fa4b19bc5f9366234bb1be12f849b5ebbaccb38dedf6b8a09b2abe955d2"
+    },
+    {
+      "path": "services/integration/src/ports/workspace-capability-scope-reader.ts",
+      "sha256": "4f7d2146a3d3a737ac2858e9828ed82e2709c3198f984305b30d8bce783d5ffe"
+    },
+    {
+      "path": "services/integration/src/routes/ai-drafts.test.ts",
+      "sha256": "51077d356d6c623c71db4a9f973b27d46ba0dc7bc744c21cb20d5806657d5e44"
+    },
+    {
+      "path": "services/integration/src/routes/ai-drafts.ts",
+      "sha256": "0297f5795f6c221c2fb33dd7f75788f55df33a5ec9b66091d9c0b120b8175e50"
+    },
+    {
+      "path": "services/integration/src/routes/appointments.test.ts",
+      "sha256": "ba433d26dc2f1ce40236ef9da8ec295fd586945ca1641b53f917736125e3782e"
+    },
+    {
+      "path": "services/integration/src/routes/appointments.ts",
+      "sha256": "f0337cbc3a7795fa2578e3dc77ef5c2d30bffe9a23476b98f520d714bcc5c2bc"
+    },
+    {
+      "path": "services/integration/src/routes/authorization-guard.test.ts",
+      "sha256": "0d273a5b7bf68e9305997104d1a9ad86c00bc6c1a66ac83842d73b3be2536876"
+    },
+    {
+      "path": "services/integration/src/routes/authorization-guard.ts",
+      "sha256": "a14dbd5ec5d30f73f22bebf53ee24d2fbce61259099a50478b0706d0b15bb7e7"
+    },
+    {
+      "path": "services/integration/src/routes/billing.test.ts",
+      "sha256": "756e7888e5338eab6eababfe5c3d457c08463aab341eab2bd0f0063bf6e31758"
+    },
+    {
+      "path": "services/integration/src/routes/billing.ts",
+      "sha256": "587f7240740298f80f6191a5dcb1b32f1746fffe94987cbcbde9577d0e979dbd"
+    },
+    {
+      "path": "services/integration/src/routes/clinic-admin.test.ts",
+      "sha256": "044cdba23fa5cc23592c64615eda9be25e215bcd12dc4ab51aced36a4a5ce5b5"
+    },
+    {
+      "path": "services/integration/src/routes/clinic-admin.ts",
+      "sha256": "fe86562d00d63974ee33137e77b947c1539bbdea2ff94cebd95e1868d1b46e71"
+    },
+    {
+      "path": "services/integration/src/routes/clinic-medical-profile.test.ts",
+      "sha256": "368c686890255a8bfd9ca7e8685200080bf7ad2baf02615490a73b324c950d9e"
+    },
+    {
+      "path": "services/integration/src/routes/clinic-medical-profile.ts",
+      "sha256": "b9255f1c354da95dd97b66e8b22db483ca7136c71e6ad3f5c2331db4cec17930"
+    },
+    {
+      "path": "services/integration/src/routes/clinic-ops-devices.test.ts",
+      "sha256": "2a5b8282bde5964393d8ea3771c4980146e17de3c7b9b81b4ca6257026fb3e0e"
+    },
+    {
+      "path": "services/integration/src/routes/clinic-ops-devices.ts",
+      "sha256": "9aa019a6fb1902d837bfe64ad7b4051e17efe67170fd15d325122651a534f42d"
+    },
+    {
+      "path": "services/integration/src/routes/clinical-drug-erp-mapping.test.ts",
+      "sha256": "2daf3ac9de7e1bfb6d5ad2c1f9e7f2a0df34752a3f753ffe0a3edfa200957663"
+    },
+    {
+      "path": "services/integration/src/routes/clinical-notes.test.ts",
+      "sha256": "793d4f29bb1d10ee866c79151e68e11004124df6628d3cd9c9842190708291c6"
+    },
+    {
+      "path": "services/integration/src/routes/clinical-notes.ts",
+      "sha256": "fac5a01e02e6b14e88b51773023a430d56c0a67fb5fd5a302f62a426cbbee8af"
+    },
+    {
+      "path": "services/integration/src/routes/clinical-records.test.ts",
+      "sha256": "d907f67f2480fa9041fdd68dd56a6986f531249b37682694578231ca48487c84"
+    },
+    {
+      "path": "services/integration/src/routes/clinical-records.ts",
+      "sha256": "38f3be687dd8bca55be3b23f752bf58398083966e88f4448312598ef0c36d92d"
+    },
+    {
+      "path": "services/integration/src/routes/clinical-scribe-capture.test.ts",
+      "sha256": "94118ef9e50404175825089350fc2bd5eb3dccdf9e4c09267a95c892e4cb60c2"
+    },
+    {
+      "path": "services/integration/src/routes/clinical-scribe.test.ts",
+      "sha256": "bd081af1c39e3619f59509d0b620ee331823fc73ea65b6489bae8c6e5cd2223f"
+    },
+    {
+      "path": "services/integration/src/routes/clinical-scribe.ts",
+      "sha256": "5b5785cef7a5e67d6fb154633542e009f295a277d318521a1315c02951d5930c"
+    },
+    {
+      "path": "services/integration/src/routes/dispense-labels.test.ts",
+      "sha256": "54beed863c5f1b6ab508234f2a0fdf7deb705745bfedf6a59d45d8b9984956df"
+    },
+    {
+      "path": "services/integration/src/routes/dispense-labels.ts",
+      "sha256": "bb7606f2e8149cc0f3f1bbdfc8c386f90fbfefb5097ab2f31263edf663c1139d"
+    },
+    {
+      "path": "services/integration/src/routes/dispensing.test.ts",
+      "sha256": "1d3b3d63b532c4fea80bea828c45e7157d8e5ee80ab62eff7e0ca0e305010136"
+    },
+    {
+      "path": "services/integration/src/routes/dispensing.ts",
+      "sha256": "827d023f558ef4235ef208d6154e4e95ac5a9a5dec100997be23a1f285fed7c5"
+    },
+    {
+      "path": "services/integration/src/routes/display-preferences.test.ts",
+      "sha256": "f4f7f6b81dfe6353c764569bc9af039fba64cc37c4d227ac794412398eb0cd51"
+    },
+    {
+      "path": "services/integration/src/routes/display-preferences.ts",
+      "sha256": "bfa5f397dac7299316c4ca4005937ad4170b464523d046d6e78a561229bd39bf"
+    },
+    {
+      "path": "services/integration/src/routes/doctor-workspace.test.ts",
+      "sha256": "2e50e03bb90652249a21a0ed312183ae57714d2335ca48172de7552a20d1a2cd"
+    },
+    {
+      "path": "services/integration/src/routes/doctor-workspace.ts",
+      "sha256": "3896a629956244346216d14ff01725646d5bff6be04bf6fccc30f6d3cd908c68"
+    },
+    {
+      "path": "services/integration/src/routes/drug-catalog.test.ts",
+      "sha256": "4c588b0060fc30065ee57929b490d5d98c214f0fd14bacbe01b80f9769b4922f"
+    },
+    {
+      "path": "services/integration/src/routes/drug-catalog.ts",
+      "sha256": "85d216a8cd7dbe6d0c0afc435a10ea30eb88b81193f0693756afcb206ce375c9"
+    },
+    {
+      "path": "services/integration/src/routes/encounters.test.ts",
+      "sha256": "de0fc5772c3c430846de086abdb394fcc8c08018ca2a55365ebf9f9ab3132cc1"
+    },
+    {
+      "path": "services/integration/src/routes/encounters.ts",
+      "sha256": "6e488f6faafd7e72b7d3606d551caf37b08c37620a2918195185fa10f9f94861"
+    },
+    {
+      "path": "services/integration/src/routes/follow-ups.test.ts",
+      "sha256": "3e5bc87abff5cca7e35eaafd133154f69299ac2723b5d8a791a4fce9381485e0"
+    },
+    {
+      "path": "services/integration/src/routes/follow-ups.ts",
+      "sha256": "e3968bd2b436f5ed3d7f773f80ae283509e01f4eb4d8950e232b002e84105e28"
+    },
+    {
+      "path": "services/integration/src/routes/internal-workspaces.test.ts",
+      "sha256": "ff6aec4bd499525837c2e55a83430c7d9a2690ee950960cf3146c8e79f726957"
+    },
+    {
+      "path": "services/integration/src/routes/internal-workspaces.ts",
+      "sha256": "47cb698d069f574c3641476ec1901fffce4399e756130c324536528f4d497645"
+    },
+    {
+      "path": "services/integration/src/routes/inventory-batches.test.ts",
+      "sha256": "da648ab026c6c004162483e6b179784cbc81762a47fdf795b9ebe24b0557df98"
+    },
+    {
+      "path": "services/integration/src/routes/inventory-batches.ts",
+      "sha256": "8893d1a322291a3389a65b03b327fdf5555f43af8a583c2821f6dd4b423b968c"
+    },
+    {
+      "path": "services/integration/src/routes/inventory-reminders.test.ts",
+      "sha256": "89637d33a3a7980002c5303751290aa4b6e7ec1e07116874b9a2252a322fb8ef"
+    },
+    {
+      "path": "services/integration/src/routes/inventory-reminders.ts",
+      "sha256": "29e11dd6f24c5fe033ec26cd2f97a370a2e2f51fa11b7c763fc115f2926e8f76"
+    },
+    {
+      "path": "services/integration/src/routes/inventory-status.test.ts",
+      "sha256": "209516b410c2f204bf8d2e0edb02595a85da84154cd6c82a0df082b6e95a4f73"
+    },
+    {
+      "path": "services/integration/src/routes/inventory-status.ts",
+      "sha256": "9d661f656bcc194ba6573d5b72857122109e1abab53442bce1118799a505f5c3"
+    },
+    {
+      "path": "services/integration/src/routes/knowledge-clinic-formulas.test.ts",
+      "sha256": "54f26d7141376724f47ff8812c2515be6e6b2f1d447c140dd2ac713547265cb1"
+    },
+    {
+      "path": "services/integration/src/routes/knowledge-clinic-formulas.ts",
+      "sha256": "6cce42c6921453b9b5c372fe7a8174cf35253675ca2e6486cfaa2ff27dad90ca"
+    },
+    {
+      "path": "services/integration/src/routes/knowledge-drug-instructions.test.ts",
+      "sha256": "16f81a2f4a172d1c2661230ab2fc357f1bc60567c4309df1cfe3f2be0ef815fd"
+    },
+    {
+      "path": "services/integration/src/routes/knowledge-drug-instructions.ts",
+      "sha256": "13e21f2745b1908c06f74a7e3595410fe72e9d303e46b060f3ac0e5d0c9c1e74"
+    },
+    {
+      "path": "services/integration/src/routes/knowledge-releases.test.ts",
+      "sha256": "dcd726d0e8d9508dab4130a92045a762da2f5aa65323a26aa21c688f2b3a494d"
+    },
+    {
+      "path": "services/integration/src/routes/knowledge-releases.ts",
+      "sha256": "d9017d671e8e1b885983f105440557aa5dc60ef378c4ee3a278cf34e99399486"
+    },
+    {
+      "path": "services/integration/src/routes/knowledge-retrieval.test.ts",
+      "sha256": "8fc0d6d01bea3fbd22fca9dfdda801dd516aa44a8a1d9e36236f962d23497eae"
+    },
+    {
+      "path": "services/integration/src/routes/knowledge-retrieval.ts",
+      "sha256": "9ddf56c4c31615f9e490585abc63ac23bfabb57c5cc5b724224519db6c68c264"
+    },
+    {
+      "path": "services/integration/src/routes/knowledge-sources.test.ts",
+      "sha256": "4dc9c7906b8000133ec9f83d5e95f37eea65c8f9439d93157f36ad9f3d33df7d"
+    },
+    {
+      "path": "services/integration/src/routes/knowledge-sources.ts",
+      "sha256": "122634ca705238848b166bcba04c18a2cfae392ecebbbdd5b6184a001b36fc8f"
+    },
+    {
+      "path": "services/integration/src/routes/medication-candidates.test.ts",
+      "sha256": "41c08d25f9bac43b8e69c8487776b0f6f541539006b81f4f155c6e6981550fbc"
+    },
+    {
+      "path": "services/integration/src/routes/medication-candidates.ts",
+      "sha256": "0e1b4f96b897932bdb3564e54ac78c9b42426c685e868465ef3ae2f423376fe9"
+    },
+    {
+      "path": "services/integration/src/routes/patients.test.ts",
+      "sha256": "280bb95e9c4b820cf2d94b5a90341f4dd7dd9336fdd450eb44f9b4aae47ee147"
+    },
+    {
+      "path": "services/integration/src/routes/patients.ts",
+      "sha256": "0a7f2030a1333042c0a92856a57b1bd6d7e80b06793da58acf23728784ec697a"
+    },
+    {
+      "path": "services/integration/src/routes/platform-admin.test.ts",
+      "sha256": "0321fcc4a232889f3dab399c92425c67669eb371ac099b84f2436754f46551fe"
+    },
+    {
+      "path": "services/integration/src/routes/platform-admin.ts",
+      "sha256": "c3d80126e485e1d383698bc8d0c073758b53e521d28ae0294a666e7b614b74c0"
+    },
+    {
+      "path": "services/integration/src/routes/prescription-safety.test.ts",
+      "sha256": "a1ec769b163922a60bea7942a104f858826e90418da233edb76a76a6cd006a79"
+    },
+    {
+      "path": "services/integration/src/routes/prescription-safety.ts",
+      "sha256": "a43720bb6edc3b554ab252e3285155054159cbfded50c049c059f1c6e990fdd3"
+    },
+    {
+      "path": "services/integration/src/routes/prescriptions.test.ts",
+      "sha256": "f829900c21c4c21f2cfafa2c3cc9ec00ddd75aa407b23edd973952d226329c03"
+    },
+    {
+      "path": "services/integration/src/routes/prescriptions.ts",
+      "sha256": "2923fff10ac88ec4d720d016e64ce20588a0024b5a185c2b6a1fd407b8f49391"
+    },
+    {
+      "path": "services/integration/src/routes/staff-identity.test.ts",
+      "sha256": "32c853687311e193991b51e9a7cf26d632482abbd27947c9bf0bbbf21e3e71d2"
+    },
+    {
+      "path": "services/integration/src/routes/staff-identity.ts",
+      "sha256": "d195dfd8683314dc7f3b5aa5c9d06dfb0f3c079bcc470b1d7385f07a50b92d25"
+    },
+    {
+      "path": "services/integration/src/routes/stock-posting.test.ts",
+      "sha256": "3022f8e096a3ad4c5563d0ad7eb9a5a75b9b727a1696b430817daada78dca484"
+    },
+    {
+      "path": "services/integration/src/routes/stock-posting.ts",
+      "sha256": "8d144d7872a622d02ff0334871f8121ec0349ff718099101221be2aed770dae7"
+    },
+    {
+      "path": "services/integration/src/routes/today-board.test.ts",
+      "sha256": "d8ba05ff93479ef066302f7244ce989b090eede79de383f95b02d35376d6a278"
+    },
+    {
+      "path": "services/integration/src/routes/today-board.ts",
+      "sha256": "5cb802dbcca92ac56f1a7ede4bc94096ab347da68c4830bb9516d88e497b232c"
+    },
+    {
+      "path": "services/integration/src/runtime-resolver-selection.production.test.ts",
+      "sha256": "8401139c129f0fd398f1495667f07114f2846b061c833965c1445db2cd97e32e"
+    },
+    {
+      "path": "services/integration/src/runtime-resolver-selection.test.ts",
+      "sha256": "5a76a90000b4f7a91ee145de1834c4468d97dc79ff684df70973a73a335479db"
+    },
+    {
+      "path": "services/integration/src/runtime-resolver-selection.ts",
+      "sha256": "ca9527f66add4cdd7105a4c951d1ea78314c33509c210eccebdcb158e70eeaa7"
+    },
+    {
+      "path": "services/integration/src/server.ts",
+      "sha256": "7de5e577ec20694f2e8e114b753a0d73747f34daf044cd2f9453bfe7bc40d02c"
+    },
+    {
+      "path": "services/integration/src/testing/aci0239-postgres-vertical.test.ts",
+      "sha256": "6243c740c392f185dce45692c1fa05eecc46d8f62d13e8a9d70173c7b00b4101"
+    },
+    {
+      "path": "services/integration/src/testing/aci0241-knowledge-receipt-coverage.test.ts",
+      "sha256": "e6b280928c943a452513bf681496b8946fd61367d5920631c094bd2ff8f340ec"
+    },
+    {
+      "path": "services/integration/src/testing/aci0241-postgres-persist.test.ts",
+      "sha256": "263fc7ec83f4baa481c427da1a697daed96b5573526b28b9ea0ed8cd014e92e6"
+    },
+    {
+      "path": "services/integration/src/testing/aci0242-postgres-licensed.test.ts",
+      "sha256": "17235c0d402d8e0932a6bb5bc227d8d93688246eb3214d7cf93e966396f14c35"
+    },
+    {
+      "path": "services/integration/src/testing/aci0243-postgres-closed-loop.test.ts",
+      "sha256": "3abb5d2a91e5e3adb04f4c3194a0d585d30fc8507ad77cf2530a3dd1ba5c4bf5"
+    },
+    {
+      "path": "services/integration/src/testing/aci0243-synthetic-closed-loop.test.ts",
+      "sha256": "64aef589d386bb2a8e8d8000ff31c43485940c831c1d8a1f68152af4bbcc24d4"
+    },
+    {
+      "path": "services/integration/src/testing/beijing-dual-host-production-bom.test.ts",
+      "sha256": "aa7c68585ba1083e82beaddcfe10b985bb9e950bf27102e8725538ed6f405de7"
+    },
+    {
+      "path": "services/integration/src/testing/cloud-test-practitioner-role-binding.test.ts",
+      "sha256": "9027c2e426b8d3ea60484674a4d57e104c9f82ea65c251f2fc0e08583cb6664f"
+    },
+    {
+      "path": "services/integration/src/testing/live/aci0139-live-env.ts",
+      "sha256": "8d4466007943d64dc3fb52e9884226ab8c520f7b04a28255997dc006106fbc10"
+    },
+    {
+      "path": "services/integration/src/testing/live/aci0144-oidc.live.test.ts",
+      "sha256": "8b18ffb604ff880e46d117b820d1a6aa797953da5711946d13c5f6927155cf9d"
+    },
+    {
+      "path": "services/integration/src/testing/live/aci0145-erpnext.live.test.ts",
+      "sha256": "5860352c1811ed5a53f479d53703d29f152225327ef08f88057d653348564519"
+    },
+    {
+      "path": "services/integration/src/testing/live/aci0146-erpnext-stock-posting.live.test.ts",
+      "sha256": "d417bae4a1e3ec8bad27c164ed663d3c84c65ce185e9bc3400a970cef5f8908b"
+    },
+    {
+      "path": "services/integration/src/testing/live/aci0147-erpnext-billing.live.test.ts",
+      "sha256": "c2d4fc80df6a08155da890383af79914dcb0d2842ce4f40f7e103ea006ebdef1"
+    },
+    {
+      "path": "services/integration/src/testing/live/aci0148-erpnext-refund.live.test.ts",
+      "sha256": "9a9eac586e3d1bda9f969143afb5bd704f0e9f6b407d47293588556da939ce5f"
+    },
+    {
+      "path": "services/integration/src/testing/live/aci0149-erpnext-daily-close.live.test.ts",
+      "sha256": "d5d61aa0545e2dabe161b6042c55807173eb38b7b3dac7ebe940c3d60c5f33e8"
+    },
+    {
+      "path": "services/integration/src/testing/live/aci0164-erpnext-runtime.live.test.ts",
+      "sha256": "c4bc91f3590f240e64d1b14ee72029ccb615cb9576b0f784a8b44a918bd65d88"
+    },
+    {
+      "path": "services/integration/src/testing/live/clinical-records.live.test.ts",
+      "sha256": "1bc98114d4893a4a5be1ef7082dd41ef77e4bb39303b468c41bfb4653ad456eb"
+    },
+    {
+      "path": "services/integration/src/testing/live/oidc-production-verified.live.test.ts",
+      "sha256": "0e405aa2216354c31911890186b7d365aaad660c47de5af2abde46f492e3b899"
+    },
+    {
+      "path": "services/integration/src/testing/live/postgres-migrations.live.test.ts",
+      "sha256": "553d38c83c774322c54abda1cfd80e93b9e00626f217518027bb9ab7bda9c8de"
+    },
+    {
+      "path": "services/integration/src/testing/production-dex-template.test.ts",
+      "sha256": "663bbf48314cae87a1f4b68b6e4e4718d3dcd0577fa220e444f6f8c4ec1e7812"
+    },
+    {
+      "path": "services/integration/src/testing/synthetic-identity-fixtures.test.ts",
+      "sha256": "6e65b6a94586d4012923e9cfabce3416b765a09ad9c98deea986fc304e3afb49"
+    },
+    {
+      "path": "services/integration/src/testing/synthetic-identity-fixtures.ts",
+      "sha256": "6334f4878329a78f536b9fab36d4eb5d540829575dce2bb5545af33296ff92ad"
+    },
+    {
+      "path": "services/integration/src/today-board-runtime.test.ts",
+      "sha256": "ecd6c2f80f02d58754962437f62be3a6311a2676e8e4dbaf38b0e48a459bcddb"
+    },
+    {
+      "path": "services/integration/src/today-board-runtime.ts",
+      "sha256": "930510c3a85a413cda4803c49a83905eebb7249965c06e1421ff7252e9219cb7"
+    }
+  ]
+}

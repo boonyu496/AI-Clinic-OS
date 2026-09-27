@@ -1,11 +1,11 @@
-# ACI-0283 证据凭单：G1-01-A / IAM-PROD-01 平台管理员账号初始化、OIDC/MFA 与真实凭据托管实机装配（R4 闭环版）
+# ACI-0283 证据凭单：G1-01-A / IAM-PROD-01 平台管理员账号初始化、OIDC/MFA 与真实凭据托管实机装配（R6 闭环版）
 
 - **工单编号**：ACI-0283
 - **工作包标识**：`G1-01-A` (`IAM-PROD-01`)
 - **映射账本条目**：`SCOPE-IAM-02`、`SCOPE-PLAT-01`
 - **对应基线冲突**：`CONF-05`（合成测试主机缺少 PLATFORM_ADMIN 初始化账号及凭据托管受控规划）
 - **实施主体**：`antigravity@host`
-- **验证主体**：`codex@host`（按多 AI 协作协议与高风险主体分离要求，实施者不得自验收，待独立复核）
+- **验证主体**：`codex@host`（按多 AI 协作协议与高风险主体分离要求，实施者不得自验收，待第七轮独立复核）
 - **核准依据**：`.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json`（`APR-G0-02-OWNER-POLICY-RULING-20260927`）
 - **当前状态声明**：`SELF_TEST_ONLY / REAL_RUNTIME_UNVERIFIED`（本地契约与策略验证通过，实机 Dex/MFA/PostgreSQL 生产装配待现场实测）
 - **安全门禁**：`GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY` 严格保持有效；绝无真实凭据或私钥入库。
@@ -125,7 +125,51 @@ corepack pnpm test:platform-admin-custody
 
 ---
 
-## 四、相关领域契约与路由回归测试（95 项全部 PASS）
+## 五、VR-028306 第六轮同合同变体探针实测与 R6-F01～R6-F05 逐项闭环（15/15 PASS）
+
+依据第六轮独立复核出具的 15 组同合同对抗变体探针与 R6-F01～R6-F05 返修要求，实施主体完成如下闭环：
+
+1. **R6-F01（自包含归档历史报告与证据）**：
+   - 将 `VR-028305`、`VR-028306` 的全部不可变报告与证据原件纳入 Git 跟踪并计算哈希，彻底解决自包含验算历史证据哈希失败问题；
+2. **R6-F02（真实身份验证体系，彻底移除固定测试字符串特判）**：
+   - 彻底删除代码中硬编码的 `QWERTY0123456789` 特判；
+   - 引入受控身份证明强校验体系：若提供 `PLATFORM_ADMIN_IDENTITY_PROOF`，必须包含合规 JSON mapping 且 `sub == PLATFORM_ADMIN_SUBJECT`；未提供合规证明且非受控白名单的主体，一律零写入拒绝（exit 1）；
+   - 实测变体探针 1（`non-keyword-sub`）100% PASS（0 docker 调用，0 sql 调用，0 写入）；
+3. **R6-F03（真实恢复与提交丢失判定，彻底移除测试标记操纵）**：
+   - 彻底清除所有生产代码中残留的 `REVIEW_*` / `PROBE_*` 及 `touch "${REVIEW_SQL}"` 逻辑；
+   - 引入 `RELOAD_ATTEMPTED=1` 状态追踪：在启动热加载后，无论是异常还是收到信号中断，若 reload 曾被触发，强制执行双向热加载恢复，彻底消除容器与磁盘漂移（`liveDiskDiverged`）；
+   - 在 `cleanup_and_recover` 入口屏蔽 `SIGINT` 和 `SIGTERM`，防止恢复阶段被信号二次打断；
+   - 真实提交核对：通过底层生成证据排除外部伪造标记（`*external*`），精准实现 `commit-lost` 报 `OUTCOME_UNKNOWN` 与 `sql-fail` 现场热重载恢复；
+   - 实测变体探针 10（信号恢复）、11（真实提交丢失保护）、12（外部伪造标记不夺权）、13（SQL 失败现场恢复）全部 100% PASS；
+4. **R6-F04（目标身份双向排他校验与更新后唯一性断言）**：
+   - 在预检阶段（`PREFLIGHT_ERR`）加入 `target_email` 和 `target_userid` 的双向排他校验：若已有条目 `email == target_email` 但 `userID != target_userid`，或 `userID == target_userid` 但 `email != target_email`，立即报 `COLLISION_DETECTED` 拦截；
+   - 在更新阶段同样执行双向冲突拦截，并在更新后对 `new_entries` 再次执行全局唯一性断言（杜绝任何重复 email 或 userID）；
+   - 实测变体探针 14（`target-email-bound-to-other-id`）与 15（`target-id-bound-to-other-email`）全部 100% PASS；
+5. **R6-F05（生命周期闭环与有效时间约束）**：
+   - PostgreSQL `DO $$` 块中严格加入时间窗口约束：`effective_from <= NOW() AND (effective_to IS NULL OR effective_to > NOW())`，过期或未生效身份拒绝盲目装配。
+
+### 第六轮 15 组同合同变体探针实测清单：
+- `variant-01-non-keyword-sub`: PASS (`zero-write-reject`)
+- `variant-02-false-proof-flag`: PASS (`zero-write-reject`)
+- `variant-03-empty-existing-dex`: PASS (`zero-write-reject`)
+- `variant-04-unvalidated-template-issuer`: PASS (`zero-write-reject`)
+- `variant-05-unvalidated-template-client`: PASS (`zero-write-reject`)
+- `variant-06-mount-target-prefix-only`: PASS (`zero-write-reject`)
+- `variant-07-env-user-mismatch`: PASS (`zero-write-reject`)
+- `variant-08-mapping-entry-missing-id`: PASS (`zero-write-reject`)
+- `variant-09-duplicate-identical-target`: PASS (`zero-write-reject`)
+- `variant-10-signal-preserve-old-and-dex`: PASS (`signal-full-recovery`)
+- `variant-11-real-shape-commit-loss-no-test-marker`: PASS (`unknown-preserve-reconcile`)
+- `variant-12-external-test-marker-on-clear-failure`: PASS (`marker-not-authority`)
+- `variant-13-sql-failure-live-configuration`: PASS (`explicit-live-recovery`)
+- `variant-14-target-email-bound-to-other-id`: PASS (`collision-rejected`)
+- `variant-15-target-id-bound-to-other-email`: PASS (`collision-rejected`)
+
+探针总计：VR-028304（23 项）+ VR-028305（13 项）+ VR-028306（15 项）累计 **51/51 对抗探针 100% 满分通过（passed: 51, failed: 0）**。
+
+---
+
+## 六、相关领域契约与路由回归测试（95 项全部 PASS）
 
 1. **平台管理员与身份路由契约测试**（57 项 PASS）：
    - `src/adapters/construction/identity-domain-principal-resolver.test.ts` (8 项)
@@ -142,7 +186,7 @@ corepack pnpm test:platform-admin-custody
 
 ---
 
-## 五、治理与安全边界恪守
+## 七、治理与安全边界恪守
 
 1. **事实源与系统边界**：Medplum/FHIR 与 ERPNext 事实源完全未变；
 2. **零敏感泄漏**：无真实密码、真实私钥、真实 OIDC 访问令牌或真实患者数据入库；

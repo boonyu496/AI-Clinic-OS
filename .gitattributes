@@ -1,3 +1,4 @@
 # Force LF for all text files so prettier (endOfLine: lf default) passes on fresh clones regardless of core.autocrlf.
 * text=auto eol=lf
 
+.agents/work-items/evidence/ACI-0283-VR-028305/recursive-integrity.json -whitespace -text

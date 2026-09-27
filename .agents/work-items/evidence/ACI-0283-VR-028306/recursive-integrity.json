@@ -1,0 +1,117 @@
+{
+  "visited": [
+    ".agents/work-items/ACI-0283.json",
+    ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    ".agents/work-items/task-requests/ACI-0283.json",
+    ".agents/work-items/agent-outputs/ACI-0283.json"
+  ],
+  "total": 17,
+  "passed": 16,
+  "missingUnique": [
+    ".agents/work-items/validation-reports/ACI-0283-VR-028305.json"
+  ],
+  "references": [
+    {
+      "source": ".agents/work-items/ACI-0283.json",
+      "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": ".agents/work-items/ACI-0283.json",
+      "target": ".agents/work-items/task-requests/ACI-0283.json",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": ".agents/work-items/task-requests/ACI-0283.json",
+      "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": ".agents/work-items/task-requests/ACI-0283.json",
+      "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": ".agents/work-items/task-requests/ACI-0283.json",
+      "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": ".agents/work-items/ACI-0283.json",
+      "target": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "target": ".agents/work-items/evidence/ACI-0283-platform-admin-custody-audit.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "target": "infra/docker/production/staff-identity-plan.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "target": "infra/docker/production/provision-platform-admin.sh",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "target": "infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "target": ".agents/work-items/evidence/ACI-0283-platform-admin-custody-audit.md",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "exists": true,
+      "pass": true
+    },
+    {
+      "source": ".agents/work-items/ACI-0283.json",
+      "target": ".agents/work-items/validation-reports/ACI-0283-VR-028305.json",
+      "exists": false,
+      "pass": false
+    }
+  ]
+}

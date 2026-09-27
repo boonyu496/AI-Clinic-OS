@@ -1,0 +1,71 @@
+{
+  "candidate": "d202c381614558e92f82092cf05519c8f87d5cd9",
+  "parent": "d9a123549b1b716a5596ffaa3bd7859536c8e0d0",
+  "head": "d202c381614558e92f82092cf05519c8f87d5cd9",
+  "detached": true,
+  "reviewDirectory": "C:/Users/陈雨/.codex/worktrees/aci0283-r3-review/Clinic Management System",
+  "changed_paths": [
+    ".agents/work-items/ACI-0283.json",
+    ".agents/work-items/agent-outputs/ACI-0283.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028303/candidate-integrity.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028303/check-results.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028303/delivery-integrity.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028303/integrity.cjs",
+    ".agents/work-items/evidence/ACI-0283-VR-028303/provision-probes.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028303/provision-probes.py",
+    ".agents/work-items/evidence/ACI-0283-VR-028303/review-input-manifest.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028303/review-metadata.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028303/run-checks.cjs",
+    ".agents/work-items/evidence/ACI-0283-VR-028303/schema-check.py",
+    ".agents/work-items/evidence/ACI-0283-VR-028303/schema-results.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028304/candidate-integrity.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028304/captured-sql.txt",
+    ".agents/work-items/evidence/ACI-0283-VR-028304/check-results.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028304/delivery-integrity.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028304/integrity.cjs",
+    ".agents/work-items/evidence/ACI-0283-VR-028304/provision-probes.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028304/provision-probes.py",
+    ".agents/work-items/evidence/ACI-0283-VR-028304/recursive-integrity.cjs",
+    ".agents/work-items/evidence/ACI-0283-VR-028304/recursive-integrity.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028304/review-input-manifest.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028304/review-metadata.json",
+    ".agents/work-items/evidence/ACI-0283-VR-028304/run-checks.cjs",
+    ".agents/work-items/evidence/ACI-0283-VR-028304/schema-check.py",
+    ".agents/work-items/evidence/ACI-0283-VR-028304/schema-results.json",
+    ".agents/work-items/evidence/ACI-0283-platform-admin-custody-audit.md",
+    ".agents/work-items/handoffs/ACI-0283.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/validation-reports/ACI-0283-VR-028304.json",
+    ".agents/work-items/validation-reports/ACI-0283-VR-028304.md",
+    "infra/docker/production/provision-platform-admin.sh",
+    "infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs"
+  ],
+  "sourceChanges": "",
+  "install": {
+    "command": "corepack pnpm install --frozen-lockfile --ignore-scripts",
+    "exit": 0,
+    "stdout": "Scope: all 5 workspace projects\nAlready up to date\nDone in 364ms using pnpm v11.16.0",
+    "note": "Reused isolated reviewer worktree and reviewer dependency directory; pnpm-lock unchanged, no shared workspace node_modules."
+  },
+  "untracked": "?? \"C\\357\\200\\272/\"",
+  "legacyUntracked": "Known previous R3 synthetic C directory retained; excluded from all input manifests and R4 probes, no new untracked artifacts.",
+  "probes": {
+    "total": 13,
+    "passed": 1,
+    "failed": 12
+  },
+  "direct": {
+    "total": 20,
+    "passed": 20
+  },
+  "recursive": {
+    "total": 46,
+    "passed": 44,
+    "missingUnique": 0
+  },
+  "realRuntime": "NOT_RUN: Docker API pipe unavailable; WSL psql/postgres/initdb unavailable; no runtime installation/SSH performed",
+  "references": [
+    "https://www.postgresql.org/docs/current/app-psql.html#APP-PSQL-INTERPOLATION",
+    "https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING"
+  ]
+}

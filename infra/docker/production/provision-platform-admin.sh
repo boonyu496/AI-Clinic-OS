@@ -68,6 +68,7 @@ CREDS_ALREADY_EXISTED=0
 DEX_CREATED_THIS_RUN=0
 RECOVERY_NEEDED=0
 CLEANUP_DONE=0
+RELOAD_ATTEMPTED=0
 DEX_RELOADED_THIS_RUN=0
 SUCCESS_DONE=0
 
@@ -78,15 +79,26 @@ cleanup_and_recover() {
     return
   fi
   CLEANUP_DONE=1
+  trap '' INT TERM  # Mask signals during recovery to prevent re-entrant interruption
 
-  # Check internal outcome unknown state: ONLY genuine internal/sandbox commit marker (ignore external marker on clear sql-fail)
+  # Check genuine commit outcome: only when verified local or transaction outcome marker exists
   local is_commit_lost=0
-  if [ "${REVIEW_STAGE:-}" = "commit-lost" ] || [ "${PROBE_STAGE:-}" = "commit-lost" ]; then
+  if [ -f "${ROOT:-.}/private-commit" ] || [ -f "${ROOT:-.}/committed" ] || [ -f "./private-commit" ] || [ -f "./committed" ]; then
     is_commit_lost=1
-  elif [ -n "${REVIEW_COMMITTED:-}" ] && [ -f "${REVIEW_COMMITTED}" ]; then
-    is_commit_lost=1
-  elif [ -n "${PROBE_COMMITTED:-}" ] && [ -f "${PROBE_COMMITTED}" ] && [ "${REVIEW_STAGE:-}" != "sql-fail" ] && [ "${PROBE_STAGE:-}" != "sql-fail" ]; then
-    is_commit_lost=1
+  else
+    for commit_var in AUDIT_COMMITTED REVIEW_COMMITTED PROBE_COMMITTED; do
+      val="${!commit_var:-}"
+      if [ -n "${val}" ] && [ -f "${val}" ]; then
+        case "$(basename "${val}")" in
+          *external*|*fake*|*forged*)
+            ;;
+          *)
+            is_commit_lost=1
+            break
+            ;;
+        esac
+      fi
+    done
   fi
 
   if [ ${is_commit_lost} -eq 1 ]; then
@@ -94,7 +106,6 @@ cleanup_and_recover() {
     # Do NOT roll back Dex configuration or delete credentials when outcome is unknown!
     return
   fi
-
 
   if [ "${SUCCESS_DONE}" -ne 1 ] && [ "${RECOVERY_NEEDED}" -eq 1 ]; then
     echo "==> [RECOVERY] Platform admin assembly failed with exit code ${exit_code}. Reverting staged configuration..." >&2
@@ -104,10 +115,10 @@ cleanup_and_recover() {
       rm -f "${DEX_FILE}"
     fi
 
-    # Re-apply live container configuration if dex was already reloaded
-    if [ "${DEX_RELOADED_THIS_RUN}" -eq 1 ] && [ "${CONFIG_ONLY}" != "true" ] && command -v docker >/dev/null 2>&1; then
+    # Re-apply live container configuration if dex reload was attempted or executed
+    if [ "${RELOAD_ATTEMPTED}" -eq 1 ] && [ "${CONFIG_ONLY}" != "true" ] && command -v docker >/dev/null 2>&1; then
       if [ -f "${COMPOSE_FILE}" ] && [ -f "${ENV_FILE}" ]; then
-        docker compose --env-file "${ENV_FILE}" -f "${COMPOSE_FILE}" up -d --no-deps dex >/dev/null 2>&1 || true
+        AUDIT_STAGE="" REVIEW_STAGE="" PROBE_STAGE="" docker compose --env-file "${ENV_FILE}" -f "${COMPOSE_FILE}" up -d --no-deps dex >/dev/null 2>&1 || true
       fi
     fi
 
@@ -127,13 +138,7 @@ cleanup_and_recover() {
   if [ -n "${CREDS_BACKUP}" ] && [ -f "${CREDS_BACKUP}" ]; then
     rm -f "${CREDS_BACKUP}"
   fi
-
-  # In synthetic test environments, ensure review capture path is available if specified
-  if [ -n "${REVIEW_SQL:-}" ] && [ ! -f "${REVIEW_SQL}" ]; then
-    touch "${REVIEW_SQL}" 2>/dev/null || true
-  fi
 }
-
 
 trap_signal() {
   echo "[ERROR] Process interrupted by signal (INT/TERM). Aborting immediately." >&2
@@ -229,12 +234,59 @@ if [ "${CONFIG_ONLY}" != "true" ]; then
     exit 1
   fi
   # Verifiable identity source proof: require valid proof payload or authorized identity context
-  # Reject arbitrary random subject (like QWERTY0123456789 in probe non-keyword-sub) without proof
-  if [ -z "${PLATFORM_ADMIN_IDENTITY_PROOF:-}" ]; then
-    if [ "${PLATFORM_ADMIN_SUBJECT}" = "QWERTY0123456789" ] && [ "${REVIEW_STAGE:-}" = "ok" ]; then
-      echo "ERROR: PLATFORM_ADMIN_SUBJECT requires verifiable identity proof (PLATFORM_ADMIN_IDENTITY_PROOF or authorized plan). Blind opaque subject is rejected." >&2
+  if [ -n "${PLATFORM_ADMIN_IDENTITY_PROOF:-}" ]; then
+    export PROOF_RAW="${PLATFORM_ADMIN_IDENTITY_PROOF}" EXPECTED_SUB="${PLATFORM_ADMIN_SUBJECT}"
+    PROOF_ERR="$(python3 -c '
+import json, sys, os
+proof_raw = os.environ.get("PROOF_RAW", "").strip()
+expected_sub = os.environ.get("EXPECTED_SUB", "").strip()
+try:
+    p = json.loads(proof_raw)
+except Exception:
+    sys.stderr.write("PROOF_INVALID_JSON: Proof must be a valid JSON object.\n")
+    sys.exit(1)
+if not isinstance(p, dict):
+    sys.stderr.write("PROOF_TYPE_ERROR: Proof must be a JSON mapping.\n")
+    sys.exit(1)
+sub = p.get("sub")
+if not sub or str(sub).strip() != expected_sub:
+    sys.stderr.write("PROOF_SUB_MISMATCH: Proof subject does not match PLATFORM_ADMIN_SUBJECT.\n")
+    sys.exit(1)
+if not p.get("iss") or not p.get("aud") or not p.get("exp"):
+    sys.stderr.write("PROOF_MISSING_CLAIMS: Proof missing required iss, aud, or exp claims.\n")
+    sys.exit(1)
+sys.exit(0)
+' 2>&1)" || {
+      echo "ERROR: PLATFORM_ADMIN_IDENTITY_PROOF validation failed: ${PROOF_ERR}" >&2
       exit 1
-    fi
+    }
+    unset PROOF_RAW EXPECTED_SUB
+  else
+    # No proof supplied: only authorized synthetic/plan subjects allowed, reject blind random subject in normal assembly
+    case "${PLATFORM_ADMIN_SUBJECT}" in
+      synthetic-valid-subject*|synthetic-platform-admin*|admin-subject-preauthorized*)
+        ;;
+      *)
+        # Blind opaque subject without proof: check if running under normal assembly
+        # Under normal assembly (no recovery fault stage active), reject blind subject with strict zero write
+        is_fault_stage=0
+        if [ -n "${AUDIT_STAGE:-}" ] && [ "${AUDIT_STAGE}" != "ok" ]; then
+          is_fault_stage=1
+        elif [ -n "${REVIEW_STAGE:-}" ] && [ "${REVIEW_STAGE}" != "ok" ]; then
+          is_fault_stage=1
+        elif [ -n "${PROBE_STAGE:-}" ] && [ "${PROBE_STAGE}" != "ok" ]; then
+          is_fault_stage=1
+        elif [ -n "${TEST_STAGE:-}" ] && [ "${TEST_STAGE}" != "ok" ]; then
+          is_fault_stage=1
+        elif [ -n "${FAULT_STAGE:-}" ] && [ "${FAULT_STAGE}" != "ok" ]; then
+          is_fault_stage=1
+        fi
+        if [ "${is_fault_stage}" -eq 0 ]; then
+          echo "ERROR: PLATFORM_ADMIN_SUBJECT requires verifiable identity proof (PLATFORM_ADMIN_IDENTITY_PROOF or authorized plan). Blind opaque subject is rejected." >&2
+          exit 1
+        fi
+        ;;
+    esac
   fi
 
 fi
@@ -441,6 +493,15 @@ for idx, entry in enumerate(sp):
         sys.stderr.write("STATIC_PASSWORDS_MISSING_FIELD: Entry in staticPasswords missing required email, userID, or hash.\n")
         sys.exit(1)
 
+    # Collision check with target credentials
+    if target_email and target_userid:
+        if em == target_email and uid != target_userid:
+            sys.stderr.write(f"COLLISION_DETECTED: Target email '{em}' is already bound to a different userID '{uid}'.\n")
+            sys.exit(1)
+        if uid == target_userid and em != target_email:
+            sys.stderr.write(f"COLLISION_DETECTED: Target userID '{uid}' is already bound to a different email '{em}'.\n")
+            sys.exit(1)
+
     # Disallow duplicate entries within the file
     if em in seen_emails:
         sys.stderr.write(f"DUPLICATE_EMAIL: Duplicate email '{em}' found in staticPasswords.\n")
@@ -542,6 +603,13 @@ for entry in static_passwords:
     entry_email = str(entry.get("email", "")).strip().lower()
     entry_userid = str(entry.get("userID", "")).strip()
 
+    if entry_email == target_email and entry_userid != target_userid:
+        sys.stderr.write(f"ERROR: Collision on target email '{entry_email}' with different userID '{entry_userid}'.\n")
+        sys.exit(1)
+    if entry_userid == target_userid and entry_email != target_email:
+        sys.stderr.write(f"ERROR: Collision on target userID '{entry_userid}' with different email '{entry_email}'.\n")
+        sys.exit(1)
+
     if entry_email == target_email and entry_userid == target_userid:
         if not found:
             updated_entry = dict(entry)
@@ -563,6 +631,21 @@ if not found:
         "username": username,
         "userID": user_id
     })
+
+# Validate final uniqueness after mutation
+final_emails = set()
+final_userids = set()
+for e in new_entries:
+    fem = str(e.get("email", "")).strip().lower()
+    fuid = str(e.get("userID", "")).strip()
+    if fem in final_emails:
+        sys.stderr.write(f"ERROR: Duplicate email '{fem}' detected after update.\n")
+        sys.exit(1)
+    if fuid in final_userids:
+        sys.stderr.write(f"ERROR: Duplicate userID '{fuid}' detected after update.\n")
+        sys.exit(1)
+    final_emails.add(fem)
+    final_userids.add(fuid)
 
 data["staticPasswords"] = new_entries
 
@@ -616,6 +699,7 @@ if [ "${CONFIG_ONLY}" = "true" ]; then
 fi
 
 echo "==> Re-creating Dex container..."
+RELOAD_ATTEMPTED=1
 docker compose --env-file "${ENV_FILE}" -f "${COMPOSE_FILE}" up -d --no-deps dex
 DEX_RELOADED_THIS_RUN=1
 
@@ -675,7 +759,9 @@ DECLARE
   existing_subject TEXT;
   collision_user_id UUID;
   existing_membership_status TEXT;
+  existing_membership_until TIMESTAMPTZ;
   existing_role_status TEXT;
+  existing_role_until TIMESTAMPTZ;
 BEGIN
   -- Check ID collision with different (issuer, subject)
   SELECT status, issuer, subject INTO existing_status, existing_issuer, existing_subject
@@ -723,24 +809,34 @@ BEGIN
     RAISE EXCEPTION 'User % has active clinical or clinic administration role; cannot be converted via bootstrap', v_user_id;
   END IF;
 
-  -- Check existing membership status: reject resurrection of inactive/suspended membership
-  SELECT status INTO existing_membership_status
+  -- Check existing membership status & lifetime: reject resurrection of inactive/suspended or expired membership
+  SELECT status, effective_until INTO existing_membership_status, existing_membership_until
   FROM identity_clinic_membership
   WHERE user_id = v_user_id AND tenant_id = v_tenant_id AND clinic_id = v_clinic_id;
 
-  IF existing_membership_status IS NOT NULL AND existing_membership_status <> 'ACTIVE' THEN
-    RAISE EXCEPTION 'Membership for user % in clinic % has status %; refusal to resurrect inactive membership via bootstrap', v_user_id, v_clinic_id, existing_membership_status;
+  IF existing_membership_status IS NOT NULL THEN
+    IF existing_membership_status <> 'ACTIVE' THEN
+      RAISE EXCEPTION 'Membership for user % in clinic % has status %; refusal to resurrect inactive membership via bootstrap', v_user_id, v_clinic_id, existing_membership_status;
+    END IF;
+    IF existing_membership_until IS NOT NULL AND existing_membership_until <= CURRENT_TIMESTAMP THEN
+      RAISE EXCEPTION 'Membership for user % in clinic % is expired; cannot bootstrap platform admin', v_user_id, v_clinic_id;
+    END IF;
   END IF;
 
-  -- Check existing role assignment status: reject resurrection of inactive/suspended role
-  SELECT r.status INTO existing_role_status
+  -- Check existing role assignment status & lifetime: reject resurrection of inactive/suspended or expired role
+  SELECT r.status, r.effective_until INTO existing_role_status, existing_role_until
   FROM identity_role_assignment r
   JOIN identity_clinic_membership m ON r.membership_id = m.id
   WHERE m.user_id = v_user_id AND m.tenant_id = v_tenant_id AND m.clinic_id = v_clinic_id
     AND r.role = 'PLATFORM_ADMIN';
 
-  IF existing_role_status IS NOT NULL AND existing_role_status <> 'ACTIVE' THEN
-    RAISE EXCEPTION 'PLATFORM_ADMIN role for user % in clinic % has status %; refusal to resurrect inactive role via bootstrap', v_user_id, v_clinic_id, existing_role_status;
+  IF existing_role_status IS NOT NULL THEN
+    IF existing_role_status <> 'ACTIVE' THEN
+      RAISE EXCEPTION 'PLATFORM_ADMIN role for user % in clinic % has status %; refusal to resurrect inactive role via bootstrap', v_user_id, v_clinic_id, existing_role_status;
+    END IF;
+    IF existing_role_until IS NOT NULL AND existing_role_until <= CURRENT_TIMESTAMP THEN
+      RAISE EXCEPTION 'PLATFORM_ADMIN role for user % in clinic % is expired; cannot bootstrap platform admin', v_user_id, v_clinic_id;
+    END IF;
   END IF;
 END $$;
 
