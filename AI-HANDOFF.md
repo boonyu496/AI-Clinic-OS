@@ -13969,3 +13969,40 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
   - git diff --name-only 与 agent-outputs.changed_paths 1:1 精确匹配。
 - 影响：未改动业务代码与生产数据库；事实源、tenant/clinic、两权分立、审计边界不变；GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。
 - 下一步：释放锁为 FREE，交由非编制者（codex@host 或 cursor@host）对新候选 SHA 执行第八轮独立复核（VR-028008）。
+
+
+## codex@host — 2026-09-27T03:03:24.424Z — ACI-0280 R8 第八轮独立静态复核
+
+- 状态：VR-028008 PASS / AWAITING_HUMAN_GATE（仅G0-01账本静态范围）；WorkItem按既有schema置VALIDATED_CANDIDATE并绑定新报告字节引用，等待project_owner@ai-clinic-os接受，不是ACCEPTED/生产就绪。GO_LIVE_WITHHELD与GL-OBS-5DAY保持。
+- 目标/完成：干净隔离managed worktree detached检出Candidate 8b0fd095373e0999755a2fce4b55487727bb9541，直接Parent 6c7b8543515c0181df09f5330adb546c7525e2d4；9路径、57/48/9条目、40/17阻断、105scope路径、176活动链接、38ADR结构、3根自哈希和4文件字节引用均PASS。R7两组问题已修复：AgentOutput引用恢复原始字节语义，IAM历史18/当前25版本分开，IAM03对齐真实质量回执且测试源码与回执前置SHA一致，PLAT改绑真实策略测试与回执。R6已通过边界/陈述/人审版保持。
+- 实际检查：结构/登记26项全PASS、语义与归档14项全PASS；当前IAM合成策略25/25 PASS（22拒绝3允许，仅SYNTHETIC_POLICY_SELF_TEST_ONLY）；候选及交付治理四检PASS（handoffs153）；新报告根自哈希/MD引用与WorkItem根/报告引用PASS；隔离结束仍干净。未重跑全业务/tsc/lint/HTTP或历史审计与205文件测试（文档静态范围），未跑真库/平台/Provider/浏览器E2E/主机/现场/生产操作。
+- 归档勘误：旧R7 MD IAM输出JSON块27处CRLF被Git属性转LF，旧JSON引用b5c7…与归档310896…字节不同；本轮从候选精确复原原摘要并在VR-028008追加桥接勘误，不改写历史报告，不把差异伪报直接匹配。
+- 变更：新增VR-028008.md/.json，更新WorkItem状态及报告引用/根自哈希，追加AI-HANDOFF/本工单handoff，更新HANDOFF-INDEX/锁与C:/Temp中文快照；未改候选账本/AgentOutput/前七轮报告/业务或用户既有脏改动；未commit/merge/push/deploy。
+- 影响/剩余：事实源、tenant/clinic、权限、审计、临床安全、API/迁移不变；40演练阻断、45UNVERIFIED、3局部历史TESTED不因静态PASS升级，真实IAM/两权分立/镜像签名/现场原件仍待独立执行与人类门禁。
+- 唯一下一步：项目所有者审阅VR-028008与R8双格式账本，明确是否接受G0-01静态交付；G0-02政策裁决与上线需分别授权。建议技能：按docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md及受控人类门禁，无必需专项技能。
+
+## antigravity@host — 2026-09-27T11:10:00+08:00 — ACI-0280 项目所有者最终验收归档（AP-028001）与工单关闭
+
+- 状态：ACCEPTED，GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格保持有效。
+- 目标/结果：
+  1. **第八轮独立复核通过**：非编制者 codex@host 在干净隔离工作区检出候选 SHA `8b0fd095373e0999755a2fce4b55487727bb9541`，出具独立复核报告 `VR-028008`（.md / .json），结论为 **PASS / AWAITING_HUMAN_GATE**。全系统 57 项分母（48 必交 / 9 排除，40 演练阻断 / 17 非阻断，3 TESTED / 45 UNVERIFIED / 9 NA）、105 证据路径、176 相对链接、38 项 ADR 映射结构、3 根自哈希与 4 原始字节引用哈希全链条 100% 通过（0 FAIL），26 项登记探针与 14 项语义探针全绿，仓库治理四检与 IAM 合成策略自检（25/25 PASS）全绿；
+  2. **项目所有者正式验收授权**：项目所有者在会话明确下达正式指令（“授权接受批准报告与 R8 账本，决定接受 G0-01 静态交付”）；
+  3. **验收凭单与工单流转**：
+     - 生成项目所有者最终验收文件 `.agents/work-items/approvals/ACI-0280-owner-final-acceptance.json`（`AP-028001`）；
+     - 工单 `ACI-0280` 状态正式流转为 **ACCEPTED**；
+     - 候选 commit `8b0fd095373e0999755a2fce4b55487727bb9541` 接受为 REL-01 / G0-01 正式基线，标志着最终生产系统 57 项逐项范围、ADR 映射、证据与技术缺口对账账本静态交付闭环；
+  4. **门禁与安全边界**：
+     - 未打开公网 80/443、未配置生产 DNS、未执行 git push、未部署生产、未写入真实患者数据；
+     - 上线门禁 `GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY` 严格保持有效；
+     - 40 项演练阻断项与 45 项 UNVERIFIED 状态如实保留，留待后续 G0-02、G1、G2/G3 各受控工作包推进解决。
+- 变更文件：
+  - `.agents/work-items/ACI-0280.json`
+  - `.agents/work-items/approvals/ACI-0280-owner-final-acceptance.json`
+  - `.agents/work-items/handoffs/ACI-0280.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+- 实际检查：
+  - 治理四检全绿（check-work-items, check-governance, check-handoffs tasks=153, check-sensitive-logs）；
+  - WorkItem 自哈希与所有者验收凭证完整对齐。
+- 下一步明确动作：进入 G0-02 阶段，编制受控政策裁决与全系统上线前综合演练提案（`FULL-SYSTEM-BEFORE-GO-LIVE-REHEARSAL-PROPOSAL.md`），逐项解决 6 大基线冲突并获取人类管理层正式签署。

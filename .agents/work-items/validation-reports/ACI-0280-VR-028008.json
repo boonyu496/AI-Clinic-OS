@@ -1,0 +1,123 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-028008",
+  "work_item_id": "ACI-0280",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "validation_mode": "STATIC_GOVERNANCE",
+  "commit_or_tree_ref": "8b0fd095373e0999755a2fce4b55487727bb9541",
+  "commands": [
+    "git exact SHA/Parent/clean/diff --check/changed_paths",
+    "node reviewer structural/hash/path probe",
+    "node reviewer R8 registration checks",
+    "node reviewer R8 semantic and historical binding checks with R7 LF archive bridge",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.mjs --self-test"
+  ],
+  "results": [
+    {
+      "command": "git exact SHA/Parent/clean/diff --check/changed_paths",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028008.md",
+        "integrity_sha256": "3081a6ceab6743b248cd0cee96ad7362e46c59ce632e0f7258a1d44dae950b1d"
+      }
+    },
+    {
+      "command": "node reviewer structural/hash/path probe",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028008.md",
+        "integrity_sha256": "3081a6ceab6743b248cd0cee96ad7362e46c59ce632e0f7258a1d44dae950b1d"
+      }
+    },
+    {
+      "command": "node reviewer R8 registration checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028008.md",
+        "integrity_sha256": "3081a6ceab6743b248cd0cee96ad7362e46c59ce632e0f7258a1d44dae950b1d"
+      }
+    },
+    {
+      "command": "node reviewer R8 semantic and historical binding checks with R7 LF archive bridge",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028008.md",
+        "integrity_sha256": "3081a6ceab6743b248cd0cee96ad7362e46c59ce632e0f7258a1d44dae950b1d"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028008.md",
+        "integrity_sha256": "3081a6ceab6743b248cd0cee96ad7362e46c59ce632e0f7258a1d44dae950b1d"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028008.md",
+        "integrity_sha256": "3081a6ceab6743b248cd0cee96ad7362e46c59ce632e0f7258a1d44dae950b1d"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028008.md",
+        "integrity_sha256": "3081a6ceab6743b248cd0cee96ad7362e46c59ce632e0f7258a1d44dae950b1d"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-sensitive-logs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028008.md",
+        "integrity_sha256": "3081a6ceab6743b248cd0cee96ad7362e46c59ce632e0f7258a1d44dae950b1d"
+      }
+    },
+    {
+      "command": "node infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.mjs --self-test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028008.md",
+        "integrity_sha256": "3081a6ceab6743b248cd0cee96ad7362e46c59ce632e0f7258a1d44dae950b1d"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate 8b0fd095373e0999755a2fce4b55487727bb9541 Parent 6c7b8543515c0181df09f5330adb546c7525e2d4 detached clean;9/9paths",
+    "57/48/9;40/17;105paths;176links;38ADR;7hashes",
+    "R7 two blocking finding groups fixed;26 registration and14 semantic/archive checks PASS",
+    "Historical TESTED subscopes bound;IAM1 old18 vs current25 separate;IAM3 quality receipt and identical source;PLAT actual policy receipt",
+    "R7 MD original/LF archive digests reversibly bridged by 27 output-JSON newline conversions;old reports unchanged",
+    "Governance four checks PASS;current IAM synthetic selftest25/25;human acceptance pending"
+  ],
+  "unverified_items": [
+    "真实平台/数据库/Provider/浏览器E2E/主机/现场/签字/生产来源未验证",
+    "未重跑历史供应链审计/4策略单测或205文件全测试；历史TESTED不能替代本轮运行验证",
+    "R7旧JSON原字节引用与LF归档不同，须用本报告可逆桥接勘误；不能报原始字节直接匹配",
+    "40项演练阻断/45UNVERIFIED保持；邀请真实IAM、动作级两权、镜像签名仍未覆盖",
+    "GO_LIVE_WITHHELD、GL-OBS-5DAY保持；等待owner接受G0-01静态交付，非G0-02/生产放行"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028008.md",
+      "integrity_sha256": "3081a6ceab6743b248cd0cee96ad7362e46c59ce632e0f7258a1d44dae950b1d"
+    }
+  ],
+  "integrity_sha256": "a4857d56c8f67479870cac83ed88455bdafeb46d9db520af8b7a649a58a3fa95"
+}

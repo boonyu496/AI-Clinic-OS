@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-028001",
+  "work_item_id": "ACI-0280",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-27T11:06:00+08:00",
+  "authorization_source": "direct owner instruction in current conversation: 授权接受批准报告与 R8 账本，决定接受 G0-01 静态交付。",
+  "recording_clerk": "antigravity@host",
+  "accepted_candidate": {
+    "baseline_sha": "8b0fd095373e0999755a2fce4b55487727bb9541",
+    "parent_sha": "6c7b8543515c0181df09f5330adb546c7525e2d4",
+    "validation_report": "VR-028008",
+    "note": "VR-028008 independently verified in clean detached worktree C:\\Users\\陈雨\\.codex\\worktrees\\aci0280-r4-review\\Clinic Management System that candidate 8b0fd095 completely resolves findings VRF-028007-01 (AgentOutput raw byte reference hash semantics) and VRF-028007-02 (strict binding of TESTED subscopes, receipts, single test objects, and version history). 57 scope items (48 mandatory, 9 excluded; 40 rehearsal blocking, 17 non-blocking; 3 TESTED, 45 UNVERIFIED, 9 NA), 105 scope paths, 176 markdown links, 38 ADR mappings, 3 root self-hashes, and 4 raw reference hashes all pass 100%. Governance four checks and IAM synthetic self-test (25/25 PASS) verified. This acceptance records local governance acceptance of ACI-0280 (REL-01 / G0-01). It does NOT open public 80/443 ports, configure production DNS, admit real patients, or lift GO_LIVE_WITHHELD or GL-OBS-5DAY. All 40 rehearsal blocking items, live integration, and real patient pilot remain WITHHELD until subsequent controlled gates."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-028008",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028008.json",
+      "integrity_sha256": "a4857d56c8f67479870cac83ed88455bdafeb46d9db520af8b7a649a58a3fa95",
+      "conclusion": "PASS",
+      "note": "Independent codex@host review confirmed VRF-028007-01 and VRF-028007-02 remediation, root self-hashes, raw reference hashes, historical bindings, LF archive bridge, clean detached verification, and complete governance suite PASS."
+    }
+  ],
+  "scope_accepted": "Accept ACI-0280 REL-01 / G0-01 full-system production scope ledger, ADR mappings, evidence accounting, and gap register at exact candidate 8b0fd095373e0999755a2fce4b55487727bb9541. Preserve GO_LIVE_WITHHELD and GL-OBS-5DAY.",
+  "not_accepted": [
+    "Public production traffic or DNS resolution",
+    "Real patient data or production clinical operation",
+    "PRODUCTION-READY status",
+    "Opening public ports 80/443 or removing firewall restrictions",
+    "Push to remote repository or public image registry",
+    "Lifting GO_LIVE_WITHHELD or GL-OBS-5DAY",
+    "Starting N4 real patient pilot",
+    "G0-02 policy rulings or rehearsal authorization before independent authorization"
+  ],
+  "merge_authorization": {
+    "authorized": true,
+    "merge_scope": "Local governance acceptance metadata, ACI-0280 work item status set to ACCEPTED, handoff, roadmap index, candidate commit 8b0fd095373e0999755a2fce4b55487727bb9541 accepted into local main; no remote push.",
+    "merge_method": "controlled acceptance of candidate 8b0fd09 into local main followed by governance commit; no remote push",
+    "post_merge_gate": "GO_LIVE_WITHHELD and GL-OBS-5DAY remain strictly active; G0-02 policy rulings, G1 staging, and G2/G3 rehearsals require separate controlled work packages and authorizations."
+  },
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}

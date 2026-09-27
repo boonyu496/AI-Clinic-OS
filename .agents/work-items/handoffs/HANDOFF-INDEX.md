@@ -9,7 +9,7 @@
 
 ## 当前未关闭 WorkItem
 
-| ACI-0280 | AWAITING_VALIDATION | antigravity@host 完成 R8 终版返修：针对 VR-028007 修正 WorkItem 引用 AgentOutput 原始字节哈希语义、彻底消除错配引用；重新严格绑定 3 条保留 TESTED 之同一回执、单测对象与版本历史（IAM-01 绑定 9a049b0/4debdb0、IAM-03 绑定 ACI-0266 1442测试回执、PLAT-02 绑定 ACI-0265 供应链策略单测）；待非编制者执行第八轮独立复核；GO_LIVE_WITHHELD、GL-OBS-5DAY有效。 |
+| ACI-0280 | ACCEPTED | VR-028008 独立复核 PASS；AP-028001 项目所有者最终验收；exact candidate `8b0fd09` 接受；57 项生产范围闭环账本（48 必交 / 9 排除，40 阻断 / 17 非阻断）静态交付闭环；未 push、未部署；GO_LIVE_WITHHELD、GL-OBS-5DAY 严格有效。 |
 | ACI-0279 | ACCEPTED | VR-027902（cursor@host）对 exact SHA `4debdb0e` CONDITIONAL_PASS；项目所有者最终验收（AP-027901）；候选 4debdb0e 合入本地 main。§13.1-02 现场手签原件留存待办，试点保持 GO_LIVE_WITHHELD。 |
 | ACI-0278 | ACCEPTED | VR-027815 / AP-027801 仍验收已合入的 b1efd2e。未合入候选 5739a79c 的 VR-027816 为 CONDITIONAL_PASS。23:25 只读回读确认清单内镜像身份和四个文件哈希；/app/dist 另有 998 个覆盖路径未证明来源。§13.1-03 维持 UNVERIFIED_REAL_INTEGRATION / WITHHELD，真实试点保持 GO_LIVE_WITHHELD。 |
 | ACI-0277 | ACCEPTED | VR-027704 独立复核 PASS（状态逐项对齐，docs/26 与 SECTION-13-1 一致）；项目所有者正式下达最终验收（AP-027701）。真实试点保持 GO_LIVE_WITHHELD。 |

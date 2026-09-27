@@ -1,16 +1,16 @@
 # AI On-Duty Lock
 
 status: FREE
-principal: none
-claimed_at: none
-released_at: 2026-09-26T11:18:00+08:00
-last_activity_at: 2026-09-26T11:18:00+08:00
-current_task: none
+principal: null
+claimed_at: null
+released_at: 2026-09-27T11:10:00+08:00
+last_activity_at: 2026-09-27T11:10:00+08:00
+current_task: null
 allowed_paths: []
-initial_sha: fa1e57efcf84aa0a202d5a3ef19ecde2a7e78000
-result_sha: none
+initial_sha: 8b0fd095373e0999755a2fce4b55487727bb9541
+result_sha: 8b0fd095373e0999755a2fce4b55487727bb9541
 takeover_note: none
-result_pointer: .agents/work-items/human-gates/SECTION-13-1-05-owner-privacy-policy-signoff-confirmation.json
-remaining_risks: Section 13.1 §13.1-03, §13.1-06, §13.1-08 (part), §13.1-09 remain WITHHELD; §13.1-03 remains UNVERIFIED_REAL_INTEGRATION / WITHHELD for production; small-clinic pilot strictly remains GO_LIVE_WITHHELD.
-next_action: Advance next Section 13.1 gate (e.g., §13.1-06 self-dispensing SOP written approval, or §13.1-08 offline contingency drill records).
-next_claimable_task: Next Section 13.1 pre-pilot gate (§13.1-06, §13.1-08, §13.1-09)
+result_pointer: .agents/work-items/approvals/ACI-0280-owner-final-acceptance.json
+remaining_risks: ACI-0280 已获项目所有者最终验收（AP-028001）并置为 ACCEPTED；40项演练阻断保持，GO_LIVE_WITHHELD与GL-OBS-5DAY严格有效
+next_action: 开启 G0-02 工作包：编制受控政策裁决与全系统演练提案，推进 6 大基线冲突解决
+next_claimable_task: G0-02 全系统上线前演练提案与政策裁决
