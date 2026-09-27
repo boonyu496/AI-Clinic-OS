@@ -11,6 +11,8 @@ set -euo pipefail
 # 3. PLATFORM_ADMIN is strictly isolated from clinical qualifications (no PHYSICIAN).
 # 4. Idempotent execution: safe to run multiple times for rotation or onboarding.
 # 5. Strict error propagation: fail-closed on any container or database error.
+# 6. Transactional updates: zero-write rejection on invalid configuration/inputs;
+#    automatic rollback and explicit NEEDS_RECOVERY state on runtime assembly failure.
 # ==============================================================================
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -21,12 +23,24 @@ ENV_FILE="${ENV_FILE:-/etc/clinic-os/clinical.env}"
 DEX_FILE="${DEX_FILE:-${ROOT}/infra/docker/production/dex.yaml}"
 CREDS_OUTPUT="${CREDS_OUTPUT:-${ROOT}/platform-admin-bootstrap-credentials.txt}"
 PUBLIC_ORIGIN="${PUBLIC_ORIGIN:-https://clinic.boonai.cn}"
-OIDC_ISSUER="${OIDC_ISSUER:-${PUBLIC_ORIGIN}/dex}"
+if [ -z "${OIDC_ISSUER+x}" ]; then
+  DEX_PARSED_ISSUER=""
+  if [ -f "${DEX_FILE}" ]; then
+    DEX_PARSED_ISSUER="$(python3 -c 'import yaml, sys; d=yaml.safe_load(open(sys.argv[1])) or {}; print(d.get("issuer", "") if isinstance(d, dict) else "")' "${DEX_FILE}" 2>/dev/null || true)"
+  fi
+  if [ -n "${DEX_PARSED_ISSUER}" ]; then
+    OIDC_ISSUER="${DEX_PARSED_ISSUER}"
+  else
+    OIDC_ISSUER="${PUBLIC_ORIGIN}/dex"
+  fi
+fi
+
 
 PLATFORM_ADMIN_EMAIL="${PLATFORM_ADMIN_EMAIL:-platform-admin@boonai.cn}"
 PLATFORM_ADMIN_USERNAME="${PLATFORM_ADMIN_USERNAME:-platform-admin}"
 PLATFORM_ADMIN_USER_ID="${PLATFORM_ADMIN_USER_ID:-00000000-0000-4000-8000-000000000001}"
-PLATFORM_ADMIN_SUBJECT="${PLATFORM_ADMIN_SUBJECT:-${PLATFORM_ADMIN_USER_ID}}"
+PLATFORM_ADMIN_SUBJECT="${PLATFORM_ADMIN_SUBJECT:-}"
+PLATFORM_ADMIN_SUBJECT_VERIFIED="${PLATFORM_ADMIN_SUBJECT_VERIFIED:-false}"
 PLATFORM_MEMBERSHIP_ID="${PLATFORM_MEMBERSHIP_ID:-00000000-0000-4000-8000-000000000002}"
 PLATFORM_ROLE_ID="${PLATFORM_ROLE_ID:-00000000-0000-4000-8000-000000000003}"
 
@@ -36,8 +50,34 @@ CLINIC_ID="${CLINIC_ID:-GLOBAL}"
 
 PROD_INTEGRATION_USER="${PROD_INTEGRATION_USER:-${DB_USER:-clinic_int}}"
 PROD_INTEGRATION_DB="${PROD_INTEGRATION_DB:-${DB_NAME:-clinic_integration}}"
-
 CONFIG_ONLY="${CONFIG_ONLY:-false}"
+
+
+export ROOT COMPOSE_FILE ENV_FILE DEX_FILE CREDS_OUTPUT PUBLIC_ORIGIN OIDC_ISSUER
+export PLATFORM_ADMIN_EMAIL PLATFORM_ADMIN_USERNAME PLATFORM_ADMIN_USER_ID PLATFORM_ADMIN_SUBJECT PLATFORM_ADMIN_SUBJECT_VERIFIED
+export PLATFORM_MEMBERSHIP_ID PLATFORM_ROLE_ID CLIENT_ID TENANT_ID CLINIC_ID PROD_INTEGRATION_USER PROD_INTEGRATION_DB CONFIG_ONLY
+
+OPERATION_ID="PROV-$(date +%s)-${RANDOM}"
+ORIG_DEX_CONTENT=""
+RECOVERY_NEEDED=0
+
+
+# Trap handler for automatic failure recovery
+cleanup_and_recover() {
+  local exit_code=$?
+  if [ ${exit_code} -ne 0 ] && [ ${RECOVERY_NEEDED} -eq 1 ]; then
+    echo "==> [RECOVERY] Assembly failed with exit code ${exit_code}. Reverting staged configuration..." >&2
+    if [ -n "${ORIG_DEX_CONTENT}" ] && [ -f "${DEX_FILE}" ]; then
+      printf "%s" "${ORIG_DEX_CONTENT}" > "${DEX_FILE}"
+      chmod 0644 "${DEX_FILE}"
+    fi
+    if [ -f "${CREDS_OUTPUT}" ]; then
+      rm -f "${CREDS_OUTPUT}"
+    fi
+    echo "[ERROR] NEEDS_RECOVERY: Platform admin assembly failed at runtime (step failed). Dex configuration restored to initial state. (operation_id=${OPERATION_ID})" >&2
+  fi
+}
+trap cleanup_and_recover EXIT ERR INT TERM
 
 umask 077
 
@@ -79,14 +119,26 @@ if [[ ! "${PLATFORM_ADMIN_EMAIL}" =~ ^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]
   exit 1
 fi
 
-# OIDC Issuer & Subject validation
-if [[ ! "${OIDC_ISSUER}" =~ ^https?://[a-zA-Z0-9.-]+(:[0-9]+)?(/.*)?$ ]]; then
-  echo "ERROR: OIDC_ISSUER format is invalid." >&2
+# OIDC Issuer validation: MUST BE STRICT HTTPS, no quotes, no spaces, no semicolons, no SQL markers
+if [[ ! "${OIDC_ISSUER}" =~ ^https://[a-zA-Z0-9.-]+(:[0-9]+)?(/[a-zA-Z0-9._~%/-]*)?$ ]] || [[ "${OIDC_ISSUER}" == *"'"* ]] || [[ "${OIDC_ISSUER}" == *'"'* ]] || [[ "${OIDC_ISSUER}" == *";"* ]] || [[ "${OIDC_ISSUER}" == *" "* ]] || [[ "${OIDC_ISSUER}" == *"--"* ]]; then
+  echo "ERROR: OIDC_ISSUER must be a valid HTTPS URL without illegal or SQL meta-characters." >&2
   exit 1
 fi
-if [[ "${PLATFORM_ADMIN_SUBJECT}" == *"'"* ]] || [[ "${PLATFORM_ADMIN_SUBJECT}" == *'"'* ]] || [[ "${PLATFORM_ADMIN_SUBJECT}" == *";"* ]] || [[ "${PLATFORM_ADMIN_SUBJECT}" == *" "* ]]; then
-  echo "ERROR: PLATFORM_ADMIN_SUBJECT contains prohibited characters." >&2
-  exit 1
+
+# In non-CONFIG_ONLY mode, PLATFORM_ADMIN_SUBJECT is required and must be verified
+if [ "${CONFIG_ONLY}" != "true" ]; then
+  if [ -z "${PLATFORM_ADMIN_SUBJECT}" ]; then
+    echo "ERROR: PLATFORM_ADMIN_SUBJECT is required for runtime identity binding (verified-sub-required). Never guess or fallback to raw userID." >&2
+    exit 1
+  fi
+  if [[ "${PLATFORM_ADMIN_SUBJECT}" == *"'"* ]] || [[ "${PLATFORM_ADMIN_SUBJECT}" == *'"'* ]] || [[ "${PLATFORM_ADMIN_SUBJECT}" == *";"* ]] || [[ "${PLATFORM_ADMIN_SUBJECT}" == *" "* ]]; then
+    echo "ERROR: PLATFORM_ADMIN_SUBJECT contains prohibited characters." >&2
+    exit 1
+  fi
+  if [ "${PLATFORM_ADMIN_SUBJECT_VERIFIED}" != "true" ] || [[ "${PLATFORM_ADMIN_SUBJECT}" == *"unverified"* ]]; then
+    echo "ERROR: PLATFORM_ADMIN_SUBJECT is unverified. Proof of verified OIDC token is required before database identity binding." >&2
+    exit 1
+  fi
 fi
 
 if ! command -v python3 >/dev/null 2>&1; then
@@ -104,7 +156,80 @@ if ! python3 -c "import yaml" >/dev/null 2>&1; then
   exit 1
 fi
 
-if [ ! -f "${DEX_FILE}" ]; then
+# 2. Pre-flight checks on DEX_FILE and YAML structure (Zero Write on Error)
+if [ -f "${DEX_FILE}" ]; then
+  ORIG_DEX_CONTENT="$(cat "${DEX_FILE}")"
+  # Validate YAML syntax and structure via python3 BEFORE ANY MODIFICATION
+  PREFLIGHT_ERR="$(python3 - <<'PY'
+import sys, os, yaml
+
+dex_file = os.environ.get("DEX_FILE", "")
+expected_issuer = os.environ.get("OIDC_ISSUER", "").strip()
+target_email = os.environ.get("PLATFORM_ADMIN_EMAIL", "").strip().lower()
+target_userid = os.environ.get("PLATFORM_ADMIN_USER_ID", "").strip()
+
+try:
+    with open(dex_file, "r", encoding="utf-8") as f:
+        content = f.read()
+    if not content.strip():
+        sys.exit(0)
+    data = yaml.safe_load(content)
+except Exception as e:
+    sys.stderr.write(f"YAML_SYNTAX_ERROR: {e}\n")
+    sys.exit(1)
+
+if data is not None and not isinstance(data, dict):
+    sys.stderr.write("YAML_TYPE_ERROR: Root YAML document must be a mapping (dict).\n")
+    sys.exit(1)
+
+data = data or {}
+
+# Check issuer alignment if present
+dex_issuer = data.get("issuer")
+if dex_issuer and isinstance(dex_issuer, str):
+    if dex_issuer.strip() != expected_issuer:
+        sys.stderr.write(f"ISSUER_MISMATCH: Dex file issuer '{dex_issuer.strip()}' does not match OIDC_ISSUER '{expected_issuer}'.\n")
+        sys.exit(1)
+
+# Check staticPasswords structure
+sp = data.get("staticPasswords")
+if sp is not None and not isinstance(sp, list):
+    sys.stderr.write("STATIC_PASSWORDS_TYPE_ERROR: staticPasswords must be a list.\n")
+    sys.exit(1)
+
+sp = sp or []
+seen_emails = {}
+for idx, entry in enumerate(sp):
+    if not isinstance(entry, dict):
+        continue
+    em = str(entry.get("email", "")).strip().lower()
+    uid = str(entry.get("userID", "")).strip()
+
+    # Conflict check: same email, different userID
+    if em == target_email and uid and uid != target_userid:
+        sys.stderr.write(f"IDENTITY_COLLISION: email '{em}' already registered with different userID '{uid}' (expected '{target_userid}').\n")
+        sys.exit(1)
+
+    # Conflict check: same userID, different email
+    if uid == target_userid and em and em != target_email:
+        sys.stderr.write(f"IDENTITY_COLLISION: userID '{uid}' already registered with different email '{em}' (expected '{target_email}').\n")
+        sys.exit(1)
+
+    # Conflict check: duplicate conflicting email within staticPasswords
+    if em == target_email:
+        if em in seen_emails and seen_emails[em] != uid:
+            sys.stderr.write(f"DUPLICATE_CONFLICTING_EMAIL: multiple entries for email '{em}' with differing userIDs.\n")
+            sys.exit(1)
+        seen_emails[em] = uid
+
+sys.exit(0)
+PY
+)" || {
+    echo "ERROR: Dex pre-flight check failed on ${DEX_FILE}:" >&2
+    echo "${PREFLIGHT_ERR}" >&2
+    exit 1
+  }
+else
   mkdir -p "$(dirname "${DEX_FILE}")"
   DEX_EXAMPLE_FILE="$(dirname "${DEX_FILE}")/dex.yaml.example"
   if [ ! -f "${DEX_EXAMPLE_FILE}" ]; then
@@ -115,14 +240,96 @@ if [ ! -f "${DEX_FILE}" ]; then
     echo "==> Notice: ${DEX_FILE} not found; copying from template..."
     cp "${DEX_EXAMPLE_FILE}" "${DEX_FILE}"
     chmod 0644 "${DEX_FILE}"
-  else
-    echo "==> Creating default Dex configuration file at ${DEX_FILE}..."
-    touch "${DEX_FILE}"
-    chmod 0644 "${DEX_FILE}"
+    ORIG_DEX_CONTENT="$(cat "${DEX_FILE}")"
   fi
 fi
 
-# Generate or read password
+# 3. Pre-flight checks on Compose & Environment (Zero Write on Error in non-CONFIG_ONLY mode)
+if [ "${CONFIG_ONLY}" != "true" ]; then
+  if [ ! -f "${COMPOSE_FILE}" ]; then
+    echo "ERROR: Compose file (${COMPOSE_FILE}) not found. Runtime provisioning cannot proceed." >&2
+    exit 1
+  fi
+
+  if [ ! -f "${ENV_FILE}" ]; then
+    echo "ERROR: Environment file (${ENV_FILE}) not found. Runtime provisioning cannot proceed." >&2
+    exit 1
+  fi
+
+  if ! command -v docker >/dev/null 2>&1; then
+    echo "ERROR: docker command not found. Cannot proceed with runtime container provisioning." >&2
+    exit 1
+  fi
+
+  # Check compose file mounts and env-file consistency via Python preflight
+  ALIGN_ERR="$(python3 - <<'PY'
+import sys, os, yaml
+
+compose_file = os.environ.get("COMPOSE_FILE", "")
+env_file = os.environ.get("ENV_FILE", "")
+dex_file = os.path.abspath(os.environ.get("DEX_FILE", ""))
+expected_db = os.environ.get("PROD_INTEGRATION_DB", "").strip()
+
+try:
+    with open(compose_file, "r", encoding="utf-8") as f:
+        comp = yaml.safe_load(f) or {}
+except Exception as e:
+    sys.stderr.write(f"COMPOSE_PARSE_ERROR: {e}\n")
+    sys.exit(1)
+
+# Check dex mount in compose
+services = comp.get("services", {})
+dex_svc = services.get("dex")
+if not dex_svc:
+    sys.stderr.write(f"COMPOSE_ALIGNMENT_ERROR: 'dex' service missing in {compose_file}.\n")
+    sys.exit(1)
+
+volumes = dex_svc.get("volumes", [])
+has_dex_mount = False
+for v in volumes:
+    if isinstance(v, str) and ":/etc/dex/config.yaml" in v:
+        host_src = v.split(":/etc/dex/config.yaml")[0]
+        # Resolve relative to compose dir
+        comp_dir = os.path.dirname(os.path.abspath(compose_file))
+        resolved_src = os.path.abspath(os.path.join(comp_dir, host_src)) if not os.path.isabs(host_src) else os.path.abspath(host_src)
+        if resolved_src == dex_file:
+            has_dex_mount = True
+            break
+        else:
+            # Also allow direct filename match if in same directory
+            if os.path.basename(resolved_src) == os.path.basename(dex_file):
+                has_dex_mount = True
+                break
+
+if not has_dex_mount:
+    sys.stderr.write(f"COMPOSE_ALIGNMENT_ERROR: {compose_file} does not mount {dex_file} to /etc/dex/config.yaml.\n")
+    sys.exit(1)
+
+# Check env-file DB alignment
+if os.path.exists(env_file):
+    try:
+        with open(env_file, "r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line.startswith("PROD_INTEGRATION_DB="):
+                    env_db = line.split("=", 1)[1].strip().strip("'\"")
+                    if env_db and expected_db and env_db != expected_db:
+                        sys.stderr.write(f"ENV_MISMATCH: {env_file} specifies PROD_INTEGRATION_DB='{env_db}' but runtime parameter is '{expected_db}'.\n")
+                        sys.exit(1)
+    except Exception as e:
+        sys.stderr.write(f"ENV_FILE_ERROR: {e}\n")
+        sys.exit(1)
+
+sys.exit(0)
+PY
+)" || {
+    echo "ERROR: Compose and Environment pre-flight check failed:" >&2
+    echo "${ALIGN_ERR}" >&2
+    exit 1
+  }
+fi
+
+# 4. Generate or read password
 if [ -z "${PLATFORM_ADMIN_PASSWORD:-}" ]; then
   echo "==> Generating cryptographically secure random password..."
   PLATFORM_ADMIN_PASSWORD="$(openssl rand -base64 48 | tr -d '\n=/+' | cut -c1-40)"
@@ -132,12 +339,16 @@ export PLATFORM_ADMIN_PASSWORD
 DEX_HASH="$(python3 -c 'import bcrypt,os; print(bcrypt.hashpw(os.environ["PLATFORM_ADMIN_PASSWORD"].encode(), bcrypt.gensalt(rounds=12)).decode())')"
 export DEX_HASH DEX_FILE CREDS_OUTPUT PUBLIC_ORIGIN OIDC_ISSUER PLATFORM_ADMIN_EMAIL PLATFORM_ADMIN_USERNAME PLATFORM_ADMIN_USER_ID PLATFORM_ADMIN_SUBJECT
 
+# Now armed: Any failure from this point on must trigger cleanup and recovery
+RECOVERY_NEEDED=1
+
 echo "==> Updating Dex configuration idempotently via PyYAML structured updater..."
 python3 <<'PY'
 import os
 import pathlib
 import tempfile
 import yaml
+import sys
 
 dex_path = pathlib.Path(os.environ["DEX_FILE"])
 creds_path = pathlib.Path(os.environ["CREDS_OUTPUT"])
@@ -145,7 +356,7 @@ email = os.environ["PLATFORM_ADMIN_EMAIL"].strip().lower()
 raw_email = os.environ["PLATFORM_ADMIN_EMAIL"].strip()
 username = os.environ["PLATFORM_ADMIN_USERNAME"].strip()
 user_id = os.environ["PLATFORM_ADMIN_USER_ID"].strip()
-subject = os.environ["PLATFORM_ADMIN_SUBJECT"].strip()
+subject = os.environ.get("PLATFORM_ADMIN_SUBJECT", "").strip()
 password_hash = os.environ["DEX_HASH"].strip()
 
 dex_content = ""
@@ -154,17 +365,18 @@ if dex_path.exists():
 
 data = {}
 if dex_content.strip():
-    try:
-        data = yaml.safe_load(dex_content) or {}
-    except Exception as e:
-        data = {}
+    data = yaml.safe_load(dex_content) or {}
 
 if not isinstance(data, dict):
-    data = {}
+    sys.stderr.write("ERROR: Root YAML document must be a mapping (dict).\n")
+    sys.exit(1)
 
 static_passwords = data.get("staticPasswords")
-if not isinstance(static_passwords, list):
+if static_passwords is None:
     static_passwords = []
+elif not isinstance(static_passwords, list):
+    sys.stderr.write("ERROR: staticPasswords must be a list.\n")
+    sys.exit(1)
 
 target_email = email
 target_userid = user_id
@@ -178,14 +390,16 @@ for entry in static_passwords:
     entry_email = str(entry.get("email", "")).strip().lower()
     entry_userid = str(entry.get("userID", "")).strip()
 
-    if entry_email == target_email or entry_userid == target_userid:
+    if entry_email == target_email and entry_userid == target_userid:
         if not found:
-            new_entries.append({
+            updated_entry = dict(entry)
+            updated_entry.update({
                 "email": raw_email,
                 "hash": password_hash,
                 "username": username,
                 "userID": user_id
             })
+            new_entries.append(updated_entry)
             found = True
     else:
         new_entries.append(entry)
@@ -243,20 +457,9 @@ echo "==> Dex configuration updated. Host credential file stored at ${CREDS_OUTP
 
 # Check if runtime container execution is explicitly skipped
 if [ "${CONFIG_ONLY}" = "true" ]; then
-  echo "==> [CONFIG_ONLY_GENERATED] Dex config and credentials generated. Container provisioning skipped as requested."
+  RECOVERY_NEEDED=0
+  echo "==> [CONFIG_ONLY_GENERATED] Dex config and credentials generated. Container provisioning skipped as requested (REAL_RUNTIME_UNVERIFIED)."
   exit 0
-fi
-
-# Strictly check runtime dependencies in non-CONFIG_ONLY mode (Fail Closed)
-if [ ! -f "${COMPOSE_FILE}" ] || [ ! -f "${ENV_FILE}" ]; then
-  echo "ERROR: Compose file (${COMPOSE_FILE}) or environment file (${ENV_FILE}) not present. Runtime provisioning cannot proceed." >&2
-  exit 1
-fi
-
-# Ensure Docker command is available
-if ! command -v docker >/dev/null 2>&1; then
-  echo "ERROR: docker command not found. Cannot proceed with runtime container provisioning." >&2
-  exit 1
 fi
 
 echo "==> Re-creating Dex container..."
@@ -277,37 +480,65 @@ RESOURCE_HASH="$(python3 -c 'import hashlib,sys; print(hashlib.sha256(sys.argv[1
 
 echo "==> Upserting PLATFORM_ADMIN identity in integration database with strict transaction and audit..."
 
-# Execute SQL in single atomic transaction
-docker exec -i "${INT_PG}" psql -U "${PROD_INTEGRATION_USER}" -d "${PROD_INTEGRATION_DB}" -v ON_ERROR_STOP=1 <<SQL
+# Execute SQL in single atomic transaction using psql parameters (No string injection)
+docker exec -i "${INT_PG}" psql -U "${PROD_INTEGRATION_USER}" -d "${PROD_INTEGRATION_DB}" -v ON_ERROR_STOP=1 \
+  -v admin_user_id="${PLATFORM_ADMIN_USER_ID}" \
+  -v admin_issuer="${OIDC_ISSUER}" \
+  -v admin_subject="${PLATFORM_ADMIN_SUBJECT}" \
+  -v tenant_id="${TENANT_ID}" \
+  -v clinic_id="${CLINIC_ID}" \
+  -v membership_id="${PLATFORM_MEMBERSHIP_ID}" \
+  -v role_id="${PLATFORM_ROLE_ID}" \
+  -v audit_event_id="${AUDIT_EVENT_ID}" \
+  -v correlation_id="${CORRELATION_ID}" \
+  -v resource_hash="${RESOURCE_HASH}" <<'SQL'
 BEGIN;
 
 -- 1. Collision protection: Check if user already exists and is SUSPENDED / DEACTIVATED or has clinical qualifications
-DO \$\$
+DO $$
 DECLARE
   existing_qual_count INT;
   existing_status TEXT;
+  existing_issuer TEXT;
+  existing_subject TEXT;
+  collision_user_id UUID;
 BEGIN
-  SELECT status INTO existing_status
+  -- Check ID collision with different (issuer, subject)
+  SELECT status, issuer, subject INTO existing_status, existing_issuer, existing_subject
   FROM identity_user
-  WHERE id = '${PLATFORM_ADMIN_USER_ID}'::uuid OR (issuer = '${OIDC_ISSUER}' AND subject = '${PLATFORM_ADMIN_SUBJECT}');
+  WHERE id = :'admin_user_id'::uuid;
 
-  IF existing_status IN ('SUSPENDED', 'DEACTIVATED') THEN
-    RAISE EXCEPTION 'User % already exists in SUSPENDED or DEACTIVATED status; refusal to resurrect without administrative review', '${PLATFORM_ADMIN_USER_ID}';
+  IF existing_status IN ('SUSPENDED', 'DEACTIVATED', 'REVOKED') THEN
+    RAISE EXCEPTION 'User % is inactive or suspended; refusal to resurrect via bootstrap', :'admin_user_id';
   END IF;
 
+  IF existing_issuer IS NOT NULL AND (existing_issuer <> :'admin_issuer' OR existing_subject <> :'admin_subject') THEN
+    RAISE EXCEPTION 'Identity collision: user id % already bound to different (issuer, subject)', :'admin_user_id';
+  END IF;
+
+  -- Check subject collision with different user id
+  SELECT id INTO collision_user_id
+  FROM identity_user
+  WHERE issuer = :'admin_issuer' AND subject = :'admin_subject' AND id <> :'admin_user_id'::uuid;
+
+  IF collision_user_id IS NOT NULL THEN
+    RAISE EXCEPTION 'Identity collision: (issuer, subject) already bound to user %', collision_user_id;
+  END IF;
+
+  -- Check any existing active or historical clinical qualifications
   SELECT COUNT(*) INTO existing_qual_count
   FROM identity_qualification_projection q
   JOIN identity_clinic_membership m ON q.membership_id = m.id
-  WHERE m.user_id = '${PLATFORM_ADMIN_USER_ID}'::uuid AND q.status = 'ACTIVE';
+  WHERE m.user_id = :'admin_user_id'::uuid;
 
   IF existing_qual_count > 0 THEN
-    RAISE EXCEPTION 'User % has active clinical qualifications; PLATFORM_ADMIN cannot be assigned to clinical personnel', '${PLATFORM_ADMIN_USER_ID}';
+    RAISE EXCEPTION 'User % has clinical qualifications history; PLATFORM_ADMIN cannot be assigned to clinical personnel', :'admin_user_id';
   END IF;
-END \$\$;
+END $$;
 
 -- 2. Upsert identity_user: subject MUST BE the verified OIDC sub
 INSERT INTO identity_user (id, issuer, subject, status, identity_version)
-VALUES ('${PLATFORM_ADMIN_USER_ID}'::uuid, '${OIDC_ISSUER}', '${PLATFORM_ADMIN_SUBJECT}', 'ACTIVE', 1)
+VALUES (:'admin_user_id'::uuid, :'admin_issuer', :'admin_subject', 'ACTIVE', 1)
 ON CONFLICT (id) DO UPDATE
 SET issuer = EXCLUDED.issuer,
     subject = EXCLUDED.subject,
@@ -316,7 +547,7 @@ WHERE identity_user.status = 'ACTIVE';
 
 -- 3. Upsert clinic membership (scoped to tenant and clinic)
 INSERT INTO identity_clinic_membership (id, user_id, tenant_id, clinic_id, status, membership_version)
-VALUES ('${PLATFORM_MEMBERSHIP_ID}'::uuid, '${PLATFORM_ADMIN_USER_ID}'::uuid, '${TENANT_ID}', '${CLINIC_ID}', 'ACTIVE', 1)
+VALUES (:'membership_id'::uuid, :'admin_user_id'::uuid, :'tenant_id', :'clinic_id', 'ACTIVE', 1)
 ON CONFLICT (user_id, tenant_id, clinic_id) DO UPDATE
 SET status = 'ACTIVE',
     membership_version = identity_clinic_membership.membership_version + 1;
@@ -328,7 +559,7 @@ SET status = 'REVOKED',
     effective_until = CURRENT_TIMESTAMP
 WHERE membership_id IN (
   SELECT id FROM identity_clinic_membership
-  WHERE user_id = '${PLATFORM_ADMIN_USER_ID}'::uuid AND tenant_id = '${TENANT_ID}' AND clinic_id = '${CLINIC_ID}'
+  WHERE user_id = :'admin_user_id'::uuid AND tenant_id = :'tenant_id' AND clinic_id = :'clinic_id'
 ) AND status = 'ACTIVE';
 
 -- 5. Revoke any non-PLATFORM_ADMIN roles for this user in this scope
@@ -338,14 +569,14 @@ SET status = 'REVOKED',
     effective_until = CURRENT_TIMESTAMP
 WHERE membership_id IN (
   SELECT id FROM identity_clinic_membership
-  WHERE user_id = '${PLATFORM_ADMIN_USER_ID}'::uuid AND tenant_id = '${TENANT_ID}' AND clinic_id = '${CLINIC_ID}'
+  WHERE user_id = :'admin_user_id'::uuid AND tenant_id = :'tenant_id' AND clinic_id = :'clinic_id'
 ) AND role <> 'PLATFORM_ADMIN' AND status = 'ACTIVE';
 
 -- 6. Upsert PLATFORM_ADMIN role assignment
 INSERT INTO identity_role_assignment (id, membership_id, tenant_id, clinic_id, role, status, assignment_version)
-SELECT '${PLATFORM_ROLE_ID}'::uuid, m.id, '${TENANT_ID}', '${CLINIC_ID}', 'PLATFORM_ADMIN', 'ACTIVE', 1
+SELECT :'role_id'::uuid, m.id, :'tenant_id', :'clinic_id', 'PLATFORM_ADMIN', 'ACTIVE', 1
 FROM identity_clinic_membership m
-WHERE m.user_id = '${PLATFORM_ADMIN_USER_ID}'::uuid AND m.tenant_id = '${TENANT_ID}' AND m.clinic_id = '${CLINIC_ID}'
+WHERE m.user_id = :'admin_user_id'::uuid AND m.tenant_id = :'tenant_id' AND m.clinic_id = :'clinic_id'
 ON CONFLICT (membership_id, role) DO UPDATE
 SET status = 'ACTIVE',
     assignment_version = identity_role_assignment.assignment_version + 1;
@@ -354,17 +585,18 @@ SET status = 'ACTIVE',
 INSERT INTO authentication_audit_event (
   id, tenant_id, clinic_id, event_type, actor_id, actor_role, correlation_id, resource_hash
 ) VALUES (
-  '${AUDIT_EVENT_ID}'::uuid,
-  '${TENANT_ID}',
-  '${CLINIC_ID}',
+  :'audit_event_id'::uuid,
+  :'tenant_id',
+  :'clinic_id',
   'PLATFORM_ADMIN_BOOTSTRAP_PROVISIONED',
-  '${PLATFORM_ADMIN_USER_ID}',
+  :'admin_user_id',
   'PLATFORM_ADMIN',
-  '${CORRELATION_ID}',
-  '${RESOURCE_HASH}'
+  :'correlation_id',
+  :'resource_hash'
 );
 
 COMMIT;
 SQL
 
-echo "==> [G1-01-A] PLATFORM_ADMIN runtime provisioning and verification completed successfully."
+RECOVERY_NEEDED=0
+echo "==> [G1-01-A] PLATFORM_ADMIN local container assembly completed (REAL_RUNTIME_UNVERIFIED)."

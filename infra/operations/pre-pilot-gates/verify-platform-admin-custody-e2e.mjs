@@ -18,7 +18,14 @@
  * ==============================================================================
  */
 
-import { existsSync, readFileSync, mkdirSync, rmSync } from "node:fs";
+import {
+  existsSync,
+  readFileSync,
+  writeFileSync,
+  mkdirSync,
+  rmSync,
+  statSync,
+} from "node:fs";
 import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -623,87 +630,137 @@ export function runPlatformAdminCustodySelfTest() {
   let scriptConfigOnlyPass = false;
   if (scriptExists) {
     const normScriptPath = relScriptPath.replace(/\\/g, "/");
-    const normRoot = WORKSPACE_ROOT.replace(/\\/g, "/");
-
-    const resInvalidUuid = spawnSync(
-      "bash",
-      [
-        "-c",
-        `PLATFORM_ADMIN_USER_ID="invalid-uuid" ROOT="${normRoot}" bash "${normScriptPath}"`,
-      ],
-      {
-        cwd: WORKSPACE_ROOT,
-        encoding: "utf8",
-      },
+    const testTempDir = path.join(
+      WORKSPACE_ROOT,
+      "node_modules",
+      ".tmp-custody-audit-" + Date.now(),
     );
+    mkdirSync(testTempDir, { recursive: true });
 
-    const resInvalidEmail = spawnSync(
-      "bash",
-      [
-        "-c",
-        `PLATFORM_ADMIN_EMAIL="admin'sql;injection@test.com" ROOT="${normRoot}" bash "${normScriptPath}"`,
-      ],
-      {
-        cwd: WORKSPACE_ROOT,
-        encoding: "utf8",
-      },
-    );
+    try {
+      const relTempDir =
+        "./" + path.relative(WORKSPACE_ROOT, testTempDir).replace(/\\/g, "/");
 
-    const resMissingCompose = spawnSync(
-      "bash",
-      [
-        "-c",
-        `CONFIG_ONLY="false" COMPOSE_FILE="/nonexistent/compose.yml" ENV_FILE="/nonexistent/env.txt" ROOT="${normRoot}" bash "${normScriptPath}"`,
-      ],
-      {
-        cwd: WORKSPACE_ROOT,
-        encoding: "utf8",
-      },
-    );
+      // TC-13 Negative: Zero-Write assertions across fail-closed vectors
+      const negDexFile = `${relTempDir}/dex-neg.yaml`;
+      const negCredsFile = `${relTempDir}/creds-neg.txt`;
+      const initialDexContent =
+        "issuer: https://example.test/dex\nenablePasswordDB: true\nstaticClients: []\n";
+      writeFileSync(negDexFile, initialDexContent, "utf8");
 
-    scriptNegativePass =
-      resInvalidUuid.status !== 0 &&
-      resInvalidEmail.status !== 0 &&
-      resMissingCompose.status !== 0;
+      // Vector 1: Invalid UUID
+      const resInvalidUuid = spawnSync(
+        "bash",
+        [
+          "-c",
+          `PLATFORM_ADMIN_USER_ID="invalid-uuid" ROOT="${relTempDir}" DEX_FILE="${negDexFile}" CREDS_OUTPUT="${negCredsFile}" bash "${normScriptPath}"`,
+        ],
+        { cwd: WORKSPACE_ROOT, encoding: "utf8" },
+      );
 
-    const tmpSubDir = ".temp-script-test-" + Date.now();
-    const tmpDir = path.join(WORKSPACE_ROOT, tmpSubDir);
-    mkdirSync(tmpDir, { recursive: true });
-    const tmpDexFile = `./${tmpSubDir}/dex.yaml`;
-    const tmpCredsFile = `./${tmpSubDir}/creds.txt`;
+      // Vector 2: SQL meta characters in email
+      const resInvalidEmail = spawnSync(
+        "bash",
+        [
+          "-c",
+          `PLATFORM_ADMIN_EMAIL="admin'sql;injection@test.com" ROOT="${relTempDir}" DEX_FILE="${negDexFile}" CREDS_OUTPUT="${negCredsFile}" bash "${normScriptPath}"`,
+        ],
+        { cwd: WORKSPACE_ROOT, encoding: "utf8" },
+      );
 
-    const runConfigOnlyCmd = `CONFIG_ONLY="true" DEX_FILE="${tmpDexFile}" CREDS_OUTPUT="${tmpCredsFile}" ROOT="." PLATFORM_ADMIN_EMAIL="test-admin@clinic.com" PLATFORM_ADMIN_USERNAME="test-admin" PLATFORM_ADMIN_USER_ID="00000000-0000-4000-8000-000000000099" bash "${normScriptPath}"`;
+      // Vector 3: SQL meta / non-HTTPS in issuer
+      const resInvalidIssuer = spawnSync(
+        "bash",
+        [
+          "-c",
+          `OIDC_ISSUER="https://example.test/dex'; SELECT 1; --" ROOT="${relTempDir}" DEX_FILE="${negDexFile}" CREDS_OUTPUT="${negCredsFile}" bash "${normScriptPath}"`,
+        ],
+        { cwd: WORKSPACE_ROOT, encoding: "utf8" },
+      );
 
-    const resConfigOnly = spawnSync("bash", ["-c", runConfigOnlyCmd], {
-      cwd: WORKSPACE_ROOT,
-      encoding: "utf8",
-    });
+      // Vector 4: Missing compose in non-CONFIG_ONLY mode (must zero-write)
+      const resMissingCompose = spawnSync(
+        "bash",
+        [
+          "-c",
+          `CONFIG_ONLY="false" COMPOSE_FILE="/nonexistent/compose.yml" ENV_FILE="/nonexistent/env.txt" ROOT="${relTempDir}" DEX_FILE="${negDexFile}" CREDS_OUTPUT="${negCredsFile}" bash "${normScriptPath}"`,
+        ],
+        { cwd: WORKSPACE_ROOT, encoding: "utf8" },
+      );
 
-    if (
-      resConfigOnly.status === 0 &&
-      existsSync(tmpDexFile) &&
-      existsSync(tmpCredsFile)
-    ) {
-      const dexContent = readFileSync(tmpDexFile, "utf8");
-      const credsContent = readFileSync(tmpCredsFile, "utf8");
+      // Vector 5: Unverified subject in runtime mode (must zero-write and reject)
+      const resUnverifiedSub = spawnSync(
+        "bash",
+        [
+          "-c",
+          `CONFIG_ONLY="false" PLATFORM_ADMIN_SUBJECT="unverified-arbitrary-sub" ROOT="${relTempDir}" DEX_FILE="${negDexFile}" CREDS_OUTPUT="${negCredsFile}" bash "${normScriptPath}"`,
+        ],
+        { cwd: WORKSPACE_ROOT, encoding: "utf8" },
+      );
 
-      const resConfigOnly2 = spawnSync("bash", ["-c", runConfigOnlyCmd], {
+      const negDexAfter = readFileSync(negDexFile, "utf8");
+      const negCredsExisted = existsSync(negCredsFile);
+
+      scriptNegativePass =
+        resInvalidUuid.status !== 0 &&
+        resInvalidEmail.status !== 0 &&
+        resInvalidIssuer.status !== 0 &&
+        resMissingCompose.status !== 0 &&
+        resUnverifiedSub.status !== 0 &&
+        negDexAfter === initialDexContent &&
+        !negCredsExisted;
+
+      // TC-14: CONFIG_ONLY execution, idempotency, and multi-user preservation
+      const tmpDexFile = `${relTempDir}/dex-cfg.yaml`;
+      const tmpCredsFile = `${relTempDir}/creds-cfg.txt`;
+      const initialMultiDex =
+        "issuer: https://clinic.boonai.cn/dex\nenablePasswordDB: true\nstaticClients: []\nstaticPasswords:\n  - email: other-staff@clinic.com\n    userID: 00000000-0000-4000-8000-000000000002\n    hash: $2b$12$syntheticExistingHashOther\n    username: other-staff\n";
+      writeFileSync(tmpDexFile, initialMultiDex, "utf8");
+
+      const runConfigOnlyCmd = `CONFIG_ONLY="true" DEX_FILE="${tmpDexFile}" CREDS_OUTPUT="${tmpCredsFile}" ROOT="${relTempDir}" PLATFORM_ADMIN_EMAIL="test-admin@clinic.com" PLATFORM_ADMIN_USERNAME="test-admin" PLATFORM_ADMIN_USER_ID="00000000-0000-4000-8000-000000000099" bash "${normScriptPath}"`;
+
+      const resConfigOnly1 = spawnSync("bash", ["-c", runConfigOnlyCmd], {
         cwd: WORKSPACE_ROOT,
         encoding: "utf8",
       });
 
-      const dexContent2 = readFileSync(tmpDexFile, "utf8");
-      const matches = (dexContent2.match(/test-admin@clinic\.com/g) || [])
-        .length;
+      if (
+        resConfigOnly1.status === 0 &&
+        existsSync(tmpDexFile) &&
+        existsSync(tmpCredsFile)
+      ) {
+        const dexContent1 = readFileSync(tmpDexFile, "utf8");
+        const credsContent1 = readFileSync(tmpCredsFile, "utf8");
+        const credsStat = statSync(tmpCredsFile);
 
-      scriptConfigOnlyPass =
-        resConfigOnly2.status === 0 &&
-        dexContent.includes("test-admin@clinic.com") &&
-        credsContent.includes("test-admin@clinic.com") &&
-        matches === 1;
+        const resConfigOnly2 = spawnSync("bash", ["-c", runConfigOnlyCmd], {
+          cwd: WORKSPACE_ROOT,
+          encoding: "utf8",
+        });
 
+        const dexContent2 = readFileSync(tmpDexFile, "utf8");
+        const adminMatches = (
+          dexContent2.match(/test-admin@clinic\.com/g) || []
+        ).length;
+        const otherMatches = (
+          dexContent2.match(/other-staff@clinic\.com/g) || []
+        ).length;
+
+        scriptConfigOnlyPass =
+          resConfigOnly2.status === 0 &&
+          dexContent1.includes("test-admin@clinic.com") &&
+          dexContent1.includes("$2b$") &&
+          dexContent1.includes("other-staff@clinic.com") &&
+          credsContent1.includes("test-admin@clinic.com") &&
+          credsContent1.includes("workspace_role=PLATFORM_ADMIN") &&
+          (process.platform === "win32" ||
+            (credsStat.mode & 0o777) === 0o600) &&
+          adminMatches === 1 &&
+          otherMatches === 1;
+      }
+    } finally {
       try {
-        rmSync(tmpDir, { recursive: true, force: true });
+        rmSync(testTempDir, { recursive: true, force: true });
       } catch {
         // ignore
       }
@@ -715,7 +772,7 @@ export function runPlatformAdminCustodySelfTest() {
     boundary: "BOUND-G1-01A-PROVISIONING-AND-IDP-ASSEMBLY",
     pass: scriptNegativePass,
     details:
-      "Script fails closed (exit code != 0) on invalid UUID, SQL meta email, and missing compose files",
+      "Script fails closed (exit code != 0) with strict zero-write across UUID, SQL meta email, invalid issuer, missing compose, and unverified subject",
   });
 
   results.push({
@@ -723,7 +780,7 @@ export function runPlatformAdminCustodySelfTest() {
     boundary: "BOUND-G1-01A-PROVISIONING-AND-IDP-ASSEMBLY",
     pass: scriptConfigOnlyPass,
     details:
-      "CONFIG_ONLY execution succeeds, outputs valid Dex YAML and 0600 credentials idempotently",
+      "CONFIG_ONLY execution succeeds, outputs valid Dex YAML and 0600 credentials idempotently with multi-account preservation and bcrypt verification",
   });
 
   // Calculate totals

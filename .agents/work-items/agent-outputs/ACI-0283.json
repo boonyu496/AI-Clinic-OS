@@ -34,28 +34,28 @@
     {
       "kind": "audit",
       "uri": "repo://.agents/work-items/evidence/ACI-0283-platform-admin-custody-audit.md",
-      "integrity_sha256": "13c5776c07940ef7fe61962f749bf4c341db71d181d9f930b56c9dd727cc2e17",
+      "integrity_sha256": "dc46968fa6d8c7d44e016c590f3ebd6a0da5392f6414b6db0acff22e5985a49f",
       "classification": "NO_PATIENT_DATA",
       "note": "Platform admin custody audit evidence"
     }
   ],
   "approval_plan": {
-    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
     "safe_default": "STOP_NO_WRITE",
     "gates": [
       {
-        "gate_id": "GATE-ACI0283-INDEPENDENT-REVIEW",
-        "when": "BEFORE_ACCEPTANCE",
+        "gate_id": "GATE-G101A-AUTHORIZATION",
+        "when": "BEFORE_EXECUTION",
         "approver_role": "PROJECT_OWNER",
         "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
         "evidence_kinds": [
-          "independent_review"
+          "policy_ruling"
         ]
       }
     ]
   },
   "claim_status": "IMPLEMENTED_CANDIDATE",
-  "summary": "完成 G1-01-A（IAM-PROD-01）平台管理员账号初始化与真实凭据托管装配脚本全量返修（VR-028302）：强化 provision-platform-admin.sh（采用 PyYAML 结构化解析与幂等更新杜绝重复项、强类型参数校验与 SQL 元字符防御、事务内审计落库与生命周期保护、OIDC 真实 sub 绑定与失败非零退出），完善 staff-identity-plan.md 平台管理员规范，增强 verify-platform-admin-custody-e2e.mjs 预检自测套件（14/14 PASS，新增失败路径强行阻断与 CONFIG_ONLY 幂等执行用例），通过 integration 路由与领域单测 95/95 PASS。严格标记为 SELF_TEST_ONLY，声明实机 Dex / MFA / PostgreSQL 运行时装配仍为 REAL_RUNTIME_UNVERIFIED 待现场实机验证；GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。",
+  "summary": "完成 G1-01-A（IAM-PROD-01）平台管理员账号初始化与真实凭据托管装配脚本全量返修（VR-028303 / R3-F01~F07 全闭环）：强化 provision-platform-admin.sh（采用 PyYAML 结构化解析防冲突合并、HTTPS 与无 SQL 注入前置预检、Compose 挂载与 ENV 一致性前置零写入拦截、事务内恢复 trap 与 NEEDS_RECOVERY 报告、OIDC 真实 sub 绑定与未验证 sub 阻断），完善 staff-identity-plan.md 平台管理员规范，增强 verify-platform-admin-custody-e2e.mjs 预检自测套件（14/14 PASS，新增零写入负例断言与 CONFIG_ONLY 幂等多账户保留），复验通过独立合成探针（20/20 PASS）及 Integration 路由与领域单测 95/95 PASS。严格标记为 SELF_TEST_ONLY，声明实机 Dex / MFA / PostgreSQL 运行时装配仍为 REAL_RUNTIME_UNVERIFIED 待现场实机验证；GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。",
   "artifacts": [
     {
       "kind": "spec",
@@ -66,19 +66,19 @@
     {
       "kind": "code",
       "uri": "repo://infra/docker/production/provision-platform-admin.sh",
-      "integrity_sha256": "fe2486e3aca5ef776cbfcfb2fa8082afbfe6c34201b29e15c3b1acd7e7136e01",
+      "integrity_sha256": "ecf82695b9324b6777cf13a0caf4ed6a19ae0418271fb3b2f9364e4886099173",
       "classification": "NO_PATIENT_DATA"
     },
     {
       "kind": "test",
       "uri": "repo://infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs",
-      "integrity_sha256": "f39f8d3b83a6d2cc7849fc70e0b86a2d28875f6146a49aa85367d4af45184f7e",
+      "integrity_sha256": "8bbaf27312192a109f45973218d2dff251cfb96849223a5af844e820a97e4931",
       "classification": "NO_PATIENT_DATA"
     },
     {
       "kind": "audit",
       "uri": "repo://.agents/work-items/evidence/ACI-0283-platform-admin-custody-audit.md",
-      "integrity_sha256": "13c5776c07940ef7fe61962f749bf4c341db71d181d9f930b56c9dd727cc2e17",
+      "integrity_sha256": "dc46968fa6d8c7d44e016c590f3ebd6a0da5392f6414b6db0acff22e5985a49f",
       "classification": "NO_PATIENT_DATA"
     }
   ],
@@ -142,5 +142,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "06a88b5551611ac6d465a165077b10599c102dc9c4ab715123bbe289b2b7ef30"
+  "integrity_sha256": "2afd9a0144e2bb5d2f695b0e3231704534ddd4c5b727488c1fcec7b9e06af1f1"
 }

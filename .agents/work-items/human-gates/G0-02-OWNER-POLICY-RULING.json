@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-G0-02-OWNER-POLICY-RULING-20260927",
+  "work_item_id": "ACI-0281",
+  "approval_type": "OWNER_POLICY_RULING",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-27T11:30:05+08:00",
+  "authorization_source": "direct owner instruction and interactive confirmation in conversation: 推进 G0-02 受控政策与范围裁决，书面请记录，可以进行下一项。选定 Option B（合成全系统演练 G3 全通后，保留无固定天数门槛的限量真实试点）与全文批准 6 大基线冲突处置决议。",
+  "owner_instruction_summary": "裁定全系统演练通过后采用 Option B（保留无固定天数门槛的限量真实试点）；全文书面批准 6 大基线冲突受控处置决议（替代 5 日门禁、中药推荐必交、§13.1 独立勘误、ASR 26601 留 G1-02 修复、平台管理员留 G1-01 装配、低库存预警暂缓）。",
+  "recording_clerk": "antigravity@host",
+  "scope": "G0-02 controlled policy rulings for full-system rehearsal proposal and scope ledger.",
+  "ruling_details": {
+    "rehearsal_mode": {
+      "selection": "OPTION_B",
+      "definition": "合成全系统演练（G3）全通后，保留无固定天数门槛的限量真实试点（按无错接诊量与全流程闭环验收，符合临床安全与审慎原则）。正式生产使用（G5）仍需在限量试点闭环、独立复核及三方签字后开启。"
+    },
+    "baseline_conflicts_approved": [
+      {
+        "conflict_id": "CONF-01",
+        "title": "五日观察期门槛冲突",
+        "ruling": "正式批准以 G3 整套全系统演练 + 人工现场验收 + 等效安全证据门禁替代原连续5个工作日时间门槛（GL-OBS-5DAY）。在 G1-G3 阶段及替代 ADR 正式生效前，现行决策脚本保持 WITHHELD，严禁提前删除机检规则。"
+      },
+      {
+        "conflict_id": "CONF-02",
+        "title": "中药及中西药合用推荐可选关闭口径冲突",
+        "ruling": "正式批准将中药方剂推荐与中西药合用推荐列为最终生产系统必交能力（SCOPE-KNOW-02 / SCOPE-KNOW-03），禁止关闭或禁用；docs/31 需同步修正口径。"
+      },
+      {
+        "conflict_id": "CONF-03",
+        "title": "Section 13.1 凭单派生结论与独立验证报告冲突",
+        "ruling": "严禁原地改写历史已签署凭单与报告；批准在受控提案中发布独立的《§13.1 凭单勘误与对账记录》（Addendum/Errata），待现场核验与受控归档。"
+      },
+      {
+        "conflict_id": "CONF-04",
+        "title": "讯飞云端 ASR 调用 26601 及容器探测 26610 阻断",
+        "ruling": "确认为必交语音能力阻断项，列入 G1-02 独立小工单进行部署修复与真机现场闭环验证。"
+      },
+      {
+        "conflict_id": "CONF-05",
+        "title": "合成测试主机缺少 PLATFORM_ADMIN 初始化账号及凭据托管",
+        "ruling": "列入 G1-01 独立小工单，完成平台管理员账号与 OIDC/MFA 的实机装配与凭据托管。"
+      },
+      {
+        "conflict_id": "CONF-06",
+        "title": "低库存预警阈值尚未经人类管理层核定",
+        "ruling": "当前功能保持不开启，登记为管理层待裁决政策项，待出具具体阈值后再受控接入。"
+      }
+    ]
+  },
+  "constraints": [
+    "不得在 G1/G2/G3 完成前提前开启真实患者数据或公网流量",
+    "不得在替代 ADR 正式生效前删除现有代码中的 GL-OBS-5DAY 检查",
+    "不得绕过临床执业医师与三方负责人签字",
+    "40项演练阻断项与 45项 UNVERIFIED 状态继续保持严格有效"
+  ]
+}
