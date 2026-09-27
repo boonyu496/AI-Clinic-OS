@@ -1,0 +1,113 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-028006",
+  "work_item_id": "ACI-0280",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "validation_mode": "STATIC_GOVERNANCE",
+  "commit_or_tree_ref": "2eb8e31becbc3f371b230aefa259ba475bc8def6",
+  "commands": [
+    "git exact SHA/Parent/clean/diff --check/changed_paths",
+    "node reviewer structural/hash/path probe",
+    "node reviewer R6 registration checks",
+    "node reviewer R6 semantic probe and manual ADR/evidence comparison",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs"
+  ],
+  "results": [
+    {
+      "command": "git exact SHA/Parent/clean/diff --check/changed_paths",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028006.md",
+        "integrity_sha256": "578df1916f152cad9579c5ac7509b674b093f8182724d566fbcf41ecf900d7bf"
+      }
+    },
+    {
+      "command": "node reviewer structural/hash/path probe",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028006.md",
+        "integrity_sha256": "578df1916f152cad9579c5ac7509b674b093f8182724d566fbcf41ecf900d7bf"
+      }
+    },
+    {
+      "command": "node reviewer R6 registration checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028006.md",
+        "integrity_sha256": "578df1916f152cad9579c5ac7509b674b093f8182724d566fbcf41ecf900d7bf"
+      }
+    },
+    {
+      "command": "node reviewer R6 semantic probe and manual ADR/evidence comparison",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028006.md",
+        "integrity_sha256": "578df1916f152cad9579c5ac7509b674b093f8182724d566fbcf41ecf900d7bf"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028006.md",
+        "integrity_sha256": "578df1916f152cad9579c5ac7509b674b093f8182724d566fbcf41ecf900d7bf"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028006.md",
+        "integrity_sha256": "578df1916f152cad9579c5ac7509b674b093f8182724d566fbcf41ecf900d7bf"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028006.md",
+        "integrity_sha256": "578df1916f152cad9579c5ac7509b674b093f8182724d566fbcf41ecf900d7bf"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-sensitive-logs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028006.md",
+        "integrity_sha256": "578df1916f152cad9579c5ac7509b674b093f8182724d566fbcf41ecf900d7bf"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate 2eb8e31becbc3f371b230aefa259ba475bc8def6 Parent c6fbbdf83a5048586c425e673b2b854449a0abf7; detached clean;9/9 paths",
+    "57/48/9;40/17;3TESTED/45UNVERIFIED/9NA;105paths;173links;38ADRs;7hashes",
+    "26 registration checks all PASS;8 semantic checks 1PASS/7FAIL;4 manual finding groups",
+    "R5 fixes and remaining evidence/ADR037/claims/MD parity independently compared",
+    "Candidate governance four checks PASS;five report self hashes and latest R5 MD bytes PASS"
+  ],
+  "unverified_items": [
+    "业务测试/tsc/lint未跑：文档治理候选且授权为静态复核",
+    "真库/平台/Provider/浏览器/E2E/主机/现场/人类签字/production provenance未验证",
+    "3项TESTED部分声明超出绑定执行证据；原18项IAM回执未绑定现25项版本",
+    "CONF03未固化报告转述与CONF05公网事实未独立核实",
+    "GO_LIVE_WITHHELD、GL-OBS-5DAY继续有效，无owner acceptance或G0-02/G1放行"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028006.md",
+      "integrity_sha256": "578df1916f152cad9579c5ac7509b674b093f8182724d566fbcf41ecf900d7bf"
+    }
+  ],
+  "integrity_sha256": "03f6ded3e069ff64329f42163d31ea074c6acc723f78dec654b1a10cbde030c2"
+}

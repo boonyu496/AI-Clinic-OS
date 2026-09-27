@@ -1,11 +1,11 @@
 {
   "schema_version": "3.0.0",
-  "ledger_id": "FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER-V6",
-  "title": "最终生产系统逐项范围闭环账本（全分母核验、全量ADR映射与证据对账第5版 R5）",
+  "ledger_id": "FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER-V7",
+  "title": "最终生产系统逐项范围闭环账本（全分母核验、全量ADR映射与证据对账第7版 R7）",
   "status": "DRAFT_UNDER_REVIEW",
-  "revision": "6.0.0",
+  "revision": "7.0.0",
   "created_at": "2026-09-27T00:10:00+08:00",
-  "base_sha": "41b93f2d94151e46d5cba5f312e54d40469480aa",
+  "base_sha": "2eb8e31becbc3f371b230aefa259ba475bc8def6",
   "work_package": "REL-01 / G0-01",
   "work_item_id": "ACI-0280",
   "compiler_principal": "antigravity@host",
@@ -54,6 +54,15 @@
       "scope_items_count": 57,
       "blocking_rehearsal_count": 40,
       "notes": "第五轮 exact-SHA 独立复核指出 6 组范围、证据与验收契约问题（TESTED 逐项子范围/回执绑定、ADR-020 现行 5 桶对齐、进货原校验与照片治理保留、L4 处置与自拟方双状态轴、MD 9 处断链彻底清除、CONF-06 人审版同步与 R1 历史纠偏）。已在 R6 终版全部一次性修复。"
+    },
+    {
+      "report_id": "VR-028006",
+      "conclusion": "FAIL",
+      "validator": "codex@host",
+      "date": "2026-09-27",
+      "scope_items_count": 57,
+      "blocking_rehearsal_count": 40,
+      "notes": "第六轮 exact-SHA 独立复核指出 4 组证据与验收语义问题（TESTED 子范围与回执绑定限定、自拟方知识参考与 L4 规则启用分开登记、公网开放与未固化报告依据逐处规范化、人审版同步关键子验收与 CONF-06 修复插入位置）。已在 R7 终版全部一次性修复。"
     }
   ],
   "summary_metrics": {
@@ -104,12 +113,18 @@
         ".agents/work-items/evidence/ACI-0279-iam-mfa-scope-e2e.md",
         "infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.mjs"
       ],
-      "known_gaps": "当前仅通过本地合成策略自检与模拟 HTTP 契约测试验证邀请与 TOTP 逻辑，现场真实诊所医护工作机全员 MFA 与手签原件留存仍处于 WITHHELD 状态，真实端到端尚未完成。",
+      "known_gaps": "当前仅通过本地合成策略自检验证 MFA 挑战拦截、会话撤销与角色越权防护；员工邀请制开户/激活流程自检、真实 Dex/TOTP 登录链路及现场真实医护全员 MFA 实机签署仍处于 WITHHELD 状态，尚未完成。",
       "blocking_rehearsal": true,
       "owner_agent": "iam-audit",
-      "tested_subscope": "合成策略与模拟 HTTP 邀请流程自检（不包含真实诊所医护工作机全员 MFA 实机签署与真实端到端）",
+      "tested_subscope": "MFA 挑战拦截、角色越权防范与会话撤销自检（基于 verify-iam-mfa-scope-e2e.mjs 18 项合成策略自检；执行时间：2026-09-25T18:27:00+08:00，命令：node infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.mjs --self-test，结果：18/18 PASS；不包含员工邀请制开户/激活流程自检与现场全员 MFA 实机签署）",
       "execution_report_ref": "repo://.agents/work-items/evidence/ACI-0279-iam-mfa-scope-e2e.md",
-      "executed_object_ref": "repo://infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.mjs"
+      "executed_object_ref": "repo://infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.mjs",
+      "execution_details": {
+        "executed_at": "2026-09-25T18:27:00+08:00",
+        "command": "node infra/operations/pre-pilot-gates/verify-iam-mfa-scope-e2e.mjs --self-test",
+        "result": "18/18 PASS (15 negative, 3 positive)",
+        "uncovered": "员工邀请制开户/激活流程自检、真实 Dex/TOTP 登录全链路、现场医护工作机全员实机签署（仍为 WITHHELD）"
+      }
     },
     {
       "item_id": "SCOPE-IAM-02",
@@ -164,12 +179,18 @@
         ".agents/work-items/evidence/ACI-0261-remaining-p0-success.md",
         "services/integration/src/routes/authorization-guard.test.ts"
       ],
-      "known_gaps": "两权分立逻辑已通过单元与路由防护测试，但在包含真实医护人员的端到端场景中尚未完成实机演练。",
+      "known_gaps": "受控路由通用鉴权已测试，但在包含真实医护人员的端到端场景中尚未完成处方签发与药品调剂两权分立动作级鉴权、同处方同人负例阻断演练与现场走查。",
       "blocking_rehearsal": true,
       "owner_agent": "clinical-core",
-      "tested_subscope": "单人同人签方与调剂两权分立路由防护自检（包含 authorization-guard 负例阻断路由测试与合成医师调剂记录）",
+      "tested_subscope": "受控路由鉴权守卫基础自检（基于 authorization-guard.test.ts 覆盖 DOCTOR_WORKSPACE_READ 身份未配置、授权未配置与调用者角色头忽略 3 项路由防护；执行时间：2026-09-23T00:09:00+08:00，命令：corepack pnpm --filter @ai-clinic/integration test，结果：205 文件 1442 测试全通；签方与调剂两权分立动作级鉴权、同处方同 actor 拒绝及 ADR-015 SOLO 显式核验未在当前执行回执覆盖，现场真实两权分立端到端演练未覆盖）",
       "execution_report_ref": "repo://.agents/work-items/evidence/ACI-0261-remaining-p0-success.md",
-      "executed_object_ref": "repo://services/integration/src/routes/authorization-guard.test.ts"
+      "executed_object_ref": "repo://services/integration/src/routes/authorization-guard.test.ts",
+      "execution_details": {
+        "executed_at": "2026-09-22T21:57:00+08:00",
+        "command": "output/playwright/aci-0261/load-and-run-remaining.cjs",
+        "result": "SUCCESS_ALL_P0_WRITES_PERSISTED (Encounter status in-progress, dispense verified)",
+        "uncovered": "签方与调剂两权分立动作级鉴权、同处方同 actor 拒绝及 ADR-015 SOLO 显式核验未在当前执行回执覆盖，现场真实两权分立端到端演练未覆盖"
+      }
     },
     {
       "item_id": "SCOPE-CLIN-01",
@@ -487,7 +508,7 @@
       "category": "医学知识与候选推荐",
       "subcategory": "中药方剂推荐",
       "title": "中医方剂候选推荐、加减逻辑与双人会签",
-      "requirement": "所有者必交项：基于中医辨证或诊断提供经典名方候选，支持药味加减换算；所有规则必须由具备资质的临床医师与药师双人签署会签，方可发布入库生效。支持诊所医生依据 ADR-037 录入诊所自有方剂（自拟方），包含方剂名称、组成成分、君臣佐使与用法用量；严格遵循 ADR-037 双状态轴生命周期：review_status（如 DRAFT / APPROVED）与 status（如 STAGED / ACTIVE）并存独立管理，录入后处于 review_status=DRAFT 与 status=STAGED 状态，审核 APPROVED 与发布 ACTIVE 为分别显式动作；未经具备资质的临床医师与药师双人签署会签及审核批准前，严禁作为 ACTIVE 候选推荐；严格执行诊所类型门禁，西医诊所禁止录入或启用中药方剂规则。",
+      "requirement": "分列三组验收标准：\n1. 诊所自有方剂（自拟方）录入与知识参考审核发布（ADR-037 软件切片）：支持诊所医生录入自拟方，包含方剂名称、组成成分、君臣佐使与用法用量；严格遵循 ADR-037 双状态轴独立管理生命周期：录入后初始为 review_status=DRAFT 与 status=STAGED，审核 APPROVED 与发布 ACTIVE 为分别显式独立动作；发布后仅作为本诊所内部知识参考，明确不是 L4 智能推荐，不自动触发 L4 候选推荐；支持具执业资质医生在 SOLO 模式下对本诊所自撰材料执行审核与发布的独立操作例外（仅限知识参考，绝不放宽规则会签或处方签发权限）。\n2. 饮片身份、来源追溯与诊所类型门禁：自拟方组成成分必须严格引用本诊所处于 ACTIVE + APPROVED 状态的 TCM_HERB 非空正式身份，强制校验关联的 sourceReleaseId、sourceRowId 与标准版本号；对空码、来源歧义或未配置中药目录的诊所坚决拒绝录入；严格执行诊所医学类型门禁，西医诊所或未知诊所类型禁止录入或启用中药方剂规则。\n3. 经典名方推荐与 Safety 规则会签启用（所有者必交）：基于中医辨证或诊断提供经典名方候选，支持药味加减换算；经典名方或方剂规则若启用为 L4 临床决策辅助，所有规则包必须由具备资质的临床医师与药师双人签署会签，方可发布入库生效；未经双人会签前保持未授权禁用，L4 规则会签另批，将规则包未授权状态与必交最终能力明确分开。",
       "target_roles": [
         "DOCTOR",
         "PHARMACIST"
@@ -507,7 +528,7 @@
         "services/integration/src/routes/knowledge-clinic-formulas.test.ts",
         "docs/adr/ADR-037-CLINIC-AUTHORED-FORMULA.md"
       ],
-      "known_gaps": "经典方剂知识库初步完成，但中医师自有方剂录入与规则包尚未完成现场医生会签，降级为 UNVERIFIED。",
+      "known_gaps": "自拟方录入、双状态轴、引用 ACTIVE+APPROVED TCM_HERB 正式身份、sourceReleaseId/sourceRowId 追溯、SOLO 知识参考审核发布例外（明确不是 L4）及临床医师药师双人规则会签另批契约已定义；西医与未知诊所门禁拦截及全链路联调待实机验证。",
       "blocking_rehearsal": true,
       "owner_agent": "knowledge-ai"
     },
@@ -1270,12 +1291,18 @@
         ".agents/work-items/evidence/ACI-0265-release-supply-chain-check.md",
         ".agents/work-items/evidence/ACI-0266-quality-gates-receipt.md"
       ],
-      "known_gaps": "历史依赖审计通过，但尚未在最终干净代码提交后重新执行全依赖审计与哈希封锁。",
+      "known_gaps": "历史依赖审计与合规策略测试通过，但尚未在最终干净代码提交后重新执行全依赖审计、不可变构建哈希封锁与发布镜像指纹核验。",
       "blocking_rehearsal": true,
       "owner_agent": "platform-ops",
-      "tested_subscope": "第三方依赖包安全扫描、锁定与不可变构建脚本自检（历史审计子范围，不包含最终生产干净镜像指纹核验）",
+      "tested_subscope": "历史第三方依赖包安全漏洞审计与 4 项供应链合规策略自检（基于 verify-release-supply-chain.mjs 与 pnpm audit；执行时间：2026-09-23T00:09:00+08:00，命令：corepack pnpm audit:dependencies && node infra/operations/pre-pilot-gates/verify-release-supply-chain.mjs，结果：PASS；不可变容器构建、最终镜像指纹核验与发布签名未在当前回执覆盖，保持 WITHHELD）",
       "execution_report_ref": "repo://.agents/work-items/evidence/ACI-0266-quality-gates-receipt.md",
-      "executed_object_ref": "repo://.agents/work-items/evidence/ACI-0265-release-supply-chain-check.md"
+      "executed_object_ref": "repo://infra/operations/pre-pilot-gates/verify-release-supply-chain.mjs",
+      "execution_details": {
+        "executed_at": "2026-09-23T00:09:00+08:00",
+        "command": "corepack pnpm audit:dependencies",
+        "result": "PASS (No known vulnerabilities found, supply chain gates passed)",
+        "uncovered": "不可变容器构建测试、最终镜像指纹核验与发布签名未在当前回执覆盖（IMAGE_DIGEST/SBOM 等保持 WITHHELD）"
+      }
     },
     {
       "item_id": "SCOPE-PLAT-03",
@@ -2130,7 +2157,7 @@
         "SCOPE-KNOW-02"
       ],
       "scope_disposition": "MAPPED_MANDATORY",
-      "notes": "诊所中药自拟方录入、经典名方加减与双人会签发布规范。"
+      "notes": "诊所自有方剂（自拟方）录入与知识参考审核发布规范（明确发布后仅作为本诊所内部知识参考，不是 L4 规则包；L4 智能推荐与双人规则会签另批；支持具备资质医师在 SOLO 模式下对自撰材料执行审核与发布的独立操作例外）。"
     },
     {
       "adr_id": "ADR-038",
@@ -2163,9 +2190,8 @@
       "conflict_id": "CONF-03",
       "title": "Section 13.1 凭单派生结论与独立验证报告冲突",
       "baseline_spec": "SECTION-13-1-PILOT-SIGN-OFF-PACK.md 汇总状态标注为 VERIFIED_PASS。",
-      "owner_proposal": "独立复核报告 VR-027817（针对 ACI-0278）结论为 CONDITIONAL_PASS / AWAITING_HUMAN_GATE，sourceVerification=UNVERIFIED，且 §13.1-03 保持 WITHHELD；签署包派生汇总与底层独立复核报告存在直接冲突。",
-      "current_resolution": "根据历史凭单与审计不可篡改铁律，禁止原地改写已签署的历史凭单与报告；必须在 G0-02 受控提案中发布独立的《§13.1 凭单勘误与对账记录》补充说明。",
-      "description": "公网端口开放情况为编制者陈述，未在当前提交树内独立验证；docs/15 现行跟踪文档仍载未开放公网历史记录；待后续网络测试回执提供独立证明。"
+      "owner_proposal": "独立复核草案报告 ACI-0278-VR-027817（系编制者转述、未在当前干净候选独立验证，待受控归档）结论为 CONDITIONAL_PASS / AWAITING_HUMAN_GATE，sourceVerification=UNVERIFIED，且 §13.1-03 保持 WITHHELD；签署包派生汇总与底层独立复核报告草案存在直接冲突。",
+      "current_resolution": "根据历史凭单与审计不可篡改铁律，禁止原地改写已签署的历史凭单与报告；必须在 G0-02 受控提案中发布独立的《§13.1 凭单勘误与对账记录》补充说明，待现场核验与受控归档。"
     },
     {
       "conflict_id": "CONF-04",
@@ -2178,7 +2204,7 @@
       "conflict_id": "CONF-05",
       "title": "合成测试主机缺少 PLATFORM_ADMIN 初始化账号及凭据托管",
       "baseline_spec": "平台管理、租户开通与 ASR/LLM 密钥托管必须由授权的 PLATFORM_ADMIN 完成。",
-      "owner_proposal": "docs/15 在 2026-09-26 记录公网 80/443 已通过反向代理打开，但当前测试环境缺少受控 PLATFORM_ADMIN 初始化账号及生产安全凭据托管机制。",
+      "owner_proposal": "历史部署记录曾提及公网 80/443 反代配置（系编制者陈述，未在当前干净候选独立验证，待现场核验与受控归档），当前测试环境缺少受控 PLATFORM_ADMIN 初始化账号及生产安全凭据托管机制。",
       "current_resolution": "账本将 SCOPE-IAM-02 标记阻断演练，必须在 G1-01 阶段完成平台管理员账号与 OIDC/MFA 的实机装配。"
     },
     {
@@ -2251,5 +2277,5 @@
       "attribution_decision": "属于 ACI-0278 验收闭环与前序草案产物。保留为历史证据链，严禁删除或覆写。"
     }
   ],
-  "last_updated_at": "2026-09-27T09:50:00+08:00"
+  "last_updated_at": "2026-09-27T10:15:00+08:00"
 }

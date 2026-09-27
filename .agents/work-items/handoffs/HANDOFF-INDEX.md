@@ -9,7 +9,7 @@
 
 ## 当前未关闭 WorkItem
 
-| ACI-0280 | AWAITING_VALIDATION | antigravity@host 完成 R6 终版返修：依据 VR-028005 彻底闭环 6 组范围/证据/契约问题；SCOPE-OPS-01 严格对齐 ADR-020 现行 5 类 OPEN 就诊桶（WAITING_INTAKE/NOTE_UNSIGNED/RX_UNSIGNED/CHARGE_PENDING/DISPENSE_PENDING）；DISP-08/09 完整保留父版收货校验与照片置信度/隐私清理治理并叠加进货双入口故障矩阵；SAFE-03 保留 L4 证据与四种处置审计并叠加途径/频次/疗程规则；KNOW-02 明确医师药师双人会签与自拟方双状态轴（review_status/status）；3 项保留 TESTED 显式绑定已测子范围与回执对象；MD 9 处未跟踪断链彻底清除（173 链接 100% 有效）；人审版同步 CONF-06 与 R1 历史纠偏；哈希链闭合，冻结新 Git 候选待非编制者独立复核；GO_LIVE_WITHHELD、GL-OBS-5DAY 有效。 |
+| ACI-0280 | AWAITING_VALIDATION | antigravity@host 完成 R7 终版返修：针对 VR-028006 4组问题一次性完成 TESTED 已测子范围/回执与未覆盖项边界界定、自拟方知识参考（非L4）与双人规则会签分开登记、公网开放与未固化依据逐处限定为编制者陈述、人审版同步关键子验收与 CONF-06 正确插入；待非编制者执行第七轮独立复核；GO_LIVE_WITHHELD、GL-OBS-5DAY有效。 |
 | ACI-0279 | ACCEPTED | VR-027902（cursor@host）对 exact SHA `4debdb0e` CONDITIONAL_PASS；项目所有者最终验收（AP-027901）；候选 4debdb0e 合入本地 main。§13.1-02 现场手签原件留存待办，试点保持 GO_LIVE_WITHHELD。 |
 | ACI-0278 | ACCEPTED | VR-027815 / AP-027801 仍验收已合入的 b1efd2e。未合入候选 5739a79c 的 VR-027816 为 CONDITIONAL_PASS。23:25 只读回读确认清单内镜像身份和四个文件哈希；/app/dist 另有 998 个覆盖路径未证明来源。§13.1-03 维持 UNVERIFIED_REAL_INTEGRATION / WITHHELD，真实试点保持 GO_LIVE_WITHHELD。 |
 | ACI-0277 | ACCEPTED | VR-027704 独立复核 PASS（状态逐项对齐，docs/26 与 SECTION-13-1 一致）；项目所有者正式下达最终验收（AP-027701）。真实试点保持 GO_LIVE_WITHHELD。 |

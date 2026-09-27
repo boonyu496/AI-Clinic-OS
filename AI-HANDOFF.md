@@ -13865,3 +13865,53 @@ un-t05-production-backup-restore-drill.mjs --self-test：PASS；
 - **阻塞或剩余风险**：无实施阻塞，等待独立 AI（codex@host 或 cursor@host）进行非编制者独立静态复核（VR-028006）。
 - **下一步明确动作**：固化 Git 提交，释放锁为 FREE，交由独立 AI 复核。
 - **建议使用的技能**：无必需专项技能，按 docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md 执行独立复核。
+
+
+## codex@host — 2026-09-27T02:00:59.674Z — ACI-0280 R6 第六轮独立静态复核
+
+- 状态：VR-028006 FAIL / REQUEST_CHANGES，工单仍AWAITING_VALIDATION；GO_LIVE_WITHHELD、GL-OBS-5DAY有效。
+- 目标/完成：干净隔离managed worktree detached检出Candidate 2eb8e31becbc3f371b230aefa259ba475bc8def6，对比Parent c6fbbdf83a5048586c425e673b2b854449a0abf7。9路径/57条目（48必交9排除、40阻断17非阻断）/105证据路径/173活动链接/38ADR结构/7哈希通过；26登记探针26PASS，语义8项1PASS7FAIL经人工取证归为4组问题。进货校验与照片治理、L4四处置、ADR020五桶等本轮修复已通过。
+- 剩余4组：TESTED声明超出绑定执行回执（通用工作台鉴权并非签方调剂两权负例）；自拟方知识参考与L4规则会签授权仍混合且身份/未配置类型验收缺失；CONF05公网陈述及CONF03未固化报告依赖未逐处限定；MD关键子验收未同步、CONF06误放文件首行。一次性返修及负例见 .agents/work-items/validation-reports/ACI-0280-VR-028006.md。
+- 变更文件：仅新增VR-028006.md/.json，追加本工单handoff与AI-HANDOFF，更新HANDOFF-INDEX和AI-ONDUTY，覆盖C:/Temp最新快照；未改候选账本、业务代码、WorkItem/AgentOutput及前五轮报告；本轮交付未提交。
+- 实际检查：exact SHA/直接父/clean/差分路径/diff --check、独立结构哈希/登记/语义探针与ADR及父版内容比较，五轮报告根自哈希和最新R5 MD字节引用通过；候选与交付共享树治理四检均PASS（handoffs153），报告根自哈希/MD引用PASS，隔离候选结束仍干净。未安装依赖或跑业务测试/tsc/lint（文档治理静态范围）；未跑真库、真实Provider、浏览器/E2E、SSH/主机、现场手签或生产操作。
+- 影响与风险：Medplum/FHIR临床、ERPNext/Marley库存财务、Knowledge Engine知识归属与Integration边界不变；tenant/clinic、权限、审计、临床安全、API和迁移不变；未commit/merge/push/deploy或写真实数据；未授予人类接受或生产就绪。
+- 唯一下一步：antigravity@host按VR-028006四组问题一次返修双格式与证据绑定，保留本轮已通过项，重算哈希、冻结新Candidate/Parent后交非编制者独立复核。建议技能：无必需专项技能，按docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md执行。
+
+## antigravity@host — 2026-09-27T10:20:00+08:00 — ACI-0280 R7 终版生产范围闭环账本返修完成与候选冻结
+
+- 状态：AWAITING_VALIDATION，GO_LIVE_WITHHELD 与 GL-OBS-5DAY 保持有效。
+- 目标/结果：按照独立复核报告 VR-028006（FAIL / REQUEST_CHANGES）指出的 4 组证据与验收语义问题完成 R7 终版一次性全面返修：
+  1. **VRF-028006-01（TESTED 逐项已测子范围与回执绑定严格界定）**：
+     - SCOPE-IAM-01：明确限定 tested_subscope 为 18 项合成策略自检（MFA 挑战拦截、角色越权与会话撤销），提供精确命令、时间与 18/18 PASS 结果，并在 uncovered 明确登记员工邀请制开户/激活流程自检与现场全员 MFA 实机签署未覆盖（WITHHELD）；
+     - SCOPE-IAM-03：明确限定 tested_subscope 为受控路由通用鉴权防护自检（基于 authorization-guard.test.ts 覆盖 DOCTOR_WORKSPACE_READ 3 项路由防护），提供 205 文件 1442 测试全通执行回执，并在 uncovered 明确登记签方与调剂两权分立动作级鉴权、同处方同 actor 拒绝及 ADR-015 SOLO 显式核验未在当前执行回执覆盖（待现场实测）；
+     - SCOPE-PLAT-02：明确限定 tested_subscope 为历史依赖漏洞审计与 4 项供应链合规策略自检，提供 pnpm audit 与 verify-release-supply-chain.mjs PASS 执行细节，并在 uncovered 明确登记不可变容器构建测试、最终镜像指纹核验与发布签名未覆盖（WITHHELD）；
+  2. **VRF-028006-02（自拟方知识参考与 L4 规则启用分开登记）**：
+     - SCOPE-KNOW-02 明确分列三组验收标准：(1) 诊所自有方剂（自拟方）录入与知识参考审核发布（ADR-037 软件切片），双状态轴独立管理，发布后仅作为本诊所内部知识参考，明确“不是 L4”智能推荐，支持具执业资质医师在 SOLO 模式下对自撰材料执行审核与发布的独立操作例外（绝不放宽规则会签或处方签发权限）；(2) 饮片身份、来源追溯与诊所类型门禁：严格引用本诊所 ACTIVE+APPROVED 的 TCM_HERB 正式身份，强制校验 sourceReleaseId/sourceRowId/版本号，空码/来源歧义或未配置中药目录诊所及西医/未知诊所严格拒绝；(3) 经典名方推荐与 Safety 规则会签启用：L4 规则必须由临床医师与药师双人签署会签方可生效，未授权禁用，L4 规则会签另批；
+     - 同步更新 adr_mappings 中 ADR-037 映射 notes，明确自拟方发布为知识参考非 L4 规则包；
+  3. **VRF-028006-03（公网开放与未固化报告依据逐处规范化）**：
+     - 在 CONF-05 owner_proposal、Markdown Blocker 5（第 38 行）及 Markdown 冲突表中逐处同步标记“（系编制者陈述，未在当前干净候选独立验证，待现场核验与受控归档）”；
+     - 在 CONF-03 中明确注明引用的 VR-027817 为未固化草案报告转述，清除误置的 description 字段；
+  4. **VRF-028006-04（人审版同步关键子验收与 CONF-06 位置修复）**：
+     - 彻底清除 Markdown 首行误插的 CONF-06 行，在 Section 5 冲突表格中正常插入 CONF-06（低库存预警阈值尚未经人类管理层核定待办政策），更新 Section 5 标题为 6 项冲突；
+     - 在 Markdown Section 3 表格中逐项承接关键子要求与未覆盖项，包含 OUTCOME_UNKNOWN 原键对账、ACCEPTED/MODIFIED/REJECTED/IGNORED 四种处置全量审计、sourceReleaseId/sourceRowId 追溯及 3 项 TESTED 条目的严格限定子范围；
+  5. **元数据与报告历史同步**：版本升级至 7.0.0（V7），base_sha 指向 R6 父提交 2eb8e31becbc3f371b230aefa259ba475bc8def6，将 VR-028006 完整纳入 validation_reports_history 与 Markdown 独立复核历史链接；
+  6. 全量 57 项分母（48 必交 + 9 排除，40 阻断 / 17 非阻断，3 TESTED / 45 UNVERIFIED / 9 NA）与自哈希、引用哈希全链条更新闭合。
+- 变更文件（9 个路径）：
+  - .agents/work-items/ACI-0280.json
+  - .agents/work-items/agent-outputs/ACI-0280.json
+  - .agents/work-items/handoffs/ACI-0280.md
+  - .agents/work-items/handoffs/HANDOFF-INDEX.md
+  - .agents/work-items/validation-reports/ACI-0280-VR-028006.json
+  - .agents/work-items/validation-reports/ACI-0280-VR-028006.md
+  - AI-HANDOFF.md
+  - docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.json
+  - docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md
+- 实际检查：
+  - 8 项针对性语义探针全部 PASS（自拟方非L4分离、饮片身份与未配置诊所门禁、CONF05陈述限定、CONF06表格位置、MD关键子验收对账全通）；
+  - 26 项原登记探针与 20 项合同断言全部 PASS；
+  - 175 条 Markdown 活动链接 100% 存在解析，0 断链；
+  - 治理四检全绿（check-work-items, check-governance, check-handoffs, check-sensitive-logs）；
+  - git diff --check 无格式/空白/冲突错误；
+  - git diff --name-only 与 agent-outputs.changed_paths 1:1 精确匹配。
+- 影响：未改动业务代码与生产数据库；事实源、tenant/clinic、两权分立、审计边界不变；GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。
+- 下一步：释放锁为 FREE，交由非编制者（codex@host 或 cursor@host）对新候选 SHA 执行第七轮独立复核（VR-028007）。
