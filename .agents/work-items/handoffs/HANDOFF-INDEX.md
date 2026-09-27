@@ -9,7 +9,7 @@
 
 ## 当前未关闭 WorkItem
 
-| ACI-0280 | AWAITING_VALIDATION | antigravity@host 完成 R5 终版返修：依据 VR-028004 全量闭环 6 组范围/评级/契约问题；SCOPE-DISP-04 确立货位管理必交且为演练阻断项（blocking_rehearsal: true，药品位置选填）；实事求是降级 30 项证据至 UNVERIFIED（TESTED: 3 / UNVERIFIED: 45 / NA: 9）；ADR-020 严格对齐 5 类 OPEN 结转且随访当日展示；补齐盘点调整单、近效期提醒、低库存待裁决登记（CONF-06）、途径频次疗程确定性规则、自有方生命周期与西医门禁、进货双入口调剂闭环及超时对账；清除全部未跟踪 Markdown 坏链；重算 57 项分母与哈希链，冻结新 Git 候选待非编制者独立复核；GO_LIVE_WITHHELD、GL-OBS-5DAY 有效。 |
+| ACI-0280 | AWAITING_VALIDATION | antigravity@host 完成 R6 终版返修：依据 VR-028005 彻底闭环 6 组范围/证据/契约问题；SCOPE-OPS-01 严格对齐 ADR-020 现行 5 类 OPEN 就诊桶（WAITING_INTAKE/NOTE_UNSIGNED/RX_UNSIGNED/CHARGE_PENDING/DISPENSE_PENDING）；DISP-08/09 完整保留父版收货校验与照片置信度/隐私清理治理并叠加进货双入口故障矩阵；SAFE-03 保留 L4 证据与四种处置审计并叠加途径/频次/疗程规则；KNOW-02 明确医师药师双人会签与自拟方双状态轴（review_status/status）；3 项保留 TESTED 显式绑定已测子范围与回执对象；MD 9 处未跟踪断链彻底清除（173 链接 100% 有效）；人审版同步 CONF-06 与 R1 历史纠偏；哈希链闭合，冻结新 Git 候选待非编制者独立复核；GO_LIVE_WITHHELD、GL-OBS-5DAY 有效。 |
 | ACI-0279 | ACCEPTED | VR-027902（cursor@host）对 exact SHA `4debdb0e` CONDITIONAL_PASS；项目所有者最终验收（AP-027901）；候选 4debdb0e 合入本地 main。§13.1-02 现场手签原件留存待办，试点保持 GO_LIVE_WITHHELD。 |
 | ACI-0278 | ACCEPTED | VR-027815 / AP-027801 仍验收已合入的 b1efd2e。未合入候选 5739a79c 的 VR-027816 为 CONDITIONAL_PASS。23:25 只读回读确认清单内镜像身份和四个文件哈希；/app/dist 另有 998 个覆盖路径未证明来源。§13.1-03 维持 UNVERIFIED_REAL_INTEGRATION / WITHHELD，真实试点保持 GO_LIVE_WITHHELD。 |
 | ACI-0277 | ACCEPTED | VR-027704 独立复核 PASS（状态逐项对齐，docs/26 与 SECTION-13-1 一致）；项目所有者正式下达最终验收（AP-027701）。真实试点保持 GO_LIVE_WITHHELD。 |

@@ -18,14 +18,14 @@
     "clinic_id": "GLOBAL"
   },
   "claim_status": "IMPLEMENTED_CANDIDATE",
-  "summary": "依据独立复核 VR-028004（FAIL / REQUEST_CHANGES，codex@host 出具）完成 R5 终版全面返修：在 SCOPE-DISP-04 确立货位管理必交且为演练阻断项（blocking_rehearsal: true，药品位置选填）；实事求是降级 30 项证据至 UNVERIFIED（TESTED: 3 / UNVERIFIED: 45 / NA: 9，FIELD_VERIFIED: 0）；ADR-020 严格对齐 5 类 OPEN 结转且随访当日展示（无跨日）；在 DISP-04 显式承接定期盘点（Stock Reconciliation）差异调整单过账与近效期只读提醒；在冲突表增加 CONF-06 登记低库存预警阈值待办；在 SAFE-03 显式写入途径、频次、疗程确定性规则检查与阻断；在 KNOW-02 显式承接自有方剂录入与审核生命周期及西医门禁；在 DISP-08/09 补齐表格/拍照进货双入口调剂闭环及超时对账防重；消除全部未跟踪资产断链；全量枚举重算 57 项分母（48 必交 + 9 排除，40 阻断 / 17 非阻断），ADR 100% 映射；保持 AWAITING_VALIDATION 与上线门禁有效。",
+  "summary": "依据独立复核 VR-028005（FAIL / REQUEST_CHANGES，codex@host 出具）完成 R6 终版全面返修：在 SCOPE-OPS-01 严格使用 ADR-020 现行 5 类 OPEN 状态就诊进度桶（WAITING_INTAKE、NOTE_UNSIGNED、RX_UNSIGNED、CHARGE_PENDING、DISPENSE_PENDING），彻底移除未定义的名称；在 SCOPE-DISP-08/09 完整保留父版采购收货、品名/规格/批号/效期/数量/单价校验与照片识别置信度保留、隐私与暂存自动清理要求，并叠加进货两入口有/无位置闭环与 OUTCOME_UNKNOWN 原键对账故障矩阵；在 SCOPE-SAFE-03 完整保留 L4 循证依据快照、未确诊弃答与 ACCEPTED/MODIFIED/REJECTED/IGNORED 四种处置全量审计，并叠加途径/频次/疗程确定性规则检查；在 SCOPE-KNOW-02 明确医师与药师双人签署会签，落实 ADR-037 自拟方 review_status=DRAFT 与 status=STAGED 双状态轴生命周期及西医门禁；为 3 条保留 TESTED（IAM-01、IAM-03、PLAT-02）绑定逐项已测子范围与回执对象，纠正 IAM-01 误称；彻底清除 Markdown 账本 9 处未跟踪资产断链；在人审版同步 CONF-06 低库存待办冲突与运行时陈述注记；纠正 R1 历史阻断数为 9；重算全量哈希链并保持 AWAITING_VALIDATION 与上线门禁有效。",
   "changed_paths": [
     ".agents/work-items/ACI-0280.json",
     ".agents/work-items/agent-outputs/ACI-0280.json",
     ".agents/work-items/handoffs/ACI-0280.md",
     ".agents/work-items/handoffs/HANDOFF-INDEX.md",
-    ".agents/work-items/validation-reports/ACI-0280-VR-028004.json",
-    ".agents/work-items/validation-reports/ACI-0280-VR-028004.md",
+    ".agents/work-items/validation-reports/ACI-0280-VR-028005.json",
+    ".agents/work-items/validation-reports/ACI-0280-VR-028005.md",
     "AI-HANDOFF.md",
     "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.json",
     "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md"
@@ -34,15 +34,15 @@
     {
       "kind": "document",
       "uri": "repo://docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.json",
-      "integrity_sha256": "5c1f829a0fca0b0d37e6369460e38a1f90601fd1b1fe837b905ce3dc3dba2338",
+      "integrity_sha256": "0ef35865f0f5e41e5e8b5653a39ad1f16b74d2428eec6e1b7149abb1e939a92c",
       "classification": "NO_PATIENT_DATA"
     },
     {
       "kind": "document",
       "uri": "repo://docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md",
-      "integrity_sha256": "f1327afe1fb43d50fc483b2014a404638ebd220c592deb2003fbbd6517cea885",
+      "integrity_sha256": "827acaf83e85dbecfeb24fb2132a0d1fc27c1224bd3973bc5c10323a06333383",
       "classification": "NO_PATIENT_DATA"
     }
   ],
-  "integrity_sha256": "b153de76d9bc94a66b38d92584c6ca3bb8a2bc3080e67b59b58d90aa832bab6a"
+  "integrity_sha256": "5e76d8947590a662a8fb4860272d7086b5b5a3dcc4bf1d054b269d8a8e454b2e"
 }

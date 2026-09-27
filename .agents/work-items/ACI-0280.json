@@ -35,6 +35,8 @@
     ".agents/work-items/validation-reports/ACI-0280-VR-028003.md",
     ".agents/work-items/validation-reports/ACI-0280-VR-028004.json",
     ".agents/work-items/validation-reports/ACI-0280-VR-028004.md",
+    ".agents/work-items/validation-reports/ACI-0280-VR-028005.json",
+    ".agents/work-items/validation-reports/ACI-0280-VR-028005.md",
     "AI-HANDOFF.md",
     "AI-ONDUTY.md",
     "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.json",
@@ -67,7 +69,7 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0280.json",
-    "integrity_sha256": "05b8c2aeae16262b279e4e680d49950e07d29912e124e389160310213a23d78c"
+    "integrity_sha256": "76df964436dc9d1e427770aca9aab5d9975ec2aaa7490bee4f39e09322fb97da"
   },
-  "integrity_sha256": "add2f6650aa9af64c29b1ebd747a1cbee2d497bdf0a4fc73625769bbc41918de"
+  "integrity_sha256": "cf40b7e70ad4c45c7bcc7fb4eee42e6e34ea066b238fb0858ca1516dc72d9908"
 }

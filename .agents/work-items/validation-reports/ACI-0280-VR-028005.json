@@ -1,0 +1,104 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-028005",
+  "work_item_id": "ACI-0280",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "validation_mode": "STATIC_GOVERNANCE",
+  "commit_or_tree_ref": "c6fbbdf83a5048586c425e673b2b854449a0abf7",
+  "commands": [
+    "git exact Candidate/Parent/clean/diff --check/changed_paths",
+    "node reviewer structural/hash/path probe",
+    "node reviewer R5 contract-registration checks",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs"
+  ],
+  "results": [
+    {
+      "command": "git exact Candidate/Parent/clean/diff --check/changed_paths",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028005.md",
+        "integrity_sha256": "a6817dccbf6d89812b3d3a3107a87170c4ea2921ba3e894468b6d35097c81ca1"
+      }
+    },
+    {
+      "command": "node reviewer structural/hash/path probe",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028005.md",
+        "integrity_sha256": "a6817dccbf6d89812b3d3a3107a87170c4ea2921ba3e894468b6d35097c81ca1"
+      }
+    },
+    {
+      "command": "node reviewer R5 contract-registration checks",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028005.md",
+        "integrity_sha256": "a6817dccbf6d89812b3d3a3107a87170c4ea2921ba3e894468b6d35097c81ca1"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028005.md",
+        "integrity_sha256": "a6817dccbf6d89812b3d3a3107a87170c4ea2921ba3e894468b6d35097c81ca1"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028005.md",
+        "integrity_sha256": "a6817dccbf6d89812b3d3a3107a87170c4ea2921ba3e894468b6d35097c81ca1"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028005.md",
+        "integrity_sha256": "a6817dccbf6d89812b3d3a3107a87170c4ea2921ba3e894468b6d35097c81ca1"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-sensitive-logs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028005.md",
+        "integrity_sha256": "a6817dccbf6d89812b3d3a3107a87170c4ea2921ba3e894468b6d35097c81ca1"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate c6fbbdf83a5048586c425e673b2b854449a0abf7 Parent 44cb9740c5e0f15ce5a17dfadcea084cc9cc2b74 detached clean;9 paths",
+    "57/48/9;40/17;3TESTED/45UNVERIFIED/9NA;105paths;182links;38ADR;7hashes",
+    "R4 six-group recurrence and R5 safety/intake/followup requirements compared to Parent",
+    "26 static contract checks 15PASS/11FAIL;6 blocking finding groups",
+    "Independent candidate governance four checks PASS;latest prior report byte hash verified"
+  ],
+  "unverified_items": [
+    "业务运行测试/tsc/lint未跑：纯文档治理候选、本轮授权为静态复核",
+    "真库/真实平台/供应商/主机/浏览器/E2E/现场/签署原件/生产就绪未验证",
+    "3保留TESTED没有完整逐项执行子范围/对象绑定，策略自检不等于邀请/TOTP E2E",
+    "9活动链接及关键可变材料引用未闭合；原始公网/账号状态未核验",
+    "GO_LIVE_WITHHELD、GL-OBS-5DAY有效，无owner acceptance或G0-02/G1放行"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0280-VR-028005.md",
+      "integrity_sha256": "a6817dccbf6d89812b3d3a3107a87170c4ea2921ba3e894468b6d35097c81ca1"
+    }
+  ],
+  "integrity_sha256": "ba4aa5a2fcbe08b4a5e35a8dea687f2bd7b918f126057c0e7a4dc2d370c922c6"
+}
