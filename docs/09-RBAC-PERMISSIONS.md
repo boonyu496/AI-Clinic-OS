@@ -167,3 +167,7 @@ ACI-0224 / ADR-033 增加平台运营动作：
 - `PLATFORM_ADMIN`、AI、跨范围、失效 membership 与调用方自报 role/scope 默认拒绝。创建时还必须重读 Encounter 并确认其 Patient 与请求一致。
 - 随访权限不授予诊断、病历确认、签方、收费、发药或患者消息权限；SOLO 复合角色仍需执行独立显式动作。
 - ACI-0183 今日任务板待随访桶复用既有 `TODAY_BOARD_READ`，不另开随访写权限；读取叠加不得调用 `FOLLOW_UP_LIST` 写审计以免拖垮整板。正式随访读写仍走 `/v1/follow-ups` 与 `FOLLOW_UP_*`。
+
+## ACI-0283 平台身份自身 MFA（候选返修）
+
+`MFA_TOTP_MANAGE` 包含 `PLATFORM_ADMIN` 的自身设置与确认；目标身份由已验证 principal.id 决定，仍须精确 tenant/clinic membership。不得按调用者指定的身份管理他人 MFA，不授予临床访问或资格。TOTP 加密、确认、会话强制验证与审计失败关闭保持原合同。此角色遗漏修复的本地测试不等于云端实测或最终验收。

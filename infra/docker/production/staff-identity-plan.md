@@ -91,3 +91,9 @@ D-01：1 名医生 + 可选 1 名护士；SOLO 时医生可兼任管理员，但
 本次测试使用本机隔离 PostgreSQL 16 数据库、真实 HTTPS/JWKS 和临时 RSA 签名合成 IdP。Compose 重启通过测试适配器模拟，不能宣称真实 Dex/PKCE/TOTP、真实容器恢复、Provider/KMS 或浏览器 E2E 已验证。独立复核须沿用 VR-028306/028307 的 R6-F01～F05 固定矩阵，依据原始证据决定关闭状态；实施方不签独立 PASS，AP-028301 仍待独立通过后交所有者。
 
 本机合成事务验证器位于 `infra/operations/pre-pilot-gates/test-platform-admin-bootstrap.py`，参数 `--workspace <候选树> --postgres-root <隔离PG目录>`。它要求该目录内 `runtime/usr/lib/postgresql/16/bin`、仅本地 Unix socket 的 `socket`（55438）及专属测试角色 `clinic_int`；只在专属测试实例执行，创建/删除自己的合成数据库。验证器不负责启动或安装数据库，不接触云主机或真实身份数据。按 `docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md` 区分单测、真实数据库、模拟容器和实机证据。
+
+### 5.4 平台管理员自身 MFA（AP-028301-E02）
+
+`PLATFORM_ADMIN` 可通过既有 `/v1/staff-identity/mfa/totp/setup` 与 `/confirm` 为**自身**绑定/确认 TOTP；`MFA_TOTP_MANAGE` 使用已验证 principal 的 ID 和确切 membership scope，保留原授权、加密和审计检查，不接受调用者指定他人身份。本次补齐该角色在权限目录中的遗漏，API/数据库模型不变，不添加临床资格或临床动作权限。
+
+同一平台身份、同一 scope 的 MFA 设置、确认、缺码/错码拒绝与正确码会话须作为一条证据链。医生 MFA 通过只证明医生链路。审计失败须失败关闭，跨 scope 仍禁止。代码/路由自测不能替代云端实测或独立复核；部署与 MFA 登记须按独立受控授权执行。

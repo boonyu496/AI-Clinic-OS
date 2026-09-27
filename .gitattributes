@@ -6,3 +6,10 @@
 # Immutable round-seven report originals retain their exact archived bytes.
 .agents/work-items/evidence/ACI-0283-VR-028307/** -whitespace -text
 .agents/work-items/validation-reports/ACI-0283-VR-028307.* -text
+
+# AP follow-up archival snapshots must retain original evidence bytes.
+.agents/work-items/evidence/ACI-0283-VR-028308/** -whitespace -text
+.agents/work-items/evidence/ACI-0283-VR-028309/** -whitespace -text
+.agents/work-items/evidence/ACI-0283-live-assembly/** -whitespace -text
+.agents/work-items/validation-reports/ACI-0283-VR-02830[89].* -whitespace -text
+.agents/work-items/approvals/ACI-0283-owner-final-acceptance.* -whitespace -text

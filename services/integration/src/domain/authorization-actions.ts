@@ -534,7 +534,7 @@ export const authorizationActionCatalog: Record<
   },
   [authorizationActionIds.MFA_TOTP_MANAGE]: {
     resourceKind: "STAFF_IDENTITY",
-    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN", "PLATFORM_ADMIN"],
     requiredQualification: null,
   },
   [authorizationActionIds.STAFF_SESSION_CREATE]: {

@@ -72,7 +72,8 @@
     "AI-HANDOFF.md",
     "package.json",
     "AGENTS.md",
-    "docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md"
+    "docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md",
+    "docs/09-RBAC-PERMISSIONS.md"
   ],
   "forbidden_actions": [
     "禁止在代码、工单或测试中硬编码真实口令、API Key 或私钥",
@@ -103,5 +104,5 @@
     "通过全部治理四检"
   ],
   "fallback": "Revert to previous dry-run script state, retain stop-no-write default and notify project owner.",
-  "integrity_sha256": "53e68648206b6355b0880a97a7443f97608d3476db9d1d24380f50fe3ff42730"
+  "integrity_sha256": "fc5068ed02dd83ccafc81249c5d61d12a9e1e7a02385d486398bff7a3140dd1f"
 }

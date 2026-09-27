@@ -33,31 +33,27 @@
   "evidence": [
     {
       "kind": "test",
-      "uri": "repo://.agents/work-items/evidence/ACI-0283-codex-root-repair/integration-results.json",
-      "integrity_sha256": "644db86155ac56fc65ddc2ddce8f215e9ea86ed388601e280b75a86f92552731",
-      "classification": "NO_PATIENT_DATA",
-      "note": "25 real PostgreSQL transactions + TLS/JWKS signatures; Compose simulated"
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-AP-remediation/baseline-red.json",
+      "integrity_sha256": "a4cd46f8cae67ac4f77124803129faca0554c55f4ef3b435361ac160dfcd07e3",
+      "classification": "NO_PATIENT_DATA"
     },
     {
       "kind": "test",
-      "uri": "repo://.agents/work-items/evidence/ACI-0283-codex-root-repair/code-check-results.json",
-      "integrity_sha256": "7c5174ff2e1b26c9aa44b32859d4236365d12d91759a41ee6de53dec51223428",
-      "classification": "NO_PATIENT_DATA",
-      "note": "14 self-checks; 103 regressions; typecheck/build/lint/format/bash syntax"
-    },
-    {
-      "kind": "decision",
-      "uri": "repo://.agents/work-items/evidence/ACI-0283-codex-root-repair/role-change.json",
-      "integrity_sha256": "0dc25bb45433781070ae8d3d35ffe41930ea8eeb92c1d56d9567c70992134572",
-      "classification": "NO_PATIENT_DATA",
-      "note": "Current owner request switches implementer; no final approval"
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-AP-remediation/checks.json",
+      "integrity_sha256": "6441ebc882028fe4b072850cf20db03ad9957dd2a6b742ed441150c82d63962c",
+      "classification": "NO_PATIENT_DATA"
     },
     {
       "kind": "audit",
-      "uri": "repo://.agents/work-items/evidence/ACI-0283-codex-root-repair/implementation-report.md",
-      "integrity_sha256": "ea779f8bdcb0814b19965862f32892b8bfc49a5cbf6a309649d4e2a917f09b23",
-      "classification": "NO_PATIENT_DATA",
-      "note": "Stable matrix root causes, evidence levels, unverified runtime and required independent review"
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-AP-remediation/remediation-status.json",
+      "integrity_sha256": "2c0338bd20367dd84877928476ba398671a9cad790ffec4778ff60010736a17d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "audit",
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-AP-remediation/repair-report.md",
+      "integrity_sha256": "3502969c8ddada31cc96a3af6488d3fcdbf32b223e091d2a34c5d8dd5489538c",
+      "classification": "NO_PATIENT_DATA"
     }
   ],
   "approval_plan": {
@@ -76,54 +72,36 @@
     ]
   },
   "claim_status": "IMPLEMENTED_CANDIDATE",
-  "summary": "所有者明确要求 codex@host 直接返修。按 VR-028307 的固定 R6-F01～F05 矩阵保留历史原件及碰撞闭环；R6-F02复用现有OIDC签名/issuer/audience/时效验证并绑定signed email/sub，拒绝自报proof与测试绕过；R6-F03持久0600 journal、稳定操作UUID、真实数据库审计回执、结果不明保留材料、恢复失败可原键继续恢复；R6-F05仅初始化新专属身份，现有身份在修改IdP前拒绝，保留版本/会话并用事务/advisory lock保护。实施自检25/25真实PostgreSQL+TLS签名合成IdP场景、14/14原自检、103/103回归，tsc/build/ESLint/Prettier/bash-n通过。Compose恢复为模拟；真实Dex/PKCE/TOTP/Provider/KMS/浏览器未验证。不是独立PASS，不进入AP-028301，GO_LIVE_WITHHELD/GL-OBS-5DAY保持。",
+  "summary": "AP-028301 E01-E03 PARTIAL返修：归档原报告/审批，新增一致状态补充；发现并修复PLATFORM_ADMIN自身MFA权限遗漏，新反例原候选403，修复后1466通过/36跳过/0失败，scope与审计失败关闭仍有效。真实云端同平台身份MFA及原操作恢复未执行，提供限定隔离资源取证计划；不宣称独立PASS，不合并、不部署。",
   "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/authorization-actions.ts",
+      "integrity_sha256": "64b7225db02f3167ae0035e73753325733fc145e28152acf8b9e907c70f07bfe",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/routes/staff-identity.test.ts",
+      "integrity_sha256": "469d5fa4931247247f585a129cac4c3b853b49bb8aba8a2c67053efab298269e",
+      "classification": "NO_PATIENT_DATA"
+    },
     {
       "kind": "spec",
       "uri": "repo://infra/docker/production/staff-identity-plan.md",
-      "integrity_sha256": "3a3044e1708bf01c4b30adf16ff542403ec1e78124d44bf4af044e5b5f62053d",
+      "integrity_sha256": "37d72d903c5066ebcbdc2eef4c096baa0a55c92d989b71c10e8ad597cda5b73f",
       "classification": "NO_PATIENT_DATA"
     },
     {
-      "kind": "code",
-      "uri": "repo://infra/docker/production/provision-platform-admin.sh",
-      "integrity_sha256": "cc2f21510689293b15bccf16164f444066d0146695e76114b96776d4beeb95ba",
+      "kind": "spec",
+      "uri": "repo://docs/09-RBAC-PERMISSIONS.md",
+      "integrity_sha256": "1254d5518797765e051258ef5f3df1fe890feaa367c123fae9d10efadbefde81",
       "classification": "NO_PATIENT_DATA"
     },
     {
-      "kind": "test",
-      "uri": "repo://infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs",
-      "integrity_sha256": "0bdf98a7b1d265d89c34499e616e2c855c9e293c039ed7699a277f92398573c6",
-      "classification": "NO_PATIENT_DATA"
-    },
-    {
-      "kind": "audit",
-      "uri": "repo://.agents/work-items/evidence/ACI-0283-platform-admin-custody-audit.md",
-      "integrity_sha256": "38cc85004060a8d51d8e5cf7d77d104c8a2981cbd7f7e88c11b637c36f7d9636",
-      "classification": "NO_PATIENT_DATA"
-    },
-    {
-      "kind": "code",
-      "uri": "repo://infra/docker/production/platform-admin-operation.py",
-      "integrity_sha256": "1af2759499ae026093a29628f3c9bc39238bc9b6bab6ece3cecdc98048996b4c",
-      "classification": "NO_PATIENT_DATA"
-    },
-    {
-      "kind": "code",
-      "uri": "repo://services/integration/src/adapters/oidc/platform-admin-bootstrap-proof.ts",
-      "integrity_sha256": "8f4c7483897823161cb5d6d273ff04a4ac50d40893116540ed15a58022715036",
-      "classification": "NO_PATIENT_DATA"
-    },
-    {
-      "kind": "test",
-      "uri": "repo://services/integration/src/adapters/oidc/platform-admin-bootstrap-proof.test.ts",
-      "integrity_sha256": "538be306e35fb845d7595a86dd3eaa2a002f732fcc4af0b4e7b40d1dc625bcd1",
-      "classification": "NO_PATIENT_DATA"
-    },
-    {
-      "kind": "test",
-      "uri": "repo://infra/operations/pre-pilot-gates/test-platform-admin-bootstrap.py",
-      "integrity_sha256": "497a7b5c7ad4f68a4b167d94e79d4147c34fab4e29f018c53055a3f311c88aad",
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-AP-remediation/controlled-test-plan.json",
+      "integrity_sha256": "bded5816b1829f776e1c9cb5130d0fcb4bacc50e3c61df1ad665b5759c22251e",
       "classification": "NO_PATIENT_DATA"
     }
   ],
@@ -141,14 +119,14 @@
       "verification-release"
     ],
     "acceptance_conditions": [
-      "Non-codex@host independent reviewer uses stable R6-F01-F05 matrix and equivalent counterexamples",
-      "Verify clean exact Candidate/Parent and all archived reference hashes",
-      "Separate true PostgreSQL/TLS signatures from simulated Compose and unverified Dex/MFA; PASS only within contracted evidence level"
+      "Review new candidate and preserve prior unaffected evidence",
+      "Execute only controlled-test-plan scope after remote execution authorization",
+      "Non-implementer addendum closes E01-E03; owner final decision afterwards"
     ],
     "blocked_by": [
-      "independent ValidationReport for repaired exact Candidate not issued; VR-028307 remains FAIL for parent 0dd7820",
-      "project owner AP-028301 final acceptance not performed",
-      "real Dex/PKCE/TOTP/container-recovery/Provider/KMS/browser evidence not executed"
+      "new exact candidate independent review pending",
+      "remote same-platform MFA and original-operation live recovery not run",
+      "AP-028301 remains HOLD"
     ]
   },
   "approval_status": {
@@ -188,5 +166,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "e8e673a334f23c5e1925cd09af6034b05e72f41aa020e18a17c71bb927c9a910"
+  "integrity_sha256": "1cfdc5885b2e658dcb3f0493f81e9485222a93300a05016fb96f933acf840abb"
 }

@@ -35,7 +35,8 @@
     "AI-HANDOFF.md",
     "package.json",
     "AGENTS.md",
-    "docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md"
+    "docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md",
+    "docs/09-RBAC-PERMISSIONS.md"
   ],
   "forbidden_actions": [
     "禁止在 git 或证据中硬编码真实口令、API Key 或私钥",
@@ -54,7 +55,7 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "codex@host",
-  "validation_principal": "copilot@host",
+  "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
     "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
@@ -62,15 +63,15 @@
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0283.json",
-    "integrity_sha256": "636671e502d1baa1c3bbbc0388f6c54b5f9525b64540a1ea44a6ca8bb3a02a37"
+    "integrity_sha256": "bff5b0c198e6d0413ea2473d1836063a099dbbdaba245624b6305a0fb038da93"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0283.json",
-    "integrity_sha256": "28857f0e7b999fc6176bd430861fe7cdfdbd16f87150f1a1abc8ab5a5fdd2afd"
+    "integrity_sha256": "a051b6905f3cdd7eda7fdebf53fb2553563dddedf4b8408b303621ec986a844e"
   },
   "validation_report_ref": {
-    "uri": "repo://.agents/work-items/validation-reports/ACI-0283-VR-028307.json",
-    "integrity_sha256": "5f22ad58d17dfce69a72a33b85f7ecf97602db55ea1bcc24e751f4d22f46dc56"
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0283-VR-028309.json",
+    "integrity_sha256": "9e902d693fab76fbe2d83ba11ddb60e013675f5e76832efe895bf0fdcd3fafa2"
   },
-  "integrity_sha256": "320e6338b5a360d079c9ae75361a64a25d1fd717319c8d422b52a8f6a40daf83"
+  "integrity_sha256": "b9f31b09324ed9bb348ffb8727888c080e4499e6b75e6da9a2de8206ce4c8cbe"
 }

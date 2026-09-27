@@ -1,0 +1,21 @@
+{
+  "parent": "a809f98a04479d7b064d64e4452281c5444feecf",
+  "files": [
+    {
+      "path": "services/integration/src/domain/authorization-actions.ts",
+      "sha256": "64b7225db02f3167ae0035e73753325733fc145e28152acf8b9e907c70f07bfe"
+    },
+    {
+      "path": "services/integration/src/routes/staff-identity.test.ts",
+      "sha256": "469d5fa4931247247f585a129cac4c3b853b49bb8aba8a2c67053efab298269e"
+    },
+    {
+      "path": "docs/09-RBAC-PERMISSIONS.md",
+      "sha256": "1254d5518797765e051258ef5f3df1fe890feaa367c123fae9d10efadbefde81"
+    },
+    {
+      "path": "infra/docker/production/staff-identity-plan.md",
+      "sha256": "37d72d903c5066ebcbdc2eef4c096baa0a55c92d989b71c10e8ad597cda5b73f"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "VR-028308",
+  "work_item_id": "ACI-0283",
+  "reviewer": "copilot@host",
+  "classification": "INDEPENDENT_REVIEW_EXACT_CANDIDATE_BLOCKED_ON_UNAVAILABLE_REAL_RUNTIME",
+  "candidate": "a809f98a04479d7b064d64e4452281c5444feecf",
+  "parent": "0dd782097a38d1666792467d74adea9c8f6a63fb",
+  "detached_worktree": "C:/Temp/clinic-aci0283-vr028308-a809f98a",
+  "detached": true,
+  "clean_after_review": true,
+  "changed_paths_expected": 57,
+  "changed_paths_actual": 57,
+  "freeze_manifest_files_checked": 57,
+  "freeze_manifest_hash_mismatches": 0,
+  "diff_check": "PASS",
+  "dependency_install": {
+    "command": "corepack pnpm install --frozen-lockfile --ignore-scripts",
+    "result": "PASS",
+    "pnpm": "11.16.0"
+  },
+  "independent_checks": [
+    {
+      "command": "corepack pnpm test:platform-admin-custody",
+      "result": "PASS",
+      "summary": "14 tests passed, 0 failed"
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration test src/routes/platform-admin.test.ts src/routes/staff-identity.test.ts src/adapters/construction/identity-domain-principal-resolver.test.ts src/adapters/oidc/oidc-verified-identity-resolver.test.ts src/domain/scribe-runtime-policy.test.ts src/domain/identity-domain.test.ts src/domain/staff-identity-lifecycle.test.ts src/domain/platform-clinic-lifecycle.test.ts src/adapters/construction/production-principal-resolver-construction.test.ts src/adapters/construction/staff-identity-policy-principal-resolver.test.ts src/adapters/oidc/platform-admin-bootstrap-proof.test.ts",
+      "result": "PASS",
+      "summary": "11 test files passed, 103 tests passed"
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration typecheck",
+      "result": "PASS"
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration build",
+      "result": "PASS"
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec eslint src/adapters/oidc/platform-admin-bootstrap-proof.ts src/adapters/oidc/platform-admin-bootstrap-proof.test.ts",
+      "result": "PASS"
+    },
+    {
+      "command": "corepack pnpm exec prettier --check services/integration/src/adapters/oidc/platform-admin-bootstrap-proof.ts services/integration/src/adapters/oidc/platform-admin-bootstrap-proof.test.ts infra/docker/production/staff-identity-plan.md",
+      "result": "PASS"
+    },
+    {
+      "command": "bash -n infra/docker/production/provision-platform-admin.sh",
+      "result": "PASS"
+    },
+    {
+      "command": "python -m py_compile infra/docker/production/platform-admin-operation.py infra/operations/pre-pilot-gates/test-platform-admin-bootstrap.py",
+      "result": "PASS; generated pyc files were removed"
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "result": "PASS"
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "result": "PASS"
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "result": "PASS",
+      "summary": "tasks=154"
+    },
+    {
+      "command": "node .agents/scripts/check-sensitive-logs.mjs",
+      "result": "PASS"
+    },
+    {
+      "command": "node .agents/work-items/evidence/ACI-0283-codex-root-repair/integrity.cjs .",
+      "result": "PASS",
+      "summary": "WorkItem, TaskRequest, AgentOutput self-hashes and declared reference hashes valid"
+    },
+    {
+      "command": "node .agents/work-items/evidence/ACI-0283-codex-root-repair/archive-integrity.cjs .",
+      "result": "PASS",
+      "summary": "138 of 138 historical references valid; no missing references"
+    },
+    {
+      "command": "python .agents/work-items/evidence/ACI-0283-codex-root-repair/schema-check.py .",
+      "result": "PASS",
+      "summary": "WorkItem, TaskRequest, AgentOutput schemas: 3 of 3"
+    }
+  ],
+  "implementation_supplied_evidence_reviewed_not_independently_rerun": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0283-codex-root-repair/integration-results.json",
+    "integrity_sha256": "644db86155ac56fc65ddc2ddce8f215e9ea86ed388601e280b75a86f92552731",
+    "classification": "IMPLEMENTER_TEST_REAL_POSTGRESQL_REAL_TLS_SIGNED_SYNTHETIC_IDP_SIMULATED_COMPOSE_NOT_DEX_MFA",
+    "postgres_version": "16.15",
+    "tests": 25,
+    "passed": 25,
+    "failed": 0
+  },
+  "environment_limitations": [
+    "Docker API unavailable: docker info could not connect to npipe:////./pipe/dockerDesktopLinuxEngine.",
+    "No Windows postgres, psql, or pg_ctl executable was found.",
+    "WSL Ubuntu-24.04 is installed but postgres, psql, initdb and /usr/lib/postgresql/16/bin were absent.",
+    "Real PostgreSQL transaction/recovery suite was not independently rerun.",
+    "Real Dex Authorization Code + PKCE, current TOTP/MFA, real container recovery, Provider/KMS custody and browser E2E were not run."
+  ],
+  "matrix_status": {
+    "R6-F01": "PASS",
+    "R6-F02": "PASS_CODE_AND_UNIT_TESTS; REAL_DEX_MFA_UNVERIFIED",
+    "R6-F03": "UNVERIFIED_REAL_TRANSACTION_AND_CONTAINER_RECOVERY",
+    "R6-F04": "PASS_STATIC_REVIEW_AND_REGRESSION; REAL_DB_NEGATIVES_NOT_INDEPENDENTLY_RERUN",
+    "R6-F05": "UNVERIFIED_REAL_DB_LIFECYCLE_MATRIX"
+  },
+  "conclusion": "BLOCKED"
+}

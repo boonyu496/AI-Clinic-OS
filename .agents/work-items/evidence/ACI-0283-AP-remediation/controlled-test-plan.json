@@ -1,0 +1,41 @@
+{
+  "plan_type": "REVIEWABLE_CONTROLLED_TEST_PLAN_NOT_EXECUTED_NOT_DEPLOYMENT_APPROVAL",
+  "host": "82.156.85.60",
+  "environment": "Dedicated synthetic isolation only",
+  "candidate": "New self-MFA repair candidate; exact SHA from delivery binding",
+  "paths": {
+    "remote_workspace": "/opt/clinic-os/aci0283-ap-isolated/<candidate-short>",
+    "private_state": "/var/lib/clinic-os/aci0283-ap-isolated/<run-id>",
+    "compose_project": "aci0283-ap-<run-id>"
+  },
+  "boundaries": [
+    "No changes to existing clinical/ERP services or main Dex",
+    "No public listener/DNS/firewall changes",
+    "No real patients or existing staff credentials",
+    "No overwrite of existing MFA enrollment; fresh isolated synthetic identity only",
+    "No shared integration writable dist override",
+    "No secrets/raw ID tokens/TOTP seeds/response bodies in Git or ordinary logs"
+  ],
+  "steps": [
+    {
+      "id": "E01",
+      "action": "Independent reviewer reconciles old BLOCKED snapshot with later evidence as an addendum; bind new candidate and explicit NOT_RUN boundaries, keep old bytes."
+    },
+    {
+      "id": "E02",
+      "action": "Build exact new candidate in isolated Integration/PG instance; signed Dex token, principal id, issuer/sub, email, GLOBAL/GLOBAL and PLATFORM_ADMIN binding all trace same synthetic identity. Enroll and confirm its own MFA with encrypted seed only in 0600 host file; test missing/incorrect/current code and verify authorized PLATFORM_ADMIN session and audit. Cleanly revoke test session via formal lifecycle."
+    },
+    {
+      "id": "E03",
+      "action": "Run original bootstrap against dedicated Dex/PG resources. Capture operation UUID/stage and protected original/new credential/config hashes. Fail mandatory audit transaction in the isolated database; exercise real reload/restore, compare protected hashes and loaded Dex behavior with original. Retry recovery under same key; no marker-file/probe-variable simulation of success. Capture exit codes and reset only owned test resources."
+    }
+  ],
+  "required_evidence": [
+    "Exact runtime artifact SHA256 and candidate source binding",
+    "Signed-token verification without raw JWT",
+    "Same-platform actor/scopes + MFA statuses + formal session/audit record",
+    "Original operation ID, journal stages, config/credential protected hashes, actual live restoration and retry",
+    "Commands/exit codes and controlled cleanup"
+  ],
+  "approval_needed": "Remote SSH and isolated runtime deployment/MFA registration/failure injection on the named clinical test host; user current request authorizes local repair, not shared runtime mutation"
+}

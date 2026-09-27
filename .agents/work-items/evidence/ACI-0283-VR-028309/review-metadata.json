@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "VR-028309",
+  "work_item_id": "ACI-0283",
+  "reviewer": "antigravity@host",
+  "implementer": "codex@host",
+  "classification": "INDEPENDENT_REVIEW_EXACT_CANDIDATE_REAL_POSTGRESQL_PASS_REAL_RUNTIME_UNVERIFIED",
+  "candidate": "a809f98a04479d7b064d64e4452281c5444feecf",
+  "parent": "0dd782097a38d1666792467d74adea9c8f6a63fb",
+  "detached_worktree": "C:/Users/陈雨/.codex/worktrees/aci0283-candidate-proof/Clinic Management System",
+  "detached": true,
+  "clean_after_review": true,
+  "changed_paths_expected": 57,
+  "changed_paths_actual": 57,
+  "freeze_manifest_files_checked": 57,
+  "freeze_manifest_hash_mismatches": 0,
+  "diff_check": "PASS",
+  "independent_postgresql_runtime": {
+    "execution_principal": "antigravity@host",
+    "postgresql_version": "16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+    "isolated_data_dir": "/home/chenyu/.cache/aci0283-review-pg-antigravity/data",
+    "isolated_socket": "/home/chenyu/.cache/aci0283-review-pg-antigravity/socket",
+    "port": "55438",
+    "initdb_mode": "fresh_cluster_init",
+    "command": "python3 infra/operations/pre-pilot-gates/test-platform-admin-bootstrap.py --workspace <candidate> --postgres-root /home/chenyu/.cache/aci0283-review-pg-antigravity",
+    "total": 25,
+    "passed": 25,
+    "failed": 0,
+    "result_json_ref": "repo://.agents/work-items/evidence/ACI-0283-VR-028309/matrix-results.json",
+    "result_json_sha256": "fde9d954509c3ae48488d1aefb6e122e17fc8c755306310cc82d4430f6458fc9"
+  },
+  "independent_checks": [
+    {
+      "command": "corepack pnpm test:platform-admin-custody",
+      "result": "PASS",
+      "summary": "14 tests passed, 0 failed"
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration test",
+      "result": "PASS",
+      "summary": "208 test files passed (1462 passed, 36 skipped), 0 failed"
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration typecheck",
+      "result": "PASS"
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration build",
+      "result": "PASS"
+    },
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "result": "PASS"
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "result": "PASS"
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "result": "PASS",
+      "summary": "tasks=154"
+    },
+    {
+      "command": "node .agents/scripts/check-sensitive-logs.mjs",
+      "result": "PASS"
+    },
+    {
+      "command": "node .agents/work-items/evidence/ACI-0283-codex-root-repair/integrity.cjs .",
+      "result": "PASS",
+      "summary": "allPassed: true"
+    },
+    {
+      "command": "node .agents/work-items/evidence/ACI-0283-codex-root-repair/archive-integrity.cjs .",
+      "result": "PASS",
+      "summary": "138 of 138 historical references valid"
+    },
+    {
+      "command": "python .agents/work-items/evidence/ACI-0283-codex-root-repair/schema-check.py .",
+      "result": "PASS",
+      "summary": "WorkItem, TaskRequest, AgentOutput schemas: 3 of 3 PASS"
+    }
+  ],
+  "matrix_status": {
+    "R6-F01": "PASS",
+    "R6-F02": "PASS_CODE_AND_UNIT_TESTS; REAL_DEX_MFA_UNVERIFIED",
+    "R6-F03": "PASS_REAL_POSTGRESQL_TRANSACTION_RECOVERY; REAL_COMPOSE_RECOVERY_UNVERIFIED",
+    "R6-F04": "PASS",
+    "R6-F05": "PASS_REAL_POSTGRESQL_LIFECYCLE_MATRIX; REAL_DEX_MFA_UNVERIFIED"
+  },
+  "unverified_items": [
+    "Real Dex Authorization Code + PKCE and live TOTP MFA on synthetic test hosts.",
+    "Real Docker Compose container live recovery under reload interruption.",
+    "Provider / KMS secret custody and browser end-to-end flow.",
+    "GO_LIVE_WITHHELD and GL-OBS-5DAY remain strictly in effect."
+  ],
+  "conclusion": "BLOCKED"
+}

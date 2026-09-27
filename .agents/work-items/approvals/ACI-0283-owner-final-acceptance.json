@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-028301",
+  "work_item_id": "ACI-0283",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE_GATE_CHECK",
+  "requested_at": "2026-09-27T10:52:35.957Z",
+  "authorization_source": "Direct owner instruction: 执行 AP-028301 最终验收与合并决策。",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "required_acceptance_principal": "project_owner@ai-clinic-os",
+  "final_owner_decision": "NOT_RECORDED",
+  "gate_result": "HOLD_PRECONDITIONS_UNSATISFIED",
+  "acceptance_granted": false,
+  "candidate": "a809f98a04479d7b064d64e4452281c5444feecf",
+  "parent": "0dd782097a38d1666792467d74adea9c8f6a63fb",
+  "validation_report": "VR-028309",
+  "input_integrity": "17/17 self-hash and reference checks passed; hash consistency does not prove semantic completeness",
+  "findings": [
+    {
+      "id": "AP-028301-E01",
+      "requirement": "R6-F01 evidence consistency",
+      "finding": "VR-028309 report conclusion PASS conflicts with referenced review-metadata conclusion BLOCKED and REAL_RUNTIME_UNVERIFIED matrix rows.",
+      "close": "Reviewer issues a new reconciled addendum with original evidence hashes and exact candidate binding; preserve archived originals; no unrelated code changes."
+    },
+    {
+      "id": "AP-028301-E02",
+      "requirement": "R6-F02/R6-F05 dedicated platform identity OIDC/MFA",
+      "finding": "Live totp_mfa_flow actor physician-01@clinic.local produces DOCTOR session in CLN-PROD-001/CLN-MAIN-001; it does not establish same platform-admin identity MFA/session behavior.",
+      "close": "Controlled same PLATFORM_ADMIN actor missing/invalid/current MFA cases and resulting authorized session binding; carry forward doctor MFA result only for its actual scope."
+    },
+    {
+      "id": "AP-028301-E03",
+      "requirement": "R6-F03 original operation outcome and live restoration",
+      "finding": "Live evidence stops and starts Dex to Healthy/HTTP200. No original failed-bootstrap journal/operation UUID, before/after config and credential protected hashes, or live loaded-config restoration evidence is recorded.",
+      "close": "Independent controlled failure/recovery evidence for original operation, protected original/new file hashes and runtime loaded configuration; reuse existing PostgreSQL PASS; no repetition of unaffected code checks."
+    }
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0283-VR-028309.json",
+      "integrity_sha256": "9e902d693fab76fbe2d83ba11ddb60e013675f5e76832efe895bf0fdcd3fafa2"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028309/review-metadata.json",
+      "integrity_sha256": "a6473730971fc1d63f52dc57eeff40981ae50a944a565c9852e5d18a9ce8d9e4"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-live-assembly/physical-assembly-evidence.json",
+      "integrity_sha256": "4e1b57a45df85cede15e651a19f254649aa63858d56ff22547fa6e88474115dd"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-AP-028301/input-integrity.json",
+      "integrity_sha256": "3e2337a4a192122333f1cce8c2a7e4f9e7d5807db3ef2b6a72454e8b5e54588c"
+    }
+  ],
+  "merge_decision": {
+    "decision": "DO_NOT_MERGE",
+    "authorized": false,
+    "executed": false,
+    "reason": "Contradictory acceptance evidence and missing same-actor MFA/original-operation live restoration evidence; implementer is not the final acceptance principal."
+  },
+  "preserved_results": [
+    "Exact candidate, Parent and 57 changed paths",
+    "Independent real PostgreSQL matrix reported 25/25 PASS",
+    "Existing code/unit/governance checks and unaffected matrix rows; not independently rerun by implementer in this gate check"
+  ],
+  "next_action": "Independent reviewer supplies a narrowly scoped evidence addendum closing E01-E03; owner decides final acceptance on exact candidate. Keep current candidate unchanged unless new reproducible code defect is found.",
+  "not_authorized": [
+    "Self acceptance by implementer",
+    "Remote push/deploy/production enablement",
+    "Lifting GO_LIVE_WITHHELD or GL-OBS-5DAY"
+  ],
+  "work_item_status_unchanged": "VALIDATED_CANDIDATE is the existing report-derived status; this gate check grants no ACCEPTED transition",
+  "integrity_sha256": "a15cd0e84d0b009b3a5c21c342c39477897f472cc653c4c3d06dd0048f972af8"
+}

@@ -1,0 +1,82 @@
+{
+  "execution_timestamp": "2026-09-27T10:42:00Z",
+  "target_host": "82.156.85.60",
+  "environment": "Debian 12 CVM (Clinical)",
+  "candidate_commit": "a809f98a04479d7b064d64e4452281c5444feecf",
+  "tests": {
+    "admin_credentials_file": {
+      "path": "/root/platform-admin-bootstrap-credentials.txt",
+      "mode": "600",
+      "issuer": "https://clinic.boonai.cn/dex",
+      "email": "platform-admin@boonai.cn",
+      "username": "platform-admin",
+      "user_id": "00000000-0000-4000-8000-000000000001",
+      "workspace_role": "PLATFORM_ADMIN",
+      "clinical_qualifications": "NONE",
+      "status": "PASS"
+    },
+    "platform_admin_dex_pkce": {
+      "status": "PASS",
+      "auth_code_length": 25,
+      "alg": "RS256",
+      "kid": "6e915fda3bd4ce3a24c26b1d7feb95cd166bfc41",
+      "iss": "https://clinic.boonai.cn/dex",
+      "aud": "ai-clinic-doctor-web",
+      "sub": "CiQwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDESBWxvY2Fs",
+      "email": "platform-admin@boonai.cn",
+      "email_verified": true,
+      "exp": 1790548920
+    },
+    "crypto_proof_verification": {
+      "status": "PASS",
+      "verifier": "/opt/clinic-os/services/integration/dist/adapters/oidc/platform-admin-bootstrap-proof.js",
+      "output": "IDENTITY_VERIFIED"
+    },
+    "database_records": {
+      "status": "PASS",
+      "user_id": "00000000-0000-4000-8000-000000000001",
+      "subject": "CiQwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDESBWxvY2Fs",
+      "status_code": "ACTIVE",
+      "membership_tenant": "GLOBAL",
+      "membership_clinic": "GLOBAL",
+      "role": "PLATFORM_ADMIN",
+      "role_status": "ACTIVE",
+      "qualifications_count": 0,
+      "clinical_roles_count": 0,
+      "audit_event_id": "2726a022-8ba6-4d05-90f0-329b041683e6",
+      "audit_event_type": "PLATFORM_ADMIN_BOOTSTRAP_PROVISIONED"
+    },
+    "idempotent_replay": {
+      "status": "PASS",
+      "operation_id": "2726a022-8ba6-4d05-90f0-329b041683e6",
+      "output_summary": "ALREADY_COMMITTED confirmed with zero redundant writes"
+    },
+    "totp_mfa_flow": {
+      "status": "PASS",
+      "actor": "physician-01@clinic.local",
+      "tenant_id": "CLN-PROD-001",
+      "clinic_id": "CLN-MAIN-001",
+      "rejection_without_mfa": "VERIFIED_401_MFA_CHALLENGE_REQUIRED",
+      "rejection_with_bad_mfa": "VERIFIED_401_MFA_CODE_INVALID",
+      "session_established_with_rfc6238_totp": {
+        "session_id": "90a7538d-347f-4e59-8d23-0034b526a44f",
+        "role": "DOCTOR",
+        "expires_at": "2026-09-27T22:42:03.000Z"
+      }
+    },
+    "session_boundary_and_negative_auth": {
+      "status": "PASS",
+      "non_admin_rejection_status": 403,
+      "error_code": "PLATFORM_ADMIN_ACCESS_FORBIDDEN",
+      "detail": "Verified that non-platform-admin token cannot access platform administration APIs"
+    },
+    "container_interruption_recovery": {
+      "status": "PASS",
+      "target_service": "dex",
+      "interruption_method": "docker compose stop dex",
+      "recovery_method": "docker compose up -d --wait dex",
+      "recovery_duration_seconds": 1.45,
+      "endpoint_verified_after_recovery": "http://127.0.0.1:5556/dex/.well-known/openid-configuration (HTTP 200)"
+    }
+  }
+}
