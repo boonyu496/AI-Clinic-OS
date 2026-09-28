@@ -24,6 +24,8 @@ import {
   stockPostingPayloadHash,
   stockPostingUiCopy,
   type StockPostingInput,
+  type StockPostingRecord,
+  type StockPostingStatus,
 } from "../domain/stock-posting.js";
 import { AppError } from "../errors.js";
 import type { AuthorizationService } from "../ports/authorization-service.js";
@@ -226,6 +228,61 @@ function throwGate(
 > {
   if (gate.allowed) return;
   throw new AppError(409, gate.code, gate.message, false);
+}
+
+const REPLAYABLE_SUCCESS = new Set<StockPostingStatus>([
+  "POSTED",
+  "PARTIALLY_DISPENSED",
+  "RETURNED",
+  "CANCELLED",
+]);
+
+function replayFailureMessage(code: string): string {
+  if (code === "NEGATIVE_STOCK_FORBIDDEN") {
+    return stockPostingUiCopy.negativeStockForbidden;
+  }
+  if (code === "IDEMPOTENCY_CONFLICT") {
+    return "ERP 已存在同一幂等引用但内容不同的库存事务，已拒绝重复过账。";
+  }
+  return "库存过账未能完成。";
+}
+
+function rejectUnsuccessfulReplay(record: StockPostingRecord): void {
+  if (
+    record.status === "POSTING" ||
+    record.status === "PENDING_RECONCILIATION" ||
+    !REPLAYABLE_SUCCESS.has(record.status)
+  ) {
+    if (record.status === "FAILED") {
+      const code = record.failureCode ?? "STOCK_POSTING_FAILED";
+      throw new AppError(409, code, replayFailureMessage(code), false);
+    }
+    if (record.status === "COMPENSATED") {
+      throw new AppError(
+        503,
+        record.failureCode ?? "MEDICATION_DISPENSE_SYNC_UNCONFIGURED",
+        "MedicationDispense 同步尚未配置，已阻止或补偿库存过账。",
+        true,
+      );
+    }
+    throw new AppError(
+      503,
+      "STOCK_POSTING_OUTCOME_UNKNOWN",
+      "库存过账结果尚未核对，请保留原操作键并先对账。",
+      true,
+    );
+  }
+}
+
+async function readMovementOrUnknown(
+  writer: ErpNextInventoryWriter,
+  input: Parameters<ErpNextInventoryWriter["queryMovement"]>[0],
+): Promise<Awaited<ReturnType<ErpNextInventoryWriter["postMovement"]>>> {
+  try {
+    return (await writer.queryMovement(input)) ?? { outcome: "UNKNOWN" };
+  } catch {
+    return { outcome: "UNKNOWN" };
+  }
 }
 
 function mapInventoryReadError(error: unknown): never {
@@ -501,17 +558,7 @@ export function registerStockPostingRoutes(
           false,
         );
       }
-      if (
-        replay.status === "POSTING" ||
-        replay.status === "PENDING_RECONCILIATION"
-      ) {
-        throw new AppError(
-          503,
-          "STOCK_POSTING_OUTCOME_UNKNOWN",
-          "库存过账结果尚未核对，请保留原操作键并先对账。",
-          true,
-        );
-      }
+      rejectUnsuccessfulReplay(replay);
       return {
         data: {
           posting: replay,
@@ -616,17 +663,7 @@ export function registerStockPostingRoutes(
           false,
         );
       }
-      if (
-        reservation.record.status === "POSTING" ||
-        reservation.record.status === "PENDING_RECONCILIATION"
-      ) {
-        throw new AppError(
-          503,
-          "STOCK_POSTING_OUTCOME_UNKNOWN",
-          "库存过账结果尚未核对，请保留原操作键并先对账。",
-          true,
-        );
-      }
+      rejectUnsuccessfulReplay(reservation.record);
       return {
         data: {
           posting: reservation.record,
@@ -717,14 +754,25 @@ export function registerStockPostingRoutes(
           }),
         );
         erpRequestStarted = true;
-        const posted = await writer.postMovement({
-          scope: context,
-          correlationId: request.id,
-          sourceEventId,
-          idempotencyKey: key,
-          operation: command.operation,
-          lines: movementLines,
-        });
+        let posted: Awaited<ReturnType<ErpNextInventoryWriter["postMovement"]>>;
+        try {
+          posted = await writer.postMovement({
+            scope: context,
+            correlationId: request.id,
+            sourceEventId,
+            idempotencyKey: key,
+            operation: command.operation,
+            lines: movementLines,
+          });
+        } catch {
+          // A thrown receipt does not prove the stock entry is absent.
+          posted = await readMovementOrUnknown(writer, {
+            scope: context,
+            correlationId: request.id,
+            sourceEventId,
+            idempotencyKey: key,
+          });
+        }
         let receipt = posted;
         if (receipt.outcome === "UNKNOWN") {
           receipt = (await writer.queryMovement({
@@ -782,6 +830,7 @@ export function registerStockPostingRoutes(
             patch: {
               status: "FAILED",
               stockMutated: false,
+              failureCode: rejectionCode,
               updatedAt: clock.evaluatedAt,
             },
           });
@@ -802,9 +851,7 @@ export function registerStockPostingRoutes(
           throw new AppError(
             409,
             rejectionCode,
-            rejectionCode === "IDEMPOTENCY_CONFLICT"
-              ? "ERP 已存在同一幂等引用但内容不同的库存事务，已拒绝重复过账。"
-              : stockPostingUiCopy.negativeStockForbidden,
+            replayFailureMessage(rejectionCode),
             false,
           );
         }
@@ -830,6 +877,9 @@ export function registerStockPostingRoutes(
                   ? "COMPENSATED"
                   : "PENDING_RECONCILIATION",
               stockMutated: compensate.outcome !== "POSTED",
+              ...(compensate.outcome === "POSTED"
+                ? { failureCode: "MEDICATION_DISPENSE_SYNC_UNCONFIGURED" }
+                : {}),
               ...(erpDocumentId ? { erpDocumentId } : {}),
               ...(compensationErpDocumentId
                 ? { compensationErpDocumentId }
@@ -1024,12 +1074,15 @@ export function registerStockPostingRoutes(
           error.code === "MEDICATION_DISPENSE_SYNC_UNCONFIGURED")
       )
         throw error;
+      const failureCode =
+        error instanceof AppError ? error.code : "STOCK_POSTING_FAILED";
       await stockRepository.update({
         context,
         postingId: saved.id,
         patch: {
           status: erpRequestStarted ? "PENDING_RECONCILIATION" : "FAILED",
           stockMutated: erpRequestStarted,
+          ...(!erpRequestStarted ? { failureCode } : {}),
           updatedAt: clock.evaluatedAt,
         },
       });

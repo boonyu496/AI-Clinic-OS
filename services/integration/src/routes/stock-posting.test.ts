@@ -449,6 +449,14 @@ describe("stock posting API", () => {
         message: expect.stringContaining("幂等引用"),
       },
     });
+    const replay = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/stock-postings",
+      headers,
+      payload: fullDeduct,
+    });
+    expect(replay.statusCode).toBe(409);
+    expect(replay.json().error.code).toBe("IDEMPOTENCY_CONFLICT");
   });
 
   it("supports partial deduct, return, and cancel remainder", async () => {
@@ -529,6 +537,15 @@ describe("stock posting API", () => {
     });
     expect(rejected.statusCode).toBe(409);
     expect(rejected.json().error.code).toBe("NEGATIVE_STOCK_FORBIDDEN");
+    const rejectedReplay = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/stock-postings",
+      headers,
+      payload: fullDeduct,
+    });
+    expect(rejectedReplay.statusCode).toBe(409);
+    expect(rejectedReplay.json().error.code).toBe("NEGATIVE_STOCK_FORBIDDEN");
+    expect(writer.postCalls).toBe(1);
 
     const forbiddenApp = buildApp({
       clinicalGateway: gateway(),
@@ -735,6 +752,17 @@ describe("stock posting API", () => {
     );
     expect(writer.postCalls).toBe(2);
     expect(writer.balances.get("SYNTH-DRUG-A:batch-safe")).toBe("30");
+    const replay = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/stock-postings",
+      headers,
+      payload: fullDeduct,
+    });
+    expect(replay.statusCode).toBe(503);
+    expect(replay.json().error.code).toBe(
+      "MEDICATION_DISPENSE_SYNC_UNCONFIGURED",
+    );
+    expect(writer.postCalls).toBe(2);
   });
 
   it("fails closed when audit log append fails and prevents ERP deduction", async () => {
@@ -852,7 +880,7 @@ describe("stock posting API", () => {
     expect(writer.balances.get("SYNTH-DRUG-A:batch-safe")).toBe("20");
   });
 
-  it("does not record a definitive failure if ERP committed before its response was lost", async () => {
+  it("continues after a lost ERP response once the original movement is read back", async () => {
     const writer = new InMemoryErpNextInventoryWriter();
     const app = await verifiedApp({
       erpNextInventoryWriter: {
@@ -869,9 +897,41 @@ describe("stock posting API", () => {
       headers,
       payload: fullDeduct,
     });
+    expect(response.statusCode).toBe(200);
+    expect(writer.postCalls).toBe(1);
+    expect(writer.queryCalls).toBe(1);
+    expect(writer.balances.get("SYNTH-DRUG-A:batch-safe")).toBe("20");
+    expect(response.json().data.posting.status).toBe("POSTED");
+  });
+
+  it("stays pending when a lost ERP response cannot be read back", async () => {
+    let posts = 0;
+    const app = await verifiedApp({
+      erpNextInventoryWriter: {
+        postMovement: async () => {
+          posts += 1;
+          throw new Error("response lost");
+        },
+        queryMovement: async () => ({ outcome: "UNKNOWN" }),
+      },
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/stock-postings",
+      headers,
+      payload: fullDeduct,
+    });
     expect(response.statusCode).toBe(503);
     expect(response.json().error.code).toBe("STOCK_POSTING_OUTCOME_UNKNOWN");
-    expect(writer.balances.get("SYNTH-DRUG-A:batch-safe")).toBe("20");
+    const replay = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/stock-postings",
+      headers,
+      payload: fullDeduct,
+    });
+    expect(replay.statusCode).toBe(503);
+    expect(replay.json().error.code).toBe("STOCK_POSTING_OUTCOME_UNKNOWN");
+    expect(posts).toBe(1);
     const state = await app.inject({
       method: "GET",
       url: "/v1/encounters/encounter-7/stock-postings",
@@ -881,6 +941,49 @@ describe("stock posting API", () => {
       status: "PENDING_RECONCILIATION",
       stockMutated: true,
     });
+  });
+
+  it("records a definitive rejection when read-back proves the ERP movement was refused", async () => {
+    let posts = 0;
+    const app = await verifiedApp({
+      erpNextInventoryWriter: {
+        postMovement: async () => {
+          posts += 1;
+          throw new Error("response lost");
+        },
+        queryMovement: async () => ({
+          outcome: "REJECTED",
+          rejectionCode: "BATCH_QUARANTINED",
+        }),
+      },
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/stock-postings",
+      headers,
+      payload: fullDeduct,
+    });
+    expect(response.statusCode).toBe(409);
+    expect(response.json().error.code).toBe("BATCH_QUARANTINED");
+    const state = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/stock-postings",
+      headers,
+    });
+    expect(state.json().data.postings[0]).toMatchObject({
+      status: "FAILED",
+      stockMutated: false,
+      failureCode: "BATCH_QUARANTINED",
+    });
+    const replay = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/stock-postings",
+      headers,
+      payload: fullDeduct,
+    });
+    expect(replay.statusCode).toBe(409);
+    expect(replay.json().error.code).toBe("BATCH_QUARANTINED");
+    expect(posts).toBe(1);
   });
 
   it("preserves the reservation when the database commit acknowledgement is lost", async () => {

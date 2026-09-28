@@ -185,6 +185,7 @@ export interface StockPostingRecord {
   erpDocumentId?: string;
   fhirMedicationDispenseId?: string;
   compensationErpDocumentId?: string;
+  failureCode?: string;
   createdAt: string;
   updatedAt: string;
 }

@@ -48,6 +48,7 @@ export interface UpdateStockPostingInput {
       | "erpDocumentId"
       | "fhirMedicationDispenseId"
       | "compensationErpDocumentId"
+      | "failureCode"
       | "updatedAt"
     >
   >;
