@@ -76,13 +76,10 @@ export function matchInstructionIndications(input: {
   }
 
   const diagnoses = input.confirmedDiagnoses.filter(
-    (item) =>
-      isApprovedIcd10System(item.system) && item.code.trim().length > 0,
+    (item) => isApprovedIcd10System(item.system) && item.code.trim().length > 0,
   );
   const matched = instructionCodes.filter((code) =>
-    diagnoses.some((item) =>
-      indicationCodeCoversDiagnosis(code, item.code),
-    ),
+    diagnoses.some((item) => indicationCodeCoversDiagnosis(code, item.code)),
   );
   if (matched.length === 0) {
     return {

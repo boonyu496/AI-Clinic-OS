@@ -1,0 +1,90 @@
+{
+  "classification": "BYTE_FROZEN_PREFLIGHT_NOT_EXACT_SHA",
+  "head": "0dd782097a38d1666792467d74adea9c8f6a63fb",
+  "inputs": [
+    {
+      "path": ".agents/work-items/ACI-0288.json",
+      "raw_byte_sha256": "3bd2d843a614a6e6380099f2d8e2b3f267bd1c597162a4ada532dd9aa78957ee",
+      "size": 3916,
+      "in_head": false
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0288.json",
+      "raw_byte_sha256": "f0f832af31ad48469959c37869d0378fe9853e93761b60df78ce354720a14f21",
+      "size": 4880,
+      "in_head": false
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0288.json",
+      "raw_byte_sha256": "5bcd9113587d44632e80ed9841d592eeb620f06693eb67c6a0f1cf8ad0715428",
+      "size": 7503,
+      "in_head": false
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0288.md",
+      "raw_byte_sha256": "0af18a8a3d380e7be2f48317ba0283047af7179ceb701cea4519c970ff768b51",
+      "size": 4712,
+      "in_head": false
+    },
+    {
+      "path": ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+      "raw_byte_sha256": "976b00ac1d4d6b3a00fe91728720a6b742faff3cfdcbcd47d7d36dcb586daf6d",
+      "size": 46977,
+      "in_head": true
+    },
+    {
+      "path": "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+      "raw_byte_sha256": "30e9bd789bf502e72362b43e5a05e021f13c8bcd2e48285dd078cb539e9db7a2",
+      "size": 8080,
+      "in_head": false
+    },
+    {
+      "path": "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+      "raw_byte_sha256": "1e96d7f848b416cac95782cd6c20ca476bc88c8ea957ac2c5d5790e02871bb24",
+      "size": 23326,
+      "in_head": false
+    },
+    {
+      "path": "services/integration/src/adapters/medication-candidates/knowledge-based-medication-candidate-proposer.ts",
+      "raw_byte_sha256": "1e0b4ff038b60ce984261c65ee18f7ea5680c9e1cdf036ee15e4354669c93f43",
+      "size": 8640,
+      "in_head": false
+    },
+    {
+      "path": "services/integration/src/adapters/medication-candidates/knowledge-based-medication-candidate-proposer.test.ts",
+      "raw_byte_sha256": "55b21e3f0ee4e62b43a782b97e803bfc2d263ceb98b477ecdf3a93a104ab8662",
+      "size": 11645,
+      "in_head": false
+    },
+    {
+      "path": "services/integration/src/adapters/medication-candidates/synthetic-medication-candidate-proposer.ts",
+      "raw_byte_sha256": "dfdb95273ebe010a1743f226ce2eeb7c78d5d89f1c923690e99241b532982e9c",
+      "size": 2711,
+      "in_head": true
+    },
+    {
+      "path": "services/integration/src/domain/medication-candidates.ts",
+      "raw_byte_sha256": "7518ed2d715deae3acf0ffb6fdc1e367700f879cf63ed312bc1ad2812ac950b6",
+      "size": 26361,
+      "in_head": true
+    },
+    {
+      "path": "services/integration/src/routes/medication-candidates.ts",
+      "raw_byte_sha256": "2bfe06823ec2013bf491bd9b5c5cc92d88bbb9df16a6929ca046ac915e50680b",
+      "size": 41733,
+      "in_head": true
+    },
+    {
+      "path": "services/integration/src/routes/medication-candidates.test.ts",
+      "raw_byte_sha256": "d4387081f8c60b95454728758b7e19ef5ca4b7ff48411f781e5573d7b17f9819",
+      "size": 102510,
+      "in_head": true
+    },
+    {
+      "path": "services/integration/src/server.ts",
+      "raw_byte_sha256": "4d394781d091ed49f90c2245e2675ee71b315da5f02d82a9a200158e316ad5f5",
+      "size": 26095,
+      "in_head": true
+    }
+  ]
+}

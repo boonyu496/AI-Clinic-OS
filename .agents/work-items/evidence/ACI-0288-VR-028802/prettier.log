@@ -1,0 +1,8 @@
+﻿Checking formatting...
+[[33mwarn[39m] services/integration/src/adapters/medication-candidates/knowledge-based-medication-candidate-proposer.test.ts
+[[33mwarn[39m] services/integration/src/adapters/medication-candidates/knowledge-based-medication-candidate-proposer.ts
+[[33mwarn[39m] services/integration/src/domain/medication-candidate-applicability.ts
+[[33mwarn[39m] services/integration/src/domain/medication-candidates.ts
+[[33mwarn[39m] services/integration/src/routes/medication-candidates.test.ts
+[[33mwarn[39m] Code style issues found in 5 files. Run Prettier with --write to fix.
+EXIT_CODE=1

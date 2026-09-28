@@ -1,0 +1,12 @@
+﻿corepack.cmd : $ node .agents/scripts/check-sensitive-logs.mjs --self-test && n
+ode .agents/scripts/check-sensitive-logs.mjs
+At line:1 char:181
++ ... reviewPath; & corepack pnpm scan:sensitive-logs *> (Join-Path $eviden ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ($ node .agents/...sitive-logs.mjs 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+SENSITIVE_LOG_SCAN_SELFTEST=PASS
+SENSITIVE_LOG_SCAN=PASS
+EXIT_CODE=0

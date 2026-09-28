@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci-0288-r2-repair/Clinic Management System/services/integration
+
+
+ Test Files  208 passed | 14 skipped (222)
+      Tests  1471 passed | 36 skipped (1507)
+   Start at  14:40:00
+   Duration  15.68s (transform 25.66s, setup 0ms, import 97.30s, tests 56.01s, environment 46ms)
+

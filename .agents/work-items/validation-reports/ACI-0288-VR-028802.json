@@ -1,0 +1,152 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-028802",
+  "work_item_id": "ACI-0288",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "original_implementation_principal": "antigravity@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "Candidate=e7b8c8ea4fd456368a7b630ea33ff33f55b974c0; Parent=0dd782097a38d1666792467d74adea9c8f6a63fb; tree=2e4ee5491cbcca5ab1ba97f805b4c346d52e6c0d",
+  "commands": [
+    "git worktree add --detach C:\\Temp\\clinic-aci0288-review-e7b8c8e e7b8c8ea4fd456368a7b630ea33ff33f55b974c0",
+    "exact Candidate/Parent/tree, clean status, 11-path binding, raw SHA-256, diff-check, and original archive verification",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run [8 candidate and clinical-safety test files]",
+    "corepack pnpm typecheck",
+    "corepack pnpm exec eslint [all 11 changed paths]",
+    "corepack pnpm exec prettier --check [all 11 changed paths]",
+    "corepack pnpm validate:agent-governance",
+    "corepack pnpm validate:work-items",
+    "corepack pnpm validate:handoffs",
+    "corepack pnpm scan:sensitive-logs",
+    "physical PostgreSQL, Medplum, Dex, browser E2E, production image/load"
+  ],
+  "results": [
+    {
+      "command": "exact Candidate/Parent/tree, clean detached checkout, 11 paths and binding, diff-check, original archive",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0288-VR-028802/candidate-integrity.txt",
+        "integrity_sha256": "0dba28bac479f3e71b97fdcc225b3a6b817fd46b72e0440221184da2b30c07f3"
+      }
+    },
+    {
+      "command": "candidate, route, indication applicability, prescription safety, TCM safety and cross-formulary tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0288-VR-028802/targeted-tests.log",
+        "integrity_sha256": "2a6fa0c59eda40cd89bd0598b05f606fead08940e953241cc3029f52a8ac8480"
+      }
+    },
+    {
+      "command": "corepack pnpm typecheck",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0288-VR-028802/typecheck.log",
+        "integrity_sha256": "95b7a2854df7ccc9d129d1ad5ceea5b595382eb3eb41d0ea66a719f4ef5492d8"
+      }
+    },
+    {
+      "command": "ESLint on all 11 candidate paths",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0288-VR-028802/eslint.log",
+        "integrity_sha256": "617bf2bc4417e336acb9dcd730bb4ef907ad37ca11dc47a37e95cebbb1ed20da"
+      }
+    },
+    {
+      "command": "Prettier check on candidate paths",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0288-VR-028802/prettier.log",
+        "integrity_sha256": "d2066150fa9994daf41091d2ed1f69363c141634f909327edd7abfbe10f99668"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:agent-governance",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0288-VR-028802/governance-agent.log",
+        "integrity_sha256": "38bc50ab7c0718fb79afb268bd371acdb27d265e5b44cc3749853e0ab54f8b45"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:work-items",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0288-VR-028802/governance-work-items.log",
+        "integrity_sha256": "62dfbfdf3257686f654587c332a99319b6dd6f68b64249ab328948e2bcc30e31"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:handoffs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0288-VR-028802/governance-handoffs.log",
+        "integrity_sha256": "3873626d4eccff7fc82f5f157648422ae227304272ad6b224b28a39baf65e48f"
+      }
+    },
+    {
+      "command": "corepack pnpm scan:sensitive-logs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0288-VR-028802/governance-sensitive-logs.log",
+        "integrity_sha256": "267418f59abac5c09a811470e788e857ae65d3c32bd1bd2955af6ebf42da5a10"
+      }
+    },
+    {
+      "command": "physical PostgreSQL, Medplum, Dex, browser E2E, production image/load",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0288-VR-028802.md",
+        "integrity_sha256": "ce815219b72c71e40b6605b2ae8373ac8480268e460a25eee95bb0dfacc60b09"
+      }
+    }
+  ],
+  "coverage": [
+    "KP-00 PASS: exact Candidate, Parent, tree, clean detached checkout, 11/11 paths and byte/blob hashes; original archive 14/14 verified",
+    "KP-01 PASS for western path: same-scope approved official structured indications, confirmed diagnoses, identity snippets rejected",
+    "KP-02 FAIL: TCM_HERB, TCM_FORMULA and cross-category proposal remain absent/PARTIAL despite mandatory WorkItem and owner scope",
+    "KP-03 FAIL: approved instruction still generates a candidate when retrieval state is insufficient; violates VR-028801 R1-F04 closure contract",
+    "KP-04 PASS at code/simulation level: unique exact code/name plus dosage form/strength binding; ambiguity stays unbound",
+    "KP-05 PASS static: route and server defaults use KnowledgeBasedMedicationCandidateProposer; production image not checked",
+    "KP-06 FAIL: 126 tests and governance/lint pass, but typecheck and Prettier fail; real external boundaries NOT_RUN"
+  ],
+  "unverified_items": [
+    "Physical PostgreSQL and real repository behavior",
+    "Medplum/FHIR and Dex identity integration",
+    "Browser end-to-end workflow",
+    "Production image and load path",
+    "Licensed, physician-reviewed TCM herb/formula indications and cross-formulary clinical coverage"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0288-VR-028802.md",
+      "integrity_sha256": "ce815219b72c71e40b6605b2ae8373ac8480268e460a25eee95bb0dfacc60b09"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0288-VR-028802/candidate-integrity.txt",
+      "integrity_sha256": "0dba28bac479f3e71b97fdcc225b3a6b817fd46b72e0440221184da2b30c07f3"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0288-VR-028802/targeted-tests.log",
+      "integrity_sha256": "2a6fa0c59eda40cd89bd0598b05f606fead08940e953241cc3029f52a8ac8480"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0288-VR-028802/typecheck.log",
+      "integrity_sha256": "95b7a2854df7ccc9d129d1ad5ceea5b595382eb3eb41d0ea66a719f4ef5492d8"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0288-VR-028802/prettier.log",
+      "integrity_sha256": "d2066150fa9994daf41091d2ed1f69363c141634f909327edd7abfbe10f99668"
+    }
+  ],
+  "integrity_sha256": "f6dd705d609f88f66029faeeda9a51d75f612720865050ee917f01d2a4f0141e"
+}

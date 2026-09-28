@@ -1,0 +1,87 @@
+{
+  "work_item_id": "ACI-0288",
+  "repair_round": "R2",
+  "base_candidate": "e7b8c8ea4fd456368a7b630ea33ff33f55b974c0",
+  "conclusion": "PARTIAL_REQUEST_CHANGES",
+  "checks": [
+    {
+      "name": "targeted",
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run [8 fixed-matrix files]",
+      "exit_code": 0,
+      "evidence_level": "SIMULATED",
+      "log": "targeted.log",
+      "log_sha256": "3d1abb3f9951d941ee7721ac3b5da14c7f94d373eb1bdc07ee8bf8bf1558b4f7"
+    },
+    {
+      "name": "integration-suite",
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run",
+      "exit_code": 0,
+      "evidence_level": "SIMULATED",
+      "log": "integration-suite.log",
+      "log_sha256": "dee6a64693be8f28bdf47fb173c7bc52d9a21504f7f76573875909b34bbcdc01"
+    },
+    {
+      "name": "typecheck",
+      "command": "corepack pnpm typecheck",
+      "exit_code": 0,
+      "evidence_level": "STATIC",
+      "log": "typecheck.log",
+      "log_sha256": "8e94b52b3a563deba3b2e5b4de85e8f12db8e8308c9431126e485e77fc3c461d"
+    },
+    {
+      "name": "lint",
+      "command": "corepack pnpm exec eslint [11 R1 candidate paths]",
+      "exit_code": 0,
+      "evidence_level": "STATIC",
+      "log": "lint.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "format",
+      "command": "corepack pnpm exec prettier --check [11 R1 candidate paths]",
+      "exit_code": 0,
+      "evidence_level": "STATIC",
+      "log": "format.log",
+      "log_sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    },
+    {
+      "name": "governance-agent",
+      "command": "corepack pnpm validate:agent-governance",
+      "exit_code": 0,
+      "evidence_level": "STATIC",
+      "log": "governance-agent.log",
+      "log_sha256": "fe9f60a7450bc4d6e975c96f6af1c167d5efae9f0822c832c118600d9419f6e5"
+    },
+    {
+      "name": "governance-work-items",
+      "command": "corepack pnpm validate:work-items",
+      "exit_code": 0,
+      "evidence_level": "STATIC",
+      "log": "governance-work-items.log",
+      "log_sha256": "8cd2c93103b770474cf0b84285ad6d9a1ce6ba0e303bd2a04ccde08f677fc603"
+    },
+    {
+      "name": "governance-handoffs",
+      "command": "corepack pnpm validate:handoffs",
+      "exit_code": 0,
+      "evidence_level": "STATIC",
+      "log": "governance-handoffs.log",
+      "log_sha256": "c517c9fd18b8597d261f3dce14f815a70ce2b80149e84c7a4a47690d73031bdd"
+    },
+    {
+      "name": "governance-sensitive",
+      "command": "corepack pnpm scan:sensitive-logs",
+      "exit_code": 0,
+      "evidence_level": "STATIC",
+      "log": "governance-sensitive.log",
+      "log_sha256": "d00fc77f2ea207daabdb4cfe941d7414a939f42aea55bc0984c336d9ad6d2278"
+    }
+  ],
+  "not_run": [
+    "physical PostgreSQL",
+    "real Medplum/Dex",
+    "browser E2E",
+    "production image/load",
+    "licensed physician-reviewed TCM inputs"
+  ]
+}

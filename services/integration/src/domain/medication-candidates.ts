@@ -5,7 +5,10 @@ import {
 } from "./clinical-history.js";
 import type { DrugCatalogItem } from "./drug-catalog.js";
 import type { KnowledgeEvidencePackItem } from "./knowledge-retrieval.js";
-import type { DrugIndication, StructuredDrugInstruction } from "./knowledge-drug-instruction.js";
+import type {
+  DrugIndication,
+  StructuredDrugInstruction,
+} from "./knowledge-drug-instruction.js";
 import {
   adultDosageAppliesToPatient,
   matchInstructionIndications,
@@ -42,7 +45,8 @@ import { unsignedCrossCheckSafetyIdentity } from "./cross-check-rule-pack-cosign
 
 export const l4MedicationCandidateMax = 4;
 export const l4SoftwareSliceId = "aci-0232-wp32-software-slice";
-export const l4ClinicalKnowledgeProposerVersion = "clinical-knowledge-proposer-v1";
+export const l4ClinicalKnowledgeProposerVersion =
+  "clinical-knowledge-proposer-v1";
 export const l4SyntheticProposerVersion = "synthetic-medication-proposer-v1";
 export const l4PromptVersion = "l4-medication-candidate-name-only-v1";
 
@@ -865,9 +869,7 @@ export function bindCatalogToProposedCandidate(input: {
   return unbound;
 }
 
-function diagnosisDisplays(
-  diagnoses: readonly ConditionDto[],
-): string[] {
+function diagnosisDisplays(diagnoses: readonly ConditionDto[]): string[] {
   const displays: string[] = [];
   for (const diagnosis of diagnoses) {
     for (const coding of diagnosis.code) {
@@ -971,7 +973,11 @@ export function proposeFromReviewedInstructions(input: {
       indications: instruction.indications,
     });
     const matchPriority =
-      coded.outcome === "MATCH" ? 2 : textOnlyIndicationAligns(displays, instruction.indications) ? 1 : 0;
+      coded.outcome === "MATCH"
+        ? 2
+        : textOnlyIndicationAligns(displays, instruction.indications)
+          ? 1
+          : 0;
     if (matchPriority === 0) {
       continue;
     }
@@ -990,8 +996,12 @@ export function proposeFromReviewedInstructions(input: {
         catalogItems: input.catalogItems,
         product: {
           genericName: instruction.genericName,
-          dosageForm: instruction.dosageForm,
-          strength: instruction.strength,
+          ...(instruction.dosageForm !== undefined
+            ? { dosageForm: instruction.dosageForm }
+            : {}),
+          ...(instruction.strength !== undefined
+            ? { strength: instruction.strength }
+            : {}),
         },
       }),
     });
@@ -1006,7 +1016,9 @@ export function proposeFromReviewedInstructions(input: {
     if (rightBound !== leftBound) {
       return rightBound - leftBound;
     }
-    return left.candidate.candidateId.localeCompare(right.candidate.candidateId);
+    return left.candidate.candidateId.localeCompare(
+      right.candidate.candidateId,
+    );
   });
   return capMedicationCandidates(ranked.map((item) => item.candidate));
 }

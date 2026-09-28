@@ -1,0 +1,9 @@
+ACI-0288.json -text -whitespace
+agent-outputs/ACI-0288.json -text -whitespace
+handoffs/ACI-0288.md -text -whitespace
+task-requests/ACI-0288.json -text -whitespace
+validation-reports/ACI-0288-VR-028801.* -text -whitespace
+validation-reports/ACI-0288-VR-028802.* -text -whitespace
+evidence/ACI-0288-VR-028801/** -text -whitespace
+evidence/ACI-0288-VR-028802/** -text -whitespace
+evidence/ACI-0288-R2-repair/** -text -whitespace

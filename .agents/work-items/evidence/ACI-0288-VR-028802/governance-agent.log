@@ -1,0 +1,7 @@
+﻿$ node .agents/scripts/check-governance.mjs
+AGENT_GOVERNANCE_CONSTRUCTION=PASS
+agents=13
+schemas=5
+mode=CONTROLLED_WORK_ITEMS_AND_CI
+automatic_runtime=DEFERRED
+EXIT_CODE=0

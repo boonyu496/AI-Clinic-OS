@@ -1,0 +1,76 @@
+{
+  "candidate": "e7b8c8ea4fd456368a7b630ea33ff33f55b974c0",
+  "parent": "0dd782097a38d1666792467d74adea9c8f6a63fb",
+  "tree": "2e4ee5491cbcca5ab1ba97f805b4c346d52e6c0d",
+  "branch": "cursor/aci-0288-r1",
+  "repair_author": "cursor@host",
+  "review_report": "VR-028801",
+  "changed_paths": [
+    {
+      "path": "services/integration/src/adapters/medication-candidates/clinic-reviewed-drug-instructions.ts",
+      "git_blob": "523462024aeb532f993e68e9d1faef95ddfd3f2d",
+      "raw_byte_sha256": "505c224f95306046725538c323cfeae8b01acb8bfe675f536bffe7264310edbd",
+      "size": 1476
+    },
+    {
+      "path": "services/integration/src/adapters/medication-candidates/knowledge-based-medication-candidate-proposer.test.ts",
+      "git_blob": "c271df334a7e406ec84a06234890addaa82f38c9",
+      "raw_byte_sha256": "e1f616ea0c1617013c59377fbc3b326a73912f82c9a704dfedf8a0320eb57423",
+      "size": 8528
+    },
+    {
+      "path": "services/integration/src/adapters/medication-candidates/knowledge-based-medication-candidate-proposer.ts",
+      "git_blob": "50bf3fb5e7c27012ea9a8974aee61a202b853727",
+      "raw_byte_sha256": "3a90ab17d507f8e584404856268d105682769f099f5c917da4143fd79455a452",
+      "size": 1405
+    },
+    {
+      "path": "services/integration/src/adapters/medication-candidates/synthetic-medication-candidate-proposer.ts",
+      "git_blob": "d6590adbcd1229ea79d8a9457f8fcc0a26c35a39",
+      "raw_byte_sha256": "dfdb95273ebe010a1743f226ce2eeb7c78d5d89f1c923690e99241b532982e9c",
+      "size": 2711
+    },
+    {
+      "path": "services/integration/src/domain/medication-candidate-applicability.test.ts",
+      "git_blob": "52bd9f36779ac3ffef8298c2665fac0cf1e34b5b",
+      "raw_byte_sha256": "f67e5fb129ad2385e9d6e97adc17987d6b5e1a2307e92bc7824dc459087efe3d",
+      "size": 9293
+    },
+    {
+      "path": "services/integration/src/domain/medication-candidate-applicability.ts",
+      "git_blob": "55bf14057b6ea1d6c5bae1eb8bb6cc5752518640",
+      "raw_byte_sha256": "d093cf3ad35ddd86ba5e9160e7a01ddaa8b7f0fe243b49d32dffc7fc5de7dcc2",
+      "size": 5068
+    },
+    {
+      "path": "services/integration/src/domain/medication-candidates.ts",
+      "git_blob": "a109fc8d4a19ac92647127430706473f2afda7d1",
+      "raw_byte_sha256": "7bc7fbf0a713b9d9ad7d70b5e612bf2901de11c1e8100507810553b5dcbe6167",
+      "size": 32411
+    },
+    {
+      "path": "services/integration/src/ports/medication-candidate-proposer.ts",
+      "git_blob": "31e7f6779c622f97549c16eb4775d86a3e4db881",
+      "raw_byte_sha256": "8262ac0dde97cc78ac528812af7b1e6a31f3fef38adb161bed94e91d6716db75",
+      "size": 920
+    },
+    {
+      "path": "services/integration/src/routes/medication-candidates.test.ts",
+      "git_blob": "5f2aecd73e9c7ec06ecc3ad0f098563652938680",
+      "raw_byte_sha256": "b71a923a0e9b68e554bd5fc2a7b9cafe4ae0ae9a64ef989550b74a5722a75b33",
+      "size": 108212
+    },
+    {
+      "path": "services/integration/src/routes/medication-candidates.ts",
+      "git_blob": "3a64f5ebbea33a35cb6fc0c9a9862da4dfe1f572",
+      "raw_byte_sha256": "f68a791618c199de108eb239216851a28b7cb76d6d422508d465e5c84beca1d7",
+      "size": 42170
+    },
+    {
+      "path": "services/integration/src/server.ts",
+      "git_blob": "fd29f8e7e936d305fa3aec77e72c2f84caae3460",
+      "raw_byte_sha256": "4d394781d091ed49f90c2245e2675ee71b315da5f02d82a9a200158e316ad5f5",
+      "size": 26095
+    }
+  ]
+}

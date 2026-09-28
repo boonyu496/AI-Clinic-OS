@@ -299,7 +299,8 @@ async function appWith(overrides: Parameters<typeof buildApp>[0] = {}) {
     safetyRulePackProvider: safetyProvider(),
     knowledgeReferenceCatalogRepository:
       new InMemoryKnowledgeReferenceCatalogRepository(),
-    medicationCandidateProposer: new KnowledgeBasedMedicationCandidateProposer(),
+    medicationCandidateProposer:
+      new KnowledgeBasedMedicationCandidateProposer(),
     drugCatalogReader: drugCatalogReader(),
     ...overrides,
     medicationCandidateAuditRepository: audit,
@@ -313,6 +314,123 @@ async function appWith(overrides: Parameters<typeof buildApp>[0] = {}) {
 }
 
 describe("medication candidate API", () => {
+  it.each([false, true])(
+    "abstains through the real proposer when an approved instruction has no usable retrieval (identity present: %s)",
+    async (identityPresent) => {
+      const repository = new InMemoryKnowledgeReferenceCatalogRepository();
+      const releaseId = "11223344-2222-4222-8222-112233445566";
+      await repository.saveStagedRelease({
+        release: {
+          id: releaseId,
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          datasetId: "official-instruction-without-matching-retrieval",
+          sourceKind: "OFFICIAL",
+          title: "官方说明书",
+          publisher: "官方",
+          versionLabel: "v1",
+          licenseKind: "OFFICIAL_PUBLIC_NOTICE",
+          sourceUrl: null,
+          sourceRevision: null,
+          contentSha256: "a".repeat(64),
+          rowCount: identityPresent ? 1 : 0,
+          status: "ACTIVE",
+          reviewStatus: "APPROVED",
+          importedBy: "importer-1",
+          importedAt: "2026-09-18T00:00:00.000Z",
+          reviewedBy: "doctor-1",
+          reviewedAt: "2026-09-18T01:00:00.000Z",
+          isPatientRecord: false,
+        },
+        drugs: identityPresent
+          ? [
+              {
+                id: "22334455-3333-4333-8333-223344556677",
+                releaseId,
+                tenantId: "tenant-a",
+                clinicId: "clinic-a",
+                drugType: "WESTERN",
+                genericName: "无关药品",
+                pinyin: null,
+                aliases: null,
+                approvalNumber: null,
+                atcCode: null,
+                nedlCode: "UNRELATED",
+                dosageForm: "片剂",
+                strength: null,
+                manufacturer: null,
+                dataSource: "NEDL_2026",
+                reviewStatus: "APPROVED",
+                isPatientRecord: false,
+              },
+            ]
+          : [],
+        audit: {
+          id: "33445566-4444-4444-8444-334455667788",
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          eventType: "KNOWLEDGE_RELEASE_ACTIVATED",
+          releaseId,
+          actorId: "doctor-1",
+          actorRole: "DOCTOR",
+          correlationId: "corr-official-instruction",
+          datasetId: "official-instruction-without-matching-retrieval",
+          contentSha256: "a".repeat(64),
+          rowCount: identityPresent ? 1 : 0,
+          failureCode: null,
+          recordedAt: "2026-09-18T01:00:00.000Z",
+        },
+      });
+      await repository.saveDrugInstructions({
+        releaseId,
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        instructions: [
+          {
+            id: "44556677-5555-4555-8555-445566778899",
+            releaseId,
+            tenantId: "tenant-a",
+            clinicId: "clinic-a",
+            drugCode: "AMOXICILLIN",
+            genericName: "阿莫西林",
+            indications: [{ text: "急性上呼吸道感染", icd10Code: "J06.9" }],
+            contraindications: [],
+            adultDosage: {
+              doseAmount: "500",
+              doseUnit: "mg",
+              route: "oral",
+              frequency: "tid",
+            },
+            sourceName: "官方说明书",
+            versionLabel: "v1",
+            reviewStatus: "APPROVED",
+          },
+        ],
+      });
+      const proposer = new KnowledgeBasedMedicationCandidateProposer();
+      const propose = vi.spyOn(proposer, "propose");
+      const app = await appWith({
+        knowledgeReferenceCatalogRepository: repository,
+        medicationCandidateProposer: proposer,
+      });
+      const response = await app.inject({
+        method: "POST",
+        url: "/v1/encounters/encounter-7/medication-candidates",
+        headers,
+      });
+      expect(response.statusCode).toBe(200);
+      expect(propose).toHaveBeenCalledOnce();
+      expect(propose.mock.calls[0]?.[0].evidence.state).toBe(
+        identityPresent ? "insufficient" : "empty",
+      );
+      expect(propose.mock.calls[0]?.[0].reviewedInstructions).toHaveLength(1);
+      expect(response.json().data.candidates).toEqual([]);
+      expect(response.json().data.abstention.code).toBe(
+        "INSUFFICIENT_EVIDENCE",
+      );
+    },
+  );
+
   it("abstains without a confirmed diagnosis on the current encounter", async () => {
     const audit = new InMemoryMedicationCandidateAuditRepository();
     const app = await appWith({
@@ -2386,7 +2504,8 @@ describe("medication candidate API", () => {
       safetyRulePackProvider: safetyProvider(),
       knowledgeReferenceCatalogRepository:
         new InMemoryKnowledgeReferenceCatalogRepository(),
-      medicationCandidateProposer: new KnowledgeBasedMedicationCandidateProposer(),
+      medicationCandidateProposer:
+        new KnowledgeBasedMedicationCandidateProposer(),
       drugCatalogReader: drugCatalogReader(),
     });
     apps.push(unconfigured);
@@ -2678,7 +2797,8 @@ describe("medication candidate published TCM formula expansion", () => {
     await seedIncompatFormula(catalog);
     const app = await appWith({
       knowledgeReferenceCatalogRepository: catalog,
-      medicationCandidateProposer: new KnowledgeBasedMedicationCandidateProposer(),
+      medicationCandidateProposer:
+        new KnowledgeBasedMedicationCandidateProposer(),
     });
     const response = await app.inject({
       method: "POST",
@@ -2917,7 +3037,8 @@ describe("medication candidate published TCM formula expansion", () => {
     });
     const app = await appWith({
       knowledgeReferenceCatalogRepository: catalog,
-      medicationCandidateProposer: new KnowledgeBasedMedicationCandidateProposer(),
+      medicationCandidateProposer:
+        new KnowledgeBasedMedicationCandidateProposer(),
     });
     const response = await app.inject({
       method: "POST",
@@ -2999,7 +3120,8 @@ describe("medication candidate published TCM formula expansion", () => {
     });
     const app = await appWith({
       knowledgeReferenceCatalogRepository: catalog,
-      medicationCandidateProposer: new KnowledgeBasedMedicationCandidateProposer(),
+      medicationCandidateProposer:
+        new KnowledgeBasedMedicationCandidateProposer(),
     });
     const response = await app.inject({
       method: "POST",
@@ -3148,7 +3270,7 @@ describe("medication candidate published TCM formula expansion", () => {
     });
   });
 
-  it("proposes from an official approved instruction and abstains a synthetic instruction with the same ICD", async () => {
+  it("abstains from an official instruction when retrieval is empty and from a synthetic instruction", async () => {
     async function seedInstruction(
       sourceKind: "OFFICIAL" | "SYNTHETIC_TEST_ONLY",
     ) {
@@ -3243,11 +3365,8 @@ describe("medication candidate published TCM formula expansion", () => {
         headers,
       })
     ).json().data;
-    expect(
-      officialBody.candidates.some(
-        (item: { code: string }) => item.code === "AMOXICILLIN",
-      ),
-    ).toBe(true);
+    expect(officialBody.candidates).toEqual([]);
+    expect(officialBody.abstention.code).toBe("INSUFFICIENT_EVIDENCE");
 
     const synthetic = await appWith({
       knowledgeReferenceCatalogRepository: await seedInstruction(

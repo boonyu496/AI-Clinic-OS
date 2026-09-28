@@ -63,7 +63,10 @@ function retrieval(
     state,
     profile: { profileId: "prof-1", name: "默认" },
     items,
-    abstention: state === "ready" ? null : { code: "INSUFFICIENT_EVIDENCE", message: "不足" },
+    abstention:
+      state === "ready"
+        ? null
+        : { code: "INSUFFICIENT_EVIDENCE", message: "不足" },
     retrievalMode: "KEYWORD_ONLY",
     embedding: { available: false, model: null, syntheticTestOnly: false },
     isPatientRecord: false,
@@ -171,14 +174,30 @@ describe("KnowledgeBasedMedicationCandidateProposer", () => {
     expect(result).toEqual([]);
   });
 
-  it("still uses an approved instruction when the retrieval pack is not ready", async () => {
-    const result = await propose({
-      state: "insufficient",
-      items: [],
-      instructions: [instruction()],
-    });
-    expect(result.map((item) => item.code)).toEqual(["AMOXICILLIN"]);
-  });
+  it.each(["empty", "insufficient"] as const)(
+    "abstains from approved instructions when retrieval is %s",
+    async (state) => {
+      const result = await propose({
+        state,
+        items: [identityEvidence()],
+        instructions: [instruction()],
+      });
+      expect(result).toEqual([]);
+    },
+  );
+
+  it.each(["SYNTHETIC_TEST_ONLY", "INTERNAL"])(
+    "abstains when ready retrieval has only %s evidence",
+    async (sourceType) => {
+      const evidence = identityEvidence();
+      evidence.sourceType = sourceType;
+      const result = await propose({
+        items: [evidence],
+        instructions: [instruction()],
+      });
+      expect(result).toEqual([]);
+    },
+  );
 
   it("rejects another clinic, a draft instruction, and a SNOMED coding", async () => {
     expect(

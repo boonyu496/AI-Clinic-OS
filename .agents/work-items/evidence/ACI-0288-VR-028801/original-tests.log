@@ -1,0 +1,11 @@
+command: corepack.cmd pnpm --filter @ai-clinic/integration exec vitest run src/adapters/medication-candidates/knowledge-based-medication-candidate-proposer.test.ts src/routes/medication-candidates.test.ts
+exit_code: 0
+
+ RUN  v4.1.10 D:/chengxu/Clinic Management System/services/integration
+
+
+ Test Files  2 passed (2)
+      Tests  42 passed (42)
+   Start at  13:08:20
+   Duration  1.80s (transform 804ms, setup 0ms, import 1.32s, tests 554ms, environment 0ms)
+
