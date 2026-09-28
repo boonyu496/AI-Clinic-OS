@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0287",
+  "purpose": "REVIEW_REGISTER_NOT_PHYSICIAN_COSIGN",
+  "hash_algorithm": "canonical-json-hash.ts: exclude contentHash, recursively sort object keys with localeCompare, preserve array order, JSON.stringify, SHA-256 of UTF-8 bytes",
+  "rule_packs": [
+    {
+      "rulePackId": "clinic.p0.core",
+      "rulePackVersion": "1",
+      "contentHash": "fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b",
+      "status": "EXISTING_D04_PIN_VERIFY_ORIGINAL_COSIGN",
+      "productionPinned": true,
+      "basis": "services/integration/src/domain/safety-rule-pack-governance.ts; D-04 / ACI-0191 existing baseline"
+    },
+    {
+      "rulePackId": "clinic.p0.tcm-core",
+      "rulePackVersion": "1",
+      "contentHash": "e0ba6e2378da989c59f77a52dc125f993075683d1b10d20a864e6e19d864dfa3",
+      "status": "AWAITING_PHYSICIAN_COSIGN",
+      "productionPinned": false,
+      "cosignEvidenceRef": null,
+      "basis": "services/integration/src/adapters/safety/clinic-p0-tcm-core-rule-pack.ts"
+    },
+    {
+      "rulePackId": "clinic.p0.cross-check",
+      "rulePackVersion": "1",
+      "contentHash": "3789a1cc18353afc0987d6d175374619d67a0da5d4f7fb9e0909a99841b5cfc8",
+      "status": "AWAITING_CONTENT_AND_PHYSICIAN_COSIGN",
+      "productionPinned": false,
+      "cosignEvidenceRef": null,
+      "coverage": "NOT_COVERED",
+      "pairwiseRulesCount": 0,
+      "basis": "services/integration/src/adapters/safety/clinic-p0-cross-check-rule-pack.ts"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+
+ RUN  v4.1.10 D:/chengxu/Clinic Management System/services/integration
+
+
+ Test Files  4 passed (4)
+      Tests  20 passed (20)
+   Start at  11:29:29
+   Duration  506ms (transform 429ms, setup 0ms, import 812ms, tests 45ms, environment 0ms)

@@ -1,0 +1,113 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-028701",
+  "work_item_id": "ACI-0287",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "BYTE_FROZEN_PREFLIGHT_NOT_EXACT_SHA; shared HEAD=0dd782097a38d1666792467d74adea9c8f6a63fb; Candidate/Parent/changed_paths absent",
+  "commands": [
+    "git ls-tree HEAD and byte-frozen input manifest",
+    "package prescription-safety test",
+    "integration domain rule-pack tests",
+    "cross-formulary and medication candidate safety tests",
+    "exact Candidate/Parent/changed_paths checkout",
+    "human physician cosign and external runtime"
+  ],
+  "results": [
+    {
+      "command": "git ls-tree HEAD and byte-frozen input manifest",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0287-VR-028701/input-integrity.json",
+        "integrity_sha256": "b012faa762152edc4a6eb0f9bb8b8b28e329655f79151d01a705899051cb7bd1"
+      }
+    },
+    {
+      "command": "package prescription-safety test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0287-VR-028701/package-tests.log",
+        "integrity_sha256": "aac16176a1b69ef84da6e4e367d7a2bfb151c716d39653829d04f5552f2d7feb"
+      }
+    },
+    {
+      "command": "integration domain rule-pack tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0287-VR-028701/domain-tests.log",
+        "integrity_sha256": "68c503189a30eb901359dbd2b9e0510da81fa635a1e0cdcd2d3406cab4ead938"
+      }
+    },
+    {
+      "command": "cross-formulary and medication candidate safety tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0287-VR-028701/safety-runtime-tests.log",
+        "integrity_sha256": "d26f642e1ffec4b827269ab4537f4a3653d0c11803d287839589af9da0085eec"
+      }
+    },
+    {
+      "command": "exact Candidate/Parent/changed_paths checkout",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0287-VR-028701/input-integrity.json",
+        "integrity_sha256": "b012faa762152edc4a6eb0f9bb8b8b28e329655f79151d01a705899051cb7bd1"
+      }
+    },
+    {
+      "command": "human physician cosign and external runtime",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0287-VR-028701/input-integrity.json",
+        "integrity_sha256": "b012faa762152edc4a6eb0f9bb8b8b28e329655f79151d01a705899051cb7bd1"
+      }
+    }
+  ],
+  "coverage": [
+    "KR-00 FAIL R1-F01 no exact candidate",
+    "KR-01 PASS mandatory final scope policy only",
+    "KR-02 FAIL R1-F02 registry and ledger do not bind claimed rules to actual content",
+    "KR-03 FAIL R1-F03 implementer stub falsely claims physician signoff",
+    "KR-04 FAIL R1-F04 unsigned TCM and cross packs are pre-pinned in new governance",
+    "KR-05 PASS existing simulated runtime abstention; real runtime unverified",
+    "KR-06 FAIL tests assert false signed status and are not exact SHA"
+  ],
+  "unverified_items": [
+    "Exact candidate and governed repo references",
+    "Independent physician written cosign",
+    "Physical PostgreSQL, external Medplum/Dex, browser E2E",
+    "GO_LIVE_WITHHELD and GL-OBS-5DAY retained"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0287-VR-028701/input-integrity.json",
+      "integrity_sha256": "b012faa762152edc4a6eb0f9bb8b8b28e329655f79151d01a705899051cb7bd1"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0287-VR-028701/submitted-inputs.zip",
+      "integrity_sha256": "9b4e11edf1210c5da096b4a36f94de50e5ee5ee3b2b62c270f6ad5c082e99bc1"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0287-VR-028701/package-tests.log",
+      "integrity_sha256": "aac16176a1b69ef84da6e4e367d7a2bfb151c716d39653829d04f5552f2d7feb"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0287-VR-028701/domain-tests.log",
+      "integrity_sha256": "68c503189a30eb901359dbd2b9e0510da81fa635a1e0cdcd2d3406cab4ead938"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0287-VR-028701/safety-runtime-tests.log",
+      "integrity_sha256": "d26f642e1ffec4b827269ab4537f4a3653d0c11803d287839589af9da0085eec"
+    }
+  ],
+  "integrity_sha256": "b96f311b0815012c99044e63f5be4df46325b797a1b8fe78b3d0237062bbd4c7"
+}

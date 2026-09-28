@@ -1,0 +1,9 @@
+$ node ../../services/integration/node_modules/vitest/vitest.mjs run src/three-category-governance.test.ts
+
+ RUN  v4.1.10 D:/chengxu/Clinic Management System/packages/prescription-safety
+
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  11:29:28
+   Duration  240ms (transform 32ms, setup 0ms, import 53ms, tests 6ms, environment 0ms)
