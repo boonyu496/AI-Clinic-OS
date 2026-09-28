@@ -33,6 +33,59 @@ function prior(input: ClinicalRecordAuditInput) {
 }
 
 describe("PostgresClinicalRecordAuditRepository", () => {
+  it("reads only the scoped original note operation and treats ATTEMPTED as unknown", async () => {
+    const query = vi.fn().mockResolvedValue({
+      rows: [{ event_type: "NOTE_CONFIRM:ATTEMPTED", resource_id: null }],
+    });
+    const repository = new PostgresClinicalRecordAuditRepository({
+      query,
+    } as SqlExecutor);
+    const outcome = await repository.findNoteOperationOutcome({
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      actorId: "doctor-1",
+      patientId: "patient-1",
+      encounterId: "encounter-1",
+      operationId: "a".repeat(64),
+      action: "NOTE_CONFIRM",
+    });
+
+    expect(outcome).toEqual({ status: "OUTCOME_UNKNOWN" });
+    expect(query.mock.calls[0]?.[0]).toContain("actor_id = $3");
+    expect(query.mock.calls[0]?.[1]).toEqual([
+      "tenant-a",
+      "clinic-a",
+      "doctor-1",
+      "patient-1",
+      "encounter-1",
+      "a".repeat(64),
+      "NOTE_CONFIRM:ATTEMPTED",
+      "NOTE_CONFIRM:SUCCEEDED",
+      "NOTE_CONFIRM:OUTCOME_UNKNOWN",
+      "NOTE_CONFIRM:FAILED",
+    ]);
+  });
+
+  it("returns an exact confirmed resource only after a success audit", async () => {
+    const query = vi.fn().mockResolvedValue({
+      rows: [{ event_type: "NOTE_CONFIRM:SUCCEEDED", resource_id: "rev-1" }],
+    });
+    const repository = new PostgresClinicalRecordAuditRepository({
+      query,
+    } as SqlExecutor);
+    await expect(
+      repository.findNoteOperationOutcome({
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        actorId: "doctor-1",
+        patientId: "patient-1",
+        encounterId: "encounter-1",
+        operationId: "a".repeat(64),
+        action: "NOTE_CONFIRM",
+      }),
+    ).resolves.toEqual({ status: "SUCCEEDED", resourceId: "rev-1" });
+  });
+
   it("accepts only an identical already-recorded success for the same operation", async () => {
     const query = vi
       .fn()

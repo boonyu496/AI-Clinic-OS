@@ -1072,6 +1072,9 @@ describe("clinical note confirmation/correction API (ACI-0115)", () => {
     });
 
     expect(firstResponse.statusCode).toBe(503);
+    expect(firstResponse.json()).toMatchObject({
+      error: { code: "CLINICAL_WRITE_OUTCOME_UNKNOWN" },
+    });
     expect(retryResponse.statusCode).toBe(200);
     expect(retryResponse.json().data.replayed).toBe(true);
     expect(clinicalGateway.syncFormalNote).toHaveBeenCalledTimes(2);
@@ -1096,5 +1099,195 @@ describe("clinical note confirmation/correction API (ACI-0115)", () => {
       error: { code: "CLINICAL_AUDIT_WRITE_FAILED" },
     });
     expect(encounterNoteRepository.confirmNote).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["/v1/encounters/encounter-7/note-confirm", {}, "confirmNote"],
+    [
+      "/v1/encounters/encounter-7/note-corrections",
+      {
+        subjective: "更正主诉",
+        reasonCode: "CLINICAL_CORRECTION",
+        reasonDetail: "核对后更正",
+        expectedRevisionNo: 0,
+      },
+      "correctNote",
+    ],
+  ] as const)(
+    "treats a downstream 404 after a local write as unknown for %s",
+    async (url, payload, localWrite) => {
+      const encounterNoteRepository = formalRepository();
+      const audit = auditRepository();
+      const { app, clinicalGateway } = formalApp(
+        encounterNoteRepository,
+        audit,
+      );
+      vi.mocked(clinicalGateway.syncFormalNote!).mockRejectedValueOnce(
+        new AppError(
+          404,
+          "FHIR_DOCUMENT_NOT_FOUND",
+          "FHIR target missing",
+          false,
+        ),
+      );
+
+      const response = await app.inject({
+        method: "POST",
+        url,
+        headers,
+        payload,
+      });
+
+      expect(response.statusCode).toBe(503);
+      expect(response.json()).toMatchObject({
+        error: { code: "CLINICAL_WRITE_OUTCOME_UNKNOWN" },
+      });
+      expect(encounterNoteRepository[localWrite]).toHaveBeenCalledTimes(1);
+      expect(audit.append).toHaveBeenLastCalledWith(
+        expect.objectContaining({ outcome: "OUTCOME_UNKNOWN" }),
+      );
+    },
+  );
+
+  it("keeps the original outcome unknown when confirmation terminal audit fails after the write", async () => {
+    const encounterNoteRepository = formalRepository();
+    const audit = auditRepository();
+    audit.append
+      .mockResolvedValueOnce(undefined)
+      .mockRejectedValueOnce(new Error("terminal audit unavailable"));
+    const { app, clinicalGateway } = formalApp(encounterNoteRepository, audit);
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/note-confirm",
+      headers,
+      payload: {},
+    });
+
+    expect(response.statusCode).toBe(503);
+    expect(response.json()).toMatchObject({
+      error: { code: "CLINICAL_WRITE_OUTCOME_UNKNOWN" },
+    });
+    expect(encounterNoteRepository.confirmNote).toHaveBeenCalledTimes(1);
+    expect(clinicalGateway.syncFormalNote).toHaveBeenCalledTimes(1);
+    expect(audit.append).toHaveBeenCalledTimes(2);
+  });
+
+  it("keeps the original outcome unknown when correction terminal audit fails after the write", async () => {
+    const encounterNoteRepository = formalRepository();
+    const audit = auditRepository();
+    audit.append
+      .mockResolvedValueOnce(undefined)
+      .mockRejectedValueOnce(new Error("terminal audit unavailable"));
+    const { app, clinicalGateway } = formalApp(encounterNoteRepository, audit);
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/note-corrections",
+      headers: { ...headers, "idempotency-key": "correction-terminal-audit" },
+      payload: {
+        subjective: "更正主诉",
+        reasonCode: "CLINICAL_CORRECTION",
+        reasonDetail: "核对后更正",
+        expectedRevisionNo: 0,
+      },
+    });
+
+    expect(response.statusCode).toBe(503);
+    expect(response.json()).toMatchObject({
+      error: { code: "CLINICAL_WRITE_OUTCOME_UNKNOWN" },
+    });
+    expect(encounterNoteRepository.correctNote).toHaveBeenCalledTimes(1);
+    expect(clinicalGateway.syncFormalNote).toHaveBeenCalledTimes(1);
+    expect(audit.append).toHaveBeenCalledTimes(2);
+  });
+
+  it("allows only the original qualified doctor to read the confirmation outcome and audits that read", async () => {
+    const audit = auditRepository();
+    audit.findNoteOperationOutcome = vi.fn().mockResolvedValue({
+      status: "OUTCOME_UNKNOWN",
+    });
+    const { app } = formalApp(formalRepository(), audit);
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/note-confirm-operations/note-confirm-1",
+      headers,
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toMatchObject({
+      data: { status: "OUTCOME_UNKNOWN", operationId: expect.any(String) },
+    });
+    expect(audit.findNoteOperationOutcome).toHaveBeenCalledWith(
+      expect.objectContaining({
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        actorId: "doctor-1",
+        patientId: "patient-7",
+        encounterId: "encounter-7",
+        action: "NOTE_CONFIRM",
+      }),
+    );
+    expect(audit.append).toHaveBeenCalledWith(
+      expect.objectContaining({
+        action: "NOTE_OPERATION_READ",
+        outcome: "SUCCEEDED",
+      }),
+    );
+
+    const nurseApp = formalApp(formalRepository(), audit, nurse).app;
+    const denied = await nurseApp.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/note-confirm-operations/note-confirm-1",
+      headers,
+    });
+    expect(denied.statusCode).toBe(403);
+    expect(audit.findNoteOperationOutcome).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps an unrecorded operation unresolved and audits the failed read", async () => {
+    const audit = auditRepository();
+    audit.findNoteOperationOutcome = vi.fn().mockResolvedValue({
+      status: "NOT_FOUND",
+    });
+    const { app } = formalApp(formalRepository(), audit);
+
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/note-confirm-operations/note-confirm-absent",
+      headers,
+    });
+
+    expect(response.statusCode).toBe(404);
+    expect(response.json()).toMatchObject({
+      error: { code: "CLINICAL_NOTE_OPERATION_NOT_FOUND" },
+    });
+    expect(audit.append).toHaveBeenCalledWith(
+      expect.objectContaining({
+        action: "NOTE_OPERATION_READ",
+        outcome: "FAILED",
+        failureCode: "CLINICAL_NOTE_OPERATION_NOT_FOUND",
+      }),
+    );
+  });
+
+  it("does not return a successful operation when its read audit fails", async () => {
+    const audit = auditRepository();
+    audit.findNoteOperationOutcome = vi.fn().mockResolvedValue({
+      status: "SUCCEEDED",
+      resourceId: "revision-0",
+    });
+    audit.append.mockRejectedValue(new Error("audit unavailable"));
+    const { app } = formalApp(formalRepository(), audit);
+
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/note-confirm-operations/note-confirm-1",
+      headers,
+    });
+    expect(response.statusCode).toBe(503);
+    expect(response.json()).toMatchObject({
+      error: { code: "CLINICAL_AUDIT_WRITE_FAILED" },
+    });
   });
 });

@@ -1,0 +1,9 @@
+$ corepack pnpm -r --if-present run typecheck
+Scope: 4 of 5 workspace projects
+packages/ui typecheck$ tsc --noEmit
+services/integration typecheck$ tsc --noEmit
+packages/ui typecheck: Done
+services/integration typecheck: Done
+apps/doctor-web typecheck$ tsc --noEmit
+apps/doctor-web typecheck: Done
+exit_code=0

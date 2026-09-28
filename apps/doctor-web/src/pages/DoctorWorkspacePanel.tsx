@@ -37,6 +37,7 @@ import {
   getClinicalHistory,
   getDoctorWorkspace,
   getEncounterNoteDraft,
+  getNoteConfirmationOperation,
   saveEncounterNoteDraft,
   type ClinicalHistoryView,
   type CompletedEncounter,
@@ -108,6 +109,37 @@ function displayStateFromNote(
   return formalState ?? "blocked";
 }
 
+function pendingNoteKeyStorage(encounterId: string): string {
+  return `clinic-note-confirm-pending:${encounterId}`;
+}
+
+function readPendingNoteKey(encounterId: string): string | undefined {
+  try {
+    const value = sessionStorage.getItem(pendingNoteKeyStorage(encounterId));
+    return value && /^note-confirm-[0-9a-f-]{36}$/.test(value)
+      ? value
+      : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function retainPendingNoteKey(encounterId: string, key: string): void {
+  try {
+    sessionStorage.setItem(pendingNoteKeyStorage(encounterId), key);
+  } catch {
+    // Keep the same opaque key in component state if session storage is unavailable.
+  }
+}
+
+function clearPendingNoteKey(encounterId: string): void {
+  try {
+    sessionStorage.removeItem(pendingNoteKeyStorage(encounterId));
+  } catch {
+    // Component state is cleared after a verified success.
+  }
+}
+
 function ManualNoteDraft({
   encounter,
   onWorkflowState,
@@ -130,6 +162,10 @@ function ManualNoteDraft({
   const [plan, setPlan] = useState("");
   const [workingKind, setWorkingKind] = useState<"save" | "confirm">();
   const [error, setError] = useState<string>();
+  const [pendingConfirmationKey, setPendingConfirmationKey] = useState<
+    string | undefined
+  >(() => readPendingNoteKey(encounter.id));
+  const [pendingReadbackChecked, setPendingReadbackChecked] = useState(false);
   const [savedVersion, setSavedVersion] = useState<number>();
   const [dirty, setDirty] = useState(false);
   const [formalState, setFormalState] =
@@ -146,8 +182,11 @@ function ManualNoteDraft({
 
   useEffect(() => {
     let active = true;
+    const pendingKey = readPendingNoteKey(encounter.id);
     setDraftLoadState("loading");
     setError(undefined);
+    setPendingConfirmationKey(pendingKey);
+    setPendingReadbackChecked(false);
     setSavedVersion(undefined);
     setDirty(false);
     setFormalState("none");
@@ -171,8 +210,8 @@ function ManualNoteDraft({
         setDirty(false);
         setFormalState(nextFormal);
         setDraftLoadState("ready");
-        onWorkflowState(draft ? "saved" : "loaded");
-        onFormalState(nextFormal);
+        onWorkflowState(pendingKey ? "error" : draft ? "saved" : "loaded");
+        onFormalState(pendingKey ? "blocked" : nextFormal);
       })
       .catch((requestError) => {
         if (!active) return;
@@ -188,7 +227,13 @@ function ManualNoteDraft({
   }, [encounter.id, onFormalState, onWorkflowState]);
 
   useEffect(() => {
-    if (!aiWorkingFacts || draftLoadState !== "ready" || readOnly) return;
+    if (
+      !aiWorkingFacts ||
+      draftLoadState !== "ready" ||
+      readOnly ||
+      pendingConfirmationKey
+    )
+      return;
     const factsKey = `${aiWorkingFacts.subjective ?? ""}|${aiWorkingFacts.objective ?? ""}`;
     if (adoptedFactsKey.current === factsKey) return;
     const merged = mergeScribeFactsIntoNote(
@@ -248,13 +293,20 @@ function ManualNoteDraft({
     };
     // Adopt only when the working-layer facts or draft load state change.
     // Current field values are read from the ready render, not listed as deps.
-  }, [aiWorkingFacts, draftLoadState, readOnly, encounter.id]);
+  }, [
+    aiWorkingFacts,
+    draftLoadState,
+    readOnly,
+    encounter.id,
+    pendingConfirmationKey,
+  ]);
 
   const hasContent = Boolean(
     subjective.trim() || objective.trim() || assessment.trim() || plan.trim(),
   );
 
-  const fieldsDisabled = draftLoadState !== "ready" || readOnly;
+  const fieldsDisabled =
+    draftLoadState !== "ready" || readOnly || Boolean(pendingConfirmationKey);
 
   useEffect(() => {
     onDirtyChange?.(dirty && !readOnly);
@@ -268,6 +320,10 @@ function ManualNoteDraft({
 
   async function saveDraft(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (pendingConfirmationKey) {
+      setError("病历确认结果未核实；保留原操作键并先完成只读核对。");
+      return;
+    }
     if (readOnly) {
       setError("正式病历已确认。保存不会再次成为确认动作。");
       return;
@@ -323,6 +379,10 @@ function ManualNoteDraft({
 
   async function confirmFormalNote() {
     if (readOnly) return;
+    if (pendingConfirmationKey) {
+      setError("病历确认结果未核实；不得换新操作键再次确认。");
+      return;
+    }
     if (draftLoadState !== "ready") {
       setError("请先成功恢复当前接诊草稿，再确认正式病历。");
       return;
@@ -338,19 +398,23 @@ function ManualNoteDraft({
 
     setWorkingKind("confirm");
     setError(undefined);
+    const operationKey = getStableKey(
+      idempotencyKeys.current,
+      "note-confirm",
+      `note-confirm:${encounter.id}:${savedVersion}`,
+    );
     try {
-      const note = await confirmEncounterNote(
-        encounter.id,
-        getStableKey(
-          idempotencyKeys.current,
-          "note-confirm",
-          `note-confirm:${encounter.id}:${savedVersion}`,
-        ),
-      );
-      const nextFormal = displayStateFromNote(
-        note.formalState ?? "confirmed",
-        true,
-      );
+      const note = await confirmEncounterNote(encounter.id, operationKey);
+      if (
+        note.encounterId !== encounter.id ||
+        note.formalState !== "confirmed"
+      ) {
+        throw new ClinicApiError(
+          "CLINICAL_NOTE_CONFIRM_INVALID_RESPONSE",
+          "确认响应未证明当前接诊病历已正式确认。",
+        );
+      }
+      const nextFormal = displayStateFromNote(note.formalState, true);
       setSubjective(note.subjective ?? subjective);
       setObjective(note.objective ?? objective);
       setAssessment(note.assessment ?? assessment);
@@ -358,11 +422,108 @@ function ManualNoteDraft({
       setSavedVersion(note.version);
       setDirty(false);
       setFormalState(nextFormal);
+      clearPendingNoteKey(encounter.id);
+      setPendingConfirmationKey(undefined);
+      setPendingReadbackChecked(false);
       onWorkflowState("saved");
       onFormalState(nextFormal);
     } catch (requestError) {
-      setError(errorMessage(requestError));
+      const knownPrewriteFailure =
+        requestError instanceof ClinicApiError &&
+        requestError.status !== undefined &&
+        [400, 401, 403, 404, 409].includes(requestError.status);
+      if (knownPrewriteFailure) {
+        setError(errorMessage(requestError));
+      } else {
+        retainPendingNoteKey(encounter.id, operationKey);
+        setPendingConfirmationKey(operationKey);
+        setPendingReadbackChecked(false);
+        setError(
+          "病历确认结果未核实。原操作键已保留；请先只读核对，勿新建操作。 ",
+        );
+      }
       onWorkflowState("error");
+    } finally {
+      setWorkingKind(undefined);
+    }
+  }
+
+  async function checkPendingConfirmation(): Promise<void> {
+    if (!pendingConfirmationKey) return;
+    setError(undefined);
+    try {
+      const operation = await getNoteConfirmationOperation(
+        encounter.id,
+        pendingConfirmationKey,
+      );
+      if (operation.status !== "SUCCEEDED") {
+        setPendingReadbackChecked(operation.status === "OUTCOME_UNKNOWN");
+        setError(
+          "原操作仍未核实为成功。保持写入锁闭，请由同权限医师按原键对账。 ",
+        );
+        return;
+      }
+      const note = await getEncounterNoteDraft(encounter.id);
+      if (
+        note?.encounterId !== encounter.id ||
+        note.formalState !== "confirmed"
+      ) {
+        setError("成功审计与当前病历状态不一致。保持写入锁闭并人工核对。 ");
+        return;
+      }
+      setSubjective(note.subjective ?? "");
+      setObjective(note.objective ?? "");
+      setAssessment(note.assessment ?? "");
+      setPlan(note.plan ?? "");
+      setSavedVersion(note.version);
+      setDirty(false);
+      setFormalState("confirmed");
+      clearPendingNoteKey(encounter.id);
+      setPendingConfirmationKey(undefined);
+      setPendingReadbackChecked(false);
+      onWorkflowState("saved");
+      onFormalState("confirmed");
+    } catch (requestError) {
+      setError(
+        `原操作只读核对失败：${errorMessage(requestError)}。保持写入锁闭。`,
+      );
+    }
+  }
+
+  async function retryPendingConfirmation(): Promise<void> {
+    if (!pendingConfirmationKey || !pendingReadbackChecked) return;
+    setWorkingKind("confirm");
+    setError(undefined);
+    try {
+      const note = await confirmEncounterNote(
+        encounter.id,
+        pendingConfirmationKey,
+      );
+      if (
+        note.encounterId !== encounter.id ||
+        note.formalState !== "confirmed"
+      ) {
+        throw new ClinicApiError(
+          "CLINICAL_NOTE_RECOVERY_INVALID_RESPONSE",
+          "原操作恢复响应未证明正式病历已确认。",
+        );
+      }
+      setSubjective(note.subjective ?? "");
+      setObjective(note.objective ?? "");
+      setAssessment(note.assessment ?? "");
+      setPlan(note.plan ?? "");
+      setSavedVersion(note.version);
+      setDirty(false);
+      setFormalState("confirmed");
+      clearPendingNoteKey(encounter.id);
+      setPendingConfirmationKey(undefined);
+      setPendingReadbackChecked(false);
+      onWorkflowState("saved");
+      onFormalState("confirmed");
+    } catch (requestError) {
+      setError(
+        `原操作恢复未获确认：${errorMessage(requestError)}。保持写入锁闭。`,
+      );
     } finally {
       setWorkingKind(undefined);
     }
@@ -581,6 +742,29 @@ function ManualNoteDraft({
               {error}
             </div>
           )}
+          {pendingConfirmationKey && (
+            <div className="form-error" role="alert">
+              病历确认结果不明；原操作键：<code>{pendingConfirmationKey}</code>
+              。 请保留此键，核对成功前禁止新病历写入。
+              <Button
+                onClick={() => void checkPendingConfirmation()}
+                type="button"
+                variant="secondary"
+              >
+                只读核对原操作
+              </Button>
+              {pendingReadbackChecked && (
+                <Button
+                  disabled={working}
+                  onClick={() => void retryPendingConfirmation()}
+                  type="button"
+                  variant="secondary"
+                >
+                  用原键恢复确认
+                </Button>
+              )}
+            </div>
+          )}
           {draftLoadState === "loading" && (
             <div className="note-saved" role="status">
               正在恢复当前接诊的病历草稿…
@@ -611,7 +795,12 @@ function ManualNoteDraft({
               <Button
                 aria-label="保存医生草稿"
                 className="v4-btn-micro-save"
-                disabled={working || draftLoadState !== "ready" || !hasContent}
+                disabled={
+                  working ||
+                  draftLoadState !== "ready" ||
+                  !hasContent ||
+                  Boolean(pendingConfirmationKey)
+                }
                 form="visit-note-form"
                 type="submit"
                 variant="secondary"
@@ -626,7 +815,8 @@ function ManualNoteDraft({
                   draftLoadState !== "ready" ||
                   savedVersion === undefined ||
                   dirty ||
-                  !hasContent
+                  !hasContent ||
+                  Boolean(pendingConfirmationKey)
                 }
                 onClick={confirmFormalNote}
                 type="button"

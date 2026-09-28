@@ -1,0 +1,23 @@
+$ node infra/operations/pre-pilot-gates/verify-clin-dx-e2e.mjs --local-http-contract
+Running G1-02-D (CLIN-DX-01) Local HTTP Route Contract Suite via Vitest...
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci-0286-review/Clinic Management System/services/integration
+
+
+ Test Files  3 passed (3)
+      Tests  85 passed (85)
+   Start at  09:18:01
+   Duration  2.21s (transform 2.50s, setup 0ms, import 3.98s, tests 1.62s, environment 0ms)
+
+{
+  "gateId": "G1-02-D",
+  "slug": "CLIN-DX-01",
+  "classification": "LOCAL_HTTP_CONTRACT_WITH_SIMULATED_DEPENDENCIES",
+  "routeTestFiles": [
+    "src/routes/clinical-notes.test.ts",
+    "src/routes/clinical-records.test.ts",
+    "src/routes/medication-candidates.test.ts"
+  ],
+  "gateStatus": "AWAITING_VALIDATION",
+  "goLiveStatus": "GO_LIVE_WITHHELD"
+}

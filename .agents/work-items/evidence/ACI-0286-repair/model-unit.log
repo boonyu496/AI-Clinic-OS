@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: G1_02_D_SCOPE_CONTRACT exports valid gate metadata
+ok 1 - G1_02_D_SCOPE_CONTRACT exports valid gate metadata
+  ---
+  duration_ms: 0.9322
+  ...
+# Subtest: computeSha256 correctly calculates SHA-256 digests
+ok 2 - computeSha256 correctly calculates SHA-256 digests
+  ---
+  duration_ms: 0.3542
+  ...
+# Subtest: evaluateClinDxRequest enforces fail-closed on audit failure for note confirm
+ok 3 - evaluateClinDxRequest enforces fail-closed on audit failure for note confirm
+  ---
+  duration_ms: 0.3644
+  ...
+# Subtest: evaluateClinDxRequest denies non-doctor from confirming note
+ok 4 - evaluateClinDxRequest denies non-doctor from confirming note
+  ---
+  duration_ms: 0.1082
+  ...
+# Subtest: evaluateClinDxRequest abstains on medication candidates when encounter has no confirmed diagnosis
+ok 5 - evaluateClinDxRequest abstains on medication candidates when encounter has no confirmed diagnosis
+  ---
+  duration_ms: 0.102
+  ...
+# Subtest: evaluateClinDxRequest permits medication candidates when encounter has confirmed diagnosis
+ok 6 - evaluateClinDxRequest permits medication candidates when encounter has confirmed diagnosis
+  ---
+  duration_ms: 0.1104
+  ...
+# Subtest: verify-clin-dx-e2e.mjs runs --self-test CLI successfully
+ok 7 - verify-clin-dx-e2e.mjs runs --self-test CLI successfully
+  ---
+  duration_ms: 58.9827
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 137.3864
+exit_code=0

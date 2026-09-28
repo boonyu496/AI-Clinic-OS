@@ -2,3 +2,13 @@
 * text=auto eol=lf
 
 .agents/work-items/evidence/ACI-0283-VR-028305/recursive-integrity.json -whitespace -text
+
+# Preserve frozen ACI-0286 review inputs and raw-byte hash references across checkout.
+.agents/work-items/ACI-0286.json -text -whitespace
+.agents/work-items/task-requests/ACI-0286.json -text -whitespace
+.agents/work-items/agent-outputs/ACI-0286.json -text -whitespace
+.agents/work-items/validation-reports/ACI-0286-VR-028601.json -text -whitespace
+.agents/work-items/validation-reports/ACI-0286-VR-028601.md -text -whitespace
+.agents/work-items/evidence/ACI-0286-CLIN-DX/** -text -whitespace
+.agents/work-items/evidence/ACI-0286-VR-028601/** -text -whitespace
+.agents/work-items/evidence/ACI-0286-repair/** -text -whitespace

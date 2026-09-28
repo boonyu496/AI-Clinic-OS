@@ -1,0 +1,15 @@
+{
+  "gateId": "G1-02-D",
+  "slug": "CLIN-DX-01",
+  "title": "G1-02-D 正式病历独立确认与诊断确认状态机（未确诊用药建议结构化弃答）",
+  "classification": "SYNTHETIC_AND_CONTRACT_VERIFIED",
+  "total": 38,
+  "passed": 38,
+  "failed": 0,
+  "positiveCount": 13,
+  "negativeCount": 25,
+  "failures": [],
+  "timestamp": "2026-09-28T00:47:09.325Z"
+}
+CLIN_DX_E2E_VERIFICATION=PASS
+exit_code=0

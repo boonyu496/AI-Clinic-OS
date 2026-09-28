@@ -187,6 +187,15 @@ function terminalOutcomeFor(error: unknown): {
   return { outcome: "OUTCOME_UNKNOWN", failureCode: "UNHANDLED_ERROR" };
 }
 
+function noteWriteOutcomeUnknown(): AppError {
+  return new AppError(
+    503,
+    "CLINICAL_WRITE_OUTCOME_UNKNOWN",
+    "正式病历写入结果尚未核实。请保留原幂等键，勿以新键重试；由同权限医师对账后恢复。",
+    true,
+  );
+}
+
 function encounterId(request: FastifyRequest): string {
   const value = (request.params as { encounterId?: unknown }).encounterId;
   if (typeof value !== "string" || !/^[A-Za-z0-9.-]{1,64}$/.test(value)) {
@@ -294,10 +303,87 @@ export function registerClinicalNoteRoutes(
     return { data: { note: saved }, correlationId: request.id };
   });
 
+  app.get(
+    "/v1/encounters/:encounterId/note-confirm-operations/:idempotencyKey",
+    async (request) => {
+      const context = requestContext(request);
+      const currentEncounterId = encounterId(request);
+      const key = idempotencyKeySchema.parse(
+        (request.params as { idempotencyKey?: unknown }).idempotencyKey,
+      );
+      const gateway = requireConfigured(
+        options.clinicalGateway,
+        "CLINICAL_PLATFORM_UNCONFIGURED",
+        "临床数据平台尚未配置。",
+      );
+      const resolver = requireConfigured(
+        options.principalResolver,
+        "CLINICAL_IDENTITY_UNCONFIGURED",
+        "临床身份校验尚未配置。",
+      );
+      const authorizationService = requireConfigured(
+        options.authorizationService,
+        "CLINICAL_AUTHORIZATION_UNCONFIGURED",
+        "临床授权服务尚未配置。",
+      );
+      const principal = await resolver.resolve(request);
+      requireAllowed(
+        authorizationService,
+        principal,
+        authorizationActionIds.CLINICAL_NOTE_CONFIRM,
+        context,
+      );
+      const { audit, operationKey } = requireClinicalAudit(options);
+      const read = requireConfigured(
+        audit.findNoteOperationOutcome?.bind(audit),
+        "CLINICAL_NOTE_OPERATION_READ_UNCONFIGURED",
+        "正式病历操作核对尚未配置。",
+      );
+      const encounter = await gateway.getEncounter(context, currentEncounterId);
+      const operationId = auditOperationId(operationKey, {
+        action: "NOTE_CONFIRM",
+        context,
+        patientId: encounter.patientId,
+        uniquePart: key,
+      });
+      const outcome = await read({
+        ...context,
+        actorId: principal.id,
+        patientId: encounter.patientId,
+        encounterId: encounter.id,
+        operationId,
+        action: "NOTE_CONFIRM",
+      });
+      await appendAuditOrThrow(audit, {
+        ...context,
+        ...auditActor(principal, context),
+        correlationId: request.id,
+        action: "NOTE_OPERATION_READ",
+        outcome: outcome.status === "NOT_FOUND" ? "FAILED" : "SUCCEEDED",
+        ...(outcome.status === "NOT_FOUND"
+          ? { failureCode: "CLINICAL_NOTE_OPERATION_NOT_FOUND" }
+          : {}),
+        patientId: encounter.patientId,
+        encounterId: encounter.id,
+        resourceType: "EncounterNote",
+        idempotencyKey: key,
+      });
+      if (outcome.status === "NOT_FOUND") {
+        throw new AppError(
+          404,
+          "CLINICAL_NOTE_OPERATION_NOT_FOUND",
+          "当前主体下没有可核实的病历确认操作；未见记录不证明写入失败。",
+          false,
+        );
+      }
+      return { data: { operationId, ...outcome }, correlationId: request.id };
+    },
+  );
+
   /**
    * ACI-0115 R1：医生显式确认动作。草稿推进为 CLINICIAN_CONFIRMED 并生成 revision 0 快照；
    * 仅 DOCTOR 且具备 PHYSICIAN 资格可执行；审计全链路覆盖（ATTEMPTED -> SUCCEEDED/FAILED），
-   * 审计写入失败必须 fail-closed（503），拒绝状态变更。
+   * 写前或本地事务内审计失败必须拒绝状态变更；提交后的终态审计失败返回 OUTCOME_UNKNOWN。
    */
   app.post("/v1/encounters/:encounterId/note-confirm", async (request) => {
     const context = requestContext(request);
@@ -359,6 +445,7 @@ export function registerClinicalNoteRoutes(
     });
 
     let result;
+    let localWriteCompleted = false;
     try {
       result = await repository.confirmNote({
         context,
@@ -368,6 +455,7 @@ export function registerClinicalNoteRoutes(
         idempotencyKey: key,
         correlationId: request.id,
       });
+      localWriteCompleted = true;
 
       await syncFormalNote({
         context,
@@ -385,35 +473,55 @@ export function registerClinicalNoteRoutes(
         idempotencyReference: key,
       });
     } catch (error) {
-      const terminal = terminalOutcomeFor(error);
+      const terminal = localWriteCompleted
+        ? {
+            outcome: "OUTCOME_UNKNOWN" as const,
+            failureCode: "FHIR_SYNC_FAILED",
+          }
+        : terminalOutcomeFor(error);
+      let auditFailure: unknown;
+      try {
+        await appendAuditOrThrow(audit, {
+          ...context,
+          ...actor,
+          correlationId: request.id,
+          action: "NOTE_CONFIRM",
+          outcome: terminal.outcome,
+          ...(terminal.failureCode
+            ? { failureCode: terminal.failureCode }
+            : {}),
+          patientId: encounter.patientId,
+          encounterId: encounter.id,
+          resourceType: "EncounterNote",
+          idempotencyKey: key,
+          operationId,
+        });
+      } catch (auditError) {
+        auditFailure = auditError;
+      }
+      if (terminal.outcome === "OUTCOME_UNKNOWN") {
+        throw noteWriteOutcomeUnknown();
+      }
+      if (auditFailure) throw auditFailure;
+      throw error;
+    }
+    try {
       await appendAuditOrThrow(audit, {
         ...context,
         ...actor,
         correlationId: request.id,
         action: "NOTE_CONFIRM",
-        outcome: terminal.outcome,
-        ...(terminal.failureCode ? { failureCode: terminal.failureCode } : {}),
+        outcome: "SUCCEEDED",
         patientId: encounter.patientId,
         encounterId: encounter.id,
         resourceType: "EncounterNote",
+        resourceId: result.revision.id,
         idempotencyKey: key,
         operationId,
       });
-      throw error;
+    } catch {
+      throw noteWriteOutcomeUnknown();
     }
-    await appendAuditOrThrow(audit, {
-      ...context,
-      ...actor,
-      correlationId: request.id,
-      action: "NOTE_CONFIRM",
-      outcome: "SUCCEEDED",
-      patientId: encounter.patientId,
-      encounterId: encounter.id,
-      resourceType: "EncounterNote",
-      resourceId: result.revision.id,
-      idempotencyKey: key,
-      operationId,
-    });
 
     return {
       data: {
@@ -427,7 +535,7 @@ export function registerClinicalNoteRoutes(
 
   /**
    * ACI-0115 R2-R5：医生专属补正动作。追加修订、原稿不可变；
-   * reasonCode 必填；审计编排同确认路径，写入失败 fail-closed。
+   * reasonCode 必填；审计编排同确认路径，写后结果不明保留原操作键。
    */
   app.post("/v1/encounters/:encounterId/note-corrections", async (request) => {
     const context = requestContext(request);
@@ -490,6 +598,7 @@ export function registerClinicalNoteRoutes(
     });
 
     let result;
+    let localWriteCompleted = false;
     try {
       result = await repository.correctNote({
         context,
@@ -500,6 +609,7 @@ export function registerClinicalNoteRoutes(
         correction,
         correlationId: request.id,
       });
+      localWriteCompleted = true;
 
       await syncFormalNote({
         context,
@@ -522,35 +632,55 @@ export function registerClinicalNoteRoutes(
         idempotencyReference: key,
       });
     } catch (error) {
-      const terminal = terminalOutcomeFor(error);
+      const terminal = localWriteCompleted
+        ? {
+            outcome: "OUTCOME_UNKNOWN" as const,
+            failureCode: "FHIR_SYNC_FAILED",
+          }
+        : terminalOutcomeFor(error);
+      let auditFailure: unknown;
+      try {
+        await appendAuditOrThrow(audit, {
+          ...context,
+          ...actor,
+          correlationId: request.id,
+          action: "NOTE_CORRECTION",
+          outcome: terminal.outcome,
+          ...(terminal.failureCode
+            ? { failureCode: terminal.failureCode }
+            : {}),
+          patientId: encounter.patientId,
+          encounterId: encounter.id,
+          resourceType: "EncounterNote",
+          idempotencyKey: key,
+          operationId,
+        });
+      } catch (auditError) {
+        auditFailure = auditError;
+      }
+      if (terminal.outcome === "OUTCOME_UNKNOWN") {
+        throw noteWriteOutcomeUnknown();
+      }
+      if (auditFailure) throw auditFailure;
+      throw error;
+    }
+    try {
       await appendAuditOrThrow(audit, {
         ...context,
         ...actor,
         correlationId: request.id,
         action: "NOTE_CORRECTION",
-        outcome: terminal.outcome,
-        ...(terminal.failureCode ? { failureCode: terminal.failureCode } : {}),
+        outcome: "SUCCEEDED",
         patientId: encounter.patientId,
         encounterId: encounter.id,
         resourceType: "EncounterNote",
+        resourceId: result.revision.id,
         idempotencyKey: key,
         operationId,
       });
-      throw error;
+    } catch {
+      throw noteWriteOutcomeUnknown();
     }
-    await appendAuditOrThrow(audit, {
-      ...context,
-      ...actor,
-      correlationId: request.id,
-      action: "NOTE_CORRECTION",
-      outcome: "SUCCEEDED",
-      patientId: encounter.patientId,
-      encounterId: encounter.id,
-      resourceType: "EncounterNote",
-      resourceId: result.revision.id,
-      idempotencyKey: key,
-      operationId,
-    });
 
     return {
       data: {

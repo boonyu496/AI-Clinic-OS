@@ -306,6 +306,7 @@ function workspaceAndNoteFetch(workspace: unknown) {
 afterEach(() => {
   cleanup();
   localStorage.clear();
+  sessionStorage.clear();
   resetEncounterDraftWriteGateForTests();
   vi.unstubAllGlobals();
 });
@@ -1400,6 +1401,220 @@ describe("Doctor Web patient slice", () => {
         "Idempotency-Key": expect.stringMatching(/^note-confirm-/),
       }),
     });
+  });
+
+  it("retains the original note key and blocks writes until an audited readback confirms success", async () => {
+    const workspace = {
+      patient: {
+        id: "patient-7",
+        displayName: "合成患者",
+        identityConfirmation: "not-recorded" as const,
+      },
+      currentEncounter: {
+        id: "encounter-current",
+        patientId: "patient-7",
+        status: "in-progress" as const,
+        startedAt: "2026-08-22T00:00:00.000Z",
+      },
+      clinicId: "clinic-a",
+      history: [],
+    };
+    let confirmedRead = false;
+    let readCount = 0;
+    const savedNote = {
+      id: "note-saved",
+      encounterId: "encounter-current",
+      patientId: "patient-7",
+      status: "draft",
+      formalState: "blocked",
+      version: 1,
+      subjective: "合成主诉",
+    };
+    const fetchMock = vi.fn((url: string, options?: RequestInit) => {
+      if (url.includes("/workspace")) {
+        return Promise.resolve(jsonResponse({ data: { workspace } }));
+      }
+      if (url.includes("/clinical-history")) {
+        return Promise.resolve(
+          jsonResponse({ data: { history: emptyClinicalHistory() } }),
+        );
+      }
+      if (url.endsWith("/note-draft") && options?.method === "PUT") {
+        return Promise.resolve(jsonResponse({ data: { note: savedNote } }));
+      }
+      if (url.endsWith("/note-draft")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              note: confirmedRead
+                ? { ...savedNote, formalState: "confirmed" }
+                : null,
+            },
+          }),
+        );
+      }
+      if (url.includes("/note-confirm-operations/")) {
+        readCount += 1;
+        confirmedRead = readCount > 1;
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              operationId: "a".repeat(64),
+              status: confirmedRead ? "SUCCEEDED" : "OUTCOME_UNKNOWN",
+            },
+          }),
+        );
+      }
+      if (url.endsWith("/note-confirm") && options?.method === "POST") {
+        return Promise.resolve(
+          jsonResponse(
+            {
+              error: {
+                code: "CLINICAL_WRITE_OUTCOME_UNKNOWN",
+                message: "结果不明",
+              },
+            },
+            false,
+          ),
+        );
+      }
+      return Promise.resolve(jsonResponse({ data: { note: null } }));
+    });
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
+
+    const view = render(
+      <DoctorWorkspacePanel encounter={workspace.currentEncounter} />,
+    );
+    await waitFor(() =>
+      expect(screen.getByLabelText("主诉与现病史")).not.toBeDisabled(),
+    );
+    fireEvent.change(screen.getByLabelText("主诉与现病史"), {
+      target: { value: "合成主诉" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "保存医生草稿" }));
+    await screen.findByText(/当前草稿版本：1/);
+    fireEvent.click(screen.getByRole("button", { name: "确认正式病历" }));
+
+    expect(
+      await screen.findByText(/病历确认结果不明；原操作键/),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "确认正式病历" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "保存医生草稿" })).toBeDisabled();
+    expect(
+      sessionStorage.getItem("clinic-note-confirm-pending:encounter-current"),
+    ).toMatch(/^note-confirm-/);
+    expect(
+      fetchMock.mock.calls.filter(([url]) =>
+        String(url).endsWith("/note-confirm"),
+      ),
+    ).toHaveLength(1);
+
+    view.unmount();
+    render(<DoctorWorkspacePanel encounter={workspace.currentEncounter} />);
+    expect(
+      await screen.findByText(/病历确认结果不明；原操作键/),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "保存医生草稿" })).toBeDisabled();
+
+    fireEvent.click(screen.getByRole("button", { name: "只读核对原操作" }));
+    expect(
+      await screen.findByRole("button", { name: "用原键恢复确认" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "保存医生草稿" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "只读核对原操作" }));
+    expect(
+      await screen.findByText("已医生确认（正式病历）"),
+    ).toBeInTheDocument();
+    expect(
+      sessionStorage.getItem("clinic-note-confirm-pending:encounter-current"),
+    ).toBeNull();
+  });
+
+  it("replays only the original note key after an uncertain readback", async () => {
+    const originalKey = "note-confirm-00000000-0000-4000-8000-000000000001";
+    sessionStorage.setItem(
+      "clinic-note-confirm-pending:encounter-current",
+      originalKey,
+    );
+    const workspace = {
+      patient: {
+        id: "patient-7",
+        displayName: "合成患者",
+        identityConfirmation: "not-recorded" as const,
+      },
+      currentEncounter: {
+        id: "encounter-current",
+        patientId: "patient-7",
+        status: "in-progress" as const,
+        startedAt: "2026-08-22T00:00:00.000Z",
+      },
+      clinicId: "clinic-a",
+      history: [],
+    };
+    const fetchMock = vi.fn((url: string, options?: RequestInit) => {
+      if (url.includes("/workspace"))
+        return Promise.resolve(jsonResponse({ data: { workspace } }));
+      if (url.includes("/clinical-history")) {
+        return Promise.resolve(
+          jsonResponse({ data: { history: emptyClinicalHistory() } }),
+        );
+      }
+      if (url.endsWith("/note-draft")) {
+        return Promise.resolve(jsonResponse({ data: { note: null } }));
+      }
+      if (url.includes("/note-confirm-operations/")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: { operationId: "a".repeat(64), status: "OUTCOME_UNKNOWN" },
+          }),
+        );
+      }
+      if (url.endsWith("/note-confirm") && options?.method === "POST") {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              note: {
+                id: "note-1",
+                encounterId: "encounter-current",
+                patientId: "patient-7",
+                status: "draft",
+                formalState: "confirmed",
+                version: 1,
+              },
+              revision: { revisionNo: 0 },
+              replayed: true,
+            },
+          }),
+        );
+      }
+      return Promise.resolve(jsonResponse({ data: { note: null } }));
+    });
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
+
+    render(<DoctorWorkspacePanel encounter={workspace.currentEncounter} />);
+    expect(
+      await screen.findByText(/病历确认结果不明；原操作键/),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "保存医生草稿" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "只读核对原操作" }));
+    fireEvent.click(
+      await screen.findByRole("button", { name: "用原键恢复确认" }),
+    );
+    expect(
+      await screen.findByText("已医生确认（正式病历）"),
+    ).toBeInTheDocument();
+    const writes = fetchMock.mock.calls.filter(
+      ([url, options]) =>
+        String(url).endsWith("/note-confirm") &&
+        (options as RequestInit)?.method === "POST",
+    );
+    expect(writes).toHaveLength(1);
+    expect((writes[0]?.[1] as RequestInit).headers).toMatchObject({
+      "Idempotency-Key": originalKey,
+    });
+    expect(
+      sessionStorage.getItem("clinic-note-confirm-pending:encounter-current"),
+    ).toBeNull();
   });
 
   it("loads a confirmed note as read-only formal documentation", async () => {

@@ -4,6 +4,7 @@ export type ClinicalRecordAuditAction =
   | "ALLERGY_READ"
   | "NOTE_CONFIRM"
   | "NOTE_CORRECTION"
+  | "NOTE_OPERATION_READ"
   | "PRESCRIPTION_SIGN"
   | "PRESCRIPTION_DECLINE"
   | "PRESCRIPTION_PRINT_PREVIEW"
@@ -45,4 +46,17 @@ export interface ClinicalRecordAuditInput {
 
 export interface ClinicalRecordAuditRepository {
   append(input: ClinicalRecordAuditInput): Promise<void>;
+  /** Same-actor, same-scope, original-operation readback; absence never proves no write. */
+  findNoteOperationOutcome?(input: {
+    tenantId: string;
+    clinicId: string;
+    actorId: string;
+    patientId: string;
+    encounterId: string;
+    operationId: string;
+    action: "NOTE_CONFIRM" | "NOTE_CORRECTION";
+  }): Promise<{
+    status: "SUCCEEDED" | "FAILED" | "OUTCOME_UNKNOWN" | "NOT_FOUND";
+    resourceId?: string;
+  }>;
 }

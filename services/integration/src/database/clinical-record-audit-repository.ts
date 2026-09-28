@@ -37,6 +37,59 @@ function clinicalRecordEventType(input: ClinicalRecordAuditInput): string {
 export class PostgresClinicalRecordAuditRepository implements ClinicalRecordAuditRepository {
   constructor(private readonly database: SqlExecutor) {}
 
+  async findNoteOperationOutcome(input: {
+    tenantId: string;
+    clinicId: string;
+    actorId: string;
+    patientId: string;
+    encounterId: string;
+    operationId: string;
+    action: "NOTE_CONFIRM" | "NOTE_CORRECTION";
+  }): Promise<{
+    status: "SUCCEEDED" | "FAILED" | "OUTCOME_UNKNOWN" | "NOT_FOUND";
+    resourceId?: string;
+  }> {
+    const result = await this.database.query<{
+      event_type: string;
+      resource_id: string | null;
+    }>(
+      `SELECT event_type, resource_id
+       FROM clinical_record_audit_event
+       WHERE tenant_id = $1 AND clinic_id = $2 AND actor_id = $3
+         AND patient_id = $4 AND encounter_id = $5
+         AND operation_id = $6 AND resource_type = 'EncounterNote'
+         AND event_type IN ($7, $8, $9, $10)
+       ORDER BY CASE event_type
+         WHEN $8 THEN 0 WHEN $9 THEN 1 WHEN $10 THEN 2 ELSE 3 END,
+         created_at DESC
+       LIMIT 1`,
+      [
+        input.tenantId,
+        input.clinicId,
+        input.actorId,
+        input.patientId,
+        input.encounterId,
+        input.operationId,
+        `${input.action}:ATTEMPTED`,
+        `${input.action}:SUCCEEDED`,
+        `${input.action}:OUTCOME_UNKNOWN`,
+        `${input.action}:FAILED`,
+      ],
+    );
+    const row = result.rows[0];
+    if (!row) return { status: "NOT_FOUND" };
+    if (row.event_type === `${input.action}:SUCCEEDED`) {
+      return {
+        status: "SUCCEEDED",
+        ...(row.resource_id ? { resourceId: row.resource_id } : {}),
+      };
+    }
+    if (row.event_type === `${input.action}:FAILED`) {
+      return { status: "FAILED" };
+    }
+    return { status: "OUTCOME_UNKNOWN" };
+  }
+
   async append(input: ClinicalRecordAuditInput): Promise<void> {
     const terminalSuccess = input.outcome === "SUCCEEDED" && input.operationId;
     const inserted = await this.database.query<{ id: string }>(

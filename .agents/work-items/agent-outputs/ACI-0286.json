@@ -1,0 +1,211 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0286b001-2026-4286-b286-000000000001",
+  "work_item_id": "ACI-0286",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0286a001-2026-4286-a286-000000000002",
+  "causation_id": "0286a001-2026-4286-a286-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-02-D clinical dx implementation"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-repair/route-gate.log",
+      "integrity_sha256": "c0a6301f01cb59851f8c25b1577118091ffd804ebc74bda26de1086d86644bfb",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-repair/model-only.log",
+      "integrity_sha256": "f4f003bc15aa857bdefb807b485f4d79aa330dc05d5c41f07608f752428d334c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-repair/model-unit.log",
+      "integrity_sha256": "9e65c5fc837a20062404274adf6d62b62ed1322e7ff0aac0c857c0a05adc1542",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-repair/integration-full.log",
+      "integrity_sha256": "17823c138a221d36cfdf1fc6325c8f93a82abc9958c1f4dde50c8aef18eaf9db",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-repair/doctor-web-full.log",
+      "integrity_sha256": "6d4d90de8e64308b9989522fc2c8fa9f4315868b19b860cdbcc34ec50728d249",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-repair/typecheck.log",
+      "integrity_sha256": "8e94b52b3a563deba3b2e5b4de85e8f12db8e8308c9431126e485e77fc3c461d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-repair/slice-eslint.log",
+      "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-repair/slice-prettier.log",
+      "integrity_sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-repair/commands-and-status.md",
+      "integrity_sha256": "670b23843fff2b0b2a218f7e6076b469f1b1dc547b9489b328c919c450098853",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-repair/implementation-matrix.md",
+      "integrity_sha256": "2bb89c213033edf1a299c3618929cd859f0d3530b39e66706340b5e34a28be34",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-repair/root-cause-plan.md",
+      "integrity_sha256": "c5ae9546acd7c99803a4c2eabb88dda8f0b3551f5f4366030e7e789bab2a67d7",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "audit",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0286-VR-028601.md",
+      "integrity_sha256": "22917d8505fd80868bfc8ba975cec4cacfda46e7afcfab93fd715a3c6a4f9939",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-G102D-AUTHORIZATION",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "policy_ruling"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "ACI-0286 首轮 VR-028601 为 FAIL；原实现者 antigravity@host 的模拟门禁与候选固化缺口已由 codex@host 在隔离分支返修。test:clin-dx 现在运行真实 HTTP route 契约 85/85；38/38 模型测试单列。病历确认/补正写前审计失败继续失败关闭；本地提交后 FHIR 或终态审计失败返回 CLINICAL_WRITE_OUTCOME_UNKNOWN，新增同 actor/scope 的审计只读核对，前端保留原键并锁闭新写，核对成功才解锁，未知时只可显式原键恢复。Integration 全量 1463 pass/36 skip，Doctor Web 269 pass，typecheck、切片 ESLint/Prettier 通过。以上为返修作者自检，物理 PostgreSQL、外部 Medplum/Dex、浏览器 E2E 未测；不得据此签独立 PASS。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://infra/operations/pre-pilot-gates/verify-clin-dx-e2e.mjs",
+      "integrity_sha256": "c1f13fb5b89bf7e022761ca36849ce4d2911d9a8e9d32f4782dde0f6cb9cb0ad",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://infra/operations/pre-pilot-gates/verify-clin-dx-e2e.test.mjs",
+      "integrity_sha256": "de6d082987f829b680666838127d6413de73fe1c4199825bbe44c73040d20fda",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/routes/clinical-notes.ts",
+      "integrity_sha256": "329044f21c1068aee71b733846a13f223cdb1bbe21a32228488ca9bd8662cfe7",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/database/clinical-record-audit-repository.ts",
+      "integrity_sha256": "2b7007147740bc2e5a8b030c7639211838d06dead8b7e2038f0d239f06bcd3f6",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+      "integrity_sha256": "4d03c5aa00a52d8845da4c8c5ffe602eae368d0c76b231b4da23d95961e1a9b2",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/api/clinic-api.ts",
+      "integrity_sha256": "3bb7b13db90bdc693a8809ef5a90bc86a0f3434c58bcde2c3f70ba5c62621b0b",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "BOUND-G1-02D-FORMAL-NOTE-EXPLICIT-CONFIRMATION",
+    "BOUND-G1-02D-CONFIRMED-NOTE-AMENDMENT-STATE-MACHINE",
+    "BOUND-G1-02D-INDEPENDENT-DIAGNOSIS-CONFIRMATION",
+    "BOUND-G1-02D-UNCONFIRMED-DIAGNOSIS-MEDICATION-ABSTENTION",
+    "BOUND-G1-02D-AUDIT-FAILURE-FAIL-CLOSED",
+    "BOUND-G1-02D-UNKNOWN-OUTCOME-RECOVERY"
+  ],
+  "risk_and_fallback": "修复代码仍待另一位非 antigravity@host/codex@host 的独立复核；VR-028601 首轮 FAIL 保留。本地事务内审计回滚仅有模拟/静态证据，物理 PostgreSQL、外部 Medplum/Dex、浏览器 E2E NOT_RUN。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 保持，不 merge/push/deploy。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "非修复作者从 exact Candidate SHA 与 Parent SHA 在干净 detached worktree 复核完整 CC-00～CC-07 矩阵",
+      "物理 PostgreSQL 与外部 Medplum/Dex/浏览器测试按真实执行范围标识，未执行的保持 NOT_RUN"
+    ],
+    "blocked_by": [
+      "VR-028601 首轮 FAIL 尚未由非修复作者关闭",
+      "项目所有者最终验收未授予"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-repair/root-cause-plan.md",
+      "integrity_sha256": "c5ae9546acd7c99803a4c2eabb88dda8f0b3551f5f4366030e7e789bab2a67d7",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0286-VR-028601.md",
+      "integrity_sha256": "22917d8505fd80868bfc8ba975cec4cacfda46e7afcfab93fd715a3c6a4f9939",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "dbb41b6965ba9007df74f51af109fb49eff0d41b1a86a08ef70260213672b3aa"
+}

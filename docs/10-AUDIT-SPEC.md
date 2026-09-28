@@ -133,6 +133,8 @@ ACI-0178 接诊完成复用 `clinical_write_intent` / `clinical_write_audit_even
 
 ACI-0179 正式诊断确认复用 `clinical_write_intent` / `clinical_write_audit_event`，事件为 `CONDITION_CONFIRM` / `CONDITION_CONFIRMED` 与必要的 `CLINICAL_WRITE_RECONCILED`，所有 intent、outcome 与恢复记录的 `resource_type` 必须为 `Condition`。仅记录 actor/role、tenant/clinic、patient/encounter、Condition 标识、correlation ID、散列幂等引用、结果和稳定失败码；不得记录诊断名称、编码列表、说明原文、FHIR JSON 或原始幂等键。intent 失败不得调用 Medplum；响应校验失败不得写成功 outcome；timeout-after-success 只能按相同幂等引用与精确 Encounter 对账。
 
+ACI-0286 正式病历确认/补正的写前 `ATTEMPTED`、终态 `SUCCEEDED` / `FAILED` / `OUTCOME_UNKNOWN` 仍按原 HMAC operation ID 关联。写前审计失败必须在任何本地或 FHIR 写入前拒绝；本地事务中的 `clinical_audit_event` 失败必须回滚病历状态。已经提交本地修订后若终态审计或 FHIR 同步失败，不能将 503 描述成「未修改」；统一报告 `CLINICAL_WRITE_OUTCOME_UNKNOWN`，原操作键保留并由相同身份核对/重放。`NOTE_OPERATION_READ` 为同权限、同范围的只读对账访问审计，每次读取都追加事件，不保存原幂等键或病历正文；读取审计不可用则不返回操作状态。
+
 敏感日志扫描把第一方 `e2e` 测试纳入凭据回退专项规则：密码、secret、token 或 API key 环境变量不得带字符串字面量回退。测试账号凭据只能由运行时环境注入，缺失时认证型 E2E 必须显式跳过或失败关闭，不得把可用凭据提交到代码。
 
 ## ACI-0181 Appointment 审计

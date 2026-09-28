@@ -1,0 +1,15 @@
+package.json:44:    "test:clin-dx": "node infra/operations/pre-pilot-gates/verify-clin-dx-e2e.mjs --self-test",
+infra\operations\pre-pilot-gates\verify-clin-dx-e2e.test.mjs:8:  evaluateClinDxRequest,
+infra\operations\pre-pilot-gates\verify-clin-dx-e2e.test.mjs:9:} from "./verify-clin-dx-e2e.mjs";
+infra\operations\pre-pilot-gates\verify-clin-dx-e2e.test.mjs:38:test("evaluateClinDxRequest enforces fail-closed on audit failure for note confirm", () => {
+infra\operations\pre-pilot-gates\verify-clin-dx-e2e.test.mjs:39:  const result = evaluateClinDxRequest({
+infra\operations\pre-pilot-gates\verify-clin-dx-e2e.test.mjs:56:test("evaluateClinDxRequest denies non-doctor from confirming note", () => {
+infra\operations\pre-pilot-gates\verify-clin-dx-e2e.test.mjs:57:  const result = evaluateClinDxRequest({
+infra\operations\pre-pilot-gates\verify-clin-dx-e2e.test.mjs:73:test("evaluateClinDxRequest abstains on medication candidates when encounter has no confirmed diagnosis", () => {
+infra\operations\pre-pilot-gates\verify-clin-dx-e2e.test.mjs:74:  const result = evaluateClinDxRequest({
+infra\operations\pre-pilot-gates\verify-clin-dx-e2e.test.mjs:92:test("evaluateClinDxRequest permits medication candidates when encounter has confirmed diagnosis", () => {
+infra\operations\pre-pilot-gates\verify-clin-dx-e2e.test.mjs:93:  const result = evaluateClinDxRequest({
+infra\operations\pre-pilot-gates\verify-clin-dx-e2e.test.mjs:117:test("verify-clin-dx-e2e.mjs runs --self-test CLI successfully", () => {
+infra\operations\pre-pilot-gates\verify-clin-dx-e2e.test.mjs:119:    new URL("./verify-clin-dx-e2e.mjs", import.meta.url),
+infra\operations\pre-pilot-gates\verify-clin-dx-e2e.mjs:29:export function evaluateClinDxRequest(context) {
+infra\operations\pre-pilot-gates\verify-clin-dx-e2e.mjs:1229:    const result = evaluateClinDxRequest(tc.context);

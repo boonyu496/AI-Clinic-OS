@@ -1,0 +1,88 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci-0286-review/Clinic Management System/services/integration
+
+ ✓ src/routes/clinical-records.test.ts > ACI-0114 clinical record routes > allows a qualified nurse to record only an unconfirmed allergy 242ms
+ ✓ src/routes/clinical-records.test.ts > ACI-0114 clinical record routes > denies allergy verification to a nurse even with a current qualification 27ms
+ ✓ src/routes/clinical-records.test.ts > ACI-0114 clinical record routes > passes an opaque Medplum versionId through allergy verification unchanged 20ms
+ ✓ src/routes/clinical-records.test.ts > ACI-0114 clinical record routes > fails closed when the principal has no PractitionerRole binding 20ms
+ ✓ src/routes/clinical-records.test.ts > ACI-0114 clinical record routes > denies a doctor role paired only with a registered-nurse qualification 17ms
+ ✓ src/routes/clinical-notes.test.ts > clinical note draft API > keeps note reads and writes closed unless repository and identity controls are configured 242ms
+ ✓ src/routes/clinical-notes.test.ts > clinical note draft API > restores a scoped qualified doctor draft only after server-side authorization 29ms
+ ✓ src/routes/clinical-notes.test.ts > clinical note draft API > saves an attributed qualified doctor draft only after server-side authorization 24ms
+ ✓ src/routes/clinical-notes.test.ts > clinical note draft API > refuses a non-doctor role before any encounter or working-layer read 21ms
+ ✓ src/routes/clinical-notes.test.ts > clinical note draft API > refuses a doctor role without an active physician qualification before any note write 23ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate API > abstains without a confirmed diagnosis on the current encounter 266ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate API > denies a nurse 23ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate API > evaluates mixed western and TCM proposal alternatives separately 37ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate API > keeps TCM engine PASS from becoming an L4 safety pass 35ms
+ ✓ src/routes/clinical-records.test.ts > ACI-0114 clinical record routes > rejects caller-supplied recorder and verification state before any write 20ms
+ ✓ src/routes/clinical-records.test.ts > ACI-0114 clinical record routes > enforces X-Care-Encounter-Id header on GET vital-signs and allergies 24ms
+ ✓ src/routes/clinical-records.test.ts > ACI-0114 clinical record routes > handles vital sign correction with weak ETag and Idempotency-Key 15ms
+ ✓ src/routes/clinical-records.test.ts > ACI-0114 clinical record routes > handles allergy correction: allows nurse on unconfirmed but denies on confirmed 23ms
+ ✓ src/routes/clinical-records.test.ts > ACI-0114 clinical record routes > allows a physician to read encounter-bound clinical history 10ms
+ ✓ src/routes/clinical-records.test.ts > ACI-0114 clinical record routes > fails closed on clinical history when qualification is Practitioner not PractitionerRole 14ms
+ ✓ src/routes/clinical-records.test.ts > ACI-0114 clinical record routes > denies clinical history reads to a qualified nurse 7ms
+ ✓ src/routes/clinical-records.test.ts > ACI-0114 clinical record routes > denies clinical history reads to a clinic administrator 14ms
+ ✓ src/routes/clinical-notes.test.ts > clinical note draft API > rejects client attempts to inject final or review state into a draft 18ms
+ ✓ src/routes/clinical-notes.test.ts > clinical note draft API > denies browser-requested tenant or clinic scopes outside trusted active membership 31ms
+ ✓ src/routes/clinical-notes.test.ts > clinical note confirmation/correction API (ACI-0115) > fails before the local commit when formal-note synchronization is unavailable 16ms
+ ✓ src/routes/clinical-notes.test.ts > clinical note confirmation/correction API (ACI-0115) > confirms a draft via the explicit doctor-only action with full audit trail 19ms
+ ✓ src/routes/clinical-notes.test.ts > clinical note confirmation/correction API (ACI-0115) > fails closed with 503 when the clinical audit store is unconfigured 11ms
+ ✓ src/routes/clinical-notes.test.ts > clinical note confirmation/correction API (ACI-0115) > denies nurse confirmation with 403 CLINICAL_INSUFFICIENT_QUALIFICATION before any encounter read or state change 8ms
+ ✓ src/routes/clinical-notes.test.ts > clinical note confirmation/correction API (ACI-0115) > denies nurse correction with 403 CLINICAL_INSUFFICIENT_QUALIFICATION before any encounter read or state change 10ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate API > does not allow applying a BLOCKED candidate and never signs 28ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate API > rejects a stored selectable+BLOCKED contradiction without writing a draft 16ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate API > writes a non-blocked western candidate into the prescription draft only 28ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate API > degrades when knowledge retrieval is unconfigured and does not block the route contract 9ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate API > fail-closes generation when L4 audit cannot be written 19ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate API > does not wire the optional live LLM proposer from the app entry 1ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate API > rejects WESTERN_DRUG generation and forged apply for TCM-only clinics 15ms
+ ✓ src/routes/clinical-records.test.ts > ACI-0114 clinical record routes > denies clinical history reads to a doctor without physician qualification 9ms
+ ✓ src/routes/clinical-records.test.ts > ACI-0114 clinical record routes > hides clinical history encounter existence across scope with 404 9ms
+ ✓ src/routes/clinical-records.test.ts > ACI-0114 clinical record routes > does not return clinical history when the read audit fails 8ms
+ ✓ src/routes/clinical-records.test.ts > ACI-0114 clinical record routes > allows a qualified physician doctor to confirm encounter condition 11ms
+ ✓ src/routes/clinical-records.test.ts > ACI-0114 clinical record routes > rejects non-final condition confirmation status 0 6ms
+ ✓ src/routes/clinical-records.test.ts > ACI-0114 clinical record routes > rejects non-final condition confirmation status 1 8ms
+ ✓ src/routes/clinical-records.test.ts > ACI-0114 clinical record routes > denies a nurse from confirming encounter condition 7ms
+ ✓ src/routes/clinical-notes.test.ts > clinical note confirmation/correction API (ACI-0115) > appends a correction revision with structured reason and records it in audit 12ms
+ ✓ src/routes/clinical-notes.test.ts > clinical note confirmation/correction API (ACI-0115) > rejects corrections without a structured reason code before any write 12ms
+ ✓ src/routes/clinical-notes.test.ts > clinical note confirmation/correction API (ACI-0115) > records FAILED terminal audit for deterministic rejections such as double confirmation 9ms
+ ✓ src/routes/clinical-notes.test.ts > clinical note confirmation/correction API (ACI-0115) > rejects PUT /note-draft with 409 NOTE_ALREADY_CONFIRMED when note is already confirmed or voided 13ms
+ ✓ src/routes/clinical-notes.test.ts > clinical note confirmation/correction API (ACI-0115) > rejects correction with 409 NOTE_VERSION_CONFLICT on optimistic concurrency mismatch 8ms
+ ✓ src/routes/clinical-notes.test.ts > clinical note confirmation/correction API (ACI-0115) > syncs ENTERED_IN_ERROR to clinical gateway upon voiding correction 9ms
+ ✓ src/routes/clinical-notes.test.ts > clinical note confirmation/correction API (ACI-0115) > retries formal-note sync when a correction replays the local commit 6ms
+ ✓ src/routes/clinical-notes.test.ts > clinical note confirmation/correction API (ACI-0115) > rejects confirmNote on voided note with 409 NOTE_ALREADY_VOIDED 13ms
+ ✓ src/routes/clinical-notes.test.ts > clinical note confirmation/correction API (ACI-0115) > rejects correctNote on voided note with 409 NOTE_ALREADY_VOIDED 7ms
+ ✓ src/routes/clinical-notes.test.ts > clinical note confirmation/correction API (ACI-0115) > exposes the immutable revision chain for display semantics (R6) 6ms
+ ✓ src/routes/clinical-notes.test.ts > clinical note confirmation/correction API (ACI-0115) > retries formal-note sync after the local confirm committed but the first sync failed 8ms
+ ✓ src/routes/clinical-notes.test.ts > clinical note confirmation/correction API (ACI-0115) > fails closed with 503 CLINICAL_AUDIT_WRITE_FAILED when audit write throws 6ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate API > blocks and marks candidate unselectable when active medication causes drug interaction under clinic.p0.core, rejecting apply 16ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate API > enriches western medication candidate with approved instruction dosage and applies it to draft 16ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate API > marks candidate as NOT_ESTABLISHED and rejects apply with 409 when no active instruction exists (P1-5) 10ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate API > does not fake durationDays=3 when instruction lacks minDurationDays and rejects apply with 409 (P1-5) 19ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate API > rejects apply when confirmed diagnosis ICD does not match instruction indications 10ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate API > does not match instruction ICD-10 from a SNOMED coding with the same code string 11ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate API > rejects apply of adultDosage to a pediatric patient 11ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate API > rejects apply when current medication plus candidate is a blocked whole prescription 19ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate API > applies a matching instruction after reading synthetic FHIR observations 11ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate API > replays the same apply key and conflicts on a different payload 22ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate API > rejects apply when the client expectedVersion does not match the stored draft 9ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate API > fails closed when generate has no prescription draft repository 10ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate API > fails closed when findDraft throws or returns a draft bound to another patient 16ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate API > fails closed when an unpublished current-medication or draft code cannot be classified 17ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate API > returns 503 when L4 persist is unconfigured and denies clinic admin receipt lookup 13ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate published TCM formula expansion > expands a published formula through the default proposer and blocks 十八反 10ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate published TCM formula expansion > expands published same-substance totals through the default proposer 11ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate published TCM formula expansion > abstains a published formula that still lacks amount or processing 8ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate published TCM formula expansion > abstains dirty persisted amountG without 500 or KNOWLEDGE_UNAVAILABLE 10ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate published TCM formula expansion > does not propose a revoked clinic formula 8ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate published TCM formula expansion > does not use another clinic's same formula code 10ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate published TCM formula expansion > abstains a published formula candidate when an active western medication is already in use 10ms
+ ✓ src/routes/medication-candidates.test.ts > medication candidate published TCM formula expansion > abstains a western candidate when the encounter draft already has a published herb 8ms
+
+ Test Files  3 passed (3)
+      Tests  78 passed (78)
+   Start at  08:45:06
+   Duration  2.49s (transform 2.75s, setup 0ms, import 4.49s, tests 1.84s, environment 0ms)
+
+exit_code=0

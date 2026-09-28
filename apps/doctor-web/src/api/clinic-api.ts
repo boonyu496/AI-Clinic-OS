@@ -2225,6 +2225,36 @@ export async function confirmEncounterNote(
   return response.data.note;
 }
 
+export async function getNoteConfirmationOperation(
+  encounterId: string,
+  idempotencyKey: string,
+): Promise<{
+  operationId: string;
+  status: "SUCCEEDED" | "FAILED" | "OUTCOME_UNKNOWN";
+  resourceId?: string;
+}> {
+  const response = await apiRequest<{
+    data: {
+      operationId: string;
+      status: "SUCCEEDED" | "FAILED" | "OUTCOME_UNKNOWN";
+      resourceId?: string;
+    };
+  }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/note-confirm-operations/${encodeURIComponent(idempotencyKey)}`,
+  );
+  if (
+    !response.data ||
+    !/^[a-f0-9]{64}$/.test(response.data.operationId) ||
+    !["SUCCEEDED", "FAILED", "OUTCOME_UNKNOWN"].includes(response.data.status)
+  ) {
+    throw new ClinicApiError(
+      "CLINICAL_NOTE_OPERATION_INVALID_RESPONSE",
+      "病历操作核对响应无效；继续保持写入锁闭。",
+    );
+  }
+  return response.data;
+}
+
 export async function generateAiDraft(
   encounterId: string,
   syntheticNarrative: string,

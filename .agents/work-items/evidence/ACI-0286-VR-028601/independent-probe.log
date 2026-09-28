@@ -1,0 +1,61 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci-0286-review/Clinic Management System/services/integration
+
+ ✓ src/routes/clinical-notes.independent-review.test.ts > clinical note draft API > keeps note reads and writes closed unless repository and identity controls are configured 181ms
+ ✓ src/routes/clinical-notes.independent-review.test.ts > clinical note draft API > restores a scoped qualified doctor draft only after server-side authorization 22ms
+ ✓ src/routes/clinical-notes.independent-review.test.ts > clinical note draft API > saves an attributed qualified doctor draft only after server-side authorization 15ms
+ ✓ src/routes/clinical-notes.independent-review.test.ts > clinical note draft API > refuses a non-doctor role before any encounter or working-layer read 12ms
+ ✓ src/routes/clinical-notes.independent-review.test.ts > clinical note draft API > refuses a doctor role without an active physician qualification before any note write 14ms
+ ✓ src/routes/clinical-notes.independent-review.test.ts > clinical note draft API > rejects client attempts to inject final or review state into a draft 12ms
+ ✓ src/routes/clinical-notes.independent-review.test.ts > clinical note draft API > denies browser-requested tenant or clinic scopes outside trusted active membership 21ms
+ ✓ src/routes/clinical-notes.independent-review.test.ts > clinical note confirmation/correction API (ACI-0115) > fails before the local commit when formal-note synchronization is unavailable 13ms
+ ✓ src/routes/clinical-notes.independent-review.test.ts > clinical note confirmation/correction API (ACI-0115) > confirms a draft via the explicit doctor-only action with full audit trail 8ms
+ ✓ src/routes/clinical-notes.independent-review.test.ts > clinical note confirmation/correction API (ACI-0115) > fails closed with 503 when the clinical audit store is unconfigured 9ms
+ ✓ src/routes/clinical-notes.independent-review.test.ts > clinical note confirmation/correction API (ACI-0115) > denies nurse confirmation with 403 CLINICAL_INSUFFICIENT_QUALIFICATION before any encounter read or state change 6ms
+ ✓ src/routes/clinical-notes.independent-review.test.ts > clinical note confirmation/correction API (ACI-0115) > denies nurse correction with 403 CLINICAL_INSUFFICIENT_QUALIFICATION before any encounter read or state change 9ms
+ ✓ src/routes/clinical-notes.independent-review.test.ts > clinical note confirmation/correction API (ACI-0115) > appends a correction revision with structured reason and records it in audit 9ms
+ ✓ src/routes/clinical-notes.independent-review.test.ts > clinical note confirmation/correction API (ACI-0115) > rejects corrections without a structured reason code before any write 9ms
+ ✓ src/routes/clinical-notes.independent-review.test.ts > clinical note confirmation/correction API (ACI-0115) > records FAILED terminal audit for deterministic rejections such as double confirmation 6ms
+ ✓ src/routes/clinical-notes.independent-review.test.ts > clinical note confirmation/correction API (ACI-0115) > rejects PUT /note-draft with 409 NOTE_ALREADY_CONFIRMED when note is already confirmed or voided 11ms
+ ✓ src/routes/clinical-notes.independent-review.test.ts > clinical note confirmation/correction API (ACI-0115) > rejects correction with 409 NOTE_VERSION_CONFLICT on optimistic concurrency mismatch 6ms
+ ✓ src/routes/clinical-notes.independent-review.test.ts > clinical note confirmation/correction API (ACI-0115) > syncs ENTERED_IN_ERROR to clinical gateway upon voiding correction 7ms
+ ✓ src/routes/clinical-notes.independent-review.test.ts > clinical note confirmation/correction API (ACI-0115) > retries formal-note sync when a correction replays the local commit 6ms
+ ✓ src/routes/clinical-notes.independent-review.test.ts > clinical note confirmation/correction API (ACI-0115) > rejects confirmNote on voided note with 409 NOTE_ALREADY_VOIDED 9ms
+ ✓ src/routes/clinical-notes.independent-review.test.ts > clinical note confirmation/correction API (ACI-0115) > rejects correctNote on voided note with 409 NOTE_ALREADY_VOIDED 6ms
+ ✓ src/routes/clinical-notes.independent-review.test.ts > clinical note confirmation/correction API (ACI-0115) > exposes the immutable revision chain for display semantics (R6) 5ms
+ ✓ src/routes/clinical-notes.independent-review.test.ts > clinical note confirmation/correction API (ACI-0115) > retries formal-note sync after the local confirm committed but the first sync failed 7ms
+ ✓ src/routes/clinical-notes.independent-review.test.ts > clinical note confirmation/correction API (ACI-0115) > fails closed with 503 CLINICAL_AUDIT_WRITE_FAILED when audit write throws 7ms
+ × src/routes/clinical-notes.independent-review.test.ts > VR-028601 independent review probe (temporary) > requires no confirmed state after terminal audit failure 12ms
+   → expected true to be false // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/routes/clinical-notes.independent-review.test.ts > VR-028601 independent review probe (temporary) > requires no confirmed state after terminal audit failure
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/routes/clinical-notes.independent-review.test.ts:1119:23
+    1117|     expect(audit.append).toHaveBeenCalledTimes(2);
+    1118|     expect(clinicalGateway.syncFormalNote).toHaveBeenCalledTimes(1);
+    1119|     expect(confirmed).toBe(false);
+       |                       ^
+    1120|   });
+    1121| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 24 passed (25)
+   Start at  08:44:33
+   Duration  2.03s (transform 956ms, setup 0ms, import 1.41s, tests 423ms, environment 0ms)
+
+undefined
+C:\Users\陈雨\.codex\worktrees\aci-0286-review\Clinic Management System\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/routes/clinical-notes.independent-review.test.ts "--reporter=verbose"
+exit_code=1
