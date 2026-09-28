@@ -9,6 +9,27 @@ import {
 } from "./medication-candidate-applicability.js";
 
 describe("matchInstructionIndications", () => {
+  it("matches an indication category prefix to a more specific confirmed ICD-10 code", () => {
+    const result = matchInstructionIndications({
+      confirmedDiagnoses: [
+        { system: "http://hl7.org/fhir/sid/icd-10", code: "J06.9" },
+      ],
+      indications: [{ text: "急性上呼吸道感染", icd10Code: "J06" }],
+    });
+    expect(result.outcome).toBe("MATCH");
+  });
+
+  it("does not let a more specific indication cover a shorter diagnosis code", () => {
+    const result = matchInstructionIndications({
+      confirmedDiagnoses: [
+        { system: "http://hl7.org/fhir/sid/icd-10", code: "J06" },
+      ],
+      indications: [{ text: "急性上呼吸道感染", icd10Code: "J06.9" }],
+    });
+    expect(result.outcome).toBe("ABSTAIN");
+    expect(result.code).toBe("INDICATION_NOT_MATCHED");
+  });
+
   it("matches when a confirmed ICD-10 coding equals an instruction icd10Code", () => {
     const result = matchInstructionIndications({
       confirmedDiagnoses: [

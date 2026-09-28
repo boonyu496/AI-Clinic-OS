@@ -5,7 +5,7 @@ import {
 } from "./clinical-history.js";
 import type { DrugCatalogItem } from "./drug-catalog.js";
 import type { KnowledgeEvidencePackItem } from "./knowledge-retrieval.js";
-import type { DrugIndication } from "./knowledge-drug-instruction.js";
+import type { DrugIndication, StructuredDrugInstruction } from "./knowledge-drug-instruction.js";
 import {
   adultDosageAppliesToPatient,
   matchInstructionIndications,
@@ -42,6 +42,7 @@ import { unsignedCrossCheckSafetyIdentity } from "./cross-check-rule-pack-cosign
 
 export const l4MedicationCandidateMax = 4;
 export const l4SoftwareSliceId = "aci-0232-wp32-software-slice";
+export const l4ClinicalKnowledgeProposerVersion = "clinical-knowledge-proposer-v1";
 export const l4SyntheticProposerVersion = "synthetic-medication-proposer-v1";
 export const l4PromptVersion = "l4-medication-candidate-name-only-v1";
 
@@ -225,8 +226,8 @@ export function emptyMedicationCandidateResult(input: {
     tcmPackProductionPinned: false,
     softwareSliceId: l4SoftwareSliceId,
     proposer: {
-      id: input.proposerId ?? l4SyntheticProposerVersion,
-      version: input.proposerVersion ?? l4SyntheticProposerVersion,
+      id: input.proposerId ?? l4ClinicalKnowledgeProposerVersion,
+      version: input.proposerVersion ?? l4ClinicalKnowledgeProposerVersion,
       liveLlm: false,
     },
     promptVersion: l4PromptVersion,
@@ -784,8 +785,8 @@ export function assembleMedicationCandidateResult(input: {
     tcmPackProductionPinned: false,
     softwareSliceId: l4SoftwareSliceId,
     proposer: {
-      id: input.proposerId ?? l4SyntheticProposerVersion,
-      version: input.proposerVersion ?? l4SyntheticProposerVersion,
+      id: input.proposerId ?? l4ClinicalKnowledgeProposerVersion,
+      version: input.proposerVersion ?? l4ClinicalKnowledgeProposerVersion,
       liveLlm: false,
     },
     promptVersion: l4PromptVersion,
@@ -802,20 +803,212 @@ export function assembleMedicationCandidateResult(input: {
   };
 }
 
+export interface CatalogProductIdentity {
+  genericName: string;
+  dosageForm?: string | null;
+  strength?: string | null;
+}
+
+function normalizedIdentity(value: string | null | undefined): string {
+  return (value ?? "").trim().toLowerCase();
+}
+
+function productIdentityAgrees(
+  item: DrugCatalogItem,
+  product: CatalogProductIdentity,
+): boolean {
+  const form = normalizedIdentity(product.dosageForm);
+  const strength = normalizedIdentity(product.strength);
+  const itemForm = normalizedIdentity(item.dosageForm);
+  const itemStrength = normalizedIdentity(item.specification);
+  if (!form || !strength || !itemForm || !itemStrength) {
+    return false;
+  }
+  return form === itemForm && strength === itemStrength;
+}
+
 export function bindCatalogToProposedCandidate(input: {
   candidate: Omit<ProposedMedicationCandidate, "catalogItemId">;
   catalogItems: readonly DrugCatalogItem[];
+  product?: CatalogProductIdentity;
 }): ProposedMedicationCandidate {
-  const match = input.catalogItems.find(
-    (item) =>
-      item.status === "ACTIVE" &&
-      (item.clinicalCode === input.candidate.code ||
-        item.name === input.candidate.displayName ||
-        item.genericName === input.candidate.displayName),
+  const unbound = { ...input.candidate };
+  if (!input.product) {
+    return unbound;
+  }
+  const active = input.catalogItems.filter((item) => item.status === "ACTIVE");
+  const byCode = active.filter(
+    (item) => item.clinicalCode === input.candidate.code,
   );
-  return match
-    ? { ...input.candidate, catalogItemId: match.id }
-    : { ...input.candidate };
+  const preciseByCode = byCode.filter((item) =>
+    productIdentityAgrees(item, input.product!),
+  );
+  if (preciseByCode.length === 1) {
+    return { ...input.candidate, catalogItemId: preciseByCode[0]!.id };
+  }
+  if (byCode.length > 1) {
+    return unbound;
+  }
+  const byName = active.filter(
+    (item) =>
+      item.genericName === input.product!.genericName ||
+      item.name === input.product!.genericName ||
+      item.name === input.candidate.displayName ||
+      item.genericName === input.candidate.displayName,
+  );
+  const preciseByName = byName.filter((item) =>
+    productIdentityAgrees(item, input.product!),
+  );
+  if (preciseByName.length === 1 && byName.length === preciseByName.length) {
+    return { ...input.candidate, catalogItemId: preciseByName[0]!.id };
+  }
+  return unbound;
+}
+
+function diagnosisDisplays(
+  diagnoses: readonly ConditionDto[],
+): string[] {
+  const displays: string[] = [];
+  for (const diagnosis of diagnoses) {
+    for (const coding of diagnosis.code) {
+      const display = coding.display?.trim() ?? "";
+      if (display.length < 2) {
+        continue;
+      }
+      displays.push(display);
+      const stripped = display.replace(
+        /^(急性|慢性|轻度|中度|重度|亚急性|复发性)/,
+        "",
+      );
+      if (stripped.length >= 2 && stripped !== display) {
+        displays.push(stripped);
+      }
+    }
+  }
+  return displays;
+}
+
+function textOnlyIndicationAligns(
+  displays: readonly string[],
+  indications: readonly DrugIndication[],
+): boolean {
+  if (indications.some((item) => item.icd10Code?.trim())) {
+    return false;
+  }
+  const texts = indications
+    .map((item) => item.text.trim())
+    .filter((text) => text.length >= 2);
+  return displays.some((display) => {
+    const needle = display.toLowerCase();
+    if (needle.length < 2) {
+      return false;
+    }
+    return texts.some((text) => {
+      const haystack = text.toLowerCase();
+      return haystack.includes(needle) || needle.includes(haystack);
+    });
+  });
+}
+
+function instructionEvidence(
+  instruction: StructuredDrugInstruction,
+): KnowledgeEvidencePackItem {
+  return {
+    evidenceId: `instruction:${instruction.id}`,
+    chunkId: `instruction:${instruction.id}:indications`,
+    knowledgeDomain: "KB-DRUG-OFFICIAL",
+    sourceType: "OFFICIAL_DRUG_INSTRUCTION",
+    title: instruction.genericName,
+    version: instruction.versionLabel,
+    displayLabel: instruction.genericName,
+    snippet: instruction.indications.map((item) => item.text).join("；"),
+    code: instruction.drugCode,
+    identityKind: "drug",
+    releaseId: instruction.releaseId,
+    contentSha256: hashCanonicalJson({
+      drugCode: instruction.drugCode,
+      versionLabel: instruction.versionLabel,
+      indications: instruction.indications,
+    }),
+    originalSource: instruction.sourceName,
+    keywordScore: 0,
+    vectorScore: null,
+    weightedScore: 0,
+    isL4Candidate: false,
+    assistanceOnly: true,
+  };
+}
+
+export function proposeFromReviewedInstructions(input: {
+  tenantId: string;
+  clinicId: string;
+  diagnoses: readonly ConditionDto[];
+  instructions: readonly StructuredDrugInstruction[];
+  catalogItems: readonly DrugCatalogItem[];
+}): ProposedMedicationCandidate[] {
+  const confirmed = input.diagnoses.filter(isConfirmedConditionFact);
+  if (confirmed.length === 0) {
+    return [];
+  }
+  const displays = diagnosisDisplays(confirmed);
+  const confirmedCodes = confirmed.flatMap((item) => item.code);
+  const ranked: Array<{
+    candidate: ProposedMedicationCandidate;
+    matchPriority: number;
+  }> = [];
+
+  for (const instruction of input.instructions) {
+    if (
+      instruction.tenantId !== input.tenantId ||
+      instruction.clinicId !== input.clinicId ||
+      instruction.reviewStatus !== "APPROVED" ||
+      instruction.indications.length === 0
+    ) {
+      continue;
+    }
+    const coded = matchInstructionIndications({
+      confirmedDiagnoses: confirmedCodes,
+      indications: instruction.indications,
+    });
+    const matchPriority =
+      coded.outcome === "MATCH" ? 2 : textOnlyIndicationAligns(displays, instruction.indications) ? 1 : 0;
+    if (matchPriority === 0) {
+      continue;
+    }
+    const base: Omit<ProposedMedicationCandidate, "catalogItemId"> = {
+      candidateId: `l4:instruction:${instruction.id}`,
+      kind: "WESTERN_DRUG",
+      code: instruction.drugCode,
+      displayName: instruction.genericName,
+      evidence: [instructionEvidence(instruction)],
+      indications: instruction.indications,
+    };
+    ranked.push({
+      matchPriority,
+      candidate: bindCatalogToProposedCandidate({
+        candidate: base,
+        catalogItems: input.catalogItems,
+        product: {
+          genericName: instruction.genericName,
+          dosageForm: instruction.dosageForm,
+          strength: instruction.strength,
+        },
+      }),
+    });
+  }
+
+  ranked.sort((left, right) => {
+    if (right.matchPriority !== left.matchPriority) {
+      return right.matchPriority - left.matchPriority;
+    }
+    const leftBound = left.candidate.catalogItemId ? 1 : 0;
+    const rightBound = right.candidate.catalogItemId ? 1 : 0;
+    if (rightBound !== leftBound) {
+      return rightBound - leftBound;
+    }
+    return left.candidate.candidateId.localeCompare(right.candidate.candidateId);
+  });
+  return capMedicationCandidates(ranked.map((item) => item.candidate));
 }
 
 export function candidateIsSelectableForDraft(

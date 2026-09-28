@@ -35,9 +35,8 @@ function kindOf(
 }
 
 /**
- * Deterministic name-only proposer. Uses clinic APPROVED evidence identities
- * already ranked by Knowledge Profile. Does not invent doses, codes, or
- * official labels for SYNTHETIC sources.
+ * @deprecated 废弃过渡类：已被真实临床知识提出器 KnowledgeBasedMedicationCandidateProposer 替代。
+ * 生产主线与镜像严禁接线。禁止在无证据时倾倒目录。
  */
 export class SyntheticMedicationCandidateProposer implements MedicationCandidateProposer {
   readonly id = l4SyntheticProposerVersion;

@@ -29,6 +29,22 @@ function normalizeIcd(code: string): string {
   return code.trim().toUpperCase();
 }
 
+function icdToken(code: string): string {
+  return normalizeIcd(code).replaceAll(".", "");
+}
+
+export function indicationCodeCoversDiagnosis(
+  indicationCode: string,
+  diagnosisCode: string,
+): boolean {
+  const indication = icdToken(indicationCode);
+  const diagnosis = icdToken(diagnosisCode);
+  if (indication.length < 3 || diagnosis.length < 3) {
+    return false;
+  }
+  return diagnosis === indication || diagnosis.startsWith(indication);
+}
+
 const APPROVED_ICD10_SYSTEMS = new Set([
   FHIR_ICD10_SYSTEM,
   NHC_ICD10_CLINICAL_SYSTEM,
@@ -59,15 +75,15 @@ export function matchInstructionIndications(input: {
     };
   }
 
-  const diagnoses = new Set(
-    input.confirmedDiagnoses
-      .filter(
-        (item) =>
-          isApprovedIcd10System(item.system) && item.code.trim().length > 0,
-      )
-      .map((item) => normalizeIcd(item.code)),
+  const diagnoses = input.confirmedDiagnoses.filter(
+    (item) =>
+      isApprovedIcd10System(item.system) && item.code.trim().length > 0,
   );
-  const matched = instructionCodes.filter((code) => diagnoses.has(code));
+  const matched = instructionCodes.filter((code) =>
+    diagnoses.some((item) =>
+      indicationCodeCoversDiagnosis(code, item.code),
+    ),
+  );
   if (matched.length === 0) {
     return {
       outcome: "ABSTAIN",

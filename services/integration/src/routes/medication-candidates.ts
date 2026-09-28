@@ -2,7 +2,8 @@ import { createHash, randomUUID } from "node:crypto";
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import { z } from "zod";
 import { createClinicP0TcmCoreRulePack } from "../adapters/safety/clinic-p0-tcm-core-rule-pack.js";
-import { SyntheticMedicationCandidateProposer } from "../adapters/medication-candidates/synthetic-medication-candidate-proposer.js";
+import { KnowledgeBasedMedicationCandidateProposer } from "../adapters/medication-candidates/knowledge-based-medication-candidate-proposer.js";
+import { loadClinicReviewedDrugInstructions } from "../adapters/medication-candidates/clinic-reviewed-drug-instructions.js";
 import { authorizationActionIds } from "../domain/authorization-actions.js";
 import type {
   AuthenticatedPrincipal,
@@ -103,7 +104,7 @@ export interface MedicationCandidateRouteOptions {
 }
 
 const DEFAULT_CLINIC_TIMEZONE = "Asia/Shanghai";
-const defaultProposer = new SyntheticMedicationCandidateProposer();
+const defaultProposer = new KnowledgeBasedMedicationCandidateProposer();
 const applyBodySchema = z.strictObject({
   expectedVersion: z.number().int().min(0).default(0),
 });
@@ -433,6 +434,13 @@ export function registerMedicationCandidateRoutes(
           const catalogItems = options.drugCatalogReader
             ? await options.drugCatalogReader.search({ scope: context })
             : [];
+          const reviewedInstructions = await loadClinicReviewedDrugInstructions(
+            {
+              repository: options.knowledgeReferenceCatalogRepository,
+              tenantId: context.tenantId,
+              clinicId: context.clinicId,
+            },
+          );
           const proposed = await proposer.propose({
             tenantId: context.tenantId,
             clinicId: context.clinicId,
@@ -440,6 +448,7 @@ export function registerMedicationCandidateRoutes(
             diagnoses,
             evidence,
             catalogItems,
+            reviewedInstructions,
           });
           const enrichedProposed = await Promise.all(
             proposed.map(async (cand) => {

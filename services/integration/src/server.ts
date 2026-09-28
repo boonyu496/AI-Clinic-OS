@@ -28,7 +28,7 @@ import { PostgresSqlDatabase } from "./database/encounter-note-repository.js";
 import { LocalSafetyRulePackProvider } from "./adapters/safety/local-safety-rule-pack-provider.js";
 import { loadSignedClinicP0CoreRulePack } from "./adapters/safety/signed-clinic-rule-pack-loader.js";
 import { clinicP0CoreV1ContentHash } from "./adapters/safety/clinic-p0-core-rule-pack.js";
-import { SyntheticMedicationCandidateProposer } from "./adapters/medication-candidates/synthetic-medication-candidate-proposer.js";
+import { KnowledgeBasedMedicationCandidateProposer } from "./adapters/medication-candidates/knowledge-based-medication-candidate-proposer.js";
 import { PostgresMedicationCandidateStore } from "./database/medication-candidate-store.js";
 import { PostgresPrescriptionSafetyAuditRepository } from "./database/prescription-safety-audit-repository.js";
 import { PostgresEncounterAccessAuditRepository } from "./database/encounter-access-audit-repository.js";
@@ -183,7 +183,8 @@ const prescriptionSafetyAuditRepository = databaseDependencies
 const medicationCandidateStore = databaseDependencies
   ? new PostgresMedicationCandidateStore(databaseDependencies.database)
   : undefined;
-const medicationCandidateProposer = new SyntheticMedicationCandidateProposer();
+const medicationCandidateProposer =
+  new KnowledgeBasedMedicationCandidateProposer();
 
 const safetyRulePackProvider = new LocalSafetyRulePackProvider(
   loadSignedClinicP0CoreRulePack({

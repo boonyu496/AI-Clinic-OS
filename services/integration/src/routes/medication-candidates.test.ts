@@ -10,7 +10,7 @@ import {
   InMemoryMedicationCandidateApplyWriter,
 } from "../adapters/medication-candidates/in-memory-medication-candidate-apply-receipt-repository.js";
 import { InMemoryMedicationCandidateRunRepository } from "../adapters/medication-candidates/in-memory-medication-candidate-run-repository.js";
-import { SyntheticMedicationCandidateProposer } from "../adapters/medication-candidates/synthetic-medication-candidate-proposer.js";
+import { KnowledgeBasedMedicationCandidateProposer } from "../adapters/medication-candidates/knowledge-based-medication-candidate-proposer.js";
 import { createClinicP0CoreRulePack } from "../adapters/safety/clinic-p0-core-rule-pack.js";
 import { buildApp } from "../app.js";
 import type { AuthenticatedPrincipal } from "../domain/authorization.js";
@@ -299,7 +299,7 @@ async function appWith(overrides: Parameters<typeof buildApp>[0] = {}) {
     safetyRulePackProvider: safetyProvider(),
     knowledgeReferenceCatalogRepository:
       new InMemoryKnowledgeReferenceCatalogRepository(),
-    medicationCandidateProposer: new SyntheticMedicationCandidateProposer(),
+    medicationCandidateProposer: new KnowledgeBasedMedicationCandidateProposer(),
     drugCatalogReader: drugCatalogReader(),
     ...overrides,
     medicationCandidateAuditRepository: audit,
@@ -2386,7 +2386,7 @@ describe("medication candidate API", () => {
       safetyRulePackProvider: safetyProvider(),
       knowledgeReferenceCatalogRepository:
         new InMemoryKnowledgeReferenceCatalogRepository(),
-      medicationCandidateProposer: new SyntheticMedicationCandidateProposer(),
+      medicationCandidateProposer: new KnowledgeBasedMedicationCandidateProposer(),
       drugCatalogReader: drugCatalogReader(),
     });
     apps.push(unconfigured);
@@ -2639,12 +2639,46 @@ describe("medication candidate published TCM formula expansion", () => {
     });
   }
 
-  it("expands a published formula through the default proposer and blocks 十八反", async () => {
+  function formulaProposal(
+    code: string,
+    name: string,
+  ): ProposedMedicationCandidate {
+    return {
+      candidateId: `l4:${code}`,
+      kind: "TCM_FORMULA",
+      code,
+      displayName: name,
+      evidence: [
+        {
+          evidenceId: `ev:${code}`,
+          chunkId: `chunk:${code}`,
+          knowledgeDomain: "KB-CLINIC-INTERNAL",
+          sourceType: "CLINIC",
+          title: name,
+          version: "clinic-authored-v1",
+          displayLabel: name,
+          snippet: `${name}（${code}）`,
+          code,
+          identityKind: "formula",
+          releaseId: FORMULA_RELEASE_ID,
+          contentSha256: "c".repeat(64),
+          originalSource: "本诊所",
+          keywordScore: 0,
+          vectorScore: null,
+          weightedScore: 0,
+          isL4Candidate: false,
+          assistanceOnly: true,
+        },
+      ],
+    };
+  }
+
+  it("does not propose a formula whose stored indications are null", async () => {
     const catalog = new InMemoryKnowledgeReferenceCatalogRepository();
     await seedIncompatFormula(catalog);
     const app = await appWith({
       knowledgeReferenceCatalogRepository: catalog,
-      medicationCandidateProposer: new SyntheticMedicationCandidateProposer(),
+      medicationCandidateProposer: new KnowledgeBasedMedicationCandidateProposer(),
     });
     const response = await app.inject({
       method: "POST",
@@ -2652,11 +2686,35 @@ describe("medication candidate published TCM formula expansion", () => {
       headers,
     });
     expect(response.statusCode).toBe(200);
-    const body = response.json().data;
-    const formula = body.candidates.find(
-      (item: { code: string }) => item.code === "CLINIC-INCOMPAT",
-    );
-    expect(formula).toBeDefined();
+    const formula = response
+      .json()
+      .data.candidates.find(
+        (item: { code: string }) => item.code === "CLINIC-INCOMPAT",
+      );
+    expect(formula).toBeUndefined();
+    expect(response.json().data.abstention?.code).toBe("INSUFFICIENT_EVIDENCE");
+  });
+
+  it("blocks 十八反 when a published formula candidate is already proposed", async () => {
+    const catalog = new InMemoryKnowledgeReferenceCatalogRepository();
+    await seedIncompatFormula(catalog);
+    const app = await appWith({
+      knowledgeReferenceCatalogRepository: catalog,
+      medicationCandidateProposer: proposerOf([
+        formulaProposal("CLINIC-INCOMPAT", "上呼吸道感染甘草甘遂方"),
+      ]),
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/medication-candidates",
+      headers,
+    });
+    expect(response.statusCode).toBe(200);
+    const formula = response
+      .json()
+      .data.candidates.find(
+        (item: { code: string }) => item.code === "CLINIC-INCOMPAT",
+      );
     expect(formula.safety.findings).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
@@ -2668,7 +2726,6 @@ describe("medication candidate published TCM formula expansion", () => {
     );
     expect(formula.safety.l4SafetyPassed).toBe(false);
     expect(formula.selectable).toBe(false);
-    expect(formula.draftOnly).toBe(true);
   });
 
   it("expands published same-substance totals through the default proposer", async () => {
@@ -2733,7 +2790,9 @@ describe("medication candidate published TCM formula expansion", () => {
     });
     const app = await appWith({
       knowledgeReferenceCatalogRepository: catalog,
-      medicationCandidateProposer: new SyntheticMedicationCandidateProposer(),
+      medicationCandidateProposer: proposerOf([
+        formulaProposal("CLINIC-DUP", "上呼吸道感染官桂肉桂方"),
+      ]),
     });
     const response = await app.inject({
       method: "POST",
@@ -2769,7 +2828,9 @@ describe("medication candidate published TCM formula expansion", () => {
     ]);
     const app = await appWith({
       knowledgeReferenceCatalogRepository: catalog,
-      medicationCandidateProposer: new SyntheticMedicationCandidateProposer(),
+      medicationCandidateProposer: proposerOf([
+        formulaProposal("CLINIC-INCOMPAT", "上呼吸道感染甘草甘遂方"),
+      ]),
     });
     const response = await app.inject({
       method: "POST",
@@ -2801,7 +2862,9 @@ describe("medication candidate published TCM formula expansion", () => {
     ]);
     const app = await appWith({
       knowledgeReferenceCatalogRepository: catalog,
-      medicationCandidateProposer: new SyntheticMedicationCandidateProposer(),
+      medicationCandidateProposer: proposerOf([
+        formulaProposal("CLINIC-INCOMPAT", "上呼吸道感染甘草甘遂方"),
+      ]),
     });
     const response = await app.inject({
       method: "POST",
@@ -2854,7 +2917,7 @@ describe("medication candidate published TCM formula expansion", () => {
     });
     const app = await appWith({
       knowledgeReferenceCatalogRepository: catalog,
-      medicationCandidateProposer: new SyntheticMedicationCandidateProposer(),
+      medicationCandidateProposer: new KnowledgeBasedMedicationCandidateProposer(),
     });
     const response = await app.inject({
       method: "POST",
@@ -2936,7 +2999,7 @@ describe("medication candidate published TCM formula expansion", () => {
     });
     const app = await appWith({
       knowledgeReferenceCatalogRepository: catalog,
-      medicationCandidateProposer: new SyntheticMedicationCandidateProposer(),
+      medicationCandidateProposer: new KnowledgeBasedMedicationCandidateProposer(),
     });
     const response = await app.inject({
       method: "POST",
@@ -2969,7 +3032,9 @@ describe("medication candidate published TCM formula expansion", () => {
     const app = await appWith({
       knowledgeReferenceCatalogRepository: catalog,
       prescriptionDraftRepository: drafts,
-      medicationCandidateProposer: new SyntheticMedicationCandidateProposer(),
+      medicationCandidateProposer: proposerOf([
+        formulaProposal("CLINIC-INCOMPAT", "上呼吸道感染甘草甘遂方"),
+      ]),
       clinicalRecordGateway: records({
         listMedicationRequests: vi.fn().mockResolvedValue([
           {
@@ -3081,5 +3146,122 @@ describe("medication candidate published TCM formula expansion", () => {
       outcome: "ABSTAIN",
       code: "CROSS_FORMULARY_UNAVAILABLE",
     });
+  });
+
+  it("proposes from an official approved instruction and abstains a synthetic instruction with the same ICD", async () => {
+    async function seedInstruction(
+      sourceKind: "OFFICIAL" | "SYNTHETIC_TEST_ONLY",
+    ) {
+      const catalog = new InMemoryKnowledgeReferenceCatalogRepository();
+      const releaseId = "12121212-1212-4121-8121-121212121212";
+      await catalog.saveStagedRelease({
+        release: {
+          id: releaseId,
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          datasetId: `instruction-${sourceKind}`,
+          sourceKind,
+          title: "说明书批次",
+          publisher: "NMPA",
+          versionLabel: "2024V1",
+          licenseKind:
+            sourceKind === "OFFICIAL"
+              ? "FIRST_PARTY_LICENSED"
+              : "SYNTHETIC_TEST_ONLY",
+          sourceUrl: null,
+          sourceRevision: null,
+          contentSha256: "d".repeat(64),
+          rowCount: 1,
+          status: "ACTIVE",
+          reviewStatus: "APPROVED",
+          importedBy: "doctor-chief",
+          importedAt: "2026-09-18T00:00:00.000Z",
+          reviewedBy: "doctor-chief",
+          reviewedAt: "2026-09-18T00:00:00.000Z",
+          isPatientRecord: false,
+        },
+        audit: {
+          id: "13131313-1313-4131-8131-131313131313",
+          tenantId: "tenant-a",
+          clinicId: "clinic-a",
+          eventType: "KNOWLEDGE_RELEASE_ACTIVATED",
+          releaseId,
+          actorId: "doctor-chief",
+          actorRole: "DOCTOR",
+          correlationId: "corr-inst",
+          datasetId: `instruction-${sourceKind}`,
+          contentSha256: "d".repeat(64),
+          rowCount: 1,
+          failureCode: null,
+          recordedAt: "2026-09-18T00:00:00.000Z",
+        },
+      });
+      await catalog.saveDrugInstructions({
+        releaseId,
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        instructions: [
+          {
+            id: "14141414-1414-4141-8141-141414141414",
+            releaseId,
+            tenantId: "tenant-a",
+            clinicId: "clinic-a",
+            drugCode: "AMOXICILLIN",
+            genericName: "阿莫西林",
+            dosageForm: "胶囊",
+            strength: "500mg",
+            indications: [{ text: "急性上呼吸道感染", icd10Code: "J06.9" }],
+            contraindications: [{ text: "青霉素过敏" }],
+            adultDosage: {
+              doseAmount: "500",
+              doseUnit: "mg",
+              route: "oral",
+              frequency: "tid",
+              minDurationDays: 5,
+            },
+            sourceName: "官方说明书范本",
+            versionLabel: "2024V1",
+            reviewStatus: "APPROVED",
+          },
+        ],
+      });
+      return catalog;
+    }
+
+    const official = await appWith({
+      knowledgeReferenceCatalogRepository: await seedInstruction("OFFICIAL"),
+      drugCatalogReader: drugCatalogReader({
+        ...catalogItem(),
+        dosageForm: "胶囊",
+        specification: "500mg",
+      }),
+    });
+    const officialBody = (
+      await official.inject({
+        method: "POST",
+        url: "/v1/encounters/encounter-7/medication-candidates",
+        headers,
+      })
+    ).json().data;
+    expect(
+      officialBody.candidates.some(
+        (item: { code: string }) => item.code === "AMOXICILLIN",
+      ),
+    ).toBe(true);
+
+    const synthetic = await appWith({
+      knowledgeReferenceCatalogRepository: await seedInstruction(
+        "SYNTHETIC_TEST_ONLY",
+      ),
+    });
+    const syntheticBody = (
+      await synthetic.inject({
+        method: "POST",
+        url: "/v1/encounters/encounter-7/medication-candidates",
+        headers,
+      })
+    ).json().data;
+    expect(syntheticBody.candidates).toEqual([]);
+    expect(syntheticBody.abstention.code).toBe("INSUFFICIENT_EVIDENCE");
   });
 });
