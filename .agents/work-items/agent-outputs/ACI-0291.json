@@ -34,7 +34,7 @@
     {
       "kind": "contract",
       "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
-      "integrity_sha256": "565db7db4bfc4ff158ce2b391c4bb214fec0d9bbb2b76e384fb47040682f6324",
+      "integrity_sha256": "0c418c46bea5cf8b01b3e56e5fd601d1dee62d0a0249d8730321f09a58597a63",
       "classification": "NO_PATIENT_DATA"
     },
     {
@@ -77,19 +77,19 @@
     {
       "kind": "code",
       "uri": "repo://services/integration/src/domain/stock-posting.ts",
-      "integrity_sha256": "3544130909e858de0a323e795ee0adf6601327812b6bd5aa2989b8ab95732860",
+      "integrity_sha256": "e27e4a7982446548bb8cb303768cd61bcce13ebd510c192587e7e5dc9a33e565",
       "classification": "NO_PATIENT_DATA"
     },
     {
       "kind": "code",
       "uri": "repo://services/integration/src/routes/stock-posting.ts",
-      "integrity_sha256": "7eb222084ac71be96609478ec728094ee08ad29d80fdc334f0f36509b12e9ec0",
+      "integrity_sha256": "55cf717811dec374eca5f4caf0d73cce76fd0a70b7dd78fe14b6dc1220e426ab",
       "classification": "NO_PATIENT_DATA"
     },
     {
       "kind": "test",
       "uri": "repo://services/integration/src/routes/stock-posting.test.ts",
-      "integrity_sha256": "59b0f130bcf62a19deaad07b02a4a09d06d81ade015eead79e4132705c308a68",
+      "integrity_sha256": "a607c0592cdfbf8d0464dc20dff20c26913bff3dbb9072f98e09a3a87e866fa7",
       "classification": "NO_PATIENT_DATA"
     },
     {
@@ -137,7 +137,7 @@
     {
       "kind": "code",
       "uri": "repo://services/integration/src/ports/stock-posting.ts",
-      "integrity_sha256": "4639b68e241835a269fffee5e3cfa21ac59c3be8f23352b19cebb2ed7576c471",
+      "integrity_sha256": "a566a5971e5919ea80d4f9a1d2684972a05403268bb96c58e644703dfba87ca4",
       "classification": "NO_PATIENT_DATA"
     },
     {
@@ -238,5 +238,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "f2a8c0654d7d916f92dbab204adbdb08731ab7a048c902e798722496fd527561"
+  "integrity_sha256": "05f0ff3bcd408cbdb8c40eb8a22e5a945fd719cacf389b1e63fec2c202567924"
 }
