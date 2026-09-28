@@ -873,20 +873,26 @@ export function registerStockPostingRoutes(
             idempotencyReference: key,
           });
           fhirMedicationDispenseId = fhir.medicationDispenseId;
-        } catch (syncError) {
-          request.log.error(
-            { err: syncError, encounterId: encounter.id },
-            "MedicationDispense sync failed",
-          );
-          const compensate = await writer.postMovement({
-            scope: context,
-            correlationId: request.id,
-            sourceEventId: `${sourceEventId}:compensate`,
-            idempotencyKey: `${key}:compensate`,
-            operation: command.operation === "DEDUCT" ? "RETURN" : "DEDUCT",
-            lines: movementLines,
-          });
-          if (compensate.outcome !== "POSTED") {
+        } catch {
+          // A failed response does not prove the FHIR write failed. Never undo
+          // confirmed ERP stock while that clinical outcome is uncertain.
+          let reconciled: Awaited<
+            ReturnType<NonNullable<ClinicalGateway["queryMedicationDispense"]>>
+          >;
+          try {
+            reconciled = await gateway.queryMedicationDispense?.({
+              context,
+              encounterId: encounter.id,
+              patientId: encounter.patientId,
+              sourceEventId,
+              idempotencyReference: key,
+            });
+          } catch {
+            reconciled = undefined;
+          }
+          if (reconciled) {
+            fhirMedicationDispenseId = reconciled.medicationDispenseId;
+          } else {
             await stockRepository.update({
               context,
               postingId: saved.id,
@@ -909,7 +915,7 @@ export function registerStockPostingRoutes(
               resourceType: "MedicationDispense",
               idempotencyKey: key,
               operationId,
-              failureCode: "STOCK_POSTING_COMPENSATION_UNKNOWN",
+              failureCode: "MEDICATION_DISPENSE_OUTCOME_UNKNOWN",
             });
             await dispenseRepository.updateStockFlags?.({
               context,
@@ -921,44 +927,10 @@ export function registerStockPostingRoutes(
             throw new AppError(
               503,
               "STOCK_POSTING_OUTCOME_UNKNOWN",
-              "补偿结果未知，已进入待对账。",
+              "临床发药记录结果未知，已保留原操作键待对账。",
               true,
             );
           }
-          compensationErpDocumentId = compensate.erpDocumentId;
-          await stockRepository.update({
-            context,
-            postingId: saved.id,
-            patch: {
-              status: "COMPENSATED",
-              stockMutated: true,
-              ...(erpDocumentId ? { erpDocumentId } : {}),
-              ...(compensationErpDocumentId
-                ? { compensationErpDocumentId }
-                : {}),
-              updatedAt: clock.evaluatedAt,
-            },
-          });
-          await appendAuditOrThrow(audit, {
-            ...context,
-            actorId: principal.id,
-            actorRole: role,
-            correlationId: request.id,
-            action,
-            outcome: "FAILED",
-            patientId: encounter.patientId,
-            encounterId: encounter.id,
-            resourceType: "MedicationDispense",
-            idempotencyKey: key,
-            operationId,
-            failureCode: "MEDICATION_DISPENSE_SYNC_FAILED",
-          });
-          throw new AppError(
-            503,
-            "MEDICATION_DISPENSE_SYNC_FAILED",
-            "MedicationDispense 写入失败，已补偿 ERP 库存事务。",
-            true,
-          );
         }
       }
 

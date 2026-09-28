@@ -32,7 +32,8 @@
     "AI-HANDOFF.md",
     "services/integration/src/adapters/reliability/**",
     "services/integration/src/testing/**",
-    "docs/05-INTEGRATION-CONTRACT.md"
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "services/integration/src/adapters/medplum/**"
   ],
   "forbidden_actions": [
     "禁止在代码、工单或测试中硬编码真实患者隐私信息（PHI）",
@@ -57,7 +58,7 @@
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0291.json",
-    "integrity_sha256": "ad60454a4aa89c10980a703f082a92fdda993fb30791b3f6932d0198f4c209c0"
+    "integrity_sha256": "305b436331e74e328b9bbd44d651ac0371bf5ec8e1b7b6ebf229e367af66828b"
   },
   "human_gate_record": {
     "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
@@ -65,7 +66,7 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0291.json",
-    "integrity_sha256": "68aed2fe2b21d1e8e52033f5b6e6c332f9c685f71da8b777e595090f1264d328"
+    "integrity_sha256": "c356fccf412961e0a7902cdc7a5ef84824bd2f09137a2bd9279be7dfdde247ac"
   },
-  "integrity_sha256": "f332585b50a79c8ee100a6624e01683d0874af2e9f818c3436d22cbf70a6003e"
+  "integrity_sha256": "fdb35a09994b48a8c1e543a2dd9b6599b17d8b71e98b2f4c1b3f6f22d39ca254"
 }

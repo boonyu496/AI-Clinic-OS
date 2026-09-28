@@ -91,7 +91,8 @@
     "AI-HANDOFF.md",
     "services/integration/src/adapters/reliability/**",
     "services/integration/src/testing/**",
-    "docs/05-INTEGRATION-CONTRACT.md"
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "services/integration/src/adapters/medplum/**"
   ],
   "forbidden_actions": [
     "禁止在代码、工单或测试中硬编码真实患者隐私信息（PHI）",
@@ -110,5 +111,5 @@
     "单元测试、ERP 适配器测试与契约测试 100% 通过，全仓类型检查 0 错误，通过全套治理四检",
     "保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效"
   ],
-  "integrity_sha256": "fbbdf82a3dc4af992cbc4f8e74b035501c1620faa20e4310a18a8ffdd9c80a53"
+  "integrity_sha256": "e9cd253fa05f9dd885aea98b2355ec3a53c06825625ec1d31379c0b75f72d3c5"
 }

@@ -34,7 +34,7 @@
     {
       "kind": "contract",
       "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
-      "integrity_sha256": "9971b15cb17535a9e8b4a6d9b8d6cece8131dcb8dea9ad7dc20eea18c84e618a",
+      "integrity_sha256": "565db7db4bfc4ff158ce2b391c4bb214fec0d9bbb2b76e384fb47040682f6324",
       "classification": "NO_PATIENT_DATA"
     },
     {
@@ -72,7 +72,7 @@
     ]
   },
   "claim_status": "IMPLEMENTED_CANDIDATE",
-  "summary": "ACI-0291 原实现经 VR-029101 判定 FAIL。此隔离返修候选修正治理 Schema、同就诊原子预约与外部结果不明/终态审计失败的待对账门卫；隔离模拟测试及静态检查为返修者自检。真实 PostgreSQL、ERPNext、FHIR 和非返修者独立复核未完成，不得签 PASS、merge、push 或 deploy。",
+  "summary": "ACI-0291 原实现经 VR-029101 判定 FAIL。隔离返修候选修正治理 Schema、同就诊原子预约、ERP/FHIR 结果不明与终态审计失败的待对账门卫；FHIR 原键只读核对绑定 Patient/Encounter。模拟测试及静态检查仅为返修者自检；真实 PostgreSQL、ERPNext、FHIR 和非返修者独立复核未完成，不得签 PASS、merge、push 或 deploy。",
   "artifacts": [
     {
       "kind": "code",
@@ -83,13 +83,13 @@
     {
       "kind": "code",
       "uri": "repo://services/integration/src/routes/stock-posting.ts",
-      "integrity_sha256": "a83a3955b755a8a179aba935b0a5ee39da928171a24a5cd4d632375a32e0b150",
+      "integrity_sha256": "7eb222084ac71be96609478ec728094ee08ad29d80fdc334f0f36509b12e9ec0",
       "classification": "NO_PATIENT_DATA"
     },
     {
       "kind": "test",
       "uri": "repo://services/integration/src/routes/stock-posting.test.ts",
-      "integrity_sha256": "2dda8282699bbb0994f388d0090f835113f2b0d4487c126b37e5a4fef2c42bb7",
+      "integrity_sha256": "59b0f130bcf62a19deaad07b02a4a09d06d81ade015eead79e4132705c308a68",
       "classification": "NO_PATIENT_DATA"
     },
     {
@@ -157,6 +157,24 @@
       "uri": "repo://services/integration/src/testing/aci0243-synthetic-closed-loop.test.ts",
       "integrity_sha256": "045006082f662821ad4b432257539eef2db84491f586b10991bf9b7822cae79b",
       "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/ports/clinical-gateway.ts",
+      "integrity_sha256": "cb1e99ea3246cb327976160639f7d2ce1cd519b2f2cda5f410321f334f8d3e8b",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+      "integrity_sha256": "891909e5618490ca44eed04714022e1657af58d64ca6d942ce0cb29b2746e817",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/adapters/medplum/medplum-clinical-gateway.test.ts",
+      "integrity_sha256": "4c5d2f27e46ca99dbc7b63cb4036af38e790bc95be727333dc8d0497973dbef7",
+      "classification": "NO_PATIENT_DATA"
     }
   ],
   "contracts_produced": [
@@ -200,14 +218,14 @@
     "implementation_principal_ref": {
       "kind": "spec",
       "uri": "repo://.agents/work-items/handoffs/ACI-0291.md",
-      "integrity_sha256": "3a68cbea62b7da2930592ad382d44e2c36148dd9900fe9caa982b0c0bcdb712b",
+      "integrity_sha256": "c5724a5f090e69154efb8ef515ed1688c87bdd8ea4203fcbec979b2080a1970e",
       "classification": "NO_PATIENT_DATA",
       "note": "Recorded task assignment; runtime review still required"
     },
     "validation_principal_ref": {
       "kind": "spec",
       "uri": "repo://.agents/work-items/handoffs/ACI-0291.md",
-      "integrity_sha256": "3a68cbea62b7da2930592ad382d44e2c36148dd9900fe9caa982b0c0bcdb712b",
+      "integrity_sha256": "c5724a5f090e69154efb8ef515ed1688c87bdd8ea4203fcbec979b2080a1970e",
       "classification": "NO_PATIENT_DATA",
       "note": "Recorded task assignment; runtime review still required"
     },
@@ -220,5 +238,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "e1677cb435291d81a759dd0f205033130d152801004e35b3966bc1a2c621fef3"
+  "integrity_sha256": "f2a8c0654d7d916f92dbab204adbdb08731ab7a048c902e798722496fd527561"
 }

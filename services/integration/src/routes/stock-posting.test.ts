@@ -653,13 +653,16 @@ describe("stock posting API", () => {
     expect(stockPostingUiCopy.notVerified).toContain("核验");
   });
 
-  it("compensates ERP when MedicationDispense sync fails", async () => {
+  it("keeps ERP stock pending when a FHIR response fails and the original key cannot be found", async () => {
     const writer = new InMemoryErpNextInventoryWriter();
     const app = await verifiedApp({
       erpNextInventoryWriter: writer,
       clinicalGateway: {
         ...gateway(),
-        syncMedicationDispense: vi.fn().mockRejectedValue(new Error("fhir")),
+        syncMedicationDispense: vi
+          .fn()
+          .mockRejectedValue(new Error("FHIR response lost")),
+        queryMedicationDispense: vi.fn().mockResolvedValue(undefined),
       },
     });
     const response = await app.inject({
@@ -669,9 +672,69 @@ describe("stock posting API", () => {
       payload: fullDeduct,
     });
     expect(response.statusCode).toBe(503);
-    expect(response.json().error.code).toBe("MEDICATION_DISPENSE_SYNC_FAILED");
-    expect(writer.balances.get("SYNTH-DRUG-A:batch-safe")).toBe("30");
+    expect(response.json().error.code).toBe("STOCK_POSTING_OUTCOME_UNKNOWN");
+    expect(writer.balances.get("SYNTH-DRUG-A:batch-safe")).toBe("20");
+    expect(writer.postCalls).toBe(1);
+    const state = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/stock-postings",
+      headers,
+    });
+    expect(state.json().data.postings[0].status).toBe("PENDING_RECONCILIATION");
+  });
+
+  it("finishes with the original FHIR record after a lost FHIR response is read back", async () => {
+    const writer = new InMemoryErpNextInventoryWriter();
+    const query = vi
+      .fn()
+      .mockResolvedValue({ medicationDispenseId: "md-original" });
+    const app = await verifiedApp({
+      erpNextInventoryWriter: writer,
+      clinicalGateway: {
+        ...gateway(),
+        syncMedicationDispense: vi
+          .fn()
+          .mockRejectedValue(new Error("FHIR response lost")),
+        queryMedicationDispense: query,
+      },
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/stock-postings",
+      headers,
+      payload: fullDeduct,
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.json().data.posting.fhirMedicationDispenseId).toBe(
+      "md-original",
+    );
+    expect(query).toHaveBeenCalledWith(
+      expect.objectContaining({ idempotencyReference: "stock-01" }),
+    );
+    expect(writer.postCalls).toBe(1);
+    expect(writer.balances.get("SYNTH-DRUG-A:batch-safe")).toBe("20");
+  });
+
+  it("compensates when FHIR synchronization is not configured before any FHIR write", async () => {
+    const writer = new InMemoryErpNextInventoryWriter();
+    const clinical = gateway();
+    clinical.syncMedicationDispense = undefined;
+    const app = await verifiedApp({
+      erpNextInventoryWriter: writer,
+      clinicalGateway: clinical,
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/stock-postings",
+      headers,
+      payload: fullDeduct,
+    });
+    expect(response.statusCode).toBe(503);
+    expect(response.json().error.code).toBe(
+      "MEDICATION_DISPENSE_SYNC_UNCONFIGURED",
+    );
     expect(writer.postCalls).toBe(2);
+    expect(writer.balances.get("SYNTH-DRUG-A:batch-safe")).toBe("30");
   });
 
   it("fails closed when audit log append fails and prevents ERP deduction", async () => {
