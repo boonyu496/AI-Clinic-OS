@@ -17,6 +17,9 @@ import type { AuthenticatedPrincipal } from "../domain/authorization.js";
 import type { ConditionDto } from "../domain/clinical-history.js";
 import type { AllergyDto } from "../domain/clinical-records.js";
 import type { DrugCatalogItem } from "../domain/drug-catalog.js";
+import type { KnowledgeSourceKind } from "../domain/knowledge-source-catalog.js";
+import type { KnowledgeHerbRecord } from "../domain/knowledge-tcm-ingestion.js";
+import type { WesternKnowledgeLicenseKind } from "../domain/knowledge-western-ingestion.js";
 import type { ProposedMedicationCandidate } from "../domain/medication-candidates.js";
 import { prescriptionUiCopy } from "../domain/prescription.js";
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
@@ -2556,14 +2559,14 @@ describe("medication candidate published TCM formula expansion", () => {
     code: string;
     name: string;
     clinicId?: string;
-    reviewStatus?: "DRAFT" | "APPROVED";
-  }) {
+    reviewStatus?: KnowledgeHerbRecord["reviewStatus"];
+  }): KnowledgeHerbRecord {
     return {
       id: input.id,
       releaseId: HERB_RELEASE_ID,
       tenantId: "tenant-a",
       clinicId: input.clinicId ?? "clinic-a",
-      drugType: "TCM_HERB" as const,
+      drugType: "TCM_HERB",
       genericName: input.name,
       pinyin: null,
       aliases: null,
@@ -2573,9 +2576,9 @@ describe("medication candidate published TCM formula expansion", () => {
       tcmFlavor: null,
       tcmMeridians: null,
       tcmToxicity: null,
-      dataSource: "TCM_DB_SYNTHETIC" as const,
-      reviewStatus: (input.reviewStatus ?? "DRAFT") as any,
-      isPatientRecord: false as const,
+      dataSource: "TCM_DB_SYNTHETIC",
+      reviewStatus: input.reviewStatus ?? "DRAFT",
+      isPatientRecord: false,
     };
   }
 
@@ -2606,20 +2609,20 @@ describe("medication candidate published TCM formula expansion", () => {
       versionLabel: string;
       contentSha256: string;
       clinicId?: string;
-      sourceKind?: string;
-      herbs?: ReturnType<typeof herbRecord>[];
+      sourceKind?: KnowledgeSourceKind;
+      herbs?: KnowledgeHerbRecord[];
       formulas?: Parameters<
         InMemoryKnowledgeReferenceCatalogRepository["saveStagedRelease"]
       >[0]["formulas"];
     },
   ) {
     const clinicId = input.clinicId ?? "clinic-a";
-    const sourceKind = (input.sourceKind ?? "INTERNAL") as any;
+    const sourceKind: KnowledgeSourceKind = input.sourceKind ?? "INTERNAL";
     const publisher = sourceKind === "OFFICIAL" ? "国家中医药管理局" : "本诊所";
-    const licenseKind =
+    const licenseKind: WesternKnowledgeLicenseKind =
       sourceKind === "OFFICIAL"
-        ? ("GOVERNMENT_PUBLIC_DOMAIN" as const)
-        : ("FIRST_PARTY_CLINIC_AUTHORED" as const);
+        ? "OFFICIAL_PUBLIC_NOTICE"
+        : "FIRST_PARTY_CLINIC_AUTHORED";
     const datasetId = input.datasetId ?? `dataset-${input.id}`;
     await catalog.saveStagedRelease({
       release: {
@@ -2707,8 +2710,8 @@ describe("medication candidate published TCM formula expansion", () => {
     catalog: InMemoryKnowledgeReferenceCatalogRepository,
     compositionOverrides?: Array<Record<string, string>>,
     formulaOverrides?: Partial<KnowledgeTcmFormulaRecord>,
-    sourceKind?: string,
-    herbReviewStatus?: "DRAFT" | "APPROVED",
+    sourceKind?: KnowledgeSourceKind,
+    herbReviewStatus?: KnowledgeHerbRecord["reviewStatus"],
   ) {
     await publishRelease(catalog, {
       id: HERB_RELEASE_ID,
