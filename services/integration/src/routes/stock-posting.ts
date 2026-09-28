@@ -489,12 +489,27 @@ export function registerStockPostingRoutes(
     });
     const payloadHash = stockPostingPayloadHash(command);
     if (replay) {
-      if (replay.payloadHash !== payloadHash) {
+      if (
+        replay.encounterId !== encounter.id ||
+        replay.patientId !== encounter.patientId ||
+        replay.payloadHash !== payloadHash
+      ) {
         throw new AppError(
           409,
           "IDEMPOTENCY_KEY_REUSE",
           "同一幂等键不能用于不同的库存过账内容。",
           false,
+        );
+      }
+      if (
+        replay.status === "POSTING" ||
+        replay.status === "PENDING_RECONCILIATION"
+      ) {
+        throw new AppError(
+          503,
+          "STOCK_POSTING_OUTCOME_UNKNOWN",
+          "库存过账结果尚未核对，请保留原操作键并先对账。",
+          true,
         );
       }
       return {
@@ -508,7 +523,7 @@ export function registerStockPostingRoutes(
         correlationId: request.id,
       };
     }
-    const existing = await stockRepository.listByEncounter({
+    let existing = await stockRepository.listByEncounter({
       context,
       encounterId: encounter.id,
       patientId: encounter.patientId,
@@ -550,34 +565,83 @@ export function registerStockPostingRoutes(
       operationId,
     });
 
-    const saved = await stockRepository.save({
-      context,
-      encounterId: encounter.id,
-      patientId: encounter.patientId,
-      idempotencyKey: key,
-      record: {
+    const reservation = await stockRepository
+      .reserve({
+        context,
         encounterId: encounter.id,
         patientId: encounter.patientId,
-        verificationId: verification.id,
-        operation: command.operation,
-        ...(command.postingKind ? { postingKind: command.postingKind } : {}),
-        ...(command.relatedPostingId
-          ? { relatedPostingId: command.relatedPostingId }
-          : {}),
-        ...(command.reasonCode ? { reasonCode: command.reasonCode } : {}),
-        actorId: principal.id,
-        actorRole: role,
-        lines: command.lines,
-        payloadHash,
-        status: "POSTING",
-        stockMutated: false,
-        sourceEventId,
-        mappingVersion: "aci0127-stock-posting-v1",
-        createdAt: clock.evaluatedAt,
-        updatedAt: clock.evaluatedAt,
-      },
-    });
+        idempotencyKey: key,
+        verification,
+        command,
+        record: {
+          encounterId: encounter.id,
+          patientId: encounter.patientId,
+          verificationId: verification.id,
+          operation: command.operation,
+          ...(command.postingKind ? { postingKind: command.postingKind } : {}),
+          ...(command.relatedPostingId
+            ? { relatedPostingId: command.relatedPostingId }
+            : {}),
+          ...(command.reasonCode ? { reasonCode: command.reasonCode } : {}),
+          actorId: principal.id,
+          actorRole: role,
+          lines: command.lines,
+          payloadHash,
+          status: "POSTING",
+          stockMutated: false,
+          sourceEventId,
+          mappingVersion: "aci0127-stock-posting-v1",
+          createdAt: clock.evaluatedAt,
+          updatedAt: clock.evaluatedAt,
+        },
+      })
+      .catch((error: unknown) => {
+        if (error instanceof AppError) throw error;
+        throw new AppError(
+          503,
+          "STOCK_POSTING_OUTCOME_UNKNOWN",
+          "库存过账预约结果尚未核对，请保留原操作键并先对账。",
+          true,
+        );
+      });
+    if (reservation.kind === "REPLAY") {
+      if (
+        reservation.record.encounterId !== encounter.id ||
+        reservation.record.patientId !== encounter.patientId
+      ) {
+        throw new AppError(
+          409,
+          "IDEMPOTENCY_KEY_REUSE",
+          "同一幂等键不能用于不同就诊。",
+          false,
+        );
+      }
+      if (
+        reservation.record.status === "POSTING" ||
+        reservation.record.status === "PENDING_RECONCILIATION"
+      ) {
+        throw new AppError(
+          503,
+          "STOCK_POSTING_OUTCOME_UNKNOWN",
+          "库存过账结果尚未核对，请保留原操作键并先对账。",
+          true,
+        );
+      }
+      return {
+        data: {
+          posting: reservation.record,
+          replayed: true,
+          stockPostingStatus: reservation.record.status,
+          stockMutated: reservation.record.stockMutated,
+          uiCopy: stockPostingUiCopy,
+        },
+        correlationId: request.id,
+      };
+    }
+    const saved = reservation.record;
+    existing = reservation.existing;
 
+    let erpRequestStarted = false;
     try {
       let erpDocumentId: string | undefined;
       let fhirMedicationDispenseId: string | undefined;
@@ -652,6 +716,7 @@ export function registerStockPostingRoutes(
             };
           }),
         );
+        erpRequestStarted = true;
         const posted = await writer.postMovement({
           scope: context,
           correlationId: request.id,
@@ -675,7 +740,7 @@ export function registerStockPostingRoutes(
             postingId: saved.id,
             patch: {
               status: "PENDING_RECONCILIATION",
-              stockMutated: false,
+              stockMutated: true,
               updatedAt: clock.evaluatedAt,
             },
           });
@@ -698,7 +763,7 @@ export function registerStockPostingRoutes(
             encounterId: encounter.id,
             patientId: encounter.patientId,
             stockPostingStatus: "PENDING_RECONCILIATION",
-            stockMutated: false,
+            stockMutated: true,
           });
           throw new AppError(
             503,
@@ -708,6 +773,7 @@ export function registerStockPostingRoutes(
           );
         }
         if (receipt.outcome === "REJECTED") {
+          erpRequestStarted = false; // ERP returned a definitive no-write rejection.
           const rejectionCode =
             receipt.rejectionCode ?? "NEGATIVE_STOCK_FORBIDDEN";
           await stockRepository.update({
@@ -913,6 +979,34 @@ export function registerStockPostingRoutes(
         operation: command.operation,
         ledgerAfter: after,
       });
+      try {
+        await appendAuditOrThrow(audit, {
+          ...context,
+          actorId: principal.id,
+          actorRole: role,
+          correlationId: request.id,
+          action,
+          outcome: "SUCCEEDED",
+          patientId: encounter.patientId,
+          encounterId: encounter.id,
+          resourceType: "MedicationDispense",
+          resourceId: fhirMedicationDispenseId ?? saved.id,
+          idempotencyKey: key,
+          operationId,
+        });
+      } catch (auditError) {
+        // POSTING itself blocks new keys even if this update cannot be persisted.
+        await stockRepository.update({
+          context,
+          postingId: saved.id,
+          patch: {
+            status: "PENDING_RECONCILIATION",
+            stockMutated,
+            updatedAt: clock.evaluatedAt,
+          },
+        });
+        throw auditError;
+      }
       const completed = await stockRepository.update({
         context,
         postingId: saved.id,
@@ -938,20 +1032,6 @@ export function registerStockPostingRoutes(
         stockPostingStatus: ledger.aggregateStatus,
         stockMutated: ledger.stockMutated,
       });
-      await appendAuditOrThrow(audit, {
-        ...context,
-        actorId: principal.id,
-        actorRole: role,
-        correlationId: request.id,
-        action,
-        outcome: "SUCCEEDED",
-        patientId: encounter.patientId,
-        encounterId: encounter.id,
-        resourceType: "MedicationDispense",
-        resourceId: fhirMedicationDispenseId ?? completed.id,
-        idempotencyKey: key,
-        operationId,
-      });
       return {
         data: {
           posting: completed,
@@ -964,13 +1044,20 @@ export function registerStockPostingRoutes(
         correlationId: request.id,
       };
     } catch (error) {
-      if (error instanceof AppError) throw error;
+      if (
+        error instanceof AppError &&
+        (error.code === "STOCK_POSTING_OUTCOME_UNKNOWN" ||
+          error.code === "DISPENSE_AUDIT_FAILED" ||
+          error.code === "MEDICATION_DISPENSE_SYNC_FAILED" ||
+          error.code === "MEDICATION_DISPENSE_SYNC_UNCONFIGURED")
+      )
+        throw error;
       await stockRepository.update({
         context,
         postingId: saved.id,
         patch: {
-          status: "FAILED",
-          stockMutated: false,
+          status: erpRequestStarted ? "PENDING_RECONCILIATION" : "FAILED",
+          stockMutated: erpRequestStarted,
           updatedAt: clock.evaluatedAt,
         },
       });
@@ -980,18 +1067,25 @@ export function registerStockPostingRoutes(
         actorRole: role,
         correlationId: request.id,
         action,
-        outcome: "FAILED",
+        outcome: erpRequestStarted ? "OUTCOME_UNKNOWN" : "FAILED",
         patientId: encounter.patientId,
         encounterId: encounter.id,
         resourceType: "MedicationDispense",
         idempotencyKey: key,
         operationId,
-        failureCode: "STOCK_POSTING_FAILED",
+        failureCode: erpRequestStarted
+          ? "STOCK_POSTING_OUTCOME_UNKNOWN"
+          : "STOCK_POSTING_FAILED",
       });
+      if (error instanceof AppError && !erpRequestStarted) throw error;
       throw new AppError(
         503,
-        "STOCK_POSTING_FAILED",
-        "库存过账未能完成。",
+        erpRequestStarted
+          ? "STOCK_POSTING_OUTCOME_UNKNOWN"
+          : "STOCK_POSTING_FAILED",
+        erpRequestStarted
+          ? "库存过账结果尚未核对，请保留原操作键并先对账。"
+          : "库存过账未能完成。",
         true,
       );
     }

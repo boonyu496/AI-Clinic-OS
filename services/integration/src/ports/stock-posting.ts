@@ -1,5 +1,9 @@
 import type { RequestContext } from "../domain/patient.js";
-import type { StockPostingRecord } from "../domain/stock-posting.js";
+import type {
+  StockPostingInput,
+  StockPostingRecord,
+} from "../domain/stock-posting.js";
+import type { DispenseVerificationRecord } from "../domain/dispensing.js";
 
 export interface StockPostingRepositoryFindInput {
   context: RequestContext;
@@ -19,6 +23,19 @@ export interface SaveStockPostingInput {
   idempotencyKey: string;
   record: Omit<StockPostingRecord, "id">;
 }
+
+export interface ReserveStockPostingInput extends SaveStockPostingInput {
+  verification: DispenseVerificationRecord;
+  command: StockPostingInput;
+}
+
+export type ReserveStockPostingResult =
+  | {
+      kind: "RESERVED";
+      record: StockPostingRecord;
+      existing: StockPostingRecord[];
+    }
+  | { kind: "REPLAY"; record: StockPostingRecord };
 
 export interface UpdateStockPostingInput {
   context: RequestContext;
@@ -44,5 +61,6 @@ export interface StockPostingRepository {
     input: StockPostingRepositoryIdempotencyInput,
   ): Promise<StockPostingRecord | undefined>;
   save(input: SaveStockPostingInput): Promise<StockPostingRecord>;
+  reserve(input: ReserveStockPostingInput): Promise<ReserveStockPostingResult>;
   update(input: UpdateStockPostingInput): Promise<StockPostingRecord>;
 }

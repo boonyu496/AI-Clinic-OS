@@ -1,0 +1,224 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0291b001-2026-4291-b291-000000000001",
+  "work_item_id": "ACI-0291",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0291a001-2026-4291-a291-000000000002",
+  "causation_id": "0291a001-2026-4291-a291-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-04-C ERPNext stock posting and drug mapping implementation"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "contract",
+      "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "9971b15cb17535a9e8b4a6d9b8d6cece8131dcb8dea9ad7dc20eea18c84e618a",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/adr/ADR-016-STOCK-POSTING-AND-ERP-FHIR-IDEMPOTENT-SEAM.md",
+      "integrity_sha256": "c19db8457fdc551b3a999ce9d6241b571b0f4d4833b68f5982bd3a2e24f9e39f",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/adr/ADR-015-DISPENSE-VERIFICATION-AND-SOLO-NURSE-SECOND-CHECK.md",
+      "integrity_sha256": "23318ecd42e57de5b07a299ee0eab3e22deaa761d784dd7aeb0a9707da9cc2d3",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/adr/ADR-032-CLINICAL-DRUG-ERP-ITEM-MAPPING.md",
+      "integrity_sha256": "80fd8a1177ec5e4f3a0cf5371a7920b744d884d21b27e51dce52d090cae7611a",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-G104C-AUTHORIZATION",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "policy_ruling"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0291 原实现经 VR-029101 判定 FAIL。此隔离返修候选修正治理 Schema、同就诊原子预约与外部结果不明/终态审计失败的待对账门卫；隔离模拟测试及静态检查为返修者自检。真实 PostgreSQL、ERPNext、FHIR 和非返修者独立复核未完成，不得签 PASS、merge、push 或 deploy。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/stock-posting.ts",
+      "integrity_sha256": "3544130909e858de0a323e795ee0adf6601327812b6bd5aa2989b8ab95732860",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/routes/stock-posting.ts",
+      "integrity_sha256": "a83a3955b755a8a179aba935b0a5ee39da928171a24a5cd4d632375a32e0b150",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/routes/stock-posting.test.ts",
+      "integrity_sha256": "2dda8282699bbb0994f388d0090f835113f2b0d4487c126b37e5a4fef2c42bb7",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/adapters/erpnext/erpnext-rest-inventory-writer.ts",
+      "integrity_sha256": "1d70f9b6951b33f4ae758021be0193229ddbae2f1d6fee4460ea09f939aed331",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/adapters/erpnext/erpnext-rest-inventory-writer.test.ts",
+      "integrity_sha256": "d2c0a7cbff18c1cf89cf30c55ab128cb38cf08ab5bc10b85290df35de4ee7b5d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/clinical-drug-erp-mapping.ts",
+      "integrity_sha256": "144f41dd1e6a3c24e0259b50dc045612861f46fbcc0728599ae19b1fc4a0bdc3",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/routes/clinical-drug-erp-mapping.test.ts",
+      "integrity_sha256": "2daf3ac9de7e1bfb6d5ad2c1f9e7f2a0df34752a3f753ffe0a3edfa200957663",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/routes/dispensing.ts",
+      "integrity_sha256": "827d023f558ef4235ef208d6154e4e95ac5a9a5dec100997be23a1f285fed7c5",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/routes/dispensing.test.ts",
+      "integrity_sha256": "1d3b3d63b532c4fea80bea828c45e7157d8e5ee80ab62eff7e0ca0e305010136",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/database/billing-stock-aci0165.test.ts",
+      "integrity_sha256": "0b32ccd6941702af2aa22ad8c84fd074b2faac0ca11f9f56328864c181538e40",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/ports/stock-posting.ts",
+      "integrity_sha256": "4639b68e241835a269fffee5e3cfa21ac59c3be8f23352b19cebb2ed7576c471",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/database/stock-posting-repository.ts",
+      "integrity_sha256": "47f34241381480fe5c745c75dce2cea484dd19ab957c5ffc0a63c7dd7da93fd2",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/adapters/reliability/in-memory-stock-posting-repository.ts",
+      "integrity_sha256": "9bcdc072b59086c762068b0319a25e3b932e9d9f7fc8f44b83a1631e75cbd851",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/testing/aci0243-synthetic-closed-loop.test.ts",
+      "integrity_sha256": "045006082f662821ad4b432257539eef2db84491f586b10991bf9b7822cae79b",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "BOUND-G1-04C-ERPNEXT-STOCK-ENTRY-POSTING",
+    "BOUND-G1-04C-CLINICAL-DRUG-ERP-MAPPING-UNIQUE-GATE",
+    "BOUND-G1-04C-NEGATIVE-STOCK-HARD-BLOCK",
+    "BOUND-G1-04C-FEFO-BATCH-ALLOCATION-CONSISTENCY",
+    "BOUND-G1-04C-STOCK-POSTING-APPEND-ONLY-AUDIT-FAIL-CLOSED"
+  ],
+  "risk_and_fallback": "ERPNext 为库存唯一真相源；集成服务通过 Outbox/幂等事务写入，严禁直接篡改库存余额；严禁导致负库存；审计日志写入失败严格失败关闭（503）；GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "独立复核人（cursor@host）复核 ERPNext 扣减/退药过账幂等性与事务补偿机制",
+      "独立复核负库存强阻断（NEGATIVE_STOCK_FORBIDDEN 409）与效期批次 FEFO 校验",
+      "独立复核临床药品到 ERP 物料显式映射（UNIQUE / AMBIGUOUS / INACTIVE / NOT_ESTABLISHED）",
+      "独立验证审计留痕失败关闭（DISPENSE_AUDIT_FAILED 503）且库存余额不受影响",
+      "独立复核全套单元测试与全仓类型检查通过，确认实施者 antigravity@host 不进行自我最终验收"
+    ],
+    "blocked_by": [
+      "GO_LIVE_WITHHELD remains in effect",
+      "GL-OBS-5DAY remains in effect"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-04-C ERPNext stock posting and drug mapping implementation"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/handoffs/ACI-0291.md",
+      "integrity_sha256": "3a68cbea62b7da2930592ad382d44e2c36148dd9900fe9caa982b0c0bcdb712b",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Recorded task assignment; runtime review still required"
+    },
+    "validation_principal_ref": {
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/handoffs/ACI-0291.md",
+      "integrity_sha256": "3a68cbea62b7da2930592ad382d44e2c36148dd9900fe9caa982b0c0bcdb712b",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Recorded task assignment; runtime review still required"
+    },
+    "approval_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Approver project_owner@ai-clinic-os"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "e1677cb435291d81a759dd0f205033130d152801004e35b3966bc1a2c621fef3"
+}

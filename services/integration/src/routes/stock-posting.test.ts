@@ -347,6 +347,37 @@ describe("stock posting API", () => {
     expect(writer.balances.get("SYNTH-DRUG-A:batch-safe")).toBe("20");
   });
 
+  it("does not replay a posting from another encounter under the same clinic key", async () => {
+    const writer = new InMemoryErpNextInventoryWriter();
+    const clinical = gateway();
+    clinical.getEncounter = vi.fn(async (_context, id) => ({
+      id,
+      patientId: id === "encounter-7" ? "patient-7" : "patient-8",
+      status: "in-progress" as const,
+      startedAt: "2026-08-13T00:00:00.000Z",
+    }));
+    const app = await verifiedApp({
+      clinicalGateway: clinical,
+      erpNextInventoryWriter: writer,
+    });
+    const first = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/stock-postings",
+      headers,
+      payload: fullDeduct,
+    });
+    expect(first.statusCode).toBe(200);
+    const other = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-8/stock-postings",
+      headers,
+      payload: fullDeduct,
+    });
+    expect(other.statusCode).toBe(409);
+    expect(other.json().error.code).toBe("IDEMPOTENCY_KEY_REUSE");
+    expect(writer.postCalls).toBe(1);
+  });
+
   it("queries ERP after timeout-after-success instead of deducting twice", async () => {
     const writer = new InMemoryErpNextInventoryWriter("timeout-after-success");
     const app = await verifiedApp({ erpNextInventoryWriter: writer });
@@ -383,7 +414,16 @@ describe("stock posting API", () => {
       headers,
       payload: fullDeduct,
     });
-    expect(replay.json().data.posting.status).toBe("PENDING_RECONCILIATION");
+    expect(replay.statusCode).toBe(503);
+    expect(replay.json().error.code).toBe("STOCK_POSTING_OUTCOME_UNKNOWN");
+    const pending = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/stock-postings",
+      headers,
+    });
+    expect(pending.json().data.postings[0].status).toBe(
+      "PENDING_RECONCILIATION",
+    );
   });
 
   it("reports an ERP idempotency conflict without calling it negative stock", async () => {
@@ -632,5 +672,247 @@ describe("stock posting API", () => {
     expect(response.json().error.code).toBe("MEDICATION_DISPENSE_SYNC_FAILED");
     expect(writer.balances.get("SYNTH-DRUG-A:batch-safe")).toBe("30");
     expect(writer.postCalls).toBe(2);
+  });
+
+  it("fails closed when audit log append fails and prevents ERP deduction", async () => {
+    const writer = new InMemoryErpNextInventoryWriter();
+    const app = await verifiedApp({
+      erpNextInventoryWriter: writer,
+      clinicalRecordAuditRepository: {
+        append: vi.fn(async (input: ClinicalRecordAuditInput) => {
+          if (input.action === "DISPENSE_STOCK_POST") {
+            throw new Error("Audit storage unavailable");
+          }
+        }),
+      } satisfies ClinicalRecordAuditRepository,
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/stock-postings",
+      headers: { ...headers, "idempotency-key": "audit-fail-key-1" },
+      payload: fullDeduct,
+    });
+    expect(response.statusCode).toBe(503);
+    expect(response.json()).toMatchObject({
+      error: {
+        code: "DISPENSE_AUDIT_FAILED",
+        message: expect.stringContaining("审计写入失败"),
+      },
+    });
+    expect(writer.postCalls).toBe(0);
+    expect(writer.balances.get("SYNTH-DRUG-A:batch-safe")).toBe("30");
+  });
+
+  it("keeps the original operation pending when terminal audit fails after ERP and FHIR succeeded", async () => {
+    const writer = new InMemoryErpNextInventoryWriter();
+    const app = await verifiedApp({
+      erpNextInventoryWriter: writer,
+      clinicalRecordAuditRepository: {
+        append: vi.fn(async (input: ClinicalRecordAuditInput) => {
+          if (
+            input.action === "DISPENSE_STOCK_POST" &&
+            input.outcome === "SUCCEEDED"
+          ) {
+            throw new Error("terminal audit unavailable");
+          }
+        }),
+      },
+    });
+    const first = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/stock-postings",
+      headers,
+      payload: fullDeduct,
+    });
+    expect(first.statusCode).toBe(503);
+    expect(first.json().error.code).toBe("DISPENSE_AUDIT_FAILED");
+    expect(writer.balances.get("SYNTH-DRUG-A:batch-safe")).toBe("20");
+    const state = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/stock-postings",
+      headers,
+    });
+    expect(state.json().data.postings[0]).toMatchObject({
+      status: "PENDING_RECONCILIATION",
+      stockMutated: true,
+    });
+    const another = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/stock-postings",
+      headers: { ...headers, "idempotency-key": "stock-other" },
+      payload: fullDeduct,
+    });
+    expect(another.statusCode).toBe(409);
+    expect(another.json().error.code).toBe("PENDING_RECONCILIATION");
+    expect(writer.postCalls).toBe(1);
+  });
+
+  it("reserves the encounter before two different keys can deduct the same verified quantity", async () => {
+    const writer = new InMemoryErpNextInventoryWriter();
+    let release!: () => void;
+    const barrier = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    let started!: () => void;
+    const entered = new Promise<void>((resolve) => {
+      started = resolve;
+    });
+    const app = await verifiedApp({
+      erpNextInventoryWriter: {
+        postMovement: async (input) => {
+          started();
+          await barrier;
+          return writer.postMovement(input);
+        },
+        queryMovement: (input) => writer.queryMovement(input),
+      },
+    });
+    const firstPromise = app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/stock-postings",
+      headers,
+      payload: fullDeduct,
+    });
+    await entered;
+    const second = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/stock-postings",
+      headers: { ...headers, "idempotency-key": "stock-second" },
+      payload: fullDeduct,
+    });
+    release();
+    const first = await firstPromise;
+    expect(first.statusCode).toBe(200);
+    expect(second.statusCode).toBe(409);
+    expect(second.json().error.code).toBe("PENDING_RECONCILIATION");
+    expect(writer.postCalls).toBe(1);
+    expect(writer.balances.get("SYNTH-DRUG-A:batch-safe")).toBe("20");
+  });
+
+  it("does not record a definitive failure if ERP committed before its response was lost", async () => {
+    const writer = new InMemoryErpNextInventoryWriter();
+    const app = await verifiedApp({
+      erpNextInventoryWriter: {
+        postMovement: async (input) => {
+          await writer.postMovement(input);
+          throw new Error("response lost");
+        },
+        queryMovement: (input) => writer.queryMovement(input),
+      },
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/stock-postings",
+      headers,
+      payload: fullDeduct,
+    });
+    expect(response.statusCode).toBe(503);
+    expect(response.json().error.code).toBe("STOCK_POSTING_OUTCOME_UNKNOWN");
+    expect(writer.balances.get("SYNTH-DRUG-A:batch-safe")).toBe("20");
+    const state = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/stock-postings",
+      headers,
+    });
+    expect(state.json().data.postings[0]).toMatchObject({
+      status: "PENDING_RECONCILIATION",
+      stockMutated: true,
+    });
+  });
+
+  it("preserves the reservation when the database commit acknowledgement is lost", async () => {
+    class LostCommitRepository extends InMemoryStockPostingRepository {
+      override async reserve(
+        input: Parameters<InMemoryStockPostingRepository["reserve"]>[0],
+      ) {
+        await super.reserve(input);
+        throw new Error("commit acknowledgement lost");
+      }
+    }
+    const writer = new InMemoryErpNextInventoryWriter();
+    const app = await verifiedApp({
+      stockPostingRepository: new LostCommitRepository(),
+      erpNextInventoryWriter: writer,
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/stock-postings",
+      headers,
+      payload: fullDeduct,
+    });
+    expect(response.statusCode).toBe(503);
+    expect(response.json().error.code).toBe("STOCK_POSTING_OUTCOME_UNKNOWN");
+    expect(writer.postCalls).toBe(0);
+    const state = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/stock-postings",
+      headers,
+    });
+    expect(state.json().data.postings[0].status).toBe("POSTING");
+    expect(state.json().data.gate.code).toBe("PENDING_RECONCILIATION");
+  });
+
+  it("blocks stock posting when verification was prevented by unmapped drug catalog item", async () => {
+    const { InMemoryClinicalDrugErpMappingRepository } =
+      await import("../adapters/construction/in-memory-clinical-drug-erp-mapping-repository.js");
+    const emptyMapping = new InMemoryClinicalDrugErpMappingRepository();
+    const writer = new InMemoryErpNextInventoryWriter();
+    const app = buildApp({
+      clinicalGateway: gateway(),
+      prescriptionDraftRepository: {
+        findDraft: vi.fn().mockResolvedValue(signedDraft()),
+        saveDraft: vi.fn(),
+        bindSafety: vi.fn(),
+        signDraft: vi.fn(),
+        declineDraft: vi.fn(),
+      } satisfies PrescriptionDraftRepository,
+      dispenseVerificationRepository:
+        new InMemoryDispenseVerificationRepository(),
+      stockPostingRepository: new InMemoryStockPostingRepository(),
+      erpNextInventoryReader: {
+        readBatchInventory: vi.fn().mockResolvedValue(snapshot()),
+      } satisfies ErpNextInventoryReader,
+      erpNextInventoryWriter: writer,
+      clinicProfileReadPort: {
+        read: vi.fn().mockResolvedValue({
+          state: "configured",
+          profile: { displayName: "合成诊所", timezone: "Asia/Shanghai" },
+        }),
+      } as ClinicProfileReadPort,
+      principalResolver: {
+        resolve: vi.fn().mockResolvedValue(doctorPrincipal()),
+      } satisfies PrincipalResolver,
+      clinicalRecordAuditRepository: {
+        append: vi.fn(async () => undefined),
+      },
+      clinicalAuditOperationKey: "test-audit-key",
+      inventoryBatchNow: () => new Date("2026-09-06T16:30:00.000Z"),
+      clinicalDrugErpMappingRepository: emptyMapping,
+    });
+    apps.push(app);
+
+    // Verification fails closed because mapping is not established
+    const verifyRes = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers: { ...headers, "idempotency-key": "verify-empty-mapping" },
+      payload: confirmation,
+    });
+    expect(verifyRes.statusCode).toBe(409);
+    expect(verifyRes.json().error.code).toBe(
+      "DRUG_ERP_MAPPING_NOT_ESTABLISHED",
+    );
+
+    // Consequently stock posting is blocked with NOT_VERIFIED and zero ERP mutation
+    const postRes = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/stock-postings",
+      headers: { ...headers, "idempotency-key": "post-empty-mapping" },
+      payload: fullDeduct,
+    });
+    expect(postRes.statusCode).toBe(409);
+    expect(postRes.json().error.code).toBe("NOT_VERIFIED");
+    expect(writer.postCalls).toBe(0);
+    expect(writer.balances.get("SYNTH-DRUG-A:batch-safe")).toBe("30");
   });
 });

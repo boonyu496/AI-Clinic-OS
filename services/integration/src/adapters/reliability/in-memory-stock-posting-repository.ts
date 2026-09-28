@@ -1,7 +1,13 @@
 import { createHash, randomUUID } from "node:crypto";
-import type { StockPostingRecord } from "../../domain/stock-posting.js";
+import {
+  evaluateStockPosting,
+  type StockPostingRecord,
+} from "../../domain/stock-posting.js";
+import { AppError } from "../../errors.js";
 import type {
   SaveStockPostingInput,
+  ReserveStockPostingInput,
+  ReserveStockPostingResult,
   StockPostingRepository,
   StockPostingRepositoryFindInput,
   StockPostingRepositoryIdempotencyInput,
@@ -20,6 +26,50 @@ export class InMemoryStockPostingRepository implements StockPostingRepository {
   private readonly byEncounter = new Map<string, StockPostingRecord[]>();
   private readonly byId = new Map<string, StockPostingRecord>();
   private readonly byIdempotency = new Map<string, StockPostingRecord>();
+
+  async reserve(
+    input: ReserveStockPostingInput,
+  ): Promise<ReserveStockPostingResult> {
+    // No await before the reservation is visible to concurrent callers.
+    const key = scopeKey(
+      input.context.tenantId,
+      input.context.clinicId,
+      hashKey(input.idempotencyKey),
+    );
+    const replay = this.byIdempotency.get(key);
+    if (replay) {
+      if (
+        replay.encounterId !== input.encounterId ||
+        replay.patientId !== input.patientId ||
+        replay.payloadHash !== input.record.payloadHash
+      ) {
+        throw new AppError(
+          409,
+          "IDEMPOTENCY_KEY_REUSE",
+          "同一幂等键不能用于不同的库存过账内容。",
+          false,
+        );
+      }
+      return { kind: "REPLAY", record: replay };
+    }
+    const encounterKey = scopeKey(
+      input.context.tenantId,
+      input.context.clinicId,
+      input.encounterId,
+    );
+    const existing = [...(this.byEncounter.get(encounterKey) ?? [])];
+    const gate = evaluateStockPosting({
+      verification: input.verification,
+      postings: existing,
+      command: input.command,
+    });
+    if (!gate.allowed) throw new AppError(409, gate.code, gate.message, false);
+    const record: StockPostingRecord = { id: randomUUID(), ...input.record };
+    this.byEncounter.set(encounterKey, [...existing, record]);
+    this.byId.set(record.id, record);
+    this.byIdempotency.set(key, record);
+    return { kind: "RESERVED", record, existing };
+  }
 
   async listByEncounter(
     input: StockPostingRepositoryFindInput,

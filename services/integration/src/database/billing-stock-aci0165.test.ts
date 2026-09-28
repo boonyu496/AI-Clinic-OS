@@ -59,6 +59,43 @@ describe("PostgresBillingChargeStore", () => {
 });
 
 describe("PostgresStockPostingRepository", () => {
+  it("takes a scoped transaction lock before inspecting an existing posting key", async () => {
+    const existing = {
+      id: "11111111-1111-4111-8111-111111111111",
+      encounterId: "enc-1",
+      patientId: "pat-1",
+      payloadHash: "a".repeat(64),
+      status: "POSTING",
+    };
+    const query = vi
+      .fn()
+      .mockResolvedValueOnce({ rows: [] })
+      .mockResolvedValueOnce({
+        rows: [{ id: existing.id, record_json: existing }],
+      });
+    const transaction = vi.fn(
+      async (work: (db: { query: typeof query }) => Promise<unknown>) =>
+        work({ query }),
+    );
+    const repository = new PostgresStockPostingRepository({
+      query,
+      transaction,
+    });
+    const result = await repository.reserve({
+      context,
+      encounterId: "enc-1",
+      patientId: "pat-1",
+      idempotencyKey: "stock-key-1",
+      record: { ...existing, payloadHash: existing.payloadHash } as never,
+      verification: { lines: [] } as never,
+      command: {} as never,
+    });
+    expect(result.kind).toBe("REPLAY");
+    expect(transaction).toHaveBeenCalledOnce();
+    expect(query.mock.calls[0]?.[0]).toContain("pg_advisory_xact_lock");
+    expect(query.mock.calls[1]?.[0]).toContain("idempotency_key_hash");
+    expect(query).toHaveBeenCalledTimes(2);
+  });
   it("lists postings by tenant, clinic, encounter and patient", async () => {
     const query = vi.fn().mockResolvedValue({
       rows: [

@@ -559,6 +559,7 @@ function stockSpy(): StockPostingRepository {
     listByEncounter: vi.fn(),
     findByIdempotencyKey: vi.fn(),
     save: vi.fn(),
+    reserve: vi.fn(),
     update: vi.fn(),
   };
 }
