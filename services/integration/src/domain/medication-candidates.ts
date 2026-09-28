@@ -1,3 +1,7 @@
+import type {
+  KnowledgeHerbRecord,
+  KnowledgeTcmFormulaRecord,
+} from "./knowledge-tcm-ingestion.js";
 import { hashCanonicalJson } from "./canonical-json-hash.js";
 import {
   isConfirmedConditionFact,
@@ -912,6 +916,88 @@ function textOnlyIndicationAligns(
   });
 }
 
+function textIndicationMatches(
+  displays: readonly string[],
+  indicationText: string | null | undefined,
+): boolean {
+  if (!indicationText) return false;
+  const pieces = indicationText
+    .split(/[,，;；、\s]+/)
+    .map((s) => s.trim())
+    .filter((s) => s.length >= 2);
+  return displays.some((display) => {
+    const needle = display.toLowerCase();
+    if (needle.length < 2) return false;
+    return pieces.some((piece) => {
+      const p = piece.toLowerCase();
+      return p.includes(needle) || needle.includes(p);
+    });
+  });
+}
+
+function herbEvidence(herb: KnowledgeHerbRecord): KnowledgeEvidencePackItem {
+  return {
+    evidenceId: `herb:${herb.id}`,
+    chunkId: `herb:${herb.id}:indications`,
+    knowledgeDomain: "KB-TCM-OFFICIAL",
+    sourceType: "OFFICIAL_PUBLIC_NOTICE",
+    title: herb.genericName,
+    version: herb.releaseVersionLabel ?? "v1",
+    displayLabel: herb.genericName,
+    snippet: `适应证：${herb.indications ?? "未知"}；出处：${herb.sourceLocator ?? herb.dataSource}`,
+    code: herb.nedlCode || herb.genericName,
+    identityKind: "herb",
+    releaseId: herb.releaseId,
+    contentSha256:
+      herb.releaseContentSha256 ??
+      hashCanonicalJson({
+        code: herb.nedlCode,
+        genericName: herb.genericName,
+        indications: herb.indications,
+        sourceLocator: herb.sourceLocator,
+      }),
+    originalSource: herb.sourceLocator ?? herb.dataSource,
+    keywordScore: 0,
+    vectorScore: null,
+    weightedScore: 0,
+    isL4Candidate: false,
+    assistanceOnly: true,
+  };
+}
+
+function formulaEvidence(
+  formula: KnowledgeTcmFormulaRecord,
+): KnowledgeEvidencePackItem {
+  return {
+    evidenceId: `formula:${formula.id}`,
+    chunkId: `formula:${formula.id}:composition`,
+    knowledgeDomain: "KB-TCM-OFFICIAL",
+    sourceType: formula.sourceType === "CLINIC" ? "CLINIC" : "OFFICIAL",
+    title: formula.formulaName,
+    version: formula.releaseVersionLabel ?? "v1",
+    displayLabel: formula.formulaName,
+    snippet: `主治：${formula.indications ?? "未知"}；出处：${formula.sourceBook ?? formula.sourceType}${formula.sourceChapter ? ` ${formula.sourceChapter}` : ""}`,
+    code: formula.formulaCode,
+    identityKind: "formula",
+    releaseId: formula.releaseId,
+    contentSha256:
+      formula.releaseContentSha256 ??
+      hashCanonicalJson({
+        formulaCode: formula.formulaCode,
+        formulaName: formula.formulaName,
+        composition: formula.composition,
+        indications: formula.indications,
+        sourceBook: formula.sourceBook,
+      }),
+    originalSource: formula.sourceBook ?? formula.sourceType,
+    keywordScore: 0,
+    vectorScore: null,
+    weightedScore: 0,
+    isL4Candidate: false,
+    assistanceOnly: true,
+  };
+}
+
 function instructionEvidence(
   instruction: StructuredDrugInstruction,
 ): KnowledgeEvidencePackItem {
@@ -947,6 +1033,8 @@ export function proposeFromReviewedInstructions(input: {
   diagnoses: readonly ConditionDto[];
   instructions: readonly StructuredDrugInstruction[];
   catalogItems: readonly DrugCatalogItem[];
+  herbs?: readonly KnowledgeHerbRecord[];
+  formulas?: readonly KnowledgeTcmFormulaRecord[];
 }): ProposedMedicationCandidate[] {
   const confirmed = input.diagnoses.filter(isConfirmedConditionFact);
   if (confirmed.length === 0) {
@@ -1002,6 +1090,88 @@ export function proposeFromReviewedInstructions(input: {
           ...(instruction.strength !== undefined
             ? { strength: instruction.strength }
             : {}),
+        },
+      }),
+    });
+  }
+
+  for (const herb of input.herbs ?? []) {
+    if (
+      herb.tenantId !== input.tenantId ||
+      herb.clinicId !== input.clinicId ||
+      herb.reviewStatus !== "APPROVED" ||
+      herb.dataSource === "TCM_DB_SYNTHETIC" ||
+      !herb.indications ||
+      herb.indications.trim().length === 0
+    ) {
+      continue;
+    }
+    const matched =
+      textIndicationMatches(displays, herb.indications) ||
+      (herb.tcmPattern
+        ? textIndicationMatches(displays, herb.tcmPattern)
+        : false);
+    if (!matched) {
+      continue;
+    }
+    const base: Omit<ProposedMedicationCandidate, "catalogItemId"> = {
+      candidateId: `l4:herb:${herb.id}`,
+      kind: "TCM_HERB",
+      code: herb.nedlCode || herb.genericName,
+      displayName: herb.genericName,
+      evidence: [herbEvidence(herb)],
+      indications: [{ text: herb.indications }],
+    };
+    ranked.push({
+      matchPriority: 1,
+      candidate: bindCatalogToProposedCandidate({
+        candidate: base,
+        catalogItems: input.catalogItems,
+        product: {
+          genericName: herb.genericName,
+          ...(herb.dosageForm ? { dosageForm: herb.dosageForm } : {}),
+          ...(herb.strength ? { strength: herb.strength } : {}),
+        },
+      }),
+    });
+  }
+
+  for (const formula of input.formulas ?? []) {
+    if (
+      formula.tenantId !== input.tenantId ||
+      formula.clinicId !== input.clinicId ||
+      formula.reviewStatus !== "APPROVED" ||
+      formula.copyrightStatus === "SYNTHETIC_TEST_ONLY" ||
+      !formula.indications ||
+      formula.indications.trim().length === 0 ||
+      !formula.composition ||
+      formula.composition.length === 0
+    ) {
+      continue;
+    }
+    const matched =
+      textIndicationMatches(displays, formula.indications) ||
+      (formula.tcmPattern
+        ? textIndicationMatches(displays, formula.tcmPattern)
+        : false);
+    if (!matched) {
+      continue;
+    }
+    const base: Omit<ProposedMedicationCandidate, "catalogItemId"> = {
+      candidateId: `l4:formula:${formula.id}`,
+      kind: "TCM_FORMULA",
+      code: formula.formulaCode,
+      displayName: formula.formulaName,
+      evidence: [formulaEvidence(formula)],
+      indications: [{ text: formula.indications }],
+    };
+    ranked.push({
+      matchPriority: 1,
+      candidate: bindCatalogToProposedCandidate({
+        candidate: base,
+        catalogItems: input.catalogItems,
+        product: {
+          genericName: formula.formulaName,
         },
       }),
     });

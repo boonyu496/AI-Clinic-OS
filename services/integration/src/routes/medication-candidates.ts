@@ -3,7 +3,11 @@ import type { FastifyInstance, FastifyRequest } from "fastify";
 import { z } from "zod";
 import { createClinicP0TcmCoreRulePack } from "../adapters/safety/clinic-p0-tcm-core-rule-pack.js";
 import { KnowledgeBasedMedicationCandidateProposer } from "../adapters/medication-candidates/knowledge-based-medication-candidate-proposer.js";
-import { loadClinicReviewedDrugInstructions } from "../adapters/medication-candidates/clinic-reviewed-drug-instructions.js";
+import {
+  loadClinicReviewedDrugInstructions,
+  loadClinicReviewedHerbs,
+  loadClinicReviewedFormulas,
+} from "../adapters/medication-candidates/clinic-reviewed-drug-instructions.js";
 import { authorizationActionIds } from "../domain/authorization-actions.js";
 import type {
   AuthenticatedPrincipal,
@@ -434,13 +438,26 @@ export function registerMedicationCandidateRoutes(
           const catalogItems = options.drugCatalogReader
             ? await options.drugCatalogReader.search({ scope: context })
             : [];
-          const reviewedInstructions = await loadClinicReviewedDrugInstructions(
-            {
-              repository: options.knowledgeReferenceCatalogRepository,
-              tenantId: context.tenantId,
-              clinicId: context.clinicId,
-            },
-          );
+          const [reviewedInstructions, reviewedHerbs, reviewedFormulas] =
+            options.knowledgeReferenceCatalogRepository
+              ? await Promise.all([
+                  loadClinicReviewedDrugInstructions({
+                    repository: options.knowledgeReferenceCatalogRepository,
+                    tenantId: context.tenantId,
+                    clinicId: context.clinicId,
+                  }),
+                  loadClinicReviewedHerbs({
+                    repository: options.knowledgeReferenceCatalogRepository,
+                    tenantId: context.tenantId,
+                    clinicId: context.clinicId,
+                  }),
+                  loadClinicReviewedFormulas({
+                    repository: options.knowledgeReferenceCatalogRepository,
+                    tenantId: context.tenantId,
+                    clinicId: context.clinicId,
+                  }),
+                ])
+              : [[], [], []];
           const proposed = await proposer.propose({
             tenantId: context.tenantId,
             clinicId: context.clinicId,
@@ -449,6 +466,8 @@ export function registerMedicationCandidateRoutes(
             evidence,
             catalogItems,
             reviewedInstructions,
+            reviewedHerbs,
+            reviewedFormulas,
           });
           const enrichedProposed = await Promise.all(
             proposed.map(async (cand) => {

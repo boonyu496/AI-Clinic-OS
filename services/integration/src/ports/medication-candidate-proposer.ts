@@ -3,6 +3,10 @@ import type { ProposedMedicationCandidate } from "../domain/medication-candidate
 import type { ConditionDto } from "../domain/clinical-history.js";
 import type { StructuredDrugInstruction } from "../domain/knowledge-drug-instruction.js";
 import type { KnowledgeRetrievalResult } from "../domain/knowledge-retrieval.js";
+import type {
+  KnowledgeHerbRecord,
+  KnowledgeTcmFormulaRecord,
+} from "../domain/knowledge-tcm-ingestion.js";
 
 export interface MedicationCandidateProposeInput {
   tenantId: string;
@@ -12,6 +16,8 @@ export interface MedicationCandidateProposeInput {
   evidence: KnowledgeRetrievalResult;
   catalogItems: readonly DrugCatalogItem[];
   reviewedInstructions?: readonly StructuredDrugInstruction[];
+  reviewedHerbs?: readonly KnowledgeHerbRecord[];
+  reviewedFormulas?: readonly KnowledgeTcmFormulaRecord[];
 }
 
 export interface MedicationCandidateProposer {

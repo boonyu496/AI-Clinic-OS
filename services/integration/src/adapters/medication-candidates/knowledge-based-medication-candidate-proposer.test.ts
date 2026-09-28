@@ -5,6 +5,10 @@ import type { ConditionDto } from "../../domain/clinical-history.js";
 import type { DrugCatalogItem } from "../../domain/drug-catalog.js";
 import type { StructuredDrugInstruction } from "../../domain/knowledge-drug-instruction.js";
 import type {
+  KnowledgeHerbRecord,
+  KnowledgeTcmFormulaRecord,
+} from "../../domain/knowledge-tcm-ingestion.js";
+import type {
   KnowledgeEvidencePackItem,
   KnowledgeRetrievalResult,
 } from "../../domain/knowledge-retrieval.js";
@@ -12,12 +16,13 @@ import type {
 const proposer = new KnowledgeBasedMedicationCandidateProposer();
 
 function diagnosis(input?: {
+  id?: string;
   system?: string;
   code?: string;
   display?: string;
 }): ConditionDto {
   return {
-    id: "cond-1",
+    id: input?.id ?? "cond-1",
     version: "1",
     encounterId: "enc-1",
     clinicalStatus: "active",
@@ -119,12 +124,77 @@ function catalog(overrides: Partial<DrugCatalogItem> = {}): DrugCatalogItem {
   };
 }
 
+function herbRecord(
+  overrides: Partial<KnowledgeHerbRecord> = {},
+): KnowledgeHerbRecord {
+  return {
+    id: "herb-1",
+    releaseId: "rel-tcm-1",
+    tenantId: "tenant-a",
+    clinicId: "clinic-a",
+    drugType: "TCM_HERB",
+    genericName: "黄芪",
+    pinyin: "huangqi",
+    aliases: ["黄耆"],
+    nedlCode: "HERB-HQ",
+    tcmCategory: "补虚药",
+    tcmNature: "微温",
+    tcmFlavor: ["甘"],
+    tcmMeridians: ["肺", "脾"],
+    tcmToxicity: "无毒",
+    dataSource: "OFFICIAL_PUBLIC_NOTICE",
+    indications: "气虚乏力",
+    tcmPattern: "气虚证",
+    dosageForm: "饮片",
+    strength: "原药材",
+    sourceLocator: "fixture-locator",
+    reviewStatus: "APPROVED",
+    isPatientRecord: false,
+    ...overrides,
+  };
+}
+
+function formulaRecord(
+  overrides: Partial<KnowledgeTcmFormulaRecord> = {},
+): KnowledgeTcmFormulaRecord {
+  return {
+    id: "formula-1",
+    releaseId: "rel-tcm-1",
+    tenantId: "tenant-a",
+    clinicId: "clinic-a",
+    formulaCode: "DANGGUI-BUXUE",
+    formulaName: "当归补血汤",
+    formulaPinyin: "danggui buxue tang",
+    aliases: ["当归补血汤"],
+    sourceType: "OFFICIAL",
+    sourceBook: "fixture-official-formula",
+    sourceChapter: "fixture-row",
+    composition: [
+      { herbCode: "huangqi", role: "JUN", amountG: "6", processing: "RAW" },
+      {
+        herbCode: "danggui",
+        role: "CHEN",
+        amountG: "3",
+        processing: "PREPARED",
+      },
+    ],
+    functions: "补气生血",
+    indications: "血虚发热证",
+    tcmPattern: "血虚发热",
+    copyrightStatus: "OFFICIAL_PUBLIC_NOTICE",
+    reviewStatus: "APPROVED",
+    ...overrides,
+  };
+}
+
 async function propose(input: {
   diagnoses?: ConditionDto[];
   items?: KnowledgeEvidencePackItem[];
   state?: KnowledgeRetrievalResult["state"];
   instructions?: StructuredDrugInstruction[];
   catalogItems?: DrugCatalogItem[];
+  herbs?: KnowledgeHerbRecord[];
+  formulas?: KnowledgeTcmFormulaRecord[];
   clinicId?: string;
 }) {
   return proposer.propose({
@@ -135,6 +205,8 @@ async function propose(input: {
     evidence: retrieval(input.items ?? [identityEvidence()], input.state),
     catalogItems: input.catalogItems ?? [],
     reviewedInstructions: input.instructions ?? [],
+    reviewedHerbs: input.herbs ?? [],
+    reviewedFormulas: input.formulas ?? [],
   });
 }
 
@@ -290,5 +362,111 @@ describe("KnowledgeBasedMedicationCandidateProposer", () => {
       },
     });
     expect(unique.catalogItemId).toBe("33333333-3333-4333-8333-333333333333");
+  });
+  it("proposes TCM_HERB when approved same-clinic herb indications match diagnosis", async () => {
+    const result = await propose({
+      diagnoses: [diagnosis({ display: "气虚乏力" })],
+      herbs: [herbRecord()],
+      catalogItems: [
+        catalog({
+          id: "herb-cat-1",
+          name: "黄芪饮片",
+          genericName: "黄芪",
+          clinicalCode: "HERB-HQ",
+          dosageForm: "饮片",
+          specification: "原药材",
+        }),
+      ],
+    });
+    expect(result).toHaveLength(1);
+    expect(result[0]).toMatchObject({
+      kind: "TCM_HERB",
+      code: "HERB-HQ",
+      displayName: "黄芪",
+      catalogItemId: "herb-cat-1",
+    });
+    expect(result[0]?.evidence[0]?.evidenceId).toBe("herb:herb-1");
+  });
+
+  it("does not propose a synthetic herb even when its indication text matches", async () => {
+    const result = await propose({
+      diagnoses: [diagnosis({ display: "气虚乏力" })],
+      herbs: [herbRecord({ dataSource: "TCM_DB_SYNTHETIC" })],
+    });
+    expect(result).toEqual([]);
+  });
+
+  it("proposes TCM_FORMULA when approved same-clinic formula indications match diagnosis", async () => {
+    const result = await propose({
+      diagnoses: [diagnosis({ display: "血虚发热" })],
+      formulas: [formulaRecord()],
+    });
+    expect(result).toHaveLength(1);
+    expect(result[0]).toMatchObject({
+      kind: "TCM_FORMULA",
+      code: "DANGGUI-BUXUE",
+      displayName: "当归补血汤",
+    });
+    expect(result[0]?.evidence[0]?.evidenceId).toBe("formula:formula-1");
+  });
+
+  it("proposes three categories simultaneously when diagnoses match Western, Herb, and Formula", async () => {
+    const result = await propose({
+      diagnoses: [
+        diagnosis({ code: "J06.9", display: "急性上呼吸道感染" }),
+        diagnosis({ id: "cond-2", code: "Z00.0", display: "气虚乏力" }),
+        diagnosis({ id: "cond-3", code: "Z00.1", display: "血虚发热" }),
+      ],
+      instructions: [instruction()],
+      herbs: [herbRecord()],
+      formulas: [formulaRecord()],
+    });
+    expect(result).toHaveLength(3);
+    const kinds = result.map((r) => r.kind);
+    expect(kinds).toContain("WESTERN_DRUG");
+    expect(kinds).toContain("TCM_HERB");
+    expect(kinds).toContain("TCM_FORMULA");
+  });
+
+  it("abstains from herb or formula with unapproved review status or different clinic", async () => {
+    expect(
+      await propose({
+        diagnoses: [diagnosis({ display: "气虚乏力" })],
+        herbs: [herbRecord({ reviewStatus: "DRAFT" })],
+      }),
+    ).toEqual([]);
+    expect(
+      await propose({
+        diagnoses: [diagnosis({ display: "气虚乏力" })],
+        herbs: [herbRecord({ clinicId: "clinic-other" })],
+      }),
+    ).toEqual([]);
+    expect(
+      await propose({
+        diagnoses: [diagnosis({ display: "血虚发热" })],
+        formulas: [formulaRecord({ reviewStatus: "DRAFT" })],
+      }),
+    ).toEqual([]);
+    expect(
+      await propose({
+        diagnoses: [diagnosis({ display: "血虚发热" })],
+        formulas: [formulaRecord({ clinicId: "clinic-other" })],
+      }),
+    ).toEqual([]);
+  });
+
+  it("abstains from formula when indications are null or empty", async () => {
+    expect(
+      await propose({
+        diagnoses: [diagnosis({ display: "血虚发热" })],
+        formulas: [formulaRecord({ indications: null })],
+      }),
+    ).toEqual([]);
+    expect(
+      await propose({
+        diagnoses: [diagnosis({ display: "血虚发热" })],
+        formulas: [formulaRecord({ indications: "   " })],
+      }),
+    ).toEqual([]);
   });
 });

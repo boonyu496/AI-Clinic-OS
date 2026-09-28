@@ -200,7 +200,14 @@ export interface KnowledgeHerbRecord {
   tcmFlavor: string[] | null;
   tcmMeridians: string[] | null;
   tcmToxicity: string | null;
-  dataSource: "TCM_DB_SYNTHETIC";
+  dataSource: "TCM_DB_SYNTHETIC" | "OFFICIAL_PUBLIC_NOTICE";
+  indications?: string | null;
+  tcmPattern?: string | null;
+  sourceLocator?: string | null;
+  dosageForm?: string | null;
+  strength?: string | null;
+  releaseVersionLabel?: string;
+  releaseContentSha256?: string;
   reviewStatus: "DRAFT" | "APPROVED" | "REJECTED";
   isPatientRecord: false;
 }
@@ -216,7 +223,7 @@ export interface KnowledgeTcmFormulaRecord {
   aliases: string[];
   sourceType: "CLASSIC" | "OFFICIAL" | "SCHOOL" | "CLINIC";
   sourceBook: string | null;
-  sourceChapter: null;
+  sourceChapter: string | null;
   composition: Array<{
     herbCode: string;
     role: string;
@@ -226,10 +233,15 @@ export interface KnowledgeTcmFormulaRecord {
     amountG?: string;
     processing?: string;
   }>;
-  functions: null;
-  indications: null;
-  tcmPattern: null;
-  copyrightStatus: "SYNTHETIC_TEST_ONLY" | "FIRST_PARTY_CLINIC_AUTHORED";
+  functions: string | null;
+  indications: string | null;
+  tcmPattern: string | null;
+  copyrightStatus:
+    | "SYNTHETIC_TEST_ONLY"
+    | "FIRST_PARTY_CLINIC_AUTHORED"
+    | "OFFICIAL_PUBLIC_NOTICE";
+  releaseVersionLabel?: string;
+  releaseContentSha256?: string;
   reviewStatus: "DRAFT" | "APPROVED" | "REJECTED";
 }
 

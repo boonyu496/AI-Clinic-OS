@@ -565,6 +565,21 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
       .map((row) => ({ ...row, composition: [...row.composition] }));
   }
 
+  async listHerbs(scope: {
+    tenantId: string;
+    clinicId: string;
+    releaseId: string;
+  }): Promise<KnowledgeHerbRecord[]> {
+    return this.herbs
+      .filter(
+        (row) =>
+          row.tenantId === scope.tenantId &&
+          row.clinicId === scope.clinicId &&
+          row.releaseId === scope.releaseId,
+      )
+      .map((row) => ({ ...row }));
+  }
+
   async findClinicFormulaPendingWrite(scope: {
     tenantId: string;
     clinicId: string;
