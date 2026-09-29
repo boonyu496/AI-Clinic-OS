@@ -1,16 +1,27 @@
-# AI On-Duty Lock
+# 在岗锁（AI On-Duty Lock）
 
-status: FREE
-principal: null
-claimed_at: null
-released_at: 2026-09-27T11:10:00+08:00
-last_activity_at: 2026-09-27T11:10:00+08:00
-current_task: null
-allowed_paths: []
-initial_sha: 8b0fd095373e0999755a2fce4b55487727bb9541
-result_sha: 8b0fd095373e0999755a2fce4b55487727bb9541
-takeover_note: none
-result_pointer: .agents/work-items/approvals/ACI-0280-owner-final-acceptance.json
-remaining_risks: ACI-0280 已获项目所有者最终验收（AP-028001）并置为 ACCEPTED；40项演练阻断保持，GO_LIVE_WITHHELD与GL-OBS-5DAY严格有效
-next_action: 开启 G0-02 工作包：编制受控政策裁决与全系统演练提案，推进 6 大基线冲突解决
-next_claimable_task: G0-02 全系统上线前演练提案与政策裁决
+> 协作总纲见 `docs/governance/MULTI-AI-COLLABORATION-PROTOCOL.md`。一次只能有一个 AI 工具处于 `ACTIVE` 状态修改工作树。开工前必须读本文件，离岗时必须更新本文件并交接。
+
+## 当前状态
+
+- **状态**: FREE
+- **当前在岗**: 空闲（上一在岗：antigravity@host）
+- **上岗时间**: 2026-09-29T15:55:00+08:00
+- **离岗时间**: 2026-09-29T16:45:00+08:00
+- **当前主线任务**: ACI-0293 依据 VR-029302 固定矩阵（BILL-00 至 BILL-06）完成闭环返修，已产出确切候选提交并完成 clean detached 检出复算。
+- **允许修改路径**: 无（空闲状态，禁止修改工作树）。
+- **起始 SHA**: 隔离提交 `e51bbd21ab634295ef15d3745de0f18756aa9a5b`。
+- **结果 SHA**: 候选提交 `8fe0f0e0af0b47e3d230c3eab4d2e3fcfe48005e`。
+- **下一步**: 由独立第三方 AI（`codex@host` 或 `cursor@host`）申领在岗锁，对 Candidate `8fe0f0e0af0b47e3d230c3eab4d2e3fcfe48005e` 依 BILL-00 至 BILL-06 执行独立技术复核。
+
+---
+
+## 历史交接摘要（最近 5 次）
+
+| 离岗时间         | 离岗 AI          | 完成任务                                            | 下一步建议                                             | 接手 AI           |
+| ---------------- | ---------------- | --------------------------------------------------- | ------------------------------------------------------ | ----------------- |
+| 2026-09-29 16:45 | antigravity@host | ACI-0293 闭环返修（真实 ERP 支出、双口径日结、未决锁与自哈希重绑），候选 8fe0f0e0 | 由独立第三方 AI 申领复核 Candidate 8fe0f0e0            | 待定              |
+| 2026-09-29 15:53 | codex@host       | ACI-0293 转交其他 AI 返修（保留原操作键并测试 409 策略） | 接续返修真实 ERP 支出凭证与双口径日结                  | antigravity@host  |
+| 2026-09-29 15:47 | codex@host       | ACI-0293 步骤二复核 FAIL 与隔离止损返修，候选 e51bbd21 | 非本返修 AI 按 BILL-00 至 BILL-06 复核                 | 待定              |
+| 2026-09-29 12:20 | antigravity@host | G1-04-D（OPS-BILL-01 / ACI-0293）门诊收费、挂账欠款、日常支出实施测试 | 由独立第三方 AI 申领复核 ACI-0293                      | 待定              |
+| 2026-09-29 11:25 | antigravity@host | ACI-0292 确证 VR-029203 与终验签收 AP-029201 归档   | 申领 G1-04-D（门诊收费）或 G1-05-D（停写对账）        | 待定              |
