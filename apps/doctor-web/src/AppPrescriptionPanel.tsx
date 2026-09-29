@@ -47,6 +47,13 @@ import {
 } from "./workspace/prescription-reuse";
 import { useEncounterDraftWriteGate } from "./workspace/use-encounter-draft-write-gate";
 import {
+  beginDispenseVerificationWrite,
+  clearDispenseVerificationWriteGate,
+  isDefiniteDispenseRejection,
+  markDispenseVerificationUnverifiable,
+  readDispenseVerificationWriteGate,
+} from "./workspace/DispenseVerificationWriteGate";
+import {
   blockedDraftWriteReason,
   DRAFT_WRITE_OUTCOME_UNKNOWN,
   encounterDraftWriteCopy,
@@ -466,8 +473,13 @@ function PrescriptionWorkspace({
   >("NOT_SCANNED");
   const [barcodeMessage, setBarcodeMessage] = useState<string>();
   const [barcodeScanProof, setBarcodeScanProof] = useState<string>();
-  const [dispenseOutcomeUnknownKey, setDispenseOutcomeUnknownKey] =
-    useState<string>();
+  const [dispenseWriteGate, setDispenseWriteGate] = useState(() =>
+    readDispenseVerificationWriteGate(encounterId),
+  );
+  const dispenseOutcomeUnknownKey =
+    dispenseWriteGate && dispenseWriteGate !== "UNAVAILABLE"
+      ? dispenseWriteGate.operationKey
+      : undefined;
   const [postingAck, setPostingAck] = useState(false);
   const [postingQuantity, setPostingQuantity] = useState("");
   const [latestPosting, setLatestPosting] = useState<StockPosting | null>(null);
@@ -492,6 +504,10 @@ function PrescriptionWorkspace({
   const [copiedFrom, setCopiedFrom] = useState<PrescriptionCopiedFrom>();
   const draftWriteGate = useEncounterDraftWriteGate(encounterId);
   const draftWritesLocked = Boolean(draftWriteGate);
+
+  useEffect(() => {
+    setDispenseWriteGate(readDispenseVerificationWriteGate(encounterId));
+  }, [encounterId]);
 
   useEffect(() => {
     let active = true;
@@ -543,16 +559,33 @@ function PrescriptionWorkspace({
             onDispenseState?.("ready-to-verify");
             return;
           }
-          void getDispenseVerification(encounterId)
+          const pendingGate = readDispenseVerificationWriteGate(encounterId);
+          const pendingKey =
+            pendingGate && pendingGate !== "UNAVAILABLE"
+              ? pendingGate.operationKey
+              : undefined;
+          void getDispenseVerification(encounterId, pendingKey)
             .then((dispense) => {
               if (!active) return;
-              setVerification(dispense.verification);
+              const reconciled = pendingKey
+                ? dispense.operationReconciliationStatus === "CONFIRMED"
+                : true;
+              const visibleVerification = reconciled
+                ? dispense.verification
+                : null;
+              if (pendingKey && visibleVerification) {
+                clearDispenseVerificationWriteGate(encounterId, pendingKey);
+                setDispenseWriteGate(
+                  readDispenseVerificationWriteGate(encounterId),
+                );
+              }
+              setVerification(visibleVerification);
               onDispenseState?.(
-                dispense.verification
-                  ? dispenseDisplayState(
-                      dispense.verification.stockPostingStatus,
-                    )
-                  : "ready-to-verify",
+                visibleVerification
+                  ? dispenseDisplayState(visibleVerification.stockPostingStatus)
+                  : pendingKey
+                    ? "pending-reconciliation"
+                    : "ready-to-verify",
               );
               if (dispense.uiCopy.verifyAction) {
                 setCopy({ ...fallbackCopy, ...dispense.uiCopy });
@@ -560,7 +593,7 @@ function PrescriptionWorkspace({
               if (dispense.fefoPreview) {
                 setFefoPreview(dispense.fefoPreview);
               }
-              if (dispense.verification) {
+              if (visibleVerification) {
                 void getStockPostings(encounterId)
                   .then((stock) => {
                     if (!active) return;
@@ -579,8 +612,12 @@ function PrescriptionWorkspace({
               }
             })
             .catch(() => {
-              if (active) onDispenseState?.("unavailable");
-              /* 发药工作流未配置时仍可签方与手工发药。 */
+              if (!active) return;
+              const gate = readDispenseVerificationWriteGate(encounterId);
+              onDispenseState?.(
+                gate ? "pending-reconciliation" : "unavailable",
+              );
+              /* 未决原键保持锁定。工作流未配置时仍可签方与手工发药。 */
             });
         } else {
           onDispenseState?.("not-ready");
@@ -1771,13 +1808,27 @@ function PrescriptionWorkspace({
                 !fefoReady ||
                 barcodeStatus !== "MATCHED" ||
                 !barcodeScanProof ||
-                Boolean(dispenseOutcomeUnknownKey)
+                Boolean(dispenseWriteGate)
               }
               onClick={() =>
                 void run(async () => {
                   if (!fefoIdentity || !mappedErpItemCode || !barcodeScanProof)
                     return;
                   const operationKey = requestKey("rx-dispense");
+                  if (
+                    !beginDispenseVerificationWrite(encounterId, operationKey)
+                  ) {
+                    setDispenseWriteGate(
+                      readDispenseVerificationWriteGate(encounterId),
+                    );
+                    throw new ClinicApiError(
+                      "DISPENSE_RECOVERY_UNAVAILABLE",
+                      "无法保留发药核验原操作键，已停止提交。请先核对未决操作。",
+                    );
+                  }
+                  setDispenseWriteGate(
+                    readDispenseVerificationWriteGate(encounterId),
+                  );
                   let confirmed: DispenseVerification;
                   try {
                     confirmed = await confirmDispenseVerification(
@@ -1810,13 +1861,21 @@ function PrescriptionWorkspace({
                       operationKey,
                     );
                   } catch (requestError) {
-                    if (
-                      requestError instanceof ClinicApiError &&
-                      requestError.code ===
-                        "DISPENSE_VERIFICATION_OUTCOME_UNKNOWN"
-                    ) {
-                      setDispenseOutcomeUnknownKey(operationKey);
+                    if (isDefiniteDispenseRejection(requestError)) {
+                      clearDispenseVerificationWriteGate(
+                        encounterId,
+                        operationKey,
+                      );
+                    } else {
+                      markDispenseVerificationUnverifiable(
+                        encounterId,
+                        operationKey,
+                      );
+                      onDispenseState?.("pending-reconciliation");
                     }
+                    setDispenseWriteGate(
+                      readDispenseVerificationWriteGate(encounterId),
+                    );
                     if (
                       requestError instanceof ClinicApiError &&
                       requestError.code === "BARCODE_SCAN_REQUIRED"
@@ -1826,6 +1885,10 @@ function PrescriptionWorkspace({
                     }
                     throw requestError;
                   }
+                  clearDispenseVerificationWriteGate(encounterId, operationKey);
+                  setDispenseWriteGate(
+                    readDispenseVerificationWriteGate(encounterId),
+                  );
                   setVerification(confirmed);
                   onDispenseState?.(
                     dispenseDisplayState(confirmed.stockPostingStatus),
@@ -1837,18 +1900,44 @@ function PrescriptionWorkspace({
             </Button>
           </div>
           <p>{ui.verifyConfirmPrompt ?? fallbackCopy.verifyConfirmPrompt}</p>
-          {dispenseOutcomeUnknownKey ? (
+          {error ? <p role="alert">{error}</p> : null}
+          {dispenseWriteGate ? (
             <div role="alert">
-              发药核验结果未明，请保留操作键 {dispenseOutcomeUnknownKey}
-              ，只读核对后再继续。
+              {dispenseOutcomeUnknownKey
+                ? `发药核验结果未明，请保留操作键 ${dispenseOutcomeUnknownKey}，只读核对后再继续。`
+                : "无法读取本标签页的发药核验恢复材料，禁止新核验；请人工核对原操作。"}
               <Button
-                disabled={working}
+                disabled={working || !dispenseOutcomeUnknownKey}
                 onClick={() =>
                   void run(async () => {
-                    const current = await getDispenseVerification(encounterId);
-                    if (current.verification) {
+                    if (!dispenseOutcomeUnknownKey) return;
+                    const current = await getDispenseVerification(
+                      encounterId,
+                      dispenseOutcomeUnknownKey,
+                    );
+                    if (
+                      current.operationReconciliationStatus === "CONFIRMED" &&
+                      current.verification
+                    ) {
                       setVerification(current.verification);
-                      setDispenseOutcomeUnknownKey(undefined);
+                      clearDispenseVerificationWriteGate(
+                        encounterId,
+                        dispenseOutcomeUnknownKey,
+                      );
+                      setDispenseWriteGate(
+                        readDispenseVerificationWriteGate(encounterId),
+                      );
+                      onDispenseState?.(
+                        dispenseDisplayState(
+                          current.verification.stockPostingStatus,
+                        ),
+                      );
+                    } else {
+                      onDispenseState?.("pending-reconciliation");
+                      throw new ClinicApiError(
+                        "DISPENSE_VERIFICATION_UNRESOLVED",
+                        "原操作键仍未核实，禁止发起新核验，请继续人工对账。",
+                      );
                     }
                   })
                 }

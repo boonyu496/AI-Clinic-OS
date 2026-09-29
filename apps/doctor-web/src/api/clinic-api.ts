@@ -2806,8 +2806,12 @@ export interface DispenseVerification {
   verifiedAt: string;
 }
 
-export async function getDispenseVerification(encounterId: string): Promise<{
+export async function getDispenseVerification(
+  encounterId: string,
+  operationKey?: string,
+): Promise<{
   verification: DispenseVerification | null;
+  operationReconciliationStatus?: "CONFIRMED" | "UNRESOLVED";
   uiCopy: PrescriptionUiCopy;
   gate: { allowed: boolean; code: string; message: string };
   fefoPreview?: DispenseFefoPreview;
@@ -2815,11 +2819,17 @@ export async function getDispenseVerification(encounterId: string): Promise<{
   const response = await apiRequest<{
     data: {
       verification: DispenseVerification | null;
+      operationReconciliationStatus?: "CONFIRMED" | "UNRESOLVED";
       uiCopy: PrescriptionUiCopy;
       gate: { allowed: boolean; code: string; message: string };
       fefoPreview?: DispenseFefoPreview;
     };
-  }>(`/v1/encounters/${encodeURIComponent(encounterId)}/dispense-verification`);
+  }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/dispense-verification`,
+    {
+      ...(operationKey ? { headers: { "Idempotency-Key": operationKey } } : {}),
+    },
+  );
   return response.data;
 }
 

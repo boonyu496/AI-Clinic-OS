@@ -33,6 +33,13 @@ const headers = {
   "idempotency-key": "dispense-1",
 };
 
+function previewHeaders(): Record<string, string> {
+  return {
+    "x-tenant-id": headers["x-tenant-id"],
+    "x-clinic-id": headers["x-clinic-id"],
+  };
+}
+
 const line: PrescriptionLineInput = {
   lineId: "line-1",
   catalogItemId: "8faa5868-e2ad-4e1a-95b9-85c6f4e0c101",
@@ -696,7 +703,7 @@ describe("dispense verification API", () => {
     const response = await app.inject({
       method: "GET",
       url: "/v1/encounters/encounter-7/dispense-verification",
-      headers,
+      headers: previewHeaders(),
     });
     expect(response.statusCode).toBe(200);
     expect(response.json().data.fefoPreview).toMatchObject({
@@ -733,11 +740,10 @@ describe("dispense verification API", () => {
         snapshot({ validUntil: "2026-09-06T16:35:00.128Z" }),
       );
     const app = await appWith({ erpNextInventoryReader: reader });
-
     const preview = await app.inject({
       method: "GET",
       url: "/v1/encounters/encounter-7/dispense-verification",
-      headers,
+      headers: previewHeaders(),
     });
     expect(preview.statusCode).toBe(200);
     const recommendedIdentity =
@@ -783,7 +789,7 @@ describe("dispense verification API", () => {
     const response = await app.inject({
       method: "GET",
       url: "/v1/encounters/encounter-7/dispense-verification",
-      headers,
+      headers: previewHeaders(),
     });
     expect(response.statusCode).toBe(200);
     expect(response.json().data.fefoPreview.lines[0]).toMatchObject({
@@ -1233,5 +1239,98 @@ describe("dispense verification API", () => {
     });
     expect(scan.statusCode).toBe(409);
     expect(scan.json()).toMatchObject({ error: { code: "AMBIGUOUS_BARCODE" } });
+  });
+
+  it("reconciles only the same actor, encounter, and original key", async () => {
+    const repo = new InMemoryDispenseVerificationRepository();
+    const records: ClinicalRecordAuditInput[] = [];
+    const app = await appWith({
+      dispenseVerificationRepository: repo,
+      clinicalRecordAuditRepository: auditRepo(records),
+    });
+    const saved = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers: { ...headers, "idempotency-key": "original-key" },
+      payload: confirmation,
+    });
+    expect(saved.statusCode).toBe(200);
+    const savedId = saved.json().data.verification.id as string;
+
+    const otherKey = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers: { ...headers, "idempotency-key": "different-key" },
+    });
+    expect(otherKey.statusCode).toBe(200);
+    expect(otherKey.json().data.operationReconciliationStatus).toBe(
+      "UNRESOLVED",
+    );
+    expect(otherKey.json().data.verification).toBeNull();
+    expect(JSON.stringify(otherKey.json())).not.toContain(savedId);
+
+    const sameKey = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers: { ...headers, "idempotency-key": "original-key" },
+    });
+    expect(sameKey.statusCode).toBe(200);
+    expect(sameKey.json().data.operationReconciliationStatus).toBe("CONFIRMED");
+    expect(sameKey.json().data.verification.id).toBe(savedId);
+    expect(sameKey.json().data.verification.actorId).toBe("doctor-1");
+
+    const nurseApp = await appWith({
+      dispenseVerificationRepository: repo,
+      principalResolver: principalOf(nursePrincipal()),
+      clinicalRecordAuditRepository: auditRepo(records),
+    });
+    const otherActor = await nurseApp.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers: { ...headers, "idempotency-key": "original-key" },
+    });
+    expect(otherActor.statusCode).toBe(409);
+    expect(otherActor.json()).toMatchObject({
+      error: { code: "IDEMPOTENCY_KEY_REUSE" },
+    });
+    expect(otherActor.json().data).toBeUndefined();
+    expect(JSON.stringify(otherActor.json())).not.toContain(savedId);
+    expect(records.at(-1)).toMatchObject({
+      action: "DISPENSE_VERIFICATION_READ",
+      outcome: "FAILED",
+      failureCode: "IDEMPOTENCY_KEY_REUSE",
+      idempotencyKey: "original-key",
+      actorId: "nurse-1",
+    });
+    expect(records.at(-1)?.resourceId).toBeUndefined();
+  });
+
+  it("returns no verification body when keyed reconciliation audit fails", async () => {
+    const repo = new InMemoryDispenseVerificationRepository();
+    const writer = await appWith({ dispenseVerificationRepository: repo });
+    const saved = await writer.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers: { ...headers, "idempotency-key": "audit-read-key" },
+      payload: confirmation,
+    });
+    const savedId = saved.json().data.verification.id as string;
+    const reader = await appWith({
+      dispenseVerificationRepository: repo,
+      clinicalRecordAuditRepository: {
+        append: vi.fn().mockRejectedValue(new Error("audit down")),
+      },
+    });
+    const response = await reader.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers: { ...headers, "idempotency-key": "audit-read-key" },
+    });
+    expect(response.statusCode).toBe(503);
+    expect(response.json()).toMatchObject({
+      error: { code: "DISPENSE_AUDIT_FAILED" },
+    });
+    expect(response.json().data).toBeUndefined();
+    expect(JSON.stringify(response.json())).not.toContain(savedId);
   });
 });

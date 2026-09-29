@@ -596,6 +596,10 @@ export function registerDispenseRoutes(
         authorizationActionIds.DISPENSE_VERIFY,
         context,
       );
+      const reconciliationKey =
+        request.headers["idempotency-key"] === undefined
+          ? undefined
+          : idempotencyKey(request);
       const encounter = await gateway.getEncounter(context, currentEncounterId);
       const draft = await prescriptionRepository.findDraft({
         context,
@@ -607,16 +611,52 @@ export function registerDispenseRoutes(
         encounterId: encounter.id,
         patientId: encounter.patientId,
       });
+      const keyed = reconciliationKey
+        ? await dispenseRepository.findByIdempotencyKey({
+            context,
+            idempotencyKey: reconciliationKey,
+          })
+        : undefined;
+      if (
+        keyed &&
+        reconciliationKey &&
+        (keyed.encounterId !== encounter.id ||
+          keyed.patientId !== encounter.patientId ||
+          keyed.actorId !== principal.id)
+      ) {
+        await appendAuditOrThrow(requireClinicalAudit(options).audit, {
+          ...context,
+          actorId: principal.id,
+          actorRole: actorRoleOf(principal, context),
+          correlationId: request.id,
+          action: "DISPENSE_VERIFICATION_READ",
+          outcome: "FAILED",
+          patientId: encounter.patientId,
+          encounterId: encounter.id,
+          resourceType: "MedicationRequest",
+          idempotencyKey: reconciliationKey,
+          failureCode: "IDEMPOTENCY_KEY_REUSE",
+        });
+        throw new AppError(
+          409,
+          "IDEMPOTENCY_KEY_REUSE",
+          "原操作键不属于当前操作者与接诊，不能据此确认发药核验。",
+          false,
+        );
+      }
+      const visibleVerification = reconciliationKey ? keyed : existing;
       const gate = evaluateDispenseReadiness({
         ...(draft ? { draft } : {}),
         ...(existing ? { existingVerification: existing } : {}),
       });
-      const fefoPreview = await encounterFefoPreview({
-        options,
-        context,
-        correlationId: request.id,
-        ...(draft ? { draft } : {}),
-      });
+      const fefoPreview = reconciliationKey
+        ? undefined
+        : await encounterFefoPreview({
+            options,
+            context,
+            correlationId: request.id,
+            ...(draft ? { draft } : {}),
+          });
       await appendAuditOrThrow(requireClinicalAudit(options).audit, {
         ...context,
         actorId: principal.id,
@@ -627,15 +667,26 @@ export function registerDispenseRoutes(
         patientId: encounter.patientId,
         encounterId: encounter.id,
         resourceType: "MedicationRequest",
-        ...optionalResourceId(draft?.medicationRequestIds),
+        ...(visibleVerification
+          ? { resourceId: visibleVerification.id }
+          : optionalResourceId(draft?.medicationRequestIds)),
+        ...(reconciliationKey ? { idempotencyKey: reconciliationKey } : {}),
       });
       return {
         data: {
-          verification: existing ?? null,
+          verification: visibleVerification ?? null,
+          ...(reconciliationKey
+            ? {
+                operationReconciliationStatus: keyed
+                  ? ("CONFIRMED" as const)
+                  : ("UNRESOLVED" as const),
+              }
+            : {}),
           gate,
           uiCopy: dispenseUiCopy,
-          stockPostingStatus: existing?.stockPostingStatus ?? "NOT_POSTED",
-          stockMutated: existing?.stockMutated ?? false,
+          stockPostingStatus:
+            visibleVerification?.stockPostingStatus ?? "NOT_POSTED",
+          stockMutated: visibleVerification?.stockMutated ?? false,
           fefoPreview,
         },
         correlationId: request.id,

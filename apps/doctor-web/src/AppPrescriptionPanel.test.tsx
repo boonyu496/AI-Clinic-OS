@@ -2670,3 +2670,386 @@ describe("PrescriptionPanel", () => {
     });
   });
 });
+
+const pendingOperationKey = "rx-dispense:11111111-1111-4111-8111-111111111111";
+
+function rememberDispenseGate(
+  phase: "in-flight" | "unverifiable" = "unverifiable",
+) {
+  sessionStorage.setItem(
+    "clinic.dispense-verification-write-gate.v1:encounter-7",
+    JSON.stringify({
+      encounterId: "encounter-7",
+      operationKey: pendingOperationKey,
+      phase,
+    }),
+  );
+}
+
+function signedDispenseResponse() {
+  return {
+    ok: true,
+    json: async () => ({
+      data: {
+        prescription: {
+          id: "rx-1",
+          encounterId: "encounter-7",
+          patientId: "pat-1",
+          status: "SIGNED",
+          version: 3,
+          lines: [
+            {
+              lineId: "line-1",
+              catalogItemId: "8faa5868-e2ad-4e1a-95b9-85c6f4e0c101",
+              drugCode: "AMOX",
+              drugDisplayName: "阿莫西林胶囊",
+              allergenCodes: [],
+              doseAmount: "500",
+              doseUnit: "mg",
+              route: "oral",
+              frequency: "tid",
+              durationDays: "5",
+              totalQuantity: "10",
+              dispensingUnit: "tablet",
+            },
+          ],
+        },
+        uiCopy: {
+          signedStatus: "已签署正式处方",
+          verifyAction: "确认发药核验",
+        },
+      },
+    }),
+  };
+}
+
+function readyDispensePreview() {
+  return {
+    ok: true,
+    json: async () => ({
+      data: {
+        verification: null,
+        gate: { allowed: true, code: "READY_TO_VERIFY", message: "可核验" },
+        uiCopy: { verifyAction: "确认发药核验" },
+        fefoPreview: {
+          outcome: "READY",
+          lines: [
+            {
+              lineId: "line-1",
+              mappingOutcome: "UNIQUE",
+              requestedQuantity: "10",
+              requestedUnit: "片",
+              preview: {
+                allocationStatus: "PREVIEW_COMPLETE",
+                allocations: [
+                  {
+                    batchId: "batch-lot-safe",
+                    batchNumber: "LOT-SAFE",
+                    warehouseCode: "PHARMACY",
+                    locationCode: null,
+                    expiryDate: "2026-12-01",
+                    allocatedBaseQuantity: "10",
+                    availableBaseQuantity: "50",
+                    baseStockUnit: "片",
+                  },
+                ],
+                excludedBatches: [],
+                remainingBaseQuantity: "0",
+              },
+              recommendedIdentity: {
+                sourceVersion: "erp-synthetic-v1",
+                validUntil: "2026-09-06T16:35:00.000Z",
+                asOfDate: "2026-09-07",
+                batchId: "batch-lot-safe",
+                batchNumber: "LOT-SAFE",
+                warehouseCode: "PHARMACY",
+                expiryDate: "2026-12-01",
+                allocatedBaseQuantity: "10",
+                baseStockUnit: "片",
+                conversionTableVersion: "synthetic-uom-v1",
+              },
+              block: null,
+            },
+          ],
+        },
+      },
+    }),
+  };
+}
+
+type FetchStub = {
+  ok: boolean;
+  status?: number;
+  json: () => Promise<unknown>;
+};
+
+describe("dispense verification outcome recovery", () => {
+  afterEach(() => sessionStorage.clear());
+
+  it("keeps the original key across remount until the same operation is confirmed", async () => {
+    rememberDispenseGate();
+    const fetchMock = vi.fn(
+      async (input: RequestInfo, init?: RequestInit): Promise<FetchStub> => {
+        const url = String(input);
+        if (url.includes("/dispense-verification") && init?.method !== "POST") {
+          const key = new Headers(init?.headers).get("Idempotency-Key");
+          if (key === pendingOperationKey) {
+            return {
+              ok: true,
+              json: async () => ({
+                data: {
+                  verification: {
+                    id: "other-verification",
+                    stockPostingStatus: "NOT_POSTED",
+                  },
+                  operationReconciliationStatus: "UNRESOLVED",
+                  gate: {
+                    allowed: true,
+                    code: "READY_TO_VERIFY",
+                    message: "可核验",
+                  },
+                  uiCopy: { verifyAction: "确认发药核验" },
+                },
+              }),
+            };
+          }
+        }
+        return signedDispenseResponse();
+      },
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const view = render(<DispensePanel encounterId="encounter-7" />);
+    expect(
+      await screen.findByText(new RegExp(pendingOperationKey)),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "确认发药核验" })).toBeDisabled();
+    expect(
+      screen.queryByText("医生自助发药核验已完成。"),
+    ).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "核对发药状态" }));
+    expect(
+      await screen.findByText(
+        "原操作键仍未核实，禁止发起新核验，请继续人工对账。",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      sessionStorage.getItem(
+        "clinic.dispense-verification-write-gate.v1:encounter-7",
+      ),
+    ).toContain(pendingOperationKey);
+    expect(
+      fetchMock.mock.calls.some(
+        ([url, init]) =>
+          String(url).includes("/dispense-verification") &&
+          (init as RequestInit | undefined)?.method === "POST",
+      ),
+    ).toBe(false);
+
+    fetchMock.mockImplementation(
+      async (input: RequestInfo, init?: RequestInit): Promise<FetchStub> => {
+        const url = String(input);
+        if (url.includes("/dispense-verification") && init?.method !== "POST") {
+          return {
+            ok: true,
+            json: async () => ({
+              data: {
+                operationReconciliationStatus: "CONFIRMED",
+                verification: {
+                  id: "verified-1",
+                  encounterId: "encounter-7",
+                  patientId: "pat-1",
+                  verificationKind: "SELF_DISPENSE_VERIFIED",
+                  actorRole: "DOCTOR",
+                  stockPostingStatus: "NOT_POSTED",
+                  stockMutated: false,
+                },
+                gate: { allowed: false, code: "VERIFIED", message: "已核验" },
+                uiCopy: { verifyAction: "确认发药核验" },
+              },
+            }),
+          };
+        }
+        if (url.includes("/stock-postings")) {
+          return {
+            ok: true,
+            json: async () => ({
+              data: {
+                stockPostingStatus: "NOT_POSTED",
+                postings: [],
+                uiCopy: {},
+              },
+            }),
+          };
+        }
+        return signedDispenseResponse();
+      },
+    );
+    view.unmount();
+    render(<DispensePanel encounterId="encounter-7" />);
+    expect(
+      await screen.findByText(/医生自助发药核验已完成/),
+    ).toBeInTheDocument();
+    expect(
+      sessionStorage.getItem(
+        "clinic.dispense-verification-write-gate.v1:encounter-7",
+      ),
+    ).toBeNull();
+  });
+
+  it("does not send a new verification when storage or the response is inconclusive", async () => {
+    const fetchMock = vi.fn(
+      async (input: RequestInfo, init?: RequestInit): Promise<FetchStub> => {
+        const url = String(input);
+        if (url.includes("/erp-item-mapping")) {
+          return {
+            ok: true,
+            json: async () => ({
+              data: {
+                outcome: "UNIQUE",
+                mapping: {
+                  id: "map-1",
+                  catalogItemId: "8faa5868-e2ad-4e1a-95b9-85c6f4e0c101",
+                  erpItemCode: "ACI0146-SYNTH-DRUG",
+                  specification: "0.25 g × 24 粒",
+                  baseStockUnit: "片",
+                  dispensingUnit: "tablet",
+                  unitConversionVersion: "synthetic-uom-v1",
+                  status: "ACTIVE",
+                  mappingVersion: 2,
+                  confirmedAt: "2026-09-14T00:00:00.000Z",
+                },
+                message: "已映射本诊所 ERP 商品。",
+              },
+            }),
+          };
+        }
+        if (url.includes("/dispense-barcode-scan")) {
+          return {
+            ok: true,
+            json: async () => ({
+              data: {
+                scannedBarcode: "AMOX",
+                scanProof: "server-issued-scan-proof",
+                lineId: "line-1",
+                outcome: "MATCHED",
+                drugCode: "AMOX",
+                drugDisplayName: "阿莫西林胶囊",
+                message: "条形码匹配成功。",
+              },
+            }),
+          };
+        }
+        if (
+          url.includes("/dispense-verification") &&
+          (init as RequestInit | undefined)?.method === "POST"
+        ) {
+          return { ok: false, status: 409, json: async () => ({}) };
+        }
+        if (url.includes("/dispense-verification"))
+          return readyDispensePreview();
+        return signedDispenseResponse();
+      },
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    render(<DispensePanel encounterId="encounter-7" />);
+    expect(
+      await screen.findByText(/推荐批次 LOT-SAFE · 效期 2026-12-01/),
+    ).toBeInTheDocument();
+    fireEvent.change(
+      screen.getByPlaceholderText("扫描或输入药品条形码进行复核"),
+      { target: { value: "AMOX" } },
+    );
+    fireEvent.click(screen.getByRole("button", { name: "核对条形码" }));
+    expect(await screen.findByText("条形码匹配成功。")).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByLabelText("我已二次核对患者、药品、批次、效期和实发数量"),
+    );
+    const verify = screen.getByRole("button", { name: "确认发药核验" });
+    expect(verify).toBeEnabled();
+
+    const setItem = vi
+      .spyOn(Storage.prototype, "setItem")
+      .mockImplementation(() => {
+        throw new Error("storage denied");
+      });
+    fireEvent.click(verify);
+    expect(
+      await screen.findByText(
+        "无法保留发药核验原操作键，已停止提交。请先核对未决操作。",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      fetchMock.mock.calls.some(
+        ([url, init]) =>
+          String(url).includes("/dispense-verification") &&
+          (init as RequestInit | undefined)?.method === "POST",
+      ),
+    ).toBe(false);
+    setItem.mockRestore();
+
+    fetchMock.mockImplementation(
+      async (input: RequestInfo, init?: RequestInit): Promise<FetchStub> => {
+        const url = String(input);
+        if (
+          url.includes("/dispense-verification") &&
+          (init as RequestInit | undefined)?.method === "POST"
+        ) {
+          return {
+            ok: false,
+            status: 409,
+            json: async () => ({
+              error: {
+                code: "IDEMPOTENCY_KEY_REUSE",
+                message: "原操作键不属于当前操作者与接诊。",
+              },
+            }),
+          };
+        }
+        if (url.includes("/dispense-verification"))
+          return readyDispensePreview();
+        if (url.includes("/dispense-barcode-scan")) {
+          return {
+            ok: true,
+            json: async () => ({
+              data: {
+                scannedBarcode: "AMOX",
+                scanProof: "server-issued-scan-proof",
+                outcome: "MATCHED",
+                message: "条形码匹配成功。",
+              },
+            }),
+          };
+        }
+        if (url.includes("/erp-item-mapping")) {
+          return {
+            ok: true,
+            json: async () => ({
+              data: {
+                outcome: "UNIQUE",
+                mapping: { erpItemCode: "X" },
+                message: "已映射",
+              },
+            }),
+          };
+        }
+        return signedDispenseResponse();
+      },
+    );
+    fireEvent.click(screen.getByRole("button", { name: "确认发药核验" }));
+    expect(
+      await screen.findByText("原操作键不属于当前操作者与接诊。"),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "确认发药核验" })).toBeDisabled();
+    const retained = sessionStorage.getItem(
+      "clinic.dispense-verification-write-gate.v1:encounter-7",
+    );
+    expect(retained).toContain("rx-dispense:");
+    const posts = fetchMock.mock.calls.filter(
+      ([url, init]) =>
+        String(url).includes("/dispense-verification") &&
+        (init as RequestInit | undefined)?.method === "POST",
+    );
+    expect(posts).toHaveLength(1);
+  });
+});
