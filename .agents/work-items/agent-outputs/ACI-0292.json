@@ -33,7 +33,7 @@
   "evidence": [
     {
       "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
-      "integrity_sha256": "6a4e296530c9d815cce3ec52fd9d34cb23a7b70a434be873db018d70d21f4572",
+      "integrity_sha256": "4003c010554b921238e8802a628610c13b8759b5e53ddd7199057218210dbadc",
       "kind": "contract",
       "classification": "NO_PATIENT_DATA",
       "note": "Dispense API and safety boundary"
@@ -83,7 +83,7 @@
     ]
   },
   "claim_status": "IMPLEMENTED_CANDIDATE",
-  "summary": "ACI-0292 原交付经 VR-029201 字节冻结预检判定 FAIL。codex@host 在隔离工作树返修：扫码编码精确匹配、错码/歧义 409、逐行短期服务端签名凭据及前端显式扫码；核验和成功审计同事务、结构化证据摘要、敏感读取失败关闭；同键重放主体绑定与提交未知原键只读核对。返修者定向测试、类型、Lint 自检通过；修复候选尚未由其他 AI 独立验收。真实 PostgreSQL、ERPNext 包装条码/批次、Medplum/FHIR、OIDC、浏览器/扫码设备 E2E 和生产均 UNVERIFIED。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 保持，未 merge/push/deploy。",
+  "summary": "ACI-0292 原交付经 VR-029201 字节冻结预检判定 FAIL。codex@host 在隔离工作树返修扫码精确匹配、逐行服务端签名凭据、核验与成功审计同事务、敏感读取失败关闭及同键重放主体绑定；cursor@host 接续补齐 DV-04/DV-05 提交结果不明时原键只读核对、sessionStorage 未决写门禁及两项对应测试。VR-029202 对业务与测试代码 DV-01 至 DV-06 给出软件模拟级 PASS，但 DV-00 / F00-R2 受控哈希失配，现仅重绑候选原始字节及新增门禁文件。返修方自检不构成独立验收。真实 PostgreSQL、ERPNext 包装条码/批次、Medplum/FHIR、OIDC、浏览器/扫码设备 E2E 和生产均 UNVERIFIED。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 保持，未 merge/push/deploy。",
   "artifacts": [
     {
       "uri": "repo://services/integration/src/domain/dispensing.ts",
@@ -93,7 +93,7 @@
     },
     {
       "uri": "repo://services/integration/src/routes/dispensing.ts",
-      "integrity_sha256": "9427da2e8dbb90c8c39255fb66379d16692ebf965510dc32a61c2025ecd2d212",
+      "integrity_sha256": "64113924c64fe12fee4d2f774ffeafa1565e473cb18e00afb6f5bf67ced834bb",
       "kind": "code",
       "classification": "NO_PATIENT_DATA"
     },
@@ -129,13 +129,13 @@
     },
     {
       "uri": "repo://apps/doctor-web/src/api/clinic-api.ts",
-      "integrity_sha256": "e4e3ad3b548b80762bc828b7e4f8ad4690f334cf89ab7944c1a64ef456850de6",
+      "integrity_sha256": "435964016090db101ff834f2a3bf6a7ee27b11d003386ad34837240aa5dd18f5",
       "kind": "code",
       "classification": "NO_PATIENT_DATA"
     },
     {
       "uri": "repo://apps/doctor-web/src/AppPrescriptionPanel.tsx",
-      "integrity_sha256": "39b270a1167f7d1813d422a75f7e902db6459f2ecf486fc30e06e115a57c0d5a",
+      "integrity_sha256": "49a393c4ee8b8d1aedf59d6c6a0f6cd2a332131cee8ed848297420d41c29f0c5",
       "kind": "code",
       "classification": "NO_PATIENT_DATA"
     },
@@ -147,7 +147,7 @@
     },
     {
       "uri": "repo://services/integration/src/routes/dispensing.test.ts",
-      "integrity_sha256": "669a1c0ab2828a54e42d13d392738db93530fd920ba0f45b26add3a2398e3050",
+      "integrity_sha256": "4deabd3a54bfd357725a7736dc1c3e19191a269b3dca94db28996c6f97a72ea4",
       "kind": "test",
       "classification": "NO_PATIENT_DATA"
     },
@@ -171,13 +171,13 @@
     },
     {
       "uri": "repo://apps/doctor-web/src/AppPrescriptionPanel.test.tsx",
-      "integrity_sha256": "2ea3ef3c8355216d5a22ae3ae02f988997f583cea259c33033337eea6b60575e",
+      "integrity_sha256": "0a4e8c1942523c3d40302f7e2ea27638577f3c01eaa481c8b7210573ab5cad84",
       "kind": "test",
       "classification": "NO_PATIENT_DATA"
     },
     {
       "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
-      "integrity_sha256": "6a4e296530c9d815cce3ec52fd9d34cb23a7b70a434be873db018d70d21f4572",
+      "integrity_sha256": "4003c010554b921238e8802a628610c13b8759b5e53ddd7199057218210dbadc",
       "kind": "contract",
       "classification": "NO_PATIENT_DATA"
     },
@@ -189,8 +189,20 @@
     },
     {
       "uri": "repo://docs/10-AUDIT-SPEC.md",
-      "integrity_sha256": "2dc77b38a65c43483ea25976a01ea20becb2ae51ecd1f0ed970f4d311adb3d48",
+      "integrity_sha256": "1f7646958ebad60f82cc38d99debb3c32fb46961e5102bd71b225ef45d2da822",
       "kind": "contract",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/workspace/DispenseVerificationWriteGate.ts",
+      "integrity_sha256": "21954ba7e2d7d555486199b8c3b3352344347837d8b878cf3ff2cc484c5d44b7",
+      "kind": "code",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/workspace/DispenseVerificationWriteGate.test.ts",
+      "integrity_sha256": "27c0ded16a405f399dad47d4a995ccea5a51c2a30cda5b2c47a0c4bfc7901b4e",
+      "kind": "test",
       "classification": "NO_PATIENT_DATA"
     }
   ],
@@ -254,5 +266,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "c1718f61dc52104dbf92eaaab902aecb1deb247602a8359a3031a6dcd7e1c71e"
+  "integrity_sha256": "2703802881c5179f138b2569527d8a7f0285c15a58d9c23b676fba1e02b5b42d"
 }

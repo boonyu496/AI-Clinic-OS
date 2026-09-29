@@ -69,7 +69,7 @@
   "inputs": [
     {
       "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
-      "integrity_sha256": "6a4e296530c9d815cce3ec52fd9d34cb23a7b70a434be873db018d70d21f4572",
+      "integrity_sha256": "4003c010554b921238e8802a628610c13b8759b5e53ddd7199057218210dbadc",
       "kind": "contract",
       "classification": "NO_PATIENT_DATA",
       "note": "Dispense and stock posting API boundary"
@@ -95,7 +95,7 @@
     "VR-029201"
   ],
   "fallback": "任何映射、扫码、审计或批次证据不足时停止发药核验，保留原幂等键并人工核对。",
-  "integrity_sha256": "c9941c466e599aa6e57712b59da4ff0aa6b0bf843955991427194c6ffad18032",
+  "integrity_sha256": "eb6e762cd00ee1b4491ad975007084c93c15485ee80955fdc2f48628983262e3",
   "allowed_paths": [
     "services/integration/src/routes/dispens*",
     "services/integration/src/domain/dispens*",
