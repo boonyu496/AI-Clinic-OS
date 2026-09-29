@@ -1150,6 +1150,32 @@ export async function getBillingExpenses(params?: {
   return response.data.expenses;
 }
 
+export type BillingExpenseReconciliationStatus =
+  "RECORDED" | "ERP_POSTED" | "ERP_OUTCOME_UNKNOWN" | "NOT_FOUND";
+
+export interface BillingExpenseReconciliation {
+  status: BillingExpenseReconciliationStatus;
+  expense?: BillingExpense;
+  writerKey?: string;
+  clientKey?: string;
+  erpDocumentId?: string;
+}
+
+/**
+ * 按原客户端幂等键只读核对支出写入状态（VR-029303 修复 #6）。
+ * 纯只读；NOT_FOUND 不代表"未写入"，仅表示无从核实。
+ */
+export async function reconcileBillingExpenseByKey(
+  operationKey: string,
+): Promise<BillingExpenseReconciliation> {
+  const response = await apiRequest<{
+    data: { reconciliation: BillingExpenseReconciliation };
+  }>(
+    `/v1/billing/expenses/by-operation-key?key=${encodeURIComponent(operationKey)}`,
+  );
+  return response.data.reconciliation;
+}
+
 export async function voidBillingExpense(
   expenseId: string,
   input: { reason: string },

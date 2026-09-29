@@ -532,4 +532,98 @@ describe("BillingPanel G1-04-D extended features", () => {
     expect(screen.getByText("1 笔")).toBeInTheDocument();
     expect(screen.getAllByText("¥15.00").length).toBeGreaterThanOrEqual(1);
   });
+
+  it("locks on unknown expense outcome, reconciles read-only by original key, and unlocks after double manual confirm", async () => {
+    // VR-029303 修复 #3/#6：未知结果锁定 → 只读核对 → 双重确认人工解锁。
+    const fetchMock = vi.fn((url: string, init?: RequestInit) => {
+      const urlStr = String(url);
+      if (urlStr.includes("/v1/billing/service-items")) {
+        return Promise.resolve(jsonResponse({ data: { serviceItems: [] } }));
+      }
+      if (urlStr.endsWith("/v1/billing/expenses") && init?.method === "POST") {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              error: {
+                code: "BILLING_WRITE_OUTCOME_UNKNOWN",
+                message: "支出凭证提交结果未决",
+              },
+            }),
+            { status: 503, headers: { "Content-Type": "application/json" } },
+          ),
+        );
+      }
+      if (urlStr.includes("/v1/billing/expenses/by-operation-key")) {
+        const key = new URL(urlStr, "http://localhost").searchParams.get("key");
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              reconciliation: { status: "NOT_FOUND", clientKey: key },
+            },
+          }),
+        );
+      }
+      return Promise.resolve(
+        jsonResponse({ error: { code: "NOT_FOUND" } }, false),
+      );
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<BillingPanel />);
+    await screen.findByText("经营收费来源已就绪");
+
+    fireEvent.change(screen.getByLabelText("支出类别"), {
+      target: { value: "COURIER" },
+    });
+    fireEvent.change(screen.getByLabelText("支出金额"), {
+      target: { value: "2300" },
+    });
+    fireEvent.change(screen.getByLabelText("经手/收款人"), {
+      target: { value: "顺丰速运" },
+    });
+    fireEvent.change(screen.getByLabelText("支出事由"), {
+      target: { value: "化验样本外送寄递" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "登记日常支出" }));
+
+    // 锁定：显示待核对页，原操作键保留
+    await screen.findByText("经营写入待核对");
+    const originalKey = sessionStorage.getItem(
+      "clinic-billing-pending-operation-key",
+    );
+    expect(originalKey).toBeTruthy();
+    expect(
+      screen.queryByRole("button", { name: "登记日常支出" }),
+    ).not.toBeInTheDocument();
+
+    // 只读核对：按原键查询，不产生写入
+    fireEvent.click(
+      screen.getByRole("button", { name: "只读核对支出状态（按原操作键）" }),
+    );
+    await screen.findByText(/本地与 ERP 侧均未找到该操作键的记录/);
+    const reconcileCalls = fetchMock.mock.calls.filter(([url]) =>
+      String(url).includes("/v1/billing/expenses/by-operation-key"),
+    );
+    expect(reconcileCalls).toHaveLength(1);
+    expect(String(reconcileCalls[0]![0])).toContain(
+      encodeURIComponent(originalKey!),
+    );
+
+    // 双重确认后人工解锁
+    const confirmSpy = vi
+      .spyOn(window, "confirm")
+      .mockReturnValueOnce(true)
+      .mockReturnValueOnce(true);
+    fireEvent.click(
+      screen.getByRole("button", { name: "已人工核对，解除锁定" }),
+    );
+    expect(confirmSpy).toHaveBeenCalledTimes(2);
+    expect(
+      sessionStorage.getItem("clinic-billing-pending-operation-key"),
+    ).toBeNull();
+    await screen.findByText("经营收费来源已就绪");
+    expect(
+      screen.getByRole("button", { name: "登记日常支出" }),
+    ).toBeInTheDocument();
+  });
 });

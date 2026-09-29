@@ -86,6 +86,10 @@ export function resolveErpNextRestRuntime(
       receivableAccount: environment.ERPNEXT_RECEIVABLE_ACCOUNT,
       incomeAccount: environment.ERPNEXT_INCOME_ACCOUNT,
       cashAccount: environment.ERPNEXT_CASH_ACCOUNT,
+      // 可选：未配置时支出写入在 writer 层 fail-closed（ERPNEXT_BILLING_WRITE_UNAVAILABLE）。
+      ...(environment.ERPNEXT_EXPENSE_ACCOUNT
+        ? { expenseAccount: environment.ERPNEXT_EXPENSE_ACCOUNT }
+        : {}),
     }),
   };
 }

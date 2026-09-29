@@ -249,6 +249,10 @@ export const dailySummarySchema = z.object({
   refundTotalMinor: minorAmountSchema,
   expenseTotalMinor: minorAmountSchema.default(0),
   netCashDrawerMinor: z.number().int().safe().default(0),
+  // 维度二（收付实现制 / 资金自然日口径，由 ERP writer 按 posting_date 聚合）
+  cashReceivedMinor: minorAmountSchema.default(0),
+  cashRefundMinor: minorAmountSchema.default(0),
+  cashExpenseMinor: minorAmountSchema.default(0),
   varianceMinor: z.number().int().safe(),
   varianceAdjusted: z.literal(false),
   byPaymentMethod: z.array(

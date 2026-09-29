@@ -38,6 +38,7 @@ import type { BillingChargeStore } from "../../ports/billing-charge-store.js";
 import type {
   BillingOperationContext,
   BillingProvider,
+  ExpenseWriteReconciliation,
 } from "../../ports/billing-provider.js";
 import type { ErpNextPriceReader } from "../../ports/erpnext-price-reader.js";
 import type {
@@ -76,6 +77,38 @@ function stableSettlementId(
       ].join(":"),
     )
     .digest("hex");
+}
+
+/**
+ * 支出幂等 ID 的确定性派生（VR-029303 修复 #1）。
+ * 与付款/退款的 stableSettlementId 同理：同一客户端幂等键在重试时必须
+ * 产出同一 expenseId，从而使 writer 级幂等键 `chg-exp-<id>` 跨重试稳定，
+ * 让 ERP 侧的幂等预查（findExpense）能命中首访凭证，杜绝重复记账。
+ */
+function stableExpenseId(context: BillingOperationContext): string {
+  return `exp-${createHash("sha256")
+    .update(
+      [
+        "aci0187-billing-expense-v1",
+        context.tenantId,
+        context.clinicId,
+        context.idempotencyKey,
+      ].join(":"),
+    )
+    .digest("hex")
+    .slice(0, 16)}`;
+}
+
+/**
+ * 支出写后审计/确认未决时的核对指引（VR-029303 修复 #7）。
+ * 错误体必须携带 writer 级幂等键与原客户端幂等键，供只读核对使用。
+ */
+function unknownWriteMessage(
+  action: string,
+  writerKey: string,
+  clientKey: string,
+): string {
+  return `${action}结果未决；ERP 侧操作键 ${writerKey}，原客户端幂等键 ${clientKey}；请保留原键、仅用原键只读核对，不得换键重试。`;
 }
 
 export class DurableErpBillingProvider implements BillingProvider {
@@ -387,8 +420,10 @@ export class DurableErpBillingProvider implements BillingProvider {
       };
     });
 
-    const cashRow = byPaymentMethod.find((r) => r.method === "CASH");
-    const netCashDrawerMinor = cashRow ? cashRow.netMinor : 0;
+    // 维度二（收付实现制 / 资金自然日口径）以 ERP writer 为准：
+    // 按 posting_date 聚合的现金实收 / 现金退款 / 现金支出与钱箱净变动。
+    // 本地 byPaymentMethod 行仍保留维度一（业务日口径）+ 本地支出明细。
+    const netCashDrawerMinor = result.netCashDrawerMinor;
 
     const byExpenseCategory = billingExpenseCategories.map((category) => {
       const matching = expensesOnDate.filter(
@@ -414,6 +449,9 @@ export class DurableErpBillingProvider implements BillingProvider {
       outstandingTotalMinor: result.outstandingTotalMinor,
       refundTotalMinor: result.refundTotalMinor,
       expenseTotalMinor,
+      cashReceivedMinor: result.cashReceivedMinor,
+      cashRefundMinor: result.cashRefundMinor,
+      cashExpenseMinor: result.cashExpenseMinor,
       netCashDrawerMinor,
       varianceMinor: result.varianceMinor,
       varianceAdjusted: false,
@@ -457,7 +495,7 @@ export class DurableErpBillingProvider implements BillingProvider {
     }
 
     const expense = assembleExpense({
-      expenseId: `exp-${randomUUID().slice(0, 8)}`,
+      expenseId: stableExpenseId(context),
       tenantId: context.tenantId,
       clinicId: context.clinicId,
       createInput: input,
@@ -485,7 +523,11 @@ export class DurableErpBillingProvider implements BillingProvider {
       throw new AppError(
         503,
         "BILLING_WRITE_OUTCOME_UNKNOWN",
-        "支出凭证提交结果未决；保留原幂等键，仅用原键核对，不得换键重试。",
+        unknownWriteMessage(
+          "支出凭证提交",
+          `chg-exp-${expense.id}`,
+          context.idempotencyKey,
+        ),
         false,
       );
     }
@@ -554,7 +596,11 @@ export class DurableErpBillingProvider implements BillingProvider {
       throw new AppError(
         503,
         "BILLING_WRITE_OUTCOME_UNKNOWN",
-        "作废支出结果未决；保留原幂等键，仅用原键核对，不得换键重试。",
+        unknownWriteMessage(
+          "作废支出",
+          `exp-void-${expenseId}`,
+          context.idempotencyKey,
+        ),
         false,
       );
     }
@@ -569,6 +615,72 @@ export class DurableErpBillingProvider implements BillingProvider {
 
     await this.persistExpense(context, `void:${expenseId}`, locallyVoided);
     return locallyVoided;
+  }
+
+  /**
+   * 按原客户端幂等键只读核对支出写入状态（VR-029303 修复 #6）。
+   * 纯只读：不创建、不提交、不作废任何 ERP 凭证，不持久化任何业务数据。
+   * 1. 先查本地幂等重放（已确认入账且审计成功）；
+   * 2. 再用确定性 writer 键透传 writer.queryExpense 查 ERP 侧是否存在该凭证；
+   * 3. 任一环节 UNKNOWN → 如实返回 ERP_OUTCOME_UNKNOWN；
+   * 4. 都找不到 → NOT_FOUND（注意：NOT_FOUND 不能证明"未写入"，仅表示无从核实）。
+   */
+  async reconcileExpenseByOperationKey(
+    context: RequestContext,
+    idempotencyKey: string,
+  ): Promise<ExpenseWriteReconciliation> {
+    this.requireMapped(context);
+    const operationContext: BillingOperationContext = {
+      ...context,
+      correlationId: `reconcile:${idempotencyKey}`,
+      sourceOperationId: `billing:reconcile:${idempotencyKey}`,
+      idempotencyKey,
+    };
+    const local = await this.replayExpense(operationContext, "expense-record");
+    if (local) {
+      return { status: "RECORDED", expense: local };
+    }
+    if (!this.billingWriter.queryExpense) {
+      throw new AppError(
+        503,
+        "BILLING_EXPENSE_LEDGER_UNAVAILABLE",
+        "支出账本尚未接入 ERP，无法核对支出状态。",
+        true,
+      );
+    }
+    const expenseId = stableExpenseId(operationContext);
+    const writerKey = `chg-exp-${expenseId}`;
+    const receipt = await this.billingWriter.queryExpense({
+      scope: { tenantId: context.tenantId, clinicId: context.clinicId },
+      correlationId: operationContext.correlationId,
+      sourceEventId: `billing:expense:${expenseId}`,
+      idempotencyKey: writerKey,
+    });
+    if (!receipt) {
+      return {
+        status: "NOT_FOUND",
+        writerKey,
+        clientKey: idempotencyKey,
+      };
+    }
+    if (receipt.outcome === "POSTED") {
+      return {
+        status: "ERP_POSTED",
+        writerKey,
+        clientKey: idempotencyKey,
+        ...(receipt.erpDocumentId
+          ? { erpDocumentId: receipt.erpDocumentId }
+          : {}),
+      };
+    }
+    return {
+      status: "ERP_OUTCOME_UNKNOWN",
+      writerKey,
+      clientKey: idempotencyKey,
+      ...(receipt.erpDocumentId
+        ? { erpDocumentId: receipt.erpDocumentId }
+        : {}),
+    };
   }
 
   private async getExpense(

@@ -11,6 +11,7 @@ import {
   recordBillingExpense,
   recordBillingPayment,
   recordBillingRefund,
+  reconcileBillingExpenseByKey,
   voidBillingCharge,
   voidBillingExpense,
   importOpeningReceivable,
@@ -19,6 +20,7 @@ import {
   type BillingDailySummary,
   type BillingExpense,
   type BillingExpenseCategory,
+  type BillingExpenseReconciliation,
 } from "./api/clinic-api";
 import {
   billingDisplayState,
@@ -113,8 +115,27 @@ function isKnownBillingNoWrite(error: unknown): boolean {
       "BILLING_AUDIT_FAILED",
       "BILLING_EXPENSE_LEDGER_UNAVAILABLE",
       "BILLING_PROVIDER_UNCONFIGURED",
+      // VR-029303 修复 #3：writer 层确定性"未写入"错误（配置缺失/鉴权失败/参数无效），
+      // 后端已映射为 503 + 原 code；前端视为已知未写，清键不锁板。
+      // 注意 ERPNEXT_BILLING_WRITE_INVALID_RESPONSE 不在此列（可能已写入，必须锁板核对）。
+      "ERPNEXT_BILLING_WRITE_UNAVAILABLE",
+      "ERPNEXT_BILLING_WRITE_UNAUTHORIZED",
+      "ERPNEXT_BILLING_WRITE_INVALID_INPUT",
     ].includes(error.code)
   );
+}
+
+function reconcileResultText(result: BillingExpenseReconciliation): string {
+  switch (result.status) {
+    case "RECORDED":
+      return `本地已确认：支出 ${result.expense?.id ?? ""} 已入账并审计成功，可以解除锁定。`;
+    case "ERP_POSTED":
+      return `ERP 侧已查到凭证 ${result.erpDocumentId ?? ""}（操作键 ${result.writerKey ?? ""}），支出已落账，可以解除锁定。`;
+    case "ERP_OUTCOME_UNKNOWN":
+      return "ERP 侧查询本身未决，请稍后重试，或人工登录 ERP 按操作键核对后再决定。";
+    case "NOT_FOUND":
+      return "本地与 ERP 侧均未找到该操作键的记录——这不能证明未写入，请人工登录 ERP 按操作键核对后再决定是否解锁。";
+  }
 }
 
 function todayDate(): string {
@@ -171,6 +192,9 @@ export function BillingPanel({
   const [pendingWriteKey, setPendingWriteKey] = useState<string | undefined>(
     readPendingBillingKey,
   );
+  // VR-029303 修复 #6：未决锁的可达解锁路径（只读核对结果 + 人工核对二次确认解锁）。
+  const [reconcileText, setReconcileText] = useState<string>();
+  const [reconcileBusy, setReconcileBusy] = useState(false);
 
   async function refreshBillingStatus() {
     if (!encounterId) return;
@@ -217,6 +241,41 @@ export function BillingPanel({
       active = false;
     };
   }, [encounterId, onBillingStateChange]);
+
+  /**
+   * VR-029303 修复 #6：按原操作键只读核对支出写入状态。
+   * 纯只读查询（后端已审计为 BILLING_EXPENSE_READ），不产生任何写入。
+   */
+  async function reconcilePendingExpense(): Promise<void> {
+    if (!pendingWriteKey) return;
+    setReconcileBusy(true);
+    setReconcileText(undefined);
+    try {
+      const result = await reconcileBillingExpenseByKey(pendingWriteKey);
+      setReconcileText(reconcileResultText(result));
+    } catch (requestError) {
+      setReconcileText(`核对查询失败：${errorMessage(requestError)}`);
+    } finally {
+      setReconcileBusy(false);
+    }
+  }
+
+  /**
+   * VR-029303 修复 #6：人工核对后的解锁路径。
+   * 双重确认；解锁本身是本地 UI 门释放，核对动作的审计记录在只读核对查询中。
+   */
+  function unlockAfterManualVerification(): void {
+    if (
+      window.confirm(
+        "请确认已通过只读核对或人工方式（登录 ERP）确认该笔写入的实际状态。解除锁定后本标签页将允许新的经营写入。",
+      ) &&
+      window.confirm("再次确认：该笔未决写入已核实，可以解除锁定？")
+    ) {
+      clearPendingBillingKey();
+      setPendingWriteKey(undefined);
+      setReconcileText(undefined);
+    }
+  }
 
   async function run(work: () => Promise<void>): Promise<void> {
     setBusy(true);
@@ -265,6 +324,26 @@ export function BillingPanel({
               </button>
             </p>
           )}
+          <p>
+            <button
+              type="button"
+              className="btn-secondary"
+              disabled={reconcileBusy}
+              onClick={() => void reconcilePendingExpense()}
+            >
+              只读核对支出状态（按原操作键）
+            </button>
+          </p>
+          {reconcileText && <p role="status">{reconcileText}</p>}
+          <p>
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={unlockAfterManualVerification}
+            >
+              已人工核对，解除锁定
+            </button>
+          </p>
         </Card>
       </section>
     );

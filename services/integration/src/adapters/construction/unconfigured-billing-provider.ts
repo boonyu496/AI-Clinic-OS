@@ -66,4 +66,8 @@ export class UnconfiguredBillingProvider implements BillingProvider {
   async voidExpense(): Promise<never> {
     return unavailable();
   }
+
+  async reconcileExpenseByOperationKey(): Promise<never> {
+    return unavailable();
+  }
 }

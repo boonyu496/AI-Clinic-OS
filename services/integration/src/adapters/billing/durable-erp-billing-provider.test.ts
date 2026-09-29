@@ -107,6 +107,10 @@ function writerSpy(): ErpNextBillingWriter {
       refundTotalMinor: 0,
       varianceMinor: 0,
       varianceAdjusted: false,
+      cashReceivedMinor: 3000,
+      cashRefundMinor: 0,
+      cashExpenseMinor: 0,
+      netCashDrawerMinor: 3000,
       byPaymentMethod: [
         { method: "CASH", receivedMinor: 3000, refundMinor: 0, netMinor: 3000 },
       ],
@@ -480,6 +484,10 @@ describe("DurableErpBillingProvider", () => {
         refundTotalMinor: 0,
         varianceMinor: 0,
         varianceAdjusted: false,
+        cashReceivedMinor: 8000,
+        cashRefundMinor: 0,
+        cashExpenseMinor: 2500,
+        netCashDrawerMinor: 5500,
         byPaymentMethod: [
           {
             method: "CASH",
@@ -600,5 +608,95 @@ describe("DurableErpBillingProvider", () => {
       code: "BILLING_WRITE_OUTCOME_UNKNOWN",
     });
     expect(await store.listExpensesByClinic()).toHaveLength(0);
+  });
+
+  it("keeps the writer idempotency key stable across UNKNOWN expense retries", async () => {
+    // VR-029303 修复 #1：同一客户端操作键重试时，写入器幂等键必须稳定，
+    // 否则 ERP 侧预检（find by writer key）无法识别重试，导致重复记账。
+    const postExpense = vi.fn().mockResolvedValue({
+      outcome: "UNKNOWN",
+      kind: "EXPENSE_VOUCHER",
+    });
+    const writer: ErpNextBillingWriter = { ...writerSpy(), postExpense };
+    const provider = new DurableErpBillingProvider(
+      new MemoryChargeStore(),
+      new InMemoryErpNextPriceReader(),
+      writer,
+      mapping,
+    );
+    const expenseInput = {
+      businessDate: "2026-09-10",
+      category: "COURIER",
+      amountMinor: 2500,
+      currency: "CNY",
+      paymentMethod: "CASH",
+      payee: "顺丰速运",
+      description: "化验样本寄递",
+    };
+
+    const attempt = () =>
+      provider.recordExpense(
+        operationContext("expense-unknown-retry"),
+        expenseInput,
+        "doctor-1",
+        "DOCTOR",
+      );
+    const first = await attempt().catch((error: unknown) => error);
+    const second = await attempt().catch((error: unknown) => error);
+
+    expect(first).toMatchObject({
+      statusCode: 503,
+      code: "BILLING_WRITE_OUTCOME_UNKNOWN",
+    });
+    expect(second).toMatchObject({
+      statusCode: 503,
+      code: "BILLING_WRITE_OUTCOME_UNKNOWN",
+    });
+    // 两次重试必须携带相同的写入器幂等键（含稳定支出单号）
+    expect(postExpense).toHaveBeenCalledTimes(2);
+    const firstKey = postExpense.mock.calls[0]?.[0]?.idempotencyKey;
+    const secondKey = postExpense.mock.calls[1]?.[0]?.idempotencyKey;
+    expect(firstKey).toMatch(/^chg-exp-/);
+    expect(secondKey).toBe(firstKey);
+    // 错误信息必须携带账目写入键（ERP 侧操作键），供只读核对使用
+    expect(String((first as { message?: string }).message ?? "")).toContain(
+      "ERP 侧操作键",
+    );
+  });
+
+  it("reconciles an expense by operation key against the ERP writer", async () => {
+    // VR-029303 修复 #6：按原操作键只读核对支出写入状态。
+    const queryExpense = vi.fn().mockResolvedValue({
+      outcome: "POSTED",
+      kind: "EXPENSE_VOUCHER",
+      erpDocumentId: "JV-0099",
+      paidMinor: 2500,
+      grandTotalMinor: 2500,
+    });
+    const writer: ErpNextBillingWriter = { ...writerSpy(), queryExpense };
+    const provider = new DurableErpBillingProvider(
+      new MemoryChargeStore(),
+      new InMemoryErpNextPriceReader(),
+      writer,
+      mapping,
+    );
+    const result = await provider.reconcileExpenseByOperationKey(
+      operationContext("expense-reconcile"),
+      "op-key-1",
+    );
+    expect(result.status).toBe("ERP_POSTED");
+    expect(result).toMatchObject({
+      clientKey: "op-key-1",
+      erpDocumentId: "JV-0099",
+    });
+    // 写入器幂等键必须稳定且派生自同一客户端操作键
+    const writerKey = queryExpense.mock.calls[0]?.[0]?.idempotencyKey;
+    expect(writerKey).toMatch(/^chg-exp-/);
+    queryExpense.mockResolvedValueOnce(undefined);
+    const unknown = await provider.reconcileExpenseByOperationKey(
+      operationContext("op-key-2"),
+      "op-key-2",
+    );
+    expect(unknown.status).toBe("NOT_FOUND");
   });
 });

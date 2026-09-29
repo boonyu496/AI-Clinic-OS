@@ -114,6 +114,15 @@ export interface ErpDailyCloseSummary {
   varianceAdjusted: false;
   byPaymentMethod: readonly ErpDailyClosePaymentMethodRow[];
   byServiceItem: readonly ErpDailyCloseServiceItemRow[];
+  /**
+   * 维度二（收付实现制 / 资金自然日口径）：按 ERP posting_date 聚合的
+   * 现金钱箱流量。netCashDrawerMinor = cashReceivedMinor - cashRefundMinor - cashExpenseMinor。
+   * 实现 writer 必须提供，缺失能力不得伪造（fail-closed）。
+   */
+  cashReceivedMinor: number;
+  cashRefundMinor: number;
+  cashExpenseMinor: number;
+  netCashDrawerMinor: number;
 }
 
 export interface ErpDailyCloseUnknown {

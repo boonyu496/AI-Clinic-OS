@@ -23,6 +23,25 @@ export interface BillingOperationContext extends RequestContext {
   idempotencyKey: string;
 }
 
+/**
+ * 支出写入的只读核对结果（VR-029303 修复 #6）。
+ * - RECORDED：本地幂等重放命中，支出已确认入账且审计成功；
+ * - ERP_POSTED：本地无记录，但 ERP 侧按原键查到已提交凭证；
+ * - ERP_OUTCOME_UNKNOWN：ERP 侧查询本身未决；
+ * - NOT_FOUND：两边都找不到。注意 NOT_FOUND 不能证明"未写入"，
+ *   仅表示无从核实，仍须人工核对 ERP。
+ */
+export type ExpenseWriteReconciliationStatus =
+  "RECORDED" | "ERP_POSTED" | "ERP_OUTCOME_UNKNOWN" | "NOT_FOUND";
+
+export interface ExpenseWriteReconciliation {
+  status: ExpenseWriteReconciliationStatus;
+  expense?: BillingExpense;
+  writerKey?: string;
+  clientKey?: string;
+  erpDocumentId?: string;
+}
+
 export interface BillingProvider {
   searchServiceItems(
     context: RequestContext,
@@ -82,4 +101,8 @@ export interface BillingProvider {
     expenseId: string,
     input: BillingExpenseVoidInput,
   ): Promise<BillingExpense>;
+  reconcileExpenseByOperationKey(
+    context: RequestContext,
+    idempotencyKey: string,
+  ): Promise<ExpenseWriteReconciliation>;
 }

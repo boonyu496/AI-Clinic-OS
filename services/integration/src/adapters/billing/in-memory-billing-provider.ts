@@ -32,6 +32,7 @@ import type { RequestContext } from "../../domain/patient.js";
 import type {
   BillingOperationContext,
   BillingProvider,
+  ExpenseWriteReconciliation,
 } from "../../ports/billing-provider.js";
 import type { ErpNextPriceReader } from "../../ports/erpnext-price-reader.js";
 
@@ -299,6 +300,23 @@ export class InMemoryBillingProvider implements BillingProvider {
     this.expenses.set(key, updated);
     this.idempotency.set(replayKey, updated.id);
     return updated;
+  }
+
+  /**
+   * 内存实现的只读核对：仅查本地幂等映射；内存实现无 ERP 侧，
+   * 未命中即 NOT_FOUND（调用方须知：不能证明未写入）。
+   */
+  async reconcileExpenseByOperationKey(
+    context: RequestContext,
+    idempotencyKey: string,
+  ): Promise<ExpenseWriteReconciliation> {
+    const replayKey = `${scopedKey(context, idempotencyKey)}:expense-record`;
+    const existingId = this.idempotency.get(replayKey);
+    const existing = existingId
+      ? this.expenses.get(scopedKey(context, existingId))
+      : undefined;
+    if (existing) return { status: "RECORDED", expense: existing };
+    return { status: "NOT_FOUND", clientKey: idempotencyKey };
   }
 
   private requireCharge(

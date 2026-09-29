@@ -843,6 +843,47 @@ export class ErpNextRestBillingWriter implements ErpNextBillingWriter {
       methodTotals.CASH.refundMinor,
       methodTotals.EXTERNAL_CONFIRMED.refundMinor,
     );
+
+    // 维度二（收付实现制 / 资金自然日口径，VR-029303 修复 #4）：
+    // 按 ERP posting_date（非收费单业务日）聚合当日实际现金流量，
+    // 解决跨日收费单在次日发生现金支付/退款时钱箱无法正确归集的缺陷。
+    // 任一查询未决 → 整个日结 UNKNOWN，绝不返回失真钱箱金额。
+    const cashPayments = await this.listPaymentsForPostingDate(input);
+    if (cashPayments.state === "UNKNOWN") return { outcome: "UNKNOWN" };
+    const cashExpenses = await this.listExpensesForPostingDate(input);
+    if (cashExpenses.state === "UNKNOWN") return { outcome: "UNKNOWN" };
+
+    let cashReceivedMinor = 0;
+    let cashRefundMinor = 0;
+    for (const payment of cashPayments.documents) {
+      const method = mapModeOfPayment(payment.mode_of_payment);
+      if (method !== "CASH") {
+        // 钱箱只统计现金；非现金支付不属于钱箱流量，直接跳过。
+        // 无法识别的 mode_of_payment 视为脏数据，fail-closed。
+        if (!method) throw invalidResponse();
+        continue;
+      }
+      const amount = erpAmountToMinorUnits(payment.paid_amount);
+      if (amount === undefined) throw invalidResponse();
+      if (payment.payment_type === "Receive") {
+        cashReceivedMinor = addMinor(cashReceivedMinor, amount);
+      } else if (payment.payment_type === "Pay") {
+        cashRefundMinor = addMinor(cashRefundMinor, amount);
+      } else {
+        throw invalidResponse();
+      }
+    }
+
+    let cashExpenseMinor = 0;
+    for (const journal of cashExpenses.documents) {
+      const amount = erpAmountToMinorUnits(journal.total_debit);
+      if (amount === undefined) throw invalidResponse();
+      cashExpenseMinor = addMinor(cashExpenseMinor, amount);
+    }
+
+    const netCashDrawerMinor =
+      cashReceivedMinor - cashRefundMinor - cashExpenseMinor;
+    if (!Number.isSafeInteger(netCashDrawerMinor)) throw invalidResponse();
     const receivedTotalMinor = postedChargeTotalMinor - outstandingTotalMinor;
     if (!Number.isSafeInteger(receivedTotalMinor) || receivedTotalMinor < 0) {
       throw invalidResponse();
@@ -865,6 +906,10 @@ export class ErpNextRestBillingWriter implements ErpNextBillingWriter {
       refundTotalMinor,
       varianceMinor,
       varianceAdjusted: false,
+      cashReceivedMinor,
+      cashRefundMinor,
+      cashExpenseMinor,
+      netCashDrawerMinor,
       byPaymentMethod: (["CASH", "EXTERNAL_CONFIRMED"] as const).map(
         (method) => ({
           method,
@@ -1217,7 +1262,9 @@ export class ErpNextRestBillingWriter implements ErpNextBillingWriter {
         ? await this.findInvoice(input)
         : kind === "PAYMENT_REFUND"
           ? await this.findRefund(input)
-          : await this.findPayment(input);
+          : kind === "EXPENSE_VOUCHER"
+            ? await this.findExpense(input)
+            : await this.findPayment(input);
     if (raced.state === "UNKNOWN") return this.unknown(kind);
     if (raced.state === "FOUND") {
       if (kind === "SALES_INVOICE") {
@@ -1231,6 +1278,15 @@ export class ErpNextRestBillingWriter implements ErpNextBillingWriter {
         return await this.finishRefund(
           input as ErpRefundEntryInput,
           raced.document as PaymentEntryRecord,
+          payloadHash,
+        );
+      }
+      // VR-029303 修复 #5：支出凭证必须查 Journal Entry（findExpense），
+      // 误查 Payment Entry 会把"ERP 已落账"误判为 REJECTED，诱导换键重试。
+      if (kind === "EXPENSE_VOUCHER") {
+        return await this.finishExpense(
+          input as ErpExpenseEntryInput,
+          raced.document as JournalEntryRecord,
           payloadHash,
         );
       }

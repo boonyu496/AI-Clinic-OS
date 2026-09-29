@@ -6,6 +6,7 @@ import { InMemoryErpNextPriceReader } from "../adapters/erpnext/in-memory-erpnex
 import { buildApp } from "../app.js";
 import type { AuthenticatedPrincipal } from "../domain/authorization.js";
 import type { BillingProvider } from "../ports/billing-provider.js";
+import { ErpNextBillingWriteError } from "../ports/erpnext-billing-writer.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
 
 const apps: ReturnType<typeof buildApp>[] = [];
@@ -64,6 +65,7 @@ function providerSpy(): BillingProvider &
     recordExpense: vi.fn(),
     listExpenses: vi.fn(),
     voidExpense: vi.fn(),
+    reconcileExpenseByOperationKey: vi.fn(),
   };
 }
 
@@ -151,6 +153,11 @@ const requests = [
     url: "/v1/billing/expenses/exp-1/void",
     headers: writeHeaders,
     payload: { reason: "测试作废支出" },
+  },
+  {
+    method: "GET" as const,
+    url: "/v1/billing/expenses/by-operation-key?key=op-key-0001",
+    headers,
   },
 ];
 
@@ -1051,5 +1058,64 @@ describe("ACI-0130 void, refund, reversal and daily summary", () => {
       ),
     ).toHaveLength(1);
     expect(audit.append).toHaveBeenCalledTimes(2);
+  });
+
+  it("maps ErpNextBillingWriteError to 503 with the original writer code", async () => {
+    // VR-029303 修复 #3：写入器错误必须透出原始 code（而非 INTERNAL_ERROR），
+    // 审计 FAILED 记录也应携带原始 code。
+    const provider = providerSpy();
+    provider.recordExpense.mockRejectedValue(
+      new ErpNextBillingWriteError("ERPNEXT_BILLING_WRITE_UNAVAILABLE", false),
+    );
+    const audit = new InMemoryBillingAuditRepository();
+    const app = buildApp({
+      billingProvider: provider,
+      billingAuditRepository: audit,
+      principalResolver: doctor,
+    });
+    apps.push(app);
+
+    const res = await app.inject({
+      method: "POST",
+      url: "/v1/billing/expenses",
+      headers: writeHeaders,
+      payload: {
+        businessDate: "2026-09-08",
+        category: "MEDICAL_SUPPLIES",
+        amountMinor: 3000,
+        currency: "CNY",
+        paymentMethod: "CASH",
+        payee: "医疗器械店",
+        description: "压舌板采购",
+      },
+    });
+    expect(res.statusCode).toBe(503);
+    expect(res.json().error.code).toBe("ERPNEXT_BILLING_WRITE_UNAVAILABLE");
+    expect(res.json().error.retryable).toBe(false);
+  });
+
+  it("audits the read-only expense reconciliation query", async () => {
+    // VR-029303 修复 #6：只读核对查询按 BILLING_EXPENSE_READ 审计，不产生写入。
+    const provider = providerSpy();
+    provider.reconcileExpenseByOperationKey.mockResolvedValue({
+      status: "NOT_FOUND",
+      clientKey: "op-key-0009",
+    });
+    const audit = new InMemoryBillingAuditRepository();
+    const app = buildApp({
+      billingProvider: provider,
+      billingAuditRepository: audit,
+      principalResolver: doctor,
+    });
+    apps.push(app);
+
+    const res = await app.inject({
+      method: "GET",
+      url: "/v1/billing/expenses/by-operation-key?key=op-key-0009",
+      headers,
+    });
+    expect(res.statusCode).toBe(200);
+    expect(res.json().data.reconciliation.status).toBe("NOT_FOUND");
+    expect(provider.reconcileExpenseByOperationKey).toHaveBeenCalledTimes(1);
   });
 });
