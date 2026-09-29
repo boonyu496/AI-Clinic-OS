@@ -1,0 +1,8 @@
+{
+  ".agents/work-items/ACI-0293.json": "1660b44a15c0ce52c92a5773fad86795d751d28c612ea280f1f7300f46e65573",
+  ".agents/work-items/task-requests/ACI-0293.json": "2393371af00066701c69cdf239e3f7642c3679d6bfc8340710a107cc8cb57a99",
+  ".agents/work-items/agent-outputs/ACI-0293.json": "67b9f3dbf0dbfdac91ac0ef0014b5b4ce1d3dac6ddd2fa302b124c8e251abac8",
+  "services/integration/src/adapters/billing/durable-erp-billing-provider.ts": "c74cd2240d267856b128d3f29917f0353c27f8f749c2cc1687e9432c03ea10e6",
+  "services/integration/src/routes/billing.ts": "e7a8d408ac2f0ae316ff84b12e850dd5287abe5e192eda12fad0dcec229ef247",
+  "services/integration/src/domain/billing.ts": "b00c4049a52f71633bc0857159223248e3e54b0dd272c12335fecaed8cef6a28"
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0291",
+  "title": "STOCK-POST-01 / G1-04-C ERPNext 药品物料显式映射与库存实时过账",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "dispense-erp",
+  "objective": "实施 G1-04-C（STOCK-POST-01）：ERPNext 药品物料显式映射与库存实时过账。建立临床药品与 ERP 物料编码（Item Code）显式租户/诊所级唯一映射；实现门诊发药（DEDUCT - Material Issue）与退药入库（RETURN - Material Receipt）的库存实时事务过账；实现集中、精确的采购/发药单位换算率（盒/板/粒/支），杜绝浮点数计算与歧义单位；实现负库存硬阻断（NEGATIVE_STOCK_FORBIDDEN）与批次效期校验；具备防重放幂等支持与追加审计失败关闭，覆盖账本条目 SCOPE-DISP-03、SCOPE-DISP-04。",
+  "non_goals": [
+    "不连接真实患者数据（PHI）",
+    "不侵入真实生产 ERP 数据库或切流",
+    "不在此切片实现扫码复核与前端发药界面（属于 G1-04-B）",
+    "不直接解除 GO_LIVE_WITHHELD 或 GL-OBS-5DAY",
+    "实施者不得自我最终验收"
+  ],
+  "allowed_paths": [
+    "services/integration/src/adapters/erpnext/**",
+    "services/integration/src/database/**",
+    "services/integration/src/domain/**",
+    "services/integration/src/routes/**",
+    "services/integration/src/ports/**",
+    ".agents/work-items/**",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "services/integration/src/adapters/reliability/**",
+    "services/integration/src/testing/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "services/integration/src/adapters/medplum/**"
+  ],
+  "forbidden_actions": [
+    "禁止在代码、工单或测试中硬编码真实患者隐私信息（PHI）",
+    "禁止在未进行实物核对或处方未签署状态下执行库存扣减",
+    "禁止在库存不足时产生负库存出库（负库存硬阻断）",
+    "禁止使用二进制浮点数进行药品单位或库存数量折算",
+    "禁止实施者自我最终验收",
+    "禁止解除 GO_LIVE_WITHHELD 或启用生产流量"
+  ],
+  "acceptance_criteria": [
+    "建立临床药品与 ERPNext 物料编码（Item Code）显式唯一映射，多条或歧义映射时硬性阻断",
+    "门诊发药（DEDUCT）与退药入库（RETURN）严格通过 ERPNext Stock Entry 事务过账，严禁直接篡改库存余额",
+    "提供集中、明确的采购单位到发药单位换算率，使用高精度十进制字符串计算，杜绝浮点误差",
+    "库存不足或导致负库存时坚决阻断并返回 NEGATIVE_STOCK_FORBIDDEN（409），禁止负库存出库",
+    "过账具备 Outbox 事务保障、重放幂等支持与追加审计，审计写入失败 503 失败关闭",
+    "单元测试、ERP 适配器测试与契约测试 100% 通过，全仓类型检查 0 错误，通过全套治理四检",
+    "保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0291.json",
+    "integrity_sha256": "305b436331e74e328b9bbd44d651ac0371bf5ec8e1b7b6ebf229e367af66828b"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0291.json",
+    "integrity_sha256": "6bb247e5829fe5a005d26d292997b12388e64aa337bba33caea60b85b58f21d6"
+  },
+  "integrity_sha256": "99478096e7607c2e2e467d62ec377e2b74977e6e5e73d3c2528f804d949d7138"
+}

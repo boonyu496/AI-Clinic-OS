@@ -4,7 +4,7 @@ export const erpNextBillingMappingVersion =
   "aci0147-billing-posting-v1" as const;
 
 export type ErpBillingDocumentKind =
-  "SALES_INVOICE" | "PAYMENT_ENTRY" | "PAYMENT_REFUND";
+  "SALES_INVOICE" | "PAYMENT_ENTRY" | "PAYMENT_REFUND" | "EXPENSE_VOUCHER";
 export type ErpBillingOutcome = "POSTED" | "REJECTED" | "UNKNOWN";
 
 export type ErpBillingRejectionCode =
@@ -46,6 +46,16 @@ export interface ErpPaymentEntryInput extends ErpBillingIdentity {
 
 export type ErpRefundEntryInput = ErpPaymentEntryInput;
 
+export interface ErpExpenseEntryInput extends ErpBillingIdentity {
+  currency: "CNY";
+  businessDate: string;
+  amountMinor: number;
+  modeOfPayment: "Cash";
+  category: string;
+  payee: string;
+  description: string;
+}
+
 export interface ErpBillingQueryInput extends ErpBillingIdentity {
   documentKind: ErpBillingDocumentKind;
 }
@@ -61,7 +71,7 @@ export interface ErpBillingReceipt {
 }
 
 export const erpNextDailyCloseContractVersion =
-  "aci0130-daily-close-v1" as const;
+  "aci0293-daily-close-v2" as const;
 
 export type ErpDailyClosePaymentMethod = "CASH" | "EXTERNAL_CONFIRMED";
 
@@ -104,6 +114,15 @@ export interface ErpDailyCloseSummary {
   varianceAdjusted: false;
   byPaymentMethod: readonly ErpDailyClosePaymentMethodRow[];
   byServiceItem: readonly ErpDailyCloseServiceItemRow[];
+  /**
+   * 维度二（收付实现制 / 资金自然日口径）：按 ERP posting_date 聚合的
+   * 现金钱箱流量。netCashDrawerMinor = cashReceivedMinor - cashRefundMinor - cashExpenseMinor。
+   * 实现 writer 必须提供，缺失能力不得伪造（fail-closed）。
+   */
+  cashReceivedMinor: number;
+  cashRefundMinor: number;
+  cashExpenseMinor: number;
+  netCashDrawerMinor: number;
 }
 
 export interface ErpDailyCloseUnknown {
@@ -127,6 +146,11 @@ export interface ErpNextBillingWriter {
   ): Promise<ErpBillingReceipt | undefined>;
   voidInvoice(input: ErpBillingIdentity): Promise<ErpBillingReceipt>;
   queryDailyClose(input: ErpDailyCloseQueryInput): Promise<ErpDailyCloseResult>;
+  postExpense?(input: ErpExpenseEntryInput): Promise<ErpBillingReceipt>;
+  queryExpense?(
+    input: ErpBillingIdentity,
+  ): Promise<ErpBillingReceipt | undefined>;
+  voidExpense?(input: ErpBillingIdentity): Promise<ErpBillingReceipt>;
 }
 
 export type ErpNextBillingWriteErrorCode =

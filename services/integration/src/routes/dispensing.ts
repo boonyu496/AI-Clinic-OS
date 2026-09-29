@@ -1,5 +1,6 @@
-import { createHmac } from "node:crypto";
+import { createHmac, timingSafeEqual } from "node:crypto";
 import type { FastifyInstance, FastifyRequest } from "fastify";
+import { z } from "zod";
 import { authorizationActionIds } from "../domain/authorization-actions.js";
 import type {
   AuthenticatedPrincipal,
@@ -7,6 +8,7 @@ import type {
   ResourceScope,
 } from "../domain/authorization.js";
 import {
+  barcodeMatchesLine,
   buildDispenseFefoPreview,
   dispensePayloadHash,
   dispenseUiCopy,
@@ -31,7 +33,11 @@ import type {
 } from "../ports/clinical-record-audit-repository.js";
 import type { ClinicalDrugErpMappingRepository } from "../ports/clinical-drug-erp-mapping-repository.js";
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
-import type { DispenseVerificationRepository } from "../ports/dispense-verification-repository.js";
+import {
+  DispenseAuditWriteError,
+  DispenseVerificationOutcomeUnknownError,
+  type DispenseVerificationRepository,
+} from "../ports/dispense-verification-repository.js";
 import {
   ErpNextInventoryReadError,
   type ErpNextInventoryReader,
@@ -219,6 +225,67 @@ function auditOperationId(
       ].join(":"),
     )
     .digest("hex");
+}
+
+interface BarcodeScanBinding {
+  context: ResourceScope;
+  actorId: string;
+  encounterId: string;
+  prescriptionId: string;
+  prescriptionVersion: number;
+  lineId: string;
+  barcode: string;
+}
+
+export function createDispenseBarcodeScanProof(
+  secret: string,
+  binding: BarcodeScanBinding,
+  issuedAt: number,
+): string {
+  const signature = createHmac("sha256", secret)
+    .update(
+      JSON.stringify([
+        binding.context.tenantId,
+        binding.context.clinicId,
+        binding.actorId,
+        binding.encounterId,
+        binding.prescriptionId,
+        binding.prescriptionVersion,
+        binding.lineId,
+        binding.barcode,
+        issuedAt,
+      ]),
+    )
+    .digest("hex");
+  return `${issuedAt}.${signature}`;
+}
+
+function validDispenseBarcodeScanProof(
+  secret: string,
+  binding: BarcodeScanBinding,
+  proof: string,
+  now: number,
+): boolean {
+  const [issuedAtText, signature, extra] = proof.split(".");
+  if (
+    extra !== undefined ||
+    !issuedAtText ||
+    !signature ||
+    !/^\d{13}$/.test(issuedAtText) ||
+    !/^[a-f0-9]{64}$/.test(signature)
+  )
+    return false;
+  const issuedAt = Number(issuedAtText);
+  if (issuedAt > now || now - issuedAt > 5 * 60_000) return false;
+  const expected = createDispenseBarcodeScanProof(
+    secret,
+    binding,
+    issuedAt,
+  ).split(".")[1]!;
+  return timingSafeEqual(
+    Buffer.from(signature, "hex"),
+    Buffer.from(expected, "hex"),
+  );
 }
 
 async function appendAuditOrThrow(
@@ -532,6 +599,10 @@ export function registerDispenseRoutes(
         authorizationActionIds.DISPENSE_VERIFY,
         context,
       );
+      const reconciliationKey =
+        request.headers["idempotency-key"] === undefined
+          ? undefined
+          : idempotencyKey(request);
       const encounter = await gateway.getEncounter(context, currentEncounterId);
       const draft = await prescriptionRepository.findDraft({
         context,
@@ -543,24 +614,257 @@ export function registerDispenseRoutes(
         encounterId: encounter.id,
         patientId: encounter.patientId,
       });
+      const keyed = reconciliationKey
+        ? await dispenseRepository.findByIdempotencyKey({
+            context,
+            idempotencyKey: reconciliationKey,
+          })
+        : undefined;
+      if (
+        keyed &&
+        reconciliationKey &&
+        (keyed.encounterId !== encounter.id ||
+          keyed.patientId !== encounter.patientId ||
+          keyed.actorId !== principal.id)
+      ) {
+        await appendAuditOrThrow(requireClinicalAudit(options).audit, {
+          ...context,
+          actorId: principal.id,
+          actorRole: actorRoleOf(principal, context),
+          correlationId: request.id,
+          action: "DISPENSE_VERIFICATION_READ",
+          outcome: "FAILED",
+          patientId: encounter.patientId,
+          encounterId: encounter.id,
+          resourceType: "MedicationRequest",
+          idempotencyKey: reconciliationKey,
+          failureCode: "IDEMPOTENCY_KEY_REUSE",
+        });
+        throw new AppError(
+          409,
+          "IDEMPOTENCY_KEY_REUSE",
+          "原操作键不属于当前操作者与接诊，不能据此确认发药核验。",
+          false,
+        );
+      }
+      const visibleVerification = reconciliationKey ? keyed : existing;
       const gate = evaluateDispenseReadiness({
         ...(draft ? { draft } : {}),
         ...(existing ? { existingVerification: existing } : {}),
       });
-      const fefoPreview = await encounterFefoPreview({
-        options,
-        context,
+      const fefoPreview = reconciliationKey
+        ? undefined
+        : await encounterFefoPreview({
+            options,
+            context,
+            correlationId: request.id,
+            ...(draft ? { draft } : {}),
+          });
+      await appendAuditOrThrow(requireClinicalAudit(options).audit, {
+        ...context,
+        actorId: principal.id,
+        actorRole: actorRoleOf(principal, context),
         correlationId: request.id,
-        ...(draft ? { draft } : {}),
+        action: "DISPENSE_VERIFICATION_READ",
+        outcome: "SUCCEEDED",
+        patientId: encounter.patientId,
+        encounterId: encounter.id,
+        resourceType: "MedicationRequest",
+        ...(visibleVerification
+          ? { resourceId: visibleVerification.id }
+          : optionalResourceId(draft?.medicationRequestIds)),
+        ...(reconciliationKey ? { idempotencyKey: reconciliationKey } : {}),
       });
       return {
         data: {
-          verification: existing ?? null,
+          verification: visibleVerification ?? null,
+          ...(reconciliationKey
+            ? {
+                operationReconciliationStatus: keyed
+                  ? ("CONFIRMED" as const)
+                  : ("UNRESOLVED" as const),
+              }
+            : {}),
           gate,
           uiCopy: dispenseUiCopy,
-          stockPostingStatus: existing?.stockPostingStatus ?? "NOT_POSTED",
-          stockMutated: existing?.stockMutated ?? false,
+          stockPostingStatus:
+            visibleVerification?.stockPostingStatus ?? "NOT_POSTED",
+          stockMutated: visibleVerification?.stockMutated ?? false,
           fefoPreview,
+        },
+        correlationId: request.id,
+      };
+    },
+  );
+
+  app.post(
+    "/v1/encounters/:encounterId/dispense-barcode-scan",
+    async (request) => {
+      const context = requestContext(request);
+      const currentEncounterId = encounterId(request);
+      const gateway = requireConfigured(
+        options.clinicalGateway,
+        "CLINICAL_PLATFORM_UNCONFIGURED",
+        "临床数据平台尚未配置。",
+      );
+      const prescriptionRepository = requireConfigured(
+        options.prescriptionDraftRepository,
+        "PRESCRIPTION_WORKFLOW_UNCONFIGURED",
+        "处方草稿工作流尚未配置。",
+      );
+      const resolver = requireConfigured(
+        options.principalResolver,
+        "DISPENSE_IDENTITY_UNCONFIGURED",
+        "发药身份校验尚未配置。",
+      );
+      const authorizationService = requireConfigured(
+        options.authorizationService,
+        "DISPENSE_AUTHORIZATION_UNCONFIGURED",
+        "发药授权服务尚未配置。",
+      );
+      const principal = await resolver.resolve(request);
+      requireAllowed(
+        authorizationService,
+        principal,
+        authorizationActionIds.DISPENSE_VERIFY,
+        context,
+      );
+      const role = actorRoleOf(principal, context);
+      requireDispenseRole(role);
+      const mappingRepository = requireConfigured(
+        options.clinicalDrugErpMappingRepository,
+        "DRUG_ERP_MAPPING_UNCONFIGURED",
+        "临床药品与 ERP 商品映射尚未配置，不能做扫码复核。",
+      );
+      const body = z
+        .object({
+          rawBarcode: z.string().trim().min(1).max(128),
+          lineId: z.string().trim().min(1).max(64).optional(),
+        })
+        .strict()
+        .parse(request.body ?? {});
+
+      const encounter = await gateway.getEncounter(context, currentEncounterId);
+      const draft = await prescriptionRepository.findDraft({
+        context,
+        encounterId: encounter.id,
+        patientId: encounter.patientId,
+      });
+      if (!draft || draft.status !== "SIGNED") {
+        throw new AppError(
+          409,
+          "NOT_SIGNED",
+          "处方未签署，不能进行发药条形码核对。",
+          false,
+        );
+      }
+      if (
+        body.lineId &&
+        !draft.lines.some((line) => line.lineId === body.lineId)
+      ) {
+        throw new AppError(
+          404,
+          "PRESCRIPTION_LINE_NOT_FOUND",
+          "未找到指定处方行。",
+          false,
+        );
+      }
+      const matchingLines = [];
+      for (const line of draft.lines) {
+        if (!line.catalogItemId) {
+          throw new AppError(
+            409,
+            "DRUG_ERP_MAPPING_CATALOG_REQUIRED",
+            "处方行缺少目录药品标识，不能扫码核验。",
+            false,
+          );
+        }
+        const resolution = resolveClinicalDrugErpMapping({
+          catalogItemId: line.catalogItemId,
+          rows: await mappingRepository.listForCatalogItem(
+            context,
+            line.catalogItemId,
+          ),
+        });
+        if (resolution.outcome !== "UNIQUE") {
+          throw new AppError(
+            409,
+            "DRUG_ERP_MAPPING_NOT_ESTABLISHED",
+            resolution.message,
+            false,
+          );
+        }
+        if (
+          barcodeMatchesLine(
+            body.rawBarcode,
+            line,
+            resolution.mapping.erpItemCode,
+          )
+        ) {
+          matchingLines.push(line);
+        }
+      }
+      if (matchingLines.length > 1) {
+        throw new AppError(
+          409,
+          "AMBIGUOUS_BARCODE",
+          dispenseUiCopy.barcodeAmbiguous,
+          false,
+        );
+      }
+      const target = matchingLines[0];
+      if (!target || (body.lineId && target.lineId !== body.lineId)) {
+        throw new AppError(
+          409,
+          "BARCODE_MISMATCH",
+          dispenseUiCopy.barcodeMismatch,
+          false,
+        );
+      }
+      await appendAuditOrThrow(requireClinicalAudit(options).audit, {
+        ...context,
+        actorId: principal.id,
+        actorRole: role,
+        correlationId: request.id,
+        action: "DISPENSE_BARCODE_SCAN",
+        outcome: "SUCCEEDED",
+        patientId: encounter.patientId,
+        encounterId: encounter.id,
+        resourceType: "MedicationRequest",
+        ...optionalResourceId(draft.medicationRequestIds),
+      });
+      return {
+        data: {
+          lineId: target.lineId,
+          scannedBarcode: body.rawBarcode,
+          scanProof: createDispenseBarcodeScanProof(
+            requireConfigured(
+              options.clinicalAuditOperationKey,
+              "DISPENSE_AUDIT_UNCONFIGURED",
+              "扫码校验密钥尚未配置。",
+            ),
+            {
+              context,
+              actorId: principal.id,
+              encounterId: encounter.id,
+              prescriptionId: draft.id,
+              prescriptionVersion: draft.version,
+              lineId: target.lineId,
+              barcode: body.rawBarcode,
+            },
+            (options.now?.() ?? new Date()).getTime(),
+          ),
+          outcome: "MATCHED",
+          drugCode: target.drugCode,
+          drugDisplayName: target.drugDisplayName,
+          candidates: [
+            {
+              lineId: target.lineId,
+              drugCode: target.drugCode,
+              drugDisplayName: target.drugDisplayName,
+            },
+          ],
+          message: "条形码匹配成功。",
         },
         correlationId: request.id,
       };
@@ -646,7 +950,12 @@ export function registerDispenseRoutes(
       });
       const payloadHash = dispensePayloadHash(confirmation);
       if (replay) {
-        if (replay.payloadHash !== payloadHash) {
+        if (
+          replay.payloadHash !== payloadHash ||
+          replay.actorId !== principal.id ||
+          replay.encounterId !== encounter.id ||
+          replay.patientId !== encounter.patientId
+        ) {
           throw new AppError(
             409,
             "IDEMPOTENCY_KEY_REUSE",
@@ -654,6 +963,19 @@ export function registerDispenseRoutes(
             false,
           );
         }
+        await appendAuditOrThrow(audit, {
+          ...context,
+          actorId: principal.id,
+          actorRole: role,
+          correlationId: request.id,
+          action: "DISPENSE_VERIFICATION_READ",
+          outcome: "SUCCEEDED",
+          patientId: encounter.patientId,
+          encounterId: encounter.id,
+          resourceType: "MedicationRequest",
+          resourceId: replay.id,
+          idempotencyKey: key,
+        });
         return {
           data: {
             verification: replay,
@@ -664,6 +986,37 @@ export function registerDispenseRoutes(
           },
           correlationId: request.id,
         };
+      }
+      const scanSecret = requireConfigured(
+        options.clinicalAuditOperationKey,
+        "DISPENSE_AUDIT_UNCONFIGURED",
+        "扫码校验密钥尚未配置。",
+      );
+      const scanTime = (options.now?.() ?? new Date()).getTime();
+      for (const line of confirmation.lines) {
+        if (
+          !validDispenseBarcodeScanProof(
+            scanSecret,
+            {
+              context,
+              actorId: principal.id,
+              encounterId: encounter.id,
+              prescriptionId: draft.id,
+              prescriptionVersion: draft.version,
+              lineId: line.lineId,
+              barcode: line.scannedBarcode,
+            },
+            line.barcodeScanProof,
+            scanTime,
+          )
+        ) {
+          throw new AppError(
+            409,
+            "BARCODE_SCAN_REQUIRED",
+            "请对当前处方逐行重新扫码核对。",
+            false,
+          );
+        }
       }
       const boundLines = [];
       for (const line of confirmation.lines) {
@@ -708,7 +1061,7 @@ export function registerDispenseRoutes(
       );
       const gate = evaluateDispenseVerification({
         draft,
-        confirmation,
+        confirmation: { ...confirmation, lines: boundLines },
         fefoByLineId,
         ...(existing ? { existingVerification: existing } : {}),
       });
@@ -735,40 +1088,51 @@ export function registerDispenseRoutes(
       });
       try {
         const verificationKind = dispenseVerificationKindForRole(role);
-        const saved = await dispenseRepository.save({
-          context,
-          encounterId: encounter.id,
-          patientId: encounter.patientId,
-          idempotencyKey: key,
-          record: {
+        const saved = await requireConfigured(
+          dispenseRepository.saveWithAudit?.bind(dispenseRepository),
+          "DISPENSE_WORKFLOW_UNCONFIGURED",
+          "发药核验事务审计尚未配置。",
+        )(
+          {
+            context,
             encounterId: encounter.id,
             patientId: encounter.patientId,
-            prescriptionDraftId: draft.id,
-            prescriptionVersion: draft.version,
-            verificationKind,
+            idempotencyKey: key,
+            record: {
+              encounterId: encounter.id,
+              patientId: encounter.patientId,
+              prescriptionDraftId: draft.id,
+              prescriptionVersion: draft.version,
+              verificationKind,
+              actorId: principal.id,
+              actorRole: role,
+              lines: boundLines.map((line) => ({
+                ...line,
+                barcodeVerificationStatus: "MATCHED" as const,
+                barcodeVerifiedAt: clock.evaluatedAt,
+              })),
+              payloadHash,
+              stockPostingStatus: "NOT_POSTED",
+              stockMutated: false,
+              verifiedAt: clock.evaluatedAt,
+            },
+          },
+          {
+            ...context,
             actorId: principal.id,
             actorRole: role,
-            lines: boundLines,
-            payloadHash,
-            stockPostingStatus: "NOT_POSTED",
-            stockMutated: false,
-            verifiedAt: clock.evaluatedAt,
+            correlationId: request.id,
+            action: "DISPENSE_VERIFY",
+            outcome: "SUCCEEDED",
+            patientId: encounter.patientId,
+            encounterId: encounter.id,
+            resourceType: "MedicationRequest",
+            ...optionalResourceId(draft.medicationRequestIds),
+            idempotencyKey: key,
+            operationId,
           },
-        });
-        await appendAuditOrThrow(audit, {
-          ...context,
-          actorId: principal.id,
-          actorRole: role,
-          correlationId: request.id,
-          action: "DISPENSE_VERIFY",
-          outcome: "SUCCEEDED",
-          patientId: encounter.patientId,
-          encounterId: encounter.id,
-          resourceType: "MedicationRequest",
-          ...optionalResourceId(draft.medicationRequestIds),
-          idempotencyKey: key,
-          operationId,
-        });
+          audit,
+        );
         if (options.todayTaskProjectionRepository) {
           await tryProjectDispensePending({
             repository: options.todayTaskProjectionRepository,
@@ -793,6 +1157,70 @@ export function registerDispenseRoutes(
           correlationId: request.id,
         };
       } catch (error) {
+        if (error instanceof DispenseAuditWriteError) {
+          throw new AppError(
+            503,
+            "DISPENSE_AUDIT_FAILED",
+            "发药核验审计写入失败，核验未完成。",
+            true,
+          );
+        }
+        if (error instanceof DispenseVerificationOutcomeUnknownError) {
+          let resolved;
+          try {
+            resolved = await dispenseRepository.findByIdempotencyKey({
+              context,
+              idempotencyKey: key,
+            });
+          } catch {
+            // A failed read cannot turn an uncertain commit into a known failure.
+          }
+          if (
+            resolved &&
+            resolved.payloadHash === payloadHash &&
+            resolved.actorId === principal.id &&
+            resolved.encounterId === encounter.id &&
+            resolved.patientId === encounter.patientId
+          ) {
+            await appendAuditOrThrow(audit, {
+              ...context,
+              actorId: principal.id,
+              actorRole: role,
+              correlationId: request.id,
+              action: "DISPENSE_VERIFICATION_READ",
+              outcome: "SUCCEEDED",
+              patientId: encounter.patientId,
+              encounterId: encounter.id,
+              resourceType: "MedicationRequest",
+              resourceId: resolved.id,
+              idempotencyKey: key,
+            });
+            return {
+              data: {
+                verification: resolved,
+                uiCopy: dispenseUiCopy,
+                replayed: true,
+                stockPostingStatus: resolved.stockPostingStatus,
+                stockMutated: false,
+              },
+              correlationId: request.id,
+            };
+          }
+          if (resolved) {
+            throw new AppError(
+              409,
+              "IDEMPOTENCY_KEY_REUSE",
+              "同一幂等键不能用于不同的发药核验内容。",
+              false,
+            );
+          }
+          throw new AppError(
+            503,
+            "DISPENSE_VERIFICATION_OUTCOME_UNKNOWN",
+            "发药核验结果尚未确认，请用原操作键只读核对，暂勿发起新核验。",
+            false,
+          );
+        }
         if (error instanceof AppError) throw error;
         await appendAuditOrThrow(audit, {
           ...context,

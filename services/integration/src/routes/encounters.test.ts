@@ -7,6 +7,7 @@ import type { EncounterAccessAuditRepository } from "../ports/encounter-access-a
 import type { PatientConfirmationAuditRepository } from "../ports/patient-confirmation-audit-repository.js";
 import type { PatientConfirmationGate } from "../ports/patient-confirmation-gate.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
+import { todayBoardRouteFixture } from "../testing/today-board-route-fixture.js";
 
 const apps: ReturnType<typeof buildApp>[] = [];
 const confirmationId = "123e4567-e89b-42d3-a456-426614174000";
@@ -501,6 +502,101 @@ describe("Encounter routes (Quick Visit & Encounter read)", () => {
   });
 
   describe("POST /v1/encounters/:encounterId/complete", () => {
+    it("closes a cross-day waiting task through the authorized completion API", async () => {
+      const now = new Date("2026-09-04T10:00:00.000Z");
+      const board = todayBoardRouteFixture(now);
+      const clinicalGateway = gateway({
+        getEncounterLifecycle: vi.fn().mockResolvedValue({
+          id: "encounter-1",
+          patientId: "patient-1",
+          status: "in-progress",
+          startedAt: now.toISOString(),
+          version: "7",
+        }),
+        completeEncounter: vi.fn().mockResolvedValue({
+          id: "encounter-1",
+          patientId: "patient-1",
+          status: "finished",
+          startedAt: now.toISOString(),
+          endedAt: now.toISOString(),
+          version: "8",
+        }),
+        findCompletedEncounterByIdempotencyReference: vi
+          .fn()
+          .mockResolvedValue(undefined),
+      });
+      const app = buildApp({
+        ...board.options,
+        ...dependencies({
+          gate: { findBoundEncounter: vi.fn().mockResolvedValue(true) },
+        }),
+        clinicalGateway,
+        clinicalRecordGateway: {
+          listConditions: vi.fn().mockResolvedValue([
+            {
+              id: "condition-1",
+              version: "1",
+              encounterId: "encounter-1",
+              clinicalStatus: "active",
+              verificationStatus: "confirmed",
+              code: [],
+            },
+          ]),
+        } as never,
+        encounterNoteRepository: {
+          findDraft: vi.fn().mockResolvedValue({ formalState: "confirmed" }),
+        } as never,
+        prescriptionDraftRepository: {
+          findDraft: vi.fn().mockResolvedValue({ status: "DECLINED" }),
+        } as never,
+        billingProvider: {
+          getEncounterStatus: vi.fn().mockResolvedValue({
+            encounterId: "encounter-1",
+            status: "PAID",
+            chargeCount: 1,
+          }),
+        } as never,
+        dispenseVerificationRepository: {
+          findByEncounter: vi.fn().mockResolvedValue(undefined),
+        } as never,
+        stockPostingRepository: {
+          listByEncounter: vi.fn().mockResolvedValue([]),
+        } as never,
+        clinicalWriteIntentRepository: {
+          begin: vi.fn().mockResolvedValue({
+            id: "intent-1",
+            idempotencyReference: "a".repeat(64),
+            isReplay: false,
+            status: "PENDING",
+          }),
+          recordSuccess: vi.fn().mockResolvedValue(undefined),
+          recordFailure: vi.fn().mockResolvedValue(undefined),
+          markOutcomeUnknown: vi.fn().mockResolvedValue(undefined),
+          listOutstanding: vi.fn(),
+        },
+        principalResolver,
+        now: () => now,
+      });
+      apps.push(app);
+      const started = await app.inject({
+        method: "POST",
+        url: "/v1/encounters",
+        headers: { ...headers, "idempotency-key": "board-encounter-start" },
+        payload: { patientId: "patient-1", confirmationId },
+      });
+      expect(started.statusCode).toBe(200);
+      expect((await board.counts(app, "2026-09-04")).waitingIntake).toBe(1);
+      expect((await board.counts(app, "2026-09-05")).waitingIntake).toBe(1);
+
+      const completed = await app.inject({
+        method: "POST",
+        url: "/v1/encounters/encounter-1/complete",
+        headers: { ...headers, "idempotency-key": "board-encounter-complete" },
+        payload: { acknowledged: true },
+      });
+      expect(completed.statusCode).toBe(200);
+      expect((await board.counts(app, "2026-09-05")).waitingIntake).toBe(0);
+    });
     it("requires an explicit acknowledgement", async () => {
       const app = buildApp({
         clinicalGateway: gateway(),

@@ -19,6 +19,31 @@ ACI-0129 已提供收费草稿、过账、全额/部分付款与欠款，但对�
 6. **权限。** 医生与诊所管理员可作废与读取日结。医生、护士与管理员可退款。AI 拒绝。护士仍不能签方。
 7. **审计 fail-closed。** `BILLING_CHARGE_VOID`、`BILLING_REFUND_RECORD`、`BILLING_DAILY_SUMMARY_READ` 审计失败返回 `503`，不返回成功结果。审计不记录金额原文。
 
+### 补篇 01：日结双口径规范（收费单业务发生维度 vs 钱箱资金流水维度，2026-09-29）
+
+- **决策依据：** 项目所有者政策裁定 `APR-ACI0293-OWNER-POLICY-RULING-20260929`（`.agents/work-items/human-gates/ACI-0293-owner-daily-reconciliation-policy-ruling.json`）。
+- **问题定义：** 原 ADR-019 第 1 款仅规定“按收费单 `businessDate` 汇总”，此口径用于统计当日开立单据的应收总额与该批单据的后续收款状态（权责发生制/业务发生维度）。但基层诊所每日晚间打烊盘点时，必须核实当日钱箱物理纸币净增减，若患者跨日补交历史挂账或发生日常现金支出，按收费单归属日统计会导致当日钱箱发生额与物理现金账实不平。
+
+#### 双口径规范正交定义：
+
+1. **维度一：收费单业务发生维度（Accrual Charge Horizon，应收债权视图）**
+   - **时间轴：** 收费单业务日期 `businessDate`。
+   - **聚合逻辑：** 严格继承原 ADR-019 第 1–2 款，统计在指定 `businessDate` 开立的所有收费单的应收总额（`postedChargeTotalMinor`）、累计实收（`receivedTotalMinor`）、未结清欠款（`outstandingTotalMinor`）、累计退款（`refundTotalMinor`）与单据未决差异（`varianceMinor = posted − received − outstanding`）。
+   - **业务目的：** 反映诊所接诊业务量、单据结算完成度及应收账款（AR）挂账欠款资产。
+
+2. **维度二：钱箱资金流水维度（Cash Flow Event Horizon，打烊现金盘点视图）**
+   - **时间轴：** 资金收付实际发生自然日（`Asia/Shanghai` 00:00:00 ～ 23:59:59）。
+   - **聚合逻辑：** 统计该自然日内实际入账的所有现金实收（`cashReceivedMinor`）、退还给患者的现金退款（`cashRefundMinor`）、以及门诊日常现金费用支出（`cashExpenseMinor`）。
+   - **现金钱箱净变动公式：**
+     $$\text{netCashDrawerMinor} = \text{cashReceivedMinor} - \text{cashRefundMinor} - \text{cashExpenseMinor}$$
+   - **业务目的：** 为诊所护士/收银员打烊盘点、钱箱交接提供唯一刚性账实对账基准，不受收费单历史开立日期的干扰。
+
+3. **会计边界与约束：**
+   - 跨日收款在**维度一**中追加到历史收费单的已收金额，减少该单据的未结欠款；在**维度二**中作为收款发生当日的现金流入计入当日钱箱变动。
+   - 两套维度在日结响应（`DailySummary`）中正交并列输出，契约版本升级为 `aci0293-daily-close-v2`。
+   - 仍保持差异只显示不自动平账、禁止浮点数、全部金额使用 `minorAmount`（分）计算。
+
+
 ## 备选方案与取舍
 
 | 方案                | 结论 | 原因                         |

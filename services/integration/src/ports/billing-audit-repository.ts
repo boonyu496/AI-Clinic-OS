@@ -6,7 +6,10 @@ export type BillingAuditAction =
   | "BILLING_CHARGE_VOID"
   | "BILLING_REFUND_RECORD"
   | "BILLING_DAILY_SUMMARY_READ"
-  | "BILLING_OPENING_RECEIVABLE_IMPORT";
+  | "BILLING_OPENING_RECEIVABLE_IMPORT"
+  | "BILLING_EXPENSE_RECORD"
+  | "BILLING_EXPENSE_VOID"
+  | "BILLING_EXPENSE_READ";
 
 export type BillingAuditOutcome = "ATTEMPTED" | "SUCCEEDED" | "FAILED";
 
@@ -20,6 +23,7 @@ export interface BillingAuditInput {
   outcome: BillingAuditOutcome;
   chargeId?: string;
   paymentId?: string;
+  expenseId?: string;
   operationId?: string;
   failureCode?: string;
 }

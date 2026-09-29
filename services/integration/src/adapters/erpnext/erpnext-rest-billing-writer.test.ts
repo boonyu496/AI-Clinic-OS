@@ -6,6 +6,7 @@ import {
   erpNextInvoicePayloadHash,
   erpNextPaymentPayloadHash,
   erpNextRefundPayloadHash,
+  erpNextExpensePayloadHash,
   minorUnitsToYuanString,
 } from "./erpnext-rest-billing-writer.js";
 
@@ -128,6 +129,52 @@ function cancelledInvoice(name: string) {
   return {
     ...postedInvoice(name, 0),
     docstatus: 2 as const,
+  };
+}
+
+function writerWithExpense(fetchImpl: typeof fetch) {
+  return new ErpNextRestBillingWriter({
+    baseUrl: "http://lab.localhost:8000",
+    siteHost: "lab.localhost",
+    apiKey: "synthetic-key",
+    apiSecret: "synthetic-secret",
+    company: "AI Clinic Synthetic",
+    receivableAccount: "Debtors - ACS",
+    incomeAccount: "Sales - ACS",
+    cashAccount: "Cash - ACS",
+    expenseAccount: "Operating Expenses - ACS",
+    fetchImpl,
+  });
+}
+
+const expenseInput: ErpExpenseEntryInput = {
+  scope: { tenantId: "tenant-a", clinicId: "clinic-a" },
+  correlationId: "corr-exp-1",
+  sourceEventId: "evt-exp-1",
+  idempotencyKey: "chg-exp-1",
+  currency: "CNY",
+  businessDate: "2026-09-09",
+  amountMinor: 2500,
+  modeOfPayment: "Cash",
+  category: "OFFICE_SUPPLIES",
+  payee: "晨光文具",
+  description: "门诊处方纸",
+};
+
+function postedJournalEntry(name: string) {
+  return {
+    name,
+    docstatus: 1 as const,
+    total_debit: 25,
+    user_remark: "[OFFICE_SUPPLIES] 晨光文具: 门诊处方纸",
+    custom_ai_clinic_operation_hash: erpNextBillingOperationHash({
+      ...expenseInput,
+      documentKind: "EXPENSE_VOUCHER",
+    }),
+    custom_ai_clinic_payload_hash: erpNextExpensePayloadHash(expenseInput),
+    custom_ai_clinic_tenant_id: "tenant-a",
+    custom_ai_clinic_clinic_id: "clinic-a",
+    custom_ai_clinic_mapping_version: "aci0147-billing-posting-v1",
   };
 }
 
@@ -556,9 +603,10 @@ describe("ErpNextRestBillingWriter", () => {
   };
 
   it("returns READY zeros for an empty scoped business date without writing", async () => {
+    // 注意：每次调用都构造新的 Response（body 只能消费一次）。
     const fetchImpl = vi
       .fn<typeof fetch>()
-      .mockResolvedValue(response(200, { data: [] }));
+      .mockImplementation(async () => response(200, { data: [] }));
 
     await expect(
       writer(fetchImpl).queryDailyClose(dailyCloseQuery),
@@ -567,7 +615,7 @@ describe("ErpNextRestBillingWriter", () => {
       businessDate: "2026-09-09",
       clinicTimezone: "Asia/Shanghai",
       currency: "CNY",
-      dailyCloseContractVersion: "aci0130-daily-close-v1",
+      dailyCloseContractVersion: "aci0293-daily-close-v2",
       postedChargeTotalMinor: 0,
       postedChargeCount: 0,
       voidedChargeCount: 0,
@@ -577,6 +625,10 @@ describe("ErpNextRestBillingWriter", () => {
       refundTotalMinor: 0,
       varianceMinor: 0,
       varianceAdjusted: false,
+      cashReceivedMinor: 0,
+      cashRefundMinor: 0,
+      cashExpenseMinor: 0,
+      netCashDrawerMinor: 0,
       byPaymentMethod: [
         {
           method: "CASH",
@@ -593,7 +645,7 @@ describe("ErpNextRestBillingWriter", () => {
       ],
       byServiceItem: [],
     });
-    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
     expect(fetchImpl.mock.calls[0]?.[1]?.method).toBe("GET");
     expect(String(fetchImpl.mock.calls[0]?.[0])).toContain("Sales%20Invoice");
   });
@@ -624,7 +676,9 @@ describe("ErpNextRestBillingWriter", () => {
           ],
         }),
       )
-      .mockResolvedValueOnce(response(200, { data: detailedInvoice }));
+      .mockResolvedValueOnce(response(200, { data: detailedInvoice }))
+      // 维度二（自然日口径）：当日无独立于发票的现金流水
+      .mockResolvedValueOnce(response(200, { data: [] }));
 
     await expect(
       writer(fetchImpl).queryDailyClose(dailyCloseQuery),
@@ -633,7 +687,7 @@ describe("ErpNextRestBillingWriter", () => {
       businessDate: "2026-09-09",
       clinicTimezone: "Asia/Shanghai",
       currency: "CNY",
-      dailyCloseContractVersion: "aci0130-daily-close-v1",
+      dailyCloseContractVersion: "aci0293-daily-close-v2",
       postedChargeTotalMinor: 10_000,
       postedChargeCount: 1,
       voidedChargeCount: 0,
@@ -643,6 +697,10 @@ describe("ErpNextRestBillingWriter", () => {
       refundTotalMinor: 2_000,
       varianceMinor: 0,
       varianceAdjusted: false,
+      cashReceivedMinor: 0,
+      cashRefundMinor: 0,
+      cashExpenseMinor: 0,
+      netCashDrawerMinor: 0,
       byPaymentMethod: [
         {
           method: "CASH",
@@ -666,7 +724,7 @@ describe("ErpNextRestBillingWriter", () => {
         },
       ],
     });
-    expect(fetchImpl).toHaveBeenCalledTimes(3);
+    expect(fetchImpl).toHaveBeenCalledTimes(4);
     expect(
       fetchImpl.mock.calls.every((call) => call[1]?.method === "GET"),
     ).toBe(true);
@@ -700,7 +758,9 @@ describe("ErpNextRestBillingWriter", () => {
             ],
           },
         }),
-      );
+      )
+      // 维度二（自然日口径）：当日无现金流水
+      .mockResolvedValueOnce(response(200, { data: [] }));
 
     await expect(
       writer(fetchImpl).queryDailyClose(dailyCloseQuery),
@@ -715,6 +775,71 @@ describe("ErpNextRestBillingWriter", () => {
       refundTotalMinor: 0,
       varianceAdjusted: false,
     });
+  });
+
+  it("aggregates natural-date cash flow by posting_date across business days", async () => {
+    // VR-029303 修复 #4：T 日开具发票、T+1 日发生现金付款/支出 → 查询 T+1 日结时，
+    // 维度一（业务日）为空，维度二（自然日）按 posting_date 正确归集现金流量。
+    const closeQueryT1 = { ...dailyCloseQuery, businessDate: "2026-09-10" };
+    const fetchImpl = vi
+      .fn<typeof fetch>()
+      // 维度一：T+1 无业务日发票
+      .mockResolvedValueOnce(response(200, { data: [] }))
+      // 维度二：T+1 posting_date 的现金收付
+      .mockResolvedValueOnce(
+        response(200, {
+          data: [
+            { ...postedPayment("ACC-PAY-2026-00071"), mode_of_payment: "Cash" },
+          ],
+        }),
+      )
+      // 维度二：T+1 posting_date 的现金支出凭证
+      .mockResolvedValueOnce(
+        response(200, { data: [postedJournalEntry("ACC-JV-2026-00071")] }),
+      );
+
+    const result =
+      await writerWithExpense(fetchImpl).queryDailyClose(closeQueryT1);
+    expect(result).toMatchObject({
+      outcome: "READY",
+      businessDate: "2026-09-10",
+      postedChargeTotalMinor: 0,
+      postedChargeCount: 0,
+      cashReceivedMinor: 4_000,
+      cashRefundMinor: 0,
+      cashExpenseMinor: 2_500,
+      // 4000 - 0 - 2500
+      netCashDrawerMinor: 1_500,
+    });
+    expect(fetchImpl).toHaveBeenCalledTimes(3);
+    expect(String(fetchImpl.mock.calls[1]?.[0])).toContain("Payment%20Entry");
+    expect(String(fetchImpl.mock.calls[2]?.[0])).toContain("Journal%20Entry");
+  });
+
+  it("reconciles a raced Journal Entry after a 4xx expense create via findExpense", async () => {
+    // VR-029303 修复 #5：支出创建返回 4xx 但 ERP 侧已落账时，
+    // 必须按 Journal Entry（findExpense）核对，不得误查 Payment Entry 导致误判 REJECTED。
+    const raced = postedJournalEntry("ACC-JV-2026-00081");
+    const fetchImpl = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(response(200, { data: [] }))
+      .mockResolvedValueOnce(response(400, { message: "Bad request" }))
+      .mockResolvedValueOnce(response(200, { data: [raced] }));
+
+    await expect(
+      writerWithExpense(fetchImpl).postExpense(expenseInput),
+    ).resolves.toEqual({
+      outcome: "POSTED",
+      kind: "EXPENSE_VOUCHER",
+      erpDocumentId: "ACC-JV-2026-00081",
+      paidMinor: 2_500,
+      grandTotalMinor: 2_500,
+    });
+    // 第三次调用必须是 Journal Entry 查询（而非 Payment Entry）
+    expect(String(fetchImpl.mock.calls[2]?.[0])).toContain("Journal%20Entry");
+    expect(String(fetchImpl.mock.calls[2]?.[0])).not.toContain(
+      "Payment%20Entry",
+    );
   });
 
   it("fails closed when a listed invoice belongs to another tenant", async () => {
@@ -748,5 +873,115 @@ describe("ErpNextRestBillingWriter", () => {
     await expect(
       writer(fetchImpl).queryDailyClose(dailyCloseQuery),
     ).resolves.toEqual({ outcome: "UNKNOWN" });
+  });
+  it("fails closed when expenseAccount is not configured on postExpense, queryExpense, voidExpense", async () => {
+    const fetchImpl = vi.fn<typeof fetch>();
+    const unconfiguredWriter = writer(fetchImpl);
+    await expect(unconfiguredWriter.postExpense(expenseInput)).rejects.toEqual(
+      new ErpNextBillingWriteError("ERPNEXT_BILLING_WRITE_UNAVAILABLE", false),
+    );
+    await expect(unconfiguredWriter.queryExpense(expenseInput)).rejects.toEqual(
+      new ErpNextBillingWriteError("ERPNEXT_BILLING_WRITE_UNAVAILABLE", false),
+    );
+    await expect(unconfiguredWriter.voidExpense(expenseInput)).rejects.toEqual(
+      new ErpNextBillingWriteError("ERPNEXT_BILLING_WRITE_UNAVAILABLE", false),
+    );
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it("creates and submits a Journal Entry for postExpense and confirms docstatus 1", async () => {
+    const fetchImpl = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(response(200, { data: [] }))
+      .mockResolvedValueOnce(
+        response(200, { data: { name: "ACC-JV-2026-00001" } }),
+      )
+      .mockResolvedValueOnce(response(200, {}))
+      .mockResolvedValueOnce(
+        response(200, { data: [postedJournalEntry("ACC-JV-2026-00001")] }),
+      );
+
+    const receipt =
+      await writerWithExpense(fetchImpl).postExpense(expenseInput);
+    expect(receipt).toEqual({
+      outcome: "POSTED",
+      kind: "EXPENSE_VOUCHER",
+      erpDocumentId: "ACC-JV-2026-00001",
+      paidMinor: 2500,
+      grandTotalMinor: 2500,
+    });
+    expect(fetchImpl).toHaveBeenCalledTimes(4);
+    expect(fetchImpl.mock.calls[1]?.[1]?.method).toBe("POST");
+    expect(String(fetchImpl.mock.calls[1]?.[0])).toContain("Journal%20Entry");
+    const sentBody = JSON.parse(String(fetchImpl.mock.calls[1]?.[1]?.body));
+    expect(sentBody.voucher_type).toBe("Journal Entry");
+    expect(sentBody.accounts).toHaveLength(2);
+    expect(sentBody.accounts[0].account).toBe("Operating Expenses - ACS");
+    expect(sentBody.accounts[0].debit_in_account_currency).toBe(25);
+    expect(sentBody.accounts[1].account).toBe("Cash - ACS");
+    expect(sentBody.accounts[1].credit_in_account_currency).toBe(25);
+  });
+
+  it("returns existing submitted Journal Entry on idempotent replay without duplicate create", async () => {
+    const fetchImpl = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(
+        response(200, { data: [postedJournalEntry("ACC-JV-2026-00001")] }),
+      );
+
+    const receipt =
+      await writerWithExpense(fetchImpl).postExpense(expenseInput);
+    expect(receipt).toEqual({
+      outcome: "POSTED",
+      kind: "EXPENSE_VOUCHER",
+      erpDocumentId: "ACC-JV-2026-00001",
+      paidMinor: 2500,
+      grandTotalMinor: 2500,
+    });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect(fetchImpl.mock.calls[0]?.[1]?.method).toBe("GET");
+  });
+
+  it("cancels a submitted Journal Entry for voidExpense and confirms docstatus 2", async () => {
+    const cancelledEntry = {
+      ...postedJournalEntry("ACC-JV-2026-00001"),
+      docstatus: 2 as const,
+    };
+    const fetchImpl = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(
+        response(200, { data: [postedJournalEntry("ACC-JV-2026-00001")] }),
+      )
+      .mockResolvedValueOnce(response(200, {}))
+      .mockResolvedValueOnce(response(200, { data: cancelledEntry }));
+
+    const receipt =
+      await writerWithExpense(fetchImpl).voidExpense(expenseInput);
+    expect(receipt).toEqual({
+      outcome: "POSTED",
+      kind: "EXPENSE_VOUCHER",
+      erpDocumentId: "ACC-JV-2026-00001",
+    });
+    expect(fetchImpl).toHaveBeenCalledTimes(3);
+    expect(String(fetchImpl.mock.calls[1]?.[0])).toContain("method/cancel");
+  });
+
+  it("queries a submitted Journal Entry via queryExpense without creating documents", async () => {
+    const fetchImpl = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(
+        response(200, { data: [postedJournalEntry("ACC-JV-2026-00001")] }),
+      );
+
+    const receipt =
+      await writerWithExpense(fetchImpl).queryExpense(expenseInput);
+    expect(receipt).toEqual({
+      outcome: "POSTED",
+      kind: "EXPENSE_VOUCHER",
+      erpDocumentId: "ACC-JV-2026-00001",
+      paidMinor: 2500,
+      grandTotalMinor: 2500,
+    });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
 });

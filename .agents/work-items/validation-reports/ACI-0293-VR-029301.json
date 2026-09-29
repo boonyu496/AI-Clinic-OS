@@ -1,0 +1,83 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-029301",
+  "work_item_id": "ACI-0293",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "Original ACI-0293 has no Candidate/Parent; shared HEAD 0dd782097a38d1666792467d74adea9c8f6a63fb; frozen raw-byte manifest only",
+  "commands": [
+    "Draft202012Validator on original ACI-0293 three controlled JSON files",
+    "Inspect frozen durable expense and daily close source",
+    "Exact-SHA original candidate tests"
+  ],
+  "results": [
+    {
+      "command": "Draft202012Validator on original ACI-0293 three controlled JSON files",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0293-VR-029301/original-bytes-manifest.json",
+        "integrity_sha256": "813992511b26c7e5581ea673474a56a60539907d79c6e24117e0c7edb40f7382"
+      }
+    },
+    {
+      "command": "Inspect frozen durable expense and daily close source",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0293-VR-029301/original/services/integration/src/adapters/billing/durable-erp-billing-provider.ts",
+        "integrity_sha256": "c74cd2240d267856b128d3f29917f0353c27f8f749c2cc1687e9432c03ea10e6"
+      }
+    },
+    {
+      "command": "Exact-SHA original candidate tests",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0293-VR-029301.md",
+        "integrity_sha256": "245ba85bf96fbcbf5e1c80e3b70d19ed1bb094558a953867db0dc7129c2d3f2e"
+      }
+    }
+  ],
+  "coverage": [
+    "BILL-00 FAIL F00 candidate and governance integrity",
+    "BILL-01 simulated only; patient scope not established",
+    "BILL-02 simulated only; real ERP external payment unverified",
+    "BILL-03 FAIL F01 durable expense fake success",
+    "BILL-04 FAIL F02 daily close omits expense and cross-day cash attribution",
+    "BILL-05 FAIL F03 post-write success audit can fail after mutation",
+    "BILL-06 original exact-SHA tests NOT_RUN; production gates WITHHELD"
+  ],
+  "unverified_items": [
+    "No original Candidate/Parent/changed_paths",
+    "Real ERPNext expense write, void and read",
+    "Physical PostgreSQL audit atomicity and unknown-outcome recovery",
+    "Real identity and browser E2E",
+    "Production traffic and owner final gate"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0293-VR-029301.md",
+      "integrity_sha256": "245ba85bf96fbcbf5e1c80e3b70d19ed1bb094558a953867db0dc7129c2d3f2e"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0293-VR-029301/repair-plan.md",
+      "integrity_sha256": "1d53dad328ff551e38ee6c002cf400a5d02ccf3369abfa895ac6650ca12d7d9e"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0293-VR-029301/original-bytes-manifest.json",
+      "integrity_sha256": "813992511b26c7e5581ea673474a56a60539907d79c6e24117e0c7edb40f7382"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0293-VR-029301/original/.agents/work-items/ACI-0293.json",
+      "integrity_sha256": "1660b44a15c0ce52c92a5773fad86795d751d28c612ea280f1f7300f46e65573"
+    }
+  ],
+  "integrity_sha256": "9d3fdf92c2ce61c90f2a8d484ba3cf03307b945eca8f0fe1e8c212d127ad04c2"
+}

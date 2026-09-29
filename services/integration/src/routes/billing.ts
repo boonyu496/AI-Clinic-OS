@@ -4,6 +4,9 @@ import {
   billingChargeCreateSchema,
   billingChargeVoidSchema,
   billingCopy,
+  billingExpenseCreateSchema,
+  billingExpenseQuerySchema,
+  billingExpenseVoidSchema,
   billingOpeningReceivableImportSchema,
   billingPaymentCreateSchema,
   billingRefundCreateSchema,
@@ -31,6 +34,10 @@ import type {
   BillingOperationContext,
   BillingProvider,
 } from "../ports/billing-provider.js";
+import {
+  ErpNextBillingWriteError,
+  type ErpNextBillingWriteErrorCode,
+} from "../ports/erpnext-billing-writer.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
 import type { TodayTaskProjectionRepository } from "../ports/today-task-board-provider.js";
 import { tryProjectChargePending } from "../application/today-task-projection.js";
@@ -153,6 +160,12 @@ function encounterId(request: FastifyRequest): string {
   );
 }
 
+function billingExpenseId(request: FastifyRequest): string {
+  return billingChargeIdSchema.parse(
+    (request.params as { expenseId?: unknown }).expenseId,
+  );
+}
+
 function writeContext(
   request: FastifyRequest,
   context: ResourceScope,
@@ -168,9 +181,36 @@ function writeContext(
   };
 }
 
+/**
+ * writer 层错误码 → 面向操作员的中文说明（VR-029303 修复 #3）。
+ * 均为确定性"未写入"（INVALID_RESPONSE 除外：ERP 返回异常，结果未决）。
+ */
+function erpWriteErrorMessage(code: ErpNextBillingWriteErrorCode): string {
+  switch (code) {
+    case "ERPNEXT_BILLING_WRITE_UNAVAILABLE":
+      return "ERP 经营写入暂不可用（科目或服务未配置），未写入任何凭证。";
+    case "ERPNEXT_BILLING_WRITE_UNAUTHORIZED":
+      return "ERP 经营写入鉴权失败，请检查 API 凭证配置，未写入任何凭证。";
+    case "ERPNEXT_BILLING_WRITE_INVALID_INPUT":
+      return "ERP 经营写入请求参数无效，未写入任何凭证。";
+    case "ERPNEXT_BILLING_WRITE_INVALID_RESPONSE":
+      return "ERP 经营写入返回异常，写入结果未决；请保留原幂等键只读核对，不得换键重试。";
+  }
+}
+
 function mapBillingError(error: unknown): never {
   if (error instanceof BillingRuleError) {
     throw new AppError(error.httpStatus, error.code, error.message, false);
+  }
+  // VR-029303 修复 #3：writer 层错误必须在 HTTP 边界转为 503 + 原 code，
+  // 不得落入全局处理器变成 500（否则前端会把确定性配置错误误判为"结果未决"锁板）。
+  if (error instanceof ErpNextBillingWriteError) {
+    throw new AppError(
+      503,
+      error.code,
+      erpWriteErrorMessage(error.code),
+      error.retryable,
+    );
   }
   throw error;
 }
@@ -237,6 +277,7 @@ async function withAuditedWrite<T>(
   action: BillingAuditAction,
   chargeId: string | undefined,
   work: () => Promise<T>,
+  expenseId?: string,
 ): Promise<T> {
   const audit = requireAudit(options);
   const base = {
@@ -247,20 +288,22 @@ async function withAuditedWrite<T>(
     correlationId: request.id,
     action,
     ...(chargeId ? { chargeId } : {}),
+    ...(expenseId ? { expenseId } : {}),
     operationId: `billing:${action}:${request.id}`,
   };
   await appendAuditOrThrow(audit, { ...base, outcome: "ATTEMPTED" });
+  let result: T;
   try {
-    const result = await work();
-    await appendAuditOrThrow(audit, { ...base, outcome: "SUCCEEDED" });
-    return result;
+    result = await work();
   } catch (error) {
     const failureCode =
       error instanceof BillingRuleError
         ? error.code
         : error instanceof AppError
           ? error.code
-          : "INTERNAL_ERROR";
+          : error instanceof ErpNextBillingWriteError
+            ? error.code
+            : "INTERNAL_ERROR";
     try {
       await audit.append({ ...base, outcome: "FAILED", failureCode });
     } catch {
@@ -268,6 +311,19 @@ async function withAuditedWrite<T>(
     }
     mapBillingError(error);
   }
+
+  try {
+    await appendAuditOrThrow(audit, { ...base, outcome: "SUCCEEDED" });
+  } catch {
+    // The business write may have reached ERPNext. An HTTP 503 cannot undo it.
+    throw new AppError(
+      503,
+      "BILLING_WRITE_OUTCOME_UNKNOWN",
+      "经营写入结果未决；保留原幂等键，仅用原键核对，不得换键重试。",
+      false,
+    );
+  }
+  return result;
 }
 
 export function registerBillingRoutes(
@@ -477,5 +533,101 @@ export function registerBillingRoutes(
         provider.importOpeningReceivable(writeContext(request, context), input),
     );
     return { data: { charge }, correlationId: request.id };
+  });
+
+  app.post("/v1/billing/expenses", async (request) => {
+    const { context, provider, principal } = await resolveAuthorized(
+      request,
+      options,
+      authorizationActionIds.BILLING_EXPENSE_RECORD,
+    );
+    const input = billingExpenseCreateSchema.parse(request.body);
+    const expense = await withAuditedWrite(
+      options,
+      request,
+      principal,
+      context,
+      "BILLING_EXPENSE_RECORD",
+      undefined,
+      () =>
+        provider.recordExpense(
+          writeContext(request, context),
+          input,
+          principal.id,
+          actorRoleOf(principal, context),
+        ),
+    );
+    return { data: { expense }, correlationId: request.id };
+  });
+
+  app.get("/v1/billing/expenses", async (request) => {
+    const { context, provider, principal } = await resolveAuthorized(
+      request,
+      options,
+      authorizationActionIds.BILLING_EXPENSE_READ,
+    );
+    const query = billingExpenseQuerySchema.parse(request.query);
+    const expenses = await withAuditedWrite(
+      options,
+      request,
+      principal,
+      context,
+      "BILLING_EXPENSE_READ",
+      undefined,
+      () => provider.listExpenses(context, query),
+    );
+    return { data: { expenses }, correlationId: request.id };
+  });
+
+  /**
+   * 按原客户端幂等键只读核对支出写入状态（VR-029303 修复 #6）。
+   * 纯只读：不创建、不提交、不作废任何 ERP 凭证，不持久化业务数据。
+   * NOT_FOUND 不代表"未写入"，仅表示无从核实，仍须人工核对 ERP。
+   */
+  app.get("/v1/billing/expenses/by-operation-key", async (request) => {
+    const { context, provider, principal } = await resolveAuthorized(
+      request,
+      options,
+      authorizationActionIds.BILLING_EXPENSE_READ,
+    );
+    const key = idempotencyKeySchema.parse(
+      (request.query as { key?: unknown }).key,
+    );
+    const reconciliation = await withAuditedWrite(
+      options,
+      request,
+      principal,
+      context,
+      "BILLING_EXPENSE_READ",
+      undefined,
+      () => provider.reconcileExpenseByOperationKey(context, key),
+    );
+    return { data: { reconciliation }, correlationId: request.id };
+  });
+
+  app.post("/v1/billing/expenses/:expenseId/void", async (request) => {
+    const { context, provider, principal } = await resolveAuthorized(
+      request,
+      options,
+      authorizationActionIds.BILLING_EXPENSE_VOID,
+    );
+    const currentExpenseId = billingExpenseId(request);
+    const input = billingExpenseVoidSchema.parse(request.body);
+    const expense = await withAuditedWrite(
+      options,
+      request,
+      principal,
+      context,
+      "BILLING_EXPENSE_VOID",
+      undefined,
+      () =>
+        provider.voidExpense(
+          writeContext(request, context),
+          currentExpenseId,
+          input,
+        ),
+      currentExpenseId,
+    );
+    return { data: { expense }, correlationId: request.id };
   });
 }

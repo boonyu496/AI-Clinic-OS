@@ -1,0 +1,129 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-029201",
+  "work_item_id": "ACI-0292",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "Original Candidate/Parent absent; shared HEAD 0dd782097a38d1666792467d74adea9c8f6a63fb; repair parent 214d88682ba65e55f14a3fcc82a9e67ca8bfea6d; final SHA bound externally after commit",
+  "commands": [
+    "Original frozen-byte preflight",
+    "Repair integration/domain/stock/audit simulation tests",
+    "Repair Doctor Web component tests",
+    "Repair full workspace typecheck",
+    "Repair targeted ESLint",
+    "Repair governance four checks",
+    "Physical PostgreSQL, real ERPNext/FHIR/OIDC, browser/device E2E and production"
+  ],
+  "results": [
+    {
+      "command": "Original frozen-byte preflight",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0292-VR-029201/preflight.log",
+        "integrity_sha256": "8e43c84c6c6d28f23abdc9d2f0816952babd6ec69f99df199afd0101eb86e14f"
+      }
+    },
+    {
+      "command": "Repair integration/domain/stock/audit simulation tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0292-VR-029201/integration-tests.log",
+        "integrity_sha256": "695609f66f9e52116fe9f97c30606b9a5f763ab566b57552a51bc2f5787ef76b"
+      }
+    },
+    {
+      "command": "Repair Doctor Web component tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0292-VR-029201/frontend-tests.log",
+        "integrity_sha256": "d77a49df8e5c1d530a768525cff4c7eb314e13ea425a0bb403284d93402912df"
+      }
+    },
+    {
+      "command": "Repair full workspace typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0292-VR-029201/typecheck.log",
+        "integrity_sha256": "f9f06f39b121202676c751e813f3d67ece58b7609f684b51696612b8c4d78d65"
+      }
+    },
+    {
+      "command": "Repair targeted ESLint",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0292-VR-029201/eslint.log",
+        "integrity_sha256": "1ca4a13146b2891c0e462123ac0cb848f92e6221f18b870a1b78c232d1956c35"
+      }
+    },
+    {
+      "command": "Repair governance four checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0292-VR-029201/governance.log",
+        "integrity_sha256": "b16b720dfa43e67f119f56689f4bbda576efd8223ca4c9dd209de613b2bea54b"
+      }
+    },
+    {
+      "command": "Physical PostgreSQL, real ERPNext/FHIR/OIDC, browser/device E2E and production",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0292-VR-029201.md",
+        "integrity_sha256": "d56336c37223a4a10b1ec38e6ae527d834c7311c496ba0c7daf0115f338684fa"
+      }
+    }
+  ],
+  "coverage": [
+    "DV-00 FAIL F00 original provenance/schema/self-hash; repair candidate requires other-AI exact-SHA review",
+    "DV-01 simulated permission and second-check PASS; real identity UNVERIFIED",
+    "DV-02 original FAIL F01; repair exact barcode/proof simulation PASS; real GTIN mapping UNVERIFIED",
+    "DV-03 FEFO simulation PASS; real ERPNext UNVERIFIED",
+    "DV-04 original FAIL F02/F04; repair audit transaction/read/outcome-unknown simulation PASS; physical PostgreSQL UNVERIFIED",
+    "DV-05 original FAIL F03; repair component simulation PASS; browser and reload recovery UNVERIFIED",
+    "DV-06 stock-posting gate simulation PASS; real ERP/FHIR UNVERIFIED",
+    "DV-07 production gates remain WITHHELD; repairer self-test is not independent acceptance"
+  ],
+  "unverified_items": [
+    "Original delivery has no exact Candidate/Parent/changed_paths",
+    "Repair candidate requires clean detached independent validation",
+    "Physical PostgreSQL atomicity, lost COMMIT acknowledgement and restart recovery",
+    "Real ERPNext item barcode/GTIN, FEFO, expiry, quarantine, UOM and stock movement",
+    "Real Medplum/FHIR, external OIDC qualifications, browser and scanner E2E",
+    "Persistent cross-restart pending-operation lock and production traffic"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0292-VR-029201.md",
+      "integrity_sha256": "d56336c37223a4a10b1ec38e6ae527d834c7311c496ba0c7daf0115f338684fa"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0292-VR-029201/repair-plan.md",
+      "integrity_sha256": "2dc13f7006e54826906455785fd8803c370a60dc9b503677fb9c158e830667fa"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0292-VR-029201/preflight.log",
+      "integrity_sha256": "8e43c84c6c6d28f23abdc9d2f0816952babd6ec69f99df199afd0101eb86e14f"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0292-VR-029201/original-work-item.json",
+      "integrity_sha256": "d264581c4257e6e1295378a8ab9b554b2599379c43365de520f4c3d6f82b7967"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0292-VR-029201/original-agent-output.json",
+      "integrity_sha256": "326da68617ef579befc76eae7aa5b33a70fbffea5d02adfbebbaff00698db4c8"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0292-VR-029201/original-task-request.json",
+      "integrity_sha256": "53e425047a132c3c8ec609992df01a62e660a31789758d79a9e2418255ebd6f0"
+    }
+  ],
+  "integrity_sha256": "c18c8933789883cf4fc23621587188f73ab6d4aea4923d6f861f4475d8c95507"
+}

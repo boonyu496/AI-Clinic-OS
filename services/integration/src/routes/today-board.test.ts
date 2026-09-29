@@ -254,7 +254,15 @@ describe("today board routes", () => {
     expect(JSON.stringify(body)).not.toMatch(/主诉|amountMinor|阿莫西林/);
     expect(audit.records.map((record) => record.outcome)).toEqual([
       "ATTEMPTED",
+      "ATTEMPTED",
       "SUCCEEDED",
+      "SUCCEEDED",
+    ]);
+    expect(audit.records.map((record) => record.action)).toEqual([
+      "TODAY_BOARD_READ",
+      "BILLING_DAILY_SUMMARY_READ",
+      "BILLING_DAILY_SUMMARY_READ",
+      "TODAY_BOARD_READ",
     ]);
     expect(JSON.stringify(audit.records)).not.toMatch(/主诉|amountMinor/);
   });
@@ -546,11 +554,18 @@ describe("today board routes", () => {
       businessDate: "2026-09-08",
       status: "BALANCED",
       isBalanced: true,
-      varianceMinor: 0,
-      postedChargeCount: 4,
-      netCashDrawerMinor: 12000,
       unresolvedExceptionCount: 0,
     });
+    expect(JSON.stringify(boardBody)).not.toMatch(
+      /varianceMinor|netCashDrawerMinor|postedChargeCount/,
+    );
+    expect(
+      audit.records.some(
+        (record) =>
+          record.action === "BILLING_DAILY_SUMMARY_READ" &&
+          record.outcome === "SUCCEEDED",
+      ),
+    ).toBe(true);
 
     const reconRes = await app.inject({
       method: "GET",
@@ -568,6 +583,10 @@ describe("today board routes", () => {
     };
     expect(reconBody.data.reconciliationHealth.isBalanced).toBe(true);
     expect(reconBody.data.reconciliationHealth.varianceMinor).toBe(0);
+    expect(reconBody.data.reconciliationHealth).toMatchObject({
+      netCashDrawerMinor: 12000,
+      postedChargeCount: 4,
+    });
   });
 
   it("injects RECONCILIATION_FAILED exception into today board on reconciliation imbalance", async () => {
@@ -612,7 +631,12 @@ describe("today board routes", () => {
       "RECONCILIATION_FAILED",
     );
     expect(boardBody.data.board.reconciliationHealth?.isBalanced).toBe(false);
-    expect(boardBody.data.board.reconciliationHealth?.varianceMinor).toBe(4500);
+    expect(
+      boardBody.data.board.reconciliationHealth?.varianceMinor,
+    ).toBeUndefined();
+    expect(JSON.stringify(boardBody)).not.toMatch(
+      /4500|9500|varianceMinor|netCashDrawerMinor/,
+    );
   });
 
   it("enforces RBAC and audit fail-closed on /v1/ops/today-board/reconciliation", async () => {
@@ -750,6 +774,29 @@ describe("today board routes", () => {
       failingGatewayAudit.records.some((r) => r.outcome === "SUCCEEDED"),
     ).toBe(false);
 
+    // A failed finance source remains visible as status while the manual board stays usable.
+    const degradedBoardRes = await failingGatewayApp.inject({
+      method: "GET",
+      url: "/v1/ops/today-board?date=2026-09-08",
+      headers,
+    });
+    expect(degradedBoardRes.statusCode).toBe(200);
+    expect(
+      (degradedBoardRes.json() as BoardResponseBody).data.board
+        .reconciliationHealth,
+    ).toMatchObject({
+      status: "UNAVAILABLE",
+    });
+    expect(
+      failingGatewayAudit.records.filter(
+        (r) =>
+          r.action === "BILLING_DAILY_SUMMARY_READ" && r.outcome === "FAILED",
+      ),
+    ).toHaveLength(2);
+    expect(JSON.stringify(degradedBoardRes.json())).not.toMatch(
+      /varianceMinor|netCashDrawerMinor/,
+    );
+
     // 8. Audit failure returns 503 fail-closed
     const failingAudit = buildApp({
       principalResolver: resolverOf(doctorPrincipal()),
@@ -770,7 +817,42 @@ describe("today board routes", () => {
     });
   });
 
-  it("verifies end-to-end task projection lifecycle across encounter, note, prescription, charge, and dispense", async () => {
+  it("fails closed before a general board finance read if its billing audit is unavailable", async () => {
+    const getReconciliationSummary = vi.fn().mockResolvedValue({
+      varianceMinor: 0,
+      postedChargeCount: 1,
+      netCashDrawerMinor: 100,
+    });
+    const app = buildApp({
+      principalResolver: resolverOf(doctorPrincipal()),
+      todayTaskBoardProvider: new InMemoryTodayTaskBoardProvider(
+        new InMemoryTodayTaskProjectionRepository(),
+        () => new Date("2026-09-08T01:00:00.000Z"),
+        undefined,
+        { getReconciliationSummary },
+      ),
+      todayTaskBoardAuditRepository: {
+        append: vi.fn(async (record) => {
+          if (record.action === "BILLING_DAILY_SUMMARY_READ") {
+            throw new Error("billing audit unavailable");
+          }
+        }),
+      },
+    });
+    apps.push(app);
+    const response = await app.inject({
+      method: "GET",
+      url: "/v1/ops/today-board?date=2026-09-08",
+      headers,
+    });
+    expect(response.statusCode).toBe(503);
+    expect(response.json()).toMatchObject({
+      error: { code: "TODAY_BOARD_AUDIT_FAILED" },
+    });
+    expect(getReconciliationSummary).not.toHaveBeenCalled();
+  });
+
+  it("verifies projection domain lifecycle with an HTTP encounter start", async () => {
     const repository = new InMemoryTodayTaskProjectionRepository();
     const audit = new InMemoryTodayTaskBoardAuditRepository();
     const reconciliationGateway = {

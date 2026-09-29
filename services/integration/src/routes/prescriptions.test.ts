@@ -26,6 +26,7 @@ import type { PrescriptionDraftRepository } from "../ports/prescription-draft-re
 import type { PrescriptionSafetyAuditRepository } from "../ports/prescription-safety-audit-repository.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
 import type { SafetyRulePackProvider } from "../ports/safety-rule-pack-provider.js";
+import { todayBoardRouteFixture } from "../testing/today-board-route-fixture.js";
 
 const apps: ReturnType<typeof buildApp>[] = [];
 const headers = {
@@ -270,6 +271,46 @@ async function appWith(overrides: Parameters<typeof buildApp>[0] = {}) {
 }
 
 describe("prescription draft and sign API", () => {
+  it("projects save, sign and same-key replay through the prescription API", async () => {
+    const board = todayBoardRouteFixture(new Date("2026-09-14T00:00:00.000Z"));
+    const signed = draft({
+      status: "SIGNED",
+      boundSafety: passedSafety(),
+      medicationRequestIds: ["mr-1"],
+    });
+    const repo = repository({
+      findDraft: vi
+        .fn()
+        .mockResolvedValue(draft({ boundSafety: passedSafety() })),
+      signDraft: vi.fn().mockResolvedValue(signed),
+    });
+    const app = await appWith({
+      ...board.options,
+      prescriptionDraftRepository: repo,
+    });
+    const saved = await app.inject({
+      method: "PUT",
+      url: "/v1/encounters/encounter-7/prescription-draft",
+      headers,
+      payload: { lines: [line] },
+    });
+    expect(saved.statusCode).toBe(200);
+    expect((await board.counts(app, "2026-09-14")).rxUnsigned).toBe(1);
+
+    const signRequest = {
+      method: "POST" as const,
+      url: "/v1/encounters/encounter-7/prescription-sign",
+      headers: { ...headers, "idempotency-key": "rx-board-sign-1" },
+      payload: {},
+    };
+    const first = await app.inject(signRequest);
+    expect(first.statusCode).toBe(200);
+    expect((await board.counts(app, "2026-09-14")).rxUnsigned).toBe(0);
+    expect((await board.counts(app, "2026-09-14")).dispensePending).toBe(1);
+    const replay = await app.inject(signRequest);
+    expect(replay.statusCode).toBe(200);
+    expect((await board.counts(app, "2026-09-14")).dispensePending).toBe(1);
+  });
   it("keeps the workflow closed unless identity and repository are configured", async () => {
     const app = buildApp({ clinicalGateway: gateway() });
     apps.push(app);

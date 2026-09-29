@@ -6,7 +6,9 @@ import { InMemoryErpNextPriceReader } from "../adapters/erpnext/in-memory-erpnex
 import { buildApp } from "../app.js";
 import type { AuthenticatedPrincipal } from "../domain/authorization.js";
 import type { BillingProvider } from "../ports/billing-provider.js";
+import { ErpNextBillingWriteError } from "../ports/erpnext-billing-writer.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
+import { todayBoardRouteFixture } from "../testing/today-board-route-fixture.js";
 
 const apps: ReturnType<typeof buildApp>[] = [];
 const headers = {
@@ -61,6 +63,10 @@ function providerSpy(): BillingProvider &
     recordRefund: vi.fn(),
     voidCharge: vi.fn(),
     getDailySummary: vi.fn(),
+    recordExpense: vi.fn(),
+    listExpenses: vi.fn(),
+    voidExpense: vi.fn(),
+    reconcileExpenseByOperationKey: vi.fn(),
   };
 }
 
@@ -123,6 +129,36 @@ const requests = [
       currency: "CNY",
       businessDate: "2026-08-24",
     },
+  },
+  {
+    method: "POST" as const,
+    url: "/v1/billing/expenses",
+    headers: writeHeaders,
+    payload: {
+      businessDate: "2026-08-24",
+      category: "OFFICE_SUPPLIES",
+      amountMinor: 2000,
+      currency: "CNY",
+      paymentMethod: "CASH",
+      payee: "晨光文具",
+      description: "门诊纸张采购",
+    },
+  },
+  {
+    method: "GET" as const,
+    url: "/v1/billing/expenses?date=2026-08-24",
+    headers,
+  },
+  {
+    method: "POST" as const,
+    url: "/v1/billing/expenses/exp-1/void",
+    headers: writeHeaders,
+    payload: { reason: "测试作废支出" },
+  },
+  {
+    method: "GET" as const,
+    url: "/v1/billing/expenses/by-operation-key?key=op-key-0001",
+    headers,
   },
 ];
 
@@ -552,7 +588,10 @@ describe("ACI-0129 billing charges and payments", () => {
 });
 
 describe("ACI-0130 void, refund, reversal and daily summary", () => {
-  function memoryApp(principal: AuthenticatedPrincipal = doctorPrincipal()) {
+  function memoryApp(
+    principal: AuthenticatedPrincipal = doctorPrincipal(),
+    overrides: Parameters<typeof buildApp>[0] = {},
+  ) {
     const audit = new InMemoryBillingAuditRepository();
     const app = buildApp({
       billingProvider: new InMemoryBillingProvider(
@@ -560,10 +599,93 @@ describe("ACI-0130 void, refund, reversal and daily summary", () => {
       ),
       billingAuditRepository: audit,
       principalResolver: { resolve: vi.fn().mockResolvedValue(principal) },
+      ...overrides,
     });
     apps.push(app);
     return { app, audit };
   }
+
+  it("projects charge, settlement, refund and void through billing API", async () => {
+    const board = todayBoardRouteFixture(new Date("2026-09-08T10:00:00.000Z"));
+    const { app } = memoryApp(doctorPrincipal(), {
+      ...board.options,
+      now: () => new Date("2026-09-08T10:00:00.000Z"),
+    });
+    const created = await app.inject({
+      method: "POST",
+      url: "/v1/billing/charges",
+      headers: { ...writeHeaders, "idempotency-key": "board-charge-create" },
+      payload: {
+        encounterId: "encounter-1",
+        patientId: "patient-1",
+        businessDate: "2026-09-08",
+        currency: "CNY",
+        lines: [{ serviceItemId: "consultation", quantityDecimal: "1" }],
+      },
+    });
+    expect(created.statusCode).toBe(200);
+    const chargeId = created.json().data.charge.id as string;
+    expect((await board.counts(app, "2026-09-08")).chargePending).toBe(1);
+    const posted = await app.inject({
+      method: "POST",
+      url: `/v1/billing/charges/${chargeId}/post`,
+      headers: { ...writeHeaders, "idempotency-key": "board-charge-post" },
+    });
+    expect(posted.statusCode).toBe(200);
+    expect((await board.counts(app, "2026-09-08")).chargePending).toBe(1);
+    const paid = await app.inject({
+      method: "POST",
+      url: `/v1/billing/charges/${chargeId}/payments`,
+      headers: { ...writeHeaders, "idempotency-key": "board-charge-pay" },
+      payload: { method: "CASH", amountMinor: 3000 },
+    });
+    expect(paid.statusCode).toBe(200);
+    expect((await board.counts(app, "2026-09-08")).chargePending).toBe(0);
+    const refunded = await app.inject({
+      method: "POST",
+      url: `/v1/billing/charges/${chargeId}/refunds`,
+      headers: { ...writeHeaders, "idempotency-key": "board-charge-refund" },
+      payload: { method: "CASH", amountMinor: 500, reason: "测试退款" },
+    });
+    expect(refunded.statusCode).toBe(200);
+    expect((await board.counts(app, "2026-09-08")).chargePending).toBe(1);
+    const second = await app.inject({
+      method: "POST",
+      url: "/v1/billing/charges",
+      headers: { ...writeHeaders, "idempotency-key": "board-void-create" },
+      payload: {
+        encounterId: "encounter-1",
+        patientId: "patient-1",
+        businessDate: "2026-09-08",
+        currency: "CNY",
+        lines: [{ serviceItemId: "consultation", quantityDecimal: "1" }],
+      },
+    });
+    expect(second.statusCode).toBe(200);
+    const voidChargeId = second.json().data.charge.id as string;
+    const secondPosted = await app.inject({
+      method: "POST",
+      url: `/v1/billing/charges/${voidChargeId}/post`,
+      headers: { ...writeHeaders, "idempotency-key": "board-void-post" },
+    });
+    expect(secondPosted.statusCode).toBe(200);
+    const voided = await app.inject({
+      method: "POST",
+      url: `/v1/billing/charges/${voidChargeId}/void`,
+      headers: { ...writeHeaders, "idempotency-key": "board-charge-void" },
+      payload: { reason: "测试作废", reasonCode: "VOID" },
+    });
+    expect(voided.statusCode).toBe(200);
+    expect((await board.counts(app, "2026-09-08")).chargePending).toBe(1);
+    expect(
+      (
+        await board.repository.listOpen(
+          { tenantId: "tenant-a", clinicId: "clinic-a" },
+          "2026-09-08",
+        )
+      ).some((task) => task.sourceId === voidChargeId),
+    ).toBe(false);
+  });
 
   async function postedCharge(
     app: ReturnType<typeof buildApp>,
@@ -810,5 +932,277 @@ describe("ACI-0130 void, refund, reversal and daily summary", () => {
         (item) => item.action === "BILLING_OPENING_RECEIVABLE_IMPORT",
       ),
     ).toBe(true);
+  });
+
+  it("supports creating charges with patientId and creditNote", async () => {
+    const { app } = memoryApp();
+
+    const res = await app.inject({
+      method: "POST",
+      url: "/v1/billing/charges",
+      headers: writeHeaders,
+      payload: {
+        businessDate: "2026-09-08",
+        currency: "CNY",
+        patientId: "pat-999",
+        creditNote: "老病友急症挂账，约定周五结清",
+        lines: [{ serviceItemId: "consultation", quantityDecimal: "1" }],
+      },
+    });
+    expect(res.statusCode).toBe(200);
+    const charge = res.json().data.charge;
+    expect(charge.patientId).toBe("pat-999");
+    expect(charge.creditNote).toBe("老病友急症挂账，约定周五结清");
+    expect(charge.outstandingMinor).toBe(3000);
+  });
+
+  it("records, lists, and voids daily clinic expenses with strict RBAC and audit", async () => {
+    const provider = new InMemoryBillingProvider(
+      new InMemoryErpNextPriceReader(),
+    );
+    const audit = new InMemoryBillingAuditRepository();
+
+    const appDoctor = buildApp({
+      billingProvider: provider,
+      billingAuditRepository: audit,
+      principalResolver: doctor,
+    });
+    apps.push(appDoctor);
+
+    const appNurse = buildApp({
+      billingProvider: provider,
+      billingAuditRepository: audit,
+      principalResolver: {
+        resolve: vi.fn().mockResolvedValue(nursePrincipal()),
+      },
+    });
+    apps.push(appNurse);
+
+    const appAi = buildApp({
+      billingProvider: provider,
+      billingAuditRepository: audit,
+      principalResolver: { resolve: vi.fn().mockResolvedValue(aiPrincipal()) },
+    });
+    apps.push(appAi);
+
+    // 1. Nurse can record an expense
+    const nurseExpRes = await appNurse.inject({
+      method: "POST",
+      url: "/v1/billing/expenses",
+      headers: writeHeaders,
+      payload: {
+        businessDate: "2026-09-08",
+        category: "COURIER",
+        amountMinor: 2500,
+        currency: "CNY",
+        paymentMethod: "CASH",
+        payee: "顺丰速运",
+        description: "急送病理标本",
+      },
+    });
+    expect(nurseExpRes.statusCode).toBe(200);
+    const recordedExpense = nurseExpRes.json().data.expense;
+    expect(recordedExpense.id).toBeDefined();
+    expect(recordedExpense.category).toBe("COURIER");
+    expect(recordedExpense.amountMinor).toBe(2500);
+    expect(recordedExpense.status).toBe("RECORDED");
+    expect(recordedExpense.actorRole).toBe("NURSE");
+
+    // 2. Nurse can list expenses
+    const listRes = await appNurse.inject({
+      method: "GET",
+      url: "/v1/billing/expenses?date=2026-09-08",
+      headers,
+    });
+    expect(listRes.statusCode).toBe(200);
+    expect(listRes.json().data.expenses).toHaveLength(1);
+
+    // 3. Nurse CANNOT void expense (403 forbidden)
+    const nurseVoidRes = await appNurse.inject({
+      method: "POST",
+      url: `/v1/billing/expenses/${recordedExpense.id}/void`,
+      headers: writeHeaders,
+      payload: { reason: "护士尝试作废" },
+    });
+    expect(nurseVoidRes.statusCode).toBe(403);
+
+    // 4. AI cannot record or read or void
+    const aiRecordRes = await appAi.inject({
+      method: "POST",
+      url: "/v1/billing/expenses",
+      headers: writeHeaders,
+      payload: {
+        businessDate: "2026-09-08",
+        category: "UTILITIES",
+        amountMinor: 1000,
+        payee: "电力公司",
+        description: "电费",
+      },
+    });
+    expect(aiRecordRes.statusCode).toBe(403);
+
+    // 5. Doctor can void expense with reason
+    const doctorVoidRes = await appDoctor.inject({
+      method: "POST",
+      url: `/v1/billing/expenses/${recordedExpense.id}/void`,
+      headers: writeHeaders,
+      payload: { reason: "运费已由第三方承担，作废原支出" },
+    });
+    expect(doctorVoidRes.statusCode).toBe(200);
+    expect(doctorVoidRes.json().data.expense.status).toBe("VOIDED");
+    expect(doctorVoidRes.json().data.expense.voidReason).toBe(
+      "运费已由第三方承担，作废原支出",
+    );
+
+    // 6. Audit checks: BILLING_EXPENSE_RECORD, BILLING_EXPENSE_READ, BILLING_EXPENSE_VOID
+    expect(
+      audit.records.some(
+        (r) =>
+          r.action === "BILLING_EXPENSE_RECORD" && r.outcome === "SUCCEEDED",
+      ),
+    ).toBe(true);
+    expect(
+      audit.records.some(
+        (r) => r.action === "BILLING_EXPENSE_READ" && r.outcome === "SUCCEEDED",
+      ),
+    ).toBe(true);
+    expect(
+      audit.records.some(
+        (r) => r.action === "BILLING_EXPENSE_VOID" && r.outcome === "SUCCEEDED",
+      ),
+    ).toBe(true);
+  });
+
+  it("fails closed with 503 if audit fails during expense recording", async () => {
+    const provider = new InMemoryBillingProvider(
+      new InMemoryErpNextPriceReader(),
+    );
+    const brokenAudit = {
+      append: vi.fn().mockRejectedValue(new Error("Audit DB down")),
+    };
+    const app = buildApp({
+      billingProvider: provider,
+      billingAuditRepository: brokenAudit,
+      principalResolver: doctor,
+    });
+    apps.push(app);
+
+    const res = await app.inject({
+      method: "POST",
+      url: "/v1/billing/expenses",
+      headers: writeHeaders,
+      payload: {
+        businessDate: "2026-09-08",
+        category: "MEDICAL_SUPPLIES",
+        amountMinor: 3000,
+        currency: "CNY",
+        paymentMethod: "CASH",
+        payee: "医疗器械店",
+        description: "压舌板采购",
+      },
+    });
+    expect(res.statusCode).toBe(503);
+    expect(res.json().error.code).toBe("BILLING_AUDIT_FAILED");
+  });
+
+  it("reports an unknown outcome when terminal audit fails after a write", async () => {
+    const provider = new InMemoryBillingProvider(
+      new InMemoryErpNextPriceReader(),
+    );
+    const audit = {
+      append: vi
+        .fn()
+        .mockResolvedValueOnce(undefined)
+        .mockRejectedValueOnce(new Error("terminal audit down")),
+    };
+    const app = buildApp({
+      billingProvider: provider,
+      billingAuditRepository: audit,
+      principalResolver: doctor,
+    });
+    apps.push(app);
+
+    const res = await app.inject({
+      method: "POST",
+      url: "/v1/billing/expenses",
+      headers: writeHeaders,
+      payload: {
+        businessDate: "2026-09-08",
+        category: "MEDICAL_SUPPLIES",
+        amountMinor: 3000,
+        currency: "CNY",
+        paymentMethod: "CASH",
+        payee: "测试供应商",
+        description: "测试用品",
+      },
+    });
+    expect(res.statusCode).toBe(503);
+    expect(res.json().error.code).toBe("BILLING_WRITE_OUTCOME_UNKNOWN");
+    expect(
+      await provider.listExpenses(
+        { tenantId: "tenant-a", clinicId: "clinic-a" },
+        {},
+      ),
+    ).toHaveLength(1);
+    expect(audit.append).toHaveBeenCalledTimes(2);
+  });
+
+  it("maps ErpNextBillingWriteError to 503 with the original writer code", async () => {
+    // VR-029303 修复 #3：写入器错误必须透出原始 code（而非 INTERNAL_ERROR），
+    // 审计 FAILED 记录也应携带原始 code。
+    const provider = providerSpy();
+    provider.recordExpense.mockRejectedValue(
+      new ErpNextBillingWriteError("ERPNEXT_BILLING_WRITE_UNAVAILABLE", false),
+    );
+    const audit = new InMemoryBillingAuditRepository();
+    const app = buildApp({
+      billingProvider: provider,
+      billingAuditRepository: audit,
+      principalResolver: doctor,
+    });
+    apps.push(app);
+
+    const res = await app.inject({
+      method: "POST",
+      url: "/v1/billing/expenses",
+      headers: writeHeaders,
+      payload: {
+        businessDate: "2026-09-08",
+        category: "MEDICAL_SUPPLIES",
+        amountMinor: 3000,
+        currency: "CNY",
+        paymentMethod: "CASH",
+        payee: "医疗器械店",
+        description: "压舌板采购",
+      },
+    });
+    expect(res.statusCode).toBe(503);
+    expect(res.json().error.code).toBe("ERPNEXT_BILLING_WRITE_UNAVAILABLE");
+    expect(res.json().error.retryable).toBe(false);
+  });
+
+  it("audits the read-only expense reconciliation query", async () => {
+    // VR-029303 修复 #6：只读核对查询按 BILLING_EXPENSE_READ 审计，不产生写入。
+    const provider = providerSpy();
+    provider.reconcileExpenseByOperationKey.mockResolvedValue({
+      status: "NOT_FOUND",
+      clientKey: "op-key-0009",
+    });
+    const audit = new InMemoryBillingAuditRepository();
+    const app = buildApp({
+      billingProvider: provider,
+      billingAuditRepository: audit,
+      principalResolver: doctor,
+    });
+    apps.push(app);
+
+    const res = await app.inject({
+      method: "GET",
+      url: "/v1/billing/expenses/by-operation-key?key=op-key-0009",
+      headers,
+    });
+    expect(res.statusCode).toBe(200);
+    expect(res.json().data.reconciliation.status).toBe("NOT_FOUND");
+    expect(provider.reconcileExpenseByOperationKey).toHaveBeenCalledTimes(1);
   });
 });

@@ -151,6 +151,7 @@ async function withAuditedRead<T>(
   work: () => Promise<T>,
   action: TodayTaskBoardAuditAction = "TODAY_BOARD_READ",
   operationTag: string = "TODAY_BOARD_READ",
+  resultFailureCode?: (result: T) => string | undefined,
 ): Promise<T> {
   const audit = requireAudit(options);
   const base = {
@@ -166,7 +167,12 @@ async function withAuditedRead<T>(
   await appendAuditOrThrow(audit, { ...base, outcome: "ATTEMPTED" });
   try {
     const result = await work();
-    await appendAuditOrThrow(audit, { ...base, outcome: "SUCCEEDED" });
+    const failureCode = resultFailureCode?.(result);
+    await appendAuditOrThrow(audit, {
+      ...base,
+      outcome: failureCode ? "FAILED" : "SUCCEEDED",
+      ...(failureCode ? { failureCode } : {}),
+    });
     return result;
   } catch (error) {
     const failureCode =
@@ -205,15 +211,54 @@ export function registerTodayBoardRoutes(
       context,
       query.date,
       () =>
-        provider.listBoard(context, {
-          ...(query.date ? { businessDate: query.date } : {}),
-          includeFinancialReconciliation: canReadFinancialSummary,
-        }),
+        canReadFinancialSummary
+          ? withAuditedRead(
+              options,
+              request,
+              principal,
+              context,
+              query.date,
+              () =>
+                provider.listBoard(context, {
+                  ...(query.date ? { businessDate: query.date } : {}),
+                  includeFinancialReconciliation: true,
+                }),
+              "BILLING_DAILY_SUMMARY_READ",
+              "BOARD_RECONCILIATION_READ",
+              (result) =>
+                result.reconciliationHealth?.status === "UNAVAILABLE"
+                  ? "TODAY_BOARD_RECONCILIATION_UNAVAILABLE"
+                  : undefined,
+            )
+          : provider.listBoard(context, {
+              ...(query.date ? { businessDate: query.date } : {}),
+              includeFinancialReconciliation: false,
+            }),
       "TODAY_BOARD_READ",
       "TODAY_BOARD_READ",
     );
 
-    return { data: { board }, correlationId: request.id };
+    // A general work index may expose an exception/status, never ledger amounts.
+    const { reconciliationHealth, ...workIndex } = board;
+    return {
+      data: {
+        board: {
+          ...workIndex,
+          ...(reconciliationHealth
+            ? {
+                reconciliationHealth: {
+                  businessDate: reconciliationHealth.businessDate,
+                  status: reconciliationHealth.status,
+                  isBalanced: reconciliationHealth.isBalanced,
+                  unresolvedExceptionCount:
+                    reconciliationHealth.unresolvedExceptionCount,
+                },
+              }
+            : {}),
+        },
+      },
+      correlationId: request.id,
+    };
   });
 
   app.get("/v1/ops/today-board/reconciliation", async (request) => {

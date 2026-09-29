@@ -9,6 +9,7 @@ import {
 import {
   buildDispenseFefoPreview,
   dispenseUiCopy,
+  dispenseVerificationEvidenceHash,
   evaluateDispenseReadiness,
   evaluateDispenseVerification,
   fefoAllocationIdentityFromPreview,
@@ -131,6 +132,8 @@ function confirmation(
         selectedExpiryDate: "2026-12-01",
         actualBaseQuantity: "10",
         fefoAllocationIdentity: identity,
+        scannedBarcode: "SYNTH-DRUG-A",
+        barcodeScanProof: "domain-test-proof",
         ...overrides,
       },
     ],
@@ -149,6 +152,36 @@ function fefoMap(modelSnapshot = snapshot()) {
 }
 
 describe("dispense verification gate", () => {
+  it("binds the audit digest to immutable structured line evidence", () => {
+    const base = {
+      id: "verify-1",
+      encounterId: "encounter-7",
+      patientId: "patient-7",
+      prescriptionDraftId: "rx-1",
+      prescriptionVersion: 2,
+      verificationKind: "SELF_DISPENSE_VERIFIED" as const,
+      actorId: "doctor-1",
+      actorRole: "DOCTOR" as const,
+      lines: confirmation().lines,
+      payloadHash: "a".repeat(64),
+      stockPostingStatus: "NOT_POSTED" as const,
+      stockMutated: false,
+      verifiedAt: "2026-09-06T16:30:00.000Z",
+    };
+    const original = dispenseVerificationEvidenceHash(base);
+    expect(
+      dispenseVerificationEvidenceHash({
+        ...base,
+        lines: [{ ...base.lines[0]!, scannedBarcode: "OTHER" }],
+      }),
+    ).not.toBe(original);
+    expect(
+      dispenseVerificationEvidenceHash({
+        ...base,
+        stockPostingStatus: "POSTED",
+      }),
+    ).toBe(original);
+  });
   it("keeps unsigned, AI, and declined prescriptions closed", () => {
     expect(
       evaluateDispenseReadiness({ draft: signedDraft({ status: "DRAFT" }) }),
@@ -370,5 +403,171 @@ describe("dispense verification gate", () => {
         }),
       ).toMatchObject({ allowed: false, code: "FEFO_ALLOCATION_MISMATCH" });
     }
+  });
+
+  it("blocks dispense verification when barcode is mismatched or ambiguous", () => {
+    // 1. Explicit MISMATCH status
+    expect(
+      evaluateDispenseVerification({
+        draft: signedDraft(),
+        confirmation: confirmation({
+          barcodeVerificationStatus: "MISMATCH",
+        }),
+        fefoByLineId: fefoMap(),
+      }),
+    ).toMatchObject({
+      allowed: false,
+      code: "BARCODE_MISMATCH",
+      message: dispenseUiCopy.barcodeMismatch,
+    });
+
+    // 2. Explicit AMBIGUOUS status
+    expect(
+      evaluateDispenseVerification({
+        draft: signedDraft(),
+        confirmation: confirmation({
+          barcodeVerificationStatus: "AMBIGUOUS",
+        }),
+        fefoByLineId: fefoMap(),
+      }),
+    ).toMatchObject({
+      allowed: false,
+      code: "AMBIGUOUS_BARCODE",
+      message: dispenseUiCopy.barcodeAmbiguous,
+    });
+
+    // 3. Scanned barcode does not match drug identity
+    expect(
+      evaluateDispenseVerification({
+        draft: signedDraft(),
+        confirmation: confirmation({
+          scannedBarcode: "WRONG-BARCODE-999",
+        }),
+        fefoByLineId: fefoMap(),
+      }),
+    ).toMatchObject({
+      allowed: false,
+      code: "BARCODE_MISMATCH",
+      message: dispenseUiCopy.barcodeMismatch,
+    });
+
+    // 4. Correctly matched barcode succeeds
+    expect(
+      evaluateDispenseVerification({
+        draft: signedDraft(),
+        confirmation: confirmation({
+          scannedBarcode: "SYNTH-DRUG-A",
+          barcodeVerificationStatus: "MATCHED",
+        }),
+        fefoByLineId: fefoMap(),
+      }),
+    ).toMatchObject({
+      allowed: true,
+      code: "READY_TO_VERIFY",
+    });
+  });
+
+  it("blocks quarantined and recalled batches from FEFO dispensing", () => {
+    // Quarantined batch in exclusion
+    const quarantinedSnapshot = snapshot({
+      batches: [
+        {
+          batchId: "batch-quarantined",
+          batchNumber: "LOT-Q",
+          warehouseCode: "WH-A",
+          locationCode: null,
+          expiryDate: "2026-12-01",
+          qualityStatus: "QUARANTINED",
+          availableBaseQuantity: "30",
+          baseStockUnit: "片",
+        },
+      ],
+    });
+    expect(
+      evaluateDispenseVerification({
+        draft: signedDraft(),
+        confirmation: confirmation({
+          selectedBatchId: "batch-quarantined",
+        }),
+        fefoByLineId: fefoMap(quarantinedSnapshot),
+      }),
+    ).toMatchObject({
+      allowed: false,
+      code: "BATCH_QUARANTINED",
+      message: dispenseUiCopy.batchQuarantined,
+    });
+
+    // Recalled batch in exclusion
+    const recalledSnapshot = snapshot({
+      batches: [
+        {
+          batchId: "batch-recalled",
+          batchNumber: "LOT-R",
+          warehouseCode: "WH-A",
+          locationCode: null,
+          expiryDate: "2026-12-01",
+          qualityStatus: "RECALLED",
+          availableBaseQuantity: "30",
+          baseStockUnit: "片",
+        },
+      ],
+    });
+    expect(
+      evaluateDispenseVerification({
+        draft: signedDraft(),
+        confirmation: confirmation({
+          selectedBatchId: "batch-recalled",
+        }),
+        fefoByLineId: fefoMap(recalledSnapshot),
+      }),
+    ).toMatchObject({
+      allowed: false,
+      code: "BATCH_RECALLED",
+      message: dispenseUiCopy.batchRecalled,
+    });
+  });
+
+  it("blocks selecting a batch that is not the earliest FEFO recommendation", () => {
+    // Two batches: earlier batch (batch-early expires 2026-10-01) and later batch (batch-late expires 2026-12-01)
+    const multiSnapshot = snapshot({
+      batches: [
+        {
+          batchId: "batch-early",
+          batchNumber: "LOT-EARLY",
+          warehouseCode: "WH-A",
+          locationCode: null,
+          expiryDate: "2026-10-01",
+          qualityStatus: "AVAILABLE",
+          availableBaseQuantity: "30",
+          baseStockUnit: "片",
+        },
+        {
+          batchId: "batch-late",
+          batchNumber: "LOT-LATE",
+          warehouseCode: "WH-A",
+          locationCode: null,
+          expiryDate: "2026-12-01",
+          qualityStatus: "AVAILABLE",
+          availableBaseQuantity: "30",
+          baseStockUnit: "片",
+        },
+      ],
+    });
+
+    // If caller attempts to bypass FEFO and select the later batch:
+    expect(
+      evaluateDispenseVerification({
+        draft: signedDraft(),
+        confirmation: confirmation({
+          selectedBatchId: "batch-late",
+          selectedExpiryDate: "2026-12-01",
+        }),
+        fefoByLineId: fefoMap(multiSnapshot),
+      }),
+    ).toMatchObject({
+      allowed: false,
+      code: "BATCH_NOT_IN_FEFO_RECOMMENDATION",
+      message: dispenseUiCopy.batchNotRecommended,
+    });
   });
 });

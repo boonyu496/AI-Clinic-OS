@@ -22,8 +22,12 @@ const quantityDecimalSchema = z
 
 export const billingPriceSourceContractVersion =
   "aci0129-erpnext-item-price-v1" as const;
-export const billingDailyCloseContractVersion =
+export const billingDailyCloseContractVersionV1 =
   "aci0130-daily-close-v1" as const;
+export const billingDailyCloseContractVersionV2 =
+  "aci0293-daily-close-v2" as const;
+export const billingDailyCloseContractVersion =
+  billingDailyCloseContractVersionV2;
 export const openingReceivableContractVersion =
   "aci0132-opening-receivable-v1" as const;
 export const openingReceivableServiceItemId = "opening-receivable" as const;
@@ -101,6 +105,16 @@ export const billingCopy = {
   openingReceivableNotItemPrice:
     "期初应收是历史欠款导入，不是普通就诊收费，不能当作 ERP Item Price 旁路。",
   openingReceivableZero: "期初应收金额必须大于零。",
+  expenseAction: "登记日常支出",
+  voidExpenseAction: "作废支出记录",
+  expenseLabel: "日常支出",
+  netCashDrawerLabel: "钱箱现金净变动",
+  zeroExpense: "支出金额必须大于零。",
+  expensePayeeRequired: "支出收款人/经手人必须填写。",
+  expenseDescriptionRequired: "支出用途说明必须填写。",
+  expenseAlreadyVoided: "支出记录已作废，不能再次作废。",
+  voidExpenseReasonRequired: "作废支出必须填写原因，原单会保留，不会删除。",
+  aiCannotExpense: "AI 不能登记支出、作废支出或读取支出明细。",
 } as const;
 
 export class BillingRuleError extends Error {
@@ -184,6 +198,7 @@ export const billingChargeSchema = z.object({
   clinicId: entityIdSchema,
   encounterId: entityIdSchema.optional(),
   patientId: entityIdSchema.optional(),
+  creditNote: z.string().trim().min(1).max(500).optional(),
   origin: z
     .enum(["VISIT_CHARGE", "OPENING_RECEIVABLE"])
     .default("VISIT_CHARGE"),
@@ -202,7 +217,10 @@ export const billingChargeSchema = z.object({
     billingPriceSourceContractVersion,
     openingReceivableContractVersion,
   ]),
-  dailyCloseContractVersion: z.literal(billingDailyCloseContractVersion),
+  dailyCloseContractVersion: z.enum([
+    billingDailyCloseContractVersionV1,
+    billingDailyCloseContractVersionV2,
+  ]),
   providerReference: z.string().trim().min(1).max(128),
   sourceOperationId: z.string().trim().min(1).max(128),
   correlationId: z.string().trim().min(1).max(128),
@@ -218,7 +236,10 @@ export const dailySummarySchema = z.object({
   businessDate: z.string().date(),
   clinicTimezone: z.string().trim().min(1).max(64),
   currency: currencySchema,
-  dailyCloseContractVersion: z.literal(billingDailyCloseContractVersion),
+  dailyCloseContractVersion: z.enum([
+    billingDailyCloseContractVersionV1,
+    billingDailyCloseContractVersionV2,
+  ]),
   postedChargeTotalMinor: minorAmountSchema,
   postedChargeCount: z.number().int().min(0),
   voidedChargeCount: z.number().int().min(0),
@@ -226,6 +247,12 @@ export const dailySummarySchema = z.object({
   receivedTotalMinor: minorAmountSchema,
   outstandingTotalMinor: minorAmountSchema,
   refundTotalMinor: minorAmountSchema,
+  expenseTotalMinor: minorAmountSchema.default(0),
+  netCashDrawerMinor: z.number().int().safe().default(0),
+  // 维度二（收付实现制 / 资金自然日口径，由 ERP writer 按 posting_date 聚合）
+  cashReceivedMinor: minorAmountSchema.default(0),
+  cashRefundMinor: minorAmountSchema.default(0),
+  cashExpenseMinor: minorAmountSchema.default(0),
   varianceMinor: z.number().int().safe(),
   varianceAdjusted: z.literal(false),
   byPaymentMethod: z.array(
@@ -233,6 +260,7 @@ export const dailySummarySchema = z.object({
       method: billingPaymentMethodSchema,
       receivedMinor: minorAmountSchema,
       refundMinor: minorAmountSchema,
+      expenseMinor: minorAmountSchema.default(0),
       netMinor: z.number().int().safe(),
     }),
   ),
@@ -244,6 +272,15 @@ export const dailySummarySchema = z.object({
       postedChargeCount: z.number().int().min(0),
     }),
   ),
+  byExpenseCategory: z
+    .array(
+      z.object({
+        category: z.string().trim().min(1).max(64),
+        totalMinor: minorAmountSchema,
+        count: z.number().int().min(0),
+      }),
+    )
+    .default([]),
 });
 
 export function summarizeEncounterBilling(
@@ -296,6 +333,8 @@ export const serviceItemSearchSchema = z.object({
 
 export const billingChargeCreateSchema = z.strictObject({
   encounterId: entityIdSchema.optional(),
+  patientId: entityIdSchema.optional(),
+  creditNote: z.string().trim().min(1).max(500).optional(),
   businessDate: z.string().date(),
   currency: currencySchema,
   lines: z
@@ -306,6 +345,72 @@ export const billingChargeCreateSchema = z.strictObject({
       }),
     )
     .min(1),
+});
+
+export const billingExpenseCategories = [
+  "OFFICE_SUPPLIES",
+  "UTILITIES",
+  "COURIER",
+  "MEDICAL_SUPPLIES",
+  "MISCELLANEOUS",
+] as const;
+export const billingExpenseCategorySchema = z.enum(billingExpenseCategories);
+
+export const billingExpenseStatuses = ["RECORDED", "VOIDED"] as const;
+export const billingExpenseStatusSchema = z.enum(billingExpenseStatuses);
+
+export const billingExpenseSchema = z.object({
+  id: entityIdSchema,
+  tenantId: entityIdSchema,
+  clinicId: entityIdSchema,
+  businessDate: z.string().date(),
+  category: billingExpenseCategorySchema,
+  amountMinor: z.number().int().safe().min(1),
+  currency: currencySchema,
+  paymentMethod: billingPaymentMethodSchema,
+  payee: z.string().trim().min(1).max(120),
+  description: z.string().trim().min(1).max(500),
+  status: billingExpenseStatusSchema,
+  recordedAt: z.string().datetime(),
+  actorId: z.string().trim().min(1).max(64),
+  actorRole: z.string().trim().min(1).max(64),
+  sourceOperationId: z.string().trim().min(1).max(128),
+  correlationId: z.string().trim().min(1).max(128),
+  externalChannel: z.string().trim().min(1).max(64).optional(),
+  externalReference: z.string().trim().min(1).max(128).optional(),
+  voidReason: z.string().trim().min(1).max(500).optional(),
+  voidedAt: z.string().datetime().optional(),
+});
+
+export const billingExpenseCreateSchema = z
+  .object({
+    businessDate: z.string().date(),
+    category: billingExpenseCategorySchema,
+    amountMinor: z.number().int().safe().min(1),
+    currency: currencySchema.default("CNY"),
+    paymentMethod: billingPaymentMethodSchema.default("CASH"),
+    payee: z.string().trim().min(1).max(120),
+    description: z.string().trim().min(1).max(500),
+    externalChannel: z.string().trim().min(1).max(64).optional(),
+    externalReference: z.string().trim().min(1).max(128).optional(),
+  })
+  .superRefine((value, context) => {
+    if (value.paymentMethod === "EXTERNAL_CONFIRMED") {
+      if (!value.externalChannel || !value.externalReference) {
+        context.addIssue({
+          code: "custom",
+          message: billingCopy.externalReferenceRequired,
+        });
+      }
+    }
+  });
+
+export const billingExpenseVoidSchema = z.object({
+  reason: z.string().trim().min(1).max(500),
+});
+
+export const billingExpenseQuerySchema = z.object({
+  date: z.string().date().optional(),
 });
 
 export const billingOpeningReceivableImportSchema = z.strictObject({
@@ -391,6 +496,16 @@ export type BillingRefundCreateInput = z.infer<
   typeof billingRefundCreateSchema
 >;
 export type DailySummaryQuery = z.infer<typeof dailySummaryQuerySchema>;
+export type BillingExpenseCategory = z.infer<
+  typeof billingExpenseCategorySchema
+>;
+export type BillingExpenseStatus = z.infer<typeof billingExpenseStatusSchema>;
+export type BillingExpense = z.infer<typeof billingExpenseSchema>;
+export type BillingExpenseCreateInput = z.infer<
+  typeof billingExpenseCreateSchema
+>;
+export type BillingExpenseVoidInput = z.infer<typeof billingExpenseVoidSchema>;
+export type BillingExpenseQuery = z.infer<typeof billingExpenseQuerySchema>;
 
 export function toBillableServiceItem(
   price: ErpItemPriceSnapshot,
@@ -587,6 +702,12 @@ export function assembleDraftCharge(input: {
     tenantId: input.tenantId,
     clinicId: input.clinicId,
     ...(input.encounterId ? { encounterId: input.encounterId } : {}),
+    ...(input.createInput.patientId
+      ? { patientId: input.createInput.patientId }
+      : {}),
+    ...(input.createInput.creditNote
+      ? { creditNote: input.createInput.creditNote }
+      : {}),
     origin: "VISIT_CHARGE",
     status: "DRAFT",
     currency: input.currency,
@@ -830,12 +951,103 @@ export function voidChargeRecord(
   });
 }
 
+export function assembleExpense(input: {
+  expenseId: string;
+  tenantId: string;
+  clinicId: string;
+  createInput: BillingExpenseCreateInput;
+  actorId: string;
+  actorRole: string;
+  sourceOperationId: string;
+  correlationId: string;
+  recordedAt?: string;
+}): BillingExpense {
+  if (input.createInput.amountMinor <= 0) {
+    throw new BillingRuleError(
+      "BILLING_ZERO_EXPENSE",
+      billingCopy.zeroExpense,
+      400,
+    );
+  }
+  return billingExpenseSchema.parse({
+    id: input.expenseId,
+    tenantId: input.tenantId,
+    clinicId: input.clinicId,
+    businessDate: input.createInput.businessDate,
+    category: input.createInput.category,
+    amountMinor: input.createInput.amountMinor,
+    currency: input.createInput.currency,
+    paymentMethod: input.createInput.paymentMethod,
+    payee: input.createInput.payee,
+    description: input.createInput.description,
+    status: "RECORDED",
+    recordedAt: input.recordedAt ?? new Date().toISOString(),
+    actorId: input.actorId,
+    actorRole: input.actorRole,
+    sourceOperationId: input.sourceOperationId,
+    correlationId: input.correlationId,
+    ...(input.createInput.externalChannel
+      ? { externalChannel: input.createInput.externalChannel }
+      : {}),
+    ...(input.createInput.externalReference
+      ? { externalReference: input.createInput.externalReference }
+      : {}),
+  });
+}
+
+export function voidExpenseRecord(
+  expense: BillingExpense,
+  input: BillingExpenseVoidInput,
+  voidedAt: string,
+): BillingExpense {
+  if (expense.status === "VOIDED") {
+    throw new BillingRuleError(
+      "EXPENSE_ALREADY_VOIDED",
+      billingCopy.expenseAlreadyVoided,
+    );
+  }
+  if (!input.reason.trim()) {
+    throw new BillingRuleError(
+      "VOID_EXPENSE_REASON_REQUIRED",
+      billingCopy.voidExpenseReasonRequired,
+      400,
+    );
+  }
+  return billingExpenseSchema.parse({
+    ...expense,
+    status: "VOIDED",
+    voidReason: input.reason,
+    voidedAt,
+  });
+}
+
+export function toClinicDate(
+  isoTimestamp: string,
+  timezone: string = billingClinicTimezone,
+): string {
+  try {
+    const d = new Date(isoTimestamp);
+    if (Number.isNaN(d.getTime())) return isoTimestamp.slice(0, 10);
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: timezone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(d);
+  } catch {
+    return isoTimestamp.slice(0, 10);
+  }
+}
+
 export function aggregateDailySummary(input: {
   businessDate: string;
   clinicTimezone: string;
   currency: string;
   charges: readonly BillingCharge[];
+  expenses?: readonly BillingExpense[];
 }): DailySummary {
+  // 维度一：收费单业务发生维度（Accrual Charge Horizon，应收债权与开单结算视图）
+  // 严格按 charge.businessDate === input.businessDate 进行单据全生命周期统计
   const scoped = input.charges.filter(
     (charge) => charge.businessDate === input.businessDate,
   );
@@ -855,6 +1067,7 @@ export function aggregateDailySummary(input: {
   );
   const varianceMinor =
     postedChargeTotalMinor - receivedTotalMinor - outstandingTotalMinor;
+
   const byServiceItem = posted.reduce<
     Array<{
       serviceItemId: string;
@@ -881,28 +1094,77 @@ export function aggregateDailySummary(input: {
     }
     return rows;
   }, []);
+
+  // 维度二：钱箱资金流水维度（Cash Flow Event Horizon，打烊现金盘点与钱箱交接视图）
+  // 统计在 input.businessDate 自然日（在 input.clinicTimezone 时区下）实际发生的所有收、退、支流动
+  const paymentsOnDate = input.charges.flatMap((charge) =>
+    charge.payments.filter(
+      (payment) =>
+        toClinicDate(payment.receivedAt, input.clinicTimezone) ===
+        input.businessDate,
+    ),
+  );
+
+  const refundsOnDate = input.charges.flatMap((charge) =>
+    charge.refunds.filter(
+      (refund) =>
+        toClinicDate(refund.refundedAt, input.clinicTimezone) ===
+        input.businessDate,
+    ),
+  );
+
+  const expensesOnDate = (input.expenses ?? []).filter(
+    (expense) =>
+      expense.status === "RECORDED" &&
+      toClinicDate(expense.recordedAt, input.clinicTimezone) ===
+        input.businessDate,
+  );
+
+  const expenseTotalMinor = sumMinor(
+    expensesOnDate.map((expense) => expense.amountMinor),
+  );
+
   const byPaymentMethod = billingPaymentMethods.map((method) => {
     const receivedMinor = sumMinor(
-      posted.flatMap((charge) =>
-        charge.payments
-          .filter((payment) => payment.method === method)
-          .map((payment) => payment.amountMinor),
-      ),
+      paymentsOnDate
+        .filter((payment) => payment.method === method)
+        .map((payment) => payment.amountMinor),
     );
     const refundMinor = sumMinor(
-      scoped.flatMap((charge) =>
-        charge.refunds
-          .filter((refund) => refund.method === method)
-          .map((refund) => refund.amountMinor),
-      ),
+      refundsOnDate
+        .filter((refund) => refund.method === method)
+        .map((refund) => refund.amountMinor),
+    );
+    const expenseMinor = sumMinor(
+      expensesOnDate
+        .filter((expense) => expense.paymentMethod === method)
+        .map((expense) => expense.amountMinor),
     );
     return {
       method,
       receivedMinor,
       refundMinor,
-      netMinor: receivedMinor - refundMinor,
+      expenseMinor,
+      netMinor: receivedMinor - refundMinor - expenseMinor,
     };
   });
+
+  const cashMethodRow = byPaymentMethod.find((row) => row.method === "CASH");
+  const netCashDrawerMinor = cashMethodRow
+    ? cashMethodRow.receivedMinor -
+      cashMethodRow.refundMinor -
+      cashMethodRow.expenseMinor
+    : 0;
+
+  const byExpenseCategory = billingExpenseCategories.map((category) => {
+    const matching = expensesOnDate.filter((e) => e.category === category);
+    return {
+      category,
+      totalMinor: sumMinor(matching.map((e) => e.amountMinor)),
+      count: matching.length,
+    };
+  });
+
   return dailySummarySchema.parse({
     businessDate: input.businessDate,
     clinicTimezone: input.clinicTimezone,
@@ -917,10 +1179,13 @@ export function aggregateDailySummary(input: {
     receivedTotalMinor,
     outstandingTotalMinor,
     refundTotalMinor,
+    expenseTotalMinor,
+    netCashDrawerMinor,
     varianceMinor,
     varianceAdjusted: false,
     byPaymentMethod,
     byServiceItem,
+    byExpenseCategory,
   });
 }
 

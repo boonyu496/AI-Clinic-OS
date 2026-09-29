@@ -438,8 +438,7 @@ export interface BillingDailySummary {
   }>;
   byExpenseCategory?: Array<{
     category: BillingExpenseCategory;
-    categoryNameZh: string;
-    amountMinor: number;
+    totalMinor: number;
     count: number;
   }>;
 }
@@ -1160,6 +1159,32 @@ export async function getBillingExpenses(params?: {
     `/v1/billing/expenses${qs ? `?${qs}` : ""}`,
   );
   return response.data.expenses;
+}
+
+export type BillingExpenseReconciliationStatus =
+  "RECORDED" | "ERP_POSTED" | "ERP_OUTCOME_UNKNOWN" | "NOT_FOUND";
+
+export interface BillingExpenseReconciliation {
+  status: BillingExpenseReconciliationStatus;
+  expense?: BillingExpense;
+  writerKey?: string;
+  clientKey?: string;
+  erpDocumentId?: string;
+}
+
+/**
+ * 按原客户端幂等键只读核对支出写入状态（VR-029303 修复 #6）。
+ * 纯只读；NOT_FOUND 不代表"未写入"，仅表示无从核实。
+ */
+export async function reconcileBillingExpenseByKey(
+  operationKey: string,
+): Promise<BillingExpenseReconciliation> {
+  const response = await apiRequest<{
+    data: { reconciliation: BillingExpenseReconciliation };
+  }>(
+    `/v1/billing/expenses/by-operation-key?key=${encodeURIComponent(operationKey)}`,
+  );
+  return response.data.reconciliation;
 }
 
 export async function voidBillingExpense(
@@ -2858,7 +2883,8 @@ export interface DispenseLineConfirmation {
   selectedExpiryDate: string;
   actualBaseQuantity: string;
   fefoAllocationIdentity: FefoAllocationIdentity;
-  scannedBarcode?: string;
+  scannedBarcode: string;
+  barcodeScanProof: string;
   barcodeVerificationStatus?:
     "MATCHED" | "MISMATCH" | "AMBIGUOUS" | "NOT_SCANNED";
   barcodeVerifiedAt?: string;
@@ -2869,6 +2895,7 @@ export async function scanDispenseBarcode(
   input: { rawBarcode: string; lineId?: string },
 ): Promise<{
   scannedBarcode: string;
+  scanProof: string;
   outcome: "MATCHED" | "MISMATCH" | "AMBIGUOUS" | "UNRECOGNIZED";
   lineId?: string;
   drugCode?: string;
@@ -2883,6 +2910,7 @@ export async function scanDispenseBarcode(
   const response = await apiRequest<{
     data: {
       scannedBarcode: string;
+      scanProof: string;
       outcome: "MATCHED" | "MISMATCH" | "AMBIGUOUS" | "UNRECOGNIZED";
       lineId?: string;
       drugCode?: string;
@@ -2925,8 +2953,12 @@ export interface DispenseVerification {
   verifiedAt: string;
 }
 
-export async function getDispenseVerification(encounterId: string): Promise<{
+export async function getDispenseVerification(
+  encounterId: string,
+  operationKey?: string,
+): Promise<{
   verification: DispenseVerification | null;
+  operationReconciliationStatus?: "CONFIRMED" | "UNRESOLVED";
   uiCopy: PrescriptionUiCopy;
   gate: { allowed: boolean; code: string; message: string };
   fefoPreview?: DispenseFefoPreview;
@@ -2934,11 +2966,17 @@ export async function getDispenseVerification(encounterId: string): Promise<{
   const response = await apiRequest<{
     data: {
       verification: DispenseVerification | null;
+      operationReconciliationStatus?: "CONFIRMED" | "UNRESOLVED";
       uiCopy: PrescriptionUiCopy;
       gate: { allowed: boolean; code: string; message: string };
       fefoPreview?: DispenseFefoPreview;
     };
-  }>(`/v1/encounters/${encodeURIComponent(encounterId)}/dispense-verification`);
+  }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/dispense-verification`,
+    {
+      ...(operationKey ? { headers: { "Idempotency-Key": operationKey } } : {}),
+    },
+  );
   return response.data;
 }
 

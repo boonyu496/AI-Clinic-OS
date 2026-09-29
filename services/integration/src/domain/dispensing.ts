@@ -87,6 +87,8 @@ export const dispenseUiCopy = {
   aiCannotDispense: "AI 不能发药。",
   stockDeferred:
     "核验已完成。确认库存扣减才会写入 ERP 库存事务；核验本身不改库存余额。",
+  barcodeMismatch: "扫码条形码与处方明细药品不一致，禁止发药。",
+  barcodeAmbiguous: "扫码条形码匹配到多个候选药品，存在歧义，禁止发药。",
 } as const;
 
 export const fefoAllocationIdentitySchema = z.strictObject({
@@ -112,6 +114,17 @@ export type FefoAllocationIdentity = z.infer<
   typeof fefoAllocationIdentitySchema
 >;
 
+export const barcodeVerificationStatusEnum = z.enum([
+  "MATCHED",
+  "MISMATCH",
+  "AMBIGUOUS",
+  "NOT_SCANNED",
+]);
+
+export type BarcodeVerificationStatus = z.infer<
+  typeof barcodeVerificationStatusEnum
+>;
+
 export const dispenseLineConfirmationSchema = z.strictObject({
   lineId: z.string().min(1).max(64),
   drugCode: z.string().min(1).max(64),
@@ -126,6 +139,10 @@ export const dispenseLineConfirmationSchema = z.strictObject({
   selectedExpiryDate: isoDate,
   actualBaseQuantity: positiveInventoryDecimalStringSchema,
   fefoAllocationIdentity: fefoAllocationIdentitySchema,
+  scannedBarcode: z.string().trim().min(1).max(128),
+  barcodeScanProof: z.string().min(1).max(160),
+  barcodeVerificationStatus: barcodeVerificationStatusEnum.optional(),
+  barcodeVerifiedAt: z.string().datetime({ offset: true }).optional(),
 });
 
 export type DispenseLineConfirmation = z.infer<
@@ -150,6 +167,8 @@ export type DispenseDenyCode =
   | "MISSING_SECOND_VERIFICATION"
   | "PATIENT_MISMATCH"
   | "LINE_IDENTITY_MISMATCH"
+  | "BARCODE_MISMATCH"
+  | "AMBIGUOUS_BARCODE"
   | "BATCH_EXPIRED"
   | "BATCH_QUARANTINED"
   | "BATCH_RECALLED"
@@ -202,6 +221,28 @@ export function dispenseVerificationKindForRole(
 
 export function dispensePayloadHash(input: DispenseVerificationInput): string {
   return createHash("sha256").update(JSON.stringify(input)).digest("hex");
+}
+
+export function dispenseVerificationEvidenceHash(
+  record: DispenseVerificationRecord,
+): string {
+  return createHash("sha256")
+    .update(
+      JSON.stringify({
+        id: record.id,
+        encounterId: record.encounterId,
+        patientId: record.patientId,
+        prescriptionDraftId: record.prescriptionDraftId,
+        prescriptionVersion: record.prescriptionVersion,
+        verificationKind: record.verificationKind,
+        actorId: record.actorId,
+        actorRole: record.actorRole,
+        lines: record.lines,
+        payloadHash: record.payloadHash,
+        verifiedAt: record.verifiedAt,
+      }),
+    )
+    .digest("hex");
 }
 
 export function evaluateDispenseReadiness(input: {
@@ -324,6 +365,36 @@ export function evaluateDispenseLineAgainstFefo(input: {
       message: dispenseUiCopy.quantityMismatch,
     };
   }
+  if (input.confirmation.barcodeVerificationStatus === "MISMATCH") {
+    return {
+      allowed: false,
+      code: "BARCODE_MISMATCH",
+      status: "NOT_READY",
+      message: dispenseUiCopy.barcodeMismatch,
+    };
+  }
+  if (input.confirmation.barcodeVerificationStatus === "AMBIGUOUS") {
+    return {
+      allowed: false,
+      code: "AMBIGUOUS_BARCODE",
+      status: "NOT_READY",
+      message: dispenseUiCopy.barcodeAmbiguous,
+    };
+  }
+  if (
+    !barcodeMatchesLine(
+      input.confirmation.scannedBarcode,
+      input.signedLine,
+      input.confirmation.erpItemCode,
+    )
+  ) {
+    return {
+      allowed: false,
+      code: "BARCODE_MISMATCH",
+      status: "NOT_READY",
+      message: dispenseUiCopy.barcodeMismatch,
+    };
+  }
   if (input.fefo.conversion.outcome !== "CONVERTED") {
     return {
       allowed: false,
@@ -410,6 +481,18 @@ export function evaluateDispenseLineAgainstFefo(input: {
     confirmation: input.confirmation,
     fefo: input.fefo,
   });
+}
+
+export function barcodeMatchesLine(
+  barcode: string,
+  line: Pick<PrescriptionLineInput, "drugCode" | "catalogItemId">,
+  erpItemCode: string,
+): boolean {
+  return (
+    barcode === line.drugCode ||
+    barcode === line.catalogItemId ||
+    barcode === erpItemCode
+  );
 }
 
 export function fefoAllocationIdentityFromPreview(
@@ -634,6 +717,24 @@ export function evaluateDispenseVerification(input: {
         code: "LINE_IDENTITY_MISMATCH",
         status: "NOT_READY",
         message: dispenseUiCopy.lineMismatch,
+      };
+    }
+    const barcodeCandidates = input.draft.lines.filter((line) => {
+      const submitted = input.confirmation?.lines.find(
+        (item) => item.lineId === line.lineId,
+      );
+      return barcodeMatchesLine(
+        confirmation.scannedBarcode,
+        line,
+        submitted?.erpItemCode ?? "",
+      );
+    });
+    if (barcodeCandidates.length > 1) {
+      return {
+        allowed: false,
+        code: "AMBIGUOUS_BARCODE",
+        status: "NOT_READY",
+        message: dispenseUiCopy.barcodeAmbiguous,
       };
     }
     const fefo = input.fefoByLineId?.get(confirmation.lineId);

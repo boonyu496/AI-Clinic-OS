@@ -176,6 +176,8 @@ export interface MedicationDispenseSyncInput {
 
 export interface MedicationDispenseQueryInput {
   context: RequestContext;
+  encounterId: string;
+  patientId: string;
   sourceEventId: string;
   idempotencyReference: string;
 }

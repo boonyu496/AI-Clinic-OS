@@ -1,0 +1,94 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0292a001-2026-4292-a292-000000000001",
+  "work_item_id": "ACI-0292",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "dispense-pharmacy",
+  "correlation_id": "0292a001-2026-4292-a292-000000000002",
+  "causation_id": "0292a001-2026-4292-a292-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-04-B DISP-FEFO-01 implementation"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner G0-02 policy ruling on dispense verification and FEFO batching"
+    },
+    {
+      "kind": "approval",
+      "uri": "repo://.agents/work-items/approvals/ACI-0291-owner-final-acceptance.json",
+      "integrity_sha256": "8051d5e6d8221ca3de13113e8962521a6d2c2b89cc164c1e90f6d47b0243ad8b",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner final acceptance of G1-04-C STOCK-POST-01 unlocking G1-04-B"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0292-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review"
+        ]
+      }
+    ]
+  },
+  "objective": "实施 G1-04-B（DISP-FEFO-01）：发药核验、扫码复核与 FEFO 批次效期匹配。提供调剂发药二次核对机制，支持 SOLO 医生与 MICRO 护士角色留痕；支持药品条码扫码匹配与不匹配硬阻断；出库批次严格遵循 FEFO 批次效期推荐，过期与隔离批次坚决阻断；衔接已签署处方与库存过账事务，覆盖账本条目 SCOPE-DISP-01、SCOPE-DISP-02。",
+  "non_goals": [
+    "不连接真实患者数据（PHI）",
+    "不侵入真实生产 ERP 数据库或切流",
+    "不跳过扫码复核或允许未核验发药",
+    "不直接解除 GO_LIVE_WITHHELD 或 GL-OBS-5DAY",
+    "实施者不得自我最终验收"
+  ],
+  "inputs": [
+    {
+      "name": "signed_prescriptions_and_items",
+      "description": "G1-04-A 已签署处方明细及用药指导信息"
+    },
+    {
+      "name": "fefo_batch_inventory_and_barcodes",
+      "description": "G1-04-C ERPNext 药品物料映射、FEFO 批次效期快照及条形码档案"
+    }
+  ],
+  "expected_outputs": [
+    {
+      "name": "dispense_verification_records",
+      "description": "调剂发药二次核对记录、扫码核验记录与发药核验证凭"
+    },
+    {
+      "name": "fefo_matched_allocation_records",
+      "description": "遵循 FEFO 规则的批次分配明细与过期/隔离阻断日志"
+    }
+  ],
+  "fallback": {
+    "safe_default": "STOP_NO_WRITE",
+    "strategy": "FAIL_CLOSED_ON_AMBIGUITY"
+  },
+  "integrity_sha256": "2cc8cce0725230f27f7138540f8659bb5adbffa43be8af7ad3451ce80ca5f32c"
+}

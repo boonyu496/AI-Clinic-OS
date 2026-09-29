@@ -5,6 +5,7 @@ import type { AuthenticatedPrincipal } from "../domain/authorization.js";
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
 import type { EncounterNoteRepository } from "../ports/encounter-note-repository.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
+import { todayBoardRouteFixture } from "../testing/today-board-route-fixture.js";
 import type {
   ClinicalRecordAuditInput,
   ClinicalRecordAuditRepository,
@@ -510,6 +511,7 @@ function formalApp(
   audit?: ClinicalRecordAuditRepository,
   resolver: PrincipalResolver = doctor,
   clinicalGateway: ClinicalGateway = gateway(),
+  overrides: Parameters<typeof buildApp>[0] = {},
 ) {
   const app = buildApp({
     clinicalGateway,
@@ -517,6 +519,7 @@ function formalApp(
     ...(audit ? { clinicalRecordAuditRepository: audit } : {}),
     ...(audit ? { clinicalAuditOperationKey: AUDIT_OPERATION_KEY } : {}),
     principalResolver: resolver,
+    ...overrides,
   });
   apps.push(app);
   return { app, clinicalGateway };
@@ -541,6 +544,57 @@ const nurse: PrincipalResolver = {
 };
 
 describe("clinical note confirmation/correction API (ACI-0115)", () => {
+  it("projects draft and explicit confirmation through the note API into the board", async () => {
+    const board = todayBoardRouteFixture(new Date("2026-09-29T10:00:00.000Z"));
+    const { app } = formalApp(
+      formalRepository(),
+      auditRepository(),
+      doctor,
+      gateway(),
+      board.options,
+    );
+    const saved = await app.inject({
+      method: "PUT",
+      url: "/v1/encounters/encounter-7/note-draft",
+      headers,
+      payload: { subjective: "测试记录" },
+    });
+    expect(saved.statusCode).toBe(200);
+    expect((await board.counts(app, "2026-09-29")).noteUnsigned).toBe(1);
+
+    const confirmed = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/note-confirm",
+      headers: { ...headers, "idempotency-key": "note-confirm-board-1" },
+      payload: {},
+    });
+    expect(confirmed.statusCode).toBe(200);
+    expect((await board.counts(app, "2026-09-29")).noteUnsigned).toBe(0);
+  });
+  it("keeps manual note saving available when its board projection fails", async () => {
+    const board = todayBoardRouteFixture(new Date("2026-09-29T10:00:00.000Z"));
+    const noteRepository = formalRepository();
+    const saveDraft = vi.fn().mockImplementation(noteRepository.saveDraft);
+    board.repository.upsert = vi
+      .fn()
+      .mockRejectedValue(new Error("projection unavailable"));
+    const { app } = formalApp(
+      { ...noteRepository, saveDraft },
+      auditRepository(),
+      doctor,
+      gateway(),
+      board.options,
+    );
+    const saved = await app.inject({
+      method: "PUT",
+      url: "/v1/encounters/encounter-7/note-draft",
+      headers,
+      payload: { subjective: "手工记录" },
+    });
+    expect(saved.statusCode).toBe(200);
+    expect(saveDraft).toHaveBeenCalledOnce();
+    expect((await board.counts(app, "2026-09-29")).noteUnsigned).toBe(0);
+  });
   it("fails before the local commit when formal-note synchronization is unavailable", async () => {
     const encounterNoteRepository = formalRepository();
     const clinicalGateway = gateway();

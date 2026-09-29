@@ -1,6 +1,7 @@
 import type { BillingProvider } from "../../ports/billing-provider.js";
 import type { TodayBoardReconciliationGateway } from "../../ports/today-task-board-provider.js";
 import type { RequestContext } from "../../domain/patient.js";
+import { billingDailyCloseContractVersionV2 } from "../../domain/billing.js";
 
 export class BillingProviderReconciliationGateway implements TodayBoardReconciliationGateway {
   constructor(private readonly billingProvider: BillingProvider) {}
@@ -22,15 +23,27 @@ export class BillingProviderReconciliationGateway implements TodayBoardReconcili
       summary.postedChargeTotalMinor -
       summary.receivedTotalMinor -
       summary.outstandingTotalMinor;
-    const netCashDrawerMinor =
-      typeof (summary as { netCashDrawerMinor?: unknown })
-        .netCashDrawerMinor === "number"
-        ? (summary as { netCashDrawerMinor: number }).netCashDrawerMinor
-        : 0;
+    if (
+      summary.dailyCloseContractVersion !==
+        billingDailyCloseContractVersionV2 ||
+      summary.businessDate !== businessDate ||
+      !Number.isSafeInteger(summary.netCashDrawerMinor) ||
+      !Number.isSafeInteger(summary.cashReceivedMinor) ||
+      !Number.isSafeInteger(summary.cashRefundMinor) ||
+      !Number.isSafeInteger(summary.cashExpenseMinor) ||
+      !Number.isSafeInteger(summary.postedChargeCount) ||
+      !Number.isSafeInteger(varianceMinor) ||
+      summary.netCashDrawerMinor !==
+        summary.cashReceivedMinor -
+          summary.cashRefundMinor -
+          summary.cashExpenseMinor
+    ) {
+      throw new Error("Daily close summary is incomplete");
+    }
     return {
       varianceMinor,
       postedChargeCount: summary.postedChargeCount,
-      netCashDrawerMinor,
+      netCashDrawerMinor: summary.netCashDrawerMinor,
     };
   }
 }

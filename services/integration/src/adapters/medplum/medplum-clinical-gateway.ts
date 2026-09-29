@@ -2539,15 +2539,30 @@ export class MedplumClinicalGateway
         _tag: `${SCOPE_TAG_SYSTEM}|${scope}`,
         _count: 50,
       });
-      const replayed = existing.find((item) =>
+      const tagged = existing.filter((item) =>
         item.meta?.tag?.some(
           (tag) =>
             tag.system === REQUEST_TAG_SYSTEM &&
             tag.code === input.idempotencyReference,
         ),
       );
-      if (replayed) {
-        return { medicationDispenseId: replayed.id };
+      if (
+        tagged.length > 1 ||
+        tagged.some(
+          (item) =>
+            item.subject?.reference !== `Patient/${input.patientId}` ||
+            item.context?.reference !== `Encounter/${input.encounterId}`,
+        )
+      ) {
+        throw new AppError(
+          409,
+          "MEDICATION_DISPENSE_IDEMPOTENCY_CONFLICT",
+          "临床发药原操作键对应不同就诊或多条记录，必须人工对账。",
+          false,
+        );
+      }
+      if (tagged[0]) {
+        return { medicationDispenseId: tagged[0].id };
       }
 
       const firstLine = input.lines?.[0];
@@ -2620,17 +2635,29 @@ export class MedplumClinicalGateway
         );
       }
       const existing = await searchFn({
+        subject: `Patient/${input.patientId}`,
         _tag: `${SCOPE_TAG_SYSTEM}|${scope}`,
         _count: 50,
       });
-      const found = existing.find((item) =>
-        item.meta?.tag?.some(
-          (tag) =>
-            tag.system === REQUEST_TAG_SYSTEM &&
-            tag.code === input.idempotencyReference,
-        ),
+      const found = existing.filter(
+        (item) =>
+          item.subject?.reference === `Patient/${input.patientId}` &&
+          item.context?.reference === `Encounter/${input.encounterId}` &&
+          item.meta?.tag?.some(
+            (tag) =>
+              tag.system === REQUEST_TAG_SYSTEM &&
+              tag.code === input.idempotencyReference,
+          ),
       );
-      return found ? { medicationDispenseId: found.id } : undefined;
+      if (found.length > 1) {
+        throw new AppError(
+          409,
+          "MEDICATION_DISPENSE_IDEMPOTENCY_CONFLICT",
+          "临床发药原操作键对应多条记录，必须人工对账。",
+          false,
+        );
+      }
+      return found[0] ? { medicationDispenseId: found[0].id } : undefined;
     });
   };
 

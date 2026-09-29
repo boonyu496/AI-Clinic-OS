@@ -183,6 +183,9 @@ const environmentSchema = z
     ERPNEXT_RECEIVABLE_ACCOUNT: optionalString,
     ERPNEXT_INCOME_ACCOUNT: optionalString,
     ERPNEXT_CASH_ACCOUNT: optionalString,
+    // 支出凭证借方科目（可选）。未配置时支出写入在 writer 层严格 fail-closed，
+    // 不影响发票/付款/日结维度一；配置后方可登记与作废支出凭证。
+    ERPNEXT_EXPENSE_ACCOUNT: optionalString,
     ERPNEXT_TIMEOUT_MS: z.coerce
       .number()
       .int()

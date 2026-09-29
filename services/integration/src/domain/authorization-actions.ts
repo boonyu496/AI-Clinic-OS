@@ -81,6 +81,9 @@ export const authorizationActionIds = {
   BILLING_REFUND_RECORD: "BILLING_REFUND_RECORD",
   BILLING_DAILY_SUMMARY_READ: "BILLING_DAILY_SUMMARY_READ",
   BILLING_OPENING_RECEIVABLE_IMPORT: "BILLING_OPENING_RECEIVABLE_IMPORT",
+  BILLING_EXPENSE_RECORD: "BILLING_EXPENSE_RECORD",
+  BILLING_EXPENSE_READ: "BILLING_EXPENSE_READ",
+  BILLING_EXPENSE_VOID: "BILLING_EXPENSE_VOID",
   TODAY_BOARD_READ: "TODAY_BOARD_READ",
   DEVICE_MAP_READ: "DEVICE_MAP_READ",
   DEVICE_MAP_WRITE: "DEVICE_MAP_WRITE",
@@ -477,6 +480,21 @@ export const authorizationActionCatalog: Record<
     allowedRoles: ["DOCTOR", "CLINIC_ADMIN"],
     requiredQualification: null,
   },
+  [authorizationActionIds.BILLING_EXPENSE_RECORD]: {
+    resourceKind: "BILLING",
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.BILLING_EXPENSE_READ]: {
+    resourceKind: "BILLING",
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.BILLING_EXPENSE_VOID]: {
+    resourceKind: "BILLING",
+    allowedRoles: ["DOCTOR", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
   [authorizationActionIds.TODAY_BOARD_READ]: {
     resourceKind: "TODAY_TASK_BOARD",
     allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
@@ -534,7 +552,7 @@ export const authorizationActionCatalog: Record<
   },
   [authorizationActionIds.MFA_TOTP_MANAGE]: {
     resourceKind: "STAFF_IDENTITY",
-    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN", "PLATFORM_ADMIN"],
     requiredQualification: null,
   },
   [authorizationActionIds.STAFF_SESSION_CREATE]: {

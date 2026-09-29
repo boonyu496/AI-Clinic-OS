@@ -54,4 +54,20 @@ export class UnconfiguredBillingProvider implements BillingProvider {
   async getDailySummary(): Promise<DailySummary> {
     return unavailable();
   }
+
+  async recordExpense(): Promise<never> {
+    return unavailable();
+  }
+
+  async listExpenses(): Promise<never> {
+    return unavailable();
+  }
+
+  async voidExpense(): Promise<never> {
+    return unavailable();
+  }
+
+  async reconcileExpenseByOperationKey(): Promise<never> {
+    return unavailable();
+  }
 }

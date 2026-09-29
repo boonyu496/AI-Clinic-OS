@@ -225,6 +225,26 @@ function snapshot(): ErpBatchInventorySnapshot {
   };
 }
 
+async function confirmationWithBarcodeScan(app: ReturnType<typeof buildApp>) {
+  const scanned = await app.inject({
+    method: "POST",
+    url: "/v1/encounters/encounter-7/dispense-barcode-scan",
+    headers,
+    payload: { rawBarcode: "SYNTH-DRUG-A", lineId: "line-1" },
+  });
+  expect(scanned.statusCode).toBe(200);
+  return {
+    ...confirmation,
+    lines: [
+      {
+        ...confirmation.lines[0],
+        scannedBarcode: scanned.json().data.scannedBarcode as string,
+        barcodeScanProof: scanned.json().data.scanProof as string,
+      },
+    ],
+  };
+}
+
 async function postedApp(overrides: Parameters<typeof buildApp>[0] = {}) {
   const created = buildApp({
     clinicalGateway: gateway(),
@@ -267,7 +287,7 @@ async function postedApp(overrides: Parameters<typeof buildApp>[0] = {}) {
     method: "POST",
     url: "/v1/encounters/encounter-7/dispense-verification",
     headers: { ...headers, "idempotency-key": "verify-01" },
-    payload: confirmation,
+    payload: await confirmationWithBarcodeScan(created),
   });
   if (verified.statusCode !== 200) {
     throw new Error(`verify failed ${verified.statusCode}: ${verified.body}`);
@@ -389,7 +409,7 @@ describe("dispense label and leaflet API", () => {
           method: "POST",
           url: "/v1/encounters/encounter-7/dispense-verification",
           headers: { ...headers, "idempotency-key": "verify-exp" },
-          payload: confirmation,
+          payload: await confirmationWithBarcodeScan(seed),
         })
       ).statusCode,
     ).toBe(200);
@@ -524,7 +544,7 @@ describe("dispense label and leaflet API", () => {
           method: "POST",
           url: "/v1/encounters/encounter-7/dispense-verification",
           headers: { ...headers, "idempotency-key": "verify-admin" },
-          payload: confirmation,
+          payload: await confirmationWithBarcodeScan(doctorSeed),
         })
       ).statusCode,
     ).toBe(200);

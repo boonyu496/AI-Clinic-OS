@@ -127,13 +127,14 @@ export function rxUnsignedFromPrescription(input: {
     id: string;
     encounterId: string;
     patientId: string;
-    status: "DRAFT" | "CLINICIAN_CONFIRMED" | "CANCELLED" | string;
+    status: "DRAFT" | "SIGNED" | "CLINICIAN_CONFIRMED" | "CANCELLED" | string;
   };
   now?: Date;
 }): TodayTaskRef {
   const now = input.now ?? new Date();
   const isClosed =
     input.prescription.status === "CLINICIAN_CONFIRMED" ||
+    input.prescription.status === "SIGNED" ||
     input.prescription.status === "CANCELLED";
   return projectTodayTask({
     tenantId: input.context.tenantId,
@@ -157,7 +158,7 @@ export async function tryProjectRxUnsigned(input: {
     id: string;
     encounterId: string;
     patientId: string;
-    status: "DRAFT" | "CLINICIAN_CONFIRMED" | "CANCELLED" | string;
+    status: "DRAFT" | "SIGNED" | "CLINICIAN_CONFIRMED" | "CANCELLED" | string;
   };
   now?: Date;
 }): Promise<"projected" | "skipped"> {

@@ -12,6 +12,7 @@ import {
   type ErpDailyClosePaymentMethod,
   type ErpDailyCloseQueryInput,
   type ErpDailyCloseResult,
+  type ErpExpenseEntryInput,
   type ErpNextBillingWriter,
   type ErpPaymentEntryInput,
   type ErpRefundEntryInput,
@@ -20,6 +21,7 @@ import {
 
 const SALES_INVOICE_PATH = "/api/resource/Sales%20Invoice";
 const PAYMENT_ENTRY_PATH = "/api/resource/Payment%20Entry";
+const JOURNAL_ENTRY_PATH = "/api/resource/Journal%20Entry";
 const MAPPING_VERSION = erpNextBillingMappingVersion;
 
 const nonEmpty = z.string().trim().min(1).max(140);
@@ -129,7 +131,51 @@ const createResponseSchema = z.object({
   data: z.object({ name: nonEmpty }),
 });
 
+const journalEntryRecordSchema = z.object({
+  name: nonEmpty,
+  docstatus: z.union([z.literal(0), z.literal(1), z.literal(2)]),
+  total_debit: z.union([z.number(), z.string()]).optional(),
+  user_remark: z.string().optional(),
+  custom_ai_clinic_operation_hash: hashSchema.optional(),
+  custom_ai_clinic_payload_hash: hashSchema.optional(),
+  custom_ai_clinic_tenant_id: nonEmpty.optional(),
+  custom_ai_clinic_clinic_id: nonEmpty.optional(),
+  custom_ai_clinic_mapping_version: z.literal(MAPPING_VERSION).optional(),
+});
+type JournalEntryRecord = z.infer<typeof journalEntryRecordSchema>;
+
+const expenseInputSchema = z.object({
+  scope: scopeSchema,
+  correlationId: nonEmpty,
+  sourceEventId: nonEmpty,
+  idempotencyKey: nonEmpty,
+  currency: z.literal("CNY"),
+  businessDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  amountMinor: z.number().int().positive(),
+  modeOfPayment: z.literal("Cash"),
+  category: nonEmpty,
+  payee: nonEmpty,
+  description: z.string(),
+});
+
+export function erpNextExpensePayloadHash(input: ErpExpenseEntryInput): string {
+  return createHash("sha256")
+    .update(
+      JSON.stringify({
+        currency: input.currency,
+        businessDate: input.businessDate,
+        amountMinor: input.amountMinor,
+        modeOfPayment: input.modeOfPayment,
+        category: input.category,
+        payee: input.payee,
+        description: input.description,
+      }),
+    )
+    .digest("hex");
+}
+
 export interface ErpNextRestBillingWriterOptions {
+  expenseAccount?: string;
   baseUrl: string;
   siteHost: string;
   apiKey: string;
@@ -354,6 +400,7 @@ export class ErpNextRestBillingWriter implements ErpNextBillingWriter {
   private readonly receivableAccount: string;
   private readonly incomeAccount: string;
   private readonly cashAccount: string;
+  private readonly expenseAccount: string | undefined;
   private readonly timeoutMs: number;
   private readonly fetchImpl: typeof fetch;
 
@@ -368,6 +415,7 @@ export class ErpNextRestBillingWriter implements ErpNextBillingWriter {
         receivableAccount: nonEmpty,
         incomeAccount: nonEmpty,
         cashAccount: nonEmpty,
+        expenseAccount: nonEmpty.optional(),
         timeoutMs: z.number().int().min(100).max(60_000).default(10_000),
       })
       .safeParse({
@@ -380,6 +428,9 @@ export class ErpNextRestBillingWriter implements ErpNextBillingWriter {
         incomeAccount: options.incomeAccount,
         cashAccount: options.cashAccount,
         timeoutMs: options.timeoutMs ?? 10_000,
+        ...(options.expenseAccount !== undefined
+          ? { expenseAccount: options.expenseAccount }
+          : {}),
       });
     if (!parsed.success) throw invalidInput();
     this.baseUrl = new URL(parsed.data.baseUrl);
@@ -389,6 +440,9 @@ export class ErpNextRestBillingWriter implements ErpNextBillingWriter {
     this.receivableAccount = parsed.data.receivableAccount;
     this.incomeAccount = parsed.data.incomeAccount;
     this.cashAccount = parsed.data.cashAccount;
+    this.expenseAccount = options.expenseAccount
+      ? nonEmpty.parse(options.expenseAccount)
+      : undefined;
     this.timeoutMs = parsed.data.timeoutMs;
     this.fetchImpl = options.fetchImpl ?? fetch;
   }
@@ -598,6 +652,93 @@ export class ErpNextRestBillingWriter implements ErpNextBillingWriter {
     return await this.finishVoid(existing.document);
   }
 
+  async postExpense(
+    rawInput: ErpExpenseEntryInput,
+  ): Promise<ErpBillingReceipt> {
+    if (!this.expenseAccount) {
+      throw new ErpNextBillingWriteError(
+        "ERPNEXT_BILLING_WRITE_UNAVAILABLE",
+        false,
+      );
+    }
+    const parsed = expenseInputSchema.safeParse(rawInput);
+    if (!parsed.success) throw invalidInput();
+    const input = parsed.data;
+    const payloadHash = erpNextExpensePayloadHash(input);
+    const existing = await this.findExpense(input);
+    if (existing.state === "UNKNOWN") return this.unknown("EXPENSE_VOUCHER");
+    if (existing.state === "FOUND") {
+      return await this.finishExpense(input, existing.document, payloadHash);
+    }
+
+    const created = await this.request(JOURNAL_ENTRY_PATH, {
+      method: "POST",
+      body: JSON.stringify(this.expenseBody(input, payloadHash)),
+    });
+    if (!created) return this.unknown("EXPENSE_VOUCHER");
+    if (!created.ok) {
+      return await this.handleWriteFailure(
+        "EXPENSE_VOUCHER",
+        created,
+        input,
+        payloadHash,
+      );
+    }
+    const createdDocument = createResponseSchema.safeParse(created.body);
+    if (!createdDocument.success) throw invalidResponse();
+    return await this.submitAndConfirmExpense(
+      input,
+      createdDocument.data.data.name,
+      payloadHash,
+    );
+  }
+
+  async queryExpense(
+    rawInput: ErpBillingIdentity,
+  ): Promise<ErpBillingReceipt | undefined> {
+    if (!this.expenseAccount) {
+      throw new ErpNextBillingWriteError(
+        "ERPNEXT_BILLING_WRITE_UNAVAILABLE",
+        false,
+      );
+    }
+    const parsed = identitySchema.safeParse(this.identityOf(rawInput));
+    if (!parsed.success) throw invalidInput();
+    const existing = await this.findExpense(parsed.data);
+    if (existing.state === "UNKNOWN") return this.unknown("EXPENSE_VOUCHER");
+    if (existing.state === "MISSING") return undefined;
+    if (existing.document.docstatus === 1) {
+      return this.expenseReceipt(existing.document);
+    }
+    if (existing.document.docstatus === 2) {
+      return { outcome: "REJECTED", kind: "EXPENSE_VOUCHER" };
+    }
+    return this.unknown("EXPENSE_VOUCHER");
+  }
+
+  async voidExpense(rawInput: ErpBillingIdentity): Promise<ErpBillingReceipt> {
+    if (!this.expenseAccount) {
+      throw new ErpNextBillingWriteError(
+        "ERPNEXT_BILLING_WRITE_UNAVAILABLE",
+        false,
+      );
+    }
+    const parsed = identitySchema.safeParse(this.identityOf(rawInput));
+    if (!parsed.success) throw invalidInput();
+    const existing = await this.findExpense(parsed.data);
+    if (existing.state === "UNKNOWN") return this.unknown("EXPENSE_VOUCHER");
+    if (existing.state === "MISSING") {
+      return { outcome: "REJECTED", kind: "EXPENSE_VOUCHER" };
+    }
+    if (existing.document.docstatus === 2) {
+      return this.voidedExpenseReceipt(existing.document);
+    }
+    if (existing.document.docstatus !== 1) {
+      return this.unknown("EXPENSE_VOUCHER");
+    }
+    return await this.cancelAndConfirmExpense(existing.document.name);
+  }
+
   async queryDailyClose(
     rawInput: ErpDailyCloseQueryInput,
   ): Promise<ErpDailyCloseResult> {
@@ -702,6 +843,47 @@ export class ErpNextRestBillingWriter implements ErpNextBillingWriter {
       methodTotals.CASH.refundMinor,
       methodTotals.EXTERNAL_CONFIRMED.refundMinor,
     );
+
+    // 维度二（收付实现制 / 资金自然日口径，VR-029303 修复 #4）：
+    // 按 ERP posting_date（非收费单业务日）聚合当日实际现金流量，
+    // 解决跨日收费单在次日发生现金支付/退款时钱箱无法正确归集的缺陷。
+    // 任一查询未决 → 整个日结 UNKNOWN，绝不返回失真钱箱金额。
+    const cashPayments = await this.listPaymentsForPostingDate(input);
+    if (cashPayments.state === "UNKNOWN") return { outcome: "UNKNOWN" };
+    const cashExpenses = await this.listExpensesForPostingDate(input);
+    if (cashExpenses.state === "UNKNOWN") return { outcome: "UNKNOWN" };
+
+    let cashReceivedMinor = 0;
+    let cashRefundMinor = 0;
+    for (const payment of cashPayments.documents) {
+      const method = mapModeOfPayment(payment.mode_of_payment);
+      if (method !== "CASH") {
+        // 钱箱只统计现金；非现金支付不属于钱箱流量，直接跳过。
+        // 无法识别的 mode_of_payment 视为脏数据，fail-closed。
+        if (!method) throw invalidResponse();
+        continue;
+      }
+      const amount = erpAmountToMinorUnits(payment.paid_amount);
+      if (amount === undefined) throw invalidResponse();
+      if (payment.payment_type === "Receive") {
+        cashReceivedMinor = addMinor(cashReceivedMinor, amount);
+      } else if (payment.payment_type === "Pay") {
+        cashRefundMinor = addMinor(cashRefundMinor, amount);
+      } else {
+        throw invalidResponse();
+      }
+    }
+
+    let cashExpenseMinor = 0;
+    for (const journal of cashExpenses.documents) {
+      const amount = erpAmountToMinorUnits(journal.total_debit);
+      if (amount === undefined) throw invalidResponse();
+      cashExpenseMinor = addMinor(cashExpenseMinor, amount);
+    }
+
+    const netCashDrawerMinor =
+      cashReceivedMinor - cashRefundMinor - cashExpenseMinor;
+    if (!Number.isSafeInteger(netCashDrawerMinor)) throw invalidResponse();
     const receivedTotalMinor = postedChargeTotalMinor - outstandingTotalMinor;
     if (!Number.isSafeInteger(receivedTotalMinor) || receivedTotalMinor < 0) {
       throw invalidResponse();
@@ -724,6 +906,10 @@ export class ErpNextRestBillingWriter implements ErpNextBillingWriter {
       refundTotalMinor,
       varianceMinor,
       varianceAdjusted: false,
+      cashReceivedMinor,
+      cashRefundMinor,
+      cashExpenseMinor,
+      netCashDrawerMinor,
       byPaymentMethod: (["CASH", "EXTERNAL_CONFIRMED"] as const).map(
         (method) => ({
           method,
@@ -1029,7 +1215,7 @@ export class ErpNextRestBillingWriter implements ErpNextBillingWriter {
 
   private async submitAndConfirm<T extends { docstatus: 0 | 1 | 2 }>(
     kind: ErpBillingDocumentKind,
-    doctype: "Sales Invoice" | "Payment Entry",
+    doctype: "Sales Invoice" | "Payment Entry" | "Journal Entry",
     documentId: string,
     find: () => Promise<QueryResult<T>>,
     finish: (document: T) => Promise<ErpBillingReceipt>,
@@ -1076,7 +1262,9 @@ export class ErpNextRestBillingWriter implements ErpNextBillingWriter {
         ? await this.findInvoice(input)
         : kind === "PAYMENT_REFUND"
           ? await this.findRefund(input)
-          : await this.findPayment(input);
+          : kind === "EXPENSE_VOUCHER"
+            ? await this.findExpense(input)
+            : await this.findPayment(input);
     if (raced.state === "UNKNOWN") return this.unknown(kind);
     if (raced.state === "FOUND") {
       if (kind === "SALES_INVOICE") {
@@ -1090,6 +1278,15 @@ export class ErpNextRestBillingWriter implements ErpNextBillingWriter {
         return await this.finishRefund(
           input as ErpRefundEntryInput,
           raced.document as PaymentEntryRecord,
+          payloadHash,
+        );
+      }
+      // VR-029303 修复 #5：支出凭证必须查 Journal Entry（findExpense），
+      // 误查 Payment Entry 会把"ERP 已落账"误判为 REJECTED，诱导换键重试。
+      if (kind === "EXPENSE_VOUCHER") {
+        return await this.finishExpense(
+          input as ErpExpenseEntryInput,
+          raced.document as JournalEntryRecord,
           payloadHash,
         );
       }
@@ -1385,6 +1582,287 @@ export class ErpNextRestBillingWriter implements ErpNextBillingWriter {
     return { state: "FOUND", documents };
   }
 
+  private async findExpense(
+    input: ErpBillingIdentity,
+  ): Promise<QueryResult<JournalEntryRecord>> {
+    return await this.findDocument(
+      "EXPENSE_VOUCHER",
+      JOURNAL_ENTRY_PATH,
+      [
+        "name",
+        "docstatus",
+        "total_debit",
+        "user_remark",
+        "custom_ai_clinic_operation_hash",
+        "custom_ai_clinic_payload_hash",
+        "custom_ai_clinic_tenant_id",
+        "custom_ai_clinic_clinic_id",
+        "custom_ai_clinic_mapping_version",
+      ],
+      input,
+      journalEntryRecordSchema,
+    );
+  }
+
+  private async submitAndConfirmExpense(
+    input: ErpExpenseEntryInput,
+    documentId: string,
+    payloadHash: string,
+  ): Promise<ErpBillingReceipt> {
+    return await this.submitAndConfirm(
+      "EXPENSE_VOUCHER",
+      "Journal Entry",
+      documentId,
+      async () => this.findExpense(input),
+      (document) => this.finishExpense(input, document, payloadHash),
+    );
+  }
+
+  private async finishExpense(
+    input: ErpExpenseEntryInput,
+    document: JournalEntryRecord,
+    payloadHash: string,
+  ): Promise<ErpBillingReceipt> {
+    if (document.custom_ai_clinic_payload_hash !== payloadHash) {
+      return {
+        outcome: "REJECTED",
+        kind: "EXPENSE_VOUCHER",
+        rejectionCode: "IDEMPOTENCY_CONFLICT",
+      };
+    }
+    if (document.docstatus === 0) {
+      return await this.submitAndConfirmExpense(
+        input,
+        document.name,
+        payloadHash,
+      );
+    }
+    return this.expenseReceipt(document);
+  }
+
+  private expenseBody(input: ErpExpenseEntryInput, payloadHash: string) {
+    const operationHash = erpNextBillingOperationHash({
+      ...input,
+      documentKind: "EXPENSE_VOUCHER",
+    });
+    const amount = yuanJsonAmount(input.amountMinor);
+    return {
+      voucher_type: "Journal Entry",
+      company: this.company,
+      posting_date: input.businessDate,
+      user_remark: `[${input.category}] ${input.payee}: ${input.description}`,
+      accounts: [
+        {
+          account: this.expenseAccount,
+          debit_in_account_currency: amount,
+          credit_in_account_currency: 0,
+        },
+        {
+          account: this.cashAccount,
+          debit_in_account_currency: 0,
+          credit_in_account_currency: amount,
+        },
+      ],
+      custom_ai_clinic_operation_hash: operationHash,
+      custom_ai_clinic_payload_hash: payloadHash,
+      custom_ai_clinic_tenant_id: input.scope.tenantId,
+      custom_ai_clinic_clinic_id: input.scope.clinicId,
+      custom_ai_clinic_mapping_version: MAPPING_VERSION,
+      custom_ai_clinic_correlation_id: input.correlationId,
+    };
+  }
+
+  private expenseReceipt(document: JournalEntryRecord): ErpBillingReceipt {
+    if (document.docstatus === 1) {
+      const paidMinor = document.total_debit
+        ? erpAmountToMinorUnits(document.total_debit)
+        : undefined;
+      return {
+        outcome: "POSTED",
+        kind: "EXPENSE_VOUCHER",
+        erpDocumentId: document.name,
+        ...(paidMinor !== undefined
+          ? { paidMinor, grandTotalMinor: paidMinor }
+          : {}),
+      };
+    }
+    if (document.docstatus === 2) {
+      return { outcome: "REJECTED", kind: "EXPENSE_VOUCHER" };
+    }
+    return this.unknown("EXPENSE_VOUCHER");
+  }
+
+  private voidedExpenseReceipt(
+    document: JournalEntryRecord,
+  ): ErpBillingReceipt {
+    return {
+      outcome: "POSTED",
+      kind: "EXPENSE_VOUCHER",
+      erpDocumentId: document.name,
+    };
+  }
+
+  private async cancelAndConfirmExpense(
+    documentId: string,
+  ): Promise<ErpBillingReceipt> {
+    const cancelPath = `/api/v2/document/${encodeURIComponent("Journal Entry")}/${encodeURIComponent(documentId)}/method/cancel`;
+    const cancelled = await this.request(cancelPath, {
+      method: "POST",
+      body: "{}",
+    });
+    if (!cancelled) return this.unknown("EXPENSE_VOUCHER");
+    if (!cancelled.ok) {
+      const reconciled = await this.findExpenseByName(documentId);
+      if (reconciled.state === "UNKNOWN")
+        return this.unknown("EXPENSE_VOUCHER");
+      if (reconciled.state === "FOUND") {
+        if (reconciled.document.docstatus === 2) {
+          return this.voidedExpenseReceipt(reconciled.document);
+        }
+        return { outcome: "REJECTED", kind: "EXPENSE_VOUCHER" };
+      }
+    }
+    const finalDocument = await this.findExpenseByName(documentId);
+    if (finalDocument.state === "UNKNOWN")
+      return this.unknown("EXPENSE_VOUCHER");
+    if (
+      finalDocument.state === "FOUND" &&
+      finalDocument.document.docstatus === 2
+    ) {
+      return this.voidedExpenseReceipt(finalDocument.document);
+    }
+    return this.unknown("EXPENSE_VOUCHER");
+  }
+
+  private async findExpenseByName(
+    documentId: string,
+  ): Promise<QueryResult<JournalEntryRecord>> {
+    const response = await this.request(
+      `${JOURNAL_ENTRY_PATH}/${encodeURIComponent(documentId)}`,
+      { method: "GET" },
+    );
+    if (!response) return { state: "UNKNOWN" };
+    if (!response.ok) {
+      if (response.status >= 500) return { state: "UNKNOWN" };
+      if (response.status === 401 || response.status === 403) {
+        throw new ErpNextBillingWriteError(
+          "ERPNEXT_BILLING_WRITE_UNAUTHORIZED",
+          false,
+        );
+      }
+      throw invalidResponse();
+    }
+    const payload = z
+      .object({ data: journalEntryRecordSchema })
+      .safeParse(response.body);
+    if (!payload.success) throw invalidResponse();
+    return { state: "FOUND", document: payload.data.data };
+  }
+
+  private async listPaymentsForPostingDate(
+    input: ErpDailyCloseQueryInput,
+  ): Promise<
+    { state: "FOUND"; documents: PaymentEntryRecord[] } | { state: "UNKNOWN" }
+  > {
+    return await this.listDailyCloseDocuments(
+      PAYMENT_ENTRY_PATH,
+      "Payment Entry",
+      [
+        "name",
+        "docstatus",
+        "party",
+        "paid_amount",
+        "payment_type",
+        "mode_of_payment",
+        "custom_ai_clinic_operation_hash",
+        "custom_ai_clinic_payload_hash",
+        "custom_ai_clinic_tenant_id",
+        "custom_ai_clinic_clinic_id",
+        "custom_ai_clinic_mapping_version",
+      ],
+      [
+        [
+          "Payment Entry",
+          "custom_ai_clinic_tenant_id",
+          "=",
+          input.scope.tenantId,
+        ],
+        [
+          "Payment Entry",
+          "custom_ai_clinic_clinic_id",
+          "=",
+          input.scope.clinicId,
+        ],
+        [
+          "Payment Entry",
+          "custom_ai_clinic_mapping_version",
+          "=",
+          MAPPING_VERSION,
+        ],
+        ["Payment Entry", "posting_date", "=", input.businessDate],
+        ["Payment Entry", "docstatus", "=", 1],
+      ],
+      paymentRecordSchema,
+      (document) =>
+        document.custom_ai_clinic_tenant_id === input.scope.tenantId &&
+        document.custom_ai_clinic_clinic_id === input.scope.clinicId &&
+        document.custom_ai_clinic_mapping_version === MAPPING_VERSION &&
+        document.docstatus === 1,
+    );
+  }
+
+  private async listExpensesForPostingDate(
+    input: ErpDailyCloseQueryInput,
+  ): Promise<
+    { state: "FOUND"; documents: JournalEntryRecord[] } | { state: "UNKNOWN" }
+  > {
+    if (!this.expenseAccount) {
+      return { state: "FOUND", documents: [] };
+    }
+    return await this.listDailyCloseDocuments(
+      JOURNAL_ENTRY_PATH,
+      "Journal Entry",
+      [
+        "name",
+        "docstatus",
+        "total_debit",
+        "custom_ai_clinic_operation_hash",
+        "custom_ai_clinic_payload_hash",
+        "custom_ai_clinic_tenant_id",
+        "custom_ai_clinic_clinic_id",
+        "custom_ai_clinic_mapping_version",
+      ],
+      [
+        [
+          "Journal Entry",
+          "custom_ai_clinic_tenant_id",
+          "=",
+          input.scope.tenantId,
+        ],
+        [
+          "Journal Entry",
+          "custom_ai_clinic_clinic_id",
+          "=",
+          input.scope.clinicId,
+        ],
+        [
+          "Journal Entry",
+          "custom_ai_clinic_mapping_version",
+          "=",
+          MAPPING_VERSION,
+        ],
+        ["Journal Entry", "posting_date", "=", input.businessDate],
+        ["Journal Entry", "docstatus", "=", 1],
+      ],
+      journalEntryRecordSchema,
+      (document) =>
+        document.custom_ai_clinic_tenant_id === input.scope.tenantId &&
+        document.custom_ai_clinic_clinic_id === input.scope.clinicId &&
+        document.custom_ai_clinic_mapping_version === MAPPING_VERSION &&
+        document.docstatus === 1,
+    );
+  }
+
   private async findInvoice(
     input: ErpBillingIdentity,
   ): Promise<QueryResult<SalesInvoiceRecord>> {
@@ -1482,7 +1960,11 @@ export class ErpNextRestBillingWriter implements ErpNextBillingWriter {
       documentKind: kind,
     });
     const doctype =
-      kind === "SALES_INVOICE" ? "Sales Invoice" : "Payment Entry";
+      kind === "SALES_INVOICE"
+        ? "Sales Invoice"
+        : kind === "EXPENSE_VOUCHER"
+          ? "Journal Entry"
+          : "Payment Entry";
     const params = new URLSearchParams({
       fields: JSON.stringify(fields),
       filters: JSON.stringify([

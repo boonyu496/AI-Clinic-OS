@@ -1,5 +1,12 @@
 import { createHash, randomUUID } from "node:crypto";
-import type { DispenseVerificationRecord } from "../../domain/dispensing.js";
+import {
+  dispenseVerificationEvidenceHash,
+  type DispenseVerificationRecord,
+} from "../../domain/dispensing.js";
+import type {
+  ClinicalRecordAuditInput,
+  ClinicalRecordAuditRepository,
+} from "../../ports/clinical-record-audit-repository.js";
 import type {
   DispenseVerificationRepository,
   FindDispenseVerificationByIdempotencyInput,
@@ -7,6 +14,7 @@ import type {
   SaveDispenseVerificationInput,
   UpdateDispenseVerificationStockInput,
 } from "../../ports/dispense-verification-repository.js";
+import { DispenseAuditWriteError } from "../../ports/dispense-verification-repository.js";
 
 function scopeKey(tenantId: string, clinicId: string, part: string): string {
   return `${tenantId}:${clinicId}:${part}`;
@@ -71,6 +79,42 @@ export class InMemoryDispenseVerificationRepository implements DispenseVerificat
       record,
     );
     return record;
+  }
+
+  async saveWithAudit(
+    input: SaveDispenseVerificationInput,
+    auditInput: ClinicalRecordAuditInput,
+    audit: ClinicalRecordAuditRepository,
+  ): Promise<DispenseVerificationRecord> {
+    const encounterKey = scopeKey(
+      input.context.tenantId,
+      input.context.clinicId,
+      input.encounterId,
+    );
+    const idempotencyKey = scopeKey(
+      input.context.tenantId,
+      input.context.clinicId,
+      hashKey(input.idempotencyKey),
+    );
+    const previousEncounter = this.byEncounter.get(encounterKey);
+    const previousIdempotency = this.byIdempotency.get(idempotencyKey);
+    const saved = await this.save(input);
+    try {
+      await audit.append({
+        ...auditInput,
+        resourceId: saved.id,
+        protectedSnapshotHash: dispenseVerificationEvidenceHash(saved),
+      });
+      return saved;
+    } catch {
+      if (previousEncounter)
+        this.byEncounter.set(encounterKey, previousEncounter);
+      else this.byEncounter.delete(encounterKey);
+      if (previousIdempotency)
+        this.byIdempotency.set(idempotencyKey, previousIdempotency);
+      else this.byIdempotency.delete(idempotencyKey);
+      throw new DispenseAuditWriteError();
+    }
   }
 
   async updateStockFlags(

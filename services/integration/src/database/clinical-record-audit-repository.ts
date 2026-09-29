@@ -58,7 +58,7 @@ export class PostgresClinicalRecordAuditRepository implements ClinicalRecordAudi
         input.resourceType ?? null,
         input.resourceId ?? null,
         input.correlationId,
-        clinicalRecordReferenceHash(input),
+        input.protectedSnapshotHash ?? clinicalRecordReferenceHash(input),
         input.operationId ?? null,
         input.failureCode ?? null,
       ],
@@ -74,9 +74,10 @@ export class PostgresClinicalRecordAuditRepository implements ClinicalRecordAudi
       encounter_id: string | null;
       resource_type: string | null;
       resource_id: string | null;
+      resource_hash: string;
     }>(
       `SELECT tenant_id, clinic_id, actor_id, actor_role, patient_id,
-              encounter_id, resource_type, resource_id
+              encounter_id, resource_type, resource_id, resource_hash
        FROM clinical_record_audit_event
        WHERE operation_id = $1 AND event_type = $2`,
       [input.operationId, clinicalRecordEventType(input)],
@@ -91,7 +92,9 @@ export class PostgresClinicalRecordAuditRepository implements ClinicalRecordAudi
       prior.patient_id !== input.patientId ||
       prior.encounter_id !== (input.encounterId ?? null) ||
       prior.resource_type !== (input.resourceType ?? null) ||
-      prior.resource_id !== (input.resourceId ?? null)
+      prior.resource_id !== (input.resourceId ?? null) ||
+      prior.resource_hash !==
+        (input.protectedSnapshotHash ?? clinicalRecordReferenceHash(input))
     ) {
       throw new Error(
         "Clinical audit success replay does not match original operation",

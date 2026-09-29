@@ -450,7 +450,11 @@ export function registerClinicalNoteRoutes(
           id: result.note.id,
           encounterId: encounter.id,
           patientId: encounter.patientId,
-          status: result.note.status,
+          status:
+            result.note.formalState === "confirmed" ||
+            result.note.formalState === "entered_in_error"
+              ? "CLINICIAN_CONFIRMED"
+              : result.note.status,
         },
         ...(options.now ? { now: options.now() } : {}),
       });

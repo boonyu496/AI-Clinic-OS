@@ -1,0 +1,83 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-029302",
+  "work_item_id": "ACI-0293",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "Frozen unsubmitted step-two snapshot ad57c52f3f52e256c2abbee346f0b839324ac9e0; parent 780ec291a87bd7bfb4a77cfae0d55ceae45a9fab; 17 changed paths; not an implementer-submitted final candidate",
+  "commands": [
+    "git rev-parse HEAD HEAD^; git status --porcelain; git diff --name-only HEAD^..HEAD",
+    "Draft202012Validator + canonical self-hash + 27 repo:// raw-byte refs",
+    "corepack pnpm typecheck on frozen snapshot",
+    "Inspect production ERP expense writer, daily close and rollback call chain"
+  ],
+  "results": [
+    {
+      "command": "git rev-parse HEAD HEAD^; git status --porcelain; git diff --name-only HEAD^..HEAD",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0293-VR-029302.md",
+        "integrity_sha256": "b7ba9312e5beb934db0bfefd7f59b916a7b65481f40f173147fba08fdfc71e56"
+      }
+    },
+    {
+      "command": "Draft202012Validator + canonical self-hash + 27 repo:// raw-byte refs",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0293-VR-029302.md",
+        "integrity_sha256": "b7ba9312e5beb934db0bfefd7f59b916a7b65481f40f173147fba08fdfc71e56"
+      }
+    },
+    {
+      "command": "corepack pnpm typecheck on frozen snapshot",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0293-VR-029302.md",
+        "integrity_sha256": "b7ba9312e5beb934db0bfefd7f59b916a7b65481f40f173147fba08fdfc71e56"
+      }
+    },
+    {
+      "command": "Inspect production ERP expense writer, daily close and rollback call chain",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0293-VR-029302.md",
+        "integrity_sha256": "b7ba9312e5beb934db0bfefd7f59b916a7b65481f40f173147fba08fdfc71e56"
+      }
+    }
+  ],
+  "coverage": [
+    "BILL-00 FAIL F00-R2: 34 controlled JSON issues and no implementer Candidate",
+    "BILL-01/02: mock evidence only, real ERP and external payment unverified",
+    "BILL-03 FAIL F01-R2: expense writer fabricates POSTED without HTTP",
+    "BILL-04 FAIL F02-R2: daily close cash flow filtered by invoice business date",
+    "BILL-05 FAIL F03-R2: local-only rollback after possible ERP commit; new UI key on retry",
+    "BILL-06 FAIL F04-R2: 16 TS2339 errors; real browser and production gates unverified"
+  ],
+  "unverified_items": [
+    "Implementer-provided exact Candidate/Parent/changed_paths",
+    "Real ERPNext expense voucher create/query/void and two-horizon daily close",
+    "Physical PostgreSQL audit outcome and durable original-key reconciliation",
+    "Real browser UI unknown-outcome lock and identity",
+    "Production traffic and owner final gate"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0293-VR-029302.md",
+      "integrity_sha256": "b7ba9312e5beb934db0bfefd7f59b916a7b65481f40f173147fba08fdfc71e56"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0293-VR-029302-repair-plan.md",
+      "integrity_sha256": "e66ae6e4be788e1560e47a2ee296a12c0260d604795df4af6794d25cbd329fc3"
+    }
+  ],
+  "integrity_sha256": "75d91a5740ec3d78f165d107c2bb77743dbdfc1a0db9e6b77f0334bec06da96a"
+}

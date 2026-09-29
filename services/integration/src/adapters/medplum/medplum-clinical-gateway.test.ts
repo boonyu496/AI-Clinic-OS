@@ -2717,6 +2717,8 @@ describe("Medplum clinical gateway", () => {
           resourceType: "MedicationDispense",
           id: "md-existing-99",
           status: "completed",
+          subject: { reference: "Patient/patient-1" },
+          context: { reference: "Encounter/encounter-1" },
           meta: {
             tag: [
               {
@@ -2746,6 +2748,22 @@ describe("Medplum clinical gateway", () => {
 
       expect(result.medicationDispenseId).toBe("md-existing-99");
       expect(transport.medicationDispenses).toHaveLength(1);
+      await expect(
+        gateway.syncMedicationDispense({
+          context,
+          encounterId: "encounter-other",
+          patientId: "patient-1",
+          authorId: "doctor-1",
+          operation: "DEDUCT",
+          medicationRequestIds: ["mr-1"],
+          sourceEventId: "dispense-evt-other",
+          erpDocumentId: "MAT-STE-2026-00003",
+          idempotencyReference: "idem-dispense-replayed",
+        }),
+      ).rejects.toMatchObject({
+        code: "MEDICATION_DISPENSE_IDEMPOTENCY_CONFLICT",
+      });
+      expect(transport.medicationDispenses).toHaveLength(1);
     });
 
     it("queries MedicationDispense by idempotencyReference", async () => {
@@ -2760,6 +2778,8 @@ describe("Medplum clinical gateway", () => {
           resourceType: "MedicationDispense",
           id: "md-query-1",
           status: "completed",
+          subject: { reference: "Patient/patient-1" },
+          context: { reference: "Encounter/encounter-1" },
           meta: {
             tag: [
               {
@@ -2777,6 +2797,8 @@ describe("Medplum clinical gateway", () => {
 
       const found = await gateway.queryMedicationDispense({
         context,
+        encounterId: "encounter-1",
+        patientId: "patient-1",
         sourceEventId: "dispense-evt-3",
         idempotencyReference: "query-key-1",
       });
@@ -2784,10 +2806,20 @@ describe("Medplum clinical gateway", () => {
 
       const notFound = await gateway.queryMedicationDispense({
         context,
+        encounterId: "encounter-1",
+        patientId: "patient-1",
         sourceEventId: "dispense-evt-4",
         idempotencyReference: "query-key-none",
       });
       expect(notFound).toBeUndefined();
+      const wrongEncounter = await gateway.queryMedicationDispense({
+        context,
+        encounterId: "encounter-other",
+        patientId: "patient-1",
+        sourceEventId: "dispense-evt-5",
+        idempotencyReference: "query-key-1",
+      });
+      expect(wrongEncounter).toBeUndefined();
     });
   });
 });

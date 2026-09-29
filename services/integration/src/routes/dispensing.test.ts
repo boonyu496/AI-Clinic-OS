@@ -3,7 +3,12 @@ import { InMemoryDispenseVerificationRepository } from "../adapters/dispensing/i
 import { seededSynthDrugErpMapping } from "../adapters/construction/in-memory-clinical-drug-erp-mapping-repository.js";
 import { buildApp } from "../app.js";
 import type { AuthenticatedPrincipal } from "../domain/authorization.js";
-import { dispenseUiCopy } from "../domain/dispensing.js";
+import {
+  dispenseUiCopy,
+  dispenseVerificationEvidenceHash,
+} from "../domain/dispensing.js";
+import { createDispenseBarcodeScanProof } from "./dispensing.js";
+import { DispenseVerificationOutcomeUnknownError } from "../ports/dispense-verification-repository.js";
 import type { ErpBatchInventorySnapshot } from "../domain/inventory-batch-read-model.js";
 import {
   prescriptionContentHash,
@@ -20,6 +25,7 @@ import type {
 import type { ErpNextInventoryReader } from "../ports/erpnext-inventory-reader.js";
 import type { PrescriptionDraftRepository } from "../ports/prescription-draft-repository.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
+import { todayBoardRouteFixture } from "../testing/today-board-route-fixture.js";
 
 const apps: ReturnType<typeof buildApp>[] = [];
 const headers = {
@@ -27,6 +33,13 @@ const headers = {
   "x-clinic-id": "clinic-a",
   "idempotency-key": "dispense-1",
 };
+
+function previewHeaders(): Record<string, string> {
+  return {
+    "x-tenant-id": headers["x-tenant-id"],
+    "x-clinic-id": headers["x-clinic-id"],
+  };
+}
 
 const line: PrescriptionLineInput = {
   lineId: "line-1",
@@ -60,6 +73,22 @@ const synthFefoIdentity = {
   conversionTableVersion: "synthetic-uom-v1",
 } as const;
 
+function scanProofFor(barcode: string, actorId = "doctor-1") {
+  return createDispenseBarcodeScanProof(
+    "test-audit-key",
+    {
+      context: { tenantId: "tenant-a", clinicId: "clinic-a" },
+      actorId,
+      encounterId: "encounter-7",
+      prescriptionId: "rx-1",
+      prescriptionVersion: 2,
+      lineId: "line-1",
+      barcode,
+    },
+    Date.parse("2026-09-06T16:30:00.000Z"),
+  );
+}
+
 const confirmation = {
   confirmedPatientId: "patient-7",
   secondVerificationAcknowledged: true,
@@ -75,6 +104,8 @@ const confirmation = {
       selectedExpiryDate: "2026-12-01",
       actualBaseQuantity: "10",
       fefoAllocationIdentity: synthFefoIdentity,
+      scannedBarcode: "SYNTH-DRUG-A",
+      barcodeScanProof: scanProofFor("SYNTH-DRUG-A"),
     },
   ],
 };
@@ -269,6 +300,32 @@ async function appWith(overrides: Parameters<typeof buildApp>[0] = {}) {
 }
 
 describe("dispense verification API", () => {
+  it("closes the signed prescription pending task through verification API", async () => {
+    const board = todayBoardRouteFixture(new Date("2026-09-07T00:30:00.000Z"));
+    const repo = prescriptionRepo(signedDraft());
+    repo.signDraft = vi.fn().mockResolvedValue(signedDraft());
+    const app = await appWith({
+      ...board.options,
+      prescriptionDraftRepository: repo,
+      now: () => new Date("2026-09-07T00:30:00.000Z"),
+    });
+    const signed = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/prescription-sign",
+      headers: { ...headers, "idempotency-key": "rx-existing-sign-replay" },
+      payload: {},
+    });
+    expect(signed.statusCode).toBe(200);
+    expect((await board.counts(app, "2026-09-07")).dispensePending).toBe(1);
+    const verified = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers,
+      payload: confirmation,
+    });
+    expect(verified.statusCode).toBe(200);
+    expect((await board.counts(app, "2026-09-07")).dispensePending).toBe(0);
+  });
   it("stays closed unless the dispense repository is configured", async () => {
     const app = buildApp({
       clinicalGateway: gateway(),
@@ -318,6 +375,12 @@ describe("dispense verification API", () => {
       "ATTEMPTED",
       "SUCCEEDED",
     ]);
+    expect(records[1]).toMatchObject({
+      resourceId: response.json().data.verification.id,
+      protectedSnapshotHash: dispenseVerificationEvidenceHash(
+        response.json().data.verification,
+      ),
+    });
     expect(records.every((item) => item.action === "DISPENSE_VERIFY")).toBe(
       true,
     );
@@ -331,7 +394,15 @@ describe("dispense verification API", () => {
       method: "POST",
       url: "/v1/encounters/encounter-7/dispense-verification",
       headers,
-      payload: confirmation,
+      payload: {
+        ...confirmation,
+        lines: [
+          {
+            ...confirmation.lines[0],
+            barcodeScanProof: scanProofFor("SYNTH-DRUG-A", "nurse-1"),
+          },
+        ],
+      },
     });
     expect(verified.statusCode).toBe(200);
     expect(verified.json()).toMatchObject({
@@ -478,6 +549,72 @@ describe("dispense verification API", () => {
     });
   });
 
+  it("rolls back verification when the terminal success audit write fails", async () => {
+    const repo = new InMemoryDispenseVerificationRepository();
+    const app = await appWith({
+      dispenseVerificationRepository: repo,
+      clinicalRecordAuditRepository: {
+        append: vi.fn(async (event) => {
+          if (event.outcome === "SUCCEEDED")
+            throw new Error("terminal audit unavailable");
+        }),
+      },
+    });
+    const failed = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers: { ...headers, "idempotency-key": "terminal-audit-fails" },
+      payload: confirmation,
+    });
+    expect(failed.statusCode).toBe(503);
+    expect(failed.json()).toMatchObject({
+      error: { code: "DISPENSE_AUDIT_FAILED" },
+    });
+    expect(
+      await repo.findByEncounter({
+        context: { tenantId: "tenant-a", clinicId: "clinic-a" },
+        encounterId: "encounter-7",
+        patientId: "patient-7",
+      }),
+    ).toBeUndefined();
+    expect(
+      await repo.findByIdempotencyKey({
+        context: { tenantId: "tenant-a", clinicId: "clinic-a" },
+        idempotencyKey: "terminal-audit-fails",
+      }),
+    ).toBeUndefined();
+  });
+
+  it("does not return FEFO patient data or scan proof when read audit fails", async () => {
+    const app = await appWith({
+      clinicalRecordAuditRepository: {
+        append: vi.fn().mockRejectedValue(new Error("audit down")),
+      },
+    });
+    const preview = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers,
+    });
+    expect(preview.statusCode).toBe(503);
+    expect(preview.json()).toMatchObject({
+      error: { code: "DISPENSE_AUDIT_FAILED" },
+    });
+    expect(preview.json().data).toBeUndefined();
+
+    const scan = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-barcode-scan",
+      headers,
+      payload: { rawBarcode: "SYNTH-DRUG-A", lineId: "line-1" },
+    });
+    expect(scan.statusCode).toBe(503);
+    expect(scan.json()).toMatchObject({
+      error: { code: "DISPENSE_AUDIT_FAILED" },
+    });
+    expect(scan.json().data).toBeUndefined();
+  });
+
   it("replays the same idempotency key without a second stock-posting claim", async () => {
     const repo = new InMemoryDispenseVerificationRepository();
     const app = await appWith({ dispenseVerificationRepository: repo });
@@ -504,6 +641,21 @@ describe("dispense verification API", () => {
           verificationKind: "SELF_DISPENSE_VERIFIED",
         },
       },
+    });
+    const otherActor = await (
+      await appWith({
+        dispenseVerificationRepository: repo,
+        principalResolver: principalOf(nursePrincipal()),
+      })
+    ).inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers,
+      payload: confirmation,
+    });
+    expect(otherActor.statusCode).toBe(409);
+    expect(otherActor.json()).toMatchObject({
+      error: { code: "IDEMPOTENCY_KEY_REUSE" },
     });
   });
 
@@ -578,7 +730,7 @@ describe("dispense verification API", () => {
     const response = await app.inject({
       method: "GET",
       url: "/v1/encounters/encounter-7/dispense-verification",
-      headers,
+      headers: previewHeaders(),
     });
     expect(response.statusCode).toBe(200);
     expect(response.json().data.fefoPreview).toMatchObject({
@@ -615,11 +767,10 @@ describe("dispense verification API", () => {
         snapshot({ validUntil: "2026-09-06T16:35:00.128Z" }),
       );
     const app = await appWith({ erpNextInventoryReader: reader });
-
     const preview = await app.inject({
       method: "GET",
       url: "/v1/encounters/encounter-7/dispense-verification",
-      headers,
+      headers: previewHeaders(),
     });
     expect(preview.statusCode).toBe(200);
     const recommendedIdentity =
@@ -665,7 +816,7 @@ describe("dispense verification API", () => {
     const response = await app.inject({
       method: "GET",
       url: "/v1/encounters/encounter-7/dispense-verification",
-      headers,
+      headers: previewHeaders(),
     });
     expect(response.statusCode).toBe(200);
     expect(response.json().data.fefoPreview.lines[0]).toMatchObject({
@@ -674,5 +825,539 @@ describe("dispense verification API", () => {
       block: { code: "DRUG_ERP_MAPPING_NOT_ESTABLISHED" },
     });
     expect(reader.readBatchInventory).not.toHaveBeenCalled();
+  });
+
+  it("blocks dispense verification when barcode is mismatched or ambiguous", async () => {
+    const reader = inventoryReader();
+    const app = await appWith({ erpNextInventoryReader: reader });
+
+    // 1. Mismatched barcode
+    const mismatched = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers,
+      payload: {
+        ...confirmation,
+        lines: [
+          {
+            ...confirmation.lines[0],
+            scannedBarcode: "WRONG-BARCODE-999",
+            barcodeScanProof: scanProofFor("WRONG-BARCODE-999"),
+          },
+        ],
+      },
+    });
+    expect(mismatched.statusCode).toBe(409);
+    expect(mismatched.json()).toMatchObject({
+      error: { code: "BARCODE_MISMATCH" },
+    });
+
+    // 2. Ambiguous barcode status
+    const ambiguous = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers: { ...headers, "idempotency-key": "dispense-ambig" },
+      payload: {
+        ...confirmation,
+        lines: [
+          {
+            ...confirmation.lines[0],
+            barcodeVerificationStatus: "AMBIGUOUS",
+          },
+        ],
+      },
+    });
+    expect(ambiguous.statusCode).toBe(409);
+    expect(ambiguous.json()).toMatchObject({
+      error: { code: "AMBIGUOUS_BARCODE" },
+    });
+  });
+
+  it("accepts dispense verification with matched barcode and persists barcode verification evidence", async () => {
+    const reader = inventoryReader();
+    const app = await appWith({ erpNextInventoryReader: reader });
+
+    const verified = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers: { ...headers, "idempotency-key": "dispense-barcode-matched" },
+      payload: {
+        ...confirmation,
+        lines: [
+          {
+            ...confirmation.lines[0],
+            scannedBarcode: "SYNTH-DRUG-A",
+            barcodeVerificationStatus: "MATCHED",
+          },
+        ],
+      },
+    });
+    expect(verified.statusCode).toBe(200);
+    expect(verified.json().data.verification.lines[0]).toMatchObject({
+      scannedBarcode: "SYNTH-DRUG-A",
+      barcodeVerificationStatus: "MATCHED",
+    });
+  });
+
+  it("verifies barcode via dedicated POST /v1/encounters/:encounterId/dispense-barcode-scan endpoint", async () => {
+    const app = await appWith();
+
+    // 1. Line-specific match
+    const matchedLine = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-barcode-scan",
+      headers,
+      payload: {
+        rawBarcode: "SYNTH-DRUG-A",
+        lineId: "line-1",
+      },
+    });
+    expect(matchedLine.statusCode).toBe(200);
+    expect(matchedLine.json().data).toMatchObject({
+      lineId: "line-1",
+      scannedBarcode: "SYNTH-DRUG-A",
+      outcome: "MATCHED",
+      drugCode: "SYNTH-DRUG-A",
+    });
+    expect(matchedLine.json().data.scanProof).toMatch(/^\d{13}\.[a-f0-9]{64}$/);
+
+    // 2. Line-specific mismatch
+    const mismatchedLine = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-barcode-scan",
+      headers,
+      payload: {
+        rawBarcode: "WRONG-CODE",
+        lineId: "line-1",
+      },
+    });
+    expect(mismatchedLine.statusCode).toBe(409);
+    expect(mismatchedLine.json()).toMatchObject({
+      error: { code: "BARCODE_MISMATCH" },
+    });
+
+    // 3. Scan without lineId - unique match
+    const overallMatch = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-barcode-scan",
+      headers,
+      payload: {
+        rawBarcode: "SYNTH-DRUG-A",
+      },
+    });
+    expect(overallMatch.statusCode).toBe(200);
+    expect(overallMatch.json().data).toMatchObject({
+      scannedBarcode: "SYNTH-DRUG-A",
+      outcome: "MATCHED",
+      candidates: [{ lineId: "line-1", drugCode: "SYNTH-DRUG-A" }],
+    });
+
+    // 4. Scan without lineId - unrecognized
+    const unrecognized = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-barcode-scan",
+      headers,
+      payload: {
+        rawBarcode: "COMPLETELY-UNKNOWN",
+      },
+    });
+    expect(unrecognized.statusCode).toBe(409);
+    expect(unrecognized.json()).toMatchObject({
+      error: { code: "BARCODE_MISMATCH" },
+    });
+
+    // 5. Calling barcode scan on an unsigned prescription
+    const unsignedApp = await appWith({
+      prescriptionDraftRepository: prescriptionRepo(
+        signedDraft({ status: "DRAFT" }),
+      ),
+    });
+    const unsignedScan = await unsignedApp.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-barcode-scan",
+      headers,
+      payload: { rawBarcode: "SYNTH-DRUG-A" },
+    });
+    expect(unsignedScan.statusCode).toBe(409);
+    expect(unsignedScan.json().error.code).toBe("NOT_SIGNED");
+
+    // 6. Clinic admin is forbidden
+    const adminApp = await appWith({
+      principalResolver: principalOf(adminPrincipal()),
+    });
+    const adminScan = await adminApp.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-barcode-scan",
+      headers,
+      payload: { rawBarcode: "SYNTH-DRUG-A" },
+    });
+    expect(adminScan.statusCode).toBe(403);
+  });
+
+  it("blocks quarantined and recalled batches from FEFO dispensing", async () => {
+    // 1. Quarantined batch
+    const quarantinedReader = inventoryReader(
+      snapshot({
+        batches: [
+          {
+            batchId: "batch-quarantined",
+            batchNumber: "LOT-Q",
+            warehouseCode: "WH-A",
+            locationCode: null,
+            expiryDate: "2026-12-01",
+            qualityStatus: "QUARANTINED",
+            availableBaseQuantity: "30",
+            baseStockUnit: "片",
+          },
+        ],
+      }),
+    );
+    const quarantinedApp = await appWith({
+      erpNextInventoryReader: quarantinedReader,
+    });
+    const quarantinedRes = await quarantinedApp.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers: { ...headers, "idempotency-key": "dispense-quarantine" },
+      payload: {
+        ...confirmation,
+        lines: [
+          {
+            ...confirmation.lines[0],
+            selectedBatchId: "batch-quarantined",
+          },
+        ],
+      },
+    });
+    expect(quarantinedRes.statusCode).toBe(409);
+    expect(quarantinedRes.json().error.code).toBe("BATCH_QUARANTINED");
+
+    // 2. Recalled batch
+    const recalledReader = inventoryReader(
+      snapshot({
+        batches: [
+          {
+            batchId: "batch-recalled",
+            batchNumber: "LOT-R",
+            warehouseCode: "WH-A",
+            locationCode: null,
+            expiryDate: "2026-12-01",
+            qualityStatus: "RECALLED",
+            availableBaseQuantity: "30",
+            baseStockUnit: "片",
+          },
+        ],
+      }),
+    );
+    const recalledApp = await appWith({
+      erpNextInventoryReader: recalledReader,
+    });
+    const recalledRes = await recalledApp.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers: { ...headers, "idempotency-key": "dispense-recalled" },
+      payload: {
+        ...confirmation,
+        lines: [
+          {
+            ...confirmation.lines[0],
+            selectedBatchId: "batch-recalled",
+          },
+        ],
+      },
+    });
+    expect(recalledRes.statusCode).toBe(409);
+    expect(recalledRes.json().error.code).toBe("BATCH_RECALLED");
+  });
+
+  it("blocks caller from bypassing earliest FEFO recommendation with 409", async () => {
+    // Multi-batch inventory: batch-early (2026-10-01) and batch-late (2026-12-01)
+    const multiReader = inventoryReader(
+      snapshot({
+        batches: [
+          {
+            batchId: "batch-early",
+            batchNumber: "LOT-EARLY",
+            warehouseCode: "WH-A",
+            locationCode: null,
+            expiryDate: "2026-10-01",
+            qualityStatus: "AVAILABLE",
+            availableBaseQuantity: "30",
+            baseStockUnit: "片",
+          },
+          {
+            batchId: "batch-late",
+            batchNumber: "LOT-LATE",
+            warehouseCode: "WH-A",
+            locationCode: null,
+            expiryDate: "2026-12-01",
+            qualityStatus: "AVAILABLE",
+            availableBaseQuantity: "30",
+            baseStockUnit: "片",
+          },
+        ],
+      }),
+    );
+    const app = await appWith({ erpNextInventoryReader: multiReader });
+
+    // Caller attempts to select batch-late instead of batch-early
+    const bypassRes = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers: { ...headers, "idempotency-key": "dispense-fefo-bypass" },
+      payload: {
+        ...confirmation,
+        lines: [
+          {
+            ...confirmation.lines[0],
+            selectedBatchId: "batch-late",
+            selectedExpiryDate: "2026-12-01",
+          },
+        ],
+      },
+    });
+    expect(bypassRes.statusCode).toBe(409);
+    expect(bypassRes.json().error.code).toBe(
+      "BATCH_NOT_IN_FEFO_RECOMMENDATION",
+    );
+  });
+
+  it("requires a barcode and rejects forged MATCHED status or partial code", async () => {
+    const app = await appWith();
+    const noScan = structuredClone(confirmation);
+    delete (noScan.lines[0] as { scannedBarcode?: string }).scannedBarcode;
+    const missing = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers: { ...headers, "idempotency-key": "no-scan" },
+      payload: noScan,
+    });
+    expect(missing.statusCode).toBe(400);
+
+    const forged = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers: { ...headers, "idempotency-key": "forged-scan" },
+      payload: {
+        ...confirmation,
+        lines: [
+          {
+            ...confirmation.lines[0],
+            scannedBarcode: "WRONG-CODE",
+            barcodeScanProof: scanProofFor("WRONG-CODE"),
+            barcodeVerificationStatus: "MATCHED",
+          },
+        ],
+      },
+    });
+    expect(forged.statusCode).toBe(409);
+    expect(forged.json()).toMatchObject({
+      error: { code: "BARCODE_MISMATCH" },
+    });
+
+    for (const rawBarcode of ["SYNTH", "SYNTH-DRUG-A-EXTRA", "阿莫西林"]) {
+      const scan = await app.inject({
+        method: "POST",
+        url: "/v1/encounters/encounter-7/dispense-barcode-scan",
+        headers,
+        payload: { rawBarcode, lineId: "line-1" },
+      });
+      expect(scan.statusCode).toBe(409);
+      expect(scan.json()).toMatchObject({
+        error: { code: "BARCODE_MISMATCH" },
+      });
+    }
+  });
+
+  it("binds a scan proof to the actor, signed version, line and barcode", async () => {
+    const app = await appWith();
+    const scanned = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-barcode-scan",
+      headers,
+      payload: { rawBarcode: "SYNTH-DRUG-A", lineId: "line-1" },
+    });
+    expect(scanned.statusCode).toBe(200);
+    const accepted = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers: { ...headers, "idempotency-key": "real-scan-proof" },
+      payload: {
+        ...confirmation,
+        lines: [
+          {
+            ...confirmation.lines[0],
+            barcodeScanProof: scanned.json().data.scanProof,
+          },
+        ],
+      },
+    });
+    expect(accepted.statusCode).toBe(200);
+
+    const nurseApp = await appWith({
+      principalResolver: principalOf(nursePrincipal()),
+    });
+    const wrongActor = await nurseApp.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers: { ...headers, "idempotency-key": "wrong-actor-proof" },
+      payload: {
+        ...confirmation,
+        lines: [
+          {
+            ...confirmation.lines[0],
+            barcodeScanProof: scanned.json().data.scanProof,
+          },
+        ],
+      },
+    });
+    expect(wrongActor.statusCode).toBe(409);
+    expect(wrongActor.json()).toMatchObject({
+      error: { code: "BARCODE_SCAN_REQUIRED" },
+    });
+  });
+
+  it("reconciles a lost commit acknowledgement under the original key", async () => {
+    const repo = new InMemoryDispenseVerificationRepository();
+    const records: ClinicalRecordAuditInput[] = [];
+    const save = repo.saveWithAudit.bind(repo);
+    vi.spyOn(repo, "saveWithAudit").mockImplementation(async (...args) => {
+      await save(...args);
+      throw new DispenseVerificationOutcomeUnknownError();
+    });
+    const app = await appWith({
+      dispenseVerificationRepository: repo,
+      clinicalRecordAuditRepository: auditRepo(records),
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers: { ...headers, "idempotency-key": "lost-commit-ack" },
+      payload: confirmation,
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.json().data.replayed).toBe(true);
+    expect(records.map((item) => item.action)).toEqual([
+      "DISPENSE_VERIFY",
+      "DISPENSE_VERIFY",
+      "DISPENSE_VERIFICATION_READ",
+    ]);
+    expect(
+      await repo.findByIdempotencyKey({
+        context: { tenantId: "tenant-a", clinicId: "clinic-a" },
+        idempotencyKey: "lost-commit-ack",
+      }),
+    ).toBeDefined();
+  });
+
+  it("blocks a barcode that identifies multiple prescription lines", async () => {
+    const app = await appWith({
+      prescriptionDraftRepository: prescriptionRepo(
+        signedDraft({
+          lines: [line, { ...line, lineId: "line-2", drugCode: "OTHER-DRUG" }],
+        }),
+      ),
+    });
+    const scan = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-barcode-scan",
+      headers,
+      payload: { rawBarcode: "SYNTH-DRUG-A", lineId: "line-1" },
+    });
+    expect(scan.statusCode).toBe(409);
+    expect(scan.json()).toMatchObject({ error: { code: "AMBIGUOUS_BARCODE" } });
+  });
+
+  it("reconciles only the same actor, encounter, and original key", async () => {
+    const repo = new InMemoryDispenseVerificationRepository();
+    const records: ClinicalRecordAuditInput[] = [];
+    const app = await appWith({
+      dispenseVerificationRepository: repo,
+      clinicalRecordAuditRepository: auditRepo(records),
+    });
+    const saved = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers: { ...headers, "idempotency-key": "original-key" },
+      payload: confirmation,
+    });
+    expect(saved.statusCode).toBe(200);
+    const savedId = saved.json().data.verification.id as string;
+
+    const otherKey = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers: { ...headers, "idempotency-key": "different-key" },
+    });
+    expect(otherKey.statusCode).toBe(200);
+    expect(otherKey.json().data.operationReconciliationStatus).toBe(
+      "UNRESOLVED",
+    );
+    expect(otherKey.json().data.verification).toBeNull();
+    expect(JSON.stringify(otherKey.json())).not.toContain(savedId);
+
+    const sameKey = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers: { ...headers, "idempotency-key": "original-key" },
+    });
+    expect(sameKey.statusCode).toBe(200);
+    expect(sameKey.json().data.operationReconciliationStatus).toBe("CONFIRMED");
+    expect(sameKey.json().data.verification.id).toBe(savedId);
+    expect(sameKey.json().data.verification.actorId).toBe("doctor-1");
+
+    const nurseApp = await appWith({
+      dispenseVerificationRepository: repo,
+      principalResolver: principalOf(nursePrincipal()),
+      clinicalRecordAuditRepository: auditRepo(records),
+    });
+    const otherActor = await nurseApp.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers: { ...headers, "idempotency-key": "original-key" },
+    });
+    expect(otherActor.statusCode).toBe(409);
+    expect(otherActor.json()).toMatchObject({
+      error: { code: "IDEMPOTENCY_KEY_REUSE" },
+    });
+    expect(otherActor.json().data).toBeUndefined();
+    expect(JSON.stringify(otherActor.json())).not.toContain(savedId);
+    expect(records.at(-1)).toMatchObject({
+      action: "DISPENSE_VERIFICATION_READ",
+      outcome: "FAILED",
+      failureCode: "IDEMPOTENCY_KEY_REUSE",
+      idempotencyKey: "original-key",
+      actorId: "nurse-1",
+    });
+    expect(records.at(-1)?.resourceId).toBeUndefined();
+  });
+
+  it("returns no verification body when keyed reconciliation audit fails", async () => {
+    const repo = new InMemoryDispenseVerificationRepository();
+    const writer = await appWith({ dispenseVerificationRepository: repo });
+    const saved = await writer.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers: { ...headers, "idempotency-key": "audit-read-key" },
+      payload: confirmation,
+    });
+    const savedId = saved.json().data.verification.id as string;
+    const reader = await appWith({
+      dispenseVerificationRepository: repo,
+      clinicalRecordAuditRepository: {
+        append: vi.fn().mockRejectedValue(new Error("audit down")),
+      },
+    });
+    const response = await reader.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/dispense-verification",
+      headers: { ...headers, "idempotency-key": "audit-read-key" },
+    });
+    expect(response.statusCode).toBe(503);
+    expect(response.json()).toMatchObject({
+      error: { code: "DISPENSE_AUDIT_FAILED" },
+    });
+    expect(response.json().data).toBeUndefined();
+    expect(JSON.stringify(response.json())).not.toContain(savedId);
   });
 });
