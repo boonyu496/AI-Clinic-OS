@@ -7,17 +7,11 @@ import {
   applyPayment,
   applyRefund,
   assembleDraftCharge,
-  assembleExpense,
   assembleOpeningReceivableCharge,
-  billingClinicTimezone,
-  billingExpenseCategories,
-  sumMinor,
   toBillableServiceItem,
-  toClinicDate,
   postDraftCharge,
   summarizeEncounterBilling,
   voidChargeRecord,
-  voidExpenseRecord,
   type BillingCharge,
   type BillingChargeCreateInput,
   type BillingChargeVoidInput,
@@ -43,7 +37,6 @@ import type {
 import type { ErpNextPriceReader } from "../../ports/erpnext-price-reader.js";
 import type {
   ErpBillingReceipt,
-  ErpDailyCloseSummary,
   ErpNextBillingWriter,
 } from "../../ports/erpnext-billing-writer.js";
 
@@ -337,91 +330,13 @@ export class DurableErpBillingProvider implements BillingProvider {
     query: DailySummaryQuery,
   ): Promise<DailySummary> {
     this.requireMapped(context);
-    const result = await this.billingWriter.queryDailyClose({
-      scope: { tenantId: context.tenantId, clinicId: context.clinicId },
-      correlationId: randomUUID(),
-      businessDate: query.date,
-      clinicTimezone: this.mapping.timezone || billingClinicTimezone,
-      currency: "CNY",
-    });
-    if (result.outcome === "UNKNOWN") {
-      throw new AppError(
-        503,
-        "BILLING_DAILY_CLOSE_UNKNOWN",
-        "ERP 日结结果未知，系统不会编造汇总。",
-        true,
-      );
-    }
-    const expenses = await this.listExpensesFromStore(context, {});
-    return this.toDailySummary(result, expenses);
-  }
-
-  private toDailySummary(
-    result: ErpDailyCloseSummary,
-    expenses: readonly BillingExpense[],
-  ): DailySummary {
-    const expensesOnDate = expenses.filter(
-      (e) =>
-        e.status === "RECORDED" &&
-        toClinicDate(e.recordedAt, result.clinicTimezone) ===
-          result.businessDate,
+    void query;
+    throw new AppError(
+      503,
+      "BILLING_EXPENSE_LEDGER_UNAVAILABLE",
+      "支出账本尚未接入 ERP，日结结果不可核实。",
+      true,
     );
-    const expenseTotalMinor = sumMinor(
-      expensesOnDate.map((e) => e.amountMinor),
-    );
-
-    const byPaymentMethod = result.byPaymentMethod.map((row) => {
-      const expMinor = sumMinor(
-        expensesOnDate
-          .filter((e) => e.paymentMethod === row.method)
-          .map((e) => e.amountMinor),
-      );
-      return {
-        method: row.method,
-        receivedMinor: row.receivedMinor,
-        refundMinor: row.refundMinor,
-        expenseMinor: expMinor,
-        netMinor: row.receivedMinor - row.refundMinor - expMinor,
-      };
-    });
-
-    const cashRow = byPaymentMethod.find((r) => r.method === "CASH");
-    const netCashDrawerMinor = cashRow ? cashRow.netMinor : 0;
-
-    const byExpenseCategory = billingExpenseCategories.map((category) => {
-      const matching = expensesOnDate.filter((e) => e.category === category);
-      return {
-        category,
-        totalMinor: sumMinor(matching.map((e) => e.amountMinor)),
-        count: matching.length,
-      };
-    });
-
-    return {
-      businessDate: result.businessDate,
-      clinicTimezone: result.clinicTimezone,
-      currency: result.currency,
-      dailyCloseContractVersion: result.dailyCloseContractVersion,
-      postedChargeTotalMinor: result.postedChargeTotalMinor,
-      postedChargeCount: result.postedChargeCount,
-      voidedChargeCount: result.voidedChargeCount,
-      voidedChargeTotalMinor: result.voidedChargeTotalMinor,
-      receivedTotalMinor: result.receivedTotalMinor,
-      outstandingTotalMinor: result.outstandingTotalMinor,
-      refundTotalMinor: result.refundTotalMinor,
-      expenseTotalMinor,
-      netCashDrawerMinor,
-      varianceMinor: result.varianceMinor,
-      varianceAdjusted: false,
-      byPaymentMethod,
-      byServiceItem: result.byServiceItem.map((row) => ({
-        serviceItemId: row.erpItemCode.slice(0, 64),
-        serviceName: row.serviceName,
-        postedChargeTotalMinor: row.postedChargeTotalMinor,
-        postedChargeCount: row.postedChargeCount,
-      })),
-      byExpenseCategory,
-    };
   }
 
   async recordExpense(
@@ -431,48 +346,15 @@ export class DurableErpBillingProvider implements BillingProvider {
     actorRole: string,
   ): Promise<BillingExpense> {
     this.requireMapped(context);
-    const replay = await this.replayExpense(context, "expense-record");
-    if (replay) return replay;
-
-    if (input.paymentMethod !== "CASH") {
-      throw new AppError(
-        409,
-        "BILLING_ERP_CASH_ONLY",
-        "当前 ERP 支出只登记现金。",
-        false,
-      );
-    }
-
-    const expense = assembleExpense({
-      expenseId: `exp-${randomUUID().slice(0, 8)}`,
-      tenantId: context.tenantId,
-      clinicId: context.clinicId,
-      createInput: input,
-      actorId,
-      actorRole,
-      sourceOperationId: context.sourceOperationId,
-      correlationId: context.correlationId,
-    });
-
-    if (this.billingWriter.postExpense) {
-      const receipt = await this.billingWriter.postExpense({
-        scope: { tenantId: context.tenantId, clinicId: context.clinicId },
-        correlationId: context.correlationId,
-        sourceEventId: `billing:expense:${expense.id}`,
-        idempotencyKey: `chg-exp-${expense.id}`,
-        currency: "CNY",
-        businessDate: expense.businessDate,
-        amountMinor: expense.amountMinor,
-        modeOfPayment: "Cash",
-        category: expense.category,
-        payee: expense.payee,
-        description: expense.description,
-      });
-      this.requirePosted(receipt, "支出");
-    }
-
-    await this.persistExpense(context, "expense-record", expense);
-    return expense;
+    void input;
+    void actorId;
+    void actorRole;
+    throw new AppError(
+      503,
+      "BILLING_EXPENSE_LEDGER_UNAVAILABLE",
+      "支出账本尚未接入 ERP，无法登记支出。",
+      true,
+    );
   }
 
   async listExpenses(
@@ -480,7 +362,13 @@ export class DurableErpBillingProvider implements BillingProvider {
     query: BillingExpenseQuery,
   ): Promise<BillingExpense[]> {
     this.requireMapped(context);
-    return this.listExpensesFromStore(context, query);
+    void query;
+    throw new AppError(
+      503,
+      "BILLING_EXPENSE_LEDGER_UNAVAILABLE",
+      "支出账本尚未接入 ERP，无法核实支出明细。",
+      true,
+    );
   }
 
   async voidExpense(
@@ -489,113 +377,14 @@ export class DurableErpBillingProvider implements BillingProvider {
     input: BillingExpenseVoidInput,
   ): Promise<BillingExpense> {
     this.requireMapped(context);
-    const replay = await this.replayExpense(context, `void:${expenseId}`);
-    if (replay) return replay;
-
-    const existing = await this.requireExpense(context, expenseId);
-    const locallyVoided = voidExpenseRecord(
-      existing,
-      input,
-      new Date().toISOString(),
+    void expenseId;
+    void input;
+    throw new AppError(
+      503,
+      "BILLING_EXPENSE_LEDGER_UNAVAILABLE",
+      "支出账本尚未接入 ERP，无法作废支出。",
+      true,
     );
-
-    if (this.billingWriter.voidExpense) {
-      const receipt = await this.billingWriter.voidExpense({
-        scope: { tenantId: context.tenantId, clinicId: context.clinicId },
-        correlationId: context.correlationId,
-        sourceEventId: `billing:expense:void:${expenseId}`,
-        idempotencyKey: `exp-void-${expenseId}`,
-      });
-      this.requirePosted(receipt, "作废支出");
-    }
-
-    await this.persistExpense(context, `void:${expenseId}`, locallyVoided);
-    return locallyVoided;
-  }
-
-  async rollbackCharge(
-    context: BillingOperationContext,
-    chargeId: string,
-    previousState?: BillingCharge,
-  ): Promise<void> {
-    if (previousState) {
-      await this.store.save(context, previousState);
-    }
-  }
-
-  async rollbackExpense(
-    context: BillingOperationContext,
-    expenseId: string,
-    previousState?: BillingExpense,
-  ): Promise<void> {
-    if (previousState && this.store.saveExpense) {
-      await this.store.saveExpense(context, previousState);
-    } else if (!previousState && this.store.deleteExpense) {
-      await this.store.deleteExpense(context, expenseId);
-    }
-  }
-
-  private async getExpense(
-    context: RequestContext,
-    expenseId: string,
-  ): Promise<BillingExpense | undefined> {
-    if (this.store.getExpense) {
-      return this.store.getExpense(context, expenseId);
-    }
-    return undefined;
-  }
-
-  private async requireExpense(
-    context: RequestContext,
-    expenseId: string,
-  ): Promise<BillingExpense> {
-    const expense = await this.getExpense(context, expenseId);
-    if (!expense) {
-      throw new AppError(
-        404,
-        "BILLING_EXPENSE_NOT_FOUND",
-        "当前诊所未找到该支出记录。",
-        false,
-      );
-    }
-    return expense;
-  }
-
-  private async listExpensesFromStore(
-    context: RequestContext,
-    query: BillingExpenseQuery,
-  ): Promise<BillingExpense[]> {
-    if (!this.store.listExpensesByClinic) return [];
-    const all = await this.store.listExpensesByClinic(context);
-    return all
-      .filter((e) => (query.date ? e.businessDate === query.date : true))
-      .sort((a, b) => b.recordedAt.localeCompare(a.recordedAt));
-  }
-
-  private async persistExpense(
-    context: BillingOperationContext,
-    operation: string,
-    expense: BillingExpense,
-  ): Promise<void> {
-    if (this.store.saveExpense) {
-      await this.store.saveExpense(context, expense);
-    }
-    await this.store.saveIdempotency(
-      context,
-      scopedOperation(context, operation),
-      expense.id,
-    );
-  }
-
-  private async replayExpense(
-    context: BillingOperationContext,
-    operation: string,
-  ): Promise<BillingExpense | undefined> {
-    const expenseId = await this.store.findIdempotency(
-      context,
-      scopedOperation(context, operation),
-    );
-    return expenseId ? this.getExpense(context, expenseId) : undefined;
   }
 
   private requireMapped(context: RequestContext): ClinicErpMapping {

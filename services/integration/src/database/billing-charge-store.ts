@@ -1,10 +1,5 @@
 import { createHash } from "node:crypto";
-import {
-  billingChargeSchema,
-  billingExpenseSchema,
-  type BillingCharge,
-  type BillingExpense,
-} from "../domain/billing.js";
+import { billingChargeSchema, type BillingCharge } from "../domain/billing.js";
 import type { RequestContext } from "../domain/patient.js";
 import type { BillingChargeStore } from "../ports/billing-charge-store.js";
 import type { SqlExecutor } from "./encounter-note-repository.js";
@@ -15,10 +10,6 @@ function hashKey(value: string): string {
 
 interface BillingChargeRow {
   charge_json: unknown;
-}
-
-interface BillingExpenseRow {
-  expense_json: unknown;
 }
 
 export class PostgresBillingChargeStore implements BillingChargeStore {
@@ -87,62 +78,6 @@ export class PostgresBillingChargeStore implements BillingChargeStore {
        ON CONFLICT (tenant_id, clinic_id, operation_key_hash)
        DO NOTHING`,
       [context.tenantId, context.clinicId, hashKey(operationKey), chargeId],
-    );
-  }
-
-  async getExpense(
-    context: RequestContext,
-    expenseId: string,
-  ): Promise<BillingExpense | undefined> {
-    const result = await this.database.query<BillingExpenseRow>(
-      `SELECT expense_json
-       FROM billing_expense
-       WHERE tenant_id = $1 AND clinic_id = $2 AND expense_id = $3`,
-      [context.tenantId, context.clinicId, expenseId],
-    );
-    const row = result.rows[0];
-    return row ? billingExpenseSchema.parse(row.expense_json) : undefined;
-  }
-
-  async listExpensesByClinic(
-    context: RequestContext,
-  ): Promise<BillingExpense[]> {
-    const result = await this.database.query<BillingExpenseRow>(
-      `SELECT expense_json
-       FROM billing_expense
-       WHERE tenant_id = $1 AND clinic_id = $2
-       ORDER BY updated_at ASC`,
-      [context.tenantId, context.clinicId],
-    );
-    return result.rows.map((row) =>
-      billingExpenseSchema.parse(row.expense_json),
-    );
-  }
-
-  async saveExpense(
-    context: RequestContext,
-    expense: BillingExpense,
-  ): Promise<void> {
-    const parsed = billingExpenseSchema.parse(expense);
-    await this.database.query(
-      `INSERT INTO billing_expense (
-         tenant_id, clinic_id, expense_id, expense_json, updated_at
-       ) VALUES ($1, $2, $3, $4::jsonb, CURRENT_TIMESTAMP)
-       ON CONFLICT (tenant_id, clinic_id, expense_id)
-       DO UPDATE SET expense_json = EXCLUDED.expense_json,
-                     updated_at = CURRENT_TIMESTAMP`,
-      [context.tenantId, context.clinicId, parsed.id, JSON.stringify(parsed)],
-    );
-  }
-
-  async deleteExpense(
-    context: RequestContext,
-    expenseId: string,
-  ): Promise<void> {
-    await this.database.query(
-      `DELETE FROM billing_expense
-       WHERE tenant_id = $1 AND clinic_id = $2 AND expense_id = $3`,
-      [context.tenantId, context.clinicId, expenseId],
     );
   }
 }

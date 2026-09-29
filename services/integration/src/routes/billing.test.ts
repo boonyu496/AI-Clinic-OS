@@ -878,7 +878,9 @@ describe("ACI-0130 void, refund, reversal and daily summary", () => {
     const appNurse = buildApp({
       billingProvider: provider,
       billingAuditRepository: audit,
-      principalResolver: { resolve: vi.fn().mockResolvedValue(nursePrincipal()) },
+      principalResolver: {
+        resolve: vi.fn().mockResolvedValue(nursePrincipal()),
+      },
     });
     apps.push(appNurse);
 
@@ -960,13 +962,20 @@ describe("ACI-0130 void, refund, reversal and daily summary", () => {
 
     // 6. Audit checks: BILLING_EXPENSE_RECORD, BILLING_EXPENSE_READ, BILLING_EXPENSE_VOID
     expect(
-      audit.records.some((r) => r.action === "BILLING_EXPENSE_RECORD" && r.outcome === "SUCCEEDED"),
+      audit.records.some(
+        (r) =>
+          r.action === "BILLING_EXPENSE_RECORD" && r.outcome === "SUCCEEDED",
+      ),
     ).toBe(true);
     expect(
-      audit.records.some((r) => r.action === "BILLING_EXPENSE_READ" && r.outcome === "SUCCEEDED"),
+      audit.records.some(
+        (r) => r.action === "BILLING_EXPENSE_READ" && r.outcome === "SUCCEEDED",
+      ),
     ).toBe(true);
     expect(
-      audit.records.some((r) => r.action === "BILLING_EXPENSE_VOID" && r.outcome === "SUCCEEDED"),
+      audit.records.some(
+        (r) => r.action === "BILLING_EXPENSE_VOID" && r.outcome === "SUCCEEDED",
+      ),
     ).toBe(true);
   });
 
@@ -1002,21 +1011,19 @@ describe("ACI-0130 void, refund, reversal and daily summary", () => {
     expect(res.json().error.code).toBe("BILLING_AUDIT_FAILED");
   });
 
-  it("rolls back provider mutations when post-write SUCCEEDED audit fails", async () => {
+  it("reports an unknown outcome when terminal audit fails after a write", async () => {
     const provider = new InMemoryBillingProvider(
       new InMemoryErpNextPriceReader(),
     );
-    // 1st append (ATTEMPTED) succeeds, 2nd append (SUCCEEDED) fails, 3rd append (FAILED rolled back) succeeds
-    const auditMock = {
+    const audit = {
       append: vi
         .fn()
-        .mockResolvedValueOnce(undefined) // ATTEMPTED
-        .mockRejectedValueOnce(new Error("Audit write timeout on SUCCEEDED")) // SUCCEEDED throws
-        .mockResolvedValueOnce(undefined), // FAILED with BILLING_AUDIT_FAILED_ROLLED_BACK
+        .mockResolvedValueOnce(undefined)
+        .mockRejectedValueOnce(new Error("terminal audit down")),
     };
     const app = buildApp({
       billingProvider: provider,
-      billingAuditRepository: auditMock,
+      billingAuditRepository: audit,
       principalResolver: doctor,
     });
     apps.push(app);
@@ -1031,88 +1038,18 @@ describe("ACI-0130 void, refund, reversal and daily summary", () => {
         amountMinor: 3000,
         currency: "CNY",
         paymentMethod: "CASH",
-        payee: "医疗器械店",
-        description: "压舌板采购",
+        payee: "测试供应商",
+        description: "测试用品",
       },
     });
-
     expect(res.statusCode).toBe(503);
-    expect(res.json().error.code).toBe("BILLING_AUDIT_FAILED");
-    expect(res.json().error.message).toContain("收费审计写入失败，业务动作已安全回滚。");
-
-    // Verify provider state was rolled back (no phantom ghost expense left in database)
-    const stored = await provider.listExpenses(
-      { tenantId: "tenant-a", clinicId: "clinic-a" },
-      { date: "2026-09-08" },
-    );
-    expect(stored).toHaveLength(0);
-
-    // Verify audit log captured the rolled back outcome
-    expect(auditMock.append).toHaveBeenCalledTimes(3);
-    expect(auditMock.append).toHaveBeenNthCalledWith(
-      3,
-      expect.objectContaining({
-        action: "BILLING_EXPENSE_RECORD",
-        outcome: "FAILED",
-        failureCode: "BILLING_AUDIT_FAILED_ROLLED_BACK",
-      }),
-    );
-  });
-
-  it("fails closed with BILLING_WRITE_COMMITTED_AUDIT_FAILED when post-write audit fails and rollback is unavailable", async () => {
-    const provider = new InMemoryBillingProvider(
-      new InMemoryErpNextPriceReader(),
-    );
-    // Strip rollback capability to simulate non-rollback capable provider or failed compensation
-    Object.defineProperty(provider, "rollbackExpense", {
-      value: undefined,
-      configurable: true,
-      writable: true,
-    });
-
-    const auditMock = {
-      append: vi
-        .fn()
-        .mockResolvedValueOnce(undefined) // ATTEMPTED
-        .mockRejectedValueOnce(new Error("Disk full on SUCCEEDED audit")) // SUCCEEDED throws
-        .mockResolvedValueOnce(undefined), // FAILED with BILLING_WRITE_COMMITTED_AUDIT_FAILED
-    };
-    const app = buildApp({
-      billingProvider: provider,
-      billingAuditRepository: auditMock,
-      principalResolver: doctor,
-    });
-    apps.push(app);
-
-    const res = await app.inject({
-      method: "POST",
-      url: "/v1/billing/expenses",
-      headers: writeHeaders,
-      payload: {
-        businessDate: "2026-09-08",
-        category: "UTILITIES",
-        amountMinor: 2000,
-        currency: "CNY",
-        paymentMethod: "CASH",
-        payee: "供电局",
-        description: "电费",
-      },
-    });
-
-    expect(res.statusCode).toBe(503);
-    expect(res.json().error.code).toBe("BILLING_WRITE_COMMITTED_AUDIT_FAILED");
-    expect(res.json().error.message).toContain("业务记录已提交，但终态审计写入失败。记录已进入未决对账，系统不会将此假定为未生效或已回滚。");
-
-    // Verify audit log marked it as indeterminate write failure
-    expect(auditMock.append).toHaveBeenCalledTimes(3);
-    expect(auditMock.append).toHaveBeenNthCalledWith(
-      3,
-      expect.objectContaining({
-        action: "BILLING_EXPENSE_RECORD",
-        outcome: "FAILED",
-        failureCode: "BILLING_WRITE_COMMITTED_AUDIT_FAILED",
-      }),
-    );
+    expect(res.json().error.code).toBe("BILLING_WRITE_OUTCOME_UNKNOWN");
+    expect(
+      await provider.listExpenses(
+        { tenantId: "tenant-a", clinicId: "clinic-a" },
+        {},
+      ),
+    ).toHaveLength(1);
+    expect(audit.append).toHaveBeenCalledTimes(2);
   });
 });
-

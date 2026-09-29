@@ -211,7 +211,6 @@ async function withAuditedWrite<T>(
   chargeId: string | undefined,
   work: () => Promise<T>,
   expenseId?: string,
-  rollback?: (result: T) => Promise<void>,
 ): Promise<T> {
   const audit = requireAudit(options);
   const base = {
@@ -226,7 +225,6 @@ async function withAuditedWrite<T>(
     operationId: `billing:${action}:${request.id}`,
   };
   await appendAuditOrThrow(audit, { ...base, outcome: "ATTEMPTED" });
-
   let result: T;
   try {
     result = await work();
@@ -247,54 +245,16 @@ async function withAuditedWrite<T>(
 
   try {
     await appendAuditOrThrow(audit, { ...base, outcome: "SUCCEEDED" });
-    return result;
   } catch {
-    // 业务已生效，但终态审计写入失败。优先执行补偿回滚，避免留下无审计账目。
-    if (rollback) {
-      try {
-        await rollback(result);
-        try {
-          await audit.append({
-            ...base,
-            outcome: "FAILED",
-            failureCode: "BILLING_AUDIT_FAILED_ROLLED_BACK",
-          });
-        } catch {
-          /* 忽略 */
-        }
-        throw new AppError(
-          503,
-          "BILLING_AUDIT_FAILED",
-          "收费审计写入失败，业务动作已安全回滚。",
-          true,
-        );
-      } catch (rollbackErr) {
-        if (
-          rollbackErr instanceof AppError &&
-          rollbackErr.code === "BILLING_AUDIT_FAILED"
-        ) {
-          throw rollbackErr;
-        }
-      }
-    }
-
-    // 若无法回滚或回滚失败，明确抛出未决状态，杜绝单边账被误当作已回滚
-    try {
-      await audit.append({
-        ...base,
-        outcome: "FAILED",
-        failureCode: "BILLING_WRITE_COMMITTED_AUDIT_FAILED",
-      });
-    } catch {
-      /* 忽略 */
-    }
+    // The business write may have reached ERPNext. An HTTP 503 cannot undo it.
     throw new AppError(
       503,
-      "BILLING_WRITE_COMMITTED_AUDIT_FAILED",
-      "业务记录已提交，但终态审计写入失败。记录已进入未决对账，系统不会将此假定为未生效或已回滚。",
-      true,
+      "BILLING_WRITE_OUTCOME_UNKNOWN",
+      "经营写入结果未决；保留原幂等键，仅用原键核对，不得换键重试。",
+      false,
     );
   }
+  return result;
 }
 
 export function registerBillingRoutes(
@@ -319,7 +279,6 @@ export function registerBillingRoutes(
       authorizationActionIds.BILLING_CHARGE_CREATE,
     );
     const input = billingChargeCreateSchema.parse(request.body);
-    const opContext = writeContext(request, context);
     const charge = await withAuditedWrite(
       options,
       request,
@@ -327,13 +286,7 @@ export function registerBillingRoutes(
       context,
       "BILLING_CHARGE_CREATE",
       undefined,
-      () => provider.createCharge(opContext, input),
-      undefined,
-      provider.rollbackCharge
-        ? async (created) => {
-            await provider.rollbackCharge!(opContext, created.id);
-          }
-        : undefined,
+      () => provider.createCharge(writeContext(request, context), input),
     );
     return { data: { charge }, correlationId: request.id };
   });
@@ -394,8 +347,6 @@ export function registerBillingRoutes(
       authorizationActionIds.BILLING_CHARGE_POST,
     );
     const chargeId = billingChargeId(request);
-    const opContext = writeContext(request, context);
-    const beforeCharge = await provider.getCharge(context, chargeId);
     const charge = await withAuditedWrite(
       options,
       request,
@@ -403,13 +354,7 @@ export function registerBillingRoutes(
       context,
       "BILLING_CHARGE_POST",
       chargeId,
-      () => provider.postCharge(opContext, chargeId),
-      undefined,
-      provider.rollbackCharge && beforeCharge
-        ? async () => {
-            await provider.rollbackCharge!(opContext, chargeId, beforeCharge);
-          }
-        : undefined,
+      () => provider.postCharge(writeContext(request, context), chargeId),
     );
     return { data: { charge }, correlationId: request.id };
   });
@@ -422,8 +367,6 @@ export function registerBillingRoutes(
     );
     const chargeId = billingChargeId(request);
     const input = billingPaymentCreateSchema.parse(request.body);
-    const opContext = writeContext(request, context);
-    const beforeCharge = await provider.getCharge(context, chargeId);
     const charge = await withAuditedWrite(
       options,
       request,
@@ -431,13 +374,8 @@ export function registerBillingRoutes(
       context,
       "BILLING_PAYMENT_RECORD",
       chargeId,
-      () => provider.recordPayment(opContext, chargeId, input),
-      undefined,
-      provider.rollbackCharge && beforeCharge
-        ? async () => {
-            await provider.rollbackCharge!(opContext, chargeId, beforeCharge);
-          }
-        : undefined,
+      () =>
+        provider.recordPayment(writeContext(request, context), chargeId, input),
     );
     return { data: { charge }, correlationId: request.id };
   });
@@ -450,8 +388,6 @@ export function registerBillingRoutes(
     );
     const chargeId = billingChargeId(request);
     const input = billingRefundCreateSchema.parse(request.body);
-    const opContext = writeContext(request, context);
-    const beforeCharge = await provider.getCharge(context, chargeId);
     const charge = await withAuditedWrite(
       options,
       request,
@@ -459,13 +395,8 @@ export function registerBillingRoutes(
       context,
       "BILLING_REFUND_RECORD",
       chargeId,
-      () => provider.recordRefund(opContext, chargeId, input),
-      undefined,
-      provider.rollbackCharge && beforeCharge
-        ? async () => {
-            await provider.rollbackCharge!(opContext, chargeId, beforeCharge);
-          }
-        : undefined,
+      () =>
+        provider.recordRefund(writeContext(request, context), chargeId, input),
     );
     return { data: { charge }, correlationId: request.id };
   });
@@ -478,8 +409,6 @@ export function registerBillingRoutes(
     );
     const chargeId = billingChargeId(request);
     const input = billingChargeVoidSchema.parse(request.body);
-    const opContext = writeContext(request, context);
-    const beforeCharge = await provider.getCharge(context, chargeId);
     const charge = await withAuditedWrite(
       options,
       request,
@@ -487,13 +416,8 @@ export function registerBillingRoutes(
       context,
       "BILLING_CHARGE_VOID",
       chargeId,
-      () => provider.voidCharge(opContext, chargeId, input),
-      undefined,
-      provider.rollbackCharge && beforeCharge
-        ? async () => {
-            await provider.rollbackCharge!(opContext, chargeId, beforeCharge);
-          }
-        : undefined,
+      () =>
+        provider.voidCharge(writeContext(request, context), chargeId, input),
     );
     return { data: { charge }, correlationId: request.id };
   });
@@ -524,7 +448,6 @@ export function registerBillingRoutes(
       authorizationActionIds.BILLING_OPENING_RECEIVABLE_IMPORT,
     );
     const input = billingOpeningReceivableImportSchema.parse(request.body);
-    const opContext = writeContext(request, context);
     const charge = await withAuditedWrite(
       options,
       request,
@@ -532,13 +455,8 @@ export function registerBillingRoutes(
       context,
       "BILLING_OPENING_RECEIVABLE_IMPORT",
       undefined,
-      () => provider.importOpeningReceivable(opContext, input),
-      undefined,
-      provider.rollbackCharge
-        ? async (created) => {
-            await provider.rollbackCharge!(opContext, created.id);
-          }
-        : undefined,
+      () =>
+        provider.importOpeningReceivable(writeContext(request, context), input),
     );
     return { data: { charge }, correlationId: request.id };
   });
@@ -550,7 +468,6 @@ export function registerBillingRoutes(
       authorizationActionIds.BILLING_EXPENSE_RECORD,
     );
     const input = billingExpenseCreateSchema.parse(request.body);
-    const opContext = writeContext(request, context);
     const expense = await withAuditedWrite(
       options,
       request,
@@ -560,17 +477,11 @@ export function registerBillingRoutes(
       undefined,
       () =>
         provider.recordExpense(
-          opContext,
+          writeContext(request, context),
           input,
           principal.id,
           actorRoleOf(principal, context),
         ),
-      undefined,
-      provider.rollbackExpense
-        ? async (created) => {
-            await provider.rollbackExpense!(opContext, created.id);
-          }
-        : undefined,
     );
     return { data: { expense }, correlationId: request.id };
   });
@@ -602,13 +513,6 @@ export function registerBillingRoutes(
     );
     const currentExpenseId = billingExpenseId(request);
     const input = billingExpenseVoidSchema.parse(request.body);
-    const opContext = writeContext(request, context);
-    const existingExpenses = await provider
-      .listExpenses(context, { date: "1970-01-01" })
-      .catch(() => []);
-    const beforeVoidExpense = existingExpenses.find(
-      (e) => e.id === currentExpenseId,
-    );
     const expense = await withAuditedWrite(
       options,
       request,
@@ -618,23 +522,12 @@ export function registerBillingRoutes(
       undefined,
       () =>
         provider.voidExpense(
-          opContext,
+          writeContext(request, context),
           currentExpenseId,
           input,
         ),
       currentExpenseId,
-      provider.rollbackExpense && beforeVoidExpense
-        ? async () => {
-            await provider.rollbackExpense!(
-              opContext,
-              currentExpenseId,
-              beforeVoidExpense,
-            );
-          }
-        : undefined,
     );
     return { data: { expense }, correlationId: request.id };
   });
 }
-
-

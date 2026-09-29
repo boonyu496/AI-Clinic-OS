@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0293",
   "title": "OPS-BILL-01 / G1-04-D 门诊收费、部分付款（挂账/应收记账）与日常支出记录",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "BLOCKED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -59,15 +59,19 @@
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0293.json",
-    "integrity_sha256": "9d48c79098d823b07dfa6e29917019be89b5900c203a1781d945c988e54ea9b7"
+    "integrity_sha256": "334aa708463d66c9d465c0d945118fb0611b3c89a3558b5e88a7dcb2af75ec5b"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/human-gates/ACI-0293-owner-daily-reconciliation-policy-ruling.json",
-    "integrity_sha256": "21113e26cb879d0e231b73da66ec5d732cd34e6360533eb58072face37b2a140"
+    "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0293.json",
-    "integrity_sha256": "3e3abf99dc3591a7881457aab6ae433b5b9d176095a357488c01ac5a355f955c"
+    "integrity_sha256": "3c23f55e37e78208730863dcfdb1288eeb68e59f29336bcaf0516e908e9eacbb"
   },
-  "integrity_sha256": "d8e9fb2e4fba62673ddceb02b5d5eae24638d2c6d931fbd044b0e956a7194bc9"
+  "integrity_sha256": "f616166ae8f00c3101d7ac64c29d9fc2489dee55f8f8e6ab8ba77ea86cfffd23",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0293-VR-029302.json",
+    "integrity_sha256": "b1dcbc9ee56b33b9be614d00fe5f532923b6ace4cbdfa94f80592d3783f30d51"
+  }
 }

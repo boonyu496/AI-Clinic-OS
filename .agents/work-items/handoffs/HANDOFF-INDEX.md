@@ -9,7 +9,7 @@
 
 ## 当前未关闭 WorkItem
 
-| ACI-0293 | BLOCKED | VR-029301 对原共享树字节预检 FAIL；隔离返修使正式 ERP 支出缺失时明确 503，完整 ERP 支出/日结/审计仍未闭环，待其他 AI 复核新候选。GO_LIVE_WITHHELD。 |
+| ACI-0293 | BLOCKED | VR-029302 对实施者未提交步骤二快照 FAIL；返修停止假 ERP 凭证与虚假回滚，正式支出/日结仍不可用，持久未决对账仍未闭环。新候选须由其他 AI 复核；GO_LIVE_WITHHELD。 |
 | ACI-0292 | AWAITING_VALIDATION | G1-04-B（DISP-FEFO-01）发药核验、扫码复核与 FEFO 批次效期匹配由 antigravity@host 实施完成，已产出受控 agent-output，等待 cursor@host 独立技术复核；未 merge，GO_LIVE_WITHHELD。 |
 | ACI-0291 | ACCEPTED | VR-029104 独立技术复核 CONDITIONAL_PASS / AWAITING_HUMAN_GATE；AP-029101 项目所有者最终验收；G1-04-C（STOCK-POST-01）ERPNext 药品物料显式映射与库存实时过账完成验收；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |
 | ACI-0290 | ACCEPTED | VR-029002 独立技术复核 CONDITIONAL_PASS；AP-029001 项目所有者最终验收；G1-04-A（RX-SIGN-01）医生显式签方与正式处方受控打印（含大字版）完成验收；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |
