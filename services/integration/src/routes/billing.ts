@@ -4,6 +4,9 @@ import {
   billingChargeCreateSchema,
   billingChargeVoidSchema,
   billingCopy,
+  billingExpenseCreateSchema,
+  billingExpenseQuerySchema,
+  billingExpenseVoidSchema,
   billingOpeningReceivableImportSchema,
   billingPaymentCreateSchema,
   billingRefundCreateSchema,
@@ -117,6 +120,12 @@ function encounterId(request: FastifyRequest): string {
   );
 }
 
+function billingExpenseId(request: FastifyRequest): string {
+  return billingChargeIdSchema.parse(
+    (request.params as { expenseId?: unknown }).expenseId,
+  );
+}
+
 function writeContext(
   request: FastifyRequest,
   context: ResourceScope,
@@ -201,6 +210,7 @@ async function withAuditedWrite<T>(
   action: BillingAuditAction,
   chargeId: string | undefined,
   work: () => Promise<T>,
+  expenseId?: string,
 ): Promise<T> {
   const audit = requireAudit(options);
   const base = {
@@ -211,6 +221,7 @@ async function withAuditedWrite<T>(
     correlationId: request.id,
     action,
     ...(chargeId ? { chargeId } : {}),
+    ...(expenseId ? { expenseId } : {}),
     operationId: `billing:${action}:${request.id}`,
   };
   await appendAuditOrThrow(audit, { ...base, outcome: "ATTEMPTED" });
@@ -436,5 +447,75 @@ export function registerBillingRoutes(
         provider.importOpeningReceivable(writeContext(request, context), input),
     );
     return { data: { charge }, correlationId: request.id };
+  });
+
+  app.post("/v1/billing/expenses", async (request) => {
+    const { context, provider, principal } = await resolveAuthorized(
+      request,
+      options,
+      authorizationActionIds.BILLING_EXPENSE_RECORD,
+    );
+    const input = billingExpenseCreateSchema.parse(request.body);
+    const expense = await withAuditedWrite(
+      options,
+      request,
+      principal,
+      context,
+      "BILLING_EXPENSE_RECORD",
+      undefined,
+      () =>
+        provider.recordExpense(
+          writeContext(request, context),
+          input,
+          principal.id,
+          actorRoleOf(principal, context),
+        ),
+    );
+    return { data: { expense }, correlationId: request.id };
+  });
+
+  app.get("/v1/billing/expenses", async (request) => {
+    const { context, provider, principal } = await resolveAuthorized(
+      request,
+      options,
+      authorizationActionIds.BILLING_EXPENSE_READ,
+    );
+    const query = billingExpenseQuerySchema.parse(request.query);
+    const expenses = await withAuditedWrite(
+      options,
+      request,
+      principal,
+      context,
+      "BILLING_EXPENSE_READ",
+      undefined,
+      () => provider.listExpenses(context, query),
+    );
+    return { data: { expenses }, correlationId: request.id };
+  });
+
+  app.post("/v1/billing/expenses/:expenseId/void", async (request) => {
+    const { context, provider, principal } = await resolveAuthorized(
+      request,
+      options,
+      authorizationActionIds.BILLING_EXPENSE_VOID,
+    );
+    const currentExpenseId = billingExpenseId(request);
+    const input = billingExpenseVoidSchema.parse(request.body);
+    const expense = await withAuditedWrite(
+      options,
+      request,
+      principal,
+      context,
+      "BILLING_EXPENSE_VOID",
+      undefined,
+      () =>
+        provider.voidExpense(
+          writeContext(request, context),
+          currentExpenseId,
+          input,
+        ),
+      currentExpenseId,
+    );
+    return { data: { expense }, correlationId: request.id };
   });
 }

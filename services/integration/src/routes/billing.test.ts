@@ -61,6 +61,9 @@ function providerSpy(): BillingProvider &
     recordRefund: vi.fn(),
     voidCharge: vi.fn(),
     getDailySummary: vi.fn(),
+    recordExpense: vi.fn(),
+    listExpenses: vi.fn(),
+    voidExpense: vi.fn(),
   };
 }
 
@@ -123,6 +126,31 @@ const requests = [
       currency: "CNY",
       businessDate: "2026-08-24",
     },
+  },
+  {
+    method: "POST" as const,
+    url: "/v1/billing/expenses",
+    headers: writeHeaders,
+    payload: {
+      businessDate: "2026-08-24",
+      category: "OFFICE_SUPPLIES",
+      amountMinor: 2000,
+      currency: "CNY",
+      paymentMethod: "CASH",
+      payee: "晨光文具",
+      description: "门诊纸张采购",
+    },
+  },
+  {
+    method: "GET" as const,
+    url: "/v1/billing/expenses?date=2026-08-24",
+    headers,
+  },
+  {
+    method: "POST" as const,
+    url: "/v1/billing/expenses/exp-1/void",
+    headers: writeHeaders,
+    payload: { reason: "测试作废支出" },
   },
 ];
 
@@ -810,5 +838,167 @@ describe("ACI-0130 void, refund, reversal and daily summary", () => {
         (item) => item.action === "BILLING_OPENING_RECEIVABLE_IMPORT",
       ),
     ).toBe(true);
+  });
+
+  it("supports creating charges with patientId and creditNote", async () => {
+    const { app } = memoryApp();
+
+    const res = await app.inject({
+      method: "POST",
+      url: "/v1/billing/charges",
+      headers: writeHeaders,
+      payload: {
+        businessDate: "2026-09-08",
+        currency: "CNY",
+        patientId: "pat-999",
+        creditNote: "老病友急症挂账，约定周五结清",
+        lines: [{ serviceItemId: "consultation", quantityDecimal: "1" }],
+      },
+    });
+    expect(res.statusCode).toBe(200);
+    const charge = res.json().data.charge;
+    expect(charge.patientId).toBe("pat-999");
+    expect(charge.creditNote).toBe("老病友急症挂账，约定周五结清");
+    expect(charge.outstandingMinor).toBe(3000);
+  });
+
+  it("records, lists, and voids daily clinic expenses with strict RBAC and audit", async () => {
+    const provider = new InMemoryBillingProvider(
+      new InMemoryErpNextPriceReader(),
+    );
+    const audit = new InMemoryBillingAuditRepository();
+
+    const appDoctor = buildApp({
+      billingProvider: provider,
+      billingAuditRepository: audit,
+      principalResolver: doctor,
+    });
+    apps.push(appDoctor);
+
+    const appNurse = buildApp({
+      billingProvider: provider,
+      billingAuditRepository: audit,
+      principalResolver: { resolve: vi.fn().mockResolvedValue(nursePrincipal()) },
+    });
+    apps.push(appNurse);
+
+    const appAi = buildApp({
+      billingProvider: provider,
+      billingAuditRepository: audit,
+      principalResolver: { resolve: vi.fn().mockResolvedValue(aiPrincipal()) },
+    });
+    apps.push(appAi);
+
+    // 1. Nurse can record an expense
+    const nurseExpRes = await appNurse.inject({
+      method: "POST",
+      url: "/v1/billing/expenses",
+      headers: writeHeaders,
+      payload: {
+        businessDate: "2026-09-08",
+        category: "COURIER",
+        amountMinor: 2500,
+        currency: "CNY",
+        paymentMethod: "CASH",
+        payee: "顺丰速运",
+        description: "急送病理标本",
+      },
+    });
+    expect(nurseExpRes.statusCode).toBe(200);
+    const recordedExpense = nurseExpRes.json().data.expense;
+    expect(recordedExpense.id).toBeDefined();
+    expect(recordedExpense.category).toBe("COURIER");
+    expect(recordedExpense.amountMinor).toBe(2500);
+    expect(recordedExpense.status).toBe("RECORDED");
+    expect(recordedExpense.actorRole).toBe("NURSE");
+
+    // 2. Nurse can list expenses
+    const listRes = await appNurse.inject({
+      method: "GET",
+      url: "/v1/billing/expenses?date=2026-09-08",
+      headers,
+    });
+    expect(listRes.statusCode).toBe(200);
+    expect(listRes.json().data.expenses).toHaveLength(1);
+
+    // 3. Nurse CANNOT void expense (403 forbidden)
+    const nurseVoidRes = await appNurse.inject({
+      method: "POST",
+      url: `/v1/billing/expenses/${recordedExpense.id}/void`,
+      headers: writeHeaders,
+      payload: { reason: "护士尝试作废" },
+    });
+    expect(nurseVoidRes.statusCode).toBe(403);
+
+    // 4. AI cannot record or read or void
+    const aiRecordRes = await appAi.inject({
+      method: "POST",
+      url: "/v1/billing/expenses",
+      headers: writeHeaders,
+      payload: {
+        businessDate: "2026-09-08",
+        category: "UTILITIES",
+        amountMinor: 1000,
+        payee: "电力公司",
+        description: "电费",
+      },
+    });
+    expect(aiRecordRes.statusCode).toBe(403);
+
+    // 5. Doctor can void expense with reason
+    const doctorVoidRes = await appDoctor.inject({
+      method: "POST",
+      url: `/v1/billing/expenses/${recordedExpense.id}/void`,
+      headers: writeHeaders,
+      payload: { reason: "运费已由第三方承担，作废原支出" },
+    });
+    expect(doctorVoidRes.statusCode).toBe(200);
+    expect(doctorVoidRes.json().data.expense.status).toBe("VOIDED");
+    expect(doctorVoidRes.json().data.expense.voidReason).toBe(
+      "运费已由第三方承担，作废原支出",
+    );
+
+    // 6. Audit checks: BILLING_EXPENSE_RECORD, BILLING_EXPENSE_READ, BILLING_EXPENSE_VOID
+    expect(
+      audit.records.some((r) => r.action === "BILLING_EXPENSE_RECORD" && r.outcome === "SUCCEEDED"),
+    ).toBe(true);
+    expect(
+      audit.records.some((r) => r.action === "BILLING_EXPENSE_READ" && r.outcome === "SUCCEEDED"),
+    ).toBe(true);
+    expect(
+      audit.records.some((r) => r.action === "BILLING_EXPENSE_VOID" && r.outcome === "SUCCEEDED"),
+    ).toBe(true);
+  });
+
+  it("fails closed with 503 if audit fails during expense recording", async () => {
+    const provider = new InMemoryBillingProvider(
+      new InMemoryErpNextPriceReader(),
+    );
+    const brokenAudit = {
+      append: vi.fn().mockRejectedValue(new Error("Audit DB down")),
+    };
+    const app = buildApp({
+      billingProvider: provider,
+      billingAuditRepository: brokenAudit,
+      principalResolver: doctor,
+    });
+    apps.push(app);
+
+    const res = await app.inject({
+      method: "POST",
+      url: "/v1/billing/expenses",
+      headers: writeHeaders,
+      payload: {
+        businessDate: "2026-09-08",
+        category: "MEDICAL_SUPPLIES",
+        amountMinor: 3000,
+        currency: "CNY",
+        paymentMethod: "CASH",
+        payee: "医疗器械店",
+        description: "压舌板采购",
+      },
+    });
+    expect(res.statusCode).toBe(503);
+    expect(res.json().error.code).toBe("BILLING_AUDIT_FAILED");
   });
 });

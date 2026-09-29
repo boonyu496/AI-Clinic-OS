@@ -392,4 +392,46 @@ describe("DurableErpBillingProvider", () => {
       }),
     ).rejects.toMatchObject({ code: "BILLING_ERP_CASH_ONLY" });
   });
+
+  it("does not acknowledge expenses or a complete daily close without an ERP expense ledger", async () => {
+    const writer = writerSpy();
+    const provider = new DurableErpBillingProvider(
+      new MemoryChargeStore(),
+      new InMemoryErpNextPriceReader(),
+      writer,
+      mapping,
+    );
+    const context = operationContext("expense-unconfigured");
+    const unavailable = {
+      statusCode: 503,
+      code: "BILLING_EXPENSE_LEDGER_UNAVAILABLE",
+    };
+
+    await expect(
+      provider.recordExpense(
+        context,
+        {
+          businessDate: "2026-09-10",
+          category: "COURIER",
+          amountMinor: 2500,
+          currency: "CNY",
+          paymentMethod: "CASH",
+          payee: "test payee",
+          description: "test expense",
+        },
+        "doctor-1",
+        "DOCTOR",
+      ),
+    ).rejects.toMatchObject(unavailable);
+    await expect(
+      provider.listExpenses(context, { date: "2026-09-10" }),
+    ).rejects.toMatchObject(unavailable);
+    await expect(
+      provider.voidExpense(context, "exp-1", { reason: "test void" }),
+    ).rejects.toMatchObject(unavailable);
+    await expect(
+      provider.getDailySummary(context, { date: "2026-09-10" }),
+    ).rejects.toMatchObject(unavailable);
+    expect(writer.queryDailyClose).not.toHaveBeenCalled();
+  });
 });

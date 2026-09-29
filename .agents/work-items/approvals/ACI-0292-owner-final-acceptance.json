@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-029201",
+  "work_item_id": "ACI-0292",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-29T11:21:00.000Z",
+  "authorization_source": "Direct owner instruction: 请重新复核，如果通过就进行签收。",
+  "recording_clerk": "antigravity@host",
+  "implementation_principal": "codex@host",
+  "original_implementation_principal": "antigravity@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "CONDITIONAL_PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "accepted_candidate": {
+    "candidate_sha": "235898c90aa7ea1ac581f3ede1d3f6e317a33a67",
+    "parent_sha": "2e1c186d18700d02e50f82a3ba18495e9412d6c9",
+    "validation_report": "VR-029203",
+    "note": "Owner final acceptance granted upon non-implementer independent verification VR-029203 (CONDITIONAL_PASS / AWAITING_HUMAN_GATE), verifying all 8 matrix items (DV-00 through DV-07), closing F00-R2 by rebinding 7 changed artifact hashes in AgentOutput, registering 2 new gate files, passing 99 targeted vitest tests across integration and doctor-web, full typecheck 0 errors, ESLint 0 errors, and governance 4-checks passed. Physical PostgreSQL/ERPNext/Medplum/browser E2E remain UNVERIFIED; GO_LIVE_WITHHELD and GL-OBS-5DAY strictly retained."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-029203",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0292-VR-029203.json",
+      "integrity_sha256": "07803e50ad96c63c87444943b4752a47e047134a1d99a7ab3ab2792173ce7e7a",
+      "conclusion": "CONDITIONAL_PASS",
+      "note": "Clean detached checkout independent review. Exact candidate 235898c9, schema 0 errors, self-digest matching, all 40 repo refs verified. F00-R2 resolved. 99/99 tests passed, typecheck 0 errors, governance 4-checks passed."
+    }
+  ],
+  "closed_findings": [
+    {
+      "id": "F00-R2",
+      "status": "CLOSED",
+      "resolution": "AgentOutput 7 changed file hashes updated to candidate 235898c9 Git blob SHA-256; 2 missing gate files registered; self-hash and WorkItem agent_output_ref recomputed and verified."
+    },
+    {
+      "id": "F01",
+      "status": "CLOSED",
+      "resolution": "Server-side exact barcode comparison; HMAC-signed scanProof proof verification on every line; missing or ambiguous barcodes hard blocked."
+    },
+    {
+      "id": "F02",
+      "status": "CLOSED",
+      "resolution": "saveWithAudit executes verification record save and SUCCEEDED audit log in the same SQL transaction; write failure rolls back."
+    },
+    {
+      "id": "F03",
+      "status": "CLOSED",
+      "resolution": "Frontend DispenseVerificationWriteGate disables submit button unless all lines scanned and verified; reload and gate state tracked."
+    },
+    {
+      "id": "F04",
+      "status": "CLOSED",
+      "resolution": "Outcome-unknown read-back recovery with original idempotency key; session gate locking prevents blind new-key retry."
+    }
+  ],
+  "merge_decision": {
+    "decision": "MERGE_AUTHORIZED",
+    "authorized": true,
+    "executed": false,
+    "merge_scope": "Accept ACI-0292 G1-04-B DISP-FEFO-01 dispensing verification, barcode scanning, and FEFO batch matching; advance G1 queue.",
+    "post_merge_gate": "GO_LIVE_WITHHELD and GL-OBS-5DAY remain strictly in effect. Physical PostgreSQL, Medplum, Dex, browser E2E, and production load remain NOT_RUN. No public exposure, no real patient pilot."
+  },
+  "not_accepted": [
+    "Physical PostgreSQL live verification",
+    "Real ERPNext live instance stock movement verification",
+    "Real Medplum FHIR live synchronization verification",
+    "Browser E2E or production load verification",
+    "Lifting GO_LIVE_WITHHELD or deleting GL-OBS-5DAY",
+    "Public production traffic or opening ports 80/443",
+    "Real patient pilot"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0292-owner-final-acceptance.md",
+      "integrity_sha256": "41abe7ad4439e2260b1177050fa605307bdb77696d3da11b10987f4549fb3302"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0292-VR-029203.json",
+      "integrity_sha256": "07803e50ad96c63c87444943b4752a47e047134a1d99a7ab3ab2792173ce7e7a"
+    }
+  ],
+  "integrity_sha256": "71346a0149c2ac69841549f1e341be99e4fb5b3dd7dcb970c26eae060771bf93"
+}

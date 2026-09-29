@@ -10,6 +10,10 @@ import type {
   EncounterBillingStatus,
   ServiceItemSearch,
   BillableServiceItem,
+  BillingExpense,
+  BillingExpenseCreateInput,
+  BillingExpenseVoidInput,
+  BillingExpenseQuery,
 } from "../domain/billing.js";
 import type { RequestContext } from "../domain/patient.js";
 
@@ -63,4 +67,19 @@ export interface BillingProvider {
     context: RequestContext,
     query: DailySummaryQuery,
   ): Promise<DailySummary>;
+  recordExpense(
+    context: BillingOperationContext,
+    input: BillingExpenseCreateInput,
+    actorId: string,
+    actorRole: string,
+  ): Promise<BillingExpense>;
+  listExpenses(
+    context: RequestContext,
+    query: BillingExpenseQuery,
+  ): Promise<BillingExpense[]>;
+  voidExpense(
+    context: BillingOperationContext,
+    expenseId: string,
+    input: BillingExpenseVoidInput,
+  ): Promise<BillingExpense>;
 }

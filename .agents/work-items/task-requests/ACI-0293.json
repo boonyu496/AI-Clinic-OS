@@ -1,0 +1,125 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0293a001-2026-4293-a293-000000000001",
+  "work_item_id": "ACI-0293",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "dispense-financial-reconciliation",
+  "correlation_id": "0293a001-2026-4293-a293-000000000002",
+  "causation_id": "0293a001-2026-4293-a293-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-04-D OPS-BILL-01 outpatient billing, partial payment, credit note, and expense management"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner G0-02 policy ruling authorizing full system G1 work items"
+    },
+    {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/approvals/ACI-0292-owner-final-acceptance.json",
+      "integrity_sha256": "059b0acabbf19d0fd2d339a24ba7e3904cea963a33c53bf300132d89c64e65d5",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner final acceptance of G1-04-B DISP-FEFO-01 unlocking G1-04-D"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0293-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review"
+        ]
+      }
+    ]
+  },
+  "objective": "实施 G1-04-D（OPS-BILL-01）：门诊收费、部分付款（挂账/应收记账）与日常支出记录。承接已签署处方/服务，支持全额付款、部分付款（挂账/应收记账）及欠款追踪；支持外部已确认支付方式（现金与线下转账）；建立门诊日常费用支出（BillingExpense）记账与作废机制；日结对账单聚合收费、退款、挂账与日常支出并计算现金钱箱净变动（收-退-支）；全额/部分付款及日常支出均受 RBAC 鉴权与审计 Fail-Closed 保护，覆盖账本条目 SCOPE-OPS-01、SCOPE-OPS-02。",
+  "non_goals": [
+    "不连接真实患者数据（PHI）",
+    "不连接在线微信/支付宝支付 SDK 或网络收单接口",
+    "不硬删除支出单或财务交易流水",
+    "不直接解除 GO_LIVE_WITHHELD 或 GL-OBS-5DAY",
+    "实施者不得自我最终验收"
+  ],
+  "allowed_paths": [
+    "services/integration/src/routes/billing*",
+    "services/integration/src/domain/billing*",
+    "services/integration/src/ports/billing*",
+    "services/integration/src/adapters/billing/**",
+    "services/integration/src/adapters/construction/unconfigured-billing*",
+    "services/integration/src/domain/authorization-actions.ts",
+    "services/integration/src/domain/authorization.test.ts",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/AppBillingPanel.tsx",
+    "apps/doctor-web/src/AppBillingPanel.test.tsx",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止在代码、工单或测试中硬编码真实患者隐私信息（PHI）",
+    "禁止在系统中使用浮点数进行货币运算（必须使用 minorAmount 分与 Decimal 字符串乘加）",
+    "禁止物理硬删除已登记的支出记录（作废必须使用状态置换并保留审计痕迹）",
+    "禁止在审计写入失败时放行财务交易（必须 Fail-Closed 阻断）",
+    "禁止实施者自我最终验收",
+    "禁止解除 GO_LIVE_WITHHELD 或启用生产流量"
+  ],
+  "acceptance_criteria": [
+    "收费单支持承接挂账说明（creditNote）与患者卡号（patientId），准确计算挂账欠款金额（outstandingMinor）与结算状态（UNPAID / PARTIAL / SETTLED）",
+    "支持外部已确认支付方式（CASH 现金与 EXTERNAL_CONFIRMED 线下转账），录入外部交易单号与支付通道",
+    "门诊日常支出模块支持 5 类常规支出登记（OFFICE_SUPPLIES、UTILITIES、COURIER、MEDICAL_SUPPLIES、MISCELLANEOUS）与作废处理，不可物理硬删",
+    "日结对账单在 Asia/Shanghai 时区日界下聚合应收、实收、退款、挂账欠款、日常支出并精确计算现金钱箱净变动（netCashDrawerMinor = 现金实收 - 现金退款 - 现金支出）",
+    "支出登记与作废实现严格 RBAC 权限（护士/医生可登记，仅医生/管理员可作废，AI 403 阻断）并确保审计 Fail-Closed（503）",
+    "全套单元测试与路由测试 100% 通过，全仓类型检查 0 错误，通过全套治理四检",
+    "保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "3c4b12fa53d5eb5c291169e141fb3ea1bbf3d94a9d19808bcc6813b0d40abb24",
+      "kind": "contract",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Billing and ERP source boundary"
+    },
+    {
+      "uri": "repo://docs/09-RBAC-PERMISSIONS.md",
+      "integrity_sha256": "1254d5518797765e051258ef5f3df1fe890feaa367c123fae9d10efadbefde81",
+      "kind": "contract",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Billing permissions"
+    }
+  ],
+  "expected_outputs": [
+    "billing_charge_and_payment_records",
+    "billing_expense_and_daily_summary_records"
+  ],
+  "fallback": "支出 ERP 凭证和审计终态无法证明时停止写入与完整日结，保留原操作键人工对账。",
+  "integrity_sha256": "b4cc2cc0814ebd40ddb673bdd8f3bf840ad443a188b8237b74f0c1eaf9c0684c"
+}

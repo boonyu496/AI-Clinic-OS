@@ -8,7 +8,6 @@ import {
   applyRefund,
   assembleDraftCharge,
   assembleOpeningReceivableCharge,
-  billingClinicTimezone,
   toBillableServiceItem,
   postDraftCharge,
   summarizeEncounterBilling,
@@ -23,6 +22,10 @@ import {
   type DailySummary,
   type DailySummaryQuery,
   type ServiceItemSearch,
+  type BillingExpense,
+  type BillingExpenseCreateInput,
+  type BillingExpenseVoidInput,
+  type BillingExpenseQuery,
 } from "../../domain/billing.js";
 import { AppError } from "../../errors.js";
 import type { RequestContext } from "../../domain/patient.js";
@@ -34,7 +37,6 @@ import type {
 import type { ErpNextPriceReader } from "../../ports/erpnext-price-reader.js";
 import type {
   ErpBillingReceipt,
-  ErpDailyCloseSummary,
   ErpNextBillingWriter,
 } from "../../ports/erpnext-billing-writer.js";
 
@@ -328,47 +330,61 @@ export class DurableErpBillingProvider implements BillingProvider {
     query: DailySummaryQuery,
   ): Promise<DailySummary> {
     this.requireMapped(context);
-    const result = await this.billingWriter.queryDailyClose({
-      scope: { tenantId: context.tenantId, clinicId: context.clinicId },
-      correlationId: randomUUID(),
-      businessDate: query.date,
-      clinicTimezone: this.mapping.timezone || billingClinicTimezone,
-      currency: "CNY",
-    });
-    if (result.outcome === "UNKNOWN") {
-      throw new AppError(
-        503,
-        "BILLING_DAILY_CLOSE_UNKNOWN",
-        "ERP 日结结果未知，系统不会编造汇总。",
-        true,
-      );
-    }
-    return this.toDailySummary(result);
+    void query;
+    throw new AppError(
+      503,
+      "BILLING_EXPENSE_LEDGER_UNAVAILABLE",
+      "支出账本尚未接入 ERP，日结结果不可核实。",
+      true,
+    );
   }
 
-  private toDailySummary(result: ErpDailyCloseSummary): DailySummary {
-    return {
-      businessDate: result.businessDate,
-      clinicTimezone: result.clinicTimezone,
-      currency: result.currency,
-      dailyCloseContractVersion: result.dailyCloseContractVersion,
-      postedChargeTotalMinor: result.postedChargeTotalMinor,
-      postedChargeCount: result.postedChargeCount,
-      voidedChargeCount: result.voidedChargeCount,
-      voidedChargeTotalMinor: result.voidedChargeTotalMinor,
-      receivedTotalMinor: result.receivedTotalMinor,
-      outstandingTotalMinor: result.outstandingTotalMinor,
-      refundTotalMinor: result.refundTotalMinor,
-      varianceMinor: result.varianceMinor,
-      varianceAdjusted: false,
-      byPaymentMethod: result.byPaymentMethod.map((row) => ({ ...row })),
-      byServiceItem: result.byServiceItem.map((row) => ({
-        serviceItemId: row.erpItemCode.slice(0, 64),
-        serviceName: row.serviceName,
-        postedChargeTotalMinor: row.postedChargeTotalMinor,
-        postedChargeCount: row.postedChargeCount,
-      })),
-    };
+  async recordExpense(
+    context: BillingOperationContext,
+    input: BillingExpenseCreateInput,
+    actorId: string,
+    actorRole: string,
+  ): Promise<BillingExpense> {
+    this.requireMapped(context);
+    void input;
+    void actorId;
+    void actorRole;
+    throw new AppError(
+      503,
+      "BILLING_EXPENSE_LEDGER_UNAVAILABLE",
+      "支出账本尚未接入 ERP，无法登记支出。",
+      true,
+    );
+  }
+
+  async listExpenses(
+    context: RequestContext,
+    query: BillingExpenseQuery,
+  ): Promise<BillingExpense[]> {
+    this.requireMapped(context);
+    void query;
+    throw new AppError(
+      503,
+      "BILLING_EXPENSE_LEDGER_UNAVAILABLE",
+      "支出账本尚未接入 ERP，无法核实支出明细。",
+      true,
+    );
+  }
+
+  async voidExpense(
+    context: BillingOperationContext,
+    expenseId: string,
+    input: BillingExpenseVoidInput,
+  ): Promise<BillingExpense> {
+    this.requireMapped(context);
+    void expenseId;
+    void input;
+    throw new AppError(
+      503,
+      "BILLING_EXPENSE_LEDGER_UNAVAILABLE",
+      "支出账本尚未接入 ERP，无法作废支出。",
+      true,
+    );
   }
 
   private requireMapped(context: RequestContext): ClinicErpMapping {

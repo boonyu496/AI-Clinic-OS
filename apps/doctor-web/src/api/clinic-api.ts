@@ -373,6 +373,7 @@ export interface BillingCharge {
   sourceSystem?: string;
   sourceRecordId?: string;
   patientId?: string;
+  creditNote?: string;
   voidReason?: string;
   lines: BillingChargeLine[];
   payments: BillingPayment[];
@@ -383,6 +384,34 @@ export interface EncounterBillingStatus {
   encounterId: string;
   status: "NOT_STARTED" | "DRAFT" | "PAYMENT_DUE" | "PAID" | "VOIDED";
   chargeCount: number;
+}
+
+export type BillingExpenseCategory =
+  | "OFFICE_SUPPLIES"
+  | "UTILITIES"
+  | "COURIER"
+  | "MEDICAL_SUPPLIES"
+  | "MISCELLANEOUS";
+
+export type BillingExpenseStatus = "RECORDED" | "VOIDED";
+
+export interface BillingExpense {
+  id: string;
+  businessDate: string;
+  category: BillingExpenseCategory;
+  amountMinor: number;
+  currency: string;
+  paymentMethod: "CASH" | "EXTERNAL_CONFIRMED";
+  payee: string;
+  description: string;
+  externalChannel?: string | undefined;
+  externalReference?: string | undefined;
+  status: BillingExpenseStatus;
+  recordedAt: string;
+  actorId?: string;
+  actorRole?: string;
+  voidReason?: string | undefined;
+  voidedAt?: string | undefined;
 }
 
 export interface BillingDailySummary {
@@ -396,13 +425,21 @@ export interface BillingDailySummary {
   receivedTotalMinor: number;
   outstandingTotalMinor: number;
   refundTotalMinor: number;
+  expenseTotalMinor?: number;
+  netCashDrawerMinor?: number;
   varianceMinor: number;
   varianceAdjusted: false;
   byPaymentMethod: Array<{
     method: "CASH" | "EXTERNAL_CONFIRMED";
     receivedMinor: number;
     refundMinor: number;
+    expenseMinor?: number;
     netMinor: number;
+  }>;
+  byExpenseCategory?: Array<{
+    category: BillingExpenseCategory;
+    totalMinor: number;
+    count: number;
   }>;
 }
 
@@ -949,7 +986,9 @@ export async function getBillableServiceItems(): Promise<
 
 export async function createBillingCharge(
   input: {
-    encounterId?: string;
+    encounterId?: string | undefined;
+    patientId?: string | undefined;
+    creditNote?: string | undefined;
     businessDate: string;
     currency: string;
     lines: Array<{ serviceItemId: string; quantityDecimal: string }>;
@@ -998,8 +1037,8 @@ export async function recordBillingPayment(
   input: {
     method: "CASH" | "EXTERNAL_CONFIRMED";
     amountMinor: number;
-    externalChannel?: string;
-    externalReference?: string;
+    externalChannel?: string | undefined;
+    externalReference?: string | undefined;
   },
   idempotencyKey: string,
 ): Promise<BillingCharge> {
@@ -1067,6 +1106,67 @@ export async function getBillingDailySummary(
     data: { dailySummary: BillingDailySummary };
   }>(`/v1/billing/daily-summary?date=${encodeURIComponent(date)}`);
   return response.data.dailySummary;
+}
+
+export async function recordBillingExpense(
+  input: {
+    businessDate: string;
+    category: BillingExpenseCategory;
+    amountMinor: number;
+    currency?: string | undefined;
+    paymentMethod: "CASH" | "EXTERNAL_CONFIRMED";
+    payee: string;
+    description: string;
+    externalChannel?: string | undefined;
+    externalReference?: string | undefined;
+  },
+  idempotencyKey: string,
+): Promise<BillingExpense> {
+  const response = await apiRequest<{ data: { expense: BillingExpense } }>(
+    "/v1/billing/expenses",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": idempotencyKey,
+      },
+      body: JSON.stringify(input),
+    },
+  );
+  return response.data.expense;
+}
+
+export async function getBillingExpenses(params?: {
+  date?: string;
+  status?: BillingExpenseStatus;
+}): Promise<BillingExpense[]> {
+  const query = new URLSearchParams();
+  if (params?.date) query.set("date", params.date);
+  if (params?.status) query.set("status", params.status);
+  const qs = query.toString();
+  const response = await apiRequest<{ data: { expenses: BillingExpense[] } }>(
+    `/v1/billing/expenses${qs ? `?${qs}` : ""}`,
+  );
+  return response.data.expenses;
+}
+
+export async function voidBillingExpense(
+  expenseId: string,
+  input: { reason: string },
+  idempotencyKey: string,
+): Promise<BillingExpense> {
+  const response = await apiRequest<{ data: { expense: BillingExpense } }>(
+    `/v1/billing/expenses/${encodeURIComponent(expenseId)}/void`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": idempotencyKey,
+      },
+      body: JSON.stringify(input),
+    },
+  );
+  return response.data.expense;
 }
 
 export async function getTodayTaskBoard(

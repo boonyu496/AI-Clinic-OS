@@ -4,6 +4,7 @@ import {
   applyPayment,
   applyRefund,
   assembleDraftCharge,
+  assembleExpense,
   assembleOpeningReceivableCharge,
   aggregateDailySummary,
   billingCopy,
@@ -11,6 +12,7 @@ import {
   postDraftCharge,
   summarizeEncounterBilling,
   voidChargeRecord,
+  voidExpenseRecord,
   toBillableServiceItem,
   type ErpItemPriceSnapshot,
 } from "./billing.js";
@@ -328,5 +330,241 @@ describe("billing money and price snapshot", () => {
     expect(charge.priceSourceContractVersion).toBe(
       "aci0132-opening-receivable-v1",
     );
+  });
+
+  it("supports patientId and creditNote on draft charges", () => {
+    const charge = assembleDraftCharge({
+      chargeId: "charge-credit-1",
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      businessDate: "2026-09-08",
+      currency: "CNY",
+      createInput: {
+        businessDate: "2026-09-08",
+        currency: "CNY",
+        patientId: "patient-100",
+        creditNote: "熟人挂账，约定下周复诊时结清",
+        lines: [{ serviceItemId: "consultation", quantityDecimal: "1" }],
+      },
+      prices: [consultation],
+      sourceOperationId: "billing:op-credit",
+      correlationId: "corr-credit",
+      providerReference: "memory:billing",
+    });
+    expect(charge.patientId).toBe("patient-100");
+    expect(charge.creditNote).toBe("熟人挂账，约定下周复诊时结清");
+    expect(charge.outstandingMinor).toBe(3000);
+  });
+
+  it("records and voids daily clinic expenses with exact reason and audit metadata", () => {
+    const expense = assembleExpense({
+      expenseId: "exp-1",
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      createInput: {
+        businessDate: "2026-09-08",
+        category: "OFFICE_SUPPLIES",
+        amountMinor: 4500,
+        currency: "CNY",
+        paymentMethod: "CASH",
+        payee: "晨光文具",
+        description: "门诊处方纸与打印机色带采购",
+      },
+      actorId: "doctor-1",
+      actorRole: "DOCTOR",
+      sourceOperationId: "billing:op-exp-1",
+      correlationId: "corr-exp-1",
+    });
+
+    expect(expense.id).toBe("exp-1");
+    expect(expense.category).toBe("OFFICE_SUPPLIES");
+    expect(expense.amountMinor).toBe(4500);
+    expect(expense.status).toBe("RECORDED");
+    expect(expense.payee).toBe("晨光文具");
+
+    // Voiding
+    const voided = voidExpenseRecord(
+      expense,
+      { reason: "开票金额有误，重开" },
+      "2026-09-08T10:00:00.000Z",
+    );
+    expect(voided.status).toBe("VOIDED");
+    expect(voided.voidReason).toBe("开票金额有误，重开");
+    expect(voided.voidedAt).toBe("2026-09-08T10:00:00.000Z");
+
+    // Cannot void again
+    expect(() =>
+      voidExpenseRecord(voided, { reason: "再次作废" }, "2026-09-08T10:05:00.000Z"),
+    ).toThrowError(BillingRuleError);
+
+    // Empty reason rejected
+    expect(() =>
+      voidExpenseRecord(expense, { reason: "   " }, "2026-09-08T10:05:00.000Z"),
+    ).toThrowError(BillingRuleError);
+  });
+
+  it("aggregates daily summary including expenses and cash drawer balance", () => {
+    // 1 posted charge: 3000 + 10000 = 13000
+    const charge = postDraftCharge(draft());
+    // Pay cash 10000 (partial payment, 3000 outstanding credit)
+    const paidCharge = applyPayment(charge, {
+      paymentId: "pay-1",
+      method: "CASH",
+      amountMinor: 10000,
+      receivedAt: "2026-09-08T03:00:00.000Z",
+      sourceOperationId: "op-pay",
+      correlationId: "corr-pay",
+    });
+    // Refund cash 2000
+    const refundedCharge = applyRefund(paidCharge, {
+      refundId: "ref-1",
+      method: "CASH",
+      amountMinor: 2000,
+      reason: "减少注射次数退款",
+      reasonCode: "REFUND",
+      refundedAt: "2026-09-08T04:00:00.000Z",
+      sourceOperationId: "op-ref",
+      correlationId: "corr-ref",
+    });
+
+    // 2 expenses: 1 cash 1500 (active), 1 cash 500 (voided)
+    const activeExpense = assembleExpense({
+      expenseId: "exp-active",
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      createInput: {
+        businessDate: "2026-09-08",
+        category: "UTILITIES",
+        amountMinor: 1500,
+        currency: "CNY",
+        paymentMethod: "CASH",
+        payee: "顺丰快递",
+        description: "检验标本急送快递费",
+      },
+      actorId: "nurse-1",
+      actorRole: "NURSE",
+      sourceOperationId: "op-exp-active",
+      correlationId: "corr-exp-active",
+    });
+
+    const voidedExpense = voidExpenseRecord(
+      assembleExpense({
+        expenseId: "exp-voided",
+        tenantId: "tenant-a",
+        clinicId: "clinic-a",
+        createInput: {
+          businessDate: "2026-09-08",
+          category: "MISCELLANEOUS",
+          amountMinor: 500,
+          currency: "CNY",
+          paymentMethod: "CASH",
+          payee: "保洁",
+          description: "误录入",
+        },
+        actorId: "doctor-1",
+        actorRole: "DOCTOR",
+        sourceOperationId: "op-exp-void",
+        correlationId: "corr-exp-void",
+      }),
+      { reason: "重复录入作废" },
+      "2026-09-08T05:00:00.000Z",
+    );
+
+    const summary = aggregateDailySummary({
+      businessDate: "2026-09-08",
+      clinicTimezone: "Asia/Shanghai",
+      currency: "CNY",
+      charges: [refundedCharge],
+      expenses: [activeExpense, voidedExpense],
+    });
+
+    // Charge stats
+    expect(summary.postedChargeTotalMinor).toBe(13000);
+    expect(summary.receivedTotalMinor).toBe(8000); // 10000 - 2000
+    expect(summary.refundTotalMinor).toBe(2000);
+    expect(summary.outstandingTotalMinor).toBe(5000); // 13000 - 8000
+    expect(summary.varianceMinor).toBe(0);
+
+    // Expense stats
+    expect(summary.expenseTotalMinor).toBe(1500); // only active expense
+    // Cash drawer net = cash received (8000) - cash expense (1500) = 6500
+    expect(summary.netCashDrawerMinor).toBe(6500);
+
+    // By category
+    const utilitiesCategory = summary.byExpenseCategory.find(
+      (c) => c.category === "UTILITIES",
+    );
+    expect(utilitiesCategory?.totalMinor).toBe(1500);
+    expect(utilitiesCategory?.count).toBe(1);
+
+    const miscCategory = summary.byExpenseCategory.find(
+      (c) => c.category === "MISCELLANEOUS",
+    );
+    expect(miscCategory?.totalMinor).toBe(0);
+    expect(miscCategory?.count).toBe(0);
+  });
+
+  it("strictly separates Asia/Shanghai cross-midnight business dates for daily aggregation", () => {
+    // 2026-09-28 23:59:59 CST (UTC 2026-09-28T15:59:59.000Z) -> businessDate: 2026-09-28
+    const day1Expense = assembleExpense({
+      expenseId: "exp-day1",
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      createInput: {
+        businessDate: "2026-09-28",
+        category: "OFFICE_SUPPLIES",
+        amountMinor: 2000,
+        currency: "CNY",
+        paymentMethod: "CASH",
+        payee: "老周五金",
+        description: "28日夜班采购灯泡",
+      },
+      actorId: "doctor-1",
+      actorRole: "DOCTOR",
+      sourceOperationId: "op-day1",
+      correlationId: "corr-day1",
+    });
+
+    // 2026-09-29 00:00:01 CST (UTC 2026-09-28T16:00:01.000Z) -> businessDate: 2026-09-29
+    const day2Expense = assembleExpense({
+      expenseId: "exp-day2",
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      createInput: {
+        businessDate: "2026-09-29",
+        category: "MEDICAL_SUPPLIES",
+        amountMinor: 5000,
+        currency: "CNY",
+        paymentMethod: "CASH",
+        payee: "卫材仓库",
+        description: "29日清晨领用纱布耗材",
+      },
+      actorId: "doctor-1",
+      actorRole: "DOCTOR",
+      sourceOperationId: "op-day2",
+      correlationId: "corr-day2",
+    });
+
+    const summaryDay1 = aggregateDailySummary({
+      businessDate: "2026-09-28",
+      clinicTimezone: "Asia/Shanghai",
+      currency: "CNY",
+      charges: [],
+      expenses: [day1Expense],
+    });
+    expect(summaryDay1.businessDate).toBe("2026-09-28");
+    expect(summaryDay1.expenseTotalMinor).toBe(2000);
+    expect(summaryDay1.netCashDrawerMinor).toBe(-2000);
+
+    const summaryDay2 = aggregateDailySummary({
+      businessDate: "2026-09-29",
+      clinicTimezone: "Asia/Shanghai",
+      currency: "CNY",
+      charges: [],
+      expenses: [day2Expense],
+    });
+    expect(summaryDay2.businessDate).toBe("2026-09-29");
+    expect(summaryDay2.expenseTotalMinor).toBe(5000);
+    expect(summaryDay2.netCashDrawerMinor).toBe(-5000);
   });
 });

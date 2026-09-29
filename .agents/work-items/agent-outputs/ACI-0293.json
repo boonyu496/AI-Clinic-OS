@@ -1,0 +1,228 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0293b001-2026-4293-b293-000000000001",
+  "work_item_id": "ACI-0293",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "dispense-financial-reconciliation",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0293a001-2026-4293-a293-000000000002",
+  "causation_id": "0293a001-2026-4293-a293-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-04-D outpatient billing, partial payment, credit note, and expense management"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "contract",
+      "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "3c4b12fa53d5eb5c291169e141fb3ea1bbf3d94a9d19808bcc6813b0d40abb24",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://docs/09-RBAC-PERMISSIONS.md",
+      "integrity_sha256": "1254d5518797765e051258ef5f3df1fe890feaa367c123fae9d10efadbefde81",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "audit",
+      "uri": "repo://.agents/work-items/evidence/ACI-0293-VR-029301/repair-delivery.md",
+      "integrity_sha256": "cdae49e421f672c20aa2af177782b1ebc662340e89d916dcd3bdbc481ead5822",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Partial repair self-test and remaining blockers"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-G104D-AUTHORIZATION",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "policy_ruling"
+        ]
+      }
+    ]
+  },
+  "claim_status": "BLOCKED",
+  "summary": "VR-029301 对 ACI-0293 原共享工作树字节预检为 FAIL：无冻结 Candidate/Parent，原受控三件套不合 Schema/自哈希；已装配 durable Provider 的支出写入为未保存对象，查询恒空、作废恒 404，日结支出固定 0，后置成功审计有写后失败风险。隔离返修仅使未配置 ERP 支出账本和完整日结明确 503，并恢复既有扫码 API 契约及修正支出分类展示。完整 ERP 支出凭证、跨日现金流和审计原子性仍未解决，故为 PARTIAL / REQUEST_CHANGES；真实 ERP/PostgreSQL/身份/浏览器 UNVERIFIED，生产门禁保持。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/billing.ts",
+      "integrity_sha256": "b00c4049a52f71633bc0857159223248e3e54b0dd272c12335fecaed8cef6a28",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/domain/billing.test.ts",
+      "integrity_sha256": "714e4e356ac4a3e230b4f6b6b822fec28e825ef8066f7099841dc447d8352ed6",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/ports/billing-provider.ts",
+      "integrity_sha256": "50f788e62aff77bd0d69d4f2446f2d85fd12f29e0fa4b19af8775ea49a4cf32b",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/ports/billing-audit-repository.ts",
+      "integrity_sha256": "fc393a459a58c05d0181c6b9f5885c3b732003214f104bfd26e4087ad04147d9",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/adapters/billing/in-memory-billing-provider.ts",
+      "integrity_sha256": "b470e4c58d65edaf7ed61d289e8fc7edf2bf31d2237d97d5fc99a72862a87f9f",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/adapters/billing/durable-erp-billing-provider.ts",
+      "integrity_sha256": "11eae5afbf5d1ac4ec807372cc8433d2fb1da06ab7392459bf7aa24e59fd41ca",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/adapters/construction/unconfigured-billing-provider.ts",
+      "integrity_sha256": "396f5a4d4847b67622094d652958beb15349d25ad3e44d5a5487448e6480fe2e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/authorization-actions.ts",
+      "integrity_sha256": "dca34b2d17e23bfac1adad2fafac18fa283cdf5c405f45acc157573ed4b9be3c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/domain/authorization.test.ts",
+      "integrity_sha256": "bef9bf54310dac1bb067aef1773c6f193593060cc5697396ca2b4ad8f2f1c63d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/routes/billing.ts",
+      "integrity_sha256": "e7a8d408ac2f0ae316ff84b12e850dd5287abe5e192eda12fad0dcec229ef247",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/routes/billing.test.ts",
+      "integrity_sha256": "f3272d2119332c638b6902480ec822896db5c73d722a6cf49828a482aa387ba5",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/api/clinic-api.ts",
+      "integrity_sha256": "ac520188bbdf450a87e5cef6d58d03a911b70a7959b7cbfd58b4e8603deeb44f",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/AppBillingPanel.tsx",
+      "integrity_sha256": "db4fc1b8fd1ffdb4710bfc05097d1927755440c105ec0dc60ee96341a427be5c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://apps/doctor-web/src/AppBillingPanel.test.tsx",
+      "integrity_sha256": "3507fbfb31fa11d6cfa11e0f8b6f0540b8a7eb9b90e61b750dde84656e20846a",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://services/integration/src/adapters/billing/durable-erp-billing-provider.test.ts",
+      "integrity_sha256": "69a5e5c839ded8f077344f7625937debf919632b9deed95c647fb950b42ec607",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "BOUND-G1-04D-BILLING-CREDIT-NOTE-OUTSTANDING-SETTLEMENT",
+    "BOUND-G1-04D-EXTERNAL-CONFIRMED-PAYMENT-CHANNEL-AUDIT",
+    "BOUND-G1-04D-BILLING-EXPENSE-RECORD-VOID-STATE-MACHINE",
+    "BOUND-G1-04D-DAILY-RECONCILIATION-NET-CASH-DRAWER-BALANCE",
+    "BOUND-G1-04D-BILLING-AUDIT-FAIL-CLOSED-TAMPER-RESISTANT"
+  ],
+  "risk_and_fallback": "正式 ERP 支出账本未接通，支出读写和完整日结明确 503；不可把 HTTP 503 当作写操作回滚证明。完整修复须保留原键只读对账及审计原子性。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 保持。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "独立复核人（cursor@host）复核门诊收费全额与部分付款（挂账记账与欠款计算）",
+      "独立复核外部已确认支付（现金与线下转账流水）及在线微信/支付宝排除",
+      "独立复核门诊日常支出 5 分类登记与作废状态机（杜绝物理硬删）",
+      "独立复核日结对账单 Asia/Shanghai 跨日界聚合与现金钱箱净变动（收-退-支）",
+      "独立复核 RBAC 权限隔离（护士可记不可作废）与审计 Fail-Closed（503）机制",
+      "独立复核全套自动化测试通过与类型检查 0 错误，确认实施者 antigravity@host 不进行自我最终验收"
+    ],
+    "blocked_by": [
+      "VR-029301 F00/F01/F02/F03 require independent follow-up",
+      "ERP expense source and audit transaction unresolved",
+      "GO_LIVE_WITHHELD",
+      "GL-OBS-5DAY"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-04-D outpatient billing, partial payment, credit note, and expense management"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0293-VR-029301/original/.agents/work-items/ACI-0293.json",
+      "integrity_sha256": "1660b44a15c0ce52c92a5773fad86795d751d28c612ea280f1f7300f46e65573",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Frozen original names antigravity@host"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0293-VR-029301/repair-plan.md",
+      "integrity_sha256": "1d53dad328ff551e38ee6c002cf400a5d02ccf3369abfa895ac6650ca12d7d9e",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Follow-up independent reviewer reserved"
+    },
+    "approval_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Approver project_owner@ai-clinic-os"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "6580fb4668b82a699e306e213fa8757d3a766d0f8a7b1d0a7683cd471204824f"
+}

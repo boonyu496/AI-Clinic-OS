@@ -3,6 +3,7 @@ import {
   applyPayment,
   applyRefund,
   assembleDraftCharge,
+  assembleExpense,
   assembleOpeningReceivableCharge,
   aggregateDailySummary,
   billingClinicTimezone,
@@ -10,6 +11,7 @@ import {
   postDraftCharge,
   summarizeEncounterBilling,
   voidChargeRecord,
+  voidExpenseRecord,
   type BillingCharge,
   type BillingChargeCreateInput,
   type BillingChargeVoidInput,
@@ -20,6 +22,10 @@ import {
   type DailySummary,
   type DailySummaryQuery,
   type ServiceItemSearch,
+  type BillingExpense,
+  type BillingExpenseCreateInput,
+  type BillingExpenseVoidInput,
+  type BillingExpenseQuery,
 } from "../../domain/billing.js";
 import { AppError } from "../../errors.js";
 import type { RequestContext } from "../../domain/patient.js";
@@ -35,8 +41,10 @@ function scopedKey(context: RequestContext, id: string): string {
 
 export class InMemoryBillingProvider implements BillingProvider {
   private readonly charges = new Map<string, BillingCharge>();
+  private readonly expenses = new Map<string, BillingExpense>();
   private readonly idempotency = new Map<string, string>();
   private sequence = 0;
+  private expenseSequence = 0;
 
   constructor(private readonly priceReader: ErpNextPriceReader) {}
 
@@ -207,13 +215,90 @@ export class InMemoryBillingProvider implements BillingProvider {
     const charges = [...this.charges.entries()]
       .filter(([key]) => key.startsWith(prefix))
       .map(([, charge]) => charge);
-    const currency = charges[0]?.currency ?? "CNY";
+    const expenses = [...this.expenses.entries()]
+      .filter(([key]) => key.startsWith(prefix))
+      .map(([, expense]) => expense);
+    const currency = charges[0]?.currency ?? expenses[0]?.currency ?? "CNY";
     return aggregateDailySummary({
       businessDate: query.date,
       clinicTimezone: billingClinicTimezone,
       currency,
       charges,
+      expenses,
     });
+  }
+
+  async recordExpense(
+    context: BillingOperationContext,
+    input: BillingExpenseCreateInput,
+    actorId: string,
+    actorRole: string,
+  ): Promise<BillingExpense> {
+    const replayKey = `${scopedKey(context, context.idempotencyKey)}:expense-record`;
+    const existingId = this.idempotency.get(replayKey);
+    if (existingId) {
+      const existing = this.expenses.get(scopedKey(context, existingId));
+      if (existing) return existing;
+    }
+    this.expenseSequence += 1;
+    const expense = assembleExpense({
+      expenseId: `exp-${this.expenseSequence}`,
+      tenantId: context.tenantId,
+      clinicId: context.clinicId,
+      createInput: input,
+      actorId,
+      actorRole,
+      sourceOperationId: context.sourceOperationId,
+      correlationId: context.correlationId,
+    });
+    this.expenses.set(scopedKey(context, expense.id), expense);
+    this.idempotency.set(replayKey, expense.id);
+    return expense;
+  }
+
+  async listExpenses(
+    context: RequestContext,
+    query: BillingExpenseQuery,
+  ): Promise<BillingExpense[]> {
+    const prefix = `${context.tenantId}:${context.clinicId}:`;
+    return [...this.expenses.entries()]
+      .filter(([key]) => key.startsWith(prefix))
+      .map(([, expense]) => expense)
+      .filter((expense) =>
+        query.date ? expense.businessDate === query.date : true,
+      )
+      .sort((a, b) => b.recordedAt.localeCompare(a.recordedAt));
+  }
+
+  async voidExpense(
+    context: BillingOperationContext,
+    expenseId: string,
+    input: BillingExpenseVoidInput,
+  ): Promise<BillingExpense> {
+    const replayKey = `${scopedKey(context, context.idempotencyKey)}:expense-void:${expenseId}`;
+    const existingId = this.idempotency.get(replayKey);
+    if (existingId) {
+      const existing = this.expenses.get(scopedKey(context, existingId));
+      if (existing) return existing;
+    }
+    const key = scopedKey(context, expenseId);
+    const existing = this.expenses.get(key);
+    if (!existing) {
+      throw new AppError(
+        404,
+        "BILLING_EXPENSE_NOT_FOUND",
+        "当前诊所未找到该支出记录。",
+        false,
+      );
+    }
+    const updated = voidExpenseRecord(
+      existing,
+      input,
+      new Date().toISOString(),
+    );
+    this.expenses.set(key, updated);
+    this.idempotency.set(replayKey, updated.id);
+    return updated;
   }
 
   private requireCharge(
