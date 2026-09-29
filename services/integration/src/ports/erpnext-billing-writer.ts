@@ -4,7 +4,7 @@ export const erpNextBillingMappingVersion =
   "aci0147-billing-posting-v1" as const;
 
 export type ErpBillingDocumentKind =
-  "SALES_INVOICE" | "PAYMENT_ENTRY" | "PAYMENT_REFUND";
+  "SALES_INVOICE" | "PAYMENT_ENTRY" | "PAYMENT_REFUND" | "EXPENSE_VOUCHER";
 export type ErpBillingOutcome = "POSTED" | "REJECTED" | "UNKNOWN";
 
 export type ErpBillingRejectionCode =
@@ -45,6 +45,16 @@ export interface ErpPaymentEntryInput extends ErpBillingIdentity {
 }
 
 export type ErpRefundEntryInput = ErpPaymentEntryInput;
+
+export interface ErpExpenseEntryInput extends ErpBillingIdentity {
+  currency: "CNY";
+  businessDate: string;
+  amountMinor: number;
+  modeOfPayment: "Cash";
+  category: string;
+  payee: string;
+  description: string;
+}
 
 export interface ErpBillingQueryInput extends ErpBillingIdentity {
   documentKind: ErpBillingDocumentKind;
@@ -127,6 +137,11 @@ export interface ErpNextBillingWriter {
   ): Promise<ErpBillingReceipt | undefined>;
   voidInvoice(input: ErpBillingIdentity): Promise<ErpBillingReceipt>;
   queryDailyClose(input: ErpDailyCloseQueryInput): Promise<ErpDailyCloseResult>;
+  postExpense?(input: ErpExpenseEntryInput): Promise<ErpBillingReceipt>;
+  queryExpense?(
+    input: ErpBillingIdentity,
+  ): Promise<ErpBillingReceipt | undefined>;
+  voidExpense?(input: ErpBillingIdentity): Promise<ErpBillingReceipt>;
 }
 
 export type ErpNextBillingWriteErrorCode =

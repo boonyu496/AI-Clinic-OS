@@ -6,6 +6,7 @@ import {
   erpNextInvoicePayloadHash,
   erpNextPaymentPayloadHash,
   erpNextRefundPayloadHash,
+  erpNextExpensePayloadHash,
   minorUnitsToYuanString,
 } from "./erpnext-rest-billing-writer.js";
 
@@ -128,6 +129,52 @@ function cancelledInvoice(name: string) {
   return {
     ...postedInvoice(name, 0),
     docstatus: 2 as const,
+  };
+}
+
+function writerWithExpense(fetchImpl: typeof fetch) {
+  return new ErpNextRestBillingWriter({
+    baseUrl: "http://lab.localhost:8000",
+    siteHost: "lab.localhost",
+    apiKey: "synthetic-key",
+    apiSecret: "synthetic-secret",
+    company: "AI Clinic Synthetic",
+    receivableAccount: "Debtors - ACS",
+    incomeAccount: "Sales - ACS",
+    cashAccount: "Cash - ACS",
+    expenseAccount: "Operating Expenses - ACS",
+    fetchImpl,
+  });
+}
+
+const expenseInput: ErpExpenseEntryInput = {
+  scope: { tenantId: "tenant-a", clinicId: "clinic-a" },
+  correlationId: "corr-exp-1",
+  sourceEventId: "evt-exp-1",
+  idempotencyKey: "chg-exp-1",
+  currency: "CNY",
+  businessDate: "2026-09-09",
+  amountMinor: 2500,
+  modeOfPayment: "Cash",
+  category: "OFFICE_SUPPLIES",
+  payee: "晨光文具",
+  description: "门诊处方纸",
+};
+
+function postedJournalEntry(name: string) {
+  return {
+    name,
+    docstatus: 1 as const,
+    total_debit: 25,
+    user_remark: "[OFFICE_SUPPLIES] 晨光文具: 门诊处方纸",
+    custom_ai_clinic_operation_hash: erpNextBillingOperationHash({
+      ...expenseInput,
+      documentKind: "EXPENSE_VOUCHER",
+    }),
+    custom_ai_clinic_payload_hash: erpNextExpensePayloadHash(expenseInput),
+    custom_ai_clinic_tenant_id: "tenant-a",
+    custom_ai_clinic_clinic_id: "clinic-a",
+    custom_ai_clinic_mapping_version: "aci0147-billing-posting-v1",
   };
 }
 
@@ -748,5 +795,115 @@ describe("ErpNextRestBillingWriter", () => {
     await expect(
       writer(fetchImpl).queryDailyClose(dailyCloseQuery),
     ).resolves.toEqual({ outcome: "UNKNOWN" });
+  });
+  it("fails closed when expenseAccount is not configured on postExpense, queryExpense, voidExpense", async () => {
+    const fetchImpl = vi.fn<typeof fetch>();
+    const unconfiguredWriter = writer(fetchImpl);
+    await expect(unconfiguredWriter.postExpense(expenseInput)).rejects.toEqual(
+      new ErpNextBillingWriteError("ERPNEXT_BILLING_WRITE_UNAVAILABLE", false),
+    );
+    await expect(unconfiguredWriter.queryExpense(expenseInput)).rejects.toEqual(
+      new ErpNextBillingWriteError("ERPNEXT_BILLING_WRITE_UNAVAILABLE", false),
+    );
+    await expect(unconfiguredWriter.voidExpense(expenseInput)).rejects.toEqual(
+      new ErpNextBillingWriteError("ERPNEXT_BILLING_WRITE_UNAVAILABLE", false),
+    );
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it("creates and submits a Journal Entry for postExpense and confirms docstatus 1", async () => {
+    const fetchImpl = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(response(200, { data: [] }))
+      .mockResolvedValueOnce(
+        response(200, { data: { name: "ACC-JV-2026-00001" } }),
+      )
+      .mockResolvedValueOnce(response(200, {}))
+      .mockResolvedValueOnce(
+        response(200, { data: [postedJournalEntry("ACC-JV-2026-00001")] }),
+      );
+
+    const receipt =
+      await writerWithExpense(fetchImpl).postExpense(expenseInput);
+    expect(receipt).toEqual({
+      outcome: "POSTED",
+      kind: "EXPENSE_VOUCHER",
+      erpDocumentId: "ACC-JV-2026-00001",
+      paidMinor: 2500,
+      grandTotalMinor: 2500,
+    });
+    expect(fetchImpl).toHaveBeenCalledTimes(4);
+    expect(fetchImpl.mock.calls[1]?.[1]?.method).toBe("POST");
+    expect(String(fetchImpl.mock.calls[1]?.[0])).toContain("Journal%20Entry");
+    const sentBody = JSON.parse(String(fetchImpl.mock.calls[1]?.[1]?.body));
+    expect(sentBody.voucher_type).toBe("Journal Entry");
+    expect(sentBody.accounts).toHaveLength(2);
+    expect(sentBody.accounts[0].account).toBe("Operating Expenses - ACS");
+    expect(sentBody.accounts[0].debit_in_account_currency).toBe(25);
+    expect(sentBody.accounts[1].account).toBe("Cash - ACS");
+    expect(sentBody.accounts[1].credit_in_account_currency).toBe(25);
+  });
+
+  it("returns existing submitted Journal Entry on idempotent replay without duplicate create", async () => {
+    const fetchImpl = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(
+        response(200, { data: [postedJournalEntry("ACC-JV-2026-00001")] }),
+      );
+
+    const receipt =
+      await writerWithExpense(fetchImpl).postExpense(expenseInput);
+    expect(receipt).toEqual({
+      outcome: "POSTED",
+      kind: "EXPENSE_VOUCHER",
+      erpDocumentId: "ACC-JV-2026-00001",
+      paidMinor: 2500,
+      grandTotalMinor: 2500,
+    });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect(fetchImpl.mock.calls[0]?.[1]?.method).toBe("GET");
+  });
+
+  it("cancels a submitted Journal Entry for voidExpense and confirms docstatus 2", async () => {
+    const cancelledEntry = {
+      ...postedJournalEntry("ACC-JV-2026-00001"),
+      docstatus: 2 as const,
+    };
+    const fetchImpl = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(
+        response(200, { data: [postedJournalEntry("ACC-JV-2026-00001")] }),
+      )
+      .mockResolvedValueOnce(response(200, {}))
+      .mockResolvedValueOnce(response(200, { data: cancelledEntry }));
+
+    const receipt =
+      await writerWithExpense(fetchImpl).voidExpense(expenseInput);
+    expect(receipt).toEqual({
+      outcome: "POSTED",
+      kind: "EXPENSE_VOUCHER",
+      erpDocumentId: "ACC-JV-2026-00001",
+    });
+    expect(fetchImpl).toHaveBeenCalledTimes(3);
+    expect(String(fetchImpl.mock.calls[1]?.[0])).toContain("method/cancel");
+  });
+
+  it("queries a submitted Journal Entry via queryExpense without creating documents", async () => {
+    const fetchImpl = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(
+        response(200, { data: [postedJournalEntry("ACC-JV-2026-00001")] }),
+      );
+
+    const receipt =
+      await writerWithExpense(fetchImpl).queryExpense(expenseInput);
+    expect(receipt).toEqual({
+      outcome: "POSTED",
+      kind: "EXPENSE_VOUCHER",
+      erpDocumentId: "ACC-JV-2026-00001",
+      paidMinor: 2500,
+      grandTotalMinor: 2500,
+    });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
 });

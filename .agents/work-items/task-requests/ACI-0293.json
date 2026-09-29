@@ -88,7 +88,10 @@
     "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
     ".agents/work-items/**",
     "AI-ONDUTY.md",
-    "AI-HANDOFF.md"
+    "AI-HANDOFF.md",
+    "services/integration/src/adapters/erpnext/erpnext-rest-billing-writer*",
+    "services/integration/src/ports/erpnext-billing-writer*",
+    "services/integration/src/database/billing-charge-store*"
   ],
   "forbidden_actions": [
     "禁止在代码、工单或测试中硬编码真实患者隐私信息（PHI）",
@@ -128,5 +131,5 @@
     "billing_expense_and_daily_summary_records"
   ],
   "fallback": "支出 ERP 凭证和审计终态无法证明时停止写入与完整日结，保留原操作键人工对账。",
-  "integrity_sha256": "74cfae63de664c5d0892b8519ddf33f22d208b26327a44a4ac163774c48e122e"
+  "integrity_sha256": "a66214b0220c4e2b0ab18061414e43be29c0186bb652532d3c045ad27f2ace80"
 }

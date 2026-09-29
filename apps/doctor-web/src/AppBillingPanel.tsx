@@ -65,8 +65,56 @@ function expenseCategoryLabel(category: BillingExpenseCategory): string {
   }[category];
 }
 
+const pendingBillingKeyStorage = "clinic-billing-pending-operation-key";
+
+function readPendingBillingKey(): string | undefined {
+  try {
+    return sessionStorage.getItem(pendingBillingKeyStorage) ?? undefined;
+  } catch {
+    return "STORAGE_UNAVAILABLE";
+  }
+}
+
+function clearPendingBillingKey(): void {
+  try {
+    sessionStorage.removeItem(pendingBillingKeyStorage);
+  } catch {
+    // A failed clear keeps the write gate closed on the next read.
+  }
+}
+
 function newKey(): string {
-  return crypto.randomUUID();
+  if (readPendingBillingKey()) {
+    throw new Error("上一笔经营写入尚未核对，不能生成新的操作键。");
+  }
+  const key = crypto.randomUUID();
+  try {
+    sessionStorage.setItem(pendingBillingKeyStorage, key);
+    if (sessionStorage.getItem(pendingBillingKeyStorage) !== key) {
+      throw new Error("操作键未保存");
+    }
+  } catch {
+    throw new Error("无法保存经营操作键，已阻止写入。请检查浏览器存储。");
+  }
+  return key;
+}
+
+function isKnownBillingNoWrite(error: unknown): boolean {
+  if (!(error instanceof ClinicApiError)) return false;
+  if (
+    error.code === "BILLING_WRITE_OUTCOME_UNKNOWN" ||
+    error.code === "IDEMPOTENCY_CONFLICT"
+  ) {
+    return false;
+  }
+  return (
+    (error.status !== undefined && error.status >= 400 && error.status < 500) ||
+    [
+      "BILLING_AUDIT_FAILED",
+      "BILLING_EXPENSE_LEDGER_UNAVAILABLE",
+      "BILLING_PROVIDER_UNCONFIGURED",
+    ].includes(error.code)
+  );
 }
 
 function todayDate(): string {
@@ -120,6 +168,9 @@ export function BillingPanel({
     Record<string, string>
   >({});
   const [busy, setBusy] = useState(false);
+  const [pendingWriteKey, setPendingWriteKey] = useState<string | undefined>(
+    readPendingBillingKey,
+  );
 
   async function refreshBillingStatus() {
     if (!encounterId) return;
@@ -172,7 +223,13 @@ export function BillingPanel({
     setError(undefined);
     try {
       await work();
+      clearPendingBillingKey();
     } catch (requestError) {
+      if (isKnownBillingNoWrite(requestError)) {
+        clearPendingBillingKey();
+      } else {
+        setPendingWriteKey(readPendingBillingKey());
+      }
       setError(errorMessage(requestError));
     } finally {
       setBusy(false);
@@ -185,6 +242,33 @@ export function BillingPanel({
     (charge.status === "DRAFT" || charge.paidTotalMinor === 0);
   const canRefund =
     charge && charge.status === "POSTED" && charge.paidTotalMinor > 0;
+
+  if (pendingWriteKey) {
+    return (
+      <section aria-label="经营写入待核对" className="billing-shell-page">
+        <Card title="经营写入待核对">
+          <p>
+            上一笔经营写入结果未确定。请保留原操作键，由有权限人员只读核对账目；核实前不要换键重试。
+          </p>
+          <p>
+            原操作键：<code>{pendingWriteKey}</code>
+          </p>
+          <p>本标签页的经营写入已暂停；临床接诊与手工记录不受影响。</p>
+          {encounterId && (
+            <p>
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => void refreshBillingStatus()}
+              >
+                只读核对收费状态
+              </button>
+            </p>
+          )}
+        </Card>
+      </section>
+    );
+  }
 
   return (
     <section

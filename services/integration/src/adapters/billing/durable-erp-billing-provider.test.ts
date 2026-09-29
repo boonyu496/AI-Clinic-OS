@@ -55,6 +55,16 @@ class MemoryChargeStore implements BillingChargeStore {
   ) {
     this.idempotency.set(operationKey, chargeId);
   }
+  private readonly expenses = new Map<string, BillingExpense>();
+  async getExpense(_context: typeof scope, expenseId: string) {
+    return this.expenses.get(expenseId);
+  }
+  async listExpensesByClinic() {
+    return [...this.expenses.values()];
+  }
+  async saveExpense(_context: typeof scope, expense: BillingExpense) {
+    this.expenses.set(expense.id, expense);
+  }
 }
 
 function writerSpy(): ErpNextBillingWriter {
@@ -433,5 +443,162 @@ describe("DurableErpBillingProvider", () => {
       provider.getDailySummary(context, { date: "2026-09-10" }),
     ).rejects.toMatchObject(unavailable);
     expect(writer.queryDailyClose).not.toHaveBeenCalled();
+  });
+
+  it("records, lists, replays and voids expenses when ERP expense ledger is connected, and aggregates daily summary", async () => {
+    const writer: ErpNextBillingWriter = {
+      ...writerSpy(),
+      postExpense: vi.fn().mockResolvedValue({
+        outcome: "POSTED",
+        kind: "EXPENSE_VOUCHER",
+        erpDocumentId: "JV-0001",
+        paidMinor: 2500,
+        grandTotalMinor: 2500,
+      }),
+      queryExpense: vi.fn().mockResolvedValue({
+        outcome: "POSTED",
+        kind: "EXPENSE_VOUCHER",
+        erpDocumentId: "JV-0001",
+      }),
+      voidExpense: vi.fn().mockResolvedValue({
+        outcome: "POSTED",
+        kind: "EXPENSE_VOUCHER",
+        erpDocumentId: "JV-0001",
+      }),
+      queryDailyClose: vi.fn().mockResolvedValue({
+        outcome: "READY",
+        businessDate: "2026-09-10",
+        clinicTimezone: "Asia/Shanghai",
+        currency: "CNY",
+        dailyCloseContractVersion: "aci0130-daily-close-v1",
+        postedChargeTotalMinor: 10000,
+        postedChargeCount: 1,
+        voidedChargeCount: 0,
+        voidedChargeTotalMinor: 0,
+        receivedTotalMinor: 8000,
+        outstandingTotalMinor: 2000,
+        refundTotalMinor: 0,
+        varianceMinor: 0,
+        varianceAdjusted: false,
+        byPaymentMethod: [
+          {
+            method: "CASH",
+            receivedMinor: 8000,
+            refundMinor: 0,
+            netMinor: 8000,
+          },
+          {
+            method: "EXTERNAL_CONFIRMED",
+            receivedMinor: 0,
+            refundMinor: 0,
+            netMinor: 0,
+          },
+        ],
+        byServiceItem: [],
+      }),
+    };
+    const provider = new DurableErpBillingProvider(
+      new MemoryChargeStore(),
+      new InMemoryErpNextPriceReader(),
+      writer,
+      mapping,
+    );
+    const context = operationContext("expense-success");
+    const expense = await provider.recordExpense(
+      context,
+      {
+        businessDate: "2026-09-10",
+        category: "COURIER",
+        amountMinor: 2500,
+        currency: "CNY",
+        paymentMethod: "CASH",
+        payee: "顺丰速运",
+        description: "化验样本寄递",
+      },
+      "doctor-1",
+      "DOCTOR",
+    );
+    expect(expense.id).toMatch(/^exp-/);
+    expect(expense.status).toBe("RECORDED");
+    expect(writer.postExpense).toHaveBeenCalledTimes(1);
+
+    // Idempotent replay
+    const replayed = await provider.recordExpense(
+      context,
+      {
+        businessDate: "2026-09-10",
+        category: "COURIER",
+        amountMinor: 2500,
+        currency: "CNY",
+        paymentMethod: "CASH",
+        payee: "顺丰速运",
+        description: "化验样本寄递",
+      },
+      "doctor-1",
+      "DOCTOR",
+    );
+    expect(replayed.id).toBe(expense.id);
+    expect(writer.postExpense).toHaveBeenCalledTimes(1);
+
+    // List expenses
+    const list = await provider.listExpenses(context, { date: "2026-09-10" });
+    expect(list).toHaveLength(1);
+    expect(list[0].id).toBe(expense.id);
+
+    // Daily summary aggregates expenses into cash drawer
+    const summary = await provider.getDailySummary(context, {
+      date: "2026-09-10",
+    });
+    expect(summary.expenseTotalMinor).toBe(2500);
+    expect(summary.netCashDrawerMinor).toBe(5500); // 8000 - 0 - 2500
+    const cashRow = summary.byPaymentMethod.find((r) => r.method === "CASH");
+    expect(cashRow?.expenseMinor).toBe(2500);
+    expect(cashRow?.netMinor).toBe(5500);
+
+    // Void expense
+    const voidContext = operationContext("expense-void");
+    const voided = await provider.voidExpense(voidContext, expense.id, {
+      reason: "录入错误",
+    });
+    expect(voided.status).toBe("VOIDED");
+    expect(writer.voidExpense).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not persist an expense when ERP postExpense outcome is unknown", async () => {
+    const writer: ErpNextBillingWriter = {
+      ...writerSpy(),
+      postExpense: vi.fn().mockResolvedValue({
+        outcome: "UNKNOWN",
+        kind: "EXPENSE_VOUCHER",
+      }),
+    };
+    const store = new MemoryChargeStore();
+    const provider = new DurableErpBillingProvider(
+      store,
+      new InMemoryErpNextPriceReader(),
+      writer,
+      mapping,
+    );
+    const context = operationContext("expense-unknown");
+    await expect(
+      provider.recordExpense(
+        context,
+        {
+          businessDate: "2026-09-10",
+          category: "COURIER",
+          amountMinor: 2500,
+          currency: "CNY",
+          paymentMethod: "CASH",
+          payee: "顺丰速运",
+          description: "化验样本寄递",
+        },
+        "doctor-1",
+        "DOCTOR",
+      ),
+    ).rejects.toMatchObject({
+      statusCode: 503,
+      code: "BILLING_WRITE_OUTCOME_UNKNOWN",
+    });
+    expect(await store.listExpensesByClinic()).toHaveLength(0);
   });
 });

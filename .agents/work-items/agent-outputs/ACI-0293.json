@@ -60,7 +60,7 @@
     {
       "kind": "audit",
       "uri": "repo://.agents/work-items/evidence/ACI-0293-VR-029302-repair-delivery.md",
-      "integrity_sha256": "0f9e7ed5adf47eba5b93e0265698bbc7c8165475f8b51b7b0a833c062651cab5",
+      "integrity_sha256": "05227f2fd5a3d4b590bd5798def00590075f3c90e8f6ecab8ddfdf955c5bb695",
       "classification": "NO_PATIENT_DATA",
       "note": "Partial repair self-test and remaining blockers"
     },
@@ -116,6 +116,24 @@
     },
     {
       "kind": "code",
+      "uri": "repo://services/integration/src/ports/billing-charge-store.ts",
+      "integrity_sha256": "eb2adbb36060a13d2550255d02c740e4a52eeb0ae2ca6717bc7cd4c1376d5dd8",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/ports/erpnext-billing-writer.ts",
+      "integrity_sha256": "43dcade45b69467e84e68dcbbc09ea69150e1c5f4ba32b3f7fd64c3911bd8ce2",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/database/billing-charge-store.ts",
+      "integrity_sha256": "ee991cd379de50395899c23b5ff3ab41e595f9e7c00ffbba08c751552d2c2ce5",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
       "uri": "repo://services/integration/src/adapters/billing/in-memory-billing-provider.ts",
       "integrity_sha256": "b470e4c58d65edaf7ed61d289e8fc7edf2bf31d2237d97d5fc99a72862a87f9f",
       "classification": "NO_PATIENT_DATA"
@@ -123,7 +141,25 @@
     {
       "kind": "code",
       "uri": "repo://services/integration/src/adapters/billing/durable-erp-billing-provider.ts",
-      "integrity_sha256": "11eae5afbf5d1ac4ec807372cc8433d2fb1da06ab7392459bf7aa24e59fd41ca",
+      "integrity_sha256": "304023b86fdd2702fbd91694c3b0c233c19c80837b7432811eb4b302ccf332ef",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/adapters/billing/durable-erp-billing-provider.test.ts",
+      "integrity_sha256": "4ecb1c4ae6e9eec5150092be7d89a455a0c840d00186fd306c74908fbbd45dce",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/adapters/erpnext/erpnext-rest-billing-writer.ts",
+      "integrity_sha256": "ff5548b91f125948f8279bfd70bbc83b0508e3f5be28f35ba16b3e9b222a00d1",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/adapters/erpnext/erpnext-rest-billing-writer.test.ts",
+      "integrity_sha256": "f6888a0da3b53463ba5415ebec9b393ae7a1501b851ee4d2839f28b28d43b12e",
       "classification": "NO_PATIENT_DATA"
     },
     {
@@ -165,19 +201,13 @@
     {
       "kind": "code",
       "uri": "repo://apps/doctor-web/src/AppBillingPanel.tsx",
-      "integrity_sha256": "db4fc1b8fd1ffdb4710bfc05097d1927755440c105ec0dc60ee96341a427be5c",
+      "integrity_sha256": "13aa367e92108c34c20a6312da2abd581b74e7426578a870b142faf74079f3af",
       "classification": "NO_PATIENT_DATA"
     },
     {
       "kind": "test",
       "uri": "repo://apps/doctor-web/src/AppBillingPanel.test.tsx",
-      "integrity_sha256": "3507fbfb31fa11d6cfa11e0f8b6f0540b8a7eb9b90e61b750dde84656e20846a",
-      "classification": "NO_PATIENT_DATA"
-    },
-    {
-      "uri": "repo://services/integration/src/adapters/billing/durable-erp-billing-provider.test.ts",
-      "integrity_sha256": "69a5e5c839ded8f077344f7625937debf919632b9deed95c647fb950b42ec607",
-      "kind": "test",
+      "integrity_sha256": "d35e63939515c0885135b36e2437ddd7b762c9b52598d4ed8df147910a12927d",
       "classification": "NO_PATIENT_DATA"
     }
   ],
@@ -243,5 +273,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "57a61c9687f419352dcda9c5223daf5ae57e9b9a6889973eb144f92eb2cff6c5"
+  "integrity_sha256": "5a0ff1ab0f82dd13266c33427277911aaf9fbe1cdda586a1e7a3e44bb78231ad"
 }

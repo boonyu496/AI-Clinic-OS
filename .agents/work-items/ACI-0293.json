@@ -34,7 +34,10 @@
     "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
     ".agents/work-items/**",
     "AI-ONDUTY.md",
-    "AI-HANDOFF.md"
+    "AI-HANDOFF.md",
+    "services/integration/src/adapters/erpnext/erpnext-rest-billing-writer*",
+    "services/integration/src/ports/erpnext-billing-writer*",
+    "services/integration/src/database/billing-charge-store*"
   ],
   "forbidden_actions": [
     "禁止在代码、工单或测试中硬编码真实患者隐私信息（PHI）",
@@ -59,7 +62,7 @@
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0293.json",
-    "integrity_sha256": "334aa708463d66c9d465c0d945118fb0611b3c89a3558b5e88a7dcb2af75ec5b"
+    "integrity_sha256": "45b728336ac2436b150a52fe8b8661599a2407078fe6462d8fac4044b6f4f238"
   },
   "human_gate_record": {
     "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
@@ -67,9 +70,9 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0293.json",
-    "integrity_sha256": "3c23f55e37e78208730863dcfdb1288eeb68e59f29336bcaf0516e908e9eacbb"
+    "integrity_sha256": "3e23c4951135da5908eac75cf36b073a9d0d442be072ebd43a32f4591eb2b235"
   },
-  "integrity_sha256": "f616166ae8f00c3101d7ac64c29d9fc2489dee55f8f8e6ab8ba77ea86cfffd23",
+  "integrity_sha256": "d121613629619f6483d4b6624125cd687ebf7f5f497ab59a3154fff3e5e9dc4c",
   "validation_report_ref": {
     "uri": "repo://.agents/work-items/validation-reports/ACI-0293-VR-029302.json",
     "integrity_sha256": "b1dcbc9ee56b33b9be614d00fe5f532923b6ace4cbdfa94f80592d3783f30d51"

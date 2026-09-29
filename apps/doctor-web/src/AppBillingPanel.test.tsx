@@ -13,9 +13,133 @@ function jsonResponse(data: unknown, ok = true) {
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  sessionStorage.clear();
 });
 
 describe("BillingPanel G1-04-D extended features", () => {
+  it("keeps the original operation key and blocks new billing writes after an unknown outcome", async () => {
+    const fetchMock = vi.fn((url: string, init?: RequestInit) => {
+      if (String(url).includes("/v1/billing/service-items")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              serviceItems: [
+                {
+                  id: "svc-1",
+                  serviceCode: "CONSULT",
+                  displayName: "诊疗",
+                  defaultUnitAmountMinor: 1000,
+                  currency: "CNY",
+                  active: true,
+                },
+              ],
+            },
+          }),
+        );
+      }
+      if (
+        String(url).endsWith("/v1/billing/charges") &&
+        init?.method === "POST"
+      ) {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              error: {
+                code: "BILLING_WRITE_OUTCOME_UNKNOWN",
+                message: "结果未决",
+              },
+            }),
+            { status: 503, headers: { "Content-Type": "application/json" } },
+          ),
+        );
+      }
+      return Promise.resolve(
+        jsonResponse({ error: { code: "NOT_FOUND" } }, false),
+      );
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<BillingPanel />);
+    await screen.findByText("经营收费来源已就绪");
+    fireEvent.click(screen.getByRole("button", { name: "创建收费单" }));
+    await screen.findByText("经营写入待核对");
+    const originalKey = sessionStorage.getItem(
+      "clinic-billing-pending-operation-key",
+    );
+    expect(originalKey).toBeTruthy();
+    expect(
+      screen.queryByRole("button", { name: "创建收费单" }),
+    ).not.toBeInTheDocument();
+
+    cleanup();
+    render(<BillingPanel />);
+    expect(screen.getByText(originalKey!)).toBeInTheDocument();
+    expect(
+      fetchMock.mock.calls.filter(
+        ([url, init]) =>
+          String(url).endsWith("/v1/billing/charges") &&
+          init?.method === "POST",
+      ),
+    ).toHaveLength(1);
+  });
+
+  it("clears the operation key and allows retrying after a standard 409 precondition rejection without locking the panel", async () => {
+    const fetchMock = vi.fn((url: string, init?: RequestInit) => {
+      if (String(url).includes("/v1/billing/service-items")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              serviceItems: [
+                {
+                  id: "svc-1",
+                  serviceCode: "CONSULT",
+                  displayName: "诊疗",
+                  defaultUnitAmountMinor: 1000,
+                  currency: "CNY",
+                  active: true,
+                },
+              ],
+            },
+          }),
+        );
+      }
+      if (
+        String(url).endsWith("/v1/billing/charges") &&
+        init?.method === "POST"
+      ) {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              error: {
+                code: "BILLING_CHARGE_STALE",
+                message: "单据版本已变更，请刷新后重试",
+              },
+            }),
+            { status: 409, headers: { "Content-Type": "application/json" } },
+          ),
+        );
+      }
+      return Promise.resolve(
+        jsonResponse({ error: { code: "NOT_FOUND" } }, false),
+      );
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<BillingPanel />);
+    await screen.findByText("经营收费来源已就绪");
+    fireEvent.click(screen.getByRole("button", { name: "创建收费单" }));
+    await screen.findByText(/单据版本已变更/);
+
+    // The panel should NOT be bricked into '经营写入待核对'
+    expect(screen.queryByText("经营写入待核对")).not.toBeInTheDocument();
+    expect(
+      sessionStorage.getItem("clinic-billing-pending-operation-key"),
+    ).toBeNull();
+    expect(
+      screen.getByRole("button", { name: "创建收费单" }),
+    ).toBeInTheDocument();
+  });
+
   it("creates a charge with patientId and creditNote, posts it, and displays outstanding balance banner", async () => {
     let currentCharge: BillingCharge = {
       id: "charge-test-1",
