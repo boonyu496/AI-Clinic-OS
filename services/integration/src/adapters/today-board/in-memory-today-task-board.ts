@@ -2,12 +2,14 @@ import {
   assembleTodayBoard,
   businessDateInClinicTimezone,
   isVisibleOnTodayBoard,
+  type TodayBoardReconciliationHealth,
   type TodayTaskBoard,
   type TodayTaskBoardQuery,
   type TodayTaskRef,
 } from "../../domain/today-task-board.js";
 import type { RequestContext } from "../../domain/patient.js";
 import type {
+  TodayBoardReconciliationGateway,
   TodayTaskBoardProvider,
   TodayTaskProjectionRepository,
 } from "../../ports/today-task-board-provider.js";
@@ -52,6 +54,7 @@ export class InMemoryTodayTaskBoardProvider implements TodayTaskBoardProvider {
     private readonly repository: TodayTaskProjectionRepository,
     private readonly now: () => Date = () => new Date(),
     private readonly extraOpenTasks?: ExtraTodayBoardTasks,
+    private readonly reconciliationGateway?: TodayBoardReconciliationGateway,
   ) {}
 
   async listBoard(
@@ -69,11 +72,49 @@ export class InMemoryTodayTaskBoardProvider implements TodayTaskBoardProvider {
         overlay = [];
       }
     }
+
+    let reconciliationHealth:
+      | Omit<TodayBoardReconciliationHealth, "unresolvedExceptionCount">
+      | undefined;
+    if (query.includeFinancialReconciliation !== false) {
+      if (this.reconciliationGateway) {
+        try {
+          const summary =
+            await this.reconciliationGateway.getReconciliationSummary(
+              context,
+              businessDate,
+            );
+          const isBalanced = summary.varianceMinor === 0;
+          reconciliationHealth = {
+            businessDate,
+            status: isBalanced ? "BALANCED" : "IMBALANCED",
+            isBalanced,
+            varianceMinor: summary.varianceMinor,
+            postedChargeCount: summary.postedChargeCount,
+            netCashDrawerMinor: summary.netCashDrawerMinor,
+          };
+        } catch {
+          reconciliationHealth = {
+            businessDate,
+            status: "UNAVAILABLE",
+            isBalanced: false,
+          };
+        }
+      } else {
+        reconciliationHealth = {
+          businessDate,
+          status: "UNAVAILABLE",
+          isBalanced: false,
+        };
+      }
+    }
+
     return assembleTodayBoard({
       tenantId: context.tenantId,
       clinicId: context.clinicId,
       businessDate,
       tasks: [...projected, ...overlay],
+      ...(reconciliationHealth ? { reconciliationHealth } : {}),
     });
   }
 }

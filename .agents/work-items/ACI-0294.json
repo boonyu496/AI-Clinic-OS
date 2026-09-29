@@ -1,0 +1,79 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0294",
+  "title": "OPS-TASK-01 / G1-05-B 今日任务板、日结对账、随访任务与异常待办",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "dispense-financial-reconciliation",
+  "objective": "实施 G1-05-B（OPS-TASK-01）：今日任务板、日结对账、随访任务与异常待办。实现就诊全流程任务流转投影（待接诊、待确认病历、待签方、待收费挂账、待发药核验、已闭环）；打通随访任务自动投影；落地日结打烊对账单借贷平衡校验（无借贷差额，发现不平自动生成 RECONCILIATION_FAILED 异常待办）；支持跨日未结事项自动留存；实现 RBAC 鉴权与审计 Fail-Closed，覆盖账本条目 SCOPE-OPS-03。",
+  "non_goals": [
+    "不连接真实患者数据（PHI）",
+    "不自动平调日结借贷差额（差异只显示并生成异常，禁止静默掩盖）",
+    "不把今日任务板作为第二事实源存储临床或财务实体",
+    "不直接解除 GO_LIVE_WITHHELD 或 GL-OBS-5DAY",
+    "实施者不得自我最终验收"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/today-task-board*",
+    "services/integration/src/application/today-task-*",
+    "services/integration/src/ports/today-task-*",
+    "services/integration/src/adapters/today-board/**",
+    "services/integration/src/routes/today-board*",
+    "services/integration/src/database/today-task-*",
+    "services/integration/src/today-board-runtime*",
+    "services/integration/src/routes/encounters.ts",
+    "services/integration/src/routes/clinical-notes.ts",
+    "services/integration/src/routes/prescriptions.ts",
+    "services/integration/src/routes/billing.ts",
+    "services/integration/src/routes/dispensing.ts",
+    "services/integration/src/app.ts",
+    "services/integration/src/server.ts",
+    "apps/doctor-web/src/api/clinic-api*",
+    "apps/doctor-web/src/AppTodayBoardPanel*",
+    "apps/doctor-web/src/workspace/DoctorTodayHome*",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止在今日任务板存储中持久化患者姓名、主诉、病历正文或金额明细等 PHI/敏感数据",
+    "禁止在日结对账不平衡时提供一键平账或修改原始交易金额",
+    "禁止在审计写入失败时返回看板待办（必须 Fail-Closed 503）",
+    "禁止实施者自我最终验收",
+    "禁止解除 GO_LIVE_WITHHELD 或启用生产流量"
+  ],
+  "acceptance_criteria": [
+    "就诊工作流各阶段（待接诊、待确认病历、待签方、待收费挂账、待发药核验）支持准确投影与流转关闭",
+    "随访任务（CarePlan/FollowUp）依据 Asia/Shanghai 时区预定随访日自动精准投影至今日看板待随访桶",
+    "日结对账单严格核验借贷平衡公式（postedChargeTotalMinor === receivedTotalMinor + outstandingTotalMinor），差额非零时自动生成 RECONCILIATION_FAILED 异常任务",
+    "跨日未结案任务（待接诊、待确认病历、待签方、待收费挂账、待发药核验）自动留存并滚入次日看板",
+    "看板与对账接口落实严格 RBAC 权限（医生、护士、管理员可读，AI 严格 403 阻断），审计持久化失败 503 Fail-Closed",
+    "全套单元测试与路由测试 100% 通过，全工作区类型检查 0 错误，通过全套治理四检",
+    "保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0294.json",
+    "integrity_sha256": "d6ddd4be01b1ad9f42df31c25b014a653fab3ad8429ef99d189c064751f93f1f"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0294.json",
+    "integrity_sha256": "50a9c0cad22bbb6eb79c03ae9c8006d106f993c3f06a0fe5998ac87da8feae80"
+  },
+  "integrity_sha256": "c356e19724ccd542598992af4a3a8bae2da4847ac27dc2923760a70b9a8ea861"
+}

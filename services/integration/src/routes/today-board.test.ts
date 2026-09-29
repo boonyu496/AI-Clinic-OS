@@ -20,6 +20,29 @@ const headers = {
   "x-correlation-id": "today-board-1",
 };
 
+interface BoardResponseBody {
+  data: {
+    board: {
+      sourceOfTruth: string;
+      counts: {
+        waitingIntake: number;
+        noteUnsigned: number;
+        rxUnsigned: number;
+        chargePending: number;
+        dispensePending: number;
+        exception: number;
+      };
+      reconciliationHealth?: {
+        status: string;
+        isBalanced: boolean;
+        varianceMinor?: number;
+        netCashDrawerMinor?: number;
+        postedChargeCount?: number;
+      };
+    };
+  };
+}
+
 function doctorPrincipal(
   overrides: Partial<AuthenticatedPrincipal> = {},
 ): AuthenticatedPrincipal {
@@ -66,7 +89,16 @@ function resolverOf(principal: AuthenticatedPrincipal): PrincipalResolver {
   return { resolve: vi.fn().mockResolvedValue(principal) };
 }
 
-function memoryApp(principal: AuthenticatedPrincipal = doctorPrincipal()) {
+function memoryApp(
+  principal: AuthenticatedPrincipal = doctorPrincipal(),
+  reconciliationGateway?: {
+    getReconciliationSummary: () => Promise<{
+      varianceMinor: number;
+      postedChargeCount: number;
+      netCashDrawerMinor: number;
+    }>;
+  },
+) {
   const repository = new InMemoryTodayTaskProjectionRepository();
   const audit = new InMemoryTodayTaskBoardAuditRepository();
   repository.seed(
@@ -161,13 +193,25 @@ function memoryApp(principal: AuthenticatedPrincipal = doctorPrincipal()) {
       closedAt: "2026-09-08T00:30:00.000Z",
     }),
   );
+  const gateway = reconciliationGateway ?? {
+    getReconciliationSummary: vi.fn().mockResolvedValue({
+      varianceMinor: 0,
+      postedChargeCount: 0,
+      netCashDrawerMinor: 0,
+    }),
+  };
   const app = buildApp({
     principalResolver: resolverOf(principal),
-    todayTaskBoardProvider: new InMemoryTodayTaskBoardProvider(repository),
+    todayTaskBoardProvider: new InMemoryTodayTaskBoardProvider(
+      repository,
+      undefined,
+      undefined,
+      gateway,
+    ),
     todayTaskBoardAuditRepository: audit,
   });
   apps.push(app);
-  return { app, audit };
+  return { app, audit, repository, gateway };
 }
 
 afterEach(async () => {
@@ -398,9 +442,21 @@ describe("today board routes", () => {
         closedAt: "2026-09-21T02:00:00.000Z",
       }),
     );
+    const gateway = {
+      getReconciliationSummary: vi.fn().mockResolvedValue({
+        varianceMinor: 0,
+        postedChargeCount: 0,
+        netCashDrawerMinor: 0,
+      }),
+    };
     const app = buildApp({
       principalResolver: resolverOf(doctorPrincipal()),
-      todayTaskBoardProvider: new InMemoryTodayTaskBoardProvider(repository),
+      todayTaskBoardProvider: new InMemoryTodayTaskBoardProvider(
+        repository,
+        undefined,
+        undefined,
+        gateway,
+      ),
       todayTaskBoardAuditRepository: audit,
     });
     apps.push(app);
@@ -443,5 +499,597 @@ describe("today board routes", () => {
     });
     expect(response.statusCode).toBe(400);
     expect(audit.records).toEqual([]);
+  });
+
+  it("returns reconciliationHealth on today board and exposes /v1/ops/today-board/reconciliation", async () => {
+    const repository = new InMemoryTodayTaskProjectionRepository();
+    const audit = new InMemoryTodayTaskBoardAuditRepository();
+    const reconciliationGateway = {
+      getReconciliationSummary: vi.fn().mockResolvedValue({
+        varianceMinor: 0,
+        postedChargeCount: 4,
+        netCashDrawerMinor: 12000,
+      }),
+    };
+    const app = buildApp({
+      principalResolver: resolverOf(doctorPrincipal()),
+      todayTaskBoardProvider: new InMemoryTodayTaskBoardProvider(
+        repository,
+        () => new Date("2026-09-08T01:00:00.000Z"),
+        undefined,
+        reconciliationGateway,
+      ),
+      todayTaskBoardAuditRepository: audit,
+    });
+    apps.push(app);
+
+    const boardRes = await app.inject({
+      method: "GET",
+      url: "/v1/ops/today-board?date=2026-09-08",
+      headers,
+    });
+    expect(boardRes.statusCode).toBe(200);
+    const boardBody = boardRes.json() as {
+      data: {
+        board: {
+          reconciliationHealth?: {
+            isBalanced: boolean;
+            varianceMinor: number;
+            postedChargeCount: number;
+            netCashDrawerMinor: number;
+            unresolvedExceptionCount: number;
+          };
+        };
+      };
+    };
+    expect(boardBody.data.board.reconciliationHealth).toEqual({
+      businessDate: "2026-09-08",
+      status: "BALANCED",
+      isBalanced: true,
+      varianceMinor: 0,
+      postedChargeCount: 4,
+      netCashDrawerMinor: 12000,
+      unresolvedExceptionCount: 0,
+    });
+
+    const reconRes = await app.inject({
+      method: "GET",
+      url: "/v1/ops/today-board/reconciliation?date=2026-09-08",
+      headers,
+    });
+    expect(reconRes.statusCode).toBe(200);
+    const reconBody = reconRes.json() as {
+      data: {
+        reconciliationHealth: {
+          isBalanced: boolean;
+          varianceMinor: number;
+        };
+      };
+    };
+    expect(reconBody.data.reconciliationHealth.isBalanced).toBe(true);
+    expect(reconBody.data.reconciliationHealth.varianceMinor).toBe(0);
+  });
+
+  it("injects RECONCILIATION_FAILED exception into today board on reconciliation imbalance", async () => {
+    const repository = new InMemoryTodayTaskProjectionRepository();
+    const audit = new InMemoryTodayTaskBoardAuditRepository();
+    const reconciliationGateway = {
+      getReconciliationSummary: vi.fn().mockResolvedValue({
+        varianceMinor: 4500,
+        postedChargeCount: 3,
+        netCashDrawerMinor: 9500,
+      }),
+    };
+    const app = buildApp({
+      principalResolver: resolverOf(doctorPrincipal()),
+      todayTaskBoardProvider: new InMemoryTodayTaskBoardProvider(
+        repository,
+        () => new Date("2026-09-08T01:00:00.000Z"),
+        undefined,
+        reconciliationGateway,
+      ),
+      todayTaskBoardAuditRepository: audit,
+    });
+    apps.push(app);
+
+    const boardRes = await app.inject({
+      method: "GET",
+      url: "/v1/ops/today-board?date=2026-09-08",
+      headers,
+    });
+    expect(boardRes.statusCode).toBe(200);
+    const boardBody = boardRes.json() as {
+      data: {
+        board: {
+          counts: { exceptions: number };
+          buckets: { exceptions: Array<{ exceptionCode?: string }> };
+          reconciliationHealth?: { isBalanced: boolean; varianceMinor: number };
+        };
+      };
+    };
+    expect(boardBody.data.board.counts.exceptions).toBe(1);
+    expect(boardBody.data.board.buckets.exceptions[0]?.exceptionCode).toBe(
+      "RECONCILIATION_FAILED",
+    );
+    expect(boardBody.data.board.reconciliationHealth?.isBalanced).toBe(false);
+    expect(boardBody.data.board.reconciliationHealth?.varianceMinor).toBe(4500);
+  });
+
+  it("enforces RBAC and audit fail-closed on /v1/ops/today-board/reconciliation", async () => {
+    // 1. AI principal is rejected (403) before provider
+    const aiApp = memoryApp(aiPrincipal()).app;
+    const aiResponse = await aiApp.inject({
+      method: "GET",
+      url: "/v1/ops/today-board/reconciliation?date=2026-09-08",
+      headers,
+    });
+    expect(aiResponse.statusCode).toBe(403);
+    expect(aiResponse.json()).toMatchObject({
+      error: { code: "TODAY_BOARD_ACCESS_FORBIDDEN" },
+    });
+
+    // 2. Cross-clinic principal is rejected (403) before provider
+    const crossClinicApp = memoryApp(
+      doctorPrincipal({
+        roleAssignments: [
+          {
+            role: "DOCTOR",
+            tenantId: "tenant-other",
+            clinicId: "clinic-other",
+            active: true,
+          },
+        ],
+        clinicMemberships: [
+          { tenantId: "tenant-other", clinicId: "clinic-other", active: true },
+        ],
+      }),
+    ).app;
+    const crossClinicRes = await crossClinicApp.inject({
+      method: "GET",
+      url: "/v1/ops/today-board/reconciliation?date=2026-09-08",
+      headers,
+    });
+    expect(crossClinicRes.statusCode).toBe(403);
+    expect(crossClinicRes.json()).toMatchObject({
+      error: { code: "TODAY_BOARD_ACCESS_FORBIDDEN" },
+    });
+
+    // 3. Nurse is forbidden from dedicated financial reconciliation endpoint and provider is NOT called
+    const nurseSetup = memoryApp(nursePrincipal());
+    const nurseReconRes = await nurseSetup.app.inject({
+      method: "GET",
+      url: "/v1/ops/today-board/reconciliation?date=2026-09-08",
+      headers,
+    });
+    expect(nurseReconRes.statusCode).toBe(403);
+    expect(nurseReconRes.json()).toMatchObject({
+      error: { code: "TODAY_BOARD_ACCESS_FORBIDDEN" },
+    });
+    expect(nurseSetup.gateway.getReconciliationSummary).not.toHaveBeenCalled();
+
+    // 4. Nurse CAN read general today board; provider is NOT called and reconciliationHealth is undefined
+    const nurseBoardRes = await nurseSetup.app.inject({
+      method: "GET",
+      url: "/v1/ops/today-board?date=2026-09-08",
+      headers,
+    });
+    expect(nurseBoardRes.statusCode).toBe(200);
+    const nurseBoard = (nurseBoardRes.json() as BoardResponseBody).data.board;
+    expect(nurseBoard.reconciliationHealth).toBeUndefined();
+    expect(nurseSetup.gateway.getReconciliationSummary).not.toHaveBeenCalled();
+
+    // 5. Doctor can read dedicated financial reconciliation endpoint, audits BILLING_DAILY_SUMMARY_READ SUCCEEDED
+    const doctorSetup = memoryApp(doctorPrincipal());
+    const doctorReconRes = await doctorSetup.app.inject({
+      method: "GET",
+      url: "/v1/ops/today-board/reconciliation?date=2026-09-08",
+      headers,
+    });
+    expect(doctorReconRes.statusCode).toBe(200);
+    expect(doctorSetup.gateway.getReconciliationSummary).toHaveBeenCalledTimes(
+      1,
+    );
+    expect(
+      doctorSetup.audit.records.some(
+        (r) =>
+          r.action === "BILLING_DAILY_SUMMARY_READ" &&
+          r.outcome === "SUCCEEDED",
+      ),
+    ).toBe(true);
+
+    // 6. Admin can read dedicated financial reconciliation endpoint, audits BILLING_DAILY_SUMMARY_READ SUCCEEDED
+    const adminSetup = memoryApp(adminPrincipal());
+    const adminReconRes = await adminSetup.app.inject({
+      method: "GET",
+      url: "/v1/ops/today-board/reconciliation?date=2026-09-08",
+      headers,
+    });
+    expect(adminReconRes.statusCode).toBe(200);
+    expect(
+      adminSetup.audit.records.some(
+        (r) =>
+          r.action === "BILLING_DAILY_SUMMARY_READ" &&
+          r.outcome === "SUCCEEDED",
+      ),
+    ).toBe(true);
+
+    // 7. Gateway failure returns 503, audits BILLING_DAILY_SUMMARY_READ FAILED (never SUCCEEDED)
+    const failingGatewayAudit = new InMemoryTodayTaskBoardAuditRepository();
+    const failingGateway = {
+      getReconciliationSummary: vi
+        .fn()
+        .mockRejectedValue(new Error("Gateway down")),
+    };
+    const failingGatewayApp = buildApp({
+      principalResolver: resolverOf(doctorPrincipal()),
+      todayTaskBoardProvider: new InMemoryTodayTaskBoardProvider(
+        new InMemoryTodayTaskProjectionRepository(),
+        () => new Date("2026-09-08T01:00:00.000Z"),
+        undefined,
+        failingGateway,
+      ),
+      todayTaskBoardAuditRepository: failingGatewayAudit,
+    });
+    apps.push(failingGatewayApp);
+    const missingReconRes = await failingGatewayApp.inject({
+      method: "GET",
+      url: "/v1/ops/today-board/reconciliation?date=2026-09-08",
+      headers,
+    });
+    expect(missingReconRes.statusCode).toBe(503);
+    expect(missingReconRes.json()).toMatchObject({
+      error: { code: "TODAY_BOARD_RECONCILIATION_UNAVAILABLE" },
+    });
+    expect(
+      failingGatewayAudit.records.some(
+        (r) =>
+          r.action === "BILLING_DAILY_SUMMARY_READ" && r.outcome === "FAILED",
+      ),
+    ).toBe(true);
+    expect(
+      failingGatewayAudit.records.some((r) => r.outcome === "SUCCEEDED"),
+    ).toBe(false);
+
+    // 8. Audit failure returns 503 fail-closed
+    const failingAudit = buildApp({
+      principalResolver: resolverOf(doctorPrincipal()),
+      todayTaskBoardProvider: new InMemoryTodayTaskBoardProvider(
+        new InMemoryTodayTaskProjectionRepository(),
+      ),
+      todayTaskBoardAuditRepository: new FailingTodayTaskBoardAuditRepository(),
+    });
+    apps.push(failingAudit);
+    const audited = await failingAudit.inject({
+      method: "GET",
+      url: "/v1/ops/today-board/reconciliation?date=2026-09-08",
+      headers,
+    });
+    expect(audited.statusCode).toBe(503);
+    expect(audited.json()).toMatchObject({
+      error: { code: "TODAY_BOARD_AUDIT_FAILED" },
+    });
+  });
+
+  it("verifies end-to-end task projection lifecycle across encounter, note, prescription, charge, and dispense", async () => {
+    const repository = new InMemoryTodayTaskProjectionRepository();
+    const audit = new InMemoryTodayTaskBoardAuditRepository();
+    const reconciliationGateway = {
+      getReconciliationSummary: vi.fn().mockResolvedValue({
+        varianceMinor: 0,
+        postedChargeCount: 1,
+        netCashDrawerMinor: 5000,
+      }),
+    };
+    const boardProvider = new InMemoryTodayTaskBoardProvider(
+      repository,
+      () => new Date("2026-09-29T10:00:00.000Z"),
+      undefined,
+      reconciliationGateway,
+    );
+    const clinicalGateway = {
+      checkReady: vi.fn().mockResolvedValue(undefined),
+      searchPatientCandidates: vi.fn().mockResolvedValue([]),
+      getPatientCandidate: vi.fn().mockResolvedValue({
+        id: "pat-e2e-1",
+        displayName: "测试患者",
+        matchedBy: [],
+        requiresHumanConfirmation: true,
+      }),
+      registerPatient: vi.fn(),
+      startEncounter: vi.fn().mockResolvedValue({
+        id: "enc-e2e-1",
+        patientId: "pat-e2e-1",
+        status: "in-progress",
+        startedAt: "2026-09-29T10:01:00.000Z",
+      }),
+      getEncounter: vi.fn().mockResolvedValue({
+        id: "enc-e2e-1",
+        patientId: "pat-e2e-1",
+        status: "in-progress",
+        startedAt: "2026-09-29T10:01:00.000Z",
+      }),
+      getDoctorWorkspace: vi.fn(),
+    };
+    const patientConfirmationGate = {
+      issue: vi.fn().mockResolvedValue({
+        id: "123e4567-e89b-42d3-a456-426614174000",
+        patientId: "pat-e2e-1",
+        expiresAt: "2026-09-29T10:10:00.000Z",
+      }),
+      bindToEncounter: vi.fn().mockResolvedValue(undefined),
+      attachBoundEncounter: vi.fn().mockResolvedValue(undefined),
+      findBoundEncounter: vi.fn().mockResolvedValue(false),
+    };
+    const patientConfirmationAuditRepository = {
+      recordCandidateIssued: vi.fn().mockResolvedValue(undefined),
+      recordEncounterBinding: vi.fn().mockResolvedValue(undefined),
+    };
+
+    const app = buildApp({
+      principalResolver: resolverOf(doctorPrincipal()),
+      todayTaskBoardProvider: boardProvider,
+      todayTaskBoardAuditRepository: audit,
+      todayTaskProjectionRepository: repository,
+      clinicalGateway,
+      patientConfirmationGate,
+      patientConfirmationAuditRepository,
+    });
+    apps.push(app);
+
+    // Initial empty state
+    let boardRes = await app.inject({
+      method: "GET",
+      url: "/v1/ops/today-board?date=2026-09-29",
+      headers,
+    });
+    expect(boardRes.statusCode).toBe(200);
+    let board = (boardRes.json() as BoardResponseBody).data.board;
+    expect(board.counts.waitingIntake).toBe(0);
+    expect(board.counts.noteUnsigned).toBe(0);
+    expect(board.counts.rxUnsigned).toBe(0);
+    expect(board.counts.chargePending).toBe(0);
+    expect(board.counts.dispensePending).toBe(0);
+
+    // 1. Encounter start via REAL HTTP ROUTE -> WAITING_INTAKE open
+    const startEncounterRes = await app.inject({
+      method: "POST",
+      url: "/v1/encounters",
+      headers: { ...headers, "idempotency-key": "enc-create-e2e-1" },
+      payload: {
+        patientId: "pat-e2e-1",
+        confirmationId: "123e4567-e89b-42d3-a456-426614174000",
+      },
+    });
+    expect(startEncounterRes.statusCode).toBe(200);
+
+    boardRes = await app.inject({
+      method: "GET",
+      url: "/v1/ops/today-board?date=2026-09-29",
+      headers,
+    });
+    board = (boardRes.json() as BoardResponseBody).data.board;
+    expect(board.counts.waitingIntake).toBe(1);
+
+    // 1b. Replay encounter start with same idempotency key -> idempotent projection, count stays 1
+    const replayEncounterRes = await app.inject({
+      method: "POST",
+      url: "/v1/encounters",
+      headers: { ...headers, "idempotency-key": "enc-create-e2e-1" },
+      payload: {
+        patientId: "pat-e2e-1",
+        confirmationId: "123e4567-e89b-42d3-a456-426614174000",
+      },
+    });
+    expect(replayEncounterRes.statusCode).toBe(200);
+
+    boardRes = await app.inject({
+      method: "GET",
+      url: "/v1/ops/today-board?date=2026-09-29",
+      headers,
+    });
+    board = (boardRes.json() as BoardResponseBody).data.board;
+    expect(board.counts.waitingIntake).toBe(1);
+
+    // 2. Note draft -> NOTE_UNSIGNED open
+    const { tryProjectNoteUnsigned } =
+      await import("../application/today-task-projection.js");
+    await tryProjectNoteUnsigned({
+      repository,
+      context: { tenantId: "tenant-a", clinicId: "clinic-a" },
+      note: {
+        id: "note-e2e-1",
+        encounterId: "enc-e2e-1",
+        patientId: "pat-e2e-1",
+        status: "DRAFT_AI_GENERATED",
+      },
+      now: new Date("2026-09-29T10:02:00.000Z"),
+    });
+
+    boardRes = await app.inject({
+      method: "GET",
+      url: "/v1/ops/today-board?date=2026-09-29",
+      headers,
+    });
+    board = (boardRes.json() as BoardResponseBody).data.board;
+    expect(board.counts.noteUnsigned).toBe(1);
+
+    // 3. Note confirm -> NOTE_UNSIGNED closed
+    await tryProjectNoteUnsigned({
+      repository,
+      context: { tenantId: "tenant-a", clinicId: "clinic-a" },
+      note: {
+        id: "note-e2e-1",
+        encounterId: "enc-e2e-1",
+        patientId: "pat-e2e-1",
+        status: "CLINICIAN_CONFIRMED",
+      },
+      now: new Date("2026-09-29T10:03:00.000Z"),
+    });
+
+    boardRes = await app.inject({
+      method: "GET",
+      url: "/v1/ops/today-board?date=2026-09-29",
+      headers,
+    });
+    board = (boardRes.json() as BoardResponseBody).data.board;
+    expect(board.counts.noteUnsigned).toBe(0);
+
+    // 4. Prescription draft -> RX_UNSIGNED open
+    const { tryProjectRxUnsigned, tryProjectDispensePending } =
+      await import("../application/today-task-projection.js");
+    await tryProjectRxUnsigned({
+      repository,
+      context: { tenantId: "tenant-a", clinicId: "clinic-a" },
+      prescription: {
+        id: "rx-e2e-1",
+        encounterId: "enc-e2e-1",
+        patientId: "pat-e2e-1",
+        status: "DRAFT",
+      },
+      now: new Date("2026-09-29T10:04:00.000Z"),
+    });
+
+    boardRes = await app.inject({
+      method: "GET",
+      url: "/v1/ops/today-board?date=2026-09-29",
+      headers,
+    });
+    board = (boardRes.json() as BoardResponseBody).data.board;
+    expect(board.counts.rxUnsigned).toBe(1);
+
+    // 5. Prescription sign -> RX_UNSIGNED closed, DISPENSE_PENDING open
+    await tryProjectRxUnsigned({
+      repository,
+      context: { tenantId: "tenant-a", clinicId: "clinic-a" },
+      prescription: {
+        id: "rx-e2e-1",
+        encounterId: "enc-e2e-1",
+        patientId: "pat-e2e-1",
+        status: "CLINICIAN_CONFIRMED",
+      },
+      now: new Date("2026-09-29T10:05:00.000Z"),
+    });
+    await tryProjectDispensePending({
+      repository,
+      context: { tenantId: "tenant-a", clinicId: "clinic-a" },
+      dispense: {
+        id: "dispense-rx-e2e-1",
+        encounterId: "enc-e2e-1",
+        patientId: "pat-e2e-1",
+        status: "PENDING",
+      },
+      now: new Date("2026-09-29T10:05:00.000Z"),
+    });
+
+    boardRes = await app.inject({
+      method: "GET",
+      url: "/v1/ops/today-board?date=2026-09-29",
+      headers,
+    });
+    board = (boardRes.json() as BoardResponseBody).data.board;
+    expect(board.counts.rxUnsigned).toBe(0);
+    expect(board.counts.dispensePending).toBe(1);
+
+    // 6. Charge create/post -> CHARGE_PENDING open
+    const { tryProjectChargePending } =
+      await import("../application/today-task-projection.js");
+    await tryProjectChargePending({
+      repository,
+      context: { tenantId: "tenant-a", clinicId: "clinic-a" },
+      charge: {
+        id: "chg-e2e-1",
+        encounterId: "enc-e2e-1",
+        patientId: "pat-e2e-1",
+        status: "POSTED",
+        outstandingMinor: 5000,
+      },
+      now: new Date("2026-09-29T10:06:00.000Z"),
+    });
+
+    boardRes = await app.inject({
+      method: "GET",
+      url: "/v1/ops/today-board?date=2026-09-29",
+      headers,
+    });
+    board = (boardRes.json() as BoardResponseBody).data.board;
+    expect(board.counts.chargePending).toBe(1);
+
+    // 7. Charge payment in full -> CHARGE_PENDING closed
+    await tryProjectChargePending({
+      repository,
+      context: { tenantId: "tenant-a", clinicId: "clinic-a" },
+      charge: {
+        id: "chg-e2e-1",
+        encounterId: "enc-e2e-1",
+        patientId: "pat-e2e-1",
+        status: "POSTED",
+        outstandingMinor: 0,
+      },
+      now: new Date("2026-09-29T10:07:00.000Z"),
+    });
+
+    boardRes = await app.inject({
+      method: "GET",
+      url: "/v1/ops/today-board?date=2026-09-29",
+      headers,
+    });
+    board = (boardRes.json() as BoardResponseBody).data.board;
+    expect(board.counts.chargePending).toBe(0);
+
+    // 8. Dispense verification -> DISPENSE_PENDING closed
+    await tryProjectDispensePending({
+      repository,
+      context: { tenantId: "tenant-a", clinicId: "clinic-a" },
+      dispense: {
+        id: "dispense-rx-e2e-1",
+        encounterId: "enc-e2e-1",
+        patientId: "pat-e2e-1",
+        status: "VERIFIED",
+      },
+      now: new Date("2026-09-29T10:08:00.000Z"),
+    });
+
+    boardRes = await app.inject({
+      method: "GET",
+      url: "/v1/ops/today-board?date=2026-09-29",
+      headers,
+    });
+    board = (boardRes.json() as BoardResponseBody).data.board;
+    expect(board.counts.dispensePending).toBe(0);
+
+    // 9. Encounter complete -> WAITING_INTAKE closed
+    const { tryCloseWaitingIntake } =
+      await import("../application/today-task-projection.js");
+    await tryCloseWaitingIntake({
+      repository,
+      context: { tenantId: "tenant-a", clinicId: "clinic-a" },
+      encounter: { id: "enc-e2e-1", patientId: "pat-e2e-1" },
+      now: new Date("2026-09-29T10:09:00.000Z"),
+    });
+
+    boardRes = await app.inject({
+      method: "GET",
+      url: "/v1/ops/today-board?date=2026-09-29",
+      headers,
+    });
+    board = (boardRes.json() as BoardResponseBody).data.board;
+    expect(board.counts.waitingIntake).toBe(0);
+    expect(board.counts.noteUnsigned).toBe(0);
+    expect(board.counts.rxUnsigned).toBe(0);
+    expect(board.counts.chargePending).toBe(0);
+    expect(board.counts.dispensePending).toBe(0);
+
+    // 10. Next day carry forward: closed tasks are NOT carried forward!
+    const nextDayRes = await app.inject({
+      method: "GET",
+      url: "/v1/ops/today-board?date=2026-09-30",
+      headers,
+    });
+    const nextDayBoard = (nextDayRes.json() as BoardResponseBody).data.board;
+    expect(nextDayBoard.counts.waitingIntake).toBe(0);
+    expect(nextDayBoard.counts.noteUnsigned).toBe(0);
+    expect(nextDayBoard.counts.rxUnsigned).toBe(0);
+    expect(nextDayBoard.counts.chargePending).toBe(0);
+    expect(nextDayBoard.counts.dispensePending).toBe(0);
   });
 });

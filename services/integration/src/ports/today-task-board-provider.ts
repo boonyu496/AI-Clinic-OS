@@ -13,6 +13,17 @@ export interface TodayTaskProjectionRepository {
   upsert(task: TodayTaskRef): Promise<TodayTaskRef>;
 }
 
+export interface TodayBoardReconciliationGateway {
+  getReconciliationSummary(
+    context: RequestContext,
+    businessDate: string,
+  ): Promise<{
+    varianceMinor: number;
+    postedChargeCount: number;
+    netCashDrawerMinor: number;
+  }>;
+}
+
 export interface TodayTaskBoardProvider {
   listBoard(
     context: RequestContext,

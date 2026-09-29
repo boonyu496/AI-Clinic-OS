@@ -27,7 +27,10 @@ import type { PrincipalResolver } from "../ports/principal-resolver.js";
 import type { PrescriptionDraftRepository } from "../ports/prescription-draft-repository.js";
 import type { StockPostingRepository } from "../ports/stock-posting.js";
 import type { TodayTaskProjectionRepository } from "../ports/today-task-board-provider.js";
-import { tryProjectWaitingIntake } from "../application/today-task-projection.js";
+import {
+  tryCloseWaitingIntake,
+  tryProjectWaitingIntake,
+} from "../application/today-task-projection.js";
 
 export interface EncounterRouteOptions {
   clinicalGateway?: ClinicalGateway;
@@ -426,6 +429,28 @@ export function registerEncounterRoutes(
       idempotencyKey: idempotencyKey(request),
       completedAt: (options.now ?? (() => new Date()))().toISOString(),
     });
+
+    if (options.todayTaskProjectionRepository) {
+      const projection = await tryCloseWaitingIntake({
+        repository: options.todayTaskProjectionRepository,
+        context: dependencies.context,
+        encounter: {
+          id: result.encounter.id,
+          patientId: result.encounter.patientId,
+        },
+        ...(options.now ? { now: options.now() } : {}),
+      });
+      if (projection === "skipped") {
+        request.log.warn(
+          {
+            correlationId: request.id,
+            errorCode: "TODAY_BOARD_PROJECTION_FAILED",
+          },
+          "Today board projection skipped after Encounter complete",
+        );
+      }
+    }
+
     return { data: result, correlationId: request.id };
   });
 }

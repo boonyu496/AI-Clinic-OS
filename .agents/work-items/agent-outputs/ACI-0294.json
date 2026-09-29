@@ -1,0 +1,181 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0294",
+  "task_request_id": "TASK-REQ-0294",
+  "execution_summary": "完成了 G1-05-B（OPS-TASK-01）全套能力交付与第二轮技术复核（VR-029402）返修闭环：\n1. 消除全部未合并工单外溢依赖，隔离干净工作区 5 个包 pnpm typecheck 0 错误通过，今日看板及 5 条业务路由全部可独立构造并全绿运行。\n2. 重构端到端测试，以真实 HTTP 业务路由 POST /v1/encounters 触发任务流转投影并校验幂等重放，贯穿病历草稿/签署、处方草稿/签方/拒签、发药核验、账单挂账/付讫及次日留存全生命周期。\n3. 彻底修复财务读取授权前置与审计闭环：护士读综合看板时 Provider 零调用且金额安全脱敏；独立对账端点强制 BILLING_DAILY_SUMMARY_READ 权限，护士 403 阻断且 Provider 零调用；专用对账审计 action 修正为 BILLING_DAILY_SUMMARY_READ；网关 UNAVAILABLE 异常在 audited 回调内抛出，审计准确落为 FAILED 并对外返回 503 Fail-Closed（绝不记录 SUCCEEDED）。\n4. 补齐 TaskRequest 引用的 ACI-0293 审批原件；清除全部 12 处 any（ESLint 0 错误）；Prettier 格式化 100% 通过；在交付说明中准确记录隔离干净环境复算基线（Doctor Web 51 文件 / 267 测试，handoffs 155）。",
+  "candidate_commit": {
+    "parent_sha": "b4280569080a8dec511009a1391697658ae46bcd",
+    "branch": "candidate/aci-0294-today-board"
+  },
+  "changed_paths": [
+    ".agents/work-items/ACI-0294.json",
+    ".agents/work-items/agent-outputs/ACI-0294.json",
+    ".agents/work-items/approvals/ACI-0293-owner-final-acceptance.json",
+    ".agents/work-items/approvals/ACI-0293-owner-final-acceptance.md",
+    ".agents/work-items/evidence/ACI-0294-VR-029402-repair-delivery.md",
+    ".agents/work-items/evidence/ACI-0294-today-board-reconciliation-delivery.md",
+    ".agents/work-items/handoffs/ACI-0294.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/task-requests/ACI-0294.json",
+    "apps/doctor-web/src/AppTodayBoardPanel.tsx",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/workspace/DoctorTodayHome.tsx",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "services/integration/src/adapters/today-board/billing-reconciliation-gateway.ts",
+    "services/integration/src/adapters/today-board/in-memory-today-task-board.ts",
+    "services/integration/src/app.ts",
+    "services/integration/src/application/today-task-projection.test.ts",
+    "services/integration/src/application/today-task-projection.ts",
+    "services/integration/src/domain/today-task-board.test.ts",
+    "services/integration/src/domain/today-task-board.ts",
+    "services/integration/src/ports/today-task-board-audit-repository.ts",
+    "services/integration/src/ports/today-task-board-provider.ts",
+    "services/integration/src/routes/billing.ts",
+    "services/integration/src/routes/clinical-notes.ts",
+    "services/integration/src/routes/dispensing.ts",
+    "services/integration/src/routes/encounters.ts",
+    "services/integration/src/routes/prescriptions.ts",
+    "services/integration/src/routes/today-board.test.ts",
+    "services/integration/src/routes/today-board.ts",
+    "services/integration/src/server.ts",
+    "services/integration/src/today-board-runtime.ts"
+  ],
+  "artifacts_created": [
+    {
+      "path": ".agents/work-items/approvals/ACI-0293-owner-final-acceptance.json",
+      "sha256": "f5fb900adefccd0a2a13719865b3ad87b97c75c769cca1ebf954c810a3136bdb"
+    },
+    {
+      "path": ".agents/work-items/approvals/ACI-0293-owner-final-acceptance.md",
+      "sha256": "b22a7fd8bbb078c26651e2b82f3613e39943a7f31abb3cc8517b6f06096dc9c5"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0294-VR-029402-repair-delivery.md",
+      "sha256": "fcfce94e25dd405f0b0fbc58fa55bceb17b60fbd2b7e3f80e741f04729675245"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0294-today-board-reconciliation-delivery.md",
+      "sha256": "e31d0d6bbb4e332510b931f177ea6e063956deb9be6b800dc90fe4d8463ca101"
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0294.md",
+      "sha256": "073098c6b56603fc670579a4113e3cd4a01bff019f26c9d2a1e3776d68867e96"
+    },
+    {
+      "path": ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+      "sha256": "3ac18bbbd40143a902edf0762e56b894b45d8d38900c7f1cb86cbe01634f994b"
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0294.json",
+      "sha256": "d6ddd4be01b1ad9f42df31c25b014a653fab3ad8429ef99d189c064751f93f1f"
+    },
+    {
+      "path": "apps/doctor-web/src/AppTodayBoardPanel.tsx",
+      "sha256": "41c46f50459d85ee465a5fcb57ac95949c2c393181586d45690f3a1ec52dbc5e"
+    },
+    {
+      "path": "apps/doctor-web/src/api/clinic-api.ts",
+      "sha256": "349b9346b2e0eb372c66c17ab4e5504991e87cf5555986f2233c340d87fa1c63"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/DoctorTodayHome.tsx",
+      "sha256": "54daa84652bda2afdbebc51df3d276ae17b57b99884473a680d9748495b59373"
+    },
+    {
+      "path": "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+      "sha256": "459e1c961195be572ee63176f137df3a9bb0bcd9a486d3be68a28f2762a0b06e"
+    },
+    {
+      "path": "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+      "sha256": "055a50046e011298cf0ad3f2cd7391861eac15f798f4bd2e59f4d225eaada6e3"
+    },
+    {
+      "path": "services/integration/src/adapters/today-board/billing-reconciliation-gateway.ts",
+      "sha256": "ada5b1975032ea5db82404012ca323d4bf5f9269c60666d0a01d46da88e79636"
+    },
+    {
+      "path": "services/integration/src/adapters/today-board/in-memory-today-task-board.ts",
+      "sha256": "3e2cf799b854c8cde9c7249d9740410c6bbb8e6aa80af608aab335ae08d0c1b0"
+    },
+    {
+      "path": "services/integration/src/app.ts",
+      "sha256": "6afa1ae140bc6404000abe7825e10cf0c5b36d554ac0fe0861ebe9d39d5bbec3"
+    },
+    {
+      "path": "services/integration/src/application/today-task-projection.test.ts",
+      "sha256": "9837447e780f6ef59e4b84634397bee1a401fbed3f450e736092f17f381ec4f4"
+    },
+    {
+      "path": "services/integration/src/application/today-task-projection.ts",
+      "sha256": "94950db55df7903c0a163a03f2db0355077423e03cdb18970fce038fb6c42a49"
+    },
+    {
+      "path": "services/integration/src/domain/today-task-board.test.ts",
+      "sha256": "3617c84b785fdc7b05f102a349a21b3883571e57ff13698593fb77eb2dfb713b"
+    },
+    {
+      "path": "services/integration/src/domain/today-task-board.ts",
+      "sha256": "f632c6110b3d317d6ddb71af8224a6b83eb6d2af641836a33ca87f741f58c118"
+    },
+    {
+      "path": "services/integration/src/ports/today-task-board-audit-repository.ts",
+      "sha256": "e12fb93ab6bdce1ed3872071c3af68b70458ae06efc0ce558e4eaff626917bcd"
+    },
+    {
+      "path": "services/integration/src/ports/today-task-board-provider.ts",
+      "sha256": "ffefe4c9fbc0b7a3bcc3f2935ac1492a738fd3da5fe9125f99eb9bddb81e63a8"
+    },
+    {
+      "path": "services/integration/src/routes/billing.ts",
+      "sha256": "12689c0807ce0df7b35cfc43feb0406ea43a49e9e9a40c54038f7bffed653262"
+    },
+    {
+      "path": "services/integration/src/routes/clinical-notes.ts",
+      "sha256": "455c972c359ce976b42c4ed55e13eaa18e4312c27a64607e94c96317417cbddd"
+    },
+    {
+      "path": "services/integration/src/routes/dispensing.ts",
+      "sha256": "bbc9a094c504fae4b2d37b458c30eb301206a748c0653898d532d8c72ac64517"
+    },
+    {
+      "path": "services/integration/src/routes/encounters.ts",
+      "sha256": "b07f58f55e34dde91ca9ba2610a03ab997ac0f3b18f0d4be651e194dbc7f34c8"
+    },
+    {
+      "path": "services/integration/src/routes/prescriptions.ts",
+      "sha256": "a9eae584e4ef290165bf397dfab2c527b253b1004c37de71affb9d20cb58346d"
+    },
+    {
+      "path": "services/integration/src/routes/today-board.test.ts",
+      "sha256": "6643c0290f87239ba7ae48556c18ba93a3fda5a7ac51c9f1621e85d8abb89795"
+    },
+    {
+      "path": "services/integration/src/routes/today-board.ts",
+      "sha256": "5b4208de2a0b3d3f4857659bc3e3ddd4982b85b96f48e665bbc5e58a7139ebc4"
+    },
+    {
+      "path": "services/integration/src/server.ts",
+      "sha256": "04a628375aa1dee787e6ecefcb9fbc170daa1483150bbd765328b6b75f511ccf"
+    },
+    {
+      "path": "services/integration/src/today-board-runtime.ts",
+      "sha256": "f004c31eb0f1d0cfc1c5952ecf4c35f5dd627caa4853449a6854fd38455c6005"
+    }
+  ],
+  "validation_readiness": {
+    "status": "READY_FOR_INDEPENDENT_VALIDATION",
+    "testing_evidence": [
+      "services/integration targeted today-board routes: 10/10 passed (including RBAC fail-closed & real HTTP route projection lifecycle)",
+      "services/integration domain & projection unit tests: 16/16 passed",
+      "services/integration related business routes: encounters (20/20), clinical-notes (24/24), billing (22/22) passed",
+      "apps/doctor-web test suite: 51 test files / 267 tests passed (isolated clean candidate reproduction baseline; 54 files / 284 tests on host dirty tree)",
+      "workspace typecheck: 0 errors across all 5 packages (packages/prescription-safety, packages/ui, services/integration, apps/doctor-web)",
+      "ESLint: 0 errors, 0 warnings across all 21 modified TS/TSX files (12 any instances fully eliminated)",
+      "Prettier: 100% formatted and checked",
+      "Governance 4-checks: check-governance PASS, check-work-items PASS, check-handoffs PASS (155 tasks clean / 167 host), check-sensitive-logs PASS"
+    ],
+    "recommended_validator": "codex@host"
+  },
+  "integrity_sha256": "631fdac783c441701613a3abf152b44f8ed25b13a59cba388671bfefc2583805"
+}

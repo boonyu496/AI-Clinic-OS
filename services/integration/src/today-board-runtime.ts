@@ -7,6 +7,7 @@ import { PostgresTodayTaskProjectionRepository } from "./database/today-task-pro
 import type { SqlExecutor } from "./database/encounter-note-repository.js";
 import type { TodayTaskBoardAuditRepository } from "./ports/today-task-board-audit-repository.js";
 import type {
+  TodayBoardReconciliationGateway,
   TodayTaskBoardProvider,
   TodayTaskProjectionRepository,
 } from "./ports/today-task-board-provider.js";
@@ -21,6 +22,7 @@ export function resolveTodayBoardRuntime(input: {
   database?: SqlExecutor;
   now?: () => Date;
   extraOpenTasks?: ExtraTodayBoardTasks;
+  reconciliationGateway?: TodayBoardReconciliationGateway;
 }): TodayBoardRuntime | undefined {
   if (!input.database) return undefined;
 
@@ -31,6 +33,7 @@ export function resolveTodayBoardRuntime(input: {
       todayTaskProjectionRepository,
       input.now ?? (() => new Date()),
       input.extraOpenTasks,
+      input.reconciliationGateway,
     ),
     todayTaskBoardAuditRepository: new PostgresTodayTaskBoardAuditRepository(
       input.database,

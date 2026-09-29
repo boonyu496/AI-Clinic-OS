@@ -12,7 +12,10 @@ import type {
 import { requestContextSchema } from "../domain/patient.js";
 import { AppError } from "../errors.js";
 import type { AuthorizationService } from "../ports/authorization-service.js";
-import type { TodayTaskBoardAuditRepository } from "../ports/today-task-board-audit-repository.js";
+import type {
+  TodayTaskBoardAuditAction,
+  TodayTaskBoardAuditRepository,
+} from "../ports/today-task-board-audit-repository.js";
 import type { TodayTaskBoardProvider } from "../ports/today-task-board-provider.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
 
@@ -146,6 +149,8 @@ async function withAuditedRead<T>(
   context: ResourceScope,
   businessDate: string | undefined,
   work: () => Promise<T>,
+  action: TodayTaskBoardAuditAction = "TODAY_BOARD_READ",
+  operationTag: string = "TODAY_BOARD_READ",
 ): Promise<T> {
   const audit = requireAudit(options);
   const base = {
@@ -154,9 +159,9 @@ async function withAuditedRead<T>(
     actorId: principal.id,
     actorRole: actorRoleOf(principal, context),
     correlationId: request.id,
-    action: "TODAY_BOARD_READ" as const,
+    action,
     ...(businessDate ? { businessDate } : {}),
-    operationId: `today-board:TODAY_BOARD_READ:${request.id}`,
+    operationId: `today-board:${operationTag}:${request.id}`,
   };
   await appendAuditOrThrow(audit, { ...base, outcome: "ATTEMPTED" });
   try {
@@ -186,6 +191,13 @@ export function registerTodayBoardRoutes(
       authorizationActionIds.TODAY_BOARD_READ,
     );
     const query = todayTaskBoardQuerySchema.parse(request.query);
+    const canReadFinancialSummary =
+      options.authorizationService?.authorize({
+        principal,
+        action: authorizationActionIds.BILLING_DAILY_SUMMARY_READ,
+        resourceScope: context,
+      }).outcome === "ALLOW";
+
     const board = await withAuditedRead(
       options,
       request,
@@ -195,8 +207,57 @@ export function registerTodayBoardRoutes(
       () =>
         provider.listBoard(context, {
           ...(query.date ? { businessDate: query.date } : {}),
+          includeFinancialReconciliation: canReadFinancialSummary,
         }),
+      "TODAY_BOARD_READ",
+      "TODAY_BOARD_READ",
     );
+
     return { data: { board }, correlationId: request.id };
+  });
+
+  app.get("/v1/ops/today-board/reconciliation", async (request) => {
+    const { context, provider, principal } = await resolveAuthorized(
+      request,
+      options,
+      authorizationActionIds.BILLING_DAILY_SUMMARY_READ,
+    );
+    const query = todayTaskBoardQuerySchema.parse(request.query);
+    const health = await withAuditedRead(
+      options,
+      request,
+      principal,
+      context,
+      query.date,
+      async () => {
+        const board = await provider.listBoard(context, {
+          ...(query.date ? { businessDate: query.date } : {}),
+          includeFinancialReconciliation: true,
+        });
+
+        if (
+          !board.reconciliationHealth ||
+          board.reconciliationHealth.status === "UNAVAILABLE"
+        ) {
+          throw new AppError(
+            503,
+            "TODAY_BOARD_RECONCILIATION_UNAVAILABLE",
+            "日结对账来源不可用或未配置，无法验证账目平衡。",
+            false,
+          );
+        }
+
+        return board.reconciliationHealth;
+      },
+      "BILLING_DAILY_SUMMARY_READ",
+      "RECONCILIATION_READ",
+    );
+
+    return {
+      data: {
+        reconciliationHealth: health,
+      },
+      correlationId: request.id,
+    };
   });
 }

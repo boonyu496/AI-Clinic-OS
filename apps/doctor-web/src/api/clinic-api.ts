@@ -145,6 +145,8 @@ export interface CaptureDeviceView {
   id: string;
   state: "READY" | "BUSY" | "OFFLINE" | "REVOKED";
   lastHeartbeatAt: string;
+  activeEncounterId?: string;
+  activePatientLabel?: string;
 }
 
 export interface CaptureCommandView {
@@ -179,7 +181,9 @@ export interface CaptureRunView {
     | "CAPTURE_DEVICE_OFFLINE"
     | "CAPTURE_COMMAND_TIMEOUT"
     | "CAPTURE_AUDIO_INCOMPLETE"
-    | "CAPTURE_LIMIT_REACHED";
+    | "CAPTURE_LIMIT_REACHED"
+    | "ASR_REJECTED"
+    | "ASR_INVALID_RESPONSE";
 }
 
 export type ClinicalScribeSpeaker = "DOCTOR" | "PATIENT" | "UNKNOWN";
@@ -369,6 +373,7 @@ export interface BillingCharge {
   sourceSystem?: string;
   sourceRecordId?: string;
   patientId?: string;
+  creditNote?: string;
   voidReason?: string;
   lines: BillingChargeLine[];
   payments: BillingPayment[];
@@ -379,6 +384,34 @@ export interface EncounterBillingStatus {
   encounterId: string;
   status: "NOT_STARTED" | "DRAFT" | "PAYMENT_DUE" | "PAID" | "VOIDED";
   chargeCount: number;
+}
+
+export type BillingExpenseCategory =
+  | "OFFICE_SUPPLIES"
+  | "UTILITIES"
+  | "COURIER"
+  | "MEDICAL_SUPPLIES"
+  | "MISCELLANEOUS";
+
+export type BillingExpenseStatus = "RECORDED" | "VOIDED";
+
+export interface BillingExpense {
+  id: string;
+  businessDate: string;
+  category: BillingExpenseCategory;
+  amountMinor: number;
+  currency: string;
+  paymentMethod: "CASH" | "EXTERNAL_CONFIRMED";
+  payee: string;
+  description: string;
+  externalChannel?: string | undefined;
+  externalReference?: string | undefined;
+  status: BillingExpenseStatus;
+  recordedAt: string;
+  actorId?: string;
+  actorRole?: string;
+  voidReason?: string | undefined;
+  voidedAt?: string | undefined;
 }
 
 export interface BillingDailySummary {
@@ -392,13 +425,22 @@ export interface BillingDailySummary {
   receivedTotalMinor: number;
   outstandingTotalMinor: number;
   refundTotalMinor: number;
+  expenseTotalMinor?: number;
+  netCashDrawerMinor?: number;
   varianceMinor: number;
   varianceAdjusted: false;
   byPaymentMethod: Array<{
     method: "CASH" | "EXTERNAL_CONFIRMED";
     receivedMinor: number;
     refundMinor: number;
+    expenseMinor?: number;
     netMinor: number;
+  }>;
+  byExpenseCategory?: Array<{
+    category: BillingExpenseCategory;
+    categoryNameZh: string;
+    amountMinor: number;
+    count: number;
   }>;
 }
 
@@ -425,6 +467,16 @@ export interface TodayTaskBoardItem {
   openedAt: string;
 }
 
+export interface TodayBoardReconciliationHealth {
+  businessDate: string;
+  isBalanced: boolean;
+  status?: "BALANCED" | "IMBALANCED" | "UNAVAILABLE";
+  varianceMinor?: number;
+  postedChargeCount?: number;
+  netCashDrawerMinor?: number;
+  unresolvedExceptionCount: number;
+}
+
 export interface TodayTaskBoard {
   contractVersion: "aci0183-today-board-v2";
   clinicTimezone: "Asia/Shanghai";
@@ -448,6 +500,7 @@ export interface TodayTaskBoard {
     followUp: TodayTaskBoardItem[];
     exceptions: TodayTaskBoardItem[];
   };
+  reconciliationHealth?: TodayBoardReconciliationHealth;
 }
 
 export type InventoryReminderKind =
@@ -945,7 +998,9 @@ export async function getBillableServiceItems(): Promise<
 
 export async function createBillingCharge(
   input: {
-    encounterId?: string;
+    encounterId?: string | undefined;
+    patientId?: string | undefined;
+    creditNote?: string | undefined;
     businessDate: string;
     currency: string;
     lines: Array<{ serviceItemId: string; quantityDecimal: string }>;
@@ -994,8 +1049,8 @@ export async function recordBillingPayment(
   input: {
     method: "CASH" | "EXTERNAL_CONFIRMED";
     amountMinor: number;
-    externalChannel?: string;
-    externalReference?: string;
+    externalChannel?: string | undefined;
+    externalReference?: string | undefined;
   },
   idempotencyKey: string,
 ): Promise<BillingCharge> {
@@ -1065,6 +1120,67 @@ export async function getBillingDailySummary(
   return response.data.dailySummary;
 }
 
+export async function recordBillingExpense(
+  input: {
+    businessDate: string;
+    category: BillingExpenseCategory;
+    amountMinor: number;
+    currency?: string | undefined;
+    paymentMethod: "CASH" | "EXTERNAL_CONFIRMED";
+    payee: string;
+    description: string;
+    externalChannel?: string | undefined;
+    externalReference?: string | undefined;
+  },
+  idempotencyKey: string,
+): Promise<BillingExpense> {
+  const response = await apiRequest<{ data: { expense: BillingExpense } }>(
+    "/v1/billing/expenses",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": idempotencyKey,
+      },
+      body: JSON.stringify(input),
+    },
+  );
+  return response.data.expense;
+}
+
+export async function getBillingExpenses(params?: {
+  date?: string;
+  status?: BillingExpenseStatus;
+}): Promise<BillingExpense[]> {
+  const query = new URLSearchParams();
+  if (params?.date) query.set("date", params.date);
+  if (params?.status) query.set("status", params.status);
+  const qs = query.toString();
+  const response = await apiRequest<{ data: { expenses: BillingExpense[] } }>(
+    `/v1/billing/expenses${qs ? `?${qs}` : ""}`,
+  );
+  return response.data.expenses;
+}
+
+export async function voidBillingExpense(
+  expenseId: string,
+  input: { reason: string },
+  idempotencyKey: string,
+): Promise<BillingExpense> {
+  const response = await apiRequest<{ data: { expense: BillingExpense } }>(
+    `/v1/billing/expenses/${encodeURIComponent(expenseId)}/void`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Idempotency-Key": idempotencyKey,
+      },
+      body: JSON.stringify(input),
+    },
+  );
+  return response.data.expense;
+}
+
 export async function getTodayTaskBoard(
   date?: string,
 ): Promise<TodayTaskBoard> {
@@ -1073,6 +1189,16 @@ export async function getTodayTaskBoard(
     `/v1/ops/today-board${suffix}`,
   );
   return response.data.board;
+}
+
+export async function getTodayBoardReconciliation(
+  date?: string,
+): Promise<TodayBoardReconciliationHealth | null> {
+  const suffix = date ? `?date=${encodeURIComponent(date)}` : "";
+  const response = await apiRequest<{
+    data: { reconciliationHealth: TodayBoardReconciliationHealth | null };
+  }>(`/v1/ops/today-board/reconciliation${suffix}`);
+  return response.data.reconciliationHealth;
 }
 
 export async function getInventoryReminders(): Promise<InventoryReminderBoard> {
@@ -1769,6 +1895,26 @@ export async function getCurrentClinicalScribeCaptureDevice(): Promise<CaptureDe
     data: { device: CaptureDeviceView | null };
   }>("/v1/clinical-scribe/capture-devices/current");
   return response.data.device;
+}
+
+export async function getCurrentClinicalScribeCaptureRun(): Promise<CaptureRunView | null> {
+  const response = await apiRequest<{
+    data: { capture: CaptureRunView | null };
+  }>("/v1/clinical-scribe/capture-runs/current");
+  return response.data.capture;
+}
+
+export async function releaseStaleEmptyClinicalScribeCapture(
+  sessionId: string,
+): Promise<CaptureRunView> {
+  const response = await apiRequest<{
+    data: { capture: CaptureRunView };
+  }>("/v1/clinical-scribe/capture-runs/stale-empty/release", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ sessionId }),
+  });
+  return response.data.capture;
 }
 
 export async function getClinicalScribeCaptureRun(
@@ -2647,6 +2793,7 @@ export interface PrescriptionUiCopy {
   aiCannotSign: string;
   qualificationRequired: string;
   printAction: string;
+  printLargeFontAction?: string;
   previewAction: string;
   verifyAction?: string;
   verifyConfirmPrompt?: string;
@@ -2711,6 +2858,51 @@ export interface DispenseLineConfirmation {
   selectedExpiryDate: string;
   actualBaseQuantity: string;
   fefoAllocationIdentity: FefoAllocationIdentity;
+  scannedBarcode?: string;
+  barcodeVerificationStatus?:
+    "MATCHED" | "MISMATCH" | "AMBIGUOUS" | "NOT_SCANNED";
+  barcodeVerifiedAt?: string;
+}
+
+export async function scanDispenseBarcode(
+  encounterId: string,
+  input: { rawBarcode: string; lineId?: string },
+): Promise<{
+  scannedBarcode: string;
+  outcome: "MATCHED" | "MISMATCH" | "AMBIGUOUS" | "UNRECOGNIZED";
+  lineId?: string;
+  drugCode?: string;
+  drugDisplayName?: string;
+  candidates?: Array<{
+    lineId: string;
+    drugCode: string;
+    drugDisplayName: string;
+  }>;
+  message: string;
+}> {
+  const response = await apiRequest<{
+    data: {
+      scannedBarcode: string;
+      outcome: "MATCHED" | "MISMATCH" | "AMBIGUOUS" | "UNRECOGNIZED";
+      lineId?: string;
+      drugCode?: string;
+      drugDisplayName?: string;
+      candidates?: Array<{
+        lineId: string;
+        drugCode: string;
+        drugDisplayName: string;
+      }>;
+      message: string;
+    };
+  }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/dispense-barcode-scan`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+    },
+  );
+  return response.data;
 }
 
 export interface DispenseVerification {
@@ -3084,19 +3276,34 @@ export async function declinePrescription(
   return response.data.prescription;
 }
 
+export interface PrescriptionPrintOptions {
+  mode?: "standard" | "large_font";
+}
+
 export async function printPrescription(
   encounterId: string,
   idempotencyKey: string,
-): Promise<{ html: string; document: { documentTitle: string } }> {
+  options?: PrescriptionPrintOptions,
+): Promise<{
+  html: string;
+  mode?: string;
+  document: { documentTitle: string };
+  uiCopy?: Record<string, string>;
+}> {
   const response = await apiRequest<{
-    data: { html: string; document: { documentTitle: string } };
+    data: {
+      html: string;
+      mode?: string;
+      document: { documentTitle: string };
+      uiCopy?: Record<string, string>;
+    };
   }>(`/v1/encounters/${encodeURIComponent(encounterId)}/prescription-print`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       "Idempotency-Key": idempotencyKey,
     },
-    body: JSON.stringify({}),
+    body: JSON.stringify(options?.mode ? { mode: options.mode } : {}),
   });
   return response.data;
 }

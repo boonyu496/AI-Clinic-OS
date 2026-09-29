@@ -9,7 +9,18 @@
 
 ## 当前未关闭 WorkItem
 
-| ACI-0283 | AWAITING_VALIDATION | G1-01-A（IAM-PROD-01）平台管理员账号初始化、OIDC/MFA 与真实凭据托管装配脚本完成 R4-F01~F07 全量闭环返修（14/14 自检 PASS, 23/23 对抗探针 PASS, 46/46 递归引用 PASS, 95/95 契约回归 PASS），解决 CONF-05 冲突，待第五轮独立复核；GO_LIVE_WITHHELD 严格有效。 |
+| ACI-0294 | AWAITING_VALIDATION | G1-05-B（OPS-TASK-01）全套业务路由投影、日结借贷平衡网关与护士财务脱敏已完成返修，待独立第二主体复核。 |
+| ACI-0293 | ACCEPTED | VR-029303 独立技术复核 CONDITIONAL_PASS；AP-029301 项目所有者最终验收；G1-04-D（OPS-BILL-01）门诊收费、部分付款（挂账/应收记账）与日常支出记录完成验收；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |
+| ACI-0292 | ACCEPTED | VR-029203 独立技术复核 CONDITIONAL_PASS；AP-029201 项目所有者最终验收；G1-04-B（DISP-FEFO-01）发药核验、扫码复核与 FEFO 批次效期匹配完成验收；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |
+| ACI-0291 | ACCEPTED | VR-029104 独立技术复核 CONDITIONAL_PASS / AWAITING_HUMAN_GATE；AP-029101 项目所有者最终验收；G1-04-C（STOCK-POST-01）ERPNext 药品物料显式映射与库存实时过账完成验收；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |
+| ACI-0290 | ACCEPTED | VR-029002 独立技术复核 CONDITIONAL_PASS；AP-029001 项目所有者最终验收；G1-04-A（RX-SIGN-01）医生显式签方与正式处方受控打印（含大字版）完成验收；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |
+| ACI-0289 | ACCEPTED | VR-028903 独立技术复核 PASS；AP-028901 项目所有者最终验收；G1-03-C（SAFE-ENGINE-01）确定性 Safety Engine 规则层与特殊人群/中医药安全拦截完成验收；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |
+| ACI-0288 | ACCEPTED | VR-028804 独立技术复核 PASS；AP-028801 项目所有者最终验收；G1-03-B（KNOW-PROP-01）真实知识提出器替代合成提出器完成验收；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |
+| ACI-0287 | ACCEPTED | VR-028702 独立技术复核 CONDITIONAL_PASS（KR-00～KR-06 软件边界全通，R1-F01～R1-F04 闭环）；AP-028701 项目所有者最终验收；G1-03-A（KNOW-RULE-01）三类用药规则包会签规约、防篡改状态机与 docs/31 口径修订完成验收；中药/跨药种待真实医师会签，空 pairwise 弃答；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |
+| ACI-0286 | ACCEPTED | VR-028603 独立技术复核 PASS（CC-00～CC-07 全通，R2-F01 闭环）；AP-028601 项目所有者最终验收；G1-02-D（CLIN-DX-01）正式病历独立确认与诊断确认状态机完成验收；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |
+| ACI-0285 | ACCEPTED | G1-02-C（CLIN-CORE-01）真实 Medplum 平台合成患者建档/消歧、No-Appointment Quick Visit 与 Encounter 读写实施完成并经 AP-028501 最终验收通过。 |
+| ACI-0284 | ACCEPTED | VR-028402 独立复核 CONDITIONAL_PASS；AP-028401 项目所有者最终验收；G1-01-B（IAM-SCOPE-01）四类内部工作台鉴权隔离、邀请制与会话即时吊销已闭环；GO_LIVE_WITHHELD 严格有效。 |
+| ACI-0283 | ACCEPTED | VR-028310 独立复核 PASS；AP-028301 项目所有者最终验收；G1-01-A（IAM-PROD-01）平台管理员账号初始化、OIDC/MFA 与真实凭据托管实机装配已闭环；GO_LIVE_WITHHELD 严格有效。 |
 | ACI-0282 | ACCEPTED | VR-028201 独立复核 PASS；AP-028201 项目所有者最终验收；G1-00 最终生产系统工单队列与端到端依赖图（18项子工单）编制完成；未 push、未部署；GO_LIVE_WITHHELD、GL-OBS-5DAY 严格有效。 |
 | ACI-0281 | ACCEPTED | VR-028101 独立复核 PASS；AP-028101 项目所有者最终验收；G0-02 受控政策裁决闭环，采纳 Option B 上线路径并全文批准 6 大基线冲突处置，发布 ADR-039；未 push、未部署；GO_LIVE_WITHHELD、GL-OBS-5DAY 严格有效。 |
 | ACI-0280 | ACCEPTED | VR-028008 独立复核 PASS；AP-028001 项目所有者最终验收；exact candidate `8b0fd09` 接受；57 项生产范围闭环账本（48 必交 / 9 排除，40 阻断 / 17 非阻断）静态交付闭环；未 push、未部署；GO_LIVE_WITHHELD、GL-OBS-5DAY 严格有效。 |

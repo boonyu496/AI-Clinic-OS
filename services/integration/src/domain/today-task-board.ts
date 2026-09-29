@@ -64,7 +64,7 @@ const expectedSourceKind: Record<
   CHARGE_PENDING: ["CHARGE"],
   DISPENSE_PENDING: ["DISPENSE"],
   FOLLOW_UP: ["FOLLOW_UP_TASK"],
-  EXCEPTION: ["PRINT", "INVENTORY", "STOCK_POSTING"],
+  EXCEPTION: ["PRINT", "INVENTORY", "STOCK_POSTING", "CHARGE"],
 };
 
 export const todayTaskBoardCopy = {
@@ -142,6 +142,7 @@ export const todayTaskBoardQuerySchema = z.object({
 
 export type TodayTaskBoardQuery = {
   businessDate?: string;
+  includeFinancialReconciliation?: boolean;
 };
 
 export interface TodayTaskBoardItem {
@@ -165,6 +166,61 @@ export interface TodayTaskBoardCounts {
   exceptions: number;
 }
 
+export type TodayBoardReconciliationStatus =
+  "BALANCED" | "IMBALANCED" | "UNAVAILABLE";
+
+export interface TodayBoardReconciliationHealth {
+  businessDate: string;
+  isBalanced: boolean;
+  status: TodayBoardReconciliationStatus;
+  varianceMinor?: number;
+  postedChargeCount?: number;
+  netCashDrawerMinor?: number;
+  unresolvedExceptionCount: number;
+}
+
+export function evaluateReconciliationHealth(input: {
+  businessDate: string;
+  varianceMinor: number;
+  postedChargeCount: number;
+  netCashDrawerMinor: number;
+  unresolvedExceptionCount?: number;
+}): TodayBoardReconciliationHealth {
+  const isBalanced = input.varianceMinor === 0;
+  return {
+    businessDate: input.businessDate,
+    status: isBalanced ? "BALANCED" : "IMBALANCED",
+    isBalanced,
+    varianceMinor: input.varianceMinor,
+    postedChargeCount: input.postedChargeCount,
+    netCashDrawerMinor: input.netCashDrawerMinor,
+    unresolvedExceptionCount: input.unresolvedExceptionCount ?? 0,
+  };
+}
+
+export function evaluateUnavailableReconciliationHealth(input: {
+  businessDate: string;
+  unresolvedExceptionCount?: number;
+}): TodayBoardReconciliationHealth {
+  return {
+    businessDate: input.businessDate,
+    status: "UNAVAILABLE",
+    isBalanced: false,
+    unresolvedExceptionCount: input.unresolvedExceptionCount ?? 0,
+  };
+}
+
+export function redactReconciliationHealth(
+  health: TodayBoardReconciliationHealth,
+): TodayBoardReconciliationHealth {
+  return {
+    businessDate: health.businessDate,
+    status: health.status,
+    isBalanced: health.isBalanced,
+    unresolvedExceptionCount: health.unresolvedExceptionCount,
+  };
+}
+
 export interface TodayTaskBoard {
   contractVersion: typeof todayTaskBoardContractVersion;
   clinicTimezone: typeof todayTaskBoardClinicTimezone;
@@ -180,6 +236,7 @@ export interface TodayTaskBoard {
     followUp: TodayTaskBoardItem[];
     exceptions: TodayTaskBoardItem[];
   };
+  reconciliationHealth?: TodayBoardReconciliationHealth;
 }
 
 export function businessDateInClinicTimezone(now: Date): string {
@@ -296,6 +353,9 @@ export function assembleTodayBoard(input: {
   clinicId: string;
   businessDate: string;
   tasks: readonly TodayTaskRef[];
+  reconciliationHealth?:
+    | Omit<TodayBoardReconciliationHealth, "unresolvedExceptionCount">
+    | undefined;
 }): TodayTaskBoard {
   const open = input.tasks.filter((task) =>
     isVisibleOnTodayBoard(task, {
@@ -329,20 +389,51 @@ export function assembleTodayBoard(input: {
     ),
   };
 
+  // If reconciliation health is provided and isBalanced is false,
+  // ensure an EXCEPTION item with RECONCILIATION_FAILED exists in exceptions bucket
+  if (
+    input.reconciliationHealth &&
+    !input.reconciliationHealth.isBalanced &&
+    !buckets.exceptions.some((e) => e.exceptionCode === "RECONCILIATION_FAILED")
+  ) {
+    buckets.exceptions.push({
+      id: `recon-failed-${input.businessDate}`,
+      kind: "EXCEPTION",
+      exceptionCode: "RECONCILIATION_FAILED",
+      sourceKind: "CHARGE",
+      sourceId: `recon-${input.businessDate}`,
+      encounterId: "system",
+      patientId: "system",
+      openedAt: `${input.businessDate}T00:00:00.000Z`,
+    });
+    buckets.exceptions = sortItems(buckets.exceptions);
+  }
+
+  const counts: TodayTaskBoardCounts = {
+    waitingIntake: buckets.waitingIntake.length,
+    noteUnsigned: buckets.noteUnsigned.length,
+    rxUnsigned: buckets.rxUnsigned.length,
+    chargePending: buckets.chargePending.length,
+    dispensePending: buckets.dispensePending.length,
+    followUp: buckets.followUp.length,
+    exceptions: buckets.exceptions.length,
+  };
+
+  const reconciliationHealth: TodayBoardReconciliationHealth | undefined =
+    input.reconciliationHealth
+      ? {
+          ...input.reconciliationHealth,
+          unresolvedExceptionCount: counts.exceptions,
+        }
+      : undefined;
+
   return {
     contractVersion: todayTaskBoardContractVersion,
     clinicTimezone: todayTaskBoardClinicTimezone,
     sourceOfTruth: "PROJECTION_NOT_SYSTEM_OF_RECORD",
     businessDate: input.businessDate,
-    counts: {
-      waitingIntake: buckets.waitingIntake.length,
-      noteUnsigned: buckets.noteUnsigned.length,
-      rxUnsigned: buckets.rxUnsigned.length,
-      chargePending: buckets.chargePending.length,
-      dispensePending: buckets.dispensePending.length,
-      followUp: buckets.followUp.length,
-      exceptions: buckets.exceptions.length,
-    },
+    counts,
     buckets,
+    ...(reconciliationHealth ? { reconciliationHealth } : {}),
   };
 }

@@ -23,6 +23,7 @@ import { resolveClinicalWriteRuntime } from "./clinical-write-runtime.js";
 import { resolvePatientConfirmationRuntime } from "./patient-confirmation-runtime.js";
 import { tryListFollowUpOverlay } from "./application/today-task-follow-up-overlay.js";
 import { resolveTodayBoardRuntime } from "./today-board-runtime.js";
+import { BillingProviderReconciliationGateway } from "./adapters/today-board/billing-reconciliation-gateway.js";
 import { PostgresAiDraftRepository } from "./database/ai-draft-repository.js";
 import { PostgresSqlDatabase } from "./database/encounter-note-repository.js";
 import { LocalSafetyRulePackProvider } from "./adapters/safety/local-safety-rule-pack-provider.js";
@@ -262,8 +263,24 @@ const clinicOpsDeviceProvider = new UnconfiguredClinicOpsDeviceProvider();
 const unconfiguredTodayTaskBoardProvider =
   new UnconfiguredTodayTaskBoardProvider();
 const followUpOverlayGateway = clinicalGateway;
+const erpNextRuntime = resolveErpNextRestRuntime(environment);
+const clinicErpHttpRuntime = resolveClinicErpHttpRuntime({
+  environment,
+  ...(databaseDependencies ? { database: databaseDependencies.database } : {}),
+});
+const clinicProfileReadPort =
+  clinicErpHttpRuntime?.clinicProfileReadPort ??
+  new UnconfiguredClinicProfileReadPort();
+
+const effectiveBillingProvider =
+  clinicErpHttpRuntime?.billingProvider ?? billingProvider;
+const reconciliationGateway = new BillingProviderReconciliationGateway(
+  effectiveBillingProvider,
+);
+
 const todayBoardRuntime = resolveTodayBoardRuntime({
   ...(databaseDependencies ? { database: databaseDependencies.database } : {}),
+  reconciliationGateway,
   ...(environment.FOLLOW_UP_MODULE_ENABLED
     ? {
         extraOpenTasks: (context, businessDate) =>
@@ -277,14 +294,6 @@ const todayBoardRuntime = resolveTodayBoardRuntime({
       }
     : {}),
 });
-const erpNextRuntime = resolveErpNextRestRuntime(environment);
-const clinicErpHttpRuntime = resolveClinicErpHttpRuntime({
-  environment,
-  ...(databaseDependencies ? { database: databaseDependencies.database } : {}),
-});
-const clinicProfileReadPort =
-  clinicErpHttpRuntime?.clinicProfileReadPort ??
-  new UnconfiguredClinicProfileReadPort();
 
 const productionVerifiedIdentityResolver =
   environment.OIDC_ISSUER && environment.OIDC_AUDIENCE

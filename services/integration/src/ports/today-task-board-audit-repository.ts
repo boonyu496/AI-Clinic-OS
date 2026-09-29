@@ -1,4 +1,5 @@
-export type TodayTaskBoardAuditAction = "TODAY_BOARD_READ";
+export type TodayTaskBoardAuditAction =
+  "TODAY_BOARD_READ" | "BILLING_DAILY_SUMMARY_READ";
 
 export type TodayTaskBoardAuditOutcome = "ATTEMPTED" | "SUCCEEDED" | "FAILED";
 

@@ -90,6 +90,8 @@ function itemLabel(item: TodayTaskBoardItem): string {
 }
 
 export function TodayBoardMetrics({ state }: { state: TodayBoardViewState }) {
+  const recon =
+    state.status === "ready" ? state.board.reconciliationHealth : undefined;
   return (
     <section aria-label="今日概览" className="metric-grid">
       {bucketCopy.map((bucket) => (
@@ -98,6 +100,29 @@ export function TodayBoardMetrics({ state }: { state: TodayBoardViewState }) {
           <strong>{metricValue(state, bucket.key)}</strong>
         </article>
       ))}
+      {recon ? (
+        <article
+          className={`metric-card ${
+            recon.status === "UNAVAILABLE"
+              ? "metric-card--warning"
+              : recon.isBalanced
+                ? "metric-card--success"
+                : "metric-card--danger"
+          }`}
+          key="reconciliation"
+        >
+          <span>日结对账</span>
+          <strong>
+            {recon.status === "UNAVAILABLE"
+              ? "不可核验"
+              : recon.isBalanced
+                ? "借贷平衡"
+                : typeof recon.varianceMinor === "number"
+                  ? `差额 ${(recon.varianceMinor / 100).toFixed(0)}元`
+                  : "差额异常"}
+          </strong>
+        </article>
+      ) : null}
     </section>
   );
 }
@@ -133,6 +158,23 @@ export function TodayBoardQueue({ state }: { state: TodayBoardViewState }) {
     );
   }
 
+  const reconAlert =
+    state.board.reconciliationHealth &&
+    !state.board.reconciliationHealth.isBalanced ? (
+      <div
+        className="kpi-chip kpi-chip--danger"
+        role="alert"
+        style={{ display: "block", marginBottom: "0.75rem", padding: "0.5rem" }}
+      >
+        <strong>日结对账异常：</strong>
+        {state.board.reconciliationHealth.status === "UNAVAILABLE"
+          ? "日结对账来源不可用或未配置，无法验证账目平衡。请检查 ERP 与网络连接。"
+          : typeof state.board.reconciliationHealth.varianceMinor === "number"
+            ? `当日存在借贷差额 (${(state.board.reconciliationHealth.varianceMinor / 100).toFixed(2)} 元)，请复核收费、挂账与日常支出记账，切勿静默平账。`
+            : "当日日结对账存在异常，请具备财务权限人员核对账目。"}
+      </div>
+    ) : null;
+
   const total = Object.values(state.board.counts).reduce(
     (sum, count) => sum + count,
     0,
@@ -140,6 +182,7 @@ export function TodayBoardQueue({ state }: { state: TodayBoardViewState }) {
   if (total === 0) {
     return (
       <Card title="需要处理">
+        {reconAlert}
         <div className="empty-state empty-state--compact">
           <span aria-hidden="true" className="empty-check">
             ·
@@ -157,6 +200,7 @@ export function TodayBoardQueue({ state }: { state: TodayBoardViewState }) {
 
   return (
     <Card title="需要处理">
+      {reconAlert}
       <p>今日任务板是工作视图，不是病历、收费或库存的权威记录。</p>
       {bucketCopy.map((bucket) => {
         const items = state.board.buckets[bucket.key];

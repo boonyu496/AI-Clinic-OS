@@ -43,6 +43,8 @@ import {
   resolveClinicalDrugErpMapping,
 } from "../domain/clinical-drug-erp-mapping.js";
 import type { PrescriptionDraft } from "../domain/prescription.js";
+import type { TodayTaskProjectionRepository } from "../ports/today-task-board-provider.js";
+import { tryProjectDispensePending } from "../application/today-task-projection.js";
 
 export interface DispenseRouteOptions {
   clinicalGateway?: ClinicalGateway;
@@ -55,6 +57,7 @@ export interface DispenseRouteOptions {
   clinicalAuditOperationKey?: string;
   clinicProfileReadPort?: ClinicProfileReadPort;
   clinicalDrugErpMappingRepository?: ClinicalDrugErpMappingRepository;
+  todayTaskProjectionRepository?: TodayTaskProjectionRepository;
   now?: () => Date;
 }
 
@@ -766,6 +769,19 @@ export function registerDispenseRoutes(
           idempotencyKey: key,
           operationId,
         });
+        if (options.todayTaskProjectionRepository) {
+          await tryProjectDispensePending({
+            repository: options.todayTaskProjectionRepository,
+            context,
+            dispense: {
+              id: `dispense-${draft.id}`,
+              encounterId: encounter.id,
+              patientId: encounter.patientId,
+              status: "VERIFIED",
+            },
+            ...(options.now ? { now: options.now() } : {}),
+          });
+        }
         return {
           data: {
             verification: saved,

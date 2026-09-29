@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   assembleTodayBoard,
   businessDateInClinicTimezone,
+  evaluateReconciliationHealth,
+  evaluateUnavailableReconciliationHealth,
   projectTodayTask,
+  redactReconciliationHealth,
   todayTaskBoardContractVersion,
   todayTaskProjectionInputSchema,
   type TodayTaskRef,
@@ -71,6 +74,15 @@ describe("today task board projection", () => {
         exceptionCode: "RECONCILIATION_FAILED",
       }).exceptionCode,
     ).toBe("RECONCILIATION_FAILED");
+    expect(
+      projectTodayTask({
+        ...task(),
+        kind: "EXCEPTION",
+        sourceKind: "CHARGE",
+        sourceId: "chg-fail-1",
+        exceptionCode: "RECONCILIATION_FAILED",
+      }).sourceKind,
+    ).toBe("CHARGE");
   });
 
   it("accepts follow-up overlay refs and still rejects mismatched source kinds", () => {
@@ -269,5 +281,89 @@ describe("today task board projection", () => {
     expect(
       businessDateInClinicTimezone(new Date("2026-09-07T16:30:00.000Z")),
     ).toBe("2026-09-08");
+  });
+
+  it("evaluates reconciliation balance and injects RECONCILIATION_FAILED exception on imbalance", () => {
+    const balancedHealth = evaluateReconciliationHealth({
+      businessDate: "2026-09-29",
+      varianceMinor: 0,
+      postedChargeCount: 5,
+      netCashDrawerMinor: 15000,
+    });
+    expect(balancedHealth.isBalanced).toBe(true);
+    expect(balancedHealth.varianceMinor).toBe(0);
+
+    const balancedBoard = assembleTodayBoard({
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      businessDate: "2026-09-29",
+      tasks: [],
+      reconciliationHealth: balancedHealth,
+    });
+    expect(balancedBoard.reconciliationHealth?.isBalanced).toBe(true);
+    expect(balancedBoard.counts.exceptions).toBe(0);
+
+    const imbalancedHealth = evaluateReconciliationHealth({
+      businessDate: "2026-09-29",
+      varianceMinor: 5000,
+      postedChargeCount: 3,
+      netCashDrawerMinor: 8000,
+    });
+    expect(imbalancedHealth.isBalanced).toBe(false);
+    expect(imbalancedHealth.varianceMinor).toBe(5000);
+
+    const imbalancedBoard = assembleTodayBoard({
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      businessDate: "2026-09-29",
+      tasks: [],
+      reconciliationHealth: imbalancedHealth,
+    });
+    expect(imbalancedBoard.reconciliationHealth?.isBalanced).toBe(false);
+    expect(imbalancedBoard.reconciliationHealth?.unresolvedExceptionCount).toBe(
+      1,
+    );
+    expect(imbalancedBoard.counts.exceptions).toBe(1);
+    expect(imbalancedBoard.buckets.exceptions[0]).toMatchObject({
+      kind: "EXCEPTION",
+      exceptionCode: "RECONCILIATION_FAILED",
+      sourceKind: "CHARGE",
+    });
+  });
+
+  it("handles UNAVAILABLE reconciliation health and redacts financial amounts", () => {
+    const unavailableHealth = evaluateUnavailableReconciliationHealth({
+      businessDate: "2026-09-29",
+    });
+    expect(unavailableHealth.status).toBe("UNAVAILABLE");
+    expect(unavailableHealth.isBalanced).toBe(false);
+    expect(unavailableHealth.varianceMinor).toBeUndefined();
+
+    const unavailableBoard = assembleTodayBoard({
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      businessDate: "2026-09-29",
+      tasks: [],
+      reconciliationHealth: unavailableHealth,
+    });
+    expect(unavailableBoard.reconciliationHealth?.status).toBe("UNAVAILABLE");
+    expect(unavailableBoard.counts.exceptions).toBe(1);
+    expect(unavailableBoard.buckets.exceptions[0]?.exceptionCode).toBe(
+      "RECONCILIATION_FAILED",
+    );
+
+    const fullHealth = evaluateReconciliationHealth({
+      businessDate: "2026-09-29",
+      varianceMinor: 200,
+      postedChargeCount: 4,
+      netCashDrawerMinor: 1000,
+    });
+    const redacted = redactReconciliationHealth(fullHealth);
+    expect(redacted.businessDate).toBe("2026-09-29");
+    expect(redacted.status).toBe("IMBALANCED");
+    expect(redacted.isBalanced).toBe(false);
+    expect(redacted.varianceMinor).toBeUndefined();
+    expect(redacted.netCashDrawerMinor).toBeUndefined();
+    expect(redacted.postedChargeCount).toBeUndefined();
   });
 });

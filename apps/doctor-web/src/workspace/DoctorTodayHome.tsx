@@ -93,7 +93,10 @@ function tableRows(state: TodayBoardViewState): Array<{
       rows.push({
         item,
         stage: stageCopy[bucket],
-        action: "继续接诊 →",
+        action:
+          item.exceptionCode === "RECONCILIATION_FAILED"
+            ? "核对对账 →"
+            : "继续接诊 →",
         risk:
           bucket === "exceptions"
             ? {
@@ -175,6 +178,16 @@ export function DoctorTodayHome({
             : undefined;
 
   async function resumeItem(item: TodayTaskBoardItem) {
+    if (
+      item.encounterId === "system" ||
+      item.exceptionCode === "RECONCILIATION_FAILED"
+    ) {
+      setResumeError(
+        "该待办为系统级日结对账异常，请在打烊日结面板核对收费明细与钱箱流水。",
+      );
+      return;
+    }
+
     const cached = visitHeaders[item.encounterId];
     if (cached?.status === "ready") {
       setResumeError(undefined);
@@ -305,6 +318,49 @@ export function DoctorTodayHome({
             ) : null}
           </div>
         </article>
+        <article className="kpi-card">
+          <span>日结对账</span>
+          <div>
+            <strong className={kpiValueClass(todayBoard)}>
+              {todayBoard.status === "ready" &&
+              todayBoard.board.reconciliationHealth
+                ? todayBoard.board.reconciliationHealth.status === "UNAVAILABLE"
+                  ? "不可核验"
+                  : todayBoard.board.reconciliationHealth.isBalanced
+                    ? "账目平衡"
+                    : typeof todayBoard.board.reconciliationHealth
+                          .varianceMinor === "number"
+                      ? `差额 ${(
+                          todayBoard.board.reconciliationHealth.varianceMinor /
+                          100
+                        ).toFixed(0)}元`
+                      : "对账异常"
+                : "待打烊"}
+            </strong>
+            {todayBoard.status === "ready" &&
+            todayBoard.board.reconciliationHealth ? (
+              <em
+                className={`kpi-chip ${
+                  todayBoard.board.reconciliationHealth.status === "UNAVAILABLE"
+                    ? "kpi-chip--warning"
+                    : todayBoard.board.reconciliationHealth.isBalanced
+                      ? "kpi-chip--success"
+                      : "kpi-chip--danger"
+                }`}
+              >
+                {todayBoard.board.reconciliationHealth.status === "UNAVAILABLE"
+                  ? "未接入/不可核验"
+                  : todayBoard.board.reconciliationHealth.isBalanced
+                    ? "借贷平衡"
+                    : "对账异常"}
+              </em>
+            ) : todayBoard.status === "error" ? (
+              <em className="kpi-chip kpi-chip--warning">暂不可用</em>
+            ) : (
+              <em className="kpi-chip kpi-chip--info">打烊核验</em>
+            )}
+          </div>
+        </article>
       </section>
 
       {resumeError ? (
@@ -351,9 +407,10 @@ export function DoctorTodayHome({
                   </tr>
                 ) : (
                   rows.map((row) => {
-                    const patientName = visitHeaderLabel(
-                      visitHeaders[row.item.encounterId],
-                    );
+                    const patientName =
+                      row.item.encounterId === "system"
+                        ? "系统日结对账"
+                        : visitHeaderLabel(visitHeaders[row.item.encounterId]);
                     return (
                       <tr key={row.item.id}>
                         <td>{patientName}</td>
@@ -366,7 +423,11 @@ export function DoctorTodayHome({
                         <td>{formatUpdatedAt(row.item.openedAt)}</td>
                         <td>
                           <button
-                            aria-label={`继续接诊 ${patientName} · ${row.stage}`}
+                            aria-label={
+                              row.item.exceptionCode === "RECONCILIATION_FAILED"
+                                ? "核对日结对账单"
+                                : `继续接诊 ${patientName} · ${row.stage}`
+                            }
                             className="table-link"
                             disabled={resumingId === row.item.id}
                             onClick={() => void resumeItem(row.item)}

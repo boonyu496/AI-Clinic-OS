@@ -53,6 +53,11 @@ import type { PrescriptionDraftRepository } from "../ports/prescription-draft-re
 import type { PrescriptionSafetyAuditRepository } from "../ports/prescription-safety-audit-repository.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
 import type { SafetyRulePackProvider } from "../ports/safety-rule-pack-provider.js";
+import type { TodayTaskProjectionRepository } from "../ports/today-task-board-provider.js";
+import {
+  tryProjectDispensePending,
+  tryProjectRxUnsigned,
+} from "../application/today-task-projection.js";
 
 export interface PrescriptionRouteOptions {
   clinicalGateway?: ClinicalGateway;
@@ -66,6 +71,7 @@ export interface PrescriptionRouteOptions {
   prescriptionSafetyAuditRepository?: PrescriptionSafetyAuditRepository;
   clinicProfileReadPort?: ClinicProfileReadPort;
   drugCatalogReader?: DrugCatalogReader;
+  todayTaskProjectionRepository?: TodayTaskProjectionRepository;
   now?: () => Date;
 }
 
@@ -460,6 +466,30 @@ export function registerPrescriptionRoutes(
       draft,
       correlationId: request.id,
     });
+
+    if (options.todayTaskProjectionRepository) {
+      const projection = await tryProjectRxUnsigned({
+        repository: options.todayTaskProjectionRepository,
+        context,
+        prescription: {
+          id: saved.id,
+          encounterId: encounter.id,
+          patientId: encounter.patientId,
+          status: saved.status,
+        },
+        ...(options.now ? { now: options.now() } : {}),
+      });
+      if (projection === "skipped") {
+        request.log.warn(
+          {
+            correlationId: request.id,
+            errorCode: "TODAY_BOARD_PROJECTION_FAILED",
+          },
+          "Today board projection skipped after prescription draft save",
+        );
+      }
+    }
+
     return { data: { prescription: saved }, correlationId: request.id };
   });
 
@@ -812,6 +842,32 @@ export function registerPrescriptionRoutes(
         idempotencyKey: key,
         operationId,
       });
+
+      if (options.todayTaskProjectionRepository) {
+        await tryProjectRxUnsigned({
+          repository: options.todayTaskProjectionRepository,
+          context,
+          prescription: {
+            id: signed.id,
+            encounterId: encounter.id,
+            patientId: encounter.patientId,
+            status: signed.status,
+          },
+          ...(options.now ? { now: options.now() } : {}),
+        });
+        await tryProjectDispensePending({
+          repository: options.todayTaskProjectionRepository,
+          context,
+          dispense: {
+            id: `dispense-${signed.id}`,
+            encounterId: encounter.id,
+            patientId: encounter.patientId,
+            status: "PENDING",
+          },
+          ...(options.now ? { now: options.now() } : {}),
+        });
+      }
+
       return {
         data: { prescription: signed, replayed },
         correlationId: request.id,
@@ -911,6 +967,21 @@ export function registerPrescriptionRoutes(
           idempotencyKey: key,
           operationId,
         });
+
+        if (options.todayTaskProjectionRepository) {
+          await tryProjectRxUnsigned({
+            repository: options.todayTaskProjectionRepository,
+            context,
+            prescription: {
+              id: declined.id,
+              encounterId: encounter.id,
+              patientId: encounter.patientId,
+              status: "CANCELLED",
+            },
+            ...(options.now ? { now: options.now() } : {}),
+          });
+        }
+
         return { data: { prescription: declined }, correlationId: request.id };
       } catch (error) {
         await appendAuditOrThrow(audit, {

@@ -32,12 +32,48 @@ import type {
   BillingProvider,
 } from "../ports/billing-provider.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
+import type { TodayTaskProjectionRepository } from "../ports/today-task-board-provider.js";
+import { tryProjectChargePending } from "../application/today-task-projection.js";
 
 export interface BillingRouteOptions {
   billingProvider?: BillingProvider;
   principalResolver?: PrincipalResolver;
   authorizationService?: AuthorizationService;
   billingAuditRepository?: BillingAuditRepository;
+  todayTaskProjectionRepository?: TodayTaskProjectionRepository;
+  now?: () => Date;
+}
+
+async function projectBillingCharge(
+  options: BillingRouteOptions,
+  context: ResourceScope,
+  charge: {
+    id: string;
+    encounterId?: string | undefined;
+    patientId?: string | undefined;
+    status: string;
+    outstandingMinor: number;
+  },
+): Promise<void> {
+  if (
+    !options.todayTaskProjectionRepository ||
+    !charge.encounterId ||
+    !charge.patientId
+  ) {
+    return;
+  }
+  await tryProjectChargePending({
+    repository: options.todayTaskProjectionRepository,
+    context,
+    charge: {
+      id: charge.id,
+      encounterId: charge.encounterId,
+      patientId: charge.patientId,
+      status: charge.status,
+      outstandingMinor: charge.outstandingMinor,
+    },
+    ...(options.now ? { now: options.now() } : {}),
+  });
 }
 
 const billingChargeIdSchema = z
@@ -265,6 +301,7 @@ export function registerBillingRoutes(
       undefined,
       () => provider.createCharge(writeContext(request, context), input),
     );
+    await projectBillingCharge(options, context, charge);
     return { data: { charge }, correlationId: request.id };
   });
 
@@ -333,6 +370,7 @@ export function registerBillingRoutes(
       chargeId,
       () => provider.postCharge(writeContext(request, context), chargeId),
     );
+    await projectBillingCharge(options, context, charge);
     return { data: { charge }, correlationId: request.id };
   });
 
@@ -354,6 +392,7 @@ export function registerBillingRoutes(
       () =>
         provider.recordPayment(writeContext(request, context), chargeId, input),
     );
+    await projectBillingCharge(options, context, charge);
     return { data: { charge }, correlationId: request.id };
   });
 
@@ -375,6 +414,7 @@ export function registerBillingRoutes(
       () =>
         provider.recordRefund(writeContext(request, context), chargeId, input),
     );
+    await projectBillingCharge(options, context, charge);
     return { data: { charge }, correlationId: request.id };
   });
 
@@ -396,6 +436,7 @@ export function registerBillingRoutes(
       () =>
         provider.voidCharge(writeContext(request, context), chargeId, input),
     );
+    await projectBillingCharge(options, context, charge);
     return { data: { charge }, correlationId: request.id };
   });
 

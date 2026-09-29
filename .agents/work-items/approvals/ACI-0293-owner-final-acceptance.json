@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-029301",
+  "work_item_id": "ACI-0293",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-29T11:48:00.000Z",
+  "authorization_source": "Direct owner instruction: 授权确认签收，",
+  "recording_clerk": "antigravity@host",
+  "implementation_principal": "pax@hatch-vm",
+  "original_implementation_principal": "antigravity@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "CONDITIONAL_PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "accepted_candidate": {
+    "candidate_sha": "2a380265bd4e7293c951535e69a4a35fc6e5e1b5",
+    "parent_sha": "8fe0f0e0af0b47e3d230c3eab4d2e3fcfe48005e",
+    "validation_report": "VR-029303",
+    "note": "Owner final acceptance granted upon non-implementer independent verification VR-029303 (CONDITIONAL_PASS), verifying all matrix items (BILL-00 through BILL-06), closing 7 repair items (stable expense idempotency key, ERPNEXT_EXPENSE_ACCOUNT deployment pass-through, HTTP 503 write error mapping, posting_date dual-caliber natural day cash drawer reconciliation, handleWriteFailure routing to Journal Entry, read-only reconciliation with audited unlock, and 503 unknown dual-key propagation). Physical PostgreSQL/ERPNext/Medplum/browser E2E remain UNVERIFIED; GO_LIVE_WITHHELD and GL-OBS-5DAY strictly retained."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-029303",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0293-VR-029303.json",
+      "integrity_sha256": "698737a46c11d757baa77b6e0a66fd67da94889e5c6b10a4f444f0de99986cac",
+      "conclusion": "CONDITIONAL_PASS",
+      "note": "Clean detached checkout independent review. Exact candidate 2a380265, schema 0 errors, all 18 changed paths verified, 7 repair items verified. 90/90 integration billing tests passed, 7/7 panel tests passed, 5/5 adversarial probes passed, typecheck 0 errors, governance 4-checks passed."
+    }
+  ],
+  "closed_findings": [
+    {
+      "id": "BILL-FIX-01",
+      "status": "CLOSED",
+      "resolution": "stableExpenseId generates deterministic exp-<hash16> from tenant/clinic/idempotencyKey; writer key chg-exp-exp-… is stable across retries, preventing duplicate ERP posting."
+    },
+    {
+      "id": "BILL-FIX-02",
+      "status": "CLOSED",
+      "resolution": "ERPNEXT_EXPENSE_ACCOUNT added to config.ts, runtime pass-through and env template; fails closed 503 when unconfigured."
+    },
+    {
+      "id": "BILL-FIX-03",
+      "status": "CLOSED",
+      "resolution": "Writer errors mapped to HTTP 503 with original error codes; frontend avoids locking on non-write errors."
+    },
+    {
+      "id": "BILL-FIX-04",
+      "status": "CLOSED",
+      "resolution": "Posting_date natural-day cash flow reconciliation implemented in Dimension 2; correctly computes netCashDrawerMinor = cash received - cash refunded - cash expensed."
+    },
+    {
+      "id": "BILL-FIX-05",
+      "status": "CLOSED",
+      "resolution": "handleWriteFailure routes 4xx on expense writes directly to Journal Entry lookup; no Payment Entry queries."
+    },
+    {
+      "id": "BILL-FIX-06",
+      "status": "CLOSED",
+      "resolution": "reconcileExpenseByOperationKey provides read-only check; frontend provides dual-confirmation manual unlock button."
+    },
+    {
+      "id": "BILL-FIX-07",
+      "status": "CLOSED",
+      "resolution": "503 outcome unknown propagates both writer key and client idempotency key with explicit guidance against blind retries."
+    }
+  ],
+  "merge_decision": {
+    "decision": "MERGE_AUTHORIZED",
+    "authorized": true,
+    "executed": false,
+    "merge_scope": "Accept ACI-0293 G1-04-D OPS-BILL-01 billing, partial payments, credit tracking, expense vouchers and cash reconciliation; advance G1 queue.",
+    "post_merge_gate": "GO_LIVE_WITHHELD and GL-OBS-5DAY remain strictly in effect. Physical PostgreSQL, ERPNext, Medplum, Dex, browser E2E, and production load remain NOT_RUN. No public exposure, no real patient pilot."
+  },
+  "not_accepted": [
+    "Physical PostgreSQL transaction atomicity and network partition recovery",
+    "Real ERPNext live instance stock and journal entry posting",
+    "Real Medplum FHIR live synchronization verification",
+    "Browser E2E or production load verification",
+    "Lifting GO_LIVE_WITHHELD or deleting GL-OBS-5DAY",
+    "Public production traffic or opening ports 80/443",
+    "Real patient pilot"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0293-owner-final-acceptance.md",
+      "integrity_sha256": "b22a7fd8bbb078c26651e2b82f3613e39943a7f31abb3cc8517b6f06096dc9c5"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0293-VR-029303.json",
+      "integrity_sha256": "698737a46c11d757baa77b6e0a66fd67da94889e5c6b10a4f444f0de99986cac"
+    }
+  ],
+  "integrity_sha256": "c5b815d82d6ff129e43d1868f6a10bffefb04ffc28bddbd505cb707dd3b2f4e3"
+}

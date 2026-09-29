@@ -551,6 +551,12 @@ export function buildApp(options: BuildAppOptions = {}) {
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }
       : {}),
+    ...(options.todayTaskProjectionRepository
+      ? {
+          todayTaskProjectionRepository: options.todayTaskProjectionRepository,
+        }
+      : {}),
+    ...(options.now ? { now: options.now } : {}),
     authorizationService,
   });
   registerClinicalRecordRoutes(app, {
@@ -870,6 +876,11 @@ export function buildApp(options: BuildAppOptions = {}) {
     ...(options.drugCatalogReader
       ? { drugCatalogReader: options.drugCatalogReader }
       : {}),
+    ...(options.todayTaskProjectionRepository
+      ? {
+          todayTaskProjectionRepository: options.todayTaskProjectionRepository,
+        }
+      : {}),
     ...(options.now ? { now: options.now } : {}),
   });
   registerInventoryStatusRoutes(app, {
@@ -934,6 +945,12 @@ export function buildApp(options: BuildAppOptions = {}) {
             options.clinicalDrugErpMappingRepository,
         }
       : {}),
+    ...(options.todayTaskProjectionRepository
+      ? {
+          todayTaskProjectionRepository: options.todayTaskProjectionRepository,
+        }
+      : {}),
+    ...(options.now ? { now: options.now } : {}),
     ...(options.inventoryBatchNow ? { now: options.inventoryBatchNow } : {}),
   });
   registerStockPostingRoutes(app, {
@@ -1026,6 +1043,12 @@ export function buildApp(options: BuildAppOptions = {}) {
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }
       : {}),
+    ...(options.todayTaskProjectionRepository
+      ? {
+          todayTaskProjectionRepository: options.todayTaskProjectionRepository,
+        }
+      : {}),
+    ...(options.now ? { now: options.now } : {}),
     authorizationService,
   });
   registerClinicOpsDeviceRoutes(app, {
@@ -1267,6 +1290,7 @@ function requiresOperationalClinic(request: {
   if (
     request.url.startsWith("/v1/platform-admin/") ||
     request.url.startsWith("/v1/staff-identity/sessions") ||
+    request.url.startsWith("/v1/staff-identity/mfa/") ||
     request.url === "/v1/staff-identity/clinics/onboard" ||
     request.url.endsWith("/delete-audio")
   ) {

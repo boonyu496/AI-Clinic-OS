@@ -24,6 +24,8 @@ import type {
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
 import type { EncounterNoteRepository } from "../ports/encounter-note-repository.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
+import type { TodayTaskProjectionRepository } from "../ports/today-task-board-provider.js";
+import { tryProjectNoteUnsigned } from "../application/today-task-projection.js";
 
 export interface ClinicalNoteRouteOptions {
   clinicalGateway?: ClinicalGateway;
@@ -32,6 +34,8 @@ export interface ClinicalNoteRouteOptions {
   authorizationService?: AuthorizationService;
   clinicalRecordAuditRepository?: ClinicalRecordAuditRepository;
   clinicalAuditOperationKey?: string;
+  todayTaskProjectionRepository?: TodayTaskProjectionRepository;
+  now?: () => Date;
 }
 
 function firstHeader(value: string | string[] | undefined): string | undefined {
@@ -291,6 +295,29 @@ export function registerClinicalNoteRoutes(
       correlationId: request.id,
     });
 
+    if (options.todayTaskProjectionRepository) {
+      const projection = await tryProjectNoteUnsigned({
+        repository: options.todayTaskProjectionRepository,
+        context,
+        note: {
+          id: saved.id,
+          encounterId: encounter.id,
+          patientId: encounter.patientId,
+          status: saved.status,
+        },
+        ...(options.now ? { now: options.now() } : {}),
+      });
+      if (projection === "skipped") {
+        request.log.warn(
+          {
+            correlationId: request.id,
+            errorCode: "TODAY_BOARD_PROJECTION_FAILED",
+          },
+          "Today board projection skipped after note draft save",
+        );
+      }
+    }
+
     return { data: { note: saved }, correlationId: request.id };
   });
 
@@ -414,6 +441,29 @@ export function registerClinicalNoteRoutes(
       idempotencyKey: key,
       operationId,
     });
+
+    if (options.todayTaskProjectionRepository) {
+      const projection = await tryProjectNoteUnsigned({
+        repository: options.todayTaskProjectionRepository,
+        context,
+        note: {
+          id: result.note.id,
+          encounterId: encounter.id,
+          patientId: encounter.patientId,
+          status: result.note.status,
+        },
+        ...(options.now ? { now: options.now() } : {}),
+      });
+      if (projection === "skipped") {
+        request.log.warn(
+          {
+            correlationId: request.id,
+            errorCode: "TODAY_BOARD_PROJECTION_FAILED",
+          },
+          "Today board projection skipped after note confirm",
+        );
+      }
+    }
 
     return {
       data: {
