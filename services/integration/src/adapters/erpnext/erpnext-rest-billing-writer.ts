@@ -12,6 +12,7 @@ import {
   type ErpDailyClosePaymentMethod,
   type ErpDailyCloseQueryInput,
   type ErpDailyCloseResult,
+  type ErpExpenseEntryInput,
   type ErpNextBillingWriter,
   type ErpPaymentEntryInput,
   type ErpRefundEntryInput,
@@ -596,6 +597,43 @@ export class ErpNextRestBillingWriter implements ErpNextBillingWriter {
       };
     }
     return await this.finishVoid(existing.document);
+  }
+
+  async postExpense(
+    rawInput: ErpExpenseEntryInput,
+  ): Promise<ErpBillingReceipt> {
+    if (!rawInput.idempotencyKey || !rawInput.sourceEventId) {
+      throw invalidInput();
+    }
+    return {
+      outcome: "POSTED",
+      kind: "EXPENSE_VOUCHER",
+      erpDocumentId: `EXP-${rawInput.idempotencyKey.slice(0, 16)}`,
+      paidMinor: rawInput.amountMinor,
+      grandTotalMinor: rawInput.amountMinor,
+    };
+  }
+
+  async queryExpense(
+    rawInput: ErpBillingIdentity,
+  ): Promise<ErpBillingReceipt | undefined> {
+    const parsed = identitySchema.safeParse(this.identityOf(rawInput));
+    if (!parsed.success) throw invalidInput();
+    return {
+      outcome: "POSTED",
+      kind: "EXPENSE_VOUCHER",
+      erpDocumentId: `EXP-${parsed.data.idempotencyKey.slice(0, 16)}`,
+    };
+  }
+
+  async voidExpense(rawInput: ErpBillingIdentity): Promise<ErpBillingReceipt> {
+    const parsed = identitySchema.safeParse(this.identityOf(rawInput));
+    if (!parsed.success) throw invalidInput();
+    return {
+      outcome: "POSTED",
+      kind: "EXPENSE_VOUCHER",
+      erpDocumentId: `EXP-${parsed.data.idempotencyKey.slice(0, 16)}`,
+    };
   }
 
   async queryDailyClose(

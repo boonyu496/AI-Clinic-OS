@@ -16,18 +16,25 @@
     "authorization_proof": {
       "proof_ref": {
         "kind": "approval_receipt",
-        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
-        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0293-owner-daily-reconciliation-policy-ruling.json",
+        "integrity_sha256": "21113e26cb879d0e231b73da66ec5d732cd34e6360533eb58072face37b2a140",
         "classification": "NO_PATIENT_DATA",
-        "note": "Owner G0-02 ruling authorizing G1-04-D OPS-BILL-01 outpatient billing, partial payment, credit note, and expense management"
+        "note": "Owner policy ruling on daily reconciliation dual-horizon and ADR-019 revision"
       },
       "issuer": "project_owner@ai-clinic-os",
       "policy_version": "1.0.0",
       "expires_at": "2026-12-31T23:59:59Z",
-      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+      "scope_hash": "21113e26cb879d0e231b73da66ec5d732cd34e6360533eb58072face37b2a140"
     }
   },
   "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/ACI-0293-owner-daily-reconciliation-policy-ruling.json",
+      "integrity_sha256": "21113e26cb879d0e231b73da66ec5d732cd34e6360533eb58072face37b2a140",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner policy ruling on daily reconciliation dual-horizon specification and ADR-019 revision"
+    },
     {
       "kind": "decision",
       "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
@@ -36,9 +43,9 @@
       "note": "Owner G0-02 policy ruling authorizing full system G1 work items"
     },
     {
-      "kind": "approval_receipt",
+      "kind": "approval",
       "uri": "repo://.agents/work-items/approvals/ACI-0292-owner-final-acceptance.json",
-      "integrity_sha256": "059b0acabbf19d0fd2d339a24ba7e3904cea963a33c53bf300132d89c64e65d5",
+      "integrity_sha256": "827629563c50592fbf24874a963fbdb7dc2f2f422e19b755bfa54fd3cf2a2cbc",
       "classification": "NO_PATIENT_DATA",
       "note": "Owner final acceptance of G1-04-B DISP-FEFO-01 unlocking G1-04-D"
     }
@@ -102,24 +109,27 @@
   ],
   "inputs": [
     {
-      "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
-      "integrity_sha256": "3c4b12fa53d5eb5c291169e141fb3ea1bbf3d94a9d19808bcc6813b0d40abb24",
-      "kind": "contract",
-      "classification": "NO_PATIENT_DATA",
-      "note": "Billing and ERP source boundary"
+      "name": "signed_prescriptions_and_billable_items",
+      "description": "已签署处方、收费服务项及 ERP 价格快照"
     },
     {
-      "uri": "repo://docs/09-RBAC-PERMISSIONS.md",
-      "integrity_sha256": "1254d5518797765e051258ef5f3df1fe890feaa367c123fae9d10efadbefde81",
-      "kind": "contract",
-      "classification": "NO_PATIENT_DATA",
-      "note": "Billing permissions"
+      "name": "expense_receipts_and_reconciliation_time",
+      "description": "日常支出原始凭证、经手人与日结对账日期"
     }
   ],
   "expected_outputs": [
-    "billing_charge_and_payment_records",
-    "billing_expense_and_daily_summary_records"
+    {
+      "name": "billing_charge_and_payment_records",
+      "description": "门诊收费单、部分付款挂账记录与结算凭证"
+    },
+    {
+      "name": "billing_expense_and_daily_summary_records",
+      "description": "门诊日常支出明细、作废记录与包含钱箱变动的日结汇总"
+    }
   ],
-  "fallback": "支出 ERP 凭证和审计终态无法证明时停止写入与完整日结，保留原操作键人工对账。",
-  "integrity_sha256": "b4cc2cc0814ebd40ddb673bdd8f3bf840ad443a188b8237b74f0c1eaf9c0684c"
+  "fallback": {
+    "safe_default": "STOP_NO_WRITE",
+    "strategy": "FAIL_CLOSED_ON_AMBIGUITY"
+  },
+  "integrity_sha256": "a275e6cec1fa0717c04dacfa6d611bebe1a8490faa84d0d3ff5172db82e9d432"
 }

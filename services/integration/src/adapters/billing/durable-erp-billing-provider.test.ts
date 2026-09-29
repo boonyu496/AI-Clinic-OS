@@ -6,7 +6,7 @@ import {
   syntheticTestItemPrices,
   InMemoryErpNextPriceReader,
 } from "../erpnext/in-memory-erpnext-price-reader.js";
-import type { BillingCharge } from "../../domain/billing.js";
+import type { BillingCharge, BillingExpense } from "../../domain/billing.js";
 import type { BillingChargeStore } from "../../ports/billing-charge-store.js";
 import type { ErpNextBillingWriter } from "../../ports/erpnext-billing-writer.js";
 import { AppError } from "../../errors.js";
@@ -34,6 +34,7 @@ function operationContext(idempotencyKey: string) {
 
 class MemoryChargeStore implements BillingChargeStore {
   private readonly charges = new Map<string, BillingCharge>();
+  private readonly expenses = new Map<string, BillingExpense>();
   private readonly idempotency = new Map<string, string>();
 
   async get(_context: typeof scope, chargeId: string) {
@@ -54,6 +55,19 @@ class MemoryChargeStore implements BillingChargeStore {
     chargeId: string,
   ) {
     this.idempotency.set(operationKey, chargeId);
+  }
+
+  async getExpense(_context: typeof scope, expenseId: string) {
+    return this.expenses.get(expenseId);
+  }
+  async listExpensesByClinic() {
+    return [...this.expenses.values()];
+  }
+  async saveExpense(_context: typeof scope, expense: BillingExpense) {
+    this.expenses.set(expense.id, expense);
+  }
+  async deleteExpense(_context: typeof scope, expenseId: string) {
+    this.expenses.delete(expenseId);
   }
 }
 
@@ -81,6 +95,17 @@ function writerSpy(): ErpNextBillingWriter {
       outcome: "POSTED",
       kind: "SALES_INVOICE",
       erpDocumentId: "SINV-0001",
+    }),
+    postExpense: vi.fn().mockResolvedValue({
+      outcome: "POSTED",
+      kind: "EXPENSE_VOUCHER",
+      erpDocumentId: "EXP-0001",
+    }),
+    queryExpense: vi.fn(),
+    voidExpense: vi.fn().mockResolvedValue({
+      outcome: "POSTED",
+      kind: "EXPENSE_VOUCHER",
+      erpDocumentId: "EXP-0001",
     }),
     queryDailyClose: vi.fn().mockResolvedValue({
       outcome: "READY",
@@ -393,45 +418,145 @@ describe("DurableErpBillingProvider", () => {
     ).rejects.toMatchObject({ code: "BILLING_ERP_CASH_ONLY" });
   });
 
-  it("does not acknowledge expenses or a complete daily close without an ERP expense ledger", async () => {
+  it("records cash expense to ERP, persists locally, and handles idempotency replay", async () => {
+    const store = new MemoryChargeStore();
     const writer = writerSpy();
     const provider = new DurableErpBillingProvider(
-      new MemoryChargeStore(),
+      store,
       new InMemoryErpNextPriceReader(),
       writer,
       mapping,
     );
-    const context = operationContext("expense-unconfigured");
-    const unavailable = {
-      statusCode: 503,
-      code: "BILLING_EXPENSE_LEDGER_UNAVAILABLE",
-    };
 
-    await expect(
-      provider.recordExpense(
-        context,
+    const expense = await provider.recordExpense(
+      operationContext("exp-1"),
+      {
+        businessDate: "2026-09-10",
+        category: "OFFICE_SUPPLIES",
+        amountMinor: 1500,
+        currency: "CNY",
+        paymentMethod: "CASH",
+        payee: "晨光文具",
+        description: "打印纸采购",
+      },
+      "doctor-1",
+      "DOCTOR",
+    );
+
+    expect(expense.status).toBe("RECORDED");
+    expect(expense.amountMinor).toBe(1500);
+    expect(writer.postExpense).toHaveBeenCalledTimes(1);
+
+    // Replay returns identical expense without re-posting
+    const replayed = await provider.recordExpense(
+      operationContext("exp-1"),
+      {
+        businessDate: "2026-09-10",
+        category: "OFFICE_SUPPLIES",
+        amountMinor: 1500,
+        currency: "CNY",
+        paymentMethod: "CASH",
+        payee: "晨光文具",
+        description: "打印纸采购",
+      },
+      "doctor-1",
+      "DOCTOR",
+    );
+    expect(replayed.id).toBe(expense.id);
+    expect(writer.postExpense).toHaveBeenCalledTimes(1);
+
+    // List expenses
+    const list = await provider.listExpenses(scope, { date: "2026-09-10" });
+    expect(list).toHaveLength(1);
+    expect(list[0]?.id).toBe(expense.id);
+
+    // Void expense
+    const voided = await provider.voidExpense(
+      operationContext("void-exp-1"),
+      expense.id,
+      { reason: "开错发票作废" },
+    );
+    expect(voided.status).toBe("VOIDED");
+    expect(voided.voidReason).toBe("开错发票作废");
+    expect(writer.voidExpense).toHaveBeenCalledTimes(1);
+  });
+
+  it("aggregates dual horizon daily summary in DurableErpBillingProvider with ERP charges and local expenses", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-09-10T02:00:00.000Z"));
+    try {
+      const store = new MemoryChargeStore();
+      const writer = writerSpy();
+      const provider = new DurableErpBillingProvider(
+        store,
+        new InMemoryErpNextPriceReader(),
+        writer,
+        mapping,
+      );
+
+      // Record an active cash expense on 2026-09-10
+      await provider.recordExpense(
+        operationContext("exp-sum-1"),
         {
           businessDate: "2026-09-10",
-          category: "COURIER",
-          amountMinor: 2500,
+          category: "UTILITIES",
+          amountMinor: 500,
           currency: "CNY",
           paymentMethod: "CASH",
-          payee: "test payee",
-          description: "test expense",
+          payee: "电费",
+          description: "门诊电费",
         },
-        "doctor-1",
-        "DOCTOR",
-      ),
-    ).rejects.toMatchObject(unavailable);
-    await expect(
-      provider.listExpenses(context, { date: "2026-09-10" }),
-    ).rejects.toMatchObject(unavailable);
-    await expect(
-      provider.voidExpense(context, "exp-1", { reason: "test void" }),
-    ).rejects.toMatchObject(unavailable);
-    await expect(
-      provider.getDailySummary(context, { date: "2026-09-10" }),
-    ).rejects.toMatchObject(unavailable);
-    expect(writer.queryDailyClose).not.toHaveBeenCalled();
+        "nurse-1",
+        "NURSE",
+      );
+
+      const summary = await provider.getDailySummary(scope, {
+        date: "2026-09-10",
+      });
+
+      expect(summary.businessDate).toBe("2026-09-10");
+      expect(summary.postedChargeTotalMinor).toBe(3000);
+      expect(summary.receivedTotalMinor).toBe(3000);
+      expect(summary.expenseTotalMinor).toBe(500);
+      // Net cash drawer = cash received (3000) - cash refund (0) - cash expense (500) = 2500
+      expect(summary.netCashDrawerMinor).toBe(2500);
+
+      const cashRow = summary.byPaymentMethod.find((r) => r.method === "CASH");
+      expect(cashRow?.expenseMinor).toBe(500);
+      expect(cashRow?.netMinor).toBe(2500);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("supports rollbackCharge and rollbackExpense compensation on audit failure", async () => {
+    const store = new MemoryChargeStore();
+    const provider = new DurableErpBillingProvider(
+      store,
+      new InMemoryErpNextPriceReader(),
+      writerSpy(),
+      mapping,
+    );
+
+    const expense = await provider.recordExpense(
+      operationContext("exp-rb-1"),
+      {
+        businessDate: "2026-09-10",
+        category: "COURIER",
+        amountMinor: 800,
+        currency: "CNY",
+        paymentMethod: "CASH",
+        payee: "顺丰",
+        description: "标本",
+      },
+      "nurse-1",
+      "NURSE",
+    );
+
+    expect(await store.getExpense(scope, expense.id)).toBeDefined();
+
+    // Rollback deletes the created expense
+    await provider.rollbackExpense(operationContext("rb-1"), expense.id);
+    expect(await store.getExpense(scope, expense.id)).toBeUndefined();
   });
 });

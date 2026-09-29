@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI0293-OWNER-POLICY-RULING-20260929",
+  "work_item_id": "ACI-0293",
+  "approval_type": "OWNER_POLICY_RULING",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-29T12:56:00+08:00",
+  "authorization_source": "direct owner instruction in conversation: 执行步骤一（口径裁定）：项目所有者需对日结对账口径出具正式裁决（明确日结报表同时提供“收费单业务发生维度”与“钱箱资金流水维度”双报表，修订 ADR-019 口径）",
+  "owner_instruction_summary": "裁定日结对账同时提供“收费单业务发生维度”（权责发生制/业务归属日）与“钱箱资金流水维度”（收付实现制/自然日钱箱净变动）双报表，正式修订 ADR-019 聚合口径规范，消解跨日收款与打烊盘点的会计口径冲突。",
+  "recording_clerk": "antigravity@host",
+  "scope": "Daily reconciliation dual-horizon specification and ADR-019 revision for ACI-0293 / G1-04-D (OPS-BILL-01).",
+  "ruling_details": {
+    "dual_horizon_architecture": {
+      "charge_accrual_horizon": {
+        "title": "收费单业务发生维度（权责发生制）",
+        "time_basis": "以收费单业务开立日期（businessDate）为唯一归集轴",
+        "scope_and_metrics": "归集该业务日开立的所有收费单的应收总额（postedChargeTotalMinor）、后续关联实收累计（receivedTotalMinor）、尚未结清欠款（outstandingTotalMinor）、关联退款（refundTotalMinor）与平衡差异（varianceMinor = posted - received - outstanding）",
+        "purpose": "核算诊所业务发生额、各单据生命周期结算状态与应收账款（AR）未决债权"
+      },
+      "cash_drawer_flow_horizon": {
+        "title": "钱箱资金流水维度（收付实现制）",
+        "time_basis": "以资金流动实际发生时间戳所在自然日（00:00:00 ~ 23:59:59 Asia/Shanghai）为归集轴",
+        "scope_and_metrics": "归集该自然日内实际入账的现金实收（cashReceivedMinor）、现金退款（cashRefundMinor）、现金日常支出（cashExpenseMinor）",
+        "formula": "netCashDrawerMinor = cashReceivedMinor - cashRefundMinor - cashExpenseMinor",
+        "purpose": "为基层诊所晚间打烊现金盘点、钱箱交接与零钱备用金核对提供刚性账实平衡基准，不受收费单历史开立日期的影响"
+      }
+    },
+    "reconciliation_principles": [
+      "ORTHOGONAL_SEPARATION: 两套维度正交独立，互不篡改，不可将跨日现金收款强行折叠回历史收费日导致钱箱账实不平，亦不可将单据欠款状态随现金流水混淆",
+      "NO_AUTOMATIC_VARIANCE_ADJUSTMENT: 日结差异恒只显示，严禁系统自动调平借贷差额",
+      "NO_FLOATING_POINT: 全部金额必须使用 minorAmount（分）与 Decimal 高精度乘加"
+    ]
+  },
+  "constraints": [
+    "禁止以单一维度抹杀另一维度的管理诉求",
+    "跨日收款在业务发生维度中归属于原收费单生命周期，在资金流水维度中严格计入实收发生当日现金流",
+    "生产环境真实对接 ERPNext 时，须按此双维度分别映射 Journal Entry 与 Payment Entry",
+    "GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格保持有效"
+  ]
+}

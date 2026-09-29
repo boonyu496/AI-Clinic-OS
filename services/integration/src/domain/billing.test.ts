@@ -394,7 +394,11 @@ describe("billing money and price snapshot", () => {
 
     // Cannot void again
     expect(() =>
-      voidExpenseRecord(voided, { reason: "再次作废" }, "2026-09-08T10:05:00.000Z"),
+      voidExpenseRecord(
+        voided,
+        { reason: "再次作废" },
+        "2026-09-08T10:05:00.000Z",
+      ),
     ).toThrowError(BillingRuleError);
 
     // Empty reason rejected
@@ -445,6 +449,7 @@ describe("billing money and price snapshot", () => {
       actorRole: "NURSE",
       sourceOperationId: "op-exp-active",
       correlationId: "corr-exp-active",
+      recordedAt: "2026-09-08T03:00:00.000Z",
     });
 
     const voidedExpense = voidExpenseRecord(
@@ -523,6 +528,7 @@ describe("billing money and price snapshot", () => {
       actorRole: "DOCTOR",
       sourceOperationId: "op-day1",
       correlationId: "corr-day1",
+      recordedAt: "2026-09-28T15:59:59.000Z",
     });
 
     // 2026-09-29 00:00:01 CST (UTC 2026-09-28T16:00:01.000Z) -> businessDate: 2026-09-29
@@ -543,6 +549,7 @@ describe("billing money and price snapshot", () => {
       actorRole: "DOCTOR",
       sourceOperationId: "op-day2",
       correlationId: "corr-day2",
+      recordedAt: "2026-09-28T16:00:01.000Z",
     });
 
     const summaryDay1 = aggregateDailySummary({
@@ -566,5 +573,136 @@ describe("billing money and price snapshot", () => {
     expect(summaryDay2.businessDate).toBe("2026-09-29");
     expect(summaryDay2.expenseTotalMinor).toBe(5000);
     expect(summaryDay2.netCashDrawerMinor).toBe(-5000);
+  });
+
+  it("reconciles cross-day collections: ADR-019 Addendum 01 dual horizon orthogonal alignment", () => {
+    // 1. Charge created on 2026-09-08 (13000 minor)
+    const charge0908 = postDraftCharge(draft());
+
+    // 2. Patient comes on 2026-09-09 to make a partial cash payment of 5000 minor
+    const paid0909 = applyPayment(charge0908, {
+      paymentId: "pay-cross-day",
+      method: "CASH",
+      amountMinor: 5000,
+      receivedAt: "2026-09-09T02:30:00.000Z", // 10:30 CST on Sept 9
+      sourceOperationId: "op-cross-pay",
+      correlationId: "corr-cross-pay",
+    });
+
+    // 3. On 2026-09-09, clinic also records a cash expense of 1000 minor
+    const expense0909 = assembleExpense({
+      expenseId: "exp-0909",
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      createInput: {
+        businessDate: "2026-09-09",
+        category: "COURIER",
+        amountMinor: 1000,
+        currency: "CNY",
+        paymentMethod: "CASH",
+        payee: "同城急送",
+        description: "标本送检",
+      },
+      actorId: "nurse-1",
+      actorRole: "NURSE",
+      sourceOperationId: "op-exp-0909",
+      correlationId: "corr-exp-0909",
+      recordedAt: "2026-09-09T03:00:00.000Z",
+    });
+
+    // Query 2026-09-08 close summary:
+    const close0908 = aggregateDailySummary({
+      businessDate: "2026-09-08",
+      clinicTimezone: "Asia/Shanghai",
+      currency: "CNY",
+      charges: [paid0909],
+      expenses: [expense0909],
+    });
+
+    // Dimension 1 (Accrual): reflects charge created on 2026-09-08
+    expect(close0908.postedChargeTotalMinor).toBe(13000);
+    expect(close0908.postedChargeCount).toBe(1);
+    expect(close0908.receivedTotalMinor).toBe(5000); // cumulative paid on the charge
+    expect(close0908.outstandingTotalMinor).toBe(8000);
+    expect(close0908.varianceMinor).toBe(0);
+
+    // Dimension 2 (Cash Flow on 2026-09-08): No cash flowed on Sept 8!
+    expect(close0908.netCashDrawerMinor).toBe(0);
+    const sept8CashRow = close0908.byPaymentMethod.find(
+      (r) => r.method === "CASH",
+    );
+    expect(sept8CashRow?.receivedMinor).toBe(0);
+    expect(sept8CashRow?.expenseMinor).toBe(0);
+    expect(close0908.expenseTotalMinor).toBe(0);
+
+    // Query 2026-09-09 close summary:
+    const close0909 = aggregateDailySummary({
+      businessDate: "2026-09-09",
+      clinicTimezone: "Asia/Shanghai",
+      currency: "CNY",
+      charges: [paid0909],
+      expenses: [expense0909],
+    });
+
+    // Dimension 1 (Accrual): No charges were created on 2026-09-09
+    expect(close0909.postedChargeTotalMinor).toBe(0);
+    expect(close0909.postedChargeCount).toBe(0);
+    expect(close0909.receivedTotalMinor).toBe(0);
+    expect(close0909.outstandingTotalMinor).toBe(0);
+
+    // Dimension 2 (Cash Flow on 2026-09-09): Cash payment of 5000 arrived today, expense of 1000 paid today!
+    const sept9CashRow = close0909.byPaymentMethod.find(
+      (r) => r.method === "CASH",
+    );
+    expect(sept9CashRow?.receivedMinor).toBe(5000);
+    expect(sept9CashRow?.expenseMinor).toBe(1000);
+    expect(sept9CashRow?.netMinor).toBe(4000);
+    expect(close0909.netCashDrawerMinor).toBe(4000); // 5000 in - 1000 out
+    expect(close0909.expenseTotalMinor).toBe(1000);
+  });
+
+  it("strictly aligns cash drawer net change with physical cash flow timestamps (recordedAt) ignoring mismatched businessDate", () => {
+    // Expense recorded on 2026-09-09 with historical businessDate 2026-09-08
+    const delayedExpense = assembleExpense({
+      expenseId: "exp-delayed",
+      tenantId: "tenant-a",
+      clinicId: "clinic-a",
+      createInput: {
+        businessDate: "2026-09-08",
+        category: "OFFICE_SUPPLIES",
+        amountMinor: 3000,
+        currency: "CNY",
+        paymentMethod: "CASH",
+        payee: "晨光文具",
+        description: "补录昨日文具发票",
+      },
+      actorId: "nurse-1",
+      actorRole: "NURSE",
+      sourceOperationId: "op-exp-delayed",
+      correlationId: "corr-exp-delayed",
+      recordedAt: "2026-09-09T02:00:00.000Z", // Physically paid out on Sept 9
+    });
+
+    // On 2026-09-08 close summary: no cash actually moved from cash drawer
+    const close0908 = aggregateDailySummary({
+      businessDate: "2026-09-08",
+      clinicTimezone: "Asia/Shanghai",
+      currency: "CNY",
+      charges: [],
+      expenses: [delayedExpense],
+    });
+    expect(close0908.expenseTotalMinor).toBe(0);
+    expect(close0908.netCashDrawerMinor).toBe(0);
+
+    // On 2026-09-09 close summary: cash left the cash drawer on Sept 9
+    const close0909 = aggregateDailySummary({
+      businessDate: "2026-09-09",
+      clinicTimezone: "Asia/Shanghai",
+      currency: "CNY",
+      charges: [],
+      expenses: [delayedExpense],
+    });
+    expect(close0909.expenseTotalMinor).toBe(3000);
+    expect(close0909.netCashDrawerMinor).toBe(-3000);
   });
 });

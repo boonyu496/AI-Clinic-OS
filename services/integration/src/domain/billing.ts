@@ -22,8 +22,12 @@ const quantityDecimalSchema = z
 
 export const billingPriceSourceContractVersion =
   "aci0129-erpnext-item-price-v1" as const;
-export const billingDailyCloseContractVersion =
+export const billingDailyCloseContractVersionV1 =
   "aci0130-daily-close-v1" as const;
+export const billingDailyCloseContractVersionV2 =
+  "aci0293-daily-close-v2" as const;
+export const billingDailyCloseContractVersion =
+  billingDailyCloseContractVersionV2;
 export const openingReceivableContractVersion =
   "aci0132-opening-receivable-v1" as const;
 export const openingReceivableServiceItemId = "opening-receivable" as const;
@@ -213,7 +217,10 @@ export const billingChargeSchema = z.object({
     billingPriceSourceContractVersion,
     openingReceivableContractVersion,
   ]),
-  dailyCloseContractVersion: z.literal(billingDailyCloseContractVersion),
+  dailyCloseContractVersion: z.enum([
+    billingDailyCloseContractVersionV1,
+    billingDailyCloseContractVersionV2,
+  ]),
   providerReference: z.string().trim().min(1).max(128),
   sourceOperationId: z.string().trim().min(1).max(128),
   correlationId: z.string().trim().min(1).max(128),
@@ -229,7 +236,10 @@ export const dailySummarySchema = z.object({
   businessDate: z.string().date(),
   clinicTimezone: z.string().trim().min(1).max(64),
   currency: currencySchema,
-  dailyCloseContractVersion: z.literal(billingDailyCloseContractVersion),
+  dailyCloseContractVersion: z.enum([
+    billingDailyCloseContractVersionV1,
+    billingDailyCloseContractVersionV2,
+  ]),
   postedChargeTotalMinor: minorAmountSchema,
   postedChargeCount: z.number().int().min(0),
   voidedChargeCount: z.number().int().min(0),
@@ -1007,6 +1017,24 @@ export function voidExpenseRecord(
   });
 }
 
+export function toClinicDate(
+  isoTimestamp: string,
+  timezone: string = billingClinicTimezone,
+): string {
+  try {
+    const d = new Date(isoTimestamp);
+    if (Number.isNaN(d.getTime())) return isoTimestamp.slice(0, 10);
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: timezone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(d);
+  } catch {
+    return isoTimestamp.slice(0, 10);
+  }
+}
+
 export function aggregateDailySummary(input: {
   businessDate: string;
   clinicTimezone: string;
@@ -1014,6 +1042,8 @@ export function aggregateDailySummary(input: {
   charges: readonly BillingCharge[];
   expenses?: readonly BillingExpense[];
 }): DailySummary {
+  // 维度一：收费单业务发生维度（Accrual Charge Horizon，应收债权与开单结算视图）
+  // 严格按 charge.businessDate === input.businessDate 进行单据全生命周期统计
   const scoped = input.charges.filter(
     (charge) => charge.businessDate === input.businessDate,
   );
@@ -1033,16 +1063,6 @@ export function aggregateDailySummary(input: {
   );
   const varianceMinor =
     postedChargeTotalMinor - receivedTotalMinor - outstandingTotalMinor;
-
-  const scopedExpenses = (input.expenses ?? []).filter(
-    (expense) => expense.businessDate === input.businessDate,
-  );
-  const recordedExpenses = scopedExpenses.filter(
-    (expense) => expense.status === "RECORDED",
-  );
-  const expenseTotalMinor = sumMinor(
-    recordedExpenses.map((expense) => expense.amountMinor),
-  );
 
   const byServiceItem = posted.reduce<
     Array<{
@@ -1071,23 +1091,48 @@ export function aggregateDailySummary(input: {
     return rows;
   }, []);
 
+  // 维度二：钱箱资金流水维度（Cash Flow Event Horizon，打烊现金盘点与钱箱交接视图）
+  // 统计在 input.businessDate 自然日（在 input.clinicTimezone 时区下）实际发生的所有收、退、支流动
+  const paymentsOnDate = input.charges.flatMap((charge) =>
+    charge.payments.filter(
+      (payment) =>
+        toClinicDate(payment.receivedAt, input.clinicTimezone) ===
+        input.businessDate,
+    ),
+  );
+
+  const refundsOnDate = input.charges.flatMap((charge) =>
+    charge.refunds.filter(
+      (refund) =>
+        toClinicDate(refund.refundedAt, input.clinicTimezone) ===
+        input.businessDate,
+    ),
+  );
+
+  const expensesOnDate = (input.expenses ?? []).filter(
+    (expense) =>
+      expense.status === "RECORDED" &&
+      toClinicDate(expense.recordedAt, input.clinicTimezone) ===
+        input.businessDate,
+  );
+
+  const expenseTotalMinor = sumMinor(
+    expensesOnDate.map((expense) => expense.amountMinor),
+  );
+
   const byPaymentMethod = billingPaymentMethods.map((method) => {
     const receivedMinor = sumMinor(
-      posted.flatMap((charge) =>
-        charge.payments
-          .filter((payment) => payment.method === method)
-          .map((payment) => payment.amountMinor),
-      ),
+      paymentsOnDate
+        .filter((payment) => payment.method === method)
+        .map((payment) => payment.amountMinor),
     );
     const refundMinor = sumMinor(
-      scoped.flatMap((charge) =>
-        charge.refunds
-          .filter((refund) => refund.method === method)
-          .map((refund) => refund.amountMinor),
-      ),
+      refundsOnDate
+        .filter((refund) => refund.method === method)
+        .map((refund) => refund.amountMinor),
     );
     const expenseMinor = sumMinor(
-      recordedExpenses
+      expensesOnDate
         .filter((expense) => expense.paymentMethod === method)
         .map((expense) => expense.amountMinor),
     );
@@ -1108,7 +1153,7 @@ export function aggregateDailySummary(input: {
     : 0;
 
   const byExpenseCategory = billingExpenseCategories.map((category) => {
-    const matching = recordedExpenses.filter((e) => e.category === category);
+    const matching = expensesOnDate.filter((e) => e.category === category);
     return {
       category,
       totalMinor: sumMinor(matching.map((e) => e.amountMinor)),

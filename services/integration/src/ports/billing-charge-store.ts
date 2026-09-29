@@ -1,4 +1,4 @@
-import type { BillingCharge } from "../domain/billing.js";
+import type { BillingCharge, BillingExpense } from "../domain/billing.js";
 import type { RequestContext } from "../domain/patient.js";
 
 export interface BillingChargeStore {
@@ -17,4 +17,11 @@ export interface BillingChargeStore {
     operationKey: string,
     chargeId: string,
   ): Promise<void>;
+  getExpense?(
+    context: RequestContext,
+    expenseId: string,
+  ): Promise<BillingExpense | undefined>;
+  listExpensesByClinic?(context: RequestContext): Promise<BillingExpense[]>;
+  saveExpense?(context: RequestContext, expense: BillingExpense): Promise<void>;
+  deleteExpense?(context: RequestContext, expenseId: string): Promise<void>;
 }
