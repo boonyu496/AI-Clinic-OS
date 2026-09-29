@@ -17,6 +17,7 @@ const success: ClinicalRecordAuditInput = {
   resourceId: "revision-1",
   idempotencyKey: "note-confirm-1",
   operationId: "a".repeat(64),
+  protectedSnapshotHash: "b".repeat(64),
 };
 
 function prior(input: ClinicalRecordAuditInput) {
@@ -29,6 +30,7 @@ function prior(input: ClinicalRecordAuditInput) {
     encounter_id: input.encounterId,
     resource_type: input.resourceType,
     resource_id: input.resourceId,
+    resource_hash: input.protectedSnapshotHash,
   };
 }
 
@@ -57,6 +59,22 @@ describe("PostgresClinicalRecordAuditRepository", () => {
       .mockResolvedValueOnce({ rows: [] })
       .mockResolvedValueOnce({
         rows: [prior({ ...success, actorId: "another-doctor" })],
+      });
+    const repository = new PostgresClinicalRecordAuditRepository({
+      query,
+    } as SqlExecutor);
+
+    await expect(repository.append(success)).rejects.toThrow(
+      "Clinical audit success replay does not match original operation",
+    );
+  });
+
+  it("fails closed when a success replay has different protected evidence", async () => {
+    const query = vi
+      .fn()
+      .mockResolvedValueOnce({ rows: [] })
+      .mockResolvedValueOnce({
+        rows: [prior({ ...success, protectedSnapshotHash: "c".repeat(64) })],
       });
     const repository = new PostgresClinicalRecordAuditRepository({
       query,

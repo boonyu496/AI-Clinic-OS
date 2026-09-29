@@ -754,7 +754,7 @@ describe("PrescriptionPanel", () => {
     fireEvent.click(
       screen.getByLabelText("我已二次核对患者、药品、批次、效期和实发数量"),
     );
-    expect(screen.getByRole("button", { name: "确认发药核验" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "确认发药核验" })).toBeDisabled();
   });
 
   it("keeps verify disabled when FEFO is blocked and does not offer batch free text", async () => {
@@ -861,6 +861,193 @@ describe("PrescriptionPanel", () => {
       screen.getByLabelText("我已二次核对患者、药品、批次、效期和实发数量"),
     );
     expect(screen.getByRole("button", { name: "确认发药核验" })).toBeDisabled();
+  });
+
+  it("supports barcode verification and blocks submission on barcode mismatch", async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo, init?: RequestInit) => {
+      const url = String(input);
+      if (url.includes("/erp-item-mapping")) {
+        return {
+          ok: true,
+          json: async () => ({
+            data: {
+              outcome: "UNIQUE",
+              mapping: {
+                id: "map-1",
+                catalogItemId: "8faa5868-e2ad-4e1a-95b9-85c6f4e0c101",
+                erpItemCode: "ACI0146-SYNTH-DRUG",
+                specification: "0.25 g × 24 粒",
+                baseStockUnit: "片",
+                dispensingUnit: "tablet",
+                unitConversionVersion: "synthetic-uom-v1",
+                status: "ACTIVE",
+                mappingVersion: 2,
+                confirmedAt: "2026-09-14T00:00:00.000Z",
+              },
+              message: "已映射本诊所 ERP 商品。",
+            },
+          }),
+        };
+      }
+      if (
+        url.includes("/dispense-verification") &&
+        (!init?.method || init.method === "GET")
+      ) {
+        return {
+          ok: true,
+          json: async () => ({
+            data: {
+              fefoPreview: {
+                outcome: "READY",
+                lines: [
+                  {
+                    lineId: "line-1",
+                    mappingOutcome: "UNIQUE",
+                    requestedQuantity: "10",
+                    requestedUnit: "片",
+                    preview: {
+                      allocationStatus: "PREVIEW_COMPLETE",
+                      allocations: [
+                        {
+                          batchId: "batch-lot-safe",
+                          batchNumber: "LOT-SAFE",
+                          warehouseCode: "PHARMACY",
+                          locationCode: null,
+                          expiryDate: "2026-12-01",
+                          allocatedBaseQuantity: "10",
+                          availableBaseQuantity: "50",
+                          baseStockUnit: "片",
+                        },
+                      ],
+                      excludedBatches: [],
+                      remainingBaseQuantity: "0",
+                    },
+                    recommendedIdentity: {
+                      sourceVersion: "erp-synthetic-v1",
+                      validUntil: "2026-09-06T16:35:00.000Z",
+                      asOfDate: "2026-09-07",
+                      batchId: "batch-lot-safe",
+                      batchNumber: "LOT-SAFE",
+                      warehouseCode: "PHARMACY",
+                      expiryDate: "2026-12-01",
+                      allocatedBaseQuantity: "10",
+                      baseStockUnit: "片",
+                      conversionTableVersion: "synthetic-uom-v1",
+                    },
+                    block: null,
+                  },
+                ],
+              },
+              verification: null,
+              gate: {
+                allowed: true,
+                code: "READY_TO_VERIFY",
+                message: "可核验",
+              },
+              uiCopy: { verifyAction: "确认发药核验" },
+            },
+          }),
+        };
+      }
+      if (url.includes("/dispense-barcode-scan") && init?.method === "POST") {
+        const body = JSON.parse(String(init.body || "{}"));
+        if (body.rawBarcode === "WRONG-BARCODE") {
+          return {
+            ok: false,
+            status: 409,
+            json: async () => ({
+              error: {
+                code: "BARCODE_MISMATCH",
+                message: "扫码条形码与处方明细药品不一致，禁止发药。",
+              },
+            }),
+          };
+        }
+        return {
+          ok: true,
+          json: async () => ({
+            data: {
+              scannedBarcode: body.rawBarcode,
+              scanProof: "server-issued-scan-proof",
+              lineId: "line-1",
+              outcome: "MATCHED",
+              drugCode: "AMOX",
+              drugDisplayName: "阿莫西林胶囊",
+              message: "条形码匹配成功。",
+            },
+          }),
+        };
+      }
+      return {
+        ok: true,
+        json: async () => ({
+          data: {
+            prescription: {
+              id: "rx-1",
+              encounterId: "encounter-7",
+              patientId: "pat-1",
+              status: "SIGNED",
+              version: 3,
+              lines: [
+                {
+                  lineId: "line-1",
+                  catalogItemId: "8faa5868-e2ad-4e1a-95b9-85c6f4e0c101",
+                  drugCode: "AMOX",
+                  drugDisplayName: "阿莫西林胶囊",
+                  allergenCodes: [],
+                  doseAmount: "500",
+                  doseUnit: "mg",
+                  route: "oral",
+                  frequency: "tid",
+                  durationDays: "5",
+                  totalQuantity: "10",
+                  dispensingUnit: "tablet",
+                },
+              ],
+            },
+            uiCopy: {
+              signedStatus: "已签署正式处方",
+              verifyAction: "确认发药核验",
+            },
+          },
+        }),
+      };
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<DispensePanel encounterId="encounter-7" />);
+
+    expect(
+      await screen.findByText(/推荐批次 LOT-SAFE · 效期 2026-12-01/),
+    ).toBeInTheDocument();
+
+    const barcodeInput =
+      screen.getByPlaceholderText("扫描或输入药品条形码进行复核");
+    expect(barcodeInput).toBeInTheDocument();
+
+    // 1. Scan wrong barcode
+    fireEvent.change(barcodeInput, { target: { value: "WRONG-BARCODE" } });
+    fireEvent.click(screen.getByRole("button", { name: "核对条形码" }));
+
+    expect(
+      await screen.findByText("扫码条形码与处方明细药品不一致，禁止发药。"),
+    ).toBeInTheDocument();
+
+    // Verify button remains disabled even if checkbox is checked because barcode status is MISMATCH
+    fireEvent.click(
+      screen.getByLabelText("我已二次核对患者、药品、批次、效期和实发数量"),
+    );
+    expect(screen.getByRole("button", { name: "确认发药核验" })).toBeDisabled();
+
+    // 2. Scan matched barcode
+    fireEvent.change(barcodeInput, { target: { value: "AMOX" } });
+    expect(screen.getByRole("button", { name: "确认发药核验" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "核对条形码" }));
+
+    expect(await screen.findByText("条形码匹配成功。")).toBeInTheDocument();
+
+    // With matched barcode and checked checkbox, verify button is now enabled
+    expect(screen.getByRole("button", { name: "确认发药核验" })).toBeEnabled();
   });
 
   it("expands licensed leaflet provenance without treating it as a patient record", async () => {
@@ -2344,5 +2531,142 @@ describe("PrescriptionPanel", () => {
         /本草稿复制自已签署处方（来源就诊 encounter-old，处方 rx-old，版本 4）/,
       ),
     ).toBeInTheDocument();
+  });
+
+  it("renders both standard and large font print buttons when signed and triggers respective print calls", async () => {
+    const writeMock = vi.fn();
+    const closeMock = vi.fn();
+    const focusMock = vi.fn();
+    const printMock = vi.fn();
+    const popupMock = {
+      document: { write: writeMock, close: closeMock },
+      focus: focusMock,
+      print: printMock,
+    };
+    vi.stubGlobal("open", vi.fn().mockReturnValue(popupMock));
+
+    const fetchMock = vi.fn(
+      async (url: RequestInfo | URL, init?: RequestInit) => {
+        const urlStr = String(url);
+        if (urlStr.includes("/prescription") && !urlStr.includes("print")) {
+          return {
+            ok: true,
+            json: async () => ({
+              data: {
+                prescription: {
+                  id: "rx-signed",
+                  encounterId: "encounter-7",
+                  patientId: "patient-7",
+                  status: "SIGNED",
+                  version: 2,
+                  lines: [
+                    {
+                      lineId: "line-1",
+                      catalogItemId: "drug-amox",
+                      drugCode: "AMXL",
+                      drugDisplayName: "阿莫西林胶囊 0.25 g",
+                      allergenCodes: [],
+                      doseAmount: "1",
+                      doseUnit: "unit",
+                      route: "oral",
+                      frequency: "tid",
+                      durationDays: "5",
+                      totalQuantity: "15",
+                      dispensingUnit: "capsule",
+                    },
+                  ],
+                  signedAt: "2026-09-28T12:00:00.000Z",
+                  signedBy: "doctor-1",
+                  medicationRequestIds: ["mr-1"],
+                  signGate: {
+                    allowed: false,
+                    code: "ALREADY_SIGNED",
+                    message: "已签署",
+                  },
+                  uiCopy: {
+                    signedStatus: "已签署正式处方",
+                    printAction: "打印正式处方",
+                    printLargeFontAction: "大字版打印",
+                  },
+                  updatedAt: "2026-09-28T12:00:00.000Z",
+                },
+              },
+            }),
+          };
+        }
+        if (urlStr.includes("/prescription-print") && init?.method === "POST") {
+          const body = JSON.parse(String(init.body || "{}"));
+          const isLarge = body.mode === "large_font";
+          return {
+            ok: true,
+            json: async () => ({
+              data: {
+                html: isLarge
+                  ? "<html><body><h1>门诊正式处方</h1><div>【大字无障碍版】</div></body></html>"
+                  : "<html><body><h1>门诊正式处方</h1></body></html>",
+                mode: body.mode ?? "standard",
+                document: { documentTitle: "门诊正式处方" },
+              },
+            }),
+          };
+        }
+        throw new Error(`Unhandled request: ${urlStr}`);
+      },
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<PrescriptionPanel encounterId="encounter-7" />);
+
+    // Both buttons should be available when signed
+    const standardPrintBtn = await screen.findByRole("button", {
+      name: "打印正式处方",
+    });
+    const largeFontPrintBtn = screen.getByRole("button", {
+      name: "大字版打印",
+    });
+
+    expect(standardPrintBtn).toBeInTheDocument();
+    expect(largeFontPrintBtn).toBeInTheDocument();
+    expect(standardPrintBtn).not.toBeDisabled();
+    expect(largeFontPrintBtn).not.toBeDisabled();
+
+    // Click standard print
+    fireEvent.click(standardPrintBtn);
+    await waitFor(() => {
+      const call = fetchMock.mock.calls.find(
+        ([u, i]) =>
+          String(u).includes("/prescription-print") &&
+          (i as RequestInit | undefined)?.method === "POST",
+      );
+      expect(call).toBeDefined();
+      expect(JSON.parse(String((call![1] as RequestInit).body))).toEqual({
+        mode: "standard",
+      });
+      expect(writeMock).toHaveBeenCalledWith(
+        expect.stringContaining("门诊正式处方"),
+      );
+      expect(printMock).toHaveBeenCalled();
+    });
+
+    writeMock.mockClear();
+    printMock.mockClear();
+
+    // Click large font print
+    fireEvent.click(largeFontPrintBtn);
+    await waitFor(() => {
+      const largeCall = fetchMock.mock.calls.filter(
+        ([u, i]) =>
+          String(u).includes("/prescription-print") &&
+          (i as RequestInit | undefined)?.method === "POST",
+      )[1];
+      expect(largeCall).toBeDefined();
+      expect(JSON.parse(String((largeCall![1] as RequestInit).body))).toEqual({
+        mode: "large_font",
+      });
+      expect(writeMock).toHaveBeenCalledWith(
+        expect.stringContaining("【大字无障碍版】"),
+      );
+      expect(printMock).toHaveBeenCalled();
+    });
   });
 });

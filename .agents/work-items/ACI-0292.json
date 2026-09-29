@@ -1,0 +1,86 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0292",
+  "title": "DISP-FEFO-01 / G1-04-B 发药核验、扫码复核与 FEFO 批次效期匹配",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "dispense-pharmacy",
+  "objective": "实施 G1-04-B（DISP-FEFO-01）：发药核验、扫码复核与 FEFO 批次效期匹配。提供调剂发药二次核对机制，支持 SOLO 医生与 MICRO 护士角色留痕；支持药品条码扫码匹配与不匹配硬阻断；出库批次严格遵循 FEFO 批次效期推荐，过期与隔离批次坚决阻断；衔接已签署处方与库存过账事务，覆盖账本条目 SCOPE-DISP-01、SCOPE-DISP-02。",
+  "non_goals": [
+    "不连接真实患者数据（PHI）",
+    "不侵入真实生产 ERP 数据库或切流",
+    "不跳过扫码复核或允许未核验发药",
+    "不直接解除 GO_LIVE_WITHHELD 或 GL-OBS-5DAY",
+    "实施者不得自我最终验收"
+  ],
+  "allowed_paths": [
+    "services/integration/src/routes/dispens*",
+    "services/integration/src/domain/dispens*",
+    "services/integration/src/adapters/erpnext/**",
+    "services/integration/src/adapters/medplum/**",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/AppPrescriptionPanel.tsx",
+    "apps/doctor-web/src/AppPrescriptionPanel.test.tsx",
+    "apps/doctor-web/src/workspace/Dispense*",
+    "apps/doctor-web/src/pages/Pharmacy*",
+    ".agents/work-items/**",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "services/integration/src/ports/dispense-verification-repository.ts",
+    "services/integration/src/ports/clinical-record-audit-repository.ts",
+    "services/integration/src/adapters/dispensing/in-memory-dispense-verification-repository.ts",
+    "services/integration/src/database/dispense-verification-repository.ts",
+    "services/integration/src/database/dispense-verification-repository.test.ts",
+    "services/integration/src/database/clinical-record-audit-repository.ts",
+    "services/integration/src/database/clinical-record-audit-repository.test.ts",
+    "services/integration/src/routes/stock-posting.test.ts",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md"
+  ],
+  "forbidden_actions": [
+    "禁止在代码、工单或测试中硬编码真实患者隐私信息（PHI）",
+    "禁止在未扫码复核或条形码不匹配时强行通过发药核验",
+    "禁止出库过期（EXPIRED）或隔离/召回（QUARANTINED）批次药品",
+    "禁止违反 FEFO 规则跳过早期批次出库（除非特许理由且留痕）",
+    "禁止实施者自我最终验收",
+    "禁止解除 GO_LIVE_WITHHELD 或启用生产流量"
+  ],
+  "acceptance_criteria": [
+    "调剂发药提供二次核对机制，SOLO 医生与 MICRO 护士发药操作均有不可篡改的结构化审计留痕",
+    "提供药品条形码扫码复核能力，条形码与处方明细严格比对，歧义或不匹配时 100% 阻断（409）",
+    "出库批次严格遵循 FEFO 批次效期推荐，发现过期药品或隔离/召回批次时 100% 坚决硬阻断并报错",
+    "发药核验完成后安全衔接 G1-04-C 实时库存过账状态机，核验未完成严禁触发库存扣减",
+    "单元测试、契约测试 100% 通过，全仓类型检查 0 错误，通过全套治理四检",
+    "保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0292.json",
+    "integrity_sha256": "d12c99ed1be92e1d3185df989df0a66e21e8f83b901514ae21a5b0381864d4ca"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+  },
+  "integrity_sha256": "1780aa4fcf073122ef47690b92eea05a1b5a92e7b95a96dfce5b23ec9c112fff",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0292.json",
+    "integrity_sha256": "45575829e9f113f1051dfbba32980cf5a69e7d9eb5353f29c2bd6e7d6f44dd39"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0292-VR-029201.json",
+    "integrity_sha256": "5fa8433217336ec407e3a065f26b168ef4a35e647153aa9cb61648e252192403"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0292a001-2026-4292-a292-000000000001",
+  "work_item_id": "ACI-0292",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "integration",
+  "correlation_id": "0292a001-2026-4292-a292-000000000002",
+  "causation_id": "0292a001-2026-4292-a292-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-04-B DISP-FEFO-01 implementation"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "kind": "approval_receipt",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Original G0-02 owner policy ruling"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0292-VR-029201/original-aci0291-approval.json",
+      "integrity_sha256": "a6819802927a209ace1f8586495f58f358eb2de36ab4fecca80cfb9f5c854f39",
+      "kind": "external_receipt",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Raw historical owner acceptance AP-029101; nested historical refs require their own review"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0292-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review"
+        ]
+      }
+    ]
+  },
+  "objective": "实施 G1-04-B（DISP-FEFO-01）：发药核验、扫码复核与 FEFO 批次效期匹配。提供调剂发药二次核对机制，支持 SOLO 医生与 MICRO 护士角色留痕；支持药品条码扫码匹配与不匹配硬阻断；出库批次严格遵循 FEFO 批次效期推荐，过期与隔离批次坚决阻断；衔接已签署处方与库存过账事务，覆盖账本条目 SCOPE-DISP-01、SCOPE-DISP-02。",
+  "non_goals": [
+    "不连接真实患者数据（PHI）",
+    "不侵入真实生产 ERP 数据库或切流",
+    "不跳过扫码复核或允许未核验发药",
+    "不直接解除 GO_LIVE_WITHHELD 或 GL-OBS-5DAY",
+    "实施者不得自我最终验收"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "6a4e296530c9d815cce3ec52fd9d34cb23a7b70a434be873db018d70d21f4572",
+      "kind": "contract",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Dispense and stock posting API boundary"
+    },
+    {
+      "uri": "repo://docs/adr/ADR-015-DISPENSE-VERIFICATION-AND-SOLO-NURSE-SECOND-CHECK.md",
+      "integrity_sha256": "23318ecd42e57de5b07a299ee0eab3e22deaa761d784dd7aeb0a9707da9cc2d3",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Dispense policy"
+    },
+    {
+      "uri": "repo://docs/adr/ADR-016-STOCK-POSTING-AND-ERP-FHIR-IDEMPOTENT-SEAM.md",
+      "integrity_sha256": "c19db8457fdc551b3a999ce9d6241b571b0f4d4833b68f5982bd3a2e24f9e39f",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Stock posting seam"
+    }
+  ],
+  "expected_outputs": [
+    "dispense_verification_records",
+    "fefo_matched_allocation_records",
+    "VR-029201"
+  ],
+  "fallback": "任何映射、扫码、审计或批次证据不足时停止发药核验，保留原幂等键并人工核对。",
+  "integrity_sha256": "c9941c466e599aa6e57712b59da4ff0aa6b0bf843955991427194c6ffad18032",
+  "allowed_paths": [
+    "services/integration/src/routes/dispens*",
+    "services/integration/src/domain/dispens*",
+    "services/integration/src/adapters/erpnext/**",
+    "services/integration/src/adapters/medplum/**",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/AppPrescriptionPanel.tsx",
+    "apps/doctor-web/src/AppPrescriptionPanel.test.tsx",
+    "apps/doctor-web/src/workspace/Dispense*",
+    "apps/doctor-web/src/pages/Pharmacy*",
+    ".agents/work-items/**",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "services/integration/src/ports/dispense-verification-repository.ts",
+    "services/integration/src/ports/clinical-record-audit-repository.ts",
+    "services/integration/src/adapters/dispensing/in-memory-dispense-verification-repository.ts",
+    "services/integration/src/database/dispense-verification-repository.ts",
+    "services/integration/src/database/dispense-verification-repository.test.ts",
+    "services/integration/src/database/clinical-record-audit-repository.ts",
+    "services/integration/src/database/clinical-record-audit-repository.test.ts",
+    "services/integration/src/routes/stock-posting.test.ts",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md"
+  ],
+  "forbidden_actions": [
+    "禁止在代码、工单或测试中硬编码真实患者隐私信息（PHI）",
+    "禁止在未扫码复核或条形码不匹配时强行通过发药核验",
+    "禁止出库过期（EXPIRED）或隔离/召回（QUARANTINED）批次药品",
+    "禁止违反 FEFO 规则跳过早期批次出库（除非特许理由且留痕）",
+    "禁止实施者自我最终验收",
+    "禁止解除 GO_LIVE_WITHHELD 或启用生产流量"
+  ],
+  "acceptance_criteria": [
+    "调剂发药提供二次核对机制，SOLO 医生与 MICRO 护士发药操作均有不可篡改的结构化审计留痕",
+    "提供药品条形码扫码复核能力，条形码与处方明细严格比对，歧义或不匹配时 100% 阻断（409）",
+    "出库批次严格遵循 FEFO 批次效期推荐，发现过期药品或隔离/召回批次时 100% 坚决硬阻断并报错",
+    "发药核验完成后安全衔接 G1-04-C 实时库存过账状态机，核验未完成严禁触发库存扣减",
+    "单元测试、契约测试 100% 通过，全仓类型检查 0 错误，通过全套治理四检",
+    "保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效"
+  ]
+}

@@ -1,0 +1,10 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0292-repair/Clinic Management System/apps/doctor-web
+
+
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+   Start at  08:23:24
+   Duration  8.57s (transform 241ms, setup 563ms, import 293ms, tests 4.70s, environment 2.66s)
+
+EXIT_CODE=0

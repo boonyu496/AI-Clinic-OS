@@ -1,5 +1,21 @@
 import type { RequestContext } from "../domain/patient.js";
 import type { DispenseVerificationRecord } from "../domain/dispensing.js";
+import type {
+  ClinicalRecordAuditInput,
+  ClinicalRecordAuditRepository,
+} from "./clinical-record-audit-repository.js";
+
+export class DispenseAuditWriteError extends Error {
+  constructor() {
+    super("DISPENSE_AUDIT_FAILED");
+  }
+}
+
+export class DispenseVerificationOutcomeUnknownError extends Error {
+  constructor() {
+    super("DISPENSE_VERIFICATION_OUTCOME_UNKNOWN");
+  }
+}
 
 export interface FindDispenseVerificationInput {
   context: RequestContext;
@@ -37,6 +53,11 @@ export interface DispenseVerificationRepository {
   ): Promise<DispenseVerificationRecord | undefined>;
   save(
     input: SaveDispenseVerificationInput,
+  ): Promise<DispenseVerificationRecord>;
+  saveWithAudit?(
+    input: SaveDispenseVerificationInput,
+    auditInput: ClinicalRecordAuditInput,
+    audit: ClinicalRecordAuditRepository,
   ): Promise<DispenseVerificationRecord>;
   updateStockFlags?(
     input: UpdateDispenseVerificationStockInput,

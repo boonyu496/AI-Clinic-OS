@@ -287,3 +287,7 @@ ACI-0187 将 intent 终态转换限定为单调状态：只有 `PENDING` 可被�
 `POST /v1/encounters/:encounterId/note-confirm` 与 `POST /v1/encounters/:encounterId/prescription-sign` 在同一受权医生、tenant/clinic、患者、就诊及原 `Idempotency-Key` 下，须返回原不可变资源和 `replayed: true`（HTTP 200）。不同医生或签方确认内容改变时返回 `409 IDEMPOTENCY_KEY_REUSED`；不同键对既有确认或签署状态仍由状态门禁拒绝。病历本地确认后 Medplum 同步失败时，原键重试仍须补同步，不得只读本地状态后提前成功。成功审计重放只可复用同一 operation、actor、scope、resource 的原终态事件；首次必需审计失败仍返回 503。归档中的两项 503 回放维持失败证据，直至新合成实机回执完成 5/5 成功重放与独立对账。
 
 处方正式同步前，Integration 必须在本地草稿事务中预留同一操作键、签方人、草稿版本/内容哈希、安全结果/快照哈希和确认内容。存在未对账预留时，草稿修改、安全重绑、拒签及不同键签署返回 409；原键同载荷可恢复。每条正式 `MedicationRequest` 使用带稳定 line index 的条件创建与读回校验；部分成功只能补缺行，返回的正式资源数必须与当前草稿行数完全一致，否则保留待签署状态。条件创建、真实 Medplum 写后超时及并发行为仍需在独立运行环境核验。
+
+## ACI-0292 发药扫码与核验收敛
+
+`POST /v1/encounters/:encounterId/dispense-barcode-scan` 仅允许同范围 `DISPENSE_VERIFY` 对已签署处方执行。当前按处方 `drugCode`、`catalogItemId` 与经人工确认的唯一 ERP Item 编码精确比较；药名片段与编码包含关系不得视为匹配。不匹配或多行歧义返回 `409 BARCODE_MISMATCH` / `AMBIGUOUS_BARCODE`。成功响应提供短期签名凭据，绑定 tenant、clinic、操作者、Encounter、处方 ID/版本、行和扫码值。核验 `POST` 必须逐行提交原扫码值及凭据，并由服务端复验；调用方自报 `MATCHED` 不构成证明。扫码与核验预览读取须在返回前审计；核验记录与成功审计同数据库事务，审计事件绑定不可变结构化核验证据摘要。提交回执不明时先按原幂等键只读核对，不能宣称明确失败后换键。当前编码匹配不证明真实包装条码/GTIN 与 ERP Item 映射，真实 ERP/扫码设备联调仍为 `UNVERIFIED`。

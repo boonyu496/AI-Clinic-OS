@@ -6,6 +6,7 @@ import { InMemoryStockPostingRepository } from "../adapters/reliability/in-memor
 import { buildApp } from "../app.js";
 import type { AuthenticatedPrincipal } from "../domain/authorization.js";
 import { stockPostingUiCopy } from "../domain/stock-posting.js";
+import { createDispenseBarcodeScanProof } from "./dispensing.js";
 import type { ErpBatchInventorySnapshot } from "../domain/inventory-batch-read-model.js";
 import {
   prescriptionContentHash,
@@ -77,6 +78,20 @@ const confirmation = {
       selectedExpiryDate: "2026-12-01",
       actualBaseQuantity: "10",
       fefoAllocationIdentity: synthFefoIdentity,
+      scannedBarcode: "SYNTH-DRUG-A",
+      barcodeScanProof: createDispenseBarcodeScanProof(
+        "test-audit-key",
+        {
+          context: { tenantId: "tenant-a", clinicId: "clinic-a" },
+          actorId: "doctor-1",
+          encounterId: "encounter-7",
+          prescriptionId: "rx-1",
+          prescriptionVersion: 2,
+          lineId: "line-1",
+          barcode: "SYNTH-DRUG-A",
+        },
+        Date.parse("2026-09-06T16:30:00.000Z"),
+      ),
     },
   ],
 };

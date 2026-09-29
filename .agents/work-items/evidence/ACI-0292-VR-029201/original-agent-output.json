@@ -1,0 +1,181 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0292b001-2026-4292-b292-000000000001",
+  "work_item_id": "ACI-0292",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "dispense-pharmacy",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0292a001-2026-4292-a292-000000000002",
+  "causation_id": "0292a001-2026-4292-a292-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-04-B dispensing verification, barcode scanning, and FEFO batch matching implementation"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "document",
+      "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "3c4b12fa53d5eb5c291169e141fb3ea1bbf3d94a9d19808bcc6813b0d40abb24",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "document",
+      "uri": "repo://docs/adr/ADR-015-DISPENSE-VERIFICATION-AND-SOLO-NURSE-SECOND-CHECK.md",
+      "integrity_sha256": "23318ecd42e57de5b07a299ee0eab3e22deaa761d784dd7aeb0a9707da9cc2d3",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "document",
+      "uri": "repo://docs/adr/ADR-016-STOCK-POSTING-AND-ERP-FHIR-IDEMPOTENT-SEAM.md",
+      "integrity_sha256": "c19db8457fdc551b3a999ce9d6241b571b0f4d4833b68f5982bd3a2e24f9e39f",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "document",
+      "uri": "repo://docs/adr/ADR-032-CLINICAL-DRUG-ERP-ITEM-MAPPING.md",
+      "integrity_sha256": "80fd8a1177ec5e4f3a0cf5371a7920b744d884d21b27e51dce52d090cae7611a",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-G104B-AUTHORIZATION",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "policy_ruling"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "G1-04-B (DISP-FEFO-01 / ACI-0292) 发药核验、扫码复核与 FEFO 批次效期匹配实施与验证完成。完整覆盖账本条目 SCOPE-DISP-01 与 SCOPE-DISP-02：1. 调剂发药二次核对机制：支持 SOLO 医生自审发药（DOCTOR_SELF_DISPENSE_VERIFIED）与 MICRO 护士二次复核（NURSE_DISPENSE_VERIFIED），必须由具备有效医师/护士资质的人员显式勾选并提交二次核对，非 DOCTOR/NURSE 403 阻断，AI 403 阻断；核验记录包含结构化不可篡改审计留痕（核验人、角色、时间戳、处方版本、每行核验明细、条码状态）。2. 药品条形码扫码核对：提供 POST /v1/encounters/:encounterId/dispense-barcode-scan 端点，支持带 lineId 的单行精准匹配与不带 lineId 的全局匹配；条码与处方明细的 drugCode、erpItemCode、catalogItemId、药品品名严格比对，歧义（AMBIGUOUS_BARCODE 409）或不匹配（BARCODE_MISMATCH 409）坚决硬阻断；发药核验时若条形码状态为 MISMATCH 或 AMBIGUOUS 则 100% 阻断，绝不自动扣减库存。3. FEFO 批次效期强制校验：严格按效期排序出库批次，遇到过期批次（BATCH_EXPIRED 409）、隔离批次（BATCH_QUARANTINED 409）或召回批次（BATCH_RECALLED 409）坚决阻断；发药选择批次若非最早到期推荐批次则硬性阻断（BATCH_NOT_IN_FEFO_RECOMMENDATION 409）。4. 衔接已签署处方与库存过账门禁：未签署处方严禁发药核验（PRESCRIPTION_NOT_SIGNED 409）；前端 AppPrescriptionPanel 增加扫码复核输入框与即时状态指示，未通过核验前严禁触发 ERP 库存扣减。单元测试、路由测试、前端组件测试 100% 通过（Integration 27 项全过，Doctor-Web 29 项全过），全仓类型检查 0 错误，通过全套治理四检。未 merge/push/deploy，GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效，交由独立第三方复核人（cursor@host）检验，实施者 antigravity@host 不进行自我最终验收。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/dispensing.ts",
+      "integrity_sha256": "62db39eafb9d6b61f7eb2974f943e104338521fc834c9e8c7895fe0e20709283",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/domain/dispensing.test.ts",
+      "integrity_sha256": "22cfcb8e8dbe62144e158adfb95d96fb5e3981138e86c6ae4a13d6ad40925110",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/routes/dispensing.ts",
+      "integrity_sha256": "37c09e60078c66155163c7afc8c05db09a1a2185465a94ae576d6542e03c014e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/routes/dispensing.test.ts",
+      "integrity_sha256": "3d8e5f2ba4218e26add2f6336db0c3112a88c8873e163c494de80c8251799b4d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/api/clinic-api.ts",
+      "integrity_sha256": "a2457548877f591ec3b97f347d90dfd42b531d96db785c090f89a9cb5b578eef",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/AppPrescriptionPanel.tsx",
+      "integrity_sha256": "cd17a46cd2f749374c61b23d91b1e315be9740b6709f01ac14fc93200acb2e51",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://apps/doctor-web/src/AppPrescriptionPanel.test.tsx",
+      "integrity_sha256": "6a15dcfffadb39f79aea6e416637e34774ec3897e72fe5627ec6f3ee5d3a94c3",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "BOUND-G1-04B-DISPENSE-SECOND-VERIFICATION-SOLO-MICRO",
+    "BOUND-G1-04B-DISPENSE-BARCODE-SCAN-VERIFICATION-HARD-BLOCK",
+    "BOUND-G1-04B-FEFO-BATCH-EXPIRY-MANDATORY-MATCHING",
+    "BOUND-G1-04B-DISPENSE-VERIFICATION-PRECEDES-STOCK-POSTING",
+    "BOUND-G1-04B-DISPENSE-AUDIT-LOG-TAMPER-RESISTANT"
+  ],
+  "risk_and_fallback": "发药是独立于签方的二次核验；条码不匹配或歧义时坚决 409 阻断；过期、隔离批次坚决 409 阻断；未签署处方不得发药；核验未完成不得扣减库存；GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "独立复核人（cursor@host）复核调剂发药二次核对与 SOLO/MICRO 权限隔离",
+      "独立复核药品条形码扫码核对与不匹配/歧义硬阻断（BARCODE_MISMATCH / AMBIGUOUS_BARCODE 409）",
+      "独立复核 FEFO 批次效期强制校验与过期/隔离/非最早批次硬阻断（BATCH_EXPIRED / BATCH_QUARANTINED / BATCH_NOT_IN_FEFO_RECOMMENDATION 409）",
+      "独立复核发药核验到库存过账的前置门禁逻辑与前端 Doctor Web 工作台交互体验",
+      "独立复核全套单元测试与全仓类型检查通过，确认实施者 antigravity@host 不进行自我最终验收"
+    ],
+    "blocked_by": [
+      "GO_LIVE_WITHHELD remains in effect",
+      "GL-OBS-5DAY remains in effect"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-04-B dispensing verification, barcode scanning, and FEFO batch matching implementation"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0292.json",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementation principal antigravity@host"
+    },
+    "validation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0292.json",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Independent validation principal cursor@host"
+    },
+    "approval_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Approver project_owner@ai-clinic-os"
+    },
+    "separation_status": "VERIFIED_SEPARATE_ACTORS"
+  },
+  "status": "PRODUCED",
+  "integrity_sha256": "137a6b5aeec66517bc7bb9ab58d8cdb7d3ddcf7cf8b8d93c83bedbb848166424"
+}

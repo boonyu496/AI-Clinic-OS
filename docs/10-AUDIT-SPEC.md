@@ -158,3 +158,7 @@ ACI-0179 正式诊断确认复用 `clinical_write_intent` / `clinical_write_audi
 `clinical_record_audit_event` 的 `SUCCEEDED` 终态按 `operation_id + event_type` 去重。只有原审计事件的 tenant、clinic、actor、role、patient、encounter、resource type 与 resource ID 与重试完全一致时，重复的成功写入可视为已记录；任一不符、查不到原事件或审计库不可用均失败关闭。重放 `ATTEMPTED` 可作为追加的尝试记录，不得因此生成第二份 `SUCCEEDED` 或新的临床/库存事实。不能把 503 审计失败响应标记成幂等成功；首次写入与未知结果恢复仍遵循原审计与对账门禁。
 
 `FAILED` 和 `OUTCOME_UNKNOWN` 是每次尝试的追加记录，允许同一 `operation_id + event_type` 出现多次；唯一索引仅覆盖 `SUCCEEDED`。不得通过去重失败事件将实际业务 409 改写为审计 503。迁移 `0063` 保留历史行；应用运行前需完成迁移，且审计数据库不可用时仍按原规则失败关闭。
+
+## ACI-0292 发药扫码与核验审计
+
+发药核验/FEFO 预览读取、成功扫码都写入 append-only 临床审计；必需审计失败时不向客户端返回处方行或扫码成功凭据。核验记录与 `DISPENSE_VERIFY:SUCCEEDED` 终态审计在同一 PostgreSQL 事务提交，终态事件的 `resource_id` 指向核验记录，`resource_hash` 绑定核验人、角色、处方版本、每行扫码及 FEFO 明细等不可变结构化证据；后续库存状态变化不改变该摘要。提交结果不明保留原幂等键并只读核对，不得把未知结果记录成确定失败。模拟测试不能替代物理 PostgreSQL 故障注入。

@@ -16,6 +16,7 @@ import {
   printDispenseLabel,
   getDispenseLeaflets,
   getDrugErpItemMapping,
+  scanDispenseBarcode,
   type DispenseFefoPreview,
   type DispenseVerification,
   type DrugCatalogItem,
@@ -84,6 +85,7 @@ const fallbackCopy: PrescriptionUiCopy = {
   aiCannotSign: "AI 不能签署处方。",
   qualificationRequired: "签署处方需要有效医师资格。",
   printAction: "打印正式处方",
+  printLargeFontAction: "大字版打印",
   previewAction: "预览正式处方",
   verifyAction: "确认发药核验",
   verifyConfirmPrompt:
@@ -457,6 +459,15 @@ function PrescriptionWorkspace({
   const [fefoPreview, setFefoPreview] = useState<DispenseFefoPreview>();
   const [mapping, setMapping] = useState<DrugErpMappingReadResult>();
   const [secondCheck, setSecondCheck] = useState(false);
+  const [scannedBarcode, setScannedBarcode] = useState("");
+  const barcodeScanGen = useRef(0);
+  const [barcodeStatus, setBarcodeStatus] = useState<
+    "MATCHED" | "MISMATCH" | "AMBIGUOUS" | "NOT_SCANNED"
+  >("NOT_SCANNED");
+  const [barcodeMessage, setBarcodeMessage] = useState<string>();
+  const [barcodeScanProof, setBarcodeScanProof] = useState<string>();
+  const [dispenseOutcomeUnknownKey, setDispenseOutcomeUnknownKey] =
+    useState<string>();
   const [postingAck, setPostingAck] = useState(false);
   const [postingQuantity, setPostingQuantity] = useState("");
   const [latestPosting, setLatestPosting] = useState<StockPosting | null>(null);
@@ -1674,6 +1685,7 @@ function PrescriptionWorkspace({
                   const printed = await printPrescription(
                     encounterId,
                     requestKey("rx-print"),
+                    { mode: "standard" },
                   );
                   const popup = window.open(
                     "",
@@ -1695,6 +1707,37 @@ function PrescriptionWorkspace({
               variant={signed && !onContinueToBilling ? "primary" : "secondary"}
             >
               {ui.printAction}
+            </Button>
+            <Button
+              disabled={!signed || working}
+              onClick={() =>
+                void run(async () => {
+                  const printed = await printPrescription(
+                    encounterId,
+                    requestKey("rx-print-large"),
+                    { mode: "large_font" },
+                  );
+                  const popup = window.open(
+                    "",
+                    "_blank",
+                    "noopener,noreferrer",
+                  );
+                  if (!popup) {
+                    throw new ClinicApiError(
+                      "PRESCRIPTION_PRINT_WINDOW_BLOCKED",
+                      "无法打开打印窗口。",
+                    );
+                  }
+                  popup.document.write(printed.html);
+                  popup.document.close();
+                  popup.focus();
+                  popup.print();
+                })
+              }
+              variant="secondary"
+              aria-label="大字版打印"
+            >
+              {ui.printLargeFontAction || "大字版打印"}
             </Button>
             {signed && onContinueToBilling ? (
               <Button onClick={onContinueToBilling} variant="primary">
@@ -1725,38 +1768,64 @@ function PrescriptionWorkspace({
                 Boolean(verification) ||
                 !secondCheck ||
                 !mappingReady ||
-                !fefoReady
+                !fefoReady ||
+                barcodeStatus !== "MATCHED" ||
+                !barcodeScanProof ||
+                Boolean(dispenseOutcomeUnknownKey)
               }
               onClick={() =>
                 void run(async () => {
-                  if (!fefoIdentity || !mappedErpItemCode) return;
-                  const confirmed = await confirmDispenseVerification(
-                    encounterId,
-                    {
-                      confirmedPatientId: patientConfirmId,
-                      secondVerificationAcknowledged: true,
-                      lines: [
-                        {
-                          lineId: line.lineId,
-                          drugCode: line.drugCode,
-                          drugDisplayName: line.drugDisplayName,
-                          erpItemCode: mappedErpItemCode,
-                          requestedQuantity:
-                            fefoLine?.requestedQuantity ?? line.totalQuantity,
-                          requestedUnit:
-                            fefoLine?.requestedUnit ??
-                            line.dispensingUnitLabel ??
-                            "片",
-                          selectedBatchId: fefoIdentity.batchId,
-                          selectedExpiryDate: fefoIdentity.expiryDate,
-                          actualBaseQuantity:
-                            fefoIdentity.allocatedBaseQuantity,
-                          fefoAllocationIdentity: fefoIdentity,
-                        },
-                      ],
-                    },
-                    requestKey("rx-dispense"),
-                  );
+                  if (!fefoIdentity || !mappedErpItemCode || !barcodeScanProof)
+                    return;
+                  const operationKey = requestKey("rx-dispense");
+                  let confirmed: DispenseVerification;
+                  try {
+                    confirmed = await confirmDispenseVerification(
+                      encounterId,
+                      {
+                        confirmedPatientId: patientConfirmId,
+                        secondVerificationAcknowledged: true,
+                        lines: [
+                          {
+                            lineId: line.lineId,
+                            drugCode: line.drugCode,
+                            drugDisplayName: line.drugDisplayName,
+                            erpItemCode: mappedErpItemCode,
+                            requestedQuantity:
+                              fefoLine?.requestedQuantity ?? line.totalQuantity,
+                            requestedUnit:
+                              fefoLine?.requestedUnit ??
+                              line.dispensingUnitLabel ??
+                              "片",
+                            selectedBatchId: fefoIdentity.batchId,
+                            selectedExpiryDate: fefoIdentity.expiryDate,
+                            actualBaseQuantity:
+                              fefoIdentity.allocatedBaseQuantity,
+                            fefoAllocationIdentity: fefoIdentity,
+                            scannedBarcode: scannedBarcode.trim(),
+                            barcodeScanProof,
+                          },
+                        ],
+                      },
+                      operationKey,
+                    );
+                  } catch (requestError) {
+                    if (
+                      requestError instanceof ClinicApiError &&
+                      requestError.code ===
+                        "DISPENSE_VERIFICATION_OUTCOME_UNKNOWN"
+                    ) {
+                      setDispenseOutcomeUnknownKey(operationKey);
+                    }
+                    if (
+                      requestError instanceof ClinicApiError &&
+                      requestError.code === "BARCODE_SCAN_REQUIRED"
+                    ) {
+                      setBarcodeStatus("NOT_SCANNED");
+                      setBarcodeScanProof(undefined);
+                    }
+                    throw requestError;
+                  }
                   setVerification(confirmed);
                   onDispenseState?.(
                     dispenseDisplayState(confirmed.stockPostingStatus),
@@ -1768,6 +1837,26 @@ function PrescriptionWorkspace({
             </Button>
           </div>
           <p>{ui.verifyConfirmPrompt ?? fallbackCopy.verifyConfirmPrompt}</p>
+          {dispenseOutcomeUnknownKey ? (
+            <div role="alert">
+              发药核验结果未明，请保留操作键 {dispenseOutcomeUnknownKey}
+              ，只读核对后再继续。
+              <Button
+                disabled={working}
+                onClick={() =>
+                  void run(async () => {
+                    const current = await getDispenseVerification(encounterId);
+                    if (current.verification) {
+                      setVerification(current.verification);
+                      setDispenseOutcomeUnknownKey(undefined);
+                    }
+                  })
+                }
+              >
+                核对发药状态
+              </Button>
+            </div>
+          ) : null}
           <p>
             签署不会发药。核验不会扣库存。只有「
             {ui.postAction ?? "确认库存扣减"}
@@ -1829,6 +1918,68 @@ function PrescriptionWorkspace({
                 刷新批次预览
               </Button>
             </section>
+          ) : null}
+          <label>
+            药品条形码 / 电子监管码扫码复核
+            <input
+              value={scannedBarcode}
+              placeholder="扫描或输入药品条形码进行复核"
+              disabled={!signed || working || Boolean(verification)}
+              onChange={(event) => {
+                const code = event.target.value;
+                barcodeScanGen.current += 1;
+                setScannedBarcode(code);
+                setBarcodeStatus("NOT_SCANNED");
+                setBarcodeMessage(undefined);
+                setBarcodeScanProof(undefined);
+              }}
+            />
+          </label>
+          <Button
+            disabled={
+              !signed ||
+              working ||
+              Boolean(verification) ||
+              !scannedBarcode.trim()
+            }
+            onClick={() =>
+              void run(async () => {
+                const generation = barcodeScanGen.current;
+                try {
+                  const result = await scanDispenseBarcode(encounterId, {
+                    rawBarcode: scannedBarcode.trim(),
+                    lineId: line.lineId,
+                  });
+                  if (generation !== barcodeScanGen.current) return;
+                  setBarcodeStatus(
+                    result.outcome === "MATCHED" ? "MATCHED" : "MISMATCH",
+                  );
+                  setBarcodeScanProof(
+                    result.outcome === "MATCHED" ? result.scanProof : undefined,
+                  );
+                  setBarcodeMessage(result.message);
+                } catch (error) {
+                  if (generation !== barcodeScanGen.current) return;
+                  setBarcodeStatus("MISMATCH");
+                  setBarcodeScanProof(undefined);
+                  setBarcodeMessage(
+                    error instanceof ClinicApiError
+                      ? error.message
+                      : "扫码核对失败，禁止发药。",
+                  );
+                }
+              })
+            }
+          >
+            核对条形码
+          </Button>
+          {barcodeMessage ? (
+            <p
+              role={barcodeStatus === "MISMATCH" ? "alert" : "status"}
+              className={`dispense-barcode-status ${barcodeStatus.toLowerCase()}`}
+            >
+              {barcodeMessage}
+            </p>
           ) : null}
           <label>
             <input

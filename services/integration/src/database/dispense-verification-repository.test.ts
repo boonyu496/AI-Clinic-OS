@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { PostgresDispenseVerificationRepository } from "./dispense-verification-repository.js";
+import { DispenseAuditWriteError } from "../ports/dispense-verification-repository.js";
 
 const context = { tenantId: "tenant-lab", clinicId: "clinic-lab" };
 
@@ -34,6 +35,8 @@ const record = {
         baseStockUnit: "Nos",
         conversionTableVersion: "synthetic-uom-v1",
       },
+      scannedBarcode: "DRUG-A",
+      barcodeScanProof: "scan-proof",
     },
   ],
   payloadHash: "a".repeat(64),
@@ -81,5 +84,64 @@ describe("PostgresDispenseVerificationRepository", () => {
       expect.stringContaining("idempotency_key_hash"),
       ["tenant-lab", "clinic-lab", expect.stringMatching(/^[a-f0-9]{64}$/)],
     );
+  });
+
+  it("writes the verification and terminal success audit through one transaction", async () => {
+    const transactionQuery = vi
+      .fn()
+      .mockResolvedValue({ rows: [{ id: "audit-1" }] });
+    const transaction = vi.fn(
+      async (
+        work: (tx: { query: typeof transactionQuery }) => Promise<unknown>,
+      ) => work({ query: transactionQuery }),
+    );
+    const repository = new PostgresDispenseVerificationRepository({
+      query: vi.fn(),
+      transaction,
+    });
+    const auditInput = {
+      ...context,
+      actorId: "doctor-1",
+      actorRole: "DOCTOR",
+      correlationId: "request-1",
+      action: "DISPENSE_VERIFY" as const,
+      outcome: "SUCCEEDED" as const,
+      patientId: "pat-1",
+      encounterId: "enc-1",
+      operationId: "op-1",
+    };
+    await repository.saveWithAudit(
+      {
+        context,
+        encounterId: "enc-1",
+        patientId: "pat-1",
+        idempotencyKey: "dispense-1",
+        record,
+      },
+      auditInput,
+    );
+    expect(transaction).toHaveBeenCalledOnce();
+    expect(transactionQuery.mock.calls.map((call) => String(call[0]))).toEqual([
+      expect.stringContaining("INSERT INTO dispense_verification"),
+      expect.stringContaining("INSERT INTO clinical_record_audit_event"),
+    ]);
+
+    transactionQuery.mockImplementation(async (sql: string) => {
+      if (sql.includes("clinical_record_audit_event"))
+        throw new Error("audit down");
+      return { rows: [] };
+    });
+    await expect(
+      repository.saveWithAudit(
+        {
+          context,
+          encounterId: "enc-1",
+          patientId: "pat-1",
+          idempotencyKey: "dispense-2",
+          record,
+        },
+        auditInput,
+      ),
+    ).rejects.toBeInstanceOf(DispenseAuditWriteError);
   });
 });

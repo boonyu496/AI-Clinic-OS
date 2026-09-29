@@ -9,6 +9,7 @@
 
 ## 当前未关闭 WorkItem
 
+| ACI-0292 | AWAITING_VALIDATION | VR-029201 原交付对抗性预检 FAIL；隔离返修候选待其他 AI 对 exact SHA 独立复核；真实 PostgreSQL、ERPNext、FHIR、OIDC 与浏览器/扫码设备未验证，GO_LIVE_WITHHELD。 |
 | ACI-0291 | AWAITING_VALIDATION | VR-029101 原交付 FAIL；隔离返修候选为返修者自检，待非返修 AI 独立复核；真实 PostgreSQL/ERPNext/FHIR 未验证，GO_LIVE_WITHHELD。 |
 | ACI-0283 | AWAITING_VALIDATION | G1-01-A（IAM-PROD-01）平台管理员账号初始化、OIDC/MFA 与真实凭据托管装配脚本完成 R4-F01~F07 全量闭环返修（14/14 自检 PASS, 23/23 对抗探针 PASS, 46/46 递归引用 PASS, 95/95 契约回归 PASS），解决 CONF-05 冲突，待第五轮独立复核；GO_LIVE_WITHHELD 严格有效。 |
 | ACI-0282 | ACCEPTED | VR-028201 独立复核 PASS；AP-028201 项目所有者最终验收；G1-00 最终生产系统工单队列与端到端依赖图（18项子工单）编制完成；未 push、未部署；GO_LIVE_WITHHELD、GL-OBS-5DAY 严格有效。 |

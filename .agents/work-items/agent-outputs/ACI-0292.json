@@ -1,0 +1,258 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0292b002-2026-4292-b292-000000000002",
+  "work_item_id": "ACI-0292",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "integration",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0292a001-2026-4292-a292-000000000002",
+  "causation_id": "0292b001-2026-4292-b292-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-04-B dispensing verification, barcode scanning, and FEFO batch matching implementation"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "6a4e296530c9d815cce3ec52fd9d34cb23a7b70a434be873db018d70d21f4572",
+      "kind": "contract",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Dispense API and safety boundary"
+    },
+    {
+      "uri": "repo://docs/adr/ADR-015-DISPENSE-VERIFICATION-AND-SOLO-NURSE-SECOND-CHECK.md",
+      "integrity_sha256": "23318ecd42e57de5b07a299ee0eab3e22deaa761d784dd7aeb0a9707da9cc2d3",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Accepted dispense decision"
+    },
+    {
+      "uri": "repo://docs/adr/ADR-016-STOCK-POSTING-AND-ERP-FHIR-IDEMPOTENT-SEAM.md",
+      "integrity_sha256": "c19db8457fdc551b3a999ce9d6241b571b0f4d4833b68f5982bd3a2e24f9e39f",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Accepted stock posting decision"
+    },
+    {
+      "uri": "repo://docs/adr/ADR-032-CLINICAL-DRUG-ERP-ITEM-MAPPING.md",
+      "integrity_sha256": "80fd8a1177ec5e4f3a0cf5371a7920b744d884d21b27e51dce52d090cae7611a",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Accepted mapping decision"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0292-VR-029201/repair-plan.md",
+      "integrity_sha256": "2dc13f7006e54826906455785fd8803c370a60dc9b503677fb9c158e830667fa",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Fixed matrix repair contract"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-G104B-AUTHORIZATION",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "policy_ruling"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0292 原交付经 VR-029201 字节冻结预检判定 FAIL。codex@host 在隔离工作树返修：扫码编码精确匹配、错码/歧义 409、逐行短期服务端签名凭据及前端显式扫码；核验和成功审计同事务、结构化证据摘要、敏感读取失败关闭；同键重放主体绑定与提交未知原键只读核对。返修者定向测试、类型、Lint 自检通过；修复候选尚未由其他 AI 独立验收。真实 PostgreSQL、ERPNext 包装条码/批次、Medplum/FHIR、OIDC、浏览器/扫码设备 E2E 和生产均 UNVERIFIED。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 保持，未 merge/push/deploy。",
+  "artifacts": [
+    {
+      "uri": "repo://services/integration/src/domain/dispensing.ts",
+      "integrity_sha256": "8336be739ae320d8f0ff04e00e9d370c27a5de998290c9b7c4e99c7a60e94bd6",
+      "kind": "code",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://services/integration/src/routes/dispensing.ts",
+      "integrity_sha256": "9427da2e8dbb90c8c39255fb66379d16692ebf965510dc32a61c2025ecd2d212",
+      "kind": "code",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://services/integration/src/ports/dispense-verification-repository.ts",
+      "integrity_sha256": "1a9fc7cb6991ecc0c2fb8d6945b88702433c00d6227afdec0288ed50e676221d",
+      "kind": "code",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://services/integration/src/ports/clinical-record-audit-repository.ts",
+      "integrity_sha256": "6718a17987d63a30b37a3a4c09b263ea881c5c40a95970aa369a4de10471127e",
+      "kind": "code",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://services/integration/src/adapters/dispensing/in-memory-dispense-verification-repository.ts",
+      "integrity_sha256": "a8fdffae86f6d6248accf0665ad852725a96dbbbb8db017c6b3457f9503c6b8c",
+      "kind": "code",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://services/integration/src/database/dispense-verification-repository.ts",
+      "integrity_sha256": "22450a40b0108ef3ac659e0203194d784782dee427b80fc38172ff0a842b9516",
+      "kind": "code",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://services/integration/src/database/clinical-record-audit-repository.ts",
+      "integrity_sha256": "dcc5f18a8111d3c8247a9e9e33a8d2ce4952b42975c95221e3af17b4b8af783e",
+      "kind": "code",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/api/clinic-api.ts",
+      "integrity_sha256": "e4e3ad3b548b80762bc828b7e4f8ad4690f334cf89ab7944c1a64ef456850de6",
+      "kind": "code",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/AppPrescriptionPanel.tsx",
+      "integrity_sha256": "39b270a1167f7d1813d422a75f7e902db6459f2ecf486fc30e06e115a57c0d5a",
+      "kind": "code",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://services/integration/src/domain/dispensing.test.ts",
+      "integrity_sha256": "4860b7e8ada380e537fb311c97965810208354fb05decb69a2d2642dce23aa4e",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://services/integration/src/routes/dispensing.test.ts",
+      "integrity_sha256": "669a1c0ab2828a54e42d13d392738db93530fd920ba0f45b26add3a2398e3050",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://services/integration/src/routes/stock-posting.test.ts",
+      "integrity_sha256": "cf845a4fcc625203a1ed093b5e8d906265b41e25f10d9df79dc5db7114e9a582",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://services/integration/src/database/dispense-verification-repository.test.ts",
+      "integrity_sha256": "c47bb5c6dcceef6c9266bb2e5ab3a61c91d3e12bc72ad03fae27b7a9f701795b",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://services/integration/src/database/clinical-record-audit-repository.test.ts",
+      "integrity_sha256": "7db4e5883c3c4c63fa89b62f93a36c00fcc822ab8ee3b7afeaaafbe74ac922a9",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/AppPrescriptionPanel.test.tsx",
+      "integrity_sha256": "2ea3ef3c8355216d5a22ae3ae02f988997f583cea259c33033337eea6b60575e",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "6a4e296530c9d815cce3ec52fd9d34cb23a7b70a434be873db018d70d21f4572",
+      "kind": "contract",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://docs/09-RBAC-PERMISSIONS.md",
+      "integrity_sha256": "ae94a29945c5cee02088454b52082c84321f58c29faa1ec4c73784e896f503f3",
+      "kind": "contract",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://docs/10-AUDIT-SPEC.md",
+      "integrity_sha256": "2dc77b38a65c43483ea25976a01ea20becb2ae51ecd1f0ed970f4d311adb3d48",
+      "kind": "contract",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "BOUND-G1-04B-DISPENSE-SECOND-VERIFICATION-SOLO-MICRO",
+    "BOUND-G1-04B-DISPENSE-BARCODE-SCAN-VERIFICATION-HARD-BLOCK",
+    "BOUND-G1-04B-FEFO-BATCH-EXPIRY-MANDATORY-MATCHING",
+    "BOUND-G1-04B-DISPENSE-VERIFICATION-PRECEDES-STOCK-POSTING",
+    "BOUND-G1-04B-DISPENSE-AUDIT-LOG-TAMPER-RESISTANT"
+  ],
+  "risk_and_fallback": "无扫码签名凭据、歧义、缺映射、FEFO 失败或必需审计失败均停止核验；提交结果不明按原键只读核对。真实包装码源及物理数据库故障注入未验证，不能解除生产门禁。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "其他 AI 对冻结 Candidate/Parent/changed_paths、JSON Schema、自哈希及全部 repo:// 原始字节引用独立复算",
+      "沿 DV-00 至 DV-07 验证扫码错配、伪造凭据、FEFO、权限、审计事务、结果不明与前端反压",
+      "区分软件模拟通过与真实 PostgreSQL、ERPNext、Medplum/FHIR、OIDC、浏览器/扫码设备 UNVERIFIED"
+    ],
+    "blocked_by": [
+      "Independent review pending",
+      "GO_LIVE_WITHHELD",
+      "GL-OBS-5DAY"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-04-B dispensing verification, barcode scanning, and FEFO batch matching implementation"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0292-VR-029201/repair-plan.md",
+      "integrity_sha256": "2dc13f7006e54826906455785fd8803c370a60dc9b503677fb9c158e830667fa",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Repair implementer codex@host; original implementer antigravity@host"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0292-VR-029201/original-work-item.json",
+      "integrity_sha256": "d264581c4257e6e1295378a8ab9b554b2599379c43365de520f4c3d6f82b7967",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Independent repair validation reserved for another AI"
+    },
+    "approval_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Approver project_owner@ai-clinic-os"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "c1718f61dc52104dbf92eaaab902aecb1deb247602a8359a3031a6dcd7e1c71e"
+}

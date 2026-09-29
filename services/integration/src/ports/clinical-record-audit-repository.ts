@@ -9,6 +9,8 @@ export type ClinicalRecordAuditAction =
   | "PRESCRIPTION_PRINT_PREVIEW"
   | "PRESCRIPTION_PRINT"
   | "DISPENSE_VERIFY"
+  | "DISPENSE_VERIFICATION_READ"
+  | "DISPENSE_BARCODE_SCAN"
   | "DISPENSE_STOCK_POST"
   | "DISPENSE_STOCK_RETURN"
   | "DISPENSE_STOCK_CANCEL"
@@ -36,6 +38,8 @@ export interface ClinicalRecordAuditInput {
     | "MedicationRequest"
     | "MedicationDispense";
   resourceId?: string;
+  /** Digest of the immutable structured verification evidence, when supplied. */
+  protectedSnapshotHash?: string;
   idempotencyKey?: string;
   /** HMAC 派生的幂等业务操作标识；同一操作重试共享，终态去重依赖它。 */
   operationId?: string;

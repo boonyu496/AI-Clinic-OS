@@ -1,0 +1,34 @@
+original-task-request.json: raw_sha256=53e425047a132c3c8ec609992df01a62e660a31789758d79a9e2418255ebd6f0 declared_self=2cc8cce0725230f27f7138540f8659bb5adbffa43be8af7ad3451ce80ca5f32c canonical_self=377babeb7fff94ed1c3bc770a427f64836c6aca604af64fec0f33b650f1c0710 schema_errors=18
+  ['consumer']: 'dispense-pharmacy' is not one of ['orchestrator', 'requirements-governance', 'clinical-domain-data', 'clinical-safety', 'integration', 'api-workflow', 'doctor-workspace', 'ai-copilot', 'iam-audit', 'verification-release', 'identity-governance', 'dispense-financial-reconciliation', 'agent-runtime-assurance']
+  ['evidence', 1, 'kind']: 'approval' is not one of ['spec', 'code', 'contract', 'test', 'audit', 'secure_data_reference', 'decision', 'external_receipt', 'approval_receipt', 'runtime_ticket']
+  ['expected_outputs', 0]: {'name': 'dispense_verification_records', 'description': '调剂发药二次核对记录、扫码核验记录与发药核验证凭'} is not of type 'string'
+  ['expected_outputs', 1]: {'name': 'fefo_matched_allocation_records', 'description': '遵循 FEFO 规则的批次分配明细与过期/隔离阻断日志'} is not of type 'string'
+  ['fallback']: {'safe_default': 'STOP_NO_WRITE', 'strategy': 'FAIL_CLOSED_ON_AMBIGUITY'} is not of type 'string'
+  ['inputs', 0]: Additional properties are not allowed ('description', 'name' were unexpected)
+  ['inputs', 0]: 'kind' is a required property
+  ['inputs', 0]: 'uri' is a required property
+  ['inputs', 0]: 'integrity_sha256' is a required property
+  ['inputs', 0]: 'classification' is a required property
+  ['inputs', 1]: Additional properties are not allowed ('description', 'name' were unexpected)
+  ['inputs', 1]: 'kind' is a required property
+  ['inputs', 1]: 'uri' is a required property
+  ['inputs', 1]: 'integrity_sha256' is a required property
+  ['inputs', 1]: 'classification' is a required property
+  []: 'allowed_paths' is a required property
+  []: 'forbidden_actions' is a required property
+  []: 'acceptance_criteria' is a required property
+original-work-item.json: raw_sha256=d264581c4257e6e1295378a8ab9b554b2599379c43365de520f4c3d6f82b7967 declared_self=d36b4e16421153328d8bf20ab84a0d95a1b2199a07559d447c5b5def9e34e477 canonical_self=c0fdaea4f19c1f86b6d26f6d2e0ca8f6a935c2e06adf1b8533f109237fbf41b5 schema_errors=0
+original-agent-output.json: raw_sha256=326da68617ef579befc76eae7aa5b33a70fbffea5d02adfbebbaff00698db4c8 declared_self=137a6b5aeec66517bc7bb9ab58d8cdb7d3ddcf7cf8b8d93c83bedbb848166424 canonical_self=ec4d8e43bf083cce77320facf6b9cf33d334c98d25ce9229efd23502cbd75a82 schema_errors=9
+  ['evidence', 0, 'kind']: 'document' is not one of ['spec', 'code', 'contract', 'test', 'audit', 'secure_data_reference', 'decision', 'external_receipt', 'approval_receipt', 'runtime_ticket']
+  ['evidence', 1, 'kind']: 'document' is not one of ['spec', 'code', 'contract', 'test', 'audit', 'secure_data_reference', 'decision', 'external_receipt', 'approval_receipt', 'runtime_ticket']
+  ['evidence', 2, 'kind']: 'document' is not one of ['spec', 'code', 'contract', 'test', 'audit', 'secure_data_reference', 'decision', 'external_receipt', 'approval_receipt', 'runtime_ticket']
+  ['evidence', 3, 'kind']: 'document' is not one of ['spec', 'code', 'contract', 'test', 'audit', 'secure_data_reference', 'decision', 'external_receipt', 'approval_receipt', 'runtime_ticket']
+  ['producer']: 'dispense-pharmacy' is not one of ['orchestrator', 'requirements-governance', 'clinical-domain-data', 'clinical-safety', 'integration', 'api-workflow', 'doctor-workspace', 'ai-copilot', 'iam-audit', 'verification-release', 'identity-governance', 'dispense-financial-reconciliation', 'agent-runtime-assurance']
+  ['segregation_attestation', 'implementation_principal_ref']: 'integrity_sha256' is a required property
+  ['segregation_attestation', 'separation_status']: 'VERIFIED_SEPARATE_ACTORS' is not one of ['NOT_RUNTIME_VERIFIED', 'RUNTIME_VERIFIED_SEPARATE', 'CONFLICT_BLOCKED']
+  ['segregation_attestation', 'validation_principal_ref']: 'integrity_sha256' is a required property
+  []: Additional properties are not allowed ('status' was unexpected)
+original-code/dispensing.domain.ts: raw_sha256=62db39eafb9d6b61f7eb2974f943e104338521fc834c9e8c7895fe0e20709283
+original-code/dispensing.routes.ts: raw_sha256=37c09e60078c66155163c7afc8c05db09a1a2185465a94ae576d6542e03c014e
+original-code/AppPrescriptionPanel.tsx: raw_sha256=cd17a46cd2f749374c61b23d91b1e315be9740b6709f01ac14fc93200acb2e51
+EXIT_CODE=0
