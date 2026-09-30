@@ -58,7 +58,7 @@
 - Provider 无关结果固定为 provider/model/version、语言及有序片段；每段保留毫秒时间戳、原文、`0..1` 置信度和显式 uncertainty（`NONE`、`LOW_CONFIDENCE`、`UNRECOGNIZED`、`AMBIGUOUS`）。供应商特有字段不得越过 seam。
 - 验证 adapter 将输入和 Provider 结果视为不可信数据；空白文本、非法/越界置信度、负数/反向/重叠/乱序/超出音频时长的时间戳或非法 uncertainty 均返回 `ASR_INVALID_RESPONSE`，不得自动补全。
 - 稳定失败只暴露 `ASR_UNAVAILABLE`、`ASR_TIMEOUT`、`ASR_INVALID_RESPONSE` 或 `ASR_REJECTED`，统一要求调用方继续 `MANUAL_WORKFLOW`，不得回显 Provider 原始错误或敏感内容。
-- 讯飞 LFASR v2：鉴权查询参数名按官方示例使用 `appId`；upload 音频体为 `application/octet-stream`。`duration` 传毫秒。浏览器麦克风采集先转成 16kHz/16bit/单声道 WAV 再上传。句子时间戳按官方文档为毫秒，不得再乘 10 帧。转写时长优先读 WAV 头。医生文案使用「语音转写」，不暴露「批量/LFASR」实现名。
+- 讯飞 LFASR v2：鉴权查询参数名按官方示例只使用 `appId`；不得添加未证实的 `appid` 别名。upload 音频体为 `application/octet-stream`。`duration` 传毫秒。浏览器麦克风采集先转成 16kHz/16bit/单声道 WAV 再上传。句子时间戳按官方文档为毫秒，不得再乘 10 帧。转写时长优先读 WAV 头。上游业务错误只保留经过校验的数字错误码，不记录原始 `descInfo`。医生文案使用「语音转写」，不暴露「批量/LFASR」实现名。
 - 当前生产默认仅有 `RuntimeLockedAsrBatchTranscriptionProvider`，始终 fail-closed 且不发起网络调用；预览站在已保管并分配 `ASR_TRANSCRIPTION` 时走讯飞适配器。`SyntheticFakeAsrBatchTranscriptionProvider` 仅用于合成契约测试。
 
 ## ACI-0119 手工说话人标注、修订与 working-layer 病历草稿

@@ -125,6 +125,8 @@ describe("Iflytek LFASR batch transcription", () => {
     expect(urls[0]).toContain("raasr.xfyun.cn");
     expect(urls[0]).toContain("/v2/api/upload");
     expect(urls[0]).toContain("appId=");
+    expect(new URL(urls[0]!).searchParams.has("appid")).toBe(false);
+    expect(new URL(urls[1]!).searchParams.has("appid")).toBe(false);
     expect(urls[0]).toContain("standardWav=1");
     expect(urls[0]).toContain("duration=4000");
     expect(urls[0]).toContain(`signa=${encodeURIComponent(expectedSigna)}`);
@@ -234,7 +236,7 @@ describe("Iflytek LFASR batch transcription", () => {
       ok: true,
       json: async () => ({
         code: "26601",
-        descInfo: "no appId info",
+        descInfo: "no appId info; key-26601-secret",
       }),
     });
     const provider = new IflytekLfasrBatchTranscriptionProvider({
@@ -250,10 +252,22 @@ describe("Iflytek LFASR batch transcription", () => {
         fileName: "test.wav",
       }),
     });
-    await expect(provider.transcribeBatch(input)).rejects.toMatchObject({
+    let failure: unknown;
+    try {
+      await provider.transcribeBatch(input);
+    } catch (error) {
+      failure = error;
+    }
+    expect(failure).toMatchObject({
       code: "ASR_REJECTED",
-      cause: { code: "26601", descInfo: "no appId info" },
+      cause: { code: "26601" },
     });
+    expect((failure as AsrBatchTranscriptionError).cause).not.toHaveProperty(
+      "descInfo",
+    );
+    expect(String((failure as AsrBatchTranscriptionError).cause)).not.toContain(
+      "key-26601-secret",
+    );
   });
 
   it("captures cloud iFlytek 26610 appId illegal and preserves structured cause", async () => {
@@ -279,7 +293,67 @@ describe("Iflytek LFASR batch transcription", () => {
     });
     await expect(provider.transcribeBatch(input)).rejects.toMatchObject({
       code: "ASR_REJECTED",
-      cause: { code: "26610", descInfo: "appId illegal" },
+      cause: { code: "26610" },
+    });
+  });
+
+  it("retains a numeric provider code on an HTTP 400 response without exposing its description", async () => {
+    const fetchImplementation = vi.fn().mockResolvedValueOnce({
+      ok: false,
+      status: 400,
+      json: async () => ({
+        code: "26601",
+        descInfo: "secret-in-upstream-body",
+      }),
+    });
+    const provider = new IflytekLfasrBatchTranscriptionProvider({
+      credentials: {
+        vendor: "IFLYTEK",
+        appId: "valid-app-1",
+        apiKey: "valid-key-1",
+        apiSecret: "",
+      },
+      fetchImplementation: fetchImplementation as unknown as typeof fetch,
+      loadAudio: async () => ({
+        bytes: new Uint8Array([1, 2, 3, 4]),
+        fileName: "test.wav",
+      }),
+    });
+    let failure: unknown;
+    try {
+      await provider.transcribeBatch(input);
+    } catch (error) {
+      failure = error;
+    }
+    expect(failure).toMatchObject({
+      code: "ASR_REJECTED",
+      cause: { code: "26601" },
+    });
+    expect((failure as AsrBatchTranscriptionError).cause).not.toHaveProperty(
+      "descInfo",
+    );
+  });
+
+  it("rejects a malformed upstream code instead of including it in an error", async () => {
+    const fetchImplementation = vi.fn().mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ code: "secret-in-code" }),
+    });
+    const provider = new IflytekLfasrBatchTranscriptionProvider({
+      credentials: {
+        vendor: "IFLYTEK",
+        appId: "valid-app-1",
+        apiKey: "valid-key-1",
+        apiSecret: "",
+      },
+      fetchImplementation: fetchImplementation as unknown as typeof fetch,
+      loadAudio: async () => ({
+        bytes: new Uint8Array([1, 2, 3, 4]),
+        fileName: "test.wav",
+      }),
+    });
+    await expect(provider.transcribeBatch(input)).rejects.toMatchObject({
+      code: "ASR_INVALID_RESPONSE",
     });
   });
 

@@ -38,7 +38,6 @@ export interface IflytekLfasrBatchTranscriptionProviderOptions {
 
 interface LfasrApiResponse {
   code?: string;
-  descInfo?: string;
   content?: {
     orderId?: string;
     orderResult?: string;
@@ -258,8 +257,6 @@ export class IflytekLfasrBatchTranscriptionProvider implements AsrBatchTranscrip
       ts,
       signa,
     });
-    // 兼容部分网关对全小写 appid 的解析要求
-    params.set("appid", rawAppId);
     return params;
   }
 
@@ -361,28 +358,39 @@ export class IflytekLfasrBatchTranscriptionProvider implements AsrBatchTranscrip
       }
       throw new AsrBatchTranscriptionError("ASR_UNAVAILABLE", true);
     }
+    let payload: unknown;
+    try {
+      payload = await response.json();
+    } catch {
+      throw new AsrBatchTranscriptionError(
+        response.ok
+          ? "ASR_INVALID_RESPONSE"
+          : response.status >= 500
+            ? "ASR_UNAVAILABLE"
+            : "ASR_REJECTED",
+        !response.ok && response.status >= 500,
+      );
+    }
+    if (!payload || typeof payload !== "object") {
+      throw new AsrBatchTranscriptionError("ASR_INVALID_RESPONSE", false);
+    }
+    const parsed = payload as LfasrApiResponse;
+    if (typeof parsed.code !== "string" || !/^\d{5,6}$/u.test(parsed.code)) {
+      throw new AsrBatchTranscriptionError("ASR_INVALID_RESPONSE", false);
+    }
+    if (parsed.code !== "000000") {
+      throw new AsrBatchTranscriptionError("ASR_REJECTED", false, {
+        cause: Object.assign(new Error("iflytek-rejected"), {
+          code: parsed.code,
+        }),
+      });
+    }
     if (!response.ok) {
       throw new AsrBatchTranscriptionError(
         response.status >= 500 ? "ASR_UNAVAILABLE" : "ASR_REJECTED",
         response.status >= 500,
       );
     }
-    let payload: LfasrApiResponse;
-    try {
-      payload = (await response.json()) as LfasrApiResponse;
-    } catch {
-      throw new AsrBatchTranscriptionError("ASR_INVALID_RESPONSE", false);
-    }
-    if (payload.code && payload.code !== "000000") {
-      const codeStr = String(payload.code);
-      const descInfo = payload.descInfo ? String(payload.descInfo) : undefined;
-      throw new AsrBatchTranscriptionError("ASR_REJECTED", false, {
-        cause: Object.assign(new Error(`iflytek-rejected-${codeStr}`), {
-          code: codeStr,
-          ...(descInfo ? { descInfo } : {}),
-        }),
-      });
-    }
-    return payload;
+    return parsed;
   }
 }
