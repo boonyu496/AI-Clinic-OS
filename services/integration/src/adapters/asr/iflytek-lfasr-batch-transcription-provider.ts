@@ -233,27 +233,51 @@ export class IflytekLfasrBatchTranscriptionProvider implements AsrBatchTranscrip
   }
 
   private authQuery(): URLSearchParams {
+    const rawAppId = this.options.credentials?.appId?.trim();
+    if (!rawAppId) {
+      throw new AsrBatchTranscriptionError("ASR_REJECTED", false, {
+        cause: Object.assign(new Error("iflytek-appid-missing"), {
+          code: "26601",
+          descInfo: "no appId info",
+        }),
+      });
+    }
+    const secret = iflytekSignaSecret(this.options.credentials)?.trim();
+    if (!secret) {
+      throw new AsrBatchTranscriptionError("ASR_REJECTED", false, {
+        cause: Object.assign(new Error("iflytek-secret-missing"), {
+          code: "26601",
+          descInfo: "no secret info",
+        }),
+      });
+    }
     const ts = String(this.nowSeconds());
-    const signa = createIflytekLfasrSigna(
-      this.options.credentials.appId,
-      iflytekSignaSecret(this.options.credentials),
-      ts,
-    );
-    return new URLSearchParams({
-      appId: this.options.credentials.appId,
+    const signa = createIflytekLfasrSigna(rawAppId, secret, ts);
+    const params = new URLSearchParams({
+      appId: rawAppId,
       ts,
       signa,
     });
+    // 兼容部分网关对全小写 appid 的解析要求
+    params.set("appid", rawAppId);
+    return params;
   }
 
   private async upload(
     input: AsrBatchTranscriptionInput,
     audio: IflytekAudioBytes,
   ): Promise<string> {
+    if (!audio.bytes || audio.bytes.byteLength === 0) {
+      throw new AsrBatchTranscriptionError("ASR_INVALID_RESPONSE", false, {
+        cause: Object.assign(new Error("iflytek-empty-audio"), {
+          code: "empty-audio-bytes",
+        }),
+      });
+    }
     const query = this.authQuery();
     query.set("fileName", audio.fileName);
     query.set("fileSize", String(audio.bytes.byteLength));
-    query.set("duration", String(Math.max(1, input.durationMs)));
+    query.set("duration", String(Math.max(1, Math.round(input.durationMs))));
     query.set("language", "cn");
     query.set("pd", IFLYTEK_LFASR_MEDICAL_DOMAIN);
     if (audio.fileName.toLowerCase().endsWith(".wav")) {
@@ -304,7 +328,11 @@ export class IflytekLfasrBatchTranscriptionProvider implements AsrBatchTranscrip
         throw new AsrBatchTranscriptionError("ASR_INVALID_RESPONSE", false);
       }
       if (status === -1) {
-        throw new AsrBatchTranscriptionError("ASR_REJECTED", false);
+        throw new AsrBatchTranscriptionError("ASR_REJECTED", false, {
+          cause: Object.assign(new Error("iflytek-aborted"), {
+            code: "status:-1",
+          }),
+        });
       }
     }
     throw new AsrBatchTranscriptionError("ASR_TIMEOUT", true);
@@ -346,9 +374,12 @@ export class IflytekLfasrBatchTranscriptionProvider implements AsrBatchTranscrip
       throw new AsrBatchTranscriptionError("ASR_INVALID_RESPONSE", false);
     }
     if (payload.code && payload.code !== "000000") {
+      const codeStr = String(payload.code);
+      const descInfo = payload.descInfo ? String(payload.descInfo) : undefined;
       throw new AsrBatchTranscriptionError("ASR_REJECTED", false, {
-        cause: Object.assign(new Error("iflytek-rejected"), {
-          code: String(payload.code),
+        cause: Object.assign(new Error(`iflytek-rejected-${codeStr}`), {
+          code: codeStr,
+          ...(descInfo ? { descInfo } : {}),
         }),
       });
     }

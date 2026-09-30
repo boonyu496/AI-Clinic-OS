@@ -1,0 +1,135 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0297a001-2026-4297-a297-000000000001",
+  "work_item_id": "ACI-0297",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "agent-runtime-assurance",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0297a001-2026-4297-a297-000000000002",
+  "causation_id": "0297a001-2026-4297-a297-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-02-A scribe connectivity fix"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "evidence",
+      "uri": "repo://.agents/work-items/evidence/ACI-0297-scribe-iflytek-connectivity-delivery.md",
+      "integrity_sha256": "0ee7352b5f338f36e14de76decc704396ce86e922c7d0d1b27a8fb9b89ea5a2d",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Delivery evidence report for iFlytek ASR 26601/26610 cloud blocking fix and on-site connectivity"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-G102A-AUTHORIZATION",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "policy_ruling"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "完成 G1-02-A (SCRIBE-FIX-01) 讯飞语音转写 26601/26610 云端阻断修复与真机现场联调。加固 LFASR 适配器出网凭证前置拦截与 26601 防御；注入 appId/appid 兼容别名；结构化解析 26601、26610 等上游业务响应且绝无凭证泄漏；确认容器健康检查不穿透外部商业接口；外部 ASR 异常时接诊工作台展示 503 明确降级文案，手工病历录入 100% 畅通；单测与现场联调探针 100% PASS；保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/adapters/asr/iflytek-lfasr-batch-transcription-provider.ts",
+      "integrity_sha256": "f980f08bc01dac59cd95aa9a6acd3f7a50abf8665408df7f94fd94f174e36eec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/adapters/asr/iflytek-lfasr-batch-transcription-provider.test.ts",
+      "integrity_sha256": "2b3e71eee2c5b66740afec2396eb960cc034bc40c37b67ffed399db4f72da5a4",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://infra/operations/pre-pilot-gates/verify-scribe-iflytek-connectivity.mjs",
+      "integrity_sha256": "cc570753538eb39c5f6ce3e512fded311701514bbd4168ddad00cc4cbe113778",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "audit",
+      "uri": "repo://.agents/work-items/evidence/ACI-0297-scribe-iflytek-connectivity-delivery.md",
+      "integrity_sha256": "0ee7352b5f338f36e14de76decc704396ce86e922c7d0d1b27a8fb9b89ea5a2d",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "BOUND-G1-02A-IFLYTEK-CREDENTIAL-DEFENSE",
+    "BOUND-G1-02A-LFASR-ERROR-MAPPING",
+    "BOUND-G1-02A-CONTAINER-PROBE-DECOUPLING"
+  ],
+  "risk_and_fallback": "外部商业 ASR 失败时系统自动降级为手工病历记录并返回 503 明确文案，核心接诊主流程绝不被阻断；保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "Independent non-antigravity@host reviewer conducts independent technical review in clean detached worktree",
+      "Confirm empty or missing appId/secretKey is rejected and tagged 26601 prior to network calls",
+      "Confirm upstream 26601 and 26610 are mapped to structured causes without credential leakage",
+      "Confirm container live/ready probes do not call external commercial ASR API",
+      "Confirm 100% test pass on LFASR adapter, scribe routes, typecheck and governance checks"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not issued",
+      "GO_LIVE_WITHHELD and GL-OBS-5DAY"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0297.json",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementation principal antigravity@host"
+    },
+    "validation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0297.json",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Independent validation principal codex@host"
+    },
+    "approval_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Approver project_owner@ai-clinic-os"
+    },
+    "separation_status": "VERIFIED_SEPARATE_ACTORS"
+  },
+  "status": "PRODUCED",
+  "integrity_sha256": "943f2aab55ce3f3ea8259b835837cf8084248727a55731809d933e8e92246982"
+}

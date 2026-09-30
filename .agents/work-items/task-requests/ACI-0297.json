@@ -1,0 +1,84 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0297a001-2026-4297-a297-000000000001",
+  "work_item_id": "ACI-0297",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "agent-runtime-assurance",
+  "correlation_id": "0297a001-2026-4297-a297-000000000002",
+  "causation_id": "0297a001-2026-4297-a297-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 policy ruling authorizing full system G1 work items"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner policy ruling authorizing G1 full system rehearsal work items"
+    },
+    {
+      "kind": "approval",
+      "uri": "repo://.agents/work-items/approvals/ACI-0296-owner-final-acceptance.json",
+      "integrity_sha256": "7610df6b5a56c892aade7f30790b86b782d3fa4d11bab546e02760c81c11277d",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner final acceptance of G1-01-C PLAT-NET-01"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0297-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review"
+        ]
+      }
+    ]
+  },
+  "assigned_agent": {
+    "agent_id": "agent-runtime-assurance",
+    "display_name": "Agent Runtime Assurance"
+  },
+  "implementation_agent": {
+    "agent_id": "antigravity@host",
+    "display_name": "Antigravity on Host"
+  },
+  "task_description": {
+    "summary": "实施 G1-02-A（SCRIBE-FIX-01）：讯飞语音转写 26601/26610 云端阻断修复与真机现场联调。解决 CONF-04 冲突，排查并修复云端调用讯飞转写报 26601 鉴权及容器探测 26610 问题；加固 iflytek-lfasr-batch-transcription-provider 签名计算与鉴权传参，增加前置凭证与参数防御性校验；细化 26601/26610/26604/26608 等业务错误码结构化解析；确保容器健康探针与外部付费商业接口解耦，异常时安全降级为手工病历并返回 503 明确文案；完善单元测试套件并在 infra/operations 固化真机现场联调验证工具，覆盖账本 SCOPE-SCRIBE-02。",
+    "target_release": "v0.2.0-alpha",
+    "priority": "P0",
+    "prerequisites": [
+      "G1-01-A 平台管理员账号初始化、OIDC/MFA 与真实凭据托管实机装配已验收"
+    ],
+    "deliverables": [
+      "services/integration/src/adapters/asr/iflytek-lfasr-batch-transcription-provider.ts 鉴权与错误码加固",
+      "services/integration/src/adapters/asr/iflytek-lfasr-batch-transcription-provider.test.ts 错误分支测试覆盖",
+      "infra/operations/pre-pilot-gates/verify-scribe-iflytek-connectivity.mjs 真机现场联调验证工具",
+      "交付说明与自检证据"
+    ]
+  },
+  "integrity_sha256": "07252950d25e876ba43c7be3a6e293506560644054a3233dd1d5ffa6eb88a073"
+}

@@ -183,4 +183,165 @@ describe("Iflytek LFASR batch transcription", () => {
       AsrBatchTranscriptionError,
     );
   });
+
+  it("intercepts empty or missing credentials before outbound request and tags 26601", async () => {
+    const fetchImplementation = vi.fn();
+    const providerMissingAppId = new IflytekLfasrBatchTranscriptionProvider({
+      credentials: {
+        vendor: "IFLYTEK",
+        appId: "   ",
+        apiKey: "valid-key-1234",
+        apiSecret: "",
+      },
+      fetchImplementation: fetchImplementation as unknown as typeof fetch,
+      loadAudio: async () => ({
+        bytes: new Uint8Array([1, 2, 3, 4]),
+        fileName: "test.wav",
+      }),
+    });
+    await expect(
+      providerMissingAppId.transcribeBatch(input),
+    ).rejects.toMatchObject({
+      code: "ASR_REJECTED",
+      cause: { code: "26601", descInfo: "no appId info" },
+    });
+    expect(fetchImplementation).not.toHaveBeenCalled();
+
+    const providerMissingSecret = new IflytekLfasrBatchTranscriptionProvider({
+      credentials: {
+        vendor: "IFLYTEK",
+        appId: "valid-app-1234",
+        apiKey: "   ",
+        apiSecret: "",
+      },
+      fetchImplementation: fetchImplementation as unknown as typeof fetch,
+      loadAudio: async () => ({
+        bytes: new Uint8Array([1, 2, 3, 4]),
+        fileName: "test.wav",
+      }),
+    });
+    await expect(
+      providerMissingSecret.transcribeBatch(input),
+    ).rejects.toMatchObject({
+      code: "ASR_REJECTED",
+      cause: { code: "26601", descInfo: "no secret info" },
+    });
+    expect(fetchImplementation).not.toHaveBeenCalled();
+  });
+
+  it("captures cloud iFlytek 26601 error and preserves cause code without leaking credentials", async () => {
+    const fetchImplementation = vi.fn().mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        code: "26601",
+        descInfo: "no appId info",
+      }),
+    });
+    const provider = new IflytekLfasrBatchTranscriptionProvider({
+      credentials: {
+        vendor: "IFLYTEK",
+        appId: "app-26601-test",
+        apiKey: "key-26601-secret",
+        apiSecret: "",
+      },
+      fetchImplementation: fetchImplementation as unknown as typeof fetch,
+      loadAudio: async () => ({
+        bytes: new Uint8Array([1, 2, 3, 4]),
+        fileName: "test.wav",
+      }),
+    });
+    await expect(provider.transcribeBatch(input)).rejects.toMatchObject({
+      code: "ASR_REJECTED",
+      cause: { code: "26601", descInfo: "no appId info" },
+    });
+  });
+
+  it("captures cloud iFlytek 26610 appId illegal and preserves structured cause", async () => {
+    const fetchImplementation = vi.fn().mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        code: "26610",
+        descInfo: "appId illegal",
+      }),
+    });
+    const provider = new IflytekLfasrBatchTranscriptionProvider({
+      credentials: {
+        vendor: "IFLYTEK",
+        appId: "illegal-app-id",
+        apiKey: "mismatched-key",
+        apiSecret: "",
+      },
+      fetchImplementation: fetchImplementation as unknown as typeof fetch,
+      loadAudio: async () => ({
+        bytes: new Uint8Array([1, 2, 3, 4]),
+        fileName: "test.wav",
+      }),
+    });
+    await expect(provider.transcribeBatch(input)).rejects.toMatchObject({
+      code: "ASR_REJECTED",
+      cause: { code: "26610", descInfo: "appId illegal" },
+    });
+  });
+
+  it("rejects empty audio bytes before upload", async () => {
+    const fetchImplementation = vi.fn();
+    const provider = new IflytekLfasrBatchTranscriptionProvider({
+      credentials: {
+        vendor: "IFLYTEK",
+        appId: "valid-app-1",
+        apiKey: "valid-key-1",
+        apiSecret: "",
+      },
+      fetchImplementation: fetchImplementation as unknown as typeof fetch,
+      loadAudio: async () => ({
+        bytes: new Uint8Array([]),
+        fileName: "empty.wav",
+      }),
+    });
+    await expect(provider.transcribeBatch(input)).rejects.toMatchObject({
+      code: "ASR_UNAVAILABLE",
+    });
+    expect(fetchImplementation).not.toHaveBeenCalled();
+  });
+
+  it("handles status -1 and failType in pollResult cleanly", async () => {
+    const fetchWithStatusNegative1 = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          code: "000000",
+          content: { orderId: "order-aborted-1" },
+        }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          code: "000000",
+          content: {
+            orderId: "order-aborted-1",
+            orderInfo: { status: -1 },
+          },
+        }),
+      });
+
+    const providerAborted = new IflytekLfasrBatchTranscriptionProvider({
+      credentials: {
+        vendor: "IFLYTEK",
+        appId: "valid-app-1",
+        apiKey: "valid-key-1",
+        apiSecret: "",
+      },
+      fetchImplementation: fetchWithStatusNegative1 as unknown as typeof fetch,
+      loadAudio: async () => ({
+        bytes: new Uint8Array([1, 2, 3, 4]),
+        fileName: "test.wav",
+      }),
+      sleep: async () => undefined,
+    });
+    await expect(providerAborted.transcribeBatch(input)).rejects.toMatchObject({
+      code: "ASR_REJECTED",
+      cause: { code: "status:-1" },
+    });
+  });
 });

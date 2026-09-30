@@ -1,0 +1,64 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0297",
+  "title": "SCRIBE-FIX-01 / G1-02-A 讯飞语音转写 26601/26610 云端阻断修复与真机现场联调",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "agent-runtime-assurance",
+  "objective": "实施 G1-02-A（SCRIBE-FIX-01）：讯飞语音转写 26601/26610 云端阻断修复与真机现场联调。解决 CONF-04 冲突，排查并修复云端调用讯飞转写报 26601 鉴权及容器探测 26610 问题；加固 iflytek-lfasr-batch-transcription-provider 签名计算与鉴权传参，增加前置凭证与参数防御性校验；细化 26601/26610/26604/26608 等业务错误码结构化解析；确保容器健康探针与外部付费商业接口解耦，异常时安全降级为手工病历并返回 503 明确文案；完善单元测试套件并在 infra/operations 固化真机现场联调验证工具，覆盖账本条目 SCOPE-SCRIBE-02。",
+  "non_goals": [
+    "不连接真实患者数据（PHI）",
+    "不修改移动端 H5 扫码采音页面（G1-02-B 范围）",
+    "不向 Git 仓库提交任何真实讯飞 AppID、APIKey 或 APISecret",
+    "不直接解除 GO_LIVE_WITHHELD 或 GL-OBS-5DAY",
+    "实施者严禁自我最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "services/integration/src/adapters/asr/**",
+    "services/integration/src/application/clinical-scribe*",
+    "infra/operations/pre-pilot-gates/verify-scribe*"
+  ],
+  "forbidden_actions": [
+    "禁止在代码、工单或测试中硬编码真实患者隐私信息（PHI）",
+    "禁止在代码或测试中硬编码或提交真实讯飞应用密钥凭据",
+    "禁止将外部云端商业 API 探活穿透为容器核心健康状态检查",
+    "禁止实施者自我最终验收",
+    "禁止解除 GO_LIVE_WITHHELD 或启用生产流量"
+  ],
+  "acceptance_criteria": [
+    "讯飞 LFASR 适配器签名与传参严格遵循规范，凭证或参数不合法时前置防御拦截",
+    "结构化区分捕获 26601、26610 等业务错误码，错误信息中绝无敏感密钥或明文泄露",
+    "容器健康检查探针与外部付费商业接口彻底解耦，消除容器探测 26610 致命阻断",
+    "外部转写异常时接诊工作台展示 503 明确友好降级文案，手工病历录入 100% 保持畅通",
+    "单元测试套件全面覆盖 26601、26610 等异常分支与毫秒时间戳解析，通过全套治理四检",
+    "保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0297.json",
+    "integrity_sha256": "a3a98a6c49559ebdcec04825138c6a8f6b6385587b38d114a403bc4c8ab29792"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+  },
+  "integrity_sha256": "11a147f739546446abaa0d1361427bc7b3bcc4a9460a13a53ffb373909417340",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0297.json",
+    "integrity_sha256": "4140da60b4db8322773e131f5acef77ec10359266928087eb6fcad267eaf8673"
+  }
+}

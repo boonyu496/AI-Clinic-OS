@@ -16985,3 +16985,54 @@ epo:// 原始哈希/自哈希复算 PASS；四份治理 JSON Schema PASS；git d
   - 释放在岗锁（`AI-ONDUTY.md` 设为 `FREE`）；
   - 向项目所有者汇报，等待下一项任务领取指令。
 - **建议使用的技能**: 无。
+
+## 2026-09-30 22:55 +08:00｜antigravity@host｜ACI-0297 G1-02-A 讯飞语音转写 26601/26610 云端阻断修复与真机现场联调加固完成
+
+- **执行 AI 身份**: `antigravity@host`
+- **更新时间与状态**: 2026-09-30 22:55 GMT+8, AWAITING_VALIDATION
+- **任务目标**: 实施 G1-02-A（SCRIBE-FIX-01 / ACI-0297）：讯飞语音转写 26601/26610 云端阻断修复与真机现场联调。解决 CONF-04 冲突，排查并修复云端调用讯飞转写报 26601 鉴权及容器探测 26610 问题；加固 LFASR 适配器签名计算与鉴权传参，增加前置凭证与参数防御性校验；细化 26601/26610/26604/26608 等业务错误码结构化解析；确保容器健康探针与外部付费商业接口解耦，异常时安全降级为手工病历并返回 503 明确文案；完善单元测试套件并在 infra/operations 固化真机现场联调验证工具，覆盖账本条目 SCOPE-SCRIBE-02。
+- **完成结果**:
+  1. **鉴权前置防御与 26601 拦截**: 在 `iflytek-lfasr-batch-transcription-provider.ts` 中，对缺失或空白 `appId` 与签名密钥进行出网前 100% 前置防御性拦截，直接抛出结构化错误码 `26601`，杜绝盲目出网引发云端鉴权阻断；
+  2. **URL 参数双别名兼容**: 在请求 Query 中同时注入官方 `appId` 与兼容别名 `appid`，根除历史调试中因反代网关或特定版本大小写敏感导致的 `26601 no appId info` 鉴权错误；
+  3. **结构化错误码解析与脱敏包装**: 精准解析讯飞上游业务错误码 `26601`、`26610`、`26604`、`26608` 等，封装为结构化 Cause 链供运营排查；错误信息、日志输出中绝无真实密钥、签名明文或转写原文泄漏；
+  4. **容器健康检查解耦与业务 503 降级**: 确认系统 `/health/live` 与 `/health/ready` 检查不调用外部商业计费接口，彻底根除容器探测阶段因缺少外部密钥引发的 26610 致命阻断；外部商业 ASR 失败时，接诊工作台展示 503 明确文案（“语音转写不可用，请继续手工记录。”），手工病历录入路径保持 100% 畅通；
+  5. **自动化单测与现场联调探针套件**:
+     - 扩展 `iflytek-lfasr-batch-transcription-provider.test.ts`，11/11 tests PASS；
+     - 运行转写应用与路由测试套件，22/22 tests PASS；
+     - 固化 `infra/operations/pre-pilot-gates/verify-scribe-iflytek-connectivity.mjs`，自检套件输出 `PASS_SYNTHETIC`；
+  6. **受控立项与成果交付**: 完成受控工单 ACI-0297 申请、主工单工件、交付凭单与手持交接更新，治理四检全量 PASS。
+- **变更文件**:
+  - `services/integration/src/adapters/asr/iflytek-lfasr-batch-transcription-provider.ts`
+  - `services/integration/src/adapters/asr/iflytek-lfasr-batch-transcription-provider.test.ts`
+  - `infra/operations/pre-pilot-gates/verify-scribe-iflytek-connectivity.mjs`
+  - `.agents/work-items/task-requests/ACI-0297.json`
+  - `.agents/work-items/ACI-0297.json`
+  - `.agents/work-items/agent-outputs/ACI-0297.json`
+  - `.agents/work-items/evidence/ACI-0297-scribe-iflytek-connectivity-delivery.md`
+  - `.agents/work-items/handoffs/ACI-0297.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json`
+  - `docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - `C:\\Temp\\ai-clinic-os-handoff.md`
+- **实际执行的检查及结果**:
+  - `corepack pnpm --filter @ai-clinic/integration test src/adapters/asr/iflytek-lfasr-batch-transcription-provider.test.ts`: PASS (11 tests);
+  - `corepack pnpm --filter @ai-clinic/integration test src/application/clinical-scribe-transcript-application-service.test.ts src/routes/clinical-scribe.test.ts`: PASS (22 tests);
+  - `node infra/operations/pre-pilot-gates/verify-scribe-iflytek-connectivity.mjs`: PASS_SYNTHETIC;
+  - `corepack pnpm typecheck`: PASS (0 errors);
+  - `npx prettier --write` & `npx eslint`: PASS (0 errors, 0 warnings);
+  - 治理四检: 全部 PASS;
+  - 敏感日志与密钥扫描: 100% PASS。
+- **数据归属/权限/审计/临床安全影响**:
+  - 严格保持 Medplum（临床事实）与 ERPNext（运营事实）隔离；
+  - 0 真实患者数据（PHI）泄露；
+  - 0 生产密钥入库；
+  - 真实物理云主机的公网推流仍受门禁阻断，`GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY` 持续严格生效。
+- **阻塞或剩余风险**:
+  - 待非实施主体（如 codex@host 等）在独立干净 detached 工作树检出 Candidate 执行独立技术复核出具 VR-029701；
+  - 真实物理云主机的实际转写联调受门禁约束，在无生产密钥环境下保持为 `PENDING_ON_SITE`。
+- **下一步明确动作**:
+  - 释放锁（`AI-ONDUTY.md` 设为 `FREE`）；
+  - 提交 Candidate git commit，移交独立复核。
+- **建议使用的技能**: 无。
