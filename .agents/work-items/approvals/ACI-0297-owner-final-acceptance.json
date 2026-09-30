@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-029701",
+  "work_item_id": "ACI-0297",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-01T00:54:00.000Z",
+  "authorization_source": "Direct owner instruction: 授权签收，并准备下一项任务。",
+  "recording_clerk": "antigravity@host",
+  "implementation_principal": "codex@host",
+  "original_implementation_principal": "antigravity@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "CONDITIONAL_PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "accepted_candidate": {
+    "candidate_sha": "d1b76aa1827e4b4d684ac716c927ae71ed16cf05",
+    "parent_sha": "88d787463b4850fce05d2a90016c1ffb9f2c08a8",
+    "validation_report": "VR-029701",
+    "note": "Owner final acceptance granted upon non-implementer independent verification VR-029701 (PASS), closing repair items F1 (removal of unverified appid alias), F2 (complete error sanitization stripping descInfo and validating numeric business codes), F3 (connectivity probe decoupling and fail-closed live mode), F4 (container health check decoupling), F5 (graceful 503 fallback for manual charting), F6 (integration contract alignment). Real cloud host iFlytek production streaming remains UNVERIFIED / PENDING_ON_SITE; GO_LIVE_WITHHELD and GL-OBS-5DAY strictly retained."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-029701",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0297-VR-029701.json",
+      "integrity_sha256": "d75a6287edd667bbd39ed07ec8101116634cfcd0927e325dc51248c8ca148cd1",
+      "conclusion": "PASS",
+      "note": "Independent technical validation PASS on candidate d1b76aa1. Adapter tests 13/13 PASS, scribe routes 22/22 PASS, verify probe PASS_SYNTHETIC, typecheck 0 errors, ESLint/Prettier PASS, governance 4-checks PASS."
+    }
+  ],
+  "closed_findings": [
+    {
+      "id": "F1",
+      "status": "CLOSED",
+      "resolution": "Unverified appid alias parameter removed from auth query; strict appId usage verified in upload and getResult calls."
+    },
+    {
+      "id": "F2",
+      "status": "CLOSED",
+      "resolution": "Upstream error response parsing stripped descInfo completely; numeric 5-6 digit code format enforced; no credentials or description leaked in error cause."
+    },
+    {
+      "id": "F3",
+      "status": "CLOSED",
+      "resolution": "Connectivity probe separated into synthetic unit self-test (PASS_SYNTHETIC) and explicit live test (--live) with fail-closed non-zero exit on missing parameters or invalid audio."
+    },
+    {
+      "id": "F4",
+      "status": "CLOSED",
+      "resolution": "Container health probes (/health/live, /health/ready) verified decoupled from external commercial ASR API."
+    },
+    {
+      "id": "F5",
+      "status": "CLOSED",
+      "resolution": "Doctor workspace graceful 503 fallback verified when external ASR is unavailable, leaving manual note entry 100% unimpeded."
+    },
+    {
+      "id": "F6",
+      "status": "CLOSED",
+      "resolution": "docs/05-INTEGRATION-CONTRACT.md aligned with appId and error code specifications; git diff --check reports 0 whitespace violations."
+    }
+  ],
+  "merge_decision": {
+    "decision": "MERGE_AUTHORIZED",
+    "authorized": true,
+    "executed": false,
+    "merge_scope": "Accept ACI-0297 G1-02-A SCRIBE-FIX-01 / SCOPE-SCRIBE-02 iFlytek speech transcription unblocking, error sanitization and connectivity probe; advance G1 queue.",
+    "post_merge_gate": "GO_LIVE_WITHHELD and GL-OBS-5DAY remain strictly in effect. Physical cloud host production credentials and live speech streams remain UNVERIFIED / PENDING_ON_SITE."
+  },
+  "not_accepted": [
+    "Real production iFlytek credentials live request on cloud host",
+    "Real microphone audio capture hardware on-site",
+    "Mobile H5 scan recording workflow (G1-02-B scope)",
+    "Speaker diarization precision and separation",
+    "Lifting GO_LIVE_WITHHELD or deleting GL-OBS-5DAY",
+    "Public production traffic or real patient pilot"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0297-owner-final-acceptance.md",
+      "integrity_sha256": "0d125b52c0b226cd70d05b86db7ebdf242546e2075b8679857ba507acc8ac924"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0297-VR-029701.json",
+      "integrity_sha256": "d75a6287edd667bbd39ed07ec8101116634cfcd0927e325dc51248c8ca148cd1"
+    }
+  ],
+  "integrity_sha256": "a04537b51d843732397d21bb80e8f746630063430cc3292b861ed4851837d7d2"
+}

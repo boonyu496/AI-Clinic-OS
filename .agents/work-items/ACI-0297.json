@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0297",
   "title": "SCRIBE-FIX-01 / G1-02-A 讯飞语音转写 26601/26610 云端阻断修复与真机现场联调",
   "construction_phase": "INTEGRATION",
-  "status": "VALIDATED_CANDIDATE",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -64,5 +64,5 @@
     "uri": "repo://.agents/work-items/validation-reports/ACI-0297-VR-029701.json",
     "integrity_sha256": "d75a6287edd667bbd39ed07ec8101116634cfcd0927e325dc51248c8ca148cd1"
   },
-  "integrity_sha256": "6fce06a5fa1cbbdd4da3e00c262a20bc10ac9e73b83a11c9779e70b11658d261"
+  "integrity_sha256": "84e1a71ad04a059870a9ca2b5c75f93042eadb9786c0465202b6f945ce95638d"
 }

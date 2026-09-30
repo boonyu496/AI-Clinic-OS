@@ -3,14 +3,17 @@
 - 状态：FREE
 - 在岗主体：NONE
 - 申领时间：2026-10-01 00:38:00 +08:00
-- 最后活动时间：2026-10-01 00:52:00 +08:00
-- 预计离岗时间：2026-10-01 00:52:00 +08:00
-- 当前主线任务：无（ACI-0297 G1-02-A R1 独立技术复核已完成并判定 PASS，工单转为 VALIDATED_CANDIDATE，释放锁报请所有者验收）
+- 最后活动时间：2026-10-01 00:58:00 +08:00
+- 预计离岗时间：2026-10-01 00:58:00 +08:00
+- 当前主线任务：无（ACI-0297 G1-02-A 已由项目所有者授权签收完成最终验收 AP-029701，工单 ACCEPTED，G1 队列 G1-02-A 标记 COMPLETED 并解锁 G1-02-B；锁已释放，等待新任务认领）
 - 允许修改路径：无
 - 当前工作基线：
-  - 当前工单：ACI-0297（G1-02-A / SCRIBE-FIX-01）
-  - 被审候选：d1b76aa1827e4b4d684ac716c927ae71ed16cf05 (Parent: 88d787463b4850fce05d2a90016c1ffb9f2c08a8)
-  - 交付状态：VALIDATED_CANDIDATE
-  - 独立复核报告：repo://.agents/work-items/validation-reports/ACI-0297-VR-029701.json (PASS)
-- 本次结果：已按 INDEPENDENT-REVIEW-PROTOCOL.md 完成独立技术复核。F1-F6 缺陷全部确认闭环；13/13 适配器单测、22/22 路由测试、探针自检 PASS_SYNTHETIC、typecheck 0 错误、ESLint/Prettier 合规、治理四检全部 PASS。出具 VR-029701 (PASS)，工单转为 VALIDATED_CANDIDATE。
-- 下一步交接：报请项目所有者（project_owner@ai-clinic-os）签署最终验收决策（AP-029701），正式流转彩排队列 G1-02-A 为 COMPLETED 并解锁 G1-02-B。
+  - 已验收工单：ACI-0297（G1-02-A / SCRIBE-FIX-01）
+  - 交付状态：ACCEPTED
+  - 验收凭单：repo://.agents/work-items/approvals/ACI-0297-owner-final-acceptance.json
+  - 下一个可领取任务（共 3 项就绪）：
+    1. G1-02-B（SCRIBE-H5-01 / 移动端 H5 扫码录音采音、知情同意与音频加密生命周期）
+    2. G1-05-A（A11Y-UX-01 / A11Y 三档字体服务端同步、320px/200% 视口无水平死锁与触控目标）
+    3. G1-05-C（MIG-BACKUP-01 / 数据备份恢复演练、损坏镜像导入拒绝负例实测与 RPO/RTO 实测）
+- 本次结果：签署 AP-029701 最终验收凭单，ACI-0297 正式 ACCEPTED，推进全系统彩排队列至 15/18 完成，解锁后置任务 G1-02-B。全套治理四检全通。
+- 下一步交接：请项目所有者指定下一项领取任务（推荐 G1-02-B 推进语音采音闭环，或 G1-05-A / G1-05-C 并行推进）。

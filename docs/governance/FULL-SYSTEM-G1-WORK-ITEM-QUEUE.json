@@ -7,7 +7,7 @@
   "baseline_commit": "8b0fd095373e0999755a2fce4b55487727bb9541",
   "authorizing_ruling": "APR-G0-02-OWNER-POLICY-RULING-20260927",
   "total_items": 18,
-  "ready_to_claim_count": 2,
+  "ready_to_claim_count": 3,
   "groups": [
     {
       "group_id": "G1-01",
@@ -126,13 +126,15 @@
       "dependencies": [
         "G1-01-A"
       ],
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "estimated_days": 3,
+      "recommended_next": false,
       "active_claim": {
         "work_item_id": "ACI-0297",
         "claimed_by": "antigravity@host",
         "claimed_at": "2026-09-30T22:42:00+08:00"
-      }
+      },
+      "completed_at": "2026-10-01T00:54:00+08:00"
     },
     {
       "id": "G1-02-B",
@@ -146,7 +148,7 @@
         "G1-01-B",
         "G1-02-A"
       ],
-      "status": "BLOCKED_ON_DEPENDENCY",
+      "status": "READY_FOR_CLAIM",
       "estimated_days": 4
     },
     {
