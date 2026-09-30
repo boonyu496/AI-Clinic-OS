@@ -1,0 +1,231 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.10 [39m[90mC:/Temp/aci0294-vr029404-review/services/integration[39m
+
+ [32m✓[39m src/adapters/medplum/medplum-clinical-gateway.test.ts [2m([22m[2m61 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m src/routes/billing.test.ts [2m([22m[2m33 tests[22m[2m)[22m[33m 550[2mms[22m[39m
+ [32m✓[39m src/routes/medication-candidates.test.ts [2m([22m[2m34 tests[22m[2m)[22m[33m 627[2mms[22m[39m
+ [32m✓[39m src/routes/dispensing.test.ts [2m([22m[2m26 tests[22m[2m)[22m[33m 529[2mms[22m[39m
+ [32m✓[39m src/routes/prescriptions.test.ts [2m([22m[2m30 tests[22m[2m)[22m[33m 499[2mms[22m[39m
+ [32m✓[39m src/routes/clinical-notes.test.ts [2m([22m[2m26 tests[22m[2m)[22m[33m 437[2mms[22m[39m
+ [32m✓[39m src/routes/stock-posting.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 464[2mms[22m[39m
+ [32m✓[39m src/domain/authorization.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/routes/today-board.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 376[2mms[22m[39m
+ [32m✓[39m src/routes/knowledge-clinic-formulas.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 372[2mms[22m[39m
+ [32m✓[39m src/adapters/erpnext/erpnext-rest-billing-writer.test.ts [2m([22m[2m30 tests[22m[2m)[22m[32m 61[2mms[22m[39m
+ [32m✓[39m src/routes/staff-identity.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 449[2mms[22m[39m
+ [32m✓[39m src/testing/aci0243-synthetic-closed-loop.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 293[2mms[22m[39m
+ [32m✓[39m src/application/clinical-record-application-service.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/adapters/billing/durable-erp-billing-provider.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m src/routes/encounters.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 383[2mms[22m[39m
+ [32m✓[39m src/database/knowledge-reference-catalog-repository.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m src/database/encounter-note-repository.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m src/domain/billing.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+ [32m✓[39m src/routes/knowledge-drug-instructions.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 326[2mms[22m[39m
+ [32m✓[39m src/database/knowledge-clinic-formula-persist.test.ts [2m([22m[2m7 tests[22m[2m | [22m[33m4 skipped[39m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/routes/dispense-labels.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 316[2mms[22m[39m
+ [32m✓[39m src/database/staff-identity-lifecycle-repository.postgres.test.ts [2m([22m[2m12 tests[22m[2m | [22m[33m11 skipped[39m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/routes/knowledge-releases.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 319[2mms[22m[39m
+ [32m✓[39m src/domain/medication-candidates.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+ [32m✓[39m src/domain/knowledge-western-import-entry.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 803[2mms[22m[39m
+ [32m✓[39m src/app.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 382[2mms[22m[39m
+ [32m✓[39m src/routes/clinical-records.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 368[2mms[22m[39m
+ [32m✓[39m src/routes/clinic-medical-profile.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 317[2mms[22m[39m
+ [32m✓[39m src/domain/safety-fact-snapshot.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m src/domain/tcm-prescription-safety.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 46[2mms[22m[39m
+ [32m✓[39m src/routes/clinical-scribe.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 351[2mms[22m[39m
+ [2m[90m↓[39m[22m src/testing/aci0239-postgres-vertical.test.ts [2m([22m[2m2 tests[22m[2m | [22m[33m2 skipped[39m[2m)[22m
+ [32m✓[39m src/domain/knowledge-western-official-import-entry.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 212[2mms[22m[39m
+ [32m✓[39m src/application/clinical-scribe-application-service.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m src/domain/dispensing.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m src/domain/clinical-safety-regression.suite.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m src/domain/knowledge-western-licensed-import.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [2m[90m↓[39m[22m src/testing/aci0243-postgres-closed-loop.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [32m✓[39m src/domain/prescription-safety.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m src/routes/platform-admin.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 278[2mms[22m[39m
+ [32m✓[39m src/routes/clinic-admin.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 302[2mms[22m[39m
+ [32m✓[39m src/application/clinical-scribe-transcript-application-service.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m src/routes/doctor-workspace.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 269[2mms[22m[39m
+ [32m✓[39m src/database/patient-confirmation-gate.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/adapters/oidc/oidc-verified-identity-resolver.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 1292[2mms[22m[39m
+ [32m✓[39m src/domain/knowledge-retrieval-entry.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/adapters/safety/clinic-p0-core-rule-pack.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m src/domain/production-platform-assembly-policy.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [2m[90m↓[39m[22m src/database/knowledge-drug-instruction-postgres.test.ts [2m([22m[2m4 tests[22m[2m | [22m[33m4 skipped[39m[2m)[22m
+ [32m✓[39m src/domain/inventory-batch-read-model.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [2m[90m↓[39m[22m src/testing/live/clinical-records.live.test.ts [2m([22m[2m0 test[22m[2m)[22m
+ [32m✓[39m src/domain/today-task-board.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m src/adapters/erpnext/erpnext-rest-inventory-writer.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [2m[90m↓[39m[22m src/testing/aci0241-postgres-persist.test.ts [2m([22m[2m3 tests[22m[2m | [22m[33m3 skipped[39m[2m)[22m
+ [32m✓[39m src/routes/follow-ups.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 284[2mms[22m[39m
+ [2m[90m↓[39m[22m src/testing/live/aci0149-erpnext-daily-close.live.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m src/testing/live/aci0148-erpnext-refund.live.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [32m✓[39m src/domain/dispense-label.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m src/domain/knowledge-review.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/routes/ai-drafts.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 260[2mms[22m[39m
+ [2m[90m↓[39m[22m src/testing/aci0242-postgres-licensed.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [32m✓[39m src/domain/knowledge-clinic-formula.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m src/domain/knowledge-tcm-import-entry.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m src/routes/clinical-scribe-capture.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 203[2mms[22m[39m
+ [32m✓[39m src/database/stage-western-knowledge.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m src/routes/clinic-ops-devices.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 264[2mms[22m[39m
+ [32m✓[39m src/routes/inventory-batches.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 254[2mms[22m[39m
+ [32m✓[39m src/application/today-task-projection.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m src/routes/internal-workspaces.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 342[2mms[22m[39m
+ [2m[90m↓[39m[22m src/testing/live/aci0147-erpnext-billing.live.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [32m✓[39m src/adapters/construction/staff-identity-policy-principal-resolver.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/domain/identity-access.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/routes/inventory-reminders.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 278[2mms[22m[39m
+ [32m✓[39m src/domain/medication-candidate-applicability.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m src/application/clinical-write-reconciler.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/adapters/construction/in-memory-identity-domain-repository.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [2m[90m↓[39m[22m src/testing/live/aci0146-erpnext-stock-posting.live.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [32m✓[39m src/database/clinical-scribe-repository.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m src/domain/knowledge-drug-instruction.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/adapters/construction/identity-domain-principal-resolver.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/adapters/scribe/openai-compatible-note-draft-generator.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/adapters/construction/in-memory-clinic-medical-profile-repository.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/config.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/domain/knowledge-western-ingestion.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m src/testing/beijing-dual-host-production-bom.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 55[2mms[22m[39m
+ [32m✓[39m src/routes/drug-catalog.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 257[2mms[22m[39m
+ [32m✓[39m src/routes/knowledge-retrieval.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 248[2mms[22m[39m
+ [32m✓[39m src/domain/stock-posting.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/database/clinic-medical-profile-repository.test.ts [2m([22m[2m5 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/domain/clinical-records.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/database/ai-draft-repository.atomic-apply.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/routes/appointments.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 235[2mms[22m[39m
+ [32m✓[39m src/application/encounter-completion-application-service.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/routes/prescription-safety.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 246[2mms[22m[39m
+ [32m✓[39m src/domain/prescription-print.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m src/adapters/erpnext/erpnext-rest-inventory-reader.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m src/adapters/deepseek/deepseek-provider-adapter.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m src/domain/cross-formulary.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/domain/clinical-drug-erp-mapping.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/database/clinical-write-intent-repository.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/routes/clinical-drug-erp-mapping.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 257[2mms[22m[39m
+ [32m✓[39m src/domain/ops-alert-policy.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/routes/inventory-status.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 227[2mms[22m[39m
+ [32m✓[39m src/adapters/asr/asr-batch-transcription-provider.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/domain/knowledge-retrieval.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/domain/offsite-restore-policy.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/database/prescription-draft-repository.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/routes/display-preferences.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 242[2mms[22m[39m
+ [32m✓[39m src/domain/clinical-scribe.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/domain/clinic-medical-profile.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/domain/scribe-runtime-policy.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m src/domain/tcm-formula-catalog-bind.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/domain/tcm-formula-expansion.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/domain/display-preferences.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/adapters/construction/in-memory-patient-confirmation-gate.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/adapters/asr/iflytek-lfasr-batch-transcription-provider.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/domain/clinical-history.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/database/local-drug-catalog-provider.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/domain/clinic-ops-devices.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/domain/staff-identity-lifecycle.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/adapters/construction/production-principal-resolver-construction.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m src/adapters/construction/cookie-resume-principal-resolver.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/adapters/construction/audited-principal-resolver.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/application/ai-draft-application-service.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/routes/patients.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 186[2mms[22m[39m
+ [32m✓[39m src/database/dispense-verification-repository.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/database/billing-stock-aci0165.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/domain/prescription.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/erpnext-runtime.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+ [32m✓[39m src/domain/clinical-scribe-transcript.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/domain/historical-import-policy.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/app.authentication-audit.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 180[2mms[22m[39m
+ [32m✓[39m src/database/clinical-record-audit-repository.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/routes/knowledge-sources.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 232[2mms[22m[39m
+ [32m✓[39m src/database/knowledge-retrieval-chunk-repository.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/adapters/construction/identity-domain-staff-roster-view-reader.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/application/clinical-scribe-capture-coordinator.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/domain/safety-rule-pack-governance.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/runtime-resolver-selection.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [2m[90m↓[39m[22m src/testing/live/postgres-migrations.live.test.ts [2m([22m[2m0 test[22m[2m)[22m
+ [32m✓[39m src/domain/inventory-reminders.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m src/database/local-inventory-status-provider.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/routes/authorization-guard.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/domain/knowledge-source-catalog.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/domain/field-walkthrough-policy.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/domain/release-supply-chain-policy.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/domain/prescription-usage.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/domain/encounter-completion.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/domain/knowledge-reference-scope.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/domain/diagnosis-code-catalog.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/application/clinical-scribe-provider-runtime.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m src/database/migration-numbering.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/database/clinical-scribe-transcript-repository.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/domain/cross-check-rule-pack-cosign.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/testing/live/aci0144-oidc.live.test.ts [2m([22m[2m2 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/runtime-resolver-selection.production.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/domain/live-reliability-injection-policy.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/database/workspace-access-audit-repository.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/domain/identity-domain.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/adapters/erpnext/validated-erpnext-inventory-reader.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/testing/synthetic-identity-fixtures.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/application/custodied-structured-ai-provider.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m src/clinic-erp-mapping.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [2m[90m↓[39m[22m src/testing/live/aci0164-erpnext-runtime.live.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [32m✓[39m src/adapters/safety/clinic-p0-tcm-core-rule-pack.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/adapters/today-board/billing-reconciliation-gateway.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/clinical-write-runtime.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/domain/medication-candidate-apply.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/adapters/construction/in-memory-encrypted-clinical-scribe-storage.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/clinic-erp-http-runtime.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m src/application/today-task-follow-up-overlay.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m src/domain/medication-record.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/database/id-mapping-repository.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/adapters/knowledge/openai-compatible-knowledge-embedding-provider.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/observability/operational-logger.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 193[2mms[22m[39m
+ [32m✓[39m src/domain/audit-coverage-catalog.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m src/database/encounter-access-audit-repository.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/adapters/safety/clinic-p0-cross-check-rule-pack.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/domain/platform-clinic-lifecycle.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/database/today-task-projection-repository.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 7[2mms[22m[39m
+ [2m[90m↓[39m[22m src/testing/live/aci0145-erpnext.live.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [32m✓[39m src/adapters/scribe/scribe-note-draft-generator.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/database/patient-confirmation-audit-repository.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/domain/knowledge-profile.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/testing/cloud-test-practitioner-role-binding.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/app-operational-guard.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 167[2mms[22m[39m
+ [32m✓[39m src/domain/follow-up.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/domain/tcm-rule-pack-cosign.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/adapters/provider/provider-outbound-policy.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/domain/drug-dose.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/domain/clinical-scribe-capture.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/adapters/construction/unconfigured-billing-provider.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/domain/authorization-workspace-shell.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/domain/prescription-copied-from.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/testing/aci0241-knowledge-receipt-coverage.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/domain/dispense-leaflet.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [2m[90m↓[39m[22m src/testing/live/oidc-production-verified.live.test.ts [2m([22m[2m2 tests[22m[2m | [22m[33m2 skipped[39m[2m)[22m
+ [32m✓[39m src/domain/staff-session-cookie.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/domain/appointment.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/domain/workspace-role.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m src/domain/knowledge-tcm-ingestion.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/adapters/erpnext/erpnext-rest-site-fetch.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m src/database/inventory-reminder-audit-repository.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/database/today-task-board-audit-repository.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/domain/r8-synthetic-coverage.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/database/appointment-audit-repository.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/database/follow-up-audit-repository.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/adapters/construction/fixed-principal-resolver.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/config.development-write.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/testing/production-dex-template.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/domain/sensitive-log-redaction.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/today-board-runtime.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/database/clinical-access-audit-repository.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/adapters/construction/mapped-clinic-profile-read-port.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/database/stage-tcm-knowledge.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/adapters/safety/local-safety-rule-pack-provider.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m src/patient-confirmation-runtime.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/adapters/construction/unconfigured-clinic-ops-device-provider.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/adapters/construction/unconfigured-today-task-board-provider.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/adapters/asr/wav-audio.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/domain/doctor-workspace.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m208 passed[39m[22m[2m | [22m[33m14 skipped[39m[90m (222)[39m
+[2m      Tests [22m [1m[32m1539 passed[39m[22m[2m | [22m[33m36 skipped[39m[90m (1575)[39m
+[2m   Start at [22m 23:02:33
+[2m   Duration [22m 42.62s[2m (transform 4.19s, setup 0ms, import 29.57s, tests 16.86s, environment 16ms)[22m
+

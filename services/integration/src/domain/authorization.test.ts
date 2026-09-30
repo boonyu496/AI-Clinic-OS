@@ -127,6 +127,13 @@ describe("authorization action catalog", () => {
       "PLATFORM_ADMIN_WORKSPACE_READ",
       "CLINIC_ADMIN_WORKSPACE_READ",
       "NURSE_WORKSPACE_READ",
+      "STOP_WRITE_LATCH",
+      "STOP_WRITE_READ_ONLY_TRANSITION",
+      "STOP_WRITE_RELEASE",
+      "STOP_WRITE_STATUS_READ",
+      "PAPER_RECONCILIATION_WRITE",
+      "PAPER_RECONCILIATION_READ",
+      "PAPER_RECONCILIATION_SIGNOFF",
     ]);
     expect(Object.keys(authorizationActionCatalog)).toEqual(
       authorizationActions,

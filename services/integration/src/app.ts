@@ -110,6 +110,12 @@ import { registerDisplayPreferencesRoutes } from "./routes/display-preferences.j
 import { registerInternalWorkspaceRoutes } from "./routes/internal-workspaces.js";
 import { registerAppointmentRoutes } from "./routes/appointments.js";
 import { registerFollowUpRoutes } from "./routes/follow-ups.js";
+import type {
+  AuthoritativeReconciliationVerifier,
+  StopWriteLatchRepository,
+} from "./ports/stop-write-latch-repository.js";
+import type { StopWriteAuditRepository } from "./ports/stop-write-audit-repository.js";
+import { registerStopWriteRoutes } from "./routes/stop-write.js";
 
 const SERVICE_NAME = "clinic-integration";
 const SERVICE_VERSION = "0.2.0";
@@ -199,6 +205,9 @@ export interface BuildAppOptions {
   clinicErpHttpRuntime?: "configured" | "unconfigured";
   platformClinicRegistry?: PlatformClinicRegistry;
   clinicMedicalProfileRepository?: ClinicMedicalProfileRepository;
+  stopWriteLatchRepository?: StopWriteLatchRepository;
+  authoritativeReconciliationVerifier?: AuthoritativeReconciliationVerifier;
+  stopWriteAuditRepository?: StopWriteAuditRepository;
 }
 
 function erpPlatformCheck(
@@ -280,26 +289,66 @@ export function buildApp(options: BuildAppOptions = {}) {
   });
 
   app.addHook("preHandler", async (request) => {
-    if (
-      !options.platformClinicRegistry ||
-      !requiresOperationalClinic(request)
-    ) {
+    if (!requiresOperationalClinic(request)) {
       return;
     }
     const tenantId = firstHeader(request.headers["x-tenant-id"]);
     const clinicId = firstHeader(request.headers["x-clinic-id"]);
     if (!tenantId || !clinicId) return;
-    const clinic = await options.platformClinicRegistry.find({
-      tenantId,
-      clinicId,
-    });
-    if (!clinic || clinic.status !== "ACTIVE") {
+
+    if (options.platformClinicRegistry) {
+      const clinic = await options.platformClinicRegistry.find({
+        tenantId,
+        clinicId,
+      });
+      if (!clinic || clinic.status !== "ACTIVE") {
+        throw new AppError(
+          423,
+          "CLINIC_NOT_OPERATIONAL",
+          clinic?.status === "SUSPENDED"
+            ? "诊所已停用，业务写入已阻断；仍可执行合规只读操作。"
+            : "诊所尚未完成外部系统绑定与激活，业务写入已阻断。",
+          false,
+        );
+      }
+    }
+
+    if (options.stopWriteLatchRepository) {
+      try {
+        const state = await options.stopWriteLatchRepository.getState({
+          tenantId,
+          clinicId,
+        });
+        if (state.mode === "STOP_WRITE") {
+          throw new AppError(
+            423,
+            "RB_STOP_WRITE_LATCHED",
+            "系统已触发停写熔断（RB-STOP-WRITE），全业务写入已锁定；请切换至纸质连续性模式（详见 docs/18-PAPER-CONTINUITY.md），只读查询不受影响。",
+            false,
+          );
+        }
+        if (state.mode === "READ_ONLY") {
+          throw new AppError(
+            423,
+            "RB_READ_ONLY_RECONCILING",
+            "系统处于恢复只读对账状态（READ_ONLY），常规业务写入已暂停；请在完成纸质单据补录与医生对账会签后解除锁定。",
+            false,
+          );
+        }
+      } catch (err) {
+        if (err instanceof AppError) throw err;
+        throw new AppError(
+          503,
+          "STOP_WRITE_LATCH_ERROR",
+          "停写熔断状态检查失败（Fail-Closed），业务写入已阻断。",
+          false,
+        );
+      }
+    } else if (process.env.NODE_ENV === "production") {
       throw new AppError(
-        423,
-        "CLINIC_NOT_OPERATIONAL",
-        clinic?.status === "SUSPENDED"
-          ? "诊所已停用，业务写入已阻断；仍可执行合规只读操作。"
-          : "诊所尚未完成外部系统绑定与激活，业务写入已阻断。",
+        503,
+        "STOP_WRITE_LATCH_UNCONFIGURED",
+        "生产环境必须装配停写熔断仓储，未配置时业务写入阻断（Fail-Closed）。",
         false,
       );
     }
@@ -1273,6 +1322,22 @@ export function buildApp(options: BuildAppOptions = {}) {
       : {}),
     authorizationService,
   });
+  registerStopWriteRoutes(app, {
+    ...(options.stopWriteLatchRepository
+      ? { stopWriteLatchRepository: options.stopWriteLatchRepository }
+      : {}),
+    ...(options.stopWriteAuditRepository
+      ? { stopWriteAuditRepository: options.stopWriteAuditRepository }
+      : {}),
+    ...(options.authoritativeReconciliationVerifier
+      ? { authoritativeVerifier: options.authoritativeReconciliationVerifier }
+      : {}),
+    ...(options.principalResolver
+      ? { principalResolver: options.principalResolver }
+      : {}),
+    authorizationService,
+    ...(options.now ? { now: options.now } : {}),
+  });
 
   return app;
 }
@@ -1292,7 +1357,9 @@ function requiresOperationalClinic(request: {
     request.url.startsWith("/v1/staff-identity/sessions") ||
     request.url.startsWith("/v1/staff-identity/mfa/") ||
     request.url === "/v1/staff-identity/clinics/onboard" ||
-    request.url.endsWith("/delete-audio")
+    request.url.endsWith("/delete-audio") ||
+    request.url.startsWith("/v1/ops/stop-write/") ||
+    request.url.startsWith("/v1/ops/paper-reconciliation/")
   ) {
     return false;
   }

@@ -35,6 +35,15 @@
 4. 库存只经 ERP 可审计事务变化，默认禁止负库存，过期/隔离批次不能补发。
 5. 对账失败保持 `PENDING_RECONCILIATION` / `STOP_NO_WRITE`，进入人工处理，不删除历史。
 
+### ACI-0295 VR-029508 返修边界（仍为 DRAFT）
+
+- 每次停写建立独立 `cycle_id`。上一次事故的纸单和会签保留为历史，但不能用于本轮解除停写。
+- **F1 纸单录入**：Doctor Web 由操作者逐项输入五类纸单的业务明细；不再填固定示例。必填内容、整数数量和分金额在提交前检查。纸单字段与正式来源字段仅在全部可读、可比且一致时才允许 `MATCHED`；缺字段或不一致保持 `DISCREPANCY_FLAGGED`。
+- **F2 正式源回读**：Integration 本地 Encounter/处方草稿/收费投影/库存过账/日结摘要只能用于初步定位。已配置 Medplum 或 ERPNext 时，生产装配使用 `MappedFormalPaperEvidenceReader` 读取正式资源：接诊比对已完成 Encounter 的范围标签、患者、版本，以及唯一现行病历中的主诉和客观检查原文，并要求恰好一名 Practitioner；处方只接受 `active`/`order` 的 MedicationRequest，数量只取 `dispenseRequest.quantity` 的正整数；收费只接受已提交、租户诊所和映射版本相符的 Sales Invoice，数量必须为整数、金额按分；发药同时读取已完成 MedicationDispense 的交接时间和已提交 Material Issue 的药品、批号、整数数量。字段缺失、范围不符、未终态或传输失败都保持差异。未配置对应客户端时该类型没有事实。`PAPER-RECONCILE` 仍没有本系统写入的 POS Closing Entry 合同，不能用日结汇总或拼接单号关闭。
+- **F3 差异处置**：所有类型的差异处置都需服务端会签级权限。更正必须有原操作及原/新版本的因果证明；作废/拒绝覆盖必须有独立适格裁决人、纸单控制事件及可查询的已提交审计事件。说明文字及其哈希不构成回执。正式读口不实现 `readResolutionFact`，因此处置仍返回 `FORMAL_RESOLUTION_READBACK_UNCONFIGURED`，差异保持开放。各单据的适格裁决流程和凭证归属需由所有者单独确定。
+- **事务与读回保证**：每一轮的状态、纸单、差异处置、会签与必需审计在同一诊所锁定事务中提交。审计失败回滚该次操作；会签与解除停写前重新读回（`requireCurrentAuthorityReadback`）权威源确保无脱嵌回执。
+- **证据边界**：正式读回适配器已有模拟测试。真实 Medplum/ERPNext/OIDC、真实 PostgreSQL 审计原子性、物理打印与纸张控制、浏览器和现场流程仍 `UNVERIFIED`。日结凭单和独立处置证明仍不能关闭差异，`GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY` 保持。
+
 ## 4. 与真实试点的边界
 
 本流程可在合成彩排和桌面演练中使用。进入限量真实试点仍须第 13.1 节「试点启动签字」和 D-07。没有这些签字，不得把纸质演练升级为真实患者生产使用，也不得把真实身份写入监控看板。

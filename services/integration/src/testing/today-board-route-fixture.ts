@@ -12,6 +12,7 @@ export function todayBoardRouteFixture(now: Date) {
     repository,
     audit,
     options: {
+      now: () => now,
       todayTaskProjectionRepository: repository,
       todayTaskBoardProvider: new InMemoryTodayTaskBoardProvider(
         repository,

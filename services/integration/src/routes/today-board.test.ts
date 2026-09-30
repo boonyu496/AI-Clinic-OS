@@ -915,6 +915,7 @@ describe("today board routes", () => {
       clinicalGateway,
       patientConfirmationGate,
       patientConfirmationAuditRepository,
+      now: () => new Date("2026-09-29T10:00:00.000Z"),
     });
     apps.push(app);
 

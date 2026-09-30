@@ -1,0 +1,128 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-029404",
+  "work_item_id": "ACI-0294",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "Candidate 99f14bedb4f4b7ea5b891c7541a26f1e925f02bd, Parent1 8099073459f413b77640fe7d553627b4f770e2a7, Parent2 2a380265bd4e7293c951535e69a4a35fc6e5e1b5",
+  "commands": [
+    "Clean detached worktree checkout verification (99f14bed)",
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm typecheck",
+    "ESLint & Prettier on changed files",
+    "services/integration targeted vitest (9 files / 169 tests)",
+    "apps/doctor-web vitest suite (53 files / 281 tests)",
+    "services/integration full vitest suite (208 files / 1539 tests)",
+    "Governance four checks (check-governance, check-work-items, check-handoffs, check-sensitive-logs)",
+    "Physical PostgreSQL, real ERPNext, browser E2E and production"
+  ],
+  "results": [
+    {
+      "command": "Clean detached worktree checkout verification (99f14bed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0294-VR-029404.md",
+        "integrity_sha256": "1954daf66fdc8bb5e86bc79401f571c4bfe3a461d58dc52c1c893fd2fed47e25"
+      }
+    },
+    {
+      "command": "corepack pnpm install --frozen-lockfile",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0294-VR-029404-review/pnpm-install.txt",
+        "integrity_sha256": "93e5f6e92a379656c7c4d9dc2601cc670b2c366e983bffc8b7244a89e6992191"
+      }
+    },
+    {
+      "command": "corepack pnpm typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0294-VR-029404-review/typecheck.txt",
+        "integrity_sha256": "d138e7c99f3481403296cd25a41ffe66366c7b6a768362237cb7dadd5fcc3688"
+      }
+    },
+    {
+      "command": "ESLint & Prettier on changed files",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0294-VR-029404-review/prettier.txt",
+        "integrity_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      }
+    },
+    {
+      "command": "services/integration targeted vitest (9 files / 169 tests)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0294-VR-029404-review/integration-targeted.txt",
+        "integrity_sha256": "5b3cc7dd2facd0364a1204294d31b8257927560eea2de9750150364d2ab7b24d"
+      }
+    },
+    {
+      "command": "apps/doctor-web vitest suite (53 files / 281 tests)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0294-VR-029404-review/doctor-web.txt",
+        "integrity_sha256": "b6f4ee54b9970d97ff3a79b9c40533243ec03adc2a29ecdd39d0d62829d93f56"
+      }
+    },
+    {
+      "command": "services/integration full vitest suite (208 files / 1539 tests)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0294-VR-029404-review/integration-all.txt",
+        "integrity_sha256": "7de6a3949e5034afa9da784e4f6a486349297aa26878b5bfccb1d389b23fbef5"
+      }
+    },
+    {
+      "command": "Governance four checks (check-governance, check-work-items, check-handoffs, check-sensitive-logs)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0294-VR-029404-review/governance.txt",
+        "integrity_sha256": "504463af4b9d71a8c694a3f941b32f24490e08f9c4c03ed3df0251c6fe6a4c62"
+      }
+    },
+    {
+      "command": "Physical PostgreSQL, real ERPNext, browser E2E and production",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0294-VR-029404.md",
+        "integrity_sha256": "1954daf66fdc8bb5e86bc79401f571c4bfe3a461d58dc52c1c893fd2fed47e25"
+      }
+    }
+  ],
+  "coverage": [
+    "OPS-294-00 PASS: Candidate 99f14bed merged with accepted ACI-0293 baseline 2a380265; typecheck passes with 0 errors across 5 workspace projects",
+    "OPS-294-01 PASS: All 5 business tasks (Waiting Intake, Note Unsigned, Rx Unsigned, Charge Pending, Dispense Pending) wired to real HTTP routes with full lifecycle projection & idempotency replay tests",
+    "OPS-294-02 PASS: BillingProviderReconciliationGateway validates aci0293-daily-close-v2 contract, enforces netCashDrawerMinor = cashReceived - cashRefund - cashExpense, recomputes variance, and fails closed with UNAVAILABLE / 503 on inconsistency or source failure",
+    "OPS-294-03 PASS: Follow-up overlay applies Asia/Shanghai timezone filtering; unresolved cross-day tasks carried over into subsequent days",
+    "OPS-294-04 PASS: General board pre-authorizes BILLING_DAILY_SUMMARY_READ (nurse calls provider 0 times); Doctor/Admin audited with BILLING_DAILY_SUMMARY_READ ATTEMPTED/SUCCEEDED/FAILED; amount fields strictly redacted from general board response; dedicated /reconciliation route enforces RBAC 403 & 503 fail-closed",
+    "OPS-294-05 PASS: All tests pass (targeted 169/169, Doctor Web 281/281, controlled integration 1539/1539 passed with 36 skipped), ESLint 0 errors, Prettier 100% formatted, governance 4-checks PASS (tasks=158)"
+  ],
+  "unverified_items": [
+    "Physical PostgreSQL persistence and network connection drops",
+    "Real ERPNext REST API and Journal Entry live synchronization",
+    "Real Medplum FHIR server and Dex OIDC production integration",
+    "Physical browser E2E testing",
+    "Production traffic cutover (governed by GO_LIVE_WITHHELD and GL-OBS-5DAY)"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0294-VR-029404.md",
+      "integrity_sha256": "1954daf66fdc8bb5e86bc79401f571c4bfe3a461d58dc52c1c893fd2fed47e25"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0294-VR-029403-repair-delivery.md",
+      "integrity_sha256": "3387fdaf55e9e77f9c77d4d371cc04697f9fee50821e82a607c369fde2210a94"
+    }
+  ],
+  "integrity_sha256": "1954daf66fdc8bb5e86bc79401f571c4bfe3a461d58dc52c1c893fd2fed47e25"
+}

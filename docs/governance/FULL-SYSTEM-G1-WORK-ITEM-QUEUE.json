@@ -252,14 +252,15 @@
       "title": "今日任务板、日结对账、随访任务与异常待办",
       "mapped_ledger_items": ["SCOPE-OPS-03"],
       "dependencies": ["G1-04-D"],
-      "status": "AWAITING_VALIDATION",
+      "status": "COMPLETED",
       "estimated_days": 3,
-      "recommended_next": true,
+      "recommended_next": false,
       "active_claim": {
         "work_item_id": "ACI-0294",
         "claimed_by": "antigravity@host",
         "claimed_at": "2026-09-29T19:55:00+08:00"
-      }
+      },
+      "completed_at": "2026-09-29T23:10:00+08:00"
     },
     {
       "id": "G1-05-C",
@@ -276,8 +277,13 @@
       "title": "停写机制（RB-STOP-WRITE）、纸质连续性与只读补录对账演练",
       "mapped_ledger_items": ["SCOPE-OPS-04", "SCOPE-SEC-02"],
       "dependencies": ["G1-04-B"],
-      "status": "READY_FOR_CLAIM",
-      "estimated_days": 3
+      "status": "IN_PROGRESS",
+      "estimated_days": 3,
+      "active_claim": {
+        "work_item_id": "ACI-0295",
+        "claimed_by": "antigravity@host",
+        "claimed_at": "2026-09-29T23:25:00+08:00"
+      }
     }
   ]
 }

@@ -1,0 +1,83 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0295",
+  "title": "OPS-PAPER-01 / G1-05-D 停写机制（RB-STOP-WRITE）、纸质连续性与只读补录对账演练",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinic-operations-governance",
+  "objective": "实施 G1-05-D（OPS-PAPER-01）：停写机制（RB-STOP-WRITE）、纸质连续性与只读补录对账演练。实现系统异常或演练时一键切入 RB-STOP-WRITE 状态并拦截全业务写入（HTTP 423 Fail-Closed）；提供 5 大纸质单据（PAPER-VISIT/RX/CHARGE/DISPENSE/RECONCILE）高保真打印视图与模板；实现系统恢复后只读补录对账机制，严禁静默覆盖；完成全流程自动化演练测试，覆盖账本条目 SCOPE-OPS-04 与 SCOPE-SEC-02。",
+  "non_goals": [
+    "不连接真实患者数据（PHI）",
+    "不自动静默平调纸质单与电子账目差异（RB-NO-SILENT-OVERWRITE）",
+    "不绕过 Safety Engine 校验与医生显式签字直接补录处方",
+    "不直接解除 GO_LIVE_WITHHELD 或 GL-OBS-5DAY",
+    "实施者不得自我最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "apps/doctor-web/src/api/clinic-api*",
+    "apps/doctor-web/src/styles.css",
+    "apps/doctor-web/src/workspace/PaperContinuity*",
+    "docs/18-PAPER-CONTINUITY.md",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "pnpm-lock.yaml",
+    "services/integration/migrations/0065_stop_write_latch_and_reconciliation.sql",
+    "services/integration/migrations/0066_paper_reconciliation_official_receipt.sql",
+    "services/integration/migrations/0067_paper_reconciliation_business_details.sql",
+    "services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+    "services/integration/src/adapters/stop-write/**",
+    "services/integration/src/app*",
+    "services/integration/src/database/stop-write-repository*",
+    "services/integration/src/domain/authorization-actions.ts",
+    "services/integration/src/domain/authorization.test.ts",
+    "services/integration/src/domain/stop-write-latch*",
+    "services/integration/src/ports/formal-paper-evidence-reader.ts",
+    "services/integration/src/ports/stop-write-*",
+    "services/integration/src/routes/stop-write*",
+    "services/integration/src/routes/today-board.test.ts",
+    "services/integration/src/server.ts",
+    "services/integration/src/testing/today-board-route-fixture.ts"
+  ],
+  "forbidden_actions": [
+    "禁止在代码、工单或测试中硬编码真实患者隐私信息（PHI）",
+    "禁止在停写机制触发后放行任何常规业务写入（必须 423 Fail-Closed）",
+    "禁止在系统恢复后静默覆盖正式事实或进行未审计的自动平账",
+    "禁止实施者自我最终验收",
+    "禁止解除 GO_LIVE_WITHHELD 或启用生产流量"
+  ],
+  "acceptance_criteria": [
+    "停写状态机支持 ACTIVE、STOP_WRITE 与 READ_ONLY 模式流转，仅限 DOCTOR / CLINIC_ADMIN / PLATFORM_ADMIN 操作且审计 Fail-Closed",
+    "在 STOP_WRITE 状态下，preHandler 统一拦截全部业务写端点并返回 HTTP 423 RB_STOP_WRITE_LATCHED，只读端点正常可用",
+    "前端提供 PAPER-VISIT、PAPER-RX、PAPER-CHARGE、PAPER-DISPENSE、PAPER-RECONCILE 5 大纸质单据格式化打印排版与停写警示横幅",
+    "系统恢复后进入 READ_ONLY 模式，支持逐单纸质补录与手工核对（PAPER-RECONCILE），杜绝自动静默覆盖正式事实",
+    "补录处方必须完整执行确定性 Safety Engine 评估与医生显式手签，补录收费遵循官方价目表，补录发药遵守 FEFO 且拒绝负库存",
+    "全套单元测试、路由测试与演练端到端测试 100% 通过，全工作区类型检查 0 错误，通过全套治理四检",
+    "保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0295.json",
+    "integrity_sha256": "c960ec2b7bb100c2a5b132f8de8408842678948381e79ad5034bcd8df3b976cf"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+  },
+  "integrity_sha256": "469fe80633d25f051eb4f7212d8c524f7de7add44a9c55ecfd02e4b53b440dde",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0295.json",
+    "integrity_sha256": "1676d3275fcfaaea3e8d44592298501216719e9c769260fa6316cb909e3ce3a1"
+  }
+}

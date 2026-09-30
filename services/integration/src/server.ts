@@ -17,7 +17,11 @@ import { UnconfiguredClinicProfileReadPort } from "./adapters/construction/uncon
 import { OidcVerifiedIdentityResolver } from "./adapters/oidc/oidc-verified-identity-resolver.js";
 import { buildApp } from "./app.js";
 import { parseEnvironment } from "./config.js";
-import { resolveErpNextRestRuntime } from "./erpnext-runtime.js";
+import {
+  resolveErpNextCredentialPair,
+  resolveErpNextRestRuntime,
+} from "./erpnext-runtime.js";
+import { createMedplumErpFormalPaperEvidenceReader } from "./adapters/stop-write/medplum-erp-formal-paper-evidence-reader.js";
 import { resolveClinicErpHttpRuntime } from "./clinic-erp-http-runtime.js";
 import { resolveClinicalWriteRuntime } from "./clinical-write-runtime.js";
 import { resolvePatientConfirmationRuntime } from "./patient-confirmation-runtime.js";
@@ -56,6 +60,11 @@ import { PostgresClinicalScribeTranscriptRepository } from "./database/clinical-
 import { PostgresClinicalScribeAudioStorage } from "./database/clinical-scribe-audio-storage.js";
 import { CustodiedClinicalScribeProviderRuntime } from "./application/clinical-scribe-provider-runtime.js";
 import { CustodiedStructuredAiProvider } from "./application/custodied-structured-ai-provider.js";
+import {
+  PostgresStopWriteRepository,
+  PostgresStopWriteAuditRepository,
+} from "./database/stop-write-repository.js";
+import { DefaultAuthoritativeReconciliationVerifier } from "./adapters/stop-write/default-authoritative-reconciliation-verifier.js";
 
 const environment = parseEnvironment(process.env);
 const clinicalGateway =
@@ -99,6 +108,12 @@ const followUpAuditRepository = databaseDependencies
   : undefined;
 const inventoryReminderAuditRepository = databaseDependencies
   ? new PostgresInventoryReminderAuditRepository(databaseDependencies.database)
+  : undefined;
+const stopWriteLatchRepository = databaseDependencies
+  ? new PostgresStopWriteRepository(databaseDependencies.database)
+  : undefined;
+const stopWriteAuditRepository = databaseDependencies
+  ? new PostgresStopWriteAuditRepository(databaseDependencies.database)
   : undefined;
 const productionIdentityDomainRepository = databaseDependencies
   ? new PostgresIdentityDomainRepository(databaseDependencies.database)
@@ -264,6 +279,40 @@ const unconfiguredTodayTaskBoardProvider =
   new UnconfiguredTodayTaskBoardProvider();
 const followUpOverlayGateway = clinicalGateway;
 const erpNextRuntime = resolveErpNextRestRuntime(environment);
+const formalBillingCredentials = resolveErpNextCredentialPair(
+  environment,
+  "billing",
+);
+const formalInventoryCredentials = resolveErpNextCredentialPair(
+  environment,
+  "inventory",
+);
+const formalEvidenceReader = createMedplumErpFormalPaperEvidenceReader({
+  ...(environment.MEDPLUM_BASE_URL &&
+  environment.MEDPLUM_CLIENT_ID &&
+  environment.MEDPLUM_CLIENT_SECRET
+    ? {
+        medplum: {
+          baseUrl: environment.MEDPLUM_BASE_URL,
+          clientId: environment.MEDPLUM_CLIENT_ID,
+          clientSecret: environment.MEDPLUM_CLIENT_SECRET,
+        },
+      }
+    : {}),
+  ...(environment.ERPNEXT_BASE_URL &&
+  environment.ERPNEXT_SITE_HOST &&
+  formalBillingCredentials &&
+  formalInventoryCredentials
+    ? {
+        erp: {
+          baseUrl: environment.ERPNEXT_BASE_URL,
+          siteHost: environment.ERPNEXT_SITE_HOST,
+          billingAuthorization: `token ${formalBillingCredentials.apiKey}:${formalBillingCredentials.apiSecret}`,
+          inventoryAuthorization: `token ${formalInventoryCredentials.apiKey}:${formalInventoryCredentials.apiSecret}`,
+        },
+      }
+    : {}),
+});
 const clinicErpHttpRuntime = resolveClinicErpHttpRuntime({
   environment,
   ...(databaseDependencies ? { database: databaseDependencies.database } : {}),
@@ -362,6 +411,32 @@ const staffSessionBootstrapPrincipalResolver =
         workspaceAccessAuditRepository,
       )
     : runtimeSelection.principalResolver;
+
+const authoritativeReconciliationVerifier =
+  new DefaultAuthoritativeReconciliationVerifier({
+    ...(formalEvidenceReader ? { formalEvidenceReader } : {}),
+    ...(clinicalGateway ? { clinicalGateway } : {}),
+    ...(clinicalWriteRuntime?.prescriptionDraftRepository
+      ? {
+          prescriptionDraftRepository:
+            clinicalWriteRuntime.prescriptionDraftRepository,
+        }
+      : {}),
+    ...(effectiveBillingProvider
+      ? { billingProvider: effectiveBillingProvider }
+      : {}),
+    ...(clinicErpHttpRuntime?.dispenseVerificationRepository
+      ? {
+          dispenseVerificationRepository:
+            clinicErpHttpRuntime.dispenseVerificationRepository,
+        }
+      : {}),
+    ...(clinicErpHttpRuntime?.stockPostingRepository
+      ? {
+          stockPostingRepository: clinicErpHttpRuntime.stockPostingRepository,
+        }
+      : {}),
+  });
 
 const app = buildApp({
   logger: true,
@@ -503,6 +578,9 @@ const app = buildApp({
     : {}),
   ...(aiDraftRepository ? { aiDraftRepository } : {}),
   ...(aiDraftApplicationService ? { aiDraftApplicationService } : {}),
+  ...(stopWriteLatchRepository ? { stopWriteLatchRepository } : {}),
+  ...(stopWriteAuditRepository ? { stopWriteAuditRepository } : {}),
+  authoritativeReconciliationVerifier,
 });
 
 const clinicalWriteReconciler =

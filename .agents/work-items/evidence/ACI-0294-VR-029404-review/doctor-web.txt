@@ -1,0 +1,74 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.10 [39m[90mC:/Temp/aci0294-vr029404-review/apps/doctor-web[39m
+
+ [32m✓[39m src/AppPrescriptionPanel.test.tsx [2m([22m[2m31 tests[22m[2m)[22m[33m 4864[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps save as a draft write and only signs after the explicit button [33m 482[2mms[22m[39m
+     [33m[2m✓[22m[39m searches the clinic catalog in Chinese and never types an English drug code [33m 383[2mms[22m[39m
+     [33m[2m✓[22m[39m clears treatment fields when the selected catalog item changes [33m 355[2mms[22m[39m
+     [33m[2m✓[22m[39m fills catalog units without copying strength into the patient dose [33m 379[2mms[22m[39m
+     [33m[2m✓[22m[39m moves catalog highlight with arrow keys and selects only the active option on Enter [33m 396[2mms[22m[39m
+     [33m[2m✓[22m[39m does not select a catalog item while IME is composing [33m 349[2mms[22m[39m
+     [33m[2m✓[22m[39m does not sign or invent a drug when Enter is pressed with no catalog matches [33m 318[2mms[22m[39m
+     [33m[2m✓[22m[39m ignores a stale catalog response after the query has changed [33m 710[2mms[22m[39m
+     [33m[2m✓[22m[39m ignores a stale catalog response after the query is cleared [33m 374[2mms[22m[39m
+ [32m✓[39m src/App.test.tsx [2m([22m[2m37 tests[22m[2m)[22m[33m 5022[2mms[22m[39m
+     [33m[2m✓[22m[39m allows a doctor to expand the billing panel, create a charge, post and record full cash payment, and complete the encounter [33m 468[2mms[22m[39m
+ [32m✓[39m src/AppClinicalScribePanel.test.tsx [2m([22m[2m18 tests[22m[2m)[22m[33m 722[2mms[22m[39m
+ [32m✓[39m src/workspace/MedicationCandidatesPanel.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 399[2mms[22m[39m
+ [32m✓[39m src/AppBillingPanel.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 636[2mms[22m[39m
+ [32m✓[39m src/workspace/KnowledgeReviewPanel.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 654[2mms[22m[39m
+ [32m✓[39m src/workspace/PlatformClinicDirectoryPanel.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 517[2mms[22m[39m
+ [32m✓[39m src/workspace/ClinicFormulaAuthoringPanel.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 328[2mms[22m[39m
+ [32m✓[39m src/api/clinic-api.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m src/auth/StaffAuthShell.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[33m 434[2mms[22m[39m
+ [32m✓[39m src/a11y-layout.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[32m 139[2mms[22m[39m
+ [32m✓[39m src/AppPlatformProviderSecretsPanel.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 282[2mms[22m[39m
+ [32m✓[39m src/display/FontScaleControl.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 151[2mms[22m[39m
+ [32m✓[39m src/workspace/KnowledgeRetrievalPanel.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 168[2mms[22m[39m
+ [32m✓[39m src/App.session-restore.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 216[2mms[22m[39m
+ [32m✓[39m src/api/encounter-draft-write-gate.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/workspace/VisiblePrescriptionDraftTable.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 155[2mms[22m[39m
+ [32m✓[39m src/workspace/CrossPanelDraftLock.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 188[2mms[22m[39m
+ [32m✓[39m src/FollowUpPanel.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 239[2mms[22m[39m
+ [32m✓[39m src/workspace/VisitSafetyCheckPanel.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m src/AppointmentBookingDialog.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 189[2mms[22m[39m
+ [32m✓[39m src/RemoteClinicalScribeCard.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 1177[2mms[22m[39m
+     [33m[2m✓[22m[39m shows only allowed draft fields with provenance and adopts into the manual draft callback [33m 1045[2mms[22m[39m
+ [32m✓[39m src/workspace/EncounterDiagnosisPanel.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 150[2mms[22m[39m
+ [32m✓[39m src/workspace/SyntheticAiDraftTool.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 246[2mms[22m[39m
+ [32m✓[39m src/useFocusTrap.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 149[2mms[22m[39m
+ [32m✓[39m src/AppointmentQueuePanel.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 198[2mms[22m[39m
+ [32m✓[39m src/AppDrugErpMappingPanel.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 451[2mms[22m[39m
+     [33m[2m✓[22m[39m requires an explicit human confirmation before writing a mapping [33m 450[2mms[22m[39m
+ [32m✓[39m src/workspace/ui-helpers.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/auth/oidc-client.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/workspace/NurseVitalsPanel.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 158[2mms[22m[39m
+ [32m✓[39m src/workspace/visit-workspace.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/workspace/visit-v4-status.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/workspace/DispenseVerificationWriteGate.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/workspace/NurseWorkspaceView.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 102[2mms[22m[39m
+ [32m✓[39m src/workspace/KnowledgeSourcesPanel.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 58[2mms[22m[39m
+ [32m✓[39m src/workspace/prescription-reuse.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/workspace/visit-fact-copy.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/workspace/BillingShellPage.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 106[2mms[22m[39m
+ [32m✓[39m src/workspace/visible-prescription-draft.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/workspace/VisitHistoryCompanionCard.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 105[2mms[22m[39m
+ [32m✓[39m src/workspace/visit-safety-tone.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/pages/QuickVisit.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 105[2mms[22m[39m
+ [32m✓[39m src/workspace/PlatformAdminWorkspaceView.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 134[2mms[22m[39m
+ [32m✓[39m src/workspace/clinic-medical-profile.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/workspace/in-progress-encounter.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/clinical-scribe/working-note-facts.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/workspace/candidate-apply-gate.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/AppScribeRuntimePanel.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 126[2mms[22m[39m
+ [32m✓[39m src/workspace/prescription-usage-copy.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/clinical-scribe/browser-pcm-wav.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/workspace/local-role-switcher.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/clinical-scribe/artifact-idempotency.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/workspace/workspace-model.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m53 passed[39m[22m[90m (53)[39m
+[2m      Tests [22m [1m[32m281 passed[39m[22m[90m (281)[39m
+[2m   Start at [22m 23:01:22
+[2m   Duration [22m 59.32s[2m (transform 1.51s, setup 15.38s, import 3.62s, tests 18.69s, environment 70.95s)[22m
+

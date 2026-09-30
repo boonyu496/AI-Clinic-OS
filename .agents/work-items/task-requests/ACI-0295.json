@@ -1,0 +1,86 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0295a001-2026-4295-a295-000000000001",
+  "work_item_id": "ACI-0295",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinic-operations-governance",
+  "correlation_id": "0295a001-2026-4295-a295-000000000002",
+  "causation_id": "0295a001-2026-4295-a295-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 policy ruling authorizing full system G1 work items"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner policy ruling authorizing G1 full system rehearsal work items"
+    },
+    {
+      "kind": "approval",
+      "uri": "repo://.agents/work-items/approvals/ACI-0294-owner-final-acceptance.json",
+      "integrity_sha256": "be36453d83af113b60a44558d1c5eba1368bec829de500cc3a22470503435b5e",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner final acceptance of G1-05-B OPS-TASK-01 unlocking G1-05-D"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0295-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review"
+        ]
+      }
+    ]
+  },
+  "assigned_agent": {
+    "agent_id": "clinic-operations-governance",
+    "display_name": "Clinic Operations & Governance Agent"
+  },
+  "implementation_agent": {
+    "agent_id": "antigravity@host",
+    "display_name": "Antigravity on Host"
+  },
+  "task_description": {
+    "summary": "实施 G1-05-D（OPS-PAPER-01）：停写机制（RB-STOP-WRITE）、纸质连续性与只读补录对账演练。实现系统异常或演练时一键切入 RB-STOP-WRITE 状态并拦截全业务写入（HTTP 423 Fail-Closed）；提供 5 大纸质单据（PAPER-VISIT/RX/CHARGE/DISPENSE/RECONCILE）高保真打印视图与模板；实现系统恢复后只读补录对账机制，严禁静默覆盖；完成全流程自动化演练测试，覆盖账本条目 SCOPE-OPS-04 与 SCOPE-SEC-02。",
+    "target_release": "v0.2.0-alpha",
+    "priority": "P0",
+    "prerequisites": [
+      "G1-04-B 发药核验已完成",
+      "G1-05-B 今日任务板与日结对账已完成"
+    ],
+    "deliverables": [
+      "services/integration 停写状态机与拦截网关实现",
+      "services/integration 停写与对账路由及自动化测试",
+      "apps/doctor-web 纸质单据可打印排版视图与停写横幅组件",
+      "全流程应急演练测试 app-stop-write-drill.test.ts",
+      "交付说明与自检证据"
+    ]
+  },
+  "integrity_sha256": "48d52ddf31a2e6e4b9a6a38f7a18f16f5052c9d7dd781f0fa33daf04c3546b7e"
+}

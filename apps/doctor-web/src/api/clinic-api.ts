@@ -3892,3 +3892,229 @@ export async function updateDisplayPreferences(
   });
   return response.data.preferences;
 }
+
+export type ClinicOperatingMode = "ACTIVE" | "STOP_WRITE" | "READ_ONLY";
+
+export type PaperDocType =
+  | "PAPER-VISIT"
+  | "PAPER-RX"
+  | "PAPER-CHARGE"
+  | "PAPER-DISPENSE"
+  | "PAPER-RECONCILE";
+
+export type PaperReconciliationStatus =
+  "MATCHED" | "DISCREPANCY_FLAGGED" | "RESOLVED";
+
+export interface StopWriteLatchState {
+  tenantId: string;
+  clinicId: string;
+  mode: ClinicOperatingMode;
+  latchedAt?: string | undefined;
+  latchedBy?: { id: string; role: string; name: string } | undefined;
+  reason?: string | undefined;
+  transitionedToReadOnlyAt?: string | undefined;
+  transitionedToReadOnlyBy?:
+    { id: string; role: string; name: string } | undefined;
+  releasedAt?: string | undefined;
+  releasedBy?: { id: string; role: string; name: string } | undefined;
+  releaseNote?: string | undefined;
+  updatedAt: string;
+}
+
+export interface PaperVisitDetails {
+  chiefComplaint: string;
+  vitalSignsSummary: string;
+  physicianSignature: string;
+}
+
+export interface PaperRxLine {
+  drugCode: string;
+  quantity: number;
+  dosageInstruction: string;
+}
+
+export interface PaperRxDetails {
+  lines: PaperRxLine[];
+  physicianSignature: string;
+}
+
+export interface PaperChargeItem {
+  itemId: string;
+  quantity: number;
+  amountCents: number;
+}
+
+export interface PaperChargeDetails {
+  items: PaperChargeItem[];
+  totalAmountCents: number;
+  settledAmountCents: number;
+}
+
+export interface PaperDispenseLine {
+  drugCode: string;
+  batchNumber: string;
+  quantity: number;
+}
+
+export interface PaperDispenseDetails {
+  lines: PaperDispenseLine[];
+  dispensedAt: string;
+  secondaryChecker: string;
+}
+
+export interface PaperReconcileDetails {
+  targetDate: string;
+  expectedTotalCents: number;
+  actualSettledCents: number;
+  reconciledBy: string;
+}
+
+export type PaperBusinessDetails =
+  | PaperVisitDetails
+  | PaperRxDetails
+  | PaperChargeDetails
+  | PaperDispenseDetails
+  | PaperReconcileDetails;
+
+export interface PaperReconciliationRecord {
+  id: string;
+  tenantId: string;
+  clinicId: string;
+  paperDocType: PaperDocType;
+  paperSerialNo: string;
+  electronicReferenceId: string;
+  patientIdentifier: string;
+  businessDetails?: PaperBusinessDetails | undefined;
+  status: PaperReconciliationStatus;
+  discrepancyNote?: string | undefined;
+  officialReceiptId?: string | undefined;
+  correctionReferenceId?: string | undefined;
+  adjudicationReason?: string | undefined;
+  reconciledBy: { id: string; role: string; name: string };
+  reconciledAt: string;
+  createdAt: string;
+}
+
+export interface PaperReconciliationDoctorSignOff {
+  signedDoctorId: string;
+  signedDoctorName: string;
+  signedAt: string;
+  signOffNote: string;
+  summaryHash: string;
+}
+
+export interface PaperReconciliationSummary {
+  tenantId: string;
+  clinicId: string;
+  mode: ClinicOperatingMode;
+  totalRecords: number;
+  byDocType: Record<PaperDocType, number>;
+  matchedCount: number;
+  discrepancyCount: number;
+  resolvedCount: number;
+  signOff: PaperReconciliationDoctorSignOff | null;
+  canReleaseLatch: boolean;
+}
+
+export async function getStopWriteStatus(): Promise<StopWriteLatchState> {
+  const response = await apiRequest<{ state: StopWriteLatchState }>(
+    "/v1/ops/stop-write/status",
+  );
+  return response.state;
+}
+
+export async function latchStopWrite(
+  reason: string,
+): Promise<StopWriteLatchState> {
+  const response = await apiRequest<{
+    success: boolean;
+    message: string;
+    state: StopWriteLatchState;
+  }>("/v1/ops/stop-write/latch", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ reason }),
+  });
+  return response.state;
+}
+
+export async function transitionStopWriteToReadOnly(
+  note?: string,
+): Promise<StopWriteLatchState> {
+  const response = await apiRequest<{
+    success: boolean;
+    message: string;
+    state: StopWriteLatchState;
+  }>("/v1/ops/stop-write/transition-to-read-only", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ note }),
+  });
+  return response.state;
+}
+
+export async function releaseStopWrite(
+  releaseNote: string,
+): Promise<StopWriteLatchState> {
+  const response = await apiRequest<{
+    success: boolean;
+    message: string;
+    state: StopWriteLatchState;
+  }>("/v1/ops/stop-write/release", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ releaseNote }),
+  });
+  return response.state;
+}
+
+export async function recordPaperReconciliation(input: {
+  paperDocType: PaperDocType;
+  paperSerialNo: string;
+  electronicReferenceId: string;
+  patientIdentifier: string;
+  businessDetails: PaperBusinessDetails;
+  status?: PaperReconciliationStatus | undefined;
+  discrepancyNote?: string | undefined;
+}): Promise<PaperReconciliationRecord> {
+  const response = await apiRequest<{
+    success: boolean;
+    record: PaperReconciliationRecord;
+  }>("/v1/ops/paper-reconciliation/records", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
+  return response.record;
+}
+
+export async function listPaperReconciliationRecords(): Promise<
+  PaperReconciliationRecord[]
+> {
+  const response = await apiRequest<{ records: PaperReconciliationRecord[] }>(
+    "/v1/ops/paper-reconciliation/records",
+  );
+  return response.records;
+}
+
+export async function getPaperReconciliationSummary(): Promise<PaperReconciliationSummary> {
+  const response = await apiRequest<{ summary: PaperReconciliationSummary }>(
+    "/v1/ops/paper-reconciliation/summary",
+  );
+  return response.summary;
+}
+
+export async function signOffPaperReconciliation(
+  signOffNote: string,
+): Promise<PaperReconciliationSummary> {
+  const response = await apiRequest<{
+    success: boolean;
+    message: string;
+    summary: PaperReconciliationSummary;
+  }>("/v1/ops/paper-reconciliation/sign-off", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ signOffNote }),
+  });
+  return response.summary;
+}

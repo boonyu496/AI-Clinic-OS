@@ -2379,6 +2379,16 @@ export class MedplumClinicalGateway
             value: `${input.idempotencyReference}:${index}`,
           },
         ],
+        ...(line.totalQuantity
+          ? {
+              dispenseRequest: {
+                quantity: {
+                  value: Number.parseInt(line.totalQuantity, 10),
+                  unit: line.dispensingUnitLabel ?? line.dispensingUnit,
+                },
+              },
+            }
+          : {}),
         meta: {
           tag: [
             { system: SCOPE_TAG_SYSTEM, code: scope },

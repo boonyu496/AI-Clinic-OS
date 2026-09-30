@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-029401",
+  "work_item_id": "ACI-0294",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-29T23:09:00.000Z",
+  "authorization_source": "Direct owner instruction: 执行签收，并准备下一项任务",
+  "recording_clerk": "antigravity@host",
+  "implementation_principal": "codex@host",
+  "original_implementation_principal": "antigravity@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "CONDITIONAL_PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "accepted_candidate": {
+    "candidate_sha": "99f14bedb4f4b7ea5b891c7541a26f1e925f02bd",
+    "parent_sha": "8099073459f413b77640fe7d553627b4f770e2a7",
+    "validation_report": "VR-029404",
+    "note": "Owner final acceptance granted upon non-implementer independent verification VR-029404 (PASS), verifying all matrix items (OPS-294-00 through OPS-294-05), closing 3 repair items (F01 daily close v2 contract and netCashDrawerMinor verification, F02 general board financial audit and amount redaction, F03 full lifecycle business HTTP API projection and idempotency). Physical PostgreSQL/ERPNext/Medplum/browser E2E remain UNVERIFIED; GO_LIVE_WITHHELD and GL-OBS-5DAY strictly retained."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-029404",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0294-VR-029404.json",
+      "integrity_sha256": "3e42eaa2d37c7ff0f4e134c864fa61082797847ce08ad971c95563a6744ebc07",
+      "conclusion": "PASS",
+      "note": "Clean detached checkout independent review. Candidate 99f14bed merged with accepted baseline 2a380265. Full workspace typecheck 0 errors, ESLint 0 errors, Prettier 100% PASS, targeted tests 169/169 PASS, Doctor Web 281/281 PASS, controlled integration suite 1539 passed / 36 skipped / 0 failed, governance 4-checks passed."
+    }
+  ],
+  "closed_findings": [
+    {
+      "id": "F01",
+      "status": "CLOSED",
+      "resolution": "Merged accepted ACI-0293 baseline (2a380265) providing aci0293-daily-close-v2 contract; gateway verifies netCashDrawerMinor = cashReceived - cashRefund - cashExpense without type casting or zero fabrication."
+    },
+    {
+      "id": "F02",
+      "status": "CLOSED",
+      "resolution": "General board pre-authorizes BILLING_DAILY_SUMMARY_READ; audits BILLING_DAILY_SUMMARY_READ ATTEMPTED before read, fails closed with 503 on audit failure; FAILED on gateway unavailable; completely redacts amount fields from general response."
+    },
+    {
+      "id": "F03",
+      "status": "CLOSED",
+      "resolution": "Today board projections for all 5 business entities driven and verified through real Fastify HTTP API endpoints (encounters, notes, prescriptions, charges, dispensing) with idempotency and non-blocking failure tolerance."
+    }
+  ],
+  "merge_decision": {
+    "decision": "MERGE_AUTHORIZED",
+    "authorized": true,
+    "executed": false,
+    "merge_scope": "Accept ACI-0294 G1-05-B OPS-TASK-01 / SCOPE-OPS-03 today task board, reconciliation gateway, follow-up overlay and exception tracking; advance G1 queue.",
+    "post_merge_gate": "GO_LIVE_WITHHELD and GL-OBS-5DAY remain strictly in effect. Physical PostgreSQL, ERPNext, Medplum, Dex, browser E2E, and production load remain NOT_RUN. No public exposure, no real patient pilot."
+  },
+  "not_accepted": [
+    "Physical PostgreSQL transaction atomicity and network partition recovery",
+    "Real ERPNext live instance stock and journal entry posting",
+    "Real Medplum FHIR live synchronization verification",
+    "Browser E2E or production load verification",
+    "Lifting GO_LIVE_WITHHELD or deleting GL-OBS-5DAY",
+    "Public production traffic or opening ports 80/443",
+    "Real patient pilot"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0294-owner-final-acceptance.md",
+      "integrity_sha256": "1b7b895cd2a5778597d03a603fdde3b3e0d988477dd693fdd8884b2f737dbf4c"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0294-VR-029404.json",
+      "integrity_sha256": "3e42eaa2d37c7ff0f4e134c864fa61082797847ce08ad971c95563a6744ebc07"
+    }
+  ],
+  "integrity_sha256": "1b7b895cd2a5778597d03a603fdde3b3e0d988477dd693fdd8884b2f737dbf4c"
+}

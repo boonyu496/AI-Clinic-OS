@@ -9,7 +9,8 @@
 
 ## 当前未关闭 WorkItem
 
-| ACI-0294 | AWAITING_VALIDATION | G1-05-B（OPS-TASK-01）全套业务路由投影、日结借贷平衡网关与护士财务脱敏已完成返修，待独立第二主体复核。 |
+| ACI-0295 | AWAITING_VALIDATION | G1-05-D（OPS-PAPER-01）停写机制、纸质连续性与对账演练完成 R5 返修（闭环 VR-029504 F0/F1：前置日志入库、装配权威核验器与回执闭环），待独立第二主体技术复核。 |
+| ACI-0294 | ACCEPTED | AP-029401 项目所有者最终验收；G1-05-B（OPS-TASK-01）今日任务板、日结借贷平衡对账单与随访任务完成验收；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |
 | ACI-0293 | ACCEPTED | VR-029303 独立技术复核 CONDITIONAL_PASS；AP-029301 项目所有者最终验收；G1-04-D（OPS-BILL-01）门诊收费、部分付款（挂账/应收记账）与日常支出记录完成验收；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |
 | ACI-0292 | ACCEPTED | VR-029203 独立技术复核 CONDITIONAL_PASS；AP-029201 项目所有者最终验收；G1-04-B（DISP-FEFO-01）发药核验、扫码复核与 FEFO 批次效期匹配完成验收；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |
 | ACI-0291 | ACCEPTED | VR-029104 独立技术复核 CONDITIONAL_PASS / AWAITING_HUMAN_GATE；AP-029101 项目所有者最终验收；G1-04-C（STOCK-POST-01）ERPNext 药品物料显式映射与库存实时过账完成验收；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |

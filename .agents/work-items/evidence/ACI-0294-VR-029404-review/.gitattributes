@@ -1,0 +1,2 @@
+# These files are byte-hashed validation evidence, not source text.
+*.txt -text -diff

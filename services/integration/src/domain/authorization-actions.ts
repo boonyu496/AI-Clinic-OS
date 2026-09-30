@@ -116,6 +116,13 @@ export const authorizationActionIds = {
   PLATFORM_ADMIN_WORKSPACE_READ: "PLATFORM_ADMIN_WORKSPACE_READ",
   CLINIC_ADMIN_WORKSPACE_READ: "CLINIC_ADMIN_WORKSPACE_READ",
   NURSE_WORKSPACE_READ: "NURSE_WORKSPACE_READ",
+  STOP_WRITE_LATCH: "STOP_WRITE_LATCH",
+  STOP_WRITE_READ_ONLY_TRANSITION: "STOP_WRITE_READ_ONLY_TRANSITION",
+  STOP_WRITE_RELEASE: "STOP_WRITE_RELEASE",
+  STOP_WRITE_STATUS_READ: "STOP_WRITE_STATUS_READ",
+  PAPER_RECONCILIATION_WRITE: "PAPER_RECONCILIATION_WRITE",
+  PAPER_RECONCILIATION_READ: "PAPER_RECONCILIATION_READ",
+  PAPER_RECONCILIATION_SIGNOFF: "PAPER_RECONCILIATION_SIGNOFF",
 } as const;
 
 export type AuthorizationAction =
@@ -150,7 +157,8 @@ export const authorizationActionCatalog: Record<
       | "DISPENSE"
       | "KNOWLEDGE_SOURCE"
       | "KNOWLEDGE_REFERENCE"
-      | "INTERNAL_WORKSPACE";
+      | "INTERNAL_WORKSPACE"
+      | "STOP_WRITE_LATCH";
     allowedRoles: readonly ClinicRole[];
     requiredQualification: ClinicalQualificationType | null;
   }
@@ -649,6 +657,41 @@ export const authorizationActionCatalog: Record<
     resourceKind: "INTERNAL_WORKSPACE",
     allowedRoles: ["NURSE"],
     requiredQualification: null,
+  },
+  [authorizationActionIds.STOP_WRITE_LATCH]: {
+    resourceKind: "STOP_WRITE_LATCH",
+    allowedRoles: ["DOCTOR", "CLINIC_ADMIN", "PLATFORM_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.STOP_WRITE_READ_ONLY_TRANSITION]: {
+    resourceKind: "STOP_WRITE_LATCH",
+    allowedRoles: ["DOCTOR", "CLINIC_ADMIN", "PLATFORM_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.STOP_WRITE_RELEASE]: {
+    resourceKind: "STOP_WRITE_LATCH",
+    allowedRoles: ["DOCTOR", "CLINIC_ADMIN", "PLATFORM_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.STOP_WRITE_STATUS_READ]: {
+    resourceKind: "STOP_WRITE_LATCH",
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN", "PLATFORM_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.PAPER_RECONCILIATION_WRITE]: {
+    resourceKind: "STOP_WRITE_LATCH",
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.PAPER_RECONCILIATION_READ]: {
+    resourceKind: "STOP_WRITE_LATCH",
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN", "PLATFORM_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.PAPER_RECONCILIATION_SIGNOFF]: {
+    resourceKind: "STOP_WRITE_LATCH",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
   },
 };
 
