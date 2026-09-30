@@ -66,19 +66,21 @@ async function selfTest() {
   invariant(!isAllowedTarget("192.0.2.10"), "Non-loopback target was accepted");
   const policy = {
     scope: "SELF_TEST",
-    allowedOpenPorts: [443],
-    mustBeClosedPorts: [5432],
+    allowedOpenPorts: [80, 443],
+    mustBeClosedPorts: [3306, 5432, 6379, 8000],
   };
   const result = await scanPolicy(
     "127.0.0.1",
     policy,
     async (_target, port) => ({
       port,
-      open: port === 5432,
+      open: port === 5432 || port === 3306,
     }),
   );
   invariant(
-    !result.passed && result.prohibitedOpenPorts[0] === 5432,
+    !result.passed &&
+      result.prohibitedOpenPorts.includes(5432) &&
+      result.prohibitedOpenPorts.includes(3306),
     "Self-test missed a prohibited open port",
   );
 }

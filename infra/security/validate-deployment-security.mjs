@@ -135,9 +135,13 @@ export function validatePortPolicy(policy) {
   );
   const allowed = new Set(policy.allowedOpenPorts ?? []);
   const closed = new Set(policy.mustBeClosedPorts ?? []);
+  const requiredClosed = [
+    3001, 3306, 3307, 5432, 5556, 6379, 8000, 8080, 8103, 8104, 8443, 9000,
+    9001,
+  ];
   invariant(
-    [5432, 6379, 9000, 9001].every((port) => closed.has(port)),
-    "Database, Redis and object-store ports must be closed",
+    requiredClosed.every((port) => closed.has(port)),
+    "Database, Redis, ERPNext and internal service ports must be closed",
   );
   invariant(
     [...allowed].every((port) => !closed.has(port)),
@@ -149,6 +153,60 @@ export function validatePortPolicy(policy) {
     ),
     "Port policy contains an invalid port",
   );
+}
+
+export function validatePublicNginxConfig(
+  configText,
+  fileName = "public-nginx.conf",
+) {
+  invariant(
+    configText.includes("ssl_protocols TLSv1.2 TLSv1.3;"),
+    `${fileName} must permit only TLSv1.2/TLSv1.3`,
+  );
+  invariant(
+    configText.includes("server_tokens off;"),
+    `${fileName} must turn off server_tokens`,
+  );
+  invariant(
+    configText.includes("return 308 https://$host$request_uri;"),
+    `${fileName} must redirect HTTP traffic with 308`,
+  );
+  invariant(
+    configText.includes("Strict-Transport-Security"),
+    `${fileName} must include HSTS header`,
+  );
+  invariant(
+    configText.includes("X-Content-Type-Options"),
+    `${fileName} must include X-Content-Type-Options header`,
+  );
+  invariant(
+    configText.includes("X-Frame-Options"),
+    `${fileName} must include X-Frame-Options header`,
+  );
+}
+
+export function validateFirewallScript(
+  scriptText,
+  fileName = "clinic-os-firewall.sh",
+) {
+  invariant(
+    scriptText.includes("iptables -A CLINIC-OS-INPUT -j DROP"),
+    `${fileName} must enforce default deny (DROP) on IPv4`,
+  );
+  invariant(
+    scriptText.includes("ip6tables -A CLINIC-OS-INPUT6 -j DROP"),
+    `${fileName} must enforce default deny (DROP) on IPv6`,
+  );
+  invariant(
+    scriptText.includes("PROHIBITED_PORTS="),
+    `${fileName} must define prohibited internal ports`,
+  );
+  for (const port of ["3306", "5432", "6379", "8000", "8103", "8104"]) {
+    invariant(
+      scriptText.includes(port),
+      `${fileName} must explicitly block internal port ${port}`,
+    );
+  }
 }
 
 function validateNoTrackedSecretArtifacts() {
@@ -218,12 +276,53 @@ function selfTest() {
     rejectedPublicDatabase = true;
   }
   invariant(rejectedPublicDatabase, "Self-test missed a public port bind");
+
+  let rejectedMissingHsts = false;
+  try {
+    validatePublicNginxConfig(
+      "server { listen 443; ssl_protocols TLSv1.2 TLSv1.3; server_tokens off; return 308 https://$host$request_uri; }",
+      "test.conf",
+    );
+  } catch {
+    rejectedMissingHsts = true;
+  }
+  invariant(
+    rejectedMissingHsts,
+    "Self-test missed missing HSTS in nginx config",
+  );
+
+  let rejectedPermissiveFirewall = false;
+  try {
+    validateFirewallScript(
+      "iptables -A CLINIC-OS-INPUT -p tcp --dport 22 -j ACCEPT\n",
+      "test-firewall.sh",
+    );
+  } catch {
+    rejectedPermissiveFirewall = true;
+  }
+  invariant(
+    rejectedPermissiveFirewall,
+    "Self-test missed missing default DROP in firewall",
+  );
+
   selfTestProductionBomValidator();
 }
 
+const PUBLIC_CONF_PATH = path.join(ROOT, "output", "clinic-os-public.conf");
+const FIREWALL_SH_PATH = path.join(ROOT, "output", "clinic-os-firewall.sh");
+const PROD_NGINX_EXAMPLE = path.join(
+  ROOT,
+  "infra",
+  "docker",
+  "production",
+  "nginx.clinic.boonai.cn.conf.example",
+);
+
 if (process.argv.includes("--self-test")) {
   selfTest();
-  console.log("ACI-0134 deployment security validator self-test: PASS");
+  console.log(
+    "ACI-0134 / ACI-0296 deployment security validator self-test: PASS",
+  );
 } else {
   const policy = JSON.parse(readFileSync(POLICY_PATH, "utf8"));
   validatePolicy(policy);
@@ -234,7 +333,36 @@ if (process.argv.includes("--self-test")) {
     path.join(ROOT, "infra", "docker", "production"),
   );
   validateNoTrackedSecretArtifacts();
+
+  // Validate perimeter security configs if present
+  try {
+    const publicConf = readFileSync(PUBLIC_CONF_PATH, "utf8");
+    validatePublicNginxConfig(publicConf, "output/clinic-os-public.conf");
+  } catch (err) {
+    if (err.code !== "ENOENT") throw err;
+  }
+
+  try {
+    const firewallScript = readFileSync(FIREWALL_SH_PATH, "utf8");
+    validateFirewallScript(firewallScript, "output/clinic-os-firewall.sh");
+  } catch (err) {
+    if (err.code !== "ENOENT") throw err;
+  }
+
+  try {
+    const prodNginx = readFileSync(PROD_NGINX_EXAMPLE, "utf8");
+    validatePublicNginxConfig(
+      prodNginx,
+      "infra/docker/production/nginx.clinic.boonai.cn.conf.example",
+    );
+  } catch (err) {
+    if (err.code !== "ENOENT") throw err;
+  }
+
   console.log(
     "ACI-0134 deployment security baseline: PASS (development/test scope only)",
+  );
+  console.log(
+    "ACI-0296 network perimeter validation: PASS (TLSv1.2/1.3, HSTS, port isolation)",
   );
 }

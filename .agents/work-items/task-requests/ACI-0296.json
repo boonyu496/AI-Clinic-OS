@@ -1,0 +1,85 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0296a001-2026-4296-a296-000000000001",
+  "work_item_id": "ACI-0296",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "agent-runtime-assurance",
+  "correlation_id": "0296a001-2026-4296-a296-000000000002",
+  "causation_id": "0296a001-2026-4296-a296-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 policy ruling authorizing full system G1 work items"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner policy ruling authorizing G1 full system rehearsal work items"
+    },
+    {
+      "kind": "approval",
+      "uri": "repo://.agents/work-items/approvals/ACI-0295-owner-final-acceptance.json",
+      "integrity_sha256": "fd67a65927ae987aa01a93a836b9131946c65f9152afc45fdfe817a7f0c376c2",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner final acceptance of G1-05-D OPS-PAPER-01"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0296-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review"
+        ]
+      }
+    ]
+  },
+  "assigned_agent": {
+    "agent_id": "agent-runtime-assurance",
+    "display_name": "Agent Runtime Assurance"
+  },
+  "implementation_agent": {
+    "agent_id": "antigravity@host",
+    "display_name": "Antigravity on Host"
+  },
+  "task_description": {
+    "summary": "实施 G1-01-C（PLAT-NET-01）：反向代理 443 单端口收敛、TLS 终结与内部数据库/平台端口屏蔽。生产与测试网络仅公开反代 443 端口，80 端口仅做 ACME 证书挑战与 308 强制跳转；配置 TLSv1.2/1.3 强密码套件、HSTS 与安全响应头；彻底屏蔽内部数据库与平台管理端口公网访问（PostgreSQL 5432, MariaDB 3306/3307, Redis 6379, Medplum 8103, ERPNext 8000/9000/8104, Integration 3001, Dex 5556）；宿主机端口声明 100% 审计并限定 127.0.0.1 回环绑定；提供自动化网络边界机检套件与端口扫描测试，覆盖账本 SCOPE-PLAT-02 与 SCOPE-SEC-01。",
+    "target_release": "v0.2.0-alpha",
+    "priority": "P0",
+    "prerequisites": [
+      "G0 政策与范围闭环已验收"
+    ],
+    "deliverables": [
+      "output/clinic-os-public.conf 与 infra/docker/production Nginx 反代配置规范加固",
+      "infra/docker/production Compose 文件暴露面审计与回环绑定锁定",
+      "output/clinic-os-firewall.sh 主机防火墙基准规则与默认 DROP 机制加固",
+      "infra/security 自动化网络边界机检套件与端口策略扫描测试",
+      "交付说明与自检证据"
+    ]
+  },
+  "integrity_sha256": "6379260a822b7284f9fb9f314f0b9c2a3671c9a2cd8641e5728bec24c0f7e0dc"
+}

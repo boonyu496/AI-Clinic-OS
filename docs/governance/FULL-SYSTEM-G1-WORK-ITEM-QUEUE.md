@@ -23,23 +23,24 @@
 flowchart TD
     classDef ready fill:#e0f2fe,stroke:#0284c7,stroke-width:2px;
     classDef blocked fill:#f3f4f6,stroke:#9ca3af,stroke-width:1px;
+    classDef done fill:#dcfce7,stroke:#16a34a,stroke-width:2px;
 
     G0[G0 政策与范围闭环已验收] --> G1_01_A
     G0 --> G1_01_C
     G0 --> G1_05_A
 
     subgraph Group1 ["G1-01 平台、身份与租户配置"]
-        G1_01_A["G1-01-A (IAM-PROD-01)<br/>平台管理员账号与真实凭据托管"]:::ready
-        G1_01_B["G1-01-B (IAM-SCOPE-01)<br/>四类工作台鉴权与会话即时吊销"]:::blocked
+        G1_01_A["G1-01-A (IAM-PROD-01)<br/>平台管理员账号与真实凭据托管"]:::done
+        G1_01_B["G1-01-B (IAM-SCOPE-01)<br/>四类工作台鉴权与会话即时吊销"]:::done
         G1_01_C["G1-01-C (PLAT-NET-01)<br/>反代 443 收敛与数据库端口屏蔽"]:::ready
         G1_01_A --> G1_01_B
     end
 
     subgraph Group2 ["G1-02 临床事实与问诊闭环"]
-        G1_02_A["G1-02-A (SCRIBE-FIX-01)<br/>讯飞转写 26601/26610 修复"]:::blocked
+        G1_02_A["G1-02-A (SCRIBE-FIX-01)<br/>讯飞转写 26601/26610 修复"]:::ready
         G1_02_B["G1-02-B (SCRIBE-H5-01)<br/>移动端 H5 采音与知情同意"]:::blocked
-        G1_02_C["G1-02-C (CLIN-CORE-01)<br/>真实 Medplum 接诊与并发隔离"]:::blocked
-        G1_02_D["G1-02-D (CLIN-DX-01)<br/>正式病历与诊断确认状态机"]:::blocked
+        G1_02_C["G1-02-C (CLIN-CORE-01)<br/>真实 Medplum 接诊与并发隔离"]:::done
+        G1_02_D["G1-02-D (CLIN-DX-01)<br/>正式病历与诊断确认状态机"]:::done
         G1_01_A --> G1_02_A
         G1_01_B --> G1_02_B
         G1_01_B --> G1_02_C
@@ -48,18 +49,18 @@ flowchart TD
     end
 
     subgraph Group3 ["G1-03 知识、三类用药推荐与安全"]
-        G1_03_A["G1-03-A (KNOW-RULE-01)<br/>三类用药规则包会签与 docs/31 修订"]:::blocked
-        G1_03_B["G1-03-B (KNOW-PROP-01)<br/>真实知识提出器替代合成提出器"]:::blocked
-        G1_03_C["G1-03-C (SAFE-ENGINE-01)<br/>确定性 Safety Engine 与中西药拦截"]:::blocked
+        G1_03_A["G1-03-A (KNOW-RULE-01)<br/>三类用药规则包会签与 docs/31 修订"]:::done
+        G1_03_B["G1-03-B (KNOW-PROP-01)<br/>真实知识提出器替代合成提出器"]:::done
+        G1_03_C["G1-03-C (SAFE-ENGINE-01)<br/>确定性 Safety Engine 与中西药拦截"]:::done
         G1_02_D --> G1_03_A
         G1_03_A --> G1_03_B
         G1_03_B --> G1_03_C
     end
 
     subgraph Group4 ["G1-04 处方、发药、库存与收费"]
-        G1_04_A["G1-04-A (RX-SIGN-01)<br/>医生显式签方与正式处方打印"]:::blocked
-        G1_04_B["G1-04-B (DISP-FEFO-01)<br/>发药核验、扫码复核与 FEFO 批次"]:::blocked
-        G1_04_C["G1-04-C (STOCK-POST-01)<br/>ERPNext 物料映射与负库存硬阻断"]:::blocked
+        G1_04_A["G1-04-A (RX-SIGN-01)<br/>医生显式签方与正式处方打印"]:::done
+        G1_04_B["G1-04-B (DISP-FEFO-01)<br/>发药核验、扫码复核与 FEFO 批次"]:::done
+        G1_04_C["G1-04-C (STOCK-POST-01)<br/>ERPNext 物料映射与负库存硬阻断"]:::done
         G1_04_D["G1-04-D (OPS-BILL-01)<br/>门诊收费、挂账应收与日常支出"]:::done
         G1_03_C --> G1_04_A
         G1_01_A --> G1_04_C
@@ -72,7 +73,7 @@ flowchart TD
         G1_05_A["G1-05-A (A11Y-UX-01)<br/>A11Y 三档字体与 320px/200% 视口"]:::ready
         G1_05_B["G1-05-B (OPS-TASK-01)<br/>今日任务板、日结对账与随访待办"]:::done
         G1_05_C["G1-05-C (MIG-BACKUP-01)<br/>数据备份恢复与损坏镜像拒绝实测"]:::blocked
-        G1_05_D["G1-05-D (OPS-PAPER-01)<br/>停写机制、纸质连续性与只读补录"]:::ready
+        G1_05_D["G1-05-D (OPS-PAPER-01)<br/>停写机制、纸质连续性与只读补录"]:::done
         G1_04_D --> G1_05_B
         G1_01_C --> G1_05_C
         G1_04_B --> G1_05_D
@@ -91,7 +92,7 @@ flowchart TD
 | :--- | :------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------- | :-------- | :------- | :----------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------- |
 | 1    | **G1-01-A**<br/>(`IAM-PROD-01`)  | **平台管理员账号初始化、OIDC/MFA 与真实凭据托管实机装配**<br/>解决 CONF-05 冲突，为合成测试主机与生产环境提供受控 PLATFORM_ADMIN 账号，托管真实 Dex 与外部 Provider 密钥，禁止代码中硬编码。<br/>_【已验收：ACI-0283 / AP-028301 ACCEPTED】_ | `SCOPE-IAM-02`<br/>`SCOPE-PLAT-01` | G0 已完成 | 3 天     | `services/integration/src/adapters/auth/**`<br/>`infra/security/**`<br/>`infra/docker/**`                          | 平台管理员账号可通过 Dex OIDC/MFA 成功登录；外部密钥从 KMS/受控安全环境注入；严禁提交 `.env` 或泄露密钥至日志。 |
 | 2    | **G1-01-B**<br/>(`IAM-SCOPE-01`) | **四类内部工作台服务端鉴权隔离、邀请制与会话即时吊销**<br/>实现 `/platform-admin`、`/clinic-admin`、`/doctor`、`/nurse` 服务端鉴权中间件；员工邀请链接过期失效、账号禁用即时吊销会话负例。<br/>_【已验收：ACI-0284 / AP-028401 ACCEPTED】_   | `SCOPE-IAM-01`<br/>`SCOPE-IAM-03`  | G1-01-A   | 3 天     | `services/integration/src/routes/**`<br/>`services/integration/src/domain/authorization*`<br/>`apps/doctor-web/**` | 越权访问 100% 返回 403；禁用账号会话立即失效；员工公开自注册彻底阻断。                                          |
-| 3    | **G1-01-C**<br/>(`PLAT-NET-01`)  | **反向代理 443 单端口收敛、TLS 终结与内部数据库/平台端口屏蔽**<br/>生产与测试网络仅公开反代 443 端口，Postgres/Redis/Medplum/ERP 管理端口公网屏蔽并机检扫描验证。                                                                            | `SCOPE-PLAT-02`<br/>`SCOPE-SEC-01` | G0 已完成 | 2 天     | `infra/docker/**`<br/>`output/clinic-os-public.conf`<br/>`infra/security/scan-loopback-ports.mjs`                  | 本地与远程端口扫描证实公网仅 443 监听；PostgreSQL、Redis、ERPNext 内部端口公网拒绝。                            |
+| 3    | **G1-01-C**<br/>(`PLAT-NET-01`)<br/>_【实施中：ACI-0296】_ | **反向代理 443 单端口收敛、TLS 终结与内部数据库/平台端口屏蔽**<br/>生产与测试网络仅公开反代 443 端口，Postgres/Redis/Medplum/ERP 管理端口公网屏蔽并机检扫描验证。                                                                            | `SCOPE-PLAT-02`<br/>`SCOPE-SEC-01` | G0 已完成 | 2 天     | `infra/docker/**`<br/>`output/clinic-os-public.conf`<br/>`infra/security/scan-loopback-ports.mjs`                  | 本地与远程端口扫描证实公网仅 443 监听；PostgreSQL、Redis、ERPNext 内部端口公网拒绝。                            |
 
 ### Group 2: G1-02 临床事实与问诊闭环
 
@@ -126,17 +127,17 @@ flowchart TD
 | 15   | **G1-05-A**<br/>(`A11Y-UX-01`)                                                  | **A11Y 三档字体服务端同步、320px/200% 视口无水平死锁与触控目标**<br/>标准（16px）、大号（19px）、特大号（22px）字体切换并持久化；320 CSS px 与 200% 缩放布局重排正常，关键操作按钮可见。 | `SCOPE-A11Y-01`<br/>`SCOPE-A11Y-02` | G0 已完成 | 3 天     | `packages/design-tokens/**`<br/>`apps/doctor-web/src/styles.css`<br/>`apps/doctor-web/src/**`     | 320px 视口下全流程无横向死锁截断；触控目标不小于 44×44px；大字版打印体验正常。 |
 | 16   | **G1-05-B**<br/>(`OPS-TASK-01`)<br/>_【已验收：ACI-0294 / AP-029401 ACCEPTED】_ | **今日任务板、日结对账、随访任务与异常待办**<br/>就诊状态流转；日结对账平衡（收费、退款、挂账与支出匹配）；随访任务自动投影。                                                            | `SCOPE-OPS-03`                      | G1-04-D   | 3 天     | `services/integration/src/routes/today-board*`<br/>`services/integration/src/domain/today-board*` | 日结对账单无借贷差额；随访任务与跨日待办正确生成；审计无泄露。                 |
 | 17   | **G1-05-C**<br/>(`MIG-BACKUP-01`)                                               | **数据备份恢复演练、损坏镜像导入拒绝负例实测与 RPO/RTO 实测**<br/>隔离环境实测数据备份与恢复流程；损坏镜像与哈希不匹配拒绝导入负例；实测关键数据 RPO ≤ 15m、RTO ≤ 4h。                   | `SCOPE-MIG-01`<br/>`SCOPE-MIG-02`   | G1-01-C   | 4 天     | `infra/operations/recovery-lab/**`<br/>`scripts/migration-lab/**`                                 | 损坏备份导入 100% 拦截并报错；实测 RPO ≤ 15 分钟、RTO ≤ 4 小时有完整日志记录。 |
-| 18   | **G1-05-D**<br/>(`OPS-PAPER-01`)                                                | **停写机制（RB-STOP-WRITE）、纸质连续性与只读补录对账演练**<br/>演练或生产异常时一键切入 `RB-STOP-WRITE`；纸质接诊单打印；系统恢复后只读补录与手工对账机制。                             | `SCOPE-OPS-04`<br/>`SCOPE-SEC-02`   | G1-04-B   | 3 天     | `docs/18-PAPER-CONTINUITY.md`<br/>`infra/operations/pilot-monitor/**`                             | 发生 P0 时停写机制立即切断写权限；纸质连续性接诊表格打印完备；补录后账实相符。 |
+| 18   | **G1-05-D**<br/>(`OPS-PAPER-01`)<br/>_【已验收：ACI-0295 / AP-029501 ACCEPTED】_ | **停写机制（RB-STOP-WRITE）、纸质连续性与只读补录对账演练**<br/>演练或生产异常时一键切入 `RB-STOP-WRITE`；纸质接诊单打印；系统恢复后只读补录与手工对账机制。                             | `SCOPE-OPS-04`<br/>`SCOPE-SEC-02`   | G1-04-B   | 3 天     | `docs/18-PAPER-CONTINUITY.md`<br/>`infra/operations/pilot-monitor/**`<br/>`.agents/work-items/**` | 发生 P0 时停写机制立即切断写权限；纸质连续性接诊表格打印完备；补录后账实相符；通过 VR-029509 与 AP-029501。 |
 
 ---
 
 ## 三、当前可立即领取的子项（前置依赖已满足）
 
-当前 `G1-01-A`、`G1-01-B`、`G1-02-C`、`G1-02-D`、`G1-03-A`、`G1-03-B`、`G1-03-C`、`G1-04-A`、`G1-04-C`、`G1-04-B`、`G1-04-D`、`G1-05-B` 均已正式验收完成（已关闭 ACI-0283～ACI-0294）。前置依赖已满足且可立即由 AI 领取的工单如下：
+当前 `G1-01-A`、`G1-01-B`、`G1-02-C`、`G1-02-D`、`G1-03-A`、`G1-03-B`、`G1-03-C`、`G1-04-A`、`G1-04-C`、`G1-04-B`、`G1-04-D`、`G1-05-B`、`G1-05-D` 均已正式验收完成（已关闭 ACI-0283～ACI-0295，共计 13 项完成）。`G1-01-C` 已由 ACI-0296 申领实施中。其余前置依赖已满足且可立即由 AI 领取的工单如下（共 2 项就绪）：
 
-1. **首要优先推荐（顺接运营风控）**：`G1-05-D`（`OPS-PAPER-01`：停写机制（RB-STOP-WRITE）、纸质连续性与只读补录对账演练）——顺接发药核验（G1-04-B）与任务板异常对账（G1-05-B），前置依赖已全部闭环；
-2. **重点并行（AI/录音）**：`G1-02-A`（`SCRIBE-FIX-01`：讯飞语音转写 26601/26610 云端阻断修复与真机现场联调）——解决 ASR 云端报错，前置依赖 G1-01-A 已满足；
-3. **重点并行（网络安全）**：`G1-01-C`（`PLAT-NET-01`：反向代理 443 单端口收敛、TLS 终结与内部数据库/平台端口屏蔽）——解决网络安全隔离；
-4. **独立并行（无障碍）**：`G1-05-A`（`A11Y-UX-01`：A11Y 三档字体服务端同步、320px/200% 视口无水平死锁与触控目标）——纯前端无障碍体验。
+1. **重点推进（语音转写修复）**：`G1-02-A`（`SCRIBE-FIX-01`：讯飞语音转写 26601/26610 云端阻断修复与真机现场联调）——3 个工作日，前置依赖 G1-01-A 已闭环就绪，完成后解锁 G1-02-B（移动端 H5 采音）；
+2. **独立并行（无障碍体验）**：`G1-05-A`（`A11Y-UX-01`：A11Y 三档字体服务端同步、320px/200% 视口无水平死锁与触控目标）——3 个工作日，纯前端与样式，无前置依赖。
 
 任何领取必须遵循：一次一个工单、在 `AI-ONDUTY.md` 登记、实施后由非实施 AI 复核、所有者验收后合入。
+
+

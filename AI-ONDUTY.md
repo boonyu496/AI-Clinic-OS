@@ -1,27 +1,23 @@
-# 在岗锁（AI On-Duty Lock）
+# AI 在岗状态（唯一在岗锁）
 
-> 协作总纲见 `docs/governance/MULTI-AI-COLLABORATION-PROTOCOL.md`。一次只能有一个 AI 工具处于 `ACTIVE` 状态修改工作树。开工前必须读本文件，离岗时必须更新本文件并交接。
+- 状态：FREE
+- 在岗主体：antigravity@host
+- 申领时间：2026-09-30 19:45:00 +08:00
+- 最后活动时间：2026-09-30 20:05:00 +08:00
+- 预计离岗时间：2026-09-30 20:05:00 +08:00
+- 当前主线任务：ACI-0296（G1-01-C / PLAT-NET-01）反向代理 443 单端口收敛、TLS 终结与内部端口屏蔽实施完成，已提交独立复核
+- 允许修改路径：
+  - .agents/work-items/**
+  - AI-HANDOFF.md
+  - AI-ONDUTY.md
+  - docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.*
+  - infra/docker/**
+  - infra/security/**
+  - output/clinic-os-public.conf
+  - output/clinic-os-firewall.sh
+- 当前工作基线：
+  - 起始 SHA：65ec0dc26caabc12d2d1980db744ddeed8e75997
+  - 前序验收：AP-029501 (ACCEPTED)
+- 本次结果：实施完成，各项自动化测试、安全机检与治理四检 100% PASS，已出具交付凭单与证据，工单转为 AWAITING_VALIDATION。
+- 下一步交接：等待独立第二主体（建议 codex@host）在干净 detached 工作树执行独立技术复核并出具 VR-029601。
 
-## 当前状态
-
-- **状态**: FREE
-- **当前在岗**: 空闲（上一在岗：antigravity@host）
-- **上岗时间**: 2026-09-29T15:55:00+08:00
-- **离岗时间**: 2026-09-29T16:45:00+08:00
-- **当前主线任务**: ACI-0293 依据 VR-029302 固定矩阵（BILL-00 至 BILL-06）完成闭环返修，已产出确切候选提交并完成 clean detached 检出复算。
-- **允许修改路径**: 无（空闲状态，禁止修改工作树）。
-- **起始 SHA**: 隔离提交 `e51bbd21ab634295ef15d3745de0f18756aa9a5b`。
-- **结果 SHA**: 候选提交 `8fe0f0e0af0b47e3d230c3eab4d2e3fcfe48005e`。
-- **下一步**: 由独立第三方 AI（`codex@host` 或 `cursor@host`）申领在岗锁，对 Candidate `8fe0f0e0af0b47e3d230c3eab4d2e3fcfe48005e` 依 BILL-00 至 BILL-06 执行独立技术复核。
-
----
-
-## 历史交接摘要（最近 5 次）
-
-| 离岗时间         | 离岗 AI          | 完成任务                                            | 下一步建议                                             | 接手 AI           |
-| ---------------- | ---------------- | --------------------------------------------------- | ------------------------------------------------------ | ----------------- |
-| 2026-09-29 16:45 | antigravity@host | ACI-0293 闭环返修（真实 ERP 支出、双口径日结、未决锁与自哈希重绑），候选 8fe0f0e0 | 由独立第三方 AI 申领复核 Candidate 8fe0f0e0            | 待定              |
-| 2026-09-29 15:53 | codex@host       | ACI-0293 转交其他 AI 返修（保留原操作键并测试 409 策略） | 接续返修真实 ERP 支出凭证与双口径日结                  | antigravity@host  |
-| 2026-09-29 15:47 | codex@host       | ACI-0293 步骤二复核 FAIL 与隔离止损返修，候选 e51bbd21 | 非本返修 AI 按 BILL-00 至 BILL-06 复核                 | 待定              |
-| 2026-09-29 12:20 | antigravity@host | G1-04-D（OPS-BILL-01 / ACI-0293）门诊收费、挂账欠款、日常支出实施测试 | 由独立第三方 AI 申领复核 ACI-0293                      | 待定              |
-| 2026-09-29 11:25 | antigravity@host | ACI-0292 确证 VR-029203 与终验签收 AP-029201 归档   | 申领 G1-04-D（门诊收费）或 G1-05-D（停写对账）        | 待定              |

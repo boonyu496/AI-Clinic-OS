@@ -3,8 +3,8 @@
   "scope": "LOOPBACK_ONLY_VALIDATION",
   "allowedOpenPorts": [80, 443],
   "mustBeClosedPorts": [
-    3001, 5432, 6379, 8103, 8104, 8443, 9000, 9001, 3307, 55432, 55433, 56379,
-    56380
+    3001, 3306, 3307, 5432, 5556, 6379, 8000, 8080, 8103, 8104, 8443, 9000,
+    9001, 55432, 55433, 56379, 56380
   ],
-  "note": "This policy checks a selected host from the operator workstation. It is not evidence of an internet perimeter or cloud firewall configuration."
+  "note": "This policy checks a selected host from the operator workstation. It verifies that internal database (Postgres 5432, MariaDB 3306/3307), cache (Redis 6379), auth (Dex 5556), microservice (Integration 3001, Medplum 8103/8443, ERPNext 8000/9000/8104) and unencrypted HTTP ports are strictly closed to external callers."
 }

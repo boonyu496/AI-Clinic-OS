@@ -1,0 +1,154 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0296a001-2026-4296-a296-000000000001",
+  "work_item_id": "ACI-0296",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "agent-runtime-assurance",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0296a001-2026-4296-a296-000000000002",
+  "causation_id": "0296a001-2026-4296-a296-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-01-C network perimeter hardening"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "evidence",
+      "uri": "repo://.agents/work-items/evidence/ACI-0296-network-perimeter-delivery.md",
+      "integrity_sha256": "3762564a937727c7f66a9be98d2550b9e748a57dfb99f78703c989d35ef4a3fb",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Delivery evidence report for network perimeter 443 single port and internal port shielding"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-G101C-AUTHORIZATION",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "policy_ruling"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "完成 G1-01-C (PLAT-NET-01) 反向代理 443 单端口收敛、TLS 终结与内部数据库/平台端口屏蔽。生产及测试配置收敛业务公开入口至 443，80 仅作 ACME 挑战与 308 重定向；配置 TLSv1.2/1.3 强密码套件、HSTS 及安全响应头；彻底屏蔽 17 个内部敏感与数据库端口；主机防火墙实施默认 DROP 白名单模型及多端口显式 DROP；机检套件全部 100% PASS；保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。",
+  "artifacts": [
+    {
+      "kind": "spec",
+      "uri": "repo://infra/security/port-policy.json",
+      "integrity_sha256": "a851cb3c18338029b09e50411324e2acd7c19e016a913d15abb964efba3cd88a",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://output/clinic-os-public.conf",
+      "integrity_sha256": "3f8a2fc056584d24766c32aabe9efc35982a0255ab476fa8dfffe4641799ea7f",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://output/clinic-os-firewall.sh",
+      "integrity_sha256": "7af4f10f1250899655553b7149daf657645f2d513774ac964abe426b3d99df03",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://infra/docker/production/nginx.clinic.boonai.cn.conf.example",
+      "integrity_sha256": "8a73abccbee18eac89710f452cfab5208d3ed0fbce079c88bdc40f4925b191e2",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://infra/security/validate-deployment-security.mjs",
+      "integrity_sha256": "d89c8d60d4e5265a06887b6a59b70d13b50c0db9ec12866dd4e25101ce78e6d1",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://infra/security/scan-loopback-ports.mjs",
+      "integrity_sha256": "812864be2708e55e3c6c920939973fe47b9009301e95f31d8361bfc5b42a21b4",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "audit",
+      "uri": "repo://.agents/work-items/evidence/ACI-0296-network-perimeter-delivery.md",
+      "integrity_sha256": "3762564a937727c7f66a9be98d2550b9e748a57dfb99f78703c989d35ef4a3fb",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "BOUND-G1-01C-SINGLE-PORT-443",
+    "BOUND-G1-01C-TLS-TERMINATION-HSTS",
+    "BOUND-G1-01C-INTERNAL-PORT-SHIELDING",
+    "BOUND-G1-01C-FIREWALL-DEFAULT-DROP"
+  ],
+  "risk_and_fallback": "公网生产云主机网络变更必须严格保留受限 SSH 通道，测试环境回环及端口屏蔽异常时可通过备份防火墙规则及 Nginx 配置进行回滚；保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "Independent non-antigravity@host reviewer conducts independent technical review in clean detached worktree",
+      "Confirm all mustBeClosedPorts (3306, 5432, 6379, 8000, etc.) are shielded",
+      "Confirm TLSv1.2/1.3, HSTS and security headers in Nginx configuration",
+      "Confirm firewall script default deny DROP and explicit drop rules",
+      "All security tests and four governance checks 100% PASS"
+    ],
+    "blocked_by": [
+      "independent ValidationReport not issued",
+      "GO_LIVE_WITHHELD and GL-OBS-5DAY"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0296.json",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementation principal antigravity@host"
+    },
+    "validation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0296.json",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Independent validation principal codex@host"
+    },
+    "approval_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Approver project_owner@ai-clinic-os"
+    },
+    "separation_status": "VERIFIED_SEPARATE_ACTORS"
+  },
+  "status": "PRODUCED",
+  "integrity_sha256": "a328f19c0d35760305935d0d0cca59aae73befa37747d04197595026bd7d1c3e"
+}
