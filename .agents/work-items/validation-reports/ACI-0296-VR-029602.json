@@ -1,0 +1,113 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-029602",
+  "work_item_id": "ACI-0296",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "SECURITY",
+  "commit_or_tree_ref": "ac663ed1a8d82299f92dc6422086ea4885443e5d",
+  "commands": [
+    "git show -s --format=%H%n%P HEAD; git status --porcelain; git diff-tree --no-commit-id --name-only -r HEAD",
+    "git diff HEAD^ HEAD --check",
+    "corepack pnpm validate:deployment-security",
+    "node infra/security/scan-loopback-ports.mjs --target 127.0.0.1",
+    "bash infra/security/test-firewall-script.sh",
+    "corepack pnpm test:pre-pilot-gates",
+    "corepack pnpm typecheck",
+    "npx eslint infra/security; npx prettier --check",
+    "node .agents/scripts/check-governance.mjs; node .agents/scripts/check-work-items.mjs; node .agents/scripts/check-handoffs.mjs; node .agents/scripts/check-sensitive-logs.mjs",
+    "independent root self-hash, repo reference and changed-path reconciliation"
+  ],
+  "results": [
+    {
+      "command": "exact SHA ac663ed1, Parent 9814fa41 and clean detached checkout",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0296-VR-029602.md",
+        "integrity_sha256": "56bb73a562d82a7b81920b7ae0f416f715680b192aec91933e1031afe0ea6018"
+      }
+    },
+    {
+      "command": "git diff HEAD^ HEAD --check whitespace validation",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0296-VR-029602.md",
+        "integrity_sha256": "56bb73a562d82a7b81920b7ae0f416f715680b192aec91933e1031afe0ea6018"
+      }
+    },
+    {
+      "command": "deployment security validator and loopback port scanner self-tests and scans",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0296-VR-029602.md",
+        "integrity_sha256": "56bb73a562d82a7b81920b7ae0f416f715680b192aec91933e1031afe0ea6018"
+      }
+    },
+    {
+      "command": "firewall staged script batching, atomic switch and failure rollback simulation",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0296-VR-029602.md",
+        "integrity_sha256": "56bb73a562d82a7b81920b7ae0f416f715680b192aec91933e1031afe0ea6018"
+      }
+    },
+    {
+      "command": "pre-pilot gates synthetic verification and workspace typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0296-VR-029602.md",
+        "integrity_sha256": "56bb73a562d82a7b81920b7ae0f416f715680b192aec91933e1031afe0ea6018"
+      }
+    },
+    {
+      "command": "eslint, prettier check and governance four checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0296-VR-029602.md",
+        "integrity_sha256": "56bb73a562d82a7b81920b7ae0f416f715680b192aec91933e1031afe0ea6018"
+      }
+    },
+    {
+      "command": "root self-hash, repo reference and changed-path reconciliation",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0296-VR-029602.md",
+        "integrity_sha256": "56bb73a562d82a7b81920b7ae0f416f715680b192aec91933e1031afe0ea6018"
+      }
+    },
+    {
+      "command": "real cloud host iptables application, DNS and production TLS traffic",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0296-VR-029602.md",
+        "integrity_sha256": "56bb73a562d82a7b81920b7ae0f416f715680b192aec91933e1031afe0ea6018"
+      }
+    }
+  ],
+  "coverage": [
+    "VR-029601 F1-F6 repair closure verification",
+    "ACI-0296 acceptance criteria 1-6, G1-01-C / PLAT-NET-01 network perimeter review",
+    "Candidate provenance, root self-hash, repository reference bytes and changed-path reconciliation"
+  ],
+  "unverified_items": [
+    "real IPv4/IPv6 firewall application and rollback on cloud hosts",
+    "real Nginx configuration loading, ACME challenge and TLS requests on cloud hosts",
+    "target host Docker Compose runtime and public port exposure",
+    "DNS, certificates, production traffic and patient workflows"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0296-VR-029602.md",
+      "integrity_sha256": "56bb73a562d82a7b81920b7ae0f416f715680b192aec91933e1031afe0ea6018"
+    }
+  ],
+  "integrity_sha256": "16679e17de97ef2f1c4dc9c4a423a82ca28df72d600b7f1606dd3567cda9a9f1"
+}

@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0295",
   "title": "OPS-PAPER-01 / G1-05-D 停写机制（RB-STOP-WRITE）、纸质连续性与只读补录对账演练",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -75,9 +75,22 @@
     "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
     "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
   },
-  "integrity_sha256": "469fe80633d25f051eb4f7212d8c524f7de7add44a9c55ecfd02e4b53b440dde",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0295.json",
     "integrity_sha256": "1676d3275fcfaaea3e8d44592298501216719e9c769260fa6316cb909e3ce3a1"
-  }
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0295-VR-029509.json",
+    "integrity_sha256": "e08b408e0dcbed113cfa13c766a6ca89b0a77e4ec1aaab3a30261fddccdb7df4",
+    "report_id": "VR-029509",
+    "conclusion": "PASS"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0295-owner-final-acceptance.json",
+    "integrity_sha256": "fd67a65927ae987aa01a93a836b9131946c65f9152afc45fdfe817a7f0c376c2",
+    "acceptance_id": "AP-029501",
+    "conclusion": "ACCEPTED"
+  },
+  "notes": "ACCEPTED via AP-029501 after VR-029509 PASS. Exact candidate SHA 783a2fbec3692a3f6d1a2ba86c25a5b38a52d744 verified in clean detached review worktree. RB-STOP-WRITE fail-closed latch, 5 paper vouchers printing, and authoritative read-only reconciliation pass. GO_LIVE_WITHHELD and GL-OBS-5DAY strictly retained.",
+  "integrity_sha256": "c8f3f4dfae4ec44bd14ebdc649dbee9ef855346600314b863de3f902723e2602"
 }

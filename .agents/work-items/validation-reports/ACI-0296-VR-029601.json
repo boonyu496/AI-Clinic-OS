@@ -1,0 +1,95 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-029601",
+  "work_item_id": "ACI-0296",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "SECURITY",
+  "commit_or_tree_ref": "9814fa41eb7830b458c203f846ec0afa46190c45",
+  "commands": [
+    "git show -s --format=%H%n%P HEAD; git status --porcelain; git diff-tree --no-commit-id --name-only -r HEAD",
+    "git diff HEAD^ HEAD --check",
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm validate:deployment-security",
+    "corepack pnpm test:pre-pilot-gates",
+    "corepack pnpm typecheck",
+    "corepack pnpm validate:agent-governance; corepack pnpm validate:work-items; corepack pnpm validate:handoffs; corepack pnpm scan:sensitive-logs",
+    "node infra/security/scan-loopback-ports.mjs --target 127.0.0.1",
+    "independent read-only firewall, nginx, scanner and SHA-256 adversarial probes"
+  ],
+  "results": [
+    {
+      "command": "exact SHA, Parent and clean detached checkout",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0296-VR-029601.md",
+        "integrity_sha256": "d67fab3d5dddaf1eca264ecada3af7192d231128063e9e4973b5d640c5be3e73"
+      }
+    },
+    {
+      "command": "frozen install, deployment validator, synthetic gates, typecheck, lint/format and governance four checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0296-VR-029601.md",
+        "integrity_sha256": "d67fab3d5dddaf1eca264ecada3af7192d231128063e9e4973b5d640c5be3e73"
+      }
+    },
+    {
+      "command": "git diff HEAD^ HEAD --check",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0296-VR-029601.md",
+        "integrity_sha256": "d67fab3d5dddaf1eca264ecada3af7192d231128063e9e4973b5d640c5be3e73"
+      }
+    },
+    {
+      "command": "read-only adversarial firewall, nginx and scanner probes",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0296-VR-029601.md",
+        "integrity_sha256": "d67fab3d5dddaf1eca264ecada3af7192d231128063e9e4973b5d640c5be3e73"
+      }
+    },
+    {
+      "command": "root self-hash, repo reference and changed-path reconciliation",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0296-VR-029601.md",
+        "integrity_sha256": "d67fab3d5dddaf1eca264ecada3af7192d231128063e9e4973b5d640c5be3e73"
+      }
+    },
+    {
+      "command": "real host iptables, nginx, Docker, IPv4/IPv6 public scan, DNS and TLS verification",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0296-VR-029601.md",
+        "integrity_sha256": "d67fab3d5dddaf1eca264ecada3af7192d231128063e9e4973b5d640c5be3e73"
+      }
+    }
+  ],
+  "coverage": [
+    "ACI-0296 acceptance criteria 1-6, G1-01-C / PLAT-NET-01 static and simulated network perimeter review",
+    "Candidate provenance, root self-hash, repository reference bytes and changed-path reconciliation"
+  ],
+  "unverified_items": [
+    "real IPv4/IPv6 firewall application and rollback",
+    "real Nginx configuration loading, ACME challenge and TLS requests",
+    "target host Docker Compose runtime and public port exposure",
+    "DNS, certificates, production traffic and patient workflows"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0296-VR-029601.md",
+      "integrity_sha256": "d67fab3d5dddaf1eca264ecada3af7192d231128063e9e4973b5d640c5be3e73"
+    }
+  ],
+  "integrity_sha256": "0b1f1b89e953b177a99799502db6ff741ec724638b5f7b9240d914e1f372e7f4"
+}

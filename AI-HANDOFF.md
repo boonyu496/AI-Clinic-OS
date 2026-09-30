@@ -16884,3 +16884,104 @@ epo:// 原始哈希/自哈希复算 PASS；四份治理 JSON Schema PASS；git d
   - 释放锁（`AI-ONDUTY.md` 设为 `FREE`）；
   - 提请独立复核主体执行技术复核并出具 `VR-029601`。
 - **建议使用的技能**: 无。
+
+## 2026-09-30 20:43 +08:00｜codex@host｜ACI-0296 VR-029601 独立技术复核
+
+- 状态：FAIL / REQUEST_CHANGES；ACI-0296 保持 AWAITING_VALIDATION。Candidate 9814fa41eb7830b458c203f846ec0afa46190c45，直接 Parent 65ec0dc26caabc12d2d1980db744ddeed8e75997，在独立干净 detached 工作树复核，候选代码未改、未 merge/push/deploy。报告：.agents/work-items/validation-reports/ACI-0296-VR-029601.md 与同名 JSON。
+- 目标与结果：按 G1-01-C / PLAT-NET-01 六项验收条件审查。F1 防火墙单条 multiport 列 17 端口超过 15 上限，且先清空已生效链；F2 operations SSH 存在任意来源放行；F3 生产 Nginx 示例所有 80 请求均 308，缺 ACME 例外；F4 回环扫描把配置明确开放的 3001/5556/8080/8104 判违规且不能证明公网；F5 WorkItem/AgentOutput 根自哈希不符、缺 changed_paths、前置批准引用未纳入 Candidate；F6 提交差异空白检查失败。逐项触发、最小修复、测试和复验标准见报告。
+- 变更文件：仅共享工作树的两份 VR-029601 报告、本交接、AI-HANDOFF.md、AI-ONDUTY.md 与 C:\Temp\ai-clinic-os-handoff.md；独立候选工作树保持 clean detached。
+- 检查：exact SHA/Parent/16 路径、frozen install、部署静态机检、synthetic pre-pilot、typecheck、ESLint/Prettier、治理四检均 PASS；独立只读负例证明原配置仍被静态机检放行；根自哈希 2/3 不符、16 个 repo 引用 1 个缺失；git diff --check FAIL。报告 JSON schema、自哈希及 7/7 报告引用哈希 PASS。当前工作站 loopback 扫描端口全闭仅说明本机，不说明目标云主机。
+- 数据归属/权限/审计/临床安全：未接触患者数据，未登录或改动云主机、DNS、真实证书和防火墙；Medplum/ERPNext 数据归属不变。真实 IPv4/IPv6 主机规则、Nginx/TLS、外部端口扫描均 NOT_RUN / UNVERIFIED。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 保持。
+- 下一步：实施方按 VR-029601 F1–F6 一次性返修并冻结新的 Candidate/Parent/完整路径/哈希，提供隔离规则安装及外部扫描受控证据；由另一非实施主体再次独立复核。建议技能：Netfilter/Nginx 配置验证、独立复核协议。
+
+## 2026-09-30 21:54 +08:00｜codex@host｜ACI-0296 / VR-029601 F1–F6 隔离返修交接
+
+- 状态：实施自验 TESTED（静态、假命令及本地测试），ACI-0296 仍 AWAITING_VALIDATION；原 VR-029601 FAIL / REQUEST_CHANGES 保留。隔离分支 codex/aci-0296-vr-029601-repair 的新 Candidate ac663ed1a8d82299f92dc6422086ea4885443e5d，直接 Parent 9814fa41eb7830b458c203f846ec0afa46190c45，18 条变更路径，提交工作树 clean；未 merge/push/deploy。
+- 目标与结果：修复 F1 防火墙双栈分批与完整链切换/失败撤回、F2 operations SSH 限定临床来源、F3 HTTP ACME 例外、F4 回环与外部端口扫描分级、F5 批准证据原字节及自哈希/路径清单、F6 Candidate 差异空白。详情见 .agents/work-items/evidence/ACI-0296-VR-029601-repair-delivery.md；原独立报告不改。
+- 变更文件：精确 18 路径见 Candidate .agents/work-items/agent-outputs/ACI-0296.json 的 changed_paths；共享工作树只追加 AI-HANDOFF.md 与 .agents/work-items/handoffs/ACI-0296.md、释放 AI-ONDUTY.md、覆盖 C:\Temp\ai-clinic-os-handoff.md，既有脏改动均保留。
+- 实际检查：部署安全静态机检/负例、WSL 假 iptables 双栈与故障注入、production-platform 18 tests、pre-pilot synthetic、typecheck、改动文件 Prettier/ESLint、治理四检与敏感日志扫描 PASS；根自哈希 5/5、repo 原始字节引用 18/18、changed_paths 18/18、提交 diff --check PASS。未运行真实 iptables/ip6tables、Nginx/ACME、Docker、真实 IPv4/IPv6 外部扫描。
+- 数据归属/权限/审计/临床安全：无患者数据读写、无服务端权限/API/迁移变更；Medplum/ERPNext 归属不变。代码默认封闭 operations SSH 非授权来源；真实主机边界仍 UNVERIFIED，GO_LIVE_WITHHELD、GL-OBS-5DAY 不变。
+- 下一步：由未参与本次实施的其他 AI 在干净 detached 独立树检出确切 Candidate，复算 Parent/18 路径/原字节哈希并按 ACI-0296 合同复核；真实主机部署和外部扫描须另走受控授权。建议技能：Netfilter/Nginx 配置验证、独立技术复核协议。
+
+## 2026-09-30 22:15 +08:00｜antigravity@host｜ACI-0296 VR-029602 独立技术复核 PASS
+
+- **更新时间与状态**: 2026-09-30 22:15 GMT+8, VALIDATED_CANDIDATE (VR-029602 PASS)
+- **任务目标**: 针对 ACI-0296（G1-01-C / PLAT-NET-01）返修 Candidate ac663ed1a8d82299f92dc6422086ea4885443e5d（直接 Parent 9814fa41eb7830b458c203f846ec0afa46190c45）执行第二轮独立技术复核，逐项核验 VR-029601 提出的 F1–F6 缺陷闭环情况。
+- **完成结果**:
+  1. 在独立干净 detached 工作树 C:\Temp\clinic-aci0296-review-ac663ed 检出确切 Candidate，工作树干净无未跟踪；
+  2. **F1 [P0] 闭环**: 防火墙脚本使用 append_prohibited_ports 将 17 个禁止端口按每组 <= 15 个切分两批（15+2）写入规则，采用临时链全量构建完成后才原子切换 INPUT，失败自动 trap 清理，不破坏既有规则；bash infra/security/test-firewall-script.sh 模拟测试 100% PASS，包含失败注入回滚测试；
+  3. **F2 [P1] 闭环**: operations 角色彻底删除无限制来源的 SSH 规则，严格限定为仅允许 CLINICAL_IP；假 iptables 测试与静态断言均拒绝无限制 operations SSH；
+  4. **F3 [P1] 闭环**: nginx.clinic.boonai.cn.conf.example 补齐 /.well-known/acme-challenge/ 挑战 location，其余 HTTP 请求保持 308 重定向；validate-deployment-security.mjs 增补缺少 ACME location 负例检测；
+  5. **F4 [P1] 闭环**: port-policy.json 与 scan-loopback-ports.mjs 明确区分 loopback 模式（允许内部监听）与 external 模式（所有 17 个敏感端口对外均为违规），外部扫描强制要求 --confirm-target 匹配确认；自测套件验证通过；
+  6. **F5 [P1] 闭环**: Candidate 纳入前置批准凭单原件（AP-029501、VR-029509 的 json 与 md）；agent-outputs/ACI-0296.json 补充完整的 18 项 changed_paths，与 git diff --name-only HEAD^ HEAD 逐字吻合；全量复算所有根自哈希及 19 处 repo:// 引用的物理 SHA256，100% 匹配；
+  7. **F6 [P2] 闭环**: git diff HEAD^ HEAD --check 结果为 0 错误 0 警告，空白与换行完全合规；
+  8. 出具正式独立技术复核报告 .agents/work-items/validation-reports/ACI-0296-VR-029602.md 与同名 JSON，结论判定为 PASS。
+- **变更文件**:
+  - .agents/work-items/validation-reports/ACI-0296-VR-029602.md
+  - .agents/work-items/validation-reports/ACI-0296-VR-029602.json
+  - AI-HANDOFF.md
+  - AI-ONDUTY.md
+- **实际执行的检查及结果**:
+  - git diff HEAD^ HEAD --check: PASS (0 错误);
+  - corepack pnpm validate:deployment-security: PASS;
+  - node infra/security/scan-loopback-ports.mjs --target 127.0.0.1: PASS;
+  - bash infra/security/test-firewall-script.sh: PASS (FIREWALL_STAGED_FAILURE_AND_OPERATIONS_RULES=PASS);
+  - corepack pnpm test:pre-pilot-gates: PASS_SYNTHETIC;
+  - corepack pnpm typecheck: PASS (0 错误);
+  - npx eslint infra/security: PASS (0 errors, 0 warnings);
+  - npx prettier --check: PASS;
+  - 治理四检: 全部 PASS;
+  - 根自哈希与引用哈希全量复算: 全部 100% 匹配 PASS。
+- **数据归属/权限/审计/临床安全影响**:
+  - 无真实患者数据（PHI）接触；
+  - 无私钥或生产凭据入库；
+  - 生产物理云主机规则应用、真实公网 DNS/TLS、外部扫描保持 UNVERIFIED；
+  - GO_LIVE_WITHHELD 与 GL-OBS-5DAY 持续严格生效。
+- **阻塞或剩余风险**:
+  - 等待项目所有者（project_owner@ai-clinic-os）进行最终验收（AP-029601）；
+  - 物理云主机实际装配与公网推流仍受门禁阻断。
+- **下一步明确动作**:
+  - 释放锁（AI-ONDUTY.md 设为 FREE）；
+  - 提请项目所有者执行最终验收（AP-029601 / Human Gate）。
+- **建议使用的技能**: 无。
+
+## 2026-09-30 22:30 +08:00｜antigravity@host｜ACI-0296 项目所有者最终验收（AP-029601 ACCEPTED）与队列流转
+
+- **执行 AI 身份**: `antigravity@host`
+- **更新时间与状态**: 2026-09-30 22:30 GMT+8, ACCEPTED
+- **任务目标**: 依据项目所有者授权签收指令，签署正式验收凭单 AP-029601，将工单 ACI-0296（G1-01-C / PLAT-NET-01）转为 ACCEPTED，并闭环流转 G1 全系统彩排队列。
+- **完成结果**:
+  1. 签署并落盘项目所有者最终验收决策凭单 `.agents/work-items/approvals/ACI-0296-owner-final-acceptance.md` 与 `.json`（自哈希: `7610df6b5a56c892aade7f30790b86b782d3fa4d11bab546e02760c81c11277d`）；
+  2. 工单 `.agents/work-items/ACI-0296.json` 状态更新为 `ACCEPTED`，绑定 `VR-029602`（物理 SHA256: `ad35834a23f02f5cd945dc6f21c4840e6d9e13f5e828a9df9e7316a2bba0cf42`），自哈希收敛为 `45ce9f88d03697255770c16825fdc6a022263ee6e16d601c10a77f655b62d705`；
+  3. 受控交接文件 `.agents/work-items/handoffs/ACI-0296.md` 与 `.agents/work-items/handoffs/HANDOFF-INDEX.md` 状态同步更新为 `ACCEPTED`；
+  4. 推进 G1 全系统彩排队列 `docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json` 与 `.md`：`G1-01-C` 标记为 `COMPLETED`，其后续唯一依赖任务 `G1-05-C` 成功解锁为 `READY_FOR_CLAIM`，队列可领取项增至 3 项（`G1-02-A`、`G1-05-A`、`G1-05-C`）；
+  5. 治理四检与敏感日志扫描全量 PASS；
+  6. 严格保持 `GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY` 上线门禁生效。
+- **变更文件**:
+  - `.agents/work-items/approvals/ACI-0296-owner-final-acceptance.md`
+  - `.agents/work-items/approvals/ACI-0296-owner-final-acceptance.json`
+  - `.agents/work-items/ACI-0296.json`
+  - `.agents/work-items/handoffs/ACI-0296.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json`
+  - `docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - `C:\\Temp\\ai-clinic-os-handoff.md`
+- **实际执行的检查及结果**:
+  - `node .agents/scripts/check-governance.mjs`: PASS
+  - `node .agents/scripts/check-work-items.mjs`: PASS
+  - `node .agents/scripts/check-handoffs.mjs`: PASS
+  - `node .agents/scripts/check-sensitive-logs.mjs --self-test`: PASS
+  - `node .agents/scripts/check-sensitive-logs.mjs`: PASS
+- **数据归属/权限/审计/临床安全影响**:
+  - 无真实患者数据（PHI）泄露或改动；
+  - 生产密钥（Dex、真实 ASR、KMS、云主机真实凭据）保持 WITHHELD；
+  - 真实物理云主机的 iptables 规则下发、生产域名 DNS 与实际 Let's Encrypt 证书签发仍维持安全阻断；
+  - 上线门禁 `GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY` 严格生效。
+- **阻塞或剩余风险**:
+  - 无阻塞。全系统彩排队列已就绪 3 项任务可供认领（`G1-02-A` 讯飞转写修复、`G1-05-A` A11Y 无障碍、`G1-05-C` 备份与容灾实测）。
+- **下一步明确动作**:
+  - 释放在岗锁（`AI-ONDUTY.md` 设为 `FREE`）；
+  - 向项目所有者汇报，等待下一项任务领取指令。
+- **建议使用的技能**: 无。

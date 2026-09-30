@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0296",
   "title": "PLAT-NET-01 / G1-01-C 反向代理 443 单端口收敛、TLS 终结与内部数据库/平台端口屏蔽",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -57,9 +57,13 @@
     "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
     "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
   },
-  "integrity_sha256": "e8d58eb98723c7ff0dbf62cd3cf2ecb82681c67597b590068136671ee77c81ac",
+  "integrity_sha256": "45ce9f88d03697255770c16825fdc6a022263ee6e16d601c10a77f655b62d705",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0296.json",
     "integrity_sha256": "b31ce4703f989835b8445905287837c55a4e272f6b1270fbf1cef49cf37296b5"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0296-VR-029602.json",
+    "integrity_sha256": "ad35834a23f02f5cd945dc6f21c4840e6d9e13f5e828a9df9e7316a2bba0cf42"
   }
 }

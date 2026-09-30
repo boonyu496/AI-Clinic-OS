@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-029601",
+  "work_item_id": "ACI-0296",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-30T22:15:00.000Z",
+  "authorization_source": "Direct owner instruction: 授权签收，",
+  "recording_clerk": "antigravity@host",
+  "implementation_principal": "codex@host",
+  "original_implementation_principal": "antigravity@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "CONDITIONAL_PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "accepted_candidate": {
+    "candidate_sha": "ac663ed1a8d82299f92dc6422086ea4885443e5d",
+    "parent_sha": "9814fa41eb7830b458c203f846ec0afa46190c45",
+    "validation_report": "VR-029602",
+    "note": "Owner final acceptance granted upon non-implementer independent verification VR-029602 (PASS), closing repair items F1 (firewall port batching & staged atomic switch), F2 (restricted operations SSH), F3 (nginx example ACME challenge path), F4 (scanner loopback/external separation), F5 (reconciled metadata, changed_paths and original approval proofs), F6 (zero whitespace violations). Real cloud host iptables application, DNS, certificates, and production load remain UNVERIFIED; GO_LIVE_WITHHELD and GL-OBS-5DAY strictly retained."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-029602",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0296-VR-029602.json",
+      "integrity_sha256": "ad35834a23f02f5cd945dc6f21c4840e6d9e13f5e828a9df9e7316a2bba0cf42",
+      "conclusion": "PASS",
+      "note": "Clean detached checkout independent review. Candidate ac663ed1 over Parent 9814fa41. F1-F6 repair items closed. Deployment security validator PASS, loopback port scanner PASS, staged firewall test PASS, pre-pilot gates PASS, workspace typecheck 0 errors, ESLint/Prettier PASS, governance 4-checks PASS."
+    }
+  ],
+  "closed_findings": [
+    {
+      "id": "F1",
+      "status": "CLOSED",
+      "resolution": "Firewall script splits 17 prohibited ports into batches of <=15, builds rules on temporary chains, and atomically switches INPUT jump with automatic failure rollback trap."
+    },
+    {
+      "id": "F2",
+      "status": "CLOSED",
+      "resolution": "Operations role SSH strictly restricted to CLINICAL_IP over IPv4; unconstrained SSH fallback deleted; IPv6 SSH rejected."
+    },
+    {
+      "id": "F3",
+      "status": "CLOSED",
+      "resolution": "Production Nginx example port 80 server includes ACME HTTP-01 challenge webroot location; validator negative test rejects missing ACME configuration."
+    },
+    {
+      "id": "F4",
+      "status": "CLOSED",
+      "resolution": "Port policy and scanner separate local loopback observation (allowing declared internal listeners) from external observation (prohibiting all 17 ports); external scans require explicit target confirmation."
+    },
+    {
+      "id": "F5",
+      "status": "CLOSED",
+      "resolution": "All changed_paths (18 items) explicitly declared matching git diff; all root self-hashes and 19 repository references byte-reconciled; durable approval artifacts incorporated."
+    },
+    {
+      "id": "F6",
+      "status": "CLOSED",
+      "resolution": "All trailing whitespace and excess blank lines eliminated; git diff HEAD^ HEAD --check reports 0 violations."
+    }
+  ],
+  "merge_decision": {
+    "decision": "MERGE_AUTHORIZED",
+    "authorized": true,
+    "executed": false,
+    "merge_scope": "Accept ACI-0296 G1-01-C PLAT-NET-01 / SCOPE-PLAT-02, SCOPE-SEC-01 reverse proxy 443 single port convergence, TLS termination and internal port shielding; advance G1 queue.",
+    "post_merge_gate": "GO_LIVE_WITHHELD and GL-OBS-5DAY remain strictly in effect. Physical cloud host iptables application, DNS, certificates, and production load remain UNVERIFIED. No public exposure, no real patient pilot."
+  },
+  "not_accepted": [
+    "Real cloud host iptables and ip6tables execution on production hosts",
+    "Real Nginx live configuration reload, ACME challenge and TLS requests",
+    "Target host Docker Compose runtime and public port exposure",
+    "Lifting GO_LIVE_WITHHELD or deleting GL-OBS-5DAY",
+    "Public production traffic or opening ports 80/443 on production domain",
+    "Real patient pilot"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0296-owner-final-acceptance.md",
+      "integrity_sha256": "9b9ef4c5f5e0cc4125edb1b1dec946a8e997a841e00f6a71cde3e7d7d0f8224e"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0296-VR-029602.json",
+      "integrity_sha256": "ad35834a23f02f5cd945dc6f21c4840e6d9e13f5e828a9df9e7316a2bba0cf42"
+    }
+  ],
+  "integrity_sha256": "7610df6b5a56c892aade7f30790b86b782d3fa4d11bab546e02760c81c11277d"
+}

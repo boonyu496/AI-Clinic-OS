@@ -9,7 +9,7 @@
 
 ## 当前未关闭 WorkItem
 
-| ACI-0296 | AWAITING_VALIDATION | G1-01-C（PLAT-NET-01）反向代理 443 单端口收敛、TLS 终结与内部数据库/平台端口屏蔽实施完毕，自动化测试 100% 通过，等待独立技术复核。 |
+| ACI-0296 | ACCEPTED | AP-029601 项目所有者最终验收；VR-029602 独立技术复核 PASS；G1-01-C（PLAT-NET-01）反向代理 443 单端口收敛、TLS 终结与内部数据库/平台端口屏蔽完成验收；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |
 | ACI-0295 | ACCEPTED | AP-029501 项目所有者最终验收；VR-029509 独立技术复核 PASS；G1-05-D（OPS-PAPER-01）停写机制、纸质连续性与只读补录对账演练完成验收；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |
 | ACI-0294 | ACCEPTED | AP-029401 项目所有者最终验收；G1-05-B（OPS-TASK-01）今日任务板、日结借贷平衡对账单与随访任务完成验收；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |
 | ACI-0293 | ACCEPTED | VR-029303 独立技术复核 CONDITIONAL_PASS；AP-029301 项目所有者最终验收；G1-04-D（OPS-BILL-01）门诊收费、部分付款（挂账/应收记账）与日常支出记录完成验收；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |
