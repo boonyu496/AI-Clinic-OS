@@ -1,0 +1,98 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-029701",
+  "work_item_id": "ACI-0297",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "d1b76aa1827e4b4d684ac716c927ae71ed16cf05",
+  "commands": [
+    "git log -1 --pretty=format:%P d1b76aa1; git diff 88d78746..d1b76aa1 --check",
+    "corepack pnpm --filter @ai-clinic/integration test src/adapters/asr/iflytek-lfasr-batch-transcription-provider.test.ts",
+    "corepack pnpm --filter @ai-clinic/integration test src/application/clinical-scribe-transcript-application-service.test.ts src/routes/clinical-scribe.test.ts",
+    "node infra/operations/pre-pilot-gates/verify-scribe-iflytek-connectivity.mjs",
+    "node infra/operations/pre-pilot-gates/verify-scribe-iflytek-connectivity.mjs --live",
+    "corepack pnpm typecheck",
+    "npx eslint services/integration/src/adapters/asr/iflytek-lfasr-batch-transcription-provider.ts services/integration/src/adapters/asr/iflytek-lfasr-batch-transcription-provider.test.ts infra/operations/pre-pilot-gates/verify-scribe-iflytek-connectivity.mjs infra/operations/pre-pilot-gates/verify-scribe-iflytek-connectivity-live.ts",
+    "npx prettier --check services/integration/src/adapters/asr/iflytek-lfasr-batch-transcription-provider.ts services/integration/src/adapters/asr/iflytek-lfasr-batch-transcription-provider.test.ts infra/operations/pre-pilot-gates/verify-scribe-iflytek-connectivity.mjs infra/operations/pre-pilot-gates/verify-scribe-iflytek-connectivity-live.ts docs/05-INTEGRATION-CONTRACT.md",
+    "node .agents/scripts/check-governance.mjs; node .agents/scripts/check-work-items.mjs; node .agents/scripts/check-handoffs.mjs; node .agents/scripts/check-sensitive-logs.mjs"
+  ],
+  "results": [
+    {
+      "command": "git log parent and git diff check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0297-VR-029701.md",
+        "integrity_sha256": "25dd96501c460d6090092d8eafa46226bd147c8c71fd9beb70891a82b2381788"
+      }
+    },
+    {
+      "command": "LFASR adapter unit tests (13/13)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0297-VR-029701.md",
+        "integrity_sha256": "25dd96501c460d6090092d8eafa46226bd147c8c71fd9beb70891a82b2381788"
+      }
+    },
+    {
+      "command": "Scribe application service and route tests (22/22)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0297-VR-029701.md",
+        "integrity_sha256": "25dd96501c460d6090092d8eafa46226bd147c8c71fd9beb70891a82b2381788"
+      }
+    },
+    {
+      "command": "Scribe connectivity probe default and live fail-closed checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0297-VR-029701.md",
+        "integrity_sha256": "25dd96501c460d6090092d8eafa46226bd147c8c71fd9beb70891a82b2381788"
+      }
+    },
+    {
+      "command": "typecheck, eslint, prettier and governance four checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0297-VR-029701.md",
+        "integrity_sha256": "25dd96501c460d6090092d8eafa46226bd147c8c71fd9beb70891a82b2381788"
+      }
+    },
+    {
+      "command": "real cloud host ASR live network streaming with production keys",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0297-VR-029701.md",
+        "integrity_sha256": "25dd96501c460d6090092d8eafa46226bd147c8c71fd9beb70891a82b2381788"
+      }
+    }
+  ],
+  "coverage": [
+    "ACI-0297 acceptance criteria 1-6, G1-02-A / SCRIBE-FIX-01 review",
+    "iFlytek LFASR batch transcription provider credential defense and error sanitization",
+    "Decoupling container health probes from commercial ASR APIs and graceful 503 fallback",
+    "On-site synthetic and live verification probe tooling with fail-closed behavior"
+  ],
+  "unverified_items": [
+    "real production iFlytek credentials live request on cloud host",
+    "real microphone audio capture hardware on-site",
+    "mobile H5 scan recording workflow (G1-02-B scope)",
+    "speaker diarization precision and separation",
+    "production traffic enabling (GO_LIVE_WITHHELD / GL-OBS-5DAY)"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0297-VR-029701.md",
+      "integrity_sha256": "25dd96501c460d6090092d8eafa46226bd147c8c71fd9beb70891a82b2381788"
+    }
+  ],
+  "integrity_sha256": "d75a6287edd667bbd39ed07ec8101116634cfcd0927e325dc51248c8ca148cd1"
+}

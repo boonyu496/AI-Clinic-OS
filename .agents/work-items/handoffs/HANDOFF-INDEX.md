@@ -9,7 +9,7 @@
 
 ## 当前未关闭 WorkItem
 
-| ACI-0297 | AWAITING_VALIDATION | G1-02-A（SCRIBE-FIX-01）讯飞语音转写 26601/26610 云端阻断修复与真机现场联调实施完成；单测 11/11、应用 22/22、现场联调探针 PASS_SYNTHETIC；待独立技术复核；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |
+| ACI-0297 | VALIDATED_CANDIDATE | VR-029701 独立技术复核 PASS（antigravity@host）；G1-02-A（SCRIBE-FIX-01）R1 返修 Candidate d1b76aa1 闭环 appid 移除、错误码脱敏与探针现场模式解耦；单测 13/13、应用 22/22、现场联调探针 PASS_SYNTHETIC；待所有者最终验收；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |
 | ACI-0296 | ACCEPTED | AP-029601 项目所有者最终验收；VR-029602 独立技术复核 PASS；G1-01-C（PLAT-NET-01）反向代理 443 单端口收敛、TLS 终结与内部数据库/平台端口屏蔽完成验收；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |
 | ACI-0295 | ACCEPTED | AP-029501 项目所有者最终验收；VR-029509 独立技术复核 PASS；G1-05-D（OPS-PAPER-01）停写机制、纸质连续性与只读补录对账演练完成验收；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |
 | ACI-0294 | ACCEPTED | AP-029401 项目所有者最终验收；G1-05-B（OPS-TASK-01）今日任务板、日结借贷平衡对账单与随访任务完成验收；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |
