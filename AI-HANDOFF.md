@@ -17036,3 +17036,12 @@ epo:// 原始哈希/自哈希复算 PASS；四份治理 JSON Schema PASS；git d
   - 释放锁（`AI-ONDUTY.md` 设为 `FREE`）；
   - 提交 Candidate git commit，移交独立复核。
 - **建议使用的技能**: 无。
+
+## 2026-10-01 00:30 +08:00｜codex@host｜ACI-0297 G1-02-A R1 返修候选
+
+- **执行 AI 身份**：`codex@host`；状态：`AWAITING_VALIDATION`，返修实施者自检，非独立复核或最终验收。
+- **任务目标与结果**：修复原候选 `88d787463b4850fce05d2a90016c1ffb9f2c08a8` 的未经证实 `appid` 双参数、上游 `descInfo` 泄漏和现场探针伪成功；代码提交 `d1b76aa1827e4b4d684ac716c927ae71ed16cf05`（Parent 原候选）。详见 `.agents/work-items/evidence/ACI-0297-R1-repair-delivery.md`。
+- **变更文件**：LFASR 适配器及测试、现场探针 `.mjs` 与新增 live `.ts`、`docs/05-INTEGRATION-CONTRACT.md`、R1 证据、本工单 handoff、本日志、在岗锁、`C:\Temp\ai-clinic-os-handoff.md`。既存大量未跟踪文件未触碰。
+- **实际检查**：定向 3 文件 35/35 测试 PASS；Integration typecheck、目标 ESLint/Prettier、`git diff --check`、治理四检 PASS；默认探针 13/13 测试 PASS。`--live` 无凭证或不存在音频失败关闭，未出网。真实讯飞、容器云端、真机、浏览器 E2E 未运行，因无受控现场凭证/合成音频。
+- **数据归属/权限/审计/临床安全**：仍在临床 AI 工作层，Medplum/ERPNext 归属不变；无新增权限、审计、迁移或 API。无真实患者数据，ASR 失败仍手工病历降级。
+- **阻塞与下一步**：`SCOPE-SCRIBE-02` / `CONF-04` 继续 `BLOCKED / UNVERIFIED`，`GO_LIVE_WITHHELD` / `GL-OBS-5DAY` 生效。现场受控合成录音与授权密钥验证后，由未参与 antigravity@host 原实施及 codex@host R1 返修的其他 AI 在干净 detached 树独立复核。建议技能：独立复核协议、讯飞 LFASR 现场联调。
