@@ -1,0 +1,155 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-030001",
+  "work_item_id": "ACI-0300",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "STATIC_GOVERNANCE",
+  "commit_or_tree_ref": "UNFROZEN_WORKTREE_PARENT_81526f160b96ca2cef27293a400f64f534391266",
+  "commands": [
+    "git rev-parse HEAD",
+    "git log --all --format=\"%H %P %s\" --grep=\"ACI-0300\" -n 5",
+    "git status --short --untracked-files=all -- <12 declared paths>",
+    "Recompute ACI-0300 WorkItem/TaskRequest/AgentOutput JSON self-hashes and recursive repo:// raw-byte SHA-256 references",
+    "corepack pnpm validate:agent-governance",
+    "corepack pnpm validate:work-items",
+    "corepack pnpm validate:handoffs",
+    "corepack pnpm scan:sensitive-logs",
+    "node infra/operations/recovery-lab/verify-migration-backup-drill.mjs --self-test",
+    "node infra/operations/recovery-lab/verify-migration-backup-drill.mjs",
+    "corepack pnpm test:migration-backup-drill",
+    "corepack pnpm test:recovery-drill",
+    "corepack pnpm test:migration-lab",
+    "corepack pnpm test:offsite-restore",
+    "corepack pnpm typecheck",
+    "Candidate-scope ESLint and Prettier checks",
+    "Clean detached exact Candidate/Parent checkout, changed_paths comparison, and git diff --check"
+  ],
+  "results": [
+    {
+      "command": "Candidate SHA existence and exact identity",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030001.md",
+        "integrity_sha256": "6cbc1406bd178690bb00d5cd07fc3899f9e566582c93801fcf10147aed8fe84c"
+      }
+    },
+    {
+      "command": "Current shared worktree paths versus declared changed_paths",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030001.md",
+        "integrity_sha256": "6cbc1406bd178690bb00d5cd07fc3899f9e566582c93801fcf10147aed8fe84c"
+      }
+    },
+    {
+      "command": "Three controlled JSON self-hashes and nine recursive repo:// raw-byte references",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030001.md",
+        "integrity_sha256": "6cbc1406bd178690bb00d5cd07fc3899f9e566582c93801fcf10147aed8fe84c"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:agent-governance (shared worktree only)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030001.md",
+        "integrity_sha256": "6cbc1406bd178690bb00d5cd07fc3899f9e566582c93801fcf10147aed8fe84c"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:work-items (shared worktree only; format/schema checks do not recalculate content hashes)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030001.md",
+        "integrity_sha256": "6cbc1406bd178690bb00d5cd07fc3899f9e566582c93801fcf10147aed8fe84c"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:handoffs (shared worktree only; 173 tasks)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030001.md",
+        "integrity_sha256": "6cbc1406bd178690bb00d5cd07fc3899f9e566582c93801fcf10147aed8fe84c"
+      }
+    },
+    {
+      "command": "corepack pnpm scan:sensitive-logs (shared worktree only)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030001.md",
+        "integrity_sha256": "6cbc1406bd178690bb00d5cd07fc3899f9e566582c93801fcf10147aed8fe84c"
+      }
+    },
+    {
+      "command": "node infra/operations/recovery-lab/verify-migration-backup-drill.mjs --self-test",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030001.md",
+        "integrity_sha256": "6cbc1406bd178690bb00d5cd07fc3899f9e566582c93801fcf10147aed8fe84c"
+      }
+    },
+    {
+      "command": "node infra/operations/recovery-lab/verify-migration-backup-drill.mjs",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030001.md",
+        "integrity_sha256": "6cbc1406bd178690bb00d5cd07fc3899f9e566582c93801fcf10147aed8fe84c"
+      }
+    },
+    {
+      "command": "corepack pnpm test:migration-backup-drill, test:recovery-drill, test:migration-lab, test:offsite-restore",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030001.md",
+        "integrity_sha256": "6cbc1406bd178690bb00d5cd07fc3899f9e566582c93801fcf10147aed8fe84c"
+      }
+    },
+    {
+      "command": "corepack pnpm typecheck and candidate-scope ESLint/Prettier",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030001.md",
+        "integrity_sha256": "6cbc1406bd178690bb00d5cd07fc3899f9e566582c93801fcf10147aed8fe84c"
+      }
+    },
+    {
+      "command": "Clean detached exact Candidate/Parent checkout, changed_paths comparison, and git diff --check",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030001.md",
+        "integrity_sha256": "6cbc1406bd178690bb00d5cd07fc3899f9e566582c93801fcf10147aed8fe84c"
+      }
+    }
+  ],
+  "coverage": [
+    "F0 FAIL: no ACI-0300 Candidate commit exists; shared tree remains unfrozen at declared Parent 81526f160b96ca2cef27293a400f64f534391266.",
+    "F1 FAIL: controlled JSON self-hashes 0/3 match and raw-byte references 7/9 match.",
+    "Current mutable worktree has 12/12 declared changed_paths, but this does not establish a reviewable Candidate.",
+    "Governance four checks pass only against the shared worktree and do not establish code correctness or content-hash integrity."
+  ],
+  "unverified_items": [
+    "Negative probes PROBE-01 through PROBE-10 on an exact frozen Candidate",
+    "Full migration/backup recovery drill and structured RPO/RTO measurement",
+    "Related recovery-drill, migration-lab, and offsite-restore test suites on Candidate",
+    "Candidate typecheck, ESLint, Prettier, and git diff --check",
+    "Clean detached Candidate/Parent checkout and independent code review",
+    "Production KMS, Shanghai COS, real production environment, and GO_LIVE_WITHHELD / GL-OBS-5DAY gates"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030001.md",
+      "integrity_sha256": "6cbc1406bd178690bb00d5cd07fc3899f9e566582c93801fcf10147aed8fe84c"
+    }
+  ],
+  "integrity_sha256": "1154f466675a48273d8d3ccb3c56135f1e49dcc4b098dba7b195de94f1bc1f53"
+}

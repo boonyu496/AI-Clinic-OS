@@ -9,6 +9,9 @@
 
 ## 当前未关闭 WorkItem
 
+| ACI-0300 | AWAITING_VALIDATION | G1-05-C（MIG-BACKUP-01）数据备份恢复演练、损坏镜像导入拒绝负例实测与 RPO/RTO 实测实施完成；verify-migration-backup-drill.mjs 10/10 负例探针通过；单测/治理四检 PASS；待独立复核（VR-030001）；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |
+| ACI-0299 | ACCEPTED | AP-029901 项目所有者最终验收；VR-029902 独立技术复核 PASS；G1-05-A（A11Y-UX-01）A11Y 三档字体服务端同步、320px/200% 视口无水平死锁与触控目标完成验收；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |
+| ACI-0298 | ACCEPTED | AP-029801 项目所有者最终验收；VR-029803 独立技术复核 PASS；G1-02-B（SCRIBE-H5-01）移动端 H5 扫码录音采音、知情同意撤回与音频分片保留生命周期完成验收；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |
 | ACI-0297 | ACCEPTED | AP-029701 项目所有者最终验收；VR-029701 独立技术复核 PASS；G1-02-A（SCRIBE-FIX-01）讯飞语音转写 26601/26610 云端阻断修复、错误码脱敏与真机现场联调完成验收；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |
 | ACI-0296 | ACCEPTED | AP-029601 项目所有者最终验收；VR-029602 独立技术复核 PASS；G1-01-C（PLAT-NET-01）反向代理 443 单端口收敛、TLS 终结与内部数据库/平台端口屏蔽完成验收；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |
 | ACI-0295 | ACCEPTED | AP-029501 项目所有者最终验收；VR-029509 独立技术复核 PASS；G1-05-D（OPS-PAPER-01）停写机制、纸质连续性与只读补录对账演练完成验收；未 merge/push/deploy，GO_LIVE_WITHHELD 严格有效。 |

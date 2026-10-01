@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0300",
+  "title": "MIG-BACKUP-01 / G1-05-C 数据备份恢复演练、损坏镜像导入拒绝负例实测与 RPO/RTO 实测",
+  "construction_phase": "OPERATIONS",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "agent-runtime-assurance",
+  "objective": "实施 G1-05-C（MIG-BACKUP-01）：数据备份恢复演练、损坏镜像导入拒绝负例实测与 RPO/RTO 实测。在隔离环境中实测数据备份与恢复流程；实现并实测损坏备份信封（密文篡改、AuthTag 篡改、信封截断、哈希不匹配、未加密策略违规）100% 拒绝并保持 STOP_NO_WRITE；实现并实测损坏容器镜像（损坏归档、指纹不匹配、未受信清单）100% 拒绝导入；实测迁移账本篡改拦截与事务原子回滚；实测关键数据 RPO ≤ 15m 与 RTO ≤ 4h 达标；命令行参数严禁凭据泄露，覆盖账本条目 SCOPE-MIG-01 与 SCOPE-MIG-02（对应 SCOPE-PLAT-04 与 SCOPE-CONT-01）。",
+  "non_goals": [
+    "不连接真实患者数据（PHI）",
+    "不向 Git 仓库提交任何真实密钥凭据",
+    "不向外部或生产环境发起直接恢复（仅限 ISOLATED_LAB 隔离环境与合成信封）",
+    "不解除现行五日观察期门禁 GL-OBS-5DAY 或上线门禁 GO_LIVE_WITHHELD",
+    "实施者严禁自我最终验收"
+  ],
+  "allowed_paths": [
+    "infra/operations/recovery-lab/**",
+    "scripts/migration-lab/**",
+    "package.json",
+    ".agents/work-items/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/governance/**"
+  ],
+  "forbidden_actions": [
+    "禁止在代码、工单或测试中硬编码真实患者隐私信息（PHI）",
+    "禁止在命令行参数中携带 -p<password>、--password、MYSQL_PWD= 或 PGPASSWORD=",
+    "禁止实施者自我最终验收",
+    "禁止解除 GO_LIVE_WITHHELD 或启用生产流量"
+  ],
+  "acceptance_criteria": [
+    "损坏备份信封负例实测：密文篡改、AuthTag 篡改、截断包、明文转储哈希不符、非受信区/未加密策略违规 100% 拦截阻断并报错，目标库零脏写（SCOPE-MIG-01 / SCOPE-CONT-01）",
+    "损坏容器镜像负例实测：损坏归档截断、镜像 Digest 指纹不符、缺失清单/签名 100% 拦截拒绝导入，零镜像/容器残留（SCOPE-MIG-01 / SCOPE-PLAT-04）",
+    "迁移篡改与回滚负例实测：迁移账本篡改注入 CHECKSUM_MISMATCH 强阻断（STOP_NO_WRITE），迁移事务异常回滚零残留表（SCOPE-PLAT-04）",
+    "RPO/RTO 实测与达标评估：实测数据备份窗口 RPO ≤ 15 分钟（900s）、隔离恢复验证 RTO ≤ 4 小时（14400s），生成完整结构化审计度量记录（SCOPE-CONT-01）",
+    "零凭据泄露：命令行参数经过 assertNoSecretInArgv 机检，日志与终端无敏感信息",
+    "全量离线自检套件 verify-migration-backup-drill.mjs --self-test 及 governance 四检 100% PASS"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0300.json",
+    "integrity_sha256": "7d67b4d85d05be2b2ef1248f51b7c794e29887cd1ce0219eb8cc22f5b652aac3"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0300-R1.json",
+    "integrity_sha256": "8c66811f8078f3609be1c8eaf4c170de69ab24a7ede2010d22c592b96e989571"
+  },
+  "integrity_sha256": "b02405196aa0e9775ab4303cc738e38f7bb0af4b3de78b3d6d2812225a23ab7e",
+  "repair_history": [
+    {
+      "report_id": "VR-030001",
+      "conclusion": "FAIL",
+      "repair_id": "ACI-0300-R1",
+      "original_implementation_principal": "antigravity@host"
+    }
+  ]
+}

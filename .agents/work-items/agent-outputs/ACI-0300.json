@@ -1,0 +1,84 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0300b001-2026-4300-b300-000000000001",
+  "work_item_id": "ACI-0300",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "antigravity@host",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0300a001-2026-4300-a300-000000000002",
+  "causation_id": "0300a001-2026-4300-a300-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 policy ruling authorizing full system G1 work items"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "evidence",
+      "uri": "repo://.agents/work-items/evidence/ACI-0300-migration-backup-delivery.md",
+      "integrity_sha256": "97503cebdfd24338977e38a118f9aecaffcad5560ea22aec9f2e64c4fecd7788",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Delivery evidence for G1-05-C MIG-BACKUP-01 drill, negative probes, and RPO/RTO benchmark"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0300-AUTHORIZATION",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "policy_ruling"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "完成 G1-05-C（MIG-BACKUP-01）：数据备份恢复演练、损坏镜像导入拒绝负例实测与 RPO/RTO 实测。构建全量演练与自检套件 verify-migration-backup-drill.mjs，实测 10 项严密负例（密文篡改、AuthTag 篡改、截断包、明文哈希不匹配、策略违规、损坏镜像 tarball、镜像 Digest 篡改、未受信签名缺失、迁移账本篡改、迁移事务失败回滚）100% 拦截并阻断，实测 RPO/RTO 达标，命令行参数 100% 阻断凭据泄露，单测/自测 10/10 PASS，挂载 package.json 脚本，治理四检全通。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://infra/operations/recovery-lab/verify-migration-backup-drill.mjs",
+      "integrity_sha256": "b901b030bfe1af4e2ed071fd8f920a5813061a8d16ff0c17a6ad34312b18d999",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Backup recovery drill and negative probes test harness"
+    }
+  ],
+  "parent_sha": "81526f160b96ca2cef27293a400f64f534391266",
+  "changed_paths": [
+    "infra/operations/recovery-lab/verify-migration-backup-drill.mjs",
+    "package.json",
+    ".agents/work-items/task-requests/ACI-0300.json",
+    ".agents/work-items/ACI-0300.json",
+    ".agents/work-items/agent-outputs/ACI-0300.json",
+    ".agents/work-items/evidence/ACI-0300-migration-backup-delivery.md",
+    ".agents/work-items/handoffs/ACI-0300.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md"
+  ],
+  "integrity_sha256": "bb40914f1d3aa5d705f531d572817b3c9cc8ebad3b15d3084626190cfb358437"
+}

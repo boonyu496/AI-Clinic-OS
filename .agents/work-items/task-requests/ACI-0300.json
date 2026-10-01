@@ -1,0 +1,85 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0300a001-2026-4300-a300-000000000001",
+  "work_item_id": "ACI-0300",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "agent-runtime-assurance",
+  "correlation_id": "0300a001-2026-4300-a300-000000000002",
+  "causation_id": "0300a001-2026-4300-a300-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 policy ruling authorizing full system G1 work items"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner policy ruling authorizing G1 full system rehearsal work items"
+    },
+    {
+      "kind": "approval",
+      "uri": "repo://.agents/work-items/approvals/ACI-0299-owner-final-acceptance.json",
+      "integrity_sha256": "3472c29973f7f3fe805065e5d427467dd50619e2d1774ada258868acf0f3020a",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner final acceptance of G1-05-A A11Y-UX-01"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0300-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review"
+        ]
+      }
+    ]
+  },
+  "assigned_agent": {
+    "agent_id": "agent-runtime-assurance",
+    "display_name": "Agent Runtime Assurance"
+  },
+  "implementation_agent": {
+    "agent_id": "antigravity@host",
+    "display_name": "Antigravity on Host"
+  },
+  "task_description": {
+    "summary": "实施 G1-05-C（MIG-BACKUP-01）：数据备份恢复演练、损坏镜像导入拒绝负例实测与 RPO/RTO 实测。在隔离环境中实测多数据流备份恢复流程；实测损坏备份信封（密文/AuthTag/截断/哈希/策略）100% 拒绝；实测损坏容器镜像（损坏归档/指纹篡改/未受信）100% 拒绝；实测迁移账本篡改与原子回滚；实测 RPO ≤ 15m 与 RTO ≤ 4h 达标判定；命令行参数 100% 阻断凭据泄露，覆盖账本条目 SCOPE-MIG-01 与 SCOPE-MIG-02（对应 SCOPE-PLAT-04 与 SCOPE-CONT-01）。",
+    "target_release": "v0.2.0-alpha",
+    "priority": "P0",
+    "prerequisites": [
+      "G1-01-C 平台网络与端口收敛已闭环",
+      "G1-05-A 无障碍体验已验收"
+    ],
+    "deliverables": [
+      "infra/operations/recovery-lab/verify-migration-backup-drill.mjs",
+      "package.json (挂载 test:migration-backup-drill)",
+      ".agents/work-items/evidence/ACI-0300-migration-backup-delivery.md",
+      ".agents/work-items/agent-outputs/ACI-0300.json"
+    ]
+  },
+  "integrity_sha256": "4255a5eda5fa30615df3db3d0324f9ef8f85bdb17ad30b31c5080fcd157dcbcb"
+}
