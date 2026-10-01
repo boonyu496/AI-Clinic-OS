@@ -168,11 +168,15 @@ const clinicalScribeProviderRuntime =
       })
     : undefined;
 const clinicalScribeRetentionService =
-  clinicalGateway && clinicalScribeRepository && clinicalScribeAudioStorage
+  clinicalGateway &&
+  clinicalScribeRepository &&
+  clinicalScribeAudioStorage &&
+  clinicalScribeCaptureRepository
     ? new ClinicalScribeApplicationService({
         clinicalGateway,
         repository: clinicalScribeRepository,
         audioStorage: clinicalScribeAudioStorage,
+        captureRepository: clinicalScribeCaptureRepository,
       })
     : undefined;
 

@@ -23,6 +23,7 @@ import type {
   CaptureChunkRecord,
   CaptureHeartbeatInput,
   ClinicalScribeCaptureRepository,
+  ExpireCaptureChunksInput,
   QueueCaptureCommandInput,
   ReadCaptureChunksInput,
   ReadCaptureDeviceInput,
@@ -868,6 +869,85 @@ export class PostgresClinicalScribeCaptureRepository implements ClinicalScribeCa
         ...(input.failureCode ? { failureCode: input.failureCode } : {}),
       });
       return toRun(updated.rows[0]);
+    });
+  }
+
+  async expireSessionChunks(input: ExpireCaptureChunksInput): Promise<number> {
+    return this.database.transaction(async (transaction) => {
+      const values = [
+        input.context.tenantId,
+        input.context.clinicId,
+        input.encounterId,
+        input.sessionId,
+        input.doctorId,
+      ];
+      const session = await transaction.query<{ id: string }>(
+        `SELECT id FROM clinical_scribe_session
+          WHERE tenant_id = $1 AND clinic_id = $2 AND encounter_id = $3
+            AND id = $4 AND actor_id = $5
+            AND storage_state = 'DELETION_PENDING'
+          FOR UPDATE`,
+        values,
+      );
+      if (!session.rows[0]) {
+        throw new AppError(
+          409,
+          "CAPTURE_RETENTION_NOT_CLAIMED",
+          "录音会话尚未进入到期删除流程。",
+          false,
+        );
+      }
+      const run = await transaction.query<{
+        state: CaptureRunState;
+        device_id: string;
+      }>(
+        `SELECT state, device_id FROM clinical_scribe_capture_run
+          WHERE tenant_id = $1 AND clinic_id = $2 AND encounter_id = $3
+            AND session_id = $4 AND doctor_id = $5
+          FOR UPDATE`,
+        values.slice(0, 5),
+      );
+      const activeRun =
+        run.rows[0] &&
+        !["DRAFT_READY", "FAILED", "CONSENT_WITHDRAWN"].includes(
+          run.rows[0].state,
+        );
+      if (activeRun) {
+        await transaction.query(
+          `UPDATE clinical_scribe_capture_run
+              SET state = 'FAILED', failure_code = 'CAPTURE_AUDIO_DELETED',
+                  updated_at = $6::timestamptz
+            WHERE tenant_id = $1 AND clinic_id = $2 AND encounter_id = $3
+              AND session_id = $4 AND doctor_id = $5`,
+          [...values, input.occurredAt],
+        );
+        await transaction.query(
+          `UPDATE clinical_scribe_capture_device SET state = 'READY',
+              updated_at = $6::timestamptz
+            WHERE tenant_id = $1 AND clinic_id = $2 AND doctor_id = $5
+              AND id = $7 AND state = 'BUSY'`,
+          [...values, input.occurredAt, run.rows[0]!.device_id],
+        );
+      }
+      const deleted = await transaction.query<{ id: string }>(
+        `DELETE FROM clinical_scribe_audio_chunk
+          WHERE tenant_id = $1 AND clinic_id = $2 AND encounter_id = $3
+            AND session_id = $4 AND doctor_id = $5 RETURNING id`,
+        values,
+      );
+      if (activeRun || deleted.rows.length > 0) {
+        await appendAudit(transaction, {
+          tenantId: input.context.tenantId,
+          clinicId: input.context.clinicId,
+          encounterId: input.encounterId,
+          sessionId: input.sessionId,
+          eventType: "CAPTURE_CHUNKS_DELETED",
+          actorId: input.actor.id,
+          actorRole: input.actor.role,
+          correlationId: input.correlationId,
+        });
+      }
+      return deleted.rows.length;
     });
   }
 }

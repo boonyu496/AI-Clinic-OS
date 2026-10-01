@@ -2,6 +2,8 @@ import { spawnSync } from "node:child_process";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { assertNoSecretInArgv } from "../../infra/operations/recovery-lab/drill-guards.mjs";
 
 const ROOT = process.cwd();
 const POLICY_PATH = path.join(
@@ -63,6 +65,14 @@ export function assertFrozenMigrations(files, policy = POLICY) {
 }
 
 export function planForward(files, ledgerRows) {
+  const names = ledgerRows.map((row) => row.name);
+  if (new Set(names).size !== names.length) {
+    return {
+      ok: false,
+      errorCode: "DUPLICATE_LEDGER_ROW",
+      safeDefault: "STOP_NO_WRITE",
+    };
+  }
   const ledger = new Map(ledgerRows.map((row) => [row.name, row.checksum]));
   const plan = [];
   for (const file of files) {
@@ -146,6 +156,9 @@ export function reconcileWorkingLayer({
 }
 
 function run(command, args, options = {}) {
+  assertNoSecretInArgv(command, args, [
+    options.env?.MIGRATION_LAB_POSTGRES_PASSWORD,
+  ]);
   const result = spawnSync(command, args, {
     cwd: ROOT,
     env: options.env ?? process.env,
@@ -275,6 +288,14 @@ function selfTest() {
   invariant(
     !mismatch.ok && mismatch.errorCode === "CHECKSUM_MISMATCH",
     "Checksum mismatch must fail closed",
+  );
+  const duplicate = planForward(files, [
+    { name: files[0].name, checksum: files[0].checksum },
+    { name: files[0].name, checksum: files[0].checksum },
+  ]);
+  invariant(
+    !duplicate.ok && duplicate.errorCode === "DUPLICATE_LEDGER_ROW",
+    "Duplicate ledger rows must fail closed",
   );
 
   const report = reconcileWorkingLayer({
@@ -526,10 +547,14 @@ async function executeLab() {
   return evidence;
 }
 
-if (process.argv.includes("--self-test")) {
+const isMain =
+  process.argv[1] &&
+  path.resolve(process.argv[1]).toLowerCase() ===
+    path.resolve(fileURLToPath(import.meta.url)).toLowerCase();
+if (isMain && process.argv.includes("--self-test")) {
   selfTest();
   console.log("ACI-0135 migration lab self-test: PASS");
-} else {
+} else if (isMain) {
   try {
     const evidence = await executeLab();
     const evidencePath = path.join(
@@ -538,7 +563,8 @@ if (process.argv.includes("--self-test")) {
       "evidence",
       "ACI-0135-synthetic-migration-lab-20260908.json",
     );
-    writeFileSync(evidencePath, `${JSON.stringify(evidence, null, 2)}\n`);
+    if (!process.argv.includes("--no-evidence-file"))
+      writeFileSync(evidencePath, `${JSON.stringify(evidence, null, 2)}\n`);
     console.log(JSON.stringify(evidence, null, 2));
   } catch (error) {
     const engineUnavailable = String(error).includes("docker version");

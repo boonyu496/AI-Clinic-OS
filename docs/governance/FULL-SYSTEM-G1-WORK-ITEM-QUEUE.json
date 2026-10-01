@@ -394,14 +394,15 @@
       "dependencies": [
         "G1-01-C"
       ],
-      "status": "CLAIMED",
+      "status": "COMPLETED",
+      "estimated_days": 4,
+      "recommended_next": false,
       "active_claim": {
         "work_item_id": "ACI-0300",
         "claimed_by": "antigravity@host",
         "claimed_at": "2026-10-01T12:16:00+08:00"
       },
-      "recommended_next": false,
-      "estimated_days": 4
+      "completed_at": "2026-10-01T15:45:00+08:00"
     },
     {
       "id": "G1-05-D",

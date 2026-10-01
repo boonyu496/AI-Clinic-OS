@@ -53,6 +53,8 @@ ACI-0225 追加 `SESSION_AUDIO_UPLOADED`、`STORAGE_DELETE_RETRY_CLAIMED` 与 `C
 
 ACI-0226 在 `clinical_scribe_audit_event` 追加 `CAPTURE_DEVICE_ARMED`、`CAPTURE_DEVICE_REARMED`、`CAPTURE_START_REQUESTED`、`CAPTURE_PAUSE_REQUESTED`、`CAPTURE_RESUME_REQUESTED`、`CAPTURE_STOP_REQUESTED`、`CAPTURE_WITHDRAW_CONSENT_REQUESTED`、`CAPTURE_INTERRUPTED`、`CAPTURE_AUDIO_CHUNK_STORED`、`AUDIO_SEALED`、`DRAFTING_STARTED`、`DRAFT_READY` 与 `CAPTURE_FAILED`。心跳续租本身不逐条审计；命令确认也只在状态变化或中断时记录。事件不得包含音频字节、分片明文、哈希以外的内容证据、患者姓名、转写或草稿正文。设备待命、命令排入、分片持久化和状态收敛的必需审计与业务写同事务；审计失败必须回滚。分片审计可按 session/sequence 引用哈希，普通日志只允许稳定错误码和 correlation ID。
 
+ACI-0298-R1 采音分片删除复用录音会话的 `DELETION_PENDING` claim。后台以 SYSTEM 身份和 correlation ID 在同一事务中锁定会话及采音 run、终止未完成 run、删除其分片并追加 `CAPTURE_CHUNKS_DELETED`；审计失败则整笔分片删除回滚，会话保留待重试。随后沿用 `STORAGE_DELETED` / `STORAGE_DELETE_FAILED` 收敛封存对象与会话状态。该链路由现有保留清理器调用；测试或静态检查不代表真实 PostgreSQL、对象副本/备份删除或现场 24 小时保留验证。
+
 ACI-0212 会话恢复：`SESSION_ISSUED` 与 `SELF_LOGOUT` 既有身份生命周期审计保持 append-only。恢复 cookie 只保存令牌哈希。普通日志不得记录 Cookie 值、access token 或 refresh token。
 
 ACI-0213 处方安全事实快照：草稿评估仍写既有处方安全评估审计（`requestHash` 为草稿 content hash，`resultHash` 为评估结果 hash）。快照只作为签方证据绑定在 `prescription_draft`；审计不得写入过敏物质、出生日期原文、诊断编码列表、快照 JSON 或评估 findings 正文。安全审计失败必须 `503 PRESCRIPTION_SAFETY_AUDIT_FAILED` 且不绑定可用于签方的结果。

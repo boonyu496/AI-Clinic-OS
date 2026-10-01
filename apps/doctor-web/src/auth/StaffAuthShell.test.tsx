@@ -68,18 +68,34 @@ afterEach(() => {
 });
 
 describe("StaffAuthShell", () => {
-  it("fails closed with an explicit unavailable screen when OIDC is not configured", () => {
+  it("fails closed with an explicit unavailable screen when OIDC is not configured while providing font scale controls", () => {
     render(<StaffAuthShell allowLocalRoleSwitcher={false} config={null} />);
 
     expect(
       screen.getByRole("heading", { name: "员工登录暂不可用" }),
     ).toBeInTheDocument();
-    expect(screen.queryByText("字体大小")).not.toBeInTheDocument();
-    expect(screen.queryByText("字号")).not.toBeInTheDocument();
+    expect(screen.getByText("字号")).toBeInTheDocument();
     expect(screen.queryByText("早上好，陈医生")).not.toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "以医生进入" }),
     ).not.toBeInTheDocument();
+  });
+
+  it("allows adjusting font scale on unauthenticated login screen and persists to localStorage", () => {
+    render(<StaffAuthShell allowLocalRoleSwitcher={false} config={null} />);
+
+    const extraLargeRadio = screen.getByRole("radio", {
+      name: "特大号 22 像素",
+    });
+    fireEvent.click(extraLargeRadio);
+
+    expect(document.documentElement.dataset.fontScale).toBe("extra-large");
+    expect(
+      document.documentElement.style.getPropertyValue("--font-scale"),
+    ).toBe("1.375");
+    expect(localStorage.getItem("ai-clinic.display.font-scale")).toBe(
+      "extra-large",
+    );
   });
 
   it("lets a local walkthrough skip OIDC without minting a session token", async () => {

@@ -12,6 +12,7 @@ import {
 import type { RequestContext } from "../domain/patient.js";
 import { AppError } from "../errors.js";
 import type { ClinicalScribeAudioStorage } from "../ports/clinical-scribe-audio-storage.js";
+import type { ClinicalScribeCaptureRepository } from "../ports/clinical-scribe-capture-repository.js";
 import type { ClinicalScribeConsentMaterialProvider } from "../ports/clinical-scribe-consent-material.js";
 import type { ProviderSecretCustody } from "../ports/provider-secret-custody.js";
 import type {
@@ -48,6 +49,7 @@ interface ServiceDependencies {
   repository?: ClinicalScribeRepository;
   consentMaterialProvider?: ClinicalScribeConsentMaterialProvider;
   audioStorage?: ClinicalScribeAudioStorage;
+  captureRepository?: ClinicalScribeCaptureRepository;
   providerSecretCustody?: ProviderSecretCustody;
   now?: () => Date;
   newId?: () => string;
@@ -440,6 +442,15 @@ export class ClinicalScribeApplicationService {
   ): Promise<{ claimed: number; deleted: number; pending: number }> {
     const repository = this.repository();
     const storage = this.storage();
+    const captureRepository = this.dependencies.captureRepository;
+    if (!captureRepository) {
+      throw new AppError(
+        503,
+        "CLINICAL_SCRIBE_RETENTION_UNCONFIGURED",
+        "录音分片保留清理尚未配置。",
+        true,
+      );
+    }
     const occurredAt = this.now().toISOString();
     const limit = Math.max(1, Math.min(input.limit ?? 50, 100));
     const actor = { id: "clinical-scribe-retention", role: "SYSTEM" as const };
@@ -461,6 +472,15 @@ export class ClinicalScribeApplicationService {
         occurredAt,
       };
       try {
+        await captureRepository.expireSessionChunks({
+          context: scopedInput.context,
+          actor,
+          doctorId: session.actorId,
+          correlationId: input.correlationId,
+          encounterId: session.encounterId,
+          sessionId: session.id,
+          occurredAt,
+        });
         await storage.deleteSessionContainer({
           context: scopedInput.context,
           encounterId: session.encounterId,

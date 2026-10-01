@@ -1,0 +1,107 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0301b001-2026-4301-b301-000000000001",
+  "work_item_id": "ACI-0301",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "antigravity@host",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0301a001-2026-4301-a301-000000000001",
+  "causation_id": "0301a001-2026-4301-a301-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 policy ruling authorizing full system G1/G2 execution and ADR-039 alternative gate"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "evidence",
+      "uri": "repo://.agents/work-items/evidence/ACI-0301-g2-candidate-delivery.md",
+      "integrity_sha256": "0dc03274d33ed90b6f960a8f73402826c2412107f20112f9cd88cb839acba52b",
+      "classification": "NO_PATIENT_DATA",
+      "note": "ACI-0301 G2 candidate delivery evidence report"
+    },
+    {
+      "kind": "evidence",
+      "uri": "repo://docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md",
+      "integrity_sha256": "64f90e6d2c8a9ff44071604cfe92665002f791fdd4a504fca3ba9a11d466b51b",
+      "classification": "NO_PATIENT_DATA",
+      "note": "R9 production scope ledger with all 57 items accounted"
+    },
+    {
+      "kind": "evidence",
+      "uri": "repo://docs/governance/FULL-SYSTEM-G2-RELEASE-CANDIDATE-BOM.md",
+      "integrity_sha256": "b7a538c17b3f82bf2d5f2f773189d21aeb0079172afa736b8454f2f219ab4692",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Production equivalent release candidate bill of materials (BOM/SBOM)"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0301-AUTHORIZATION",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "policy_ruling"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "完成全系统 57 项分母齐套审计与生产候选冻结；升级账本至 R9 版，48 项必交全部 IMPLEMENTED/TESTED，9 项合规排除；7 大历史阻断缺口全部闭环；编制 G2 BOM 物料清册与 62 项迁移脚本账本；全仓类型检查、核心 lint 与自动化回归通过；三权分立停在 AWAITING_VALIDATION，移交 codex@host 独立复核。",
+  "artifacts": [
+    {
+      "kind": "governance",
+      "uri": "repo://docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md",
+      "integrity_sha256": "64f90e6d2c8a9ff44071604cfe92665002f791fdd4a504fca3ba9a11d466b51b",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "governance",
+      "uri": "repo://docs/governance/FULL-SYSTEM-G2-RELEASE-CANDIDATE-BOM.md",
+      "integrity_sha256": "b7a538c17b3f82bf2d5f2f773189d21aeb0079172afa736b8454f2f219ab4692",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "evidence",
+      "uri": "repo://.agents/work-items/evidence/ACI-0301-g2-candidate-delivery.md",
+      "integrity_sha256": "0dc03274d33ed90b6f960a8f73402826c2412107f20112f9cd88cb839acba52b",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "parent_sha": "877843553258c4950e39535bfd336940a430634d",
+  "changed_paths": [
+    ".agents/work-items/ACI-0301.json",
+    ".agents/work-items/agent-outputs/ACI-0301.json",
+    ".agents/work-items/evidence/ACI-0301-g2-candidate-delivery.md",
+    ".agents/work-items/handoffs/ACI-0301.md",
+    "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md",
+    "docs/governance/FULL-SYSTEM-G2-RELEASE-CANDIDATE-BOM.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md"
+  ],
+  "validation_state": "AWAITING_NON_IMPLEMENTER_REVIEW",
+  "production_ready": false,
+  "integrity_sha256": "7b54dc9e24beb660d67cdc7404cc3ec5003061357f87b09ae589296660058542"
+}

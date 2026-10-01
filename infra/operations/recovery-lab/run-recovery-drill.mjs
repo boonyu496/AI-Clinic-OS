@@ -9,6 +9,12 @@ import {
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  assertNoSecretInArgv,
+  backupMetadataAad,
+  verifyBackupForRestore,
+} from "./drill-guards.mjs";
 
 const ROOT = process.cwd();
 const COMPOSE_FILE = path.join(
@@ -36,8 +42,9 @@ function sha256(value) {
   return createHash("sha256").update(value).digest("hex");
 }
 
-export function encryptBackup(plaintext, key, iv = randomBytes(12)) {
+export function encryptBackup(plaintext, key, iv = randomBytes(12), metadata) {
   const cipher = createCipheriv("aes-256-gcm", key, iv);
+  if (metadata) cipher.setAAD(backupMetadataAad(metadata));
   const ciphertext = Buffer.concat([cipher.update(plaintext), cipher.final()]);
   return Buffer.concat([iv, cipher.getAuthTag(), ciphertext]);
 }
@@ -68,6 +75,9 @@ export function assessObjectives({ rpoSeconds, rtoSeconds }) {
 }
 
 function run(command, args, options = {}) {
+  assertNoSecretInArgv(command, args, [
+    options.env?.RECOVERY_LAB_POSTGRES_PASSWORD,
+  ]);
   const result = spawnSync(command, args, {
     cwd: ROOT,
     env: options.env ?? process.env,
@@ -210,19 +220,95 @@ async function executeDrill() {
       { encoding: null },
     );
     invariant(Buffer.isBuffer(dump) && dump.length > 0, "pg_dump was empty");
-    const backupCompletedAt = Date.now();
-
+    const metadata = {
+      classification: "SYNTHETIC_TEST_ONLY",
+      region: "ap-shanghai",
+      encryption: "AES-256-GCM",
+      stream: "MEDPLUM_CLINICAL",
+    };
     const backupKey = randomBytes(32);
-    const encrypted = encryptBackup(dump, backupKey);
+    const encrypted = encryptBackup(dump, backupKey, randomBytes(12), metadata);
     writeFileSync(encryptedPath, encrypted, { mode: 0o600 });
     const encryptedDigest = sha256(encrypted);
-    const decrypted = decryptBackup(encrypted, backupKey);
-    invariant(sha256(decrypted) === sha256(dump), "Backup integrity mismatch");
+    const expectedPlaintextSha256 = `sha256:${sha256(dump)}`;
+    const backupCompletedAt = Date.now();
 
     const restoreStartedAt = Date.now();
     dockerCompose(projectName, env, ["up", "-d", "--wait", "recovery-target"], {
       encoding: "utf8",
     });
+    const negativeProbes = [];
+    const noTargetWrite = () =>
+      String(
+        dockerCompose(
+          projectName,
+          env,
+          [
+            "exec",
+            "-T",
+            "recovery-target",
+            "psql",
+            "-At",
+            "-U",
+            env.RECOVERY_LAB_POSTGRES_USER,
+            "-d",
+            env.RECOVERY_LAB_POSTGRES_DB,
+            "-c",
+            "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'recovery_probe';",
+          ],
+          { encoding: "utf8" },
+        ),
+      ).trim() === "0";
+    const rejectBeforeRestore = (
+      id,
+      candidate,
+      candidateMeta = metadata,
+      candidateDigest = expectedPlaintextSha256,
+    ) => {
+      let rejected = false;
+      try {
+        verifyBackupForRestore(
+          candidate,
+          backupKey,
+          candidateMeta,
+          candidateDigest,
+        );
+      } catch {
+        rejected = true;
+      }
+      invariant(
+        rejected && noTargetWrite(),
+        `${id} did not reject before database write`,
+      );
+      negativeProbes.push({ id, rejected: true, targetRowsOrTable: 0 });
+    };
+    const badCiphertext = Buffer.from(encrypted);
+    badCiphertext[badCiphertext.length - 1] ^= 0xff;
+    rejectBeforeRestore("CIPHERTEXT_CORRUPTION", badCiphertext);
+    const badTag = Buffer.from(encrypted);
+    badTag[12] ^= 0xff;
+    rejectBeforeRestore("AUTH_TAG_CORRUPTION", badTag);
+    rejectBeforeRestore("TRUNCATED_ENVELOPE", encrypted.subarray(0, 20));
+    rejectBeforeRestore(
+      "PLAINTEXT_DIGEST_MISMATCH",
+      encrypted,
+      metadata,
+      `sha256:${"0".repeat(64)}`,
+    );
+    rejectBeforeRestore("WRONG_REGION", encrypted, {
+      ...metadata,
+      region: "ap-beijing",
+    });
+    rejectBeforeRestore("UNENCRYPTED_POLICY", encrypted, {
+      ...metadata,
+      encryption: "NONE",
+    });
+    const decrypted = verifyBackupForRestore(
+      readFileSync(encryptedPath),
+      backupKey,
+      metadata,
+      expectedPlaintextSha256,
+    );
     dockerCompose(
       projectName,
       env,
@@ -274,6 +360,16 @@ async function executeDrill() {
         sourceRowsSha256: sha256(sourceRows),
         restoredRowsSha256: sha256(restoredRows),
         exactMatch: true,
+        negativeProbes,
+        zeroDirtyWritesBeforeRestore: negativeProbes.every(
+          (probe) => probe.targetRowsOrTable === 0,
+        ),
+      },
+      timing: {
+        lastProtectedWriteAt: new Date(lastProtectedWriteAt).toISOString(),
+        backupCompletedAt: new Date(backupCompletedAt).toISOString(),
+        restoreStartedAt: new Date(restoreStartedAt).toISOString(),
+        verifiedAt: new Date(verifiedAt).toISOString(),
       },
       objectives,
       limitations: [
@@ -317,10 +413,14 @@ async function executeDrill() {
   return evidence;
 }
 
-if (process.argv.includes("--self-test")) {
+const isMain =
+  process.argv[1] &&
+  path.resolve(process.argv[1]).toLowerCase() ===
+    path.resolve(fileURLToPath(import.meta.url)).toLowerCase();
+if (isMain && process.argv.includes("--self-test")) {
   selfTest();
   console.log("ACI-0134 recovery drill self-test: PASS");
-} else {
+} else if (isMain) {
   try {
     const evidence = await executeDrill();
     console.log(JSON.stringify(evidence, null, 2));

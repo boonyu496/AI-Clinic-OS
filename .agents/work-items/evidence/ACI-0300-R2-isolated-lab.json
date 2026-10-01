@@ -1,0 +1,277 @@
+{
+  "schemaVersion": "2.0.0",
+  "workItemId": "ACI-0300",
+  "group": "G1-05-C",
+  "slug": "MIG-BACKUP-01",
+  "status": "PASS",
+  "evidenceGrade": "ISOLATED_SYNTHETIC_LAB",
+  "classification": "SYNTHETIC_NO_PATIENT_DATA",
+  "productionReady": false,
+  "executedAt": "2026-10-01T06:58:20.346Z",
+  "recovery": {
+    "schemaVersion": "1.0.0",
+    "workItemId": "ACI-0134",
+    "classification": "SYNTHETIC_NO_PATIENT_DATA",
+    "evidenceLevel": "ISOLATED_RECOVERY_LAB",
+    "productionReady": false,
+    "executedAt": "2026-10-01T06:57:24.649Z",
+    "source": "ephemeral-postgres-17-alpine",
+    "backup": {
+      "format": "pg_dump-custom",
+      "protection": "AES-256-GCM_EPHEMERAL_TEST_KEY",
+      "encryptedSha256": "676c1eb0772becd44d4c60dfaba4f29c98722999a18b0c6d6ba47cf83ac32488",
+      "encryptedBytes": 1942,
+      "retained": false
+    },
+    "verification": {
+      "syntheticRowCount": 3,
+      "sourceRowsSha256": "7c117e689ff844ba04025721375cc01c8ef915c1d047f783bfe40a062fc20ce9",
+      "restoredRowsSha256": "7c117e689ff844ba04025721375cc01c8ef915c1d047f783bfe40a062fc20ce9",
+      "exactMatch": true,
+      "negativeProbes": [
+        {
+          "id": "CIPHERTEXT_CORRUPTION",
+          "rejected": true,
+          "targetRowsOrTable": 0
+        },
+        {
+          "id": "AUTH_TAG_CORRUPTION",
+          "rejected": true,
+          "targetRowsOrTable": 0
+        },
+        {
+          "id": "TRUNCATED_ENVELOPE",
+          "rejected": true,
+          "targetRowsOrTable": 0
+        },
+        {
+          "id": "PLAINTEXT_DIGEST_MISMATCH",
+          "rejected": true,
+          "targetRowsOrTable": 0
+        },
+        {
+          "id": "WRONG_REGION",
+          "rejected": true,
+          "targetRowsOrTable": 0
+        },
+        {
+          "id": "UNENCRYPTED_POLICY",
+          "rejected": true,
+          "targetRowsOrTable": 0
+        }
+      ],
+      "zeroDirtyWritesBeforeRestore": true
+    },
+    "timing": {
+      "lastProtectedWriteAt": "2026-10-01T06:57:17.141Z",
+      "backupCompletedAt": "2026-10-01T06:57:18.032Z",
+      "restoreStartedAt": "2026-10-01T06:57:18.032Z",
+      "verifiedAt": "2026-10-01T06:57:24.649Z"
+    },
+    "objectives": {
+      "rpo": {
+        "targetSeconds": 900,
+        "measuredSeconds": 0.891,
+        "passed": true
+      },
+      "rto": {
+        "targetSeconds": 14400,
+        "measuredSeconds": 6.617,
+        "passed": true
+      }
+    },
+    "limitations": [
+      "No real patient, Medplum, ERPNext, MinIO, Redis, or production data was used.",
+      "The ephemeral encryption key does not prove a production KMS lifecycle.",
+      "Measured RPO/RTO apply only to this isolated synthetic PostgreSQL drill.",
+      "Human acceptance and a production-topology restore drill remain required."
+    ]
+  },
+  "migration": {
+    "schemaVersion": "1.0.0",
+    "workItemId": "ACI-0135",
+    "classification": "SYNTHETIC_NO_PATIENT_DATA",
+    "evidenceLevel": "ISOLATED_MIGRATION_LAB",
+    "productionReady": false,
+    "executedAt": "2026-10-01T06:58:02.639Z",
+    "source": "ephemeral-postgres-17-alpine",
+    "verification": {
+      "migrationFileCount": 62,
+      "ledgerCount": 62,
+      "idempotentReplay": true,
+      "intentionalFailureRolledBack": true,
+      "checksumMismatchFailClosed": true,
+      "knowledgeReferenceDrugInstructionTable": true,
+      "knowledgeReferenceDrugInstructionUnique": true,
+      "cleanupVerified": true,
+      "reconciliation": {
+        "autoRepair": false,
+        "realDataMigration": "STOP_UNTIL_D06A",
+        "schema": {
+          "status": "MATCH",
+          "pending": 0,
+          "mismatches": 0
+        },
+        "frozenMigrations": [
+          "0004_create_drug_catalog_item.sql",
+          "0005_create_inventory_status_snapshot.sql"
+        ],
+        "idMappings": {
+          "total": 1,
+          "openGaps": 1,
+          "status": "OPEN_GAP",
+          "note": "Gaps are reported only. The tool never auto-links, merges, or overwrites mappings."
+        },
+        "doseProfiles": {
+          "catalogCount": 1,
+          "doseProfileCount": 0,
+          "status": "GAP_OPTIONAL",
+          "note": "Missing dose profiles stay omitted per ADR-010; they are not invented."
+        },
+        "inventorySnapshots": {
+          "catalogCount": 1,
+          "inventorySnapshotCount": 0,
+          "status": "GAP_OPTIONAL",
+          "note": "LOCAL_MVP inventory snapshots are not ERP stock facts."
+        },
+        "unitConversion": {
+          "status": "NOT_PERSISTED",
+          "persistence": "RUNTIME_LICENSED_TABLE_NOT_SQL",
+          "note": "ACI-0125 conversion tables are licensed runtime inputs, not SQL migrations."
+        }
+      }
+    },
+    "limitations": [
+      "No real patient, Medplum, ERPNext, or production data was used.",
+      "This lab does not authorize D-06A real-data cutover.",
+      "Unit conversion remains a runtime licensed table, not a SQL migration.",
+      "Human migration-rollback review remains required."
+    ]
+  },
+  "image": {
+    "evidenceLevel": "ISOLATED_DOCKER_IMAGE_LAB",
+    "classification": "SYNTHETIC_NO_PATIENT_DATA",
+    "archiveSha256": "sha256:e15b8ca98a42618fb5a6ae35af6dc7ed83d9422031eca265b9354051b9ee0362",
+    "archiveBytes": 117863936,
+    "preflightStatus": "MANIFEST_VERIFIED",
+    "signature": "ED25519_EPHEMERAL_LAB_TRUST_ROOT",
+    "negativeProbes": [
+      {
+        "id": "TRUNCATED_TAR",
+        "errorCode": "CORRUPTED_IMAGE_ARCHIVE",
+        "zeroImportedTags": true
+      },
+      {
+        "id": "FAKE_GZIP",
+        "errorCode": "CORRUPTED_IMAGE_ARCHIVE",
+        "zeroImportedTags": true
+      },
+      {
+        "id": "ARCHIVE_CORRUPTION",
+        "errorCode": "CORRUPTED_IMAGE_ARCHIVE",
+        "zeroImportedTags": true
+      },
+      {
+        "id": "DIGEST_MISMATCH",
+        "errorCode": "IMAGE_DIGEST_MISMATCH",
+        "zeroImportedTags": true
+      },
+      {
+        "id": "UNTRUSTED_REPOSITORY",
+        "errorCode": "ARCHIVE_TAG_MISMATCH",
+        "zeroImportedTags": true
+      },
+      {
+        "id": "FORGED_SIGNER",
+        "errorCode": "UNTRUSTED_IMAGE_MANIFEST_REJECTED",
+        "zeroImportedTags": true
+      },
+      {
+        "id": "ARCHIVE_TAG_MISMATCH",
+        "errorCode": "ARCHIVE_TAG_MISMATCH",
+        "zeroImportedTags": true
+      }
+    ],
+    "validImportSucceeded": true,
+    "zeroResidualImageTags": true,
+    "zeroResidualContainers": true,
+    "productionReady": false
+  },
+  "selfTest": {
+    "status": "PASS",
+    "evidenceLevel": "SELF_TEST_ONLY",
+    "probesCount": 11,
+    "probes": [
+      {
+        "id": "CIPHERTEXT_CORRUPTION",
+        "status": "PASS",
+        "evidenceLevel": "SELF_TEST_ONLY"
+      },
+      {
+        "id": "AUTH_TAG_CORRUPTION",
+        "status": "PASS",
+        "evidenceLevel": "SELF_TEST_ONLY"
+      },
+      {
+        "id": "TRUNCATED_ENVELOPE",
+        "status": "PASS",
+        "evidenceLevel": "SELF_TEST_ONLY"
+      },
+      {
+        "id": "PLAINTEXT_DIGEST_MISMATCH",
+        "status": "PASS",
+        "evidenceLevel": "SELF_TEST_ONLY"
+      },
+      {
+        "id": "WRONG_REGION",
+        "status": "PASS",
+        "evidenceLevel": "SELF_TEST_ONLY"
+      },
+      {
+        "id": "UNENCRYPTED_POLICY",
+        "status": "PASS",
+        "evidenceLevel": "SELF_TEST_ONLY"
+      },
+      {
+        "id": "CORRUPTED_IMAGE_ARCHIVE",
+        "status": "PASS",
+        "evidenceLevel": "SELF_TEST_ONLY"
+      },
+      {
+        "id": "FORGED_SIGNATURE",
+        "status": "PASS",
+        "evidenceLevel": "SELF_TEST_ONLY"
+      },
+      {
+        "id": "MIGRATION_CHECKSUM_MISMATCH",
+        "status": "PASS",
+        "evidenceLevel": "SELF_TEST_ONLY"
+      },
+      {
+        "id": "DUPLICATE_LEDGER_ROW",
+        "status": "PASS",
+        "evidenceLevel": "SELF_TEST_ONLY"
+      },
+      {
+        "id": "SECRET_IN_ARGV",
+        "status": "PASS",
+        "evidenceLevel": "SELF_TEST_ONLY"
+      }
+    ]
+  },
+  "measuredObjectives": {
+    "rpoSeconds": 0.891,
+    "rtoSeconds": 6.617,
+    "rpoTargetSeconds": 900,
+    "rtoTargetSeconds": 14400
+  },
+  "securityGuards": {
+    "secretFreeArgvEnforcedAtSpawn": true,
+    "stopNoWriteBeforeRestoreAndImport": true
+  },
+  "limitations": [
+    "No production data or topology was tested.",
+    "Ephemeral lab signing key does not establish production release provenance.",
+    "Independent validation and human owner acceptance remain pending."
+  ]
+}

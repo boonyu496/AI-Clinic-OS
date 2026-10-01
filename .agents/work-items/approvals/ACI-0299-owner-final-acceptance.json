@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-029901",
+  "work_item_id": "ACI-0299",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-01T11:55:08.000Z",
+  "authorization_source": "Direct owner instruction: 授权签收",
+  "recording_clerk": "antigravity@host",
+  "implementation_principal": "codex@host",
+  "original_implementation_principal": "antigravity@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "CONDITIONAL_PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "accepted_candidate": {
+    "candidate_sha": "87784355c98b13d39d89981e5a5cb2db114c5c2d",
+    "parent_sha": "01818936fbba9beee660c7f86032de3510188a88",
+    "validation_report": "VR-029902",
+    "note": "Owner final acceptance granted upon independent verification VR-029902 (PASS), closing repair items F0 (exact Candidate SHA 87784355 and parent 01818936), F1 (compact font scale options minimum height/width >= 44x44px in Chromium 320px viewport), and F2 (single-column responsive reflow under 720px/320px viewports, eliminating the 40px workspace compression and horizontal scroll deadlocks). Real production OIDC provider and physical screen reader hardware gestures remain UNVERIFIED; GO_LIVE_WITHHELD and GL-OBS-5DAY strictly retained."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-029902",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0299-VR-029902.json",
+      "integrity_sha256": "727882fefc32e2677e45506a514509310e7a9c4d1722ab67ad7b5fd887657390",
+      "conclusion": "PASS",
+      "note": "Clean detached checkout independent review on candidate 87784355. Chromium CDP 320px geometry measurement verified F1 touch targets >=44px and F2 single-column workspace without horizontal scroll deadlock. 55 test files (297/297) pass, integration 5/5 pass, design tokens 4/4 pass, typecheck 0 errors, build pass, eslint/prettier pass, governance 4-checks pass."
+    }
+  ],
+  "closed_findings": [
+    {
+      "id": "F0",
+      "status": "CLOSED",
+      "resolution": "Exact Candidate SHA 87784355, parent 01818936, 19 changed paths and controlled JSON self-hashes and internal repo refs 100% verified."
+    },
+    {
+      "id": "F1",
+      "status": "CLOSED",
+      "resolution": "Compact font scale options in styles.css guarantee min-height and min-width var(--clinic-touch-min); measured 48x44, 54x44, 60x44 in Chromium 320px viewport."
+    },
+    {
+      "id": "F2",
+      "status": "CLOSED",
+      "resolution": "Mobile media query added after V4 rules to collapse app-shell to single column 320px, allowing workspace-pane to take full width and eliminating 40px compression and horizontal scroll deadlock."
+    }
+  ],
+  "merge_decision": {
+    "decision": "MERGE_AUTHORIZED",
+    "authorized": true,
+    "executed": false,
+    "merge_scope": "Accept ACI-0299 G1-05-A A11Y-UX-01 / SCOPE-A11Y-01 SCOPE-A11Y-02 font scale server sync and 320px/200% viewport deadlock fix; advance G1 queue.",
+    "post_merge_gate": "GO_LIVE_WITHHELD and GL-OBS-5DAY remain strictly in effect."
+  },
+  "not_accepted": [
+    "Real production OIDC authorization code flow and real integration database display preferences persistence",
+    "Physical mobile screen reader (VoiceOver/TalkBack) hardware gestures",
+    "Real Medplum/ERPNext live transactional writes under this specific viewport",
+    "Production enablement and GO_LIVE_WITHHELD / GL-OBS-5DAY gates remain strictly active"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0299-owner-final-acceptance.md",
+      "integrity_sha256": "e001395bc949152dfaad4fef779104fbaa56cde60cb24d38d90e592256f63f72"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0299-VR-029902.json",
+      "integrity_sha256": "727882fefc32e2677e45506a514509310e7a9c4d1722ab67ad7b5fd887657390"
+    }
+  ],
+  "integrity_sha256": "e624ef926cf426375025203cc31c2dd80bf9342f9fbecff70d59b40611391a89"
+}

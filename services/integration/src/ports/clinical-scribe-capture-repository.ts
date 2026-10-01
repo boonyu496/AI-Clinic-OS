@@ -83,6 +83,16 @@ export interface UpdateCaptureRunStateInput extends ReadCaptureRunInput {
     | "CAPTURE_FAILED";
 }
 
+export interface ExpireCaptureChunksInput {
+  context: RequestContext;
+  actor: { id: string; role: "SYSTEM" };
+  doctorId: string;
+  correlationId: string;
+  encounterId: string;
+  sessionId: string;
+  occurredAt: string;
+}
+
 export interface ClinicalScribeCaptureRepository {
   armDevice(input: ArmCaptureDeviceInput): Promise<CaptureDeviceView>;
   readDevice(
@@ -99,5 +109,6 @@ export interface ClinicalScribeCaptureRepository {
   writeChunk(input: WriteCaptureChunkInput): Promise<{ replayed: boolean }>;
   readChunks(input: ReadCaptureChunksInput): Promise<CaptureChunkRecord[]>;
   deleteChunks(input: ReadCaptureChunksInput): Promise<void>;
+  expireSessionChunks(input: ExpireCaptureChunksInput): Promise<number>;
   updateRunState(input: UpdateCaptureRunStateInput): Promise<CaptureRunView>;
 }

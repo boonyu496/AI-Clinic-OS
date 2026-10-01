@@ -1,0 +1,85 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0301a001-2026-4301-a301-000000000001",
+  "work_item_id": "ACI-0301",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "agent-runtime-assurance",
+  "correlation_id": "0301a001-2026-4301-a301-000000000002",
+  "causation_id": "0301a001-2026-4301-a301-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 policy ruling authorizing full system rehearsal work items"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner policy ruling authorizing rehearsal work items"
+    },
+    {
+      "kind": "approval",
+      "uri": "repo://.agents/work-items/approvals/ACI-0300-owner-final-acceptance.json",
+      "integrity_sha256": "fac5dfb864935b5f2fdfbee8e93723d732f5548b12f4eb420060c4341a6620fd",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner final acceptance of G1-05-C MIG-BACKUP-01 completing G1 queue (18/18)"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0301-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review"
+        ]
+      }
+    ]
+  },
+  "assigned_agent": {
+    "agent_id": "agent-runtime-assurance",
+    "display_name": "Agent Runtime Assurance"
+  },
+  "implementation_agent": {
+    "agent_id": "antigravity@host",
+    "display_name": "Antigravity on Host"
+  },
+  "task_description": {
+    "summary": "实施 G2-01（REL-01 / AUDIT-CANDIDATE-01）：全范围齐套审计与生产候选冻结。将《最终生产系统逐项范围闭环账本》升版至 R9，逐行对账全部 57 项分母（48 必交项全部绑定 G1 各子工单验收凭单与交付物，9 项合规排除项锁定依据），实现 0 项未实现、0 项部分实现、0 项无证据；集成 G1 全部已验收代码成果，消除工作树未跟踪临时文件与过渡代码残留；编制生产等价物料清单（BOM/SBOM）包含容器镜像、依赖漏洞扫描、62 项迁移脚本账本与环境配置模板；在干净工作树上执行全仓测试与治理四检全量回归；冻结全新 exact-SHA 生产候选并交接独立复核。",
+    "target_release": "v0.2.0-rc1",
+    "priority": "P0",
+    "prerequisites": [
+      "G1 全系统演练队列全部 18 项子工单（G1-01-A 至 G1-05-D）100% 验收完成",
+      "G0-02 项目所有者政策裁决持续生效"
+    ],
+    "deliverables": [
+      "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md (R9 修订版)",
+      "docs/governance/FULL-SYSTEM-G2-RELEASE-CANDIDATE-BOM.md",
+      ".agents/work-items/evidence/ACI-0301-g2-candidate-delivery.md",
+      ".agents/work-items/agent-outputs/ACI-0301.json"
+    ]
+  },
+  "integrity_sha256": "869ce194a94fd15fb4839c23e2b0695bedaaeaf757f37fc061c62a827080bc0e"
+}

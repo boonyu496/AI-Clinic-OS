@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-030003",
+  "work_item_id": "ACI-0300",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "ISOLATED_SYNTHETIC_LAB",
+  "commit_or_tree_ref": "ccdec281eff94a85c81f41bd21aea32cec26aefe",
+  "commands": [
+    "git rev-parse HEAD; git status --porcelain -uall; git rev-list --parents -n 1 HEAD",
+    "git diff --name-only Parent Candidate; git diff --check Parent..Candidate",
+    "Node JSON.stringify root self-hash and repo:// raw-byte reference recomputation",
+    "node infra/operations/recovery-lab/verify-migration-backup-drill.mjs --self-test",
+    "node infra/operations/recovery-lab/verify-migration-backup-drill.mjs",
+    "node infra/operations/recovery-lab/run-recovery-drill.mjs --self-test",
+    "node scripts/migration-lab/run-migration-lab.mjs --self-test",
+    "corepack pnpm --filter @ai-clinic/integration run test:offsite-restore",
+    "corepack pnpm typecheck; candidate-scope ESLint and Prettier",
+    "Node governance, work-item, handoff and sensitive-log checks",
+    "Independent adversarial probes (malformed tar, forged manifest, duplicate migration ledger, credential argv)"
+  ],
+  "results": [
+    {
+      "command": "Exact SHA/Parent/clean detached/20 paths/diff check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030003.md",
+        "integrity_sha256": "8df05ade1ee798ea68d19348f4657675209213ab58fbfe12f826326ca332598c"
+      }
+    },
+    {
+      "command": "Controlled JSON root self-hashes (9/9)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030003.md",
+        "integrity_sha256": "8df05ade1ee798ea68d19348f4657675209213ab58fbfe12f826326ca332598c"
+      }
+    },
+    {
+      "command": "Recursive repo references (31/31)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030003.md",
+        "integrity_sha256": "8df05ade1ee798ea68d19348f4657675209213ab58fbfe12f826326ca332598c"
+      }
+    },
+    {
+      "command": "Candidate 11 negative probes and full recovery lab drill",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030003.md",
+        "integrity_sha256": "8df05ade1ee798ea68d19348f4657675209213ab58fbfe12f826326ca332598c"
+      }
+    },
+    {
+      "command": "Isolated PostgreSQL backup/restore, 6 corrupt envelope probes, zero dirty writes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030003.md",
+        "integrity_sha256": "8df05ade1ee798ea68d19348f4657675209213ab58fbfe12f826326ca332598c"
+      }
+    },
+    {
+      "command": "Docker image archive structure/Ed25519 signature verification and 7 negative probes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030003.md",
+        "integrity_sha256": "8df05ade1ee798ea68d19348f4657675209213ab58fbfe12f826326ca332598c"
+      }
+    },
+    {
+      "command": "Migration lab 62 migrations, duplicate ledger row block, failure atomic rollback",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030003.md",
+        "integrity_sha256": "8df05ade1ee798ea68d19348f4657675209213ab58fbfe12f826326ca332598c"
+      }
+    },
+    {
+      "command": "Measured RPO (0.470s <= 900s) and RTO (4.809s <= 14400s) compliance",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030003.md",
+        "integrity_sha256": "8df05ade1ee798ea68d19348f4657675209213ab58fbfe12f826326ca332598c"
+      }
+    },
+    {
+      "command": "Credential argv guard (-p 5432 allowed, passwords blocked)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030003.md",
+        "integrity_sha256": "8df05ade1ee798ea68d19348f4657675209213ab58fbfe12f826326ca332598c"
+      }
+    },
+    {
+      "command": "Independent adversarial probes (fake ustar, fake gzip, forged signature, duplicate ledger, secret argv)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030003.md",
+        "integrity_sha256": "8df05ade1ee798ea68d19348f4657675209213ab58fbfe12f826326ca332598c"
+      }
+    },
+    {
+      "command": "TypeScript typecheck (5 projects), ESLint, Prettier, Governance 4-checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030003.md",
+        "integrity_sha256": "8df05ade1ee798ea68d19348f4657675209213ab58fbfe12f826326ca332598c"
+      }
+    }
+  ],
+  "coverage": [
+    "F1 closed: ACI-0299 owner final acceptance included; 9/9 JSON self-hashes and 31/31 repo references match",
+    "F2 closed: isolated synthetic PostgreSQL backup/restore, 6 corrupt envelope probes, zero dirty writes",
+    "F3 closed: Docker image tar structure, checksum, Ed25519 signature verification, 7 negative probes and zero residual containers",
+    "F4 closed: 62 migrations, duplicate ledger row block (STOP_NO_WRITE), intentional failure atomic rollback",
+    "F5 closed: actual measured RPO (0.470s <= 900s) and RTO (4.809s <= 14400s) benchmark compliant",
+    "F6 closed: assertNoSecretInArgv bound to execution paths, psql -p 5432 allowed, credential arguments blocked"
+  ],
+  "unverified_items": [
+    "Physical multi-node production deployment topology",
+    "Real PHI patient data reading and writing",
+    "Cloud KMS custody and Shanghai COS remote channels (WITHHELD)",
+    "Go-live gates GO_LIVE_WITHHELD and GL-OBS-5DAY remain in effect"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030003.md",
+      "integrity_sha256": "8df05ade1ee798ea68d19348f4657675209213ab58fbfe12f826326ca332598c"
+    }
+  ],
+  "integrity_sha256": "3a65d36ad84484d28ee5b06a3914803aa93e3b5a3f36881befd277b2e2e08628"
+}

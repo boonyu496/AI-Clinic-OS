@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button, Card, StatusBadge } from "@ai-clinic/ui";
 import { App } from "../App";
 import { ClinicalScribeCapturePage } from "../ClinicalScribeCapturePage";
+import { FontScaleControl } from "../display/FontScaleControl";
 import { LocalRoleSwitcher } from "./LocalRoleSwitcher";
 import { isLocalRoleSwitcherEnabled } from "../workspace/local-role-switcher";
 import {
@@ -343,6 +344,13 @@ export function StaffAuthShell({
             <strong>Clinic OS</strong>
             <small>员工登录</small>
           </span>
+        </div>
+        <div className="login-bar__actions">
+          <FontScaleControl
+            enableShortcuts={true}
+            persistToServer={false}
+            variant="compact"
+          />
         </div>
       </header>
       <div className="login-main">

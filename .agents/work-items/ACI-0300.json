@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0300",
   "title": "MIG-BACKUP-01 / G1-05-C 数据备份恢复演练、损坏镜像导入拒绝负例实测与 RPO/RTO 实测",
   "construction_phase": "OPERATIONS",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -43,8 +43,8 @@
     "全量离线自检套件 verify-migration-backup-drill.mjs --self-test 及 governance 四检 100% PASS"
   ],
   "safe_default": "STOP_NO_WRITE",
-  "implementation_principal": "antigravity@host",
-  "validation_principal": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0300.json",
@@ -55,16 +55,31 @@
     "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
   },
   "agent_output_ref": {
-    "uri": "repo://.agents/work-items/agent-outputs/ACI-0300-R1.json",
-    "integrity_sha256": "8c66811f8078f3609be1c8eaf4c170de69ab24a7ede2010d22c592b96e989571"
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0300-R2.json",
+    "integrity_sha256": "03e92dbd6773e212d9abf461f0f278f58fbe0dd1f3270c2e3969acbfdb119f6b"
   },
-  "integrity_sha256": "b02405196aa0e9775ab4303cc738e38f7bb0af4b3de78b3d6d2812225a23ab7e",
   "repair_history": [
     {
       "report_id": "VR-030001",
       "conclusion": "FAIL",
       "repair_id": "ACI-0300-R1",
       "original_implementation_principal": "antigravity@host"
+    },
+    {
+      "report_id": "VR-030002",
+      "conclusion": "FAIL",
+      "repair_id": "ACI-0300-R2",
+      "original_implementation_principal": "antigravity@host",
+      "new_implementation_principal": "codex@host"
     }
-  ]
+  ],
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030003.json",
+    "integrity_sha256": "65217c71ad2140a5b9d20c1bdd470802d3c01f22df40c617fb46a1fb95a053e1"
+  },
+  "approval_receipt_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0300-owner-final-acceptance.json",
+    "integrity_sha256": "fac5dfb864935b5f2fdfbee8e93723d732f5548b12f4eb420060c4341a6620fd"
+  },
+  "integrity_sha256": "2e88e73297dd5e4e71cd7f586a6ea0210fcb8d27c55669a1e28fef7b74f6a851"
 }

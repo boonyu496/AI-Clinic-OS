@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { applyFontScale } from "@ai-clinic/design-tokens/font-scale";
 import { FontScaleControl } from "./display/FontScaleControl";
@@ -232,5 +232,91 @@ describe("Doctor Web accessibility layout contract", () => {
     const fixture = screen.getByTestId("a11y-viewport-fixture");
     expect(fixture.querySelector(".visit-card")).not.toBeNull();
     expect(window.innerWidth).toBe(320);
+  });
+
+  it("ensures v4-dual-viewport and v4-side-companion collapse smoothly under narrow viewports and extra-large font tier", () => {
+    // 1. Media query at 1200px collapses dual viewport to single column
+    expect(styles).toMatch(
+      /@media\s*\(max-width:\s*1200px\)[\s\S]*\.v4-dual-viewport\s*\{[\s\S]*grid-template-columns:\s*1fr\s*!important/m,
+    );
+    expect(styles).toMatch(
+      /@media\s*\(max-width:\s*1200px\)[\s\S]*\.v4-side-companion\s*\{[\s\S]*width:\s*100%\s*!important/m,
+    );
+
+    // 2. Extra large font tier collapses dual viewport
+    expect(styles).toMatch(
+      /:root\[data-font-scale="extra-large"\]\s+\.v4-dual-viewport\s*\{[\s\S]*grid-template-columns:\s*1fr\s*!important/m,
+    );
+    expect(styles).toMatch(
+      /:root\[data-font-scale="extra-large"\]\s+\.v4-side-companion\s*\{[\s\S]*width:\s*100%\s*!important/m,
+    );
+
+    // 3. Narrow viewports reduce padding to prevent horizontal scroll deadlocks
+    expect(styles).toContain("@media (max-width: 360px)");
+    expect(styles).toMatch(
+      /@media\s*\(max-width:\s*360px\)[\s\S]*\.v4-dual-viewport\s*\{[\s\S]*padding:\s*0 4px 6px\s*!important/m,
+    );
+
+    // 4. Input reason does not hardcode min-width 320px preventing responsive fit
+    expect(styles).toMatch(
+      /\.input-reason\s*\{[\s\S]*min-width:\s*0;[\s\S]*width:\s*100%;/m,
+    );
+  });
+
+  it("verifies that core clinical action buttons maintain at least 44px touch targets and visible focus indicators", () => {
+    // Buttons in styles.css ensure >= 44px touch target
+    expect(styles).toContain(".v4-scribe-btn");
+    expect(styles).toContain(".v4-btn-adopt-purple");
+    expect(styles).toContain(".v4-btn-insert-green");
+    expect(styles).toContain(".v4-btn-manual-rx");
+
+    expect(styles).toMatch(
+      /\.v4-scribe-btn\s*\{[\s\S]*min-height:\s*var\(--clinic-touch-min,\s*44px\)\s*!important;/m,
+    );
+    expect(styles).toMatch(
+      /\.v4-btn-adopt-purple\s*\{[\s\S]*min-height:\s*var\(--clinic-touch-min,\s*44px\)\s*!important;/m,
+    );
+    expect(styles).toMatch(
+      /\.v4-btn-insert-green\s*\{[\s\S]*height:\s*calc\(48px\s*\*\s*var\(--font-scale\)\)\s*!important;/m,
+    );
+    expect(styles).toMatch(
+      /\.v4-btn-manual-rx\s*\{[\s\S]*min-height:\s*var\(--clinic-touch-min,\s*44px\);/m,
+    );
+  });
+
+  it("renders login-bar font scale control with immediate DOM update and localStorage persistence", () => {
+    const { container } = render(
+      <header className="login-bar">
+        <div aria-label="AI Clinic OS" className="login-bar__brand">
+          <span className="brand-symbol">AI</span>
+          <span>
+            <strong>Clinic OS</strong>
+            <small>员工登录</small>
+          </span>
+        </div>
+        <div className="login-bar__actions">
+          <FontScaleControl
+            enableShortcuts={true}
+            persistToServer={false}
+            variant="compact"
+          />
+        </div>
+      </header>,
+    );
+
+    expect(screen.getByText("字号")).toBeInTheDocument();
+    const largeOption = screen.getByRole("radio", { name: "大号 19 像素" });
+    expect(largeOption).toBeInTheDocument();
+
+    fireEvent.click(largeOption);
+    expect(document.documentElement.dataset.fontScale).toBe("large");
+    expect(
+      document.documentElement.style.getPropertyValue("--font-scale"),
+    ).toBe("1.1875");
+    expect(localStorage.getItem(GUEST_FONT_SCALE_STORAGE_KEY)).toBe("large");
+
+    const header = container.querySelector(".login-bar");
+    expect(header).toBeInstanceOf(HTMLElement);
+    assertNotClipped(header as HTMLElement);
   });
 });

@@ -1,0 +1,114 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-030002",
+  "work_item_id": "ACI-0300",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "124fe3c8b453ac69ecb8312a5f8b036addc7325e",
+  "commands": [
+    "git rev-parse HEAD; git symbolic-ref -q HEAD; git status --porcelain -uall; git rev-list --parents -n 1 HEAD",
+    "git diff --name-only Parent Candidate; git diff --check Parent..Candidate",
+    "Node JSON.stringify root self-hash and repo:// raw-byte reference recomputation",
+    "corepack pnpm install --frozen-lockfile",
+    "node infra/operations/recovery-lab/verify-migration-backup-drill.mjs --self-test",
+    "node infra/operations/recovery-lab/verify-migration-backup-drill.mjs",
+    "Independent malformed tar/gzip, forged manifest and duplicate migration ledger probes",
+    "corepack pnpm test:migration-backup-drill; test:recovery-drill; test:migration-lab; test:offsite-restore",
+    "corepack pnpm typecheck; candidate-scope ESLint and Prettier",
+    "Node governance, work-item, handoff and sensitive-log checks"
+  ],
+  "results": [
+    {
+      "command": "Exact SHA/Parent/clean detached/15 paths/diff check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030002.md",
+        "integrity_sha256": "ab7f15224ac140fda6bd6a2a500d73a8548e2157135e7cd95421b2cfef567ced"
+      }
+    },
+    {
+      "command": "Three controlled JSON self-hashes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030002.md",
+        "integrity_sha256": "ab7f15224ac140fda6bd6a2a500d73a8548e2157135e7cd95421b2cfef567ced"
+      }
+    },
+    {
+      "command": "Nine recursive repo references",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030002.md",
+        "integrity_sha256": "ab7f15224ac140fda6bd6a2a500d73a8548e2157135e7cd95421b2cfef567ced"
+      }
+    },
+    {
+      "command": "Candidate 10 negative probes and full mode process exit",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030002.md",
+        "integrity_sha256": "ab7f15224ac140fda6bd6a2a500d73a8548e2157135e7cd95421b2cfef567ced"
+      }
+    },
+    {
+      "command": "Actual backup restore, image import, migration rollback and RPO/RTO contract",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030002.md",
+        "integrity_sha256": "ab7f15224ac140fda6bd6a2a500d73a8548e2157135e7cd95421b2cfef567ced"
+      }
+    },
+    {
+      "command": "Independent adversarial archive/manifest/ledger probes",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030002.md",
+        "integrity_sha256": "ab7f15224ac140fda6bd6a2a500d73a8548e2157135e7cd95421b2cfef567ced"
+      }
+    },
+    {
+      "command": "Related simulation suites, typecheck, lint, format, governance",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030002.md",
+        "integrity_sha256": "ab7f15224ac140fda6bd6a2a500d73a8548e2157135e7cd95421b2cfef567ced"
+      }
+    },
+    {
+      "command": "Physical isolated database/image import and production external integration",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030002.md",
+        "integrity_sha256": "ab7f15224ac140fda6bd6a2a500d73a8548e2157135e7cd95421b2cfef567ced"
+      }
+    }
+  ],
+  "coverage": [
+    "F0 closed: exact SHA/Parent, clean detached worktree, 15/15 paths, diff check pass",
+    "F1 remains: 3/3 root self-hashes but only 8/9 raw-byte references; ACI-0299 approval is absent",
+    "F2-F6: simulation falsely reports backup restore, image import rejection, migration rollback, RPO/RTO compliance and secret guard enforcement"
+  ],
+  "unverified_items": [
+    "Physical PostgreSQL/MariaDB backup, corruption rejection and recovery data consistency",
+    "Container image import rejection and zero residual artifacts",
+    "Physical migration checksum/tamper/rollback and audit",
+    "Measured isolated RPO/RTO and real topology RPO/RTO",
+    "Real KMS/COS, patient data, production and go-live gates"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030002.md",
+      "integrity_sha256": "ab7f15224ac140fda6bd6a2a500d73a8548e2157135e7cd95421b2cfef567ced"
+    }
+  ],
+  "integrity_sha256": "f7da69fc2c854e13fd4c3c2eae610aac0e22228e9d2d55ac0444f84fa6cdce8e"
+}

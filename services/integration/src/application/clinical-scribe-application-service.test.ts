@@ -1,5 +1,7 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { FixedClinicalScribeConsentMaterialProvider } from "../adapters/construction/fixed-clinical-scribe-consent-material.js";
+import { InMemoryClinicalScribeCaptureRepository } from "../adapters/construction/in-memory-clinical-scribe-capture-repository.js";
 import { InMemoryClinicalScribeRepository } from "../adapters/construction/in-memory-clinical-scribe-repository.js";
 import { InMemoryEncryptedClinicalScribeStorage } from "../adapters/construction/in-memory-encrypted-clinical-scribe-storage.js";
 import { InMemoryProviderSecretCustody } from "../adapters/construction/in-memory-provider-secret-custody.js";
@@ -74,6 +76,7 @@ function fixture(
   const ids = [...(options.sessionIds ?? ["session-1"])];
   const repository = new InMemoryClinicalScribeRepository();
   const storage = new InMemoryEncryptedClinicalScribeStorage();
+  const captureRepository = new InMemoryClinicalScribeCaptureRepository();
   const service = new ClinicalScribeApplicationService({
     clinicalGateway: gateway(),
     repository,
@@ -81,6 +84,7 @@ function fixture(
       options.materialConfigured === false ? undefined : material,
     ),
     audioStorage: storage,
+    captureRepository,
     ...(options.providerSecretCustody
       ? { providerSecretCustody: options.providerSecretCustody }
       : {}),
@@ -90,6 +94,7 @@ function fixture(
   return {
     repository,
     storage,
+    captureRepository,
     service,
     setNow(value: Date) {
       clock = value;
@@ -409,6 +414,138 @@ describe("ClinicalScribeApplicationService", () => {
     expect(repository.auditEvents.map((event) => event.action)).toContain(
       "SESSION_EXPIRED",
     );
+  });
+
+  it("expires chunks from an interrupted capture with the claimed session", async () => {
+    const { repository, storage, captureRepository, service, setNow } =
+      fixture();
+    const started = await service.startSession({
+      ...identity,
+      idempotencyKey: "start-key-0001",
+      consent,
+    });
+    const sessionId = started.session.id;
+    const deviceId = "capture-device-1";
+    const captureInput = {
+      ...identity,
+      encounterId: identity.encounterId,
+      sessionId,
+      deviceId,
+      occurredAt: now.toISOString(),
+    };
+    await captureRepository.armDevice(captureInput);
+    await captureRepository.bindRun(captureInput);
+    await captureRepository.heartbeat({
+      ...captureInput,
+      acknowledgement: {
+        commandVersion: 1,
+        state: "RECORDING",
+        activeRecordingMs: 0,
+      },
+    });
+    const bytes = Uint8Array.from([1, 2, 3, 4]);
+    await captureRepository.writeChunk({
+      ...captureInput,
+      manifest: {
+        sequence: 0,
+        durationMs: 1000,
+        byteLength: bytes.byteLength,
+        contentSha256: createHash("sha256").update(bytes).digest("hex"),
+      },
+      bytes,
+    });
+    await captureRepository.heartbeat({
+      ...captureInput,
+      acknowledgement: {
+        commandVersion: 1,
+        state: "INTERRUPTED",
+        activeRecordingMs: 1000,
+      },
+    });
+    expect(await captureRepository.readChunks(captureInput)).toHaveLength(1);
+
+    setNow(new Date("2026-09-07T10:00:01.000Z"));
+    await expect(
+      service.deleteExpiredSessions({ correlationId: "retention-chunks-1" }),
+    ).resolves.toEqual({ claimed: 1, deleted: 1, pending: 0 });
+    expect(await captureRepository.readChunks(captureInput)).toHaveLength(0);
+    expect(await captureRepository.readRun(captureInput)).toMatchObject({
+      state: "FAILED",
+      failureCode: "CAPTURE_AUDIO_DELETED",
+    });
+    expect(storage.hasContainer(started.session.storageObjectRef)).toBe(false);
+    expect(captureRepository.auditEvents).toContain("CAPTURE_CHUNKS_DELETED");
+    expect(repository.auditEvents.map((event) => event.action)).toContain(
+      "STORAGE_DELETED",
+    );
+    await expect(
+      captureRepository.writeChunk({
+        ...captureInput,
+        manifest: {
+          sequence: 1,
+          durationMs: 1000,
+          byteLength: bytes.byteLength,
+          contentSha256: createHash("sha256").update(bytes).digest("hex"),
+        },
+        bytes,
+      }),
+    ).rejects.toMatchObject({ code: "CAPTURE_CHUNK_NOT_ALLOWED" });
+  });
+
+  it("keeps audio and chunks pending when capture deletion audit fails", async () => {
+    const { repository, storage, captureRepository, service, setNow } =
+      fixture();
+    const started = await service.startSession({
+      ...identity,
+      idempotencyKey: "start-key-0001",
+      consent,
+    });
+    const captureInput = {
+      ...identity,
+      sessionId: started.session.id,
+      deviceId: "capture-device-2",
+      occurredAt: now.toISOString(),
+    };
+    await captureRepository.armDevice(captureInput);
+    await captureRepository.bindRun(captureInput);
+    await captureRepository.heartbeat({
+      ...captureInput,
+      acknowledgement: {
+        commandVersion: 1,
+        state: "RECORDING",
+        activeRecordingMs: 0,
+      },
+    });
+    const bytes = Uint8Array.from([5, 6, 7]);
+    await captureRepository.writeChunk({
+      ...captureInput,
+      manifest: {
+        sequence: 0,
+        durationMs: 1000,
+        byteLength: bytes.byteLength,
+        contentSha256: createHash("sha256").update(bytes).digest("hex"),
+      },
+      bytes,
+    });
+    captureRepository.failAudit = true;
+    setNow(new Date("2026-09-07T10:00:01.000Z"));
+
+    await expect(
+      service.deleteExpiredSessions({ correlationId: "retention-audit-fail" }),
+    ).resolves.toEqual({ claimed: 1, deleted: 0, pending: 1 });
+    expect(storage.hasContainer(started.session.storageObjectRef)).toBe(true);
+    expect(await captureRepository.readChunks(captureInput)).toHaveLength(1);
+    expect(await captureRepository.readRun(captureInput)).toMatchObject({
+      state: "RECORDING",
+    });
+    expect(await repository.readCurrentSession(identity)).toMatchObject({
+      storageState: "DELETION_PENDING",
+    });
+
+    captureRepository.failAudit = false;
+    await expect(
+      service.deleteExpiredSessions({ correlationId: "retention-audit-retry" }),
+    ).resolves.toEqual({ claimed: 1, deleted: 1, pending: 0 });
   });
 
   it("keeps a failed expiry deletion visible for reconciliation", async () => {

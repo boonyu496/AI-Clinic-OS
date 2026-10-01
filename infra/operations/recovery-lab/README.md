@@ -20,6 +20,22 @@ running:
 node infra/operations/recovery-lab/run-recovery-drill.mjs
 ```
 
+Run the G1-05-C combined drill, which executes an isolated PostgreSQL backup
+and restore, an isolated migration transaction and checksum lab, and a Docker
+image save/preflight/load lab:
+
+```powershell
+node infra/operations/recovery-lab/verify-migration-backup-drill.mjs
+```
+
+`--self-test` runs only local policy and corruption checks; it does not
+measure recovery objectives. The combined command exits nonzero if Docker,
+any database or image probe, cleanup, or the measured objectives fail. The
+image manifest uses an ephemeral Ed25519 key generated inside the lab, so it
+proves the signature check but does not establish a production release trust
+root. The command only removes its own unique Docker project resources and
+synthetic image tag.
+
 The command prints a secret-free JSON result. A reviewer may store that result
 under `infra/evidence/` after confirming cleanup. Do not redirect Docker error
 output or environment dumps into repository evidence.

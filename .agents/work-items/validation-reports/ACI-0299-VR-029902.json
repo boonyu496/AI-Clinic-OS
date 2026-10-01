@@ -1,0 +1,83 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-029902",
+  "work_item_id": "ACI-0299",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INDEPENDENT_DETACHED_CANDIDATE",
+  "commit_or_tree_ref": "87784355c98b13d39d89981e5a5cb2db114c5c2d",
+  "commands": [
+    "git -C C:\\Temp\\clinic-aci0299-review-8778435 rev-parse HEAD; git log -1 --pretty=format:%P; git diff --check 01818936..87784355; git diff --name-only 01818936..87784355",
+    "pnpm --filter @ai-clinic/doctor-web test src/a11y-layout.test.tsx src/auth/StaffAuthShell.test.tsx src/display/FontScaleControl.test.tsx --run",
+    "pnpm --filter @ai-clinic/doctor-web test --run",
+    "pnpm --filter @ai-clinic/integration test src/routes/display-preferences.test.ts --run",
+    "node packages/design-tokens/font-scale.test.mjs",
+    "pnpm typecheck",
+    "pnpm --filter @ai-clinic/doctor-web build",
+    "pnpm exec eslint apps/doctor-web/src/auth/StaffAuthShell.tsx apps/doctor-web/src/auth/StaffAuthShell.test.tsx apps/doctor-web/src/a11y-layout.test.tsx",
+    "pnpm exec prettier --check apps/doctor-web/src/styles.css apps/doctor-web/src/auth/StaffAuthShell.tsx apps/doctor-web/src/a11y-layout.test.tsx",
+    "node .agents/scripts/check-governance.mjs; node .agents/scripts/check-work-items.mjs; node .agents/scripts/check-handoffs.mjs; node .agents/scripts/check-sensitive-logs.mjs",
+    "Host Headless Chrome CDP evaluation at 320x900 viewport: F1 44px touch targets and F2 320px workspace geometry without horizontal scroll deadlock"
+  ],
+  "results": [
+    {
+      "command": "Exact Candidate/Parent and 19 changed_paths preflight (F0 closed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0299-VR-029902.md",
+        "integrity_sha256": "acbcb57d19ca897b6fb3645ccec558220695e7226b46f147be52f7356761a656"
+      }
+    },
+    {
+      "command": "Headless Chrome 320px compact font options bounding box measurement (F1 closed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0299-VR-029902.md",
+        "integrity_sha256": "acbcb57d19ca897b6fb3645ccec558220695e7226b46f147be52f7356761a656"
+      }
+    },
+    {
+      "command": "Headless Chrome 320px extra-large workspace geometry and horizontal scroll check (F2 closed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0299-VR-029902.md",
+        "integrity_sha256": "acbcb57d19ca897b6fb3645ccec558220695e7226b46f147be52f7356761a656"
+      }
+    },
+    {
+      "command": "Doctor Web 55 test files (297/297 pass), integration 5/5, design tokens 4/4, typecheck, eslint, prettier and governance four checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0299-VR-029902.md",
+        "integrity_sha256": "acbcb57d19ca897b6fb3645ccec558220695e7226b46f147be52f7356761a656"
+      }
+    }
+  ],
+  "coverage": [
+    "A11Y-UX-00 PASS: Exact Candidate 87784355 / Parent 01818936, 19 changed_paths verified with zero discrepancy, git diff --check clean (F0 closed).",
+    "A11Y-UX-01 PASS: Login bar font scale control compact options measure 48x44, 54x44, 60x44 (>=44px touch target) in 320px viewport; extra-large tier scales up to 62.53x66 (F1 closed).",
+    "A11Y-UX-02 PASS: 320px extra-large workspace geometry measured in Chromium: .app-shell single column 320px, .workspace-pane 320px (not squished to 40px), zero horizontal scroll deadlock (scrollWidth <= clientWidth + 1 across all containers), CTA button 276x98px (F2 closed).",
+    "A11Y-UX-03 PASS: Full test suites pass: doctor-web 297/297 tests pass, integration 5/5 pass, design tokens 4/4 pass, workspace typecheck 0 errors, build pass, eslint/prettier compliant, governance 4 checks pass."
+  ],
+  "unverified_items": [
+    "Real production OIDC authorization code flow and real integration database display preferences persistence",
+    "Physical mobile screen reader (VoiceOver/TalkBack) hardware gestures",
+    "Real Medplum/ERPNext live transactional writes under this specific viewport",
+    "Production enablement and GO_LIVE_WITHHELD / GL-OBS-5DAY gates remain strictly active"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0299-VR-029902.md",
+      "integrity_sha256": "acbcb57d19ca897b6fb3645ccec558220695e7226b46f147be52f7356761a656"
+    }
+  ],
+  "integrity_sha256": "393fdd0edeb13a41fcf1c714377b54e3568ee9dcd14439a69d30fd15f3e9ed73"
+}

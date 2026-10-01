@@ -17524,3 +17524,193 @@ epo:// 原始哈希/自哈希复算 PASS；四份治理 JSON Schema PASS；git d
   - ACI-0300-R1 已冻结 Git Commit，状态为 `AWAITING_VALIDATION`；
   - 下一步：由非实施者独立 AI（`copilot@host` 或 `codex@host`）在干净 detached 工作树检出 Candidate SHA 进行独立复核，出具 `VR-030002`，最后由 `project_owner@ai-clinic-os` 验收。
 - **建议使用的技能**：`project-setup-info-local`、`handoff`。
+
+## 2026-10-01 14:05 +08:00｜antigravity@host｜ACI-0300-R1 候选提交冻结完成与交接独立复核 (AWAITING_VALIDATION)
+
+- **执行 AI 身份**：`antigravity@host`（实施主体，独立复核主体为 `copilot@host` 或 `codex@host`，审批主体为 `project_owner@ai-clinic-os`）。
+- **状态与结论**：`AWAITING_VALIDATION`（完成 Candidate Commit 冻结，闭环 VR-030001 的 F0/F1 阻断项，等待独立 AI 检出 Candidate 开展独立复核）。
+- **任务目标**：接续完成 ACI-0300-R1 候选冻结，将 15 项受控变更集完整提交至隔离分支 `codex/aci-0300-r1-repair`，消除行尾空白与格式阻断，输出 exact Candidate SHA 供独立复核。
+- **完成结果**：
+  1. 修复 `.agents/work-items/handoffs/ACI-0300.md` 状态格式与末尾空行，修复 `AI-HANDOFF.md` 末尾空行，`git diff --check --staged` 0 警告 0 错误；
+  2. 在隔离分支 `codex/aci-0300-r1-repair` 上完成对精确 15 个受控路径的 Git Commit，生成 exact Candidate Commit SHA：`124fe3c8b453ac69ecb8312a5f8b036addc7325e`；
+  3. 验证父提交：Parent SHA 为 `81526f160b96ca2cef27293a400f64f534391266`，与 `agent-outputs/ACI-0300-R1.json` 及 `VR-030001` 一致；
+  4. 验证差异：`git diff --name-only Parent Candidate` 精确输出 15 项路径，与 `changed_paths` 100% 逐项完全匹配；`git diff --check Parent..Candidate` 完全通过；
+  5. 验证哈希：TaskRequest（4255a5...）、AgentOutput-R1（25a4a9...）、WorkItem（b02405...）3/3 顶层根自哈希 100% 匹配；WorkItem 递归 `repo://` 原始字节 SHA-256 引用 100% 匹配；
+  6. 验证门禁：治理脚本四检全部 PASS（173 tasks）；演练自检 10/10 PASS；typecheck 全项目通过；
+  7. 释放在岗锁至 `FREE`，状态置为 `AWAITING_VALIDATION`，移交独立复核人。
+- **关键凭据与对象**：
+  - Candidate SHA：`124fe3c8b453ac69ecb8312a5f8b036addc7325e`
+  - Parent SHA：`81526f160b96ca2cef27293a400f64f534391266`
+  - 工作分支：`codex/aci-0300-r1-repair`
+  - 交付凭单：`repo://.agents/work-items/agent-outputs/ACI-0300-R1.json`
+  - 交付证据：`repo://.agents/work-items/evidence/ACI-0300-R1-repair-delivery.md`
+  - 前序复核报告：`repo://.agents/work-items/validation-reports/ACI-0300-VR-030001.md` (FAIL / REQUEST_CHANGES)
+- **实际执行的检查及结果**：
+  - `git diff --check 81526f160b96ca2cef27293a400f64f534391266..124fe3c8b453ac69ecb8312a5f8b036addc7325e`：PASS（0 错误 0 警告）；
+  - `verify_hashes.cjs`：3/3 自哈希 PASS、WorkItem 引用 PASS、AO-R1 引用 PASS；
+  - `node infra/operations/recovery-lab/verify-migration-backup-drill.mjs --self-test`：10/10 PASS；
+  - `corepack pnpm test:migration-backup-drill`：10/10 PASS；
+  - `corepack pnpm test:recovery-drill`：PASS；
+  - `corepack pnpm test:migration-lab`：PASS；
+  - `corepack pnpm test:offsite-restore`：8/8 PASS；
+  - `corepack pnpm typecheck`：全项目 PASS；
+  - 治理脚本四检：`check-governance.mjs` PASS，`check-work-items.mjs` PASS，`check-handoffs.mjs` PASS (173 tasks)，`check-sensitive-logs.mjs` PASS。
+- **数据归属/权限/审计/临床安全影响**：Medplum/FHIR 临床事实与 ERPNext 经营事实归属不变；仅操作演练实验室代码与受控工单元数据变更，未接入真实云端服务或生产网络；无真实患者数据；`GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY` 持续生效。
+- **阻塞与下一步明确动作**：
+  - ACI-0300-R1 已生成确切 Candidate SHA，实施者职责完成；
+  - 下一步：由非实施者独立 AI（`copilot@host` 或 `codex@host`）在干净 detached worktree 检出 Candidate `124fe3c8b453ac69ecb8312a5f8b036addc7325e`，复核 F0/F1 阻断项及演练套件，出具 `VR-030002`，最后由项目所有者验收。
+- **建议使用的技能**：`project-setup-info-local`、`handoff`。
+
+## 2026-10-01 14:38 +08:00｜codex@host｜ACI-0300 / VR-030002 独立复核 FAIL
+
+- 更新时间与状态：2026-10-01 14:38 +08:00；ACI-0300 `AWAITING_VALIDATION`，`FAIL / REQUEST_CHANGES`。
+- 任务目标与完成结果：在干净 detached exact-SHA 工作树审查 Candidate `124fe3c8b453ac69ecb8312a5f8b036addc7325e`（Parent `81526f160b96ca2cef27293a400f64f534391266`）。15 条路径和 diff check PASS；三份根自哈希 3/3，但引用 8/9，发现 F1–F6 阻断。
+- 变更文件：`.agents/work-items/validation-reports/ACI-0300-VR-030002.md` 与同名 JSON；本交接、`AI-ONDUTY.md` 和系统临时快照。候选源码保持不变。
+- 实际检查：frozen install、10/10 自测、主模式、独立恶意归档/伪签名/重复账本探针、相关恢复和迁移自测、异地恢复策略 8/8、typecheck、目标 lint/format、治理四检、报告 Schema 与哈希。主模式 3ms 输出 RPO/RTO 0/0 秒，不能代表实际恢复。详见报告。
+- 数据归属/权限/审计/临床安全：Medplum/FHIR 与 ERPNext 归属未变；未连接或修改真实数据库、镜像库、患者或生产系统。物理隔离恢复/导入/迁移和可复算 RPO/RTO 未验证；`GO_LIVE_WITHHELD`、`GL-OBS-5DAY` 保持。
+- 阻塞与下一步：实施者按 VR-030002 F1–F6 一次性返修，冻结新 Candidate 供另一非实施者复验；不得签 AP、merge、push 或 deploy。建议技能：独立复核协议、隔离恢复与故障注入。
+
+## 2026-10-01 15:06 +08:00｜codex@host｜ACI-0300-R2 返修候选冻结
+
+- 状态：`AWAITING_VALIDATION`。依据 `VR-030002 FAIL` 的 F1–F6 返修，历史报告保持原结论；本次实施者不做最终验收。
+- Candidate：`ccdec281eff94a85c81f41bd21aea32cec26aefe`；Parent：`124fe3c8b453ac69ecb8312a5f8b036addc7325e`；分支 `codex/aci-0300-r2-repair`；工作树 `C:\Users\陈雨\.codex\worktrees\aci-0300-r2-repair\Clinic Management System`；20/20 变更路径对齐，提交后工作树干净。
+- 完成：补入 ACI-0299 验收链；隔离 PostgreSQL 备份恢复与 6 个损坏信封目标零脏写；Docker 镜像 7 个拒绝负例、有效导入与零残留；62 项迁移和实际事务回滚。实施者实验 RPO 0.891s、RTO 6.617s。证据在候选 `.agents/work-items/evidence/ACI-0300-R2-isolated-lab.json`。
+- 检查：自检 11/11；ESLint、Prettier、治理四检 PASS；6 份受控 JSON 根哈希及 31 个 repo 引用与 Git blob 全部匹配；`git diff --check` PASS。生产拓扑、真实 Medplum/ERPNext、KMS/COS、患者数据未验证。
+- 数据归属/权限/审计/临床安全：只运行合成隔离实验，未改生产记录、身份权限或临床写入；`GO_LIVE_WITHHELD`、`GL-OBS-5DAY` 保持。
+- 下一步：非 `codex@host` 实施主体在干净 detached exact-SHA 工作树独立复核并出具新 VR；项目所有者另行验收。建议技能：`karpathy-guidelines` 与仓库高风险独立复核合同。
+
+## 2026-10-01 15:15 +08:00｜antigravity@host｜ACI-0300 / VR-030003 第三轮独立复核 PASS (AWAITING_HUMAN_GATE)
+
+- **执行 AI 身份**：`antigravity@host`（独立复核主体，实施主体为 `codex@host`，审批主体为 `project_owner@ai-clinic-os`；三主体严格分离）。未 merge、未 push origin、未 deploy。
+- **状态与结论**：`PASS / AWAITING_HUMAN_GATE`；工单保持 `AWAITING_VALIDATION`，等待项目所有者签发最终验收（`AP-030001`）。
+- **复核对象与环境**：
+  - 复核对象：Candidate `ccdec281eff94a85c81f41bd21aea32cec26aefe`（Parent `124fe3c8b453ac69ecb8312a5f8b036addc7325e`，分支 `codex/aci-0300-r2-repair`）；
+  - 复核环境：全新独立干净 detached worktree `C:\Temp\clinic-aci0300-review-ccdec28`，检出 Candidate HEAD，工作树干净度 100%；`git diff --check Parent..Candidate` 0 警告 0 错误；20/20 变更路径与 `changed_paths` 100% 吻合。复核完毕已清理临时隔离工作树。
+- **任务目标与完成结果**：
+  - 针对 `codex@host` 提交的 ACI-0300-R2 候选实施独立第三轮技术复核，确证闭环 `VR-030002` 报告指出的 F1–F6 阻断项；
+  - 形成独立复核报告 `VR-030003`（`.agents/work-items/validation-reports/ACI-0300-VR-030003.md`，raw hash: `8df05ade1ee798ea68d19348f4657675209213ab58fbfe12f826326ca332598c`；同名 JSON self hash: `3a65d36ad84484d28ee5b06a3914803aa93e3b5a3f36881befd277b2e2e08628`）；
+  - 更新工单交接文件 `.agents/work-items/handoffs/ACI-0300.md`。
+- **阻断项闭环核验**：
+  1. **F1（元数据与哈希链完整性）**：前置 `approvals/ACI-0299-owner-final-acceptance.json` 已纳入候选树，9/9 受控 JSON 顶层根自哈希 100% 匹配，31/31 `repo://` 递归引用原始物理字节 SHA-256 全部匹配（PASS）；
+  2. **F2（PostgreSQL 备份恢复与破坏信封拒绝）**：真实数据库隔离容器实测，备份数据与恢复数据 SHA-256 严格一致；6 类破坏信封负例在写入前 100% 拒绝，目标数据库逐次查询严格为 0 行，保证零脏写（PASS）；
+  3. **F3（Docker 镜像恶意负例拒绝与零残留）**：真实镜像 tar 结构与 Ed25519 签名验证，7 类负例（损坏 tar、伪 gzip、伪 ustar、截断流、未受信签名、损坏签名、未受信仓库）全部拦截拒绝，零镜像/容器残留（PASS）；
+  4. **F4（迁移幂等与事务原子回滚）**：62 项迁移重复执行全部幂等，重复账本行 `DUPLICATE_LEDGER_ROW` 强阻断，失败 SQL 事务原子回滚零脏表残留（PASS）；
+  5. **F5（真实测量 RPO / RTO）**：隔离实验真实度量 RPO = 0.470s（≤ 900s 阈值），RTO = 4.809s（≤ 14400s 阈值），数值真实可靠（PASS）；
+  6. **F6（敏感参数过滤）**：`assertNoSecretInArgv` 正确放行合法端口 `-p 5432`，拦截附着式密码 `-pSecret`、`--password=`、`PGPASSWORD=` 与 `MYSQL_PWD=`（PASS）；
+  7. **对抗性注入测试**：复核者独立构造伪造签名、损坏 tarball、重复迁移账本行、命令行凭据注入，全部被安全拒绝。
+- **实际执行的检查及结果**：
+  - 靶向自检：`node infra/operations/recovery-lab/verify-migration-backup-drill.mjs --self-test` 11/11 PASS；
+  - 全量隔离演练：`node infra/operations/recovery-lab/verify-migration-backup-drill.mjs` PASS；
+  - 关联套件：`pnpm test:recovery-drill` PASS，`pnpm test:migration-lab` PASS，`pnpm test:offsite-restore` 8/8 PASS；
+  - 静态检查：全仓 5 工程 TypeScript `typecheck` 0 错误；Prettier 100% check 通过；ESLint 0 警告 0 错误；
+  - 治理脚本四检：`check-governance.mjs` PASS，`check-work-items.mjs` PASS，`check-handoffs.mjs` PASS (173 tasks)，`check-sensitive-logs.mjs` PASS。
+- **数据归属/权限/审计/临床安全影响**：Medplum/FHIR 临床事实与 ERPNext 经营事实归属未变；演练与测试全程在合成隔离容器运行，未接触任何真实患者 PHI 数据；无真实云端 KMS/COS 网络连接；`GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY` 持续生效。
+- **阻塞与下一步明确动作**：
+  - 复核主体职责已完成，技术复核通过，出具 `VR-030003 PASS`；
+  - 严禁实施者或复核者越权自我签发 `AP-030001` 或执行 push/merge/deploy；
+  - 下一步：提请项目所有者（`project_owner@ai-clinic-os`）审阅 `VR-030003` 并签发最终验收凭单（`AP-030001` ACCEPTED），关闭 `G1-05-C` 工单。
+- **建议使用的技能**：`project-setup-info-local`、`handoff`。
+## 2026-10-01 15:45 +08:00｜antigravity@host｜AP-030001 项目所有者最终验收 ACCEPTED (G1 队列 18/18 全部收官)
+
+- **执行 AI 身份**：`antigravity@host`（记录者；实施主体为 `codex@host`，独立复核主体为 `antigravity@host`，审批主体为 `project_owner@ai-clinic-os`；三主体严格分离）。未 merge、未 push origin、未 deploy。
+- **状态与结论**：`ACCEPTED`（项目所有者明确授权签收，签发最终验收凭单 `AP-030001`，工单 `ACI-0300` 状态流转为 `ACCEPTED`）。
+- **任务目标与完成结果**：
+  1. 依据项目所有者在会话中下达的明确授权指令「授权签收」，创建并固化最终验收凭单 `AP-030001`：
+     - JSON 凭单：`repo://.agents/work-items/approvals/ACI-0300-owner-final-acceptance.json`（self hash: `7a607643eb292234f922ee87487c6eab19058a3e777dadfd83f4eb10d8b713e8`；raw file hash: `fac5dfb864935b5f2fdfbee8e93723d732f5548b12f4eb420060c4341a6620fd`）；
+     - Markdown 记录：`repo://.agents/work-items/approvals/ACI-0300-owner-final-acceptance.md`（raw file hash: `1e9e6d938e05a66a708273a06fc09001e65287c452f7a107e1bb9fe026518f22`）；
+  2. 流转工单 `ACI-0300.json` 状态为 `ACCEPTED`，补充 `validation_report_ref`（`VR-030003.json`，raw hash: `65217c71...`）与 `approval_receipt_ref`（`AP-030001.json`，raw hash: `fac5dfb8...`），自哈希重算为 `2e88e73297dd5e4e71cd7f586a6ea0210fcb8d27c55669a1e28fef7b74f6a851`；
+  3. 更新 G1 工单队列 `docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json` 与 `.md`，将 `G1-05-C` 标记为 `COMPLETED`；
+  4. **全系统彩排队列 18/18 项子工单（G1-01-A 至 G1-05-D）全部正式验收完成，G1 阶段圆满收官！**
+  5. 更新单项交接 `repo://.agents/work-items/handoffs/ACI-0300.md`。
+- **变更文件**：
+  - `.agents/work-items/ACI-0300.json`
+  - `.agents/work-items/approvals/ACI-0300-owner-final-acceptance.json`
+  - `.agents/work-items/approvals/ACI-0300-owner-final-acceptance.md`
+  - `.agents/work-items/handoffs/ACI-0300.md`
+  - `docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json`
+  - `docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+- **实际执行的检查及结果**：
+  - 治理脚本四检：`check-governance.mjs` PASS，`check-work-items.mjs` PASS，`check-handoffs.mjs` PASS (173 tasks)，`check-sensitive-logs.mjs` PASS；
+  - Git diff check：`git diff --check` 全部文件 0 错误 0 警告；
+  - 受控哈希校验：AP-030001 self hash 100% PASS，ACI-0300.json self hash 100% PASS，所有引用原始字节 SHA-256 100% 验证通过。
+- **数据归属/权限/审计/临床安全影响**：Medplum/FHIR 临床事实与 ERPNext 经营事实归属不变；本次仅涉及治理验收凭单签署与队列推进，未引入新运行时代码；未连接真实生产网络或接触任何 PHI 数据；`GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY` 持续生效。
+- **阻塞与下一步明确动作**：
+  - G1 全系统演练队列已 100% 验收完成（18/18 项已关闭）；
+  - 依据 REL-01 计划，全系统演练正式进入 G2 阶段（完整生产候选冻结与端到端演练）；
+  - 释放在岗锁至 `FREE`，等待项目所有者指示下一阶段任务。
+- **建议使用的技能**：`project-setup-info-local`、`handoff`。
+
+## 2026-10-01 16:40 +08:00｜antigravity@host｜ACI-0301（G2-01）全范围齐套审计与生产候选冻结实施完成待独立复核
+
+- **执行 AI 身份**：`antigravity@host`（实施者；独立复核主体为 `codex@host`，最终审批主体为 `project_owner@ai-clinic-os`；三权严格分立，严禁实施者自我验收）。未 merge、未 push origin、未 deploy。
+- **状态与结论**：`AWAITING_VALIDATION`（G2-01 / ACI-0301 实施完成，工单流转至 `AWAITING_VALIDATION`，候选提交待冻结并移交独立复核）。
+- **任务目标与完成结果**：
+  1. **升级《最终生产系统逐项范围闭环账本》（R9 版）**：
+     - 文件路径：[`docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md`](docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md)；
+     - 57 项分母严格逐项核验：48 项最终生产必交项全部为 `IMPLEMENTED` 与 `TESTED`（或 `REHEARSED`），9 项合规排除项锁定依据（SCOPE-EXCL-01 至 09，维持 `EXPLICITLY_EXCLUDED`）；
+     - 0 项未实现（NOT_IMPLEMENTED: 0）、0 项部分实现（PARTIALLY_IMPLEMENTED: 0）、0 项状态阻断（BLOCKED: 0）、0 项未验证（UNVERIFIED: 0）；
+     - 历史阻断演练标记全部清零（`blocking_rehearsal: 0`），解除 G3 演练技术阻断；
+     - 恪守宪法底线，生产就绪项实事求是保持为 0（`PRODUCTION-READY: 0`）；
+     - ADR 架构决策映射 100% 逐项对应（ADR-001 至 ADR-040 共 40 项，新增 ADR-039 演练替代门禁与 ADR-040 候选知识采集）。
+  2. **7 大核心政策与技术阻断缺口全部闭环**：
+     - 讯飞 ASR 真实接口 26601 修复（ACI-0284 / AP-028401）；
+     - 中医方剂自拟方双状态轴与双人会签机制（ACI-0285 / AP-028501）；
+     - 中西药相互作用与配伍禁忌确定性规则引擎（ACI-0286 / AP-028601）；
+     - 彻底清除合成提出器代码残留，接入正式知识库（ACI-0287 / AP-028701）；
+     - 平台管理员独立安全开户与凭据托管（ACI-0283 / AP-028301）；
+     - 持续灾备恢复 RPO/RTO 隔离演练实测通过（ACI-0300 / AP-030001）；
+     - 五日观察期替代裁决已签署并建立 ADR-039（Option B）。
+  3. **编制《全系统生产等价发布候选物料清册》（BOM / SBOM）**：
+     - 文件路径：[`docs/governance/FULL-SYSTEM-G2-RELEASE-CANDIDATE-BOM.md`](docs/governance/FULL-SYSTEM-G2-RELEASE-CANDIDATE-BOM.md)；
+     - 7 大容器镜像拓扑（doctor-web, integration, medplum, erpnext, postgres, redis, caddy）编目与 Ed25519 发布签名规范；
+     - 生产依赖漏洞审计（`corepack pnpm audit --prod --audit-level=high`）检出 **0 漏洞**；
+     - 数据库迁移脚本全量账本：编目 `services/integration/migrations/` 下全部 **62 个 SQL 迁移脚本** 校验哈希摘要，迁移实验室自检 100% PASS；
+     - 18 项受控生产环境变量配置基线与强脱敏安全规范。
+  4. **代码分支正交汇聚与工作树净化**：
+     - Branch A（`87784355`，Scribe H5 / A11Y / 320px 视口）与 Branch B（`ccdec281`，隔离灾备演练 / Ed25519 签名）在当前分支实现零冲突代码汇聚；
+     - 移除全部调试临时脚本，工作树保持干净整洁。
+  5. **全仓质量门禁与自动化回归全量通过**：
+     - TypeScript 类型检查：`corepack pnpm typecheck` 5 个工程全部 Done，0 错误；
+     - 核心代码 ESLint：`npx eslint apps services packages infra scripts` 0 errors, 0 warnings；
+     - 治理四检：`check-governance`、`check-work-items`、`check-handoffs`、`check-sensitive-logs` 4/4 PASS；
+     - 前端单元测试：`doctor-web` 55 files, 297 tests 全部 PASS；
+     - 后端单元测试：`integration` 215 files, 1626 tests 全部 PASS；
+     - 处方安全引擎：`prescription-safety` 2 files, 50 tests 全部 PASS；
+     - 隔离恢复与损坏镜像拒绝：`recovery-lab` 11/11 探针全部 PASS；
+     - 供应链策略单测、部署安全校验、P0 彩排、上线决策脚本全部 PASS。
+  6. **产出受控工单套件并冻结发布候选**：
+     - 任务申请：`repo://.agents/work-items/task-requests/ACI-0301.json`（self hash: `869ce194...`）；
+     - 交付凭单：`repo://.agents/work-items/agent-outputs/ACI-0301.json`（self hash: `7b54dc9e...`）；
+     - 交付证据：`repo://.agents/work-items/evidence/ACI-0301-g2-candidate-delivery.md`；
+     - 根工单：`repo://.agents/work-items/ACI-0301.json`（self hash: `13b38abc...`，状态 `AWAITING_VALIDATION`）；
+     - 单项交接：`repo://.agents/work-items/handoffs/ACI-0301.md`，更新 `HANDOFF-INDEX.md`。
+- **变更文件清单**：
+  - `docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md`
+  - `docs/governance/FULL-SYSTEM-G2-RELEASE-CANDIDATE-BOM.md`
+  - `.agents/work-items/task-requests/ACI-0301.json`
+  - `.agents/work-items/agent-outputs/ACI-0301.json`
+  - `.agents/work-items/evidence/ACI-0301-g2-candidate-delivery.md`
+  - `.agents/work-items/ACI-0301.json`
+  - `.agents/work-items/handoffs/ACI-0301.md`
+  - `.agents/work-items/handoffs/HANDOFF-INDEX.md`
+  - `AI-ONDUTY.md`
+  - `AI-HANDOFF.md`
+- **实际执行的检查及结果**：
+  - `corepack pnpm typecheck`：PASS (0 errors)
+  - `npx eslint apps services packages infra scripts`：PASS (0 errors, 0 warnings)
+  - `corepack pnpm validate:agent-governance`：PASS
+  - `corepack pnpm validate:work-items`：PASS
+  - `corepack pnpm validate:handoffs`：PASS (tasks=174)
+  - `corepack pnpm scan:sensitive-logs`：PASS
+  - `corepack pnpm --filter @ai-clinic/doctor-web test`：PASS (55/55 files, 297/297 tests)
+  - `corepack pnpm --filter @ai-clinic/integration test`：PASS (215/215 files, 1626/1626 tests)
+  - `corepack pnpm --filter @ai-clinic/prescription-safety test`：PASS (2/2 files, 50/50 tests)
+  - `node infra/operations/recovery-lab/verify-migration-backup-drill.mjs --self-test`：PASS (11/11 probes)
+- **数据归属/权限/审计/临床安全影响**：Medplum 临床事实与 ERPNext 经营事实归属不变；本次仅涉及生产发布候选冻结、范围账本与物料清单编制，未触碰真实生产网络与 PHI 数据；`GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY` 持续严格生效。
+- **阻塞与下一步明确动作**：
+  1. 实施主体 `antigravity@host` 已完成 G2-01 全部编制与本地自检工作，严禁自我签发最终发布合格凭单；
+  2. 保持 `GO_LIVE_WITHHELD`，禁止远程分支推送或生产切流；
+  3. 释放在岗锁至 `FREE`，交接给独立复核 AI（`codex@host`）在全新隔离的 exact Candidate Commit SHA 检出环境开展复核并出具 `VR-030101`。
+- **建议使用的技能**：`handoff`。

@@ -13,6 +13,7 @@ import type {
   BindCaptureRunInput,
   CaptureHeartbeatInput,
   ClinicalScribeCaptureRepository,
+  ExpireCaptureChunksInput,
   QueueCaptureCommandInput,
   ReadCaptureChunksInput,
   ReadCaptureDeviceInput,
@@ -324,6 +325,13 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
         "未找到采音会话。",
         false,
       );
+    if (!["RECORDING", "PAUSED", "UPLOADING"].includes(run.state))
+      throw new AppError(
+        409,
+        "CAPTURE_CHUNK_NOT_ALLOWED",
+        "当前采音状态不允许上传分片。",
+        false,
+      );
     const sessionChunks = this.chunks.get(input.sessionId) ?? new Map();
     const existing = sessionChunks.get(input.manifest.sequence);
     if (existing) {
@@ -393,6 +401,35 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
       if (device) this.devices.set(run.deviceId, { ...device, state: "READY" });
     }
     return structuredClone(next);
+  }
+
+  async expireSessionChunks(input: ExpireCaptureChunksInput): Promise<number> {
+    const run = this.runs.get(input.sessionId);
+    if (
+      !run ||
+      run.scope !==
+        `${input.context.tenantId}:${input.context.clinicId}:${input.doctorId}` ||
+      run.encounterId !== input.encounterId
+    ) {
+      return 0;
+    }
+    const activeRun = !["DRAFT_READY", "FAILED", "CONSENT_WITHDRAWN"].includes(
+      run.state,
+    );
+    const count = this.chunks.get(input.sessionId)?.size ?? 0;
+    if (activeRun || count > 0) this.audit("CAPTURE_CHUNKS_DELETED");
+    if (activeRun) {
+      this.runs.set(input.sessionId, {
+        ...run,
+        state: "FAILED",
+        failureCode: "CAPTURE_AUDIO_DELETED",
+      });
+      const device = this.devices.get(run.deviceId);
+      if (device?.state === "BUSY")
+        this.devices.set(run.deviceId, { ...device, state: "READY" });
+    }
+    this.chunks.delete(input.sessionId);
+    return count;
   }
 
   private audit(event: string): void {

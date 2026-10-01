@@ -30,7 +30,8 @@ export type CaptureFailureCode =
   | "CAPTURE_DEVICE_OFFLINE"
   | "CAPTURE_COMMAND_TIMEOUT"
   | "CAPTURE_AUDIO_INCOMPLETE"
-  | "CAPTURE_LIMIT_REACHED";
+  | "CAPTURE_LIMIT_REACHED"
+  | "CAPTURE_AUDIO_DELETED";
 
 export interface CaptureDeviceView {
   id: string;

@@ -1,0 +1,124 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0300b001-2026-4300-b300-000000000003",
+  "work_item_id": "ACI-0300",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "codex@host",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0300a001-2026-4300-a300-000000000002",
+  "causation_id": "0300b001-2026-4300-b300-000000000002",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 policy ruling authorizing full system G1 work items"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "evidence",
+      "uri": "repo://.agents/work-items/evidence/ACI-0300-R2-isolated-lab.json",
+      "integrity_sha256": "536a9ea906e4d7258ca45c8f22050fcd45ee9a319d32dbe83c7b7cfd2f70d8e9",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual isolated synthetic PostgreSQL, migration and Docker image drill"
+    },
+    {
+      "kind": "evidence",
+      "uri": "repo://.agents/work-items/evidence/ACI-0300-R2-repair-delivery.md",
+      "integrity_sha256": "13f544ca5cc55ccc091876e3eb7099088af7bcbc92d448ab00d3a2d330f0b8e6",
+      "classification": "NO_PATIENT_DATA",
+      "note": "R2 repair summary and limitations"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0300-AUTHORIZATION",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "policy_ruling"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "VR-030002 FAIL 历史保留；R2 修复 F1-F6。隔离 PostgreSQL 备份恢复和零脏写、Docker 镜像拒绝与有效导入、实际迁移回滚、RPO/RTO 实测均有实施者自测证据；待非实施者独立复核。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://infra/operations/recovery-lab/verify-migration-backup-drill.mjs",
+      "integrity_sha256": "5425bb370ffb1adac7ab3736504f53b9bec1cacc0a27a6e5df397b908165c74b",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://infra/operations/recovery-lab/drill-guards.mjs",
+      "integrity_sha256": "09665b5e0e41a31a7652cfd230e09fe8142982c10c5cc5f6b85af026483d478e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://infra/operations/recovery-lab/run-image-import-drill.mjs",
+      "integrity_sha256": "4d35c42bacb366454d1b1e00fb7b8764e1494989b89f7f7c664f14340da3d8f4",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://infra/operations/recovery-lab/run-recovery-drill.mjs",
+      "integrity_sha256": "c1e2407261742282511c9aab66d9f6e895d097f4868fc875f115f06b6b6a7709",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://scripts/migration-lab/run-migration-lab.mjs",
+      "integrity_sha256": "fc68da909e84bb5ed8b813b30163248db0ff2280fcf9769f4335c9d40ebebc11",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "parent_sha": "124fe3c8b453ac69ecb8312a5f8b036addc7325e",
+  "changed_paths": [
+    ".agents/work-items/ACI-0300.json",
+    ".agents/work-items/agent-outputs/ACI-0300-R2.json",
+    ".agents/work-items/approvals/ACI-0299-owner-final-acceptance.json",
+    ".agents/work-items/approvals/ACI-0299-owner-final-acceptance.md",
+    ".agents/work-items/evidence/ACI-0300-R2-isolated-lab.json",
+    ".agents/work-items/evidence/ACI-0300-R2-repair-delivery.md",
+    ".agents/work-items/handoffs/ACI-0300.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/validation-reports/ACI-0299-VR-029902.json",
+    ".agents/work-items/validation-reports/ACI-0299-VR-029902.md",
+    ".agents/work-items/validation-reports/ACI-0300-VR-030002.json",
+    ".agents/work-items/validation-reports/ACI-0300-VR-030002.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "infra/operations/recovery-lab/README.md",
+    "infra/operations/recovery-lab/drill-guards.mjs",
+    "infra/operations/recovery-lab/run-image-import-drill.mjs",
+    "infra/operations/recovery-lab/run-recovery-drill.mjs",
+    "infra/operations/recovery-lab/verify-migration-backup-drill.mjs",
+    "scripts/migration-lab/run-migration-lab.mjs"
+  ],
+  "validation_state": "AWAITING_NON_IMPLEMENTER_REVIEW",
+  "production_ready": false,
+  "integrity_sha256": "38eca6eea8a6b032e302cd97c8898d20ea02884a660c55bd0ab3c25f5c383e59"
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0301",
+  "title": "REL-02 / G2-01 全系统生产范围逐项齐套审计、物料清单编制与发布候选冻结",
+  "construction_phase": "RELEASE",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "实施 G2-01（REL-02）：全系统生产范围逐项齐套审计、物料清单编制与发布候选冻结。将《最终生产系统逐项范围闭环账本》（FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md）升级至 R9 版，核实 57 项分母中 48 项必交功能全部落地并绑定已验收证据（0 未实现、0 部分实现、0 无证据），9 项排除项锁定合法依据；闭环 7 大历史阻断缺口；编制生产等价物料清册（BOM/SBOM），编目容器镜像拓扑、依赖漏洞审计与 62 项迁移脚本；整合已验收的 Branch A 与 Branch B 代码，跑通全仓回归测试，冻结唯一 exact Candidate Commit SHA，停在 AWAITING_VALIDATION，移交独立复核人 codex@host 出具 VR-030101。",
+  "non_goals": [
+    "不连接真实患者数据（PHI）",
+    "不向 Git 仓库提交任何真实密钥凭据",
+    "不执行生产切流部署或 git push origin",
+    "不解除现行五日观察期门禁 GL-OBS-5DAY 或上线门禁 GO_LIVE_WITHHELD",
+    "实施者严禁自我最终验收"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".agents/work-items/**",
+    "docs/governance/**",
+    "infra/operations/recovery-lab/**",
+    "scripts/migration-lab/**",
+    "apps/doctor-web/src/styles.css",
+    "apps/doctor-web/src/a11y-layout.test.tsx",
+    "apps/doctor-web/src/auth/StaffAuthShell.tsx",
+    "apps/doctor-web/src/auth/StaffAuthShell.test.tsx",
+    "services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts",
+    "services/integration/src/application/clinical-scribe-application-service.ts",
+    "services/integration/src/application/clinical-scribe-application-service.test.ts",
+    "services/integration/src/database/clinical-scribe-capture-repository.ts",
+    "services/integration/src/domain/clinical-scribe-capture.ts",
+    "services/integration/src/ports/clinical-scribe-capture-repository.ts",
+    "services/integration/src/server.ts",
+    "docs/10-AUDIT-SPEC.md"
+  ],
+  "forbidden_actions": [
+    "禁止在代码、工单或测试中硬编码真实患者隐私信息（PHI）",
+    "禁止在命令行参数中携带 -p<password>、--password、MYSQL_PWD= 或 PGPASSWORD=",
+    "禁止实施者自我最终验收或伪造 VR/AP 报告",
+    "禁止解除 GO_LIVE_WITHHELD 或启用生产流量",
+    "禁止执行 git push origin"
+  ],
+  "acceptance_criteria": [
+    "账本升级 R9：57 项分母严格对账，48 项必交全部 IMPLEMENTED/TESTED，9 项合规排除，7 大历史缺口全部闭环，ADR-001~040 100% 映射",
+    "BOM 物料清册编制：完成 7 大镜像拓扑、SBOM 依赖漏洞审计（0 高危漏洞）、62 项迁移脚本 Checksum 账本与受控生产配置模板编制",
+    "跨分支正交汇聚：Branch A（Scribe H5/A11Y）与 Branch B（恢复演练/镜像签名）代码零冲突汇聚",
+    "全仓质量门禁：TypeScript 类型检查 0 错误、核心代码 ESLint 0 错误、治理四检全部 PASS、前端与后端单元测试全部通过",
+    "三权分立与 exact SHA 冻结：生成候选提交，工单状态锁定为 AWAITING_VALIDATION，移交独立复核人 codex@host 独立出具 VR-030101"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0301.json",
+    "integrity_sha256": "0292bdd466caba11a7b3b6b7f24a22753eb512f7c21c98ba2cfe71a550476534"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0301.json",
+    "integrity_sha256": "7b54dc9e24beb660d67cdc7404cc3ec5003061357f87b09ae589296660058542"
+  },
+  "integrity_sha256": "13b38abc0ba328e222179a7f0183777bb088504aa19177633ba111a6552cc35f"
+}
