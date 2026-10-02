@@ -1,0 +1,13 @@
+{
+  "work_item_id": "ACI-0302",
+  "observer": "antigravity@host",
+  "observed_at_utc": "2026-10-02T15:58:22.035Z",
+  "host_role": "synthetic_clinical",
+  "command": "ss -lnt",
+  "ssh_exit_code": 0,
+  "wildcard_80_443_listener_observed": false,
+  "dimension3_result": "PASS",
+  "raw_output": "State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess\nLISTEN 0      128          0.0.0.0:22        0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:3001      0.0.0.0:*          \nLISTEN 0      128       172.18.0.1:8104      0.0.0.0:*          \nLISTEN 0      511       172.17.0.1:443       0.0.0.0:*          \nLISTEN 0      511        127.0.0.1:80        0.0.0.0:*          \nLISTEN 0      511        127.0.0.1:443       0.0.0.0:*          \nLISTEN 0      511       172.18.0.1:443       0.0.0.0:*          \nLISTEN 0      128       172.17.0.1:8104      0.0.0.0:*          \nLISTEN 0      128        127.0.0.1:8104      0.0.0.0:*          \nLISTEN 0      511        127.0.0.1:8080      0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:5556      0.0.0.0:*          \nLISTEN 0      128             [::]:22           [::]:*",
+  "go_live": "GO_LIVE_WITHHELD",
+  "note": "Hardened nginx loopback bindings (127.0.0.1:80/443, 172.17.0.1:443, 172.18.0.1:443, 127.0.0.1:8080). No wildcard 0.0.0.0 or [::] listener on 80/443."
+}

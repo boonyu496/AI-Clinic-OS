@@ -219,6 +219,18 @@
 - 下一步：在项目负责人明确批准 A2 前停止。A2 仅可创建/保护 exact RC 的 immutable annotated release tag；A3 必须在全新独立环境 fetch/tag checkout/verify 后进行。未获批准不得创建 tag、配置保护或执行 A3。
 - 建议技能：继续使用受控 Git/GitHub 发布流程；WP-01 获批前不开展 IAM/安全实现。
 
+## 2026-10-02 23:58:00 +08:00｜ACI-0302 独立复核结论与锁释放
+
+- 状态：`FAIL / REQUEST_CHANGES`，且已按协议释放在岗锁；本轮不实施代码改动，不做生产宣称。
+- 任务目标：对候选 `2671dbd4a87de27a128a9ff789933b00d09f2d48` 的维度 1 实机演练、截图证据和回执进行独立技术复核，确认是否足以支撑受控放行。
+- 完成结果：已生成独立复核报告 `.agents/work-items/validation-reports/ACI-0302-VR-030208.md` 与同名 JSON，并更新 `.agents/work-items/ACI-0302.json` 的结果指针。结论保持 `FAIL / REQUEST_CHANGES`：视觉闭环轨迹一致，但缺少完整的部署来源证明、系统-of-record 只读回传与 G3 其余维度验证。
+- 变更文件：`.agents/work-items/ACI-0302.json`、`.agents/work-items/validation-reports/ACI-0302-VR-030208.md`、`.agents/work-items/validation-reports/ACI-0302-VR-030208.json`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际执行的检查及结果：在临时隔离 worktree 中核对 exact SHA；校验截图回执与 JSON receipt 内部哈希一致；检查报告格式/JSON 语法与 evidence raw-byte refs；最终结论为：维度 1 业务状态可见且截图流合理，但不足以证明该候选为最终部署产物，也不足以证明环境真实、外部系统读回可信且 G3 全套已完成。
+- 数据归属/权限/审计/临床安全影响：仅保留复核证据与治理记录，不修改候选代码、数据模型、权限、审计或临床事实。所有结论均保守，不得被解释为生产就绪或临床确认。
+- 阻塞或剩余风险：维度 2/4/5 未运行，维度 3 仍存在 80/443 wildcard 监听 FAIL；部署来源证明、Medplum/FHIR 和 ERPNext/Marley 只读回传、审计链和最终可审计完整性仍缺失；`GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY` 持续生效。
+- 下一步明确动作：先补齐候选部署证明、环境来源链和外部系统回读，再完成维度 2/4/5 与 G3 其余门禁；在完整证据到齐且其他 AI 独立确认后，方可重新评估是否允许继续推进。
+- 建议技能：`handoff` 与独立审计/证据链复核模板。
+
 ## 2026-08-20 GMT+8｜Stage 02 Gate 0 Release Recovery A2 Immutable Release Marker
 
 - 状态：`A2_BLOCKED`。已创建并验证 exact RC 的远程 annotated tag，但 GitHub tag protection/ruleset 不可验证/不可用，必须标记 `NOT_PROTECTED`，不得称为 immutable release marker；Gate 仍为 `NEEDS_FIX` / `DO_NOT_ENTER_WP01`。
@@ -18413,3 +18425,25 @@ epo:// 原始哈希/自哈希复算 PASS；四份治理 JSON Schema PASS；git d
 - **阻塞或剩余风险：** 维度 3 宿主机 80/443 wildcard 监听仍需收口（维持 FAIL）。方案第 4 节维度 2、4、5 尚未在云机组织执行（维持 NOT_RUN）。本 AI（`antigravity@host`）作为本次代码返修与演练执行者，严禁做自己的最终验收，整单工单保持 `AWAITING_VALIDATION`。
 - **下一步明确动作：** 由非本轮实施者（如独立其他 AI）对候选 `2671dbd4a87de27a128a9ff789933b00d09f2d48` 及维度 1 截图回执进行独立技术复核；随后安排排查云机 80/443 监听或推进维度 2/4/5 演练。严禁 git push，`GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY` 持续生效。
 - **建议使用的技能：** `handoff`；独立复核遵循 `docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md`。
+
+## [antigravity@host] ACI-0302 维度 3 网络监听排查、端口隐蔽性收口与证据收集
+
+- **更新时间与状态：** 2026-10-03 00:00 +08:00；工单维持 `AWAITING_VALIDATION`。`GO_LIVE_WITHHELD`、`GL-OBS-5DAY` 持续生效。本轮完成维度 3 隐蔽性收口与证据归档（PASS），全套 G3 演练仍处于 INCOMPLETE（维度 2、4、5 维持 NOT_RUN）。
+- **任务目标：** 排查测试云机（`82.156.85.60`）`0.0.0.0:80/443` wildcard 监听来源并执行收口，将第 4 节维度 3 状态从 `FAIL` 翻转为 `PASS`，生成机器可读证据并保留完整对账日志。
+- **完成结果：**
+  1. 根因查明：此前云机在 `/etc/nginx/sites-available/clinic-os-loopback` 配置了 wildcard `listen 80;` 与 `listen 443;`，且 iptables `CLINIC-OS-INPUT` 放行了外部 80/443；
+  2. Nginx 收口：将 Nginx 显式绑定至回环与内网网桥（`127.0.0.1:80`、`127.0.0.1:443`、`172.17.0.1:443`、`172.18.0.1:443`、`127.0.0.1:8080`），重启 Nginx；
+  3. 防火墙收口：从 IPv4 `CLINIC-OS-INPUT` 与 IPv6 `CLINIC-OS-INPUT6` 删除 80 与 443 放行规则，公网发往非 SSH 端口直接进入链末 `DROP`（HTTP 000）；规则持久化保存至 `/etc/iptables/rules.v4` 与 `rules.v6`；
+  4. 现场复验：只读 `ss -lnt` 证实 `0.0.0.0:80`、`0.0.0.0:443`、`[::]:80`、`[::]:443` 彻底清零；本地 SSH 隧道访问 `https://127.0.0.1/` 与 `/api/health/live` 均返回 200；`/api/health/ready` 7 项检查全绿（`identityRuntime: production_verified`）；
+  5. 证据归档：生成机器可读证据 `.agents/work-items/evidence/ACI-0302/dimension3-listener-20261002-antigravity.json`（`dimension3_result: PASS`）；同步更新 `dimension1-closed-loop-20261002143649.json` 关联指向；
+  6. 本地安全自检：`pnpm validate:deployment-security` 100% PASS。
+- **变更文件：** `output/clinic-os-loopback.conf`、`output/harden-dimension3.cjs`、`.agents/work-items/evidence/ACI-0302/dimension3-listener-20261002-antigravity.json`、`.agents/work-items/evidence/ACI-0302/dimension1-closed-loop-20261002143649.json`、`.agents/work-items/handoffs/ACI-0302.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md`。
+- **实际执行的检查及结果：**
+  - 云端 `ss -tlpn`：无 0.0.0.0/80、0.0.0.0/443、[::]/80、[::]/443 监听；
+  - 云端 `curl -k https://127.0.0.1/api/health/ready`：status 200，checks 全部 ok / configured；
+  - 本地 `pnpm validate:deployment-security`：PASS；
+  - 治理四检：`validate:agent-governance`、`validate:work-items`、`validate:handoffs`、`scan:sensitive-logs` 100% PASS。
+- **数据归属/权限/审计/临床安全影响：** 仅收紧主机网络监听与防火墙入站规则，未修改业务代码，未改数据库结构或接口契约。数据归属保持 Medplum 与 ERPNext 不变。未触碰生产 DNS，未向远程仓库执行 git push。
+- **阻塞或剩余风险：** 维度 2、4、5 维持 NOT_RUN。实施者严禁自我验收。`GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY` 持续生效。
+- **下一步明确动作：** 推进维度 2 临床安全负例演练或维度 5 现场设备/A11Y 走查；或等待非实施者对维度 3 收口证据及维度 1 截图回执出具正式复核报告。
+- **建议使用的技能：** `handoff`；网络与安全检查遵循 `infra/security/validate-deployment-security.mjs`。
