@@ -770,7 +770,7 @@ describe("MedicationCandidatesPanel unknown apply outcome", () => {
     expect(screen.queryByText(/草稿已同步/)).not.toBeInTheDocument();
   });
 
-  it("drops the unsigned draft copy after the physician signs", () => {
+  it("does not claim an unrequested candidate was signed with the prescription", () => {
     render(
       <MedicationCandidatesPanel
         encounterId="encounter-7"
@@ -778,14 +778,16 @@ describe("MedicationCandidatesPanel unknown apply outcome", () => {
       />,
     );
     expect(
+      screen.getByText("尚未请求。系统不会自动推荐用药。"),
+    ).toBeInTheDocument();
+    expect(
       screen.getByText(medicationCandidateCopy.signedNote),
     ).toBeInTheDocument();
+    expect(screen.queryByText(/用药候选已由医生签署/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/已纳入正式处方/)).not.toBeInTheDocument();
     expect(
       screen.queryByText(medicationCandidateCopy.draftOnly),
     ).not.toBeInTheDocument();
-    expect(screen.queryByText(/处方草稿/)).not.toBeInTheDocument();
-    expect(screen.queryByText(/非正式/)).not.toBeInTheDocument();
-    expect(screen.queryByText(/仅草稿，不是正式处方/)).not.toBeInTheDocument();
   });
 
   it("does not label an unapplied blocked candidate as included in a signed prescription", async () => {
@@ -838,9 +840,60 @@ describe("MedicationCandidatesPanel unknown apply outcome", () => {
     const card = screen.getByText("阿莫西林").closest(".v4-drug-rec-card");
     expect(card).not.toBeNull();
     expect(card).not.toHaveTextContent("已纳入正式处方");
-    // The button should still be present but disabled
+    expect(card).not.toHaveTextContent("用药候选已由医生签署");
     const btn = card!.querySelector("button");
     expect(btn).not.toBeNull();
     expect(btn).toBeDisabled();
+  });
+
+  it("does not label an unselected candidate as included in a signed prescription", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: true,
+        json: async () => ({
+          data: {
+            state: "ready",
+            draftOnly: true,
+            formalState: "blocked",
+            isL4: true,
+            assistanceOnly: true,
+            knowledgeDegraded: false,
+            abstention: null,
+            candidates: [
+              {
+                candidateId: "unselected-paracetamol",
+                kind: "WESTERN_DRUG",
+                displayName: "对乙酰氨基酚",
+                selectable: true,
+                draftOnly: true,
+                formalState: "blocked",
+                safety: { l4Overall: "PASS", l4SafetyPassed: true },
+                evidence: [],
+              },
+            ],
+          },
+        }),
+      })),
+    );
+    const { rerender } = render(
+      <MedicationCandidatesPanel encounterId="encounter-7" />,
+    );
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: medicationCandidateCopy.requestAction,
+      }),
+    );
+    await screen.findByText("对乙酰氨基酚");
+    rerender(
+      <MedicationCandidatesPanel
+        encounterId="encounter-7"
+        formalPrescriptionSigned
+      />,
+    );
+    const card = screen.getByText("对乙酰氨基酚").closest(".v4-drug-rec-card");
+    expect(card).not.toHaveTextContent("已纳入正式处方");
+    expect(card).not.toHaveTextContent("用药候选已由医生签署");
+    expect(screen.queryByText(/用药候选已由医生签署/)).not.toBeInTheDocument();
   });
 });
