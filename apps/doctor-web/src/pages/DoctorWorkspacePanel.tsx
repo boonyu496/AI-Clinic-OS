@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { Button, Card, StatusBadge } from "@ai-clinic/ui";
 import { BillingPanel } from "../AppBillingPanel";
 import { DispensePanel, PrescriptionPanel } from "../AppPrescriptionPanel";
@@ -870,9 +877,12 @@ export function DoctorWorkspacePanel({
 
   const [safetyReviewSubmitting, setSafetyReviewSubmitting] = useState(false);
   const [safetyFactError, setSafetyFactError] = useState<string>();
-  const [safetyFactOutcomeUnknown, setSafetyFactOutcomeUnknown] = useState(false);
+  const [safetyFactOutcomeUnknown, setSafetyFactOutcomeUnknown] =
+    useState(false);
   const safetyFactKeys = useRef(new Map<string, string>());
-  const [safetyReviewConfirmed, setSafetyReviewConfirmed] = useState<string[]>([]);
+  const [safetyReviewConfirmed, setSafetyReviewConfirmed] = useState<string[]>(
+    [],
+  );
   const [safetyFactChoices, setSafetyFactChoices] = useState({
     noKnownAllergy: false,
     notPregnantOrLactating: false,
@@ -899,17 +909,32 @@ export function DoctorWorkspacePanel({
     setSafetyReviewSubmitting(true);
     setSafetyFactError(undefined);
     try {
-      await confirmEncounterSafetyFacts(encounter.id, {
-        facts: [
-          ...(safetyFactChoices.notPregnantOrLactating ? ["NOT_PREGNANT_OR_LACTATING" as const] : []),
-          ...(safetyFactChoices.hepaticNotImpaired ? ["HEPATIC_NOT_IMPAIRED" as const] : []),
-          ...(safetyFactChoices.renalNotImpaired ? ["RENAL_NOT_IMPAIRED" as const] : []),
-          ...(safetyFactChoices.noRedFlags ? ["RED_FLAG_REVIEWED_NONE" as const] : []),
-        ],
-        noKnownAllergy: safetyFactChoices.noKnownAllergy,
-      }, getStableKey(safetyFactKeys.current, "safety-facts", identity));
+      await confirmEncounterSafetyFacts(
+        encounter.id,
+        {
+          facts: [
+            ...(safetyFactChoices.notPregnantOrLactating
+              ? ["NOT_PREGNANT_OR_LACTATING" as const]
+              : []),
+            ...(safetyFactChoices.hepaticNotImpaired
+              ? ["HEPATIC_NOT_IMPAIRED" as const]
+              : []),
+            ...(safetyFactChoices.renalNotImpaired
+              ? ["RENAL_NOT_IMPAIRED" as const]
+              : []),
+            ...(safetyFactChoices.noRedFlags
+              ? ["RED_FLAG_REVIEWED_NONE" as const]
+              : []),
+          ],
+          noKnownAllergy: safetyFactChoices.noKnownAllergy,
+        },
+        getStableKey(safetyFactKeys.current, "safety-facts", identity),
+      );
       setSafetyReviewConfirmed((current) => [
-        ...new Set([...current, ...selected.map((key) => safetyFactLabels[key])]),
+        ...new Set([
+          ...current,
+          ...selected.map((key) => safetyFactLabels[key]),
+        ]),
       ]);
       setSafetyFactChoices({
         noKnownAllergy: false,
@@ -920,13 +945,17 @@ export function DoctorWorkspacePanel({
       });
       reloadClinicalHistory();
     } catch (err) {
-      const uncertain = !(err instanceof ClinicApiError) ||
-        err.status === undefined || err.status >= 500 ||
+      const uncertain =
+        !(err instanceof ClinicApiError) ||
+        err.status === undefined ||
+        err.status >= 500 ||
         err.code === "CLINICAL_WRITE_OUTCOME_UNKNOWN";
       if (uncertain) setSafetyFactOutcomeUnknown(true);
-      setSafetyFactError(uncertain
-        ? "安全事实写入结果未明。请先只读核对正式临床记录；本页已停止新的安全事实写入。"
-        : errorMessage(err));
+      setSafetyFactError(
+        uncertain
+          ? "安全事实写入结果未明。请先只读核对正式临床记录；本页已停止新的安全事实写入。"
+          : errorMessage(err),
+      );
     } finally {
       setSafetyReviewSubmitting(false);
     }
@@ -982,20 +1011,24 @@ export function DoctorWorkspacePanel({
   const prescriptionOpsKeys = useRef(new Map<string, string>());
   const [evaluatingSafety, setEvaluatingSafety] = useState(false);
   const [signingPrescription, setSigningPrescription] = useState(false);
-  const [prescriptionActionError, setPrescriptionActionError] = useState<string>();
+  const [prescriptionActionError, setPrescriptionActionError] =
+    useState<string>();
 
-  const handlePrescriptionSafetyChange = useCallback((incoming: PrescriptionSafetyView) => {
-    setPrescriptionSafety((prev) => {
-      if (!incoming.evaluation && prev.evaluation) {
-        return {
-          ...prev,
-          dirty: incoming.dirty,
-          unavailable: incoming.unavailable,
-        };
-      }
-      return incoming;
-    });
-  }, []);
+  const handlePrescriptionSafetyChange = useCallback(
+    (incoming: PrescriptionSafetyView) => {
+      setPrescriptionSafety((prev) => {
+        if (!incoming.evaluation && prev.evaluation) {
+          return {
+            ...prev,
+            dirty: incoming.dirty,
+            unavailable: incoming.unavailable,
+          };
+        }
+        return incoming;
+      });
+    },
+    [],
+  );
 
   async function handleRunSafetyEvaluation() {
     setEvaluatingSafety(true);
@@ -1533,8 +1566,11 @@ export function DoctorWorkspacePanel({
             <div className="v4-rx-card">
               <div className="v4-rx-header-row">
                 <div className="v4-rx-title-group">
-                  <h2 className="v4-rx-title" id="visible-prescription-title">处方开立与用药大检查</h2>
-                  {prescriptionWorkflowState === "signed" || visibleDraft?.status === "SIGNED" ? (
+                  <h2 className="v4-rx-title" id="visible-prescription-title">
+                    处方开立与用药大检查
+                  </h2>
+                  {prescriptionWorkflowState === "signed" ||
+                  visibleDraft?.status === "SIGNED" ? (
                     <span
                       className="v4-rx-signed-pill"
                       id="visible-prescription-signed-pill"
@@ -1640,7 +1676,9 @@ export function DoctorWorkspacePanel({
                   </div>
                 }
               />
-              {prescriptionActionError ? <p role="alert">{prescriptionActionError}</p> : null}
+              {prescriptionActionError ? (
+                <p role="alert">{prescriptionActionError}</p>
+              ) : null}
 
               {/* 底层真实处方数据引擎（视觉彻底隐藏，维持真实 Medplum 事实连接与自动化测试） */}
               <div className="visually-hidden">
@@ -1740,13 +1778,16 @@ export function DoctorWorkspacePanel({
             aria-hidden={visitStage !== "complete"}
             inert={visitStage !== "complete"}
             id="visit-section-complete"
-            data-encounter-status={completedEncounter ? "finished" : "in-progress"}
+            data-encounter-status={
+              completedEncounter ? "finished" : "in-progress"
+            }
           >
             <Card title="完成接诊">
               <p>
                 完成接诊会把当前就诊更新为已完成，并重新核验身份、正式病历、诊断、处方、收费、发药与库存。本页不能用跳过、假处方或假账单完成接诊。
               </p>
-              {completionState === "completed" || completedEncounter?.status === "finished" ? (
+              {completionState === "completed" ||
+              completedEncounter?.status === "finished" ? (
                 <div
                   className="v4-completion-success"
                   id="encounter-completed-notice"
@@ -1759,7 +1800,13 @@ export function DoctorWorkspacePanel({
                     margin: "12px 0",
                   }}
                 >
-                  <h3 style={{ color: "#065f46", margin: "0 0 6px", fontSize: "16px" }}>
+                  <h3
+                    style={{
+                      color: "#065f46",
+                      margin: "0 0 6px",
+                      fontSize: "16px",
+                    }}
+                  >
                     ✓ 本次接诊已完结（Encounter Finished）
                   </h3>
                   <p style={{ margin: "4px 0", color: "#047857" }}>
@@ -1781,7 +1828,13 @@ export function DoctorWorkspacePanel({
                     <strong>就诊标识：</strong>
                     <code>{completedEncounter?.id ?? encounter.id}</code>
                   </p>
-                  <p style={{ margin: "4px 0", color: "#374151", fontSize: "13px" }}>
+                  <p
+                    style={{
+                      margin: "4px 0",
+                      color: "#374151",
+                      fontSize: "13px",
+                    }}
+                  >
                     法定病历、正式诊断、医生签名处方、经营收费与库存过账已全部依法归档。
                   </p>
                 </div>
@@ -1876,7 +1929,10 @@ export function DoctorWorkspacePanel({
             copyReason={historyRx.copyReason}
             historyDateLabel={historyRx.dateLabel}
           >
-            <div className="v4-companion-fact-section" id="visit-safety-review-section">
+            <div
+              className="v4-companion-fact-section"
+              id="visit-safety-review-section"
+            >
               <header className="v4-fact-header">
                 <h3>接诊安全事实核实</h3>
               </header>
@@ -1888,14 +1944,25 @@ export function DoctorWorkspacePanel({
                 </p>
               ) : null}
               <div className="v4-safety-review-actions v4-consent-checks">
-                <p>仅勾选已亲自核实的事实。阳性或未知项目保持未确认，安全检查会按规则处理。</p>
-                {(Object.keys(safetyFactLabels) as Array<keyof typeof safetyFactChoices>).map((key) => (
+                <p>
+                  仅勾选已亲自核实的事实。阳性或未知项目保持未确认，安全检查会按规则处理。
+                </p>
+                {(
+                  Object.keys(safetyFactLabels) as Array<
+                    keyof typeof safetyFactChoices
+                  >
+                ).map((key) => (
                   <label key={key} className="v4-consent-checkbox-label">
                     <input
                       type="checkbox"
                       checked={safetyFactChoices[key]}
                       disabled={safetyReviewSubmitting}
-                      onChange={(event) => setSafetyFactChoices((current) => ({ ...current, [key]: event.target.checked }))}
+                      onChange={(event) =>
+                        setSafetyFactChoices((current) => ({
+                          ...current,
+                          [key]: event.target.checked,
+                        }))
+                      }
                     />
                     {safetyFactLabels[key]}
                   </label>
@@ -1903,7 +1970,11 @@ export function DoctorWorkspacePanel({
                 <button
                   type="button"
                   className="v4-btn-insert-green"
-                  disabled={safetyReviewSubmitting || safetyFactOutcomeUnknown || !Object.values(safetyFactChoices).some(Boolean)}
+                  disabled={
+                    safetyReviewSubmitting ||
+                    safetyFactOutcomeUnknown ||
+                    !Object.values(safetyFactChoices).some(Boolean)
+                  }
                   onClick={handleConfirmSafetyFacts}
                 >
                   {safetyReviewSubmitting ? "正在核实…" : "核实接诊安全事实"}
@@ -2068,7 +2139,8 @@ export function DoctorWorkspacePanel({
               type="button"
               variant="primary"
             >
-              {prescriptionWorkflowState === "signed" || visibleDraft?.status === "SIGNED"
+              {prescriptionWorkflowState === "signed" ||
+              visibleDraft?.status === "SIGNED"
                 ? "前往收费与结算 (Enter)"
                 : "签署处方并提交结算 (Enter)"}
             </Button>

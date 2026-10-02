@@ -787,4 +787,60 @@ describe("MedicationCandidatesPanel unknown apply outcome", () => {
     expect(screen.queryByText(/非正式/)).not.toBeInTheDocument();
     expect(screen.queryByText(/仅草稿，不是正式处方/)).not.toBeInTheDocument();
   });
+
+  it("does not label an unapplied blocked candidate as included in a signed prescription", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({
+        ok: true,
+        json: async () => ({
+          data: {
+            state: "ready",
+            draftOnly: true,
+            formalState: "blocked",
+            isL4: true,
+            assistanceOnly: true,
+            knowledgeDegraded: false,
+            abstention: null,
+            candidates: [
+              {
+                candidateId: "blocked-amoxicillin",
+                kind: "WESTERN_DRUG",
+                displayName: "阿莫西林",
+                selectable: false,
+                draftOnly: true,
+                formalState: "blocked",
+                safety: { l4Overall: "BLOCKED", l4SafetyPassed: false },
+                evidence: [],
+              },
+            ],
+          },
+        }),
+      })),
+    );
+    const { rerender } = render(
+      <MedicationCandidatesPanel encounterId="encounter-7" />,
+    );
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: medicationCandidateCopy.requestAction,
+      }),
+    );
+    await screen.findByText("阿莫西林");
+    // Simulate physician signing the prescription
+    rerender(
+      <MedicationCandidatesPanel
+        encounterId="encounter-7"
+        formalPrescriptionSigned
+      />,
+    );
+    // The blocked candidate must NOT show "已纳入正式处方"
+    const card = screen.getByText("阿莫西林").closest(".v4-drug-rec-card");
+    expect(card).not.toBeNull();
+    expect(card).not.toHaveTextContent("已纳入正式处方");
+    // The button should still be present but disabled
+    const btn = card!.querySelector("button");
+    expect(btn).not.toBeNull();
+    expect(btn).toBeDisabled();
+  });
 });

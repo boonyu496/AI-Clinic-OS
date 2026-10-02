@@ -295,7 +295,8 @@ export function MedicationCandidatesPanel({
                     {candidate.kind !== "WESTERN_DRUG"
                       ? ` · ${medicationCandidateCopy.tcmNotL4Pass}`
                       : null}
-                    {!formalPrescriptionSigned && candidate.kind === "TCM_FORMULA"
+                    {!formalPrescriptionSigned &&
+                    candidate.kind === "TCM_FORMULA"
                       ? ` · ${medicationCandidateCopy.formulaDraft}`
                       : null}
                   </small>
@@ -305,24 +306,22 @@ export function MedicationCandidatesPanel({
                       "无出处"}
                   </small>
                 </div>
-                {formalPrescriptionSigned ? (
-                  <span>已纳入正式处方</span>
-                ) : (
-                  <button
-                    className={
-                      mayApply
-                        ? "v4-btn-add-mini"
-                        : "v4-btn-add-mini v4-btn-add-mini--blocked"
-                    }
-                    type="button"
-                    disabled={busy || !mayApply || writeLocked}
-                    onClick={() => void apply(candidate.candidateId)}
-                  >
-                    {mayApply
-                      ? medicationCandidateCopy.applyAction
-                      : medicationCandidateCopy.blockedAction}
-                  </button>
-                )}
+                <button
+                  className={
+                    mayApply
+                      ? "v4-btn-add-mini"
+                      : "v4-btn-add-mini v4-btn-add-mini--blocked"
+                  }
+                  type="button"
+                  disabled={
+                    busy || !mayApply || writeLocked || formalPrescriptionSigned
+                  }
+                  onClick={() => void apply(candidate.candidateId)}
+                >
+                  {mayApply
+                    ? medicationCandidateCopy.applyAction
+                    : medicationCandidateCopy.blockedAction}
+                </button>
               </div>
             );
           })}
