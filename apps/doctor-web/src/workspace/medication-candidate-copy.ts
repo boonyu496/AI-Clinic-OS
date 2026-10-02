@@ -1,6 +1,8 @@
 export const medicationCandidateCopy = {
   title: "用药方案候选",
   kicker: "须显式请求。仅草稿，不是已通过推荐，不能代替签方。",
+  signedKicker: "正式处方已签署",
+  signedNote: "用药候选已由医生签署为正式处方。候选不能代替或改写该签署。",
   idle: "尚未请求。系统不会自动推荐用药。",
   requestAction: "请求用药候选",
   applyAction: "写入处方草稿",

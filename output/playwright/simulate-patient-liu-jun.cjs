@@ -588,13 +588,19 @@ async function waitForPass(label, read, timeoutMs = 15000) {
     await runEvalBtn.click();
 
     await waitForPass("safety", async () => {
-      const tone = await page
-        .locator("#prescription-safety-panel")
-        .getAttribute("data-safety-tone");
+      const panel = page.locator("#prescription-safety-panel");
+      const tone = await panel.getAttribute("data-safety-tone");
+      const panelText = await panel.innerText();
       signals.safetyTone = tone;
-      return safetyCleared({ ...(signals.safety ?? {}), tone });
+      signals.safetyPanelText = panelText;
+      return safetyCleared({ ...(signals.safety ?? {}), tone, panelText });
     });
     console.log("SAFETY_CHECK_EVALUATED: Structured safety result passed.");
+
+    await page.waitForFunction(() => {
+      const table = document.querySelector(".v4-rx-table");
+      return Boolean(table && !table.textContent.includes("正在读取处方草稿"));
+    }, { timeout: 15000 });
 
     await page.screenshot({
       path: path.join(evidenceDir, "05_walk_safety_evaluation.png"),
@@ -627,10 +633,12 @@ async function waitForPass(label, read, timeoutMs = 15000) {
         return {
           statusText: [title?.parentElement?.innerText, banner?.innerText, pill?.innerText].filter(Boolean).join(" "),
           tableText: document.querySelector(".v4-rx-table-wrap")?.innerText ?? "",
+          companionText: document.querySelector('[aria-label="用药方案候选"]')?.innerText ?? "",
         };
       });
       signals.prescriptionStatusText = visible.statusText;
       signals.prescriptionTableText = visible.tableText;
+      signals.prescriptionCompanionText = visible.companionText;
       return prescriptionFormallySigned({
         prescriptionStatus: signals.prescriptionStatus,
         ...visible,
@@ -868,10 +876,12 @@ async function waitForPass(label, read, timeoutMs = 15000) {
       prescriptionStatus: signals.prescriptionStatus,
       statusText: signals.prescriptionStatusText,
       tableText: signals.prescriptionTableText,
+      companionText: signals.prescriptionCompanionText,
     };
     signals.safety = {
       ...(signals.safety ?? {}),
       tone: signals.safetyTone,
+      panelText: signals.safetyPanelText,
     };
     const assessment = assessDimension1(signals);
 

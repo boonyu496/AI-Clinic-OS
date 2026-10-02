@@ -36,6 +36,8 @@ export interface VisitSafetySummary {
   overallLabel: string;
   overallTone: VisitSafetyTone;
   dimensions: VisitSafetyDimension[];
+  /** Present only when structured coverage is complete and no finding blocks or abstains. */
+  structuredClearance?: string;
 }
 
 const CONFLICT_KINDS = new Set([
@@ -261,6 +263,7 @@ export function summarizeVisitSafety(input: {
     return {
       overallLabel: "确定性安全检查通过。库存仍待发药核验。",
       overallTone: "success",
+      structuredClearance: "适用规则已覆盖，没有阻断，没有弃答。",
       dimensions,
     };
   }

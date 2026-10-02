@@ -27,6 +27,17 @@ function prescriptionFormallySigned(input) {
   ) {
     return fail("visible prescription table is not signed");
   }
+  const companionText = String(input?.companionText ?? "");
+  if (
+    companionText.includes("非正式") ||
+    companionText.includes("处方草稿") ||
+    companionText.includes("仅草稿，不是正式处方")
+  ) {
+    return fail("candidate panel still presents an unsigned draft");
+  }
+  if (!companionText.includes("已由医生签署为正式处方")) {
+    return fail("candidate panel does not show the formal signature");
+  }
   return ok();
 }
 
@@ -52,6 +63,14 @@ function safetyCleared(input) {
     )
   ) {
     return fail("safety findings still block or abstain");
+  }
+  const panelText = String(input?.panelText ?? "");
+  if (
+    !panelText.includes("适用规则已覆盖") ||
+    !panelText.includes("没有阻断") ||
+    !panelText.includes("没有弃答")
+  ) {
+    return fail("safety panel does not state coverage, zero blocks, and zero abstentions");
   }
   return ok();
 }

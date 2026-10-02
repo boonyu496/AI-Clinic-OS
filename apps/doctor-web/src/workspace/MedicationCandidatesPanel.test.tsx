@@ -769,4 +769,22 @@ describe("MedicationCandidatesPanel unknown apply outcome", () => {
     expect(screen.queryByText(/已写入处方草稿/)).not.toBeInTheDocument();
     expect(screen.queryByText(/草稿已同步/)).not.toBeInTheDocument();
   });
+
+  it("drops the unsigned draft copy after the physician signs", () => {
+    render(
+      <MedicationCandidatesPanel
+        encounterId="encounter-7"
+        formalPrescriptionSigned
+      />,
+    );
+    expect(
+      screen.getByText(medicationCandidateCopy.signedNote),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText(medicationCandidateCopy.draftOnly),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText(/处方草稿/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/非正式/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/仅草稿，不是正式处方/)).not.toBeInTheDocument();
+  });
 });

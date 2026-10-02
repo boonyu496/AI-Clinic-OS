@@ -1853,6 +1853,10 @@ export function DoctorWorkspacePanel({
           {workspaceState === "ready" && workspace ? (
             <MedicationCandidatesPanel
               encounterId={workspace.currentEncounter.id}
+              formalPrescriptionSigned={
+                prescriptionWorkflowState === "signed" ||
+                visibleDraft?.status === "SIGNED"
+              }
               onDraftApplied={() =>
                 setPrescriptionDraftEpoch((epoch) => epoch + 1)
               }

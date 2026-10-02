@@ -108,6 +108,7 @@ describe("VisitSafetyCheckPanel", () => {
         summary={{
           overallLabel: "确定性安全检查通过。库存仍待发药核验。",
           overallTone: "success",
+          structuredClearance: "适用规则已覆盖，没有阻断，没有弃答。",
           dimensions: [
             {
               id: "conflict",
@@ -137,5 +138,8 @@ describe("VisitSafetyCheckPanel", () => {
     const panel = document.getElementById("prescription-safety-panel");
     expect(panel?.getAttribute("data-safety-tone")).toBe("success");
     expect(panel?.className).toContain("v4-safety-check-panel--success");
+    expect(
+      screen.getByText("适用规则已覆盖，没有阻断，没有弃答。"),
+    ).toBeInTheDocument();
   });
 });

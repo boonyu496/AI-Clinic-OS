@@ -25,10 +25,12 @@ export function MedicationCandidatesPanel({
   encounterId,
   onDraftApplied,
   onOpenManualPrescription,
+  formalPrescriptionSigned = false,
 }: {
   encounterId: string;
   onDraftApplied?: () => void;
   onOpenManualPrescription?: () => void;
+  formalPrescriptionSigned?: boolean;
 }) {
   const [result, setResult] = useState<MedicationCandidateView>();
   const [error, setError] = useState<string>();
@@ -205,11 +207,19 @@ export function MedicationCandidatesPanel({
           <h3>{medicationCandidateCopy.title}</h3>
         </div>
         <span className="v4-companion-kicker">
-          {medicationCandidateCopy.kicker}
+          {formalPrescriptionSigned
+            ? medicationCandidateCopy.signedKicker
+            : medicationCandidateCopy.kicker}
         </span>
       </div>
       <div className="v4-companion-card-body">
-        <p>{medicationCandidateCopy.draftOnly}</p>
+        {formalPrescriptionSigned ? (
+          <p id="medication-candidate-formal-note" role="status">
+            {medicationCandidateCopy.signedNote}
+          </p>
+        ) : (
+          <p>{medicationCandidateCopy.draftOnly}</p>
+        )}
         <p>
           <button
             className="v4-btn-insert-green"
@@ -250,7 +260,9 @@ export function MedicationCandidatesPanel({
           </>
         ) : null}
         {error ? <p role="alert">{error}</p> : null}
-        {applyMessage ? <p role="status">{applyMessage}</p> : null}
+        {applyMessage && !formalPrescriptionSigned ? (
+          <p role="status">{applyMessage}</p>
+        ) : null}
         {!result && !error && !writeGate ? (
           <p role="status">{medicationCandidateCopy.idle}</p>
         ) : null}
@@ -283,7 +295,7 @@ export function MedicationCandidatesPanel({
                     {candidate.kind !== "WESTERN_DRUG"
                       ? ` · ${medicationCandidateCopy.tcmNotL4Pass}`
                       : null}
-                    {candidate.kind === "TCM_FORMULA"
+                    {!formalPrescriptionSigned && candidate.kind === "TCM_FORMULA"
                       ? ` · ${medicationCandidateCopy.formulaDraft}`
                       : null}
                   </small>
@@ -293,20 +305,24 @@ export function MedicationCandidatesPanel({
                       "无出处"}
                   </small>
                 </div>
-                <button
-                  className={
-                    mayApply
-                      ? "v4-btn-add-mini"
-                      : "v4-btn-add-mini v4-btn-add-mini--blocked"
-                  }
-                  type="button"
-                  disabled={busy || !mayApply || writeLocked}
-                  onClick={() => void apply(candidate.candidateId)}
-                >
-                  {mayApply
-                    ? medicationCandidateCopy.applyAction
-                    : medicationCandidateCopy.blockedAction}
-                </button>
+                {formalPrescriptionSigned ? (
+                  <span>已纳入正式处方</span>
+                ) : (
+                  <button
+                    className={
+                      mayApply
+                        ? "v4-btn-add-mini"
+                        : "v4-btn-add-mini v4-btn-add-mini--blocked"
+                    }
+                    type="button"
+                    disabled={busy || !mayApply || writeLocked}
+                    onClick={() => void apply(candidate.candidateId)}
+                  >
+                    {mayApply
+                      ? medicationCandidateCopy.applyAction
+                      : medicationCandidateCopy.blockedAction}
+                  </button>
+                )}
               </div>
             );
           })}

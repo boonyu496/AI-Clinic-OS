@@ -33,6 +33,11 @@ export function VisitSafetyCheckPanel({
           {summary.overallLabel}
         </span>
       </div>
+      {summary.structuredClearance ? (
+        <p id="safety-structured-clearance" role="status">
+          {summary.structuredClearance}
+        </p>
+      ) : null}
       <div className="v4-safety-rows">
         {summary.dimensions.map((dimension, index) => (
           <div className="v4-safety-row" key={dimension.id}>

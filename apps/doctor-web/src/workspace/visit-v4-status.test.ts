@@ -59,6 +59,7 @@ describe("visit V4 status wiring", () => {
     });
     expect(summary.overallLabel).toContain("不会显示安全通过");
     expect(summary.overallTone).not.toBe("success");
+    expect(summary.structuredClearance).toBeUndefined();
     expect(summary.dimensions.map((item) => item.statusLabel)).toEqual([
       "未评估",
       "未评估",
@@ -89,6 +90,9 @@ describe("visit V4 status wiring", () => {
       dispenseState: "not-ready",
     });
     expect(summary.overallLabel).toBe("确定性安全检查通过。库存仍待发药核验。");
+    expect(summary.structuredClearance).toBe(
+      "适用规则已覆盖，没有阻断，没有弃答。",
+    );
     expect(summary.overallLabel).not.toMatch(/全部检测通过|3\/3/);
     expect(summary.dimensions[2]?.statusLabel).toBe("待发药核验");
     expect(summary.dimensions[2]?.detail).toContain("库存不参与临床建议");
