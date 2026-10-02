@@ -1,14 +1,14 @@
 # AI 在岗状态（唯一在岗锁）
 
 - 状态：FREE
-- 在岗主体：NONE
-- 上岗时间：2026-10-02 16:12 +08:00
-- 最后活动时间：2026-10-02 16:20 +08:00
-- 当前主线任务：ACI-0302 维度 1 合成重跑已失败关闭，等待非实施者复核
+- 在岗主体：无
+- 上岗时间：无
+- 最后活动时间：2026-10-02 21:18 +08:00
+- 当前主线任务：ACI-0302 F01 返修已提交（`79d91fd6`），等待非 codex/cursor/antigravity 的 AI 独立复核
 - 关联工单：ACI-0302
-- 当前工作基线：父提交 `43bbb9caf6745975544b15bc221217d8929ab484`
-- 允许修改路径：无（FREE 状态禁止修改代码）
-- 完成检查：维度 1 在安全 warning 处失败关闭。进程内安全套件 5/5 通过。维度 3 只读监听结果为 FAIL。维度 4 和 5 为 NOT_RUN。
-- 结果指针：`.agents/work-items/evidence/ACI-0302/dimension1-rerun-20261002.json`
-- 剩余风险：GO_LIVE_WITHHELD 与 GL-OBS-5DAY 持续生效。合成临床主机 80/443 对 0.0.0.0 和 :: 监听，本轮没有改防火墙。禁止 git push、禁止改公网 DNS、禁止开放新端口。严禁签署第 13.1/13.2 节。
-- 下一步明确动作：非 cursor@host 复核本回执。不要把 warning 色调改写成安全通过。
+- 当前工作基线：候选 `79d91fd6`（父 `b31250e0844f9818ff012aa0b36b1e5f1adfc0e5`，祖先 `12c200fc`）
+- 允许修改路径：无（FREE 状态；下一位实施者或复核者须按协作总纲重新上岗）
+- 完成检查：vitest 300/300、dimension1-success 8/8、tsc PASS、ESLint PASS、Prettier PASS、治理四检 PASS；F01 独立探针需在新候选重跑验证
+- 结果指针：`AI-HANDOFF.md` 与 `.agents/work-items/handoffs/ACI-0302.md` 末尾 `antigravity@host` 交接
+- 剩余风险：维度 3 80/443 公网监听仍为 FAIL；云机 E2E 未跑，维度 2、4、5 为 NOT_RUN。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 持续严格生效。严禁向远程 git push。
+- 下一步明确动作：由既非 codex@host 亦非 cursor@host 亦非 antigravity@host 的 AI 按 `docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md` 对累计候选 `79d91fd6` 做独立复核；通过后按 G2 BOM 受控部署并重跑维度 1 实机演练。
