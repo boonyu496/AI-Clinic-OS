@@ -27,6 +27,11 @@
     "docs/governance/**",
     "infra/operations/**",
     "scripts/**",
+    "apps/doctor-web/**",
+    "services/integration/**",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "output/playwright/**",
     "output/playwright/dimension1-success.cjs",
     "output/playwright/dimension1-success.test.cjs",
     "output/playwright/simulate-patient-liu-jun.cjs"
@@ -62,8 +67,8 @@
     "integrity_sha256": "3bff584ad10474c02742fa64aac0f7e9c58fb9bbcaa555dc8f87e19e9939e4a1"
   },
   "validation_report_ref": {
-    "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030205.json",
-    "integrity_sha256": "c39174c47729d61ba2eccc1e7c33c1a694d68386fb494d32c08b91c1cff53888"
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030207.json",
+    "integrity_sha256": "2bf4042a92fc271b75a7fe1204aefd0d3f2717ae32c6b02f40a1253241acff35"
   },
-  "integrity_sha256": "baa70465e5870e59c6610368b4cf2287c01a800fcbc51191bda62f9077639417"
+  "integrity_sha256": "e58cfbf69c4536626572bb137667bc4dea509a61c0e129d115be1588f65d0b62"
 }

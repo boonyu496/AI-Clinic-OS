@@ -289,3 +289,7 @@ ACI-0187 将 intent 终态转换限定为单调状态：只有 `PENDING` 可被�
 `POST /v1/encounters/:encounterId/note-confirm` 与 `POST /v1/encounters/:encounterId/prescription-sign` 在同一受权医生、tenant/clinic、患者、就诊及原 `Idempotency-Key` 下，须返回原不可变资源和 `replayed: true`（HTTP 200）。不同医生或签方确认内容改变时返回 `409 IDEMPOTENCY_KEY_REUSED`；不同键对既有确认或签署状态仍由状态门禁拒绝。病历本地确认后 Medplum 同步失败时，原键重试仍须补同步，不得只读本地状态后提前成功。成功审计重放只可复用同一 operation、actor、scope、resource 的原终态事件；首次必需审计失败仍返回 503。归档中的两项 503 回放维持失败证据，直至新合成实机回执完成 5/5 成功重放与独立对账。
 
 处方正式同步前，Integration 必须在本地草稿事务中预留同一操作键、签方人、草稿版本/内容哈希、安全结果/快照哈希和确认内容。存在未对账预留时，草稿修改、安全重绑、拒签及不同键签署返回 409；原键同载荷可恢复。每条正式 `MedicationRequest` 使用带稳定 line index 的条件创建与读回校验；部分成功只能补缺行，返回的正式资源数必须与当前草稿行数完全一致，否则保留待签署状态。条件创建、真实 Medplum 写后超时及并发行为仍需在独立运行环境核验。
+
+## ACI-0302 合成演练安全事实写入契约
+
+`POST /v1/encounters/:encounterId/safety-observations` 仅接受受权且具备医师资格的操作者，在当前 tenant/clinic/Encounter 范围内显式提交已核实的安全事实。`facts` 可包含已核实的妊娠或哺乳阴性、肝肾功能未见受损及无红旗风险；`noKnownAllergy: true` 是独立的无已知过敏确认。两者至少提交一项，空提交拒绝。临床事实写入 Medplum `Observation`/`AllergyIntolerance`，空记录及未勾选项目保持未建立，不因页面操作自动补为阴性。该软件切片仍待 exact-SHA 独立复核与合成云机重放，不构成整套 G3 或生产准入。

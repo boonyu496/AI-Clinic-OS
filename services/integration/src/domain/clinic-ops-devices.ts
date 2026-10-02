@@ -33,6 +33,15 @@ export const printAttemptOutcomes = [
   "FAILED",
 ] as const;
 
+export const osPrinterAbsentFailureCode = "OS_PRINTER_ABSENT" as const;
+
+export const computerPrinterPolicy = {
+  channel: "BROWSER_OS_PRINT",
+  dedicatedPrinterRequired: false,
+  blocksCareWhenAbsent: false,
+  absentFailureCode: osPrinterAbsentFailureCode,
+} as const;
+
 export type PrintAttemptOutcome = (typeof printAttemptOutcomes)[number];
 
 export const barcodeScanPurposes = ["DRUG_LOOKUP", "BATCH_LOOKUP"] as const;
@@ -76,7 +85,9 @@ export const clinicOpsDeviceCopy = {
     "设备无关：只登记逻辑角色到操作系统/浏览器通用打印或 HID 键盘仿真。",
   vendorSdkForbidden: "禁止绑定厂商 SDK 或具体设备型号。",
   d06bOpen: "具体型号、驱动与纸张模板仍属 D-06B，本切片不关闭。",
-  roleUnmapped: "该设备角色尚未映射到许可通道。",
+  roleUnmapped: "扫码枪角色尚未映射到 HID 键盘仿真通道。",
+  osPrintDefault:
+    "处方、标签和收据走这台电脑的系统打印接口。诊所可以没有专用打印机；没有打印机时只记下未打出，不阻断看诊、收费或发药。",
   channelNotLicensed:
     "只允许操作系统/浏览器通用打印或 HID 键盘仿真，不能使用厂商 SDK。",
   channelRoleMismatch: "该设备角色只能映射到许可的通用通道。",
@@ -262,6 +273,17 @@ export function requireMappedChannel(
   return mapping.channel;
 }
 
+export function resolvePrintChannel(
+  deviceMap: ClinicDeviceMap,
+  role: ClinicDeviceRole,
+): LicensedDeviceChannel {
+  if (role === "BARCODE_SCANNER") {
+    return requireMappedChannel(deviceMap, role);
+  }
+  const mapping = deviceMap.mappings.find((item) => item.deviceRole === role);
+  return mapping?.channel ?? computerPrinterPolicy.channel;
+}
+
 export function recordPrintAttempt(input: {
   jobId: string;
   tenantId: string;
@@ -272,7 +294,7 @@ export function recordPrintAttempt(input: {
   attemptNo?: number;
 }): PrintJob {
   const deviceRole = deviceRoleByDocumentKind[input.createInput.documentKind];
-  const channel = requireMappedChannel(input.deviceMap, deviceRole);
+  const channel = resolvePrintChannel(input.deviceMap, deviceRole);
   if (
     input.createInput.outcome === "FAILED" &&
     !input.createInput.failureCode
@@ -317,7 +339,7 @@ export function retryPrintJob(input: {
       clinicOpsDeviceCopy.alreadySucceeded,
     );
   }
-  const channel = requireMappedChannel(input.deviceMap, input.job.deviceRole);
+  const channel = resolvePrintChannel(input.deviceMap, input.job.deviceRole);
   return {
     id: input.job.id,
     tenantId: input.job.tenantId,

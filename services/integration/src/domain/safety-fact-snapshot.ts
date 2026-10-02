@@ -95,6 +95,13 @@ export const safetyFactFamilyStatusLabels: Record<
 };
 
 const SNOMED = "http://snomed.info/sct";
+export const SAFETY_FACT_REVIEW_SYSTEM = "http://ai-clinic-os.local/safety-fact";
+export const safetyFactReviewCodes = {
+  PREGNANCY_LACTATION: "NOT_PREGNANT_OR_LACTATING",
+  HEPATIC: "HEPATIC_NOT_IMPAIRED",
+  RENAL: "RENAL_NOT_IMPAIRED",
+  RED_FLAG: "RED_FLAG_REVIEWED_NONE",
+} as const;
 
 const PREGNANCY_CODES = new Set(["77386006"]);
 const LACTATION_CODES = new Set(["69840006", "413712001"]);
@@ -145,17 +152,6 @@ function conditionCodesOf(items: readonly ConditionDto[]): string[] {
   ];
 }
 
-function hasMappedCode(
-  items: readonly { code: Array<{ system: string; code: string }> }[],
-  codes: ReadonlySet<string>,
-): boolean {
-  return items.some((item) =>
-    item.code.some(
-      (coding) => coding.system === SNOMED && codes.has(coding.code),
-    ),
-  );
-}
-
 const CONFIRMED_OBSERVATION_STATUSES = new Set([
   "final",
   "amended",
@@ -176,6 +172,33 @@ function isCurrentObservation(
     return false;
   }
   return timestamp <= capturedAt.getTime() + EFFECTIVE_TIME_FUTURE_SKEW_MS;
+}
+
+function hasCurrentReview(
+  observations: readonly SafetyObservationDto[],
+  code: string,
+  capturedAt: Date,
+): boolean {
+  return observations.some(
+    (item) =>
+      CONFIRMED_OBSERVATION_STATUSES.has(item.status) &&
+      isCurrentObservation(item, capturedAt) &&
+      item.code.some(
+        (coding) =>
+          coding.system === SAFETY_FACT_REVIEW_SYSTEM && coding.code === code,
+      ),
+  );
+}
+
+function hasMappedCode(
+  items: readonly { code: Array<{ system: string; code: string }> }[],
+  codes: ReadonlySet<string>,
+): boolean {
+  return items.some((item) =>
+    item.code.some(
+      (coding) => coding.system === SNOMED && codes.has(coding.code),
+    ),
+  );
 }
 
 function classifyMappedObservation(
@@ -319,6 +342,21 @@ function assemblePregnancy(
   );
   const pregnant = pregnantCondition || pregnantObservation === "CURRENT";
   const lactating = lactatingCondition || lactatingObservation === "CURRENT";
+  const reviewedAbsent = hasCurrentReview(
+    observations,
+    safetyFactReviewCodes.PREGNANCY_LACTATION,
+    capturedAt,
+  );
+  if ((pregnant || lactating) && reviewedAbsent) {
+    return {
+      family: family(
+        "PREGNANCY_LACTATION",
+        "CONFLICT",
+        "已确认妊娠或哺乳，同时又有医生显式确认未见妊娠或哺乳，不能选用任一侧。",
+      ),
+      value: "NOT_ESTABLISHED",
+    };
+  }
   if (pregnant && lactating) {
     return {
       family: family(
@@ -359,6 +397,16 @@ function assemblePregnancy(
       value: "NOT_ESTABLISHED",
     };
   }
+  if (reviewedAbsent) {
+    return {
+      family: family(
+        "PREGNANCY_LACTATION",
+        "CONFIRMED",
+        "医生已显式确认本次未见妊娠或哺乳。空诊断不能替代本记录。",
+      ),
+      value: "NOT_PREGNANT_OR_LACTATING",
+    };
+  }
   return {
     family: family(
       "PREGNANCY_LACTATION",
@@ -388,6 +436,31 @@ function assembleOrgan(
   );
   const impaired =
     hasMappedCode(confirmed, codes) || observationState === "CURRENT";
+  const reviewedNormal = hasCurrentReview(
+    observations,
+    safetyFactReviewCodes[id],
+    capturedAt,
+  );
+  if (impaired && reviewedNormal) {
+    return {
+      family: family(
+        id,
+        "CONFLICT",
+        `已确认${organLabel}受损，同时又有医生显式确认未见受损，不能选用任一侧。`,
+      ),
+      value: "NOT_ESTABLISHED",
+    };
+  }
+  if (reviewedNormal) {
+    return {
+      family: family(
+        id,
+        "CONFIRMED",
+        `医生已显式确认${organLabel}未见受损。空诊断不能替代本记录。`,
+      ),
+      value: "NORMAL",
+    };
+  }
   if (impaired) {
     return {
       family: family(id, "CONFIRMED", `已确认诊断匹配${organLabel}受损。`),
@@ -414,7 +487,11 @@ function assembleOrgan(
   };
 }
 
-function assembleRedFlag(confirmed: readonly ConditionDto[]): {
+function assembleRedFlag(
+  confirmed: readonly ConditionDto[],
+  observations: readonly SafetyObservationDto[],
+  capturedAt: Date,
+): {
   family: SafetyFactFamily;
   establishment: PatientSafetyContext["redFlagEstablishment"];
   codes: string[];
@@ -429,6 +506,22 @@ function assembleRedFlag(confirmed: readonly ConditionDto[]): {
       ),
     ),
   ];
+  const reviewedNone = hasCurrentReview(
+    observations,
+    safetyFactReviewCodes.RED_FLAG,
+    capturedAt,
+  );
+  if (codes.length > 0 && reviewedNone) {
+    return {
+      family: family(
+        "RED_FLAG",
+        "CONFLICT",
+        "已确认红旗诊断，同时又有医生显式确认本次未见红旗，不能选用任一侧。",
+      ),
+      establishment: "NOT_ESTABLISHED",
+      codes: [],
+    };
+  }
   if (codes.length > 0) {
     return {
       family: family(
@@ -438,6 +531,17 @@ function assembleRedFlag(confirmed: readonly ConditionDto[]): {
       ),
       establishment: "ESTABLISHED",
       codes,
+    };
+  }
+  if (reviewedNone) {
+    return {
+      family: family(
+        "RED_FLAG",
+        "CONFIRMED",
+        "医生已显式确认本次未见红旗。空诊断不能替代本记录。",
+      ),
+      establishment: "ESTABLISHED",
+      codes: [],
     };
   }
   return {
@@ -574,7 +678,7 @@ export function assembleSafetyFactSnapshot(
     observations,
     captured,
   );
-  const redFlag = assembleRedFlag(confirmedConditions);
+  const redFlag = assembleRedFlag(confirmedConditions, observations, captured);
   const conditionFamily =
     confirmedConditions.length > 0
       ? family(

@@ -2080,12 +2080,37 @@ function PrescriptionWorkspace({
             我已二次核对患者、药品、批次、效期和实发数量
           </label>
           {verification ? (
-            <p role="status">
-              {verification.verificationKind === "NURSE_DISPENSE_VERIFIED"
-                ? "护士发药核验已完成。"
-                : "医生自助发药核验已完成。"}
-              {stockStatus ? ` 库存状态：${stockStatus}。` : " 尚未扣减库存。"}
-            </p>
+            <div
+              className="dispense-verification-receipt"
+              id="dispense-stock-receipt"
+              role="status"
+              style={{
+                background: "#f0fdf4",
+                border: "1px solid #86efac",
+                borderRadius: "6px",
+                padding: "10px",
+                margin: "8px 0",
+              }}
+            >
+              <p style={{ margin: "0 0 4px", fontWeight: "600" }}>
+                {verification.verificationKind === "NURSE_DISPENSE_VERIFIED"
+                  ? "护士发药核验已完成。"
+                  : "医生自助发药核验已完成。"}
+                {stockStatus ? ` 库存状态：${stockStatus}。` : " 尚未扣减库存。"}
+              </p>
+              {latestPosting?.operation === "DEDUCT" && latestPosting.status === "POSTED" && latestPosting.stockMutated ? (
+                <p className="fefo-batch-info" id="fefo-batch-info" style={{ margin: "4px 0", fontSize: "13px" }}>
+                  <strong>FEFO 出库批次：</strong>
+                  <code id="dispense-posted-batch-number">{latestPosting.lines?.[0]?.fefoAllocationIdentity?.batchNumber ?? "待核对"}</code>
+                  {" · "}
+                  <strong>本次过账记录：</strong>
+                  <code id="dispense-erp-posting-id">{latestPosting.id}</code>
+                  {" · "}
+                  <strong>ERP 事务：</strong>
+                  <code id="dispense-erp-document-id">{latestPosting.erpDocumentId ?? "待核对"}</code>
+                </p>
+              ) : null}
+            </div>
           ) : null}
           <label>
             本次扣减基础数量

@@ -63,6 +63,7 @@ export function App({
     encounter: EncounterSummary;
   }>();
   const [visitWorkspaceOpen, setVisitWorkspaceOpen] = useState(false);
+  const [encounterCompleted, setEncounterCompleted] = useState(false);
   const resolvedOperatorLabel =
     operatorLabel ??
     (identitySource === "OIDC_SESSION"
@@ -126,6 +127,7 @@ export function App({
     encounter: EncounterSummary,
   ) {
     setActiveVisit({ patient, encounter });
+    setEncounterCompleted(false);
     setVisitWorkspaceOpen(true);
     setActiveNav("今日接诊");
   }
@@ -173,6 +175,7 @@ export function App({
         onOpenManualPrescription={() => changeRoleNav("L4 安全处方")}
         onResumeVisit={openVisitWorkspace}
         visitWorkspaceOpen={visitWorkspaceOpen}
+        onEncounterCompleted={() => setEncounterCompleted(true)}
         {...(activeVisit ? { activeVisit } : {})}
         {...(resolvedOperatorLabel
           ? { operatorLabel: resolvedOperatorLabel }
@@ -195,6 +198,7 @@ export function App({
         readiness={readiness}
         role={workspaceRole}
         signingOut={signingOut}
+        visitStatusBadge={encounterCompleted ? "已完结" : "接诊中"}
       >
         {body}
       </WorkspaceChrome>
@@ -204,6 +208,7 @@ export function App({
           onClose={() => setQuickVisitOpen(false)}
           onStarted={(patient, encounter) => {
             setActiveVisit({ patient, encounter });
+            setEncounterCompleted(false);
             if (workspaceRole === "NURSE") {
               setVisitWorkspaceOpen(false);
               setActiveNav("生命体征");

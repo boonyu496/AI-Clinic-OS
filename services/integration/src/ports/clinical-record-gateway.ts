@@ -8,6 +8,7 @@ import type {
   AllergyRecordInput,
   AllergyVerificationInput,
   ClinicalActor,
+  SafetyFactCode,
   VitalSignCorrectionInput,
   VitalSignDto,
   VitalSignInput,
@@ -123,4 +124,19 @@ export interface ClinicalRecordGateway {
     patientId: string,
     idempotencyReference: string,
   ): Promise<AllergyDto | undefined>;
+  createSafetyObservation(input: {
+    context: RequestContext;
+    patientId: string;
+    encounterId: string;
+    actor: ClinicalActor;
+    fact: SafetyFactCode;
+    idempotencyReference: string;
+    effectiveDateTime?: string | undefined;
+  }): Promise<SafetyObservationDto>;
+  confirmNoKnownAllergy(input: {
+    context: RequestContext;
+    patientId: string;
+    actor: ClinicalActor;
+    idempotencyReference: string;
+  }): Promise<AllergyDto>;
 }

@@ -2329,6 +2329,56 @@ describe("Medplum clinical gateway", () => {
     );
   });
 
+  it("creates a safety fact observation for the patient and encounter", async () => {
+    const transport = new FakeTransport();
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+    const result = await gateway.createSafetyObservation({
+      context,
+      patientId: "patient-1",
+      encounterId: "encounter-1",
+      actor: {
+        id: "doc-1",
+        role: "DOCTOR",
+        practitionerRoleReference: "PractitionerRole/role-1",
+      },
+      fact: "NOT_PREGNANT_OR_LACTATING",
+      idempotencyReference: "idem-obs-1",
+    });
+    expect(result.id).toBe("observation-created");
+    expect(result.status).toBe("final");
+    expect(transport.createdObservation?.subject?.reference).toBe(
+      "Patient/patient-1",
+    );
+    expect(transport.createdObservation?.encounter?.reference).toBe(
+      "Encounter/encounter-1",
+    );
+    expect(transport.createdObservation?.code?.coding?.[0]?.code).toBe(
+      "NOT_PREGNANT_OR_LACTATING",
+    );
+  });
+
+  it("creates confirmed No Known Allergy for the patient", async () => {
+    const transport = new FakeTransport();
+    const gateway = new MedplumClinicalGateway(transport, patientNumberSystem);
+    const result = await gateway.confirmNoKnownAllergy({
+      context,
+      patientId: "patient-1",
+      actor: {
+        id: "doc-1",
+        role: "DOCTOR",
+        practitionerRoleReference: "PractitionerRole/role-1",
+      },
+      idempotencyReference: "idem-nka-1",
+    });
+    expect(result.id).toBe("allergy-created");
+    expect(result.noKnownAllergy).toBe(true);
+    expect(result.verificationStatus).toBe("confirmed");
+    expect(transport.createdAllergy?.patient?.reference).toBe(
+      "Patient/patient-1",
+    );
+    expect(transport.createdAllergy?.code?.coding?.[0]?.code).toBe("716186003");
+  });
+
   it.each([
     [
       "patient",

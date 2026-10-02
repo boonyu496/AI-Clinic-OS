@@ -10,6 +10,7 @@ function ok() {
 
 function prescriptionFormallySigned(input) {
   const statusText = String(input?.statusText ?? "");
+  const tableText = String(input?.tableText ?? "");
   if (input?.prescriptionStatus !== "SIGNED") {
     return fail("prescription status is not SIGNED");
   }
@@ -18,6 +19,13 @@ function prescriptionFormallySigned(input) {
   }
   if (statusText.includes("非正式") || statusText.includes("处方草稿")) {
     return fail("draft copy is still the prescription status");
+  }
+  if (
+    !tableText.includes("已签署") ||
+    tableText.includes("非正式") ||
+    tableText.includes("处方草稿")
+  ) {
+    return fail("visible prescription table is not signed");
   }
   return ok();
 }
@@ -53,13 +61,23 @@ function stockReconciled(input) {
     return fail("stock posting is not tied to this encounter");
   }
   if (!input?.postingId) {
-    return fail("this-visit ERP transaction id is missing");
+    return fail("this-visit stock posting id is missing");
+  }
+  if (!input?.erpDocumentId) {
+    return fail("this-visit ERP document id is missing");
   }
   if (input.postingStatus !== "POSTED" || input.stockMutated !== true) {
     return fail("POSTED text is not a mutated stock transaction");
   }
   if (!input.batchId || !input.batchNumber) {
     return fail("FEFO batch is missing");
+  }
+  if (
+    input.uiBatchNumber !== input.batchNumber ||
+    input.uiPostingId !== input.postingId ||
+    input.uiErpDocumentId !== input.erpDocumentId
+  ) {
+    return fail("visible FEFO and ERP receipt does not match the posted record");
   }
   return ok();
 }
@@ -71,8 +89,17 @@ function encounterFinished(input) {
   if (!input?.encounterId) {
     return fail("finished encounter id is missing");
   }
-  if (input.encounterStatusText === "接诊中") {
-    return fail("encounter status still says in progress");
+  if (input.encounterStatusText !== "finished") {
+    return fail("encounter status marker is not finished");
+  }
+  if (input.navBadgeText !== "已完结") {
+    return fail("visit navigation still shows in progress");
+  }
+  if (
+    !input.completionNoticeText?.includes("FINISHED") ||
+    input.completionNoticeText.includes("仍须由服务端再次核验")
+  ) {
+    return fail("completion panel is not refreshed to the server terminal state");
   }
   return ok();
 }
@@ -91,7 +118,7 @@ function assessDimension1(input) {
     section4: {
       dimension1: pass ? "PASS" : "FAIL",
       dimension2: "NOT_RUN",
-      dimension3: "NOT_RUN",
+      dimension3: "FAIL",
       dimension4: "NOT_RUN",
       dimension5: "NOT_RUN",
       dedicatedPrinter: "NOT_REQUIRED",

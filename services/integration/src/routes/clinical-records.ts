@@ -8,6 +8,7 @@ import {
   careEncounterIdSchema,
   type ClinicalActor,
   parseIfMatchWeakEtag,
+  safetyObservationRecordInputSchema,
   vitalSignCorrectionInputSchema,
   vitalSignInputSchema,
 } from "../domain/clinical-records.js";
@@ -303,6 +304,31 @@ export function registerClinicalRecordRoutes(
     });
     return { data: { item }, correlationId: request.id };
   });
+
+  app.post(
+    "/v1/encounters/:encounterId/safety-observations",
+    async (request) => {
+      const params = encounterParamsSchema.parse(request.params);
+      const body = safetyObservationRecordInputSchema.parse(request.body);
+      const authorized = await authorizedRequest(
+        request,
+        options,
+        authorizationActionIds.CONDITION_CONFIRM,
+        true,
+      );
+      const result = await authorized.service.confirmSafetyFacts({
+        context: authorized.context,
+        encounterId: params.encounterId,
+        actor: authorized.actor,
+        correlationId: request.id,
+        idempotencyKey: idempotencyKeyFrom(request),
+        facts: body.facts,
+        noKnownAllergy: body.noKnownAllergy,
+        effectiveDateTime: body.effectiveDateTime,
+      });
+      return { data: result, correlationId: request.id };
+    },
+  );
 
   app.post(
     "/v1/patients/:patientId/vital-signs/:observationId/corrections",

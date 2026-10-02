@@ -91,11 +91,17 @@ export async function buildPublishedRetrievalChunks(input: {
   const chunks = published.map((row) => {
     const mapped = mapPublishedIdentityToChunk(row);
     const existing = storedByEvidence.get(mapped.evidenceId);
-    if (existing?.embedding && existing.embedding.length > 0) {
+    if (existing) {
       return {
         ...mapped,
-        embedding: existing.embedding,
-        embeddingModel: existing.embeddingModel,
+        ...(existing.snippet ? { snippet: existing.snippet } : {}),
+        ...(existing.displayName ? { displayName: existing.displayName } : {}),
+        ...(existing.embedding && existing.embedding.length > 0
+          ? {
+              embedding: existing.embedding,
+              embeddingModel: existing.embeddingModel,
+            }
+          : {}),
       };
     }
     return mapped;

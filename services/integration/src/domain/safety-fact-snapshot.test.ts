@@ -5,8 +5,10 @@ import type { AllergyDto } from "./clinical-records.js";
 import type { MedicationRequestDto } from "./medication-record.js";
 import { evaluatePrescriptionSafety } from "./prescription-safety.js";
 import {
+  SAFETY_FACT_REVIEW_SYSTEM,
   applySafetyFactSnapshot,
   assembleSafetyFactSnapshot,
+  safetyFactReviewCodes,
   type SafetyObservationDto,
 } from "./safety-fact-snapshot.js";
 
@@ -323,6 +325,111 @@ describe("assembleSafetyFactSnapshot", () => {
     expect(family?.status).toBe("CONFIRMED");
     expect(snap.incompleteFamilies).not.toContain("CURRENT_MEDICATION");
     expect(snap.patientContext.currentMedicationCodes).toEqual([]);
+  });
+
+  it("accepts an explicit clinician review and still rejects an empty chart", () => {
+    const empty = snapshot({
+      allergies: [
+        allergy({
+          id: "nka-1",
+          noKnownAllergy: true,
+          code: [{ system: "http://snomed.info/sct", code: "716186003" }],
+        }),
+      ],
+      conditions: [condition()],
+      medications: [],
+    });
+    expect(empty.coverageComplete).toBe(false);
+    expect(empty.incompleteFamilies).toEqual(
+      expect.arrayContaining([
+        "PREGNANCY_LACTATION",
+        "HEPATIC",
+        "RENAL",
+        "RED_FLAG",
+      ]),
+    );
+
+    const reviewed = snapshot({
+      allergies: [
+        allergy({
+          id: "nka-1",
+          noKnownAllergy: true,
+          code: [{ system: "http://snomed.info/sct", code: "716186003" }],
+        }),
+      ],
+      conditions: [condition()],
+      medications: [],
+      observations: [
+        observation({
+          id: "preg",
+          code: [
+            {
+              system: SAFETY_FACT_REVIEW_SYSTEM,
+              code: safetyFactReviewCodes.PREGNANCY_LACTATION,
+            },
+          ],
+        }),
+        observation({
+          id: "hepatic",
+          code: [
+            {
+              system: SAFETY_FACT_REVIEW_SYSTEM,
+              code: safetyFactReviewCodes.HEPATIC,
+            },
+          ],
+        }),
+        observation({
+          id: "renal",
+          code: [
+            {
+              system: SAFETY_FACT_REVIEW_SYSTEM,
+              code: safetyFactReviewCodes.RENAL,
+            },
+          ],
+        }),
+        observation({
+          id: "red-flag",
+          code: [
+            {
+              system: SAFETY_FACT_REVIEW_SYSTEM,
+              code: safetyFactReviewCodes.RED_FLAG,
+            },
+          ],
+        }),
+      ],
+    });
+    expect(reviewed.coverageComplete).toBe(true);
+    expect(reviewed.patientContext.pregnancyLactation).toBe(
+      "NOT_PREGNANT_OR_LACTATING",
+    );
+    expect(reviewed.patientContext.hepaticFunction).toBe("NORMAL");
+    expect(reviewed.patientContext.renalFunction).toBe("NORMAL");
+    expect(reviewed.patientContext.redFlagEstablishment).toBe("ESTABLISHED");
+  });
+
+  it("does not let an explicit normal liver review override an impaired diagnosis", () => {
+    const snap = snapshot({
+      observations: [
+        observation({
+          id: "normal-liver",
+          code: [
+            {
+              system: SAFETY_FACT_REVIEW_SYSTEM,
+              code: safetyFactReviewCodes.HEPATIC,
+            },
+          ],
+        }),
+      ],
+      conditions: [
+        condition({
+          code: [{ system: "http://snomed.info/sct", code: "235856003" }],
+        }),
+      ],
+    });
+    expect(snap.families.find((item) => item.id === "HEPATIC")?.status).toBe(
+      "CONFLICT",
+    );
+    expect(snap.patientContext.hepaticFunction).toBe("NOT_ESTABLISHED");
   });
 });
 

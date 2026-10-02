@@ -161,6 +161,28 @@ describe("PaperContinuityPanel", () => {
     expect(printSpy).toHaveBeenCalled();
   });
 
+  it("keeps the sheet on screen when this computer has no print interface", async () => {
+    const fetchMock = vi.fn().mockImplementation(async (url: string) => {
+      if (url.includes("/v1/ops/stop-write/status")) {
+        return jsonResponse({ state: activeState });
+      }
+      return jsonResponse({ records: [], summary: null });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("print", undefined);
+
+    render(<PaperContinuityPanel userRole="DOCTOR" />);
+
+    await waitFor(() => {
+      expect(screen.getByTestId("sheet-paper-visit")).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByTestId("btn-print-active-template"));
+
+    expect(screen.getByRole("alert")).toHaveTextContent("这台电脑没有打印接口");
+    expect(screen.getByTestId("sheet-paper-visit")).toBeInTheDocument();
+  });
+
   it("renders STOP_WRITE banner and allows transition to READ_ONLY mode", async () => {
     const fetchMock = vi.fn().mockImplementation(async (url: string) => {
       if (url.includes("/v1/ops/stop-write/status")) {

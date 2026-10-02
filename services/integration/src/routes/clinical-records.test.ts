@@ -69,6 +69,25 @@ function gateway(): ClinicalRecordGateway {
       .mockResolvedValue({ id: "allergy-1", version: "2" }),
     findVitalSignByIdempotencyReference: vi.fn(),
     findAllergyByIdempotencyReference: vi.fn(),
+    createSafetyObservation: vi.fn().mockResolvedValue({
+      id: "obs-safety-1",
+      version: "1",
+      status: "final",
+      code: [
+        {
+          system: "http://ai-clinic-os.local/safety-fact",
+          code: "NOT_PREGNANT_OR_LACTATING",
+        },
+      ],
+    }),
+    confirmNoKnownAllergy: vi.fn().mockResolvedValue({
+      id: "allergy-nka-1",
+      version: "1",
+      noKnownAllergy: true,
+      verificationStatus: "confirmed",
+      clinicalStatus: "active",
+      code: [{ system: "http://snomed.info/sct", code: "716186003" }],
+    }),
   } as ClinicalRecordGateway;
 }
 
@@ -590,6 +609,68 @@ describe("ACI-0114 clinical record routes", () => {
             display: "急性上呼吸道感染",
           },
         ],
+      },
+    });
+    expect(response.statusCode).toBe(403);
+    expect(response.json().error.code).toBe("PERMISSION_DENIED");
+    await app.close();
+  });
+
+  it("allows a doctor to confirm safety observations and NKA", async () => {
+    const createObsMock = vi.fn().mockResolvedValue({
+      id: "obs-safety-1",
+      version: "1",
+      status: "final",
+      code: [
+        {
+          system: "http://ai-clinic-os.local/safety-fact",
+          code: "NOT_PREGNANT_OR_LACTATING",
+        },
+      ],
+    });
+    const confirmNkaMock = vi.fn().mockResolvedValue({
+      id: "allergy-nka-1",
+      version: "1",
+      noKnownAllergy: true,
+      verificationStatus: "confirmed",
+      clinicalStatus: "active",
+      code: [{ system: "http://snomed.info/sct", code: "716186003" }],
+    });
+    const app = buildWith(principal("DOCTOR", "PHYSICIAN"), {
+      createSafetyObservation: createObsMock,
+      confirmNoKnownAllergy: confirmNkaMock,
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-1/safety-observations",
+      headers,
+      payload: {
+        facts: [
+          "NOT_PREGNANT_OR_LACTATING",
+          "HEPATIC_NOT_IMPAIRED",
+          "RENAL_NOT_IMPAIRED",
+          "RED_FLAG_REVIEWED_NONE",
+        ],
+        noKnownAllergy: true,
+      },
+    });
+    expect(response.statusCode).toBe(200);
+    const body = response.json();
+    expect(body.data.observations).toHaveLength(4);
+    expect(body.data.allergy?.noKnownAllergy).toBe(true);
+    expect(createObsMock).toHaveBeenCalledTimes(4);
+    expect(confirmNkaMock).toHaveBeenCalledTimes(1);
+    await app.close();
+  });
+
+  it("denies a nurse from confirming safety observations", async () => {
+    const app = buildWith(principal("NURSE", "REGISTERED_NURSE"));
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-1/safety-observations",
+      headers,
+      payload: {
+        facts: ["NOT_PREGNANT_OR_LACTATING"],
       },
     });
     expect(response.statusCode).toBe(403);

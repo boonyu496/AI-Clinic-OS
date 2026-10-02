@@ -3,7 +3,11 @@ import { FollowUpPanel } from "../FollowUpPanel";
 import { useTodayTaskBoard } from "../AppTodayBoardPanel";
 import { PrescriptionPanel } from "../AppPrescriptionPanel";
 import { DoctorWorkspacePanel } from "../pages/DoctorWorkspacePanel";
-import type { EncounterSummary, PatientCandidate } from "../api/clinic-api";
+import type {
+  CompletedEncounter,
+  EncounterSummary,
+  PatientCandidate,
+} from "../api/clinic-api";
 import { DoctorTodayHome } from "./DoctorTodayHome";
 import { NeedEncounter } from "./NeedEncounter";
 import { PatientDirectoryPage } from "./PatientDirectoryPage";
@@ -20,6 +24,7 @@ export function DoctorWorkspaceView({
   onOpenManualPrescription,
   operatorLabel,
   visitWorkspaceOpen,
+  onEncounterCompleted,
 }: {
   activeNav: WorkspaceNavItem;
   activeVisit?: {
@@ -37,6 +42,7 @@ export function DoctorWorkspaceView({
   ) => void;
   operatorLabel?: string;
   visitWorkspaceOpen: boolean;
+  onEncounterCompleted?: ((encounter: CompletedEncounter) => void) | undefined;
 }) {
   const todayBoard = useTodayTaskBoard(
     activeNav === "今日接诊" || activeNav === "接诊看板",
@@ -89,6 +95,7 @@ export function DoctorWorkspaceView({
         onLeaveVisit={onLeaveVisit}
         onOpenQuickVisit={onOpenQuickVisit}
         onOpenManualPrescription={onOpenManualPrescription}
+        onEncounterCompleted={onEncounterCompleted}
         {...(operatorLabel ? { operatorLabel } : {})}
       />
     );
@@ -102,6 +109,7 @@ export function DoctorWorkspaceView({
         onLeaveVisit={onLeaveVisit}
         onOpenQuickVisit={onOpenQuickVisit}
         onOpenManualPrescription={onOpenManualPrescription}
+        onEncounterCompleted={onEncounterCompleted}
         {...(operatorLabel ? { operatorLabel } : {})}
       />
     );

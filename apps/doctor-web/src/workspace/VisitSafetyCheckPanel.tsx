@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { VisitSafetySummary } from "./visit-v4-status";
 import {
   visitSafetyIconClass,
@@ -7,8 +8,10 @@ import {
 
 export function VisitSafetyCheckPanel({
   summary,
+  actions,
 }: {
   summary: VisitSafetySummary;
+  actions?: ReactNode;
 }) {
   return (
     <div
@@ -46,6 +49,7 @@ export function VisitSafetyCheckPanel({
           </div>
         ))}
       </div>
+      {actions ? <div className="v4-safety-actions">{actions}</div> : null}
     </div>
   );
 }

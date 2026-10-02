@@ -1862,6 +1862,42 @@ export async function confirmEncounterCondition(
   };
 }
 
+export interface ConfirmSafetyFactsInput {
+  facts: Array<
+    | "NOT_PREGNANT_OR_LACTATING"
+    | "HEPATIC_NOT_IMPAIRED"
+    | "RENAL_NOT_IMPAIRED"
+    | "RED_FLAG_REVIEWED_NONE"
+  >;
+  noKnownAllergy?: boolean;
+  effectiveDateTime?: string;
+  note?: string;
+}
+
+export async function confirmEncounterSafetyFacts(
+  encounterId: string,
+  input: ConfirmSafetyFactsInput,
+  idempotencyKey: string,
+): Promise<{
+  observations: Array<{ id: string; status: string }>;
+  allergy?: { id: string; verificationStatus: string };
+}> {
+  const response = await apiRequest<{
+    data: {
+      observations: Array<{ id: string; status: string }>;
+      allergy?: { id: string; verificationStatus: string };
+    };
+  }>(`/v1/encounters/${encodeURIComponent(encounterId)}/safety-observations`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": idempotencyKey,
+    },
+    body: JSON.stringify(input),
+  });
+  return response.data;
+}
+
 export async function getClinicalScribeCapability(
   encounterId: string,
 ): Promise<ClinicalScribeCapability> {
@@ -3007,9 +3043,15 @@ export async function confirmDispenseVerification(
 
 export interface StockPosting {
   id: string;
+  encounterId?: string;
   operation: "DEDUCT" | "RETURN" | "CANCEL_REMAINDER";
   status: DispenseVerification["stockPostingStatus"];
   stockMutated: boolean;
+  erpDocumentId?: string;
+  lines?: Array<{
+    selectedBatchId: string;
+    fefoAllocationIdentity?: FefoAllocationIdentity;
+  }>;
 }
 
 export async function getStockPostings(encounterId: string): Promise<{

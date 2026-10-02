@@ -298,3 +298,35 @@ export function isNoKnownAllergyCoding(
       item.code === NO_KNOWN_ALLERGY.code,
   );
 }
+
+export const safetyFactCodes = [
+  "NOT_PREGNANT_OR_LACTATING",
+  "HEPATIC_NOT_IMPAIRED",
+  "RENAL_NOT_IMPAIRED",
+  "RED_FLAG_REVIEWED_NONE",
+] as const;
+
+export type SafetyFactCode = (typeof safetyFactCodes)[number];
+
+export const safetyFactCodeDisplayMap: Record<SafetyFactCode, string> = {
+  NOT_PREGNANT_OR_LACTATING: "医生核实：未见妊娠或哺乳",
+  HEPATIC_NOT_IMPAIRED: "医生核实：肝功能未见受损",
+  RENAL_NOT_IMPAIRED: "医生核实：肾功能未见受损",
+  RED_FLAG_REVIEWED_NONE: "医生核实：红旗风险审查未见异常",
+};
+
+export const safetyObservationRecordInputSchema = z
+  .object({
+    facts: z.array(z.enum(safetyFactCodes)).max(4),
+    noKnownAllergy: z.boolean().optional(),
+    effectiveDateTime: z.string().datetime({ offset: true }).optional(),
+    note: z.string().trim().max(512).optional(),
+  })
+  .strict()
+  .refine((input) => input.facts.length > 0 || input.noKnownAllergy === true, {
+    message: "至少选择一项已核实的安全事实",
+  });
+
+export type SafetyObservationRecordInput = z.infer<
+  typeof safetyObservationRecordInputSchema
+>;

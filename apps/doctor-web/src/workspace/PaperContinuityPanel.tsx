@@ -354,7 +354,20 @@ export const PaperContinuityPanel: React.FC<PaperContinuityPanelProps> = ({
   };
 
   const handlePrint = () => {
-    window.print();
+    setErrorMessage(null);
+    if (typeof window.print !== "function") {
+      setErrorMessage(
+        "这台电脑没有打印接口。单据留在屏幕上，看诊、收费和发药可以继续。",
+      );
+      return;
+    }
+    try {
+      window.print();
+    } catch {
+      setErrorMessage(
+        "这台电脑的打印接口没有打出单据。单据留在屏幕上，看诊、收费和发药可以继续。",
+      );
+    }
   };
 
   const isStopWrite = latchState?.mode === "STOP_WRITE";

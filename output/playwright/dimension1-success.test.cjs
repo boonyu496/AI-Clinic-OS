@@ -13,6 +13,7 @@ const {
 const signed = {
   prescriptionStatus: "SIGNED",
   statusText: "处方\n已签署正式处方",
+  tableText: "已签署 (SIGNED)",
 };
 const safety = {
   tone: "success",
@@ -23,14 +24,21 @@ const safety = {
 const stock = {
   encounterId: "enc-1",
   postingId: "post-1",
+  erpDocumentId: "STE-1",
   postingStatus: "POSTED",
   stockMutated: true,
   batchId: "batch-1",
   batchNumber: "B2026",
+  uiBatchNumber: "B2026",
+  uiPostingId: "post-1",
+  uiErpDocumentId: "STE-1",
 };
 const encounter = {
   encounterId: "enc-1",
   serverStatus: "finished",
+  encounterStatusText: "finished",
+  navBadgeText: "已完结",
+  completionNoticeText: "本次接诊已完结 FINISHED",
 };
 
 test("billing text and an unsigned draft are not a signature", () => {
@@ -48,6 +56,10 @@ test("formal signature requires SIGNED plus the signed label", () => {
       prescriptionStatus: "SIGNED",
       statusText: "进入收费结算",
     }).pass,
+    false,
+  );
+  assert.equal(
+    prescriptionFormallySigned({ ...signed, tableText: "已写入处方草稿（非正式）" }).pass,
     false,
   );
 });
@@ -83,6 +95,9 @@ test("POSTED text and a cumulative count are not this visit's FEFO posting", () 
     false,
   );
   assert.equal(stockReconciled(stock).pass, true);
+  assert.equal(stockReconciled({ ...stock, erpDocumentId: "" }).pass, false);
+  assert.equal(stockReconciled({ ...stock, uiBatchNumber: "OTHER" }).pass, false);
+  assert.equal(stockReconciled({ ...stock, uiErpDocumentId: "OTHER" }).pass, false);
 });
 
 test("the finish button is not a finished encounter", () => {
@@ -95,14 +110,14 @@ test("the finish button is not a finished encounter", () => {
   assert.equal(result.pass, false);
 });
 
-test("server finished status can pass while the static nav badge stays unchanged", () => {
+test("server finished status also requires refreshed visit UI", () => {
   assert.equal(
     encounterFinished({
       ...encounter,
       buttonText: "接诊已完成",
       navBadgeText: "接诊中",
     }).pass,
-    true,
+    false,
   );
   assert.equal(
     encounterFinished({
@@ -111,6 +126,7 @@ test("server finished status can pass while the static nav badge stays unchanged
     }).pass,
     false,
   );
+  assert.equal(encounterFinished(encounter).pass, true);
 });
 
 test("dimension 1 does not mark the other rehearsal dimensions or go-live", () => {

@@ -8,15 +8,18 @@ import {
 } from "../domain/clinical-history.js";
 import type {
   AllergyCorrectionInput,
+  AllergyDto,
   AllergyHistoryDto,
   AllergyRecordInput,
   AllergyVerificationInput,
   ClinicalActor,
+  SafetyFactCode,
   VitalSignCorrectionInput,
   VitalSignInput,
 } from "../domain/clinical-records.js";
 import { isNoKnownAllergyCoding } from "../domain/clinical-records.js";
 import { assertEffectiveTimeAllowed } from "../domain/clinical-records.js";
+import type { SafetyObservationDto } from "../domain/safety-fact-snapshot.js";
 import { AppError } from "../errors.js";
 import {
   toClinicMedicalProfileView,
@@ -365,6 +368,61 @@ export class ClinicalRecordApplicationService {
           idempotencyReference: intent.idempotencyReference,
         }),
     );
+  }
+
+  async confirmSafetyFacts(input: {
+    context: RequestContext;
+    encounterId: string;
+    actor: ClinicalActor;
+    correlationId: string;
+    idempotencyKey: string;
+    facts: readonly SafetyFactCode[];
+    noKnownAllergy?: boolean | undefined;
+    effectiveDateTime?: string | undefined;
+  }): Promise<{
+    observations: SafetyObservationDto[];
+    allergy?: AllergyDto;
+  }> {
+    if (input.actor.role !== "DOCTOR") {
+      throw new AppError(
+        403,
+        "PERMISSION_DENIED",
+        "只有具备医师资格的医生可以确认并签署接诊安全事实。",
+        false,
+      );
+    }
+    const encounter = await this.dependencies.gateway.assertEncounterScope(
+      input.context,
+      input.encounterId,
+    );
+    let allergyResult: AllergyDto | undefined;
+    if (input.noKnownAllergy) {
+      allergyResult = await this.dependencies.gateway.confirmNoKnownAllergy({
+        context: input.context,
+        patientId: encounter.patientId,
+        actor: input.actor,
+        idempotencyReference: `${input.idempotencyKey}-nka`,
+      });
+    }
+    const observations: SafetyObservationDto[] = [];
+    for (const fact of input.facts) {
+      const obs = await this.dependencies.gateway.createSafetyObservation({
+        context: input.context,
+        patientId: encounter.patientId,
+        encounterId: input.encounterId,
+        actor: input.actor,
+        fact,
+        idempotencyReference: `${input.idempotencyKey}-${fact}`,
+        ...(input.effectiveDateTime
+          ? { effectiveDateTime: input.effectiveDateTime }
+          : {}),
+      });
+      observations.push(obs);
+    }
+    return {
+      observations,
+      ...(allergyResult ? { allergy: allergyResult } : {}),
+    };
   }
 
   async recordAllergy(input: {

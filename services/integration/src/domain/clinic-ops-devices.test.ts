@@ -112,23 +112,25 @@ describe("print retry", () => {
     ).toThrow(clinicOpsDeviceCopy.alreadySucceeded);
   });
 
-  it("refuses print when the printer role is unmapped", () => {
+  it("uses the computer print interface when no dedicated printer is registered", () => {
     const empty = assembleDeviceMap({ ...scope, mappings: [] });
-    expect(() =>
-      recordPrintAttempt({
-        jobId: "job-3",
-        ...scope,
-        deviceMap: empty,
-        createInput: {
-          documentKind: "DISPENSE_LABEL",
-          sourceKind: "DISPENSE",
-          sourceId: "disp-1",
-          outcome: "FAILED",
-          failureCode: "PRINT_FAILED",
-        },
-        recordedAt: "2026-09-08T04:00:00.000Z",
-      }),
-    ).toThrow(clinicOpsDeviceCopy.roleUnmapped);
+    const job = recordPrintAttempt({
+      jobId: "job-3",
+      ...scope,
+      deviceMap: empty,
+      createInput: {
+        documentKind: "DISPENSE_LABEL",
+        sourceKind: "DISPENSE",
+        sourceId: "disp-1",
+        outcome: "FAILED",
+        failureCode: "OS_PRINTER_ABSENT",
+      },
+      recordedAt: "2026-09-08T04:00:00.000Z",
+    });
+    expect(job.channel).toBe("BROWSER_OS_PRINT");
+    expect(job.mutatesSource).toBe(false);
+    expect(job.failureCode).toBe("OS_PRINTER_ABSENT");
+    expect(empty.unmappedRoles).toContain("LABEL_PRINTER");
   });
 });
 

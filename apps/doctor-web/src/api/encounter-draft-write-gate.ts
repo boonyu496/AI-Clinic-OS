@@ -138,7 +138,20 @@ export function l4ApplyOperationKey(
   candidateId: string,
   attemptNonce: string,
 ): string {
-  return `l4-apply:${encounterId}:${candidateId}:${attemptNonce}`;
+  const raw = `l4-apply:${encounterId}:${candidateId}:${attemptNonce}`;
+  if (raw.length <= 128) {
+    return raw;
+  }
+  const shortNonce = attemptNonce.replace(/-/g, "").slice(0, 8);
+  const compact = `l4-apply:${encounterId}:${candidateId}:${shortNonce}`;
+  if (compact.length <= 128) {
+    return compact;
+  }
+  const prefix = `l4-apply:${encounterId}:`;
+  const suffix = `:${shortNonce}`;
+  const allowedCandLen = Math.max(8, 128 - prefix.length - suffix.length);
+  const safeCandidateId = candidateId.slice(0, allowedCandLen);
+  return `${prefix}${safeCandidateId}${suffix}`.slice(0, 128);
 }
 
 export function blockedDraftWriteReason(

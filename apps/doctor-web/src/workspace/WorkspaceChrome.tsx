@@ -96,6 +96,7 @@ export function WorkspaceChrome({
   onLogout,
   signingOut,
   operatorLabel,
+  visitStatusBadge,
   children,
 }: {
   role: ClinicWorkspaceRole;
@@ -108,6 +109,7 @@ export function WorkspaceChrome({
   onLogout?: (() => void) | undefined;
   signingOut?: boolean;
   operatorLabel?: string;
+  visitStatusBadge?: string;
   children: ReactNode;
 }) {
   const items = navigationFor(role, perspective);
@@ -147,7 +149,7 @@ export function WorkspaceChrome({
             const Icon = iconForNavItem(item);
             const badge =
               item === "今日接诊"
-                ? "接诊中"
+                ? (visitStatusBadge ?? "接诊中")
                 : item === "收费发药"
                   ? "独立页"
                   : undefined;

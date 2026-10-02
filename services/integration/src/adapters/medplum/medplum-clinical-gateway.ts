@@ -39,13 +39,17 @@ import type {
   ConditionRecordInput,
 } from "../../domain/clinical-history.js";
 import type { MedicationRequestDto } from "../../domain/medication-record.js";
-import type { SafetyObservationDto } from "../../domain/safety-fact-snapshot.js";
+import {
+  SAFETY_FACT_REVIEW_SYSTEM,
+  type SafetyObservationDto,
+} from "../../domain/safety-fact-snapshot.js";
 import type {
   AllergyCorrectionInput,
   AllergyDto,
   AllergyRecordInput,
   AllergyVerificationInput,
   ClinicalActor,
+  SafetyFactCode,
   VitalSignCorrectionInput,
   VitalSignDto,
   VitalSignInput,
@@ -53,6 +57,8 @@ import type {
 import {
   assertEffectiveTimeAllowed,
   isNoKnownAllergyCoding,
+  NO_KNOWN_ALLERGY,
+  safetyFactCodeDisplayMap,
 } from "../../domain/clinical-records.js";
 import type {
   DoctorWorkspace,
@@ -3622,6 +3628,117 @@ export class MedplumClinicalGateway
       );
     }
     return allergy;
+  }
+
+  async createSafetyObservation(input: {
+    context: RequestContext;
+    patientId: string;
+    encounterId: string;
+    actor: ClinicalActor;
+    fact: SafetyFactCode;
+    idempotencyReference: string;
+    effectiveDateTime?: string | undefined;
+  }): Promise<SafetyObservationDto> {
+    const effective = input.effectiveDateTime ?? new Date().toISOString();
+    assertEffectiveTimeAllowed(effective, new Date());
+    const observation: Observation = {
+      resourceType: "Observation",
+      status: "final",
+      meta: { tag: requestTag(input.context, input.idempotencyReference) },
+      code: {
+        coding: [
+          {
+            system: SAFETY_FACT_REVIEW_SYSTEM,
+            code: input.fact,
+            display: safetyFactCodeDisplayMap[input.fact],
+          },
+        ],
+      },
+      subject: { reference: `Patient/${input.patientId}` },
+      encounter: { reference: `Encounter/${input.encounterId}` },
+      effectiveDateTime: effective,
+      performer: [{ reference: input.actor.practitionerRoleReference }],
+    };
+    const created = await this.fromMedplum(() =>
+      this.transport.conditionalCreateObservation(
+        observation,
+        conditionalTagQuery(REQUEST_TAG_SYSTEM, input.idempotencyReference),
+      ),
+    );
+    if (
+      !hasScope(created, input.context) ||
+      referenceId(created.subject?.reference, "Patient") !== input.patientId
+    ) {
+      return invalidClinicalResponse();
+    }
+    return toSafetyObservationDto(created);
+  }
+
+  async confirmNoKnownAllergy(input: {
+    context: RequestContext;
+    patientId: string;
+    actor: ClinicalActor;
+    idempotencyReference: string;
+  }): Promise<AllergyDto> {
+    const existing = await this.listAllergies(input.context, input.patientId);
+    const existingNka = existing.find(
+      (item) => item.noKnownAllergy && item.clinicalStatus === "active",
+    );
+    if (existingNka) {
+      return existingNka;
+    }
+    const conflicting = existing.some(
+      (item) =>
+        !item.noKnownAllergy &&
+        item.clinicalStatus === "active" &&
+        item.verificationStatus !== "refuted" &&
+        item.verificationStatus !== "entered-in-error",
+    );
+    if (conflicting) {
+      throw new AppError(
+        409,
+        "ALLERGY_NKA_CONFLICT",
+        "仍存在 active 具体过敏记录，不能确认无已知过敏。",
+        false,
+      );
+    }
+    const allergy: AllergyIntolerance = {
+      resourceType: "AllergyIntolerance",
+      meta: { tag: requestTag(input.context, input.idempotencyReference) },
+      clinicalStatus: {
+        coding: [{ system: ALLERGY_CLINICAL_STATUS_SYSTEM, code: "active" }],
+      },
+      verificationStatus: {
+        coding: [
+          { system: ALLERGY_VERIFICATION_STATUS_SYSTEM, code: "confirmed" },
+        ],
+      },
+      patient: { reference: `Patient/${input.patientId}` },
+      recordedDate: new Date().toISOString(),
+      recorder: { reference: input.actor.practitionerRoleReference },
+      code: {
+        coding: [
+          {
+            system: NO_KNOWN_ALLERGY.system,
+            code: NO_KNOWN_ALLERGY.code,
+            display: "No known allergy",
+          },
+        ],
+      },
+    };
+    const created = await this.fromMedplum(() =>
+      this.transport.conditionalCreateAllergy(
+        allergy,
+        conditionalTagQuery(REQUEST_TAG_SYSTEM, input.idempotencyReference),
+      ),
+    );
+    if (
+      !hasScope(created, input.context) ||
+      referenceId(created.patient?.reference, "Patient") !== input.patientId
+    ) {
+      return invalidClinicalResponse();
+    }
+    return toAllergyDto(created);
   }
 
   private toCandidate(
