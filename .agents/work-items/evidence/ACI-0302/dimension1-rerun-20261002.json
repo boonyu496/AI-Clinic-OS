@@ -1,0 +1,55 @@
+{
+  "work_item_id": "ACI-0302",
+  "executed_by": "cursor@host",
+  "executed_at": "2026-10-02T16:16:00+08:00",
+  "candidate_parent": "43bbb9caf6745975544b15bc221217d8929ab484",
+  "environment": "synthetic clinical host via local SSH tunnel to loopback 443; hostname mapped only in the local browser",
+  "go_live": "GO_LIVE_WITHHELD",
+  "production_ready": false,
+  "git_push": false,
+  "dns_changed": false,
+  "public_ports_opened_by_this_run": false,
+  "dimension1": {
+    "result": "FAIL",
+    "reason": "The tightened safety predicate stopped the walk because the safety panel tone stayed warning. Signing, billing, dispensing, and encounter completion were not continued.",
+    "prior_ambiguous_name": "FAIL_CLOSED",
+    "prior_ambiguous_reason": "Four historical candidates shared one name and birth date, so the script refused to pick one.",
+    "this_attempt": "Created one new synthetic patient after search returned no candidate, then confirmed that patient and started an encounter.",
+    "patient_id": "fa525f5d-83f4-4df6-95bf-2cc74c2afd64",
+    "encounter_id": "bb00bd02-bee0-4712-92b7-14f6d7c0f933",
+    "observed_http": {
+      "patient_create": 200,
+      "patient_confirm": 200,
+      "encounter_create": 200,
+      "note_confirm": 200,
+      "condition_confirm": 200,
+      "safety_evaluate": 200
+    },
+    "not_reached": ["formal_signature", "billing_settlement", "fefo_stock_posting", "encounter_finished"]
+  },
+  "section4": [
+    {
+      "dimension": 2,
+      "result": "NOT_RUN",
+      "fixed_script": "services/integration/src/domain/clinical-safety-regression.suite.test.ts",
+      "in_process_result": "PASS",
+      "in_process_tests": "5/5",
+      "reason": "The in-process suite is not the live negative rehearsal on the assembled stack."
+    },
+    {
+      "dimension": 3,
+      "result": "FAIL",
+      "reason": "Read-only ss -lnt on the synthetic clinical host showed listeners on 0.0.0.0:80, 0.0.0.0:443, [::]:80, and [::]:443. Integration 3001 and Dex 5556 were on 127.0.0.1. This run did not change firewall rules, DNS, or cloud security groups, and did not probe the cloud security group."
+    },
+    {
+      "dimension": 4,
+      "result": "NOT_RUN",
+      "reason": "No live FEFO day-close, dual-host restore, RPO, or RTO measurement was executed. This visit stopped before stock posting."
+    },
+    {
+      "dimension": 5,
+      "result": "NOT_RUN",
+      "reason": "No peak load, scanner, printer dialog, or 320px/200% field pass was executed. Dedicated printer remains optional."
+    }
+  ]
+}

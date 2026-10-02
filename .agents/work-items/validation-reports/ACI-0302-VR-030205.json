@@ -1,0 +1,92 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-030205",
+  "work_item_id": "ACI-0302",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "43bbb9caf6745975544b15bc221217d8929ab484",
+  "commands": [
+    "git rev-parse HEAD; git log -1 --pretty=format:%P; git diff --check Parent..HEAD",
+    "node .agents/scripts/check-handoffs.mjs in clean detached worktree",
+    "node .agents/scripts/check-governance.mjs; node .agents/scripts/check-work-items.mjs; node .agents/scripts/check-sensitive-logs.mjs",
+    "node --test output/playwright/dimension1-success.test.cjs; node --check output/playwright/simulate-patient-liu-jun.cjs"
+  ],
+  "results": [
+    {
+      "command": "git rev-parse HEAD and parent diff check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030205.md",
+        "integrity_sha256": "16eb67e5452924fc97e59594656fff424a4ca5048710b3ed9b927a5ca380e3dc"
+      }
+    },
+    {
+      "command": "Governance check-handoffs in clean isolated worktree (tasks=164)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030205.md",
+        "integrity_sha256": "16eb67e5452924fc97e59594656fff424a4ca5048710b3ed9b927a5ca380e3dc"
+      }
+    },
+    {
+      "command": "Governance three checks (governance, work-items, sensitive-logs)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030205.md",
+        "integrity_sha256": "16eb67e5452924fc97e59594656fff424a4ca5048710b3ed9b927a5ca380e3dc"
+      }
+    },
+    {
+      "command": "Dimension 1 success predicates unit test (8/8) and script syntax check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030205.md",
+        "integrity_sha256": "16eb67e5452924fc97e59594656fff424a4ca5048710b3ed9b927a5ca380e3dc"
+      }
+    },
+    {
+      "command": "Live execution on cloud testing host under tightened dimension 1 predicates",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030205.md",
+        "integrity_sha256": "16eb67e5452924fc97e59594656fff424a4ca5048710b3ed9b927a5ca380e3dc"
+      }
+    },
+    {
+      "command": "Section 4 rehearsal dimensions 2 through 5 execution",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030205.md",
+        "integrity_sha256": "16eb67e5452924fc97e59594656fff424a4ca5048710b3ed9b927a5ca380e3dc"
+      }
+    }
+  ],
+  "coverage": [
+    "Confirmed: HANDOFF-INDEX.md committed and check-handoffs passes cleanly in isolated worktree.",
+    "Confirmed: Governance four checks 100% PASS.",
+    "Confirmed: Dimension 1 success predicates unit tests 8/8 pass cleanly.",
+    "Confirmed: Dimensions 2 through 5 remain NOT_RUN; live cloud rehearsal under new predicates not re-executed."
+  ],
+  "unverified_items": [
+    "Tightened dimension 1 predicates have not been re-executed on the cloud testing host.",
+    "Section 4 dimensions 2 through 5 remain NOT_RUN.",
+    "GO_LIVE_WITHHELD and GL-OBS-5DAY remain strictly active; no production traffic or release authorization granted.",
+    "Sections 13.1 and 13.2 human signatures are forbidden and unexecuted."
+  ],
+  "conclusion": "BLOCKED",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030205.md",
+      "integrity_sha256": "16eb67e5452924fc97e59594656fff424a4ca5048710b3ed9b927a5ca380e3dc"
+    }
+  ],
+  "integrity_sha256": "165c596e2952458ec6ed9db3d097882ddf21d42894ba373a4cc3a02766597ad3"
+}

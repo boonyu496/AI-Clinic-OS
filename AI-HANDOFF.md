@@ -18170,3 +18170,37 @@ epo:// 原始哈希/自哈希复算 PASS；四份治理 JSON Schema PASS；git d
 - **阻塞或剩余风险：** 维度 2 到 5 仍是 `NOT_RUN`。新条件仍未在云机重放。实施者不验收。
 - **下一步明确动作：** 非 cursor@host 在干净目录复核新提交。父提交是 `d8f2eaefb3e7f7a2508f31d112640c1ce1041eb0`。
 - **建议使用的技能：** `handoff`；复核使用 `docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md`。
+
+## [antigravity@host] ACI-0302 候选 43bbb9ca 独立技术复核
+
+- **更新时间与状态：** 2026-10-02 16:04 +08:00；裁决结论 `BLOCKED`。工单维持 `AWAITING_VALIDATION`。`GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY` 严格生效。本次不是 G3 演练通过，不是 `PRODUCTION-READY`，严禁签署第 13.1/13.2 节。
+- **任务目标：** 按照 `docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md` 规范，在干净隔离工作树检出候选提交 `43bbb9caf6745975544b15bc221217d8929ab484`（父提交 `d8f2eaefb3e7f7a2508f31d112640c1ce1041eb0`），独立复核治理索引补交情况及维度 1 相关检查。
+- **完成结果：** 出具独立技术复核报告 `VR-030205`（`.md` 及 `.json`）。
+  1. 确认前序 `VR-030204` 阻断项（F1 索引漏交）已彻底修复：在干净隔离 worktree 检出下执行 `check-handoffs.mjs` 成功，输出 `HANDOFF_CONTINUITY=PASS (tasks=164)`。
+  2. 治理四检（check-governance、check-work-items、check-handoffs、check-sensitive-logs）在干净检出下 100% PASS。
+  3. 维度 1 谓词测试 8/8 项 PASS，走查脚本语法检查 PASS。
+  4. 方案第 4 节维度 2 至 5 保持 `NOT_RUN`，且收紧后的维度 1 条件尚未在云机重新走查取得真实回执，整套实机演练未闭环，裁决维持 `BLOCKED`。
+- **变更文件：** `.agents/work-items/validation-reports/ACI-0302-VR-030205.md`、`.agents/work-items/validation-reports/ACI-0302-VR-030205.json`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。未修改产品代码。
+- **实际执行的检查及结果：**
+  - 全新隔离 worktree 检出 `43bbb9caf6745975544b15bc221217d8929ab484`，父提交 `d8f2eaefb3e7f7a2508f31d112640c1ce1041eb0`；
+  - `git diff --check`：PASS（0 错误）；`changed_paths` 对账：7 个文件均在 `allowed_paths` 内；
+  - `node .agents/scripts/check-handoffs.mjs`：PASS（tasks=164）；
+  - `check-governance.mjs`、`check-work-items.mjs`、`check-sensitive-logs.mjs`：均 PASS；
+  - `node --test output/playwright/dimension1-success.test.cjs`：8/8 PASS；
+  - `node --check output/playwright/simulate-patient-liu-jun.cjs`：PASS。
+- **数据归属/权限/审计/临床安全影响：** 仅改动复核报告与交接元数据。未访问真实患者数据，未改动临床或经营事实。未执行 push、未执行部署、未开放公网端口。
+- **阻塞或剩余风险：** 演练方案第 4 节维度 2 到 5 仍为 NOT_RUN。维度 1 收紧条件尚未在云机实测重放。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 持续生效。严禁签署第 13.1/13.2 节。
+- **下一步明确动作：** 实施者 `cursor@host` 上岗，在生产等价测试环境中按新收紧条件重跑维度 1 实机走查链路，并执行维度 2 到 5 的固定演练脚本；收集完整回执与平账记录后再交由非实施者独立复核。
+- **建议使用的技能：** `handoff`、`docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md`。
+
+## [cursor@host] ACI-0302 维度 1 合成重跑失败关闭
+
+- **更新时间与状态：** 2026-10-02 16:20 +08:00；工单维持 `AWAITING_VALIDATION`。回执结论是维度 1 `FAIL`，维度 3 `FAIL`，维度 2、4、5 现场 `NOT_RUN`。`GO_LIVE_WITHHELD` 未解除。本次不是 G3 通过，不是 `E2E-VERIFIED`，不是 `PRODUCTION-READY`。
+- **任务目标：** 在合成临床主机按收紧条件重跑维度 1，并推进维度 2 至 5 已有固定脚本。
+- **完成结果：** 同名同生日 4 名候选时脚本拒绝挑选。随后新建一名无历史匹配的合成患者，患者 `fa525f5d-83f4-4df6-95bf-2cc74c2afd64`，接诊 `bb00bd02-bee0-4712-92b7-14f6d7c0f933`。病历确认和急性牙龈炎诊断确认已写入。安全核验接口返回 200，但面板色调保持 warning，走查在签方前失败关闭，没有收费、发药或完结。进程内安全套件 5/5 通过，不能代替现场负例。只读 `ss -lnt` 看到 80 和 443 在 `0.0.0.0` 与 `::` 监听。维度 4、5 没有可执行的现场固定脚本。回执见 `.agents/work-items/evidence/ACI-0302/dimension1-rerun-20261002.json`。
+- **变更文件：** `output/playwright/simulate-patient-liu-jun.cjs`、`.agents/work-items/evidence/ACI-0302/dimension1-rerun-20261002.json`、`.agents/work-items/agent-outputs/ACI-0302.json`、`.agents/work-items/ACI-0302.json`、`.agents/work-items/handoffs/ACI-0302.md`、`.agents/work-items/validation-reports/ACI-0302-VR-030205.md`、`.agents/work-items/validation-reports/ACI-0302-VR-030205.json`、`AI-ONDUTY.md`、`AI-HANDOFF.md`。
+- **实际检查：** 走查脚本退出码 1，错误为 `safety: warning tone is not zero blockers`。临床安全套件 5/5 通过。`check-work-items` 在提交前通过。未改防火墙，未改 DNS，未 push。
+- **数据归属/权限/审计/临床安全：** 写入的是合成患者和合成接诊，不是真实患者。安全警告阻止了正式签方。未开放新端口。
+- **阻塞或剩余风险：** 维度 1 未走完。维度 3 的主机监听与单端口要求冲突，本轮没有改防火墙。维度 4 和 5 仍缺现场脚本与设备。实施者不验收。
+- **下一步明确动作：** 非 cursor@host 按独立复核规范复核本回执。不要把 warning 改成通过，不要签第 13.1 或 13.2 节。
+- **建议使用的技能：** `handoff`；复核使用 `docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md`。

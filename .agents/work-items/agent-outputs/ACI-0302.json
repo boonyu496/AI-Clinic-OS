@@ -32,6 +32,13 @@
   },
   "evidence": [
     {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension1-rerun-20261002.json",
+      "integrity_sha256": "5cf57d8f4bbaf5405ea4fd91c721377bf7e2569b538ae71010a2e013bb1cc080",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Synthetic dimension 1 rerun failed closed on warning safety tone."
+    },
+    {
       "kind": "audit",
       "uri": "repo://.agents/work-items/evidence/ACI-0302-rehearsal-environment-precheck.md",
       "integrity_sha256": "5e33db9551fb29d0e429cbc5a7b44401222db1d391460d543d08487e18dd5ea1",
@@ -69,7 +76,7 @@
     ]
   },
   "claim_status": "BLOCKED",
-  "summary": "cursor@host 只收紧了维度 1 走查成功条件：正式签署必须是 SIGNED 加「已签署正式处方」；安全必须是 success、PASS、覆盖完整且无阻断或弃答；库存必须有本次过账标识、已变更和 FEFO 批次；接诊完结必须是服务端 finished。警告色、草稿文案、收费按钮文案、POSTED 字样和「接诊已完成」按钮不再算通过。维度 2 到 5 仍是 NOT_RUN。没有重跑云机，没有把本次标成 G3 通过。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 保持有效。实施者不验收。",
+  "summary": "cursor@host 在合成临床主机上按收紧条件重跑维度 1。同名同生日有 4 名候选时脚本拒绝挑选。新建一名无历史匹配的合成患者并完成病历与诊断确认后，安全面板保持 warning，走查失败关闭，没有继续签方、收费、发药或完结。进程内安全套件 5/5 通过，但不代替现场负例。合成临床主机 ss 显示 0.0.0.0 与 :: 上监听 80 和 443，维度 3 记为 FAIL。维度 4 和 5 仍是 NOT_RUN。GO_LIVE_WITHHELD 保持有效。实施者不验收。",
   "artifacts": [
     {
       "kind": "audit",
@@ -98,7 +105,7 @@
       "独立复核者核对回执与原始日志，且不得把 NOT_RUN 记为第 4 节通过"
     ],
     "blocked_by": [
-      "维度 1 成功条件已收紧，但没有按新条件重跑云机",
+      "维度 1 已按收紧条件在合成主机失败关闭",
       "演练方案第 4 节维度 2 到 5 仍为 NOT_RUN",
       "共享工作树不是候选 176202dc 的干净检出"
     ]
@@ -132,5 +139,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "4445899c54c92f9eee3546d233385941063dc2a63977cb1d74241ada0ca22653"
+  "integrity_sha256": "ea2ed8f6236d7aa2093f5b00ee85e04d3562dec4c8c49b30aa267385c00137f1"
 }

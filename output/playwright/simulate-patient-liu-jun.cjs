@@ -20,7 +20,10 @@ const identityFile = process.env.CLINIC_SSH_IDENTITY_FILE;
 const knownHostsFile = process.env.CLINIC_SSH_KNOWN_HOSTS;
 const host = process.env.CLINIC_SSH_HOST || "root@82.156.85.60";
 
-const evidenceDir = path.join(__dirname, "evidence", "liu_jun");
+const rehearsalPatientName = "演练甲";
+const rehearsalPhone = "13901610201";
+const rehearsalBirthDate = "1996-02-02";
+const evidenceDir = path.join(__dirname, "evidence", "dimension1-20261002");
 if (!fs.existsSync(evidenceDir)) {
   fs.mkdirSync(evidenceDir, { recursive: true });
 }
@@ -329,20 +332,20 @@ async function waitForPass(label, read, timeoutMs = 15000) {
       .waitFor({ state: "visible", timeout: 25000 });
     console.log("LOGIN_SUCCESS: Reached Qualified Doctor Workspace.");
 
-    console.log("\n=== Step 5: Direct Visit for Patient 刘军 (30岁 男) ===");
+    console.log("\n=== Step 5: Direct Visit for a unique synthetic patient ===");
     const quickVisitBtn = page
       .getByRole("button", { name: /＋ 直接接诊/ })
       .first();
     await quickVisitBtn.waitFor({ state: "visible", timeout: 10000 });
     await quickVisitBtn.click();
 
-    const patientName = "刘军";
+    const patientName = rehearsalPatientName;
     const nameInput = page.locator('input[name="name"]').first();
     await nameInput.waitFor({ state: "visible", timeout: 5000 });
     await nameInput.fill(patientName);
 
     const phoneInput = page.locator('input[name="phone"]').first();
-    await phoneInput.fill("13912345678");
+    await phoneInput.fill(rehearsalPhone);
 
     const genderSelect = page.locator('select[name="gender"]').first();
     if (await genderSelect.isVisible({ timeout: 1000 }).catch(() => false)) {
@@ -351,23 +354,40 @@ async function waitForPass(label, read, timeoutMs = 15000) {
 
     const birthDateInput = page.locator('input[name="birthDate"]').first();
     if (await birthDateInput.isVisible({ timeout: 1000 }).catch(() => false)) {
-      // 30岁 -> 1996-01-01
-      await birthDateInput.fill("1996-01-01");
+      await birthDateInput.fill(rehearsalBirthDate);
     }
 
-    // Click search first
     const searchBtn = page
       .getByRole("button", { name: /搜索历史患者|搜索患者/ })
       .first();
     await searchBtn.click();
-    await page.waitForTimeout(1000);
+    await page
+      .getByRole("region", { name: "患者搜索结果" })
+      .waitFor({ state: "visible", timeout: 15000 });
 
-    // Click "创建新患者并接诊"
-    const createBtn = page
-      .getByRole("button", { name: /创建新患者并接诊/ })
-      .first();
-    await createBtn.waitFor({ state: "visible", timeout: 5000 });
-    await createBtn.click();
+    const matchedCandidate = page
+      .locator("article.patient-candidate")
+      .filter({ hasText: patientName })
+      .filter({ hasText: rehearsalBirthDate });
+    const matchedCount = await matchedCandidate.count();
+    if (matchedCount === 1) {
+      await matchedCandidate
+        .getByRole("button", { name: "确认并接诊" })
+        .click();
+      console.log("PATIENT_CONFIRMED: Existing synthetic candidate selected.");
+    } else if (matchedCount === 0) {
+      const createBtn = page.getByRole("button", {
+        name: "创建新患者并接诊",
+        exact: true,
+      });
+      await createBtn.waitFor({ state: "visible", timeout: 5000 });
+      await createBtn.click();
+      console.log("PATIENT_CREATED: No historical candidate matched.");
+    } else {
+      throw new Error(
+        `patient match is ambiguous: ${matchedCount} candidates named ${patientName} with the same birth date`,
+      );
+    }
 
     // Wait for Doctor Workspace Panel for 刘军
     await page
@@ -390,7 +410,7 @@ async function waitForPass(label, read, timeoutMs = 15000) {
     console.log(`QR_CODE_SVG: Verified scannable QR SVG with ${rectCount} modules.`);
 
     await page.screenshot({
-      path: path.join(evidenceDir, "01_liu_jun_qr_code.png"),
+      path: path.join(evidenceDir, "01_qr_code.png"),
     });
 
     const closeQrBtn = page
@@ -437,7 +457,7 @@ async function waitForPass(label, read, timeoutMs = 15000) {
     console.log("FORMAL_NOTE_CONFIRMED: Clinician-confirmed formal dental medical record established.");
 
     await page.screenshot({
-      path: path.join(evidenceDir, "02_liu_jun_confirmed_note.png"),
+      path: path.join(evidenceDir, "02_walk_confirmed_note.png"),
     });
 
     console.log("\n=== Step 8: Confirm Dental Clinical Diagnosis (急性牙龈炎 / 急性智齿冠周炎) ===");
@@ -461,7 +481,7 @@ async function waitForPass(label, read, timeoutMs = 15000) {
     console.log("DIAGNOSIS_CONFIRMED: Formal dental diagnosis confirmed: 急性牙龈炎 (K05.0).");
 
     await page.screenshot({
-      path: path.join(evidenceDir, "03_liu_jun_confirmed_diagnosis.png"),
+      path: path.join(evidenceDir, "03_walk_confirmed_diagnosis.png"),
     });
 
     console.log("\n=== Step 9: Medication Recommendation (用药推荐) ===");
@@ -481,7 +501,7 @@ async function waitForPass(label, read, timeoutMs = 15000) {
     console.log("MEDICATION_CANDIDATE_FOUND: Recommended analgesic/anti-inflammatory drug (对乙酰氨基酚片) retrieved.");
 
     await page.screenshot({
-      path: path.join(evidenceDir, "04_liu_jun_recommended_candidates.png"),
+      path: path.join(evidenceDir, "04_walk_recommended_candidates.png"),
     });
 
     const applyBtn = page
@@ -520,7 +540,7 @@ async function waitForPass(label, read, timeoutMs = 15000) {
     console.log("SAFETY_CHECK_EVALUATED: Structured safety result passed.");
 
     await page.screenshot({
-      path: path.join(evidenceDir, "05_liu_jun_safety_evaluation.png"),
+      path: path.join(evidenceDir, "05_walk_safety_evaluation.png"),
     });
 
     console.log("\n=== Step 11: Physician Signs Formal Prescription (签署正式处方) ===");
@@ -556,7 +576,7 @@ async function waitForPass(label, read, timeoutMs = 15000) {
     console.log("PRESCRIPTION_SIGNED: Formal prescription status is SIGNED.");
 
     await page.screenshot({
-      path: path.join(evidenceDir, "06_liu_jun_prescription_signed.png"),
+      path: path.join(evidenceDir, "06_walk_prescription_signed.png"),
     });
 
     console.log("\n=== Step 12: Billing & Payment (收费与结算) ===");
@@ -619,7 +639,7 @@ async function waitForPass(label, read, timeoutMs = 15000) {
     }, { timeout: 15000 });
 
     await page.screenshot({
-      path: path.join(evidenceDir, "07_liu_jun_billing_settled.png"),
+      path: path.join(evidenceDir, "07_walk_billing_settled.png"),
     });
     console.log("BILLING_SETTLED: Billing completely settled.");
 
@@ -690,7 +710,7 @@ async function waitForPass(label, read, timeoutMs = 15000) {
     await waitForPass("stock", async () => stockReconciled(signals.stock));
 
     await page.screenshot({
-      path: path.join(evidenceDir, "08_liu_jun_dispense_posted.png"),
+      path: path.join(evidenceDir, "08_walk_dispense_posted.png"),
     });
     console.log("DISPENSE_COMPLETED: Dispense verified and posted.");
 
@@ -718,7 +738,7 @@ async function waitForPass(label, read, timeoutMs = 15000) {
       return btn && !btn.disabled;
     }, { timeout: 10000 });
     await finishBtn.click();
-    console.log("FINISH_ENCOUNTER_CLICKED: Physician confirmed encounter completion for 刘军.");
+    console.log("FINISH_ENCOUNTER_CLICKED: Physician confirmed encounter completion.");
 
     const encounterStatusText = await page.evaluate(() => {
       const marked = document.querySelector("[data-encounter-status]");
@@ -744,7 +764,7 @@ async function waitForPass(label, read, timeoutMs = 15000) {
     });
 
     await page.screenshot({
-      path: path.join(evidenceDir, "09_liu_jun_encounter_completed.png"),
+      path: path.join(evidenceDir, "09_walk_encounter_completed.png"),
     });
     if (!assessment.pass) {
       throw new Error("dimension 1 predicates failed after encounter completion");
