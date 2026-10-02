@@ -1,0 +1,69 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0302",
+  "title": "REL-03 / G3-01 全系统整套上线演练准备、生产等价环境装配预检与固定脚本执行",
+  "construction_phase": "RELEASE",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "实施 G3-01（REL-03）：全系统整套上线演练准备、生产等价环境装配预检与固定脚本执行。基于 G2-01 冻结的生产候选 Commit 176202dc 及物料清册（FULL-SYSTEM-G2-RELEASE-CANDIDATE-BOM.md），在隔离生产等价测试环境中装配并预检 7 大生产适配容器服务；依据《全系统上线前演练方案》第 4 节固定演练脚本，组织执行 SOLO/MICRO 端到端全业务链路、临床安全固定负例拦截套件、权限身份与单端口隐蔽性、库存/财务/RPO/RTO 恢复、A11Y 与现场设备等 5 大维度演练；收集各环节原始回执、日志、审计与平账记录；保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 持续生效，严禁生产切流与远程推送。",
+  "non_goals": [
+    "不连接真实患者隐私数据（PHI）",
+    "不向 Git 远程仓库执行 git push",
+    "不向远程公共镜像仓库推送镜像",
+    "不向真实生产主机切流部署或开放公网 80/443",
+    "不擅自解除上线门禁 GO_LIVE_WITHHELD 与观察期门禁 GL-OBS-5DAY",
+    "实施者严禁自我最终验收"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".agents/work-items/**",
+    "docs/governance/**",
+    "infra/operations/**",
+    "scripts/**",
+    "output/playwright/dimension1-success.cjs",
+    "output/playwright/dimension1-success.test.cjs",
+    "output/playwright/simulate-patient-liu-jun.cjs"
+  ],
+  "forbidden_actions": [
+    "禁止在代码、工单或测试中硬编码真实患者隐私信息（PHI）",
+    "禁止在命令行参数中携带 -p<password>、--password、MYSQL_PWD= 或 PGPASSWORD=",
+    "禁止实施者自我最终验收或伪造演练回执",
+    "禁止解除 GO_LIVE_WITHHELD 或向公网切流",
+    "禁止执行 git push origin"
+  ],
+  "acceptance_criteria": [
+    "演练基线严格绑定：基于 G2-01 冻结候选 176202dc 及 BOM 清册，验证镜像 Digest 与 Ed25519 签名 100% 吻合",
+    "全量脚本就绪与运行：执行全系统演练方案第 4 节涵盖的 5 大维度演练脚本（SOLO/MICRO 业务全链路、临床安全固定负例、权限/身份/端口隐蔽性、库存/财务/RPO/RTO 恢复、A11Y/设备）",
+    "对账与证据闭环：生成机器可读的演练回执包与对账记录（含日结平账、FEFO 批次跟踪、审计追踪与失败关闭断言）",
+    "门禁持续锁定：演练期间及结束后，GO_LIVE_WITHHELD 保持有效，未完成 G5 人类多方签署前绝不开放生产",
+    "工单与治理合规：治理四检（check-governance、check-work-items、check-handoffs、check-sensitive-logs）100% PASS，遵循独立复核要求"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0302.json",
+    "integrity_sha256": "c47dc043a9ef308dfdc382d176438cc624aa67303557b72fb4c801438092b2ff"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0302.json",
+    "integrity_sha256": "41c1bd00af6dfbc343e7929411559cca798b2f2ae6ceeb58dfb87f1287a2bb22"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030203.json",
+    "integrity_sha256": "db9448589491854ad6abb191eb54fb023bfa7ccd88042fedc38d0d0ac5d961f6"
+  },
+  "integrity_sha256": "746730bab534fc474b6600b29fde4162a855fd57c1e3c4b43a907fdad01b583a"
+}

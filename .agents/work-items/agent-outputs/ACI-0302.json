@@ -1,0 +1,136 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0302b001-2026-4302-8302-000000000001",
+  "work_item_id": "ACI-0302",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "agent-runtime-assurance",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0302a001-2026-4302-a302-000000000002",
+  "causation_id": "0302a001-2026-4302-a302-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 policy ruling authorizing rehearsal work items"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "audit",
+      "uri": "repo://.agents/work-items/evidence/ACI-0302-rehearsal-environment-precheck.md",
+      "integrity_sha256": "5e33db9551fb29d0e429cbc5a7b44401222db1d391460d543d08487e18dd5ea1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Isolation precheck. Not a G3 pass."
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0302/rehearsal-receipt.json",
+      "integrity_sha256": "08312e331ec549be8aa78b8f4c373b14b0f1759878f2935fd2f5a8b7c0bab599",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Machine-readable command and section 4 matrix."
+    },
+    {
+      "kind": "external_receipt",
+      "uri": "repo://.agents/work-items/evidence/ACI-0302/image-signature-inspect.json",
+      "integrity_sha256": "386e6adaaaf5f3b82e16c48a93fdc7c43f303c36d31a37419b9577c84af48fe9",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Ed25519 and local docker inspect against candidate 176202dc."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0302-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review"
+        ]
+      }
+    ]
+  },
+  "claim_status": "BLOCKED",
+  "summary": "cursor@host 只收紧了维度 1 走查成功条件：正式签署必须是 SIGNED 加「已签署正式处方」；安全必须是 success、PASS、覆盖完整且无阻断或弃答；库存必须有本次过账标识、已变更和 FEFO 批次；接诊完结必须是服务端 finished。警告色、草稿文案、收费按钮文案、POSTED 字样和「接诊已完成」按钮不再算通过。维度 2 到 5 仍是 NOT_RUN。没有重跑云机，没有把本次标成 G3 通过。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 保持有效。实施者不验收。",
+  "artifacts": [
+    {
+      "kind": "audit",
+      "uri": "repo://.agents/work-items/evidence/ACI-0302-rehearsal-environment-precheck.md",
+      "integrity_sha256": "5e33db9551fb29d0e429cbc5a7b44401222db1d391460d543d08487e18dd5ea1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Precheck report."
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0302/rehearsal-receipt.json",
+      "integrity_sha256": "08312e331ec549be8aa78b8f4c373b14b0f1759878f2935fd2f5a8b7c0bab599",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Rehearsal receipt."
+    }
+  ],
+  "contracts_produced": [
+    "ACI-0302-rehearsal-receipt@2026-10-01"
+  ],
+  "risk_and_fallback": "第 4 节现场全链路、真实外部系统和双机恢复没有执行。安全默认是停止写入并保持 GO_LIVE_WITHHELD。不得用本次自检代替上线许可。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "独立复核者核对回执与原始日志，且不得把 NOT_RUN 记为第 4 节通过"
+    ],
+    "blocked_by": [
+      "维度 1 成功条件已收紧，但没有按新条件重跑云机",
+      "演练方案第 4 节维度 2 到 5 仍为 NOT_RUN",
+      "共享工作树不是候选 176202dc 的干净检出"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "repo://.agents/work-items/evidence/ACI-0302/rehearsal-receipt.json",
+      "integrity_sha256": "08312e331ec549be8aa78b8f4c373b14b0f1759878f2935fd2f5a8b7c0bab599",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Executing identity recorded as cursor@host."
+    },
+    "validation_principal_ref": {
+      "kind": "spec",
+      "uri": "repo://docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md",
+      "integrity_sha256": "aa9e16ef96d8357a2158f98672268368e3b2cd8e34e75011c146d4d4973714c8",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Independent review is assigned to antigravity@host and has not run."
+    },
+    "approval_principal_ref": {
+      "kind": "approval_receipt",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Project owner remains the approval principal. This rehearsal is not accepted."
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "4445899c54c92f9eee3546d233385941063dc2a63977cb1d74241ada0ca22653"
+}

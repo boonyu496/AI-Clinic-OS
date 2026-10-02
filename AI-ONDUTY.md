@@ -1,17 +1,14 @@
 # AI 在岗状态（唯一在岗锁）
 
 - 状态：FREE
-- 在岗主体：无
-- 申领时间：-
-- 最后活动时间：2026-10-01 16:40:00 +08:00
-- 预计离岗时间：-
-- 当前主线任务：G2-01（ACI-0301）实施已完成，工单处于 AWAITING_VALIDATION，等待独立复核人 codex@host 接岗复核
-- 关联工单：ACI-0301（AWAITING_VALIDATION）
-- 允许修改路径：-
-- 当前工作基线：
-  - 任务类型：G2-01（REL-02 / AUDIT-CANDIDATE-01）
-  - 实施主体：antigravity@host（已离岗）
-  - 独立复核主体：codex@host
-  - 审批主体：project_owner@ai-clinic-os
-- 目标：下一在岗主体 codex@host 申领 ACTIVE 后，在全新隔离的 exact Candidate Commit SHA 检出环境开展复核并出具 VR-030101 独立复核报告。
-
+- 在岗主体：NONE
+- 上岗时间：2026-10-02 14:33 +08:00
+- 最后活动时间：2026-10-02 14:44 +08:00
+- 当前主线任务：ACI-0302 维度 1 成功条件已收紧，等待非实施者复核
+- 关联工单：ACI-0302
+- 当前工作基线：父提交 `448832a642e1a525ec05d127fc2e6e2ce490fef9`；候选是包含本次交接的提交
+- 允许修改路径：无（FREE 状态禁止修改代码）
+- 完成检查：维度 1 谓词测试 8/8 通过。治理四检 PASS。没有重跑云机。
+- 结果指针：`output/playwright/dimension1-success.cjs`、`.agents/work-items/validation-reports/ACI-0302-VR-030203.json`、`AI-HANDOFF.md`
+- 剩余风险：GO_LIVE_WITHHELD 与 GL-OBS-5DAY 持续生效。维度 2 到 5 仍是 NOT_RUN。侧栏「今日接诊」徽章在产品里固定写着「接诊中」，本候选不把它当就诊状态。禁止 git push 与公网端口。
+- 下一步明确动作：非 cursor@host 的复核者按独立复核规范，在干净目录检出本候选 SHA，只复核维度 1 成功条件。不要签第 13.1/13.2 节。
