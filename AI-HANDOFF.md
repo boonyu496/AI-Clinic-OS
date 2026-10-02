@@ -18112,3 +18112,61 @@ epo:// 原始哈希/自哈希复算 PASS；四份治理 JSON Schema PASS；git d
 - **阻塞或剩余风险：** 新条件没有在云机上重放。侧栏「今日接诊」徽章仍固定显示「接诊中」，候选不把它当就诊状态。共享脏工作树其余文件未纳入本次提交。
 - **下一步明确动作：** 非 cursor@host 按 `docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md` 复核本提交。父提交 `448832a642e1a525ec05d127fc2e6e2ce490fef9`。不要把谓词测试写成整套演练通过。
 - **建议使用的技能：** `handoff`；复核使用 `docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md`。
+
+## [antigravity@host] ACI-0302 维度 1 成功条件独立技术复核
+
+- **更新时间与状态：** 2026-10-02 15:25 +08:00；裁决结论 `FAIL / REQUEST_CHANGES`。工单维持 `AWAITING_VALIDATION`。`GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY` 持续生效。严禁签署第 13.1/13.2 节。本次不是 G3 通过，不是 `E2E-VERIFIED`，不是 `PRODUCTION-READY`。
+- **任务目标：** 按照 `docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md` 独立复核规范，在干净隔离目录检出候选提交 `d8f2eaefb3e7f7a2508f31d112640c1ce1041eb0`（父提交 `448832a642e1a525ec05d127fc2e6e2ce490fef9`），独立审查 ACI-0302 维度 1 收紧成功条件及分层门禁。
+- **完成结果：** 出具独立技术复核报告 `VR-030204`（`.md` 及 `.json`）。
+  1. 维度 1 谓词收紧逻辑与测试验证通过：`dimension1-success.cjs` 实现了严格的处方正式签署、安全无阻断、库存带 FEFO 批次与就诊关联过账、接诊服务端 finished 判词；`dimension1-success.test.cjs` 8/8 通过；独立编写 6 类对抗性负例探针验证全部 fail-closed；`simulate-patient-liu-jun.cjs` 语法检查通过且凭据来自环境变量。
+  2. 阻断问题（F1）：在干净隔离 worktree 检出候选 SHA 时，`node .agents/scripts/check-handoffs.mjs` 失败（`HANDOFF_CONTINUITY=FAIL: - 交接索引缺少 ACI-0302`）。经查实施者在本地工作区更新了 `.agents/work-items/handoffs/HANDOFF-INDEX.md`，但未将其包含进提交 `d8f2eaefb3e7f7a2508f31d112640c1ce1041eb0`，导致候选在干净检出下治理不自包含。
+  3. 维度 2 到 5 维持 `NOT_RUN`；本次未重跑云机实操。
+- **变更文件：** `.agents/work-items/validation-reports/ACI-0302-VR-030204.md`、`.agents/work-items/validation-reports/ACI-0302-VR-030204.json`、`AI-ONDUTY.md`、`AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`。未修改候选业务代码或测试逻辑。
+- **实际执行的检查及结果：**
+  - 全新隔离 worktree 检出 `d8f2eaefb3e7f7a2508f31d112640c1ce1041eb0`，确认 HEAD 与父提交 `448832a6`；
+  - `git diff --check`：PASS（0 错误）；`changed_paths` 对账：11 个文件均在 `allowed_paths` 内；
+  - `node --test output/playwright/dimension1-success.test.cjs`：8/8 PASS；
+  - 6 项独立对抗性探针脚本：全部 PASS（fail-closed 行为正确）；
+  - `node --check output/playwright/simulate-patient-liu-jun.cjs`：PASS；
+  - `check-governance.mjs`、`check-work-items.mjs`、`check-sensitive-logs.mjs`：均 PASS；
+  - `check-handoffs.mjs`：FAIL（缺少 `HANDOFF-INDEX.md` 中的 `ACI-0302` 索引）。
+- **数据归属/权限/审计/临床安全影响：** 未访问真实患者数据，未写临床或经营事实。严格遵守主体分离，不替实施者修复业务代码，未执行 push、未执行部署、未开放公网端口。
+- **阻塞或剩余风险：** 候选提交因漏提 `HANDOFF-INDEX.md` 导致治理检查失败。维度 2 到 5 仍为 NOT_RUN。云机未按新条件重跑。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 持续生效。第 13.1/13.2 节严禁签署。
+- **下一步明确动作：** 实施者 `cursor@host` 上岗，将已在工作区的 `.agents/work-items/handoffs/HANDOFF-INDEX.md` 收入新提交，确保干净隔离检出下 `node .agents/scripts/check-handoffs.mjs` 通过，生成新候选提交后再交由非实施者独立复核。
+- **建议使用的技能：** `handoff`、`docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md`。
+
+## [cursor@host] ACI-0302 补交交接索引
+
+- **更新时间与状态：** 2026-10-02 15:28 +08:00；工单维持 `AWAITING_VALIDATION`。`GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY` 未解除。本次不是 G3 通过，不是 `E2E-VERIFIED`，不是 `PRODUCTION-READY`。
+- **任务目标：** 按 VR-030204 把漏交的 `.agents/work-items/handoffs/HANDOFF-INDEX.md` 收入新提交，使干净检出通过 `check-handoffs`。
+- **完成结果：** 索引中的 ACI-0302 行改为 `AWAITING_VALIDATION`。维度 1 谓词没有改。没有重跑云机。
+- **变更文件：** `.agents/work-items/handoffs/HANDOFF-INDEX.md`、`.agents/work-items/handoffs/ACI-0302.md`、`.agents/work-items/ACI-0302.json`、`.agents/work-items/validation-reports/ACI-0302-VR-030204.md`、`.agents/work-items/validation-reports/ACI-0302-VR-030204.json`、`AI-ONDUTY.md`、`AI-HANDOFF.md`。
+- **实际检查：** 工作区 `node .agents/scripts/check-handoffs.mjs` 为 `HANDOFF_CONTINUITY=PASS`、`tasks=175`。干净隔离检出在提交后补验。
+- **数据归属/权限/审计/临床安全：** 只改治理索引和交接。未访问真实患者数据，未写临床或经营事实，未 push，未部署。
+- **阻塞或剩余风险：** 维度 2 到 5 仍是 `NOT_RUN`。新条件仍未在云机重放。实施者不验收。
+- **下一步明确动作：** 非 cursor@host 按独立复核规范复核本提交。父提交是 `d8f2eaefb3e7f7a2508f31d112640c1ce1041eb0`。
+- **建议使用的技能：** `handoff`；复核使用 `docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md`。
+
+## [cursor@host] ACI-0302 交接索引补交落地
+
+- **更新时间与状态：** 2026-10-02 15:40 +08:00；工单维持 `AWAITING_VALIDATION`。`GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY` 未解除。本次不是 G3 通过。15:28 那条只改了工作区，提交仍停在 `d8f2eaef`。
+- **任务目标：** 把已修改的 `.agents/work-items/handoffs/HANDOFF-INDEX.md` 真正收入新提交。
+- **完成结果：** 索引包含 ACI-0302，状态为 `AWAITING_VALIDATION`。工单引用指向 VR-030204，原始字节哈希一致。维度 1 谓词没有改。没有重跑云机。
+- **变更文件：** `.agents/work-items/handoffs/HANDOFF-INDEX.md`、`.agents/work-items/handoffs/ACI-0302.md`、`.agents/work-items/ACI-0302.json`、`.agents/work-items/validation-reports/ACI-0302-VR-030204.md`、`.agents/work-items/validation-reports/ACI-0302-VR-030204.json`、`AI-ONDUTY.md`、`AI-HANDOFF.md`。
+- **实际检查：** 工作区 `check-handoffs` 为 `HANDOFF_CONTINUITY=PASS`、`tasks=175`；`check-work-items` PASS。提交后用干净 worktree 再跑交接检查。
+- **数据归属/权限/审计/临床安全：** 只改治理索引和交接。未访问真实患者数据，未写临床或经营事实，未 push，未部署。
+- **阻塞或剩余风险：** 维度 2 到 5 仍是 `NOT_RUN`。新条件仍未在云机重放。实施者不验收。
+- **下一步明确动作：** 非 cursor@host 在干净目录复核新提交。父提交是 `d8f2eaefb3e7f7a2508f31d112640c1ce1041eb0`。
+- **建议使用的技能：** `handoff`；复核使用 `docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md`。
+
+## [cursor@host] ACI-0302 交接索引补交落地
+
+- **更新时间与状态：** 2026-10-02 15:40 +08:00；工单维持 `AWAITING_VALIDATION`。`GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY` 未解除。本次不是 G3 通过。15:28 那条只改了工作区，提交仍停在 `d8f2eaef`。
+- **任务目标：** 把已修改的 `.agents/work-items/handoffs/HANDOFF-INDEX.md` 真正收入新提交。
+- **完成结果：** 索引包含 ACI-0302，状态为 `AWAITING_VALIDATION`。工单引用指向 VR-030204，原始字节哈希一致。维度 1 谓词没有改。没有重跑云机。
+- **变更文件：** `.agents/work-items/handoffs/HANDOFF-INDEX.md`、`.agents/work-items/handoffs/ACI-0302.md`、`.agents/work-items/ACI-0302.json`、`.agents/work-items/validation-reports/ACI-0302-VR-030204.md`、`.agents/work-items/validation-reports/ACI-0302-VR-030204.json`、`AI-ONDUTY.md`、`AI-HANDOFF.md`。
+- **实际检查：** 工作区 `check-handoffs` 为 `HANDOFF_CONTINUITY=PASS`、`tasks=175`；`check-work-items` PASS。提交后用干净 worktree 再跑交接检查。
+- **数据归属/权限/审计/临床安全：** 只改治理索引和交接。未访问真实患者数据，未写临床或经营事实，未 push，未部署。
+- **阻塞或剩余风险：** 维度 2 到 5 仍是 `NOT_RUN`。新条件仍未在云机重放。实施者不验收。
+- **下一步明确动作：** 非 cursor@host 在干净目录复核新提交。父提交是 `d8f2eaefb3e7f7a2508f31d112640c1ce1041eb0`。
+- **建议使用的技能：** `handoff`；复核使用 `docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md`。

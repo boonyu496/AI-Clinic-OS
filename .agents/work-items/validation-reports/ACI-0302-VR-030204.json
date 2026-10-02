@@ -1,0 +1,97 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-030204",
+  "work_item_id": "ACI-0302",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "d8f2eaefb3e7f7a2508f31d112640c1ce1041eb0",
+  "commands": [
+    "git rev-parse HEAD; git log -1 --pretty=format:%P; git diff --check Parent..HEAD",
+    "node --test output/playwright/dimension1-success.test.cjs",
+    "node test-adversarial-probe.cjs (6 adversarial negative probes)",
+    "node --check output/playwright/simulate-patient-liu-jun.cjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-handoffs.mjs"
+  ],
+  "results": [
+    {
+      "command": "git rev-parse HEAD and parent diff check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030204.md",
+        "integrity_sha256": "ffcb4fa19e059cbec7efc7f8031b4c23cd03a1169d02b138a3d3e94b0d4cd787"
+      }
+    },
+    {
+      "command": "Dimension 1 success predicates unit test (8/8)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030204.md",
+        "integrity_sha256": "ffcb4fa19e059cbec7efc7f8031b4c23cd03a1169d02b138a3d3e94b0d4cd787"
+      }
+    },
+    {
+      "command": "Independent adversarial probes (6/6 fail-closed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030204.md",
+        "integrity_sha256": "ffcb4fa19e059cbec7efc7f8031b4c23cd03a1169d02b138a3d3e94b0d4cd787"
+      }
+    },
+    {
+      "command": "simulate-patient-liu-jun.cjs syntax and credentials check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030204.md",
+        "integrity_sha256": "ffcb4fa19e059cbec7efc7f8031b4c23cd03a1169d02b138a3d3e94b0d4cd787"
+      }
+    },
+    {
+      "command": "check-governance.mjs, check-work-items.mjs, check-sensitive-logs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030204.md",
+        "integrity_sha256": "ffcb4fa19e059cbec7efc7f8031b4c23cd03a1169d02b138a3d3e94b0d4cd787"
+      }
+    },
+    {
+      "command": "check-handoffs.mjs in clean isolated worktree",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030204.md",
+        "integrity_sha256": "ffcb4fa19e059cbec7efc7f8031b4c23cd03a1169d02b138a3d3e94b0d4cd787"
+      }
+    }
+  ],
+  "coverage": [
+    "Tightened predicates for prescription, safety, stock, and encounter completion verified via unit tests and 6 adversarial probe scenarios.",
+    "simulate-patient-liu-jun.cjs syntax verified; environment variables verified for credentials.",
+    "Candidate SHA d8f2eaefb3e7f7a2508f31d112640c1ce1041eb0 verified against parent 448832a642e1a525ec05d127fc2e6e2ce490fef9 in clean worktree.",
+    "Governance check failure identified: HANDOFF-INDEX.md missing from candidate commit."
+  ],
+  "unverified_items": [
+    "Clean worktree fails check-handoffs.mjs because HANDOFF-INDEX.md was omitted from candidate commit.",
+    "End-to-end rehearsal was not re-executed on cloud VM; real cloud screenshots/receipts not re-generated.",
+    "Section 4 dimensions 2 through 5 remain NOT_RUN.",
+    "GO_LIVE_WITHHELD and GL-OBS-5DAY remain strictly in effect.",
+    "Sections 13.1 and 13.2 human signatures are forbidden and unexecuted."
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030204.md",
+      "integrity_sha256": "ffcb4fa19e059cbec7efc7f8031b4c23cd03a1169d02b138a3d3e94b0d4cd787"
+    }
+  ],
+  "integrity_sha256": "1a88505e8ba34a4d9a30e58b7f6c4eaac7f7188d8d2ad38428913fe407ed2d00"
+}
