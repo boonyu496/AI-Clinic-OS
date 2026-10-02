@@ -200,4 +200,31 @@ describe("VisiblePrescriptionDraftTable", () => {
       screen.queryByRole("button", { name: "删除" }),
     ).not.toBeInTheDocument();
   });
+
+  it("renders formal signed banner and status without draft copy when status is SIGNED", async () => {
+    const fetchMock = vi.fn(async () =>
+      jsonResponse({
+        data: {
+          prescription: draft(
+            [line("signed-drug", "对乙酰氨基酚片")],
+            "2026-09-17T12:00:00.000Z",
+            { status: "SIGNED" },
+          ),
+        },
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    render(
+      <VisiblePrescriptionDraftTable
+        encounterId="encounter-7"
+        reloadToken={0}
+      />,
+    );
+    await screen.findByText("对乙酰氨基酚片");
+    expect(screen.getByText(/已签署正式处方 \(SIGNED\)/)).toBeInTheDocument();
+    expect(screen.getByText("已签署 (SIGNED)")).toBeInTheDocument();
+    expect(screen.getByText("待收费核算")).toBeInTheDocument();
+    expect(screen.queryByText(/处方草稿/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/非正式/)).not.toBeInTheDocument();
+  });
 });

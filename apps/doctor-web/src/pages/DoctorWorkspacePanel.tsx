@@ -1587,7 +1587,11 @@ export function DoctorWorkspacePanel({
                     </span>
                   ) : null}
                   <span className="v4-rx-count-pill">
-                    合计 {totalRxKinds} 种 · {visibleDraftCopy.amountUnknown}
+                    合计 {totalRxKinds} 种 ·{" "}
+                    {prescriptionWorkflowState === "signed" ||
+                    visibleDraft?.status === "SIGNED"
+                      ? "待收费核算"
+                      : visibleDraftCopy.amountUnknown}
                   </span>
                   <span className="v4-rx-badge visually-hidden">
                     当前接诊处方

@@ -82,13 +82,23 @@ export function VisiblePrescriptionDraftTable({
             gap: "8px",
           }}
         >
-          <strong style={{ fontSize: "14px" }}>✓ 已签署正式处方 (SIGNED)</strong>
+          <strong style={{ fontSize: "14px" }}>
+            ✓ 已签署正式处方 (SIGNED)
+          </strong>
           <span style={{ fontSize: "12px" }}>
             法定处方事实已生效 · 签署状态：SIGNED · 医师已完成显式签署确认
           </span>
         </div>
       ) : null}
-      <p role="note" className={draft?.status === "SIGNED" ? "v4-rx-signed-note" : undefined} style={draft?.status === "SIGNED" ? { color: "#047857", fontWeight: 600 } : undefined}>
+      <p
+        role="note"
+        className={draft?.status === "SIGNED" ? "v4-rx-signed-note" : undefined}
+        style={
+          draft?.status === "SIGNED"
+            ? { color: "#047857", fontWeight: 600 }
+            : undefined
+        }
+      >
         {draft?.status === "SIGNED"
           ? "✓ 已签署正式处方（SIGNED）。处方明细已作为法定事实生效，进入收费与发药核验。"
           : visibleDraftCopy.tableReadOnly}
@@ -144,11 +154,15 @@ export function VisiblePrescriptionDraftTable({
                   </strong>
                 </td>
                 <td className="v4-price-cell">
-                  {visibleDraftCopy.amountUnknown}
+                  {draft?.status === "SIGNED"
+                    ? "待收费核算"
+                    : visibleDraftCopy.amountUnknown}
                 </td>
                 <td>
                   {draft?.status === "SIGNED" ? (
-                    <strong style={{ color: "#166534" }}>已签署 (SIGNED)</strong>
+                    <strong style={{ color: "#166534" }}>
+                      已签署 (SIGNED)
+                    </strong>
                   ) : (
                     visibleDraftCopy.readOnlyStatus
                   )}

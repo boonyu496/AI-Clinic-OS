@@ -196,7 +196,10 @@ async function waitForPass(label, read, timeoutMs = 15000) {
     { stdio: "pipe", windowsHide: true },
   );
 
+  tunnel.stdout.on("data", (data) => console.log("[SSH_TUNNEL_OUT]", data.toString().trim()));
+  tunnel.stderr.on("data", (data) => console.error("[SSH_TUNNEL_ERR]", data.toString().trim()));
   tunnel.on("error", (err) => console.error("SSH Tunnel Error:", err));
+  tunnel.on("exit", (code, signal) => console.log(`[SSH_TUNNEL_EXIT] code=${code} signal=${signal}`));
 
   let browser;
   try {
@@ -344,6 +347,9 @@ async function waitForPass(label, read, timeoutMs = 15000) {
       .waitFor({ state: "visible", timeout: 25000 });
     console.log("LOGIN_SUCCESS: Reached Qualified Doctor Workspace.");
 
+    // Settle today board async initialization before opening Quick Visit dialog
+    await page.waitForTimeout(2500);
+
     console.log("\n=== Step 5: Direct Visit for a unique synthetic patient ===");
     const quickVisitBtn = page
       .getByRole("button", { name: /＋ 直接接诊/ })
@@ -373,9 +379,13 @@ async function waitForPass(label, read, timeoutMs = 15000) {
       .getByRole("button", { name: /搜索历史患者|搜索患者/ })
       .first();
     await searchBtn.click();
-    await page
-      .getByRole("region", { name: "患者搜索结果" })
-      .waitFor({ state: "visible", timeout: 15000 });
+    const region = page.getByRole("region", { name: "患者搜索结果" });
+    try {
+      await region.waitFor({ state: "visible", timeout: 8000 });
+    } catch {
+      await searchBtn.click().catch(() => {});
+      await region.waitFor({ state: "visible", timeout: 15000 });
+    }
 
     const matchedCandidate = page
       .locator("article.patient-candidate")
@@ -659,15 +669,15 @@ async function waitForPass(label, read, timeoutMs = 15000) {
     });
 
     console.log("\n=== Step 12: Billing & Payment (收费与结算) ===");
-    const toBillingBtn = page
-      .locator('button:has-text("前往收费与结算"), button:has-text("收费与发药"), button.visit-note__tab:has-text("收费")')
-      .first();
-    if (await toBillingBtn.isVisible({ timeout: 5000 }).catch(() => false)) {
-      await toBillingBtn.click();
+    const stepperBtn = page.locator('button.visit-stepper__button:has-text("收费与发药")').first();
+    if (await stepperBtn.isVisible({ timeout: 5000 }).catch(() => false)) {
+      await stepperBtn.click();
     } else {
       await page.evaluate(() => {
-        const btn = Array.from(document.querySelectorAll("button")).find(
-          (b) => b.textContent && (b.textContent.includes("前往收费") || b.textContent.includes("收费"))
+        const btn = Array.from(document.querySelectorAll("button.visit-stepper__button")).find(
+          (b) => b.textContent && b.textContent.includes("收费与发药")
+        ) || Array.from(document.querySelectorAll("button")).find(
+          (b) => b.textContent && b.textContent.includes("收费与发药")
         );
         if (btn) btn.click();
       });
