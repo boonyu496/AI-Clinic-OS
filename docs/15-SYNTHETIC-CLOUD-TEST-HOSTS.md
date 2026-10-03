@@ -1,6 +1,8 @@
 # 合成云测试主机清单（两台 2 核约 4G）
 
 状态：`DRAFT`。仅合成测试，**不是**生产、**不是** `PRODUCTION-READY`、**不是** `clinic.boonai.cn`。
+
+2026-10-03 ACI-0302 维度 3 返修快照：临床机 Nginx 的 80/443 仅监听回环与既定 Docker 网桥；已启用的 `clinic-os-firewall.service` 重放脚本更新为双栈先建链再切换，临床角色不放行公网 80/443。服务重复重启、活动规则与本地健康检查已有实施者回执，见 `infra/operations/aci-0302/README.md`；主机重启与维度 3 全套身份/隐私负例仍未独立验收。`GO_LIVE_WITHHELD`、`GL-OBS-5DAY` 保持。
 任何 AI 在云上登录、维护或部署前 MUST 先读本文，再读根目录 `AI-ONDUTY.md` 与 `AI-HANDOFF.md` 最后一条。
 
 所有者决定：前期用两台小机器拆开跑；效果好了再升到 4 核 8G 或合并。升配是搬家，不是改数据所有权。

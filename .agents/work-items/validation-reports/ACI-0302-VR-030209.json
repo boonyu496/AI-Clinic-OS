@@ -1,0 +1,83 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-030209",
+  "work_item_id": "ACI-0302",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "d31f4659fe9c50fd547f58cefb1662687eb9aa0e",
+  "commands": [
+    "git rev-parse HEAD; git show -s --format=%P; git status --porcelain=v1 -uno; git diff --name-only HEAD^ HEAD; git diff --check HEAD^ HEAD in clean detached worktree",
+    "node --check output/harden-dimension3.cjs; node infra/security/validate-deployment-security.mjs; governance four checks",
+    "Read-only SSH: ss -lnt; iptables/ip6tables -S; systemctl cat/status clinic-os-firewall.service; sha256sum nginx and saved rules; nginx -t",
+    "External curl with 3-second connect timeout to synthetic clinical host ports 80 and 443"
+  ],
+  "results": [
+    {
+      "command": "Exact-SHA isolated checkout and seven changed paths",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030209.md",
+        "integrity_sha256": "59d7ed1e2c9aa46edc51f597108a88ac56befa7b88e3b32c56914ceaafff93c0"
+      }
+    },
+    {
+      "command": "Current synthetic host listener, active firewall chains, nginx hash and syntax",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030209.md",
+        "integrity_sha256": "59d7ed1e2c9aa46edc51f597108a88ac56befa7b88e3b32c56914ceaafff93c0"
+      }
+    },
+    {
+      "command": "Enabled startup firewall service and installed replay script preserve 80/443 ACCEPT",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030209.md",
+        "integrity_sha256": "59d7ed1e2c9aa46edc51f597108a88ac56befa7b88e3b32c56914ceaafff93c0"
+      }
+    },
+    {
+      "command": "Allowed-path comparison and git diff --check",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030209.md",
+        "integrity_sha256": "59d7ed1e2c9aa46edc51f597108a88ac56befa7b88e3b32c56914ceaafff93c0"
+      }
+    },
+    {
+      "command": "Dimension 3 full identity/privacy negatives, reboot persistence and dimensions 2/4/5",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030209.md",
+        "integrity_sha256": "59d7ed1e2c9aa46edc51f597108a88ac56befa7b88e3b32c56914ceaafff93c0"
+      }
+    }
+  ],
+  "coverage": [
+    "Independent incremental review of d31f4659 against parent 722d353f9eaf01f85dcc14d7c86774e9ae93614a.",
+    "Current synthetic clinical host listener and active firewall state independently sampled read-only.",
+    "Startup firewall service, installed script and candidate evidence provenance statically cross-checked."
+  ],
+  "unverified_items": [
+    "No service or host restart performed; persistence failure is inferred from enabled unit and installed script, not induced live.",
+    "External curl returned HTTP 000 from this workstation; timeout alone does not identify the blocking layer.",
+    "Dimensions 2, 4 and 5 and full identity/privacy negatives remain NOT_RUN.",
+    "This is an incremental review; codex@host implemented an ancestor and does not validate the accumulated candidate."
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030209.md",
+      "integrity_sha256": "59d7ed1e2c9aa46edc51f597108a88ac56befa7b88e3b32c56914ceaafff93c0"
+    }
+  ],
+  "integrity_sha256": "7c3ebe65d57aacf6939024623d2f2f15bd3a243a8e380c698c5f980384b8d264"
+}

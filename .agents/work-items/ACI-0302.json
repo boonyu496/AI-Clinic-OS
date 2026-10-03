@@ -34,7 +34,12 @@
     "output/playwright/**",
     "output/playwright/dimension1-success.cjs",
     "output/playwright/dimension1-success.test.cjs",
-    "output/playwright/simulate-patient-liu-jun.cjs"
+    "output/playwright/simulate-patient-liu-jun.cjs",
+    "output/clinic-os-firewall.sh",
+    "infra/security/validate-deployment-security.mjs",
+    "docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md",
+    "output/clinic-os-loopback.conf",
+    "output/harden-dimension3.cjs"
   ],
   "forbidden_actions": [
     "禁止在代码、工单或测试中硬编码真实患者隐私信息（PHI）",
@@ -51,8 +56,8 @@
     "工单与治理合规：治理四检（check-governance、check-work-items、check-handoffs、check-sensitive-logs）100% PASS，遵循独立复核要求"
   ],
   "safe_default": "STOP_NO_WRITE",
-  "implementation_principal": "cursor@host",
-  "validation_principal": "antigravity@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "copilot@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0302.json",
@@ -67,8 +72,8 @@
     "integrity_sha256": "3bff584ad10474c02742fa64aac0f7e9c58fb9bbcaa555dc8f87e19e9939e4a1"
   },
   "validation_report_ref": {
-    "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030207.json",
-    "integrity_sha256": "2bf4042a92fc271b75a7fe1204aefd0d3f2717ae32c6b02f40a1253241acff35"
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030209.json",
+    "integrity_sha256": "5caa1af84a59542f26975e2e28286111d51dbce0ef5d3a398a1478490ce3c79a"
   },
-  "integrity_sha256": "e58cfbf69c4536626572bb137667bc4dea509a61c0e129d115be1588f65d0b62"
+  "integrity_sha256": "d2899e4787a4018e72e25e2694b0e90d70c6d60358c5a323ff997ce478f0b2df"
 }

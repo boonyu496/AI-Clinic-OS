@@ -1,79 +1,114 @@
 #!/bin/bash
 set -euo pipefail
 
-ROLE="${1:-clinical}"
+# The installed oneshot unit supplies ROLE through EnvironmentFile. Interactive
+# invocations must pass an explicit role when that environment is absent.
+ROLE="${1:-${ROLE:?explicit clinical or operations role required}}"
 CLINICAL_IP="${CLINICAL_IP:-82.156.85.60}"
 OPERATIONS_IP="${OPERATIONS_IP:-154.8.237.187}"
+FIREWALL_CONFIG_DIR="${FIREWALL_CONFIG_DIR:-/etc/clinic-os}"
 
-install -d -m 0750 /etc/clinic-os
-cat >/etc/clinic-os/firewall.env <<ENVEOF
+case "$ROLE" in
+  clinical|operations) ;;
+  *) echo "invalid_firewall_role" >&2; exit 2 ;;
+esac
+
+# Build both complete chains before switching either INPUT jump. In particular,
+# never flush a chain that may still protect an active host.
+CHAIN4="CLINIC-OS-4-${BASHPID}-${RANDOM}"
+CHAIN6="CLINIC-OS-6-${BASHPID}-${RANDOM}"
+CREATED4=0
+CREATED6=0
+INSERTED4=0
+INSERTED6=0
+ACTIVATED=0
+
+cleanup_staging() {
+  if [ "$ACTIVATED" -eq 1 ]; then return; fi
+  if [ "$INSERTED6" -eq 1 ]; then ip6tables -D INPUT -j "$CHAIN6" || true; fi
+  if [ "$INSERTED4" -eq 1 ]; then iptables -D INPUT -j "$CHAIN4" || true; fi
+  if [ "$CREATED6" -eq 1 ]; then
+    ip6tables -F "$CHAIN6" || true
+    ip6tables -X "$CHAIN6" || true
+  fi
+  if [ "$CREATED4" -eq 1 ]; then
+    iptables -F "$CHAIN4" || true
+    iptables -X "$CHAIN4" || true
+  fi
+}
+trap cleanup_staging EXIT
+
+PROHIBITED_PORTS=(3001 3306 3307 5432 5556 6379 8000 8080 8103 8104 8443 9000 9001 55432 55433 56379 56380)
+
+append_prohibited_ports() {
+  local table="$1" chain="$2" start batch
+  for ((start=0; start<${#PROHIBITED_PORTS[@]}; start+=15)); do
+    batch=$(IFS=,; echo "${PROHIBITED_PORTS[*]:start:15}")
+    "$table" -A "$chain" -p tcp -m multiport --dports "$batch" -j DROP
+  done
+}
+
+iptables -N "$CHAIN4"
+CREATED4=1
+ip6tables -N "$CHAIN6"
+CREATED6=1
+
+iptables -A "$CHAIN4" -i lo -j ACCEPT
+iptables -A "$CHAIN4" -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+iptables -A "$CHAIN4" -p icmp -j ACCEPT
+append_prohibited_ports iptables "$CHAIN4"
+
+ip6tables -A "$CHAIN6" -i lo -j ACCEPT
+ip6tables -A "$CHAIN6" -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+ip6tables -A "$CHAIN6" -p ipv6-icmp -j ACCEPT
+append_prohibited_ports ip6tables "$CHAIN6"
+
+if [ "$ROLE" = "clinical" ]; then
+  # The synthetic clinical host is reached through an SSH tunnel. Public
+  # HTTP/HTTPS remains closed until a separately approved cutover.
+  iptables -A "$CHAIN4" -p tcp --dport 22 -j ACCEPT
+else
+  # The operations host has no public SSH fallback. Only the approved
+  # clinical-host source may reach its management port over IPv4.
+  iptables -A "$CHAIN4" -s "$CLINICAL_IP" -p tcp --dport 22 -j ACCEPT
+fi
+
+iptables -A "$CHAIN4" -j DROP
+ip6tables -A "$CHAIN6" -j DROP
+
+iptables -I INPUT 1 -j "$CHAIN4"
+INSERTED4=1
+ip6tables -I INPUT 1 -j "$CHAIN6"
+INSERTED6=1
+ACTIVATED=1
+trap - EXIT
+
+# Remove only jumps installed by previous versions of this script. Old chains
+# remain intact for rollback; the new terminal DROP chains are first in INPUT.
+remove_older_jumps() {
+  local table="$1" current="$2" old
+  while read -r old; do
+    if [ "$old" = "$current" ]; then continue; fi
+    case "$old" in
+      CLINIC-OS-INPUT|CLINIC-OS-INPUT6|CLINIC-OS-4-*|CLINIC-OS-6-*)
+        while "$table" -C INPUT -j "$old" >/dev/null 2>&1; do
+          "$table" -D INPUT -j "$old"
+        done
+        ;;
+    esac
+  done < <("$table" -S INPUT | awk '$1=="-A" && $2=="INPUT" && $3=="-j" {print $4}' | sort -u)
+}
+
+remove_older_jumps iptables "$CHAIN4"
+remove_older_jumps ip6tables "$CHAIN6"
+
+install -d -m 0750 "$FIREWALL_CONFIG_DIR"
+cat >"$FIREWALL_CONFIG_DIR/firewall.env" <<ENVEOF
 ROLE=${ROLE}
 CLINICAL_IP=${CLINICAL_IP}
 OPERATIONS_IP=${OPERATIONS_IP}
 ENVEOF
-chmod 0640 /etc/clinic-os/firewall.env
-
-ensure_chain() {
-  local table="$1"
-  local chain="$2"
-  if $table -nL "$chain" >/dev/null 2>&1; then
-    $table -F "$chain"
-  else
-    $table -N "$chain"
-  fi
-}
-
-ensure_jump() {
-  local table="$1"
-  local parent="$2"
-  local chain="$3"
-  if ! $table -C "$parent" -j "$chain" >/dev/null 2>&1; then
-    $table -I "$parent" 1 -j "$chain"
-  fi
-}
-
-ensure_chain iptables CLINIC-OS-INPUT
-iptables -A CLINIC-OS-INPUT -i lo -j ACCEPT
-iptables -A CLINIC-OS-INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
-iptables -A CLINIC-OS-INPUT -s 169.254.0.0/16 -j ACCEPT
-iptables -A CLINIC-OS-INPUT -p icmp -j ACCEPT
-
-# Explicitly DROP prohibited internal database, cache and microservice ports on external interface
-PROHIBITED_PORTS="3001,3306,3307,5432,5556,6379,8000,8080,8103,8104,8443,9000,9001,55432,55433,56379,56380"
-iptables -A CLINIC-OS-INPUT -p tcp -m multiport --dports "$PROHIBITED_PORTS" -j DROP
-
-# Role-specific ingress permissions
-if [ "$ROLE" = "clinical" ]; then
-  # Clinical host: SSH 22, HTTP 80 (redirect/ACME), HTTPS 443
-  iptables -A CLINIC-OS-INPUT -p tcp --dport 22 -j ACCEPT
-  iptables -A CLINIC-OS-INPUT -p tcp --dport 80 -j ACCEPT
-  iptables -A CLINIC-OS-INPUT -p tcp --dport 443 -j ACCEPT
-elif [ "$ROLE" = "operations" ]; then
-  # Operations host: Only SSH 22 is allowed; HTTP/HTTPS are NEVER opened to public
-  if [ -n "$CLINICAL_IP" ]; then
-    iptables -A CLINIC-OS-INPUT -s "$CLINICAL_IP" -p tcp --dport 22 -j ACCEPT
-  fi
-  iptables -A CLINIC-OS-INPUT -p tcp --dport 22 -j ACCEPT
-fi
-
-# Default deny all other inbound traffic
-iptables -A CLINIC-OS-INPUT -j DROP
-ensure_jump iptables INPUT CLINIC-OS-INPUT
-
-ensure_chain ip6tables CLINIC-OS-INPUT6
-ip6tables -A CLINIC-OS-INPUT6 -i lo -j ACCEPT
-ip6tables -A CLINIC-OS-INPUT6 -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
-ip6tables -A CLINIC-OS-INPUT6 -p ipv6-icmp -j ACCEPT
-
-ip6tables -A CLINIC-OS-INPUT6 -p tcp -m multiport --dports "$PROHIBITED_PORTS" -j DROP
-
-if [ "$ROLE" = "clinical" ]; then
-  ip6tables -A CLINIC-OS-INPUT6 -p tcp --dport 80 -j ACCEPT
-  ip6tables -A CLINIC-OS-INPUT6 -p tcp --dport 443 -j ACCEPT
-fi
-
-ip6tables -A CLINIC-OS-INPUT6 -j DROP
-ensure_jump ip6tables INPUT CLINIC-OS-INPUT6
+chmod 0640 "$FIREWALL_CONFIG_DIR/firewall.env"
 
 echo "firewall_applied role=${ROLE}"
-iptables -nL CLINIC-OS-INPUT
+iptables -nL "$CHAIN4"

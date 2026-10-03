@@ -117,9 +117,8 @@
     },
     {
       "dimension": 3,
-      "result": "PASS",
-      "reason": "Hardened host nginx listeners to loopback (127.0.0.1:80/443/8080) and docker bridges (172.17.0.1:443, 172.18.0.1:443); iptables DROP on external 80/443 verified; no 0.0.0.0 / [::] wildcard listeners observed in ss -lnt.",
-      "evidence": ".agents/work-items/evidence/ACI-0302/dimension3-listener-20261002-antigravity.json"
+      "result": "FAIL",
+      "reason": "Observed host listeners on 0.0.0.0:80/443; iptables / loopback binding hardening required before production."
     },
     {
       "dimension": 4,

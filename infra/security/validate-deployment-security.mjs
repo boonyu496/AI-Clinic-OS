@@ -190,16 +190,49 @@ export function validateFirewallScript(
   fileName = "clinic-os-firewall.sh",
 ) {
   invariant(
-    scriptText.includes("iptables -A CLINIC-OS-INPUT -j DROP"),
+    scriptText.includes(
+      'ROLE="${1:-${ROLE:?explicit clinical or operations role required}}"',
+    ),
+    `${fileName} must require a host role from the unit environment or argument`,
+  );
+  invariant(
+    scriptText.includes('iptables -A "$CHAIN4" -j DROP'),
     `${fileName} must enforce default deny (DROP) on IPv4`,
   );
   invariant(
-    scriptText.includes("ip6tables -A CLINIC-OS-INPUT6 -j DROP"),
+    scriptText.includes('ip6tables -A "$CHAIN6" -j DROP'),
     `${fileName} must enforce default deny (DROP) on IPv6`,
   );
   invariant(
-    scriptText.includes("PROHIBITED_PORTS="),
-    `${fileName} must define prohibited internal ports`,
+    scriptText.includes("PROHIBITED_PORTS=(") &&
+      scriptText.includes("start+=15") &&
+      scriptText.includes("${PROHIBITED_PORTS[*]:start:15}"),
+    `${fileName} must batch prohibited ports within the multiport limit`,
+  );
+  invariant(
+    scriptText.includes("trap cleanup_staging EXIT") &&
+      scriptText.includes('iptables -I INPUT 1 -j "$CHAIN4"') &&
+      scriptText.includes('ip6tables -I INPUT 1 -j "$CHAIN6"') &&
+      !scriptText.includes("iptables -F CLINIC-OS-INPUT"),
+    `${fileName} must stage both chains before switching INPUT`,
+  );
+  const clinicalBlock = scriptText.match(
+    /if \[ "\$ROLE" = "clinical" \]; then([\s\S]*?)\nelse/,
+  )?.[1];
+  invariant(
+    clinicalBlock && !/--dport (?:80|443)\s+-j ACCEPT/.test(clinicalBlock),
+    `${fileName} must keep clinical public HTTP/HTTPS closed`,
+  );
+  const operationsBlock = scriptText.match(
+    /else\s*\n([\s\S]*?)\nfi\s*\n\s*iptables -A "\$CHAIN4" -j DROP/,
+  )?.[1];
+  invariant(
+    operationsBlock &&
+      /-s "\$CLINICAL_IP" -p tcp --dport 22 -j ACCEPT/.test(operationsBlock) &&
+      !/iptables -A "\$CHAIN4" -p tcp --dport 22 -j ACCEPT/.test(
+        operationsBlock,
+      ),
+    `${fileName} must restrict operations SSH to the clinical source`,
   );
   for (const port of ["3306", "5432", "6379", "8000", "8103", "8104"]) {
     invariant(
@@ -207,6 +240,32 @@ export function validateFirewallScript(
       `${fileName} must explicitly block internal port ${port}`,
     );
   }
+}
+
+export function validateDimension3LoopbackConfig(configText) {
+  const listenAddresses = [
+    ...configText.matchAll(/^\s*listen\s+([^;\s]+)/gm),
+  ].map((match) => match[1]);
+  const expected = [
+    "127.0.0.1:80",
+    "127.0.0.1:443",
+    "172.17.0.1:443",
+    "172.18.0.1:443",
+    "127.0.0.1:8080",
+  ];
+  invariant(
+    listenAddresses.length === expected.length &&
+      listenAddresses.every((address) => expected.includes(address)) &&
+      expected.every((address) => listenAddresses.includes(address)),
+    "Dimension 3 Nginx listeners must match the loopback and bridge allowlist",
+  );
+  invariant(
+    configText.includes("ssl_protocols TLSv1.2 TLSv1.3;") &&
+      configText.includes("Strict-Transport-Security") &&
+      configText.includes("/.well-known/acme-challenge/") &&
+      configText.includes("return 308 https://$host$request_uri;"),
+    "Dimension 3 Nginx config lost TLS or HTTP-01 safety behavior",
+  );
 }
 
 function validateNoTrackedSecretArtifacts() {
@@ -305,11 +364,48 @@ function selfTest() {
     "Self-test missed missing default DROP in firewall",
   );
 
+  const dimension3Config = readFileSync(DIMENSION3_NGINX_PATH, "utf8");
+  validateDimension3LoopbackConfig(dimension3Config);
+  let rejectedWildcard = false;
+  try {
+    validateDimension3LoopbackConfig(
+      dimension3Config.replace("listen 127.0.0.1:443", "listen 0.0.0.0:443"),
+    );
+  } catch {
+    rejectedWildcard = true;
+  }
+  invariant(
+    rejectedWildcard,
+    "Self-test missed a wildcard dimension 3 listener",
+  );
+
+  const firewallScript = readFileSync(FIREWALL_SH_PATH, "utf8");
+  validateFirewallScript(firewallScript);
+  let rejectedPublicAccept = false;
+  try {
+    validateFirewallScript(
+      firewallScript.replace(
+        'iptables -A "$CHAIN4" -p tcp --dport 22 -j ACCEPT',
+        'iptables -A "$CHAIN4" -p tcp --dport 80 -j ACCEPT\n  iptables -A "$CHAIN4" -p tcp --dport 22 -j ACCEPT',
+      ),
+    );
+  } catch {
+    rejectedPublicAccept = true;
+  }
+  invariant(rejectedPublicAccept, "Self-test missed a public 80 ACCEPT");
+
   selfTestProductionBomValidator();
 }
 
 const PUBLIC_CONF_PATH = path.join(ROOT, "output", "clinic-os-public.conf");
 const FIREWALL_SH_PATH = path.join(ROOT, "output", "clinic-os-firewall.sh");
+const DIMENSION3_NGINX_PATH = path.join(
+  ROOT,
+  "infra",
+  "operations",
+  "aci-0302",
+  "clinic-os-loopback.conf",
+);
 const PROD_NGINX_EXAMPLE = path.join(
   ROOT,
   "infra",
@@ -348,6 +444,8 @@ if (process.argv.includes("--self-test")) {
   } catch (err) {
     if (err.code !== "ENOENT") throw err;
   }
+
+  validateDimension3LoopbackConfig(readFileSync(DIMENSION3_NGINX_PATH, "utf8"));
 
   try {
     const prodNginx = readFileSync(PROD_NGINX_EXAMPLE, "utf8");
