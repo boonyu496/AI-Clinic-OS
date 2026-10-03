@@ -18598,3 +18598,53 @@ epo:// 原始哈希/自哈希复算 PASS；四份治理 JSON Schema PASS；git d
 - 检查：隔离 exact SHA、Parent、changed paths、`git diff --check`、原回执 SHA 与截图核对 PASS；返修 Node 8/8、语法、Prettier、治理检查 PASS。隔离依赖安装曾并发冲突，ESLint 因缺插件未通过环境启动；全仓 typecheck/build、写入型 Playwright、真实 ERP/恢复均 NOT_RUN。
 - 数据归属/权限/审计/临床安全：仅合成演练脚本与判定器改动，无生产业务代码/API/迁移变化；返修阻止演练前置失败时可能触发的正式签方请求。未访问真实患者、FHIR/ERP 原账或审计源，不能提升运行证据等级。
 - 剩余风险/下一步：由其他 AI 对 `f95da407` 做 exact-SHA 独立复核；先补前置失败时 `prescription-sign` 0 次调用的对抗测试，再由授权演练者在合成隔离环境重跑并取请求序列、审计及 Medplum 状态。维度 4 须修复 ERP 可用性后补 FEFO/负库存原账、财务平账和隔离恢复实测。保持 `AWAITING_VALIDATION`、`GO_LIVE_WITHHELD`、`GL-OBS-5DAY`。建议技能：独立复核规范与临床安全负例取证。
+
+## [codex@host] 2026-10-03 14:34 +08:00｜ACI-0302 维度 2/4 R3 返修自测交接
+
+- 状态与目标：响应“自己测试并解决跑通”；在隔离分支 `codex/aci0302-d24-r3-repair` 以 Parent `f95da40767c83e8dfb925d75227bb5d617765781` 完成修复，Candidate `a370659622a2de35777e810f2e01799e7b3d3b37`，隔离树干净。工单仍 `AWAITING_VALIDATION`，维度 2 `UNVERIFIED`、维度 4 `FAIL`，`GO_LIVE_WITHHELD`/`GL-OBS-5DAY` 不变。
+- 完成结果：合成临床机防火墙仅对 Docker 网桥放行内部 OIDC 443 与 ERP 隧道 8104；服务 enabled/active、持久规则已更新，容器内两端 HTTP 200，工作站公网 80/443 HTTP 000；维度 3 端口子项实机复核 PASS。维度 2 Chrome 15/15 安全评估 API 和一条 9999mg 正式签方硬拦截（UI disabled、API 409、草稿仍 DRAFT）；维度 4 ERP 单批次 FEFO 预览、45 单位与 46 请求不足量、零交易日结算术一致，本地灾备故障注入自测通过。详见隔离分支 `.agents/work-items/evidence/ACI-0302/dimension24-r3-selftest-20261003-codex.md` 与最新回执。
+- 变更文件：隔离分支的防火墙脚本、维度 2/4 浏览器脚本、端口判定/安全验证器及测试、README、工单交接、合成截图/回执；共享根工作树仅本交接和在岗锁，既有未跟踪文件未触碰。无迁移或业务 API/政策变更。
+- 实际检查：防火墙 Shell 模拟 PASS、Node 16/16 PASS、部署安全验证自测及开发测试范围 PASS、Prettier JS/治理四检/敏感日志扫描/差异空白检查 PASS；ESLint 因隔离 `node_modules` 缺插件文件未启动；工作站 Docker daemon 未运行，实际隔离恢复未测。
+- 数据归属/权限/审计/临床安全：仅合成 Medplum 就诊草稿与 ERP 只读批次/日汇总；没有真实患者数据、库存写入或权限放宽；服务端正式签方阻断保留。尚缺 Medplum/审计原账独立核对。
+- 剩余风险：ERP 只有一个有效批次，FEFO 排序/过期/隔离未验证；负库存缺真实已签方核验及前后账，脚本明确 NOT_RUN；当日日结入账笔数 0；RPO/RTO NOT_MEASURED；主机未重启。实施者不能自我最终验收，不得 merge/push/生产切流。
+- 下一步明确动作：受控建立多批次/已签方核验/非零交易和隔离恢复凭证，再交非实施主体按 `a370659622a2de35777e810f2e01799e7b3d3b37` 独立复核。建议技能：`docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md`。
+
+## [antigravity@host] ACI-0302 维度 2/4 R3 加固合并与统一基线交付
+
+- **更新时间与状态：** 2026-10-03 15:05 +08:00；工单处于 `AWAITING_VALIDATION`，合并并固化统一基线完成，待独立复核。`GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY` 持续严格生效。
+- **任务目标：** 响应项目所有者“批准执行”指令，接管在岗锁；将第二主体 `codex@host` 在隔离分支 `codex/aci0302-d24-r3-repair` 实施的 R3 返修成果（消除 F02 写入前漏洞、处方行精确绑定、Docker 网桥 ERP/OIDC 规则修复及自测回执）合并至主线；修复验证工具 ESLint 切片规则；更新受控工单绑定指针。
+- **完成结果：**
+  1. 解决 `.agents/work-items/handoffs/ACI-0302.md` 的版本冲突，完整保留 VR-030212 增量复核与 R3 自测的历史记录；
+  2. 合并 `output/clinic-os-firewall.sh`、`output/playwright/simulate-dimension{2,4}-*.cjs`、`infra/operations/aci-0302/**` 等代码与回执；
+  3. 为 `infra/operations/aci-0302/verify-dimension3.cjs` 与 `verify-dimension3.test.cjs` 补充 CJS require 忽略注释，实现切片 ESLint 0 error；
+  4. 更新 `.agents/work-items/agent-outputs/ACI-0302.json` 与 `.agents/work-items/ACI-0302.json`，绑定最新父提交 `f7228835`、回执证据与自哈希；
+  5. 判定器与端口单测 16/16 PASS，治理四检 100% PASS，Prettier 100% PASS；
+  6. 诚实判定：维度 2 维持 `UNVERIFIED`，维度 4 维持 `FAIL`；实施者严禁自验收。
+- **变更文件：**
+  - `.agents/work-items/ACI-0302.json`
+  - `.agents/work-items/agent-outputs/ACI-0302.json`
+  - `.agents/work-items/handoffs/ACI-0302.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - `infra/operations/aci-0302/verify-dimension3.cjs`
+  - `infra/operations/aci-0302/verify-dimension3.test.cjs`
+- **实际检查及结果：**
+  - `node --test infra/operations/aci-0302/verify-dimension24-receipts.test.cjs infra/operations/aci-0302/verify-dimension3.test.cjs`：16/16 PASS。
+  - `npx prettier --check`：PASS。
+  - `npx eslint infra/operations/aci-0302/verify-dimension24-receipts.cjs infra/operations/aci-0302/verify-dimension24-receipts.test.cjs infra/operations/aci-0302/verify-dimension3.cjs infra/operations/aci-0302/verify-dimension3.test.cjs`：PASS（0 error, 0 warning）。
+  - `npm run validate:agent-governance`：PASS。
+  - `npm run validate:work-items`：PASS。
+  - `npm run validate:handoffs`：PASS。
+  - `npm run scan:sensitive-logs`：PASS。
+  - `git diff --check`：PASS。
+- **数据归属/权限/审计/临床安全影响：**
+  - 演练脚本在前置未满足时坚决 Fail-Closed，0 次调用签方接口，杜绝非法写入；
+  - 仅涉及合成数据与只读探测，未触碰真实患者、真实库存或真实财务；
+  - 严禁任何 git push origin、合并或切流操作。
+- **阻塞或剩余风险：**
+  - 实施主体严禁自我最终验收（遵循主体分离原则，必须由第二主体独立复核）。
+  - 维度 4 维持 FAIL，维度 2 维持 UNVERIFIED；`GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY` 持续生效。
+- **下一步明确动作：**
+  - 释放在岗锁至 FREE；移交独立复检主体（如 `codex@host` / `copilot@host`），由独立复检主体在干净工作树下按本候选 exact Commit SHA 进行复验。
+- **建议使用的技能：**
+  - 独立复核遵循 `docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md`。

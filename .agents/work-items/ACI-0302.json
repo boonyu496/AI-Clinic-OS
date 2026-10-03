@@ -69,12 +69,12 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0302.json",
-    "integrity_sha256": "0c5d8e8779b9cc6aaf97528f6bc70595e7e39f7e3078d1fe71e782a55212dbe0",
-    "note": "antigravity@host R2 repair output addressing VR-030211 F01-F04"
+    "integrity_sha256": "1af3e4c72f180ec97c3cc596f561f22899e398630633b48cc33a1eb63a1f028c",
+    "note": "antigravity@host consolidated baseline incorporating R3 repairs and honest receipts"
   },
   "validation_report_ref": {
     "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030211.json",
     "integrity_sha256": "a4ba0e253199e67d2abdceb0381efb43124f2d75b1510dc17038eb1dc5cc3631"
   },
-  "integrity_sha256": "51faa8cd675f2d7c28d2f4a1cfc9054a0796b45e91393feadf8d4e0bfb9b94d7"
+  "integrity_sha256": "f9755485060d9f9896849935132b937274db7309059751c420afc6c5db439202"
 }
