@@ -57,3 +57,30 @@ test("HTTP 200 and self-reported booleans cannot hide an unbalanced board", () =
     "FAIL",
   );
 });
+
+test("repaired dimension 2 receipt retains API PASS, formal sign blocked, and overall UNVERIFIED", () => {
+  const receipt = original("dimension2-safety-negative-20261003033524.json");
+  const decision = reviewDimension2Receipt(receipt);
+  assert.equal(decision.safety_evaluate_subresult, "PASS");
+  assert.equal(decision.dimension2_result, "UNVERIFIED");
+  assert.equal(decision.all_negative_scenarios_strictly_blocked, false);
+  assert.equal(receipt.formal_sign_blocked, true);
+  assert.equal(receipt.formal_sign_blocked_scenario.sign_hard_blocked, true);
+  assert.equal(receipt.formal_sign_blocked_scenario.draft_status_preserved, true);
+});
+
+test("repaired dimension 4 receipt honestly records FAIL with live ERP 503, schema 404, unbalanced board and unmeasured RPO/RTO", () => {
+  const receipt = original("dimension4-ops-reconcile-20261003033949.json");
+  const decision = reviewDimension4Receipt(receipt);
+  assert.deepEqual(decision.scenario_statuses, {
+    "S4-01": "FAIL",
+    "S4-02": "FAIL",
+    "S4-03": "FAIL",
+    "S4-04": "UNVERIFIED",
+  });
+  assert.equal(decision.dimension4_result, "FAIL");
+  assert.equal(decision.fefo_expiry_enforced, false);
+  assert.equal(decision.negative_stock_forbidden_strictly, false);
+  assert.equal(decision.reconciliation_and_decimal_precision_verified, false);
+  assert.equal(decision.recovery_rpo_rto_and_corrupted_backup_rejected, false);
+});

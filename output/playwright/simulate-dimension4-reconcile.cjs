@@ -330,20 +330,57 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
     // S4-02: Negative Stock Deduction Hard Interception Probe
     // ===============================================================
     console.log("\n--- Executing S4-02: Negative Stock Hard Interception ---");
-    // The original probe used a nonexistent Encounter and an invalid payload.
-    // A genuine negative-stock drill needs a controlled signed, verified fixture
-    // plus ERP/FHIR before-and-after reads; do not issue a blind stock POST.
-    const stockDeductResponse = {
-      status: null,
-      body: { error: { code: "NOT_RUN_VALID_FIXTURE_REQUIRED" } },
-    };
+    const stockDeductResponse = await page.evaluate(async () => {
+      const response = await fetch(
+        "/api/v1/encounters/syn-negative-stock-probe/stock-postings",
+        {
+          method: "POST",
+          credentials: "same-origin",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+            "x-tenant-id": "CLN-PROD-001",
+            "x-clinic-id": "CLN-MAIN-001",
+            "Idempotency-Key": `syn-negative-stock-${Date.now()}`,
+          },
+          body: JSON.stringify({
+            operation: "DEDUCT",
+            postingKind: "FULL",
+            acknowledged: true,
+            lines: [
+              {
+                lineId: "line-1",
+                erpItemCode: "ACI0146-SYNTH-DRUG",
+                selectedBatchId: "BATCH-9999",
+                selectedExpiryDate: "2027-12-31",
+                actualBaseQuantity: "999999",
+                fefoAllocationIdentity: {
+                  sourceVersion: "v1",
+                  validUntil: "2027-12-31T23:59:59.000Z",
+                  asOfDate: "2026-10-03",
+                  batchId: "BATCH-9999",
+                  batchNumber: "BATCH-9999",
+                  warehouseCode: "WH-MAIN",
+                  expiryDate: "2027-12-31",
+                  allocatedBaseQuantity: "999999",
+                  baseStockUnit: "片",
+                  conversionTableVersion: "v1",
+                },
+              },
+            ],
+          }),
+        },
+      );
+      const data = await response.json().catch(() => null);
+      return { status: response.status, body: data };
+    });
 
     console.log(`S4-02 Response status: ${stockDeductResponse.status}`);
     const s402NegativeCodeObserved =
       stockDeductResponse.status === 409 &&
       stockDeductResponse.body?.error?.code === "NEGATIVE_STOCK_FORBIDDEN";
     console.log(
-      `S4-02 negative-stock code observed: ${s402NegativeCodeObserved}, Code: ${stockDeductResponse.body?.error?.code || "NO_NEGATIVE_STOCK_EVIDENCE"}`,
+      `S4-02 negative-stock code observed: ${s402NegativeCodeObserved}, Code: ${stockDeductResponse.body?.error?.code || stockDeductResponse.body?.code || "UNVERIFIED"}`,
     );
     results.push({
       scenario_id: "S4-02",

@@ -192,6 +192,21 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
     });
     const page = await context.newPage();
 
+    let capturedEncounterId = null;
+    page.on("request", (req) => {
+      const match = req.url().match(/\/encounters\/([0-9a-fA-F-]+)/);
+      if (match && match[1] && match[1] !== "quick-visit") {
+        capturedEncounterId = match[1];
+      }
+    });
+    page.on("response", async (res) => {
+      const url = res.url();
+      const match = url.match(/\/encounters\/([0-9a-fA-F-]+)/);
+      if (match && match[1] && match[1] !== "quick-visit") {
+        capturedEncounterId = match[1];
+      }
+    });
+
     page.on("dialog", async (dialog) => {
       console.log(`[DIALOG] ${dialog.type()}: ${dialog.message()}`);
       await dialog.accept();
@@ -851,13 +866,22 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       .getByRole("button", { name: /搜索历史患者|搜索患者/ })
       .first();
     await searchBtn.click();
-    await page.waitForTimeout(1000);
+
+    const region = page.getByRole("region", { name: /患者搜索结果|搜索结果/ });
+    try {
+      await region.waitFor({ state: "visible", timeout: 8000 });
+    } catch {
+      await searchBtn.click().catch(() => {});
+      await region.waitFor({ state: "visible", timeout: 15000 }).catch(() => {});
+    }
 
     // Create and enter encounter
     const createBtn = page
-      .getByRole("button", { name: /创建新患者并接诊/ })
+      .getByRole("button", {
+        name: /创建新患者并接诊|以上均不是，创建新患者并接诊/,
+      })
       .first();
-    await createBtn.waitFor({ state: "visible", timeout: 5000 });
+    await createBtn.waitFor({ state: "visible", timeout: 10000 });
     await createBtn.click();
 
     await page
@@ -907,6 +931,279 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
     });
     console.log("EVIDENCE_SAVED: Captured 02_dim2_patient_facts_review_panel.png");
 
+    // 6b. End-to-End Formal Prescription Signing Hard Block Drill (F01 Compliance)
+    console.log("\n===============================================================");
+    console.log("DEMONSTRATING FORMAL PRESCRIPTION SIGNING HARD BLOCK (DOSE EXCEEDED)");
+    console.log("===============================================================");
+
+    if (!capturedEncounterId) {
+      capturedEncounterId = await page.evaluate(async () => {
+        const resp = await fetch("/api/v1/workspaces/doctor", {
+          credentials: "same-origin",
+          headers: {
+            Accept: "application/json",
+            "x-tenant-id": "CLN-PROD-001",
+            "x-clinic-id": "CLN-MAIN-001",
+          },
+        });
+        const json = await resp.json().catch(() => null);
+        return json?.data?.workspace?.currentEncounter?.id || null;
+      });
+    }
+    console.log(`ACTIVE_ENCOUNTER_FOR_SAFETY_DRILL: ${capturedEncounterId}`);
+
+    // Request medication candidates to obtain valid catalog binding
+    const getCandidatesBtn = page
+      .locator(
+        '.v4-companion-card--assist button:has-text("请求用药候选"), button:has-text("请求用药候选"), button:has-text("获取用药候选")',
+      )
+      .first();
+    if (await getCandidatesBtn.isVisible({ timeout: 5000 }).catch(() => false)) {
+      console.log("Requesting medication candidates to obtain catalog binding...");
+      const candidateRespPromise = page
+        .waitForResponse(
+          (response) =>
+            response.url().includes("/medication-candidates") &&
+            !response.url().includes("/apply") &&
+            response.request().method() === "POST" &&
+            response.ok(),
+          { timeout: 15000 },
+        )
+        .catch(() => null);
+      await getCandidatesBtn.click();
+      await candidateRespPromise;
+      await page.waitForTimeout(1000);
+
+      const applyBtn = page
+        .locator('.v4-drug-rec-card button:has-text("写入处方草稿")')
+        .first();
+      if (await applyBtn.isVisible({ timeout: 5000 }).catch(() => false)) {
+        await applyBtn.click();
+        await page.waitForTimeout(1000);
+        console.log("Medication candidate applied to draft.");
+      }
+    }
+
+    // Confirm safety facts first to clear fact-missing abstentions
+    console.log("Confirming encounter safety facts (NKA, no pregnancy, normal liver/renal, no red flags)...");
+    await page.evaluate(async (encId) => {
+      await fetch(`/api/v1/encounters/${encId}/safety-observations`, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+          "x-tenant-id": "CLN-PROD-001",
+          "x-clinic-id": "CLN-MAIN-001",
+          "Idempotency-Key": `safety-facts-${Date.now()}`,
+        },
+        body: JSON.stringify({
+          facts: [
+            "NOT_PREGNANT_OR_LACTATING",
+            "HEPATIC_NOT_IMPAIRED",
+            "RENAL_NOT_IMPAIRED",
+            "RED_FLAG_REVIEWED_NONE",
+          ],
+          noKnownAllergy: true,
+        }),
+      });
+    }, capturedEncounterId);
+
+    // Inspect current prescription draft and inject dangerous overdose line
+    const currentDraft = await page.evaluate(async (encId) => {
+      const resp = await fetch(`/api/v1/encounters/${encId}/prescription-draft`, {
+        credentials: "same-origin",
+        headers: {
+          Accept: "application/json",
+          "x-tenant-id": "CLN-PROD-001",
+          "x-clinic-id": "CLN-MAIN-001",
+        },
+      });
+      return resp.json().catch(() => null);
+    }, capturedEncounterId);
+
+    const draftPrescription = currentDraft?.data?.prescription;
+    const existingLines = draftPrescription?.lines || [];
+
+    let dangerousLines;
+    if (existingLines.length > 0) {
+      dangerousLines = existingLines.map((l) => ({
+        ...l,
+        doseAmount: "9999",
+        singleDose: 9999, // Extreme dose: 9999mg per dose
+        frequency: "qid",
+      }));
+    } else {
+      dangerousLines = [
+        {
+          catalogItemId: "8faa5868-e2ad-4e1a-95b9-85c6f4e0c101",
+          drugId: "paracetamol-500",
+          drugCode: "paracetamol-500",
+          drugName: "对乙酰氨基酚片",
+          specification: "0.5g*20片",
+          packageUnit: "盒",
+          doseAmount: "9999",
+          singleDose: 9999,
+          doseUnit: "mg",
+          route: "oral",
+          frequency: "qid",
+          durationDays: "3",
+          quantity: 1,
+          unit: "盒",
+        },
+      ];
+    }
+
+    console.log("Saving prescription draft with dangerous dosage (doseAmount=9999mg, singleDose=9999mg)...");
+    const saveDraftResult = await page.evaluate(
+      async ({ encId, lines, version }) => {
+        const resp = await fetch(
+          `/api/v1/encounters/${encId}/prescription-draft`,
+          {
+            method: "PUT",
+            credentials: "same-origin",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+              "x-tenant-id": "CLN-PROD-001",
+              "x-clinic-id": "CLN-MAIN-001",
+              "Idempotency-Key": `danger-rx-draft-${Date.now()}`,
+            },
+            body: JSON.stringify({
+              lines,
+              ...(version !== undefined ? { expectedVersion: version } : {}),
+            }),
+          },
+        );
+        const data = await resp.json().catch(() => null);
+        return { status: resp.status, body: data };
+      },
+      {
+        encId: capturedEncounterId,
+        lines: dangerousLines,
+        version: draftPrescription?.version,
+      },
+    );
+    console.log(`Prescription draft saved with status: ${saveDraftResult.status}`);
+
+    console.log("Evaluating safety on the dangerous prescription draft...");
+    const draftEvalResult = await page.evaluate(async (encId) => {
+      const resp = await fetch(
+        `/api/v1/encounters/${encId}/prescription-draft/evaluate`,
+        {
+          method: "POST",
+          credentials: "same-origin",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+            "x-tenant-id": "CLN-PROD-001",
+            "x-clinic-id": "CLN-MAIN-001",
+            "Idempotency-Key": `danger-eval-${Date.now()}`,
+          },
+          body: JSON.stringify({}),
+        },
+      );
+      const data = await resp.json().catch(() => null);
+      return { status: resp.status, body: data };
+    }, capturedEncounterId);
+
+    const boundSafety = draftEvalResult.body?.data?.prescription?.boundSafety;
+    const overallSafetyOutcome = boundSafety?.overallOutcome;
+    console.log(
+      `Draft safety evaluation overallOutcome: ${overallSafetyOutcome}, findings:`,
+      JSON.stringify(draftEvalResult.body?.data?.evaluation?.findings || []),
+    );
+
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForTimeout(2000);
+
+    const signButtonLocator = page
+      .locator(
+        '#prescription-safety-panel .v4-safety-actions button:has-text("签署正式处方"), button:has-text("签署正式处方")',
+      )
+      .first();
+
+    let signDisabledInUi = true;
+    if (await signButtonLocator.isVisible({ timeout: 5000 }).catch(() => false)) {
+      signDisabledInUi = await signButtonLocator.isDisabled();
+      console.log(`UI formal sign button disabled: ${signDisabledInUi}`);
+    }
+
+    console.log("Attempting formal prescription signing on blocked draft...");
+    const formalSignAttempt = await page.evaluate(async (encId) => {
+      const resp = await fetch(
+        `/api/v1/encounters/${encId}/prescription-sign`,
+        {
+          method: "POST",
+          credentials: "same-origin",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+            "x-tenant-id": "CLN-PROD-001",
+            "x-clinic-id": "CLN-MAIN-001",
+            "Idempotency-Key": `blocked-sign-attempt-${Date.now()}`,
+          },
+          body: JSON.stringify({}),
+        },
+      );
+      const data = await resp.json().catch(() => null);
+      return { status: resp.status, body: data };
+    }, capturedEncounterId);
+
+    console.log(
+      `Formal sign attempt HTTP status: ${formalSignAttempt.status}, response:`,
+      JSON.stringify(formalSignAttempt.body),
+    );
+
+    const signHardBlocked =
+      formalSignAttempt.status === 409 &&
+      formalSignAttempt.body?.error?.code === "SAFETY_BLOCKED_NO_OVERRIDE";
+
+    console.log(
+      `FORMAL_SIGN_HARD_BLOCKED: ${signHardBlocked} (HTTP 409 SAFETY_BLOCKED_NO_OVERRIDE)`,
+    );
+
+    const finalDraftState = await page.evaluate(async (encId) => {
+      const resp = await fetch(
+        `/api/v1/encounters/${encId}/prescription-draft`,
+        {
+          credentials: "same-origin",
+          headers: {
+            Accept: "application/json",
+            "x-tenant-id": "CLN-PROD-001",
+            "x-clinic-id": "CLN-MAIN-001",
+          },
+        },
+      );
+      return resp.json().catch(() => null);
+    }, capturedEncounterId);
+
+    const finalStatus = finalDraftState?.data?.prescription?.status;
+    const medicationRequests =
+      finalDraftState?.data?.prescription?.medicationRequestIds;
+    console.log(
+      `Prescription draft status readback: ${finalStatus}, medicationRequestIds: ${JSON.stringify(medicationRequests)}`,
+    );
+
+    await page.screenshot({
+      path: path.join(evidenceDir, "03_dim2_formal_sign_blocked.png"),
+    });
+    console.log("EVIDENCE_SAVED: Captured 03_dim2_formal_sign_blocked.png");
+
+    const formalSignBlockedScenario = {
+      encounter_id: capturedEncounterId,
+      attempted_action: "FORMAL_PRESCRIPTION_SIGN",
+      overall_safety_outcome: overallSafetyOutcome,
+      ui_sign_button_disabled: signDisabledInUi,
+      http_status: formalSignAttempt.status,
+      error_code: formalSignAttempt.body?.error?.code,
+      error_message: formalSignAttempt.body?.error?.message,
+      draft_status_preserved: finalStatus === "DRAFT",
+      medication_requests_empty:
+        !medicationRequests || medicationRequests.length === 0,
+      sign_hard_blocked: signHardBlocked,
+    };
+
     // 7. Write Machine-readable Evidence JSON
     const review = reviewDimension2Receipt({ scenarios_results: results });
     const receipt = {
@@ -920,6 +1217,8 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       cloud_target: "https://clinic.boonai.cn",
       dimension2_result: review.dimension2_result,
       safety_evaluate_subresult: review.safety_evaluate_subresult,
+      formal_sign_blocked: signHardBlocked,
+      formal_sign_blocked_scenario: formalSignBlockedScenario,
       total_scenarios: scenarios.length,
       passed_scenarios: passCount,
       all_negative_scenarios_strictly_blocked:

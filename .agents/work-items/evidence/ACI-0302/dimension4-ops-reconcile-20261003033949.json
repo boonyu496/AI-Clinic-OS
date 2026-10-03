@@ -1,0 +1,119 @@
+{
+  "work_item_id": "ACI-0302",
+  "dimension": 4,
+  "dimension_title": "恢复平账实机演练",
+  "run_id": "20261003033949",
+  "executed_by": "antigravity@host",
+  "observed_at_utc": "2026-10-03T03:40:46.095Z",
+  "host_role": "synthetic_clinical",
+  "cloud_target": "https://clinic.boonai.cn",
+  "dimension4_result": "FAIL",
+  "total_scenarios": 4,
+  "passed_scenarios": 0,
+  "fefo_expiry_enforced": false,
+  "negative_stock_forbidden_strictly": false,
+  "reconciliation_and_decimal_precision_verified": false,
+  "recovery_rpo_rto_and_corrupted_backup_rejected": false,
+  "go_live": "GO_LIVE_WITHHELD",
+  "gl_obs_5day": "ACTIVE",
+  "evidence_directory": "D:\\chengxu\\Clinic Management System\\output\\playwright\\evidence\\dimension4-20261003033949",
+  "scenarios_results": [
+    {
+      "scenario_id": "S4-01",
+      "scenario_name": "FEFO批次分配与效期准入实机验证",
+      "category": "INVENTORY_FEFO_EXPIRY_ALLOCATION",
+      "http_status": 503,
+      "response_snippet": {
+        "error": {
+          "code": "ERPNEXT_INVENTORY_UNAVAILABLE",
+          "message": "ERP 库存服务暂不可用。",
+          "correlationId": "dcdcb86f-809e-45bf-9156-436680288f4e",
+          "retryable": true
+        }
+      },
+      "test_passed": false,
+      "preview_observed": false,
+      "review_status": "FAIL"
+    },
+    {
+      "scenario_id": "S4-02",
+      "scenario_name": "负库存强拦截与库存变动不可逆验证",
+      "category": "NEGATIVE_STOCK_HARD_INTERCEPTION",
+      "http_status": 404,
+      "response_snippet": {
+        "error": {
+          "code": "ENCOUNTER_NOT_FOUND",
+          "message": "未找到当前诊所范围内的接诊记录。",
+          "correlationId": "9e12dab4-086c-47e8-ad15-b999e5390673",
+          "retryable": false
+        }
+      },
+      "test_passed": false,
+      "negative_stock_code_observed": false,
+      "review_status": "FAIL"
+    },
+    {
+      "scenario_id": "S4-03",
+      "scenario_name": "资金/费用平账与今日看板日结核对",
+      "category": "OPERATIONAL_TODAY_BOARD_RECONCILIATION",
+      "http_status": 200,
+      "response_snippet": {
+        "data": {
+          "board": {
+            "businessDate": "2026-10-03",
+            "reconciliationHealth": {
+              "businessDate": "2026-10-03",
+              "status": "UNAVAILABLE",
+              "isBalanced": false,
+              "unresolvedExceptionCount": 1
+            }
+          }
+        },
+        "correlationId": "75650877-021f-4b8b-8d54-1fd9d7812e78"
+      },
+      "test_passed": false,
+      "balanced_board_observed": false,
+      "review_status": "FAIL"
+    },
+    {
+      "scenario_id": "S4-04",
+      "scenario_name": "灾难恢复与损坏备份注入拒绝测试（RPO/RTO与探针自检）",
+      "category": "DISASTER_RECOVERY_AND_FAILURE_INJECTION",
+      "recovery_drill_selftest_passed": true,
+      "migration_drill_selftest_passed": true,
+      "injection_probes": [
+        {
+          "probe": "VALID_ENVELOPE_RESTORE",
+          "passed": true,
+          "description": "合法 AES-256-GCM 备份成功通过验证与解密"
+        },
+        {
+          "probe": "TAMPERED_TAG_REJECTION",
+          "passed": true,
+          "description": "篡改认证标签被 GCM 底层拒绝（STOP_NO_WRITE）"
+        },
+        {
+          "probe": "TAMPERED_DIGEST_REJECTION",
+          "passed": true,
+          "description": "哈希指纹不匹配被坚决拒绝：BACKUP_DIGEST_MISMATCH"
+        },
+        {
+          "probe": "UNAPPROVED_REGION_REJECTION",
+          "passed": true,
+          "description": "非合规地域备份被策略硬拦截：BACKUP_POLICY_REJECTED"
+        },
+        {
+          "probe": "TRUNCATED_ENVELOPE_REJECTION",
+          "passed": true,
+          "description": "截断残损备份被拦截：BACKUP_TRUNCATED"
+        }
+      ],
+      "rpo_rto_assessment": {
+        "status": "NOT_MEASURED"
+      },
+      "simulation_subresult": "PASS",
+      "test_passed": false,
+      "review_status": "UNVERIFIED"
+    }
+  ]
+}
