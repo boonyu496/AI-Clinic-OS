@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-029101",
+  "work_item_id": "ACI-0291",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-29T00:26:00.000Z",
+  "authorization_source": "Direct owner instruction: 授权签收，并准备下一项任务",
+  "recording_clerk": "antigravity@host",
+  "implementation_principal": "cursor@host",
+  "original_implementation_principal": "antigravity@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "CONDITIONAL_PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "accepted_candidate": {
+    "candidate_sha": "214d88682ba65e55f14a3fcc82a9e67ca8bfea6d",
+    "parent_sha": "e3d29d7b00966c3f4389560075ea70577ba59620",
+    "validation_report": "VR-029104",
+    "note": "Owner final acceptance granted upon non-implementer independent verification VR-029104 (CONDITIONAL_PASS / AWAITING_HUMAN_GATE), verifying all 7 matrix items (SP-00 through SP-06), closing F01/SP-00 by rebinding 5 changed artifact hashes in AgentOutput, passing 51 targeted vitest tests across 5 files, full typecheck 0 errors, ESLint/Prettier 0 errors, and governance 4-checks passed. Physical PostgreSQL/ERPNext/Medplum/browser E2E remain UNVERIFIED; GO_LIVE_WITHHELD and GL-OBS-5DAY strictly retained."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-029104",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0291-VR-029104.json",
+      "integrity_sha256": "12415d458da79bef9ccfafb85c1b0fd0539573768a22c869708658e726e0b88a",
+      "conclusion": "CONDITIONAL_PASS",
+      "note": "Clean detached checkout independent review. Exact candidate 214d8868, 2 changed paths and all 28 repo refs verified. F01 resolved. F06/F07 simulation verified. 51/51 tests passed, typecheck 0 errors, governance 4-checks passed."
+    }
+  ],
+  "closed_findings": [
+    {
+      "id": "F01",
+      "status": "CLOSED",
+      "resolution": "AgentOutput 5 changed file hashes updated to candidate 214d8868 Git blob SHA-256; self-hash and WorkItem agent_output_ref recomputed and verified."
+    },
+    {
+      "id": "F06",
+      "status": "CLOSED",
+      "resolution": "ERP write timeout/exception triggers read-back queryMovement with original key; POSTED continues, UNKNOWN stays PENDING_RECONCILIATION, REJECTED fails with failureCode."
+    },
+    {
+      "id": "F07",
+      "status": "CLOSED",
+      "resolution": "Replay of FAILED records maintains 409 with failureCode; replay of COMPENSATED records maintains 503; no second/third writes occurred."
+    }
+  ],
+  "merge_decision": {
+    "decision": "MERGE_AUTHORIZED",
+    "authorized": true,
+    "executed": false,
+    "merge_scope": "Accept ACI-0291 G1-04-C STOCK-POST-01 ERPNext drug item mapping and real-time stock posting; advance G1 queue to unlock G1-04-B.",
+    "post_merge_gate": "GO_LIVE_WITHHELD and GL-OBS-5DAY remain strictly in effect. Physical PostgreSQL, Medplum, Dex, browser E2E, and production load remain NOT_RUN. No public exposure, no real patient pilot."
+  },
+  "not_accepted": [
+    "Physical PostgreSQL live verification",
+    "Real ERPNext live instance stock movement verification",
+    "Real Medplum FHIR live synchronization verification",
+    "Browser E2E or production load verification",
+    "Lifting GO_LIVE_WITHHELD or deleting GL-OBS-5DAY",
+    "Public production traffic or opening ports 80/443",
+    "Real patient pilot"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0291-VR-029104.json",
+      "integrity_sha256": "12415d458da79bef9ccfafb85c1b0fd0539573768a22c869708658e726e0b88a"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029104/review-evidence.md",
+      "integrity_sha256": "406fa4d3cbe207f846bec2ccaa499a7a636616bcc7794c66427e507cb7e158fc"
+    }
+  ],
+  "integrity_sha256": "8051d5e6d8221ca3de13113e8962521a6d2c2b89cc164c1e90f6d47b0243ad8b"
+}

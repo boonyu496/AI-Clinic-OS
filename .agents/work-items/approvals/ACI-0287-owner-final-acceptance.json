@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-028701",
+  "work_item_id": "ACI-0287",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-28T04:40:00.000Z",
+  "authorization_source": "Direct owner instruction: 授权对ACI-0287的签收，准备执行下一项任务",
+  "recording_clerk": "antigravity@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "gate_result": "CONDITIONAL_PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "accepted_candidate": {
+    "candidate_sha": "b0aaa507c51453f252c6d12fcb60c3f0fe97e688",
+    "parent_sha": "0dd782097a38d1666792467d74adea9c8f6a63fb",
+    "validation_report": "VR-028702",
+    "note": "Owner final acceptance granted upon non-implementer independent verification VR-028702 (CONDITIONAL_PASS), verifying all 7 matrix items (KR-00 through KR-06), closing R1-F01~R1-F04, passing 95 targeted governance and safety tests (including 3 independent probes), full typecheck, and governance 4-checks. Western medicine rule pack clinic.p0.core v1 remains pinned; TCM and cross-check packs remain unpinned and awaiting physician cosign, structural abstention on empty pairwise rules verified."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-028702",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0287-VR-028702.json",
+      "integrity_sha256": "223cd9baa0adc3b8a48fa0363b8203a9c4bc8e4dcd8b587f1b85750eb3d07a6d",
+      "conclusion": "CONDITIONAL_PASS",
+      "note": "Clean detached checkout independent review. Exact candidate b0aaa507, 20 paths and blob hashes verified. docs/31 mandatory alignment verified. Canonical JSON hash algorithm verified. Blank cosign template awaiting real physician signature. Unsigned packs forbidden from production load. Empty pairwise rules structured abstention verified."
+    }
+  ],
+  "closed_findings": [
+    {
+      "id": "R1-F01",
+      "status": "CLOSED",
+      "resolution": "Candidate b0aaa507, parent 0dd78209 and 20 paths with blob hashes verified in clean detached checkout."
+    },
+    {
+      "id": "R1-F02",
+      "status": "CLOSED",
+      "resolution": "Registered content hashes match canonical JSON SHA-256 computed from pack contents; empty pairwise rules registered honestly with count 0."
+    },
+    {
+      "id": "R1-F03",
+      "status": "CLOSED",
+      "resolution": "No synthetic physician cosign claims; template remains blank awaiting real physician signature; ledger reflects unpinned status."
+    },
+    {
+      "id": "R1-F04",
+      "status": "CLOSED",
+      "resolution": "Unsigned packs strictly rejected with UNSIGNED_PACK_FORBIDDEN even if caller asserts confirmation; only clinic.p0.core is production pinned."
+    }
+  ],
+  "merge_decision": {
+    "decision": "MERGE_AUTHORIZED",
+    "authorized": true,
+    "executed": true,
+    "merge_scope": "Accept ACI-0287 G1-03-A KNOW-RULE-01 three-category rule pack governance, canonical hashing, tampering-prevention state machine, blank physician cosign template, and docs/31 mandatory alignment; advance G1 queue to G1-03-B.",
+    "post_merge_gate": "GO_LIVE_WITHHELD and GL-OBS-5DAY remain in effect. Real physician signature on TCM and cross-check packs remains required before production pinning. No public exposure, no real patient pilot."
+  },
+  "not_accepted": [
+    "Production loading or production pinning of uncosigned TCM or cross-check rule packs",
+    "Physical PostgreSQL, Medplum or Dex live verification",
+    "Browser E2E or production load verification",
+    "Real physician written signature (blank template only)",
+    "Lifting GO_LIVE_WITHHELD or deleting GL-OBS-5DAY",
+    "Public production traffic or opening ports 80/443",
+    "Real patient pilot"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0287-VR-028702.json",
+      "integrity_sha256": "223cd9baa0adc3b8a48fa0363b8203a9c4bc8e4dcd8b587f1b85750eb3d07a6d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0287-KNOW-RULE/ACI-0287-R1-candidate-binding.json",
+      "integrity_sha256": "bbded971fd5c47c62d393968a40ebe7cfda4c149abb8db6b28995784f28d51e0"
+    }
+  ],
+  "integrity_sha256": "4cb660d532f363f7792ebaaf6d275638c4832514407bb826217904f32a154b03"
+}

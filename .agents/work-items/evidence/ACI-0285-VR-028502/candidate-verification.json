@@ -1,0 +1,45 @@
+{
+  "schema": "aci-0285-candidate-verification-v1",
+  "timestamp": "2026-09-27T15:36:42.422078+00:00",
+  "candidate_sha": "39f137e0138b4e582265d41d30e9b431c1c177ad",
+  "parent_sha": "45828169b04fa9385bdab56e090d48eff6169843",
+  "branch": "cursor/aci-0285-vr028501-repair",
+  "worktree_path": "C:/Temp/clinic-aci0285-review-39f137e0",
+  "git_rev_parse_head_match": true,
+  "git_parent_match": true,
+  "git_diff_check_exit": 0,
+  "changed_paths_count": 89,
+  "changed_paths_diff_with_binding": 0,
+  "governance_self_hashes": {
+    "ACI-0285.json": {
+      "declared": "1c542d737e5894de5203111eb14a8b174ce84447fe5d6abdb5d38b2186c5bd69",
+      "computed": "1c542d737e5894de5203111eb14a8b174ce84447fe5d6abdb5d38b2186c5bd69",
+      "match": true
+    },
+    "agent-outputs/ACI-0285.json": {
+      "declared": "e51500e05791a37e4ec2d405113e07008e593e20f28f84503081baf54110647d",
+      "computed": "e51500e05791a37e4ec2d405113e07008e593e20f28f84503081baf54110647d",
+      "match": true
+    }
+  },
+  "reference_hashes": {
+    "task_request_ref": {
+      "uri": "repo://.agents/work-items/task-requests/ACI-0285.json",
+      "declared": "e2a236763e078f233ccc6106a1725ec203f07accc03fa41f3ff26658a3d13f71",
+      "actual": "e2a236763e078f233ccc6106a1725ec203f07accc03fa41f3ff26658a3d13f71",
+      "match": true
+    },
+    "agent_output_ref": {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0285.json",
+      "declared": "35aed00ae9a198714d44a5500858c6161a5a236037563fea57fdea038d102cf3",
+      "actual": "35aed00ae9a198714d44a5500858c6161a5a236037563fea57fdea038d102cf3",
+      "match": true
+    },
+    "human_gate_record": {
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "declared": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "actual": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "match": true
+    }
+  }
+}

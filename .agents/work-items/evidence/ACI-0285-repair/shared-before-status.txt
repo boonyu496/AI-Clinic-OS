@@ -1,0 +1,147 @@
+ M .agents/work-items/ACI-0283.json
+ M .agents/work-items/agent-outputs/ACI-0283.json
+ M .agents/work-items/evidence/ACI-0278-dual-host-integration-reconciliation.md
+ M .agents/work-items/handoffs/ACI-0226.md
+ M .agents/work-items/handoffs/ACI-0278.md
+ M .agents/work-items/handoffs/ACI-0283.md
+ M .agents/work-items/handoffs/HANDOFF-INDEX.md
+ M .agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md
+ M .agents/work-items/task-requests/ACI-0283.json
+ M .gitattributes
+ M AGENTS.md
+ M AI-HANDOFF.md
+ M AI-ONDUTY.md
+ M apps/doctor-web/src/ClinicalScribeCapturePage.tsx
+ M apps/doctor-web/src/RemoteClinicalScribeCard.test.tsx
+ M apps/doctor-web/src/RemoteClinicalScribeCard.tsx
+ M apps/doctor-web/src/api/clinic-api.ts
+ M apps/doctor-web/src/api/encounter-draft-write-gate.ts
+ M apps/doctor-web/src/clinical-scribe/qr-code-svg.ts
+ M apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx
+ M apps/doctor-web/src/styles.css
+ M apps/doctor-web/src/workspace/EncounterDiagnosisPanel.tsx
+ M apps/doctor-web/src/workspace/MedicationCandidatesPanel.tsx
+ M apps/doctor-web/src/workspace/VisitSafetyCheckPanel.tsx
+ M apps/doctor-web/src/workspace/clinic-medical-profile.ts
+ M docs/05-INTEGRATION-CONTRACT.md
+ M docs/09-RBAC-PERMISSIONS.md
+ M docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md
+ M docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md
+ M docs/adr/ADR-INDEX.md
+ M docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md
+ M docs/governance/PRODUCTION-GO-LIVE-ASSISTANT-AGENT.md
+ M infra/docker/production/provision-platform-admin.sh
+ M infra/docker/production/staff-identity-plan.md
+ M infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs
+ M package.json
+ M services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts
+ M services/integration/src/adapters/medication-candidates/synthetic-medication-candidate-proposer.ts
+ M services/integration/src/app.ts
+ M services/integration/src/application/clinical-scribe-capture-coordinator.test.ts
+ M services/integration/src/application/clinical-scribe-capture-coordinator.ts
+ M services/integration/src/database/clinical-scribe-capture-repository.ts
+ M services/integration/src/domain/authorization-actions.ts
+ M services/integration/src/domain/clinical-scribe-capture.ts
+ M services/integration/src/domain/diagnosis-code-catalog.ts
+ M services/integration/src/ports/clinical-scribe-capture-repository.ts
+ M services/integration/src/routes/clinical-scribe-capture.test.ts
+ M services/integration/src/routes/clinical-scribe.ts
+ M services/integration/src/routes/patients.test.ts
+ M services/integration/src/routes/staff-identity.test.ts
+?? .agents/work-items/ACI-0281.json
+?? .agents/work-items/ACI-0282.json
+?? .agents/work-items/ACI-0284.json
+?? .agents/work-items/ACI-0285.json
+?? .agents/work-items/agent-outputs/ACI-0281.json
+?? .agents/work-items/agent-outputs/ACI-0282.json
+?? .agents/work-items/agent-outputs/ACI-0284.json
+?? .agents/work-items/agent-outputs/ACI-0285.json
+?? .agents/work-items/approvals/ACI-0281-owner-final-acceptance.json
+?? .agents/work-items/approvals/ACI-0282-owner-final-acceptance.json
+?? .agents/work-items/approvals/ACI-0283-owner-final-acceptance.json
+?? .agents/work-items/approvals/ACI-0283-owner-final-acceptance.md
+?? .agents/work-items/approvals/ACI-0284-owner-final-acceptance.json
+?? .agents/work-items/approvals/ACI-0284-owner-final-acceptance.md
+?? .agents/work-items/evidence/ACI-0283-AP-028301/
+?? .agents/work-items/evidence/ACI-0283-AP-remediation/
+?? .agents/work-items/evidence/ACI-0283-VR-028301/
+?? .agents/work-items/evidence/ACI-0283-VR-028302/
+?? .agents/work-items/evidence/ACI-0283-VR-028307/
+?? .agents/work-items/evidence/ACI-0283-VR-028308/
+?? .agents/work-items/evidence/ACI-0283-VR-028309/
+?? .agents/work-items/evidence/ACI-0283-codex-root-repair/
+?? .agents/work-items/evidence/ACI-0283-environment-diagnosis.md
+?? .agents/work-items/evidence/ACI-0283-live-assembly/
+?? .agents/work-items/evidence/ACI-0284-IAM-SCOPE/
+?? .agents/work-items/evidence/ACI-0284-VR-028401/
+?? .agents/work-items/evidence/ACI-0284-VR-028402/
+?? .agents/work-items/evidence/ACI-0284-candidate-delivery/
+?? .agents/work-items/evidence/ACI-0285-CLIN-CORE/
+?? .agents/work-items/evidence/ACI-0285-VR-028501/
+?? .agents/work-items/handoffs/ACI-0281.md
+?? .agents/work-items/handoffs/ACI-0282.md
+?? .agents/work-items/handoffs/ACI-0284.md
+?? .agents/work-items/handoffs/ACI-0285.md
+?? .agents/work-items/human-gates/SECTION-13-1-03-owner-tripartite-admission-signoff-confirmation.json
+?? .agents/work-items/human-gates/SECTION-13-1-06-owner-dispense-policy-signoff-confirmation.json
+?? .agents/work-items/human-gates/SECTION-13-1-08-owner-offline-contingency-drill-confirmation.json
+?? .agents/work-items/human-gates/SECTION-13-1-09-owner-pilot-scope-agreement-confirmation.json
+?? .agents/work-items/task-requests/ACI-0281.json
+?? .agents/work-items/task-requests/ACI-0282.json
+?? .agents/work-items/task-requests/ACI-0284.json
+?? .agents/work-items/task-requests/ACI-0285.json
+?? .agents/work-items/validation-reports/ACI-0278-VR-027817.json
+?? .agents/work-items/validation-reports/ACI-0278-VR-027817.md
+?? .agents/work-items/validation-reports/ACI-0281-VR-028101.json
+?? .agents/work-items/validation-reports/ACI-0281-VR-028101.md
+?? .agents/work-items/validation-reports/ACI-0282-VR-028201.json
+?? .agents/work-items/validation-reports/ACI-0282-VR-028201.md
+?? .agents/work-items/validation-reports/ACI-0283-VR-028301.json
+?? .agents/work-items/validation-reports/ACI-0283-VR-028301.md
+?? .agents/work-items/validation-reports/ACI-0283-VR-028307.json
+?? .agents/work-items/validation-reports/ACI-0283-VR-028307.md
+?? .agents/work-items/validation-reports/ACI-0283-VR-028308.json
+?? .agents/work-items/validation-reports/ACI-0283-VR-028308.md
+?? .agents/work-items/validation-reports/ACI-0283-VR-028309.json
+?? .agents/work-items/validation-reports/ACI-0283-VR-028309.md
+?? .agents/work-items/validation-reports/ACI-0283-VR-028310.json
+?? .agents/work-items/validation-reports/ACI-0283-VR-028310.md
+?? .agents/work-items/validation-reports/ACI-0284-VR-028401.json
+?? .agents/work-items/validation-reports/ACI-0284-VR-028401.md
+?? .agents/work-items/validation-reports/ACI-0284-VR-028402.json
+?? .agents/work-items/validation-reports/ACI-0284-VR-028402.md
+?? .agents/work-items/validation-reports/ACI-0285-VR-028501.json
+?? .agents/work-items/validation-reports/ACI-0285-VR-028501.md
+?? apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx
+?? apps/doctor-web/src/clinical-scribe/qr-code-svg.test.ts
+?? docs/adr/ADR-039-FULL-SYSTEM-REHEARSAL-AND-EVIDENCE-GO-LIVE-GATES.md
+?? docs/governance/FULL-SYSTEM-BEFORE-GO-LIVE-REHEARSAL-PROPOSAL.md
+?? docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json
+?? docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md
+?? infra/docker/production/platform-admin-operation.py
+?? infra/operations/pre-pilot-gates/test-platform-admin-bootstrap.py
+?? infra/operations/pre-pilot-gates/verify-clin-core-e2e.mjs
+?? infra/operations/pre-pilot-gates/verify-clin-core-e2e.test.mjs
+?? infra/operations/pre-pilot-gates/verify-iam-scope-e2e.mjs
+?? output/clinic-os-firewall.sh
+?? output/clinic-os-public.conf
+?? output/dist.tar.gz
+?? output/integration-dist.tar.gz
+?? output/playwright/capture-live-ui.cjs
+?? output/playwright/deploy-integration.cjs
+?? output/playwright/deploy-web.cjs
+?? output/playwright/evidence/
+?? output/playwright/inspect-db.cjs
+?? output/playwright/inspect-scribe-db.cjs
+?? output/playwright/n4-doctor-walkthrough/
+?? output/playwright/seed-scribe-capability.cjs
+?? output/playwright/simulate-consultation.cjs
+?? output/playwright/simulate-patient-liu-jun.cjs
+?? output/playwright/test-capability.cjs
+?? output/playwright/test-full-scribe-flow.cjs
+?? output/playwright/update-db.cjs
+?? output/playwright/update-dental-ind.cjs
+?? output/playwright/verify-scribe-restoration.cjs
+?? services/integration/src/adapters/oidc/platform-admin-bootstrap-proof.test.ts
+?? services/integration/src/adapters/oidc/platform-admin-bootstrap-proof.ts
+?? services/integration/src/routes/iam-scope-isolation.test.ts

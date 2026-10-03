@@ -1,0 +1,38 @@
+[
+  {
+    "command": "corepack pnpm --config.verifyDepsBeforeRun=false --filter @ai-clinic/integration test",
+    "exitCode": 0,
+    "stdout": "\n RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0283-candidate-proof/Clinic Management System/services/integration\n\n\n Test Files  208 passed | 14 skipped (222)\n      Tests  1466 passed | 36 skipped (1502)\n   Start at  18:59:29\n   Duration  15.24s (transform 21.24s, setup 0ms, import 92.12s, tests 56.54s, environment 33ms)\n\n",
+    "stderr": "$ vitest run\n"
+  },
+  {
+    "command": "corepack pnpm --config.verifyDepsBeforeRun=false --filter @ai-clinic/integration typecheck",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "$ tsc --noEmit\n"
+  },
+  {
+    "command": "corepack pnpm --config.verifyDepsBeforeRun=false --filter @ai-clinic/integration build",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "$ node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json\n"
+  },
+  {
+    "command": "corepack pnpm --config.verifyDepsBeforeRun=false exec eslint services/integration/src/domain/authorization-actions.ts services/integration/src/routes/staff-identity.test.ts",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": "corepack pnpm --config.verifyDepsBeforeRun=false exec prettier --check services/integration/src/domain/authorization-actions.ts services/integration/src/routes/staff-identity.test.ts infra/docker/production/staff-identity-plan.md",
+    "exitCode": 0,
+    "stdout": "Checking formatting...\nAll matched files use Prettier code style!\n",
+    "stderr": ""
+  },
+  {
+    "command": "git diff --check",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

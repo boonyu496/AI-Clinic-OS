@@ -1,0 +1,22 @@
+REPAIR_CANDIDATE_ONLY; original ACI-0289 AgentOutput supplied no Candidate/Parent/changed_paths
+Candidate/Parent/tree:
+candidate=ecbf7b1f2013f078a1a741e23967be497740a397
+parent=0dd782097a38d1666792467d74adea9c8f6a63fb
+tree=141a0d49f8bc84284085606429b602352124e1ab
+Changed paths:
+packages/prescription-safety/package.json
+packages/prescription-safety/src/index.ts
+packages/prescription-safety/src/rule-pack-registry.ts
+packages/prescription-safety/src/three-category-governance.test.ts
+packages/prescription-safety/src/three-category-governance.ts
+packages/prescription-safety/src/types.ts
+packages/prescription-safety/src/zero-bypass-safety.test.ts
+packages/prescription-safety/src/zero-bypass-safety.ts
+packages/prescription-safety/tsconfig.json
+pnpm-lock.yaml
+services/integration/src/domain/clinical-safety-regression.suite.test.ts
+services/integration/src/domain/prescription-safety.ts
+services/integration/src/routes/prescription-safety.test.ts
+Status porcelain (empty means clean):
+Diff check:
+EXIT_CODE=0

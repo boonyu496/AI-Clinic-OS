@@ -1,0 +1,71 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0289",
+  "title": "SAFE-ENGINE-01 / G1-03-C 确定性 Safety Engine 规则层与特殊人群/中医药安全拦截",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "实施 G1-03-C（SAFE-ENGINE-01）：确定性 Safety Engine 规则层与特殊人群/中医药安全拦截。全面覆盖过敏（ALLERGY）、禁忌（CONTRAINDICATION）、相互作用（INTERACTION）、重复用药（DUPLICATE_THERAPY）、十八反十九畏配伍禁忌、中西药成分重复以及老年、儿童、妊娠哺乳、肝肾特殊人群硬拦截与剂量阶梯折减；在生化指标缺失或诊断不明确时严格结构化弃答，确保核心安全规则无法被 feature flag 绕过，覆盖账本条目 SCOPE-SAFE-01、SCOPE-SAFE-02。",
+  "non_goals": [
+    "不连接真实患者数据（PHI）",
+    "不侵入真实生产数据库或切流",
+    "不使用大语言模型替代确定性规则拦截",
+    "不直接解除 GO_LIVE_WITHHELD 或 GL-OBS-5DAY",
+    "实施者不得自我最终验收"
+  ],
+  "allowed_paths": [
+    "packages/prescription-safety/**",
+    "services/integration/src/domain/**",
+    "services/integration/src/routes/**",
+    ".agents/work-items/**",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止在代码、工单或测试中硬编码真实患者隐私信息（PHI）",
+    "禁止允许 feature flag 或配置绕过核心安全检查（过敏、禁忌、配伍禁忌、特殊人群硬拦截）",
+    "禁止在缺少必要医学上下文（如肝肾功能状态未知）时盲目放行（必须结构化弃答）",
+    "禁止大语言模型自报安全评估当作确定性事实",
+    "禁止实施者自我最终验收",
+    "禁止解除 GO_LIVE_WITHHELD 或启用生产流量"
+  ],
+  "acceptance_criteria": [
+    "确定性 Safety Engine 规则层完整覆盖过敏、禁忌、相互作用、重复用药、十八反十九畏、老人/儿童/妊娠哺乳/肝肾特殊人群硬拦截与剂量折减规则",
+    "在缺少肝肾指标或医学证据时严格联动结构化弃答，不能降级为盲目通过",
+    "确保核心安全检查无法通过任何 feature flag、用户偏好或请求参数进行绕过或关闭",
+    "通过固定临床安全负例套件回归测试，测试通过率 100%",
+    "全仓类型检查 0 错误，通过全套治理四检",
+    "保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0289.json",
+    "integrity_sha256": "956c236b4ef5e1ec0b3d5bd5663c04d90d573772ab21fcad759d4efd006fb61e"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+  },
+  "agent_output_ref": {
+    "kind": "agent_output",
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0289-R2.json",
+    "integrity_sha256": "1a66c4d19fbc79f0e601ae4014f7e7b37f33fe3d81b330f3187eaeb1398a2698",
+    "classification": "NO_PATIENT_DATA"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0289-VR-028903.json",
+    "integrity_sha256": "7fc2ea821ded5de3965b5f973d6ce523437310022242e2a3659f39340c40c38c"
+  },
+  "integrity_sha256": "10cb7ff5cf4043bab7b66551485690cfb1dc18b296d502b75e6808a25ad821d0"
+}

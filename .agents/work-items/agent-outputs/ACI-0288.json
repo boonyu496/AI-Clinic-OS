@@ -1,0 +1,167 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0288b001-2026-4288-b288-000000000001",
+  "work_item_id": "ACI-0288",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-safety",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0288a001-2026-4288-a288-000000000002",
+  "causation_id": "0288a001-2026-4288-a288-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-03-B knowledge candidate proposer implementation"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "document",
+      "uri": "repo://docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md",
+      "integrity_sha256": "07c52a8f6eafbf209b3a8abed4289c84ea515b269c54c7f9fe9c6c89010e7cee",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "document",
+      "uri": "repo://.agents/work-items/evidence/ACI-0287-KNOW-RULE/three-category-rule-pack-cosign-ledger.json",
+      "integrity_sha256": "822b57b46c1ec0cb09d464571bd563ec8f1ed5b0f8b5c41fc50e75d2b8bab008",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-G103B-AUTHORIZATION",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "policy_ruling"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "G1-03-B (KNOW-PROP-01) 真实知识提出器替代合成提出器实施完成。基于 docs/31 第 13.1 节两阶段推导算法实现 KnowledgeBasedMedicationCandidateProposer，支持阶段 A（结构化 ICD-10 精确/前缀匹配）与阶段 B（适应证医学关键词对齐），优先绑定院内常备药，严格支持西药、中草药、中药方剂三类候选及出处追溯。彻底拔除生产主线对 SyntheticMedicationCandidateProposer 的接线依赖，彻底删除无证据时倾倒全量本地药品的危险回退逻辑，证据不足时确定性返回空列表触发 INSUFFICIENT_EVIDENCE 结构化弃答。单元测试与全量回归 100% 通过，治理四检全通过。未 merge/push/deploy，GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/adapters/medication-candidates/knowledge-based-medication-candidate-proposer.ts",
+      "integrity_sha256": "1e0b4ff038b60ce984261c65ee18f7ea5680c9e1cdf036ee15e4354669c93f43",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/adapters/medication-candidates/knowledge-based-medication-candidate-proposer.test.ts",
+      "integrity_sha256": "55b21e3f0ee4e62b43a782b97e803bfc2d263ceb98b477ecdf3a93a104ab8662",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/medication-candidates.ts",
+      "integrity_sha256": "7518ed2d715deae3acf0ffb6fdc1e367700f879cf63ed312bc1ad2812ac950b6",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/routes/medication-candidates.ts",
+      "integrity_sha256": "2bfe06823ec2013bf491bd9b5c5cc92d88bbb9df16a6929ca046ac915e50680b",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/server.ts",
+      "integrity_sha256": "4d394781d091ed49f90c2245e2675ee71b315da5f02d82a9a200158e316ad5f5",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/adapters/medication-candidates/synthetic-medication-candidate-proposer.ts",
+      "integrity_sha256": "dfdb95273ebe010a1743f226ce2eeb7c78d5d89f1c923690e99241b532982e9c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/routes/medication-candidates.test.ts",
+      "integrity_sha256": "d4387081f8c60b95454728758b7e19ef5ca4b7ff48411f781e5573d7b17f9819",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "BOUND-G1-03B-TWO-PHASE-DETERMINISTIC-CLINICAL-PROPOSER",
+    "BOUND-G1-03B-LOCAL-CATALOG-ACTIVE-BINDING-PRIORITY",
+    "BOUND-G1-03B-THREE-CATEGORY-CANDIDATES-SUPPORT",
+    "BOUND-G1-03B-STRICT-EMPTY-ABSTENTION-NO-CATALOG-DUMP"
+  ],
+  "risk_and_fallback": "真实临床提出器严格依循两阶段确定性推导与证据出处，无证据时返回空列表触发结构化弃答，严禁编造药名或倾倒本地目录。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "独立复核人（codex@host）复核 KnowledgeBasedMedicationCandidateProposer 两阶段算法实现",
+      "独立复核西药、中草药、中药方剂三类候选提出与本地物料绑定逻辑",
+      "独立验证无证据/证据不足时严格弃答且无 catalog 倾倒回退",
+      "独立复核全套单元测试通过，确认实施者 antigravity@host 不进行自我最终验收"
+    ],
+    "blocked_by": [
+      "GO_LIVE_WITHHELD remains in effect",
+      "GL-OBS-5DAY remains in effect"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-03-B knowledge candidate proposer implementation"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0288.json",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementation principal antigravity@host"
+    },
+    "validation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0288.json",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Independent validation principal codex@host"
+    },
+    "approval_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Approver project_owner@ai-clinic-os"
+    },
+    "separation_status": "VERIFIED_SEPARATE_ACTORS"
+  },
+  "status": "PRODUCED",
+  "integrity_sha256": "d8468d1738601eeaf3fa1152ab653939c28fde34d9b12fbd3e0c8f1871776e0e"
+}

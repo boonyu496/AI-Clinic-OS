@@ -1,0 +1,34 @@
+{
+  "classification": "IMPLEMENTER_REMEDIATION_NOT_INDEPENDENT_REVIEW",
+  "parent_candidate": "a809f98a04479d7b064d64e4452281c5444feecf",
+  "implementation_principal": "codex@host",
+  "candidate_binding": "post-commit delivery metadata; no self-SHA cycle",
+  "approval": "AP-028301 remains HOLD",
+  "items": [
+    {
+      "id": "AP-028301-E01",
+      "status": "RECONCILED_FOR_IMPLEMENTATION_HANDOFF_REVIEWER_SIGNOFF_PENDING",
+      "old_report_conclusion": "PASS",
+      "referenced_snapshot_conclusion": "BLOCKED",
+      "authoritative_remediation_conclusion": "PARTIAL; no independent PASS granted",
+      "reason": "Archive old snapshots unchanged; this consistent appendix supersedes implementation readiness claims only, not reviewer signature."
+    },
+    {
+      "id": "AP-028301-E02",
+      "status": "CODE_FIXED_SELF_TEST_PASS_CLOUD_UNVERIFIED",
+      "root_cause": "MFA_TOTP_MANAGE omits PLATFORM_ADMIN although STAFF_SESSION_CREATE permits it",
+      "fix": "Add same-role self MFA under existing scope, encryption, actor and audit enforcement",
+      "baseline": "3 newly reachable regression failures before fix",
+      "self_tests": "1466 passed / 36 skipped / 0 failed; same-platform actor GLOBAL workflow, cross-scope denial and audit failure assertions",
+      "not_proven": "real platform identity MFA session in controlled host on new candidate"
+    },
+    {
+      "id": "AP-028301-E03",
+      "status": "EXISTING_TRUE_DB_PASS_PRESERVED_LIVE_RECOVERY_UNVERIFIED",
+      "old_live_evidence_scope": "Dex stop/start health only",
+      "not_proven": "failure of original bootstrap with original operation ID, credential/config protected hashes and live loaded state restored"
+    }
+  ],
+  "no_new_requirements": true,
+  "no_historical_evidence_rewritten": true
+}

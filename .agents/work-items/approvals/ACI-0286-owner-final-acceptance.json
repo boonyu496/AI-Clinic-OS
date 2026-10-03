@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-028601",
+  "work_item_id": "ACI-0286",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-28T02:44:00.000Z",
+  "authorization_source": "Direct owner instruction: 授权签收，准备执行下一项任务",
+  "recording_clerk": "antigravity@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "accepted_candidate": {
+    "candidate_sha": "6f81237ef1a9be0534ab3720c4f96c2adf769a95",
+    "parent_sha": "747eec4924bf712d723839e72d2d83099cf5d478",
+    "validation_report": "VR-028603",
+    "note": "Owner final acceptance granted upon non-implementer independent verification VR-028603 (PASS), verifying all 8 matrix items (CC-00 through CC-07), closing R1-F01~R1-F03 and R2-F01, passing 6 independent adversarial probes, 99 production route contract tests, 38/38 model self-test, 1471 integration regression tests, and 269 doctor-web tests."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-028603",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0286-VR-028603.json",
+      "integrity_sha256": "6ad4cbeacb2f610762fbd84475cbddc1bcdd304660785c61255786c50d3ce0da",
+      "conclusion": "PASS",
+      "note": "Clean detached checkout independent review. Route contract, note confirmation doctor exclusive, note amendment version chaining, diagnosis confirmation condition write, medication abstention NO_CONFIRMED_DIAGNOSIS, outcome unknown lock out replacement keys, dedicated note correction readback, and fail-closed audit verified."
+    }
+  ],
+  "closed_findings": [
+    {
+      "id": "R1-F01",
+      "status": "CLOSED",
+      "resolution": "Exact candidate 747eec49 and binding 51 paths with blob hashes verified in clean detached checkout."
+    },
+    {
+      "id": "R1-F02",
+      "status": "CLOSED",
+      "resolution": "test:clin-dx route suite separated from synthetic model self-test, classified honestly as SYNTHETIC_MODEL_ONLY."
+    },
+    {
+      "id": "R1-F03",
+      "status": "CLOSED",
+      "resolution": "Post-write terminal audit outage returns CLINICAL_WRITE_OUTCOME_UNKNOWN; note confirm operations readback and workspace write lock implemented."
+    },
+    {
+      "id": "R2-F01",
+      "status": "CLOSED",
+      "resolution": "hasUnresolvedNoteCorrection guard implemented in repository and route; replacement keys locked out with 409 and 0 extra revisions; dedicated note-correction-operations readback added."
+    }
+  ],
+  "merge_decision": {
+    "decision": "MERGE_AUTHORIZED",
+    "authorized": true,
+    "executed": true,
+    "merge_scope": "Accept ACI-0286 G1-02-D CLIN-DX-01 formal note independent confirmation, diagnosis confirmation state machine, and unconfirmed medication abstention interlocking; advance G1 queue.",
+    "post_merge_gate": "GO_LIVE_WITHHELD and GL-OBS-5DAY remain in effect. No public exposure, no real patient pilot."
+  },
+  "not_accepted": [
+    "Public production traffic or DNS resolution",
+    "Real patient data or production clinical operation",
+    "PRODUCTION-READY status",
+    "Opening public ports 80/443 or removing firewall restrictions",
+    "Push to remote repository or public image registry",
+    "Lifting GO_LIVE_WITHHELD or deleting GL-OBS-5DAY before G1-G3 completion",
+    "Starting real patient pilot before G3 rehearsal"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0286-VR-028603.json",
+      "integrity_sha256": "6ad4cbeacb2f610762fbd84475cbddc1bcdd304660785c61255786c50d3ce0da"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-R2-repair/candidate-binding.json",
+      "integrity_sha256": "51d12b2c3a2fed1e4329de1d8ec154bfef40bfc5411771ceae7bcbf8fb6bd55d"
+    }
+  ],
+  "integrity_sha256": "0c009d5d9e764a8d3d9927cde7b58d38a91c08423b15c92fa6b988cc059aa18f"
+}

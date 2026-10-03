@@ -1,0 +1,276 @@
+{
+  "work_item_id": "ACI-0286",
+  "historical_validation_report_id": "VR-028601",
+  "historical_validation_result": "FAIL_REQUEST_CHANGES",
+  "binding_kind": "REPAIR_AUTHOR_CANDIDATE_NOT_INDEPENDENT_ACCEPTANCE",
+  "created_at": "2026-09-28T09:30:07+08:00",
+  "candidate_sha": "747eec4924bf712d723839e72d2d83099cf5d478",
+  "parent_sha": "0dd782097a38d1666792467d74adea9c8f6a63fb",
+  "changed_paths": [
+    ".agents/work-items/ACI-0286.json",
+    ".agents/work-items/agent-outputs/ACI-0286.json",
+    ".agents/work-items/evidence/ACI-0286-CLIN-DX/implementation-matrix.md",
+    ".agents/work-items/evidence/ACI-0286-CLIN-DX/self-test.json",
+    ".agents/work-items/evidence/ACI-0286-VR-028601/baseline-route-tests.log",
+    ".agents/work-items/evidence/ACI-0286-VR-028601/baseline-typecheck.log",
+    ".agents/work-items/evidence/ACI-0286-VR-028601/build-report.py",
+    ".agents/work-items/evidence/ACI-0286-VR-028601/check-inputs.py",
+    ".agents/work-items/evidence/ACI-0286-VR-028601/git-identity.txt",
+    ".agents/work-items/evidence/ACI-0286-VR-028601/independent-probe.log",
+    ".agents/work-items/evidence/ACI-0286-VR-028601/independent-probe.test.ts",
+    ".agents/work-items/evidence/ACI-0286-VR-028601/input-integrity.json",
+    ".agents/work-items/evidence/ACI-0286-VR-028601/isolated-model-self-test.log",
+    ".agents/work-items/evidence/ACI-0286-VR-028601/isolated-model-source-hash.txt",
+    ".agents/work-items/evidence/ACI-0286-VR-028601/model-wiring-search.txt",
+    ".agents/work-items/evidence/ACI-0286-VR-028601/reviewed-production-hashes.json",
+    ".agents/work-items/evidence/ACI-0286-VR-028601/submitted-inputs-manifest.json",
+    ".agents/work-items/evidence/ACI-0286-VR-028601/submitted-inputs.zip",
+    ".agents/work-items/evidence/ACI-0286-VR-028601/unfrozen-input-manifest.json",
+    ".agents/work-items/evidence/ACI-0286-repair/commands-and-status.md",
+    ".agents/work-items/evidence/ACI-0286-repair/doctor-web-full.log",
+    ".agents/work-items/evidence/ACI-0286-repair/implementation-matrix.md",
+    ".agents/work-items/evidence/ACI-0286-repair/integration-full.log",
+    ".agents/work-items/evidence/ACI-0286-repair/model-only.log",
+    ".agents/work-items/evidence/ACI-0286-repair/model-unit.log",
+    ".agents/work-items/evidence/ACI-0286-repair/prepare-delivery.py",
+    ".agents/work-items/evidence/ACI-0286-repair/root-cause-plan.md",
+    ".agents/work-items/evidence/ACI-0286-repair/route-gate.log",
+    ".agents/work-items/evidence/ACI-0286-repair/slice-eslint.log",
+    ".agents/work-items/evidence/ACI-0286-repair/slice-prettier.log",
+    ".agents/work-items/evidence/ACI-0286-repair/typecheck.log",
+    ".agents/work-items/evidence/ACI-0286-repair/verify-metadata.py",
+    ".agents/work-items/handoffs/ACI-0286.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/task-requests/ACI-0286.json",
+    ".agents/work-items/validation-reports/ACI-0286-VR-028601.json",
+    ".agents/work-items/validation-reports/ACI-0286-VR-028601.md",
+    ".gitattributes",
+    "apps/doctor-web/src/App.test.tsx",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/10-AUDIT-SPEC.md",
+    "infra/operations/pre-pilot-gates/verify-clin-dx-e2e.mjs",
+    "infra/operations/pre-pilot-gates/verify-clin-dx-e2e.test.mjs",
+    "package.json",
+    "services/integration/src/database/clinical-record-audit-repository.test.ts",
+    "services/integration/src/database/clinical-record-audit-repository.ts",
+    "services/integration/src/ports/clinical-record-audit-repository.ts",
+    "services/integration/src/routes/clinical-notes.test.ts",
+    "services/integration/src/routes/clinical-notes.ts"
+  ],
+  "changed_path_count": 51,
+  "changed_path_raw_byte_manifest": [
+    {
+      "path": ".agents/work-items/ACI-0286.json",
+      "raw_byte_sha256": "e17f055b72080fde7a502fe144c53c7b0252940cad40528d390e6de840038945"
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0286.json",
+      "raw_byte_sha256": "bc9fce87ae5ef080c3197ab1a9708b0f63a76251358878c2271e4fb8b28aa7bc"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-CLIN-DX/implementation-matrix.md",
+      "raw_byte_sha256": "31933d73cbd34984866b42d05bfe57d6262411c8275ed71837feec145f7600a1"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-CLIN-DX/self-test.json",
+      "raw_byte_sha256": "ab5a9458546d87c70bb23541fe0a98b7714eb7253d9f3591cf6cae7be50ac535"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-VR-028601/baseline-route-tests.log",
+      "raw_byte_sha256": "779982466980dc3965720249b7bc795917e0b0460d2aec08c6e897b2c54cfe99"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-VR-028601/baseline-typecheck.log",
+      "raw_byte_sha256": "d9001e77cd2845d59c811a237d87f510c3c938085e8097045e1e8a8b202a0de7"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-VR-028601/build-report.py",
+      "raw_byte_sha256": "c7ead6701ad5a29683ca17fd699b5590938cb15a983226dc5f9c00f7307b8fcd"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-VR-028601/check-inputs.py",
+      "raw_byte_sha256": "dcf1fa22bfcacf0d416ef85ae06be4185efff6c47f80c434fdc38b6d0a072944"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-VR-028601/git-identity.txt",
+      "raw_byte_sha256": "e3c359ec468f492d7123a5eda3559ba3c5ad438013a0afa438bb4a0fb437e10c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-VR-028601/independent-probe.log",
+      "raw_byte_sha256": "50ca492ad4a1b21fbe5e08683bab12257173ca7ff5bb7e8412ab21822895a9ea"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-VR-028601/independent-probe.test.ts",
+      "raw_byte_sha256": "5d5b22e0d976e34a92d1eb22ba4a94ba55736a58002822f99ac4202a3afda770"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-VR-028601/input-integrity.json",
+      "raw_byte_sha256": "0d8d3fa36a26f3abee3782debc6b9773cf6915cf351226551422cdb82e10edad"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-VR-028601/isolated-model-self-test.log",
+      "raw_byte_sha256": "48bd6202511fbb8318356468f3ec1f050fba8253dfb6fd13a68393676bb85c09"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-VR-028601/isolated-model-source-hash.txt",
+      "raw_byte_sha256": "00c701d606f2ff7552fd42a2b3bae6ed614a77f965a5d5c0766c1accc3d2c9c6"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-VR-028601/model-wiring-search.txt",
+      "raw_byte_sha256": "d5ffac3f3ae73bcb0a57c4d455fe0052986fad3da36ef4e7f0b5b22f4fbeb30d"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-VR-028601/reviewed-production-hashes.json",
+      "raw_byte_sha256": "35fa827d809b0be597f1c05e482ac23fb8adb90086a7aa3f27041e120410ef84"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-VR-028601/submitted-inputs-manifest.json",
+      "raw_byte_sha256": "972de19c1ff0f86e8018b56fc3bc41d8a1685e0676994cbb9e3d6548f8171e8f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-VR-028601/submitted-inputs.zip",
+      "raw_byte_sha256": "307459da6fd378f1425207241a47cd8e210d647f8257e08539ab1622dbb01e83"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-VR-028601/unfrozen-input-manifest.json",
+      "raw_byte_sha256": "3e98ba55f8986c361438c9bb81be3f4b3a70bf597cb77f45c2e9e588b7ce449b"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-repair/commands-and-status.md",
+      "raw_byte_sha256": "670b23843fff2b0b2a218f7e6076b469f1b1dc547b9489b328c919c450098853"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-repair/doctor-web-full.log",
+      "raw_byte_sha256": "6d4d90de8e64308b9989522fc2c8fa9f4315868b19b860cdbcc34ec50728d249"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-repair/implementation-matrix.md",
+      "raw_byte_sha256": "2bb89c213033edf1a299c3618929cd859f0d3530b39e66706340b5e34a28be34"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-repair/integration-full.log",
+      "raw_byte_sha256": "17823c138a221d36cfdf1fc6325c8f93a82abc9958c1f4dde50c8aef18eaf9db"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-repair/model-only.log",
+      "raw_byte_sha256": "f4f003bc15aa857bdefb807b485f4d79aa330dc05d5c41f07608f752428d334c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-repair/model-unit.log",
+      "raw_byte_sha256": "9e65c5fc837a20062404274adf6d62b62ed1322e7ff0aac0c857c0a05adc1542"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-repair/prepare-delivery.py",
+      "raw_byte_sha256": "6e5d02801bb478f000d249b524096c639f4de3471ca9fa8d763285bd07deac84"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-repair/root-cause-plan.md",
+      "raw_byte_sha256": "c5ae9546acd7c99803a4c2eabb88dda8f0b3551f5f4366030e7e789bab2a67d7"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-repair/route-gate.log",
+      "raw_byte_sha256": "c0a6301f01cb59851f8c25b1577118091ffd804ebc74bda26de1086d86644bfb"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-repair/slice-eslint.log",
+      "raw_byte_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-repair/slice-prettier.log",
+      "raw_byte_sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-repair/typecheck.log",
+      "raw_byte_sha256": "8e94b52b3a563deba3b2e5b4de85e8f12db8e8308c9431126e485e77fc3c461d"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-repair/verify-metadata.py",
+      "raw_byte_sha256": "7c6b18e6af45d83b5ad0e4cfb340491aafd4f8137797eb97d842f09cf7ed2cbc"
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0286.md",
+      "raw_byte_sha256": "bd2720eb28ce9615cee9413908f44f1ad3d74cf6568a36dbf6f68c1e14181054"
+    },
+    {
+      "path": ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+      "raw_byte_sha256": "1b11057d3b481936afe3dd4d514acef17df3226de1c756efaf08887913bf9627"
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0286.json",
+      "raw_byte_sha256": "2db81eb41b4aaa753c01320b2662ae5376c63d1a0a8bfc873e0a2443e93a2a94"
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0286-VR-028601.json",
+      "raw_byte_sha256": "8badd4370bc923f09be911937390b29d9057f77194b72aeadd6cc6f497679b5e"
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0286-VR-028601.md",
+      "raw_byte_sha256": "22917d8505fd80868bfc8ba975cec4cacfda46e7afcfab93fd715a3c6a4f9939"
+    },
+    {
+      "path": ".gitattributes",
+      "raw_byte_sha256": "002b450ef292f5795abc8a2b3c0d7c93a40107a0fb4fb01407913b3bd5d387fe"
+    },
+    {
+      "path": "apps/doctor-web/src/App.test.tsx",
+      "raw_byte_sha256": "b8ee2030a1303f5f4f84db720d759ba9c0e1d7d6f62a2d6d5d03f90319ed50ee"
+    },
+    {
+      "path": "apps/doctor-web/src/api/clinic-api.ts",
+      "raw_byte_sha256": "3bb7b13db90bdc693a8809ef5a90bc86a0f3434c58bcde2c3f70ba5c62621b0b"
+    },
+    {
+      "path": "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+      "raw_byte_sha256": "4d03c5aa00a52d8845da4c8c5ffe602eae368d0c76b231b4da23d95961e1a9b2"
+    },
+    {
+      "path": "docs/05-INTEGRATION-CONTRACT.md",
+      "raw_byte_sha256": "67322c3bc7dc03e829443651c85b65d8af233fe13418cea54aa548017f6f6e53"
+    },
+    {
+      "path": "docs/10-AUDIT-SPEC.md",
+      "raw_byte_sha256": "642fbab7ac0dcbfcf3c1357c223fd64dcce69e87c7b5202a2cd7a1fa6e40bbaf"
+    },
+    {
+      "path": "infra/operations/pre-pilot-gates/verify-clin-dx-e2e.mjs",
+      "raw_byte_sha256": "c1f13fb5b89bf7e022761ca36849ce4d2911d9a8e9d32f4782dde0f6cb9cb0ad"
+    },
+    {
+      "path": "infra/operations/pre-pilot-gates/verify-clin-dx-e2e.test.mjs",
+      "raw_byte_sha256": "de6d082987f829b680666838127d6413de73fe1c4199825bbe44c73040d20fda"
+    },
+    {
+      "path": "package.json",
+      "raw_byte_sha256": "140d7207d786e991b4ea01a55cdfd1e70a23b600599d6f936331f299a7d670a2"
+    },
+    {
+      "path": "services/integration/src/database/clinical-record-audit-repository.test.ts",
+      "raw_byte_sha256": "7661eb4ca3da5dd385f65e5c901dc527f1854e3d459cfabb4f0077c15489ddf1"
+    },
+    {
+      "path": "services/integration/src/database/clinical-record-audit-repository.ts",
+      "raw_byte_sha256": "2b7007147740bc2e5a8b030c7639211838d06dead8b7e2038f0d239f06bcd3f6"
+    },
+    {
+      "path": "services/integration/src/ports/clinical-record-audit-repository.ts",
+      "raw_byte_sha256": "1825c355b674f39bfd0cfe1155216ff78b6fb9b6ac0b7552eb269a128a476538"
+    },
+    {
+      "path": "services/integration/src/routes/clinical-notes.test.ts",
+      "raw_byte_sha256": "68be1367214b03fc82481611f4558df82af15315d0381f52f6e63ff07d724f9e"
+    },
+    {
+      "path": "services/integration/src/routes/clinical-notes.ts",
+      "raw_byte_sha256": "329044f21c1068aee71b733846a13f223cdb1bbe21a32228488ca9bd8662cfe7"
+    }
+  ],
+  "detached_checkout": "C:\\Temp\\aci0286-candidate-747eec49",
+  "detached_checkout_clean": true,
+  "metadata_schema_self_hash_and_repo_refs": "PASS_4_JSON_47_REFS_34_UNIQUE_GIT_BYTES",
+  "candidate_gate": "PASS_85_LOCAL_HTTP_CONTRACT_SIMULATED_DEPENDENCIES",
+  "external_runtime_verification": "NOT_RUN_POSTGRESQL_MEDPLUM_DEX_BROWSER",
+  "approval_state": "AWAITING_NON_AUTHOR_INDEPENDENT_REVIEW",
+  "integrity_sha256": "21d0e686cc4fc18a74c62b690622529bf5d8aa350853d2c76ff77ee967c4586e"
+}

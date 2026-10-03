@@ -1,0 +1,159 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0284b001-2026-4284-b284-000000000001",
+  "work_item_id": "ACI-0284",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "iam-audit",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0284a001-2026-4284-a284-000000000002",
+  "causation_id": "0284a001-2026-4284-a284-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-01-B scope isolation implementation"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0284-IAM-SCOPE/self-test.json",
+      "integrity_sha256": "1532c4065a5a628621adde3d5066887d659691d49ef8988b393631531e97f9fb",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-G101B-AUTHORIZATION",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "policy_ruling"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "G1-01-B 租户与诊所多环境隔离、四类工作台服务端鉴权隔离、员工邀请开户制、会话即时吊销与处方调剂两权分立防护实施完成。新增 46 项对抗策略自动化门禁（verify-iam-scope-e2e.mjs）全部通过；Fastify 14 项端到端 HTTP 隔离与防护测试全部通过；全仓 typecheck 与治理四检全绿。不宣称独立 PASS，状态推进至 AWAITING_VALIDATION，移交独立复核主体 codex@host 开展第一轮复核。",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://infra/operations/pre-pilot-gates/verify-iam-scope-e2e.mjs",
+      "integrity_sha256": "cc131c5404c2a8b21495b062b08d4b180d3f3a861d35fc0947968e48183d4bc3",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/routes/iam-scope-isolation.test.ts",
+      "integrity_sha256": "8784ba01605ee00668bf3ffabd37ae46fc8e03183677aa205246905845a78d6f",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/authorization-workspace-shell.ts",
+      "integrity_sha256": "702858d746a9147835d225bbb0c9489005b9ac93706bbdb06934268d0eaaf5a8",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/staff-identity-lifecycle.ts",
+      "integrity_sha256": "60983655591b3522cfb40c52e83d2534a8b169a8c1182adfd4199de0529b714e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/routes/staff-identity.ts",
+      "integrity_sha256": "d195dfd8683314dc7f3b5aa5c9d06dfb0f3c079bcc470b1d7385f07a50b92d25",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/09-RBAC-PERMISSIONS.md",
+      "integrity_sha256": "1254d5518797765e051258ef5f3df1fe890feaa367c123fae9d10efadbefde81",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "BOUND-G1-01B-WORKSPACE-SHELL-ISOLATION",
+    "BOUND-G1-01B-STAFF-INVITATION-ONLY",
+    "BOUND-G1-01B-SESSION-REVOCATION-IMMEDIACY",
+    "BOUND-G1-01B-PRESCRIPTION-DISPENSE-SEGREGATION",
+    "BOUND-G1-01B-TENANT-CLINIC-SCOPE-ISOLATION"
+  ],
+  "risk_and_fallback": "实施者 antigravity@host 严格停在 AWAITING_VALIDATION，不宣称独立 PASS，绝不自我验收。生产门禁 GO_LIVE_WITHHELD 与观察期门禁 GL-OBS-5DAY 严格有效。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "Independent reviewer codex@host executes verify-iam-scope-e2e.mjs and iam-scope-isolation.test.ts",
+      "Verify 4 workspace shells return 403 on role mismatch and doctor requires PHYSICIAN qualification",
+      "Verify prescription signing is doctor-exclusive and dispensing verification is doctor/nurse exclusive",
+      "Verify invitation single-use, 72h expiration, revocation, and rejection of public registration",
+      "Verify instant revocation (401) and deactivated account rejection (403)",
+      "Verify governance 4 checks and typecheck pass without regressions"
+    ],
+    "blocked_by": [
+      "Independent review VR-028401 pending from codex@host",
+      "GO_LIVE_WITHHELD remains in effect",
+      "GL-OBS-5DAY remains in effect"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-01-B scope isolation implementation"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0284.json",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer antigravity@host"
+    },
+    "validation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0284.json",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Independent reviewer codex@host"
+    },
+    "approval_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Approver project_owner@ai-clinic-os"
+    },
+    "separation_status": "VERIFIED_SEPARATE_ACTORS"
+  },
+  "status": "PRODUCED",
+  "integrity_sha256": "bb101b302f4ef0370ecd7178078f9e6bf0d9be7f36f02e8988f846c78f9f0753"
+}

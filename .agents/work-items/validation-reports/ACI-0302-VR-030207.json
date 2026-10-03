@@ -1,0 +1,68 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-030207",
+  "work_item_id": "ACI-0302",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "HEAD 0c0509e7f7339ab2e8a213aa0c9a1d78889a3aae excludes the claimed closed-loop artifacts",
+  "commands": [
+    "Visual read of output/playwright/evidence/dimension1-20261002/05,06,07,08,09 PNG",
+    "Confirm closed-loop receipt and screenshots are absent from commit 0c0509e7f7339ab2e8a213aa0c9a1d78889a3aae"
+  ],
+  "results": [
+    {
+      "command": "Dimension 1 screenshots show formal signature, FEFO deduction, and finished encounter",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030207.md",
+        "integrity_sha256": "1461224bbfa8033d8d8ae081a662d38384f62101af4d97c274cc0a8e65b8c70a"
+      }
+    },
+    {
+      "command": "Independent re-query of Medplum encounter status and this-visit ERP stock rows",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030207.md",
+        "integrity_sha256": "1461224bbfa8033d8d8ae081a662d38384f62101af4d97c274cc0a8e65b8c70a"
+      }
+    },
+    {
+      "command": "Section 4 dimensions 2-5 live negatives, port check, RPO/RTO, peak and devices",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030207.md",
+        "integrity_sha256": "1461224bbfa8033d8d8ae081a662d38384f62101af4d97c274cc0a8e65b8c70a"
+      }
+    }
+  ],
+  "coverage": [
+    "Screenshot 05 shows the safety summary success label and confirmed no-known-allergy.",
+    "Screenshot 06 still shows an unsigned prescription draft.",
+    "Screenshot 07 shows a 1.00 cash settlement while the same frame still shows the draft.",
+    "Screenshot 08 shows stock status POSTED without a visible FEFO batch, and the draft remains on screen.",
+    "Screenshot 09 shows the finish button text while the panel still requires a server check and the sidebar still says the visit is in progress."
+  ],
+  "unverified_items": [
+    "Exact candidate SHA does not contain the closed-loop script changes, screenshots, or receipt.",
+    "Medplum encounter finished and this-visit ERP transaction id were not independently re-queried.",
+    "Section 4 dimensions 2 through 5 remain without new independent evidence.",
+    "The earlier public listener FAIL on ports 80 and 443 was not rechecked.",
+    "GO_LIVE_WITHHELD and GL-OBS-5DAY stay in force."
+  ],
+  "conclusion": "BLOCKED",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030207.md",
+      "integrity_sha256": "1461224bbfa8033d8d8ae081a662d38384f62101af4d97c274cc0a8e65b8c70a"
+    }
+  ],
+  "integrity_sha256": "a2954975c056044d81209b4004fba6c1b3012d9abb2aec29a0868363fa62134f"
+}

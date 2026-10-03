@@ -1,0 +1,90 @@
+[
+  {
+    "command": "corepack pnpm --config.verifyDepsBeforeRun=false test:platform-admin-custody",
+    "cwd": "C:/Temp/aci0283-r2-20260927/snapshot",
+    "exitCode": 0,
+    "durationMs": 2911,
+    "stdout": "================================================================================\n[G1-01-A] Executing IAM-PROD-01 Platform Admin & Custody Pre-Pilot Gates Audit\n================================================================================\n[✓ PASS] TC-01-ADMIN-TENANT-PROVISION (BOUND-G1-01A-ROLE-SEPARATION): PLATFORM_ADMIN tenant provision allowed: true\n[✓ PASS] TC-02-ADMIN-CLINICAL-ISOLATION (BOUND-G1-01A-CLINICAL-ISOLATION): All 6 clinical actions 100% blocked for PLATFORM_ADMIN with 403 CLINICAL_ACCESS_FORBIDDEN\n[✓ PASS] TC-03-NON-ADMIN-PLATFORM-FORBIDDEN (BOUND-G1-01A-ROLE-SEPARATION): DOCTOR, NURSE, CLINIC_ADMIN, and INACTIVE admin blocked from platform actions\n[✓ PASS] TC-04-CROSS-CLINIC-REJECTION (BOUND-G1-01A-SCOPE-ENFORCEMENT): Cross-clinic unauthorized scope strictly rejected with 403 PLATFORM_ADMIN_SCOPE_MISMATCH\n[✓ PASS] TC-05-UNKNOWN-ACTION-REJECTION (BOUND-G1-01A-ACTION-WHITELIST): Unknown/unauthorized action strictly rejected with 403 ACTION_NOT_PERMITTED\n[✓ PASS] TC-06-CUSTODY-ENVELOPE-ROUNDTRIP (BOUND-G1-01A-PROVIDER-SECRET-CUSTODY): AES-256-GCM custody envelope seal, store, open roundtrip verified\n[✓ PASS] TC-07-CUSTODY-TAMPER-DETECTION (BOUND-G1-01A-PROVIDER-SECRET-CUSTODY): Auth tag verification detects ciphertext tampering and fails closed\n[✓ PASS] TC-08-DATA-SOVEREIGNTY-ENFORCEMENT (BOUND-G1-01A-DATA-SOVEREIGNTY-POLICY): CN providers allowed, overseas processing & cleartext HTTP 100% blocked\n[✓ PASS] TC-09-FAIL-CLOSED-ON-AUDIT-OUTAGE (BOUND-G1-01A-AUDIT-INTEGRITY): Operations fail-closed with 503 AUDIT_WRITE_FAILED when audit writer is down\n[✓ PASS] TC-10-SENSITIVE-LOG-REDACTION (BOUND-G1-01A-SENSITIVE-LOG-REDACTION): Sensitive tokens, passwords, and short Bearer headers cleanly redacted from log text\n[✓ PASS] TC-11-PROVISIONING-SCRIPT-SYNTAX (BOUND-G1-01A-PROVISIONING-AND-IDP-ASSEMBLY): Script exists: true, bash -n syntax valid: true\n[✓ PASS] TC-12-STAFF-IDENTITY-PLAN-SPECIFICATION (BOUND-G1-01A-PROVISIONING-AND-IDP-ASSEMBLY): Staff identity plan contains PLATFORM_ADMIN specification: true\n--------------------------------------------------------------------------------\nSummary: Total 12 tests, Passed 12, Failed 0\nG1_01_A_PLATFORM_ADMIN_CUSTODY=PASS\nconf_05_remediation=SELF_TEST_ONLY\nreal_runtime_status=REAL_RUNTIME_UNVERIFIED\ngo_live_gate=GO_LIVE_WITHHELD\n",
+    "stderr": "$ node infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs --self-test\n"
+  },
+  {
+    "command": "corepack pnpm --config.verifyDepsBeforeRun=false --filter @ai-clinic/integration test src/routes/platform-admin.test.ts src/routes/staff-identity.test.ts src/adapters/construction/identity-domain-principal-resolver.test.ts src/adapters/oidc/oidc-verified-identity-resolver.test.ts src/domain/scribe-runtime-policy.test.ts src/domain/identity-domain.test.ts src/domain/staff-identity-lifecycle.test.ts src/domain/platform-clinic-lifecycle.test.ts src/adapters/construction/production-principal-resolver-construction.test.ts src/adapters/construction/staff-identity-policy-principal-resolver.test.ts",
+    "cwd": "C:/Temp/aci0283-r2-20260927/snapshot",
+    "exitCode": 0,
+    "durationMs": 3841,
+    "stdout": "\n RUN  v4.1.10 C:/Temp/aci0283-r2-20260927/snapshot/services/integration\n\n\n Test Files  10 passed (10)\n      Tests  95 passed (95)\n   Start at  13:07:41\n   Duration  2.37s (transform 2.77s, setup 0ms, import 4.49s, tests 2.74s, environment 1ms)\n\n",
+    "stderr": "$ vitest run \"src/routes/platform-admin.test.ts\" \"src/routes/staff-identity.test.ts\" \"src/adapters/construction/identity-domain-principal-resolver.test.ts\" \"src/adapters/oidc/oidc-verified-identity-resolver.test.ts\" \"src/domain/scribe-runtime-policy.test.ts\" \"src/domain/identity-domain.test.ts\" \"src/domain/staff-identity-lifecycle.test.ts\" \"src/domain/platform-clinic-lifecycle.test.ts\" \"src/adapters/construction/production-principal-resolver-construction.test.ts\" \"src/adapters/construction/staff-identity-policy-principal-resolver.test.ts\"\n"
+  },
+  {
+    "command": "corepack pnpm --config.verifyDepsBeforeRun=false --filter @ai-clinic/integration typecheck",
+    "cwd": "C:/Temp/aci0283-r2-20260927/snapshot",
+    "exitCode": 0,
+    "durationMs": 7752,
+    "stdout": "",
+    "stderr": "$ tsc --noEmit\n"
+  },
+  {
+    "command": "corepack pnpm --config.verifyDepsBeforeRun=false exec eslint infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs",
+    "cwd": "C:/Temp/aci0283-r2-20260927/snapshot",
+    "exitCode": 0,
+    "durationMs": 2778,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": "corepack pnpm --config.verifyDepsBeforeRun=false exec prettier --check package.json infra/docker/production/staff-identity-plan.md infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs .agents/work-items/ACI-0283.json .agents/work-items/agent-outputs/ACI-0283.json .agents/work-items/task-requests/ACI-0283.json",
+    "cwd": "C:/Temp/aci0283-r2-20260927/snapshot",
+    "exitCode": 0,
+    "durationMs": 1141,
+    "stdout": "Checking formatting...\nAll matched files use Prettier code style!\n",
+    "stderr": ""
+  },
+  {
+    "command": "node .agents/scripts/check-work-items.mjs",
+    "cwd": "C:/Temp/aci0283-r2-20260927/snapshot",
+    "exitCode": 0,
+    "durationMs": 552,
+    "stdout": "CONSTRUCTION_WORK_ITEMS=PASS\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DISABLED\n",
+    "stderr": ""
+  },
+  {
+    "command": "node .agents/scripts/check-governance.mjs",
+    "cwd": "C:/Temp/aci0283-r2-20260927/snapshot",
+    "exitCode": 0,
+    "durationMs": 432,
+    "stdout": "AGENT_GOVERNANCE_CONSTRUCTION=PASS\nagents=13\nschemas=5\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DEFERRED\n",
+    "stderr": ""
+  },
+  {
+    "command": "node .agents/scripts/check-handoffs.mjs",
+    "cwd": "C:/Temp/aci0283-r2-20260927/snapshot",
+    "exitCode": 0,
+    "durationMs": 648,
+    "stdout": "HANDOFF_CONTINUITY=PASS\ntasks=156\n",
+    "stderr": ""
+  },
+  {
+    "command": "node .agents/scripts/check-sensitive-logs.mjs",
+    "cwd": "C:/Temp/aci0283-r2-20260927/snapshot",
+    "exitCode": 0,
+    "durationMs": 959,
+    "stdout": "SENSITIVE_LOG_SCAN=PASS\n",
+    "stderr": ""
+  },
+  {
+    "command": "node C:/Temp/aci0283-r2-20260927/integrity.cjs",
+    "cwd": "C:/Temp/aci0283-r2-20260927/snapshot",
+    "exitCode": 0,
+    "durationMs": 449,
+    "stdout": "{\n  \"results\": [\n    {\n      \"file\": \".agents/work-items/ACI-0283.json\",\n      \"kind\": \"selfHash\",\n      \"pass\": true,\n      \"canonicalization\": \"prettyLF\"\n    },\n    {\n      \"file\": \".agents/work-items/ACI-0283.json\",\n      \"ref\": \".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    },\n    {\n      \"file\": \".agents/work-items/ACI-0283.json\",\n      \"ref\": \".agents/work-items/task-requests/ACI-0283.json\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    },\n    {\n      \"file\": \".agents/work-items/ACI-0283.json\",\n      \"ref\": \".agents/work-items/agent-outputs/ACI-0283.json\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    },\n    {\n      \"file\": \".agents/work-items/ACI-0283.json\",\n      \"ref\": \".agents/work-items/validation-reports/ACI-0283-VR-028301.json\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    },\n    {\n      \"file\": \".agents/work-items/task-requests/ACI-0283.json\",\n      \"kind\": \"selfHash\",\n      \"pass\": true,\n      \"canonicalization\": \"compact\"\n    },\n    {\n      \"file\": \".agents/work-items/agent-outputs/ACI-0283.json\",\n      \"kind\": \"selfHash\",\n      \"pass\": true,\n      \"canonicalization\": \"prettyLF\"\n    },\n    {\n      \"file\": \".agents/work-items/agent-outputs/ACI-0283.json\",\n      \"ref\": \"infra/docker/production/staff-identity-plan.md\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    },\n    {\n      \"file\": \".agents/work-items/agent-outputs/ACI-0283.json\",\n      \"ref\": \"infra/docker/production/provision-platform-admin.sh\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    },\n    {\n      \"file\": \".agents/work-items/agent-outputs/ACI-0283.json\",\n      \"ref\": \"infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    },\n    {\n      \"file\": \".agents/work-items/agent-outputs/ACI-0283.json\",\n      \"ref\": \".agents/work-items/evidence/ACI-0283-platform-admin-custody-audit.md\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    }\n  ],\n  \"allPassed\": true\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": "node C:/Temp/aci0283-r2-20260927/suite-probes.mjs",
+    "cwd": "C:/Temp/aci0283-r2-20260927/snapshot",
+    "exitCode": 0,
+    "durationMs": 435,
+    "stdout": "{\n  \"classification\": \"TEST_HELPER_ONLY_NOT_PRODUCTION_EXPLOIT\",\n  \"crossClinicAllowed\": false,\n  \"unknownActionAllowed\": false,\n  \"httpEndpointAllowed\": false,\n  \"shortBearerUnredacted\": false\n}\n",
+    "stderr": ""
+  }
+]

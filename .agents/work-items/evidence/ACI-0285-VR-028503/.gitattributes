@@ -1,0 +1,2 @@
+# Preserve exact command outputs and frozen review evidence bytes.
+* -text -whitespace

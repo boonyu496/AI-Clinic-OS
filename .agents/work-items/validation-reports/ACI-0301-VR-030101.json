@@ -1,0 +1,122 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-030101",
+  "work_item_id": "ACI-0301",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "448832a642e1a525ec05d127fc2e6e2ce490fef9",
+  "commands": [
+    "git rev-parse HEAD; git rev-parse HEAD^; git status --porcelain -uall; git diff --name-only Parent Candidate; git diff --check Parent..Candidate",
+    "Raw-byte SHA-256 and JSON root self-hash/repo:// reference recomputation; G1 queue receipt inventory; ledger link resolution",
+    "corepack pnpm install --frozen-lockfile; corepack pnpm typecheck; corepack pnpm build; corepack pnpm test",
+    "corepack pnpm lint; corepack pnpm format:check; scoped ESLint; four governance checks; corepack pnpm audit --prod --audit-level=high",
+    "node infra/operations/recovery-lab/verify-migration-backup-drill.mjs --self-test; node infra/operations/recovery-lab/verify-migration-backup-drill.mjs",
+    "corepack pnpm test:release-supply-chain; corepack pnpm validate:deployment-security; corepack pnpm test:p0-rehearsal; corepack pnpm test:go-live-decision",
+    "Chromium Playwright CLI: 320x640 viewport, login font-scale controls bounding client rect and scrollWidth"
+  ],
+  "results": [
+    {
+      "command": "Exact detached candidate and initial clean checkout",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030101.md",
+        "integrity_sha256": "df06ad39bfdbcd9d6c6b1f89c52d65fc33de2c4eb260ad23c4f4933c9cd3287c"
+      }
+    },
+    {
+      "command": "Actual Parent versus AgentOutput; 48 versus 8 changed paths; git diff --check",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030101.md",
+        "integrity_sha256": "df06ad39bfdbcd9d6c6b1f89c52d65fc33de2c4eb260ad23c4f4933c9cd3287c"
+      }
+    },
+    {
+      "command": "Governance root self-hashes 3/3; recursive raw-byte references 11/13; G1 acceptance inventory 6/18",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030101.md",
+        "integrity_sha256": "df06ad39bfdbcd9d6c6b1f89c52d65fc33de2c4eb260ad23c4f4933c9cd3287c"
+      }
+    },
+    {
+      "command": "57 scope rows; 23 broken evidence links; synthetic-to-production evidence grade",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030101.md",
+        "integrity_sha256": "df06ad39bfdbcd9d6c6b1f89c52d65fc33de2c4eb260ad23c4f4933c9cd3287c"
+      }
+    },
+    {
+      "command": "BOM image digests/SBOM/migration checksums and production Compose parity",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030101.md",
+        "integrity_sha256": "df06ad39bfdbcd9d6c6b1f89c52d65fc33de2c4eb260ad23c4f4933c9cd3287c"
+      }
+    },
+    {
+      "command": "Chromium 320px standard font controls 48x36, 54x36, 60x36; accepted responsive CSS removal",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030101.md",
+        "integrity_sha256": "df06ad39bfdbcd9d6c6b1f89c52d65fc33de2c4eb260ad23c4f4933c9cd3287c"
+      }
+    },
+    {
+      "command": "Frozen install, TypeScript, full build, full unit test, synthetic Docker/Postgres recovery drill",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030101.md",
+        "integrity_sha256": "df06ad39bfdbcd9d6c6b1f89c52d65fc33de2c4eb260ad23c4f4933c9cd3287c"
+      }
+    },
+    {
+      "command": "Full lint, full format check, empty-match prescription-safety filter claim",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030101.md",
+        "integrity_sha256": "df06ad39bfdbcd9d6c6b1f89c52d65fc33de2c4eb260ad23c4f4933c9cd3287c"
+      }
+    },
+    {
+      "command": "Real OIDC/ASR/Medplum/ERPNext, two-host topology, cloud KMS/COS and full browser workspace E2E",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030101.md",
+        "integrity_sha256": "df06ad39bfdbcd9d6c6b1f89c52d65fc33de2c4eb260ad23c4f4933c9cd3287c"
+      }
+    }
+  ],
+  "coverage": [
+    "F1 parent/path/diff provenance mismatch",
+    "F2 missing approval and raw-byte reference closure",
+    "F3 23 broken ledger evidence links and grade promotion",
+    "F4 unfrozen image/BOM/SBOM and deployment definition mismatch",
+    "F5 independently measured 36px login touch targets and missing accepted responsive CSS",
+    "F6 empty workspace filter claim and quality gate failures"
+  ],
+  "unverified_items": [
+    "Real two-host and offsite recovery topology, cloud KMS and COS",
+    "Real OIDC, Xunfei ASR, Medplum and ERPNext integrations",
+    "Authenticated 320px/200% doctor workspace browser E2E",
+    "Real patient data and production traffic; GO_LIVE_WITHHELD and GL-OBS-5DAY remain active",
+    "Temporary worktree cleanup blocked by automatic approval review after browser CLI created untracked snapshot files"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030101.md",
+      "integrity_sha256": "df06ad39bfdbcd9d6c6b1f89c52d65fc33de2c4eb260ad23c4f4933c9cd3287c"
+    }
+  ],
+  "integrity_sha256": "3177f34912e8920b6dc84a5d96a69a7900ae159df55ff370ac278910e153a156"
+}

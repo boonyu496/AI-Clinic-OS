@@ -1,0 +1,158 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0285b001-2026-4285-b285-000000000001",
+  "work_item_id": "ACI-0285",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "iam-audit",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0285a001-2026-4285-a285-000000000002",
+  "causation_id": "0285a001-2026-4285-a285-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-02-C clinical core implementation"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-CLIN-CORE/self-test.json",
+      "integrity_sha256": "db145ef05b61456140c25d9f924c703b2962d3e9fd4bfc230b09fec984e17621",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-CLIN-CORE/route-contract.log",
+      "integrity_sha256": "5b3d5d264e91495c189ee1714cf01493c1dd66199653c33973185f9090c04525",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-G102C-AUTHORIZATION",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "policy_ruling"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "G1-02-C (CLIN-CORE-01) 真实 Medplum 平台合成患者建档/消歧、No-Appointment Quick Visit 与 Encounter 读写实施及策略裁决修订完成。项目所有者出具政策裁决（方案 A）：明确 Quick Visit / Encounter 创建属于挂号登记与流程启动，允许同租户同诊所服务端授权的 DOCTOR、NURSE、CLINIC_ADMIN 操作；正式病历签署、处方签发及完结接诊严格保持 DOCTOR+PHYSICIAN 独占；R1-F07 策略冲突已闭环。36 项门禁自测标 MODEL_SELF_TEST_ONLY；生产链由真实路由与适配器测试 100% 覆盖；audit failure 100% 事务回滚；越范围响应严格过滤；同键异患者报 409；附接失败保留 OUTCOME_UNKNOWN 并提供只读对账恢复。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://infra/operations/pre-pilot-gates/verify-clin-core-e2e.mjs",
+      "integrity_sha256": "4aec52642401c8edf3fb781ec0b5eca37afedf443371d4a319d5ebbf23e21d42",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://infra/operations/pre-pilot-gates/verify-clin-core-e2e.test.mjs",
+      "integrity_sha256": "780c94481b1d04c880acbb0bd545f2ba53b422aae5e505c263d61822e2504995",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/routes/patients.test.ts",
+      "integrity_sha256": "29364b26033fe7306b16d2497030dc2395894499d4bf3d8d8ab7d432c87fba5d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-repair/implementation-matrix.md",
+      "integrity_sha256": "ef832bcb5a4f0a175845140b27ba5056b06dde0113ad002ac78faf792df50122",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "BOUND-G1-02C-PATIENT-DISAMBIGUATION-MANDATORY-CONFIRMATION",
+    "BOUND-G1-02C-NO-APPOINTMENT-QUICK-VISIT-DIRECT-ENCOUNTER",
+    "BOUND-G1-02C-CONFIRMATION-RECEIPT-IMMUTABLE-BINDING",
+    "BOUND-G1-02C-TENANT-CLINIC-SCOPE-ISOLATION",
+    "BOUND-G1-02C-AUDIT-FAILURE-FAIL-CLOSED"
+  ],
+  "risk_and_fallback": "工单已按项目所有者 Option A 政策裁决修订，关闭 R1-F07。真实 PostgreSQL、外部平台和浏览器 NOT_RUN。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "A principal other than the repair author rereviews exact Candidate against CC-00 through CC-07",
+      "Verify Option A owner policy ruling closes R1-F07 contract conflict without weakening physician-only completion boundaries",
+      "Do not treat MODEL_SELF_TEST or skipped PostgreSQL tests as E2E or INTEGRATION-VERIFIED",
+      "Real PostgreSQL, external Medplum/Dex, and browser evidence remain NOT_RUN until a controlled environment exists"
+    ],
+    "blocked_by": [
+      "Real PostgreSQL, external Medplum/Dex, and browser E2E are NOT_RUN",
+      "GO_LIVE_WITHHELD remains in effect",
+      "GL-OBS-5DAY remains in effect"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-02-C clinical core implementation"
+      },
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0285-owner-encounter-registration-policy-ruling.json",
+        "integrity_sha256": "83f4873294094a4367ffbe221fd656348828eb14b8a88ce4320938ebdf8823c1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner Option A policy ruling on encounter registration roles"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0285.json",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Original implementation antigravity@host; VR-028501 repair codex@host; evidence continuation cursor@host"
+    },
+    "validation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0285.json",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Next rereview must not be codex@host or cursor@host; work item names antigravity@host"
+    },
+    "approval_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Approver project_owner@ai-clinic-os"
+    },
+    "separation_status": "VERIFIED_SEPARATE_ACTORS"
+  },
+  "status": "PRODUCED",
+  "integrity_sha256": "950145b07346c16aa1bc8206ef72e8d23e4297d6a060ad1df4f41c48799446ca"
+}

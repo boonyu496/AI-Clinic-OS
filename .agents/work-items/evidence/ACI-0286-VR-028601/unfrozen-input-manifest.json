@@ -1,0 +1,38 @@
+[
+  {
+    "path": ".agents/work-items/ACI-0286.json",
+    "bytes": 4376,
+    "raw_sha256": "027aa88737ba002ae06434366edcf881c450ecfe538aa210ac4dafaf1276fd98",
+    "tracked": false
+  },
+  {
+    "path": ".agents/work-items/task-requests/ACI-0286.json",
+    "bytes": 4857,
+    "raw_sha256": "11b9294da566b0c5fa3dd10b2252449987e04ab2bf96a5204a086cd85e6f3ef4",
+    "tracked": false
+  },
+  {
+    "path": ".agents/work-items/agent-outputs/ACI-0286.json",
+    "bytes": 5402,
+    "raw_sha256": "41170d82dabe93b9078597c42bdbcbeb75f01abd9e52645f56981a8dd23771b9",
+    "tracked": false
+  },
+  {
+    "path": "infra/operations/pre-pilot-gates/verify-clin-dx-e2e.mjs",
+    "bytes": 39391,
+    "raw_sha256": "f41668b8fbbb060241d4f6cd5b443450eb0b39278718819f258b18a16992f0f2",
+    "tracked": false
+  },
+  {
+    "path": "infra/operations/pre-pilot-gates/verify-clin-dx-e2e.test.mjs",
+    "bytes": 4353,
+    "raw_sha256": "c337b93fdabba5b68ed3b85ff78a663bf12abaf297fbca997c8f9d10a96e4b46",
+    "tracked": false
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0286-CLIN-DX/implementation-matrix.md",
+    "bytes": 5093,
+    "raw_sha256": "31933d73cbd34984866b42d05bfe57d6262411c8275ed71837feec145f7600a1",
+    "tracked": false
+  }
+]

@@ -1,0 +1,68 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-028101",
+  "work_item_id": "ACI-0281",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "validation_mode": "STATIC_GOVERNANCE",
+  "commit_or_tree_ref": "8b0fd095373e0999755a2fce4b55487727bb9541",
+  "commands": [
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs"
+  ],
+  "results": [
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0281-VR-028101.md",
+        "integrity_sha256": "0fa1c2aed882666d555e5aaf6ffc784e48c94751dab59f74c0d252007589a4c0"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0281-VR-028101.md",
+        "integrity_sha256": "0fa1c2aed882666d555e5aaf6ffc784e48c94751dab59f74c0d252007589a4c0"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0281-VR-028101.md",
+        "integrity_sha256": "0fa1c2aed882666d555e5aaf6ffc784e48c94751dab59f74c0d252007589a4c0"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-sensitive-logs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0281-VR-028101.md",
+        "integrity_sha256": "0fa1c2aed882666d555e5aaf6ffc784e48c94751dab59f74c0d252007589a4c0"
+      }
+    }
+  ],
+  "coverage": "100% of ACI-0281 artifacts (human gate ruling, ADR-039, proposal status, task request, agent output)",
+  "unverified_items": [
+    "Real-patient pilot remains WITHHELD until subsequent gates",
+    "GL-OBS-5DAY remains active in code until replacement ADR fully implemented in G1-G3",
+    "40 rehearsal blocking items and 45 UNVERIFIED items remain WITHHELD"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    "repo://docs/adr/ADR-039-FULL-SYSTEM-REHEARSAL-AND-EVIDENCE-GO-LIVE-GATES.md",
+    "repo://docs/governance/FULL-SYSTEM-BEFORE-GO-LIVE-REHEARSAL-PROPOSAL.md"
+  ],
+  "integrity_sha256": "5a764c5fcb43a16a707d61fdbab4c33aad38472faaed80d77b1c5cd794f3f5ca"
+}

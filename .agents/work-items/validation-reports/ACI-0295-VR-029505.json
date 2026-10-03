@@ -1,0 +1,213 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-029505",
+  "work_item_id": "ACI-0295",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "Candidate bcad27635b48b85e9ed8629413e15e6e7cb9b11a; direct Parent 99f14bedb4f4b7ea5b891c7541a26f1e925f02bd",
+  "commands": [
+    "git rev-parse HEAD; git show -s --format=%P HEAD; git status --porcelain=v1 --untracked-files=all",
+    "git diff --name-only 99f14bedb4f4b7ea5b891c7541a26f1e925f02bd..HEAD; git diff --check 99f14bedb4f4b7ea5b891c7541a26f1e925f02bd..HEAD",
+    "Recursive repo:// raw-byte SHA-256 verification over changed controlled JSON files; Node JSON self-hash verification",
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/adapters/stop-write/default-authoritative-reconciliation-verifier.test.ts src/routes/stop-write.test.ts src/database/stop-write-repository.test.ts src/domain/stop-write-latch.test.ts src/app-stop-write-drill.test.ts",
+    "corepack pnpm --filter @ai-clinic/integration test",
+    "corepack pnpm --filter @ai-clinic/doctor-web test",
+    "corepack pnpm typecheck",
+    "Candidate changed-path ESLint and Prettier",
+    "corepack pnpm validate:agent-governance; corepack pnpm validate:work-items; corepack pnpm validate:handoffs; corepack pnpm scan:sensitive-logs",
+    "tsx probe: no-source nonexistent encounter reference and fabricated formal correction resolution",
+    "docker info; local psql availability check"
+  ],
+  "results": [
+    {
+      "command": "Exact candidate, parent, initial clean detached state, and changed paths",
+      "status": "PASS",
+      "detail": "HEAD exactly matched bcad27635b48b85e9ed8629413e15e6e7cb9b11a; direct Parent was 99f14bedb4f4b7ea5b891c7541a26f1e925f02bd; actual 50 changed paths exactly matched AgentOutput; the detached checkout was initially clean."
+    },
+    {
+      "command": "Nested repo references and root self-hashes",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0294-VR-029404.json",
+        "integrity_sha256": "3e42eaa2d37c7ff0f4e134c864fa61082797847ce08ad971c95563a6744ebc07"
+      },
+      "detail": "The ACI-0295, TaskRequest, and AgentOutput self-hashes matched 3/3. Of 26 nested repo references, 25 matched and the pnpm-install.txt raw-byte hash mismatched (declared 93e5f6e9..., actual c5993e6d...)."
+    },
+    {
+      "command": "Frozen dependency install",
+      "status": "PASS",
+      "detail": "corepack pnpm install --frozen-lockfile completed using pnpm 11.16.0."
+    },
+    {
+      "command": "Stop-write targeted tests",
+      "status": "PASS",
+      "detail": "Five relevant test files passed; 34 tests passed, 0 failed."
+    },
+    {
+      "command": "Integration full Vitest suite",
+      "status": "PASS",
+      "detail": "213 files passed, 14 skipped; 1573 tests passed, 36 skipped, 0 failed."
+    },
+    {
+      "command": "Doctor Web full Vitest suite",
+      "status": "PASS",
+      "detail": "54 files passed; 285 tests passed, 0 failed."
+    },
+    {
+      "command": "Workspace typecheck",
+      "status": "PASS",
+      "detail": "All applicable workspace typecheck scripts completed with 0 errors."
+    },
+    {
+      "command": "Candidate changed-path ESLint and Prettier",
+      "status": "PASS",
+      "detail": "Candidate TS/JS changed paths passed ESLint; supported changed source/document/config paths passed Prettier. Raw evidence .txt and SQL files were not passed to Prettier."
+    },
+    {
+      "command": "Governance four-check",
+      "status": "PASS",
+      "detail": "validate:agent-governance, validate:work-items, validate:handoffs, and scan:sensitive-logs passed."
+    },
+    {
+      "command": "Adversarial verifier probes",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/adapters/stop-write/default-authoritative-reconciliation-verifier.ts",
+        "integrity_sha256": "3b50b2ecf66531fb4efa522d41e09d6d75b31ce0b10fd34a42ed2570bb2ef05e"
+      },
+      "detail": "With no authoritative dependencies, enc-does-not-exist-777 was returned as matched with a locally generated receipt. A made-up PAPER-RX discrepancy with FORMAL_CORRECTION_FILED returned verified=true and a locally generated rcpt-corr receipt."
+    },
+    {
+      "command": "Full Candidate git diff --check",
+      "status": "FAIL",
+      "detail": "Three imported raw evidence logs report new blank lines at EOF: doctor-web.txt:74, integration-all.txt:231, integration-targeted.txt:19."
+    },
+    {
+      "command": "Physical PostgreSQL, real FHIR/ERP/OIDC and browser print E2E",
+      "status": "NOT_RUN",
+      "detail": "Docker daemon unavailable (dockerDesktopLinuxEngine pipe missing) and psql not installed. No real platform credentials or production access were used."
+    }
+  ],
+  "coverage": [
+    "OPS-295-00 FAIL: exact SHA, parent and 50/50 paths pass; one of 26 nested references has a raw-byte SHA mismatch, and full diff check reports three EOF whitespace findings.",
+    "OPS-295-01 implementation-level PASS; physical PostgreSQL lock serialization and multi-connection behavior remain UNVERIFIED.",
+    "OPS-295-02 simulation PASS; physical audit rollback and commit outcome-unknown behavior remain UNVERIFIED.",
+    "OPS-295-03 FAIL: missing authority and lookup failures can fall through to format-prefix MATCHED; verifyResolution also treats arbitrary actions as verified.",
+    "OPS-295-04 FAIL: locally generated receipts do not prove formal clinical correction, billing, stock posting or read-after-write verification.",
+    "OPS-295-05 component simulation PASS; browser print, keyboard/zoom and clinic E2E UNVERIFIED.",
+    "OPS-295-06 static checks PASS except the full git diff --check findings; physical migrations remain UNVERIFIED."
+  ],
+  "findings": [
+    {
+      "id": "F0",
+      "severity": "P0",
+      "title": "前置 ACI-0294 安装日志 SHA-256 仍不匹配",
+      "path": ".agents/work-items/validation-reports/ACI-0294-VR-029404.json",
+      "line": 40,
+      "trigger": "在 exact detached Candidate 对 pnpm-install.txt 运行 Get-FileHash -Algorithm SHA256",
+      "impact": "前置验证链所声明的原始安装证据不能以批准的 SHA-256 独立复现；R5 声称的 25/25 引用匹配不成立。",
+      "declared_sha256": "93e5f6e92a379656c7c4d9dc2601cc670b2c366e983bffc8b7244a89e6992191",
+      "actual_sha256": "c5993e6d6f0445b0575728a6e5e3f6998c47e843c6103cc7478c3cbd89fa2776",
+      "minimum_fix": "恢复哈希一致的日志原始字节，或由有权主体作正式勘误并重绑所有受控引用；不可静默重写历史验证报告。",
+      "recheck": "Candidate 中全部 26 个嵌套引用逐一存在且 SHA-256 匹配，三项根自哈希仍有效。"
+    },
+    {
+      "id": "F1",
+      "severity": "P0",
+      "title": "格式前缀和不完整对象读取会伪造权威 MATCHED",
+      "path": "services/integration/src/adapters/stop-write/default-authoritative-reconciliation-verifier.ts",
+      "lines": [105, 122, 195, 220],
+      "related_paths": [
+        "services/integration/src/server.ts",
+        "services/integration/src/domain/doctor-workspace.ts",
+        "services/integration/src/adapters/stop-write/default-authoritative-reconciliation-verifier.test.ts"
+      ],
+      "trigger": "无权威源时使用合法格式前缀提交引用；或使用只有对应患者 Encounter workspace、但没有正式处方的 PAPER-RX；发药查询失败后继续走格式 fallback",
+      "impact": "不存在或业务字段不匹配的记录可变为 MATCHED 并获得本地生成的 officialReceiptId，随后满足会签与 release 条件；PAPER-CHARGE/PAPER-RECONCILE 没有权威逐单核查。",
+      "minimum_fix": "删除前缀/UUID success fallback；每类纸单都必须用对应的权威系统查询完整对象、状态、租户/诊所/患者及业务字段，读失败或依赖缺失一律保持差异且不生成回执。PAPER-RX 查询具体且已签署的 MedicationRequest。",
+      "recheck": "未知 ID、正确前缀但不存在、跨患者/诊所、仅存在 Encounter 但无签署处方、ERP 查询失败等均不匹配，不能会签或释放。"
+    },
+    {
+      "id": "F2",
+      "severity": "P0",
+      "title": "差异处置无正式核对却无条件签发回执并 RESOLVED",
+      "path": "services/integration/src/adapters/stop-write/default-authoritative-reconciliation-verifier.ts",
+      "lines": [237, 260],
+      "related_paths": [
+        "services/integration/src/routes/stop-write.ts",
+        "services/integration/src/database/stop-write-repository.ts",
+        "services/integration/src/adapters/stop-write/default-authoritative-reconciliation-verifier.test.ts"
+      ],
+      "trigger": "对任意现存 DISCREPANCY_FLAGGED 记录提交任一受支持 dispositionAction",
+      "impact": "没有任何正式临床/ERP 写入、回执读取或签名校验时仍返回 verified=true；路由接受本地 SHA 字符串并事务性写 RESOLVED，之后可医生会签并解除停写。",
+      "minimum_fix": "对正式更正/作废执行受控源系统操作并读后核对真实回执；拒绝自由生成的官方回执。OVERWRITE_DENIED 使用单独的有权限裁决审计证据，不得伪装成已更正事实。",
+      "recheck": "伪造 recordId/处置类型、无外部写入、回执缺失/无效、超时/outcome unknown、越范围等都保持差异，审计和事务回滚，不可会签/释放。"
+    },
+    {
+      "id": "F3",
+      "severity": "P1",
+      "title": "新增原始证据日志导致 Candidate diff check 失败",
+      "path": ".agents/work-items/evidence/ACI-0294-VR-029404-review/",
+      "lines": [
+        "doctor-web.txt:74",
+        "integration-all.txt:231",
+        "integration-targeted.txt:19"
+      ],
+      "trigger": "执行 git diff --check Parent..HEAD",
+      "impact": "独立复核协议要求的候选空白/冲突检查未通过；R5 交接仅报告代码/Markdown 子集通过，未覆盖完整候选差异。",
+      "minimum_fix": "保留原始日志字节完整性，调整其受控表示/差异属性以使全量 diff check 通过，同时让嵌套 SHA 可验证。",
+      "recheck": "全量 Parent..HEAD diff check 通过且引用日志 SHA 与批准报告一致。"
+    }
+  ],
+  "unverified_items": [
+    "Physical PostgreSQL migrations 0065/0066, transaction locks, audit rollback and commit outcome-unknown behavior",
+    "Real Medplum/FHIR and ERPNext/Marley reconciliation and formal correction/write-after-read receipt verification",
+    "OIDC, real browser printing, keyboard/zoom and clinic E2E",
+    "Clinical field rehearsal, pilot and production readiness"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0295-VR-029505.md",
+      "integrity_sha256": "6bb8793d1b7d5c26fb856f724c098c21b6f7b3dc4de4f7952153e30bde7b8b61"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0294-VR-029404.json",
+      "integrity_sha256": "3e42eaa2d37c7ff0f4e134c864fa61082797847ce08ad971c95563a6744ebc07"
+    },
+    {
+      "uri": "repo://services/integration/src/adapters/stop-write/default-authoritative-reconciliation-verifier.ts",
+      "integrity_sha256": "3b50b2ecf66531fb4efa522d41e09d6d75b31ce0b10fd34a42ed2570bb2ef05e"
+    },
+    {
+      "uri": "repo://services/integration/src/adapters/stop-write/default-authoritative-reconciliation-verifier.test.ts",
+      "integrity_sha256": "34931aa8b9c6611b5382e89996c9131db1771d656ba294104f0c30d9f3b241c8"
+    },
+    {
+      "uri": "repo://services/integration/src/server.ts",
+      "integrity_sha256": "c1fd247c479b9c47cd99d6930ba302676500e2a1a485cf6d453aca902d0bb66d"
+    },
+    {
+      "uri": "repo://services/integration/src/routes/stop-write.ts",
+      "integrity_sha256": "755300cbffdee7eb182afe6737b6dd992c678c9bb46388dc049a54fc98652188"
+    },
+    {
+      "uri": "repo://services/integration/src/domain/doctor-workspace.ts",
+      "integrity_sha256": "93ba2be4e0e9013fe450a8c91bda92b844ba10dca758d161aea7c151e4f2c62b"
+    },
+    {
+      "uri": "repo://services/integration/src/database/stop-write-repository.ts",
+      "integrity_sha256": "332f7b999637207bfda44546a63712cfd040372a8ff925c38588da0898154cb9"
+    }
+  ],
+  "integrity_sha256": "8e530392f881b97816ddb5b35167f52326757e3c48444c24e11d411aa90e32db"
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0281a001-2026-4281-a281-000000000001",
+  "work_item_id": "ACI-0281",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "requirements-governance",
+  "correlation_id": "0281a001-2026-4281-a281-000000000002",
+  "causation_id": "0281a001-2026-4281-a281-000000000003",
+  "risk_level": "MODERATE",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "evidence": [],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-G0-02-OWNER-POLICY-RULING",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "human_decision",
+          "independent_review"
+        ]
+      }
+    ]
+  },
+  "description": "推进 REL-01 / G0-02 受控政策与范围裁决，书面归档项目所有者选定 Option B 上线路径及全文批准 6 大基线冲突处置决议，发布 ADR-039，并使 G0 阶段正式闭环。",
+  "requested_actions": [
+    "记录并归档项目所有者关于 G0-02 上线演练模式（Option B：G3演练全通后保留限量真实试点）的书面决策凭单",
+    "记录并归档项目所有者对《发布范围闭环账本》第 5 节 6 大基线冲突处置的全文书面批准决议",
+    "起草并发布 ADR-039（全系统上线前演练与多维证据门禁），更新 ADR-INDEX.md",
+    "更新 FULL-SYSTEM-BEFORE-GO-LIVE-REHEARSAL-PROPOSAL.md 状态为 G0 闭环与 Option B 定案",
+    "通过所有治理检查并停在受控状态"
+  ],
+  "forbidden_actions": [
+    "禁止修改业务代码或生产数据库",
+    "禁止提前在代码脚本中删除 GL-OBS-5DAY",
+    "禁止解除 GO_LIVE_WITHHELD 或开启公网流量",
+    "禁止使用真实患者数据",
+    "禁止实施者自我最终验收"
+  ],
+  "integrity_sha256": "5d9b2debede62171c6019a424dc76c164acd79fc641abb92cb0d8e8af8996924"
+}

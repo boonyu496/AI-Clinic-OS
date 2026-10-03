@@ -1,0 +1,303 @@
+{
+  "candidate_sha": "7a7649e821225cc0ce0f43ca16c169ea51057e89",
+  "parent_sha": "7078f198542b0e23d2af6d0f5af965a14d93f22c",
+  "base_sha": "0dd782097a38d1666792467d74adea9c8f6a63fb",
+  "tree_sha": "2e25cd5f077fbe2988f6a13de6c30471ef9a5a4c",
+  "direct_changed_paths": [
+    ".agents/work-items/ACI-0291.json",
+    ".agents/work-items/agent-outputs/ACI-0291.json",
+    ".agents/work-items/handoffs/ACI-0291.md",
+    ".agents/work-items/task-requests/ACI-0291.json",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "services/integration/src/adapters/medplum/medplum-clinical-gateway.test.ts",
+    "services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+    "services/integration/src/ports/clinical-gateway.ts",
+    "services/integration/src/routes/stock-posting.test.ts",
+    "services/integration/src/routes/stock-posting.ts"
+  ],
+  "cumulative_changed_paths": [
+    ".agents/work-items/ACI-0291.json",
+    ".agents/work-items/agent-outputs/ACI-0291.json",
+    ".agents/work-items/handoffs/ACI-0291.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/task-requests/ACI-0291.json",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "services/integration/src/adapters/medplum/medplum-clinical-gateway.test.ts",
+    "services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+    "services/integration/src/adapters/reliability/in-memory-stock-posting-repository.ts",
+    "services/integration/src/database/billing-stock-aci0165.test.ts",
+    "services/integration/src/database/stock-posting-repository.ts",
+    "services/integration/src/ports/clinical-gateway.ts",
+    "services/integration/src/ports/stock-posting.ts",
+    "services/integration/src/routes/stock-posting.test.ts",
+    "services/integration/src/routes/stock-posting.ts",
+    "services/integration/src/testing/aci0243-synthetic-closed-loop.test.ts"
+  ],
+  "git_blob_sha256": {
+    ".agents/work-items/ACI-0291.json": "6d2e57af00207da1b95e7fad9dc42487c18b8bcffc9aadc9e1cf6207ea391fde",
+    ".agents/work-items/agent-outputs/ACI-0291.json": "c356fccf412961e0a7902cdc7a5ef84824bd2f09137a2bd9279be7dfdde247ac",
+    ".agents/work-items/handoffs/ACI-0291.md": "c5724a5f090e69154efb8ef515ed1688c87bdd8ea4203fcbec979b2080a1970e",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md": "8208b8f3581afc956166226480a70bac3bd4ec953ca04229745fba075291b9a8",
+    ".agents/work-items/task-requests/ACI-0291.json": "305b436331e74e328b9bbd44d651ac0371bf5ec8e1b7b6ebf229e367af66828b",
+    "docs/05-INTEGRATION-CONTRACT.md": "565db7db4bfc4ff158ce2b391c4bb214fec0d9bbb2b76e384fb47040682f6324",
+    "services/integration/src/adapters/medplum/medplum-clinical-gateway.test.ts": "4c5d2f27e46ca99dbc7b63cb4036af38e790bc95be727333dc8d0497973dbef7",
+    "services/integration/src/adapters/medplum/medplum-clinical-gateway.ts": "891909e5618490ca44eed04714022e1657af58d64ca6d942ce0cb29b2746e817",
+    "services/integration/src/adapters/reliability/in-memory-stock-posting-repository.ts": "9bcdc072b59086c762068b0319a25e3b932e9d9f7fc8f44b83a1631e75cbd851",
+    "services/integration/src/database/billing-stock-aci0165.test.ts": "0b32ccd6941702af2aa22ad8c84fd074b2faac0ca11f9f56328864c181538e40",
+    "services/integration/src/database/stock-posting-repository.ts": "47f34241381480fe5c745c75dce2cea484dd19ab957c5ffc0a63c7dd7da93fd2",
+    "services/integration/src/ports/clinical-gateway.ts": "cb1e99ea3246cb327976160639f7d2ce1cd519b2f2cda5f410321f334f8d3e8b",
+    "services/integration/src/ports/stock-posting.ts": "4639b68e241835a269fffee5e3cfa21ac59c3be8f23352b19cebb2ed7576c471",
+    "services/integration/src/routes/stock-posting.test.ts": "59b0f130bcf62a19deaad07b02a4a09d06d81ade015eead79e4132705c308a68",
+    "services/integration/src/routes/stock-posting.ts": "7eb222084ac71be96609478ec728094ee08ad29d80fdc334f0f36509b12e9ec0",
+    "services/integration/src/testing/aci0243-synthetic-closed-loop.test.ts": "045006082f662821ad4b432257539eef2db84491f586b10991bf9b7822cae79b"
+  },
+  "worktree_clean": true,
+  "governance": {
+    "work-item": {
+      "schema_errors": [],
+      "selfhash_match": true
+    },
+    "task-request": {
+      "schema_errors": [],
+      "selfhash_match": true
+    },
+    "agent-output": {
+      "schema_errors": [],
+      "selfhash_match": true
+    }
+  },
+  "repo_refs": [
+    {
+      "from": "work-item",
+      "path": ".agents/work-items/task-requests/ACI-0291.json",
+      "expected_sha256": "305b436331e74e328b9bbd44d651ac0371bf5ec8e1b7b6ebf229e367af66828b",
+      "actual_sha256": "305b436331e74e328b9bbd44d651ac0371bf5ec8e1b7b6ebf229e367af66828b",
+      "match": true
+    },
+    {
+      "from": "work-item",
+      "path": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "expected_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "actual_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "match": true
+    },
+    {
+      "from": "work-item",
+      "path": ".agents/work-items/agent-outputs/ACI-0291.json",
+      "expected_sha256": "c356fccf412961e0a7902cdc7a5ef84824bd2f09137a2bd9279be7dfdde247ac",
+      "actual_sha256": "c356fccf412961e0a7902cdc7a5ef84824bd2f09137a2bd9279be7dfdde247ac",
+      "match": true
+    },
+    {
+      "from": "task-request",
+      "path": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "expected_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "actual_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "match": true
+    },
+    {
+      "from": "task-request",
+      "path": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "expected_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "actual_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "match": true
+    },
+    {
+      "from": "task-request",
+      "path": "docs/adr/ADR-016-STOCK-POSTING-AND-ERP-FHIR-IDEMPOTENT-SEAM.md",
+      "expected_sha256": "c19db8457fdc551b3a999ce9d6241b571b0f4d4833b68f5982bd3a2e24f9e39f",
+      "actual_sha256": "c19db8457fdc551b3a999ce9d6241b571b0f4d4833b68f5982bd3a2e24f9e39f",
+      "match": true
+    },
+    {
+      "from": "task-request",
+      "path": "docs/adr/ADR-032-CLINICAL-DRUG-ERP-ITEM-MAPPING.md",
+      "expected_sha256": "80fd8a1177ec5e4f3a0cf5371a7920b744d884d21b27e51dce52d090cae7611a",
+      "actual_sha256": "80fd8a1177ec5e4f3a0cf5371a7920b744d884d21b27e51dce52d090cae7611a",
+      "match": true
+    },
+    {
+      "from": "agent-output",
+      "path": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "expected_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "actual_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "match": true
+    },
+    {
+      "from": "agent-output",
+      "path": "docs/05-INTEGRATION-CONTRACT.md",
+      "expected_sha256": "565db7db4bfc4ff158ce2b391c4bb214fec0d9bbb2b76e384fb47040682f6324",
+      "actual_sha256": "565db7db4bfc4ff158ce2b391c4bb214fec0d9bbb2b76e384fb47040682f6324",
+      "match": true
+    },
+    {
+      "from": "agent-output",
+      "path": "docs/adr/ADR-016-STOCK-POSTING-AND-ERP-FHIR-IDEMPOTENT-SEAM.md",
+      "expected_sha256": "c19db8457fdc551b3a999ce9d6241b571b0f4d4833b68f5982bd3a2e24f9e39f",
+      "actual_sha256": "c19db8457fdc551b3a999ce9d6241b571b0f4d4833b68f5982bd3a2e24f9e39f",
+      "match": true
+    },
+    {
+      "from": "agent-output",
+      "path": "docs/adr/ADR-015-DISPENSE-VERIFICATION-AND-SOLO-NURSE-SECOND-CHECK.md",
+      "expected_sha256": "23318ecd42e57de5b07a299ee0eab3e22deaa761d784dd7aeb0a9707da9cc2d3",
+      "actual_sha256": "23318ecd42e57de5b07a299ee0eab3e22deaa761d784dd7aeb0a9707da9cc2d3",
+      "match": true
+    },
+    {
+      "from": "agent-output",
+      "path": "docs/adr/ADR-032-CLINICAL-DRUG-ERP-ITEM-MAPPING.md",
+      "expected_sha256": "80fd8a1177ec5e4f3a0cf5371a7920b744d884d21b27e51dce52d090cae7611a",
+      "actual_sha256": "80fd8a1177ec5e4f3a0cf5371a7920b744d884d21b27e51dce52d090cae7611a",
+      "match": true
+    },
+    {
+      "from": "agent-output",
+      "path": "services/integration/src/domain/stock-posting.ts",
+      "expected_sha256": "3544130909e858de0a323e795ee0adf6601327812b6bd5aa2989b8ab95732860",
+      "actual_sha256": "3544130909e858de0a323e795ee0adf6601327812b6bd5aa2989b8ab95732860",
+      "match": true
+    },
+    {
+      "from": "agent-output",
+      "path": "services/integration/src/routes/stock-posting.ts",
+      "expected_sha256": "7eb222084ac71be96609478ec728094ee08ad29d80fdc334f0f36509b12e9ec0",
+      "actual_sha256": "7eb222084ac71be96609478ec728094ee08ad29d80fdc334f0f36509b12e9ec0",
+      "match": true
+    },
+    {
+      "from": "agent-output",
+      "path": "services/integration/src/routes/stock-posting.test.ts",
+      "expected_sha256": "59b0f130bcf62a19deaad07b02a4a09d06d81ade015eead79e4132705c308a68",
+      "actual_sha256": "59b0f130bcf62a19deaad07b02a4a09d06d81ade015eead79e4132705c308a68",
+      "match": true
+    },
+    {
+      "from": "agent-output",
+      "path": "services/integration/src/adapters/erpnext/erpnext-rest-inventory-writer.ts",
+      "expected_sha256": "1d70f9b6951b33f4ae758021be0193229ddbae2f1d6fee4460ea09f939aed331",
+      "actual_sha256": "1d70f9b6951b33f4ae758021be0193229ddbae2f1d6fee4460ea09f939aed331",
+      "match": true
+    },
+    {
+      "from": "agent-output",
+      "path": "services/integration/src/adapters/erpnext/erpnext-rest-inventory-writer.test.ts",
+      "expected_sha256": "d2c0a7cbff18c1cf89cf30c55ab128cb38cf08ab5bc10b85290df35de4ee7b5d",
+      "actual_sha256": "d2c0a7cbff18c1cf89cf30c55ab128cb38cf08ab5bc10b85290df35de4ee7b5d",
+      "match": true
+    },
+    {
+      "from": "agent-output",
+      "path": "services/integration/src/domain/clinical-drug-erp-mapping.ts",
+      "expected_sha256": "144f41dd1e6a3c24e0259b50dc045612861f46fbcc0728599ae19b1fc4a0bdc3",
+      "actual_sha256": "144f41dd1e6a3c24e0259b50dc045612861f46fbcc0728599ae19b1fc4a0bdc3",
+      "match": true
+    },
+    {
+      "from": "agent-output",
+      "path": "services/integration/src/routes/clinical-drug-erp-mapping.test.ts",
+      "expected_sha256": "2daf3ac9de7e1bfb6d5ad2c1f9e7f2a0df34752a3f753ffe0a3edfa200957663",
+      "actual_sha256": "2daf3ac9de7e1bfb6d5ad2c1f9e7f2a0df34752a3f753ffe0a3edfa200957663",
+      "match": true
+    },
+    {
+      "from": "agent-output",
+      "path": "services/integration/src/routes/dispensing.ts",
+      "expected_sha256": "827d023f558ef4235ef208d6154e4e95ac5a9a5dec100997be23a1f285fed7c5",
+      "actual_sha256": "827d023f558ef4235ef208d6154e4e95ac5a9a5dec100997be23a1f285fed7c5",
+      "match": true
+    },
+    {
+      "from": "agent-output",
+      "path": "services/integration/src/routes/dispensing.test.ts",
+      "expected_sha256": "1d3b3d63b532c4fea80bea828c45e7157d8e5ee80ab62eff7e0ca0e305010136",
+      "actual_sha256": "1d3b3d63b532c4fea80bea828c45e7157d8e5ee80ab62eff7e0ca0e305010136",
+      "match": true
+    },
+    {
+      "from": "agent-output",
+      "path": "services/integration/src/database/billing-stock-aci0165.test.ts",
+      "expected_sha256": "0b32ccd6941702af2aa22ad8c84fd074b2faac0ca11f9f56328864c181538e40",
+      "actual_sha256": "0b32ccd6941702af2aa22ad8c84fd074b2faac0ca11f9f56328864c181538e40",
+      "match": true
+    },
+    {
+      "from": "agent-output",
+      "path": "services/integration/src/ports/stock-posting.ts",
+      "expected_sha256": "4639b68e241835a269fffee5e3cfa21ac59c3be8f23352b19cebb2ed7576c471",
+      "actual_sha256": "4639b68e241835a269fffee5e3cfa21ac59c3be8f23352b19cebb2ed7576c471",
+      "match": true
+    },
+    {
+      "from": "agent-output",
+      "path": "services/integration/src/database/stock-posting-repository.ts",
+      "expected_sha256": "47f34241381480fe5c745c75dce2cea484dd19ab957c5ffc0a63c7dd7da93fd2",
+      "actual_sha256": "47f34241381480fe5c745c75dce2cea484dd19ab957c5ffc0a63c7dd7da93fd2",
+      "match": true
+    },
+    {
+      "from": "agent-output",
+      "path": "services/integration/src/adapters/reliability/in-memory-stock-posting-repository.ts",
+      "expected_sha256": "9bcdc072b59086c762068b0319a25e3b932e9d9f7fc8f44b83a1631e75cbd851",
+      "actual_sha256": "9bcdc072b59086c762068b0319a25e3b932e9d9f7fc8f44b83a1631e75cbd851",
+      "match": true
+    },
+    {
+      "from": "agent-output",
+      "path": "services/integration/src/testing/aci0243-synthetic-closed-loop.test.ts",
+      "expected_sha256": "045006082f662821ad4b432257539eef2db84491f586b10991bf9b7822cae79b",
+      "actual_sha256": "045006082f662821ad4b432257539eef2db84491f586b10991bf9b7822cae79b",
+      "match": true
+    },
+    {
+      "from": "agent-output",
+      "path": "services/integration/src/ports/clinical-gateway.ts",
+      "expected_sha256": "cb1e99ea3246cb327976160639f7d2ce1cd519b2f2cda5f410321f334f8d3e8b",
+      "actual_sha256": "cb1e99ea3246cb327976160639f7d2ce1cd519b2f2cda5f410321f334f8d3e8b",
+      "match": true
+    },
+    {
+      "from": "agent-output",
+      "path": "services/integration/src/adapters/medplum/medplum-clinical-gateway.ts",
+      "expected_sha256": "891909e5618490ca44eed04714022e1657af58d64ca6d942ce0cb29b2746e817",
+      "actual_sha256": "891909e5618490ca44eed04714022e1657af58d64ca6d942ce0cb29b2746e817",
+      "match": true
+    },
+    {
+      "from": "agent-output",
+      "path": "services/integration/src/adapters/medplum/medplum-clinical-gateway.test.ts",
+      "expected_sha256": "4c5d2f27e46ca99dbc7b63cb4036af38e790bc95be727333dc8d0497973dbef7",
+      "actual_sha256": "4c5d2f27e46ca99dbc7b63cb4036af38e790bc95be727333dc8d0497973dbef7",
+      "match": true
+    },
+    {
+      "from": "agent-output",
+      "path": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "expected_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "actual_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "match": true
+    },
+    {
+      "from": "agent-output",
+      "path": ".agents/work-items/handoffs/ACI-0291.md",
+      "expected_sha256": "c5724a5f090e69154efb8ef515ed1688c87bdd8ea4203fcbec979b2080a1970e",
+      "actual_sha256": "c5724a5f090e69154efb8ef515ed1688c87bdd8ea4203fcbec979b2080a1970e",
+      "match": true
+    },
+    {
+      "from": "agent-output",
+      "path": ".agents/work-items/handoffs/ACI-0291.md",
+      "expected_sha256": "c5724a5f090e69154efb8ef515ed1688c87bdd8ea4203fcbec979b2080a1970e",
+      "actual_sha256": "c5724a5f090e69154efb8ef515ed1688c87bdd8ea4203fcbec979b2080a1970e",
+      "match": true
+    },
+    {
+      "from": "agent-output",
+      "path": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "expected_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "actual_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "match": true
+    }
+  ],
+  "all_checks_pass": true
+}

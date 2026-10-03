@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0302",
   "title": "REL-03 / G3-01 全系统整套上线演练准备、生产等价环境装配预检与固定脚本执行",
   "construction_phase": "RELEASE",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -73,8 +73,12 @@
     "note": "antigravity@host consolidated baseline incorporating Dimension 4 live rehearsal PASS with F01-F05 repairs"
   },
   "validation_report_ref": {
-    "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030216.json",
-    "integrity_sha256": "1042b863d221f84f21707064223bfc1d75a52454b929a3439a09f611c9d7c328"
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030219.json",
+    "integrity_sha256": "a6b8ba31aff92b865f8422e79eb2f9e5b89c07e268a27c19a9193fc9bca6457e"
   },
-  "integrity_sha256": "f8940b8c514c6508e8747631185e59fff6c63953f51d635702bffb2a2151a4d3"
+  "approval_receipt_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0302-owner-final-acceptance.json",
+    "integrity_sha256": "bf310f39c39969aa4fd832946fd1b1ba643c7fc0db432d6e8c32908051bd900f"
+  },
+  "integrity_sha256": "a0f4e40d48a2706fb6c1e447b608cf052c8d899d16fbf0a64df3ecdf542229aa"
 }

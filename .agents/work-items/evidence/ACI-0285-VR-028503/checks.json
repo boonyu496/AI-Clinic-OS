@@ -1,0 +1,90 @@
+[
+  {
+    "name": "model",
+    "command": "node infra/operations/pre-pilot-gates/verify-clin-core-e2e.mjs --self-test",
+    "exit_code": 0,
+    "elapsed_ms": 445,
+    "evidence": ".agents/work-items/evidence/ACI-0285-VR-028503/model.txt",
+    "sha256": "5991b60fcd8f4388cc53debfedafc7b950575613a817e2b5cec4307a1314e458"
+  },
+  {
+    "name": "model-unit",
+    "command": "node --test infra/operations/pre-pilot-gates/verify-clin-core-e2e.test.mjs",
+    "exit_code": 0,
+    "elapsed_ms": 578,
+    "evidence": ".agents/work-items/evidence/ACI-0285-VR-028503/model-unit.txt",
+    "sha256": "2e7ead48764315df64b9a89a5d76412794cd2850c7b9abc1f45bb2c3f0cb237b"
+  },
+  {
+    "name": "production-target",
+    "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run src/routes/clin-core-chain.test.ts src/routes/patients.test.ts src/routes/encounters.test.ts src/adapters/medplum/medplum-clinical-gateway.test.ts src/database/patient-confirmation-gate.test.ts src/database/patient-confirmation-audit-repository.test.ts src/domain/authorization.test.ts src/testing/clin-core-postgres.test.ts --maxWorkers=2 --reporter=json --outputFile=../../.agents/work-items/evidence/ACI-0285-VR-028503/production-target.json",
+    "exit_code": 0,
+    "elapsed_ms": 5387,
+    "evidence": ".agents/work-items/evidence/ACI-0285-VR-028503/production-target.txt",
+    "sha256": "0b761ad85ebea9478a666f2b2f5e5b16a27c72d852639387ea6ffeec615eee0c"
+  },
+  {
+    "name": "frontend-target",
+    "command": "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run src/api/encounter-start-recovery.test.ts src/workspace/EncounterStartRecovery.test.tsx --maxWorkers=2 --reporter=json --outputFile=../../.agents/work-items/evidence/ACI-0285-VR-028503/frontend-target.json",
+    "exit_code": 0,
+    "elapsed_ms": 4165,
+    "evidence": ".agents/work-items/evidence/ACI-0285-VR-028503/frontend-target.txt",
+    "sha256": "870315ea1361dce9639f180882282b71dff020a2875e6783e0998d37a02ce0ae"
+  },
+  {
+    "name": "types",
+    "command": "corepack pnpm typecheck",
+    "exit_code": 0,
+    "elapsed_ms": 10389,
+    "evidence": ".agents/work-items/evidence/ACI-0285-VR-028503/types.txt",
+    "sha256": "4e85821492fc7dbcd147fe46e5712f1b1dd0542ac0158af7a763eb4ec8b6a043"
+  },
+  {
+    "name": "clin-types",
+    "command": "corepack pnpm --filter @ai-clinic/integration exec tsc -p tsconfig.clin-core-tests.json --noEmit",
+    "exit_code": 0,
+    "elapsed_ms": 3884,
+    "evidence": ".agents/work-items/evidence/ACI-0285-VR-028503/clin-types.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "governance",
+    "command": "corepack pnpm validate:agent-governance",
+    "exit_code": 0,
+    "elapsed_ms": 851,
+    "evidence": ".agents/work-items/evidence/ACI-0285-VR-028503/governance.txt",
+    "sha256": "b0a4e5c806f95439815b10d5a41efbadf45da896e71c21e742e42261cc4a7456"
+  },
+  {
+    "name": "work-items",
+    "command": "corepack pnpm validate:work-items",
+    "exit_code": 0,
+    "elapsed_ms": 938,
+    "evidence": ".agents/work-items/evidence/ACI-0285-VR-028503/work-items.txt",
+    "sha256": "622df4e5c3d8430762d80151c410542a142f58dab4d57fdff012bf2bd61aebbe"
+  },
+  {
+    "name": "handoffs",
+    "command": "corepack pnpm validate:handoffs",
+    "exit_code": 0,
+    "elapsed_ms": 975,
+    "evidence": ".agents/work-items/evidence/ACI-0285-VR-028503/handoffs.txt",
+    "sha256": "8b4242c0378429189e8029e954bba5f45088c3dbf0c14725a0d3e17dad7c3f34"
+  },
+  {
+    "name": "sensitive",
+    "command": "corepack pnpm scan:sensitive-logs",
+    "exit_code": 0,
+    "elapsed_ms": 1246,
+    "evidence": ".agents/work-items/evidence/ACI-0285-VR-028503/sensitive.txt",
+    "sha256": "c3842c78a1b9e63d8afc56d336c485860f807dd6915147383bbae531aafa5b16"
+  },
+  {
+    "name": "format",
+    "command": "corepack pnpm exec prettier --check .agents/work-items/ACI-0285.json .agents/work-items/agent-outputs/ACI-0285.json .agents/work-items/human-gates/ACI-0285-owner-encounter-registration-policy-ruling.json",
+    "exit_code": 0,
+    "elapsed_ms": 945,
+    "evidence": ".agents/work-items/evidence/ACI-0285-VR-028503/format.txt",
+    "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+  }
+]

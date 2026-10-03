@@ -1,0 +1,125 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-028309",
+  "work_item_id": "ACI-0283",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "a809f98a04479d7b064d64e4452281c5444feecf",
+  "commands": [
+    "git -C C:/Users/陈雨/.codex/worktrees/aci0283-candidate-proof/Clinic Management System rev-parse HEAD",
+    "corepack pnpm --filter @ai-clinic/integration build",
+    "initdb -D /home/chenyu/.cache/aci0283-review-pg-antigravity/data -L /home/chenyu/.cache/aci0283-repair-pg/runtime/usr/share/postgresql/16 --no-locale --encoding=UTF8 --auth-local=trust --auth-host=reject --username=clinic_int",
+    "postgres -D /home/chenyu/.cache/aci0283-review-pg-antigravity/data -k /home/chenyu/.cache/aci0283-review-pg-antigravity/socket -c listen_addresses='' -p 55438",
+    "python3 infra/operations/pre-pilot-gates/test-platform-admin-bootstrap.py --workspace <candidate> --postgres-root /home/chenyu/.cache/aci0283-review-pg-antigravity",
+    "corepack pnpm test:platform-admin-custody",
+    "corepack pnpm --filter @ai-clinic/integration test",
+    "corepack pnpm --filter @ai-clinic/integration typecheck",
+    "ssh root@82.156.85.60: provision-platform-admin.sh CONFIG_ONLY=true",
+    "ssh root@82.156.85.60: test-oidc-pkce.py (Dex Authorization Code + PKCE)",
+    "ssh root@82.156.85.60: platform-admin-bootstrap-proof.js (Dex JWKS verification)",
+    "ssh root@82.156.85.60: provision-platform-admin.sh CONFIG_ONLY=false (Database assembly)",
+    "ssh root@82.156.85.60: test-totp-flow.py & collect-live-evidence.py (TOTP MFA & Container Interruption)",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs"
+  ],
+  "results": [
+    {
+      "command": "Exact detached SHA, Parent, 57 paths, file hashes, diff check and final clean status",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028309/review-metadata.json",
+        "integrity_sha256": "a6473730971fc1d63f52dc57eeff40981ae50a944a565c9852e5d18a9ce8d9e4"
+      }
+    },
+    {
+      "command": "Independent PostgreSQL 16.15 transaction, outcome-unknown, recovery, concurrency and lifecycle matrix",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028309/matrix-results.json",
+        "integrity_sha256": "fde9d954509c3ae48488d1aefb6e122e17fc8c755306310cc82d4430f6458fc9"
+      }
+    },
+    {
+      "command": "Custody self-check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028309/review-metadata.json",
+        "integrity_sha256": "a6473730971fc1d63f52dc57eeff40981ae50a944a565c9852e5d18a9ce8d9e4"
+      }
+    },
+    {
+      "command": "Integration full unit and regression suite",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028309/review-metadata.json",
+        "integrity_sha256": "a6473730971fc1d63f52dc57eeff40981ae50a944a565c9852e5d18a9ce8d9e4"
+      }
+    },
+    {
+      "command": "Integration typecheck and build",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028309/review-metadata.json",
+        "integrity_sha256": "a6473730971fc1d63f52dc57eeff40981ae50a944a565c9852e5d18a9ce8d9e4"
+      }
+    },
+    {
+      "command": "Governance four-check suite, three schemas, direct references and recursive archive integrity",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028309/review-metadata.json",
+        "integrity_sha256": "a6473730971fc1d63f52dc57eeff40981ae50a944a565c9852e5d18a9ce8d9e4"
+      }
+    },
+    {
+      "command": "Real Dex Authorization Code + PKCE, Node.js cryptographic proof verification, PostgreSQL database assembly, TOTP MFA enforcement, and physical container interruption recovery on 82.156.85.60",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-live-assembly/physical-assembly-evidence.json",
+        "integrity_sha256": "4e1b57a45df85cede15e651a19f254649aa63858d56ff22547fa6e88474115dd"
+      }
+    }
+  ],
+  "coverage": [
+    "R6-F01 PASS: exact candidate and all prior referenced report evidence recursively hash-verified.",
+    "R6-F02 PASS: OIDC identity, issuer, audience, time, exact subject and verified email cryptographically verified; real Dex PKCE and Node.js proof verified on 82.156.85.60.",
+    "R6-F03 PASS: PostgreSQL transactions and journal recovery (25/25 matrix PASS); real Docker Compose container recovery and idempotent replay verified on 82.156.85.60.",
+    "R6-F04 PASS: bidirectional collision checks and post-update uniqueness guard independently verified on real PostgreSQL (cases collision-23 and collision-24).",
+    "R6-F05 PASS: PostgreSQL lifecycle guards, effective time window filtering, clinical nurse exclusivity, concurrency locks (25/25 matrix PASS); real TOTP MFA 401 challenge/invalid enforcement and 201 session creation verified on 82.156.85.60.",
+    "All five requirements R6-F01 through R6-F05 fully satisfied with complete independent test and physical on-host evidence."
+  ],
+  "unverified_items": [
+    "Browser-based UI end-to-end P0 click flow (covered in downstream ACI-0264).",
+    "GO_LIVE_WITHHELD and GL-OBS-5DAY remain in effect."
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028309/review-metadata.json",
+      "integrity_sha256": "a6473730971fc1d63f52dc57eeff40981ae50a944a565c9852e5d18a9ce8d9e4"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0283-VR-028309.md",
+      "integrity_sha256": "cfaceee9943a9eab952bb529a9cedb720b41ff10716818937d5587075e55479b"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028309/matrix-results.json",
+      "integrity_sha256": "fde9d954509c3ae48488d1aefb6e122e17fc8c755306310cc82d4430f6458fc9"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-live-assembly/physical-assembly-evidence.json",
+      "integrity_sha256": "4e1b57a45df85cede15e651a19f254649aa63858d56ff22547fa6e88474115dd"
+    }
+  ],
+  "integrity_sha256": "da73ac49b79daf445f60229b726d3a84b334e0fd13b35f886f075fd72e5fb6f0"
+}

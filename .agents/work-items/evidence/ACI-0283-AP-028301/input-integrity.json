@@ -1,0 +1,85 @@
+[
+  {
+    "file": ".agents/work-items/ACI-0283.json",
+    "selfHashPassed": true
+  },
+  {
+    "source": ".agents/work-items/ACI-0283.json",
+    "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    "hashPassed": true
+  },
+  {
+    "source": ".agents/work-items/ACI-0283.json",
+    "target": ".agents/work-items/task-requests/ACI-0283.json",
+    "hashPassed": true
+  },
+  {
+    "source": ".agents/work-items/ACI-0283.json",
+    "target": ".agents/work-items/agent-outputs/ACI-0283.json",
+    "hashPassed": true
+  },
+  {
+    "source": ".agents/work-items/ACI-0283.json",
+    "target": ".agents/work-items/validation-reports/ACI-0283-VR-028309.json",
+    "hashPassed": true
+  },
+  {
+    "file": ".agents/work-items/validation-reports/ACI-0283-VR-028309.json",
+    "selfHashPassed": true
+  },
+  {
+    "source": ".agents/work-items/validation-reports/ACI-0283-VR-028309.json",
+    "target": ".agents/work-items/evidence/ACI-0283-VR-028309/review-metadata.json",
+    "hashPassed": true
+  },
+  {
+    "source": ".agents/work-items/validation-reports/ACI-0283-VR-028309.json",
+    "target": ".agents/work-items/evidence/ACI-0283-VR-028309/matrix-results.json",
+    "hashPassed": true
+  },
+  {
+    "source": ".agents/work-items/validation-reports/ACI-0283-VR-028309.json",
+    "target": ".agents/work-items/evidence/ACI-0283-VR-028309/review-metadata.json",
+    "hashPassed": true
+  },
+  {
+    "source": ".agents/work-items/validation-reports/ACI-0283-VR-028309.json",
+    "target": ".agents/work-items/evidence/ACI-0283-VR-028309/review-metadata.json",
+    "hashPassed": true
+  },
+  {
+    "source": ".agents/work-items/validation-reports/ACI-0283-VR-028309.json",
+    "target": ".agents/work-items/evidence/ACI-0283-VR-028309/review-metadata.json",
+    "hashPassed": true
+  },
+  {
+    "source": ".agents/work-items/validation-reports/ACI-0283-VR-028309.json",
+    "target": ".agents/work-items/evidence/ACI-0283-VR-028309/review-metadata.json",
+    "hashPassed": true
+  },
+  {
+    "source": ".agents/work-items/validation-reports/ACI-0283-VR-028309.json",
+    "target": ".agents/work-items/evidence/ACI-0283-live-assembly/physical-assembly-evidence.json",
+    "hashPassed": true
+  },
+  {
+    "source": ".agents/work-items/validation-reports/ACI-0283-VR-028309.json",
+    "target": ".agents/work-items/evidence/ACI-0283-VR-028309/review-metadata.json",
+    "hashPassed": true
+  },
+  {
+    "source": ".agents/work-items/validation-reports/ACI-0283-VR-028309.json",
+    "target": ".agents/work-items/validation-reports/ACI-0283-VR-028309.md",
+    "hashPassed": true
+  },
+  {
+    "source": ".agents/work-items/validation-reports/ACI-0283-VR-028309.json",
+    "target": ".agents/work-items/evidence/ACI-0283-VR-028309/matrix-results.json",
+    "hashPassed": true
+  },
+  {
+    "source": ".agents/work-items/validation-reports/ACI-0283-VR-028309.json",
+    "target": ".agents/work-items/evidence/ACI-0283-live-assembly/physical-assembly-evidence.json",
+    "hashPassed": true
+  }
+]

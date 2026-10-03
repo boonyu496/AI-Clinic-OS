@@ -1,0 +1,88 @@
+[
+  {
+    "id": "P01",
+    "evidence_level": "SIMULATED_DEPENDENCIES_PRODUCTION_CODE",
+    "observed": {
+      "http": 503,
+      "receiptRows": 1,
+      "unauditedReceiptBindable": true
+    }
+  },
+  {
+    "id": "P01",
+    "evidence_level": "SIMULATED_DEPENDENCIES_PRODUCTION_CODE",
+    "observed": {
+      "http": 503,
+      "receiptRows": 1,
+      "unauditedReceiptBindable": true
+    }
+  },
+  {
+    "id": "P02",
+    "evidence_level": "SIMULATED_DEPENDENCIES_PRODUCTION_CODE",
+    "observed": {
+      "http": 503,
+      "bindingCommitted": true,
+      "encounterCalled": false,
+      "newKeyBlocked": true
+    }
+  },
+  {
+    "id": "P03-NURSE",
+    "evidence_level": "SIMULATED_DEPENDENCIES_PRODUCTION_CODE",
+    "observed": {
+      "http": 200,
+      "qualified": false
+    }
+  },
+  {
+    "id": "P03-CLINIC_ADMIN",
+    "evidence_level": "SIMULATED_DEPENDENCIES_PRODUCTION_CODE",
+    "observed": {
+      "http": 200,
+      "qualified": false
+    }
+  },
+  {
+    "id": "P03-DOCTOR",
+    "evidence_level": "SIMULATED_DEPENDENCIES_PRODUCTION_CODE",
+    "observed": {
+      "http": 200,
+      "qualified": false
+    }
+  },
+  {
+    "id": "P04",
+    "evidence_level": "SIMULATED_DEPENDENCIES_PRODUCTION_CODE",
+    "observed": {
+      "scopeFilterSent": "https://ai-clinic.local/fhir/tag/clinic-scope|tenant-a:clinic-a",
+      "returnedOutOfScopeId": "outside-scope"
+    }
+  },
+  {
+    "id": "P04",
+    "evidence_level": "SIMULATED_DEPENDENCIES_PRODUCTION_CODE",
+    "observed": {
+      "scopeFilterSent": "https://ai-clinic.local/fhir/tag/clinic-scope|tenant-a:clinic-a",
+      "returnedOutOfScopeId": "outside-scope"
+    }
+  },
+  {
+    "id": "P05",
+    "evidence_level": "SIMULATED_DEPENDENCIES_PRODUCTION_CODE",
+    "observed": {
+      "actualFhirSubject": "Patient/p1",
+      "returnedPatientId": "p2",
+      "returnedId": "first-encounter"
+    }
+  },
+  {
+    "id": "P06",
+    "evidence_level": "SIMULATED_DEPENDENCIES_PRODUCTION_CODE",
+    "observed": {
+      "http": 200,
+      "receiptEncounterId": null,
+      "reconciliationShown": false
+    }
+  }
+]

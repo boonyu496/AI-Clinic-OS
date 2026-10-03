@@ -1,0 +1,396 @@
+{
+  "candidate": "aa2f7a0a839d372fd61b2759a1a000216a3318b9",
+  "immediate_parent": "95a897f6cce3b8521d800037d0b7d87f9f5ec047",
+  "initial_status": "",
+  "checks": [
+    {
+      "file": ".agents/work-items/ACI-0285.json",
+      "kind": "self",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/ACI-0285.json",
+      "kind": "reference",
+      "target": ".agents/work-items/human-gates/ACI-0285-owner-encounter-registration-policy-ruling.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/ACI-0285.json",
+      "kind": "reference",
+      "target": ".agents/work-items/task-requests/ACI-0285.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/ACI-0285.json",
+      "kind": "reference",
+      "target": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/task-requests/ACI-0285.json",
+      "kind": "self",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/task-requests/ACI-0285.json",
+      "kind": "reference",
+      "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/task-requests/ACI-0285.json",
+      "kind": "reference",
+      "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/task-requests/ACI-0285.json",
+      "kind": "reference",
+      "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/task-requests/ACI-0285.json",
+      "kind": "reference",
+      "target": ".agents/work-items/human-gates/ACI-0285-owner-encounter-registration-policy-ruling.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "kind": "self",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "kind": "reference",
+      "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/production-target.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/production-target.txt",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/frontend-target.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/checks.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "kind": "reference",
+      "target": "infra/operations/pre-pilot-gates/verify-clin-core-e2e.mjs",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "kind": "reference",
+      "target": "infra/operations/pre-pilot-gates/verify-clin-core-e2e.test.mjs",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "kind": "reference",
+      "target": "services/integration/src/routes/patients.test.ts",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-repair/implementation-matrix.md",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/root-cause-plan.md",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "kind": "reference",
+      "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "kind": "reference",
+      "target": ".agents/work-items/human-gates/ACI-0285-owner-encounter-registration-policy-ruling.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/reviewer-separation.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/reviewer-separation.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0285.json",
+      "kind": "reference",
+      "target": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "self",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/model.txt",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/model-unit.txt",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/production-target.txt",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/frontend-target.txt",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/types.txt",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/clin-types.txt",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/governance.txt",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/work-items.txt",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/handoffs.txt",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/sensitive.txt",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/format.txt",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/repair-governance-exits.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/integration-full.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/frontend-full.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/candidate-audit.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/repair-audit.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/validation-reports/ACI-0285-VR-028503.md",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/candidate-audit.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/candidate-schema.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/candidate-locations.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/matrix-results.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/root-cause-plan.md",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/repair-audit.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/repair-schema.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/repair-contract.txt",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/repair-format-check.txt",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/reviewer-separation.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/environment.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/checks.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/production-target.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/frontend-target.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/integration-full.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/frontend-full.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/previous-round.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/previous-round.md",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/original-path-verification.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/original-candidate-binding.json",
+      "valid": true
+    },
+    {
+      "file": ".agents/work-items/validation-reports/ACI-0285-VR-028503.json",
+      "kind": "reference",
+      "target": ".agents/work-items/evidence/ACI-0285-VR-028503/repair-governance-exits.json",
+      "valid": true
+    }
+  ],
+  "checks_passed": 64,
+  "checks_failed": 0,
+  "schema_exit": 0,
+  "schema_output": "[]\r\n",
+  "contract_exit": 0,
+  "contract_output": "PASS: synchronized forbidden actions/acceptance/paths; Option A; physician boundary; pending non-author acceptance; matrix/document status.\n",
+  "diff_check_exit": 0,
+  "final_status": "",
+  "evidence_level": "AUTHOR_CLEAN_CHECKOUT_SELF_VERIFICATION_NOT_INDEPENDENT_ACCEPTANCE"
+}

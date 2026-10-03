@@ -1,0 +1,167 @@
+{
+  "results": [
+    {
+      "file": ".agents/work-items/ACI-0283.json",
+      "kind": "selfHash",
+      "pass": true,
+      "canonicalization": "prettyLF"
+    },
+    {
+      "file": ".agents/work-items/ACI-0283.json",
+      "ref": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "kind": "byteHash",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/ACI-0283.json",
+      "ref": ".agents/work-items/task-requests/ACI-0283.json",
+      "kind": "byteHash",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/ACI-0283.json",
+      "ref": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "kind": "byteHash",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/ACI-0283.json",
+      "ref": ".agents/work-items/validation-reports/ACI-0283-VR-028307.json",
+      "kind": "byteHash",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/task-requests/ACI-0283.json",
+      "kind": "selfHash",
+      "pass": true,
+      "canonicalization": "prettyLF"
+    },
+    {
+      "file": ".agents/work-items/task-requests/ACI-0283.json",
+      "ref": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "kind": "byteHash",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/task-requests/ACI-0283.json",
+      "ref": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "kind": "byteHash",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/task-requests/ACI-0283.json",
+      "ref": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "kind": "byteHash",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "kind": "selfHash",
+      "pass": true,
+      "canonicalization": "prettyLF"
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "ref": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "kind": "byteHash",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "ref": ".agents/work-items/evidence/ACI-0283-codex-root-repair/integration-results.json",
+      "kind": "byteHash",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "ref": ".agents/work-items/evidence/ACI-0283-codex-root-repair/code-check-results.json",
+      "kind": "byteHash",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "ref": ".agents/work-items/evidence/ACI-0283-codex-root-repair/role-change.json",
+      "kind": "byteHash",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "ref": ".agents/work-items/evidence/ACI-0283-codex-root-repair/implementation-report.md",
+      "kind": "byteHash",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "ref": "infra/docker/production/staff-identity-plan.md",
+      "kind": "byteHash",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "ref": "infra/docker/production/provision-platform-admin.sh",
+      "kind": "byteHash",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "ref": "infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs",
+      "kind": "byteHash",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "ref": ".agents/work-items/evidence/ACI-0283-platform-admin-custody-audit.md",
+      "kind": "byteHash",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "ref": "infra/docker/production/platform-admin-operation.py",
+      "kind": "byteHash",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "ref": "services/integration/src/adapters/oidc/platform-admin-bootstrap-proof.ts",
+      "kind": "byteHash",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "ref": "services/integration/src/adapters/oidc/platform-admin-bootstrap-proof.test.ts",
+      "kind": "byteHash",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "ref": "infra/operations/pre-pilot-gates/test-platform-admin-bootstrap.py",
+      "kind": "byteHash",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "ref": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "kind": "byteHash",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "ref": ".agents/work-items/evidence/ACI-0283-codex-root-repair/role-change.json",
+      "kind": "byteHash",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "ref": ".agents/work-items/evidence/ACI-0283-codex-root-repair/role-change.json",
+      "kind": "byteHash",
+      "pass": true
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "ref": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "kind": "byteHash",
+      "pass": true
+    }
+  ],
+  "allPassed": true
+}

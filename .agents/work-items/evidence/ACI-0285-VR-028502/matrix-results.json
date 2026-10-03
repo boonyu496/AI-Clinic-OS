@@ -1,0 +1,87 @@
+{
+  "schema": "aci-0285-matrix-results-v1",
+  "timestamp": "2026-09-27T15:36:42.422078+00:00",
+  "candidate": "39f137e0138b4e582265d41d30e9b431c1c177ad",
+  "rows": [
+    {
+      "id": "CC-00",
+      "title": "Exact Candidate/Parent/changed_paths and immutable evidence",
+      "finding_id": "R1-F01",
+      "round1_status": "FAIL",
+      "round2_status": "PASS",
+      "status_change": "CLOSED",
+      "evidence_tier": "Static Git Object / Clean Checkout",
+      "closure_evidence": "Candidate 39f137e0 detached checkout, parent 45828169 match, diff check 0 errors, 89 changed paths match candidate-binding.json, self-hashes match."
+    },
+    {
+      "id": "CC-01",
+      "title": "Medplum Patient create/search; same-name duplicate/missing phone candidates",
+      "finding_id": "R1-F02, R1-F04",
+      "round1_status": "PARTIAL/FAIL",
+      "round2_status": "PASS",
+      "status_change": "CLOSED_ON_SIMULATION",
+      "evidence_tier": "Contract / Simulation (Real Medplum NOT_RUN)",
+      "closure_evidence": "Gate evaluator relabeled MODEL_SELF_TEST_ONLY. Production search requiresHumanConfirmation on duplicate/missing phone. requireScopedPatientResponse rejects out-of-scope candidates. Route tests 13/13 pass."
+    },
+    {
+      "id": "CC-02",
+      "title": "Human confirmation durable scoped actor-bound receipt; tamper/expiry/replay",
+      "finding_id": "R1-F02, R1-F03, R1-F05, R1-F06",
+      "round1_status": "FAIL",
+      "round2_status": "PASS",
+      "status_change": "CLOSED_ON_SIMULATION",
+      "evidence_tier": "Contract / Simulation (Real PostgreSQL NOT_RUN)",
+      "closure_evidence": "withAuditTransaction commits receipt and audit atomically in one transaction; rollback leaves no active receipt. Unaudited receipts rejected. Idempotency key bound to actor/patient."
+    },
+    {
+      "id": "CC-03",
+      "title": "No-Appointment Quick Visit; authorized doctor + PHYSICIAN; Encounter in-progress",
+      "finding_id": "R1-F02, R1-F05, R1-F07",
+      "round1_status": "FAIL/CONTRACT_CONFLICT",
+      "round2_status": "FAIL/CONTRACT_CONFLICT",
+      "status_change": "OPEN",
+      "evidence_tier": "Policy / Contract Conflict",
+      "closure_evidence": "Quick visit creates in-progress encounter. Idempotency conflict on patient mismatch fixed. BUT R1-F07 remains open: WorkItem forbids non-DOCTOR encounter creation while authorization catalog allows nurse intake registration. Awaiting owner policy ruling."
+    },
+    {
+      "id": "CC-04",
+      "title": "Cross-tenant/cross-clinic strict server-side isolation",
+      "finding_id": "R1-F04",
+      "round1_status": "FAIL",
+      "round2_status": "PASS",
+      "status_change": "CLOSED_ON_SIMULATION",
+      "evidence_tier": "Contract / Simulation",
+      "closure_evidence": "requireScopedPatientResponse and validateStartedEncounter validate single scope tag and context match. Cross-tenant access denied with 403. Platform admin blocked from clinical records."
+    },
+    {
+      "id": "CC-05",
+      "title": "Audit failure leaves no receipt/binding; unknown outcome safely reconcile",
+      "finding_id": "R1-F03, R1-F05, R1-F06",
+      "round1_status": "FAIL",
+      "round2_status": "PASS",
+      "status_change": "CLOSED_ON_SIMULATION",
+      "evidence_tier": "Contract / Simulation",
+      "closure_evidence": "Audit failure triggers 100% rollback with 503. Attach failure returns ENCOUNTER_START_OUTCOME_UNKNOWN. /start/reconcile and /confirm/reconcile provide read-only verification. Client retains original key."
+    },
+    {
+      "id": "CC-06",
+      "title": "Encounter read/write with linked vitals/allergy; degraded states preserve manual path",
+      "finding_id": "R1-F06",
+      "round1_status": "PARTIAL/UNVERIFIED",
+      "round2_status": "PASS",
+      "status_change": "CLOSED_ON_SIMULATION",
+      "evidence_tier": "Contract / Simulation",
+      "closure_evidence": "Doctor-web and integration tests verify encounter read/write and recovery flow. Manual clinic path preserved."
+    },
+    {
+      "id": "CC-07",
+      "title": "Quality gates, evidence integrity, no simulated promotion; go-live gates retained",
+      "finding_id": "R1-F01, R1-F02, R1-F07, R1-C01",
+      "round1_status": "FAIL",
+      "round2_status": "PARTIAL/REQUEST_CHANGES",
+      "status_change": "OPEN_DUE_TO_R1_F07",
+      "evidence_tier": "Quality Gates & Governance",
+      "closure_evidence": "Prettier 100% pass (R1-C01 closed). ESLint 0 errors. Typecheck 0 errors across 4 packages. Integration 1557 pass/52 skip (0 fail). Doctor-web 273 pass (0 fail). Governance 4 checks pass. R1-F07 remains open awaiting project owner ruling."
+    }
+  ]
+}

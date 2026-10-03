@@ -1,0 +1,11 @@
+{
+  "candidate_sha": "214d88682ba65e55f14a3fcc82a9e67ca8bfea6d",
+  "parent_sha": "e3d29d7b00966c3f4389560075ea70577ba59620",
+  "branch": "cursor/aci-0291-vr029102-repair",
+  "direct_changed_paths": [
+    ".agents/work-items/ACI-0291.json",
+    ".agents/work-items/agent-outputs/ACI-0291.json"
+  ],
+  "closes": "VR-029103 F01/SP-00",
+  "note": "Binding lives outside the candidate commit so it can name that commit. Stock-posting code is unchanged from the parent. This file is repairer metadata, not an independent PASS."
+}

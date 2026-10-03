@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-030211",
+  "work_item_id": "ACI-0302",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "d5307786848d6f18718ed99bd178ef1d9ee91cdd",
+  "parent_commit": "f055fe210dc17e1970c578d5ab8c013fa1ef8da6",
+  "changed_paths": [
+    ".agents/work-items/evidence/ACI-0302/dimension2-safety-negative-20261003033524.json",
+    ".agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003033949.json",
+    ".agents/work-items/handoffs/ACI-0302.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "infra/operations/aci-0302/verify-dimension24-receipts.test.cjs",
+    "output/playwright/evidence/dimension2-20261003033524/01_dim2_doctor_workspace_authenticated.png",
+    "output/playwright/evidence/dimension2-20261003033524/02_dim2_patient_facts_review_panel.png",
+    "output/playwright/evidence/dimension2-20261003033524/03_dim2_formal_sign_blocked.png",
+    "output/playwright/evidence/dimension4-20261003033949/01_dim4_operations_dashboard_reviewed.png",
+    "output/playwright/simulate-dimension2-safety.cjs",
+    "output/playwright/simulate-dimension4-reconcile.cjs"
+  ],
+  "commands": [
+    "git worktree add --detach C:\\Temp\\aci-0302-review-d530778 d5307786848d6f18718ed99bd178ef1d9ee91cdd; verify HEAD, Parent, changed paths, initial clean status and git diff --check",
+    "node --test infra/operations/aci-0302/verify-dimension24-receipts.test.cjs",
+    "node infra/operations/aci-0302/verify-dimension24-receipts.cjs (expected exit 1; historical frozen artifacts only)",
+    "node --check on both Playwright runners and the verifier/test CJS files",
+    "corepack pnpm validate:agent-governance; validate:work-items; validate:handoffs; scan:sensitive-logs",
+    "corepack pnpm exec prettier --check on changed scripts, receipts, handoffs and AI-ONDUTY.md",
+    "corepack pnpm exec eslint on the four CJS files",
+    "Visual inspection of all four committed screenshots; no write-capable runner replayed"
+  ],
+  "results": [
+    {
+      "command": "Exact Candidate checkout, Parent, allowed-path comparison and diff check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030211.md",
+        "integrity_sha256": "cf4a1271892dacf4c67843744fc07234949b81947ddc4bd4840ba128d5a662a5"
+      }
+    },
+    {
+      "command": "Dimension 2/4 receipt adjudication unit tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://infra/operations/aci-0302/verify-dimension24-receipts.test.cjs",
+        "integrity_sha256": "9ed2c208932c08a961a3f058a750d70f12865156c9c7209e31c404480d3b8be5"
+      },
+      "note": "6/6 passed, including checks that the updated dimension 2 receipt remains UNVERIFIED and dimension 4 remains FAIL."
+    },
+    {
+      "command": "Frozen-original receipt verifier CLI",
+      "status": "EXPECTED_FAIL_AS_DESIGNED",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030211.md",
+        "integrity_sha256": "cf4a1271892dacf4c67843744fc07234949b81947ddc4bd4840ba128d5a662a5"
+      },
+      "note": "Exit code 1; prints FAIL/UNVERIFIED for the original seven frozen artifacts. It does not itself load the updated receipts."
+    },
+    {
+      "command": "CJS syntax checks and governance four checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030211.md",
+        "integrity_sha256": "cf4a1271892dacf4c67843744fc07234949b81947ddc4bd4840ba128d5a662a5"
+      }
+    },
+    {
+      "command": "Candidate Prettier slice check",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030211.md",
+        "integrity_sha256": "cf4a1271892dacf4c67843744fc07234949b81947ddc4bd4840ba128d5a662a5"
+      },
+      "note": "verify-dimension24-receipts.test.cjs and AI-ONDUTY.md are not formatted."
+    },
+    {
+      "command": "Candidate CJS ESLint slice check",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030211.md",
+        "integrity_sha256": "cf4a1271892dacf4c67843744fc07234949b81947ddc4bd4840ba128d5a662a5"
+      },
+      "note": "Nine no-require-imports errors were reported in CJS validator/test files; the verifier is unchanged in Candidate and the require imports in the test predate this diff. Playwright runners are ignored by ESLint configuration."
+    },
+    {
+      "command": "UI sign-button assertion and dose-rule attribution",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://output/playwright/simulate-dimension2-safety.cjs",
+        "integrity_sha256": "3f368fbd0cd063a9d544d8054f1cdd13d5c949d4f7ab9aff5e6d185c6d14878b"
+      },
+      "note": "The UI assertion defaults to true when the button is absent; the runner does not verify a successful dose-specific DOSE_OUT_OF_RANGE evaluation before treating the sign 409 as the overdose hard block."
+    },
+    {
+      "command": "Cloud E2E, deployment source attestation, real ERP/finance/restore and audit readback",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension2-safety-negative-20261003033524.json",
+        "integrity_sha256": "9b51f9f7fb9a65eb5deca8e40314d361caf92406699b60eafd076ada60b2047c"
+      },
+      "note": "Write-capable cloud scripts were not replayed; existing receipt records dimension 2 UNVERIFIED and dimension 4 FAIL."
+    }
+  ],
+  "coverage": [
+    "Independent static and automated review of exact Candidate d5307786848d6f18718ed99bd178ef1d9ee91cdd against Parent f055fe210dc17e1970c578d5ab8c013fa1ef8da6.",
+    "All 12 changed paths are within the ACI-0302 allowed_paths.",
+    "Review of F01-F05 repair intent, updated dimension 2/4 receipts, tests, and screenshots.",
+    "No candidate source edits and no clinical or operational writes by the reviewer."
+  ],
+  "unverified_items": [
+    "Dimension 2 full fixed clinical safety suite, audit provenance, exact deployed source/image, and proof of the specific overdose finding at the formal-sign boundary.",
+    "Dimension 4 live FEFO batches, valid negative-stock before/after ledger, balanced finance source records, isolated restore, and measured RPO/RTO.",
+    "The work item's agent_output_ref remains bound to an older dimension 1 output rather than this Candidate and changed-path set.",
+    "The governance Prettier and CJS ESLint checks did not pass cleanly."
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030211.md",
+      "integrity_sha256": "cf4a1271892dacf4c67843744fc07234949b81947ddc4bd4840ba128d5a662a5"
+    },
+    {
+      "uri": "repo://output/playwright/evidence/dimension2-20261003033524/03_dim2_formal_sign_blocked.png",
+      "integrity_sha256": "82b113a9b8c065cf17ae79bab2cd67de6c5f98d18e1028b9f04ee111eb2afe92"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003033949.json",
+      "integrity_sha256": "b5f81a6fa9f074b9e958455e701006704de250c8ea346ac9c79cd2e19a713699"
+    }
+  ],
+  "integrity_sha256": "3168d05f6e70d8909302d91332c0824724e293d42ed9e5664814871f4eafd2ea"
+}

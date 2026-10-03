@@ -1,0 +1,94 @@
+{
+  "work_item_id": "ACI-0286",
+  "source_review": "VR-028602",
+  "binding_kind": "REPAIR_AUTHOR_CANDIDATE_NOT_INDEPENDENT_ACCEPTANCE",
+  "candidate_sha": "6f81237ef1a9be0534ab3720c4f96c2adf769a95",
+  "parent_sha": "747eec4924bf712d723839e72d2d83099cf5d478",
+  "tree_sha": "514d46aa7330880b678179ed493377eda2519d0f",
+  "changed_paths": [
+    ".agents/work-items/evidence/ACI-0286-R2-repair/clin-dx-route.log",
+    ".agents/work-items/evidence/ACI-0286-R2-repair/format.log",
+    ".agents/work-items/evidence/ACI-0286-R2-repair/governance.log",
+    ".agents/work-items/evidence/ACI-0286-R2-repair/integration-full.log",
+    ".agents/work-items/evidence/ACI-0286-R2-repair/lint.log",
+    ".agents/work-items/evidence/ACI-0286-R2-repair/repair-plan-and-evidence.md",
+    ".agents/work-items/evidence/ACI-0286-R2-repair/typecheck.log",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "infra/operations/pre-pilot-gates/verify-clin-dx-e2e.mjs",
+    "services/integration/src/database/clinical-record-audit-repository.test.ts",
+    "services/integration/src/database/clinical-record-audit-repository.ts",
+    "services/integration/src/ports/clinical-record-audit-repository.ts",
+    "services/integration/src/routes/aci-0286-r2-repro.test.ts",
+    "services/integration/src/routes/clinical-notes.test.ts",
+    "services/integration/src/routes/clinical-notes.ts"
+  ],
+  "git_blob_sha256": [
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-R2-repair/clin-dx-route.log",
+      "raw_byte_sha256": "2eddfd6e6204584741b1bbf1dcd3ee534858676d3721d9f6ad43eb5263e90101"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-R2-repair/format.log",
+      "raw_byte_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-R2-repair/governance.log",
+      "raw_byte_sha256": "6904e58078adf449fe6221f51c6093768149bb169e9bf6b71cd835536e82479f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-R2-repair/integration-full.log",
+      "raw_byte_sha256": "9d4cb50ab139885cec00d6ae0b27c369ef789bece930c19a43fd10061e0fcccb"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-R2-repair/lint.log",
+      "raw_byte_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-R2-repair/repair-plan-and-evidence.md",
+      "raw_byte_sha256": "92aa1c08a06c6b6a17b35bfed0bf7beccb47212c4aa44fbc86db1b37e486985e"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-R2-repair/typecheck.log",
+      "raw_byte_sha256": "d138e7c99f3481403296cd25a41ffe66366c7b6a768362237cb7dadd5fcc3688"
+    },
+    {
+      "path": "docs/05-INTEGRATION-CONTRACT.md",
+      "raw_byte_sha256": "faa1c769323554b2244369e34d9501a9af1acbd67f1d6d79adf39164a92d0291"
+    },
+    {
+      "path": "infra/operations/pre-pilot-gates/verify-clin-dx-e2e.mjs",
+      "raw_byte_sha256": "bea227b4c82fa476fb04c0100b295d6c1ab74bb6e4e56888a8218681c9e158f2"
+    },
+    {
+      "path": "services/integration/src/database/clinical-record-audit-repository.test.ts",
+      "raw_byte_sha256": "d4321be1c0161e483a0cee46a07204479b0ec0b8d1287d8ad6d609cda8f2638b"
+    },
+    {
+      "path": "services/integration/src/database/clinical-record-audit-repository.ts",
+      "raw_byte_sha256": "57e33875adf006287522d128c956c5b3ea0631d208cc7cace56ff9fd90548c69"
+    },
+    {
+      "path": "services/integration/src/ports/clinical-record-audit-repository.ts",
+      "raw_byte_sha256": "e018cfa39bf17ac464b518b84c9580f8a6a0d2cda9a98c03a40aa8efcf280d60"
+    },
+    {
+      "path": "services/integration/src/routes/aci-0286-r2-repro.test.ts",
+      "raw_byte_sha256": "da652f110d143a9f49ba1e698056cc4dd337494c31d7ad2c395ae2e1c44647e4"
+    },
+    {
+      "path": "services/integration/src/routes/clinical-notes.test.ts",
+      "raw_byte_sha256": "6f97377ba5eeacd031fea6b6fc6e67007b472647b797e590c539d51c4d3ac600"
+    },
+    {
+      "path": "services/integration/src/routes/clinical-notes.ts",
+      "raw_byte_sha256": "1383f32e64ca2c90f05810eb74150b02df3066b168a4f8ba38685e794720cc64"
+    }
+  ],
+  "detached_checkout": "C:\\Users\\\u9648\u96e8\\.codex\\worktrees\\aci-0286-r2-verify\\Clinic Management System",
+  "detached_checkout_clean": true,
+  "route_gate": "PASS_99_LOCAL_HTTP_CONTRACT_SIMULATED_DEPENDENCIES",
+  "integration_suite": "PASS_1471_SKIPPED_36",
+  "external_runtime_verification": "NOT_RUN_POSTGRESQL_MEDPLUM_DEX_BROWSER",
+  "approval_state": "AWAITING_NON_AUTHOR_INDEPENDENT_REVIEW",
+  "integrity_sha256": "51d12b2c3a2fed1e4329de1d8ec154bfef40bfc5411771ceae7bcbf8fb6bd55d"
+}

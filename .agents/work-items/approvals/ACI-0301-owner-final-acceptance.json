@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-030101",
+  "work_item_id": "ACI-0301",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-01T22:58:00+08:00",
+  "authorization_source": "Direct owner instruction: 请对ACI-0301 / G2-01授权签收，并准备下一项任务",
+  "recording_clerk": "antigravity@host",
+  "implementation_principal": "cursor@host",
+  "original_implementation_principal": "antigravity@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "CONDITIONAL_PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "accepted_candidate": {
+    "candidate_sha": "176202dc48be031f05405d14a8af5c766d2964d4",
+    "parent_sha": "67d836f7bf94b69645fe994bda3105e650cfa1ed",
+    "validation_report": "VR-030104",
+    "note": "Owner final acceptance granted upon independent verification VR-030104 (PASS). G2-01 Candidate frozen. 8 image digests and Syft CycloneDX SBOMs verified locally. GO_LIVE_WITHHELD and GL-OBS-5DAY strictly retained."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-030104",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030104.json",
+      "integrity_sha256": "431c0f73a2750597bca25af0f5cf5f38234ab993f8f20cf7bc4b221c03771def",
+      "conclusion": "PASS",
+      "note": "Clean detached checkout independent review on candidate 176202dc. 16 changed paths matched. RF1 exit 0. RF2 rebaseline valid. RF3 8 images inspected, Ed25519 signatures verified, 8 Syft SBOMs valid. Typecheck 0 errors, build pass, doctor-web 298/298 pass, integration 1626/1626 pass."
+    }
+  ],
+  "closed_findings": [
+    {
+      "id": "F1",
+      "status": "CLOSED",
+      "resolution": "Git diff and changed_paths 100% matched, diff --check 0."
+    },
+    {
+      "id": "RF1",
+      "status": "CLOSED",
+      "resolution": "verify-g1-prerequisite-closure.mjs exits 0 in clean worktree."
+    },
+    {
+      "id": "RF2",
+      "status": "CLOSED",
+      "resolution": "Owner rebaseline APR-ACI-0301-G1-EVIDENCE-REBASELINE-20261001 waives 18/18 requirement for 13 items."
+    },
+    {
+      "id": "RF3",
+      "status": "CLOSED",
+      "resolution": "8 deployment images inspected, Ed25519 receipts verified, Syft CycloneDX SBOMs verified."
+    },
+    {
+      "id": "F3",
+      "status": "CLOSED",
+      "resolution": "Scope ledger R10 132 links 0 broken."
+    },
+    {
+      "id": "F5",
+      "status": "CLOSED",
+      "resolution": "Compact font scale controls locked >=45px."
+    },
+    {
+      "id": "F6",
+      "status": "CLOSED",
+      "resolution": "Historical lint/format exceptions documented."
+    }
+  ],
+  "merge_decision": {
+    "decision": "CANDIDATE_FROZEN",
+    "authorized": true,
+    "executed": false,
+    "merge_scope": "Accept ACI-0301 G2-01 Release Candidate freeze at SHA 176202dc48be031f05405d14a8af5c766d2964d4.",
+    "post_merge_gate": "GO_LIVE_WITHHELD and GL-OBS-5DAY remain strictly in effect."
+  },
+  "not_accepted": [
+    "Images not published to remote registry",
+    "Ephemeral signing key discarded",
+    "Real dual-host live traffic or physical deployment",
+    "GO_LIVE_WITHHELD and GL-OBS-5DAY gates remain strictly active"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0301-owner-final-acceptance.md",
+      "integrity_sha256": "9a48c20195c3f67c869ba09d2610652972af785adebde3db3239f219d7620888"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030104.json",
+      "integrity_sha256": "431c0f73a2750597bca25af0f5cf5f38234ab993f8f20cf7bc4b221c03771def"
+    }
+  ],
+  "integrity_sha256": "2a93e13bf3df7e8685be4309c92c54845e5dcaad40c06266c3af65eb0c422e35"
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "4618a8cf-307d-415a-a249-eb6810ab4425",
+  "work_item_id": "ACI-0299",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "codex@host",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0299a001-2026-4299-a299-000000000002",
+  "causation_id": "0299a001-2026-4299-a299-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-05-A A11Y accessibility delivery"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "evidence",
+      "uri": "repo://.agents/work-items/evidence/ACI-0299-R1-repair-delivery.md",
+      "integrity_sha256": "025d06265378372560ae5f41883aa0c0129b671c1d15a39cebc98cdf5b7a2a15",
+      "classification": "NO_PATIENT_DATA",
+      "note": "R1 F0-F2 repair and actual self-check boundaries"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-G105A-AUTHORIZATION",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "policy_ruling"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0299-R1 按 VR-029901 F0-F2 返修登录字号按钮触控尺寸和 320px 工作台布局；实施者自检 Chromium 几何、单测、类型和治理通过；真实身份、偏好服务及四项临床动作 E2E 未验证，待其他 AI 独立复核。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/styles.css",
+      "integrity_sha256": "967d2dcd5eed566abcc7a004b8dd344a3bc75911e2e37e203d69c47ec0fd11f4",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Responsive shell and 44px compact font controls"
+    }
+  ],
+  "parent_sha": "01818936fbba9beee660c7f86032de3510188a88",
+  "changed_paths": [
+    ".agents/work-items/ACI-0299.json",
+    ".agents/work-items/agent-outputs/ACI-0299-R1.json",
+    ".agents/work-items/agent-outputs/ACI-0299.json",
+    ".agents/work-items/approvals/ACI-0298-owner-final-acceptance.json",
+    ".agents/work-items/approvals/ACI-0298-owner-final-acceptance.md",
+    ".agents/work-items/evidence/ACI-0299-R1-repair-delivery.md",
+    ".agents/work-items/evidence/ACI-0299-a11y-delivery.md",
+    ".agents/work-items/handoffs/ACI-0299.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/task-requests/ACI-0299.json",
+    ".agents/work-items/validation-reports/ACI-0298-VR-029803.json",
+    ".agents/work-items/validation-reports/ACI-0298-VR-029803.md",
+    ".agents/work-items/validation-reports/ACI-0299-VR-029901.json",
+    ".agents/work-items/validation-reports/ACI-0299-VR-029901.md",
+    "AI-HANDOFF.md",
+    "apps/doctor-web/src/a11y-layout.test.tsx",
+    "apps/doctor-web/src/auth/StaffAuthShell.test.tsx",
+    "apps/doctor-web/src/auth/StaffAuthShell.tsx",
+    "apps/doctor-web/src/styles.css"
+  ],
+  "integrity_sha256": "501b3c29fbbef8916e46661523c6c2a8562d50c89ae7ed109c69708691698f18"
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0298",
+  "title": "SCRIBE-H5-01 / G1-02-B 移动端 H5 扫码录音采音、知情同意与音频加密生命周期",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "agent-runtime-assurance",
+  "objective": "实施 G1-02-B（SCRIBE-H5-01）移动端 H5 采音与知情同意；R1 修复 VR-029801 F0-F3，R2 按 VR-029802 F4 修复采音测试 mock 的 ESLint 阻断项，保持受控音频保留清理合同。",
+  "non_goals": [
+    "不连接真实患者数据（PHI）",
+    "不向 Git 仓库提交任何真实凭据",
+    "不直接配置生产 pg_cron 定时任务（需独立 ADR）",
+    "不直接解除 GO_LIVE_WITHHELD 或 GL-OBS-5DAY",
+    "实施者严禁自我最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "apps/doctor-web/src/styles.css",
+    "apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
+    "docs/10-AUDIT-SPEC.md",
+    "services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts",
+    "services/integration/src/application/clinical-scribe-application-service.ts",
+    "services/integration/src/application/clinical-scribe-application-service.test.ts",
+    "services/integration/src/database/clinical-scribe-capture-repository.ts",
+    "services/integration/src/database/clinical-scribe-capture-repository.test.ts",
+    "services/integration/src/domain/clinical-scribe-capture.ts",
+    "services/integration/src/ports/clinical-scribe-capture-repository.ts",
+    "services/integration/src/server.ts"
+  ],
+  "forbidden_actions": [
+    "禁止在代码、工单或测试中硬编码真实患者隐私信息（PHI）",
+    "禁止在代码或测试中硬编码或提交真实应用密钥凭据",
+    "禁止实施者自我最终验收",
+    "禁止解除 GO_LIVE_WITHHELD 或启用生产流量"
+  ],
+  "acceptance_criteria": [
+    "移动端 H5 采音页面小屏视口适配，触控按钮至少 44px；前端状态、同意撤回与手工接诊降级测试通过",
+    "录音对象仅通过受控 claim/delete/updateStorageState 链路删除，成功失败均留审计及可重试状态",
+    "到期或撤回会话的所有采音分片在受控 claim 后清理；并发上传不得在清理后恢复分片",
+    "分片终止与删除在租户/诊所/医生/接诊/会话范围内事务执行，审计失败回滚",
+    "冻结 exact Candidate/Parent/changed paths 与可复算受控哈希，保持上线门禁"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0298-R2.json",
+    "integrity_sha256": "fea6f1367173e35c12f46c16573512ed0a60835e28ea77984c77e409dd79dd7f"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0298-R2.json",
+    "integrity_sha256": "768ba83272073005f04914d4f0dd4ee3826b5eb877772f66b158d4d3e8834eb2"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0298-VR-029803.json",
+    "integrity_sha256": "c43ab53bc172641d96db5359c84f3ac3e169ceb29c331c1b732cb860c7c8e9db"
+  },
+  "integrity_sha256": "6ad5c9fe7f52713d841d37352f9b6612cbb37a836c985149949d8214896d433c"
+}

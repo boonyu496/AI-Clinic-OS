@@ -1,0 +1,112 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0285a001-2026-4285-a285-000000000001",
+  "work_item_id": "ACI-0285",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "correlation_id": "0285a001-2026-4285-a285-000000000002",
+  "causation_id": "0285a001-2026-4285-a285-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-02-C CLIN-CORE-01 implementation"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner G0-02 policy ruling on SCOPE-CLIN-01 and SCOPE-CLIN-02"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0285-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review"
+        ]
+      }
+    ]
+  },
+  "objective": "领取 G1-02-C（CLIN-CORE-01）：真实 Medplum 平台合成患者建档/消歧、No-Appointment Quick Visit 与 Encounter 读写，覆盖范围条目 SCOPE-CLIN-01 与 SCOPE-CLIN-02。",
+  "non_goals": [
+    "不连接真实患者数据（PHI），仅使用合成患者",
+    "不直连外部未授权数据库或平台",
+    "不对公网开放 80/443 端口",
+    "不直接解除 GO_LIVE_WITHHELD 或 GL-OBS-5DAY",
+    "实施者不得自我最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "services/integration/src/adapters/medplum/**",
+    "services/integration/src/routes/patients*",
+    "services/integration/src/routes/encounters*",
+    "services/integration/src/domain/**",
+    "services/integration/src/database/**",
+    "services/integration/src/app.ts",
+    "infra/operations/pre-pilot-gates/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "package.json"
+  ],
+  "forbidden_actions": [
+    "禁止在代码、工单或测试中硬编码真实患者隐私信息（PHI）",
+    "禁止在无人工消歧确认存根的情况下自动静默合并同名/重号患者",
+    "禁止绕过 DOCTOR 角色或 PHYSICIAN 资格直接创建接诊",
+    "禁止实施者自我最终验收",
+    "禁止解除 GO_LIVE_WITHHELD 或启用生产流量"
+  ],
+  "inputs": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner G0-02 policy ruling on SCOPE-CLIN-01 and SCOPE-CLIN-02"
+    }
+  ],
+  "expected_outputs": [
+    "Medplum patient creation, lookup, and candidate search passing all contract tests",
+    "Same-name and duplicate-phone human disambiguation receipt generation and persistence verified",
+    "No-appointment Quick Visit Encounter creation and lifecycle verified",
+    "Cross-tenant and cross-clinic 100% denial isolation verified",
+    "Audit fail-closed behavior for patient confirmation and encounter creation verified",
+    "Comprehensive pre-pilot gates verification suite passing 100% assertions"
+  ],
+  "acceptance_criteria": [
+    "真实 Medplum 适配器或契约测试下合成患者建档（Patient）、检索及消歧 100% 成功",
+    "同名/重复手机号检索必须返回候选并要求人工确认，严禁自动静默合并",
+    "人工消歧确认必须生成防篡改持久化存根（Receipt），未持有效 Receipt 严禁创建 Encounter",
+    "无需事先预约即可发起快速接诊（Quick Visit），自动创建 FHIR Encounter（status: in-progress）",
+    "跨租户与跨诊所（tenant_id / clinic_id）患者检索、建档与接诊读写 100% 拒绝并返回 404/403",
+    "审计失败时（患者确认审计或接诊创建审计）100% Fail-closed 阻断，不留脏数据",
+    "通过全部治理四检与 Vitest 自动化回归套件",
+    "保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效"
+  ],
+  "safe_default": "STOP_NO_WRITE"
+}

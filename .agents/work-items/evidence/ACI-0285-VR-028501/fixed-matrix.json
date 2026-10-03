@@ -1,0 +1,141 @@
+{
+  "frozen_at": "2026-09-27T13:29:35.301256+00:00",
+  "requirements": [
+    {
+      "requirement_id": "CC-00",
+      "source": "INDEPENDENT-REVIEW-PROTOCOL 0.1/steps 1-2",
+      "invariant": "exact Candidate/Parent/changed_paths and immutable evidence",
+      "evidence_level": "clean detached checkout",
+      "status": "FAIL",
+      "positive_categories": [
+        "authorized same-scope normal workflow"
+      ],
+      "negative_categories": [
+        "invalid scope",
+        "missing prerequisite",
+        "dependency/audit failure",
+        "idempotent replay/changed payload"
+      ],
+      "closure_standard": "Show production implementation and actual commands/raw output for invariant; no evaluator-only substitutes"
+    },
+    {
+      "requirement_id": "CC-01",
+      "source": "WorkItem acceptance 1; AGENTS data ownership",
+      "invariant": "Medplum Patient create/search; same-name duplicate/missing phone candidates",
+      "evidence_level": "adapter contract + real integration if claimed",
+      "status": "UNVERIFIED",
+      "positive_categories": [
+        "authorized same-scope normal workflow"
+      ],
+      "negative_categories": [
+        "invalid scope",
+        "missing prerequisite",
+        "dependency/audit failure",
+        "idempotent replay/changed payload"
+      ],
+      "closure_standard": "Show production implementation and actual commands/raw output for invariant; no evaluator-only substitutes"
+    },
+    {
+      "requirement_id": "CC-02",
+      "source": "WorkItem acceptance 2-3; docs/02 invariant 5",
+      "invariant": "human confirmation durable scoped actor-bound receipt; tamper/expiry/replay",
+      "evidence_level": "route + persistence and fault injection",
+      "status": "UNVERIFIED",
+      "positive_categories": [
+        "authorized same-scope normal workflow"
+      ],
+      "negative_categories": [
+        "invalid scope",
+        "missing prerequisite",
+        "dependency/audit failure",
+        "idempotent replay/changed payload"
+      ],
+      "closure_standard": "Show production implementation and actual commands/raw output for invariant; no evaluator-only substitutes"
+    },
+    {
+      "requirement_id": "CC-03",
+      "source": "WorkItem acceptance 4; forbidden_actions 3",
+      "invariant": "No-Appointment Quick Visit; authorized doctor + PHYSICIAN; Encounter in-progress",
+      "evidence_level": "production route and adapter contract",
+      "status": "UNVERIFIED",
+      "positive_categories": [
+        "authorized same-scope normal workflow"
+      ],
+      "negative_categories": [
+        "invalid scope",
+        "missing prerequisite",
+        "dependency/audit failure",
+        "idempotent replay/changed payload"
+      ],
+      "closure_standard": "Show production implementation and actual commands/raw output for invariant; no evaluator-only substitutes"
+    },
+    {
+      "requirement_id": "CC-04",
+      "source": "WorkItem acceptance 5; AGENTS tenant isolation",
+      "invariant": "cross-tenant/cross-clinic deny every resource operation",
+      "evidence_level": "authorization + scoped adapter negative tests",
+      "status": "UNVERIFIED",
+      "positive_categories": [
+        "authorized same-scope normal workflow"
+      ],
+      "negative_categories": [
+        "invalid scope",
+        "missing prerequisite",
+        "dependency/audit failure",
+        "idempotent replay/changed payload"
+      ],
+      "closure_standard": "Show production implementation and actual commands/raw output for invariant; no evaluator-only substitutes"
+    },
+    {
+      "requirement_id": "CC-05",
+      "source": "WorkItem acceptance 6; docs/10 audit; AGENTS integration reliability",
+      "invariant": "audit failure leaves no receipt/binding; unknown outcome safely reconcile",
+      "evidence_level": "fault injection and real transaction evidence",
+      "status": "UNVERIFIED",
+      "positive_categories": [
+        "authorized same-scope normal workflow"
+      ],
+      "negative_categories": [
+        "invalid scope",
+        "missing prerequisite",
+        "dependency/audit failure",
+        "idempotent replay/changed payload"
+      ],
+      "closure_standard": "Show production implementation and actual commands/raw output for invariant; no evaluator-only substitutes"
+    },
+    {
+      "requirement_id": "CC-06",
+      "source": "WorkItem objective; SCOPE-CLIN-02",
+      "invariant": "Encounter read/write with linked vitals/allergy; degraded states preserve manual path",
+      "evidence_level": "route/adapter contract; live state if claimed",
+      "status": "UNVERIFIED",
+      "positive_categories": [
+        "authorized same-scope normal workflow"
+      ],
+      "negative_categories": [
+        "invalid scope",
+        "missing prerequisite",
+        "dependency/audit failure",
+        "idempotent replay/changed payload"
+      ],
+      "closure_standard": "Show production implementation and actual commands/raw output for invariant; no evaluator-only substitutes"
+    },
+    {
+      "requirement_id": "CC-07",
+      "source": "WorkItem acceptance 7-8; protocol evidence tiers",
+      "invariant": "regression/governance, no simulated evidence promotion; go-live gates retained",
+      "evidence_level": "raw independent outputs and hash validation",
+      "status": "UNVERIFIED",
+      "positive_categories": [
+        "authorized same-scope normal workflow"
+      ],
+      "negative_categories": [
+        "invalid scope",
+        "missing prerequisite",
+        "dependency/audit failure",
+        "idempotent replay/changed payload"
+      ],
+      "closure_standard": "Show production implementation and actual commands/raw output for invariant; no evaluator-only substitutes"
+    }
+  ]
+}

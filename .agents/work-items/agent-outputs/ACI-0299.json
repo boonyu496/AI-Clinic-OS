@@ -1,0 +1,86 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0299a001-2026-4299-a299-000000000001",
+  "work_item_id": "ACI-0299",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "agent-runtime-assurance",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0299a001-2026-4299-a299-000000000002",
+  "causation_id": "0299a001-2026-4299-a299-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-05-A A11Y accessibility delivery"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "evidence",
+      "uri": "repo://.agents/work-items/evidence/ACI-0299-a11y-delivery.md",
+      "integrity_sha256": "4c996d3c97571c41886b5fe5cebf6c122bda5395ad0eb8dc31af3692669280d2",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Delivery evidence report for A11Y-UX-01 font scale, responsive layout deadlock fix, and touch targets"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-G105A-AUTHORIZATION",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "policy_ruling"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "完成 G1-05-A (A11Y-UX-01) A11Y 三档字体服务端同步、320px/200% 视口无水平死锁与触控目标。完成登录页（StaffAuthShell）无障碍字号入口挂载与访客本地持久化；修复双视窗与伴随卡片在小屏/高缩放下写死宽度的水平死锁，清除 .input-reason 320px 硬编码；保障四大核心临床操作按钮常驻可见与 >=44px 触控热区；扩充单元测试套件（StaffAuthShell 12/12、a11y-layout 12/12、FontScaleControl 6/6、display-preferences 5/5 全通）；全仓 TypeScript 0 错误；保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/auth/StaffAuthShell.tsx",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Mount FontScaleControl in unauthenticated login header bar"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://apps/doctor-web/src/auth/StaffAuthShell.test.tsx",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Unit tests for login bar font scale control and persistence"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/styles.css",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Responsive collapse rules for <=1200px and extra-large scale, 320px width fixes, and 44px touch targets"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://apps/doctor-web/src/a11y-layout.test.tsx",
+      "classification": "NO_PATIENT_DATA",
+      "note": "A11Y layout responsive collapse, touch targets, and overflow verification tests"
+    }
+  ],
+  "integrity_sha256": "d1b440bf2f6dac08e101bab72aced870f5a8fd696d1542d7c0940b8cffdca9a8"
+}

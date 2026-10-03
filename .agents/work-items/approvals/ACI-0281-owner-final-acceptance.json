@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-028101",
+  "work_item_id": "ACI-0281",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-27T11:30:05+08:00",
+  "authorization_source": "direct owner instruction in conversation: 推进 G0-02 受控政策与范围裁决，书面请记录，可以进行下一项。",
+  "recording_clerk": "antigravity@host",
+  "accepted_candidate": {
+    "baseline_sha": "8b0fd095373e0999755a2fce4b55487727bb9541",
+    "parent_sha": "8b0fd095373e0999755a2fce4b55487727bb9541",
+    "validation_report": "VR-028101",
+    "note": "Owner formally approved G0-02 policy rulings: adopted Option B (retain limited real-patient pilot upon synthetic G3 rehearsal pass, no fixed calendar days) and approved all 6 baseline conflict resolutions. ADR-039 drafted and indexed. G0 closed out."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-028101",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0281-VR-028101.json",
+      "integrity_sha256": "02f7b9e3e41574d943f6f405b70edfb175527bba77b702f906785c0a1da29893",
+      "conclusion": "PASS",
+      "note": "Governance suite and policy ruling records validated."
+    }
+  ],
+  "scope_accepted": "Accept ACI-0281 REL-01 / G0-02 controlled policy rulings, ADR-039, and scope conflict resolutions. Preserve GO_LIVE_WITHHELD and GL-OBS-5DAY in code.",
+  "not_accepted": [
+    "Public production traffic or DNS resolution",
+    "Real patient data or production clinical operation",
+    "PRODUCTION-READY status",
+    "Opening public ports 80/443 or removing firewall restrictions",
+    "Push to remote repository or public image registry",
+    "Lifting GO_LIVE_WITHHELD or deleting GL-OBS-5DAY before G1-G3 completion",
+    "Starting real patient pilot before G3 rehearsal"
+  ],
+  "merge_authorization": {
+    "authorized": true,
+    "merge_scope": "Local governance acceptance metadata, ACI-0281 work item status set to ACCEPTED, handoff, roadmap index, ADR-039; no remote push.",
+    "merge_method": "controlled local governance record; no remote push",
+    "post_merge_gate": "GO_LIVE_WITHHELD and GL-OBS-5DAY remain active; proceed to G1-00 work package definition."
+  },
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}

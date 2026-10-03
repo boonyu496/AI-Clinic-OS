@@ -1,0 +1,7 @@
+{
+  "report_schema": "PASS",
+  "report_self_hash": "PASS",
+  "snapshot_hashes": "PASS 28",
+  "report_references": "PASS",
+  "self_hash_algorithm": "SHA256 sorted-key compact UTF8 JSON excluding integrity_sha256"
+}

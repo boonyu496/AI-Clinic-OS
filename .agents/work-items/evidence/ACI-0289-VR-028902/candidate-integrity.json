@@ -1,0 +1,19 @@
+{
+  "head": "6d3c7716813fb41bab55fbd646cf7a0e1a346644",
+  "parent": "ecbf7b1f2013f078a1a741e23967be497740a397",
+  "tree": "552cfd4e1f4dbd17a929903ab42e6ec133e62f92",
+  "status": "",
+  "diff_check": 0,
+  "parent_path_count": 16,
+  "parent_paths_match": true,
+  "base_path_count": 29,
+  "base_paths_match": true,
+  "binding_self_match": true,
+  "binding_self": "c78632831acdf5e03548e624016e71f33d90b0f129152396ae8ed5034d49361e",
+  "binding_file_sha256": "036f4dfa74efdbbda1f4172b08a6e2a780acf3e493eb5948d440512f135c016e",
+  "object_count": 29,
+  "object_mismatch": [],
+  "repo_ref_count": 30,
+  "unique_repo_refs": 17,
+  "problems": []
+}

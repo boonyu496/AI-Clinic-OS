@@ -1,0 +1,49 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0282a001-2026-4282-a282-000000000001",
+  "work_item_id": "ACI-0282",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "requirements-governance",
+  "correlation_id": "0282a001-2026-4282-a282-000000000002",
+  "causation_id": "0282a001-2026-4282-a282-000000000003",
+  "risk_level": "MODERATE",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "evidence": [],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0282-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review"
+        ]
+      }
+    ]
+  },
+  "description": "领取 REL-01 / G1-00 任务，编制最终生产系统 G1 阶段可领取工单队列（Markdown + JSON 双格式）与端到端依赖图，将 57 项分母账本缺口细化拆分为 18 个 2～5 天垂直子工单。",
+  "requested_actions": [
+    "对照《发布范围闭环账本》57项分母与 ADR-039，完成 G1 五大工作流分组的子工单细化拆分",
+    "产出 docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md 与 docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "绘制清晰的 Mermaid DAG 依赖图，标明前置依赖、允许路径与验收证据",
+    "标识当前可立即领取的就绪子项（G1-01-A、G1-01-C、G1-05-A）",
+    "通过全部治理四检"
+  ],
+  "forbidden_actions": [
+    "禁止修改业务代码或生产数据库",
+    "禁止提前在代码脚本中删除 GL-OBS-5DAY",
+    "禁止解除 GO_LIVE_WITHHELD 或开启公网流量",
+    "禁止将大工单打包冒充可单次完成",
+    "禁止实施者自我最终验收"
+  ],
+  "integrity_sha256": "579a49cb2a14addcaef703c24b3f282bbe5022379f8d95038f60aa92bb73638c"
+}

@@ -1,0 +1,15 @@
+{
+  "gateId": "G1-01-B",
+  "slug": "IAM-SCOPE-01",
+  "title": "G1-01-B 四类内部工作台服务端鉴权隔离、邀请制与会话即时吊销（租户与诊所多环境隔离与平台管理员管理面配置装配）",
+  "selfTest": {
+    "ok": true,
+    "total": 46,
+    "passed": 46,
+    "failed": 0,
+    "positiveCount": 10,
+    "negativeCount": 36,
+    "failures": []
+  },
+  "timestamp": "2026-09-27T12:00:13.374Z"
+}

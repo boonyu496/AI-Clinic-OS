@@ -386,7 +386,11 @@ test("complete dimension 4 receipt with live multi-batch FEFO, negative stock 40
           { id: "CIPHERTEXT_CORRUPTION", rejected: true, targetRowsOrTable: 0 },
           { id: "AUTH_TAG_CORRUPTION", rejected: true, targetRowsOrTable: 0 },
           { id: "TRUNCATED_ENVELOPE", rejected: true, targetRowsOrTable: 0 },
-          { id: "PLAINTEXT_DIGEST_MISMATCH", rejected: true, targetRowsOrTable: 0 },
+          {
+            id: "PLAINTEXT_DIGEST_MISMATCH",
+            rejected: true,
+            targetRowsOrTable: 0,
+          },
           { id: "WRONG_REGION", rejected: true, targetRowsOrTable: 0 },
           { id: "UNENCRYPTED_POLICY", rejected: true, targetRowsOrTable: 0 },
         ],
@@ -577,7 +581,9 @@ test("counterfactual probe: verifier rejects S4-01 when multi-batch allocations 
                   allocatedBaseQuantity: "10",
                 },
               ],
-              excludedBatches: [{ batchId: "SYN-BATCH-EXPIRED", reason: "EXPIRED" }],
+              excludedBatches: [
+                { batchId: "SYN-BATCH-EXPIRED", reason: "EXPIRED" },
+              ],
             },
           },
         },
@@ -696,4 +702,31 @@ test("counterfactual probe: verifier rejects S4-04 when recovery negative probes
   const decision = reviewDimension4Receipt(receipt);
   assert.notEqual(decision.scenario_statuses["S4-04"], "PASS");
   assert.equal(decision.recovery_rpo_rto_and_corrupted_backup_rejected, false);
+});
+
+test("complete dimension 2 receipt with all 15 scenarios and verified formal sign hard-block passes", () => {
+  const receipt = original("dimension2-safety-negative-20261003061436.json");
+  const decision = reviewDimension2Receipt(receipt);
+  assert.equal(decision.safety_evaluate_subresult, "PASS");
+  assert.equal(decision.formal_sign_hard_blocked_subresult, "PASS");
+  assert.equal(decision.dimension2_result, "PASS");
+  assert.equal(decision.all_negative_scenarios_strictly_blocked, true);
+  assert.deepEqual(decision.missing_evidence, []);
+});
+
+test("counterfactual probe: verifier rejects dimension 2 when formal sign returns 200 or lacks 409", () => {
+  const receipt = original("dimension2-safety-negative-20261003061436.json");
+  const mutated = {
+    ...receipt,
+    formal_sign_blocked_scenario: {
+      ...receipt.formal_sign_blocked_scenario,
+      http_status: 200,
+      error_code: null,
+    },
+  };
+  const decision = reviewDimension2Receipt(mutated);
+  assert.equal(decision.safety_evaluate_subresult, "PASS");
+  assert.equal(decision.formal_sign_hard_blocked_subresult, "FAIL");
+  assert.equal(decision.dimension2_result, "UNVERIFIED");
+  assert.equal(decision.all_negative_scenarios_strictly_blocked, false);
 });

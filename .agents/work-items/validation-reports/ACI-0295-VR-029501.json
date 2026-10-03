@@ -1,0 +1,63 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-029501",
+  "work_item_id": "ACI-0295",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "Candidate 6cfba95d9633e9940e16f7f3c1884184811e7e8a; direct parent 8099073459f413b77640fe7d553627b4f770e2a7",
+  "commands": [
+    "git status --porcelain; git diff --check 80990734..HEAD; git diff --name-only 80990734..HEAD",
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm typecheck",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/stop-write-latch.test.ts src/routes/stop-write.test.ts src/app-stop-write-drill.test.ts --maxWorkers=2",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run --maxWorkers=2",
+    "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run src/workspace/PaperContinuityPanel.test.tsx --maxWorkers=2",
+    "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run --maxWorkers=2",
+    "ESLint and Prettier on touched code",
+    "validate:agent-governance; validate:work-items; validate:handoffs; scan:sensitive-logs",
+    "independent Fastify fault-injection probe"
+  ],
+  "results": [
+    {"command": "Clean exact SHA and git diff --check", "status": "PASS"},
+    {"command": "Declared changed_paths and prerequisite approval", "status": "FAIL"},
+    {"command": "corepack pnpm install --frozen-lockfile", "status": "PASS"},
+    {"command": "corepack pnpm typecheck", "status": "FAIL"},
+    {"command": "Integration targeted 3 files / 10 tests", "status": "PASS"},
+    {"command": "Integration full 1474 passed / 2 failed / 36 skipped", "status": "FAIL"},
+    {"command": "Doctor Web targeted 1 file / 4 tests", "status": "PASS"},
+    {"command": "Doctor Web full 270 passed / 1 failed", "status": "FAIL"},
+    {"command": "ESLint, Prettier and four governance checks", "status": "PASS"},
+    {"command": "Independent fault-injection probe", "status": "FAIL"},
+    {"command": "Real PostgreSQL, Medplum, ERPNext, OIDC, browser E2E and production", "status": "NOT_RUN"}
+  ],
+  "coverage": [
+    "OPS-295-00 FAIL: Candidate provenance, changed path declaration and prerequisite approval are incomplete",
+    "OPS-295-01 FAIL: Production stop-write latch is in-memory and defaults ACTIVE after restart",
+    "OPS-295-02 FAIL: Release audit failure returns 503 after latch state becomes ACTIVE",
+    "OPS-295-03 FAIL: Zero-record signoff and post-signoff unresolved discrepancy both allow release",
+    "OPS-295-04 FAIL: Formal clinical, billing and dispense reconciliation does not use authoritative safety and platform writes",
+    "OPS-295-05 FAIL: Doctor Web full accessibility test fails on new unscaled font sizes",
+    "OPS-295-06 FAIL: Workspace typecheck and full regression tests fail"
+  ],
+  "unverified_items": [
+    "Real database persistence, restart and multi-instance consistency",
+    "Real Medplum and ERPNext read-only reconciliation and controlled writeback",
+    "Real identity provider, browser E2E and print preview",
+    "Production traffic and go-live gates"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {"uri": "repo://.agents/work-items/validation-reports/ACI-0295-VR-029501.md", "integrity_sha256": "26ab12fe66cc6069611eee1a49164f2236680b68c8a694a6ef49272db3b936b5"},
+    {"uri": "repo://.agents/work-items/evidence/ACI-0295-VR-029501-review/independent-probe.ts", "integrity_sha256": "b70efdb2170211d34e9e6dec1a4a2d949c3ff4257719cc0f05c0e7dc962dc028"},
+    {"uri": "repo://.agents/work-items/evidence/ACI-0295-VR-029501-review/independent-probe-output.txt", "integrity_sha256": "e7863a472e22f501bd3a23b35a450b3a53f3179fc549bd101cd5359d524456e3"}
+  ],
+  "integrity_sha256": "26ab12fe66cc6069611eee1a49164f2236680b68c8a694a6ef49272db3b936b5"
+}

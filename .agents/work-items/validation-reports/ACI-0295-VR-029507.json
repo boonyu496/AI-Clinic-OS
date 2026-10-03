@@ -1,0 +1,116 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-029507",
+  "work_item_id": "ACI-0295",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "Candidate 01c863be33321bdb09913d0b69a2073dbb1b32d9; direct Parent 99f14bedb4f4b7ea5b891c7541a26f1e925f02bd",
+  "commands": [
+    "git rev-parse HEAD; git rev-parse HEAD^; git status --porcelain; git diff --name-only Parent..HEAD; git diff --check Parent..HEAD",
+    "Node root self-hash and recursive repo:// raw-byte SHA-256 verification over changed controlled JSON",
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm typecheck",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run targeted and full --maxWorkers=2",
+    "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run --maxWorkers=2",
+    "candidate TypeScript ESLint and Prettier; four governance checks",
+    "temporary independent Vitest negative probes (removed after run)",
+    "docker version; DATABASE_URL/TEST_DATABASE_URL presence check"
+  ],
+  "results": [
+    {
+      "command": "Exact SHA/Parent, clean detached, changed-path and diff checks",
+      "status": "PASS",
+      "detail": "Candidate/Parent exact; 54 actual and 54 declared paths identical; detached tree clean before and after temporary probes; diff --check passed."
+    },
+    {
+      "command": "Controlled artifact root and nested hash verification",
+      "status": "PASS",
+      "detail": "ACI-0295, TaskRequest, AgentOutput root self-hashes 3/3; changed controlled JSON nested repo:// raw-byte refs 28/28."
+    },
+    {
+      "command": "Frozen install, typecheck, target and full simulated tests",
+      "status": "PASS",
+      "detail": "Install and workspace typecheck passed; target 5 files/56 tests passed; Integration 213 files passed/14 skipped, 1595 tests passed/36 skipped; Doctor Web 54 files/285 tests passed."
+    },
+    {
+      "command": "Candidate lint/format and governance four-check",
+      "status": "PASS",
+      "detail": "Changed TypeScript ESLint and Prettier passed; validate:agent-governance, validate:work-items, validate:handoffs and scan:sensitive-logs passed."
+    },
+    {
+      "command": "Independent negative probes",
+      "status": "FAIL",
+      "detail": "All 5 temporary probes confirmed unsafe success: missing paper details matched Encounter; local charge yielded erp receipt; date-only summary yielded constructed erp receipt; length-only overwrite denial resolved; unrelated Encounter accepted as formal correction. Probe file removed and detached tree clean."
+    },
+    {
+      "command": "Physical PostgreSQL, FHIR/ERP/OIDC and browser print",
+      "status": "NOT_RUN",
+      "detail": "Docker daemon unavailable; DATABASE_URL and TEST_DATABASE_URL absent; no real platform, browser, field or production access."
+    }
+  ],
+  "coverage": [
+    "OPS-295-00 PASS: exact SHA/Parent, 54/54 paths, 3/3 root self-hashes, 28/28 nested refs.",
+    "OPS-295-01 simulation PASS; physical PostgreSQL locking UNVERIFIED.",
+    "OPS-295-02 simulation PASS; physical audit atomicity and unknown commit UNVERIFIED.",
+    "OPS-295-03 FAIL: optional/untyped business details allow MATCHED without paper facts and local projections masquerade as formal FHIR/ERP receipts.",
+    "OPS-295-04 FAIL: correction existence is not a linked formal correction; text/void declaration generates adjudication receipts.",
+    "OPS-295-05 component simulation PASS; browser print and accessibility E2E UNVERIFIED.",
+    "OPS-295-06 static checks PASS; real external integration UNVERIFIED."
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "P0",
+      "title": "Optional paper business details permit MATCHED without field comparison",
+      "path": "services/integration/src/domain/stop-write-latch.ts",
+      "line": 63,
+      "trigger": "Submit MATCHED with a valid Encounter/patient or local charge but omit or mistype businessDetails.",
+      "impact": "Paper content remains unverified while the record can qualify for sign-off and release.",
+      "minimum_fix": "Require a strict per-document structured schema and UI/API capture, compare complete paper and formal facts in both directions with exact amount and unit semantics, bind content to sign-off.",
+      "recheck": "Missing/wrong-type details, different charge items/amounts, Rx lines/dose, dispense batch/quantity/unit and daily totals all remain discrepancies."
+    },
+    {
+      "id": "F2",
+      "severity": "P0",
+      "title": "Integration projections and constructed IDs still stand in for official FHIR/ERP receipts",
+      "path": "services/integration/src/adapters/stop-write/default-authoritative-reconciliation-verifier.ts",
+      "line": 235,
+      "trigger": "Local BillingChargeStore has POSTED charge without ERP readback; or daily summary exists without an ERP close resource.",
+      "impact": "The verifier returns MATCHED and an erp-prefixed receipt without confirming the formal source resource or fields.",
+      "minimum_fix": "Use scoped real FHIR/ERP readback for each paper type, bind actual external resource ID/version/patient/status/details; local rows only locate candidates; absent or unknown external result fails closed.",
+      "recheck": "Local-only Rx/charge/dispense/close, external not found/unknown and cross-patient/clinic cases cannot sign off or release."
+    },
+    {
+      "id": "F3",
+      "severity": "P0",
+      "title": "Formal correction and adjudication remain self-certified",
+      "path": "services/integration/src/adapters/stop-write/default-authoritative-reconciliation-verifier.ts",
+      "line": 475,
+      "trigger": "Provide an unrelated existing Encounter as correctionReferenceId, or a long explanation for OVERWRITE_DENIED.",
+      "impact": "A discrepancy may become RESOLVED without a linked formal change or independent qualified adjudication.",
+      "minimum_fix": "Require controlled correction operation and original idempotency key, before/after resource relation and scoped readback; qualified actor and durable adjudication/audit proof for deny/void.",
+      "recheck": "Unrelated resource, no write, wrong patient/clinic, note-only, audit failure and outcome unknown stay unresolved and block release."
+    }
+  ],
+  "unverified_items": [
+    "Physical PostgreSQL migration, multi-connection race, audit rollback and commit outcome unknown",
+    "Real Medplum/FHIR and ERPNext resource readback, OIDC and clinic scopes",
+    "Browser printing, keyboard/zoom, device and clinic/production gates"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0295-VR-029507.md",
+      "integrity_sha256": "3e637a02907ab4e14ab49dddd0c168bf65986a0384619172ef9e07162d962730"
+    }
+  ],
+  "integrity_sha256": "5258b26287f3636c1984898cbd5c7e319dedc96252bdf6e057d75fba6888cfab"
+}

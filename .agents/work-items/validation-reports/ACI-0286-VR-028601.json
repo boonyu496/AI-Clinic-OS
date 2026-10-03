@@ -1,0 +1,153 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-028601",
+  "work_item_id": "ACI-0286",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "BYTE_FROZEN_PREFLIGHT_NOT_EXACT_SHA; clean_review_HEAD=0dd782097a38d1666792467d74adea9c8f6a63fb; ACI-0286 Candidate/Parent/changed_paths NOT_SUPPLIED",
+  "commands": [
+    "git rev-parse HEAD and git ls-tree on clean review worktree",
+    "reviewer raw-byte and self-hash check for submitted inputs",
+    "node isolated verify-clin-dx-e2e.mjs --self-test",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run three clinical route tests",
+    "corepack pnpm typecheck",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run temporary independent note audit probe",
+    "Candidate/Parent/changed_paths exact detached checkout",
+    "real PostgreSQL, external Medplum/Dex and browser E2E"
+  ],
+  "results": [
+    {
+      "command": "git rev-parse HEAD and git ls-tree on clean review worktree",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028601/git-identity.txt",
+        "integrity_sha256": "e3c359ec468f492d7123a5eda3559ba3c5ad438013a0afa438bb4a0fb437e10c"
+      }
+    },
+    {
+      "command": "reviewer raw-byte and self-hash check for submitted inputs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028601/input-integrity.json",
+        "integrity_sha256": "0d8d3fa36a26f3abee3782debc6b9773cf6915cf351226551422cdb82e10edad"
+      }
+    },
+    {
+      "command": "node isolated verify-clin-dx-e2e.mjs --self-test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028601/isolated-model-self-test.log",
+        "integrity_sha256": "48bd6202511fbb8318356468f3ec1f050fba8253dfb6fd13a68393676bb85c09"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run three clinical route tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028601/baseline-route-tests.log",
+        "integrity_sha256": "779982466980dc3965720249b7bc795917e0b0460d2aec08c6e897b2c54cfe99"
+      }
+    },
+    {
+      "command": "corepack pnpm typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028601/baseline-typecheck.log",
+        "integrity_sha256": "d9001e77cd2845d59c811a237d87f510c3c938085e8097045e1e8a8b202a0de7"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run temporary independent note audit probe",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028601/independent-probe.log",
+        "integrity_sha256": "50ca492ad4a1b21fbe5e08683bab12257173ca7ff5bb7e8412ab21822895a9ea"
+      }
+    },
+    {
+      "command": "Candidate/Parent/changed_paths exact detached checkout",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028601/git-identity.txt",
+        "integrity_sha256": "e3c359ec468f492d7123a5eda3559ba3c5ad438013a0afa438bb4a0fb437e10c"
+      }
+    },
+    {
+      "command": "real PostgreSQL, external Medplum/Dex and browser E2E",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028601/baseline-route-tests.log",
+        "integrity_sha256": "779982466980dc3965720249b7bc795917e0b0460d2aec08c6e897b2c54cfe99"
+      }
+    }
+  ],
+  "coverage": [
+    "CC-00 FAIL R1-F01: candidate SHA, parent SHA and changed_paths absent; Git tree excludes submitted artifacts",
+    "CC-01 UNVERIFIED: baseline explicit note confirmation tests pass; no exact candidate",
+    "CC-02 UNVERIFIED: baseline amendment tests pass; no exact candidate or physical PostgreSQL",
+    "CC-03 UNVERIFIED: baseline Condition route tests pass; no exact candidate or external Medplum",
+    "CC-04 UNVERIFIED: baseline medication abstention route tests pass; no exact candidate",
+    "CC-05 UNVERIFIED: baseline scope tests pass; no exact candidate or external identity provider",
+    "CC-06 FAIL R1-F03: terminal audit failure returns 503 after note confirmation and FHIR sync are called",
+    "CC-07 FAIL R1-F01/R1-F02: 38 simulation cases are disconnected from production; candidate-level gates not run"
+  ],
+  "unverified_items": [
+    "Exact ACI-0286 Git candidate and candidate-level CI/governance NOT_RUN",
+    "Real PostgreSQL and transaction recovery NOT_RUN",
+    "External Medplum and Dex NOT_RUN",
+    "Browser E2E and production NOT_RUN",
+    "GO_LIVE_WITHHELD and GL-OBS-5DAY remain effective"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0286-VR-028601.md",
+      "integrity_sha256": "22917d8505fd80868bfc8ba975cec4cacfda46e7afcfab93fd715a3c6a4f9939"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028601/submitted-inputs.zip",
+      "integrity_sha256": "307459da6fd378f1425207241a47cd8e210d647f8257e08539ab1622dbb01e83"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028601/submitted-inputs-manifest.json",
+      "integrity_sha256": "972de19c1ff0f86e8018b56fc3bc41d8a1685e0676994cbb9e3d6548f8171e8f"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028601/input-integrity.json",
+      "integrity_sha256": "0d8d3fa36a26f3abee3782debc6b9773cf6915cf351226551422cdb82e10edad"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028601/reviewed-production-hashes.json",
+      "integrity_sha256": "35fa827d809b0be597f1c05e482ac23fb8adb90086a7aa3f27041e120410ef84"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028601/model-wiring-search.txt",
+      "integrity_sha256": "d5ffac3f3ae73bcb0a57c4d455fe0052986fad3da36ef4e7f0b5b22f4fbeb30d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028601/independent-probe.test.ts",
+      "integrity_sha256": "5d5b22e0d976e34a92d1eb22ba4a94ba55736a58002822f99ac4202a3afda770"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028601/independent-probe.log",
+      "integrity_sha256": "50ca492ad4a1b21fbe5e08683bab12257173ca7ff5bb7e8412ab21822895a9ea"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028601/baseline-route-tests.log",
+      "integrity_sha256": "779982466980dc3965720249b7bc795917e0b0460d2aec08c6e897b2c54cfe99"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028601/baseline-typecheck.log",
+      "integrity_sha256": "d9001e77cd2845d59c811a237d87f510c3c938085e8097045e1e8a8b202a0de7"
+    }
+  ],
+  "integrity_sha256": "9e4875e95fde7586546027d358242bc9cb93c458d918d6e6441dc808c549fd3c"
+}

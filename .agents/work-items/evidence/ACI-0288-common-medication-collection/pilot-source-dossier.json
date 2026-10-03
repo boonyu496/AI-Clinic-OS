@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0288",
+  "purpose": "KP-02 first-batch source discovery for common-medication candidates",
+  "collected_at": "2026-09-28",
+  "collector": "codex@host",
+  "state": "DRAFT_SOURCE_DISCOVERY_ONLY",
+  "selection_basis": "Small sampling from the currently published 2018 National Essential Medicines List and an NMPA classic-formula information table. This is a selection proxy, not measured use at any clinic.",
+  "tenant_id": null,
+  "clinic_id": null,
+  "patient_data_present": false,
+  "eligible_for_ingestion": false,
+  "eligible_for_l4_candidates": false,
+  "source_documents": [
+    {
+      "id": "NHC_NEDL_2018",
+      "title": "国家基本药物目录（2018年版）",
+      "url": "https://www.nhc.gov.cn/ewebeditor/uploadfile/2018/10/20181025195256627.pdf",
+      "publisher": "国家卫生健康委员会",
+      "source_class": "OFFICIAL_CATALOG_IDENTITY",
+      "version_label": "2018 edition; still described as current in the 2026 NHC management-method interpretation",
+      "source_sha256": null,
+      "source_bytes_verified": false,
+      "license_for_platform_reuse": "UNVERIFIED",
+      "allowed_extraction": "Identity shortlist only pending rights review; no package-insert indication or product approval is inferred"
+    },
+    {
+      "id": "NMPA_CLASSIC_FORMULA_KEY_INFO",
+      "title": "古代经典名方关键信息表：第十六项当归补血汤",
+      "url": "https://www.nmpa.gov.cn/directory/web/nmpa/images/1659345257853030826.pdf",
+      "publisher": "国家药品监督管理局",
+      "source_class": "OFFICIAL_CLASSIC_FORMULA_REFERENCE",
+      "version_label": "Source PDF section XVI; current-version confirmation pending",
+      "source_sha256": null,
+      "source_bytes_verified": false,
+      "license_for_platform_reuse": "UNVERIFIED",
+      "allowed_extraction": "Short factual identifiers and source pointers for draft review only; no full source text copied"
+    },
+    {
+      "id": "YUAN_PUBLIC_HEALTH_EDUCATION_2026",
+      "title": "中药服用不当反伤身：中西药联用安全提示",
+      "url": "https://www.yuan.gov.cn/xxgk/hygq/zdhy/26484309.html",
+      "publisher": "六安市裕安区人民政府，标注来源中国药闻",
+      "source_class": "PUBLIC_HEALTH_EDUCATION_SECONDARY",
+      "version_label": "2026-03-27 public page",
+      "source_sha256": null,
+      "source_bytes_verified": false,
+      "license_for_platform_reuse": "UNVERIFIED",
+      "allowed_extraction": "Discovery signal only; cannot create a deterministic interaction rule without product-specific primary evidence and clinical sign-off"
+    },
+    {
+      "id": "JIANG_2005_GINKGO_WARFARIN_TRIAL",
+      "title": "Effect of ginkgo and ginger on the pharmacokinetics and pharmacodynamics of warfarin in healthy subjects",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15801937/",
+      "publisher": "British Journal of Clinical Pharmacology; PubMed PMID 15801937",
+      "source_class": "PRIMARY_CLINICAL_STUDY",
+      "version_label": "2005; 12 healthy male volunteers; single warfarin exposure",
+      "source_sha256": null,
+      "source_bytes_verified": false,
+      "license_for_platform_reuse": "UNVERIFIED",
+      "allowed_extraction": "Conflict assessment only; study reported no significant change in measured warfarin effects under its specific conditions"
+    }
+  ],
+  "identity_shortlist": [
+    {
+      "name": "阿莫西林",
+      "kind": "WESTERN_DRUG",
+      "source_id": "NHC_NEDL_2018",
+      "source_locator": "第一部分：化学药品和生物制品；产品、剂型和规格待逐项核对",
+      "approval_number": null,
+      "indications": null,
+      "review_status": "UNREVIEWED"
+    },
+    {
+      "name": "对乙酰氨基酚",
+      "kind": "WESTERN_DRUG",
+      "source_id": "NHC_NEDL_2018",
+      "source_locator": "第一部分：化学药品和生物制品；产品、剂型和规格待逐项核对",
+      "approval_number": null,
+      "indications": null,
+      "review_status": "UNREVIEWED"
+    },
+    {
+      "name": "二甲双胍",
+      "kind": "WESTERN_DRUG",
+      "source_id": "NHC_NEDL_2018",
+      "source_locator": "第一部分：化学药品和生物制品，第278号",
+      "approval_number": null,
+      "indications": null,
+      "review_status": "UNREVIEWED"
+    },
+    {
+      "name": "感冒清热颗粒",
+      "kind": "TCM_PATENT_MEDICINE",
+      "source_id": "NHC_NEDL_2018",
+      "source_locator": "第二部分：中成药，第2号；具体产品待核对",
+      "approval_number": null,
+      "indications": null,
+      "composition": null,
+      "review_status": "UNREVIEWED"
+    },
+    {
+      "name": "藿香正气水",
+      "kind": "TCM_PATENT_MEDICINE",
+      "source_id": "NHC_NEDL_2018",
+      "source_locator": "第二部分：中成药，第26号；具体产品待核对",
+      "approval_number": null,
+      "indications": null,
+      "composition": null,
+      "review_status": "UNREVIEWED"
+    },
+    {
+      "name": "黄芪",
+      "kind": "TCM_HERB",
+      "source_id": "NMPA_CLASSIC_FORMULA_KEY_INFO",
+      "source_locator": "第十六项当归补血汤的组成药味；单味药适应证不能由方剂主治推得",
+      "official_herb_code": null,
+      "indications": null,
+      "review_status": "UNREVIEWED"
+    },
+    {
+      "name": "当归",
+      "kind": "TCM_HERB",
+      "source_id": "NMPA_CLASSIC_FORMULA_KEY_INFO",
+      "source_locator": "第十六项当归补血汤的组成药味；该方现代对应注明酒当归，单味药适应证不能由方剂主治推得",
+      "official_herb_code": null,
+      "indications": null,
+      "review_status": "UNREVIEWED"
+    }
+  ],
+  "formula_shortlist": [
+    {
+      "name": "当归补血汤",
+      "kind": "TCM_CLASSIC_FORMULA",
+      "source_id": "NMPA_CLASSIC_FORMULA_KEY_INFO",
+      "source_locator": "第十六项当归补血汤，PDF 第19页（PDF 零起始索引 P18）",
+      "composition_names_for_review": ["黄芪", "酒当归"],
+      "source_indication_term_for_review": "血虚发热证",
+      "source_reported_equivalent_per_administration_g_for_review": [
+        { "ingredient": "黄芪", "processing": "生品", "grams": "41.30" },
+        { "ingredient": "当归", "processing": "酒当归", "grams": "8.26" }
+      ],
+      "validated_composition_codes": null,
+      "validated_processing_and_dose": null,
+      "modern_clinical_applicability": null,
+      "review_status": "UNREVIEWED",
+      "eligible_for_l4_candidates": false
+    }
+  ],
+  "cross_category_signals": [
+    {
+      "pair_for_review": ["银杏叶制剂", "华法林"],
+      "source_id": "YUAN_PUBLIC_HEALTH_EDUCATION_2026",
+      "counter_evidence_source_id": "JIANG_2005_GINKGO_WARFARIN_TRIAL",
+      "reported_concern": "出血风险",
+      "status": "CONFLICTING_EVIDENCE_DISCOVERY_SIGNAL_ONLY",
+      "product_identity_bound": false,
+      "primary_label_verified": false,
+      "physician_or_pharmacist_cosign": false,
+      "eligible_for_safety_rule": false,
+      "eligible_for_l4_candidates": false
+    }
+  ],
+  "missing_gates": [
+    "Rights or license evidence for platform storage, display and clinical use",
+    "Raw source bytes and SHA-256; terminal HTTPS failed and no source bytes were saved",
+    "Exact approved product and official herb codes, dosage form, strength and clinic catalog binding",
+    "Item-level indications, contraindications, age, pregnancy, hepatic/renal and interaction data from versioned primary sources",
+    "Independent same-clinic physician review, cross-category clinical and safety-rule cosign",
+    "Controlled work-item scope for schema, migration, repository, API, UI, RBAC and audit",
+    "Real PostgreSQL and independent exact-SHA verification"
+  ]
+}

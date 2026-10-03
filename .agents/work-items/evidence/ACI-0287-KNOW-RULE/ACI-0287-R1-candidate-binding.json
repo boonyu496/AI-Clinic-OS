@@ -1,0 +1,122 @@
+{
+  "work_item_id": "ACI-0287",
+  "binding_type": "R1_COMMITTED_CANDIDATE_EXTERNAL_SIDECAR",
+  "candidate_sha": "b0aaa507c51453f252c6d12fcb60c3f0fe97e688",
+  "parent_sha": "0dd782097a38d1666792467d74adea9c8f6a63fb",
+  "branch": "codex/aci-0287-r1",
+  "changed_paths": [
+    {
+      "path": ".agents/work-items/ACI-0287.json",
+      "raw_byte_sha256": "b32a86d589963a443da2b05136acf9168184f47f4c553022af52f920e08f2029",
+      "size": 3866
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0287-R1.json",
+      "raw_byte_sha256": "37f8743f695835e01f1706296e550d64890756405f649854c2b1ed39b7370f0f",
+      "size": 6917
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0287-KNOW-RULE/physician-rule-pack-cosign-template.md",
+      "raw_byte_sha256": "02e36cf506b06dc64f790a318162b6a9f07a5c21d31cb7d5aa7f1610cfb86ad1",
+      "size": 909
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0287-KNOW-RULE/r1-verification.md",
+      "raw_byte_sha256": "bac450e7b76c65eb930efbba405aa9fcff49996ccb1d9d81b2a304228057626a",
+      "size": 1253
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0287-KNOW-RULE/repair-plan.md",
+      "raw_byte_sha256": "182a543fc65520c40e32e86231fbff33b38c89496d23fe7b615e169a3d1cf6a6",
+      "size": 1757
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0287-KNOW-RULE/three-category-rule-pack-review-ledger.json",
+      "raw_byte_sha256": "628d28b2363f6e903928c31a2c06d5c067f76320be100e8aa1e9306e841897ce",
+      "size": 1523
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0287-VR-028701/domain-tests.log",
+      "raw_byte_sha256": "68c503189a30eb901359dbd2b9e0510da81fa635a1e0cdcd2d3406cab4ead938",
+      "size": 241
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0287-VR-028701/input-integrity.json",
+      "raw_byte_sha256": "b012faa762152edc4a6eb0f9bb8b8b28e329655f79151d01a705899051cb7bd1",
+      "size": 3988
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0287-VR-028701/package-tests.log",
+      "raw_byte_sha256": "aac16176a1b69ef84da6e4e367d7a2bfb151c716d39653829d04f5552f2d7feb",
+      "size": 353
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0287-VR-028701/safety-runtime-tests.log",
+      "raw_byte_sha256": "d26f642e1ffec4b827269ab4537f4a3653d0c11803d287839589af9da0085eec",
+      "size": 242
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0287-VR-028701/submitted-inputs.zip",
+      "raw_byte_sha256": "9b4e11edf1210c5da096b4a36f94de50e5ee5ee3b2b62c270f6ad5c082e99bc1",
+      "size": 51877
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0287.md",
+      "raw_byte_sha256": "071246965cbc413dffd29733ffa1f4fefd0ea8be1e295e951e27fc19ba6957bb",
+      "size": 2600
+    },
+    {
+      "path": ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+      "raw_byte_sha256": "9555853510cb3ae5109fa27843065b578385dbaa6a4ba80dd508dc7510c4a38f",
+      "size": 45866
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0287.json",
+      "raw_byte_sha256": "c8511c3d457c9bb45a2874ade6283f605f4b060d666ea721be6eed81f9f58739",
+      "size": 4788
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0287-VR-028701.json",
+      "raw_byte_sha256": "87ede4ebc8b07d5d7822b5c5c751aeb371365276519600fc9a595800c6cf5f3d",
+      "size": 4682
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0287-VR-028701.md",
+      "raw_byte_sha256": "9a7750b489d623657fff17d98f019713443b3630a6c14866411cd91cc4b724bd",
+      "size": 7071
+    },
+    {
+      "path": "docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md",
+      "raw_byte_sha256": "c95886b20390d9e06ab6bd65a5f78bb39b0b5c75c8f1d9893b29c88ae413cef2",
+      "size": 69275
+    },
+    {
+      "path": "services/integration/src/domain/safety-rule-pack-governance.aci0287.test.ts",
+      "raw_byte_sha256": "c6faa47374f676769eb910c49703e37b0b84e276d5bd37449bf63882edfee89a",
+      "size": 2066
+    },
+    {
+      "path": "services/integration/src/domain/safety-rule-pack-governance.test.ts",
+      "raw_byte_sha256": "aafb65ad4c9b20057dc10d182643715a28bf0ed64167ee90267f21d0bf81035e",
+      "size": 5764
+    },
+    {
+      "path": "services/integration/src/domain/safety-rule-pack-governance.ts",
+      "raw_byte_sha256": "3bbc2cef300ae7b84ede626b4ff7c03b84100204a09d04fdb080cce5d2b223ca",
+      "size": 3828
+    }
+  ],
+  "source_review": "VR-028701 FAIL / REQUEST_CHANGES on frozen shared snapshot",
+  "author_selfcheck": {
+    "clean_detached_checkout": true,
+    "root_selfhash_count": 3,
+    "recursive_raw_refs": 27,
+    "frozen_input_zip_entries": 17,
+    "targeted_tests": "83/83 PASS",
+    "typecheck": "PASS",
+    "governance_four_checks": "PASS"
+  },
+  "review_status": "AWAITING_OTHER_AI_VALIDATION",
+  "clinical_cosign_status": "TCM_AND_CROSS_AWAITING_PHYSICIAN_COSIGN",
+  "production_gate": "GO_LIVE_WITHHELD"
+}

@@ -1,0 +1,58 @@
+{
+  "report_id": "VR-028505",
+  "candidate": "5d98727b875b96237a95b86544799ead36acbcc4",
+  "immediate_parent": "aa2f7a0a839d372fd61b2759a1a000216a3318b9",
+  "comparison_baseline": "45828169b04fa9385bdab56e090d48eff6169843",
+  "reviewer": "antigravity@host",
+  "subject_separation": "antigravity@host did not author candidate 5d98727b (authored by cursor@host on top of aa2f7a0a by codex@host); segregation of duties satisfied. antigravity@host executes independent technical verification and does NOT approve the final human gate (approval_principal: project_owner@ai-clinic-os).",
+  "rows": [
+    {
+      "requirement_id": "CC-00",
+      "previous": "FAIL",
+      "status": "PASS",
+      "change": "Git identity matches 5d98727b, parent aa2f7a0a, baseline 45828169; 5 repair paths and 144 baseline paths match; diff --check clean; in-candidate matrix line 5 points to valid repair-candidate-binding.json; 64/64 active raw-byte references pass."
+    },
+    {
+      "requirement_id": "CC-01",
+      "previous": "PASS",
+      "status": "PASS",
+      "change": "Route and Medplum adapter contract tests passed in a clean checkout (168 pass). External Medplum remains NOT_RUN."
+    },
+    {
+      "requirement_id": "CC-02",
+      "previous": "PASS",
+      "status": "PASS",
+      "change": "Receipt, actor, scope, and simulated audit-fault tests passed. Six real PostgreSQL tests remain skipped (NOT_RUN)."
+    },
+    {
+      "requirement_id": "CC-03",
+      "previous": "PASS",
+      "status": "PASS",
+      "change": "WorkItem and TaskRequest share Option A. Independent probe: DOCTOR, NURSE, and CLINIC_ADMIN may register; PLATFORM_ADMIN and cross-scope are denied; note confirm, prescription sign, and ENCOUNTER_COMPLETE stay strictly DOCTOR+PHYSICIAN (11/11 pass)."
+    },
+    {
+      "requirement_id": "CC-04",
+      "previous": "PASS",
+      "status": "PASS",
+      "change": "Cross-tenant and cross-clinic negatives passed in route, adapter, and authorization probe. No production delta from parent."
+    },
+    {
+      "requirement_id": "CC-05",
+      "previous": "PASS",
+      "status": "PASS",
+      "change": "Simulated audit rollback and outcome-unknown retention passed. Physical transaction proof NOT_RUN."
+    },
+    {
+      "requirement_id": "CC-06",
+      "previous": "PASS",
+      "status": "PASS",
+      "change": "doctor-web suite 273/273 passed, including encounter-start recovery. Browser E2E NOT_RUN."
+    },
+    {
+      "requirement_id": "CC-07",
+      "previous": "FAIL",
+      "status": "PASS",
+      "change": "Explicit Prettier check with empty ignore passes on ruling JSON, WorkItem, TaskRequest, AgentOutput, and matrix. Schema checks and governance four checks pass with 0 errors."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "work_item_id": "ACI-0302",
+  "observer": "codex@host",
+  "observed_at_utc": "2026-10-02T12:08:29.1362913+00:00",
+  "host_role": "synthetic_clinical",
+  "command": "ss -lnt",
+  "ssh_exit_code": 0,
+  "wildcard_80_443_listener_observed": true,
+  "dimension3_result": "FAIL",
+  "raw_output": "State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess\r\nLISTEN 0      128          0.0.0.0:22        0.0.0.0:*          \r\nLISTEN 0      511          0.0.0.0:80        0.0.0.0:*          \r\nLISTEN 0      511          0.0.0.0:443       0.0.0.0:*          \r\nLISTEN 0      4096       127.0.0.1:3001      0.0.0.0:*          \r\nLISTEN 0      128       172.18.0.1:8104      0.0.0.0:*          \r\nLISTEN 0      128       172.17.0.1:8104      0.0.0.0:*          \r\nLISTEN 0      128        127.0.0.1:8104      0.0.0.0:*          \r\nLISTEN 0      511        127.0.0.1:8080      0.0.0.0:*          \r\nLISTEN 0      4096       127.0.0.1:5556      0.0.0.0:*          \r\nLISTEN 0      128             [::]:22           [::]:*          \r\nLISTEN 0      511             [::]:80           [::]:*          \r\nLISTEN 0      511             [::]:443          [::]:*",
+  "go_live": "GO_LIVE_WITHHELD"
+}

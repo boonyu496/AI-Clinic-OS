@@ -1,0 +1,165 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-028502",
+  "work_item_id": "ACI-0285",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "Candidate: 39f137e0138b4e582265d41d30e9b431c1c177ad; Parent: 45828169b04fa9385bdab56e090d48eff6169843; Branch: cursor/aci-0285-vr028501-repair",
+  "commands": [
+    "git -C C:/Temp/clinic-aci0285-review-39f137e0 rev-parse HEAD",
+    "git -C C:/Temp/clinic-aci0285-review-39f137e0 log -1 --pretty=format:%P",
+    "git -C C:/Temp/clinic-aci0285-review-39f137e0 diff --check 45828169..HEAD",
+    "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 install --frozen-lockfile",
+    "node C:/Temp/clinic-aci0285-review-39f137e0/infra/operations/pre-pilot-gates/verify-clin-core-e2e.mjs --self-test",
+    "node --test C:/Temp/clinic-aci0285-review-39f137e0/infra/operations/pre-pilot-gates/verify-clin-core-e2e.test.mjs",
+    "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 --filter @ai-clinic/integration exec vitest run src/routes/clin-core-chain.test.ts",
+    "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 --filter @ai-clinic/integration exec vitest run src/routes/patients.test.ts src/routes/encounters.test.ts src/adapters/medplum/medplum-clinical-gateway.test.ts src/database/patient-confirmation-gate.test.ts src/database/patient-confirmation-audit-repository.test.ts src/routes/clin-core-chain.test.ts",
+    "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 --filter @ai-clinic/doctor-web exec vitest run src/api/encounter-start-recovery.test.ts src/workspace/EncounterStartRecovery.test.tsx",
+    "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 --filter @ai-clinic/integration exec vitest run src/testing/clin-core-postgres.test.ts (NOT_RUN; database absent)",
+    "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 typecheck",
+    "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 --filter @ai-clinic/integration exec tsc -p tsconfig.clin-core-tests.json",
+    "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 exec eslint <changed-files-slice>",
+    "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 exec prettier --check <changed-files-slice>",
+    "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 run validate:agent-governance",
+    "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 run validate:work-items",
+    "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 run validate:handoffs",
+    "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 run scan:sensitive-logs",
+    "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 --filter @ai-clinic/integration exec vitest run",
+    "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 --filter @ai-clinic/doctor-web exec vitest run"
+  ],
+  "results": [
+    {
+      "command": "git -C C:/Temp/clinic-aci0285-review-39f137e0 rev-parse HEAD",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028502/candidate-verification.json",
+        "integrity_sha256": "2da08e233390c762422ea878d9dd0ef83535374e3299379a2f9904f15bd535db"
+      }
+    },
+    {
+      "command": "node C:/Temp/clinic-aci0285-review-39f137e0/infra/operations/pre-pilot-gates/verify-clin-core-e2e.mjs --self-test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028502/review-results.json",
+        "integrity_sha256": "06cbdd61ec8523f52ff526eaadc71420a2f25fb92ef110634b7aa8a339df0f29"
+      }
+    },
+    {
+      "command": "node --test C:/Temp/clinic-aci0285-review-39f137e0/infra/operations/pre-pilot-gates/verify-clin-core-e2e.test.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028502/review-results.json",
+        "integrity_sha256": "06cbdd61ec8523f52ff526eaadc71420a2f25fb92ef110634b7aa8a339df0f29"
+      }
+    },
+    {
+      "command": "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 --filter @ai-clinic/integration exec vitest run src/routes/clin-core-chain.test.ts",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028502/review-results.json",
+        "integrity_sha256": "06cbdd61ec8523f52ff526eaadc71420a2f25fb92ef110634b7aa8a339df0f29"
+      }
+    },
+    {
+      "command": "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 --filter @ai-clinic/integration exec vitest run src/routes/patients.test.ts src/routes/encounters.test.ts src/adapters/medplum/medplum-clinical-gateway.test.ts src/database/patient-confirmation-gate.test.ts src/database/patient-confirmation-audit-repository.test.ts src/routes/clin-core-chain.test.ts",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028502/review-results.json",
+        "integrity_sha256": "06cbdd61ec8523f52ff526eaadc71420a2f25fb92ef110634b7aa8a339df0f29"
+      }
+    },
+    {
+      "command": "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 --filter @ai-clinic/doctor-web exec vitest run src/api/encounter-start-recovery.test.ts src/workspace/EncounterStartRecovery.test.tsx",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028502/review-results.json",
+        "integrity_sha256": "06cbdd61ec8523f52ff526eaadc71420a2f25fb92ef110634b7aa8a339df0f29"
+      }
+    },
+    {
+      "command": "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 --filter @ai-clinic/integration exec vitest run src/testing/clin-core-postgres.test.ts (NOT_RUN; database absent)",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028502/review-results.json",
+        "integrity_sha256": "06cbdd61ec8523f52ff526eaadc71420a2f25fb92ef110634b7aa8a339df0f29"
+      }
+    },
+    {
+      "command": "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028502/review-results.json",
+        "integrity_sha256": "06cbdd61ec8523f52ff526eaadc71420a2f25fb92ef110634b7aa8a339df0f29"
+      }
+    },
+    {
+      "command": "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 exec prettier --check <changed-files-slice>",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028502/review-results.json",
+        "integrity_sha256": "06cbdd61ec8523f52ff526eaadc71420a2f25fb92ef110634b7aa8a339df0f29"
+      }
+    },
+    {
+      "command": "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 --filter @ai-clinic/integration exec vitest run",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028502/review-results.json",
+        "integrity_sha256": "06cbdd61ec8523f52ff526eaadc71420a2f25fb92ef110634b7aa8a339df0f29"
+      }
+    },
+    {
+      "command": "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 --filter @ai-clinic/doctor-web exec vitest run",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028502/review-results.json",
+        "integrity_sha256": "06cbdd61ec8523f52ff526eaadc71420a2f25fb92ef110634b7aa8a339df0f29"
+      }
+    }
+  ],
+  "coverage": [
+    "CC-00: 独立隔离工作树检出 exact Candidate SHA 39f137e0，Parent 45828169 严格匹配，89 个 changed_paths 与 candidate-binding 零差异，治理自哈希与引用哈希 100% 吻合 (PASS)",
+    "CC-01: 合成患者建档与多字段检索消歧，同名/重复手机号强制人工确认 (requiresHumanConfirmation: true)；requireScopedPatientResponse 过滤越范围记录 (PASS)",
+    "CC-02: 人工消歧确认持久化存根与审计在 withAuditTransaction 内原子提交，审计失败回滚零脏数据；未审计回执拒绝绑定；操作键绑定参与者与患者 (PASS)",
+    "CC-03: 无预约快速接诊（Quick Visit）直达创建 FHIR Encounter；同键异患者报 409 冲突；但因 R1-F07 工单接诊资格与权限目录冲突未决，标记 FAIL/CONTRACT_CONFLICT (FAIL)",
+    "CC-04: 跨租户与跨诊所服务端严格隔离，越界返回 403 CLINICAL_ACCESS_FORBIDDEN；平台管理员隔离于临床事实之外 (PASS)",
+    "CC-05: 审计故障 Fail-closed；附接失败保留 OUTCOME_UNKNOWN；/start/reconcile 原操作只读对账；前端保留原操作键并锁闭盲重试 (PASS)",
+    "CC-06: 接诊读写闭环，未知状态反压与只读核实，完整保留手工诊疗通路 (PASS)",
+    "CC-07: 变更切片 Prettier 100% 通过（R1-C01 关闭）；ESLint 0 错误；全仓类型检查 0 错误；全量集成 1557 PASS / 52 SKIP；前端 273 PASS；治理四检全部 PASS；因 R1-F07 未关闭，全单结论为 FAIL (FAIL)"
+  ],
+  "unverified_items": [
+    "真实物理 PostgreSQL 数据库验证 NOT_RUN（套件 clin-core-postgres.test.ts 6 项用例因环境未提供 CLIN_CORE_TEST_DATABASE_URL 标记为 skipped）",
+    "外部真实 Medplum/Dex 平台联调 NOT_RUN（当前验证基于生产适配器与模拟传输）",
+    "真实浏览器端到端 E2E 手工点击验收 NOT_RUN",
+    "工单禁止非医生接诊 vs 权限基线目录允许护士登记接诊存在策略冲突（R1-F07），需项目所有者受控裁决",
+    "GO_LIVE_WITHHELD 与 GL-OBS-5DAY 仍严格有效，禁止直接开放生产流量或接入真实患者数据"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0285-VR-028502.md",
+      "integrity_sha256": "986c2a456c1bf417e8f8c6b74e9beeefc85baef3bddd10553ec11e46e5a33804"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028502/candidate-verification.json",
+      "integrity_sha256": "2da08e233390c762422ea878d9dd0ef83535374e3299379a2f9904f15bd535db"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028502/matrix-results.json",
+      "integrity_sha256": "d0af12a76b3a0e2621009c5aeb2fa0821fed382ddf4e869fb97b88ed4cad11df"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028502/review-results.json",
+      "integrity_sha256": "06cbdd61ec8523f52ff526eaadc71420a2f25fb92ef110634b7aa8a339df0f29"
+    }
+  ],
+  "integrity_sha256": "0a3fb760509bf5a75d3896ccc089e7e3bd63dfdad16c156e56527ede2799bb4c"
+}

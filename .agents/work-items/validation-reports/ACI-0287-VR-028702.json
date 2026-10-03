@@ -1,0 +1,115 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-028702",
+  "work_item_id": "ACI-0287",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "b0aaa507c51453f252c6d12fcb60c3f0fe97e688",
+  "commands": [
+    "git identity, diff check, 20 path and blob hash compare",
+    "schema check for work item, R1 agent output and VR-028701",
+    "vitest governance, rule-pack, cross-formulary, clinical safety, medication candidates and independent probe",
+    "corepack pnpm typecheck",
+    "governance, work items, handoffs and sensitive-log checks",
+    "real PostgreSQL, Medplum, Dex, browser, physician original and production load"
+  ],
+  "results": [
+    {
+      "command": "git identity, diff check, 20 path and blob hash compare",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0287-VR-028702/git-identity.txt",
+        "integrity_sha256": "55f24121c66010ed49d2d319d5268a6242b4f8a280dcd38c59e643b9f03f7b11"
+      }
+    },
+    {
+      "command": "schema check for work item, R1 agent output and VR-028701",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0287-VR-028702/git-identity.txt",
+        "integrity_sha256": "55f24121c66010ed49d2d319d5268a6242b4f8a280dcd38c59e643b9f03f7b11"
+      }
+    },
+    {
+      "command": "vitest governance, rule-pack, cross-formulary, clinical safety, medication candidates and independent probe",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0287-VR-028702/targeted-tests.log",
+        "integrity_sha256": "5545650b705c691160b1081101c3c6591df015f14c84b4cb9da5c0d3cbf1a494"
+      }
+    },
+    {
+      "command": "corepack pnpm typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0287-VR-028702/typecheck.log",
+        "integrity_sha256": "e33fb2cfbd9c371a656a69314bf9e028601368c484199475e20ecedb273cddd7"
+      }
+    },
+    {
+      "command": "governance, work items, handoffs and sensitive-log checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0287-VR-028702/governance.log",
+        "integrity_sha256": "a250801346d15a21f376df05f63c8dd58e19fdafe94737fe2a5b4ca39a4dffcc"
+      }
+    },
+    {
+      "command": "real PostgreSQL, Medplum, Dex, browser, physician original and production load",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0287-VR-028702/unverified-environment.txt",
+        "integrity_sha256": "32679b237c97ca59302e66e1f7e314939b608c11a174dab8e4f2a954998d1707"
+      }
+    }
+  ],
+  "coverage": [
+    "KR-00 PASS: exact candidate b0aaa507, parent 0dd78209, 20 paths and blob hashes",
+    "KR-01 PASS: docs/31 remains DRAFT and states TCM and cross-check are mandatory but unsigned",
+    "KR-02 PASS: canonical hashes recomputed from both rule-pack files",
+    "KR-03 PASS as awaiting cosign: blank template, no production pin, caller boolean rejected",
+    "KR-04 PASS: only clinic.p0.core is production pinned",
+    "KR-05 PASS at simulated route level; real platform UNVERIFIED",
+    "KR-06 PASS at software checks; real environment and physician original NOT_RUN"
+  ],
+  "unverified_items": [
+    "Physical PostgreSQL, external Medplum and Dex NOT_RUN",
+    "Browser E2E NOT_RUN",
+    "Physician written cosign absent; template only",
+    "Cross-formulary pairwise coverage remains empty",
+    "Production load NOT_RUN",
+    "GO_LIVE_WITHHELD and GL-OBS-5DAY remain effective"
+  ],
+  "conclusion": "CONDITIONAL_PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0287-VR-028702.md",
+      "integrity_sha256": "fb444f77146b16e7b71f6669ee4ba4cf3777343008bdb49c6d5ff7bb6b58ea3e"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0287-VR-028702/independent-probe.test.ts",
+      "integrity_sha256": "97930d615e44cd27fb6f467cfa5586836e7f9038359235000d3277749dcc0ac6"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0287-VR-028702/targeted-tests.log",
+      "integrity_sha256": "5545650b705c691160b1081101c3c6591df015f14c84b4cb9da5c0d3cbf1a494"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0287-VR-028702/git-identity.txt",
+      "integrity_sha256": "55f24121c66010ed49d2d319d5268a6242b4f8a280dcd38c59e643b9f03f7b11"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0287-VR-028702/unverified-environment.txt",
+      "integrity_sha256": "32679b237c97ca59302e66e1f7e314939b608c11a174dab8e4f2a954998d1707"
+    }
+  ],
+  "integrity_sha256": "223cd9baa0adc3b8a48fa0363b8203a9c4bc8e4dcd8b587f1b85750eb3d07a6d"
+}

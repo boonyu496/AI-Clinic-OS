@@ -1,0 +1,100 @@
+[
+  {
+    "path": ".agents/work-items/ACI-0286.json",
+    "declared_self_hash": "5cb58f242862672e5e2034fd0dc64350042637623f3905ec49f4c1d302e046ee",
+    "computed_self_hash": "5cb58f242862672e5e2034fd0dc64350042637623f3905ec49f4c1d302e046ee",
+    "self_hash_match": true,
+    "raw_sha256": "027aa88737ba002ae06434366edcf881c450ecfe538aa210ac4dafaf1276fd98"
+  },
+  {
+    "path": ".agents/work-items/task-requests/ACI-0286.json",
+    "declared_self_hash": "be0aef00592509fe54b225e7f18ec467e795a9714d80edc4c3e9cb5443015657",
+    "computed_self_hash": "be0aef00592509fe54b225e7f18ec467e795a9714d80edc4c3e9cb5443015657",
+    "self_hash_match": true,
+    "raw_sha256": "11b9294da566b0c5fa3dd10b2252449987e04ab2bf96a5204a086cd85e6f3ef4"
+  },
+  {
+    "path": ".agents/work-items/agent-outputs/ACI-0286.json",
+    "declared_self_hash": "c711d222f18836ef7a097ed3a35b594e94705a3a629c09b80cb3e6a76a341328",
+    "computed_self_hash": "c711d222f18836ef7a097ed3a35b594e94705a3a629c09b80cb3e6a76a341328",
+    "self_hash_match": true,
+    "raw_sha256": "41170d82dabe93b9078597c42bdbcbeb75f01abd9e52645f56981a8dd23771b9"
+  },
+  {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0286.json",
+    "exists": true,
+    "declared_raw_sha256": "11b9294da566b0c5fa3dd10b2252449987e04ab2bf96a5204a086cd85e6f3ef4",
+    "computed_raw_sha256": "11b9294da566b0c5fa3dd10b2252449987e04ab2bf96a5204a086cd85e6f3ef4",
+    "raw_hash_match": true
+  },
+  {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0286.json",
+    "exists": true,
+    "declared_raw_sha256": "41170d82dabe93b9078597c42bdbcbeb75f01abd9e52645f56981a8dd23771b9",
+    "computed_raw_sha256": "41170d82dabe93b9078597c42bdbcbeb75f01abd9e52645f56981a8dd23771b9",
+    "raw_hash_match": true
+  },
+  {
+    "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    "exists": true,
+    "declared_raw_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+    "computed_raw_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+    "raw_hash_match": true
+  },
+  {
+    "uri": "repo://.agents/work-items/evidence/ACI-0286-CLIN-DX/self-test.json",
+    "exists": true,
+    "declared_raw_sha256": "ab5a9458546d87c70bb23541fe0a98b7714eb7253d9f3591cf6cae7be50ac535",
+    "computed_raw_sha256": "ab5a9458546d87c70bb23541fe0a98b7714eb7253d9f3591cf6cae7be50ac535",
+    "raw_hash_match": true
+  },
+  {
+    "uri": "repo://.agents/work-items/evidence/ACI-0286-CLIN-DX/unit-test.log",
+    "exists": true,
+    "declared_raw_sha256": "4a4e59283d844d83bdd0669e1047c1b16ffe521d072489494ea8efe67e751fe5",
+    "computed_raw_sha256": "4a4e59283d844d83bdd0669e1047c1b16ffe521d072489494ea8efe67e751fe5",
+    "raw_hash_match": true
+  },
+  {
+    "uri": "repo://.agents/work-items/evidence/ACI-0286-CLIN-DX/route-contract.log",
+    "exists": true,
+    "declared_raw_sha256": "05078bac167f8d9fe653d9032f3071d58b8508635b11abe5a60de6f3d68de001",
+    "computed_raw_sha256": "05078bac167f8d9fe653d9032f3071d58b8508635b11abe5a60de6f3d68de001",
+    "raw_hash_match": true
+  },
+  {
+    "uri": "repo://.agents/work-items/evidence/ACI-0286-CLIN-DX/implementation-matrix.md",
+    "exists": true,
+    "declared_raw_sha256": "31933d73cbd34984866b42d05bfe57d6262411c8275ed71837feec145f7600a1",
+    "computed_raw_sha256": "31933d73cbd34984866b42d05bfe57d6262411c8275ed71837feec145f7600a1",
+    "raw_hash_match": true
+  },
+  {
+    "uri": "repo://infra/operations/pre-pilot-gates/verify-clin-dx-e2e.mjs",
+    "exists": true,
+    "declared_raw_sha256": "f41668b8fbbb060241d4f6cd5b443450eb0b39278718819f258b18a16992f0f2",
+    "computed_raw_sha256": "f41668b8fbbb060241d4f6cd5b443450eb0b39278718819f258b18a16992f0f2",
+    "raw_hash_match": true
+  },
+  {
+    "uri": "repo://infra/operations/pre-pilot-gates/verify-clin-dx-e2e.test.mjs",
+    "exists": true,
+    "declared_raw_sha256": "c337b93fdabba5b68ed3b85ff78a663bf12abaf297fbca997c8f9d10a96e4b46",
+    "computed_raw_sha256": "c337b93fdabba5b68ed3b85ff78a663bf12abaf297fbca997c8f9d10a96e4b46",
+    "raw_hash_match": true
+  },
+  {
+    "uri": "repo://apps/doctor-web/src/workspace/EncounterDiagnosisPanel.test.tsx",
+    "exists": true,
+    "declared_raw_sha256": "d6b86dd765cc994b53055c6ef18a45cd53ecbfc8185544e26307aa197cd6126d",
+    "computed_raw_sha256": "d6b86dd765cc994b53055c6ef18a45cd53ecbfc8185544e26307aa197cd6126d",
+    "raw_hash_match": true
+  },
+  {
+    "uri": "repo://.agents/work-items/evidence/ACI-0286-CLIN-DX/implementation-matrix.md",
+    "exists": true,
+    "declared_raw_sha256": "31933d73cbd34984866b42d05bfe57d6262411c8275ed71837feec145f7600a1",
+    "computed_raw_sha256": "31933d73cbd34984866b42d05bfe57d6262411c8275ed71837feec145f7600a1",
+    "raw_hash_match": true
+  }
+]

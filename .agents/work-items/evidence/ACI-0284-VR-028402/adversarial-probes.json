@@ -1,0 +1,66 @@
+{
+  "report_id": "VR-028402",
+  "probes_count": 10,
+  "probes": [
+    {
+      "id": "PROBE-01",
+      "title": "Cross-tenant / cross-clinic invitation revocation fails with 409",
+      "result": "PASS",
+      "outcome": "Admin of clinic-b attempting to revoke clinic-a invitation returned 409 INVITATION_NOT_PENDING; original invitation remained PENDING"
+    },
+    {
+      "id": "PROBE-02",
+      "title": "Non-admin (DOCTOR, NURSE) cannot revoke invitations (403)",
+      "result": "PASS",
+      "outcome": "Returned 403 STAFF_IDENTITY_FORBIDDEN; invitation remained PENDING"
+    },
+    {
+      "id": "PROBE-03",
+      "title": "Double revocation on already-revoked invitation fails with 409",
+      "result": "PASS",
+      "outcome": "First revocation 200, second revocation 409 INVITATION_NOT_PENDING"
+    },
+    {
+      "id": "PROBE-04",
+      "title": "Accepting a revoked invitation returns 409 INVITATION_REVOKED",
+      "result": "PASS",
+      "outcome": "Accept request with token of revoked invitation returned 409 INVITATION_REVOKED"
+    },
+    {
+      "id": "PROBE-05",
+      "title": "Audit write failure during invitation revocation rolls back (503) and preserves PENDING",
+      "result": "PASS",
+      "outcome": "Audit write error caused 503 AUDIT_WRITE_FAILED; status remained PENDING; clearing fault allowed 200 OK revocation"
+    },
+    {
+      "id": "PROBE-06",
+      "title": "Session revocation immediately blocks Bearer request with 401 SESSION_REVOKED",
+      "result": "PASS",
+      "outcome": "Bearer request returned 200 before revocation, 401 SESSION_REVOKED after revocation"
+    },
+    {
+      "id": "PROBE-07",
+      "title": "Session revocation immediately blocks Cookie request with 401 SESSION_REVOKED",
+      "result": "PASS",
+      "outcome": "Cookie request returned 200 before revocation, 401 SESSION_REVOKED after revocation"
+    },
+    {
+      "id": "PROBE-08",
+      "title": "Account deactivation instantly revokes access for active sessions (401)",
+      "result": "PASS",
+      "outcome": "Request returned 200 before deactivation, 401 after identity user status marked DEACTIVATED"
+    },
+    {
+      "id": "PROBE-09",
+      "title": "Prescribing & Dispensing two-key authority matrix check across all roles",
+      "result": "PASS",
+      "outcome": "DOCTOR+PHYSICIAN allowed to sign and dispense; DOCTOR without PHYSICIAN denied sign (CLINICAL_QUALIFICATION_REQUIRED) and allowed dispense; NURSE denied sign and allowed dispense; CLINIC_ADMIN and PLATFORM_ADMIN denied both"
+    },
+    {
+      "id": "PROBE-10",
+      "title": "Strict mutual exclusion among internal workspaces (403 for cross-workspace calls)",
+      "result": "PASS",
+      "outcome": "Doctor, Nurse, Clinic Admin, Platform Admin each only allowed their own workspace URL; all cross calls returned 403 WORKSPACE_ACCESS_FORBIDDEN"
+    }
+  ]
+}

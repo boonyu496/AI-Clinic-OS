@@ -1,0 +1,159 @@
+{
+  "command": "bash -lc python3 /mnt/c/Temp/aci0283-r2-20260927/schema-check.py",
+  "exitCode": 1,
+  "classification": "NO_PATIENT_DATA",
+  "results": [
+    {
+      "file": ".agents/work-items/ACI-0283.json",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "file": ".agents/work-items/task-requests/ACI-0283.json",
+      "status": "FAIL",
+      "errors": [
+        {
+          "path": "/",
+          "schemaPath": "/additionalProperties",
+          "message": "Additional properties are not allowed ('description', 'requested_actions' were unexpected)"
+        },
+        {
+          "path": "/",
+          "schemaPath": "/required",
+          "message": "'objective' is a required property"
+        },
+        {
+          "path": "/",
+          "schemaPath": "/required",
+          "message": "'non_goals' is a required property"
+        },
+        {
+          "path": "/",
+          "schemaPath": "/required",
+          "message": "'allowed_paths' is a required property"
+        },
+        {
+          "path": "/",
+          "schemaPath": "/required",
+          "message": "'inputs' is a required property"
+        },
+        {
+          "path": "/",
+          "schemaPath": "/required",
+          "message": "'expected_outputs' is a required property"
+        },
+        {
+          "path": "/",
+          "schemaPath": "/required",
+          "message": "'acceptance_criteria' is a required property"
+        },
+        {
+          "path": "/",
+          "schemaPath": "/required",
+          "message": "'fallback' is a required property"
+        },
+        {
+          "path": "/scope",
+          "schemaPath": "/properties/scope/required",
+          "message": "'authorization_proof' is a required property"
+        },
+        {
+          "path": "/evidence",
+          "schemaPath": "/properties/evidence/minItems",
+          "message": "[] is too short"
+        }
+      ]
+    },
+    {
+      "file": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "status": "FAIL",
+      "errors": [
+        {
+          "path": "/",
+          "schemaPath": "/additionalProperties",
+          "message": "Additional properties are not allowed ('changed_paths' was unexpected)"
+        },
+        {
+          "path": "/",
+          "schemaPath": "/required",
+          "message": "'evidence' is a required property"
+        },
+        {
+          "path": "/",
+          "schemaPath": "/required",
+          "message": "'risk_and_fallback' is a required property"
+        },
+        {
+          "path": "/",
+          "schemaPath": "/required",
+          "message": "'handoff' is a required property"
+        },
+        {
+          "path": "/scope",
+          "schemaPath": "/properties/scope/required",
+          "message": "'authorization_proof' is a required property"
+        },
+        {
+          "path": "/artifacts/0/kind",
+          "schemaPath": "/properties/artifacts/items/properties/kind/enum",
+          "message": "'document' is not one of ['spec', 'code', 'contract', 'test', 'audit', 'secure_data_reference', 'decision', 'external_receipt', 'approval_receipt', 'runtime_ticket']"
+        },
+        {
+          "path": "/artifacts/1/kind",
+          "schemaPath": "/properties/artifacts/items/properties/kind/enum",
+          "message": "'script' is not one of ['spec', 'code', 'contract', 'test', 'audit', 'secure_data_reference', 'decision', 'external_receipt', 'approval_receipt', 'runtime_ticket']"
+        },
+        {
+          "path": "/artifacts/2/kind",
+          "schemaPath": "/properties/artifacts/items/properties/kind/enum",
+          "message": "'script' is not one of ['spec', 'code', 'contract', 'test', 'audit', 'secure_data_reference', 'decision', 'external_receipt', 'approval_receipt', 'runtime_ticket']"
+        },
+        {
+          "path": "/artifacts/3/kind",
+          "schemaPath": "/properties/artifacts/items/properties/kind/enum",
+          "message": "'document' is not one of ['spec', 'code', 'contract', 'test', 'audit', 'secure_data_reference', 'decision', 'external_receipt', 'approval_receipt', 'runtime_ticket']"
+        },
+        {
+          "path": "/approval_status",
+          "schemaPath": "/properties/approval_status/additionalProperties",
+          "message": "Additional properties are not allowed ('gate_id' was unexpected)"
+        },
+        {
+          "path": "/approval_status",
+          "schemaPath": "/properties/approval_status/required",
+          "message": "'safe_default_active' is a required property"
+        },
+        {
+          "path": "/approval_status",
+          "schemaPath": "/properties/approval_status/required",
+          "message": "'gate_receipts' is a required property"
+        },
+        {
+          "path": "/segregation_attestation",
+          "schemaPath": "/properties/segregation_attestation/additionalProperties",
+          "message": "Additional properties are not allowed ('implementer' was unexpected)"
+        },
+        {
+          "path": "/segregation_attestation",
+          "schemaPath": "/properties/segregation_attestation/required",
+          "message": "'implementation_principal_ref' is a required property"
+        },
+        {
+          "path": "/segregation_attestation",
+          "schemaPath": "/properties/segregation_attestation/required",
+          "message": "'validation_principal_ref' is a required property"
+        },
+        {
+          "path": "/segregation_attestation",
+          "schemaPath": "/properties/segregation_attestation/required",
+          "message": "'approval_principal_ref' is a required property"
+        },
+        {
+          "path": "/segregation_attestation/separation_status",
+          "schemaPath": "/properties/segregation_attestation/properties/separation_status/enum",
+          "message": "'SEPARATED' is not one of ['NOT_RUNTIME_VERIFIED', 'RUNTIME_VERIFIED_SEPARATE', 'CONFLICT_BLOCKED']"
+        }
+      ]
+    }
+  ]
+}

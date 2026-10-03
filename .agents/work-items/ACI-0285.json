@@ -1,0 +1,86 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0285",
+  "title": "CLIN-CORE-01 / G1-02-C 真实 Medplum 平台合成患者建档/消歧、No-Appointment Quick Visit 与 Encounter 读写",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "实现真实 Medplum 平台合成患者建档（Patient）、多字段（姓名/手机/病历号）检索与候选匹配、同名/重号人工消歧持久化存根（Receipt）、无需预约的直接快速接诊（Quick Visit / Encounter）、生命体征与过敏史关联、跨租户与跨诊所服务端严格隔离，以及审计失败 Fail-closed 保护，覆盖账本条目 SCOPE-CLIN-01 与 SCOPE-CLIN-02。",
+  "non_goals": [
+    "不连接真实患者数据（PHI），仅使用合成患者",
+    "不直连外部未授权数据库或平台",
+    "不对公网开放 80/443 端口",
+    "不直接解除 GO_LIVE_WITHHELD 或 GL-OBS-5DAY",
+    "实施者不得自我最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "services/integration/src/adapters/medplum/**",
+    "services/integration/src/routes/patients*",
+    "services/integration/src/routes/encounters*",
+    "services/integration/src/domain/**",
+    "services/integration/src/database/**",
+    "services/integration/src/app.ts",
+    "infra/operations/pre-pilot-gates/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "package.json",
+    "services/integration/src/ports/patient-confirmation-gate.ts",
+    "services/integration/src/patient-confirmation-runtime*",
+    "services/integration/migrations/0064*",
+    "services/integration/src/testing/clin-core*",
+    "apps/doctor-web/src/pages/QuickVisit*",
+    "apps/doctor-web/src/workspace/PatientDirectoryPage*",
+    "apps/doctor-web/src/api/encounter-start*",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/api/clinic-api.test.ts",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/10-AUDIT-SPEC.md"
+  ],
+  "forbidden_actions": [
+    "禁止在代码、工单或测试中硬编码真实患者隐私信息（PHI）",
+    "禁止在无人工消歧确认存根的情况下自动静默合并同名/重号患者",
+    "禁止未授权主体创建接诊；Quick Visit / Encounter 创建仅限同租户同诊所服务端授权的 DOCTOR、NURSE、CLINIC_ADMIN 进行就诊登记与流程启动；创建不代表医生已接诊、诊断已确认或病历已签署，也不授予其他临床权限；正式病历确认/签署、处方签发及 ENCOUNTER_COMPLETE 仍严格禁止非 DOCTOR+PHYSICIAN 操作",
+    "禁止实施者自我最终验收",
+    "禁止解除 GO_LIVE_WITHHELD 或启用生产流量"
+  ],
+  "acceptance_criteria": [
+    "真实 Medplum 适配器或契约测试下合成患者建档（Patient）、检索及消歧 100% 成功",
+    "同名/重复手机号检索必须返回候选并要求人工确认，严禁自动静默合并",
+    "人工消歧确认必须生成防篡改持久化存根（Receipt），未持有效 Receipt 严禁创建 Encounter",
+    "无需事先预约即可由授权角色（DOCTOR、NURSE、CLINIC_ADMIN）发起快速接诊就诊登记，自动创建 FHIR Encounter（status: in-progress）；正式病历确认/签署、处方签发及完结接诊严格保持 DOCTOR+PHYSICIAN 独占",
+    "跨租户与跨诊所（tenant_id / clinic_id）患者检索、建档与接诊读写 100% 拒绝并返回 404/403",
+    "审计失败时（患者确认审计或接诊创建审计）100% Fail-closed 阻断，不留脏数据",
+    "通过全部治理四检与 Vitest 自动化回归套件",
+    "保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0285-owner-encounter-registration-policy-ruling.json",
+    "integrity_sha256": "83f4873294094a4367ffbe221fd656348828eb14b8a88ce4320938ebdf8823c1"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0285.json",
+    "integrity_sha256": "e2a236763e078f233ccc6106a1725ec203f07accc03fa41f3ff26658a3d13f71"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0285.json",
+    "integrity_sha256": "e7d126a3b3167c84f7a599224c9595b820aaa4197a6828b08f280c58deaab003"
+  },
+  "integrity_sha256": "72e3f2afa0da21dcc9406f26cca78601c22c579f043ff20ce4e6204027e23338",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0285-VR-028505.json",
+    "integrity_sha256": "daee7f61631dace0ac224b51dc9a546fea75d025f6608d4a4d7541886927f8e0"
+  }
+}

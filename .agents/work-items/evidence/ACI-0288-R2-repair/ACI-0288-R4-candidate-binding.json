@@ -1,0 +1,21 @@
+{
+  "candidate": "3e110394abc83dde4979fd22d5f926b31aa30529",
+  "parent": "eac8c27566005220b6ae58cfccded450763a0160",
+  "tree": "90c4bd0115935e4886bf2ad9c1802869c71a99fc",
+  "branch": "cursor/aci-0288-r4",
+  "repair_author": "cursor@host",
+  "closes": "VR-028803 KP-06 no-explicit-any in medication-candidates.test.ts",
+  "review_reports_unchanged": [
+    "VR-028801",
+    "VR-028802",
+    "VR-028803"
+  ],
+  "changed_paths": [
+    {
+      "path": "services/integration/src/routes/medication-candidates.test.ts",
+      "git_blob": "50ab6866c0998a72bfab8c79caaebc6063ff884b",
+      "raw_byte_sha256": "560bd730e26a51523a65ac8471ab873cf8d4857dccefb72b154e61d02769c341",
+      "size": 114735
+    }
+  ]
+}

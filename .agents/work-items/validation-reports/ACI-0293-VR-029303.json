@@ -1,0 +1,110 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-029303",
+  "work_item_id": "ACI-0293",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "pax@hatch-vm",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "Candidate 2a380265bd4e7293c951535e69a4a35fc6e5e1b5, Parent 8fe0f0e0af0b47e3d230c3eab4d2e3fcfe48005e",
+  "commands": [
+    "Clean detached worktree checkout verification (2a380265)",
+    "services/integration billing domain, provider, writer and routes vitest",
+    "apps/doctor-web billing panel vitest",
+    "Independent adversarial probe test suite (probe_vr029303.test.ts)",
+    "TypeScript full workspace typecheck",
+    "Governance four checks (check-governance, check-work-items, check-handoffs, check-sensitive-logs)",
+    "Physical PostgreSQL, real ERPNext, browser E2E and production"
+  ],
+  "results": [
+    {
+      "command": "Clean detached worktree checkout verification (2a380265)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0293-VR-029303.md",
+        "integrity_sha256": "0bd391932fe5f5a48ed53fd00aea0837909b2704bd7b1b98d49ecc2d2a6956c2"
+      }
+    },
+    {
+      "command": "services/integration billing domain, provider, writer and routes vitest",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0293-VR-029303.md",
+        "integrity_sha256": "0bd391932fe5f5a48ed53fd00aea0837909b2704bd7b1b98d49ecc2d2a6956c2"
+      }
+    },
+    {
+      "command": "apps/doctor-web billing panel vitest",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0293-VR-029303.md",
+        "integrity_sha256": "0bd391932fe5f5a48ed53fd00aea0837909b2704bd7b1b98d49ecc2d2a6956c2"
+      }
+    },
+    {
+      "command": "Independent adversarial probe test suite (probe_vr029303.test.ts)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0293-VR-029303.md",
+        "integrity_sha256": "0bd391932fe5f5a48ed53fd00aea0837909b2704bd7b1b98d49ecc2d2a6956c2"
+      }
+    },
+    {
+      "command": "TypeScript full workspace typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0293-VR-029303.md",
+        "integrity_sha256": "0bd391932fe5f5a48ed53fd00aea0837909b2704bd7b1b98d49ecc2d2a6956c2"
+      }
+    },
+    {
+      "command": "Governance four checks (check-governance, check-work-items, check-handoffs, check-sensitive-logs)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0293-VR-029303.md",
+        "integrity_sha256": "0bd391932fe5f5a48ed53fd00aea0837909b2704bd7b1b98d49ecc2d2a6956c2"
+      }
+    },
+    {
+      "command": "Physical PostgreSQL, real ERPNext, browser E2E and production",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0293-VR-029303.md",
+        "integrity_sha256": "0bd391932fe5f5a48ed53fd00aea0837909b2704bd7b1b98d49ecc2d2a6956c2"
+      }
+    }
+  ],
+  "coverage": [
+    "BILL-00 PASS: candidate 2a380265, schema 0 errors, all 18 changed paths verified",
+    "BILL-01 simulated pricing and receivable lookup PASS; real ERPNext UNVERIFIED",
+    "BILL-02 simulated payment, refund and reconciliation PASS; live payment channel UNVERIFIED",
+    "BILL-03 simulated expense voucher posting, querying and voiding PASS; unconfigured fails closed with 503; real ERPNext UNVERIFIED",
+    "BILL-04 simulated daily close dual-caliber aggregation with posting_date natural-day cash drawer PASS; real ERPNext UNVERIFIED",
+    "BILL-05 simulated stable writer idempotency key, handleWriteFailure routing to Journal Entry, and 503 unknown dual-key propagation PASS; physical PostgreSQL UNVERIFIED",
+    "BILL-06 simulated frontend lock, read-only reconciliation and audited manual unlock PASS; live browser UNVERIFIED"
+  ],
+  "unverified_items": [
+    "Physical PostgreSQL transaction atomicity and network partition recovery",
+    "Real ERPNext Journal Entry posting, expense account ledger lines, and payment cancellation",
+    "Real multi-tab browser sessionStorage synchronization and offline network drops",
+    "Production cutover and live clinic financial data"
+  ],
+  "conclusion": "CONDITIONAL_PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0293-VR-029303.md",
+      "integrity_sha256": "0bd391932fe5f5a48ed53fd00aea0837909b2704bd7b1b98d49ecc2d2a6956c2"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0293-VR-029303-repair-delivery.md",
+      "integrity_sha256": "cd47c0afb946a74ba672d2c0787934da1633de34481c132941184a3354e65d69"
+    }
+  ],
+  "integrity_sha256": "0bd391932fe5f5a48ed53fd00aea0837909b2704bd7b1b98d49ecc2d2a6956c2"
+}

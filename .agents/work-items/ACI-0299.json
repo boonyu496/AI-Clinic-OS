@@ -1,0 +1,79 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0299",
+  "title": "A11Y-UX-01 / G1-05-A A11Y 三档字体服务端同步、320px/200% 视口无水平死锁与触控目标",
+  "construction_phase": "UI",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "agent-runtime-assurance",
+  "objective": "实施 G1-05-A（A11Y-UX-01）：A11Y 三档字体服务端同步、320px/200% 视口无水平死锁与触控目标。完成登录页（StaffAuthShell）无障碍字号入口挂载与访客本地持久化，修复双视窗与伴随卡片在小屏/高缩放下写死宽度的水平死锁，保障四大核心临床操作按钮常驻可见与 44px 触控热区，提供自动化单测套件验证，覆盖账本条目 SCOPE-A11Y-01 与 SCOPE-A11Y-02。",
+  "non_goals": [
+    "不连接真实患者数据（PHI）",
+    "不向 Git 仓库提交任何真实凭据",
+    "不修改临床事实（Medplum/FHIR）或运营记账（ERPNext）数据归属",
+    "不直接解除 GO_LIVE_WITHHELD 或 GL-OBS-5DAY",
+    "实施者严禁自我最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "apps/doctor-web/src/auth/StaffAuthShell.tsx",
+    "apps/doctor-web/src/auth/StaffAuthShell.test.tsx",
+    "apps/doctor-web/src/styles.css",
+    "apps/doctor-web/src/a11y-layout.test.tsx"
+  ],
+  "forbidden_actions": [
+    "禁止在代码、工单或测试中硬编码真实患者隐私信息（PHI）",
+    "禁止在代码或测试中硬编码或提交真实应用密钥凭据",
+    "禁止实施者自我最终验收",
+    "禁止解除 GO_LIVE_WITHHELD 或启用生产流量"
+  ],
+  "acceptance_criteria": [
+    "登录页（StaffAuthShell）包含 FontScaleControl 字体调节入口，支持未登录状态调节并在本地即时生效与持久化，登录后平滑过渡至服务端偏好（SCOPE-A11Y-01）",
+    "双视窗布局（.v4-dual-viewport 与 .v4-side-companion）在 <=1200px 视口及特大字体下自动折叠为单列垂直堆叠流式布局，去除 456px 硬编码死锁；.input-reason 去除 320px 写死宽度（SCOPE-A11Y-02）",
+    "在 320 CSS px 窄视口及 200% 浏览器缩放比例下全流程无水平滚动死锁（scrollWidth <= clientWidth + 1），四大核心临床按钮（接诊转正、处方签署、门诊收费、调剂发药）始终可见并处于可达操作区",
+    "交互按钮触控尺寸不小于 44×44px（min-height/min-width >= var(--clinic-touch-min)），键盘快捷键与焦点环完备",
+    "全量单元测试（StaffAuthShell、a11y-layout、FontScaleControl）、类型检查与治理四检 100% PASS"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0299.json",
+    "integrity_sha256": "763a24b7d740d40f64a7dff8f23565d39370615a2227b2ca879cb954d1dd4996"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0299-R1.json",
+    "integrity_sha256": "cd3671d2fb3259e2f61b0532f4123795a12a76716d377d2cbf4af71e5600e4b9"
+  },
+  "repair_history": [
+    {
+      "report_id": "VR-029901",
+      "conclusion": "FAIL",
+      "repair_id": "ACI-0299-R1",
+      "original_implementation_principal": "antigravity@host"
+    }
+  ],
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0299-VR-029902.json",
+    "integrity_sha256": "727882fefc32e2677e45506a514509310e7a9c4d1722ab67ad7b5fd887657390"
+  },
+  "approval_receipt_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0299-owner-final-acceptance.json",
+    "integrity_sha256": "3472c29973f7f3fe805065e5d427467dd50619e2d1774ada258868acf0f3020a"
+  },
+  "integrity_sha256": "d0b15f7bfe43bfc60ca35a23d4eabc4159d93ba008cbf041630798941205a8a3"
+}

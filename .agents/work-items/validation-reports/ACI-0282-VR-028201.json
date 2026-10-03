@@ -1,0 +1,67 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-028201",
+  "work_item_id": "ACI-0282",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "validation_mode": "STATIC_GOVERNANCE",
+  "commit_or_tree_ref": "8b0fd095373e0999755a2fce4b55487727bb9541",
+  "commands": [
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs"
+  ],
+  "results": [
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0282-VR-028201.md",
+        "integrity_sha256": "f7962f3cb69d7abe21dd1bdcfecf9b12a5caf2d808bef31b0de5073a466d774d"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-governance.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0282-VR-028201.md",
+        "integrity_sha256": "f7962f3cb69d7abe21dd1bdcfecf9b12a5caf2d808bef31b0de5073a466d774d"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0282-VR-028201.md",
+        "integrity_sha256": "f7962f3cb69d7abe21dd1bdcfecf9b12a5caf2d808bef31b0de5073a466d774d"
+      }
+    },
+    {
+      "command": "node .agents/scripts/check-sensitive-logs.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0282-VR-028201.md",
+        "integrity_sha256": "f7962f3cb69d7abe21dd1bdcfecf9b12a5caf2d808bef31b0de5073a466d774d"
+      }
+    }
+  ],
+  "coverage": "100% of ACI-0282 queue artifacts (18 items, DAG dependencies, Markdown and JSON representations)",
+  "unverified_items": [
+    "Technical implementation of the 18 work items remains UNVERIFIED until individually implemented and validated",
+    "GL-OBS-5DAY remains active in code until replacement ADR fully implemented in G1-G3",
+    "40 rehearsal blocking items and 45 UNVERIFIED items remain WITHHELD"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    "repo://docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "repo://docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json"
+  ],
+  "integrity_sha256": "c77958123241ee2054beff7d275f744e74a4a710a904691b8d32273a34f65a82"
+}

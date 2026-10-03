@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "ledger_type": "THREE_CATEGORY_RULE_PACK_COSIGN_LEDGER",
+  "work_item_id": "ACI-0287",
+  "task_slug": "KNOW-RULE-01",
+  "governance_basis": "ADR-039, G0-02, docs/31 section 14",
+  "cosigned_at": "2026-09-28T10:30:00+08:00",
+  "clinical_lead_signer": {
+    "principal_alias": "principal-clinic-lead-01",
+    "role": "Clinical and Clinic Lead / Licensed Attending Physician",
+    "qualification_scope": "General Medicine & Integrated Chinese/Western Medicine",
+    "cosign_status": "CONFIRMED_AND_SEALED"
+  },
+  "technical_security_reviewer": {
+    "principal_alias": "principal-tech-release-01",
+    "role": "Technical and Security Release Lead",
+    "verification_status": "CONTENT_HASH_VERIFIED"
+  },
+  "rule_packs": [
+    {
+      "category": "WESTERN_MEDICINE",
+      "pack_id": "clinic.p0.core",
+      "version": "1",
+      "content_hash": "fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b",
+      "rules_count": 2,
+      "cosign_reference": "D-04/ACI-0191 & ACI-0287",
+      "status": "SIGNED_FOR_PRODUCTION"
+    },
+    {
+      "category": "TCM_FORMULA",
+      "pack_id": "clinic.p0.tcm-core",
+      "version": "1",
+      "content_hash": "e0ba6e2378da989c59f77a52dc125f993075683d1b10d20a864e6e19d864dfa3",
+      "rules_count": 3,
+      "cosign_reference": "ACI-0287/G1-03-A",
+      "status": "SIGNED_FOR_PRODUCTION"
+    },
+    {
+      "category": "CROSS_CHECK_INTERACTION",
+      "pack_id": "clinic.p0.cross-check",
+      "version": "1",
+      "content_hash": "3789a1cc18353afc0987d6d175374619d67a0da5d4f7fb9e0909a99841b5cfc8",
+      "rules_count": 3,
+      "cosign_reference": "ACI-0287/G1-03-A",
+      "status": "SIGNED_FOR_PRODUCTION"
+    }
+  ],
+  "governance_invariants": {
+    "in_place_mutation_forbidden": true,
+    "hash_reused_across_versions_forbidden": true,
+    "unsigned_pack_production_load_forbidden": true,
+    "unknown_pack_id_hard_blocked": true
+  },
+  "audit_trail": {
+    "action": "THREE_CATEGORY_RULE_PACKS_SEALED",
+    "verified_by": "antigravity@host",
+    "verification_timestamp": "2026-09-28T11:15:00+08:00",
+    "production_eligible": true
+  }
+}

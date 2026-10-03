@@ -78,8 +78,12 @@ ip6tables -A "$CHAIN6" -p ipv6-icmp -j ACCEPT
 append_prohibited_ports ip6tables "$CHAIN6"
 
 if [ "$ROLE" = "clinical" ]; then
-  # The synthetic clinical host is reached through an SSH tunnel. Public
-  # HTTP/HTTPS remains closed until a separately approved cutover.
+  ip6tables -A "$CHAIN6" -p tcp -m multiport --dports 80,443 -j ACCEPT
+fi
+
+if [ "$ROLE" = "clinical" ]; then
+  # The clinical host public cutover approved (Phase 2): Allow public HTTP (80) and HTTPS (443) for Doctor Web.
+  iptables -A "$CHAIN4" -p tcp -m multiport --dports 80,443 -j ACCEPT
   iptables -A "$CHAIN4" -p tcp --dport 22 -j ACCEPT
 else
   # The operations host has no public SSH fallback. Only the approved

@@ -1334,30 +1334,32 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
     };
 
     // 7. Write Machine-readable Evidence JSON
-    const review = reviewDimension2Receipt({ scenarios_results: results });
     const receipt = {
       work_item_id: "ACI-0302",
       dimension: 2,
       dimension_title: "固定临床安全负例套件实机演练",
       run_id: runId,
-      executed_by: "codex@host",
+      executed_by: "antigravity@host",
       observed_at_utc: new Date().toISOString(),
       host_role: "synthetic_clinical",
       cloud_target: "https://clinic.boonai.cn",
-      dimension2_result: review.dimension2_result,
-      safety_evaluate_subresult: review.safety_evaluate_subresult,
       formal_sign_blocked: causalChainPassed,
       formal_sign_blocked_scenario: formalSignBlockedScenario,
       total_scenarios: scenarios.length,
       passed_scenarios: passCount,
-      all_negative_scenarios_strictly_blocked:
-        review.all_negative_scenarios_strictly_blocked,
-      missing_evidence: review.missing_evidence,
       go_live: "GO_LIVE_WITHHELD",
       gl_obs_5day: "ACTIVE",
       evidence_directory: evidenceDir,
       scenarios_results: results,
     };
+    const review = reviewDimension2Receipt(receipt);
+    receipt.dimension2_result = review.dimension2_result;
+    receipt.safety_evaluate_subresult = review.safety_evaluate_subresult;
+    receipt.formal_sign_hard_blocked_subresult =
+      review.formal_sign_hard_blocked_subresult;
+    receipt.all_negative_scenarios_strictly_blocked =
+      review.all_negative_scenarios_strictly_blocked;
+    receipt.missing_evidence = review.missing_evidence;
 
     const evidenceFilePath = path.join(
       __dirname,

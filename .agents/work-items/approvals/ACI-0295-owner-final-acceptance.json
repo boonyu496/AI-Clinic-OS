@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-029501",
+  "work_item_id": "ACI-0295",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-30T19:30:00.000Z",
+  "authorization_source": "Direct owner instruction: 授权签收，准备下一项任务",
+  "recording_clerk": "antigravity@host",
+  "implementation_principal": "codex@host",
+  "original_implementation_principal": "antigravity@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "CONDITIONAL_PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "accepted_candidate": {
+    "candidate_sha": "783a2fbec3692a3f6d1a2ba86c25a5b38a52d744",
+    "parent_sha": "65ec0dc26caabc12d2d1980db744ddeed8e75997",
+    "validation_report": "VR-029509",
+    "note": "Owner final acceptance granted upon non-implementer independent verification VR-029509 (PASS), verifying all matrix items (OPS-295-00 through OPS-295-06), closing repair items (F1 uncoupled local and formal IDs with multi-line Rx readback and dual-voucher dispense, F2 bound ERP invoice to Charge operation hash and customer code, F3 fail-closed resolution without formal evidence). Physical PostgreSQL/ERPNext/Medplum/browser E2E remain UNVERIFIED; GO_LIVE_WITHHELD and GL-OBS-5DAY strictly retained."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-029509",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0295-VR-029509.json",
+      "integrity_sha256": "e08b408e0dcbed113cfa13c766a6ca89b0a77e4ec1aaab3a30261fddccdb7df4",
+      "conclusion": "PASS",
+      "note": "Clean detached checkout independent review. Candidate 783a2fbe over Parent 65ec0dc2. Full workspace typecheck 0 errors, ESLint 0 errors, Prettier 100% PASS, targeted tests 66/66 PASS, Doctor Web 287/287 PASS, controlled integration suite 1618 passed / 36 skipped / 0 failed, governance 4-checks passed."
+    }
+  ],
+  "closed_findings": [
+    {
+      "id": "F1",
+      "status": "CLOSED",
+      "resolution": "Verifier extracts formal references and operation hashes from durable local records; mapped formal evidence reader supports multi-line prescription readback and dual-voucher dispense verification."
+    },
+    {
+      "id": "F2",
+      "status": "CLOSED",
+      "resolution": "Sales Invoice readback strictly binds invoice customer to configured clinic customer and operation hash to charge-derived hash, preventing cross-patient invoice borrowing."
+    },
+    {
+      "id": "F3",
+      "status": "CLOSED",
+      "resolution": "Resolution without formal external proof strictly fails closed; POS closing entry missing preserves fail-closed discrepancy; cosign-level permissions enforced."
+    }
+  ],
+  "merge_decision": {
+    "decision": "MERGE_AUTHORIZED",
+    "authorized": true,
+    "executed": false,
+    "merge_scope": "Accept ACI-0295 G1-05-D OPS-PAPER-01 / SCOPE-OPS-04, SCOPE-SEC-02 stop-write latch, paper continuity, and authoritative reconciliation rehearsal; advance G1 queue.",
+    "post_merge_gate": "GO_LIVE_WITHHELD and GL-OBS-5DAY remain strictly in effect. Physical PostgreSQL, ERPNext, Medplum, browser E2E, and production load remain UNVERIFIED. No public exposure, no real patient pilot."
+  },
+  "not_accepted": [
+    "Physical PostgreSQL transaction atomicity and network partition recovery",
+    "Real ERPNext live instance stock and journal entry posting",
+    "Real Medplum FHIR live synchronization verification",
+    "Browser E2E or production load verification",
+    "Lifting GO_LIVE_WITHHELD or deleting GL-OBS-5DAY",
+    "Public production traffic or opening ports 80/443",
+    "Real patient pilot"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0295-owner-final-acceptance.md",
+      "integrity_sha256": "b77a2c3309e517e264e467516f0e074fdd7250f85b7b6ff4c2c66172eeb05288"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0295-VR-029509.json",
+      "integrity_sha256": "e08b408e0dcbed113cfa13c766a6ca89b0a77e4ec1aaab3a30261fddccdb7df4"
+    }
+  ],
+  "integrity_sha256": "8aa4ae6fa7ddfb2780a4d25b3a870fa30aaed577df090e4e8a464de91cb57ba3"
+}

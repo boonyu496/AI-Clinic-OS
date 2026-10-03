@@ -1,0 +1,13 @@
+﻿REVIEW_WORKTREE=C:\Temp\clinic-aci0288-review-e7b8c8e COMMIT=e7b8c8ea4fd456368a7b630ea33ff33f55b974c0 0dd782097a38d1666792467d74adea9c8f6a63fb 2e4ee5491cbcca5ab1ba97f805b4c346d52e6c0d STATUS_CLEAN=True DIFF_CHECK_EXIT_CODE=0 BINDING_ROWS=11 BINDING_MATCHES=11/11
+PATH=services/integration/src/adapters/medication-candidates/clinic-reviewed-drug-instructions.ts BLOB_MATCH=True BYTE_SHA_MATCH=True
+PATH=services/integration/src/adapters/medication-candidates/knowledge-based-medication-candidate-proposer.test.ts BLOB_MATCH=True BYTE_SHA_MATCH=True
+PATH=services/integration/src/adapters/medication-candidates/knowledge-based-medication-candidate-proposer.ts BLOB_MATCH=True BYTE_SHA_MATCH=True
+PATH=services/integration/src/adapters/medication-candidates/synthetic-medication-candidate-proposer.ts BLOB_MATCH=True BYTE_SHA_MATCH=True
+PATH=services/integration/src/domain/medication-candidate-applicability.test.ts BLOB_MATCH=True BYTE_SHA_MATCH=True
+PATH=services/integration/src/domain/medication-candidate-applicability.ts BLOB_MATCH=True BYTE_SHA_MATCH=True
+PATH=services/integration/src/domain/medication-candidates.ts BLOB_MATCH=True BYTE_SHA_MATCH=True
+PATH=services/integration/src/ports/medication-candidate-proposer.ts BLOB_MATCH=True BYTE_SHA_MATCH=True
+PATH=services/integration/src/routes/medication-candidates.test.ts BLOB_MATCH=True BYTE_SHA_MATCH=True
+PATH=services/integration/src/routes/medication-candidates.ts BLOB_MATCH=True BYTE_SHA_MATCH=True
+PATH=services/integration/src/server.ts BLOB_MATCH=True BYTE_SHA_MATCH=True
+MANIFEST_SHA256=c1770634597daf65314bea18faab0b0f8d6274b7d37ad44dc5c830272d197c70 ARCHIVE_SHA256=f1bf18ccbb6b3328eaad1f13735a0d31aaf333df6542196c467f7df706188141 ARCHIVE_INPUTS=14/14

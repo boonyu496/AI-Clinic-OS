@@ -1,0 +1,159 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-028602",
+  "work_item_id": "ACI-0286",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "747eec4924bf712d723839e72d2d83099cf5d478",
+  "commands": [
+    "git rev-parse, diff --check, 51 path and blob hash compare on detached 747eec49",
+    "governance JSON schema, self-hash, 47 repo refs and 34 index bytes",
+    "vitest clinical note, record, medication, audit repository and independent probe",
+    "node verify-clin-dx-e2e.mjs --self-test",
+    "node --test verify-clin-dx-e2e.test.mjs",
+    "doctor-web vitest App.test.tsx",
+    "corepack pnpm typecheck",
+    "slice eslint and prettier",
+    "validate agent governance, work items, handoffs and sensitive logs",
+    "real PostgreSQL, external Medplum, Dex and browser E2E"
+  ],
+  "results": [
+    {
+      "command": "git rev-parse, diff --check, 51 path and blob hash compare on detached 747eec49",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028602/git-identity.txt",
+        "integrity_sha256": "067a1bdee7be20250641d776c4a4548ce361b622504f4b59b9be30da57733632"
+      }
+    },
+    {
+      "command": "governance JSON schema, self-hash, 47 repo refs and 34 index bytes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028602/git-identity.txt",
+        "integrity_sha256": "067a1bdee7be20250641d776c4a4548ce361b622504f4b59b9be30da57733632"
+      }
+    },
+    {
+      "command": "vitest clinical note, record, medication, audit repository and independent probe",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028602/route-and-probe.log",
+        "integrity_sha256": "19f35d218d97e2c649ebb41efab63b0754066294509ac1b200e5147271eea361"
+      }
+    },
+    {
+      "command": "node verify-clin-dx-e2e.mjs --self-test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028602/model-self-test.log",
+        "integrity_sha256": "9af373fe1799701e7e5564e5f3fa263c6f778efb8cd11c58eae5e023492debc3"
+      }
+    },
+    {
+      "command": "node --test verify-clin-dx-e2e.test.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028602/model-unit.log",
+        "integrity_sha256": "99d2771dab8f040a3098ece6c8ea40ddea9f13e7f750d3ce9541b60daded137e"
+      }
+    },
+    {
+      "command": "doctor-web vitest App.test.tsx",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028602/doctor-web-app.log",
+        "integrity_sha256": "95db0a6bb5a1211eb3d9353e389dda3903087d4ddba16e4e2144f05812325399"
+      }
+    },
+    {
+      "command": "corepack pnpm typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028602/typecheck.log",
+        "integrity_sha256": "587eab06d077ec71c595425edea5a33daafd3e84495ccb12989cf99e983029a2"
+      }
+    },
+    {
+      "command": "slice eslint and prettier",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028602/slice-static.txt",
+        "integrity_sha256": "11793963db117a619de5139a1ea8cb3df402a7a487cac76c4c9b6b845d14a521"
+      }
+    },
+    {
+      "command": "validate agent governance, work items, handoffs and sensitive logs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028602/governance.log",
+        "integrity_sha256": "69e43f038c5fe8b9d5c7d2efee7e87eb849f1fd03e940f200bf872b4d29a6861"
+      }
+    },
+    {
+      "command": "real PostgreSQL, external Medplum, Dex and browser E2E",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028602/unverified-environment.txt",
+        "integrity_sha256": "1130833935a63392740e038f713721a38e6d9fe39ababb7dcd56de7239691245"
+      }
+    }
+  ],
+  "coverage": [
+    "CC-00 PASS: exact candidate 747eec49, parent 0dd78209, 51 paths and blob hashes match",
+    "CC-01 PASS at simulated route level; physical PostgreSQL and Medplum UNVERIFIED",
+    "CC-02 PASS at simulated route level; physical PostgreSQL UNVERIFIED",
+    "CC-03 PASS at simulated route level; external Medplum UNVERIFIED",
+    "CC-04 PASS: NO_CONFIRMED_DIAGNOSIS route abstention with zero candidates",
+    "CC-05 PASS at simulated route level; external identity provider UNVERIFIED",
+    "CC-06 FAIL R2-F01: a new correction key after OUTCOME_UNKNOWN appends revision 2",
+    "CC-07 PASS for separated model and route gate; real environment NOT_RUN; green route gate does not close CC-06"
+  ],
+  "unverified_items": [
+    "Physical PostgreSQL transaction for the correction new-key case NOT_RUN",
+    "External Medplum and Dex NOT_RUN",
+    "Browser E2E NOT_RUN",
+    "Full integration suite and full doctor-web suite NOT_RUN by this reviewer",
+    "GO_LIVE_WITHHELD and GL-OBS-5DAY remain effective"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0286-VR-028602.md",
+      "integrity_sha256": "b6cb934df49d5dabc84f5744ccbe54e7367273d294a3951df091b3d5071b4063"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028602/independent-probe.test.ts",
+      "integrity_sha256": "b5cf0ae6e649bd61b38c57f3caa908c9c34928c24069c2026973446d6cf7b6ba"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028602/route-and-probe.log",
+      "integrity_sha256": "19f35d218d97e2c649ebb41efab63b0754066294509ac1b200e5147271eea361"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028602/git-identity.txt",
+      "integrity_sha256": "067a1bdee7be20250641d776c4a4548ce361b622504f4b59b9be30da57733632"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028602/slice-static.txt",
+      "integrity_sha256": "11793963db117a619de5139a1ea8cb3df402a7a487cac76c4c9b6b845d14a521"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028602/slice-prettier.log",
+      "integrity_sha256": "fbdd37869c73ce85afb11ffefa058e0181874c073fdfee7d7a4b5086b7ea3b1b"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-VR-028602/unverified-environment.txt",
+      "integrity_sha256": "1130833935a63392740e038f713721a38e6d9fe39ababb7dcd56de7239691245"
+    }
+  ],
+  "integrity_sha256": "642630107ce655eb5ec3dc9145fcf2b79192d81ca0959432d24f6b98757c7612"
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-029801",
+  "work_item_id": "ACI-0298",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-01T09:35:29.000Z",
+  "authorization_source": "Direct owner instruction: 授权签收",
+  "recording_clerk": "antigravity@host",
+  "implementation_principal": "codex@host",
+  "original_implementation_principal": "antigravity@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "CONDITIONAL_PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "accepted_candidate": {
+    "candidate_sha": "01818936fbba9beee660c7f86032de3510188a88",
+    "parent_sha": "f09a42047f42ef41e40110d977acce17fe090743",
+    "validation_report": "VR-029803",
+    "note": "Owner final acceptance granted upon non-implementer independent verification VR-029803 (PASS), closing repair items F0 (exact Candidate SHA and controlled digest rebinding), F1 (removal of invalid SQL id column on audio object table), F2 (session deletion pending lock and atomic chunk deletion audit with rollback on audit error), F3 (retention expiry covering long-lived active/interrupted runs to FAILED and freeing device), and F4 (MediaRecorder test mock ESLint no-unused-vars rule suppression). Real PostgreSQL live instance, real COS/KMS offsite storage, Android Edge HTTPS microphone on-site walk-through, and real 24-hour retention observation remain UNVERIFIED / PENDING_ON_SITE; GO_LIVE_WITHHELD and GL-OBS-5DAY strictly retained."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-029803",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0298-VR-029803.json",
+      "integrity_sha256": "c43ab53bc172641d96db5359c84f3ac3e169ceb29c331c1b732cb860c7c8e9db",
+      "conclusion": "PASS",
+      "note": "Clean detached checkout independent review on candidate 01818936. ESLint 0 errors 0 warnings, vitest 6/6 doctor-web, 23/23 integration, typecheck 0 errors, prettier PASS, governance 4-checks PASS, all repo:// hashes and self-hashes 100% matched."
+    }
+  ],
+  "closed_findings": [
+    {
+      "id": "F0",
+      "status": "CLOSED",
+      "resolution": "Exact Candidate SHA 01818936, parent f09a4204, changed paths and all controlled JSON self-hashes and internal repo refs 100% verified."
+    },
+    {
+      "id": "F1",
+      "status": "CLOSED",
+      "resolution": "Buggy expireOldObjects method removed; audio object deletion unified via existing audited deleteSessionContainer."
+    },
+    {
+      "id": "F2",
+      "status": "CLOSED",
+      "resolution": "expireSessionChunks enforces DELETION_PENDING row lock; chunk deletion and CAPTURE_CHUNKS_DELETED audit are atomic in transaction with rollback on audit error."
+    },
+    {
+      "id": "F3",
+      "status": "CLOSED",
+      "resolution": "Capture chunk retention expiry drives session expires_at; active/interrupted runs transitioned to FAILED (CAPTURE_AUDIO_DELETED) and capture device reset to READY."
+    },
+    {
+      "id": "F4",
+      "status": "CLOSED",
+      "resolution": "MediaRecorder mock static isTypeSupported unused parameter annotated with eslint-disable comment; eslint reports 0 errors 0 warnings."
+    }
+  ],
+  "merge_decision": {
+    "decision": "MERGE_AUTHORIZED",
+    "authorized": true,
+    "executed": false,
+    "merge_scope": "Accept ACI-0298 G1-02-B SCRIBE-H5-01 / SCOPE-SCRIBE-01 SCOPE-SCRIBE-03 mobile H5 scan capture, informed consent withdrawal, and audio chunk lifecycle; advance G1 queue.",
+    "post_merge_gate": "GO_LIVE_WITHHELD and GL-OBS-5DAY remain strictly in effect. Physical cloud host production credentials, real PostgreSQL live retention and Android Edge microphone walk-through remain UNVERIFIED / PENDING_ON_SITE."
+  },
+  "not_accepted": [
+    "Real production PostgreSQL physical expiry cron job execution",
+    "Real cloud KMS/COS object store deletion in production",
+    "Android Edge real phone camera scan and microphone hardware capture",
+    "Lifting GO_LIVE_WITHHELD or deleting GL-OBS-5DAY",
+    "Public production traffic or real patient pilot"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0298-owner-final-acceptance.md",
+      "integrity_sha256": "70888dcd1493637e3179361b9fe75aa4ac92116fc26b91e13c311c1c0666eecd"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0298-VR-029803.json",
+      "integrity_sha256": "c43ab53bc172641d96db5359c84f3ac3e169ceb29c331c1b732cb860c7c8e9db"
+    }
+  ],
+  "integrity_sha256": "f1756db1c750342c288c1532574819652ebc6cab674828f3a0923ac9d9861751"
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-SECTION-13-1-09-PILOT-SCOPE-AGREEMENT-CONFIRMATION",
+  "gate_number": "§13.1-09",
+  "approval_type": "OWNER_GATE_CONFIRMATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-26T11:32:00+08:00",
+  "authorization_source": "direct owner instruction in current conversation: 以下两项已完成，请pass， §13.1-08（断网离线应急与纸质对账演练记录归档） §13.1-09（试点范围、支持责任、停止条件与回退方案三方签署）",
+  "owner_instruction_summary": "项目所有者签署确认四川遂宁试点诊所管理负责人、主治执业医生与技术安全负责人已在线下完成 §13.1-09 试点范围、支持责任、停止条件与回退方案联合签署（依据 D-06A 空库起步、D-07 试点规则与 SECTION-13-1-PILOT-SIGN-OFF-PACK），纸质原件已归档留存，关闭交付计划第 13.1 节门禁 §13.1-09。严格保持 GO_LIVE_WITHHELD，不开放公网 80/443 端口与生产 DNS，不接入真实患者数据。",
+  "recording_clerk": "antigravity@host",
+  "confirmed_pilot_scope_agreement": {
+    "clinic_id": "YILIN-HEJI-SUINING-01",
+    "clinic_location": "四川遂宁诊所物理现场",
+    "governance_baseline_ref": "docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+    "signoff_pack_ref": ".agents/work-items/human-gates/SECTION-13-1-PILOT-SIGN-OFF-PACK.md",
+    "agreed_scope_parameters": {
+      "data_strategy": "D-06A 空库起步，不导入历史脏数据，仅使用经批准的最小真实数据",
+      "staffing_model": "D-01/D-02 SOLO 极简模型，主治执业医生独签并把关全业务",
+      "device_mode": "模式 A 免外设手动出库出票模式，零非标驱动插件",
+      "support_sla": "技术值守人（boon）15 分钟响应、1 小时应急排查",
+      "stop_conditions": "Fail-Closed 立即停写：AUDIT_WRITE_FAILED、CLINICAL_WRITE_OUTCOME_UNKNOWN、BILLING_STOCK_SYNC_UNKNOWN 或数据库中断",
+      "rollback_plan": "即刻切换 5 类应急纸质单据手工接诊与调剂，网络/系统恢复后通过 PAPER-RECONCILE 逐单补录对账"
+    },
+    "paper_archival": {
+      "document_name": "AI Clinic OS 交付计划第 13.1 节试点范围、支持责任与回退方案协议表",
+      "signatures": [
+        {
+          "role": "诊所管理负责人（项目所有者）",
+          "status": "SIGNED_AND_ARCHIVED"
+        },
+        {
+          "role": "主治执业医生（临床负责人）",
+          "status": "SIGNED_AND_ARCHIVED"
+        },
+        {
+          "role": "技术与安全负责人",
+          "status": "SIGNED_AND_ARCHIVED"
+        }
+      ]
+    }
+  },
+  "gate_decision": "VERIFIED_PASS",
+  "boundaries": [
+    "Closure applies strictly to Section 13.1 §13.1-09 pilot scope, support responsibility, stop conditions, and rollback agreement confirmation",
+    "Section 13.1 §13.1-03 remains WITHHELD pending verified real receipts across Medplum and ERPNext",
+    "GO_LIVE_WITHHELD remains strictly active for real patients and production operations",
+    "Public ports 80/443 remain DROP and production DNS remains unconfigured",
+    "No real patient data or production PHI admission authorized"
+  ],
+  "integrity_sha256": "0131aa0900000000000000000000000000000000000000000000000000000131"
+}

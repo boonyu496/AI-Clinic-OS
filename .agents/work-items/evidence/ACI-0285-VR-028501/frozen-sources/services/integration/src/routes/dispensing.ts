@@ -1,0 +1,805 @@
+import { createHmac } from "node:crypto";
+import type { FastifyInstance, FastifyRequest } from "fastify";
+import { authorizationActionIds } from "../domain/authorization-actions.js";
+import type {
+  AuthenticatedPrincipal,
+  AuthorizationAction,
+  ResourceScope,
+} from "../domain/authorization.js";
+import {
+  buildDispenseFefoPreview,
+  dispensePayloadHash,
+  dispenseUiCopy,
+  dispenseVerificationInputSchema,
+  dispenseVerificationKindForRole,
+  evaluateDispenseReadiness,
+  evaluateDispenseVerification,
+  fefoAllocationIdentityFromPreview,
+  requestedDispensePreviewFromSignedLine,
+  type DispenseLineConfirmation,
+} from "../domain/dispensing.js";
+import {
+  idempotencyKeySchema,
+  requestContextSchema,
+} from "../domain/patient.js";
+import { AppError } from "../errors.js";
+import type { AuthorizationService } from "../ports/authorization-service.js";
+import type { ClinicProfileReadPort } from "../ports/clinic-profile-read-port.js";
+import type {
+  ClinicalRecordAuditInput,
+  ClinicalRecordAuditRepository,
+} from "../ports/clinical-record-audit-repository.js";
+import type { ClinicalDrugErpMappingRepository } from "../ports/clinical-drug-erp-mapping-repository.js";
+import type { ClinicalGateway } from "../ports/clinical-gateway.js";
+import type { DispenseVerificationRepository } from "../ports/dispense-verification-repository.js";
+import {
+  ErpNextInventoryReadError,
+  type ErpNextInventoryReader,
+} from "../ports/erpnext-inventory-reader.js";
+import type { PrescriptionDraftRepository } from "../ports/prescription-draft-repository.js";
+import type { PrincipalResolver } from "../ports/principal-resolver.js";
+import {
+  bindDispenseLineToMappedErpItem,
+  resolveClinicalDrugErpMapping,
+} from "../domain/clinical-drug-erp-mapping.js";
+import type { PrescriptionDraft } from "../domain/prescription.js";
+
+export interface DispenseRouteOptions {
+  clinicalGateway?: ClinicalGateway;
+  prescriptionDraftRepository?: PrescriptionDraftRepository;
+  dispenseVerificationRepository?: DispenseVerificationRepository;
+  erpNextInventoryReader?: ErpNextInventoryReader;
+  principalResolver?: PrincipalResolver;
+  authorizationService?: AuthorizationService;
+  clinicalRecordAuditRepository?: ClinicalRecordAuditRepository;
+  clinicalAuditOperationKey?: string;
+  clinicProfileReadPort?: ClinicProfileReadPort;
+  clinicalDrugErpMappingRepository?: ClinicalDrugErpMappingRepository;
+  now?: () => Date;
+}
+
+function firstHeader(value: string | string[] | undefined): string | undefined {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+function requestContext(request: FastifyRequest) {
+  return requestContextSchema.parse({
+    tenantId: firstHeader(request.headers["x-tenant-id"]),
+    clinicId: firstHeader(request.headers["x-clinic-id"]),
+  });
+}
+
+function encounterId(request: FastifyRequest): string {
+  const value = (request.params as { encounterId?: string }).encounterId;
+  if (!value) {
+    throw new AppError(400, "VALIDATION_ERROR", "缺少就诊标识。", false);
+  }
+  return value;
+}
+
+function idempotencyKey(request: FastifyRequest): string {
+  return idempotencyKeySchema.parse(
+    firstHeader(request.headers["idempotency-key"]),
+  );
+}
+
+function requireConfigured<T>(
+  value: T | undefined,
+  code: string,
+  message: string,
+): T {
+  if (!value) throw new AppError(503, code, message, false);
+  return value;
+}
+
+function clinicDate(now: Date, timeZone: string): string | undefined {
+  try {
+    const parts = Object.fromEntries(
+      new Intl.DateTimeFormat("en-CA", {
+        timeZone,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      })
+        .formatToParts(now)
+        .filter((part) => part.type !== "literal")
+        .map((part) => [part.type, part.value]),
+    );
+    if (!parts.year || !parts.month || !parts.day) return undefined;
+    return `${parts.year}-${parts.month}-${parts.day}`;
+  } catch {
+    return undefined;
+  }
+}
+
+function actorRoleOf(
+  principal: AuthenticatedPrincipal,
+  context: ResourceScope,
+): "DOCTOR" | "NURSE" | "CLINIC_ADMIN" | "PLATFORM_ADMIN" | "UNKNOWN" {
+  const assignment = principal.roleAssignments.find(
+    (item) =>
+      item.active &&
+      item.tenantId === context.tenantId &&
+      item.clinicId === context.clinicId,
+  );
+  return assignment?.role ?? "UNKNOWN";
+}
+
+function requireDispenseRole(
+  role: ReturnType<typeof actorRoleOf>,
+): asserts role is "DOCTOR" | "NURSE" {
+  if (role === "DOCTOR" || role === "NURSE") return;
+  if (role === "CLINIC_ADMIN") {
+    throw new AppError(
+      403,
+      "DISPENSE_ACCESS_FORBIDDEN",
+      dispenseUiCopy.adminCannotDispense,
+      false,
+    );
+  }
+  throw new AppError(
+    403,
+    "DISPENSE_ACCESS_FORBIDDEN",
+    dispenseUiCopy.aiCannotDispense,
+    false,
+  );
+}
+
+function requireAllowed(
+  authorizationService: AuthorizationService,
+  principal: AuthenticatedPrincipal,
+  action: AuthorizationAction,
+  resourceScope: ResourceScope,
+): void {
+  if (
+    authorizationService.authorize({
+      principal,
+      action,
+      resourceScope,
+    }).outcome === "DENY"
+  ) {
+    const role = actorRoleOf(principal, resourceScope);
+    if (role === "CLINIC_ADMIN") {
+      throw new AppError(
+        403,
+        "DISPENSE_ACCESS_FORBIDDEN",
+        dispenseUiCopy.adminCannotDispense,
+        false,
+      );
+    }
+    throw new AppError(
+      403,
+      "DISPENSE_ACCESS_FORBIDDEN",
+      role === "UNKNOWN"
+        ? dispenseUiCopy.aiCannotDispense
+        : "无权执行当前发药核验。",
+      false,
+    );
+  }
+}
+
+function requireClinicalAudit(options: DispenseRouteOptions): {
+  audit: ClinicalRecordAuditRepository;
+  operationKey: string;
+} {
+  return {
+    audit: requireConfigured(
+      options.clinicalRecordAuditRepository,
+      "DISPENSE_AUDIT_UNCONFIGURED",
+      "发药核验审计尚未配置，系统不会完成发药核验。",
+    ),
+    operationKey: requireConfigured(
+      options.clinicalAuditOperationKey,
+      "DISPENSE_AUDIT_UNCONFIGURED",
+      "发药核验审计密钥尚未配置，系统不会完成发药核验。",
+    ),
+  };
+}
+
+function auditOperationId(
+  operationKey: string,
+  parts: {
+    action: string;
+    context: ResourceScope;
+    patientId: string;
+    uniquePart: string;
+  },
+): string {
+  return createHmac("sha256", operationKey)
+    .update(
+      [
+        parts.action,
+        parts.context.tenantId,
+        parts.context.clinicId,
+        parts.patientId,
+        parts.uniquePart,
+      ].join(":"),
+    )
+    .digest("hex");
+}
+
+async function appendAuditOrThrow(
+  audit: ClinicalRecordAuditRepository,
+  input: ClinicalRecordAuditInput,
+): Promise<void> {
+  try {
+    await audit.append(input);
+  } catch {
+    throw new AppError(
+      503,
+      "DISPENSE_AUDIT_FAILED",
+      "发药核验审计写入失败，核验未完成。",
+      true,
+    );
+  }
+}
+
+function mapInventoryReadError(error: unknown): never {
+  if (
+    error instanceof Error &&
+    error.message === "INVALID_OR_STALE_ERP_INVENTORY_SNAPSHOT"
+  ) {
+    throw new AppError(
+      409,
+      "FEFO_SNAPSHOT_STALE",
+      dispenseUiCopy.snapshotStale,
+      false,
+    );
+  }
+  if (error instanceof ErpNextInventoryReadError) {
+    if (error.code === "ERPNEXT_INVENTORY_INVALID_RESPONSE") {
+      throw new AppError(
+        502,
+        error.code,
+        "ERP 库存响应无效，无法完成发药核验。",
+        false,
+      );
+    }
+    throw new AppError(
+      503,
+      error.code,
+      "ERP 库存服务暂不可用。",
+      error.retryable,
+    );
+  }
+  throw new AppError(
+    502,
+    "ERPNEXT_INVENTORY_INVALID_RESPONSE",
+    "ERP 库存响应无效，无法完成发药核验。",
+    false,
+  );
+}
+
+function optionalResourceId(
+  ids: readonly string[] | undefined,
+): { resourceId: string } | Record<string, never> {
+  const resourceId = ids?.[0];
+  return resourceId ? { resourceId } : {};
+}
+
+function throwGate(
+  gate: ReturnType<typeof evaluateDispenseVerification>,
+): asserts gate is Extract<
+  ReturnType<typeof evaluateDispenseVerification>,
+  { allowed: true }
+> {
+  if (gate.allowed) return;
+  throw new AppError(409, gate.code, gate.message, false);
+}
+
+async function resolveAsOfDate(
+  options: DispenseRouteOptions,
+  scope: ResourceScope,
+): Promise<{ evaluatedAt: string; asOfDate: string }> {
+  const clinicProfileReadPort = requireConfigured(
+    options.clinicProfileReadPort,
+    "INVENTORY_CLINIC_TIMEZONE_UNCONFIGURED",
+    "诊所时区尚未配置，不能判定批次效期。",
+  );
+  const evaluatedAtDate = options.now?.() ?? new Date();
+  const profile = await clinicProfileReadPort.read(scope);
+  const timeZone = profile.profile?.timezone;
+  const asOfDate = timeZone ? clinicDate(evaluatedAtDate, timeZone) : undefined;
+  if (!asOfDate) {
+    throw new AppError(
+      503,
+      "INVENTORY_CLINIC_TIMEZONE_NOT_ESTABLISHED",
+      "诊所时区未建立，不能判定批次效期。",
+      false,
+    );
+  }
+  return { evaluatedAt: evaluatedAtDate.toISOString(), asOfDate };
+}
+
+async function fefoForLine(
+  reader: ErpNextInventoryReader,
+  scope: ResourceScope,
+  correlationId: string,
+  line: DispenseLineConfirmation,
+  clock: { evaluatedAt: string; asOfDate: string },
+) {
+  try {
+    const snapshot = await reader.readBatchInventory({
+      scope,
+      erpItemCode: line.erpItemCode,
+      correlationId,
+    });
+    return buildDispenseFefoPreview({
+      snapshot,
+      requestedQuantity: line.requestedQuantity,
+      requestedUnit: line.requestedUnit,
+      evaluatedAt: clock.evaluatedAt,
+      asOfDate: clock.asOfDate,
+    });
+  } catch (error) {
+    return mapInventoryReadError(error);
+  }
+}
+
+async function encounterFefoPreview(input: {
+  options: DispenseRouteOptions;
+  context: ResourceScope;
+  correlationId: string;
+  draft?: PrescriptionDraft;
+}): Promise<{
+  outcome: "READY" | "NOT_READY" | "UNAVAILABLE";
+  lines: Array<{
+    lineId: string;
+    mappingOutcome: string;
+    requestedQuantity: string;
+    requestedUnit: string;
+    preview: ReturnType<typeof buildDispenseFefoPreview> | null;
+    recommendedIdentity: ReturnType<
+      typeof fefoAllocationIdentityFromPreview
+    > | null;
+    block: { code: string; message: string } | null;
+  }>;
+}> {
+  if (input.draft?.status !== "SIGNED") {
+    return { outcome: "NOT_READY", lines: [] };
+  }
+  const mappingRepository = input.options.clinicalDrugErpMappingRepository;
+  const reader = input.options.erpNextInventoryReader;
+  if (!mappingRepository || !reader || !input.options.clinicProfileReadPort) {
+    return { outcome: "UNAVAILABLE", lines: [] };
+  }
+  let clock: { evaluatedAt: string; asOfDate: string };
+  try {
+    clock = await resolveAsOfDate(input.options, input.context);
+  } catch (error) {
+    const code =
+      error instanceof AppError
+        ? error.code
+        : "INVENTORY_CLINIC_TIMEZONE_NOT_ESTABLISHED";
+    const message =
+      error instanceof AppError
+        ? error.message
+        : "诊所时区未建立，不能判定批次效期。";
+    return {
+      outcome: "UNAVAILABLE",
+      lines: input.draft.lines.map((line) => ({
+        lineId: line.lineId,
+        mappingOutcome: "UNAVAILABLE",
+        requestedQuantity: line.totalQuantity,
+        requestedUnit:
+          requestedDispensePreviewFromSignedLine(line).requestedUnit,
+        preview: null,
+        recommendedIdentity: null,
+        block: { code, message },
+      })),
+    };
+  }
+  const lines = [];
+  for (const signedLine of input.draft.lines) {
+    const requested = requestedDispensePreviewFromSignedLine(signedLine);
+    const rows = signedLine.catalogItemId
+      ? await mappingRepository.listForCatalogItem(
+          input.context,
+          signedLine.catalogItemId,
+        )
+      : [];
+    const resolution = resolveClinicalDrugErpMapping({
+      catalogItemId: signedLine.catalogItemId ?? "",
+      rows,
+    });
+    if (resolution.outcome !== "UNIQUE") {
+      const mappingCode =
+        resolution.outcome === "AMBIGUOUS"
+          ? "DRUG_ERP_MAPPING_AMBIGUOUS"
+          : resolution.outcome === "INACTIVE"
+            ? "DRUG_ERP_MAPPING_INACTIVE"
+            : "DRUG_ERP_MAPPING_NOT_ESTABLISHED";
+      lines.push({
+        lineId: signedLine.lineId,
+        mappingOutcome: resolution.outcome,
+        requestedQuantity: requested.requestedQuantity,
+        requestedUnit: requested.requestedUnit,
+        preview: null,
+        recommendedIdentity: null,
+        block: { code: mappingCode, message: resolution.message },
+      });
+      continue;
+    }
+    try {
+      const snapshot = await reader.readBatchInventory({
+        scope: input.context,
+        erpItemCode: resolution.mapping.erpItemCode,
+        correlationId: input.correlationId,
+      });
+      const preview = buildDispenseFefoPreview({
+        snapshot,
+        requestedQuantity: requested.requestedQuantity,
+        requestedUnit: requested.requestedUnit,
+        evaluatedAt: clock.evaluatedAt,
+        asOfDate: clock.asOfDate,
+      });
+      const recommendedIdentity = fefoAllocationIdentityFromPreview(preview);
+      let block: { code: string; message: string } | null = null;
+      if (preview.conversion.outcome !== "CONVERTED") {
+        block = {
+          code: "UNIT_CONVERSION_NOT_ESTABLISHED",
+          message: dispenseUiCopy.unitConversionNotEstablished,
+        };
+      } else if (preview.allocationStatus === "INSUFFICIENT_ELIGIBLE_STOCK") {
+        block = {
+          code: "INSUFFICIENT_ELIGIBLE_STOCK",
+          message: dispenseUiCopy.insufficientStock,
+        };
+      } else if (preview.allocations.length !== 1) {
+        block = {
+          code: "MULTI_BATCH_ALLOCATION_NOT_IN_SCOPE",
+          message: dispenseUiCopy.multiBatchNotInScope,
+        };
+      }
+      lines.push({
+        lineId: signedLine.lineId,
+        mappingOutcome: "UNIQUE",
+        requestedQuantity: requested.requestedQuantity,
+        requestedUnit: requested.requestedUnit,
+        preview,
+        recommendedIdentity: recommendedIdentity ?? null,
+        block,
+      });
+    } catch (error) {
+      const code =
+        error instanceof AppError
+          ? error.code
+          : error instanceof Error &&
+              error.message === "INVALID_OR_STALE_ERP_INVENTORY_SNAPSHOT"
+            ? "FEFO_SNAPSHOT_STALE"
+            : "ERPNEXT_INVENTORY_UNAVAILABLE";
+      const message =
+        error instanceof AppError
+          ? error.message
+          : code === "FEFO_SNAPSHOT_STALE"
+            ? dispenseUiCopy.snapshotStale
+            : "ERP 库存服务暂不可用。";
+      lines.push({
+        lineId: signedLine.lineId,
+        mappingOutcome: "UNIQUE",
+        requestedQuantity: requested.requestedQuantity,
+        requestedUnit: requested.requestedUnit,
+        preview: null,
+        recommendedIdentity: null,
+        block: { code, message },
+      });
+    }
+  }
+  return { outcome: "READY", lines };
+}
+
+export function registerDispenseRoutes(
+  app: FastifyInstance,
+  options: DispenseRouteOptions,
+): void {
+  app.get(
+    "/v1/encounters/:encounterId/dispense-verification",
+    async (request) => {
+      const context = requestContext(request);
+      const currentEncounterId = encounterId(request);
+      const gateway = requireConfigured(
+        options.clinicalGateway,
+        "CLINICAL_PLATFORM_UNCONFIGURED",
+        "临床数据平台尚未配置。",
+      );
+      const prescriptionRepository = requireConfigured(
+        options.prescriptionDraftRepository,
+        "PRESCRIPTION_WORKFLOW_UNCONFIGURED",
+        "处方草稿工作流尚未配置。",
+      );
+      const dispenseRepository = requireConfigured(
+        options.dispenseVerificationRepository,
+        "DISPENSE_WORKFLOW_UNCONFIGURED",
+        "发药核验工作流尚未配置。",
+      );
+      const resolver = requireConfigured(
+        options.principalResolver,
+        "DISPENSE_IDENTITY_UNCONFIGURED",
+        "发药身份校验尚未配置。",
+      );
+      const authorizationService = requireConfigured(
+        options.authorizationService,
+        "DISPENSE_AUTHORIZATION_UNCONFIGURED",
+        "发药授权服务尚未配置。",
+      );
+      const principal = await resolver.resolve(request);
+      requireAllowed(
+        authorizationService,
+        principal,
+        authorizationActionIds.DISPENSE_VERIFY,
+        context,
+      );
+      const encounter = await gateway.getEncounter(context, currentEncounterId);
+      const draft = await prescriptionRepository.findDraft({
+        context,
+        encounterId: encounter.id,
+        patientId: encounter.patientId,
+      });
+      const existing = await dispenseRepository.findByEncounter({
+        context,
+        encounterId: encounter.id,
+        patientId: encounter.patientId,
+      });
+      const gate = evaluateDispenseReadiness({
+        ...(draft ? { draft } : {}),
+        ...(existing ? { existingVerification: existing } : {}),
+      });
+      const fefoPreview = await encounterFefoPreview({
+        options,
+        context,
+        correlationId: request.id,
+        ...(draft ? { draft } : {}),
+      });
+      return {
+        data: {
+          verification: existing ?? null,
+          gate,
+          uiCopy: dispenseUiCopy,
+          stockPostingStatus: existing?.stockPostingStatus ?? "NOT_POSTED",
+          stockMutated: existing?.stockMutated ?? false,
+          fefoPreview,
+        },
+        correlationId: request.id,
+      };
+    },
+  );
+
+  app.post(
+    "/v1/encounters/:encounterId/dispense-verification",
+    async (request) => {
+      const context = requestContext(request);
+      const currentEncounterId = encounterId(request);
+      const gateway = requireConfigured(
+        options.clinicalGateway,
+        "CLINICAL_PLATFORM_UNCONFIGURED",
+        "临床数据平台尚未配置。",
+      );
+      const prescriptionRepository = requireConfigured(
+        options.prescriptionDraftRepository,
+        "PRESCRIPTION_WORKFLOW_UNCONFIGURED",
+        "处方草稿工作流尚未配置。",
+      );
+      const dispenseRepository = requireConfigured(
+        options.dispenseVerificationRepository,
+        "DISPENSE_WORKFLOW_UNCONFIGURED",
+        "发药核验工作流尚未配置。",
+      );
+      const reader = requireConfigured(
+        options.erpNextInventoryReader,
+        "ERPNEXT_INVENTORY_UNCONFIGURED",
+        "ERP 批次库存读取尚未配置，系统不会完成发药核验。",
+      );
+      const mappingRepository = requireConfigured(
+        options.clinicalDrugErpMappingRepository,
+        "DRUG_ERP_MAPPING_UNCONFIGURED",
+        "临床药品与 ERP 商品映射尚未配置，不能做库存发药。",
+      );
+      const resolver = requireConfigured(
+        options.principalResolver,
+        "DISPENSE_IDENTITY_UNCONFIGURED",
+        "发药身份校验尚未配置。",
+      );
+      const authorizationService = requireConfigured(
+        options.authorizationService,
+        "DISPENSE_AUTHORIZATION_UNCONFIGURED",
+        "发药授权服务尚未配置。",
+      );
+      const principal = await resolver.resolve(request);
+      requireAllowed(
+        authorizationService,
+        principal,
+        authorizationActionIds.DISPENSE_VERIFY,
+        context,
+      );
+      const role = actorRoleOf(principal, context);
+      requireDispenseRole(role);
+      const { audit, operationKey } = requireClinicalAudit(options);
+      const key = idempotencyKey(request);
+      const confirmation = dispenseVerificationInputSchema.parse(
+        request.body ?? {},
+      );
+      const encounter = await gateway.getEncounter(context, currentEncounterId);
+      const draft = await prescriptionRepository.findDraft({
+        context,
+        encounterId: encounter.id,
+        patientId: encounter.patientId,
+      });
+      if (!draft) {
+        throw new AppError(
+          404,
+          "PRESCRIPTION_DRAFT_NOT_FOUND",
+          "未找到当前接诊的处方。",
+          false,
+        );
+      }
+      const existing = await dispenseRepository.findByEncounter({
+        context,
+        encounterId: encounter.id,
+        patientId: encounter.patientId,
+      });
+      const replay = await dispenseRepository.findByIdempotencyKey({
+        context,
+        idempotencyKey: key,
+      });
+      const payloadHash = dispensePayloadHash(confirmation);
+      if (replay) {
+        if (replay.payloadHash !== payloadHash) {
+          throw new AppError(
+            409,
+            "IDEMPOTENCY_KEY_REUSE",
+            "同一幂等键不能用于不同的发药核验内容。",
+            false,
+          );
+        }
+        return {
+          data: {
+            verification: replay,
+            uiCopy: dispenseUiCopy,
+            replayed: true,
+            stockPostingStatus: replay.stockPostingStatus,
+            stockMutated: false,
+          },
+          correlationId: request.id,
+        };
+      }
+      const boundLines = [];
+      for (const line of confirmation.lines) {
+        const signedLine = draft.lines.find(
+          (item) => item.lineId === line.lineId,
+        );
+        const rows = signedLine?.catalogItemId
+          ? await mappingRepository.listForCatalogItem(
+              context,
+              signedLine.catalogItemId,
+            )
+          : [];
+        const bound = bindDispenseLineToMappedErpItem({
+          ...(signedLine?.catalogItemId
+            ? { catalogItemId: signedLine.catalogItemId }
+            : {}),
+          confirmation: line,
+          resolution: resolveClinicalDrugErpMapping({
+            catalogItemId: signedLine?.catalogItemId ?? "",
+            rows,
+          }),
+        });
+        if (!bound.allowed) {
+          throw new AppError(409, bound.code, bound.message, false);
+        }
+        boundLines.push(bound.line);
+      }
+      const clock = await resolveAsOfDate(options, context);
+      const fefoByLineId = new Map(
+        await Promise.all(
+          boundLines.map(async (line) => {
+            const fefo = await fefoForLine(
+              reader,
+              context,
+              request.id,
+              line,
+              clock,
+            );
+            return [line.lineId, fefo] as const;
+          }),
+        ),
+      );
+      const gate = evaluateDispenseVerification({
+        draft,
+        confirmation,
+        fefoByLineId,
+        ...(existing ? { existingVerification: existing } : {}),
+      });
+      throwGate(gate);
+      const operationId = auditOperationId(operationKey, {
+        action: "DISPENSE_VERIFY",
+        context,
+        patientId: encounter.patientId,
+        uniquePart: key,
+      });
+      await appendAuditOrThrow(audit, {
+        ...context,
+        actorId: principal.id,
+        actorRole: role,
+        correlationId: request.id,
+        action: "DISPENSE_VERIFY",
+        outcome: "ATTEMPTED",
+        patientId: encounter.patientId,
+        encounterId: encounter.id,
+        resourceType: "MedicationRequest",
+        ...optionalResourceId(draft.medicationRequestIds),
+        idempotencyKey: key,
+        operationId,
+      });
+      try {
+        const verificationKind = dispenseVerificationKindForRole(role);
+        const saved = await dispenseRepository.save({
+          context,
+          encounterId: encounter.id,
+          patientId: encounter.patientId,
+          idempotencyKey: key,
+          record: {
+            encounterId: encounter.id,
+            patientId: encounter.patientId,
+            prescriptionDraftId: draft.id,
+            prescriptionVersion: draft.version,
+            verificationKind,
+            actorId: principal.id,
+            actorRole: role,
+            lines: boundLines,
+            payloadHash,
+            stockPostingStatus: "NOT_POSTED",
+            stockMutated: false,
+            verifiedAt: clock.evaluatedAt,
+          },
+        });
+        await appendAuditOrThrow(audit, {
+          ...context,
+          actorId: principal.id,
+          actorRole: role,
+          correlationId: request.id,
+          action: "DISPENSE_VERIFY",
+          outcome: "SUCCEEDED",
+          patientId: encounter.patientId,
+          encounterId: encounter.id,
+          resourceType: "MedicationRequest",
+          ...optionalResourceId(draft.medicationRequestIds),
+          idempotencyKey: key,
+          operationId,
+        });
+        return {
+          data: {
+            verification: saved,
+            uiCopy: dispenseUiCopy,
+            replayed: false,
+            stockPostingStatus: saved.stockPostingStatus,
+            stockMutated: false,
+          },
+          correlationId: request.id,
+        };
+      } catch (error) {
+        if (error instanceof AppError) throw error;
+        await appendAuditOrThrow(audit, {
+          ...context,
+          actorId: principal.id,
+          actorRole: role,
+          correlationId: request.id,
+          action: "DISPENSE_VERIFY",
+          outcome: "FAILED",
+          patientId: encounter.patientId,
+          encounterId: encounter.id,
+          resourceType: "MedicationRequest",
+          ...optionalResourceId(draft.medicationRequestIds),
+          idempotencyKey: key,
+          operationId,
+          failureCode: "DISPENSE_VERIFICATION_FAILED",
+        });
+        throw new AppError(
+          503,
+          "DISPENSE_VERIFICATION_FAILED",
+          "发药核验未能完成。",
+          true,
+        );
+      }
+    },
+  );
+}

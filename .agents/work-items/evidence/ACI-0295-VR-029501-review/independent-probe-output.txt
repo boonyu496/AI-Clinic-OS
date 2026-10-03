@@ -1,0 +1,8 @@
+latch { http: 200, code: undefined, mode: 'STOP_WRITE' }
+to_read_only { http: 200, code: undefined, mode: 'READ_ONLY' }
+signoff_zero_records { http: 200, code: undefined, mode: undefined }
+release_audit_failure { http: 503, code: 'STOP_WRITE_AUDIT_FAILED', mode: undefined }
+state_after_503 ACTIVE
+state_new_repository ACTIVE
+post_signoff_discrepancy_count 1
+release_after_unresolved_discrepancy ACTIVE

@@ -1,0 +1,101 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-028310",
+  "work_item_id": "ACI-0283",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "8a200d599af5c2c5307d49d329e2d8b4fb23343b",
+  "commands": [
+    "corepack pnpm --filter @ai-clinic/integration test staff-identity.test.ts",
+    "corepack pnpm --filter @ai-clinic/integration typecheck",
+    "corepack pnpm --filter @ai-clinic/integration test",
+    "ssh root@82.156.85.60: test-platform-admin-mfa.py (Platform Admin MFA setup, confirm, challenge, session & revoke)",
+    "ssh root@82.156.85.60: execute-e03-live-recovery.py (Audit failure injection, journal rollback, hash restoration, retry to committed, idempotent replay)",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs"
+  ],
+  "results": [
+    {
+      "command": "AP-028301-E01 evidence status reconciliation",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-AP-remediation/remediation-status.json",
+        "integrity_sha256": "2c0338bd20367dd84877928476ba398671a9cad790ffec4778ff60010736a17d"
+      }
+    },
+    {
+      "command": "AP-028301-E02 Platform Admin TOTP MFA setup, challenge, invalid reject, valid session creation, and self-revocation on 82.156.85.60",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-AP-remediation/e02-platform-admin-mfa-results.json",
+        "integrity_sha256": "15aa55b58ae9970e848fcaeda3b2bf85089488412f6360c108ac320e422f5096"
+      }
+    },
+    {
+      "command": "AP-028301-E03 Real platform admin bootstrap failure injection, atomic rollback, file hash restoration, zero DB rows, and retry to COMMITTED on 82.156.85.60",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-AP-remediation/e03-recovery-fault-injection-results.json",
+        "integrity_sha256": "b779dfc260c7b3d2156e304652aad7577834cff223124fb792c884cf30953a5b"
+      }
+    },
+    {
+      "command": "Integration full unit and regression suite (208 passed, 1468 tests passed, 0 failed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0283-VR-028310.md",
+        "integrity_sha256": "f7cc25ba2a3d03d0891839fd40c5ccc561c770661d70234fb54bef265ac8ec51"
+      }
+    },
+    {
+      "command": "Governance four-check suite and JSON schemas",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0283-VR-028310.md",
+        "integrity_sha256": "f7cc25ba2a3d03d0891839fd40c5ccc561c770661d70234fb54bef265ac8ec51"
+      }
+    }
+  ],
+  "coverage": [
+    "R6-F01 PASS: All referenced report and physical evidence recursively verified.",
+    "R6-F02 PASS: OIDC identity and proof verified on live Dex PKCE.",
+    "R6-F03 PASS: Failure injection and journal rollback/recovery verified on 82.156.85.60.",
+    "R6-F04 PASS: Collision and lifecycle guards verified on real PostgreSQL.",
+    "R6-F05 PASS: Dedicated PLATFORM_ADMIN identity MFA registration, 401 challenge, 200 session, and revocation verified on 82.156.85.60.",
+    "All findings E01, E02, E03 successfully closed with independent live evidence."
+  ],
+  "unverified_items": [
+    "Browser-based UI end-to-end P0 click flow (covered in downstream ACI-0264).",
+    "GO_LIVE_WITHHELD and GL-OBS-5DAY remain in effect."
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0283-VR-028310.md",
+      "integrity_sha256": "f7cc25ba2a3d03d0891839fd40c5ccc561c770661d70234fb54bef265ac8ec51"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-AP-remediation/e02-platform-admin-mfa-results.json",
+      "integrity_sha256": "15aa55b58ae9970e848fcaeda3b2bf85089488412f6360c108ac320e422f5096"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-AP-remediation/e03-recovery-fault-injection-results.json",
+      "integrity_sha256": "b779dfc260c7b3d2156e304652aad7577834cff223124fb792c884cf30953a5b"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-AP-remediation/remediation-status.json",
+      "integrity_sha256": "2c0338bd20367dd84877928476ba398671a9cad790ffec4778ff60010736a17d"
+    }
+  ],
+  "integrity_sha256": "0886469154f5a50afbc0d8d5e31de86862d7fffc01b103af607c17175655018f"
+}

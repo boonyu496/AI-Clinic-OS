@@ -1,0 +1,91 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-029503",
+  "work_item_id": "ACI-0295",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "Candidate e5c026a31587c8350c8d7861b5e0854abb39978e; direct parent 99f14bedb4f4b7ea5b891c7541a26f1e925f02bd",
+  "commands": [
+    "git rev-parse HEAD; git log -1 --pretty=format:%P; git status --porcelain; git diff --check; git diff --name-only",
+    "corepack pnpm install --frozen-lockfile",
+    "independent root self-hash and nested repo:// raw-byte SHA-256 verification",
+    "corepack pnpm typecheck",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run --maxWorkers=2",
+    "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run --maxWorkers=2",
+    "corepack pnpm validate:agent-governance; corepack pnpm validate:work-items; corepack pnpm validate:handoffs; corepack pnpm scan:sensitive-logs",
+    "corepack pnpm lint; corepack pnpm format:check; candidate-path ESLint and Prettier"
+  ],
+  "results": [
+    {
+      "command": "Exact SHA, direct parent, clean detached tree, diff check and 35/35 changed paths",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0295-VR-029503.md",
+        "integrity_sha256": "cf6be1ef93059f66aa5af7792d15b8b0650c6090948ed99955bc3dae295e6752"
+      }
+    },
+    {
+      "command": "Three root self-hashes and 13 nested raw-byte references",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0295-VR-029503.md",
+        "integrity_sha256": "cf6be1ef93059f66aa5af7792d15b8b0650c6090948ed99955bc3dae295e6752"
+      }
+    },
+    {
+      "command": "Frozen install, typecheck, full simulated suites and four governance checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0295-VR-029503.md",
+        "integrity_sha256": "cf6be1ef93059f66aa5af7792d15b8b0650c6090948ed99955bc3dae295e6752"
+      }
+    },
+    {
+      "command": "Full and candidate-path ESLint plus Prettier",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0295-VR-029503.md",
+        "integrity_sha256": "cf6be1ef93059f66aa5af7792d15b8b0650c6090948ed99955bc3dae295e6752"
+      }
+    },
+    {
+      "command": "Real PostgreSQL, Medplum, ERPNext, OIDC, browser print and production",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0295-VR-029503.md",
+        "integrity_sha256": "cf6be1ef93059f66aa5af7792d15b8b0650c6090948ed99955bc3dae295e6752"
+      }
+    }
+  ],
+  "coverage": [
+    "OPS-295-00 FAIL: approval validation chain file missing and one history evidence hash mismatch",
+    "OPS-295-01 FAIL: production no-DB fallback fixed but clinic-level release/reconciliation concurrency isolation missing",
+    "OPS-295-02 FAIL: business and required audit still commit separately; signoff reads uncommitted data from pool",
+    "OPS-295-03 FAIL: caller RESOLVED and no-verifier MATCHED bypass",
+    "OPS-295-04 FAIL: no authoritative formal clinical, billing or inventory reconciliation/writeback",
+    "OPS-295-05 simulation PASS, real browser print and accessibility UNVERIFIED",
+    "OPS-295-06 FAIL: two candidate ESLint errors despite candidate Prettier and simulated suites passing"
+  ],
+  "unverified_items": [
+    "Physical PostgreSQL migration, restart, multi-instance transaction and concurrency probes",
+    "Real Medplum and ERPNext read-only reconciliation and controlled formal writeback",
+    "OIDC and browser print, keyboard, zoom and E2E clinic workflow",
+    "Clinical field, pilot and production gates"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0295-VR-029503.md",
+      "integrity_sha256": "cf6be1ef93059f66aa5af7792d15b8b0650c6090948ed99955bc3dae295e6752"
+    }
+  ],
+  "integrity_sha256": "4f7ab1e9203344a17ce40644ba93a6b455df186f120ec565f1e444bc3362591e"
+}

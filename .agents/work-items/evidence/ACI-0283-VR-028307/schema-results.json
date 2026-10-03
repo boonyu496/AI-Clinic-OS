@@ -1,0 +1,17 @@
+[
+  {
+    "file": ".agents/work-items/ACI-0283.json",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "file": ".agents/work-items/task-requests/ACI-0283.json",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "file": ".agents/work-items/agent-outputs/ACI-0283.json",
+    "status": "PASS",
+    "errors": []
+  }
+]

@@ -1,0 +1,186 @@
+BEGIN;
+
+-- 1. Pass parameters via transaction-local session settings (clean psql escaping, zero dollar-quote :var syntax)
+SELECT set_config('clinic.admin_user_id', :'admin_user_id', true);
+SELECT set_config('clinic.admin_issuer', :'admin_issuer', true);
+SELECT set_config('clinic.admin_subject', :'admin_subject', true);
+SELECT set_config('clinic.tenant_id', :'tenant_id', true);
+SELECT set_config('clinic.clinic_id', :'clinic_id', true);
+SELECT set_config('clinic.membership_id', :'membership_id', true);
+SELECT set_config('clinic.role_id', :'role_id', true);
+SELECT set_config('clinic.audit_event_id', :'audit_event_id', true);
+SELECT set_config('clinic.correlation_id', :'correlation_id', true);
+SELECT set_config('clinic.resource_hash', :'resource_hash', true);
+
+-- 2. Collision & lifecycle protection: Check existing user, membership, role and clinical qualifications
+DO $$
+DECLARE
+  v_user_id UUID := current_setting('clinic.admin_user_id')::uuid;
+  v_issuer TEXT := current_setting('clinic.admin_issuer');
+  v_subject TEXT := current_setting('clinic.admin_subject');
+  v_tenant_id TEXT := current_setting('clinic.tenant_id');
+  v_clinic_id TEXT := current_setting('clinic.clinic_id');
+  existing_qual_count INT;
+  existing_clinical_role_count INT;
+  existing_status TEXT;
+  existing_issuer TEXT;
+  existing_subject TEXT;
+  collision_user_id UUID;
+  existing_membership_status TEXT;
+  existing_membership_until TIMESTAMPTZ;
+  existing_role_status TEXT;
+  existing_role_until TIMESTAMPTZ;
+BEGIN
+  -- Check ID collision with different (issuer, subject)
+  SELECT status, issuer, subject INTO existing_status, existing_issuer, existing_subject
+  FROM identity_user
+  WHERE id = v_user_id;
+
+  IF existing_status IN ('SUSPENDED', 'DEACTIVATED', 'REVOKED') THEN
+    RAISE EXCEPTION 'User % is inactive or suspended; refusal to resurrect via bootstrap', v_user_id;
+  END IF;
+
+  IF existing_issuer IS NOT NULL AND (existing_issuer <> v_issuer OR existing_subject <> v_subject) THEN
+    RAISE EXCEPTION 'Identity collision: user id % already bound to different (issuer, subject)', v_user_id;
+  END IF;
+
+  -- Check subject collision with different user id
+  SELECT id INTO collision_user_id
+  FROM identity_user
+  WHERE issuer = v_issuer AND subject = v_subject AND id <> v_user_id;
+
+  IF collision_user_id IS NOT NULL THEN
+    RAISE EXCEPTION 'Identity collision: (issuer, subject) already bound to user %', collision_user_id;
+  END IF;
+
+  -- Check any existing active or historical clinical qualifications
+  SELECT COUNT(*) INTO existing_qual_count
+  FROM identity_qualification_projection q
+  JOIN identity_clinic_membership m ON q.membership_id = m.id
+  WHERE m.user_id = v_user_id;
+
+  IF existing_qual_count > 0 THEN
+    RAISE EXCEPTION 'User % has clinical qualifications history; PLATFORM_ADMIN cannot be assigned to clinical personnel', v_user_id;
+  END IF;
+
+  -- Check active clinical or clinic-admin roles (DOCTOR, NURSE, CLINIC_ADMIN)
+  SELECT COUNT(*) INTO existing_clinical_role_count
+  FROM identity_role_assignment r
+  JOIN identity_clinic_membership m ON r.membership_id = m.id
+  WHERE m.user_id = v_user_id
+    AND r.role IN ('DOCTOR', 'NURSE', 'CLINIC_ADMIN')
+    AND r.status = 'ACTIVE'
+    AND r.effective_from <= CURRENT_TIMESTAMP
+    AND (r.effective_until IS NULL OR r.effective_until > CURRENT_TIMESTAMP);
+
+  IF existing_clinical_role_count > 0 THEN
+    RAISE EXCEPTION 'User % has active clinical or clinic administration role; cannot be converted via bootstrap', v_user_id;
+  END IF;
+
+  -- Check existing membership status & lifetime: reject resurrection of inactive/suspended or expired membership
+  SELECT status, effective_until INTO existing_membership_status, existing_membership_until
+  FROM identity_clinic_membership
+  WHERE user_id = v_user_id AND tenant_id = v_tenant_id AND clinic_id = v_clinic_id;
+
+  IF existing_membership_status IS NOT NULL THEN
+    IF existing_membership_status <> 'ACTIVE' THEN
+      RAISE EXCEPTION 'Membership for user % in clinic % has status %; refusal to resurrect inactive membership via bootstrap', v_user_id, v_clinic_id, existing_membership_status;
+    END IF;
+    IF existing_membership_until IS NOT NULL AND existing_membership_until <= CURRENT_TIMESTAMP THEN
+      RAISE EXCEPTION 'Membership for user % in clinic % is expired; cannot bootstrap platform admin', v_user_id, v_clinic_id;
+    END IF;
+  END IF;
+
+  -- Check existing role assignment status & lifetime: reject resurrection of inactive/suspended or expired role
+  SELECT r.status, r.effective_until INTO existing_role_status, existing_role_until
+  FROM identity_role_assignment r
+  JOIN identity_clinic_membership m ON r.membership_id = m.id
+  WHERE m.user_id = v_user_id AND m.tenant_id = v_tenant_id AND m.clinic_id = v_clinic_id
+    AND r.role = 'PLATFORM_ADMIN';
+
+  IF existing_role_status IS NOT NULL THEN
+    IF existing_role_status <> 'ACTIVE' THEN
+      RAISE EXCEPTION 'PLATFORM_ADMIN role for user % in clinic % has status %; refusal to resurrect inactive role via bootstrap', v_user_id, v_clinic_id, existing_role_status;
+    END IF;
+    IF existing_role_until IS NOT NULL AND existing_role_until <= CURRENT_TIMESTAMP THEN
+      RAISE EXCEPTION 'PLATFORM_ADMIN role for user % in clinic % is expired; cannot bootstrap platform admin', v_user_id, v_clinic_id;
+    END IF;
+  END IF;
+END $$;
+
+-- 3. Upsert identity_user: subject MUST BE the verified OIDC sub
+INSERT INTO identity_user (id, issuer, subject, status, identity_version)
+VALUES (
+  current_setting('clinic.admin_user_id')::uuid,
+  current_setting('clinic.admin_issuer'),
+  current_setting('clinic.admin_subject'),
+  'ACTIVE',
+  1
+)
+ON CONFLICT (id) DO UPDATE
+SET issuer = EXCLUDED.issuer,
+    subject = EXCLUDED.subject,
+    identity_version = identity_user.identity_version + 1
+WHERE identity_user.status = 'ACTIVE';
+
+-- 4. Upsert clinic membership (scoped to tenant and clinic, only for ACTIVE)
+INSERT INTO identity_clinic_membership (id, user_id, tenant_id, clinic_id, status, membership_version)
+VALUES (
+  current_setting('clinic.membership_id')::uuid,
+  current_setting('clinic.admin_user_id')::uuid,
+  current_setting('clinic.tenant_id'),
+  current_setting('clinic.clinic_id'),
+  'ACTIVE',
+  1
+)
+ON CONFLICT (user_id, tenant_id, clinic_id) DO UPDATE
+SET status = 'ACTIVE',
+    membership_version = identity_clinic_membership.membership_version + 1
+WHERE identity_clinic_membership.status = 'ACTIVE';
+
+-- 5. Non-negotiable clinical safety boundary: PLATFORM_ADMIN must NOT hold physician qualifications
+UPDATE identity_qualification_projection
+SET status = 'REVOKED',
+    qualification_version = qualification_version + 1,
+    effective_until = CURRENT_TIMESTAMP
+WHERE membership_id IN (
+  SELECT id FROM identity_clinic_membership
+  WHERE user_id = current_setting('clinic.admin_user_id')::uuid
+    AND tenant_id = current_setting('clinic.tenant_id')
+    AND clinic_id = current_setting('clinic.clinic_id')
+) AND status = 'ACTIVE';
+
+-- 6. Upsert PLATFORM_ADMIN role assignment (only for ACTIVE)
+INSERT INTO identity_role_assignment (id, membership_id, tenant_id, clinic_id, role, status, assignment_version)
+SELECT
+  current_setting('clinic.role_id')::uuid,
+  m.id,
+  current_setting('clinic.tenant_id'),
+  current_setting('clinic.clinic_id'),
+  'PLATFORM_ADMIN',
+  'ACTIVE',
+  1
+FROM identity_clinic_membership m
+WHERE m.user_id = current_setting('clinic.admin_user_id')::uuid
+  AND m.tenant_id = current_setting('clinic.tenant_id')
+  AND m.clinic_id = current_setting('clinic.clinic_id')
+ON CONFLICT (membership_id, role) DO UPDATE
+SET status = 'ACTIVE',
+    assignment_version = identity_role_assignment.assignment_version + 1
+WHERE identity_role_assignment.status = 'ACTIVE';
+
+-- 7. Mandatory audit event: fail closed if audit fails
+INSERT INTO authentication_audit_event (
+  id, tenant_id, clinic_id, event_type, actor_id, actor_role, correlation_id, resource_hash
+) VALUES (
+  current_setting('clinic.audit_event_id')::uuid,
+  current_setting('clinic.tenant_id'),
+  current_setting('clinic.clinic_id'),
+  'PLATFORM_ADMIN_BOOTSTRAP_PROVISIONED',
+  current_setting('clinic.admin_user_id'),
+  'PLATFORM_ADMIN',
+  current_setting('clinic.correlation_id'),
+  current_setting('clinic.resource_hash')
+);
+
+COMMIT;

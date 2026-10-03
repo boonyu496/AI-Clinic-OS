@@ -1,0 +1,80 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-029802",
+  "work_item_id": "ACI-0298",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INDEPENDENT_DETACHED_CANDIDATE",
+  "commit_or_tree_ref": "f09a42047f42ef41e40110d977acce17fe090743",
+  "commands": [
+    "git -C C:\\Temp\\clinic-aci0298-review-f09a420 rev-parse HEAD; git log -1 --pretty=format:%P; git diff --check; git diff --name-only",
+    "Node self-hash and repo:// integrity checks on 6 controlled JSON files",
+    "pnpm --filter @ai-clinic/doctor-web exec vitest run ClinicalScribeCapturePage",
+    "pnpm --filter @ai-clinic/integration test src/application/clinical-scribe-application-service.test.ts src/database/clinical-scribe-capture-repository.test.ts src/routes/clinical-scribe-capture.test.ts",
+    "pnpm typecheck",
+    "pnpm exec prettier --check changed files",
+    "node .agents/scripts/check-governance.mjs; node .agents/scripts/check-work-items.mjs; node .agents/scripts/check-handoffs.mjs; node .agents/scripts/check-sensitive-logs.mjs",
+    "pnpm --filter @ai-clinic/doctor-web exec eslint src/ClinicalScribeCapturePage.test.tsx"
+  ],
+  "results": [
+    {
+      "command": "Exact Candidate/Parent and declared changed_paths preflight",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0298-VR-029802.md",
+        "integrity_sha256": "c4f0cd6f9a40c7b6d0fa63de7dba9ac9b48be508914e62cd6b072509b9fa015c"
+      }
+    },
+    {
+      "command": "Controlled JSON root self-hash and repo:// reference integrity checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0298-VR-029802.md",
+        "integrity_sha256": "c4f0cd6f9a40c7b6d0fa63de7dba9ac9b48be508914e62cd6b072509b9fa015c"
+      }
+    },
+    {
+      "command": "Unit, integration, typecheck, prettier and governance four checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0298-VR-029802.md",
+        "integrity_sha256": "c4f0cd6f9a40c7b6d0fa63de7dba9ac9b48be508914e62cd6b072509b9fa015c"
+      }
+    },
+    {
+      "command": "ESLint static analysis on doctor-web test file",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0298-VR-029802.md",
+        "integrity_sha256": "c4f0cd6f9a40c7b6d0fa63de7dba9ac9b48be508914e62cd6b072509b9fa015c"
+      }
+    }
+  ],
+  "coverage": [
+    "SCRIBE-H5-00 PASS: exact Candidate/Parent/changed_paths verified and 6 controlled JSON root self-hashes match (F0 closed).",
+    "SCRIBE-H5-01 PASS (SIMULATION): H5 responsive CSS and 6/6 vitest tests verified; real Android Edge unverified.",
+    "SCRIBE-H5-02 PASS (SIMULATION): absent audio-object id column removed, storage state and deletion audit reconciled (F1-F2 closed in simulation).",
+    "SCRIBE-H5-03 PASS (SIMULATION): chunk cleanup covers long-lived nonterminal runs beyond 24-hour expiry and resets device (F3 closed in simulation).",
+    "SCRIBE-H5-04 FAIL: unit tests, typecheck, prettier and governance pass, but ESLint fails with unused-var error on ClinicalScribeCapturePage.test.tsx:30 (F4)."
+  ],
+  "unverified_items": [
+    "Physical PostgreSQL expiry deletion, audit and concurrency/failure behavior",
+    "Real object storage/KMS, OIDC and Android Edge HTTPS microphone and 30-minute browser E2E",
+    "On-site, patient, production and GO_LIVE gates"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0298-VR-029802.md",
+      "integrity_sha256": "c4f0cd6f9a40c7b6d0fa63de7dba9ac9b48be508914e62cd6b072509b9fa015c"
+    }
+  ],
+  "integrity_sha256": "20767d573bf5fd0fba1fa848c134329263dba4713183542493e0ef5cea83129e"
+}

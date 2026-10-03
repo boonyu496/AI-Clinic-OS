@@ -1,0 +1,4 @@
+eslint_exit=0
+eslint_stdout_bytes=0
+prettier_exit=0
+prettier_summary=All matched files use Prettier code style

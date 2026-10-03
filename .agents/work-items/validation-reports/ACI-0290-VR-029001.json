@@ -1,0 +1,167 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-029001",
+  "work_item_id": "ACI-0290",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "Original candidate absent; final v1 repair Candidate=5163adf12b8c8431056463e40dad2723daa3e6f0 Parent=b7b80418a98e9157cdef55f5d1b073b6024cad96",
+  "commands": [
+    "Original shared-tree hash, candidate and JSON Schema preflight",
+    "Final v1 repair candidate detached HEAD/Parent/tree, direct/cumulative paths, 3 JSON Schemas/self-hashes, 26 Git blob refs",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/prescription-print.test.ts src/routes/prescriptions.test.ts on v1 candidate",
+    "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run src/AppPrescriptionPanel.test.tsx on unchanged frontend",
+    "corepack pnpm typecheck; targeted eslint and prettier --check on v1 code",
+    "node .agents/scripts/check-{governance,work-items,handoffs,sensitive-logs}.mjs on final v1 candidate"
+  ],
+  "results": [
+    {
+      "command": "Original frozen-candidate preflight",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0290-VR-029001/preflight.json",
+        "integrity_sha256": "ccb5b876e52f0a5308da5414cea44d9b1bc4ce54c6aed07f25ef35b1406dfe47"
+      }
+    },
+    {
+      "command": "Original TaskRequest and AgentOutput Schema: 5 and 7 errors",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0290-VR-029001/governance-schema-preflight.log",
+        "integrity_sha256": "e24d43160fd64e85e9468442c557a18f14f0aeaa1c13ae65f5cfc2cf312d7c30"
+      }
+    },
+    {
+      "command": "Final v1 repair candidate 17 cumulative paths, 3/3 Schema+self-hash, 26/26 Git tree refs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0290-VR-029001/v1-candidate-binding.json",
+        "integrity_sha256": "590a45d7dd5d83da859795f0383bcd1d5c985b0fbaebacb2176d9bd6a3dbfd87"
+      }
+    },
+    {
+      "command": "Final v1 integration simulation tests 43/43",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0290-VR-029001/v1-integration-tests.log",
+        "integrity_sha256": "1aa81c1ce058708359de6e30a43e60d90a1d039ab684814e40b5a9c9ada43dec"
+      }
+    },
+    {
+      "command": "Doctor-web component simulation tests 28/28, frontend unchanged by v1 correction",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0290-VR-029001/repair-frontend-tests.log",
+        "integrity_sha256": "e68ab1e12fe1980816d036e40decc9bd230e33b9a051c7067e4e1e578e589526"
+      }
+    },
+    {
+      "command": "Final v1 typecheck, targeted ESLint and Prettier",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0290-VR-029001/v1-static.log",
+        "integrity_sha256": "72963b0a96d9e0390f31f2d254c913f39197efdd083a337ad7b969ae1c9cbd0d"
+      }
+    },
+    {
+      "command": "Final v1 candidate governance checks 4/4",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0290-VR-029001/v1-governance-candidate.log",
+        "integrity_sha256": "0283f04faad755fb0dcdbaea09ba6cbab293e1bc26a6ba0fdc2b0eaf72805c63"
+      }
+    }
+  ],
+  "coverage": [
+    "RX-00 original FAIL F01: candidate binding absent and governance Schema invalid; final v1 repair selfcheck passes, independent validation pending",
+    "RX-01 exact-candidate independent sign route and real Medplum verification UNVERIFIED; repair mock tests pass",
+    "RX-02 original FAIL F02: HTML omitted contentHash; final v1 repair selfchecks pass, non-repairer verification pending",
+    "RX-03 component mock tests pass; real browser unverified",
+    "RX-POLICY original FAIL F03: v2 contradicted frozen v1; user selected v1 and final repair selfcheck passes, independent validation pending",
+    "RX-04 final v1 repaired candidate static and mock tests/governance pass as repair-author evidence only",
+    "RX-05 real integrations, browser E2E and production NOT_RUN"
+  ],
+  "unverified_items": [
+    "Independent non-repairer exact-SHA validation of final v1 Candidate 5163adf12b8c8431056463e40dad2723daa3e6f0",
+    "Physical PostgreSQL, Medplum/Dex, browser, printer and production"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0290-VR-029001.md",
+      "integrity_sha256": "f7ec97f7ba9445fb95e4fc0f6707c1d28dda081cc98359f764a430b9ea31a01e"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0290-VR-029001/preflight.json",
+      "integrity_sha256": "ccb5b876e52f0a5308da5414cea44d9b1bc4ce54c6aed07f25ef35b1406dfe47"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0290-VR-029001/governance-schema-preflight.log",
+      "integrity_sha256": "e24d43160fd64e85e9468442c557a18f14f0aeaa1c13ae65f5cfc2cf312d7c30"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0290-VR-029001/repair-plan.md",
+      "integrity_sha256": "268aebcbf45c6762ba76f3be9b476e6f54fbb275361bbd6b365fee09f9f99b5c"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0290-VR-029001/repair-code-slice-binding.json",
+      "integrity_sha256": "7b2426c06aa95079b667f01ede51b394406680864766c078e2fd2a1568e47ae3"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0290-VR-029001/repair-candidate-binding.json",
+      "integrity_sha256": "e78caaaf8a3eeb8c2fd1355ead1baa49172244eafc05af399172bb97be0d4237"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0290-VR-029001/v1-candidate-binding.json",
+      "integrity_sha256": "590a45d7dd5d83da859795f0383bcd1d5c985b0fbaebacb2176d9bd6a3dbfd87"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0290-VR-029001/v1-candidate-verify.log",
+      "integrity_sha256": "5f1eb760778dd717c352a5e23529b96ce47bb346a4cf77a4aa3db0445077147c"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0290-VR-029001/repair-integration-tests.log",
+      "integrity_sha256": "937bf75e2cffdd23958887071c8b826b7cf890afe535a60a63d21aa48bba3e2b"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0290-VR-029001/v1-integration-tests.log",
+      "integrity_sha256": "1aa81c1ce058708359de6e30a43e60d90a1d039ab684814e40b5a9c9ada43dec"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0290-VR-029001/repair-frontend-tests.log",
+      "integrity_sha256": "e68ab1e12fe1980816d036e40decc9bd230e33b9a051c7067e4e1e578e589526"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0290-VR-029001/repair-static.log",
+      "integrity_sha256": "72963b0a96d9e0390f31f2d254c913f39197efdd083a337ad7b969ae1c9cbd0d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0290-VR-029001/v1-static.log",
+      "integrity_sha256": "72963b0a96d9e0390f31f2d254c913f39197efdd083a337ad7b969ae1c9cbd0d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0290-VR-029001/repair-governance-candidate.log",
+      "integrity_sha256": "9c9a8ad9a2e44fdccf63bd6a63543f63146b606b7b48eb3189d7a7e0487c17ba"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0290-VR-029001/v1-governance-candidate.log",
+      "integrity_sha256": "0283f04faad755fb0dcdbaea09ba6cbab293e1bc26a6ba0fdc2b0eaf72805c63"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0290-VR-029001/governance-shared.log",
+      "integrity_sha256": "70c7307098667356e8b415ff925f3cea7eef3dc5e0eb39103b80687c1557aa5b"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0290-VR-029001/D05-V1-user-ruling.md",
+      "integrity_sha256": "697271d6f0150baf2ec8bec1b128ffba74b5ebec36695b8e05ab1bfabf73c475"
+    }
+  ],
+  "integrity_sha256": "be40107e24d225bd9210d161e864860a52f8fde5ec39dd8ee9057d2c3b5b0f3c"
+}

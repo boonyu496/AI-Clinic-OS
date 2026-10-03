@@ -1,0 +1,8 @@
+{
+  "database_url_present": false,
+  "docker_exit": 1,
+  "docker_output": "\nfailed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.\n",
+  "external_medplum": "NOT_RUN",
+  "external_dex": "NOT_RUN",
+  "browser_e2e": "NOT_RUN"
+}

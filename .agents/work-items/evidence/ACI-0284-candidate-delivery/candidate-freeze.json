@@ -1,0 +1,478 @@
+{
+  "work_item_id": "ACI-0284",
+  "status": "PARTIAL_REQUEST_CHANGES_REAL_EVIDENCE_PENDING",
+  "candidate_sha": "45828169b04fa9385bdab56e090d48eff6169843",
+  "parent_sha": "0dd782097a38d1666792467d74adea9c8f6a63fb",
+  "branch": "codex/g101b-iam-repair",
+  "workspace": "C:\\Users\\陈雨\\.codex\\worktrees\\g101b-iam-repair\\Clinic Management System",
+  "detached": true,
+  "clean": true,
+  "changed_paths": [
+    ".agents/work-items/ACI-0284.json",
+    ".agents/work-items/agent-outputs/ACI-0284.json",
+    ".agents/work-items/evidence/ACI-0284-IAM-SCOPE/self-test.json",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/collect-preflight.mjs",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/finalize-report.py",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/preflight-results.json",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/report-verification.json",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot-manifest.json",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/.agents/work-items/ACI-0284.json",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/.agents/work-items/agent-outputs/ACI-0284.json",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/.agents/work-items/evidence/ACI-0284-IAM-SCOPE/self-test.json",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/.agents/work-items/handoffs/ACI-0284.md",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/.agents/work-items/task-requests/ACI-0284.json",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/AGENTS.md",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/docs/05-INTEGRATION-CONTRACT.md",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/docs/09-RBAC-PERMISSIONS.md",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/docs/10-AUDIT-SPEC.md",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/docs/16-TEST-STRATEGY.md",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/docs/README.md",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/infra/operations/pre-pilot-gates/verify-iam-scope-e2e.mjs",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/package.json",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/services/integration/package.json",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/services/integration/src/adapters/construction/identity-domain-principal-resolver.ts",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/services/integration/src/adapters/construction/staff-identity-policy-principal-resolver.ts",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/services/integration/src/app.ts",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/services/integration/src/database/staff-identity-lifecycle-repository.ts",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/services/integration/src/domain/authorization-workspace-shell.ts",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/services/integration/src/domain/staff-identity-lifecycle.ts",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/services/integration/src/ports/staff-identity-lifecycle-repository.ts",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/services/integration/src/routes/iam-scope-isolation.test.ts",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/services/integration/src/routes/staff-identity.ts",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/services/integration/src/server.ts",
+    ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/services/integration/tsconfig.json",
+    ".agents/work-items/evidence/ACI-0284-repair/check-governance.log",
+    ".agents/work-items/evidence/ACI-0284-repair/check-handoffs.log",
+    ".agents/work-items/evidence/ACI-0284-repair/check-results.json",
+    ".agents/work-items/evidence/ACI-0284-repair/check-sensitive-logs.log",
+    ".agents/work-items/evidence/ACI-0284-repair/check-work-items.log",
+    ".agents/work-items/evidence/ACI-0284-repair/contract-summary.json",
+    ".agents/work-items/evidence/ACI-0284-repair/contract-vitest.json",
+    ".agents/work-items/evidence/ACI-0284-repair/failing-suite-rerun.log",
+    ".agents/work-items/evidence/ACI-0284-repair/finalize-delivery.py",
+    ".agents/work-items/evidence/ACI-0284-repair/full-default-concurrency-failure.json",
+    ".agents/work-items/evidence/ACI-0284-repair/full-final-vitest.json",
+    ".agents/work-items/evidence/ACI-0284-repair/full-final.log",
+    ".agents/work-items/evidence/ACI-0284-repair/full-vitest.json",
+    ".agents/work-items/evidence/ACI-0284-repair/git-diff-check.log",
+    ".agents/work-items/evidence/ACI-0284-repair/governance-results.json",
+    ".agents/work-items/evidence/ACI-0284-repair/iam-contract.log",
+    ".agents/work-items/evidence/ACI-0284-repair/iam-test-types.log",
+    ".agents/work-items/evidence/ACI-0284-repair/implementation-matrix.md",
+    ".agents/work-items/evidence/ACI-0284-repair/integration-build.log",
+    ".agents/work-items/evidence/ACI-0284-repair/integration-full.log",
+    ".agents/work-items/evidence/ACI-0284-repair/latest-handoff.md",
+    ".agents/work-items/evidence/ACI-0284-repair/postgres-not-run.log",
+    ".agents/work-items/evidence/ACI-0284-repair/prepare-delivery.py",
+    ".agents/work-items/evidence/ACI-0284-repair/root-cause-plan.md",
+    ".agents/work-items/evidence/ACI-0284-repair/schema-reference-check.json",
+    ".agents/work-items/evidence/ACI-0284-repair/slice-eslint.log",
+    ".agents/work-items/evidence/ACI-0284-repair/slice-prettier.log",
+    ".agents/work-items/evidence/ACI-0284-repair/verify-candidate.py",
+    ".agents/work-items/evidence/ACI-0284-repair/workspace-types.log",
+    ".agents/work-items/handoffs/ACI-0284.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/task-requests/ACI-0284.json",
+    ".agents/work-items/validation-reports/ACI-0284-VR-028401.json",
+    ".agents/work-items/validation-reports/ACI-0284-VR-028401.md",
+    ".gitattributes",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "infra/operations/pre-pilot-gates/verify-iam-scope-e2e.mjs",
+    "package.json",
+    "services/integration/src/database/staff-identity-lifecycle-repository.ts",
+    "services/integration/src/domain/authorization-actions.ts",
+    "services/integration/src/domain/authorization.test.ts",
+    "services/integration/src/ports/staff-identity-lifecycle-repository.ts",
+    "services/integration/src/ports/workspace-access-audit-repository.ts",
+    "services/integration/src/routes/iam-production-chain.postgres.test.ts",
+    "services/integration/src/routes/iam-production-chain.test.ts",
+    "services/integration/src/routes/iam-scope-isolation.test.ts",
+    "services/integration/src/routes/staff-identity.test.ts",
+    "services/integration/src/routes/staff-identity.ts",
+    "services/integration/src/testing/iam-scope-chain-fixture.ts",
+    "services/integration/tsconfig.iam-scope-tests.json"
+  ],
+  "git_blob_hashes": [
+    {
+      "path": ".agents/work-items/ACI-0284.json",
+      "sha256": "ce894f5d51299b1e4c07c3615154b0b228d37a803fe6be5c5e037d6af28c2296"
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0284.json",
+      "sha256": "728f333edb1a49193c35a87e04dcf0d6b5c5e1254a50614bbb41f7c1c7bec615"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-IAM-SCOPE/self-test.json",
+      "sha256": "1532c4065a5a628621adde3d5066887d659691d49ef8988b393631531e97f9fb"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/collect-preflight.mjs",
+      "sha256": "f988abd047b3fd406fd7782551dfa9f81733ef2520887932567133b472ec2ad6"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/finalize-report.py",
+      "sha256": "86db7c34e0e5e840f7f653e423b3c5f5c578cf640cf587d67f302184fdffd503"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/preflight-results.json",
+      "sha256": "81edc98aea8cf7de98987a960738745885aa923fc10796cc7a848ad0c761dfc1"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/report-verification.json",
+      "sha256": "1533a4e9dab9c3c7fe606856d854a13722bfb433de24e56270d99e334a7bc4fa"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot-manifest.json",
+      "sha256": "dbe6c108a0290099efc5a3e5cff01f24fa3bf620ad5b4041a31fd3c21fb6e579"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/.agents/work-items/ACI-0284.json",
+      "sha256": "4deab655f4eb5a4867eb043057cd847b78a74294dd80ced82b5a6411c50e450c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/.agents/work-items/agent-outputs/ACI-0284.json",
+      "sha256": "84d58e3cc6c4e53a3c12d1f228b20edc3667a98507957193d90e3d99a60290f6"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/.agents/work-items/evidence/ACI-0284-IAM-SCOPE/self-test.json",
+      "sha256": "1532c4065a5a628621adde3d5066887d659691d49ef8988b393631531e97f9fb"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/.agents/work-items/handoffs/ACI-0284.md",
+      "sha256": "523366723fdf6475834954c055bab514754c624bef85e8775ed1022f3ef2bfed"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/.agents/work-items/task-requests/ACI-0284.json",
+      "sha256": "32f68c17c68f492972f92fd1b42331e03eb33d2e8c9335012660c2fa39133953"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/AGENTS.md",
+      "sha256": "faf93e086231010e7f0e10128c53258fab614255414ae795eee3494e1567ab16"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/docs/05-INTEGRATION-CONTRACT.md",
+      "sha256": "3c4b12fa53d5eb5c291169e141fb3ea1bbf3d94a9d19808bcc6813b0d40abb24"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/docs/09-RBAC-PERMISSIONS.md",
+      "sha256": "1254d5518797765e051258ef5f3df1fe890feaa367c123fae9d10efadbefde81"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/docs/10-AUDIT-SPEC.md",
+      "sha256": "db0cf6eb6381c95c12a2dbefa2c2ec62267e000d6f7bf688a6f3b54ace55b349"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/docs/16-TEST-STRATEGY.md",
+      "sha256": "3dc1da9cefa53ad0fabdcba2697b52331aba6155a70226b8fb5881a6e071ebdb"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/docs/README.md",
+      "sha256": "ee5e19a881157a85f9326d80376e77927c056daab15fa871decfcc82baf21d16"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+      "sha256": "34e46d5dd7cb0193209ccf78155a59066b4bc72c4b0f75c4504d4a821a4c7318"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md",
+      "sha256": "09a8dcb1aab84e48ecec35233b412cc88455e132ffed9cbfee76b9803ed72604"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/infra/operations/pre-pilot-gates/verify-iam-scope-e2e.mjs",
+      "sha256": "cc131c5404c2a8b21495b062b08d4b180d3f3a861d35fc0947968e48183d4bc3"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/package.json",
+      "sha256": "0a466b17b6d672fbeab14ccccc2c27ae3da552af5ec7d9b98dee5e2845c19897"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/services/integration/package.json",
+      "sha256": "04f7cd3cd807d0d1b0cb8ad69de340ac3eb06110a5709bddc80b5ae72fc83fe5"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/services/integration/src/adapters/construction/identity-domain-principal-resolver.ts",
+      "sha256": "29f23e666ceeb62b1d462c7a93649ca06884255c05a563b72a46bbc12c63cfcd"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/services/integration/src/adapters/construction/staff-identity-policy-principal-resolver.ts",
+      "sha256": "9b197af2c26b593097df96b6e630f8b7d8df0bc185c22d649e06fefdceece23d"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/services/integration/src/app.ts",
+      "sha256": "318b2faad7acbc3ec13bc67220bdadc36e5fe0784346dc756923f633b8610c9a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/services/integration/src/database/staff-identity-lifecycle-repository.ts",
+      "sha256": "29a6ffd54227515393b5a97c11663b367eb962296444edff820d6526c2b637c3"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/services/integration/src/domain/authorization-workspace-shell.ts",
+      "sha256": "702858d746a9147835d225bbb0c9489005b9ac93706bbdb06934268d0eaaf5a8"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/services/integration/src/domain/staff-identity-lifecycle.ts",
+      "sha256": "60983655591b3522cfb40c52e83d2534a8b169a8c1182adfd4199de0529b714e"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/services/integration/src/ports/staff-identity-lifecycle-repository.ts",
+      "sha256": "7327436108b3468474d91ebe874eeb8440bee4f686e46b228c99a02c3eefbd0e"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/services/integration/src/routes/iam-scope-isolation.test.ts",
+      "sha256": "8784ba01605ee00668bf3ffabd37ae46fc8e03183677aa205246905845a78d6f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/services/integration/src/routes/staff-identity.ts",
+      "sha256": "d195dfd8683314dc7f3b5aa5c9d06dfb0f3c079bcc470b1d7385f07a50b92d25"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/services/integration/src/server.ts",
+      "sha256": "7de5e577ec20694f2e8e114b753a0d73747f34daf044cd2f9453bfe7bc40d02c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-VR-028401/snapshot/services/integration/tsconfig.json",
+      "sha256": "ab928b07c79edc8b8a29b1aa7e540dc2845cf9b20b6b2f98af8c397b7ab8908a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/check-governance.log",
+      "sha256": "77c1018139079b0fa49bc78ef251832c4fcb3e5c906147ddd768dab7376318a1"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/check-handoffs.log",
+      "sha256": "992a4427112e9d18f74bf7eaca8db8284beb61d3e3dfaed214ef8bcbca30dec0"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/check-results.json",
+      "sha256": "9f54e92e0f310da1fa4d4ae081fd5c5d3543f114a0214a8cc6ea88aba6d9f5fb"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/check-sensitive-logs.log",
+      "sha256": "7c57e67fce3104fa951d86fe6766cbe90b0cb05e2438593c4e90ce0e0bc7143c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/check-work-items.log",
+      "sha256": "59be8ddd6ec923355232ac93eb3f9a2742e820ac0f7d0f192e6aba988dc60b2a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/contract-summary.json",
+      "sha256": "12c289f2ab187283236ff22c6e5eba9d76374aefd8700927d06d7182fc7d68ac"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/contract-vitest.json",
+      "sha256": "3153df978fd926436a60e7fed2997aa607094db954e6fe5f47d58eb18768fb16"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/failing-suite-rerun.log",
+      "sha256": "4c88af876b711be9c7d9a5b66242465dbef4bbbd57e1d6e172cff11574c52ce6"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/finalize-delivery.py",
+      "sha256": "6be772d9be77d656d02f5d0da3b7e804f7ee5a90b8016ee0088398543aa7ccba"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/full-default-concurrency-failure.json",
+      "sha256": "c1043c21798761c1a6939698a0cf2a404757dc77b51a2999b767f053f2dc1e37"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/full-final-vitest.json",
+      "sha256": "a3506a71ca1814611af866fa8e9d4711b26625869ea2f8f9d4efa00b1786985d"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/full-final.log",
+      "sha256": "79fb58c04926ae946838805326579c8de3366738e023d0224fa28e332d4d40b5"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/full-vitest.json",
+      "sha256": "c1043c21798761c1a6939698a0cf2a404757dc77b51a2999b767f053f2dc1e37"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/git-diff-check.log",
+      "sha256": "90df302c870a552b08f0b365bbbb20af88c71f8dcfde3cc9d75c1e681540c0bc"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/governance-results.json",
+      "sha256": "12b05df665845478f323dc48646301bb9208ced4f7a6e965962503688f4d4897"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/iam-contract.log",
+      "sha256": "c6cee9fbd78cebfc888296cda1ef524719a27f4e419987986f9f2ffd4672613c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/iam-test-types.log",
+      "sha256": "c7b1b55cfb422d300d597f8224b246dc81306aa68e446efe3b831efb314b01c4"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/implementation-matrix.md",
+      "sha256": "e81619aac8a34eb3f55d2a732ba1543dfa98a91d88eba88d99cb28b76362fdba"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/integration-build.log",
+      "sha256": "bb39318e0ac56a80c99ec31498e4f27f1dfa8e16785ea154e84fb97c77e10d71"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/integration-full.log",
+      "sha256": "a0a903b960b3b2b9be0a007e246dee9ff959292e90ad417edc898341f7978a0c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/latest-handoff.md",
+      "sha256": "2ab22df6c275868f29b58f5fa973326e9c8eddd41f312bfe2667bebeab6638d6"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/postgres-not-run.log",
+      "sha256": "6bf6fef6eceb1d1567481a1ca23c3ce517424b90c9dafc2fa2903d247d909038"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/prepare-delivery.py",
+      "sha256": "1253223bd85cbb62c172bebc9825b9a3d404d8e6a8655167cd4a07d20efbd121"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/root-cause-plan.md",
+      "sha256": "db5784abf40364742484077955e7dffa02c05d9d67dee02139459ef2fecfd3d6"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/schema-reference-check.json",
+      "sha256": "213af0adb2abc1a135adea45b464386ffb0338570730f6eba09c260f010b1cb0"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/slice-eslint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/slice-prettier.log",
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/verify-candidate.py",
+      "sha256": "4094e81674098b57eab23ca8e1d50363237d29b998a15d2fc2b762b439896c9a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0284-repair/workspace-types.log",
+      "sha256": "4e85821492fc7dbcd147fe46e5712f1b1dd0542ac0158af7a763eb4ec8b6a043"
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0284.md",
+      "sha256": "4b2a592fb9fa4c519d644d2a1845679c8d484cd2f0819f8190e67b11c8dacf3c"
+    },
+    {
+      "path": ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+      "sha256": "604ca98362bf52ab0eb1a43457ee78b763a8cdb3a40ccaedceb64c67ec51f81d"
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0284.json",
+      "sha256": "120b06a940e81aa89ae8129812ac796d599cd1b47762ed5b5330ff093a99e119"
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0284-VR-028401.json",
+      "sha256": "2baeee54823f06df68f81d110e45897db3711b66268c9f9acdd93b5568fe1456"
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0284-VR-028401.md",
+      "sha256": "156dc65b251f4d0f33970705a4dc978e7f32f02941719c8d9bf93d0ed2b106af"
+    },
+    {
+      "path": ".gitattributes",
+      "sha256": "fc97318c16ab50e40088a7d9128d43790eebea7c4310c4fe1877d3875cec15db"
+    },
+    {
+      "path": "AI-HANDOFF.md",
+      "sha256": "d2a9a71cf3b2aa49cd5295c075200485824b2ed30e5734765611c6323ca55c2d"
+    },
+    {
+      "path": "AI-ONDUTY.md",
+      "sha256": "601cb2cf2d0c7af29966e07d602cc4d12a2e550f9f93bace92984171e0f2db26"
+    },
+    {
+      "path": "docs/05-INTEGRATION-CONTRACT.md",
+      "sha256": "d7660a3116a868e3b7c40cb5ddaf61e42f91727998524e70798c932186ba894f"
+    },
+    {
+      "path": "docs/09-RBAC-PERMISSIONS.md",
+      "sha256": "dfbb58d9053d2c9e37ce0e34c6797920752d68dca8b3486210c3fc853328ffe8"
+    },
+    {
+      "path": "docs/10-AUDIT-SPEC.md",
+      "sha256": "201c8895ba30b8aa38ae56f9f6f3af05122d93d35cc312fc1a2c6a9a1eece69d"
+    },
+    {
+      "path": "docs/16-TEST-STRATEGY.md",
+      "sha256": "616b80fb3de5dffda29fce977d1459a67f0a18cfb6e033ddd99e7b7f8a9573f3"
+    },
+    {
+      "path": "infra/operations/pre-pilot-gates/verify-iam-scope-e2e.mjs",
+      "sha256": "97cd49eab1d95889849d149e4b406534b9ea591ae4552ab38c4712719d1730e8"
+    },
+    {
+      "path": "package.json",
+      "sha256": "93834cfbfcc2dfe644ec8ad969e0c0e1be65fc19b7194adb450697455074d02d"
+    },
+    {
+      "path": "services/integration/src/database/staff-identity-lifecycle-repository.ts",
+      "sha256": "34aee99aa7e1023d555d17bb6b7d9eb08708d4ff6abeca3151ef71f30f4c878f"
+    },
+    {
+      "path": "services/integration/src/domain/authorization-actions.ts",
+      "sha256": "ac8b17ce29b2f7c6a643be249b4bc30603e417bae7b10a5eb8a36fb091f54e5a"
+    },
+    {
+      "path": "services/integration/src/domain/authorization.test.ts",
+      "sha256": "0597cdfeee568830b46bba7db6204aeac7311b0469e2b2810304e3fb64d82206"
+    },
+    {
+      "path": "services/integration/src/ports/staff-identity-lifecycle-repository.ts",
+      "sha256": "dc007ff195e504d59676f40db5231d3cc17b5eec2d5155c9f679d7208073d410"
+    },
+    {
+      "path": "services/integration/src/ports/workspace-access-audit-repository.ts",
+      "sha256": "2854c8099fb78501162142ef64ea3236532a97500346c5a53842089e6f06dd86"
+    },
+    {
+      "path": "services/integration/src/routes/iam-production-chain.postgres.test.ts",
+      "sha256": "0f4e5e939cc38a6bf8f65e784b7c1147e80032889c131f3578e748f12947dadb"
+    },
+    {
+      "path": "services/integration/src/routes/iam-production-chain.test.ts",
+      "sha256": "db8c59217d4881c586d1b46c754889e93136b294ff95ec87a6d7e2db8b36711d"
+    },
+    {
+      "path": "services/integration/src/routes/iam-scope-isolation.test.ts",
+      "sha256": "bf988dc84edb9ce16298b4ef2d1b28d291e98bfbbed899890a2f93a8c5f04d28"
+    },
+    {
+      "path": "services/integration/src/routes/staff-identity.test.ts",
+      "sha256": "7563affeed72484bbaf8d5a7ac047b8250ed716f3f1a2baf4ffb86351dbc6b53"
+    },
+    {
+      "path": "services/integration/src/routes/staff-identity.ts",
+      "sha256": "d6a7a72c39f068b4e29740e8961fbd3910ddd89ff0c41c4d6bd1771e16b2b195"
+    },
+    {
+      "path": "services/integration/src/testing/iam-scope-chain-fixture.ts",
+      "sha256": "efad9f9917015cd53947195b5fc312df04d9926baf99402584d51527b6e64850"
+    },
+    {
+      "path": "services/integration/tsconfig.iam-scope-tests.json",
+      "sha256": "94734bc02d952891a85d029ef8eea74d6aa899ed341c34aaa9a145b4846e3101"
+    }
+  ],
+  "self_check": "All 91 paths match Git blobs; strict schemas/current refs/original snapshots verified",
+  "independent_review": "PENDING_FROM_NON_IMPLEMENTER",
+  "not_run": [
+    "real PostgreSQL",
+    "external OIDC",
+    "browser E2E"
+  ],
+  "go_live": "WITHHELD",
+  "integrity_sha256": "755adda77f079c6d5c6607bd6d9d927b364fdb3de75d8f2f52fd29594a65d626"
+}

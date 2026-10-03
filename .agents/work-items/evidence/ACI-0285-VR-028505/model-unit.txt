@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: G1_02_C_SCOPE_CONTRACT exports valid gate metadata
+ok 1 - G1_02_C_SCOPE_CONTRACT exports valid gate metadata
+  ---
+  duration_ms: 1.4126
+  ...
+# Subtest: computeSha256 correctly calculates SHA-256 digests
+ok 2 - computeSha256 correctly calculates SHA-256 digests
+  ---
+  duration_ms: 0.3365
+  ...
+# Subtest: evaluateClinCoreRequest enforces fail-closed on audit failure
+ok 3 - evaluateClinCoreRequest enforces fail-closed on audit failure
+  ---
+  duration_ms: 0.3214
+  ...
+# Subtest: evaluateClinCoreRequest denies cross-tenant access
+ok 4 - evaluateClinCoreRequest denies cross-tenant access
+  ---
+  duration_ms: 0.0888
+  ...
+# Subtest: evaluateClinCoreRequest requires human confirmation on search candidates
+ok 5 - evaluateClinCoreRequest requires human confirmation on search candidates
+  ---
+  duration_ms: 0.2137
+  ...
+# Subtest: CLI requires explicit arguments or --self-test
+ok 6 - CLI requires explicit arguments or --self-test
+  ---
+  duration_ms: 95.1362
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 164.4751

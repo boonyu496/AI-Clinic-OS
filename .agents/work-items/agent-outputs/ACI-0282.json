@@ -1,0 +1,51 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0282b001-2026-4282-b282-000000000001",
+  "work_item_id": "ACI-0282",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "requirements-governance",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0282a001-2026-4282-a282-000000000002",
+  "causation_id": "0282a001-2026-4282-a282-000000000001",
+  "risk_level": "MODERATE",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "完成 REL-01 / G1-00 任务：依据《发布范围闭环账本》57 项分母与 ADR-039，正式编制最终生产系统 G1 阶段可领取工单队列（Markdown + JSON 双格式）与端到端 DAG 依赖图；将 5 大工作流分组细化拆分为 18 个 2～5 天垂直子工单，明确标出第一批前置已就绪子项（G1-01-A、G1-01-C、G1-05-A），保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。",
+  "changed_paths": [
+    ".agents/work-items/ACI-0282.json",
+    ".agents/work-items/agent-outputs/ACI-0282.json",
+    ".agents/work-items/approvals/ACI-0282-owner-final-acceptance.json",
+    ".agents/work-items/handoffs/ACI-0282.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/task-requests/ACI-0282.json",
+    ".agents/work-items/validation-reports/ACI-0282-VR-028201.json",
+    ".agents/work-items/validation-reports/ACI-0282-VR-028201.md",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md"
+  ],
+  "artifacts": [
+    {
+      "kind": "document",
+      "uri": "repo://docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+      "integrity_sha256": "d86d8a2ed3c7241370f206892f2a51b71a8520b2c7b82fa09a6736cf769472ae",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "document",
+      "uri": "repo://docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+      "integrity_sha256": "81299864ebc0f13aab44ee8928887ac5721d268bf9218fa6cc8feac052df856c",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "integrity_sha256": "9e43ea77792dcaeabf68c05f91f2564873549b7e2c01d995a4e6aa240a16a50b"
+}

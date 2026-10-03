@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-027817",
+  "work_item_id": "ACI-0278",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "41b93f2d94151e46d5cba5f312e54d40469480aa",
+  "parent_commit": "fa1e57eccb35460cc4a80957d31dcf9f9ab136be",
+  "commands": [
+    "Isolated worktree at 41b93f2; git rev-parse HEAD and parent; git status --porcelain=v1; git diff --check parent..HEAD",
+    "Recompute 12 receipt SHA-256 values against manifest.json",
+    "node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs --self-test",
+    "node infra/operations/dual-host-integration/verify-dual-host-integration-reconciliation.mjs --verify-raw-receipts",
+    "node .agents/scripts/check-governance.mjs; check-work-items; check-handoffs; check-sensitive-logs on the isolated HEAD",
+    "Read-only SSH psql on clinical Medplum and Integration Postgres",
+    "Read-only SSH ERPNext mariadb, docker inspect, and four /app/dist sha256sum values"
+  ],
+  "results": [
+    {
+      "command": "Exact HEAD, clean detached worktree, diff check",
+      "status": "PASS",
+      "detail": "HEAD 41b93f2, parent fa1e57ec, porcelain empty, diff --check clean. Section 8 narrative is uncommitted and was not treated as the candidate."
+    },
+    {
+      "command": "Receipt hashes and offline verifier",
+      "status": "PASS",
+      "detail": "12/12 manifest hashes match. Self-test 39 negative and 3 positive probes PASS. Raw receipts SYNTHETIC_RAW_RECEIPTS_CONSISTENT with sourceVerification=UNVERIFIED and GO_LIVE_WITHHELD."
+    },
+    {
+      "command": "Governance scripts on isolated HEAD",
+      "status": "PASS",
+      "detail": "check-governance, check-work-items, check-handoffs (152), and check-sensitive-logs pass."
+    },
+    {
+      "command": "Read-only live row reconciliation",
+      "status": "PASS",
+      "detail": "Medplum versionIds and terminal statuses, Integration posting rows, 10 audit events, ERP invoice/payment/stock entry, bin 52, batch 52, and final row counts 26/23/15 match the committed receipts."
+    },
+    {
+      "command": "Running image provenance",
+      "status": "PARTIAL",
+      "detail": "Image digests, tags, start time, and four manifest compiled hashes match. ports copies differ. docker diff reports 999 /app/dist lines. sourceVerification remains UNVERIFIED."
+    }
+  ],
+  "coverage": [
+    "Committed ACI-0278 raw receipts versus read-only Medplum, Integration Postgres, and ERPNext rows",
+    "Final watermark row counts and zero negative stock for SYN-PARACETAMOL",
+    "Declared integration and ERP image identity plus four compiled file hashes",
+    "Section 13.1-03 remains WITHHELD and is not REAL_INTEGRATION_VERIFIED"
+  ],
+  "unverified_items": [
+    "Writable /app/dist provenance outside the four attested files",
+    "Live re-execution of idempotency replays and failure probes",
+    "Re-observation of the pre-run baseline quantity 53",
+    "Human acceptance of VR-027817 by project_owner@ai-clinic-os",
+    "Fresh proof of the public 80/443 DROP beyond host listener inspection"
+  ],
+  "conclusion": "CONDITIONAL_PASS",
+  "scope_limit": "Live synthetic-chain rows match committed receipts. Running overlay provenance remains UNVERIFIED. This review does not replace VR-027815 or AP-027801, does not mark Section 13.1-03 REAL_INTEGRATION_VERIFIED, and does not lift GO_LIVE_WITHHELD.",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0278-VR-027817.md",
+      "integrity_sha256": "47fae649e73aeccad31ec2d1a8b14f2f17b94d1376c3a9139a1a039b1bfe94bb"
+    }
+  ],
+  "integrity_sha256": "211911accc8e6ab07c817374fedba83c72d4af7b784f3e31052ce12fc6e3c733"
+}

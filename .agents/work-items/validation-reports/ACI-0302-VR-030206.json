@@ -1,0 +1,94 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-030206",
+  "work_item_id": "ACI-0302",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "0c0509e7f7339ab2e8a213aa0c9a1d78889a3aae",
+  "commands": [
+    "git rev-parse HEAD; git log -1 --pretty=format:%P; git diff --check Parent..HEAD",
+    "node .agents/scripts/check-governance.mjs; node .agents/scripts/check-work-items.mjs; node .agents/scripts/check-handoffs.mjs; node .agents/scripts/check-sensitive-logs.mjs",
+    "node --test output/playwright/dimension1-success.test.cjs; node --check output/playwright/simulate-patient-liu-jun.cjs",
+    "Review of .agents/work-items/evidence/ACI-0302/dimension1-rerun-20261002.json receipt and fail-closed behavior"
+  ],
+  "results": [
+    {
+      "command": "git rev-parse HEAD and parent diff check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030206.md",
+        "integrity_sha256": "4c4b42b3eee354f86d1969dd4e9723b08d1ebf60ba10414ecd63c00e48a87e8f"
+      }
+    },
+    {
+      "command": "Governance four checks (check-governance, check-work-items, check-handoffs tasks=164, check-sensitive-logs)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030206.md",
+        "integrity_sha256": "4c4b42b3eee354f86d1969dd4e9723b08d1ebf60ba10414ecd63c00e48a87e8f"
+      }
+    },
+    {
+      "command": "Dimension 1 success predicates unit test (8/8) and script syntax check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030206.md",
+        "integrity_sha256": "4c4b42b3eee354f86d1969dd4e9723b08d1ebf60ba10414ecd63c00e48a87e8f"
+      }
+    },
+    {
+      "command": "Dimension 1 cloud test walkthrough execution with fail-closed on warning tone",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030206.md",
+        "integrity_sha256": "4c4b42b3eee354f86d1969dd4e9723b08d1ebf60ba10414ecd63c00e48a87e8f"
+      }
+    },
+    {
+      "command": "Dimension 3 host listener inspection (listeners on 0.0.0.0:80/443 and [::]:80/443)",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030206.md",
+        "integrity_sha256": "4c4b42b3eee354f86d1969dd4e9723b08d1ebf60ba10414ecd63c00e48a87e8f"
+      }
+    },
+    {
+      "command": "Section 4 rehearsal dimensions 2, 4, 5 live stack execution",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030206.md",
+        "integrity_sha256": "4c4b42b3eee354f86d1969dd4e9723b08d1ebf60ba10414ecd63c00e48a87e8f"
+      }
+    }
+  ],
+  "coverage": [
+    "Confirmed: Ambiguous patient match guard works correctly on 4 candidates sharing name and birth date.",
+    "Confirmed: Script stopped at safety evaluation warning tone, refusing to sign or dispense (fail-closed).",
+    "Confirmed: ss -lnt showed listeners on 0.0.0.0:80/443 and [::]:80/443 on synthetic clinical host.",
+    "Confirmed: Governance four checks and dimension 1 predicate tests 100% pass.",
+    "Confirmed: Section 4 rehearsal dimensions 2, 4, 5 remain NOT_RUN; GO_LIVE_WITHHELD in force."
+  ],
+  "unverified_items": [
+    "Dimension 1 walkthrough did not complete (stopped at safety check warning tone).",
+    "Dimension 3 listener check failed against single-port loopback requirement.",
+    "Section 4 dimensions 2, 4, 5 remain NOT_RUN.",
+    "GO_LIVE_WITHHELD and GL-OBS-5DAY remain strictly active; no production traffic or release authorization granted.",
+    "Sections 13.1 and 13.2 human signatures are forbidden and unexecuted."
+  ],
+  "conclusion": "BLOCKED",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030206.md",
+      "integrity_sha256": "4c4b42b3eee354f86d1969dd4e9723b08d1ebf60ba10414ecd63c00e48a87e8f"
+    }
+  ],
+  "integrity_sha256": "df68a4c1631a126174747d27a365b394033331fd6044e9acde0d827ee931ff9a"
+}

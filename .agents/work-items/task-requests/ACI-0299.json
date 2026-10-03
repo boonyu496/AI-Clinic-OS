@@ -1,0 +1,84 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0299a001-2026-4299-a299-000000000001",
+  "work_item_id": "ACI-0299",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "agent-runtime-assurance",
+  "correlation_id": "0299a001-2026-4299-a299-000000000002",
+  "causation_id": "0299a001-2026-4299-a299-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 policy ruling authorizing full system G1 work items"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner policy ruling authorizing G1 full system rehearsal work items"
+    },
+    {
+      "kind": "approval",
+      "uri": "repo://.agents/work-items/approvals/ACI-0298-owner-final-acceptance.json",
+      "integrity_sha256": "6ecbcf5f9749edf0e3c1032ec00fb8ed6d1b24f666c5c0fedc3e2117227c2cba",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner final acceptance of G1-02-B SCRIBE-H5-01"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0299-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review"
+        ]
+      }
+    ]
+  },
+  "assigned_agent": {
+    "agent_id": "agent-runtime-assurance",
+    "display_name": "Agent Runtime Assurance"
+  },
+  "implementation_agent": {
+    "agent_id": "antigravity@host",
+    "display_name": "Antigravity on Host"
+  },
+  "task_description": {
+    "summary": "实施 G1-05-A（A11Y-UX-01）：A11Y 三档字体服务端同步、320px/200% 视口无水平死锁与触控目标。完成登录页（StaffAuthShell）无障碍字号入口挂载与访客本地持久化，修复双视窗与伴随卡片在小屏/高缩放下写死宽度的水平死锁，保障四大核心临床操作按钮常驻可见与 44px 触控热区，提供自动化单测套件验证，覆盖账本条目 SCOPE-A11Y-01 与 SCOPE-A11Y-02。",
+    "target_release": "v0.2.0-alpha",
+    "priority": "P0",
+    "prerequisites": [
+      "G0 政策与范围闭环已验收"
+    ],
+    "deliverables": [
+      "apps/doctor-web/src/auth/StaffAuthShell.tsx 挂载 FontScaleControl",
+      "apps/doctor-web/src/styles.css 修复双视窗与伴随卡片小屏/高缩放响应式断点与溢出修复",
+      "apps/doctor-web/src/auth/StaffAuthShell.test.tsx 增加未登录字号调节测试",
+      "apps/doctor-web/src/a11y-layout.test.tsx 增加 320px / 200% 视口双视窗折叠与四大核心按钮可达性断言"
+    ]
+  },
+  "integrity_sha256": "ad9bd8ac3efd1866ba2f8a62374e22994fab596b3a046b144d5f79626a504711"
+}

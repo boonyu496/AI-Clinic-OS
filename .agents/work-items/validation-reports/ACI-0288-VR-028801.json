@@ -1,0 +1,87 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-028801",
+  "work_item_id": "ACI-0288",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "BYTE_FROZEN_PREFLIGHT_NOT_EXACT_SHA; shared HEAD=0dd782097a38d1666792467d74adea9c8f6a63fb; Candidate/Parent/changed_paths absent",
+  "commands": [
+    "git ls-tree HEAD and raw-byte frozen input manifest",
+    "vitest proposer and route tests",
+    "static contract matrix KP-00 to KP-06",
+    "exact Candidate/Parent detached checkout and external clinical runtime"
+  ],
+  "results": [
+    {
+      "command": "git ls-tree HEAD and raw-byte frozen input manifest",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0288-VR-028801/input-integrity.json",
+        "integrity_sha256": "c1770634597daf65314bea18faab0b0f8d6274b7d37ad44dc5c830272d197c70"
+      }
+    },
+    {
+      "command": "vitest proposer and route tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0288-VR-028801/original-tests.log",
+        "integrity_sha256": "8ad3ca0ec5283fb2671fb22e5ac6be12e9208956d1719650cc65b5460d6b3143"
+      }
+    },
+    {
+      "command": "static contract matrix KP-00 to KP-06",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0288-VR-028801/input-integrity.json",
+        "integrity_sha256": "c1770634597daf65314bea18faab0b0f8d6274b7d37ad44dc5c830272d197c70"
+      }
+    },
+    {
+      "command": "exact Candidate/Parent detached checkout and external clinical runtime",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0288-VR-028801/submitted-inputs.zip",
+        "integrity_sha256": "f1bf18ccbb6b3328eaad1f13735a0d31aaf333df6542196c467f7df706188141"
+      }
+    }
+  ],
+  "coverage": [
+    "KP-00 FAIL R1-F01 absent exact candidate",
+    "KP-01 FAIL R1-F02 free text identity mistaken for indication",
+    "KP-02 FAIL R1-F03 TCM clinical indication data absent",
+    "KP-03 FAIL R1-F04 untrusted retrieval states and sources may enter proposals",
+    "KP-04 FAIL R1-F05 catalog binding lacks scope and product identity",
+    "KP-05 partial PASS default constructor references new proposer class",
+    "KP-06 partial PASS 42 original mocked tests; external boundaries unverified"
+  ],
+  "unverified_items": [
+    "real PostgreSQL structured instruction and retrieval linkage",
+    "real Medplum/Dex identity and browser E2E",
+    "production image inspection",
+    "physician approval of TCM/formula content"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0288-VR-028801/input-integrity.json",
+      "integrity_sha256": "c1770634597daf65314bea18faab0b0f8d6274b7d37ad44dc5c830272d197c70"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0288-VR-028801/submitted-inputs.zip",
+      "integrity_sha256": "f1bf18ccbb6b3328eaad1f13735a0d31aaf333df6542196c467f7df706188141"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0288-VR-028801/original-tests.log",
+      "integrity_sha256": "8ad3ca0ec5283fb2671fb22e5ac6be12e9208956d1719650cc65b5460d6b3143"
+    }
+  ],
+  "integrity_sha256": "bf03ed41b4fee26ed1a8e13ad8a18940ac52912415b2498be2c9cec8b92d4249"
+}

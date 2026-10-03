@@ -1,0 +1,8 @@
+=== Prettier Check ===
+$ npx prettier --check docs/05-INTEGRATION-CONTRACT.md infra/operations/pre-pilot-gates/verify-clin-dx-e2e.mjs services/integration/src/database/clinical-record-audit-repository.test.ts services/integration/src/database/clinical-record-audit-repository.ts services/integration/src/ports/clinical-record-audit-repository.ts services/integration/src/routes/aci-0286-r2-repro.test.ts services/integration/src/routes/clinical-notes.test.ts services/integration/src/routes/clinical-notes.ts
+Checking formatting...
+All matched files use Prettier code style!
+
+=== ESLint Check ===
+$ npx eslint docs/05-INTEGRATION-CONTRACT.md infra/operations/pre-pilot-gates/verify-clin-dx-e2e.mjs services/integration/src/database/clinical-record-audit-repository.test.ts services/integration/src/database/clinical-record-audit-repository.ts services/integration/src/ports/clinical-record-audit-repository.ts services/integration/src/routes/aci-0286-r2-repro.test.ts services/integration/src/routes/clinical-notes.test.ts services/integration/src/routes/clinical-notes.ts
+0 errors, 1 warning (md file ignored)

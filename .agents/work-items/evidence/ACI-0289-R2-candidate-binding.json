@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0289",
+  "candidate_sha": "3f9ea4d4b2fd53b2bd022dbb23f2cc8ffce6067e",
+  "parent_sha": "ab8f2bfac3bdd985206df10c121622cb6733db4a",
+  "baseline_sha": "0dd782097a38d1666792467d74adea9c8f6a63fb",
+  "tree_sha": "1bf5d4a915b483251d56ecda5521083b503fabfd",
+  "changed_paths": [
+    ".agents/work-items/ACI-0289.json",
+    ".agents/work-items/agent-outputs/ACI-0289-R2.json",
+    ".agents/work-items/evidence/ACI-0289-R2-repair-selftest.md",
+    ".agents/work-items/evidence/ACI-0289-VR-028902/.gitattributes",
+    ".agents/work-items/evidence/ACI-0289-VR-028902/candidate-integrity.json",
+    ".agents/work-items/evidence/ACI-0289-VR-028902/eslint.log",
+    ".agents/work-items/evidence/ACI-0289-VR-028902/governance-agent.log",
+    ".agents/work-items/evidence/ACI-0289-VR-028902/governance-handoffs.log",
+    ".agents/work-items/evidence/ACI-0289-VR-028902/governance-sensitive-logs.log",
+    ".agents/work-items/evidence/ACI-0289-VR-028902/governance-work-items.log",
+    ".agents/work-items/evidence/ACI-0289-VR-028902/integration-tests.log",
+    ".agents/work-items/evidence/ACI-0289-VR-028902/nested-bypass-probe.json",
+    ".agents/work-items/evidence/ACI-0289-VR-028902/package-tests.log",
+    ".agents/work-items/evidence/ACI-0289-VR-028902/prettier.log",
+    ".agents/work-items/evidence/ACI-0289-VR-028902/typecheck.log",
+    ".agents/work-items/validation-reports/.gitattributes",
+    ".agents/work-items/validation-reports/ACI-0289-VR-028902.json",
+    ".agents/work-items/validation-reports/ACI-0289-VR-028902.md"
+  ],
+  "cumulative_changed_paths": [
+    ".agents/work-items/ACI-0289.json",
+    ".agents/work-items/agent-outputs/ACI-0289-R1.json",
+    ".agents/work-items/agent-outputs/ACI-0289-R2.json",
+    ".agents/work-items/evidence/ACI-0289-R2-repair-selftest.md",
+    ".agents/work-items/evidence/ACI-0289-VR-028901/.gitattributes",
+    ".agents/work-items/evidence/ACI-0289-VR-028901/candidate-integrity.txt",
+    ".agents/work-items/evidence/ACI-0289-VR-028901/eslint.log",
+    ".agents/work-items/evidence/ACI-0289-VR-028901/governance-shared.log",
+    ".agents/work-items/evidence/ACI-0289-VR-028901/integration-tests.log",
+    ".agents/work-items/evidence/ACI-0289-VR-028901/original-preflight.txt",
+    ".agents/work-items/evidence/ACI-0289-VR-028901/package-tests.log",
+    ".agents/work-items/evidence/ACI-0289-VR-028901/prettier.log",
+    ".agents/work-items/evidence/ACI-0289-VR-028901/typecheck.log",
+    ".agents/work-items/evidence/ACI-0289-VR-028902/.gitattributes",
+    ".agents/work-items/evidence/ACI-0289-VR-028902/candidate-integrity.json",
+    ".agents/work-items/evidence/ACI-0289-VR-028902/eslint.log",
+    ".agents/work-items/evidence/ACI-0289-VR-028902/governance-agent.log",
+    ".agents/work-items/evidence/ACI-0289-VR-028902/governance-handoffs.log",
+    ".agents/work-items/evidence/ACI-0289-VR-028902/governance-sensitive-logs.log",
+    ".agents/work-items/evidence/ACI-0289-VR-028902/governance-work-items.log",
+    ".agents/work-items/evidence/ACI-0289-VR-028902/integration-tests.log",
+    ".agents/work-items/evidence/ACI-0289-VR-028902/nested-bypass-probe.json",
+    ".agents/work-items/evidence/ACI-0289-VR-028902/package-tests.log",
+    ".agents/work-items/evidence/ACI-0289-VR-028902/prettier.log",
+    ".agents/work-items/evidence/ACI-0289-VR-028902/typecheck.log",
+    ".agents/work-items/handoffs/ACI-0289.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/task-requests/ACI-0289.json",
+    ".agents/work-items/validation-reports/.gitattributes",
+    ".agents/work-items/validation-reports/ACI-0289-VR-028901.json",
+    ".agents/work-items/validation-reports/ACI-0289-VR-028901.md",
+    ".agents/work-items/validation-reports/ACI-0289-VR-028902.json",
+    ".agents/work-items/validation-reports/ACI-0289-VR-028902.md",
+    "packages/prescription-safety/package.json",
+    "packages/prescription-safety/src/index.ts",
+    "packages/prescription-safety/src/rule-pack-registry.ts",
+    "packages/prescription-safety/src/three-category-governance.test.ts",
+    "packages/prescription-safety/src/three-category-governance.ts",
+    "packages/prescription-safety/src/types.ts",
+    "packages/prescription-safety/src/zero-bypass-safety.test.ts",
+    "packages/prescription-safety/src/zero-bypass-safety.ts",
+    "packages/prescription-safety/tsconfig.json",
+    "pnpm-lock.yaml",
+    "services/integration/src/domain/clinical-safety-regression.suite.test.ts",
+    "services/integration/src/domain/prescription-safety.ts",
+    "services/integration/src/routes/prescription-safety.test.ts"
+  ],
+  "objects": [
+    {
+      "path": ".agents/work-items/ACI-0289.json",
+      "git_blob": "68268a255a416ba7367590ae6fd6baaf12256d5a",
+      "raw_sha256": "be5e113e900376c0c30f570023f2e380f89f480526879bfb323f872dc183e714"
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0289-R1.json",
+      "git_blob": "a03daa7ce6a183f3b63a191b6bdb9c829edb7bfe",
+      "raw_sha256": "a31b7ba4c586247129e7c905d91fbe8d29fd853f932557816770ab1ace20f254"
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0289-R2.json",
+      "git_blob": "67da71daf4ffef62b5625faf88a35c5ddcce363f",
+      "raw_sha256": "1a66c4d19fbc79f0e601ae4014f7e7b37f33fe3d81b330f3187eaeb1398a2698"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0289-R2-repair-selftest.md",
+      "git_blob": "91224fe59f156db5043b0d2ce7fd3aa11b58ed7a",
+      "raw_sha256": "7a66453c989ad2f502df20a5fa64cb14a57c61641e3ab47dc77433d532478425"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0289-VR-028901/.gitattributes",
+      "git_blob": "990c6e42540efa3e58e4a73e3c5b792a36547518",
+      "raw_sha256": "80d831d9e0faeb121cb56321940d2524cd4a3c682cbcd74667fb7b44d128717f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0289-VR-028901/candidate-integrity.txt",
+      "git_blob": "781c35eb19a155768959baac38ab85d5c3fcab6e",
+      "raw_sha256": "470bffd1c1a2dca5f120ea6b1f22ffb09553efa6f4c66daa28bbcce5b8afaf56"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0289-VR-028901/eslint.log",
+      "git_blob": "5761f1f7bb3f23667980ea67c3db26cde0e66b1d",
+      "raw_sha256": "c1e97067c5f479a44a6f57297a0a8f87a59d181c3c529910f8bf059094bc3abb"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0289-VR-028901/governance-shared.log",
+      "git_blob": "83c6005d8f3f1be8dfa15a3a10fb1bd0f81c8e95",
+      "raw_sha256": "fe80077117f347726123f437cff4cb8ffba175e1f70fda0fe18c83d251e4b191"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0289-VR-028901/integration-tests.log",
+      "git_blob": "1b8137f457225a105aa04e440c643992f36325d5",
+      "raw_sha256": "94075c0d0807e49ddfdfb6dd8121816306b35e53a3616359e34862d6bb23125e"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0289-VR-028901/original-preflight.txt",
+      "git_blob": "6b79fb3120641db95ed171d10e4e274fdae3888f",
+      "raw_sha256": "abf91656153a05383a011b2a5d9bee81188f1632a33138925f85bed42e8394ae"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0289-VR-028901/package-tests.log",
+      "git_blob": "dbe0d923ddee08d0dd0039306ee502b3d9066f8c",
+      "raw_sha256": "0322dc5adeb49d98bc46b95d25ae9c5ed1fa24cd6061d546da03f1feaa7cc140"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0289-VR-028901/prettier.log",
+      "git_blob": "4208277a8be12ee59ed4f615b6546ee13739813a",
+      "raw_sha256": "339909eb50d7ef23e07f992817405eb875c4d989c32d370dfdcb286998328798"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0289-VR-028901/typecheck.log",
+      "git_blob": "cc1683410e3a5d703b9aef8bbf61b243e00643f5",
+      "raw_sha256": "32fa9dab88c72944d6f56a3ea7621a1687b36be7f6ffcf742b562922b0d961e0"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0289-VR-028902/.gitattributes",
+      "git_blob": "10ed276568daa26a0b0aae27d26b40856c8c8ebe",
+      "raw_sha256": "d43f5b6fa9c08b3123f4b44f0aa3bf91b4e02cc2496e8939216b6721b0fe0163"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0289-VR-028902/candidate-integrity.json",
+      "git_blob": "8149a568b0850e05d6e674300febe6473e6dbdf2",
+      "raw_sha256": "5b85ce4abba181b4ce43a73963324714fdc353fcc486dd6327642a376400f519"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0289-VR-028902/eslint.log",
+      "git_blob": "d34dbd3a5c2f369660ab0d2cfa3766805bc6434f",
+      "raw_sha256": "ef50938a9ed441011a1027ac5ae9fff519356bec85d6bddc8801cf1870996254"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0289-VR-028902/governance-agent.log",
+      "git_blob": "7327ea4dc9a4f18d06b70c0932b2042a0407d98a",
+      "raw_sha256": "b0a4e5c806f95439815b10d5a41efbadf45da896e71c21e742e42261cc4a7456"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0289-VR-028902/governance-handoffs.log",
+      "git_blob": "49155a348827f7d563f58afd691b5469d1a024e0",
+      "raw_sha256": "abd429270d0cb0947596f5fee6a47061d50c4f0a97e4b2898ed00beca806dbd9"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0289-VR-028902/governance-sensitive-logs.log",
+      "git_blob": "86fa4a11b3b22e55be0b212da881ff4b363229d3",
+      "raw_sha256": "c3842c78a1b9e63d8afc56d336c485860f807dd6915147383bbae531aafa5b16"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0289-VR-028902/governance-work-items.log",
+      "git_blob": "dad22c00e399d92af39586e61170d3b2eafba94f",
+      "raw_sha256": "622df4e5c3d8430762d80151c410542a142f58dab4d57fdff012bf2bd61aebbe"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0289-VR-028902/integration-tests.log",
+      "git_blob": "52fe4f775cfb3e47ab92d1308ee412eccbe9b5f9",
+      "raw_sha256": "fcc7bc940d5193f34caac0f02f84b49f4b58fdf2807c940cfbfe2266e0039975"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0289-VR-028902/nested-bypass-probe.json",
+      "git_blob": "4d33c0687f28651270ae36c892cc326c9639786b",
+      "raw_sha256": "ee37acc3136fbc3e2f1cd9430c9bdffbfb7c9e272bdc78affa87c96ea584149d"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0289-VR-028902/package-tests.log",
+      "git_blob": "60b7fd810c9f9c0b1ec104a5c77400114c4d96d0",
+      "raw_sha256": "efff7ff011f6adad6c6c711a6665412ba0cd9708fa523096edc423ea5c0f35bb"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0289-VR-028902/prettier.log",
+      "git_blob": "4aa0d16e7a0ff5c16269bf45771cebe89cc2e81d",
+      "raw_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0289-VR-028902/typecheck.log",
+      "git_blob": "0ef15159f54a46cbb013ff88d5e5c475d76c6295",
+      "raw_sha256": "e37debe5d41683d305fdf91763f49881eecfde56846f1ae338c68c959e2086e1"
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0289.md",
+      "git_blob": "ad2bfc2ee4632c3167c00eeddded58305c0f6343",
+      "raw_sha256": "98ef41534f4057a75ccb09683e102284b4aa3b65b936c35260eaf40214f52a57"
+    },
+    {
+      "path": ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+      "git_blob": "32519d4ff3f95980393e28859c3d4893c4c8e27f",
+      "raw_sha256": "df292934da9c6be1f27ce3731aaf95a91e8919dca4023d14ed022e72d84f4abc"
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0289.json",
+      "git_blob": "cd4cf8e6e4a74e3235b85d42b3287b655a8961ad",
+      "raw_sha256": "956c236b4ef5e1ec0b3d5bd5663c04d90d573772ab21fcad759d4efd006fb61e"
+    },
+    {
+      "path": ".agents/work-items/validation-reports/.gitattributes",
+      "git_blob": "18a61508b518d4d18dbe20aee5033a62fc47f04f",
+      "raw_sha256": "7132876070b0a5cb10ffb4b1883f28f2128bec7f40eb367a7540dc6e0cc115ef"
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0289-VR-028901.json",
+      "git_blob": "e2189aa5b83904a408a35a397d7b4a43bf45d0e6",
+      "raw_sha256": "23b1b0dd1eb96496cc120dd1c724e2e097f5bc4d36f6620c069dd890228ed3e5"
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0289-VR-028901.md",
+      "git_blob": "fdc6400a31d601d65def7eb1474111f26a04b03b",
+      "raw_sha256": "2b92fa6084d852c224dd926f1e7ab16743abb651075a17018d77a397dd73435e"
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0289-VR-028902.json",
+      "git_blob": "238fbe1026887542fbcf49f97ebef89dea53b4ce",
+      "raw_sha256": "1888e6f1d2bf326f1ac9063ce0ad9eac202a80c80959eedc2fb6fcd3fb68426c"
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0289-VR-028902.md",
+      "git_blob": "eaf077e536be5945dac95e51954c1eb44bb337b1",
+      "raw_sha256": "4fe38f3116d1d580428fca6b3e5cd60b4012805ea468577ba24709fe4825d7bd"
+    },
+    {
+      "path": "packages/prescription-safety/package.json",
+      "git_blob": "cba08f2b48a70722ad5b0a1443351d7c35b96f7d",
+      "raw_sha256": "1e6bc70ec52215e589e57fd1cd1e64fc89e94028c16a9e1c814ebf58ce19eb00"
+    },
+    {
+      "path": "packages/prescription-safety/src/index.ts",
+      "git_blob": "5e4712f29145faf3e35f0ba0ba543e266bafae61",
+      "raw_sha256": "219e52e80fdcb5dbf76d772858a8309b749bd46566eefdb090298f5c2091b117"
+    },
+    {
+      "path": "packages/prescription-safety/src/rule-pack-registry.ts",
+      "git_blob": "6a07d0a98dfee64260315f90a7ad37cbca15fae0",
+      "raw_sha256": "9e2480e7843459da7f48bcc8bc110d8847876a181cbf1e450a59b63ef2671353"
+    },
+    {
+      "path": "packages/prescription-safety/src/three-category-governance.test.ts",
+      "git_blob": "8ba395d10fcefda76ae86eeb2295941f14244a2b",
+      "raw_sha256": "e911267cce65db78ea430afc4d2f8955058c0af55511808824d4857fb5190994"
+    },
+    {
+      "path": "packages/prescription-safety/src/three-category-governance.ts",
+      "git_blob": "69e7b12540b23de84356ea2e28e8279a0c3f53c3",
+      "raw_sha256": "0b464ce15e96d1744be741dc6677774204d4d9c29e2eca18ab4b013c93d2ad38"
+    },
+    {
+      "path": "packages/prescription-safety/src/types.ts",
+      "git_blob": "e0931feefb5f21fdbf10efd8dff8734aecb8bffc",
+      "raw_sha256": "56acc98769e5948d4b4ad15a938bbe6b06c7f4c02e623b0b54c6b802043d196b"
+    },
+    {
+      "path": "packages/prescription-safety/src/zero-bypass-safety.test.ts",
+      "git_blob": "a071eb8be13728ed2f72a54b0f79c97e049db76f",
+      "raw_sha256": "5205dafbd82f5f3358a43e60215d0c0fa644327c5de327337034c77c4ab7cefc"
+    },
+    {
+      "path": "packages/prescription-safety/src/zero-bypass-safety.ts",
+      "git_blob": "e4b6eec2a69d0f5aca045863fb7ac77e0c22992e",
+      "raw_sha256": "5086d36f64c86213a22dc9f51269ffb5627d32aee5d47a340a1583bd9e6b8125"
+    },
+    {
+      "path": "packages/prescription-safety/tsconfig.json",
+      "git_blob": "b89fd26906220eab2afc9d60ac3443edf337291e",
+      "raw_sha256": "08a429bca4df81a13bb0588b01d05058aa17f0183a7cd48df0ee74a4f3d3dfd8"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "git_blob": "6b931b62473042ab54f66be8371e7394d3729c7c",
+      "raw_sha256": "205d0910e7ccbdff2e56bea38f2485acb8ebc799378cbb4804cab6557c4f1d8c"
+    },
+    {
+      "path": "services/integration/src/domain/clinical-safety-regression.suite.test.ts",
+      "git_blob": "f165bbfa5cf8f072cd5e3b9379777f1c878b8549",
+      "raw_sha256": "c1da287c17f8c762ae25ff24439223986e36b6acf7bf862b49d0a393ad4cc4a3"
+    },
+    {
+      "path": "services/integration/src/domain/prescription-safety.ts",
+      "git_blob": "2adf29fd4039e81ccace5a85ecbc85cddb82dc32",
+      "raw_sha256": "fa2405363cbce96f30ffbad3b2a3419cda8c3038b239d374793632935e18291d"
+    },
+    {
+      "path": "services/integration/src/routes/prescription-safety.test.ts",
+      "git_blob": "0adb374032a5ae0ea71725687b20dc65e361b17a",
+      "raw_sha256": "b3b605759a7ffb9a788d30259852cf7b09b359b2713f2ce6d7b9e6cb33d06f98"
+    }
+  ],
+  "committed_recursive_repo_refs_verified": 40,
+  "status_at_binding": "CLEAN",
+  "independent_acceptance": "PENDING_NON_REPAIRER",
+  "evidence_grade": "STATIC_AND_SIMULATION_ONLY",
+  "integrity_sha256": "bbce5b0009379a08bafdcb0d277364dc613b098bbe7e581d2fd40fca4bbff100"
+}

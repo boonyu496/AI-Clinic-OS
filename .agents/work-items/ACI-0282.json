@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0282",
+  "title": "REL-01 / G1-00 编制最终生产系统 G1 可领取工单队列与端到端依赖图",
+  "construction_phase": "GOVERNANCE",
+  "status": "ACCEPTED",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "requirements-governance",
+  "objective": "依据《发布范围闭环账本》（57项分母）与 ADR-039，正式编制最终生产系统 G1 阶段可领取工单队列（Markdown 与 JSON 双格式）与端到端 DAG 依赖图，将 5 大工作流分组细化拆分为 18 个 2～5 天垂直子工单，明确输入契约、输出凭证、允许修改路径与验收标准，为团队提供清晰有序的实施路径。",
+  "non_goals": [
+    "不修改核心业务与临床代码",
+    "不提前在代码脚本中删除 GL-OBS-5DAY 检查",
+    "不执行远程 git push、远程部署或修改公网端口",
+    "不直接解除 GO_LIVE_WITHHELD",
+    "不开启真实患者试点",
+    "实施者不得自验收",
+    "不把大工单合并为单次实施"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0282.json",
+    ".agents/work-items/agent-outputs/ACI-0282.json",
+    ".agents/work-items/approvals/ACI-0282-owner-final-acceptance.json",
+    ".agents/work-items/handoffs/ACI-0282.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/task-requests/ACI-0282.json",
+    ".agents/work-items/validation-reports/ACI-0282-VR-028201.json",
+    ".agents/work-items/validation-reports/ACI-0282-VR-028201.md",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md"
+  ],
+  "forbidden_actions": [
+    "禁止修改业务代码或生产数据库",
+    "禁止提前在代码脚本中删除 GL-OBS-5DAY",
+    "禁止解除 GO_LIVE_WITHHELD 或开启公网流量",
+    "禁止使用真实患者数据",
+    "禁止实施者自我最终验收"
+  ],
+  "acceptance_criteria": [
+    "正式产出 docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md 与 FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "完整覆盖 57 项分母账本及 G1 五大工作流分组，拆分为 18 个 2～5 天垂直子工单",
+    "绘制完整的 Mermaid DAG 依赖拓扑图，标明前置就绪子项",
+    "通过全部治理与工单检查脚本（check-work-items, check-governance, check-handoffs, check-sensitive-logs）",
+    "获得项目所有者最终验收 AP-028201"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0282.json",
+    "integrity_sha256": "2e643e312557b8be9c4f4e52f5d4da0429e48426a09284e183ff6da5f483a9fd"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0282.json",
+    "integrity_sha256": "044abf9e70c0d3c73f3d114b1ca67bf7c238ccfcc804ea522987dcca445f9d59"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0282-VR-028201.json",
+    "integrity_sha256": "9feb0fc42a6fd81b999907e7c63a866045f9554d6ec74027cfa14e34342b8f1c"
+  },
+  "notes": "G1-00 work item queue formally established and accepted via AP-028201. 18 vertical sub-items mapped with DAG dependencies. Ready for G1-01-A claim.",
+  "integrity_sha256": "b3558d6e15c76ed21c61513e93d343892184650f5d44a81547bcbb7cbfc5641d"
+}

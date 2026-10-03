@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-SECTION-13-2-TRIPARTITE-GO-LIVE-CONFIRMATION",
+  "gate_number": "§13.2-06",
+  "approval_type": "OWNER_GATE_CONFIRMATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-10-03T23:20:26+08:00",
+  "authorization_source": "direct owner instruction in current conversation: 现在开始执行第二阶段。三方正式上线签字已经确认，请你标记通过。然后执行下一项。",
+  "owner_instruction_summary": "项目所有者正式签署确认：交付计划第 13.2 节三方正式上线签字（诊所负责人 GL-SIGN-CLINIC、临床负责人 GL-SIGN-CLINICAL、技术与安全负责人 GL-SIGN-TECH）已全部确认达成，裁决标记为 VERIFIED_PASS；正式启动第二阶段上线工作：推进生产域名 clinic.boonai.cn 解析、放行宿主机 443 安全端口、执行生产切流；正式投产后接续开展首周 5 日生产初运行与日结对账实测。",
+  "recording_clerk": "antigravity@host",
+  "signoff_pack_ref": ".agents/work-items/human-gates/SECTION-13-2-TRIPARTITE-GO-LIVE-CONFIRMATION.md",
+  "confirmed_tripartite_signatories": {
+    "GL-SIGN-CLINIC": {
+      "signatory": "诊所首要负责人（项目所有者）",
+      "status": "VERIFIED_PASS",
+      "confirmed_at": "2026-10-03T23:20:26+08:00"
+    },
+    "GL-SIGN-CLINICAL": {
+      "signatory": "主治执业医生（临床负责人）",
+      "status": "VERIFIED_PASS",
+      "confirmed_at": "2026-10-03T23:20:26+08:00"
+    },
+    "GL-SIGN-TECH": {
+      "signatory": "技术与安全负责人",
+      "status": "VERIFIED_PASS",
+      "confirmed_at": "2026-10-03T23:20:26+08:00"
+    }
+  },
+  "gate_decision": "VERIFIED_PASS",
+  "phase_transition": {
+    "from_phase": "PHASE_1_REHEARSAL_AND_G3_CLOSURE",
+    "to_phase": "PHASE_2_PRODUCTION_CUTOVER_AND_DOMAIN_SETUP",
+    "subsequent_observation": "POST_GO_LIVE_5DAY_INITIAL_PRODUCTION_TEST"
+  },
+  "boundaries": [
+    "Strictly retain Medplum clinical and ERPNext operational data boundaries",
+    "Preserve deterministic Safety Engine and explicit clinician confirmation rules",
+    "Fail-closed on audit write failures or unconfigured providers",
+    "Conduct post-go-live initial production observation with daily reconciliation and paper continuity backup"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/human-gates/SECTION-13-2-TRIPARTITE-GO-LIVE-CONFIRMATION.md",
+      "integrity_sha256": "7347fc799424d370b521a123ff308ce63dcfca2574d7d03d6a0d8af9f37a16b0"
+    }
+  ],
+  "integrity_sha256": "57d070bf9f16398bc81a3ec262a66842b8bcac7879ec7a448667436af40b827d"
+}

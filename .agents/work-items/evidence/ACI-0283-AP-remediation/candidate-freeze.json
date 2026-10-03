@@ -1,0 +1,177 @@
+{
+  "classification": "IMPLEMENTER_EXACT_CANDIDATE_CHECK_NOT_INDEPENDENT_ACCEPTANCE",
+  "candidate": "8a200d599af5c2c5307d49d329e2d8b4fb23343b",
+  "parent": "a809f98a04479d7b064d64e4452281c5444feecf",
+  "detached": true,
+  "clean": true,
+  "files": [
+    {
+      "path": ".agents/work-items/ACI-0283.json",
+      "sha256": "8c2b381bccbdf4def08049441f54dc4ebaaa78d14701d8eb1f592333338fef50",
+      "matchesGitBlob": true
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0283.json",
+      "sha256": "a051b6905f3cdd7eda7fdebf53fb2553563dddedf4b8408b303621ec986a844e",
+      "matchesGitBlob": true
+    },
+    {
+      "path": ".agents/work-items/approvals/ACI-0283-owner-final-acceptance.json",
+      "sha256": "55c138911a44b12ead14c25b9502cfdb25fc026fce6ffcf33343de1fdf802cf9",
+      "matchesGitBlob": true
+    },
+    {
+      "path": ".agents/work-items/approvals/ACI-0283-owner-final-acceptance.md",
+      "sha256": "36a6df3d6c9aeb58570b2045b2e65878844ac54444ba581ccbbe01cb025face0",
+      "matchesGitBlob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-AP-028301/input-integrity.json",
+      "sha256": "3e2337a4a192122333f1cce8c2a7e4f9e7d5807db3ef2b6a72454e8b5e54588c",
+      "matchesGitBlob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-AP-remediation/baseline-red.json",
+      "sha256": "a4cd46f8cae67ac4f77124803129faca0554c55f4ef3b435361ac160dfcd07e3",
+      "matchesGitBlob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-AP-remediation/checks.json",
+      "sha256": "6441ebc882028fe4b072850cf20db03ad9957dd2a6b742ed441150c82d63962c",
+      "matchesGitBlob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-AP-remediation/controlled-test-plan.json",
+      "sha256": "bded5816b1829f776e1c9cb5130d0fcb4bacc50e3c61df1ad665b5759c22251e",
+      "matchesGitBlob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-AP-remediation/governance-checks.json",
+      "sha256": "94533f34ffa7c1d1a977b3bde60d210eab306c1171285c404a5d1fe128f15645",
+      "matchesGitBlob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-AP-remediation/remediation-status.json",
+      "sha256": "2c0338bd20367dd84877928476ba398671a9cad790ffec4778ff60010736a17d",
+      "matchesGitBlob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-AP-remediation/repair-report.md",
+      "sha256": "3502969c8ddada31cc96a3af6488d3fcdbf32b223e091d2a34c5d8dd5489538c",
+      "matchesGitBlob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-AP-remediation/source-manifest.json",
+      "sha256": "ce49bb68f90dba7d3ce01c476055a3b82708d8eb59b24fd4aa34cf0e7d0ac1cf",
+      "matchesGitBlob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-VR-028308/review-metadata.json",
+      "sha256": "51fec6d1f1a04664b69a393a0d70a21e32e7237f69811f35994cf5da6b4c6161",
+      "matchesGitBlob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-VR-028309/matrix-results.json",
+      "sha256": "fde9d954509c3ae48488d1aefb6e122e17fc8c755306310cc82d4430f6458fc9",
+      "matchesGitBlob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-VR-028309/review-metadata.json",
+      "sha256": "a6473730971fc1d63f52dc57eeff40981ae50a944a565c9852e5d18a9ce8d9e4",
+      "matchesGitBlob": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-live-assembly/physical-assembly-evidence.json",
+      "sha256": "4e1b57a45df85cede15e651a19f254649aa63858d56ff22547fa6e88474115dd",
+      "matchesGitBlob": true
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0283.md",
+      "sha256": "9902443cf2685332df9944d98b5e729299804f41f41ad611f91b445c4801f86e",
+      "matchesGitBlob": true
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0283.json",
+      "sha256": "bff5b0c198e6d0413ea2473d1836063a099dbbdaba245624b6305a0fb038da93",
+      "matchesGitBlob": true
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0283-VR-028308.json",
+      "sha256": "0df73a8486e815e5cbfa0c996e6651dc2afd7d628116b2c0c00a06907a754753",
+      "matchesGitBlob": true
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0283-VR-028308.md",
+      "sha256": "af63a34dd13804a81a6c5824ffe877d0306e6ca96b93b3a3ee0553670cb4354b",
+      "matchesGitBlob": true
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0283-VR-028309.json",
+      "sha256": "9e902d693fab76fbe2d83ba11ddb60e013675f5e76832efe895bf0fdcd3fafa2",
+      "matchesGitBlob": true
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0283-VR-028309.md",
+      "sha256": "cfaceee9943a9eab952bb529a9cedb720b41ff10716818937d5587075e55479b",
+      "matchesGitBlob": true
+    },
+    {
+      "path": ".gitattributes",
+      "sha256": "700ab0cb53e1c46f496d785cd17bcf48999dabc28152938e98ca15c2cac6ad60",
+      "matchesGitBlob": true
+    },
+    {
+      "path": "AI-HANDOFF.md",
+      "sha256": "c07d99592d856e55aceb52018b0a00b0edb016077b6f45b0b23e3199919074b2",
+      "matchesGitBlob": true
+    },
+    {
+      "path": "docs/09-RBAC-PERMISSIONS.md",
+      "sha256": "1254d5518797765e051258ef5f3df1fe890feaa367c123fae9d10efadbefde81",
+      "matchesGitBlob": true
+    },
+    {
+      "path": "infra/docker/production/staff-identity-plan.md",
+      "sha256": "37d72d903c5066ebcbdc2eef4c096baa0a55c92d989b71c10e8ad597cda5b73f",
+      "matchesGitBlob": true
+    },
+    {
+      "path": "services/integration/src/domain/authorization-actions.ts",
+      "sha256": "64b7225db02f3167ae0035e73753325733fc145e28152acf8b9e907c70f07bfe",
+      "matchesGitBlob": true
+    },
+    {
+      "path": "services/integration/src/routes/staff-identity.test.ts",
+      "sha256": "469d5fa4931247247f585a129cac4c3b853b49bb8aba8a2c67053efab298269e",
+      "matchesGitBlob": true
+    }
+  ],
+  "checks": [
+    {
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "exitCode": 0,
+      "stdout": "CONSTRUCTION_WORK_ITEMS=PASS\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DISABLED\n",
+      "stderr": ""
+    },
+    {
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "exitCode": 0,
+      "stdout": "HANDOFF_CONTINUITY=PASS\ntasks=154\n",
+      "stderr": ""
+    },
+    {
+      "command": "node .agents/work-items/evidence/ACI-0283-codex-root-repair/integrity.cjs \"C:/Users/陈雨/.codex/worktrees/aci0283-candidate-proof/Clinic Management System\"",
+      "exitCode": 0,
+      "stdout": "{\n  \"results\": [\n    {\n      \"file\": \".agents/work-items/ACI-0283.json\",\n      \"kind\": \"selfHash\",\n      \"pass\": true,\n      \"canonicalization\": \"prettyLF\"\n    },\n    {\n      \"file\": \".agents/work-items/ACI-0283.json\",\n      \"ref\": \".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    },\n    {\n      \"file\": \".agents/work-items/ACI-0283.json\",\n      \"ref\": \".agents/work-items/task-requests/ACI-0283.json\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    },\n    {\n      \"file\": \".agents/work-items/ACI-0283.json\",\n      \"ref\": \".agents/work-items/agent-outputs/ACI-0283.json\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    },\n    {\n      \"file\": \".agents/work-items/ACI-0283.json\",\n      \"ref\": \".agents/work-items/validation-reports/ACI-0283-VR-028309.json\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    },\n    {\n      \"file\": \".agents/work-items/task-requests/ACI-0283.json\",\n      \"kind\": \"selfHash\",\n      \"pass\": true,\n      \"canonicalization\": \"prettyLF\"\n    },\n    {\n      \"file\": \".agents/work-items/task-requests/ACI-0283.json\",\n      \"ref\": \".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    },\n    {\n      \"file\": \".agents/work-items/task-requests/ACI-0283.json\",\n      \"ref\": \".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    },\n    {\n      \"file\": \".agents/work-items/task-requests/ACI-0283.json\",\n      \"ref\": \".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    },\n    {\n      \"file\": \".agents/work-items/agent-outputs/ACI-0283.json\",\n      \"kind\": \"selfHash\",\n      \"pass\": true,\n      \"canonicalization\": \"prettyLF\"\n    },\n    {\n      \"file\": \".agents/work-items/agent-outputs/ACI-0283.json\",\n      \"ref\": \".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    },\n    {\n      \"file\": \".agents/work-items/agent-outputs/ACI-0283.json\",\n      \"ref\": \".agents/work-items/evidence/ACI-0283-AP-remediation/baseline-red.json\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    },\n    {\n      \"file\": \".agents/work-items/agent-outputs/ACI-0283.json\",\n      \"ref\": \".agents/work-items/evidence/ACI-0283-AP-remediation/checks.json\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    },\n    {\n      \"file\": \".agents/work-items/agent-outputs/ACI-0283.json\",\n      \"ref\": \".agents/work-items/evidence/ACI-0283-AP-remediation/remediation-status.json\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    },\n    {\n      \"file\": \".agents/work-items/agent-outputs/ACI-0283.json\",\n      \"ref\": \".agents/work-items/evidence/ACI-0283-AP-remediation/repair-report.md\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    },\n    {\n      \"file\": \".agents/work-items/agent-outputs/ACI-0283.json\",\n      \"ref\": \"services/integration/src/domain/authorization-actions.ts\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    },\n    {\n      \"file\": \".agents/work-items/agent-outputs/ACI-0283.json\",\n      \"ref\": \"services/integration/src/routes/staff-identity.test.ts\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    },\n    {\n      \"file\": \".agents/work-items/agent-outputs/ACI-0283.json\",\n      \"ref\": \"infra/docker/production/staff-identity-plan.md\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    },\n    {\n      \"file\": \".agents/work-items/agent-outputs/ACI-0283.json\",\n      \"ref\": \"docs/09-RBAC-PERMISSIONS.md\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    },\n    {\n      \"file\": \".agents/work-items/agent-outputs/ACI-0283.json\",\n      \"ref\": \".agents/work-items/evidence/ACI-0283-AP-remediation/controlled-test-plan.json\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    },\n    {\n      \"file\": \".agents/work-items/agent-outputs/ACI-0283.json\",\n      \"ref\": \".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    },\n    {\n      \"file\": \".agents/work-items/agent-outputs/ACI-0283.json\",\n      \"ref\": \".agents/work-items/evidence/ACI-0283-codex-root-repair/role-change.json\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    },\n    {\n      \"file\": \".agents/work-items/agent-outputs/ACI-0283.json\",\n      \"ref\": \".agents/work-items/evidence/ACI-0283-codex-root-repair/role-change.json\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    },\n    {\n      \"file\": \".agents/work-items/agent-outputs/ACI-0283.json\",\n      \"ref\": \".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json\",\n      \"kind\": \"byteHash\",\n      \"pass\": true\n    }\n  ],\n  \"allPassed\": true\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": "git diff --check HEAD^ HEAD",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "overall": "PARTIAL; cloud MFA/recovery not run; AP HOLD",
+  "allChecksPassed": true
+}

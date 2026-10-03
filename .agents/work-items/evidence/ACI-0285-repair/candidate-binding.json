@@ -1,0 +1,384 @@
+{
+  "schema": "aci-0285-candidate-binding-v1",
+  "work_item_id": "ACI-0285",
+  "report": "ACI-0285-VR-028502",
+  "branch": "cursor/aci-0285-vr028501-repair",
+  "candidate": "95a897f6cce3b8521d800037d0b7d87f9f5ec047",
+  "parent": "45828169b04fa9385bdab56e090d48eff6169843",
+  "status": "AWAITING_VALIDATION",
+  "self_acceptance": false,
+  "open_requirements": [],
+  "not_run": [
+    "real PostgreSQL because CLIN_CORE_TEST_DATABASE_URL is absent",
+    "external Medplum",
+    "external Dex",
+    "browser E2E"
+  ],
+  "retained_gates": [
+    "GO_LIVE_WITHHELD",
+    "GL-OBS-5DAY"
+  ],
+  "note": "Candidate 95a897f6 incorporates the project owner Option A policy ruling closing R1-F07. Prettier --check and governance checks pass. Candidate submitted for independent review.",
+  "changed_paths": [
+    {
+      "status": "A",
+      "path": ".agents/work-items/ACI-0285.json"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/agent-outputs/ACI-0285.json"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-CLIN-CORE/self-test.json"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028501/build-report.py"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028501/candidate-integrity.json"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028501/check-drift.py"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028501/check-integrity.cjs"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028501/check-results.json"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028501/delivery-integrity.json"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028501/evaluator-observations.json"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028501/evaluator-probes.mjs"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028501/findings.json"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028501/fixed-matrix.json"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028501/freeze.py"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028501/frozen-inputs.zip"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028501/input-drift.json"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028501/input-manifest.json"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028501/matrix-results.json"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028501/review-observations.json"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028501/review-results.json"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028501/reviewer-probes.test.ts"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028501/run-checks.py"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028501/shared-git-status.txt"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028501/verify-delivery.py"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028501/write-handoff.py"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-repair/align-evidence-label-tests.py"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-repair/align-test-contracts.py"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-repair/close-recovery-audit.py"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-repair/document-repair.py"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-repair/final-target.exit"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-repair/frontend-full.exit"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-repair/frontend-full.json"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-repair/frontend-target.exit"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-repair/implement-adapter.py"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-repair/implement-core.py"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-repair/implement-ui.py"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-repair/implementation-matrix.md"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-repair/integration-full.exit"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-repair/integration-full.json"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-repair/lint.exit"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-repair/model-self-test.exit"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-repair/model-unit.exit"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-repair/production-chain-command.exit"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-repair/protect-audited-receipts.py"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-repair/quality-paths.json"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-repair/retain-post-binding-errors.py"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-repair/review-protocol-input.md"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-repair/root-cause-plan.md"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-repair/type-tests.py"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-repair/typecheck.exit"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-repair/types-tests.exit"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/evidence/ACI-0285-repair/update-fixtures.py"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/handoffs/ACI-0285.md"
+    },
+    {
+      "status": "M",
+      "path": ".agents/work-items/handoffs/HANDOFF-INDEX.md"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/human-gates/ACI-0285-owner-encounter-registration-policy-ruling.json"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/task-requests/ACI-0285.json"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/validation-reports/ACI-0285-VR-028501.json"
+    },
+    {
+      "status": "A",
+      "path": ".agents/work-items/validation-reports/ACI-0285-VR-028501.md"
+    },
+    {
+      "status": "M",
+      "path": "apps/doctor-web/src/api/clinic-api.ts"
+    },
+    {
+      "status": "A",
+      "path": "apps/doctor-web/src/api/encounter-start-recovery.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "apps/doctor-web/src/api/encounter-start-recovery.ts"
+    },
+    {
+      "status": "M",
+      "path": "apps/doctor-web/src/pages/QuickVisit.tsx"
+    },
+    {
+      "status": "A",
+      "path": "apps/doctor-web/src/workspace/EncounterStartRecovery.test.tsx"
+    },
+    {
+      "status": "A",
+      "path": "apps/doctor-web/src/workspace/EncounterStartRecovery.tsx"
+    },
+    {
+      "status": "M",
+      "path": "apps/doctor-web/src/workspace/PatientDirectoryPage.tsx"
+    },
+    {
+      "status": "M",
+      "path": "docs/05-INTEGRATION-CONTRACT.md"
+    },
+    {
+      "status": "M",
+      "path": "docs/10-AUDIT-SPEC.md"
+    },
+    {
+      "status": "A",
+      "path": "infra/operations/pre-pilot-gates/verify-clin-core-e2e.mjs"
+    },
+    {
+      "status": "A",
+      "path": "infra/operations/pre-pilot-gates/verify-clin-core-e2e.test.mjs"
+    },
+    {
+      "status": "M",
+      "path": "package.json"
+    },
+    {
+      "status": "A",
+      "path": "services/integration/migrations/0064_clin_core_operation_integrity.sql"
+    },
+    {
+      "status": "M",
+      "path": "services/integration/src/adapters/medplum/medplum-clinical-gateway.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "services/integration/src/adapters/medplum/medplum-clinical-gateway.ts"
+    },
+    {
+      "status": "M",
+      "path": "services/integration/src/app.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "services/integration/src/app.ts"
+    },
+    {
+      "status": "M",
+      "path": "services/integration/src/application/appointment-application-service.ts"
+    },
+    {
+      "status": "M",
+      "path": "services/integration/src/database/patient-confirmation-audit-repository.ts"
+    },
+    {
+      "status": "M",
+      "path": "services/integration/src/database/patient-confirmation-gate.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "services/integration/src/database/patient-confirmation-gate.ts"
+    },
+    {
+      "status": "M",
+      "path": "services/integration/src/ports/clinical-gateway.ts"
+    },
+    {
+      "status": "M",
+      "path": "services/integration/src/ports/patient-confirmation-audit-repository.ts"
+    },
+    {
+      "status": "M",
+      "path": "services/integration/src/ports/patient-confirmation-gate.ts"
+    },
+    {
+      "status": "M",
+      "path": "services/integration/src/routes/appointments.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "services/integration/src/routes/clin-core-chain.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "services/integration/src/routes/encounters.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "services/integration/src/routes/encounters.ts"
+    },
+    {
+      "status": "M",
+      "path": "services/integration/src/routes/patients.test.ts"
+    },
+    {
+      "status": "M",
+      "path": "services/integration/src/routes/patients.ts"
+    },
+    {
+      "status": "A",
+      "path": "services/integration/src/testing/clin-core-postgres.test.ts"
+    },
+    {
+      "status": "A",
+      "path": "services/integration/tsconfig.clin-core-tests.json"
+    }
+  ]
+}

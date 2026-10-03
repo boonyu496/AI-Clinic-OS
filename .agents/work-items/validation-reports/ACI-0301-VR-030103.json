@@ -1,0 +1,128 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-030103",
+  "work_item_id": "ACI-0301",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "09b8e0b2a9d578a5f931743f4e17c925ba89bb9e",
+  "commands": [
+    "git rev-parse HEAD; git log -1 --pretty=format:\"%P\"; git status --porcelain -uall; git diff --check Parent..Candidate; git diff --name-only Parent..Candidate",
+    "Raw-byte SHA-256 and JSON root self-hash/repo:// reference recomputation for authored documents; G1 inventory validation",
+    "node .agents/work-items/evidence/ACI-0301-R1/verify-g1-prerequisite-closure.mjs",
+    "corepack pnpm install --frozen-lockfile; corepack pnpm typecheck; corepack pnpm build; corepack pnpm --filter @ai-clinic/doctor-web test; corepack pnpm --filter @ai-clinic/integration test; corepack pnpm --filter @ai-clinic/design-tokens test",
+    "corepack pnpm validate:agent-governance; corepack pnpm validate:work-items; corepack pnpm validate:handoffs; corepack pnpm scan:sensitive-logs",
+    "npx eslint apps services packages infra scripts; corepack pnpm audit --prod --audit-level=high",
+    "node infra/operations/recovery-lab/verify-migration-backup-drill.mjs --self-test; corepack pnpm test:release-supply-chain; corepack pnpm validate:deployment-security; corepack pnpm test:p0-rehearsal; corepack pnpm test:go-live-decision",
+    "Audit of R10 Scope Ledger links (132 links verified); 62 SQL migration checksums verified against services/integration/migrations/",
+    "A11Y touch targets verification: min 45px CSS rule and automated test in a11y-layout.test.tsx"
+  ],
+  "results": [
+    {
+      "command": "Exact detached candidate 09b8e0b2, Parent 090405b5, clean status, 6 changed paths and diff --check 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030103.md",
+        "integrity_sha256": "1fc932a7a1cb442e2c7b05dca145ad4c4fc0885df7811e97de74ed8aa5d2b4cf"
+      }
+    },
+    {
+      "command": "Authored JSON root self-hashes 3/3; all 24 repo:// direct raw-byte references verified",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030103.md",
+        "integrity_sha256": "1fc932a7a1cb442e2c7b05dca145ad4c4fc0885df7811e97de74ed8aa5d2b4cf"
+      }
+    },
+    {
+      "command": "node .agents/work-items/evidence/ACI-0301-R1/verify-g1-prerequisite-closure.mjs self-probe execution (exit code 0, 0 failures)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030103.md",
+        "integrity_sha256": "1fc932a7a1cb442e2c7b05dca145ad4c4fc0885df7811e97de74ed8aa5d2b4cf"
+      }
+    },
+    {
+      "command": "Scope ledger R10: 132 links 0 broken, honest 25 BLOCKED and 23 TESTED classification",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030103.md",
+        "integrity_sha256": "1fc932a7a1cb442e2c7b05dca145ad4c4fc0885df7811e97de74ed8aa5d2b4cf"
+      }
+    },
+    {
+      "command": "BOM parity with Compose 16 services / 8 images, CycloneDX SBOM, 62 migration SHA-256 match",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030103.md",
+        "integrity_sha256": "1fc932a7a1cb442e2c7b05dca145ad4c4fc0885df7811e97de74ed8aa5d2b4cf"
+      }
+    },
+    {
+      "command": "Compact font scale controls locked >=45px, 720px single-column layout restored, a11y test passes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030103.md",
+        "integrity_sha256": "1fc932a7a1cb442e2c7b05dca145ad4c4fc0885df7811e97de74ed8aa5d2b4cf"
+      }
+    },
+    {
+      "command": "Frozen lockfile install, full typecheck (0 errors), full build, doctor-web (298/298), integration (1626/1626, 36 skipped), design-tokens (4/4)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030103.md",
+        "integrity_sha256": "1fc932a7a1cb442e2c7b05dca145ad4c4fc0885df7811e97de74ed8aa5d2b4cf"
+      }
+    },
+    {
+      "command": "Governance 4 checks pass, core ESLint 0 errors, audit 0 high, recovery drill self-test 11/11 pass",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030103.md",
+        "integrity_sha256": "1fc932a7a1cb442e2c7b05dca145ad4c4fc0885df7811e97de74ed8aa5d2b4cf"
+      }
+    },
+    {
+      "command": "Full-repo eslint (38 errors) and prettier (9 files) recorded in historical-quality-exceptions.md",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030103.md",
+        "integrity_sha256": "1fc932a7a1cb442e2c7b05dca145ad4c4fc0885df7811e97de74ed8aa5d2b4cf"
+      }
+    },
+    {
+      "command": "Real OIDC/ASR/Medplum/ERPNext, two-host topology, cloud KMS/COS and full browser workspace E2E",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030103.md",
+        "integrity_sha256": "1fc932a7a1cb442e2c7b05dca145ad4c4fc0885df7811e97de74ed8aa5d2b4cf"
+      }
+    }
+  ],
+  "coverage": [
+    "RF1 verify-g1-prerequisite-closure.mjs clean-tree inventory resynchronization",
+    "RF2 G1 queue 13/18 items not byte-closed and claim_status BLOCKED",
+    "RF3 production image digests and signatures WITHHELD"
+  ],
+  "unverified_items": [
+    "Real two-host and offsite recovery topology, cloud KMS and COS",
+    "Real OIDC, Xunfei ASR, Medplum and ERPNext integrations",
+    "Authenticated 320px/200% doctor workspace browser E2E",
+    "Real patient data and production traffic; GO_LIVE_WITHHELD and GL-OBS-5DAY remain active"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030103.md",
+      "integrity_sha256": "1fc932a7a1cb442e2c7b05dca145ad4c4fc0885df7811e97de74ed8aa5d2b4cf"
+    }
+  ],
+  "integrity_sha256": "384bab01f2e410a6e0d8e2b92aebe52f78041f0af4c218014ca2b27a08f38ce3"
+}

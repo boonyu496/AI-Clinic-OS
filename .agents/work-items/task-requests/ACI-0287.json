@@ -1,0 +1,97 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0287a001-2026-4287-a287-000000000001",
+  "work_item_id": "ACI-0287",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-safety",
+  "correlation_id": "0287a001-2026-4287-a287-000000000002",
+  "causation_id": "0287a001-2026-4287-a287-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-03-A KNOW-RULE-01 implementation and CONF-02 resolution"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner G0-02 policy ruling on CONF-02 and SCOPE-KNOW-01"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0287-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review"
+        ]
+      }
+    ]
+  },
+  "objective": "领取 G1-03-A（KNOW-RULE-01）：三类用药规则包会签与 docs/31 口径修订，解决 CONF-02 冲突，建立西药、中药方剂、中西药合用三类用药规则包版本与执业医师书面会签哈希体系，覆盖账本条目 SCOPE-KNOW-01。",
+  "non_goals": [
+    "不连接真实患者数据（PHI）",
+    "不引入未经执业医生书面会签的规则包进入生产加载",
+    "不在未具备跨药种规则包时盲目放行中西药混合推荐（必须结构化弃答）",
+    "不直接解除 GO_LIVE_WITHHELD 或 GL-OBS-5DAY",
+    "实施者不得自我最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md",
+    "packages/prescription-safety/**",
+    "services/integration/src/domain/safety-rule-pack-governance*",
+    "services/integration/src/adapters/safety/**",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止在代码、工单或测试中硬编码真实患者隐私信息（PHI）",
+    "禁止保留 docs/31 中允许中药或跨药种合用推荐‘禁用/关闭’的旧口径（必须对齐为生产系统必交能力）",
+    "禁止在未经执业医生书面会签并锁定内容哈希的情况下将规则包标记为 productionPinned: true",
+    "禁止在跨药种配伍或成分重复规则未覆盖时输出整体通过（必须结构化弃答）",
+    "禁止实施者自我最终验收",
+    "禁止解除 GO_LIVE_WITHHELD 或启用生产流量"
+  ],
+  "acceptance_criteria": [
+    "docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md 完成修订，彻底消除中药及中西药合用推荐可选关闭口径，与 SCOPE-KNOW-01～03 及 ADR-039 严格对齐为必交能力",
+    "明确西药（clinic.p0.core v1）、中药方剂（clinic.p0.tcm-core v1）与中西药跨药种（clinic.p0.cross-check v1）三类用药规则包的标准结构与内容哈希算法",
+    "建立执业医师书面会签规范与哈希存根凭据，规则包状态机支持未会签、防原地篡改、防跨版本哈希复用与未知包拦截",
+    "在 packages/prescription-safety（或服务治理层）建立规则包治理测试，测试通过率 100%",
+    "全仓类型检查 0 错误，通过全套治理四检",
+    "保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+  }
+}

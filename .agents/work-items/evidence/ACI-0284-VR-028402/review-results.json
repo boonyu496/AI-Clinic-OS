@@ -1,0 +1,77 @@
+{
+  "report_id": "VR-028402",
+  "work_item_id": "ACI-0284",
+  "candidate_sha": "45828169b04fa9385bdab56e090d48eff6169843",
+  "parent_sha": "0dd782097a38d1666792467d74adea9c8f6a63fb",
+  "reviewer": "antigravity@host",
+  "implementer": "codex@host",
+  "isolated_worktree": "C:\\Temp\\clinic-aci0284-review-45828169",
+  "checks": {
+    "candidate_sha_verified": true,
+    "parent_sha_verified": true,
+    "git_diff_whitespace_check": "PASS",
+    "changed_paths_count": 91,
+    "changed_paths_freeze_match": true,
+    "test_iam_scope": {
+      "status": "PASS",
+      "passed": 141,
+      "failed": 0,
+      "skipped": 0,
+      "suites_count": 9
+    },
+    "full_integration_regression": {
+      "status": "PASS",
+      "passed": 1503,
+      "failed": 0,
+      "skipped": 46,
+      "test_files_passed": 209
+    },
+    "typecheck_full": {
+      "status": "PASS",
+      "errors": 0
+    },
+    "iam_tests_tsconfig": {
+      "status": "PASS",
+      "errors": 0
+    },
+    "integration_build": {
+      "status": "PASS",
+      "errors": 0
+    },
+    "eslint": {
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0
+    },
+    "prettier": {
+      "status": "PASS"
+    },
+    "validate_agent_governance": {
+      "status": "PASS",
+      "agents": 13,
+      "schemas": 5
+    },
+    "validate_work_items": {
+      "status": "PASS"
+    },
+    "validate_handoffs": {
+      "status": "PASS",
+      "tasks": 155
+    },
+    "scan_sensitive_logs": {
+      "status": "PASS"
+    },
+    "verify_candidate_schema_self_hash": {
+      "status": "PASS"
+    },
+    "vr028401_snapshot_archive_hashes": {
+      "status": "PASS",
+      "matched_count": 28
+    }
+  },
+  "unverified_environments": [
+    "real PostgreSQL database (docker daemon offline on host; test:iam-scope:postgres prepared and verified)",
+    "external Dex OIDC provider live flow (synthetic RS256 token verification passed in production adapter chain)",
+    "live multi-browser E2E testing (synthetic harness and HTTP contract passed)"
+  ]
+}

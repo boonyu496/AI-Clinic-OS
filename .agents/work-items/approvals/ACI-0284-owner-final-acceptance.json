@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-028401",
+  "work_item_id": "ACI-0284",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-27T12:59:00.000Z",
+  "authorization_source": "Direct owner instruction: 批准放行",
+  "recording_clerk": "antigravity@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "accepted_candidate": {
+    "baseline_sha": "45828169b04fa9385bdab56e090d48eff6169843",
+    "parent_sha": "0dd782097a38d1666792467d74adea9c8f6a63fb",
+    "validation_report": "VR-028402",
+    "note": "Owner final acceptance granted upon non-implementer independent verification VR-028402 (CONDITIONAL_PASS), verifying all 8 matrix items (B-00 through B-07), closing F01~F03, passing 10 adversarial negative probes, and verifying 1503 full integration regression tests."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-028402",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0284-VR-028402.json",
+      "integrity_sha256": "b9b9851ed6a6b161fd1686050ef1cadeb208809dbd4ceec48549e2018ceba159",
+      "conclusion": "CONDITIONAL_PASS",
+      "note": "Production adapter chain, invitation revocation, instant session revocation, deactivation, two-key authority, and fail-closed audit verified. Real PG/Dex/E2E marked NOT_RUN."
+    }
+  ],
+  "closed_findings": [
+    {
+      "id": "F01",
+      "status": "CLOSED",
+      "resolution": "Fixed candidate 45828169, parent 0dd78209, 91 paths matched with candidate-freeze.json, clean detached checkout verified."
+    },
+    {
+      "id": "F02",
+      "status": "CLOSED",
+      "resolution": "Removed standalone evaluateStaffScopeRequest model from runner; verify-iam-scope-e2e.mjs directly executes production test suites."
+    },
+    {
+      "id": "F03",
+      "status": "CLOSED",
+      "resolution": "Production chain wiring: POST /v1/staff-identity/invitations/:id/revoke with DB conditional update + audit transaction, session current/revoke, deactivation check, two-key authority, and 503 audit fail-closed."
+    }
+  ],
+  "merge_decision": {
+    "decision": "MERGE_AUTHORIZED",
+    "authorized": true,
+    "executed": true,
+    "merge_scope": "Accept ACI-0284 G1-01-B IAM scope isolation, invitation revocation, and session instant revocation; advance G1 queue.",
+    "post_merge_gate": "GO_LIVE_WITHHELD and GL-OBS-5DAY remain in effect. No public exposure, no real patient pilot."
+  },
+  "not_accepted": [
+    "Public production traffic or DNS resolution",
+    "Real patient data or production clinical operation",
+    "PRODUCTION-READY status",
+    "Opening public ports 80/443 or removing firewall restrictions",
+    "Push to remote repository or public image registry",
+    "Lifting GO_LIVE_WITHHELD or deleting GL-OBS-5DAY before G1-G3 completion",
+    "Starting real patient pilot before G3 rehearsal"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0284-VR-028402.json",
+      "integrity_sha256": "b9b9851ed6a6b161fd1686050ef1cadeb208809dbd4ceec48549e2018ceba159"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0284-candidate-delivery/candidate-freeze.json",
+      "integrity_sha256": "a86715cce5210dcc11731dbe64fd4fc225e244fe45ebeee7bc59c1a446795da5"
+    }
+  ],
+  "integrity_sha256": "12f57d7870de12f05d3d6a5eca9dc7e9f35a9f51cb013da308c40647b35d1d50"
+}

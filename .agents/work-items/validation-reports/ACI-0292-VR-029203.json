@@ -1,0 +1,103 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-029203",
+  "work_item_id": "ACI-0292",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "Candidate 235898c90aa7ea1ac581f3ede1d3f6e317a33a67, Parent 2e1c186d18700d02e50f82a3ba18495e9412d6c9, Base 214d88682ba65e55f14a3fcc82a9e67ca8bfea6d",
+  "commands": [
+    "Clean detached worktree checkout verification",
+    "services/integration dispensing domain and route vitest",
+    "apps/doctor-web prescription panel and write gate vitest",
+    "TypeScript full workspace typecheck",
+    "Governance four checks (check-governance, check-work-items, check-handoffs, check-sensitive-logs)",
+    "Physical PostgreSQL, real ERPNext/FHIR/OIDC, browser/device E2E and production"
+  ],
+  "results": [
+    {
+      "command": "Clean detached worktree checkout verification",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0292-VR-029203.md",
+        "integrity_sha256": "a5a87ac009d967890ad2a4f66289c10860ddb655217912c72dab11dedb7932e4"
+      }
+    },
+    {
+      "command": "services/integration dispensing domain and route vitest",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0292-VR-029203.md",
+        "integrity_sha256": "a5a87ac009d967890ad2a4f66289c10860ddb655217912c72dab11dedb7932e4"
+      }
+    },
+    {
+      "command": "apps/doctor-web prescription panel and write gate vitest",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0292-VR-029203.md",
+        "integrity_sha256": "a5a87ac009d967890ad2a4f66289c10860ddb655217912c72dab11dedb7932e4"
+      }
+    },
+    {
+      "command": "TypeScript full workspace typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0292-VR-029203.md",
+        "integrity_sha256": "a5a87ac009d967890ad2a4f66289c10860ddb655217912c72dab11dedb7932e4"
+      }
+    },
+    {
+      "command": "Governance four checks (check-governance, check-work-items, check-handoffs, check-sensitive-logs)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0292-VR-029203.md",
+        "integrity_sha256": "a5a87ac009d967890ad2a4f66289c10860ddb655217912c72dab11dedb7932e4"
+      }
+    },
+    {
+      "command": "Physical PostgreSQL, real ERPNext/FHIR/OIDC, browser/device E2E and production",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0292-VR-029203.md",
+        "integrity_sha256": "a5a87ac009d967890ad2a4f66289c10860ddb655217912c72dab11dedb7932e4"
+      }
+    }
+  ],
+  "coverage": [
+    "DV-00 PASS: exact candidate 235898c9, schema 0 errors, self-digest matching, all 40 repo refs verified, F00-R2 closed",
+    "DV-01 simulated permission and second-check PASS; real identity UNVERIFIED",
+    "DV-02 exact barcode comparison and signed HMAC proof simulation PASS; real GTIN mapping UNVERIFIED",
+    "DV-03 FEFO batch allocation and exclusion simulation PASS; real ERPNext UNVERIFIED",
+    "DV-04 saveWithAudit transactional atomicity, audit rollback, and outcome-unknown original key read simulation PASS; physical PostgreSQL UNVERIFIED",
+    "DV-05 frontend write gate, button disabled when not scanned, and sessionStorage lock simulation PASS; browser reload UNVERIFIED",
+    "DV-06 stock-posting gate NOT_POSTED simulation PASS; real ERP/FHIR UNVERIFIED",
+    "DV-07 test suite 99/99 PASS, typecheck 0 errors, governance PASS; ready for owner final acceptance; production gates remain WITHHELD"
+  ],
+  "unverified_items": [
+    "Physical PostgreSQL transaction atomicity, network partition, and recovery injection",
+    "Real ERPNext item packaging barcode, GTIN, FEFO, expiry, quarantine, UOM, and stock ledger movement",
+    "Real Medplum/FHIR concurrent version conflicts and practitioner qualifications",
+    "Real clinical browser multi-tab sessions, offline network drops, and physical barcode scanner hardware",
+    "Production traffic cutover and live patient data (PHI)"
+  ],
+  "conclusion": "CONDITIONAL_PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0292-VR-029203.md",
+      "integrity_sha256": "a5a87ac009d967890ad2a4f66289c10860ddb655217912c72dab11dedb7932e4"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0292-R3/repair-delivery.md",
+      "integrity_sha256": "90d7c71ba5ebc1fbfd2fefd779fdfd750fa43e0fc6cfb3587b1c1106e2361df4"
+    }
+  ],
+  "integrity_sha256": "946a7cc8809477e1dba76bbb88371d6bbf652f7604309c3f63f2228d6d66cd74"
+}

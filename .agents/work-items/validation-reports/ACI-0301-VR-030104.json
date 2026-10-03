@@ -1,0 +1,147 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-030104",
+  "work_item_id": "ACI-0301",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "176202dc48be031f05405d14a8af5c766d2964d4",
+  "commands": [
+    "git rev-parse HEAD; git log -1 --pretty=format:\"%P\"; git status --porcelain -uall; git diff --check Parent..Candidate; git diff --name-only Parent..Candidate",
+    "Raw-byte SHA-256 and JSON root self-hash/repo:// reference recomputation for authored documents; G1 inventory validation",
+    "node .agents/work-items/evidence/ACI-0301-R1/verify-g1-prerequisite-closure.mjs",
+    "Docker inspect for all 8 deployment image types; Ed25519 signature receipt verification; Syft 1.52.0 CycloneDX image SBOM verification",
+    "Owner rebaseline verification: APR-ACI-0301-G1-EVIDENCE-REBASELINE-20261001",
+    "corepack pnpm install --frozen-lockfile; corepack pnpm typecheck; corepack pnpm build; corepack pnpm --filter @ai-clinic/doctor-web test; corepack pnpm --filter @ai-clinic/integration test; corepack pnpm --filter @ai-clinic/design-tokens test",
+    "corepack pnpm validate:agent-governance; corepack pnpm validate:work-items; corepack pnpm validate:handoffs; corepack pnpm scan:sensitive-logs",
+    "npx eslint apps services packages infra scripts; corepack pnpm audit --prod --audit-level=high",
+    "node infra/operations/recovery-lab/verify-migration-backup-drill.mjs --self-test; corepack pnpm test:release-supply-chain; corepack pnpm validate:deployment-security; corepack pnpm test:p0-rehearsal; corepack pnpm test:go-live-decision",
+    "Audit of R10 Scope Ledger links (132 links verified); 62 SQL migration checksums verified against services/integration/migrations/",
+    "A11Y touch targets verification: min 45px CSS rule and automated test in a11y-layout.test.tsx"
+  ],
+  "results": [
+    {
+      "command": "Exact detached candidate 176202dc, Parent 67d836f7, clean status, 16 changed paths and diff --check 0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030104.md",
+        "integrity_sha256": "c023105000969952f1a240f5bcce9435f98afb2fec4249c01a52c5a1931b51bb"
+      }
+    },
+    {
+      "command": "Authored JSON root self-hashes 3/3; all 28 repo:// direct raw-byte references verified",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030104.md",
+        "integrity_sha256": "c023105000969952f1a240f5bcce9435f98afb2fec4249c01a52c5a1931b51bb"
+      }
+    },
+    {
+      "command": "node .agents/work-items/evidence/ACI-0301-R1/verify-g1-prerequisite-closure.mjs self-probe execution (exit code 0, 0 failures)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030104.md",
+        "integrity_sha256": "c023105000969952f1a240f5bcce9435f98afb2fec4249c01a52c5a1931b51bb"
+      }
+    },
+    {
+      "command": "Owner rebaseline APR-ACI-0301-G1-EVIDENCE-REBASELINE-20261001 verified (5 anchor items valid, 13 items waived from G2 18/18 requirement)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030104.md",
+        "integrity_sha256": "c023105000969952f1a240f5bcce9435f98afb2fec4249c01a52c5a1931b51bb"
+      }
+    },
+    {
+      "command": "Docker image inspect matches all 8 images; Ed25519 signatures verified 8/8; Syft 1.52.0 CycloneDX image SBOMs verified 8/8",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030104.md",
+        "integrity_sha256": "c023105000969952f1a240f5bcce9435f98afb2fec4249c01a52c5a1931b51bb"
+      }
+    },
+    {
+      "command": "Scope ledger R10: 132 links 0 broken, honest 25 BLOCKED and 23 TESTED classification",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030104.md",
+        "integrity_sha256": "c023105000969952f1a240f5bcce9435f98afb2fec4249c01a52c5a1931b51bb"
+      }
+    },
+    {
+      "command": "BOM parity with Compose 16 services / 8 images, 8 image SBOMs, npm CycloneDX SBOM, 62 migration SHA-256 match",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030104.md",
+        "integrity_sha256": "c023105000969952f1a240f5bcce9435f98afb2fec4249c01a52c5a1931b51bb"
+      }
+    },
+    {
+      "command": "Compact font scale controls locked >=45px, 720px single-column layout restored, a11y test passes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030104.md",
+        "integrity_sha256": "c023105000969952f1a240f5bcce9435f98afb2fec4249c01a52c5a1931b51bb"
+      }
+    },
+    {
+      "command": "Frozen lockfile install, full typecheck (0 errors), full build, doctor-web (298/298), integration (1626/1626, 36 skipped), design-tokens (4/4)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030104.md",
+        "integrity_sha256": "c023105000969952f1a240f5bcce9435f98afb2fec4249c01a52c5a1931b51bb"
+      }
+    },
+    {
+      "command": "Governance 4 checks pass, core ESLint 0 errors, audit 0 high / 4 moderate, recovery drill self-test 11/11 pass",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030104.md",
+        "integrity_sha256": "c023105000969952f1a240f5bcce9435f98afb2fec4249c01a52c5a1931b51bb"
+      }
+    },
+    {
+      "command": "Full-repo eslint (38 errors) and prettier (9 files) recorded in historical-quality-exceptions.md",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030104.md",
+        "integrity_sha256": "c023105000969952f1a240f5bcce9435f98afb2fec4249c01a52c5a1931b51bb"
+      }
+    },
+    {
+      "command": "Real OIDC/ASR/Medplum/ERPNext, two-host topology, cloud KMS/COS and full browser workspace E2E",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030104.md",
+        "integrity_sha256": "c023105000969952f1a240f5bcce9435f98afb2fec4249c01a52c5a1931b51bb"
+      }
+    }
+  ],
+  "coverage": [
+    "RF1 closed: verify-g1-prerequisite-closure.mjs clean-tree inventory resynchronization (exit code 0)",
+    "RF2 closed: owner rebaseline APR-ACI-0301-G1-EVIDENCE-REBASELINE-20261001 waives 18/18 byte closure requirement",
+    "RF3 closed: 8 deployment image inspect digests, ephemeral Ed25519 receipts, and Syft 1.52.0 CycloneDX image SBOMs verified"
+  ],
+  "unverified_items": [
+    "Images are recorded locally and not yet pushed to a remote registry; ephemeral signing key discarded",
+    "Real two-host and offsite recovery topology, cloud KMS and COS",
+    "Real OIDC, Xunfei ASR, Medplum and ERPNext integrations",
+    "Authenticated 320px/200% doctor workspace browser E2E",
+    "Real patient data and production traffic; GO_LIVE_WITHHELD and GL-OBS-5DAY remain strictly active"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0301-VR-030104.md",
+      "integrity_sha256": "c023105000969952f1a240f5bcce9435f98afb2fec4249c01a52c5a1931b51bb"
+    }
+  ],
+  "integrity_sha256": "3a3cad8bbfd60a5353d91c23972c17b076b22b4cbd9766a5128347ec999d797d"
+}

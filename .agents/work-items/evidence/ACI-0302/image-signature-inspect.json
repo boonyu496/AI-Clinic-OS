@@ -1,0 +1,110 @@
+{
+  "candidate_sha": "176202dc48be031f05405d14a8af5c766d2964d4",
+  "receipt_git_path": ".agents/work-items/evidence/ACI-0301-R1/image-digest-receipts.json",
+  "receipt_raw_sha256": "2d1c19c3f6018eb74b2ba051592a0afe4fd718546bf5399453636cd73f657483",
+  "algorithm": "Ed25519",
+  "private_key_stored": false,
+  "key_scope": "Ephemeral local receipt key. Not the production backup key and not a registry signature.",
+  "go_live": "GO_LIVE_WITHHELD",
+  "verified": 8,
+  "total": 8,
+  "local_id_match": 0,
+  "images": [
+    {
+      "role": "integration-postgres",
+      "reference": "postgres:17-alpine",
+      "digest": "sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73",
+      "image_id": "sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73",
+      "distribution": "registry-digest-observed-locally",
+      "signature_ok": true,
+      "inspect": {
+        "present": false,
+        "error": "failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified. "
+      }
+    },
+    {
+      "role": "medplum-postgres",
+      "reference": "postgres:16-alpine",
+      "digest": "sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685",
+      "image_id": "sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685",
+      "distribution": "registry-digest-observed-locally",
+      "signature_ok": true,
+      "inspect": {
+        "present": false,
+        "error": "failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified. "
+      }
+    },
+    {
+      "role": "redis",
+      "reference": "redis:7-alpine",
+      "digest": "sha256:e7723ff73d963f5cc6d9c4643ea3d989527a402a319239054e9472a7fb9219a2",
+      "image_id": "sha256:e7723ff73d963f5cc6d9c4643ea3d989527a402a319239054e9472a7fb9219a2",
+      "distribution": "registry-digest-observed-locally",
+      "signature_ok": true,
+      "inspect": {
+        "present": false,
+        "error": "failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified. "
+      }
+    },
+    {
+      "role": "medplum-server",
+      "reference": "medplum/medplum-server:5.1.29",
+      "digest": "sha256:723989f86d3445926acdf382c40bbd153bc9cf19dcdc017ee6e66d84704e6465",
+      "image_id": "sha256:723989f86d3445926acdf382c40bbd153bc9cf19dcdc017ee6e66d84704e6465",
+      "distribution": "registry-digest-observed-locally",
+      "signature_ok": true,
+      "inspect": {
+        "present": false,
+        "error": "failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified. "
+      }
+    },
+    {
+      "role": "dex",
+      "reference": "dexidp/dex:v2.41.1",
+      "digest": "sha256:bc7cfce7c17f52864e2bb2a4dc1d2f86a41e3019f6d42e81d92a301fad0c8a1d",
+      "image_id": "sha256:bc7cfce7c17f52864e2bb2a4dc1d2f86a41e3019f6d42e81d92a301fad0c8a1d",
+      "distribution": "registry-digest-observed-locally",
+      "signature_ok": true,
+      "inspect": {
+        "present": false,
+        "error": "failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified. "
+      }
+    },
+    {
+      "role": "integration",
+      "reference": "clinic-os/production-integration:67d836f7bf94",
+      "digest": "sha256:48c7507e11258cab5ad4b4e62d795414070bd07c89055b4e9f7fbb249f27f8fd",
+      "image_id": "sha256:48c7507e11258cab5ad4b4e62d795414070bd07c89055b4e9f7fbb249f27f8fd",
+      "distribution": "local-image-id",
+      "signature_ok": true,
+      "inspect": {
+        "present": false,
+        "error": "failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified. "
+      }
+    },
+    {
+      "role": "mariadb",
+      "reference": "mariadb:11.8",
+      "digest": "sha256:2439dcd7d14010ecd1ff7a4e1c5abe8e208c34fe35290744deeeaac3569043c3",
+      "image_id": "sha256:2439dcd7d14010ecd1ff7a4e1c5abe8e208c34fe35290744deeeaac3569043c3",
+      "distribution": "registry-digest-observed-locally",
+      "signature_ok": true,
+      "inspect": {
+        "present": false,
+        "error": "failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified. "
+      }
+    },
+    {
+      "role": "erpnext",
+      "reference": "clinic-os/production-erpnext-marley:60ee5e637adf",
+      "digest": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+      "image_id": "sha256:8e5fdae51b16622a81451663f7137c793c685cdf6d072f55a677cf8798b2dc54",
+      "distribution": "local-image-id",
+      "signature_ok": true,
+      "inspect": {
+        "present": false,
+        "error": "failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified. "
+      }
+    }
+  ]
+}

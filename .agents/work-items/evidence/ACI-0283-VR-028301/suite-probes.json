@@ -1,0 +1,7 @@
+{
+  "classification": "TEST_HELPER_ONLY_NOT_PRODUCTION_EXPLOIT",
+  "crossClinicAllowed": true,
+  "unknownActionAllowed": true,
+  "httpEndpointAllowed": true,
+  "shortBearerUnredacted": true
+}

@@ -1,0 +1,189 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-028504",
+  "work_item_id": "ACI-0285",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "aa2f7a0a839d372fd61b2759a1a000216a3318b9 parent=95a897f6cce3b8521d800037d0b7d87f9f5ec047 baseline=45828169b04fa9385bdab56e090d48eff6169843",
+  "commands": [
+    "node .agents/work-items/evidence/ACI-0285-VR-028504/verify-independent.cjs",
+    "python Draft202012Validator work-item agent-output task-request validation-report",
+    "node infra/operations/pre-pilot-gates/verify-clin-core-e2e.mjs --self-test",
+    "node --test infra/operations/pre-pilot-gates/verify-clin-core-e2e.test.mjs",
+    "corepack pnpm exec prettier --ignore-path empty-ignore.txt --check ruling and contract files",
+    "corepack pnpm validate:agent-governance",
+    "corepack pnpm validate:work-items",
+    "corepack pnpm validate:handoffs",
+    "corepack pnpm scan:sensitive-logs",
+    "corepack pnpm typecheck",
+    "corepack pnpm --filter @ai-clinic/integration exec tsc -p tsconfig.clin-core-tests.json --noEmit",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run --maxWorkers=2",
+    "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run --maxWorkers=2"
+  ],
+  "results": [
+    {
+      "command": "node .agents/work-items/evidence/ACI-0285-VR-028504/verify-independent.cjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028504/independent-identity.json",
+        "integrity_sha256": "d0294bca1ec941d31fba3ee2f09d95ead32c2295c416eb7367b5f85ffedbe0a8"
+      }
+    },
+    {
+      "command": "python Draft202012Validator work-item agent-output task-request validation-report",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028504/schema-results.json",
+        "integrity_sha256": "758d662b3766ed276edca0d70e35a6b91c57c59199de6bdff317fd87b70f8917"
+      }
+    },
+    {
+      "command": "node infra/operations/pre-pilot-gates/verify-clin-core-e2e.mjs --self-test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028504/model.txt",
+        "integrity_sha256": "6c3c1928d61bcd9d1ca8d4a208dfef059d88fd4093e2f270c3b3e2f8006e7ba1"
+      }
+    },
+    {
+      "command": "node --test infra/operations/pre-pilot-gates/verify-clin-core-e2e.test.mjs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028504/model-unit.txt",
+        "integrity_sha256": "17c523042fe59895e1613307b359a5ce94453fa8d82a9a5e326bcd7a8cab263a"
+      }
+    },
+    {
+      "command": "corepack pnpm exec prettier --ignore-path empty-ignore.txt --check ruling and contract files",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028504/prettier.txt",
+        "integrity_sha256": "6c0dc3a517a91e35c5bab1759427c63df034b405b0170a2d9673fcd94593375d"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:agent-governance",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028504/governance.txt",
+        "integrity_sha256": "da900b334fa92b93746a1f071a8cc22e8ce05772a429e9eceaeec63c49e5deb2"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:work-items",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028504/work-items.txt",
+        "integrity_sha256": "881f6a186d8f19566e30756611e5e8bab5ffdef1891b63f20aa59dc0e3081382"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:handoffs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028504/handoffs.txt",
+        "integrity_sha256": "b4d40ba4f895560792c9d1346f7c0652897071ef8446608f636659de42ee755c"
+      }
+    },
+    {
+      "command": "corepack pnpm scan:sensitive-logs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028504/sensitive.txt",
+        "integrity_sha256": "f11105a1288e71d3e3fc64dd4a158bb67cb7b59575b8de976996196255c7198a"
+      }
+    },
+    {
+      "command": "corepack pnpm typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028504/typecheck.txt",
+        "integrity_sha256": "d138e7c99f3481403296cd25a41ffe66366c7b6a768362237cb7dadd5fcc3688"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec tsc -p tsconfig.clin-core-tests.json --noEmit",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028504/clin-types.txt",
+        "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run --maxWorkers=2",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028504/integration-full.json",
+        "integrity_sha256": "05d6ac9b1e31963eae83313ca90cb9e74c0421044535009ce16fd902e43066a9"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run --maxWorkers=2",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028504/frontend-full.json",
+        "integrity_sha256": "00f61d85abf3e2f59c685c67da948c483fda01ef772283ac174fcd0cc868c1b2"
+      }
+    }
+  ],
+  "coverage": [
+    "CC-00: FAIL: git identity and 64 hashes pass; in-tree matrix still names candidate-binding.json for failed SHA 95a897f6",
+    "CC-01: PASS: adapter and route contract tests passed; external Medplum NOT_RUN",
+    "CC-02: PASS: simulated receipt and audit-fault tests passed; real PostgreSQL 6 skipped",
+    "CC-03: PASS: Option A contracts match; registration allowed and physician-only actions denied",
+    "CC-04: PASS: cross-tenant and cross-clinic negatives passed; no production delta from parent",
+    "CC-05: PASS: simulated audit rollback and outcome-unknown retention passed; physical commit NOT_RUN",
+    "CC-06: PASS: doctor-web 273/273 including recovery component; browser E2E NOT_RUN",
+    "CC-07: FAIL: explicit Prettier fails on the owner ruling; default ignore made the prior format PASS vacuous"
+  ],
+  "unverified_items": [
+    "cursor@host committed ancestor 39f137e0 and cannot sign final independent acceptance",
+    "Physical PostgreSQL, external Medplum, Dex, and browser E2E NOT_RUN",
+    "52 Integration pending tests are not passed, including 6 clin-core-postgres tests",
+    "GO_LIVE_WITHHELD and GL-OBS-5DAY retained"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0285-VR-028504.md",
+      "integrity_sha256": "9ab33aa22b827867c6fdc97c2d0d200f9a4792766e44f8556422a4c9c7b7262e"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028504/matrix-results.json",
+      "integrity_sha256": "4e1cc9122b07bcd50f0dbc9021906d6d8e4ee6e1e2aa2b69c4e40305f6b481c9"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028504/independent-identity.json",
+      "integrity_sha256": "d0294bca1ec941d31fba3ee2f09d95ead32c2295c416eb7367b5f85ffedbe0a8"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028504/schema-results.json",
+      "integrity_sha256": "758d662b3766ed276edca0d70e35a6b91c57c59199de6bdff317fd87b70f8917"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028504/prettier.txt",
+      "integrity_sha256": "6c0dc3a517a91e35c5bab1759427c63df034b405b0170a2d9673fcd94593375d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028504/independent-probe.test.ts",
+      "integrity_sha256": "22f6719ba1b5e82923c71abee8bc4621d684baaefbd9fdaf85132bc215ddcea1"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028504/integration-full.json",
+      "integrity_sha256": "05d6ac9b1e31963eae83313ca90cb9e74c0421044535009ce16fd902e43066a9"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028504/frontend-full.json",
+      "integrity_sha256": "00f61d85abf3e2f59c685c67da948c483fda01ef772283ac174fcd0cc868c1b2"
+    }
+  ],
+  "integrity_sha256": "5ad2a787054adf76eba68a57eee916dff0e55135e72b2943a26d4f43a2582c3e"
+}

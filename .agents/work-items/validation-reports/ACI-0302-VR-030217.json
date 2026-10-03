@@ -1,0 +1,95 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-030217",
+  "work_item_id": "ACI-0302",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "6e82ffc38a18bab592d94f18b90285dc45d3bd88",
+  "parent_commit": "7baa5f4b8d5bccb972bccdb0df1282e4eeb49225",
+  "changed_paths": [
+    ".agents/work-items/ACI-0302.json",
+    ".agents/work-items/agent-outputs/ACI-0302.json",
+    ".agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003095143.json",
+    ".agents/work-items/handoffs/ACI-0302.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "infra/operations/aci-0302/verify-dimension24-receipts.cjs",
+    "infra/operations/aci-0302/verify-dimension24-receipts.test.cjs",
+    "output/playwright/evidence/dimension4-20261003095143/01_dim4_operations_dashboard_reviewed.png",
+    "output/playwright/simulate-dimension4-reconcile.cjs"
+  ],
+  "commands": [
+    "git worktree add --detach C:\\\\Temp\\\\aci-0302-review-6e82ffc3 6e82ffc38a18bab592d94f18b90285dc45d3bd88; verify HEAD, Parent, git diff --check and changed paths",
+    "git diff --name-only 7baa5f4b8d5bccb972bccdb0df1282e4eeb49225..HEAD matched 10/10 declared changed_paths",
+    "node infra/operations/aci-0302/verify-dimension24-receipts.cjs --receipt .agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003095143.json",
+    "node --test infra/operations/aci-0302/verify-dimension24-receipts.test.cjs infra/operations/aci-0302/verify-dimension3.test.cjs",
+    "corepack pnpm validate:agent-governance; validate:work-items; validate:handoffs; scan:sensitive-logs",
+    "Adversarial test suite: reversed FEFO rejected, non-417 error rejected, negative stock accidental 200 guarded, zero dirty write enforced"
+  ],
+  "results": [
+    {
+      "command": "Exact Candidate, Parent, diff check and changed_paths 1-to-1 match",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030217.md",
+        "integrity_sha256": "d55756afacc261b697a4c79c97b3c6f3abb6261c514cdf5016a82d28ae0e70ef"
+      }
+    },
+    {
+      "command": "S4 official receipt verifier with strengthened FEFO and zero-dirty-write assertions",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003095143.json",
+        "integrity_sha256": "096da1df20022d566e32e33226b9f0eb037ff97330aea4e9767b57b194da62a1"
+      },
+      "note": "4/4 scenarios passed; multi-batch allocation ascending confirmed; Frappe 417 Insufficient Stock confirmed; recovery 6 negative probes rejected with zero dirty writes; payment ID captured and read back."
+    },
+    {
+      "command": "Receipt unit tests and adversarial probes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://infra/operations/aci-0302/verify-dimension24-receipts.test.cjs",
+        "integrity_sha256": "0fc545289517c5f37059cafeb59cd1d91029579d506c53003531856db5da3cc1"
+      },
+      "note": "26/26 tests passed (18 dimension 4 + 8 dimension 3)."
+    },
+    {
+      "command": "Governance four checks and sensitive log scan",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030217.md",
+        "integrity_sha256": "d55756afacc261b697a4c79c97b3c6f3abb6261c514cdf5016a82d28ae0e70ef"
+      }
+    }
+  ],
+  "coverage": [
+    "Independent static, receipt, and unit verification of Candidate 6e82ffc38a18bab592d94f18b90285dc45d3bd88 against Parent 7baa5f4b8d5bccb972bccdb0df1282e4eeb49225.",
+    "Verified F01-F05 closed findings: FEFO ascending check, Frappe 417 parsing + accidental 200 cancel protection, recovery 6 negative probes + zero dirty writes, payment ID readback, and 10/10 screenshot + paths alignment.",
+    "Conducted in clean isolated worktree without live production keys or PHI."
+  ],
+  "unverified_items": [
+    "Dimension 2 full negative clinical safety rule engine suite remains UNVERIFIED in this rehearsal iteration.",
+    "Independent live human observation on physical hardware in clinical setting not performed.",
+    "Production traffic enablement withheld; GO_LIVE_WITHHELD and GL-OBS-5DAY remain active."
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030217.md",
+      "integrity_sha256": "d55756afacc261b697a4c79c97b3c6f3abb6261c514cdf5016a82d28ae0e70ef"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003095143.json",
+      "integrity_sha256": "096da1df20022d566e32e33226b9f0eb037ff97330aea4e9767b57b194da62a1"
+    }
+  ],
+  "integrity_sha256": "466817f9fd6ee8314ecf0e78ae31c878a9d72a97c88d81600fdde9e358602001"
+}

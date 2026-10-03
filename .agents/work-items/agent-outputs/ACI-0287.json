@@ -1,0 +1,161 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0287b001-2026-4287-b287-000000000001",
+  "work_item_id": "ACI-0287",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-safety",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0287a001-2026-4287-a287-000000000002",
+  "causation_id": "0287a001-2026-4287-a287-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-03-A rule pack implementation"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "document",
+      "uri": "repo://.agents/work-items/evidence/ACI-0287-KNOW-RULE/three-category-rule-pack-cosign-ledger.json",
+      "integrity_sha256": "822b57b46c1ec0cb09d464571bd563ec8f1ed5b0f8b5c41fc50e75d2b8bab008",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "document",
+      "uri": "repo://.agents/work-items/evidence/ACI-0287-KNOW-RULE/physician-rule-pack-cosign-stub.md",
+      "integrity_sha256": "8533fa6e42609bf6fea4234e869c25a92b84aa481b82d903414d1c06fb31e9e6",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "document",
+      "uri": "repo://docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md",
+      "integrity_sha256": "07c52a8f6eafbf209b3a8abed4289c84ea515b269c54c7f9fe9c6c89010e7cee",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-G103A-AUTHORIZATION",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "policy_ruling"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "G1-03-A (KNOW-RULE-01) 三类用药规则包会签与 docs/31 口径修订完成。彻底废除中药与合用推荐“可选/关闭”的旧口径，依据 ADR-039 与 G0-02 裁决对齐为最终生产系统必交能力（SCOPE-KNOW-01～03）。建立西药、中药方剂、跨药种相互作用三类规则包的标准化治理、防篡改四铁律状态机与执业医师书面会签存根。packages/prescription-safety 与 services/integration 治理单测全绿，全仓类型检查 0 错误，治理四检全通过。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://packages/prescription-safety/src/three-category-governance.ts",
+      "integrity_sha256": "0b464ce15e96d1744be741dc6677774204d4d9c29e2eca18ab4b013c93d2ad38",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://packages/prescription-safety/src/three-category-governance.test.ts",
+      "integrity_sha256": "e911267cce65db78ea430afc4d2f8955058c0af55511808824d4857fb5190994",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://packages/prescription-safety/src/rule-pack-registry.ts",
+      "integrity_sha256": "9e2480e7843459da7f48bcc8bc110d8847876a181cbf1e450a59b63ef2671353",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/safety-rule-pack-governance.ts",
+      "integrity_sha256": "22fdf689ede139ec3f9ec8ab4659a2ef9c7d9dfe583ea61161476ec6ba1ab46b",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/domain/safety-rule-pack-governance.test.ts",
+      "integrity_sha256": "2d0275d3098c40d9a8c34c7abbabc04a863f74d90309819dd684461dd35643ea",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "BOUND-G1-03A-DOCS31-CONF02-REVISED-MANDATORY-BASELINE",
+    "BOUND-G1-03A-THREE-CATEGORY-RULE-PACKS-COSIGNED",
+    "BOUND-G1-03A-FOUR-TAMPER-PROOFING-IRON-RULES",
+    "BOUND-G1-03A-STRUCTURED-ABSTENTION-WHEN-UNCOVERED"
+  ],
+  "risk_and_fallback": "高风险规则包变更已通过代码与执业医师书面会签存根锁定。真实未会签包生产加载被系统硬拦截。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "独立复核人（codex@host）复核 docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md 口径彻底修正",
+      "独立复核三类规则包防篡改治理评估器与测试套件（packages/prescription-safety 及 services/integration）",
+      "独立核验执业医师书面会签凭据存根与台账哈希",
+      "确认主体分离：实施者 antigravity@host 不进行自我最终验收"
+    ],
+    "blocked_by": [
+      "GO_LIVE_WITHHELD remains in effect",
+      "GL-OBS-5DAY remains in effect"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-03-A rule pack implementation"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0287.json",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementation principal antigravity@host"
+    },
+    "validation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0287.json",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Independent validation principal codex@host"
+    },
+    "approval_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Approver project_owner@ai-clinic-os"
+    },
+    "separation_status": "VERIFIED_SEPARATE_ACTORS"
+  },
+  "status": "PRODUCED",
+  "integrity_sha256": "7f3815e66da65182ded848a6cac72c45020a690cb19639d946576b8e898f8468"
+}

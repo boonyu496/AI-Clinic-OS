@@ -1,0 +1,107 @@
+{
+  "kind": "ACI-0290-final-v1-repair-candidate",
+  "candidate_sha": "5163adf12b8c8431056463e40dad2723daa3e6f0",
+  "parent_sha": "b7b80418a98e9157cdef55f5d1b073b6024cad96",
+  "comparison_base_sha": "0dd782097a38d1666792467d74adea9c8f6a63fb",
+  "tree_sha": "d252823a1258a23cbaf1b9f843027d068e89e954",
+  "changed_paths": [
+    ".agents/work-items/ACI-0290.json",
+    ".agents/work-items/agent-outputs/ACI-0290.json",
+    ".agents/work-items/handoffs/ACI-0290.md",
+    ".agents/work-items/human-gates/ACI-0290-D05-V1-RULING.md",
+    ".agents/work-items/task-requests/ACI-0290.json"
+  ],
+  "cumulative_changed_paths": [
+    ".agents/work-items/ACI-0290.json",
+    ".agents/work-items/agent-outputs/ACI-0290.json",
+    ".agents/work-items/handoffs/ACI-0290.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/human-gates/ACI-0290-D05-V1-RULING.md",
+    ".agents/work-items/task-requests/ACI-0290.json",
+    "apps/doctor-web/src/AppPrescriptionPanel.test.tsx",
+    "apps/doctor-web/src/AppPrescriptionPanel.tsx",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "services/integration/src/domain/prescription-print.test.ts",
+    "services/integration/src/domain/prescription-print.ts",
+    "services/integration/src/domain/prescription.ts",
+    "services/integration/src/routes/prescriptions.test.ts",
+    "services/integration/src/routes/prescriptions.ts"
+  ],
+  "files": [
+    {
+      "path": ".agents/work-items/ACI-0290.json",
+      "git_blob_raw_sha256": "4057be28f1220e5ef26eb73591b2cea30566ac3b66d3a45bb844b54a19cbdd02"
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0290.json",
+      "git_blob_raw_sha256": "44772c6997d950c15a87588c85c2e7644e244c429f6127c7d5b8b5e41ab1c4d4"
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0290.md",
+      "git_blob_raw_sha256": "36f8d40a2c13ca43433b574792af482fcfb6683e9088da6ac6e7475e28df999f"
+    },
+    {
+      "path": ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+      "git_blob_raw_sha256": "f33a7accf8df91240cddf903e07d359d69382a2f66a7bc071d063eee664fe38e"
+    },
+    {
+      "path": ".agents/work-items/human-gates/ACI-0290-D05-V1-RULING.md",
+      "git_blob_raw_sha256": "697271d6f0150baf2ec8bec1b128ffba74b5ebec36695b8e05ab1bfabf73c475"
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0290.json",
+      "git_blob_raw_sha256": "e19b90eba491ef0172c4e5204ac388faad30802f9d6d9294ad7f893e66354c69"
+    },
+    {
+      "path": "apps/doctor-web/src/AppPrescriptionPanel.test.tsx",
+      "git_blob_raw_sha256": "9a7f39dc0ed3accb1d263a230cab9a98bb50b4d38c2708892eef75839d5bb353"
+    },
+    {
+      "path": "apps/doctor-web/src/AppPrescriptionPanel.tsx",
+      "git_blob_raw_sha256": "27f87443b06cdbbad7706be88ead78c97f61da1240f60c1ef477636b5b7f6e42"
+    },
+    {
+      "path": "apps/doctor-web/src/api/clinic-api.ts",
+      "git_blob_raw_sha256": "d1bb2ae0f954c9f1da2ec4fd8365ac90eedbcb833f4315dc6418b4653e3e0b19"
+    },
+    {
+      "path": "docs/05-INTEGRATION-CONTRACT.md",
+      "git_blob_raw_sha256": "6f24e8db2e851022bdb81039e4c60c8e3ca7a8928cc7b3b3b9c53ea18bd0f09a"
+    },
+    {
+      "path": "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+      "git_blob_raw_sha256": "8f6e9752974dbaee3ae2bc8d5642879946c5de34eabdb070eee607fcb2174b9a"
+    },
+    {
+      "path": "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+      "git_blob_raw_sha256": "d8ff45dc240cc98b77ff47c423d9491eaad40a2de48a646ba6afa23965707d07"
+    },
+    {
+      "path": "services/integration/src/domain/prescription-print.test.ts",
+      "git_blob_raw_sha256": "d8092b28786f55c81bdb3e81b878e1276f34823540a2c98df59ea8abbb0409d8"
+    },
+    {
+      "path": "services/integration/src/domain/prescription-print.ts",
+      "git_blob_raw_sha256": "186665c5bf1ff0c308b82371260b1acde7db5dee27e7916fdf70b4104c842040"
+    },
+    {
+      "path": "services/integration/src/domain/prescription.ts",
+      "git_blob_raw_sha256": "af504443460bae18e857956974cff373cb5f0dfc8dd1680516e352689afba7f2"
+    },
+    {
+      "path": "services/integration/src/routes/prescriptions.test.ts",
+      "git_blob_raw_sha256": "43b1614ff428aeb31ab17d28b1ebdb52ac0b19a0b48dfef934d60e4608970e61"
+    },
+    {
+      "path": "services/integration/src/routes/prescriptions.ts",
+      "git_blob_raw_sha256": "54ac3ce4eb3bd04af6ab616d496a3d3f685e997b5f413ff6b21fb08b4e20d5cf"
+    }
+  ],
+  "schema_self_hashes": "3/3 PASS",
+  "repo_refs": "26/26 PASS from Git tree",
+  "status": "AWAITING_VALIDATION",
+  "review_boundary": "repair-author selfcheck; non-repairer independent validation outstanding; user selected frozen v1"
+}

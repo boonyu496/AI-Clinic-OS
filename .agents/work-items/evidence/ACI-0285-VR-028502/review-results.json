@@ -1,0 +1,121 @@
+{
+  "schema": "aci-0285-review-results-v1",
+  "timestamp": "2026-09-27T15:36:42.422078+00:00",
+  "reviewer": "antigravity@host",
+  "candidate": "39f137e0138b4e582265d41d30e9b431c1c177ad",
+  "parent": "45828169b04fa9385bdab56e090d48eff6169843",
+  "isolated_worktree": "C:/Temp/clinic-aci0285-review-39f137e0",
+  "commands": [
+    {
+      "command": "git -C C:/Temp/clinic-aci0285-review-39f137e0 rev-parse HEAD",
+      "exit_code": 0,
+      "status": "PASS",
+      "output_summary": "39f137e0138b4e582265d41d30e9b431c1c177ad"
+    },
+    {
+      "command": "git -C C:/Temp/clinic-aci0285-review-39f137e0 log -1 --pretty=format:%P",
+      "exit_code": 0,
+      "status": "PASS",
+      "output_summary": "45828169b04fa9385bdab56e090d48eff6169843"
+    },
+    {
+      "command": "git -C C:/Temp/clinic-aci0285-review-39f137e0 diff --check 45828169..HEAD",
+      "exit_code": 0,
+      "status": "PASS",
+      "output_summary": "Clean (no whitespace or conflict marker errors)"
+    },
+    {
+      "command": "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 install --frozen-lockfile",
+      "exit_code": 0,
+      "status": "PASS",
+      "output_summary": "Done in 3.7s using pnpm v11.16.0"
+    },
+    {
+      "command": "node C:/Temp/clinic-aci0285-review-39f137e0/infra/operations/pre-pilot-gates/verify-clin-core-e2e.mjs --self-test",
+      "exit_code": 0,
+      "status": "PASS",
+      "output_summary": "total=36 passed=36 failed=0 CLIN_CORE_MODEL_SELF_TEST=PASS"
+    },
+    {
+      "command": "node --test C:/Temp/clinic-aci0285-review-39f137e0/infra/operations/pre-pilot-gates/verify-clin-core-e2e.test.mjs",
+      "exit_code": 0,
+      "status": "PASS",
+      "output_summary": "tests=6 pass=6 fail=0"
+    },
+    {
+      "command": "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 --filter @ai-clinic/integration exec vitest run src/routes/clin-core-chain.test.ts",
+      "exit_code": 0,
+      "status": "PASS",
+      "output_summary": "1 test file passed, 25 tests passed"
+    },
+    {
+      "command": "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 --filter @ai-clinic/integration exec vitest run src/routes/patients.test.ts src/routes/encounters.test.ts src/adapters/medplum/medplum-clinical-gateway.test.ts src/database/patient-confirmation-gate.test.ts src/database/patient-confirmation-audit-repository.test.ts src/routes/clin-core-chain.test.ts",
+      "exit_code": 0,
+      "status": "PASS",
+      "output_summary": "6 test files passed, 148 tests passed"
+    },
+    {
+      "command": "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 --filter @ai-clinic/doctor-web exec vitest run src/api/encounter-start-recovery.test.ts src/workspace/EncounterStartRecovery.test.tsx",
+      "exit_code": 0,
+      "status": "PASS",
+      "output_summary": "2 test files passed, 6 tests passed"
+    },
+    {
+      "command": "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 --filter @ai-clinic/integration exec vitest run src/testing/clin-core-postgres.test.ts",
+      "exit_code": 0,
+      "status": "NOT_RUN",
+      "output_summary": "6 tests skipped (CLIN_CORE_TEST_DATABASE_URL is absent; physical PostgreSQL not run)"
+    },
+    {
+      "command": "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 typecheck",
+      "exit_code": 0,
+      "status": "PASS",
+      "output_summary": "0 errors across all workspace projects"
+    },
+    {
+      "command": "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 --filter @ai-clinic/integration exec tsc -p tsconfig.clin-core-tests.json",
+      "exit_code": 0,
+      "status": "PASS",
+      "output_summary": "0 errors"
+    },
+    {
+      "command": "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 exec eslint <changed-files-slice>",
+      "exit_code": 0,
+      "status": "PASS",
+      "output_summary": "0 errors, 0 warnings"
+    },
+    {
+      "command": "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 exec prettier --check <changed-files-slice>",
+      "exit_code": 0,
+      "status": "PASS",
+      "output_summary": "All matched files use Prettier code style"
+    },
+    {
+      "command": "governance checks (check-governance, check-work-items, check-handoffs, check-sensitive-logs)",
+      "exit_code": 0,
+      "status": "PASS",
+      "output_summary": "All 4 governance checks passed"
+    },
+    {
+      "command": "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 --filter @ai-clinic/integration exec vitest run",
+      "exit_code": 0,
+      "status": "PASS",
+      "output_summary": "210 passed files / 16 skipped; 1557 passed tests / 52 skipped / 0 failed"
+    },
+    {
+      "command": "corepack pnpm --dir C:/Temp/clinic-aci0285-review-39f137e0 --filter @ai-clinic/doctor-web exec vitest run",
+      "exit_code": 0,
+      "status": "PASS",
+      "output_summary": "53 passed files; 273 passed tests / 0 failed"
+    }
+  ],
+  "open_issues": [
+    {
+      "id": "R1-F07",
+      "severity": "P2",
+      "title": "工单接诊资格限制与现行权限文档/实现冲突，需受控澄清",
+      "status": "OPEN",
+      "action_required": "待项目所有者 project_owner@ai-clinic-os 裁决区分登记接诊（NURSE/CLINIC_ADMIN）与医生完成/签署（DOCTOR+PHYSICIAN）。"
+    }
+  ]
+}

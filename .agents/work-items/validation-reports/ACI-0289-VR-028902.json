@@ -1,0 +1,162 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-028902",
+  "work_item_id": "ACI-0289",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "Candidate=6d3c7716813fb41bab55fbd646cf7a0e1a346644; Parent=ecbf7b1f2013f078a1a741e23967be497740a397; tree=552cfd4e1f4dbd17a929903ab42e6ec133e62f92",
+  "commands": [
+    "git worktree add --detach C:\\\\Temp\\\\clinic-aci0289-review-6d3c771 6d3c7716813fb41bab55fbd646cf7a0e1a346644",
+    "independent blob and repo:// hash verification",
+    "nested allergy bypass probe",
+    "corepack pnpm --filter @ai-clinic/prescription-safety test",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run six safety files",
+    "corepack pnpm typecheck",
+    "corepack pnpm exec eslint and prettier on 10 candidate TypeScript paths",
+    "corepack pnpm validate:agent-governance",
+    "corepack pnpm validate:work-items",
+    "corepack pnpm validate:handoffs",
+    "corepack pnpm scan:sensitive-logs",
+    "physical PostgreSQL, Medplum, Dex, browser, production load"
+  ],
+  "results": [
+    {
+      "command": "exact Candidate, Parent, tree, 29 paths and 30 repo refs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028902/candidate-integrity.json",
+        "integrity_sha256": "5b85ce4abba181b4ce43a73963324714fdc353fcc486dd6327642a376400f519"
+      }
+    },
+    {
+      "command": "nested allergy bypassSafety false on evaluate HTTP",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028902/nested-bypass-probe.json",
+        "integrity_sha256": "ee37acc3136fbc3e2f1cd9430c9bdffbfb7c9e272bdc78affa87c96ea584149d"
+      }
+    },
+    {
+      "command": "prescription-safety package tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028902/package-tests.log",
+        "integrity_sha256": "efff7ff011f6adad6c6c711a6665412ba0cd9708fa523096edc423ea5c0f35bb"
+      }
+    },
+    {
+      "command": "six integration safety test files",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028902/integration-tests.log",
+        "integrity_sha256": "fcc7bc940d5193f34caac0f02f84b49f4b58fdf2807c940cfbfe2266e0039975"
+      }
+    },
+    {
+      "command": "corepack pnpm typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028902/typecheck.log",
+        "integrity_sha256": "e37debe5d41683d305fdf91763f49881eecfde56846f1ae338c68c959e2086e1"
+      }
+    },
+    {
+      "command": "eslint on 10 candidate TypeScript paths",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028902/eslint.log",
+        "integrity_sha256": "ef50938a9ed441011a1027ac5ae9fff519356bec85d6bddc8801cf1870996254"
+      }
+    },
+    {
+      "command": "prettier on 10 candidate TypeScript paths",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028902/prettier.log",
+        "integrity_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      }
+    },
+    {
+      "command": "governance agent, work items, handoffs, sensitive logs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028902/governance-agent.log",
+        "integrity_sha256": "b0a4e5c806f95439815b10d5a41efbadf45da896e71c21e742e42261cc4a7456"
+      }
+    }
+  ],
+  "coverage": [
+    "SAFE-00 exact candidate and source hashes",
+    "SAFE-01 fixed safety scenarios at simulation level",
+    "SAFE-02 nested bypass rejection",
+    "SAFE-03 organ dose unit abstention",
+    "SAFE-04 composite package outcome",
+    "SAFE-05 typecheck lint format governance",
+    "SAFE-06 real environment withheld"
+  ],
+  "unverified_items": [
+    "physical PostgreSQL, Medplum, Dex, browser and production load NOT_RUN",
+    "evaluateCompositeSafety is not called by the production prescription route",
+    "real signed dose rules and patient lab facts were not loaded"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0289-VR-028902.md",
+      "integrity_sha256": "4fe38f3116d1d580428fca6b3e5cd60b4012805ea468577ba24709fe4825d7bd"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028902/candidate-integrity.json",
+      "integrity_sha256": "5b85ce4abba181b4ce43a73963324714fdc353fcc486dd6327642a376400f519"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028902/nested-bypass-probe.json",
+      "integrity_sha256": "ee37acc3136fbc3e2f1cd9430c9bdffbfb7c9e272bdc78affa87c96ea584149d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028902/package-tests.log",
+      "integrity_sha256": "efff7ff011f6adad6c6c711a6665412ba0cd9708fa523096edc423ea5c0f35bb"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028902/integration-tests.log",
+      "integrity_sha256": "fcc7bc940d5193f34caac0f02f84b49f4b58fdf2807c940cfbfe2266e0039975"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028902/typecheck.log",
+      "integrity_sha256": "e37debe5d41683d305fdf91763f49881eecfde56846f1ae338c68c959e2086e1"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028902/eslint.log",
+      "integrity_sha256": "ef50938a9ed441011a1027ac5ae9fff519356bec85d6bddc8801cf1870996254"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028902/prettier.log",
+      "integrity_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028902/governance-agent.log",
+      "integrity_sha256": "b0a4e5c806f95439815b10d5a41efbadf45da896e71c21e742e42261cc4a7456"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028902/governance-work-items.log",
+      "integrity_sha256": "622df4e5c3d8430762d80151c410542a142f58dab4d57fdff012bf2bd61aebbe"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028902/governance-handoffs.log",
+      "integrity_sha256": "abd429270d0cb0947596f5fee6a47061d50c4f0a97e4b2898ed00beca806dbd9"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028902/governance-sensitive-logs.log",
+      "integrity_sha256": "c3842c78a1b9e63d8afc56d336c485860f807dd6915147383bbae531aafa5b16"
+    }
+  ],
+  "integrity_sha256": "2f68298bf011882c6b12a109c9fdd417edae68b57379761468bbb6896588bc20"
+}

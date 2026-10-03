@@ -1,0 +1,138 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-029509-CONTINUATION",
+  "work_item_id": "ACI-0295",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principals": [
+    "antigravity@host",
+    "cursor@host",
+    "codex@host"
+  ],
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "ADVERSARIAL_CONTINUATION_WITH_IMPLEMENTER_OVERLAP",
+  "requested_candidate_sha": "65ec0dc25e2197170a4a8aa5e1c070a7b483ba56",
+  "requested_candidate_status": "UNAVAILABLE_ORIGIN_REJECTED",
+  "reviewed_candidate_sha": "65ec0dc26caabc12d2d1980db744ddeed8e75997",
+  "parent_sha": "99f14bedb4f4b7ea5b891c7541a26f1e925f02bd",
+  "worktree": "C:\\Users\\陈雨\\.codex\\worktrees\\aci-0295-vr-029509-codex\\Clinic Management System",
+  "conclusion": "FAIL_REQUEST_CHANGES_FOR_REVIEWED_SHA_ONLY",
+  "independent_pass_eligible": false,
+  "matrix": [
+    {
+      "id": "OPS-295-00",
+      "status": "PASS_REVIEWED_SHA_ONLY",
+      "detail": "Detached clean; parent and 61 changed paths matched; diff check passed; root self-hashes 3/3 and raw repo references 30/30. Original requested SHA remains unavailable."
+    },
+    {
+      "id": "OPS-295-01",
+      "status": "SIMULATED_PASS_REAL_DB_UNVERIFIED",
+      "detail": "Integration regression passed; physical PostgreSQL migration, contention and restart not run."
+    },
+    {
+      "id": "OPS-295-02",
+      "status": "SIMULATED_PASS_REAL_AUDIT_UNVERIFIED",
+      "detail": "Integration regression passed; real audit failure and commit ambiguity not injected."
+    },
+    {
+      "id": "OPS-295-03",
+      "status": "FAIL",
+      "finding_ids": [
+        "F1",
+        "F2"
+      ]
+    },
+    {
+      "id": "OPS-295-04",
+      "status": "FAIL",
+      "finding_ids": [
+        "F3"
+      ]
+    },
+    {
+      "id": "OPS-295-05",
+      "status": "COMPONENT_PASS_BROWSER_PRINT_UNVERIFIED",
+      "detail": "Doctor Web 54 files, 287 tests passed; browser print and paper control not run."
+    },
+    {
+      "id": "OPS-295-06",
+      "status": "LOCAL_GATES_PASS_REAL_EXTERNAL_UNVERIFIED",
+      "detail": "Frozen install; Integration 1614 passed and 36 skipped; workspace typecheck, targeted ESLint and Prettier, four governance checks passed."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "P0",
+      "title": "Local lookup IDs are reused as different formal resource IDs",
+      "locations": [
+        "services/integration/src/adapters/stop-write/default-authoritative-reconciliation-verifier.ts:383",
+        "services/integration/src/adapters/stop-write/default-authoritative-reconciliation-verifier.ts:489",
+        "services/integration/src/adapters/stop-write/default-authoritative-reconciliation-verifier.ts:608",
+        "services/integration/src/adapters/stop-write/mapped-formal-paper-evidence-reader.ts:121",
+        "services/integration/src/adapters/stop-write/mapped-formal-paper-evidence-reader.ts:164",
+        "services/integration/src/adapters/stop-write/mapped-formal-paper-evidence-reader.ts:270"
+      ],
+      "impact": "Prescription, charge, and dispense normal formal readback cannot share one encounter or local charge key with unrelated MedicationRequest, Sales Invoice, or dispensing IDs.",
+      "minimum_action": "Create explicit scoped local-to-formal resource mappings and test the production verifier plus mapped reader end to end with distinct IDs."
+    },
+    {
+      "id": "F2",
+      "severity": "P0",
+      "title": "Formal Sales Invoice readback does not bind invoice customer to paper patient",
+      "locations": [
+        "services/integration/src/adapters/stop-write/mapped-formal-paper-evidence-reader.ts:164",
+        "services/integration/src/adapters/stop-write/mapped-formal-paper-evidence-reader.ts:291",
+        "services/integration/src/adapters/stop-write/mapped-formal-paper-evidence-reader.test.ts:166"
+      ],
+      "impact": "A same-clinic invoice with matching amounts and items can be represented as a formal fact for a caller-supplied patient when invoice-to-patient binding is absent.",
+      "minimum_action": "Read and verify a scoped, immutable patient-charge-invoice operation mapping; reject missing or conflicting customer/patient mapping and test two same-clinic patients."
+    },
+    {
+      "id": "F3",
+      "severity": "P0",
+      "title": "Production formal evidence reader has no disposition proof readback",
+      "locations": [
+        "services/integration/src/adapters/stop-write/default-authoritative-reconciliation-verifier.ts:766",
+        "services/integration/src/adapters/stop-write/mapped-formal-paper-evidence-reader.test.ts:250"
+      ],
+      "impact": "All discrepancy dispositions remain fail-closed and cannot reach a verified RESOLVED state through the production reader.",
+      "minimum_action": "Implement approved, committed, scope- and patient-bound correction and independent paper disposition proof readback with positive and negative tests."
+    }
+  ],
+  "commands": [
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm --filter @ai-clinic/integration test",
+    "corepack pnpm --filter @ai-clinic/doctor-web test",
+    "corepack pnpm typecheck",
+    "corepack pnpm validate:agent-governance",
+    "corepack pnpm validate:work-items",
+    "corepack pnpm validate:handoffs",
+    "corepack pnpm scan:sensitive-logs",
+    "corepack pnpm exec prettier --check [candidate files]",
+    "corepack pnpm exec eslint [candidate files]",
+    "git diff --check PARENT HEAD",
+    "in-memory tsx probe: local charge key chg-1 versus formal invoice name ACC-SINV-1",
+    "in-memory tsx probe: same Sales Invoice with caller patient pat-1 and pat-2"
+  ],
+  "unverified_items": [
+    "Original requested exact SHA",
+    "Physical PostgreSQL contention, migrations and audit fault injection",
+    "Real Medplum/FHIR, ERPNext/Marley and OIDC",
+    "Real browser print, paper control and clinic operations",
+    "Independent non-implementer PASS",
+    "Owner acceptance, merge and deployment"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0295-VR-029509-CONTINUATION.md",
+      "integrity_sha256": "74a6d4c949785788e3cdd6a11066b071d3ef4be2c57f24cee38566016ecd8f4a"
+    }
+  ],
+  "integrity_sha256": "6380b887b01899b45a0dfefdbd6bad619df8419dc27964eb99bc8942eae08a72"
+}

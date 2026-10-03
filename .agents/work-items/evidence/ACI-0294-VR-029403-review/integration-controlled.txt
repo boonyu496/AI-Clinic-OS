@@ -1,0 +1,10 @@
+$ vitest run "--maxWorkers=2"
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/services/integration
+
+
+ Test Files  207 passed | 14 skipped (221)
+      Tests  1466 passed | 36 skipped (1502)
+   Start at  22:15:04
+   Duration  53.32s (transform 10.52s, setup 0ms, import 40.10s, tests 18.60s, environment 16ms)
+

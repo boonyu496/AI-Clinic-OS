@@ -1,0 +1,9 @@
+physical_postgresql=NOT_RUN
+external_medplum=NOT_RUN
+external_dex=NOT_RUN
+browser_e2e=NOT_RUN
+physician_written_cosign=ABSENT_TEMPLATE_ONLY
+cross_pairwise_rules=0
+production_load=NOT_RUN
+go_live=GO_LIVE_WITHHELD
+gl_obs=GL-OBS-5DAY

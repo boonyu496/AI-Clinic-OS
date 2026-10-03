@@ -1,0 +1,153 @@
+{
+  "command": "bash -lc python3 /mnt/c/Temp/aci0283-r2-20260927/provision-probes.py",
+  "exitCode": 0,
+  "classification": "NO_PATIENT_DATA",
+  "results": {
+    "classification": "LOCAL_SYNTHETIC_FAKE_DOCKER_NOT_REAL_DB",
+    "results": [
+      {
+        "exit": 0,
+        "successPrinted": false,
+        "unverifiedPrinted": true,
+        "dexChanged": true,
+        "credsWritten": true,
+        "sqlCaptured": false,
+        "entryCount": 1,
+        "yamlValid": true,
+        "probe": "missing-compose",
+        "rawUserIdStoredAsSubject": false,
+        "unescapedSQLMarker": false
+      },
+      {
+        "exit": 55,
+        "successPrinted": false,
+        "unverifiedPrinted": false,
+        "dexChanged": true,
+        "credsWritten": true,
+        "sqlCaptured": true,
+        "entryCount": 1,
+        "yamlValid": true,
+        "probe": "reload-fails-database-still-called",
+        "rawUserIdStoredAsSubject": true,
+        "unescapedSQLMarker": false
+      },
+      {
+        "exit": 55,
+        "successPrinted": false,
+        "unverifiedPrinted": false,
+        "dexChanged": true,
+        "credsWritten": true,
+        "sqlCaptured": true,
+        "entryCount": 1,
+        "yamlValid": true,
+        "probe": "database-fails-files-still-changed",
+        "rawUserIdStoredAsSubject": true,
+        "unescapedSQLMarker": false
+      },
+      {
+        "exit": 0,
+        "successPrinted": true,
+        "unverifiedPrinted": false,
+        "dexChanged": true,
+        "credsWritten": true,
+        "sqlCaptured": true,
+        "entryCount": 1,
+        "yamlValid": true,
+        "probe": "quoted-existing-email",
+        "rawUserIdStoredAsSubject": true,
+        "unescapedSQLMarker": false
+      },
+      {
+        "exit": 0,
+        "successPrinted": true,
+        "unverifiedPrinted": false,
+        "dexChanged": true,
+        "credsWritten": true,
+        "sqlCaptured": true,
+        "entryCount": 2,
+        "yamlValid": true,
+        "probe": "reordered-YAML-entry",
+        "rawUserIdStoredAsSubject": true,
+        "unescapedSQLMarker": false
+      },
+      {
+        "exit": 0,
+        "successPrinted": true,
+        "unverifiedPrinted": false,
+        "dexChanged": true,
+        "credsWritten": true,
+        "sqlCaptured": true,
+        "entryCount": 2,
+        "yamlValid": true,
+        "probe": "duplicate-YAML-email",
+        "rawUserIdStoredAsSubject": true,
+        "unescapedSQLMarker": false
+      },
+      {
+        "exit": 0,
+        "successPrinted": true,
+        "unverifiedPrinted": false,
+        "dexChanged": true,
+        "credsWritten": true,
+        "sqlCaptured": true,
+        "entryCount": 1,
+        "yamlValid": true,
+        "probe": "tenant-SQL-metacharacters",
+        "rawUserIdStoredAsSubject": true,
+        "unescapedSQLMarker": true
+      },
+      {
+        "exit": 0,
+        "successPrinted": true,
+        "unverifiedPrinted": false,
+        "dexChanged": true,
+        "credsWritten": true,
+        "sqlCaptured": true,
+        "entryCount": 1,
+        "yamlValid": true,
+        "probe": "issuer-SQL-metacharacters",
+        "rawUserIdStoredAsSubject": true,
+        "unescapedSQLMarker": true
+      },
+      {
+        "exit": 0,
+        "successPrinted": true,
+        "unverifiedPrinted": false,
+        "dexChanged": true,
+        "credsWritten": true,
+        "sqlCaptured": true,
+        "entryCount": 2,
+        "yamlValid": true,
+        "probe": "username-YAML-new-entry",
+        "rawUserIdStoredAsSubject": true,
+        "unescapedSQLMarker": false
+      },
+      {
+        "exit": 1,
+        "successPrinted": false,
+        "unverifiedPrinted": false,
+        "dexChanged": true,
+        "credsWritten": false,
+        "sqlCaptured": false,
+        "entryCount": 1,
+        "yamlValid": true,
+        "probe": "credential-write-fails-after-dex-write",
+        "rawUserIdStoredAsSubject": false,
+        "unescapedSQLMarker": false
+      },
+      {
+        "exit": 1,
+        "successPrinted": false,
+        "unverifiedPrinted": false,
+        "dexChanged": false,
+        "credsWritten": false,
+        "sqlCaptured": false,
+        "entryCount": 0,
+        "yamlValid": true,
+        "probe": "email-SQL-metacharacters-blocked",
+        "rawUserIdStoredAsSubject": false,
+        "unescapedSQLMarker": false
+      }
+    ]
+  }
+}

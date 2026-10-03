@@ -1,0 +1,20 @@
+{
+  "head": "5163adf12b8c8431056463e40dad2723daa3e6f0",
+  "parent": "b7b80418a98e9157cdef55f5d1b073b6024cad96",
+  "tree": "d252823a1258a23cbaf1b9f843027d068e89e954",
+  "status_empty": true,
+  "diff_check": 0,
+  "parent_path_count": 5,
+  "parent_paths_match": true,
+  "base_path_count": 17,
+  "base_paths_match": true,
+  "file_raw_sha256_match": 17,
+  "self_hash_insertion_order": {
+    ".agents/work-items/ACI-0290.json": true,
+    ".agents/work-items/task-requests/ACI-0290.json": true,
+    ".agents/work-items/agent-outputs/ACI-0290.json": true
+  },
+  "repo_ref_count": 26,
+  "repo_ref_mismatches": 0,
+  "json_schema_errors": 0
+}

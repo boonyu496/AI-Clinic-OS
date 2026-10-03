@@ -1,0 +1,28 @@
+{
+  "originalDexHash": "065ab3d9a350713d255b61c35d9a1199934b9556050a44edb9d3089d9329cc37",
+  "userId": "00000000-0000-4000-8000-000000000001",
+  "subject": "CiQwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDESBWxvY2Fs",
+  "email": "platform-admin@boonai.cn",
+  "failureInjection": {
+    "exitCode": 3,
+    "operationId": "6d5b98e2-22b7-4a67-a7da-ac4bdbcec440",
+    "journalStage": "ROLLED_BACK",
+    "restoredDexHash": "065ab3d9a350713d255b61c35d9a1199934b9556050a44edb9d3089d9329cc37",
+    "dexHashMatchesOriginal": true,
+    "credsExistAfterRollback": false,
+    "databaseRowsCommitted": 0
+  },
+  "liveRecovery": {
+    "exitCode": 0,
+    "operationId": "6d5b98e2-22b7-4a67-a7da-ac4bdbcec440",
+    "sameOperationId": true,
+    "journalStage": "COMMITTED",
+    "databaseRowsCommitted": 1,
+    "auditEventsCommitted": 1
+  },
+  "idempotentReplay": {
+    "exitCode": 0,
+    "alreadyCommittedRecognized": true
+  },
+  "status": "PASSED"
+}

@@ -1,0 +1,150 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-029101",
+  "work_item_id": "ACI-0291",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "Original candidate absent; repair Candidate=7a7649e821225cc0ce0f43ca16c169ea51057e89 Parent=7078f198542b0e23d2af6d0f5af965a14d93f22c",
+  "commands": [
+    "Original shared-tree candidate and raw-byte preflight",
+    "Original 3 governance JSON Schema/self-hash/ref validation",
+    "Repair candidate detached HEAD/Parent/tree, direct and cumulative paths, 3 JSON Schemas/self-hashes and 33 Git blob refs",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run 11 relevant files",
+    "corepack pnpm typecheck",
+    "Targeted ESLint and Prettier --check",
+    "node .agents/scripts/check-{work-items,governance,handoffs,sensitive-logs}.mjs"
+  ],
+  "results": [
+    {
+      "command": "Original candidate binding absent, three governance JSON not in HEAD",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029101/original-preflight.json",
+        "integrity_sha256": "d02142cef56f89bb76c00010789abd8190ae9efb1f04b27f6e6493479c56573d"
+      }
+    },
+    {
+      "command": "Original TaskRequest 17 and AgentOutput 8 Schema errors",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029101/governance-preflight.log",
+        "integrity_sha256": "13d76874c892b5e0973f71a5451bac54a93d095f0bba443195d5bd17b42c445e"
+      }
+    },
+    {
+      "command": "Repair candidate direct 10 cumulative 16; 3/3 Schema and selfhash; 33/33 Git blob refs; clean detached",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029101/final-candidate-binding.json",
+        "integrity_sha256": "98d846f808263cc2a8a5c47ba3d7d7b84c04c008efe0dc8d6f96edc7e37c19fd"
+      }
+    },
+    {
+      "command": "Repair-author mock/simulation tests: 11 files 144/144",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029101/repair-tests-final.log",
+        "integrity_sha256": "e9dc0adef8c9b76f31debce01fec22b88561609cce99b1f8e5fdd525d08f62f5"
+      }
+    },
+    {
+      "command": "Repair-author full workspace typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029101/repair-typecheck-final.log",
+        "integrity_sha256": "29ec0783308e58df1c24d1256210c5808462a0452048cc14ce49c9effebfa949"
+      }
+    },
+    {
+      "command": "Repair-author targeted ESLint and Prettier",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029101/repair-lint-final.log",
+        "integrity_sha256": "296b9d9114b19585e79e77cd77e01892b7448dae70e12e6e3569339c1ce21c09"
+      }
+    },
+    {
+      "command": "Repair-author governance four checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029101/repair-governance-final.log",
+        "integrity_sha256": "44fbfbd9ce85086fc913ccbc1854e575d414fd3c89f2913d1acbba459f2cfeb1"
+      }
+    },
+    {
+      "command": "Physical PostgreSQL, ERPNext, Medplum/FHIR and browser E2E",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0291-VR-029101.md",
+        "integrity_sha256": "a2006e6c4f3b21f64d8d14bb663a0ea84d0f787409264f90f10541069d13ce9a"
+      }
+    }
+  ],
+  "coverage": [
+    "SP-00 original FAIL F01; repair candidate governance and Git blob selfcheck PASS, independent rereview pending",
+    "SP-01/02 original exact candidate UNVERIFIED; repair mock mapping, conversion, FEFO and ERP writer tests PASS, real ERP UNVERIFIED",
+    "SP-03 original FAIL F02/F03/F05 for concurrency and external outcome unknown; repair mock regression PASS, physical integrations UNVERIFIED",
+    "SP-04 original FAIL F02 for terminal audit and false stock mutation result; repair mock regression PASS, true database failure injection UNVERIFIED",
+    "SP-05 repair 144/144 relevant simulation tests, typecheck, lint and governance selfcheck PASS, non-repairer review pending",
+    "SP-06 GO_LIVE_WITHHELD and GL-OBS-5DAY remain WITHHELD"
+  ],
+  "unverified_items": [
+    "Non-repairer exact-SHA review of repair Candidate 7a7649e821225cc0ce0f43ca16c169ea51057e89",
+    "Physical PostgreSQL advisory-lock contention and lost COMMIT receipt",
+    "Real ERPNext Stock Entry, Item UOM, FEFO inventory and negative-stock behavior",
+    "Real Medplum MedicationDispense read-back and cross-system reconciliation",
+    "Browser E2E and production readiness"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0291-VR-029101.md",
+      "integrity_sha256": "a2006e6c4f3b21f64d8d14bb663a0ea84d0f787409264f90f10541069d13ce9a"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029101/original-preflight.json",
+      "integrity_sha256": "d02142cef56f89bb76c00010789abd8190ae9efb1f04b27f6e6493479c56573d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029101/governance-preflight.log",
+      "integrity_sha256": "13d76874c892b5e0973f71a5451bac54a93d095f0bba443195d5bd17b42c445e"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029101/repair-plan.md",
+      "integrity_sha256": "fd3db8b1967590748a7bd1ed3b7a94a48e35c569033a48bc38a14eae8dcb73cd"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029101/final-candidate-binding.json",
+      "integrity_sha256": "98d846f808263cc2a8a5c47ba3d7d7b84c04c008efe0dc8d6f96edc7e37c19fd"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029101/final-candidate-verify.log",
+      "integrity_sha256": "4fe7ee1af41b122d0aecf0e8e75349e70f26de540af3ba71d8fd049fa1c21574"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029101/repair-tests-final.log",
+      "integrity_sha256": "e9dc0adef8c9b76f31debce01fec22b88561609cce99b1f8e5fdd525d08f62f5"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029101/repair-typecheck-final.log",
+      "integrity_sha256": "29ec0783308e58df1c24d1256210c5808462a0452048cc14ce49c9effebfa949"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029101/repair-lint-final.log",
+      "integrity_sha256": "296b9d9114b19585e79e77cd77e01892b7448dae70e12e6e3569339c1ce21c09"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029101/repair-governance-final.log",
+      "integrity_sha256": "44fbfbd9ce85086fc913ccbc1854e575d414fd3c89f2913d1acbba459f2cfeb1"
+    }
+  ],
+  "integrity_sha256": "0758f568e808b772baa64fa6f8914c5918091237d77880d406a75449dae93c41"
+}

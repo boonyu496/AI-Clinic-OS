@@ -1,0 +1,122 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-028901",
+  "work_item_id": "ACI-0289",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "Original ACI-0289 Candidate/Parent/changed_paths absent; repair code slice Candidate=ecbf7b1f2013f078a1a741e23967be497740a397 Parent=0dd782097a38d1666792467d74adea9c8f6a63fb tree=141a0d49f8bc84284085606429b602352124e1ab",
+  "commands": [
+    "Original AgentOutput provenance, raw SHA-256 and shared-worktree status preflight",
+    "Repair candidate SHA/Parent/tree/status/changed paths/diff-check",
+    "corepack pnpm --filter @ai-clinic/prescription-safety test",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run [five targeted files]",
+    "corepack pnpm typecheck",
+    "corepack pnpm exec eslint [five repair paths]",
+    "corepack pnpm exec prettier --check [five repair paths]",
+    "node .agents/scripts/check-governance.mjs, check-work-items.mjs, check-handoffs.mjs, check-sensitive-logs.mjs (shared worktree only)"
+  ],
+  "results": [
+    {
+      "command": "Original provenance preflight",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028901/original-preflight.txt",
+        "integrity_sha256": "abf91656153a05383a011b2a5d9bee81188f1632a33138925f85bed42e8394ae"
+      }
+    },
+    {
+      "command": "Repair code slice integrity",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028901/candidate-integrity.txt",
+        "integrity_sha256": "470bffd1c1a2dca5f120ea6b1f22ffb09553efa6f4c66daa28bbcce5b8afaf56"
+      }
+    },
+    {
+      "command": "Prescription-safety package tests: 50 passed",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028901/package-tests.log",
+        "integrity_sha256": "0322dc5adeb49d98bc46b95d25ae9c5ed1fa24cd6061d546da03f1feaa7cc140"
+      }
+    },
+    {
+      "command": "Integration five-file targeted tests: 120 passed",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028901/integration-tests.log",
+        "integrity_sha256": "94075c0d0807e49ddfdfb6dd8121816306b35e53a3616359e34862d6bb23125e"
+      }
+    },
+    {
+      "command": "Full workspace typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028901/typecheck.log",
+        "integrity_sha256": "32fa9dab88c72944d6f56a3ea7621a1687b36be7f6ffcf742b562922b0d961e0"
+      }
+    },
+    {
+      "command": "Repair path ESLint",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028901/eslint.log",
+        "integrity_sha256": "c1e97067c5f479a44a6f57297a0a8f87a59d181c3c529910f8bf059094bc3abb"
+      }
+    },
+    {
+      "command": "Repair path Prettier",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028901/prettier.log",
+        "integrity_sha256": "339909eb50d7ef23e07f992817405eb875c4d989c32d370dfdcb286998328798"
+      }
+    },
+    {
+      "command": "Governance four checks on shared dirty worktree, precheck only",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028901/governance-shared.log",
+        "integrity_sha256": "fe80077117f347726123f437cff4cb8ffba175e1f70fda0fe18c83d251e4b191"
+      }
+    }
+  ],
+  "coverage": [
+    "SAFE-00 FAIL: original Candidate/Parent/changed_paths and self-contained source refs absent",
+    "SAFE-01 code/simulation pass, formal independent exact-SHA review unverified",
+    "SAFE-02 original FAIL and repair self-tests pass: bypass schema and scanner",
+    "SAFE-03 original FAIL and repair self-tests pass: organ cap unit provenance",
+    "SAFE-04 original FAIL and package self-tests pass: composite fail-closed semantics",
+    "SAFE-05 repair self-tests pass; original governance candidate unverified",
+    "SAFE-06 real integration and production NOT_RUN"
+  ],
+  "unverified_items": [
+    "Complete ACI-0289 governance candidate with WorkItem, AgentOutput and original input hashes",
+    "Independent non-repairer exact-SHA review of repaired candidate",
+    "Physical PostgreSQL, Medplum/Dex, browser E2E and production load"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0289-VR-028901.md",
+      "integrity_sha256": "2b92fa6084d852c224dd926f1e7ab16743abb651075a17018d77a397dd73435e"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028901/original-preflight.txt",
+      "integrity_sha256": "abf91656153a05383a011b2a5d9bee81188f1632a33138925f85bed42e8394ae"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0289-VR-028901/candidate-integrity.txt",
+      "integrity_sha256": "470bffd1c1a2dca5f120ea6b1f22ffb09553efa6f4c66daa28bbcce5b8afaf56"
+    }
+  ],
+  "integrity_sha256": "1488b383b0b3055de0b1fdedc6775344661adcfd5af0e04667254eaaf3def4c3"
+}

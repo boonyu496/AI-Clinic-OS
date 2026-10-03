@@ -1,0 +1,14 @@
+{
+  "gateId": "G1-02-C",
+  "slug": "CLIN-CORE-01",
+  "title": "G1-02-C 真实 Medplum 平台合成患者建档/消歧、No-Appointment Quick Visit 与 Encounter 读写",
+  "classification": "MODEL_SELF_TEST_ONLY",
+  "total": 36,
+  "passed": 36,
+  "failed": 0,
+  "positiveCount": 12,
+  "negativeCount": 24,
+  "failures": [],
+  "timestamp": "2026-09-27T15:57:08.178Z"
+}
+CLIN_CORE_MODEL_SELF_TEST=PASS

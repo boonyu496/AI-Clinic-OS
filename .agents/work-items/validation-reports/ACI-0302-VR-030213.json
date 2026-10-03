@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-030213",
+  "work_item_id": "ACI-0302",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "8f5193c4a11a3f591859b54f0e7b237ce81fec87",
+  "parent_commit": "d3efa205567cdd636362013c50099854620d7fd0",
+  "changed_paths": [
+    ".agents/work-items/ACI-0302.json",
+    ".agents/work-items/agent-outputs/ACI-0302.json",
+    ".agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003074459.json",
+    ".agents/work-items/handoffs/ACI-0302.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "infra/operations/aci-0302/verify-dimension24-receipts.cjs",
+    "infra/operations/aci-0302/verify-dimension24-receipts.test.cjs",
+    "output/playwright/evidence/dimension4-20261003074459/01_dim4_operations_dashboard_reviewed.png",
+    "output/playwright/simulate-dimension4-reconcile.cjs"
+  ],
+  "commands": [
+    "git worktree add --detach C:\\Temp\\aci-0302-review-8f5193 8f5193c4a11a3f591859b54f0e7b237ce81fec87; verify HEAD, Parent, 10 changed paths and git diff --check",
+    "node infra/operations/aci-0302/verify-dimension24-receipts.cjs --receipt .agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003074459.json",
+    "node --test infra/operations/aci-0302/verify-dimension24-receipts.test.cjs infra/operations/aci-0302/verify-dimension3.test.cjs",
+    "node --check output/playwright/simulate-dimension4-reconcile.cjs infra/operations/aci-0302/verify-dimension24-receipts.cjs infra/operations/aci-0302/verify-dimension24-receipts.test.cjs",
+    "node .agents/scripts/check-governance.mjs; check-work-items.mjs; check-handoffs.mjs; check-sensitive-logs.mjs",
+    "corepack pnpm exec prettier --check on changed scripts, JSON and handoff files",
+    "corepack pnpm exec eslint on S4 runner, verifier and tests",
+    "In-memory adversarial mutations of S4-01..S4-04 receipt fields; no files changed and no host accessed"
+  ],
+  "results": [
+    {
+      "command": "Exact candidate, parent, changed-path and diff check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030213.md",
+        "integrity_sha256": "eb1e876db13a525d05b2b266107c3710d6e036ba5a3168229dead113461fcd39"
+      }
+    },
+    {
+      "command": "Official S4 receipt verifier on dimension4-ops-reconcile-20261003074459.json",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003074459.json",
+        "integrity_sha256": "8ef35bdec833e7f96f3acf33fb0594a0be69bce571d66ded96ed54b9d81d0b8c"
+      },
+      "note": "Verifier prints S4-01..S4-04 PASS, but its predicates fail the adversarial mutations below."
+    },
+    {
+      "command": "Receipt and port test suites",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://infra/operations/aci-0302/verify-dimension24-receipts.test.cjs",
+        "integrity_sha256": "53a31b3996e5cb3bc60102537a084304d4d3544b1a1b8f01249ba32642da1155"
+      },
+      "note": "17/17 passed; existing S4 pass test exercises a positive receipt but not contradictory S4 fields."
+    },
+    {
+      "command": "S4 verifier adversarial in-memory mutations",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://infra/operations/aci-0302/verify-dimension24-receipts.cjs",
+        "integrity_sha256": "b5e33e71ac2df005714bce5778e7e27d95e88c28ca3d2b8240cfc1dcf9978b39"
+      },
+      "note": "Removing S4-01 allocations, making S4-02 stock_delta nonzero, changing S4-03 received amount to 9999, or breaking S4-04 row hash/timing/RPO/RTO still yields overall PASS."
+    },
+    {
+      "command": "CJS syntax checks, governance four checks and Prettier",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030213.md",
+        "integrity_sha256": "eb1e876db13a525d05b2b266107c3710d6e036ba5a3168229dead113461fcd39"
+      }
+    },
+    {
+      "command": "S4 CJS ESLint slice",
+      "status": "PASS_WITH_WARNING",
+      "evidence_ref": {
+        "uri": "repo://output/playwright/simulate-dimension4-reconcile.cjs",
+        "integrity_sha256": "34420f5e3f591ca809adb0efbd461b86c07f8711e8d9e00c68183599a70d47d9"
+      },
+      "note": "Zero errors; Playwright runner is ignored by ESLint configuration (one warning)."
+    },
+    {
+      "command": "Independent read-only observation of operating and clinical hosts",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003074459.json",
+        "integrity_sha256": "8ef35bdec833e7f96f3acf33fb0594a0be69bce571d66ded96ed54b9d81d0b8c"
+      },
+      "note": "No approved reviewer credential with access to the required host/runtime evidence was available; no operator key was used."
+    }
+  ],
+  "coverage": [
+    "Exact Candidate 8f5193c4a11a3f591859b54f0e7b237ce81fec87 and Parent d3efa205567cdd636362013c50099854620d7fd0 were independently checked in a clean detached worktree.",
+    "The 10 changed paths match AgentOutput changed_paths; the receipt file hash matches its AgentOutput evidence reference.",
+    "Reviewed the four S4 scenarios, the live rehearsal runner, receipt adjudicator, tests, AgentOutput, screenshot and host evidence boundary.",
+    "No write-capable runner, SSH host operation, FHIR/ERP request, database write, merge or push was performed by the reviewer."
+  ],
+  "unverified_items": [
+    "Actual ERP negative-stock policy was not reached; the observed 409 is QUANTITY_EXCEEDS_REMAINING.",
+    "S4-01 quantity-15 multi-batch raw response and S4-03 row-level charge/payment/ERP ledger records are not serialized in the receipt.",
+    "S4-04 remote raw command output and exact uploaded recovery-lab source hash are absent; embedded recovery evidence identifies workItemId ACI-0134.",
+    "The runner directly updates a signed Medplum MedicationRequest through SQL and contains hard-coded ERP authentication literals."
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030213.md",
+      "integrity_sha256": "eb1e876db13a525d05b2b266107c3710d6e036ba5a3168229dead113461fcd39"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003074459.json",
+      "integrity_sha256": "8ef35bdec833e7f96f3acf33fb0594a0be69bce571d66ded96ed54b9d81d0b8c"
+    },
+    {
+      "uri": "repo://output/playwright/evidence/dimension4-20261003074459/01_dim4_operations_dashboard_reviewed.png",
+      "integrity_sha256": "665111c5f271948098b3babf2261ad6ff968fe3ee193367e7f95a21f86170c54"
+    }
+  ],
+  "integrity_sha256": "accb04b24566eae5e2ac2b70d0c8b2291966e43db83ed71b863999af95910a15"
+}

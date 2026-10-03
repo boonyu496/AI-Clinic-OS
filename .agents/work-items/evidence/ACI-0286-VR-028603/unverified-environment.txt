@@ -1,0 +1,6 @@
+The following environments and tests were NOT_RUN by this reviewer and remain UNVERIFIED:
+1. Physical PostgreSQL database cluster and connection
+2. External Medplum FHIR server and Dex OIDC provider
+3. Real browser multi-tenant end-to-end integration
+4. GO_LIVE_WITHHELD and GL-OBS-5DAY remain strictly in effect
+5. No public ports (80/443) opened; no PHI accessed or persisted

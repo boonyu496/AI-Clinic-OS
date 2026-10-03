@@ -1,0 +1,72 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0288",
+  "title": "KNOW-PROP-01 / G1-03-B 真实知识提出器替代合成提出器，提供三类用药候选",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "实施 G1-03-B（KNOW-PROP-01）：真实知识提出器替代合成提出器，提供三类用药候选。彻底拔除 WT-WORKSPACE-01 中的 synthetic-proposer；实现 KnowledgeBasedMedicationCandidateProposer，接入真实方剂成分、逐味炮制剂量与中西药合用候选提出器，严格依循两阶段确定性推导算法（ICD-10 精确匹配与医学关键词对齐），无证据时严格结构化弃答，覆盖账本条目 SCOPE-KNOW-02、SCOPE-KNOW-03 与 SCOPE-KNOW-04。",
+  "non_goals": [
+    "不连接真实患者数据（PHI）",
+    "不在无明确证据或无确诊诊断时编造药品、方剂或剂量",
+    "不在证据不足时盲目倾倒全部诊所药品目录",
+    "不直接解除 GO_LIVE_WITHHELD 或 GL-OBS-5DAY",
+    "实施者不得自我最终验收"
+  ],
+  "allowed_paths": [
+    "services/integration/src/adapters/medication-candidates/**",
+    "services/integration/src/domain/medication*",
+    "services/integration/src/routes/medication-candidates*",
+    "services/integration/src/server.ts",
+    ".agents/work-items/**",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止在代码、工单或测试中硬编码真实患者隐私信息（PHI）",
+    "禁止在生产或默认路由中继续保留或使用 synthetic-proposer 作为默认提出器",
+    "禁止在检索证据不足或诊断缺失时假造用药方案或回退为全量药品倾倒（必须结构化弃答）",
+    "禁止大语言模型自报剂量/频次/疗程当作已核对事实",
+    "禁止实施者自我最终验收",
+    "禁止解除 GO_LIVE_WITHHELD 或启用生产流量"
+  ],
+  "acceptance_criteria": [
+    "新建真实知识提出器（KnowledgeBasedMedicationCandidateProposer），实现两阶段确定性推导算法（ICD-10 精确匹配 + 适应证医学关键词对齐）",
+    "支持中西药三类候选提出（WESTERN_DRUG、TCM_HERB、TCM_FORMULA），附带真实知识证据出处，无匹配时显式结构化弃答",
+    "routes/medication-candidates.ts 与 server.ts 彻底替换默认提出器为真实知识提出器，生产主线绝无 synthetic-proposer 默认接线",
+    "编写针对真实知识提出器的完整单元与边界测试（覆盖西药匹配、中药方剂组方、空证据弃答、目录绑定），测试通过率 100%",
+    "全仓类型检查 0 错误，通过全套治理四检",
+    "保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0288.json",
+    "integrity_sha256": "f0f832af31ad48469959c37869d0378fe9853e93761b60df78ce354720a14f21"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+  },
+  "agent_output_ref": {
+    "kind": "agent_output",
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0288.json",
+    "integrity_sha256": "5bcd9113587d44632e80ed9841d592eeb620f06693eb67c6a0f1cf8ad0715428",
+    "classification": "NO_PATIENT_DATA"
+  },
+  "integrity_sha256": "2976d54efd9ea5affc6f551395e6b6a3636c5d81d58dfd9dd7da4d78ad72b646",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0288-VR-028804.json",
+    "integrity_sha256": "4b81db212caf3b1910fdaf0ddc232a5b6f6fae1fc51e2cbca322376fc2636c50"
+  }
+}

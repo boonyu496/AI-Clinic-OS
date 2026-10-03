@@ -1,0 +1,92 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0298a001-2026-4298-a298-000000000001",
+  "work_item_id": "ACI-0298",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "agent-runtime-assurance",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0298a001-2026-4298-a298-000000000002",
+  "causation_id": "0298a001-2026-4298-a298-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-02-B scribe H5 capture and lifecycle"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "evidence",
+      "uri": "repo://.agents/work-items/evidence/ACI-0298-scribe-h5-delivery.md",
+      "integrity_sha256": "6ab47c266528520c804195005ca6d54bfb37341cdfdb22b95f0f61d7c5ceea19",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Delivery evidence report for mobile H5 capture, consent withdrawal, and audio encryption lifecycle"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-G102B-AUTHORIZATION",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "policy_ruling"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "完成 G1-02-B (SCRIBE-H5-01) 移动端 H5 扫码录音采音、知情同意与音频加密生命周期。补充移动端全屏响应式布局 CSS 与触控目标尺寸（>=48px，超 44px 标准）；补充音频存储与采音分片物理删除清理钩子（expireOldObjects/expireOldChunks）；补充 ClinicalScribeCapturePage 前端状态流转与知情同意撤回 happy-path 单元测试（6/6 全通）；全仓 TypeScript 0 错误；保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/styles.css",
+      "classification": "NO_PATIENT_DATA",
+      "note": "H5 mobile capture page styling with safe areas and responsive layout"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Frontend capture page happy path and consent withdrawal tests"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/database/clinical-scribe-audio-storage.ts",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Physical expiration deletion method expireOldObjects"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/database/clinical-scribe-capture-repository.ts",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Physical expiration deletion method expireOldChunks"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts",
+      "classification": "NO_PATIENT_DATA",
+      "note": "In-memory adapter expireOldChunks implementation"
+    }
+  ],
+  "integrity_sha256": "2975f5f44654a9387b72f51c615ecfa2c764ea59172e9e213a97a5a26fd6c76d"
+}

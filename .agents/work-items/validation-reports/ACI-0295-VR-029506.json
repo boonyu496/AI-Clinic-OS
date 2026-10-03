@@ -1,0 +1,204 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-029506",
+  "work_item_id": "ACI-0295",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "Candidate 6c0a4a8aa4b22f54a7fa915d8651e9abd7295d67; direct Parent 99f14bedb4f4b7ea5b891c7541a26f1e925f02bd",
+  "commands": [
+    "git rev-parse HEAD; git show -s --format=%P HEAD; git status --porcelain=v1 --untracked-files=all",
+    "git diff --name-only 99f14bedb4f4b7ea5b891c7541a26f1e925f02bd..HEAD; git diff --check 99f14bedb4f4b7ea5b891c7541a26f1e925f02bd..HEAD",
+    "Recursive repo:// raw-byte SHA-256 verification over changed controlled JSON files; Node JSON self-hash verification",
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/adapters/stop-write/default-authoritative-reconciliation-verifier.test.ts src/routes/stop-write.test.ts src/database/stop-write-repository.test.ts src/domain/stop-write-latch.test.ts src/app-stop-write-drill.test.ts",
+    "corepack pnpm --filter @ai-clinic/integration test",
+    "corepack pnpm --filter @ai-clinic/doctor-web test",
+    "corepack pnpm typecheck",
+    "Candidate changed-path ESLint and Prettier",
+    "corepack pnpm validate:agent-governance; corepack pnpm validate:work-items; corepack pnpm validate:handoffs; corepack pnpm scan:sensitive-logs",
+    "tsx no-file probes: signed local draft without MedicationRequest ID; posted local charge without patient ID; local dispense flag without StockPosting; original Encounter exists without correction",
+    "docker info; local psql availability check"
+  ],
+  "results": [
+    {
+      "command": "Exact Candidate, Parent, clean detached checkout and 52-path manifest",
+      "status": "PASS",
+      "detail": "HEAD exactly matched 6c0a4a8aa4b22f54a7fa915d8651e9abd7295d67; Parent matched 99f14bedb4f4b7ea5b891c7541a26f1e925f02bd; actual and declared changed paths were 52/52 identical; initial detached status was clean; diff --check passed."
+    },
+    {
+      "command": "Nested repo reference and controlled root self-hash verification",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0294-VR-029404.json",
+        "integrity_sha256": "3e42eaa2d37c7ff0f4e134c864fa61082797847ce08ad971c95563a6744ebc07"
+      },
+      "detail": "ACI-0295, TaskRequest and AgentOutput root self-hashes passed 3/3. Recursive scan found 27 nested repo:// references: 26 matched, while pnpm-install.txt remained mismatched (declared 93e5f6e9..., actual c5993e6d...)."
+    },
+    {
+      "command": "Frozen dependency installation",
+      "status": "PASS",
+      "detail": "corepack pnpm install --frozen-lockfile completed using pnpm 11.16.0."
+    },
+    {
+      "command": "Stop-write targeted tests",
+      "status": "PASS",
+      "detail": "Five relevant test files passed; 42 tests passed, 0 failed."
+    },
+    {
+      "command": "Integration full Vitest suite",
+      "status": "PASS",
+      "detail": "213 files passed, 14 skipped; 1581 tests passed, 36 skipped, 0 failed."
+    },
+    {
+      "command": "Doctor Web full Vitest suite",
+      "status": "PASS",
+      "detail": "54 files passed; 285 tests passed, 0 failed."
+    },
+    {
+      "command": "Workspace typecheck",
+      "status": "PASS",
+      "detail": "All applicable workspace typecheck scripts completed with 0 errors."
+    },
+    {
+      "command": "Candidate ESLint and Prettier",
+      "status": "PASS",
+      "detail": "All changed TS/JS paths passed ESLint; all supported changed paths passed Prettier."
+    },
+    {
+      "command": "Governance four-check",
+      "status": "PASS",
+      "detail": "validate:agent-governance, validate:work-items, validate:handoffs and scan:sensitive-logs passed."
+    },
+    {
+      "command": "Adversarial verifier probes",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/adapters/stop-write/default-authoritative-reconciliation-verifier.ts",
+        "integrity_sha256": "7bd9ec92c123bc6aed68247d5cd50c1239e4db5cbdc9544c0c36ace8bfd30ab8"
+      },
+      "detail": "A signed local draft with an empty MedicationRequest ID list returned fhir:MedicationRequest/local-draft-1; a posted BillingCharge without patientId matched an unrelated patient; a local dispense verification with stockMutated=true and no StockPosting returned fhir:MedicationDispense/local-dispense-1; existence of the original Encounter alone returned verified=true for FORMAL_CORRECTION_FILED."
+    },
+    {
+      "command": "Physical PostgreSQL migrations/locking and real FHIR/ERP/OIDC/browser print E2E",
+      "status": "NOT_RUN",
+      "detail": "Docker daemon unavailable (dockerDesktopLinuxEngine pipe missing); psql unavailable. No real external credentials or production access were used."
+    }
+  ],
+  "coverage": [
+    "OPS-295-00 FAIL: exact Candidate, Parent, and 52/52 paths pass; nested references are 26/27 due to pnpm-install.txt hash mismatch.",
+    "OPS-295-01 implementation/simulation PASS; physical PostgreSQL locking and multi-connection behavior UNVERIFIED.",
+    "OPS-295-02 implementation/simulation PASS; physical audit rollback and commit outcome-unknown behavior UNVERIFIED.",
+    "OPS-295-03 FAIL: the record/verifier contract lacks paper business details required to compare the handwritten document with the official fact.",
+    "OPS-295-04 FAIL: local projection IDs can be labeled as FHIR/ERP receipts; missing patient association may still match.",
+    "OPS-295-05 component simulation PASS; real browser printing, keyboard/zoom and clinic E2E UNVERIFIED.",
+    "OPS-295-06 static checks PASS; real FHIR/ERP/PostgreSQL integration remains UNVERIFIED."
+  ],
+  "findings": [
+    {
+      "id": "F0",
+      "severity": "P0",
+      "title": "前置 pnpm-install 原始字节 SHA-256 仍失配",
+      "path": ".agents/work-items/validation-reports/ACI-0294-VR-029404.json",
+      "line": 40,
+      "trigger": "在 Candidate exact detached checkout 对 pnpm-install.txt 运行 Get-FileHash -Algorithm SHA256",
+      "impact": "前置 ACI-0294 验证链中的安装原始证据仍不能按已批准哈希复现，26/26 引用闭环声明不成立。",
+      "declared_sha256": "93e5f6e92a379656c7c4d9dc2601cc670b2c366e983bffc8b7244a89e6992191",
+      "actual_sha256": "c5993e6d6f0445b0575728a6e5e3f6998c47e843c6103cc7478c3cbd89fa2776",
+      "minimum_fix": "恢复 approved 原始字节，或由有权主体正式勘误并重绑引用；不得只改 attributes 隐藏哈希差异。",
+      "recheck": "Candidate 所有 27 个嵌套引用原始 SHA-256 全部匹配，三项根自哈希通过。"
+    },
+    {
+      "id": "F1",
+      "severity": "P0",
+      "title": "纸单数据契约缺少核对值，verifier 无法执行逐字段对账",
+      "path": "services/integration/src/domain/stop-write-latch.ts",
+      "lines": [63, 71, 125, 134],
+      "related_paths": [
+        "services/integration/src/routes/stop-write.ts",
+        "services/integration/src/adapters/stop-write/default-authoritative-reconciliation-verifier.ts"
+      ],
+      "trigger": "一张纸单与正确患者/引用相关联，但其金额、收费项目、处方药物/剂量、发药数量/批次或日结值与电子记录不同",
+      "impact": "纸单记录只保存类型、编号、引用、患者和自由文本；verifier 只接收类型/引用/患者，无法比较实际纸面业务内容，仍可能将不一致记录判为 MATCHED。",
+      "minimum_fix": "由有权主体定义每类纸单所需的结构化对账字段，并将其纳入受控记录/验证输入；逐字段对比权威事实。缺字段、差异或结果未决必须保持 DISCREPANCY_FLAGGED，不得会签/解除。",
+      "recheck": "覆盖同患者不同收费金额/项目、Rx 药物/剂量差异、批次/数量差异、日结值差异；均不能匹配、会签或解除。"
+    },
+    {
+      "id": "F2",
+      "severity": "P0",
+      "title": "本地草稿/投影 ID 被冒充成正式 FHIR/ERP receipt",
+      "path": "services/integration/src/adapters/stop-write/default-authoritative-reconciliation-verifier.ts",
+      "lines": [154, 161, 206, 222, 291, 298, 319],
+      "related_paths": [
+        "services/integration/src/adapters/billing/durable-erp-billing-provider.ts",
+        "services/integration/src/database/prescription-draft-repository.ts",
+        "services/integration/src/database/dispense-verification-repository.ts",
+        "services/integration/src/database/stock-posting-repository.ts"
+      ],
+      "trigger": "签署草稿缺少 medicationRequestIds；BillingCharge 缺 patientId；Dispense record 置 stockMutated 但无 posted StockPosting/正式 ERP 或 FHIR resource ID",
+      "impact": "R6 分别返回 fhir:MedicationRequest/local-draft-id、erp:BillingCharge/local-charge-id、fhir:MedicationDispense/local-record-id 并可标记 MATCHED；BillingProvider.getCharge 实际只查 Integration SQL store，非 ERP invoice readback。患者号缺失被当作无冲突。",
+      "minimum_fix": "禁止本地 ID 回退或给本地记录套用官方资源 namespace；正式引用必须来自成功外部写入后真实返回且可验证的 FHIR/ERP 资源 ID，并按范围和患者 read-after-write 查询。收费 patientId 缺失或正式资源/库存 posting 不存在时必须失败关闭。",
+      "recheck": "空 MedicationRequest ID、missing patientId charge、本地 dispense flag without posting、远端资源缺失/超时均无 officialReceiptId 且不能 MATCHED。"
+    },
+    {
+      "id": "F3",
+      "severity": "P0",
+      "title": "FORMAL_CORRECTION_FILED 仅验证旧事实存在而未验证更正",
+      "path": "services/integration/src/adapters/stop-write/default-authoritative-reconciliation-verifier.ts",
+      "lines": [391, 405, 408, 422],
+      "related_paths": [
+        "services/integration/src/routes/stop-write.ts",
+        "services/integration/src/database/stop-write-repository.ts"
+      ],
+      "trigger": "对一条实际存在原电子事实的 discrepancy 提交 FORMAL_CORRECTION_FILED 或 OVERWRITE_DENIED，但没有执行/读取正式修订或授权裁决",
+      "impact": "verifyResolution 重跑原记录 verify 后就签发 corr:/adjudication receipt；route 接受后把 discrepancy 持久化为 RESOLVED，满足会签和 release 回执门槛。没有证明电子事实变更或有权限的独立裁决。",
+      "minimum_fix": "更正必须有单独的 idempotent 正式写入、源系统回执及写后查询，校验新版本/状态/字段；拒绝覆盖必须保留独立授权者和审计裁决证据，且不能表示更正已完成。",
+      "recheck": "只存在旧 Encounter/charge、无正式更正、回执无效、外部 outcome unknown、越权限等均保持差异开放，不能会签/释放。"
+    }
+  ],
+  "unverified_items": [
+    "Physical PostgreSQL migrations 0065/0066, row-lock concurrency, audit rollback, and commit outcome-unknown behavior",
+    "Real Medplum MedicationRequest/Encounter readback and ERPNext invoice/stock/daily-close external readback",
+    "Real OIDC, browser printing, keyboard/zoom and clinic E2E",
+    "Clinical field rehearsal, pilot and production readiness"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0295-VR-029506.md",
+      "integrity_sha256": "8242d044aa565d49455070c721bcb8397595f294dd0699a2ce84329e99210e8e"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0294-VR-029404.json",
+      "integrity_sha256": "3e42eaa2d37c7ff0f4e134c864fa61082797847ce08ad971c95563a6744ebc07"
+    },
+    {
+      "uri": "repo://services/integration/src/adapters/stop-write/default-authoritative-reconciliation-verifier.ts",
+      "integrity_sha256": "7bd9ec92c123bc6aed68247d5cd50c1239e4db5cbdc9544c0c36ace8bfd30ab8"
+    },
+    {
+      "uri": "repo://services/integration/src/adapters/billing/durable-erp-billing-provider.ts",
+      "integrity_sha256": "309ea5a6d5481a1b0209de8bb5f400d16aefa099260acf6c14efa98889cff333"
+    },
+    {
+      "uri": "repo://services/integration/src/database/prescription-draft-repository.ts",
+      "integrity_sha256": "bfaa26263b703bd667b5097134ec861402a0e5087711c47b967da6423cba2415"
+    },
+    {
+      "uri": "repo://services/integration/src/domain/stop-write-latch.ts",
+      "integrity_sha256": "1732e3d7d8d52a97d0ea575ba0f121d4f14389b3e48208afb361556009acb5c6"
+    },
+    {
+      "uri": "repo://services/integration/src/routes/stop-write.ts",
+      "integrity_sha256": "755300cbffdee7eb182afe6737b6dd992c678c9bb46388dc049a54fc98652188"
+    }
+  ],
+  "integrity_sha256": "8781b906fe165dd306c0b983008832876c1aff58e991c460aab91884c3049f46"
+}

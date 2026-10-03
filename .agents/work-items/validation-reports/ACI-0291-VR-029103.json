@@ -1,0 +1,111 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-029103",
+  "work_item_id": "ACI-0291",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "Candidate e3d29d7b00966c3f4389560075ea70577ba59620; Parent 7a7649e821225cc0ce0f43ca16c169ea51057e89; tree 13d3199391e59f4453ff3d5a81f9c143c29d6a31",
+  "commands": [
+    "Detached exact-SHA checkout, parent/tree/direct-path/clean-state verification and git diff --check",
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/routes/stock-posting.test.ts src/domain/stock-posting.test.ts src/database/billing-stock-aci0165.test.ts src/routes/dispensing.test.ts src/adapters/erpnext/erpnext-rest-inventory-writer.test.ts",
+    "corepack pnpm typecheck",
+    "Targeted ESLint and Prettier --check on four changed TypeScript files",
+    "node .agents/scripts/check-governance.mjs; check-work-items.mjs; check-handoffs.mjs; check-sensitive-logs.mjs",
+    "Recompute exact Candidate and Parent raw-byte SHA-256 for every ACI-0291 AgentOutput repo:// artifact",
+    "Physical PostgreSQL, real ERPNext, real Medplum/FHIR, browser E2E and production verification"
+  ],
+  "results": [
+    {
+      "command": "Candidate exact SHA, Parent, tree, clean detached status, direct changed paths and diff check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029103/review-evidence.md",
+        "integrity_sha256": "f53ec5b1c79048e90f1e50e82ebb116fb5df7b69ac148379af055418d0c01ba5"
+      }
+    },
+    {
+      "command": "F06/F07 affected stock posting, dispensing, ERP writer and repository tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029103/review-evidence.md",
+        "integrity_sha256": "f53ec5b1c79048e90f1e50e82ebb116fb5df7b69ac148379af055418d0c01ba5"
+      }
+    },
+    {
+      "command": "Full workspace typecheck and targeted changed-file ESLint/Prettier",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029103/review-evidence.md",
+        "integrity_sha256": "f53ec5b1c79048e90f1e50e82ebb116fb5df7b69ac148379af055418d0c01ba5"
+      }
+    },
+    {
+      "command": "Candidate tree governance four checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029103/review-evidence.md",
+        "integrity_sha256": "f53ec5b1c79048e90f1e50e82ebb116fb5df7b69ac148379af055418d0c01ba5"
+      }
+    },
+    {
+      "command": "SP-00/F01: five changed-file hashes in AgentOutput versus exact Candidate blobs",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029103/review-evidence.md",
+        "integrity_sha256": "f53ec5b1c79048e90f1e50e82ebb116fb5df7b69ac148379af055418d0c01ba5"
+      }
+    },
+    {
+      "command": "Physical PostgreSQL, real ERPNext, real Medplum/FHIR and browser E2E",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029103/review-evidence.md",
+        "integrity_sha256": "f53ec5b1c79048e90f1e50e82ebb116fb5df7b69ac148379af055418d0c01ba5"
+      }
+    }
+  ],
+  "coverage": [
+    "SP-00 FAIL F01: Candidate identity/path set passes, but five changed repo:// source hashes in AgentOutput equal Parent blobs, not Candidate blobs; close by refreshing all changed artifact hashes and dependent self/reference hashes in a new Candidate, then exact-SHA re-review.",
+    "SP-01/SP-02 unchanged from VR-029102; no affected implementation path changed; real ERP mapping, UOM, FEFO and Stock Entry remain UNVERIFIED.",
+    "SP-03 PASS at simulation level for F06: thrown ERP receipt is queried under the original key; POSTED continues, REJECTED fails, UNKNOWN remains pending without another write.",
+    "SP-04 PASS at simulation level for F07: FAILED replay preserves 409/failure code; COMPENSATED replay returns 503; physical database audit behavior UNVERIFIED.",
+    "SP-05 PASS for required independent slice: 5 test files 51/51, typecheck, targeted ESLint/Prettier, governance four checks; full test suite not run.",
+    "SP-06 unchanged: GO_LIVE_WITHHELD and GL-OBS-5DAY remain in effect; no merge, push, deploy or production traffic."
+  ],
+  "unverified_items": [
+    "Physical PostgreSQL advisory-lock concurrency, JSONB failure replay and lost COMMIT acknowledgement",
+    "Real ERPNext Stock Entry, Item UOM, FEFO inventory and negative-stock behavior",
+    "Real Medplum MedicationDispense read-back and cross-system reconciliation",
+    "Browser E2E, production and field traffic",
+    "SP-00 stale AgentOutput artifact references must be corrected in a new frozen candidate and independently re-reviewed"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0291-VR-029103.md",
+      "integrity_sha256": "a0428167995adc99f4786f8f442f40b2c4ff57fe127c752144e32b4067ab46de"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029103/review-evidence.md",
+      "integrity_sha256": "f53ec5b1c79048e90f1e50e82ebb116fb5df7b69ac148379af055418d0c01ba5"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0291-VR-029101.md",
+      "integrity_sha256": "a2006e6c4f3b21f64d8d14bb663a0ea84d0f787409264f90f10541069d13ce9a"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0291-VR-029102.md",
+      "integrity_sha256": "afa6411d806797b17bbb2bee3a2886a17a4eadd8776dcf5455dc4878c5af2bd6"
+    }
+  ],
+  "integrity_sha256": "a762f061c80d24e518a1bcc4a8a4e7f4b9ec60fd80bb4732dd01be7efb7fa2aa"
+}

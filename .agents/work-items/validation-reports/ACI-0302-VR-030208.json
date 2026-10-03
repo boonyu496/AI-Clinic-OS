@@ -1,0 +1,131 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-030208",
+  "work_item_id": "ACI-0302",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "candidate=2671dbd4a87de27a128a9ff789933b00d09f2d48; parent=7d9a81ea2c6c1fba3d6e099fcf8a5de85822ce2b; tree=d5f7c2eb36a8765de3e18be1eb3cf7a29318f90a; isolated_worktree=C:\\Temp\\clinic-aci0302-review-2671dbd4",
+  "commands": [
+    "git worktree add --detach C:\\Temp\\clinic-aci0302-review-2671dbd4 2671dbd4a87de27a128a9ff789933b00d09f2d48; verify HEAD, parent, tree, clean status, changed paths, and git diff --check",
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm --dir apps/doctor-web test",
+    "corepack pnpm --dir apps/doctor-web typecheck",
+    "corepack pnpm --dir apps/doctor-web build",
+    "corepack pnpm --dir apps/doctor-web exec vitest run src/workspace/VisiblePrescriptionDraftTable.test.tsx",
+    "corepack pnpm exec node --test output/playwright/dimension1-success.test.cjs",
+    "corepack pnpm exec eslint candidate source and walkthrough files; corepack pnpm exec prettier --check candidate source, script, and receipt",
+    "corepack pnpm validate:agent-governance; corepack pnpm validate:work-items; corepack pnpm validate:handoffs; corepack pnpm scan:sensitive-logs",
+    "Independent visual review of all nine candidate PNGs and cross-check against the committed machine receipt; no live system writes"
+  ],
+  "results": [
+    {
+      "command": "Exact candidate checkout, tree cleanliness, parent diff and changed-path review",
+      "status": "PASS"
+    },
+    {
+      "command": "Doctor Web full test suite",
+      "status": "PASS",
+      "summary": "55 files, 302 tests passed"
+    },
+    {
+      "command": "Dimension 1 predicate tests and signed-prescription component tests",
+      "status": "PASS",
+      "summary": "8/8 predicate tests; 4/4 component tests"
+    },
+    {
+      "command": "Typecheck, build, Prettier, and candidate slice ESLint",
+      "status": "PASS",
+      "summary": "Build emitted a chunk-size warning; ESLint ignored the .cjs file with one warning and zero errors; node --check passed separately"
+    },
+    {
+      "command": "Governance four checks",
+      "status": "PASS",
+      "summary": "agent-governance, work-items, handoffs (164 tasks), and sensitive-logs"
+    },
+    {
+      "command": "Screenshots versus dimension 1 receipt visual/status consistency",
+      "status": "PARTIAL",
+      "summary": "Nine screenshots visually corroborate signed prescription, settled cash billing, FEFO stock posting, and finished encounter; this does not prove exact deployed source or system-of-record state"
+    },
+    {
+      "command": "Exact-SHA build/deployment provenance and runner identity binding",
+      "status": "FAIL",
+      "summary": "Receipt source_commit is the parent SHA and requests separate build/deploy proof; none is present. Committed generator says codex@host while receipt says antigravity@host"
+    },
+    {
+      "command": "Independent Medplum, ERPNext and audit readback reconciliation",
+      "status": "NOT_RUN",
+      "summary": "Would access/write external clinical and operational state; no authorization or credentials were supplied for reviewer-run external actions"
+    },
+    {
+      "command": "G3 Section 4 dimensions 2-5 and complete acceptance",
+      "status": "FAIL",
+      "summary": "Dimension 3 FAIL; dimensions 2, 4, and 5 NOT_RUN; receipt says g3_section4=INCOMPLETE"
+    }
+  ],
+  "coverage": [
+    "Exact Candidate SHA 2671dbd4a87de27a128a9ff789933b00d09f2d48, Parent SHA 7d9a81ea2c6c1fba3d6e099fcf8a5de85822ce2b, and tree d5f7c2eb36a8765de3e18be1eb3cf7a29318f90a verified in clean detached worktree.",
+    "All nine screenshots were visually inspected; current receipt and screenshots agree on the synthetic run identity and visible workflow states.",
+    "Receipt and screenshots do not establish deployed bundle provenance, independent Medplum/ERPNext readback, payment ledger identity, or audit-event reconciliation.",
+    "Candidate records dimension 3 FAIL, dimensions 2/4/5 NOT_RUN, and G3 INCOMPLETE; GO_LIVE_WITHHELD remains effective."
+  ],
+  "unverified_items": [
+    "Exact candidate SHA to built artifact and deployed host readback binding.",
+    "Independent Medplum FHIR and ERPNext payment/stock source-of-record readback, plus correlated audit events.",
+    "Proof that the phone field in the committed test receipt belongs to a reserved non-routable synthetic range.",
+    "G3 live negative suite (dimension 2), public listener closure (dimension 3 currently FAIL), recovery/day-close reconciliation (dimension 4), and field device/A11Y run (dimension 5).",
+    "No reviewer-run cloud E2E or external database/platform access was performed."
+  ],
+  "conclusion": "FAIL / REQUEST_CHANGES",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension1-closed-loop-20261002143649.json",
+      "integrity_sha256": "1eac43fe01bd30648d497a4eebf089249a92fb96f07dfae32ebaf76663dfe581"
+    },
+    {
+      "uri": "repo://output/playwright/evidence/dimension1-20261002143649/01_qr_code.png",
+      "integrity_sha256": "78971e1442cf0e8fa807c5a235c78818933d0497b89d25de72ca844c6b3ddb69"
+    },
+    {
+      "uri": "repo://output/playwright/evidence/dimension1-20261002143649/02_walk_confirmed_note.png",
+      "integrity_sha256": "9eb891e3f7c801ad4f8d2ee1f8ccfa3c7581ae5be255e99fb904c229b84f8fdb"
+    },
+    {
+      "uri": "repo://output/playwright/evidence/dimension1-20261002143649/03_walk_confirmed_diagnosis.png",
+      "integrity_sha256": "9d155346423968f6dbde4ac71293fdd541cdcf03a50c4a55d646afa7b5c8d97b"
+    },
+    {
+      "uri": "repo://output/playwright/evidence/dimension1-20261002143649/04_walk_recommended_candidates.png",
+      "integrity_sha256": "df81bacc4b8f503e4b9a73180adf6e2c2771fe207ba7663a7286f5da004984c1"
+    },
+    {
+      "uri": "repo://output/playwright/evidence/dimension1-20261002143649/05_walk_safety_evaluation.png",
+      "integrity_sha256": "0955b4eb1645fb3eeb2fddbf46c8336665627e1e489faa9185b432643aabdaac"
+    },
+    {
+      "uri": "repo://output/playwright/evidence/dimension1-20261002143649/06_walk_prescription_signed.png",
+      "integrity_sha256": "2b575f20efccf83d363b6a4a5a02fdb9c6c0abaa67e9484f02d79cb9319496da"
+    },
+    {
+      "uri": "repo://output/playwright/evidence/dimension1-20261002143649/07_walk_billing_settled.png",
+      "integrity_sha256": "5872a514f3652ecc54fbfcc673a47ac4072817929010e2cd92f1de960ee10836"
+    },
+    {
+      "uri": "repo://output/playwright/evidence/dimension1-20261002143649/08_walk_dispense_posted.png",
+      "integrity_sha256": "5403c5b4e7421bf0134bb5244cfdf7fdee0ed656d4a3bd0d46d33875b578828b"
+    },
+    {
+      "uri": "repo://output/playwright/evidence/dimension1-20261002143649/09_walk_encounter_completed.png",
+      "integrity_sha256": "31223674c28c840e5797b546635d1469c14faf2b064ff5050c0caf5376f6be0b"
+    }
+  ],
+  "integrity_sha256": "8617eacdbfd5a22784af6d822305c9646de0c29b6ad279cf14304789b37de051"
+}

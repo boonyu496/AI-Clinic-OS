@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-030219",
+  "work_item_id": "ACI-0302",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "2c3ab09c0e9ef57afe1a9c190c225a2411810005",
+  "parent_commit": "6e82ffc38a18bab592d94f18b90285dc45d3bd88",
+  "changed_paths": [
+    ".agents/work-items/evidence/ACI-0302/dimension2-safety-negative-20261003111315.json",
+    ".agents/work-items/evidence/ACI-0302/dimension25-corrective-adjudication-20261003-codex.json",
+    ".agents/work-items/evidence/ACI-0302/dimension25-r1-repair-delivery-20261003-codex.md",
+    ".agents/work-items/evidence/ACI-0302/dimension25-source-byte-manifest-20261003-codex.json",
+    ".agents/work-items/evidence/ACI-0302/dimension5-a11y-devices-20261003113534.json",
+    ".agents/work-items/validation-reports/ACI-0302-VR-030218.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "apps/doctor-web/src/styles.css",
+    "infra/operations/aci-0302/verify-dimension24-receipts.cjs",
+    "infra/operations/aci-0302/verify-dimension24-receipts.test.cjs",
+    "infra/operations/aci-0302/verify-dimension5-receipts.cjs",
+    "infra/operations/aci-0302/verify-dimension5-receipts.test.cjs",
+    "output/playwright/evidence/dimension2-20261003111315/01_dim2_doctor_workspace_authenticated.png",
+    "output/playwright/evidence/dimension2-20261003111315/02_dim2_patient_facts_review_panel.png",
+    "output/playwright/evidence/dimension2-20261003111315/03_dim2_formal_sign_blocked.png",
+    "output/playwright/evidence/dimension5-20261003113534/01_dim5_a11y_320px_reflow.png",
+    "output/playwright/evidence/dimension5-20261003113534/02_dim5_a11y_font_scaling_large.png",
+    "output/playwright/evidence/dimension5-20261003113534/03_dim5_device_ops_and_print_fallback.png",
+    "output/playwright/evidence/dimension5-local-320-codex.json",
+    "output/playwright/evidence/dimension5-local-320-codex.png",
+    "output/playwright/evidence/dimension5-local-320-extra-large-before-cta-fix.json",
+    "output/playwright/evidence/dimension5-local-320-extra-large-codex.json",
+    "output/playwright/evidence/dimension5-local-320-extra-large-codex.png",
+    "output/playwright/evidence/dimension5-local-320-large-codex.json",
+    "output/playwright/simulate-dimension2-safety.cjs",
+    "output/playwright/simulate-dimension5-a11y-devices.cjs"
+  ],
+  "commands": [
+    "git worktree add --detach C:\\\\Temp\\\\clinic-aci0302-review-2c3ab09c 2c3ab09c0e9ef57afe1a9c190c225a2411810005; verify HEAD, Parent, git diff --check and 27 changed paths",
+    "node --test infra/operations/aci-0302/verify-dimension24-receipts.test.cjs infra/operations/aci-0302/verify-dimension5-receipts.test.cjs",
+    "npm --prefix apps/doctor-web test -- src/a11y-layout.test.tsx",
+    "npm --prefix services/integration test -- src/domain/clinic-ops-devices.test.ts src/routes/clinic-ops-devices.test.ts",
+    "npm --prefix apps/doctor-web run typecheck; npm --prefix services/integration run typecheck",
+    "npx prettier --check infra/operations/aci-0302/verify-dimension24-receipts.cjs infra/operations/aci-0302/verify-dimension24-receipts.test.cjs infra/operations/aci-0302/verify-dimension5-receipts.cjs infra/operations/aci-0302/verify-dimension5-receipts.test.cjs apps/doctor-web/src/styles.css output/playwright/simulate-dimension2-safety.cjs output/playwright/simulate-dimension5-a11y-devices.cjs",
+    "npx eslint infra/operations/aci-0302/verify-dimension24-receipts.cjs infra/operations/aci-0302/verify-dimension24-receipts.test.cjs infra/operations/aci-0302/verify-dimension5-receipts.cjs infra/operations/aci-0302/verify-dimension5-receipts.test.cjs apps/doctor-web/src/styles.css",
+    "node --check output/playwright/simulate-dimension2-safety.cjs; node --check output/playwright/simulate-dimension5-a11y-devices.cjs",
+    "node .agents/scripts/check-governance.mjs; node .agents/scripts/check-work-items.mjs; node .agents/scripts/check-handoffs.mjs; node .agents/scripts/check-sensitive-logs.mjs --self-test; node .agents/scripts/check-sensitive-logs.mjs",
+    "node infra/operations/aci-0302/verify-dimension24-receipts.cjs --receipt .agents/work-items/evidence/ACI-0302/dimension2-safety-negative-20261003111315.json",
+    "node infra/operations/aci-0302/verify-dimension5-receipts.cjs --receipt .agents/work-items/evidence/ACI-0302/dimension5-a11y-devices-20261003113534.json"
+  ],
+  "results": [
+    {
+      "command": "Exact Candidate 2c3ab09c, Parent 6e82ffc3, diff check and changed_paths 1-to-1 match",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030219.md",
+        "integrity_sha256": "c8fb1e9110d532a14419a92cbea232414a42afd51ef449a02e6b077ba7c82f20"
+      }
+    },
+    {
+      "command": "Receipt verifiers test suite (Dimension 2, 4, 5)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://infra/operations/aci-0302/verify-dimension24-receipts.test.cjs",
+        "integrity_sha256": "6d1c3baa9a7004fcfd3ff6cfc43315a6b0cfa0bfa44f3b79373cf57ad6dcab24"
+      },
+      "note": "34/34 tests passed, including all adversarial counterfactual probes."
+    },
+    {
+      "command": "Doctor Web A11Y layout test suite",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://apps/doctor-web/src/a11y-layout.test.tsx",
+        "integrity_sha256": "120b6e15967aa0f00f074479532588e89f816c2763f03a58da8138ee4911ff05"
+      },
+      "note": "12/12 tests passed."
+    },
+    {
+      "command": "Integration clinic ops device routes and domain test suite",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/routes/clinic-ops-devices.test.ts",
+        "integrity_sha256": "713ba6b6eb722748cbf8516fb63fe0c2d33dd51cbfcf31745774a10dfa6cbf31"
+      },
+      "note": "15/15 tests passed (9 domain + 6 routes)."
+    },
+    {
+      "command": "TypeScript typecheck across apps/doctor-web and services/integration",
+      "status": "PASS",
+      "note": "Both tsc --noEmit returned 0 errors."
+    },
+    {
+      "command": "Prettier code style and ESLint lint checks",
+      "status": "PASS",
+      "note": "Prettier all matched files ok; ESLint 0 errors."
+    },
+    {
+      "command": "Governance four checks and sensitive log scan",
+      "status": "PASS",
+      "note": "check-governance PASS (13 agents, 5 schemas); check-work-items PASS; check-handoffs PASS (164 tasks); check-sensitive-logs PASS."
+    },
+    {
+      "command": "Fail-closed assertion on Dimension 2 and 5 live receipt JSONs",
+      "status": "PASS",
+      "note": "Dimension 2 receipt returns UNVERIFIED with CLI exit code 1; Dimension 5 receipt returns FAIL with CLI exit code 1."
+    }
+  ],
+  "coverage": [
+    "Independent verification of Candidate 2c3ab09c0e9ef57afe1a9c190c225a2411810005 against Parent 6e82ffc38a18bab592d94f18b90285dc45d3bd88.",
+    "Verified F01 closed: Dimension 2 narrow evaluate API subresult separated from full clinical safety suite, fails closed to UNVERIFIED with 9 explicit missing evidence items.",
+    "Verified F02 closed: Dimension 5 synthetic probes distinguished from physical devices, S5-04 stays UNVERIFIED, historical receipt marked FAIL due to S5-01 button truncation.",
+    "Verified F03 closed: Production entry point server.ts strictly uses UnconfiguredClinicOpsDeviceProvider, failing closed without in-memory leak.",
+    "Verified layout fix: 320px responsive CSS breakpoint in styles.css ensures direct-visit action within viewport boundaries without horizontal truncation.",
+    "Conducted in clean detached worktree without live production keys or PHI."
+  ],
+  "unverified_items": [
+    "Dimension 2 full fixed clinical safety rule engine suite remains UNVERIFIED in this rehearsal iteration.",
+    "Dimension 5 physical devices (real prescription, label, receipt printer, physical HID barcode scanner), 200% zoom full workflow, server-side font persistence across devices, and representative peak load remain UNVERIFIED.",
+    "Production traffic enablement strictly withheld; GO_LIVE_WITHHELD and GL-OBS-5DAY remain active."
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030219.md",
+      "integrity_sha256": "c8fb1e9110d532a14419a92cbea232414a42afd51ef449a02e6b077ba7c82f20"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension25-corrective-adjudication-20261003-codex.json",
+      "integrity_sha256": "808c1a63b0e352fef4507b97a3eb004732155e88869c9b4861ae639a04a572c6"
+    }
+  ],
+  "integrity_sha256": "bf48b9ee4a4ec18e69741e974e64f77c595701ec6eb76783be3e9508bf2e2bc1"
+}

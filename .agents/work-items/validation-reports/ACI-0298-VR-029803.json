@@ -1,0 +1,80 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-029803",
+  "work_item_id": "ACI-0298",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INDEPENDENT_DETACHED_CANDIDATE",
+  "commit_or_tree_ref": "01818936fbba9beee660c7f86032de3510188a88",
+  "commands": [
+    "git -C C:\\Temp\\clinic-aci0298-review-0181893 rev-parse HEAD; git log -1 --pretty=format:%P; git diff --check HEAD~1..HEAD; git diff --name-only HEAD~1..HEAD",
+    "Node self-hash and repo:// integrity checks on controlled JSON files",
+    "pnpm --filter @ai-clinic/doctor-web exec eslint src/ClinicalScribeCapturePage.test.tsx",
+    "pnpm --filter @ai-clinic/doctor-web exec vitest run ClinicalScribeCapturePage",
+    "pnpm --filter @ai-clinic/integration test src/application/clinical-scribe-application-service.test.ts src/database/clinical-scribe-capture-repository.test.ts src/routes/clinical-scribe-capture.test.ts",
+    "pnpm typecheck",
+    "pnpm exec prettier --check apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
+    "node .agents/scripts/check-governance.mjs; node .agents/scripts/check-work-items.mjs; node .agents/scripts/check-handoffs.mjs; node .agents/scripts/check-sensitive-logs.mjs"
+  ],
+  "results": [
+    {
+      "command": "Exact Candidate/Parent and declared changed_paths preflight",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0298-VR-029803.md",
+        "integrity_sha256": "466d00259f183a4962e35c3de719a626ecbd3e914aa35c265b93b40d4a3bf46a"
+      }
+    },
+    {
+      "command": "Controlled JSON root self-hash and repo:// reference integrity checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0298-VR-029803.md",
+        "integrity_sha256": "466d00259f183a4962e35c3de719a626ecbd3e914aa35c265b93b40d4a3bf46a"
+      }
+    },
+    {
+      "command": "ESLint static analysis on doctor-web test file (F4 closed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0298-VR-029803.md",
+        "integrity_sha256": "466d00259f183a4962e35c3de719a626ecbd3e914aa35c265b93b40d4a3bf46a"
+      }
+    },
+    {
+      "command": "Unit, integration, typecheck, prettier and governance four checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0298-VR-029803.md",
+        "integrity_sha256": "466d00259f183a4962e35c3de719a626ecbd3e914aa35c265b93b40d4a3bf46a"
+      }
+    }
+  ],
+  "coverage": [
+    "SCRIBE-H5-00 PASS: exact Candidate/Parent/changed_paths verified and controlled JSON root self-hashes match (F0 closed).",
+    "SCRIBE-H5-01 PASS (SIMULATION): H5 responsive CSS and 6/6 vitest tests verified; real Android Edge unverified.",
+    "SCRIBE-H5-02 PASS (SIMULATION): absent audio-object id column removed, storage state and deletion audit reconciled (F1-F2 closed in simulation).",
+    "SCRIBE-H5-03 PASS (SIMULATION): chunk cleanup covers long-lived nonterminal runs beyond 24-hour expiry and resets device (F3 closed in simulation).",
+    "SCRIBE-H5-04 PASS (SIMULATION): ESLint 0 errors 0 warnings (F4 closed), unit tests 29/29 pass, typecheck 0 errors, prettier and governance pass."
+  ],
+  "unverified_items": [
+    "Physical PostgreSQL expiry deletion, audit and concurrency/failure behavior",
+    "Real object storage/KMS, OIDC and Android Edge HTTPS microphone and 30-minute browser E2E",
+    "On-site, patient, production and GO_LIVE gates"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0298-VR-029803.md",
+      "integrity_sha256": "466d00259f183a4962e35c3de719a626ecbd3e914aa35c265b93b40d4a3bf46a"
+    }
+  ],
+  "integrity_sha256": "eca53bc09cc4939aade904de8cd0f8a288f6d42c07d65c5b88a64e090ab66d7d"
+}

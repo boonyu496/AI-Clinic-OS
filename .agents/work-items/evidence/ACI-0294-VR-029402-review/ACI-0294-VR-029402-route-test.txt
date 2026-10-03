@@ -1,0 +1,56 @@
+$ vitest run "src/routes/today-board.test.ts"
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/services/integration
+
+ ❯ src/routes/today-board.test.ts (10 tests | 10 failed) 214ms
+     × aggregates open waiting, unsigned, charge, dispense and exception refs 167ms
+     × lets a nurse and clinic admin read the board 7ms
+     × rejects AI and fails closed when the board or audit is unconfigured 4ms
+     × overlays requested follow-up tasks without failing the board when overlay throws 6ms
+     × carries prior-day open visit work onto the requested board date 5ms
+     × rejects malformed dates before reading projections 6ms
+     × returns reconciliationHealth on today board and exposes /v1/ops/today-board/reconciliation 5ms
+     × injects RECONCILIATION_FAILED exception into today board on reconciliation imbalance 4ms
+     × enforces RBAC and audit fail-closed on /v1/ops/today-board/reconciliation 5ms
+     × verifies end-to-end task projection lifecycle across encounter, note, prescription, charge, and dispense 4ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/routes/today-board.test.ts > today board routes > aggregates open waiting, unsigned, charge, dispense and exception refs
+ FAIL  src/routes/today-board.test.ts > today board routes > lets a nurse and clinic admin read the board
+ FAIL  src/routes/today-board.test.ts > today board routes > rejects AI and fails closed when the board or audit is unconfigured
+ FAIL  src/routes/today-board.test.ts > today board routes > overlays requested follow-up tasks without failing the board when overlay throws
+ FAIL  src/routes/today-board.test.ts > today board routes > carries prior-day open visit work onto the requested board date
+ FAIL  src/routes/today-board.test.ts > today board routes > rejects malformed dates before reading projections
+ FAIL  src/routes/today-board.test.ts > today board routes > returns reconciliationHealth on today board and exposes /v1/ops/today-board/reconciliation
+ FAIL  src/routes/today-board.test.ts > today board routes > injects RECONCILIATION_FAILED exception into today board on reconciliation imbalance
+ FAIL  src/routes/today-board.test.ts > today board routes > enforces RBAC and audit fail-closed on /v1/ops/today-board/reconciliation
+ FAIL  src/routes/today-board.test.ts > today board routes > verifies end-to-end task projection lifecycle across encounter, note, prescription, charge, and dispense
+TypeError: Cannot convert undefined or null to object
+ ❯ Module.getEnumValues ../../../../../../../%E9%99%88%E9%9B%A8/.codex/worktrees/aci-0294-review-r2/Clinic%20Management%20System/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/util.js:15:34
+ ❯ ../../../../../../../%E9%99%88%E9%9B%A8/.codex/worktrees/aci-0294-review-r2/Clinic%20Management%20System/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/schemas.js:1657:25
+ ❯ Function.init ../../../../../../../%E9%99%88%E9%9B%A8/.codex/worktrees/aci-0294-review-r2/Clinic%20Management%20System/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/core.js:22:9
+ ❯ ../../../../../../../%E9%99%88%E9%9B%A8/.codex/worktrees/aci-0294-review-r2/Clinic%20Management%20System/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/classic/schemas.js:966:19
+ ❯ init ../../../../../../../%E9%99%88%E9%9B%A8/.codex/worktrees/aci-0294-review-r2/Clinic%20Management%20System/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/core.js:22:9
+ ❯ new ZodEnum ../../../../../../../%E9%99%88%E9%9B%A8/.codex/worktrees/aci-0294-review-r2/Clinic%20Management%20System/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/core.js:41:9
+ ❯ Module._enum ../../../../../../../%E9%99%88%E9%9B%A8/.codex/worktrees/aci-0294-review-r2/Clinic%20Management%20System/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/classic/schemas.js:1007:12
+ ❯ registerPrescriptionRoutes src/routes/prescriptions.ts:1008:13
+    1006|
+    1007|   const printQuerySchema = z.strictObject({
+    1008|     mode: z.enum(prescriptionPrintModes).default("standard").optional(…
+       |             ^
+    1009|   });
+    1010|
+ ❯ buildApp src/app.ts:842:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed (10)
+   Start at  21:30:17
+   Duration  2.02s (transform 1.11s, setup 0ms, import 1.58s, tests 214ms, environment 0ms)
+
+C:\Users\陈雨\.codex\worktrees\aci-0294-review-r2\Clinic Management System\services\integration:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @ai-clinic/integration@0.2.0 test: `vitest run "src/routes/today-board.test.ts"`
+Exit status 1

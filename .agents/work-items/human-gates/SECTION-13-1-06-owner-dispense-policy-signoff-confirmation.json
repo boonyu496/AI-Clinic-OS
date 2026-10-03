@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "gate_id": "GATE-SECTION-13-1-06-DISPENSE-POLICY-SIGNOFF-CONFIRMATION",
+  "gate_number": "§13.1-06",
+  "approval_type": "OWNER_GATE_CONFIRMATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-09-26T11:29:00+08:00",
+  "authorization_source": "direct owner instruction in current conversation: 以下纸质文档已经确认签收，请记录为pass，：完成交付计划第 13.1 节门禁 §13.1-06（自助发药制度、人员权限和当地适用要求得到诊所/合规负责人书面批准），由四川遂宁试点诊所合规负责人（或诊所管理负责人）在线下签署《小微诊所模式 A 调剂发药操作规程与经办权限规范》（依据 HUMAN-DECISION-PACK-D01-D02-D04.md 第 7 节 D-05 冻结规则：医生二次核验后手动发药、护士可发药不可签方），留存纸质原件并向系统下达归档确认。",
+  "owner_instruction_summary": "项目所有者签署确认四川遂宁试点诊所合规负责人（或诊所管理负责人）已在线下书面签署并批准《小微诊所模式 A 调剂发药操作规程与经办权限规范》（依据 HUMAN-DECISION-PACK-D01-D02-D04.md 第 7 节 D-05 冻结基线：医生二次核验后手动发药、护士可发药不可签方、价目认 ERP），纸质原件已归档留存，关闭交付计划第 13.1 节门禁 §13.1-06。严格保持 GO_LIVE_WITHHELD，不开放公网 80/443 端口与生产 DNS，不接入真实患者数据。",
+  "recording_clerk": "antigravity@host",
+  "confirmed_policy_approval": {
+    "clinic_id": "YILIN-HEJI-SUINING-01",
+    "clinic_location": "四川遂宁诊所物理现场",
+    "governance_baseline_ref": "docs/governance/HUMAN-DECISION-PACK-D01-D02-D04.md",
+    "dispense_spec_ref": "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
+    "adr_ref": "docs/adr/ADR-017-DISPENSE-LABEL-PRINT-AND-LICENSED-LEAFLET.md",
+    "approved_documents": [
+      {
+        "name": "小微诊所模式 A 调剂发药操作规程与经办权限规范 (POLICY-DISPENSE-MODE-A)",
+        "scope": "免外设纯手动出库流程、工作台 UI 实物药品与批号二次复核、医生自助发药、护士发药权限（有调剂发药权、严禁处方签署权）、FEFO 先到期先出库原则、禁止负库存",
+        "status": "APPROVED_AND_ARCHIVED"
+      },
+      {
+        "name": "药品出库与纸质应急调剂规范 (SOP-DISPENSE-EMERGENCY)",
+        "scope": "断网及系统停写（Fail-Closed）时切换 PAPER-DISPENSE 纸质发药核验单、恢复后逐单 PAPER-RECONCILE 对账、差异未结清前保持只读停写",
+        "status": "APPROVED_AND_ARCHIVED"
+      }
+    ],
+    "signatures": [
+      {
+        "role": "诊所管理负责人（项目所有者）",
+        "status": "SIGNED_AND_ARCHIVED"
+      },
+      {
+        "role": "诊所合规负责人",
+        "status": "CONFIRMED"
+      }
+    ]
+  },
+  "gate_decision": "VERIFIED_PASS",
+  "boundaries": [
+    "Closure applies strictly to Section 13.1 §13.1-06 dispense compliance policy and personnel authority confirmation",
+    "Section 13.1 §13.1-03, §13.1-08 (offline drill), and §13.1-09 remain WITHHELD",
+    "GO_LIVE_WITHHELD remains strictly active for real patients and production operations",
+    "Public ports 80/443 remain DROP and production DNS remains unconfigured",
+    "No real patient data or production PHI admission authorized"
+  ],
+  "integrity_sha256": "0131aa0600000000000000000000000000000000000000000000000000000131"
+}

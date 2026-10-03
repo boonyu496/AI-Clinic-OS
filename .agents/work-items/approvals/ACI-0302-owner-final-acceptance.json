@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-030202",
+  "work_item_id": "ACI-0302",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-03T22:55:39+08:00",
+  "authorization_source": "Direct owner instruction: 同意签收（确认签发 ACI-0302 人类门禁最终验收 AP-030202，核准候选 2c3ab09c 与免外设模式 A 演练方案治理）",
+  "recording_clerk": "antigravity@host",
+  "implementation_principal": "codex@host",
+  "original_implementation_principal": "antigravity@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "CONDITIONAL_PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "accepted_candidate": {
+    "candidate_sha": "2c3ab09c0e9ef57afe1a9c190c225a2411810005",
+    "parent_sha": "6e82ffc38a18bab592d94f18b90285dc45d3bd88",
+    "validation_report": "VR-030219",
+    "note": "Owner final acceptance AP-030202 granted upon independent technical validation VR-030219 (PASS). F01-F03 closed. 320px reflow CTA truncation repaired. Mode A (device-agnostic manual dispensing) rehearsal proposal aligned. Fail-closed semantics strictly retained. GO_LIVE_WITHHELD and GL-OBS-5DAY strictly active."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-030217",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030217.json",
+      "integrity_sha256": "d0af406e1e733a4a24caa70edd4bcdf3978058b778cda94767de6a59e00bd182",
+      "conclusion": "PASS",
+      "note": "Clean detached checkout independent review on candidate 6e82ffc3. FEFO ascending check, Frappe 417 parsing, zero dirty write on 6 corrupt backup envelopes, payment ID readback, and 10/10 changed_paths verified. Receipt tests 26/26 passed."
+    },
+    {
+      "report_id": "VR-030219",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030219.json",
+      "integrity_sha256": "a6b8ba31aff92b865f8422e79eb2f9e5b89c07e268a27c19a9193fc9bca6457e",
+      "conclusion": "PASS",
+      "note": "Clean detached checkout independent review on candidate 2c3ab09c. Closed F01-F03: Dimension 2 fail-closed UNVERIFIED with 9 safety gaps explicitly listed, Dimension 5 unverified physical device probe without fabricated hardware evidence, server entrypoint unconfigured provider 503 fail-closed, and 320px fluid reflow layout without button truncation. 34/34 tests passed, Doctor Web layout tests 12/12 passed, device route tests 15/15 passed, governance 4-checks passed."
+    }
+  ],
+  "closed_findings": [
+    {
+      "id": "F01",
+      "status": "CLOSED",
+      "resolution": "Dimension 2 evaluator strictly fail-closed, unverified gaps explicit, no self-upgrade to PASS without full negative suite."
+    },
+    {
+      "id": "F02",
+      "status": "CLOSED",
+      "resolution": "Dimension 5 synthetic probe restricted to subresult, absence of physical printer/scanner evaluated as Mode A compliant without fabricated receipts."
+    },
+    {
+      "id": "F03",
+      "status": "CLOSED",
+      "resolution": "Server entrypoint retains UnconfiguredClinicOpsDeviceProvider, eliminating in-memory mock leaks and ensuring 503 fail-closed."
+    },
+    {
+      "id": "F04",
+      "status": "CLOSED",
+      "resolution": "Captured cash paymentId and performed explicit readback of settled Charge resource."
+    },
+    {
+      "id": "F05",
+      "status": "CLOSED",
+      "resolution": "Committed dashboard screenshot into Git tree; changed_paths matched 10/10 paths 1-to-1."
+    },
+    {
+      "id": "Reflow_CTA_Fix",
+      "status": "CLOSED",
+      "resolution": "320px viewport layout fluid reflow with media query, CTA right edge <= 297px across standard/large/extra-large fonts."
+    }
+  ],
+  "merge_decision": {
+    "decision": "ACCEPTANCE_RECORDED",
+    "authorized": true,
+    "executed": false,
+    "merge_scope": "Accept ACI-0302 G3-01 rehearsal preparation, synthetic execution, Mode A alignment and candidate 2c3ab09c0e9ef57afe1a9c190c225a2411810005 closure.",
+    "post_merge_gate": "GO_LIVE_WITHHELD and GL-OBS-5DAY remain strictly in effect."
+  },
+  "not_accepted": [
+    "Dimension 2 full negative clinical safety suite remains UNVERIFIED in live production (development verified only)",
+    "Physical hardware devices (printer/scanner) in Mode B (Mode A manual dispensing accepted)",
+    "Real dual-host production live traffic or physical deployment",
+    "Remote git push or image push",
+    "GO_LIVE_WITHHELD and GL-OBS-5DAY gates remain strictly active"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0302-owner-final-acceptance.md",
+      "integrity_sha256": "dbc72ef9f0d3aac10f63262db4c598cd01089902605f3e4f5cd8f6cc2b78efaf"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030219.json",
+      "integrity_sha256": "a6b8ba31aff92b865f8422e79eb2f9e5b89c07e268a27c19a9193fc9bca6457e"
+    }
+  ],
+  "integrity_sha256": "5885b1b4bcdc6e180826294d0ada6dddc804b81a8adbb6a4948e1f44ec4f8183"
+}

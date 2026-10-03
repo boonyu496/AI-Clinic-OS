@@ -1,0 +1,78 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-029801",
+  "work_item_id": "ACI-0298",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "STATIC_GOVERNANCE",
+  "commit_or_tree_ref": "UNFROZEN_WORKTREE_BASE_HEAD_81526f160b96ca2cef27293a400f64f534391266",
+  "commands": [
+    "git rev-parse HEAD; git status --short --branch; git log --all --grep=ACI-0298",
+    "git diff -- five declared code paths; rg static call-graph and migration/schema inspection",
+    "Get-FileHash -Algorithm SHA256 on five target files and controlled references",
+    "Node SHA256(JSON.stringify(root object without integrity_sha256)) on ACI-0298 controlled JSON"
+  ],
+  "results": [
+    {
+      "command": "Exact Candidate/Parent and declared changed_paths preflight",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0298-VR-029801.md",
+        "integrity_sha256": "c1ddae2d43421c068705577e8e09bcaf594bac6621eed04711806e9329965a66"
+      }
+    },
+    {
+      "command": "Controlled JSON root self-hash recomputation",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0298-VR-029801.md",
+        "integrity_sha256": "c1ddae2d43421c068705577e8e09bcaf594bac6621eed04711806e9329965a66"
+      }
+    },
+    {
+      "command": "Static SQL against migrations 0038 and 0042, retention and audit call-graph review",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0298-VR-029801.md",
+        "integrity_sha256": "c1ddae2d43421c068705577e8e09bcaf594bac6621eed04711806e9329965a66"
+      }
+    },
+    {
+      "command": "Frozen independent tests, real PostgreSQL, Android Edge and external integration",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0298-VR-029801.md",
+        "integrity_sha256": "c1ddae2d43421c068705577e8e09bcaf594bac6621eed04711806e9329965a66"
+      }
+    }
+  ],
+  "coverage": [
+    "SCRIBE-H5-00 FAIL: exact Candidate/Parent/changed_paths unavailable and three controlled JSON root self-hashes mismatch (F0).",
+    "SCRIBE-H5-01 STATIC ONLY: existing UI flow and six new simulated tests read; independent browser/device evidence unavailable.",
+    "SCRIBE-H5-02 FAIL: expiry DELETE returns absent audio-object id column and bypasses storage state/audit (F1-F2).",
+    "SCRIBE-H5-03 FAIL: chunk cleanup excludes long-lived nonterminal runs beyond 24-hour expiry (F3).",
+    "SCRIBE-H5-04 NOT_RUN: no frozen detached candidate to execute layered independent validation."
+  ],
+  "unverified_items": [
+    "Exact Candidate/Parent, clean detached checkout and full declared changed-path comparison",
+    "Frozen install, targeted and regression tests, typecheck, lint, format and governance checks",
+    "Physical PostgreSQL expiry deletion, audit and concurrency/failure behavior",
+    "Real object storage/KMS, OIDC and Android Edge HTTPS microphone and 30-minute browser E2E",
+    "On-site, patient, production and GO_LIVE gates"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0298-VR-029801.md",
+      "integrity_sha256": "c1ddae2d43421c068705577e8e09bcaf594bac6621eed04711806e9329965a66"
+    }
+  ],
+  "integrity_sha256": "a04241c9284799eda92304559267ecd1d9f92c5df0889243c880f29096091b8c"
+}

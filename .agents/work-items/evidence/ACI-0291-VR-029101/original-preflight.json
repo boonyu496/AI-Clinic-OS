@@ -1,0 +1,16 @@
+{
+  "shared_head_at_preflight": "0dd782097a38d1666792467d74adea9c8f6a63fb",
+  "original_candidate_sha": null,
+  "original_parent_sha": null,
+  "original_changed_paths": null,
+  "tracked_aci0291_governance_paths_in_head": [
+    "services/integration/src/routes/stock-posting.test.ts"
+  ],
+  "byte_frozen_inputs": {
+    ".agents/work-items/ACI-0291.json": "aab1d9a1bc6a3bfaa4cb9922641e809b0dd54459cb24b09e7fd03e7dda2dc023",
+    ".agents/work-items/task-requests/ACI-0291.json": "d134ed6076db167ad7075e9747154241e3af2da95ec455b5e89295c3f37c8cf1",
+    ".agents/work-items/agent-outputs/ACI-0291.json": "8b04f2357066846cd1d5fe5d232b5503e993ea921ffbfc32be5a75c9b4b36bb9",
+    "services/integration/src/routes/stock-posting.test.ts": "4a034c5b6d25978fb14e2c766d1ecb2a097c36f7cbdffb9a3bb2bab572bbf8d2"
+  },
+  "note": "Original author handoff and WorkItem did not supply Candidate SHA, Parent SHA or changed_paths. Shared HEAD is not the original candidate."
+}

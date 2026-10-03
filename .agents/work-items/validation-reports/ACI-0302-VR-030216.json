@@ -1,0 +1,135 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-030216",
+  "work_item_id": "ACI-0302",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "7baa5f4b8d5bccb972bccdb0df1282e4eeb49225",
+  "parent_commit": "8f5193c4a11a3f591859b54f0e7b237ce81fec87",
+  "changed_paths": [
+    ".agents/work-items/ACI-0302.json",
+    ".agents/work-items/agent-outputs/ACI-0302.json",
+    ".agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003083718.json",
+    ".agents/work-items/handoffs/ACI-0302.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "infra/operations/aci-0302/verify-dimension24-receipts.cjs",
+    "infra/operations/aci-0302/verify-dimension24-receipts.test.cjs",
+    "infra/operations/recovery-lab/run-recovery-drill.mjs",
+    "output/playwright/simulate-dimension4-reconcile.cjs"
+  ],
+  "commands": [
+    "git worktree add --detach C:\\Temp\\aci-0302-review-7baa5f4b 7baa5f4b8d5bccb972bccdb0df1282e4eeb49225; verify HEAD, Parent, git diff --check and changed paths",
+    "corepack pnpm install --frozen-lockfile",
+    "node infra/operations/aci-0302/verify-dimension24-receipts.cjs --receipt .agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003083718.json",
+    "node --test infra/operations/aci-0302/verify-dimension24-receipts.test.cjs infra/operations/aci-0302/verify-dimension3.test.cjs",
+    "corepack pnpm validate:agent-governance; validate:work-items; validate:handoffs; scan:sensitive-logs",
+    "corepack pnpm exec prettier --check on changed files; corepack pnpm exec eslint on CJS slice",
+    "node --check on changed CJS files",
+    "In-memory S4 receipt mutations: reversed FEFO, ERP 401 labeled rejection, missing payment ID, absent recovery negative probes and false dirty-write flag",
+    "No SSH/live host request, write-capable runner, FHIR/ERP request or database write"
+  ],
+  "results": [
+    {
+      "command": "Exact Candidate, Parent and diff check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030216.md",
+        "integrity_sha256": "133f91cce1cceab0db079495d16df1386000fb28ddf1322c2074fcd2d59abade"
+      }
+    },
+    {
+      "command": "AgentOutput changed_paths compared with Candidate tree",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0302.json",
+        "integrity_sha256": "9255213af813fb1e4a7229d4c63056d9e7c3f9f56e36b50c6810a48d47bde697"
+      },
+      "note": "10 committed paths vs 11 declared; the S4 screenshot path is absent from Candidate tree."
+    },
+    {
+      "command": "S4 official receipt verifier",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003083718.json",
+        "integrity_sha256": "8d3ca13b2c5c14b9d1f89157fc35243d1a35580f881a2fb3e797aec288b2c9d8"
+      },
+      "note": "CLI returned four scenario PASS values; adversarial mutations demonstrate remaining false-positive paths."
+    },
+    {
+      "command": "Targeted receipt and port tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://infra/operations/aci-0302/verify-dimension24-receipts.test.cjs",
+        "integrity_sha256": "a1e5c29fe3f2a2a2db097d55955de6b956cd58aa3fcc078143cb83d4bb4194d4"
+      },
+      "note": "22/22 passed."
+    },
+    {
+      "command": "Adversarial S4 receipt mutations",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://infra/operations/aci-0302/verify-dimension24-receipts.cjs",
+        "integrity_sha256": "3e4ee29cc4d7eb1afe0326f59f1862fd248517cf805780f036e1cc1829834853"
+      },
+      "note": "Verifier still passes reversed/wrong-quantity FEFO, ERP auth failure labeled NEGATIVE_STOCK_FORBIDDEN, missing payment IDs, and removal of recovery probes/zero-dirty-write evidence."
+    },
+    {
+      "command": "Governance four checks, Prettier and CJS syntax checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030216.md",
+        "integrity_sha256": "133f91cce1cceab0db079495d16df1386000fb28ddf1322c2074fcd2d59abade"
+      }
+    },
+    {
+      "command": "Candidate ESLint slice",
+      "status": "PASS_WITH_WARNING",
+      "evidence_ref": {
+        "uri": "repo://output/playwright/simulate-dimension4-reconcile.cjs",
+        "integrity_sha256": "8049b1f62401d71f8e6955d0639b215244e7987daca6be977e74d0b54e3e4a8d"
+      },
+      "note": "Zero errors; Playwright runner ignored by repository ESLint configuration (one warning)."
+    },
+    {
+      "command": "Independent live operating/clinical host observation",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003083718.json",
+        "integrity_sha256": "8d3ca13b2c5c14b9d1f89157fc35243d1a35580f881a2fb3e797aec288b2c9d8"
+      },
+      "note": "No operator key or live write-capable test used by the reviewer."
+    }
+  ],
+  "coverage": [
+    "Independent static and automated review of exact Candidate 7baa5f4b8d5bccb972bccdb0df1282e4eeb49225 against Parent 8f5193c4a11a3f591859b54f0e7b237ce81fec87.",
+    "Reviewed F01-F05 repair surfaces, S4 receipt and verifier, unit tests, recovery-lab source, AgentOutput path and screenshot declaration.",
+    "Adversarial receipt mutation tests executed in memory only; no source or evidence file modified."
+  ],
+  "unverified_items": [
+    "Frappe raw HTTP response/error body and draft cleanup outcome were not independently observed live.",
+    "No independent readback of operating-host ERP ledger/payment records or clinical-host Docker recovery logs.",
+    "Declared S4 screenshot is absent from exact Candidate tree.",
+    "No direct host verification or production-like integration/E2E was performed."
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030216.md",
+      "integrity_sha256": "133f91cce1cceab0db079495d16df1386000fb28ddf1322c2074fcd2d59abade"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003083718.json",
+      "integrity_sha256": "8d3ca13b2c5c14b9d1f89157fc35243d1a35580f881a2fb3e797aec288b2c9d8"
+    }
+  ],
+  "integrity_sha256": "390c9b54468ba43a804bba5b841bf0df450a4af1b53b08d6efef06878752ea68"
+}

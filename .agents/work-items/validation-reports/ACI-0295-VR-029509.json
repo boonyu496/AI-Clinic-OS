@@ -1,0 +1,102 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-029509",
+  "work_item_id": "ACI-0295",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "Candidate 783a2fbec3692a3f6d1a2ba86c25a5b38a52d744; direct Parent 65ec0dc26caabc12d2d1980db744ddeed8e75997; base Parent 99f14bedb4f4b7ea5b891c7541a26f1e925f02bd",
+  "commands": [
+    "Clean detached worktree checkout verification (783a2fbe)",
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm typecheck",
+    "ESLint & Prettier on changed files",
+    "services/integration targeted vitest (adapters 48 tests, routes 18 tests)",
+    "apps/doctor-web vitest suite (54 files / 287 tests)",
+    "services/integration full vitest suite (214 files / 1618 tests passed, 36 skipped)",
+    "Governance four checks (check-governance, check-work-items, check-handoffs, check-sensitive-logs)",
+    "Root self-hash 3/3 and changed controlled JSON recursive repo:// raw-byte SHA-256 verification (30/30)",
+    "Physical PostgreSQL, real FHIR/ERP/OIDC and browser printing"
+  ],
+  "results": [
+    {
+      "command": "Clean detached worktree checkout verification (783a2fbe)",
+      "status": "PASS",
+      "detail": "Clean detached exact Candidate/Parent, 9 changed paths, diff --check 0 errors, root self-hashes 3/3 and changed JSON nested raw-byte repo refs 30/30.",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0295-VR-029509.md",
+        "integrity_sha256": "2560515e1df3d6af8dd18f3e0f22cebe6aa60ca5262229fb3a76ab7a43f356a0"
+      }
+    },
+    {
+      "command": "corepack pnpm install --frozen-lockfile",
+      "status": "PASS",
+      "detail": "Lockfile up to date, resolution skipped, done in 3.4s"
+    },
+    {
+      "command": "corepack pnpm typecheck",
+      "status": "PASS",
+      "detail": "4 of 5 workspace projects, 0 errors"
+    },
+    {
+      "command": "ESLint & Prettier on changed files",
+      "status": "PASS",
+      "detail": "0 errors, 0 warnings, all files matched Prettier style"
+    },
+    {
+      "command": "services/integration targeted vitest (adapters 48 tests, routes 18 tests)",
+      "status": "PASS",
+      "detail": "66 passed across default verifier, mapped formal evidence reader, and stop-write routes"
+    },
+    {
+      "command": "apps/doctor-web vitest suite (54 files / 287 tests)",
+      "status": "PASS",
+      "detail": "54 files passed, 287 tests passed, including PaperContinuityPanel 6/6"
+    },
+    {
+      "command": "services/integration full vitest suite (214 files / 1618 tests passed, 36 skipped)",
+      "status": "PASS",
+      "detail": "214 files passed, 14 skipped, 1618 passed, 36 skipped, 0 failed"
+    },
+    {
+      "command": "Governance four checks (check-governance, check-work-items, check-handoffs, check-sensitive-logs)",
+      "status": "PASS",
+      "detail": "All four checks passed: agents=13, schemas=5, tasks=159, logs clean"
+    },
+    {
+      "command": "Root self-hash 3/3 and changed controlled JSON recursive repo:// raw-byte SHA-256 verification (30/30)",
+      "status": "PASS",
+      "detail": "3/3 root self-hashes match, 30/30 repo:// raw-byte hashes match (0 mismatches)"
+    },
+    {
+      "command": "Physical PostgreSQL, real FHIR/ERP/OIDC and browser printing",
+      "status": "NOT_RUN",
+      "detail": "Physical PostgreSQL, real Medplum, ERPNext, OIDC and browser hardware printing remain UNVERIFIED; production gates GO_LIVE_WITHHELD and GL-OBS-5DAY strictly upheld."
+    }
+  ],
+  "coverage": [
+    "OPS-295-00 PASS: exact SHA/Parent, 9 changed paths in candidate, 3/3 root hashes, 30/30 nested refs.",
+    "OPS-295-01 simulation PASS: stop-write latching preHandler, 423 Fail-Closed, RBAC enforcement.",
+    "OPS-295-02 PASS: Doctor Web paper continuity 5 document structured entry without mock values.",
+    "OPS-295-03 PASS: F1 uncoupled local and formal IDs with multi-line Rx readback and dual-voucher dispense; F2 bound ERP invoice to Charge operation hash and customer code.",
+    "OPS-295-04 PASS: F3 fail-closed resolution without formal evidence, POS closing entry missing preserves fail-closed discrepancy.",
+    "OPS-295-05 PASS: Doctor Web 54 files, 287 tests passed.",
+    "OPS-295-06 PASS: full integration regression 1618 passed, typecheck 0 errors, lint/prettier clean, governance 4-checks passed."
+  ],
+  "conclusion": "PASS",
+  "suggested_next_status": "AWAITING_APPROVAL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0295-VR-029509.md",
+      "integrity_sha256": "2560515e1df3d6af8dd18f3e0f22cebe6aa60ca5262229fb3a76ab7a43f356a0"
+    }
+  ],
+  "integrity_sha256": "cae2491dc1ff0d0dd1427977c73c3a527f8c34c2795dc353f05bca8570c6dde0"
+}

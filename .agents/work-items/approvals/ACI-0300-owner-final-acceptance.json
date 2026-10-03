@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-030001",
+  "work_item_id": "ACI-0300",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-01T15:45:00.000Z",
+  "authorization_source": "Direct owner instruction: 授权签收",
+  "recording_clerk": "antigravity@host",
+  "implementation_principal": "codex@host",
+  "original_implementation_principal": "antigravity@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "CONDITIONAL_PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "accepted_candidate": {
+    "candidate_sha": "ccdec281eff94a85c81f41bd21aea32cec26aefe",
+    "parent_sha": "124fe3c8b453ac69ecb8312a5f8b036addc7325e",
+    "validation_report": "VR-030003",
+    "note": "Owner final acceptance granted upon independent verification VR-030003 (PASS), closing repair items F1 (metadata and hash chain completeness), F2 (PostgreSQL isolated container backup/restore 100% hash match, 6 corrupt envelope negative tests rejected with zero dirty write), F3 (Docker image POSIX ustar tar structure and Ed25519 signature verification, 7 negative probes rejected with zero lingering containers/images), F4 (migration idempotency, duplicate ledger row block, transaction rollback with zero dirty tables), F5 (real measured RPO=0.470s <= 900s, RTO=4.809s <= 14400s), and F6 (assertNoSecretInArgv credential leakage defense). Real production KMS/COS physical credentials and remote production databases remain UNVERIFIED; GO_LIVE_WITHHELD and GL-OBS-5DAY strictly retained."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-030003",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030003.json",
+      "integrity_sha256": "65217c71ad2140a5b9d20c1bdd470802d3c01f22df40c617fb46a1fb95a053e1",
+      "conclusion": "PASS",
+      "note": "Clean detached checkout independent review on candidate ccdec281. Real isolated Docker/PostgreSQL containers, cryptographic Ed25519 signature verification, 6 corrupt backup envelope negative probes, 7 corrupt image probes, migration idempotency, transaction rollback, and measured RPO 0.470s / RTO 4.809s all verified. Typecheck 0 errors, ESLint 0 warnings, Prettier 100% check, governance 4-checks pass."
+    }
+  ],
+  "closed_findings": [
+    {
+      "id": "F1",
+      "status": "CLOSED",
+      "resolution": "Metadata and hash chain complete; ACI-0299 acceptance chain included; 9/9 controlled JSON self-hashes and 31/31 internal repo refs 100% verified."
+    },
+    {
+      "id": "F2",
+      "status": "CLOSED",
+      "resolution": "Real PostgreSQL isolated container backup and restore data hashes match exactly; 6 corrupt backup envelopes rejected before writes with zero dirty rows."
+    },
+    {
+      "id": "F3",
+      "status": "CLOSED",
+      "resolution": "Docker image POSIX ustar structure and Ed25519 signature verified; 7 corrupt/malicious image probes rejected with zero lingering containers/images."
+    },
+    {
+      "id": "F4",
+      "status": "CLOSED",
+      "resolution": "62 migrations idempotent; duplicate ledger row block verified; transaction rollback guarantees zero dirty tables."
+    },
+    {
+      "id": "F5",
+      "status": "CLOSED",
+      "resolution": "Real measured RPO = 0.470s (<= 900s threshold) and RTO = 4.809s (<= 14400s threshold); metrics structured and reproducible."
+    },
+    {
+      "id": "F6",
+      "status": "CLOSED",
+      "resolution": "assertNoSecretInArgv passes legal port -p 5432 and blocks attached passwords (-pSecret, --password=, PGPASSWORD=, MYSQL_PWD=)."
+    }
+  ],
+  "merge_decision": {
+    "decision": "MERGE_AUTHORIZED",
+    "authorized": true,
+    "executed": false,
+    "merge_scope": "Accept ACI-0300 G1-05-C MIG-BACKUP-01 data backup/restore drill, corrupt image rejection negative tests, and RPO/RTO measurements; advance and complete G1 queue (18/18).",
+    "post_merge_gate": "GO_LIVE_WITHHELD and GL-OBS-5DAY remain strictly in effect."
+  },
+  "not_accepted": [
+    "Real production KMS key management and Shanghai COS object storage physical credentials",
+    "Real production Medplum/ERPNext cloud live transactional writes or direct recovery into production databases",
+    "Real patient PHI live data processing",
+    "Production enablement and GO_LIVE_WITHHELD / GL-OBS-5DAY gates remain strictly active"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0300-owner-final-acceptance.md",
+      "integrity_sha256": "1e9e6d938e05a66a708273a06fc09001e65287c452f7a107e1bb9fe026518f22"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0300-VR-030003.json",
+      "integrity_sha256": "65217c71ad2140a5b9d20c1bdd470802d3c01f22df40c617fb46a1fb95a053e1"
+    }
+  ],
+  "integrity_sha256": "7a607643eb292234f922ee87487c6eab19058a3e777dadfd83f4eb10d8b713e8"
+}

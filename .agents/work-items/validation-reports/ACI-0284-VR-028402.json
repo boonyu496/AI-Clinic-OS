@@ -1,0 +1,192 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-028402",
+  "work_item_id": "ACI-0284",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "CONTRACT",
+  "commit_or_tree_ref": "45828169b04fa9385bdab56e090d48eff6169843",
+  "commands": [
+    "reviewer: exact Candidate/Parent/changed_paths checkout in clean detached worktree",
+    "corepack pnpm test:iam-scope",
+    "corepack pnpm --filter @ai-clinic/integration test --maxWorkers=2",
+    "corepack pnpm typecheck",
+    "corepack pnpm --filter @ai-clinic/integration exec tsc -p tsconfig.iam-scope-tests.json",
+    "corepack pnpm --filter @ai-clinic/integration build",
+    "corepack pnpm eslint changed_paths",
+    "corepack pnpm prettier --check changed_paths",
+    "corepack pnpm run validate:agent-governance",
+    "corepack pnpm run validate:work-items",
+    "corepack pnpm run validate:handoffs",
+    "corepack pnpm run scan:sensitive-logs",
+    "python .agents/work-items/evidence/ACI-0284-repair/verify-candidate.py",
+    "reviewer: independent adversarial verification probes (10/10 PASS)",
+    "corepack pnpm test:iam-scope:postgres (NOT_RUN; docker daemon offline)"
+  ],
+  "results": [
+    {
+      "command": "reviewer: exact Candidate/Parent/changed_paths checkout in clean detached worktree",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028402/review-results.json",
+        "integrity_sha256": "c8589d8c228c7c361720d86e7d5505fbfebcc89142df2b18047e03afe5fd2b3c"
+      }
+    },
+    {
+      "command": "corepack pnpm test:iam-scope",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028402/review-results.json",
+        "integrity_sha256": "c8589d8c228c7c361720d86e7d5505fbfebcc89142df2b18047e03afe5fd2b3c"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration test --maxWorkers=2",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028402/review-results.json",
+        "integrity_sha256": "c8589d8c228c7c361720d86e7d5505fbfebcc89142df2b18047e03afe5fd2b3c"
+      }
+    },
+    {
+      "command": "corepack pnpm typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028402/review-results.json",
+        "integrity_sha256": "c8589d8c228c7c361720d86e7d5505fbfebcc89142df2b18047e03afe5fd2b3c"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec tsc -p tsconfig.iam-scope-tests.json",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028402/review-results.json",
+        "integrity_sha256": "c8589d8c228c7c361720d86e7d5505fbfebcc89142df2b18047e03afe5fd2b3c"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration build",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028402/review-results.json",
+        "integrity_sha256": "c8589d8c228c7c361720d86e7d5505fbfebcc89142df2b18047e03afe5fd2b3c"
+      }
+    },
+    {
+      "command": "corepack pnpm eslint changed_paths",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028402/review-results.json",
+        "integrity_sha256": "c8589d8c228c7c361720d86e7d5505fbfebcc89142df2b18047e03afe5fd2b3c"
+      }
+    },
+    {
+      "command": "corepack pnpm prettier --check changed_paths",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028402/review-results.json",
+        "integrity_sha256": "c8589d8c228c7c361720d86e7d5505fbfebcc89142df2b18047e03afe5fd2b3c"
+      }
+    },
+    {
+      "command": "corepack pnpm run validate:agent-governance",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028402/review-results.json",
+        "integrity_sha256": "c8589d8c228c7c361720d86e7d5505fbfebcc89142df2b18047e03afe5fd2b3c"
+      }
+    },
+    {
+      "command": "corepack pnpm run validate:work-items",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028402/review-results.json",
+        "integrity_sha256": "c8589d8c228c7c361720d86e7d5505fbfebcc89142df2b18047e03afe5fd2b3c"
+      }
+    },
+    {
+      "command": "corepack pnpm run validate:handoffs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028402/review-results.json",
+        "integrity_sha256": "c8589d8c228c7c361720d86e7d5505fbfebcc89142df2b18047e03afe5fd2b3c"
+      }
+    },
+    {
+      "command": "corepack pnpm run scan:sensitive-logs",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028402/review-results.json",
+        "integrity_sha256": "c8589d8c228c7c361720d86e7d5505fbfebcc89142df2b18047e03afe5fd2b3c"
+      }
+    },
+    {
+      "command": "python .agents/work-items/evidence/ACI-0284-repair/verify-candidate.py",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028402/review-results.json",
+        "integrity_sha256": "c8589d8c228c7c361720d86e7d5505fbfebcc89142df2b18047e03afe5fd2b3c"
+      }
+    },
+    {
+      "command": "reviewer: independent adversarial verification probes (10/10 PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028402/adversarial-probes.json",
+        "integrity_sha256": "0b00129415b457314d49acccf2089c12b269cefe903e03936c948cd7f8708465"
+      }
+    },
+    {
+      "command": "corepack pnpm test:iam-scope:postgres (NOT_RUN; docker daemon offline)",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028402/review-results.json",
+        "integrity_sha256": "c8589d8c228c7c361720d86e7d5505fbfebcc89142df2b18047e03afe5fd2b3c"
+      }
+    }
+  ],
+  "coverage": [
+    "四类内部工作台服务端鉴权隔离（/platform-admin、/clinic-admin、/doctor、/nurse 互斥 403 WORKSPACE_ACCESS_FORBIDDEN）",
+    "员工邀请制开户仅限 CLINIC_ADMIN 发起，严禁公开自注册，72h 超时边界阻断（409 INVITATION_EXPIRED）",
+    "员工邀请受控撤销（POST /v1/staff-identity/invitations/:id/revoke，仅同诊所 CLINIC_ADMIN 权限，撤销后接受返回 409 INVITATION_REVOKED）",
+    "会话即时吊销（POST /sessions/current/revoke 及管理员吊销，Bearer 与 Cookie 原会话后续请求 100% 401 SESSION_REVOKED）",
+    "账号禁用即刻阻断（上游 DEACTIVATED 状态重读立即返回 401）",
+    "处方签发仅限 DOCTOR+PHYSICIAN 独占，发药核验仅限 DOCTOR/NURSE 独占，管理员严禁签发或核验",
+    "平台管理员（GLOBAL）与诊所工作台（精确租户/诊所）环境隔离，未知动作默认拒绝（ACTION_NOT_SUPPORTED）",
+    "身份生命周期与认证审计写入失败 Fail-closed（503 AUDIT_WRITE_FAILED，事务回滚，零状态修改）",
+    "全量集成回归 1503 项通过，全仓类型检查 0 错误，ESLint 与 Prettier 0 错误，治理四检全通过"
+  ],
+  "unverified_items": [
+    "真实物理 PostgreSQL 数据库端到端验证（套件 iam-production-chain.postgres.test.ts 10 项已就绪，因宿主机 Docker daemon 未启动标记 NOT_RUN）",
+    "外部真实 Dex OIDC 提供方 live 联动（本次在生产适配器链下使用合成 RS256 签名 JWT 验证通过）",
+    "真实多端浏览器 E2E 渲染链路",
+    "GO_LIVE_WITHHELD 与 GL-OBS-5DAY 仍严格有效，禁止直接开放生产流量或接入真实患者数据"
+  ],
+  "conclusion": "CONDITIONAL_PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028402/review-results.json",
+      "integrity_sha256": "c8589d8c228c7c361720d86e7d5505fbfebcc89142df2b18047e03afe5fd2b3c"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028402/adversarial-probes.json",
+      "integrity_sha256": "0b00129415b457314d49acccf2089c12b269cefe903e03936c948cd7f8708465"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0284-VR-028402/fixed-matrix.json",
+      "integrity_sha256": "752571852eae2ec44043cd64d0faaa512a4f6e748441ff2e475fbc3c97a92df8"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0284-candidate-delivery/candidate-freeze.json",
+      "integrity_sha256": "a86715cce5210dcc11731dbe64fd4fc225e244fe45ebeee7bc59c1a446795da5"
+    }
+  ],
+  "integrity_sha256": "f5189ec8712039853e6253d7ecd48bfbeaa0f1f80edbac543e8cf6b4c72b1196"
+}

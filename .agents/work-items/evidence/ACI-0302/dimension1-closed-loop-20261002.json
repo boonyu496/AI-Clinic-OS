@@ -1,0 +1,137 @@
+{
+  "work_item_id": "ACI-0302",
+  "executed_by": "antigravity@host",
+  "executed_at": "2026-10-02T18:46:50+08:00",
+  "candidate_parent": "0c0509e7f7339ab2e8a213aa0c9a1d78889a3aae",
+  "environment": "synthetic clinical host (82.156.85.60) via local SSH tunnel to loopback 443; hostname clinic.boonai.cn mapped in browser and loopback",
+  "go_live": "GO_LIVE_WITHHELD",
+  "production_ready": false,
+  "git_push": false,
+  "dns_changed": false,
+  "public_ports_opened_by_this_run": false,
+  "dimension1": {
+    "result": "PASS",
+    "patient_name": "演练2621",
+    "patient_phone": "13942476320",
+    "encounter_id": "cdda1242-09cb-4ac7-877c-d52047c28b1b",
+    "steps_verified": [
+      {
+        "step": 6,
+        "name": "qr_code_pairing",
+        "qr_modules": 436,
+        "status": "PASS"
+      },
+      {
+        "step": 7,
+        "name": "dental_soap_note_confirm",
+        "http_status": 200,
+        "status": "PASS"
+      },
+      {
+        "step": 8,
+        "name": "formal_condition_confirm",
+        "condition": "急性上呼吸道感染 (J06.9)",
+        "http_status": 200,
+        "status": "PASS"
+      },
+      {
+        "step": "8b",
+        "name": "safety_observations_confirm",
+        "observations": ["NKA", "PREGNANCY_LACTATION_NEGATIVE", "LIVER_FUNCTION_NORMAL", "RENAL_FUNCTION_NORMAL", "RED_FLAGS_NONE"],
+        "http_status": 200,
+        "status": "PASS"
+      },
+      {
+        "step": 9,
+        "name": "medication_recommendation_and_apply",
+        "candidate": "PARACETAMOL",
+        "displayName": "对乙酰氨基酚片",
+        "http_status": 200,
+        "status": "PASS"
+      },
+      {
+        "step": 10,
+        "name": "prescription_safety_check",
+        "overallOutcome": "PASS",
+        "blockers": 0,
+        "warnings": 0,
+        "abstentions": 0,
+        "status": "PASS"
+      },
+      {
+        "step": 11,
+        "name": "prescription_sign",
+        "prescription_status": "SIGNED",
+        "http_status": 200,
+        "status": "PASS"
+      },
+      {
+        "step": 12,
+        "name": "billing_and_payment",
+        "charge_status": "POSTED",
+        "balance_due": 0.00,
+        "status": "PASS"
+      },
+      {
+        "step": 13,
+        "name": "dispense_and_stock_posting",
+        "barcode": "PARACETAMOL",
+        "barcode_status": "MATCHED",
+        "dispense_verified": true,
+        "stock_deducted": true,
+        "status": "PASS"
+      },
+      {
+        "step": 14,
+        "name": "encounter_complete",
+        "http_status": 200,
+        "encounter_status": "FINISHED",
+        "status": "PASS"
+      }
+    ],
+    "evidence_screenshots": [
+      "output/playwright/evidence/dimension1-20261002/01_qr_code.png",
+      "output/playwright/evidence/dimension1-20261002/02_walk_confirmed_note.png",
+      "output/playwright/evidence/dimension1-20261002/03_walk_confirmed_diagnosis.png",
+      "output/playwright/evidence/dimension1-20261002/04_walk_recommended_candidates.png",
+      "output/playwright/evidence/dimension1-20261002/05_walk_safety_evaluation.png",
+      "output/playwright/evidence/dimension1-20261002/06_walk_prescription_signed.png",
+      "output/playwright/evidence/dimension1-20261002/07_walk_billing_settled.png",
+      "output/playwright/evidence/dimension1-20261002/08_walk_dispense_posted.png",
+      "output/playwright/evidence/dimension1-20261002/09_walk_encounter_completed.png"
+    ]
+  },
+  "section4": [
+    {
+      "dimension": 1,
+      "result": "PASS",
+      "reason": "Full SOLO clinic clinical and operational closed-loop walkthrough passed completely on synthetic cloud test host."
+    },
+    {
+      "dimension": 2,
+      "result": "NOT_RUN",
+      "fixed_script": "services/integration/src/domain/clinical-safety-regression.suite.test.ts",
+      "reason": "Live negative safety rehearsal on assembled stack deferred to next work item."
+    },
+    {
+      "dimension": 3,
+      "result": "NOT_RUN",
+      "reason": "Host port binding / iptables hardening review deferred to dedicated security task."
+    },
+    {
+      "dimension": 4,
+      "result": "NOT_RUN",
+      "reason": "Live FEFO day-close, dual-host restore, RPO, and RTO measurement deferred to recovery work item."
+    },
+    {
+      "dimension": 5,
+      "result": "NOT_RUN",
+      "reason": "Peak load, scanner, printer dialog, or 320px/200% field pass deferred."
+    }
+  ],
+  "predicates": {
+    "dimension1": "PASS",
+    "g3_section4": "INCOMPLETE",
+    "go_live": "GO_LIVE_WITHHELD"
+  }
+}

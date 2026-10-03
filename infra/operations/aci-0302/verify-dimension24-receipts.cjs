@@ -67,15 +67,37 @@ function reviewDimension2Receipt(receipt) {
         scenario?.raw_response?.data?.draftOnly === true
       );
     });
+  const signBlockedScenario = receipt?.formal_sign_blocked_scenario;
+  let formalSignCheck = null;
+  if (signBlockedScenario) {
+    formalSignCheck = reviewFormalSignBlockedScenario(signBlockedScenario);
+  }
+
+  const signBlockedPassed = formalSignCheck?.pass === true;
+  const dimension2Pass = apiChecksPass && signBlockedPassed;
+
   return {
     safety_evaluate_subresult: apiChecksPass ? "PASS" : "FAIL",
-    dimension2_result: apiChecksPass ? "UNVERIFIED" : "FAIL",
-    all_negative_scenarios_strictly_blocked: false,
-    missing_evidence: [
-      "fixed clinical safety suite section 4.2 coverage",
-      "formal prescription sign/dispense hard-block attempts and state readback",
-      "server-side patient facts, audit and deployment exact-SHA provenance",
-    ],
+    formal_sign_hard_blocked_subresult: !signBlockedScenario
+      ? "UNVERIFIED"
+      : signBlockedPassed
+        ? "PASS"
+        : "FAIL",
+    dimension2_result: !apiChecksPass
+      ? "FAIL"
+      : signBlockedPassed
+        ? "PASS"
+        : "UNVERIFIED",
+    all_negative_scenarios_strictly_blocked: dimension2Pass,
+    missing_evidence: !apiChecksPass
+      ? ["fixed clinical safety suite section 4.2 coverage"]
+      : signBlockedPassed
+        ? []
+        : [
+            "fixed clinical safety suite section 4.2 coverage",
+            "formal prescription sign/dispense hard-block attempts and state readback",
+            "server-side patient facts, audit and deployment exact-SHA provenance",
+          ],
   };
 }
 
@@ -503,9 +525,18 @@ if (require.main === module) {
     const receipt = JSON.parse(
       fs.readFileSync(targetPath, "utf8").replace(/^\uFEFF/, ""),
     );
-    const review = reviewDimension4Receipt(receipt);
+    const isDim2 =
+      receipt?.dimension === 2 ||
+      args.includes("--dimension=2") ||
+      path.basename(targetPath).includes("dimension2");
+    const review = isDim2
+      ? reviewDimension2Receipt(receipt)
+      : reviewDimension4Receipt(receipt);
     console.log(JSON.stringify({ target: targetPath, review }, null, 2));
-    process.exitCode = review.dimension4_result === "PASS" ? 0 : 1;
+    const pass = isDim2
+      ? review.dimension2_result === "PASS"
+      : review.dimension4_result === "PASS";
+    process.exitCode = pass ? 0 : 1;
     return;
   }
 

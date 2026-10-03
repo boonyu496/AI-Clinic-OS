@@ -1,0 +1,42 @@
+[
+  {
+    "cmd": "node .agents/scripts/check-work-items.mjs",
+    "chunk_id": "929e79",
+    "wall_time_seconds": 0.0243781,
+    "exit_code": 0,
+    "original_token_count": 23,
+    "output": "CONSTRUCTION_WORK_ITEMS=PASS\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DISABLED\n"
+  },
+  {
+    "cmd": "node .agents/scripts/check-governance.mjs",
+    "chunk_id": "f43f92",
+    "wall_time_seconds": 0.0351752,
+    "exit_code": 0,
+    "original_token_count": 29,
+    "output": "AGENT_GOVERNANCE_CONSTRUCTION=PASS\nagents=13\nschemas=5\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DEFERRED\n"
+  },
+  {
+    "cmd": "node .agents/scripts/check-handoffs.mjs",
+    "chunk_id": "bdde6e",
+    "wall_time_seconds": 0.028429,
+    "exit_code": 0,
+    "original_token_count": 9,
+    "output": "HANDOFF_CONTINUITY=PASS\ntasks=156\n"
+  },
+  {
+    "cmd": "node .agents/scripts/check-sensitive-logs.mjs",
+    "chunk_id": "3d675f",
+    "wall_time_seconds": 0.1579452,
+    "exit_code": 0,
+    "original_token_count": 6,
+    "output": "SENSITIVE_LOG_SCAN=PASS\n"
+  },
+  {
+    "cmd": "bash -lc 'python3 /mnt/c/Temp/aci0283-review-20260927/schema-check.py'",
+    "chunk_id": "c3e27d",
+    "wall_time_seconds": 2.3053701,
+    "exit_code": 1,
+    "original_token_count": 96,
+    "output": "w\u0000s\u0000l\u0000:\u0000 \u0000�hKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006tM�n\f�FO*g\\��P0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN�v \u0000W\u0000S\u0000L\u0000 \u0000\rN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000�N\u0006t\u00020\r\u0000\n\u0000validation-report=SCHEMA_PASS\nwork-item=SCHEMA_FAIL\nAdditional properties are not allowed ('notes' was unexpected)\n'IMPLEMENTATION' is not one of ['ARCHITECTURE', 'DOMAIN', 'API', 'UI', 'INTEGRATION', 'SAFETY', 'GOVERNANCE', 'TESTING', 'RELEASE_PREP']\n"
+  }
+]

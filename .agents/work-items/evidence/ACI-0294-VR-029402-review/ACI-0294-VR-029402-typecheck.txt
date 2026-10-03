@@ -1,0 +1,49 @@
+$ corepack pnpm -r --if-present run typecheck
+Scope: 4 of 5 workspace projects
+packages/ui typecheck$ tsc --noEmit
+services/integration typecheck$ tsc --noEmit
+packages/ui typecheck: Done
+services/integration typecheck: src/adapters/today-board/billing-reconciliation-gateway.ts(30,35): error TS2339: Property 'netCashDrawerMinor' does not exist on type '{ businessDate: string; clinicTimezone: string; currency: string; dailyCloseContractVersion: "aci0130-daily-close-v1"; postedChargeTotalMinor: number; postedChargeCount: number; voidedChargeCount: number; ... 7 more ...; byServiceItem: { ...; }[]; }'.
+services/integration typecheck: src/routes/billing.ts(8,3): error TS2724: '"../domain/billing.js"' has no exported member named 'billingExpenseCreateSchema'. Did you mean 'billingPaymentCreateSchema'?
+services/integration typecheck: src/routes/billing.ts(9,3): error TS2305: Module '"../domain/billing.js"' has no exported member 'billingExpenseQuerySchema'.
+services/integration typecheck: src/routes/billing.ts(10,3): error TS2305: Module '"../domain/billing.js"' has no exported member 'billingExpenseVoidSchema'.
+services/integration typecheck: src/routes/billing.ts(362,16): error TS2339: Property 'rollbackCharge' does not exist on type 'BillingProvider'.
+services/integration typecheck: src/routes/billing.ts(364,28): error TS2339: Property 'rollbackCharge' does not exist on type 'BillingProvider'.
+services/integration typecheck: src/routes/billing.ts(439,16): error TS2339: Property 'rollbackCharge' does not exist on type 'BillingProvider'.
+services/integration typecheck: src/routes/billing.ts(441,28): error TS2339: Property 'rollbackCharge' does not exist on type 'BillingProvider'.
+services/integration typecheck: src/routes/billing.ts(468,16): error TS2339: Property 'rollbackCharge' does not exist on type 'BillingProvider'.
+services/integration typecheck: src/routes/billing.ts(470,28): error TS2339: Property 'rollbackCharge' does not exist on type 'BillingProvider'.
+services/integration typecheck: src/routes/billing.ts(497,16): error TS2339: Property 'rollbackCharge' does not exist on type 'BillingProvider'.
+services/integration typecheck: src/routes/billing.ts(499,28): error TS2339: Property 'rollbackCharge' does not exist on type 'BillingProvider'.
+services/integration typecheck: src/routes/billing.ts(526,16): error TS2339: Property 'rollbackCharge' does not exist on type 'BillingProvider'.
+services/integration typecheck: src/routes/billing.ts(528,28): error TS2339: Property 'rollbackCharge' does not exist on type 'BillingProvider'.
+services/integration typecheck: src/routes/billing.ts(572,16): error TS2339: Property 'rollbackCharge' does not exist on type 'BillingProvider'.
+services/integration typecheck: src/routes/billing.ts(574,28): error TS2339: Property 'rollbackCharge' does not exist on type 'BillingProvider'.
+services/integration typecheck: src/routes/billing.ts(585,30): error TS2551: Property 'BILLING_EXPENSE_RECORD' does not exist on type '{ readonly DOCTOR_WORKSPACE_READ: "DOCTOR_WORKSPACE_READ"; readonly CLINICAL_NOTE_DRAFT_READ: "CLINICAL_NOTE_DRAFT_READ"; readonly CLINICAL_NOTE_DRAFT_WRITE: "CLINICAL_NOTE_DRAFT_WRITE"; ... 92 more ...; readonly NURSE_WORKSPACE_READ: "NURSE_WORKSPACE_READ"; }'. Did you mean 'BILLING_PAYMENT_RECORD'?
+services/integration typecheck: src/routes/billing.ts(594,7): error TS2345: Argument of type '"BILLING_EXPENSE_RECORD"' is not assignable to parameter of type 'BillingAuditAction'.
+services/integration typecheck: src/routes/billing.ts(597,18): error TS2339: Property 'recordExpense' does not exist on type 'BillingProvider'.
+services/integration typecheck: src/routes/billing.ts(604,16): error TS2339: Property 'rollbackExpense' does not exist on type 'BillingProvider'.
+services/integration typecheck: src/routes/billing.ts(606,28): error TS2339: Property 'rollbackExpense' does not exist on type 'BillingProvider'.
+services/integration typecheck: src/routes/billing.ts(606,56): error TS18046: 'created' is of type 'unknown'.
+services/integration typecheck: src/routes/billing.ts(617,30): error TS2339: Property 'BILLING_EXPENSE_READ' does not exist on type '{ readonly DOCTOR_WORKSPACE_READ: "DOCTOR_WORKSPACE_READ"; readonly CLINICAL_NOTE_DRAFT_READ: "CLINICAL_NOTE_DRAFT_READ"; readonly CLINICAL_NOTE_DRAFT_WRITE: "CLINICAL_NOTE_DRAFT_WRITE"; ... 92 more ...; readonly NURSE_WORKSPACE_READ: "NURSE_WORKSPACE_READ"; }'.
+services/integration typecheck: src/routes/billing.ts(625,7): error TS2345: Argument of type '"BILLING_EXPENSE_READ"' is not assignable to parameter of type 'BillingAuditAction'.
+services/integration typecheck: src/routes/billing.ts(627,22): error TS2339: Property 'listExpenses' does not exist on type 'BillingProvider'.
+services/integration typecheck: src/routes/billing.ts(636,30): error TS2339: Property 'BILLING_EXPENSE_VOID' does not exist on type '{ readonly DOCTOR_WORKSPACE_READ: "DOCTOR_WORKSPACE_READ"; readonly CLINICAL_NOTE_DRAFT_READ: "CLINICAL_NOTE_DRAFT_READ"; readonly CLINICAL_NOTE_DRAFT_WRITE: "CLINICAL_NOTE_DRAFT_WRITE"; ... 92 more ...; readonly NURSE_WORKSPACE_READ: "NURSE_WORKSPACE_READ"; }'.
+services/integration typecheck: src/routes/billing.ts(642,8): error TS2339: Property 'listExpenses' does not exist on type 'BillingProvider'.
+services/integration typecheck: src/routes/billing.ts(645,8): error TS7006: Parameter 'e' implicitly has an 'any' type.
+services/integration typecheck: src/routes/billing.ts(652,7): error TS2345: Argument of type '"BILLING_EXPENSE_VOID"' is not assignable to parameter of type 'BillingAuditAction'.
+services/integration typecheck: src/routes/billing.ts(655,18): error TS2339: Property 'voidExpense' does not exist on type 'BillingProvider'.
+services/integration typecheck: src/routes/billing.ts(661,16): error TS2339: Property 'rollbackExpense' does not exist on type 'BillingProvider'.
+services/integration typecheck: src/routes/billing.ts(663,28): error TS2339: Property 'rollbackExpense' does not exist on type 'BillingProvider'.
+services/integration typecheck: src/routes/dispensing.ts(654,32): error TS2339: Property 'barcodeMismatch' does not exist on type '{ readonly verifyAction: "确认发药核验"; readonly previewAction: "预览发药核验"; readonly verifyConfirmPrompt: "发药是独立于签方的第二次核验。请核对患者、药品、规格、剂型、数量、用法、批次、效期和实发数量。此操作不能由签署、保存、安全检查或 AI 完成。"; ... 22 more ...; readonly stockDeferred: "核验已完成。确认库存扣减才会写入 ERP 库存事务；核验本身不改库存余额。"; }'.
+services/integration typecheck: src/routes/dispensing.ts(685,34): error TS2339: Property 'barcodeAmbiguous' does not exist on type '{ readonly verifyAction: "确认发药核验"; readonly previewAction: "预览发药核验"; readonly verifyConfirmPrompt: "发药是独立于签方的第二次核验。请核对患者、药品、规格、剂型、数量、用法、批次、效期和实发数量。此操作不能由签署、保存、安全检查或 AI 完成。"; ... 22 more ...; readonly stockDeferred: "核验已完成。确认库存扣减才会写入 ERP 库存事务；核验本身不改库存余额。"; }'.
+services/integration typecheck: src/routes/dispensing.ts(686,34): error TS2339: Property 'barcodeMismatch' does not exist on type '{ readonly verifyAction: "确认发药核验"; readonly previewAction: "预览发药核验"; readonly verifyConfirmPrompt: "发药是独立于签方的第二次核验。请核对患者、药品、规格、剂型、数量、用法、批次、效期和实发数量。此操作不能由签署、保存、安全检查或 AI 完成。"; ... 22 more ...; readonly stockDeferred: "核验已完成。确认库存扣减才会写入 ERP 库存事务；核验本身不改库存余额。"; }'.
+services/integration typecheck: src/routes/prescriptions.ts(32,3): error TS2724: '"../domain/prescription-print.js"' has no exported member named 'prescriptionPrintModes'. Did you mean 'prescriptionPrintCopy'?
+services/integration typecheck: src/routes/prescriptions.ts(33,8): error TS2724: '"../domain/prescription-print.js"' has no exported member named 'PrescriptionPrintMode'. Did you mean 'PrescriptionPrintDenyCode'?
+services/integration typecheck: src/routes/prescriptions.ts(1096,59): error TS2554: Expected 1 arguments, but got 2.
+services/integration typecheck: src/server.ts(32,59): error TS2307: Cannot find module './adapters/medication-candidates/knowledge-based-medication-candidate-proposer.js' or its corresponding type declarations.
+services/integration typecheck: Failed
+C:\Users\陈雨\.codex\worktrees\aci-0294-review-r2\Clinic Management System\services\integration:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @ai-clinic/integration@0.2.0 typecheck: `tsc --noEmit`
+Exit status 2
+[ELIFECYCLE] Command failed with exit code 2.

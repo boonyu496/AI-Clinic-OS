@@ -1,0 +1,71 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0284",
+  "title": "IAM-SCOPE-01 / G1-01-B 四类内部工作台服务端鉴权隔离、邀请制与会话即时吊销（租户与诊所多环境隔离与平台管理员管理面配置装配）",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "iam-audit",
+  "objective": "实现四类内部工作台（/platform-admin、/clinic-admin、/doctor、/nurse）服务端鉴权隔离、员工邀请制开户与自注册禁用、会话即时吊销与两权分立防护，以及租户与诊所多环境隔离与平台管理员管理面配置装配，覆盖账本条目 SCOPE-IAM-01 与 SCOPE-IAM-03。",
+  "non_goals": [
+    "不将真实员工/管理员口令、TOTP 密钥或私钥提交至 Git 仓库",
+    "不提交真实 .env 文件",
+    "不使用真实患者数据（PHI）",
+    "不对公网开放内部数据库或管理端口",
+    "不直接解除 GO_LIVE_WITHHELD 或 GL-OBS-5DAY",
+    "实施者不得自我最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "infra/operations/pre-pilot-gates/**",
+    "services/integration/src/**",
+    "apps/doctor-web/src/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "package.json"
+  ],
+  "forbidden_actions": [
+    "禁止在代码、工单或测试中硬编码真实口令、API Key 或私钥",
+    "禁止提交真实 .env 文件",
+    "禁止开放非 443 内部数据库与管理端口",
+    "禁止实施者自我最终验收",
+    "禁止解除 GO_LIVE_WITHHELD 或启用生产流量"
+  ],
+  "acceptance_criteria": [
+    "四类内部工作台服务端鉴权中间件严格互相排斥（跨工作台越权 100% 拒绝返回 403）",
+    "员工邀请开户仅限 CLINIC_ADMIN 发起且严格限定 DOCTOR/NURSE/CLINIC_ADMIN，严禁公开自注册，邀请 72h 超时或撤销后立即失效",
+    "会话主动吊销或账号禁用后，后续请求 100% 即刻失效返回 401/403",
+    "处方签发仅限 DOCTOR+PHYSICIAN 独占，发药核验仅限 DOCTOR/NURSE 独占，CLINIC_ADMIN 与 PLATFORM_ADMIN 严禁签方或调剂",
+    "平台管理员（GLOBAL）与诊所工作台（精确 tenant_id/clinic_id）多环境严格隔离，平台管理员严禁读取患者临床数据，普通员工严禁调用平台管理面",
+    "通过全部治理四检与 Vitest 自动化回归套件",
+    "保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0284.json",
+    "integrity_sha256": "32f68c17c68f492972f92fd1b42331e03eb33d2e8c9335012660c2fa39133953"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0284.json",
+    "integrity_sha256": "84d58e3cc6c4e53a3c12d1f228b20edc3667a98507957193d90e3d99a60290f6"
+  },
+  "integrity_sha256": "cf9665cc3c0014c00d2f831cb84d8828138e0a12ff9754fb505777d45102e266",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0284-VR-028402.json",
+    "integrity_sha256": "b9b9851ed6a6b161fd1686050ef1cadeb208809dbd4ceec48549e2018ceba159"
+  }
+}

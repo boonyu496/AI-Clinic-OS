@@ -1,0 +1,34 @@
+[
+  {
+    "id": "forged-receipt-a",
+    "observed": {
+      "allowed": true,
+      "statusCode": 200,
+      "code": "ENCOUNTER_CREATED",
+      "encounter": {
+        "id": "enc-d7ba8dfa9165",
+        "patientId": "synthetic-p1",
+        "status": "in-progress",
+        "class": "ambulatory",
+        "startedAt": "2026-09-27T13:35:42.322Z"
+      },
+      "todayBoardProjectedTask": "WAITING_INTAKE"
+    }
+  },
+  {
+    "id": "arbitrary-receipt-b",
+    "observed": {
+      "allowed": true,
+      "statusCode": 200,
+      "code": "ENCOUNTER_CREATED",
+      "encounter": {
+        "id": "enc-d7ba8dfa9165",
+        "patientId": "synthetic-p1",
+        "status": "in-progress",
+        "class": "ambulatory",
+        "startedAt": "2026-09-27T13:35:42.323Z"
+      },
+      "todayBoardProjectedTask": "WAITING_INTAKE"
+    }
+  }
+]

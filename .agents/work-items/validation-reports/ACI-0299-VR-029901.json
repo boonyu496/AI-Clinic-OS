@@ -1,0 +1,65 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-029901",
+  "work_item_id": "ACI-0299",
+  "risk_level": "HIGH",
+  "scope": {
+    "clinic_id": "GLOBAL",
+    "tenant_id": "GLOBAL",
+    "scope_type": "PROJECT"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "STATIC_GOVERNANCE_AND_SHARED_TREE_BROWSER_PRECHECK",
+  "commit_or_tree_ref": "UNFROZEN_WORKTREE_BASE_HEAD_81526f160b96ca2cef27293a400f64f534391266",
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log --all --grep=ACI-0299",
+    "Controlled JSON root self-hash and repo:// raw-byte reference check",
+    "Chromium 320 CSS px login and doctor-demo getBoundingClientRect measurement"
+  ],
+  "results": [
+    {
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0299-VR-029901.md",
+        "integrity_sha256": "a9124e454d3d3bed97d0751bbd3a432548acdc5f6e6d1edac84d3eb583456602"
+      },
+      "command": "Exact Candidate/Parent and changed_paths"
+    },
+    {
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0299-VR-029901.md",
+        "integrity_sha256": "a9124e454d3d3bed97d0751bbd3a432548acdc5f6e6d1edac84d3eb583456602"
+      },
+      "command": "320 CSS px browser geometry"
+    },
+    {
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0299-VR-029901.md",
+        "integrity_sha256": "a9124e454d3d3bed97d0751bbd3a432548acdc5f6e6d1edac84d3eb583456602"
+      },
+      "command": "Frozen independent suite and real backend E2E"
+    }
+  ],
+  "coverage": [
+    "SCOPE-A11Y-01 login control: 36px height at standard scale, F1",
+    "SCOPE-A11Y-02 workspace: 280px sidebar and 40px pane at 320px viewport, F2",
+    "Candidate identity: absent exact SHA/Parent/changed paths, F0"
+  ],
+  "unverified_items": [
+    "Frozen detached candidate validation",
+    "Real server preference synchronization",
+    "200% zoom and core four clinical actions E2E"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0299-VR-029901.md",
+      "integrity_sha256": "a9124e454d3d3bed97d0751bbd3a432548acdc5f6e6d1edac84d3eb583456602"
+    }
+  ],
+  "integrity_sha256": "951aa198ea92f02a3f9ed6b3ade014c3e4592d2612bffb8f8f4a41ec04b304bb"
+}

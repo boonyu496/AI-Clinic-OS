@@ -1,0 +1,51 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0281b001-2026-4281-b281-000000000001",
+  "work_item_id": "ACI-0281",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "requirements-governance",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0281a001-2026-4281-a281-000000000002",
+  "causation_id": "0281a001-2026-4281-a281-000000000001",
+  "risk_level": "MODERATE",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "依据项目所有者正式决策指令，完成 REL-01 / G0-02 受控政策与范围裁决书面归档：正式记录 Option B 上线路径（G3合成演练通过后保留限量真实试点）书面凭单；全文书面批准 6 大基线冲突处置决议（替代 5 日门禁、中药推荐列必交、§13.1 独立勘误、ASR 留 G1-02、平台管理员留 G1-01、低库存暂缓）；发布新 ADR-039（全系统上线前演练与多维证据门禁）并接入 ADR-INDEX.md；更新实施提案为 G0 闭环态。保持 GO_LIVE_WITHHELD 与代码决策机检有效。",
+  "changed_paths": [
+    ".agents/work-items/ACI-0281.json",
+    ".agents/work-items/agent-outputs/ACI-0281.json",
+    ".agents/work-items/approvals/ACI-0281-owner-final-acceptance.json",
+    ".agents/work-items/handoffs/ACI-0281.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    ".agents/work-items/task-requests/ACI-0281.json",
+    ".agents/work-items/validation-reports/ACI-0281-VR-028101.json",
+    ".agents/work-items/validation-reports/ACI-0281-VR-028101.md",
+    "docs/adr/ADR-039-FULL-SYSTEM-REHEARSAL-AND-EVIDENCE-GO-LIVE-GATES.md",
+    "docs/adr/ADR-INDEX.md",
+    "docs/governance/FULL-SYSTEM-BEFORE-GO-LIVE-REHEARSAL-PROPOSAL.md"
+  ],
+  "artifacts": [
+    {
+      "kind": "document",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "document",
+      "uri": "repo://docs/adr/ADR-039-FULL-SYSTEM-REHEARSAL-AND-EVIDENCE-GO-LIVE-GATES.md",
+      "integrity_sha256": "0c5b129f3c2a3d66d4faaa185436deb46d3d83b5f101e3eefbe4d9fea7fe1d4a",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "integrity_sha256": "5d70a861ebea272ac48a6799494eec1a87575febe41b640bfb896a84f97b25db"
+}

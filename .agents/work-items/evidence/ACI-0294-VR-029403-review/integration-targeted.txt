@@ -1,0 +1,10 @@
+$ vitest run "src/domain/today-task-board.test.ts" "src/application/today-task-projection.test.ts" "src/routes/today-board.test.ts" "src/routes/encounters.test.ts" "src/routes/clinical-notes.test.ts" "src/routes/prescriptions.test.ts" "src/routes/billing.test.ts" "src/routes/dispensing.test.ts"
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/services/integration
+
+
+ Test Files  8 passed (8)
+      Tests  133 passed (133)
+   Start at  22:11:48
+   Duration  7.18s (transform 8.33s, setup 0ms, import 14.80s, tests 23.44s, environment 1ms)
+

@@ -1,0 +1,109 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-029102",
+  "work_item_id": "ACI-0291",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "Reviewed 7a7649e821225cc0ce0f43ca16c169ea51057e89 FAIL; repair e3d29d7b00966c3f4389560075ea70577ba59620",
+  "commands": [
+    "detached checkout 7a7649e821225cc0ce0f43ca16c169ea51057e89; parent and path compare; git diff --check",
+    "vitest stock-posting route/domain and billing-stock repository",
+    "vitest dispensing, mapping, ERP writer, Medplum gateway, synthetic loop, dispense label",
+    "services/integration tsc --noEmit",
+    "eslint and prettier --check on repaired files",
+    "node .agents/scripts/check-governance.mjs; check-work-items; check-handoffs; check-sensitive-logs",
+    "Physical PostgreSQL, ERPNext, Medplum and browser E2E"
+  ],
+  "results": [
+    {
+      "command": "Reviewed candidate 7a7649e8 path and whitespace check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0291-VR-029102.md",
+        "integrity_sha256": "afa6411d806797b17bbb2bee3a2886a17a4eadd8776dcf5455dc4878c5af2bd6"
+      }
+    },
+    {
+      "command": "F06 and F07 on 7a7649e8",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0291-VR-029102.md",
+        "integrity_sha256": "afa6411d806797b17bbb2bee3a2886a17a4eadd8776dcf5455dc4878c5af2bd6"
+      }
+    },
+    {
+      "command": "Repair e3d29d7b simulation tests 3 files 30/30",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029102/cursor-review-tests.log",
+        "integrity_sha256": "9f038c6cda25cdd762c315d6def478573954a02ea24632d152ba96a3a8869d32"
+      }
+    },
+    {
+      "command": "Repair integration tsc --noEmit",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029102/cursor-review-typecheck.log",
+        "integrity_sha256": "335a8ef8b9ef2f6e8889a3ce6156f00a3863675d756cc847df4b09dc4369a3a3"
+      }
+    },
+    {
+      "command": "Repair candidate governance four checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029102/cursor-review-governance.log",
+        "integrity_sha256": "e64ff3116ac84a279f32a2322c163905543065a96def6e3e809c5b86211f063f"
+      }
+    },
+    {
+      "command": "Physical PostgreSQL, ERPNext, Medplum/FHIR and browser E2E",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0291-VR-029102.md",
+        "integrity_sha256": "afa6411d806797b17bbb2bee3a2886a17a4eadd8776dcf5455dc4878c5af2bd6"
+      }
+    }
+  ],
+  "coverage": [
+    "SP-03 FAIL F06 on 7a7649e8: thrown postMovement skipped queryMovement; repaired in e3d29d7b, author self-check only",
+    "SP-03/SP-04 FAIL F07 on 7a7649e8: FAILED and COMPENSATED replay returned HTTP 200; repaired in e3d29d7b, author self-check only",
+    "SP-01/SP-02 no new mapping or negative-stock policy defect; real ERP UNVERIFIED",
+    "SP-05 integration tsc, targeted tests, lint, prettier and four governance commands recorded; full workspace typecheck NOT_RUN",
+    "SP-06 GO_LIVE_WITHHELD and GL-OBS-5DAY remain WITHHELD"
+  ],
+  "unverified_items": [
+    "Non-cursor exact-SHA review of repair e3d29d7b00966c3f4389560075ea70577ba59620",
+    "Full workspace typecheck",
+    "Physical PostgreSQL advisory lock and lost COMMIT receipt",
+    "Real ERPNext Stock Entry and real Medplum MedicationDispense read-back",
+    "Browser E2E and production readiness"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0291-VR-029102.md",
+      "integrity_sha256": "afa6411d806797b17bbb2bee3a2886a17a4eadd8776dcf5455dc4878c5af2bd6"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029102/cursor-review-tests.log",
+      "integrity_sha256": "9f038c6cda25cdd762c315d6def478573954a02ea24632d152ba96a3a8869d32"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029102/cursor-review-typecheck.log",
+      "integrity_sha256": "335a8ef8b9ef2f6e8889a3ce6156f00a3863675d756cc847df4b09dc4369a3a3"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0291-VR-029102/cursor-review-governance.log",
+      "integrity_sha256": "e64ff3116ac84a279f32a2322c163905543065a96def6e3e809c5b86211f063f"
+    }
+  ],
+  "integrity_sha256": "7c9370b7817630d4614e8af815ac84c1a0d15a4f3088c350900c26cd6ead7d78"
+}

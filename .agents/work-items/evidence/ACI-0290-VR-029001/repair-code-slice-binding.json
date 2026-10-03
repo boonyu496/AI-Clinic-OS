@@ -1,0 +1,52 @@
+{
+  "kind": "ACI-0290-repair-code-slice-only",
+  "candidate_sha": "6fb5dcaca90bc01b9b2162bc55718d3157e43e37",
+  "parent_sha": "0dd782097a38d1666792467d74adea9c8f6a63fb",
+  "tree_sha": "db6f284cc78267286de62d62846a3e85e4fa1daa",
+  "changed_paths": [
+    "apps/doctor-web/src/AppPrescriptionPanel.test.tsx",
+    "apps/doctor-web/src/AppPrescriptionPanel.tsx",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "services/integration/src/domain/prescription-print.test.ts",
+    "services/integration/src/domain/prescription-print.ts",
+    "services/integration/src/domain/prescription.ts",
+    "services/integration/src/routes/prescriptions.test.ts",
+    "services/integration/src/routes/prescriptions.ts"
+  ],
+  "files": [
+    {
+      "path": "apps/doctor-web/src/AppPrescriptionPanel.test.tsx",
+      "git_blob_raw_sha256": "9a7f39dc0ed3accb1d263a230cab9a98bb50b4d38c2708892eef75839d5bb353"
+    },
+    {
+      "path": "apps/doctor-web/src/AppPrescriptionPanel.tsx",
+      "git_blob_raw_sha256": "27f87443b06cdbbad7706be88ead78c97f61da1240f60c1ef477636b5b7f6e42"
+    },
+    {
+      "path": "apps/doctor-web/src/api/clinic-api.ts",
+      "git_blob_raw_sha256": "d1bb2ae0f954c9f1da2ec4fd8365ac90eedbcb833f4315dc6418b4653e3e0b19"
+    },
+    {
+      "path": "services/integration/src/domain/prescription-print.test.ts",
+      "git_blob_raw_sha256": "9e8e5433ca51bedc5d51778008444075de3e6ea124fb89f301590fb119fccd4f"
+    },
+    {
+      "path": "services/integration/src/domain/prescription-print.ts",
+      "git_blob_raw_sha256": "967c69b309bea5e65728f072cfc58e4da38afa0f61a6be321d160a387bbb0714"
+    },
+    {
+      "path": "services/integration/src/domain/prescription.ts",
+      "git_blob_raw_sha256": "af504443460bae18e857956974cff373cb5f0dfc8dd1680516e352689afba7f2"
+    },
+    {
+      "path": "services/integration/src/routes/prescriptions.test.ts",
+      "git_blob_raw_sha256": "7620e29d3e53858c68a60c5d2e4ecf646c2425495b6fe40e6f1c5f7b85725b67"
+    },
+    {
+      "path": "services/integration/src/routes/prescriptions.ts",
+      "git_blob_raw_sha256": "54ac3ce4eb3bd04af6ab616d496a3d3f685e997b5f413ff6b21fb08b4e20d5cf"
+    }
+  ],
+  "complete_governance_candidate": false,
+  "note": "WorkItem, AgentOutput, task request and baseline references are absent from this commit; original exact-SHA review remains blocked."
+}

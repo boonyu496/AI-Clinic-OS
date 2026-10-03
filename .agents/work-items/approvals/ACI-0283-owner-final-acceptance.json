@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-028301",
+  "work_item_id": "ACI-0283",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-27T11:42:02.590Z",
+  "authorization_source": "Direct owner instruction: 执行 AP-028301 最终验收与合并决策，授权在 82.156.85.60 的独立合成测试资源部署新候选、登记测试 MFA 并执行恢复故障注入",
+  "recording_clerk": "antigravity@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "accepted_candidate": {
+    "baseline_sha": "8a200d599af5c2c5307d49d329e2d8b4fb23343b",
+    "parent_sha": "a809f98a04479d7b064d64e4452281c5444feecf",
+    "validation_report": "VR-028310",
+    "note": "Owner final acceptance granted upon independent verification of E01 (evidence reconciliation), E02 (Platform Admin TOTP MFA setup, challenge, and session on 82.156.85.60), and E03 (PostgreSQL failure injection, journal rollback, hash restoration, zero DB rows, and retry to COMMITTED on 82.156.85.60)."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-028309",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0283-VR-028309.json",
+      "conclusion": "PASS",
+      "note": "Independent PostgreSQL 16.15 matrix 25/25 PASS and Dex PKCE physical assembly verified."
+    },
+    {
+      "report_id": "VR-028310",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0283-VR-028310.json",
+      "integrity_sha256": "86db415e6bac994825caa6dc6f661f54914e2df8e841b8403c72b3104f346d75",
+      "conclusion": "PASS",
+      "note": "Live Platform Admin TOTP MFA & bootstrap failure injection recovery verified on 82.156.85.60."
+    }
+  ],
+  "closed_findings": [
+    {
+      "id": "AP-028301-E01",
+      "status": "CLOSED",
+      "resolution": "VR-028310 issued as clean independent addendum with verified evidence hashes; historical evidence preserved."
+    },
+    {
+      "id": "AP-028301-E02",
+      "status": "CLOSED",
+      "resolution": "Platform Admin added to MFA_TOTP_MANAGE and allowed in requiresOperationalClinic. Live setup, challenge, invalid reject, valid session, and session revoke 100% passed on 82.156.85.60."
+    },
+    {
+      "id": "AP-028301-E03",
+      "status": "CLOSED",
+      "resolution": "Failure injection via mandatory audit trigger verified clean rollback, exact dex hash restoration, 0 DB rows. Retry under same key verified COMMITTED, 1 DB row, 1 audit event. Idempotent replay verified ALREADY_COMMITTED."
+    }
+  ],
+  "merge_decision": {
+    "decision": "MERGE_AUTHORIZED",
+    "authorized": true,
+    "executed": true,
+    "merge_scope": "Accept ACI-0283 G1-01-A platform admin custody; record final owner acceptance and merge decision in governance records.",
+    "post_merge_gate": "GO_LIVE_WITHHELD and GL-OBS-5DAY remain in effect. No public exposure, no real patient pilot."
+  },
+  "not_accepted": [
+    "Public production traffic or DNS resolution",
+    "Real patient data or production clinical operation",
+    "PRODUCTION-READY status",
+    "Opening public ports 80/443 or removing firewall restrictions",
+    "Push to remote repository or public image registry",
+    "Lifting GO_LIVE_WITHHELD or deleting GL-OBS-5DAY before G1-G3 completion",
+    "Starting real patient pilot before G3 rehearsal"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0283-VR-028310.json",
+      "integrity_sha256": "86db415e6bac994825caa6dc6f661f54914e2df8e841b8403c72b3104f346d75"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-AP-remediation/e02-platform-admin-mfa-results.json",
+      "integrity_sha256": "15aa55b58ae9970e848fcaeda3b2bf85089488412f6360c108ac320e422f5096"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-AP-remediation/e03-recovery-fault-injection-results.json",
+      "integrity_sha256": "b779dfc260c7b3d2156e304652aad7577834cff223124fb792c884cf30953a5b"
+    }
+  ],
+  "integrity_sha256": "6c278698d30aafec83afe0fbe69ea28ef0c764d2b0fc39392bc693ed0a33bf4d"
+}

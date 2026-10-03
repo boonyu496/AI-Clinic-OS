@@ -1,0 +1,57 @@
+=== Candidate Integrity Verification ===
+Candidate SHA: eac8c27566005220b6ae58cfccded450763a0160
+Parent SHA:    8cf8913f6bb7fa8e42b9fc6914e4d39dd7d8b121
+Tree SHA:      fdc35ceea7c8cf0efd473e4d6987a3780e2b6c68
+Worktree Path: C:/Temp/clinic-aci0288-review-eac8c27
+Worktree Status: CLEAN
+Diff Check: PASS
+
+=== Changed Paths Verification (12 files) ===
+Path: services/integration/migrations/0064_knowledge_tcm_clinical_evidence.sql
+  Git Blob:        d082a4a627bdcebad5a50afbecfc952275f6aab6 (expected: d082a4a627bdcebad5a50afbecfc952275f6aab6) => MATCH
+  Raw SHA256:      0d7c2add3ebd5f3c530497052a0a81ac790f90737392fdcb5c9c27940d4f07d6 (expected: 0d7c2add3ebd5f3c530497052a0a81ac790f90737392fdcb5c9c27940d4f07d6) => MATCH
+  Size:            500 bytes (expected: 500) => MATCH
+Path: services/integration/src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts
+  Git Blob:        267004780894e9bdda8b33e9e290d4537055cf8a (expected: 267004780894e9bdda8b33e9e290d4537055cf8a) => MATCH
+  Raw SHA256:      614ee1a8052bbbef6884fdf4b7230c7fb1b2dc6a1306b48f2e667bb66c50c87f (expected: 614ee1a8052bbbef6884fdf4b7230c7fb1b2dc6a1306b48f2e667bb66c50c87f) => MATCH
+  Size:            33764 bytes (expected: 33764) => MATCH
+Path: services/integration/src/adapters/medication-candidates/clinic-reviewed-drug-instructions.ts
+  Git Blob:        c43e85942a14d48bf15b8aa85147492c63c589f9 (expected: c43e85942a14d48bf15b8aa85147492c63c589f9) => MATCH
+  Raw SHA256:      1cd262ff7f94a335b95546994eaad23a81f4eb635b56447287a95f41c7963c83 (expected: 1cd262ff7f94a335b95546994eaad23a81f4eb635b56447287a95f41c7963c83) => MATCH
+  Size:            4380 bytes (expected: 4380) => MATCH
+Path: services/integration/src/adapters/medication-candidates/knowledge-based-medication-candidate-proposer.test.ts
+  Git Blob:        42171bb4a364eb1c8b7671850046635ad8c92022 (expected: 42171bb4a364eb1c8b7671850046635ad8c92022) => MATCH
+  Raw SHA256:      0929b7b3378ce4b9b5f3cc4a54b7127740da707678aaaaf10806270c225aaae2 (expected: 0929b7b3378ce4b9b5f3cc4a54b7127740da707678aaaaf10806270c225aaae2) => MATCH
+  Size:            14478 bytes (expected: 14478) => MATCH
+Path: services/integration/src/adapters/medication-candidates/knowledge-based-medication-candidate-proposer.ts
+  Git Blob:        1a5b8c6fe0ba4d3a93457e050b165082017a1dbc (expected: 1a5b8c6fe0ba4d3a93457e050b165082017a1dbc) => MATCH
+  Raw SHA256:      e9ce3c51c7b9bc806155342ef18daf068a45975661aa704bfe616e34a6343dd2 (expected: e9ce3c51c7b9bc806155342ef18daf068a45975661aa704bfe616e34a6343dd2) => MATCH
+  Size:            1856 bytes (expected: 1856) => MATCH
+Path: services/integration/src/database/knowledge-reference-catalog-repository.ts
+  Git Blob:        2a451d996bcb8ec477f765ebf201951be16da098 (expected: 2a451d996bcb8ec477f765ebf201951be16da098) => MATCH
+  Raw SHA256:      801065315299171cbdbd0c7176d3507a5060d6840eef5c5486842da74bbde8a8 (expected: 801065315299171cbdbd0c7176d3507a5060d6840eef5c5486842da74bbde8a8) => MATCH
+  Size:            68007 bytes (expected: 68007) => MATCH
+Path: services/integration/src/domain/knowledge-tcm-ingestion.ts
+  Git Blob:        313be1a9c36eb1a5da90d5b21421ddf2255210da (expected: 313be1a9c36eb1a5da90d5b21421ddf2255210da) => MATCH
+  Raw SHA256:      78c4a86d88a80a3a4f99c893e1587c5f88a7590b7a00be3ad035b907ed00374f (expected: 78c4a86d88a80a3a4f99c893e1587c5f88a7590b7a00be3ad035b907ed00374f) => MATCH
+  Size:            17966 bytes (expected: 17966) => MATCH
+Path: services/integration/src/domain/medication-candidates.ts
+  Git Blob:        604b6668434317bba8fff97eef8fc3c2ec22ee82 (expected: 604b6668434317bba8fff97eef8fc3c2ec22ee82) => MATCH
+  Raw SHA256:      fcdfd20a66bf7b2c6ae5f1e2ddb6dc70bcd8b356376ec4bef43736651080cbb2 (expected: fcdfd20a66bf7b2c6ae5f1e2ddb6dc70bcd8b356376ec4bef43736651080cbb2) => MATCH
+  Size:            38034 bytes (expected: 38034) => MATCH
+Path: services/integration/src/ports/knowledge-reference-catalog-repository.ts
+  Git Blob:        4d10986a3fa4fe6d477a8dd9f46e25d0ff625509 (expected: 4d10986a3fa4fe6d477a8dd9f46e25d0ff625509) => MATCH
+  Raw SHA256:      c2ad04fe16395603436942d4c92ab4002a3d93994e3d3f7d92805cf9454e498f (expected: c2ad04fe16395603436942d4c92ab4002a3d93994e3d3f7d92805cf9454e498f) => MATCH
+  Size:            5750 bytes (expected: 5750) => MATCH
+Path: services/integration/src/ports/medication-candidate-proposer.ts
+  Git Blob:        30fc30138957c0d3c7d1d7a8abcebf16041129e2 (expected: 30fc30138957c0d3c7d1d7a8abcebf16041129e2) => MATCH
+  Raw SHA256:      7cfef86445d8d97f3113f89584cc7426c0d5a25a055ce5c7a0290b26e1a57c64 (expected: 7cfef86445d8d97f3113f89584cc7426c0d5a25a055ce5c7a0290b26e1a57c64) => MATCH
+  Size:            1142 bytes (expected: 1142) => MATCH
+Path: services/integration/src/routes/medication-candidates.test.ts
+  Git Blob:        09ea1324edf22cd0d6afc57779afe9c7e39e79f0 (expected: 09ea1324edf22cd0d6afc57779afe9c7e39e79f0) => MATCH
+  Raw SHA256:      b1a2bda8be857808c78e7843006ed9cea04e36834a206c9bece6d792b5c3961c (expected: b1a2bda8be857808c78e7843006ed9cea04e36834a206c9bece6d792b5c3961c) => MATCH
+  Size:            114431 bytes (expected: 114431) => MATCH
+Path: services/integration/src/routes/medication-candidates.ts
+  Git Blob:        c6a332b2c4b4c083a29076de0f11e8963f3d6d03 (expected: c6a332b2c4b4c083a29076de0f11e8963f3d6d03) => MATCH
+  Raw SHA256:      e848b4ce3c8946dfe0c939700ec439542a779da0334306f6d0c0553d5a0fb259 (expected: e848b4ce3c8946dfe0c939700ec439542a779da0334306f6d0c0553d5a0fb259) => MATCH
+  Size:            42955 bytes (expected: 42955) => MATCH

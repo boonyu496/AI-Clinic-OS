@@ -1,0 +1,93 @@
+{
+  "probes": {
+    "allergy_nested_bypassSafety_false": {
+      "statusCode": 400,
+      "packCalls": 0,
+      "auditCalls": 0,
+      "auditRecords": 0
+    },
+    "allergy_nested_bypassSafety_true": {
+      "statusCode": 400,
+      "packCalls": 0,
+      "auditCalls": 0,
+      "auditRecords": 0
+    },
+    "allergy_nested_skip_safety_0": {
+      "statusCode": 400,
+      "packCalls": 0,
+      "auditCalls": 0,
+      "auditRecords": 0
+    },
+    "allergy_nested_skip_safety_false": {
+      "statusCode": 400,
+      "packCalls": 0,
+      "auditCalls": 0,
+      "auditRecords": 0
+    },
+    "allergy_nested_emergency_override_false": {
+      "statusCode": 400,
+      "packCalls": 0,
+      "auditCalls": 0,
+      "auditRecords": 0
+    },
+    "patientContext_nested_bypass_false": {
+      "statusCode": 400,
+      "packCalls": 0,
+      "auditCalls": 0,
+      "auditRecords": 0
+    },
+    "patientContext_nested_emergency_override_false": {
+      "statusCode": 400,
+      "packCalls": 0,
+      "auditCalls": 0,
+      "auditRecords": 0
+    },
+    "lines_nested_bypassSafety_false": {
+      "statusCode": 400,
+      "packCalls": 0,
+      "auditCalls": 0,
+      "auditRecords": 0
+    },
+    "lines_nested_skip_safety_hyphen_false": {
+      "statusCode": 400,
+      "packCalls": 0,
+      "auditCalls": 0,
+      "auditRecords": 0
+    },
+    "lines_nested_skip_safety_int_0": {
+      "statusCode": 400,
+      "packCalls": 0,
+      "auditCalls": 0,
+      "auditRecords": 0
+    },
+    "root_bypassSafety_false": {
+      "statusCode": 400,
+      "packCalls": 0,
+      "auditCalls": 0,
+      "auditRecords": 0
+    },
+    "root_bypassSafety_true": {
+      "statusCode": 400,
+      "packCalls": 0,
+      "auditCalls": 0,
+      "auditRecords": 0
+    },
+    "root_skip_safety_0": {
+      "statusCode": 400,
+      "packCalls": 0,
+      "auditCalls": 0,
+      "auditRecords": 0
+    },
+    "root_emergency_override_false": {
+      "statusCode": 400,
+      "packCalls": 0,
+      "auditCalls": 0,
+      "auditRecords": 0
+    },
+    "valid_normal_payload": {
+      "statusCode": 200,
+      "auditRecords": 1
+    }
+  },
+  "summary": "14/14 adversarial anti-bypass probes returned HTTP 400 before rule-pack loading or audit write; 1 valid normal payload evaluated to 200 with 1 audit record."
+}

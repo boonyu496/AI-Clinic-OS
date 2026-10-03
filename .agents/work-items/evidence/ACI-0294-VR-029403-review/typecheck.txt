@@ -1,0 +1,12 @@
+$ corepack pnpm -r --if-present run typecheck
+Scope: 4 of 5 workspace projects
+packages/ui typecheck$ tsc --noEmit
+services/integration typecheck$ tsc --noEmit
+packages/ui typecheck: Done
+services/integration typecheck: src/adapters/today-board/billing-reconciliation-gateway.ts(28,12): error TS2352: Conversion of type '{ businessDate: string; clinicTimezone: string; currency: string; dailyCloseContractVersion: "aci0130-daily-close-v1"; postedChargeTotalMinor: number; postedChargeCount: number; voidedChargeCount: number; ... 7 more ...; byServiceItem: { ...; }[]; }' to type '{ netCashDrawerMinor: number; }' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+services/integration typecheck:   Property 'netCashDrawerMinor' is missing in type '{ businessDate: string; clinicTimezone: string; currency: string; dailyCloseContractVersion: "aci0130-daily-close-v1"; postedChargeTotalMinor: number; postedChargeCount: number; voidedChargeCount: number; ... 7 more ...; byServiceItem: { ...; }[]; }' but required in type '{ netCashDrawerMinor: number; }'.
+services/integration typecheck: Failed
+C:\Users\陈雨\.codex\worktrees\aci-0294-review-r2\Clinic Management System\services\integration:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @ai-clinic/integration@0.2.0 typecheck: `tsc --noEmit`
+Exit status 2
+[ELIFECYCLE] Command failed with exit code 2.

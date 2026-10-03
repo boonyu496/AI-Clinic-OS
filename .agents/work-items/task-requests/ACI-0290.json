@@ -1,0 +1,102 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0290a001-2026-4290-a290-000000000001",
+  "work_item_id": "ACI-0290",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "correlation_id": "0290a001-2026-4290-a290-000000000002",
+  "causation_id": "0290a001-2026-4290-a290-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-04-A RX-SIGN-01 implementation"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner G0-02 policy ruling on prescription signing and controlled print format"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0290-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review"
+        ]
+      }
+    ]
+  },
+  "objective": "实施 G1-04-A（RX-SIGN-01）：医生显式签方与正式处方受控打印（含大字版）。实现医生本人显式电子签署正式处方（严禁护士、管理员或 AI 代签；需验证 DOCTOR 角色与 PHYSICIAN 资格）；签方与 Safety Engine 结果强绑定（BLOCKED 严格阻断，ABSTAINED 必须显式知情确认）；写回 Medplum MedicationRequest 与防重放幂等保护；处方打印受控模板完整覆盖 D-05 法定字段（d05-rx-print-v2）；全面支持标准版与大字无障碍版打印切换；打印件严格留痕审计且失败关闭，覆盖账本条目 SCOPE-RX-01、SCOPE-RX-02。",
+  "non_goals": [
+    "不连接真实患者数据（PHI）",
+    "不侵入真实生产数据库或切流",
+    "不在此切片实现调剂发药库存过账（属于 G1-04-B / G1-04-C）",
+    "不直接解除 GO_LIVE_WITHHELD 或 GL-OBS-5DAY",
+    "实施者不得自我最终验收"
+  ],
+  "allowed_paths": [
+    "services/integration/src/routes/prescriptions*",
+    "services/integration/src/domain/prescription*",
+    "apps/doctor-web/src/workspace/Prescription*",
+    "apps/doctor-web/src/workspace/**",
+    "apps/doctor-web/src/AppPrescriptionPanel*",
+    "apps/doctor-web/src/api/clinic-api*",
+    ".agents/work-items/**",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止在代码、工单或测试中硬编码真实患者隐私信息（PHI）",
+    "禁止允许护士、诊所管理员或 AI 代签正式处方",
+    "禁止在 BLOCKED 安全阻断状态下签署处方",
+    "禁止打印未签署处方或 AI 草稿为正式处方",
+    "禁止大字版打印遗漏任何法定字段或篡改处方事实",
+    "禁止实施者自我最终验收",
+    "禁止解除 GO_LIVE_WITHHELD 或启用生产流量"
+  ],
+  "acceptance_criteria": [
+    "医生显式签方接口严格校验 DOCTOR 角色与 PHYSICIAN 执业资格，非医师主体 100% 拒绝（403）",
+    "签方与确定性 Safety Engine 结果严格联动，BLOCKED 状态坚决阻断（409），ABSTAINED 状态必须提供已知晓说明",
+    "签方成功生成 Medplum MedicationRequest 事实，重放幂等调用不产生重复记录，审计写入失败 503 失败关闭",
+    "正式处方受控打印完整包含 D-05 全部法定字段、内容哈希、电子签署声明与安全横幅",
+    "支持标准版与大字无障碍版（大字版）打印切换，大字版字号放大且保持 100% 法定字段与业务实质一致",
+    "前端 Doctor Web 提供医生显式签方操作界面与标准/大字版打印切换触发，无横向截断与布局破坏",
+    "单元测试、路由契约测试与前端组件测试 100% 通过，全仓类型检查 0 错误，通过全套治理四检",
+    "保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+  }
+}

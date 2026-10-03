@@ -1,0 +1,31 @@
+{
+  "classification": "SYNTHETIC_ONLY_NO_REAL_DOCKER_OR_DB",
+  "results": [
+    {
+      "probe": "missing-compose",
+      "exit": 0,
+      "successPrinted": true,
+      "credsWritten": true
+    },
+    {
+      "probe": "dex-reload-and-psql-fail-55",
+      "exit": 0,
+      "successPrinted": true,
+      "sqlCaptured": true,
+      "hasTransactionBegin": false,
+      "hasAuditInsert": false,
+      "subjectUsesEmail": true
+    },
+    {
+      "probe": "quoted-existing-email",
+      "exit": 0,
+      "emailOccurrences": 2,
+      "oldHashStillPresent": true
+    },
+    {
+      "probe": "sql-metacharacters",
+      "exit": 0,
+      "unescapedStatementInSQL": true
+    }
+  ]
+}

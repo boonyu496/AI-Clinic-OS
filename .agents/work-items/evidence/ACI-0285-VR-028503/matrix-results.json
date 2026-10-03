@@ -1,0 +1,74 @@
+{
+  "candidate": "95a897f6cce3b8521d800037d0b7d87f9f5ec047",
+  "matrix_version": "CC-00..CC-07; Option A alters CC-03 role contract only",
+  "review_actor": "codex@host",
+  "author_conflict": true,
+  "rows": [
+    {
+      "requirement_id": "CC-00",
+      "status": "FAIL",
+      "reason": "R1-F01: active hashes/missing evidence/schema; direct parent differs from binding baseline; codex authored production repair."
+    },
+    {
+      "requirement_id": "CC-01",
+      "status": "UNVERIFIED",
+      "reason": "Adapter and route regression observed passing; actual external Medplum NOT_RUN."
+    },
+    {
+      "requirement_id": "CC-02",
+      "status": "UNVERIFIED",
+      "reason": "Receipt/actor/scope and audit fault-injection regression observed passing; real PostgreSQL NOT_RUN."
+    },
+    {
+      "requirement_id": "CC-03",
+      "status": "FAIL",
+      "reason": "R1-F07: recorded Option A resolves policy, but candidate TaskRequest still prohibits registration roles. Production role tests observed passing."
+    },
+    {
+      "requirement_id": "CC-04",
+      "status": "UNVERIFIED",
+      "reason": "Cross-scope route/adapter negatives observed passing; no new production delta."
+    },
+    {
+      "requirement_id": "CC-05",
+      "status": "UNVERIFIED",
+      "reason": "Audit rollback/outcome-unknown simulated tests observed passing; real transaction proof NOT_RUN."
+    },
+    {
+      "requirement_id": "CC-06",
+      "status": "UNVERIFIED",
+      "reason": "Recovery component tests observed passing; browser E2E NOT_RUN."
+    },
+    {
+      "requirement_id": "CC-07",
+      "status": "FAIL",
+      "reason": "Contract drift and integrity/schema block closure despite green regressions; repaired output awaits non-author review."
+    }
+  ],
+  "observed_test_totals": {
+    "target": {
+      "passed": 168,
+      "failed": 0,
+      "skipped": 6,
+      "files": 8
+    },
+    "frontend_target": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "files": 2
+    },
+    "integration": {
+      "passed": 1557,
+      "failed": 0,
+      "skipped": 52,
+      "files": 226
+    },
+    "frontend": {
+      "passed": 273,
+      "failed": 0,
+      "skipped": 0,
+      "files": 53
+    }
+  }
+}

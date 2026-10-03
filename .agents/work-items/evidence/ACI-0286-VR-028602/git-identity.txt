@@ -1,0 +1,14 @@
+reviewer=cursor@host
+candidate=747eec4924bf712d723839e72d2d83099cf5d478
+parent=0dd782097a38d1666792467d74adea9c8f6a63fb
+tree=ab4807824279822f2936989f0b9be70f4a3acb5a
+checkout=C:\Temp\clinic-aci0286-review-747eec49
+diff_check=PASS
+changed_paths=51
+path_mismatch=0
+blob_sha256_mismatch=0
+binding_self_hash=PASS
+governance_json=4
+repo_refs=47
+index_bytes=34
+worktree_status=clean_before_probe

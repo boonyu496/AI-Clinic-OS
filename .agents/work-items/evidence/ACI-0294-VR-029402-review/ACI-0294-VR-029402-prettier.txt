@@ -1,0 +1,7 @@
+Checking formatting...
+[warn] apps/doctor-web/src/workspace/DoctorTodayHome.tsx
+[warn] services/integration/src/adapters/today-board/billing-reconciliation-gateway.ts
+[warn] services/integration/src/domain/today-task-board.ts
+[warn] services/integration/src/routes/billing.ts
+[warn] services/integration/src/routes/today-board.test.ts
+[warn] Code style issues found in 5 files. Run Prettier with --write to fix.

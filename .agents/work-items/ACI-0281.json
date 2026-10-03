@@ -1,0 +1,76 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0281",
+  "title": "REL-01 / G0-02 受控政策与范围裁决书面归档与工单闭环",
+  "construction_phase": "GOVERNANCE",
+  "status": "ACCEPTED",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "requirements-governance",
+  "objective": "书面归档项目所有者关于 G0-02 上线前演练模式（选定 Option B：G3合成全系统演练通过后保留限量真实试点）与 6 大基线冲突处置的正式裁决凭据，起草并发布 ADR-039，完成实施计划 G0 阶段闭环，为进入 G1-00 拆分技术工单奠定政策基线。",
+  "non_goals": [
+    "不修改核心业务与临床代码",
+    "不提前在代码脚本中删除 GL-OBS-5DAY 检查",
+    "不执行远程 git push、远程部署或修改公网端口",
+    "不直接解除 GO_LIVE_WITHHELD",
+    "不开启真实患者试点",
+    "实施者不得自验收",
+    "AI 不得代替人类负责人签署政策裁决"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0281.json",
+    ".agents/work-items/agent-outputs/ACI-0281.json",
+    ".agents/work-items/approvals/ACI-0281-owner-final-acceptance.json",
+    ".agents/work-items/handoffs/ACI-0281.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    ".agents/work-items/task-requests/ACI-0281.json",
+    ".agents/work-items/validation-reports/ACI-0281-VR-028101.json",
+    ".agents/work-items/validation-reports/ACI-0281-VR-028101.md",
+    "docs/adr/ADR-039-FULL-SYSTEM-REHEARSAL-AND-EVIDENCE-GO-LIVE-GATES.md",
+    "docs/adr/ADR-INDEX.md",
+    "docs/governance/FULL-SYSTEM-BEFORE-GO-LIVE-REHEARSAL-PROPOSAL.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md"
+  ],
+  "forbidden_actions": [
+    "禁止修改业务代码或生产数据库",
+    "禁止提前在代码脚本中删除 GL-OBS-5DAY",
+    "禁止解除 GO_LIVE_WITHHELD 或开启公网流量",
+    "禁止使用真实患者数据",
+    "禁止实施者自我最终验收"
+  ],
+  "acceptance_criteria": [
+    "正式产出并归档人类门禁凭单 G0-02-OWNER-POLICY-RULING.json，载明 Option B 选定及 6 大基线冲突全文批准决议",
+    "正式起草并发布 ADR-039（全系统上线前演练与多维证据门禁），同步更新 ADR-INDEX.md",
+    "更新实施计划 FULL-SYSTEM-BEFORE-GO-LIVE-REHEARSAL-PROPOSAL.md 状态为 G0 闭环态",
+    "通过全部治理与工单检查脚本（check-work-items, check-governance, check-handoffs, check-sensitive-logs）",
+    "获得项目所有者最终验收 AP-028101"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0281.json",
+    "integrity_sha256": "b56e3707f97e2698b6c362f48baee9f9a7f72f490695c94a16b494874857f647"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0281.json",
+    "integrity_sha256": "f0ad9cbc8d3b2bd968d3325553104cd2c58752d1ca64e800a30055fc78e36897"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0281-VR-028101.json",
+    "integrity_sha256": "02f7b9e3e41574d943f6f405b70edfb175527bba77b702f906785c0a1da29893"
+  },
+  "notes": "Owner formally approved G0-02 policy rulings via APR-G0-02-OWNER-POLICY-RULING-20260927: Option B adopted; 6 baseline conflicts approved; ADR-039 published. AP-028101 owner final acceptance granted. G0 stage officially closed. GO_LIVE_WITHHELD and GL-OBS-5DAY remain active in code.",
+  "integrity_sha256": "309ee1ec3cc0e19d008ad359230e7ace7d40720b89c4d25e675e33ef6a5d552d"
+}

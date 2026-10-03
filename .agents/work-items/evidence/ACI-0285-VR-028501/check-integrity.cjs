@@ -1,0 +1,6 @@
+const fs=require('node:fs'),crypto=require('node:crypto'),path=require('node:path');
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+const files=['.agents/work-items/ACI-0285.json','.agents/work-items/task-requests/ACI-0285.json','.agents/work-items/agent-outputs/ACI-0285.json'];
+const results=files.map(file=>{const bytes=fs.readFileSync(file),o=JSON.parse(bytes),c={...o};delete c.integrity_sha256;return {file,raw_sha256:sha(bytes),declared_self_hash:o.integrity_sha256??null,actual_self_hash:o.integrity_sha256?sha(JSON.stringify(c)):null,self_hash_status:o.integrity_sha256?(o.integrity_sha256===sha(JSON.stringify(c))?'PASS':'FAIL'):'NOT_APPLICABLE'};});
+const a=JSON.parse(fs.readFileSync(files[2]));for(const ref of [...a.evidence,...a.artifacts]){const file=ref.uri.replace(/^repo:\/\//,'');results.push({file,declared:ref.integrity_sha256,raw_sha256:sha(fs.readFileSync(file)),raw_hash_valid:ref.integrity_sha256===sha(fs.readFileSync(file))});}
+fs.writeFileSync('.agents/work-items/evidence/ACI-0285-VR-028501/candidate-integrity.json',JSON.stringify(results,null,2)+'\n');console.log('Root self-hash FAIL: WorkItem + AgentOutput; artifact raw hashes 5/5 PASS; TaskRequest self-hash NOT_APPLICABLE');

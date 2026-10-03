@@ -1,0 +1,12 @@
+commit 6f81237ef1a9be0534ab3720c4f96c2adf769a95
+Author: boonyu496 <boonn123@outlook.com>
+Date:   Mon Sep 28 10:15:08 2026 +0800
+
+    Fix unresolved note correction key guard and readback (by codex@host)
+
+parent: 747eec4924bf712d723839e72d2d83099cf5d478
+tree: 514d46aa7330880b678179ed493377eda2519d0f
+detached_worktree: C:\Temp\clinic-aci0286-review-6f81237e
+git_diff_check: PASS (exit code 0)
+changed_paths_count: 15
+blob_hashes_verified: 15/15 MATCH

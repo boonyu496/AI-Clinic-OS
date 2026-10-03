@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0286a001-2026-4286-a286-000000000001",
+  "work_item_id": "ACI-0286",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "correlation_id": "0286a001-2026-4286-a286-000000000002",
+  "causation_id": "0286a001-2026-4286-a286-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-02-D CLIN-DX-01 implementation"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner G0-02 policy ruling on SCOPE-CLIN-03 and SCOPE-CLIN-04"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0286-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review"
+        ]
+      }
+    ]
+  },
+  "objective": "领取 G1-02-D（CLIN-DX-01）：正式病历独立确认与诊断确认状态机（未确诊用药建议结构化弃答），覆盖账本条目 SCOPE-CLIN-03 与 SCOPE-CLIN-04。",
+  "non_goals": [
+    "不连接真实患者数据（PHI），仅使用合成患者",
+    "不直连外部未授权数据库或平台",
+    "不对公网开放 80/443 端口",
+    "不直接解除 GO_LIVE_WITHHELD 或 GL-OBS-5DAY",
+    "实施者不得自我最终验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/**",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.json",
+    "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md",
+    "services/integration/src/domain/**",
+    "services/integration/src/routes/**",
+    "services/integration/src/application/**",
+    "services/integration/src/ports/**",
+    "services/integration/src/adapters/**",
+    "services/integration/src/database/**",
+    "apps/doctor-web/src/workspace/**",
+    "apps/doctor-web/src/api/**",
+    "infra/operations/pre-pilot-gates/**",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "package.json"
+  ],
+  "forbidden_actions": [
+    "禁止在代码、工单或测试中硬编码真实患者隐私信息（PHI）",
+    "禁止 AI 生成病历草稿在无执业医生显式确认下自动转正为 CLINICIAN_CONFIRMED",
+    "禁止非 DOCTOR 角色或无 PHYSICIAN 资格的主体签署诊断或确认/补正病历",
+    "禁止在未建立明确医生确认诊断时输出 L4 用药推荐建议（必须结构化弃答 NO_CONFIRMED_DIAGNOSIS）",
+    "禁止原地覆写已确认病历（必须按 AMENDED 状态机追加新修订版本，保留历史版本与审计痕迹）",
+    "禁止实施者自我最终验收",
+    "禁止解除 GO_LIVE_WITHHELD 或启用生产流量"
+  ],
+  "inputs": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner G0-02 policy ruling on SCOPE-CLIN-03 and SCOPE-CLIN-04"
+    }
+  ],
+  "expected_outputs": [
+    "Formal clinical note confirmation and amendment state machine (DRAFT_* -> CLINICIAN_CONFIRMED -> AMENDED) verified",
+    "Independent doctor diagnosis confirmation state machine creating FHIR Condition verified",
+    "Unconfirmed diagnosis strict L4 medication recommendation abstention (NO_CONFIRMED_DIAGNOSIS) verified",
+    "Qualification boundary (DOCTOR + PHYSICIAN exclusive) and non-doctor denial verified",
+    "Audit fail-closed behavior for note confirm, note correction, and diagnosis confirmation verified",
+    "Comprehensive CLIN-DX pre-pilot verification suite passing 100% assertions"
+  ],
+  "integrity_sha256": "be0aef00592509fe54b225e7f18ec467e795a9714d80edc4c3e9cb5443015657"
+}

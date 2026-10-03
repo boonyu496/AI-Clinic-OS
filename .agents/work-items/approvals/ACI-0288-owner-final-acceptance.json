@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-028801",
+  "work_item_id": "ACI-0288",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-28T18:55:00.000Z",
+  "authorization_source": "Direct owner instruction: 批准签收，准备下一步任务",
+  "recording_clerk": "antigravity@host",
+  "implementation_principal": "cursor@host",
+  "original_implementation_principal": "antigravity@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "CONDITIONAL_PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "accepted_candidate": {
+    "candidate_sha": "3e110394abc83dde4979fd22d5f926b31aa30529",
+    "parent_sha": "eac8c27566005220b6ae58cfccded450763a0160",
+    "validation_report": "VR-028804",
+    "note": "Owner final acceptance granted upon non-implementer independent verification VR-028804 (PASS / AWAITING_HUMAN_GATE), verifying all 7 matrix items (KP-00 through KP-06), closing R3-F01, passing 138 targeted tests across 8 test suites, full typecheck 0 errors, ESLint 0 errors, Prettier check passed, and governance 4-checks passed. Official 2022 attachment bytes not ingested, live PostgreSQL/Medplum/Dex/browser/production load remain NOT_RUN; GO_LIVE_WITHHELD and GL-OBS-5DAY strictly retained."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-028804",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0288-VR-028804.json",
+      "integrity_sha256": "4b81db212caf3b1910fdaf0ddc232a5b6f6fae1fc51e2cbca322376fc2636c50",
+      "conclusion": "PASS",
+      "note": "Clean detached checkout independent review. Exact candidate 3e110394, 1 candidate path and R4 binding verified. R3-F01 resolved (two explicit 'as any' replaced with domain-safe types in medication-candidates.test.ts). ESLint 0 errors, 138/138 tests passed, typecheck 0 errors, governance 4-checks passed."
+    }
+  ],
+  "closed_findings": [
+    {
+      "id": "R3-F01",
+      "status": "CLOSED",
+      "resolution": "Explicit 'as any' casts in services/integration/src/routes/medication-candidates.test.ts replaced with type-safe domain fixtures; ESLint passed with 0 errors and 0 warnings."
+    }
+  ],
+  "merge_decision": {
+    "decision": "MERGE_AUTHORIZED",
+    "authorized": true,
+    "executed": true,
+    "merge_scope": "Accept ACI-0288 G1-03-B KNOW-PROP-01 KnowledgeBasedMedicationCandidateProposer replacing synthetic proposer, providing three categories of medication candidates (western, TCM herb, TCM formula) with deterministic derivation and structured abstention; advance G1 queue to G1-03-C.",
+    "post_merge_gate": "GO_LIVE_WITHHELD and GL-OBS-5DAY remain strictly in effect. Physical PostgreSQL, Medplum, Dex, browser E2E, and production load remain NOT_RUN. No public exposure, no real patient pilot."
+  },
+  "not_accepted": [
+    "Production loading or production pinning of uncosigned TCM or cross-check rule packs",
+    "Physical PostgreSQL, Medplum or Dex live verification",
+    "Browser E2E or production load verification",
+    "Official 2022 attachment bytes ingestion or real licensed physician review of raw TCM rows",
+    "Lifting GO_LIVE_WITHHELD or deleting GL-OBS-5DAY",
+    "Public production traffic or opening ports 80/443",
+    "Real patient pilot"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0288-VR-028804.json",
+      "integrity_sha256": "4b81db212caf3b1910fdaf0ddc232a5b6f6fae1fc51e2cbca322376fc2636c50"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0288-VR-028804/candidate-integrity.txt",
+      "integrity_sha256": "fa8f66ae04b5cbcbb314ed14797ff02399d39de66499b848e075001078e1659b"
+    }
+  ],
+  "integrity_sha256": "6cc1e31a8e959807b2dc05d8ce0e95dc57261bb393df262b9bede05a6e8fe1f4"
+}

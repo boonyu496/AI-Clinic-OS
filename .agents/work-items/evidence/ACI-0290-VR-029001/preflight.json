@@ -1,0 +1,60 @@
+{
+  "review_id": "ACI-0290-VR-029001",
+  "evidence_grade": "BYTE_FROZEN_PREFLIGHT_ONLY",
+  "shared_head": "0dd782097a38d1666792467d74adea9c8f6a63fb",
+  "handoff_candidate_sha": null,
+  "commit_search": "",
+  "artifact_status": "M apps/doctor-web/src/AppPrescriptionPanel.tsx\n M services/integration/src/domain/prescription-print.ts\n M services/integration/src/routes/prescriptions.ts\n?? .agents/work-items/ACI-0290.json\n?? .agents/work-items/agent-outputs/ACI-0290.json\n?? .agents/work-items/task-requests/ACI-0290.json",
+  "files": [
+    {
+      "path": ".agents/work-items/ACI-0290.json",
+      "raw_sha256": "4a783334ba130a7eea792eebc25f34392bde4e2f401bc09fbe26760b56cd091d"
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0290.json",
+      "raw_sha256": "dd31790775387bd68b4722906a3bae780a274855ed58d7ae66a1a0e4dd66f4ee"
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0290.json",
+      "raw_sha256": "7be67783bd78c2cc6df8343c9e85a8ae599c617f9a8bdbf87cbf2df842107ccf"
+    },
+    {
+      "path": "services/integration/src/domain/prescription-print.ts",
+      "raw_sha256": "82e7cd03b4b1dca1e753574ebe9ea27a8ced69bd136c0f5b34e5ffd5b31ab4fa"
+    },
+    {
+      "path": "services/integration/src/domain/prescription-print.test.ts",
+      "raw_sha256": "a74b6782bf8b597cb85ebdf756f75ce6a2fb8600a1e519103f45ca5a1e10caad"
+    },
+    {
+      "path": "services/integration/src/domain/prescription.ts",
+      "raw_sha256": "af504443460bae18e857956974cff373cb5f0dfc8dd1680516e352689afba7f2"
+    },
+    {
+      "path": "services/integration/src/routes/prescriptions.ts",
+      "raw_sha256": "54ac3ce4eb3bd04af6ab616d496a3d3f685e997b5f413ff6b21fb08b4e20d5cf"
+    },
+    {
+      "path": "services/integration/src/routes/prescriptions.test.ts",
+      "raw_sha256": "aa2e47a3d03a2cc8f8dd5d038cb2bc7f5c4eb7e6f90b80d740824c2a12f6a4ac"
+    },
+    {
+      "path": "apps/doctor-web/src/api/clinic-api.ts",
+      "raw_sha256": "d1bb2ae0f954c9f1da2ec4fd8365ac90eedbcb833f4315dc6418b4653e3e0b19"
+    },
+    {
+      "path": "apps/doctor-web/src/AppPrescriptionPanel.tsx",
+      "raw_sha256": "27f87443b06cdbbad7706be88ead78c97f61da1240f60c1ef477636b5b7f6e42"
+    },
+    {
+      "path": "apps/doctor-web/src/AppPrescriptionPanel.test.tsx",
+      "raw_sha256": "9a7f39dc0ed3accb1d263a230cab9a98bb50b4d38c2708892eef75839d5bb353"
+    }
+  ],
+  "source_finding": {
+    "requirement": "ADR-013 section 3 and ACI-0290 acceptance criterion 4",
+    "location": "services/integration/src/domain/prescription-print.ts renderFormalPrescriptionPrintHtml",
+    "structured_document_has_content_hash": true,
+    "html_outputs_content_hash": false
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "report_id": "VR-028402",
+  "matrix_version": "v1",
+  "items": [
+    {
+      "id": "B-00",
+      "clause": "独立复核规范 0.1.5、0.2.6、步骤2",
+      "previous_status": "FAIL / F01",
+      "current_status": "PASS",
+      "evidence": "Candidate 45828169b04fa9385bdab56e090d48eff6169843, Parent 0dd782097a38d1666792467d74adea9c8f6a63fb, exact 91 changed_paths matched, detached clean checkout, 28/28 snapshot hashes matched"
+    },
+    {
+      "id": "B-01",
+      "clause": "ACI-0284 验收1; AGENTS 服务端授权",
+      "previous_status": "UNVERIFIED / F02, F03",
+      "current_status": "PASS",
+      "evidence": "iam-production-chain.test.ts exact workspace matrix, independent probe 10, cross-workspace 100% 403 WORKSPACE_ACCESS_FORBIDDEN"
+    },
+    {
+      "id": "B-02",
+      "clause": "ACI-0284 验收2",
+      "previous_status": "FAIL (取证模型) / F02, UNVERIFIED / F03",
+      "current_status": "PASS",
+      "evidence": "POST /v1/staff-identity/invitations/:id/revoke, PostgresStaffIdentityLifecycleRepository revokeInvitationWithAudit, 72h expiry (409), revoked token acceptance (409 INVITATION_REVOKED), repeat/concurrent single consumption, non-admin denial (403), cross-clinic scope isolation (409)"
+    },
+    {
+      "id": "B-03",
+      "clause": "ACI-0284 验收3",
+      "previous_status": "FAIL (取证模型) / F02, UNVERIFIED / F03",
+      "current_status": "PASS",
+      "evidence": "POST /v1/staff-identity/sessions/current/revoke & admin revoke, Bearer and Cookie immediate 401 SESSION_REVOKED, upstream DEACTIVATED immediate 401, exact session expiry 401 SESSION_EXPIRED"
+    },
+    {
+      "id": "B-04",
+      "clause": "ACI-0284 验收4; RBAC 处方/发药条款",
+      "previous_status": "UNVERIFIED / F03",
+      "current_status": "PASS",
+      "evidence": "FORMAL_PRESCRIPTION_SIGN strictly restricted to DOCTOR+PHYSICIAN, DISPENSE_VERIFY restricted to DOCTOR/NURSE, admins strictly DENIED, evaluated over production principal resolver"
+    },
+    {
+      "id": "B-05",
+      "clause": "ACI-0284 验收5; AGENTS 租户隔离",
+      "previous_status": "FAIL (取证模型) / F02, UNVERIFIED / F03",
+      "current_status": "PASS",
+      "evidence": "GLOBAL scope restricted to Platform Admin workspace, clinic staff accessing platform 403, platform admin accessing clinic workspaces 403, wrong tenant/clinic headers 401/403, unknown actions rejected with ACTION_NOT_SUPPORTED"
+    },
+    {
+      "id": "B-06",
+      "clause": "AGENTS 审计; docs/10; ACI-0284 验收6",
+      "previous_status": "UNVERIFIED / F03",
+      "current_status": "PASS",
+      "evidence": "Lifecycle events (STAFF_INVITATION_ISSUED, STAFF_INVITATION_ACCEPTED, STAFF_INVITATION_REVOKED, SESSION_REVOKED) audit write failure returns 503 AUDIT_WRITE_FAILED and rolls back transaction with zero state modification; auth audit failure returns 503 before returning protected data"
+    },
+    {
+      "id": "B-07",
+      "clause": "ACI-0284 验收6/7; docs/16",
+      "previous_status": "UNVERIFIED",
+      "current_status": "PASS (代码/契约级完整通过; 物理数据库/实机环境 NOT_RUN 保留)",
+      "evidence": "corepack pnpm test:iam-scope (141/141 PASS), full integration regression (1503 passed, 46 skipped, 0 failed), typecheck (0 errors), tsc iam-scope-tests (0 errors), integration build (0 errors), eslint & prettier (0 errors), governance 4/4 PASS, GO_LIVE_WITHHELD and GL-OBS-5DAY retained"
+    }
+  ]
+}

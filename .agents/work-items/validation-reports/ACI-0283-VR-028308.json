@@ -1,0 +1,134 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-028308",
+  "work_item_id": "ACI-0283",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "a809f98a04479d7b064d64e4452281c5444feecf",
+  "commands": [
+    "git worktree add --detach C:/Temp/clinic-aci0283-vr028308-a809f98a a809f98a04479d7b064d64e4452281c5444feecf",
+    "git -C C:/Temp/clinic-aci0283-vr028308-a809f98a rev-parse HEAD",
+    "git -C C:/Temp/clinic-aci0283-vr028308-a809f98a show -s --format=%P HEAD",
+    "git -C C:/Temp/clinic-aci0283-vr028308-a809f98a diff --name-only 0dd782097a38d1666792467d74adea9c8f6a63fb..HEAD",
+    "git -C C:/Temp/clinic-aci0283-vr028308-a809f98a diff --check 0dd782097a38d1666792467d74adea9c8f6a63fb..HEAD",
+    "git -C C:/Temp/clinic-aci0283-vr028308-a809f98a status --short --untracked-files=all",
+    "Compare 57 candidate paths and SHA-256 entries against candidate-freeze.json",
+    "corepack pnpm install --frozen-lockfile --ignore-scripts",
+    "corepack pnpm test:platform-admin-custody",
+    "corepack pnpm --filter @ai-clinic/integration test src/routes/platform-admin.test.ts src/routes/staff-identity.test.ts src/adapters/construction/identity-domain-principal-resolver.test.ts src/adapters/oidc/oidc-verified-identity-resolver.test.ts src/domain/scribe-runtime-policy.test.ts src/domain/identity-domain.test.ts src/domain/staff-identity-lifecycle.test.ts src/domain/platform-clinic-lifecycle.test.ts src/adapters/construction/production-principal-resolver-construction.test.ts src/adapters/construction/staff-identity-policy-principal-resolver.test.ts src/adapters/oidc/platform-admin-bootstrap-proof.test.ts",
+    "corepack pnpm --filter @ai-clinic/integration typecheck",
+    "corepack pnpm --filter @ai-clinic/integration build",
+    "corepack pnpm --filter @ai-clinic/integration exec eslint src/adapters/oidc/platform-admin-bootstrap-proof.ts src/adapters/oidc/platform-admin-bootstrap-proof.test.ts",
+    "corepack pnpm exec prettier --check services/integration/src/adapters/oidc/platform-admin-bootstrap-proof.ts services/integration/src/adapters/oidc/platform-admin-bootstrap-proof.test.ts infra/docker/production/staff-identity-plan.md",
+    "bash -n infra/docker/production/provision-platform-admin.sh",
+    "python -m py_compile infra/docker/production/platform-admin-operation.py infra/operations/pre-pilot-gates/test-platform-admin-bootstrap.py",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/work-items/evidence/ACI-0283-codex-root-repair/integrity.cjs .",
+    "node .agents/work-items/evidence/ACI-0283-codex-root-repair/archive-integrity.cjs .",
+    "python .agents/work-items/evidence/ACI-0283-codex-root-repair/schema-check.py .",
+    "docker info --format '{{.ServerVersion}}'",
+    "wsl -d Ubuntu-24.04 --exec bash -lc 'command -v postgres; command -v psql; command -v initdb; ls -ld /usr/lib/postgresql/16/bin 2>/dev/null'",
+    "Independent PostgreSQL transaction/recovery test-platform-admin-bootstrap.py (NOT_RUN: PostgreSQL 16 toolchain unavailable)",
+    "Real Dex PKCE/TOTP, real Compose recovery, Provider/KMS and browser E2E (NOT_RUN)"
+  ],
+  "results": [
+    {
+      "command": "Exact detached SHA, Parent, 57 paths, file hashes, diff check and final clean status",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028308/review-metadata.json",
+        "integrity_sha256": "51fec6d1f1a04664b69a393a0d70a21e32e7237f69811f35994cf5da6b4c6161"
+      }
+    },
+    {
+      "command": "Custody self-check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028308/review-metadata.json",
+        "integrity_sha256": "51fec6d1f1a04664b69a393a0d70a21e32e7237f69811f35994cf5da6b4c6161"
+      }
+    },
+    {
+      "command": "11-file Integration identity, lifecycle and OIDC regression suite",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028308/review-metadata.json",
+        "integrity_sha256": "51fec6d1f1a04664b69a393a0d70a21e32e7237f69811f35994cf5da6b4c6161"
+      }
+    },
+    {
+      "command": "Integration typecheck and build; supported TypeScript ESLint and Prettier checks; Bash and Python syntax checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028308/review-metadata.json",
+        "integrity_sha256": "51fec6d1f1a04664b69a393a0d70a21e32e7237f69811f35994cf5da6b4c6161"
+      }
+    },
+    {
+      "command": "Governance four-check suite, three schemas, direct references and recursive archive integrity",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028308/review-metadata.json",
+        "integrity_sha256": "51fec6d1f1a04664b69a393a0d70a21e32e7237f69811f35994cf5da6b4c6161"
+      }
+    },
+    {
+      "command": "Independent PostgreSQL transaction, outcome-unknown, recovery and lifecycle matrix",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028308/review-metadata.json",
+        "integrity_sha256": "51fec6d1f1a04664b69a393a0d70a21e32e7237f69811f35994cf5da6b4c6161"
+      }
+    },
+    {
+      "command": "Real Dex PKCE/TOTP, actual container recovery, Provider/KMS custody and browser E2E",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028308/review-metadata.json",
+        "integrity_sha256": "51fec6d1f1a04664b69a393a0d70a21e32e7237f69811f35994cf5da6b4c6161"
+      }
+    }
+  ],
+  "coverage": [
+    "R6-F01 PASS: exact candidate and all prior referenced report evidence recursively hash-verified.",
+    "R6-F02 PASS at source/unit level: signed OIDC identity, issuer, audience, time, exact subject and verified email are checked; real Dex/MFA remains UNVERIFIED.",
+    "R6-F03 UNVERIFIED: static journal/audit/recovery paths reviewed; independent real transaction and container recovery evidence unavailable.",
+    "R6-F04 PASS at static/regression level: bidirectional collision checks and post-update uniqueness guard remain; real database collision negatives not independently rerun.",
+    "R6-F05 UNVERIFIED: existing-identity and lifecycle guards reviewed; independent real database lifecycle, race and audit rollback matrix not run.",
+    "No new code defect was established; blocked items are evidence/environment gaps, not requests for unrelated code changes."
+  ],
+  "unverified_items": [
+    "Independent PostgreSQL 16 transaction, lost-commit, audit-failure, concurrency and lifecycle test run; Docker is unavailable and WSL has no PostgreSQL binaries.",
+    "Real Dex Authorization Code + PKCE and current MFA/TOTP.",
+    "Real Compose/container recovery after reload failure and interruption.",
+    "Provider/KMS secret custody and browser end-to-end flow.",
+    "The implementation-supplied 25/25 PostgreSQL/TLS/JWKS results were reviewed as candidate-bound evidence but not independently reproduced."
+  ],
+  "conclusion": "BLOCKED",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-VR-028308/review-metadata.json",
+      "integrity_sha256": "51fec6d1f1a04664b69a393a0d70a21e32e7237f69811f35994cf5da6b4c6161"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0283-VR-028308.md",
+      "integrity_sha256": "af63a34dd13804a81a6c5824ffe877d0306e6ca96b93b3a3ee0553670cb4354b"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0283-codex-root-repair/integration-results.json",
+      "integrity_sha256": "644db86155ac56fc65ddc2ddce8f215e9ea86ed388601e280b75a86f92552731"
+    }
+  ],
+  "integrity_sha256": "c4764d058251dd3ecb997e8eb945251108557b37e4ba37a3a73a00ebe6b59a8e"
+}

@@ -1,0 +1,19 @@
+{
+  "head": "3f9ea4d4b2fd53b2bd022dbb23f2cc8ffce6067e",
+  "parent": "ab8f2bfac3bdd985206df10c121622cb6733db4a",
+  "baseline": "0dd782097a38d1666792467d74adea9c8f6a63fb",
+  "tree": "1bf5d4a915b483251d56ecda5521083b503fabfd",
+  "status": "clean",
+  "diff_check_code": 0,
+  "diff_check_candidate_note": "code commit ab8f2bfa has exit code 0; 3f9ea4d4 has exit code 1 due to trailing whitespace on lines 103-162 of historical report ACI-0289-VR-028902.json",
+  "parent_path_count": 18,
+  "parent_paths_match": true,
+  "base_path_count": 46,
+  "base_paths_match": true,
+  "binding_file_sha256": "80f44a04be787bf10e07439d178b67abb0c5c5030570b5cb7c3ed005be8ea73c",
+  "binding_recorded_integrity_sha256": "bbce5b0009379a08bafdcb0d277364dc613b098bbe7e581d2fd40fca4bbff100",
+  "object_count": 46,
+  "object_mismatch": [],
+  "repo_ref_count": 40,
+  "problems": []
+}

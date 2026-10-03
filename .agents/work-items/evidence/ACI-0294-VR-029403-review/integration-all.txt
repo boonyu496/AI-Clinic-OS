@@ -1,0 +1,606 @@
+$ vitest run
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/services/integration
+
+ ❯ src/testing/aci0243-synthetic-closed-loop.test.ts (6 tests | 1 failed) 12500ms
+     × uses labeled synthetic approved knowledge, apply stays draft-only, then explicit sign creates MedicationRequest 8784ms
+ ❯ src/routes/dispense-labels.test.ts (5 tests | 1 failed) 13144ms
+     × prints a label only after verified stock posting 8426ms
+ ❯ src/routes/clinical-scribe.test.ts (14 tests | 1 failed) 13189ms
+     × keeps the real runtime capability explicitly closed when no provider is wired 6746ms
+ ❯ src/routes/knowledge-drug-instructions.test.ts (11 tests | 1 failed) 13141ms
+     × imports structured drug instructions batch as DRAFT 6883ms
+ ❯ src/routes/knowledge-releases.test.ts (10 tests | 1 failed) 13222ms
+     × lets a doctor approve then publish as two actions 6651ms
+ ❯ src/routes/clinic-medical-profile.test.ts (10 tests | 1 failed) 13671ms
+     × returns the unconfigured ICD-10 banner before a platform admin assigns a type 7566ms
+ ❯ src/routes/stock-posting.test.ts (10 tests | 1 failed) 14554ms
+     × stays closed unless the stock posting repository is configured 7435ms
+ ❯ src/routes/dispensing.test.ts (12 tests | 1 failed) 14335ms
+     × stays closed unless the dispense repository is configured 6521ms
+ ❯ src/app.test.ts (21 tests | 1 failed) 14592ms
+     × returns liveness independently from platform configuration 6381ms
+ ❯ src/routes/knowledge-clinic-formulas.test.ts (12 tests | 1 failed) 14717ms
+     × stages a TCM clinic formula as DRAFT and refuses western clinics 7940ms
+ ❯ src/routes/clinical-records.test.ts (20 tests | 1 failed) 14952ms
+     × allows a qualified nurse to record only an unconfirmed allergy 6823ms
+ ❯ src/routes/today-board.test.ts (10 tests | 1 failed) 14880ms
+     × aggregates open waiting, unsigned, charge, dispense and exception refs 7732ms
+ ❯ src/routes/clinical-notes.test.ts (24 tests | 1 failed) 15593ms
+     × keeps note reads and writes closed unless repository and identity controls are configured 7197ms
+ ❯ src/routes/encounters.test.ts (20 tests | 1 failed) 15664ms
+       × creates an Encounter for Quick Visit without requiring an appointment 8272ms
+ ❯ src/routes/billing.test.ts (22 tests | 1 failed) 15939ms
+     × returns the explicit unconfigured error for 'GET' '/v1/billing/service-items?active=true' without billing facts 6798ms
+ ❯ src/routes/prescriptions.test.ts (29 tests | 1 failed) 16482ms
+     × keeps the workflow closed unless identity and repository are configured 7431ms
+ ❯ src/routes/staff-identity.test.ts (24 tests | 1 failed) 15644ms
+     × issues a single-use invitation for a clinic admin 8156ms
+ ❯ src/routes/medication-candidates.test.ts (34 tests | 1 failed) 20525ms
+     × abstains without a confirmed diagnosis on the current encounter 8285ms
+ ❯ src/routes/platform-admin.test.ts (8 tests | 1 failed) 9646ms
+     × lets platform admin store iFlytek ASR and domestic DeepSeek keys without echoing them 6208ms
+ ❯ src/routes/doctor-workspace.test.ts (9 tests | 1 failed) 9036ms
+     × returns the current patient only after server-side authorization, working-layer and audit controls are configured 5858ms
+ ❯ src/routes/clinic-admin.test.ts (10 tests | 1 failed) 11024ms
+     × returns a stable unconfigured source error for '/v1/clinic-admin/profile' 6116ms
+ ❯ src/routes/ai-drafts.test.ts (7 tests | 1 failed) 10751ms
+     × generates a candidate without any Note Draft write 6091ms
+ ❯ src/routes/clinical-scribe-capture.test.ts (2 tests | 1 failed) 9097ms
+     × arms, records, uploads contiguous WAV, finalizes once, and exposes only a draft 7726ms
+ ❯ src/routes/follow-ups.test.ts (10 tests | 1 failed) 11651ms
+     × keeps the optional module disabled by default 5341ms
+ ❯ src/routes/inventory-batches.test.ts (6 tests | 1 failed) 11410ms
+     × uses clinic local date and returns a read-only item-scoped preview 7345ms
+ ❯ src/routes/inventory-reminders.test.ts (4 tests | 1 failed) 12087ms
+     × returns identifier-only near-expiry, expired and quarantined reminders 6925ms
+ ❯ src/routes/internal-workspaces.test.ts (19 tests | 1 failed) 17240ms
+     × returns a protected empty shell for 'platform-admin' without patient data 7401ms
+ ❯ src/routes/knowledge-retrieval.test.ts (3 tests | 1 failed) 13762ms
+     × returns an evidence pack for a qualified doctor and denies a nurse 9674ms
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/services/integration/src/domain/offsite-restore-policy.test.ts.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/services/integration/src/routes/ai-drafts.test.ts.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/services/integration/src/database/prescription-draft-repository.test.ts.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/services/integration/src/routes/clinical-scribe-capture.test.ts.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/services/integration/src/routes/follow-ups.test.ts.
+ ❯ src/routes/drug-catalog.test.ts (7 tests | 1 failed) 15298ms
+     × returns scoped doctor search results with the correlation identifier 10279ms
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/services/integration/src/domain/scribe-runtime-policy.test.ts.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/services/integration/src/domain/clinic-medical-profile.test.ts.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/services/integration/src/routes/inventory-batches.test.ts.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/services/integration/src/domain/tcm-formula-catalog-bind.test.ts.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/services/integration/src/domain/clinical-scribe.test.ts.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/services/integration/src/routes/inventory-reminders.test.ts.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/services/integration/src/domain/display-preferences.test.ts.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/services/integration/src/domain/tcm-formula-expansion.test.ts.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/services/integration/src/adapters/construction/in-memory-patient-confirmation-gate.test.ts.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/services/integration/src/domain/clinical-history.test.ts.
+ ❯ src/routes/clinic-ops-devices.test.ts (6 tests | 1 failed) 16449ms
+     × returns unconfigured without inventing device facts 10365ms
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/services/integration/src/database/local-drug-catalog-provider.test.ts.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/services/integration/src/domain/clinic-ops-devices.test.ts.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/services/integration/src/domain/staff-identity-lifecycle.test.ts.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/services/integration/src/routes/internal-workspaces.test.ts.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/services/integration/src/routes/knowledge-retrieval.test.ts.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/services/integration/src/adapters/construction/cookie-resume-principal-resolver.test.ts.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/services/integration/src/adapters/asr/iflytek-lfasr-batch-transcription-provider.test.ts.
+ ❯ src/routes/appointments.test.ts (5 tests | 1 failed) 13742ms
+     × keeps the optional module disabled by default 10402ms
+ ❯ src/routes/prescription-safety.test.ts (5 tests | 1 failed) 13284ms
+     × evaluates a synthetic pack and records a minimized audit event 10284ms
+ ❯ src/routes/clinical-drug-erp-mapping.test.ts (5 tests | 1 failed) 12513ms
+     × lets a doctor read a unique mapping and keeps ERP item read-only 10057ms
+ ❯ src/routes/inventory-status.test.ts (5 tests | 1 failed) 10670ms
+     × returns a scoped Lite status with the correlation identifier 8822ms
+ ❯ src/routes/display-preferences.test.ts (5 tests | 1 failed) 9928ms
+     × returns the default standard scale before any stored preference exists 7061ms
+ ❯ src/adapters/oidc/oidc-verified-identity-resolver.test.ts (17 tests | 3 failed) 46485ms
+     × returns ASSERTION_INVALID when the audience does not match 7510ms
+     × returns a retryable provider failure when discovery is unavailable 6243ms
+     × refreshes the JWKS once for an unknown key id and then fails closed 5539ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 38 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app.test.ts > integration health > returns liveness independently from platform configuration
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/app.test.ts:89:3
+     87|
+     88| describe("integration health", () => {
+     89|   it("returns liveness independently from platform configuration", asy…
+       |   ^
+     90|     const app = buildApp();
+     91|     apps.push(app);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/38]⎯
+
+ FAIL  src/testing/aci0243-synthetic-closed-loop.test.ts > ACI-0243 E1 synthetic clinical closed loop > uses labeled synthetic approved knowledge, apply stays draft-only, then explicit sign creates MedicationRequest
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/testing/aci0243-synthetic-closed-loop.test.ts:642:3
+    640|
+    641| describe("ACI-0243 E1 synthetic clinical closed loop", () => {
+    642|   it("uses labeled synthetic approved knowledge, apply stays draft-onl…
+       |   ^
+    643|     const catalog = new InMemoryKnowledgeReferenceCatalogRepository();
+    644|     await seedSyntheticApproved(catalog);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/38]⎯
+
+ FAIL  src/routes/ai-drafts.test.ts > AI Draft routes > generates a candidate without any Note Draft write
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/ai-drafts.test.ts:159:3
+    157|
+    158| describe("AI Draft routes", () => {
+    159|   it("generates a candidate without any Note Draft write", async () =>…
+       |   ^
+    160|     const { app, noteRepository, applicationService } = createApp();
+    161|     try {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/38]⎯
+
+ FAIL  src/routes/appointments.test.ts > appointment routes > keeps the optional module disabled by default
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/appointments.test.ts:112:3
+    110|
+    111| describe("appointment routes", () => {
+    112|   it("keeps the optional module disabled by default", async () => {
+       |   ^
+    113|     const app = buildApp();
+    114|     const response = await app.inject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/38]⎯
+
+ FAIL  src/routes/billing.test.ts > billing API shell > returns the explicit unconfigured error for 'GET' '/v1/billing/service-items?active=true' without billing facts
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/billing.test.ts:134:20
+    132|
+    133| describe("billing API shell", () => {
+    134|   it.each(requests)(
+       |                    ^
+    135|     "returns the explicit unconfigured error for $method $url without …
+    136|     async (request) => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/38]⎯
+
+ FAIL  src/routes/clinic-admin.test.ts > Clinic Admin read-only API > returns a stable unconfigured source error for '/v1/clinic-admin/profile'
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/clinic-admin.test.ts:106:5
+    104|       message: "工作台能力范围读取来源尚未配置。",
+    105|     },
+    106|   ])(
+       |     ^
+    107|     "returns a stable unconfigured source error for $url",
+    108|     async ({ url, code, message }) => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/38]⎯
+
+ FAIL  src/routes/clinic-medical-profile.test.ts > clinic medical profile routes > returns the unconfigured ICD-10 banner before a platform admin assigns a type
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/clinic-medical-profile.test.ts:62:3
+     60|
+     61| describe("clinic medical profile routes", () => {
+     62|   it("returns the unconfigured ICD-10 banner before a platform admin a…
+       |   ^
+     63|     const app = buildApp({
+     64|       principalResolver: resolverFor(doctorPrincipal()),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/38]⎯
+
+ FAIL  src/routes/clinic-ops-devices.test.ts > clinic ops device map, print retry and barcode scan > returns unconfigured without inventing device facts
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/clinic-ops-devices.test.ts:119:3
+    117|
+    118| describe("clinic ops device map, print retry and barcode scan", () => {
+    119|   it("returns unconfigured without inventing device facts", async () =…
+       |   ^
+    120|     const app = buildApp({
+    121|       clinicOpsDeviceProvider: new UnconfiguredClinicOpsDeviceProvider…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/38]⎯
+
+ FAIL  src/routes/clinical-drug-erp-mapping.test.ts > clinical drug ERP mapping API > lets a doctor read a unique mapping and keeps ERP item read-only
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/clinical-drug-erp-mapping.test.ts:69:3
+     67|
+     68| describe("clinical drug ERP mapping API", () => {
+     69|   it("lets a doctor read a unique mapping and keeps ERP item read-only…
+       |   ^
+     70|     const app = buildApp({
+     71|       principalResolver: principal("DOCTOR"),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/38]⎯
+
+ FAIL  src/routes/clinical-notes.test.ts > clinical note draft API > keeps note reads and writes closed unless repository and identity controls are configured
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/clinical-notes.test.ts:124:3
+    122|
+    123| describe("clinical note draft API", () => {
+    124|   it("keeps note reads and writes closed unless repository and identit…
+       |   ^
+    125|     const app = buildApp({ clinicalGateway: gateway() });
+    126|     apps.push(app);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/38]⎯
+
+ FAIL  src/routes/clinical-records.test.ts > ACI-0114 clinical record routes > allows a qualified nurse to record only an unconfirmed allergy
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/clinical-records.test.ts:108:3
+    106|
+    107| describe("ACI-0114 clinical record routes", () => {
+    108|   it("allows a qualified nurse to record only an unconfirmed allergy",…
+       |   ^
+    109|     const app = buildWith(principal("NURSE", "REGISTERED_NURSE"));
+    110|     const response = await app.inject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/38]⎯
+
+ FAIL  src/routes/clinical-scribe-capture.test.ts > ACI-0226 remote clinical scribe capture > arms, records, uploads contiguous WAV, finalizes once, and exposes only a draft
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/clinical-scribe-capture.test.ts:121:3
+    119|
+    120| describe("ACI-0226 remote clinical scribe capture", () => {
+    121|   it("arms, records, uploads contiguous WAV, finalizes once, and expos…
+       |   ^
+    122|     const { app } = testApp();
+    123|     const deviceId = randomUUID();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/38]⎯
+
+ FAIL  src/routes/clinical-scribe.test.ts > ACI-0117 clinical scribe routes > keeps the real runtime capability explicitly closed when no provider is wired
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/clinical-scribe.test.ts:111:3
+    109|
+    110| describe("ACI-0117 clinical scribe routes", () => {
+    111|   it("keeps the real runtime capability explicitly closed when no prov…
+       |   ^
+    112|     const app = buildApp({
+    113|       clinicalGateway: gateway(),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/38]⎯
+
+ FAIL  src/routes/dispense-labels.test.ts > dispense label and leaflet API > prints a label only after verified stock posting
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/dispense-labels.test.ts:292:3
+    290|
+    291| describe("dispense label and leaflet API", () => {
+    292|   it("prints a label only after verified stock posting", async () => {
+       |   ^
+    293|     const records: ClinicalRecordAuditInput[] = [];
+    294|     const app = await postedApp({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/38]⎯
+
+ FAIL  src/routes/dispensing.test.ts > dispense verification API > stays closed unless the dispense repository is configured
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/dispensing.test.ts:272:3
+    270|
+    271| describe("dispense verification API", () => {
+    272|   it("stays closed unless the dispense repository is configured", asyn…
+       |   ^
+    273|     const app = buildApp({
+    274|       clinicalGateway: gateway(),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/38]⎯
+
+ FAIL  src/routes/display-preferences.test.ts > display preferences routes > returns the default standard scale before any stored preference exists
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/display-preferences.test.ts:35:3
+     33|
+     34| describe("display preferences routes", () => {
+     35|   it("returns the default standard scale before any stored preference …
+       |   ^
+     36|     const repository = new InMemoryDisplayPreferencesRepository();
+     37|     const app = buildApp({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/38]⎯
+
+ FAIL  src/routes/doctor-workspace.test.ts > doctor workspace API > returns the current patient only after server-side authorization, working-layer and audit controls are configured
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/doctor-workspace.test.ts:105:3
+    103|
+    104| describe("doctor workspace API", () => {
+    105|   it("returns the current patient only after server-side authorization…
+       |   ^
+    106|     const clinicalGateway = gateway();
+    107|     const encounterNoteRepository = noteRepository();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/38]⎯
+
+ FAIL  src/routes/drug-catalog.test.ts > drug catalog API > returns scoped doctor search results with the correlation identifier
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/drug-catalog.test.ts:64:3
+     62|
+     63| describe("drug catalog API", () => {
+     64|   it("returns scoped doctor search results with the correlation identi…
+       |   ^
+     65|     const drugCatalogReader = reader();
+     66|     const app = buildApp({ drugCatalogReader, principalResolver: docto…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/38]⎯
+
+ FAIL  src/routes/encounters.test.ts > Encounter routes (Quick Visit & Encounter read) > POST /v1/encounters (Quick Visit) > creates an Encounter for Quick Visit without requiring an appointment
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/encounters.test.ts:125:5
+    123| describe("Encounter routes (Quick Visit & Encounter read)", () => {
+    124|   describe("POST /v1/encounters (Quick Visit)", () => {
+    125|     it("creates an Encounter for Quick Visit without requiring an appo…
+       |     ^
+    126|       const clinicalGateway = gateway();
+    127|       const confirmationDependencies = dependencies();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/38]⎯
+
+ FAIL  src/routes/follow-ups.test.ts > follow-up routes > keeps the optional module disabled by default
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/follow-ups.test.ts:99:3
+     97|
+     98| describe("follow-up routes", () => {
+     99|   it("keeps the optional module disabled by default", async () => {
+       |   ^
+    100|     const app = buildApp();
+    101|     const response = await app.inject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/38]⎯
+
+ FAIL  src/routes/internal-workspaces.test.ts > internal workspace shells > returns a protected empty shell for 'platform-admin' without patient data
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/internal-workspaces.test.ts:54:5
+     52|       workspaceId: "nurse" as const,
+     53|     },
+     54|   ])(
+       |     ^
+     55|     "returns a protected empty shell for $workspaceId without patient …
+     56|     async ({ url, role, workspaceId }) => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/38]⎯
+
+ FAIL  src/routes/inventory-batches.test.ts > ERP batch inventory FEFO preview API > uses clinic local date and returns a read-only item-scoped preview
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/inventory-batches.test.ts:107:3
+    105|
+    106| describe("ERP batch inventory FEFO preview API", () => {
+    107|   it("uses clinic local date and returns a read-only item-scoped previ…
+       |   ^
+    108|     const reader = inventoryReader();
+    109|     const profile = clinicProfile();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/38]⎯
+
+ FAIL  src/routes/inventory-reminders.test.ts > inventory reminder routes > returns identifier-only near-expiry, expired and quarantined reminders
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/inventory-reminders.test.ts:151:3
+    149|
+    150| describe("inventory reminder routes", () => {
+    151|   it("returns identifier-only near-expiry, expired and quarantined rem…
+       |   ^
+    152|     const { app, audit } = memoryApp();
+    153|     const response = await app.inject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/38]⎯
+
+ FAIL  src/routes/inventory-status.test.ts > inventory status API > returns a scoped Lite status with the correlation identifier
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/inventory-status.test.ts:66:3
+     64|
+     65| describe("inventory status API", () => {
+     66|   it("returns a scoped Lite status with the correlation identifier", a…
+       |   ^
+     67|     const catalog = drugCatalogReader();
+     68|     const inventory = inventoryStatusReader();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/38]⎯
+
+ FAIL  src/routes/knowledge-clinic-formulas.test.ts > clinic authored formula routes > stages a TCM clinic formula as DRAFT and refuses western clinics
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/knowledge-clinic-formulas.test.ts:237:3
+    235|
+    236| describe("clinic authored formula routes", () => {
+    237|   it("stages a TCM clinic formula as DRAFT and refuses western clinics…
+       |   ^
+    238|     const catalog = new InMemoryKnowledgeReferenceCatalogRepository();
+    239|     const profiles = new InMemoryClinicMedicalProfileRepository();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/38]⎯
+
+ FAIL  src/routes/knowledge-drug-instructions.test.ts > knowledge drug instructions routes > imports structured drug instructions batch as DRAFT
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/knowledge-drug-instructions.test.ts:107:3
+    105|   };
+    106|
+    107|   it("imports structured drug instructions batch as DRAFT", async () =…
+       |   ^
+    108|     const repository = await seededRepo();
+    109|     const app = buildApp({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/38]⎯
+
+ FAIL  src/routes/knowledge-releases.test.ts > knowledge release review API > lets a doctor approve then publish as two actions
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/knowledge-releases.test.ts:104:3
+    102|
+    103| describe("knowledge release review API", () => {
+    104|   it("lets a doctor approve then publish as two actions", async () => {
+       |   ^
+    105|     const repository = await seededRepo();
+    106|     const app = buildApp({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/38]⎯
+
+ FAIL  src/routes/knowledge-retrieval.test.ts > knowledge retrieval API > returns an evidence pack for a qualified doctor and denies a nurse
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/knowledge-retrieval.test.ts:123:3
+    121|
+    122| describe("knowledge retrieval API", () => {
+    123|   it("returns an evidence pack for a qualified doctor and denies a nur…
+       |   ^
+    124|     const { app } = await publishedRepo();
+    125|     const found = await app.inject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/38]⎯
+
+ FAIL  src/routes/medication-candidates.test.ts > medication candidate API > abstains without a confirmed diagnosis on the current encounter
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/medication-candidates.test.ts:316:3
+    314|
+    315| describe("medication candidate API", () => {
+    316|   it("abstains without a confirmed diagnosis on the current encounter"…
+       |   ^
+    317|     const audit = new InMemoryMedicationCandidateAuditRepository();
+    318|     const app = await appWith({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/38]⎯
+
+ FAIL  src/routes/platform-admin.test.ts > Platform Admin provider secrets > lets platform admin store iFlytek ASR and domestic DeepSeek keys without echoing them
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/platform-admin.test.ts:39:3
+     37|
+     38| describe("Platform Admin provider secrets", () => {
+     39|   it("lets platform admin store iFlytek ASR and domestic DeepSeek keys…
+       |   ^
+     40|     const custody = new InMemoryProviderSecretCustody();
+     41|     const app = buildApp({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/38]⎯
+
+ FAIL  src/routes/prescription-safety.test.ts > prescription safety evaluate API > evaluates a synthetic pack and records a minimized audit event
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/prescription-safety.test.ts:71:3
+     69|
+     70| describe("prescription safety evaluate API", () => {
+     71|   it("evaluates a synthetic pack and records a minimized audit event",…
+       |   ^
+     72|     const audit = new InMemoryPrescriptionSafetyAuditRepository();
+     73|     const app = buildApp({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/38]⎯
+
+ FAIL  src/routes/prescriptions.test.ts > prescription draft and sign API > keeps the workflow closed unless identity and repository are configured
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/prescriptions.test.ts:273:3
+    271|
+    272| describe("prescription draft and sign API", () => {
+    273|   it("keeps the workflow closed unless identity and repository are con…
+       |   ^
+    274|     const app = buildApp({ clinicalGateway: gateway() });
+    275|     apps.push(app);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/38]⎯
+
+ FAIL  src/routes/staff-identity.test.ts > staff identity lifecycle API > issues a single-use invitation for a clinic admin
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/staff-identity.test.ts:273:3
+    271|
+    272| describe("staff identity lifecycle API", () => {
+    273|   it("issues a single-use invitation for a clinic admin", async () => {
+       |   ^
+    274|     const sharedRepository = inMemoryRepository();
+    275|     const app = buildStaffApp({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/38]⎯
+
+ FAIL  src/routes/stock-posting.test.ts > stock posting API > stays closed unless the stock posting repository is configured
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/stock-posting.test.ts:246:3
+    244|
+    245| describe("stock posting API", () => {
+    246|   it("stays closed unless the stock posting repository is configured",…
+       |   ^
+    247|     const app = buildApp({
+    248|       clinicalGateway: gateway(),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/38]⎯
+
+ FAIL  src/routes/today-board.test.ts > today board routes > aggregates open waiting, unsigned, charge, dispense and exception refs
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/routes/today-board.test.ts:222:3
+    220|
+    221| describe("today board routes", () => {
+    222|   it("aggregates open waiting, unsigned, charge, dispense and exceptio…
+       |   ^
+    223|     const { app, audit } = memoryApp();
+    224|     const response = await app.inject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/38]⎯
+
+ FAIL  src/adapters/oidc/oidc-verified-identity-resolver.test.ts > OidcVerifiedIdentityResolver > returns ASSERTION_INVALID when the audience does not match
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/adapters/oidc/oidc-verified-identity-resolver.test.ts:303:3
+    301|   });
+    302|
+    303|   it("returns ASSERTION_INVALID when the audience does not match", asy…
+       |   ^
+    304|     const { publicJwk, privateKey } = rsaKeyPair();
+    305|     const provider = stubFetch({ jwksKeys: [publicJwk] });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/38]⎯
+
+ FAIL  src/adapters/oidc/oidc-verified-identity-resolver.test.ts > OidcVerifiedIdentityResolver > returns a retryable provider failure when discovery is unavailable
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/adapters/oidc/oidc-verified-identity-resolver.test.ts:347:3
+    345|   });
+    346|
+    347|   it("returns a retryable provider failure when discovery is unavailab…
+       |   ^
+    348|     const provider = stubFetch({ discoveryStatus: 500 });
+    349|     const resolver = new OidcVerifiedIdentityResolver(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/38]⎯
+
+ FAIL  src/adapters/oidc/oidc-verified-identity-resolver.test.ts > OidcVerifiedIdentityResolver > refreshes the JWKS once for an unknown key id and then fails closed
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/adapters/oidc/oidc-verified-identity-resolver.test.ts:397:3
+    395|   });
+    396|
+    397|   it("refreshes the JWKS once for an unknown key id and then fails clo…
+       |   ^
+    398|     const { publicJwk, privateKey } = rsaKeyPair();
+    399|     const provider = stubFetch({ jwksKeys: [] });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/38]⎯
+
+
+ Test Files  36 failed | 171 passed | 14 skipped (221)
+      Tests  38 failed | 1428 passed | 36 skipped (1502)
+   Start at  22:12:48
+   Duration  99.76s (transform 622.19s, setup 0ms, import 1097.11s, tests 556.40s, environment 22ms)
+
+C:\Users\陈雨\.codex\worktrees\aci-0294-review-r2\Clinic Management System\services\integration:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @ai-clinic/integration@0.2.0 test: `vitest run`
+Exit status 1

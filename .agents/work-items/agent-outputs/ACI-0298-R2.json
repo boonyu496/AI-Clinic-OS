@@ -1,0 +1,81 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "78044787-d387-4cfd-925d-aaf1a55b4b8c",
+  "work_item_id": "ACI-0298",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "codex@host",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0298a001-2026-4298-a298-000000000002",
+  "causation_id": "351f745a-1b7c-43c2-9f14-4c71dd7c7a0d",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-02-B scribe H5 capture and lifecycle"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "evidence",
+      "uri": "repo://.agents/work-items/evidence/ACI-0298-R2-repair-delivery.md",
+      "integrity_sha256": "5c45566534c062f55f5fdc13ac9d8743e6715b626fee2b23feaffa2a80e0ea81",
+      "classification": "NO_PATIENT_DATA",
+      "note": "R2 F4 reproduction, scoped fix and actual checks"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-G102B-AUTHORIZATION",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "policy_ruling"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "ACI-0298-R2 实施者返修：按 VR-029802 F4 为 MediaRecorder 测试 mock 的未使用形参增加局部 ESLint 注释；业务逻辑未变。目标/改动源码 ESLint、H5 采音单测、typecheck 与 Prettier 通过；全仓 lint 的 38 项历史证据/快照错误单列为未关闭基线问题。等待非实施者 exact-SHA 复核。",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
+      "integrity_sha256": "64a809f467de378eafd597bc5a7293c9bee63f8797c05271118448c4fac7c05d",
+      "classification": "NO_PATIENT_DATA",
+      "note": "H5 MediaRecorder mock ESLint fix; 6/6 component tests"
+    }
+  ],
+  "integrity_sha256": "b19ecfdbe56ade65f553d85bd7d3096b264e71bd386a55124396dd5330b0424b",
+  "parent_sha": "f09a42047f42ef41e40110d977acce17fe090743",
+  "changed_paths": [
+    ".agents/work-items/ACI-0298.json",
+    ".agents/work-items/agent-outputs/ACI-0298-R2.json",
+    ".agents/work-items/evidence/ACI-0298-R2-repair-delivery.md",
+    ".agents/work-items/handoffs/ACI-0298.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/task-requests/ACI-0298-R2.json",
+    ".agents/work-items/validation-reports/ACI-0298-VR-029802.json",
+    ".agents/work-items/validation-reports/ACI-0298-VR-029802.md",
+    "apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx"
+  ]
+}

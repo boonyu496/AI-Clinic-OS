@@ -1,0 +1,17 @@
+
+C:\Users\陈雨\.codex\worktrees\aci-0294-review-r2\Clinic Management System\services\integration\src\routes\today-board.test.ts
+  626:49  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  710:37  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  733:33  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  757:33  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  778:33  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  802:33  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  834:33  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  860:33  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  882:33  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  903:33  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  919:33  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  932:48  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+✖ 12 problems (12 errors, 0 warnings)
+

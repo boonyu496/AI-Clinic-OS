@@ -1,0 +1,13 @@
+reviewer=cursor@host
+candidate=b0aaa507c51453f252c6d12fcb60c3f0fe97e688
+parent=0dd782097a38d1666792467d74adea9c8f6a63fb
+tree=7704bc69d8d8c57cd10c5601068109dd45c8d1ce
+checkout=C:\Temp\clinic-aci0287-review-b0aaa507
+diff_check=PASS
+changed_paths=20
+path_mismatch=0
+blob_sha256_mismatch=0
+schema_work_item=PASS
+schema_agent_output_r1=PASS
+schema_vr_028701=PASS
+work_items_checker=PASS

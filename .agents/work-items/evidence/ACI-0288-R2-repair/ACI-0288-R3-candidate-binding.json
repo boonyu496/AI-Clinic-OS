@@ -1,0 +1,86 @@
+{
+  "candidate": "eac8c27566005220b6ae58cfccded450763a0160",
+  "parent": "8cf8913f6bb7fa8e42b9fc6914e4d39dd7d8b121",
+  "tree": "fdc35ceea7c8cf0efd473e4d6987a3780e2b6c68",
+  "branch": "cursor/aci-0288-r3",
+  "repair_author": "cursor@host",
+  "continues": "antigravity@host uncommitted KP-02 work on codex/aci-0288-r2",
+  "review_reports_unchanged": [
+    "VR-028801",
+    "VR-028802"
+  ],
+  "changed_paths": [
+    {
+      "path": "services/integration/migrations/0064_knowledge_tcm_clinical_evidence.sql",
+      "git_blob": "d082a4a627bdcebad5a50afbecfc952275f6aab6",
+      "raw_byte_sha256": "0d7c2add3ebd5f3c530497052a0a81ac790f90737392fdcb5c9c27940d4f07d6",
+      "size": 500
+    },
+    {
+      "path": "services/integration/src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts",
+      "git_blob": "267004780894e9bdda8b33e9e290d4537055cf8a",
+      "raw_byte_sha256": "614ee1a8052bbbef6884fdf4b7230c7fb1b2dc6a1306b48f2e667bb66c50c87f",
+      "size": 33764
+    },
+    {
+      "path": "services/integration/src/adapters/medication-candidates/clinic-reviewed-drug-instructions.ts",
+      "git_blob": "c43e85942a14d48bf15b8aa85147492c63c589f9",
+      "raw_byte_sha256": "1cd262ff7f94a335b95546994eaad23a81f4eb635b56447287a95f41c7963c83",
+      "size": 4380
+    },
+    {
+      "path": "services/integration/src/adapters/medication-candidates/knowledge-based-medication-candidate-proposer.test.ts",
+      "git_blob": "42171bb4a364eb1c8b7671850046635ad8c92022",
+      "raw_byte_sha256": "0929b7b3378ce4b9b5f3cc4a54b7127740da707678aaaaf10806270c225aaae2",
+      "size": 14478
+    },
+    {
+      "path": "services/integration/src/adapters/medication-candidates/knowledge-based-medication-candidate-proposer.ts",
+      "git_blob": "1a5b8c6fe0ba4d3a93457e050b165082017a1dbc",
+      "raw_byte_sha256": "e9ce3c51c7b9bc806155342ef18daf068a45975661aa704bfe616e34a6343dd2",
+      "size": 1856
+    },
+    {
+      "path": "services/integration/src/database/knowledge-reference-catalog-repository.ts",
+      "git_blob": "2a451d996bcb8ec477f765ebf201951be16da098",
+      "raw_byte_sha256": "801065315299171cbdbd0c7176d3507a5060d6840eef5c5486842da74bbde8a8",
+      "size": 68007
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-tcm-ingestion.ts",
+      "git_blob": "313be1a9c36eb1a5da90d5b21421ddf2255210da",
+      "raw_byte_sha256": "78c4a86d88a80a3a4f99c893e1587c5f88a7590b7a00be3ad035b907ed00374f",
+      "size": 17966
+    },
+    {
+      "path": "services/integration/src/domain/medication-candidates.ts",
+      "git_blob": "604b6668434317bba8fff97eef8fc3c2ec22ee82",
+      "raw_byte_sha256": "fcdfd20a66bf7b2c6ae5f1e2ddb6dc70bcd8b356376ec4bef43736651080cbb2",
+      "size": 38034
+    },
+    {
+      "path": "services/integration/src/ports/knowledge-reference-catalog-repository.ts",
+      "git_blob": "4d10986a3fa4fe6d477a8dd9f46e25d0ff625509",
+      "raw_byte_sha256": "c2ad04fe16395603436942d4c92ab4002a3d93994e3d3f7d92805cf9454e498f",
+      "size": 5750
+    },
+    {
+      "path": "services/integration/src/ports/medication-candidate-proposer.ts",
+      "git_blob": "30fc30138957c0d3c7d1d7a8abcebf16041129e2",
+      "raw_byte_sha256": "7cfef86445d8d97f3113f89584cc7426c0d5a25a055ce5c7a0290b26e1a57c64",
+      "size": 1142
+    },
+    {
+      "path": "services/integration/src/routes/medication-candidates.test.ts",
+      "git_blob": "09ea1324edf22cd0d6afc57779afe9c7e39e79f0",
+      "raw_byte_sha256": "b1a2bda8be857808c78e7843006ed9cea04e36834a206c9bece6d792b5c3961c",
+      "size": 114431
+    },
+    {
+      "path": "services/integration/src/routes/medication-candidates.ts",
+      "git_blob": "c6a332b2c4b4c083a29076de0f11e8963f3d6d03",
+      "raw_byte_sha256": "e848b4ce3c8946dfe0c939700ec439542a779da0334306f6d0c0553d5a0fb259",
+      "size": 42955
+    }
+  ]
+}

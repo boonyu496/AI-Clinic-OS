@@ -1,0 +1,168 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-029504",
+  "work_item_id": "ACI-0295",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "Candidate c6f19e56badd7c92b21db575b9b5449fbde4dbfc; direct Parent 99f14bedb4f4b7ea5b891c7541a26f1e925f02bd",
+  "commands": [
+    "git rev-parse HEAD; git show -s --format=%P HEAD; git status --porcelain=v1 --untracked-files=all",
+    "git diff --name-only 99f14bedb4f4b7ea5b891c7541a26f1e925f02bd..HEAD; git diff --check 99f14bedb4f4b7ea5b891c7541a26f1e925f02bd..HEAD",
+    "Independent recursive repo:// SHA-256 verification over changed controlled JSON files; Node JSON self-hash verification",
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm --filter @ai-clinic/integration test -- <stop-write test paths> (Vitest ran complete Integration suite)",
+    "corepack pnpm --filter @ai-clinic/doctor-web test -- <paper continuity test paths> (Vitest ran complete Doctor Web suite)",
+    "corepack pnpm typecheck",
+    "Candidate changed-path ESLint and Prettier checks",
+    "corepack pnpm validate:agent-governance; corepack pnpm validate:work-items; corepack pnpm validate:handoffs; corepack pnpm scan:sensitive-logs",
+    "docker info; local psql availability check"
+  ],
+  "results": [
+    {
+      "command": "Exact candidate, parent, clean detached checkout, and changed-path manifest",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/agent-outputs/ACI-0295.json",
+        "integrity_sha256": "7b103564492ce73548164c177c9d3ea6122de9f97153dbee51ec384189e5439a"
+      },
+      "detail": "HEAD exactly matched c6f19e56badd7c92b21db575b9b5449fbde4dbfc; Parent matched 99f14bedb4f4b7ea5b891c7541a26f1e925f02bd; 40/40 actual paths matched the declared changed_paths; initial detached status was clean; diff --check passed."
+    },
+    {
+      "command": "Controlled root self-hashes and nested repo references",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0294-VR-029404.json",
+        "integrity_sha256": "3e42eaa2d37c7ff0f4e134c864fa61082797847ce08ad971c95563a6744ebc07"
+      },
+      "detail": "ACI-0295, task request, and AgentOutput root self-hashes matched 3/3. Across changed controlled JSON files, 25 nested repo:// references were found: 18 raw-byte hashes matched and 7 targets referenced by the newly committed ACI-0294 VR-029404 report were missing. See F0."
+    },
+    {
+      "command": "Frozen dependency install",
+      "status": "PASS",
+      "detail": "corepack pnpm install --frozen-lockfile completed with pnpm 11.16.0."
+    },
+    {
+      "command": "Integration full Vitest suite",
+      "status": "PASS",
+      "detail": "212 test files passed, 14 skipped; 1567 tests passed, 36 skipped, 0 failed. The supplied -- path separator was forwarded to Vitest, so the complete package suite ran."
+    },
+    {
+      "command": "Doctor Web full Vitest suite",
+      "status": "PASS",
+      "detail": "54 test files passed; 285 tests passed, 0 failed. The supplied -- path separator was forwarded to Vitest, so the complete package suite ran."
+    },
+    {
+      "command": "Workspace typecheck",
+      "status": "PASS",
+      "detail": "corepack pnpm typecheck completed for all applicable workspace packages with 0 errors."
+    },
+    {
+      "command": "Candidate changed-path ESLint and Prettier",
+      "status": "PASS",
+      "detail": "ESLint passed for candidate TypeScript/JavaScript paths; Prettier passed for all supported candidate changed paths. SQL migrations were excluded from Prettier."
+    },
+    {
+      "command": "Governance four-check",
+      "status": "PASS",
+      "detail": "validate:agent-governance, validate:work-items, validate:handoffs, and scan:sensitive-logs all passed."
+    },
+    {
+      "command": "Production verifier assembly and required reconciliation workflow",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://services/integration/src/server.ts",
+        "integrity_sha256": "08accae88881f90b9278cd953f9a6841ab2f72f3588566bbfee8541003f623e8"
+      },
+      "detail": "The standard server composition does not provide authoritativeReconciliationVerifier. Without it, MATCHED remains a discrepancy and resolve returns 503, preventing sign-off and release. See F1."
+    },
+    {
+      "command": "Physical PostgreSQL migration, transaction/concurrency fault injection, real Medplum/ERPNext/OIDC and browser print E2E",
+      "status": "NOT_RUN",
+      "detail": "Docker Desktop daemon was unavailable (dockerDesktopLinuxEngine pipe missing) and psql was not installed. No real platform credentials or production access were used; browser print E2E was not run."
+    }
+  ],
+  "coverage": [
+    "OPS-295-00 FAIL: exact commit and 40/40 path manifest pass; the prerequisite ACI-0294 validation report contains seven missing repository evidence files.",
+    "OPS-295-01 implementation-level PASS: all audited write routes enter the clinic-row transaction wrapper; physical PostgreSQL multi-connection serialization remains UNVERIFIED.",
+    "OPS-295-02 simulation PASS: business writes and audit use one transaction executor; physical database rollback and unknown-commit behavior remain UNVERIFIED.",
+    "OPS-295-03 negative simulation PASS: caller RESOLVED is rejected and missing verifier fails closed; this does not establish a usable official reconciliation path.",
+    "OPS-295-04 FAIL: the standard server does not assemble an authoritative verifier or controlled formal correction path; recovery cannot finish outside injected tests.",
+    "OPS-295-05 component simulation PASS; physical browser printing, keyboard/zoom and clinic E2E UNVERIFIED.",
+    "OPS-295-06 static checks PASS; physical migration and database reliability checks UNVERIFIED."
+  ],
+  "findings": [
+    {
+      "id": "F0",
+      "severity": "P0",
+      "title": "前置 ACI-0294 验证报告引用 7 个缺失证据文件",
+      "path": ".agents/work-items/validation-reports/ACI-0294-VR-029404.json",
+      "lines": [40, 48, 56, 64, 72, 80, 88],
+      "trigger": "从 Candidate exact SHA detached checkout 递归核验受控 JSON 的 repo:// 引用",
+      "impact": "前置 owner acceptance 所依赖的验证原始证据无法从 Candidate 独立恢复，审批链不自包含。",
+      "minimum_fix": "由有权主体提供七份原始证据并绑定其字节 SHA-256，或登记可独立取得的受控证据 URI；保留历史报告，必要时以正式勘误和 owner 确认重绑下游引用。",
+      "recheck": "干净 exact Candidate 中所有 25 个引用均存在且原始字节 SHA-256 匹配，相关自哈希与引用重新绑定通过。"
+    },
+    {
+      "id": "F1",
+      "severity": "P0",
+      "title": "标准服务未装配权威核验器，正式恢复对账无法完成",
+      "path": "services/integration/src/server.ts",
+      "lines": [376, 516, 517],
+      "related_paths": [
+        "services/integration/src/app.ts",
+        "services/integration/src/routes/stop-write.ts",
+        "docs/18-PAPER-CONTINUITY.md"
+      ],
+      "trigger": "使用 Candidate 标准 server.ts 启动并从 READ_ONLY 执行匹配、差异处置和释放流程",
+      "impact": "无 verifier 时 MATCHED 被降级为未决差异，处置返回 503，医生会签和停写释放无法完成；软件只具备 fail-closed 阻断，不满足工单正式对账/更正验收。",
+      "minimum_fix": "在既有 Integration 边界实现并装配覆盖五类纸单的权威只读核验与正式回执检查，并证明处方 Safety Engine/医生签署、ERP 官方价目、FEFO/库存事务和写后核对；缺能力继续 fail closed。",
+      "recheck": "标准服务装配合同覆盖 verifier 缺失与可用两条路径；合成负例不得绕过；在授权的真实测试系统上验证对应 FHIR/ERP 权威读写回执。"
+    }
+  ],
+  "unverified_items": [
+    "Physical PostgreSQL migrations 0065/0066, restart persistence, dual-connection/instance locking, audit rollback and COMMIT outcome-unknown behavior",
+    "Real Medplum/FHIR, ERPNext/Marley and OIDC verification or controlled formal writeback",
+    "Browser print, keyboard/zoom and full clinic E2E",
+    "Clinical field rehearsal, pilot and production readiness"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0295-VR-029504.md",
+      "integrity_sha256": "58f0d8a64de10b08854bf23013a3205b98f6134c61fea94e6016f406396d3044"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0294-VR-029404.json",
+      "integrity_sha256": "3e42eaa2d37c7ff0f4e134c864fa61082797847ce08ad971c95563a6744ebc07"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0294-owner-final-acceptance.json",
+      "integrity_sha256": "be36453d83af113b60a44558d1c5eba1368bec829de500cc3a22470503435b5e"
+    },
+    {
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0295.json",
+      "integrity_sha256": "7b103564492ce73548164c177c9d3ea6122de9f97153dbee51ec384189e5439a"
+    },
+    {
+      "uri": "repo://services/integration/src/server.ts",
+      "integrity_sha256": "08accae88881f90b9278cd953f9a6841ab2f72f3588566bbfee8541003f623e8"
+    },
+    {
+      "uri": "repo://services/integration/src/routes/stop-write.ts",
+      "integrity_sha256": "755300cbffdee7eb182afe6737b6dd992c678c9bb46388dc049a54fc98652188"
+    },
+    {
+      "uri": "repo://docs/18-PAPER-CONTINUITY.md",
+      "integrity_sha256": "0a6b878f847acbda44e949761b94a644569024f2bfa886bca9a5a6aa1d269b22"
+    }
+  ],
+  "integrity_sha256": "ed0e4913139d6f54aa2a5237f2d1d8fc7d7e062536982d24ab45510ce2156708"
+}

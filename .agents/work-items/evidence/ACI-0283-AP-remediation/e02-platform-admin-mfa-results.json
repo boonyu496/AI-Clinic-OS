@@ -1,0 +1,38 @@
+{
+  "setup": {
+    "statusCode": 200,
+    "enrollmentId": "303dfa37-410a-4121-a7af-9b1713cf069d",
+    "secretLength": 32
+  },
+  "invalidConfirm": {
+    "statusCode": 400
+  },
+  "validConfirm": {
+    "statusCode": 200,
+    "status": "CONFIRMED"
+  },
+  "missingMfaSession": {
+    "statusCode": 401,
+    "errorCode": "MFA_CHALLENGE_REQUIRED"
+  },
+  "invalidMfaSession": {
+    "statusCode": 401,
+    "errorCode": "MFA_CODE_INVALID"
+  },
+  "validMfaSession": {
+    "statusCode": 200,
+    "sessionId": "54b42fd4-a5c2-449d-8856-701e626d7c0a",
+    "workspaceRole": "PLATFORM_ADMIN",
+    "tenantId": "GLOBAL",
+    "clinicId": "GLOBAL",
+    "hasCookie": true
+  },
+  "sessionRevoke": {
+    "statusCode": 200,
+    "status": "REVOKED"
+  },
+  "revokedSessionCheck": {
+    "statusCode": 401,
+    "errorCode": "SESSION_REVOKED"
+  }
+}

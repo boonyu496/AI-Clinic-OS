@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-028501",
+  "work_item_id": "ACI-0285",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-27T23:55:00.000Z",
+  "authorization_source": "Direct owner instruction: 授权批准签收",
+  "recording_clerk": "antigravity@host",
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "accepted_candidate": {
+    "candidate_sha": "5d98727b875b96237a95b86544799ead36acbcc4",
+    "parent_sha": "aa2f7a0a839d372fd61b2759a1a000216a3318b9",
+    "baseline_sha": "45828169b04fa9385bdab56e090d48eff6169843",
+    "validation_report": "VR-028505",
+    "note": "Owner final acceptance granted upon non-implementer independent verification VR-028505 (PASS), verifying all 8 matrix items (CC-00 through CC-07), closing R1-F01~R1-F07 and R1-C01, passing 11 adversarial authorization probes, 36/36 model self-test, 1568 integration regression tests, and 273 doctor-web tests."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-028505",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0285-VR-028505.json",
+      "integrity_sha256": "2df152a4f9bfade7b53f971b69f48d61af7ae61ee67f57964ef257880b69aa69",
+      "conclusion": "PASS",
+      "note": "Clean detached checkout independent review. Route and Medplum adapter contracts, atomic audit transaction rollback, Option A encounter registration roles, idempotency conflict prevention, and recovery component verified."
+    }
+  ],
+  "closed_findings": [
+    {
+      "id": "R1-C01",
+      "status": "CLOSED",
+      "resolution": "Ruling JSON array formatted with single-line Prettier and hashes synchronized."
+    },
+    {
+      "id": "R1-F01",
+      "status": "CLOSED",
+      "resolution": "Matrix pointer corrected to repair-candidate-binding.json matching candidate 5d98727b."
+    },
+    {
+      "id": "R1-F02",
+      "status": "CLOSED",
+      "resolution": "verify-clin-core-e2e.mjs classified as MODEL_SELF_TEST_ONLY; real contract verified in clin-core-chain.test.ts."
+    },
+    {
+      "id": "R1-F03",
+      "status": "CLOSED",
+      "resolution": "Receipt/binding and audit written in single transaction; audit failure fail-closed with 503."
+    },
+    {
+      "id": "R1-F04",
+      "status": "CLOSED",
+      "resolution": "Single scope tag validation on patient search responses; cross-tenant/cross-clinic fail-closed."
+    },
+    {
+      "id": "R1-F05",
+      "status": "CLOSED",
+      "resolution": "Idempotency key bound to patient/scope; changing patient returns 409 IDEMPOTENCY_CONFLICT."
+    },
+    {
+      "id": "R1-F06",
+      "status": "CLOSED",
+      "resolution": "Outcome-unknown returns ENCOUNTER_START_OUTCOME_UNKNOWN; client retains key and uses read-only reconcile."
+    },
+    {
+      "id": "R1-F07",
+      "status": "CLOSED",
+      "resolution": "Owner Option A policy ruling formally adopted; DOCTOR/NURSE/CLINIC_ADMIN registration allowed, clinical actions remain DOCTOR+PHYSICIAN exclusive."
+    }
+  ],
+  "merge_decision": {
+    "decision": "MERGE_AUTHORIZED",
+    "authorized": true,
+    "executed": true,
+    "merge_scope": "Accept ACI-0285 G1-02-C CLIN-CORE-01 Medplum synthetic patient creation, duplicate disambiguation, Quick Visit and Encounter start/recovery; advance G1 queue.",
+    "post_merge_gate": "GO_LIVE_WITHHELD and GL-OBS-5DAY remain in effect. No public exposure, no real patient pilot."
+  },
+  "not_accepted": [
+    "Public production traffic or DNS resolution",
+    "Real patient data or production clinical operation",
+    "PRODUCTION-READY status",
+    "Opening public ports 80/443 or removing firewall restrictions",
+    "Push to remote repository or public image registry",
+    "Lifting GO_LIVE_WITHHELD or deleting GL-OBS-5DAY before G1-G3 completion",
+    "Starting real patient pilot before G3 rehearsal"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0285-VR-028505.json",
+      "integrity_sha256": "2df152a4f9bfade7b53f971b69f48d61af7ae61ee67f57964ef257880b69aa69"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0285-VR-028504/repair-candidate-binding.json",
+      "integrity_sha256": "e0fe8515aa58ec95f07b520fb0c844b586256b9e083be6f709865713e22e62ab"
+    }
+  ],
+  "integrity_sha256": "31b2005b086be36b203b73e51d335c11c395062ad3f085a6799a288006e1585b"
+}

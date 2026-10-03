@@ -1,0 +1,112 @@
+{
+  "classification": "NO_PATIENT_DATA",
+  "mode": "BYTE_FROZEN_PREFLIGHT",
+  "cwd": "C:/Temp/aci0283-review-20260927/snapshot",
+  "initialAttempts": [
+    {
+      "cmd": "corepack pnpm test:platform-admin-custody",
+      "chunk_id": "9f2dc0",
+      "wall_time_seconds": 1.2267765,
+      "exit_code": 1,
+      "original_token_count": 402,
+      "output": "Scope: all 5 workspace projects\n[ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY] Aborted removal of modules directory due to no TTY\n\nIf you are running pnpm in CI, set the CI environment variable to \"true\", or set \"confirmModulesPurge\" to \"false\".\n[ERROR] Command failed with exit code 1: pnpm install\n\npnpm: Command failed with exit code 1: pnpm install\n    at getFinalError (file:///C:/Users/%E9%99%88%E9%9B%A8/AppData/Local/node/corepack/v1/pnpm/11.16.0/dist/pnpm.mjs:88120:14)\n    at makeError (file:///C:/Users/%E9%99%88%E9%9B%A8/AppData/Local/node/corepack/v1/pnpm/11.16.0/dist/pnpm.mjs:90427:21)\n    at getSyncResult (file:///C:/Users/%E9%99%88%E9%9B%A8/AppData/Local/node/corepack/v1/pnpm/11.16.0/dist/pnpm.mjs:92271:10)\n    at spawnSubprocessSync (file:///C:/Users/%E9%99%88%E9%9B%A8/AppData/Local/node/corepack/v1/pnpm/11.16.0/dist/pnpm.mjs:92231:14)\n    at execaCoreSync (file:///C:/Users/%E9%99%88%E9%9B%A8/AppData/Local/node/corepack/v1/pnpm/11.16.0/dist/pnpm.mjs:92161:23)\n    at callBoundExeca (file:///C:/Users/%E9%99%88%E9%9B%A8/AppData/Local/node/corepack/v1/pnpm/11.16.0/dist/pnpm.mjs:94689:23)\n    at boundExeca (file:///C:/Users/%E9%99%88%E9%9B%A8/AppData/Local/node/corepack/v1/pnpm/11.16.0/dist/pnpm.mjs:94666:49)\n    at sync2 (file:///C:/Users/%E9%99%88%E9%9B%A8/AppData/Local/node/corepack/v1/pnpm/11.16.0/dist/pnpm.mjs:94821:14)\n    at runPnpmCli (file:///C:/Users/%E9%99%88%E9%9B%A8/AppData/Local/node/corepack/v1/pnpm/11.16.0/dist/pnpm.mjs:249399:5)\n    at runDepsStatusCheck (file:///C:/Users/%E9%99%88%E9%9B%A8/AppData/Local/node/corepack/v1/pnpm/11.16.0/dist/pnpm.mjs:251163:7)\n"
+    },
+    {
+      "cmd": "corepack pnpm --filter @ai-clinic/integration test src/routes/platform-admin.test.ts src/routes/staff-identity.test.ts src/domain/provider-credential-policy.test.ts src/adapters/construction/identity-domain-principal-resolver.test.ts src/adapters/oidc/oidc-verified-identity-resolver.test.ts",
+      "chunk_id": "3a83c0",
+      "wall_time_seconds": 1.3695531,
+      "exit_code": 1,
+      "original_token_count": 402,
+      "output": "Scope: all 5 workspace projects\n[ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY] Aborted removal of modules directory due to no TTY\n\nIf you are running pnpm in CI, set the CI environment variable to \"true\", or set \"confirmModulesPurge\" to \"false\".\n[ERROR] Command failed with exit code 1: pnpm install\n\npnpm: Command failed with exit code 1: pnpm install\n    at getFinalError (file:///C:/Users/%E9%99%88%E9%9B%A8/AppData/Local/node/corepack/v1/pnpm/11.16.0/dist/pnpm.mjs:88120:14)\n    at makeError (file:///C:/Users/%E9%99%88%E9%9B%A8/AppData/Local/node/corepack/v1/pnpm/11.16.0/dist/pnpm.mjs:90427:21)\n    at getSyncResult (file:///C:/Users/%E9%99%88%E9%9B%A8/AppData/Local/node/corepack/v1/pnpm/11.16.0/dist/pnpm.mjs:92271:10)\n    at spawnSubprocessSync (file:///C:/Users/%E9%99%88%E9%9B%A8/AppData/Local/node/corepack/v1/pnpm/11.16.0/dist/pnpm.mjs:92231:14)\n    at execaCoreSync (file:///C:/Users/%E9%99%88%E9%9B%A8/AppData/Local/node/corepack/v1/pnpm/11.16.0/dist/pnpm.mjs:92161:23)\n    at callBoundExeca (file:///C:/Users/%E9%99%88%E9%9B%A8/AppData/Local/node/corepack/v1/pnpm/11.16.0/dist/pnpm.mjs:94689:23)\n    at boundExeca (file:///C:/Users/%E9%99%88%E9%9B%A8/AppData/Local/node/corepack/v1/pnpm/11.16.0/dist/pnpm.mjs:94666:49)\n    at sync2 (file:///C:/Users/%E9%99%88%E9%9B%A8/AppData/Local/node/corepack/v1/pnpm/11.16.0/dist/pnpm.mjs:94821:14)\n    at runPnpmCli (file:///C:/Users/%E9%99%88%E9%9B%A8/AppData/Local/node/corepack/v1/pnpm/11.16.0/dist/pnpm.mjs:249399:5)\n    at runDepsStatusCheck (file:///C:/Users/%E9%99%88%E9%9B%A8/AppData/Local/node/corepack/v1/pnpm/11.16.0/dist/pnpm.mjs:251163:7)\n"
+    },
+    {
+      "cmd": "node .agents/scripts/check-work-items.mjs",
+      "chunk_id": "82ebfe",
+      "wall_time_seconds": 0.5544787,
+      "exit_code": 0,
+      "original_token_count": 23,
+      "output": "CONSTRUCTION_WORK_ITEMS=PASS\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DISABLED\n"
+    },
+    {
+      "cmd": "node .agents/scripts/check-governance.mjs",
+      "chunk_id": "ae655c",
+      "wall_time_seconds": 0.4162945,
+      "exit_code": 0,
+      "original_token_count": 29,
+      "output": "AGENT_GOVERNANCE_CONSTRUCTION=PASS\nagents=13\nschemas=5\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DEFERRED\n"
+    },
+    {
+      "cmd": "node .agents/scripts/check-handoffs.mjs",
+      "chunk_id": "1801dc",
+      "wall_time_seconds": 0.6424408,
+      "exit_code": 0,
+      "original_token_count": 9,
+      "output": "HANDOFF_CONTINUITY=PASS\ntasks=156\n"
+    },
+    {
+      "cmd": "node .agents/scripts/check-sensitive-logs.mjs",
+      "chunk_id": "b86772",
+      "wall_time_seconds": 0.8611788,
+      "exit_code": 0,
+      "original_token_count": 6,
+      "output": "SENSITIVE_LOG_SCAN=PASS\n"
+    }
+  ],
+  "checks": [
+    {
+      "command": "corepack pnpm --config.verifyDepsBeforeRun=false test:platform-admin-custody",
+      "exit_code": 0,
+      "tests": 17,
+      "passed": 17,
+      "note": "Observed terminal result; self-contained helpers, no real external integration."
+    },
+    {
+      "command": "corepack pnpm --config.verifyDepsBeforeRun=false --filter @ai-clinic/integration test src/routes/platform-admin.test.ts src/routes/staff-identity.test.ts src/adapters/construction/identity-domain-principal-resolver.test.ts src/adapters/oidc/oidc-verified-identity-resolver.test.ts",
+      "exit_code": 0,
+      "files": 4,
+      "tests": 57,
+      "passed": 57,
+      "durationSeconds": 1.99
+    },
+    {
+      "command": "corepack pnpm --config.verifyDepsBeforeRun=false --filter @ai-clinic/integration test src/domain/scribe-runtime-policy.test.ts src/domain/identity-domain.test.ts src/domain/staff-identity-lifecycle.test.ts src/domain/platform-clinic-lifecycle.test.ts src/adapters/construction/production-principal-resolver-construction.test.ts src/adapters/construction/staff-identity-policy-principal-resolver.test.ts",
+      "chunk_id": "9e2700",
+      "wall_time_seconds": 0.7672673,
+      "exit_code": 0,
+      "original_token_count": 148,
+      "output": "$ vitest run \"src/domain/scribe-runtime-policy.test.ts\" \"src/domain/identity-domain.test.ts\" \"src/domain/staff-identity-lifecycle.test.ts\" \"src/domain/platform-clinic-lifecycle.test.ts\" \"src/adapters/construction/production-principal-resolver-construction.test.ts\" \"src/adapters/construction/staff-identity-policy-principal-resolver.test.ts\"\n\n RUN  v4.1.10 C:/Temp/aci0283-review-20260927/snapshot/services/integration\n\n\n Test Files  6 passed (6)\n      Tests  38 passed (38)\n   Start at  12:31:31\n   Duration  465ms (transform 372ms, setup 0ms, import 639ms, tests 57ms, environment 0ms)\n\n"
+    },
+    {
+      "command": "corepack pnpm --config.verifyDepsBeforeRun=false --filter @ai-clinic/integration typecheck",
+      "chunk_id": "f25814",
+      "wall_time_seconds": 5.2725392,
+      "exit_code": 0,
+      "original_token_count": 4,
+      "output": "$ tsc --noEmit\n"
+    },
+    {
+      "command": "corepack pnpm --config.verifyDepsBeforeRun=false exec eslint infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs",
+      "chunk_id": "7b429b",
+      "wall_time_seconds": 10.0060422,
+      "session_id": 61957,
+      "original_token_count": 0,
+      "output": "",
+      "exit_code": 0,
+      "note": "Session 61957 completed with exit 0; output empty."
+    },
+    {
+      "command": "corepack pnpm --config.verifyDepsBeforeRun=false exec prettier --check package.json infra/docker/production/staff-identity-plan.md infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs .agents/work-items/ACI-0283.json .agents/work-items/agent-outputs/ACI-0283.json .agents/work-items/task-requests/ACI-0283.json",
+      "chunk_id": "342c60",
+      "wall_time_seconds": 1.1774913,
+      "exit_code": 1,
+      "original_token_count": 58,
+      "output": "Checking formatting...\n[warn] infra/docker/production/staff-identity-plan.md\n[warn] infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs\n[warn] Code style issues found in 2 files. Run Prettier with --write to fix.\n"
+    },
+    {
+      "command": "git diff --check -- package.json infra/docker/production/staff-identity-plan.md",
+      "exit_code": 0,
+      "cwd": "D:/chengxu/Clinic Management System",
+      "note": "Tracked diff only; no candidate commit."
+    }
+  ]
+}

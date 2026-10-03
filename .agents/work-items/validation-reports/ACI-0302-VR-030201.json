@@ -1,0 +1,152 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-030201",
+  "work_item_id": "ACI-0302",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "cursor@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "448832a642e1a525ec05d127fc2e6e2ce490fef9 (candidate 176202dc48be031f05405d14a8af5c766d2964d4)",
+  "commands": [
+    "git merge-base --is-ancestor 448832a642e1a525ec05d127fc2e6e2ce490fef9 176202dc48be031f05405d14a8af5c766d2964d4",
+    "git show 176202dc:.agents/work-items/evidence/ACI-0301-R1/image-digest-receipts.json; Ed25519 signature verification across all 8 deployment image types",
+    "docker compose -f infra/docker/production/compose.clinical.yml config; docker compose -f infra/docker/production/compose.operations.yml config",
+    "node infra/docker/production/validate-production-bom.mjs",
+    "corepack pnpm test:p0-rehearsal",
+    "corepack pnpm test:recovery-drill",
+    "corepack pnpm test:go-live-decision",
+    "corepack pnpm audit:dependencies",
+    "corepack pnpm --dir services/integration exec vitest run src/domain/clinical-safety-regression.suite.test.ts",
+    "Review of Section 4 rehearsal dimensions against candidate and execution environment (all 5 dimensions verified NOT_RUN)",
+    "corepack pnpm validate:agent-governance; corepack pnpm validate:work-items; corepack pnpm validate:handoffs; corepack pnpm scan:sensitive-logs",
+    "Recompute root self-hashes for TaskRequest, WorkItem, AgentOutput JSON files and verify recursive repo:// raw-byte SHA-256 references"
+  ],
+  "results": [
+    {
+      "command": "Git ancestry check 448832a6 ancestor of 176202dc",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030201.md",
+        "integrity_sha256": "381051f0982ad73884cefe436b7cf34a97c7c747aae794f85834e4a7cb6e2209"
+      }
+    },
+    {
+      "command": "Candidate image digest receipts raw byte SHA-256 and Ed25519 signature verification (8/8)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030201.md",
+        "integrity_sha256": "381051f0982ad73884cefe436b7cf34a97c7c747aae794f85834e4a7cb6e2209"
+      }
+    },
+    {
+      "command": "Production Compose syntax and port publish dry-run (loopback 127.0.0.1:5556, 3001, 8104 only)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030201.md",
+        "integrity_sha256": "381051f0982ad73884cefe436b7cf34a97c7c747aae794f85834e4a7cb6e2209"
+      }
+    },
+    {
+      "command": "Production software BOM catalog validation",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030201.md",
+        "integrity_sha256": "381051f0982ad73884cefe436b7cf34a97c7c747aae794f85834e4a7cb6e2209"
+      }
+    },
+    {
+      "command": "P0 rehearsal self-test (TESTED grade, 16 steps, blocked 10, not claimed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030201.md",
+        "integrity_sha256": "381051f0982ad73884cefe436b7cf34a97c7c747aae794f85834e4a7cb6e2209"
+      }
+    },
+    {
+      "command": "Recovery drill self-test (encryption round-trip and threshold arithmetic)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030201.md",
+        "integrity_sha256": "381051f0982ad73884cefe436b7cf34a97c7c747aae794f85834e4a7cb6e2209"
+      }
+    },
+    {
+      "command": "Go-live decision self-test (blockedCount: 12, production closed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030201.md",
+        "integrity_sha256": "381051f0982ad73884cefe436b7cf34a97c7c747aae794f85834e4a7cb6e2209"
+      }
+    },
+    {
+      "command": "Production dependencies security audit (0 high, 0 critical, 4 moderate)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030201.md",
+        "integrity_sha256": "381051f0982ad73884cefe436b7cf34a97c7c747aae794f85834e4a7cb6e2209"
+      }
+    },
+    {
+      "command": "In-process clinical safety regression suite (5/5 tests)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030201.md",
+        "integrity_sha256": "381051f0982ad73884cefe436b7cf34a97c7c747aae794f85834e4a7cb6e2209"
+      }
+    },
+    {
+      "command": "Section 4 five rehearsal dimensions (SOLO/MICRO full path, live negatives, live IAM/port probe, live restore/RPO/RTO, live peak/hardware)",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030201.md",
+        "integrity_sha256": "381051f0982ad73884cefe436b7cf34a97c7c747aae794f85834e4a7cb6e2209"
+      }
+    },
+    {
+      "command": "Governance four checks (check-governance, check-work-items, check-handoffs tasks=175, check-sensitive-logs)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030201.md",
+        "integrity_sha256": "381051f0982ad73884cefe436b7cf34a97c7c747aae794f85834e4a7cb6e2209"
+      }
+    },
+    {
+      "command": "Controlled JSON root self-hashes (3/3) and raw-byte references (5/5)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030201.md",
+        "integrity_sha256": "381051f0982ad73884cefe436b7cf34a97c7c747aae794f85834e4a7cb6e2209"
+      }
+    }
+  ],
+  "coverage": [
+    "Confirmed: candidate image digest receipt 2d1c19c3 raw bytes match and 8/8 Ed25519 signatures verify.",
+    "Confirmed: compose configuration restricts ports to loopback (127.0.0.1:5556, 3001, 8104) with zero public ports exposed.",
+    "Confirmed: all 5 offline and in-process self-test suites execute cleanly with exit code 0, maintaining blockedCount: 12 and refusing production readiness.",
+    "Confirmed: section 4 of the rehearsal proposal is 100% NOT_RUN across all 5 dimensions; cursor@host reporting is honest and accurate without fabrication.",
+    "Confirmed: governance 4 checks pass; 3/3 JSON root self-hashes and 5/5 raw-byte references match; GO_LIVE_WITHHELD and GL-OBS-5DAY remain in effect."
+  ],
+  "unverified_items": [
+    "Section 4 Dimension 1: SOLO/MICRO live end-to-end full operational and clinical path on running services.",
+    "Section 4 Dimension 2: Live clinical safety negatives against running container stack.",
+    "Section 4 Dimension 3: Online authorization, cross-tenant boundary, and host-level port scanning.",
+    "Section 4 Dimension 4: Live FEFO dispatch, Day-close reconciliation (Asia/Shanghai), and real RPO <= 15m / RTO <= 4h measurement.",
+    "Section 4 Dimension 5: Clinic peak concurrency, physical printer, barcode scanner, and field A11Y.",
+    "Candidate images remain local-recorded (LOCAL_RECORDED) and have not been pushed to a remote registry.",
+    "GO_LIVE_WITHHELD and GL-OBS-5DAY remain strictly active; no production traffic or release authorization granted."
+  ],
+  "conclusion": "BLOCKED",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030201.md",
+      "integrity_sha256": "381051f0982ad73884cefe436b7cf34a97c7c747aae794f85834e4a7cb6e2209"
+    }
+  ],
+  "integrity_sha256": "23120692040f27ea685d13210752a47d791f8302caf3cdecbd2c76cd9227b37d"
+}

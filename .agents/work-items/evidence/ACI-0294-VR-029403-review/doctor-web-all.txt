@@ -1,0 +1,2394 @@
+$ vitest run
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/apps/doctor-web
+
+ ❯ src/workspace/PlatformAdminWorkspaceView.test.tsx (1 test | 1 failed) 6277ms
+     × auto-selects the first clinic for the secrets page 6250ms
+ ❯ src/App.session-restore.test.tsx (2 tests | 1 failed) 8745ms
+     × restores a single today-board Encounter without creating another 6737ms
+ ❯ src/workspace/NurseVitalsPanel.test.tsx (1 test | 1 failed) 7070ms
+     × records a temperature through the existing encounter vital-signs contract 7017ms
+ ❯ src/useFocusTrap.test.tsx (4 tests | 1 failed) 7902ms
+     × automatically moves focus into the modal upon opening 5338ms
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/apps/doctor-web/src/workspace/NurseWorkspaceView.test.tsx.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/apps/doctor-web/src/workspace/ui-helpers.test.ts.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/apps/doctor-web/src/pages/QuickVisit.test.tsx.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/apps/doctor-web/src/workspace/VisitSafetyCheckPanel.test.tsx.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/apps/doctor-web/src/workspace/PlatformAdminWorkspaceView.test.tsx.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/apps/doctor-web/src/App.session-restore.test.tsx.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/apps/doctor-web/src/workspace/VisiblePrescriptionDraftTable.test.tsx.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/apps/doctor-web/src/workspace/visit-v4-status.test.ts.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/apps/doctor-web/src/display/FontScaleControl.test.tsx.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/apps/doctor-web/src/a11y-layout.test.tsx.
+[vitest-pool]: Timeout terminating forks worker for test files C:/Users/陈雨/.codex/worktrees/aci-0294-review-r2/Clinic Management System/apps/doctor-web/src/workspace/NurseVitalsPanel.test.tsx.
+ ❯ src/AppPrescriptionPanel.test.tsx (27 tests | 3 failed) 46640ms
+     × keeps save as a draft write and only signs after the explicit button 2404ms
+     × clears treatment fields when the selected catalog item changes 3493ms
+     × fills catalog units without copying strength into the patient dose 3627ms
+ ❯ src/App.test.tsx (37 tests | 3 failed) 45172ms
+     × shows readiness only after the clinical platform probe succeeds 7145ms
+     × requires a human click before starting an existing patient encounter 8412ms
+     × renders the confirmed workspace safety information, scoped history, and only supported task states 6302ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.session-restore.test.tsx > App in-progress encounter restore > restores a single today-board Encounter without creating another
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/App.session-restore.test.tsx:194:3
+    192|
+    193| describe("App in-progress encounter restore", () => {
+    194|   it("restores a single today-board Encounter without creating another…
+       |   ^
+    195|     const fetchMock = restoreFetch(["enc-1"]);
+    196|     vi.stubGlobal("fetch", fetchMock);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  src/App.test.tsx > Doctor Web patient slice > shows readiness only after the clinical platform probe succeeds
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/App.test.tsx:314:3
+    312|
+    313| describe("Doctor Web patient slice", () => {
+    314|   it("shows readiness only after the clinical platform probe succeeds"…
+       |   ^
+    315|     vi.stubGlobal(
+    316|       "fetch",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  src/App.test.tsx > Doctor Web patient slice > requires a human click before starting an existing patient encounter
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/App.test.tsx:366:3
+    364|   });
+    365|
+    366|   it("requires a human click before starting an existing patient encou…
+       |   ^
+    367|     const fetchMock = vi
+    368|       .fn()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  src/App.test.tsx > Doctor Web patient slice > renders the confirmed workspace safety information, scoped history, and only supported task states
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/App.test.tsx:632:3
+    630|   });
+    631|
+    632|   it("renders the confirmed workspace safety information, scoped histo…
+       |   ^
+    633|     const fetchMock = workspaceAndNoteFetch({
+    634|       patient: {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > keeps save as a draft write and only signs after the explicit button
+TestingLibraryElementError: Unable to find role="option" and name `/阿莫西林胶囊/`
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-labelledby="prescription-title"
+      class="prescription-panel"
+    >
+      <header>
+        <h2
+          id="prescription-title"
+        >
+          处方
+        </h2>
+        <span
+          class="clinic-status clinic-status--neutral"
+        >
+          处方草稿（非正式处方）
+        </span>
+      </header>
+      <p>
+        保存不会签方。只有「
+        签署正式处方
+        」会生成正式处方。护士或 AI 不能签署。
+      </p>
+      <section
+        aria-label="常用药与历史复用"
+        class="prescription-reuse"
+        id="visit-prescription-reuse"
+      >
+        <p>
+          常用药只填药品身份。历史复制生成待审核草稿。受控诊所模板尚未启用，不会自动配治疗套餐。
+        </p>
+        <p>
+          当前患者没有可复用的已签署药品。请从目录检索。
+        </p>
+        <p
+          role="note"
+        >
+          受控诊所处方模板尚未发布。不能把历史处方当作跨患者共享治疗方案，也不能因病名自动配药。
+        </p>
+      </section>
+      <div
+        class="drug-search"
+        id="visit-drug-search"
+      >
+        <label
+          class="drug-search__field"
+        >
+          检索本诊所药品目录
+          <input
+            aria-autocomplete="list"
+            aria-controls="_r_2_"
+            aria-expanded="false"
+            autocomplete="off"
+            placeholder="中文名、拼音或商品名，例如：阿莫西林"
+            role="combobox"
+            type="search"
+            value="阿莫西林"
+          />
+        </label>
+      </div>
+      <p>
+        请从本诊所目录选择药品。不能手填英文内部编码。
+      </p>
+      <div
+        class="prescription-usage-card"
+      >
+        <label>
+          单次剂量
+          <input
+            inputmode="decimal"
+            value=""
+          />
+        </label>
+        <label>
+          剂量单位
+          <select>
+            <option
+              value=""
+            >
+              请选择
+            </option>
+            <option
+              value="mg"
+            >
+              毫克
+            </option>
+            <option
+              value="mcg"
+            >
+              微克
+            </option>
+            <option
+              value="g"
+            >
+              克
+            </option>
+            <option
+              value="mL"
+            >
+              毫升
+            </option>
+            <option
+              value="IU"
+            >
+              国际单位
+            </option>
+            <option
+              value="unit"
+            >
+              单位
+            </option>
+          </select>
+        </label>
+        <label>
+          给药途径
+          <select>
+            <option
+              value=""
+            >
+              请选择
+            </option>
+            <option
+              value="oral"
+            >
+              口服
+            </option>
+            <option
+              value="iv"
+            >
+              静脉注射
+            </option>
+            <option
+              value="im"
+            >
+              肌肉注射
+            </option>
+            <option
+              value="sc"
+            >
+              皮下注射
+            </option>
+            <option
+              value="topical"
+            >
+              外用
+            </option>
+            <option
+              value="inhale"
+            >
+              吸入
+            </option>
+            <option
+              value="rectal"
+            >
+              直肠给药
+            </option>
+          </select>
+        </label>
+        <label>
+          频次
+          <select>
+            <option
+              value=""
+            >
+              请选择
+            </option>
+            <option
+              value="once"
+            >
+              一次
+            </option>
+            <option
+              value="bid"
+            >
+              每日两次
+            </option>
+            <option
+              value="tid"
+            >
+              每日三次
+            </option>
+            <option
+              value="qid"
+            >
+              每日四次
+            </option>
+            <option
+              value="qhs"
+            >
+              每晚一次
+            </option>
+            <option
+              value="prn"
+            >
+              必要时
+            </option>
+            <option
+              value="q8h"
+            >
+              每8小时一次
+            </option>
+          </select>
+        </label>
+        <label>
+          疗程（日）
+          <input
+            inputmode="decimal"
+            value=""
+          />
+        </label>
+        <label>
+          总量
+          <input
+            inputmode="decimal"
+            value=""
+          />
+        </label>
+        <label>
+          发药单位
+          <select>
+            <option
+              value=""
+            >
+              请选择
+            </option>
+            <option
+              value="tablet"
+            >
+              片
+            </option>
+            <option
+              value="capsule"
+            >
+              胶囊
+            </option>
+            <option
+              value="drop"
+            >
+              滴
+            </option>
+            <option
+              value="puff"
+            >
+              喷
+            </option>
+            <option
+              value="mL"
+            >
+              毫升
+            </option>
+            <option
+              value="patch"
+            >
+              贴
+            </option>
+            <option
+              value="unit"
+            >
+              单位
+            </option>
+          </select>
+        </label>
+      </div>
+      <section
+        aria-labelledby="prescription-safety-title"
+        class="prescription-safety"
+        role="status"
+      >
+        <div
+          class="prescription-safety__summary"
+        >
+          <span
+            class="clinic-status clinic-status--warning"
+          >
+            安全检查
+          </span>
+          <p
+            id="prescription-safety-title"
+          >
+            尚未检查当前处方
+          </p>
+        </div>
+        <details
+          class="prescription-safety__details"
+        >
+          <summary>
+            安全检查事实快照
+          </summary>
+          <p>
+            年龄、过敏、妊娠/哺乳、肝肾功能、诊断、当前用药和红旗均来自服务端临床事实，不能在处方页临时勾选。空过敏史不是无已知过敏。
+          </p>
+          <p>
+            运行安全检查后显示当时使用的事实快照。
+          </p>
+        </details>
+      </section>
+      <div
+        class="prescription-panel__actions"
+      >
+        <button
+          class="clinic-button clinic-button--secondary"
+          disabled=""
+          type="button"
+        >
+          保存并检查
+        </button>
+        <button
+          class="clinic-button clinic-button--quiet"
+          disabled=""
+          type="button"
+        >
+          保存处方草稿
+        </button>
+        <button
+          class="clinic-button clinic-button--secondary"
+          disabled=""
+          type="button"
+        >
+          运行安全检查
+        </button>
+        <button
+          class="clinic-button clinic-button--secondary"
+          disabled=""
+          type="button"
+        >
+          审阅并签署
+        </button>
+        <button
+          class="clinic-button clinic-button--quiet"
+          disabled=""
+          type="button"
+        >
+          拒绝签署
+        </button>
+        <button
+          class="clinic-button clinic-button--secondary"
+          disabled=""
+          type="button"
+        >
+          打印正式处方
+        </button>
+      </div>
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-labelledby="prescription-title"
+      class="prescription-panel"
+    >
+      <header>
+        <h2
+          id="prescription-title"
+        >
+          处方
+        </h2>
+        <span
+          class="clinic-status clinic-status--neutral"
+        >
+          处方草稿（非正式处方）
+        </span>
+      </header>
+      <p>
+        保存不会签方。只有「
+        签署正式处方
+        」会生成正式处方。护士或 AI 不能签署。
+      </p>
+      <section
+        aria-label="常用药与历史复用"
+        class="prescription-reuse"
+        id="visit-prescription-reuse"
+      >
+        <p>
+          常用药只填药品身份。历史复制生成待审核草稿。受控诊所模板尚未启用，不会自动配治疗套餐。
+        </p>
+        <p>
+          当前患者没有可复用的已签署药品。请从目录检索。
+        </p>
+        <p
+          role="note"
+        >
+          受控诊所处方模板尚未发布。不能把历史处方当作跨患者共享治疗方案，也不能因病名自动配药。
+        </p>
+      </section>
+      <div
+        class="drug-search"
+        id="visit-drug-search"
+      >
+        <label
+          class="drug-search__field"
+        >
+          检索本诊所药品目录
+          <input
+            aria-autocomplete="list"
+            aria-controls="_r_2_"
+            aria-expanded="false"
+            autocomplete="off"
+            placeholder="中文名、拼音或商品名，例如：阿莫西林"
+            role="combobox"
+            type="search"
+            value="阿莫西林"
+          />
+        </label>
+      </div>
+      <p>
+        请从本诊所目录选择药品。不能手填英文内部编码。
+      </p>
+      <div
+        class="prescription-usage-card"
+      >
+        <label>
+          单次剂量
+          <input
+            inputmode="decimal"
+            value=""
+          />
+        </label>
+        <label>
+          剂量单位
+          <select>
+            <option
+              value=""
+            >
+              请选择
+            </option>
+            <option
+              value="mg"
+            >
+              毫克
+            </option>
+            <option
+              value="mcg"
+            >
+              微克
+            </option>
+            <option
+              value="g"
+            >
+              克
+            </option>
+            <option
+              value="mL"
+            >
+              毫升
+            </option>
+            <option
+              value="IU"
+            >
+              国际单位
+            </option>
+            <option
+              value="unit"
+            >
+              单位
+            </option>
+          </select>
+        </label>
+        <label>
+          给药途径
+          <select>
+            <option
+              value=""
+            >
+              请选择
+            </option>
+            <option
+              value="oral"
+            >
+              口服
+            </option>
+            <option
+              value="iv"
+            >
+              静脉注射
+            </option>
+            <option
+              value="im"
+            >
+              肌肉注射
+            </option>
+            <option
+              value="sc"
+            >
+              皮下注射
+            </option>
+            <option
+              value="topical"
+            >
+              外用
+            </option>
+            <option
+              value="inhale"
+            >
+              吸入
+            </option>
+            <option
+              value="rectal"
+            >
+              直肠给药
+            </option>
+          </select>
+        </label>
+        <label>
+          频次
+          <select>
+            <option
+              value=""
+            >
+              请选择
+            </option>
+            <option
+              value="once"
+            >
+              一次
+            </option>
+            <option
+              value="bid"
+            >
+              每日两次
+            </option>
+            <option
+              value="tid"
+            >
+              每日三次
+            </option>
+            <option
+              value="qid"
+            >
+              每日四次
+            </option>
+            <option
+              value="qhs"
+            >
+              每晚一次
+            </option>
+            <option
+              value="prn"
+            >
+              必要时
+            </option>
+            <option
+              value="q8h"
+            >
+              每8小时一次
+            </option>
+          </select>
+        </label>
+        <label>
+          疗程（日）
+          <input
+            inputmode="decimal"
+            value=""
+          />
+        </label>
+        <label>
+          总量
+          <input
+            inputmode="decimal"
+            value=""
+          />
+        </label>
+        <label>
+          发药单位
+          <select>
+            <option
+              value=""
+            >
+              请选择
+            </option>
+            <option
+              value="tablet"
+            >
+              片
+            </option>
+            <option
+              value="capsule"
+            >
+              胶囊
+            </option>
+            <option
+              value="drop"
+            >
+              滴
+            </option>
+            <option
+              value="puff"
+            >
+              喷
+            </option>
+            <option
+              value="mL"
+            >
+              毫升
+            </option>
+            <option
+              value="patch"
+            >
+              贴
+            </option>
+            <option
+              value="unit"
+            >
+              单位
+            </option>
+          </select>
+        </label>
+      </div>
+      <section
+        aria-labelledby="prescription-safety-title"
+        class="prescription-safety"
+        role="status"
+      >
+        <div
+          class="prescription-safety__summary"
+        >
+          <span
+            class="clinic-status clinic-status--warning"
+          >
+            安全检查
+          </span>
+          <p
+            id="prescription-safety-title"
+          >
+            尚未检查当前处方
+          </p>
+        </div>
+        <details
+          class="prescription-safety__details"
+        >
+          <summary>
+            安全检查事实快照
+          </summary>
+          <p>
+            年龄、过敏、妊娠/哺乳、肝肾功能、诊断、当前用药和红旗均来自服务端临床事实，不能在处方页临时勾选。空过敏史不是无已知过敏。
+          </p>
+          <p>
+            运行安全检查后显示当时使用的事实快照。
+          </p>
+        </details>
+      </section>
+      <div
+        class="prescription-panel__actions"
+      >
+        <button
+          class="clinic-button clinic-button--secondary"
+          disabled=""
+          type="button"
+        >
+          保存并检查
+        </button>
+        <button
+          class="clinic-button clinic-button--quiet"
+          disabled=""
+          type="button"
+        >
+          保存处方草稿
+        </button>
+        <button
+          class="clinic-button clinic-button--secondary"
+          disabled=""
+          type="button"
+        >
+          运行安全检查
+        </button>
+        <button
+          class="clinic-button clinic-button--secondary"
+          disabled=""
+          type="button"
+        >
+          审阅并签署
+        </button>
+        <button
+          class="clinic-button clinic-button--quiet"
+          disabled=""
+          type="button"
+        >
+          拒绝签署
+        </button>
+        <button
+          class="clinic-button clinic-button--secondary"
+          disabled=""
+          type="button"
+        >
+          打印正式处方
+        </button>
+      </div>
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/AppPrescriptionPanel.test.tsx:302:20
+    300|     });
+    301|     fireEvent.click(
+    302|       await screen.findByRole("option", { name: /阿莫西林胶囊/ }),
+       |                    ^
+    303|     );
+    304|     fireEvent.change(screen.getByLabelText("单次剂量"), {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > clears treatment fields when the selected catalog item changes
+TestingLibraryElementError: Unable to find role="option" and name `/对乙酰氨基酚片/`
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-labelledby="prescription-title"
+      class="prescription-panel"
+    >
+      <header>
+        <h2
+          id="prescription-title"
+        >
+          处方
+        </h2>
+        <span
+          class="clinic-status clinic-status--neutral"
+        >
+          处方草稿（非正式处方）
+        </span>
+      </header>
+      <p>
+        保存不会签方。只有「
+        签署正式处方
+        」会生成正式处方。护士或 AI 不能签署。
+      </p>
+      <div
+        class="prescription-lines"
+      >
+        <table
+          class="prescription-lines__table"
+        >
+          <caption>
+            处方明细
+          </caption>
+          <thead>
+            <tr>
+              <th
+                scope="col"
+              >
+                药品
+              </th>
+              <th
+                scope="col"
+              >
+                用法
+              </th>
+              <th
+                scope="col"
+              >
+                操作
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                阿莫西林胶囊
+              </td>
+              <td
+                class="prescription-line-summary"
+              >
+                500 毫克 · 口服 · 每日三次 · 5日 · 共21 胶囊
+              </td>
+              <td>
+                <button
+                  class="clinic-button clinic-button--secondary prescription-lines__action"
+                  type="button"
+                >
+                  正在编辑
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          <button
+            class="clinic-button clinic-button--secondary"
+            type="button"
+          >
+            添加药品
+          </button>
+           
+          <button
+            class="clinic-button clinic-button--secondary"
+            type="button"
+          >
+            移除此行
+          </button>
+        </p>
+      </div>
+      <section
+        aria-label="常用药与历史复用"
+        class="prescription-reuse"
+        id="visit-prescription-reuse"
+      >
+        <p>
+          常用药只填药品身份。历史复制生成待审核草稿。受控诊所模板尚未启用，不会自动配治疗套餐。
+        </p>
+        <p>
+          当前患者没有可复用的已签署药品。请从目录检索。
+        </p>
+        <p
+          role="note"
+        >
+          受控诊所处方模板尚未发布。不能把历史处方当作跨患者共享治疗方案，也不能因病名自动配药。
+        </p>
+      </section>
+      <div
+        class="drug-search"
+        id="visit-drug-search"
+      >
+        <label
+          class="drug-search__field"
+        >
+          检索本诊所药品目录
+          <input
+            aria-autocomplete="list"
+            aria-controls="_r_b_"
+            aria-expanded="false"
+            autocomplete="off"
+            placeholder="中文名、拼音或商品名，例如：阿莫西林"
+            role="combobox"
+            type="search"
+            value="对乙酰氨基酚"
+          />
+        </label>
+      </div>
+      <p
+        role="status"
+      >
+        已选药品：
+        阿莫西林胶囊
+      </p>
+      <p
+        class="prescription-usage-summary"
+      >
+        500 毫克 · 口服 · 每日三次 · 5日 · 共21 胶囊
+      </p>
+      <div
+        class="prescription-usage-card"
+      >
+        <label>
+          单次剂量
+          <input
+            inputmode="decimal"
+            value="500"
+          />
+        </label>
+        <label>
+          剂量单位
+          <select>
+            <option
+              value=""
+            >
+              请选择
+            </option>
+            <option
+              value="mg"
+            >
+              毫克
+            </option>
+            <option
+              value="mcg"
+            >
+              微克
+            </option>
+            <option
+              value="g"
+            >
+              克
+            </option>
+            <option
+              value="mL"
+            >
+              毫升
+            </option>
+            <option
+              value="IU"
+            >
+              国际单位
+            </option>
+            <option
+              value="unit"
+            >
+              单位
+            </option>
+          </select>
+        </label>
+        <label>
+          给药途径
+          <select>
+            <option
+              value=""
+            >
+              请选择
+            </option>
+            <option
+              value="oral"
+            >
+              口服
+            </option>
+            <option
+              value="iv"
+            >
+              静脉注射
+            </option>
+            <option
+              value="im"
+            >
+              肌肉注射
+            </option>
+            <option
+              value="sc"
+            >
+              皮下注射
+            </option>
+            <option
+              value="topical"
+            >
+              外用
+            </option>
+            <option
+              value="inhale"
+            >
+              吸入
+            </option>
+            <option
+              value="rectal"
+            >
+              直肠给药
+            </option>
+          </select>
+        </label>
+        <label>
+          频次
+          <select>
+            <option
+              value=""
+            >
+              请选择
+            </option>
+            <option
+              value="once"
+            >
+              一次
+            </option>
+            <option
+              value="bid"
+            >
+              每日两次
+            </option>
+            <option
+              value="tid"
+            >
+              每日三次
+            </option>
+            <option
+              value="qid"
+            >
+              每日四次
+            </option>
+            <option
+              value="qhs"
+            >
+              每晚一次
+            </option>
+            <option
+              value="prn"
+            >
+              必要时
+            </option>
+            <option
+              value="q8h"
+            >
+              每8小时一次
+            </option>
+          </select>
+        </label>
+        <label>
+          疗程（日）
+          <input
+            inputmode="decimal"
+            value="5"
+          />
+        </label>
+        <label>
+          总量
+          <input
+            inputmode="decimal"
+            value="21"
+          />
+        </label>
+        <label>
+          发药单位
+          <select>
+            <option
+              value=""
+            >
+              请选择
+            </option>
+            <option
+              value="tablet"
+            >
+              片
+            </option>
+            <option
+              value="capsule"
+            >
+              胶囊
+            </option>
+            <option
+              value="drop"
+            >
+              滴
+            </option>
+            <option
+              value="puff"
+            >
+              喷
+            </option>
+            <option
+              value="mL"
+            >
+              毫升
+            </option>
+            <option
+              value="patch"
+            >
+              贴
+            </option>
+            <option
+              value="unit"
+            >
+              单位
+            </option>
+          </select>
+        </label>
+      </div>
+      <section
+        aria-labelledby="prescription-safety-title"
+        class="prescription-safety"
+        role="status"
+      >
+        <div
+          class="prescription-safety__summary"
+        >
+          <span
+            class="clinic-status clinic-status--warning"
+          >
+            安全检查
+          </span>
+          <p
+            id="prescription-safety-title"
+          >
+            尚未检查当前处方
+          </p>
+        </div>
+        <details
+          class="prescription-safety__details"
+        >
+          <summary>
+            安全检查事实快照
+          </summary>
+          <p>
+            年龄、过敏、妊娠/哺乳、肝肾功能、诊断、当前用药和红旗均来自服务端临床事实，不能在处方页临时勾选。空过敏史不是无已知过敏。
+          </p>
+          <p>
+            运行安全检查后显示当时使用的事实快照。
+          </p>
+        </details>
+      </section>
+      <div
+        class="prescription-panel__actions"
+      >
+        <button
+          class="clinic-button clinic-button--secondary"
+          type="button"
+        >
+          保存并检查
+        </button>
+        <button
+          class="clinic-button clinic-button--quiet"
+          type="button"
+        >
+          保存处方草稿
+        </button>
+        <button
+          class="clinic-button clinic-button--primary"
+          type="button"
+        >
+          运行安全检查
+        </button>
+        <button
+          class="clinic-button clinic-button--secondary"
+          type="button"
+        >
+          审阅并签署
+        </button>
+        <button
+          class="clinic-button clinic-button--quiet"
+          type="button"
+        >
+          拒绝签署
+        </button>
+        <button
+          class="clinic-button clinic-button--secondary"
+          disabled=""
+          type="button"
+        >
+          打印正式处方
+        </button>
+      </div>
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-labelledby="prescription-title"
+      class="prescription-panel"
+    >
+      <header>
+        <h2
+          id="prescription-title"
+        >
+          处方
+        </h2>
+        <span
+          class="clinic-status clinic-status--neutral"
+        >
+          处方草稿（非正式处方）
+        </span>
+      </header>
+      <p>
+        保存不会签方。只有「
+        签署正式处方
+        」会生成正式处方。护士或 AI 不能签署。
+      </p>
+      <div
+        class="prescription-lines"
+      >
+        <table
+          class="prescription-lines__table"
+        >
+          <caption>
+            处方明细
+          </caption>
+          <thead>
+            <tr>
+              <th
+                scope="col"
+              >
+                药品
+              </th>
+              <th
+                scope="col"
+              >
+                用法
+              </th>
+              <th
+                scope="col"
+              >
+                操作
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                阿莫西林胶囊
+              </td>
+              <td
+                class="prescription-line-summary"
+              >
+                500 毫克 · 口服 · 每日三次 · 5日 · 共21 胶囊
+              </td>
+              <td>
+                <button
+                  class="clinic-button clinic-button--secondary prescription-lines__action"
+                  type="button"
+                >
+                  正在编辑
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          <button
+            class="clinic-button clinic-button--secondary"
+            type="button"
+          >
+            添加药品
+          </button>
+           
+          <button
+            class="clinic-button clinic-button--secondary"
+            type="button"
+          >
+            移除此行
+          </button>
+        </p>
+      </div>
+      <section
+        aria-label="常用药与历史复用"
+        class="prescription-reuse"
+        id="visit-prescription-reuse"
+      >
+        <p>
+          常用药只填药品身份。历史复制生成待审核草稿。受控诊所模板尚未启用，不会自动配治疗套餐。
+        </p>
+        <p>
+          当前患者没有可复用的已签署药品。请从目录检索。
+        </p>
+        <p
+          role="note"
+        >
+          受控诊所处方模板尚未发布。不能把历史处方当作跨患者共享治疗方案，也不能因病名自动配药。
+        </p>
+      </section>
+      <div
+        class="drug-search"
+        id="visit-drug-search"
+      >
+        <label
+          class="drug-search__field"
+        >
+          检索本诊所药品目录
+          <input
+            aria-autocomplete="list"
+            aria-controls="_r_b_"
+            aria-expanded="false"
+            autocomplete="off"
+            placeholder="中文名、拼音或商品名，例如：阿莫西林"
+            role="combobox"
+            type="search"
+            value="对乙酰氨基酚"
+          />
+        </label>
+      </div>
+      <p
+        role="status"
+      >
+        已选药品：
+        阿莫西林胶囊
+      </p>
+      <p
+        class="prescription-usage-summary"
+      >
+        500 毫克 · 口服 · 每日三次 · 5日 · 共21 胶囊
+      </p>
+      <div
+        class="prescription-usage-card"
+      >
+        <label>
+          单次剂量
+          <input
+            inputmode="decimal"
+            value="500"
+          />
+        </label>
+        <label>
+          剂量单位
+          <select>
+            <option
+              value=""
+            >
+              请选择
+            </option>
+            <option
+              value="mg"
+            >
+              毫克
+            </option>
+            <option
+              value="mcg"
+            >
+              微克
+            </option>
+            <option
+              value="g"
+            >
+              克
+            </option>
+            <option
+              value="mL"
+            >
+              毫升
+            </option>
+            <option
+              value="IU"
+            >
+              国际单位
+            </option>
+            <option
+              value="unit"
+            >
+              单位
+            </option>
+          </select>
+        </label>
+        <label>
+          给药途径
+          <select>
+            <option
+              value=""
+            >
+              请选择
+            </option>
+            <option
+              value="oral"
+            >
+              口服
+            </option>
+            <option
+              value="iv"
+            >
+              静脉注射
+            </option>
+            <option
+              value="im"
+            >
+              肌肉注射
+            </option>
+            <option
+              value="sc"
+            >
+              皮下注射
+            </option>
+            <option
+              value="topical"
+            >
+              外用
+            </option>
+            <option
+              value="inhale"
+            >
+              吸入
+            </option>
+            <option
+              value="rectal"
+            >
+              直肠给药
+            </option>
+          </select>
+        </label>
+        <label>
+          频次
+          <select>
+            <option
+              value=""
+            >
+              请选择
+            </option>
+            <option
+              value="once"
+            >
+              一次
+            </option>
+            <option
+              value="bid"
+            >
+              每日两次
+            </option>
+            <option
+              value="tid"
+            >
+              每日三次
+            </option>
+            <option
+              value="qid"
+            >
+              每日四次
+            </option>
+            <option
+              value="qhs"
+            >
+              每晚一次
+            </option>
+            <option
+              value="prn"
+            >
+              必要时
+            </option>
+            <option
+              value="q8h"
+            >
+              每8小时一次
+            </option>
+          </select>
+        </label>
+        <label>
+          疗程（日）
+          <input
+            inputmode="decimal"
+            value="5"
+          />
+        </label>
+        <label>
+          总量
+          <input
+            inputmode="decimal"
+            value="21"
+          />
+        </label>
+        <label>
+          发药单位
+          <select>
+            <option
+              value=""
+            >
+              请选择
+            </option>
+            <option
+              value="tablet"
+            >
+              片
+            </option>
+            <option
+              value="capsule"
+            >
+              胶囊
+            </option>
+            <option
+              value="drop"
+            >
+              滴
+            </option>
+            <option
+              value="puff"
+            >
+              喷
+            </option>
+            <option
+              value="mL"
+            >
+              毫升
+            </option>
+            <option
+              value="patch"
+            >
+              贴
+            </option>
+            <option
+              value="unit"
+            >
+              单位
+            </option>
+          </select>
+        </label>
+      </div>
+      <section
+        aria-labelledby="prescription-safety-title"
+        class="prescription-safety"
+        role="status"
+      >
+        <div
+          class="prescription-safety__summary"
+        >
+          <span
+            class="clinic-status clinic-status--warning"
+          >
+            安全检查
+          </span>
+          <p
+            id="prescription-safety-title"
+          >
+            尚未检查当前处方
+          </p>
+        </div>
+        <details
+          class="prescription-safety__details"
+        >
+          <summary>
+            安全检查事实快照
+          </summary>
+          <p>
+            年龄、过敏、妊娠/哺乳、肝肾功能、诊断、当前用药和红旗均来自服务端临床事实，不能在处方页临时勾选。空过敏史不是无已知过敏。
+          </p>
+          <p>
+            运行安全检查后显示当时使用的事实快照。
+          </p>
+        </details>
+      </section>
+      <div
+        class="prescription-panel__actions"
+      >
+        <button
+          class="clinic-button clinic-button--secondary"
+          type="button"
+        >
+          保存并检查
+        </button>
+        <button
+          class="clinic-button clinic-button--quiet"
+          type="button"
+        >
+          保存处方草稿
+        </button>
+        <button
+          class="clinic-button clinic-button--primary"
+          type="button"
+        >
+          运行安全检查
+        </button>
+        <button
+          class="clinic-button clinic-button--secondary"
+          type="button"
+        >
+          审阅并签署
+        </button>
+        <button
+          class="clinic-button clinic-button--quiet"
+          type="button"
+        >
+          拒绝签署
+        </button>
+        <button
+          class="clinic-button clinic-button--secondary"
+          disabled=""
+          type="button"
+        >
+          打印正式处方
+        </button>
+      </div>
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/AppPrescriptionPanel.test.tsx:1278:20
+    1276|     });
+    1277|     fireEvent.click(
+    1278|       await screen.findByRole("option", { name: /对乙酰氨基酚片/ }),
+       |                    ^
+    1279|     );
+    1280|     expect(screen.getByLabelText("单次剂量")).toHaveValue("");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  src/AppPrescriptionPanel.test.tsx > PrescriptionPanel > fills catalog units without copying strength into the patient dose
+TestingLibraryElementError: Unable to find role="option" and name `/阿莫西林胶囊/`
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-labelledby="prescription-title"
+      class="prescription-panel"
+    >
+      <header>
+        <h2
+          id="prescription-title"
+        >
+          处方
+        </h2>
+        <span
+          class="clinic-status clinic-status--neutral"
+        >
+          处方草稿（非正式处方）
+        </span>
+      </header>
+      <p>
+        保存不会签方。只有「
+        签署正式处方
+        」会生成正式处方。护士或 AI 不能签署。
+      </p>
+      <section
+        aria-label="常用药与历史复用"
+        class="prescription-reuse"
+        id="visit-prescription-reuse"
+      >
+        <p>
+          常用药只填药品身份。历史复制生成待审核草稿。受控诊所模板尚未启用，不会自动配治疗套餐。
+        </p>
+        <p>
+          当前患者没有可复用的已签署药品。请从目录检索。
+        </p>
+        <p
+          role="note"
+        >
+          受控诊所处方模板尚未发布。不能把历史处方当作跨患者共享治疗方案，也不能因病名自动配药。
+        </p>
+      </section>
+      <div
+        class="drug-search"
+        id="visit-drug-search"
+      >
+        <label
+          class="drug-search__field"
+        >
+          检索本诊所药品目录
+          <input
+            aria-autocomplete="list"
+            aria-controls="_r_c_"
+            aria-expanded="false"
+            autocomplete="off"
+            placeholder="中文名、拼音或商品名，例如：阿莫西林"
+            role="combobox"
+            type="search"
+            value="阿莫西林"
+          />
+        </label>
+      </div>
+      <p>
+        请从本诊所目录选择药品。不能手填英文内部编码。
+      </p>
+      <div
+        class="prescription-usage-card"
+      >
+        <label>
+          单次剂量
+          <input
+            inputmode="decimal"
+            value=""
+          />
+        </label>
+        <label>
+          剂量单位
+          <select>
+            <option
+              value=""
+            >
+              请选择
+            </option>
+            <option
+              value="mg"
+            >
+              毫克
+            </option>
+            <option
+              value="mcg"
+            >
+              微克
+            </option>
+            <option
+              value="g"
+            >
+              克
+            </option>
+            <option
+              value="mL"
+            >
+              毫升
+            </option>
+            <option
+              value="IU"
+            >
+              国际单位
+            </option>
+            <option
+              value="unit"
+            >
+              单位
+            </option>
+          </select>
+        </label>
+        <label>
+          给药途径
+          <select>
+            <option
+              value=""
+            >
+              请选择
+            </option>
+            <option
+              value="oral"
+            >
+              口服
+            </option>
+            <option
+              value="iv"
+            >
+              静脉注射
+            </option>
+            <option
+              value="im"
+            >
+              肌肉注射
+            </option>
+            <option
+              value="sc"
+            >
+              皮下注射
+            </option>
+            <option
+              value="topical"
+            >
+              外用
+            </option>
+            <option
+              value="inhale"
+            >
+              吸入
+            </option>
+            <option
+              value="rectal"
+            >
+              直肠给药
+            </option>
+          </select>
+        </label>
+        <label>
+          频次
+          <select>
+            <option
+              value=""
+            >
+              请选择
+            </option>
+            <option
+              value="once"
+            >
+              一次
+            </option>
+            <option
+              value="bid"
+            >
+              每日两次
+            </option>
+            <option
+              value="tid"
+            >
+              每日三次
+            </option>
+            <option
+              value="qid"
+            >
+              每日四次
+            </option>
+            <option
+              value="qhs"
+            >
+              每晚一次
+            </option>
+            <option
+              value="prn"
+            >
+              必要时
+            </option>
+            <option
+              value="q8h"
+            >
+              每8小时一次
+            </option>
+          </select>
+        </label>
+        <label>
+          疗程（日）
+          <input
+            inputmode="decimal"
+            value=""
+          />
+        </label>
+        <label>
+          总量
+          <input
+            inputmode="decimal"
+            value=""
+          />
+        </label>
+        <label>
+          发药单位
+          <select>
+            <option
+              value=""
+            >
+              请选择
+            </option>
+            <option
+              value="tablet"
+            >
+              片
+            </option>
+            <option
+              value="capsule"
+            >
+              胶囊
+            </option>
+            <option
+              value="drop"
+            >
+              滴
+            </option>
+            <option
+              value="puff"
+            >
+              喷
+            </option>
+            <option
+              value="mL"
+            >
+              毫升
+            </option>
+            <option
+              value="patch"
+            >
+              贴
+            </option>
+            <option
+              value="unit"
+            >
+              单位
+            </option>
+          </select>
+        </label>
+      </div>
+      <section
+        aria-labelledby="prescription-safety-title"
+        class="prescription-safety"
+        role="status"
+      >
+        <div
+          class="prescription-safety__summary"
+        >
+          <span
+            class="clinic-status clinic-status--warning"
+          >
+            安全检查
+          </span>
+          <p
+            id="prescription-safety-title"
+          >
+            尚未检查当前处方
+          </p>
+        </div>
+        <details
+          class="prescription-safety__details"
+        >
+          <summary>
+            安全检查事实快照
+          </summary>
+          <p>
+            年龄、过敏、妊娠/哺乳、肝肾功能、诊断、当前用药和红旗均来自服务端临床事实，不能在处方页临时勾选。空过敏史不是无已知过敏。
+          </p>
+          <p>
+            运行安全检查后显示当时使用的事实快照。
+          </p>
+        </details>
+      </section>
+      <div
+        class="prescription-panel__actions"
+      >
+        <button
+          class="clinic-button clinic-button--secondary"
+          disabled=""
+          type="button"
+        >
+          保存并检查
+        </button>
+        <button
+          class="clinic-button clinic-button--quiet"
+          disabled=""
+          type="button"
+        >
+          保存处方草稿
+        </button>
+        <button
+          class="clinic-button clinic-button--secondary"
+          disabled=""
+          type="button"
+        >
+          运行安全检查
+        </button>
+        <button
+          class="clinic-button clinic-button--secondary"
+          disabled=""
+          type="button"
+        >
+          审阅并签署
+        </button>
+        <button
+          class="clinic-button clinic-button--quiet"
+          disabled=""
+          type="button"
+        >
+          拒绝签署
+        </button>
+        <button
+          class="clinic-button clinic-button--secondary"
+          disabled=""
+          type="button"
+        >
+          打印正式处方
+        </button>
+      </div>
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-labelledby="prescription-title"
+      class="prescription-panel"
+    >
+      <header>
+        <h2
+          id="prescription-title"
+        >
+          处方
+        </h2>
+        <span
+          class="clinic-status clinic-status--neutral"
+        >
+          处方草稿（非正式处方）
+        </span>
+      </header>
+      <p>
+        保存不会签方。只有「
+        签署正式处方
+        」会生成正式处方。护士或 AI 不能签署。
+      </p>
+      <section
+        aria-label="常用药与历史复用"
+        class="prescription-reuse"
+        id="visit-prescription-reuse"
+      >
+        <p>
+          常用药只填药品身份。历史复制生成待审核草稿。受控诊所模板尚未启用，不会自动配治疗套餐。
+        </p>
+        <p>
+          当前患者没有可复用的已签署药品。请从目录检索。
+        </p>
+        <p
+          role="note"
+        >
+          受控诊所处方模板尚未发布。不能把历史处方当作跨患者共享治疗方案，也不能因病名自动配药。
+        </p>
+      </section>
+      <div
+        class="drug-search"
+        id="visit-drug-search"
+      >
+        <label
+          class="drug-search__field"
+        >
+          检索本诊所药品目录
+          <input
+            aria-autocomplete="list"
+            aria-controls="_r_c_"
+            aria-expanded="false"
+            autocomplete="off"
+            placeholder="中文名、拼音或商品名，例如：阿莫西林"
+            role="combobox"
+            type="search"
+            value="阿莫西林"
+          />
+        </label>
+      </div>
+      <p>
+        请从本诊所目录选择药品。不能手填英文内部编码。
+      </p>
+      <div
+        class="prescription-usage-card"
+      >
+        <label>
+          单次剂量
+          <input
+            inputmode="decimal"
+            value=""
+          />
+        </label>
+        <label>
+          剂量单位
+          <select>
+            <option
+              value=""
+            >
+              请选择
+            </option>
+            <option
+              value="mg"
+            >
+              毫克
+            </option>
+            <option
+              value="mcg"
+            >
+              微克
+            </option>
+            <option
+              value="g"
+            >
+              克
+            </option>
+            <option
+              value="mL"
+            >
+              毫升
+            </option>
+            <option
+              value="IU"
+            >
+              国际单位
+            </option>
+            <option
+              value="unit"
+            >
+              单位
+            </option>
+          </select>
+        </label>
+        <label>
+          给药途径
+          <select>
+            <option
+              value=""
+            >
+              请选择
+            </option>
+            <option
+              value="oral"
+            >
+              口服
+            </option>
+            <option
+              value="iv"
+            >
+              静脉注射
+            </option>
+            <option
+              value="im"
+            >
+              肌肉注射
+            </option>
+            <option
+              value="sc"
+            >
+              皮下注射
+            </option>
+            <option
+              value="topical"
+            >
+              外用
+            </option>
+            <option
+              value="inhale"
+            >
+              吸入
+            </option>
+            <option
+              value="rectal"
+            >
+              直肠给药
+            </option>
+          </select>
+        </label>
+        <label>
+          频次
+          <select>
+            <option
+              value=""
+            >
+              请选择
+            </option>
+            <option
+              value="once"
+            >
+              一次
+            </option>
+            <option
+              value="bid"
+            >
+              每日两次
+            </option>
+            <option
+              value="tid"
+            >
+              每日三次
+            </option>
+            <option
+              value="qid"
+            >
+              每日四次
+            </option>
+            <option
+              value="qhs"
+            >
+              每晚一次
+            </option>
+            <option
+              value="prn"
+            >
+              必要时
+            </option>
+            <option
+              value="q8h"
+            >
+              每8小时一次
+            </option>
+          </select>
+        </label>
+        <label>
+          疗程（日）
+          <input
+            inputmode="decimal"
+            value=""
+          />
+        </label>
+        <label>
+          总量
+          <input
+            inputmode="decimal"
+            value=""
+          />
+        </label>
+        <label>
+          发药单位
+          <select>
+            <option
+              value=""
+            >
+              请选择
+            </option>
+            <option
+              value="tablet"
+            >
+              片
+            </option>
+            <option
+              value="capsule"
+            >
+              胶囊
+            </option>
+            <option
+              value="drop"
+            >
+              滴
+            </option>
+            <option
+              value="puff"
+            >
+              喷
+            </option>
+            <option
+              value="mL"
+            >
+              毫升
+            </option>
+            <option
+              value="patch"
+            >
+              贴
+            </option>
+            <option
+              value="unit"
+            >
+              单位
+            </option>
+          </select>
+        </label>
+      </div>
+      <section
+        aria-labelledby="prescription-safety-title"
+        class="prescription-safety"
+        role="status"
+      >
+        <div
+          class="prescription-safety__summary"
+        >
+          <span
+            class="clinic-status clinic-status--warning"
+          >
+            安全检查
+          </span>
+          <p
+            id="prescription-safety-title"
+          >
+            尚未检查当前处方
+          </p>
+        </div>
+        <details
+          class="prescription-safety__details"
+        >
+          <summary>
+            安全检查事实快照
+          </summary>
+          <p>
+            年龄、过敏、妊娠/哺乳、肝肾功能、诊断、当前用药和红旗均来自服务端临床事实，不能在处方页临时勾选。空过敏史不是无已知过敏。
+          </p>
+          <p>
+            运行安全检查后显示当时使用的事实快照。
+          </p>
+        </details>
+      </section>
+      <div
+        class="prescription-panel__actions"
+      >
+        <button
+          class="clinic-button clinic-button--secondary"
+          disabled=""
+          type="button"
+        >
+          保存并检查
+        </button>
+        <button
+          class="clinic-button clinic-button--quiet"
+          disabled=""
+          type="button"
+        >
+          保存处方草稿
+        </button>
+        <button
+          class="clinic-button clinic-button--secondary"
+          disabled=""
+          type="button"
+        >
+          运行安全检查
+        </button>
+        <button
+          class="clinic-button clinic-button--secondary"
+          disabled=""
+          type="button"
+        >
+          审阅并签署
+        </button>
+        <button
+          class="clinic-button clinic-button--quiet"
+          disabled=""
+          type="button"
+        >
+          拒绝签署
+        </button>
+        <button
+          class="clinic-button clinic-button--secondary"
+          disabled=""
+          type="button"
+        >
+          打印正式处方
+        </button>
+      </div>
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/AppPrescriptionPanel.test.tsx:1343:20
+    1341|     });
+    1342|     fireEvent.click(
+    1343|       await screen.findByRole("option", { name: /阿莫西林胶囊/ }),
+       |                    ^
+    1344|     );
+    1345|     fireEvent.click(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  src/useFocusTrap.test.tsx > useFocusTrap > automatically moves focus into the modal upon opening
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/useFocusTrap.test.tsx:55:3
+     53|
+     54| describe("useFocusTrap", () => {
+     55|   it("automatically moves focus into the modal upon opening", () => {
+       |   ^
+     56|     render(<WrapperComponent />);
+     57|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  src/workspace/NurseVitalsPanel.test.tsx > NurseVitalsPanel > records a temperature through the existing encounter vital-signs contract
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/workspace/NurseVitalsPanel.test.tsx:21:3
+     19|
+     20| describe("NurseVitalsPanel", () => {
+     21|   it("records a temperature through the existing encounter vital-signs…
+       |   ^
+     22|     let recorded = false;
+     23|     const fetchMock = vi.fn((input: RequestInfo | URL, init?: RequestI…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  src/workspace/PlatformAdminWorkspaceView.test.tsx > PlatformAdminWorkspaceView > auto-selects the first clinic for the secrets page
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/workspace/PlatformAdminWorkspaceView.test.tsx:22:3
+     20|
+     21| describe("PlatformAdminWorkspaceView", () => {
+     22|   it("auto-selects the first clinic for the secrets page", async () =>…
+       |   ^
+     23|     api.getPlatformTenantClinics.mockResolvedValue([
+     24|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  6 failed | 45 passed (51)
+      Tests  10 failed | 257 passed (267)
+   Start at  22:12:48
+   Duration  111.58s (transform 168.46s, setup 491.49s, import 249.86s, tests 288.14s, environment 668.94s)
+
+C:\Users\陈雨\.codex\worktrees\aci-0294-review-r2\Clinic Management System\apps\doctor-web:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @ai-clinic/doctor-web@0.2.0 test: `vitest run`
+Exit status 1

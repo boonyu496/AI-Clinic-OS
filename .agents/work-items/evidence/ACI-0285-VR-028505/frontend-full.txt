@@ -1,0 +1,104 @@
+$ vitest run
+
+ RUN  v4.1.10 C:/Temp/clinic-aci0285-review-5d98727b/apps/doctor-web
+
+ ✓ src/api/clinic-api.test.ts (13 tests) 34ms
+ ✓ src/workspace/MedicationCandidatesPanel.test.tsx (13 tests) 817ms
+     ✓ requests candidates only after an explicit click and keeps BLOCKED unselectable  323ms
+ ✓ src/display/FontScaleControl.test.tsx (6 tests) 320ms
+ ✓ src/workspace/KnowledgeReviewPanel.test.tsx (10 tests) 1151ms
+     ✓ requires review then publish as two clinic-scoped actions  464ms
+ ✓ src/workspace/PlatformClinicDirectoryPanel.test.tsx (8 tests) 1087ms
+ ✓ src/AppClinicalScribePanel.test.tsx (18 tests) 1359ms
+ ✓ src/a11y-layout.test.tsx (9 tests) 323ms
+ ✓ src/workspace/ClinicFormulaAuthoringPanel.test.tsx (7 tests) 674ms
+     ✓ stages a clinic formula as a draft and does not publish  303ms
+ ✓ src/api/encounter-draft-write-gate.test.ts (5 tests) 11ms
+ ✓ src/api/encounter-start-recovery.test.ts (5 tests) 63ms
+ ✓ src/workspace/VisiblePrescriptionDraftTable.test.tsx (3 tests) 298ms
+ ✓ src/AppPlatformProviderSecretsPanel.test.tsx (5 tests) 759ms
+     ✓ submits iFlytek ASR and DeepSeek LLM separately and clears secrets  462ms
+ ✓ src/workspace/CrossPanelDraftLock.test.tsx (1 test) 460ms
+     ✓ blocks L4 apply and draft PUT while an apply receipt is missing, even if GET returns the old draft  458ms
+ ✓ src/FollowUpPanel.test.tsx (4 tests) 679ms
+     ✓ creates a coded follow-up bound to the active Encounter  427ms
+ ✓ src/workspace/KnowledgeRetrievalPanel.test.tsx (3 tests) 462ms
+     ✓ searches published identity and never labels results as medication candidates  321ms
+ ✓ src/auth/StaffAuthShell.test.tsx (11 tests) 1068ms
+ ✓ src/App.session-restore.test.tsx (2 tests) 489ms
+     ✓ restores a single today-board Encounter without creating another  433ms
+ ✓ src/AppPrescriptionPanel.test.tsx (27 tests) 5994ms
+     ✓ shows draft copy and keeps save distinct from sign  335ms
+     ✓ keeps save as a draft write and only signs after the explicit button  666ms
+     ✓ searches the clinic catalog in Chinese and never types an English drug code  441ms
+     ✓ clears treatment fields when the selected catalog item changes  436ms
+     ✓ fills catalog units without copying strength into the patient dose  432ms
+     ✓ moves catalog highlight with arrow keys and selects only the active option on Enter  432ms
+     ✓ does not select a catalog item while IME is composing  357ms
+     ✓ does not sign or invent a drug when Enter is pressed with no catalog matches  321ms
+     ✓ ignores a stale catalog response after the query has changed  740ms
+     ✓ ignores a stale catalog response after the query is cleared  410ms
+ ✓ src/workspace/VisitSafetyCheckPanel.test.tsx (3 tests) 51ms
+ ✓ src/AppointmentBookingDialog.test.tsx (2 tests) 223ms
+ ✓ src/workspace/EncounterDiagnosisPanel.test.tsx (3 tests) 267ms
+ ✓ src/RemoteClinicalScribeCard.test.tsx (2 tests) 1226ms
+     ✓ shows only allowed draft fields with provenance and adopts into the manual draft callback  1047ms
+ ✓ src/useFocusTrap.test.tsx (4 tests) 317ms
+ ✓ src/workspace/ui-helpers.test.ts (4 tests) 7ms
+ ✓ src/auth/oidc-client.test.ts (4 tests) 17ms
+ ✓ src/AppointmentQueuePanel.test.tsx (3 tests) 380ms
+     ✓ shows scoped appointments and requires an explicit arrival action  303ms
+ ✓ src/workspace/SyntheticAiDraftTool.test.tsx (2 tests) 454ms
+     ✓ keeps the candidate separate until a doctor reviews and explicitly applies it  329ms
+ ✓ src/AppDrugErpMappingPanel.test.tsx (1 test) 669ms
+     ✓ requires an explicit human confirmation before writing a mapping  668ms
+ ✓ src/workspace/NurseVitalsPanel.test.tsx (1 test) 308ms
+     ✓ records a temperature through the existing encounter vital-signs contract  306ms
+ ✓ src/workspace/visit-workspace.test.ts (8 tests) 9ms
+ ✓ src/workspace/visit-fact-copy.test.ts (3 tests) 6ms
+ ✓ src/workspace/prescription-reuse.test.ts (5 tests) 8ms
+ ✓ src/workspace/visit-v4-status.test.ts (5 tests) 9ms
+ ✓ src/workspace/KnowledgeSourcesPanel.test.tsx (2 tests) 101ms
+ ✓ src/workspace/NurseWorkspaceView.test.tsx (1 test) 215ms
+ ✓ src/App.test.tsx (37 tests) 9922ms
+     ✓ shows readiness only after the clinical platform probe succeeds  367ms
+     ✓ requires a human click before starting an existing patient encounter  504ms
+     ✓ creates a minimal patient and direct encounter when no match exists  446ms
+     ✓ renders the confirmed workspace safety information, scoped history, and only supported task states  525ms
+     ✓ lets a clinician save a manual note draft only after a human-confirmed encounter  588ms
+     ✓ does not post note-confirm until the doctor explicitly confirms a saved draft  417ms
+     ✓ loads a signed prescription without posting a new sign request  345ms
+     ✓ restores paid billing and posted dispense facts in separate encounter task rows  311ms
+     ✓ allows a doctor to expand the billing panel, create a charge, post and record full cash payment, and complete the encounter  676ms
+     ✓ surfaces completion blockers, opens billing immediately, and does not skip missing contracts  326ms
+     ✓ opens the existing encounter from the today table instead of Quick Visit  758ms
+     ✓ asks to confirm leaving when the visit note is unsaved and does not store the draft locally  444ms
+     ✓ asks to confirm before opening Quick Visit when the visit note is unsaved  305ms
+     ✓ binds V4 visit chrome to real facts instead of decorative demo content  443ms
+ ✓ src/workspace/BillingShellPage.test.tsx (2 tests) 143ms
+ ✓ src/workspace/visible-prescription-draft.test.ts (3 tests) 7ms
+ ✓ src/workspace/VisitHistoryCompanionCard.test.tsx (2 tests) 244ms
+ ✓ src/workspace/EncounterStartRecovery.test.tsx (1 test) 440ms
+     ✓ retains original references and permits original-key retry only after read-only absence  437ms
+ ✓ src/workspace/visit-safety-tone.test.ts (2 tests) 10ms
+ ✓ src/pages/QuickVisit.test.tsx (1 test) 351ms
+     ✓ manages modal keyboard focus: initial focus, Tab trapping loop, Escape, and trigger focus restoration  348ms
+ ✓ src/workspace/PlatformAdminWorkspaceView.test.tsx (1 test) 575ms
+     ✓ auto-selects the first clinic for the secrets page  572ms
+ ✓ src/workspace/clinic-medical-profile.test.ts (2 tests) 8ms
+ ✓ src/workspace/in-progress-encounter.test.ts (2 tests) 7ms
+ ✓ src/clinical-scribe/working-note-facts.test.ts (2 tests) 10ms
+ ✓ src/workspace/candidate-apply-gate.test.ts (3 tests) 7ms
+ ✓ src/workspace/prescription-usage-copy.test.ts (4 tests) 7ms
+ ✓ src/AppScribeRuntimePanel.test.tsx (1 test) 321ms
+     ✓ shows desensitized capability names and has no secret form  319ms
+ ✓ src/workspace/local-role-switcher.test.ts (3 tests) 7ms
+ ✓ src/clinical-scribe/browser-pcm-wav.test.ts (2 tests) 9ms
+ ✓ src/workspace/workspace-model.test.ts (1 test) 4ms
+ ✓ src/clinical-scribe/artifact-idempotency.test.ts (1 test) 6ms
+
+ Test Files  53 passed (53)
+      Tests  273 passed (273)
+   Start at  01:09:29
+   Duration  26.01s (transform 5.20s, setup 52.78s, import 10.18s, tests 32.39s, environment 318.17s)
+

@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-028201",
+  "work_item_id": "ACI-0282",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-09-27T11:44:00+08:00",
+  "authorization_source": "direct owner instruction in conversation: 开启执行开启 G1-00 工作包。",
+  "recording_clerk": "antigravity@host",
+  "accepted_candidate": {
+    "baseline_sha": "8b0fd095373e0999755a2fce4b55487727bb9541",
+    "parent_sha": "8b0fd095373e0999755a2fce4b55487727bb9541",
+    "validation_report": "VR-028201",
+    "note": "Owner accepted G1-00 full-system claimable work item queue (18 items, DAG dependencies, Markdown and JSON representations). First claimable task G1-01-A ready."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-028201",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0282-VR-028201.json",
+      "integrity_sha256": "9feb0fc42a6fd81b999907e7c63a866045f9554d6ec74027cfa14e34342b8f1c",
+      "conclusion": "PASS",
+      "note": "Governance suite and work item queue validated."
+    }
+  ],
+  "scope_accepted": "Accept ACI-0282 REL-01 / G1-00 full-system claimable work item queue and DAG dependencies. Preserve GO_LIVE_WITHHELD and GL-OBS-5DAY in code.",
+  "not_accepted": [
+    "Public production traffic or DNS resolution",
+    "Real patient data or production clinical operation",
+    "PRODUCTION-READY status",
+    "Opening public ports 80/443 or removing firewall restrictions",
+    "Push to remote repository or public image registry",
+    "Lifting GO_LIVE_WITHHELD or deleting GL-OBS-5DAY",
+    "Starting real patient pilot"
+  ],
+  "merge_authorization": {
+    "authorized": true,
+    "merge_scope": "Local governance acceptance metadata, ACI-0282 work item status set to ACCEPTED, handoff, roadmap index, G1 queue documents; no remote push.",
+    "merge_method": "controlled local governance record; no remote push",
+    "post_merge_gate": "GO_LIVE_WITHHELD and GL-OBS-5DAY remain active; proceed to G1-01-A."
+  },
+  "integrity_sha256": "SELF_REF_NOT_COMPUTABLE"
+}

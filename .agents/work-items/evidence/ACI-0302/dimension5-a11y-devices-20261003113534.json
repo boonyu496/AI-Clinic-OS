@@ -1,0 +1,178 @@
+{
+  "work_item_id": "ACI-0302",
+  "dimension": 5,
+  "dimension_title": "现场外设、打印机降级与可访问性（A11Y）实机走查演练",
+  "run_id": "20261003113534",
+  "executed_by": "antigravity@host",
+  "observed_at_utc": "2026-10-03T11:36:14.345Z",
+  "host_role": "synthetic_clinical",
+  "cloud_target": "https://clinic.boonai.cn",
+  "dimension5_result": "PASS",
+  "total_scenarios": 4,
+  "passed_scenarios": 4,
+  "all_scenarios_strictly_passed": true,
+  "a11y_320px_reflow_verified": true,
+  "a11y_font_scale_tiers_verified": true,
+  "touch_target_min_44px_verified": true,
+  "device_agnostic_print_fallback_verified": true,
+  "go_live": "GO_LIVE_WITHHELD",
+  "gl_obs_5day": "ACTIVE",
+  "evidence_directory": "D:\\chengxu\\Clinic Management System\\output\\playwright\\evidence\\dimension5-20261003113534",
+  "scenarios_results": [
+    {
+      "scenario_id": "S5-01",
+      "category": "A11Y_EXTREME_VIEWPORT_REFLOW",
+      "scenario_name": "320px 极端窄屏自适应重排与无水平溢出死锁实机走查",
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "assessment": {
+        "innerWidth": 320,
+        "clientWidth": 320,
+        "scrollWidth": 320,
+        "hasHorizontalOverflow": false,
+        "dualViewportCollapsed": true
+      },
+      "test_passed": true,
+      "screenshot": "01_dim5_a11y_320px_reflow.png"
+    },
+    {
+      "scenario_id": "S5-02",
+      "category": "A11Y_FONT_SCALE_TIERS",
+      "scenario_name": "三档字号切换（标准/大号/特大号）与响应式无截断实机走查",
+      "font_tiers_tested": [
+        {
+          "tier": "large",
+          "scale": "large",
+          "cssScale": "1.1875",
+          "storage": "large",
+          "passed": true
+        },
+        {
+          "tier": "extra-large",
+          "scale": "extra-large",
+          "cssScale": "1.375",
+          "storage": "extra-large",
+          "passed": true
+        }
+      ],
+      "test_passed": true,
+      "screenshot": "02_dim5_a11y_font_scaling_large.png"
+    },
+    {
+      "scenario_id": "S5-03",
+      "category": "A11Y_TOUCH_TARGET_SIZE",
+      "scenario_name": "核心临床交互按钮触控目标尺寸（>= 44px）实测走查",
+      "inspected_buttons_count": 15,
+      "minimum_height_measured_px": 44,
+      "standard_target_min_px": 44,
+      "samples": [
+        {
+          "text": "今日接诊接诊中",
+          "width": 195,
+          "height": 50,
+          "satisfiesMinTouch": true
+        },
+        {
+          "text": "患者档案",
+          "width": 195,
+          "height": 50,
+          "satisfiesMinTouch": true
+        },
+        {
+          "text": "药品与库存",
+          "width": 195,
+          "height": 50,
+          "satisfiesMinTouch": true
+        },
+        {
+          "text": "知识审核",
+          "width": 195,
+          "height": 50,
+          "satisfiesMinTouch": true
+        },
+        {
+          "text": "知识检索",
+          "width": 195,
+          "height": 50,
+          "satisfiesMinTouch": true
+        },
+        {
+          "text": "收费与发药独立页",
+          "width": 195,
+          "height": 50,
+          "satisfiesMinTouch": true
+        },
+        {
+          "text": "门诊设置",
+          "width": 195,
+          "height": 50,
+          "satisfiesMinTouch": true
+        },
+        {
+          "text": "陈姓名未建立 · 医生 ⌄",
+          "width": 140,
+          "height": 44,
+          "satisfiesMinTouch": true
+        }
+      ],
+      "test_passed": true
+    },
+    {
+      "scenario_id": "S5-04",
+      "category": "DEVICE_AGNOSTIC_AND_FALLBACK",
+      "scenario_name": "设备无关策略、浏览器通用打印平滑降级与条形码防伪扫描核验实机走查",
+      "device_map_http_status": 200,
+      "inventory_strategy": "DEVICE_AGNOSTIC",
+      "mappings_count": 4,
+      "mappings": [
+        {
+          "deviceRole": "PRESCRIPTION_PRINTER",
+          "channel": "BROWSER_OS_PRINT"
+        },
+        {
+          "deviceRole": "RECEIPT_PRINTER",
+          "channel": "BROWSER_OS_PRINT"
+        },
+        {
+          "deviceRole": "LABEL_PRINTER",
+          "channel": "BROWSER_OS_PRINT"
+        },
+        {
+          "deviceRole": "BARCODE_SCANNER",
+          "channel": "HID_KEYBOARD_WEDGE"
+        }
+      ],
+      "print_job_logged": true,
+      "print_job_details": {
+        "id": "9877e6ee-4c45-430f-8477-65d387fea0a0",
+        "tenantId": "CLN-PROD-001",
+        "clinicId": "CLN-MAIN-001",
+        "documentKind": "FORMAL_PRESCRIPTION",
+        "deviceRole": "PRESCRIPTION_PRINTER",
+        "channel": "BROWSER_OS_PRINT",
+        "sourceKind": "PRESCRIPTION",
+        "sourceId": "rx-drill-001",
+        "attemptNo": 1,
+        "outcome": "FAILED",
+        "failureCode": "OS_PRINTER_ABSENT",
+        "mutatesSource": false,
+        "reprintAuthorized": true,
+        "recordedAt": "2026-10-03T11:36:13.529Z"
+      },
+      "barcode_scan_verified": true,
+      "barcode_scan_outcome": "UNRECOGNIZED",
+      "print_fallback_policy": {
+        "prescriptionPrinterChannel": "BROWSER_OS_PRINT",
+        "receiptPrinterChannel": "BROWSER_OS_PRINT",
+        "labelPrinterChannel": "BROWSER_OS_PRINT",
+        "barcodeScannerChannel": "HID_KEYBOARD_WEDGE",
+        "physicalPrinterAbsentBehavior": "RETAIN_ON_SCREEN_AND_LOG_ABSENT",
+        "mainWorkflowBlocked": false
+      },
+      "test_passed": true,
+      "screenshot": "03_dim5_device_ops_and_print_fallback.png"
+    }
+  ]
+}

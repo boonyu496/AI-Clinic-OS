@@ -1,0 +1,32 @@
+[
+  {
+    "name": "p0-rehearsal",
+    "exit": 0,
+    "tail": "    \"INTEGRATION-VERIFIED\", |     \"E2E-VERIFIED\", |     \"PRODUCTION-READY\", |     \"BROWSER_E2E\", |     \"REAL_MEDPLUM\", |     \"REAL_ERPNEXT\" |   ] | }"
+  },
+  {
+    "name": "recovery-drill",
+    "exit": 0,
+    "tail": "ACI-0134 recovery drill self-test: PASS"
+  },
+  {
+    "name": "go-live-decision",
+    "exit": 0,
+    "tail": "  \"blockedCount\": 12, |   \"notClaimed\": [ |     \"CONTROLLED_PILOT_READY\", |     \"INTEGRATION-VERIFIED\", |     \"E2E-VERIFIED\", |     \"PRODUCTION-READY\" |   ] | }"
+  },
+  {
+    "name": "audit-dependencies",
+    "exit": 0,
+    "tail": "4 vulnerabilities found | Severity: 4 moderate"
+  },
+  {
+    "name": "production-bom",
+    "exit": 0,
+    "tail": "ACI-0248 production BOM: PASS (software catalog only)"
+  },
+  {
+    "name": "clinical-safety",
+    "exit": 0,
+    "tail": "RUN  v4.1.10 D:/chengxu/Clinic Management System/services/integration |  |  |  Test Files  1 passed (1) |       Tests  5 passed (5) |    Start at  23:25:25 |    Duration  500ms (transform 170ms, setup 0ms, import 299ms, tests 26ms, environment 0ms)"
+  }
+]

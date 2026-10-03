@@ -1,0 +1,180 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0290b001-2026-4290-b290-000000000001",
+  "work_item_id": "ACI-0290",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0290a001-2026-4290-a290-000000000002",
+  "causation_id": "0290a001-2026-4290-a290-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-04-A prescription sign and print implementation"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "document",
+      "uri": "repo://docs/05-INTEGRATION-CONTRACT.md",
+      "integrity_sha256": "3c4b12fa53d5eb5c291169e141fb3ea1bbf3d94a9d19808bcc6813b0d40abb24",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "document",
+      "uri": "repo://docs/adr/ADR-012-PRESCRIPTION-DRAFT-AND-EXPLICIT-SIGN.md",
+      "integrity_sha256": "51b30542fd31697cea87442bde2874276eabd95f6dfba1a42090bbbe1f9eef91",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "document",
+      "uri": "repo://docs/adr/ADR-013-FORMAL-PRESCRIPTION-PRINT-AND-D05-FIELD-LIST.md",
+      "integrity_sha256": "95918c38a918145fb9a4640bb396a99e08e2b5937be9047d8951e13b53b8568c",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-G104A-AUTHORIZATION",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "policy_ruling"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "G1-04-A (RX-SIGN-01 / ACI-0290) 医生显式签方与正式处方受控打印（含大字版）实施完成。完整覆盖账本条目 SCOPE-RX-01 与 SCOPE-RX-02：1. 医生显式签方：严格校验 DOCTOR 角色与 PHYSICIAN 执业资格，拒绝护士/管理员/AI 代签；签方与确定性 Safety Engine 强绑定，BLOCKED 状态硬性阻断，ABSTAINED 状态要求知情说明；签方成功后同步写入 Medplum MedicationRequest 事实，以复合键防重放幂等保护，追加审计且失败关闭。2. 正式处方受控打印：仅限 SIGNED 正式处方可打印，禁止打印草稿或 AI 候选；受控 HTML 模板完整覆盖 D-05 全部法定字段（d05-rx-print-v2）、处方内容哈希、电子签署声明与安全横幅；全新支持标准版（14px）与大字无障碍版（18px / high-contrast / 【大字无障碍版】徽标）规格切换，两版本法定字段与业务实质 100% 一致无漂移；打印请求接受 mode 参数并记入审计追踪。3. 前端交互：AppPrescriptionPanel 增加大字版打印操作入口与对应 UI 副本，触控区域合规，无布局截断。全量回归 100% 通过（集成 42 测试全过，前端 28 测试全过），类型检查 0 错误，代码格式合规，全套治理四检通过。未 merge/push/deploy，GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效，交由独立复核人检验。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/prescription-print.ts",
+      "integrity_sha256": "82e7cd03b4b1dca1e753574ebe9ea27a8ced69bd136c0f5b34e5ffd5b31ab4fa",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/domain/prescription-print.test.ts",
+      "integrity_sha256": "a74b6782bf8b597cb85ebdf756f75ce6a2fb8600a1e519103f45ca5a1e10caad",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/prescription.ts",
+      "integrity_sha256": "af504443460bae18e857956974cff373cb5f0dfc8dd1680516e352689afba7f2",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/routes/prescriptions.ts",
+      "integrity_sha256": "54ac3ce4eb3bd04af6ab616d496a3d3f685e997b5f413ff6b21fb08b4e20d5cf",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/routes/prescriptions.test.ts",
+      "integrity_sha256": "aa2e47a3d03a2cc8f8dd5d038cb2bc7f5c4eb7e6f90b80d740824c2a12f6a4ac",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/api/clinic-api.ts",
+      "integrity_sha256": "d1bb2ae0f954c9f1da2ec4fd8365ac90eedbcb833f4315dc6418b4653e3e0b19",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/AppPrescriptionPanel.tsx",
+      "integrity_sha256": "27f87443b06cdbbad7706be88ead78c97f61da1240f60c1ef477636b5b7f6e42",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://apps/doctor-web/src/AppPrescriptionPanel.test.tsx",
+      "integrity_sha256": "9a7f39dc0ed3accb1d263a230cab9a98bb50b4d38c2708892eef75839d5bb353",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "BOUND-G1-04A-DOCTOR-EXPLICIT-PRESCRIPTION-SIGNING",
+    "BOUND-G1-04A-SAFETY-ENGINE-SIGN-GATE-LINKAGE",
+    "BOUND-G1-04A-MEDPLUM-MEDICATION-REQUEST-IDEMPOTENCY",
+    "BOUND-G1-04A-FORMAL-PRESCRIPTION-CONTROLLED-PRINT-D05-V2",
+    "BOUND-G1-04A-LARGE-FONT-ACCESSIBILITY-PRINT-SPEC"
+  ],
+  "risk_and_fallback": "仅当处方已由持证医师显式签署后才可打印；打印模板为受控静态 HTML；标准版与大字版除 CSS 排版和徽标外保持完全一致法定字段。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "独立复核人（cursor@host）复核医生显式签方权限、资格校验与安全阻断逻辑",
+      "独立复核处方受控打印标准版与大字版模式切换，验证 D-05 全部法定字段无漂移",
+      "独立验证审计留痕完整性与审计失败关闭机制",
+      "独立复核全套单元测试与全仓类型检查通过，确认实施者 antigravity@host 不进行自我最终验收"
+    ],
+    "blocked_by": [
+      "GO_LIVE_WITHHELD remains in effect",
+      "GL-OBS-5DAY remains in effect"
+    ]
+  },
+  "approval_status": {
+    "state": "GRANTED",
+    "safe_default_active": false,
+    "gate_receipts": [
+      {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-04-A prescription sign and print implementation"
+      }
+    ]
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0290.json",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementation principal antigravity@host"
+    },
+    "validation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/ACI-0290.json",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Independent validation principal cursor@host"
+    },
+    "approval_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Approver project_owner@ai-clinic-os"
+    },
+    "separation_status": "VERIFIED_SEPARATE_ACTORS"
+  },
+  "status": "PRODUCED",
+  "integrity_sha256": "ea47ce0a3fc9409c0ba5523e78bd90707503c8a0798fe0e9ed719c4b5cf13d1a"
+}

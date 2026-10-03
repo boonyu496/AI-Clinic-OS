@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0290",
+  "title": "RX-SIGN-01 / G1-04-A 医生显式签方与正式处方受控打印（含大字版）",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "实施 G1-04-A（RX-SIGN-01）：医生显式签方与正式处方受控打印（含大字版）。实现医生本人显式电子签署正式处方（严禁护士、管理员或 AI 代签；需验证 DOCTOR 角色与 PHYSICIAN 资格）；签方与 Safety Engine 结果强绑定（BLOCKED 严格阻断，ABSTAINED 必须显式知情确认）；写回 Medplum MedicationRequest 与防重放幂等保护；处方打印受控模板完整覆盖 D-05 法定字段（d05-rx-print-v2）；全面支持标准版与大字无障碍版打印切换；打印件严格留痕审计且失败关闭，覆盖账本条目 SCOPE-RX-01、SCOPE-RX-02。",
+  "non_goals": [
+    "不连接真实患者数据（PHI）",
+    "不侵入真实生产数据库或切流",
+    "不在此切片实现调剂发药库存过账（属于 G1-04-B / G1-04-C）",
+    "不直接解除 GO_LIVE_WITHHELD 或 GL-OBS-5DAY",
+    "实施者不得自我最终验收"
+  ],
+  "allowed_paths": [
+    "services/integration/src/routes/prescriptions*",
+    "services/integration/src/domain/prescription*",
+    "apps/doctor-web/src/workspace/Prescription*",
+    "apps/doctor-web/src/workspace/**",
+    "apps/doctor-web/src/AppPrescriptionPanel*",
+    "apps/doctor-web/src/api/clinic-api*",
+    ".agents/work-items/**",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "禁止在代码、工单或测试中硬编码真实患者隐私信息（PHI）",
+    "禁止允许护士、诊所管理员或 AI 代签正式处方",
+    "禁止在 BLOCKED 安全阻断状态下签署处方",
+    "禁止打印未签署处方或 AI 草稿为正式处方",
+    "禁止大字版打印遗漏任何法定字段或篡改处方事实",
+    "禁止实施者自我最终验收",
+    "禁止解除 GO_LIVE_WITHHELD 或启用生产流量"
+  ],
+  "acceptance_criteria": [
+    "医生显式签方接口严格校验 DOCTOR 角色与 PHYSICIAN 执业资格，非医师主体 100% 拒绝（403）",
+    "签方与确定性 Safety Engine 结果严格联动，BLOCKED 状态坚决阻断（409），ABSTAINED 状态必须提供已知晓说明",
+    "签方成功生成 Medplum MedicationRequest 事实，重放幂等调用不产生重复记录，审计写入失败 503 失败关闭",
+    "正式处方受控打印完整包含 D-05 全部法定字段、内容哈希、电子签署声明与安全横幅",
+    "支持标准版与大字无障碍版（大字版）打印切换，大字版字号放大且保持 100% 法定字段与业务实质一致",
+    "前端 Doctor Web 提供医生显式签方操作界面与标准/大字版打印切换触发，无横向截断与布局破坏",
+    "单元测试、路由契约测试与前端组件测试 100% 通过，全仓类型检查 0 错误，通过全套治理四检",
+    "保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "cursor@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0290.json",
+    "integrity_sha256": "dd31790775387bd68b4722906a3bae780a274855ed58d7ae66a1a0e4dd66f4ee"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+    "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+  },
+  "integrity_sha256": "54d6e447870231a5ef06ed7fafa8050181643513eaeda5c882c21594d321f12e",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0290.json",
+    "integrity_sha256": "7be67783bd78c2cc6df8343c9e85a8ae599c617f9a8bdbf87cbf2df842107ccf"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0290-VR-029002.json",
+    "integrity_sha256": "138aa125d2f50b63e6f832dce1a7916e4cc4a9deff066a3c2696f342f8e3878e"
+  }
+}

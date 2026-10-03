@@ -1,0 +1,98 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "351f745a-1b7c-43c2-9f14-4c71dd7c7a0d",
+  "work_item_id": "ACI-0298",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "agent-runtime-assurance",
+  "correlation_id": "0298a001-2026-4298-a298-000000000002",
+  "causation_id": "b61a1ea4-d122-4e21-bf55-0ee553b6ba4b",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 policy ruling authorizing full system G1 work items"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner policy ruling authorizing G1 full system rehearsal work items"
+    },
+    {
+      "kind": "approval",
+      "uri": "repo://.agents/work-items/approvals/ACI-0297-owner-final-acceptance.json",
+      "integrity_sha256": "1cbee7c24462c94902bfa51ac7e9a2a2aa8f59ba4afbf649cfbb5e3a72d65fd5",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner final acceptance of G1-02-A SCRIBE-FIX-01"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0298-VR-029801.md",
+      "integrity_sha256": "c1ddae2d43421c068705577e8e09bcaf594bac6621eed04711806e9329965a66",
+      "classification": "NO_PATIENT_DATA",
+      "note": "VR-029801 FAIL / REQUEST_CHANGES, fixed F0-F3 repair scope"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0298-VR-029802.md",
+      "integrity_sha256": "c4f0cd6f9a40c7b6d0fa63de7dba9ac9b48be508914e62cd6b072509b9fa015c",
+      "classification": "NO_PATIENT_DATA",
+      "note": "VR-029802 FAIL / CHANGES_REQUIRED, F4 lint repair scope"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0298-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review"
+        ]
+      }
+    ]
+  },
+  "assigned_agent": {
+    "agent_id": "agent-runtime-assurance",
+    "display_name": "Agent Runtime Assurance"
+  },
+  "implementation_agent": {
+    "agent_id": "codex@host",
+    "display_name": "Codex on Host"
+  },
+  "task_description": {
+    "summary": "按 VR-029802 F4 返修 ACI-0298-R1：修复移动端 H5 采音测试 mock 中未使用形参导致的 ESLint 错误，保持 R1 音频保留清理合同与历史报告；冻结 R2 候选交非实施主体复核。",
+    "target_release": "v0.2.0-alpha",
+    "priority": "P0",
+    "prerequisites": [
+      "G1-01-B 四类工作台隔离已验收",
+      "G1-02-A 讯飞转写联调已验收"
+    ],
+    "deliverables": [
+      "ClinicalScribeCapturePage.test.tsx 局部 ESLint 修复",
+      "R2 exact-SHA 候选及 Parent/changed paths/可复算哈希",
+      "R2 返修证据与交接"
+    ]
+  },
+  "integrity_sha256": "17a51c0ccc6b92621ff0ed6fbdcfb500999026eec01f7dc726d860b9f1c85aed"
+}

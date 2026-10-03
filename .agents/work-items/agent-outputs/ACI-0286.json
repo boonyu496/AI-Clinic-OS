@@ -1,0 +1,117 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0286b001-2026-4286-b286-000000000001",
+  "work_item_id": "ACI-0286",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0286a001-2026-4286-a286-000000000002",
+  "causation_id": "0286a001-2026-4286-a286-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 ruling authorizing G1-02-D clinical dx implementation"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-CLIN-DX/self-test.json",
+      "integrity_sha256": "ab5a9458546d87c70bb23541fe0a98b7714eb7253d9f3591cf6cae7be50ac535",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-CLIN-DX/unit-test.log",
+      "integrity_sha256": "4a4e59283d844d83bdd0669e1047c1b16ffe521d072489494ea8efe67e751fe5",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-CLIN-DX/route-contract.log",
+      "integrity_sha256": "05078bac167f8d9fe653d9032f3071d58b8508635b11abe5a60de6f3d68de001",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-CLIN-DX/implementation-matrix.md",
+      "integrity_sha256": "31933d73cbd34984866b42d05bfe57d6262411c8275ed71837feec145f7600a1",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_EXECUTION",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-G102D-AUTHORIZATION",
+        "when": "BEFORE_EXECUTION",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "policy_ruling"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "G1-02-D (CLIN-DX-01) 正式病历独立确认与诊断确认状态机（未确诊用药建议结构化弃答）实施完成。实现并验证：1. AI 生成病历草稿经执业医生显式确认转正（DRAFT_* -> CLINICIAN_CONFIRMED），生成 revision 0 快照，AI 严禁代签；2. 已确认病历严禁原地覆盖，修改必须调用补正接口追加 AMENDED 修订版本并提供 reasonCode；3. 诊断确认为独立医疗行为，仅 DOCTOR+PHYSICIAN 独占签署写入 FHIR Condition；4. 未建立确诊诊断时 L4 用药推荐引擎强行结构化弃答 NO_CONFIRMED_DIAGNOSIS，候选数量为 0 并记录审计；5. 跨租户跨诊所 100% 隔离阻断；6. 审计写入故障 100% Fail-closed 阻断。38 项门禁自测与 78 项路由契约测试全量通过；全仓 typecheck、ESLint、Prettier、治理四检全通。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。",
+  "artifacts": [
+    {
+      "kind": "test",
+      "uri": "repo://infra/operations/pre-pilot-gates/verify-clin-dx-e2e.mjs",
+      "integrity_sha256": "f41668b8fbbb060241d4f6cd5b443450eb0b39278718819f258b18a16992f0f2",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://infra/operations/pre-pilot-gates/verify-clin-dx-e2e.test.mjs",
+      "integrity_sha256": "c337b93fdabba5b68ed3b85ff78a663bf12abaf297fbca997c8f9d10a96e4b46",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://apps/doctor-web/src/workspace/EncounterDiagnosisPanel.test.tsx",
+      "integrity_sha256": "d6b86dd765cc994b53055c6ef18a45cd53ecbfc8185544e26307aa197cd6126d",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0286-CLIN-DX/implementation-matrix.md",
+      "integrity_sha256": "31933d73cbd34984866b42d05bfe57d6262411c8275ed71837feec145f7600a1",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "BOUND-G1-02D-FORMAL-NOTE-EXPLICIT-CONFIRMATION",
+    "BOUND-G1-02D-CONFIRMED-NOTE-AMENDMENT-STATE-MACHINE",
+    "BOUND-G1-02D-INDEPENDENT-DIAGNOSIS-CONFIRMATION",
+    "BOUND-G1-02D-UNCONFIRMED-DIAGNOSIS-MEDICATION-ABSTENTION",
+    "BOUND-G1-02D-AUDIT-FAILURE-FAIL-CLOSED"
+  ],
+  "risk_and_fallback": "物理 PostgreSQL、外部 Medplum/Dex 及真实浏览器 E2E 标记为 NOT_RUN。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格有效。实施者不自我最终验收，移交独立复核主体 codex@host 开展复核。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "notes": "移交非实施者 codex@host 开展独立复核并出具报告。"
+  },
+  "integrity_sha256": "c711d222f18836ef7a097ed3a35b594e94705a3a629c09b80cb3e6a76a341328"
+}

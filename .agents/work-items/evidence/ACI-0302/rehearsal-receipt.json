@@ -1,0 +1,129 @@
+{
+  "work_item_id": "ACI-0302",
+  "executed_by": "cursor@host",
+  "executed_at": "2026-10-01T23:25:00+08:00",
+  "checkout_sha": "448832a642e1a525ec05d127fc2e6e2ce490fef9",
+  "checkout_branch": "codex/aci-0300-r1-repair",
+  "candidate_sha": "176202dc48be031f05405d14a8af5c766d2964d4",
+  "candidate_branch": "codex/aci-0301-r1-repair",
+  "clean_candidate_checkout": false,
+  "go_live": "GO_LIVE_WITHHELD",
+  "gl_obs_5day": "IN_FORCE",
+  "production_ready": false,
+  "evidence_grade_ceiling": "TESTED",
+  "compose_up": false,
+  "git_push": false,
+  "public_80_443_opened": false,
+  "cloud_hosts_contacted": false,
+  "image_binding": {
+    "result": "PASS",
+    "source": "git show 176202dc:.agents/work-items/evidence/ACI-0301-R1/image-digest-receipts.json",
+    "receipt_raw_sha256": "2d1c19c3f6018eb74b2ba051592a0afe4fd718546bf5399453636cd73f657483",
+    "algorithm": "Ed25519",
+    "private_key_stored": false,
+    "key_scope": "Ephemeral local receipt key. Not a production or registry signature.",
+    "signature_verified": "8/8",
+    "local_image_id_match": "8/8",
+    "registry_pushed": false
+  },
+  "bom_compare": {
+    "result": "DIVERGED",
+    "checkout_bom_sha256": "b7a538c17b3f82bf2d5f2f773189d21aeb0079172afa736b8454f2f219ab4692",
+    "checkout_bom_note": "Checked-out BOM still lists seven names with digest WITHHELD, including doctor-web and caddy.",
+    "candidate_bom_sha256": "843396f0edab5ff7361b7814cabba36a98972b127aec1c7a3e56e49f12ddd7b7",
+    "candidate_bom_note": "Candidate BOM is NOT_FROZEN, lists 16 Compose services and 8 image classes, and says doctor-web and caddy are not frozen containers. Digests point at the receipt file. This precheck did not rewrite either BOM."
+  },
+  "commands": [
+    {
+      "id": "image-signature-inspect",
+      "command": "node .agents/work-items/evidence/ACI-0302/collect-precheck.mjs",
+      "exit_code": 0,
+      "result": "PASS",
+      "evidence": ".agents/work-items/evidence/ACI-0302/image-signature-inspect.json"
+    },
+    {
+      "id": "compose-config",
+      "command": "docker compose config for compose.clinical.yml and compose.operations.yml",
+      "exit_code": 0,
+      "result": "PASS",
+      "note": "Config only. compose up was not run. Published ports are 127.0.0.1:5556, 127.0.0.1:3001, and 127.0.0.1:8104.",
+      "evidence": ".agents/work-items/evidence/ACI-0302/compose-config-summary.json"
+    },
+    {
+      "id": "production-bom",
+      "command": "node infra/docker/production/validate-production-bom.mjs",
+      "exit_code": 0,
+      "result": "PASS",
+      "note": "Software catalog only. Host env files were not supplied.",
+      "evidence": ".agents/work-items/evidence/ACI-0302/logs/production-bom.log"
+    },
+    {
+      "id": "p0-rehearsal",
+      "command": "corepack pnpm test:p0-rehearsal",
+      "exit_code": 0,
+      "result": "PASS",
+      "evidence_grade": "TESTED",
+      "note": "Self-test refuses INTEGRATION-VERIFIED, E2E-VERIFIED, PRODUCTION-READY, BROWSER_E2E, REAL_MEDPLUM, and REAL_ERPNEXT.",
+      "evidence": ".agents/work-items/evidence/ACI-0302/logs/p0-rehearsal.log"
+    },
+    {
+      "id": "recovery-drill",
+      "command": "corepack pnpm test:recovery-drill",
+      "exit_code": 0,
+      "result": "PASS",
+      "note": "Self-test of encrypt round-trip and threshold arithmetic. It did not measure a live backup RPO or RTO.",
+      "evidence": ".agents/work-items/evidence/ACI-0302/logs/recovery-drill.log"
+    },
+    {
+      "id": "go-live-decision",
+      "command": "corepack pnpm test:go-live-decision",
+      "exit_code": 0,
+      "result": "PASS",
+      "note": "Self-test passed with production still closed: blockedCount 12, PRODUCTION-READY not claimed.",
+      "evidence": ".agents/work-items/evidence/ACI-0302/logs/go-live-decision.log"
+    },
+    {
+      "id": "audit-dependencies",
+      "command": "corepack pnpm audit:dependencies",
+      "exit_code": 0,
+      "result": "PASS",
+      "note": "audit-level=high exited 0. The same scan reported 4 moderate vulnerabilities.",
+      "evidence": ".agents/work-items/evidence/ACI-0302/logs/audit-dependencies.log"
+    },
+    {
+      "id": "clinical-safety-suite",
+      "command": "corepack pnpm --dir services/integration exec vitest run src/domain/clinical-safety-regression.suite.test.ts",
+      "exit_code": 0,
+      "result": "PASS",
+      "note": "1 file, 5 tests, in-process. Not a running-stack rehearsal.",
+      "evidence": ".agents/work-items/evidence/ACI-0302/logs/clinical-safety.log"
+    }
+  ],
+  "section4": [
+    {
+      "dimension": "SOLO/MICRO full clinical and operational path",
+      "result": "NOT_RUN",
+      "reason": "No clean production-equivalent stack was started, and no on-site SOLO or MICRO role walkthrough was performed. The P0 self-test only checks the synthetic policy ceiling."
+    },
+    {
+      "dimension": "Fixed clinical safety negatives on a live rehearsal",
+      "result": "NOT_RUN",
+      "reason": "The in-process suite passed 5 tests. That does not execute the rehearsal proposal's live negative suite against assembled services."
+    },
+    {
+      "dimension": "Permission, identity, and single public port",
+      "result": "NOT_RUN",
+      "reason": "No live identity or cross-tenant probes were run. Compose config shows loopback publishes only; public 80/443 was not opened and was not scanned on a deployed host."
+    },
+    {
+      "dimension": "Inventory, finance, RPO/RTO, and rollback",
+      "result": "NOT_RUN",
+      "reason": "No FEFO, day-close, or dual-host restore was measured. Recovery self-test does not establish RPO <= 15 minutes or RTO <= 4 hours."
+    },
+    {
+      "dimension": "Peak load, printers, scanners, and field A11Y",
+      "result": "NOT_RUN",
+      "reason": "No clinic-confirmed peak, printer, scanner, or 320px/200% field pass was executed in this session."
+    }
+  ]
+}

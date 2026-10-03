@@ -1,0 +1,83 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0302a001-2026-4302-a302-000000000001",
+  "work_item_id": "ACI-0302",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "agent-runtime-assurance",
+  "correlation_id": "0302a001-2026-4302-a302-000000000002",
+  "causation_id": "0302a001-2026-4302-a302-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "approval_receipt",
+        "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+        "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner G0-02 policy ruling authorizing full system rehearsal work items"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "scope_hash": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner policy ruling authorizing rehearsal work items"
+    },
+    {
+      "kind": "approval",
+      "uri": "repo://.agents/work-items/approvals/ACI-0301-owner-final-acceptance.json",
+      "integrity_sha256": "c9c3bc4f6d424a310d66e809ec1ff18541d2907bb1703fbc1f02733bc789e7d3",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner final acceptance of G2-01 ACI-0301 completing full system scope audit and candidate freeze"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0302-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review"
+        ]
+      }
+    ]
+  },
+  "assigned_agent": {
+    "agent_id": "agent-runtime-assurance",
+    "display_name": "Agent Runtime Assurance"
+  },
+  "implementation_agent": {
+    "agent_id": "codex@host",
+    "display_name": "Codex on Host"
+  },
+  "task_description": {
+    "summary": "实施 G3-01（REL-03 / REHEARSAL-FULL-01）：全系统整套上线演练准备、生产等价环境装配预检与固定脚本执行。基于 G2-01 冻结的生产候选 Commit 176202dc 及物料清册（FULL-SYSTEM-G2-RELEASE-CANDIDATE-BOM.md），在隔离生产等价环境中完成 7 大生产适配容器镜像拓扑装配与预检；依据《全系统上线前演练方案》第 4 节固定演练脚本，组织执行 SOLO/MICRO 端到端全业务链路、临床安全固定负例拦截套件、权限身份与单端口隐蔽性、库存/财务/RPO/RTO 恢复、A11Y 与现场设备等 5 大维度演练；收集各环节原始回执、日志、审计与平账记录；保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY 持续生效，严禁生产切流与远程推送。",
+    "target_release": "v0.2.0-rc1",
+    "priority": "P0",
+    "prerequisites": [
+      "G2-01 全系统生产范围齐套审计与候选冻结已获项目所有者最终验收（AP-030101）",
+      "G0-02 项目所有者政策裁决（ADR-039 Option B）持续生效"
+    ],
+    "deliverables": [
+      ".agents/work-items/evidence/ACI-0302-rehearsal-environment-precheck.md",
+      ".agents/work-items/agent-outputs/ACI-0302.json"
+    ]
+  },
+  "integrity_sha256": "698dd3041ce1558a2821d8aabb85e9ab15b067a2fd25421c4fd1cc1d4a043dad"
+}

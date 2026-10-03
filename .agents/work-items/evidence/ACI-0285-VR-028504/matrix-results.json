@@ -1,0 +1,58 @@
+{
+  "report_id": "VR-028504",
+  "candidate": "aa2f7a0a839d372fd61b2759a1a000216a3318b9",
+  "immediate_parent": "95a897f6cce3b8521d800037d0b7d87f9f5ec047",
+  "comparison_baseline": "45828169b04fa9385bdab56e090d48eff6169843",
+  "reviewer": "cursor@host",
+  "subject_separation": "cursor@host committed ancestor 39f137e0 and is a recorded implementation principal. This review records technical findings. It does not sign final independent acceptance.",
+  "rows": [
+    {
+      "requirement_id": "CC-00",
+      "previous": "FAIL",
+      "status": "FAIL",
+      "change": "Git identity, 58 repair paths, baseline paths, diff --check, and 64/64 active raw-byte references pass. In-candidate implementation-matrix.md still points at candidate-binding.json, which still names failed SHA 95a897f6."
+    },
+    {
+      "requirement_id": "CC-01",
+      "previous": "UNVERIFIED",
+      "status": "PASS",
+      "change": "Route and Medplum adapter contract tests passed in a clean checkout. External Medplum remains NOT_RUN."
+    },
+    {
+      "requirement_id": "CC-02",
+      "previous": "UNVERIFIED",
+      "status": "PASS",
+      "change": "Receipt, actor, scope, and simulated audit-fault tests passed. Six real PostgreSQL tests remain skipped."
+    },
+    {
+      "requirement_id": "CC-03",
+      "previous": "FAIL",
+      "status": "PASS",
+      "change": "WorkItem and TaskRequest now share Option A. Independent probe: DOCTOR, NURSE, and CLINIC_ADMIN may register; PLATFORM_ADMIN and cross-scope are denied; note confirm, prescription sign, and ENCOUNTER_COMPLETE stay DOCTOR+PHYSICIAN."
+    },
+    {
+      "requirement_id": "CC-04",
+      "previous": "UNVERIFIED",
+      "status": "PASS",
+      "change": "Cross-tenant and cross-clinic negatives passed in route, adapter, and authorization probe. No production delta from 95a897f6."
+    },
+    {
+      "requirement_id": "CC-05",
+      "previous": "UNVERIFIED",
+      "status": "PASS",
+      "change": "Simulated audit rollback and outcome-unknown retention passed. Physical transaction proof NOT_RUN."
+    },
+    {
+      "requirement_id": "CC-06",
+      "previous": "UNVERIFIED",
+      "status": "PASS",
+      "change": "doctor-web suite 273/273 passed, including encounter-start recovery. Browser E2E NOT_RUN."
+    },
+    {
+      "requirement_id": "CC-07",
+      "previous": "FAIL",
+      "status": "FAIL",
+      "change": "Schema and governance checks pass. Explicit Prettier still fails on the owner ruling JSON. Default prettierignore makes the earlier PASS vacuous."
+    }
+  ]
+}

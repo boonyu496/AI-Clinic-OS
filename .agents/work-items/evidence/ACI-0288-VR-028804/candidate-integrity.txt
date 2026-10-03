@@ -1,0 +1,13 @@
+=== Candidate Integrity Verification ===
+Candidate SHA: 3e110394abc83dde4979fd22d5f926b31aa30529
+Parent SHA:    eac8c27566005220b6ae58cfccded450763a0160
+Tree SHA:      90c4bd0115935e4886bf2ad9c1802869c71a99fc
+Worktree Path: C:/Temp/clinic-aci0288-review-3e11039
+Worktree Status: CLEAN
+Diff Check: PASS
+
+=== Changed Paths Verification (R4: 1 file, full R2..HEAD: 12 files) ===
+Path: services/integration/src/routes/medication-candidates.test.ts
+  Git Blob:        50ab6866c0998a72bfab8c79caaebc6063ff884b (expected: 50ab6866c0998a72bfab8c79caaebc6063ff884b) => MATCH
+  Raw SHA256:      560bd730e26a51523a65ac8471ab873cf8d4857dccefb72b154e61d02769c341 (expected: 560bd730e26a51523a65ac8471ab873cf8d4857dccefb72b154e61d02769c341) => MATCH
+  Size:            114735 bytes (expected: 114735) => MATCH

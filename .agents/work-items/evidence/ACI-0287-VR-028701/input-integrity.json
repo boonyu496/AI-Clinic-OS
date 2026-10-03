@@ -1,0 +1,108 @@
+{
+  "classification": "BYTE_FROZEN_PREFLIGHT_NOT_EXACT_SHA",
+  "head": "0dd782097a38d1666792467d74adea9c8f6a63fb",
+  "inputs": [
+    {
+      "path": ".agents/work-items/ACI-0287.json",
+      "raw_byte_sha256": "76c50afd5b67a45d92a2d62abec171fb4b8b22d94490d18895b14f1716dc8b21",
+      "in_head": false,
+      "size": 3858
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0287.json",
+      "raw_byte_sha256": "c8511c3d457c9bb45a2874ade6283f605f4b060d666ea721be6eed81f9f58739",
+      "in_head": false,
+      "size": 4788
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0287.json",
+      "raw_byte_sha256": "39cc909b876d2dcb05a9a692f9bbcdc2b895ac2e870fda720c50a22ef5822ae9",
+      "in_head": false,
+      "size": 6928
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0287-KNOW-RULE/three-category-rule-pack-cosign-ledger.json",
+      "raw_byte_sha256": "822b57b46c1ec0cb09d464571bd563ec8f1ed5b0f8b5c41fc50e75d2b8bab008",
+      "in_head": false,
+      "size": 2127
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0287-KNOW-RULE/physician-rule-pack-cosign-stub.md",
+      "raw_byte_sha256": "8533fa6e42609bf6fea4234e869c25a92b84aa481b82d903414d1c06fb31e9e6",
+      "in_head": false,
+      "size": 5012
+    },
+    {
+      "path": "docs/31-MEDICATION-RECOMMENDATION-AND-SAFETY-IMPLEMENTATION-PLAN.md",
+      "raw_byte_sha256": "07c52a8f6eafbf209b3a8abed4289c84ea515b269c54c7f9fe9c6c89010e7cee",
+      "in_head": true,
+      "size": 67562
+    },
+    {
+      "path": "packages/prescription-safety/src/types.ts",
+      "raw_byte_sha256": "cff78481e6db4fc615836a3cbebbd02be2eef349bcad92b4db2b28d86f5d41ff",
+      "in_head": false,
+      "size": 1022
+    },
+    {
+      "path": "packages/prescription-safety/src/rule-pack-registry.ts",
+      "raw_byte_sha256": "9e2480e7843459da7f48bcc8bc110d8847876a181cbf1e450a59b63ef2671353",
+      "in_head": false,
+      "size": 1747
+    },
+    {
+      "path": "packages/prescription-safety/src/three-category-governance.ts",
+      "raw_byte_sha256": "0b464ce15e96d1744be741dc6677774204d4d9c29e2eca18ab4b013c93d2ad38",
+      "in_head": false,
+      "size": 2337
+    },
+    {
+      "path": "packages/prescription-safety/src/three-category-governance.test.ts",
+      "raw_byte_sha256": "e911267cce65db78ea430afc4d2f8955058c0af55511808824d4857fb5190994",
+      "in_head": false,
+      "size": 5319
+    },
+    {
+      "path": "services/integration/src/domain/safety-rule-pack-governance.ts",
+      "raw_byte_sha256": "22fdf689ede139ec3f9ec8ab4659a2ef9c7d9dfe583ea61161476ec6ba1ab46b",
+      "in_head": true,
+      "size": 3330
+    },
+    {
+      "path": "services/integration/src/domain/safety-rule-pack-governance.test.ts",
+      "raw_byte_sha256": "2d0275d3098c40d9a8c34c7abbabc04a863f74d90309819dd684461dd35643ea",
+      "in_head": true,
+      "size": 6182
+    },
+    {
+      "path": "services/integration/resources/safety/clinic-p0-tcm-core-v1.json",
+      "raw_byte_sha256": "936b202415142616f9c60a14d5967af282d763bc3803384491a02d1e1226f607",
+      "in_head": true,
+      "size": 27165
+    },
+    {
+      "path": "services/integration/resources/safety/clinic-p0-cross-check-v1.json",
+      "raw_byte_sha256": "f5b449c78934c8b20c3a9c1bf902acb4f3c8306772e39f19edd916b6f40f3a35",
+      "in_head": true,
+      "size": 332
+    },
+    {
+      "path": "services/integration/src/domain/tcm-rule-pack-cosign.ts",
+      "raw_byte_sha256": "3b06b4510f2f35b3c35096859996a8211cd12ba8f6cf80f2d5b22cd8c69545de",
+      "in_head": true,
+      "size": 812
+    },
+    {
+      "path": "services/integration/src/domain/cross-check-rule-pack-cosign.ts",
+      "raw_byte_sha256": "974552ebf9bf07f775219854e836cb7bad6580a78c76ba9dee0e6822e2593dd9",
+      "in_head": true,
+      "size": 1357
+    },
+    {
+      "path": ".agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
+      "raw_byte_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
+      "in_head": true,
+      "size": 3692
+    }
+  ]
+}
