@@ -342,7 +342,7 @@ async function executeDrill() {
 
     evidence = {
       schemaVersion: "1.0.0",
-      workItemId: "ACI-0134",
+      workItemId: process.env.WORK_ITEM_ID || "ACI-0302",
       classification: "SYNTHETIC_NO_PATIENT_DATA",
       evidenceLevel: "ISOLATED_RECOVERY_LAB",
       productionReady: false,
@@ -419,7 +419,8 @@ const isMain =
     path.resolve(fileURLToPath(import.meta.url)).toLowerCase();
 if (isMain && process.argv.includes("--self-test")) {
   selfTest();
-  console.log("ACI-0134 recovery drill self-test: PASS");
+  const wid = process.env.WORK_ITEM_ID || "ACI-0302";
+  console.log(`${wid} recovery drill self-test: PASS`);
 } else if (isMain) {
   try {
     const evidence = await executeDrill();
@@ -429,7 +430,7 @@ if (isMain && process.argv.includes("--self-test")) {
     console.error(
       JSON.stringify(
         {
-          workItemId: "ACI-0134",
+          workItemId: process.env.WORK_ITEM_ID || "ACI-0302",
           status: "FAILED",
           errorCode: engineUnavailable
             ? "DOCKER_ENGINE_UNAVAILABLE"

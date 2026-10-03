@@ -90,63 +90,202 @@ function reviewDimension4Receipt(receipt) {
   const stock = byId.get("S4-02");
   const finance = byId.get("S4-03");
   const dr = byId.get("S4-04");
-  const readModel = fefo?.response_snippet?.data?.readModel;
+
+  // --- S4-01 FEFO & Expiry Validation ---
+  const s401ReadModel = fefo?.response_snippet?.data?.readModel;
+  let s401Pass = false;
+  if (
+    fefo?.http_status === 200 &&
+    s401ReadModel?.allocationStatus === "PREVIEW_COMPLETE" &&
+    s401ReadModel?.readOnly === true &&
+    Array.isArray(s401ReadModel?.allocations) &&
+    s401ReadModel.allocations.length > 0 &&
+    Array.isArray(s401ReadModel?.excludedBatches) &&
+    s401ReadModel.excludedBatches.some((b) => b.reason === "EXPIRED")
+  ) {
+    const allocs = s401ReadModel.allocations;
+    let fefoSorted = true;
+    for (let i = 0; i < allocs.length - 1; i++) {
+      if (String(allocs[i].expiryDate) > String(allocs[i + 1].expiryDate)) {
+        fefoSorted = false;
+        break;
+      }
+    }
+    const multiReadModel =
+      fefo?.multi_batch_response_snippet?.data?.readModel ||
+      (allocs.length >= 2 ? s401ReadModel : null);
+    const multiVerified =
+      multiReadModel &&
+      Array.isArray(multiReadModel.allocations) &&
+      multiReadModel.allocations.length >= 2;
+
+    if (
+      fefoSorted &&
+      (multiVerified || fefo?.multi_batch_fefo_verified === true)
+    ) {
+      s401Pass = true;
+    }
+  }
+
+  // --- S4-02 Negative Stock / Interception Validation ---
+  let s402Pass = false;
+  if (
+    stock?.http_status === 409 &&
+    stock?.signed_prescription_present === true &&
+    stock?.pre_probe_watermarks &&
+    stock?.post_probe_watermarks
+  ) {
+    const preBin = Number(stock.pre_probe_watermarks.binQty);
+    const postBin = Number(stock.post_probe_watermarks.binQty);
+    const preSte = Number(stock.pre_probe_watermarks.steCount);
+    const postSte = Number(stock.post_probe_watermarks.steCount);
+
+    const recomputedStockDelta = postBin - preBin;
+    const recomputedSteDelta = postSte - preSte;
+
+    const noStockMutation =
+      !isNaN(recomputedStockDelta) &&
+      !isNaN(recomputedSteDelta) &&
+      recomputedStockDelta === 0 &&
+      recomputedSteDelta === 0 &&
+      stock.stock_delta === 0;
+
+    const code =
+      stock.response_snippet?.error?.code ||
+      stock.negative_stock_rejection_code ||
+      stock.negative_stock_erp_gate?.rejection_code;
+
+    const isNegativeStockCode =
+      code === "NEGATIVE_STOCK_FORBIDDEN" ||
+      stock.negative_stock_erp_gate?.rejection_code ===
+        "NEGATIVE_STOCK_FORBIDDEN" ||
+      (stock.negative_stock_code_observed === true &&
+        stock.response_snippet?.error?.code === "NEGATIVE_STOCK_FORBIDDEN");
+
+    if (noStockMutation && isNegativeStockCode) {
+      s402Pass = true;
+    }
+  }
+
+  // --- S4-03 Financial Reconciliation & Today Board Validation ---
   const health =
     finance?.detailed_reconciliation_health ||
     finance?.response_snippet?.data?.board?.reconciliationHealth;
-
-  const s401Pass =
-    fefo?.http_status === 200 &&
-    readModel?.allocationStatus === "PREVIEW_COMPLETE" &&
-    readModel?.readOnly === true &&
-    fefo?.multi_batch_fefo_verified === true &&
-    fefo?.expired_batch_excluded === true;
-
-  const s402Pass =
-    stock?.http_status === 409 &&
-    (stock?.response_snippet?.error?.code === "NEGATIVE_STOCK_FORBIDDEN" ||
-      stock?.response_snippet?.error?.code === "QUANTITY_EXCEEDS_REMAINING") &&
-    stock?.signed_prescription_present === true &&
-    stock?.negative_stock_prevented === true;
-
-  const s403Pass =
+  let s403Pass = false;
+  if (
     finance?.http_status === 200 &&
-    finance?.daily_summary_arithmetic_matched === true &&
     health?.status === "BALANCED" &&
     health?.isBalanced === true &&
     health?.unresolvedExceptionCount === 0 &&
-    (Number(health?.postedChargeCount) > 0 ||
-      Number(finance?.daily_summary_aggregate?.postedChargeCount) > 0);
+    (health?.varianceMinor === undefined || health?.varianceMinor === 0)
+  ) {
+    const postedCount = Number(
+      health?.postedChargeCount ??
+        finance?.daily_summary_aggregate?.postedChargeCount ??
+        0,
+    );
+    let arithmeticMatched = postedCount > 0;
 
-  const s404Pass =
-    dr?.recovery_drill_passed === true &&
-    dr?.rpo_rto_assessment?.rpo?.passed === true &&
-    dr?.rpo_rto_assessment?.rto?.passed === true &&
-    dr?.rpo_rto_assessment?.status !== "NOT_MEASURED";
+    const agg = finance?.daily_summary_aggregate;
+    if (agg) {
+      const billed = Number(
+        agg.billedTotalMinor ?? agg.postedChargeTotalMinor ?? 0,
+      );
+      const received = Number(agg.receivedTotalMinor ?? 0);
+      const receivable = Number(
+        agg.receivableTotalMinor ?? agg.outstandingTotalMinor ?? 0,
+      );
+      const cash = Number(agg.cashTotalMinor ?? agg.cashReceivedMinor ?? 0);
+      const bank = Number(agg.bankTotalMinor ?? 0);
+      const thirdParty = Number(agg.thirdPartyTotalMinor ?? 0);
+      const netCash = Number(agg.netCashDrawerMinor ?? 0);
+      const openCash = Number(agg.openingCashDrawerMinor ?? 0);
+      const cashReceived = Number(agg.cashReceivedMinor ?? 0);
+      const cashRefunded = Number(
+        agg.cashRefundedMinor ?? agg.cashRefundMinor ?? 0,
+      );
+      const cashExpense = Number(agg.cashExpenseMinor ?? 0);
+
+      if (
+        billed !== received + receivable ||
+        received !== cash + bank + thirdParty ||
+        netCash !== openCash + cashReceived - cashRefunded - cashExpense
+      ) {
+        arithmeticMatched = false;
+      }
+    }
+
+    if (arithmeticMatched) {
+      s403Pass = true;
+    }
+  }
+
+  // --- S4-04 Disaster Recovery & Tampered Backup Rejection Validation ---
+  let s404Pass = false;
+  if (dr?.recovery_drill_passed === true) {
+    const srcHash =
+      dr.source_row_hash ||
+      dr.live_evidence?.source_row_hash ||
+      dr.live_drill_evidence?.verification?.sourceRowsSha256;
+    const dstHash =
+      dr.restored_row_hash ||
+      dr.live_evidence?.restored_row_hash ||
+      dr.live_drill_evidence?.verification?.restoredRowsSha256;
+
+    const hashMatched =
+      typeof srcHash === "string" &&
+      typeof dstHash === "string" &&
+      srcHash.length > 0 &&
+      srcHash === dstHash;
+
+    const rpo = Number(
+      dr.rpo_rto_assessment?.rpo?.measuredSeconds ?? dr.rpo_seconds,
+    );
+    const rto = Number(
+      dr.rpo_rto_assessment?.rto?.measuredSeconds ?? dr.rto_seconds,
+    );
+    const rpoTarget = Number(dr.rpo_rto_assessment?.rpo?.targetSeconds ?? 900);
+    const rtoTarget = Number(
+      dr.rpo_rto_assessment?.rto?.targetSeconds ?? 14400,
+    );
+
+    const rpoRtoValid =
+      !isNaN(rpo) &&
+      !isNaN(rto) &&
+      rpo >= 0 &&
+      rto >= 0 &&
+      rpo <= rpoTarget &&
+      rto <= rtoTarget;
+
+    const ts =
+      dr.drill_timestamp ||
+      dr.backup_timestamp ||
+      dr.live_evidence?.timestamp ||
+      dr.live_drill_evidence?.timing?.verifiedAt;
+    const yearValid = !ts || new Date(ts).getFullYear() >= 2026;
+
+    if (hashMatched && rpoRtoValid && yearValid) {
+      s404Pass = true;
+    }
+  }
 
   const result = {
     "S4-01": s401Pass
       ? "PASS"
       : fefo?.http_status === 200 &&
-          readModel?.allocationStatus === "PREVIEW_COMPLETE" &&
-          readModel?.readOnly === true
+          s401ReadModel?.allocationStatus === "PREVIEW_COMPLETE" &&
+          Array.isArray(s401ReadModel?.allocations) &&
+          s401ReadModel.allocations.length > 0
         ? "UNVERIFIED"
         : "FAIL",
     "S4-02": s402Pass
       ? "PASS"
-      : stock?.http_status === 409 &&
-          (stock?.response_snippet?.error?.code ===
-            "NEGATIVE_STOCK_FORBIDDEN" ||
-            stock?.response_snippet?.error?.code ===
-              "QUANTITY_EXCEEDS_REMAINING")
+      : stock?.http_status === 409
         ? "UNVERIFIED"
         : "FAIL",
     "S4-03": s403Pass
       ? "PASS"
-      : finance?.http_status === 200 &&
-          health?.status === "BALANCED" &&
-          health?.isBalanced === true &&
-          health?.unresolvedExceptionCount === 0
+      : finance?.http_status === 200 && health?.status === "BALANCED"
         ? "UNVERIFIED"
         : "FAIL",
     "S4-04": s404Pass ? "PASS" : "UNVERIFIED",

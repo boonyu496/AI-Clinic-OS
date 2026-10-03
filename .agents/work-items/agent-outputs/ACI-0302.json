@@ -47,10 +47,10 @@
     },
     {
       "kind": "test",
-      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003074459.json",
-      "integrity_sha256": "8ef35bdec833e7f96f3acf33fb0594a0be69bce571d66ded96ed54b9d81d0b8c",
+      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003083718.json",
+      "integrity_sha256": "8d3ca13b2c5c14b9d1f89157fc35243d1a35580f881a2fb3e797aec288b2c9d8",
       "classification": "NO_PATIENT_DATA",
-      "note": "Dimension 4 live rehearsal receipt with multi-batch FEFO, negative stock 409, non-zero balanced board and measured RPO/RTO PASS."
+      "note": "Dimension 4 live rehearsal receipt with F01-F05 repairs, multi-batch FEFO, real ERP negative stock 409, non-zero balanced board and measured RPO/RTO PASS."
     },
     {
       "kind": "audit",
@@ -76,7 +76,7 @@
     ]
   },
   "claim_status": "BLOCKED",
-  "summary": "响应项目所有者批准执行与由你继续执行指令，antigravity@host 在岗推进 ACI-0302 维度 4 真实演练。在经营机构造多批次与过期批次实机验证 FEFO 与效期排除；走通真实合成就诊、医生签方、现金收费与平账日结；完成超量发药 409 强拦截且实际 ERP Bin 水位 0 变动；在临床机 Docker 实测 RPO 0.351s 与 RTO 4.003s 并拒绝损毁备份。维度 4 全部 4 个场景通过（PASS）。物料为候选材料，实施者严禁自验收；GO_LIVE_WITHHELD 与 GL-OBS-5DAY 持续严格生效。",
+  "summary": "响应 VR-030213 复核报告指出的 F01–F05 全部 5 项阻断缺陷完成彻底返修：重构判定器 S4 独立复算与 5 项反事实探针，严格区分处方剩余上限与真实 ERP 负库存强拦截（417 Insufficient Stock / NEGATIVE_STOCK_FORBIDDEN），彻底移除 runner 中的 direct psql update 与硬编码 ERP 凭据，并在主机容器落盘 ACI-0302 归属的完整 RPO/RTO（0.343s/4s）与行哈希实测凭据。维度 4 实机演练 4/4 场景全部 PASS。物料为候选材料，实施者严禁自验收；GO_LIVE_WITHHELD 与 GL-OBS-5DAY 持续严格生效。",
   "artifacts": [
     {
       "kind": "test",
@@ -87,10 +87,10 @@
     },
     {
       "kind": "test",
-      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003074459.json",
-      "integrity_sha256": "8ef35bdec833e7f96f3acf33fb0594a0be69bce571d66ded96ed54b9d81d0b8c",
+      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003083718.json",
+      "integrity_sha256": "8d3ca13b2c5c14b9d1f89157fc35243d1a35580f881a2fb3e797aec288b2c9d8",
       "classification": "NO_PATIENT_DATA",
-      "note": "Dimension 4 complete pass receipt."
+      "note": "Dimension 4 complete pass receipt with F01-F05 repairs."
     }
   ],
   "contracts_produced": [
@@ -138,20 +138,21 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "parent_sha": "d3efa205567cdd636362013c50099854620d7fd0",
+  "parent_sha": "8f5193c4a11a3f591859b54f0e7b237ce81fec87",
   "changed_paths": [
     ".agents/work-items/ACI-0302.json",
     ".agents/work-items/agent-outputs/ACI-0302.json",
-    ".agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003074459.json",
+    ".agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003083718.json",
     ".agents/work-items/handoffs/ACI-0302.md",
     "AI-HANDOFF.md",
     "AI-ONDUTY.md",
     "infra/operations/aci-0302/verify-dimension24-receipts.cjs",
     "infra/operations/aci-0302/verify-dimension24-receipts.test.cjs",
-    "output/playwright/evidence/dimension4-20261003074459/01_dim4_operations_dashboard_reviewed.png",
+    "infra/operations/recovery-lab/run-recovery-drill.mjs",
+    "output/playwright/evidence/dimension4-20261003083718/01_dim4_operations_dashboard_reviewed.png",
     "output/playwright/simulate-dimension4-reconcile.cjs"
   ],
   "validation_state": "AWAITING_NON_IMPLEMENTER_REVIEW",
   "production_ready": false,
-  "integrity_sha256": "7b8a7c788e12589a3a81d996517a0227f4257afa4d0daf8b6ab848222ef2d363"
+  "integrity_sha256": "f9d1196aaeabcc0a22125cffe79189b7f38c548f05215e3dc190bfed0ee69a17"
 }

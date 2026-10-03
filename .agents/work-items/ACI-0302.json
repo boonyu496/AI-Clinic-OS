@@ -69,12 +69,12 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0302.json",
-    "integrity_sha256": "62366cbbc9cca56a39004761900e29ddf986f8ccb58b6f564b33075f5df09d83",
-    "note": "antigravity@host consolidated baseline incorporating Dimension 4 live rehearsal PASS"
+    "integrity_sha256": "f9d1196aaeabcc0a22125cffe79189b7f38c548f05215e3dc190bfed0ee69a17",
+    "note": "antigravity@host consolidated baseline incorporating Dimension 4 live rehearsal PASS with F01-F05 repairs"
   },
   "validation_report_ref": {
-    "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030211.json",
-    "integrity_sha256": "a4ba0e253199e67d2abdceb0381efb43124f2d75b1510dc17038eb1dc5cc3631"
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030213.json",
+    "integrity_sha256": "0249a1b9dc24640aeb41e51b9543a76676395ff7f63d97c149c6322d692eb603"
   },
-  "integrity_sha256": "2ff2c7abdbde89e11cbc1f055626d08fdd9b9be60b1807176c9fb0da0eb6bee5"
+  "integrity_sha256": "97120d7541b65a349eb2cd0fe2e67d7cecf6c9c8153807f051ceb2c71598b509"
 }

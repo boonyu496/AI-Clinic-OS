@@ -242,6 +242,41 @@ test("complete dimension 4 receipt with live multi-batch FEFO, negative stock 40
             readModel: {
               allocationStatus: "PREVIEW_COMPLETE",
               readOnly: true,
+              asOfDate: "2026-10-03",
+              allocations: [
+                {
+                  batchId: "SYN-BATCH-20270101",
+                  expiryDate: "2027-01-01",
+                  allocatedBaseQuantity: "5",
+                },
+              ],
+              excludedBatches: [
+                {
+                  batchId: "SYN-BATCH-EXPIRED",
+                  expiryDate: "2025-01-01",
+                  reason: "EXPIRED",
+                },
+              ],
+            },
+          },
+        },
+        multi_batch_response_snippet: {
+          data: {
+            readModel: {
+              allocationStatus: "PREVIEW_COMPLETE",
+              readOnly: true,
+              allocations: [
+                {
+                  batchId: "SYN-BATCH-20270101",
+                  expiryDate: "2027-01-01",
+                  allocatedBaseQuantity: "10",
+                },
+                {
+                  batchId: "SYN-BATCH-20260920",
+                  expiryDate: "2028-12-31",
+                  allocatedBaseQuantity: "5",
+                },
+              ],
             },
           },
         },
@@ -251,10 +286,14 @@ test("complete dimension 4 receipt with live multi-batch FEFO, negative stock 40
       {
         scenario_id: "S4-02",
         http_status: 409,
-        response_snippet: {
-          error: { code: "QUANTITY_EXCEEDS_REMAINING" },
-        },
         signed_prescription_present: true,
+        response_snippet: {
+          error: { code: "NEGATIVE_STOCK_FORBIDDEN" },
+        },
+        pre_probe_watermarks: { binQty: 55, steCount: 23 },
+        post_probe_watermarks: { binQty: 55, steCount: 23 },
+        stock_delta: 0,
+        negative_stock_code_observed: true,
         negative_stock_prevented: true,
       },
       {
@@ -268,19 +307,47 @@ test("complete dimension 4 receipt with live multi-batch FEFO, negative stock 40
                 status: "BALANCED",
                 isBalanced: true,
                 unresolvedExceptionCount: 0,
-                postedChargeCount: 1,
+                varianceMinor: 0,
+                postedChargeCount: 5,
               },
             },
           },
+        },
+        detailed_reconciliation_health: {
+          status: "BALANCED",
+          isBalanced: true,
+          unresolvedExceptionCount: 0,
+          varianceMinor: 0,
+          postedChargeCount: 5,
+        },
+        daily_summary_aggregate: {
+          postedChargeCount: 5,
+          billedTotalMinor: 500,
+          receivedTotalMinor: 500,
+          receivableTotalMinor: 0,
+          cashTotalMinor: 500,
+          bankTotalMinor: 0,
+          thirdPartyTotalMinor: 0,
+          netCashDrawerMinor: 500,
+          openingCashDrawerMinor: 0,
+          cashReceivedMinor: 500,
+          cashRefundedMinor: 0,
         },
       },
       {
         scenario_id: "S4-04",
         recovery_drill_passed: true,
+        source_row_hash: "hash-abc-123",
+        restored_row_hash: "hash-abc-123",
+        drill_timestamp: "2026-10-03T07:44:59.000Z",
         rpo_rto_assessment: {
-          rpo: { passed: true, measuredSeconds: 0.376 },
-          rto: { passed: true, measuredSeconds: 4.126 },
+          rpo: { passed: true, measuredSeconds: 0.351, targetSeconds: 900 },
+          rto: { passed: true, measuredSeconds: 4.003, targetSeconds: 14400 },
         },
+        corrupted_backup_rejections: [
+          { testCase: "CIPHERTEXT_CORRUPTED", rejected: true },
+          { testCase: "AUTH_TAG_TAMPERED", rejected: true },
+        ],
       },
     ],
   };
@@ -297,4 +364,145 @@ test("complete dimension 4 receipt with live multi-batch FEFO, negative stock 40
   assert.equal(decision.negative_stock_forbidden_strictly, true);
   assert.equal(decision.reconciliation_and_decimal_precision_verified, true);
   assert.equal(decision.recovery_rpo_rto_and_corrupted_backup_rejected, true);
+});
+
+test("counterfactual probe: verifier rejects S4-01 with deleted allocations", () => {
+  const receipt = {
+    scenarios_results: [
+      {
+        scenario_id: "S4-01",
+        http_status: 200,
+        response_snippet: {
+          data: {
+            readModel: {
+              allocationStatus: "PREVIEW_COMPLETE",
+              readOnly: true,
+              // allocations deleted
+            },
+          },
+        },
+        multi_batch_fefo_verified: true,
+        expired_batch_excluded: true,
+      },
+    ],
+  };
+  const decision = reviewDimension4Receipt(receipt);
+  assert.equal(decision.scenario_statuses["S4-01"], "FAIL");
+  assert.equal(decision.dimension4_result, "FAIL");
+});
+
+test("counterfactual probe: verifier rejects S4-02 with stock mutation or non-zero delta", () => {
+  const receipt = {
+    scenarios_results: [
+      {
+        scenario_id: "S4-02",
+        http_status: 409,
+        signed_prescription_present: true,
+        response_snippet: {
+          error: { code: "NEGATIVE_STOCK_FORBIDDEN" },
+        },
+        pre_probe_watermarks: { binQty: 55, steCount: 23 },
+        post_probe_watermarks: { binQty: 54, steCount: 23 },
+        stock_delta: 1,
+        negative_stock_code_observed: true,
+        negative_stock_prevented: true,
+      },
+    ],
+  };
+  const decision = reviewDimension4Receipt(receipt);
+  assert.notEqual(decision.scenario_statuses["S4-02"], "PASS");
+  assert.equal(decision.negative_stock_forbidden_strictly, false);
+});
+
+test("counterfactual probe: verifier rejects S4-02 with QUANTITY_EXCEEDS_REMAINING only", () => {
+  const receipt = {
+    scenarios_results: [
+      {
+        scenario_id: "S4-02",
+        http_status: 409,
+        signed_prescription_present: true,
+        response_snippet: {
+          error: { code: "QUANTITY_EXCEEDS_REMAINING" },
+        },
+        pre_probe_watermarks: { binQty: 55, steCount: 23 },
+        post_probe_watermarks: { binQty: 55, steCount: 23 },
+        stock_delta: 0,
+        negative_stock_prevented: true,
+      },
+    ],
+  };
+  const decision = reviewDimension4Receipt(receipt);
+  assert.notEqual(decision.scenario_statuses["S4-02"], "PASS");
+  assert.equal(decision.negative_stock_forbidden_strictly, false);
+});
+
+test("counterfactual probe: verifier rejects S4-03 with arithmetic mismatch", () => {
+  const receipt = {
+    scenarios_results: [
+      {
+        scenario_id: "S4-03",
+        http_status: 200,
+        detailed_reconciliation_health: {
+          status: "BALANCED",
+          isBalanced: true,
+          unresolvedExceptionCount: 0,
+          varianceMinor: 0,
+          postedChargeCount: 5,
+        },
+        daily_summary_aggregate: {
+          postedChargeCount: 5,
+          billedTotalMinor: 500,
+          receivedTotalMinor: 9999, // tampered!
+          receivableTotalMinor: 0,
+          cashTotalMinor: 500,
+          bankTotalMinor: 0,
+          thirdPartyTotalMinor: 0,
+          netCashDrawerMinor: 500,
+          openingCashDrawerMinor: 0,
+          cashReceivedMinor: 500,
+          cashRefundedMinor: 0,
+        },
+      },
+    ],
+  };
+  const decision = reviewDimension4Receipt(receipt);
+  assert.notEqual(decision.scenario_statuses["S4-03"], "PASS");
+  assert.equal(decision.reconciliation_and_decimal_precision_verified, false);
+});
+
+test("counterfactual probe: verifier rejects S4-04 with mismatched hash, year 2000, or excessive RPO", () => {
+  const base = {
+    scenario_id: "S4-04",
+    recovery_drill_passed: true,
+    source_row_hash: "hash-abc",
+    restored_row_hash: "hash-abc",
+    drill_timestamp: "2026-10-03T07:44:59.000Z",
+    rpo_rto_assessment: {
+      rpo: { passed: true, measuredSeconds: 0.351, targetSeconds: 900 },
+      rto: { passed: true, measuredSeconds: 4.003, targetSeconds: 14400 },
+    },
+  };
+
+  const hashMismatch = reviewDimension4Receipt({
+    scenarios_results: [{ ...base, restored_row_hash: "mismatch" }],
+  });
+  assert.notEqual(hashMismatch.scenario_statuses["S4-04"], "PASS");
+
+  const year2000 = reviewDimension4Receipt({
+    scenarios_results: [{ ...base, drill_timestamp: "2000-01-01T00:00:00Z" }],
+  });
+  assert.notEqual(year2000.scenario_statuses["S4-04"], "PASS");
+
+  const rpoExceeded = reviewDimension4Receipt({
+    scenarios_results: [
+      {
+        ...base,
+        rpo_rto_assessment: {
+          ...base.rpo_rto_assessment,
+          rpo: { passed: true, measuredSeconds: 99999, targetSeconds: 900 },
+        },
+      },
+    ],
+  });
+  assert.notEqual(rpoExceeded.scenario_statuses["S4-04"], "PASS");
 });
