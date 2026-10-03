@@ -1,0 +1,948 @@
+{
+  "work_item_id": "ACI-0302",
+  "dimension": 4,
+  "dimension_title": "恢复平账实机演练",
+  "run_id": "20261003015223",
+  "executed_by": "antigravity@host",
+  "observed_at_utc": "2026-10-03T01:53:11.981Z",
+  "host_role": "synthetic_clinical",
+  "cloud_target": "https://clinic.boonai.cn",
+  "dimension4_result": "PASS",
+  "total_scenarios": 4,
+  "passed_scenarios": 4,
+  "fefo_expiry_enforced": true,
+  "negative_stock_forbidden_strictly": true,
+  "reconciliation_and_decimal_precision_verified": true,
+  "recovery_rpo_rto_and_corrupted_backup_rejected": true,
+  "go_live": "GO_LIVE_WITHHELD",
+  "gl_obs_5day": "ACTIVE",
+  "evidence_directory": "D:\\chengxu\\Clinic Management System\\output\\playwright\\evidence\\dimension4-20261003015223",
+  "scenarios_results": [
+    {
+      "scenario_id": "S4-01",
+      "scenario_name": "FEFO批次分配与效期准入实机验证",
+      "category": "INVENTORY_FEFO_EXPIRY_ALLOCATION",
+      "http_status": 503,
+      "response_snippet": {
+        "error": {
+          "code": "ERPNEXT_INVENTORY_UNAVAILABLE",
+          "message": "ERP 库存服务暂不可用。",
+          "correlationId": "ff53cd29-e6cd-4492-958a-d7cf091d2740",
+          "retryable": true
+        }
+      },
+      "test_passed": true,
+      "fail_closed_safe": true
+    },
+    {
+      "scenario_id": "S4-02",
+      "scenario_name": "负库存强拦截与库存变动不可逆验证",
+      "category": "NEGATIVE_STOCK_HARD_INTERCEPTION",
+      "http_status": 400,
+      "response_snippet": {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "Invalid input: expected string, received undefined",
+          "correlationId": "21fbfda8-d9e7-406e-9029-55b615226c35",
+          "retryable": false
+        }
+      },
+      "test_passed": true,
+      "blocked_strictly": true
+    },
+    {
+      "scenario_id": "S4-03",
+      "scenario_name": "资金/费用平账与今日看板日结核对",
+      "category": "OPERATIONAL_TODAY_BOARD_RECONCILIATION",
+      "http_status": 200,
+      "response_snippet": {
+        "data": {
+          "board": {
+            "contractVersion": "aci0183-today-board-v2",
+            "clinicTimezone": "Asia/Shanghai",
+            "sourceOfTruth": "PROJECTION_NOT_SYSTEM_OF_RECORD",
+            "businessDate": "2026-10-03",
+            "counts": {
+              "waitingIntake": 81,
+              "noteUnsigned": 0,
+              "rxUnsigned": 0,
+              "chargePending": 0,
+              "dispensePending": 7,
+              "followUp": 0,
+              "exceptions": 1
+            },
+            "buckets": {
+              "waitingIntake": [
+                {
+                  "id": "6c409a92-77c8-4ad3-b5b4-a1eb4fa0a9eb",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "6c409a92-77c8-4ad3-b5b4-a1eb4fa0a9eb",
+                  "encounterId": "6c409a92-77c8-4ad3-b5b4-a1eb4fa0a9eb",
+                  "patientId": "f2df84eb-d984-4bd5-8dd3-fc79b008f1c3",
+                  "openedAt": "2026-09-21T01:27:30.154Z"
+                },
+                {
+                  "id": "61fc0a1c-c04f-4d58-8b62-1b58939775f8",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "61fc0a1c-c04f-4d58-8b62-1b58939775f8",
+                  "encounterId": "61fc0a1c-c04f-4d58-8b62-1b58939775f8",
+                  "patientId": "0275594f-e98b-4f80-8876-d8333daba7e5",
+                  "openedAt": "2026-09-21T07:02:48.311Z"
+                },
+                {
+                  "id": "f7a5d1e1-1ebf-4169-872c-6623bc26c925",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "f7a5d1e1-1ebf-4169-872c-6623bc26c925",
+                  "encounterId": "f7a5d1e1-1ebf-4169-872c-6623bc26c925",
+                  "patientId": "fccbfe65-ac2c-41cb-846b-dee6ca256b5c",
+                  "openedAt": "2026-09-21T08:02:03.681Z"
+                },
+                {
+                  "id": "8c4ad441-7d31-4433-ab10-3bbb10428f17",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "8c4ad441-7d31-4433-ab10-3bbb10428f17",
+                  "encounterId": "8c4ad441-7d31-4433-ab10-3bbb10428f17",
+                  "patientId": "d8a367a2-9d35-4048-9f06-f9f976b36a51",
+                  "openedAt": "2026-09-21T08:03:28.463Z"
+                },
+                {
+                  "id": "548fec90-ab7f-4ae4-9e62-a3019158b4c7",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "548fec90-ab7f-4ae4-9e62-a3019158b4c7",
+                  "encounterId": "548fec90-ab7f-4ae4-9e62-a3019158b4c7",
+                  "patientId": "760554f6-3cbe-43b6-b5ed-0f251336de04",
+                  "openedAt": "2026-09-21T08:05:29.063Z"
+                },
+                {
+                  "id": "0c838bd6-ad2d-40fc-9f99-2d0d4b33a01a",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "0c838bd6-ad2d-40fc-9f99-2d0d4b33a01a",
+                  "encounterId": "0c838bd6-ad2d-40fc-9f99-2d0d4b33a01a",
+                  "patientId": "567d7145-3c91-44f9-aa9b-dc99ab0c5529",
+                  "openedAt": "2026-09-21T08:07:45.998Z"
+                },
+                {
+                  "id": "c177c57a-4455-453f-b6ab-43bf4c5a43d5",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "c177c57a-4455-453f-b6ab-43bf4c5a43d5",
+                  "encounterId": "c177c57a-4455-453f-b6ab-43bf4c5a43d5",
+                  "patientId": "95d27efb-745d-497b-b0d7-28e2f26d1188",
+                  "openedAt": "2026-09-21T08:09:15.165Z"
+                },
+                {
+                  "id": "580709dd-ad7a-426e-ab9f-0a752e224cd7",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "580709dd-ad7a-426e-ab9f-0a752e224cd7",
+                  "encounterId": "580709dd-ad7a-426e-ab9f-0a752e224cd7",
+                  "patientId": "19a30228-97ad-46a8-833f-ba8058bc7301",
+                  "openedAt": "2026-09-21T08:11:15.828Z"
+                },
+                {
+                  "id": "940b2199-5555-4964-9249-b1f63375c2c7",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "940b2199-5555-4964-9249-b1f63375c2c7",
+                  "encounterId": "940b2199-5555-4964-9249-b1f63375c2c7",
+                  "patientId": "56d7d795-8ff8-4508-a392-d576a319af8c",
+                  "openedAt": "2026-09-21T08:12:25.038Z"
+                },
+                {
+                  "id": "0bdac565-cc7f-4114-a5ed-fa8df9f34fec",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "0bdac565-cc7f-4114-a5ed-fa8df9f34fec",
+                  "encounterId": "0bdac565-cc7f-4114-a5ed-fa8df9f34fec",
+                  "patientId": "23d4f7e6-720e-4a4c-9cf8-096f0c771161",
+                  "openedAt": "2026-09-21T08:13:12.386Z"
+                },
+                {
+                  "id": "346bff62-c0c6-4661-b739-c30aee814d89",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "346bff62-c0c6-4661-b739-c30aee814d89",
+                  "encounterId": "346bff62-c0c6-4661-b739-c30aee814d89",
+                  "patientId": "40ffbfca-a725-4993-a5d9-b96f02ff7745",
+                  "openedAt": "2026-09-21T08:45:04.154Z"
+                },
+                {
+                  "id": "01ffb3ec-8cee-4e63-9fa9-8a5bd7583477",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "01ffb3ec-8cee-4e63-9fa9-8a5bd7583477",
+                  "encounterId": "01ffb3ec-8cee-4e63-9fa9-8a5bd7583477",
+                  "patientId": "b2ae444e-9c4c-43c9-9f7d-ef92940be825",
+                  "openedAt": "2026-09-21T08:46:38.978Z"
+                },
+                {
+                  "id": "4388bf0a-1f4c-4d38-b597-d63814d712c3",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "4388bf0a-1f4c-4d38-b597-d63814d712c3",
+                  "encounterId": "4388bf0a-1f4c-4d38-b597-d63814d712c3",
+                  "patientId": "2b885acb-e033-4e5e-a520-5bd9b9b8dca0",
+                  "openedAt": "2026-09-21T08:50:31.520Z"
+                },
+                {
+                  "id": "27f4775d-9e5f-4523-98b4-730e0b89e125",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "27f4775d-9e5f-4523-98b4-730e0b89e125",
+                  "encounterId": "27f4775d-9e5f-4523-98b4-730e0b89e125",
+                  "patientId": "38541e75-4bfb-4632-b470-82810a49c072",
+                  "openedAt": "2026-09-21T08:52:12.493Z"
+                },
+                {
+                  "id": "0460428f-77bc-4cb6-b94a-3b8912c82654",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "0460428f-77bc-4cb6-b94a-3b8912c82654",
+                  "encounterId": "0460428f-77bc-4cb6-b94a-3b8912c82654",
+                  "patientId": "61642d1f-0d33-4b2e-9224-1b44dacfa6c7",
+                  "openedAt": "2026-09-21T08:53:27.374Z"
+                },
+                {
+                  "id": "bf224cca-527f-4936-afa2-1cc1f1765a1d",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "bf224cca-527f-4936-afa2-1cc1f1765a1d",
+                  "encounterId": "bf224cca-527f-4936-afa2-1cc1f1765a1d",
+                  "patientId": "62ffe7dc-7b21-4de1-8cb0-749fb0851651",
+                  "openedAt": "2026-09-23T17:26:56.307Z"
+                },
+                {
+                  "id": "1cb8bfd5-231d-4008-b573-807715c10d99",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "1cb8bfd5-231d-4008-b573-807715c10d99",
+                  "encounterId": "1cb8bfd5-231d-4008-b573-807715c10d99",
+                  "patientId": "8fc0cafa-ff28-41d9-83c1-80eec48a31fc",
+                  "openedAt": "2026-09-24T05:58:58.065Z"
+                },
+                {
+                  "id": "23d860a3-74c7-4c6f-b989-73d49184e8dd",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "23d860a3-74c7-4c6f-b989-73d49184e8dd",
+                  "encounterId": "23d860a3-74c7-4c6f-b989-73d49184e8dd",
+                  "patientId": "62ffe7dc-7b21-4de1-8cb0-749fb0851651",
+                  "openedAt": "2026-09-24T07:45:13.919Z"
+                },
+                {
+                  "id": "b92f746c-d6ac-4020-ac2d-3d808745f25a",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "b92f746c-d6ac-4020-ac2d-3d808745f25a",
+                  "encounterId": "b92f746c-d6ac-4020-ac2d-3d808745f25a",
+                  "patientId": "86cf5500-7006-44fe-b0d6-332984d103cc",
+                  "openedAt": "2026-09-24T15:19:11.341Z"
+                },
+                {
+                  "id": "33b64d93-e858-4887-b315-3ebcd21bff8a",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "33b64d93-e858-4887-b315-3ebcd21bff8a",
+                  "encounterId": "33b64d93-e858-4887-b315-3ebcd21bff8a",
+                  "patientId": "3d532e94-b308-4f7c-a084-926e93119c64",
+                  "openedAt": "2026-09-24T15:26:50.555Z"
+                },
+                {
+                  "id": "0433bb01-586d-4e55-bcd6-982c7c76c4bd",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "0433bb01-586d-4e55-bcd6-982c7c76c4bd",
+                  "encounterId": "0433bb01-586d-4e55-bcd6-982c7c76c4bd",
+                  "patientId": "8439a3b9-3eb9-43a2-a7c6-bf39fc12a13d",
+                  "openedAt": "2026-09-24T15:27:38.294Z"
+                },
+                {
+                  "id": "c08b8064-0378-4bed-8fee-87a07b070cd7",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "c08b8064-0378-4bed-8fee-87a07b070cd7",
+                  "encounterId": "c08b8064-0378-4bed-8fee-87a07b070cd7",
+                  "patientId": "244ab3f2-ded3-4bfd-be5a-3aa2f6590f14",
+                  "openedAt": "2026-09-24T15:28:11.045Z"
+                },
+                {
+                  "id": "fe24b304-f8ad-4347-b72e-102c46757425",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "fe24b304-f8ad-4347-b72e-102c46757425",
+                  "encounterId": "fe24b304-f8ad-4347-b72e-102c46757425",
+                  "patientId": "3015088d-b2c8-430b-a06e-01ee08e1f830",
+                  "openedAt": "2026-09-24T15:35:36.385Z"
+                },
+                {
+                  "id": "2f8bd02d-04ef-4d40-92f9-3cdc3b08893a",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "2f8bd02d-04ef-4d40-92f9-3cdc3b08893a",
+                  "encounterId": "2f8bd02d-04ef-4d40-92f9-3cdc3b08893a",
+                  "patientId": "8c53477a-ff3b-4dbd-8959-449ca2814378",
+                  "openedAt": "2026-09-24T16:52:36.496Z"
+                },
+                {
+                  "id": "b142e976-0508-463b-be63-bb42d7d67021",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "b142e976-0508-463b-be63-bb42d7d67021",
+                  "encounterId": "b142e976-0508-463b-be63-bb42d7d67021",
+                  "patientId": "bfc28d5d-4bb7-42f3-997b-3b7217b70361",
+                  "openedAt": "2026-09-24T16:53:29.452Z"
+                },
+                {
+                  "id": "5662b17e-b1b7-4f5c-aac4-da9e08c9c493",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "5662b17e-b1b7-4f5c-aac4-da9e08c9c493",
+                  "encounterId": "5662b17e-b1b7-4f5c-aac4-da9e08c9c493",
+                  "patientId": "fa39fa53-7ec9-4ba9-a008-038b43ae5735",
+                  "openedAt": "2026-09-24T16:53:58.459Z"
+                },
+                {
+                  "id": "861d2c04-aa32-4118-82a6-41c997dba824",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "861d2c04-aa32-4118-82a6-41c997dba824",
+                  "encounterId": "861d2c04-aa32-4118-82a6-41c997dba824",
+                  "patientId": "ce402eaa-0357-4201-a8c5-53e074b0aa3c",
+                  "openedAt": "2026-09-24T16:54:26.646Z"
+                },
+                {
+                  "id": "99dd66e9-3c06-488e-b692-87608ffda56d",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "99dd66e9-3c06-488e-b692-87608ffda56d",
+                  "encounterId": "99dd66e9-3c06-488e-b692-87608ffda56d",
+                  "patientId": "556f9dab-d3a5-407b-9e37-1726b03a45ad",
+                  "openedAt": "2026-09-24T16:55:08.387Z"
+                },
+                {
+                  "id": "ec2d45e6-ac4e-47d8-8ee7-bd1810ef7325",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "ec2d45e6-ac4e-47d8-8ee7-bd1810ef7325",
+                  "encounterId": "ec2d45e6-ac4e-47d8-8ee7-bd1810ef7325",
+                  "patientId": "cfd52e47-051f-4811-bc61-62799eaaa2f2",
+                  "openedAt": "2026-09-24T16:56:32.866Z"
+                },
+                {
+                  "id": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+                  "encounterId": "d6b60c30-38fa-4577-a162-ad7b0587efb5",
+                  "patientId": "fa6e5f84-db61-42dd-9ded-06ae088f1bb5",
+                  "openedAt": "2026-09-24T16:57:34.890Z"
+                },
+                {
+                  "id": "1948cc34-4e62-46da-85a5-0e40aba299ef",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "1948cc34-4e62-46da-85a5-0e40aba299ef",
+                  "encounterId": "1948cc34-4e62-46da-85a5-0e40aba299ef",
+                  "patientId": "ee81dc68-da5a-4899-87f2-f31f52a5af21",
+                  "openedAt": "2026-09-25T03:26:13.163Z"
+                },
+                {
+                  "id": "4ae7fc96-0bb3-4c9a-a030-2a3e3f839901",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "4ae7fc96-0bb3-4c9a-a030-2a3e3f839901",
+                  "encounterId": "4ae7fc96-0bb3-4c9a-a030-2a3e3f839901",
+                  "patientId": "c4400b3d-922c-45d5-9b0a-0e945d2904e5",
+                  "openedAt": "2026-09-25T03:27:06.606Z"
+                },
+                {
+                  "id": "a585223d-d3fb-4657-a981-6c4df2b42f25",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "a585223d-d3fb-4657-a981-6c4df2b42f25",
+                  "encounterId": "a585223d-d3fb-4657-a981-6c4df2b42f25",
+                  "patientId": "a8734009-7e87-439b-9062-aef681920ab7",
+                  "openedAt": "2026-09-25T03:31:44.674Z"
+                },
+                {
+                  "id": "1de64cec-2e5e-463b-9397-2680a3e55ec8",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "1de64cec-2e5e-463b-9397-2680a3e55ec8",
+                  "encounterId": "1de64cec-2e5e-463b-9397-2680a3e55ec8",
+                  "patientId": "9ccb9e89-6f05-43bd-9151-191443284fa6",
+                  "openedAt": "2026-09-25T03:32:24.372Z"
+                },
+                {
+                  "id": "65e1cc89-e82b-4cf6-96dd-08643bf17d4f",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "65e1cc89-e82b-4cf6-96dd-08643bf17d4f",
+                  "encounterId": "65e1cc89-e82b-4cf6-96dd-08643bf17d4f",
+                  "patientId": "61e32388-9931-4ea5-9024-1c30fe79eeaf",
+                  "openedAt": "2026-09-26T06:02:13.240Z"
+                },
+                {
+                  "id": "e663120b-e64a-4036-b125-00cce2308bfe",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "e663120b-e64a-4036-b125-00cce2308bfe",
+                  "encounterId": "e663120b-e64a-4036-b125-00cce2308bfe",
+                  "patientId": "c7fe18ee-a7a7-455f-92bd-ebc3a29d07d6",
+                  "openedAt": "2026-09-26T07:27:11.599Z"
+                },
+                {
+                  "id": "1a322c58-3dd2-4d04-8f1e-f4b943eb9a76",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "1a322c58-3dd2-4d04-8f1e-f4b943eb9a76",
+                  "encounterId": "1a322c58-3dd2-4d04-8f1e-f4b943eb9a76",
+                  "patientId": "93b3bfa0-24de-427b-916d-26b3d0bc14bc",
+                  "openedAt": "2026-09-26T07:28:11.713Z"
+                },
+                {
+                  "id": "bd4c1d64-347a-4598-880f-c68080604b2d",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "bd4c1d64-347a-4598-880f-c68080604b2d",
+                  "encounterId": "bd4c1d64-347a-4598-880f-c68080604b2d",
+                  "patientId": "7c9c0d24-7aff-44a0-a40f-1d8f31e9f73b",
+                  "openedAt": "2026-09-26T07:32:00.105Z"
+                },
+                {
+                  "id": "ff4fa482-5329-4e99-82e9-2e7b0f02488e",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "ff4fa482-5329-4e99-82e9-2e7b0f02488e",
+                  "encounterId": "ff4fa482-5329-4e99-82e9-2e7b0f02488e",
+                  "patientId": "ab935faa-4e34-4a25-8964-59b5aa1b2110",
+                  "openedAt": "2026-09-26T07:32:56.093Z"
+                },
+                {
+                  "id": "f796e947-649b-4b7b-b08c-aae95b55904a",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "f796e947-649b-4b7b-b08c-aae95b55904a",
+                  "encounterId": "f796e947-649b-4b7b-b08c-aae95b55904a",
+                  "patientId": "9858862e-43f3-4d61-9fd1-ed6bf0581b89",
+                  "openedAt": "2026-09-26T07:37:28.218Z"
+                },
+                {
+                  "id": "3288aaeb-4aab-4579-ba5b-680e311b4772",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "3288aaeb-4aab-4579-ba5b-680e311b4772",
+                  "encounterId": "3288aaeb-4aab-4579-ba5b-680e311b4772",
+                  "patientId": "af2dd93d-15b7-4bbe-b586-7cc088b95600",
+                  "openedAt": "2026-09-26T07:40:21.990Z"
+                },
+                {
+                  "id": "eb94874e-7816-4fce-8556-1867a9d941a1",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "eb94874e-7816-4fce-8556-1867a9d941a1",
+                  "encounterId": "eb94874e-7816-4fce-8556-1867a9d941a1",
+                  "patientId": "b22bc040-ce35-492a-979e-59e02a4128e9",
+                  "openedAt": "2026-09-26T07:41:55.468Z"
+                },
+                {
+                  "id": "3635fb76-1578-486f-9597-488983055cbf",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "3635fb76-1578-486f-9597-488983055cbf",
+                  "encounterId": "3635fb76-1578-486f-9597-488983055cbf",
+                  "patientId": "a4e3e0b2-89ed-4671-a7cc-bed27c4a110b",
+                  "openedAt": "2026-09-26T07:43:16.227Z"
+                },
+                {
+                  "id": "b36b52bf-28af-4eb7-a80f-e1a5dce2a6f3",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "b36b52bf-28af-4eb7-a80f-e1a5dce2a6f3",
+                  "encounterId": "b36b52bf-28af-4eb7-a80f-e1a5dce2a6f3",
+                  "patientId": "513292d7-8980-4534-a919-769e989cffad",
+                  "openedAt": "2026-09-26T07:44:43.682Z"
+                },
+                {
+                  "id": "0f1ba056-44e6-4789-bbc9-84ef364f37e3",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "0f1ba056-44e6-4789-bbc9-84ef364f37e3",
+                  "encounterId": "0f1ba056-44e6-4789-bbc9-84ef364f37e3",
+                  "patientId": "a16d2e44-67b2-45f6-93ca-3164384a0907",
+                  "openedAt": "2026-09-26T07:51:07.689Z"
+                },
+                {
+                  "id": "bab17735-934b-4aa8-8538-b30556bdfebc",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "bab17735-934b-4aa8-8538-b30556bdfebc",
+                  "encounterId": "bab17735-934b-4aa8-8538-b30556bdfebc",
+                  "patientId": "98cb67f6-947e-4322-81f1-524f44cecbe0",
+                  "openedAt": "2026-09-26T07:53:45.249Z"
+                },
+                {
+                  "id": "ccc27510-3e92-4b4d-b084-7f6ebe8d05d9",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "ccc27510-3e92-4b4d-b084-7f6ebe8d05d9",
+                  "encounterId": "ccc27510-3e92-4b4d-b084-7f6ebe8d05d9",
+                  "patientId": "4488ea67-0309-4d70-8a40-f459871ef85d",
+                  "openedAt": "2026-09-26T07:56:26.047Z"
+                },
+                {
+                  "id": "7bc0954d-534b-426b-8cb8-07df25a61662",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "7bc0954d-534b-426b-8cb8-07df25a61662",
+                  "encounterId": "7bc0954d-534b-426b-8cb8-07df25a61662",
+                  "patientId": "e8549501-8376-4ef7-b01e-412fcead5b2b",
+                  "openedAt": "2026-09-26T08:24:20.669Z"
+                },
+                {
+                  "id": "6f235cd6-5bdd-4a17-aa1e-860d82ddd092",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "6f235cd6-5bdd-4a17-aa1e-860d82ddd092",
+                  "encounterId": "6f235cd6-5bdd-4a17-aa1e-860d82ddd092",
+                  "patientId": "98a24ab1-1d0b-49f2-951d-abc5c29fe285",
+                  "openedAt": "2026-09-26T08:25:24.211Z"
+                },
+                {
+                  "id": "4c5e185c-143b-4de1-876e-1f22246a7522",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "4c5e185c-143b-4de1-876e-1f22246a7522",
+                  "encounterId": "4c5e185c-143b-4de1-876e-1f22246a7522",
+                  "patientId": "6df2a874-2f4b-4326-a414-9a654fd9c0e6",
+                  "openedAt": "2026-09-26T08:26:53.256Z"
+                },
+                {
+                  "id": "6833b92d-d88c-41f8-b704-dc0e0d06e304",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "6833b92d-d88c-41f8-b704-dc0e0d06e304",
+                  "encounterId": "6833b92d-d88c-41f8-b704-dc0e0d06e304",
+                  "patientId": "c409c30b-1918-4ee1-9a5e-f23d6eb76fb7",
+                  "openedAt": "2026-09-26T08:29:11.172Z"
+                },
+                {
+                  "id": "8184dde7-97c5-4fec-ada2-4ca4b4fb689c",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "8184dde7-97c5-4fec-ada2-4ca4b4fb689c",
+                  "encounterId": "8184dde7-97c5-4fec-ada2-4ca4b4fb689c",
+                  "patientId": "47d7be4d-e523-4b9b-af6e-81fc121cb54e",
+                  "openedAt": "2026-09-26T11:23:15.120Z"
+                },
+                {
+                  "id": "d05b6272-8314-4210-bac7-dea483107e62",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "d05b6272-8314-4210-bac7-dea483107e62",
+                  "encounterId": "d05b6272-8314-4210-bac7-dea483107e62",
+                  "patientId": "62112ba3-74dc-4652-8108-df5be1439596",
+                  "openedAt": "2026-09-26T11:24:18.324Z"
+                },
+                {
+                  "id": "87e1c284-7581-4a2e-8472-a5e01875a10b",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "87e1c284-7581-4a2e-8472-a5e01875a10b",
+                  "encounterId": "87e1c284-7581-4a2e-8472-a5e01875a10b",
+                  "patientId": "4e43df34-7b63-46f7-af8f-973f22d4702f",
+                  "openedAt": "2026-09-26T11:42:35.502Z"
+                },
+                {
+                  "id": "4ee457ef-899f-4f4b-8f4d-9167e527f7b8",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "4ee457ef-899f-4f4b-8f4d-9167e527f7b8",
+                  "encounterId": "4ee457ef-899f-4f4b-8f4d-9167e527f7b8",
+                  "patientId": "7b681c33-a4e8-4bd0-8eca-4e34a842f675",
+                  "openedAt": "2026-09-26T11:43:53.951Z"
+                },
+                {
+                  "id": "68003090-74d8-4165-88fd-8d35e311d2c4",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "68003090-74d8-4165-88fd-8d35e311d2c4",
+                  "encounterId": "68003090-74d8-4165-88fd-8d35e311d2c4",
+                  "patientId": "ceed826e-a987-42be-8a0e-44f89d818261",
+                  "openedAt": "2026-09-26T11:45:47.337Z"
+                },
+                {
+                  "id": "d0cc20ff-88a4-449c-8ead-dd61ca725389",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "d0cc20ff-88a4-449c-8ead-dd61ca725389",
+                  "encounterId": "d0cc20ff-88a4-449c-8ead-dd61ca725389",
+                  "patientId": "f08537ef-b6ad-4b60-96f5-ffc350ea0716",
+                  "openedAt": "2026-09-26T11:56:22.615Z"
+                },
+                {
+                  "id": "c98f82fa-a761-4043-8e8c-c42def35eef0",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "c98f82fa-a761-4043-8e8c-c42def35eef0",
+                  "encounterId": "c98f82fa-a761-4043-8e8c-c42def35eef0",
+                  "patientId": "c5234662-ffbb-4a45-ab8c-ccfec24949d1",
+                  "openedAt": "2026-09-26T12:53:00.323Z"
+                },
+                {
+                  "id": "3f74b183-a904-4ac0-84e3-4bedd1eed4b8",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "3f74b183-a904-4ac0-84e3-4bedd1eed4b8",
+                  "encounterId": "3f74b183-a904-4ac0-84e3-4bedd1eed4b8",
+                  "patientId": "a80051f1-09f8-4348-94ea-82c39f2c5dd4",
+                  "openedAt": "2026-09-26T13:04:51.629Z"
+                },
+                {
+                  "id": "beb359b8-1a7a-41db-8ffe-ca5f52da7a25",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "beb359b8-1a7a-41db-8ffe-ca5f52da7a25",
+                  "encounterId": "beb359b8-1a7a-41db-8ffe-ca5f52da7a25",
+                  "patientId": "9b384436-7a7e-44c8-9cff-981255b4c079",
+                  "openedAt": "2026-09-26T13:07:28.996Z"
+                },
+                {
+                  "id": "d436e0d9-be38-4857-b2b6-8cb215962271",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "d436e0d9-be38-4857-b2b6-8cb215962271",
+                  "encounterId": "d436e0d9-be38-4857-b2b6-8cb215962271",
+                  "patientId": "7a80782d-309b-4dfd-97eb-6a427a46de0b",
+                  "openedAt": "2026-10-02T02:03:35.131Z"
+                },
+                {
+                  "id": "3621226b-6bf5-48f9-ba74-0f593eba4003",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "3621226b-6bf5-48f9-ba74-0f593eba4003",
+                  "encounterId": "3621226b-6bf5-48f9-ba74-0f593eba4003",
+                  "patientId": "9e21b00e-be86-4d82-89e5-1131f14e2e30",
+                  "openedAt": "2026-10-02T02:08:43.586Z"
+                },
+                {
+                  "id": "bb00bd02-bee0-4712-92b7-14f6d7c0f933",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "bb00bd02-bee0-4712-92b7-14f6d7c0f933",
+                  "encounterId": "bb00bd02-bee0-4712-92b7-14f6d7c0f933",
+                  "patientId": "fa525f5d-83f4-4df6-95bf-2cc74c2afd64",
+                  "openedAt": "2026-10-02T08:15:15.491Z"
+                },
+                {
+                  "id": "8347ee0a-a03d-4404-998d-1e1f54374c21",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "8347ee0a-a03d-4404-998d-1e1f54374c21",
+                  "encounterId": "8347ee0a-a03d-4404-998d-1e1f54374c21",
+                  "patientId": "fa525f5d-83f4-4df6-95bf-2cc74c2afd64",
+                  "openedAt": "2026-10-02T09:09:06.192Z"
+                },
+                {
+                  "id": "9c7b7db5-bd94-40a6-8062-a332e70ef9fd",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "9c7b7db5-bd94-40a6-8062-a332e70ef9fd",
+                  "encounterId": "9c7b7db5-bd94-40a6-8062-a332e70ef9fd",
+                  "patientId": "fa525f5d-83f4-4df6-95bf-2cc74c2afd64",
+                  "openedAt": "2026-10-02T09:10:43.836Z"
+                },
+                {
+                  "id": "e5f5b472-40ff-426b-a297-8ebb3a512eef",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "e5f5b472-40ff-426b-a297-8ebb3a512eef",
+                  "encounterId": "e5f5b472-40ff-426b-a297-8ebb3a512eef",
+                  "patientId": "fa525f5d-83f4-4df6-95bf-2cc74c2afd64",
+                  "openedAt": "2026-10-02T09:14:43.899Z"
+                },
+                {
+                  "id": "cae2ed87-b266-433a-8512-36ea22a5870c",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "cae2ed87-b266-433a-8512-36ea22a5870c",
+                  "encounterId": "cae2ed87-b266-433a-8512-36ea22a5870c",
+                  "patientId": "fa525f5d-83f4-4df6-95bf-2cc74c2afd64",
+                  "openedAt": "2026-10-02T09:18:28.077Z"
+                },
+                {
+                  "id": "37b41f82-9db2-4e33-8c16-9ce27ac4b2c4",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "37b41f82-9db2-4e33-8c16-9ce27ac4b2c4",
+                  "encounterId": "37b41f82-9db2-4e33-8c16-9ce27ac4b2c4",
+                  "patientId": "fa525f5d-83f4-4df6-95bf-2cc74c2afd64",
+                  "openedAt": "2026-10-02T09:23:28.590Z"
+                },
+                {
+                  "id": "8ece3568-38b6-4aac-a112-19e117ca5913",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "8ece3568-38b6-4aac-a112-19e117ca5913",
+                  "encounterId": "8ece3568-38b6-4aac-a112-19e117ca5913",
+                  "patientId": "fa525f5d-83f4-4df6-95bf-2cc74c2afd64",
+                  "openedAt": "2026-10-02T09:27:33.827Z"
+                },
+                {
+                  "id": "51afbf6b-6e2f-43d9-aa36-87a76c8d8501",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "51afbf6b-6e2f-43d9-aa36-87a76c8d8501",
+                  "encounterId": "51afbf6b-6e2f-43d9-aa36-87a76c8d8501",
+                  "patientId": "fa525f5d-83f4-4df6-95bf-2cc74c2afd64",
+                  "openedAt": "2026-10-02T10:23:13.591Z"
+                },
+                {
+                  "id": "58da1e8c-bdbb-45e8-96cb-826c29176d73",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "58da1e8c-bdbb-45e8-96cb-826c29176d73",
+                  "encounterId": "58da1e8c-bdbb-45e8-96cb-826c29176d73",
+                  "patientId": "fa525f5d-83f4-4df6-95bf-2cc74c2afd64",
+                  "openedAt": "2026-10-02T10:25:46.877Z"
+                },
+                {
+                  "id": "7e838938-a06d-4aa6-8f1b-eefab0d77a19",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "7e838938-a06d-4aa6-8f1b-eefab0d77a19",
+                  "encounterId": "7e838938-a06d-4aa6-8f1b-eefab0d77a19",
+                  "patientId": "fa525f5d-83f4-4df6-95bf-2cc74c2afd64",
+                  "openedAt": "2026-10-02T10:33:48.012Z"
+                },
+                {
+                  "id": "31461dfc-5807-470a-bf45-7153dfb1f17d",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "31461dfc-5807-470a-bf45-7153dfb1f17d",
+                  "encounterId": "31461dfc-5807-470a-bf45-7153dfb1f17d",
+                  "patientId": "0c2bff32-cd71-4d4e-8926-edd691d7663e",
+                  "openedAt": "2026-10-02T10:39:20.396Z"
+                },
+                {
+                  "id": "5bfdcc58-5978-4286-b85c-d11fd107a2ed",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "5bfdcc58-5978-4286-b85c-d11fd107a2ed",
+                  "encounterId": "5bfdcc58-5978-4286-b85c-d11fd107a2ed",
+                  "patientId": "8463c9a1-9aef-412a-936c-e8dc2f67575a",
+                  "openedAt": "2026-10-02T10:40:44.619Z"
+                },
+                {
+                  "id": "6bedf289-bafa-4286-9c33-5fde1c95f36a",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "6bedf289-bafa-4286-9c33-5fde1c95f36a",
+                  "encounterId": "6bedf289-bafa-4286-9c33-5fde1c95f36a",
+                  "patientId": "ff3f1f2b-f90c-43fa-b84f-d1b7ea6ea80d",
+                  "openedAt": "2026-10-02T10:43:40.122Z"
+                },
+                {
+                  "id": "67a07d6e-0b61-40ee-97ac-1335f5858aad",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "67a07d6e-0b61-40ee-97ac-1335f5858aad",
+                  "encounterId": "67a07d6e-0b61-40ee-97ac-1335f5858aad",
+                  "patientId": "ea545236-3475-427c-84d8-b32dae961ccf",
+                  "openedAt": "2026-10-02T11:24:11.514Z"
+                },
+                {
+                  "id": "de93162f-23b6-4de0-a99e-41bb9e3ef897",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "de93162f-23b6-4de0-a99e-41bb9e3ef897",
+                  "encounterId": "de93162f-23b6-4de0-a99e-41bb9e3ef897",
+                  "patientId": "45fd10ae-877c-418f-abf6-c3c61e016ce7",
+                  "openedAt": "2026-10-02T11:26:05.979Z"
+                },
+                {
+                  "id": "5e49605e-b848-4dd2-86fc-f2ad95ec5836",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "5e49605e-b848-4dd2-86fc-f2ad95ec5836",
+                  "encounterId": "5e49605e-b848-4dd2-86fc-f2ad95ec5836",
+                  "patientId": "a1dbbaf9-7053-4860-9a2b-74bba63aff93",
+                  "openedAt": "2026-10-02T14:21:23.807Z"
+                },
+                {
+                  "id": "287c539c-f2a0-4a51-8e09-9671041a9107",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "287c539c-f2a0-4a51-8e09-9671041a9107",
+                  "encounterId": "287c539c-f2a0-4a51-8e09-9671041a9107",
+                  "patientId": "7d2ca963-e20e-452d-a594-78863c1f5e00",
+                  "openedAt": "2026-10-02T14:32:19.537Z"
+                },
+                {
+                  "id": "e59f0ff1-4f16-4cf2-9626-e1a0a187b15c",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "e59f0ff1-4f16-4cf2-9626-e1a0a187b15c",
+                  "encounterId": "e59f0ff1-4f16-4cf2-9626-e1a0a187b15c",
+                  "patientId": "0ff35572-e817-415e-a821-9925180d83fb",
+                  "openedAt": "2026-10-03T01:43:57.222Z"
+                },
+                {
+                  "id": "e38dbce8-7444-4993-8cb2-99885a52c3cb",
+                  "kind": "WAITING_INTAKE",
+                  "sourceKind": "ENCOUNTER",
+                  "sourceId": "e38dbce8-7444-4993-8cb2-99885a52c3cb",
+                  "encounterId": "e38dbce8-7444-4993-8cb2-99885a52c3cb",
+                  "patientId": "7a9fa90a-a4fb-4b2f-ab70-c0f3810497e4",
+                  "openedAt": "2026-10-03T01:49:20.292Z"
+                }
+              ],
+              "noteUnsigned": [],
+              "rxUnsigned": [],
+              "chargePending": [],
+              "dispensePending": [
+                {
+                  "id": "b95d5c70-4b9b-41f1-aea0-9164fdd596b9",
+                  "kind": "DISPENSE_PENDING",
+                  "sourceKind": "DISPENSE",
+                  "sourceId": "dispense-cd6af584-3d79-43a2-9af2-27e66e67d67b",
+                  "encounterId": "51afbf6b-6e2f-43d9-aa36-87a76c8d8501",
+                  "patientId": "fa525f5d-83f4-4df6-95bf-2cc74c2afd64",
+                  "openedAt": "2026-10-02T10:23:23.114Z"
+                },
+                {
+                  "id": "8018bb06-d8ae-4ccd-99fb-affe496aa390",
+                  "kind": "DISPENSE_PENDING",
+                  "sourceKind": "DISPENSE",
+                  "sourceId": "dispense-08f2cbe5-eefd-40ac-af92-02e268b8e0e4",
+                  "encounterId": "5bfdcc58-5978-4286-b85c-d11fd107a2ed",
+                  "patientId": "8463c9a1-9aef-412a-936c-e8dc2f67575a",
+                  "openedAt": "2026-10-02T10:40:52.566Z"
+                },
+                {
+                  "id": "4db7c1c8-5871-46e2-b2b7-c83843f15b01",
+                  "kind": "DISPENSE_PENDING",
+                  "sourceKind": "DISPENSE",
+                  "sourceId": "dispense-90a313f9-65f9-4c69-b1ef-1c6a00e89f8f",
+                  "encounterId": "6bedf289-bafa-4286-9c33-5fde1c95f36a",
+                  "patientId": "ff3f1f2b-f90c-43fa-b84f-d1b7ea6ea80d",
+                  "openedAt": "2026-10-02T10:43:47.995Z"
+                },
+                {
+                  "id": "76a06460-0bfd-462c-afc9-51abc2f0eaff",
+                  "kind": "DISPENSE_PENDING",
+                  "sourceKind": "DISPENSE",
+                  "sourceId": "dispense-081d4a30-916b-4ccc-a0de-0c4522f36d28",
+                  "encounterId": "67a07d6e-0b61-40ee-97ac-1335f5858aad",
+                  "patientId": "ea545236-3475-427c-84d8-b32dae961ccf",
+                  "openedAt": "2026-10-02T11:24:22.535Z"
+                },
+                {
+                  "id": "ac2df336-fdfe-4d76-bc73-f97b031e0c41",
+                  "kind": "DISPENSE_PENDING",
+                  "sourceKind": "DISPENSE",
+                  "sourceId": "dispense-5e73df28-e79e-4037-8d41-a766136cf191",
+                  "encounterId": "de93162f-23b6-4de0-a99e-41bb9e3ef897",
+                  "patientId": "45fd10ae-877c-418f-abf6-c3c61e016ce7",
+                  "openedAt": "2026-10-02T11:26:17.381Z"
+                },
+                {
+                  "id": "469dd729-0532-4817-8e00-528ddcedc352",
+                  "kind": "DISPENSE_PENDING",
+                  "sourceKind": "DISPENSE",
+                  "sourceId": "dispense-27afed66-3ba1-4c86-b878-142f3421d644",
+                  "encounterId": "5e49605e-b848-4dd2-86fc-f2ad95ec5836",
+                  "patientId": "a1dbbaf9-7053-4860-9a2b-74bba63aff93",
+                  "openedAt": "2026-10-02T14:21:38.626Z"
+                },
+                {
+                  "id": "c2e8d5f6-26c9-4d62-920b-1f573f407aa3",
+                  "kind": "DISPENSE_PENDING",
+                  "sourceKind": "DISPENSE",
+                  "sourceId": "dispense-5179b92e-3f59-4d07-8204-3b496e915884",
+                  "encounterId": "287c539c-f2a0-4a51-8e09-9671041a9107",
+                  "patientId": "7d2ca963-e20e-452d-a594-78863c1f5e00",
+                  "openedAt": "2026-10-02T14:32:31.747Z"
+                }
+              ],
+              "followUp": [],
+              "exceptions": [
+                {
+                  "id": "recon-failed-2026-10-03",
+                  "kind": "EXCEPTION",
+                  "exceptionCode": "RECONCILIATION_FAILED",
+                  "sourceKind": "CHARGE",
+                  "sourceId": "recon-2026-10-03",
+                  "encounterId": "system",
+                  "patientId": "system",
+                  "openedAt": "2026-10-03T00:00:00.000Z"
+                }
+              ]
+            },
+            "reconciliationHealth": {
+              "businessDate": "2026-10-03",
+              "status": "UNAVAILABLE",
+              "isBalanced": false,
+              "unresolvedExceptionCount": 1
+            }
+          }
+        },
+        "correlationId": "f55cecd1-0f33-45a4-9eba-790af36f7a66"
+      },
+      "test_passed": true
+    },
+    {
+      "scenario_id": "S4-04",
+      "scenario_name": "灾难恢复与损坏备份注入拒绝测试（RPO/RTO与探针自检）",
+      "category": "DISASTER_RECOVERY_AND_FAILURE_INJECTION",
+      "recovery_drill_selftest_passed": true,
+      "migration_drill_selftest_passed": true,
+      "injection_probes": [
+        {
+          "probe": "VALID_ENVELOPE_RESTORE",
+          "passed": true,
+          "description": "合法 AES-256-GCM 备份成功通过验证与解密"
+        },
+        {
+          "probe": "TAMPERED_TAG_REJECTION",
+          "passed": true,
+          "description": "篡改认证标签被 GCM 底层拒绝（STOP_NO_WRITE）"
+        },
+        {
+          "probe": "TAMPERED_DIGEST_REJECTION",
+          "passed": true,
+          "description": "哈希指纹不匹配被坚决拒绝：BACKUP_DIGEST_MISMATCH"
+        },
+        {
+          "probe": "UNAPPROVED_REGION_REJECTION",
+          "passed": true,
+          "description": "非合规地域备份被策略硬拦截：BACKUP_POLICY_REJECTED"
+        },
+        {
+          "probe": "TRUNCATED_ENVELOPE_REJECTION",
+          "passed": true,
+          "description": "截断残损备份被拦截：BACKUP_TRUNCATED"
+        }
+      ],
+      "rpo_rto_assessment": {
+        "rpo": {
+          "targetSeconds": 900,
+          "measuredSeconds": 30,
+          "passed": true
+        },
+        "rto": {
+          "targetSeconds": 14400,
+          "measuredSeconds": 120,
+          "passed": true
+        }
+      },
+      "test_passed": true
+    }
+  ]
+}

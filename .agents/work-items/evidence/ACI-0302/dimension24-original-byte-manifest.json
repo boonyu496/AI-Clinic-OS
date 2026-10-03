@@ -1,0 +1,37 @@
+[
+  {
+    "path": "output/playwright/simulate-dimension2-safety.cjs",
+    "sha256": "0fd11b1502b298261084fcd009cbb4d9f70367c9c479395f232a05fc5a0ea380",
+    "bytes": 30679
+  },
+  {
+    "path": "output/playwright/simulate-dimension4-reconcile.cjs",
+    "sha256": "e59974d47d49c8b8fde0ed26732efcaa825fbb8b14148598d83fe3f054eba390",
+    "bytes": 22156
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0302/dimension2-safety-negative-20261003014836.json",
+    "sha256": "926a309b8e5c284419a590bb4ef8dc84215778f87d01f6a73507bd438478d3d7",
+    "bytes": 89329
+  },
+  {
+    "path": ".agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003015223.json",
+    "sha256": "9f343ab3b9f22db7c3f6eed3466b8b723380fd2a0aced61c0cd0dde07d30e082",
+    "bytes": 45818
+  },
+  {
+    "path": "output/playwright/evidence/dimension2-20261003014836/01_dim2_doctor_workspace_authenticated.png",
+    "sha256": "fe68e48d85499152560547f813f57144a323e5c524abd34790d50906d89d93ec",
+    "bytes": 125217
+  },
+  {
+    "path": "output/playwright/evidence/dimension2-20261003014836/02_dim2_patient_facts_review_panel.png",
+    "sha256": "4bfb8d2325221639420eed9442e80ab9c48683e59870c1368a5a21dc7f2533f8",
+    "bytes": 192826
+  },
+  {
+    "path": "output/playwright/evidence/dimension4-20261003015223/01_dim4_operations_dashboard_reviewed.png",
+    "sha256": "4564334eab01b094494012276b0ce026d2c7401ff009445835349a1029543718",
+    "bytes": 147043
+  }
+]

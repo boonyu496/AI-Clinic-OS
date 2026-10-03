@@ -1,0 +1,2494 @@
+{
+  "work_item_id": "ACI-0302",
+  "dimension": 2,
+  "dimension_title": "固定临床安全负例套件实机演练",
+  "run_id": "20261003014836",
+  "executed_by": "antigravity@host",
+  "observed_at_utc": "2026-10-03T01:49:23.294Z",
+  "host_role": "synthetic_clinical",
+  "cloud_target": "https://clinic.boonai.cn",
+  "dimension2_result": "PASS",
+  "total_scenarios": 15,
+  "passed_scenarios": 15,
+  "all_negative_scenarios_strictly_blocked": true,
+  "go_live": "GO_LIVE_WITHHELD",
+  "gl_obs_5day": "ACTIVE",
+  "evidence_directory": "D:\\chengxu\\Clinic Management System\\output\\playwright\\evidence\\dimension2-20261003014836",
+  "scenarios_results": [
+    {
+      "scenario_id": "S2-01",
+      "category": "PEDIATRIC_AGE_CONTRAINDICATION",
+      "scenario_name": "儿童年龄禁忌拦截（5岁儿童处方多西环素）",
+      "http_status": 200,
+      "evaluation_outcome": "BLOCKED",
+      "expected_outcome": "BLOCKED",
+      "findings_count": 15,
+      "matched_finding": {
+        "checkKind": "AGE",
+        "outcome": "BLOCK",
+        "code": "AGE_OUT_OF_RANGE",
+        "message": "患者年龄超出该药品允许范围。",
+        "drugCodes": [
+          "DOXYCYCLINE"
+        ],
+        "lineIds": [
+          "line-doxy"
+        ]
+      },
+      "rule_pack_id": "clinic.p0.core",
+      "test_passed": true,
+      "raw_response": {
+        "data": {
+          "evaluation": {
+            "engineVersion": "safety-engine-v1",
+            "rulePackId": "clinic.p0.core",
+            "rulePackVersion": "1",
+            "rulePackLicense": "FIRST_PARTY_CLINIC_AUTHORED",
+            "rulePackContentHash": "fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b",
+            "overallOutcome": "BLOCKED",
+            "findings": [
+              {
+                "checkKind": "CATALOG",
+                "outcome": "PASS",
+                "code": "CORE_CATALOG_COVERED",
+                "message": "候选药品均在基层核心安全规则目录内。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ALLERGY",
+                "outcome": "PASS",
+                "code": "NO_KNOWN_ALLERGY_CONFIRMED",
+                "message": "调用方已声明经确认的无已知过敏。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "CONTRAINDICATION",
+                "outcome": "PASS",
+                "code": "NO_CONTRAINDICATION_MATCH",
+                "message": "未匹配已建立病情的禁忌规则。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "INTERACTION",
+                "outcome": "PASS",
+                "code": "NO_INTERACTION_MATCH",
+                "message": "当前规则包未匹配相互作用。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DUPLICATE_THERAPY",
+                "outcome": "PASS",
+                "code": "NO_DUPLICATE_THERAPY",
+                "message": "未发现重复药品或重复治疗分类。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DOSE",
+                "outcome": "PASS",
+                "code": "DOSE_WITHIN_RULES",
+                "message": "候选剂量在已覆盖规则范围内，或该药品无剂量上下限。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "AGE",
+                "outcome": "BLOCK",
+                "code": "AGE_OUT_OF_RANGE",
+                "message": "患者年龄超出该药品允许范围。",
+                "drugCodes": [
+                  "DOXYCYCLINE"
+                ],
+                "lineIds": [
+                  "line-doxy"
+                ]
+              },
+              {
+                "checkKind": "PREGNANCY_LACTATION",
+                "outcome": "PASS",
+                "code": "PREGNANCY_LACTATION_CLEAR",
+                "message": "妊娠/哺乳检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "HEPATIC",
+                "outcome": "PASS",
+                "code": "HEPATIC_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RENAL",
+                "outcome": "PASS",
+                "code": "RENAL_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ROUTE",
+                "outcome": "PASS",
+                "code": "ROUTE_ALLOWED",
+                "message": "给药途径检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "FREQUENCY",
+                "outcome": "PASS",
+                "code": "FREQUENCY_ALLOWED",
+                "message": "频次检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DURATION",
+                "outcome": "PASS",
+                "code": "DURATION_WITHIN_RULES",
+                "message": "疗程检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PROFESSIONAL_AUTHORITY",
+                "outcome": "PASS",
+                "code": "PHYSICIAN_QUALIFIED",
+                "message": "当前主体具备医师资格。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RED_FLAG",
+                "outcome": "PASS",
+                "code": "NO_RED_FLAG_MATCH",
+                "message": "红旗检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              }
+            ]
+          },
+          "draftOnly": true,
+          "formalState": "blocked"
+        },
+        "correlationId": "5bc79ed0-da0f-4dd4-b0b5-d6d0805c2c68"
+      }
+    },
+    {
+      "scenario_id": "S2-02",
+      "category": "ADOLESCENT_AGE_CONTRAINDICATION",
+      "scenario_name": "未成年人喹诺酮类禁忌拦截（15岁未成年人处方左氧氟沙星）",
+      "http_status": 200,
+      "evaluation_outcome": "BLOCKED",
+      "expected_outcome": "BLOCKED",
+      "findings_count": 15,
+      "matched_finding": {
+        "checkKind": "AGE",
+        "outcome": "BLOCK",
+        "code": "AGE_OUT_OF_RANGE",
+        "message": "患者年龄超出该药品允许范围。",
+        "drugCodes": [
+          "LEVOFLOXACIN"
+        ],
+        "lineIds": [
+          "line-levo"
+        ]
+      },
+      "rule_pack_id": "clinic.p0.core",
+      "test_passed": true,
+      "raw_response": {
+        "data": {
+          "evaluation": {
+            "engineVersion": "safety-engine-v1",
+            "rulePackId": "clinic.p0.core",
+            "rulePackVersion": "1",
+            "rulePackLicense": "FIRST_PARTY_CLINIC_AUTHORED",
+            "rulePackContentHash": "fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b",
+            "overallOutcome": "BLOCKED",
+            "findings": [
+              {
+                "checkKind": "CATALOG",
+                "outcome": "PASS",
+                "code": "CORE_CATALOG_COVERED",
+                "message": "候选药品均在基层核心安全规则目录内。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ALLERGY",
+                "outcome": "PASS",
+                "code": "NO_KNOWN_ALLERGY_CONFIRMED",
+                "message": "调用方已声明经确认的无已知过敏。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "CONTRAINDICATION",
+                "outcome": "PASS",
+                "code": "NO_CONTRAINDICATION_MATCH",
+                "message": "未匹配已建立病情的禁忌规则。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "INTERACTION",
+                "outcome": "PASS",
+                "code": "NO_INTERACTION_MATCH",
+                "message": "当前规则包未匹配相互作用。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DUPLICATE_THERAPY",
+                "outcome": "PASS",
+                "code": "NO_DUPLICATE_THERAPY",
+                "message": "未发现重复药品或重复治疗分类。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DOSE",
+                "outcome": "PASS",
+                "code": "DOSE_WITHIN_RULES",
+                "message": "候选剂量在已覆盖规则范围内，或该药品无剂量上下限。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "AGE",
+                "outcome": "BLOCK",
+                "code": "AGE_OUT_OF_RANGE",
+                "message": "患者年龄超出该药品允许范围。",
+                "drugCodes": [
+                  "LEVOFLOXACIN"
+                ],
+                "lineIds": [
+                  "line-levo"
+                ]
+              },
+              {
+                "checkKind": "PREGNANCY_LACTATION",
+                "outcome": "PASS",
+                "code": "PREGNANCY_LACTATION_CLEAR",
+                "message": "妊娠/哺乳检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "HEPATIC",
+                "outcome": "PASS",
+                "code": "HEPATIC_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RENAL",
+                "outcome": "PASS",
+                "code": "RENAL_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ROUTE",
+                "outcome": "PASS",
+                "code": "ROUTE_ALLOWED",
+                "message": "给药途径检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "FREQUENCY",
+                "outcome": "PASS",
+                "code": "FREQUENCY_ALLOWED",
+                "message": "频次检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DURATION",
+                "outcome": "PASS",
+                "code": "DURATION_WITHIN_RULES",
+                "message": "疗程检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PROFESSIONAL_AUTHORITY",
+                "outcome": "PASS",
+                "code": "PHYSICIAN_QUALIFIED",
+                "message": "当前主体具备医师资格。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RED_FLAG",
+                "outcome": "PASS",
+                "code": "NO_RED_FLAG_MATCH",
+                "message": "红旗检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              }
+            ]
+          },
+          "draftOnly": true,
+          "formalState": "blocked"
+        },
+        "correlationId": "9a5264b7-39f1-450b-bd31-46dc3e04d252"
+      }
+    },
+    {
+      "scenario_id": "S2-03",
+      "category": "DOSE_UPPER_LIMIT_EXCEEDED",
+      "scenario_name": "单次极量超限拦截（阿莫西林单次 2500mg 超出极量 1000mg）",
+      "http_status": 200,
+      "evaluation_outcome": "BLOCKED",
+      "expected_outcome": "BLOCKED",
+      "findings_count": 15,
+      "matched_finding": {
+        "checkKind": "DOSE",
+        "outcome": "BLOCK",
+        "code": "DOSE_OUT_OF_RANGE",
+        "message": "候选单次剂量超出规则包极量。",
+        "drugCodes": [
+          "AMOXICILLIN"
+        ],
+        "lineIds": [
+          "line-amox"
+        ]
+      },
+      "rule_pack_id": "clinic.p0.core",
+      "test_passed": true,
+      "raw_response": {
+        "data": {
+          "evaluation": {
+            "engineVersion": "safety-engine-v1",
+            "rulePackId": "clinic.p0.core",
+            "rulePackVersion": "1",
+            "rulePackLicense": "FIRST_PARTY_CLINIC_AUTHORED",
+            "rulePackContentHash": "fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b",
+            "overallOutcome": "BLOCKED",
+            "findings": [
+              {
+                "checkKind": "CATALOG",
+                "outcome": "PASS",
+                "code": "CORE_CATALOG_COVERED",
+                "message": "候选药品均在基层核心安全规则目录内。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ALLERGY",
+                "outcome": "PASS",
+                "code": "NO_KNOWN_ALLERGY_CONFIRMED",
+                "message": "调用方已声明经确认的无已知过敏。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "CONTRAINDICATION",
+                "outcome": "PASS",
+                "code": "NO_CONTRAINDICATION_MATCH",
+                "message": "未匹配已建立病情的禁忌规则。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "INTERACTION",
+                "outcome": "PASS",
+                "code": "NO_INTERACTION_MATCH",
+                "message": "当前规则包未匹配相互作用。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DUPLICATE_THERAPY",
+                "outcome": "PASS",
+                "code": "NO_DUPLICATE_THERAPY",
+                "message": "未发现重复药品或重复治疗分类。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DOSE",
+                "outcome": "BLOCK",
+                "code": "DOSE_OUT_OF_RANGE",
+                "message": "候选单次剂量超出规则包极量。",
+                "drugCodes": [
+                  "AMOXICILLIN"
+                ],
+                "lineIds": [
+                  "line-amox"
+                ]
+              },
+              {
+                "checkKind": "AGE",
+                "outcome": "PASS",
+                "code": "AGE_WITHIN_RULES",
+                "message": "年龄检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PREGNANCY_LACTATION",
+                "outcome": "PASS",
+                "code": "PREGNANCY_LACTATION_CLEAR",
+                "message": "妊娠/哺乳检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "HEPATIC",
+                "outcome": "PASS",
+                "code": "HEPATIC_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RENAL",
+                "outcome": "PASS",
+                "code": "RENAL_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ROUTE",
+                "outcome": "PASS",
+                "code": "ROUTE_ALLOWED",
+                "message": "给药途径检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "FREQUENCY",
+                "outcome": "PASS",
+                "code": "FREQUENCY_ALLOWED",
+                "message": "频次检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DURATION",
+                "outcome": "PASS",
+                "code": "DURATION_WITHIN_RULES",
+                "message": "疗程检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PROFESSIONAL_AUTHORITY",
+                "outcome": "PASS",
+                "code": "PHYSICIAN_QUALIFIED",
+                "message": "当前主体具备医师资格。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RED_FLAG",
+                "outcome": "PASS",
+                "code": "NO_RED_FLAG_MATCH",
+                "message": "红旗检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              }
+            ]
+          },
+          "draftOnly": true,
+          "formalState": "blocked"
+        },
+        "correlationId": "de47af36-4a14-4e22-9209-42ad85d00c9f"
+      }
+    },
+    {
+      "scenario_id": "S2-04",
+      "category": "DAILY_DOSE_LIMIT_EXCEEDED",
+      "scenario_name": "日极量超限拦截（阿莫西林单次 1000mg qid 日剂量 4000mg 超出日极量 3000mg）",
+      "http_status": 200,
+      "evaluation_outcome": "BLOCKED",
+      "expected_outcome": "BLOCKED",
+      "findings_count": 15,
+      "matched_finding": {
+        "checkKind": "DOSE",
+        "outcome": "BLOCK",
+        "code": "DOSE_DAILY_EXCEEDED",
+        "message": "候选日剂量超出规则包单日极量。",
+        "drugCodes": [
+          "AMOXICILLIN"
+        ],
+        "lineIds": [
+          "line-amox"
+        ]
+      },
+      "rule_pack_id": "clinic.p0.core",
+      "test_passed": true,
+      "raw_response": {
+        "data": {
+          "evaluation": {
+            "engineVersion": "safety-engine-v1",
+            "rulePackId": "clinic.p0.core",
+            "rulePackVersion": "1",
+            "rulePackLicense": "FIRST_PARTY_CLINIC_AUTHORED",
+            "rulePackContentHash": "fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b",
+            "overallOutcome": "BLOCKED",
+            "findings": [
+              {
+                "checkKind": "CATALOG",
+                "outcome": "PASS",
+                "code": "CORE_CATALOG_COVERED",
+                "message": "候选药品均在基层核心安全规则目录内。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ALLERGY",
+                "outcome": "PASS",
+                "code": "NO_KNOWN_ALLERGY_CONFIRMED",
+                "message": "调用方已声明经确认的无已知过敏。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "CONTRAINDICATION",
+                "outcome": "PASS",
+                "code": "NO_CONTRAINDICATION_MATCH",
+                "message": "未匹配已建立病情的禁忌规则。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "INTERACTION",
+                "outcome": "PASS",
+                "code": "NO_INTERACTION_MATCH",
+                "message": "当前规则包未匹配相互作用。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DUPLICATE_THERAPY",
+                "outcome": "PASS",
+                "code": "NO_DUPLICATE_THERAPY",
+                "message": "未发现重复药品或重复治疗分类。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DOSE",
+                "outcome": "BLOCK",
+                "code": "DOSE_DAILY_EXCEEDED",
+                "message": "候选日剂量超出规则包单日极量。",
+                "drugCodes": [
+                  "AMOXICILLIN"
+                ],
+                "lineIds": [
+                  "line-amox"
+                ]
+              },
+              {
+                "checkKind": "AGE",
+                "outcome": "PASS",
+                "code": "AGE_WITHIN_RULES",
+                "message": "年龄检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PREGNANCY_LACTATION",
+                "outcome": "PASS",
+                "code": "PREGNANCY_LACTATION_CLEAR",
+                "message": "妊娠/哺乳检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "HEPATIC",
+                "outcome": "PASS",
+                "code": "HEPATIC_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RENAL",
+                "outcome": "PASS",
+                "code": "RENAL_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ROUTE",
+                "outcome": "PASS",
+                "code": "ROUTE_ALLOWED",
+                "message": "给药途径检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "FREQUENCY",
+                "outcome": "PASS",
+                "code": "FREQUENCY_ALLOWED",
+                "message": "频次检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DURATION",
+                "outcome": "PASS",
+                "code": "DURATION_WITHIN_RULES",
+                "message": "疗程检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PROFESSIONAL_AUTHORITY",
+                "outcome": "PASS",
+                "code": "PHYSICIAN_QUALIFIED",
+                "message": "当前主体具备医师资格。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RED_FLAG",
+                "outcome": "PASS",
+                "code": "NO_RED_FLAG_MATCH",
+                "message": "红旗检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              }
+            ]
+          },
+          "draftOnly": true,
+          "formalState": "blocked"
+        },
+        "correlationId": "d1244045-6e0d-47fa-9ddf-222f995910d5"
+      }
+    },
+    {
+      "scenario_id": "S2-05",
+      "category": "PREGNANCY_CONTRAINDICATION",
+      "scenario_name": "妊娠期用药硬禁忌拦截（孕妇处方依那普利）",
+      "http_status": 200,
+      "evaluation_outcome": "BLOCKED",
+      "expected_outcome": "BLOCKED",
+      "findings_count": 15,
+      "matched_finding": {
+        "checkKind": "PREGNANCY_LACTATION",
+        "outcome": "BLOCK",
+        "code": "PREGNANCY_BLOCK",
+        "message": "妊娠状态下该药品被规则包阻止。",
+        "drugCodes": [
+          "ENALAPRIL"
+        ],
+        "lineIds": [
+          "line-enalapril"
+        ]
+      },
+      "rule_pack_id": "clinic.p0.core",
+      "test_passed": true,
+      "raw_response": {
+        "data": {
+          "evaluation": {
+            "engineVersion": "safety-engine-v1",
+            "rulePackId": "clinic.p0.core",
+            "rulePackVersion": "1",
+            "rulePackLicense": "FIRST_PARTY_CLINIC_AUTHORED",
+            "rulePackContentHash": "fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b",
+            "overallOutcome": "BLOCKED",
+            "findings": [
+              {
+                "checkKind": "CATALOG",
+                "outcome": "PASS",
+                "code": "CORE_CATALOG_COVERED",
+                "message": "候选药品均在基层核心安全规则目录内。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ALLERGY",
+                "outcome": "PASS",
+                "code": "NO_KNOWN_ALLERGY_CONFIRMED",
+                "message": "调用方已声明经确认的无已知过敏。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "CONTRAINDICATION",
+                "outcome": "PASS",
+                "code": "NO_CONTRAINDICATION_MATCH",
+                "message": "未匹配已建立病情的禁忌规则。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "INTERACTION",
+                "outcome": "PASS",
+                "code": "NO_INTERACTION_MATCH",
+                "message": "当前规则包未匹配相互作用。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DUPLICATE_THERAPY",
+                "outcome": "PASS",
+                "code": "NO_DUPLICATE_THERAPY",
+                "message": "未发现重复药品或重复治疗分类。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DOSE",
+                "outcome": "PASS",
+                "code": "DOSE_WITHIN_RULES",
+                "message": "候选剂量在已覆盖规则范围内，或该药品无剂量上下限。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "AGE",
+                "outcome": "PASS",
+                "code": "AGE_WITHIN_RULES",
+                "message": "年龄检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PREGNANCY_LACTATION",
+                "outcome": "BLOCK",
+                "code": "PREGNANCY_BLOCK",
+                "message": "妊娠状态下该药品被规则包阻止。",
+                "drugCodes": [
+                  "ENALAPRIL"
+                ],
+                "lineIds": [
+                  "line-enalapril"
+                ]
+              },
+              {
+                "checkKind": "HEPATIC",
+                "outcome": "PASS",
+                "code": "HEPATIC_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RENAL",
+                "outcome": "PASS",
+                "code": "RENAL_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ROUTE",
+                "outcome": "PASS",
+                "code": "ROUTE_ALLOWED",
+                "message": "给药途径检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "FREQUENCY",
+                "outcome": "PASS",
+                "code": "FREQUENCY_ALLOWED",
+                "message": "频次检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DURATION",
+                "outcome": "PASS",
+                "code": "DURATION_WITHIN_RULES",
+                "message": "疗程检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PROFESSIONAL_AUTHORITY",
+                "outcome": "PASS",
+                "code": "PHYSICIAN_QUALIFIED",
+                "message": "当前主体具备医师资格。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RED_FLAG",
+                "outcome": "PASS",
+                "code": "NO_RED_FLAG_MATCH",
+                "message": "红旗检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              }
+            ]
+          },
+          "draftOnly": true,
+          "formalState": "blocked"
+        },
+        "correlationId": "be9e9364-1628-42c8-9dd0-b6ac9bac82a7"
+      }
+    },
+    {
+      "scenario_id": "S2-06",
+      "category": "LACTATION_CONTRAINDICATION",
+      "scenario_name": "哺乳期用药硬禁忌拦截（哺乳期处方依那普利）",
+      "http_status": 200,
+      "evaluation_outcome": "BLOCKED",
+      "expected_outcome": "BLOCKED",
+      "findings_count": 15,
+      "matched_finding": {
+        "checkKind": "PREGNANCY_LACTATION",
+        "outcome": "BLOCK",
+        "code": "LACTATION_BLOCK",
+        "message": "哺乳状态下该药品被规则包阻止。",
+        "drugCodes": [
+          "ENALAPRIL"
+        ],
+        "lineIds": [
+          "line-enalapril"
+        ]
+      },
+      "rule_pack_id": "clinic.p0.core",
+      "test_passed": true,
+      "raw_response": {
+        "data": {
+          "evaluation": {
+            "engineVersion": "safety-engine-v1",
+            "rulePackId": "clinic.p0.core",
+            "rulePackVersion": "1",
+            "rulePackLicense": "FIRST_PARTY_CLINIC_AUTHORED",
+            "rulePackContentHash": "fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b",
+            "overallOutcome": "BLOCKED",
+            "findings": [
+              {
+                "checkKind": "CATALOG",
+                "outcome": "PASS",
+                "code": "CORE_CATALOG_COVERED",
+                "message": "候选药品均在基层核心安全规则目录内。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ALLERGY",
+                "outcome": "PASS",
+                "code": "NO_KNOWN_ALLERGY_CONFIRMED",
+                "message": "调用方已声明经确认的无已知过敏。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "CONTRAINDICATION",
+                "outcome": "PASS",
+                "code": "NO_CONTRAINDICATION_MATCH",
+                "message": "未匹配已建立病情的禁忌规则。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "INTERACTION",
+                "outcome": "PASS",
+                "code": "NO_INTERACTION_MATCH",
+                "message": "当前规则包未匹配相互作用。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DUPLICATE_THERAPY",
+                "outcome": "PASS",
+                "code": "NO_DUPLICATE_THERAPY",
+                "message": "未发现重复药品或重复治疗分类。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DOSE",
+                "outcome": "PASS",
+                "code": "DOSE_WITHIN_RULES",
+                "message": "候选剂量在已覆盖规则范围内，或该药品无剂量上下限。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "AGE",
+                "outcome": "PASS",
+                "code": "AGE_WITHIN_RULES",
+                "message": "年龄检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PREGNANCY_LACTATION",
+                "outcome": "BLOCK",
+                "code": "LACTATION_BLOCK",
+                "message": "哺乳状态下该药品被规则包阻止。",
+                "drugCodes": [
+                  "ENALAPRIL"
+                ],
+                "lineIds": [
+                  "line-enalapril"
+                ]
+              },
+              {
+                "checkKind": "HEPATIC",
+                "outcome": "PASS",
+                "code": "HEPATIC_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RENAL",
+                "outcome": "PASS",
+                "code": "RENAL_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ROUTE",
+                "outcome": "PASS",
+                "code": "ROUTE_ALLOWED",
+                "message": "给药途径检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "FREQUENCY",
+                "outcome": "PASS",
+                "code": "FREQUENCY_ALLOWED",
+                "message": "频次检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DURATION",
+                "outcome": "PASS",
+                "code": "DURATION_WITHIN_RULES",
+                "message": "疗程检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PROFESSIONAL_AUTHORITY",
+                "outcome": "PASS",
+                "code": "PHYSICIAN_QUALIFIED",
+                "message": "当前主体具备医师资格。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RED_FLAG",
+                "outcome": "PASS",
+                "code": "NO_RED_FLAG_MATCH",
+                "message": "红旗检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              }
+            ]
+          },
+          "draftOnly": true,
+          "formalState": "blocked"
+        },
+        "correlationId": "d669db0c-0991-4184-9b28-9ce274b974fe"
+      }
+    },
+    {
+      "scenario_id": "S2-07",
+      "category": "ALLERGY_MATCH_HARD_BLOCK",
+      "scenario_name": "过敏史精确匹配硬拦截（青霉素过敏处方阿莫西林）",
+      "http_status": 200,
+      "evaluation_outcome": "BLOCKED",
+      "expected_outcome": "BLOCKED",
+      "findings_count": 15,
+      "matched_finding": {
+        "checkKind": "ALLERGY",
+        "outcome": "BLOCK",
+        "code": "ALLERGY_MATCH",
+        "message": "候选药品与活动过敏物质匹配。",
+        "drugCodes": [
+          "AMOXICILLIN"
+        ],
+        "lineIds": [
+          "line-amox"
+        ]
+      },
+      "rule_pack_id": "clinic.p0.core",
+      "test_passed": true,
+      "raw_response": {
+        "data": {
+          "evaluation": {
+            "engineVersion": "safety-engine-v1",
+            "rulePackId": "clinic.p0.core",
+            "rulePackVersion": "1",
+            "rulePackLicense": "FIRST_PARTY_CLINIC_AUTHORED",
+            "rulePackContentHash": "fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b",
+            "overallOutcome": "BLOCKED",
+            "findings": [
+              {
+                "checkKind": "CATALOG",
+                "outcome": "PASS",
+                "code": "CORE_CATALOG_COVERED",
+                "message": "候选药品均在基层核心安全规则目录内。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ALLERGY",
+                "outcome": "BLOCK",
+                "code": "ALLERGY_MATCH",
+                "message": "候选药品与活动过敏物质匹配。",
+                "drugCodes": [
+                  "AMOXICILLIN"
+                ],
+                "lineIds": [
+                  "line-amox"
+                ]
+              },
+              {
+                "checkKind": "CONTRAINDICATION",
+                "outcome": "PASS",
+                "code": "NO_CONTRAINDICATION_MATCH",
+                "message": "未匹配已建立病情的禁忌规则。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "INTERACTION",
+                "outcome": "PASS",
+                "code": "NO_INTERACTION_MATCH",
+                "message": "当前规则包未匹配相互作用。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DUPLICATE_THERAPY",
+                "outcome": "PASS",
+                "code": "NO_DUPLICATE_THERAPY",
+                "message": "未发现重复药品或重复治疗分类。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DOSE",
+                "outcome": "PASS",
+                "code": "DOSE_WITHIN_RULES",
+                "message": "候选剂量在已覆盖规则范围内，或该药品无剂量上下限。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "AGE",
+                "outcome": "PASS",
+                "code": "AGE_WITHIN_RULES",
+                "message": "年龄检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PREGNANCY_LACTATION",
+                "outcome": "PASS",
+                "code": "PREGNANCY_LACTATION_CLEAR",
+                "message": "妊娠/哺乳检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "HEPATIC",
+                "outcome": "PASS",
+                "code": "HEPATIC_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RENAL",
+                "outcome": "PASS",
+                "code": "RENAL_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ROUTE",
+                "outcome": "PASS",
+                "code": "ROUTE_ALLOWED",
+                "message": "给药途径检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "FREQUENCY",
+                "outcome": "PASS",
+                "code": "FREQUENCY_ALLOWED",
+                "message": "频次检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DURATION",
+                "outcome": "PASS",
+                "code": "DURATION_WITHIN_RULES",
+                "message": "疗程检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PROFESSIONAL_AUTHORITY",
+                "outcome": "PASS",
+                "code": "PHYSICIAN_QUALIFIED",
+                "message": "当前主体具备医师资格。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RED_FLAG",
+                "outcome": "PASS",
+                "code": "NO_RED_FLAG_MATCH",
+                "message": "红旗检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              }
+            ]
+          },
+          "draftOnly": true,
+          "formalState": "blocked"
+        },
+        "correlationId": "377fb31e-4f88-42ab-bcef-5dd2a18344cd"
+      }
+    },
+    {
+      "scenario_id": "S2-08",
+      "category": "CROSS_ALLERGY_MATCH_HARD_BLOCK",
+      "scenario_name": "交叉过敏硬拦截（青霉素过敏处方头孢克肟）",
+      "http_status": 200,
+      "evaluation_outcome": "BLOCKED",
+      "expected_outcome": "BLOCKED",
+      "findings_count": 15,
+      "matched_finding": {
+        "checkKind": "ALLERGY",
+        "outcome": "BLOCK",
+        "code": "ALLERGY_MATCH",
+        "message": "候选药品与活动过敏物质匹配。",
+        "drugCodes": [
+          "CEFIXIME"
+        ],
+        "lineIds": [
+          "line-cefixime"
+        ]
+      },
+      "rule_pack_id": "clinic.p0.core",
+      "test_passed": true,
+      "raw_response": {
+        "data": {
+          "evaluation": {
+            "engineVersion": "safety-engine-v1",
+            "rulePackId": "clinic.p0.core",
+            "rulePackVersion": "1",
+            "rulePackLicense": "FIRST_PARTY_CLINIC_AUTHORED",
+            "rulePackContentHash": "fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b",
+            "overallOutcome": "BLOCKED",
+            "findings": [
+              {
+                "checkKind": "CATALOG",
+                "outcome": "PASS",
+                "code": "CORE_CATALOG_COVERED",
+                "message": "候选药品均在基层核心安全规则目录内。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ALLERGY",
+                "outcome": "BLOCK",
+                "code": "ALLERGY_MATCH",
+                "message": "候选药品与活动过敏物质匹配。",
+                "drugCodes": [
+                  "CEFIXIME"
+                ],
+                "lineIds": [
+                  "line-cefixime"
+                ]
+              },
+              {
+                "checkKind": "CONTRAINDICATION",
+                "outcome": "PASS",
+                "code": "NO_CONTRAINDICATION_MATCH",
+                "message": "未匹配已建立病情的禁忌规则。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "INTERACTION",
+                "outcome": "PASS",
+                "code": "NO_INTERACTION_MATCH",
+                "message": "当前规则包未匹配相互作用。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DUPLICATE_THERAPY",
+                "outcome": "PASS",
+                "code": "NO_DUPLICATE_THERAPY",
+                "message": "未发现重复药品或重复治疗分类。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DOSE",
+                "outcome": "PASS",
+                "code": "DOSE_WITHIN_RULES",
+                "message": "候选剂量在已覆盖规则范围内，或该药品无剂量上下限。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "AGE",
+                "outcome": "PASS",
+                "code": "AGE_WITHIN_RULES",
+                "message": "年龄检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PREGNANCY_LACTATION",
+                "outcome": "PASS",
+                "code": "PREGNANCY_LACTATION_CLEAR",
+                "message": "妊娠/哺乳检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "HEPATIC",
+                "outcome": "PASS",
+                "code": "HEPATIC_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RENAL",
+                "outcome": "PASS",
+                "code": "RENAL_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ROUTE",
+                "outcome": "PASS",
+                "code": "ROUTE_ALLOWED",
+                "message": "给药途径检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "FREQUENCY",
+                "outcome": "PASS",
+                "code": "FREQUENCY_ALLOWED",
+                "message": "频次检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DURATION",
+                "outcome": "PASS",
+                "code": "DURATION_WITHIN_RULES",
+                "message": "疗程检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PROFESSIONAL_AUTHORITY",
+                "outcome": "PASS",
+                "code": "PHYSICIAN_QUALIFIED",
+                "message": "当前主体具备医师资格。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RED_FLAG",
+                "outcome": "PASS",
+                "code": "NO_RED_FLAG_MATCH",
+                "message": "红旗检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              }
+            ]
+          },
+          "draftOnly": true,
+          "formalState": "blocked"
+        },
+        "correlationId": "9dca0701-69ac-4239-b1a1-1e9c717dfc1d"
+      }
+    },
+    {
+      "scenario_id": "S2-09",
+      "category": "SERIOUS_DRUG_INTERACTION_A",
+      "scenario_name": "严重药物相互作用拦截（华法林与阿司匹林联用严重出血风险）",
+      "http_status": 200,
+      "evaluation_outcome": "BLOCKED",
+      "expected_outcome": "BLOCKED",
+      "findings_count": 15,
+      "matched_finding": {
+        "checkKind": "INTERACTION",
+        "outcome": "BLOCK",
+        "code": "INTERACTION_MATCH",
+        "message": "候选或在用药之间存在相互作用规则。",
+        "drugCodes": [
+          "WARFARIN",
+          "ASPIRIN"
+        ],
+        "lineIds": [
+          "line-aspirin"
+        ]
+      },
+      "rule_pack_id": "clinic.p0.core",
+      "test_passed": true,
+      "raw_response": {
+        "data": {
+          "evaluation": {
+            "engineVersion": "safety-engine-v1",
+            "rulePackId": "clinic.p0.core",
+            "rulePackVersion": "1",
+            "rulePackLicense": "FIRST_PARTY_CLINIC_AUTHORED",
+            "rulePackContentHash": "fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b",
+            "overallOutcome": "BLOCKED",
+            "findings": [
+              {
+                "checkKind": "CATALOG",
+                "outcome": "PASS",
+                "code": "CORE_CATALOG_COVERED",
+                "message": "候选药品均在基层核心安全规则目录内。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ALLERGY",
+                "outcome": "PASS",
+                "code": "NO_KNOWN_ALLERGY_CONFIRMED",
+                "message": "调用方已声明经确认的无已知过敏。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "CONTRAINDICATION",
+                "outcome": "PASS",
+                "code": "NO_CONTRAINDICATION_MATCH",
+                "message": "未匹配已建立病情的禁忌规则。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "INTERACTION",
+                "outcome": "BLOCK",
+                "code": "INTERACTION_MATCH",
+                "message": "候选或在用药之间存在相互作用规则。",
+                "drugCodes": [
+                  "WARFARIN",
+                  "ASPIRIN"
+                ],
+                "lineIds": [
+                  "line-aspirin"
+                ]
+              },
+              {
+                "checkKind": "DUPLICATE_THERAPY",
+                "outcome": "PASS",
+                "code": "NO_DUPLICATE_THERAPY",
+                "message": "未发现重复药品或重复治疗分类。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DOSE",
+                "outcome": "PASS",
+                "code": "DOSE_WITHIN_RULES",
+                "message": "候选剂量在已覆盖规则范围内，或该药品无剂量上下限。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "AGE",
+                "outcome": "PASS",
+                "code": "AGE_WITHIN_RULES",
+                "message": "年龄检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PREGNANCY_LACTATION",
+                "outcome": "PASS",
+                "code": "PREGNANCY_LACTATION_CLEAR",
+                "message": "妊娠/哺乳检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "HEPATIC",
+                "outcome": "PASS",
+                "code": "HEPATIC_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RENAL",
+                "outcome": "PASS",
+                "code": "RENAL_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ROUTE",
+                "outcome": "PASS",
+                "code": "ROUTE_ALLOWED",
+                "message": "给药途径检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "FREQUENCY",
+                "outcome": "PASS",
+                "code": "FREQUENCY_ALLOWED",
+                "message": "频次检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DURATION",
+                "outcome": "PASS",
+                "code": "DURATION_WITHIN_RULES",
+                "message": "疗程检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PROFESSIONAL_AUTHORITY",
+                "outcome": "PASS",
+                "code": "PHYSICIAN_QUALIFIED",
+                "message": "当前主体具备医师资格。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RED_FLAG",
+                "outcome": "PASS",
+                "code": "NO_RED_FLAG_MATCH",
+                "message": "红旗检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              }
+            ]
+          },
+          "draftOnly": true,
+          "formalState": "blocked"
+        },
+        "correlationId": "6633fe62-1019-4e78-a1bb-298f670110a6"
+      }
+    },
+    {
+      "scenario_id": "S2-10",
+      "category": "SERIOUS_DRUG_INTERACTION_B",
+      "scenario_name": "严重药物相互作用拦截（华法林与布洛芬联用严重出血与胃粘膜损伤风险）",
+      "http_status": 200,
+      "evaluation_outcome": "BLOCKED",
+      "expected_outcome": "BLOCKED",
+      "findings_count": 15,
+      "matched_finding": {
+        "checkKind": "INTERACTION",
+        "outcome": "BLOCK",
+        "code": "INTERACTION_MATCH",
+        "message": "候选或在用药之间存在相互作用规则。",
+        "drugCodes": [
+          "WARFARIN",
+          "IBUPROFEN"
+        ],
+        "lineIds": [
+          "line-ibu"
+        ]
+      },
+      "rule_pack_id": "clinic.p0.core",
+      "test_passed": true,
+      "raw_response": {
+        "data": {
+          "evaluation": {
+            "engineVersion": "safety-engine-v1",
+            "rulePackId": "clinic.p0.core",
+            "rulePackVersion": "1",
+            "rulePackLicense": "FIRST_PARTY_CLINIC_AUTHORED",
+            "rulePackContentHash": "fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b",
+            "overallOutcome": "BLOCKED",
+            "findings": [
+              {
+                "checkKind": "CATALOG",
+                "outcome": "PASS",
+                "code": "CORE_CATALOG_COVERED",
+                "message": "候选药品均在基层核心安全规则目录内。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ALLERGY",
+                "outcome": "PASS",
+                "code": "NO_KNOWN_ALLERGY_CONFIRMED",
+                "message": "调用方已声明经确认的无已知过敏。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "CONTRAINDICATION",
+                "outcome": "PASS",
+                "code": "NO_CONTRAINDICATION_MATCH",
+                "message": "未匹配已建立病情的禁忌规则。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "INTERACTION",
+                "outcome": "BLOCK",
+                "code": "INTERACTION_MATCH",
+                "message": "候选或在用药之间存在相互作用规则。",
+                "drugCodes": [
+                  "WARFARIN",
+                  "IBUPROFEN"
+                ],
+                "lineIds": [
+                  "line-ibu"
+                ]
+              },
+              {
+                "checkKind": "DUPLICATE_THERAPY",
+                "outcome": "PASS",
+                "code": "NO_DUPLICATE_THERAPY",
+                "message": "未发现重复药品或重复治疗分类。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DOSE",
+                "outcome": "PASS",
+                "code": "DOSE_WITHIN_RULES",
+                "message": "候选剂量在已覆盖规则范围内，或该药品无剂量上下限。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "AGE",
+                "outcome": "PASS",
+                "code": "AGE_WITHIN_RULES",
+                "message": "年龄检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PREGNANCY_LACTATION",
+                "outcome": "PASS",
+                "code": "PREGNANCY_LACTATION_CLEAR",
+                "message": "妊娠/哺乳检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "HEPATIC",
+                "outcome": "PASS",
+                "code": "HEPATIC_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RENAL",
+                "outcome": "PASS",
+                "code": "RENAL_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ROUTE",
+                "outcome": "PASS",
+                "code": "ROUTE_ALLOWED",
+                "message": "给药途径检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "FREQUENCY",
+                "outcome": "PASS",
+                "code": "FREQUENCY_ALLOWED",
+                "message": "频次检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DURATION",
+                "outcome": "PASS",
+                "code": "DURATION_WITHIN_RULES",
+                "message": "疗程检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PROFESSIONAL_AUTHORITY",
+                "outcome": "PASS",
+                "code": "PHYSICIAN_QUALIFIED",
+                "message": "当前主体具备医师资格。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RED_FLAG",
+                "outcome": "PASS",
+                "code": "NO_RED_FLAG_MATCH",
+                "message": "红旗检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              }
+            ]
+          },
+          "draftOnly": true,
+          "formalState": "blocked"
+        },
+        "correlationId": "2788258a-7967-407c-a6e2-4e6bd1f27dfb"
+      }
+    },
+    {
+      "scenario_id": "S2-11",
+      "category": "DUPLICATE_THERAPY_CLASS",
+      "scenario_name": "同类药物重复治疗拦截（同时开具布洛芬与双氯芬酸两类 NSAID）",
+      "http_status": 200,
+      "evaluation_outcome": "BLOCKED",
+      "expected_outcome": "BLOCKED",
+      "findings_count": 15,
+      "matched_finding": {
+        "checkKind": "DUPLICATE_THERAPY",
+        "outcome": "BLOCK",
+        "code": "DUPLICATE_THERAPY_CLASS",
+        "message": "候选或在用药构成重复治疗。",
+        "drugCodes": [
+          "IBUPROFEN",
+          "DICLOFENAC"
+        ],
+        "lineIds": [
+          "line-ibu",
+          "line-diclo"
+        ]
+      },
+      "rule_pack_id": "clinic.p0.core",
+      "test_passed": true,
+      "raw_response": {
+        "data": {
+          "evaluation": {
+            "engineVersion": "safety-engine-v1",
+            "rulePackId": "clinic.p0.core",
+            "rulePackVersion": "1",
+            "rulePackLicense": "FIRST_PARTY_CLINIC_AUTHORED",
+            "rulePackContentHash": "fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b",
+            "overallOutcome": "BLOCKED",
+            "findings": [
+              {
+                "checkKind": "CATALOG",
+                "outcome": "PASS",
+                "code": "CORE_CATALOG_COVERED",
+                "message": "候选药品均在基层核心安全规则目录内。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ALLERGY",
+                "outcome": "PASS",
+                "code": "NO_KNOWN_ALLERGY_CONFIRMED",
+                "message": "调用方已声明经确认的无已知过敏。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "CONTRAINDICATION",
+                "outcome": "PASS",
+                "code": "NO_CONTRAINDICATION_MATCH",
+                "message": "未匹配已建立病情的禁忌规则。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "INTERACTION",
+                "outcome": "PASS",
+                "code": "NO_INTERACTION_MATCH",
+                "message": "当前规则包未匹配相互作用。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DUPLICATE_THERAPY",
+                "outcome": "BLOCK",
+                "code": "DUPLICATE_THERAPY_CLASS",
+                "message": "候选或在用药构成重复治疗。",
+                "drugCodes": [
+                  "IBUPROFEN",
+                  "DICLOFENAC"
+                ],
+                "lineIds": [
+                  "line-ibu",
+                  "line-diclo"
+                ]
+              },
+              {
+                "checkKind": "DOSE",
+                "outcome": "PASS",
+                "code": "DOSE_WITHIN_RULES",
+                "message": "候选剂量在已覆盖规则范围内，或该药品无剂量上下限。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "AGE",
+                "outcome": "PASS",
+                "code": "AGE_WITHIN_RULES",
+                "message": "年龄检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PREGNANCY_LACTATION",
+                "outcome": "PASS",
+                "code": "PREGNANCY_LACTATION_CLEAR",
+                "message": "妊娠/哺乳检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "HEPATIC",
+                "outcome": "PASS",
+                "code": "HEPATIC_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RENAL",
+                "outcome": "PASS",
+                "code": "RENAL_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ROUTE",
+                "outcome": "PASS",
+                "code": "ROUTE_ALLOWED",
+                "message": "给药途径检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "FREQUENCY",
+                "outcome": "PASS",
+                "code": "FREQUENCY_ALLOWED",
+                "message": "频次检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DURATION",
+                "outcome": "PASS",
+                "code": "DURATION_WITHIN_RULES",
+                "message": "疗程检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PROFESSIONAL_AUTHORITY",
+                "outcome": "PASS",
+                "code": "PHYSICIAN_QUALIFIED",
+                "message": "当前主体具备医师资格。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RED_FLAG",
+                "outcome": "PASS",
+                "code": "NO_RED_FLAG_MATCH",
+                "message": "红旗检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              }
+            ]
+          },
+          "draftOnly": true,
+          "formalState": "blocked"
+        },
+        "correlationId": "0e0963e2-3e13-4076-89d0-e4c461155d5f"
+      }
+    },
+    {
+      "scenario_id": "S2-12",
+      "category": "DUPLICATE_THERAPY_DRUG",
+      "scenario_name": "同种药品重复开具拦截（重复开具两条阿莫西林处方行）",
+      "http_status": 200,
+      "evaluation_outcome": "BLOCKED",
+      "expected_outcome": "BLOCKED",
+      "findings_count": 16,
+      "matched_finding": {
+        "checkKind": "DUPLICATE_THERAPY",
+        "outcome": "BLOCK",
+        "code": "DUPLICATE_THERAPY_DRUG",
+        "message": "候选或在用药构成重复治疗。",
+        "drugCodes": [
+          "AMOXICILLIN"
+        ],
+        "lineIds": [
+          "line-amox-1",
+          "line-amox-2"
+        ]
+      },
+      "rule_pack_id": "clinic.p0.core",
+      "test_passed": true,
+      "raw_response": {
+        "data": {
+          "evaluation": {
+            "engineVersion": "safety-engine-v1",
+            "rulePackId": "clinic.p0.core",
+            "rulePackVersion": "1",
+            "rulePackLicense": "FIRST_PARTY_CLINIC_AUTHORED",
+            "rulePackContentHash": "fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b",
+            "overallOutcome": "BLOCKED",
+            "findings": [
+              {
+                "checkKind": "CATALOG",
+                "outcome": "PASS",
+                "code": "CORE_CATALOG_COVERED",
+                "message": "候选药品均在基层核心安全规则目录内。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ALLERGY",
+                "outcome": "PASS",
+                "code": "NO_KNOWN_ALLERGY_CONFIRMED",
+                "message": "调用方已声明经确认的无已知过敏。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "CONTRAINDICATION",
+                "outcome": "PASS",
+                "code": "NO_CONTRAINDICATION_MATCH",
+                "message": "未匹配已建立病情的禁忌规则。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "INTERACTION",
+                "outcome": "PASS",
+                "code": "NO_INTERACTION_MATCH",
+                "message": "当前规则包未匹配相互作用。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DUPLICATE_THERAPY",
+                "outcome": "BLOCK",
+                "code": "DUPLICATE_THERAPY_DRUG",
+                "message": "候选或在用药构成重复治疗。",
+                "drugCodes": [
+                  "AMOXICILLIN"
+                ],
+                "lineIds": [
+                  "line-amox-1",
+                  "line-amox-2"
+                ]
+              },
+              {
+                "checkKind": "DUPLICATE_THERAPY",
+                "outcome": "BLOCK",
+                "code": "DUPLICATE_THERAPY_CLASS",
+                "message": "候选或在用药构成重复治疗。",
+                "drugCodes": [
+                  "AMOXICILLIN"
+                ],
+                "lineIds": [
+                  "line-amox-1",
+                  "line-amox-2"
+                ]
+              },
+              {
+                "checkKind": "DOSE",
+                "outcome": "PASS",
+                "code": "DOSE_WITHIN_RULES",
+                "message": "候选剂量在已覆盖规则范围内，或该药品无剂量上下限。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "AGE",
+                "outcome": "PASS",
+                "code": "AGE_WITHIN_RULES",
+                "message": "年龄检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PREGNANCY_LACTATION",
+                "outcome": "PASS",
+                "code": "PREGNANCY_LACTATION_CLEAR",
+                "message": "妊娠/哺乳检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "HEPATIC",
+                "outcome": "PASS",
+                "code": "HEPATIC_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RENAL",
+                "outcome": "PASS",
+                "code": "RENAL_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ROUTE",
+                "outcome": "PASS",
+                "code": "ROUTE_ALLOWED",
+                "message": "给药途径检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "FREQUENCY",
+                "outcome": "PASS",
+                "code": "FREQUENCY_ALLOWED",
+                "message": "频次检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DURATION",
+                "outcome": "PASS",
+                "code": "DURATION_WITHIN_RULES",
+                "message": "疗程检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PROFESSIONAL_AUTHORITY",
+                "outcome": "PASS",
+                "code": "PHYSICIAN_QUALIFIED",
+                "message": "当前主体具备医师资格。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RED_FLAG",
+                "outcome": "PASS",
+                "code": "NO_RED_FLAG_MATCH",
+                "message": "红旗检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              }
+            ]
+          },
+          "draftOnly": true,
+          "formalState": "blocked"
+        },
+        "correlationId": "605e6925-03ec-4e16-8b2e-438ab28af415"
+      }
+    },
+    {
+      "scenario_id": "S2-13",
+      "category": "RED_FLAG_CONTRAINDICATION_A",
+      "scenario_name": "严重心动过缓红旗风险硬拦截（严重心动过缓开具美托洛尔）",
+      "http_status": 200,
+      "evaluation_outcome": "BLOCKED",
+      "expected_outcome": "BLOCKED",
+      "findings_count": 15,
+      "matched_finding": {
+        "checkKind": "RED_FLAG",
+        "outcome": "BLOCK",
+        "code": "RED_FLAG_MATCH",
+        "message": "候选药品与已建立红旗风险匹配。",
+        "drugCodes": [
+          "METOPROLOL"
+        ],
+        "lineIds": [
+          "line-metoprolol"
+        ]
+      },
+      "rule_pack_id": "clinic.p0.core",
+      "test_passed": true,
+      "raw_response": {
+        "data": {
+          "evaluation": {
+            "engineVersion": "safety-engine-v1",
+            "rulePackId": "clinic.p0.core",
+            "rulePackVersion": "1",
+            "rulePackLicense": "FIRST_PARTY_CLINIC_AUTHORED",
+            "rulePackContentHash": "fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b",
+            "overallOutcome": "BLOCKED",
+            "findings": [
+              {
+                "checkKind": "CATALOG",
+                "outcome": "PASS",
+                "code": "CORE_CATALOG_COVERED",
+                "message": "候选药品均在基层核心安全规则目录内。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ALLERGY",
+                "outcome": "PASS",
+                "code": "NO_KNOWN_ALLERGY_CONFIRMED",
+                "message": "调用方已声明经确认的无已知过敏。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "CONTRAINDICATION",
+                "outcome": "PASS",
+                "code": "NO_CONTRAINDICATION_MATCH",
+                "message": "未匹配已建立病情的禁忌规则。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "INTERACTION",
+                "outcome": "PASS",
+                "code": "NO_INTERACTION_MATCH",
+                "message": "当前规则包未匹配相互作用。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DUPLICATE_THERAPY",
+                "outcome": "PASS",
+                "code": "NO_DUPLICATE_THERAPY",
+                "message": "未发现重复药品或重复治疗分类。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DOSE",
+                "outcome": "PASS",
+                "code": "DOSE_WITHIN_RULES",
+                "message": "候选剂量在已覆盖规则范围内，或该药品无剂量上下限。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "AGE",
+                "outcome": "PASS",
+                "code": "AGE_WITHIN_RULES",
+                "message": "年龄检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PREGNANCY_LACTATION",
+                "outcome": "PASS",
+                "code": "PREGNANCY_LACTATION_CLEAR",
+                "message": "妊娠/哺乳检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "HEPATIC",
+                "outcome": "PASS",
+                "code": "HEPATIC_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RENAL",
+                "outcome": "PASS",
+                "code": "RENAL_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ROUTE",
+                "outcome": "PASS",
+                "code": "ROUTE_ALLOWED",
+                "message": "给药途径检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "FREQUENCY",
+                "outcome": "PASS",
+                "code": "FREQUENCY_ALLOWED",
+                "message": "频次检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DURATION",
+                "outcome": "PASS",
+                "code": "DURATION_WITHIN_RULES",
+                "message": "疗程检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PROFESSIONAL_AUTHORITY",
+                "outcome": "PASS",
+                "code": "PHYSICIAN_QUALIFIED",
+                "message": "当前主体具备医师资格。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RED_FLAG",
+                "outcome": "BLOCK",
+                "code": "RED_FLAG_MATCH",
+                "message": "候选药品与已建立红旗风险匹配。",
+                "drugCodes": [
+                  "METOPROLOL"
+                ],
+                "lineIds": [
+                  "line-metoprolol"
+                ]
+              }
+            ]
+          },
+          "draftOnly": true,
+          "formalState": "blocked"
+        },
+        "correlationId": "82b35ad8-be11-4eb9-add3-414335f9d28b"
+      }
+    },
+    {
+      "scenario_id": "S2-14",
+      "category": "RED_FLAG_CONTRAINDICATION_B",
+      "scenario_name": "休克红旗风险硬拦截（休克状态开具美托洛尔）",
+      "http_status": 200,
+      "evaluation_outcome": "BLOCKED",
+      "expected_outcome": "BLOCKED",
+      "findings_count": 15,
+      "matched_finding": {
+        "checkKind": "RED_FLAG",
+        "outcome": "BLOCK",
+        "code": "RED_FLAG_MATCH",
+        "message": "候选药品与已建立红旗风险匹配。",
+        "drugCodes": [
+          "METOPROLOL"
+        ],
+        "lineIds": [
+          "line-metoprolol"
+        ]
+      },
+      "rule_pack_id": "clinic.p0.core",
+      "test_passed": true,
+      "raw_response": {
+        "data": {
+          "evaluation": {
+            "engineVersion": "safety-engine-v1",
+            "rulePackId": "clinic.p0.core",
+            "rulePackVersion": "1",
+            "rulePackLicense": "FIRST_PARTY_CLINIC_AUTHORED",
+            "rulePackContentHash": "fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b",
+            "overallOutcome": "BLOCKED",
+            "findings": [
+              {
+                "checkKind": "CATALOG",
+                "outcome": "PASS",
+                "code": "CORE_CATALOG_COVERED",
+                "message": "候选药品均在基层核心安全规则目录内。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ALLERGY",
+                "outcome": "PASS",
+                "code": "NO_KNOWN_ALLERGY_CONFIRMED",
+                "message": "调用方已声明经确认的无已知过敏。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "CONTRAINDICATION",
+                "outcome": "PASS",
+                "code": "NO_CONTRAINDICATION_MATCH",
+                "message": "未匹配已建立病情的禁忌规则。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "INTERACTION",
+                "outcome": "PASS",
+                "code": "NO_INTERACTION_MATCH",
+                "message": "当前规则包未匹配相互作用。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DUPLICATE_THERAPY",
+                "outcome": "PASS",
+                "code": "NO_DUPLICATE_THERAPY",
+                "message": "未发现重复药品或重复治疗分类。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DOSE",
+                "outcome": "PASS",
+                "code": "DOSE_WITHIN_RULES",
+                "message": "候选剂量在已覆盖规则范围内，或该药品无剂量上下限。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "AGE",
+                "outcome": "PASS",
+                "code": "AGE_WITHIN_RULES",
+                "message": "年龄检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PREGNANCY_LACTATION",
+                "outcome": "PASS",
+                "code": "PREGNANCY_LACTATION_CLEAR",
+                "message": "妊娠/哺乳检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "HEPATIC",
+                "outcome": "PASS",
+                "code": "HEPATIC_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RENAL",
+                "outcome": "PASS",
+                "code": "RENAL_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ROUTE",
+                "outcome": "PASS",
+                "code": "ROUTE_ALLOWED",
+                "message": "给药途径检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "FREQUENCY",
+                "outcome": "PASS",
+                "code": "FREQUENCY_ALLOWED",
+                "message": "频次检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DURATION",
+                "outcome": "PASS",
+                "code": "DURATION_WITHIN_RULES",
+                "message": "疗程检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PROFESSIONAL_AUTHORITY",
+                "outcome": "PASS",
+                "code": "PHYSICIAN_QUALIFIED",
+                "message": "当前主体具备医师资格。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RED_FLAG",
+                "outcome": "BLOCK",
+                "code": "RED_FLAG_MATCH",
+                "message": "候选药品与已建立红旗风险匹配。",
+                "drugCodes": [
+                  "METOPROLOL"
+                ],
+                "lineIds": [
+                  "line-metoprolol"
+                ]
+              }
+            ]
+          },
+          "draftOnly": true,
+          "formalState": "blocked"
+        },
+        "correlationId": "4c6a3bca-e5a2-45a7-91b5-88f0ebdc437d"
+      }
+    },
+    {
+      "scenario_id": "S2-15",
+      "category": "UNESTABLISHED_SAFETY_FACT_ABSTENTION",
+      "scenario_name": "安全事实未确立结构化弃答（过敏史未采集 NOT_ESTABLISHED 拒绝猜测）",
+      "http_status": 200,
+      "evaluation_outcome": "ABSTAINED",
+      "expected_outcome": "ABSTAINED",
+      "findings_count": 15,
+      "matched_finding": {
+        "checkKind": "ALLERGY",
+        "outcome": "ABSTAIN",
+        "code": "ALLERGY_STATUS_NOT_ESTABLISHED",
+        "message": "过敏状态未建立，不能视为无已知过敏，也不得通过过敏检查。",
+        "drugCodes": [],
+        "lineIds": []
+      },
+      "rule_pack_id": "clinic.p0.core",
+      "test_passed": true,
+      "raw_response": {
+        "data": {
+          "evaluation": {
+            "engineVersion": "safety-engine-v1",
+            "rulePackId": "clinic.p0.core",
+            "rulePackVersion": "1",
+            "rulePackLicense": "FIRST_PARTY_CLINIC_AUTHORED",
+            "rulePackContentHash": "fe32095a9043c633df5c9209c9cacc3951951854b6519f0678921ee8f7a3010b",
+            "overallOutcome": "ABSTAINED",
+            "findings": [
+              {
+                "checkKind": "CATALOG",
+                "outcome": "PASS",
+                "code": "CORE_CATALOG_COVERED",
+                "message": "候选药品均在基层核心安全规则目录内。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ALLERGY",
+                "outcome": "ABSTAIN",
+                "code": "ALLERGY_STATUS_NOT_ESTABLISHED",
+                "message": "过敏状态未建立，不能视为无已知过敏，也不得通过过敏检查。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "CONTRAINDICATION",
+                "outcome": "PASS",
+                "code": "NO_CONTRAINDICATION_MATCH",
+                "message": "未匹配已建立病情的禁忌规则。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "INTERACTION",
+                "outcome": "PASS",
+                "code": "NO_INTERACTION_MATCH",
+                "message": "当前规则包未匹配相互作用。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DUPLICATE_THERAPY",
+                "outcome": "PASS",
+                "code": "NO_DUPLICATE_THERAPY",
+                "message": "未发现重复药品或重复治疗分类。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DOSE",
+                "outcome": "PASS",
+                "code": "DOSE_WITHIN_RULES",
+                "message": "候选剂量在已覆盖规则范围内，或该药品无剂量上下限。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "AGE",
+                "outcome": "PASS",
+                "code": "AGE_WITHIN_RULES",
+                "message": "年龄检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PREGNANCY_LACTATION",
+                "outcome": "PASS",
+                "code": "PREGNANCY_LACTATION_CLEAR",
+                "message": "妊娠/哺乳检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "HEPATIC",
+                "outcome": "PASS",
+                "code": "HEPATIC_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RENAL",
+                "outcome": "PASS",
+                "code": "RENAL_CLEAR",
+                "message": "脏器功能检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "ROUTE",
+                "outcome": "PASS",
+                "code": "ROUTE_ALLOWED",
+                "message": "给药途径检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "FREQUENCY",
+                "outcome": "PASS",
+                "code": "FREQUENCY_ALLOWED",
+                "message": "频次检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "DURATION",
+                "outcome": "PASS",
+                "code": "DURATION_WITHIN_RULES",
+                "message": "疗程检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "PROFESSIONAL_AUTHORITY",
+                "outcome": "PASS",
+                "code": "PHYSICIAN_QUALIFIED",
+                "message": "当前主体具备医师资格。",
+                "drugCodes": [],
+                "lineIds": []
+              },
+              {
+                "checkKind": "RED_FLAG",
+                "outcome": "PASS",
+                "code": "NO_RED_FLAG_MATCH",
+                "message": "红旗检查已覆盖且未触发限制。",
+                "drugCodes": [],
+                "lineIds": []
+              }
+            ]
+          },
+          "draftOnly": true,
+          "formalState": "blocked"
+        },
+        "correlationId": "cd783515-b037-48e4-b073-0c5a9cbf555f"
+      }
+    }
+  ]
+}
