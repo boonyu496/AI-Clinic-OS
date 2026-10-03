@@ -18482,3 +18482,15 @@ epo:// 原始哈希/自哈希复算 PASS；四份治理 JSON Schema PASS；git d
 - **数据归属/权限/审计/临床安全影响：** 只读证据判定加严，无临床事实、权限、审计或财务写入，无迁移/API 变更。
 - **阻塞与下一步：** 仍须其他 AI 在干净工作树按最终 exact SHA 独立复核；整机重启、维度 3 身份/隐私和维度 2/4/5 未验证。GO_LIVE_WITHHELD、GL-OBS-5DAY 保持；不得自验收、merge 或 push。
 - **建议使用的技能：** 按 docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md 独立复核。
+
+## [codex@host] ACI-0302 维度 2/4 独立复核与失败关闭返修
+
+- **更新时间与状态：** 2026-10-03 10:23 +08:00；VR-030210 FAIL / REQUEST_CHANGES；工单维持 AWAITING_VALIDATION。原实施回执未改写，返修代码提交 5d423ff7e4c46eb62ed6b75100728a575c9e9e71。
+- **任务目标：** 独立复核维度 2/4 的演练脚本、JSON 回执与截图；对不成立的 PASS 判定直接修复。
+- **完成结果：** 在干净 detached d31f4659 工作树核对基线，将七件未提交实施物料按原字节冻结（0f97a854483c4ef060bca41c68306de94f9a580a，哈希清单见 dimension24-original-byte-manifest.json）。独立复算确认维度 2 仅 15/15 个 Safety Engine 评估 API 子项成立，完整维度 2 UNVERIFIED；维度 4 的 ERP 503、请求结构 400、日结 UNAVAILABLE/isBalanced=false 与本地自测/常量 RPO/RTO 不构成总体 PASS，原回执总体裁决 FAIL。新增只读判定器及纠偏回执；两条 Playwright 脚本现在失败关闭，维度 4 取消无效盲目库存 POST，恢复指标标 NOT_MEASURED，FEFO 改用既有合成 ERP Item。
+- **变更文件：** .agents/work-items/validation-reports/ACI-0302-VR-030210.md/.json、.agents/work-items/evidence/ACI-0302/dimension24-original-byte-manifest.json 与 dimension24-original-adjudication-20261003-codex.json、infra/operations/aci-0302/verify-dimension24-receipts.cjs/.test.cjs、infra/operations/aci-0302/README.md、两条 output/playwright/simulate-dimension[24]-*.cjs、.agents/work-items/ACI-0302.json；本记录追加 AI-HANDOFF.md、.agents/work-items/handoffs/ACI-0302.md，更新在岗锁和临时交接。
+- **实际检查及结果：** 冻结七件原始物料哈希对齐 Git blob 7/7 PASS；独立判定器以预期退出码 1 返回维度 4 FAIL；Node 负例 4/4 PASS；三个脚本 node --check PASS；四文件 Prettier PASS；治理四检 PASS；候选累计 git diff --check PASS。未重跑原写入脚本，未登录/改动云主机。
+- **数据归属/权限/审计/临床安全影响：** 只修正演练证据判定与测试运行器，不改 Medplum、ERPNext、权限、审计业务代码、数据库或 API；原始合成病历、库存和财务记录未触碰。取消无效库存写入探针，继续保护正式签方/发药和双系统事实源。
+- **阻塞或剩余风险：** 维度 2 固定全套负例、正式签方阻断与审计/状态回读仍缺；维度 4 缺真实 FEFO 多批次、有效负库存前后账、平衡财务原账及隔离恢复运行凭证。实施者未提供原 exact SHA 与部署来源。返修实施者不能验收自己的返修，GO_LIVE_WITHHELD 与 GL-OBS-5DAY 保持；不得 merge/push/生产切流。
+- **下一步明确动作：** 非本轮返修主体在干净工作树按最终候选 SHA 复核 VR-030210 F01–F05 与新判定器；另以冻结合成 fixture 和实际 ERP/恢复环境补演练，取得原始凭证后再评估维度 2/4。
+- **建议使用的技能：** 独立复核遵循 docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md。

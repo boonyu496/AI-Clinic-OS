@@ -3,13 +3,13 @@
 - 状态：FREE
 - 在岗主体：无（上一主体：codex@host）
 - 上岗时间：无
-- 最后活动时间：2026-10-03 08:54 +08:00
-- 当前主线任务：ACI-0302 VR-030209 F01–F03 返修实施完成，等待其他 AI 独立复核
+- 最后活动时间：2026-10-03 10:23 +08:00
+- 当前主线任务：ACI-0302 维度 2/4 原回执独立 FAIL 复核与判定脚本返修完成，等待其他 AI 独立复验
 - 关联工单：ACI-0302
-- 当前工作基线：隔离候选代码提交 32df5a98b9b628c4e4b4acadb080d0cd854f0d28（起点 d31f4659fe9c50fd547f58cefb1662687eb9aa0e）
+- 当前工作基线：返修代码提交 5d423ff7e4c46eb62ed6b75100728a575c9e9e71；原实施物料复核者冻结提交 0f97a854483c4ef060bca41c68306de94f9a580a
 - 允许修改路径：无（当前 FREE）
-- 完成检查：防火墙负例、只读采集器 7/7、部署安全校验、治理四检、候选 diff check PASS；合成主机服务双次重启后端口收口与健康端点 PASS
-- 结果指针：见 AI-HANDOFF.md 最新记录及 .agents/work-items/evidence/ACI-0302/dimension3-port-20261003003721-codex.json
-- 剩余风险：整机重启未验证；维度 3 全套身份/隐私与维度 2/4/5 NOT_RUN；实施者未做独立验收。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 保持。禁止远程 git push。
-- 下一步明确动作：非实施主体按最终候选 exact SHA 独立复核，保持工单 AWAITING_VALIDATION。
+- 完成检查：原始字节哈希 7/7、Node 负例 4/4、语法、Prettier、治理四检与累计 diff check PASS；独立纠偏结论 FAIL。
+- 结果指针：.agents/work-items/validation-reports/ACI-0302-VR-030210.md/.json；.agents/work-items/evidence/ACI-0302/dimension24-original-adjudication-20261003-codex.json
+- 剩余风险：维度 2 全套正式行动证据、维度 4 ERP/财务/恢复实测仍未完成；原提交与部署来源不完整。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 保持；不得 merge/push。
+- 下一步明确动作：另一 AI 按最终返修 SHA 独立复验，另行组织受控实机补演练。
 - 接管说明：codex@host 正常离岗释放锁。
