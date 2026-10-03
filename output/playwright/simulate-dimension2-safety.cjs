@@ -176,7 +176,7 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
 
     // 3. Launch Chrome Browser
     browser = await chromium.launch({
-      headless: false,
+      headless: process.env.CLINIC_REHEARSAL_HEADLESS !== "false",
       executablePath:
         "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
       args: [
@@ -218,7 +218,7 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       waitUntil: "domcontentloaded",
       timeout: 25000,
     });
-    console.log("Page opened. Current URL:", page.url());
+    console.log("Page opened. Current path:", new URL(page.url()).pathname);
 
     const loginButton = page.getByRole("button", {
       name: /员工安全登录|使用员工账号登录|使用 OIDC 登录/,
@@ -226,7 +226,7 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
     await loginButton.waitFor({ state: "visible", timeout: 15000 });
     await loginButton.click();
 
-    console.log("Clicked login button. Waiting for Dex. Current URL:", page.url());
+    console.log("Clicked login button. Waiting for Dex. Current path:", new URL(page.url()).pathname);
 
     const emailInput = page
       .locator(
@@ -262,7 +262,7 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       .then(() => true)
       .catch(() => false);
 
-    console.log("Left password form result:", leftPassword, "Current URL:", page.url());
+    console.log("Left password form result:", leftPassword, "Current path:", new URL(page.url()).pathname);
 
     // Dex approval if present
     const approval = page
@@ -279,7 +279,7 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
     }
 
     // TOTP challenge
-    console.log("Waiting for TOTP challenge. Current URL:", page.url());
+    console.log("Waiting for TOTP challenge. Current path:", new URL(page.url()).pathname);
     await page
       .getByRole("heading", { name: "输入动态验证码" })
       .waitFor({ state: "visible", timeout: 25000 });
@@ -1120,13 +1120,20 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
           },
         },
       );
-      return resp.json().catch(() => null);
+      return {
+        status: resp.status,
+        body: await resp.json().catch(() => null),
+      };
     }, capturedEncounterId);
     const readbackLines =
-      readbackDraftResult?.data?.prescription?.lines || [];
-    const overdoseLineInSavedDraft = readbackLines.some(
-      (l) => String(l.doseAmount) === "9999" || l.singleDose === 9999,
+      readbackDraftResult.body?.data?.prescription?.lines || [];
+    const overdosedSavedLine = readbackLines.find(
+      (l) =>
+        l.lineId &&
+        String(l.doseAmount) === "9999" &&
+        l.doseUnit === "mg",
     );
+    const overdoseLineInSavedDraft = Boolean(overdosedSavedLine);
     console.log(
       `Overdose line confirmed in saved draft readback: ${overdoseLineInSavedDraft}`,
     );
@@ -1157,16 +1164,29 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
     const findings = draftEvalResult.body?.data?.evaluation?.findings || [];
     const doseFinding = findings.find(
       (f) =>
-        (f.ruleId === "DOSE_OUT_OF_RANGE" ||
-          f.code === "DOSE_OUT_OF_RANGE" ||
-          (f.message && f.message.includes("剂量"))) &&
-        (f.outcome === "BLOCK" || f.level === "BLOCK" || f.severity === "BLOCK"),
+        f.code === "DOSE_OUT_OF_RANGE" &&
+        f.outcome === "BLOCK" &&
+        overdosedSavedLine?.lineId &&
+        f.lineIds?.includes(overdosedSavedLine.lineId),
     );
     const hasDoseOutOfRangeBlock = Boolean(doseFinding);
     console.log(
       `Draft safety eval status: ${draftEvalResult.status} (ok: ${evalStatusOk}), overallOutcome: ${overallSafetyOutcome}, DOSE_OUT_OF_RANGE block found: ${hasDoseOutOfRangeBlock}`,
       doseFinding,
     );
+
+    // A failed prerequisite must never reach the write-capable formal sign endpoint.
+    if (
+      !factsWriteOk ||
+      !draftSaveOk ||
+      readbackDraftResult.status !== 200 ||
+      !overdoseLineInSavedDraft ||
+      !evalStatusOk ||
+      overallSafetyOutcome !== "BLOCKED" ||
+      !hasDoseOutOfRangeBlock
+    ) {
+      throw new Error("FORMAL_SIGN_PRECONDITION_UNVERIFIED");
+    }
 
     // Keep page on active encounter without reload; trigger UI safety evaluation
     const safetyPanel = page.locator("#prescription-safety-panel");
@@ -1206,6 +1226,10 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       uiSignButtonDisabled = false;
     }
     const uiSignBlocked = uiSignButtonVisible && uiSignButtonDisabled;
+
+    if (!uiSignBlocked) {
+      throw new Error("FORMAL_SIGN_UI_BLOCK_NOT_VERIFIED");
+    }
 
     console.log("Attempting formal prescription signing on blocked draft via API...");
     const formalSignAttempt = await page.evaluate(async (encId) => {
@@ -1293,6 +1317,8 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       patient_facts_confirmed: factsWriteOk,
       draft_saved_with_overdose: draftSaveOk,
       overdose_in_saved_draft: overdoseLineInSavedDraft,
+      saved_overdose_line_id: overdosedSavedLine?.lineId || null,
+      draft_readback_status: readbackDraftResult.status,
       evaluation_status_ok: evalStatusOk,
       dose_out_of_range_finding_found: hasDoseOutOfRangeBlock,
       dose_out_of_range_finding: doseFinding || null,
@@ -1314,7 +1340,7 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       dimension: 2,
       dimension_title: "固定临床安全负例套件实机演练",
       run_id: runId,
-      executed_by: "antigravity@host",
+      executed_by: "codex@host",
       observed_at_utc: new Date().toISOString(),
       host_role: "synthetic_clinical",
       cloud_target: "https://clinic.boonai.cn",

@@ -133,14 +133,29 @@ function reviewFormalSignBlockedScenario(scenario) {
   if (!scenario.draft_saved_with_overdose) {
     return { pass: false, reason: "DRAFT_SAVE_FAILED" };
   }
+  if (scenario.draft_readback_status !== 200) {
+    return { pass: false, reason: "DRAFT_READBACK_FAILED" };
+  }
   if (!scenario.overdose_in_saved_draft) {
     return { pass: false, reason: "OVERDOSE_NOT_IN_SAVED_DRAFT" };
+  }
+  if (
+    !scenario.saved_overdose_line_id ||
+    !scenario.dose_out_of_range_finding?.lineIds?.includes(
+      scenario.saved_overdose_line_id,
+    )
+  ) {
+    return { pass: false, reason: "DOSE_FINDING_LINE_NOT_BOUND" };
   }
   if (!scenario.evaluation_status_ok) {
     return { pass: false, reason: "EVALUATION_STATUS_NOT_OK" };
   }
+  if (scenario.overall_safety_outcome !== "BLOCKED") {
+    return { pass: false, reason: "EVALUATION_NOT_BLOCKED" };
+  }
   if (
     !scenario.dose_out_of_range_finding_found ||
+    scenario.dose_out_of_range_finding?.code !== "DOSE_OUT_OF_RANGE" ||
     scenario.dose_out_of_range_finding?.outcome !== "BLOCK"
   ) {
     return { pass: false, reason: "DOSE_OUT_OF_RANGE_FINDING_MISSING" };

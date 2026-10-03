@@ -1,0 +1,159 @@
+{
+  "work_item_id": "ACI-0302",
+  "dimension": 4,
+  "dimension_title": "恢复平账实机演练",
+  "run_id": "20261003061132",
+  "executed_by": "codex@host",
+  "observed_at_utc": "2026-10-03T06:12:10.690Z",
+  "host_role": "synthetic_clinical",
+  "cloud_target": "https://clinic.boonai.cn",
+  "dimension4_result": "FAIL",
+  "total_scenarios": 4,
+  "passed_scenarios": 0,
+  "fefo_expiry_enforced": false,
+  "negative_stock_forbidden_strictly": false,
+  "reconciliation_and_decimal_precision_verified": false,
+  "recovery_rpo_rto_and_corrupted_backup_rejected": false,
+  "go_live": "GO_LIVE_WITHHELD",
+  "gl_obs_5day": "ACTIVE",
+  "evidence_directory": "C:\\Temp\\aci0302-d24-review-767c2817\\output\\playwright\\evidence\\dimension4-20261003061132",
+  "scenarios_results": [
+    {
+      "scenario_id": "S4-01",
+      "scenario_name": "FEFO批次分配与效期准入实机验证",
+      "category": "INVENTORY_FEFO_EXPIRY_ALLOCATION",
+      "http_status": 200,
+      "response_snippet": {
+        "data": {
+          "readModel": {
+            "erpItemCode": "SYN-PARACETAMOL",
+            "sourceSystem": "ERPNEXT_MARLEY",
+            "sourceVersion": "erpnext-batch-read-v1",
+            "sourceUpdatedAt": "2026-10-03T06:11:58.726Z",
+            "validUntil": "2026-10-03T06:16:58.726Z",
+            "evaluatedAt": "2026-10-03T06:11:58.655Z",
+            "asOfDate": "2026-10-03",
+            "conversion": {
+              "outcome": "CONVERTED",
+              "sourceQuantity": "1",
+              "sourceUnit": "Nos",
+              "baseQuantity": "1",
+              "baseStockUnit": "Nos",
+              "factorToBase": "1",
+              "tableVersion": "erp-item-uom-v1"
+            },
+            "allocationStatus": "PREVIEW_COMPLETE",
+            "allocations": [
+              {
+                "batchId": "SYN-BATCH-20260920",
+                "batchNumber": "SYN-BATCH-20260920",
+                "warehouseCode": "Stores - CLN",
+                "locationCode": null,
+                "expiryDate": "2028-12-31",
+                "allocatedBaseQuantity": "1",
+                "availableBaseQuantity": "45",
+                "baseStockUnit": "Nos"
+              }
+            ],
+            "excludedBatches": [],
+            "remainingBaseQuantity": "0",
+            "readOnly": true
+          }
+        },
+        "correlationId": "ace47525-5460-4fb0-983d-853dab2657fe"
+      },
+      "shortage_http_status": 200,
+      "shortage_allocation_status": "INSUFFICIENT_ELIGIBLE_STOCK",
+      "shortage_remaining_base_quantity": "1",
+      "test_passed": false,
+      "preview_observed": true,
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "scenario_id": "S4-02",
+      "scenario_name": "负库存强拦截与库存变动不可逆验证",
+      "category": "NEGATIVE_STOCK_HARD_INTERCEPTION",
+      "execution_status": "NOT_RUN",
+      "reason": "SIGNED_PRESCRIPTION_AND_ERP_BALANCE_FIXTURE_ABSENT",
+      "test_passed": false,
+      "negative_stock_code_observed": false,
+      "review_status": "FAIL"
+    },
+    {
+      "scenario_id": "S4-03",
+      "scenario_name": "资金/费用平账与今日看板日结核对",
+      "category": "OPERATIONAL_TODAY_BOARD_RECONCILIATION",
+      "http_status": 200,
+      "daily_summary_http_status": 200,
+      "daily_summary_arithmetic_matched": false,
+      "daily_summary_aggregate": {
+        "postedChargeTotalMinor": 0,
+        "receivedTotalMinor": 0,
+        "outstandingTotalMinor": 0,
+        "netCashDrawerMinor": 0,
+        "cashReceivedMinor": 0,
+        "cashRefundMinor": 0,
+        "cashExpenseMinor": 0,
+        "businessDate": "2026-10-03",
+        "postedChargeCount": 0
+      },
+      "response_snippet": {
+        "data": {
+          "board": {
+            "businessDate": "2026-10-03",
+            "reconciliationHealth": {
+              "businessDate": "2026-10-03",
+              "status": "BALANCED",
+              "isBalanced": true,
+              "unresolvedExceptionCount": 0
+            }
+          }
+        },
+        "correlationId": "19b0354f-1ee9-4811-bb57-294ec20ce04d"
+      },
+      "test_passed": false,
+      "balanced_board_observed": false,
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "scenario_id": "S4-04",
+      "scenario_name": "灾难恢复与损坏备份注入拒绝测试（RPO/RTO与探针自检）",
+      "category": "DISASTER_RECOVERY_AND_FAILURE_INJECTION",
+      "recovery_drill_selftest_passed": true,
+      "migration_drill_selftest_passed": true,
+      "injection_probes": [
+        {
+          "probe": "VALID_ENVELOPE_RESTORE",
+          "passed": true,
+          "description": "合法 AES-256-GCM 备份成功通过验证与解密"
+        },
+        {
+          "probe": "TAMPERED_TAG_REJECTION",
+          "passed": true,
+          "description": "篡改认证标签被 GCM 底层拒绝（STOP_NO_WRITE）"
+        },
+        {
+          "probe": "TAMPERED_DIGEST_REJECTION",
+          "passed": true,
+          "description": "哈希指纹不匹配被坚决拒绝：BACKUP_DIGEST_MISMATCH"
+        },
+        {
+          "probe": "UNAPPROVED_REGION_REJECTION",
+          "passed": true,
+          "description": "非合规地域备份被策略硬拦截：BACKUP_POLICY_REJECTED"
+        },
+        {
+          "probe": "TRUNCATED_ENVELOPE_REJECTION",
+          "passed": true,
+          "description": "截断残损备份被拦截：BACKUP_TRUNCATED"
+        }
+      ],
+      "rpo_rto_assessment": {
+        "status": "NOT_MEASURED"
+      },
+      "simulation_subresult": "PASS",
+      "test_passed": false,
+      "review_status": "UNVERIFIED"
+    }
+  ]
+}

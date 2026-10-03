@@ -56,6 +56,20 @@ CREATED6=1
 iptables -A "$CHAIN4" -i lo -j ACCEPT
 iptables -A "$CHAIN4" -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
 iptables -A "$CHAIN4" -p icmp -j ACCEPT
+if [ "$ROLE" = "clinical" ]; then
+  # The Integration container reaches the ERP SSH tunnel through the Docker
+  # bridge. Restrict 8104 to the bridge interfaces, container subnets and the
+  # two host bridge addresses; the public interface still reaches DROP.
+  iptables -A "$CHAIN4" -i docker0 -s 172.17.0.0/16 -d 172.17.0.1 -p tcp --dport 8104 -j ACCEPT
+  iptables -A "$CHAIN4" -i br+ -s 172.18.0.0/16 -d 172.17.0.1 -p tcp --dport 8104 -j ACCEPT
+  iptables -A "$CHAIN4" -i br+ -s 172.18.0.0/16 -d 172.18.0.1 -p tcp --dport 8104 -j ACCEPT
+  # OIDC discovery and JWKS use the same host gateway through the internal
+  # HTTPS listener. Without this, every new staff login fails closed after the
+  # verifier's 10 second timeout. Public HTTPS remains behind terminal DROP.
+  iptables -A "$CHAIN4" -i docker0 -s 172.17.0.0/16 -d 172.17.0.1 -p tcp --dport 443 -j ACCEPT
+  iptables -A "$CHAIN4" -i br+ -s 172.18.0.0/16 -d 172.17.0.1 -p tcp --dport 443 -j ACCEPT
+  iptables -A "$CHAIN4" -i br+ -s 172.18.0.0/16 -d 172.18.0.1 -p tcp --dport 443 -j ACCEPT
+fi
 append_prohibited_ports iptables "$CHAIN4"
 
 ip6tables -A "$CHAIN6" -i lo -j ACCEPT

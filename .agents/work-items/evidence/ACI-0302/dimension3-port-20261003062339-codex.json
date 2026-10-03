@@ -1,0 +1,24 @@
+{
+  "work_item_id": "ACI-0302",
+  "observer": "codex@host",
+  "observed_at_utc": "2026-10-03T06:23:39.182Z",
+  "host_role": "synthetic_clinical",
+  "dimension3_port_result": "PASS",
+  "dimension3_full_result": "UNVERIFIED",
+  "reasons": [],
+  "go_live": "GO_LIVE_WITHHELD",
+  "commands": {
+    "ss": "State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess\nLISTEN 0      128          0.0.0.0:22        0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:3001      0.0.0.0:*          \nLISTEN 0      128       172.18.0.1:8104      0.0.0.0:*          \nLISTEN 0      511       172.17.0.1:443       0.0.0.0:*          \nLISTEN 0      511        127.0.0.1:80        0.0.0.0:*          \nLISTEN 0      511        127.0.0.1:443       0.0.0.0:*          \nLISTEN 0      511       172.18.0.1:443       0.0.0.0:*          \nLISTEN 0      128       172.17.0.1:8104      0.0.0.0:*          \nLISTEN 0      128        127.0.0.1:8104      0.0.0.0:*          \nLISTEN 0      511        127.0.0.1:8080      0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:5556      0.0.0.0:*          \nLISTEN 0      128             [::]:22           [::]:*",
+    "input4": "-P INPUT ACCEPT\n-A INPUT -j CLINIC-OS-4-2697460-1159\n-A INPUT -j YJ-FIREWALL-INPUT",
+    "input6": "-P INPUT ACCEPT\n-A INPUT -j CLINIC-OS-6-2697460-26314",
+    "chain4": "-N CLINIC-OS-4-2697460-1159\n-A CLINIC-OS-4-2697460-1159 -i lo -j ACCEPT\n-A CLINIC-OS-4-2697460-1159 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT\n-A CLINIC-OS-4-2697460-1159 -p icmp -j ACCEPT\n-A CLINIC-OS-4-2697460-1159 -s 172.17.0.0/16 -d 172.17.0.1/32 -i docker0 -p tcp -m tcp --dport 8104 -j ACCEPT\n-A CLINIC-OS-4-2697460-1159 -s 172.18.0.0/16 -d 172.17.0.1/32 -i br+ -p tcp -m tcp --dport 8104 -j ACCEPT\n-A CLINIC-OS-4-2697460-1159 -s 172.18.0.0/16 -d 172.18.0.1/32 -i br+ -p tcp -m tcp --dport 8104 -j ACCEPT\n-A CLINIC-OS-4-2697460-1159 -s 172.17.0.0/16 -d 172.17.0.1/32 -i docker0 -p tcp -m tcp --dport 443 -j ACCEPT\n-A CLINIC-OS-4-2697460-1159 -s 172.18.0.0/16 -d 172.17.0.1/32 -i br+ -p tcp -m tcp --dport 443 -j ACCEPT\n-A CLINIC-OS-4-2697460-1159 -s 172.18.0.0/16 -d 172.18.0.1/32 -i br+ -p tcp -m tcp --dport 443 -j ACCEPT\n-A CLINIC-OS-4-2697460-1159 -p tcp -m multiport --dports 3001,3306,3307,5432,5556,6379,8000,8080,8103,8104,8443,9000,9001,55432,55433 -j DROP\n-A CLINIC-OS-4-2697460-1159 -p tcp -m multiport --dports 56379,56380 -j DROP\n-A CLINIC-OS-4-2697460-1159 -p tcp -m tcp --dport 22 -j ACCEPT\n-A CLINIC-OS-4-2697460-1159 -j DROP",
+    "chain6": "-N CLINIC-OS-6-2697460-26314\n-A CLINIC-OS-6-2697460-26314 -i lo -j ACCEPT\n-A CLINIC-OS-6-2697460-26314 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT\n-A CLINIC-OS-6-2697460-26314 -p ipv6-icmp -j ACCEPT\n-A CLINIC-OS-6-2697460-26314 -p tcp -m multiport --dports 3001,3306,3307,5432,5556,6379,8000,8080,8103,8104,8443,9000,9001,55432,55433 -j DROP\n-A CLINIC-OS-6-2697460-26314 -p tcp -m multiport --dports 56379,56380 -j DROP\n-A CLINIC-OS-6-2697460-26314 -j DROP",
+    "serviceEnabled": "enabled",
+    "serviceUnit": "# /etc/systemd/system/clinic-os-firewall.service\n[Unit]\nDescription=Clinic OS host firewall\nAfter=network-online.target\nWants=network-online.target\n\n[Service]\nType=oneshot\nEnvironmentFile=/etc/clinic-os/firewall.env\nExecStart=/usr/local/sbin/clinic-os-firewall.sh\nRemainAfterExit=yes\n\n[Install]\nWantedBy=multi-user.target",
+    "installedFirewallHash": "4d44b69d2042d6a6477553900978d682c7b696a10fcb9679bbd53d0505b2785d",
+    "expectedFirewallHash": "4d44b69d2042d6a6477553900978d682c7b696a10fcb9679bbd53d0505b2785d",
+    "installedNginxHash": "8ef2773711f807a3b968df889f8d46dc592429745c914986331bbd6e9655db06",
+    "expectedNginxHash": "8ef2773711f807a3b968df889f8d46dc592429745c914986331bbd6e9655db06",
+    "nginxTest": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful"
+  }
+}

@@ -102,6 +102,11 @@ fi
 : >"$TMP/commands.log"
 bash "$ROOT/output/clinic-os-firewall.sh" operations >/dev/null
 
+if grep -Eq '^ip6?tables -A CLINIC-OS-[46]-.* --dport (443|8104) -j ACCEPT' "$TMP/commands.log"; then
+  echo "operations firewall unexpectedly allowed clinical bridge dependencies" >&2
+  exit 1
+fi
+
 # The fake rejects any multiport batch above 15. Both families must cover all
 # 17 configured ports in two batches and install only complete terminal chains.
 if [ "$(grep -c -- '--dports' "$TMP/commands.log")" -ne 4 ]; then
@@ -129,7 +134,19 @@ fi
 : >"$TMP/commands.log"
 touch "$TMP/old4" "$TMP/old6"
 ROLE=clinical bash "$ROOT/output/clinic-os-firewall.sh" >/dev/null
-if grep -Eq '^ip6?tables -A CLINIC-OS-[46]-.* --dport (80|443) -j ACCEPT' "$TMP/commands.log"; then
+if [ "$(grep -Ec '^iptables -A CLINIC-OS-4-[0-9-]+ -i (docker0|br\+) -s 172\.(17|18)\.0\.0/16 -d 172\.(17|18)\.0\.1 -p tcp --dport 8104 -j ACCEPT$' "$TMP/commands.log")" -ne 3 ]; then
+  echo "clinical firewall did not restrict ERP tunnel access to Docker bridges" >&2
+  exit 1
+fi
+if grep -Eq '^ip6tables -A CLINIC-OS-6-.* --dport 8104 -j ACCEPT' "$TMP/commands.log"; then
+  echo "clinical firewall unexpectedly opened ERP tunnel on IPv6" >&2
+  exit 1
+fi
+if [ "$(grep -Ec '^iptables -A CLINIC-OS-4-[0-9-]+ -i (docker0|br\+) -s 172\.(17|18)\.0\.0/16 -d 172\.(17|18)\.0\.1 -p tcp --dport 443 -j ACCEPT$' "$TMP/commands.log")" -ne 3 ]; then
+  echo "clinical firewall did not restrict OIDC HTTPS to Docker bridges" >&2
+  exit 1
+fi
+if grep -E '^ip6?tables -A CLINIC-OS-[46]-.* --dport (80|443) -j ACCEPT' "$TMP/commands.log" | grep -vE '^iptables .* -i (docker0|br\+) -s 172\.(17|18)\.0\.0/16 -d 172\.(17|18)\.0\.1 -p tcp --dport 443 -j ACCEPT$' >/dev/null; then
   echo "clinical firewall reopened public HTTP/HTTPS" >&2
   exit 1
 fi

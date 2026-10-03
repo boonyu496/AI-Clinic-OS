@@ -1,0 +1,90 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-030212",
+  "work_item_id": "ACI-0302",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "767c2817cee0c20333f607efd9dc15e634508400",
+  "parent_commit": "d5307786848d6f18718ed99bd178ef1d9ee91cdd",
+  "changed_paths": [
+    ".agents/work-items/ACI-0302.json",
+    ".agents/work-items/agent-outputs/ACI-0302.json",
+    ".agents/work-items/evidence/ACI-0302/dimension2-safety-negative-20261003045947.json",
+    ".agents/work-items/handoffs/ACI-0302.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "infra/operations/aci-0302/verify-dimension24-receipts.cjs",
+    "infra/operations/aci-0302/verify-dimension24-receipts.test.cjs",
+    "output/playwright/evidence/dimension2-20261003045947/01_dim2_doctor_workspace_authenticated.png",
+    "output/playwright/evidence/dimension2-20261003045947/02_dim2_patient_facts_review_panel.png",
+    "output/playwright/evidence/dimension2-20261003045947/03_dim2_formal_sign_blocked.png",
+    "output/playwright/simulate-dimension2-safety.cjs"
+  ],
+  "commands": [
+    "exact-SHA detached checkout, parent and changed-path comparison, git diff --check",
+    "raw-byte SHA-256 comparison and screenshot inspection",
+    "node --test infra/operations/aci-0302/verify-dimension24-receipts.test.cjs",
+    "corepack pnpm validate:agent-governance; validate:work-items; validate:handoffs; scan:sensitive-logs",
+    "Playwright live rerun NOT_RUN"
+  ],
+  "results": [
+    {
+      "command": "Exact-SHA checkout and byte hashes",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030212.md",
+        "integrity_sha256": "8fe2391243b0b2bf0318c90473654e0e6f491d5774564f1a6d238e8d056313b3"
+      }
+    },
+    {
+      "command": "Candidate causal-chain and sign-before-prerequisites review",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030212.md",
+        "integrity_sha256": "8fe2391243b0b2bf0318c90473654e0e6f491d5774564f1a6d238e8d056313b3"
+      }
+    },
+    {
+      "command": "Dimension 4 live source-of-record and restore",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030212.md",
+        "integrity_sha256": "8fe2391243b0b2bf0318c90473654e0e6f491d5774564f1a6d238e8d056313b3"
+      }
+    },
+    {
+      "command": "Independent live Playwright and ERP recovery rerun",
+      "status": "NOT_RUN",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030212.md",
+        "integrity_sha256": "8fe2391243b0b2bf0318c90473654e0e6f491d5774564f1a6d238e8d056313b3"
+      }
+    }
+  ],
+  "coverage": [
+    "Only Parent-to-Candidate incremental review; reviewer implemented an earlier ACI-0302 slice.",
+    "Receipt and screenshot byte integrity, runner static review, targeted adjudicator tests, governance."
+  ],
+  "unverified_items": [
+    "New line-bound synthetic formal sign rerun and audit/source-system trace.",
+    "All 15 negative scenarios at formal-action boundary.",
+    "Real ERP FEFO/negative-stock ledgers, balanced finance ledger, and isolated restore RPO/RTO.",
+    "Deployment image/source SHA and cumulative independent acceptance."
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030212.md",
+      "integrity_sha256": "8fe2391243b0b2bf0318c90473654e0e6f491d5774564f1a6d238e8d056313b3"
+    }
+  ],
+  "integrity_sha256": "7f70fc9f3970096329ae4bf95c4a36f2ce053808f0e121a3b1bf43ed0e4ec123"
+}

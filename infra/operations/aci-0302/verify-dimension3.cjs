@@ -88,6 +88,19 @@ function evaluatePortEvidence(evidence) {
           ]
         : []),
     ]);
+    if (family === "IPv4") {
+      for (const port of [443, 8104]) {
+        for (const [source, destination, iface] of [
+          ["172.17.0.0/16", "172.17.0.1/32", "docker0"],
+          ["172.18.0.0/16", "172.17.0.1/32", "br+"],
+          ["172.18.0.0/16", "172.18.0.1/32", "br+"],
+        ]) {
+          allowedAccepts.add(
+            `-A ${chain} -s ${source} -d ${destination} -i ${iface} -p tcp -m tcp --dport ${port} -j ACCEPT`,
+          );
+        }
+      }
+    }
     if (
       commands.some(
         (line) =>

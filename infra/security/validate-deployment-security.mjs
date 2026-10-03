@@ -219,8 +219,19 @@ export function validateFirewallScript(
   const clinicalBlock = scriptText.match(
     /if \[ "\$ROLE" = "clinical" \]; then([\s\S]*?)\nelse/,
   )?.[1];
+  const internalHttpsPermits = new Set([
+    'iptables -A "$CHAIN4" -i docker0 -s 172.17.0.0/16 -d 172.17.0.1 -p tcp --dport 443 -j ACCEPT',
+    'iptables -A "$CHAIN4" -i br+ -s 172.18.0.0/16 -d 172.17.0.1 -p tcp --dport 443 -j ACCEPT',
+    'iptables -A "$CHAIN4" -i br+ -s 172.18.0.0/16 -d 172.18.0.1 -p tcp --dport 443 -j ACCEPT',
+  ]);
+  const httpAccepts =
+    clinicalBlock
+      ?.split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter((line) => /--dport (?:80|443)\s+-j ACCEPT/.test(line)) ?? [];
   invariant(
-    clinicalBlock && !/--dport (?:80|443)\s+-j ACCEPT/.test(clinicalBlock),
+    clinicalBlock &&
+      httpAccepts.every((line) => internalHttpsPermits.has(line)),
     `${fileName} must keep clinical public HTTP/HTTPS closed`,
   );
   const operationsBlock = scriptText.match(
@@ -393,6 +404,18 @@ function selfTest() {
     rejectedPublicAccept = true;
   }
   invariant(rejectedPublicAccept, "Self-test missed a public 80 ACCEPT");
+  let rejectedPublicHttps = false;
+  try {
+    validateFirewallScript(
+      firewallScript.replace(
+        'iptables -A "$CHAIN4" -p tcp --dport 22 -j ACCEPT',
+        'iptables -A "$CHAIN4" -p tcp --dport 443 -j ACCEPT\n  iptables -A "$CHAIN4" -p tcp --dport 22 -j ACCEPT',
+      ),
+    );
+  } catch {
+    rejectedPublicHttps = true;
+  }
+  invariant(rejectedPublicHttps, "Self-test missed a public 443 ACCEPT");
 
   selfTestProductionBomValidator();
 }
