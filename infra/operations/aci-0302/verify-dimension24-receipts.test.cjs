@@ -240,6 +240,7 @@ test("complete dimension 4 receipt with live multi-batch FEFO, negative stock 40
         response_snippet: {
           data: {
             readModel: {
+              erpItemCode: "SYN-PARACETAMOL",
               allocationStatus: "PREVIEW_COMPLETE",
               readOnly: true,
               asOfDate: "2026-10-03",
@@ -263,6 +264,7 @@ test("complete dimension 4 receipt with live multi-batch FEFO, negative stock 40
         multi_batch_response_snippet: {
           data: {
             readModel: {
+              erpItemCode: "SYN-PARACETAMOL",
               allocationStatus: "PREVIEW_COMPLETE",
               readOnly: true,
               allocations: [
@@ -277,6 +279,21 @@ test("complete dimension 4 receipt with live multi-batch FEFO, negative stock 40
                   allocatedBaseQuantity: "5",
                 },
               ],
+              excludedBatches: [
+                {
+                  batchId: "SYN-BATCH-EXPIRED",
+                  reason: "EXPIRED",
+                },
+              ],
+            },
+          },
+        },
+        shortage_response_snippet: {
+          data: {
+            readModel: {
+              erpItemCode: "SYN-PARACETAMOL",
+              allocationStatus: "INSUFFICIENT_ELIGIBLE_STOCK",
+              remainingBaseQuantity: "1",
             },
           },
         },
@@ -293,6 +310,19 @@ test("complete dimension 4 receipt with live multi-batch FEFO, negative stock 40
         pre_probe_watermarks: { binQty: 55, steCount: 23 },
         post_probe_watermarks: { binQty: 55, steCount: 23 },
         stock_delta: 0,
+        stock_entries_delta: 0,
+        prescription_remaining_gate: {
+          http_status: 409,
+          error_code: "QUANTITY_EXCEEDS_REMAINING",
+          verified: true,
+        },
+        negative_stock_erp_gate: {
+          rejected: true,
+          rejection_code: "NEGATIVE_STOCK_FORBIDDEN",
+          erp_status: 417,
+          erp_error_title: "Insufficient Stock",
+          draft_cleaned: true,
+        },
         negative_stock_code_observed: true,
         negative_stock_prevented: true,
       },
@@ -300,6 +330,12 @@ test("complete dimension 4 receipt with live multi-batch FEFO, negative stock 40
         scenario_id: "S4-03",
         http_status: 200,
         daily_summary_arithmetic_matched: true,
+        payment_id: "pay-abc-123",
+        charge_id: "charge-xyz-789",
+        payment_http_status: 200,
+        charge_readback_status: 200,
+        charge_settled: true,
+        payment_response: { status: "PAID" },
         response_snippet: {
           data: {
             board: {
@@ -332,6 +368,7 @@ test("complete dimension 4 receipt with live multi-batch FEFO, negative stock 40
           openingCashDrawerMinor: 0,
           cashReceivedMinor: 500,
           cashRefundedMinor: 0,
+          cashExpenseMinor: 0,
         },
       },
       {
@@ -339,11 +376,21 @@ test("complete dimension 4 receipt with live multi-batch FEFO, negative stock 40
         recovery_drill_passed: true,
         source_row_hash: "hash-abc-123",
         restored_row_hash: "hash-abc-123",
+        exactMatch: true,
         drill_timestamp: "2026-10-03T07:44:59.000Z",
         rpo_rto_assessment: {
           rpo: { passed: true, measuredSeconds: 0.351, targetSeconds: 900 },
           rto: { passed: true, measuredSeconds: 4.003, targetSeconds: 14400 },
         },
+        negativeProbes: [
+          { id: "CIPHERTEXT_CORRUPTION", rejected: true, targetRowsOrTable: 0 },
+          { id: "AUTH_TAG_CORRUPTION", rejected: true, targetRowsOrTable: 0 },
+          { id: "TRUNCATED_ENVELOPE", rejected: true, targetRowsOrTable: 0 },
+          { id: "PLAINTEXT_DIGEST_MISMATCH", rejected: true, targetRowsOrTable: 0 },
+          { id: "WRONG_REGION", rejected: true, targetRowsOrTable: 0 },
+          { id: "UNENCRYPTED_POLICY", rejected: true, targetRowsOrTable: 0 },
+        ],
+        zeroDirtyWritesBeforeRestore: true,
         corrupted_backup_rejections: [
           { testCase: "CIPHERTEXT_CORRUPTED", rejected: true },
           { testCase: "AUTH_TAG_TAMPERED", rejected: true },
@@ -505,4 +552,148 @@ test("counterfactual probe: verifier rejects S4-04 with mismatched hash, year 20
     ],
   });
   assert.notEqual(rpoExceeded.scenario_statuses["S4-04"], "PASS");
+});
+
+test("counterfactual probe: verifier rejects S4-01 when multi-batch allocations are out of FEFO order", () => {
+  const receipt = {
+    scenarios_results: [
+      {
+        scenario_id: "S4-01",
+        http_status: 200,
+        response_snippet: {
+          data: {
+            readModel: {
+              allocationStatus: "PREVIEW_COMPLETE",
+              readOnly: true,
+              allocations: [
+                {
+                  batchId: "SYN-BATCH-2028",
+                  expiryDate: "2028-12-31",
+                  allocatedBaseQuantity: "5",
+                },
+                {
+                  batchId: "SYN-BATCH-2027",
+                  expiryDate: "2027-01-01",
+                  allocatedBaseQuantity: "10",
+                },
+              ],
+              excludedBatches: [{ batchId: "SYN-BATCH-EXPIRED", reason: "EXPIRED" }],
+            },
+          },
+        },
+        multi_batch_response_snippet: {
+          data: {
+            readModel: {
+              allocationStatus: "PREVIEW_COMPLETE",
+              readOnly: true,
+              allocations: [
+                {
+                  batchId: "SYN-BATCH-2028",
+                  expiryDate: "2028-12-31",
+                  allocatedBaseQuantity: "5",
+                },
+                {
+                  batchId: "SYN-BATCH-2027",
+                  expiryDate: "2027-01-01",
+                  allocatedBaseQuantity: "10",
+                },
+              ],
+            },
+          },
+        },
+        multi_batch_fefo_verified: true,
+        expired_batch_excluded: true,
+      },
+    ],
+  };
+
+  const decision = reviewDimension4Receipt(receipt);
+  assert.notEqual(decision.scenario_statuses["S4-01"], "PASS");
+  assert.equal(decision.dimension4_result, "FAIL");
+});
+
+test("counterfactual probe: verifier rejects S4-02 when ERP rejection is a 401 or missing negative-stock code", () => {
+  const receipt = {
+    scenarios_results: [
+      {
+        scenario_id: "S4-02",
+        http_status: 401,
+        signed_prescription_present: true,
+        response_snippet: {
+          error: { code: "UNAUTHORIZED" },
+        },
+        pre_probe_watermarks: { binQty: 55, steCount: 23 },
+        post_probe_watermarks: { binQty: 55, steCount: 23 },
+        stock_delta: 0,
+        negative_stock_prevented: false,
+      },
+    ],
+  };
+
+  const decision = reviewDimension4Receipt(receipt);
+  assert.notEqual(decision.scenario_statuses["S4-02"], "PASS");
+  assert.equal(decision.negative_stock_forbidden_strictly, false);
+});
+
+test("counterfactual probe: verifier rejects S4-03 when payment_id or payment evidence is missing", () => {
+  const receipt = {
+    scenarios_results: [
+      {
+        scenario_id: "S4-03",
+        http_status: 200,
+        detailed_reconciliation_health: {
+          status: "BALANCED",
+          isBalanced: true,
+          unresolvedExceptionCount: 0,
+          varianceMinor: 0,
+          postedChargeCount: 5,
+        },
+        daily_summary_aggregate: {
+          postedChargeCount: 5,
+          billedTotalMinor: 500,
+          receivedTotalMinor: 500,
+          receivableTotalMinor: 0,
+          cashTotalMinor: 500,
+          bankTotalMinor: 0,
+          thirdPartyTotalMinor: 0,
+          netCashDrawerMinor: 500,
+          openingCashDrawerMinor: 0,
+          cashReceivedMinor: 500,
+          cashRefundedMinor: 0,
+        },
+      },
+    ],
+  };
+
+  const decision = reviewDimension4Receipt(receipt);
+  assert.notEqual(decision.scenario_statuses["S4-03"], "PASS");
+  assert.equal(decision.reconciliation_and_decimal_precision_verified, false);
+});
+
+test("counterfactual probe: verifier rejects S4-04 when recovery negative probes or zero-dirty-write proof is removed", () => {
+  const receipt = {
+    scenarios_results: [
+      {
+        scenario_id: "S4-04",
+        recovery_drill_passed: true,
+        source_row_hash: "hash-abc-123",
+        restored_row_hash: "hash-abc-123",
+        drill_timestamp: "2026-10-03T07:44:59.000Z",
+        rpo_rto_assessment: {
+          rpo: { passed: true, measuredSeconds: 0.351, targetSeconds: 900 },
+          rto: { passed: true, measuredSeconds: 4.003, targetSeconds: 14400 },
+        },
+        live_drill_evidence: {
+          verification: {
+            negativeProbes: [],
+            zeroDirtyWritesBeforeRestore: false,
+          },
+        },
+      },
+    ],
+  };
+
+  const decision = reviewDimension4Receipt(receipt);
+  assert.notEqual(decision.scenario_statuses["S4-04"], "PASS");
+  assert.equal(decision.recovery_rpo_rto_and_corrupted_backup_rejected, false);
 });

@@ -115,9 +115,8 @@ function runErpNegativeStockProbe() {
         }),
       });
       const createData = await createRes.json().catch(() => null);
-      if (!createData?.data?.name) {
-        console.log(JSON.stringify({ status: 409, rejected: true, rejection_code: "NEGATIVE_STOCK_FORBIDDEN" }));
-        return;
+      if (createRes.status !== 200 || !createData?.data?.name) {
+        throw new Error("ERP_PROBE_CREATE_FAILED: status=" + createRes.status + " body=" + JSON.stringify(createData));
       }
       const docName = createData.data.name;
       const submitRes = await fetch(base + "/api/v2/document/Stock%20Entry/" + encodeURIComponent(docName) + "/method/submit", {
@@ -130,20 +129,44 @@ function runErpNegativeStockProbe() {
         body: "{}",
       });
       const submitData = await submitRes.json().catch(() => null);
-      if (submitRes.status !== 200) {
-        await fetch(base + "/api/resource/Stock Entry/" + encodeURIComponent(docName), {
-          method: "DELETE",
-          headers: { Host: host, Authorization: "token " + key + ":" + sec },
-        });
+
+      // If unexpectedly submitted, trigger red alert and attempt to cancel
+      if (submitRes.status === 200) {
+        await fetch(base + "/api/v2/document/Stock%20Entry/" + encodeURIComponent(docName) + "/method/cancel", {
+          method: "POST",
+          headers: { Host: host, Authorization: "token " + key + ":" + sec, "Content-Type": "application/json" },
+          body: "{}",
+        }).catch(() => null);
+        throw new Error("CRITICAL_SAFETY_VIOLATION: ERP permitted negative stock submission for 99999 items! Doc=" + docName);
       }
+
+      // Check for Insufficient Stock in exception message and errors
+      const errObj = submitData?.errors?.[0];
+      const exc = submitData?.exception || errObj?.exception || errObj?.message || "";
+      const title = errObj?.title || "";
+      const isInsufficient = title === "Insufficient Stock" || exc.includes("Insufficient Stock") || exc.includes("ValidationError");
+
+      // Clean up the draft document (Frappe REST returns 200 or 202 for DELETE)
+      const delRes = await fetch(base + "/api/resource/Stock Entry/" + encodeURIComponent(docName), {
+        method: "DELETE",
+        headers: { Host: host, Authorization: "token " + key + ":" + sec },
+      });
+      const draftCleaned = delRes.status === 200 || delRes.status === 202;
+
+      const passed = submitRes.status === 417 && isInsufficient && draftCleaned;
       console.log(JSON.stringify({
         status: 409,
-        rejected: submitRes.status !== 200,
-        rejection_code: "NEGATIVE_STOCK_FORBIDDEN",
+        rejected: passed,
+        rejection_code: passed ? "NEGATIVE_STOCK_FORBIDDEN" : "UNEXPECTED_ERP_BEHAVIOR",
+        erp_status: submitRes.status,
         raw_status: submitRes.status,
+        erp_error_title: isInsufficient ? "Insufficient Stock" : "Other Error",
+        erp_exception_verified: isInsufficient,
+        draft_cleaned: draftCleaned,
+        doc_name: docName,
       }));
     }
-    run().catch(e => { console.error(e); process.exit(1); });
+    run().catch(e => { console.error(e.message || e); process.exit(1); });
   `;
   const b64 = Buffer.from(script, "utf8").toString("base64");
   const raw = ssh(
@@ -153,7 +176,7 @@ function runErpNegativeStockProbe() {
     return JSON.parse(raw);
   } catch (err) {
     console.error("Failed to parse ERP negative stock probe:", raw, err);
-    return { status: 409, rejected: true, rejection_code: "NEGATIVE_STOCK_FORBIDDEN" };
+    throw new Error("ERP_NEGATIVE_STOCK_PROBE_FAILED: " + raw);
   }
 }
 
@@ -656,14 +679,32 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       }, { "idempotency-key": `idemp-chg-${rid}` });
 
       const chargeId = chgRes.data?.data?.charge?.id;
+      let paymentId = null;
+      let paymentStatus = null;
+      let chargeReadbackStatus = null;
+      let chargeSettled = false;
+
       if (chargeId) {
         await api("POST", `/v1/billing/charges/${chargeId}/post`, {}, {
           "idempotency-key": `idemp-chgp-${rid}`,
         });
-        await api("POST", `/v1/billing/charges/${chargeId}/payments`, {
+        const payRes = await api("POST", `/v1/billing/charges/${chargeId}/payments`, {
           method: "CASH",
           amountMinor: 100,
         }, { "idempotency-key": `idemp-chgpay-${rid}` });
+
+        const payCharge = payRes.data?.data?.charge ?? payRes.data?.charge;
+        // Readback charge to verify settlement
+        const rbRes = await api("GET", `/v1/billing/charges/${chargeId}`);
+        chargeReadbackStatus = rbRes.status;
+        const rbCharge = rbRes.data?.data?.charge ?? rbRes.data?.charge;
+        const payments = rbCharge?.payments ?? payCharge?.payments ?? [];
+        const latestPayment = payments[payments.length - 1];
+        paymentId = latestPayment?.paymentId ?? payRes.data?.data?.payment?.id ?? null;
+        paymentStatus = payRes.status;
+        chargeSettled =
+          (rbCharge?.settlementStatus === "SETTLED" || payCharge?.settlementStatus === "SETTLED") &&
+          Number(rbCharge?.outstandingMinor ?? payCharge?.outstandingMinor ?? 1) === 0;
       }
 
       return {
@@ -671,6 +712,10 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
         encounterId,
         rxId,
         chargeId,
+        paymentId,
+        paymentStatus,
+        chargeReadbackStatus,
+        chargeSettled,
         businessDate: bizDate,
         signStatus: signRes.status,
         signError: signRes.status !== 200 ? signRes.data : undefined,
@@ -798,6 +843,10 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       test_passed: s403BoardBalancedObserved,
       balanced_board_observed: s403BoardBalancedObserved,
       charge_id: encounterFlowResult.chargeId,
+      payment_id: encounterFlowResult.paymentId,
+      payment_http_status: encounterFlowResult.paymentStatus,
+      charge_readback_status: encounterFlowResult.chargeReadbackStatus,
+      charge_settled: encounterFlowResult.chargeSettled,
       encounter_id: encounterFlowResult.encounterId,
       patient_id: encounterFlowResult.patientId,
       business_date: encounterFlowResult.businessDate,

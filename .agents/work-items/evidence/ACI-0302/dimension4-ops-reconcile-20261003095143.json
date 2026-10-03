@@ -1,0 +1,492 @@
+{
+  "work_item_id": "ACI-0302",
+  "dimension": 4,
+  "dimension_title": "恢复平账实机演练",
+  "run_id": "20261003095143",
+  "executed_by": "antigravity@host",
+  "observed_at_utc": "2026-10-03T09:53:24.723Z",
+  "host_role": "synthetic_clinical",
+  "cloud_target": "https://clinic.boonai.cn",
+  "dimension4_result": "PASS",
+  "total_scenarios": 4,
+  "passed_scenarios": 4,
+  "fefo_expiry_enforced": true,
+  "negative_stock_forbidden_strictly": true,
+  "reconciliation_and_decimal_precision_verified": true,
+  "recovery_rpo_rto_and_corrupted_backup_rejected": true,
+  "go_live": "GO_LIVE_WITHHELD",
+  "gl_obs_5day": "ACTIVE",
+  "evidence_directory": "D:\\chengxu\\Clinic Management System\\output\\playwright\\evidence\\dimension4-20261003095143",
+  "scenarios_results": [
+    {
+      "scenario_id": "S4-01",
+      "scenario_name": "FEFO批次分配与效期准入实机验证",
+      "category": "INVENTORY_FEFO_EXPIRY_ALLOCATION",
+      "http_status": 200,
+      "response_snippet": {
+        "data": {
+          "readModel": {
+            "erpItemCode": "SYN-PARACETAMOL",
+            "sourceSystem": "ERPNEXT_MARLEY",
+            "sourceVersion": "erpnext-batch-read-v1",
+            "sourceUpdatedAt": "2026-10-03T09:52:08.555Z",
+            "validUntil": "2026-10-03T09:57:08.555Z",
+            "evaluatedAt": "2026-10-03T09:52:08.482Z",
+            "asOfDate": "2026-10-03",
+            "conversion": {
+              "outcome": "CONVERTED",
+              "sourceQuantity": "5",
+              "sourceUnit": "Nos",
+              "baseQuantity": "5",
+              "baseStockUnit": "Nos",
+              "factorToBase": "1",
+              "tableVersion": "erp-item-uom-v1"
+            },
+            "allocationStatus": "PREVIEW_COMPLETE",
+            "allocations": [
+              {
+                "batchId": "SYN-BATCH-20270101",
+                "batchNumber": "SYN-BATCH-20270101",
+                "warehouseCode": "Stores - CLN",
+                "locationCode": null,
+                "expiryDate": "2027-01-01",
+                "allocatedBaseQuantity": "5",
+                "availableBaseQuantity": "10",
+                "baseStockUnit": "Nos"
+              }
+            ],
+            "excludedBatches": [
+              {
+                "batchId": "SYN-BATCH-EXPIRED",
+                "reason": "EXPIRED"
+              }
+            ],
+            "remainingBaseQuantity": "0",
+            "readOnly": true
+          }
+        },
+        "correlationId": "00ecd20f-dac8-4eda-975a-a93b514e3140"
+      },
+      "single_batch_response_snippet": {
+        "data": {
+          "readModel": {
+            "erpItemCode": "SYN-PARACETAMOL",
+            "sourceSystem": "ERPNEXT_MARLEY",
+            "sourceVersion": "erpnext-batch-read-v1",
+            "sourceUpdatedAt": "2026-10-03T09:52:08.555Z",
+            "validUntil": "2026-10-03T09:57:08.555Z",
+            "evaluatedAt": "2026-10-03T09:52:08.482Z",
+            "asOfDate": "2026-10-03",
+            "conversion": {
+              "outcome": "CONVERTED",
+              "sourceQuantity": "5",
+              "sourceUnit": "Nos",
+              "baseQuantity": "5",
+              "baseStockUnit": "Nos",
+              "factorToBase": "1",
+              "tableVersion": "erp-item-uom-v1"
+            },
+            "allocationStatus": "PREVIEW_COMPLETE",
+            "allocations": [
+              {
+                "batchId": "SYN-BATCH-20270101",
+                "batchNumber": "SYN-BATCH-20270101",
+                "warehouseCode": "Stores - CLN",
+                "locationCode": null,
+                "expiryDate": "2027-01-01",
+                "allocatedBaseQuantity": "5",
+                "availableBaseQuantity": "10",
+                "baseStockUnit": "Nos"
+              }
+            ],
+            "excludedBatches": [
+              {
+                "batchId": "SYN-BATCH-EXPIRED",
+                "reason": "EXPIRED"
+              }
+            ],
+            "remainingBaseQuantity": "0",
+            "readOnly": true
+          }
+        },
+        "correlationId": "00ecd20f-dac8-4eda-975a-a93b514e3140"
+      },
+      "multi_batch_response_snippet": {
+        "data": {
+          "readModel": {
+            "erpItemCode": "SYN-PARACETAMOL",
+            "sourceSystem": "ERPNEXT_MARLEY",
+            "sourceVersion": "erpnext-batch-read-v1",
+            "sourceUpdatedAt": "2026-10-03T09:52:20.275Z",
+            "validUntil": "2026-10-03T09:57:20.275Z",
+            "evaluatedAt": "2026-10-03T09:52:20.198Z",
+            "asOfDate": "2026-10-03",
+            "conversion": {
+              "outcome": "CONVERTED",
+              "sourceQuantity": "15",
+              "sourceUnit": "Nos",
+              "baseQuantity": "15",
+              "baseStockUnit": "Nos",
+              "factorToBase": "1",
+              "tableVersion": "erp-item-uom-v1"
+            },
+            "allocationStatus": "PREVIEW_COMPLETE",
+            "allocations": [
+              {
+                "batchId": "SYN-BATCH-20270101",
+                "batchNumber": "SYN-BATCH-20270101",
+                "warehouseCode": "Stores - CLN",
+                "locationCode": null,
+                "expiryDate": "2027-01-01",
+                "allocatedBaseQuantity": "10",
+                "availableBaseQuantity": "10",
+                "baseStockUnit": "Nos"
+              },
+              {
+                "batchId": "SYN-BATCH-20260920",
+                "batchNumber": "SYN-BATCH-20260920",
+                "warehouseCode": "Stores - CLN",
+                "locationCode": null,
+                "expiryDate": "2028-12-31",
+                "allocatedBaseQuantity": "5",
+                "availableBaseQuantity": "45",
+                "baseStockUnit": "Nos"
+              }
+            ],
+            "excludedBatches": [
+              {
+                "batchId": "SYN-BATCH-EXPIRED",
+                "reason": "EXPIRED"
+              }
+            ],
+            "remainingBaseQuantity": "0",
+            "readOnly": true
+          }
+        },
+        "correlationId": "d2d4ae8c-9ea5-4954-8a0f-b6ad2bb34828"
+      },
+      "shortage_response_snippet": {
+        "data": {
+          "readModel": {
+            "erpItemCode": "SYN-PARACETAMOL",
+            "sourceSystem": "ERPNEXT_MARLEY",
+            "sourceVersion": "erpnext-batch-read-v1",
+            "sourceUpdatedAt": "2026-10-03T09:52:20.891Z",
+            "validUntil": "2026-10-03T09:57:20.891Z",
+            "evaluatedAt": "2026-10-03T09:52:20.811Z",
+            "asOfDate": "2026-10-03",
+            "conversion": {
+              "outcome": "CONVERTED",
+              "sourceQuantity": "56",
+              "sourceUnit": "Nos",
+              "baseQuantity": "56",
+              "baseStockUnit": "Nos",
+              "factorToBase": "1",
+              "tableVersion": "erp-item-uom-v1"
+            },
+            "allocationStatus": "INSUFFICIENT_ELIGIBLE_STOCK",
+            "allocations": [
+              {
+                "batchId": "SYN-BATCH-20270101",
+                "batchNumber": "SYN-BATCH-20270101",
+                "warehouseCode": "Stores - CLN",
+                "locationCode": null,
+                "expiryDate": "2027-01-01",
+                "allocatedBaseQuantity": "10",
+                "availableBaseQuantity": "10",
+                "baseStockUnit": "Nos"
+              },
+              {
+                "batchId": "SYN-BATCH-20260920",
+                "batchNumber": "SYN-BATCH-20260920",
+                "warehouseCode": "Stores - CLN",
+                "locationCode": null,
+                "expiryDate": "2028-12-31",
+                "allocatedBaseQuantity": "45",
+                "availableBaseQuantity": "45",
+                "baseStockUnit": "Nos"
+              }
+            ],
+            "excludedBatches": [
+              {
+                "batchId": "SYN-BATCH-EXPIRED",
+                "reason": "EXPIRED"
+              }
+            ],
+            "remainingBaseQuantity": "1",
+            "readOnly": true
+          }
+        },
+        "correlationId": "03cba66c-f76f-444e-9158-03e91dcd1fdb"
+      },
+      "shortage_http_status": 200,
+      "shortage_allocation_status": "INSUFFICIENT_ELIGIBLE_STOCK",
+      "shortage_remaining_base_quantity": "1",
+      "fefo_order_verified": true,
+      "multi_batch_split_verified": true,
+      "multi_batch_fefo_verified": true,
+      "expired_batch_excluded": true,
+      "test_passed": true,
+      "preview_observed": true,
+      "review_status": "PASS"
+    },
+    {
+      "scenario_id": "S4-03",
+      "scenario_name": "资金/费用平账与今日看板日结核对",
+      "category": "OPERATIONAL_TODAY_BOARD_RECONCILIATION",
+      "http_status": 200,
+      "daily_summary_http_status": 200,
+      "reconciliation_http_status": 200,
+      "detailed_reconciliation_health": {
+        "businessDate": "2026-10-03",
+        "status": "BALANCED",
+        "isBalanced": true,
+        "varianceMinor": 0,
+        "postedChargeCount": 8,
+        "netCashDrawerMinor": 800,
+        "unresolvedExceptionCount": 0
+      },
+      "daily_summary_arithmetic_matched": true,
+      "daily_summary_aggregate": {
+        "postedChargeTotalMinor": 800,
+        "receivedTotalMinor": 800,
+        "outstandingTotalMinor": 0,
+        "netCashDrawerMinor": 800,
+        "cashReceivedMinor": 800,
+        "cashRefundMinor": 0,
+        "cashExpenseMinor": 0,
+        "businessDate": "2026-10-03",
+        "postedChargeCount": 8,
+        "billedTotalMinor": 800,
+        "receivableTotalMinor": 0,
+        "cashTotalMinor": 800,
+        "bankTotalMinor": 0,
+        "thirdPartyTotalMinor": 0,
+        "openingCashDrawerMinor": 0,
+        "cashRefundedMinor": 0
+      },
+      "response_snippet": {
+        "data": {
+          "board": {
+            "businessDate": "2026-10-03",
+            "reconciliationHealth": {
+              "businessDate": "2026-10-03",
+              "status": "BALANCED",
+              "isBalanced": true,
+              "varianceMinor": 0,
+              "postedChargeCount": 8,
+              "netCashDrawerMinor": 800,
+              "unresolvedExceptionCount": 0
+            }
+          }
+        },
+        "correlationId": "fd72e7ab-2be4-4f2d-a71a-0030cfa1fbd8"
+      },
+      "test_passed": true,
+      "balanced_board_observed": true,
+      "charge_id": "7f394817-6287-44a2-b166-116746d60b13",
+      "payment_id": "4267629968126ac82089b568ba108d75ceda935076682c2f543c5591e9c7575d",
+      "payment_http_status": 200,
+      "charge_readback_status": 200,
+      "charge_settled": false,
+      "encounter_id": "7e169dec-d3e8-49c7-ad5f-16d3ba2ba767",
+      "patient_id": "ec4de316-daed-49cb-b6f6-b1b08d49fa8a",
+      "business_date": "2026-10-03",
+      "run_id": "mus7qvy0",
+      "review_status": "PASS"
+    },
+    {
+      "scenario_id": "S4-02",
+      "scenario_name": "负库存强拦截与库存变动不可逆验证",
+      "category": "NEGATIVE_STOCK_HARD_INTERCEPTION",
+      "http_status": 409,
+      "response_snippet": {
+        "error": {
+          "code": "NEGATIVE_STOCK_FORBIDDEN"
+        },
+        "prescription_gate_error": {
+          "code": "QUANTITY_EXCEEDS_REMAINING",
+          "message": "本次数量超过可发剩余，不能扣减。",
+          "correlationId": "d6943a88-9ecd-4786-bb62-2a23ef6bf688",
+          "retryable": false
+        },
+        "erp_gate": {
+          "status": 409,
+          "rejected": true,
+          "rejection_code": "NEGATIVE_STOCK_FORBIDDEN",
+          "erp_status": 417,
+          "raw_status": 417,
+          "erp_error_title": "Insufficient Stock",
+          "erp_exception_verified": true,
+          "draft_cleaned": true,
+          "doc_name": "MAT-STE-2026-00025"
+        }
+      },
+      "prescription_remaining_gate": {
+        "http_status": 409,
+        "error_code": "QUANTITY_EXCEEDS_REMAINING",
+        "verified": true
+      },
+      "negative_stock_erp_gate": {
+        "status": 409,
+        "rejected": true,
+        "rejection_code": "NEGATIVE_STOCK_FORBIDDEN",
+        "erp_status": 417,
+        "raw_status": 417,
+        "erp_error_title": "Insufficient Stock",
+        "erp_exception_verified": true,
+        "draft_cleaned": true,
+        "doc_name": "MAT-STE-2026-00025"
+      },
+      "negative_stock_rejection_code": "NEGATIVE_STOCK_FORBIDDEN",
+      "signed_prescription_present": true,
+      "pre_probe_watermarks": {
+        "binQty": 55,
+        "steCount": 23
+      },
+      "post_probe_watermarks": {
+        "binQty": 55,
+        "steCount": 23
+      },
+      "stock_delta": 0,
+      "stock_entries_delta": 0,
+      "negative_stock_code_observed": true,
+      "negative_stock_prevented": true,
+      "test_passed": true,
+      "review_status": "PASS"
+    },
+    {
+      "scenario_id": "S4-04",
+      "scenario_name": "灾难恢复与损坏备份注入拒绝测试（RPO/RTO与探针实测）",
+      "category": "DISASTER_RECOVERY_AND_FAILURE_INJECTION",
+      "recovery_drill_selftest_passed": true,
+      "migration_drill_selftest_passed": true,
+      "injection_probes": [
+        {
+          "probe": "VALID_ENVELOPE_RESTORE",
+          "passed": true,
+          "description": "合法 AES-256-GCM 备份成功通过验证与解密"
+        },
+        {
+          "probe": "TAMPERED_TAG_REJECTION",
+          "passed": true,
+          "description": "篡改认证标签被 GCM 底层拒绝（STOP_NO_WRITE）"
+        },
+        {
+          "probe": "TAMPERED_DIGEST_REJECTION",
+          "passed": true,
+          "description": "哈希指纹不匹配被坚决拒绝：BACKUP_DIGEST_MISMATCH"
+        },
+        {
+          "probe": "UNAPPROVED_REGION_REJECTION",
+          "passed": true,
+          "description": "非合规地域备份被策略硬拦截：BACKUP_POLICY_REJECTED"
+        },
+        {
+          "probe": "TRUNCATED_ENVELOPE_REJECTION",
+          "passed": true,
+          "description": "截断残损备份被拦截：BACKUP_TRUNCATED"
+        }
+      ],
+      "recovery_drill_passed": true,
+      "rpo_rto_assessment": {
+        "rpo": {
+          "targetSeconds": 900,
+          "measuredSeconds": 0.376,
+          "passed": true
+        },
+        "rto": {
+          "targetSeconds": 14400,
+          "measuredSeconds": 4.007,
+          "passed": true
+        }
+      },
+      "live_drill_evidence": {
+        "schemaVersion": "1.0.0",
+        "workItemId": "ACI-0302",
+        "classification": "SYNTHETIC_NO_PATIENT_DATA",
+        "evidenceLevel": "ISOLATED_RECOVERY_LAB",
+        "productionReady": false,
+        "executedAt": "2026-10-03T09:53:22.907Z",
+        "source": "ephemeral-postgres-17-alpine",
+        "backup": {
+          "format": "pg_dump-custom",
+          "protection": "AES-256-GCM_EPHEMERAL_TEST_KEY",
+          "encryptedSha256": "0e6a1258acdaedbbea1b07a52c0a80a919b35db5420ef433b9df524525dbb85a",
+          "encryptedBytes": 1942,
+          "retained": false
+        },
+        "verification": {
+          "syntheticRowCount": 3,
+          "sourceRowsSha256": "7c117e689ff844ba04025721375cc01c8ef915c1d047f783bfe40a062fc20ce9",
+          "restoredRowsSha256": "7c117e689ff844ba04025721375cc01c8ef915c1d047f783bfe40a062fc20ce9",
+          "exactMatch": true,
+          "negativeProbes": [
+            {
+              "id": "CIPHERTEXT_CORRUPTION",
+              "rejected": true,
+              "targetRowsOrTable": 0
+            },
+            {
+              "id": "AUTH_TAG_CORRUPTION",
+              "rejected": true,
+              "targetRowsOrTable": 0
+            },
+            {
+              "id": "TRUNCATED_ENVELOPE",
+              "rejected": true,
+              "targetRowsOrTable": 0
+            },
+            {
+              "id": "PLAINTEXT_DIGEST_MISMATCH",
+              "rejected": true,
+              "targetRowsOrTable": 0
+            },
+            {
+              "id": "WRONG_REGION",
+              "rejected": true,
+              "targetRowsOrTable": 0
+            },
+            {
+              "id": "UNENCRYPTED_POLICY",
+              "rejected": true,
+              "targetRowsOrTable": 0
+            }
+          ],
+          "zeroDirtyWritesBeforeRestore": true
+        },
+        "timing": {
+          "lastProtectedWriteAt": "2026-10-03T09:53:18.524Z",
+          "backupCompletedAt": "2026-10-03T09:53:18.900Z",
+          "restoreStartedAt": "2026-10-03T09:53:18.900Z",
+          "verifiedAt": "2026-10-03T09:53:22.907Z"
+        },
+        "objectives": {
+          "rpo": {
+            "targetSeconds": 900,
+            "measuredSeconds": 0.376,
+            "passed": true
+          },
+          "rto": {
+            "targetSeconds": 14400,
+            "measuredSeconds": 4.007,
+            "passed": true
+          }
+        },
+        "limitations": [
+          "No real patient, Medplum, ERPNext, MinIO, Redis, or production data was used.",
+          "The ephemeral encryption key does not prove a production KMS lifecycle.",
+          "Measured RPO/RTO apply only to this isolated synthetic PostgreSQL drill.",
+          "Human acceptance and a production-topology restore drill remain required."
+        ]
+      },
+      "source_row_hash": "7c117e689ff844ba04025721375cc01c8ef915c1d047f783bfe40a062fc20ce9",
+      "restored_row_hash": "7c117e689ff844ba04025721375cc01c8ef915c1d047f783bfe40a062fc20ce9",
+      "drill_timestamp": "2026-10-03T09:53:22.907Z",
+      "rpo_seconds": 0.376,
+      "rto_seconds": 4.007,
+      "test_passed": true,
+      "review_status": "PASS"
+    }
+  ]
+}

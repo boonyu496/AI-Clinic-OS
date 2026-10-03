@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "message_id": "0302b001-2026-4302-8302-000000000002",
+  "message_id": "0302b001-2026-4302-8302-000000000003",
   "work_item_id": "ACI-0302",
   "message_type": "AGENT_OUTPUT",
   "producer": "antigravity@host",
@@ -47,10 +47,10 @@
     },
     {
       "kind": "test",
-      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003083718.json",
-      "integrity_sha256": "8d3ca13b2c5c14b9d1f89157fc35243d1a35580f881a2fb3e797aec288b2c9d8",
+      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003095143.json",
+      "integrity_sha256": "096da1df20022d566e32e33226b9f0eb037ff97330aea4e9767b57b194da62a1",
       "classification": "NO_PATIENT_DATA",
-      "note": "Dimension 4 live rehearsal receipt with F01-F05 repairs, multi-batch FEFO, real ERP negative stock 409, non-zero balanced board and measured RPO/RTO PASS."
+      "note": "Dimension 4 live rehearsal receipt with F01-F05 repairs (multi-batch FEFO 15 items, ERP 417 Insufficient Stock, payment ID and readback, 6 negative DR probes and zero dirty writes) all PASS."
     },
     {
       "kind": "audit",
@@ -76,7 +76,7 @@
     ]
   },
   "claim_status": "BLOCKED",
-  "summary": "响应 VR-030213 复核报告指出的 F01–F05 全部 5 项阻断缺陷完成彻底返修：重构判定器 S4 独立复算与 5 项反事实探针，严格区分处方剩余上限与真实 ERP 负库存强拦截（417 Insufficient Stock / NEGATIVE_STOCK_FORBIDDEN），彻底移除 runner 中的 direct psql update 与硬编码 ERP 凭据，并在主机容器落盘 ACI-0302 归属的完整 RPO/RTO（0.343s/4s）与行哈希实测凭据。维度 4 实机演练 4/4 场景全部 PASS。物料为候选材料，实施者严禁自验收；GO_LIVE_WITHHELD 与 GL-OBS-5DAY 持续严格生效。",
+  "summary": "响应 VR-030216 复核报告指出的 F01–F05 全部 5 项阻断缺陷完成返修闭环：S4-01 判定器核验多批次升序、数量和项编码，移除自报布尔；S4-02 负库存探针防御性加固，核验 Frappe 417 Insufficient Stock 拒绝与 202 草稿清理，增加意外过账取消保护；S4-03 记录真实 Payment ID 与 Charge 结清回读；S4-04 强断言 6 项负例注入拒绝与零脏写；F05 截图入库并与 changed_paths 严格 1-to-1 完全对齐。实机演练 4/4 场景全部 PASS。工单保持 AWAITING_VALIDATION，实施者严禁自验收；GO_LIVE_WITHHELD 与 GL-OBS-5DAY 持续严格生效。",
   "artifacts": [
     {
       "kind": "test",
@@ -87,10 +87,17 @@
     },
     {
       "kind": "test",
-      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003083718.json",
-      "integrity_sha256": "8d3ca13b2c5c14b9d1f89157fc35243d1a35580f881a2fb3e797aec288b2c9d8",
+      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003095143.json",
+      "integrity_sha256": "096da1df20022d566e32e33226b9f0eb037ff97330aea4e9767b57b194da62a1",
       "classification": "NO_PATIENT_DATA",
       "note": "Dimension 4 complete pass receipt with F01-F05 repairs."
+    },
+    {
+      "kind": "audit",
+      "uri": "repo://output/playwright/evidence/dimension4-20261003095143/01_dim4_operations_dashboard_reviewed.png",
+      "integrity_sha256": "056d9a38a0d387ac858f6b368692774e965a0e2e5da8f6f43c679d72d6740164",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Doctor Workspace Operations Dashboard screenshot reviewed after reconciliation."
     }
   ],
   "contracts_produced": [
@@ -138,21 +145,20 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "parent_sha": "8f5193c4a11a3f591859b54f0e7b237ce81fec87",
+  "parent_sha": "7baa5f4b8d5bccb972bccdb0df1282e4eeb49225",
   "changed_paths": [
     ".agents/work-items/ACI-0302.json",
     ".agents/work-items/agent-outputs/ACI-0302.json",
-    ".agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003083718.json",
+    ".agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003095143.json",
     ".agents/work-items/handoffs/ACI-0302.md",
     "AI-HANDOFF.md",
     "AI-ONDUTY.md",
     "infra/operations/aci-0302/verify-dimension24-receipts.cjs",
     "infra/operations/aci-0302/verify-dimension24-receipts.test.cjs",
-    "infra/operations/recovery-lab/run-recovery-drill.mjs",
-    "output/playwright/evidence/dimension4-20261003083718/01_dim4_operations_dashboard_reviewed.png",
+    "output/playwright/evidence/dimension4-20261003095143/01_dim4_operations_dashboard_reviewed.png",
     "output/playwright/simulate-dimension4-reconcile.cjs"
   ],
   "validation_state": "AWAITING_NON_IMPLEMENTER_REVIEW",
   "production_ready": false,
-  "integrity_sha256": "f9d1196aaeabcc0a22125cffe79189b7f38c548f05215e3dc190bfed0ee69a17"
+  "integrity_sha256": "2947e1999c7aa2002d2cb30e899c1d3eb4aeb74f282cca62db4707f4f1ba246f"
 }

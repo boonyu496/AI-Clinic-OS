@@ -91,37 +91,106 @@ function reviewDimension4Receipt(receipt) {
   const finance = byId.get("S4-03");
   const dr = byId.get("S4-04");
 
+  const parseExpiryDate = (value) => {
+    if (value === null || value === undefined || value === "") {
+      return Number.MAX_SAFE_INTEGER;
+    }
+    const numeric = Number(value);
+    if (!Number.isNaN(numeric)) {
+      return numeric;
+    }
+    const date = new Date(value);
+    return Number.isNaN(date.getTime())
+      ? Number.MAX_SAFE_INTEGER
+      : date.getTime();
+  };
+
   // --- S4-01 FEFO & Expiry Validation ---
-  const s401ReadModel = fefo?.response_snippet?.data?.readModel;
+  const s401SingleRm = fefo?.response_snippet?.data?.readModel;
+  const s401MultiRm = fefo?.multi_batch_response_snippet?.data?.readModel;
+  const s401ShortageRm = fefo?.shortage_response_snippet?.data?.readModel;
   let s401Pass = false;
+
   if (
     fefo?.http_status === 200 &&
-    s401ReadModel?.allocationStatus === "PREVIEW_COMPLETE" &&
-    s401ReadModel?.readOnly === true &&
-    Array.isArray(s401ReadModel?.allocations) &&
-    s401ReadModel.allocations.length > 0 &&
-    Array.isArray(s401ReadModel?.excludedBatches) &&
-    s401ReadModel.excludedBatches.some((b) => b.reason === "EXPIRED")
+    s401SingleRm?.allocationStatus === "PREVIEW_COMPLETE" &&
+    s401SingleRm?.readOnly === true &&
+    s401SingleRm?.erpItemCode === "SYN-PARACETAMOL" &&
+    s401MultiRm?.allocationStatus === "PREVIEW_COMPLETE" &&
+    s401MultiRm?.readOnly === true &&
+    s401MultiRm?.erpItemCode === "SYN-PARACETAMOL" &&
+    s401ShortageRm?.allocationStatus === "INSUFFICIENT_ELIGIBLE_STOCK" &&
+    s401ShortageRm?.erpItemCode === "SYN-PARACETAMOL" &&
+    String(s401ShortageRm?.remainingBaseQuantity ?? "") === "1"
   ) {
-    const allocs = s401ReadModel.allocations;
-    let fefoSorted = true;
-    for (let i = 0; i < allocs.length - 1; i++) {
-      if (String(allocs[i].expiryDate) > String(allocs[i + 1].expiryDate)) {
-        fefoSorted = false;
-        break;
+    const singleAllocs = s401SingleRm.allocations;
+    const multiAllocs = s401MultiRm.allocations;
+
+    // 1. Single batch validation (qty: 5)
+    const singleValid =
+      Array.isArray(singleAllocs) &&
+      singleAllocs.length === 1 &&
+      singleAllocs[0].batchId === "SYN-BATCH-20270101" &&
+      String(singleAllocs[0].allocatedBaseQuantity) === "5";
+
+    // 2. Multi-batch validation (qty: 15)
+    let multiSorted = false;
+    let multiQtyValid = false;
+    let multiOrderAndQuantitiesValid = false;
+
+    if (Array.isArray(multiAllocs) && multiAllocs.length >= 2) {
+      multiSorted = true;
+      let totalAlloc = 0;
+      for (let i = 0; i < multiAllocs.length; i++) {
+        totalAlloc += Number(multiAllocs[i].allocatedBaseQuantity);
+        if (i < multiAllocs.length - 1) {
+          const d1 = parseExpiryDate(multiAllocs[i].expiryDate);
+          const d2 = parseExpiryDate(multiAllocs[i + 1].expiryDate);
+          if (d1 > d2) {
+            multiSorted = false;
+          }
+        }
       }
+      multiQtyValid = totalAlloc === 15;
+      multiOrderAndQuantitiesValid =
+        multiAllocs[0].batchId === "SYN-BATCH-20270101" &&
+        String(multiAllocs[0].allocatedBaseQuantity) === "10" &&
+        multiAllocs[1].batchId === "SYN-BATCH-20260920" &&
+        String(multiAllocs[1].allocatedBaseQuantity) === "5";
     }
-    const multiReadModel =
-      fefo?.multi_batch_response_snippet?.data?.readModel ||
-      (allocs.length >= 2 ? s401ReadModel : null);
-    const multiVerified =
-      multiReadModel &&
-      Array.isArray(multiReadModel.allocations) &&
-      multiReadModel.allocations.length >= 2;
+
+    // 3. Excluded expired batch validation
+    const singleExpiredExcluded =
+      Array.isArray(s401SingleRm.excludedBatches) &&
+      s401SingleRm.excludedBatches.some(
+        (b) =>
+          b.batchId === "SYN-BATCH-EXPIRED" &&
+          String(b.reason || "") === "EXPIRED",
+      );
+
+    const multiExpiredExcluded =
+      Array.isArray(s401MultiRm.excludedBatches) &&
+      s401MultiRm.excludedBatches.some(
+        (b) =>
+          b.batchId === "SYN-BATCH-EXPIRED" &&
+          String(b.reason || "") === "EXPIRED",
+      );
+
+    // 4. Ensure no expired batch was ever allocated
+    const noExpiredAllocated =
+      Array.isArray(singleAllocs) &&
+      Array.isArray(multiAllocs) &&
+      !singleAllocs.some((a) => a.batchId === "SYN-BATCH-EXPIRED") &&
+      !multiAllocs.some((a) => a.batchId === "SYN-BATCH-EXPIRED");
 
     if (
-      fefoSorted &&
-      (multiVerified || fefo?.multi_batch_fefo_verified === true)
+      singleValid &&
+      multiSorted &&
+      multiQtyValid &&
+      multiOrderAndQuantitiesValid &&
+      singleExpiredExcluded &&
+      multiExpiredExcluded &&
+      noExpiredAllocated
     ) {
       s401Pass = true;
     }
@@ -148,21 +217,27 @@ function reviewDimension4Receipt(receipt) {
       !isNaN(recomputedSteDelta) &&
       recomputedStockDelta === 0 &&
       recomputedSteDelta === 0 &&
-      stock.stock_delta === 0;
+      Number(stock.stock_delta ?? 0) === 0 &&
+      Number(stock.stock_entries_delta ?? 0) === 0;
 
-    const code =
-      stock.response_snippet?.error?.code ||
-      stock.negative_stock_rejection_code ||
-      stock.negative_stock_erp_gate?.rejection_code;
+    // 1. Prescription remaining limit gate
+    const rxGate = stock.prescription_remaining_gate;
+    const rxGatePassed =
+      rxGate?.http_status === 409 &&
+      rxGate?.error_code === "QUANTITY_EXCEEDS_REMAINING" &&
+      rxGate?.verified === true;
 
-    const isNegativeStockCode =
-      code === "NEGATIVE_STOCK_FORBIDDEN" ||
-      stock.negative_stock_erp_gate?.rejection_code ===
-        "NEGATIVE_STOCK_FORBIDDEN" ||
-      (stock.negative_stock_code_observed === true &&
-        stock.response_snippet?.error?.code === "NEGATIVE_STOCK_FORBIDDEN");
+    // 2. Real ERP negative stock gate
+    const erpGate = stock.negative_stock_erp_gate;
+    const erpGatePassed =
+      erpGate?.rejected === true &&
+      erpGate?.rejection_code === "NEGATIVE_STOCK_FORBIDDEN" &&
+      erpGate?.erp_status === 417 &&
+      (erpGate?.erp_error_title === "Insufficient Stock" ||
+        erpGate?.erp_exception_verified === true) &&
+      erpGate?.draft_cleaned === true;
 
-    if (noStockMutation && isNegativeStockCode) {
+    if (noStockMutation && rxGatePassed && erpGatePassed) {
       s402Pass = true;
     }
   }
@@ -215,7 +290,18 @@ function reviewDimension4Receipt(receipt) {
       }
     }
 
-    if (arithmeticMatched) {
+    const paymentId = finance?.payment_id ?? finance?.paymentId;
+    const chargeId = finance?.charge_id ?? finance?.chargeId;
+    const paymentEvidencePresent =
+      typeof paymentId === "string" &&
+      paymentId.length > 0 &&
+      typeof chargeId === "string" &&
+      chargeId.length > 0 &&
+      (finance?.payment_http_status === 200 ||
+        finance?.charge_readback_status === 200 ||
+        finance?.charge_settled === true);
+
+    if (arithmeticMatched && paymentEvidencePresent) {
       s403Pass = true;
     }
   }
@@ -264,7 +350,47 @@ function reviewDimension4Receipt(receipt) {
       dr.live_drill_evidence?.timing?.verifiedAt;
     const yearValid = !ts || new Date(ts).getFullYear() >= 2026;
 
-    if (hashMatched && rpoRtoValid && yearValid) {
+    const liveNegativeProbes =
+      dr.live_drill_evidence?.verification?.negativeProbes ??
+      dr.negativeProbes ??
+      [];
+    const requiredProbeIds = [
+      "CIPHERTEXT_CORRUPTION",
+      "AUTH_TAG_CORRUPTION",
+      "TRUNCATED_ENVELOPE",
+      "PLAINTEXT_DIGEST_MISMATCH",
+      "WRONG_REGION",
+      "UNENCRYPTED_POLICY",
+    ];
+
+    const negativeProbesValid =
+      Array.isArray(liveNegativeProbes) &&
+      liveNegativeProbes.length >= 6 &&
+      requiredProbeIds.every((id) =>
+        liveNegativeProbes.some(
+          (probe) =>
+            probe?.id === id &&
+            probe?.rejected === true &&
+            Number(probe?.targetRowsOrTable ?? 0) === 0,
+        ),
+      );
+
+    const zeroDirtyWrites =
+      dr.live_drill_evidence?.verification?.zeroDirtyWritesBeforeRestore ===
+        true || dr.zeroDirtyWritesBeforeRestore === true;
+
+    const exactMatch =
+      dr.live_drill_evidence?.verification?.exactMatch === true ||
+      (dr.exactMatch === true && hashMatched);
+
+    if (
+      hashMatched &&
+      rpoRtoValid &&
+      yearValid &&
+      negativeProbesValid &&
+      zeroDirtyWrites &&
+      exactMatch
+    ) {
       s404Pass = true;
     }
   }
@@ -273,9 +399,9 @@ function reviewDimension4Receipt(receipt) {
     "S4-01": s401Pass
       ? "PASS"
       : fefo?.http_status === 200 &&
-          s401ReadModel?.allocationStatus === "PREVIEW_COMPLETE" &&
-          Array.isArray(s401ReadModel?.allocations) &&
-          s401ReadModel.allocations.length > 0
+          s401SingleRm?.allocationStatus === "PREVIEW_COMPLETE" &&
+          Array.isArray(s401SingleRm?.allocations) &&
+          s401SingleRm.allocations.length > 0
         ? "UNVERIFIED"
         : "FAIL",
     "S4-02": s402Pass

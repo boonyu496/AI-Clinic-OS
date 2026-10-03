@@ -69,12 +69,12 @@
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0302.json",
-    "integrity_sha256": "f9d1196aaeabcc0a22125cffe79189b7f38c548f05215e3dc190bfed0ee69a17",
+    "integrity_sha256": "2947e1999c7aa2002d2cb30e899c1d3eb4aeb74f282cca62db4707f4f1ba246f",
     "note": "antigravity@host consolidated baseline incorporating Dimension 4 live rehearsal PASS with F01-F05 repairs"
   },
   "validation_report_ref": {
-    "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030213.json",
-    "integrity_sha256": "0249a1b9dc24640aeb41e51b9543a76676395ff7f63d97c149c6322d692eb603"
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030216.json",
+    "integrity_sha256": "1042b863d221f84f21707064223bfc1d75a52454b929a3439a09f611c9d7c328"
   },
-  "integrity_sha256": "97120d7541b65a349eb2cd0fe2e67d7cecf6c9c8153807f051ceb2c71598b509"
+  "integrity_sha256": "f8940b8c514c6508e8747631185e59fff6c63953f51d635702bffb2a2151a4d3"
 }
