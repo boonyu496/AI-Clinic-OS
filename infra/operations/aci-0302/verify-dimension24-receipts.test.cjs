@@ -60,7 +60,7 @@ test("HTTP 200 and self-reported booleans cannot hide an unbalanced board", () =
   );
 });
 
-test("repaired dimension 2 receipt retains API PASS, formal sign blocked, and overall UNVERIFIED", () => {
+test("historical dimension 2 receipt retains narrow API PASS, but lacks line-bound sign proof", () => {
   const receipt = original("dimension2-safety-negative-20261003045947.json");
   const decision = reviewDimension2Receipt(receipt);
   assert.equal(decision.safety_evaluate_subresult, "PASS");
@@ -83,13 +83,18 @@ test("repaired dimension 2 receipt retains API PASS, formal sign blocked, and ov
   const scenarioCheck = reviewFormalSignBlockedScenario(
     receipt.formal_sign_blocked_scenario,
   );
-  assert.equal(scenarioCheck.pass, true);
-  assert.equal(scenarioCheck.reason, "HARD_BLOCKED_CONFIRMED");
+  assert.equal(scenarioCheck.pass, false);
+  assert.equal(scenarioCheck.reason, "DRAFT_READBACK_FAILED");
 });
 
 test("formal sign blocked requires UI sign button to be explicitly visible and disabled", () => {
   const receipt = original("dimension2-safety-negative-20261003045947.json");
-  const baseScenario = receipt.formal_sign_blocked_scenario;
+  const baseScenario = {
+    ...receipt.formal_sign_blocked_scenario,
+    saved_overdose_line_id:
+      receipt.formal_sign_blocked_scenario.dose_out_of_range_finding.lineIds[0],
+    draft_readback_status: 200,
+  };
 
   // Case 1: Missing button (visible: false)
   const missingBtn = { ...baseScenario, ui_sign_button_visible: false };
@@ -120,7 +125,12 @@ test("formal sign blocked requires UI sign button to be explicitly visible and d
 
 test("formal sign blocked fails if any causal chain precondition is missing or unverified", () => {
   const receipt = original("dimension2-safety-negative-20261003045947.json");
-  const base = receipt.formal_sign_blocked_scenario;
+  const base = {
+    ...receipt.formal_sign_blocked_scenario,
+    saved_overdose_line_id:
+      receipt.formal_sign_blocked_scenario.dose_out_of_range_finding.lineIds[0],
+    draft_readback_status: 200,
+  };
 
   // Precondition 1: Safety facts not confirmed
   assert.deepEqual(
@@ -153,12 +163,21 @@ test("formal sign blocked fails if any causal chain precondition is missing or u
   assert.deepEqual(
     reviewFormalSignBlockedScenario({
       ...base,
+      saved_overdose_line_id: "different-line",
+    }),
+    { pass: false, reason: "DOSE_FINDING_LINE_NOT_BOUND" },
+  );
+
+  // Precondition 5: Evaluation status not OK
+  assert.deepEqual(
+    reviewFormalSignBlockedScenario({
+      ...base,
       evaluation_status_ok: false,
     }),
     { pass: false, reason: "EVALUATION_STATUS_NOT_OK" },
   );
 
-  // Precondition 5: DOSE_OUT_OF_RANGE finding missing
+  // Precondition 6: DOSE_OUT_OF_RANGE finding missing
   assert.deepEqual(
     reviewFormalSignBlockedScenario({
       ...base,
@@ -167,7 +186,7 @@ test("formal sign blocked fails if any causal chain precondition is missing or u
     { pass: false, reason: "DOSE_OUT_OF_RANGE_FINDING_MISSING" },
   );
 
-  // Precondition 6: Sign API not returning 409
+  // Precondition 7: Sign API not returning 409
   assert.deepEqual(
     reviewFormalSignBlockedScenario({
       ...base,
@@ -177,7 +196,7 @@ test("formal sign blocked fails if any causal chain precondition is missing or u
     { pass: false, reason: "SIGN_API_NOT_BLOCKED_WITH_409" },
   );
 
-  // Precondition 7: Draft status not preserved
+  // Precondition 8: Draft status not preserved
   assert.deepEqual(
     reviewFormalSignBlockedScenario({
       ...base,
