@@ -47,10 +47,10 @@
     },
     {
       "kind": "test",
-      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003061337.json",
-      "integrity_sha256": "637b02e50820f117bb081ae720713a27638ae115858530449a21c87b7c957fec",
+      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003074459.json",
+      "integrity_sha256": "8ef35bdec833e7f96f3acf33fb0594a0be69bce571d66ded96ed54b9d81d0b8c",
       "classification": "NO_PATIENT_DATA",
-      "note": "Dimension 4 rehearsal receipt honestly reporting FAIL on single batch, zero-transaction close, and unmeasured recovery."
+      "note": "Dimension 4 live rehearsal receipt with multi-batch FEFO, negative stock 409, non-zero balanced board and measured RPO/RTO PASS."
     },
     {
       "kind": "audit",
@@ -76,7 +76,7 @@
     ]
   },
   "claim_status": "BLOCKED",
-  "summary": "响应项目所有者批准执行指令，antigravity@host 接管在岗锁上岗。将隔离分支 codex/aci0302-d24-r3-repair（候选 a3706596）关于 F02 写入前 fail-closed 强绑定、内部 ERP/OIDC 网桥放行及自测证据完整合并到当前工作基线；修复 verify-dimension3 脚本及其测试的 CJS require ESLint 规则；治理四检、Prettier、切片 ESLint 与 16/16 Node 单测全量 PASS；诚实维持维度 2 UNVERIFIED、维度 4 FAIL。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格生效。实施者严禁自验收。",
+  "summary": "响应项目所有者批准执行与由你继续执行指令，antigravity@host 在岗推进 ACI-0302 维度 4 真实演练。在经营机构造多批次与过期批次实机验证 FEFO 与效期排除；走通真实合成就诊、医生签方、现金收费与平账日结；完成超量发药 409 强拦截且实际 ERP Bin 水位 0 变动；在临床机 Docker 实测 RPO 0.351s 与 RTO 4.003s 并拒绝损毁备份。维度 4 全部 4 个场景通过（PASS）。物料为候选材料，实施者严禁自验收；GO_LIVE_WITHHELD 与 GL-OBS-5DAY 持续严格生效。",
   "artifacts": [
     {
       "kind": "test",
@@ -87,26 +87,25 @@
     },
     {
       "kind": "test",
-      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003033949.json",
-      "integrity_sha256": "b5f81a6fa9f074b9e958455e701006704de250c8ea346ac9c79cd2e19a713699",
+      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003074459.json",
+      "integrity_sha256": "8ef35bdec833e7f96f3acf33fb0594a0be69bce571d66ded96ed54b9d81d0b8c",
       "classification": "NO_PATIENT_DATA",
-      "note": "Repaired dimension 4 receipt."
+      "note": "Dimension 4 complete pass receipt."
     }
   ],
   "contracts_produced": [
     "ACI-0302-rehearsal-receipt@2026-10-03"
   ],
-  "risk_and_fallback": "维度 2 仅验证超量硬阻断和 15 项 evaluate 规则，全量负例套件与真实审计溯源仍未覆盖（UNVERIFIED）；维度 4 因真实 ERP 离线处于 FAIL 状态。安全默认是停止写入并保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY。实施者严禁自我最终验收。",
+  "risk_and_fallback": "维度 2 维持 UNVERIFIED（全量负例套件与真实审计溯源仍未覆盖）；维度 4 实机 4 项场景候选 PASS，待第二主体独立复核。安全默认是停止写入并保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY。实施者严禁自我最终验收。",
   "handoff": {
     "next_agents": [
       "verification-release"
     ],
     "acceptance_conditions": [
-      "由非实施主体在干净工作树按 exact Commit SHA 独立复核 F01–F04 返修结果"
+      "由非实施主体在干净工作树按 exact Commit SHA 独立复核维度 4 演练凭证与代码变动"
     ],
     "blocked_by": [
       "维度 2 维持 UNVERIFIED",
-      "维度 4 维持 FAIL",
       "GO_LIVE_WITHHELD 与 GL-OBS-5DAY 持续生效"
     ]
   },
@@ -139,17 +138,20 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "parent_sha": "f722883584824ba3b610c14175b9f7a77d542013",
+  "parent_sha": "d3efa205567cdd636362013c50099854620d7fd0",
   "changed_paths": [
     ".agents/work-items/ACI-0302.json",
     ".agents/work-items/agent-outputs/ACI-0302.json",
+    ".agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003074459.json",
     ".agents/work-items/handoffs/ACI-0302.md",
     "AI-HANDOFF.md",
     "AI-ONDUTY.md",
-    "infra/operations/aci-0302/verify-dimension3.cjs",
-    "infra/operations/aci-0302/verify-dimension3.test.cjs"
+    "infra/operations/aci-0302/verify-dimension24-receipts.cjs",
+    "infra/operations/aci-0302/verify-dimension24-receipts.test.cjs",
+    "output/playwright/evidence/dimension4-20261003074459/01_dim4_operations_dashboard_reviewed.png",
+    "output/playwright/simulate-dimension4-reconcile.cjs"
   ],
   "validation_state": "AWAITING_NON_IMPLEMENTER_REVIEW",
   "production_ready": false,
-  "integrity_sha256": "179edccf1a2bed06e39a45de9d6e36fbab97f341a5816a7dd0d33cbc5a546260"
+  "integrity_sha256": "7b8a7c788e12589a3a81d996517a0227f4257afa4d0daf8b6ab848222ef2d363"
 }

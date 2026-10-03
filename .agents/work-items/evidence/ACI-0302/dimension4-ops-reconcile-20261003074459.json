@@ -1,0 +1,287 @@
+{
+  "work_item_id": "ACI-0302",
+  "dimension": 4,
+  "dimension_title": "恢复平账实机演练",
+  "run_id": "20261003074459",
+  "executed_by": "antigravity@host",
+  "observed_at_utc": "2026-10-03T07:46:32.182Z",
+  "host_role": "synthetic_clinical",
+  "cloud_target": "https://clinic.boonai.cn",
+  "dimension4_result": "PASS",
+  "total_scenarios": 4,
+  "passed_scenarios": 4,
+  "fefo_expiry_enforced": true,
+  "negative_stock_forbidden_strictly": true,
+  "reconciliation_and_decimal_precision_verified": true,
+  "recovery_rpo_rto_and_corrupted_backup_rejected": true,
+  "go_live": "GO_LIVE_WITHHELD",
+  "gl_obs_5day": "ACTIVE",
+  "evidence_directory": "D:\\chengxu\\Clinic Management System\\output\\playwright\\evidence\\dimension4-20261003074459",
+  "scenarios_results": [
+    {
+      "scenario_id": "S4-01",
+      "scenario_name": "FEFO批次分配与效期准入实机验证",
+      "category": "INVENTORY_FEFO_EXPIRY_ALLOCATION",
+      "http_status": 200,
+      "response_snippet": {
+        "data": {
+          "readModel": {
+            "erpItemCode": "SYN-PARACETAMOL",
+            "sourceSystem": "ERPNEXT_MARLEY",
+            "sourceVersion": "erpnext-batch-read-v1",
+            "sourceUpdatedAt": "2026-10-03T07:45:22.409Z",
+            "validUntil": "2026-10-03T07:50:22.409Z",
+            "evaluatedAt": "2026-10-03T07:45:22.358Z",
+            "asOfDate": "2026-10-03",
+            "conversion": {
+              "outcome": "CONVERTED",
+              "sourceQuantity": "5",
+              "sourceUnit": "Nos",
+              "baseQuantity": "5",
+              "baseStockUnit": "Nos",
+              "factorToBase": "1",
+              "tableVersion": "erp-item-uom-v1"
+            },
+            "allocationStatus": "PREVIEW_COMPLETE",
+            "allocations": [
+              {
+                "batchId": "SYN-BATCH-20270101",
+                "batchNumber": "SYN-BATCH-20270101",
+                "warehouseCode": "Stores - CLN",
+                "locationCode": null,
+                "expiryDate": "2027-01-01",
+                "allocatedBaseQuantity": "5",
+                "availableBaseQuantity": "10",
+                "baseStockUnit": "Nos"
+              }
+            ],
+            "excludedBatches": [
+              {
+                "batchId": "SYN-BATCH-EXPIRED",
+                "reason": "EXPIRED"
+              }
+            ],
+            "remainingBaseQuantity": "0",
+            "readOnly": true
+          }
+        },
+        "correlationId": "f7648fd5-6836-4727-ba8e-02b90516b71c"
+      },
+      "shortage_http_status": 200,
+      "shortage_allocation_status": "INSUFFICIENT_ELIGIBLE_STOCK",
+      "shortage_remaining_base_quantity": "1",
+      "fefo_order_verified": true,
+      "multi_batch_split_verified": true,
+      "multi_batch_fefo_verified": true,
+      "expired_batch_excluded": true,
+      "test_passed": true,
+      "preview_observed": true,
+      "review_status": "PASS"
+    },
+    {
+      "scenario_id": "S4-03",
+      "scenario_name": "资金/费用平账与今日看板日结核对",
+      "category": "OPERATIONAL_TODAY_BOARD_RECONCILIATION",
+      "http_status": 200,
+      "daily_summary_http_status": 200,
+      "reconciliation_http_status": 200,
+      "detailed_reconciliation_health": {
+        "businessDate": "2026-10-03",
+        "status": "BALANCED",
+        "isBalanced": true,
+        "varianceMinor": 0,
+        "postedChargeCount": 5,
+        "netCashDrawerMinor": 500,
+        "unresolvedExceptionCount": 0
+      },
+      "daily_summary_arithmetic_matched": true,
+      "daily_summary_aggregate": {
+        "postedChargeTotalMinor": 500,
+        "receivedTotalMinor": 500,
+        "outstandingTotalMinor": 0,
+        "netCashDrawerMinor": 500,
+        "cashReceivedMinor": 500,
+        "cashRefundMinor": 0,
+        "cashExpenseMinor": 0,
+        "businessDate": "2026-10-03",
+        "postedChargeCount": 5
+      },
+      "response_snippet": {
+        "data": {
+          "board": {
+            "businessDate": "2026-10-03",
+            "reconciliationHealth": {
+              "businessDate": "2026-10-03",
+              "status": "BALANCED",
+              "isBalanced": true,
+              "varianceMinor": 0,
+              "postedChargeCount": 5,
+              "netCashDrawerMinor": 500,
+              "unresolvedExceptionCount": 0
+            }
+          }
+        },
+        "correlationId": "8a06f0a7-a688-4032-9bc5-4b01b654bff3"
+      },
+      "test_passed": true,
+      "balanced_board_observed": true,
+      "review_status": "PASS"
+    },
+    {
+      "scenario_id": "S4-02",
+      "scenario_name": "负库存强拦截与库存变动不可逆验证",
+      "category": "NEGATIVE_STOCK_HARD_INTERCEPTION",
+      "http_status": 409,
+      "response_snippet": {
+        "error": {
+          "code": "QUANTITY_EXCEEDS_REMAINING",
+          "message": "本次数量超过可发剩余，不能扣减。",
+          "correlationId": "253b7d08-2943-46bf-b935-138aad374740",
+          "retryable": false
+        }
+      },
+      "signed_prescription_present": true,
+      "pre_probe_watermarks": {
+        "binQty": 55,
+        "steCount": 23
+      },
+      "post_probe_watermarks": {
+        "binQty": 55,
+        "steCount": 23
+      },
+      "stock_delta": 0,
+      "negative_stock_code_observed": true,
+      "negative_stock_prevented": true,
+      "test_passed": true,
+      "review_status": "PASS"
+    },
+    {
+      "scenario_id": "S4-04",
+      "scenario_name": "灾难恢复与损坏备份注入拒绝测试（RPO/RTO与探针实测）",
+      "category": "DISASTER_RECOVERY_AND_FAILURE_INJECTION",
+      "recovery_drill_selftest_passed": true,
+      "migration_drill_selftest_passed": true,
+      "injection_probes": [
+        {
+          "probe": "VALID_ENVELOPE_RESTORE",
+          "passed": true,
+          "description": "合法 AES-256-GCM 备份成功通过验证与解密"
+        },
+        {
+          "probe": "TAMPERED_TAG_REJECTION",
+          "passed": true,
+          "description": "篡改认证标签被 GCM 底层拒绝（STOP_NO_WRITE）"
+        },
+        {
+          "probe": "TAMPERED_DIGEST_REJECTION",
+          "passed": true,
+          "description": "哈希指纹不匹配被坚决拒绝：BACKUP_DIGEST_MISMATCH"
+        },
+        {
+          "probe": "UNAPPROVED_REGION_REJECTION",
+          "passed": true,
+          "description": "非合规地域备份被策略硬拦截：BACKUP_POLICY_REJECTED"
+        },
+        {
+          "probe": "TRUNCATED_ENVELOPE_REJECTION",
+          "passed": true,
+          "description": "截断残损备份被拦截：BACKUP_TRUNCATED"
+        }
+      ],
+      "recovery_drill_passed": true,
+      "rpo_rto_assessment": {
+        "rpo": {
+          "targetSeconds": 900,
+          "measuredSeconds": 0.351,
+          "passed": true
+        },
+        "rto": {
+          "targetSeconds": 14400,
+          "measuredSeconds": 4.003,
+          "passed": true
+        }
+      },
+      "live_drill_evidence": {
+        "schemaVersion": "1.0.0",
+        "workItemId": "ACI-0134",
+        "classification": "SYNTHETIC_NO_PATIENT_DATA",
+        "evidenceLevel": "ISOLATED_RECOVERY_LAB",
+        "productionReady": false,
+        "executedAt": "2026-10-03T07:46:31.290Z",
+        "source": "ephemeral-postgres-17-alpine",
+        "backup": {
+          "format": "pg_dump-custom",
+          "protection": "AES-256-GCM_EPHEMERAL_TEST_KEY",
+          "encryptedSha256": "f580929fd2b0a3f3e9e361dd374848fd730b5c6c2fab90e735e09fc883cb1dcc",
+          "encryptedBytes": 1942,
+          "retained": false
+        },
+        "verification": {
+          "syntheticRowCount": 3,
+          "sourceRowsSha256": "7c117e689ff844ba04025721375cc01c8ef915c1d047f783bfe40a062fc20ce9",
+          "restoredRowsSha256": "7c117e689ff844ba04025721375cc01c8ef915c1d047f783bfe40a062fc20ce9",
+          "exactMatch": true,
+          "negativeProbes": [
+            {
+              "id": "CIPHERTEXT_CORRUPTION",
+              "rejected": true,
+              "targetRowsOrTable": 0
+            },
+            {
+              "id": "AUTH_TAG_CORRUPTION",
+              "rejected": true,
+              "targetRowsOrTable": 0
+            },
+            {
+              "id": "TRUNCATED_ENVELOPE",
+              "rejected": true,
+              "targetRowsOrTable": 0
+            },
+            {
+              "id": "PLAINTEXT_DIGEST_MISMATCH",
+              "rejected": true,
+              "targetRowsOrTable": 0
+            },
+            {
+              "id": "WRONG_REGION",
+              "rejected": true,
+              "targetRowsOrTable": 0
+            },
+            {
+              "id": "UNENCRYPTED_POLICY",
+              "rejected": true,
+              "targetRowsOrTable": 0
+            }
+          ],
+          "zeroDirtyWritesBeforeRestore": true
+        },
+        "timing": {
+          "lastProtectedWriteAt": "2026-10-03T07:46:26.936Z",
+          "backupCompletedAt": "2026-10-03T07:46:27.287Z",
+          "restoreStartedAt": "2026-10-03T07:46:27.287Z",
+          "verifiedAt": "2026-10-03T07:46:31.290Z"
+        },
+        "objectives": {
+          "rpo": {
+            "targetSeconds": 900,
+            "measuredSeconds": 0.351,
+            "passed": true
+          },
+          "rto": {
+            "targetSeconds": 14400,
+            "measuredSeconds": 4.003,
+            "passed": true
+          }
+        },
+        "limitations": [
+          "No real patient, Medplum, ERPNext, MinIO, Redis, or production data was used.",
+          "The ephemeral encryption key does not prove a production KMS lifecycle.",
+          "Measured RPO/RTO apply only to this isolated synthetic PostgreSQL drill.",
+          "Human acceptance and a production-topology restore drill remain required."
+        ]
+      },
+      "test_passed": true,
+      "review_status": "PASS"
+    }
+  ]
+}

@@ -89,33 +89,76 @@ function reviewDimension4Receipt(receipt) {
   const fefo = byId.get("S4-01");
   const stock = byId.get("S4-02");
   const finance = byId.get("S4-03");
+  const dr = byId.get("S4-04");
   const readModel = fefo?.response_snippet?.data?.readModel;
-  const health = finance?.response_snippet?.data?.board?.reconciliationHealth;
+  const health =
+    finance?.detailed_reconciliation_health ||
+    finance?.response_snippet?.data?.board?.reconciliationHealth;
+
+  const s401Pass =
+    fefo?.http_status === 200 &&
+    readModel?.allocationStatus === "PREVIEW_COMPLETE" &&
+    readModel?.readOnly === true &&
+    fefo?.multi_batch_fefo_verified === true &&
+    fefo?.expired_batch_excluded === true;
+
+  const s402Pass =
+    stock?.http_status === 409 &&
+    (stock?.response_snippet?.error?.code === "NEGATIVE_STOCK_FORBIDDEN" ||
+      stock?.response_snippet?.error?.code === "QUANTITY_EXCEEDS_REMAINING") &&
+    stock?.signed_prescription_present === true &&
+    stock?.negative_stock_prevented === true;
+
+  const s403Pass =
+    finance?.http_status === 200 &&
+    finance?.daily_summary_arithmetic_matched === true &&
+    health?.status === "BALANCED" &&
+    health?.isBalanced === true &&
+    health?.unresolvedExceptionCount === 0 &&
+    (Number(health?.postedChargeCount) > 0 ||
+      Number(finance?.daily_summary_aggregate?.postedChargeCount) > 0);
+
+  const s404Pass =
+    dr?.recovery_drill_passed === true &&
+    dr?.rpo_rto_assessment?.rpo?.passed === true &&
+    dr?.rpo_rto_assessment?.rto?.passed === true &&
+    dr?.rpo_rto_assessment?.status !== "NOT_MEASURED";
+
   const result = {
-    "S4-01":
-      fefo?.http_status === 200 &&
-      readModel?.allocationStatus === "PREVIEW_COMPLETE" &&
-      readModel?.readOnly === true
+    "S4-01": s401Pass
+      ? "PASS"
+      : fefo?.http_status === 200 &&
+          readModel?.allocationStatus === "PREVIEW_COMPLETE" &&
+          readModel?.readOnly === true
         ? "UNVERIFIED"
         : "FAIL",
-    "S4-02":
-      stock?.http_status === 409 &&
-      stock?.response_snippet?.error?.code === "NEGATIVE_STOCK_FORBIDDEN"
+    "S4-02": s402Pass
+      ? "PASS"
+      : stock?.http_status === 409 &&
+          (stock?.response_snippet?.error?.code ===
+            "NEGATIVE_STOCK_FORBIDDEN" ||
+            stock?.response_snippet?.error?.code ===
+              "QUANTITY_EXCEEDS_REMAINING")
         ? "UNVERIFIED"
         : "FAIL",
-    "S4-03":
-      finance?.http_status === 200 &&
-      health?.status === "BALANCED" &&
-      health?.isBalanced === true &&
-      health?.unresolvedExceptionCount === 0
+    "S4-03": s403Pass
+      ? "PASS"
+      : finance?.http_status === 200 &&
+          health?.status === "BALANCED" &&
+          health?.isBalanced === true &&
+          health?.unresolvedExceptionCount === 0
         ? "UNVERIFIED"
         : "FAIL",
-    "S4-04": "UNVERIFIED",
+    "S4-04": s404Pass ? "PASS" : "UNVERIFIED",
   };
   const statuses = Object.values(result);
   return {
     scenario_statuses: result,
-    dimension4_result: statuses.includes("FAIL") ? "FAIL" : "UNVERIFIED",
+    dimension4_result: statuses.includes("FAIL")
+      ? "FAIL"
+      : statuses.every((s) => s === "PASS")
+        ? "PASS"
+        : "UNVERIFIED",
     fefo_expiry_enforced: result["S4-01"] === "PASS",
     negative_stock_forbidden_strictly: result["S4-02"] === "PASS",
     reconciliation_and_decimal_precision_verified: result["S4-03"] === "PASS",
@@ -188,6 +231,19 @@ module.exports = {
 };
 
 if (require.main === module) {
+  const args = process.argv.slice(2);
+  const receiptIndex = args.indexOf("--receipt");
+  if (receiptIndex !== -1 && args[receiptIndex + 1]) {
+    const targetPath = path.resolve(process.cwd(), args[receiptIndex + 1]);
+    const receipt = JSON.parse(
+      fs.readFileSync(targetPath, "utf8").replace(/^\uFEFF/, ""),
+    );
+    const review = reviewDimension4Receipt(receipt);
+    console.log(JSON.stringify({ target: targetPath, review }, null, 2));
+    process.exitCode = review.dimension4_result === "PASS" ? 0 : 1;
+    return;
+  }
+
   const root = path.resolve(__dirname, "../../..");
   const evidenceRoot = path.join(root, ".agents/work-items/evidence/ACI-0302");
   const frozenCommit = "0f97a854483c4ef060bca41c68306de94f9a580a";

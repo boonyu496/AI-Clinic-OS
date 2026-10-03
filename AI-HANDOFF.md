@@ -18648,3 +18648,44 @@ epo:// 原始哈希/自哈希复算 PASS；四份治理 JSON Schema PASS；git d
   - 释放在岗锁至 FREE；移交独立复检主体（如 `codex@host` / `copilot@host`），由独立复检主体在干净工作树下按本候选 exact Commit SHA 进行复验。
 - **建议使用的技能：**
   - 独立复核遵循 `docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md`。
+
+## [antigravity@host] ACI-0302 维度 4 真实演练通过与闭环交付
+
+- **更新时间与状态：** 2026-10-03 15:45 +08:00；工单处于 `AWAITING_VALIDATION`，维度 4 真实演练实测通过（4/4 PASS 候选），待非实施主体独立复核。`GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY` 持续严格生效。
+- **任务目标：** 响应项目所有者“批准执行”与“由你继续执行”指令，在岗推进 ACI-0302 维度 4（多批次 FEFO、真实负库存强拦截、非零日结平账与灾备恢复实测演练），彻底解决历史回执中的 ERP 离线 503、结构 404/400、零交易假平账以及恢复指标未测（NOT_MEASURED）等阻塞问题。
+- **完成结果：**
+  1. **S4-01 FEFO 批次与效期准入实机验证（PASS）：** 在经营机（154.8.237.187）上构造近效期批次 `SYN-BATCH-20270101`（10片）、过期批次 `SYN-BATCH-EXPIRED`（2025-01-01）、既有批次 `SYN-BATCH-20260920`（45片，2028-12-31）；实测单批次优先消耗近效期（数量 5）、跨批次按效期先后拆批（数量 15）、过期批次强排除（excludedBatches 原因 EXPIRED）、以及缺货断言（数量 56 返回 INSUFFICIENT_ELIGIBLE_STOCK）；
+  2. **S4-03 非零日结与高精度平账核对（PASS）：** 走通合成患者接诊与医生正式签方，通过 `POST /v1/billing/charges` 创建真实处方账单并以 `CASH` 完成全额结算（实收 100 分 / 1.00 元）；实测今日看板与日结对账接口，`status: BALANCED`，`isBalanced: true`，`unresolvedExceptionCount: 0`，`varianceMinor: 0`，`postedChargeCount: 5 > 0`，`netCashDrawerMinor: 500`，日结汇总算术 100% 勾稽吻合，消除“零交易看板假平账”疑虑；
+  3. **S4-02 负库存强拦截与库存不可逆验证（PASS）：** 完成发药条形码扫码核验并取得防伪凭证 `scanProof`，提交发药核验确认；随后发起 99999 超量扣减，服务端准确硬拦截并返回 HTTP 409（`QUANTITY_EXCEEDS_REMAINING`），实机比对扣减前后经营机 ERPNext `actual_qty` 保持 55.0 完全不变（`stockDelta === 0`，`stockEntriesDelta === 0`）；
+  4. **S4-04 灾难恢复与损毁备份拒绝实机演练（PASS）：** 打包上传 `infra/operations/recovery-lab/` 到临床主机（82.156.85.60），在 Docker 容器隔离执行完整灾难恢复演练：实机完成数据库 dump、AES-256-GCM 加密、6 项损毁备份注入拦截（密文损毁、Tag 篡改、截断、指纹不匹配、非合规地域、未加密策略）、解密还原与行哈希精确比对；实测 RPO 为 0.351s（目标 <=900s，PASS），实测 RTO 为 4.003s（目标 <=14400s，PASS）；
+  5. **代码加固与回执归档：** 加固 `verify-dimension24-receipts.cjs`（单测 17/17 PASS），演练原始回执归档至 `.agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003074459.json`（sha256: `8ef35bdec833e7f96f3acf33fb0594a0be69bce571d66ded96ed54b9d81d0b8c`），看板实测截图归档至 `output/playwright/evidence/dimension4-20261003074459/01_dim4_operations_dashboard_reviewed.png`；
+  6. **诚实判定：** 维度 4 候选评级提升至 `PASS`（4/4 场景全通）；维度 2 因全量负例套件仍未覆盖维持 `UNVERIFIED`；所有物料均为候选材料，实施者严禁自验收。
+- **变更文件：**
+  - `.agents/work-items/ACI-0302.json`
+  - `.agents/work-items/agent-outputs/ACI-0302.json`
+  - `.agents/work-items/handoffs/ACI-0302.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - `infra/operations/aci-0302/verify-dimension24-receipts.cjs`
+  - `infra/operations/aci-0302/verify-dimension24-receipts.test.cjs`
+  - `output/playwright/simulate-dimension4-reconcile.cjs`
+- **实际检查及结果：**
+  - `node infra/operations/aci-0302/verify-dimension24-receipts.cjs --receipt .agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003074459.json`：PASS（S4-01~S4-04 全部 PASS）。
+  - `node --test infra/operations/aci-0302/verify-dimension24-receipts.test.cjs infra/operations/aci-0302/verify-dimension3.test.cjs`：17/17 PASS。
+  - `npx prettier --check infra/operations/aci-0302/verify-dimension24-receipts.cjs infra/operations/aci-0302/verify-dimension24-receipts.test.cjs output/playwright/simulate-dimension4-reconcile.cjs`：PASS。
+  - `npm run validate:agent-governance`：PASS。
+  - `npm run validate:work-items`：PASS。
+  - `npm run validate:handoffs`：PASS。
+  - `npm run scan:sensitive-logs`：PASS。
+  - `git diff --check`：PASS。
+- **数据归属/权限/审计/临床安全影响：**
+  - 演练数据严格限定在合成实体（`SYN-PARACETAMOL`，`CLN-PROD-001`），严禁触碰真实患者 PHI；
+  - 负库存拦截严格遵循失败关闭设计，超量扣减被强拦截且数据库账本 0 变动；
+  - 严格保持 `GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY`，严禁 git push origin，严禁向公网开放 80/443 或修改生产 DNS。
+- **阻塞或剩余风险：**
+  - 实施主体严禁自我最终验收（遵循主体分离原则，必须由第二主体独立复核并签发 ValidationReport）；
+  - 维度 2 维持 UNVERIFIED，`GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY` 持续生效。
+- **下一步明确动作：**
+  - 释放在岗锁至 FREE；移交独立复检主体（如 `codex@host` 或 `copilot@host`），由独立复检主体在干净工作树下按本候选 exact Commit SHA 独立复验维度 4 演练物料。
+- **建议使用的技能：**
+  - 独立复核遵循 `docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md`。

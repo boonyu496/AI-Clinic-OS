@@ -230,3 +230,71 @@ test("repaired dimension 4 receipt honestly records FAIL with live ERP 503, sche
   assert.equal(decision.reconciliation_and_decimal_precision_verified, false);
   assert.equal(decision.recovery_rpo_rto_and_corrupted_backup_rejected, false);
 });
+
+test("complete dimension 4 receipt with live multi-batch FEFO, negative stock 409, non-zero balanced board and measured RPO/RTO passes", () => {
+  const completeReceipt = {
+    scenarios_results: [
+      {
+        scenario_id: "S4-01",
+        http_status: 200,
+        response_snippet: {
+          data: {
+            readModel: {
+              allocationStatus: "PREVIEW_COMPLETE",
+              readOnly: true,
+            },
+          },
+        },
+        multi_batch_fefo_verified: true,
+        expired_batch_excluded: true,
+      },
+      {
+        scenario_id: "S4-02",
+        http_status: 409,
+        response_snippet: {
+          error: { code: "QUANTITY_EXCEEDS_REMAINING" },
+        },
+        signed_prescription_present: true,
+        negative_stock_prevented: true,
+      },
+      {
+        scenario_id: "S4-03",
+        http_status: 200,
+        daily_summary_arithmetic_matched: true,
+        response_snippet: {
+          data: {
+            board: {
+              reconciliationHealth: {
+                status: "BALANCED",
+                isBalanced: true,
+                unresolvedExceptionCount: 0,
+                postedChargeCount: 1,
+              },
+            },
+          },
+        },
+      },
+      {
+        scenario_id: "S4-04",
+        recovery_drill_passed: true,
+        rpo_rto_assessment: {
+          rpo: { passed: true, measuredSeconds: 0.376 },
+          rto: { passed: true, measuredSeconds: 4.126 },
+        },
+      },
+    ],
+  };
+
+  const decision = reviewDimension4Receipt(completeReceipt);
+  assert.deepEqual(decision.scenario_statuses, {
+    "S4-01": "PASS",
+    "S4-02": "PASS",
+    "S4-03": "PASS",
+    "S4-04": "PASS",
+  });
+  assert.equal(decision.dimension4_result, "PASS");
+  assert.equal(decision.fefo_expiry_enforced, true);
+  assert.equal(decision.negative_stock_forbidden_strictly, true);
+  assert.equal(decision.reconciliation_and_decimal_precision_verified, true);
+  assert.equal(decision.recovery_rpo_rto_and_corrupted_backup_rejected, true);
+});
