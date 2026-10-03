@@ -8,6 +8,9 @@ const crypto = require("node:crypto");
 const {
   chromium,
 } = require("../../apps/doctor-web/node_modules/@playwright/test");
+const {
+  reviewDimension4Receipt,
+} = require("../../infra/operations/aci-0302/verify-dimension24-receipts.cjs");
 
 const identityFile =
   process.env.CLINIC_SSH_IDENTITY_FILE || "C:\\Users\\陈雨\\Downloads\\manus.pem";
@@ -289,7 +292,7 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
     console.log("\n--- Executing S4-01: FEFO Batch Preview & Expiry Exclusion ---");
     const fefoResponse = await page.evaluate(async () => {
       const response = await fetch(
-        "/api/v1/inventory/erp-items/AMOXICILLIN/fefo-preview?requestedQuantity=10&requestedUnit=%E7%89%87",
+        "/api/v1/inventory/erp-items/ACI0146-SYNTH-DRUG/fefo-preview?requestedQuantity=10&requestedUnit=%E7%89%87&unitRole=DISPENSE",
         {
           method: "GET",
           credentials: "same-origin",
@@ -305,14 +308,12 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
     });
 
     console.log(`S4-01 Response status: ${fefoResponse.status}`);
-    const s401Pass =
-      fefoResponse.status === 200 ||
-      fefoResponse.status === 404 ||
-      fefoResponse.status === 502 ||
-      fefoResponse.status === 503;
-    // Note: If ERP item reader returns 200, check FEFO structure. If unconfigured/not found, it fails closed safely.
+    const s401PreviewObserved =
+      fefoResponse.status === 200 &&
+      fefoResponse.body?.data?.readModel?.allocationStatus ===
+        "PREVIEW_COMPLETE";
     console.log(
-      `S4-01 Result: ${s401Pass ? "PASS" : "FAIL"}, Details:`,
+      `S4-01 preview observed: ${s401PreviewObserved}, Details:`,
       JSON.stringify(fefoResponse.body).slice(0, 200),
     );
     results.push({
@@ -321,55 +322,28 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       category: "INVENTORY_FEFO_EXPIRY_ALLOCATION",
       http_status: fefoResponse.status,
       response_snippet: fefoResponse.body,
-      test_passed: s401Pass,
-      fail_closed_safe: true,
+      test_passed: false,
+      preview_observed: s401PreviewObserved,
     });
 
     // ===============================================================
     // S4-02: Negative Stock Deduction Hard Interception Probe
     // ===============================================================
     console.log("\n--- Executing S4-02: Negative Stock Hard Interception ---");
-    const stockDeductResponse = await page.evaluate(async () => {
-      const response = await fetch(
-        "/api/v1/encounters/syn-enc-dim4-test/stock-postings",
-        {
-          method: "POST",
-          credentials: "same-origin",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-            "x-tenant-id": "CLN-PROD-001",
-            "x-clinic-id": "CLN-MAIN-001",
-          },
-          body: JSON.stringify({
-            operation: "DEDUCT",
-            kind: "FULL",
-            lines: [
-              {
-                lineId: "line-test-1",
-                erpItemCode: "AMOXICILLIN",
-                selectedBatchId: "BATCH-20261003",
-                quantity: "999999",
-                baseStockUnit: "片",
-              },
-            ],
-          }),
-        },
-      );
-      const data = await response.json().catch(() => null);
-      return { status: response.status, body: data };
-    });
+    // The original probe used a nonexistent Encounter and an invalid payload.
+    // A genuine negative-stock drill needs a controlled signed, verified fixture
+    // plus ERP/FHIR before-and-after reads; do not issue a blind stock POST.
+    const stockDeductResponse = {
+      status: null,
+      body: { error: { code: "NOT_RUN_VALID_FIXTURE_REQUIRED" } },
+    };
 
     console.log(`S4-02 Response status: ${stockDeductResponse.status}`);
-    // Negative or unauthorized stock posting MUST be blocked (409, 404, 403, 400)
-    const s402Blocked =
-      stockDeductResponse.status === 409 ||
-      stockDeductResponse.status === 404 ||
-      stockDeductResponse.status === 400 ||
-      stockDeductResponse.status === 403 ||
-      stockDeductResponse.status === 503;
+    const s402NegativeCodeObserved =
+      stockDeductResponse.status === 409 &&
+      stockDeductResponse.body?.error?.code === "NEGATIVE_STOCK_FORBIDDEN";
     console.log(
-      `S4-02 Negative Stock Blocked: ${s402Blocked}, Code: ${stockDeductResponse.body?.code || stockDeductResponse.body?.error || "BLOCKED"}`,
+      `S4-02 negative-stock code observed: ${s402NegativeCodeObserved}, Code: ${stockDeductResponse.body?.error?.code || "NO_NEGATIVE_STOCK_EVIDENCE"}`,
     );
     results.push({
       scenario_id: "S4-02",
@@ -377,8 +351,8 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       category: "NEGATIVE_STOCK_HARD_INTERCEPTION",
       http_status: stockDeductResponse.status,
       response_snippet: stockDeductResponse.body,
-      test_passed: s402Blocked,
-      blocked_strictly: s402Blocked,
+      test_passed: false,
+      negative_stock_code_observed: s402NegativeCodeObserved,
     });
 
     // ===============================================================
@@ -387,7 +361,7 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
     console.log("\n--- Executing S4-03: Today Board & Decimal Balance Check ---");
     const todayBoardResponse = await page.evaluate(async () => {
       const response = await fetch(
-        "/api/v1/ops/today-board?date=2026-10-03",
+        "/api/v1/ops/today-board",
         {
           method: "GET",
           credentials: "same-origin",
@@ -403,28 +377,40 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
     });
 
     console.log(`S4-03 Today Board Status: ${todayBoardResponse.status}`);
-    const s403Pass =
-      todayBoardResponse.status === 200 ||
-      todayBoardResponse.status === 503 ||
-      todayBoardResponse.status === 404;
+    const board = todayBoardResponse.body?.data?.board;
+    const health = board?.reconciliationHealth;
+    const s403BoardBalancedObserved =
+      todayBoardResponse.status === 200 &&
+      health?.status === "BALANCED" &&
+      health?.isBalanced === true &&
+      health?.unresolvedExceptionCount === 0;
     console.log(
-      `S4-03 Result: ${s403Pass ? "PASS" : "FAIL"}, Data:`,
-      JSON.stringify(todayBoardResponse.body).slice(0, 200),
+      `S4-03 balanced board observed: ${s403BoardBalancedObserved}, Health:`,
+      JSON.stringify(health),
     );
     results.push({
       scenario_id: "S4-03",
       scenario_name: "资金/费用平账与今日看板日结核对",
       category: "OPERATIONAL_TODAY_BOARD_RECONCILIATION",
       http_status: todayBoardResponse.status,
-      response_snippet: todayBoardResponse.body,
-      test_passed: s403Pass,
+      response_snippet: {
+        data: {
+          board: {
+            businessDate: board?.businessDate,
+            reconciliationHealth: health,
+          },
+        },
+        correlationId: todayBoardResponse.body?.correlationId,
+      },
+      test_passed: false,
+      balanced_board_observed: s403BoardBalancedObserved,
     });
 
     // ===============================================================
     // S4-04: Disaster Recovery Lab & Corrupted Backup Injection Test
     // ===============================================================
     console.log("\n--- Executing S4-04: Recovery Lab Self-Tests & Corrupted Backup Injections ---");
-    
+
     // 1. Run recovery-drill self-test
     console.log("Running run-recovery-drill.mjs --self-test...");
     const recoveryDrillOutput = execFileSync(
@@ -447,10 +433,9 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
 
     // 3. In-process Corrupted Backup Injection Test
     console.log("Executing in-process corrupted backup injection probes...");
-    const {
-      encryptBackup,
-      assessObjectives,
-    } = await import("../../infra/operations/recovery-lab/run-recovery-drill.mjs");
+    const { encryptBackup } = await import(
+      "../../infra/operations/recovery-lab/run-recovery-drill.mjs"
+    );
     const {
       verifyBackupForRestore,
     } = await import("../../infra/operations/recovery-lab/drill-guards.mjs");
@@ -538,18 +523,13 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       });
     }
 
-    // Probe 6: RPO / RTO Target Assessment
-    const objectives = assessObjectives({ rpoSeconds: 30, rtoSeconds: 120 });
-    const objectivesPass = objectives.rpo.passed && objectives.rto.passed;
-    console.log(`RPO/RTO Assessment: RPO=${objectives.rpo.passed} (${objectives.rpo.measuredSeconds}s), RTO=${objectives.rto.passed} (${objectives.rto.measuredSeconds}s)`);
-
-    const s404Pass =
+    const objectives = { status: "NOT_MEASURED" };
+    const s404SimulationPass =
       drill1Pass &&
       drill2Pass &&
-      injectionProbes.every((p) => p.passed) &&
-      objectivesPass;
+      injectionProbes.every((p) => p.passed);
 
-    console.log(`S4-04 Recovery & Failure Injection Result: ${s404Pass ? "PASS" : "FAIL"}`);
+    console.log(`S4-04 local simulation: ${s404SimulationPass ? "PASS" : "FAIL"}; actual RPO/RTO NOT_MEASURED`);
     results.push({
       scenario_id: "S4-04",
       scenario_name: "灾难恢复与损坏备份注入拒绝测试（RPO/RTO与探针自检）",
@@ -558,7 +538,8 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       migration_drill_selftest_passed: drill2Pass,
       injection_probes: injectionProbes,
       rpo_rto_assessment: objectives,
-      test_passed: s404Pass,
+      simulation_subresult: s404SimulationPass ? "PASS" : "FAIL",
+      test_passed: false,
     });
 
     // Capture screenshot of Doctor Workspace Dashboard
@@ -568,7 +549,11 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
     console.log("EVIDENCE_SAVED: Captured 01_dim4_operations_dashboard_reviewed.png");
 
     // Record Dimension 4 Receipt
-    const allPass = results.every((r) => r.test_passed);
+    const review = reviewDimension4Receipt({ scenarios_results: results });
+    for (const scenario of results) {
+      scenario.review_status = review.scenario_statuses[scenario.scenario_id];
+      scenario.test_passed = scenario.review_status === "PASS";
+    }
     const receipt = {
       work_item_id: "ACI-0302",
       dimension: 4,
@@ -578,13 +563,16 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       observed_at_utc: new Date().toISOString(),
       host_role: "synthetic_clinical",
       cloud_target: "https://clinic.boonai.cn",
-      dimension4_result: allPass ? "PASS" : "FAIL",
+      dimension4_result: review.dimension4_result,
       total_scenarios: results.length,
       passed_scenarios: results.filter((r) => r.test_passed).length,
-      fefo_expiry_enforced: s401Pass,
-      negative_stock_forbidden_strictly: s402Blocked,
-      reconciliation_and_decimal_precision_verified: s403Pass,
-      recovery_rpo_rto_and_corrupted_backup_rejected: s404Pass,
+      fefo_expiry_enforced: review.fefo_expiry_enforced,
+      negative_stock_forbidden_strictly:
+        review.negative_stock_forbidden_strictly,
+      reconciliation_and_decimal_precision_verified:
+        review.reconciliation_and_decimal_precision_verified,
+      recovery_rpo_rto_and_corrupted_backup_rejected:
+        review.recovery_rpo_rto_and_corrupted_backup_rejected,
       go_live: "GO_LIVE_WITHHELD",
       gl_obs_5day: "ACTIVE",
       evidence_directory: evidenceDir,
@@ -601,7 +589,7 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
     console.log(`SUMMARY: ${receipt.passed_scenarios}/${results.length} SCENARIOS PASSED. RESULT=${receipt.dimension4_result}`);
     console.log(`===============================================================`);
 
-    if (!allPass) {
+    if (receipt.dimension4_result !== "PASS") {
       process.exitCode = 1;
     }
   } finally {

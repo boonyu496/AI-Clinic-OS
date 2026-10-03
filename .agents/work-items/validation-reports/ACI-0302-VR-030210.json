@@ -1,0 +1,111 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-030210",
+  "work_item_id": "ACI-0302",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "0f97a854483c4ef060bca41c68306de94f9a580a",
+  "original_submission": "UNCOMMITTED_BYTE_FROZEN_MATERIAL",
+  "commands": [
+    "git rev-parse HEAD and git status --porcelain in clean detached d31f4659 worktree",
+    "SHA-256 freeze of two scripts, two JSON receipts and three screenshots; compare Git blob bytes at reviewer snapshot 0f97a854",
+    "Read-only JSON field recomputation and script predicate inspection for S2-01..15 and S4-01..04",
+    "Visual inspection of dimension 2 facts panel and dimension 4 operations dashboard screenshots",
+    "git diff --check e5bad5ec..0f97a854 on original byte-frozen material",
+    "node infra/operations/aci-0302/verify-dimension24-receipts.cjs against seven frozen Git blobs (expected FAIL exit 1)"
+  ],
+  "results": [
+    {
+      "command": "S2 Safety Engine evaluate API outcomes and finding codes, 15/15 narrow subcases",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension24-original-byte-manifest.json",
+        "integrity_sha256": "edb8caec384cf220bc85c9f56a2531551f5c5a8d64b5b39e3b0c971742c52a6d"
+      }
+    },
+    {
+      "command": "S2 full fixed suite, formal sign hard block, audit and persisted-state evidence",
+      "status": "UNVERIFIED",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030210.md",
+        "integrity_sha256": "2d4a50900fe793fc0e47b52d4167b31fada8efcf081f4ef2c11cf9ec7f12ee6d"
+      }
+    },
+    {
+      "command": "S4 FEFO and negative-stock claims from HTTP 503 and schema HTTP 400",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030210.md",
+        "integrity_sha256": "2d4a50900fe793fc0e47b52d4167b31fada8efcf081f4ef2c11cf9ec7f12ee6d"
+      }
+    },
+    {
+      "command": "S4 reconciliation claim despite UNAVAILABLE/isBalanced=false/exception=1",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030210.md",
+        "integrity_sha256": "2d4a50900fe793fc0e47b52d4167b31fada8efcf081f4ef2c11cf9ec7f12ee6d"
+      }
+    },
+    {
+      "command": "S4 actual recovery RPO/RTO claim from local self-tests and literal 30/120",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030210.md",
+        "integrity_sha256": "2d4a50900fe793fc0e47b52d4167b31fada8efcf081f4ef2c11cf9ec7f12ee6d"
+      }
+    },
+    {
+      "command": "Implementer exact-SHA candidate and whitespace check",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030210.md",
+        "integrity_sha256": "2d4a50900fe793fc0e47b52d4167b31fada8efcf081f4ef2c11cf9ec7f12ee6d"
+      }
+    },
+    {
+      "command": "Original seven byte hashes and independent outcome recomputation",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension24-original-adjudication-20261003-codex.json",
+        "integrity_sha256": "50bcc8986d29b81a447e2b8e393e03c36c75349572703b9b49efbd14d9079b42"
+      }
+    }
+  ],
+  "coverage": [
+    "Independent byte-frozen incremental review of original dimension 2 and 4 scripts, receipts and screenshots.",
+    "Reviewer snapshot 0f97a854 preserves original bytes; it is not the implementer candidate.",
+    "No clinical or financial write operation was replayed."
+  ],
+  "unverified_items": [
+    "Implementer exact Candidate/Parent SHA and deployment image/source attestation were not supplied.",
+    "No independent new live host run; original write-capable scripts were not rerun.",
+    "No real ERP FEFO/stock before-after ledger, balanced financial original ledger or isolated restore run evidence.",
+    "Dimension 2 full fixed negative suite and formal action boundary remain unverified.",
+    "This is an incremental review; codex@host implemented another ACI-0302 slice and does not validate the accumulated candidate."
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0302-VR-030210.md",
+      "integrity_sha256": "2d4a50900fe793fc0e47b52d4167b31fada8efcf081f4ef2c11cf9ec7f12ee6d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension24-original-byte-manifest.json",
+      "integrity_sha256": "edb8caec384cf220bc85c9f56a2531551f5c5a8d64b5b39e3b0c971742c52a6d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension24-original-adjudication-20261003-codex.json",
+      "integrity_sha256": "50bcc8986d29b81a447e2b8e393e03c36c75349572703b9b49efbd14d9079b42"
+    }
+  ],
+  "integrity_sha256": "bc89416963561a8fce4e97961ae1060d378eec2db10ab413cbed7c1b0871935b"
+}

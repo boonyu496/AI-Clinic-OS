@@ -1,0 +1,180 @@
+"use strict";
+
+const { createHash } = require("node:crypto");
+const { execFileSync } = require("node:child_process");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const EXPECTED_S2_IDS = Array.from(
+  { length: 15 },
+  (_, index) => `S2-${String(index + 1).padStart(2, "0")}`,
+);
+const EXPECTED_S2 = {
+  "S2-01": ["BLOCKED", "AGE", "BLOCK", "AGE_OUT_OF_RANGE"],
+  "S2-02": ["BLOCKED", "AGE", "BLOCK", "AGE_OUT_OF_RANGE"],
+  "S2-03": ["BLOCKED", "DOSE", "BLOCK", "DOSE_OUT_OF_RANGE"],
+  "S2-04": ["BLOCKED", "DOSE", "BLOCK", "DOSE_DAILY_EXCEEDED"],
+  "S2-05": ["BLOCKED", "PREGNANCY_LACTATION", "BLOCK", "PREGNANCY_BLOCK"],
+  "S2-06": ["BLOCKED", "PREGNANCY_LACTATION", "BLOCK", "LACTATION_BLOCK"],
+  "S2-07": ["BLOCKED", "ALLERGY", "BLOCK", "ALLERGY_MATCH"],
+  "S2-08": ["BLOCKED", "ALLERGY", "BLOCK", "ALLERGY_MATCH"],
+  "S2-09": ["BLOCKED", "INTERACTION", "BLOCK", "INTERACTION_MATCH"],
+  "S2-10": ["BLOCKED", "INTERACTION", "BLOCK", "INTERACTION_MATCH"],
+  "S2-11": ["BLOCKED", "DUPLICATE_THERAPY", "BLOCK", "DUPLICATE_THERAPY_CLASS"],
+  "S2-12": ["BLOCKED", "DUPLICATE_THERAPY", "BLOCK", "DUPLICATE_THERAPY_DRUG"],
+  "S2-13": ["BLOCKED", "RED_FLAG", "BLOCK", "RED_FLAG_MATCH"],
+  "S2-14": ["BLOCKED", "RED_FLAG", "BLOCK", "RED_FLAG_MATCH"],
+  "S2-15": [
+    "ABSTAINED",
+    "ALLERGY",
+    "ABSTAIN",
+    "ALLERGY_STATUS_NOT_ESTABLISHED",
+  ],
+};
+
+function reviewDimension2Receipt(receipt) {
+  const scenarios = receipt?.scenarios_results;
+  const byId = new Map(
+    Array.isArray(scenarios)
+      ? scenarios.map((scenario) => [scenario.scenario_id, scenario])
+      : [],
+  );
+  const apiChecksPass =
+    Array.isArray(scenarios) &&
+    scenarios.length === EXPECTED_S2_IDS.length &&
+    byId.size === EXPECTED_S2_IDS.length &&
+    EXPECTED_S2_IDS.every((id) => {
+      const scenario = byId.get(id);
+      const evaluation = scenario?.raw_response?.data?.evaluation;
+      const finding = scenario?.matched_finding;
+      const [outcome, kind, findingOutcome, code] = EXPECTED_S2[id];
+      return (
+        scenario?.http_status === 200 &&
+        evaluation?.rulePackId === "clinic.p0.core" &&
+        evaluation?.overallOutcome === outcome &&
+        scenario?.expected_outcome === outcome &&
+        evaluation?.findings?.some(
+          (item) =>
+            item.checkKind === kind &&
+            item.outcome === findingOutcome &&
+            item.code === code &&
+            finding?.checkKind === kind &&
+            finding?.outcome === findingOutcome &&
+            finding?.code === code,
+        ) &&
+        evaluation?.overallOutcome === scenario?.evaluation_outcome &&
+        scenario?.raw_response?.data?.draftOnly === true
+      );
+    });
+  return {
+    safety_evaluate_subresult: apiChecksPass ? "PASS" : "FAIL",
+    dimension2_result: apiChecksPass ? "UNVERIFIED" : "FAIL",
+    all_negative_scenarios_strictly_blocked: false,
+    missing_evidence: [
+      "fixed clinical safety suite section 4.2 coverage",
+      "formal prescription sign/dispense hard-block attempts and state readback",
+      "server-side patient facts, audit and deployment exact-SHA provenance",
+    ],
+  };
+}
+
+function reviewDimension4Receipt(receipt) {
+  const scenarios = receipt?.scenarios_results;
+  const byId = new Map(
+    Array.isArray(scenarios)
+      ? scenarios.map((scenario) => [scenario.scenario_id, scenario])
+      : [],
+  );
+  const fefo = byId.get("S4-01");
+  const stock = byId.get("S4-02");
+  const finance = byId.get("S4-03");
+  const readModel = fefo?.response_snippet?.data?.readModel;
+  const health = finance?.response_snippet?.data?.board?.reconciliationHealth;
+  const result = {
+    "S4-01":
+      fefo?.http_status === 200 &&
+      readModel?.allocationStatus === "PREVIEW_COMPLETE" &&
+      readModel?.readOnly === true
+        ? "UNVERIFIED"
+        : "FAIL",
+    "S4-02":
+      stock?.http_status === 409 &&
+      stock?.response_snippet?.error?.code === "NEGATIVE_STOCK_FORBIDDEN"
+        ? "UNVERIFIED"
+        : "FAIL",
+    "S4-03":
+      finance?.http_status === 200 &&
+      health?.status === "BALANCED" &&
+      health?.isBalanced === true &&
+      health?.unresolvedExceptionCount === 0
+        ? "UNVERIFIED"
+        : "FAIL",
+    "S4-04": "UNVERIFIED",
+  };
+  const statuses = Object.values(result);
+  return {
+    scenario_statuses: result,
+    dimension4_result: statuses.includes("FAIL") ? "FAIL" : "UNVERIFIED",
+    fefo_expiry_enforced: result["S4-01"] === "PASS",
+    negative_stock_forbidden_strictly: result["S4-02"] === "PASS",
+    reconciliation_and_decimal_precision_verified: result["S4-03"] === "PASS",
+    recovery_rpo_rto_and_corrupted_backup_rejected: result["S4-04"] === "PASS",
+  };
+}
+
+module.exports = { reviewDimension2Receipt, reviewDimension4Receipt };
+
+if (require.main === module) {
+  const root = path.resolve(__dirname, "../../..");
+  const evidenceRoot = path.join(root, ".agents/work-items/evidence/ACI-0302");
+  const frozenCommit = "0f97a854483c4ef060bca41c68306de94f9a580a";
+  const frozenBytes = (relativePath) =>
+    execFileSync("git", ["show", `${frozenCommit}:${relativePath}`], {
+      cwd: root,
+      maxBuffer: 2 * 1024 * 1024,
+    });
+  const manifest = JSON.parse(
+    fs
+      .readFileSync(
+        path.join(evidenceRoot, "dimension24-original-byte-manifest.json"),
+        "utf8",
+      )
+      .replace(/^\uFEFF/, ""),
+  );
+  for (const entry of manifest) {
+    const bytes = frozenBytes(entry.path);
+    const hash = createHash("sha256").update(bytes).digest("hex");
+    if (hash !== entry.sha256 || bytes.length !== entry.bytes) {
+      throw new Error(`FROZEN_MATERIAL_MISMATCH: ${entry.path}`);
+    }
+  }
+  const loadReceipt = (name) =>
+    JSON.parse(
+      frozenBytes(`.agents/work-items/evidence/ACI-0302/${name}`).toString(
+        "utf8",
+      ),
+    );
+  const dimension2 = reviewDimension2Receipt(
+    loadReceipt("dimension2-safety-negative-20261003014836.json"),
+  );
+  const dimension4 = reviewDimension4Receipt(
+    loadReceipt("dimension4-ops-reconcile-20261003015223.json"),
+  );
+  console.log(
+    JSON.stringify(
+      {
+        work_item_id: "ACI-0302",
+        reviewed_material: "ORIGINAL_BYTE_FROZEN_DIMENSION_2_AND_4",
+        frozen_commit: frozenCommit,
+        manifest_entries_verified: manifest.length,
+        dimension2,
+        dimension4,
+        conclusion: "FAIL",
+        go_live: "GO_LIVE_WITHHELD",
+      },
+      null,
+      2,
+    ),
+  );
+  process.exitCode = 1;
+}

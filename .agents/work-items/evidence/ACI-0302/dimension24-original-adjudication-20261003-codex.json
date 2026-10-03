@@ -1,0 +1,31 @@
+{
+  "work_item_id": "ACI-0302",
+  "reviewed_material": "ORIGINAL_BYTE_FROZEN_DIMENSION_2_AND_4",
+  "frozen_commit": "0f97a854483c4ef060bca41c68306de94f9a580a",
+  "manifest_entries_verified": 7,
+  "dimension2": {
+    "safety_evaluate_subresult": "PASS",
+    "dimension2_result": "UNVERIFIED",
+    "all_negative_scenarios_strictly_blocked": false,
+    "missing_evidence": [
+      "fixed clinical safety suite section 4.2 coverage",
+      "formal prescription sign/dispense hard-block attempts and state readback",
+      "server-side patient facts, audit and deployment exact-SHA provenance"
+    ]
+  },
+  "dimension4": {
+    "scenario_statuses": {
+      "S4-01": "FAIL",
+      "S4-02": "FAIL",
+      "S4-03": "FAIL",
+      "S4-04": "UNVERIFIED"
+    },
+    "dimension4_result": "FAIL",
+    "fefo_expiry_enforced": false,
+    "negative_stock_forbidden_strictly": false,
+    "reconciliation_and_decimal_precision_verified": false,
+    "recovery_rpo_rto_and_corrupted_backup_rejected": false
+  },
+  "conclusion": "FAIL",
+  "go_live": "GO_LIVE_WITHHELD"
+}

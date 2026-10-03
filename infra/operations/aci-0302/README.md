@@ -24,3 +24,9 @@ node infra/security/validate-deployment-security.mjs
 ```
 
 The Bash fake-firewall test covers role selection, multiport batching, IPv6 staging and switch failures, legacy chain preservation, and the clinical 80/443 deny rule. A real service restart was performed; host reboot and the full G3 identity/privacy matrix remain for independent verification. `GO_LIVE_WITHHELD` and `GL-OBS-5DAY` remain in force.
+
+## Dimension 2/4 receipt correction
+
+`VR-030210` independently reviewed the 2026-10-03 dimension 2/4 run artifacts. Their original bytes and seven SHA-256 values are frozen at reviewer snapshot `0f97a854483c4ef060bca41c68306de94f9a580a` and `dimension24-original-byte-manifest.json`. The historical receipts remain unchanged. Run `node infra/operations/aci-0302/verify-dimension24-receipts.cjs` to verify those blobs and recompute the narrow verdict; exit code 1 is expected because full dimension 2/4 evidence is incomplete or contradictory. `verify-dimension24-receipts.test.cjs` covers the original 503 ERP response, schema 400, unbalanced board, simulated recovery, and duplicated safety scenarios.
+
+The revised Playwright runners fail closed: 15 Safety Engine API results are labeled a subresult, and dimension 2 remains `UNVERIFIED` until the fixed suite plus formal action/audit/state evidence exist. Dimension 4 reports a real ERP 503, schema rejection or unbalanced board as failed or unverified; it no longer submits a blind stock POST or labels local crypto self-tests and literal RPO/RTO inputs as actual recovery. The next controlled run needs frozen synthetic fixtures and exact deployed image/source evidence. Neither runner is an independent acceptance tool.

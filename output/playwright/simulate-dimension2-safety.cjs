@@ -8,6 +8,9 @@ const crypto = require("node:crypto");
 const {
   chromium,
 } = require("../../apps/doctor-web/node_modules/@playwright/test");
+const {
+  reviewDimension2Receipt,
+} = require("../../infra/operations/aci-0302/verify-dimension24-receipts.cjs");
 
 const identityFile =
   process.env.CLINIC_SSH_IDENTITY_FILE || "C:\\Users\\陈雨\\Downloads\\manus.pem";
@@ -905,7 +908,7 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
     console.log("EVIDENCE_SAVED: Captured 02_dim2_patient_facts_review_panel.png");
 
     // 7. Write Machine-readable Evidence JSON
-    const allPass = passCount === scenarios.length;
+    const review = reviewDimension2Receipt({ scenarios_results: results });
     const receipt = {
       work_item_id: "ACI-0302",
       dimension: 2,
@@ -915,10 +918,13 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       observed_at_utc: new Date().toISOString(),
       host_role: "synthetic_clinical",
       cloud_target: "https://clinic.boonai.cn",
-      dimension2_result: allPass ? "PASS" : "FAIL",
+      dimension2_result: review.dimension2_result,
+      safety_evaluate_subresult: review.safety_evaluate_subresult,
       total_scenarios: scenarios.length,
       passed_scenarios: passCount,
-      all_negative_scenarios_strictly_blocked: allPass,
+      all_negative_scenarios_strictly_blocked:
+        review.all_negative_scenarios_strictly_blocked,
+      missing_evidence: review.missing_evidence,
       go_live: "GO_LIVE_WITHHELD",
       gl_obs_5day: "ACTIVE",
       evidence_directory: evidenceDir,
@@ -935,7 +941,7 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
     console.log(`SUMMARY: ${passCount}/${scenarios.length} SCENARIOS PASSED. RESULT=${receipt.dimension2_result}`);
     console.log(`===============================================================`);
 
-    if (!allPass) {
+    if (receipt.dimension2_result !== "PASS") {
       process.exitCode = 1;
     }
   } finally {
