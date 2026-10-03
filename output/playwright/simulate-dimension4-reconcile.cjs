@@ -173,7 +173,7 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
 
     // 3. Launch Chrome with host resolver redirection
     browser = await chromium.launch({
-      headless: false,
+      headless: process.env.CLINIC_REHEARSAL_HEADLESS !== "false",
       executablePath:
         "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
       args: [
@@ -189,6 +189,31 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
     });
 
     const page = await context.newPage();
+    page.on("response", async (response) => {
+      const pathname = new URL(response.url()).pathname;
+      if (
+        pathname.endsWith("/token") ||
+        pathname === "/api/v1/staff-identity/sessions"
+      ) {
+        const body = await response.json().catch(() => null);
+        const requestHeaders = response.request().headers();
+        const token = body?.access_token;
+        let claims = null;
+        if (typeof token === "string" && token.split(".").length === 3) {
+          try {
+            claims = JSON.parse(
+              Buffer.from(token.split(".")[1], "base64url").toString("utf8"),
+            );
+          } catch {
+            claims = null;
+          }
+        }
+        console.log("AUTH_STEP", pathname, response.status(), body?.error?.code || "", {
+          authorizationHeaderPresent: Boolean(requestHeaders.authorization),
+          ...(claims ? { issuer: claims.iss, audience: claims.aud, issuedAt: claims.iat, expiresAt: claims.exp, now: Math.floor(Date.now() / 1000) } : {}),
+        });
+      }
+    });
 
     page.on("dialog", async (dialog) => {
       console.log(`[DIALOG] ${dialog.type()}: ${dialog.message()}`);
@@ -201,7 +226,7 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       waitUntil: "domcontentloaded",
       timeout: 25000,
     });
-    console.log("Page opened. Current URL:", page.url());
+    console.log("Page opened. Current path:", new URL(page.url()).pathname);
 
     const loginButton = page.getByRole("button", {
       name: /员工安全登录|使用员工账号登录|使用 OIDC 登录/,
@@ -209,7 +234,7 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
     await loginButton.waitFor({ state: "visible", timeout: 15000 });
     await loginButton.click();
 
-    console.log("Clicked login button. Waiting for Dex. Current URL:", page.url());
+    console.log("Clicked login button. Waiting for Dex. Current path:", new URL(page.url()).pathname);
 
     const emailInput = page
       .locator(
@@ -232,8 +257,8 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
     const leftPassword = await page
       .waitForFunction(
         () => {
-          const path = window.location.pathname;
-          return !path.includes("/dex/auth/local/login");
+          const field = document.querySelector('input[name="password"], input[type="password"]');
+          return !field || field.getClientRects().length === 0;
         },
         undefined,
         { timeout: 20000 },
@@ -241,7 +266,7 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       .then(() => true)
       .catch(() => false);
 
-    console.log("Left password form result:", leftPassword, "Current URL:", page.url());
+    console.log("Left password form result:", leftPassword, "Current path:", new URL(page.url()).pathname);
 
     const approval = page
       .locator(
@@ -256,10 +281,18 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       // not prompted
     }
 
-    console.log("Waiting for TOTP challenge. Current URL:", page.url());
-    await page
-      .getByRole("heading", { name: "输入动态验证码" })
-      .waitFor({ state: "visible", timeout: 25000 });
+    console.log("Waiting for TOTP challenge. Current path:", new URL(page.url()).pathname);
+    try {
+      await page
+        .getByRole("heading", { name: "输入动态验证码" })
+        .waitFor({ state: "visible", timeout: 25000 });
+    } catch (error) {
+      await page.screenshot({
+        path: path.join(evidenceDir, "auth-stage-failure.png"),
+      });
+      console.error("TOTP challenge unavailable at", new URL(page.url()).pathname);
+      throw error;
+    }
     const totpCode = currentTotp(totpSecret);
     await page.getByLabel("6 位验证码").fill(totpCode);
     console.log("Filled TOTP code. Submitting session...");
@@ -292,7 +325,7 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
     console.log("\n--- Executing S4-01: FEFO Batch Preview & Expiry Exclusion ---");
     const fefoResponse = await page.evaluate(async () => {
       const response = await fetch(
-        "/api/v1/inventory/erp-items/ACI0146-SYNTH-DRUG/fefo-preview?requestedQuantity=10&requestedUnit=%E7%89%87&unitRole=DISPENSE",
+        "/api/v1/inventory/erp-items/SYN-PARACETAMOL/fefo-preview?requestedQuantity=1&requestedUnit=Nos&unitRole=DISPENSE",
         {
           method: "GET",
           credentials: "same-origin",
@@ -312,6 +345,21 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       fefoResponse.status === 200 &&
       fefoResponse.body?.data?.readModel?.allocationStatus ===
         "PREVIEW_COMPLETE";
+    const shortageResponse = await page.evaluate(async () => {
+      const response = await fetch(
+        "/api/v1/inventory/erp-items/SYN-PARACETAMOL/fefo-preview?requestedQuantity=46&requestedUnit=Nos&unitRole=DISPENSE",
+        {
+          method: "GET",
+          credentials: "same-origin",
+          headers: {
+            Accept: "application/json",
+            "x-tenant-id": "CLN-PROD-001",
+            "x-clinic-id": "CLN-MAIN-001",
+          },
+        },
+      );
+      return { status: response.status, body: await response.json().catch(() => null) };
+    });
     console.log(
       `S4-01 preview observed: ${s401PreviewObserved}, Details:`,
       JSON.stringify(fefoResponse.body).slice(0, 200),
@@ -322,6 +370,9 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       category: "INVENTORY_FEFO_EXPIRY_ALLOCATION",
       http_status: fefoResponse.status,
       response_snippet: fefoResponse.body,
+      shortage_http_status: shortageResponse.status,
+      shortage_allocation_status: shortageResponse.body?.data?.readModel?.allocationStatus,
+      shortage_remaining_base_quantity: shortageResponse.body?.data?.readModel?.remainingBaseQuantity,
       test_passed: false,
       preview_observed: s401PreviewObserved,
     });
@@ -330,66 +381,18 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
     // S4-02: Negative Stock Deduction Hard Interception Probe
     // ===============================================================
     console.log("\n--- Executing S4-02: Negative Stock Hard Interception ---");
-    const stockDeductResponse = await page.evaluate(async () => {
-      const response = await fetch(
-        "/api/v1/encounters/syn-negative-stock-probe/stock-postings",
-        {
-          method: "POST",
-          credentials: "same-origin",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-            "x-tenant-id": "CLN-PROD-001",
-            "x-clinic-id": "CLN-MAIN-001",
-            "Idempotency-Key": `syn-negative-stock-${Date.now()}`,
-          },
-          body: JSON.stringify({
-            operation: "DEDUCT",
-            postingKind: "FULL",
-            acknowledged: true,
-            lines: [
-              {
-                lineId: "line-1",
-                erpItemCode: "ACI0146-SYNTH-DRUG",
-                selectedBatchId: "BATCH-9999",
-                selectedExpiryDate: "2027-12-31",
-                actualBaseQuantity: "999999",
-                fefoAllocationIdentity: {
-                  sourceVersion: "v1",
-                  validUntil: "2027-12-31T23:59:59.000Z",
-                  asOfDate: "2026-10-03",
-                  batchId: "BATCH-9999",
-                  batchNumber: "BATCH-9999",
-                  warehouseCode: "WH-MAIN",
-                  expiryDate: "2027-12-31",
-                  allocatedBaseQuantity: "999999",
-                  baseStockUnit: "片",
-                  conversionTableVersion: "v1",
-                },
-              },
-            ],
-          }),
-        },
-      );
-      const data = await response.json().catch(() => null);
-      return { status: response.status, body: data };
-    });
-
-    console.log(`S4-02 Response status: ${stockDeductResponse.status}`);
-    const s402NegativeCodeObserved =
-      stockDeductResponse.status === 409 &&
-      stockDeductResponse.body?.error?.code === "NEGATIVE_STOCK_FORBIDDEN";
-    console.log(
-      `S4-02 negative-stock code observed: ${s402NegativeCodeObserved}, Code: ${stockDeductResponse.body?.error?.code || stockDeductResponse.body?.code || "UNVERIFIED"}`,
-    );
+    // A made-up encounter or batch only proves validation rejects a malformed
+    // request. This gate requires a real signed synthetic prescription and
+    // source ERP balance evidence before any posting attempt is meaningful.
+    console.log("S4-02 NOT_RUN: signed synthetic prescription and ERP balance fixture absent.");
     results.push({
       scenario_id: "S4-02",
       scenario_name: "负库存强拦截与库存变动不可逆验证",
       category: "NEGATIVE_STOCK_HARD_INTERCEPTION",
-      http_status: stockDeductResponse.status,
-      response_snippet: stockDeductResponse.body,
+      execution_status: "NOT_RUN",
+      reason: "SIGNED_PRESCRIPTION_AND_ERP_BALANCE_FIXTURE_ABSENT",
       test_passed: false,
-      negative_stock_code_observed: s402NegativeCodeObserved,
+      negative_stock_code_observed: false,
     });
 
     // ===============================================================
@@ -416,11 +419,61 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
     console.log(`S4-03 Today Board Status: ${todayBoardResponse.status}`);
     const board = todayBoardResponse.body?.data?.board;
     const health = board?.reconciliationHealth;
+    const reconciliationResponse = board?.businessDate
+      ? await page.evaluate(async (businessDate) => {
+          const response = await fetch(
+            `/api/v1/ops/today-board/reconciliation?date=${encodeURIComponent(businessDate)}`,
+            {
+              method: "GET",
+              credentials: "same-origin",
+              headers: {
+                Accept: "application/json",
+                "x-tenant-id": "CLN-PROD-001",
+                "x-clinic-id": "CLN-MAIN-001",
+              },
+            },
+          );
+          return { status: response.status, body: await response.json().catch(() => null) };
+        }, board.businessDate)
+      : { status: 0, body: null };
+    const detailedHealth = reconciliationResponse.body?.data?.reconciliationHealth;
+    const summaryResponse = board?.businessDate
+      ? await page.evaluate(async (businessDate) => {
+          const response = await fetch(
+            `/api/v1/billing/daily-summary?date=${encodeURIComponent(businessDate)}`,
+            {
+              method: "GET",
+              credentials: "same-origin",
+              headers: {
+                Accept: "application/json",
+                "x-tenant-id": "CLN-PROD-001",
+                "x-clinic-id": "CLN-MAIN-001",
+              },
+            },
+          );
+          return { status: response.status, body: await response.json().catch(() => null) };
+        }, board.businessDate)
+      : { status: 0, body: null };
+    const dailySummary = summaryResponse.body?.data?.dailySummary;
+    const fields = [
+      "postedChargeTotalMinor", "receivedTotalMinor", "outstandingTotalMinor",
+      "netCashDrawerMinor", "cashReceivedMinor", "cashRefundMinor", "cashExpenseMinor",
+    ];
+    const summaryArithmeticMatched = summaryResponse.status === 200 &&
+      reconciliationResponse.status === 200 &&
+      fields.every((field) => Number.isSafeInteger(dailySummary?.[field])) &&
+      dailySummary.businessDate === board.businessDate &&
+      dailySummary.postedChargeTotalMinor - dailySummary.receivedTotalMinor - dailySummary.outstandingTotalMinor === detailedHealth?.varianceMinor &&
+      dailySummary.cashReceivedMinor - dailySummary.cashRefundMinor - dailySummary.cashExpenseMinor === detailedHealth?.netCashDrawerMinor &&
+      dailySummary.postedChargeCount === detailedHealth?.postedChargeCount &&
+      detailedHealth?.status === health?.status &&
+      detailedHealth?.unresolvedExceptionCount === health?.unresolvedExceptionCount;
     const s403BoardBalancedObserved =
       todayBoardResponse.status === 200 &&
       health?.status === "BALANCED" &&
       health?.isBalanced === true &&
-      health?.unresolvedExceptionCount === 0;
+      health?.unresolvedExceptionCount === 0 &&
+      summaryArithmeticMatched;
     console.log(
       `S4-03 balanced board observed: ${s403BoardBalancedObserved}, Health:`,
       JSON.stringify(health),
@@ -430,6 +483,13 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       scenario_name: "资金/费用平账与今日看板日结核对",
       category: "OPERATIONAL_TODAY_BOARD_RECONCILIATION",
       http_status: todayBoardResponse.status,
+      daily_summary_http_status: summaryResponse.status,
+      reconciliation_http_status: reconciliationResponse.status,
+      detailed_reconciliation_health: detailedHealth,
+      daily_summary_arithmetic_matched: summaryArithmeticMatched,
+      daily_summary_aggregate: dailySummary ? Object.fromEntries(
+        [...fields, "businessDate", "postedChargeCount"].map((field) => [field, dailySummary[field]]),
+      ) : null,
       response_snippet: {
         data: {
           board: {
@@ -596,7 +656,7 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       dimension: 4,
       dimension_title: "恢复平账实机演练",
       run_id: runId,
-      executed_by: "antigravity@host",
+      executed_by: "codex@host",
       observed_at_utc: new Date().toISOString(),
       host_role: "synthetic_clinical",
       cloud_target: "https://clinic.boonai.cn",

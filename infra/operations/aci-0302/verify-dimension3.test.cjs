@@ -42,6 +42,20 @@ test("80/443 ACCEPT in an active chain fails", () => {
   assert.equal(evaluatePortEvidence(evidence).result, "FAIL");
 });
 
+test("only exact Docker bridge OIDC and ERP permits remain compatible with closed public ports", () => {
+  const evidence = goodEvidence();
+  evidence.chain4 = evidence.chain4.replace(
+    "-A CLINIC-OS-4-123-456 -j DROP",
+    "-A CLINIC-OS-4-123-456 -s 172.18.0.0/16 -d 172.17.0.1/32 -i br+ -p tcp -m tcp --dport 443 -j ACCEPT\n-A CLINIC-OS-4-123-456 -s 172.18.0.0/16 -d 172.17.0.1/32 -i br+ -p tcp -m tcp --dport 8104 -j ACCEPT\n-A CLINIC-OS-4-123-456 -j DROP",
+  );
+  assert.equal(evaluatePortEvidence(evidence).result, "PASS");
+  evidence.chain4 = evidence.chain4.replace(
+    "-d 172.17.0.1/32 -i br+ -p tcp -m tcp --dport 443",
+    "-d 82.156.85.60/32 -i br+ -p tcp -m tcp --dport 443",
+  );
+  assert.equal(evaluatePortEvidence(evidence).result, "FAIL");
+});
+
 test("broad ACCEPT before DROP fails", () => {
   const evidence = goodEvidence();
   evidence.chain4 = evidence.chain4.replace(

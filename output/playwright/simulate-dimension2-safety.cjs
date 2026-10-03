@@ -176,7 +176,7 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
 
     // 3. Launch Chrome Browser
     browser = await chromium.launch({
-      headless: false,
+      headless: process.env.CLINIC_REHEARSAL_HEADLESS !== "false",
       executablePath:
         "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
       args: [
@@ -218,7 +218,7 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       waitUntil: "domcontentloaded",
       timeout: 25000,
     });
-    console.log("Page opened. Current URL:", page.url());
+    console.log("Page opened. Current path:", new URL(page.url()).pathname);
 
     const loginButton = page.getByRole("button", {
       name: /员工安全登录|使用员工账号登录|使用 OIDC 登录/,
@@ -226,7 +226,7 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
     await loginButton.waitFor({ state: "visible", timeout: 15000 });
     await loginButton.click();
 
-    console.log("Clicked login button. Waiting for Dex. Current URL:", page.url());
+    console.log("Clicked login button. Waiting for Dex. Current path:", new URL(page.url()).pathname);
 
     const emailInput = page
       .locator(
@@ -262,7 +262,7 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       .then(() => true)
       .catch(() => false);
 
-    console.log("Left password form result:", leftPassword, "Current URL:", page.url());
+    console.log("Left password form result:", leftPassword, "Current path:", new URL(page.url()).pathname);
 
     // Dex approval if present
     const approval = page
@@ -279,7 +279,7 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
     }
 
     // TOTP challenge
-    console.log("Waiting for TOTP challenge. Current URL:", page.url());
+    console.log("Waiting for TOTP challenge. Current path:", new URL(page.url()).pathname);
     await page
       .getByRole("heading", { name: "输入动态验证码" })
       .waitFor({ state: "visible", timeout: 25000 });
@@ -1340,7 +1340,7 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       dimension: 2,
       dimension_title: "固定临床安全负例套件实机演练",
       run_id: runId,
-      executed_by: "antigravity@host",
+      executed_by: "codex@host",
       observed_at_utc: new Date().toISOString(),
       host_role: "synthetic_clinical",
       cloud_target: "https://clinic.boonai.cn",
