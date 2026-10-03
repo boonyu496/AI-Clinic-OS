@@ -18471,3 +18471,14 @@ epo:// 原始哈希/自哈希复算 PASS；四份治理 JSON Schema PASS；git d
 - **阻塞或剩余风险：** 本轮仅实施自测，回执的 dimension3_port_result=PASS 与 dimension3_full_result=UNVERIFIED；维度 3 身份/隐私负例及维度 2/4/5 NOT_RUN，整机重启持久性未验证。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 持续生效。
 - **下一步明确动作：** 非实施主体在干净工作树按最终候选 SHA 复核 F01–F03、现场规则和回执；之后按固定合同另行完成其余维度与人类门禁。
 - **建议使用的技能：** 独立复核遵循 docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md。
+
+
+## [codex@host] ACI-0302 端口证据判定器补强
+
+- **更新时间与状态：** 2026-10-03 08:54 +08:00；返修代码增量 32df5a98b9b628c4e4b4acadb080d0cd854f0d28；工单仍为 AWAITING_VALIDATION。
+- **任务目标与完成结果：** 阻止维度 3 只读采集器把活动链中的宽泛 ACCEPT、其他链跳转或非链尾 DROP 误判为 PASS；现仅接受回环、已建立连接、ICMP 和临床主机 SSH 22 的明确放行。
+- **变更文件：** infra/operations/aci-0302/verify-dimension3.cjs、verify-dimension3.test.cjs；本记录追加 AI-HANDOFF.md、.agents/work-items/handoffs/ACI-0302.md，并更新 AI-ONDUTY.md 与 C:\Temp\ai-clinic-os-handoff.md。
+- **实际检查及结果：** Node 负例 7/7 PASS，旧现场原始回执由新判定器复算 PASS，git diff --check PASS；现场防火墙未再次改动。
+- **数据归属/权限/审计/临床安全影响：** 只读证据判定加严，无临床事实、权限、审计或财务写入，无迁移/API 变更。
+- **阻塞与下一步：** 仍须其他 AI 在干净工作树按最终 exact SHA 独立复核；整机重启、维度 3 身份/隐私和维度 2/4/5 未验证。GO_LIVE_WITHHELD、GL-OBS-5DAY 保持；不得自验收、merge 或 push。
+- **建议使用的技能：** 按 docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md 独立复核。
