@@ -18459,3 +18459,15 @@ epo:// 原始哈希/自哈希复算 PASS；四份治理 JSON Schema PASS；git d
 - **阻塞或剩余风险：** 详见 VR-030209 F01–F03。维度 2/4/5 与维度 3 全套身份/隐私负例 NOT_RUN，当前活动规则 PASS 不能代表重启后持久 PASS；原 VR-030207 BLOCKED 保留。
 - **下一步明确动作：** 实施者按 VR-030209 对启动脚本/规则持久化、安全配置切换、证据时间链和路径合同返修，冻结新 SHA；由非实施主体复验本增量及累计候选。不得 merge、push、deploy 或解除门禁。
 - **建议使用的技能：** 独立复核遵循 `docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md`；网络脚本返修参照现有 `infra/security` 防火墙负例测试。
+
+## [codex@host] ACI-0302 VR-030209 F01–F03 返修实施交接
+
+- **更新时间与状态：** 2026-10-03 08:49 +08:00；隔离候选代码提交 0ef06e65caae5610a1909e1b2063b1fd7ab44ba5；工单维持 AWAITING_VALIDATION，原 VR-030209 FAIL / REQUEST_CHANGES 保留。
+- **任务目标：** 修复合成临床主机维度 3 端口收口在防火墙服务重启时失效、在线 Nginx 配置危险覆盖及证据链混写问题。
+- **完成结果：** 防火墙脚本使用双栈分阶段链切换，临床角色不放行 80/443；已在 82.156.85.60 安装并重启 clinic-os-firewall.service 两次，均保持活动链终止 DROP、80/443 无 wildcard 监听，本机健康端点 live/ready HTTP 200；规则已保存至 rules.v4/rules.v6。删除危险写入助手，新增只读维度 3 采集器；Nginx 配置移入 infra/operations/aci-0302。历史维度 1 回执恢复原字节，新观测独立保存。
+- **变更文件：** 详见隔离候选 0ef06e65 的 17 文件清单；关键路径 output/clinic-os-firewall.sh、infra/operations/aci-0302/**、infra/security/validate-deployment-security.mjs、.agents/work-items/evidence/ACI-0302/dimension3-port-20261003003721-codex.json、.agents/work-items/ACI-0302.json、docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md；本记录追加 AI-HANDOFF.md 与 .agents/work-items/handoffs/ACI-0302.md，并更新 AI-ONDUTY.md、C:\Temp\ai-clinic-os-handoff.md。
+- **实际检查：** 防火墙负例 Bash 套件 PASS；只读采集器 Node 测试 5/5 PASS；node --check PASS；validate:deployment-security PASS；Prettier 检查 PASS；治理四检 PASS；候选 git diff --check PASS。合成主机双次服务重启、活动 IPv4/IPv6 规则、现装脚本哈希、Nginx 语法与 live/ready 只读回执 PASS。主机整机重启未执行。
+- **数据归属/权限/审计/临床安全影响：** 仅合成主机网络防护和验证工具改动；未改 Medplum/ERPNext 数据、临床权限或审计业务逻辑，无数据库/API 迁移；未触碰生产 DNS、真实患者数据、merge 或 git push。
+- **阻塞或剩余风险：** 本轮仅实施自测，回执的 dimension3_port_result=PASS 与 dimension3_full_result=UNVERIFIED；维度 3 身份/隐私负例及维度 2/4/5 NOT_RUN，整机重启持久性未验证。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 持续生效。
+- **下一步明确动作：** 非实施主体在干净工作树按最终候选 SHA 复核 F01–F03、现场规则和回执；之后按固定合同另行完成其余维度与人类门禁。
+- **建议使用的技能：** 独立复核遵循 docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md。
