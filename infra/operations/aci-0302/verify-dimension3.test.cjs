@@ -42,6 +42,24 @@ test("80/443 ACCEPT in an active chain fails", () => {
   assert.equal(evaluatePortEvidence(evidence).result, "FAIL");
 });
 
+test("broad ACCEPT before DROP fails", () => {
+  const evidence = goodEvidence();
+  evidence.chain4 = evidence.chain4.replace(
+    "-A CLINIC-OS-4-123-456 -j DROP",
+    "-A CLINIC-OS-4-123-456 -j ACCEPT\n-A CLINIC-OS-4-123-456 -j DROP",
+  );
+  assert.equal(evaluatePortEvidence(evidence).result, "FAIL");
+});
+
+test("jump to another chain before DROP fails", () => {
+  const evidence = goodEvidence();
+  evidence.chain6 = evidence.chain6.replace(
+    "-A CLINIC-OS-6-123-456 -j DROP",
+    "-A CLINIC-OS-6-123-456 -j OTHER\n-A CLINIC-OS-6-123-456 -j DROP",
+  );
+  assert.equal(evaluatePortEvidence(evidence).result, "FAIL");
+});
+
 test("installed startup script mismatch fails even when active rules are closed", () => {
   const evidence = goodEvidence();
   evidence.installedFirewallHash = "old-script";

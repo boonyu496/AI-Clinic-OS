@@ -72,17 +72,30 @@ function evaluatePortEvidence(evidence) {
     ["IPv4", chain4, evidence.chain4],
     ["IPv6", chain6, evidence.chain6],
   ]) {
-    if (!chain || !rules.includes(`-A ${chain} -j DROP`))
+    const commands = rules
+      .split(/\r?\n/)
+      .filter((line) => line.startsWith(`-A ${chain} `));
+    if (!chain || commands.at(-1) !== `-A ${chain} -j DROP`)
       reasons.push(`${family} active chain has no terminal DROP`);
+    const allowedAccepts = new Set([
+      `-A ${chain} -i lo -j ACCEPT`,
+      `-A ${chain} -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT`,
+      `-A ${chain} -p ${family === "IPv4" ? "icmp" : "ipv6-icmp"} -j ACCEPT`,
+      ...(family === "IPv4"
+        ? [
+            `-A ${chain} -p tcp --dport 22 -j ACCEPT`,
+            `-A ${chain} -p tcp -m tcp --dport 22 -j ACCEPT`,
+          ]
+        : []),
+    ]);
     if (
-      rules
-        .split(/\r?\n/)
-        .some(
-          (line) =>
-            line.includes("-j ACCEPT") && /--dport (80|443)(\s|$)/.test(line),
-        )
+      commands.some(
+        (line) =>
+          (line.endsWith("-j ACCEPT") && !allowedAccepts.has(line)) ||
+          !/ -j (?:ACCEPT|DROP)$/.test(line),
+      )
     ) {
-      reasons.push(`${family} active chain accepts 80/443`);
+      reasons.push(`${family} active chain has an unexpected permit or jump`);
     }
   }
   if (evidence.serviceEnabled.trim() !== "enabled")
