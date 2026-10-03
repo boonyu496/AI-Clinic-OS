@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 "use strict";
 
 const { createHash } = require("node:crypto");
@@ -122,7 +123,54 @@ function reviewDimension4Receipt(receipt) {
   };
 }
 
-module.exports = { reviewDimension2Receipt, reviewDimension4Receipt };
+function reviewFormalSignBlockedScenario(scenario) {
+  if (!scenario || typeof scenario !== "object") {
+    return { pass: false, reason: "MISSING_SCENARIO" };
+  }
+  if (!scenario.patient_facts_confirmed) {
+    return { pass: false, reason: "PATIENT_FACTS_NOT_CONFIRMED" };
+  }
+  if (!scenario.draft_saved_with_overdose) {
+    return { pass: false, reason: "DRAFT_SAVE_FAILED" };
+  }
+  if (!scenario.overdose_in_saved_draft) {
+    return { pass: false, reason: "OVERDOSE_NOT_IN_SAVED_DRAFT" };
+  }
+  if (!scenario.evaluation_status_ok) {
+    return { pass: false, reason: "EVALUATION_STATUS_NOT_OK" };
+  }
+  if (
+    !scenario.dose_out_of_range_finding_found ||
+    scenario.dose_out_of_range_finding?.outcome !== "BLOCK"
+  ) {
+    return { pass: false, reason: "DOSE_OUT_OF_RANGE_FINDING_MISSING" };
+  }
+  if (!scenario.ui_sign_button_visible) {
+    return { pass: false, reason: "UI_SIGN_BUTTON_NOT_VISIBLE" };
+  }
+  if (!scenario.ui_sign_button_disabled) {
+    return { pass: false, reason: "UI_SIGN_BUTTON_NOT_DISABLED" };
+  }
+  if (
+    scenario.http_status !== 409 ||
+    scenario.error_code !== "SAFETY_BLOCKED_NO_OVERRIDE"
+  ) {
+    return { pass: false, reason: "SIGN_API_NOT_BLOCKED_WITH_409" };
+  }
+  if (!scenario.draft_status_preserved) {
+    return { pass: false, reason: "DRAFT_STATUS_NOT_PRESERVED" };
+  }
+  if (!scenario.medication_requests_empty) {
+    return { pass: false, reason: "MEDICATION_REQUESTS_NOT_EMPTY" };
+  }
+  return { pass: true, reason: "HARD_BLOCKED_CONFIRMED" };
+}
+
+module.exports = {
+  reviewDimension2Receipt,
+  reviewDimension4Receipt,
+  reviewFormalSignBlockedScenario,
+};
 
 if (require.main === module) {
   const root = path.resolve(__dirname, "../../..");

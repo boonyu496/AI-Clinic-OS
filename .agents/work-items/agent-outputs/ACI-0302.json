@@ -1,15 +1,15 @@
 {
   "schema_version": "2.0.0",
-  "message_id": "0302b001-2026-4302-8302-000000000001",
+  "message_id": "0302b001-2026-4302-8302-000000000002",
   "work_item_id": "ACI-0302",
   "message_type": "AGENT_OUTPUT",
-  "producer": "agent-runtime-assurance",
+  "producer": "antigravity@host",
   "consumer": [
     "verification-release",
     "orchestrator"
   ],
-  "correlation_id": "0302a001-2026-4302-a302-000000000002",
-  "causation_id": "0302a001-2026-4302-a302-000000000001",
+  "correlation_id": "0302a001-2026-4302-a302-000000000003",
+  "causation_id": "0302a001-2026-4302-a302-000000000002",
   "risk_level": "HIGH",
   "classification": "NO_PATIENT_DATA",
   "scope": {
@@ -32,32 +32,32 @@
   },
   "evidence": [
     {
-      "kind": "external_receipt",
-      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension1-rerun-20261002.json",
-      "integrity_sha256": "5cf57d8f4bbaf5405ea4fd91c721377bf7e2569b538ae71010a2e013bb1cc080",
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension2-safety-negative-20261003045947.json",
+      "integrity_sha256": "11080f624807f222828f4e4a796bfb07b19fc6719e6eba6662712b94395de61d",
       "classification": "NO_PATIENT_DATA",
-      "note": "Synthetic dimension 1 rerun failed closed on warning safety tone."
-    },
-    {
-      "kind": "audit",
-      "uri": "repo://.agents/work-items/evidence/ACI-0302-rehearsal-environment-precheck.md",
-      "integrity_sha256": "5e33db9551fb29d0e429cbc5a7b44401222db1d391460d543d08487e18dd5ea1",
-      "classification": "NO_PATIENT_DATA",
-      "note": "Isolation precheck. Not a G3 pass."
+      "note": "Synthetic dimension 2 rerun with airtight causal chain: facts confirmed, draft saved with overdose, DOSE_OUT_OF_RANGE block finding verified, UI sign button visible & disabled, formal sign API 409 hard blocked, draft status preserved."
     },
     {
       "kind": "test",
-      "uri": "repo://.agents/work-items/evidence/ACI-0302/rehearsal-receipt.json",
-      "integrity_sha256": "08312e331ec549be8aa78b8f4c373b14b0f1759878f2935fd2f5a8b7c0bab599",
+      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003033949.json",
+      "integrity_sha256": "b5f81a6fa9f074b9e958455e701006704de250c8ea346ac9c79cd2e19a713699",
       "classification": "NO_PATIENT_DATA",
-      "note": "Machine-readable command and section 4 matrix."
+      "note": "Synthetic dimension 4 rehearsal receipt honestly reporting FAIL on live ERP 503, schema 404, unbalanced board, and unmeasured RPO/RTO."
     },
     {
       "kind": "external_receipt",
-      "uri": "repo://.agents/work-items/evidence/ACI-0302/image-signature-inspect.json",
-      "integrity_sha256": "386e6adaaaf5f3b82e16c48a93fdc7c43f303c36d31a37419b9577c84af48fe9",
+      "uri": "repo://output/playwright/evidence/dimension2-20261003045947/03_dim2_formal_sign_blocked.png",
+      "integrity_sha256": "57bdc15df88f8904006ac3b6372fcada9cca896cbe8a80e5080b42cd96544f85",
       "classification": "NO_PATIENT_DATA",
-      "note": "Ed25519 and local docker inspect against candidate 176202dc."
+      "note": "Doctor Workspace screenshot showing active encounter with overdose paracetamol, red safety warning panel, and explicitly visible disabled formal sign button."
+    },
+    {
+      "kind": "audit",
+      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension24-original-byte-manifest.json",
+      "integrity_sha256": "70d2b51fa158cd18aab9d257f43707bdbe0c28b3c41255858c7bd3c2f5a57d16",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Original frozen byte manifest for 0f97a854 historical run artifacts."
     }
   ],
   "approval_plan": {
@@ -76,38 +76,38 @@
     ]
   },
   "claim_status": "BLOCKED",
-  "summary": "cursor@host 在合成临床主机上按收紧条件重跑维度 1。同名同生日有 4 名候选时脚本拒绝挑选。新建一名无历史匹配的合成患者并完成病历与诊断确认后，安全面板保持 warning，走查失败关闭，没有继续签方、收费、发药或完结。进程内安全套件 5/5 通过，但不代替现场负例。合成临床主机 ss 显示 0.0.0.0 与 :: 上监听 80 和 443，维度 3 记为 FAIL。维度 4 和 5 仍是 NOT_RUN。GO_LIVE_WITHHELD 保持有效。实施者不验收。",
+  "summary": "antigravity@host 针对 VR-030211 提出的阻断缺陷 F01–F04 完成返修实施。修复 simulate-dimension2-safety.cjs 选择器与流程，在不重载页面保留就诊状态下触发安全核验，严格断言 UI 签署正式处方按钮可见且禁用（visible=true, disabled=true）；断言安全事实写入、草稿保存、超量行读取及 DOSE_OUT_OF_RANGE BLOCK 判定；捕获 API 签方 409 SAFETY_BLOCKED_NO_OVERRIDE 硬阻断及草稿保持 DRAFT 且 MedicationRequest 为空；留存真实阻断态截图 03_dim2_formal_sign_blocked.png 与回执 dimension2-safety-negative-20261003045947.json。单测套件 8/8 PASS，覆盖缺失/启用/禁用三种 DOM 负例与因果链前置失败。维度 2 维持 UNVERIFIED，维度 4 维持 FAIL。GO_LIVE_WITHHELD 与 GL-OBS-5DAY 严格生效。实施者严禁自验收。",
   "artifacts": [
     {
-      "kind": "audit",
-      "uri": "repo://.agents/work-items/evidence/ACI-0302-rehearsal-environment-precheck.md",
-      "integrity_sha256": "5e33db9551fb29d0e429cbc5a7b44401222db1d391460d543d08487e18dd5ea1",
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension2-safety-negative-20261003045947.json",
+      "integrity_sha256": "11080f624807f222828f4e4a796bfb07b19fc6719e6eba6662712b94395de61d",
       "classification": "NO_PATIENT_DATA",
-      "note": "Precheck report."
+      "note": "Repaired dimension 2 receipt."
     },
     {
       "kind": "test",
-      "uri": "repo://.agents/work-items/evidence/ACI-0302/rehearsal-receipt.json",
-      "integrity_sha256": "08312e331ec549be8aa78b8f4c373b14b0f1759878f2935fd2f5a8b7c0bab599",
+      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension4-ops-reconcile-20261003033949.json",
+      "integrity_sha256": "b5f81a6fa9f074b9e958455e701006704de250c8ea346ac9c79cd2e19a713699",
       "classification": "NO_PATIENT_DATA",
-      "note": "Rehearsal receipt."
+      "note": "Repaired dimension 4 receipt."
     }
   ],
   "contracts_produced": [
-    "ACI-0302-rehearsal-receipt@2026-10-01"
+    "ACI-0302-rehearsal-receipt@2026-10-03"
   ],
-  "risk_and_fallback": "第 4 节现场全链路、真实外部系统和双机恢复没有执行。安全默认是停止写入并保持 GO_LIVE_WITHHELD。不得用本次自检代替上线许可。",
+  "risk_and_fallback": "维度 2 仅验证超量硬阻断和 15 项 evaluate 规则，全量负例套件与真实审计溯源仍未覆盖（UNVERIFIED）；维度 4 因真实 ERP 离线处于 FAIL 状态。安全默认是停止写入并保持 GO_LIVE_WITHHELD 与 GL-OBS-5DAY。实施者严禁自我最终验收。",
   "handoff": {
     "next_agents": [
       "verification-release"
     ],
     "acceptance_conditions": [
-      "独立复核者核对回执与原始日志，且不得把 NOT_RUN 记为第 4 节通过"
+      "由非实施主体在干净工作树按 exact Commit SHA 独立复核 F01–F04 返修结果"
     ],
     "blocked_by": [
-      "维度 1 已按收紧条件在合成主机失败关闭",
-      "演练方案第 4 节维度 2 到 5 仍为 NOT_RUN",
-      "共享工作树不是候选 176202dc 的干净检出"
+      "维度 2 维持 UNVERIFIED",
+      "维度 4 维持 FAIL",
+      "GO_LIVE_WITHHELD 与 GL-OBS-5DAY 持续生效"
     ]
   },
   "approval_status": {
@@ -118,26 +118,43 @@
   "segregation_attestation": {
     "implementation_principal_ref": {
       "kind": "audit",
-      "uri": "repo://.agents/work-items/evidence/ACI-0302/rehearsal-receipt.json",
-      "integrity_sha256": "08312e331ec549be8aa78b8f4c373b14b0f1759878f2935fd2f5a8b7c0bab599",
+      "uri": "repo://.agents/work-items/evidence/ACI-0302/dimension2-safety-negative-20261003045947.json",
+      "integrity_sha256": "11080f624807f222828f4e4a796bfb07b19fc6719e6eba6662712b94395de61d",
       "classification": "NO_PATIENT_DATA",
-      "note": "Executing identity recorded as cursor@host."
+      "note": "Executing identity recorded as antigravity@host."
     },
     "validation_principal_ref": {
       "kind": "spec",
       "uri": "repo://docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md",
       "integrity_sha256": "aa9e16ef96d8357a2158f98672268368e3b2cd8e34e75011c146d4d4973714c8",
       "classification": "NO_PATIENT_DATA",
-      "note": "Independent review is assigned to antigravity@host and has not run."
+      "note": "Independent review assigned to second principal (codex@host / copilot@host)."
     },
     "approval_principal_ref": {
       "kind": "approval_receipt",
       "uri": "repo://.agents/work-items/human-gates/G0-02-OWNER-POLICY-RULING.json",
       "integrity_sha256": "92e99c964d0b618e14574498cc5df664375b26b23ae6cc53b7fb095c64cc8ba1",
       "classification": "NO_PATIENT_DATA",
-      "note": "Project owner remains the approval principal. This rehearsal is not accepted."
+      "note": "Project owner remains approval principal. Rehearsal is not accepted."
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "ea2ed8f6236d7aa2093f5b00ee85e04d3562dec4c8c49b30aa267385c00137f1"
+  "parent_sha": "d5307786848d6f18718ed99bd178ef1d9ee91cdd",
+  "changed_paths": [
+    ".agents/work-items/ACI-0302.json",
+    ".agents/work-items/agent-outputs/ACI-0302.json",
+    ".agents/work-items/evidence/ACI-0302/dimension2-safety-negative-20261003045947.json",
+    ".agents/work-items/handoffs/ACI-0302.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "infra/operations/aci-0302/verify-dimension24-receipts.cjs",
+    "infra/operations/aci-0302/verify-dimension24-receipts.test.cjs",
+    "output/playwright/evidence/dimension2-20261003045947/01_dim2_doctor_workspace_authenticated.png",
+    "output/playwright/evidence/dimension2-20261003045947/02_dim2_patient_facts_review_panel.png",
+    "output/playwright/evidence/dimension2-20261003045947/03_dim2_formal_sign_blocked.png",
+    "output/playwright/simulate-dimension2-safety.cjs"
+  ],
+  "validation_state": "AWAITING_NON_IMPLEMENTER_REVIEW",
+  "production_ready": false,
+  "integrity_sha256": "c17da7de765b1159d116c1b839466c4036b50ea1458f22f1208ce4ce36ec1e13"
 }

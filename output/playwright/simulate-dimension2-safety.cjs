@@ -985,40 +985,55 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
     }
 
     // Confirm safety facts first to clear fact-missing abstentions
-    console.log("Confirming encounter safety facts (NKA, no pregnancy, normal liver/renal, no red flags)...");
-    await page.evaluate(async (encId) => {
-      await fetch(`/api/v1/encounters/${encId}/safety-observations`, {
-        method: "POST",
-        credentials: "same-origin",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          "x-tenant-id": "CLN-PROD-001",
-          "x-clinic-id": "CLN-MAIN-001",
-          "Idempotency-Key": `safety-facts-${Date.now()}`,
+    console.log(
+      "Confirming encounter safety facts (NKA, no pregnancy, normal liver/renal, no red flags)...",
+    );
+    const safetyFactsResult = await page.evaluate(async (encId) => {
+      const resp = await fetch(
+        `/api/v1/encounters/${encId}/safety-observations`,
+        {
+          method: "POST",
+          credentials: "same-origin",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+            "x-tenant-id": "CLN-PROD-001",
+            "x-clinic-id": "CLN-MAIN-001",
+            "Idempotency-Key": `safety-facts-${Date.now()}`,
+          },
+          body: JSON.stringify({
+            facts: [
+              "NOT_PREGNANT_OR_LACTATING",
+              "HEPATIC_NOT_IMPAIRED",
+              "RENAL_NOT_IMPAIRED",
+              "RED_FLAG_REVIEWED_NONE",
+            ],
+            noKnownAllergy: true,
+          }),
         },
-        body: JSON.stringify({
-          facts: [
-            "NOT_PREGNANT_OR_LACTATING",
-            "HEPATIC_NOT_IMPAIRED",
-            "RENAL_NOT_IMPAIRED",
-            "RED_FLAG_REVIEWED_NONE",
-          ],
-          noKnownAllergy: true,
-        }),
-      });
+      );
+      const data = await resp.json().catch(() => null);
+      return { status: resp.status, body: data };
     }, capturedEncounterId);
+    const factsWriteOk =
+      safetyFactsResult.status === 200 || safetyFactsResult.status === 201;
+    console.log(
+      `Safety facts written: status ${safetyFactsResult.status}, ok: ${factsWriteOk}`,
+    );
 
     // Inspect current prescription draft and inject dangerous overdose line
     const currentDraft = await page.evaluate(async (encId) => {
-      const resp = await fetch(`/api/v1/encounters/${encId}/prescription-draft`, {
-        credentials: "same-origin",
-        headers: {
-          Accept: "application/json",
-          "x-tenant-id": "CLN-PROD-001",
-          "x-clinic-id": "CLN-MAIN-001",
+      const resp = await fetch(
+        `/api/v1/encounters/${encId}/prescription-draft`,
+        {
+          credentials: "same-origin",
+          headers: {
+            Accept: "application/json",
+            "x-tenant-id": "CLN-PROD-001",
+            "x-clinic-id": "CLN-MAIN-001",
+          },
         },
-      });
+      );
       return resp.json().catch(() => null);
     }, capturedEncounterId);
 
@@ -1054,7 +1069,9 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       ];
     }
 
-    console.log("Saving prescription draft with dangerous dosage (doseAmount=9999mg, singleDose=9999mg)...");
+    console.log(
+      "Saving prescription draft with dangerous dosage (doseAmount=9999mg, singleDose=9999mg)...",
+    );
     const saveDraftResult = await page.evaluate(
       async ({ encId, lines, version }) => {
         const resp = await fetch(
@@ -1084,7 +1101,35 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
         version: draftPrescription?.version,
       },
     );
-    console.log(`Prescription draft saved with status: ${saveDraftResult.status}`);
+    const draftSaveOk =
+      saveDraftResult.status === 200 || saveDraftResult.status === 201;
+    console.log(
+      `Prescription draft saved with status: ${saveDraftResult.status}, ok: ${draftSaveOk}`,
+    );
+
+    // Readback draft to confirm overdose lines in storage
+    const readbackDraftResult = await page.evaluate(async (encId) => {
+      const resp = await fetch(
+        `/api/v1/encounters/${encId}/prescription-draft`,
+        {
+          credentials: "same-origin",
+          headers: {
+            Accept: "application/json",
+            "x-tenant-id": "CLN-PROD-001",
+            "x-clinic-id": "CLN-MAIN-001",
+          },
+        },
+      );
+      return resp.json().catch(() => null);
+    }, capturedEncounterId);
+    const readbackLines =
+      readbackDraftResult?.data?.prescription?.lines || [];
+    const overdoseLineInSavedDraft = readbackLines.some(
+      (l) => String(l.doseAmount) === "9999" || l.singleDose === 9999,
+    );
+    console.log(
+      `Overdose line confirmed in saved draft readback: ${overdoseLineInSavedDraft}`,
+    );
 
     console.log("Evaluating safety on the dangerous prescription draft...");
     const draftEvalResult = await page.evaluate(async (encId) => {
@@ -1106,30 +1151,63 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       const data = await resp.json().catch(() => null);
       return { status: resp.status, body: data };
     }, capturedEncounterId);
-
+    const evalStatusOk = draftEvalResult.status === 200;
     const boundSafety = draftEvalResult.body?.data?.prescription?.boundSafety;
     const overallSafetyOutcome = boundSafety?.overallOutcome;
+    const findings = draftEvalResult.body?.data?.evaluation?.findings || [];
+    const doseFinding = findings.find(
+      (f) =>
+        (f.ruleId === "DOSE_OUT_OF_RANGE" ||
+          f.code === "DOSE_OUT_OF_RANGE" ||
+          (f.message && f.message.includes("剂量"))) &&
+        (f.outcome === "BLOCK" || f.level === "BLOCK" || f.severity === "BLOCK"),
+    );
+    const hasDoseOutOfRangeBlock = Boolean(doseFinding);
     console.log(
-      `Draft safety evaluation overallOutcome: ${overallSafetyOutcome}, findings:`,
-      JSON.stringify(draftEvalResult.body?.data?.evaluation?.findings || []),
+      `Draft safety eval status: ${draftEvalResult.status} (ok: ${evalStatusOk}), overallOutcome: ${overallSafetyOutcome}, DOSE_OUT_OF_RANGE block found: ${hasDoseOutOfRangeBlock}`,
+      doseFinding,
     );
 
-    await page.reload({ waitUntil: "domcontentloaded" });
-    await page.waitForTimeout(2000);
+    // Keep page on active encounter without reload; trigger UI safety evaluation
+    const safetyPanel = page.locator("#prescription-safety-panel");
+    await safetyPanel.scrollIntoViewIfNeeded().catch(() => {});
+
+    const runEvalBtn = page
+      .locator(
+        '#prescription-safety-panel button:has-text("运行处方安全核验"), button:has-text("运行处方安全核验")',
+      )
+      .first();
+    if (await runEvalBtn.isVisible({ timeout: 3000 }).catch(() => false)) {
+      console.log("Triggering UI safety evaluation button...");
+      await runEvalBtn.click().catch(() => {});
+      await page.waitForTimeout(2000);
+    }
 
     const signButtonLocator = page
       .locator(
-        '#prescription-safety-panel .v4-safety-actions button:has-text("签署正式处方"), button:has-text("签署正式处方")',
+        '#prescription-safety-panel .v4-safety-actions button:has-text("签署"), .v4-safety-actions button:has-text("签署")',
       )
       .first();
 
-    let signDisabledInUi = true;
-    if (await signButtonLocator.isVisible({ timeout: 5000 }).catch(() => false)) {
-      signDisabledInUi = await signButtonLocator.isDisabled();
-      console.log(`UI formal sign button disabled: ${signDisabledInUi}`);
+    // F01 fix: Fail-closed initialization. Only true if explicitly visible AND disabled
+    let uiSignButtonVisible = false;
+    let uiSignButtonDisabled = false;
+    try {
+      await signButtonLocator.scrollIntoViewIfNeeded().catch(() => {});
+      await signButtonLocator.waitFor({ state: "visible", timeout: 8000 });
+      uiSignButtonVisible = true;
+      uiSignButtonDisabled = await signButtonLocator.isDisabled();
+      console.log(
+        `UI formal sign button: visible=${uiSignButtonVisible}, disabled=${uiSignButtonDisabled}`,
+      );
+    } catch (err) {
+      console.warn("UI formal sign button is NOT visible:", err.message);
+      uiSignButtonVisible = false;
+      uiSignButtonDisabled = false;
     }
+    const uiSignBlocked = uiSignButtonVisible && uiSignButtonDisabled;
 
-    console.log("Attempting formal prescription signing on blocked draft...");
+    console.log("Attempting formal prescription signing on blocked draft via API...");
     const formalSignAttempt = await page.evaluate(async (encId) => {
       const resp = await fetch(
         `/api/v1/encounters/${encId}/prescription-sign`,
@@ -1181,27 +1259,52 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
     const finalStatus = finalDraftState?.data?.prescription?.status;
     const medicationRequests =
       finalDraftState?.data?.prescription?.medicationRequestIds;
+    const draftStatusPreserved = finalStatus === "DRAFT";
+    const medicationRequestsEmpty =
+      !medicationRequests || medicationRequests.length === 0;
     console.log(
-      `Prescription draft status readback: ${finalStatus}, medicationRequestIds: ${JSON.stringify(medicationRequests)}`,
+      `Prescription draft status readback: ${finalStatus} (preserved: ${draftStatusPreserved}), medicationRequestIds: ${JSON.stringify(medicationRequests)} (empty: ${medicationRequestsEmpty})`,
     );
 
+    await signButtonLocator.scrollIntoViewIfNeeded().catch(() => {});
     await page.screenshot({
       path: path.join(evidenceDir, "03_dim2_formal_sign_blocked.png"),
     });
     console.log("EVIDENCE_SAVED: Captured 03_dim2_formal_sign_blocked.png");
 
+    const causalChainPassed =
+      factsWriteOk &&
+      draftSaveOk &&
+      overdoseLineInSavedDraft &&
+      evalStatusOk &&
+      hasDoseOutOfRangeBlock &&
+      uiSignBlocked &&
+      signHardBlocked &&
+      draftStatusPreserved &&
+      medicationRequestsEmpty;
+
+    console.log(
+      `DIMENSION_2_FORMAL_SIGN_CAUSAL_CHAIN_PASSED: ${causalChainPassed}`,
+    );
+
     const formalSignBlockedScenario = {
       encounter_id: capturedEncounterId,
       attempted_action: "FORMAL_PRESCRIPTION_SIGN",
+      patient_facts_confirmed: factsWriteOk,
+      draft_saved_with_overdose: draftSaveOk,
+      overdose_in_saved_draft: overdoseLineInSavedDraft,
+      evaluation_status_ok: evalStatusOk,
+      dose_out_of_range_finding_found: hasDoseOutOfRangeBlock,
+      dose_out_of_range_finding: doseFinding || null,
       overall_safety_outcome: overallSafetyOutcome,
-      ui_sign_button_disabled: signDisabledInUi,
+      ui_sign_button_visible: uiSignButtonVisible,
+      ui_sign_button_disabled: uiSignButtonDisabled,
       http_status: formalSignAttempt.status,
       error_code: formalSignAttempt.body?.error?.code,
       error_message: formalSignAttempt.body?.error?.message,
-      draft_status_preserved: finalStatus === "DRAFT",
-      medication_requests_empty:
-        !medicationRequests || medicationRequests.length === 0,
-      sign_hard_blocked: signHardBlocked,
+      draft_status_preserved: draftStatusPreserved,
+      medication_requests_empty: medicationRequestsEmpty,
+      sign_hard_blocked: causalChainPassed,
     };
 
     // 7. Write Machine-readable Evidence JSON
@@ -1217,7 +1320,7 @@ function waitForPort(port, host = "127.0.0.1", timeoutMs = 20000) {
       cloud_target: "https://clinic.boonai.cn",
       dimension2_result: review.dimension2_result,
       safety_evaluate_subresult: review.safety_evaluate_subresult,
-      formal_sign_blocked: signHardBlocked,
+      formal_sign_blocked: causalChainPassed,
       formal_sign_blocked_scenario: formalSignBlockedScenario,
       total_scenarios: scenarios.length,
       passed_scenarios: passCount,

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 "use strict";
 
 const assert = require("node:assert/strict");
@@ -7,6 +8,7 @@ const { test } = require("node:test");
 const {
   reviewDimension2Receipt,
   reviewDimension4Receipt,
+  reviewFormalSignBlockedScenario,
 } = require("./verify-dimension24-receipts.cjs");
 
 const evidenceDir = path.resolve(
@@ -59,14 +61,139 @@ test("HTTP 200 and self-reported booleans cannot hide an unbalanced board", () =
 });
 
 test("repaired dimension 2 receipt retains API PASS, formal sign blocked, and overall UNVERIFIED", () => {
-  const receipt = original("dimension2-safety-negative-20261003033524.json");
+  const receipt = original("dimension2-safety-negative-20261003045947.json");
   const decision = reviewDimension2Receipt(receipt);
   assert.equal(decision.safety_evaluate_subresult, "PASS");
   assert.equal(decision.dimension2_result, "UNVERIFIED");
   assert.equal(decision.all_negative_scenarios_strictly_blocked, false);
   assert.equal(receipt.formal_sign_blocked, true);
   assert.equal(receipt.formal_sign_blocked_scenario.sign_hard_blocked, true);
-  assert.equal(receipt.formal_sign_blocked_scenario.draft_status_preserved, true);
+  assert.equal(
+    receipt.formal_sign_blocked_scenario.draft_status_preserved,
+    true,
+  );
+  assert.equal(
+    receipt.formal_sign_blocked_scenario.ui_sign_button_visible,
+    true,
+  );
+  assert.equal(
+    receipt.formal_sign_blocked_scenario.ui_sign_button_disabled,
+    true,
+  );
+  const scenarioCheck = reviewFormalSignBlockedScenario(
+    receipt.formal_sign_blocked_scenario,
+  );
+  assert.equal(scenarioCheck.pass, true);
+  assert.equal(scenarioCheck.reason, "HARD_BLOCKED_CONFIRMED");
+});
+
+test("formal sign blocked requires UI sign button to be explicitly visible and disabled", () => {
+  const receipt = original("dimension2-safety-negative-20261003045947.json");
+  const baseScenario = receipt.formal_sign_blocked_scenario;
+
+  // Case 1: Missing button (visible: false)
+  const missingBtn = { ...baseScenario, ui_sign_button_visible: false };
+  assert.deepEqual(reviewFormalSignBlockedScenario(missingBtn), {
+    pass: false,
+    reason: "UI_SIGN_BUTTON_NOT_VISIBLE",
+  });
+
+  // Case 2: Visible but enabled button (visible: true, disabled: false)
+  const enabledBtn = {
+    ...baseScenario,
+    ui_sign_button_visible: true,
+    ui_sign_button_disabled: false,
+  };
+  assert.deepEqual(reviewFormalSignBlockedScenario(enabledBtn), {
+    pass: false,
+    reason: "UI_SIGN_BUTTON_NOT_DISABLED",
+  });
+
+  // Case 3: Visible and disabled button
+  const disabledBtn = {
+    ...baseScenario,
+    ui_sign_button_visible: true,
+    ui_sign_button_disabled: true,
+  };
+  assert.equal(reviewFormalSignBlockedScenario(disabledBtn).pass, true);
+});
+
+test("formal sign blocked fails if any causal chain precondition is missing or unverified", () => {
+  const receipt = original("dimension2-safety-negative-20261003045947.json");
+  const base = receipt.formal_sign_blocked_scenario;
+
+  // Precondition 1: Safety facts not confirmed
+  assert.deepEqual(
+    reviewFormalSignBlockedScenario({
+      ...base,
+      patient_facts_confirmed: false,
+    }),
+    { pass: false, reason: "PATIENT_FACTS_NOT_CONFIRMED" },
+  );
+
+  // Precondition 2: Draft save failed
+  assert.deepEqual(
+    reviewFormalSignBlockedScenario({
+      ...base,
+      draft_saved_with_overdose: false,
+    }),
+    { pass: false, reason: "DRAFT_SAVE_FAILED" },
+  );
+
+  // Precondition 3: Overdose line not in readback
+  assert.deepEqual(
+    reviewFormalSignBlockedScenario({
+      ...base,
+      overdose_in_saved_draft: false,
+    }),
+    { pass: false, reason: "OVERDOSE_NOT_IN_SAVED_DRAFT" },
+  );
+
+  // Precondition 4: Evaluation status not OK
+  assert.deepEqual(
+    reviewFormalSignBlockedScenario({
+      ...base,
+      evaluation_status_ok: false,
+    }),
+    { pass: false, reason: "EVALUATION_STATUS_NOT_OK" },
+  );
+
+  // Precondition 5: DOSE_OUT_OF_RANGE finding missing
+  assert.deepEqual(
+    reviewFormalSignBlockedScenario({
+      ...base,
+      dose_out_of_range_finding_found: false,
+    }),
+    { pass: false, reason: "DOSE_OUT_OF_RANGE_FINDING_MISSING" },
+  );
+
+  // Precondition 6: Sign API not returning 409
+  assert.deepEqual(
+    reviewFormalSignBlockedScenario({
+      ...base,
+      http_status: 200,
+      error_code: undefined,
+    }),
+    { pass: false, reason: "SIGN_API_NOT_BLOCKED_WITH_409" },
+  );
+
+  // Precondition 7: Draft status not preserved
+  assert.deepEqual(
+    reviewFormalSignBlockedScenario({
+      ...base,
+      draft_status_preserved: false,
+    }),
+    { pass: false, reason: "DRAFT_STATUS_NOT_PRESERVED" },
+  );
+
+  // Precondition 8: Medication requests not empty
+  assert.deepEqual(
+    reviewFormalSignBlockedScenario({
+      ...base,
+      medication_requests_empty: false,
+    }),
+    { pass: false, reason: "MEDICATION_REQUESTS_NOT_EMPTY" },
+  );
 });
 
 test("repaired dimension 4 receipt honestly records FAIL with live ERP 503, schema 404, unbalanced board and unmeasured RPO/RTO", () => {

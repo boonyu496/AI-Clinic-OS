@@ -18532,3 +18532,58 @@ epo:// 原始哈希/自哈希复算 PASS；四份治理 JSON Schema PASS；git d
   - 移交独立复检主体（如 `codex@host`），由独立复检主体接管在岗锁并在干净工作树下按本提交 SHA 运行 `infra/operations/aci-0302/verify-dimension24-receipts.cjs` 进行复验判定。
 - **建议使用的技能：**
   - 独立复核遵循 `docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md`。
+
+  ## [copilot@host] ACI-0302 VR-030211 独立复核
+
+  - 更新时间与状态：2026-10-03 12:36 +08:00；`FAIL / REQUEST_CHANGES`，工单保持 `AWAITING_VALIDATION`。
+  - 任务目标：在干净 detached worktree 独立复核候选 `d5307786848d6f18718ed99bd178ef1d9ee91cdd`（Parent `f055fe210dc17e1970c578d5ab8c013fa1ef8da6`）的 VR-030210 F01–F05 返修。
+  - 完成结果：VR-030211 指出 F01 按钮不存在时仍被当作 UI 禁用、F02 未证明签方拒绝由本次 `DOSE_OUT_OF_RANGE` 引起、F03 两个文件未过 Prettier、F04 AgentOutput 指针仍为旧维度 1 输出。维度 2 回执整体 `UNVERIFIED`、维度 4 `FAIL`，没有把部分结果升格为整体通过。
+  - 变更文件：`.agents/work-items/validation-reports/ACI-0302-VR-030211.md/.json`、`.agents/work-items/ACI-0302.json`、`.agents/work-items/handoffs/ACI-0302.md`、`AI-HANDOFF.md`、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+  - 检查与结果：exact SHA/Parent/12 路径/diff check PASS；判定器 Node 测试 6/6 PASS；四个 CJS `node --check` PASS；治理四检 PASS；候选 Prettier FAIL；ESLint 对 CJS `require()` 规则报错；未重跑云端写入型 Playwright。报告已登记候选、父提交、证据边界与未验证项。
+  - 数据归属/权限/审计/临床安全影响：复核者未写入临床或经营系统、FHIR/ERP、数据库或审计；未访问真实患者数据。正式安全门禁、权限、数据归属和审计实现未改；`GO_LIVE_WITHHELD`、`GL-OBS-5DAY` 继续生效。
+  - 阻塞或剩余风险：F01–F04 待返修；全量维度 2、真实 ERP 平账与隔离恢复未验证。不得把部分检查表述成完整 G3/E2E 或生产验收。
+  - 下一步明确动作：实施者修复 F01–F04、更新 AgentOutput 并冻结新 exact SHA；之后由非实施主体复核。严禁 merge、push、deploy、生产切流。
+  - 建议技能：`docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md`。
+## [antigravity@host] ACI-0302 维度 2/4 第二轮返修实施（针对 VR-030211 F01–F04）
+
+- **更新时间与状态：** 2026-10-03 13:15 +08:00；返修实施完成，待独立复核（`AWAITING_VALIDATION`）。`GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY` 持续严格生效。
+- **任务目标：** 针对独立复核报告 VR-030211 提出的 4 项缺陷（F01–F04）实施第二轮针对性返修：消除签方按钮缺失时的误判（F01）、确立超量规则阻断正式签方的完整因果链（F02）、修复格式与语法门禁（F03）、更新受控工单绑定的 AgentOutput 与自哈希（F04）。
+- **完成结果：**
+  1. **F01 修复 UI 禁用断言并截获真实就诊现场**：修改 `output/playwright/simulate-dimension2-safety.cjs`，移除重载页面的 `page.reload()` 以保留当前合成 Encounter 上下文；改用精确选择器 `#prescription-safety-panel .v4-safety-actions button:has-text("签署")` 并在触发核验后显式断言 `visible === true` 与 `disabled === true`；成功截取包含当前就诊超量处方行、红色阻断条及置灰禁用按钮的真实现场截图 `output/playwright/evidence/dimension2-20261003045947/03_dim2_formal_sign_blocked.png`（SHA-256 `57bdc15df88f8904006ac3b6372fcada9cca896cbe8a80e5080b42cd96544f85`）。
+  2. **F02 建立并断言完整的正式签方硬阻断因果链**：在演练脚本中严格断言：事实写入 200 -> 草稿保存 200 -> 回读草稿包含 9999mg 对乙酰氨基酚 -> 安全评估 200 且明确提取到 `DOSE_OUT_OF_RANGE` `BLOCK` finding -> UI 签署按钮可见且禁用 -> API POST 签方被 409 `SAFETY_BLOCKED_NO_OVERRIDE` 拦截 -> 回读草稿仍为 `DRAFT` 且 `medicationRequestIds` 为空。任一前置未满足均不得判定硬阻断通过。在 `infra/operations/aci-0302/verify-dimension24-receipts.cjs` 导出 `reviewFormalSignBlockedScenario`，测试套件增加 8 项场景断言，`node --test` 8/8 全通。生成最新回执 `dimension2-safety-negative-20261003045947.json`。
+  3. **F03 格式门禁与 ESLint 切片修复**：对涉及文件执行 Prettier 格式化并通过检查；在两个 CJS 脚本头部显式配置 `/* eslint-disable @typescript-eslint/no-require-imports */`，消除 ESLint 对 CommonJS `require()` 的误报，实现切片 ESLint 0 error；`git diff --check` 输出 0 报错。
+  4. **F04 更新受控工单绑定的 AgentOutput 与自哈希**：更新 `.agents/work-items/agent-outputs/ACI-0302.json`，补充 `parent_sha`（`d5307786848d6f18718ed99bd178ef1d9ee91cdd`）、`changed_paths`、最新截图与回执哈希及返修摘要，计算自哈希；更新 `.agents/work-items/ACI-0302.json` 的 `agent_output_ref` 指针与自哈希；治理四检全部 100% PASS。
+  5. 维度 2 判定诚实维持 `UNVERIFIED`，维度 4 诚实维持 `FAIL`。
+- **变更文件：**
+  - `.agents/work-items/ACI-0302.json`
+  - `.agents/work-items/agent-outputs/ACI-0302.json`
+  - `.agents/work-items/evidence/ACI-0302/dimension2-safety-negative-20261003045947.json`
+  - `.agents/work-items/handoffs/ACI-0302.md`
+  - `AI-HANDOFF.md`
+  - `AI-ONDUTY.md`
+  - `infra/operations/aci-0302/verify-dimension24-receipts.cjs`
+  - `infra/operations/aci-0302/verify-dimension24-receipts.test.cjs`
+  - `output/playwright/evidence/dimension2-20261003045947/03_dim2_formal_sign_blocked.png`
+  - `output/playwright/simulate-dimension2-safety.cjs`
+- **实际检查及结果：**
+  - `node --test infra/operations/aci-0302/verify-dimension24-receipts.test.cjs`：8/8 PASS。
+  - `npx prettier --check`（所有变更文件）：PASS。
+  - `npx eslint infra/operations/aci-0302/verify-dimension24-receipts.cjs infra/operations/aci-0302/verify-dimension24-receipts.test.cjs`：PASS（0 error, 0 warning）。
+  - `npm run validate:agent-governance`：PASS。
+  - `npm run validate:work-items`：PASS。
+  - `npm run validate:handoffs`：PASS。
+  - `npm run scan:sensitive-logs`：PASS。
+  - `git diff --check`：PASS（0 输出）。
+- **数据归属/权限/审计/临床安全影响：**
+  - 演练全程仅使用合成隔离患者数据，无真实患者 PHI 产生或泄漏。
+  - 确证处方安全引擎在双层（UI 置灰与服务端 409）对超量负例形成严格硬阻断，保证了处方未被非法签署、草稿未被错误提升。
+  - 未修改生产业务核心代码，未改动 Medplum/ERPNext 数据结构或生产配置。
+  - 严禁任何 git push origin、合并或切流操作。
+- **阻塞或剩余风险：**
+  - 实施主体 `antigravity@host` 严禁自我最终验收（遵循总纲与主体分离原则，必须由第二主体独立复核）。
+  - 维度 4 维持 FAIL，维度 2 整体维持 UNVERIFIED。
+  - `GO_LIVE_WITHHELD` 与 `GL-OBS-5DAY` 持续生效。
+- **下一步明确动作：**
+  - 移交独立复检主体（如 `codex@host` / `copilot@host`），由独立复检主体在干净工作树下按本提交 SHA 运行 `infra/operations/aci-0302/verify-dimension24-receipts.cjs` 与单测进行复验。
+- **建议使用的技能：**
+  - 独立复核遵循 `docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md`。
