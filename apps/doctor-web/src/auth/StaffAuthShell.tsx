@@ -242,12 +242,11 @@ export function StaffAuthShell({
     }
   }
 
-  async function completeMfa(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!/^\d{6}$/.test(mfaCode)) return;
+  async function completeMfa(codeToSubmit = mfaCode) {
+    if (!/^\d{6}$/.test(codeToSubmit)) return;
     setMessage(undefined);
     try {
-      const session = await createStaffSession(mfaCode);
+      const session = await createStaffSession(codeToSubmit);
       if (!applyStaffSession(session)) {
         return;
       }
@@ -426,11 +425,7 @@ export function StaffAuthShell({
               )}
             </section>
           ) : state === "mfa_required" ? (
-            <form
-              className="auth-form"
-              autoComplete="off"
-              onSubmit={(event) => void completeMfa(event)}
-            >
+            <div className="auth-form" role="region" aria-label="双因子验证">
               <StatusBadge tone="warning">需要二次验证</StatusBadge>
               <h1>输入动态验证码</h1>
               <p>
@@ -443,7 +438,7 @@ export function StaffAuthShell({
                   <div
                     className="mfa-pin-slots"
                     role="group"
-                    aria-label="动态验证码六位数字"
+                    aria-label="安全字符六位数字"
                   >
                     {[0, 1, 2, 3, 4, 5].map((index) => (
                       <input
@@ -451,21 +446,22 @@ export function StaffAuthShell({
                         ref={(element) => {
                           mfaInputs.current[index] = element;
                         }}
+                        id={`auth-cell-${index}`}
+                        name={`auth_cell_${index}`}
                         aria-autocomplete="none"
                         aria-label={
-                          index === 0
-                            ? "6 位验证码"
-                            : `第 ${index + 1} 位验证码`
+                          index === 0 ? "6 位验证码" : `第 ${index + 1} 位`
                         }
                         autoCapitalize="off"
                         autoComplete="off"
                         autoCorrect="off"
-                        autoFocus={index === 0}
                         className="mfa-pin-slot"
                         data-1p-ignore="true"
+                        data-bwignore="true"
                         data-form-type="other"
                         data-lpignore="true"
                         inputMode="numeric"
+                        maxLength={index === 0 ? 6 : 1}
                         onChange={(event) => {
                           const digits = event.target.value.replace(/\D/gu, "");
                           const slots = mfaCode.padEnd(6, " ").split("");
@@ -477,14 +473,23 @@ export function StaffAuthShell({
                             slots[index + offset] = digits[offset] ?? " ";
                           }
                           if (!digits) slots[index] = " ";
-                          setMfaCode(slots.join("").trimEnd());
-                          if (digits)
-                            mfaInputs.current[
-                              Math.min(index + digits.length, 5)
-                            ]?.focus();
+                          const nextCode = slots.join("").trimEnd();
+                          setMfaCode(nextCode);
+                          if (digits) {
+                            const nextIndex = Math.min(
+                              index + digits.length,
+                              5,
+                            );
+                            mfaInputs.current[nextIndex]?.focus();
+                          }
                         }}
                         onKeyDown={(event) => {
-                          if (
+                          if (event.key === "Enter") {
+                            event.preventDefault();
+                            if (/^\d{6}$/.test(mfaCode)) {
+                              void completeMfa(mfaCode);
+                            }
+                          } else if (
                             event.key === "Backspace" &&
                             !mfaCode[index] &&
                             index > 0
@@ -508,9 +513,7 @@ export function StaffAuthShell({
                             Math.min(digits.length, 5)
                           ]?.focus();
                         }}
-                        pattern="[0-9]"
                         placeholder=" "
-                        required
                         spellCheck={false}
                         value={mfaCode[index] ?? ""}
                       />
@@ -528,8 +531,9 @@ export function StaffAuthShell({
 
               <Button
                 disabled={!/^\d{6}$/.test(mfaCode)}
-                type="submit"
+                type="button"
                 variant="primary"
+                onClick={() => void completeMfa(mfaCode)}
               >
                 验证并进入工作台
               </Button>
@@ -545,7 +549,7 @@ export function StaffAuthShell({
                   返回重新登录
                 </button>
               </div>
-            </form>
+            </div>
           ) : state === "exchanging" || state === "redirecting" ? (
             <section aria-live="polite">
               <StatusBadge tone="neutral">正在验证</StatusBadge>

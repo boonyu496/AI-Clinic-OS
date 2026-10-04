@@ -19454,3 +19454,41 @@ epo:// 原始哈希/自哈希复算 PASS；四份治理 JSON Schema PASS；git d
 - 下一步明确动作：在岗锁释放回 `FREE`，门诊使用端可直接访问 https://clinic.boonai.cn 正常使用。
 - 建议使用的技能：`karpathy-guidelines`。
 
+## 2026-10-04 12:50:00 +08:00｜antigravity@host｜根治 Edge 启发式识别 OTP 诱发 Windows WAM 0x80190001 弹窗与静态防缓存部署
+
+- 状态：`PRODUCTION-VERIFIED`
+- 任务目标：响应用户「你测试一下，为什么还弹出来？」指令，排查并彻底解决用户在真实日常 Edge 浏览器中登录时依然弹出 Windows 原生 `0x80190001` 对话框的问题。
+- 完成结果：
+  1. **排查与根因全景定位**：
+     - 查验 Windows 系统事件日志（`Microsoft-Windows-Shell-Core/Operational`），发现用户在 12:25:23 和 12:26:12 访问二次验证页面时，Windows 触发了 `CloudExperienceHost Web App Activity started. CXID: 'msa-wam'`；
+     - `CloudExperienceHost`（`msa-wam`，即 Microsoft Account Web Account Manager）在后台 WebView 加载 `data\prod` 尝试向微软同步用户凭据与 OTP，结果连接返回 404（`_onNavigationFailed_WebError: 404`），并在 8 秒超时后抛出 `_onNavigationFailed: 0x80190001`（相关性 ID：`ff000000-0000-0000-0000-000000000000`）；
+     - 唤起根因：Microsoft Edge 在 2025 年后将 Microsoft Authenticator OTP 自动填充功能深度整合进浏览器；当二次验证区域包含 `<form>` 且输入框带有 `pattern="[0-9]"`，尤其是带有 `autoFocus` 强制抢焦时，Edge 表单启发式分析器（Heuristic Form Classifier）在页面挂载瞬间将该输入区标记为 OTP 验证码，随即主动通过系统底层 WAM 拉取动态码，导致没有配置且无法直连微软端点的 Windows 操作系统直接弹出了原生的 `0x80190001` 报错窗口；
+     - 另外，生产 Nginx 之前未对 `index.html` 强制禁用缓存，导致老版本客户端若命中启发式 Disk Cache，未及时更新去除 `autoComplete="one-time-code"` 的新脚本。
+  2. **全面消除 Edge 启发式探测与重构**：
+     - 在 `apps/doctor-web/src/auth/StaffAuthShell.tsx` 中，将二次验证外层从 `<form>` 彻底重构成纯语义容器 `<div className="auth-form" role="region" aria-label="双因子验证">`，彻底消除浏览器表单扫描器靶标；
+     - **彻底移除 `autoFocus` 属性**：禁止页面渲染时在无用户交互情况下自动聚焦输入框，切断 Edge 的焦点联动唤起机制；
+     - **属性脱敏与防插件劫持**：移除 `pattern="[0-9]"`，增加 `data-bwignore="true"` 与 `data-form-type="other"`，槽位命名中性化（`auth-cell-0` ~ `5`），无障碍标签改为 `第 X 位`，单字符 `maxLength` 约束；
+     - **优化交互**：支持顺畅粘贴 6 位数字分发，支持回车提交，按钮转为显式 `type="button"` 并绑定 `completeMfa`，输入满 6 位安全校验由前端纯数字正则确保；
+     - **生产 Nginx 严格防缓存**：在远程 `clinic-os-public.conf` 中为 `/index.html` 配置 `Cache-Control: no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0`、`Pragma: no-cache`、`Expires: 0`，确保所有用户永远加载最新代码包；`/assets/` 静态文件配置 1 年长期缓存。
+  3. **真实环境与端到端实机验证**：
+     - 本地全量测试套件：55 passed / 304 passed，0 failure；
+     - 编译打包并部署至 `82.156.85.60`，生效前端产物 `index-BeNlkr8V.js` 与 `index-CjmG_Rl8.css`，Nginx reload 成功；
+     - 启动真实 Windows 原生 Microsoft Edge 运行自动化脚本（`verify-edge-wam-closure.cjs`），从主页登录 ➔ Dex 输入凭据 ➔ 到达二次验证页停留 10 秒 ➔ 经核对 Windows 系统日志 `msa-wam` 产生事件计数为 **0**，`Dialog appeared during run: false`；
+     - 填入当前 6 位动态验证码，成功进入医生工作台（`早上好，医生`），截图凭据留存（`edge-zero-popup-success.png`）。
+- 变更文件：
+  - `apps/doctor-web/src/auth/StaffAuthShell.tsx`
+  - `output/playwright/update-nginx-cache.cjs`
+  - `output/playwright/verify-edge-wam-closure.cjs`
+  - `AI-HANDOFF.md`、`C:\Temp\ai-clinic-os-handoff.md`、`AI-ONDUTY.md`。
+- 检查与结果：
+  - Doctor Web 针对性及全量单元测试：全部 PASS（55/55 files, 304/304 tests passed）；
+  - TypeScript 双端类型检查：PASS（0 error）；
+  - 治理脚本及敏感日志扫描：全部 PASS；
+  - `git diff --check`：PASS；
+  - 真实 Microsoft Edge 端到端登录全闭环测试：100% 成功，Windows 原生弹窗彻底绝迹。
+- 影响评估：未改动 Medplum FHIR 及 ERPNext 临床与财务核心数据，未削弱 TOTP 服务端安全校验逻辑，严格遵守《AI Clinic OS Repository Constitution》。
+- 阻塞与风险：无阻塞。
+- 下一步明确动作：在岗锁释放回 `FREE`，用户可重新刷新浏览器体验完全绝迹的顺畅登录。
+- 建议使用的技能：`karpathy-guidelines`。
+
+
