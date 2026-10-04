@@ -1,0 +1,59 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0303a001-2026-4303-a303-000000000001",
+  "work_item_id": "ACI-0303",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "orchestrator",
+  "correlation_id": "0303a001-2026-4303-a303-000000000002",
+  "causation_id": "0303a001-2026-4303-a303-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0303-owner-defect-fix-authorization.json",
+        "integrity_sha256": "32eeced90bb750c5d59032d430f6fbb6387c8e2a50d7e7432748a198a75e56e4",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized defect remediation and UI unification implementation."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0303a00100000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "evidence": [],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0303-INDEPENDENT-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["independent_review"]
+      }
+    ]
+  },
+  "description": "Fix 9 clinical safety and usability defects reported in doctor UI testing report, and modernize Dex OIDC / TOTP MFA authentication UI to achieve unified gold edition aesthetics.",
+  "requested_actions": [
+    "Block prescription signing on quantity and frequency/duration mismatch",
+    "Upgrade unestablished allergy mentioned in clinical note to CONFLICT fact",
+    "Enforce practitioner real name verification during prescription signing",
+    "Modernize login and MFA UI with 6-digit PIN input, timer pulse, and SVG branding",
+    "Fix Dex header.html closing tags bug and align CSS",
+    "Remove misleading wizard button copy in DoctorWorkspacePanel"
+  ],
+  "constraints": [
+    "Never weaken clinical safety checks",
+    "Never expose real patient data or secrets",
+    "Maintain backward compatibility with test contracts",
+    "No remote push, keep GO_LIVE_WITHHELD"
+  ]
+}

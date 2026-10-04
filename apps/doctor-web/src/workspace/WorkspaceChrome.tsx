@@ -221,14 +221,45 @@ export function WorkspaceChrome({
               onClick={onLogout}
               type="button"
             >
-              <span className="v4-header-doctor-avatar" aria-hidden="true">
-                陈
-              </span>
-              <span className="v4-header-doctor-name">
-                {signingOut
-                  ? "正在安全退出…"
-                  : `${operatorLabel ?? (role === "DOCTOR" ? "陈医生 · 主治" : workspaceUserChip(role))} ⌄`}
-              </span>
+              {(() => {
+                const isNameNotEstablished =
+                  operatorLabel?.includes("姓名未建立") ?? false;
+                const initialChar = isNameNotEstablished
+                  ? "?"
+                  : (operatorLabel
+                      ? operatorLabel
+                          .replace(/^Dr\.\s*|医生|护士|管理员/gu, "")
+                          .trim()
+                          .charAt(0)
+                      : role === "DOCTOR"
+                        ? "医"
+                        : role === "NURSE"
+                          ? "护"
+                          : "管") || "医";
+                return (
+                  <>
+                    <span
+                      className={`v4-header-doctor-avatar ${isNameNotEstablished ? "v4-header-doctor-avatar--warning" : ""}`}
+                      aria-hidden="true"
+                    >
+                      {initialChar}
+                    </span>
+                    <span className="v4-header-doctor-name">
+                      {signingOut
+                        ? "正在安全退出…"
+                        : `${operatorLabel ?? (role === "DOCTOR" ? "接诊医师" : workspaceUserChip(role))} ⌄`}
+                    </span>
+                    {isNameNotEstablished ? (
+                      <span
+                        className="v4-header-doctor-warning-badge"
+                        title="执业信息待补充，正式签署处方需完整医师姓名"
+                      >
+                        ⚠️ 执业信息待补充
+                      </span>
+                    ) : null}
+                  </>
+                );
+              })()}
             </button>
           </div>
         </header>

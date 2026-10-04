@@ -39,6 +39,8 @@
 
 ## 本地自检（不 SSH）
 
+Dex 登录模板由本目录 `dex-web/` 提供，临床机 Compose 以只读方式挂载到 `/srv/dex/web`，`dex.yaml.example` 的 `frontend.dir` 指向该目录。部署装配时须将模板目录与 Compose 一并交付；预览环境模板不是生产挂载路径。此处仅校验物料，不代表生产 Dex 页面已实机验证。
+
 ```text
 corepack pnpm test:production-platform
 corepack pnpm validate:deployment-security

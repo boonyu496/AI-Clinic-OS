@@ -1799,6 +1799,39 @@ export async function getDoctorWorkspace(
   return response.data.workspace;
 }
 
+export async function getTodayBoardVisitHeaders(
+  encounterIds: readonly string[],
+): Promise<
+  Array<{
+    encounterId: string;
+    patient: PatientSafetyProfile;
+    encounter: EncounterSummary;
+  }>
+> {
+  const response = await apiRequest<{
+    data: {
+      headers: Array<{
+        encounterId: string;
+        patient: PatientSafetyProfile;
+        encounter: EncounterSummary;
+      }>;
+    };
+  }>("/v1/doctor-workspace/visit-headers", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ encounterIds }),
+  });
+  if (!Array.isArray(response.data?.headers))
+    throw new Error("接诊摘要响应格式不正确。");
+  const requested = new Set(encounterIds);
+  return response.data.headers.filter(
+    (item) =>
+      requested.has(item.encounterId) &&
+      item.encounter.id === item.encounterId &&
+      item.encounter.patientId === item.patient.id,
+  );
+}
+
 function historyFact(
   id: string,
   summary: string,

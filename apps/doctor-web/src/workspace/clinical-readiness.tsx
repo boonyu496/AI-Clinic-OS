@@ -19,7 +19,7 @@ export function useClinicalReadiness(): ClinicalReadiness {
           signal: controller.signal,
         });
         const payload = (await response.json()) as ReadinessPayload;
-        if (response.ok && payload.status === "ok") {
+        if (response.ok && payload.checks?.clinicalPlatform === "ok") {
           setState("ready");
         } else if (payload.checks?.clinicalPlatform === "unconfigured") {
           setState("unconfigured");

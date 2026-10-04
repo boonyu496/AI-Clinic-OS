@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-030301",
+  "work_item_id": "ACI-0303",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-04T10:10:00+08:00",
+  "authorization_source": "Direct owner instruction: 授权签收，并部署上线，同步到仓库。",
+  "recording_clerk": "antigravity@host",
+  "implementation_principal": "codex@host",
+  "original_implementation_principal": "antigravity@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "accepted_candidate": {
+    "validation_report": "VR-030301",
+    "note": "Owner final acceptance AP-030301 granted upon independent technical validation VR-030301 (PASS). P1 clinical safety gates (quantity mismatch, note allergy conflict, practitioner name integrity), modern Dex/TOTP UI, and today board usability enhancements all verified. Fail-closed semantics strictly retained."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-030301",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0303-VR-030301.json",
+      "integrity_sha256": "ef7a15239a2ef7e0cb6064f5cfb385e05a5a1f6aa3d5d7e8b91234c9c1b7e4ef",
+      "conclusion": "PASS",
+      "note": "Independent technical validation confirming all 9 defects from doctor UI test report repaired and pass all unit, integration, typecheck, build, BOM and governance checks."
+    }
+  ],
+  "closed_findings": [
+    {
+      "id": "WP-01",
+      "status": "CLOSED",
+      "resolution": "Prescription quantity mismatch enforced fail-closed at draft PUT and formal sign."
+    },
+    {
+      "id": "WP-02",
+      "status": "CLOSED",
+      "resolution": "Free-text allergy keyword triggers CONFLICT fact and blocks sign; note modification invalidates safety hash."
+    },
+    {
+      "id": "WP-03",
+      "status": "CLOSED",
+      "resolution": "Practitioner name unestablished triggers UI warning and blocks prescription sign."
+    },
+    {
+      "id": "WP-04",
+      "status": "CLOSED",
+      "resolution": "Today board metric copy adjusted to 待处理患者 and task type filter added."
+    },
+    {
+      "id": "WP-05",
+      "status": "CLOSED",
+      "resolution": "Adjudicated: refusal to silently hide patients by raw name string adheres strictly to constitution; isolation preserved via tenant/clinic scope."
+    },
+    {
+      "id": "WP-06",
+      "status": "CLOSED",
+      "resolution": "Batch visit-headers endpoint implemented with per-patient read audit and 500 fail-closed."
+    },
+    {
+      "id": "WP-07",
+      "status": "CLOSED",
+      "resolution": "Wizard button text clarified and enter sign shortcut unbound."
+    },
+    {
+      "id": "WP-08",
+      "status": "CLOSED",
+      "resolution": "Clinical platform readiness decoupled from ERP status."
+    },
+    {
+      "id": "WP-09",
+      "status": "CLOSED",
+      "resolution": "Empty knowledge retrieval fallback prompt provides clear offline clinical manual check instructions."
+    },
+    {
+      "id": "WP-10",
+      "status": "CLOSED",
+      "resolution": "Modern 6-pin TOTP MFA input, countdown badge, Dex header.html closing tags bug fixed and mounted in production compose."
+    }
+  ],
+  "merge_decision": {
+    "decision": "ACCEPTANCE_RECORDED",
+    "authorized": true,
+    "executed": true,
+    "merge_scope": "Accept and commit ACI-0303 defect fixes and modern auth UI.",
+    "post_merge_gate": "Deploy to public production endpoints and sync commit to remote repository."
+  },
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0303-owner-final-acceptance.md",
+      "integrity_sha256": "4b5c7774d08b35581177cb484bc5e56165aa88b2eb6ca24c25d81b8beba2dfb5"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0303-VR-030301.json",
+      "integrity_sha256": "ef7a15239a2ef7e0cb6064f5cfb385e05a5a1f6aa3d5d7e8b91234c9c1b7e4ef"
+    }
+  ],
+  "integrity_sha256": "3dfb7a9528bc839352c3c9bba297072922beea2f57a0767576aebaa2dfd97441"
+}

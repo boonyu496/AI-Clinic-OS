@@ -66,7 +66,7 @@ export function fixedDailyAdministrations(
 function parsePositiveDecimal(
   value: string,
 ): { digits: bigint; scale: number } | undefined {
-  const match = value.trim().match(/^(\d+)(?:\.(\d{1,4}))?$/);
+  const match = value.trim().match(/^(\d+)(?:\.(\d{1,6}))?$/);
   if (!match?.[1]) return undefined;
   const fraction = match[2] ?? "";
   const digits = BigInt(`${match[1]}${fraction}`);
@@ -88,22 +88,123 @@ export function suggestedDispenseTotal(input: {
   frequency: string;
   durationDays: string;
   dispensingUnit: string;
+  doseProfile?: {
+    strengthAmount: string;
+    strengthUnit: string;
+    dispensingUnit: string;
+  };
 }): { quantity: string; unitLabel: string } | undefined {
-  if (!input.doseUnit || input.doseUnit !== input.dispensingUnit) {
-    return undefined;
-  }
-  const times = fixedDailyAdministrations(input.frequency);
-  if (times === undefined) return undefined;
-  const dose = parsePositiveDecimal(input.doseAmount);
-  const days = parsePositiveDecimal(input.durationDays);
-  if (!dose || !days) return undefined;
-  const quantity = formatDecimal(
-    dose.digits * days.digits * BigInt(times),
-    dose.scale + days.scale,
-  );
+  const quantity = expectedQuantity(input, input.doseProfile);
+  if (!quantity) return undefined;
   const unitLabel = usageOptionLabel(
     dispensingUnitOptions,
     input.dispensingUnit,
   );
   return { quantity, unitLabel };
+}
+
+function expectedQuantity(
+  line: {
+    doseAmount: string;
+    doseUnit: string;
+    frequency: string;
+    durationDays: string;
+    dispensingUnit: string;
+  },
+  profile?: {
+    strengthAmount: string;
+    strengthUnit: string;
+    dispensingUnit: string;
+  },
+): string | undefined {
+  const times = fixedDailyAdministrations(line.frequency);
+  const dose = parsePositiveDecimal(line.doseAmount);
+  const days = parsePositiveDecimal(line.durationDays);
+  if (!times || !dose || !days) return undefined;
+  let strength = { digits: 1n, scale: 0 };
+  let doseFactor = 1n;
+  let strengthFactor = 1n;
+  if (line.doseUnit !== line.dispensingUnit) {
+    if (!profile || profile.dispensingUnit !== line.dispensingUnit)
+      return undefined;
+    const parsed = parsePositiveDecimal(profile.strengthAmount);
+    if (!parsed) return undefined;
+    strength = parsed;
+    const factors: Record<string, bigint> = { mcg: 1n, mg: 1000n, g: 1000000n };
+    if (line.doseUnit !== profile.strengthUnit) {
+      doseFactor = factors[line.doseUnit] ?? 0n;
+      strengthFactor = factors[profile.strengthUnit] ?? 0n;
+      if (!doseFactor || !strengthFactor) return undefined;
+    }
+  }
+  const numerator =
+    dose.digits *
+    days.digits *
+    BigInt(times) *
+    10n ** BigInt(strength.scale) *
+    doseFactor;
+  const denominator =
+    strength.digits * 10n ** BigInt(dose.scale + days.scale) * strengthFactor;
+  const scaled = numerator * 1000000n;
+  if (scaled % denominator !== 0n) return undefined;
+  return formatDecimal(scaled / denominator, 6);
+}
+
+export function evaluatePrescriptionQuantityMismatch(
+  line: {
+    doseAmount?: string;
+    doseUnit?: string;
+    frequency?: string;
+    durationDays?: string;
+    dispensingUnit?: string;
+    totalQuantity?: string;
+    drugDisplayName?: string;
+  },
+  profile?: {
+    strengthAmount: string;
+    strengthUnit: string;
+    dispensingUnit: string;
+  },
+): {
+  isMismatch: boolean;
+  unverifiable?: boolean;
+  expectedQuantity?: string;
+  message?: string;
+} {
+  if (
+    !line.doseAmount ||
+    !line.frequency ||
+    !line.durationDays ||
+    !line.totalQuantity
+  ) {
+    return { isMismatch: false };
+  }
+  if (line.frequency === "prn") {
+    return { isMismatch: false };
+  }
+  const expected = expectedQuantity(
+    {
+      doseAmount: line.doseAmount,
+      doseUnit: line.doseUnit ?? "",
+      frequency: line.frequency,
+      durationDays: line.durationDays,
+      dispensingUnit: line.dispensingUnit ?? "",
+    },
+    profile,
+  );
+  if (!expected) return { isMismatch: false, unverifiable: true };
+  const actual = parsePositiveDecimal(line.totalQuantity);
+  const expectedValue = parsePositiveDecimal(expected);
+  if (!actual || !expectedValue) return { isMismatch: false };
+  if (
+    actual.digits * 10n ** BigInt(expectedValue.scale) !==
+    expectedValue.digits * 10n ** BigInt(actual.scale)
+  ) {
+    return {
+      isMismatch: true,
+      expectedQuantity: expected,
+      message: `用法频次理论用量为 ${expected}，当前设定总量为 ${line.totalQuantity}，存在用量冲突`,
+    };
+  }
+  return { isMismatch: false, expectedQuantity: expected };
 }

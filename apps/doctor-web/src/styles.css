@@ -2699,6 +2699,156 @@ h2 {
   width: min(100%, 612px);
 }
 
+/* Auth / MFA Modernized V4 Design System */
+.auth-brand {
+  align-items: center;
+  display: flex;
+  gap: 14px;
+  margin-bottom: var(--clinic-space-2, 8px);
+}
+
+.auth-brand .brand-symbol {
+  width: calc(40px * var(--font-scale));
+  min-height: calc(40px * var(--font-scale));
+}
+
+.auth-brand strong {
+  display: block;
+  font-size: calc(16px * var(--font-scale));
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+
+.auth-brand span {
+  color: #64748b;
+  font-size: calc(12px * var(--font-scale));
+  font-weight: 500;
+}
+
+.auth-form {
+  display: grid;
+  gap: var(--clinic-space-4, 16px);
+}
+
+.mfa-pin-wrapper {
+  margin: var(--clinic-space-2, 8px) 0;
+}
+
+.mfa-pin-label {
+  display: grid;
+  gap: 8px;
+}
+
+.mfa-pin-title {
+  font-size: calc(13px * var(--font-scale));
+  font-weight: 600;
+  color: #334155;
+}
+
+.mfa-pin-slots {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  width: 100%;
+}
+
+.mfa-pin-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(52px * var(--font-scale));
+  min-width: 0;
+  width: 100%;
+  text-align: center;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: calc(22px * var(--font-scale));
+  font-weight: 700;
+  color: #0f172a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  transition: all 0.15s ease-in-out;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.mfa-pin-slot:not(:placeholder-shown) {
+  border-color: #0d9488;
+  background: #f0fdfa;
+  box-shadow: 0 0 0 1px #0d9488;
+}
+
+.mfa-pin-slot:focus-visible {
+  border-color: #0d9488;
+  outline: 3px solid rgba(13, 148, 136, 0.35);
+  outline-offset: 2px;
+}
+
+.mfa-timer-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mfa-timer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: calc(12px * var(--font-scale));
+  color: #64748b;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+.mfa-timer-pulse {
+  width: calc(8px * var(--font-scale));
+  min-height: calc(8px * var(--font-scale));
+  background: #10b981;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: mfa-dot-pulse 2s infinite;
+}
+
+@keyframes mfa-dot-pulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.auth-form-links {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--clinic-space-2, 8px);
+}
+
+.auth-link-button {
+  background: transparent;
+  border: none;
+  color: #0d9488;
+  cursor: pointer;
+  font-size: calc(13px * var(--font-scale));
+  font-weight: 600;
+  padding: 4px 8px;
+  text-decoration: underline;
+  transition: color 0.15s ease;
+}
+
+.auth-link-button:hover {
+  color: #0f766e;
+}
+
 .login-card__mark {
   align-items: center;
   background: #dbf7f2;
@@ -6953,6 +7103,24 @@ button.drug-subnav__item {
   font-weight: 600 !important;
   font-size: calc(12.5px * var(--font-scale)) !important;
   color: #1e293b !important;
+}
+
+.v4-header-doctor-avatar--warning {
+  background: #f59e0b !important;
+}
+
+.v4-header-doctor-warning-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  background: #fffbeb !important;
+  border: 1px solid #fcd34d !important;
+  color: #b45309 !important;
+  font-size: calc(11px * var(--font-scale)) !important;
+  font-weight: 700 !important;
+  padding: 1px 6px !important;
+  border-radius: 999px !important;
+  margin-left: 4px !important;
 }
 
 /* 7. SOAP 门诊病历草稿状态胶囊与高保真微调 */

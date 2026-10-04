@@ -895,6 +895,9 @@ export function buildApp(options: BuildAppOptions = {}) {
     ...(options.prescriptionDraftRepository
       ? { prescriptionDraftRepository: options.prescriptionDraftRepository }
       : {}),
+    ...(options.encounterNoteRepository
+      ? { encounterNoteRepository: options.encounterNoteRepository }
+      : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }
       : {}),

@@ -9,6 +9,7 @@
 
 ## 当前未关闭 WorkItem
 
+| ACI-0303 | ACCEPTED | VR-030301 独立复核 PASS；AP-030301 项目所有者最终验收；响应所有者指令完成 P1 临床安全门禁（用量矛盾强阻断、过敏冲突扫描与阻断、医师执业身份门禁）、向导按钮纠偏与登录/TOTP MFA UI 现代化统塑重塑；通过人类门禁签收。 |
 | ACI-0302 | ACCEPTED | VR-030219 独立复核 PASS；AP-030202 项目所有者最终验收；REL-03 / G3-01 全系统整套上线演练准备与实机演练（模式 A 方案治理、F01-F03 闭环与 320px 窄屏适配）通过人类门禁验收；未 push/deploy，GO_LIVE_WITHHELD 严格有效。 |
 | ACI-0301 | ACCEPTED | VR-030104 独立复核 PASS；AP-030101 项目所有者最终验收；REL-02 / G2-01 全系统生产范围逐项齐套审计、物料清单编制与发布候选冻结（176202dc）完成验收；未 push/deploy，GO_LIVE_WITHHELD 严格有效。 |
 | ACI-0300 | ACCEPTED | G1-05-C（MIG-BACKUP-01）数据备份恢复演练实测通过；AP-030001 项目所有者最终验收；G1 阶段 18 项全部收官；GO_LIVE_WITHHELD 严格有效。 |

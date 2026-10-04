@@ -3052,4 +3052,46 @@ describe("dispense verification outcome recovery", () => {
     );
     expect(posts).toHaveLength(1);
   });
+
+  it("blocks signing and displays warning when quantity conflicts with dosage", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          data: {
+            prescription: {
+              id: "rx-mismatch",
+              encounterId: "encounter-7",
+              patientId: "pat-1",
+              status: "DRAFT",
+              version: 1,
+              lines: [
+                {
+                  lineId: "line-mismatch",
+                  catalogItemId: "cat-1",
+                  drugCode: "AMOXICILLIN_CAP",
+                  drugDisplayName: "阿莫西林胶囊 0.25g",
+                  doseAmount: "1",
+                  doseUnit: "capsule",
+                  route: "oral",
+                  frequency: "tid",
+                  durationDays: "3",
+                  totalQuantity: "1",
+                  dispensingUnit: "capsule",
+                },
+              ],
+            },
+          },
+        }),
+      }),
+    );
+
+    render(<PrescriptionPanel encounterId="encounter-7" />);
+    expect(await screen.findByText(/用法频次理论用量为 9/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/处方存在发药总量与用法频次计算冲突/),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "审阅并签署" })).toBeDisabled();
+  });
 });

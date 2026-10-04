@@ -1,4 +1,4 @@
-import { createHmac } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import { z } from "zod";
 import { authorizationActionIds } from "../domain/authorization-actions.js";
@@ -18,6 +18,7 @@ import {
 } from "../domain/prescription-usage.js";
 import {
   copiedFromRejection,
+  evaluateLineQuantityMismatch,
   evaluatePrescriptionSignGate,
   prescriptionDeclineInputSchema,
   prescriptionDraftWriteSchema,
@@ -49,6 +50,7 @@ import type {
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
 import type { ClinicalRecordGateway } from "../ports/clinical-record-gateway.js";
 import type { DrugCatalogReader } from "../ports/drug-catalog-reader.js";
+import type { EncounterNoteRepository } from "../ports/encounter-note-repository.js";
 import type { PrescriptionDraftRepository } from "../ports/prescription-draft-repository.js";
 import type { PrescriptionSafetyAuditRepository } from "../ports/prescription-safety-audit-repository.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
@@ -71,6 +73,7 @@ export interface PrescriptionRouteOptions {
   prescriptionSafetyAuditRepository?: PrescriptionSafetyAuditRepository;
   clinicProfileReadPort?: ClinicProfileReadPort;
   drugCatalogReader?: DrugCatalogReader;
+  encounterNoteRepository?: EncounterNoteRepository | undefined;
   todayTaskProjectionRepository?: TodayTaskProjectionRepository;
   now?: () => Date;
 }
@@ -281,6 +284,9 @@ async function captureSafetyFactSnapshot(input: {
   context: RequestContext;
   encounterId: string;
   patientId: string;
+  actorId: string;
+  correlationId: string;
+  encounterNoteRepository?: EncounterNoteRepository | undefined;
   capturedAt: Date;
 }): Promise<SafetyFactSnapshot> {
   const [
@@ -290,6 +296,7 @@ async function captureSafetyFactSnapshot(input: {
     medications,
     timeZone,
     observations,
+    note,
   ] = await Promise.all([
     input.clinicalGateway.getDoctorWorkspace(input.context, input.encounterId),
     input.clinicalRecordGateway.listAllergies(input.context, input.patientId),
@@ -304,6 +311,17 @@ async function captureSafetyFactSnapshot(input: {
       input.context,
       input.patientId,
     ),
+    requireConfigured(
+      input.encounterNoteRepository,
+      "CLINICAL_NOTE_WORKFLOW_UNCONFIGURED",
+      "病历读取尚未配置，不能核验处方过敏事实。",
+    ).findDraft({
+      context: input.context,
+      encounterId: input.encounterId,
+      patientId: input.patientId,
+      actorId: input.actorId,
+      correlationId: input.correlationId,
+    }),
   ]);
   if (workspace.patient.id !== input.patientId) {
     throw new AppError(
@@ -313,6 +331,12 @@ async function captureSafetyFactSnapshot(input: {
       false,
     );
   }
+  const noteText =
+    note && note.formalState !== "entered_in_error"
+      ? [note.subjective, note.objective, note.assessment, note.plan]
+          .filter(Boolean)
+          .join("\n")
+      : undefined;
   return assembleSafetyFactSnapshot({
     capturedAt: input.capturedAt.toISOString(),
     timeZone,
@@ -322,6 +346,14 @@ async function captureSafetyFactSnapshot(input: {
     conditions,
     medications,
     observations,
+    ...(note && noteText !== undefined
+      ? {
+          clinicalNoteText: noteText,
+          clinicalNoteContentHash: createHash("sha256")
+            .update(`${note.provenance.contentHash}:${noteText}`)
+            .digest("hex"),
+        }
+      : {}),
     ...(workspace.patient.birthDate
       ? { birthDate: workspace.patient.birthDate }
       : {}),
@@ -347,6 +379,15 @@ async function stampPrescriptionDraftLines(input: {
     );
     try {
       const usage = bindCatalogItemToPrescriptionLine({ line, catalog });
+      const quantity = evaluateLineQuantityMismatch(line, catalog?.doseProfile);
+      if (quantity.isMismatch) {
+        throw new AppError(
+          409,
+          "PRESCRIPTION_QUANTITY_MISMATCH",
+          `${usage.drugDisplayName}：${quantity.message}`,
+          false,
+        );
+      }
       lines.push({ ...line, ...usage });
     } catch (error) {
       if (error instanceof PrescriptionCatalogBindError) {
@@ -562,6 +603,9 @@ export function registerPrescriptionRoutes(
         context,
         encounterId: encounter.id,
         patientId: encounter.patientId,
+        actorId: principal.id,
+        correlationId: request.id,
+        encounterNoteRepository: options.encounterNoteRepository,
         capturedAt,
         ...(options.clinicProfileReadPort
           ? { clinicProfileReadPort: options.clinicProfileReadPort }
@@ -704,6 +748,8 @@ export function registerPrescriptionRoutes(
         status: existing.status,
         contentHash: existing.provenance.contentHash,
         lines: existing.lines,
+        practitionerDisplayName: principal.displayName ?? "",
+        requirePractitionerName: true,
         ...(existing.boundSafety ? { boundSafety: existing.boundSafety } : {}),
         ...(sign.acknowledgmentCode
           ? { acknowledgmentCode: sign.acknowledgmentCode }
@@ -714,6 +760,39 @@ export function registerPrescriptionRoutes(
       });
       if (!gate.allowed) {
         throw new AppError(409, gate.code, gate.message, false);
+      }
+      const catalogReader = requireConfigured(
+        options.drugCatalogReader,
+        "DRUG_CATALOG_UNCONFIGURED",
+        "药品目录尚未配置，不能核验处方总量。",
+      );
+      for (const line of existing.lines) {
+        const catalog = await catalogReader.findById(
+          context,
+          line.catalogItemId,
+        );
+        try {
+          bindCatalogItemToPrescriptionLine({ line, catalog });
+        } catch (error) {
+          if (error instanceof PrescriptionCatalogBindError) {
+            throw new AppError(409, error.code, error.message, false);
+          }
+          throw error;
+        }
+        const quantity = evaluateLineQuantityMismatch(
+          line,
+          catalog?.doseProfile,
+        );
+        if (quantity.isMismatch || quantity.unverifiable) {
+          throw new AppError(
+            409,
+            quantity.isMismatch
+              ? "PRESCRIPTION_QUANTITY_MISMATCH"
+              : "PRESCRIPTION_QUANTITY_UNVERIFIED",
+            `${line.drugDisplayName}：${quantity.message}`,
+            false,
+          );
+        }
       }
       if (existing.boundSafety?.snapshotHash) {
         const clinicalRecordGateway = requireConfigured(
@@ -727,6 +806,9 @@ export function registerPrescriptionRoutes(
           context,
           encounterId: encounter.id,
           patientId: encounter.patientId,
+          actorId: principal.id,
+          correlationId: request.id,
+          encounterNoteRepository: options.encounterNoteRepository,
           capturedAt: options.now?.() ?? new Date(),
           ...(options.clinicProfileReadPort
             ? { clinicProfileReadPort: options.clinicProfileReadPort }

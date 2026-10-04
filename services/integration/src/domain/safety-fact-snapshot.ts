@@ -95,7 +95,8 @@ export const safetyFactFamilyStatusLabels: Record<
 };
 
 const SNOMED = "http://snomed.info/sct";
-export const SAFETY_FACT_REVIEW_SYSTEM = "http://ai-clinic-os.local/safety-fact";
+export const SAFETY_FACT_REVIEW_SYSTEM =
+  "http://ai-clinic-os.local/safety-fact";
 export const safetyFactReviewCodes = {
   PREGNANCY_LACTATION: "NOT_PREGNANT_OR_LACTATING",
   HEPATIC: "HEPATIC_NOT_IMPAIRED",
@@ -130,7 +131,11 @@ export interface AssembleSafetyFactSnapshotInput {
   conditions: readonly ConditionDto[];
   medications?: readonly MedicationRequestDto[];
   observations?: readonly SafetyObservationDto[] | null;
+  clinicalNoteText?: string;
+  clinicalNoteContentHash?: string;
 }
+
+export const ALLERGY_KEYWORD_REGEX = /(?:过敏|allergy|allergic)/iu;
 
 function family(
   id: SafetyFactFamilyId,
@@ -262,7 +267,10 @@ function assembleAge(input: AssembleSafetyFactSnapshotInput): {
   };
 }
 
-function assembleAllergy(allergies: readonly AllergyDto[]): {
+function assembleAllergy(
+  allergies: readonly AllergyDto[],
+  clinicalNoteText?: string,
+): {
   family: SafetyFactFamily;
   establishment: PatientSafetyContext["allergyEstablishment"];
   items: PatientSafetyContext["allergies"];
@@ -284,6 +292,17 @@ function assembleAllergy(allergies: readonly AllergyDto[]): {
     };
   }
   if (confirmedNka.length > 0) {
+    if (clinicalNoteText && ALLERGY_KEYWORD_REGEX.test(clinicalNoteText)) {
+      return {
+        family: family(
+          "ALLERGY",
+          "CONFLICT",
+          "病历自由文本提及潜在过敏事实，但系统声明为无已知过敏，存在严重事实冲突。禁止签署用药处方。",
+        ),
+        establishment: "NOT_ESTABLISHED",
+        items: [],
+      };
+    }
     return {
       family: family(
         "ALLERGY",
@@ -307,6 +326,17 @@ function assembleAllergy(allergies: readonly AllergyDto[]): {
         if (!substanceCode) return [];
         return [{ substanceCode, clinicalStatus: "active" as const }];
       }),
+    };
+  }
+  if (clinicalNoteText && ALLERGY_KEYWORD_REGEX.test(clinicalNoteText)) {
+    return {
+      family: family(
+        "ALLERGY",
+        "CONFLICT",
+        "病历自由文本提及潜在过敏事实（如青霉素过敏等），但尚未建立结构化过敏事实。存在事实冲突，禁止签署处方。",
+      ),
+      establishment: "NOT_ESTABLISHED",
+      items: [],
     };
   }
   return {
@@ -660,7 +690,7 @@ export function assembleSafetyFactSnapshot(
   const confirmedConditions = input.conditions.filter(isConfirmedConditionFact);
   const observations = confirmedObservations(input.observations);
   const age = assembleAge(input);
-  const allergy = assembleAllergy(input.allergies);
+  const allergy = assembleAllergy(input.allergies, input.clinicalNoteText);
   const pregnancy = assemblePregnancy(
     confirmedConditions,
     observations,
@@ -754,6 +784,7 @@ export function assembleSafetyFactSnapshot(
         birthDate: input.birthDate ?? null,
         timeZone: input.timeZone,
         patientContext,
+        clinicalNoteContentHash: input.clinicalNoteContentHash ?? null,
         families: families.map((item) => ({
           id: item.id,
           status: item.status,

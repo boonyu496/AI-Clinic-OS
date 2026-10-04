@@ -9,6 +9,7 @@ import {
   visibleDraftCopy,
   type VisibleDraftLoadState,
 } from "./visible-prescription-draft";
+import { evaluatePrescriptionQuantityMismatch } from "./prescription-usage-copy";
 
 export function VisiblePrescriptionDraftTable({
   encounterId,
@@ -152,6 +153,19 @@ export function VisiblePrescriptionDraftTable({
                     {item.totalQuantity}
                     {item.dispensingUnitLabel ?? item.dispensingUnit}
                   </strong>
+                  {evaluatePrescriptionQuantityMismatch(item).isMismatch ? (
+                    <div
+                      role="alert"
+                      style={{
+                        color: "#dc2626",
+                        fontSize: "11px",
+                        fontWeight: 600,
+                        marginTop: "2px",
+                      }}
+                    >
+                      ⚠️ 数量与频次不符
+                    </div>
+                  ) : null}
                 </td>
                 <td className="v4-price-cell">
                   {draft?.status === "SIGNED"

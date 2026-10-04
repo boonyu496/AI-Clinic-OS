@@ -87,6 +87,9 @@ export function validateProductionBomFiles(files) {
     "Dockerfile.integration",
     "Dockerfile.erpnext",
     "register-healthcare.py",
+    "dex-web/templates/header.html",
+    "dex-web/templates/footer.html",
+    "dex-web/templates/login.html",
   ]) {
     invariant(Boolean(files[name]), `Missing production BOM file: ${name}`);
   }
@@ -173,6 +176,11 @@ export function validateProductionBomFiles(files) {
   invariant(
     dex.includes("caFile: /etc/dex/postgres/ca.crt"),
     "Dex PostgreSQL must use the mounted CA file",
+  );
+  invariant(
+    clinical.includes("./dex-web:/srv/dex/web:ro") &&
+      dex.includes("dir: /srv/dex/web"),
+    "Production Dex must mount and enable its login templates",
   );
   invariant(
     !/^staticPasswords:/mu.test(dex),
@@ -312,6 +320,19 @@ export function selfTestProductionBomValidator() {
     rejectedLab = true;
   }
   invariant(rejectedLab, "Lab runtime fixture was not rejected");
+
+  const unmountedDex = { ...files };
+  unmountedDex["compose.clinical.yml"] = files["compose.clinical.yml"].replace(
+    "./dex-web:/srv/dex/web:ro",
+    "",
+  );
+  let rejectedUnmountedDex = false;
+  try {
+    validateProductionBomFiles(unmountedDex);
+  } catch {
+    rejectedUnmountedDex = true;
+  }
+  invariant(rejectedUnmountedDex, "Unmounted Dex templates were not rejected");
 }
 
 const invokedDirectly =

@@ -31,6 +31,9 @@ describe("KnowledgeSourcesPanel", () => {
     expect(
       await screen.findByText(/本诊所尚未登记可展示的知识来源/),
     ).toBeInTheDocument();
+    expect(
+      screen.getByText(/本诊所已授权资料中核对版本、出处和适用性/),
+    ).toBeInTheDocument();
     expect(screen.queryByText("中国药典")).not.toBeInTheDocument();
   });
 

@@ -41,6 +41,11 @@ export function KnowledgeSourcesPanel() {
           下列来源已登记出处。官方指南、经典和诊所内部材料分开展示，不是患者病历。
         </p>
       )}
+      {error || view?.abstention ? (
+        <p role="status">
+          无已审核来源可用时，请继续手工接诊；知识参考应由医生从本诊所已授权资料中核对版本、出处和适用性。
+        </p>
+      ) : null}
       {view?.sources?.map((source) => (
         <details className="visit-tech-details" key={source.id}>
           <summary>

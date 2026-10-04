@@ -336,6 +336,28 @@ describe("Doctor Web patient slice", () => {
     ).toBeInTheDocument();
   });
 
+  it("keeps manual clinical entry available when only an unrelated readiness check is degraded", async () => {
+    vi.stubGlobal(
+      "fetch",
+      ignoreTodayBoard(
+        vi.fn((url: string) =>
+          Promise.resolve(
+            String(url).includes("/health/ready")
+              ? jsonResponse({
+                  status: "not_ready",
+                  checks: { clinicalPlatform: "ok" },
+                })
+              : jsonResponse({ data: {} }),
+          ),
+        ),
+      ),
+    );
+    render(<App />);
+    expect(await screen.findByText("● 临床平台连接正常")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "＋ 直接接诊" }));
+    expect(screen.queryByText("临床平台尚未就绪")).not.toBeInTheDocument();
+  });
+
   it("keeps Quick Visit closed to data entry when Medplum is unconfigured", async () => {
     vi.stubGlobal(
       "fetch",
@@ -3199,7 +3221,7 @@ describe("Today task board", () => {
     vi.stubGlobal("fetch", ignoreDeviceMap(fetchMock));
 
     render(<App />);
-    expect(await screen.findByText("今日患者")).toBeInTheDocument();
+    expect(await screen.findByText("待处理患者")).toBeInTheDocument();
     expect(screen.getAllByText("1 人").length).toBeGreaterThan(0);
     expect((await screen.findAllByText("待确认病历")).length).toBeGreaterThan(
       0,
@@ -3217,6 +3239,15 @@ describe("Today task board", () => {
     expect(await screen.findByText("打印失败")).toBeInTheDocument();
     expect(screen.getByText("待随访")).toBeInTheDocument();
     expect(screen.getByText("工作视图，不是病历事实源")).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("按任务类型筛选"), {
+      target: { value: "rxUnsigned" },
+    });
+    expect(
+      screen.getByText("当前筛选条件下没有待处理任务"),
+    ).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("按任务类型筛选"), {
+      target: { value: "all" },
+    });
     expect(screen.queryByText("主诉发热")).not.toBeInTheDocument();
     expect(screen.queryByText("¥30.00")).not.toBeInTheDocument();
     expect(
@@ -3409,7 +3440,7 @@ describe("Today task board", () => {
     expect(
       await screen.findByRole("button", { name: "＋ 直接接诊" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("今日患者")).toBeInTheDocument();
+    expect(screen.getByText("待处理患者")).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "完成接诊" }),
     ).not.toBeInTheDocument();

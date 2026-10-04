@@ -61,6 +61,7 @@ import {
 import {
   dispensingUnitOptions,
   doseUnitOptions,
+  evaluatePrescriptionQuantityMismatch,
   prescriptionFrequencyOptions,
   prescriptionRouteOptions,
   suggestedDispenseTotal,
@@ -1068,6 +1069,23 @@ function PrescriptionWorkspace({
         : safetyUnavailable || dirty || !evaluation || showAck
           ? "warning"
           : "info";
+  const currentLineMismatch = evaluatePrescriptionQuantityMismatch(
+    line,
+    selectedCatalog?.id === line.catalogItemId
+      ? selectedCatalog.doseProfile
+      : undefined,
+  );
+  const anyLineMismatch = lines
+    .filter(lineHasContent)
+    .some(
+      (item) =>
+        evaluatePrescriptionQuantityMismatch(
+          item,
+          selectedCatalog?.id === item.catalogItemId
+            ? selectedCatalog.doseProfile
+            : undefined,
+        ).isMismatch,
+    );
   const signDisabled =
     signed ||
     working ||
@@ -1075,7 +1093,8 @@ function PrescriptionWorkspace({
     dirty ||
     blocked ||
     safetyUnavailable ||
-    draftWritesLocked;
+    draftWritesLocked ||
+    anyLineMismatch;
   const evaluateDisabled =
     signed || working || !draft || dirty || draftWritesLocked;
   const totalSuggestion = suggestedDispenseTotal({
@@ -1084,6 +1103,10 @@ function PrescriptionWorkspace({
     frequency: line.frequency,
     durationDays: line.durationDays,
     dispensingUnit: line.dispensingUnit,
+    ...(selectedCatalog?.id === line.catalogItemId &&
+    selectedCatalog.doseProfile
+      ? { doseProfile: selectedCatalog.doseProfile }
+      : {}),
   });
   const activeCatalogOptionId =
     catalogSuggestOpen && catalogActiveIndex >= 0
@@ -1506,6 +1529,20 @@ function PrescriptionWorkspace({
               </Button>
             </p>
           ) : null}
+          {currentLineMismatch.isMismatch ? (
+            <p
+              className="prescription-quantity-mismatch-alert"
+              role="alert"
+              style={{
+                color: "#dc2626",
+                fontWeight: 600,
+                fontSize: "13px",
+                margin: "6px 0",
+              }}
+            >
+              ⚠️ {currentLineMismatch.message}
+            </p>
+          ) : null}
         </>
       ) : null}
       {isPrescribe ? (
@@ -1519,6 +1556,11 @@ function PrescriptionWorkspace({
               <StatusBadge tone={safetyTone}>安全检查</StatusBadge>
               <p id="prescription-safety-title">{safetyHeadline}</p>
             </div>
+            {anyLineMismatch ? (
+              <p role="alert" style={{ color: "#dc2626", fontWeight: 600 }}>
+                处方存在发药总量与用法频次计算冲突，请修正后再进行签署。
+              </p>
+            ) : null}
             {dirty && evaluation ? (
               <p>处方已变更，上次安全检查已失效，须保存后重新检查。</p>
             ) : null}
@@ -2096,18 +2138,31 @@ function PrescriptionWorkspace({
                 {verification.verificationKind === "NURSE_DISPENSE_VERIFIED"
                   ? "护士发药核验已完成。"
                   : "医生自助发药核验已完成。"}
-                {stockStatus ? ` 库存状态：${stockStatus}。` : " 尚未扣减库存。"}
+                {stockStatus
+                  ? ` 库存状态：${stockStatus}。`
+                  : " 尚未扣减库存。"}
               </p>
-              {latestPosting?.operation === "DEDUCT" && latestPosting.status === "POSTED" && latestPosting.stockMutated ? (
-                <p className="fefo-batch-info" id="fefo-batch-info" style={{ margin: "4px 0", fontSize: "13px" }}>
+              {latestPosting?.operation === "DEDUCT" &&
+              latestPosting.status === "POSTED" &&
+              latestPosting.stockMutated ? (
+                <p
+                  className="fefo-batch-info"
+                  id="fefo-batch-info"
+                  style={{ margin: "4px 0", fontSize: "13px" }}
+                >
                   <strong>FEFO 出库批次：</strong>
-                  <code id="dispense-posted-batch-number">{latestPosting.lines?.[0]?.fefoAllocationIdentity?.batchNumber ?? "待核对"}</code>
+                  <code id="dispense-posted-batch-number">
+                    {latestPosting.lines?.[0]?.fefoAllocationIdentity
+                      ?.batchNumber ?? "待核对"}
+                  </code>
                   {" · "}
                   <strong>本次过账记录：</strong>
                   <code id="dispense-erp-posting-id">{latestPosting.id}</code>
                   {" · "}
                   <strong>ERP 事务：</strong>
-                  <code id="dispense-erp-document-id">{latestPosting.erpDocumentId ?? "待核对"}</code>
+                  <code id="dispense-erp-document-id">
+                    {latestPosting.erpDocumentId ?? "待核对"}
+                  </code>
                 </p>
               ) : null}
             </div>

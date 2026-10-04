@@ -158,6 +158,7 @@ services:
       DEX_OIDC_CLIENT_ID: ${DEX_OIDC_CLIENT_ID:?DEX_OIDC_CLIENT_ID is required}
     volumes:
       - ./dex.yaml:/etc/dex/config.yaml:ro
+      - ./dex-web:/srv/dex/web:ro
       - ${PROD_POSTGRES_CA_FILE:?PROD_POSTGRES_CA_FILE is required}:/etc/dex/postgres/ca.crt:ro
     ports:
       - "127.0.0.1:5556:5556"

@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  calculateExpectedLineQuantity,
+  evaluateLineQuantityMismatch,
   evaluatePrescriptionSignGate,
   prescriptionContentHash,
   prescriptionDeclineInputSchema,
@@ -155,5 +157,167 @@ describe("prescription draft domain", () => {
 
   it("keeps sign payload optional except when abstaining", () => {
     expect(prescriptionSignInputSchema.parse({})).toEqual({});
+  });
+
+  it("calculates expected quantity and detects quantity mismatches", () => {
+    const testLine: PrescriptionLineInput = {
+      ...line,
+      doseAmount: "1",
+      doseUnit: "unit",
+      doseUnitLabel: "单位",
+      frequency: "tid",
+      durationDays: "3",
+      totalQuantity: "1", // mismatch! 1 * 3 * 3 = 9
+      dispensingUnit: "unit",
+      dispensingUnitLabel: "单位",
+    };
+    expect(calculateExpectedLineQuantity(testLine)).toBe("9");
+    const evalMismatch = evaluateLineQuantityMismatch(testLine);
+    expect(evalMismatch.isMismatch).toBe(true);
+    expect(evalMismatch.expectedQuantity).toBe("9");
+
+    // Correct quantity
+    const matchedLine: PrescriptionLineInput = {
+      ...testLine,
+      totalQuantity: "9",
+    };
+    expect(evaluateLineQuantityMismatch(matchedLine).isMismatch).toBe(false);
+
+    // evaluatePrescriptionSignGate blocks signing when mismatch exists
+    expect(
+      evaluatePrescriptionSignGate({
+        status: "DRAFT",
+        contentHash: boundPass.contentHash,
+        boundSafety: boundPass,
+        lines: [testLine],
+      }),
+    ).toMatchObject({
+      allowed: false,
+      code: "PRESCRIPTION_QUANTITY_MISMATCH",
+    });
+
+    // evaluatePrescriptionSignGate passes when quantities match
+    expect(
+      evaluatePrescriptionSignGate({
+        status: "DRAFT",
+        contentHash: boundPass.contentHash,
+        boundSafety: boundPass,
+        lines: [matchedLine],
+      }),
+    ).toMatchObject({
+      allowed: true,
+      code: "READY_TO_SIGN",
+    });
+  });
+
+  it("uses catalog strength for cross-unit quantities and never treats one dose as one tablet", () => {
+    const capsuleLine = {
+      ...line,
+      doseAmount: "1000",
+      doseUnit: "mg" as const,
+      frequency: "tid" as const,
+      durationDays: "3",
+      totalQuantity: "9",
+      dispensingUnit: "capsule" as const,
+    };
+    const profile = {
+      strengthAmount: "500",
+      strengthUnit: "mg" as const,
+      dispensingUnit: "capsule" as const,
+    };
+    expect(evaluateLineQuantityMismatch(capsuleLine, profile)).toMatchObject({
+      isMismatch: true,
+      expectedQuantity: "18",
+    });
+    expect(
+      evaluateLineQuantityMismatch(
+        { ...capsuleLine, totalQuantity: "18" },
+        profile,
+      ).isMismatch,
+    ).toBe(false);
+    expect(evaluateLineQuantityMismatch(capsuleLine)).toMatchObject({
+      isMismatch: false,
+      unverifiable: true,
+    });
+    expect(
+      calculateExpectedLineQuantity(capsuleLine, {
+        ...profile,
+        strengthAmount: "0.5",
+        strengthUnit: "g",
+      }),
+    ).toBe("18");
+  });
+
+  it("blocks signing when allergy facts have conflicts", () => {
+    const snapshotWithConflict = {
+      ...boundPass,
+      snapshot: {
+        capturedAt: "2026-09-07T00:00:00.000Z",
+        timeZone: "Asia/Shanghai",
+        patientId: "patient-1",
+        encounterId: "encounter-1",
+        families: [
+          {
+            id: "ALLERGY" as const,
+            label: "过敏",
+            status: "CONFLICT" as const,
+            statusLabel: "冲突",
+            detail: "病历自由文本提及潜在过敏事实，但尚未建立结构化过敏事实。",
+          },
+        ],
+        incompleteFamilies: ["ALLERGY" as const],
+        coverageComplete: false,
+        sourceRefs: [],
+        patientContext: {
+          allergyEstablishment: "NOT_ESTABLISHED" as const,
+          allergies: [],
+          pregnancyLactation: "NOT_ESTABLISHED" as const,
+          hepaticFunction: "NOT_ESTABLISHED" as const,
+          renalFunction: "NOT_ESTABLISHED" as const,
+          conditionEstablishment: "NOT_ESTABLISHED" as const,
+          conditionCodes: [],
+          currentMedicationCodes: [],
+          redFlagEstablishment: "NOT_ESTABLISHED" as const,
+          redFlagCodes: [],
+        },
+        inputHash: "d".repeat(64),
+      },
+    };
+    expect(
+      evaluatePrescriptionSignGate({
+        status: "DRAFT",
+        contentHash: boundPass.contentHash,
+        boundSafety: snapshotWithConflict,
+      }),
+    ).toMatchObject({
+      allowed: false,
+      code: "ALLERGY_CONFLICT_BLOCKED",
+    });
+  });
+
+  it("blocks signing when practitioner name is missing or 姓名未建立", () => {
+    expect(
+      evaluatePrescriptionSignGate({
+        status: "DRAFT",
+        contentHash: boundPass.contentHash,
+        boundSafety: boundPass,
+        practitionerDisplayName: "姓名未建立",
+      }),
+    ).toMatchObject({
+      allowed: false,
+      code: "PRACTITIONER_NAME_REQUIRED",
+    });
+
+    expect(
+      evaluatePrescriptionSignGate({
+        status: "DRAFT",
+        contentHash: boundPass.contentHash,
+        boundSafety: boundPass,
+        practitionerDisplayName: "李医生",
+      }),
+    ).toMatchObject({
+      allowed: true,
+      code: "READY_TO_SIGN",
+    });
   });
 });

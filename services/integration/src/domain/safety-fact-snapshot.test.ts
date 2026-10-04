@@ -141,6 +141,49 @@ describe("assembleSafetyFactSnapshot", () => {
     expect(result.patientContext.allergyEstablishment).toBe("NOT_ESTABLISHED");
   });
 
+  it("marks allergy conflict when free text mentions allergy keyword but structured allergy is not established", () => {
+    const result = snapshot({
+      allergies: [],
+      clinicalNoteText: "患者自述有青霉素过敏史，皮疹瘙痒。",
+    });
+    expect(result.families.find((item) => item.id === "ALLERGY")).toMatchObject(
+      {
+        status: "CONFLICT",
+        statusLabel: "冲突",
+      },
+    );
+    expect(result.incompleteFamilies).toContain("ALLERGY");
+  });
+
+  it("marks allergy conflict when free text mentions allergy keyword but NKA was declared", () => {
+    const result = snapshot({
+      allergies: [
+        allergy({
+          id: "nka-1",
+          noKnownAllergy: true,
+          code: [{ system: "http://snomed.info/sct", code: "716186003" }],
+        }),
+      ],
+      clinicalNoteText: "阿莫西林过敏，既往有严重过敏反应。",
+    });
+    expect(result.families.find((item) => item.id === "ALLERGY")).toMatchObject(
+      {
+        status: "CONFLICT",
+        statusLabel: "冲突",
+      },
+    );
+  });
+
+  it("does not infer allergy from a medicine name alone", () => {
+    const result = snapshot({
+      allergies: [],
+      clinicalNoteText: "阿莫西林胶囊每日三次，疗程五天。",
+    });
+    expect(result.families.find((item) => item.id === "ALLERGY")?.status).toBe(
+      "NOT_ESTABLISHED",
+    );
+  });
+
   it("does not invent not-pregnant, normal organs, or no current meds from empty facts", () => {
     const result = snapshot();
     expect(result.patientContext.pregnancyLactation).toBe("NOT_ESTABLISHED");

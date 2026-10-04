@@ -22,6 +22,8 @@ import type {
   ClinicalRecordAuditRepository,
 } from "../ports/clinical-record-audit-repository.js";
 import type { DrugCatalogReader } from "../ports/drug-catalog-reader.js";
+import type { EncounterNoteRepository } from "../ports/encounter-note-repository.js";
+import type { EncounterNoteDraft } from "../domain/clinical-note.js";
 import type { PrescriptionDraftRepository } from "../ports/prescription-draft-repository.js";
 import type { PrescriptionSafetyAuditRepository } from "../ports/prescription-safety-audit-repository.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
@@ -49,7 +51,7 @@ const line: PrescriptionLineInput = {
   frequency: "tid",
   frequencyLabel: "每日三次",
   durationDays: "5",
-  totalQuantity: "21",
+  totalQuantity: "15",
   dispensingUnit: "capsule",
   dispensingUnitLabel: "胶囊",
 };
@@ -57,6 +59,27 @@ const line: PrescriptionLineInput = {
 afterEach(async () => {
   await Promise.all(apps.splice(0).map(async (app) => app.close()));
 });
+
+function allergyNote(text: string): EncounterNoteDraft {
+  return {
+    id: "note-1",
+    encounterId: "encounter-7",
+    patientId: "patient-7",
+    status: "draft",
+    reviewState: "not_submitted",
+    formalState: "confirmed",
+    version: 2,
+    authorId: "doctor-1",
+    provenance: {
+      sourceType: "manual",
+      authorId: "doctor-1",
+      contentHash: "c".repeat(64),
+      updatedAt: "2026-09-14T00:00:00.000Z",
+    },
+    subjective: text,
+    updatedAt: "2026-09-14T00:00:00.000Z",
+  };
+}
 
 function gateway(): ClinicalGateway {
   return {
@@ -141,6 +164,7 @@ function doctorPrincipal(
   const scope = { tenantId: "tenant-a", clinicId: "clinic-a" };
   return {
     id: "doctor-1",
+    displayName: "张医生",
     roleAssignments: [{ role: "DOCTOR", ...scope, active: true }],
     clinicMemberships: [{ ...scope, active: true }],
     clinicalQualifications: [{ type: "PHYSICIAN", ...scope, active: true }],
@@ -232,6 +256,11 @@ function catalogItem(overrides: Record<string, unknown> = {}) {
     createdAt: "2026-08-21T00:00:00.000Z",
     updatedAt: "2026-08-21T01:00:00.000Z",
     clinicalCode: "AMOX",
+    doseProfile: {
+      strengthAmount: "500",
+      strengthUnit: "mg" as const,
+      dispensingUnit: "capsule" as const,
+    },
     ...overrides,
   };
 }
@@ -252,6 +281,17 @@ function catalogReader(
   };
 }
 
+function noteRepository(note?: EncounterNoteDraft): EncounterNoteRepository {
+  return {
+    findDraft: vi.fn().mockResolvedValue(note),
+    findDraftSummaries: vi.fn().mockResolvedValue([]),
+    saveDraft: vi.fn(),
+    confirmNote: vi.fn(),
+    correctNote: vi.fn(),
+    listRevisions: vi.fn().mockResolvedValue([]),
+  };
+}
+
 async function appWith(overrides: Parameters<typeof buildApp>[0] = {}) {
   const created = buildApp({
     clinicalGateway: gateway(),
@@ -263,6 +303,7 @@ async function appWith(overrides: Parameters<typeof buildApp>[0] = {}) {
     safetyRulePackProvider: emptyPack,
     prescriptionSafetyAuditRepository: safetyAudit,
     drugCatalogReader: catalogReader(),
+    encounterNoteRepository: noteRepository(),
     now: () => new Date("2026-09-14T00:00:00.000Z"),
     ...overrides,
   });
@@ -1290,6 +1331,149 @@ describe("prescription draft evaluate snapshot", () => {
     });
     expect(signResponse.statusCode).toBe(409);
     expect(signResponse.json().error.code).toBe("SAFETY_BLOCKED_NO_OVERRIDE");
+    expect(clinicalGateway.syncFormalMedicationRequest).not.toHaveBeenCalled();
+    expect(repo.signDraft).not.toHaveBeenCalled();
+  });
+});
+
+describe("ACI-0303 prescription fail-closed repairs", () => {
+  it("rejects a calculable quantity mismatch before saving a draft", async () => {
+    const repo = repository();
+    const app = await appWith({ prescriptionDraftRepository: repo });
+    const response = await app.inject({
+      method: "PUT",
+      url: "/v1/encounters/encounter-7/prescription-draft",
+      headers,
+      payload: { lines: [{ ...line, totalQuantity: "1" }] },
+    });
+    expect(response.statusCode).toBe(409);
+    expect(response.json().error.code).toBe("PRESCRIPTION_QUANTITY_MISMATCH");
+    expect(repo.saveDraft).not.toHaveBeenCalled();
+  });
+
+  it("blocks signing when a missing identity display name would otherwise be optional", async () => {
+    const principalWithoutName = {
+      ...doctorPrincipal(),
+      displayName: undefined,
+    };
+    const clinicalGateway = gateway();
+    const app = await appWith({
+      clinicalGateway,
+      principalResolver: {
+        resolve: vi.fn().mockResolvedValue(principalWithoutName),
+      },
+      prescriptionDraftRepository: repository({
+        findDraft: vi
+          .fn()
+          .mockResolvedValue(draft({ boundSafety: passedSafety() })),
+      }),
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/prescription-sign",
+      headers,
+      payload: {},
+    });
+    expect(response.json().error.code).toBe("PRACTITIONER_NAME_REQUIRED");
+    expect(clinicalGateway.syncFormalMedicationRequest).not.toHaveBeenCalled();
+  });
+
+  it("rejects a 1000 mg dose with only one 500 mg capsule per administration", async () => {
+    const clinicalGateway = gateway();
+    const insufficient = {
+      ...line,
+      doseAmount: "1000",
+      durationDays: "3",
+      totalQuantity: "9",
+    };
+    const app = await appWith({
+      clinicalGateway,
+      prescriptionDraftRepository: repository({
+        findDraft: vi.fn().mockResolvedValue(
+          draft({
+            lines: [insufficient],
+            provenance: {
+              ...draft().provenance,
+              contentHash: prescriptionContentHash([insufficient]),
+            },
+            boundSafety: {
+              ...passedSafety(),
+              contentHash: prescriptionContentHash([insufficient]),
+            },
+          }),
+        ),
+      }),
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/prescription-sign",
+      headers,
+      payload: {},
+    });
+    expect(response.json().error.code).toBe("PRESCRIPTION_QUANTITY_MISMATCH");
+    expect(clinicalGateway.syncFormalMedicationRequest).not.toHaveBeenCalled();
+  });
+
+  it("reads the scoped note and upgrades an allergy mention to a conflict", async () => {
+    const app = await appWith({
+      encounterNoteRepository: noteRepository(
+        allergyNote("患者述青霉素过敏，曾出现皮疹。"),
+      ),
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/prescription-draft/evaluate",
+      headers,
+      payload: {},
+    });
+    expect(response.statusCode).toBe(200);
+    expect(
+      response
+        .json()
+        .data.snapshot.families.find(
+          (item: { id: string }) => item.id === "ALLERGY",
+        ).status,
+    ).toBe("CONFLICT");
+  });
+
+  it("requires a new safety evaluation after note text changes before signing", async () => {
+    let current = draft();
+    const repo = repository({
+      findDraft: vi.fn(async () => current),
+      bindSafety: vi.fn(async (input) => {
+        current = draft({ boundSafety: input.boundSafety });
+        return current;
+      }),
+    });
+    const notes = noteRepository();
+    vi.mocked(notes.findDraft)
+      .mockResolvedValueOnce(allergyNote("患者记录待补充。"))
+      .mockResolvedValue(allergyNote("患者记录已补充。"));
+    const clinicalGateway = gateway();
+    const app = await appWith({
+      prescriptionDraftRepository: repo,
+      encounterNoteRepository: notes,
+      clinicalGateway,
+    });
+    const evaluated = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/prescription-draft/evaluate",
+      headers,
+      payload: {},
+    });
+    expect(evaluated.statusCode).toBe(200);
+
+    const signed = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/prescription-sign",
+      headers,
+      payload: {
+        acknowledgmentCode: "SAFETY_INCOMPLETE_ACKNOWLEDGED",
+        acknowledgmentText: "已检查当前病历与安全事实",
+      },
+    });
+    expect(signed.statusCode).toBe(409);
+    expect(signed.json().error.code).toBe("SAFETY_EVALUATION_MISSING_OR_STALE");
     expect(clinicalGateway.syncFormalMedicationRequest).not.toHaveBeenCalled();
     expect(repo.signDraft).not.toHaveBeenCalled();
   });

@@ -30,6 +30,7 @@ import type { ClinicalRecordGateway } from "../ports/clinical-record-gateway.js"
 import type { ClinicalRecordAuditRepository } from "../ports/clinical-record-audit-repository.js";
 import type { DispenseVerificationRepository } from "../ports/dispense-verification-repository.js";
 import type { DrugCatalogReader } from "../ports/drug-catalog-reader.js";
+import type { EncounterNoteRepository } from "../ports/encounter-note-repository.js";
 import type { InventoryStatusReader } from "../ports/inventory-status-reader.js";
 import type { MedicationCandidateProposer } from "../ports/medication-candidate-proposer.js";
 import type {
@@ -321,6 +322,7 @@ function principalFor(
   return {
     resolve: vi.fn().mockResolvedValue({
       id: `${role.toLowerCase()}-1`,
+      ...(role === "DOCTOR" ? { displayName: "合成测试医师" } : {}),
       roleAssignments: [{ role, ...scope, active: true }],
       clinicMemberships: [{ ...scope, active: true }],
       clinicalQualifications:
@@ -596,6 +598,14 @@ async function appWith(overrides: Parameters<typeof buildApp>[0] = {}) {
     overrides.clinicalRecordAuditRepository ?? {
       append: vi.fn().mockResolvedValue(undefined),
     };
+  const encounterNoteRepository: EncounterNoteRepository = {
+    findDraft: vi.fn().mockResolvedValue(undefined),
+    findDraftSummaries: vi.fn().mockResolvedValue([]),
+    saveDraft: vi.fn(),
+    confirmNote: vi.fn(),
+    correctNote: vi.fn(),
+    listRevisions: vi.fn().mockResolvedValue([]),
+  };
   const app = buildApp({
     principalResolver: principalFor("DOCTOR"),
     clinicalGateway: gateway(),
@@ -605,6 +615,7 @@ async function appWith(overrides: Parameters<typeof buildApp>[0] = {}) {
       new InMemoryKnowledgeReferenceCatalogRepository(),
     medicationCandidateProposer: proposerOf([paraCandidate()]),
     drugCatalogReader: drugCatalogReader(),
+    encounterNoteRepository,
     prescriptionSafetyAuditRepository: {
       recordEvaluation: vi.fn().mockResolvedValue(undefined),
     },

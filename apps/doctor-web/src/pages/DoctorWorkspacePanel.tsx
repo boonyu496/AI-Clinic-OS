@@ -90,6 +90,7 @@ import {
   visitWorkspaceId,
   type VisitWorkspaceStage,
 } from "../workspace/visit-workspace";
+import { evaluatePrescriptionQuantityMismatch } from "../workspace/prescription-usage-copy";
 import {
   draftDockLabel,
   summarizeVisitSafety,
@@ -1061,6 +1062,15 @@ export function DoctorWorkspacePanel({
   }
 
   async function handleSignPrescription() {
+    const mismatchLine = (visibleDraft?.lines ?? []).find(
+      (l) => evaluatePrescriptionQuantityMismatch(l).isMismatch,
+    );
+    if (mismatchLine) {
+      setPrescriptionActionError(
+        `处方中「${mismatchLine.drugDisplayName || "药品"}」发药总量与用法频次计算不符，无法签署，请修正后再试。`,
+      );
+      return;
+    }
     if (
       !window.confirm(
         "签署处方是法定医疗行为。确认将当前处方作为本接诊的正式生效处方进行签署？",
@@ -1665,7 +1675,11 @@ export function DoctorWorkspacePanel({
                         visitSafety.overallTone !== "success" ||
                         signingPrescription ||
                         prescriptionWorkflowState === "signed" ||
-                        draftWritesLocked
+                        draftWritesLocked ||
+                        (visibleDraft?.lines ?? []).some(
+                          (l) =>
+                            evaluatePrescriptionQuantityMismatch(l).isMismatch,
+                        )
                       }
                       onClick={handleSignPrescription}
                       type="button"
@@ -2134,7 +2148,7 @@ export function DoctorWorkspacePanel({
               type="button"
               variant="primary"
             >
-              签署处方并提交结算 (Enter)
+              下一步：处方开立
             </Button>
           ) : visitStage === "rx" ? (
             <Button
@@ -2145,8 +2159,8 @@ export function DoctorWorkspacePanel({
             >
               {prescriptionWorkflowState === "signed" ||
               visibleDraft?.status === "SIGNED"
-                ? "前往收费与结算 (Enter)"
-                : "签署处方并提交结算 (Enter)"}
+                ? "下一步：前往收费结算"
+                : "前往收费与结算"}
             </Button>
           ) : visitStage === "billing" ? (
             <Button

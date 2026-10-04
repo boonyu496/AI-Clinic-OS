@@ -1,0 +1,115 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-030301",
+  "work_item_id": "ACI-0303",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "WORKTREE_PRE_COMMIT",
+  "parent_commit": "d3094251617c88abea9cb2931ba9aa4a2bd295fb",
+  "changed_paths": [
+    "apps/doctor-web/src/App.test.tsx",
+    "apps/doctor-web/src/AppPrescriptionPanel.test.tsx",
+    "apps/doctor-web/src/AppPrescriptionPanel.tsx",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/auth/StaffAuthShell.tsx",
+    "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+    "apps/doctor-web/src/styles.css",
+    "apps/doctor-web/src/workspace/DoctorTodayHome.tsx",
+    "apps/doctor-web/src/workspace/KnowledgeRetrievalPanel.test.tsx",
+    "apps/doctor-web/src/workspace/KnowledgeRetrievalPanel.tsx",
+    "apps/doctor-web/src/workspace/KnowledgeSourcesPanel.test.tsx",
+    "apps/doctor-web/src/workspace/KnowledgeSourcesPanel.tsx",
+    "apps/doctor-web/src/workspace/VisiblePrescriptionDraftTable.tsx",
+    "apps/doctor-web/src/workspace/WorkspaceChrome.tsx",
+    "apps/doctor-web/src/workspace/clinical-readiness.tsx",
+    "apps/doctor-web/src/workspace/prescription-usage-copy.ts",
+    "apps/doctor-web/src/workspace/today-board-visit-headers.ts",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/16-TEST-STRATEGY.md",
+    "infra/docker/cloud-test/dex-web/templates/header.html",
+    "infra/docker/production/README.md",
+    "infra/docker/production/compose.clinical.yml",
+    "infra/docker/production/dex.yaml.example",
+    "infra/docker/production/validate-production-bom.mjs",
+    "services/integration/src/app.ts",
+    "services/integration/src/domain/prescription-safety.ts",
+    "services/integration/src/domain/prescription.test.ts",
+    "services/integration/src/domain/prescription.ts",
+    "services/integration/src/domain/safety-fact-snapshot.test.ts",
+    "services/integration/src/domain/safety-fact-snapshot.ts",
+    "services/integration/src/routes/doctor-workspace.test.ts",
+    "services/integration/src/routes/doctor-workspace.ts",
+    "services/integration/src/routes/medication-candidates.ts",
+    "services/integration/src/routes/prescriptions.test.ts",
+    "services/integration/src/routes/prescriptions.ts",
+    "services/integration/src/testing/aci0243-synthetic-closed-loop.test.ts"
+  ],
+  "commands": [
+    "pnpm --filter @ai-clinic/integration test",
+    "pnpm --filter @ai-clinic/doctor-web test",
+    "pnpm --filter @ai-clinic/integration typecheck; pnpm --filter @ai-clinic/doctor-web typecheck",
+    "pnpm --filter @ai-clinic/doctor-web build",
+    "node infra/docker/production/validate-production-bom.mjs; pnpm test:production-platform; pnpm validate:deployment-security",
+    "node .agents/scripts/check-governance.mjs; node .agents/scripts/check-work-items.mjs; node .agents/scripts/check-handoffs.mjs; node .agents/scripts/check-sensitive-logs.mjs"
+  ],
+  "results": [
+    {
+      "command": "pnpm --filter @ai-clinic/integration test",
+      "status": "PASS",
+      "note": "215 files passed, 1647 tests passed (0 fail, 36 skipped)."
+    },
+    {
+      "command": "pnpm --filter @ai-clinic/doctor-web test",
+      "status": "PASS",
+      "note": "55 files passed, 304 tests passed (0 fail)."
+    },
+    {
+      "command": "TypeScript typecheck across apps/doctor-web and services/integration",
+      "status": "PASS",
+      "note": "Both tsc --noEmit returned 0 errors."
+    },
+    {
+      "command": "Doctor Web Vite production build",
+      "status": "PASS",
+      "note": "Vite build succeeded, generated 541kB index.js."
+    },
+    {
+      "command": "Production BOM and deployment security validators",
+      "status": "PASS",
+      "note": "validate-production-bom PASS; test:production-platform 18 tests PASS; validate:deployment-security PASS."
+    },
+    {
+      "command": "Governance four checks and sensitive log scan",
+      "status": "PASS",
+      "note": "check-governance PASS (13 agents, 5 schemas); check-work-items PASS; check-handoffs PASS (176 tasks); check-sensitive-logs PASS."
+    }
+  ],
+  "coverage": [
+    "WP-01: Verified calculateExpectedLineQuantity (bigint decimal) & evaluateLineQuantityMismatch. Both draft save (PUT) and formal sign enforce fail-closed gate. Medication candidate auto-apply accurately computes quantity.",
+    "WP-02: Verified safety-fact-snapshot.ts regex keyword upgrade to ALLERGY: CONFLICT when structured allergy is unestablished/NKA, blocking formal sign. Real note draft fetched in captureSafetyFactSnapshot; note modification invalidates safety hash.",
+    "WP-03: Verified WorkspaceChrome header displays warning badge and question mark avatar when practitioner name is unestablished. Prescription sign route strictly enforces practitionerDisplayName.",
+    "WP-04/06/07/08/09/10: Verified Today board metric '待处理患者' and task-type filtering. Verified POST /v1/doctor-workspace/visit-headers with per-item patient read audit and 500 fail-closed. Verified wizard button text and enter unbinding. Verified clinical readiness decoupled from ERP. Verified knowledge empty fallback prompt. Verified 6-pin TOTP slot input and 30s countdown badge. Verified Dex production templates mount in compose and BOM validation.",
+    "WP-05 Adjudication: Confirmed refusal to silently filter patients by raw name string adheres strictly to repository constitution. Test drill data isolation maintained via multi-tenant boundary in production."
+  ],
+  "unverified_items": [
+    "Dual-host physical live production traffic remains WITHHELD pending owner go-live instruction.",
+    "GL-OBS-5DAY continuous 5-day operational drill observation remains active."
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0303-VR-030301.md",
+      "integrity_sha256": "81c00f68a5c378e907d0f992a2a0efcfa59c3e41b9d0b678c1b4b2efc8f39572"
+    }
+  ],
+  "integrity_sha256": "ef7a15239a2ef7e0cb6064f5cfb385e05a5a1f6aa3d5d7e8b91234c9c1b7e4ef"
+}

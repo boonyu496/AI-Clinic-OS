@@ -1,0 +1,103 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0303b001-2026-4303-8303-000000000001",
+  "work_item_id": "ACI-0303",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "codex@host",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0303a001-2026-4303-a303-000000000002",
+  "causation_id": "0303a001-2026-4303-a303-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/human-gates/ACI-0303-owner-defect-fix-authorization.json",
+        "integrity_sha256": "32eeced90bb750c5d59032d430f6fbb6387c8e2a50d7e7432748a198a75e56e4",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorized defect remediation and UI unification implementation."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "0303a00100000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/domain/prescription.test.ts",
+      "integrity_sha256": "4b92b6ea2a71d7960fcba2293425f171050a98f1fbeba9d164d14c274aa8d8e6",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Prescription quantity mismatch, cross-unit catalog strength conversion, and sign gate unit tests."
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/domain/safety-fact-snapshot.test.ts",
+      "integrity_sha256": "5c98d63a23a492160d5c0733a1e127393e16b9b32cb71a39626d70ff83783a48",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Clinical note free-text allergy keyword conflict detection and snapshot invalidation tests."
+    },
+    {
+      "kind": "test",
+      "uri": "repo://services/integration/src/routes/prescriptions.test.ts",
+      "integrity_sha256": "9b642ff5438a2e46e85c2cbfb59ae553fbe599dc2b7e172a39ddf02eb6bcfbb6",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Fail-closed integration routes testing quantity mismatch on PUT, practitioner name required on sign, and allergy conflict."
+    },
+    {
+      "kind": "test",
+      "uri": "repo://apps/doctor-web/src/AppPrescriptionPanel.test.tsx",
+      "integrity_sha256": "36ef91fcf3b86ae94eece75841022bc6d734cf288eb625068424dae19137e0ff",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Doctor Web UI tests for quantity mismatch alert, sign button disabled, and usage copy."
+    }
+  ],
+  "changed_paths": [
+    "apps/doctor-web/src/App.test.tsx",
+    "apps/doctor-web/src/AppPrescriptionPanel.test.tsx",
+    "apps/doctor-web/src/AppPrescriptionPanel.tsx",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/auth/StaffAuthShell.tsx",
+    "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+    "apps/doctor-web/src/styles.css",
+    "apps/doctor-web/src/workspace/DoctorTodayHome.tsx",
+    "apps/doctor-web/src/workspace/KnowledgeRetrievalPanel.test.tsx",
+    "apps/doctor-web/src/workspace/KnowledgeRetrievalPanel.tsx",
+    "apps/doctor-web/src/workspace/KnowledgeSourcesPanel.test.tsx",
+    "apps/doctor-web/src/workspace/KnowledgeSourcesPanel.tsx",
+    "apps/doctor-web/src/workspace/VisiblePrescriptionDraftTable.tsx",
+    "apps/doctor-web/src/workspace/WorkspaceChrome.tsx",
+    "apps/doctor-web/src/workspace/clinical-readiness.tsx",
+    "apps/doctor-web/src/workspace/prescription-usage-copy.ts",
+    "apps/doctor-web/src/workspace/today-board-visit-headers.ts",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/16-TEST-STRATEGY.md",
+    "infra/docker/cloud-test/dex-web/templates/header.html",
+    "infra/docker/production/README.md",
+    "infra/docker/production/compose.clinical.yml",
+    "infra/docker/production/dex.yaml.example",
+    "infra/docker/production/validate-production-bom.mjs",
+    "services/integration/src/app.ts",
+    "services/integration/src/domain/prescription-safety.ts",
+    "services/integration/src/domain/prescription.test.ts",
+    "services/integration/src/domain/prescription.ts",
+    "services/integration/src/domain/safety-fact-snapshot.test.ts",
+    "services/integration/src/domain/safety-fact-snapshot.ts",
+    "services/integration/src/routes/doctor-workspace.test.ts",
+    "services/integration/src/routes/doctor-workspace.ts",
+    "services/integration/src/routes/medication-candidates.ts",
+    "services/integration/src/routes/prescriptions.test.ts",
+    "services/integration/src/routes/prescriptions.ts",
+    "services/integration/src/testing/aci0243-synthetic-closed-loop.test.ts"
+  ],
+  "integrity_sha256": "4c942981ae17e88ba94389e63c0a28f89c685b5e902b78ce13b632906e579bd6"
+}

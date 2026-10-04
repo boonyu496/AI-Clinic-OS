@@ -1,0 +1,10 @@
+{{ template "header.html" . }}
+
+<span class="badge">仅限诊所员工</span>
+<h1>员工安全登录</h1>
+<p>选择登录方式。身份仍由服务器校验。</p>
+{{ range $c := .Connectors }}
+<a href="{{ $c.URL }}" target="_self">
+  <button type="button">使用 {{ $c.Name }} 登录</button>
+</a>
+{{ end }} {{ template "footer.html" . }}

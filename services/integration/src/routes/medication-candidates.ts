@@ -46,6 +46,7 @@ import {
   matchInstructionIndications,
 } from "../domain/medication-candidate-applicability.js";
 import { evaluatePrescriptionSafety } from "../domain/prescription-safety.js";
+import { calculateExpectedLineQuantity } from "../domain/prescription.js";
 import {
   applySafetyFactSnapshot,
   assembleSafetyFactSnapshot,
@@ -870,6 +871,19 @@ export function registerMedicationCandidateRoutes(
         catalog?.doseProfile?.strengthAmount ??
         "1";
 
+      const totalQuantity = calculateExpectedLineQuantity(
+        { doseAmount, doseUnit, dispensingUnit, frequency, durationDays },
+        catalog?.doseProfile,
+      );
+      if (!totalQuantity) {
+        throw new AppError(
+          409,
+          "MEDICATION_CANDIDATE_QUANTITY_UNVERIFIED",
+          "药品规格或用量不足以核验发药总量，请医生手工建草稿并确认单位换算。",
+          false,
+        );
+      }
+
       const draftLine = {
         lineId: `l4-${candidate.candidateId}`.slice(0, 64),
         catalogItemId: candidate.catalogItemId,
@@ -881,7 +895,7 @@ export function registerMedicationCandidateRoutes(
         route,
         frequency,
         durationDays,
-        totalQuantity: "1",
+        totalQuantity,
         dispensingUnit,
         doseUnitLabel: clinicalStrengthUnitLabels[doseUnit],
         routeLabel: prescriptionRouteLabels[route],

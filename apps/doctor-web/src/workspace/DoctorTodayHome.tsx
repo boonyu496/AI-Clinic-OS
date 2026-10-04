@@ -69,7 +69,9 @@ function uniquePatientCount(state: TodayBoardViewState): number | undefined {
   const ids = new Set<string>();
   for (const items of Object.values(state.board.buckets)) {
     for (const item of items) {
-      ids.add(item.patientId);
+      if (item.patientId !== "system" && item.encounterId !== "system") {
+        ids.add(item.patientId);
+      }
     }
   }
   return ids.size;
@@ -77,6 +79,7 @@ function uniquePatientCount(state: TodayBoardViewState): number | undefined {
 
 function tableRows(state: TodayBoardViewState): Array<{
   item: TodayTaskBoardItem;
+  bucket: BoardBucket;
   stage: string;
   action: string;
   risk: { label: string; tone: "success" | "warning" | "danger" | "info" };
@@ -84,6 +87,7 @@ function tableRows(state: TodayBoardViewState): Array<{
   if (state.status !== "ready") return [];
   const rows: Array<{
     item: TodayTaskBoardItem;
+    bucket: BoardBucket;
     stage: string;
     action: string;
     risk: { label: string; tone: "success" | "warning" | "danger" | "info" };
@@ -92,6 +96,7 @@ function tableRows(state: TodayBoardViewState): Array<{
     for (const item of state.board.buckets[bucket]) {
       rows.push({
         item,
+        bucket,
         stage: stageCopy[bucket],
         action:
           item.exceptionCode === "RECONCILIATION_FAILED"
@@ -158,8 +163,21 @@ export function DoctorTodayHome({
   const notes = countOf(todayBoard, "noteUnsigned") ?? 0;
   const exceptions = countOf(todayBoard, "exceptions") ?? 0;
   const patients = uniquePatientCount(todayBoard);
-  const rows = tableRows(todayBoard);
-  const encounterIds = [...new Set(rows.map((row) => row.item.encounterId))];
+  const [selectedBucket, setSelectedBucket] = useState<BoardBucket | "all">(
+    "all",
+  );
+  const allRows = tableRows(todayBoard);
+  const rows =
+    selectedBucket === "all"
+      ? allRows
+      : allRows.filter((row) => row.bucket === selectedBucket);
+  const encounterIds = [
+    ...new Set(
+      allRows
+        .filter((row) => row.item.encounterId !== "system")
+        .map((row) => row.item.encounterId),
+    ),
+  ];
   const visitHeaders = useTodayBoardVisitHeaders(encounterIds);
   const [resumeError, setResumeError] = useState<string>();
   const [resumingId, setResumingId] = useState<string>();
@@ -173,7 +191,7 @@ export function DoctorTodayHome({
         ? "今日任务板暂不可用"
         : todayBoard.status === "unconfigured"
           ? "今天还没有接诊记录"
-          : rows.length === 0
+          : allRows.length === 0
             ? "今天还没有接诊记录"
             : undefined;
 
@@ -214,7 +232,7 @@ export function DoctorTodayHome({
     }
   }
 
-  const primaryRow = rows[0];
+  const primaryRow = allRows.find((row) => row.item.encounterId !== "system");
 
   return (
     <section className="doctor-home" aria-label="今日接诊">
@@ -263,7 +281,7 @@ export function DoctorTodayHome({
 
       <section className="kpi-grid" aria-label="今日概览">
         <article className="kpi-card">
-          <span>今日患者</span>
+          <span>待处理患者</span>
           <div>
             <strong className={kpiValueClass(todayBoard)}>
               {todayBoard.status === "ready"
@@ -373,7 +391,23 @@ export function DoctorTodayHome({
         <article className="today-board-card">
           <header>
             <h2>今日患者与进行中就诊</h2>
-            <span className="kpi-chip kpi-chip--success">按风险排序</span>
+            <label>
+              <span>筛选任务</span>
+              <select
+                aria-label="按任务类型筛选"
+                onChange={(event) =>
+                  setSelectedBucket(event.target.value as BoardBucket | "all")
+                }
+                value={selectedBucket}
+              >
+                <option value="all">全部任务</option>
+                {bucketOrder.map((bucket) => (
+                  <option key={bucket} value={bucket}>
+                    仅看{stageCopy[bucket]}
+                  </option>
+                ))}
+              </select>
+            </label>
           </header>
           <div className="today-table-wrap">
             <table className="today-table">
@@ -387,7 +421,8 @@ export function DoctorTodayHome({
                 </tr>
               </thead>
               <tbody>
-                {boardMessage ? (
+                {boardMessage ||
+                (todayBoard.status === "ready" && rows.length === 0) ? (
                   <tr>
                     <td className="today-table__empty" colSpan={5}>
                       <strong
@@ -395,10 +430,11 @@ export function DoctorTodayHome({
                           todayBoard.status === "error" ? "alert" : "status"
                         }
                       >
-                        {boardMessage}
+                        {boardMessage ?? "当前筛选条件下没有待处理任务"}
                       </strong>
                       {todayBoard.status === "unconfigured" ||
-                      (todayBoard.status === "ready" && rows.length === 0) ? (
+                      (todayBoard.status === "ready" &&
+                        allRows.length === 0) ? (
                         <span>
                           从“直接接诊”搜索并人工确认患者，或完成最小建档。不展示演示患者。
                         </span>

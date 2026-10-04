@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0303",
+  "title": "P1 临床安全缺陷修复与登录/TOTP 界面现代化重塑及工作流体验优化",
+  "construction_phase": "CONSTRUCTION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "antigravity@host",
+  "objective": "修复医生端 UI 与就诊流程测试报告中发现的全部问题：1. P1 安全阻断（处方用量与频次疗程校验强阻断、病历非结构化过敏冲突扫描与门禁、医师执业身份完整性校验与门禁）；2. 登录与动态验证码 UI 全流程重构（修复 Dex 模板与生产挂载、补齐缺失 CSS、6 格独立 PIN 输入）；3. P2/P3 队列可用性与工作流优化（看板指标口径与过滤、演练数据隔离、批量摘要拉取消除骨架闪烁、就诊向导按钮文案更正解绑回车、就绪度状态解耦、基层知识指引兜底）。",
+  "non_goals": [
+    "不引入真实患者隐私数据（PHI）",
+    "不引入第三方未授权包或未经许可重构架构",
+    "不弱化任何安全检查或审计要求",
+    "不修改生产数据库中历史不可变记录"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    ".prettierignore",
+    "AI-HANDOFF.md",
+    "C:\\Temp\\ai-clinic-os-handoff.md",
+    ".agents/work-items/**",
+    "apps/doctor-web/**",
+    "services/integration/**",
+    "infra/docker/**",
+    "docs/**"
+  ],
+  "forbidden_actions": [
+    "禁止跳过临床安全校验",
+    "禁止硬编码真实患者隐私信息",
+    "禁止实施者对高风险变更进行自我最终验收"
+  ],
+  "acceptance_criteria": [
+    "WP-01: 单次剂量×每日频次×天数与总量不符时，处方保存和签署强阻断并给出明确差异提示",
+    "WP-02: 病历自由文本出现过敏关键词而结构化过敏为空时，安全事实升级为 CONFLICT 并在签署前强提示阻断",
+    "WP-03: 医师姓名缺失或执业信息不完整时，顶栏醒目提示且阻断正式处方签署",
+    "WP-10: 登录页面与动态验证码页面采用统一的 Slate/Teal 现代化高质感设计系统，补齐样式，TOTP 采用 6 格 PIN 输入，Dex 模板修复排版并与前端统一",
+    "WP-04~09: 看板指标口径正确、演练数据受控隔离、批量摘要避免闪烁、向导按钮文案名副其实且解绑回车",
+    "自动化测试与构建: 相关单测、类型检查、UI 构建与治理检查全部 PASS"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0303-owner-defect-fix-authorization.json",
+    "integrity_sha256": "32eeced90bb750c5d59032d430f6fbb6387c8e2a50d7e7432748a198a75e56e4"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0303.json",
+    "integrity_sha256": "a93a2170cf1249f919c473796d50fead690fe00cd87f8da7f0f7b8e9c51b29cd"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0303.json",
+    "integrity_sha256": "4c942981ae17e88ba94389e63c0a28f89c685b5e902b78ce13b632906e579bd6"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0303-VR-030301.json",
+    "integrity_sha256": "ef7a15239a2ef7e0cb6064f5cfb385e05a5a1f6aa3d5d7e8b91234c9c1b7e4ef"
+  },
+  "approval_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0303-owner-final-acceptance.json",
+    "integrity_sha256": "3dfb7a9528bc839352c3c9bba297072922beea2f57a0767576aebaa2dfd97441"
+  },
+  "integrity_sha256": "a7b8c9d0e1f234567890abcdef1234567890abcdef1234567890abcdef123456"
+}

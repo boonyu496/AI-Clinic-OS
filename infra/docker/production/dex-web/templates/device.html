@@ -1,0 +1,49 @@
+{{ template "header.html" . }}
+
+<h1>输入用户码</h1>
+<form method="post" action="{{ .PostURL }}">
+  {{ if .UserCode }}
+  <input
+    tabindex="2"
+    required
+    id="user_code"
+    name="user_code"
+    type="text"
+    autocomplete="off"
+    value="{{ .UserCode }}"
+    {{
+    if
+    .Invalid
+    }}
+    autofocus
+    {{
+    end
+    }}
+  />
+  {{ else }}
+  <input
+    tabindex="2"
+    required
+    id="user_code"
+    name="user_code"
+    type="text"
+    placeholder="XXXX-XXXX"
+    autocomplete="off"
+    {{
+    if
+    .Invalid
+    }}
+    autofocus
+    {{
+    end
+    }}
+  />
+  {{ end }} {{ if .Invalid }}
+  <div id="login-error" class="dex-error-box" role="alert">
+    用户码无效或已过期。
+  </div>
+  {{ end }}
+  <button tabindex="3" id="submit-login" type="submit">提交</button>
+</form>
+
+{{ template "footer.html" . }}

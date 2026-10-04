@@ -1,0 +1,26 @@
+{{ template "header.html" . }}
+
+<span class="badge">授权确认</span>
+<h1>授权访问</h1>
+{{ if .Scopes }}
+<p>{{ .Client }} 请求以下范围：</p>
+<ul>
+  {{ range $scope := .Scopes }}
+  <li>{{ $scope }}</li>
+  {{ end }}
+</ul>
+{{ else }}
+<p>{{ .Client }} 未请求个人信息。</p>
+{{ end }}
+<form method="post">
+  <input type="hidden" name="req" value="{{ .AuthReqID }}" />
+  <input type="hidden" name="approval" value="approve" />
+  <button type="submit">允许</button>
+</form>
+<form method="post">
+  <input type="hidden" name="req" value="{{ .AuthReqID }}" />
+  <input type="hidden" name="approval" value="rejected" />
+  <button type="submit">取消</button>
+</form>
+
+{{ template "footer.html" . }}

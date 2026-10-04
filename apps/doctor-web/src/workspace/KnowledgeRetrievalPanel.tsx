@@ -84,6 +84,11 @@ export function KnowledgeRetrievalPanel() {
       {result?.abstention ? (
         <p role="status">{result.abstention.message}</p>
       ) : null}
+      {error || result?.abstention ? (
+        <p role="status">
+          当前没有可用的已审核检索出处。继续手工接诊；如需参考资料，请由医生核对本诊所已授权资料的版本、出处与适用性。
+        </p>
+      ) : null}
       {result?.items.length ? (
         <section aria-label="知识出处">
           <ul>

@@ -332,7 +332,7 @@ export function evaluatePrescriptionSafety(
   };
 }
 
-const dailyDoseMultipliers: Record<
+export const dailyDoseMultipliers: Record<
   (typeof prescriptionFrequencies)[number],
   number | undefined
 > = {

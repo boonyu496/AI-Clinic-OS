@@ -138,6 +138,9 @@ describe("KnowledgeRetrievalPanel", () => {
     await waitFor(() => {
       expect(screen.getByText(/本诊所还没有已审核发布的知识参考/)).toBeTruthy();
     });
+    expect(
+      screen.getByText(/核对本诊所已授权资料的版本、出处与适用性/),
+    ).toBeTruthy();
     expect(screen.queryByRole("listitem")).toBeNull();
   });
 
@@ -209,6 +212,9 @@ describe("KnowledgeRetrievalPanel", () => {
     await waitFor(() => {
       expect(screen.getByRole("alert")).toBeTruthy();
     });
+    expect(
+      screen.getByText(/核对本诊所已授权资料的版本、出处与适用性/),
+    ).toBeTruthy();
     expect(screen.queryByText(/合成示范西药 · SYN-001/)).toBeNull();
     expect(screen.queryByRole("listitem")).toBeNull();
 

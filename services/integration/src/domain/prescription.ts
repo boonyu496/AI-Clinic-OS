@@ -5,7 +5,9 @@ import {
   clinicalStrengthUnits,
   decimalAmountSchema,
 } from "./drug-dose.js";
+import type { DrugDoseProfile } from "./drug-dose.js";
 import {
+  dailyDoseMultipliers,
   prescriptionFrequencies,
   prescriptionRoutes,
   type PrescriptionSafetyEvaluation,
@@ -207,7 +209,10 @@ export type PrescriptionSignDenyCode =
   | "SAFETY_EVALUATION_MISSING_OR_STALE"
   | "SAFETY_BLOCKED_NO_OVERRIDE"
   | "SAFETY_INCOMPLETE_ACK_REQUIRED"
-  | "DRAFT_INCOMPLETE";
+  | "DRAFT_INCOMPLETE"
+  | "PRESCRIPTION_QUANTITY_MISMATCH"
+  | "PRACTITIONER_NAME_REQUIRED"
+  | "ALLERGY_CONFLICT_BLOCKED";
 
 export type PrescriptionSignGate =
   | { allowed: true; code: "READY_TO_SIGN"; message: string }
@@ -277,6 +282,104 @@ export function statusUiLabel(status: PrescriptionDraftStatus): string {
   return prescriptionUiCopy.draftStatus;
 }
 
+export function calculateExpectedLineQuantity(
+  line: {
+    doseAmount?: string;
+    doseUnit?: string;
+    dispensingUnit?: string;
+    frequency?: (typeof prescriptionFrequencies)[number];
+    durationDays?: string;
+  },
+  profile?: DrugDoseProfile,
+): string | null {
+  if (!line.doseAmount || !line.frequency || !line.durationDays) return null;
+  if (line.frequency === "prn") return null;
+  const multiplier = dailyDoseMultipliers[line.frequency];
+  if (multiplier === undefined) return null;
+  const decimal = (value: string) => {
+    const match = value.match(/^(\d+)(?:\.(\d{1,6}))?$/);
+    return match?.[1]
+      ? {
+          digits: BigInt(`${match[1]}${match[2] ?? ""}`),
+          scale: (match[2] ?? "").length,
+        }
+      : null;
+  };
+  const dose = decimal(line.doseAmount);
+  const days = decimal(line.durationDays);
+  if (!dose || !days || dose.digits <= 0n || days.digits <= 0n) return null;
+  let strength = { digits: 1n, scale: 0 };
+  let doseFactor = 1n;
+  let strengthFactor = 1n;
+  if (line.doseUnit !== line.dispensingUnit) {
+    if (!profile || profile.dispensingUnit !== line.dispensingUnit) return null;
+    const parsedStrength = decimal(profile.strengthAmount);
+    if (!parsedStrength || parsedStrength.digits <= 0n) return null;
+    strength = parsedStrength;
+    const factors: Record<string, bigint> = { mcg: 1n, mg: 1000n, g: 1000000n };
+    if (line.doseUnit !== profile.strengthUnit) {
+      doseFactor = factors[line.doseUnit ?? ""] ?? 0n;
+      strengthFactor = factors[profile.strengthUnit] ?? 0n;
+      if (!doseFactor || !strengthFactor) return null;
+    }
+  }
+  const numerator =
+    dose.digits *
+    days.digits *
+    BigInt(multiplier) *
+    10n ** BigInt(strength.scale) *
+    doseFactor;
+  const denominator =
+    strength.digits * 10n ** BigInt(dose.scale + days.scale) * strengthFactor;
+  const scaled = numerator * 1000000n;
+  if (scaled % denominator !== 0n) return null;
+  const whole = scaled / denominator;
+  const text = `${whole / 1000000n}.${String(whole % 1000000n).padStart(6, "0")}`;
+  return text.replace(/\.0+$/, "").replace(/(\.\d*?)0+$/, "$1");
+}
+
+export function evaluateLineQuantityMismatch(
+  line: {
+    doseAmount?: string;
+    doseUnit?: string;
+    dispensingUnit?: string;
+    frequency?: (typeof prescriptionFrequencies)[number];
+    durationDays?: string;
+    totalQuantity?: string;
+    drugDisplayName?: string;
+  },
+  profile?: DrugDoseProfile,
+): {
+  isMismatch: boolean;
+  unverifiable?: boolean;
+  expectedQuantity?: string;
+  message?: string;
+} {
+  if (line.frequency === "prn") {
+    return { isMismatch: false };
+  }
+  const expected = calculateExpectedLineQuantity(line, profile);
+  if (!expected) {
+    return {
+      isMismatch: false,
+      unverifiable: true,
+      message: "缺少可核验的药品规格或单位换算，不能确认发药总量。",
+    };
+  }
+  if (!line.totalQuantity) {
+    return { isMismatch: false };
+  }
+  const actual = decimalAmountSchema.safeParse(line.totalQuantity);
+  if (!actual.success || actual.data !== expected) {
+    return {
+      isMismatch: true,
+      expectedQuantity: expected,
+      message: `用法频次理论用量为 ${expected}，设定总量为 ${line.totalQuantity}，存在用量冲突`,
+    };
+  }
+  return { isMismatch: false, expectedQuantity: expected };
+}
+
 export function evaluatePrescriptionSignGate(input: {
   status: PrescriptionDraftStatus;
   contentHash: string;
@@ -284,6 +387,8 @@ export function evaluatePrescriptionSignGate(input: {
   acknowledgmentCode?: PrescriptionSignAcknowledgmentCode;
   acknowledgmentText?: string;
   lines?: readonly PrescriptionLineInput[];
+  practitionerDisplayName?: string;
+  requirePractitionerName?: boolean;
 }): PrescriptionSignGate {
   if (input.status === "SIGNED") {
     return {
@@ -314,6 +419,34 @@ export function evaluatePrescriptionSignGate(input: {
     };
   }
 
+  if (input.lines) {
+    for (const line of input.lines) {
+      const mismatch = evaluateLineQuantityMismatch(line);
+      if (mismatch.isMismatch) {
+        return {
+          allowed: false,
+          code: "PRESCRIPTION_QUANTITY_MISMATCH",
+          message: `${line.drugDisplayName || "处方药品"}：${mismatch.message}，禁止签署处方。`,
+        };
+      }
+    }
+  }
+
+  if (
+    input.requirePractitionerName ||
+    input.practitionerDisplayName !== undefined
+  ) {
+    const name = input.practitionerDisplayName?.trim() ?? "";
+    if (!name || name.includes("姓名未建立")) {
+      return {
+        allowed: false,
+        code: "PRACTITIONER_NAME_REQUIRED",
+        message:
+          "当前医师执业身份姓名未建立，无法满足医疗法律审计要求，禁止签署处方。",
+      };
+    }
+  }
+
   if (
     !input.boundSafety ||
     input.boundSafety.contentHash !== input.contentHash
@@ -331,6 +464,21 @@ export function evaluatePrescriptionSignGate(input: {
       code: "SAFETY_BLOCKED_NO_OVERRIDE",
       message: prescriptionUiCopy.blockedCannotSign,
     };
+  }
+
+  if (input.boundSafety.snapshot) {
+    const allergyFamily = input.boundSafety.snapshot.families.find(
+      (f) => f.id === "ALLERGY",
+    );
+    if (allergyFamily && allergyFamily.status === "CONFLICT") {
+      return {
+        allowed: false,
+        code: "ALLERGY_CONFLICT_BLOCKED",
+        message:
+          allergyFamily.detail ||
+          "过敏事实存在冲突（病历记录与结构化过敏史不一致），禁止签署处方。",
+      };
+    }
   }
 
   if (input.boundSafety.overallOutcome === "ABSTAINED") {

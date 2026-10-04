@@ -102,6 +102,73 @@ afterEach(async () => {
 });
 
 describe("doctor workspace API", () => {
+  it("returns scoped visit headers in one request only after every patient read is audited", async () => {
+    const clinicalGateway = gateway();
+    const base = await clinicalGateway.getDoctorWorkspace(
+      { tenantId: "tenant-a", clinicId: "clinic-a" },
+      "encounter-current",
+    );
+    clinicalGateway.getDoctorWorkspace = vi.fn(async (_context, id) => {
+      if (id === "outside-clinic")
+        throw new AppError(404, "ENCOUNTER_NOT_FOUND", "未找到接诊记录。");
+      return { ...base, currentEncounter: { ...base.currentEncounter, id } };
+    });
+    const workspaceAccessAuditRepository = auditRepository();
+    const app = buildApp({
+      clinicalGateway,
+      principalResolver: doctor,
+      workspaceAccessAuditRepository,
+    });
+    apps.push(app);
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/doctor-workspace/visit-headers",
+      headers,
+      payload: {
+        encounterIds: ["encounter-a", "encounter-b", "outside-clinic"],
+      },
+    });
+    expect(response.statusCode).toBe(200);
+    expect(
+      response
+        .json()
+        .data.headers.map((item: { encounterId: string }) => item.encounterId),
+    ).toEqual(["encounter-a", "encounter-b"]);
+    expect(
+      workspaceAccessAuditRepository.recordPatientHistoryRead,
+    ).toHaveBeenCalledTimes(2);
+  });
+
+  it("fails closed on batch audit failure", async () => {
+    const clinicalGateway = gateway();
+    const base = await clinicalGateway.getDoctorWorkspace(
+      { tenantId: "tenant-a", clinicId: "clinic-a" },
+      "encounter-current",
+    );
+    clinicalGateway.getDoctorWorkspace = vi.fn(async (_context, id) => ({
+      ...base,
+      currentEncounter: { ...base.currentEncounter, id },
+    }));
+    const audit = auditRepository();
+    audit.recordPatientHistoryRead = vi
+      .fn()
+      .mockRejectedValue(new Error("audit unavailable"));
+    const app = buildApp({
+      clinicalGateway,
+      principalResolver: doctor,
+      workspaceAccessAuditRepository: audit,
+    });
+    apps.push(app);
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/doctor-workspace/visit-headers",
+      headers,
+      payload: { encounterIds: ["encounter-a"] },
+    });
+    expect(response.statusCode).toBe(500);
+    expect(response.json().data).toBeUndefined();
+  });
+
   it("returns the current patient only after server-side authorization, working-layer and audit controls are configured", async () => {
     const clinicalGateway = gateway();
     const encounterNoteRepository = noteRepository();

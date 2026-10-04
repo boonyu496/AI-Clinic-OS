@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   getDoctorWorkspace,
+  getTodayBoardVisitHeaders,
   type EncounterSummary,
   type PatientCandidate,
   type PatientSafetyProfile,
@@ -71,31 +72,59 @@ export function useTodayBoardVisitHeaders(
       ),
     );
 
-    void Promise.all(
-      ids.map(async (encounterId) => {
-        try {
-          const workspace = await getDoctorWorkspace(encounterId);
-          if (!workspace?.patient?.id || !workspace.currentEncounter?.id) {
-            return [encounterId, { status: "unavailable" as const }] as const;
-          }
-          return [
-            encounterId,
-            {
-              status: "ready" as const,
-              displayName: visiblePatientName(workspace.patient.displayName),
-              patient: workspace.patient,
-              encounter: workspace.currentEncounter,
-            },
-          ] as const;
-        } catch {
-          return [encounterId, { status: "unavailable" as const }] as const;
-        }
-      }),
-    ).then((entries) => {
-      if (!cancelled) {
-        setHeaders(Object.fromEntries(entries));
-      }
-    });
+    const batches: string[][] = [];
+    for (let index = 0; index < ids.length; index += 30)
+      batches.push(ids.slice(index, index + 30));
+    void Promise.all(batches.map((batch) => getTodayBoardVisitHeaders(batch)))
+      .then((results) => {
+        if (cancelled) return;
+        const found = new Map(
+          results.flat().map((item) => [item.encounterId, item]),
+        );
+        setHeaders(
+          Object.fromEntries(
+            ids.map((encounterId) => {
+              const item = found.get(encounterId);
+              return [
+                encounterId,
+                item
+                  ? {
+                      status: "ready" as const,
+                      displayName: visiblePatientName(item.patient.displayName),
+                      patient: item.patient,
+                      encounter: item.encounter,
+                    }
+                  : { status: "unavailable" as const },
+              ];
+            }),
+          ),
+        );
+      })
+      .catch(async () => {
+        const entries = await Promise.all(
+          ids.map(async (id) => {
+            try {
+              const workspace = await getDoctorWorkspace(id);
+              return [
+                id,
+                workspace?.patient?.id && workspace.currentEncounter?.id === id
+                  ? {
+                      status: "ready" as const,
+                      displayName: visiblePatientName(
+                        workspace.patient.displayName,
+                      ),
+                      patient: workspace.patient,
+                      encounter: workspace.currentEncounter,
+                    }
+                  : { status: "unavailable" as const },
+              ] as const;
+            } catch {
+              return [id, { status: "unavailable" as const }] as const;
+            }
+          }),
+        );
+        if (!cancelled) setHeaders(Object.fromEntries(entries));
+      });
 
     return () => {
       cancelled = true;

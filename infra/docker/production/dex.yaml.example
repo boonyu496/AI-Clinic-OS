@@ -22,6 +22,9 @@ storage:
       caFile: /etc/dex/postgres/ca.crt
 web:
   http: 0.0.0.0:5556
+frontend:
+  issuer: AI Clinic OS
+  dir: /srv/dex/web
 oauth2:
   skipApprovalScreen: false
   responseTypes:

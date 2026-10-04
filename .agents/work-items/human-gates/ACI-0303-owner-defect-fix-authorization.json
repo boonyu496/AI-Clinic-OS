@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "APR-ACI-0303-DEFECT-REPAIR-20261004",
+  "work_item_id": "ACI-0303",
+  "approval_type": "OWNER_DEFECT_FIX_AUTHORIZATION",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "approved_at": "2026-10-04T07:57:22+08:00",
+  "authorization_source": "direct owner instruction: 开始实施",
+  "owner_instruction_summary": "全面复核测试报告 9 项缺陷与 UI 风格不一致根因，授权对处方数量矛盾强阻断、过敏事实冲突升级、医师真实身份显示与登录/MFA全流程现代化统一重构展开工程实施。",
+  "recording_clerk": "antigravity@host",
+  "scope": "ACI-0303 defect fixes and modern UI visual alignment across doctor-web, integration and dex templates",
+  "constraints": [
+    "严禁弱化临床安全门禁",
+    "严禁引入真实患者隐私信息（PHI）",
+    "严禁远程 push",
+    "保持 GO_LIVE_WITHHELD 状态"
+  ]
+}

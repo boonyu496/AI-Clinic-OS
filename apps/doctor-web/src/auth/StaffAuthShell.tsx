@@ -89,6 +89,8 @@ export function StaffAuthShell({
   });
   const [message, setMessage] = useState<string>();
   const [mfaCode, setMfaCode] = useState("");
+  const [mfaSecondsRemaining, setMfaSecondsRemaining] = useState(30);
+  const mfaInputs = useRef<Array<HTMLInputElement | null>>([]);
   const [walkthroughRole, setWalkthroughRole] = useState<ClinicWorkspaceRole>();
   const [sessionRole, setSessionRole] = useState<ClinicWorkspaceRole>();
   const [operatorLabel, setOperatorLabel] = useState<string>();
@@ -162,6 +164,15 @@ export function StaffAuthShell({
   }
 
   useEffect(() => {
+    if (state !== "mfa_required") return;
+    const update = () =>
+      setMfaSecondsRemaining(30 - (Math.floor(Date.now() / 1000) % 30));
+    update();
+    const timer = window.setInterval(update, 1000);
+    return () => window.clearInterval(timer);
+  }, [state]);
+
+  useEffect(() => {
     if (!oidcConfig || !isCallbackLocation() || callbackStarted.current) {
       return;
     }
@@ -233,6 +244,7 @@ export function StaffAuthShell({
 
   async function completeMfa(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!/^\d{6}$/.test(mfaCode)) return;
     setMessage(undefined);
     try {
       const session = await createStaffSession(mfaCode);
@@ -339,10 +351,26 @@ export function StaffAuthShell({
       </a>
       <header className="login-bar">
         <div className="login-bar__brand" aria-label="AI Clinic OS">
-          <span className="brand-symbol">AI</span>
+          <span className="brand-symbol v4-brand-symbol" aria-hidden="true">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M10 4V16M4 10H16"
+                stroke="white"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
           <span>
-            <strong>Clinic OS</strong>
-            <small>员工登录</small>
+            <strong>AI Clinic OS</strong>
+            <small>全科门诊智能系统 · 员工安全登录</small>
           </span>
         </div>
         <div className="login-bar__actions">
@@ -359,9 +387,25 @@ export function StaffAuthShell({
           id="staff-login-panel"
         >
           <div className="auth-brand" aria-label="AI Clinic OS">
-            <span className="brand-symbol">AI</span>
+            <span className="brand-symbol v4-brand-symbol" aria-hidden="true">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M10 4V16M4 10H16"
+                  stroke="white"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
             <div>
-              <strong>Clinic OS</strong>
+              <strong>AI Clinic OS</strong>
               <span>诊所员工工作台</span>
             </div>
           </div>
@@ -388,28 +432,111 @@ export function StaffAuthShell({
             >
               <StatusBadge tone="warning">需要二次验证</StatusBadge>
               <h1>输入动态验证码</h1>
-              <p>{message ?? "请输入认证器中当前显示的 6 位 TOTP 验证码。"}</p>
-              <label>
-                6 位验证码
-                <input
-                  autoComplete="one-time-code"
-                  inputMode="numeric"
-                  maxLength={6}
-                  onChange={(event) =>
-                    setMfaCode(event.target.value.replace(/\D/gu, ""))
-                  }
-                  pattern="[0-9]{6}"
-                  required
-                  value={mfaCode}
-                />
-              </label>
+              <p>
+                {message ?? "请输入认证器中当前显示的 6 位 TOTP 动态验证码。"}
+              </p>
+
+              <div className="mfa-pin-wrapper">
+                <div className="mfa-pin-label">
+                  <span className="mfa-pin-title">6 位验证码</span>
+                  <div
+                    className="mfa-pin-slots"
+                    role="group"
+                    aria-label="动态验证码六位数字"
+                  >
+                    {[0, 1, 2, 3, 4, 5].map((index) => (
+                      <input
+                        key={index}
+                        ref={(element) => {
+                          mfaInputs.current[index] = element;
+                        }}
+                        aria-label={
+                          index === 0
+                            ? "6 位验证码"
+                            : `第 ${index + 1} 位验证码`
+                        }
+                        autoComplete={index === 0 ? "one-time-code" : "off"}
+                        autoFocus={index === 0}
+                        className="mfa-pin-slot"
+                        inputMode="numeric"
+                        onChange={(event) => {
+                          const digits = event.target.value.replace(/\D/gu, "");
+                          const slots = mfaCode.padEnd(6, " ").split("");
+                          for (
+                            let offset = 0;
+                            offset < digits.length && index + offset < 6;
+                            offset += 1
+                          ) {
+                            slots[index + offset] = digits[offset] ?? " ";
+                          }
+                          if (!digits) slots[index] = " ";
+                          setMfaCode(slots.join("").trimEnd());
+                          if (digits)
+                            mfaInputs.current[
+                              Math.min(index + digits.length, 5)
+                            ]?.focus();
+                        }}
+                        onKeyDown={(event) => {
+                          if (
+                            event.key === "Backspace" &&
+                            !mfaCode[index] &&
+                            index > 0
+                          ) {
+                            mfaInputs.current[index - 1]?.focus();
+                          } else if (event.key === "ArrowLeft" && index > 0) {
+                            mfaInputs.current[index - 1]?.focus();
+                          } else if (event.key === "ArrowRight" && index < 5) {
+                            mfaInputs.current[index + 1]?.focus();
+                          }
+                        }}
+                        onPaste={(event) => {
+                          const digits = event.clipboardData
+                            .getData("text")
+                            .replace(/\D/gu, "")
+                            .slice(0, 6);
+                          if (!digits) return;
+                          event.preventDefault();
+                          setMfaCode(digits);
+                          mfaInputs.current[
+                            Math.min(digits.length, 5)
+                          ]?.focus();
+                        }}
+                        pattern="[0-9]"
+                        placeholder=" "
+                        required
+                        value={mfaCode[index] ?? ""}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="mfa-timer-row">
+                <span className="mfa-timer-badge">
+                  <span className="mfa-timer-pulse" aria-hidden="true" />
+                  动态令牌周期参考：剩余 {mfaSecondsRemaining} 秒
+                </span>
+              </div>
+
               <Button
-                disabled={mfaCode.length !== 6}
+                disabled={!/^\d{6}$/.test(mfaCode)}
                 type="submit"
                 variant="primary"
               >
                 验证并进入工作台
               </Button>
+              <div className="auth-form-links">
+                <button
+                  type="button"
+                  className="auth-link-button"
+                  onClick={() => {
+                    setMfaCode("");
+                    void startLogin();
+                  }}
+                >
+                  返回重新登录
+                </button>
+              </div>
             </form>
           ) : state === "exchanging" || state === "redirecting" ? (
             <section aria-live="polite">
