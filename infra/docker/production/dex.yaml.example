@@ -26,7 +26,7 @@ frontend:
   issuer: AI Clinic OS
   dir: /srv/dex/web
 oauth2:
-  skipApprovalScreen: false
+  skipApprovalScreen: true
   responseTypes:
     - code
 enablePasswordDB: true

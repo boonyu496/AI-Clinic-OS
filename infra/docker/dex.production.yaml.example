@@ -24,7 +24,7 @@ web:
   tlsCert: /etc/dex/tls/tls.crt
   tlsKey: /etc/dex/tls/tls.key
 oauth2:
-  skipApprovalScreen: false
+  skipApprovalScreen: true
   responseTypes:
     - code
 enablePasswordDB: true

@@ -428,6 +428,7 @@ export function StaffAuthShell({
           ) : state === "mfa_required" ? (
             <form
               className="auth-form"
+              autoComplete="off"
               onSubmit={(event) => void completeMfa(event)}
             >
               <StatusBadge tone="warning">需要二次验证</StatusBadge>
@@ -450,14 +451,20 @@ export function StaffAuthShell({
                         ref={(element) => {
                           mfaInputs.current[index] = element;
                         }}
+                        aria-autocomplete="none"
                         aria-label={
                           index === 0
                             ? "6 位验证码"
                             : `第 ${index + 1} 位验证码`
                         }
-                        autoComplete={index === 0 ? "one-time-code" : "off"}
+                        autoCapitalize="off"
+                        autoComplete="off"
+                        autoCorrect="off"
                         autoFocus={index === 0}
                         className="mfa-pin-slot"
+                        data-1p-ignore="true"
+                        data-form-type="other"
+                        data-lpignore="true"
                         inputMode="numeric"
                         onChange={(event) => {
                           const digits = event.target.value.replace(/\D/gu, "");
@@ -504,6 +511,7 @@ export function StaffAuthShell({
                         pattern="[0-9]"
                         placeholder=" "
                         required
+                        spellCheck={false}
                         value={mfaCode[index] ?? ""}
                       />
                     ))}
