@@ -1,0 +1,149 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-030501",
+  "work_item_id": "ACI-0305",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "f6d15ce624bb4443dc7d74e983b2cb2a1d2cbbae",
+  "commands": [
+    "git cat-file -e f6d15ce624bb4443dc7d74e983b2cb2a1d2cbbae^{commit}",
+    "git rev-parse HEAD",
+    "git rev-parse HEAD^",
+    "git diff --name-only 97a734c615b9440aafc01fecb75cb0ebd204b450..f6d15ce624bb4443dc7d74e983b2cb2a1d2cbbae",
+    "git diff --check 97a734c615b9440aafc01fecb75cb0ebd204b450..f6d15ce624bb4443dc7d74e983b2cb2a1d2cbbae",
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm --filter @ai-clinic/doctor-web test (candidate)",
+    "corepack pnpm --filter @ai-clinic/doctor-web test (parent baseline)",
+    "corepack pnpm --filter @ai-clinic/integration test",
+    "corepack pnpm --filter @ai-clinic/doctor-web typecheck (candidate)",
+    "corepack pnpm --filter @ai-clinic/doctor-web typecheck (parent baseline)",
+    "corepack pnpm --filter @ai-clinic/integration typecheck",
+    "corepack pnpm exec eslint apps/doctor-web/src/AppPrescriptionPanel.tsx apps/doctor-web/src/ClinicalScribeCapturePage.tsx apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx services/integration/src/domain/dispensing.ts",
+    "corepack pnpm exec prettier --check apps/doctor-web/src/AppPrescriptionPanel.tsx apps/doctor-web/src/ClinicalScribeCapturePage.tsx apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx apps/doctor-web/src/styles.css services/integration/src/domain/dispensing.ts docs/governance/LIVE-DOCTOR-WALKTHROUGH-TOOTHACHE-REPORT-2026-10-05.md",
+    "corepack pnpm validate:work-items",
+    "corepack pnpm validate:handoffs",
+    "corepack pnpm validate:agent-governance",
+    "corepack pnpm scan:sensitive-logs"
+  ],
+  "results": [
+    {
+      "command": "git exact SHA, parent, isolated clean status, and 21-path manifest comparison",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030501.md",
+        "integrity_sha256": "fd6fdd6b67a05aec1e6f983bcc08931e0e737b772adbcf409d9161b26204559b"
+      }
+    },
+    {
+      "command": "git diff --check Parent..Candidate",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030501.md",
+        "integrity_sha256": "fd6fdd6b67a05aec1e6f983bcc08931e0e737b772adbcf409d9161b26204559b"
+      }
+    },
+    {
+      "command": "corepack pnpm install --frozen-lockfile",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030501.md",
+        "integrity_sha256": "fd6fdd6b67a05aec1e6f983bcc08931e0e737b772adbcf409d9161b26204559b"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web test (candidate)",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030501.md",
+        "integrity_sha256": "fd6fdd6b67a05aec1e6f983bcc08931e0e737b772adbcf409d9161b26204559b"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web test (parent baseline)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030501.md",
+        "integrity_sha256": "fd6fdd6b67a05aec1e6f983bcc08931e0e737b772adbcf409d9161b26204559b"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030501.md",
+        "integrity_sha256": "fd6fdd6b67a05aec1e6f983bcc08931e0e737b772adbcf409d9161b26204559b"
+      }
+    },
+    {
+      "command": "Doctor Web typecheck candidate and parent baseline",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030501.md",
+        "integrity_sha256": "fd6fdd6b67a05aec1e6f983bcc08931e0e737b772adbcf409d9161b26204559b"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030501.md",
+        "integrity_sha256": "fd6fdd6b67a05aec1e6f983bcc08931e0e737b772adbcf409d9161b26204559b"
+      }
+    },
+    {
+      "command": "targeted ESLint on changed TypeScript files",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030501.md",
+        "integrity_sha256": "fd6fdd6b67a05aec1e6f983bcc08931e0e737b772adbcf409d9161b26204559b"
+      }
+    },
+    {
+      "command": "targeted Prettier check on changed files",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030501.md",
+        "integrity_sha256": "fd6fdd6b67a05aec1e6f983bcc08931e0e737b772adbcf409d9161b26204559b"
+      }
+    },
+    {
+      "command": "work-item, handoff, agent-governance, and sensitive-log validations",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030501.md",
+        "integrity_sha256": "fd6fdd6b67a05aec1e6f983bcc08931e0e737b772adbcf409d9161b26204559b"
+      }
+    }
+  ],
+  "coverage": [
+    "WP-01 deprecated local scribe code removal and active remote capture preservation inspected.",
+    "WP-02 patient strip and stepper DOM/CSS separation inspected; no browser E2E was run.",
+    "WP-03 dispensing barcode, second-check, and confirmation button ordering inspected.",
+    "WP-04 safety-fact success path and automatic unsigned-draft re-evaluation inspected.",
+    "WP-05 FEFO multi-batch failure remains blocking; only user-facing message changed.",
+    "WP-06 WakeLock denial remains non-blocking in the capture page.",
+    "WP-07 candidate full tests, typechecks, lint, format, and governance checks independently evaluated."
+  ],
+  "unverified_items": [
+    "Live/browser E2E for stepper drawer, dispensing flow, and capture device was not performed.",
+    "The new toothache walkthrough's referenced Playwright script and completion screenshot are absent from Candidate SHA.",
+    "No real Medplum/ERPNext/audit readback or clinical/financial write was performed by the reviewer.",
+    "Candidate does not establish production readiness; GO_LIVE_WITHHELD remains in effect."
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030501.md",
+      "integrity_sha256": "fd6fdd6b67a05aec1e6f983bcc08931e0e737b772adbcf409d9161b26204559b"
+    }
+  ],
+  "integrity_sha256": "0305b00100000000000000000000000000000000000000000000000000000001"
+}

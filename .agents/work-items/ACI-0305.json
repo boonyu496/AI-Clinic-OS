@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0305",
   "title": "老医生实操走查缺陷治理、发药安全交互顺畅化与过期录音死代码清理",
   "construction_phase": "UI",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "MODERATE",
   "scope": {
     "scope_type": "PROJECT",
@@ -53,5 +53,14 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0305.json",
     "integrity_sha256": "4ba88abdfbed3231f63174e1056b920b1079963f3fcbe241ff1e00d4a9d8fd91"
   },
-  "integrity_sha256": "a305e40d48a2706fb6c1e447b608cf052c8d899d16fbf0a64df3ecdf542229ab"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030504.json",
+    "integrity_sha256": "d087c8fa72299712f1a50363dd06dcb1c034ad6b8a52d78758a2c13de832b215"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0305-owner-final-acceptance.json",
+    "integrity_sha256": "e8202e7d42965e002b05941c76544e95b676444da9b3ee23c486edaffa90bbb1",
+    "acceptance_id": "AP-030501"
+  },
+  "integrity_sha256": "36021e1f7bd6a418d3cda02dd50bf8fede53c09d46efea3755469056b39f9708"
 }

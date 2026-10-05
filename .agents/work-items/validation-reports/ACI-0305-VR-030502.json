@@ -1,0 +1,137 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-030502",
+  "work_item_id": "ACI-0305",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "baecdbfcc12b73252637240aae9243e84d716ad2",
+  "commands": [
+    "git rev-parse HEAD",
+    "git rev-parse HEAD^",
+    "git diff --name-only 97a734c615b9440aafc01fecb75cb0ebd204b450..baecdbfcc12b73252637240aae9243e84d716ad2",
+    "git diff --check 97a734c615b9440aafc01fecb75cb0ebd204b450..baecdbfcc12b73252637240aae9243e84d716ad2",
+    "corepack pnpm install --frozen-lockfile",
+    "corepack pnpm --filter @ai-clinic/doctor-web test",
+    "corepack pnpm --filter @ai-clinic/integration test",
+    "corepack pnpm --filter @ai-clinic/doctor-web typecheck",
+    "corepack pnpm --filter @ai-clinic/integration typecheck",
+    "corepack pnpm exec eslint <existing changed TypeScript files>",
+    "corepack pnpm exec prettier --check <existing candidate changed files>",
+    "corepack pnpm validate:work-items",
+    "corepack pnpm validate:handoffs",
+    "corepack pnpm validate:agent-governance",
+    "corepack pnpm scan:sensitive-logs"
+  ],
+  "results": [
+    {
+      "command": "Candidate exact SHA, Parent SHA, clean detached checkout, 21-path manifest, and git diff --check",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030502.md",
+        "integrity_sha256": "f6c9773ffac9643c168e15b4c8b21a13b648e9d2111082a3f0a78a6fbb94b3f7"
+      }
+    },
+    {
+      "command": "corepack pnpm install --frozen-lockfile",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030502.md",
+        "integrity_sha256": "f6c9773ffac9643c168e15b4c8b21a13b648e9d2111082a3f0a78a6fbb94b3f7"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030502.md",
+        "integrity_sha256": "f6c9773ffac9643c168e15b4c8b21a13b648e9d2111082a3f0a78a6fbb94b3f7"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration test",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030502.md",
+        "integrity_sha256": "f6c9773ffac9643c168e15b4c8b21a13b648e9d2111082a3f0a78a6fbb94b3f7"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030502.md",
+        "integrity_sha256": "f6c9773ffac9643c168e15b4c8b21a13b648e9d2111082a3f0a78a6fbb94b3f7"
+      }
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030502.md",
+        "integrity_sha256": "f6c9773ffac9643c168e15b4c8b21a13b648e9d2111082a3f0a78a6fbb94b3f7"
+      }
+    },
+    {
+      "command": "candidate changed-file ESLint and Prettier",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030502.md",
+        "integrity_sha256": "f6c9773ffac9643c168e15b4c8b21a13b648e9d2111082a3f0a78a6fbb94b3f7"
+      }
+    },
+    {
+      "command": "work-item, handoff, agent-governance, and sensitive-log checks",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030502.md",
+        "integrity_sha256": "f6c9773ffac9643c168e15b4c8b21a13b648e9d2111082a3f0a78a6fbb94b3f7"
+      }
+    },
+    {
+      "command": "Candidate Doctor Web test inventory and WP-07 receipt comparison",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030502.md",
+        "integrity_sha256": "f6c9773ffac9643c168e15b4c8b21a13b648e9d2111082a3f0a78a6fbb94b3f7"
+      }
+    },
+    {
+      "command": "Safety-fact confirmation to automatic re-evaluation control-flow and focused-test coverage review",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030502.md",
+        "integrity_sha256": "f6c9773ffac9643c168e15b4c8b21a13b648e9d2111082a3f0a78a6fbb94b3f7"
+      }
+    }
+  ],
+  "coverage": [
+    "VR-030501-F01 typecheck defect rechecked and closed.",
+    "VR-030501-F02 duplicate diagnosis rendering regression rechecked and closed.",
+    "VR-030501-F03 walkthrough wording calibrated; implementer-reported integration grade remains unverified by this review.",
+    "VR-030501-F04 whitespace and Prettier issues rechecked and closed.",
+    "ACI-0305 WP-04 automatic prescription safety re-evaluation control flow and test coverage inspected.",
+    "ACI-0305 WP-07 frozen test count compared with actual isolated Candidate test discovery."
+  ],
+  "unverified_items": [
+    "No browser E2E was run for the stepper drawer, dispensing workflow, or mobile capture device.",
+    "No independent live Medplum, ERPNext, or audit readback was performed; the report's SQL results remain implementer-reported.",
+    "No clinical or financial writes were performed by the reviewer.",
+    "Candidate is not a production-readiness or Go-Live approval. GO_LIVE_WITHHELD remains in effect."
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030502.md",
+      "integrity_sha256": "f6c9773ffac9643c168e15b4c8b21a13b648e9d2111082a3f0a78a6fbb94b3f7"
+    }
+  ],
+  "integrity_sha256": "0305b00200000000000000000000000000000000000000000000000000000001"
+}

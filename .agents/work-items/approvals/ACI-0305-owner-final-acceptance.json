@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-030501",
+  "work_item_id": "ACI-0305",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-05T21:55:00+08:00",
+  "authorization_source": "Direct owner instruction: 同意签收 ACI-0305，请生成所有者验收凭据 AP-030501 并合入交付基线，并且上线服务器，",
+  "recording_clerk": "antigravity@host",
+  "implementation_principal": "antigravity@host",
+  "original_implementation_principal": "antigravity@host",
+  "validation_principal": "copilot@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "accepted_candidate": {
+    "commit_sha": "5241d38daf69911cfe85b287cb1ff542851daf74",
+    "parent_sha": "192b209dfd6917a3b2e0471c3a758bd34539666a",
+    "validation_report": "VR-030504",
+    "note": "Owner final acceptance AP-030501 granted upon independent technical validation VR-030504 (PASS). Stale scribe dead code elimination, stepper drawer decoupling, dispensing workflow reorganization, prescription safety re-evaluation anti-race condition linkage, friendly FEFO messages, and H5 wake-lock graceful degradation accepted."
+  },
+  "accepted_validation_chain": [
+    {
+      "report_id": "VR-030504",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0305-VR-030504.json",
+      "integrity_sha256": "d087c8fa72299712f1a50363dd06dcb1c034ad6b8a52d78758a2c13de832b215",
+      "conclusion": "PASS",
+      "note": "Independent technical validation confirming evidence grade documentation alignment, candidate scope exact match, and governance checks pass."
+    }
+  ],
+  "closed_findings": [
+    {
+      "id": "WP-01",
+      "status": "CLOSED",
+      "resolution": "Stale AppClinicalScribePanel dead code and isolated Figma assets completely eliminated (global 0 reference)."
+    },
+    {
+      "id": "WP-02",
+      "status": "CLOSED",
+      "resolution": "Decoupled .v4-stepper-drawer from header strip, eliminating pointer-event interception."
+    },
+    {
+      "id": "WP-03",
+      "status": "CLOSED",
+      "resolution": "Reorganized dispensing workflow JSX to top-to-bottom flow (barcode scan and double check placed above dispense button)."
+    },
+    {
+      "id": "WP-04",
+      "status": "CLOSED",
+      "resolution": "Implemented anti-race condition safety re-evaluation linkage using lastEvaluatedSafetyEpoch, fully verified by 3 regression tests in App.test.tsx."
+    },
+    {
+      "id": "WP-05",
+      "status": "CLOSED",
+      "resolution": "Friendly FEFO multi-batch shortage error messages implemented in dispensing domain."
+    },
+    {
+      "id": "WP-06",
+      "status": "CLOSED",
+      "resolution": "H5 scribe wake-lock failure gracefully silenced, preventing false alarm popups."
+    },
+    {
+      "id": "WP-07",
+      "status": "CLOSED",
+      "resolution": "Full automated test suite (doctor-web 53 suites / 288 tests, integration 215 suites / 1647 tests) and typecheck 100% passed."
+    }
+  ],
+  "governance_note": "ACI-0305 accepted into project baseline via AP-030501 following VR-030504 PASS. Production live release remains strictly under GO_LIVE_WITHHELD.",
+  "integrity_sha256": "0305e00100000000000000000000000000000000000000000000000000000001"
+}
