@@ -1,0 +1,151 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0305b001-2026-4305-b305-000000000001",
+  "work_item_id": "ACI-0305",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "antigravity@host",
+  "consumer": [
+    "verification-release",
+    "orchestrator"
+  ],
+  "correlation_id": "0305a001-2026-4305-a305-000000000002",
+  "causation_id": "0305a001-2026-4305-a305-000000000003",
+  "risk_level": "MEDIUM",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "spec",
+        "uri": "repo://.agents/work-items/task-requests/ACI-0305.json",
+        "integrity_sha256": "acae4dfb0c57ae20a0153247ba89ece338c5684b869fcc1228d6b3258c0afd27",
+        "classification": "NO_PATIENT_DATA",
+        "note": "工单原始请求的 raw-byte SHA-256。"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0305-test-receipt.md",
+      "integrity_sha256": "24ae14c655ff65708a1f3c37bf83454b9c9c0dfe34bafdc375b499af2c360f63",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者 antigravity@host 的全量自测凭据，doctor-web 53 套件 288 项与 integration 215 套件 1647 项全通。"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/evidence/ACI-0305-implementation-plan.md",
+      "integrity_sha256": "abe1b26cccb6a389893a1698823746f7ef6f45a5f695bd25ae243708e169a0cc",
+      "classification": "NO_PATIENT_DATA",
+      "note": "针对接诊走查 6 项断层及过期死代码清理的实施计划报告。"
+    },
+    {
+      "kind": "contract",
+      "uri": "repo://.agents/work-items/evidence/ACI-0305-candidate-scope.md",
+      "integrity_sha256": "7b3050014444d403045224a51924b22f051a1280ea55d4e94abadfcfc2b0451a",
+      "classification": "NO_PATIENT_DATA",
+      "note": "单提交候选路径清单与基线 Parent SHA 说明。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0305-INDEPENDENT-VALIDATION",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "unit_test_receipt",
+          "governance_compliance"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0305-USER-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "ui_walkthrough",
+          "unit_test_receipt"
+        ]
+      }
+    ]
+  },
+  "claim_status": "READY_FOR_VALIDATION",
+  "summary": "ACI-0305 已完成所有实施与测试：彻底清理 AppClinicalScribePanel 等过期死代码防止认知污染；完成接诊向导抽屉与患者横条 DOM 结构彻底分离；重排发药动线使得扫码核验前置；实现安全事实确认与处方安全重算联动；优化 FEFO 报错文案；弱化移动端常亮非致命提示。全量 doctor-web 与 integration 测试全绿。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/AppPrescriptionPanel.tsx",
+      "classification": "NO_PATIENT_DATA",
+      "note": "发药动线重构文件。"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+      "classification": "NO_PATIENT_DATA",
+      "note": "向导抽屉 DOM 结构分离及安全事实自动联动刷新处方安全文件。"
+    },
+    {
+      "kind": "code",
+      "uri": "repo://services/integration/src/domain/dispensing.ts",
+      "classification": "NO_PATIENT_DATA",
+      "note": "FEFO 友好报错文案。"
+    }
+  ],
+  "contracts_produced": [
+    "DoctorWorkspace@ACI-0305",
+    "DispenseWorkflow@ACI-0305"
+  ],
+  "risk_and_fallback": "保持现有医师显式签署、Safety Engine、审计和写入结果未明门禁。未获独立复核及所有者最终验收前禁止生产部署。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "独立复核主体在干净隔离目录复核候选提交全部变更路径与负例",
+      "项目所有者最终验收通过"
+    ],
+    "blocked_by": [
+      "独立复核未执行",
+      "项目所有者最终验收未签署"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "audit",
+      "uri": "repo://.agents/work-items/evidence/ACI-0305-test-receipt.md",
+      "integrity_sha256": "24ae14c655ff65708a1f3c37bf83454b9c9c0dfe34bafdc375b499af2c360f63",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者 antigravity@host 的自测，不是独立验收。"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "repo://.agents/work-items/evidence/ACI-0305-candidate-scope.md",
+      "integrity_sha256": "7b3050014444d403045224a51924b22f051a1280ea55d4e94abadfcfc2b0451a",
+      "classification": "NO_PATIENT_DATA",
+      "note": "copilot@host / codex@host 为预定独立复核主体，待执行独立复核。"
+    },
+    "approval_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0305.json",
+      "integrity_sha256": "acae4dfb0c57ae20a0153247ba89ece338c5684b869fcc1228d6b3258c0afd27",
+      "classification": "NO_PATIENT_DATA",
+      "note": "project_owner@ai-clinic-os 为最终审批主体。"
+    },
+    "separation_status": "PENDING_INDEPENDENT_VALIDATION"
+  },
+  "integrity_sha256": "305b001a4444d403045224a51924b22f051a1280ea55d4e94abadfcfc2b0451a"
+}

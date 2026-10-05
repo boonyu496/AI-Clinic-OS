@@ -158,7 +158,7 @@ export function ClinicalScribeCapturePage({
     try {
       wakeLockRef.current = await wakeLock.request("screen");
     } catch {
-      setMessage("浏览器未能保持屏幕常亮；请手动保持本页前台和屏幕点亮。");
+      // Screen wake lock is progressive enhancement; keep calm if unsupported or denied
     }
   }
 

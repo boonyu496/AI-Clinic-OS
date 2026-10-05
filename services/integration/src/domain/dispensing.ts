@@ -81,7 +81,8 @@ export const dispenseUiCopy = {
   quantityMismatch: "实发基础数量与 FEFO 推荐分配不一致。",
   allocationMismatch: "提交的 FEFO 分配与当前推荐不一致，不能发药。",
   snapshotStale: "库存快照已更新，请刷新 FEFO 预览后再核验或过账。",
-  multiBatchNotInScope: "当前切片不支持跨多批次凑齐数量。",
+  multiBatchNotInScope:
+    "所开药品数量超过最早到期批次可用量（当前版本仅支持单批次发药）；请核对数量、分单发药或补充该批次。",
   negativeStockForbidden: "禁止导致负库存的发药。",
   adminCannotDispense: "诊所管理员不能发药。",
   aiCannotDispense: "AI 不能发药。",

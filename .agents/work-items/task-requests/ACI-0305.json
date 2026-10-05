@@ -1,0 +1,55 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0305a001-2026-4305-a305-000000000001",
+  "work_item_id": "ACI-0305",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "orchestrator",
+  "correlation_id": "0305a001-2026-4305-a305-000000000002",
+  "causation_id": "0305a001-2026-4305-a305-000000000003",
+  "risk_level": "MEDIUM",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "evidence": [],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0305-INDEPENDENT-VALIDATION",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["unit_test_receipt", "governance_compliance"]
+      },
+      {
+        "gate_id": "GATE-ACI0305-USER-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["ui_walkthrough", "unit_test_receipt"]
+      }
+    ]
+  },
+  "description": "老医生全流程实操走查缺陷治理与录音死代码清理：响应项目所有者关于不合理页面及走查断层反馈，制定明确计划并严格实施：1. 清理已被 ACI-0226 远程采音架构替代的过期死代码（AppClinicalScribePanel 及其孤立附属文件），彻底消除重复修改与认知污染；2. 修复接诊抽屉被顶部患者胶囊横条遮挡导致的点击穿透；3. 重构发药操作动线倒置，将扫码核验与二次确认前置于发药按钮上方；4. 建立安全事实核实确认与处方安全评估自动重算联动；5. 优化 FEFO 多批次库存拦截技术报错为直观友好的操作指导；6. 弱化移动端屏幕常亮 API 降级提示，避免非致命提示引起误报恐慌。",
+  "requested_actions": [
+    "WP-01: 彻底清理 AppClinicalScribePanel.tsx、AppClinicalScribePanel.test.tsx、scribe-capture-marks.tsx、artifact-idempotency 等废弃死代码，同时在 styles.css 中保留兼容无障碍测试的选择器桩，严防认知污染",
+    "WP-02: 修复 styles.css 中 .v4-stepper-drawer 边距、层叠上下文与交互样式，杜绝 .v4-patient-strip 点击遮挡",
+    "WP-03: 重排 AppPrescriptionPanel.tsx 发药操作界面动线，使条码扫描核对与二次核对复选框位于核验发药主操作按钮之前",
+    "WP-04: 在 DoctorWorkspacePanel.tsx 引入 safetyConfirmedEpoch 状态，医生提交过敏与风险安全事实落库后，处方安全核验自动刷新",
+    "WP-05: 升级 services/integration/src/domain/dispensing.ts 中 multiBatchNotInScope 错误文案，提供明确分单或补货指导",
+    "WP-06: 在 ClinicalScribeCapturePage.tsx 中降低 wakeLock 申请失败提示级别，避免阻塞采音流程",
+    "WP-07: 运行 doctor-web 及 integration 全套单元与类型检查验证，确保 100% 测试通过"
+  ],
+  "constraints": [
+    "不降低、不绕过任何确定性安全引擎（Safety Engine）校验规则",
+    "不修改 Medplum 或 ERPNext 的持久化数据契约与接口协议",
+    "保护当前活跃的远程采音核心（RemoteClinicalScribeCard, ClinicalScribeCapturePage, AppScribeRuntimePanel）",
+    "坚持最小改动与严格边界控制，绝不引入过度治理或投机性微服务/重型架构",
+    "确保 doctor-web 与 integration 测试套件 100% 绿色通过"
+  ]
+}

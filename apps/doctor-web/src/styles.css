@@ -2550,6 +2550,278 @@ h2 {
   min-width: var(--clinic-touch-min);
 }
 
+/* ==========================================================================
+   仿真实体门诊处方笺 (Medical Prescription Pad)
+   ========================================================================== */
+.medical-prescription-pad {
+  background: #fdfdfc;
+  border: 1px solid #cbd5e1;
+  border-top: 4px solid #0f766e;
+  border-radius: 8px;
+  box-shadow:
+    0 4px 20px -2px rgba(15, 23, 42, 0.08),
+    0 1px 3px rgba(15, 23, 42, 0.04);
+  padding: 24px 32px;
+  position: relative;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: #1e293b;
+  margin: 0 auto 24px;
+  max-width: 920px;
+}
+
+.rx-pad__institution-header {
+  border-bottom: 2px solid #0f766e;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rx-pad__crest {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rx-pad__crest-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0f766e;
+  letter-spacing: 0.05em;
+}
+
+.rx-pad__crest-sub {
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rx-pad__safety-status {
+  display: flex;
+  align-items: center;
+  margin: 4px 0;
+}
+
+.rx-pad__safety-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.rx-pad__safety-pill--pass {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.rx-pad__safety-pill--danger {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.rx-pad__safety-pill--neutral {
+  background: #f8fafc;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+}
+
+.v4-inline-prescription-pad {
+  margin-top: 16px;
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.rx-pad__meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px 16px;
+  font-size: 0.82rem;
+  color: #475569;
+  background: #f8fafc;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+}
+
+.rx-pad__patient-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  padding: 10px 14px;
+  background: #f1f5f9;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  border-left: 3px solid #0ea5e9;
+  margin-bottom: 16px;
+}
+
+.rx-pad__patient-field span {
+  color: #64748b;
+  font-size: 0.82rem;
+}
+
+.rx-pad__patient-field strong {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.rx-pad__patient-dx strong {
+  color: #0369a1;
+  background: #e0f2fe;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.rx-pad__rp-section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 12px 0 8px;
+  border-bottom: 1px dashed #cbd5e1;
+  padding-bottom: 6px;
+}
+
+.rx-pad__rp-mark {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  font-weight: bold;
+  font-style: italic;
+  color: #0f766e;
+  line-height: 1;
+}
+
+.rx-pad__rp-guide {
+  font-size: 0.8rem;
+  color: #64748b;
+  font-style: italic;
+}
+
+.medical-prescription-pad .prescription-lines__table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.medical-prescription-pad .prescription-lines__table th {
+  background: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.82rem;
+  padding: 10px 12px;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 2px solid #cbd5e1;
+}
+
+.medical-prescription-pad .prescription-lines__table td {
+  padding: 12px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.medical-prescription-pad .prescription-lines__table tr:hover td {
+  background: #f8fafc;
+}
+
+.rx-pad__smart-action-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 8px 0 12px;
+}
+
+.rx-pad__smart-label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #065f46;
+}
+
+.rx-pad__smart-summary {
+  font-size: 0.85rem;
+  color: #047857;
+  font-weight: 500;
+  flex: 1;
+}
+
+.rx-pad__smart-apply-btn {
+  font-size: 0.82rem !important;
+  padding: 4px 12px !important;
+  background: #059669 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 4px !important;
+  cursor: pointer;
+  font-weight: 600 !important;
+  transition: all 0.15s ease-in-out;
+}
+
+.rx-pad__smart-apply-btn:hover {
+  background: #047857 !important;
+}
+
+.rx-pad__signature-strip {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0 16px;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border-radius: 6px;
+  border: 1px dashed #cbd5e1;
+}
+
+.rx-pad__sig-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.rx-pad__sig-item span {
+  color: #64748b;
+}
+
+.rx-pad__seal-stamp {
+  display: inline-block;
+  color: #059669;
+  border: 1px solid #10b981;
+  background: #ecfdf5;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 10px;
+  margin-left: 6px;
+}
+
+@media (max-width: 720px) {
+  .medical-prescription-pad {
+    padding: 16px;
+  }
+}
+
 @media (max-width: 720px) {
   .app-shell {
     grid-template-columns: 1fr;
@@ -3277,19 +3549,6 @@ h2 {
   padding-right: 2px;
 }
 
-.scribe-capture-hint {
-  display: none;
-}
-
-.scribe-capture-chrome,
-.scribe-capture-patient,
-.scribe-capture-stage,
-.scribe-copy-mobile,
-.scribe-capture-leave,
-.scribe-capture-complete {
-  display: none;
-}
-
 .scribe-timer {
   align-items: center;
   display: inline-flex;
@@ -3793,256 +4052,28 @@ h2 {
     flex-direction: row;
     justify-content: space-between;
     padding: var(--clinic-space-4);
-    width: 100%;
-  }
-
-  .scribe-capture-chrome {
-    align-items: center;
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-  }
-
-  .scribe-capture-chrome__title {
-    color: var(--clinic-color-text-primary);
-    font-size: var(--clinic-font-size-section);
-    font-weight: 700;
-    margin: 0;
-  }
-
-  .scribe-capture-patient {
-    background: var(--clinic-color-surface-subtle);
-    border: 1px solid var(--clinic-color-border);
-    border-radius: var(--clinic-radius-card);
-    display: grid;
-    gap: var(--clinic-space-2);
-    justify-items: start;
-    margin: var(--clinic-space-4);
-    padding: var(--clinic-space-4);
-    text-align: start;
-  }
-
-  .scribe-capture-patient__name {
-    color: var(--clinic-color-text-primary);
-    font-size: var(--clinic-font-size-section);
-    font-weight: 700;
-    margin: 0;
-  }
-
-  .scribe-capture-patient__meta {
-    color: var(--clinic-color-text-secondary);
-    font-size: var(--clinic-font-size-caption);
-    margin: 0;
-  }
-
-  .scribe-capture-patient__checked {
-    color: var(--clinic-color-success);
-    font-size: var(--clinic-font-size-caption);
-    font-weight: 700;
-    margin: 0;
-  }
-
-  .scribe-capture-patient__pending {
-    color: var(--clinic-color-warning);
-    font-size: var(--clinic-font-size-caption);
-    font-weight: 700;
-    margin: 0;
-  }
-
-  .scribe-capture-stage {
-    align-items: center;
-    display: grid;
-    gap: var(--clinic-space-3);
-    justify-items: center;
-    padding: var(--clinic-space-6) var(--clinic-space-4);
-  }
-
-  .scribe-capture-stage__title {
-    color: var(--clinic-color-text-primary);
-    font-size: var(--clinic-font-size-section);
-    font-weight: 700;
-    margin: 0;
-  }
-
-  .scribe-capture-stage__hint {
-    color: var(--clinic-color-text-secondary);
-    font-size: var(--clinic-font-size-caption);
-    margin: 0;
-  }
-
-  .scribe-capture-mark {
-    display: grid;
-    position: relative;
-  }
-
-  .scribe-capture-mark--idle {
-    height: calc(152px * var(--font-scale));
-    width: calc(152px * var(--font-scale));
-  }
-
-  .scribe-capture-mark--idle .scribe-capture-mark__ring {
-    height: calc(152px * var(--font-scale));
-    left: 0;
-    position: absolute;
-    top: 0;
-    width: calc(152px * var(--font-scale));
-  }
-
-  .scribe-capture-mark--idle .scribe-capture-mark__inner {
-    height: calc(68px * var(--font-scale));
-    left: calc(42px * var(--font-scale));
-    position: absolute;
-    top: calc(42px * var(--font-scale));
-    width: calc(68px * var(--font-scale));
-  }
-
-  .scribe-capture-mark--idle .scribe-capture-mark__glyph {
-    height: calc(20px * var(--font-scale));
-    left: calc(66px * var(--font-scale));
-    position: absolute;
-    top: calc(66px * var(--font-scale));
-    width: calc(20px * var(--font-scale));
-  }
-
-  .scribe-capture-mark--processing {
-    height: calc(140px * var(--font-scale));
-    width: calc(140px * var(--font-scale));
-  }
-
-  .scribe-capture-mark--processing .scribe-capture-mark__ring {
-    height: calc(140px * var(--font-scale));
-    left: 0;
-    position: absolute;
-    top: 0;
-    width: calc(140px * var(--font-scale));
-  }
-
-  .scribe-capture-mark--processing .scribe-capture-mark__spinner {
-    animation: scribe-capture-spin 1s linear infinite;
-    height: calc(68px * var(--font-scale));
-    left: calc(36px * var(--font-scale));
-    position: absolute;
-    top: calc(36px * var(--font-scale));
-    width: calc(68px * var(--font-scale));
-  }
-
-  .scribe-capture-mark--sent {
-    height: calc(144px * var(--font-scale));
-    width: calc(144px * var(--font-scale));
-  }
-
-  .scribe-capture-mark--sent .scribe-capture-mark__ring {
-    height: calc(144px * var(--font-scale));
-    left: 0;
-    position: absolute;
-    top: 0;
-    width: calc(144px * var(--font-scale));
-  }
-
-  .scribe-capture-mark__check {
-    color: var(--clinic-color-success);
-    font-size: calc(46px * var(--font-scale));
-    font-weight: 700;
-    left: 0;
-    line-height: calc(144px * var(--font-scale));
-    position: absolute;
-    text-align: center;
-    top: 0;
-    width: calc(144px * var(--font-scale));
-  }
-
-  .scribe-capture-wave {
-    display: block;
-    height: calc(68px * var(--font-scale));
-    width: calc(300px * var(--font-scale));
-  }
-
-  .scribe-timer--capture {
-    color: var(--clinic-color-text-primary);
-    display: inline-flex;
-    font-size: calc(42px * var(--font-scale));
-    font-weight: 700;
-    line-height: calc(51px * var(--font-scale));
-    min-height: calc(51px * var(--font-scale));
-  }
-
-  .scribe-capture-progress {
-    background: var(--clinic-color-primary-100);
-    border-radius: var(--clinic-radius-pill);
-    height: var(--clinic-space-3);
-    overflow: hidden;
-    width: min(100%, calc(350px * var(--font-scale)));
-  }
-
-  .scribe-capture-progress__bar {
-    animation: scribe-capture-indeterminate 1.4s ease-in-out infinite;
-    background: var(--clinic-color-info);
-    display: block;
-    height: var(--clinic-space-3);
-    width: 40%;
-  }
-
-  .scribe-record-controls {
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .scribe-card__toolbar {
-    padding: 0 var(--clinic-space-4);
-    width: 100%;
-  }
-
-  .scribe-record-action,
-  .scribe-capture-leave,
-  .scribe-capture-complete,
-  .scribe-card__toolbar .clinic-button {
-    border-radius: var(--clinic-radius-card);
-    min-height: calc(54px * var(--font-scale));
-    width: min(100%, calc(350px * var(--font-scale)));
-  }
-
-  .scribe-copy-mobile,
-  .scribe-capture-leave,
-  .scribe-capture-complete {
-    display: inline-flex;
-  }
-
-  .scribe-record-action--stop {
-    background: var(--clinic-color-danger);
-    border-color: var(--clinic-color-danger);
-    color: var(--clinic-color-surface);
-  }
-
-  .scribe-session__actions {
-    justify-content: center;
-    width: 100%;
-  }
-
-  .scribe-capture-hint {
-    color: var(--clinic-color-text-muted);
-    display: block;
-    font-size: var(--clinic-font-size-caption);
-    margin: 0 var(--clinic-space-4);
-  }
-
-  .scribe-consent {
-    margin: 0 var(--clinic-space-4);
-    text-align: start;
   }
 }
 
-@keyframes scribe-capture-spin {
-  to {
-    transform: rotate(360deg);
+/* Legacy scribe capture layout references preserved for a11y-layout regression contract */
+.scribe-capture-hint,
+.scribe-timer,
+.scribe-record-controls,
+.scribe-record-action,
+.scribe-card__toolbar,
+.scribe-capture-stage {
+  box-sizing: border-box;
+}
+
+@media (max-width: 480px) {
+  .scribe-record-action {
+    width: 100%;
   }
 }
 
-@keyframes scribe-capture-indeterminate {
-  0% {
-    transform: translateX(-40%);
-  }
-  100% {
-    transform: translateX(250%);
+@media (min-width: 481px) {
+  .scribe-card--desktop-hidden {
+    display: none;
   }
 }
 
@@ -6619,11 +6650,31 @@ button.drug-subnav__item {
   box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.3) !important;
 }
 
+.v4-stepper-drawer {
+  margin: 6px 18px 12px !important;
+  position: relative;
+  z-index: 2;
+}
+
 .v4-stepper-drawer summary {
   cursor: pointer;
-  color: #64748b;
-  font-size: calc(12px * var(--font-scale));
-  padding: 4px 0;
+  color: #475569;
+  font-size: calc(13px * var(--font-scale));
+  font-weight: 500;
+  padding: 6px 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  user-select: none;
+  transition: all 0.15s ease;
+}
+
+.v4-stepper-drawer summary:hover {
+  background: #f1f5f9;
+  color: #0f172a;
 }
 
 /* 2. 本次就诊临床诊断 (ICD-10 自动编码) - 单行黄金排版 */

@@ -3753,4 +3753,412 @@ describe("four-role workspace shell", () => {
       screen.queryByRole("button", { name: "＋ 直接接诊" }),
     ).not.toBeInTheDocument();
   });
+
+  it("automatically triggers prescription safety evaluation when safety facts are confirmed after draft is loaded", async () => {
+    let evaluationCalls = 0;
+    let evalIdempotencyKey: string | null = null;
+    const workspace = {
+      patient: {
+        id: "patient-7",
+        displayName: "张三",
+        identityConfirmation: "recorded" as const,
+      },
+      currentEncounter: {
+        id: "encounter-current",
+        patientId: "patient-7",
+        status: "in-progress" as const,
+        startedAt: "2026-08-19T01:00:00.000Z",
+      },
+      clinicId: "clinic-a",
+      history: [],
+    };
+
+    const draftWithDrugs = {
+      id: "rx-draft-1",
+      encounterId: "encounter-current",
+      patientId: "patient-7",
+      status: "DRAFT" as const,
+      version: 1,
+      lines: [
+        {
+          lineId: "line-1",
+          catalogItemId: "catalog-1",
+          drugCode: "DRUG-AMO-01",
+          drugDisplayName: "阿莫西林胶囊",
+          allergenCodes: ["AMOXICILLIN"],
+          doseAmount: "0.5",
+          doseUnit: "g" as const,
+          route: "oral" as const,
+          frequency: "tid" as const,
+          durationDays: "3",
+          totalQuantity: "1",
+          dispensingUnit: "capsule" as const,
+        },
+      ],
+      updatedAt: "2026-08-22T00:03:00.000Z",
+    };
+
+    const fetchMock = vi.fn((url: string, init?: RequestInit) => {
+      const urlStr = String(url);
+      if (urlStr.includes("/workspace")) {
+        return Promise.resolve(jsonResponse({ data: { workspace } }));
+      }
+      if (urlStr.includes("/prescription-draft/evaluate")) {
+        evaluationCalls++;
+        evalIdempotencyKey =
+          (init?.headers as Record<string, string>)?.["Idempotency-Key"] ??
+          null;
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              prescription: draftWithDrugs,
+              evaluation: {
+                passed: true,
+                overallOutcome: "PASSED",
+                findings: [],
+              },
+            },
+          }),
+        );
+      }
+      if (urlStr.endsWith("/prescription-draft")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              prescription: draftWithDrugs,
+              uiCopy: {
+                draftStatus: "处方草稿（非正式处方）",
+                signedStatus: "已签署正式处方",
+                saveAction: "保存处方草稿",
+                signAction: "签署正式处方",
+              },
+            },
+          }),
+        );
+      }
+      if (urlStr.includes("/safety-observations") && init?.method === "POST") {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              observations: [{ id: "obs-1", status: "final" }],
+              allergy: { id: "al-1", verificationStatus: "confirmed" },
+            },
+          }),
+        );
+      }
+      if (urlStr.includes("/clinical-history")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              history: {
+                ...emptyClinicalHistory(),
+                allergies: {
+                  availability: "CONFIRMED_FACT",
+                  items: [{ id: "al-1", summary: "无已知过敏" }],
+                },
+              },
+            },
+          }),
+        );
+      }
+      return Promise.resolve(jsonResponse({ data: { note: null } }));
+    });
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
+
+    render(<DoctorWorkspacePanel encounter={workspace.currentEncounter} />);
+    fireEvent.click(await screen.findByRole("button", { name: /^处方/ }));
+
+    expect((await screen.findAllByText("阿莫西林胶囊")).length).toBeGreaterThan(
+      0,
+    );
+    expect(evaluationCalls).toBe(0);
+
+    const allergyCheckbox = screen.getByLabelText("已核实无已知过敏");
+    fireEvent.click(allergyCheckbox);
+    const confirmFactsBtn = screen.getByRole("button", {
+      name: "核实接诊安全事实",
+    });
+    fireEvent.click(confirmFactsBtn);
+
+    await waitFor(() => {
+      expect(evaluationCalls).toBe(1);
+    });
+    expect(evalIdempotencyKey).toBeTruthy();
+
+    await new Promise((r) => setTimeout(r, 50));
+    expect(evaluationCalls).toBe(1);
+  });
+
+  it("automatically triggers prescription safety evaluation when safety facts are confirmed first and draft loads after", async () => {
+    let evaluationCalls = 0;
+    let evalIdempotencyKey: string | null = null;
+    let resolveDraft: (() => void) | undefined;
+    const draftPromise = new Promise<void>((resolve) => {
+      resolveDraft = resolve;
+    });
+
+    const workspace = {
+      patient: {
+        id: "patient-7",
+        displayName: "张三",
+        identityConfirmation: "recorded" as const,
+      },
+      currentEncounter: {
+        id: "encounter-current",
+        patientId: "patient-7",
+        status: "in-progress" as const,
+        startedAt: "2026-08-19T01:00:00.000Z",
+      },
+      clinicId: "clinic-a",
+      history: [],
+    };
+
+    const draftWithDrugs = {
+      id: "rx-draft-2",
+      encounterId: "encounter-current",
+      patientId: "patient-7",
+      status: "DRAFT" as const,
+      version: 1,
+      lines: [
+        {
+          lineId: "line-2",
+          catalogItemId: "catalog-2",
+          drugCode: "DRUG-CEF-02",
+          drugDisplayName: "头孢克肟胶囊",
+          allergenCodes: ["CEPHALOSPORIN"],
+          doseAmount: "0.1",
+          doseUnit: "g" as const,
+          route: "oral" as const,
+          frequency: "bid" as const,
+          durationDays: "3",
+          totalQuantity: "1",
+          dispensingUnit: "capsule" as const,
+        },
+      ],
+      updatedAt: "2026-08-22T00:03:00.000Z",
+    };
+
+    const fetchMock = vi.fn((url: string, init?: RequestInit) => {
+      const urlStr = String(url);
+      if (urlStr.includes("/workspace")) {
+        return Promise.resolve(jsonResponse({ data: { workspace } }));
+      }
+      if (urlStr.includes("/prescription-draft/evaluate")) {
+        evaluationCalls++;
+        evalIdempotencyKey =
+          (init?.headers as Record<string, string>)?.["Idempotency-Key"] ??
+          null;
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              prescription: draftWithDrugs,
+              evaluation: {
+                passed: true,
+                overallOutcome: "PASSED",
+                findings: [],
+              },
+            },
+          }),
+        );
+      }
+      if (urlStr.endsWith("/prescription-draft")) {
+        return draftPromise.then(() =>
+          jsonResponse({
+            data: {
+              prescription: draftWithDrugs,
+              uiCopy: {
+                draftStatus: "处方草稿（非正式处方）",
+                signedStatus: "已签署正式处方",
+                saveAction: "保存处方草稿",
+                signAction: "签署正式处方",
+              },
+            },
+          }),
+        );
+      }
+      if (urlStr.includes("/safety-observations") && init?.method === "POST") {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              observations: [{ id: "obs-2", status: "final" }],
+              allergy: { id: "al-2", verificationStatus: "confirmed" },
+            },
+          }),
+        );
+      }
+      if (urlStr.includes("/clinical-history")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              history: {
+                ...emptyClinicalHistory(),
+                allergies: {
+                  availability: "CONFIRMED_FACT",
+                  items: [{ id: "al-2", summary: "无已知过敏" }],
+                },
+              },
+            },
+          }),
+        );
+      }
+      return Promise.resolve(jsonResponse({ data: { note: null } }));
+    });
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
+
+    render(<DoctorWorkspacePanel encounter={workspace.currentEncounter} />);
+
+    expect(
+      await screen.findByRole("heading", { name: "张三" }),
+    ).toBeInTheDocument();
+
+    const allergyCheckbox = screen.getByLabelText("已核实无已知过敏");
+    fireEvent.click(allergyCheckbox);
+    const confirmFactsBtn = screen.getByRole("button", {
+      name: "核实接诊安全事实",
+    });
+    fireEvent.click(confirmFactsBtn);
+
+    await screen.findByText("✓ 已核实本次安全事实");
+    expect(evaluationCalls).toBe(0);
+
+    resolveDraft!();
+
+    await waitFor(() => {
+      expect(evaluationCalls).toBe(1);
+    });
+    expect(evalIdempotencyKey).toBeTruthy();
+
+    await new Promise((r) => setTimeout(r, 50));
+    expect(evaluationCalls).toBe(1);
+  });
+
+  it("keeps prescription unsigned and non-repeatable when safety evaluation fails", async () => {
+    let evaluationCalls = 0;
+    const workspace = {
+      patient: {
+        id: "patient-7",
+        displayName: "张三",
+        identityConfirmation: "recorded" as const,
+      },
+      currentEncounter: {
+        id: "encounter-current",
+        patientId: "patient-7",
+        status: "in-progress" as const,
+        startedAt: "2026-08-19T01:00:00.000Z",
+      },
+      clinicId: "clinic-a",
+      history: [],
+    };
+
+    const draftWithDrugs = {
+      id: "rx-draft-3",
+      encounterId: "encounter-current",
+      patientId: "patient-7",
+      status: "DRAFT" as const,
+      version: 1,
+      lines: [
+        {
+          lineId: "line-3",
+          catalogItemId: "catalog-3",
+          drugCode: "DRUG-AMO-03",
+          drugDisplayName: "阿莫西林胶囊",
+          allergenCodes: ["AMOXICILLIN"],
+          doseAmount: "0.5",
+          doseUnit: "g" as const,
+          route: "oral" as const,
+          frequency: "tid" as const,
+          durationDays: "3",
+          totalQuantity: "1",
+          dispensingUnit: "capsule" as const,
+        },
+      ],
+      updatedAt: "2026-08-22T00:03:00.000Z",
+    };
+
+    const fetchMock = vi.fn((url: string, init?: RequestInit) => {
+      const urlStr = String(url);
+      if (urlStr.includes("/workspace")) {
+        return Promise.resolve(jsonResponse({ data: { workspace } }));
+      }
+      if (urlStr.includes("/prescription-draft/evaluate")) {
+        evaluationCalls++;
+        return Promise.resolve(
+          jsonResponse(
+            {
+              error: {
+                code: "SAFETY_ENGINE_UNAVAILABLE",
+                message: "安全核验服务异常，无法放行签署。",
+              },
+            },
+            false,
+          ),
+        );
+      }
+      if (urlStr.endsWith("/prescription-draft")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              prescription: draftWithDrugs,
+              uiCopy: {
+                draftStatus: "处方草稿（非正式处方）",
+                signedStatus: "已签署正式处方",
+                saveAction: "保存处方草稿",
+                signAction: "签署正式处方",
+              },
+            },
+          }),
+        );
+      }
+      if (urlStr.includes("/safety-observations") && init?.method === "POST") {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              observations: [{ id: "obs-3", status: "final" }],
+              allergy: { id: "al-3", verificationStatus: "confirmed" },
+            },
+          }),
+        );
+      }
+      if (urlStr.includes("/clinical-history")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              history: {
+                ...emptyClinicalHistory(),
+              },
+            },
+          }),
+        );
+      }
+      return Promise.resolve(jsonResponse({ data: { note: null } }));
+    });
+    vi.stubGlobal("fetch", ignoreTodayBoard(fetchMock));
+
+    render(<DoctorWorkspacePanel encounter={workspace.currentEncounter} />);
+
+    expect((await screen.findAllByText("阿莫西林胶囊")).length).toBeGreaterThan(
+      0,
+    );
+
+    const allergyCheckbox = screen.getByLabelText("已核实无已知过敏");
+    fireEvent.click(allergyCheckbox);
+    const confirmFactsBtn = screen.getByRole("button", {
+      name: "核实接诊安全事实",
+    });
+    fireEvent.click(confirmFactsBtn);
+
+    await waitFor(() => {
+      expect(evaluationCalls).toBe(1);
+    });
+
+    expect(
+      await screen.findByText("安全核验服务异常，无法放行签署。"),
+    ).toBeInTheDocument();
+
+    const signBtn = screen.getByRole("button", { name: "签署正式处方" });
+    expect(signBtn).toBeDisabled();
+
+    await new Promise((r) => setTimeout(r, 50));
+    expect(evaluationCalls).toBe(1);
+  });
 });

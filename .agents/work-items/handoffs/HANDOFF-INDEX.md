@@ -9,6 +9,8 @@
 
 ## 当前未关闭 WorkItem
 
+| ACI-0305 | AWAITING_VALIDATION | antigravity@host 实施完成老医生走查缺陷治理与过期录音死代码清理（抽屉遮挡修复、发药动线顺畅化、安全事实联动刷新、FEFO文案优化）；测试全通，待独立复核与所有者验收；未 push，生产保持 GO_LIVE_WITHHELD。 |
+| ACI-0304 | ACCEPTED | VR-030401 独立复核 PASS；AP-030401 项目所有者最终验收；门诊处方笺重塑、就地开方与零猜测安全用量完成验收；未 push，生产保持 GO_LIVE_WITHHELD。 |
 | ACI-0303 | ACCEPTED | VR-030301 独立复核 PASS；AP-030301 项目所有者最终验收；响应所有者指令完成 P1 临床安全门禁（用量矛盾强阻断、过敏冲突扫描与阻断、医师执业身份门禁）、向导按钮纠偏与登录/TOTP MFA UI 现代化统塑重塑；通过人类门禁签收。 |
 | ACI-0302 | ACCEPTED | VR-030219 独立复核 PASS；AP-030202 项目所有者最终验收；REL-03 / G3-01 全系统整套上线演练准备与实机演练（模式 A 方案治理、F01-F03 闭环与 320px 窄屏适配）通过人类门禁验收；未 push/deploy，GO_LIVE_WITHHELD 严格有效。 |
 | ACI-0301 | ACCEPTED | VR-030104 独立复核 PASS；AP-030101 项目所有者最终验收；REL-02 / G2-01 全系统生产范围逐项齐套审计、物料清单编制与发布候选冻结（176202dc）完成验收；未 push/deploy，GO_LIVE_WITHHELD 严格有效。 |

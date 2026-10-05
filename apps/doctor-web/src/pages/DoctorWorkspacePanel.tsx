@@ -945,6 +945,8 @@ export function DoctorWorkspacePanel({
         noRedFlags: false,
       });
       reloadClinicalHistory();
+      setSafetyConfirmedEpoch((e) => e + 1);
+      setPrescriptionDraftEpoch((prev) => prev + 1);
     } catch (err) {
       const uncertain =
         !(err instanceof ClinicApiError) ||
@@ -980,6 +982,8 @@ export function DoctorWorkspacePanel({
   // V4 动态处方表格状态与计算
   // -------------------------------------------------------------
   const [prescriptionDraftEpoch, setPrescriptionDraftEpoch] = useState(0);
+  const [safetyConfirmedEpoch, setSafetyConfirmedEpoch] = useState(0);
+  const [inlinePadOpen, setInlinePadOpen] = useState(false);
   const [visibleDraft, setVisibleDraft] = useState<PrescriptionDraft | null>(
     null,
   );
@@ -1031,7 +1035,17 @@ export function DoctorWorkspacePanel({
     [],
   );
 
+  const lastEvaluatedSafetyEpoch = useRef(0);
+
+  useEffect(() => {
+    lastEvaluatedSafetyEpoch.current = 0;
+  }, [encounter.id]);
+
   async function handleRunSafetyEvaluation() {
+    lastEvaluatedSafetyEpoch.current = Math.max(
+      lastEvaluatedSafetyEpoch.current,
+      safetyConfirmedEpoch,
+    );
     setEvaluatingSafety(true);
     setPrescriptionActionError(undefined);
     try {
@@ -1060,6 +1074,27 @@ export function DoctorWorkspacePanel({
       setEvaluatingSafety(false);
     }
   }
+
+  useEffect(() => {
+    if (safetyConfirmedEpoch === 0) return;
+    if (safetyConfirmedEpoch <= lastEvaluatedSafetyEpoch.current) return;
+    if (safetyFactOutcomeUnknown || draftWritesLocked || evaluatingSafety)
+      return;
+    if (
+      visibleDraft &&
+      visibleDraft.lines.length > 0 &&
+      visibleDraft.status !== "SIGNED"
+    ) {
+      lastEvaluatedSafetyEpoch.current = safetyConfirmedEpoch;
+      void handleRunSafetyEvaluation();
+    }
+  }, [
+    safetyConfirmedEpoch,
+    visibleDraft,
+    draftWritesLocked,
+    safetyFactOutcomeUnknown,
+    evaluatingSafety,
+  ]);
 
   async function handleSignPrescription() {
     const mismatchLine = (visibleDraft?.lines ?? []).find(
@@ -1418,122 +1453,112 @@ export function DoctorWorkspacePanel({
                 </button>
               ) : null}
             </div>
-
-            <details className="visit-workflow-details v4-stepper-drawer">
-              <summary>接诊步骤与完整状态</summary>
-              <div className="v4-stepper-bar">
-                <ol className="visit-stepper" aria-label="接诊工作区">
-                  {(
-                    [
-                      {
-                        workspace: "charting" as const,
-                        label: "病历与诊断",
-                        detail: "书写病历并确认诊断",
-                        tone:
-                          noteFormalState === "confirmed" &&
-                          diagnosisWorkflowState === "confirmed"
-                            ? ("success" as const)
-                            : noteFormalDisplayTone(noteFormalState),
-                      },
-                      {
-                        workspace: "rx" as const,
-                        label: "处方",
-                        detail: "开具并签署正式处方",
-                        tone: prescriptionWorkflowTone(
-                          prescriptionWorkflowState,
-                        ),
-                      },
-                      {
-                        workspace: "settlement" as const,
-                        label: "收费与发药",
-                        detail: "结算后独立核验发药",
-                        tone: settlementStepperTone(
-                          billingWorkflowState,
-                          dispenseWorkflowState,
-                          prescriptionWorkflowState,
-                        ),
-                      },
-                      {
-                        workspace: "complete" as const,
-                        label: "完成",
-                        detail: "处理阻断后结束接诊",
-                        tone: completedEncounter
-                          ? ("success" as const)
-                          : ("neutral" as const),
-                      },
-                    ] as const
-                  ).map((step, index) => (
-                    <li
-                      className={`visit-stepper__item visit-stepper__item--${step.tone}${
-                        activeWorkspace === step.workspace
-                          ? " visit-stepper__item--current"
-                          : ""
-                      }`}
-                      key={step.label}
-                    >
-                      <button
-                        aria-current={
-                          activeWorkspace === step.workspace
-                            ? "step"
-                            : undefined
-                        }
-                        className="visit-stepper__button"
-                        onClick={() =>
-                          setVisitStage(
-                            defaultStageForWorkspace(
-                              step.workspace,
-                              visitStage,
-                            ),
-                          )
-                        }
-                        type="button"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="visit-stepper__index"
-                        >
-                          {index + 1}
-                        </span>
-                        <span>
-                          <span>{step.label}</span>
-                          <span>{step.detail}</span>
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ol>
-                <div
-                  style={{ display: "flex", gap: "10px", alignItems: "center" }}
-                >
-                  <button
-                    aria-label="定位到 AI 辅助病历"
-                    className="visit-scribe-jump"
-                    onClick={() => {
-                      document
-                        .getElementById("ai-assistant-title")
-                        ?.scrollIntoView({ block: "start" });
-                    }}
-                    type="button"
-                  >
-                    AI 辅助病历
-                  </button>
-                  <details className="visit-workflow-details">
-                    <summary>查看完整流程状态</summary>
-                    <ul className="workflow-list visit-task-status">
-                      {taskRows.map((task) => (
-                        <li key={task.label}>
-                          <span>{task.label}</span>
-                          <StatusBadge tone={task.tone}>
-                            {task.detail}
-                          </StatusBadge>
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                </div>
-              </div>
-            </details>
           </section>
+
+          <details className="visit-workflow-details v4-stepper-drawer">
+            <summary>接诊步骤与完整状态</summary>
+            <div className="v4-stepper-bar">
+              <ol className="visit-stepper" aria-label="接诊工作区">
+                {(
+                  [
+                    {
+                      workspace: "charting" as const,
+                      label: "病历与诊断",
+                      detail: "书写病历并确认诊断",
+                      tone:
+                        noteFormalState === "confirmed" &&
+                        diagnosisWorkflowState === "confirmed"
+                          ? ("success" as const)
+                          : noteFormalDisplayTone(noteFormalState),
+                    },
+                    {
+                      workspace: "rx" as const,
+                      label: "处方",
+                      detail: "开具并签署正式处方",
+                      tone: prescriptionWorkflowTone(prescriptionWorkflowState),
+                    },
+                    {
+                      workspace: "settlement" as const,
+                      label: "收费与发药",
+                      detail: "结算后独立核验发药",
+                      tone: settlementStepperTone(
+                        billingWorkflowState,
+                        dispenseWorkflowState,
+                        prescriptionWorkflowState,
+                      ),
+                    },
+                    {
+                      workspace: "complete" as const,
+                      label: "完成",
+                      detail: "处理阻断后结束接诊",
+                      tone: completedEncounter
+                        ? ("success" as const)
+                        : ("neutral" as const),
+                    },
+                  ] as const
+                ).map((step, index) => (
+                  <li
+                    className={`visit-stepper__item visit-stepper__item--${step.tone}${
+                      activeWorkspace === step.workspace
+                        ? " visit-stepper__item--current"
+                        : ""
+                    }`}
+                    key={step.label}
+                  >
+                    <button
+                      aria-current={
+                        activeWorkspace === step.workspace ? "step" : undefined
+                      }
+                      className="visit-stepper__button"
+                      onClick={() =>
+                        setVisitStage(
+                          defaultStageForWorkspace(step.workspace, visitStage),
+                        )
+                      }
+                      type="button"
+                    >
+                      <span aria-hidden="true" className="visit-stepper__index">
+                        {index + 1}
+                      </span>
+                      <span>
+                        <span>{step.label}</span>
+                        <span>{step.detail}</span>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+              <div
+                style={{ display: "flex", gap: "10px", alignItems: "center" }}
+              >
+                <button
+                  aria-label="定位到 AI 辅助病历"
+                  className="visit-scribe-jump"
+                  onClick={() => {
+                    document
+                      .getElementById("ai-assistant-title")
+                      ?.scrollIntoView({ block: "start" });
+                  }}
+                  type="button"
+                >
+                  AI 辅助病历
+                </button>
+                <details className="visit-workflow-details">
+                  <summary>查看完整流程状态</summary>
+                  <ul className="workflow-list visit-task-status">
+                    {taskRows.map((task) => (
+                      <li key={task.label}>
+                        <span>{task.label}</span>
+                        <StatusBadge tone={task.tone}>
+                          {task.detail}
+                        </StatusBadge>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              </div>
+            </div>
+          </details>
         </>
       )}
 
@@ -1639,6 +1664,14 @@ export function DoctorWorkspacePanel({
                   >
                     {visibleDraftCopy.manualEntryAction}
                   </Button>
+                  <Button
+                    onClick={() => setInlinePadOpen(!inlinePadOpen)}
+                    type="button"
+                    variant="secondary"
+                    disabled={draftWritesLocked}
+                  >
+                    {inlinePadOpen ? "收起就地处方笺" : "✍️ 就地开具/修改处方"}
+                  </Button>
                 </div>
               </div>
 
@@ -1698,12 +1731,20 @@ export function DoctorWorkspacePanel({
                 <p role="alert">{prescriptionActionError}</p>
               ) : null}
 
-              {/* 底层真实处方数据引擎（视觉彻底隐藏，维持真实 Medplum 事实连接与自动化测试） */}
-              <div className="visually-hidden">
+              {/* 底层真实处方数据引擎（支持就地开方展开，保持真实 Medplum 事实连接与自动化测试） */}
+              <div
+                className="v4-inline-prescription-pad"
+                hidden={!inlinePadOpen}
+                inert={!inlinePadOpen}
+                aria-hidden={!inlinePadOpen}
+              >
                 <PrescriptionPanel
                   key={prescriptionDraftEpoch}
                   encounterId={encounter.id}
                   confirmedConditionCodes={confirmedConditionCodes}
+                  {...(workspace?.patient.displayName
+                    ? { patientDisplayName: workspace.patient.displayName }
+                    : {})}
                   {...(workspace?.history
                     ? { patientHistory: workspace.history }
                     : {})}

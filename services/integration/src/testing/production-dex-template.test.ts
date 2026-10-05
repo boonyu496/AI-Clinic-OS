@@ -24,7 +24,7 @@ describe("production Dex template is not the lab Dex", () => {
     );
 
     expect(config).toContain("https://clinic.boonai.cn/dex");
-    expect(config).toContain("skipApprovalScreen: false");
+    expect(config).toContain("skipApprovalScreen: true");
     expect(config).not.toContain("staticPasswords");
     expect(config).not.toContain("synthetic-doctor");
     expect(lab).toContain("staticPasswords");

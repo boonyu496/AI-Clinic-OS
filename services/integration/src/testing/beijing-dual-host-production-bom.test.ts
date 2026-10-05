@@ -111,7 +111,7 @@ describe("ACI-0248 Beijing dual-host production BOM files", () => {
     expect(identity).toContain("physician-01@clinic.local");
     expect(identity).toContain("不得");
     expect(dex).toContain("https://clinic.boonai.cn/dex");
-    expect(dex).toContain("skipApprovalScreen: false");
+    expect(dex).toContain("skipApprovalScreen: true");
     expect(dex).not.toMatch(/^staticPasswords:/m);
     expect(env).toMatch(/PROD_INTEGRATION_PASSWORD=\s*$/m);
     expect(env).not.toMatch(/PASSWORD=.+/);

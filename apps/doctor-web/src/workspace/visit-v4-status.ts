@@ -132,7 +132,7 @@ function dimensionFromFindings(input: {
       tone: "warning",
     };
   }
-  const relevant = safety.evaluation.findings.filter((item) =>
+  const relevant = (safety.evaluation.findings ?? []).filter((item) =>
     kinds.has(item.checkKind),
   );
   const blocked = relevant.find((item) => item.outcome === "BLOCK");

@@ -292,11 +292,11 @@ function lineUsageSummary(item: PrescriptionLineDraft): string {
     item.dispensingUnitLabel ||
     usageOptionLabel(dispensingUnitOptions, item.dispensingUnit);
   const parts = [
-    item.doseAmount.trim() && unit ? `${item.doseAmount} ${unit}` : "",
+    item.doseAmount?.trim() && unit ? `${item.doseAmount} ${unit}` : "",
     route,
     frequency,
-    item.durationDays.trim() ? `${item.durationDays}日` : "",
-    item.totalQuantity.trim() && dispensing
+    item.durationDays?.trim() ? `${item.durationDays}日` : "",
+    item.totalQuantity?.trim() && dispensing
       ? `共${item.totalQuantity} ${dispensing}`
       : "",
   ].filter(Boolean);
@@ -388,6 +388,8 @@ export function DispensePanel({
 
 export function PrescriptionPanel({
   encounterId,
+  confirmedConditionCodes,
+  patientDisplayName,
   patientHistory,
   onContinueToBilling,
   onDirtyChange,
@@ -397,6 +399,7 @@ export function PrescriptionPanel({
 }: {
   encounterId: string;
   confirmedConditionCodes?: string[];
+  patientDisplayName?: string;
   patientHistory?: WorkspaceHistoryItem[];
   onContinueToBilling?: () => void;
   onDirtyChange?: (dirty: boolean) => void;
@@ -408,6 +411,8 @@ export function PrescriptionPanel({
     <PrescriptionWorkspace
       encounterId={encounterId}
       mode="prescribe"
+      {...(confirmedConditionCodes ? { confirmedConditionCodes } : {})}
+      {...(patientDisplayName ? { patientDisplayName } : {})}
       {...(patientHistory ? { patientHistory } : {})}
       {...(onContinueToBilling ? { onContinueToBilling } : {})}
       {...(onDirtyChange ? { onDirtyChange } : {})}
@@ -418,9 +423,13 @@ export function PrescriptionPanel({
   );
 }
 
+export { PrescriptionPanel as MedicalPrescriptionPad };
+
 function PrescriptionWorkspace({
   encounterId,
   mode,
+  confirmedConditionCodes,
+  patientDisplayName,
   patientHistory,
   onContinueToBilling,
   onDirtyChange,
@@ -430,6 +439,8 @@ function PrescriptionWorkspace({
 }: {
   encounterId: string;
   mode: "prescribe" | "dispense";
+  confirmedConditionCodes?: string[];
+  patientDisplayName?: string;
   patientHistory?: WorkspaceHistoryItem[];
   onContinueToBilling?: () => void;
   onDirtyChange?: (state: boolean) => void;
@@ -1071,7 +1082,9 @@ function PrescriptionWorkspace({
           : "info";
   const currentLineMismatch = evaluatePrescriptionQuantityMismatch(
     line,
-    selectedCatalog?.id === line.catalogItemId
+    selectedCatalog &&
+      line.catalogItemId &&
+      selectedCatalog.id === line.catalogItemId
       ? selectedCatalog.doseProfile
       : undefined,
   );
@@ -1081,7 +1094,9 @@ function PrescriptionWorkspace({
       (item) =>
         evaluatePrescriptionQuantityMismatch(
           item,
-          selectedCatalog?.id === item.catalogItemId
+          selectedCatalog &&
+            item.catalogItemId &&
+            selectedCatalog.id === item.catalogItemId
             ? selectedCatalog.doseProfile
             : undefined,
         ).isMismatch,
@@ -1103,7 +1118,9 @@ function PrescriptionWorkspace({
     frequency: line.frequency,
     durationDays: line.durationDays,
     dispensingUnit: line.dispensingUnit,
-    ...(selectedCatalog?.id === line.catalogItemId &&
+    ...(selectedCatalog &&
+    line.catalogItemId &&
+    selectedCatalog.id === line.catalogItemId &&
     selectedCatalog.doseProfile
       ? { doseProfile: selectedCatalog.doseProfile }
       : {}),
@@ -1156,9 +1173,86 @@ function PrescriptionWorkspace({
     <section
       aria-labelledby="prescription-title"
       className={
-        isDispense ? "prescription-panel dispense-panel" : "prescription-panel"
+        isDispense
+          ? "prescription-panel dispense-panel"
+          : "prescription-panel medical-prescription-pad"
       }
     >
+      {isPrescribe ? (
+        <>
+          <div className="rx-pad__institution-header">
+            <div className="rx-pad__crest">
+              <span className="rx-pad__crest-title">医疗机构门诊处方笺</span>
+              <span className="rx-pad__crest-sub">
+                OUTPATIENT PRESCRIPTION SLIP · 普通处方
+              </span>
+            </div>
+            <div className="rx-pad__safety-status">
+              {dirty ? (
+                <span className="rx-pad__safety-pill rx-pad__safety-pill--neutral">
+                  ○ 处方有未保存修改，须重新核验
+                </span>
+              ) : blocked || anyLineMismatch ? (
+                <span className="rx-pad__safety-pill rx-pad__safety-pill--danger">
+                  ⚠️ 存在用药安全警报
+                </span>
+              ) : passCovered ? (
+                <span className="rx-pad__safety-pill rx-pad__safety-pill--pass">
+                  ● 已覆盖规则未发现阻断项
+                </span>
+              ) : (
+                <span className="rx-pad__safety-pill rx-pad__safety-pill--neutral">
+                  ○ 安全核验未完成
+                </span>
+              )}
+            </div>
+            <div className="rx-pad__meta-grid">
+              <div>
+                <span>草稿标识：</span>
+                <strong>{draft?.id ?? "尚未保存"}</strong>
+              </div>
+              <div>
+                <span>费别：</span>
+                <strong>未登记</strong>
+              </div>
+              <div>
+                <span>就诊标识：</span>
+                <strong>{encounterId}</strong>
+              </div>
+              <div>
+                <span>最近保存：</span>
+                <strong>
+                  {draft?.updatedAt
+                    ? formatDateTime(draft.updatedAt)
+                    : "尚未保存"}
+                </strong>
+              </div>
+            </div>
+          </div>
+          <div className="rx-pad__patient-strip">
+            <div className="rx-pad__patient-field">
+              <span>患者姓名：</span>
+              <strong>{patientDisplayName || "未登记"}</strong>
+            </div>
+            <div className="rx-pad__patient-field">
+              <span>就诊科室：</span>
+              <strong>未登记</strong>
+            </div>
+            <div className="rx-pad__patient-field rx-pad__patient-dx">
+              <span>临床诊断：</span>
+              <strong>
+                {confirmedConditionCodes && confirmedConditionCodes.length > 0
+                  ? confirmedConditionCodes.join("、")
+                  : "未确认诊断"}
+              </strong>
+            </div>
+          </div>
+          <div className="rx-pad__rp-section-header">
+            <span className="rx-pad__rp-mark">Rp:</span>
+            <span className="rx-pad__rp-guide">（请遵医嘱规范调配使用）</span>
+          </div>
+        </>
+      ) : null}
       <header>
         <h2 id="prescription-title">{isDispense ? "发药" : "处方"}</h2>
         <StatusBadge tone={statusTone(draft?.status)}>
@@ -1198,7 +1292,50 @@ function PrescriptionWorkspace({
             <tbody>
               {lines.filter(lineHasContent).map((item) => (
                 <tr key={item.lineId}>
-                  <td>{item.drugDisplayName || "未填写药品名称"}</td>
+                  <td>
+                    <strong>{item.drugDisplayName || "未填写药品名称"}</strong>
+                    {evaluatePrescriptionQuantityMismatch(
+                      item,
+                      selectedCatalog &&
+                        item.catalogItemId &&
+                        selectedCatalog.id === item.catalogItemId
+                        ? selectedCatalog.doseProfile
+                        : undefined,
+                    ).isMismatch ? (
+                      <div
+                        role="alert"
+                        style={{
+                          color: "#dc2626",
+                          fontSize: "12px",
+                          fontWeight: 600,
+                          marginTop: "2px",
+                        }}
+                      >
+                        ⚠️ 数量与频次不符
+                      </div>
+                    ) : null}
+                    {!dirty &&
+                      evaluation?.findings
+                        .filter(
+                          (finding) =>
+                            finding.outcome !== "PASS" &&
+                            finding.lineIds.includes(item.lineId),
+                        )
+                        .map((finding) => (
+                          <div
+                            key={`${finding.checkKind}:${finding.code}`}
+                            role="alert"
+                            style={{
+                              color: "#b91c1c",
+                              fontSize: "12px",
+                              fontWeight: 500,
+                              marginTop: "2px",
+                            }}
+                          >
+                            ⚠️ {finding.message}
+                          </div>
+                        ))}
+                  </td>
                   <td className="prescription-line-summary">
                     {lineUsageSummary(item)}
                   </td>
@@ -1409,6 +1546,12 @@ function PrescriptionWorkspace({
                 onChange={(event) =>
                   updateLine({ doseAmount: event.target.value })
                 }
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && lineIsComplete(line)) {
+                    e.preventDefault();
+                    addPrescriptionLine();
+                  }
+                }}
               />
             </label>
             <label>
@@ -1692,6 +1835,27 @@ function PrescriptionWorkspace({
               <p role="status">{encounterDraftWriteCopy.liveRecoveryBlocked}</p>
             </>
           ) : null}
+          {isPrescribe ? (
+            <div className="rx-pad__signature-strip">
+              <div className="rx-pad__sig-item">
+                <span>处方医师：</span>
+                <strong>
+                  {signed ? "已电子签名确认" : "待医师本人显式签署"}
+                </strong>
+                {signed ? (
+                  <span className="rx-pad__seal-stamp">✓ 电子签章有效</span>
+                ) : null}
+              </div>
+              <div className="rx-pad__sig-item">
+                <span>调配药师：</span>
+                <strong>{signed ? "待调配发药复核" : "未签方"}</strong>
+              </div>
+              <div className="rx-pad__sig-item">
+                <span>处方金额：</span>
+                <strong>{signed ? "待收费过账结清" : "草稿待核算"}</strong>
+              </div>
+            </div>
+          ) : null}
           <div className="prescription-panel__actions">
             {!signed ? (
               <Button
@@ -1840,6 +2004,139 @@ function PrescriptionWorkspace({
                 : mapping.message}
             </p>
           ) : null}
+          <p>
+            签署不会发药。核验不会扣库存。只有「
+            {ui.postAction ?? "确认库存扣减"}
+            」才会写入 ERP 库存事务。
+          </p>
+          <label>
+            核验患者标识
+            <input
+              value={patientConfirmId}
+              disabled={!signed || working || Boolean(verification)}
+              onChange={(event) => setPatientConfirmId(event.target.value)}
+            />
+          </label>
+          {mapping?.outcome === "UNIQUE" && mapping.mapping ? (
+            <p role="status">已映射 ERP 商品 {mapping.mapping.erpItemCode}</p>
+          ) : null}
+          {signed ? (
+            <section aria-labelledby="fefo-preview-title">
+              <h4 id="fefo-preview-title">ERP FEFO 发药候选</h4>
+              {fefoIdentity ? (
+                <p role="status">
+                  推荐批次 {fefoIdentity.batchNumber} · 效期{" "}
+                  {fefoIdentity.expiryDate} · 可用{" "}
+                  {fefoLine?.preview?.allocations[0]?.availableBaseQuantity ??
+                    fefoIdentity.allocatedBaseQuantity}{" "}
+                  {fefoIdentity.baseStockUnit} · 分配{" "}
+                  {fefoIdentity.allocatedBaseQuantity}{" "}
+                  {fefoIdentity.baseStockUnit} · 库位{" "}
+                  {fefoIdentity.warehouseCode}
+                </p>
+              ) : (
+                <p>尚未生成可用的 FEFO 推荐批次。</p>
+              )}
+              <p>批次、效期和库存数量来自 ERP，普通流程不能手填覆盖。</p>
+              {fefoLine?.preview?.excludedBatches.length ? (
+                <p>
+                  已排除：
+                  {fefoLine.preview.excludedBatches
+                    .map(
+                      (item) =>
+                        `${item.batchId}（${fefoExclusionCopy[item.reason] ?? item.reason}）`,
+                    )
+                    .join("、")}
+                </p>
+              ) : null}
+              {fefoLine?.block ? (
+                <p role="alert">{fefoLine.block.message}</p>
+              ) : null}
+              <Button
+                disabled={!signed || working || Boolean(verification)}
+                onClick={() =>
+                  void run(async () => {
+                    const dispense = await getDispenseVerification(encounterId);
+                    if (dispense.fefoPreview)
+                      setFefoPreview(dispense.fefoPreview);
+                  })
+                }
+              >
+                刷新批次预览
+              </Button>
+            </section>
+          ) : null}
+          <label>
+            药品条形码 / 电子监管码扫码复核
+            <input
+              value={scannedBarcode}
+              placeholder="扫描或输入药品条形码进行复核"
+              disabled={!signed || working || Boolean(verification)}
+              onChange={(event) => {
+                const code = event.target.value;
+                barcodeScanGen.current += 1;
+                setScannedBarcode(code);
+                setBarcodeStatus("NOT_SCANNED");
+                setBarcodeMessage(undefined);
+                setBarcodeScanProof(undefined);
+              }}
+            />
+          </label>
+          <Button
+            disabled={
+              !signed ||
+              working ||
+              Boolean(verification) ||
+              !scannedBarcode.trim()
+            }
+            onClick={() =>
+              void run(async () => {
+                const generation = barcodeScanGen.current;
+                try {
+                  const result = await scanDispenseBarcode(encounterId, {
+                    rawBarcode: scannedBarcode.trim(),
+                    lineId: line.lineId,
+                  });
+                  if (generation !== barcodeScanGen.current) return;
+                  setBarcodeStatus(
+                    result.outcome === "MATCHED" ? "MATCHED" : "MISMATCH",
+                  );
+                  setBarcodeScanProof(
+                    result.outcome === "MATCHED" ? result.scanProof : undefined,
+                  );
+                  setBarcodeMessage(result.message);
+                } catch (error) {
+                  if (generation !== barcodeScanGen.current) return;
+                  setBarcodeStatus("MISMATCH");
+                  setBarcodeScanProof(undefined);
+                  setBarcodeMessage(
+                    error instanceof ClinicApiError
+                      ? error.message
+                      : "扫码核对失败，禁止发药。",
+                  );
+                }
+              })
+            }
+          >
+            核对条形码
+          </Button>
+          {barcodeMessage ? (
+            <p
+              role={barcodeStatus === "MISMATCH" ? "alert" : "status"}
+              className={`dispense-barcode-status ${barcodeStatus.toLowerCase()}`}
+            >
+              {barcodeMessage}
+            </p>
+          ) : null}
+          <label>
+            <input
+              type="checkbox"
+              checked={secondCheck}
+              disabled={!signed || working || Boolean(verification)}
+              onChange={(event) => setSecondCheck(event.target.checked)}
+            />
+            我已二次核对患者、药品、批次、效期和实发数量
+          </label>
           <div>
             <Button
               disabled={
@@ -1988,139 +2285,7 @@ function PrescriptionWorkspace({
               </Button>
             </div>
           ) : null}
-          <p>
-            签署不会发药。核验不会扣库存。只有「
-            {ui.postAction ?? "确认库存扣减"}
-            」才会写入 ERP 库存事务。
-          </p>
-          <label>
-            核验患者标识
-            <input
-              value={patientConfirmId}
-              disabled={!signed || working || Boolean(verification)}
-              onChange={(event) => setPatientConfirmId(event.target.value)}
-            />
-          </label>
-          {mapping?.outcome === "UNIQUE" && mapping.mapping ? (
-            <p role="status">已映射 ERP 商品 {mapping.mapping.erpItemCode}</p>
-          ) : null}
-          {signed ? (
-            <section aria-labelledby="fefo-preview-title">
-              <h4 id="fefo-preview-title">ERP FEFO 发药候选</h4>
-              {fefoIdentity ? (
-                <p role="status">
-                  推荐批次 {fefoIdentity.batchNumber} · 效期{" "}
-                  {fefoIdentity.expiryDate} · 可用{" "}
-                  {fefoLine?.preview?.allocations[0]?.availableBaseQuantity ??
-                    fefoIdentity.allocatedBaseQuantity}{" "}
-                  {fefoIdentity.baseStockUnit} · 分配{" "}
-                  {fefoIdentity.allocatedBaseQuantity}{" "}
-                  {fefoIdentity.baseStockUnit} · 库位{" "}
-                  {fefoIdentity.warehouseCode}
-                </p>
-              ) : (
-                <p>尚未生成可用的 FEFO 推荐批次。</p>
-              )}
-              <p>批次、效期和库存数量来自 ERP，普通流程不能手填覆盖。</p>
-              {fefoLine?.preview?.excludedBatches.length ? (
-                <p>
-                  已排除：
-                  {fefoLine.preview.excludedBatches
-                    .map(
-                      (item) =>
-                        `${item.batchId}（${fefoExclusionCopy[item.reason] ?? item.reason}）`,
-                    )
-                    .join("、")}
-                </p>
-              ) : null}
-              {fefoLine?.block ? (
-                <p role="alert">{fefoLine.block.message}</p>
-              ) : null}
-              <Button
-                disabled={!signed || working || Boolean(verification)}
-                onClick={() =>
-                  void run(async () => {
-                    const dispense = await getDispenseVerification(encounterId);
-                    if (dispense.fefoPreview)
-                      setFefoPreview(dispense.fefoPreview);
-                  })
-                }
-              >
-                刷新批次预览
-              </Button>
-            </section>
-          ) : null}
-          <label>
-            药品条形码 / 电子监管码扫码复核
-            <input
-              value={scannedBarcode}
-              placeholder="扫描或输入药品条形码进行复核"
-              disabled={!signed || working || Boolean(verification)}
-              onChange={(event) => {
-                const code = event.target.value;
-                barcodeScanGen.current += 1;
-                setScannedBarcode(code);
-                setBarcodeStatus("NOT_SCANNED");
-                setBarcodeMessage(undefined);
-                setBarcodeScanProof(undefined);
-              }}
-            />
-          </label>
-          <Button
-            disabled={
-              !signed ||
-              working ||
-              Boolean(verification) ||
-              !scannedBarcode.trim()
-            }
-            onClick={() =>
-              void run(async () => {
-                const generation = barcodeScanGen.current;
-                try {
-                  const result = await scanDispenseBarcode(encounterId, {
-                    rawBarcode: scannedBarcode.trim(),
-                    lineId: line.lineId,
-                  });
-                  if (generation !== barcodeScanGen.current) return;
-                  setBarcodeStatus(
-                    result.outcome === "MATCHED" ? "MATCHED" : "MISMATCH",
-                  );
-                  setBarcodeScanProof(
-                    result.outcome === "MATCHED" ? result.scanProof : undefined,
-                  );
-                  setBarcodeMessage(result.message);
-                } catch (error) {
-                  if (generation !== barcodeScanGen.current) return;
-                  setBarcodeStatus("MISMATCH");
-                  setBarcodeScanProof(undefined);
-                  setBarcodeMessage(
-                    error instanceof ClinicApiError
-                      ? error.message
-                      : "扫码核对失败，禁止发药。",
-                  );
-                }
-              })
-            }
-          >
-            核对条形码
-          </Button>
-          {barcodeMessage ? (
-            <p
-              role={barcodeStatus === "MISMATCH" ? "alert" : "status"}
-              className={`dispense-barcode-status ${barcodeStatus.toLowerCase()}`}
-            >
-              {barcodeMessage}
-            </p>
-          ) : null}
-          <label>
-            <input
-              type="checkbox"
-              checked={secondCheck}
-              disabled={!signed || working || Boolean(verification)}
-              onChange={(event) => setSecondCheck(event.target.checked)}
-            />
-            我已二次核对患者、药品、批次、效期和实发数量
-          </label>
+
           {verification ? (
             <div
               className="dispense-verification-receipt"

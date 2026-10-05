@@ -64,8 +64,9 @@ export function fixedDailyAdministrations(
 }
 
 function parsePositiveDecimal(
-  value: string,
+  value?: string,
 ): { digits: bigint; scale: number } | undefined {
+  if (!value || typeof value !== "string") return undefined;
   const match = value.trim().match(/^(\d+)(?:\.(\d{1,6}))?$/);
   if (!match?.[1]) return undefined;
   const fraction = match[2] ?? "";
