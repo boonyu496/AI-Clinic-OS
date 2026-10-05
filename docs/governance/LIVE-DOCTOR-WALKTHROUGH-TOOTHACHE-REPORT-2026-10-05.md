@@ -6,14 +6,15 @@
 - **测试环境**：北京合成云测试部署（`https://clinic.boonai.cn/`），通过 SSH 隧道直连临床主机 `82.156.85.60:443` 与 ERP 主机 `154.8.237.187:8000/3306`
 - **执业医师**：`physician-01@clinic.local`（合成测试医师，Tenant: `CLN-PROD-001`, Clinic: `CLN-MAIN-001`）
 - **患者档案**：`张建国-右牙肿痛-8662`（男，48岁，病历号 `DEMO-202609-068`）
-- **就诊终态**：Medplum FHIR Encounter `e097dbd4-ca66-4541-aa86-f5d358a76b6a` 状态 `finished`
-- **全流程走查结论**：**核心就诊骨干与手工看病通路已在合成云测试机完成贯通走查**（Quick Visit -> Manual Note -> Condition -> Safety Check -> Rx Signed -> Billing Posted & Paid -> FEFO Dispense Posted -> Finished）。其中 ASR 实测因延迟触发降级，按 `AGENTS.md` 规范平滑降级至老医生手工病历签署，未阻断就诊；中医针灸卡在当前切片为展示建议卡，医嘱由手工记录。走查中发现的具体交互断层与过期死代码已由 ACI-0305 完成针对性修复。
+- **就诊终态（实施方记录）**：Medplum FHIR Encounter `e097dbd4-ca66-4541-aa86-f5d358a76b6a` 状态 `finished`
+- **全流程走查结论（实施方记录）**：实施方报告核心就诊骨干与手工看病通路已在合成云测试机完成贯通走查（Quick Visit -> Manual Note -> Condition -> Safety Check -> Rx Signed -> Billing Posted & Paid -> FEFO Dispense Posted -> Finished）。其中 ASR 因延迟触发降级，按 `AGENTS.md` 规范转为手工病历签署；中医针灸卡在当前切片为展示建议卡，医嘱由手工记录。走查中发现的交互断层与过期代码已由 ACI-0305 提交针对性修复，代码验证范围见 VR-030503。
+- **证据边界**：下文步骤状态和数据库查询值均为实施方走查记录；未提供与 ACI-0305 候选 `192b209dfd6917a3b2e0471c3a758bd34539666a` 对应的测试机部署 SHA/image digest、Medplum/ERPNext/审计独立原始读回。VR-030503 未连接外部系统，也未运行浏览器 E2E。以下记录不能据此认定候选已获独立宿主集成验证。
 
 ---
 
 ## 一、走查阶段与验证状态清单
 
-| 步骤   | 流程阶段         | 操作与临床行为                                         | 核心系统状态 / 回执                                              | 验证状态                         |
+| 步骤   | 流程阶段         | 操作与临床行为                                         | 核心系统状态 / 回执                                              | 实施方记录状态                   |
 | :----- | :--------------- | :----------------------------------------------------- | :--------------------------------------------------------------- | :------------------------------- |
 | **01** | 移动端采音待命   | 手机端登录并打开 `/scribe-capture`，授权麦克风并待命   | 手机端显示“待命·采音设备在线”，心跳注册成功                      | 已验证                           |
 | **02** | 医生工作台登录   | 电脑端 Dex SSO + TOTP 双因子认证登录                   | 门诊看板加载完成，显示今日接诊、患者档案、药品与库存             | 已验证                           |
@@ -32,9 +33,9 @@
 
 ---
 
-## 二、真实数据库与平台凭据验证（后端实时查询）
+## 二、实施方数据库只读查询记录（未经独立复核）
 
-走查结束后，对临床机与 ERP 主机数据库执行只读真实校验，结果如下：
+实施方称走查结束后对临床机与 ERP 主机数据库执行了只读查询，并记录以下结果。此处保留原查询与结果供后续核验；未附候选部署身份、可复算原始回执或审计读回，不能据此授予 `INTEGRATION-VERIFIED`。
 
 ### 1. Medplum FHIR 就诊终态（Encounter）
 
@@ -113,13 +114,13 @@ SELECT charge_id, charge_json->>'status' AS status, charge_json->>'settlementSta
 
 ## 四、结论与交付状态评估
 
-- **业务完整度**：核心手工看病主干闭环（Quick Visit -> Manual SOAP -> Condition -> Safety -> Rx -> Billing -> Dispense -> Finished）已在测试机完成操作贯通；AI 采音与针灸卡具有清晰降级与职责边界。
-- **数据真实性**：在云端双机上使用合成测试医师账号操作，Medplum FHIR 与 ERPNext 事务真实落库。
+- **业务完整度**：实施方记录核心手工看病主干闭环（Quick Visit -> Manual SOAP -> Condition -> Safety -> Rx -> Billing -> Dispense -> Finished）在合成测试机完成操作贯通；本次独立复核未运行浏览器 E2E。
+- **数据真实性**：实施方报告在云端双机使用合成测试医师账号操作，且 Medplum FHIR 与 ERPNext 事务已落库；缺少候选绑定的独立原始读回及审计证据，当前未独立核实。
 - **当前交付评级**：
-  - 静态单测与构建：`TESTED`（doctor-web 53 套件 288 项用例、integration 215 套件 1647 项用例 100% PASS）；
-  - 宿主集成级别：`INTEGRATION-VERIFIED`（合成测试环境双机联调已验证）；
-  - 本阶段工作包总体评级：`TESTED`（严格恪守真实交付评级纪律，不越级宣称整体已达 `INTEGRATION-VERIFIED`，等待非实施者独立复审）；
-  - 商业正式发布状态：`GO_LIVE_WITHHELD`（等待非实施者独立复审验收）。
+  - 单元/模拟测试与类型检查：`TESTED`（VR-030503 独立运行 doctor-web 53 文件/288 项、integration 215 文件/1647 项，通过两包类型检查；不代表浏览器 E2E 或外部集成）；
+  - 宿主集成级别：`TESTED / IMPLEMENTER-REPORTED, NOT INDEPENDENTLY VERIFIED`（实施方走查记录；缺候选部署身份、Medplum/ERPNext/审计独立原始读回）；
+  - 本阶段工作包总体评级：`TESTED`（VR-030503 已独立复核代码测试，但因证据等级问题仍为 `FAIL / REQUEST_CHANGES`；返修后的文档待另一主体复核）；
+  - 商业正式发布状态：`GO_LIVE_WITHHELD`（独立返修复核与所有者门禁未完成）。
 
 ---
 
