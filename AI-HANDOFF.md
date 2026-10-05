@@ -19492,3 +19492,14 @@ epo:// 原始哈希/自哈希复算 PASS；四份治理 JSON Schema PASS；git d
 - 建议使用的技能：`karpathy-guidelines`。
 
 
+## 2026-10-05 23:30:00 +08:00｜codex@host｜全系统缺口修复执行计划（隔离分支）
+
+- 状态：DRAFT_PLAN_CANDIDATE / AWAITING_GOVERNANCE_INTAKE；不代表产品代码、生产部署或上线门禁通过。
+- 任务目标：依据 2026-10-05 审查和所有者确认的“药品资料与进货各支持图片/表格/手动录入、位置选填”，制定可由其他 AI 接续的整体修复计划，避免覆盖共享脏工作树。
+- 完成结果：在独立工作树分支 `codex/clinic-remediation-plan-20261005` 基于 `main@5fb061926e83a00d5331b414983cb6e13dce1f25` 编写 R0–R8 切片、统一验收矩阵、数据归属/安全/发布/旧版清理边界；文档提交 `19e4d5c1`。未修改原共享工作树、远端环境或业务代码。
+- 变更文件：`docs/governance/CLINIC-REMEDIATION-EXECUTION-PLAN-2026-10-05.md`、`docs/README.md`、本交接、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 实际检查：`git diff --check` PASS；计划中的两条相对链接存在；文档已入 `docs/README.md` 并明确为 DRAFT；未运行产品测试（无业务代码变更）。
+- 数据归属/权限/审计/临床安全：计划维持 Medplum 临床事实和 ERP 经营事实边界，Integration 统一编排；药品映射人工确认，进货只经 ERP 单据过账，位置选填；高风险审计失败关闭；不改变现行临床/生产授权或 `GO_LIVE_WITHHELD`。
+- 阻塞与剩余风险：R9/R10 范围状态、ACI-0301 工单/审批与线上运行工件仍需 R0 exact-SHA 核对；QA 报告在共享工作树未跟踪，接手者先确认归属并保全；ERP 主机与角色全路径未回读；计划未进入共享主线，也未获新的发布授权。
+- 下一步明确动作：治理负责人从唯一真相链发放 R0 受控工单，非原实施者复核证据差异；所有者对本计划准确提交及范围作采纳决定后，再依 R1–R8 分批实施和独立验收。任何 AI 不得把计划当作代码/部署授权。
+- 建议使用的技能：`clinic-production-qa`（线上复核），`karpathy-guidelines`（最小切片实施）。
