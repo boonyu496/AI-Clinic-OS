@@ -7,9 +7,15 @@ import {
   searchDrugs,
   type DrugCatalogItem,
   type InventoryStatusSnapshot,
+  type ShelfLocationRecord,
 } from "../api/clinic-api";
 import { errorMessage, formatDateTime } from "../workspace/ui-helpers";
-import { CapabilityGapPanel } from "../workspace/CapabilityGapPanel";
+import { DrugCatalogManualDialog } from "./DrugCatalogManualDialog";
+import { DrugCatalogImportDialog } from "./DrugCatalogImportDialog";
+import { DrugShelfLocationDialog } from "./DrugShelfLocationDialog";
+import { DrugShelfLocationsWorkbench } from "./DrugShelfLocationsWorkbench";
+import { DrugIntakeWorkbench } from "./DrugIntakeWorkbench";
+import { DrugStockMovesWorkbench } from "./DrugStockMovesWorkbench";
 
 function drugStatusLabel(status: DrugCatalogItem["status"]): string {
   return (
@@ -84,6 +90,11 @@ export function DrugCatalogPage() {
   const [suggestOpen, setSuggestOpen] = useState(false);
   const suggestGen = useRef(0);
   const listboxId = useId();
+
+  // Dialog triggers
+  const [manualDrugOpen, setManualDrugOpen] = useState(false);
+  const [importDrugOpen, setImportDrugOpen] = useState(false);
+  const [shelfEditOpen, setShelfEditOpen] = useState(false);
 
   async function loadDrugs(search?: string) {
     setState("loading");
@@ -173,26 +184,42 @@ export function DrugCatalogPage() {
     }
   }
 
+  function handleShelfLocationSaved(rec: ShelfLocationRecord) {
+    if (selectedDrug && selectedDrug.id === rec.drugId) {
+      setSelectedDrug({
+        ...selectedDrug,
+        shelfLocation: rec.shelfLocation ?? undefined,
+      });
+    }
+    setDrugs((prev) =>
+      prev.map((d) =>
+        d.id === rec.drugId
+          ? { ...d, shelfLocation: rec.shelfLocation ?? undefined }
+          : d,
+      ),
+    );
+  }
+
   return (
     <section aria-labelledby="drug-catalog-title" className="drug-catalog-page">
       <header className="drug-catalog-page__header">
         <div>
-          <p className="eyebrow">药品</p>
-          <h2 id="drug-catalog-title">药品目录</h2>
+          <p className="eyebrow">药品与库存</p>
+          <h2 id="drug-catalog-title">药品目录与进货管理</h2>
           <p>
-            查询诊所药品目录并核对规格、剂型、状态、来源与更新时间。药品信息不构成处方、发药或临床建议。
+            维护诊所药品主数据、物理摆放货位及进货入库凭证。ERP 仓库为账面库存唯一事实源；所有过账均留存审计日志。
           </p>
         </div>
-        <StatusBadge tone="neutral">仅查看</StatusBadge>
+        <StatusBadge tone="success">主数据与进货维护</StatusBadge>
       </header>
 
       <div aria-label="药品分区" className="drug-subnav" role="group">
         {(
           [
-            ["catalog", "药品资料", "目录与规格"],
-            ["locations", "库位管理", "能力缺口"],
-            ["purchasing", "采购收货", "能力缺口"],
-            ["stock-moves", "库存事务", "能力缺口"],
+            ["catalog", "药品资料", "目录与建档"],
+            ["locations", "库位管理", "物理位置维护"],
+            ["purchasing", "采购收货", "进货过账工作台"],
+            ["stock-moves", "库存事务", "ERP批次流水"],
           ] as const
         ).map(([id, label, detail]) => (
           <button
@@ -214,27 +241,41 @@ export function DrugCatalogPage() {
       </div>
 
       {section === "locations" ? (
-        <CapabilityGapPanel
-          blockedAction="打开库位维护"
-          lede="设计有独立库位页。当前诊所库存位置仍以 ERPNext 为事实源，本应用没有独立库位写入界面。"
-          title="库位管理"
-        />
+        <DrugShelfLocationsWorkbench />
       ) : section === "purchasing" ? (
-        <CapabilityGapPanel
-          blockedAction="打开采购收货"
-          lede="设计有采购入库页。采购、收货和批次仍须在 ERP 可审计事务中完成。"
-          title="采购收货"
-        />
+        <DrugIntakeWorkbench />
       ) : section === "stock-moves" ? (
-        <CapabilityGapPanel
-          blockedAction="打开库存事务"
-          lede="设计有库存事务页。本应用不得直接改库存余额；发药扣库走独立发药核验后的 ERP 过账。"
-          title="库存事务"
-        />
+        <DrugStockMovesWorkbench />
       ) : null}
 
       {section === "catalog" ? (
         <>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              marginBottom: "1rem",
+              flexWrap: "wrap",
+              gap: "0.75rem",
+            }}
+          >
+            <div style={{ display: "flex", gap: "0.5rem" }}>
+              <Button
+                variant="primary"
+                onClick={() => setManualDrugOpen(true)}
+              >
+                + 手动录入药品资料
+              </Button>
+              <Button
+                variant="secondary"
+                onClick={() => setImportDrugOpen(true)}
+              >
+                批量建档 (表格 / 拍照识别)
+              </Button>
+            </div>
+          </div>
+
           <form
             aria-label="药品搜索"
             className="drug-search"
@@ -379,7 +420,13 @@ export function DrugCatalogPage() {
                           {drug.dosageForm ?? "剂型未记录"}
                         </span>
                         <span>
-                          来源：
+                          摆放货位：
+                          {drug.shelfLocation ? (
+                            <strong>{drug.shelfLocation}</strong>
+                          ) : (
+                            <span style={{ color: "#94a3b8" }}>未登记</span>
+                          )}{" "}
+                          · 来源：
                           {drug.sourceSystem === "LOCAL_MVP"
                             ? "本地 MVP 目录"
                             : drug.sourceSystem}{" "}
@@ -456,6 +503,32 @@ export function DrugCatalogPage() {
                       <dd>{selectedDrug.baseStockUnit}</dd>
                     </div>
                     <div>
+                      <dt>摆放货位</dt>
+                      <dd
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "0.5rem",
+                        }}
+                      >
+                        {selectedDrug.shelfLocation ? (
+                          <strong>{selectedDrug.shelfLocation}</strong>
+                        ) : (
+                          <StatusBadge tone="neutral">未登记</StatusBadge>
+                        )}
+                        <Button
+                          variant="quiet"
+                          onClick={() => setShelfEditOpen(true)}
+                          style={{
+                            padding: "0.125rem 0.5rem",
+                            fontSize: "0.75rem",
+                          }}
+                        >
+                          修改货位
+                        </Button>
+                      </dd>
+                    </div>
+                    <div>
                       <dt>来源</dt>
                       <dd>
                         {selectedDrug.sourceSystem === "LOCAL_MVP"
@@ -468,6 +541,15 @@ export function DrugCatalogPage() {
                       <dd>{formatDateTime(selectedDrug.updatedAt)}</dd>
                     </div>
                   </dl>
+                  <p
+                    style={{
+                      fontSize: "0.75rem",
+                      color: "var(--clinic-color-text-secondary, #64748b)",
+                      margin: "0.25rem 0 1rem 0",
+                    }}
+                  >
+                    物理摆放位置仅用于日常找药；未登记不阻塞发药或进货，ERP 仓库负责账面余额。
+                  </p>
                   <section
                     aria-label="库存状态（信息参考）"
                     className="drug-catalog-inventory-status"
@@ -525,6 +607,34 @@ export function DrugCatalogPage() {
           </section>
         </>
       ) : null}
+
+      {/* Dialogs */}
+      <DrugCatalogManualDialog
+        open={manualDrugOpen}
+        onClose={() => setManualDrugOpen(false)}
+        onCreated={(newDrug) => {
+          void loadDrugs().then(() => void selectDrug(newDrug.id));
+        }}
+      />
+
+      <DrugCatalogImportDialog
+        open={importDrugOpen}
+        onClose={() => setImportDrugOpen(false)}
+        onImported={() => {
+          void loadDrugs();
+        }}
+      />
+
+      {selectedDrug && (
+        <DrugShelfLocationDialog
+          open={shelfEditOpen}
+          drugId={selectedDrug.id}
+          drugName={selectedDrug.name}
+          initialLocation={selectedDrug.shelfLocation}
+          onClose={() => setShelfEditOpen(false)}
+          onSaved={handleShelfLocationSaved}
+        />
+      )}
     </section>
   );
 }

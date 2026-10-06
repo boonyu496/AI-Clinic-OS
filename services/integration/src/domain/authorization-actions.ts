@@ -68,6 +68,10 @@ export const authorizationActionIds = {
   KNOWLEDGE_RETRIEVAL_READ: "KNOWLEDGE_RETRIEVAL_READ",
   KNOWLEDGE_RETRIEVAL_INDEX: "KNOWLEDGE_RETRIEVAL_INDEX",
   DRUG_CATALOG_READ: "DRUG_CATALOG_READ",
+  DRUG_CATALOG_WRITE: "DRUG_CATALOG_WRITE",
+  DRUG_INTAKE_READ: "DRUG_INTAKE_READ",
+  DRUG_INTAKE_WRITE: "DRUG_INTAKE_WRITE",
+  DRUG_SHELF_LOCATION_WRITE: "DRUG_SHELF_LOCATION_WRITE",
   CLINICAL_DRUG_ERP_MAPPING_READ: "CLINICAL_DRUG_ERP_MAPPING_READ",
   CLINICAL_DRUG_ERP_MAPPING_WRITE: "CLINICAL_DRUG_ERP_MAPPING_WRITE",
   INVENTORY_STATUS_READ: "INVENTORY_STATUS_READ",
@@ -420,7 +424,27 @@ export const authorizationActionCatalog: Record<
   },
   [authorizationActionIds.DRUG_CATALOG_READ]: {
     resourceKind: "DRUG_CATALOG",
-    allowedRoles: ["DOCTOR", "CLINIC_ADMIN"],
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.DRUG_CATALOG_WRITE]: {
+    resourceKind: "DRUG_CATALOG",
+    allowedRoles: ["CLINIC_ADMIN", "PLATFORM_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.DRUG_INTAKE_READ]: {
+    resourceKind: "INVENTORY_STATUS",
+    allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.DRUG_INTAKE_WRITE]: {
+    resourceKind: "INVENTORY_STATUS",
+    allowedRoles: ["NURSE", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.DRUG_SHELF_LOCATION_WRITE]: {
+    resourceKind: "DRUG_CATALOG",
+    allowedRoles: ["NURSE", "CLINIC_ADMIN"],
     requiredQualification: null,
   },
   [authorizationActionIds.CLINICAL_DRUG_ERP_MAPPING_READ]: {

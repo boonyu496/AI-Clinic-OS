@@ -80,6 +80,10 @@ describe("authorization action catalog", () => {
       "KNOWLEDGE_RETRIEVAL_READ",
       "KNOWLEDGE_RETRIEVAL_INDEX",
       "DRUG_CATALOG_READ",
+      "DRUG_CATALOG_WRITE",
+      "DRUG_INTAKE_READ",
+      "DRUG_INTAKE_WRITE",
+      "DRUG_SHELF_LOCATION_WRITE",
       "CLINICAL_DRUG_ERP_MAPPING_READ",
       "CLINICAL_DRUG_ERP_MAPPING_WRITE",
       "INVENTORY_STATUS_READ",
@@ -266,7 +270,27 @@ describe("authorization action catalog", () => {
     });
     expect(authorizationActionCatalog.DRUG_CATALOG_READ).toEqual({
       resourceKind: "DRUG_CATALOG",
-      allowedRoles: ["DOCTOR", "CLINIC_ADMIN"],
+      allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.DRUG_CATALOG_WRITE).toEqual({
+      resourceKind: "DRUG_CATALOG",
+      allowedRoles: ["CLINIC_ADMIN", "PLATFORM_ADMIN"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.DRUG_INTAKE_READ).toEqual({
+      resourceKind: "INVENTORY_STATUS",
+      allowedRoles: ["DOCTOR", "NURSE", "CLINIC_ADMIN"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.DRUG_INTAKE_WRITE).toEqual({
+      resourceKind: "INVENTORY_STATUS",
+      allowedRoles: ["NURSE", "CLINIC_ADMIN"],
+      requiredQualification: null,
+    });
+    expect(authorizationActionCatalog.DRUG_SHELF_LOCATION_WRITE).toEqual({
+      resourceKind: "DRUG_CATALOG",
+      allowedRoles: ["NURSE", "CLINIC_ADMIN"],
       requiredQualification: null,
     });
     expect(authorizationActionCatalog.CLINICAL_DRUG_ERP_MAPPING_READ).toEqual({

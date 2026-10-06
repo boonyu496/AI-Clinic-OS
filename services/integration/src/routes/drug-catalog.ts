@@ -19,8 +19,11 @@ import type { ClinicalDrugErpMappingRepository } from "../ports/clinical-drug-er
 import type { DrugCatalogReader } from "../ports/drug-catalog-reader.js";
 import type { PrincipalResolver } from "../ports/principal-resolver.js";
 
+import type { DrugCatalogWriter } from "../ports/drug-catalog-writer.js";
+
 export interface DrugCatalogRouteOptions {
   drugCatalogReader?: DrugCatalogReader;
+  drugCatalogWriter?: DrugCatalogWriter;
   clinicalDrugErpMappingRepository?: ClinicalDrugErpMappingRepository;
   principalResolver?: PrincipalResolver;
   authorizationService?: AuthorizationService;
@@ -195,5 +198,38 @@ export function registerDrugCatalogRoutes(
       },
       correlationId: request.id,
     };
+  });
+
+  app.get("/v1/drugs/:drugId/shelf-location", async (request) => {
+    const context = requestContext(request);
+    const currentDrugId = drugId(request);
+    const { resolver, authorizationService } =
+      resolveAuthorizedDependencies(options);
+    const principal = await resolver.resolve(request);
+    requireAllowed(
+      authorizationService,
+      principal,
+      authorizationActionIds.DRUG_CATALOG_READ,
+      context,
+    );
+
+    if (!options.drugCatalogWriter) {
+      return {
+        data: {
+          record: {
+            drugId: currentDrugId,
+            shelfLocation: null,
+            displayLocation: "未登记",
+          },
+        },
+        correlationId: request.id,
+      };
+    }
+
+    const record = await options.drugCatalogWriter.getShelfLocation(
+      context,
+      currentDrugId,
+    );
+    return { data: { record }, correlationId: request.id };
   });
 }

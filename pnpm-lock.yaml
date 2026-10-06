@@ -72,8 +72,6 @@ importers:
 
   packages/design-tokens: {}
 
-  packages/prescription-safety: {}
-
   packages/ui:
     devDependencies:
       '@types/react':

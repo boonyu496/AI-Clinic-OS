@@ -21,6 +21,21 @@ import {
 } from "../domain/clinical-drug-erp-mapping.js";
 import type { DrugCatalogReader } from "../ports/drug-catalog-reader.js";
 import type { ClinicalDrugErpMappingRepository } from "../ports/clinical-drug-erp-mapping-repository.js";
+import {
+  createDrugManualSchema,
+  parseDrugCatalogOcrText,
+  parseDrugCatalogSpreadsheet,
+  parseIntakeOcrText,
+  parseIntakeSpreadsheet,
+  postIntakeSchema,
+  updateShelfLocationSchema,
+  type DrugCatalogImportDraftRow,
+  type IntakeDraftLine,
+} from "../domain/drug-intake-shelf.js";
+import type {
+  DrugCatalogWriter,
+  DrugIntakeDraftStore,
+} from "../ports/drug-catalog-writer.js";
 
 export interface ClinicAdminRouteOptions {
   clinicProfileReadPort?: ClinicProfileReadPort;
@@ -33,6 +48,8 @@ export interface ClinicAdminRouteOptions {
   authorizationService?: AuthorizationService;
   drugCatalogReader?: DrugCatalogReader;
   clinicalDrugErpMappingRepository?: ClinicalDrugErpMappingRepository;
+  drugCatalogWriter?: DrugCatalogWriter;
+  drugIntakeDraftStore?: DrugIntakeDraftStore;
   now?: () => Date;
 }
 
@@ -374,4 +391,229 @@ export function registerClinicAdminRoutes(
       }
     },
   );
+
+  app.post("/v1/clinic-admin/drugs", async (request) => {
+    const { context, principal } = await resolveAuthorizedActor(
+      request,
+      options,
+      authorizationActionIds.DRUG_CATALOG_WRITE,
+    );
+    const writer = requireConfigured(
+      options.drugCatalogWriter,
+      "DRUG_CATALOG_WRITER_UNCONFIGURED",
+      "药品资料写入服务尚未配置。",
+    );
+    const body = createDrugManualSchema.parse(request.body);
+    const drug = await writer.createDrug(
+      context,
+      body,
+      { id: principal.id, role: principal.role },
+      request.id,
+    );
+    return { data: { drug }, correlationId: request.id };
+  });
+
+  app.post("/v1/clinic-admin/drugs/import-draft", async (request) => {
+    await resolveAuthorizedActor(
+      request,
+      options,
+      authorizationActionIds.DRUG_CATALOG_WRITE,
+    );
+    const schema = z.object({
+      type: z.enum(["SPREADSHEET", "OCR_IMAGE"]),
+      content: z.string().min(1, "导入内容不能为空"),
+    });
+    const body = schema.parse(request.body);
+    const rows =
+      body.type === "SPREADSHEET"
+        ? parseDrugCatalogSpreadsheet(body.content)
+        : parseDrugCatalogOcrText(body.content);
+
+    const validCount = rows.filter((r) => r.status === "VALID").length;
+    return {
+      data: {
+        rows,
+        totalCount: rows.length,
+        validCount,
+      },
+      correlationId: request.id,
+    };
+  });
+
+  app.post("/v1/clinic-admin/drugs/import-confirm", async (request) => {
+    const { context, principal } = await resolveAuthorizedActor(
+      request,
+      options,
+      authorizationActionIds.DRUG_CATALOG_WRITE,
+    );
+    const writer = requireConfigured(
+      options.drugCatalogWriter,
+      "DRUG_CATALOG_WRITER_UNCONFIGURED",
+      "药品资料写入服务尚未配置。",
+    );
+    const schema = z.object({
+      rows: z.array(z.any()).min(1, "至少包含一行导入条目"),
+      humanConfirmed: z.literal(true),
+    });
+    const body = schema.parse(request.body);
+    const result = await writer.batchCreateDrugs(
+      context,
+      body.rows as DrugCatalogImportDraftRow[],
+      { id: principal.id, role: principal.role },
+      request.id,
+    );
+    return { data: result, correlationId: request.id };
+  });
+
+  app.put("/v1/clinic-admin/drugs/:drugId/shelf-location", async (request) => {
+    const { context, principal } = await resolveAuthorizedActor(
+      request,
+      options,
+      authorizationActionIds.DRUG_SHELF_LOCATION_WRITE,
+    );
+    const writer = requireConfigured(
+      options.drugCatalogWriter,
+      "DRUG_CATALOG_WRITER_UNCONFIGURED",
+      "药品资料写入服务尚未配置。",
+    );
+    const drugId = z
+      .string()
+      .uuid()
+      .parse((request.params as { drugId?: unknown }).drugId);
+    const body = updateShelfLocationSchema.parse(request.body);
+    const record = await writer.setShelfLocation(
+      context,
+      drugId,
+      body.shelfLocation,
+      body.notes,
+      { id: principal.id, role: principal.role },
+      request.id,
+    );
+    return { data: { record }, correlationId: request.id };
+  });
+
+  app.post("/v1/clinic-admin/inventory/intake-parse-draft", async (request) => {
+    const { context } = await resolveAuthorizedActor(
+      request,
+      options,
+      authorizationActionIds.DRUG_INTAKE_READ,
+    );
+    const reader = requireConfigured(
+      options.drugCatalogReader,
+      "DRUG_CATALOG_READER_UNCONFIGURED",
+      "药品目录读取服务尚未配置。",
+    );
+    const schema = z.object({
+      type: z.enum(["SPREADSHEET", "OCR_IMAGE"]),
+      content: z.string().min(1, "导入内容不能为空"),
+    });
+    const body = schema.parse(request.body);
+    const knownDrugs = await reader.search({ scope: context });
+    const lines =
+      body.type === "SPREADSHEET"
+        ? parseIntakeSpreadsheet(body.content, knownDrugs)
+        : parseIntakeOcrText(body.content, knownDrugs);
+
+    return {
+      data: {
+        lines,
+        totalCount: lines.length,
+        matchedCount: lines.filter((l) => l.matchStatus === "MATCHED").length,
+      },
+      correlationId: request.id,
+    };
+  });
+
+  app.post("/v1/clinic-admin/inventory/intake-draft", async (request) => {
+    const { context, principal } = await resolveAuthorizedActor(
+      request,
+      options,
+      authorizationActionIds.DRUG_INTAKE_WRITE,
+    );
+    const store = requireConfigured(
+      options.drugIntakeDraftStore,
+      "DRUG_INTAKE_STORE_UNCONFIGURED",
+      "进货管理仓储尚未配置。",
+    );
+    const schema = z.object({
+      draftType: z.enum(["MANUAL", "SPREADSHEET", "OCR_IMAGE"]),
+      warehouseCode: z.string().min(1, "仓库编码不能为空"),
+      supplierName: z.string().optional(),
+      lines: z.array(z.any()).min(1, "至少包含一行进货条目"),
+      idempotencyKey: z.string().optional(),
+    });
+    const body = schema.parse(request.body);
+    const draft = await store.createDraft(
+      context,
+      body.draftType,
+      body.warehouseCode,
+      body.lines as IntakeDraftLine[],
+      { id: principal.id, role: principal.role },
+      request.id,
+      body.idempotencyKey,
+      body.supplierName,
+    );
+    return { data: { draft }, correlationId: request.id };
+  });
+
+  app.get("/v1/clinic-admin/inventory/intake-drafts", async (request) => {
+    const { context } = await resolveAuthorizedActor(
+      request,
+      options,
+      authorizationActionIds.DRUG_INTAKE_READ,
+    );
+    const store = requireConfigured(
+      options.drugIntakeDraftStore,
+      "DRUG_INTAKE_STORE_UNCONFIGURED",
+      "进货管理仓储尚未配置。",
+    );
+    const drafts = await store.listDrafts(context);
+    return { data: { drafts }, correlationId: request.id };
+  });
+
+  app.get(
+    "/v1/clinic-admin/inventory/intake-drafts/:draftId",
+    async (request) => {
+      const { context } = await resolveAuthorizedActor(
+        request,
+        options,
+        authorizationActionIds.DRUG_INTAKE_READ,
+      );
+      const store = requireConfigured(
+        options.drugIntakeDraftStore,
+        "DRUG_INTAKE_STORE_UNCONFIGURED",
+        "进货管理仓储尚未配置。",
+      );
+      const draftId = z
+        .string()
+        .uuid()
+        .parse((request.params as { draftId?: unknown }).draftId);
+      const draft = await store.getDraft(context, draftId);
+      if (!draft) {
+        throw new AppError(404, "DRAFT_NOT_FOUND", "未找到该进货草稿。");
+      }
+      return { data: { draft }, correlationId: request.id };
+    },
+  );
+
+  app.post("/v1/clinic-admin/inventory/intake-post", async (request) => {
+    const { context, principal } = await resolveAuthorizedActor(
+      request,
+      options,
+      authorizationActionIds.DRUG_INTAKE_WRITE,
+    );
+    const store = requireConfigured(
+      options.drugIntakeDraftStore,
+      "DRUG_INTAKE_STORE_UNCONFIGURED",
+      "进货管理仓储尚未配置。",
+    );
+    const body = postIntakeSchema.parse(request.body);
+    const receipt = await store.postDraft(
+      context,
+      body,
+      { id: principal.id, role: principal.role },
+      request.id,
+    );
+    return { data: { receipt }, correlationId: request.id };
+  });
 }

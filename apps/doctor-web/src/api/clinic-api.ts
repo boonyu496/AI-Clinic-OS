@@ -977,6 +977,237 @@ export async function deactivateClinicDrugErpMapping(
   return response.data.mapping;
 }
 
+export interface ShelfLocationRecord {
+  drugId: string;
+  shelfLocation: string | null;
+  displayLocation: string;
+  notes?: string;
+  updatedBy?: string;
+  updatedAt?: string;
+}
+
+export interface DrugCatalogImportDraftRow {
+  rowNumber: number;
+  rawText: string;
+  name: string;
+  genericName?: string;
+  specification?: string;
+  dosageForm?: string;
+  baseStockUnit: string;
+  shelfLocation: string | null;
+  erpItemCode?: string;
+  confidence: number;
+  errors: string[];
+  status: "VALID" | "WARNING" | "INVALID";
+}
+
+export interface IntakeDraftLine {
+  id: string;
+  rowNumber: number;
+  rawText?: string;
+  catalogItemId: string | null;
+  drugName: string;
+  erpItemCode: string;
+  batchId: string;
+  expiryDate: string;
+  quantity: string;
+  uom: string;
+  unitPrice: string;
+  shelfLocation: string | null;
+  confidence: number;
+  matchStatus: "MATCHED" | "AMBIGUOUS" | "UNRESOLVED";
+  errors: string[];
+}
+
+export interface IntakeDraft {
+  id: string;
+  draftType: "MANUAL" | "SPREADSHEET" | "OCR_IMAGE";
+  status: "DRAFT" | "CONFIRMED" | "POSTED" | "CANCELLED";
+  warehouseCode: string;
+  supplierName?: string;
+  sourceFileName?: string;
+  sourceFileSha256?: string;
+  lines: IntakeDraftLine[];
+  erpStockEntryId?: string;
+  idempotencyKey: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface IntakePostingReceipt {
+  draftId: string;
+  erpStockEntryId: string;
+  status: "POSTED";
+  warehouseCode: string;
+  lineCount: number;
+  postedAt: string;
+  correlationId: string;
+}
+
+export async function createDrugManual(input: {
+  name: string;
+  genericName?: string;
+  brandName?: string;
+  specification?: string;
+  dosageForm?: string;
+  category?: string;
+  baseStockUnit: string;
+  shelfLocation?: string | null;
+  erpItemCode?: string;
+  dispensingUnit?: string;
+  unitConversionVersion?: string;
+  humanConfirmed: true;
+}): Promise<DrugCatalogItem> {
+  const response = await apiRequest<{ data: { drug: DrugCatalogItem } }>(
+    "/v1/clinic-admin/drugs",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+    },
+  );
+  return response.data.drug;
+}
+
+export async function importDrugCatalogDraft(
+  type: "SPREADSHEET" | "OCR_IMAGE",
+  content: string,
+): Promise<{
+  rows: DrugCatalogImportDraftRow[];
+  totalCount: number;
+  validCount: number;
+}> {
+  const response = await apiRequest<{
+    data: {
+      rows: DrugCatalogImportDraftRow[];
+      totalCount: number;
+      validCount: number;
+    };
+  }>("/v1/clinic-admin/drugs/import-draft", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ type, content }),
+  });
+  return response.data;
+}
+
+export async function confirmDrugCatalogImport(
+  rows: DrugCatalogImportDraftRow[],
+): Promise<{ createdCount: number; items: DrugCatalogItem[] }> {
+  const response = await apiRequest<{
+    data: { createdCount: number; items: DrugCatalogItem[] };
+  }>("/v1/clinic-admin/drugs/import-confirm", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ rows, humanConfirmed: true }),
+  });
+  return response.data;
+}
+
+export async function getDrugShelfLocation(
+  drugId: string,
+): Promise<ShelfLocationRecord> {
+  const response = await apiRequest<{ data: { record: ShelfLocationRecord } }>(
+    `/v1/drugs/${encodeURIComponent(drugId)}/shelf-location`,
+  );
+  return response.data.record;
+}
+
+export async function updateDrugShelfLocation(
+  drugId: string,
+  shelfLocation: string | null,
+  notes?: string,
+): Promise<ShelfLocationRecord> {
+  const response = await apiRequest<{ data: { record: ShelfLocationRecord } }>(
+    `/v1/clinic-admin/drugs/${encodeURIComponent(drugId)}/shelf-location`,
+    {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ shelfLocation, notes, humanConfirmed: true }),
+    },
+  );
+  return response.data.record;
+}
+
+export async function parseIntakeDraft(
+  type: "SPREADSHEET" | "OCR_IMAGE",
+  content: string,
+): Promise<{
+  lines: IntakeDraftLine[];
+  totalCount: number;
+  matchedCount: number;
+}> {
+  const response = await apiRequest<{
+    data: {
+      lines: IntakeDraftLine[];
+      totalCount: number;
+      matchedCount: number;
+    };
+  }>("/v1/clinic-admin/inventory/intake-parse-draft", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ type, content }),
+  });
+  return response.data;
+}
+
+export async function createIntakeDraft(input: {
+  draftType: "MANUAL" | "SPREADSHEET" | "OCR_IMAGE";
+  warehouseCode: string;
+  supplierName?: string;
+  lines: IntakeDraftLine[];
+}): Promise<IntakeDraft> {
+  const response = await apiRequest<{ data: { draft: IntakeDraft } }>(
+    "/v1/clinic-admin/inventory/intake-draft",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+    },
+  );
+  return response.data.draft;
+}
+
+export async function listIntakeDrafts(): Promise<IntakeDraft[]> {
+  const response = await apiRequest<{ data: { drafts: IntakeDraft[] } }>(
+    "/v1/clinic-admin/inventory/intake-drafts",
+  );
+  return response.data.drafts;
+}
+
+export async function getIntakeDraft(draftId: string): Promise<IntakeDraft> {
+  const response = await apiRequest<{ data: { draft: IntakeDraft } }>(
+    `/v1/clinic-admin/inventory/intake-drafts/${encodeURIComponent(draftId)}`,
+  );
+  return response.data.draft;
+}
+
+export async function postIntakeDraft(input: {
+  draftId: string;
+  idempotencyKey: string;
+  warehouseCode: string;
+  lines: Array<{
+    drugName: string;
+    erpItemCode: string;
+    batchId: string;
+    expiryDate: string;
+    quantity: string;
+    uom: string;
+    unitPrice?: string;
+    shelfLocation?: string | null;
+  }>;
+  humanConfirmed: true;
+}): Promise<IntakePostingReceipt> {
+  const response = await apiRequest<{
+    data: { receipt: IntakePostingReceipt };
+  }>("/v1/clinic-admin/inventory/intake-post", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
+  return response.data.receipt;
+}
+
 export async function getInventoryStatus(
   drugId: string,
 ): Promise<InventoryStatusSnapshot> {

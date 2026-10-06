@@ -1,0 +1,42 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0309",
+  "title": "全系统修复计划 R8：全链复核矩阵、发布准备与旧版清理清单",
+  "construction_phase": "VALIDATION_AND_RELEASE_PREP",
+  "status": "AWAITING_INDEPENDENT_REVIEW",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinic-remediation",
+  "objective": "执行治理执行计划文档 CLINIC-REMEDIATION-EXECUTION-PLAN-2026-10-05.md 中 R8：汇总结算 R0~R7 全链条交付矩阵；编制上线发布准备清单、镜像配置要求与数据库迁移清单；定义旧版本安全退役识别清单。按多 AI 协作总纲主体分离原则，等待非实施者 AI（copilot@host）执行独立复核与所有者签字。",
+  "non_goals": [
+    "不单方面解除 GO_LIVE_WITHHELD 发布门禁",
+    "不自行执行生产主机在线部署或旧镜像暴力 prune",
+    "不修改生产线上证书或密钥"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:\\Temp\\ai-clinic-os-handoff.md",
+    ".agents/work-items/ACI-0309.json",
+    ".agents/work-items/evidence/ACI-0309-r8-release-checklist-and-review-matrix.md"
+  ],
+  "forbidden_actions": [
+    "禁止实施者为自身实现出具最终合规验收报告",
+    "禁止在未连接真实锁定版本 ERP 时宣称生产环境已完全端到端过账验证",
+    "禁止在发布清单中删除历史审批或审计凭证"
+  ],
+  "acceptance_criteria": [
+    "形成 R0~R8 完整切片状态与证据链矩阵",
+    "发布准备清单明确记录构建产物、数据库迁移 0068 与配置项",
+    "旧版本清理清单遵循第 6 节先识别留证、逐项安全退休原则",
+    "独立复核角色明确委派，在岗锁与交接记录按总纲完整更新"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os"
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0308",
+  "title": "全系统修复计划 R3~R7：药品主数据建档、进货入库过账与物理货位日常维护",
+  "construction_phase": "INTEGRATION_AND_UI",
+  "status": "IMPLEMENTED_CANDIDATE",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinic-remediation",
+  "objective": "执行治理执行计划文档 CLINIC-REMEDIATION-EXECUTION-PLAN-2026-10-05.md 中 R3（手动建档）、R4（表格/OCR识别与批量确认建档）、R5（采购入库手动录入与ERP过账）、R6（采购表格/OCR草稿提取与逐行核验过账）、R7（物理货位维护：选填，未填显示未登记，不阻断ERP库存）。实现端到端数据归属隔离、全量审计、幂等防重与操作员人工确认门禁。",
+  "non_goals": [
+    "不修改生产环境实际在线数据库与正在运行的容器",
+    "不绕过 ERPNext/Marley 权威事实源直接篡改库存余额",
+    "不以实施者身份代行最终独立复核验收"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:\\Temp\\ai-clinic-os-handoff.md",
+    ".agents/work-items/ACI-0308.json",
+    ".agents/work-items/evidence/ACI-0308-r3-r7-remediation-evidence.md",
+    "services/integration/migrations/0068_drug_intake_shelf_location_and_ocr_draft.sql",
+    "services/integration/src/domain/authorization-actions.ts",
+    "services/integration/src/domain/drug-intake-shelf.ts",
+    "services/integration/src/domain/drug-intake-shelf.test.ts",
+    "services/integration/src/ports/drug-catalog-writer.ts",
+    "services/integration/src/ports/erpnext-item-intake-writer.ts",
+    "services/integration/src/adapters/erpnext/in-memory-erpnext-item-intake-writer.ts",
+    "services/integration/src/database/local-drug-catalog-writer.ts",
+    "services/integration/src/database/local-drug-catalog-writer.test.ts",
+    "services/integration/src/routes/clinic-admin.ts",
+    "services/integration/src/routes/drug-catalog.ts",
+    "services/integration/src/routes/clinic-admin-drug-intake.test.ts",
+    "services/integration/src/domain/authorization.test.ts",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/pages/DrugCatalogPage.tsx",
+    "apps/doctor-web/src/pages/DrugCatalogManualDialog.tsx",
+    "apps/doctor-web/src/pages/DrugCatalogImportDialog.tsx",
+    "apps/doctor-web/src/pages/DrugShelfLocationDialog.tsx",
+    "apps/doctor-web/src/pages/DrugShelfLocationsWorkbench.tsx",
+    "apps/doctor-web/src/pages/DrugIntakeWorkbench.tsx",
+    "apps/doctor-web/src/pages/DrugStockMovesWorkbench.tsx",
+    "apps/doctor-web/src/pages/DrugCatalogPage.test.tsx"
+  ],
+  "forbidden_actions": [
+    "禁止在发药或入库中根据药名或图片自动绑定 ERP 编码",
+    "禁止允许负库存或直接修改库存余额",
+    "禁止将柜/层/格物理位置与 ERP Warehouse 混同",
+    "禁止实施者为自身实现签署最终合格验收"
+  ],
+  "acceptance_criteria": [
+    "R3: 药品手动录入支持完整主数据、单位与可选摆放货位，严格由人工核验声明后建立主数据与 ERP 对应 Item",
+    "R4: 表格 CSV 及拍照/随货单 OCR 支持草稿提取、行置信度、错误定位，人工复核后批量创建",
+    "R5: 采购入库手动录入支持仓库、批号、效期、数量及金额，人工确认后过账为 ERP Material Receipt (docstatus=1)",
+    "R6: 采购表格/OCR 提取草稿支持逐行匹配与人工核验过账，ERP 凭证编号可回查并保留审计日志",
+    "R7: 物理货位选填，未填明确显示未登记，不阻断发药或库存出入库；货位调整留存审计凭证",
+    "所有单测与集成测试通过，无安全门禁破坏"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os"
+}

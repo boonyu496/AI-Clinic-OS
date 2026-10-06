@@ -39,6 +39,10 @@ import type { AsrBatchTranscriptionProvider } from "./ports/asr-batch-transcript
 import type { ScribeNoteDraftGenerator } from "./ports/scribe-note-draft-generator.js";
 import type { ClinicalDrugErpMappingRepository } from "./ports/clinical-drug-erp-mapping-repository.js";
 import type { DrugCatalogReader } from "./ports/drug-catalog-reader.js";
+import type {
+  DrugCatalogWriter,
+  DrugIntakeDraftStore,
+} from "./ports/drug-catalog-writer.js";
 import type { DispenseVerificationRepository } from "./ports/dispense-verification-repository.js";
 import type { EncounterAccessAuditRepository } from "./ports/encounter-access-audit-repository.js";
 import type { EncounterNoteRepository } from "./ports/encounter-note-repository.js";
@@ -208,6 +212,8 @@ export interface BuildAppOptions {
   stopWriteLatchRepository?: StopWriteLatchRepository;
   authoritativeReconciliationVerifier?: AuthoritativeReconciliationVerifier;
   stopWriteAuditRepository?: StopWriteAuditRepository;
+  drugCatalogWriter?: DrugCatalogWriter;
+  drugIntakeDraftStore?: DrugIntakeDraftStore;
 }
 
 function erpPlatformCheck(
@@ -708,6 +714,9 @@ export function buildApp(options: BuildAppOptions = {}) {
             options.clinicalDrugErpMappingRepository,
         }
       : {}),
+    ...(options.drugCatalogWriter
+      ? { drugCatalogWriter: options.drugCatalogWriter }
+      : {}),
     ...(options.principalResolver
       ? { principalResolver: options.principalResolver }
       : {}),
@@ -1184,6 +1193,12 @@ export function buildApp(options: BuildAppOptions = {}) {
           clinicalDrugErpMappingRepository:
             options.clinicalDrugErpMappingRepository,
         }
+      : {}),
+    ...(options.drugCatalogWriter
+      ? { drugCatalogWriter: options.drugCatalogWriter }
+      : {}),
+    ...(options.drugIntakeDraftStore
+      ? { drugIntakeDraftStore: options.drugIntakeDraftStore }
       : {}),
     authorizationService,
   });
