@@ -19515,3 +19515,16 @@ epo:// 原始哈希/自哈希复算 PASS；四份治理 JSON Schema PASS；git d
 - 阻塞或剩余风险：R0 实施者不能自签独立复核；R10 与当前主线/审批状态差异、运行容器可写层来源、经营机和角色全链尚未闭合。不能进入 R1 正式实施或发布。
 - 下一步明确动作：由非本轮实施者按 exact SHA 独立复核 R0，治理负责人据结果修订受控分母并发放小工单；R1 优先修患者身份/诊断签署误导，随后执行药品两类三入口与位置切片。旧版须逐个证明可退役后再处理。
 - 建议使用的技能：`clinic-production-qa`（线上复验），`karpathy-guidelines`（后续最小修复）。
+
+## 2026-10-06 11:50 +08:00｜codex@host｜ACI-0308/0309 原候选独立复核 FAIL 与有限返修交接
+
+- 状态：原候选 `371542107f24b6d02070f1e27bbeb3ab8e8ca01e` 为 `FAIL / REQUEST_CHANGES`；返修分支 `codex/clinic-remediation-review-repair-20261006` 候选 `8747e1b838d671eee302dbb1157b3ef0b8019842` 为返修者自测，`AWAITING_INDEPENDENT_REVIEW`；`GO_LIVE_WITHHELD` 不变。
+- 任务目标：复核 `CLINIC-REMEDIATION-EXECUTION-PLAN-2026-10-05.md` 的 R3–R8 实施候选，失败后按用户授权返修。
+- 完成结果：在干净 detached 工作树核对 exact SHA/Parent；出具 `.agents/work-items/validation-reports/ACI-0308-VR-030801.md` 与 JSON，列 F01–F08。新分支修掉导入假 ERP 编码/批号/效期/金额、过账换键与草稿不一致、货位未配置伪装及跨诊所写入；本地目录只在 ERP Item 确认后写入；库存页面明确本地回执证据等级。原历史未覆盖。
+- 变更文件：`services/integration/src/domain/drug-intake-shelf*`、`database/local-drug-catalog-writer*`、`routes/clinic-admin*`、`routes/drug-catalog.ts`、`apps/doctor-web/src/api/clinic-api.ts`、`apps/doctor-web/src/pages/Drug*`、`.agents/work-items/ACI-0308.json`、复核报告与工单交接。
+- 检查：原候选后端 24/24、前端 6/6 与 typecheck PASS，但 `git diff --check`、定向 Prettier/ESLint FAIL；返修候选后端全套 1669 PASS / 36 SKIPPED、前端 299 PASS，typecheck、变更文件 ESLint/Prettier、治理 4 门禁与 diff --check PASS。真实 PostgreSQL/ERP、图片/Excel、浏览器全链、生产回读未运行。
+- 数据归属/权限/审计/临床安全：Medplum 临床事实和 ERP 经营事实归属不变；不按药名绑定，不补经营假值；货位写入查本诊所药品；未写线上业务数据。高风险写入原子审计、ERP 未知结果、物理货位 ADR/约束仍不满足，禁止启用。
+- 阻塞与剩余风险：VR-030801 的 F01、F02 映射默认值、F03 未知结果、F04、F05 数据库约束、F06、F07、F08 事实源回读仍开；返修者不能为自身候选终验。
+- 下一步明确动作：按 VR-030801 冻结真实 ERP/货位合同与 ADR，补 durable 适配、事务审计和负例、真实 ERP/PostgreSQL/浏览器证据；由非 codex@host 主体复核新 exact SHA，再交所有者作发布决策。
+- 建议使用的技能：`docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md`；无生产 QA 操作。
+
