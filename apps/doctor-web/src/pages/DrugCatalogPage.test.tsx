@@ -51,7 +51,11 @@ describe("DrugCatalogPage and Workbenches", () => {
         const url = String(input);
         const method = init?.method || "GET";
 
-        if (url.includes(`/v1/drugs/${mockDrug.id}`) && !url.includes("inventory-status") && !url.includes("shelf-location")) {
+        if (
+          url.includes(`/v1/drugs/${mockDrug.id}`) &&
+          !url.includes("inventory-status") &&
+          !url.includes("shelf-location")
+        ) {
           return {
             ok: true,
             json: async () => ({
@@ -62,7 +66,11 @@ describe("DrugCatalogPage and Workbenches", () => {
           };
         }
 
-        if (url.includes(`/v1/drugs/${mockDrugUnregistered.id}`) && !url.includes("inventory-status") && !url.includes("shelf-location")) {
+        if (
+          url.includes(`/v1/drugs/${mockDrugUnregistered.id}`) &&
+          !url.includes("inventory-status") &&
+          !url.includes("shelf-location")
+        ) {
           return {
             ok: true,
             json: async () => ({
@@ -73,7 +81,10 @@ describe("DrugCatalogPage and Workbenches", () => {
           };
         }
 
-        if ((url.endsWith("/v1/drugs") || url.includes("/v1/drugs?")) && method === "GET") {
+        if (
+          (url.endsWith("/v1/drugs") || url.includes("/v1/drugs?")) &&
+          method === "GET"
+        ) {
           return {
             ok: true,
             json: async () => ({
@@ -132,7 +143,10 @@ describe("DrugCatalogPage and Workbenches", () => {
           };
         }
 
-        if (url.includes("/v1/clinic-admin/drugs/import-draft") && method === "POST") {
+        if (
+          url.includes("/v1/clinic-admin/drugs/import-draft") &&
+          method === "POST"
+        ) {
           return {
             ok: true,
             json: async () => ({
@@ -159,7 +173,10 @@ describe("DrugCatalogPage and Workbenches", () => {
           };
         }
 
-        if (url.includes("/v1/clinic-admin/drugs/import-confirm") && method === "POST") {
+        if (
+          url.includes("/v1/clinic-admin/drugs/import-confirm") &&
+          method === "POST"
+        ) {
           return {
             ok: true,
             json: async () => ({
@@ -202,7 +219,10 @@ describe("DrugCatalogPage and Workbenches", () => {
           };
         }
 
-        if (url.includes("/v1/clinic-admin/inventory/intake-drafts/draft-001") && method === "GET") {
+        if (
+          url.includes("/v1/clinic-admin/inventory/intake-drafts/draft-001") &&
+          method === "GET"
+        ) {
           return {
             ok: true,
             json: async () => ({
@@ -239,7 +259,10 @@ describe("DrugCatalogPage and Workbenches", () => {
           };
         }
 
-        if (url.includes("/v1/clinic-admin/inventory/intake-drafts") && method === "GET") {
+        if (
+          url.includes("/v1/clinic-admin/inventory/intake-drafts") &&
+          method === "GET"
+        ) {
           return {
             ok: true,
             json: async () => ({
@@ -278,7 +301,10 @@ describe("DrugCatalogPage and Workbenches", () => {
           };
         }
 
-        if (url.includes("/v1/clinic-admin/inventory/intake-post") && method === "POST") {
+        if (
+          url.includes("/v1/clinic-admin/inventory/intake-post") &&
+          method === "POST"
+        ) {
           return {
             ok: true,
             json: async () => ({
@@ -321,18 +347,26 @@ describe("DrugCatalogPage and Workbenches", () => {
     fireEvent.click(detailButtons[0]!);
 
     // Detail card should display drug info and shelf location
-    expect(await screen.findByRole("heading", { name: "阿莫西林胶囊" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "阿莫西林胶囊" }),
+    ).toBeInTheDocument();
     expect(screen.getByText("Amoxicillin Capsules")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "修改货位" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "修改货位" }),
+    ).toBeInTheDocument();
   });
 
   it("opens manual drug entry dialog and submits with human confirmation", async () => {
     render(<DrugCatalogPage />);
 
-    const manualBtn = await screen.findByRole("button", { name: "+ 手动录入药品资料" });
+    const manualBtn = await screen.findByRole("button", {
+      name: "+ 手动录入药品资料",
+    });
     fireEvent.click(manualBtn);
 
-    expect(screen.getByRole("heading", { name: "手动录入药品资料" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "手动录入药品资料" }),
+    ).toBeInTheDocument();
 
     // Fill form
     fireEvent.change(screen.getByPlaceholderText("例如：阿莫西林胶囊"), {
@@ -344,6 +378,9 @@ describe("DrugCatalogPage and Workbenches", () => {
     fireEvent.change(screen.getByPlaceholderText("例如：A柜-2层-03格"), {
       target: { value: "C柜-1层" },
     });
+    fireEvent.change(screen.getByPlaceholderText("从 ERP 核对后填写"), {
+      target: { value: "ERP-CEF-001" },
+    });
 
     // Check confirmation checkbox
     const confirmCheck = screen.getByRole("checkbox");
@@ -353,7 +390,9 @@ describe("DrugCatalogPage and Workbenches", () => {
     fireEvent.click(submitBtn);
 
     await waitFor(() => {
-      expect(screen.queryByRole("heading", { name: "手动录入药品资料" })).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole("heading", { name: "手动录入药品资料" }),
+      ).not.toBeInTheDocument();
     });
   });
 
@@ -363,7 +402,9 @@ describe("DrugCatalogPage and Workbenches", () => {
     const locationsTab = screen.getByRole("button", { name: "库位管理" });
     fireEvent.click(locationsTab);
 
-    expect(await screen.findByText("物理货位维护（柜/层/格）")).toBeInTheDocument();
+    expect(
+      await screen.findByText("物理货位维护（柜/层/格）"),
+    ).toBeInTheDocument();
     expect(
       screen.getByText(/物理货位仅供医生与护士日常快速定位查找药品/i),
     ).toBeInTheDocument();
@@ -397,24 +438,33 @@ describe("DrugCatalogPage and Workbenches", () => {
     fireEvent.click(confirmCheck);
 
     // Post to ERP
-    const postBtn = screen.getByRole("button", { name: "人工确认并正式过账入库" });
+    const postBtn = screen.getByRole("button", {
+      name: "人工确认并正式过账入库",
+    });
     fireEvent.click(postBtn);
 
     // Receipt should appear
     expect(await screen.findByText("过账成功！")).toBeInTheDocument();
-    expect((await screen.findAllByText(/STE-2026-0001/)).length).toBeGreaterThan(0);
+    expect(
+      (await screen.findAllByText(/STE-2026-0001/)).length,
+    ).toBeGreaterThan(0);
   });
 
   it("opens import dialog, parses spreadsheet draft, and confirms import with human verification", async () => {
     render(<DrugCatalogPage />);
 
-    const importBtn = await screen.findByRole("button", { name: "批量建档 (表格 / 拍照识别)" });
+    const importBtn = await screen.findByRole("button", {
+      name: "批量建档 (CSV / 已识别文本)",
+    });
     fireEvent.click(importBtn);
 
-    expect(screen.getByRole("heading", { name: "表格 / 拍照 OCR 导入药品主数据" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "CSV / 已识别文本导入药品主数据" }),
+    ).toBeInTheDocument();
 
     // Type text into textarea
-    const textarea = screen.getByPlaceholderText(/药品名称,规格,剂型,包装单位,摆放货位/i);
+    const textarea =
+      screen.getByPlaceholderText(/药品名称,规格,剂型,包装单位,摆放货位/i);
     fireEvent.change(textarea, {
       target: { value: "头孢克肟分散片,0.1g*12片,片剂,盒,A柜-1层" },
     });
@@ -427,9 +477,15 @@ describe("DrugCatalogPage and Workbenches", () => {
     expect(await screen.findByText("95%")).toBeInTheDocument();
     expect(screen.getByText("头孢克肟分散片")).toBeInTheDocument();
 
-    // Confirm checkbox
-    const confirmCheck = screen.getByRole("checkbox", { checked: false });
-    fireEvent.click(confirmCheck);
+    fireEvent.change(
+      screen.getByRole("textbox", { name: "第 1 行 ERP 商品编码" }),
+      {
+        target: { value: "ERP-CEF-001" },
+      },
+    );
+    const checkboxes = screen.getAllByRole("checkbox");
+    fireEvent.click(checkboxes[0]!);
+    fireEvent.click(checkboxes[1]!);
 
     // Click confirm import
     const confirmBtn = screen.getByRole("button", { name: /确认导入所选/ });
@@ -446,9 +502,9 @@ describe("DrugCatalogPage and Workbenches", () => {
     const movesTab = screen.getByRole("button", { name: "库存事务" });
     fireEvent.click(movesTab);
 
-    expect(await screen.findByText("库存事务与批次流水")).toBeInTheDocument();
+    expect(await screen.findByText("进货操作回执")).toBeInTheDocument();
     expect(
-      screen.getByText(/本工作台仅展示经由可审计凭证过账的库存变动/i),
+      screen.getByText(/这里只展示本地进货草稿的操作记录，不是 ERP 库存账本/i),
     ).toBeInTheDocument();
   });
 });

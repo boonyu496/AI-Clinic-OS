@@ -21,8 +21,24 @@ class FakeDatabase implements DrugCatalogSqlExecutor {
     drug_intake_audit: [],
   };
 
-  async query<Row>(text: string, values: readonly unknown[]): Promise<{ rows: Row[] }> {
+  async query<Row>(
+    text: string,
+    values: readonly unknown[],
+  ): Promise<{ rows: Row[] }> {
     const trimmed = text.trim();
+    if (
+      trimmed.startsWith("SELECT id FROM drug_catalog_item") &&
+      trimmed.includes("AND id = $3")
+    ) {
+      return {
+        rows: this.tables.drug_catalog_item!.filter(
+          (r) =>
+            r.tenant_id === values[0] &&
+            r.clinic_id === values[1] &&
+            r.id === values[2],
+        ) as unknown as Row[],
+      };
+    }
     if (trimmed.startsWith("SELECT id FROM drug_catalog_item")) {
       const tenantId = values[0];
       const clinicId = values[1];
@@ -138,7 +154,9 @@ class FakeDatabase implements DrugCatalogSqlExecutor {
       return { rows: [] };
     }
 
-    if (trimmed.startsWith("INSERT INTO clinical_drug_erp_item_mapping_audit")) {
+    if (
+      trimmed.startsWith("INSERT INTO clinical_drug_erp_item_mapping_audit")
+    ) {
       this.tables.clinical_drug_erp_item_mapping_audit!.push({
         id: values[0],
         tenant_id: values[1],
@@ -194,7 +212,8 @@ class FakeDatabase implements DrugCatalogSqlExecutor {
       const clinicId = values[1];
       const id = values[2];
       const match = this.tables.drug_intake_draft!.filter(
-        (r) => r.tenant_id === tenantId && r.clinic_id === clinicId && r.id === id,
+        (r) =>
+          r.tenant_id === tenantId && r.clinic_id === clinicId && r.id === id,
       );
       return { rows: match as unknown as Row[] };
     }
@@ -206,7 +225,8 @@ class FakeDatabase implements DrugCatalogSqlExecutor {
       const clinicId = values[3];
       const id = values[4];
       const draft = this.tables.drug_intake_draft!.find(
-        (r) => r.tenant_id === tenantId && r.clinic_id === clinicId && r.id === id,
+        (r) =>
+          r.tenant_id === tenantId && r.clinic_id === clinicId && r.id === id,
       );
       if (draft) {
         draft.status = "POSTED";
@@ -216,7 +236,11 @@ class FakeDatabase implements DrugCatalogSqlExecutor {
       return { rows: [] };
     }
 
-    if (trimmed.startsWith("SELECT catalog_item_id FROM clinical_drug_erp_item_mapping")) {
+    if (
+      trimmed.startsWith(
+        "SELECT catalog_item_id FROM clinical_drug_erp_item_mapping",
+      )
+    ) {
       const erpCode = values[2];
       const match = this.tables.clinical_drug_erp_item_mapping!.filter(
         (r) => r.erp_item_code === erpCode,
@@ -236,7 +260,11 @@ describe("LocalDrugCatalogWriter", () => {
     const db = new FakeDatabase();
     const erpItemWriter = new InMemoryErpNextItemWriter();
     const erpIntakeWriter = new InMemoryErpNextIntakeWriter();
-    const writer = new LocalDrugCatalogWriter(db, erpItemWriter, erpIntakeWriter);
+    const writer = new LocalDrugCatalogWriter(
+      db,
+      erpItemWriter,
+      erpIntakeWriter,
+    );
 
     const drug = await writer.createDrug(
       scope,
@@ -262,22 +290,30 @@ describe("LocalDrugCatalogWriter", () => {
 
     // Audit verify
     expect(db.tables.drug_shelf_location_audit).toHaveLength(1);
-    expect(db.tables.drug_shelf_location_audit![0]!.new_shelf_location).toBe("A-01");
+    expect(db.tables.drug_shelf_location_audit![0]!.new_shelf_location).toBe(
+      "A-01",
+    );
 
     // Mapping created
     expect(db.tables.clinical_drug_erp_item_mapping).toHaveLength(1);
-    expect(db.tables.clinical_drug_erp_item_mapping![0]!.erp_item_code).toBe("ERP-AMX-POT");
+    expect(db.tables.clinical_drug_erp_item_mapping![0]!.erp_item_code).toBe(
+      "ERP-AMX-POT",
+    );
   });
 
   it("returns '未登记' when shelf location is empty or unset", async () => {
     const db = new FakeDatabase();
-    const writer = new LocalDrugCatalogWriter(db);
+    const writer = new LocalDrugCatalogWriter(
+      db,
+      new InMemoryErpNextItemWriter(),
+    );
 
     const drug = await writer.createDrug(
       scope,
       {
         name: "对乙酰氨基酚片",
         baseStockUnit: "盒",
+        erpItemCode: "ERP-APAP-001",
         humanConfirmed: true,
       },
       actor,
@@ -287,6 +323,66 @@ describe("LocalDrugCatalogWriter", () => {
     const loc = await writer.getShelfLocation(scope, drug.id);
     expect(loc.shelfLocation).toBeNull();
     expect(loc.displayLocation).toBe("未登记");
+  });
+
+  it("refuses local catalog creation without an ERP writer and refuses cross-clinic shelf writes", async () => {
+    const db = new FakeDatabase();
+    const input = {
+      name: "对乙酰氨基酚片",
+      baseStockUnit: "盒",
+      erpItemCode: "ERP-APAP-001",
+      humanConfirmed: true as const,
+    };
+    await expect(
+      new LocalDrugCatalogWriter(db).createDrug(
+        scope,
+        input,
+        actor,
+        "corr-no-erp",
+      ),
+    ).rejects.toMatchObject({ code: "ERP_ITEM_WRITER_UNCONFIGURED" });
+    expect(db.tables.drug_catalog_item).toHaveLength(0);
+
+    const writer = new LocalDrugCatalogWriter(
+      db,
+      new InMemoryErpNextItemWriter(),
+    );
+    const drug = await writer.createDrug(scope, input, actor, "corr-create");
+    await expect(
+      writer.setShelfLocation(
+        { tenantId: scope.tenantId, clinicId: "other-clinic" },
+        drug.id,
+        "A-01",
+        undefined,
+        actor,
+        "corr-cross",
+      ),
+    ).rejects.toMatchObject({ code: "DRUG_NOT_FOUND" });
+    expect(db.tables.drug_shelf_location_audit).toHaveLength(0);
+  });
+
+  it("does not activate a local catalog drug when ERP Item confirmation fails", async () => {
+    const db = new FakeDatabase();
+    const writer = new LocalDrugCatalogWriter(db, {
+      ensureItem: async () => {
+        throw new Error("ERP unavailable");
+      },
+    });
+    await expect(
+      writer.createDrug(
+        scope,
+        {
+          name: "待核验药品",
+          baseStockUnit: "盒",
+          erpItemCode: "ERP-PENDING-01",
+          humanConfirmed: true,
+        },
+        actor,
+        "corr-erp-down",
+      ),
+    ).rejects.toThrow("ERP unavailable");
+    expect(db.tables.drug_catalog_item).toHaveLength(0);
+    expect(db.tables.clinical_drug_erp_item_mapping).toHaveLength(0);
   });
 
   it("handles intake drafting, human confirmation, and ERP stock entry posting", async () => {
@@ -330,7 +426,7 @@ describe("LocalDrugCatalogWriter", () => {
       scope,
       {
         draftId: draft.id,
-        idempotencyKey: "idemp-post-001",
+        idempotencyKey: draft.idempotencyKey,
         warehouseCode: "WH-MAIN",
         lines: [
           {
@@ -356,5 +452,73 @@ describe("LocalDrugCatalogWriter", () => {
     // Verify audit
     expect(db.tables.drug_intake_audit).toHaveLength(2);
     expect(db.tables.drug_intake_audit![1]!.action).toBe("INTAKE_POSTED");
+  });
+
+  it("rejects a changed posting key or line before calling ERP", async () => {
+    const db = new FakeDatabase();
+    const erpIntakeWriter = new InMemoryErpNextIntakeWriter();
+    const writer = new LocalDrugCatalogWriter(db, undefined, erpIntakeWriter);
+    const draft = await writer.createDraft(
+      scope,
+      "MANUAL",
+      "WH-MAIN",
+      [
+        {
+          id: "line-1",
+          rowNumber: 1,
+          catalogItemId: null,
+          drugName: "阿莫西林",
+          erpItemCode: "ERP-AMX",
+          batchId: "LOT-1",
+          expiryDate: "2028-10-31",
+          quantity: "20",
+          uom: "盒",
+          unitPrice: "18.5",
+          shelfLocation: null,
+          confidence: 1,
+          matchStatus: "UNRESOLVED",
+          errors: [],
+        },
+      ],
+      actor,
+      "corr-create",
+      "original-key-001",
+    );
+    const post = {
+      draftId: draft.id,
+      idempotencyKey: draft.idempotencyKey,
+      warehouseCode: draft.warehouseCode,
+      humanConfirmed: true as const,
+      lines: [
+        {
+          drugName: "阿莫西林",
+          erpItemCode: "ERP-AMX",
+          batchId: "LOT-1",
+          expiryDate: "2028-10-31",
+          quantity: "20",
+          uom: "盒",
+          unitPrice: "18.5",
+          shelfLocation: null,
+        },
+      ],
+    };
+    await expect(
+      writer.postDraft(
+        scope,
+        { ...post, idempotencyKey: "new-key-002" },
+        actor,
+        "corr-key",
+      ),
+    ).rejects.toMatchObject({ code: "INTAKE_DRAFT_MISMATCH" });
+    await expect(
+      writer.postDraft(
+        scope,
+        { ...post, lines: [{ ...post.lines[0]!, quantity: "200" }] },
+        actor,
+        "corr-line",
+      ),
+    ).rejects.toMatchObject({ code: "INTAKE_DRAFT_MISMATCH" });
+    expect(db.tables.drug_intake_draft![0]!.status).toBe("DRAFT");
+    expect(db.tables.drug_intake_audit).toHaveLength(1);
   });
 });

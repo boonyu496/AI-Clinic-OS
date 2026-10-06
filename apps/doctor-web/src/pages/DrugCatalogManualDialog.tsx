@@ -21,10 +21,10 @@ export function DrugCatalogManualDialog({
   const [specification, setSpecification] = useState("");
   const [dosageForm, setDosageForm] = useState("");
   const [category, setCategory] = useState("");
-  const [baseStockUnit, setBaseStockUnit] = useState("盒");
+  const [baseStockUnit, setBaseStockUnit] = useState("");
   const [shelfLocation, setShelfLocation] = useState("");
   const [erpItemCode, setErpItemCode] = useState("");
-  const [dispensingUnit, setDispensingUnit] = useState("tablet");
+  const [dispensingUnit, setDispensingUnit] = useState("");
   const [humanConfirmed, setHumanConfirmed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string>();
@@ -47,6 +47,10 @@ export function DrugCatalogManualDialog({
       setError("基础库存单位为必填项");
       return;
     }
+    if (!erpItemCode.trim()) {
+      setError("请从 ERP 核对并填写准确商品编码");
+      return;
+    }
     if (!humanConfirmed) {
       setError("请勾选人工核实确认声明");
       return;
@@ -64,7 +68,7 @@ export function DrugCatalogManualDialog({
         category: category.trim() || undefined,
         baseStockUnit: baseStockUnit.trim(),
         shelfLocation: shelfLocation.trim() || null,
-        erpItemCode: erpItemCode.trim() || undefined,
+        erpItemCode: erpItemCode.trim(),
         dispensingUnit: dispensingUnit.trim() || undefined,
         humanConfirmed: true,
       });
@@ -86,7 +90,10 @@ export function DrugCatalogManualDialog({
       role="dialog"
       tabIndex={-1}
     >
-      <section className="dialog-card drug-manual-dialog" style={{ maxWidth: 640 }}>
+      <section
+        className="dialog-card drug-manual-dialog"
+        style={{ maxWidth: 640 }}
+      >
         <header className="dialog-header">
           <div>
             <p className="eyebrow">药品主数据建档</p>
@@ -98,18 +105,29 @@ export function DrugCatalogManualDialog({
         </header>
 
         <p className="field-hint" style={{ marginBottom: "1rem" }}>
-          手动录入将直接建立诊所药品主数据记录，并在 ERPNext 同步建立对应 Item 与关联映射。所有字段须经人工核验。
+          手动录入将直接建立诊所药品主数据记录，并在 ERPNext 同步建立对应 Item
+          与关联映射。所有字段须经人工核验。
         </p>
 
         {error && (
-          <div className="drug-catalog-error" role="alert" style={{ marginBottom: "1rem" }}>
+          <div
+            className="drug-catalog-error"
+            role="alert"
+            style={{ marginBottom: "1rem" }}
+          >
             <strong>保存失败</strong>
             <span>{error}</span>
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="drug-intake-form">
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem" }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: "0.75rem",
+            }}
+          >
             <label>
               <strong>药品名称 *</strong>
               <input
@@ -131,7 +149,14 @@ export function DrugCatalogManualDialog({
             </label>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem", marginTop: "0.75rem" }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: "0.75rem",
+              marginTop: "0.75rem",
+            }}
+          >
             <label>
               <span>规格</span>
               <input
@@ -152,7 +177,14 @@ export function DrugCatalogManualDialog({
             </label>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem", marginTop: "0.75rem" }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: "0.75rem",
+              marginTop: "0.75rem",
+            }}
+          >
             <label>
               <span>生产厂商 / 品牌</span>
               <input
@@ -173,7 +205,14 @@ export function DrugCatalogManualDialog({
             </label>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "0.75rem", marginTop: "0.75rem" }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr 1fr",
+              gap: "0.75rem",
+              marginTop: "0.75rem",
+            }}
+          >
             <label>
               <strong>基础库存单位 *</strong>
               <input
@@ -201,7 +240,13 @@ export function DrugCatalogManualDialog({
                 placeholder="例如：A柜-2层-03格"
                 disabled={submitting}
               />
-              <small style={{ color: "var(--clinic-color-text-secondary, #64748b)", display: "block", marginTop: "0.25rem" }}>
+              <small
+                style={{
+                  color: "var(--clinic-color-text-secondary, #64748b)",
+                  display: "block",
+                  marginTop: "0.25rem",
+                }}
+              >
                 仅用于日常找药；未填显示“未登记”，不影响账面库存。
               </small>
             </label>
@@ -209,21 +254,43 @@ export function DrugCatalogManualDialog({
 
           <div style={{ marginTop: "0.75rem" }}>
             <label>
-              <span>ERP 商品编码（选填）</span>
+              <strong>ERP 商品编码 *</strong>
               <input
+                required
                 value={erpItemCode}
                 onChange={(e) => setErpItemCode(e.target.value)}
-                placeholder="留空则由系统自动生成标准编码"
+                placeholder="从 ERP 核对后填写"
                 disabled={submitting}
               />
-              <small style={{ color: "var(--clinic-color-text-secondary, #64748b)", display: "block", marginTop: "0.25rem" }}>
-                ERPNext/Marley 事实源编码。未填写时后台将按规则分配唯一编号。
+              <small
+                style={{
+                  color: "var(--clinic-color-text-secondary, #64748b)",
+                  display: "block",
+                  marginTop: "0.25rem",
+                }}
+              >
+                ERPNext/Marley 事实源编码；系统不会根据药名自动推断。
               </small>
             </label>
           </div>
 
-          <div style={{ marginTop: "1.25rem", padding: "0.75rem", background: "var(--clinic-color-surface-subtle, #f8fafc)", borderRadius: 6, border: "1px solid var(--clinic-color-border, #e2e8f0)" }}>
-            <label style={{ display: "flex", alignItems: "flex-start", gap: "0.5rem", cursor: "pointer" }}>
+          <div
+            style={{
+              marginTop: "1.25rem",
+              padding: "0.75rem",
+              background: "var(--clinic-color-surface-subtle, #f8fafc)",
+              borderRadius: 6,
+              border: "1px solid var(--clinic-color-border, #e2e8f0)",
+            }}
+          >
+            <label
+              style={{
+                display: "flex",
+                alignItems: "flex-start",
+                gap: "0.5rem",
+                cursor: "pointer",
+              }}
+            >
               <input
                 type="checkbox"
                 checked={humanConfirmed}
@@ -232,12 +299,20 @@ export function DrugCatalogManualDialog({
                 style={{ marginTop: "0.25rem" }}
               />
               <span style={{ fontSize: "0.875rem", lineHeight: 1.4 }}>
-                <strong>本人已核实药品资料准确无误</strong>。确认按上述名称、规格及单位在 ERP 与主数据目录建立正式主数据。
+                <strong>本人已核实药品资料准确无误</strong>
+                。确认按上述名称、规格及单位在 ERP 与主数据目录建立正式主数据。
               </span>
             </label>
           </div>
 
-          <div style={{ display: "flex", justifyContent: "flex-end", gap: "0.75rem", marginTop: "1.25rem" }}>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "flex-end",
+              gap: "0.75rem",
+              marginTop: "1.25rem",
+            }}
+          >
             <Button onClick={onClose} disabled={submitting} variant="secondary">
               取消
             </Button>

@@ -23,6 +23,7 @@ import type { DrugCatalogReader } from "../ports/drug-catalog-reader.js";
 import type { ClinicalDrugErpMappingRepository } from "../ports/clinical-drug-erp-mapping-repository.js";
 import {
   createDrugManualSchema,
+  intakeDraftLineSchema,
   parseDrugCatalogOcrText,
   parseDrugCatalogSpreadsheet,
   parseIntakeOcrText,
@@ -407,7 +408,10 @@ export function registerClinicAdminRoutes(
     const drug = await writer.createDrug(
       context,
       body,
-      { id: principal.id, role: principal.roleAssignments[0]?.role ?? "CLINIC_ADMIN" },
+      {
+        id: principal.id,
+        role: principal.roleAssignments[0]?.role ?? "CLINIC_ADMIN",
+      },
       request.id,
     );
     return { data: { drug }, correlationId: request.id };
@@ -456,10 +460,24 @@ export function registerClinicAdminRoutes(
       humanConfirmed: z.literal(true),
     });
     const body = schema.parse(request.body);
+    for (const row of body.rows) {
+      createDrugManualSchema.parse({
+        name: row.name,
+        genericName: row.genericName,
+        specification: row.specification,
+        dosageForm: row.dosageForm,
+        baseStockUnit: row.baseStockUnit,
+        erpItemCode: row.erpItemCode,
+        humanConfirmed: true,
+      });
+    }
     const result = await writer.batchCreateDrugs(
       context,
       body.rows as DrugCatalogImportDraftRow[],
-      { id: principal.id, role: principal.roleAssignments[0]?.role ?? "CLINIC_ADMIN" },
+      {
+        id: principal.id,
+        role: principal.roleAssignments[0]?.role ?? "CLINIC_ADMIN",
+      },
       request.id,
     );
     return { data: result, correlationId: request.id };
@@ -486,7 +504,10 @@ export function registerClinicAdminRoutes(
       drugId,
       body.shelfLocation,
       body.notes,
-      { id: principal.id, role: principal.roleAssignments[0]?.role ?? "CLINIC_ADMIN" },
+      {
+        id: principal.id,
+        role: principal.roleAssignments[0]?.role ?? "CLINIC_ADMIN",
+      },
       request.id,
     );
     return { data: { record }, correlationId: request.id };
@@ -539,7 +560,7 @@ export function registerClinicAdminRoutes(
       draftType: z.enum(["MANUAL", "SPREADSHEET", "OCR_IMAGE"]),
       warehouseCode: z.string().min(1, "仓库编码不能为空"),
       supplierName: z.string().optional(),
-      lines: z.array(z.any()).min(1, "至少包含一行进货条目"),
+      lines: z.array(intakeDraftLineSchema).min(1, "至少包含一行进货条目"),
       idempotencyKey: z.string().optional(),
     });
     const body = schema.parse(request.body);
@@ -548,7 +569,10 @@ export function registerClinicAdminRoutes(
       body.draftType,
       body.warehouseCode,
       body.lines as IntakeDraftLine[],
-      { id: principal.id, role: principal.roleAssignments[0]?.role ?? "CLINIC_ADMIN" },
+      {
+        id: principal.id,
+        role: principal.roleAssignments[0]?.role ?? "CLINIC_ADMIN",
+      },
       request.id,
       body.idempotencyKey,
       body.supplierName,
@@ -611,7 +635,10 @@ export function registerClinicAdminRoutes(
     const receipt = await store.postDraft(
       context,
       body,
-      { id: principal.id, role: principal.roleAssignments[0]?.role ?? "CLINIC_ADMIN" },
+      {
+        id: principal.id,
+        role: principal.roleAssignments[0]?.role ?? "CLINIC_ADMIN",
+      },
       request.id,
     );
     return { data: { receipt }, correlationId: request.id };

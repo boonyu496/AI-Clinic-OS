@@ -9,8 +9,8 @@
 
 ## 当前未关闭 WorkItem
 
-| ACI-0309 | IMPLEMENTED_CANDIDATE | R8 全链复核矩阵、生产发布准备清单与旧版安全清理策略已就绪，委托独立 AI 复核；GO_LIVE_WITHHELD 严格有效。 |
-| ACI-0308 | IMPLEMENTED_CANDIDATE | R3~R7 药品主数据建档、进货入库过账与物理货位日常维护实施候选；全量测试套件 PASS；等待独立复核；GO_LIVE_WITHHELD。 |
+| ACI-0309 | IMPLEMENTED_CANDIDATE | R8 报告为实施者发布准备草案；其依赖的 ACI-0308 原候选复核 FAIL，暂不得发布；GO_LIVE_WITHHELD。 |
+| ACI-0308 | AWAITING_VALIDATION | 原候选 37154210 独立复核 FAIL / REQUEST_CHANGES，见 VR-030801；返修分支仅完成部分失败关闭，待新 exact SHA 非实施者复核；GO_LIVE_WITHHELD。 |
 | ACI-0307 | IMPLEMENTED_CANDIDATE | R2 医生端 320px 响应式与看板接诊目标恢复实施候选；等待独立复核；GO_LIVE_WITHHELD。 |
 | ACI-0306 | IMPLEMENTED_CANDIDATE | R1 患者身份与诊断签署误导修复实施候选；等待独立复核；GO_LIVE_WITHHELD。 |
 | ACI-0305 | ACCEPTED | VR-030504 独立复核 PASS；AP-030501 项目所有者最终验收；老医生实操走查交互断层治理、向导抽屉解耦、发药动线重构、安全事实防竞态重评与废弃代码彻底清理完成验收；未生产发布，生产保持 GO_LIVE_WITHHELD。 |

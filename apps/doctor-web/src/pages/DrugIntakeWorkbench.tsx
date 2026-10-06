@@ -6,10 +6,8 @@ import {
   createIntakeDraft,
   parseIntakeDraft,
   postIntakeDraft,
-  searchDrugs,
   type IntakeDraft,
   type IntakeDraftLine,
-  type DrugCatalogItem,
   type IntakePostingReceipt,
 } from "../api/clinic-api";
 import { errorMessage, formatDateTime } from "../workspace/ui-helpers";
@@ -74,7 +72,7 @@ export function DrugIntakeWorkbench() {
     try {
       const receipt = await postIntakeDraft({
         draftId: selectedDraft.id,
-        idempotencyKey: `intake-post-${selectedDraft.id}-${Date.now()}`,
+        idempotencyKey: selectedDraft.idempotencyKey,
         warehouseCode: selectedDraft.warehouseCode,
         lines: selectedDraft.lines.map((l) => ({
           drugName: l.drugName,
@@ -83,7 +81,7 @@ export function DrugIntakeWorkbench() {
           expiryDate: l.expiryDate,
           quantity: l.quantity,
           uom: l.uom,
-          unitPrice: l.unitPrice || undefined,
+          unitPrice: l.unitPrice,
           shelfLocation: l.shelfLocation || null,
         })),
         humanConfirmed: true,
@@ -107,7 +105,10 @@ export function DrugIntakeWorkbench() {
   }
 
   return (
-    <section aria-labelledby="purchasing-workbench-title" className="drug-intake-workbench">
+    <section
+      aria-labelledby="purchasing-workbench-title"
+      className="drug-intake-workbench"
+    >
       <header style={{ marginBottom: "1rem" }}>
         <div
           style={{
@@ -120,35 +121,63 @@ export function DrugIntakeWorkbench() {
             marginBottom: "1rem",
           }}
         >
-          <strong>事实源与审计规则</strong>：采购入库为 ERP 账面库存的合法进货入库凭证。所有条目必须经人工确认后过账为 ERP Material Receipt / Stock Entry (docstatus=1)。过账后库存增加真实生效，全过程留存审计日志。
+          <strong>事实源与审计规则</strong>：采购入库为 ERP
+          账面库存的合法进货入库凭证。所有条目必须经人工确认后过账为 ERP
+          Material Receipt / Stock Entry
+          (docstatus=1)。过账后库存增加真实生效，全过程留存审计日志。
         </div>
 
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <h3 id="purchasing-workbench-title" style={{ margin: 0 }}>采购进货入库工作台</h3>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
+          <h3 id="purchasing-workbench-title" style={{ margin: 0 }}>
+            采购进货入库工作台
+          </h3>
           <div style={{ display: "flex", gap: "0.5rem" }}>
             <Button variant="secondary" onClick={() => setManualOpen(true)}>
               手动录入进货单
             </Button>
             <Button variant="primary" onClick={() => setOcrOpen(true)}>
-              识别进货单 (表格 / 随货单拍照)
+              解析进货草稿 (CSV / 已识别文本)
             </Button>
           </div>
         </div>
       </header>
 
       {error && (
-        <div className="drug-catalog-error" role="alert" style={{ marginBottom: "1rem" }}>
+        <div
+          className="drug-catalog-error"
+          role="alert"
+          style={{ marginBottom: "1rem" }}
+        >
           <strong>加载进货单列表失败</strong>
           <span>{error}</span>
         </div>
       )}
 
-      <div style={{ display: "grid", gridTemplateColumns: "360px 1fr", gap: "1rem", alignItems: "start" }}>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "360px 1fr",
+          gap: "1rem",
+          alignItems: "start",
+        }}
+      >
         {/* Left: Draft & Receipt List */}
         <Card title="进货单与草稿记录">
           {loading && <div style={{ padding: "1rem" }}>正在加载进货记录…</div>}
           {!loading && drafts.length === 0 && (
-            <div style={{ padding: "2rem 1rem", textAlign: "center", color: "#64748b" }}>
+            <div
+              style={{
+                padding: "2rem 1rem",
+                textAlign: "center",
+                color: "#64748b",
+              }}
+            >
               暂无进货草稿或过账单据。点击上方按钮新建进货单。
             </div>
           )}
@@ -161,15 +190,35 @@ export function DrugIntakeWorkbench() {
                   padding: "0.75rem",
                   borderBottom: "1px solid var(--clinic-color-border, #e2e8f0)",
                   cursor: "pointer",
-                  background: selectedDraft?.id === d.id ? "var(--clinic-color-surface-subtle, #f1f5f9)" : undefined,
+                  background:
+                    selectedDraft?.id === d.id
+                      ? "var(--clinic-color-surface-subtle, #f1f5f9)"
+                      : undefined,
                 }}
               >
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.25rem" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    marginBottom: "0.25rem",
+                  }}
+                >
                   <strong style={{ fontSize: "0.875rem" }}>
-                    {d.draftType === "MANUAL" ? "手动录入" : d.draftType === "SPREADSHEET" ? "表格导入" : "随货单拍照OCR"}
+                    {d.draftType === "MANUAL"
+                      ? "手动录入"
+                      : d.draftType === "SPREADSHEET"
+                        ? "CSV 文本"
+                        : "已识别文本"}
                   </strong>
-                  <StatusBadge tone={d.status === "POSTED" ? "success" : "warning"}>
-                    {d.status === "POSTED" ? "已过账(ERP)" : d.status === "DRAFT" ? "待复核草稿" : d.status}
+                  <StatusBadge
+                    tone={d.status === "POSTED" ? "success" : "warning"}
+                  >
+                    {d.status === "POSTED"
+                      ? "已过账(ERP)"
+                      : d.status === "DRAFT"
+                        ? "待复核草稿"
+                        : d.status}
                   </StatusBadge>
                 </div>
                 <div style={{ fontSize: "0.75rem", color: "#64748b" }}>
@@ -181,11 +230,23 @@ export function DrugIntakeWorkbench() {
                   </div>
                 )}
                 {d.erpStockEntryId && (
-                  <div style={{ fontSize: "0.75rem", color: "#16a34a", fontWeight: 600 }}>
+                  <div
+                    style={{
+                      fontSize: "0.75rem",
+                      color: "#16a34a",
+                      fontWeight: 600,
+                    }}
+                  >
                     ERP凭证：{d.erpStockEntryId}
                   </div>
                 )}
-                <div style={{ fontSize: "0.75rem", color: "#94a3b8", marginTop: "0.25rem" }}>
+                <div
+                  style={{
+                    fontSize: "0.75rem",
+                    color: "#94a3b8",
+                    marginTop: "0.25rem",
+                  }}
+                >
                   {formatDateTime(d.createdAt)}
                 </div>
               </li>
@@ -194,10 +255,24 @@ export function DrugIntakeWorkbench() {
         </Card>
 
         {/* Right: Selected Draft Detail & Posting */}
-        <Card title={selectedDraft ? `进货单详情 (${selectedDraft.status === "POSTED" ? "已过账" : "草稿待复核"})` : "选择进货单"}>
-          {detailLoading && <div style={{ padding: "1rem" }}>正在加载进货单明细…</div>}
+        <Card
+          title={
+            selectedDraft
+              ? `进货单详情 (${selectedDraft.status === "POSTED" ? "已过账" : "草稿待复核"})`
+              : "选择进货单"
+          }
+        >
+          {detailLoading && (
+            <div style={{ padding: "1rem" }}>正在加载进货单明细…</div>
+          )}
           {!selectedDraft && !detailLoading && (
-            <div style={{ padding: "3rem 1rem", textAlign: "center", color: "#64748b" }}>
+            <div
+              style={{
+                padding: "3rem 1rem",
+                textAlign: "center",
+                color: "#64748b",
+              }}
+            >
               请在左侧选择一份进货草稿或过账单据以查看明细及执行过账操作。
             </div>
           )}
@@ -214,18 +289,33 @@ export function DrugIntakeWorkbench() {
                     marginBottom: "1rem",
                   }}
                 >
-                  <strong>过账成功！</strong> ERP Stock Entry 凭证号：<code>{postingSuccess.erpStockEntryId}</code>，入库时间：{formatDateTime(postingSuccess.postedAt)}。已生成 docstatus=1 正式账面库存。
+                  <strong>过账成功！</strong> ERP Stock Entry 凭证号：
+                  <code>{postingSuccess.erpStockEntryId}</code>，入库时间：
+                  {formatDateTime(postingSuccess.postedAt)}。已生成 docstatus=1
+                  正式账面库存。
                 </div>
               )}
 
               {postError && (
-                <div className="drug-catalog-error" role="alert" style={{ marginBottom: "1rem" }}>
+                <div
+                  className="drug-catalog-error"
+                  role="alert"
+                  style={{ marginBottom: "1rem" }}
+                >
                   <strong>过账失败</strong>
                   <span>{postError}</span>
                 </div>
               )}
 
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "0.75rem", marginBottom: "1rem", fontSize: "0.875rem" }}>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "1fr 1fr 1fr",
+                  gap: "0.75rem",
+                  marginBottom: "1rem",
+                  fontSize: "0.875rem",
+                }}
+              >
                 <div>
                   <span style={{ color: "#64748b" }}>入库仓库：</span>
                   <strong>{selectedDraft.warehouseCode}</strong>
@@ -236,22 +326,51 @@ export function DrugIntakeWorkbench() {
                 </div>
                 <div>
                   <span style={{ color: "#64748b" }}>凭证状态：</span>
-                  <StatusBadge tone={selectedDraft.status === "POSTED" ? "success" : "warning"}>
-                    {selectedDraft.status === "POSTED" ? "ERP 已过账 (docstatus=1)" : "待人工审核过账"}
+                  <StatusBadge
+                    tone={
+                      selectedDraft.status === "POSTED" ? "success" : "warning"
+                    }
+                  >
+                    {selectedDraft.status === "POSTED"
+                      ? "ERP 已过账 (docstatus=1)"
+                      : "待人工审核过账"}
                   </StatusBadge>
                 </div>
                 {selectedDraft.erpStockEntryId && (
                   <div style={{ gridColumn: "1 / -1", marginTop: "0.25rem" }}>
                     <span style={{ color: "#64748b" }}>ERP 凭证编号：</span>
-                    <strong style={{ color: "#16a34a" }}>{selectedDraft.erpStockEntryId}</strong>
+                    <strong style={{ color: "#16a34a" }}>
+                      {selectedDraft.erpStockEntryId}
+                    </strong>
                   </div>
                 )}
               </div>
 
-              <div style={{ overflowX: "auto", marginBottom: "1.25rem", border: "1px solid var(--clinic-color-border, #e2e8f0)", borderRadius: 6 }}>
-                <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.875rem" }}>
+              <div
+                style={{
+                  overflowX: "auto",
+                  marginBottom: "1.25rem",
+                  border: "1px solid var(--clinic-color-border, #e2e8f0)",
+                  borderRadius: 6,
+                }}
+              >
+                <table
+                  style={{
+                    width: "100%",
+                    borderCollapse: "collapse",
+                    fontSize: "0.875rem",
+                  }}
+                >
                   <thead>
-                    <tr style={{ background: "var(--clinic-color-surface-subtle, #f8fafc)", borderBottom: "1px solid var(--clinic-color-border, #e2e8f0)", textAlign: "left" }}>
+                    <tr
+                      style={{
+                        background:
+                          "var(--clinic-color-surface-subtle, #f8fafc)",
+                        borderBottom:
+                          "1px solid var(--clinic-color-border, #e2e8f0)",
+                        textAlign: "left",
+                      }}
+                    >
                       <th style={{ padding: "0.5rem" }}>#</th>
                       <th style={{ padding: "0.5rem" }}>药品名称</th>
                       <th style={{ padding: "0.5rem" }}>ERP编码</th>
@@ -265,7 +384,13 @@ export function DrugIntakeWorkbench() {
                   </thead>
                   <tbody>
                     {selectedDraft.lines.map((line, idx) => (
-                      <tr key={line.id || idx} style={{ borderBottom: "1px solid var(--clinic-color-border, #e2e8f0)" }}>
+                      <tr
+                        key={line.id || idx}
+                        style={{
+                          borderBottom:
+                            "1px solid var(--clinic-color-border, #e2e8f0)",
+                        }}
+                      >
                         <td style={{ padding: "0.5rem" }}>{idx + 1}</td>
                         <td style={{ padding: "0.5rem" }}>
                           <strong>{line.drugName}</strong>
@@ -274,19 +399,35 @@ export function DrugIntakeWorkbench() {
                           <code>{line.erpItemCode}</code>
                         </td>
                         <td style={{ padding: "0.5rem" }}>
-                          <span style={{ fontFamily: "monospace", fontWeight: 600 }}>{line.batchId}</span>
+                          <span
+                            style={{ fontFamily: "monospace", fontWeight: 600 }}
+                          >
+                            {line.batchId}
+                          </span>
                         </td>
                         <td style={{ padding: "0.5rem" }}>{line.expiryDate}</td>
                         <td style={{ padding: "0.5rem" }}>
                           <strong>{line.quantity}</strong> {line.uom}
                         </td>
-                        <td style={{ padding: "0.5rem" }}>{line.unitPrice ? `￥${line.unitPrice}` : "-"}</td>
                         <td style={{ padding: "0.5rem" }}>
-                          {line.shelfLocation || <span style={{ color: "#94a3b8" }}>未登记</span>}
+                          {line.unitPrice ? `￥${line.unitPrice}` : "-"}
                         </td>
                         <td style={{ padding: "0.5rem" }}>
-                          <StatusBadge tone={line.matchStatus === "MATCHED" ? "success" : "warning"}>
-                            {line.matchStatus === "MATCHED" ? "已匹配" : "需核实"}
+                          {line.shelfLocation || (
+                            <span style={{ color: "#94a3b8" }}>未登记</span>
+                          )}
+                        </td>
+                        <td style={{ padding: "0.5rem" }}>
+                          <StatusBadge
+                            tone={
+                              line.matchStatus === "MATCHED"
+                                ? "success"
+                                : "warning"
+                            }
+                          >
+                            {line.matchStatus === "MATCHED"
+                              ? "已匹配"
+                              : "需核实"}
                           </StatusBadge>
                         </td>
                       </tr>
@@ -296,8 +437,23 @@ export function DrugIntakeWorkbench() {
               </div>
 
               {selectedDraft.status === "DRAFT" ? (
-                <div style={{ background: "var(--clinic-color-surface-subtle, #f8fafc)", padding: "1rem", borderRadius: 6, border: "1px solid var(--clinic-color-border, #e2e8f0)" }}>
-                  <label style={{ display: "flex", alignItems: "flex-start", gap: "0.5rem", cursor: "pointer", marginBottom: "1rem" }}>
+                <div
+                  style={{
+                    background: "var(--clinic-color-surface-subtle, #f8fafc)",
+                    padding: "1rem",
+                    borderRadius: 6,
+                    border: "1px solid var(--clinic-color-border, #e2e8f0)",
+                  }}
+                >
+                  <label
+                    style={{
+                      display: "flex",
+                      alignItems: "flex-start",
+                      gap: "0.5rem",
+                      cursor: "pointer",
+                      marginBottom: "1rem",
+                    }}
+                  >
                     <input
                       type="checkbox"
                       checked={humanConfirmed}
@@ -305,7 +461,11 @@ export function DrugIntakeWorkbench() {
                       style={{ marginTop: "0.25rem" }}
                     />
                     <span style={{ fontSize: "0.875rem", lineHeight: 1.4 }}>
-                      <strong>本人已人工逐行核实上述药品实物批号、效期、数量及规格</strong>。确认正式过账至 ERP 仓库并增加账面库存。该操作不可撤销并将全程记录审计凭证。
+                      <strong>
+                        本人已人工逐行核实上述药品实物批号、效期、数量及规格
+                      </strong>
+                      。确认正式过账至 ERP
+                      仓库并增加账面库存。该操作不可撤销并将全程记录审计凭证。
                     </span>
                   </label>
 
@@ -320,8 +480,15 @@ export function DrugIntakeWorkbench() {
                   </div>
                 </div>
               ) : (
-                <div style={{ fontSize: "0.875rem", color: "#166534", padding: "0.5rem 0" }}>
-                  ✓ 本单已于 {formatDateTime(selectedDraft.updatedAt)} 完成 ERP 账面过账，不可重复提交。
+                <div
+                  style={{
+                    fontSize: "0.875rem",
+                    color: "#166534",
+                    padding: "0.5rem 0",
+                  }}
+                >
+                  ✓ 本单已于 {formatDateTime(selectedDraft.updatedAt)} 完成 ERP
+                  账面过账，不可重复提交。
                 </div>
               )}
             </div>
@@ -363,7 +530,11 @@ interface ManualIntakeDialogProps {
   onCreated: (draft: IntakeDraft) => void;
 }
 
-function ManualIntakeDialog({ open, onClose, onCreated }: ManualIntakeDialogProps) {
+function ManualIntakeDialog({
+  open,
+  onClose,
+  onCreated,
+}: ManualIntakeDialogProps) {
   const [warehouseCode, setWarehouseCode] = useState("Stores - TC");
   const [supplierName, setSupplierName] = useState("");
   const [lines, setLines] = useState<
@@ -383,8 +554,8 @@ function ManualIntakeDialog({ open, onClose, onCreated }: ManualIntakeDialogProp
       erpItemCode: "",
       batchId: "",
       expiryDate: "",
-      quantity: "1",
-      uom: "盒",
+      quantity: "",
+      uom: "",
       unitPrice: "",
       shelfLocation: "",
     },
@@ -411,8 +582,8 @@ function ManualIntakeDialog({ open, onClose, onCreated }: ManualIntakeDialogProp
         erpItemCode: "",
         batchId: "",
         expiryDate: "",
-        quantity: "1",
-        uom: "盒",
+        quantity: "",
+        uom: "",
         unitPrice: "",
         shelfLocation: "",
       },
@@ -433,6 +604,10 @@ function ManualIntakeDialog({ open, onClose, onCreated }: ManualIntakeDialogProp
         setError(`第 ${i + 1} 行：药品名称为必填`);
         return;
       }
+      if (!l.erpItemCode.trim()) {
+        setError(`第 ${i + 1} 行：请从 ERP 核对并填写准确商品编码`);
+        return;
+      }
       if (!l.batchId.trim()) {
         setError(`第 ${i + 1} 行：进货批号为必填`);
         return;
@@ -443,6 +618,10 @@ function ManualIntakeDialog({ open, onClose, onCreated }: ManualIntakeDialogProp
       }
       if (!l.quantity.trim() || Number(l.quantity) <= 0) {
         setError(`第 ${i + 1} 行：数量必须大于 0`);
+        return;
+      }
+      if (!l.uom.trim() || !l.unitPrice.trim()) {
+        setError(`第 ${i + 1} 行：采购单位和单价须人工确认`);
         return;
       }
     }
@@ -459,15 +638,15 @@ function ManualIntakeDialog({ open, onClose, onCreated }: ManualIntakeDialogProp
           rowNumber: idx + 1,
           catalogItemId: null,
           drugName: l.drugName.trim(),
-          erpItemCode: l.erpItemCode.trim() || `ITEM-${l.drugName.trim()}`,
+          erpItemCode: l.erpItemCode.trim(),
           batchId: l.batchId.trim(),
           expiryDate: l.expiryDate.trim(),
           quantity: l.quantity.trim(),
-          uom: l.uom.trim() || "盒",
+          uom: l.uom.trim(),
           unitPrice: l.unitPrice.trim(),
           shelfLocation: l.shelfLocation.trim() || null,
           confidence: 1.0,
-          matchStatus: "MATCHED",
+          matchStatus: "UNRESOLVED",
           errors: [],
         })),
       });
@@ -500,14 +679,25 @@ function ManualIntakeDialog({ open, onClose, onCreated }: ManualIntakeDialogProp
         </header>
 
         {error && (
-          <div className="drug-catalog-error" role="alert" style={{ marginBottom: "1rem" }}>
+          <div
+            className="drug-catalog-error"
+            role="alert"
+            style={{ marginBottom: "1rem" }}
+          >
             <strong>录入检查未通过</strong>
             <span>{error}</span>
           </div>
         )}
 
         <form onSubmit={handleSubmit}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem", marginBottom: "1rem" }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: "1rem",
+              marginBottom: "1rem",
+            }}
+          >
             <label>
               <strong>目标入库仓库 *</strong>
               <input
@@ -529,10 +719,31 @@ function ManualIntakeDialog({ open, onClose, onCreated }: ManualIntakeDialogProp
             </label>
           </div>
 
-          <div style={{ maxHeight: 320, overflowY: "auto", border: "1px solid var(--clinic-color-border, #e2e8f0)", borderRadius: 6, marginBottom: "1rem" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.8125rem" }}>
+          <div
+            style={{
+              maxHeight: 320,
+              overflowY: "auto",
+              border: "1px solid var(--clinic-color-border, #e2e8f0)",
+              borderRadius: 6,
+              marginBottom: "1rem",
+            }}
+          >
+            <table
+              style={{
+                width: "100%",
+                borderCollapse: "collapse",
+                fontSize: "0.8125rem",
+              }}
+            >
               <thead>
-                <tr style={{ background: "var(--clinic-color-surface-subtle, #f8fafc)", borderBottom: "1px solid var(--clinic-color-border, #e2e8f0)", textAlign: "left" }}>
+                <tr
+                  style={{
+                    background: "var(--clinic-color-surface-subtle, #f8fafc)",
+                    borderBottom:
+                      "1px solid var(--clinic-color-border, #e2e8f0)",
+                    textAlign: "left",
+                  }}
+                >
                   <th style={{ padding: "0.5rem" }}>#</th>
                   <th style={{ padding: "0.5rem" }}>药品名称 *</th>
                   <th style={{ padding: "0.5rem" }}>ERP编码</th>
@@ -547,14 +758,22 @@ function ManualIntakeDialog({ open, onClose, onCreated }: ManualIntakeDialogProp
               </thead>
               <tbody>
                 {lines.map((l, idx) => (
-                  <tr key={idx} style={{ borderBottom: "1px solid var(--clinic-color-border, #e2e8f0)" }}>
+                  <tr
+                    key={idx}
+                    style={{
+                      borderBottom:
+                        "1px solid var(--clinic-color-border, #e2e8f0)",
+                    }}
+                  >
                     <td style={{ padding: "0.5rem" }}>{idx + 1}</td>
                     <td style={{ padding: "0.25rem" }}>
                       <input
                         required
                         style={{ width: "110px" }}
                         value={l.drugName}
-                        onChange={(e) => updateLine(idx, "drugName", e.target.value)}
+                        onChange={(e) =>
+                          updateLine(idx, "drugName", e.target.value)
+                        }
                         placeholder="药名"
                       />
                     </td>
@@ -562,8 +781,10 @@ function ManualIntakeDialog({ open, onClose, onCreated }: ManualIntakeDialogProp
                       <input
                         style={{ width: "90px" }}
                         value={l.erpItemCode}
-                        onChange={(e) => updateLine(idx, "erpItemCode", e.target.value)}
-                        placeholder="可留空自动"
+                        onChange={(e) =>
+                          updateLine(idx, "erpItemCode", e.target.value)
+                        }
+                        placeholder="必须人工核对"
                       />
                     </td>
                     <td style={{ padding: "0.25rem" }}>
@@ -571,7 +792,9 @@ function ManualIntakeDialog({ open, onClose, onCreated }: ManualIntakeDialogProp
                         required
                         style={{ width: "90px" }}
                         value={l.batchId}
-                        onChange={(e) => updateLine(idx, "batchId", e.target.value)}
+                        onChange={(e) =>
+                          updateLine(idx, "batchId", e.target.value)
+                        }
                         placeholder="批号"
                       />
                     </td>
@@ -580,7 +803,9 @@ function ManualIntakeDialog({ open, onClose, onCreated }: ManualIntakeDialogProp
                         required
                         style={{ width: "100px" }}
                         value={l.expiryDate}
-                        onChange={(e) => updateLine(idx, "expiryDate", e.target.value)}
+                        onChange={(e) =>
+                          updateLine(idx, "expiryDate", e.target.value)
+                        }
                         placeholder="2027-12-31"
                       />
                     </td>
@@ -592,7 +817,9 @@ function ManualIntakeDialog({ open, onClose, onCreated }: ManualIntakeDialogProp
                         step="any"
                         style={{ width: "60px" }}
                         value={l.quantity}
-                        onChange={(e) => updateLine(idx, "quantity", e.target.value)}
+                        onChange={(e) =>
+                          updateLine(idx, "quantity", e.target.value)
+                        }
                       />
                     </td>
                     <td style={{ padding: "0.25rem" }}>
@@ -606,7 +833,9 @@ function ManualIntakeDialog({ open, onClose, onCreated }: ManualIntakeDialogProp
                       <input
                         style={{ width: "55px" }}
                         value={l.unitPrice}
-                        onChange={(e) => updateLine(idx, "unitPrice", e.target.value)}
+                        onChange={(e) =>
+                          updateLine(idx, "unitPrice", e.target.value)
+                        }
                         placeholder="元"
                       />
                     </td>
@@ -614,7 +843,9 @@ function ManualIntakeDialog({ open, onClose, onCreated }: ManualIntakeDialogProp
                       <input
                         style={{ width: "80px" }}
                         value={l.shelfLocation}
-                        onChange={(e) => updateLine(idx, "shelfLocation", e.target.value)}
+                        onChange={(e) =>
+                          updateLine(idx, "shelfLocation", e.target.value)
+                        }
                         placeholder="A柜-1层"
                       />
                     </td>
@@ -623,7 +854,12 @@ function ManualIntakeDialog({ open, onClose, onCreated }: ManualIntakeDialogProp
                         <button
                           type="button"
                           onClick={() => removeLine(idx)}
-                          style={{ color: "#ef4444", background: "none", border: "none", cursor: "pointer" }}
+                          style={{
+                            color: "#ef4444",
+                            background: "none",
+                            border: "none",
+                            cursor: "pointer",
+                          }}
                         >
                           删除
                         </button>
@@ -635,13 +871,25 @@ function ManualIntakeDialog({ open, onClose, onCreated }: ManualIntakeDialogProp
             </table>
           </div>
 
-          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "1rem" }}>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              marginBottom: "1rem",
+            }}
+          >
             <Button variant="secondary" onClick={addLine}>
               + 添加一行明细
             </Button>
           </div>
 
-          <div style={{ display: "flex", justifyContent: "flex-end", gap: "0.75rem" }}>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "flex-end",
+              gap: "0.75rem",
+            }}
+          >
             <Button onClick={onClose} variant="secondary">
               取消
             </Button>
@@ -665,7 +913,9 @@ interface OcrIntakeDialogProps {
 }
 
 function OcrIntakeDialog({ open, onClose, onCreated }: OcrIntakeDialogProps) {
-  const [docType, setDocType] = useState<"SPREADSHEET" | "OCR_IMAGE">("OCR_IMAGE");
+  const [docType, setDocType] = useState<"SPREADSHEET" | "OCR_IMAGE">(
+    "OCR_IMAGE",
+  );
   const [content, setContent] = useState("");
   const [warehouseCode, setWarehouseCode] = useState("Stores - TC");
   const [supplierName, setSupplierName] = useState("");
@@ -729,7 +979,7 @@ function OcrIntakeDialog({ open, onClose, onCreated }: OcrIntakeDialogProps) {
         <header className="dialog-header">
           <div>
             <p className="eyebrow">智能提取</p>
-            <h2 id="ocr-intake-dialog-title">表格 / 随货单 OCR 进货单识别</h2>
+            <h2 id="ocr-intake-dialog-title">CSV / 已识别文本解析</h2>
           </div>
           <Button aria-label="关闭识别" onClick={onClose} variant="quiet">
             关闭
@@ -737,7 +987,11 @@ function OcrIntakeDialog({ open, onClose, onCreated }: OcrIntakeDialogProps) {
         </header>
 
         {error && (
-          <div className="drug-catalog-error" role="alert" style={{ marginBottom: "1rem" }}>
+          <div
+            className="drug-catalog-error"
+            role="alert"
+            style={{ marginBottom: "1rem" }}
+          >
             <strong>处理遇到问题</strong>
             <span>{error}</span>
           </div>
@@ -745,12 +999,14 @@ function OcrIntakeDialog({ open, onClose, onCreated }: OcrIntakeDialogProps) {
 
         {step === "INPUT" && (
           <div>
-            <div style={{ display: "flex", gap: "0.5rem", marginBottom: "1rem" }}>
+            <div
+              style={{ display: "flex", gap: "0.5rem", marginBottom: "1rem" }}
+            >
               <Button
                 variant={docType === "OCR_IMAGE" ? "primary" : "secondary"}
                 onClick={() => setDocType("OCR_IMAGE")}
               >
-                随货单 / 发票 OCR 识别文本
+                已识别文本
               </Button>
               <Button
                 variant={docType === "SPREADSHEET" ? "primary" : "secondary"}
@@ -760,7 +1016,14 @@ function OcrIntakeDialog({ open, onClose, onCreated }: OcrIntakeDialogProps) {
               </Button>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem", marginBottom: "0.75rem" }}>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gap: "0.75rem",
+                marginBottom: "0.75rem",
+              }}
+            >
               <label>
                 <strong>目标入库仓库 *</strong>
                 <input
@@ -780,15 +1043,27 @@ function OcrIntakeDialog({ open, onClose, onCreated }: OcrIntakeDialogProps) {
               </label>
             </div>
 
-            <p style={{ fontSize: "0.875rem", color: "#64748b", margin: "0.5rem 0" }}>
+            <p
+              style={{
+                fontSize: "0.875rem",
+                color: "#64748b",
+                margin: "0.5rem 0",
+              }}
+            >
               {docType === "OCR_IMAGE"
-                ? "支持粘贴随货同行单、送货单或发票 OCR 识别文本。系统将提取药品名、批号、效期、数量及金额，并与现有药品主数据比对。"
+                ? "粘贴已由其他工具识别的文本。此入口不读取图片；缺失或不确定的字段须人工核对，药名仅提供候选线索。"
                 : "表格支持 CSV 格式：药品名称,ERP编码,批号,有效期,数量,单位,单价,货位"}
             </p>
 
             <textarea
               rows={9}
-              style={{ width: "100%", fontFamily: "monospace", fontSize: "0.875rem", padding: "0.5rem", boxSizing: "border-box" }}
+              style={{
+                width: "100%",
+                fontFamily: "monospace",
+                fontSize: "0.875rem",
+                padding: "0.5rem",
+                boxSizing: "border-box",
+              }}
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder={
@@ -798,11 +1073,22 @@ function OcrIntakeDialog({ open, onClose, onCreated }: OcrIntakeDialogProps) {
               }
             />
 
-            <div style={{ display: "flex", justifyContent: "flex-end", gap: "0.75rem", marginTop: "1rem" }}>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "flex-end",
+                gap: "0.75rem",
+                marginTop: "1rem",
+              }}
+            >
               <Button onClick={onClose} variant="secondary">
                 取消
               </Button>
-              <Button variant="primary" onClick={handleParse} disabled={parsing || !content.trim()}>
+              <Button
+                variant="primary"
+                onClick={handleParse}
+                disabled={parsing || !content.trim()}
+              >
                 {parsing ? "正在提取…" : "解析进货明细"}
               </Button>
             </div>
@@ -812,13 +1098,35 @@ function OcrIntakeDialog({ open, onClose, onCreated }: OcrIntakeDialogProps) {
         {step === "PREVIEW" && (
           <div>
             <p style={{ fontSize: "0.875rem", marginBottom: "0.75rem" }}>
-              提取出 <strong>{lines.length}</strong> 行明细。草稿仅为识别建议，请人工核对批号、效期与数量后再保存。
+              提取出 <strong>{lines.length}</strong>{" "}
+              行明细。草稿仅为识别建议，请人工核对批号、效期与数量后再保存。
             </p>
 
-            <div style={{ maxHeight: 320, overflowY: "auto", border: "1px solid var(--clinic-color-border, #e2e8f0)", borderRadius: 6, marginBottom: "1rem" }}>
-              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.8125rem" }}>
+            <div
+              style={{
+                maxHeight: 320,
+                overflowY: "auto",
+                border: "1px solid var(--clinic-color-border, #e2e8f0)",
+                borderRadius: 6,
+                marginBottom: "1rem",
+              }}
+            >
+              <table
+                style={{
+                  width: "100%",
+                  borderCollapse: "collapse",
+                  fontSize: "0.8125rem",
+                }}
+              >
                 <thead>
-                  <tr style={{ background: "var(--clinic-color-surface-subtle, #f8fafc)", borderBottom: "1px solid var(--clinic-color-border, #e2e8f0)", textAlign: "left" }}>
+                  <tr
+                    style={{
+                      background: "var(--clinic-color-surface-subtle, #f8fafc)",
+                      borderBottom:
+                        "1px solid var(--clinic-color-border, #e2e8f0)",
+                      textAlign: "left",
+                    }}
+                  >
                     <th style={{ padding: "0.5rem" }}>#</th>
                     <th style={{ padding: "0.5rem" }}>药品名称</th>
                     <th style={{ padding: "0.5rem" }}>ERP编码</th>
@@ -832,17 +1140,37 @@ function OcrIntakeDialog({ open, onClose, onCreated }: OcrIntakeDialogProps) {
                 </thead>
                 <tbody>
                   {lines.map((l, idx) => (
-                    <tr key={idx} style={{ borderBottom: "1px solid var(--clinic-color-border, #e2e8f0)" }}>
+                    <tr
+                      key={idx}
+                      style={{
+                        borderBottom:
+                          "1px solid var(--clinic-color-border, #e2e8f0)",
+                      }}
+                    >
                       <td style={{ padding: "0.5rem" }}>{l.rowNumber}</td>
-                      <td style={{ padding: "0.5rem" }}><strong>{l.drugName}</strong></td>
-                      <td style={{ padding: "0.5rem" }}><code>{l.erpItemCode}</code></td>
+                      <td style={{ padding: "0.5rem" }}>
+                        <strong>{l.drugName}</strong>
+                      </td>
+                      <td style={{ padding: "0.5rem" }}>
+                        <code>{l.erpItemCode}</code>
+                      </td>
                       <td style={{ padding: "0.5rem" }}>{l.batchId}</td>
                       <td style={{ padding: "0.5rem" }}>{l.expiryDate}</td>
-                      <td style={{ padding: "0.5rem" }}>{l.quantity} {l.uom}</td>
-                      <td style={{ padding: "0.5rem" }}>{l.unitPrice ? `￥${l.unitPrice}` : "-"}</td>
-                      <td style={{ padding: "0.5rem" }}>{l.shelfLocation || "未登记"}</td>
                       <td style={{ padding: "0.5rem" }}>
-                        <StatusBadge tone={l.matchStatus === "MATCHED" ? "success" : "warning"}>
+                        {l.quantity} {l.uom}
+                      </td>
+                      <td style={{ padding: "0.5rem" }}>
+                        {l.unitPrice ? `￥${l.unitPrice}` : "-"}
+                      </td>
+                      <td style={{ padding: "0.5rem" }}>
+                        {l.shelfLocation || "未登记"}
+                      </td>
+                      <td style={{ padding: "0.5rem" }}>
+                        <StatusBadge
+                          tone={
+                            l.matchStatus === "MATCHED" ? "success" : "warning"
+                          }
+                        >
                           {l.matchStatus === "MATCHED" ? "已匹配" : "需复核"}
                         </StatusBadge>
                       </td>
@@ -860,7 +1188,11 @@ function OcrIntakeDialog({ open, onClose, onCreated }: OcrIntakeDialogProps) {
                 <Button onClick={onClose} variant="secondary">
                   取消
                 </Button>
-                <Button variant="primary" onClick={handleSaveDraft} disabled={saving}>
+                <Button
+                  variant="primary"
+                  onClick={handleSaveDraft}
+                  disabled={saving}
+                >
                   {saving ? "正在保存…" : "保存为进货草稿"}
                 </Button>
               </div>

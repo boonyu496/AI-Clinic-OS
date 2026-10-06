@@ -207,10 +207,11 @@ export function DrugCatalogPage() {
           <p className="eyebrow">药品与库存</p>
           <h2 id="drug-catalog-title">药品目录</h2>
           <p>
-            维护诊所药品主数据、物理摆放货位及进货入库凭证。ERP 仓库为账面库存唯一事实源；所有过账均留存审计日志。
+            维护诊所药品主数据、物理摆放货位及进货入库凭证。ERP
+            仓库为账面库存唯一事实源；所有过账均留存审计日志。
           </p>
         </div>
-        <StatusBadge tone="success">主数据与进货维护</StatusBadge>
+        <StatusBadge tone="warning">新增与过账待集成验证</StatusBadge>
       </header>
 
       <div aria-label="药品分区" className="drug-subnav" role="group">
@@ -219,7 +220,7 @@ export function DrugCatalogPage() {
             ["catalog", "药品资料", "目录与建档"],
             ["locations", "库位管理", "物理位置维护"],
             ["purchasing", "采购收货", "进货过账工作台"],
-            ["stock-moves", "库存事务", "ERP批次流水"],
+            ["stock-moves", "库存事务", "本地进货回执"],
           ] as const
         ).map(([id, label, detail]) => (
           <button
@@ -261,17 +262,14 @@ export function DrugCatalogPage() {
             }}
           >
             <div style={{ display: "flex", gap: "0.5rem" }}>
-              <Button
-                variant="primary"
-                onClick={() => setManualDrugOpen(true)}
-              >
+              <Button variant="primary" onClick={() => setManualDrugOpen(true)}>
                 + 手动录入药品资料
               </Button>
               <Button
                 variant="secondary"
                 onClick={() => setImportDrugOpen(true)}
               >
-                批量建档 (表格 / 拍照识别)
+                批量建档 (CSV / 已识别文本)
               </Button>
             </div>
           </div>
@@ -548,7 +546,8 @@ export function DrugCatalogPage() {
                       margin: "0.25rem 0 1rem 0",
                     }}
                   >
-                    物理摆放位置仅用于日常找药；未登记不阻塞发药或进货，ERP 仓库负责账面余额。
+                    物理摆放位置仅用于日常找药；未登记不阻塞发药或进货，ERP
+                    仓库负责账面余额。
                   </p>
                   <section
                     aria-label="库存状态（信息参考）"

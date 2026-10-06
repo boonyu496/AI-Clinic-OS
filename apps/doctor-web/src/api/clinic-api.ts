@@ -1054,7 +1054,7 @@ export async function createDrugManual(input: {
   category?: string | undefined;
   baseStockUnit: string;
   shelfLocation?: string | null | undefined;
-  erpItemCode?: string | undefined;
+  erpItemCode: string;
   dispensingUnit?: string | undefined;
   unitConversionVersion?: string | undefined;
   humanConfirmed: true;
@@ -1194,7 +1194,7 @@ export async function postIntakeDraft(input: {
     expiryDate: string;
     quantity: string;
     uom: string;
-    unitPrice?: string | undefined;
+    unitPrice: string;
     shelfLocation?: string | null | undefined;
   }>;
   humanConfirmed: true;

@@ -12,16 +12,33 @@ import type { DrugCatalogReader } from "../ports/drug-catalog-reader.js";
 import type { DrugCatalogItem } from "../domain/drug-catalog.js";
 
 class MockDatabase implements DrugCatalogSqlExecutor {
-  public catalog: any[] = [];
-  public shelfLocations: any[] = [];
-  public shelfAudits: any[] = [];
-  public erpMappings: any[] = [];
-  public erpMappingAudits: any[] = [];
-  public intakeDrafts: any[] = [];
-  public intakeAudits: any[] = [];
+  public catalog: Array<Record<string, unknown>> = [];
+  public shelfLocations: Array<Record<string, unknown>> = [];
+  public shelfAudits: Array<Record<string, unknown>> = [];
+  public erpMappings: Array<Record<string, unknown>> = [];
+  public erpMappingAudits: Array<Record<string, unknown>> = [];
+  public intakeDrafts: Array<Record<string, unknown>> = [];
+  public intakeAudits: Array<Record<string, unknown>> = [];
 
-  async query<Row>(text: string, values: readonly unknown[]): Promise<{ rows: Row[] }> {
+  async query<Row>(
+    text: string,
+    values: readonly unknown[],
+  ): Promise<{ rows: Row[] }> {
     const trimmed = text.trim();
+
+    if (
+      trimmed.startsWith("SELECT id FROM drug_catalog_item") &&
+      trimmed.includes("AND id = $3")
+    ) {
+      return {
+        rows: this.catalog.filter(
+          (r) =>
+            r.tenant_id === values[0] &&
+            r.clinic_id === values[1] &&
+            r.id === values[2],
+        ) as unknown as Row[],
+      };
+    }
 
     if (trimmed.startsWith("SELECT id FROM drug_catalog_item")) {
       const match = this.catalog.filter(
@@ -117,7 +134,9 @@ class MockDatabase implements DrugCatalogSqlExecutor {
       return { rows: [] };
     }
 
-    if (trimmed.startsWith("INSERT INTO clinical_drug_erp_item_mapping_audit")) {
+    if (
+      trimmed.startsWith("INSERT INTO clinical_drug_erp_item_mapping_audit")
+    ) {
       this.erpMappingAudits.push({ id: values[0] });
       return { rows: [] };
     }
@@ -160,7 +179,11 @@ class MockDatabase implements DrugCatalogSqlExecutor {
       return { rows: match as unknown as Row[] };
     }
 
-    if (trimmed.startsWith("SELECT catalog_item_id FROM clinical_drug_erp_item_mapping")) {
+    if (
+      trimmed.startsWith(
+        "SELECT catalog_item_id FROM clinical_drug_erp_item_mapping",
+      )
+    ) {
       const match = this.erpMappings.filter(
         (r) => r.erp_item_code === values[2],
       );
@@ -200,8 +223,16 @@ class MockDrugCatalogReader implements DrugCatalogReader {
       updatedAt: new Date().toISOString(),
     }));
   }
-  async findById(_scope: any, drugId: string): Promise<DrugCatalogItem | undefined> {
-    const row = this.db.catalog.find((c) => c.id === drugId);
+  async findById(
+    scope: { tenantId: string; clinicId: string },
+    drugId: string,
+  ): Promise<DrugCatalogItem | undefined> {
+    const row = this.db.catalog.find(
+      (c) =>
+        c.id === drugId &&
+        c.tenant_id === scope.tenantId &&
+        c.clinic_id === scope.clinicId,
+    );
     if (!row) return undefined;
     return {
       id: row.id,
@@ -301,6 +332,7 @@ describe("Clinic Admin Drug and Intake Routes", () => {
         name: "阿莫西林胶囊",
         specification: "0.25g*24粒",
         baseStockUnit: "盒",
+        erpItemCode: "ERP-AMX-025",
         humanConfirmed: true,
       },
     });
@@ -426,6 +458,9 @@ describe("Clinic Admin Drug and Intake Routes", () => {
         supplierName: "华东医药",
         lines: [
           {
+            id: "line-1",
+            rowNumber: 1,
+            catalogItemId: null,
             drugName: "阿莫西林",
             erpItemCode: "ERP-AMX-025",
             batchId: "LOT-202610",
@@ -434,6 +469,9 @@ describe("Clinic Admin Drug and Intake Routes", () => {
             uom: "盒",
             unitPrice: "12.5",
             shelfLocation: "A-01",
+            confidence: 1,
+            matchStatus: "UNRESOLVED",
+            errors: [],
           },
         ],
       },
@@ -452,7 +490,7 @@ describe("Clinic Admin Drug and Intake Routes", () => {
       },
       payload: {
         draftId: draft.id,
-        idempotencyKey: "idemp-intake-999",
+        idempotencyKey: draft.idempotencyKey,
         warehouseCode: "WH-CENTRAL",
         lines: [
           {
@@ -479,6 +517,8 @@ describe("Clinic Admin Drug and Intake Routes", () => {
     // Check draft status updated to POSTED
     expect(db.intakeDrafts[0].status).toBe("POSTED");
     expect(db.intakeDrafts[0].erp_stock_entry_id).toBe(receipt.erpStockEntryId);
-    expect(db.intakeAudits.some((a) => a.action === "INTAKE_POSTED")).toBe(true);
+    expect(db.intakeAudits.some((a) => a.action === "INTAKE_POSTED")).toBe(
+      true,
+    );
   });
 });

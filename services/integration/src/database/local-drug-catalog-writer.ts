@@ -38,6 +38,14 @@ export class LocalDrugCatalogWriter
     actor: ActorContext,
     correlationId: string,
   ): Promise<DrugCatalogItem> {
+    if (!this.erpItemWriter || !input.erpItemCode) {
+      throw new AppError(
+        503,
+        "ERP_ITEM_WRITER_UNCONFIGURED",
+        "ERP 商品写入与人工确认编码尚未就绪，药品资料未创建。",
+        false,
+      );
+    }
     const existing = await this.database.query<{ id: string }>(
       `SELECT id FROM drug_catalog_item
        WHERE tenant_id = $1 AND clinic_id = $2 AND name = $3
@@ -53,6 +61,14 @@ export class LocalDrugCatalogWriter
         false,
       );
     }
+
+    await this.erpItemWriter.ensureItem(
+      scope,
+      input.erpItemCode,
+      input.name,
+      input.baseStockUnit,
+      correlationId,
+    );
 
     const drugId = randomUUID();
     const currentTime = this.now();
@@ -99,16 +115,6 @@ export class LocalDrugCatalogWriter
     }
 
     if (input.erpItemCode) {
-      if (this.erpItemWriter) {
-        await this.erpItemWriter.ensureItem(
-          scope,
-          input.erpItemCode,
-          input.name,
-          input.baseStockUnit,
-          correlationId,
-        );
-      }
-
       const mappingId = randomUUID();
       await this.database.query(
         `INSERT INTO clinical_drug_erp_item_mapping (
@@ -176,6 +182,14 @@ export class LocalDrugCatalogWriter
     const items: DrugCatalogItem[] = [];
     for (const row of rows) {
       if (row.status === "INVALID" || !row.name) continue;
+      if (!row.erpItemCode) {
+        throw new AppError(
+          400,
+          "ERP_ITEM_CODE_REQUIRED",
+          "批量建档须逐行核对 ERP 商品编码。",
+          false,
+        );
+      }
       try {
         const item = await this.createDrug(
           scope,
@@ -247,6 +261,18 @@ export class LocalDrugCatalogWriter
     actor: ActorContext,
     correlationId: string,
   ): Promise<ShelfLocationRecord> {
+    const scopedDrug = await this.database.query<{ id: string }>(
+      `SELECT id FROM drug_catalog_item WHERE tenant_id = $1 AND clinic_id = $2 AND id = $3`,
+      [scope.tenantId, scope.clinicId, drugId],
+    );
+    if (scopedDrug.rows.length !== 1) {
+      throw new AppError(
+        404,
+        "DRUG_NOT_FOUND",
+        "当前诊所未找到该药品。",
+        false,
+      );
+    }
     const oldRec = await this.getShelfLocation(scope, drugId);
     const currentTime = this.now();
 
@@ -500,6 +526,35 @@ export class LocalDrugCatalogWriter
       throw new AppError(404, "DRAFT_NOT_FOUND", "未找到该进货草稿。");
     }
 
+    const sameLines =
+      draft.lines.length === input.lines.length &&
+      draft.lines.every((line, index) => {
+        const submitted = input.lines[index];
+        return (
+          submitted !== undefined &&
+          line.drugName === submitted.drugName &&
+          line.erpItemCode === submitted.erpItemCode &&
+          line.batchId === submitted.batchId &&
+          line.expiryDate === submitted.expiryDate &&
+          line.quantity === submitted.quantity &&
+          line.uom === submitted.uom &&
+          line.unitPrice === submitted.unitPrice &&
+          line.shelfLocation === (submitted.shelfLocation ?? null)
+        );
+      });
+    if (
+      input.idempotencyKey !== draft.idempotencyKey ||
+      input.warehouseCode !== draft.warehouseCode ||
+      !sameLines
+    ) {
+      throw new AppError(
+        409,
+        "INTAKE_DRAFT_MISMATCH",
+        "过账内容与已保存草稿或原操作键不一致，请重新核对。",
+        false,
+      );
+    }
+
     if (draft.status === "POSTED" && draft.erpStockEntryId) {
       return {
         draftId: draft.id,
@@ -510,6 +565,15 @@ export class LocalDrugCatalogWriter
         postedAt: draft.updatedAt,
         correlationId,
       };
+    }
+
+    if (draft.status !== "DRAFT") {
+      throw new AppError(
+        409,
+        "INTAKE_DRAFT_NOT_POSTABLE",
+        "该草稿当前状态不允许过账。",
+        false,
+      );
     }
 
     if (!this.erpIntakeWriter) {
@@ -578,7 +642,9 @@ export class LocalDrugCatalogWriter
     for (const line of input.lines) {
       if (line.shelfLocation) {
         // find drug by erpItemCode
-        const mappingRes = await this.database.query<{ catalog_item_id: string }>(
+        const mappingRes = await this.database.query<{
+          catalog_item_id: string;
+        }>(
           `SELECT catalog_item_id FROM clinical_drug_erp_item_mapping
            WHERE tenant_id = $1 AND clinic_id = $2 AND erp_item_code = $3 AND status = 'ACTIVE' LIMIT 1`,
           [scope.tenantId, scope.clinicId, line.erpItemCode],

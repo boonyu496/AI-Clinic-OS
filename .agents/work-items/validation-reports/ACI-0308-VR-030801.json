@@ -1,0 +1,91 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-030801",
+  "work_item_id": "ACI-0308",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "antigravity@host",
+  "validation_principal": "codex@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "371542107f24b6d02070f1e27bbeb3ab8e8ca01e",
+  "commands": [
+    "exact detached checkout and parent verification",
+    "git diff --check 2832e8457c6caa8dd94096f600000bd4e772f47d..371542107f24b6d02070f1e27bbeb3ab8e8ca01e",
+    "corepack pnpm install --frozen-lockfile",
+    "targeted backend and frontend vitest, corepack pnpm typecheck",
+    "targeted Prettier and ESLint",
+    "runtime composition and high-risk write-path static review"
+  ],
+  "results": [
+    {
+      "command": "exact detached checkout and parent verification",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0308-VR-030801.md",
+        "integrity_sha256": "4b8f1f5de9b19937edac517facc58e0362402c6c341bc30ff64290ffda9e1577"
+      }
+    },
+    {
+      "command": "git diff --check 2832e8457c6caa8dd94096f600000bd4e772f47d..371542107f24b6d02070f1e27bbeb3ab8e8ca01e",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0308-VR-030801.md",
+        "integrity_sha256": "4b8f1f5de9b19937edac517facc58e0362402c6c341bc30ff64290ffda9e1577"
+      }
+    },
+    {
+      "command": "corepack pnpm install --frozen-lockfile",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0308-VR-030801.md",
+        "integrity_sha256": "4b8f1f5de9b19937edac517facc58e0362402c6c341bc30ff64290ffda9e1577"
+      }
+    },
+    {
+      "command": "targeted backend and frontend vitest, corepack pnpm typecheck",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0308-VR-030801.md",
+        "integrity_sha256": "4b8f1f5de9b19937edac517facc58e0362402c6c341bc30ff64290ffda9e1577"
+      }
+    },
+    {
+      "command": "targeted Prettier and ESLint",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0308-VR-030801.md",
+        "integrity_sha256": "4b8f1f5de9b19937edac517facc58e0362402c6c341bc30ff64290ffda9e1577"
+      }
+    },
+    {
+      "command": "runtime composition and high-risk write-path static review",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0308-VR-030801.md",
+        "integrity_sha256": "4b8f1f5de9b19937edac517facc58e0362402c6c341bc30ff64290ffda9e1577"
+      }
+    }
+  ],
+  "coverage": [
+    "exact candidate and parent identity, runtime wiring, import parser, posting identity, shelf scope, audit ordering and release evidence",
+    "adversarial missing fields, name-only matching, changed posting key and payload, cross-clinic shelf write"
+  ],
+  "unverified_items": [
+    "real PostgreSQL migration and audit rollback",
+    "locked ERP Item, Batch, Stock Entry and Stock Ledger readback",
+    "actual image and Excel ingestion, browser E2E and production artifact identity"
+  ],
+  "conclusion": "FAIL",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0308-VR-030801.md",
+      "integrity_sha256": "4b8f1f5de9b19937edac517facc58e0362402c6c341bc30ff64290ffda9e1577"
+    }
+  ],
+  "integrity_sha256": "a6ac038e918534bd8e0ddda25e44c724b3c908bf20043f3b2c929f8c888cb257"
+}

@@ -20,13 +20,17 @@ export function DrugCatalogImportDialog({
   onClose,
   onImported,
 }: DrugCatalogImportDialogProps) {
-  const [importType, setImportType] = useState<"SPREADSHEET" | "OCR_IMAGE">("SPREADSHEET");
+  const [importType, setImportType] = useState<"SPREADSHEET" | "OCR_IMAGE">(
+    "SPREADSHEET",
+  );
   const [content, setContent] = useState("");
   const [parsing, setParsing] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [error, setError] = useState<string>();
   const [draftRows, setDraftRows] = useState<DrugCatalogImportDraftRow[]>([]);
-  const [selectedIndices, setSelectedIndices] = useState<Set<number>>(new Set());
+  const [selectedIndices, setSelectedIndices] = useState<Set<number>>(
+    new Set(),
+  );
   const [humanConfirmed, setHumanConfirmed] = useState(false);
   const [step, setStep] = useState<"INPUT" | "PREVIEW" | "SUCCESS">("INPUT");
   const [resultCount, setResultCount] = useState(0);
@@ -49,14 +53,7 @@ export function DrugCatalogImportDialog({
     try {
       const res = await importDrugCatalogDraft(importType, content);
       setDraftRows(res.rows);
-      // Default: select all VALID or WARNING rows
-      const validSet = new Set<number>();
-      res.rows.forEach((r, idx) => {
-        if (r.status !== "INVALID") {
-          validSet.add(idx);
-        }
-      });
-      setSelectedIndices(validSet);
+      setSelectedIndices(new Set());
       setStep("PREVIEW");
     } catch (err) {
       setError(errorMessage(err));
@@ -73,6 +70,10 @@ export function DrugCatalogImportDialog({
     const chosenRows = draftRows.filter((_, idx) => selectedIndices.has(idx));
     if (chosenRows.length === 0) {
       setError("未选择任何待导入行");
+      return;
+    }
+    if (chosenRows.some((row) => !row.erpItemCode?.trim())) {
+      setError("每条选中记录都须人工核对并填写 ERP 商品编码");
       return;
     }
 
@@ -100,6 +101,14 @@ export function DrugCatalogImportDialog({
     setSelectedIndices(next);
   }
 
+  function updateErpCode(idx: number, code: string) {
+    setDraftRows((rows) =>
+      rows.map((row, rowIdx) =>
+        rowIdx === idx ? { ...row, erpItemCode: code } : row,
+      ),
+    );
+  }
+
   function handleFileRead(file: File) {
     const reader = new FileReader();
     reader.onload = (e) => {
@@ -120,11 +129,16 @@ export function DrugCatalogImportDialog({
       role="dialog"
       tabIndex={-1}
     >
-      <section className="dialog-card drug-import-dialog" style={{ maxWidth: 840, width: "95%" }}>
+      <section
+        className="dialog-card drug-import-dialog"
+        style={{ maxWidth: 840, width: "95%" }}
+      >
         <header className="dialog-header">
           <div>
             <p className="eyebrow">批量建档</p>
-            <h2 id="import-drug-dialog-title">表格 / 拍照 OCR 导入药品主数据</h2>
+            <h2 id="import-drug-dialog-title">
+              CSV / 已识别文本导入药品主数据
+            </h2>
           </div>
           <Button aria-label="关闭导入" onClick={onClose} variant="quiet">
             关闭
@@ -132,7 +146,11 @@ export function DrugCatalogImportDialog({
         </header>
 
         {error && (
-          <div className="drug-catalog-error" role="alert" style={{ marginBottom: "1rem" }}>
+          <div
+            className="drug-catalog-error"
+            role="alert"
+            style={{ marginBottom: "1rem" }}
+          >
             <strong>操作遇到问题</strong>
             <span>{error}</span>
           </div>
@@ -140,7 +158,9 @@ export function DrugCatalogImportDialog({
 
         {step === "INPUT" && (
           <div>
-            <div style={{ display: "flex", gap: "0.5rem", marginBottom: "1rem" }}>
+            <div
+              style={{ display: "flex", gap: "0.5rem", marginBottom: "1rem" }}
+            >
               <Button
                 variant={importType === "SPREADSHEET" ? "primary" : "secondary"}
                 onClick={() => setImportType("SPREADSHEET")}
@@ -151,15 +171,21 @@ export function DrugCatalogImportDialog({
                 variant={importType === "OCR_IMAGE" ? "primary" : "secondary"}
                 onClick={() => setImportType("OCR_IMAGE")}
               >
-                随货单 / 发票 OCR 识别文本
+                已识别文本
               </Button>
             </div>
 
             <div style={{ marginBottom: "1rem" }}>
               {importType === "SPREADSHEET" ? (
                 <div>
-                  <p style={{ fontSize: "0.875rem", color: "var(--clinic-color-text-secondary, #64748b)" }}>
-                    支持 CSV 逗号或制表符分隔格式。第一行建议为表头，如：<br />
+                  <p
+                    style={{
+                      fontSize: "0.875rem",
+                      color: "var(--clinic-color-text-secondary, #64748b)",
+                    }}
+                  >
+                    支持 CSV 逗号或制表符分隔格式。第一行建议为表头，如：
+                    <br />
                     <code>药品名称,规格,剂型,包装单位,摆放货位,ERP编码</code>
                   </p>
                   <div style={{ margin: "0.5rem 0" }}>
@@ -174,14 +200,25 @@ export function DrugCatalogImportDialog({
                   </div>
                 </div>
               ) : (
-                <p style={{ fontSize: "0.875rem", color: "var(--clinic-color-text-secondary, #64748b)" }}>
-                  粘贴随货单、验收单或药品发票的 OCR 识别纯文本。系统将自动智能提取药名、规格、包装单位及货位标注，并给出识别置信度供人工审核。
+                <p
+                  style={{
+                    fontSize: "0.875rem",
+                    color: "var(--clinic-color-text-secondary, #64748b)",
+                  }}
+                >
+                  粘贴已由其他工具识别的文本。此入口不读取图片；解析结果仅供人工核对。
                 </p>
               )}
 
               <textarea
                 rows={10}
-                style={{ width: "100%", fontFamily: "monospace", fontSize: "0.875rem", padding: "0.5rem", boxSizing: "border-box" }}
+                style={{
+                  width: "100%",
+                  fontFamily: "monospace",
+                  fontSize: "0.875rem",
+                  padding: "0.5rem",
+                  boxSizing: "border-box",
+                }}
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 placeholder={
@@ -192,7 +229,13 @@ export function DrugCatalogImportDialog({
               />
             </div>
 
-            <div style={{ display: "flex", justifyContent: "flex-end", gap: "0.75rem" }}>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "flex-end",
+                gap: "0.75rem",
+              }}
+            >
               <Button onClick={onClose} variant="secondary">
                 取消
               </Button>
@@ -210,18 +253,41 @@ export function DrugCatalogImportDialog({
         {step === "PREVIEW" && (
           <div>
             <p style={{ fontSize: "0.875rem", marginBottom: "0.75rem" }}>
-              共提取 <strong>{draftRows.length}</strong> 行。请核对识别结果。草稿仅供人工核验参考，未勾选行不会写入目录。
+              共提取 <strong>{draftRows.length}</strong>{" "}
+              行。请核对识别结果。草稿仅供人工核验参考，未勾选行不会写入目录。
             </p>
 
-            <div style={{ maxHeight: 340, overflowY: "auto", border: "1px solid var(--clinic-color-border, #e2e8f0)", borderRadius: 6, marginBottom: "1rem" }}>
-              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.875rem" }}>
+            <div
+              style={{
+                maxHeight: 340,
+                overflowY: "auto",
+                border: "1px solid var(--clinic-color-border, #e2e8f0)",
+                borderRadius: 6,
+                marginBottom: "1rem",
+              }}
+            >
+              <table
+                style={{
+                  width: "100%",
+                  borderCollapse: "collapse",
+                  fontSize: "0.875rem",
+                }}
+              >
                 <thead>
-                  <tr style={{ background: "var(--clinic-color-surface-subtle, #f8fafc)", borderBottom: "1px solid var(--clinic-color-border, #e2e8f0)", textAlign: "left" }}>
+                  <tr
+                    style={{
+                      background: "var(--clinic-color-surface-subtle, #f8fafc)",
+                      borderBottom:
+                        "1px solid var(--clinic-color-border, #e2e8f0)",
+                      textAlign: "left",
+                    }}
+                  >
                     <th style={{ padding: "0.5rem" }}>选择</th>
                     <th style={{ padding: "0.5rem" }}>行号</th>
                     <th style={{ padding: "0.5rem" }}>药品名称</th>
                     <th style={{ padding: "0.5rem" }}>规格</th>
                     <th style={{ padding: "0.5rem" }}>单位</th>
+                    <th style={{ padding: "0.5rem" }}>ERP 编码</th>
                     <th style={{ padding: "0.5rem" }}>货位</th>
                     <th style={{ padding: "0.5rem" }}>置信度</th>
                     <th style={{ padding: "0.5rem" }}>状态</th>
@@ -232,8 +298,10 @@ export function DrugCatalogImportDialog({
                     <tr
                       key={idx}
                       style={{
-                        borderBottom: "1px solid var(--clinic-color-border, #e2e8f0)",
-                        background: row.status === "INVALID" ? "#fff1f2" : undefined,
+                        borderBottom:
+                          "1px solid var(--clinic-color-border, #e2e8f0)",
+                        background:
+                          row.status === "INVALID" ? "#fff1f2" : undefined,
                       }}
                     >
                       <td style={{ padding: "0.5rem" }}>
@@ -247,10 +315,28 @@ export function DrugCatalogImportDialog({
                       <td style={{ padding: "0.5rem" }}>#{row.rowNumber}</td>
                       <td style={{ padding: "0.5rem" }}>
                         <strong>{row.name}</strong>
-                        {row.genericName && <div style={{ fontSize: "0.75rem", color: "#64748b" }}>{row.genericName}</div>}
+                        {row.genericName && (
+                          <div
+                            style={{ fontSize: "0.75rem", color: "#64748b" }}
+                          >
+                            {row.genericName}
+                          </div>
+                        )}
                       </td>
-                      <td style={{ padding: "0.5rem" }}>{row.specification || "-"}</td>
+                      <td style={{ padding: "0.5rem" }}>
+                        {row.specification || "-"}
+                      </td>
                       <td style={{ padding: "0.5rem" }}>{row.baseStockUnit}</td>
+                      <td style={{ padding: "0.5rem" }}>
+                        <input
+                          aria-label={`第 ${row.rowNumber} 行 ERP 商品编码`}
+                          value={row.erpItemCode ?? ""}
+                          onChange={(event) =>
+                            updateErpCode(idx, event.target.value)
+                          }
+                          placeholder="人工核对"
+                        />
+                      </td>
                       <td style={{ padding: "0.5rem" }}>
                         {row.shelfLocation ? (
                           <span>{row.shelfLocation}</span>
@@ -267,14 +353,20 @@ export function DrugCatalogImportDialog({
                             row.status === "VALID"
                               ? "success"
                               : row.status === "WARNING"
-                              ? "warning"
-                              : "danger"
+                                ? "warning"
+                                : "danger"
                           }
                         >
-                          {row.status === "VALID" ? "有效" : row.status === "WARNING" ? "提示" : "无效"}
+                          {row.status === "VALID"
+                            ? "有效"
+                            : row.status === "WARNING"
+                              ? "提示"
+                              : "无效"}
                         </StatusBadge>
                         {row.errors.length > 0 && (
-                          <div style={{ fontSize: "0.75rem", color: "#dc2626" }}>
+                          <div
+                            style={{ fontSize: "0.75rem", color: "#dc2626" }}
+                          >
                             {row.errors.join("; ")}
                           </div>
                         )}
@@ -285,8 +377,23 @@ export function DrugCatalogImportDialog({
               </table>
             </div>
 
-            <div style={{ padding: "0.75rem", background: "var(--clinic-color-surface-subtle, #f8fafc)", borderRadius: 6, border: "1px solid var(--clinic-color-border, #e2e8f0)", marginBottom: "1rem" }}>
-              <label style={{ display: "flex", alignItems: "flex-start", gap: "0.5rem", cursor: "pointer" }}>
+            <div
+              style={{
+                padding: "0.75rem",
+                background: "var(--clinic-color-surface-subtle, #f8fafc)",
+                borderRadius: 6,
+                border: "1px solid var(--clinic-color-border, #e2e8f0)",
+                marginBottom: "1rem",
+              }}
+            >
+              <label
+                style={{
+                  display: "flex",
+                  alignItems: "flex-start",
+                  gap: "0.5rem",
+                  cursor: "pointer",
+                }}
+              >
                 <input
                   type="checkbox"
                   checked={humanConfirmed}
@@ -294,7 +401,8 @@ export function DrugCatalogImportDialog({
                   style={{ marginTop: "0.25rem" }}
                 />
                 <span style={{ fontSize: "0.875rem", lineHeight: 1.4 }}>
-                  <strong>本人已核验上述所选药品主数据草稿</strong>，确认无误并同意批量建立正式目录及 ERP Item 映射。
+                  <strong>本人已核验上述所选药品主数据草稿</strong>
+                  ，确认无误并同意批量建立正式目录及 ERP Item 映射。
                 </span>
               </label>
             </div>
@@ -310,9 +418,13 @@ export function DrugCatalogImportDialog({
                 <Button
                   variant="primary"
                   onClick={handleConfirm}
-                  disabled={confirming || selectedIndices.size === 0 || !humanConfirmed}
+                  disabled={
+                    confirming || selectedIndices.size === 0 || !humanConfirmed
+                  }
                 >
-                  {confirming ? "正在建档…" : `确认导入所选 (${selectedIndices.size}项)`}
+                  {confirming
+                    ? "正在建档…"
+                    : `确认导入所选 (${selectedIndices.size}项)`}
                 </Button>
               </div>
             </div>
@@ -321,11 +433,17 @@ export function DrugCatalogImportDialog({
 
         {step === "SUCCESS" && (
           <div style={{ textAlign: "center", padding: "2rem 1rem" }}>
-            <h3 style={{ color: "var(--clinic-color-success, #16a34a)", marginBottom: "0.5rem" }}>
+            <h3
+              style={{
+                color: "var(--clinic-color-success, #16a34a)",
+                marginBottom: "0.5rem",
+              }}
+            >
               批量建档成功
             </h3>
             <p style={{ marginBottom: "1.5rem" }}>
-              成功创建 <strong>{resultCount}</strong> 个药品主数据及对应 ERP 条目。
+              成功创建 <strong>{resultCount}</strong> 个药品主数据及对应 ERP
+              条目。
             </p>
             <Button variant="primary" onClick={onClose}>
               完成并返回目录

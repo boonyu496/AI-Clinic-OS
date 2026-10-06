@@ -213,23 +213,25 @@ export function registerDrugCatalogRoutes(
       context,
     );
 
-    if (!options.drugCatalogWriter) {
-      return {
-        data: {
-          record: {
-            drugId: currentDrugId,
-            shelfLocation: null,
-            displayLocation: "未登记",
-          },
-        },
-        correlationId: request.id,
-      };
+    const drug = await requireConfigured(
+      options.drugCatalogReader,
+      "DRUG_CATALOG_UNCONFIGURED",
+      "药品目录读取服务尚未配置。",
+    ).findById(context, currentDrugId);
+    if (!drug) {
+      throw new AppError(
+        404,
+        "DRUG_NOT_FOUND",
+        "当前诊所未找到该药品。",
+        false,
+      );
     }
-
-    const record = await options.drugCatalogWriter.getShelfLocation(
-      context,
-      currentDrugId,
+    const writer = requireConfigured(
+      options.drugCatalogWriter,
+      "DRUG_SHELF_LOCATION_UNCONFIGURED",
+      "药品货位读取服务尚未配置。",
     );
+    const record = await writer.getShelfLocation(context, currentDrugId);
     return { data: { record }, correlationId: request.id };
   });
 }

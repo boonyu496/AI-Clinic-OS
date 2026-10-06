@@ -44,6 +44,7 @@ describe("drug-intake-shelf domain", () => {
       const input = {
         name: "盐酸左氧氟沙星片",
         baseStockUnit: "盒",
+        erpItemCode: "ERP-LEV-001",
         shelfLocation: "   ",
         humanConfirmed: true,
       };
@@ -85,7 +86,7 @@ describe("drug-intake-shelf domain", () => {
 
       expect(rows[1]!.name).toBe("布洛芬片");
       expect(rows[1]!.shelfLocation).toBeNull();
-      expect(rows[1]!.status).toBe("WARNING");
+      expect(rows[1]!.status).toBe("VALID");
     });
   });
 
@@ -116,13 +117,13 @@ describe("drug-intake-shelf domain", () => {
       const lines = parseIntakeSpreadsheet(csv, known);
       expect(lines).toHaveLength(2);
       expect(lines[0]!.drugName).toBe("阿莫西林胶囊");
-      expect(lines[0]!.catalogItemId).toBe("drug-1111-2222");
-      expect(lines[0]!.erpItemCode).toBe("ERP-AMX-025");
+      expect(lines[0]!.catalogItemId).toBeNull();
+      expect(lines[0]!.erpItemCode).toBe("");
       expect(lines[0]!.batchId).toBe("20261001");
       expect(lines[0]!.expiryDate).toBe("2028-09-30");
       expect(lines[0]!.quantity).toBe("50");
-      expect(lines[0]!.matchStatus).toBe("MATCHED");
-      expect(lines[0]!.confidence).toBeGreaterThan(0.9);
+      expect(lines[0]!.matchStatus).toBe("AMBIGUOUS");
+      expect(lines[0]!.confidence).toBeLessThan(0.7);
 
       expect(lines[1]!.matchStatus).toBe("UNRESOLVED");
       expect(lines[1]!.catalogItemId).toBeNull();
@@ -143,8 +144,24 @@ describe("drug-intake-shelf domain", () => {
       const lines = parseIntakeOcrText(ocr, known);
       expect(lines).toHaveLength(1);
       expect(lines[0]!.drugName).toBe("阿莫西林胶囊");
-      expect(lines[0]!.matchStatus).toBe("MATCHED");
+      expect(lines[0]!.matchStatus).toBe("AMBIGUOUS");
       expect(lines[0]!.shelfLocation).toBe("A-01");
+      expect(lines[0]!.unitPrice).toBe("");
+      expect(lines[0]!.errors).toContain("未识别出单价");
+    });
+
+    it("does not invent batch, expiry, quantity, unit or price from unclear text", () => {
+      const [line] = parseIntakeOcrText("阿莫西林胶囊", []);
+      expect(line).toMatchObject({
+        erpItemCode: "",
+        batchId: "",
+        expiryDate: "",
+        quantity: "",
+        uom: "",
+        unitPrice: "",
+        matchStatus: "UNRESOLVED",
+      });
+      expect(line?.errors.length).toBeGreaterThan(0);
     });
   });
 
