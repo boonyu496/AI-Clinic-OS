@@ -1,0 +1,28 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0308b001-2026-4308-b308-000000000001",
+  "work_item_id": "ACI-0308",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "antigravity-remediation",
+  "consumer": [
+    "verification-release"
+  ],
+  "correlation_id": "0308a001-2026-4308-a308-000000000002",
+  "causation_id": "0308a001-2026-4308-a308-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0308-r3-r7-remediation-evidence.md",
+      "classification": "NO_PATIENT_DATA",
+      "note": "本地实施候选完整测试与凭证报告。"
+    }
+  ],
+  "summary": "完成治理执行计划 R3~R7 切片实施：药品主数据手动建档、表格/OCR草稿批量确认、采购进货入库过账、进货表格/OCR草稿提取核验与物理货位日常维护。"
+}

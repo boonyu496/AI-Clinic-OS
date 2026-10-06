@@ -41,7 +41,7 @@ export const updateShelfLocationSchema = z.object({
     .transform((v) => (v && v.length > 0 ? v : null)),
   notes: optionalString,
   humanConfirmed: z.literal(true, {
-    errorMap: () => ({ message: "必须由工作人员人工确认货位修改" }),
+    message: "必须由工作人员人工确认货位修改",
   }),
 });
 
@@ -51,12 +51,12 @@ export interface DrugCatalogImportDraftRow {
   rowNumber: number;
   rawText: string;
   name: string;
-  genericName?: string;
-  specification?: string;
-  dosageForm?: string;
+  genericName?: string | undefined;
+  specification?: string | undefined;
+  dosageForm?: string | undefined;
   baseStockUnit: string;
   shelfLocation: string | null;
-  erpItemCode?: string;
+  erpItemCode?: string | undefined;
   confidence: number;
   errors: string[];
   status: "VALID" | "WARNING" | "INVALID";
@@ -65,7 +65,7 @@ export interface DrugCatalogImportDraftRow {
 export interface IntakeDraftLine {
   id: string;
   rowNumber: number;
-  rawText?: string;
+  rawText?: string | undefined;
   catalogItemId: string | null;
   drugName: string;
   erpItemCode: string;
@@ -85,11 +85,11 @@ export interface IntakeDraft {
   draftType: "MANUAL" | "SPREADSHEET" | "OCR_IMAGE";
   status: "DRAFT" | "CONFIRMED" | "POSTED" | "CANCELLED";
   warehouseCode: string;
-  supplierName?: string;
-  sourceFileName?: string;
-  sourceFileSha256?: string;
+  supplierName?: string | undefined;
+  sourceFileName?: string | undefined;
+  sourceFileSha256?: string | undefined;
   lines: IntakeDraftLine[];
-  erpStockEntryId?: string;
+  erpStockEntryId?: string | undefined;
   idempotencyKey: string;
   createdAt: string;
   updatedAt: string;
@@ -114,7 +114,7 @@ export const postIntakeSchema = z.object({
     )
     .min(1, "至少包含一行进货条目"),
   humanConfirmed: z.literal(true, {
-    errorMap: () => ({ message: "必须由工作人员人工复核进货行与单据" }),
+    message: "必须由工作人员人工复核进货行与单据",
   }),
 });
 

@@ -407,7 +407,7 @@ export function registerClinicAdminRoutes(
     const drug = await writer.createDrug(
       context,
       body,
-      { id: principal.id, role: principal.role },
+      { id: principal.id, role: principal.roleAssignments[0]?.role ?? "CLINIC_ADMIN" },
       request.id,
     );
     return { data: { drug }, correlationId: request.id };
@@ -459,7 +459,7 @@ export function registerClinicAdminRoutes(
     const result = await writer.batchCreateDrugs(
       context,
       body.rows as DrugCatalogImportDraftRow[],
-      { id: principal.id, role: principal.role },
+      { id: principal.id, role: principal.roleAssignments[0]?.role ?? "CLINIC_ADMIN" },
       request.id,
     );
     return { data: result, correlationId: request.id };
@@ -486,7 +486,7 @@ export function registerClinicAdminRoutes(
       drugId,
       body.shelfLocation,
       body.notes,
-      { id: principal.id, role: principal.role },
+      { id: principal.id, role: principal.roleAssignments[0]?.role ?? "CLINIC_ADMIN" },
       request.id,
     );
     return { data: { record }, correlationId: request.id };
@@ -548,7 +548,7 @@ export function registerClinicAdminRoutes(
       body.draftType,
       body.warehouseCode,
       body.lines as IntakeDraftLine[],
-      { id: principal.id, role: principal.role },
+      { id: principal.id, role: principal.roleAssignments[0]?.role ?? "CLINIC_ADMIN" },
       request.id,
       body.idempotencyKey,
       body.supplierName,
@@ -611,7 +611,7 @@ export function registerClinicAdminRoutes(
     const receipt = await store.postDraft(
       context,
       body,
-      { id: principal.id, role: principal.role },
+      { id: principal.id, role: principal.roleAssignments[0]?.role ?? "CLINIC_ADMIN" },
       request.id,
     );
     return { data: { receipt }, correlationId: request.id };

@@ -12,7 +12,7 @@ export interface DrugShelfLocationDialogProps {
   open: boolean;
   drugId: string;
   drugName: string;
-  initialLocation?: string | null;
+  initialLocation?: string | null | undefined;
   onClose: () => void;
   onSaved: (record: ShelfLocationRecord) => void;
 }

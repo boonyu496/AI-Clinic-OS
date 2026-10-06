@@ -10,16 +10,16 @@ import type {
 
 export interface ActorContext {
   id: string;
-  role: string;
+  role?: string | undefined;
 }
 
 export interface ShelfLocationRecord {
   drugId: string;
   shelfLocation: string | null;
   displayLocation: string; // "未登记" if null
-  notes?: string;
-  updatedBy?: string;
-  updatedAt?: string;
+  notes?: string | undefined;
+  updatedBy?: string | undefined;
+  updatedAt?: string | undefined;
 }
 
 export interface DrugCatalogWriter {

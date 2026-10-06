@@ -188,13 +188,13 @@ export function DrugCatalogPage() {
     if (selectedDrug && selectedDrug.id === rec.drugId) {
       setSelectedDrug({
         ...selectedDrug,
-        shelfLocation: rec.shelfLocation ?? undefined,
+        shelfLocation: rec.shelfLocation ?? null,
       });
     }
     setDrugs((prev) =>
       prev.map((d) =>
         d.id === rec.drugId
-          ? { ...d, shelfLocation: rec.shelfLocation ?? undefined }
+          ? { ...d, shelfLocation: rec.shelfLocation ?? null }
           : d,
       ),
     );
@@ -205,7 +205,7 @@ export function DrugCatalogPage() {
       <header className="drug-catalog-page__header">
         <div>
           <p className="eyebrow">药品与库存</p>
-          <h2 id="drug-catalog-title">药品目录与进货管理</h2>
+          <h2 id="drug-catalog-title">药品目录</h2>
           <p>
             维护诊所药品主数据、物理摆放货位及进货入库凭证。ERP 仓库为账面库存唯一事实源；所有过账均留存审计日志。
           </p>

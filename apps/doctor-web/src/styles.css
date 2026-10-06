@@ -9884,16 +9884,16 @@ main.scribe-capture-page {
 
   .font-scale-control--compact
     .font-scale-control__option[data-scale="standard"] {
-    font-size: 16px;
+    font-size: calc(16px * var(--font-scale));
   }
 
   .font-scale-control--compact .font-scale-control__option[data-scale="large"] {
-    font-size: 18px;
+    font-size: calc(18px * var(--font-scale));
   }
 
   .font-scale-control--compact
     .font-scale-control__option[data-scale="extra-large"] {
-    font-size: 20px;
+    font-size: calc(20px * var(--font-scale));
   }
 
   .app-shell {

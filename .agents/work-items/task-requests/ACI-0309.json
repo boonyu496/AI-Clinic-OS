@@ -1,0 +1,56 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0309a001-2026-4309-a309-000000000001",
+  "work_item_id": "ACI-0309",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "orchestrator",
+  "correlation_id": "0309a001-2026-4309-a309-000000000002",
+  "causation_id": "0309a001-2026-4309-a309-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "evidence": [],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0309-INDEPENDENT-VALIDATION",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "unit_test_receipt",
+          "governance_compliance"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0309-OWNER-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "release_readiness",
+          "governance_compliance"
+        ]
+      }
+    ]
+  },
+  "description": "执行治理执行计划 R8：全链复核矩阵、发布准备清单与旧版清理清单编制，并将实施成果交付独立复核 AI 与项目所有者门禁决策。",
+  "requested_actions": [
+    "汇总结算 R0~R7 交付矩阵与证据级别",
+    "编写生产部署发布准备清单与环境依赖要求",
+    "定义第 6 节旧版本资产安全识别与退役策略",
+    "按主体分离原则委托独立复核方"
+  ],
+  "constraints": [
+    "实施者不得自我出具最终合格验收报告",
+    "不得单方面解除 GO_LIVE_WITHHELD 发布门禁",
+    "不得对生产环境执行未经授权的发布或文件清理"
+  ]
+}

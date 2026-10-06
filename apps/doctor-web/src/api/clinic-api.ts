@@ -294,6 +294,7 @@ export interface DrugCatalogItem {
   category?: string;
   clinicalCode?: string;
   baseStockUnit: string;
+  shelfLocation?: string | null | undefined;
   status: "ACTIVE" | "INACTIVE" | "ARCHIVED";
   sourceSystem: "LOCAL_MVP";
   createdAt: string;
@@ -1046,16 +1047,16 @@ export interface IntakePostingReceipt {
 
 export async function createDrugManual(input: {
   name: string;
-  genericName?: string;
-  brandName?: string;
-  specification?: string;
-  dosageForm?: string;
-  category?: string;
+  genericName?: string | undefined;
+  brandName?: string | undefined;
+  specification?: string | undefined;
+  dosageForm?: string | undefined;
+  category?: string | undefined;
   baseStockUnit: string;
-  shelfLocation?: string | null;
-  erpItemCode?: string;
-  dispensingUnit?: string;
-  unitConversionVersion?: string;
+  shelfLocation?: string | null | undefined;
+  erpItemCode?: string | undefined;
+  dispensingUnit?: string | undefined;
+  unitConversionVersion?: string | undefined;
   humanConfirmed: true;
 }): Promise<DrugCatalogItem> {
   const response = await apiRequest<{ data: { drug: DrugCatalogItem } }>(
@@ -1154,7 +1155,7 @@ export async function parseIntakeDraft(
 export async function createIntakeDraft(input: {
   draftType: "MANUAL" | "SPREADSHEET" | "OCR_IMAGE";
   warehouseCode: string;
-  supplierName?: string;
+  supplierName?: string | undefined;
   lines: IntakeDraftLine[];
 }): Promise<IntakeDraft> {
   const response = await apiRequest<{ data: { draft: IntakeDraft } }>(
@@ -1193,8 +1194,8 @@ export async function postIntakeDraft(input: {
     expiryDate: string;
     quantity: string;
     uom: string;
-    unitPrice?: string;
-    shelfLocation?: string | null;
+    unitPrice?: string | undefined;
+    shelfLocation?: string | null | undefined;
   }>;
   humanConfirmed: true;
 }): Promise<IntakePostingReceipt> {

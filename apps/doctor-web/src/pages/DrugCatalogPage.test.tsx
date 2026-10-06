@@ -318,7 +318,7 @@ describe("DrugCatalogPage and Workbenches", () => {
 
     // Click 查看详情
     const detailButtons = screen.getAllByRole("button", { name: "查看详情" });
-    fireEvent.click(detailButtons[0]);
+    fireEvent.click(detailButtons[0]!);
 
     // Detail card should display drug info and shelf location
     expect(await screen.findByRole("heading", { name: "阿莫西林胶囊" })).toBeInTheDocument();

@@ -1,0 +1,58 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0308a001-2026-4308-a308-000000000001",
+  "work_item_id": "ACI-0308",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "orchestrator",
+  "correlation_id": "0308a001-2026-4308-a308-000000000002",
+  "causation_id": "0308a001-2026-4308-a308-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "evidence": [],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0308-INDEPENDENT-VALIDATION",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "unit_test_receipt",
+          "clinical_safety_review"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0308-OWNER-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "ui_walkthrough",
+          "governance_compliance"
+        ]
+      }
+    ]
+  },
+  "description": "执行治理执行计划 R3~R7：药品资料建档（手动/表格/图片OCR）、进货入库（手动/表格/图片OCR提取过账）、摆放货位日常维护（选填、未填显示未登记、不阻断ERP库存）。",
+  "requested_actions": [
+    "实现 R3 药品资料手动录入与 ERP Item 适配",
+    "实现 R4 表格与图片 OCR 药品草稿解析与批量确认",
+    "实现 R5 进货入库手动录入与 ERP docstatus=1 过账",
+    "实现 R6 进货表格与图片 OCR 草稿提取与逐行核验过账",
+    "实现 R7 物理摆放货位（柜/层/格）日常维护与留痕审计"
+  ],
+  "constraints": [
+    "不得在发药或入库中根据药名自动绑定 ERP 编码",
+    "不得允许负库存或直接修改库存余额",
+    "物理货位不得与 ERP Warehouse 混同，未填显示未登记，不阻断业务",
+    "实施者不得作最终独立复核"
+  ]
+}

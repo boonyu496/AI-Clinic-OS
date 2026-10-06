@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0309",
   "title": "全系统修复计划 R8：全链复核矩阵、发布准备与旧版清理清单",
   "construction_phase": "VALIDATION_AND_RELEASE_PREP",
-  "status": "AWAITING_INDEPENDENT_REVIEW",
+  "status": "IMPLEMENTED_CANDIDATE",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -25,7 +25,7 @@
     ".agents/work-items/evidence/ACI-0309-r8-release-checklist-and-review-matrix.md"
   ],
   "forbidden_actions": [
-    "禁止实施者为自身实现出具最终合规验收报告",
+    "禁止实施者为自身实现出具最终合格验收报告",
     "禁止在未连接真实锁定版本 ERP 时宣称生产环境已完全端到端过账验证",
     "禁止在发布清单中删除历史审批或审计凭证"
   ],
@@ -38,5 +38,18 @@
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "antigravity@host",
   "validation_principal": "copilot@host",
-  "approval_principal": "project_owner@ai-clinic-os"
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0309.json",
+    "integrity_sha256": "8aa12fc8898734ccf7299673dde77357196eb31571d5cdeb056d6d859ecc981c"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0309-owner-task-direction.md",
+    "integrity_sha256": "31d42d61c84a240139148a8133372f68a769abe9f981459b3d75d5546057c5ca"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0309.json",
+    "integrity_sha256": "5e5fb6d3a616c94dd17ddf0f2b34682829e5c310b723cc6de5270e1d691ad798"
+  },
+  "integrity_sha256": "c4d65440cd9e443bf219dc8b3b90514b56eda607f7b32de43e20dda3b876f742"
 }

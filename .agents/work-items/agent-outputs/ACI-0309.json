@@ -1,0 +1,28 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0309b001-2026-4309-b309-000000000001",
+  "work_item_id": "ACI-0309",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "antigravity-remediation",
+  "consumer": [
+    "verification-release"
+  ],
+  "correlation_id": "0309a001-2026-4309-a309-000000000002",
+  "causation_id": "0309a001-2026-4309-a309-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "evidence": [
+    {
+      "kind": "release_checklist",
+      "uri": "repo://.agents/work-items/evidence/ACI-0309-r8-release-checklist-and-review-matrix.md",
+      "classification": "NO_PATIENT_DATA",
+      "note": "R8 全链复核矩阵与发布准备清单凭证报告。"
+    }
+  ],
+  "summary": "编制完成治理执行计划 R8 复核矩阵与发布准备清单，委托独立 AI 执行复核。"
+}

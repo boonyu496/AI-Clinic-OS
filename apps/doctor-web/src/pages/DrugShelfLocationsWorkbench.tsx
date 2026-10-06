@@ -44,7 +44,7 @@ export function DrugShelfLocationsWorkbench() {
     setDrugs((prev) =>
       prev.map((d) =>
         d.id === record.drugId
-          ? { ...d, shelfLocation: record.shelfLocation ?? undefined }
+          ? { ...d, shelfLocation: record.shelfLocation ?? null }
           : d,
       ),
     );

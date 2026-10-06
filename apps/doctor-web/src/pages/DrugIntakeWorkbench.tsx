@@ -428,6 +428,7 @@ function ManualIntakeDialog({ open, onClose, onCreated }: ManualIntakeDialogProp
     e.preventDefault();
     for (let i = 0; i < lines.length; i++) {
       const l = lines[i];
+      if (!l) continue;
       if (!l.drugName.trim()) {
         setError(`第 ${i + 1} 行：药品名称为必填`);
         return;

@@ -66,6 +66,28 @@ function restoreFetch(encounters: string[]) {
         jsonResponse({ data: { board: todayBoard(encounters) } }),
       );
     }
+    if (path.includes("/v1/doctor-workspace/visit-headers")) {
+      return Promise.resolve(
+        jsonResponse({
+          data: {
+            headers: encounters.map((encId) => ({
+              encounterId: encId,
+              patient: {
+                id: `patient-${encId}`,
+                displayName: "李四",
+                identityConfirmation: "recorded",
+              },
+              encounter: {
+                id: encId,
+                patientId: `patient-${encId}`,
+                status: "in-progress",
+                startedAt: "2026-09-13T01:00:00.000Z",
+              },
+            })),
+          },
+        }),
+      );
+    }
     if (path.includes("/v1/knowledge/search")) {
       return Promise.resolve(
         jsonResponse({

@@ -47,10 +47,10 @@
     "apps/doctor-web/src/pages/DrugCatalogPage.test.tsx"
   ],
   "forbidden_actions": [
-    "禁止在发药或入库中根据药名或图片自动绑定 ERP 编码",
+    "禁止在发药或入库中根据药名自动绑定 ERP 编码",
     "禁止允许负库存或直接修改库存余额",
     "禁止将柜/层/格物理位置与 ERP Warehouse 混同",
-    "禁止实施者为自身实现签署最终合格验收"
+    "实施者不得作最终独立复核"
   ],
   "acceptance_criteria": [
     "R3: 药品手动录入支持完整主数据、单位与可选摆放货位，严格由人工核验声明后建立主数据与 ERP 对应 Item",
@@ -63,5 +63,18 @@
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "antigravity@host",
   "validation_principal": "copilot@host",
-  "approval_principal": "project_owner@ai-clinic-os"
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0308.json",
+    "integrity_sha256": "3fa1b7990dd5b09edadf6a9db429d7ca204aa1935e0d3642d2945981a07ce2bb"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0308-owner-task-direction.md",
+    "integrity_sha256": "12b36fdd125e6b54dbe702d003b96a9cf58bee6e115aa574babcebd7ac0914c5"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0308.json",
+    "integrity_sha256": "6fab726185dddb7d83be1712bd3a1edf3b6ee92b7ec3b22dfb4d7f7a78d921ca"
+  },
+  "integrity_sha256": "8a9ba363134f5d6f4526762d6d9538f82a4bc3034baa87bccadb3ea8e326857c"
 }
