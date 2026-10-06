@@ -9836,3 +9836,201 @@ main.scribe-capture-page {
     width: calc(100% - 24px);
   }
 }
+
+/* R2: keep patient identity and manual visit actions usable at narrow widths. */
+.mobile-nav-toggle {
+  display: none;
+}
+
+.drug-search__field {
+  flex: 1 1 100%;
+  min-width: 0;
+  width: 100%;
+}
+
+.drug-search > p[role="status"] {
+  flex: 1 1 100%;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.today-table td small {
+  color: var(--clinic-color-text-muted);
+  display: block;
+}
+
+@media (max-width: 720px) {
+  .utility-bar {
+    flex-wrap: wrap !important;
+    padding: var(--clinic-space-2) !important;
+  }
+
+  .v4-utility-controls-right {
+    flex: 1 1 100% !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  .utility-bar .font-scale-control {
+    margin-left: 0;
+    min-width: 0;
+  }
+
+  .font-scale-control--compact .font-scale-control__option {
+    padding: 0 var(--clinic-space-1);
+  }
+
+  .font-scale-control--compact
+    .font-scale-control__option[data-scale="standard"] {
+    font-size: 16px;
+  }
+
+  .font-scale-control--compact .font-scale-control__option[data-scale="large"] {
+    font-size: 18px;
+  }
+
+  .font-scale-control--compact
+    .font-scale-control__option[data-scale="extra-large"] {
+    font-size: 20px;
+  }
+
+  .app-shell {
+    grid-template-columns: minmax(0, 1fr) !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 100dvh;
+    overflow: visible !important;
+  }
+
+  .workspace-pane {
+    height: auto !important;
+    max-height: none !important;
+    min-width: 0;
+    min-height: 100dvh;
+    overflow: visible !important;
+  }
+
+  .app-shell .side-nav {
+    display: none !important;
+  }
+
+  .app-shell[data-mobile-nav-open="true"] .side-nav {
+    display: flex !important;
+    height: auto !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    width: 100% !important;
+  }
+
+  .mobile-nav-toggle {
+    align-items: center;
+    background: var(--clinic-color-surface);
+    border: 1px solid var(--clinic-color-border);
+    border-radius: var(--clinic-radius-control);
+    color: var(--clinic-color-text-primary);
+    display: inline-flex;
+    flex: 0 0 auto;
+    gap: var(--clinic-space-1);
+    min-height: var(--clinic-touch-min);
+    padding: 0 var(--clinic-space-2);
+  }
+
+  .main-content,
+  .main-content:has(.visit-screen),
+  .doctor-workspace.visit-screen {
+    min-width: 0;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+  }
+
+  .v4-dual-viewport {
+    overflow-y: visible !important;
+  }
+
+  .quick-visit-dialog {
+    padding: var(--clinic-space-3);
+  }
+
+  .quick-visit-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quick-visit-layout > *,
+  .home-hero__actions > *,
+  .drug-search > * {
+    min-width: 0;
+  }
+
+  .home-hero__actions,
+  .home-hero__actions > * {
+    width: 100%;
+  }
+
+  .v4-patient-strip__info,
+  .v4-patient-identity-gold {
+    flex-wrap: wrap !important;
+    min-width: 0;
+  }
+
+  .v4-patient-identity-gold h2,
+  .v4-tag-mrn {
+    overflow-wrap: anywhere;
+    white-space: normal !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .visit-workspace {
+    grid-template-areas: "note" "ai" "rail" "footer" !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: none !important;
+    overflow: visible !important;
+  }
+
+  .visit-note,
+  .visit-charting-slot,
+  .visit-rail,
+  .visit-action-bar,
+  .visit-stage-slot,
+  .visit-stepper,
+  .visit-stepper-wrap {
+    display: revert !important;
+  }
+
+  .visit-charting-slot:not([hidden]) {
+    display: contents !important;
+  }
+
+  .visit-stage-slot:not([hidden]) {
+    grid-area: note !important;
+    overflow: visible !important;
+  }
+
+  .visit-action-bar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    position: static !important;
+  }
+
+  .visit-stepper-wrap {
+    overflow-x: auto !important;
+  }
+
+  .visit-workspace > .ai-assistant.scribe-card[hidden] {
+    display: none !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .v4-utility-controls-right {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+  }
+
+  .v4-header-doctor-name {
+    overflow-wrap: anywhere;
+    white-space: normal !important;
+  }
+}

@@ -113,9 +113,10 @@ export function WorkspaceChrome({
   children: ReactNode;
 }) {
   const items = navigationFor(role, perspective);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   return (
-    <div className="app-shell">
+    <div className="app-shell" data-mobile-nav-open={mobileNavOpen}>
       <a className="skip-link" href="#workspace-main">
         跳到主内容
       </a>
@@ -144,7 +145,7 @@ export function WorkspaceChrome({
           </span>
         </div>
 
-        <nav aria-label="主导航">
+        <nav aria-label="主导航" id="workspace-main-nav">
           {items.map((item) => {
             const Icon = iconForNavItem(item);
             const badge =
@@ -169,7 +170,10 @@ export function WorkspaceChrome({
                   activeNav === item ? "nav-item nav-item--active" : "nav-item"
                 }
                 key={item}
-                onClick={() => onNavigate(item)}
+                onClick={() => {
+                  onNavigate(item);
+                  setMobileNavOpen(false);
+                }}
                 type="button"
                 aria-label={item}
               >
@@ -188,8 +192,7 @@ export function WorkspaceChrome({
         </nav>
         <div className="foundation-label v4-foundation-label">
           <div className="v4-foundation-indicator">
-            <span className="v4-status-dot-pulse" aria-hidden="true" />
-            <span>FHIR + ERP 双擎在线</span>
+            <span>平台状态以顶栏为准</span>
           </div>
           <small>AI Clinic OS · V4 纯净黄金版</small>
           {role !== "DOCTOR" && (
@@ -202,6 +205,16 @@ export function WorkspaceChrome({
 
       <div className="workspace-pane">
         <header className="utility-bar">
+          <button
+            aria-controls="workspace-main-nav"
+            aria-expanded={mobileNavOpen}
+            aria-label={mobileNavOpen ? "收起主导航" : "展开主导航"}
+            className="mobile-nav-toggle"
+            onClick={() => setMobileNavOpen((open) => !open)}
+            type="button"
+          >
+            ☰ <span>菜单</span>
+          </button>
           <div className="v4-utility-status-cluster">
             <FoundationStatus className="utility-status" state={readiness} />
             <span className="v4-utility-subtitle" aria-hidden="true">

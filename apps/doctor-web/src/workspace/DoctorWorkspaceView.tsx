@@ -207,9 +207,7 @@ export function DoctorWorkspaceView({
       onOpenQuickVisit={onOpenQuickVisit}
       onResumeVisit={onResumeVisit}
       todayBoard={todayBoard}
-      {...(activeVisit?.patient.displayName
-        ? { inProgressVisitName: activeVisit.patient.displayName }
-        : {})}
+      {...(activeVisit ? { inProgressVisit: activeVisit } : {})}
       {...(operatorLabel ? { operatorLabel } : {})}
     />
   );

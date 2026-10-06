@@ -136,7 +136,9 @@ export function registerDoctorWorkspaceRoutes(
         } catch (error) {
           if (
             error instanceof AppError &&
-            [403, 404].includes(error.statusCode)
+            ([403, 404].includes(error.statusCode) ||
+              (error.statusCode === 409 &&
+                error.code === "ENCOUNTER_NOT_ACTIVE"))
           )
             return undefined;
           throw error;

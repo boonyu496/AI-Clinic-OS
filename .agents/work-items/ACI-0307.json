@@ -1,0 +1,72 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0307",
+  "title": "全系统修复计划 R2：接诊界面与看板恢复",
+  "construction_phase": "UI",
+  "status": "IMPLEMENTED_CANDIDATE",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinic-remediation",
+  "objective": "执行修复计划 R2：修正医生端窄屏/大字号、候选患者布局、药品搜索输入宽度、看板继续接诊目标及姓名读取；定位 409。预览证书先只读核验。",
+  "non_goals": [
+    "不改变临床、患者匹配、经营事实源和安全策略",
+    "不修改线上 TLS、DNS、服务器或生产数据",
+    "不执行发布或旧版本删除"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:\\Temp\\ai-clinic-os-handoff.md",
+    ".agents/work-items/ACI-0307.json",
+    ".agents/work-items/task-requests/ACI-0307.json",
+    ".agents/work-items/human-gates/ACI-0307-owner-task-direction.md",
+    ".agents/work-items/handoffs/ACI-0307.md",
+    ".agents/work-items/agent-outputs/ACI-0307.json",
+    ".agents/work-items/evidence/ACI-0307-r2-test-receipt.md",
+    "apps/doctor-web/src/styles.css",
+    "apps/doctor-web/src/workspace/WorkspaceChrome.tsx",
+    "apps/doctor-web/src/workspace/DoctorTodayHome.tsx",
+    "apps/doctor-web/src/workspace/today-board-visit-headers.ts",
+    "apps/doctor-web/src/workspace/DoctorTodayHome.test.tsx",
+    "apps/doctor-web/src/workspace/today-board-visit-headers.test.tsx",
+    "apps/doctor-web/src/App.test.tsx",
+    "apps/doctor-web/src/pages/QuickVisit.test.tsx",
+    "apps/doctor-web/src/workspace/DoctorWorkspaceView.tsx",
+    "services/integration/src/routes/doctor-workspace.ts",
+    "services/integration/src/routes/doctor-workspace.test.ts",
+    "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx"
+  ],
+  "forbidden_actions": [
+    "不得改变患者匹配、诊断、签方或发药的权威策略",
+    "不得绕过 TLS 告警或直接改线上证书",
+    "不得触碰真实患者数据、生产部署或旧版删除",
+    "实施者不得作最终独立复核"
+  ],
+  "acceptance_criteria": [
+    "320px 和大字号界面关键身份及操作可见、可键盘访问",
+    "当前 Encounter 优先继续，姓名读取失败提示明确且不绑定错误患者",
+    "药品检索无结果时输入保持可用",
+    "409 保留稳定错误码和 correlation_id 证据；证书不绕过警告"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0307.json",
+    "integrity_sha256": "02439c4dd7a5b440226b4d7be350d00eb72be71049c9a32afbb2d7c9fab17ec3"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0307-owner-task-direction.md",
+    "integrity_sha256": "b4ea6dad1a5491a84d381ac4991e0536806c2bc7139fd66241d2245294c8c06c"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0307.json",
+    "integrity_sha256": "cd9339d1d13e901340de50d9c5595a896ef12557cfed574c0438419c1bc318a7"
+  },
+  "integrity_sha256": "501846c7ce58f097e22185b59ce24e3bc7d3372149d16bfb093f2021df25a71e"
+}

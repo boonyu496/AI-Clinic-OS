@@ -1,0 +1,57 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0307a001-2026-4306-a306-000000000001",
+  "work_item_id": "ACI-0307",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "orchestrator",
+  "correlation_id": "0307a001-2026-4306-a306-000000000002",
+  "causation_id": "0307a001-2026-4306-a306-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "evidence": [],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0307-INDEPENDENT-VALIDATION",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "unit_test_receipt",
+          "clinical_safety_review"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0307-OWNER-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "ui_walkthrough",
+          "governance_compliance"
+        ]
+      }
+    ]
+  },
+  "description": "执行修复计划 R2：修正医生端窄屏/大字号、候选患者布局、药品搜索输入宽度、看板继续接诊目标及姓名读取；定位 409。预览证书先只读核验。",
+  "requested_actions": [
+    "修正 320px 和大字号医生关键界面布局与键盘导航",
+    "看板继续接诊绑定当前 Encounter 并减少无效姓名读取",
+    "定位 409 稳定错误码并保留 correlation_id",
+    "对预览 TLS 做只读核验并移交运维"
+  ],
+  "constraints": [
+    "不得改变患者匹配、诊断、签方或发药的权威策略",
+    "不得绕过 TLS 告警或直接改线上证书",
+    "不得触碰真实患者数据、生产部署或旧版删除",
+    "实施者不得作最终独立复核"
+  ]
+}

@@ -147,7 +147,7 @@ export function DoctorTodayHome({
   onOpenQuickVisit,
   onResumeVisit,
   operatorLabel,
-  inProgressVisitName,
+  inProgressVisit,
 }: {
   todayBoard: TodayBoardViewState;
   onOpenQuickVisit: () => void;
@@ -156,7 +156,10 @@ export function DoctorTodayHome({
     encounter: EncounterSummary,
   ) => void;
   operatorLabel?: string;
-  inProgressVisitName?: string;
+  inProgressVisit?: {
+    patient: PatientCandidate;
+    encounter: EncounterSummary;
+  };
 }) {
   const inventory = useInventoryReminders();
   const waiting = countOf(todayBoard, "waitingIntake") ?? 0;
@@ -167,10 +170,22 @@ export function DoctorTodayHome({
     "all",
   );
   const allRows = tableRows(todayBoard);
-  const rows =
+  const rows = (
     selectedBucket === "all"
       ? allRows
-      : allRows.filter((row) => row.bucket === selectedBucket);
+      : allRows.filter((row) => row.bucket === selectedBucket)
+  ).sort(
+    (left, right) =>
+      Number(right.item.encounterId === inProgressVisit?.encounter.id) -
+      Number(left.item.encounterId === inProgressVisit?.encounter.id),
+  );
+  const taskCountsByEncounter = new Map<string, number>();
+  for (const row of allRows) {
+    taskCountsByEncounter.set(
+      row.item.encounterId,
+      (taskCountsByEncounter.get(row.item.encounterId) ?? 0) + 1,
+    );
+  }
   const encounterIds = [
     ...new Set(
       allRows
@@ -217,7 +232,12 @@ export function DoctorTodayHome({
     setResumeError(undefined);
     try {
       const workspace = await getDoctorWorkspace(item.encounterId);
-      if (!workspace?.patient?.id || !workspace.currentEncounter?.id) {
+      if (
+        !workspace?.patient?.id ||
+        workspace.currentEncounter?.id !== item.encounterId ||
+        workspace.currentEncounter.patientId !== workspace.patient.id ||
+        workspace.patient.id !== item.patientId
+      ) {
         setResumeError("无法打开这条就诊。接诊工作台暂不可用。");
         return;
       }
@@ -232,7 +252,15 @@ export function DoctorTodayHome({
     }
   }
 
-  const primaryRow = allRows.find((row) => row.item.encounterId !== "system");
+  const primaryRow =
+    allRows.find(
+      (row) => row.item.encounterId === inProgressVisit?.encounter.id,
+    ) ?? allRows.find((row) => row.item.encounterId !== "system");
+  const primaryName = inProgressVisit
+    ? inProgressVisit.patient.displayName
+    : primaryRow
+      ? visitHeaderLabel(visitHeaders[primaryRow.item.encounterId])
+      : undefined;
 
   return (
     <section className="doctor-home" aria-label="今日接诊">
@@ -255,27 +283,36 @@ export function DoctorTodayHome({
             <strong>＋ 直接接诊</strong>
             <small>无需预约 · 快速创建本次就诊</small>
           </button>
-          {primaryRow ? (
+          {inProgressVisit || primaryRow ? (
             <button
-              aria-label={`继续接诊 ${visitHeaderLabel(visitHeaders[primaryRow.item.encounterId])} · ${primaryRow.stage}`}
+              aria-label={`继续接诊 ${primaryName}${primaryRow ? ` · ${primaryRow.stage}` : ""}`}
               className="start-visit-cta"
               disabled={Boolean(resumingId)}
-              onClick={() => void resumeItem(primaryRow.item)}
+              onClick={() => {
+                if (inProgressVisit) {
+                  onResumeVisit(
+                    inProgressVisit.patient,
+                    inProgressVisit.encounter,
+                  );
+                } else if (primaryRow) {
+                  void resumeItem(primaryRow.item);
+                }
+              }}
               type="button"
             >
               <strong>继续接诊</strong>
               <small>
-                {visitHeaderLabel(visitHeaders[primaryRow.item.encounterId])} ·{" "}
-                {primaryRow.stage}
+                {primaryName}
+                {primaryRow ? ` · ${primaryRow.stage}` : ""}
               </small>
             </button>
           ) : null}
         </div>
       </div>
-      {inProgressVisitName ? (
+      {inProgressVisit ? (
         <p className="home-in-progress" role="status">
-          有进行中就诊：{inProgressVisitName}
-          。可从下方继续接诊，或新开直接接诊。返回看板不会结束当前就诊。
+          有进行中就诊：{inProgressVisit.patient.displayName}
+          。可从上方继续接诊，或新开直接接诊。返回看板不会结束当前就诊。
         </p>
       ) : null}
 
@@ -450,7 +487,13 @@ export function DoctorTodayHome({
                     return (
                       <tr key={row.item.id}>
                         <td>{patientName}</td>
-                        <td>{row.stage}</td>
+                        <td>
+                          {row.stage}
+                          {(taskCountsByEncounter.get(row.item.encounterId) ??
+                            0) > 1 ? (
+                            <small>同次就诊</small>
+                          ) : null}
+                        </td>
                         <td>
                           <em className={`kpi-chip kpi-chip--${row.risk.tone}`}>
                             {row.risk.label}

@@ -3171,6 +3171,28 @@ describe("Today task board", () => {
           }),
         );
       }
+      if (url.includes("/v1/doctor-workspace/visit-headers")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              headers: ["enc-open", "enc-1"].map((encounterId) => ({
+                encounterId,
+                patient: {
+                  id: "pat-1",
+                  displayName: "张三",
+                  identityConfirmation: "not-recorded",
+                },
+                encounter: {
+                  id: encounterId,
+                  patientId: "pat-1",
+                  status: "in-progress",
+                  startedAt: "2026-09-08T01:00:00.000Z",
+                },
+              })),
+            },
+          }),
+        );
+      }
       const workspaceMatch = String(url).match(
         /\/v1\/encounters\/([^/]+)\/workspace/,
       );
@@ -3338,6 +3360,28 @@ describe("Today task board", () => {
             },
             false,
           ),
+        );
+      }
+      if (url.includes("/v1/doctor-workspace/visit-headers")) {
+        return Promise.resolve(
+          jsonResponse({
+            data: {
+              headers: ["enc-open"].map((encounterId) => ({
+                encounterId,
+                patient: {
+                  id: "pat-1",
+                  displayName: "张三",
+                  identityConfirmation: "not-recorded",
+                },
+                encounter: {
+                  id: encounterId,
+                  patientId: "pat-1",
+                  status: "in-progress",
+                  startedAt: "2026-09-08T01:00:00.000Z",
+                },
+              })),
+            },
+          }),
         );
       }
       const workspaceMatch = String(url).match(
@@ -3645,6 +3689,10 @@ describe("Today task board", () => {
     fireEvent.click(screen.getByRole("button", { name: "前往处方开立" }));
     expect(screen.getByText("当前接诊处方")).toBeInTheDocument();
     expect(
+      screen.getByRole("button", { name: "✍️ 就地开具/修改处方" }),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByText("其他处方查看方式"));
+    expect(
       screen.queryByPlaceholderText(/输入药品拼音首字母/),
     ).not.toBeInTheDocument();
     const manualButtons = screen.getAllByRole("button", {
@@ -3719,7 +3767,18 @@ describe("four-role workspace shell", () => {
       screen.queryByRole("button", { name: "首页" }),
     ).not.toBeInTheDocument();
 
+    const mobileMenu = screen.getByRole("button", { name: "展开主导航" });
+    fireEvent.click(mobileMenu);
+    expect(screen.getByRole("button", { name: "收起主导航" })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+
     fireEvent.click(screen.getByRole("button", { name: "药品" }));
+    expect(screen.getByRole("button", { name: "展开主导航" })).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
     expect(
       await screen.findByRole("heading", { name: "药品目录" }),
     ).toBeInTheDocument();

@@ -169,6 +169,39 @@ describe("doctor workspace API", () => {
     expect(response.json().data).toBeUndefined();
   });
 
+  it("skips ended encounters without failing active visit headers", async () => {
+    const clinicalGateway = gateway();
+    const base = await clinicalGateway.getDoctorWorkspace(
+      { tenantId: "tenant-a", clinicId: "clinic-a" },
+      "encounter-current",
+    );
+    clinicalGateway.getDoctorWorkspace = vi.fn(async (_context, id) => {
+      if (id === "encounter-ended")
+        throw new AppError(409, "ENCOUNTER_NOT_ACTIVE", "该就诊已结束。");
+      return { ...base, currentEncounter: { ...base.currentEncounter, id } };
+    });
+    const audit = auditRepository();
+    const app = buildApp({
+      clinicalGateway,
+      principalResolver: doctor,
+      workspaceAccessAuditRepository: audit,
+    });
+    apps.push(app);
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/doctor-workspace/visit-headers",
+      headers,
+      payload: { encounterIds: ["encounter-ended", "encounter-current"] },
+    });
+    expect(response.statusCode).toBe(200);
+    expect(
+      response
+        .json()
+        .data.headers.map((item: { encounterId: string }) => item.encounterId),
+    ).toEqual(["encounter-current"]);
+    expect(audit.recordPatientHistoryRead).toHaveBeenCalledTimes(1);
+  });
+
   it("returns the current patient only after server-side authorization, working-layer and audit controls are configured", async () => {
     const clinicalGateway = gateway();
     const encounterNoteRepository = noteRepository();

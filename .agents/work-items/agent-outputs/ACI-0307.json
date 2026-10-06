@@ -1,0 +1,122 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0307b001-2026-4306-b306-000000000001",
+  "work_item_id": "ACI-0307",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "doctor-workspace",
+  "consumer": [
+    "verification-release"
+  ],
+  "correlation_id": "0307a001-2026-4306-a306-000000000002",
+  "causation_id": "0307a001-2026-4306-a306-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "spec",
+        "uri": "repo://.agents/work-items/task-requests/ACI-0307.json",
+        "integrity_sha256": "02439c4dd7a5b440226b4d7be350d00eb72be71049c9a32afbb2d7c9fab17ec3",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "e204b80143afa097d9e3d3f86e083d5458aa572d3b46fc91cbed60c0d60371e1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0307-r2-test-receipt.md",
+      "integrity_sha256": "8985756770d631258782d82cad822bf448e5fd475f4cc3d55d9ba96962553e9e",
+      "classification": "NO_PATIENT_DATA",
+      "note": "本地实施者自测，浏览器仅无后端演练视角。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0307-INDEPENDENT-VALIDATION",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "unit_test_receipt",
+          "clinical_safety_review"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0307-OWNER-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "ui_walkthrough",
+          "governance_compliance"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "R2 本地候选修复响应式首页、候选与药品检索布局、当前 Encounter 继续接诊、批量姓名请求风暴与非活跃 409 局部跳过。预览证书仍不匹配，完整浏览器与服务端全链未验。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/workspace/DoctorTodayHome.tsx",
+      "integrity_sha256": "f13ff15b95cf9ad3120c9b7dea8f815562381325c8466e31a81d2d987863c881",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "TodayBoardResumeAndHeader@ACI-0307",
+    "ResponsiveVisitShell@ACI-0307"
+  ],
+  "risk_and_fallback": "批量患者摘要审计失败仍整体失败关闭，身份不可得不猜测。预览 TLS、原生 200% 和 100+ 任务真实复验仍阻断 R2 验收；不得生产部署或解除 GO_LIVE_WITHHELD。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "准确候选 SHA 独立复核，补有后端浏览器 320px/200% 与 100+ 任务读回。",
+      "运维修复预览证书并用标准 TLS 验证。"
+    ],
+    "blocked_by": [
+      "预览 TLS 域名不匹配",
+      "真实接诊全链与独立复核未完成"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0307-r2-test-receipt.md",
+      "integrity_sha256": "8985756770d631258782d82cad822bf448e5fd475f4cc3d55d9ba96962553e9e",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/handoffs/ACI-0307.md",
+      "integrity_sha256": "f56687202cfa4485ea3ddac5db47a1fe94f8f5aab075aa791c38529e84b840b7",
+      "classification": "NO_PATIENT_DATA",
+      "note": "独立复核待执行。"
+    },
+    "approval_principal_ref": {
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0307.json",
+      "integrity_sha256": "02439c4dd7a5b440226b4d7be350d00eb72be71049c9a32afbb2d7c9fab17ec3",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "50eaa9df263182ae8ac6380c7d8f7d29a8795e5db0a5af8b190c20de47548567"
+}

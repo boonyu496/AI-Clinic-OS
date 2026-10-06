@@ -1659,18 +1659,34 @@ export function DoctorWorkspacePanel({
                       {encounterDraftWriteCopy.viewDraftAction}
                     </Button>
                   ) : null}
+                  {!draftWritesLocked && onOpenManualPrescription ? (
+                    <details>
+                      <summary>其他处方查看方式</summary>
+                      <Button
+                        onClick={() => onOpenManualPrescription()}
+                        type="button"
+                        variant="secondary"
+                      >
+                        {visibleDraftCopy.manualEntryAction}
+                      </Button>
+                    </details>
+                  ) : null}
                   <Button
-                    onClick={() => onOpenManualPrescription?.()}
+                    onClick={() => {
+                      setInlinePadOpen(!inlinePadOpen);
+                      if (!inlinePadOpen) {
+                        window.requestAnimationFrame(() => {
+                          const input =
+                            document.querySelector<HTMLInputElement>(
+                              "#visit-drug-search input",
+                            );
+                          input?.scrollIntoView?.({ block: "center" });
+                          input?.focus();
+                        });
+                      }
+                    }}
                     type="button"
-                    variant="secondary"
-                    disabled={!onOpenManualPrescription || draftWritesLocked}
-                  >
-                    {visibleDraftCopy.manualEntryAction}
-                  </Button>
-                  <Button
-                    onClick={() => setInlinePadOpen(!inlinePadOpen)}
-                    type="button"
-                    variant="secondary"
+                    variant="primary"
                     disabled={draftWritesLocked}
                   >
                     {inlinePadOpen ? "收起就地处方笺" : "✍️ 就地开具/修改处方"}
