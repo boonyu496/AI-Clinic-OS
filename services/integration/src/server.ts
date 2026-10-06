@@ -65,6 +65,7 @@ import {
   PostgresStopWriteAuditRepository,
 } from "./database/stop-write-repository.js";
 import { DefaultAuthoritativeReconciliationVerifier } from "./adapters/stop-write/default-authoritative-reconciliation-verifier.js";
+import { LocalDrugCatalogWriter } from "./database/local-drug-catalog-writer.js";
 
 const environment = parseEnvironment(process.env);
 const clinicalGateway =
@@ -129,6 +130,9 @@ const platformClinicRegistry = databaseDependencies
   : undefined;
 const clinicMedicalProfileRepository = databaseDependencies
   ? new PostgresClinicMedicalProfileRepository(databaseDependencies.database)
+  : undefined;
+const drugCatalogWriter = databaseDependencies
+  ? new LocalDrugCatalogWriter(databaseDependencies.database)
   : undefined;
 const clinicalScribeRepository = databaseDependencies
   ? new PostgresClinicalScribeRepository(databaseDependencies.database)
@@ -584,6 +588,12 @@ const app = buildApp({
   ...(aiDraftApplicationService ? { aiDraftApplicationService } : {}),
   ...(stopWriteLatchRepository ? { stopWriteLatchRepository } : {}),
   ...(stopWriteAuditRepository ? { stopWriteAuditRepository } : {}),
+  ...(drugCatalogWriter
+    ? {
+        drugCatalogWriter,
+        drugIntakeDraftStore: drugCatalogWriter,
+      }
+    : {}),
   authoritativeReconciliationVerifier,
 });
 
