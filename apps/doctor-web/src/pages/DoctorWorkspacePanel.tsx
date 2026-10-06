@@ -792,6 +792,14 @@ export function DoctorWorkspacePanel({
     void getDoctorWorkspace(encounter.id)
       .then((result) => {
         if (!active) return;
+        if (
+          result.currentEncounter.id !== encounter.id ||
+          result.currentEncounter.patientId !== encounter.patientId ||
+          result.patient.id !== encounter.patientId ||
+          !result.patient.displayName.trim()
+        ) {
+          throw new Error("当前就诊患者身份无法核对，请重新打开接诊。");
+        }
         setWorkspace(result);
         setWorkspaceState("ready");
       })
@@ -1345,15 +1353,10 @@ export function DoctorWorkspacePanel({
                   </span>
                   <span className="v4-patient-tag v4-tag-mrn">
                     <span className="v4-mrn-label">病历号: </span>
-                    <span>
-                      {workspace.patient.patientNumber ?? "DEMO-202609-068"}
-                    </span>
+                    <span>{workspace.patient.patientNumber || "未登记"}</span>
                   </span>
 
-                  {/* 医保/身份核验胶囊 - 翡翠绿线框 */}
-                  <span className="v4-patient-pill v4-pill--insurance">
-                    ✓ 医保已核验
-                  </span>
+                  <span className="v4-patient-pill">医保状态未知</span>
 
                   <span
                     className={

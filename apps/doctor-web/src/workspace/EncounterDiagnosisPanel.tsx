@@ -36,7 +36,7 @@ export function EncounterDiagnosisPanel({
   const catalog = profileReady ? diagnosisCatalogFor(medicalProfile) : [];
   const signingEnabled =
     profileReady && formalDiagnosisSigningEnabled(medicalProfile);
-  const [selectedCode, setSelectedCode] = useState(catalog[0]?.code ?? "");
+  const [selectedCode, setSelectedCode] = useState("");
   const [customDisplay, setCustomDisplay] = useState("");
   const [customCode, setCustomCode] = useState("");
   const [isCustom, setIsCustom] = useState(false);
@@ -46,14 +46,23 @@ export function EncounterDiagnosisPanel({
   const [errorMessage, setErrorMessage] = useState<string | undefined>();
 
   useEffect(() => {
-    setSelectedCode(catalog[0]?.code ?? "");
+    setSelectedCode("");
     setIsCustom(false);
     setCustomCode("");
     setCustomDisplay("");
-  }, [medicalProfile?.medicineType, medicalProfile?.configured, profileStatus]);
+  }, [
+    encounterId,
+    medicalProfile?.medicineType,
+    medicalProfile?.configured,
+    profileStatus,
+  ]);
 
-  const selected =
-    catalog.find((item) => item.code === selectedCode) ?? catalog[0];
+  const selected = catalog.find((item) => item.code === selectedCode);
+  const canConfirm =
+    signingEnabled &&
+    (isCustom
+      ? Boolean(customDisplay.trim() && customCode.trim())
+      : Boolean(selected));
 
   async function handleConfirm(e: React.FormEvent) {
     e.preventDefault();
@@ -156,6 +165,25 @@ export function EncounterDiagnosisPanel({
         </ul>
       ) : null}
 
+      {signingEnabled ? (
+        <label className="v4-dx-search">
+          选择常用诊断
+          <select
+            onChange={(e) => {
+              setIsCustom(false);
+              setSelectedCode(e.target.value);
+            }}
+            value={selectedCode}
+          >
+            <option value="">请医生主动选择诊断</option>
+            {catalog.map((diag) => (
+              <option key={`${diag.system}:${diag.code}`} value={diag.code}>
+                {diag.label}
+              </option>
+            ))}
+          </select>
+        </label>
+      ) : null}
       <div className="v4-dx-golden-row">
         <div className="v4-dx-golden-search">
           <span className="v4-search-icon" aria-hidden="true">
@@ -174,7 +202,7 @@ export function EncounterDiagnosisPanel({
         </div>
         <button
           className="v4-dx-golden-pill"
-          disabled={status === "saving" || !signingEnabled}
+          disabled={status === "saving" || !canConfirm}
           onClick={(e) => void handleConfirm(e)}
           title={
             signingEnabled
@@ -183,19 +211,25 @@ export function EncounterDiagnosisPanel({
           }
           type="button"
         >
-          <span className="v4-dx-pill-check" aria-hidden="true">
-            ✓
-          </span>
+          {canConfirm ? (
+            <span className="v4-dx-pill-check" aria-hidden="true">
+              ✓
+            </span>
+          ) : null}
           <strong>
-            {signingEnabled && selected
-              ? `${selected.display} (${selected.code})`
-              : "正式签署不可用"}
+            {!signingEnabled
+              ? "正式签署不可用"
+              : isCustom && canConfirm
+                ? `${customDisplay.trim()} (${customCode.trim()})`
+                : selected
+                  ? `${selected.display} (${selected.code})`
+                  : "请先选择诊断"}
           </strong>
         </button>
       </div>
 
-      <details className="visually-hidden">
-        <summary>诊断录入高级与测试控制</summary>
+      <details>
+        <summary>手动输入诊断编码</summary>
         <div className="v4-dx-mode">
           <Button
             onClick={() => setIsCustom(false)}
@@ -212,22 +246,7 @@ export function EncounterDiagnosisPanel({
             自定义诊断录入
           </Button>
         </div>
-        {!isCustom ? (
-          <label className="v4-dx-search">
-            选择常用诊断
-            <select
-              onChange={(e) => setSelectedCode(e.target.value)}
-              value={selectedCode}
-              disabled={!signingEnabled}
-            >
-              {catalog.map((diag) => (
-                <option key={`${diag.system}:${diag.code}`} value={diag.code}>
-                  {diag.label}
-                </option>
-              ))}
-            </select>
-          </label>
-        ) : (
+        {isCustom ? (
           <div className="v4-dx-custom">
             <label>
               诊断名称
@@ -250,14 +269,14 @@ export function EncounterDiagnosisPanel({
               />
             </label>
           </div>
-        )}
+        ) : null}
         {errorMessage ? (
           <div className="form-error" role="alert">
             {errorMessage}
           </div>
         ) : null}
         <Button
-          disabled={status === "saving" || !signingEnabled}
+          disabled={status === "saving" || !canConfirm}
           onClick={(e) => void handleConfirm(e)}
           type="button"
         >

@@ -1,0 +1,68 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0306",
+  "title": "全系统修复计划 R1：患者身份与诊断签署误导修复",
+  "construction_phase": "UI",
+  "status": "IMPLEMENTED_CANDIDATE",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinic-remediation",
+  "objective": "按项目所有者指令实施 R1。去除虚构病历号与无来源医保核验；处方签署页以当前 Encounter 的受保护患者身份显示和失败关闭；诊断初始无预选，须医师主动选择并再次确认。候选完成后与后续切片统一由其他 AI 独立复核。",
+  "non_goals": [
+    "不修改 Medplum 正式患者或诊断记录",
+    "不改变服务端患者绑定、签署资格、审计和安全引擎策略",
+    "不执行生产部署、推送、旧版删除或真实患者操作"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:\\Temp\\ai-clinic-os-handoff.md",
+    ".agents/work-items/ACI-0306.json",
+    ".agents/work-items/task-requests/ACI-0306.json",
+    ".agents/work-items/human-gates/ACI-0306-owner-task-direction.md",
+    ".agents/work-items/handoffs/ACI-0306.md",
+    ".agents/work-items/agent-outputs/ACI-0306.json",
+    ".agents/work-items/evidence/ACI-0306-r1-test-receipt.md",
+    "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+    "apps/doctor-web/src/workspace/DoctorWorkspaceView.tsx",
+    "apps/doctor-web/src/workspace/DoctorWorkspaceView.test.tsx",
+    "apps/doctor-web/src/workspace/EncounterDiagnosisPanel.tsx",
+    "apps/doctor-web/src/workspace/EncounterDiagnosisPanel.test.tsx",
+    "apps/doctor-web/src/AppPrescriptionPanel.tsx",
+    "apps/doctor-web/src/AppPrescriptionPanel.test.tsx",
+    "apps/doctor-web/src/App.test.tsx"
+  ],
+  "forbidden_actions": [
+    "禁止根据姓名推断患者身份或医保状态",
+    "禁止为患者自动预选或自动签署诊断",
+    "禁止以客户端显示代替服务端患者绑定和签署权限",
+    "禁止实施者自我最终验收或解除 GO_LIVE_WITHHELD"
+  ],
+  "acceptance_criteria": [
+    "无病历号时显示未登记，医保状态未知时不显示已核验；切换患者不残留旧状态",
+    "处方签署页从 Encounter 受保护读取患者身份，读取失败或身份不一致时不允许正式签方",
+    "诊断初始为空，目录顺序变化不产生预选；主动选诊断后仍需医师确认才能提交",
+    "针对性回归、类型检查和现有安全门禁通过；未运行项和风险如实交接"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "copilot@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0306.json",
+    "integrity_sha256": "cd56729bc3826eb44d59e2579aa8bb2225cc0de1c7374cbcbd794b49ec907c1c"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/human-gates/ACI-0306-owner-task-direction.md",
+    "integrity_sha256": "7ce011f19500b649c39a30e2ad2e56d17bb6d35739167ec24fae6dd2d4c7c65c"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0306.json",
+    "integrity_sha256": "4b5bcf0e0142e8b584bf0b043769fffd4d211c450fdffcd1374ce621105eeb96"
+  },
+  "integrity_sha256": "6d5488e703964bef5697c9bac0cf2bc33543d2535c34d3123a6b0ca2a4da5a7a"
+}

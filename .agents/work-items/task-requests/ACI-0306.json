@@ -1,0 +1,51 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0306a001-2026-4306-a306-000000000001",
+  "work_item_id": "ACI-0306",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "orchestrator",
+  "correlation_id": "0306a001-2026-4306-a306-000000000002",
+  "causation_id": "0306a001-2026-4306-a306-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "evidence": [],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0306-INDEPENDENT-VALIDATION",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["unit_test_receipt", "clinical_safety_review"]
+      },
+      {
+        "gate_id": "GATE-ACI0306-OWNER-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["ui_walkthrough", "governance_compliance"]
+      }
+    ]
+  },
+  "description": "执行全系统修复计划 R1：去除患者病历号及医保核验的虚构事实；处方笺显示与当前 Encounter 绑定的患者身份，缺失或读取失败时阻断正式签方；诊断不预选目录首项，须医生主动选择并确认。保持 Medplum 患者/诊断事实源与现行权限和审计边界。",
+  "requested_actions": [
+    "修正 DoctorWorkspacePanel 虚构病历号及无来源医保已核验文案",
+    "修正处方签署入口患者身份读取和失败关闭",
+    "修正 EncounterDiagnosisPanel 空白诊断预选与可见签署按钮",
+    "补相关 UI/策略回归并保留候选供独立复核"
+  ],
+  "constraints": [
+    "不得编造患者身份、医保状态或诊断",
+    "不得削弱服务端患者绑定、医生签署资格、审计或安全引擎",
+    "不得触碰真实患者业务数据、生产部署或旧版删除",
+    "实施者不得对自己候选作最终独立复核"
+  ]
+}

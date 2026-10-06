@@ -906,6 +906,12 @@ describe("Doctor Web patient slice", () => {
     render(<DoctorWorkspacePanel encounter={workspace.currentEncounter} />);
 
     expect(await screen.findByText("接诊临床诊断签署")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "确认签署当前诊断" }),
+    ).toBeDisabled();
+    fireEvent.change(screen.getByLabelText("选择常用诊断"), {
+      target: { value: "J06.9" },
+    });
     const confirmButton = screen.getByRole("button", {
       name: "确认签署当前诊断",
     });
@@ -947,6 +953,9 @@ describe("Doctor Web patient slice", () => {
     );
 
     expect(await screen.findByText("✓ 身份已人工确认")).toBeInTheDocument();
+    expect(screen.getByText("MRN-7")).toBeInTheDocument();
+    expect(screen.getByText("医保状态未知")).toBeInTheDocument();
+    expect(screen.queryByText("医保已核验")).not.toBeInTheDocument();
     expect(
       screen.getByText(
         "当前数据来自受范围保护的临床来源；本接诊已通过服务端人工确认门禁。确认回执不是 Patient 临床事实。",
@@ -990,6 +999,10 @@ describe("Doctor Web patient slice", () => {
     );
 
     expect(await screen.findByText("暂无既往就诊记录")).toBeInTheDocument();
+    expect(screen.getByText("病历号:").parentElement).toHaveTextContent(
+      "未登记",
+    );
+    expect(screen.queryByText("DEMO-202609-068")).not.toBeInTheDocument();
     vi.stubGlobal(
       "fetch",
       vi.fn((url: string) =>

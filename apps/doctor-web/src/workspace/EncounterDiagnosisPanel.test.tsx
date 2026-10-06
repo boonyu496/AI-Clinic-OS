@@ -47,6 +47,11 @@ describe("EncounterDiagnosisPanel", () => {
       />,
     );
     expect(screen.getByRole("status")).toHaveTextContent("医学类型未配置");
+    expect(screen.getByRole("button", { name: "请先选择诊断" })).toBeDisabled();
+    expect(confirmEncounterCondition).not.toHaveBeenCalled();
+    fireEvent.change(screen.getByLabelText("选择常用诊断"), {
+      target: { value: "J06.9" },
+    });
     fireEvent.click(screen.getByRole("button", { name: /急性上呼吸道感染/ }));
     await waitFor(() =>
       expect(confirmEncounterCondition).toHaveBeenCalledWith(

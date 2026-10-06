@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0.0",
+  "message_id": "0306b001-2026-4306-b306-000000000001",
+  "work_item_id": "ACI-0306",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "doctor-workspace",
+  "consumer": [
+    "verification-release"
+  ],
+  "correlation_id": "0306a001-2026-4306-a306-000000000002",
+  "causation_id": "0306a001-2026-4306-a306-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "spec",
+        "uri": "repo://.agents/work-items/task-requests/ACI-0306.json",
+        "integrity_sha256": "cd56729bc3826eb44d59e2579aa8bb2225cc0de1c7374cbcbd794b49ec907c1c",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "2.0.0",
+      "expires_at": "2026-12-31T00:00:00Z",
+      "scope_hash": "e204b80143afa097d9e3d3f86e083d5458aa572d3b46fc91cbed60c0d60371e1"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0306-r1-test-receipt.md",
+      "integrity_sha256": "d187268f444e31d0c82c99658e3cfbf7d96b60b1a0c144de962f2dd6e265e2aa",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者自测，非独立验收。"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0306-INDEPENDENT-VALIDATION",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "unit_test_receipt",
+          "clinical_safety_review"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0306-OWNER-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "ui_walkthrough",
+          "governance_compliance"
+        ]
+      }
+    ]
+  },
+  "claim_status": "IMPLEMENTED_CANDIDATE",
+  "summary": "修正患者编号及医保未知状态，处方页按当前就诊受保护读取和校验患者身份，诊断无默认预选。已完成本地定向自测；未执行外部事实源读回、浏览器端到端与独立复核。",
+  "artifacts": [
+    {
+      "kind": "code",
+      "uri": "repo://apps/doctor-web/src/workspace/DoctorWorkspaceView.tsx",
+      "integrity_sha256": "94e3f54c99bf237b02839f0dc41eec2b8368d9cf96c586b6157c23158c0d6ae4",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "DoctorWorkspacePatientIdentity@ACI-0306"
+  ],
+  "risk_and_fallback": "身份读取失败或与当前就诊不一致时阻断处方签署页。保持既有服务端绑定、审计和医师签署检查；独立复核及所有者签收前禁止生产发布。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "整计划候选冻结后，其他 AI 对准确 SHA 独立复核并完成受控浏览器与事实源验证。"
+    ],
+    "blocked_by": [
+      "独立复核和所有者签收尚未执行"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "test",
+      "uri": "repo://.agents/work-items/evidence/ACI-0306-r1-test-receipt.md",
+      "integrity_sha256": "d187268f444e31d0c82c99658e3cfbf7d96b60b1a0c144de962f2dd6e265e2aa",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/handoffs/ACI-0306.md",
+      "integrity_sha256": "8c343f9e3628f85c653b719dbf1c2c65cc87409ca763b42e108c6bd9df561301",
+      "classification": "NO_PATIENT_DATA",
+      "note": "预定独立复核，尚未执行。"
+    },
+    "approval_principal_ref": {
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0306.json",
+      "integrity_sha256": "cd56729bc3826eb44d59e2579aa8bb2225cc0de1c7374cbcbd794b49ec907c1c",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "ef3dd66d58ae7524f28ead4409f3be41bf23bd883c0d809c1493b80489d21fd5"
+}
