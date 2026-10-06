@@ -19527,4 +19527,3 @@ epo:// 原始哈希/自哈希复算 PASS；四份治理 JSON Schema PASS；git d
 - 阻塞与剩余风险：VR-030801 的 F01、F02 映射默认值、F03 未知结果、F04、F05 数据库约束、F06、F07、F08 事实源回读仍开；返修者不能为自身候选终验。
 - 下一步明确动作：按 VR-030801 冻结真实 ERP/货位合同与 ADR，补 durable 适配、事务审计和负例、真实 ERP/PostgreSQL/浏览器证据；由非 codex@host 主体复核新 exact SHA，再交所有者作发布决策。
 - 建议使用的技能：`docs/governance/INDEPENDENT-REVIEW-PROTOCOL.md`；无生产 QA 操作。
-
