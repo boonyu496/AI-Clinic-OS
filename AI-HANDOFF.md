@@ -19503,3 +19503,15 @@ epo:// 原始哈希/自哈希复算 PASS；四份治理 JSON Schema PASS；git d
 - 阻塞与剩余风险：R9/R10 范围状态、ACI-0301 工单/审批与线上运行工件仍需 R0 exact-SHA 核对；QA 报告在共享工作树未跟踪，接手者先确认归属并保全；ERP 主机与角色全路径未回读；计划未进入共享主线，也未获新的发布授权。
 - 下一步明确动作：治理负责人从唯一真相链发放 R0 受控工单，非原实施者复核证据差异；所有者对本计划准确提交及范围作采纳决定后，再依 R1–R8 分批实施和独立验收。任何 AI 不得把计划当作代码/部署授权。
 - 建议使用的技能：`clinic-production-qa`（线上复核），`karpathy-guidelines`（最小切片实施）。
+## 2026-10-06 08:12:00 +08:00｜codex@host｜执行修复计划 R0：范围与运行态证据归一
+
+- 状态：R0_IMPLEMENTER_CANDIDATE / AWAITING_INDEPENDENT_REVIEW；不构成 ACI-0301 原审批改写、产品修复或上线许可。
+- 任务目标：依所有者指令开始执行 2026-10-05 全系统计划，从 R0 核对 48 必交项、六个药品录入入口、源码候选与公网运行态。
+- 完成结果：独立分支 `codex/clinic-remediation-plan-20261005` 新增 48 行对照矩阵 `docs/governance/CLINIC-R0-EVIDENCE-RECONCILIATION-2026-10-06.md`（文档提交 `6b8cd5d7`）；R9/R10 都为 57 项，R10 仅 23 TESTED、25 UNVERIFIED；R9 行证据链接缺 21 个、R10 0 个。药品资料三入口和进货手动入口不在原 48 项单列；DISP-04/08/09 在受审候选与公网仍无可用入口。原 R9、R10、审批保持原件。
+- 公网与远端只读：网页/ready HTTP 200；`index-DCcttbV8.js` SHA-256 `79473fa93972d5bc506cb4c74d77e7bbb39e0ff09fca53c2cf6335a0caf2a90a` 且含采购/库位能力缺口；临床机 current 指向 `aci0274-0276-fa393d4-oidc-tenant-20260924`；Integration 镜像 ID `sha256:58da48d316d9175b8594d83229654771f670a9b5eb83e2709944fac0ea958139`，可写层差异 1113 行，未归因 exact Git SHA；经营机 SSH 超时。未写患者/ERP/审计数据，未删旧版。
+- 变更文件：`docs/governance/CLINIC-R0-EVIDENCE-RECONCILIATION-2026-10-06.md`、`docs/README.md`、本交接、`AI-ONDUTY.md`、`C:\Temp\ai-clinic-os-handoff.md`。
+- 检查：48 行且无重复枚举；报告链接存在；`git diff --check` PASS。未跑产品测试（无业务代码变更），未做管理员/护士角色或真实 ERP/FHIR 业务回读。
+- 数据归属/权限/审计/临床安全：无业务写入；保持 Medplum 临床事实、ERP 经营事实与 Integration 编排边界；人工建档/进货确认和审计失败关闭仍为后续工单硬门禁；`GO_LIVE_WITHHELD` 未变。
+- 阻塞或剩余风险：R0 实施者不能自签独立复核；R10 与当前主线/审批状态差异、运行容器可写层来源、经营机和角色全链尚未闭合。不能进入 R1 正式实施或发布。
+- 下一步明确动作：由非本轮实施者按 exact SHA 独立复核 R0，治理负责人据结果修订受控分母并发放小工单；R1 优先修患者身份/诊断签署误导，随后执行药品两类三入口与位置切片。旧版须逐个证明可退役后再处理。
+- 建议使用的技能：`clinic-production-qa`（线上复验），`karpathy-guidelines`（后续最小修复）。
