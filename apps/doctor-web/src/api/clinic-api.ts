@@ -632,8 +632,17 @@ interface ApiErrorPayload {
   };
 }
 
-const tenantId = import.meta.env.VITE_CLINIC_TENANT_ID || "tenant-local";
-const clinicId = import.meta.env.VITE_CLINIC_ID || "clinic-local";
+const isLiveBoonaiHost =
+  typeof window !== "undefined" &&
+  (window.location.hostname === "clinic.boonai.cn" ||
+    window.location.hostname === "clinic-preview.boonai.cn");
+
+const tenantId =
+  import.meta.env.VITE_CLINIC_TENANT_ID ||
+  (isLiveBoonaiHost ? "CLN-PROD-001" : "tenant-local");
+const clinicId =
+  import.meta.env.VITE_CLINIC_ID ||
+  (isLiveBoonaiHost ? "CLN-MAIN-001" : "clinic-local");
 let staffAccessToken: { value: string; expiresAt: number } | undefined;
 
 /**

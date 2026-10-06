@@ -61,22 +61,46 @@ export function readStaffOidcConfig(): StaffOidcConfig | undefined {
     typeof window !== "undefined" &&
     (window.location.origin === "https://clinic-preview.boonai.cn" ||
       window.location.hostname === "clinic-preview.boonai.cn");
+  const isProdHost =
+    typeof window !== "undefined" &&
+    (window.location.origin === "https://clinic.boonai.cn" ||
+      window.location.hostname === "clinic.boonai.cn");
 
   const issuer =
     import.meta.env.VITE_STAFF_OIDC_ISSUER?.trim() ||
-    (isPreviewHost ? "https://clinic-preview.boonai.cn/dex" : "");
+    (isProdHost
+      ? "https://clinic.boonai.cn/dex"
+      : isPreviewHost
+        ? "https://clinic-preview.boonai.cn/dex"
+        : "");
   const clientId =
     import.meta.env.VITE_STAFF_OIDC_CLIENT_ID?.trim() ||
-    (isPreviewHost ? "ai-clinic-integration" : "");
+    (isProdHost
+      ? "ai-clinic-doctor-web"
+      : isPreviewHost
+        ? "ai-clinic-integration"
+        : "");
   const authorizationEndpoint =
     import.meta.env.VITE_STAFF_OIDC_AUTHORIZATION_ENDPOINT?.trim() ||
-    (isPreviewHost ? "https://clinic-preview.boonai.cn/dex/auth" : "");
+    (isProdHost
+      ? "https://clinic.boonai.cn/dex/auth"
+      : isPreviewHost
+        ? "https://clinic-preview.boonai.cn/dex/auth"
+        : "");
   const tokenEndpoint =
     import.meta.env.VITE_STAFF_OIDC_TOKEN_ENDPOINT?.trim() ||
-    (isPreviewHost ? "https://clinic-preview.boonai.cn/dex/token" : "");
+    (isProdHost
+      ? "https://clinic.boonai.cn/dex/token"
+      : isPreviewHost
+        ? "https://clinic-preview.boonai.cn/dex/token"
+        : "");
   const configuredRedirectUri =
     import.meta.env.VITE_STAFF_OIDC_REDIRECT_URI?.trim() ||
-    (isPreviewHost ? "https://clinic-preview.boonai.cn/auth/callback" : "");
+    (isProdHost
+      ? "https://clinic.boonai.cn/auth/callback"
+      : isPreviewHost
+        ? "https://clinic-preview.boonai.cn/auth/callback"
+        : "");
   const redirectUri =
     configuredRedirectUri ||
     (typeof window === "undefined"
