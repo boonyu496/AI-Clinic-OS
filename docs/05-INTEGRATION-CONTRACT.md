@@ -294,3 +294,20 @@ ACI-0187 将 intent 终态转换限定为单调状态：只有 `PENDING` 可被�
 ## ACI-0302 合成演练安全事实写入契约
 
 `POST /v1/encounters/:encounterId/safety-observations` 仅接受受权且具备医师资格的操作者，在当前 tenant/clinic/Encounter 范围内显式提交已核实的安全事实。`facts` 可包含已核实的妊娠或哺乳阴性、肝肾功能未见受损及无红旗风险；`noKnownAllergy: true` 是独立的无已知过敏确认。两者至少提交一项，空提交拒绝。临床事实写入 Medplum `Observation`/`AllergyIntolerance`，空记录及未勾选项目保持未建立，不因页面操作自动补为阴性。该软件切片仍待 exact-SHA 独立复核与合成云机重放，不构成整套 G3 或生产准入。
+
+## 基层诊所表格/照片进货合同候选（2026-10-07）
+
+- POST `/v1/clinic-admin/drugs/import-draft` 仅解析；POST `/drugs/import-confirm` 按人工核对结果逐行建档并返回 created/existing/failedRows，部分成功原行保留。
+- POST `/v1/clinic-admin/inventory/intake-parse-draft` 接受表格 matrix 或识别文本；POST `/intake-draft` 保存可未齐全草稿；PUT `/intake-drafts/:draftId` 必须 expectedVersion，变更保留原/新快照审计。
+- GET `/intake-options` 只返回本诊所可信仓库、供应商和商品候选；POST `/suppliers` 需要完整名称、humanVerified 及主数据管理授权。
+- POST `/intake-post` 使用原草稿/操作 identity；先返回原生收货单 preview 金额，核对后再 submit。单位/过期/商品错误仅在尚无原生单据时可修改草稿；未知结果或已有单据必须保留原键对账。已 POSTED 重放返回原库存证据，同键异载荷拒绝。
+
+服务器校验行事实与保存草稿一致、库存商品身份/单位/批次/效期、可信 company/warehouse、供应商范围、原生字段唯一约束。审计或外部依赖失败返回有 correlation_id 的类型化错误，不伪造库存。表格文件哈希+工作表重放找回原单，不重新增加库存。限额、迁移、受控测试和剩余准入见 [实施报告](governance/DRUG-IMPORT-IMPLEMENTATION-2026-10-07.md)。
+
+2026-10-07 功能核对补充：GET `/v1/clinic-admin/inventory/intake-drafts` 增加可选 limit（1–100，默认20）和 offset（0–1000000，默认0），保持原 drafts 数组响应；按 created_at/id 倒序稳定分页，tenant/clinic过滤不变。采购收货每页20项，额外读1项确定更早记录入口，不影响库存写入。
+
+### 2026-10-07 原单修正与多页输入
+
+现有草稿更新接口允许已知 REVIEW_REQUIRED、无活动租约/未知错误的未提交原单修订；服务端在 0073 revision_from_json 保存旧输入，客户端不能提交 revisionFrom。写前追加版本/修改审计，清除旧金额确认；原 native 单据按旧快照核对后 PUT，重读新载荷并返回 REVIEW_REQUIRED，再次确认后才提交。回读失败保留旧快照和原操作身份，仅按原单恢复，不能继续编辑或换键再入库。重复核对已 POSTED 记录保留第一次记录的入库时间。无新增 HTTP 端点或财务接口。
+
+照片/PDF在浏览器同源识别，最多10份/10页、单份8 MB、总24 MB；有序原文件哈希防止同文件组合重复导入。多页不同表头分段解析；不能省略失败页后宣称完整。仅识别文本/源哈希进入受保护草稿，原图不上传；模糊、加密、损坏文件提示照片或手工输入。

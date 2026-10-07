@@ -1,5 +1,9 @@
 import type { FastifyInstance, FastifyRequest } from "fastify";
-import { authorizationActionIds } from "../domain/authorization-actions.js";
+import { createHash } from "node:crypto";
+import {
+  authorizationActionIds,
+  authorizationActionDefinition,
+} from "../domain/authorization-actions.js";
 import type {
   AuthenticatedPrincipal,
   AuthorizationAction,
@@ -23,20 +27,26 @@ import type { DrugCatalogReader } from "../ports/drug-catalog-reader.js";
 import type { ClinicalDrugErpMappingRepository } from "../ports/clinical-drug-erp-mapping-repository.js";
 import {
   createDrugManualSchema,
-  intakeDraftLineSchema,
+  confirmDrugImportRowSchema,
+  saveIntakeDraftLineSchema,
+  parseCsvRows,
+  parseDrugCatalogMatrix,
   parseDrugCatalogOcrText,
-  parseDrugCatalogSpreadsheet,
+  parseIntakeMatrix,
   parseIntakeOcrText,
-  parseIntakeSpreadsheet,
   postIntakeSchema,
+  suggestIntakeInventoryItems,
   updateShelfLocationSchema,
   type DrugCatalogImportDraftRow,
   type IntakeDraftLine,
+  type IntakeLayoutDetectionResult,
+  type IntakeTargetField,
 } from "../domain/drug-intake-shelf.js";
 import type {
   DrugCatalogWriter,
   DrugIntakeDraftStore,
 } from "../ports/drug-catalog-writer.js";
+import type { ErpNextPurchaseReceiptWriter } from "../ports/erpnext-item-intake-writer.js";
 
 export interface ClinicAdminRouteOptions {
   clinicProfileReadPort?: ClinicProfileReadPort;
@@ -51,12 +61,35 @@ export interface ClinicAdminRouteOptions {
   clinicalDrugErpMappingRepository?: ClinicalDrugErpMappingRepository;
   drugCatalogWriter?: DrugCatalogWriter;
   drugIntakeDraftStore?: DrugIntakeDraftStore;
+  drugImportErpWriter?: ErpNextPurchaseReceiptWriter;
   now?: () => Date;
 }
 
 function firstHeader(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
 }
+
+const customMappingSchema = z
+  .partialRecord(
+    z.enum([
+      "drugName",
+      "specification",
+      "uom",
+      "batchId",
+      "expiryDate",
+      "quantity",
+      "unitPrice",
+      "shelfLocation",
+      "erpItemCode",
+      "manufacturer",
+    ]),
+    z.number().int().min(-1).max(255),
+  )
+  .optional();
+
+const importMatrixSchema = z
+  .array(z.array(z.string().max(8192)).max(128))
+  .max(1001);
 
 function requestContext(request: FastifyRequest): ResourceScope {
   return requestContextSchema.parse({
@@ -102,7 +135,11 @@ async function resolveAuthorizedActor(
   request: FastifyRequest,
   options: ClinicAdminRouteOptions,
   action: AuthorizationAction,
-): Promise<{ context: ResourceScope; principal: AuthenticatedPrincipal }> {
+): Promise<{
+  context: ResourceScope;
+  principal: AuthenticatedPrincipal;
+  auditRole: string;
+}> {
   const context = requestContext(request);
   const principalResolver = requireConfigured(
     options.principalResolver,
@@ -116,7 +153,16 @@ async function resolveAuthorizedActor(
   );
   const principal = await principalResolver.resolve(request);
   requireAllowed(authorizationService, principal, action, context);
-  return { context, principal };
+  const allowed = authorizationActionDefinition(action).allowedRoles;
+  const auditRole =
+    principal.roleAssignments.find(
+      (assignment) =>
+        assignment.active &&
+        assignment.tenantId === context.tenantId &&
+        assignment.clinicId === context.clinicId &&
+        allowed.includes(assignment.role),
+    )?.role ?? "UNKNOWN";
+  return { context, principal, auditRole };
 }
 
 const consentMaterialBodySchema = z
@@ -394,7 +440,7 @@ export function registerClinicAdminRoutes(
   );
 
   app.post("/v1/clinic-admin/drugs", async (request) => {
-    const { context, principal } = await resolveAuthorizedActor(
+    const { context, principal, auditRole } = await resolveAuthorizedActor(
       request,
       options,
       authorizationActionIds.DRUG_CATALOG_WRITE,
@@ -410,7 +456,7 @@ export function registerClinicAdminRoutes(
       body,
       {
         id: principal.id,
-        role: principal.roleAssignments[0]?.role ?? "CLINIC_ADMIN",
+        role: auditRole,
       },
       request.id,
     );
@@ -418,20 +464,52 @@ export function registerClinicAdminRoutes(
   });
 
   app.post("/v1/clinic-admin/drugs/import-draft", async (request) => {
-    await resolveAuthorizedActor(
+    const { context } = await resolveAuthorizedActor(
       request,
       options,
       authorizationActionIds.DRUG_CATALOG_WRITE,
     );
-    const schema = z.object({
-      type: z.enum(["SPREADSHEET", "OCR_IMAGE"]),
-      content: z.string().min(1, "导入内容不能为空"),
-    });
+    const schema = z
+      .object({
+        type: z.enum(["SPREADSHEET", "OCR_IMAGE"]),
+        content: z.string().max(512_000).optional(),
+        matrix: importMatrixSchema.optional(),
+        customMapping: customMappingSchema,
+      })
+      .refine(
+        (data) =>
+          (data.content && data.content.trim().length > 0) ||
+          (data.matrix && data.matrix.length > 0),
+        {
+          message: "导入内容不能为空",
+        },
+      );
     const body = schema.parse(request.body);
-    const rows =
-      body.type === "SPREADSHEET"
-        ? parseDrugCatalogSpreadsheet(body.content)
-        : parseDrugCatalogOcrText(body.content);
+    let rows: DrugCatalogImportDraftRow[] = [];
+    let layout: IntakeLayoutDetectionResult | undefined;
+
+    const writer = options.drugCatalogWriter;
+    const existingLocations = writer?.getExistingShelfLocationsMap
+      ? await writer.getExistingShelfLocationsMap(context)
+      : new Map<string, string>();
+
+    if (body.type === "SPREADSHEET") {
+      const matrix = importMatrixSchema.parse(
+        body.matrix && body.matrix.length > 0
+          ? body.matrix
+          : parseCsvRows(body.content || ""),
+      );
+      const res = parseDrugCatalogMatrix(
+        matrix,
+        body.customMapping as
+          Partial<Record<IntakeTargetField, number>> | undefined,
+        existingLocations,
+      );
+      rows = res.rows;
+      layout = res.layout;
+    } else {
+      rows = parseDrugCatalogOcrText(body.content || "", existingLocations);
+    }
 
     const validCount = rows.filter((r) => r.status === "VALID").length;
     return {
@@ -439,13 +517,21 @@ export function registerClinicAdminRoutes(
         rows,
         totalCount: rows.length,
         validCount,
+        layout: layout
+          ? {
+              headerRowIndex: layout.headerRowIndex,
+              headers: layout.headers,
+              fieldIndices: layout.fieldIndices,
+              ignoredColumns: layout.ignoredColumns,
+            }
+          : undefined,
       },
       correlationId: request.id,
     };
   });
 
   app.post("/v1/clinic-admin/drugs/import-confirm", async (request) => {
-    const { context, principal } = await resolveAuthorizedActor(
+    const { context, principal, auditRole } = await resolveAuthorizedActor(
       request,
       options,
       authorizationActionIds.DRUG_CATALOG_WRITE,
@@ -456,27 +542,19 @@ export function registerClinicAdminRoutes(
       "药品资料写入服务尚未配置。",
     );
     const schema = z.object({
-      rows: z.array(z.any()).min(1, "至少包含一行导入条目"),
+      rows: z
+        .array(confirmDrugImportRowSchema)
+        .min(1, "至少包含一行导入条目")
+        .max(1000),
       humanConfirmed: z.literal(true),
     });
     const body = schema.parse(request.body);
-    for (const row of body.rows) {
-      createDrugManualSchema.parse({
-        name: row.name,
-        genericName: row.genericName,
-        specification: row.specification,
-        dosageForm: row.dosageForm,
-        baseStockUnit: row.baseStockUnit,
-        erpItemCode: row.erpItemCode,
-        humanConfirmed: true,
-      });
-    }
     const result = await writer.batchCreateDrugs(
       context,
       body.rows as DrugCatalogImportDraftRow[],
       {
         id: principal.id,
-        role: principal.roleAssignments[0]?.role ?? "CLINIC_ADMIN",
+        role: auditRole,
       },
       request.id,
     );
@@ -484,7 +562,7 @@ export function registerClinicAdminRoutes(
   });
 
   app.put("/v1/clinic-admin/drugs/:drugId/shelf-location", async (request) => {
-    const { context, principal } = await resolveAuthorizedActor(
+    const { context, principal, auditRole } = await resolveAuthorizedActor(
       request,
       options,
       authorizationActionIds.DRUG_SHELF_LOCATION_WRITE,
@@ -506,7 +584,7 @@ export function registerClinicAdminRoutes(
       body.notes,
       {
         id: principal.id,
-        role: principal.roleAssignments[0]?.role ?? "CLINIC_ADMIN",
+        role: auditRole,
       },
       request.id,
     );
@@ -524,29 +602,87 @@ export function registerClinicAdminRoutes(
       "DRUG_CATALOG_READER_UNCONFIGURED",
       "药品目录读取服务尚未配置。",
     );
-    const schema = z.object({
-      type: z.enum(["SPREADSHEET", "OCR_IMAGE"]),
-      content: z.string().min(1, "导入内容不能为空"),
-    });
+    const schema = z
+      .object({
+        type: z.enum(["SPREADSHEET", "OCR_IMAGE"]),
+        content: z.string().max(512_000).optional(),
+        matrix: importMatrixSchema.optional(),
+        customMapping: customMappingSchema,
+      })
+      .refine(
+        (data) =>
+          (data.content && data.content.trim().length > 0) ||
+          (data.matrix && data.matrix.length > 0),
+        {
+          message: "导入内容不能为空",
+        },
+      );
     const body = schema.parse(request.body);
     const knownDrugs = await reader.search({ scope: context });
-    const lines =
-      body.type === "SPREADSHEET"
-        ? parseIntakeSpreadsheet(body.content, knownDrugs)
-        : parseIntakeOcrText(body.content, knownDrugs);
 
+    const writer = options.drugCatalogWriter;
+    const existingLocations = writer?.getExistingShelfLocationsMap
+      ? await writer.getExistingShelfLocationsMap(context)
+      : new Map<string, string>();
+
+    let lines: IntakeDraftLine[] = [];
+    let layout: IntakeLayoutDetectionResult | undefined;
+
+    if (body.type === "SPREADSHEET") {
+      const matrix = importMatrixSchema.parse(
+        body.matrix && body.matrix.length > 0
+          ? body.matrix
+          : parseCsvRows(body.content || ""),
+      );
+      const res = parseIntakeMatrix(
+        matrix,
+        knownDrugs,
+        body.customMapping as
+          Partial<Record<IntakeTargetField, number>> | undefined,
+        existingLocations,
+      );
+      lines = res.lines;
+      layout = res.layout;
+    } else {
+      lines = parseIntakeOcrText(
+        body.content || "",
+        knownDrugs,
+        existingLocations,
+      );
+    }
+
+    let inventoryLookupWarning: string | undefined;
+    if (body.type === "SPREADSHEET" && options.drugImportErpWriter) {
+      try {
+        const choices =
+          await options.drugImportErpWriter.getImportOptions(context);
+        lines = suggestIntakeInventoryItems(lines, choices.items);
+      } catch {
+        inventoryLookupWarning =
+          "暂时无法查询已有库存药品；识别结果已保留，请恢复连接后重新匹配。";
+      }
+    }
     return {
       data: {
         lines,
+        inventoryLookupWarning,
         totalCount: lines.length,
         matchedCount: lines.filter((l) => l.matchStatus === "MATCHED").length,
+        layout: layout
+          ? {
+              headerRowIndex: layout.headerRowIndex,
+              headers: layout.headers,
+              fieldIndices: layout.fieldIndices,
+              ignoredColumns: layout.ignoredColumns,
+            }
+          : undefined,
       },
       correlationId: request.id,
     };
   });
 
   app.post("/v1/clinic-admin/inventory/intake-draft", async (request) => {
-    const { context, principal } = await resolveAuthorizedActor(
+    const { context, principal, auditRole } = await resolveAuthorizedActor(
       request,
       options,
       authorizationActionIds.DRUG_INTAKE_WRITE,
@@ -558,27 +694,100 @@ export function registerClinicAdminRoutes(
     );
     const schema = z.object({
       draftType: z.enum(["MANUAL", "SPREADSHEET", "OCR_IMAGE"]),
-      warehouseCode: z.string().min(1, "仓库编码不能为空"),
+      warehouseCode: z.string().trim().max(140).optional(),
       supplierName: z.string().optional(),
-      lines: z.array(intakeDraftLineSchema).min(1, "至少包含一行进货条目"),
+      sourceFileName: z.string().max(256).optional(),
+      sourceSheetName: z.string().max(256).optional(),
+      sourceFileSha256: z
+        .string()
+        .regex(/^[a-f0-9]{64}$/)
+        .optional(),
+      lines: z
+        .array(saveIntakeDraftLineSchema)
+        .min(1, "至少包含一行进货条目")
+        .max(1000),
       idempotencyKey: z.string().optional(),
     });
     const body = schema.parse(request.body);
+    const warehouse =
+      options.drugImportErpWriter?.getConfiguredWarehouseCode?.(context) ||
+      body.warehouseCode;
+    if (!warehouse)
+      throw new AppError(
+        503,
+        "ERP_IMPORT_WAREHOUSE_UNCONFIGURED",
+        "诊所收货仓库尚未设置，请联系系统维护人员。",
+        false,
+      );
+    const sourceKey = body.sourceFileSha256
+      ? `file-${body.sourceFileSha256}-${createHash("sha256")
+          .update(body.sourceSheetName ?? "")
+          .digest("hex")
+          .slice(0, 12)}`
+      : body.idempotencyKey;
     const draft = await store.createDraft(
       context,
       body.draftType,
-      body.warehouseCode,
+      warehouse,
       body.lines as IntakeDraftLine[],
       {
         id: principal.id,
-        role: principal.roleAssignments[0]?.role ?? "CLINIC_ADMIN",
+        role: auditRole,
       },
       request.id,
-      body.idempotencyKey,
+      sourceKey,
       body.supplierName,
+      body.sourceFileName,
+      body.sourceFileSha256,
+      body.sourceSheetName,
     );
     return { data: { draft }, correlationId: request.id };
   });
+
+  app.put(
+    "/v1/clinic-admin/inventory/intake-drafts/:draftId",
+    async (request) => {
+      const { context, principal, auditRole } = await resolveAuthorizedActor(
+        request,
+        options,
+        authorizationActionIds.DRUG_INTAKE_WRITE,
+      );
+      const store = requireConfigured(
+        options.drugIntakeDraftStore,
+        "DRUG_INTAKE_STORE_UNCONFIGURED",
+        "进货管理尚未配置。",
+      );
+      if (!store.updateDraft)
+        throw new AppError(
+          503,
+          "INTAKE_DRAFT_EDIT_UNAVAILABLE",
+          "草稿编辑暂时不可用。",
+          false,
+        );
+      const body = z
+        .object({
+          expectedVersion: z.number().int().positive(),
+          lines: z.array(saveIntakeDraftLineSchema).min(1).max(1000),
+        })
+        .parse(request.body);
+      const id = z
+        .string()
+        .uuid()
+        .parse((request.params as { draftId: unknown }).draftId);
+      const draft = await store.updateDraft(
+        context,
+        id,
+        body.expectedVersion,
+        body.lines,
+        {
+          id: principal.id,
+          role: auditRole,
+        },
+        request.id,
+      );
+      return { data: { draft }, correlationId: request.id };
+    },
+  );
 
   app.get("/v1/clinic-admin/inventory/intake-drafts", async (request) => {
     const { context } = await resolveAuthorizedActor(
@@ -591,7 +800,13 @@ export function registerClinicAdminRoutes(
       "DRUG_INTAKE_STORE_UNCONFIGURED",
       "进货管理仓储尚未配置。",
     );
-    const drafts = await store.listDrafts(context);
+    const page = z
+      .object({
+        limit: z.coerce.number().int().min(1).max(100).default(20),
+        offset: z.coerce.number().int().min(0).max(1000000).default(0),
+      })
+      .parse(request.query);
+    const drafts = await store.listDrafts(context, page.limit, page.offset);
     return { data: { drafts }, correlationId: request.id };
   });
 
@@ -620,8 +835,59 @@ export function registerClinicAdminRoutes(
     },
   );
 
+  app.get("/v1/clinic-admin/inventory/intake-options", async (request) => {
+    const { context } = await resolveAuthorizedActor(
+      request,
+      options,
+      authorizationActionIds.DRUG_INTAKE_WRITE,
+    );
+    const writer = requireConfigured(
+      options.drugImportErpWriter,
+      "ERP_INTAKE_WRITER_UNCONFIGURED",
+      "收货连接尚未配置，可先保留草稿。请联系系统维护人员。",
+    );
+    return {
+      data: await writer.getImportOptions(context),
+      correlationId: request.id,
+    };
+  });
+  app.post("/v1/clinic-admin/inventory/suppliers", async (request) => {
+    const { context, principal, auditRole } = await resolveAuthorizedActor(
+      request,
+      options,
+      authorizationActionIds.DRUG_CATALOG_WRITE,
+    );
+    const body = z
+      .object({
+        name: z.string().trim().min(2).max(140),
+        humanConfirmed: z.literal(true),
+      })
+      .parse(request.body);
+    const store = requireConfigured(
+      options.drugIntakeDraftStore,
+      "DRUG_INTAKE_STORE_UNCONFIGURED",
+      "进货管理尚未配置。",
+    );
+    if (!store.registerSupplier)
+      throw new AppError(
+        503,
+        "SUPPLIER_REGISTRATION_UNAVAILABLE",
+        "供货公司登记暂时不可用，请保留进货草稿。",
+        false,
+      );
+    return {
+      data: await store.registerSupplier(
+        context,
+        body.name,
+        { id: principal.id, role: auditRole },
+        request.id,
+      ),
+      correlationId: request.id,
+    };
+  });
+
   app.post("/v1/clinic-admin/inventory/intake-post", async (request) => {
-    const { context, principal } = await resolveAuthorizedActor(
+    const { context, principal, auditRole } = await resolveAuthorizedActor(
       request,
       options,
       authorizationActionIds.DRUG_INTAKE_WRITE,
@@ -637,7 +903,7 @@ export function registerClinicAdminRoutes(
       body,
       {
         id: principal.id,
-        role: principal.roleAssignments[0]?.role ?? "CLINIC_ADMIN",
+        role: auditRole,
       },
       request.id,
     );

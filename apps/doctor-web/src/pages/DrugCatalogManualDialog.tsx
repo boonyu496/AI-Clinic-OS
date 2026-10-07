@@ -17,7 +17,7 @@ export function DrugCatalogManualDialog({
 }: DrugCatalogManualDialogProps) {
   const [name, setName] = useState("");
   const [genericName, setGenericName] = useState("");
-  const [brandName, setBrandName] = useState("");
+  const [manufacturer, setManufacturer] = useState("");
   const [specification, setSpecification] = useState("");
   const [dosageForm, setDosageForm] = useState("");
   const [category, setCategory] = useState("");
@@ -47,10 +47,6 @@ export function DrugCatalogManualDialog({
       setError("基础库存单位为必填项");
       return;
     }
-    if (!erpItemCode.trim()) {
-      setError("请从 ERP 核对并填写准确商品编码");
-      return;
-    }
     if (!humanConfirmed) {
       setError("请勾选人工核实确认声明");
       return;
@@ -62,13 +58,13 @@ export function DrugCatalogManualDialog({
       const created = await createDrugManual({
         name: name.trim(),
         genericName: genericName.trim() || undefined,
-        brandName: brandName.trim() || undefined,
+        manufacturer: manufacturer.trim() || undefined,
         specification: specification.trim() || undefined,
         dosageForm: dosageForm.trim() || undefined,
         category: category.trim() || undefined,
         baseStockUnit: baseStockUnit.trim(),
         shelfLocation: shelfLocation.trim() || null,
-        erpItemCode: erpItemCode.trim(),
+        erpItemCode: erpItemCode.trim() || undefined,
         dispensingUnit: dispensingUnit.trim() || undefined,
         humanConfirmed: true,
       });
@@ -105,8 +101,8 @@ export function DrugCatalogManualDialog({
         </header>
 
         <p className="field-hint" style={{ marginBottom: "1rem" }}>
-          手动录入将直接建立诊所药品主数据记录，并在 ERPNext 同步建立对应 Item
-          与关联映射。所有字段须经人工核验。
+          正式建档须先由 ERP 确认商品；ERP 写入未接通时不会创建目录记录。
+          临床用药与 ERP 商品的关联须另行核对确认。
         </p>
 
         {error && (
@@ -186,10 +182,10 @@ export function DrugCatalogManualDialog({
             }}
           >
             <label>
-              <span>生产厂商 / 品牌</span>
+              <span>生产厂家</span>
               <input
-                value={brandName}
-                onChange={(e) => setBrandName(e.target.value)}
+                value={manufacturer}
+                onChange={(e) => setManufacturer(e.target.value)}
                 placeholder="例如：修正药业"
                 disabled={submitting}
               />
@@ -254,12 +250,11 @@ export function DrugCatalogManualDialog({
 
           <div style={{ marginTop: "0.75rem" }}>
             <label>
-              <strong>ERP 商品编码 *</strong>
+              <strong>清单原商品编号（选填）</strong>
               <input
-                required
                 value={erpItemCode}
                 onChange={(e) => setErpItemCode(e.target.value)}
-                placeholder="从 ERP 核对后填写"
+                placeholder="新药品留空，系统自动生成"
                 disabled={submitting}
               />
               <small
@@ -269,7 +264,7 @@ export function DrugCatalogManualDialog({
                   marginTop: "0.25rem",
                 }}
               >
-                ERPNext/Marley 事实源编码；系统不会根据药名自动推断。
+                只供来源核对。库存内部编号由系统生成，无需填写。
               </small>
             </label>
           </div>

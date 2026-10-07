@@ -11,6 +11,17 @@ interface RowRecord {
 }
 
 class FakeDatabase implements DrugCatalogSqlExecutor {
+  async transaction<T>(
+    work: (tx: DrugCatalogSqlExecutor) => Promise<T>,
+  ): Promise<T> {
+    const snapshot = structuredClone(this.tables);
+    try {
+      return await work(this);
+    } catch (error) {
+      this.tables = snapshot;
+      throw error;
+    }
+  }
   public tables: Record<string, RowRecord[]> = {
     drug_catalog_item: [],
     drug_shelf_location: [],
@@ -49,7 +60,8 @@ class FakeDatabase implements DrugCatalogSqlExecutor {
           r.tenant_id === tenantId &&
           r.clinic_id === clinicId &&
           r.name === name &&
-          (r.specification === spec || (!spec && !r.specification)),
+          (r.specification === spec || (!spec && !r.specification)) &&
+          (r.manufacturer ?? "") === (values[4] ?? ""),
       );
       return { rows: match as unknown as Row[] };
     }
@@ -67,6 +79,8 @@ class FakeDatabase implements DrugCatalogSqlExecutor {
         dosage_form: values[8],
         category: values[9],
         base_stock_unit: values[10],
+        manufacturer: values[12],
+        inventory_source_item_code: values[13],
         status: "ACTIVE",
         created_at: values[11],
         updated_at: values[11],
@@ -256,7 +270,7 @@ describe("LocalDrugCatalogWriter", () => {
   const scope = { tenantId: "tenant-test", clinicId: "clinic-test" };
   const actor = { id: "admin-1", role: "CLINIC_ADMIN" };
 
-  it("creates drug catalog item with optional shelf location and erp mapping", async () => {
+  it("creates catalog item and shelf without silently activating a clinical ERP mapping", async () => {
     const db = new FakeDatabase();
     const erpItemWriter = new InMemoryErpNextItemWriter();
     const erpIntakeWriter = new InMemoryErpNextIntakeWriter();
@@ -294,11 +308,8 @@ describe("LocalDrugCatalogWriter", () => {
       "A-01",
     );
 
-    // Mapping created
-    expect(db.tables.clinical_drug_erp_item_mapping).toHaveLength(1);
-    expect(db.tables.clinical_drug_erp_item_mapping![0]!.erp_item_code).toBe(
-      "ERP-AMX-POT",
-    );
+    expect(db.tables.clinical_drug_erp_item_mapping).toHaveLength(0);
+    expect(db.tables.clinical_drug_erp_item_mapping_audit).toHaveLength(0);
   });
 
   it("returns '未登记' when shelf location is empty or unset", async () => {
@@ -518,6 +529,63 @@ describe("LocalDrugCatalogWriter", () => {
         "corr-line",
       ),
     ).rejects.toMatchObject({ code: "INTAKE_DRAFT_MISMATCH" });
+    expect(db.tables.drug_intake_draft![0]!.status).toBe("DRAFT");
+    expect(db.tables.drug_intake_audit).toHaveLength(1);
+  });
+
+  it("never records a posted receipt when the ERP writer is absent", async () => {
+    const db = new FakeDatabase();
+    const writer = new LocalDrugCatalogWriter(db);
+    const line = {
+      id: "line-1",
+      rowNumber: 1,
+      catalogItemId: null,
+      drugName: "阿莫西林",
+      erpItemCode: "ERP-AMX",
+      batchId: "LOT-1",
+      expiryDate: "2028-10-31",
+      quantity: "20",
+      uom: "盒",
+      unitPrice: "18.5",
+      shelfLocation: null,
+      confidence: 1,
+      matchStatus: "UNRESOLVED" as const,
+      errors: [],
+    };
+    const draft = await writer.createDraft(
+      scope,
+      "SPREADSHEET",
+      "WH-MAIN",
+      [line],
+      actor,
+      "corr-draft",
+      "intake-key-001",
+    );
+    await expect(
+      writer.postDraft(
+        scope,
+        {
+          draftId: draft.id,
+          idempotencyKey: draft.idempotencyKey,
+          warehouseCode: draft.warehouseCode,
+          lines: [
+            {
+              drugName: line.drugName,
+              erpItemCode: line.erpItemCode,
+              batchId: line.batchId,
+              expiryDate: line.expiryDate,
+              quantity: line.quantity,
+              uom: line.uom,
+              unitPrice: line.unitPrice,
+              shelfLocation: null,
+            },
+          ],
+          humanConfirmed: true,
+        },
+        actor,
+        "corr-post",
+      ),
+    ).rejects.toMatchObject({ code: "ERP_INTAKE_WRITER_UNCONFIGURED" });
     expect(db.tables.drug_intake_draft![0]!.status).toBe("DRAFT");
     expect(db.tables.drug_intake_audit).toHaveLength(1);
   });

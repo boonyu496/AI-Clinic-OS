@@ -130,3 +130,15 @@ ACI-0139 本机合成联调（`infra/docker/compose.integration-lab.yml`，环�
 - ACI-0245 X1 跨药种成分级混合检查：备选西药与中药不当同服、不再整次清空；活动西药医嘱 + 默认提出器已发布方剂、以及草稿饮片行 + 西药候选，均按成分混合弃答为领域/路由 `TESTED`。未识别编码、空白码、跨系统同码、草稿仓储缺失/抛错/跨范围、以及 `COVERED`+空 pairwise，均失败关闭。中成药无组成 `CROSS_FORMULARY_INGREDIENT_UNEXPANDED`。`inputHash` 随 `knowledgeDrugType`、知识版本/哈希与 cross-check 包身份变化。未会签 `clinic.p0.cross-check` 空 pairwise 且 `NOT_COVERED`，软件旗标不能 `productionPinned`，`l4SafetyPassed` 仍为 false。INTEGRATED 只列 unsigned/unpinned 包；signed/pinned 拒绝。西药 `clinic.p0.core` v1 哈希不变。apply 仍草稿。真库与浏览器 E2E `NOT_TESTED`。医师会签 `BLOCKED`。不是 `PRODUCTION-READY`。
 - ACI-0246 P1 现场与生产准入：治理台账对照交付计划 T-01～T-10 与第 13.1/13.2 节；总状态 `SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD`。本单只跑治理四检。真库、浏览器 E2E、现场走查、生产 IAM 为 `NOT_TESTED`/`WITHHELD`。不是 `PRODUCTION-READY`。
 - ACI-0303 返修回归：处方保存/签署总量与药品规格、病历过敏文本与结构化事实冲突、病历变更导致安全快照失效、医师姓名缺失、看板批量头读取及审计失败关闭、TOTP 六位输入和 Dex 生产模板物料均须覆盖。单元/契约测试与静态物料校验不替代真实 PostgreSQL、Medplum/Dex、浏览器 E2E 或独立验证。
+
+## 药品导入受控返修验证（2026-10-07）
+
+`services/integration/src/testing/live/drug-import.live.test.ts` 覆盖原生收货、金额确认、提交后超时、原键重放、零价、商品/单位/范围拒绝；`drug-import-postgres.live.test.ts` 覆盖真实事务、原生 ERP、不可变审计、scoped FK、草稿版本、并发与最终审计失败恢复。两套必须专用 synthetic site/database 配置；未设置变量默认 skip，不能把 skip 当通过。样本可由 DRUG_IMPORT_SAMPLE_MATRIX 引入仓库外矩阵，不提交银行页脚或原文件。
+
+浏览器专用入口 `apps/doctor-web/testing/drug-import/` 使用真实业务组件和 API，但 synthetic principal 不代表生产 OIDC。实际走查 Excel 15 行/548.28、照片纠错/155、重复文件返回原收货单；图片 OCR 网络禁出仍可工作。不存在对所有供应商/手写/模糊照片的保证。最后恢复编辑回归及原生库存账实测见 [实施报告](governance/DRUG-IMPORT-IMPLEMENTATION-2026-10-07.md)。保持其他 AI 独立复核、真实现场与生产准入分离。
+
+### 2026-10-07 收货修正与多页识别增量证据
+
+专用 PG+原生ERP 8项通过：含155改120的同单修订、PUT成功后GET故障按原单恢复144、重复提交同单同SLE且首次入库时间不变、已提交编辑拒绝、原并发/范围/审计故障测试。原生ERP5项（含唯一真实供应商样本）通过。首轮并行实验室访问出现读取不可用及重试刷新时间失败，保留原日志；修复时间后按资源受限专用站点串行执行12项通过，并单跑样本5项通过。没有弱化断言。
+
+Doctor Web59文件306项通过，Integration定向4文件51项通过；多图片编排3项为mock OCR单测，仅证明顺序、失败不漏页及输入限额。真实浏览器两页PDF在阻断外部网络下渲染/OCR、逐页查看，解析只得到两条药品，无表头伪条目；OCR药名字/单位有错误，必须核对，不宣称识别准确。专用真实组件/API/PG/ERP浏览器原单纠错另见实施报告；非生产IAM、非真实诊所现场验收。

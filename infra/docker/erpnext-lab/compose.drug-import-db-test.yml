@@ -1,0 +1,26 @@
+name: clinic-drug-import-db-test
+# Dedicated synthetic test database; never attaches an existing Clinic volume.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: clinic_drug_import_test
+      POSTGRES_USER: clinic_import_test
+      POSTGRES_PASSWORD: ${DRUG_IMPORT_TEST_DB_PASSWORD:?Dedicated test password required}
+    ports:
+      - "127.0.0.1:15437:5432"
+    volumes:
+      - drug-import-test-data:/var/lib/postgresql/data
+    mem_limit: 256m
+    cpus: 0.5
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U clinic_import_test -d clinic_drug_import_test",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  drug-import-test-data:

@@ -1,0 +1,64 @@
+
+ RUN  v4.1.10 D:/chengxu/Clinic Management System/_worktrees/remediation/services/integration
+
+ ❯ src/testing/live/drug-import-postgres.live.test.ts (8 tests | 2 failed) 47929ms
+     × corrects a reviewed native draft without another receipt or another stock movement 6299ms
+     × recovers the original revised receipt after a successful update and failed readback 10450ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/testing/live/drug-import-postgres.live.test.ts > dedicated PostgreSQL drug import durability and native ERP > corrects a reviewed native draft without another receipt or another stock movement
+AppError: 库存系统暂时无法核对记录，请保留草稿后重试。
+ ❯ ErpNextRestDrugImportWriter.readFailure src/adapters/erpnext/erpnext-rest-drug-import-writer.ts:1049:11
+    1047|       );
+    1048|     }
+    1049|     throw new AppError(
+       |           ^
+    1050|       503,
+    1051|       "ERP_IMPORT_READ_UNAVAILABLE",
+ ❯ ErpNextRestDrugImportWriter.list src/adapters/erpnext/erpnext-rest-drug-import-writer.ts:979:52
+ ❯ ErpNextRestDrugImportWriter.findReceipt src/adapters/erpnext/erpnext-rest-drug-import-writer.ts:941:7
+ ❯ ErpNextRestDrugImportWriter.performReceipt src/adapters/erpnext/erpnext-rest-drug-import-writer.ts:495:19
+ ❯ ErpNextRestDrugImportWriter.postPurchaseReceipt src/adapters/erpnext/erpnext-rest-drug-import-writer.ts:461:14
+ ❯ PurchaseDrugIntakeStore.postDraft src/database/purchase-drug-intake-store.ts:285:16
+ ❯ src/testing/live/drug-import-postgres.live.test.ts:114:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/testing/live/drug-import-postgres.live.test.ts > dedicated PostgreSQL drug import durability and native ERP > recovers the original revised receipt after a successful update and failed readback
+AssertionError: expected { …(9) } to deeply equal { …(9) }
+
+- Expected
++ Received
+
+@@ -1,9 +1,9 @@
+  {
+    "currency": "CNY",
+    "draftId": "e195dc30-2270-4eaa-bd8e-09f1667c79d9",
+-   "postedAt": "2026-10-07T01:20:14.912Z",
++   "postedAt": "2026-10-07T01:20:16.060Z",
+    "purchaseReceiptId": "MAT-PRE-2026-00058",
+    "status": "POSTED",
+    "stockLedgerEntryIds": [
+      "93a879f0c6",
+    ],
+
+ ❯ src/testing/live/drug-import-postgres.live.test.ts:176:22
+    174|       expect(posted).toMatchObject({ status: "POSTED", purchaseReceipt…
+    175|       const replay = await store.postDraft(scope, { ...input, lines, a…
+    176|       expect(replay).toEqual(posted);
+       |                      ^
+    177|     }, 120_000);
+    178|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 10 passed (12)
+   Start at  09:19:52
+   Duration  48.33s (transform 174ms, setup 0ms, import 384ms, tests 64.18s, environment 0ms)
+
+undefined
+D:\chengxu\Clinic Management System\_worktrees\remediation\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/testing/live/drug-import-postgres.live.test.ts src/testing/live/drug-import.live.test.ts

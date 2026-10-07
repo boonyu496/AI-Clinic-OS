@@ -1,4 +1,6 @@
 import { randomUUID } from "node:crypto";
+import { ErpNextRestDrugImportWriter } from "./adapters/erpnext/erpnext-rest-drug-import-writer.js";
+import { PurchaseDrugIntakeStore } from "./database/purchase-drug-intake-store.js";
 import { Pool } from "pg";
 import { DeepSeekProviderAdapter } from "./adapters/deepseek/deepseek-provider-adapter.js";
 import { createMedplumClinicalGateway } from "./adapters/medplum/medplum-clinical-gateway.js";
@@ -131,9 +133,40 @@ const platformClinicRegistry = databaseDependencies
 const clinicMedicalProfileRepository = databaseDependencies
   ? new PostgresClinicMedicalProfileRepository(databaseDependencies.database)
   : undefined;
+const drugImportErpWriter = resolveDrugImportWriter();
 const drugCatalogWriter = databaseDependencies
-  ? new LocalDrugCatalogWriter(databaseDependencies.database)
+  ? new LocalDrugCatalogWriter(
+      databaseDependencies.database,
+      drugImportErpWriter,
+    )
   : undefined;
+function resolveDrugImportWriter() {
+  const credentials = resolveErpNextCredentialPair(environment, "inventory");
+  if (
+    !credentials ||
+    !environment.ERPNEXT_BASE_URL ||
+    !environment.ERPNEXT_SITE_HOST ||
+    !environment.ERPNEXT_COMPANY ||
+    !environment.ERPNEXT_WAREHOUSE ||
+    !environment.CLINIC_ERP_TENANT_ID ||
+    !environment.CLINIC_ERP_CLINIC_ID ||
+    !environment.CLINIC_TIMEZONE
+  )
+    return undefined;
+  return new ErpNextRestDrugImportWriter({
+    baseUrl: environment.ERPNEXT_BASE_URL,
+    siteHost: environment.ERPNEXT_SITE_HOST,
+    ...credentials,
+    company: environment.ERPNEXT_COMPANY,
+    warehouseCode: environment.ERPNEXT_WAREHOUSE,
+    timezone: environment.CLINIC_TIMEZONE,
+    scope: {
+      tenantId: environment.CLINIC_ERP_TENANT_ID,
+      clinicId: environment.CLINIC_ERP_CLINIC_ID,
+    },
+    timeoutMs: environment.ERPNEXT_TIMEOUT_MS,
+  });
+}
 const clinicalScribeRepository = databaseDependencies
   ? new PostgresClinicalScribeRepository(databaseDependencies.database)
   : undefined;
@@ -591,7 +624,15 @@ const app = buildApp({
   ...(drugCatalogWriter
     ? {
         drugCatalogWriter,
-        drugIntakeDraftStore: drugCatalogWriter,
+        drugIntakeDraftStore:
+          drugImportErpWriter && databaseDependencies
+            ? new PurchaseDrugIntakeStore(
+                drugCatalogWriter,
+                databaseDependencies.database,
+                drugImportErpWriter,
+              )
+            : drugCatalogWriter,
+        ...(drugImportErpWriter ? { drugImportErpWriter } : {}),
       }
     : {}),
   authoritativeReconciliationVerifier,

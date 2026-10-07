@@ -12,6 +12,25 @@ import type { DrugCatalogReader } from "../ports/drug-catalog-reader.js";
 import type { DrugCatalogItem } from "../domain/drug-catalog.js";
 
 class MockDatabase implements DrugCatalogSqlExecutor {
+  async transaction<T>(
+    work: (tx: DrugCatalogSqlExecutor) => Promise<T>,
+  ): Promise<T> {
+    const snapshot = structuredClone({
+      catalog: this.catalog,
+      shelfLocations: this.shelfLocations,
+      shelfAudits: this.shelfAudits,
+      erpMappings: this.erpMappings,
+      erpMappingAudits: this.erpMappingAudits,
+      intakeDrafts: this.intakeDrafts,
+      intakeAudits: this.intakeAudits,
+    });
+    try {
+      return await work(this);
+    } catch (error) {
+      Object.assign(this, snapshot);
+      throw error;
+    }
+  }
   public catalog: Array<Record<string, unknown>> = [];
   public shelfLocations: Array<Record<string, unknown>> = [];
   public shelfAudits: Array<Record<string, unknown>> = [];
@@ -46,7 +65,8 @@ class MockDatabase implements DrugCatalogSqlExecutor {
           r.tenant_id === values[0] &&
           r.clinic_id === values[1] &&
           r.name === values[2] &&
-          (r.specification === values[3] || (!values[3] && !r.specification)),
+          (r.specification === values[3] || (!values[3] && !r.specification)) &&
+          (r.manufacturer ?? "") === (values[4] ?? ""),
       );
       return { rows: match as unknown as Row[] };
     }
@@ -318,7 +338,7 @@ describe("Clinic Admin Drug and Intake Routes", () => {
     expect(db.catalog).toHaveLength(1);
     expect(db.shelfLocations).toHaveLength(1);
     expect(db.shelfLocations[0].shelf_location).toBe("A柜1层");
-    expect(db.erpMappings).toHaveLength(1);
+    expect(db.erpMappings).toHaveLength(0); // mapping requires a separate explicit confirmation
 
     // Duplicate creation blocked with 409
     const dupRes = await app.inject({

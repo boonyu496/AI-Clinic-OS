@@ -1,0 +1,10 @@
+$ vitest run
+
+ RUN  v4.1.10 D:/chengxu/Clinic Management System/_worktrees/remediation/apps/doctor-web
+
+
+ Test Files  59 passed (59)
+      Tests  306 passed (306)
+   Start at  09:22:37
+   Duration  22.35s (transform 6.50s, setup 38.24s, import 13.21s, tests 49.88s, environment 264.96s)
+

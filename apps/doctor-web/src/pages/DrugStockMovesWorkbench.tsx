@@ -35,6 +35,9 @@ export function DrugStockMovesWorkbench() {
       className="stock-moves-workbench"
     >
       <Card title="进货操作回执">
+        <p>
+          展示最近 20 份进货记录中的入库回执；较早单据请在“采购收货”中翻页查看。
+        </p>
         <div
           style={{
             padding: "0.75rem 1rem",

@@ -21,6 +21,8 @@ export interface DrugCatalogItem {
   genericName?: string;
   brandName?: string;
   specification?: string;
+  manufacturer?: string;
+  inventoryItemCode?: string;
   dosageForm?: string;
   category?: string;
   clinicalCode?: string;
@@ -38,6 +40,8 @@ export const drugCatalogItemSchema = z.object({
   genericName: optionalText,
   brandName: optionalText,
   specification: optionalText,
+  manufacturer: optionalText,
+  inventoryItemCode: optionalText,
   dosageForm: optionalText,
   category: optionalText,
   clinicalCode: optionalText,

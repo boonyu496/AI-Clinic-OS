@@ -503,4 +503,203 @@ describe("Clinic Admin scribe runtime custody", () => {
       runtimeLocked: false,
     });
   });
+
+  it("requires admin authority and explicit confirmation before registering a supplier", async () => {
+    const registerSupplier = vi
+      .fn()
+      .mockResolvedValue({ code: "supplier-1", name: "合成医药公司" });
+    const store = {
+      registerSupplier,
+      createDraft: vi.fn(),
+      getDraft: vi.fn(),
+      listDrafts: vi.fn(),
+      postDraft: vi.fn(),
+    };
+    const app = buildApp({
+      principalResolver: {
+        resolve: async () =>
+          clinicAdminPrincipal({
+            roleAssignments: [
+              {
+                role: "NURSE",
+                tenantId: "tenant-a",
+                clinicId: "another-clinic",
+                active: true,
+              },
+              {
+                role: "CLINIC_ADMIN",
+                tenantId: "tenant-a",
+                clinicId: "clinic-a",
+                active: true,
+              },
+            ],
+          }),
+      },
+      drugIntakeDraftStore: store,
+    });
+    apps.push(app);
+    const url = "/v1/clinic-admin/inventory/suppliers";
+    expect(
+      (
+        await app.inject({
+          method: "POST",
+          url,
+          headers,
+          payload: { name: "合成医药公司", humanConfirmed: false },
+        })
+      ).statusCode,
+    ).toBe(400);
+    expect(registerSupplier).not.toHaveBeenCalled();
+    expect(
+      (
+        await app.inject({
+          method: "POST",
+          url,
+          headers,
+          payload: { name: "合成医药公司", humanConfirmed: true },
+        })
+      ).statusCode,
+    ).toBe(200);
+    expect(registerSupplier).toHaveBeenCalledWith(
+      { tenantId: "tenant-a", clinicId: "clinic-a" },
+      "合成医药公司",
+      expect.objectContaining({ id: "clinic-admin-1", role: "CLINIC_ADMIN" }),
+      expect.any(String),
+    );
+    const nurse = buildApp({
+      principalResolver: {
+        resolve: async () =>
+          clinicAdminPrincipal({
+            roleAssignments: [
+              {
+                role: "NURSE",
+                tenantId: "tenant-a",
+                clinicId: "clinic-a",
+                active: true,
+              },
+            ],
+          }),
+      },
+      drugIntakeDraftStore: store,
+    });
+    apps.push(nurse);
+    registerSupplier.mockClear();
+    expect(
+      (
+        await nurse.inject({
+          method: "POST",
+          url,
+          headers,
+          payload: { name: "合成医药公司", humanConfirmed: true },
+        })
+      ).statusCode,
+    ).toBe(403);
+    expect(registerSupplier).not.toHaveBeenCalled();
+  });
+
+  it("allows scoped history paging and rejects unbounded or invalid pages", async () => {
+    const listDrafts = vi.fn().mockResolvedValue([]);
+    const app = buildApp({
+      principalResolver: clinicAdmin,
+      drugIntakeDraftStore: {
+        listDrafts,
+        createDraft: vi.fn(),
+        getDraft: vi.fn(),
+        postDraft: vi.fn(),
+      },
+    });
+    apps.push(app);
+    const url = "/v1/clinic-admin/inventory/intake-drafts";
+    expect(
+      (
+        await app.inject({
+          method: "GET",
+          url: `${url}?limit=21&offset=20`,
+          headers,
+        })
+      ).statusCode,
+    ).toBe(200);
+    expect(listDrafts).toHaveBeenCalledWith(
+      { tenantId: "tenant-a", clinicId: "clinic-a" },
+      21,
+      20,
+    );
+    for (const query of ["limit=101", "offset=-1", "offset=1.5"]) {
+      expect(
+        (await app.inject({ method: "GET", url: `${url}?${query}`, headers }))
+          .statusCode,
+      ).toBe(400);
+    }
+    expect(listDrafts).toHaveBeenCalledTimes(1);
+  });
+
+  it("parses intake draft with matrix payload and returns layout detection results", async () => {
+    const reader = {
+      search: vi.fn().mockResolvedValue([
+        {
+          id: "drug-jcdd-1",
+          name: "曲咪新乳膏",
+          erpItemCode: "ERP-QMX-001",
+          baseStockUnit: "支",
+        },
+      ]),
+    };
+    const app = buildApp({
+      principalResolver: clinicAdmin,
+      drugCatalogReader: reader,
+    });
+    apps.push(app);
+
+    const mockMatrix = [
+      ["某某医药 销售结算单 （大标题）"],
+      [
+        "订单提交日期",
+        "商品名称",
+        "商品规格",
+        "单位",
+        "批号",
+        "效期",
+        "数量",
+        "价格",
+        "金额",
+      ],
+      [
+        "2026/09/29",
+        "曲咪新乳膏",
+        "15g/支",
+        "支",
+        "240801",
+        "2026/08/09",
+        "10",
+        "6.50",
+        "65.00",
+      ],
+      ["合计：65.00元"],
+    ];
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/clinic-admin/inventory/intake-parse-draft",
+      headers,
+      payload: {
+        type: "SPREADSHEET",
+        matrix: mockMatrix,
+      },
+    });
+
+    expect(response.statusCode).toBe(200);
+    const body = response.json();
+    expect(body.data.lines).toHaveLength(1);
+    expect(body.data.lines[0]).toMatchObject({
+      drugName: "曲咪新乳膏",
+      batchId: "240801",
+      expiryDate: "2026-08-09",
+      quantity: "10",
+      uom: "支",
+      unitPrice: "6.50",
+    });
+    expect(body.data.layout).toBeDefined();
+    expect(body.data.layout.headerRowIndex).toBe(1);
+    expect(body.data.layout.fieldIndices.drugName).toBe(1);
+  });
 });

@@ -1,0 +1,381 @@
+- main [ref=f2e3]:
+  - paragraph [ref=f2e4]: 受控合成测试：独立数据库与库存站点，非生产诊所。
+  - region [ref=f2e5]:
+    - generic [ref=f2e6]:
+      - generic [ref=f2e7]:
+        - paragraph [ref=f2e8]: 药品与库存
+        - heading "药品目录" [level=2] [ref=f2e9]
+        - paragraph [ref=f2e10]: 建立药品资料、记录摆放位置。上传进货清单，核对后确认收货入库。
+      - generic [ref=f2e11]: 核对后确认入库
+    - group "药品分区" [ref=f2e12]:
+      - button "药品资料" [ref=f2e13] [cursor=pointer]:
+        - strong [ref=f2e14]: 药品资料
+        - generic [aria-hidden] [ref=f2e15]: 目录与建档
+      - button "库位管理" [ref=f2e16] [cursor=pointer]:
+        - strong [ref=f2e17]: 库位管理
+        - generic [aria-hidden] [ref=f2e18]: 物理位置维护
+      - button "采购收货" [pressed] [ref=f2e19] [cursor=pointer]:
+        - strong [ref=f2e20]: 采购收货
+        - generic [aria-hidden] [ref=f2e21]: 上传清单与入库
+      - button "库存事务" [ref=f2e22] [cursor=pointer]:
+        - strong [ref=f2e23]: 库存事务
+        - generic [aria-hidden] [ref=f2e24]: 入库记录
+    - region [ref=f2e379]:
+      - generic [ref=f2e380]:
+        - generic [ref=f2e381]:
+          - strong [ref=f2e382]: 收货入库
+          - text: ：上传清单，核对药品、批号和金额后确认入库。先记录收货金额，发票到后再确认应付。
+        - generic [ref=f2e383]:
+          - heading "采购进货入库工作台" [level=3] [ref=f2e384]
+          - generic [ref=f2e385]:
+            - button "手动录入进货单" [ref=f2e386] [cursor=pointer]
+            - button "解析进货草稿 (CSV / 已识别文本)" [ref=f2e387] [cursor=pointer]: 智能解析进货 (Excel / CSV / 文本)
+      - generic [ref=f2e388]:
+        - generic [ref=f2e389]:
+          - heading "进货单与草稿记录" [level=2] [ref=f2e391]
+          - list [ref=f2e392]:
+            - button "手动录入 待复核草稿 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 08:05" [ref=f2e393] [cursor=pointer]:
+              - generic [ref=f2e394]:
+                - strong [ref=f2e395]: 手动录入
+                - generic [ref=f2e396]: 待复核草稿
+              - generic [ref=f2e397]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e398]: 2026年10月7日 08:05
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 08:05" [ref=f2e399] [cursor=pointer]:
+              - generic [ref=f2e400]:
+                - strong [ref=f2e401]: 手动录入
+                - generic [ref=f2e402]: 已入库 · 库存账已核对
+              - generic [ref=f2e403]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e404]: 2026年10月7日 08:05
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 08:05" [ref=f2e405] [cursor=pointer]:
+              - generic [ref=f2e406]:
+                - strong [ref=f2e407]: 手动录入
+                - generic [ref=f2e408]: 已入库 · 库存账已核对
+              - generic [ref=f2e409]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e410]: 2026年10月7日 08:05
+            - button "已识别文本 待复核草稿 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 08:05" [ref=f2e411] [cursor=pointer]:
+              - generic [ref=f2e412]:
+                - strong [ref=f2e413]: 已识别文本
+                - generic [ref=f2e414]: 待复核草稿
+              - generic [ref=f2e415]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e416]: 2026年10月7日 08:05
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 08:05" [ref=f2e417] [cursor=pointer]:
+              - generic [ref=f2e418]:
+                - strong [ref=f2e419]: 手动录入
+                - generic [ref=f2e420]: 已入库 · 库存账已核对
+              - generic [ref=f2e421]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e422]: 2026年10月7日 08:05
+            - button "手动录入 待复核草稿 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:56" [ref=f2e423] [cursor=pointer]:
+              - generic [ref=f2e424]:
+                - strong [ref=f2e425]: 手动录入
+                - generic [ref=f2e426]: 待复核草稿
+              - generic [ref=f2e427]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e428]: 2026年10月6日 23:56
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:56" [ref=f2e429] [cursor=pointer]:
+              - generic [ref=f2e430]:
+                - strong [ref=f2e431]: 手动录入
+                - generic [ref=f2e432]: 已入库 · 库存账已核对
+              - generic [ref=f2e433]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e434]: 2026年10月6日 23:56
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:56" [ref=f2e435] [cursor=pointer]:
+              - generic [ref=f2e436]:
+                - strong [ref=f2e437]: 手动录入
+                - generic [ref=f2e438]: 已入库 · 库存账已核对
+              - generic [ref=f2e439]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e440]: 2026年10月6日 23:56
+            - button "已识别文本 待复核草稿 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:56" [ref=f2e441] [cursor=pointer]:
+              - generic [ref=f2e442]:
+                - strong [ref=f2e443]: 已识别文本
+                - generic [ref=f2e444]: 待复核草稿
+              - generic [ref=f2e445]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e446]: 2026年10月6日 23:56
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:56" [ref=f2e447] [cursor=pointer]:
+              - generic [ref=f2e448]:
+                - strong [ref=f2e449]: 手动录入
+                - generic [ref=f2e450]: 已入库 · 库存账已核对
+              - generic [ref=f2e451]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e452]: 2026年10月6日 23:56
+            - button "手动录入 待复核草稿 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:51" [ref=f2e453] [cursor=pointer]:
+              - generic [ref=f2e454]:
+                - strong [ref=f2e455]: 手动录入
+                - generic [ref=f2e456]: 待复核草稿
+              - generic [ref=f2e457]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e458]: 2026年10月6日 23:51
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:51" [ref=f2e459] [cursor=pointer]:
+              - generic [ref=f2e460]:
+                - strong [ref=f2e461]: 手动录入
+                - generic [ref=f2e462]: 已入库 · 库存账已核对
+              - generic [ref=f2e463]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e464]: 2026年10月6日 23:51
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:51" [ref=f2e465] [cursor=pointer]:
+              - generic [ref=f2e466]:
+                - strong [ref=f2e467]: 手动录入
+                - generic [ref=f2e468]: 已入库 · 库存账已核对
+              - generic [ref=f2e469]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e470]: 2026年10月6日 23:51
+            - button "已识别文本 待复核草稿 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:51" [ref=f2e471] [cursor=pointer]:
+              - generic [ref=f2e472]:
+                - strong [ref=f2e473]: 已识别文本
+                - generic [ref=f2e474]: 待复核草稿
+              - generic [ref=f2e475]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e476]: 2026年10月6日 23:51
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:50" [ref=f2e477] [cursor=pointer]:
+              - generic [ref=f2e478]:
+                - strong [ref=f2e479]: 手动录入
+                - generic [ref=f2e480]: 已入库 · 库存账已核对
+              - generic [ref=f2e481]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e482]: 2026年10月6日 23:50
+            - button "已识别文本 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:50" [ref=f2e483] [cursor=pointer]:
+              - generic [ref=f2e484]:
+                - strong [ref=f2e485]: 已识别文本
+                - generic [ref=f2e486]: 已入库 · 库存账已核对
+              - generic [ref=f2e487]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e488]: 2026年10月6日 23:50
+            - button "手动录入 待复核草稿 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:45" [ref=f2e489] [cursor=pointer]:
+              - generic [ref=f2e490]:
+                - strong [ref=f2e491]: 手动录入
+                - generic [ref=f2e492]: 待复核草稿
+              - generic [ref=f2e493]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e494]: 2026年10月6日 23:45
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:45" [ref=f2e495] [cursor=pointer]:
+              - generic [ref=f2e496]:
+                - strong [ref=f2e497]: 手动录入
+                - generic [ref=f2e498]: 已入库 · 库存账已核对
+              - generic [ref=f2e499]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e500]: 2026年10月6日 23:45
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:45" [ref=f2e501] [cursor=pointer]:
+              - generic [ref=f2e502]:
+                - strong [ref=f2e503]: 手动录入
+                - generic [ref=f2e504]: 已入库 · 库存账已核对
+              - generic [ref=f2e505]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e506]: 2026年10月6日 23:45
+            - button "已识别文本 待复核草稿 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:45" [ref=f2e507] [cursor=pointer]:
+              - generic [ref=f2e508]:
+                - strong [ref=f2e509]: 已识别文本
+                - generic [ref=f2e510]: 待复核草稿
+              - generic [ref=f2e511]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e512]: 2026年10月6日 23:45
+        - generic [ref=f2e513]:
+          - heading "进货单详情 (已过账)" [level=2] [ref=f2e952]
+          - generic [ref=f2e953]:
+            - alert [ref=f2e954]:
+              - strong [ref=f2e955]: 过账失败
+              - generic [ref=f2e956]: 这份文件已有记录，已打开原单；没有重复创建入库单。
+            - generic [ref=f2e957]:
+              - generic [ref=f2e958]:
+                - text: 入库仓库：
+                - strong [ref=f2e959]: Stores - GIC
+              - generic [ref=f2e960]:
+                - text: 供应商：
+                - strong [ref=f2e961]: 未指定
+              - generic [ref=f2e962]:
+                - text: 凭证状态：
+                - generic [ref=f2e963]: 历史状态待 ERP 核对
+            - table [ref=f2e965]:
+              - rowgroup [ref=f2e966]:
+                - row [ref=f2e967]:
+                  - columnheader "#" [ref=f2e968]
+                  - columnheader "药品名称" [ref=f2e969]
+                  - columnheader "规格 / 厂家" [ref=f2e970]
+                  - columnheader "进货批号" [ref=f2e971]
+                  - columnheader "有效期至" [ref=f2e972]
+                  - columnheader "数量" [ref=f2e973]
+                  - columnheader "单价" [ref=f2e974]
+                  - columnheader "建议货位" [ref=f2e975]
+                  - columnheader "匹配状态" [ref=f2e976]
+              - rowgroup [ref=f2e977]:
+                - row [ref=f2e978]:
+                  - cell "1" [ref=f2e979]
+                  - cell [ref=f2e980]:
+                    - strong [ref=f2e981]: 曲咪新乳膏
+                  - cell "10g/支/盒 福建太平洋制药有限公司" [ref=f2e982]: 10g/支/盒福建太平洋制药有限公司
+                  - cell "260703" [ref=f2e983]
+                  - cell "2029-06-30" [ref=f2e984]
+                  - cell [ref=f2e985]:
+                    - strong [ref=f2e986]: "5"
+                    - text: 盒
+                  - cell "￥1.7" [ref=f2e987]
+                  - cell "未登记" [ref=f2e988]
+                  - cell "已匹配" [ref=f2e989]
+                - row [ref=f2e991]:
+                  - cell "2" [ref=f2e992]
+                  - cell [ref=f2e993]:
+                    - strong [ref=f2e994]: 复方氨林巴比妥注射液
+                  - cell "2ml*10支 西南药业股份有限公司" [ref=f2e995]: 2ml*10支西南药业股份有限公司
+                  - cell "251112" [ref=f2e996]
+                  - cell "2027-10-31" [ref=f2e997]
+                  - cell [ref=f2e998]:
+                    - strong [ref=f2e999]: "2"
+                    - text: 盒
+                  - cell "￥10.99" [ref=f2e1000]
+                  - cell "未登记" [ref=f2e1001]
+                  - cell "已匹配" [ref=f2e1002]
+                - row [ref=f2e1004]:
+                  - cell "3" [ref=f2e1005]
+                  - cell [ref=f2e1006]:
+                    - strong [ref=f2e1007]: 注射用氨曲南
+                  - cell "1g*10支 重庆圣华曦药业股份有限公司" [ref=f2e1008]: 1g*10支重庆圣华曦药业股份有限公司
+                  - cell "08260502" [ref=f2e1009]
+                  - cell "2028-04-30" [ref=f2e1010]
+                  - cell [ref=f2e1011]:
+                    - strong [ref=f2e1012]: "20"
+                    - text: 支
+                  - cell "￥2.94" [ref=f2e1013]
+                  - cell "未登记" [ref=f2e1014]
+                  - cell "已匹配" [ref=f2e1015]
+                - row [ref=f2e1017]:
+                  - cell "4" [ref=f2e1018]
+                  - cell [ref=f2e1019]:
+                    - strong [ref=f2e1020]: 盐酸氨溴索口服溶液
+                  - cell "10ml：30mg/支*10支/盒 岳阳新华达制药有限公司" [ref=f2e1021]: 10ml：30mg/支*10支/盒岳阳新华达制药有限公司
+                  - cell "260902" [ref=f2e1022]
+                  - cell "2028-09-02" [ref=f2e1023]
+                  - cell [ref=f2e1024]:
+                    - strong [ref=f2e1025]: "10"
+                    - text: 盒
+                  - cell "￥3.75" [ref=f2e1026]
+                  - cell "未登记" [ref=f2e1027]
+                  - cell "已匹配" [ref=f2e1028]
+                - row [ref=f2e1030]:
+                  - cell "5" [ref=f2e1031]
+                  - cell [ref=f2e1032]:
+                    - strong [ref=f2e1033]: 氯雷他定片(百为坦)
+                  - cell "10mg*10片/盒 三门峡赛诺维制药有限公司" [ref=f2e1034]: 10mg*10片/盒三门峡赛诺维制药有限公司
+                  - cell "20260704" [ref=f2e1035]
+                  - cell "2030-07-14" [ref=f2e1036]
+                  - cell [ref=f2e1037]:
+                    - strong [ref=f2e1038]: "10"
+                    - text: 盒
+                  - cell "￥2.2" [ref=f2e1039]
+                  - cell "未登记" [ref=f2e1040]
+                  - cell "已匹配" [ref=f2e1041]
+                - row [ref=f2e1043]:
+                  - cell "6" [ref=f2e1044]
+                  - cell [ref=f2e1045]:
+                    - strong [ref=f2e1046]: 肤痒颗粒（济良方）
+                  - cell "9g*6袋 四川鑫达康药业有限公司" [ref=f2e1047]: 9g*6袋四川鑫达康药业有限公司
+                  - cell "260808" [ref=f2e1048]
+                  - cell "2028-07-31" [ref=f2e1049]
+                  - cell [ref=f2e1050]:
+                    - strong [ref=f2e1051]: "10"
+                    - text: 盒
+                  - cell "￥3.99" [ref=f2e1052]
+                  - cell "未登记" [ref=f2e1053]
+                  - cell "已匹配" [ref=f2e1054]
+                - row [ref=f2e1056]:
+                  - cell "7" [ref=f2e1057]
+                  - cell [ref=f2e1058]:
+                    - strong [ref=f2e1059]: ■地塞米松磷酸钠注射液
+                  - 'cell "1ml:5mg*10支 辰欣药业股份有限公司" [ref=f2e1060]': "1ml:5mg*10支辰欣药业股份有限公司\x7f"
+                  - cell "N26031211" [ref=f2e1061]
+                  - cell "2028-02-29" [ref=f2e1062]
+                  - cell [ref=f2e1063]:
+                    - strong [ref=f2e1064]: "50"
+                    - text: 支
+                  - cell "￥0.11" [ref=f2e1065]
+                  - cell "未登记" [ref=f2e1066]
+                  - cell "已匹配" [ref=f2e1067]
+                - row [ref=f2e1069]:
+                  - cell "8" [ref=f2e1070]
+                  - cell [ref=f2e1071]:
+                    - strong [ref=f2e1072]: 盐酸特比萘芬乳膏
+                  - cell "20g/支/盒(1%) 北京京丰制药（河北）有限公司" [ref=f2e1073]: 20g/支/盒(1%)北京京丰制药（河北）有限公司
+                  - cell "251005" [ref=f2e1074]
+                  - cell "2027-09-30" [ref=f2e1075]
+                  - cell [ref=f2e1076]:
+                    - strong [ref=f2e1077]: "10"
+                    - text: 盒
+                  - cell "￥2.8" [ref=f2e1078]
+                  - cell "未登记" [ref=f2e1079]
+                  - cell "已匹配" [ref=f2e1080]
+                - row [ref=f2e1082]:
+                  - cell "9" [ref=f2e1083]
+                  - cell [ref=f2e1084]:
+                    - strong [ref=f2e1085]: 克多邦®高锰酸钾消毒片
+                  - cell "0.2g/片*24片/盒 江西樟都药业有限公司" [ref=f2e1086]: 0.2g/片*24片/盒江西樟都药业有限公司
+                  - cell "20260430" [ref=f2e1087]
+                  - cell "2028-04-29" [ref=f2e1088]
+                  - cell [ref=f2e1089]:
+                    - strong [ref=f2e1090]: "5"
+                    - text: 盒
+                  - cell "￥1.4" [ref=f2e1091]
+                  - cell "未登记" [ref=f2e1092]
+                  - cell "已匹配" [ref=f2e1093]
+                - row [ref=f2e1095]:
+                  - cell "10" [ref=f2e1096]
+                  - cell [ref=f2e1097]:
+                    - strong [ref=f2e1098]: 阿卡波糖片（万瑞平）
+                  - cell "50mg*30片 北京福元医药股份有限公司" [ref=f2e1099]: 50mg*30片北京福元医药股份有限公司
+                  - cell "02607002" [ref=f2e1100]
+                  - cell "2028-06-30" [ref=f2e1101]
+                  - cell [ref=f2e1102]:
+                    - strong [ref=f2e1103]: "10"
+                    - text: 盒
+                  - cell "￥6.1" [ref=f2e1104]
+                  - cell "未登记" [ref=f2e1105]
+                  - cell "已匹配" [ref=f2e1106]
+                - row [ref=f2e1108]:
+                  - cell "11" [ref=f2e1109]
+                  - cell [ref=f2e1110]:
+                    - strong [ref=f2e1111]: 吸入用异丙托溴铵溶液
+                  - cell "2ml:0.5mg*10支/盒（玻璃安瓿） 石家庄四药有限公司" [ref=f2e1112]: 2ml:0.5mg*10支/盒（玻璃安瓿）石家庄四药有限公司
+                  - cell "26060831" [ref=f2e1113]
+                  - cell "2028-06-07" [ref=f2e1114]
+                  - cell [ref=f2e1115]:
+                    - strong [ref=f2e1116]: "10"
+                    - text: 支
+                  - cell "￥0.53" [ref=f2e1117]
+                  - cell "未登记" [ref=f2e1118]
+                  - cell "已匹配" [ref=f2e1119]
+                - row [ref=f2e1121]:
+                  - cell "12" [ref=f2e1122]
+                  - cell [ref=f2e1123]:
+                    - strong [ref=f2e1124]: 维生素C注射液
+                  - cell "5ml:1g*5支 辰欣药业股份有限公司" [ref=f2e1125]: 5ml:1g*5支辰欣药业股份有限公司
+                  - cell "N26071032" [ref=f2e1126]
+                  - cell "2028-06-30" [ref=f2e1127]
+                  - cell [ref=f2e1128]:
+                    - strong [ref=f2e1129]: "10"
+                    - text: 盒
+                  - cell "￥1.35" [ref=f2e1130]
+                  - cell "未登记" [ref=f2e1131]
+                  - cell "已匹配" [ref=f2e1132]
+                - row [ref=f2e1134]:
+                  - cell "13" [ref=f2e1135]
+                  - cell [ref=f2e1136]:
+                    - strong [ref=f2e1137]: 利巴韦林注射液
+                  - cell "1ml:0.1g*10支/盒 辰欣药业股份有限公司" [ref=f2e1138]: 1ml:0.1g*10支/盒辰欣药业股份有限公司
+                  - cell "N25120161" [ref=f2e1139]
+                  - cell "2027-11-30" [ref=f2e1140]
+                  - cell [ref=f2e1141]:
+                    - strong [ref=f2e1142]: "5"
+                    - text: 盒
+                  - cell "￥1.86" [ref=f2e1143]
+                  - cell "未登记" [ref=f2e1144]
+                  - cell "已匹配" [ref=f2e1145]
+                - row [ref=f2e1147]:
+                  - cell "14" [ref=f2e1148]
+                  - cell [ref=f2e1149]:
+                    - strong [ref=f2e1150]: ■曲安奈德注射液（SC）
+                  - cell "1ml:40mg/瓶 昆明积大制药股份有限公司" [ref=f2e1151]: 1ml:40mg/瓶昆明积大制药股份有限公司
+                  - cell "260632" [ref=f2e1152]
+                  - cell "2029-06-29" [ref=f2e1153]
+                  - cell [ref=f2e1154]:
+                    - strong [ref=f2e1155]: "25"
+                    - text: 瓶
+                  - cell "￥8.8" [ref=f2e1156]
+                  - cell "未登记" [ref=f2e1157]
+                  - cell "已匹配" [ref=f2e1158]
+                - row [ref=f2e1160]:
+                  - cell "15" [ref=f2e1161]
+                  - cell [ref=f2e1162]:
+                    - strong [ref=f2e1163]: ■吸入用复方异丙托溴铵溶液
+                  - cell "2.5ml*10支 四川普锐特药业有限公司" [ref=f2e1164]: 2.5ml*10支四川普锐特药业有限公司
+                  - cell "VB26008" [ref=f2e1165]
+                  - cell "2028-05-22" [ref=f2e1166]
+                  - cell [ref=f2e1167]:
+                    - strong [ref=f2e1168]: "10"
+                    - text: 支
+                  - cell "￥1" [ref=f2e1169]
+                  - cell "未登记" [ref=f2e1170]
+                  - cell "已匹配" [ref=f2e1171]
+            - generic [ref=f2e1173]: 已入库，收货金额 548.28 CNY；单据 MAT-PRE-2026-00012，库存账已核对。

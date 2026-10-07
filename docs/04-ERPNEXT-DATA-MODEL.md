@@ -93,3 +93,11 @@
 ## Patient 镜像
 
 ERP 侧仅保存完成结算所需的最小 Customer/Patient 镜像和 Medplum Patient ID。临床病史、过敏、主诉和诊断正文不复制到 ERP。
+
+## 药品采购收货返修候选（2026-10-07）
+
+ERP 原生 Item、Batch、Purchase Receipt、Stock Ledger Entry 是建档/进货事实源；本地目录及收货状态是协调视图。Purchase Receipt 操作唯一哈希和载荷哈希由服务器生成，提交后按公司/仓库/商品/数量/批次读回库存账；无证据不返回正式成功。收货金额先记录，发票到后才由既有 ERP 发票流程确认应付。未创建采购发票或付款。零价需明确核对，采购单位只使用商品已有显式因子；不从包装规格猜换算。货位仍为带审计的可选诊所摆放备注，不是 ERP Warehouse，也不按药名生成临床映射。详见 [实施报告](governance/DRUG-IMPORT-IMPLEMENTATION-2026-10-07.md)，保持独立复核与发布门禁。
+
+### 2026-10-07 原收货草稿修订增量
+
+原生 Purchase Receipt 仅在 docstatus=0、原操作/公司/诊所/旧载荷核对一致时支持 PUT 原单。原 custom_ai_clinic_payload_hash、operation/source/correlation 保持不变；新增 custom_ai_clinic_revision_hash 记录当前修订载荷，仅未提交时可改，提交后不可改。0073 保存旧 ERP 输入快照，已有行 NULL，无历史库存或金额变动。修改后必须重新展示实际金额并由用户确认。已提交单据走原有授权退货/冲销，不支持此修订。收货记录采购金额，不要求发票；本轮不新增采购发票、应付、付款流程。

@@ -62,3 +62,24 @@ docker exec -w /home/frappe/frappe-bench docker_erpnext_1 bench --site lab.local
 ```
 
 回滚：`docker compose --env-file .env.erpnext-lab -f infra/docker/compose.erpnext-lab.yml down`。
+
+## 基层诊所药品导入专用合成环境
+
+`bootstrap-drug-import-lab.py` 仅允许 site `import-synth.localhost`，创建 Grassroots Import Test / Stores - GIC 和 tenant drug-import-test、clinic small-clinic-test 的最小权限合成写入身份。与现有 lab.localhost/生产隔离，不能复制到真实诊所执行。`compose.drug-import-db-test.yml` 使用单独 Postgres 17 卷/网络，回环 15437；ERP 18104、MariaDB 13307、Redis 16380，均专用项目。随机秘密留在受保护的仓库外配置。应用 API 仅回环 3401、NODE_ENV=test，并校验专用 site/db/scope；不代表生产认证。
+
+先读 docs/15-SYNTHETIC-CLOUD-TEST-HOSTS.md。当前实验室部署位于经营机 `/root/clinic-drug-import-lab-20261006`，项目 clinic-drug-import-lab-20261006 与 clinic-drug-import-db-20261006；数据库卷保留用于独立复核，不 down -v/prune。历史实验室 ERP healthcheck 默认 Host lab.localhost，与本专用 site 不符，health 字样不能替代正确 Host API 验证；运行时测试实际使用 import-synth.localhost。
+
+操作者建立专用回环隧道后，PowerShell：
+
+```powershell
+$env:DRUG_IMPORT_LIVE_CONFIG='<仓库外受保护的合成 ERP 配置路径>'
+$env:DRUG_IMPORT_DB_CONFIG='<仓库外受保护的合成 DB 配置路径>'
+$env:DRUG_IMPORT_SAMPLE_MATRIX='<可选，仓库外用户样本矩阵路径>'
+pnpm --filter @ai-clinic/integration exec vitest run src/testing/live/drug-import.live.test.ts src/testing/live/drug-import-postgres.live.test.ts
+$env:NODE_ENV='test'
+pnpm --filter @ai-clinic/integration exec tsx src/testing/live/serve-drug-import-lab.ts
+```
+
+另一终端使用 VITE_CLINIC_TENANT_ID=drug-import-test、VITE_CLINIC_ID=small-clinic-test，运行 `pnpm --filter @ai-clinic/doctor-web exec vite --config testing/drug-import/vite.config.ts`，打开回环 15174/testing/drug-import/index.html。合成模板照片由测试操作者提供，不用真实患者。没有变量时 live 套件 skip，不算通过。详见实施报告，不能自动提升生产准入。
+
+2026-10-07 增量：fixture增加未提交原收货单可改的 custom_ai_clinic_revision_hash，保留原payload/source/operation/correlation只写一次；生产须用受控fixture/配置交付，不在启动时建字段。迁移0073用于旧输入快照与未知修订恢复。资源较小的专用站点测试请使用 vitest run --no-file-parallelism，避免同时运行两套真实库存写入测试；当前8项PG、5项ERP样本回归已验证，仍不是生产配置验收。Doctor Web PDF依赖要求Node22.13+/24+。

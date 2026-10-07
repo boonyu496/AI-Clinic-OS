@@ -206,12 +206,9 @@ export function DrugCatalogPage() {
         <div>
           <p className="eyebrow">药品与库存</p>
           <h2 id="drug-catalog-title">药品目录</h2>
-          <p>
-            维护诊所药品主数据、物理摆放货位及进货入库凭证。ERP
-            仓库为账面库存唯一事实源；所有过账均留存审计日志。
-          </p>
+          <p>建立药品资料、记录摆放位置。上传进货清单，核对后确认收货入库。</p>
         </div>
-        <StatusBadge tone="warning">新增与过账待集成验证</StatusBadge>
+        <StatusBadge tone="neutral">核对后确认入库</StatusBadge>
       </header>
 
       <div aria-label="药品分区" className="drug-subnav" role="group">
@@ -219,8 +216,8 @@ export function DrugCatalogPage() {
           [
             ["catalog", "药品资料", "目录与建档"],
             ["locations", "库位管理", "物理位置维护"],
-            ["purchasing", "采购收货", "进货过账工作台"],
-            ["stock-moves", "库存事务", "本地进货回执"],
+            ["purchasing", "采购收货", "上传清单与入库"],
+            ["stock-moves", "库存事务", "入库记录"],
           ] as const
         ).map(([id, label, detail]) => (
           <button
@@ -267,9 +264,10 @@ export function DrugCatalogPage() {
               </Button>
               <Button
                 variant="secondary"
+                aria-label="批量建档 (CSV / 已识别文本)"
                 onClick={() => setImportDrugOpen(true)}
               >
-                批量建档 (CSV / 已识别文本)
+                批量建档 (Excel / CSV / 文本)
               </Button>
             </div>
           </div>
@@ -319,7 +317,7 @@ export function DrugCatalogPage() {
                         <span>
                           {drug.specification ?? "规格未记录"} ·{" "}
                           {drug.dosageForm ?? "剂型未记录"} ·{" "}
-                          {drug.brandName ?? "无商品名"}
+                          {drug.manufacturer ?? drug.brandName ?? "厂家未记录"}
                         </span>
                       </button>
                     </li>

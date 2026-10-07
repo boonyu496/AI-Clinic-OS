@@ -1,16 +1,20 @@
 import { createHash, randomUUID } from "node:crypto";
+import { isDeepStrictEqual } from "node:util";
 import type { ResourceScope } from "../domain/authorization.js";
 import type { DrugCatalogItem } from "../domain/drug-catalog.js";
-import type {
-  CreateDrugManualInput,
-  DrugCatalogImportDraftRow,
-  IntakeDraft,
-  IntakeDraftLine,
-  PostIntakeInput,
+import {
+  drugShelfLookupKey,
+  isIntakeFailureBeforeReceipt,
+  type CreateDrugManualInput,
+  type DrugCatalogImportDraftRow,
+  type IntakeDraft,
+  type IntakeDraftLine,
+  type PostIntakeInput,
 } from "../domain/drug-intake-shelf.js";
 import { AppError } from "../errors.js";
 import type {
   ActorContext,
+  DrugCatalogBatchResult,
   DrugCatalogWriter,
   DrugIntakeDraftStore,
   IntakePostingReceipt,
@@ -21,15 +25,18 @@ import type {
   ErpNextItemWriter,
 } from "../ports/erpnext-item-intake-writer.js";
 import type { DrugCatalogSqlExecutor } from "./local-drug-catalog-provider.js";
+import type { TransactionalSqlExecutor } from "./encounter-note-repository.js";
 
 export class LocalDrugCatalogWriter
   implements DrugCatalogWriter, DrugIntakeDraftStore
 {
   constructor(
-    private readonly database: DrugCatalogSqlExecutor,
+    private readonly database: DrugCatalogSqlExecutor &
+      Partial<TransactionalSqlExecutor>,
     private readonly erpItemWriter?: ErpNextItemWriter,
     private readonly erpIntakeWriter?: ErpNextIntakeWriter,
     private readonly now: () => Date = () => new Date(),
+    private readonly inTransaction = false,
   ) {}
 
   async createDrug(
@@ -38,7 +45,7 @@ export class LocalDrugCatalogWriter
     actor: ActorContext,
     correlationId: string,
   ): Promise<DrugCatalogItem> {
-    if (!this.erpItemWriter || !input.erpItemCode) {
+    if (!this.erpItemWriter) {
       throw new AppError(
         503,
         "ERP_ITEM_WRITER_UNCONFIGURED",
@@ -46,11 +53,40 @@ export class LocalDrugCatalogWriter
         false,
       );
     }
+    if (!this.database.transaction)
+      throw new AppError(
+        503,
+        "DRUG_IMPORT_TRANSACTION_REQUIRED",
+        "药品保存连接尚未就绪，请保留资料后重试。",
+        false,
+      );
+    // Internal identity is scoped and deterministic; staff need not invent ERP codes.
+    const effectiveErpCode = `DI-${createHash("sha256")
+      .update(
+        JSON.stringify([
+          scope.tenantId,
+          scope.clinicId,
+          input.name,
+          input.specification ?? "",
+          input.manufacturer ?? "",
+          input.baseStockUnit,
+        ]),
+      )
+      .digest("hex")
+      .slice(0, 24)
+      .toUpperCase()}`;
     const existing = await this.database.query<{ id: string }>(
       `SELECT id FROM drug_catalog_item
        WHERE tenant_id = $1 AND clinic_id = $2 AND name = $3
-         AND (($4::text IS NULL AND specification IS NULL) OR specification = $4::text)`,
-      [scope.tenantId, scope.clinicId, input.name, input.specification ?? null],
+         AND (($4::text IS NULL AND specification IS NULL) OR specification = $4::text)
+         AND COALESCE(manufacturer,'') = COALESCE($5::text,'')`,
+      [
+        scope.tenantId,
+        scope.clinicId,
+        input.name,
+        input.specification ?? null,
+        input.manufacturer ?? null,
+      ],
     );
 
     if (existing.rows.length > 0) {
@@ -62,12 +98,32 @@ export class LocalDrugCatalogWriter
       );
     }
 
+    const payloadHash = createHash("sha256")
+      .update(JSON.stringify(input))
+      .digest("hex");
+    await this.database.query(
+      `INSERT INTO drug_item_import_audit
+      (id,tenant_id,clinic_id,erp_item_code,action,payload_hash,actor_id,actor_role,correlation_id)
+      VALUES ($1,$2,$3,$4,'ITEM_IMPORT_CONFIRMED',$5,$6,$7,$8)`,
+      [
+        randomUUID(),
+        scope.tenantId,
+        scope.clinicId,
+        effectiveErpCode,
+        payloadHash,
+        actor.id,
+        actor.role ?? "CLINIC_ADMIN",
+        correlationId,
+      ],
+    );
     await this.erpItemWriter.ensureItem(
       scope,
-      input.erpItemCode,
+      effectiveErpCode,
       input.name,
       input.baseStockUnit,
       correlationId,
+      input.specification,
+      input.manufacturer,
     );
 
     const drugId = randomUUID();
@@ -81,81 +137,64 @@ export class LocalDrugCatalogWriter
       .filter(Boolean)
       .join(" ");
 
-    await this.database.query(
-      `INSERT INTO drug_catalog_item (
+    await this.database.transaction(async (tx) => {
+      await tx.query(
+        `INSERT INTO drug_catalog_item (
         id, tenant_id, clinic_id, name, generic_name, brand_name,
         search_terms, specification, dosage_form, category, base_stock_unit,
-        status, source_system, created_at, updated_at
-      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, 'ACTIVE', 'LOCAL_MVP', $12, $12)`,
-      [
-        drugId,
-        scope.tenantId,
-        scope.clinicId,
-        input.name,
-        input.genericName ?? null,
-        input.brandName ?? null,
-        searchTerms,
-        input.specification ?? null,
-        input.dosageForm ?? null,
-        input.category ?? null,
-        input.baseStockUnit,
-        currentTime,
-      ],
-    );
-
-    if (input.shelfLocation) {
-      await this.setShelfLocation(
-        scope,
-        drugId,
-        input.shelfLocation,
-        "创建药品时初始登记",
-        actor,
-        correlationId,
-      );
-    }
-
-    if (input.erpItemCode) {
-      const mappingId = randomUUID();
-      await this.database.query(
-        `INSERT INTO clinical_drug_erp_item_mapping (
-          id, tenant_id, clinic_id, catalog_item_id, erp_item_code,
-          specification, base_stock_unit, dispensing_unit, unit_conversion_version,
-          status, mapping_version, confirmed_by, confirmed_at, created_at, updated_at
-        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'ACTIVE', 1, $10, $11, $11, $11)`,
+        status, source_system, created_at, updated_at, manufacturer, inventory_source_item_code
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, 'ACTIVE', 'LOCAL_MVP', $12, $12, $13, $14)`,
         [
-          mappingId,
+          drugId,
           scope.tenantId,
           scope.clinicId,
-          drugId,
-          input.erpItemCode,
-          input.specification ?? "标准规格",
+          input.name,
+          input.genericName ?? null,
+          input.brandName ?? null,
+          searchTerms,
+          input.specification ?? null,
+          input.dosageForm ?? null,
+          input.category ?? null,
           input.baseStockUnit,
-          input.dispensingUnit ?? "tablet",
-          input.unitConversionVersion ?? "v1",
-          actor.id,
           currentTime,
+          input.manufacturer ?? null,
+          effectiveErpCode,
         ],
       );
 
-      await this.database.query(
-        `INSERT INTO clinical_drug_erp_item_mapping_audit (
-          id, tenant_id, clinic_id, event_type, actor_id, actor_role,
-          correlation_id, mapping_id, catalog_item_id, erp_item_code, mapping_version, recorded_at
-        ) VALUES ($1, $2, $3, 'MAPPING_CONFIRMED', $4, $5, $6, $7, $8, $9, 1, $10)`,
+      await tx.query(
+        `INSERT INTO drug_item_import_audit
+      (id,tenant_id,clinic_id,erp_item_code,catalog_item_id,action,payload_hash,actor_id,actor_role,correlation_id)
+      VALUES ($1,$2,$3,$4,$5,'CATALOG_READMODEL_CREATED',$6,$7,$8,$9)`,
         [
           randomUUID(),
           scope.tenantId,
           scope.clinicId,
+          effectiveErpCode,
+          drugId,
+          payloadHash,
           actor.id,
           actor.role ?? "CLINIC_ADMIN",
           correlationId,
-          mappingId,
-          drugId,
-          input.erpItemCode,
-          currentTime,
         ],
       );
-    }
+      if (input.shelfLocation) {
+        await new LocalDrugCatalogWriter(
+          tx,
+          undefined,
+          undefined,
+          this.now,
+          true,
+        ).setShelfLocation(
+          scope,
+          drugId,
+          input.shelfLocation,
+          "创建药品时初始登记",
+          actor,
+          correlationId,
+        );
+      }
+    });
 
     return {
       id: drugId,
@@ -163,6 +202,8 @@ export class LocalDrugCatalogWriter
       ...(input.genericName ? { genericName: input.genericName } : {}),
       ...(input.brandName ? { brandName: input.brandName } : {}),
       ...(input.specification ? { specification: input.specification } : {}),
+      ...(input.manufacturer ? { manufacturer: input.manufacturer } : {}),
+      inventoryItemCode: effectiveErpCode,
       ...(input.dosageForm ? { dosageForm: input.dosageForm } : {}),
       ...(input.category ? { category: input.category } : {}),
       baseStockUnit: input.baseStockUnit,
@@ -178,18 +219,13 @@ export class LocalDrugCatalogWriter
     rows: DrugCatalogImportDraftRow[],
     actor: ActorContext,
     correlationId: string,
-  ): Promise<{ createdCount: number; items: DrugCatalogItem[] }> {
+  ): Promise<DrugCatalogBatchResult> {
     const items: DrugCatalogItem[] = [];
-    for (const row of rows) {
+    const failedRows: NonNullable<DrugCatalogBatchResult["failedRows"]> = [];
+    let existingCount = 0;
+    for (const [index, row] of rows.entries()) {
       if (row.status === "INVALID" || !row.name) continue;
-      if (!row.erpItemCode) {
-        throw new AppError(
-          400,
-          "ERP_ITEM_CODE_REQUIRED",
-          "批量建档须逐行核对 ERP 商品编码。",
-          false,
-        );
-      }
+      const effectiveErpCode = row.erpItemCode?.trim();
       try {
         const item = await this.createDrug(
           scope,
@@ -197,10 +233,11 @@ export class LocalDrugCatalogWriter
             name: row.name,
             genericName: row.genericName,
             specification: row.specification,
+            manufacturer: row.manufacturer,
             dosageForm: row.dosageForm,
             baseStockUnit: row.baseStockUnit,
             shelfLocation: row.shelfLocation,
-            erpItemCode: row.erpItemCode,
+            erpItemCode: effectiveErpCode,
             humanConfirmed: true,
           },
           actor,
@@ -210,12 +247,69 @@ export class LocalDrugCatalogWriter
       } catch (err) {
         // If duplicate in batch, skip safely
         if (err instanceof AppError && err.code === "DUPLICATE_DRUG_ITEM") {
+          existingCount++;
           continue;
         }
-        throw err;
+        failedRows.push({
+          rowNumber: row.rowNumber,
+          code:
+            err instanceof AppError ? err.code : "DRUG_IMPORT_RESULT_UNKNOWN",
+          message:
+            err instanceof AppError
+              ? err.message
+              : "创建结果待核对，请保留原清单后重试。",
+        });
+        if (!(err instanceof AppError) || err.statusCode >= 500) {
+          failedRows.push(
+            ...rows.slice(index + 1).map((remaining) => ({
+              rowNumber: remaining.rowNumber,
+              code: "DRUG_IMPORT_NOT_ATTEMPTED",
+              message: "连接恢复后重试，该行尚未创建。",
+            })),
+          );
+          break;
+        }
       }
     }
-    return { createdCount: items.length, items };
+    return { createdCount: items.length, items, existingCount, failedRows };
+  }
+
+  async getExistingShelfLocationsMap(
+    scope: ResourceScope,
+  ): Promise<Map<string, string>> {
+    const result = await this.database.query<{
+      name: string;
+      specification: string;
+      manufacturer: string | null;
+      shelf_location: string;
+    }>(
+      `SELECT dci.name, dci.specification, dci.manufacturer, MIN(dsl.shelf_location) AS shelf_location
+       FROM drug_shelf_location dsl
+       JOIN drug_catalog_item dci
+         ON dci.tenant_id = dsl.tenant_id
+        AND dci.clinic_id = dsl.clinic_id
+        AND dci.id = dsl.drug_catalog_item_id
+       WHERE dsl.tenant_id = $1
+         AND dsl.clinic_id = $2
+         AND dsl.shelf_location IS NOT NULL
+         AND dsl.shelf_location <> ''
+         AND dci.specification IS NOT NULL
+         AND dci.status = 'ACTIVE'
+       GROUP BY dci.name, dci.specification, dci.manufacturer
+       HAVING COUNT(*) = 1`,
+      [scope.tenantId, scope.clinicId],
+    );
+
+    const map = new Map<string, string>();
+    for (const row of result.rows) {
+      const loc = row.shelf_location?.trim();
+      if (!loc) continue;
+      map.set(
+        drugShelfLookupKey(row.name, row.specification, row.manufacturer),
+        loc,
+      );
+    }
+    return map;
   }
 
   async getShelfLocation(
@@ -261,8 +355,33 @@ export class LocalDrugCatalogWriter
     actor: ActorContext,
     correlationId: string,
   ): Promise<ShelfLocationRecord> {
+    if (!this.inTransaction) {
+      if (!this.database.transaction)
+        throw new AppError(
+          503,
+          "DRUG_IMPORT_TRANSACTION_REQUIRED",
+          "货位保存连接尚未就绪。",
+          false,
+        );
+      return this.database.transaction((tx) =>
+        new LocalDrugCatalogWriter(
+          tx,
+          undefined,
+          undefined,
+          this.now,
+          true,
+        ).setShelfLocation(
+          scope,
+          drugId,
+          shelfLocation,
+          notes,
+          actor,
+          correlationId,
+        ),
+      );
+    }
     const scopedDrug = await this.database.query<{ id: string }>(
-      `SELECT id FROM drug_catalog_item WHERE tenant_id = $1 AND clinic_id = $2 AND id = $3`,
+      `SELECT id FROM drug_catalog_item WHERE tenant_id = $1 AND clinic_id = $2 AND id = $3 FOR UPDATE`,
       [scope.tenantId, scope.clinicId, drugId],
     );
     if (scopedDrug.rows.length !== 1) {
@@ -365,7 +484,73 @@ export class LocalDrugCatalogWriter
     supplierName?: string,
     sourceFileName?: string,
     sourceFileSha256?: string,
+    sourceSheetName?: string,
   ): Promise<IntakeDraft> {
+    if (!this.inTransaction) {
+      if (!this.database.transaction)
+        throw new AppError(
+          503,
+          "DRUG_IMPORT_TRANSACTION_REQUIRED",
+          "草稿保存连接尚未就绪。",
+          false,
+        );
+      return this.database.transaction((tx) =>
+        new LocalDrugCatalogWriter(
+          tx,
+          undefined,
+          undefined,
+          this.now,
+          true,
+        ).createDraft(
+          scope,
+          draftType,
+          warehouseCode,
+          lines,
+          actor,
+          correlationId,
+          idempotencyKey,
+          supplierName,
+          sourceFileName,
+          sourceFileSha256,
+          sourceSheetName,
+        ),
+      );
+    }
+    await this.database.query(
+      "SELECT pg_advisory_xact_lock(hashtextextended($1,0))",
+      [JSON.stringify([scope.tenantId, scope.clinicId, idempotencyKey])],
+    );
+    const existing = await this.database.query<{ id: string }>(
+      "SELECT id FROM drug_intake_draft WHERE tenant_id=$1 AND clinic_id=$2 AND idempotency_key=$3 FOR UPDATE",
+      [scope.tenantId, scope.clinicId, idempotencyKey],
+    );
+    if (existing.rows[0]) {
+      const prior = await this.getDraft(scope, existing.rows[0].id);
+      if (!prior)
+        throw new AppError(
+          409,
+          "INTAKE_DRAFT_MISMATCH",
+          "原清单记录正在核对，请稍后查看。",
+          true,
+        );
+      if (
+        sourceFileSha256
+          ? prior.sourceFileSha256 !== sourceFileSha256 ||
+            prior.sourceSheetName !== sourceSheetName
+          : prior.draftType !== draftType ||
+            prior.warehouseCode !== warehouseCode ||
+            prior.supplierName !== supplierName ||
+            !isDeepStrictEqual(prior.lines, JSON.parse(JSON.stringify(lines)))
+      ) {
+        throw new AppError(
+          409,
+          "INTAKE_DRAFT_MISMATCH",
+          "相同单号已保存其他内容，请打开原草稿核对。",
+          false,
+        );
+      }
+      return { ...prior, sourceAlreadyExists: true };
+    }
     const draftId = randomUUID();
     const currentTime = this.now();
 
@@ -373,8 +558,8 @@ export class LocalDrugCatalogWriter
       `INSERT INTO drug_intake_draft (
         id, tenant_id, clinic_id, draft_type, status, warehouse_code,
         supplier_name, source_file_name, source_file_sha256, lines_json,
-        idempotency_key, actor_id, created_at, updated_at
-      ) VALUES ($1, $2, $3, $4, 'DRAFT', $5, $6, $7, $8, $9, $10, $11, $12, $12)`,
+        idempotency_key, actor_id, created_at, updated_at, source_sheet_name
+      ) VALUES ($1, $2, $3, $4, 'DRAFT', $5, $6, $7, $8, $9, $10, $11, $12, $12, $13)`,
       [
         draftId,
         scope.tenantId,
@@ -388,6 +573,7 @@ export class LocalDrugCatalogWriter
         idempotencyKey,
         actor.id,
         currentTime,
+        sourceSheetName ?? null,
       ],
     );
 
@@ -426,6 +612,8 @@ export class LocalDrugCatalogWriter
       idempotencyKey,
       createdAt: currentTime.toISOString(),
       updatedAt: currentTime.toISOString(),
+      version: 1,
+      sourceSheetName,
     };
   }
 
@@ -443,6 +631,9 @@ export class LocalDrugCatalogWriter
       source_file_sha256: string | null;
       lines_json: unknown;
       erp_stock_entry_id: string | null;
+      purchase_receipt_result?: IntakeDraft["purchaseReceipt"];
+      version?: number;
+      source_sheet_name?: string | null;
       idempotency_key: string;
       created_at: Date;
       updated_at: Date;
@@ -467,6 +658,9 @@ export class LocalDrugCatalogWriter
         ? JSON.parse(row.lines_json)
         : row.lines_json) as IntakeDraftLine[],
       erpStockEntryId: row.erp_stock_entry_id ?? undefined,
+      purchaseReceipt: row.purchase_receipt_result ?? undefined,
+      version: row.version ?? 1,
+      sourceSheetName: row.source_sheet_name ?? undefined,
       idempotencyKey: row.idempotency_key,
       createdAt: row.created_at.toISOString(),
       updatedAt: row.updated_at.toISOString(),
@@ -476,6 +670,7 @@ export class LocalDrugCatalogWriter
   async listDrafts(
     scope: ResourceScope,
     limit: number = 20,
+    offset: number = 0,
   ): Promise<IntakeDraft[]> {
     const result = await this.database.query<{
       id: string;
@@ -487,14 +682,17 @@ export class LocalDrugCatalogWriter
       source_file_sha256: string | null;
       lines_json: unknown;
       erp_stock_entry_id: string | null;
+      purchase_receipt_result?: IntakeDraft["purchaseReceipt"];
+      version?: number;
+      source_sheet_name?: string | null;
       idempotency_key: string;
       created_at: Date;
       updated_at: Date;
     }>(
       `SELECT * FROM drug_intake_draft
        WHERE tenant_id = $1 AND clinic_id = $2
-       ORDER BY created_at DESC LIMIT $3`,
-      [scope.tenantId, scope.clinicId, limit],
+       ORDER BY created_at DESC, id DESC LIMIT $3 OFFSET $4`,
+      [scope.tenantId, scope.clinicId, limit, offset],
     );
 
     return result.rows.map((row) => ({
@@ -509,10 +707,168 @@ export class LocalDrugCatalogWriter
         ? JSON.parse(row.lines_json)
         : row.lines_json) as IntakeDraftLine[],
       erpStockEntryId: row.erp_stock_entry_id ?? undefined,
+      purchaseReceipt: row.purchase_receipt_result ?? undefined,
+      version: row.version ?? 1,
+      sourceSheetName: row.source_sheet_name ?? undefined,
       idempotencyKey: row.idempotency_key,
       createdAt: row.created_at.toISOString(),
       updatedAt: row.updated_at.toISOString(),
     }));
+  }
+
+  async updateDraft(
+    scope: ResourceScope,
+    draftId: string,
+    expectedVersion: number,
+    lines: IntakeDraftLine[],
+    actor: ActorContext,
+    correlationId: string,
+  ): Promise<IntakeDraft> {
+    if (!this.database.transaction)
+      throw new AppError(
+        503,
+        "DRUG_IMPORT_TRANSACTION_REQUIRED",
+        "草稿编辑连接尚未就绪。",
+        false,
+      );
+    return this.database.transaction(async (tx) => {
+      const state = await tx.query<{
+        status: string;
+        version: number;
+        purchase_receipt_result?: { status: string };
+      }>(
+        "SELECT status,version,purchase_receipt_result FROM drug_intake_draft WHERE tenant_id=$1 AND clinic_id=$2 AND id=$3 FOR UPDATE",
+        [scope.tenantId, scope.clinicId, draftId],
+      );
+      if (!state.rows[0])
+        throw new AppError(404, "DRAFT_NOT_FOUND", "未找到该进货草稿。", false);
+      if (state.rows[0].version !== expectedVersion)
+        throw new AppError(
+          409,
+          "INTAKE_DRAFT_VERSION_CONFLICT",
+          "草稿已被修改，请重新打开核对。",
+          false,
+        );
+      const intent = await tx.query<{
+        draft_id: string;
+        last_error_code: string;
+        lease_id: string | null;
+        supplier_code: string;
+        revision_from_json: unknown;
+      }>(
+        "SELECT draft_id,last_error_code,lease_id,supplier_code,revision_from_json FROM drug_purchase_receipt_intent WHERE tenant_id=$1 AND clinic_id=$2 AND draft_id=$3 FOR UPDATE",
+        [scope.tenantId, scope.clinicId, draftId],
+      );
+      const reviewed =
+        !!intent.rows[0] &&
+        ((!intent.rows[0].last_error_code &&
+          state.rows[0].purchase_receipt_result?.status ===
+            "REVIEW_REQUIRED") ||
+          (intent.rows[0].last_error_code === "RECEIPT_REVISION_PENDING" &&
+            !!intent.rows[0].revision_from_json));
+      if (
+        state.rows[0].status !== "DRAFT" ||
+        (intent.rows[0] &&
+          (intent.rows[0].lease_id ||
+            (!reviewed &&
+              !isIntakeFailureBeforeReceipt(intent.rows[0].last_error_code))))
+      )
+        throw new AppError(
+          409,
+          "INTAKE_DRAFT_ALREADY_SUBMITTED",
+          "此单已进入收货核对，不能直接改写；请先核对原单结果，避免重复入库。",
+          false,
+        );
+      const transactional = new LocalDrugCatalogWriter(
+        tx,
+        undefined,
+        undefined,
+        this.now,
+        true,
+      );
+      const before = await transactional.getDraft(scope, draftId);
+      const payload = {
+        before: before!.lines,
+        after: lines,
+        version: expectedVersion + 1,
+      };
+      const hash = createHash("sha256")
+        .update(JSON.stringify(payload))
+        .digest("hex");
+      await tx.query(
+        `INSERT INTO drug_intake_audit (id,tenant_id,clinic_id,draft_id,action,actor_id,actor_role,
+        correlation_id,payload_hash,draft_revision_json) VALUES($1,$2,$3,$4,'DRAFT_CORRECTED',$5,$6,$7,$8,$9)`,
+        [
+          randomUUID(),
+          scope.tenantId,
+          scope.clinicId,
+          draftId,
+          actor.id,
+          actor.role ?? "CLINIC_ADMIN",
+          correlationId,
+          hash,
+          JSON.stringify(payload),
+        ],
+      );
+      await tx.query(
+        "UPDATE drug_intake_draft SET lines_json=$4,version=version+1,updated_at=$5,purchase_receipt_result=NULL WHERE tenant_id=$1 AND clinic_id=$2 AND id=$3",
+        [
+          scope.tenantId,
+          scope.clinicId,
+          draftId,
+          JSON.stringify(lines),
+          this.now(),
+        ],
+      );
+      if (intent.rows[0])
+        await tx.query(
+          `UPDATE drug_purchase_receipt_intent
+        SET last_error_code=$4,revision_from_json=COALESCE(revision_from_json,$5::jsonb),updated_at=CURRENT_TIMESTAMP
+        WHERE tenant_id=$1 AND clinic_id=$2 AND draft_id=$3`,
+          [
+            scope.tenantId,
+            scope.clinicId,
+            draftId,
+            reviewed
+              ? "RECEIPT_REVISION_PENDING"
+              : "DRAFT_CORRECTED_BEFORE_ERP_RECEIPT",
+            reviewed
+              ? JSON.stringify({
+                  scope,
+                  supplierCode: intent.rows[0].supplier_code,
+                  warehouseCode: before!.warehouseCode,
+                  sourceEventId: before!.id,
+                  idempotencyKey: before!.idempotencyKey,
+                  correlationId,
+                  lines: before!.lines.map(
+                    ({
+                      erpItemCode,
+                      batchId,
+                      expiryDate,
+                      quantity,
+                      uom,
+                      unitPrice,
+                      drugName,
+                      specification,
+                      manufacturer,
+                    }) => ({
+                      erpItemCode,
+                      batchId,
+                      expiryDate,
+                      quantity,
+                      uom,
+                      unitPrice,
+                      drugName,
+                      specification,
+                      manufacturer,
+                    }),
+                  ),
+                })
+              : null,
+          ],
+        );
+      return (await transactional.getDraft(scope, draftId))!;
+    });
   }
 
   async postDraft(

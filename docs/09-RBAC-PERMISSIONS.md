@@ -171,3 +171,9 @@ ACI-0224 / ADR-033 增加平台运营动作：
 ## ACI-0283 平台身份自身 MFA（候选返修）
 
 `MFA_TOTP_MANAGE` 包含 `PLATFORM_ADMIN` 的自身设置与确认；目标身份由已验证 principal.id 决定，仍须精确 tenant/clinic membership。不得按调用者指定的身份管理他人 MFA，不授予临床访问或资格。TOTP 加密、确认、会话强制验证与审计失败关闭保持原合同。此角色遗漏修复的本地测试不等于云端实测或最终验收。
+
+## 药品导入权限候选（2026-10-07）
+
+药品资料与供应商登记复用 `DRUG_CATALOG_WRITE`（现有授权目录中的 CLINIC_ADMIN 或 PLATFORM_ADMIN，且必须具备当前诊所有效 membership）；进货核对/草稿更新/确认收货复用 `DRUG_INTAKE_WRITE`（NURSE 或 CLINIC_ADMIN）；货位维护复用 `DRUG_SHELF_LOCATION_WRITE`。所有接口核验可信 principal、active tenant/clinic membership、当前资源与状态；调用方自报角色不授权。SOLO 医生采用既有复合角色配置，不自动授予权限。审计角色取当前范围的实际允许角色，不能取另一诊所首个 assignment。建档/经营候选不自动生成临床药品映射，独立人工映射遵循 ADR-032；库存收货不授予处方签署权。见 [实施报告](governance/DRUG-IMPORT-IMPLEMENTATION-2026-10-07.md)。
+
+2026-10-07 原单修订复用 DRUG_INTAKE_WRITE，仍受 tenant/clinic、草稿版本、单据状态、持久操作租约约束；不能因此扩大已提交记录修改或财务权限。供货公司选择和金额再次确认由操作者进行；不新增发票/应付/付款权限。实验室 API 只允许原生未提交 Purchase Receipt 更新，正式发布仍需生产字段和最小权限独立验证。

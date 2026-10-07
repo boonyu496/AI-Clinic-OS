@@ -27,6 +27,8 @@ interface DrugCatalogItemRow {
   generic_name: string | null;
   brand_name: string | null;
   specification: string | null;
+  manufacturer?: string | null;
+  inventory_source_item_code?: string | null;
   dosage_form: string | null;
   category: string | null;
   clinical_code: string | null;
@@ -46,6 +48,8 @@ const SELECT_COLUMNS = `
   drug_catalog_item.generic_name,
   drug_catalog_item.brand_name,
   drug_catalog_item.specification,
+  drug_catalog_item.manufacturer,
+  drug_catalog_item.inventory_source_item_code,
   drug_catalog_item.dosage_form,
   drug_catalog_item.category,
   drug_catalog_item.clinical_code,
@@ -90,6 +94,10 @@ function toDrugCatalogItem(row: DrugCatalogItemRow): DrugCatalogItem {
     ...(row.generic_name ? { genericName: row.generic_name } : {}),
     ...(row.brand_name ? { brandName: row.brand_name } : {}),
     ...(row.specification ? { specification: row.specification } : {}),
+    ...(row.manufacturer ? { manufacturer: row.manufacturer } : {}),
+    ...(row.inventory_source_item_code
+      ? { inventoryItemCode: row.inventory_source_item_code }
+      : {}),
     ...(row.dosage_form ? { dosageForm: row.dosage_form } : {}),
     ...(row.category ? { category: row.category } : {}),
     ...(row.clinical_code ? { clinicalCode: row.clinical_code } : {}),

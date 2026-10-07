@@ -239,6 +239,8 @@ describe("DrugCatalogPage and Workbenches", () => {
                       rowNumber: 1,
                       drugName: "阿莫西林胶囊",
                       erpItemCode: "ITEM-AMX",
+                      specification: "0.25g*24粒",
+                      manufacturer: "合成药厂",
                       batchId: "LOT20261001",
                       expiryDate: "2028-10-01",
                       quantity: "50",
@@ -332,6 +334,46 @@ describe("DrugCatalogPage and Workbenches", () => {
     );
   });
 
+  it("can reach older receiving drafts beyond the first twenty records", async () => {
+    const originalFetch = globalThis.fetch;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        if (url.includes("/inventory/intake-drafts?")) {
+          const older = url.includes("offset=20");
+          const drafts = Array.from({ length: older ? 1 : 21 }, (_, index) => ({
+            id: `draft-${older ? 20 : index}`,
+            draftType: "MANUAL",
+            status: "DRAFT",
+            warehouseCode: "Stores - TC",
+            supplierName: older ? "待续办的旧单" : `近期供货-${index}`,
+            lines: [],
+            idempotencyKey: `key-${older ? 20 : index}`,
+            createdAt: "2026-10-01T00:00:00Z",
+            updatedAt: "2026-10-01T00:00:00Z",
+          }));
+          return new Response(JSON.stringify({ data: { drafts } }), {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          });
+        }
+        return originalFetch(input, init);
+      }),
+    );
+    render(<DrugCatalogPage />);
+    fireEvent.click(await screen.findByRole("button", { name: "采购收货" }));
+    await screen.findByText("供应商：近期供货-0");
+    expect(screen.queryByText("供应商：近期供货-20")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "更早记录" }));
+    await screen.findByText("供应商：待续办的旧单");
+    expect(screen.getByText("第 2 页")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "更早记录" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "较新记录" }));
+    await screen.findByText("供应商：近期供货-0");
+    expect(screen.getByText("第 1 页")).toBeInTheDocument();
+  });
+
   it("renders drug catalog list and selects drug with shelf location", async () => {
     render(<DrugCatalogPage />);
 
@@ -378,9 +420,9 @@ describe("DrugCatalogPage and Workbenches", () => {
     fireEvent.change(screen.getByPlaceholderText("例如：A柜-2层-03格"), {
       target: { value: "C柜-1层" },
     });
-    fireEvent.change(screen.getByPlaceholderText("从 ERP 核对后填写"), {
-      target: { value: "ERP-CEF-001" },
-    });
+    expect(
+      screen.getByPlaceholderText("新药品留空，系统自动生成"),
+    ).not.toBeRequired();
 
     // Check confirmation checkbox
     const confirmCheck = screen.getByRole("checkbox");
@@ -414,7 +456,7 @@ describe("DrugCatalogPage and Workbenches", () => {
     expect(screen.getByText("A柜-2层-03格")).toBeInTheDocument();
   });
 
-  it("switches to purchasing tab and performs human-confirmed ERP posting", async () => {
+  it("switches to purchasing tab without offering fake ERP posting", async () => {
     render(<DrugCatalogPage />);
 
     const purchasingTab = screen.getByRole("button", { name: "采购收货" });
@@ -422,7 +464,7 @@ describe("DrugCatalogPage and Workbenches", () => {
 
     expect(await screen.findByText("采购进货入库工作台")).toBeInTheDocument();
     expect(
-      screen.getByText(/采购入库为 ERP 账面库存的合法进货入库凭证/i),
+      screen.getByText(/当前可保留草稿，草稿不会增加库存/i),
     ).toBeInTheDocument();
 
     // Click draft item in left list
@@ -431,23 +473,22 @@ describe("DrugCatalogPage and Workbenches", () => {
 
     // Detail should render
     expect(await screen.findByText("LOT20261001")).toBeInTheDocument();
-    expect(screen.getByText("ITEM-AMX")).toBeInTheDocument();
+    expect(screen.getByText("0.25g*24粒")).toBeInTheDocument();
+    expect(screen.getByText("合成药厂")).toBeInTheDocument();
+    expect(screen.queryByText("ITEM-AMX")).not.toBeInTheDocument();
 
-    // Confirm checkbox
-    const confirmCheck = screen.getByRole("checkbox");
-    fireEvent.click(confirmCheck);
-
-    // Post to ERP
-    const postBtn = screen.getByRole("button", {
-      name: "人工确认并正式过账入库",
-    });
-    fireEvent.click(postBtn);
-
-    // Receipt should appear
-    expect(await screen.findByText("过账成功！")).toBeInTheDocument();
     expect(
-      (await screen.findAllByText(/STE-2026-0001/)).length,
-    ).toBeGreaterThan(0);
+      screen.getByRole("button", { name: "正式入库暂未接通" }),
+    ).toBeDisabled();
+    expect(screen.queryByText("过账成功！")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "继续核对资料" }));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(
+      screen.getByRole("textbox", { name: "第 1 行 药品名称" }),
+    ).toHaveValue("阿莫西林胶囊");
+    expect(screen.getByRole("textbox", { name: "第 1 行 批号" })).toHaveValue(
+      "LOT20261001",
+    );
   });
 
   it("opens import dialog, parses spreadsheet draft, and confirms import with human verification", async () => {
@@ -459,7 +500,7 @@ describe("DrugCatalogPage and Workbenches", () => {
     fireEvent.click(importBtn);
 
     expect(
-      screen.getByRole("heading", { name: "CSV / 已识别文本导入药品主数据" }),
+      screen.getByRole("heading", { name: "表格或照片导入药品资料" }),
     ).toBeInTheDocument();
 
     // Type text into textarea
@@ -470,22 +511,22 @@ describe("DrugCatalogPage and Workbenches", () => {
     });
 
     // Click parse
-    const parseBtn = screen.getByRole("button", { name: "解析草稿预览" });
+    const parseBtn = screen.getByRole("button", { name: "预览并核对" });
     fireEvent.click(parseBtn);
 
     // Preview table should render
     expect(await screen.findByText("95%")).toBeInTheDocument();
-    expect(screen.getByText("头孢克肟分散片")).toBeInTheDocument();
+    expect(
+      screen.getByRole("textbox", { name: "第 1 行 药品名称" }),
+    ).toHaveValue("头孢克肟分散片");
 
-    fireEvent.change(
-      screen.getByRole("textbox", { name: "第 1 行 ERP 商品编码" }),
-      {
-        target: { value: "ERP-CEF-001" },
-      },
-    );
-    const checkboxes = screen.getAllByRole("checkbox");
-    fireEvent.click(checkboxes[0]!);
-    fireEvent.click(checkboxes[1]!);
+    expect(
+      screen.getByRole("textbox", { name: "第 1 行 内部编号" }),
+    ).toHaveAttribute("readonly");
+    expect(
+      screen.getByRole("button", { name: "确认导入所选 (1项)" }),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("checkbox", { name: /本人已核验/ }));
 
     // Click confirm import
     const confirmBtn = screen.getByRole("button", { name: /确认导入所选/ });

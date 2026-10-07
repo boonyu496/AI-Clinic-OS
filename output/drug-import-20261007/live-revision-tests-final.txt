@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 D:/chengxu/Clinic Management System/_worktrees/remediation/services/integration
+
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  09:21:17
+   Duration  60.63s (transform 132ms, setup 0ms, import 334ms, tests 59.95s, environment 0ms)
+

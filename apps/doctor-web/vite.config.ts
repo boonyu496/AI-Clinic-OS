@@ -1,9 +1,10 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import { drugImportOcrAssets } from "./drug-import-ocr-assets";
 
 export default defineConfig({
   envDir: "../../",
-  plugins: [react()],
+  plugins: [react(), drugImportOcrAssets()],
   server: {
     port: 5173,
     proxy: {

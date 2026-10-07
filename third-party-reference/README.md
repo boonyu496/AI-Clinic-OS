@@ -19,3 +19,9 @@
 Medplum Node 客户端锁定为 `@medplum/core` 与 `@medplum/fhirtypes` `5.1.29`。适配器只使用已核对的 OAuth client-credentials、FHIR search/create 和 conditional create 接口。
 
 OpenEMR 与 OpenHIS 只作流程参考，不作为运行时依赖。正式商业发布前必须完成完整开源许可证法律审查。
+
+## 药品照片/表格读取（2026-10-07 候选）
+
+SheetJS 0.20.3 使用官方锁定 tarball；Tesseract.js 与 tesseract.js-core 均 7.0.0（Apache-2.0），`@tesseract.js-data/chi_sim`、`eng` 均 1.0.0（包声明 MIT，npm naptha/tessdata 资源）。版本与完整性锁定于 pnpm-lock.yaml；发布包未提供源码 commit，不能宣称 commit 级验证。模型/worker/core 保持上游未修改，构建复制原始资源并由同源按需加载，原图在用户浏览器识别。没有远程识别供应商，没有把第三方源码复制为业务代码。用途为少打字的收货草稿，识别结果须人工核对；新增资源约 4.7 MB 两种语言加按需 WASM/worker，既有 React/Vite 系统复用。维护、安全与法律准入仍由既有依赖/发布门禁执行。
+
+PDF 清单增量使用 Mozilla PDF.js 的 npm pdfjs-dist 6.4.299，Apache-2.0，源版本 release commit d0991a0（短SHA，仅为release标识，不冒充完整提交锁定）；官方来源 https://github.com/mozilla/pdf.js/releases/tag/v6.4.299 。npm完整性见pnpm-lock.yaml，上游源码不复制为业务代码。按需PDF模块约431 KB、同源worker约1.26 MB，不执行PDF脚本、动作、附件或外链API，表单/注释渲染禁用。此包要求Node >=22.13或>=24，实际Node22.14构建通过；环境须满足该下限。复用原浏览器OCR，无新增服务、远程识别费用或发票依赖。用系统字体且不加载PDF外部资源，无法读取时保留人工工作流。

@@ -1,0 +1,207 @@
+### Page
+- Page URL: http://127.0.0.1:15174/testing/drug-import/index.html
+- Page Title: 药品导入受控测试
+- Console: 16 errors, 0 warnings
+### Snapshot
+```yaml
+- main [ref=f1e3]:
+  - paragraph [ref=f1e4]: 受控合成测试：独立数据库与库存站点，非生产诊所。
+  - region [ref=f1e5]:
+    - generic [ref=f1e6]:
+      - generic [ref=f1e7]:
+        - paragraph [ref=f1e8]: 药品与库存
+        - heading "药品目录" [level=2] [ref=f1e9]
+        - paragraph [ref=f1e10]: 建立药品资料、记录摆放位置。上传进货清单，核对后确认收货入库。
+      - generic [ref=f1e11]: 核对后确认入库
+    - group "药品分区" [ref=f1e12]:
+      - button "药品资料" [ref=f1e13] [cursor=pointer]:
+        - strong [ref=f1e14]: 药品资料
+        - generic [aria-hidden] [ref=f1e15]: 目录与建档
+      - button "库位管理" [ref=f1e16] [cursor=pointer]:
+        - strong [ref=f1e17]: 库位管理
+        - generic [aria-hidden] [ref=f1e18]: 物理位置维护
+      - button "采购收货" [pressed] [ref=f1e19] [cursor=pointer]:
+        - strong [ref=f1e20]: 采购收货
+        - generic [aria-hidden] [ref=f1e21]: 上传清单与入库
+      - button "库存事务" [ref=f1e22] [cursor=pointer]:
+        - strong [ref=f1e23]: 库存事务
+        - generic [aria-hidden] [ref=f1e24]: 入库记录
+    - region [ref=f1e449]:
+      - generic [ref=f1e450]:
+        - generic [ref=f1e451]:
+          - strong [ref=f1e452]: 收货入库
+          - text: ：上传清单，核对药品、批号和进货金额后确认入库。
+        - generic [ref=f1e453]:
+          - heading "采购进货入库工作台" [level=3] [ref=f1e454]
+          - generic [ref=f1e455]:
+            - button "手动录入进货单" [ref=f1e456] [cursor=pointer]
+            - button "解析进货草稿 (CSV / 已识别文本)" [ref=f1e457] [cursor=pointer]: 智能解析进货 (Excel / CSV / 文本)
+      - generic [ref=f1e458]:
+        - generic [ref=f1e459]:
+          - heading "进货单与草稿记录" [level=2] [ref=f1e461]
+          - list [ref=f1e462]:
+            - button "手动录入 待复核草稿 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 09:22" [ref=f1e936] [cursor=pointer]:
+              - generic [ref=f1e937]:
+                - strong [ref=f1e938]: 手动录入
+                - generic [ref=f1e939]: 待复核草稿
+              - generic [ref=f1e940]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f1e941]: 2026年10月7日 09:22
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 09:21" [ref=f1e942] [cursor=pointer]:
+              - generic [ref=f1e943]:
+                - strong [ref=f1e944]: 手动录入
+                - generic [ref=f1e945]: 已入库 · 库存账已核对
+              - generic [ref=f1e946]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f1e947]: 2026年10月7日 09:21
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 09:21" [ref=f1e1096] [cursor=pointer]:
+              - generic [ref=f1e756]:
+                - strong [ref=f1e757]: 手动录入
+                - generic [ref=f1e758]: 已入库 · 库存账已核对
+              - generic [ref=f1e759]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f1e760]: 2026年10月7日 09:21
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 09:21" [ref=f1e761] [cursor=pointer]:
+              - generic [ref=f1e762]:
+                - strong [ref=f1e763]: 手动录入
+                - generic [ref=f1e764]: 已入库 · 库存账已核对
+              - generic [ref=f1e765]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f1e766]: 2026年10月7日 09:21
+            - button "已识别文本 待复核草稿 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 09:21" [ref=f1e767] [cursor=pointer]:
+              - generic [ref=f1e768]:
+                - strong [ref=f1e769]: 已识别文本
+                - generic [ref=f1e770]: 待复核草稿
+              - generic [ref=f1e771]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f1e772]: 2026年10月7日 09:21
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 09:21" [ref=f1e773] [cursor=pointer]:
+              - generic [ref=f1e774]:
+                - strong [ref=f1e775]: 手动录入
+                - generic [ref=f1e776]: 已入库 · 库存账已核对
+              - generic [ref=f1e777]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f1e778]: 2026年10月7日 09:21
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 09:21" [ref=f1e779] [cursor=pointer]:
+              - generic [ref=f1e780]:
+                - strong [ref=f1e781]: 手动录入
+                - generic [ref=f1e782]: 已入库 · 库存账已核对
+              - generic [ref=f1e783]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f1e784]: 2026年10月7日 09:21
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 09:21" [ref=f1e785] [cursor=pointer]:
+              - generic [ref=f1e786]:
+                - strong [ref=f1e787]: 手动录入
+                - generic [ref=f1e788]: 已入库 · 库存账已核对
+              - generic [ref=f1e789]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f1e790]: 2026年10月7日 09:21
+            - button "手动录入 待复核草稿 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 09:20" [ref=f1e791] [cursor=pointer]:
+              - generic [ref=f1e792]:
+                - strong [ref=f1e793]: 手动录入
+                - generic [ref=f1e794]: 待复核草稿
+              - generic [ref=f1e795]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f1e796]: 2026年10月7日 09:20
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 09:20" [ref=f1e797] [cursor=pointer]:
+              - generic [ref=f1e798]:
+                - strong [ref=f1e799]: 手动录入
+                - generic [ref=f1e800]: 已入库 · 库存账已核对
+              - generic [ref=f1e801]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f1e802]: 2026年10月7日 09:20
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 09:20" [ref=f1e803] [cursor=pointer]:
+              - generic [ref=f1e804]:
+                - strong [ref=f1e805]: 手动录入
+                - generic [ref=f1e806]: 已入库 · 库存账已核对
+              - generic [ref=f1e807]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f1e808]: 2026年10月7日 09:20
+            - button "已识别文本 待复核草稿 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 09:20" [ref=f1e809] [cursor=pointer]:
+              - generic [ref=f1e810]:
+                - strong [ref=f1e811]: 已识别文本
+                - generic [ref=f1e812]: 待复核草稿
+              - generic [ref=f1e813]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f1e814]: 2026年10月7日 09:20
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 09:20" [ref=f1e815] [cursor=pointer]:
+              - generic [ref=f1e816]:
+                - strong [ref=f1e817]: 手动录入
+                - generic [ref=f1e818]: 已入库 · 库存账已核对
+              - generic [ref=f1e819]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f1e820]: 2026年10月7日 09:20
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 09:20" [ref=f1e821] [cursor=pointer]:
+              - generic [ref=f1e822]:
+                - strong [ref=f1e823]: 手动录入
+                - generic [ref=f1e824]: 已入库 · 库存账已核对
+              - generic [ref=f1e825]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f1e826]: 2026年10月7日 09:20
+            - button "手动录入 待复核草稿 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 09:20" [ref=f1e827] [cursor=pointer]:
+              - generic [ref=f1e828]:
+                - strong [ref=f1e829]: 手动录入
+                - generic [ref=f1e830]: 待复核草稿
+              - generic [ref=f1e831]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f1e832]: 2026年10月7日 09:20
+            - button "手动录入 待复核草稿 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 09:09" [ref=f1e463] [cursor=pointer]:
+              - generic [ref=f1e464]:
+                - strong [ref=f1e465]: 手动录入
+                - generic [ref=f1e466]: 待复核草稿
+              - generic [ref=f1e467]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f1e468]: 2026年10月7日 09:09
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 09:09" [ref=f1e469] [cursor=pointer]:
+              - generic [ref=f1e470]:
+                - strong [ref=f1e471]: 手动录入
+                - generic [ref=f1e472]: 已入库 · 库存账已核对
+              - generic [ref=f1e473]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f1e474]: 2026年10月7日 09:09
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 09:09" [ref=f1e475] [cursor=pointer]:
+              - generic [ref=f1e476]:
+                - strong [ref=f1e477]: 手动录入
+                - generic [ref=f1e478]: 已入库 · 库存账已核对
+              - generic [ref=f1e479]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f1e480]: 2026年10月7日 09:09
+            - button "已识别文本 待复核草稿 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 09:09" [ref=f1e481] [cursor=pointer]:
+              - generic [ref=f1e482]:
+                - strong [ref=f1e483]: 已识别文本
+                - generic [ref=f1e484]: 待复核草稿
+              - generic [ref=f1e485]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f1e486]: 2026年10月7日 09:09
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 09:09" [ref=f1e487] [cursor=pointer]:
+              - generic [ref=f1e488]:
+                - strong [ref=f1e489]: 手动录入
+                - generic [ref=f1e490]: 已入库 · 库存账已核对
+              - generic [ref=f1e491]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f1e492]: 2026年10月7日 09:09
+          - generic "进货记录翻页" [ref=f1e583]:
+            - button "较新记录" [disabled] [ref=f1e584]
+            - generic [ref=f1e585]: 第 1 页
+            - button "更早记录" [ref=f1e586] [cursor=pointer]
+        - generic [ref=f1e587]:
+          - heading "进货单详情 (已过账)" [level=2] [ref=f1e1097]
+          - generic [ref=f1e1050]:
+            - generic [ref=f1e1051]:
+              - generic [ref=f1e1052]:
+                - text: 入库仓库：
+                - strong [ref=f1e1053]: Stores - GIC
+              - generic [ref=f1e1054]:
+                - text: 供应商：
+                - strong [ref=f1e1055]: Synthetic Medicine Supplier
+              - generic [ref=f1e1056]:
+                - text: 凭证状态：
+                - generic [ref=f1e1057]: 已入库 · 库存账已核对
+            - table [ref=f1e1059]:
+              - rowgroup [ref=f1e1060]:
+                - row [ref=f1e1061]:
+                  - columnheader "#" [ref=f1e1062]
+                  - columnheader "药品名称" [ref=f1e1063]
+                  - columnheader "规格 / 厂家" [ref=f1e1064]
+                  - columnheader "进货批号" [ref=f1e1065]
+                  - columnheader "有效期至" [ref=f1e1066]
+                  - columnheader "数量" [ref=f1e1067]
+                  - columnheader "单价" [ref=f1e1068]
+                  - columnheader "建议货位" [ref=f1e1069]
+                  - columnheader "匹配状态" [ref=f1e1070]
+              - rowgroup [ref=f1e1071]:
+                - row [ref=f1e1098]:
+                  - cell "1" [ref=f1e1073]
+                  - cell [ref=f1e1074]:
+                    - strong [ref=f1e1075]: 合成建档-10f19f23
+                  - cell "10mg*10片 合成药厂" [ref=f1e1076]: 10mg*10片合成药厂
+                  - cell "BROWSER-REV-20261007" [ref=f1e1077]
+                  - cell "2028-12-31" [ref=f1e1078]
+                  - cell [ref=f1e1079]:
+                    - strong [ref=f1e1080]: "10"
+                    - text: 盒
+                  - cell "￥12" [ref=f1e1081]
+                  - cell "未登记" [ref=f1e1082]
+                  - cell "库存药品已核对" [ref=f1e1099]
+            - generic [ref=f1e1085]: 已入库，收货金额 120 CNY；单据 MAT-PRE-2026-00070，库存账已核对。
+```

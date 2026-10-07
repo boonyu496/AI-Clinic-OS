@@ -13,10 +13,66 @@ export interface ErpNextItemWriter {
     itemName: string,
     stockUom: string,
     correlationId: string,
+    specification?: string,
+    manufacturer?: string,
   ): Promise<ErpNextItemRecord>;
 }
 
+export interface ErpPurchaseReceiptInput extends ErpNextIntakePostInput {
+  supplierCode: string;
+  approvedTotal?: string | undefined;
+  revisionFrom?: ErpPurchaseReceiptInput;
+}
+
+export type ErpPurchaseReceiptResult =
+  | { outcome: "UNKNOWN" }
+  | {
+      outcome: "REVIEW_REQUIRED";
+      purchaseReceiptId: string;
+      totalAmount: string;
+      currency: string;
+    }
+  | {
+      outcome: "POSTED";
+      purchaseReceiptId: string;
+      totalAmount: string;
+      currency: string;
+      stockLedgerEntryIds: string[];
+      verificationHash: string;
+      verifiedAt: string;
+    };
+
+export interface DrugImportErpOptions {
+  warehouseCode: string;
+  warehouseName: string;
+  company: string;
+  currency: string;
+  suppliers: Array<{ code: string; name: string }>;
+  items: Array<{
+    code: string;
+    name: string;
+    specification: string;
+    manufacturer: string;
+    stockUnit: string;
+  }>;
+}
+
+export interface ErpNextPurchaseReceiptWriter {
+  ensureSupplier?(
+    scope: ResourceScope,
+    name: string,
+  ): Promise<{ code: string; name: string }>;
+  getConfiguredWarehouseCode?(scope: ResourceScope): string;
+  getImportOptions(scope: ResourceScope): Promise<DrugImportErpOptions>;
+  postPurchaseReceipt(
+    input: ErpPurchaseReceiptInput,
+  ): Promise<ErpPurchaseReceiptResult>;
+}
+
 export interface ErpNextIntakeLine {
+  drugName?: string | undefined;
+  specification?: string | undefined;
+  manufacturer?: string | undefined;
   erpItemCode: string;
   batchId: string;
   expiryDate: string;

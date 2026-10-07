@@ -1,0 +1,382 @@
+- main [ref=f2e3]:
+  - paragraph [ref=f2e4]: 受控合成测试：独立数据库与库存站点，非生产诊所。
+  - region [ref=f2e5]:
+    - generic [ref=f2e6]:
+      - generic [ref=f2e7]:
+        - paragraph [ref=f2e8]: 药品与库存
+        - heading "药品目录" [level=2] [ref=f2e9]
+        - paragraph [ref=f2e10]: 建立药品资料、记录摆放位置。上传进货清单，核对后确认收货入库。
+      - generic [ref=f2e11]: 核对后确认入库
+    - group "药品分区" [ref=f2e12]:
+      - button "药品资料" [ref=f2e13] [cursor=pointer]:
+        - strong [ref=f2e14]: 药品资料
+        - generic [aria-hidden] [ref=f2e15]: 目录与建档
+      - button "库位管理" [ref=f2e16] [cursor=pointer]:
+        - strong [ref=f2e17]: 库位管理
+        - generic [aria-hidden] [ref=f2e18]: 物理位置维护
+      - button "采购收货" [pressed] [ref=f2e19] [cursor=pointer]:
+        - strong [ref=f2e20]: 采购收货
+        - generic [aria-hidden] [ref=f2e21]: 上传清单与入库
+      - button "库存事务" [ref=f2e22] [cursor=pointer]:
+        - strong [ref=f2e23]: 库存事务
+        - generic [aria-hidden] [ref=f2e24]: 入库记录
+    - region [ref=f2e379]:
+      - generic [ref=f2e380]:
+        - generic [ref=f2e381]:
+          - strong [ref=f2e382]: 收货入库
+          - text: ：上传清单，核对药品、批号和金额后确认入库。先记录收货金额，发票到后再确认应付。
+        - generic [ref=f2e383]:
+          - heading "采购进货入库工作台" [level=3] [ref=f2e384]
+          - generic [ref=f2e385]:
+            - button "手动录入进货单" [ref=f2e386] [cursor=pointer]
+            - button "解析进货草稿 (CSV / 已识别文本)" [ref=f2e387] [cursor=pointer]: 智能解析进货 (Excel / CSV / 文本)
+      - generic [ref=f2e388]:
+        - generic [ref=f2e389]:
+          - heading "进货单与草稿记录" [level=2] [ref=f2e391]
+          - list [ref=f2e392]:
+            - button "手动录入 待复核草稿 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 08:05" [ref=f2e393] [cursor=pointer]:
+              - generic [ref=f2e394]:
+                - strong [ref=f2e395]: 手动录入
+                - generic [ref=f2e396]: 待复核草稿
+              - generic [ref=f2e397]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e398]: 2026年10月7日 08:05
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 08:05" [ref=f2e399] [cursor=pointer]:
+              - generic [ref=f2e400]:
+                - strong [ref=f2e401]: 手动录入
+                - generic [ref=f2e402]: 已入库 · 库存账已核对
+              - generic [ref=f2e403]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e404]: 2026年10月7日 08:05
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 08:05" [ref=f2e405] [cursor=pointer]:
+              - generic [ref=f2e406]:
+                - strong [ref=f2e407]: 手动录入
+                - generic [ref=f2e408]: 已入库 · 库存账已核对
+              - generic [ref=f2e409]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e410]: 2026年10月7日 08:05
+            - button "已识别文本 待复核草稿 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 08:05" [ref=f2e411] [cursor=pointer]:
+              - generic [ref=f2e412]:
+                - strong [ref=f2e413]: 已识别文本
+                - generic [ref=f2e414]: 待复核草稿
+              - generic [ref=f2e415]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e416]: 2026年10月7日 08:05
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月7日 08:05" [ref=f2e417] [cursor=pointer]:
+              - generic [ref=f2e418]:
+                - strong [ref=f2e419]: 手动录入
+                - generic [ref=f2e420]: 已入库 · 库存账已核对
+              - generic [ref=f2e421]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e422]: 2026年10月7日 08:05
+            - button "手动录入 待复核草稿 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:56" [ref=f2e423] [cursor=pointer]:
+              - generic [ref=f2e424]:
+                - strong [ref=f2e425]: 手动录入
+                - generic [ref=f2e426]: 待复核草稿
+              - generic [ref=f2e427]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e428]: 2026年10月6日 23:56
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:56" [ref=f2e429] [cursor=pointer]:
+              - generic [ref=f2e430]:
+                - strong [ref=f2e431]: 手动录入
+                - generic [ref=f2e432]: 已入库 · 库存账已核对
+              - generic [ref=f2e433]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e434]: 2026年10月6日 23:56
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:56" [ref=f2e435] [cursor=pointer]:
+              - generic [ref=f2e436]:
+                - strong [ref=f2e437]: 手动录入
+                - generic [ref=f2e438]: 已入库 · 库存账已核对
+              - generic [ref=f2e439]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e440]: 2026年10月6日 23:56
+            - button "已识别文本 待复核草稿 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:56" [ref=f2e441] [cursor=pointer]:
+              - generic [ref=f2e442]:
+                - strong [ref=f2e443]: 已识别文本
+                - generic [ref=f2e444]: 待复核草稿
+              - generic [ref=f2e445]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e446]: 2026年10月6日 23:56
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:56" [ref=f2e447] [cursor=pointer]:
+              - generic [ref=f2e448]:
+                - strong [ref=f2e449]: 手动录入
+                - generic [ref=f2e450]: 已入库 · 库存账已核对
+              - generic [ref=f2e451]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e452]: 2026年10月6日 23:56
+            - button "手动录入 待复核草稿 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:51" [ref=f2e453] [cursor=pointer]:
+              - generic [ref=f2e454]:
+                - strong [ref=f2e455]: 手动录入
+                - generic [ref=f2e456]: 待复核草稿
+              - generic [ref=f2e457]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e458]: 2026年10月6日 23:51
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:51" [ref=f2e459] [cursor=pointer]:
+              - generic [ref=f2e460]:
+                - strong [ref=f2e461]: 手动录入
+                - generic [ref=f2e462]: 已入库 · 库存账已核对
+              - generic [ref=f2e463]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e464]: 2026年10月6日 23:51
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:51" [ref=f2e465] [cursor=pointer]:
+              - generic [ref=f2e466]:
+                - strong [ref=f2e467]: 手动录入
+                - generic [ref=f2e468]: 已入库 · 库存账已核对
+              - generic [ref=f2e469]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e470]: 2026年10月6日 23:51
+            - button "已识别文本 待复核草稿 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:51" [ref=f2e471] [cursor=pointer]:
+              - generic [ref=f2e472]:
+                - strong [ref=f2e473]: 已识别文本
+                - generic [ref=f2e474]: 待复核草稿
+              - generic [ref=f2e475]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e476]: 2026年10月6日 23:51
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:50" [ref=f2e477] [cursor=pointer]:
+              - generic [ref=f2e478]:
+                - strong [ref=f2e479]: 手动录入
+                - generic [ref=f2e480]: 已入库 · 库存账已核对
+              - generic [ref=f2e481]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e482]: 2026年10月6日 23:50
+            - button "已识别文本 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:50" [ref=f2e483] [cursor=pointer]:
+              - generic [ref=f2e484]:
+                - strong [ref=f2e485]: 已识别文本
+                - generic [ref=f2e486]: 已入库 · 库存账已核对
+              - generic [ref=f2e487]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e488]: 2026年10月6日 23:50
+            - button "手动录入 待复核草稿 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:45" [ref=f2e489] [cursor=pointer]:
+              - generic [ref=f2e490]:
+                - strong [ref=f2e491]: 手动录入
+                - generic [ref=f2e492]: 待复核草稿
+              - generic [ref=f2e493]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e494]: 2026年10月6日 23:45
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:45" [ref=f2e495] [cursor=pointer]:
+              - generic [ref=f2e496]:
+                - strong [ref=f2e497]: 手动录入
+                - generic [ref=f2e498]: 已入库 · 库存账已核对
+              - generic [ref=f2e499]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e500]: 2026年10月6日 23:45
+            - button "手动录入 已入库 · 库存账已核对 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:45" [ref=f2e501] [cursor=pointer]:
+              - generic [ref=f2e502]:
+                - strong [ref=f2e503]: 手动录入
+                - generic [ref=f2e504]: 已入库 · 库存账已核对
+              - generic [ref=f2e505]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e506]: 2026年10月6日 23:45
+            - button "已识别文本 待复核草稿 目标仓库：Stores - GIC · 1 个条目 2026年10月6日 23:45" [ref=f2e507] [cursor=pointer]:
+              - generic [ref=f2e508]:
+                - strong [ref=f2e509]: 已识别文本
+                - generic [ref=f2e510]: 待复核草稿
+              - generic [ref=f2e511]: 目标仓库：Stores - GIC · 1 个条目
+              - generic [ref=f2e512]: 2026年10月6日 23:45
+        - generic [ref=f2e513]:
+          - heading "进货单详情 (草稿待复核)" [level=2] [ref=f2e1174]
+          - generic [ref=f2e1175]:
+            - generic [ref=f2e1176]:
+              - generic [ref=f2e1177]:
+                - text: 入库仓库：
+                - strong [ref=f2e1178]: Stores - GIC
+              - generic [ref=f2e1179]:
+                - text: 供应商：
+                - strong [ref=f2e1180]: 未指定
+              - generic [ref=f2e1181]:
+                - text: 凭证状态：
+                - generic [ref=f2e1182]: 仅为待核对草稿
+            - table [ref=f2e1184]:
+              - rowgroup [ref=f2e1185]:
+                - row [ref=f2e1186]:
+                  - columnheader "#" [ref=f2e1187]
+                  - columnheader "药品名称" [ref=f2e1188]
+                  - columnheader "规格 / 厂家" [ref=f2e1189]
+                  - columnheader "进货批号" [ref=f2e1190]
+                  - columnheader "有效期至" [ref=f2e1191]
+                  - columnheader "数量" [ref=f2e1192]
+                  - columnheader "单价" [ref=f2e1193]
+                  - columnheader "建议货位" [ref=f2e1194]
+                  - columnheader "匹配状态" [ref=f2e1195]
+              - rowgroup [ref=f2e1196]:
+                - row [ref=f2e1197]:
+                  - cell "1" [ref=f2e1198]
+                  - cell [ref=f2e1199]:
+                    - strong [ref=f2e1200]: 合成建档-6cafb030
+                  - cell "规格待核对 厂家未记录" [ref=f2e1201]: 规格待核对厂家未记录
+                  - cell "LOT-6cafb030" [ref=f2e1202]
+                  - cell "2028-12-31" [ref=f2e1203]
+                  - cell [ref=f2e1204]:
+                    - strong [ref=f2e1205]: "10"
+                    - text: 盒
+                  - cell "￥15.5" [ref=f2e1206]
+                  - cell "未登记" [ref=f2e1207]
+                  - cell "已匹配" [ref=f2e1208]
+            - generic [ref=f2e1210]:
+              - button "继续核对资料" [active] [ref=f2e1211] [cursor=pointer]
+              - generic [ref=f2e1212]:
+                - text: 供货公司
+                - combobox "收货供货公司" [ref=f2e1213]:
+                  - option "请选择供货公司" [selected]
+                  - option "Synthetic Medicine Supplier"
+                  - option "合成供货公司-3046ff7d"
+                  - option "合成供货公司-332681d8"
+                  - option "合成供货公司-6f96500c"
+                  - option "合成供货公司-a60ea999"
+                  - option "合成供货公司-b187b061"
+                  - option "合成供货公司-d739728a"
+                  - option "合成小诊所供货公司"
+              - group [ref=f2e1214]:
+                - generic "清单上的供货公司不在列表中？" [ref=f2e1215]
+              - button "核对收货金额" [disabled] [ref=f2e1217]
+      - dialog [ref=f2e1218]:
+        - generic [ref=f2e1219]:
+          - generic [ref=f2e1220]:
+            - generic [ref=f2e1221]:
+              - paragraph [ref=f2e1222]: 多格式自适应导入
+              - heading "Excel / CSV / 识别文本智能录入" [level=2] [ref=f2e1223]
+            - button "关闭识别" [ref=f2e1224] [cursor=pointer]: 关闭
+          - generic [ref=f2e1225]:
+            - generic [ref=f2e1226]:
+              - strong [ref=f2e1227]: ✓ 自适应布局分析完成：
+              - generic [ref=f2e1228]:
+                - text: 提取
+                - strong [ref=f2e1229]: "1"
+                - text: 行待核对进货明细。
+            - generic [ref=f2e1230]:
+              - checkbox "我已核对名称、规格、厂家和采购单位；已有药品对应正确。新药品按清单采购单位建档。" [ref=f2e1231]
+              - text: 我已核对名称、规格、厂家和采购单位；已有药品对应正确。新药品按清单采购单位建档。
+            - table [ref=f2e1233]:
+              - rowgroup [ref=f2e1234]:
+                - row [ref=f2e1235]:
+                  - columnheader "#" [ref=f2e1236]
+                  - columnheader "药品名称" [ref=f2e1237]
+                  - columnheader "库存药品" [ref=f2e1238]
+                  - columnheader "批号" [ref=f2e1239]
+                  - columnheader "效期" [ref=f2e1240]
+                  - columnheader "数量" [ref=f2e1241]
+                  - columnheader "单价" [ref=f2e1242]
+                  - columnheader "货位" [ref=f2e1243]
+                  - columnheader "状态" [ref=f2e1244]
+                  - columnheader "操作" [ref=f2e1245]
+              - rowgroup [ref=f2e1246]:
+                - row [ref=f2e1247]:
+                  - cell "1" [ref=f2e1248]
+                  - cell [ref=f2e1249]:
+                    - textbox "第 1 行 药品名称" [ref=f2e1250]: 合成建档-6cafb030
+                    - textbox "第 1 行 规格" [ref=f2e1251]:
+                      - /placeholder: 规格
+                    - textbox "第 1 行 厂家" [ref=f2e1252]:
+                      - /placeholder: 生产厂家
+                  - cell "合成建档-6cafb030 10mg*10片（盒）" [ref=f2e1253]:
+                    - combobox "第 1 行 库存药品" [ref=f2e1254]:
+                      - option "选择名称和规格"
+                      - option "■地塞米松磷酸钠注射液 1ml:5mg*10支（支）"
+                      - option "合成建档-4cbdd70f 10mg*10片（盒）"
+                      - option "阿莫西林胶囊 0.25g*24粒（盒）"
+                      - option "合成建档-e2347d4f 10mg*10片（盒）"
+                      - option "合成建档-1e239116 10mg*10片（盒）"
+                      - option "维生素C注射液 5ml:1g*5支（盒）"
+                      - option "合成建档-9a5eba70 10mg*10片（盒）"
+                      - option "注射用氨曲南 1g*10支（支）"
+                      - option "合成建档-b84191e4 10mg*10片（盒）"
+                      - option "合成建档-56266c15 10mg*10片（盒）"
+                      - option "复方氨林巴比妥注射液 2ml*10支（盒）"
+                      - option "合成建档-34d5ea0a 10mg*10片（盒）"
+                      - option "合成建档-265434c7 10mg*10片（盒）"
+                      - option "合成建档-7433f7dc 10mg*10片（盒）"
+                      - option "合成建档-73e1c594 10mg*10片（盒）"
+                      - option "合成建档-0b0aef39 10mg*10片（盒）"
+                      - option "合成建档-8c072268 10mg*10片（盒）"
+                      - option "合成建档-b02003ce 10mg*10片（盒）"
+                      - option "克多邦®高锰酸钾消毒片 0.2g/片*24片/盒（盒）"
+                      - option "合成建档-8959a849 10mg*10片（盒）"
+                      - option "合成建档-370d41cf 10mg*10片（盒）"
+                      - option "■吸入用复方异丙托溴铵溶液 2.5ml*10支（支）"
+                      - option "合成建档-907a40b3 10mg*10片（盒）"
+                      - option "肤痒颗粒（济良方） 9g*6袋（盒）"
+                      - option "氯雷他定片(百为坦) 10mg*10片/盒（盒）"
+                      - option "盐酸氨溴索口服溶液 10ml：30mg/支*10支/盒（盒）"
+                      - option "合成建档-4440cb13 10mg*10片（盒）"
+                      - option "曲咪新乳膏 10g/支/盒（盒）"
+                      - option "合成建档-bfa7bd7a 10mg*10片（盒）"
+                      - option "合成建档-0d8e06ed 10mg*10片（盒）"
+                      - option "合成建档-98afda18 10mg*10片（盒）"
+                      - option "合成建档-58e26c99 10mg*10片（盒）"
+                      - option "利巴韦林注射液 1ml:0.1g*10支/盒（盒）"
+                      - option "合成建档-6cafb030 10mg*10片（盒）" [selected]
+                      - option "吸入用异丙托溴铵溶液 2ml:0.5mg*10支/盒（玻璃安瓿）（支）"
+                      - option "盐酸特比萘芬乳膏 20g/支/盒(1%)（盒）"
+                      - option "阿卡波糖片（万瑞平） 50mg*30片（盒）"
+                      - option "合成建档-b490c83a 10mg*10片（盒）"
+                      - option "合成建档-7317cf18 10mg*10片（盒）"
+                      - option "合成建档-10f19f23 10mg*10片（盒）"
+                      - option "■曲安奈德注射液（SC） 1ml:40mg/瓶（瓶）"
+                      - option "合成测试药品 0.25g*24粒（盒）"
+                      - option "合成测试药品 0.25g*24粒（盒）"
+                      - option "合成测试药品 0.25g*24粒（盒）"
+                      - option "合成测试药品 0.25g*24粒（盒）"
+                      - option "合成测试药品 0.25g*24粒（盒）"
+                      - option "合成测试药品 0.25g*24粒（盒）"
+                      - option "合成测试药品 0.25g*24粒（盒）"
+                      - option "合成测试药品 0.25g*24粒（盒）"
+                      - option "合成测试药品 0.25g*24粒（盒）"
+                      - option "合成测试药品 0.25g*24粒（盒）"
+                      - option "合成测试药品 0.25g*24粒（盒）"
+                      - option "合成测试药品 0.25g*24粒（盒）"
+                      - option "合成测试药品 0.25g*24粒（盒）"
+                      - option "合成测试药品 0.25g*24粒（盒）"
+                      - option "合成测试药品 0.25g*24粒（盒）"
+                      - option "合成测试药品 0.25g*24粒（盒）"
+                      - option "合成测试药品 0.25g*24粒（盒）"
+                      - option "合成测试药品 0.25g*24粒（盒）"
+                      - option "合成测试药品 0.25g*24粒（盒）"
+                      - option "合成测试药品 0.25g*24粒（盒）"
+                      - option "合成测试药品 0.25g*24粒（盒）"
+                      - option "合成测试药品 0.25g*24粒（盒）"
+                      - option "合成诊断药品 15g（盒）"
+                      - option "合成诊断药品 15g（盒）"
+                      - option "盐酸特比萘芬乳膏 20g/支/盒(1%)（盒）"
+                      - option "克多邦®高锰酸钾消毒片 0.2g/片*24片/盒（盒）"
+                      - option "阿卡波糖片（万瑞平） 50mg*30片（盒）"
+                      - option "吸入用异丙托溴铵溶液 2ml:0.5mg*10支/盒（玻璃安瓿）（支）"
+                      - option "维生素C注射液 5ml:1g*5支（盒）"
+                      - option "利巴韦林注射液 1ml:0.1g*10支/盒（盒）"
+                      - option "■曲安奈德注射液（SC） 1ml:40mg/瓶（瓶）"
+                      - option "■吸入用复方异丙托溴铵溶液 2.5ml*10支（支）"
+                      - option "曲咪新乳膏 10g/支/盒（盒）"
+                      - option "复方氨林巴比妥注射液 2ml*10支（盒）"
+                      - option "注射用氨曲南 1g*10支（支）"
+                      - option "盐酸氨溴索口服溶液 10ml：30mg/支*10支/盒（盒）"
+                      - option "氯雷他定片(百为坦) 10mg*10片/盒（盒）"
+                      - option "肤痒颗粒（济良方） 9g*6袋（盒）"
+                      - option "■地塞米松磷酸钠注射液 1ml:5mg*10支（支）"
+                      - option "盐酸特比萘芬乳膏 20g/支/盒(1%)（盒）"
+                      - option "克多邦®高锰酸钾消毒片 0.2g/片*24片/盒（盒）"
+                      - option "阿卡波糖片（万瑞平） 50mg*30片（盒）"
+                      - option "吸入用异丙托溴铵溶液 2ml:0.5mg*10支/盒（玻璃安瓿）（支）"
+                      - option "维生素C注射液 5ml:1g*5支（盒）"
+                      - option "利巴韦林注射液 1ml:0.1g*10支/盒（盒）"
+                      - option "■曲安奈德注射液（SC） 1ml:40mg/瓶（瓶）"
+                      - option "■吸入用复方异丙托溴铵溶液 2.5ml*10支（支）"
+                      - option "曲咪新乳膏 10g/支/盒（盒）"
+                      - option "复方氨林巴比妥注射液 2ml*10支（盒）"
+                      - option "注射用氨曲南 1g*10支（支）"
+                      - option "盐酸氨溴索口服溶液 10ml：30mg/支*10支/盒（盒）"
+                      - option "氯雷他定片(百为坦) 10mg*10片/盒（盒）"
+                      - option "肤痒颗粒（济良方） 9g*6袋（盒）"
+                      - option "■地塞米松磷酸钠注射液 1ml:5mg*10支（支）"
+                      - option "盐酸特比萘芬乳膏 20g/支/盒(1%)（盒）"
+                      - option "克多邦®高锰酸钾消毒片 0.2g/片*24片/盒（盒）"
+                      - option "阿卡波糖片（万瑞平） 50mg*30片（盒）"
+                      - option "吸入用异丙托溴铵溶液 2ml:0.5mg*10支/盒（玻璃安瓿）（支）"
+                      - option "维生素C注射液 5ml:1g*5支（盒）"
+                      - option "利巴韦林注射液 1ml:0.1g*10支/盒（盒）"
+                      - option "■曲安奈德注射液（SC） 1ml:40mg/瓶（瓶）"
+                      - option "■吸入用复方异丙托溴铵溶液 2.5ml*10支（支）"
+                      - option "曲咪新乳膏 10g/支/盒（盒）"
+                      - option "复方氨林巴比妥注射液 2ml*10支（盒）"
+                      - option "注射用氨曲南 1g*10支（支）"
+                      - option "盐酸氨溴索口服溶液 10ml：30mg/支*10支/盒（盒）"
+                      - option "氯雷他定片(百为坦) 10mg*10片/盒（盒）"
+                      - option "肤痒颗粒（济良方） 9g*6袋（盒）"
+                      - option "■地塞米松磷酸钠注射液 1ml:5mg*10支（支）"
+                  - cell [ref=f2e1255]:
+                    - textbox "第 1 行 批号" [ref=f2e1256]: LOT-6cafb030
+                  - cell [ref=f2e1257]:
+                    - textbox "第 1 行 效期" [ref=f2e1258]: 2028-12-31
+                  - cell [ref=f2e1259]:
+                    - textbox "第 1 行 数量" [ref=f2e1260]: "10"
+                    - textbox "第 1 行 单位" [ref=f2e1261]: 盒
+                  - cell [ref=f2e1262]:
+                    - textbox "第 1 行 单价" [ref=f2e1263]: "15.50"
+                  - cell [ref=f2e1264]:
+                    - textbox "第 1 行 货位（可选）" [ref=f2e1265]:
+                      - /placeholder: 未登记
+                  - cell "可保存" [ref=f2e1266]
+                  - cell [ref=f2e1268]:
+                    - button "移除第 1 行" [ref=f2e1269]: 移除
+            - generic [ref=f2e1271]:
+              - button "取消" [ref=f2e1272] [cursor=pointer]
+              - button "保存待核对草稿" [ref=f2e1273] [cursor=pointer]

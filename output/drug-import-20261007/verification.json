@@ -1,0 +1,41 @@
+{
+  "integrationTargeted": {
+    "passed": 49,
+    "failed": 0
+  },
+  "productionDeployed": false,
+  "frontendResume": {
+    "passed": 6,
+    "failed": 0
+  },
+  "browser": {
+    "excel": {
+      "duplicateReturnedOriginal": true,
+      "purchaseReceipt": "MAT-PRE-2026-00012",
+      "amount": "548.28",
+      "lines": 15
+    },
+    "correctedPhoto": {
+      "amount": "155",
+      "purchaseReceipt": "MAT-PRE-2026-00032"
+    },
+    "externalOcrNetworkBlocked": true,
+    "productionOidc": false
+  },
+  "recordedAt": "2026-10-07T08:14:09.5123846+08:00",
+  "independentAcceptance": false,
+  "baseline": "b1fe6c309534a98288cb434ef8e9d2a712b888f3",
+  "postgresNative": {
+    "note": "Observed completed vitest process; includes scope FK",
+    "durationSeconds": 32.17,
+    "passed": 6,
+    "failed": 0
+  },
+  "evidenceScope": "IMPLEMENTER_SYNTHETIC_ONLY",
+  "nativeErp": {
+    "durationSeconds": 27.7,
+    "passed": 5,
+    "failed": 0,
+    "raw": "native-erp-tests.txt"
+  }
+}

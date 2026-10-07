@@ -5085,6 +5085,18 @@ button.drug-subnav__item {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
+.drug-intake-grid {
+  grid-template-columns: 280px minmax(0, 1fr);
+}
+.drug-intake-grid > * {
+  min-width: 0;
+}
+@media (max-width: 1200px) {
+  .drug-intake-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .drug-subnav__item {
   background: var(--clinic-color-surface);
   border: 1px solid var(--clinic-color-border);

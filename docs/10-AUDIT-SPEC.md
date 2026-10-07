@@ -164,3 +164,11 @@ ACI-0179 正式诊断确认复用 `clinical_write_intent` / `clinical_write_audi
 ## ACI-0292 发药扫码与核验审计
 
 发药核验/FEFO 预览读取、成功扫码都写入 append-only 临床审计；必需审计失败时不向客户端返回处方行或扫码成功凭据。核验记录与 `DISPENSE_VERIFY:SUCCEEDED` 终态审计在同一 PostgreSQL 事务提交，终态事件的 `resource_id` 指向核验记录，`resource_hash` 绑定核验人、角色、处方版本、每行扫码及 FEFO 明细等不可变结构化证据；后续库存状态变化不改变该摘要。提交结果不明保留原幂等键并只读核对，不得把未知结果记录成确定失败。按原键核对时，记录不属于当前 actor、Encounter 或 patient 的读取记 `DISPENSE_VERIFICATION_READ` / `FAILED` / `IDEMPOTENCY_KEY_REUSE`，且不得把他人核验记录返回给调用方；该审计写入失败同样不返回核验体。模拟测试不能替代物理 PostgreSQL 故障注入。
+
+## 药品建档与采购收货候选（2026-10-07）
+
+0069–0072 保留建档、供应商、草稿修改、货位变更、收货尝试和终态审计，append-only 触发器禁止改删。事件包括 actor/当前诊所授权角色、tenant/clinic、correlation、原 operation identity、版本、保护的 before/after 快照或哈希、原生收货凭证及库存账证据。写前尝试审计不可用则不调用原生高风险写入；原生提交成功后本地终态审计故障，事务回滚本地成功状态并保留原键待对账，不造失败补偿单或换键重复提交。原图不上传/持久化，源文件哈希和识别文本在受保护草稿内；普通日志禁止源图、模型二进制、原始供应商清单和敏感正文。迁移保留历史不一致行，范围外键 NOT VALID 须先只读核对再验证。详见 [实施报告](governance/DRUG-IMPORT-IMPLEMENTATION-2026-10-07.md)。
+
+### 2026-10-07 未提交原单修改审计
+
+0073 revision_from_json 是协调操作恢复快照，不是第二份库存账；原修改 before/after 继续存于 append-only DRAFT_CORRECTED 事件。已知未提交预览允许修订；原 ERP 操作、首次载荷与 correlation 不改，当前修订哈希须由服务端生成并重读。更新原单后回读/终态审计故障保留恢复依据，不清除未知状态或创建新凭证。修改后必须重新人工确认金额。已提交单据不可用此入口改写。

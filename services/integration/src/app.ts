@@ -1,3 +1,4 @@
+import type { ErpNextPurchaseReceiptWriter } from "./ports/erpnext-item-intake-writer.js";
 import { randomUUID } from "node:crypto";
 import Fastify from "fastify";
 import type { FastifyServerOptions } from "fastify";
@@ -214,6 +215,7 @@ export interface BuildAppOptions {
   stopWriteAuditRepository?: StopWriteAuditRepository;
   drugCatalogWriter?: DrugCatalogWriter;
   drugIntakeDraftStore?: DrugIntakeDraftStore;
+  drugImportErpWriter?: ErpNextPurchaseReceiptWriter;
 }
 
 function erpPlatformCheck(
@@ -1199,6 +1201,9 @@ export function buildApp(options: BuildAppOptions = {}) {
       : {}),
     ...(options.drugIntakeDraftStore
       ? { drugIntakeDraftStore: options.drugIntakeDraftStore }
+      : {}),
+    ...(options.drugImportErpWriter
+      ? { drugImportErpWriter: options.drugImportErpWriter }
       : {}),
     authorizationService,
   });
