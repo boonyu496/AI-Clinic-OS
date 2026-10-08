@@ -1,0 +1,9 @@
+{
+  "basis": "Original ACI-0322 shared manifest, rechecked against current root; no successor business copied",
+  "head": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+  "head_unchanged": true,
+  "index_sha256": "26332f0abc7f2dbae9717df6a59319d7e4656b3474f9a51c998b895f97d2a7c4",
+  "index_unchanged": true,
+  "tracked_business_checked": 980,
+  "mismatches": []
+}

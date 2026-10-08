@@ -1,3 +1,4 @@
+import type { KnowledgeReleaseProvenance } from "./knowledge-provenance.js";
 import { createHash } from "node:crypto";
 import { hashCanonicalJson } from "./canonical-json-hash.js";
 import {
@@ -581,6 +582,7 @@ export type KnowledgeWesternIngestionFailureCode =
   | "KNOWLEDGE_ACTOR_NOT_AUTHORIZED"
   | "KNOWLEDGE_ROW_INVALID"
   | "KNOWLEDGE_ACTIVE_DATASET_CONFLICT"
+  | "KNOWLEDGE_SOURCE_PROVENANCE_INVALID"
   | "KNOWLEDGE_REVIEW_STATE_INVALID"
   | "KNOWLEDGE_REVIEW_AUDIT_FAILED"
   | "KNOWLEDGE_PUBLISH_AUDIT_FAILED"
@@ -639,6 +641,7 @@ export interface KnowledgeIngestionAuditRecord {
   contentSha256: string | null;
   rowCount: number;
   failureCode: KnowledgeWesternIngestionFailureCode | null;
+  resourceId?: string | null;
   recordedAt: string;
 }
 
@@ -654,6 +657,7 @@ export interface KnowledgeReferenceReleaseRecord {
   licenseKind: WesternKnowledgeLicenseKind;
   sourceUrl: string | null;
   sourceRevision: string | null;
+  sourceProvenance?: KnowledgeReleaseProvenance | null;
   contentSha256: string;
   rowCount: number;
   status: "STAGED" | "ACTIVE" | "SUPERSEDED" | "REVOKED";

@@ -511,6 +511,32 @@ describe("PostgresKnowledgeReferenceCatalogRepository", () => {
 
   it("saves and queries drug instructions correctly in Postgres repository", async () => {
     const query = vi.fn().mockImplementation(async (sql: string) => {
+      if (sql.includes("FROM knowledge_ingestion_release"))
+        return {
+          rows: [
+            {
+              id: "rel-1",
+              tenant_id: "ten_a",
+              clinic_id: "cli_a",
+              dataset_id: "test",
+              source_kind: "SYNTHETIC_TEST_ONLY",
+              title: "TEST",
+              publisher: "TEST",
+              version_label: "test",
+              license_kind: "SYNTHETIC_TEST_ONLY",
+              content_sha256: "a".repeat(64),
+              row_count: 1,
+              status: sql.includes("FOR UPDATE") ? "STAGED" : "ACTIVE",
+              review_status: sql.includes("FOR UPDATE") ? "DRAFT" : "APPROVED",
+              imported_by: "importer",
+              imported_at: "2026-09-17T00:00:00Z",
+              reviewed_by: "doctor",
+              reviewed_at: "2026-09-18T00:00:00Z",
+            },
+          ],
+        };
+      if (sql.includes("INSERT INTO knowledge_reference_drug_instruction"))
+        return { rows: [{ id: "inst-1" }] };
       if (
         sql.includes("knowledge_reference_drug_instruction") &&
         sql.includes("JOIN knowledge_ingestion_release")
@@ -623,7 +649,7 @@ describe("PostgresKnowledgeReferenceCatalogRepository", () => {
         rowCount: 1,
         status: "STAGED",
         reviewStatus: "DRAFT",
-        importedBy: "doctor-1",
+        importedBy: "importer",
         importedAt: "2026-09-18T00:00:00.000Z",
         isPatientRecord: false,
       },

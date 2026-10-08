@@ -1,0 +1,143 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0327",
+  "correlation_id": "0327a001-2026-4316-a316-000000000002",
+  "causation_id": "0327a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0327-owner-repair-request.md",
+        "integrity_sha256": "ec31d3515deeef566ac6652f1ed90ba866ecd61ce879ed3f01249a637c4f6323",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "所有者直接授权F01-F04软件返修"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "0327a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-implementation-tests.json",
+      "integrity_sha256": "7d1abfac62d56132bee761f899ee5c7703eb89ed4a8c4e0acefdc5e8a4f0cca4",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md",
+      "integrity_sha256": "edf6c7228f384d9cd123bf47f26040a4ab8d59ad7329c3d7f588ac3f8fcf5e23",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0327-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0327-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "W12来源F01-F04软件后继完成相称本地自测：原反例6PASS、知识240和安全57/0skip，真实隔离PostgreSQL边界；非独立/真实内容或生产验收。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-implementation-tests.json",
+      "integrity_sha256": "7d1abfac62d56132bee761f899ee5c7703eb89ed4a8c4e0acefdc5e8a4f0cca4",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md",
+      "integrity_sha256": "edf6c7228f384d9cd123bf47f26040a4ab8d59ad7329c3d7f588ac3f8fcf5e23",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    }
+  ],
+  "contracts_produced": [
+    "KnowledgeReleaseProvenance@ACI0327",
+    "DrugInstructionSourceAndIndependentReview@ACI0327",
+    "InstructionAuditResourceAndOriginalKeyReconciliation@ACI0327"
+  ],
+  "risk_and_fallback": "原件/许可/产品/审核不明或旧行NULL失败关闭；未知提交保留原键；历史保全；真实资料仍缺、完整W12 PARTIAL。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "原0322不可变探针四反例转绿且两控制保持通过",
+      "缺/冲突/过期来源失败关闭；合成与官方身份L0区分；许可说明书严格产品映射",
+      "审核/审计/作用域/原键未知提交与历史记录保全；新增迁移不回填假可信",
+      "相称领域/HTTP/真实隔离PostgreSQL测试，精确候选等待其他AI复核"
+    ],
+    "blocked_by": [
+      "Other AI exact candidate review and owner acceptance",
+      "Real original/license/product/adoption inputs and runtime E2E"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-implementation-tests.json",
+      "integrity_sha256": "7d1abfac62d56132bee761f899ee5c7703eb89ed4a8c4e0acefdc5e8a4f0cca4",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md",
+      "integrity_sha256": "edf6c7228f384d9cd123bf47f26040a4ab8d59ad7329c3d7f588ac3f8fcf5e23",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-owner-repair-request.md",
+      "integrity_sha256": "ec31d3515deeef566ac6652f1ed90ba866ecd61ce879ed3f01249a637c4f6323",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "2fd102061b228627cc8ee0b17d51e3497cee33bd467b17f7e85e858992b41575"
+}

@@ -1,0 +1,58 @@
+{
+  "commands": [
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-governance.mjs"
+      ],
+      "exit_code": 0,
+      "log": ".agents/work-items/evidence/ACI-0327-tests/governance-0.txt"
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-work-items.mjs"
+      ],
+      "exit_code": 0,
+      "log": ".agents/work-items/evidence/ACI-0327-tests/governance-1.txt"
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-handoffs.mjs"
+      ],
+      "exit_code": 0,
+      "log": ".agents/work-items/evidence/ACI-0327-tests/governance-2.txt"
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-request-fulfillment.mjs"
+      ],
+      "exit_code": 0,
+      "log": ".agents/work-items/evidence/ACI-0327-tests/governance-3.txt"
+    },
+    {
+      "command": [
+        "node",
+        ".agents/scripts/check-sensitive-logs.mjs"
+      ],
+      "exit_code": 0,
+      "log": ".agents/work-items/evidence/ACI-0327-tests/governance-4.txt"
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        ".agents/scripts/request-fulfillment.test.mjs",
+        ".agents/scripts/release-gate.test.mjs"
+      ],
+      "exit_code": 0,
+      "log": ".agents/work-items/evidence/ACI-0327-tests/governance-5.txt"
+    }
+  ],
+  "initial_repair_registration_failures": [
+    "HIGH AgentOutput IMPLEMENTED_CANDIDATE requires granted acceptance; kept DRAFT/AWAITING without fabricated approval",
+    "W01 old receipt directly referenced changed shared modules; frozen exact old blobs in registered custody, original AP/VR/receipt preserved"
+  ]
+}

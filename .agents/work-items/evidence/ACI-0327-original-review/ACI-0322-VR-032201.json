@@ -1,0 +1,111 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-032201",
+  "work_item_id": "ACI-0322",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "STATIC_GOVERNANCE",
+  "commit_or_tree_ref": "3c5d3fc50400f1886845fdf8109806af98c35334",
+  "commands": [
+    "git worktree add --detach C:/Temp/clinic-aci0322-review-3c5d3fc5 3c5d3fc50400f1886845fdf8109806af98c35334",
+    "corepack pnpm --filter @ai-clinic/integration exec tsx ../../.agents/work-items/evidence/ACI-0322-tests/source-probe.mjs ../..",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/knowledge-source-catalog.test.ts src/domain/knowledge-review.test.ts src/domain/knowledge-drug-instruction.test.ts src/domain/knowledge-retrieval.test.ts src/domain/knowledge-western-ingestion.test.ts src/database/knowledge-reference-catalog-repository.test.ts src/domain/knowledge-western-licensed-import.test.ts src/routes/knowledge-sources.test.ts src/routes/knowledge-releases.test.ts src/routes/knowledge-drug-instructions.test.ts",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 6379e5078a6d58f53d90e4a5c0a8f9e4e52dc935",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "node --test .agents/scripts/release-gate.test.mjs"
+  ],
+  "results": [
+    {
+      "command": "fresh detached checkout & exact candidate verification (3c5d3fc5, parent 9e6a7e70, review base 6379e507)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0322-VR-032201.md",
+        "integrity_sha256": "1afb19b8d5fb3999523d5b00115de0dbf33a3bada46e2aa2e8d21e8826022e00"
+      }
+    },
+    {
+      "command": "40 files vs review base matching allowed_paths with zero business code modifications",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0322-VR-032201.md",
+        "integrity_sha256": "1afb19b8d5fb3999523d5b00115de0dbf33a3bada46e2aa2e8d21e8826022e00"
+      }
+    },
+    {
+      "command": "source-probe.mjs read-only execution (expected exit 1, 4 provenance findings F01-F04 reproduced, 2 control checks C01-C02 PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0322-VR-032201.md",
+        "integrity_sha256": "1afb19b8d5fb3999523d5b00115de0dbf33a3bada46e2aa2e8d21e8826022e00"
+      }
+    },
+    {
+      "command": "Existing knowledge domain/routes/repository Vitest regression suite (10 files / 83 tests PASS, 0 skipped)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0322-VR-032201.md",
+        "integrity_sha256": "1afb19b8d5fb3999523d5b00115de0dbf33a3bada46e2aa2e8d21e8826022e00"
+      }
+    },
+    {
+      "command": "Governance and work items verification (check-governance, check-work-items, check-handoffs 195, check-sensitive-logs PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0322-VR-032201.md",
+        "integrity_sha256": "1afb19b8d5fb3999523d5b00115de0dbf33a3bada46e2aa2e8d21e8826022e00"
+      }
+    },
+    {
+      "command": "Request fulfillment and release gate test suites (check-request-fulfillment PASS 40 changed paths, request-fulfillment tests 25, release-gate tests 45 PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0322-VR-032201.md",
+        "integrity_sha256": "1afb19b8d5fb3999523d5b00115de0dbf33a3bada46e2aa2e8d21e8826022e00"
+      }
+    },
+    {
+      "command": "Evidence artifacts SHA256 integrity, 20 source file non-drift verification and self-hash validation PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0322-VR-032201.md",
+        "integrity_sha256": "1afb19b8d5fb3999523d5b00115de0dbf33a3bada46e2aa2e8d21e8826022e00"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate SHA 3c5d3fc50400f1886845fdf8109806af98c35334 verified in clean isolated worktree",
+    "Immediate parent 9e6a7e70 and review base 6379e507 verified",
+    "40 files 100% matched with allowed_paths and candidate pin with zero business code change",
+    "Read-only probe stably reproduced 4 provenance/license vulnerabilities (F01-F04) and 2 controls (C01-C02)",
+    "Existing knowledge suite (10 files / 83 tests) confirmed fully green without regression",
+    "20 key knowledge source files and migrations confirmed zero drift from ACI-0321",
+    "Ancestor inclusion confirmed for ACI-0315, ACI-0317, and ACI-0326",
+    "Full governance suite, schema checks, and contract test suites PASS"
+  ],
+  "unverified_items": [
+    "F01~F04 四项来源边界漏洞尚未在业务代码中修复（留待后续受控返修工单处理）",
+    "知识库许可包与正式说明书原件仍缺失（licensePack 仍为 null）",
+    "真实生产数据库/Provider/FHIR/真实患者或内容 ACTIVE 发布未执行",
+    "完整 W12 与 W04 保持 PARTIAL，依赖门禁 W06/W13/W16 绝不越过，GO_LIVE_WITHHELD 保持",
+    "严格不代项目所有者进行最终验收，等待 project_owner@ai-clinic-os 人工门禁审查"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0322-VR-032201.md",
+      "integrity_sha256": "1afb19b8d5fb3999523d5b00115de0dbf33a3bada46e2aa2e8d21e8826022e00"
+    }
+  ],
+  "integrity_sha256": "d0dd63a9595fb66c34dc4f05f36e380a03a990345c49c990667cd0f9fae794bd"
+}

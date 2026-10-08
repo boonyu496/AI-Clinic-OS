@@ -1,0 +1,7 @@
+{
+  "target": "Changed/new TypeScript files only",
+  "prettier_check": "PASS",
+  "eslint": "PASS",
+  "SQL": "Not formatted by Prettier: no SQL parser; executed by PostgreSQL migrations",
+  "note": "Earlier invocation included SQL and failed format inference; corrected TypeScript-only check passed."
+}

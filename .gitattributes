@@ -85,3 +85,6 @@
 docs/governance/ACI-0322-NEXT-TASK-PREPARATION.md -whitespace -text
 
 .agents/work-items/evidence/ACI-0321-owner-acceptance-and-next-preparation.md -whitespace -text
+
+.agents/work-items/evidence/ACI-0327-*/** -text
+.agents/work-items/evidence/ACI-0327-* -text

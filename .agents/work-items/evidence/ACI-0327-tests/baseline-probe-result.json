@@ -1,0 +1,56 @@
+{
+  "work_item_id": "ACI-0322",
+  "classification": "NO_PATIENT_DATA",
+  "evidence_grade": "ACTUAL_DOMAIN_AND_FASTIFY_INJECT_WITH_IN_MEMORY_ONLY_NOT_DB_PROVIDER_OR_RUNTIME",
+  "result": "SOURCE_BOUNDARY_FINDINGS",
+  "checks": [
+    {
+      "id": "F01_official_synthetic_missing_original_hash",
+      "expected": "insufficient/conflict abstention",
+      "actual": "ready",
+      "verdict": "FAIL"
+    },
+    {
+      "id": "C01_unlicensed_catalog",
+      "expected": "stale",
+      "actual": "stale",
+      "verdict": "PASS"
+    },
+    {
+      "id": "C02_missing_license_pack",
+      "expected": "KNOWLEDGE_LICENSE_PACK_REQUIRED",
+      "actual": "KNOWLEDGE_LICENSE_PACK_REQUIRED",
+      "verdict": "PASS"
+    },
+    {
+      "id": "F02_release_provenance_publish",
+      "expected": "reject mismatched origin/license; merged payload hash is not an original-file receipt",
+      "actual": {
+        "emptyHash": "ACTIVE",
+        "validMergedHash": "ACTIVE"
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "id": "F03_legacy_identity_official_projection",
+      "expected": "no official evidence for unverified legacy origin",
+      "actual": "KB-DRUG-OFFICIAL",
+      "verdict": "FAIL"
+    },
+    {
+      "id": "F04_identity_to_leaflet_http",
+      "expected": "official identity cannot authorize clinical leaflet without licensed original and product mapping",
+      "actual": {
+        "import": 201,
+        "instructionReview": 200,
+        "releaseReview": 200,
+        "publish": 200,
+        "readback": 200
+      },
+      "verdict": "FAIL"
+    }
+  ],
+  "persisted_external_writes": 0,
+  "runtime_currentness_verified": false,
+  "code_repaired": false
+}

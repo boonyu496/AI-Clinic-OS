@@ -1,4 +1,10 @@
 import {
+  hasIndependentDrugInstructionReview,
+  hasValidKnowledgeReleaseSource,
+  canUseDrugInstructionSource,
+  drugInstructionMatchesSource,
+} from "../../domain/knowledge-provenance.js";
+import {
   KnowledgeContentHashConflictError,
   KnowledgeIdentityConflictError,
   KnowledgeImportPersistError,
@@ -42,7 +48,12 @@ import { AppError } from "../../errors.js";
 function cloneRelease(
   record: KnowledgeReferenceReleaseRecord,
 ): KnowledgeReferenceReleaseRecord {
-  return { ...record };
+  return {
+    ...record,
+    sourceProvenance: record.sourceProvenance
+      ? structuredClone(record.sourceProvenance)
+      : null,
+  };
 }
 
 function cloneDrug(
@@ -74,6 +85,11 @@ function toReviewRelease(
     versionLabel: record.versionLabel,
     licenseKind: record.licenseKind,
     contentSha256: record.contentSha256,
+    sourceProvenance: record.sourceProvenance
+      ? structuredClone(record.sourceProvenance)
+      : null,
+    sourceUrl: record.sourceUrl,
+    sourceRevision: record.sourceRevision,
     rowCount: record.rowCount,
     status: record.status,
     reviewStatus: record.reviewStatus,
@@ -955,6 +971,59 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
     instructions: readonly StructuredDrugInstruction[];
     audit?: KnowledgeIngestionAuditRecord;
   }): Promise<void> {
+    const release = await this.getRelease(input);
+    if (
+      !release ||
+      release.status !== "STAGED" ||
+      release.reviewStatus !== "DRAFT"
+    )
+      throw new AppError(
+        409,
+        "KNOWLEDGE_RELEASE_NOT_STAGED",
+        "只能向草稿批次导入说明书。",
+      );
+    if (!canUseDrugInstructionSource(release))
+      throw new AppError(
+        409,
+        "KNOWLEDGE_SOURCE_PROVENANCE_INVALID",
+        "缺少说明书原件/许可/产品映射。",
+      );
+    if (release.licenseKind !== "SYNTHETIC_TEST_ONLY" && !input.audit)
+      throw new AppError(
+        503,
+        "KNOWLEDGE_REVIEW_AUDIT_FAILED",
+        "许可说明书写入必须同事务审计。",
+      );
+    const drugs = await this.listDrugs(input);
+    for (const item of input.instructions) {
+      if (
+        item.tenantId !== input.tenantId ||
+        item.clinicId !== input.clinicId ||
+        item.releaseId !== input.releaseId ||
+        item.reviewStatus !== "DRAFT" ||
+        !drugInstructionMatchesSource(item, release, drugs)
+      )
+        throw new AppError(
+          409,
+          "KNOWLEDGE_INSTRUCTION_SOURCE_MISMATCH",
+          "说明书原件与明确产品必须一致。",
+        );
+      if (
+        this.drugInstructions.some(
+          (row) =>
+            row.tenantId === input.tenantId &&
+            row.clinicId === input.clinicId &&
+            row.releaseId === input.releaseId &&
+            row.drugCode === item.drugCode &&
+            row.reviewStatus !== "DRAFT",
+        )
+      )
+        throw new AppError(
+          409,
+          "KNOWLEDGE_DRUG_INSTRUCTION_NOT_DRAFT",
+          "已审核说明书不得覆盖。",
+        );
+    }
     if (input.audit) {
       await this.persistAudit(input.audit);
     }
@@ -984,7 +1053,8 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
         r.tenantId === scope.tenantId &&
         r.clinicId === scope.clinicId &&
         r.status === "ACTIVE" &&
-        r.reviewStatus === "APPROVED",
+        r.reviewStatus === "APPROVED" &&
+        hasValidKnowledgeReleaseSource(toReviewRelease(r), new Date(), true),
     );
     const activeReleaseIds = new Set(activeReleases.map((r) => r.id));
 
@@ -996,7 +1066,19 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
         d.reviewStatus === "APPROVED" &&
         activeReleaseIds.has(d.releaseId),
     );
-    return item ? { ...item } : null;
+    if (!item) return null;
+    const release = activeReleases.find((row) => row.id === item.releaseId)!;
+    return hasIndependentDrugInstructionReview(
+      item,
+      toReviewRelease(release),
+    ) &&
+      drugInstructionMatchesSource(
+        item,
+        toReviewRelease(release),
+        await this.listDrugs({ ...scope, releaseId: item.releaseId }),
+      )
+      ? { ...item }
+      : null;
   }
 
   async listDrugInstructionsByRelease(scope: {
@@ -1043,8 +1125,39 @@ export class InMemoryKnowledgeReferenceCatalogRepository implements KnowledgeRef
         "只有草稿状态的西药说明书才能进行审核。",
       );
     }
+    const release = await this.getRelease(input);
+    if (
+      !release ||
+      release.status !== "STAGED" ||
+      release.reviewStatus !== "DRAFT"
+    )
+      throw new AppError(
+        409,
+        "KNOWLEDGE_RELEASE_NOT_STAGED",
+        "只能审核草稿批次的说明书。",
+      );
+    if (
+      input.reviewStatus === "APPROVED" &&
+      !drugInstructionMatchesSource(item, release, await this.listDrugs(input))
+    )
+      throw new AppError(
+        409,
+        "KNOWLEDGE_INSTRUCTION_SOURCE_MISMATCH",
+        "未验证说明书来源与产品，不得审核升格。",
+      );
+    if (
+      release.licenseKind !== "SYNTHETIC_TEST_ONLY" &&
+      (!item.importedBy || item.importedBy === input.audit.actorId)
+    )
+      throw new AppError(
+        403,
+        "KNOWLEDGE_REVIEW_ACCESS_FORBIDDEN",
+        "说明书导入者不得自审，旧行须补合法后继。",
+      );
     await this.persistAudit(input.audit);
     item.reviewStatus = input.reviewStatus;
+    item.reviewedBy = input.audit.actorId;
+    item.reviewedAt = input.audit.recordedAt;
     return { ...item };
   }
 }

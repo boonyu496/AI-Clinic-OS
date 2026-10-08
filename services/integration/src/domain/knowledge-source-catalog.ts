@@ -1,3 +1,7 @@
+import {
+  isKnowledgeSha256,
+  knowledgeSourceLicenseMatches,
+} from "./knowledge-provenance.js";
 export const knowledgeSourceKinds = [
   "OFFICIAL",
   "CLASSIC",
@@ -58,6 +62,8 @@ export interface KnowledgeSourceRecord {
   chapter: string | null;
   pageOrParagraph: string | null;
   reviewer: string | null;
+  reviewedAt?: string | null;
+  licenseReference?: string | null;
   documentStatus: KnowledgeDocumentStatus;
   checksum: string | null;
   isPatientRecord: false;
@@ -94,7 +100,15 @@ function hasRequiredProvenance(source: KnowledgeSourceRecord): boolean {
     source.title.trim() &&
     source.version.trim() &&
     source.applicability.trim() &&
-    source.licenseKind &&
+    knowledgeSourceLicenseMatches(source.sourceKind, source.licenseKind) &&
+    source.reviewer?.trim() &&
+    (source.sourceKind === "SYNTHETIC_TEST_ONLY" ||
+      (source.licenseReference?.trim() &&
+        source.reviewedAt &&
+        Number.isFinite(Date.parse(source.reviewedAt)))) &&
+    (source.sourceKind === "SYNTHETIC_TEST_ONLY"
+      ? source.checksum?.trim()
+      : isKnowledgeSha256(source.checksum?.replace(/^sha256:/, ""))) &&
     (source.sourceUrl?.trim() || source.archiveReference?.trim()),
   );
 }
@@ -104,6 +118,20 @@ export function isCurrentKnowledgeSource(
   now: Date,
 ): boolean {
   if (source.documentStatus !== "PUBLISHED") return false;
+  for (const date of [
+    source.publicationDate,
+    source.effectiveDate,
+    source.expiryDate,
+    source.reviewedAt,
+  ]) {
+    if (date && !Number.isFinite(Date.parse(date))) return false;
+  }
+  if (
+    [source.effectiveDate, source.publicationDate, source.reviewedAt].some(
+      (date) => date && Date.parse(date) > now.getTime(),
+    )
+  )
+    return false;
   if (source.licenseKind === "NOT_LICENSED_FOR_REDISTRIBUTION") return false;
   if (
     source.expiryDate &&

@@ -148,6 +148,27 @@ async function stagedThenPublished() {
 }
 
 describe("searchClinicPublishedKnowledge", () => {
+  it("F03 excludes unverified legacy releases even when they have a cached published vector", async () => {
+    const catalog = await stagedThenPublished();
+    const chunkRepository = new InMemoryKnowledgeRetrievalChunkRepository();
+    await indexClinicPublishedKnowledge({
+      tenantId: "ten_a",
+      clinicId: "cli_a",
+      catalog,
+      chunkRepository,
+      embeddingProvider: new DeterministicKnowledgeEmbeddingProvider(),
+    });
+    catalog.releases[0]!.sourceKind = "OFFICIAL"; // historical contradictory row, no trusted receipt
+    const result = await searchClinicPublishedKnowledge({
+      tenantId: "ten_a",
+      clinicId: "cli_a",
+      query: "合成示范西药",
+      catalog,
+      chunkRepository,
+    });
+    expect(result.state).toBe("empty");
+    expect(result.items).toHaveLength(0);
+  });
   it("searches only ACTIVE+APPROVED identity and ignores other clinics", async () => {
     const catalog = await stagedThenPublished();
     const ready = await searchClinicPublishedKnowledge({

@@ -505,19 +505,12 @@ describe("knowledge drug instructions routes", () => {
 
   it("rejects re-reviewing non-DRAFT instructions with 409 (P1-3)", async () => {
     const repository = await seededRepo();
-    await repository.saveDrugInstructions({
+    repository.drugInstructions.push({
+      ...validInstructionItem,
       releaseId: RELEASE_ID,
       tenantId: "ten_a",
       clinicId: "cli_a",
-      instructions: [
-        {
-          ...validInstructionItem,
-          releaseId: RELEASE_ID,
-          tenantId: "ten_a",
-          clinicId: "cli_a",
-          reviewStatus: "REJECTED",
-        },
-      ],
+      reviewStatus: "REJECTED",
     });
 
     const docApp = buildApp({
@@ -679,19 +672,12 @@ describe("knowledge drug instructions routes", () => {
 
   it("enforces authentication and physician authorization on GET instruction (P1-1)", async () => {
     const repository = await seededRepo();
-    await repository.saveDrugInstructions({
+    repository.drugInstructions.push({
+      ...validInstructionItem,
       releaseId: RELEASE_ID,
       tenantId: "ten_a",
       clinicId: "cli_a",
-      instructions: [
-        {
-          ...validInstructionItem,
-          releaseId: RELEASE_ID,
-          tenantId: "ten_a",
-          clinicId: "cli_a",
-          reviewStatus: "APPROVED",
-        },
-      ],
+      reviewStatus: "APPROVED",
     });
     const rel = (await repository.getRelease({
       tenantId: "ten_a",

@@ -20535,3 +20535,8 @@ ode output/playwright/verify-adaptive-excel-intake.cjs：退出码 0，全 9 步
 ## codex@host | 2026-10-08T12:15:43.345Z | ACI-0326来源核查签收与ACI-0322/W12执行
 
 状态：0326/AP-032601 ACCEPTED来源前置；0322 AWAITING_VALIDATION只读来源核查，4问题未修。目标：按直接指令签收独立VR-032601/exact6379e507，W04外部资料等待时执行原READY的W12。完成：31旧路径/VR self/raw/tag绑定核验；20来源hash/W01-W03 AP/tag祖先；来源清单缺原件仍ready、审核发布不验来源、旧身份官方投影、身份批次无说明书许可/产品映射却生效4反例复现并列最小返修矩阵。许可包null/links空实际拒绝。变更：新0326 AP/freeze/签收证据、0322工单/task/output/只读probe/证据/后继文档与索引/路线/总账；运行代码/API/迁移/依赖不改。实际检查：两次probe一致（期望红退出1，4FAIL/2控制PASS）、既有10文件83PASS/0skip，严格schema/治理与精确后继见外链candidate pin及checks。数据归属/权限/审计/临床安全：知识非患者库、Medplum临床与ERP事实归属不变；仅新内存/合成HTTP，无生产DB/Provider/FHIR/真实患者或内容ACTIVE发布，无push/merge/deploy/SSH。剩余：4缺陷和真实许可/原件/映射/临床纳入/runtime，完整W04/W12 PARTIAL，W06/W13/W16不越依赖，GO_LIVE_WITHHELD。下一步：其他AI按exact0322与review_base6379e507复核只读交付，通过交所有者；4问题另登记最小软件后继，实际资料/临床审批不可由代码制造。建议技能karpathy-guidelines；后继修复可用diagnosing-bugs/tdd。
+
+
+## codex@host | 2026-10-08T13:10:07.481774+00:00 | ACI-0327来源边界F01-F04返修
+
+状态：AWAITING_VALIDATION软件后继。目标：按人类直接“请你执行修复”授权修复原0322业务缺陷；VR-032201 PASS仍只属于原只读核查。完成：来源/许可/原件/审核共用合同，旧发布身份/向量隔离、官方身份明确L0非说明书；说明书文号/剂型/规格/厂家与原件绑定、单独医师审核、已审核不能覆盖；0078加法迁移默认旧行NULL、来源不可改、原键对账。变更：仅新隔离分支业务/测试与0327治理；旧32探针/VR/AP/tag/迁移保全。检查：原6项探针PASS、知识31文件240PASS/0skip、固定安全57PASS/0skip、实库旧行/审计回滚/丢回执、typecheck/build/目标lint/format通过；精确候选见外链ACI-0327-candidate.json，review_base 3c5d3fc50400f1886845fdf8109806af98c35334。共享980业务/index/HEAD原hash保全。归属/权限/审计/临床安全：知识非患者库，Medplum临床/ERP事实不变，不放宽医师资格/租户/审计；无真实患者/provider/生产DB/FHIR/ERP或发布、push/merge/deploy/SSH。剩余：其他AI独立复核和所有者接受、真实原件/许可/产品/纳入与runtime/E2E，完整W12/W04 PARTIAL、GO_LIVE_WITHHELD。下一步：非实施者exact逐路径重跑来源/知识/实库/安全/治理；不套用原VR；通过后交所有者。建议技能：diagnosing-bugs、karpathy-guidelines。

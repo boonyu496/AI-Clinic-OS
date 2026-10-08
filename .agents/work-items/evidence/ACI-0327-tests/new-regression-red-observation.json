@@ -1,0 +1,11 @@
+{
+  "work_item_id": "ACI-0327",
+  "source_base": "3c5d3fc50400f1886845fdf8109806af98c35334",
+  "command": "vitest run src/domain/knowledge-provenance.test.ts --maxWorkers=2",
+  "observed_before_domain_fix": {
+    "files_failed": 1,
+    "tests_failed": 4
+  },
+  "raw_command_output": "Retained in this Codex execution transcript; original source-probe base red artifact also preserved",
+  "classification": "NO_PATIENT_DATA"
+}

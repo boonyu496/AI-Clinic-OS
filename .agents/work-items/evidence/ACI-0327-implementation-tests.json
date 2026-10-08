@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0327",
+  "requirement_id": "REQ-W12",
+  "result": "PASS",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "source_base": "3c5d3fc50400f1886845fdf8109806af98c35334",
+  "review_base": "3c5d3fc50400f1886845fdf8109806af98c35334",
+  "evidence_grade": "ACTUAL_LOCAL_TS_FASTIFY_AND_DEDICATED_POSTGRESQL_NOT_REAL_CONTENT_OR_PRODUCTION",
+  "commands": [
+    "Original immutable source-probe => 6 PASS / 0 FAIL (baseline 4 FAIL / 2 control PASS)",
+    "Vitest knowledge with dedicated local TEST_DATABASE_URL => 31 files / 240 PASS / 0 skip",
+    "Fixed clinical safety, domain safety and safety route => 3 files / 57 PASS / 0 skip",
+    "Integration typecheck/build => PASS",
+    "Changed/new TypeScript ESLint/Prettier => PASS",
+    "Strict schemas/self-hashes, governance/work-items/handoffs/ledger/sensitive scan PASS; request-fulfillment/release-gate 70 PASS / 0 skip"
+  ],
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-tests/baseline-probe-result.json",
+      "integrity_sha256": "4ebf87536effffd5fd366e01efbe8a732b9f6031193c00898a590bc562070b32",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-tests/build.txt",
+      "integrity_sha256": "bb39318e0ac56a80c99ec31498e4f27f1dfa8e16785ea154e84fb97c77e10d71",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-tests/checks.json",
+      "integrity_sha256": "011b13439e3d88aad937ac5ad32518d28c940dc227f7aee8d1851687af8b4ce4",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-tests/format-and-lint-observation.json",
+      "integrity_sha256": "ca32add489411bc2cf537dd893b5fa4ce7d574675f8904a1d254fe40b52c87e0",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-tests/knowledge.txt",
+      "integrity_sha256": "8a754f80d873f1d5d0f1669260ae78676ba05f96204be8a32efd2c81c93b382f",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-tests/new-regression-red-observation.json",
+      "integrity_sha256": "8e2414b0d04f7413dd93ede7392aaef3b15b826564a03dcc835968a46e96f7c1",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-tests/probe.txt",
+      "integrity_sha256": "6b7fad6f0c16f3d07eab2a23d2ed2d1e6e07eb35e223133f0ed53b7703a86a26",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-tests/safety.txt",
+      "integrity_sha256": "08f4d237f2fa1ec7a66d55b062aec34464d5ba2d46efae5eb6e5d8aa23a9cd3b",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-tests/typecheck.txt",
+      "integrity_sha256": "8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-shared-preservation.json",
+      "integrity_sha256": "090d0eac9d0dce3e21d6af9d95f8557d98b59cfa7fb5dd977844cde37e258019",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-pre-final-state.json",
+      "integrity_sha256": "994705775a4903fe9adf34b7368e567584ef1ba4f421d92da79389d337e26379",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-original-review/ACI-0322-VR-032201.json",
+      "integrity_sha256": "7a5e5830b1457e57fae0bd14bb25ae41a3b73084d9419fdc49981bcd59756f46",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-original-review/ACI-0322-VR-032201.md",
+      "integrity_sha256": "1afb19b8d5fb3999523d5b00115de0dbf33a3bada46e2aa2e8d21e8826022e00",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md",
+      "integrity_sha256": "edf6c7228f384d9cd123bf47f26040a4ab8d59ad7329c3d7f588ac3f8fcf5e23",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-W01-custody-manifest.json",
+      "integrity_sha256": "e39bd8e909cccd7b4ddd14a36d0ee200d9541bf803e6db4f29f1033e6adab5a5",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-tests/governance-0.txt",
+      "integrity_sha256": "77c1018139079b0fa49bc78ef251832c4fcb3e5c906147ddd768dab7376318a1",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-tests/governance-1.txt",
+      "integrity_sha256": "59be8ddd6ec923355232ac93eb3f9a2742e820ac0f7d0f192e6aba988dc60b2a",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-tests/governance-2.txt",
+      "integrity_sha256": "755de9c50a610ea352d9340f47aefb416dcf21d9ecde3a496182dc4dba4f24c4",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-tests/governance-3.txt",
+      "integrity_sha256": "47e1d57c9cf53ec03b0a5d1d364e8da43de67a7ae8943a3db6918bafc89bd856",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-tests/governance-4.txt",
+      "integrity_sha256": "7c57e67fce3104fa951d86fe6766cbe90b0cb05e2438593c4e90ce0e0bc7143c",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-tests/governance-5.txt",
+      "integrity_sha256": "f38060f4b85207f655adf8a9bb13b43ac036f31df8f788fbd0b08937338675c9",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-tests/governance-checks.json",
+      "integrity_sha256": "83b27c0b1dff862c5f1d8f2bc70ea7ec31ca63c8387763fc69fe1a8d5d08f22c",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-tests/schema.txt",
+      "integrity_sha256": "cf04a2de7290128948a85d1397059e83f42c10401fad94e276289e41ba74e7b2",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者软件自测/本地隔离实库；非独立、真实来源内容或生产验收"
+    }
+  ],
+  "code_repaired": true,
+  "findings_addressed": [
+    "F01",
+    "F02",
+    "F03",
+    "F04"
+  ],
+  "independent_review": "PENDING",
+  "full_W12": "PARTIAL",
+  "runtime_currentness_verified": false,
+  "formal_knowledge_publish": false,
+  "go_live": "GO_LIVE_WITHHELD"
+}

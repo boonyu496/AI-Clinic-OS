@@ -29,6 +29,8 @@ function source(
     chapter: "用法",
     pageOrParagraph: "p.1",
     reviewer: "synthetic-reviewer",
+    reviewedAt: "2026-09-08T00:00:00Z",
+    licenseReference: "TEST ONLY LICENSE RECEIPT",
     documentStatus: "PUBLISHED",
     checksum: "sha256:synth-amox-v1",
     isPatientRecord: false,
@@ -37,6 +39,40 @@ function source(
 }
 
 describe("knowledge source catalog", () => {
+  it.each([
+    { checksum: null },
+    { checksum: "not-an-original-hash" },
+    { reviewer: null },
+    { reviewedAt: null },
+    { licenseReference: null },
+    { licenseKind: "SYNTHETIC_TEST_ONLY" as const },
+  ])("F01 rejects missing or contradictory official provenance %j", (patch) => {
+    const view = evaluateKnowledgeSourceCatalog(
+      [
+        source({
+          sourceKind: "OFFICIAL",
+          licenseKind: "FIRST_PARTY_LICENSED",
+          checksum: "a".repeat(64),
+          ...patch,
+        }),
+      ],
+      now,
+    );
+    expect(view.state).toBe("insufficient");
+    expect(view.abstention?.code).toBe("KNOWLEDGE_SOURCE_INSUFFICIENT");
+  });
+  it.each([
+    { effectiveDate: "2026-10-01" },
+    { expiryDate: "invalid-date" },
+    { reviewedAt: "2026-10-01T00:00:00Z" },
+  ])(
+    "does not treat future or malformed source dates as current %j",
+    (patch) => {
+      expect(evaluateKnowledgeSourceCatalog([source(patch)], now).state).toBe(
+        "stale",
+      );
+    },
+  );
   it("abstains when the clinic has no registered sources instead of inventing a pharmacopeia", () => {
     expect(evaluateKnowledgeSourceCatalog([], now)).toMatchObject({
       state: "not-configured",
@@ -77,10 +113,16 @@ describe("knowledge source catalog", () => {
   it("abstains without merging when two current official sources in the same domain disagree", () => {
     const view = evaluateKnowledgeSourceCatalog(
       [
-        source({ id: "a", checksum: "sha256:a", sourceKind: "OFFICIAL" }),
+        source({
+          id: "a",
+          checksum: "a".repeat(64),
+          sourceKind: "OFFICIAL",
+          licenseKind: "FIRST_PARTY_LICENSED",
+        }),
         source({
           id: "b",
-          checksum: "sha256:b",
+          checksum: "b".repeat(64),
+          licenseKind: "FIRST_PARTY_LICENSED",
           title: "另一份现行指南",
           version: "v2",
           sourceKind: "OFFICIAL",

@@ -140,7 +140,7 @@ describeWithPostgres(
           rowCount: 1,
           status: "STAGED",
           reviewStatus: "DRAFT",
-          importedBy: actorId,
+          importedBy: "importer-aci0239",
           importedAt: "2026-09-19T00:00:00.000Z",
           isPatientRecord: false,
         },

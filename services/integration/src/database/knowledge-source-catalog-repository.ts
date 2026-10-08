@@ -21,6 +21,8 @@ interface CatalogRow {
   chapter: string | null;
   page_or_paragraph: string | null;
   reviewer: string | null;
+  reviewed_at?: Date | string | null;
+  license_reference?: string | null;
   document_status: KnowledgeSourceRecord["documentStatus"];
   checksum: string | null;
 }
@@ -57,6 +59,8 @@ function mapRow(row: CatalogRow): KnowledgeSourceRecord {
     chapter: row.chapter,
     pageOrParagraph: row.page_or_paragraph,
     reviewer: row.reviewer,
+    reviewedAt: asIsoString(row.reviewed_at ?? null),
+    licenseReference: row.license_reference ?? null,
     documentStatus: row.document_status,
     checksum: row.checksum,
     isPatientRecord: false,
@@ -74,7 +78,7 @@ export class PostgresKnowledgeSourceCatalogRepository implements KnowledgeSource
       `SELECT id, tenant_id, clinic_id, knowledge_domain, source_kind, title,
               publisher, version, publication_date, effective_date, expiry_date,
               applicability, license_kind, source_url, archive_reference,
-              chapter, page_or_paragraph, reviewer, document_status, checksum
+              chapter, page_or_paragraph, reviewer, reviewed_at, license_reference, document_status, checksum
          FROM knowledge_source_catalog
         WHERE tenant_id = $1 AND clinic_id = $2
         ORDER BY knowledge_domain, title`,

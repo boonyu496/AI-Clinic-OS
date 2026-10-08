@@ -20,6 +20,10 @@ const drug: PublishedKnowledgeIdentity = {
   versionLabel: "wp21-v1",
   publisher: "synthetic",
   contentSha256: "a".repeat(64),
+  licenseKind: "SYNTHETIC_TEST_ONLY",
+  importedBy: "importer",
+  reviewedBy: "doctor",
+  reviewedAt: "2026-09-17T00:00:00Z",
   identity: {
     kind: "drug",
     code: "SYN-001",
@@ -33,6 +37,15 @@ const officialDrug: PublishedKnowledgeIdentity = {
   releaseId: "rel-official",
   sourceKind: "OFFICIAL",
   title: "官方西药参考",
+  licenseKind: "OFFICIAL_PUBLIC_NOTICE",
+  sourceProvenance: {
+    purpose: "IDENTITY_ONLY",
+    sourceFileSha256: "b".repeat(64),
+    sourceUrl: "https://official.example/identity",
+    versionLabel: "wp21-v1",
+    licenseReference: "TEST NOTICE RECEIPT",
+    allowedUse: "clinic-scoped-identity-fields",
+  },
   publisher: "nmpa",
   identity: {
     kind: "drug",
@@ -47,6 +60,15 @@ const classicA: PublishedKnowledgeIdentity = {
   releaseId: "rel-classic",
   sourceKind: "CLASSIC",
   title: "合成古籍夹具",
+  licenseKind: "FIRST_PARTY_LICENSED",
+  sourceProvenance: {
+    purpose: "KNOWLEDGE_REFERENCE",
+    sourceFileSha256: "c".repeat(64),
+    sourceUrl: "https://licensed.example/reference",
+    versionLabel: "wp21-v1",
+    licenseReference: "TEST LICENSE RECEIPT",
+    allowedUse: "clinic-scoped-reference",
+  },
   identity: {
     kind: "classic",
     code: "SUWEN-01",
@@ -103,7 +125,7 @@ describe("knowledge retrieval", () => {
     expect(result.assistanceOnly).toBe(true);
     expect(result.items[0]?.knowledgeDomain).toBe("KB-DRUG-OFFICIAL");
     expect(result.items[0]?.sourceType).toBe("OFFICIAL");
-    expect(result.items[0]?.displayLabel).toBe("药品说明书/药典标准");
+    expect(result.items[0]?.displayLabel).toBe("官方药品身份（非说明书）");
     expect(
       result.items.filter((item) => item.knowledgeDomain === "KB-TCM-CLASSICS"),
     ).toHaveLength(2);

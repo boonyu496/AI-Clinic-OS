@@ -184,3 +184,8 @@ W03 bootstrap用原操作UUID绑定同事务authentication_audit_event；响应�
 ## ACI-0325 W04原确认结果回读软件后继
 
 原成功Condition仅按原意图幂等引用与resource ID/version、精确scope/Patient/Encounter及完整system+code恢复；失败不再写，敏感读取必需审计失败关闭。页面保留原键/请求，普通路径显示阻断与恢复，切就诊/配置丢弃旧响应。受控组件/HTTP和固定安全回归不代表真实FHIR/E2E。详见[ACI-0325](./governance/ACI-0325-W04-DIAGNOSIS-READBACK.md)。
+
+
+## ACI-0327 软件后继（DRAFT，待独立复核）
+
+说明书导入审计绑定完整规范化payload hash；审核绑定resource_id、scope、actor及决定。同事务失败回滚，丢提交回执须原键对账；不记录正文到普通日志。见 [来源返修合同](./governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md)。

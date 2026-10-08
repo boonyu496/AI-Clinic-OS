@@ -1,3 +1,4 @@
+import { hasValidKnowledgeReleaseSource } from "./knowledge-provenance.js";
 import {
   defaultClinicKnowledgeProfile,
   isKnowledgeDomain,
@@ -35,6 +36,7 @@ export async function listPublishedKnowledgeIdentities(
     ) {
       continue;
     }
+    if (!hasValidKnowledgeReleaseSource(release, new Date(), true)) continue;
     const identityRows = await repository.listIdentityRows({
       tenantId: scope.tenantId,
       clinicId: scope.clinicId,
@@ -54,6 +56,11 @@ export async function listPublishedKnowledgeIdentities(
         versionLabel: release.versionLabel,
         publisher: release.publisher,
         contentSha256: release.contentSha256,
+        licenseKind: release.licenseKind,
+        sourceProvenance: release.sourceProvenance ?? null,
+        importedBy: release.importedBy,
+        reviewedBy: release.reviewedBy,
+        reviewedAt: release.reviewedAt,
         identity,
       });
     }

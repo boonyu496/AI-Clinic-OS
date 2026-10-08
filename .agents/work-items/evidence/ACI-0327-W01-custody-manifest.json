@@ -1,0 +1,27 @@
+{
+  "original_receipt_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0325-W01-custody.json",
+    "integrity_sha256": "6de1ac65631b9b38443d98d5e7d249aeaca450d6c3d0712b5f05e2c3f76740e1"
+  },
+  "original_unchanged": true,
+  "frozen": [
+    {
+      "path": "services/integration/src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts",
+      "source_commit": "3c5d3fc50400f1886845fdf8109806af98c35334",
+      "frozen_path": ".agents/work-items/evidence/ACI-0327-W01-custody/services/integration/src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts",
+      "raw_sha256": "614ee1a8052bbbef6884fdf4b7230c7fb1b2dc6a1306b48f2e667bb66c50c87f"
+    },
+    {
+      "path": "services/integration/src/database/knowledge-reference-catalog-repository.ts",
+      "source_commit": "3c5d3fc50400f1886845fdf8109806af98c35334",
+      "frozen_path": ".agents/work-items/evidence/ACI-0327-W01-custody/services/integration/src/database/knowledge-reference-catalog-repository.ts",
+      "raw_sha256": "801065315299171cbdbd0c7176d3507a5060d6840eef5c5486842da74bbde8a8"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-retrieval-entry.ts",
+      "source_commit": "3c5d3fc50400f1886845fdf8109806af98c35334",
+      "frozen_path": ".agents/work-items/evidence/ACI-0327-W01-custody/services/integration/src/domain/knowledge-retrieval-entry.ts",
+      "raw_sha256": "cfbfb006b35e7bbe16821ce971f213c774bd4d451e67206d72e29adcdcfc0b92"
+    }
+  ]
+}

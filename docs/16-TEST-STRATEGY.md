@@ -170,3 +170,8 @@ Python9个受控输入/输出保护反例；实际XLS两次全量byte/digest一�
 ## ACI-0325 W04原确认结果回读软件后继
 
 原成功Condition仅按原意图幂等引用与resource ID/version、精确scope/Patient/Encounter及完整system+code恢复；失败不再写，敏感读取必需审计失败关闭。页面保留原键/请求，普通路径显示阻断与恢复，切就诊/配置丢弃旧响应。受控组件/HTTP和固定安全回归不代表真实FHIR/E2E。详见[ACI-0325](./governance/ACI-0325-W04-DIAGNOSIS-READBACK.md)。
+
+
+## ACI-0327 软件后继（DRAFT，待独立复核）
+
+原F01-F04探针保持不可变，新增来源/许可/产品/独立审核/旧向量回归及真实隔离PostgreSQL迁移、审计失败、原键提交回执丢失测试；合成知识不冒作临床/生产验收。见 [来源返修合同](./governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md)。

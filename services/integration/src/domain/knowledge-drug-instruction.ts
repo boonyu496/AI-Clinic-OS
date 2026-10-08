@@ -62,11 +62,16 @@ export interface StructuredDrugInstruction {
   releaseId: string;
   tenantId: string;
   clinicId: string;
+  importedBy?: string | null;
+  reviewedBy?: string | null;
+  reviewedAt?: string | null;
   drugCode: string;
   genericName: string;
   approvalNumber?: string | null;
   dosageForm?: string | null;
   strength?: string | null;
+  manufacturer?: string | null;
+  sourceFileSha256?: string | null;
   indications: readonly DrugIndication[];
   contraindications: readonly DrugContraindication[];
   adultDosage: StructuredDrugDosage;
@@ -407,6 +412,18 @@ export function validateStructuredDrugInstruction(
           (r): r is string => typeof r === "string" && Boolean(r.trim()),
         )
       : [],
+    importedBy:
+      typeof raw.importedBy === "string" ? raw.importedBy.trim() : null,
+    reviewedBy:
+      typeof raw.reviewedBy === "string" ? raw.reviewedBy.trim() : null,
+    reviewedAt:
+      typeof raw.reviewedAt === "string" ? raw.reviewedAt.trim() : null,
+    manufacturer:
+      typeof raw.manufacturer === "string" ? raw.manufacturer.trim() : null,
+    sourceFileSha256:
+      typeof raw.sourceFileSha256 === "string"
+        ? raw.sourceFileSha256.trim()
+        : null,
     sourceName,
     sourceUrl:
       typeof raw.sourceUrl === "string" && raw.sourceUrl.trim()

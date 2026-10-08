@@ -1,3 +1,7 @@
+import {
+  hasValidKnowledgeReleaseSource,
+  type KnowledgeReleaseProvenance,
+} from "./knowledge-provenance.js";
 import { evaluateKnowledgeDatasetUniqueness } from "./knowledge-reference-scope.js";
 import {
   isKnowledgeCatalogUuid,
@@ -25,7 +29,8 @@ export function isClinicAuthoredFirstParty(release: {
 export type KnowledgeReviewFailureCode =
   | KnowledgeWesternIngestionFailureCode
   | "KNOWLEDGE_ACTIVE_DATASET_CONFLICT"
-  | "KNOWLEDGE_REVIEW_STATE_INVALID";
+  | "KNOWLEDGE_REVIEW_STATE_INVALID"
+  | "KNOWLEDGE_SOURCE_PROVENANCE_INVALID";
 
 export interface KnowledgeReviewReleaseRecord {
   id: string;
@@ -38,6 +43,9 @@ export interface KnowledgeReviewReleaseRecord {
   versionLabel: string;
   licenseKind: string;
   contentSha256: string;
+  sourceProvenance?: KnowledgeReleaseProvenance | null;
+  sourceUrl?: string | null;
+  sourceRevision?: string | null;
   rowCount: number;
   status: KnowledgeReleaseLifecycleStatus;
   reviewStatus: KnowledgeReviewStatus;
@@ -224,6 +232,20 @@ export function reviewKnowledgeRelease(
     return failed(failBase, "KNOWLEDGE_EMPTY_RELEASE", "空批次不得审核。");
   }
 
+  if (
+    command.decision === "APPROVE" &&
+    !hasValidKnowledgeReleaseSource(
+      command.release,
+      new Date(command.reviewedAt),
+    )
+  ) {
+    return failed(
+      failBase,
+      "KNOWLEDGE_SOURCE_PROVENANCE_INVALID",
+      "来源、许可用途、原件哈希或版本不完整/冲突，禁止审核升格。 ",
+    );
+  }
+
   const nextReview: KnowledgeReviewStatus =
     command.decision === "APPROVE" ? "APPROVED" : "REJECTED";
   const release: KnowledgeReviewReleaseRecord = {
@@ -314,6 +336,19 @@ export function publishKnowledgeRelease(
       failBase,
       "KNOWLEDGE_REVIEW_STATE_INVALID",
       "只有已审核的 STAGED 批次可以发布为本诊所参考。",
+    );
+  }
+  if (
+    !hasValidKnowledgeReleaseSource(
+      command.release,
+      new Date(command.publishedAt),
+      true,
+    )
+  ) {
+    return failed(
+      failBase,
+      "KNOWLEDGE_SOURCE_PROVENANCE_INVALID",
+      "发布前须具备有效原件/许可/版本及显式审核；合成与官方身份不得混用。 ",
     );
   }
   const uniqueness = evaluateKnowledgeDatasetUniqueness({

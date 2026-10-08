@@ -1,3 +1,9 @@
+import { hashCanonicalJson } from "../domain/canonical-json-hash.js";
+import { KnowledgeWriteOutcomeUnknownError } from "../domain/knowledge-western-ingestion.js";
+import {
+  canUseDrugInstructionSource,
+  drugInstructionMatchesSource,
+} from "../domain/knowledge-provenance.js";
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import { z } from "zod";
 import { authorizationActionIds } from "../domain/authorization-actions.js";
@@ -24,7 +30,7 @@ export interface KnowledgeDrugInstructionRouteOptions {
 }
 
 const batchInstructionBodySchema = z.object({
-  instructions: z.array(z.record(z.string(), z.unknown())),
+  instructions: z.array(z.record(z.string(), z.unknown())).min(1),
   auditId: z.string().uuid(),
 });
 
@@ -123,14 +129,14 @@ export function registerKnowledgeDrugInstructionRoutes(
           "未找到指定知识参考批次。",
         );
       }
-      if (release.status !== "STAGED" || release.reviewStatus !== "DRAFT") {
+
+      const sourceNow = options.now ? options.now() : new Date();
+      if (!canUseDrugInstructionSource(release, sourceNow))
         throw new AppError(
           409,
-          "KNOWLEDGE_RELEASE_NOT_STAGED",
-          "只有处于 STAGED 且 DRAFT 状态的批次才能导入说明书。已生效或已归档批次不得追加说明书。",
+          "KNOWLEDGE_SOURCE_PROVENANCE_INVALID",
+          "此批次仅为身份/未验证来源，缺少说明书原件、许可用途与产品映射。",
         );
-      }
-
       const instructions: StructuredDrugInstruction[] = body.instructions.map(
         (item) => {
           return validateStructuredDrugInstruction({
@@ -139,44 +145,105 @@ export function registerKnowledgeDrugInstructionRoutes(
             tenantId: context.tenantId,
             clinicId: context.clinicId,
             reviewStatus: "DRAFT",
+            importedBy: principal.id,
+            reviewedBy: null,
+            reviewedAt: null,
           });
         },
       );
 
-      const nowIso = (options.now ? options.now() : new Date()).toISOString();
+      const drugs = await repository.listDrugs({ ...context, releaseId });
+      if (
+        instructions.some(
+          (instruction) =>
+            !drugInstructionMatchesSource(
+              instruction,
+              release,
+              drugs,
+              sourceNow,
+            ),
+        )
+      )
+        throw new AppError(
+          409,
+          "KNOWLEDGE_INSTRUCTION_SOURCE_MISMATCH",
+          "说明书原件hash、版本和文号/剂型/规格/厂家必须与登记许可及产品一致。",
+        );
+      const nowIso = sourceNow.toISOString();
 
-      await repository.saveDrugInstructions({
-        releaseId,
-        tenantId: context.tenantId,
-        clinicId: context.clinicId,
-        instructions,
-        audit: {
-          id: body.auditId,
-          tenantId: context.tenantId,
-          clinicId: context.clinicId,
-          eventType: "KNOWLEDGE_RELEASE_IMPORTED",
-          releaseId,
-          actorId: principal.id,
-          actorRole:
-            principal.roleAssignments.find(
-              (r) =>
-                r.active &&
-                r.tenantId === context.tenantId &&
-                r.clinicId === context.clinicId,
-            )?.role ?? "DOCTOR",
-          correlationId: String(request.id),
-          datasetId: release.datasetId,
-          contentSha256: release.contentSha256,
-          rowCount: instructions.length,
-          failureCode: null,
-          recordedAt: nowIso,
-        },
-      });
+      const payloadHash = hashCanonicalJson(instructions);
+      const prior = (await repository.listAudits(context)).find(
+        (row) => row.id === body.auditId,
+      );
+      const matchesImportReceipt = (receipt: NonNullable<typeof prior>) =>
+        receipt.actorId === principal.id &&
+        receipt.releaseId === releaseId &&
+        receipt.resourceId === releaseId &&
+        receipt.eventType === "KNOWLEDGE_RELEASE_IMPORTED" &&
+        receipt.contentSha256 === payloadHash &&
+        receipt.rowCount === instructions.length;
+      if (prior && !matchesImportReceipt(prior))
+        throw new AppError(
+          409,
+          "KNOWLEDGE_INSTRUCTION_IDEMPOTENCY_CONFLICT",
+          "原操作键绑定其他内容，不得复用。",
+        );
+      if (!prior) {
+        if (release.status !== "STAGED" || release.reviewStatus !== "DRAFT")
+          throw new AppError(
+            409,
+            "KNOWLEDGE_RELEASE_NOT_STAGED",
+            "已审核批次不得追加说明书。",
+          );
+        try {
+          await repository.saveDrugInstructions({
+            releaseId,
+            tenantId: context.tenantId,
+            clinicId: context.clinicId,
+            instructions,
+            audit: {
+              id: body.auditId,
+              tenantId: context.tenantId,
+              clinicId: context.clinicId,
+              eventType: "KNOWLEDGE_RELEASE_IMPORTED",
+              releaseId,
+              actorId: principal.id,
+              actorRole:
+                principal.roleAssignments.find(
+                  (r) =>
+                    r.active &&
+                    r.tenantId === context.tenantId &&
+                    r.clinicId === context.clinicId,
+                )?.role ?? "DOCTOR",
+              correlationId: String(request.id),
+              datasetId: release.datasetId,
+              contentSha256: payloadHash,
+              resourceId: releaseId,
+              rowCount: instructions.length,
+              failureCode: null,
+              recordedAt: nowIso,
+            },
+          });
+        } catch (error) {
+          if (!(error instanceof KnowledgeWriteOutcomeUnknownError))
+            throw error;
+          const receipt = (await repository.listAudits(context)).find(
+            (row) => row.id === body.auditId,
+          );
+          if (!receipt || !matchesImportReceipt(receipt))
+            throw new AppError(
+              503,
+              "KNOWLEDGE_INSTRUCTION_OUTCOME_UNKNOWN",
+              "说明书导入结果待核实。请保留原auditId对账，不得换键重试。",
+            );
+        }
+      }
 
       return reply.status(201).send({
         ok: true,
         releaseId,
         count: instructions.length,
+        syntheticTestOnly: release.licenseKind === "SYNTHETIC_TEST_ONLY",
         isPatientRecord: false,
         isL4: false,
       });
@@ -324,31 +391,88 @@ export function registerKnowledgeDrugInstructionRoutes(
         correlationId: String(request.id),
         datasetId: release.datasetId,
         contentSha256: release.contentSha256,
+        resourceId: body.instructionId,
         rowCount: 1,
         failureCode: null,
         recordedAt: nowIso,
       };
 
+      const prior = (await repository.listAudits(context)).find(
+        (row) => row.id === body.auditId,
+      );
+      const matchesReviewReceipt = (receipt: NonNullable<typeof prior>) =>
+        receipt.actorId === principal.id &&
+        receipt.releaseId === releaseId &&
+        receipt.resourceId === body.instructionId &&
+        receipt.eventType === auditRecord.eventType &&
+        receipt.contentSha256 === release.contentSha256 &&
+        receipt.rowCount === 1;
+      if (prior && !matchesReviewReceipt(prior))
+        throw new AppError(
+          409,
+          "KNOWLEDGE_INSTRUCTION_IDEMPOTENCY_CONFLICT",
+          "原审核键绑定其他资源或决定。",
+        );
       let updated: StructuredDrugInstruction;
       try {
-        updated = await repository.reviewDrugInstruction({
-          instructionId: body.instructionId,
-          releaseId,
-          tenantId: context.tenantId,
-          clinicId: context.clinicId,
-          reviewStatus: body.reviewStatus,
-          audit: auditRecord,
-        });
+        if (prior) {
+          const row = (
+            await repository.listDrugInstructionsByRelease({
+              ...context,
+              releaseId,
+            })
+          ).find(
+            (item) =>
+              item.id === body.instructionId &&
+              item.reviewStatus === body.reviewStatus,
+          );
+          if (!row)
+            throw new AppError(
+              503,
+              "KNOWLEDGE_INSTRUCTION_OUTCOME_UNKNOWN",
+              "原审核回执与资源状态需对账，不得换键重试。",
+            );
+          updated = row;
+        } else
+          updated = await repository.reviewDrugInstruction({
+            instructionId: body.instructionId,
+            releaseId,
+            tenantId: context.tenantId,
+            clinicId: context.clinicId,
+            reviewStatus: body.reviewStatus,
+            audit: auditRecord,
+          });
       } catch (error) {
-        if (error instanceof AppError) {
+        if (error instanceof KnowledgeWriteOutcomeUnknownError) {
+          const receipt = (await repository.listAudits(context)).find(
+            (row) => row.id === body.auditId,
+          );
+          const row = (
+            await repository.listDrugInstructionsByRelease({
+              ...context,
+              releaseId,
+            })
+          ).find(
+            (item) =>
+              item.id === body.instructionId &&
+              item.reviewStatus === body.reviewStatus,
+          );
+          if (!receipt || !matchesReviewReceipt(receipt) || !row)
+            throw new AppError(
+              503,
+              "KNOWLEDGE_INSTRUCTION_OUTCOME_UNKNOWN",
+              "说明书审核结果待核实。保留原auditId，不得换键盲重试。",
+            );
+          updated = row;
+        } else if (error instanceof AppError) {
           throw error;
-        }
-        throw new AppError(
-          503,
-          "KNOWLEDGE_REVIEW_AUDIT_FAILED",
-          "说明书审核审计持久化失败，状态已回滚。",
-          false,
-        );
+        } else
+          throw new AppError(
+            503,
+            "KNOWLEDGE_REVIEW_AUDIT_FAILED",
+            "说明书审核审计持久化失败，状态已回滚。",
+            false,
+          );
       }
 
       return {
@@ -427,6 +551,13 @@ export function registerKnowledgeDrugInstructionRoutes(
       ok: true,
       data: {
         instruction,
+        syntheticTestOnly:
+          (
+            await repository.getRelease({
+              ...context,
+              releaseId: instruction.releaseId,
+            })
+          )?.licenseKind === "SYNTHETIC_TEST_ONLY",
         isPatientRecord: false,
         isL4: false,
       },

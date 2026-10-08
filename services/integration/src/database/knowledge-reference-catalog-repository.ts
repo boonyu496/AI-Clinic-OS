@@ -1,4 +1,11 @@
 import {
+  hasValidKnowledgeReleaseSource,
+  hasIndependentDrugInstructionReview,
+  canUseDrugInstructionSource,
+  drugInstructionMatchesSource,
+  type KnowledgeReleaseProvenance,
+} from "../domain/knowledge-provenance.js";
+import {
   KnowledgeContentHashConflictError,
   KnowledgeIdentityConflictError,
   KnowledgeWriteOutcomeUnknownError,
@@ -48,9 +55,9 @@ export const insertKnowledgeReleaseSql = `
 INSERT INTO knowledge_ingestion_release (
   id, tenant_id, clinic_id, dataset_id, source_kind, title, publisher,
   version_label, license_kind, source_url, source_revision, content_sha256,
-  row_count, status, review_status, imported_by, imported_at
+  row_count, status, review_status, imported_by, imported_at, source_provenance
 ) VALUES (
-  $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17
+  $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18::jsonb
 )`.trim();
 
 export const insertKnowledgeDrugSql = `
@@ -105,9 +112,9 @@ INSERT INTO knowledge_acupoint (
 export const insertKnowledgeAuditSql = `
 INSERT INTO knowledge_ingestion_audit (
   id, tenant_id, clinic_id, event_type, release_id, actor_id, actor_role,
-  correlation_id, dataset_id, content_sha256, row_count, failure_code
+  correlation_id, dataset_id, content_sha256, row_count, failure_code, resource_id
 ) VALUES (
-  $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12
+  $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13
 )`.trim();
 
 export const listKnowledgeReleaseContentSql = `
@@ -125,14 +132,14 @@ SELECT id, release_id, tenant_id, clinic_id, drug_type, generic_name, pinyin,
 export const listKnowledgeReleasesSql = `
 SELECT id, tenant_id, clinic_id, dataset_id, source_kind, title, publisher,
        version_label, license_kind, content_sha256, row_count, status,
-       review_status, imported_by, imported_at, reviewed_by, reviewed_at
+       review_status, imported_by, imported_at, reviewed_by, reviewed_at, source_url, source_revision, source_provenance
   FROM knowledge_ingestion_release
  WHERE tenant_id = $1 AND clinic_id = $2`.trim();
 
 export const getKnowledgeReleaseSql = `
 SELECT id, tenant_id, clinic_id, dataset_id, source_kind, title, publisher,
        version_label, license_kind, content_sha256, row_count, status,
-       review_status, imported_by, imported_at, reviewed_by, reviewed_at
+       review_status, imported_by, imported_at, reviewed_by, reviewed_at, source_url, source_revision, source_provenance
   FROM knowledge_ingestion_release
  WHERE tenant_id = $1 AND clinic_id = $2 AND id = $3`.trim();
 
@@ -168,7 +175,6 @@ export const updateKnowledgeChildReviewSql = [
   `UPDATE knowledge_classic_text SET review_status = $1 WHERE release_id = $2 AND tenant_id = $3 AND clinic_id = $4`,
   `UPDATE knowledge_tcm_diagnosis_code SET review_status = $1 WHERE release_id = $2 AND tenant_id = $3 AND clinic_id = $4`,
   `UPDATE knowledge_acupoint SET review_status = $1 WHERE release_id = $2 AND tenant_id = $3 AND clinic_id = $4`,
-  `UPDATE knowledge_reference_drug_instruction SET review_status = $1 WHERE release_id = $2 AND tenant_id = $3 AND clinic_id = $4`,
 ] as const;
 
 export const insertKnowledgeDrugInstructionSql = `
@@ -176,10 +182,10 @@ INSERT INTO knowledge_reference_drug_instruction (
   id, release_id, tenant_id, clinic_id, drug_code, generic_name,
   approval_number, dosage_form, strength, indications, contraindications,
   adult_dosage, pediatric_dosage, precautions, interactions, adverse_reactions,
-  source_name, source_url, version_label, published_date, review_status
+  source_name, source_url, version_label, published_date, review_status, manufacturer, source_file_sha256, imported_by
 ) VALUES (
   $1, $2, $3, $4, $5, $6, $7, $8, $9, $10::jsonb, $11::jsonb,
-  $12::jsonb, $13::jsonb, $14::jsonb, $15::jsonb, $16::jsonb, $17, $18, $19, $20, $21
+  $12::jsonb, $13::jsonb, $14::jsonb, $15::jsonb, $16::jsonb, $17, $18, $19, $20, $21, $22, $23, $24
 )
 ON CONFLICT (tenant_id, clinic_id, release_id, drug_code) DO UPDATE SET
   generic_name = EXCLUDED.generic_name,
@@ -198,13 +204,18 @@ ON CONFLICT (tenant_id, clinic_id, release_id, drug_code) DO UPDATE SET
   version_label = EXCLUDED.version_label,
   published_date = EXCLUDED.published_date,
   review_status = EXCLUDED.review_status,
-  updated_at = CURRENT_TIMESTAMP`.trim();
+  imported_by = EXCLUDED.imported_by,
+  manufacturer = EXCLUDED.manufacturer,
+  source_file_sha256 = EXCLUDED.source_file_sha256,
+  updated_at = CURRENT_TIMESTAMP
+ WHERE knowledge_reference_drug_instruction.review_status = 'DRAFT'
+ RETURNING id`.trim();
 
 export const findActiveDrugInstructionSql = `
 SELECT i.id, i.release_id, i.tenant_id, i.clinic_id, i.drug_code, i.generic_name,
        i.approval_number, i.dosage_form, i.strength, i.indications, i.contraindications,
        i.adult_dosage, i.pediatric_dosage, i.precautions, i.interactions, i.adverse_reactions,
-       i.source_name, i.source_url, i.version_label, i.published_date, i.review_status
+       i.source_name, i.source_url, i.version_label, i.published_date, i.review_status, i.manufacturer, i.source_file_sha256, i.imported_by, i.reviewed_by, i.reviewed_at
   FROM knowledge_reference_drug_instruction i
   JOIN knowledge_ingestion_release r
     ON r.id = i.release_id AND r.tenant_id = i.tenant_id AND r.clinic_id = i.clinic_id
@@ -218,24 +229,24 @@ export const listDrugInstructionsByReleaseSql = `
 SELECT id, release_id, tenant_id, clinic_id, drug_code, generic_name,
        approval_number, dosage_form, strength, indications, contraindications,
        adult_dosage, pediatric_dosage, precautions, interactions, adverse_reactions,
-       source_name, source_url, version_label, published_date, review_status
+       source_name, source_url, version_label, published_date, review_status, manufacturer, source_file_sha256, imported_by, reviewed_by, reviewed_at
   FROM knowledge_reference_drug_instruction
  WHERE tenant_id = $1 AND clinic_id = $2 AND release_id = $3
  ORDER BY drug_code ASC`.trim();
 
 export const updateDrugInstructionReviewSql = `
 UPDATE knowledge_reference_drug_instruction
-   SET review_status = $1, updated_at = CURRENT_TIMESTAMP
+   SET review_status = $1, reviewed_by = $6, reviewed_at = $7, updated_at = CURRENT_TIMESTAMP
  WHERE tenant_id = $2 AND clinic_id = $3 AND release_id = $4 AND id = $5 AND review_status = 'DRAFT'
  RETURNING id, release_id, tenant_id, clinic_id, drug_code, generic_name,
            approval_number, dosage_form, strength, indications, contraindications,
            adult_dosage, pediatric_dosage, precautions, interactions, adverse_reactions,
-           source_name, source_url, version_label, published_date, review_status`.trim();
+           source_name, source_url, version_label, published_date, review_status, manufacturer, source_file_sha256, imported_by, reviewed_by, reviewed_at`.trim();
 
 export const listKnowledgeAuditsSql = `
 SELECT id, tenant_id, clinic_id, event_type, release_id, actor_id, actor_role,
        correlation_id, dataset_id, content_sha256, row_count, failure_code,
-       recorded_at
+       recorded_at, resource_id
   FROM knowledge_ingestion_audit
  WHERE tenant_id = $1 AND clinic_id = $2`.trim();
 
@@ -324,6 +335,9 @@ interface ReleaseRow {
   publisher: string;
   version_label: string;
   license_kind: string;
+  source_url?: string | null;
+  source_revision?: string | null;
+  source_provenance?: KnowledgeReleaseProvenance | null;
   content_sha256: string;
   row_count: number;
   status: KnowledgeReviewReleaseRecord["status"];
@@ -351,6 +365,9 @@ function mapReleaseRow(row: ReleaseRow): KnowledgeReviewReleaseRecord {
     versionLabel: row.version_label,
     licenseKind: row.license_kind,
     contentSha256: row.content_sha256,
+    sourceProvenance: row.source_provenance ?? null,
+    sourceUrl: row.source_url ?? null,
+    sourceRevision: row.source_revision ?? null,
     rowCount: row.row_count,
     status: row.status,
     reviewStatus: row.review_status,
@@ -398,6 +415,7 @@ async function insertRelease(
     release.reviewStatus,
     release.importedBy,
     release.importedAt,
+    release.sourceProvenance ? JSON.stringify(release.sourceProvenance) : null,
   ]);
 }
 
@@ -450,6 +468,7 @@ async function insertAudit(
     audit.contentSha256,
     audit.rowCount,
     audit.failureCode,
+    audit.resourceId ?? null,
   ]);
 }
 
@@ -912,6 +931,7 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
       dataset_id: string;
       content_sha256: string | null;
       row_count: number;
+      resource_id?: string | null;
       failure_code: KnowledgeIngestionAuditRecord["failureCode"];
       recorded_at: Date | string;
     }>(listKnowledgeAuditsSql, [scope.tenantId, scope.clinicId]);
@@ -928,6 +948,7 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
       contentSha256: row.content_sha256,
       rowCount: row.row_count,
       failureCode: row.failure_code,
+      resourceId: row.resource_id ?? null,
       recordedAt:
         typeof row.recorded_at === "string"
           ? row.recorded_at
@@ -1726,8 +1747,72 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
     audit?: KnowledgeIngestionAuditRecord;
   }): Promise<void> {
     await runKnowledgeWriteTransaction(this.sql, async (trx) => {
+      const releaseRows = await trx.query<ReleaseRow>(
+        getKnowledgeReleaseSql + " FOR UPDATE",
+        [input.tenantId, input.clinicId, input.releaseId],
+      );
+      const release = releaseRows.rows[0]
+        ? mapReleaseRow(releaseRows.rows[0])
+        : null;
+      if (
+        !release ||
+        release.status !== "STAGED" ||
+        release.reviewStatus !== "DRAFT"
+      )
+        throw new AppError(
+          409,
+          "KNOWLEDGE_RELEASE_NOT_STAGED",
+          "批次已非草稿，禁止追加/覆盖说明书。",
+        );
+      if (!canUseDrugInstructionSource(release))
+        throw new AppError(
+          409,
+          "KNOWLEDGE_SOURCE_PROVENANCE_INVALID",
+          "此批次缺少说明书许可原件与产品映射。",
+        );
+      const drugs = (
+        await trx.query<{
+          id: string;
+          nedl_code: string | null;
+          generic_name: string;
+          approval_number: string | null;
+          dosage_form: string | null;
+          strength: string | null;
+          manufacturer: string | null;
+        }>(listKnowledgeDrugsSql, [
+          input.tenantId,
+          input.clinicId,
+          input.releaseId,
+        ])
+      ).rows.map((row) => ({
+        id: row.id,
+        nedlCode: row.nedl_code,
+        genericName: row.generic_name,
+        approvalNumber: row.approval_number,
+        dosageForm: row.dosage_form,
+        strength: row.strength,
+        manufacturer: row.manufacturer,
+      }));
+      if (release.licenseKind !== "SYNTHETIC_TEST_ONLY" && !input.audit)
+        throw new AppError(
+          503,
+          "KNOWLEDGE_REVIEW_AUDIT_FAILED",
+          "许可说明书写入必须同事务审计。",
+        );
       for (const inst of input.instructions) {
-        await trx.query(insertKnowledgeDrugInstructionSql, [
+        if (
+          inst.releaseId !== input.releaseId ||
+          inst.tenantId !== input.tenantId ||
+          inst.clinicId !== input.clinicId ||
+          inst.reviewStatus !== "DRAFT" ||
+          !drugInstructionMatchesSource(inst, release, drugs)
+        )
+          throw new AppError(
+            409,
+            "KNOWLEDGE_INSTRUCTION_SOURCE_MISMATCH",
+            "说明书必须绑定同scope许可原件与明确产品。",
+          );
+        const inserted = await trx.query(insertKnowledgeDrugInstructionSql, [
           inst.id,
           inst.releaseId,
           inst.tenantId,
@@ -1749,7 +1834,16 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
           inst.versionLabel,
           inst.publishedDate ?? null,
           inst.reviewStatus,
+          inst.manufacturer ?? null,
+          inst.sourceFileSha256 ?? null,
+          inst.importedBy ?? input.audit?.actorId ?? null,
         ]);
+        if (!inserted.rows.length)
+          throw new AppError(
+            409,
+            "KNOWLEDGE_DRUG_INSTRUCTION_NOT_DRAFT",
+            "已审核说明书不可覆盖；须新建后继批次。",
+          );
       }
       if (input.audit) {
         await insertAudit(trx, input.audit);
@@ -1768,7 +1862,25 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
     );
     const row = result.rows[0];
     if (!row) return null;
-    return mapDrugInstructionRow(row);
+    const instruction = mapDrugInstructionRow(row);
+    const release = await this.getRelease({
+      ...scope,
+      releaseId: instruction.releaseId,
+    });
+    if (
+      !release ||
+      release.status !== "ACTIVE" ||
+      release.reviewStatus !== "APPROVED" ||
+      !hasValidKnowledgeReleaseSource(release, new Date(), true) ||
+      !hasIndependentDrugInstructionReview(instruction, release) ||
+      !drugInstructionMatchesSource(
+        instruction,
+        release,
+        await this.listDrugs({ ...scope, releaseId: instruction.releaseId }),
+      )
+    )
+      return null;
+    return instruction;
   }
 
   async listDrugInstructionsByRelease(scope: {
@@ -1792,6 +1904,64 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
     audit: KnowledgeIngestionAuditRecord;
   }): Promise<StructuredDrugInstruction> {
     return await runKnowledgeWriteTransaction(this.sql, async (trx) => {
+      const releases = await trx.query<ReleaseRow>(
+        getKnowledgeReleaseSql + " FOR UPDATE",
+        [input.tenantId, input.clinicId, input.releaseId],
+      );
+      const release = releases.rows[0] ? mapReleaseRow(releases.rows[0]) : null;
+      if (
+        !release ||
+        release.status !== "STAGED" ||
+        release.reviewStatus !== "DRAFT"
+      )
+        throw new AppError(
+          409,
+          "KNOWLEDGE_RELEASE_NOT_STAGED",
+          "只能审核草稿批次说明书。",
+        );
+      if (
+        input.reviewStatus === "APPROVED" &&
+        !canUseDrugInstructionSource(release)
+      )
+        throw new AppError(
+          409,
+          "KNOWLEDGE_SOURCE_PROVENANCE_INVALID",
+          "没有有效说明书许可原件。",
+        );
+      const scopedRepository = new PostgresKnowledgeReferenceCatalogRepository({
+        query: (text, values) => trx.query(text, values),
+        transaction: async (work) => work(trx),
+      });
+      const instructions =
+        await scopedRepository.listDrugInstructionsByRelease(input);
+      const instruction = instructions.find(
+        (item) => item.id === input.instructionId,
+      );
+      if (
+        input.reviewStatus === "APPROVED" &&
+        instruction &&
+        !drugInstructionMatchesSource(
+          instruction,
+          release,
+          await scopedRepository.listDrugs(input),
+        )
+      )
+        throw new AppError(
+          409,
+          "KNOWLEDGE_INSTRUCTION_SOURCE_MISMATCH",
+          "说明书原件与产品映射无效。",
+        );
+      if (
+        instruction &&
+        release.licenseKind !== "SYNTHETIC_TEST_ONLY" &&
+        (!instruction.importedBy ||
+          instruction.importedBy === input.audit.actorId)
+      )
+        throw new AppError(
+          403,
+          "KNOWLEDGE_REVIEW_ACCESS_FORBIDDEN",
+          "说明书导入者不得自审，旧行须新建后继。",
+        );
       const result = await trx.query<KnowledgeDrugInstructionDbRow>(
         updateDrugInstructionReviewSql,
         [
@@ -1800,6 +1970,8 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
           input.clinicId,
           input.releaseId,
           input.instructionId,
+          input.audit.actorId,
+          input.audit.recordedAt,
         ],
       );
       const row = result.rows[0];
@@ -1919,6 +2091,11 @@ export interface KnowledgeDrugInstructionDbRow {
   approval_number: string | null;
   dosage_form: string | null;
   strength: string | null;
+  manufacturer?: string | null;
+  source_file_sha256?: string | null;
+  imported_by?: string | null;
+  reviewed_by?: string | null;
+  reviewed_at?: string | Date | null;
   indications: unknown;
   contraindications: unknown;
   adult_dosage: unknown;
@@ -1952,6 +2129,11 @@ function mapDrugInstructionRow(
     approvalNumber: row.approval_number ?? null,
     dosageForm: row.dosage_form ?? null,
     strength: row.strength ?? null,
+    manufacturer: row.manufacturer ?? null,
+    sourceFileSha256: row.source_file_sha256 ?? null,
+    importedBy: row.imported_by ?? null,
+    reviewedBy: row.reviewed_by ?? null,
+    reviewedAt: iso(row.reviewed_at ?? null),
     indications: parseJsonIfNeeded<StructuredDrugInstruction["indications"]>(
       row.indications,
       [],

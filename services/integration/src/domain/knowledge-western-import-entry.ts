@@ -1,3 +1,5 @@
+import { hashCanonicalJson } from "./canonical-json-hash.js";
+import type { KnowledgeReleaseProvenance } from "./knowledge-provenance.js";
 import type { KnowledgeReferenceCatalogRepository } from "../ports/knowledge-reference-catalog-repository.js";
 import {
   KnowledgeContentHashConflictError,
@@ -51,6 +53,8 @@ export interface MergedWesternKnowledgePayload {
 }
 
 export interface WesternKnowledgeImportRequest {
+  /** Trusted source receipt supplied by the import adapter, never inferred from payload labels. */
+  officialSourceReceipt?: KnowledgeReleaseProvenance;
   tenantId: string;
   clinicId: string;
   actorId: string;
@@ -995,14 +999,40 @@ async function confirmWesternImportWrite(
       release &&
       release.status === "STAGED" &&
       release.reviewStatus === "DRAFT" &&
+      release.tenantId === request.tenantId &&
+      release.clinicId === request.clinicId &&
+      release.contentSha256 === staged.release.contentSha256 &&
+      release.sourceKind === staged.release.sourceKind &&
+      release.licenseKind === staged.release.licenseKind &&
+      hashCanonicalJson(release.sourceProvenance ?? null) ===
+        hashCanonicalJson(staged.release.sourceProvenance ?? null) &&
       drugs.length === staged.drugs.length &&
+      staged.drugs.every((expected) =>
+        drugs.some(
+          (actual) =>
+            actual.id === expected.id &&
+            actual.releaseId === expected.releaseId &&
+            actual.tenantId === expected.tenantId &&
+            actual.clinicId === expected.clinicId &&
+            actual.approvalNumber === expected.approvalNumber &&
+            actual.nedlCode === expected.nedlCode &&
+            actual.genericName === expected.genericName &&
+            actual.dosageForm === expected.dosageForm &&
+            actual.strength === expected.strength &&
+            actual.manufacturer === expected.manufacturer &&
+            actual.reviewStatus === "DRAFT",
+        ),
+      ) &&
       imported &&
+      imported.releaseId === request.releaseId &&
+      imported.actorId === request.actorId &&
+      imported.contentSha256 === staged.release.contentSha256 &&
       imported.eventType === "KNOWLEDGE_RELEASE_IMPORTED" &&
       imported.failureCode === null
     ) {
       return "confirmed";
     }
-    return "absent";
+    return !release && drugs.length === 0 && !imported ? "absent" : "unknown";
   } catch {
     return "unknown";
   }
@@ -1087,6 +1117,7 @@ async function persistWesternKnowledgeImport(
     versionLabel: string;
     sourceUrl?: string | null;
     sourceRevision?: string | null;
+    sourceProvenance?: KnowledgeReleaseProvenance | null;
   },
 ): Promise<StageWesternKnowledgeResult> {
   const baseCommand = {
@@ -1164,6 +1195,7 @@ async function persistWesternKnowledgeImport(
     }
     return staged;
   }
+  staged.release.sourceProvenance = defaults.sourceProvenance ?? null;
   return commitStagedWesternKnowledgeRelease(request, staged);
 }
 
@@ -1268,6 +1300,15 @@ export async function importWesternOfficialIdentity(
     versionLabel: provenance.versionLabel,
     sourceUrl: provenance.sourceUrl,
     sourceRevision: provenance.sourceRevision,
+    sourceProvenance:
+      request.officialSourceReceipt &&
+      request.officialSourceReceipt.purpose === "IDENTITY_ONLY" &&
+      request.officialSourceReceipt.sourceFileSha256 ===
+        request.payload.extractSha256 &&
+      request.officialSourceReceipt.sourceUrl === provenance.sourceUrl &&
+      request.officialSourceReceipt.versionLabel === provenance.versionLabel
+        ? request.officialSourceReceipt
+        : null,
   });
 }
 
@@ -1365,6 +1406,17 @@ export async function importWesternLicensedKnowledge(
     request,
     { ok: true, drugs },
     {
+      sourceProvenance: {
+        purpose: "STRUCTURED_DRUG_INSTRUCTION",
+        sourceFileSha256: request.licensedAllowlist.licensePack!.contentSha256,
+        sourceUrl: request.licensedAllowlist.licensePack!.sourceUrl,
+        versionLabel: request.licensedAllowlist.licensePack!.versionLabel,
+        licenseReference: westernKnowledgeLicensedGeneratedBy,
+        allowedUse: request.licensedAllowlist.licensePack!.allowedUse,
+        productLinks: request.licensedAllowlist.productLinks.map((row) => ({
+          ...row,
+        })),
+      },
       title: "诊所许可西药知识",
       publisher: "clinic-licensed",
       versionLabel: request.payload.versionLabel ?? "",

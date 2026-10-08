@@ -1,4 +1,8 @@
 import {
+  hasValidKnowledgeReleaseSource,
+  type KnowledgeReleaseProvenance,
+} from "./knowledge-provenance.js";
+import {
   defaultClinicKnowledgeProfile,
   domainDisplayLabel,
   resolveKnowledgeDomain,
@@ -25,6 +29,12 @@ export interface KnowledgeRetrievalChunk {
   documentVersion: string;
   originalSource: string;
   sourceKind: string;
+  licenseKind?: string;
+  sourceFileSha256?: string | null;
+  sourceUrl?: string | null;
+  sourcePurpose?: string | null;
+  reviewedBy?: string | null;
+  reviewedAt?: string | null;
   embedding: number[] | null;
   embeddingModel: string | null;
   isPatientRecord: false;
@@ -36,6 +46,12 @@ export interface KnowledgeEvidencePackItem {
   chunkId: string;
   knowledgeDomain: KnowledgeDomain;
   sourceType: string;
+  licenseKind?: string;
+  sourceFileSha256?: string | null;
+  sourceUrl?: string | null;
+  sourcePurpose?: string | null;
+  reviewedBy?: string | null;
+  reviewedAt?: string | null;
   title: string;
   version: string;
   displayLabel: string;
@@ -86,6 +102,11 @@ export interface PublishedKnowledgeIdentity {
   versionLabel: string;
   publisher: string;
   contentSha256: string;
+  licenseKind?: string;
+  sourceProvenance?: KnowledgeReleaseProvenance | null;
+  importedBy?: string;
+  reviewedBy?: string | null;
+  reviewedAt?: string | null;
   identity: KnowledgeReviewIdentityRow;
 }
 
@@ -136,6 +157,8 @@ export function mapPublishedIdentityToChunk(
   embedding: number[] | null = null,
   embeddingModel: string | null = null,
 ): KnowledgeRetrievalChunk {
+  const verified = hasValidKnowledgeReleaseSource(published, new Date(), true);
+  const sourceKind = verified ? published.sourceKind : "UNVERIFIED";
   const evidenceId = publishedEvidenceId({
     releaseId: published.releaseId,
     identityKind: published.identity.kind,
@@ -150,7 +173,7 @@ export function mapPublishedIdentityToChunk(
     releaseId: published.releaseId,
     knowledgeDomain: resolveKnowledgeDomain({
       identityKind: published.identity.kind,
-      sourceKind: published.sourceKind,
+      sourceKind,
     }),
     identityKind: published.identity.kind,
     code: published.identity.code,
@@ -159,7 +182,13 @@ export function mapPublishedIdentityToChunk(
     contentSha256: published.contentSha256,
     documentVersion: published.versionLabel,
     originalSource: published.publisher || published.title,
-    sourceKind: published.sourceKind,
+    sourceKind,
+    licenseKind: published.licenseKind ?? "UNVERIFIED",
+    sourceFileSha256: published.sourceProvenance?.sourceFileSha256 ?? null,
+    sourceUrl: published.sourceProvenance?.sourceUrl ?? null,
+    sourcePurpose: published.sourceProvenance?.purpose ?? null,
+    reviewedBy: published.reviewedBy ?? null,
+    reviewedAt: published.reviewedAt ?? null,
     embedding,
     embeddingModel,
     isPatientRecord: false,
@@ -237,13 +266,18 @@ function toEvidenceItem(
     chunkId: chunk.chunkId,
     knowledgeDomain: chunk.knowledgeDomain,
     sourceType: chunk.sourceKind,
+    licenseKind: chunk.licenseKind ?? "UNVERIFIED",
+    sourceFileSha256: chunk.sourceFileSha256 ?? null,
+    sourceUrl: chunk.sourceUrl ?? null,
+    sourcePurpose: chunk.sourcePurpose ?? null,
+    reviewedBy: chunk.reviewedBy ?? null,
+    reviewedAt: chunk.reviewedAt ?? null,
     title: chunk.displayName,
     version: chunk.documentVersion,
-    displayLabel: domainDisplayLabel(
-      chunk.knowledgeDomain,
-      profile,
-      chunk.sourceKind,
-    ),
+    displayLabel:
+      chunk.sourceKind === "OFFICIAL" && chunk.sourcePurpose === "IDENTITY_ONLY"
+        ? "官方药品身份（非说明书）"
+        : domainDisplayLabel(chunk.knowledgeDomain, profile, chunk.sourceKind),
     snippet: chunk.snippet,
     code: chunk.code,
     identityKind: chunk.identityKind,
