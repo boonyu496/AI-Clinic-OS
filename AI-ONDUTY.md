@@ -1,17 +1,14 @@
 # AI 在岗状态（唯一在岗锁）
 
 - 状态：FREE
-- 在岗主体：antigravity@host（已离岗）
-- 上岗时间：2026-10-07 10:00 +08:00
-- 离岗时间：2026-10-07 10:15 +08:00
-- 最后活动时间：2026-10-07 10:15 +08:00
-- 当前主线任务：复核通过、所有者授权签收（AP-DRUG-IMPORT-20261007）与现场上线冻结
-- 关联工单：用户2026-10-06/07药品导入要求；R3–R8切片现场上线
-- 当前工作基线：b1fe6c309534a98288cb434ef8e9d2a712b888f3
-- 候选分支：codex/clinic-remediation-review-repair-20261006
-- 起始 SHA：b1fe6c309534a98288cb434ef8e9d2a712b888f3
-- 允许修改路径：离岗；下一位须按协议重新上岗
-- 结果指针：tag: freeze/drug-import-go-live-20261007；docs/governance/DRUG-IMPORT-OWNER-ACCEPTANCE-AND-GO-LIVE-2026-10-07.md
-- 完成检查：Integration 51/51，Doctor Web 13/13，前后端 typecheck/build/定向 eslint 均通过，治理全绿
-- 剩余风险：基线已冻结，未经所有者授权禁止修改；真实环境需 ERPNext custom_ai_clinic_* 字段
-- 下一步明确动作：已打标签冻结发布，交付现场上线试用；后续任务按协议重新上岗
+- 在岗主体：codex@host
+- 上岗时间：2026-10-08T11:58:15.910+08:00
+- 最后活动时间：2026-10-08T11:58:15.910+08:00
+- 离岗时间：2026-10-08T11:58:15.910+08:00
+- 当前主线任务：ACI-0315已签收AP-031501；ACI-0316 W02/B0本地候选待其他AI复核
+- 关联工单：ACI-0316（W02）、ACI-0315（W01 ACCEPTED）
+- 起始 SHA：724535d4d97611a9b987d387ce97cf0ab66cbbef
+- 允许修改路径：以ACI-0316工单为准；本候选不修改业务路径
+- 结果指针：.agents/work-items/handoffs/ACI-0316.md、evidence/ACI-0316-local-verification.md；exact提交后外部pin
+- 剩余风险：真实Docker/远端CI/生产未测；发布义务OPEN；W00业务结单仍拒绝
+- 下一步明确动作：不同AI fresh detached候选独立复核；补实际Docker/Linux验证；无合入/push/deploy

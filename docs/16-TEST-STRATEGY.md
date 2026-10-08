@@ -142,3 +142,7 @@ ACI-0139 本机合成联调（`infra/docker/compose.integration-lab.yml`，环�
 专用 PG+原生ERP 8项通过：含155改120的同单修订、PUT成功后GET故障按原单恢复144、重复提交同单同SLE且首次入库时间不变、已提交编辑拒绝、原并发/范围/审计故障测试。原生ERP5项（含唯一真实供应商样本）通过。首轮并行实验室访问出现读取不可用及重试刷新时间失败，保留原日志；修复时间后按资源受限专用站点串行执行12项通过，并单跑样本5项通过。没有弱化断言。
 
 Doctor Web59文件306项通过，Integration定向4文件51项通过；多图片编排3项为mock OCR单测，仅证明顺序、失败不漏页及输入限额。真实浏览器两页PDF在阻断外部网络下渲染/OCR、逐页查看，解析只得到两条药品，无表头伪条目；OCR药名字/单位有错误，必须核对，不宣称识别准确。专用真实组件/API/PG/ERP浏览器原单纠错另见实施报告；非生产IAM、非真实诊所现场验收。
+
+## ACI-0316 W02 发布门禁后继入口
+
+W02/B0新增受控入口 node infra/operations/release/release-production.mjs，合同见 infra/operations/release/README.md 与 docs/governance/ACI-0316-IMMUTABLE-RELEASE-GATE.md。使用 build/deploy/verify 分离阶段；正式发布必须绑定 exact 清洁候选、接受包含、签名批准、备份/停写/回滚与运行字节。旧镜像说明不能代替本入口。当前仅实施候选，未真实 Docker/远端 CI/生产验证，GO_LIVE_WITHHELD 不解除。

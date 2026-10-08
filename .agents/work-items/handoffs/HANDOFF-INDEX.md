@@ -9,7 +9,9 @@
 
 ## 当前未关闭 WorkItem
 
-| ACI-0315 | AWAITING_VALIDATION | W01逐文件软件汇聚/兼容后继自测完成；真实提出器/安全/采音/药品UI与桌面标准大字预览；1785+338+50 PASS，40原环境SKIP；待exact独立复核/签收，不合入/push/deploy。 |
+| ACI-0316 | AWAITING_VALIDATION | W02 B0本地发布门禁候选；70+38 PASS；实际Docker/远端/生产未验证，待独立复核。 |
+
+| ACI-0315 | ACCEPTED | W01逐文件软件汇聚/兼容后继自测完成；真实提出器/安全/采音/药品UI与桌面标准大字预览；1785+338+50 PASS，40原环境SKIP；待exact独立复核/签收，不合入/push/deploy。 |
 
 | ACI-0314 | AWAITING_VALIDATION | R2 exact候选37b860b359e9b38fd2b36c30c641aff40ba9fbab，Parent35428b94278d3ad40f4ddd38a4dfc4691f713ee5；原VR-031401 CONDITIONAL_PASS保留；33路径闭包/detached25测试PASS，待反重力最终独立复验、真实签收与正式CI；无共享合入/push/deploy。 |
 

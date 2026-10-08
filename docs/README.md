@@ -47,9 +47,9 @@
 | [governance/PROJECT-COMPLETION-AND-GO-LIVE-REPORT-PROMPT.md](./governance/PROJECT-COMPLETION-AND-GO-LIVE-REPORT-PROMPT.md) | DRAFT      | 面向 AI 的项目真实完成度与生产上线评估提示词；不是项目状态报告或上线批准                                                                                  |
 | [生产上线汇总评估（2026-09-19）](./governance/PROJECT-COMPLETION-AND-GO-LIVE-CONSOLIDATED-ASSESSMENT-2026-09-19.md)        | ASSESSMENT | 三份独立报告与当前仓库实测的汇总；`GO_LIVE_WITHHELD`；不是上线批准                                                                                        |
 | [生产上线助手 Agent](./governance/PRODUCTION-GO-LIVE-ASSISTANT-AGENT.md)                                                   | DRAFT      | 跨 AI 通用的上线导航提示词；每次按当前证据选择最早未关闭门禁，不代替人类签字或生产授权                                                                    |
-| [全系统缺口修复与受控上线执行计划（2026-10-05）](./governance/CLINIC-REMEDIATION-EXECUTION-PLAN-2026-10-05.md)              | DRAFT      | 所有者要求的修复顺序、六个药品录入入口、货位、跨系统验收与旧版清理边界；不是实施、部署或解除上线门禁证明                                                    |
-| [R0 全系统范围与公网运行态证据归一（2026-10-06）](./governance/CLINIC-R0-EVIDENCE-RECONCILIATION-2026-10-06.md)             | ASSESSMENT | 48 项逐行账本差异、六个录入入口、线上静态包与主机只读核验；实施者候选，待独立复核，不是生产验收                                                         |
-| [药品导入候选复核与失败关闭返修（2026-10-06）](./governance/DRUG-IMPORT-REVIEW-2026-10-06.md) | ASSESSMENT | 模拟 ERP 写入与自动映射阻断、15/14 本地复现范围、本地返修和待独立复核；不是生产验收 |
+| [全系统缺口修复与受控上线执行计划（2026-10-05）](./governance/CLINIC-REMEDIATION-EXECUTION-PLAN-2026-10-05.md)             | DRAFT      | 所有者要求的修复顺序、六个药品录入入口、货位、跨系统验收与旧版清理边界；不是实施、部署或解除上线门禁证明                                                  |
+| [R0 全系统范围与公网运行态证据归一（2026-10-06）](./governance/CLINIC-R0-EVIDENCE-RECONCILIATION-2026-10-06.md)            | ASSESSMENT | 48 项逐行账本差异、六个录入入口、线上静态包与主机只读核验；实施者候选，待独立复核，不是生产验收                                                           |
+| [药品导入候选复核与失败关闭返修（2026-10-06）](./governance/DRUG-IMPORT-REVIEW-2026-10-06.md)                              | ASSESSMENT | 模拟 ERP 写入与自动映射阻断、15/14 本地复现范围、本地返修和待独立复核；不是生产验收                                                                       |
 | [governance/HUMAN-DECISION-PACK-D01-D02-D04.md](./governance/HUMAN-DECISION-PACK-D01-D02-D04.md)                           | DRAFT      | D-01～D-07 唯一入口；禁止再拆分文件；不是上线                                                                                                             |
 | [governance/D02-PRODUCTION-DESIGN-DRAFT.md](./governance/D02-PRODUCTION-DESIGN-DRAFT.md)                                   | DRAFT      | D-02 运维模型已冻结；部署与 DNS 仍锁闭                                                                                                                    |
 | [ADR-INDEX.md](./adr/ADR-INDEX.md)                                                                                         | PROPOSED   | Stage 02 决策治理索引                                                                                                                                     |
@@ -84,8 +84,8 @@ Doctor Workspace、TCM、Pharmacy、Patient MiniApp 的详细产品规格会在�
 
 ## 药品导入返修实施与签收上线
 
-| 文档 | 状态 | 说明 |
-| --- | --- | --- |
-| [基层诊所药品导入返修](governance/DRUG-IMPORT-IMPLEMENTATION-2026-10-07.md) | ACCEPTED | 原生 ERP/独立 PostgreSQL、受控浏览器证据与输入限制；实施者候选已通过复核 |
-| [独立技术复核报告](governance/DRUG-IMPORT-VALIDATION-REPORT-2026-10-07.md) | PASS | 由 `antigravity@host` 独立复核通过，定向测试、全量检查与负例全绿 |
+| 文档                                                                                              | 状态        | 说明                                                                      |
+| ------------------------------------------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------- |
+| [基层诊所药品导入返修](governance/DRUG-IMPORT-IMPLEMENTATION-2026-10-07.md)                       | ACCEPTED    | 原生 ERP/独立 PostgreSQL、受控浏览器证据与输入限制；实施者候选已通过复核  |
+| [独立技术复核报告](governance/DRUG-IMPORT-VALIDATION-REPORT-2026-10-07.md)                        | PASS        | 由 `antigravity@host` 独立复核通过，定向测试、全量检查与负例全绿          |
 | [所有者签收与现场上线冻结记录](governance/DRUG-IMPORT-OWNER-ACCEPTANCE-AND-GO-LIVE-2026-10-07.md) | AP-APPROVED | 所有者明确授权签收与现场上线（AP-DRUG-IMPORT-20261007），基线已冻结防误改 |

@@ -1,0 +1,134 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0316",
+  "correlation_id": "0316a001-2026-4316-a316-000000000002",
+  "causation_id": "0316a001-2026-4316-a316-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0315-owner-acceptance-and-W02-request.md",
+        "integrity_sha256": "16a649aac65565e7156c123fd7de95c55a9532274c1513154279b47338e73dd3",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "直接签收W01与W02 B0实施授权，非发布授权"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-15T16:00:00Z",
+      "scope_hash": "ef0606400bedf7ca6fba2cfd414e37c0bc1b57ae6bc2d0e7765030cfb79141de"
+    }
+  },
+  "message_id": "0316a001-2026-4316-a316-000000000001",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0315-owner-acceptance-and-W02-request.md",
+      "integrity_sha256": "16a649aac65565e7156c123fd7de95c55a9532274c1513154279b47338e73dd3",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "直接签收W01与W02 B0实施授权，非发布授权"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0316-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0316-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W02/REL-01 REL-02/B0：不可变manifest、exact干净构建、接受项包含、实际发布拦截、运行字节回读和失败回退的单一发布状态机；本批不部署业务。",
+  "non_goals": [
+    "不改变W01已接受业务字节、不改迁移或临床安全规则",
+    "不push、merge、SSH、部署或操作真实患者/经营/权限/知识发布",
+    "不自验收高风险候选、不生成虚构生产回执或所有者批准"
+  ],
+  "allowed_paths": [
+    ".agents/scripts/release-gate.mjs",
+    ".agents/scripts/release-gate.test.mjs",
+    ".agents/scripts/check-release-gate.mjs",
+    ".agents/schemas/release-manifest.schema.json",
+    "infra/operations/release/release-production.mjs",
+    "infra/operations/release/README.md",
+    "infra/docker/production/release-production-images.md",
+    ".github/workflows/agent-governance.yml",
+    "package.json",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/ACI-0316-IMMUTABLE-RELEASE-GATE.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".agents/work-items/ACI-0316.json",
+    ".agents/work-items/task-requests/ACI-0316.json",
+    ".agents/work-items/agent-outputs/ACI-0316.json",
+    ".agents/work-items/evidence/ACI-0316-*",
+    ".agents/work-items/handoffs/ACI-0316.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md",
+    "infra/docker/production/Dockerfile.web-artifact",
+    ".github/workflows/immutable-release.yml",
+    ".agents/work-items/evidence/ACI-0314-accepted-freeze.json"
+  ],
+  "forbidden_actions": [
+    "禁止把附加报告建议当人类执行授权",
+    "禁止覆盖共享脏改动或自行最终验收高风险累积候选",
+    "禁止用关安全/清未知锁/假数据/假审批制造闭环",
+    "禁止将本地测试/只读UI/模板计划称全系统生产通过"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0315-owner-acceptance-and-W02-request.md",
+      "integrity_sha256": "16a649aac65565e7156c123fd7de95c55a9532274c1513154279b47338e73dd3",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "直接签收W01与W02 B0实施授权，非发布授权"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0315-accepted-freeze.json",
+      "integrity_sha256": "f911365537b997768ca7bb4991b1c3b46a76d8b3bd966d67e730c9180d27ea39",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA",
+      "note": "W01实际接受版本冻结"
+    }
+  ],
+  "expected_outputs": [
+    "发布门禁源码与真实入口接线",
+    "负例回执及exact候选/交接"
+  ],
+  "acceptance_criteria": [
+    "实际build/deploy入口拒绝脏树、漏已接受项、无批准后继、错误marker/目标/配置、旧release覆盖",
+    "构建manifest绑定source/tree/lock、web及运行字节、实际镜像、迁移、配置与知识/规则版本；原件保护",
+    "实际读运行文件而非仅比较image ID；缺生产复验/备份/迁移回执不允许发布闭环",
+    "负例实际CLI失败；本地回执不冒称远端CI/真实Docker/生产通过；exact Candidate/Parent交非实施者"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "a5baf54f7dbe8ebe8a0ebc843dd579fa6a04fbea9270626950476f5891debd16"
+}

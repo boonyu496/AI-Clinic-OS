@@ -1,0 +1,77 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0316",
+  "title": "REL-01 REL-02 W02不可变发布与正式站回执门禁",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "W02/REL-01 REL-02/B0：不可变manifest、exact干净构建、接受项包含、实际发布拦截、运行字节回读和失败回退的单一发布状态机；本批不部署业务。",
+  "non_goals": [
+    "不改变W01已接受业务字节、不改迁移或临床安全规则",
+    "不push、merge、SSH、部署或操作真实患者/经营/权限/知识发布",
+    "不自验收高风险候选、不生成虚构生产回执或所有者批准"
+  ],
+  "allowed_paths": [
+    ".agents/scripts/release-gate.mjs",
+    ".agents/scripts/release-gate.test.mjs",
+    ".agents/scripts/check-release-gate.mjs",
+    ".agents/schemas/release-manifest.schema.json",
+    "infra/operations/release/release-production.mjs",
+    "infra/operations/release/README.md",
+    "infra/docker/production/release-production-images.md",
+    ".github/workflows/agent-governance.yml",
+    "package.json",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/ACI-0316-IMMUTABLE-RELEASE-GATE.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".agents/work-items/ACI-0316.json",
+    ".agents/work-items/task-requests/ACI-0316.json",
+    ".agents/work-items/agent-outputs/ACI-0316.json",
+    ".agents/work-items/evidence/ACI-0316-*",
+    ".agents/work-items/handoffs/ACI-0316.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md",
+    "infra/docker/production/Dockerfile.web-artifact",
+    ".github/workflows/immutable-release.yml",
+    ".agents/work-items/evidence/ACI-0314-accepted-freeze.json"
+  ],
+  "forbidden_actions": [
+    "不改变W01已接受业务字节、不改迁移或临床安全规则",
+    "不push、merge、SSH、部署或操作真实患者/经营/权限/知识发布",
+    "不自验收高风险候选、不生成虚构生产回执或所有者批准"
+  ],
+  "acceptance_criteria": [
+    "实际build/deploy入口拒绝脏树、漏已接受项、无批准后继、错误marker/目标/配置、旧release覆盖",
+    "构建manifest绑定source/tree/lock、web及运行字节、实际镜像、迁移、配置与知识/规则版本；原件保护",
+    "实际读运行文件而非仅比较image ID；缺生产复验/备份/迁移回执不允许发布闭环",
+    "负例实际CLI失败；本地回执不冒称远端CI/真实Docker/生产通过；exact Candidate/Parent交非实施者"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0315-owner-acceptance-and-W02-request.md",
+    "integrity_sha256": "16a649aac65565e7156c123fd7de95c55a9532274c1513154279b47338e73dd3"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0316.json",
+    "integrity_sha256": "62b5de9b730ad3ec603196cbf313b29cc490b7a7a51264c514322ae81080891a"
+  },
+  "integrity_sha256": "e49c5e2ca2155063dec63c262e853051ae21513eff18ac005ec9637e3fff1a1c",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0316.json",
+    "integrity_sha256": "d1a8ae7a19f77fea2b8d0321d0e59464e355d9c6397b8b2bac660131e0b4d880"
+  }
+}

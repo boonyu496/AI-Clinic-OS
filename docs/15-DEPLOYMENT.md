@@ -335,3 +335,7 @@ corepack pnpm test:go-live-decision
 ## P1 现场与生产准入矩阵（ACI-0246）
 
 31 计划 P1 / Phase 6 的 fail-closed 台账见 `.agents/work-items/evidence/ACI-0246-p1-enablement-matrix.md`。对照交付计划 T-01～T-10 与第 13.1/13.2 节。总状态 `SOFTWARE_SLICE_TESTED / PRODUCTION_ENABLEMENT_WITHHELD`。这不是试点已签字、不是上线、不是 `PRODUCTION-READY`。
+
+## ACI-0316 W02 发布门禁后继入口
+
+W02/B0新增受控入口 node infra/operations/release/release-production.mjs，合同见 infra/operations/release/README.md 与 docs/governance/ACI-0316-IMMUTABLE-RELEASE-GATE.md。使用 build/deploy/verify 分离阶段；正式发布必须绑定 exact 清洁候选、接受包含、签名批准、备份/停写/回滚与运行字节。旧镜像说明不能代替本入口。当前仅实施候选，未真实 Docker/远端 CI/生产验证，GO_LIVE_WITHHELD 不解除。

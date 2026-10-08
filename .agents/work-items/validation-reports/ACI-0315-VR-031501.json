@@ -1,0 +1,161 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-031501",
+  "work_item_id": "ACI-0315",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INTEGRATION",
+  "commit_or_tree_ref": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+  "commands": [
+    "git worktree add --detach C:/Temp/clinic-aci0315-w01-review 724535d4d97611a9b987d387ce97cf0ab66cbbef",
+    "git -C C:/Temp/clinic-aci0315-w01-review rev-parse HEAD",
+    "git -C C:/Temp/clinic-aci0315-w01-review log -1 --pretty=format:%P",
+    "git -C C:/Temp/clinic-aci0315-w01-review diff --check HEAD~1..HEAD",
+    "corepack pnpm install --offline --frozen-lockfile",
+    "pnpm --filter @ai-clinic/prescription-safety test",
+    "npx vitest run src/testing/accepted-integration-inclusion.test.ts src/domain/prescription-print.test.ts src/domain/clinical-safety-regression.suite.test.ts src/application/clinical-scribe-binding-safety.test.ts",
+    "npx vitest run src/workspace/prescription-print-window.test.ts src/AppPrescriptionPanel.test.tsx",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 37b860b359e9b38fd2b36c30c641aff40ba9fbab",
+    "pnpm --filter @ai-clinic/integration test",
+    "pnpm --filter @ai-clinic/doctor-web run typecheck && pnpm --filter @ai-clinic/integration run typecheck && pnpm --filter @ai-clinic/prescription-safety run typecheck",
+    "pnpm --filter @ai-clinic/doctor-web run build",
+    "python Draft202012 schema validator on core JSON files",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs",
+    "pnpm eslint .agents/scripts/ && pnpm prettier --check .agents/scripts/ packages/prescription-safety/"
+  ],
+  "results": [
+    {
+      "command": "fresh detached checkout & exact candidate verification (724535d & parent 37b860b)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0315-VR-031501.md",
+        "integrity_sha256": "d90364a5002a08cd7c55b7619422e725f8c6c8e5f1cc9a94d205fa22a9293d38"
+      }
+    },
+    {
+      "command": "88 files diff & blob sha1 / raw sha256 100% matched",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0315-VR-031501.md",
+        "integrity_sha256": "d90364a5002a08cd7c55b7619422e725f8c6c8e5f1cc9a94d205fa22a9293d38"
+      }
+    },
+    {
+      "command": "Inclusion map 7 slice sources & 72 target paths raw sha256 100% matched",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0315-VR-031501.md",
+        "integrity_sha256": "d90364a5002a08cd7c55b7619422e725f8c6c8e5f1cc9a94d205fa22a9293d38"
+      }
+    },
+    {
+      "command": "prescription-safety zero-bypass and three-category tests (50/50 PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0315-VR-031501.md",
+        "integrity_sha256": "d90364a5002a08cd7c55b7619422e725f8c6c8e5f1cc9a94d205fa22a9293d38"
+      }
+    },
+    {
+      "command": "accepted-integration-inclusion and print window tests (58+37 PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0315-VR-031501.md",
+        "integrity_sha256": "d90364a5002a08cd7c55b7619422e725f8c6c8e5f1cc9a94d205fa22a9293d38"
+      }
+    },
+    {
+      "command": "request-fulfillment.test.mjs (25 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0315-VR-031501.md",
+        "integrity_sha256": "d90364a5002a08cd7c55b7619422e725f8c6c8e5f1cc9a94d205fa22a9293d38"
+      }
+    },
+    {
+      "command": "check-request-fulfillment with --base 37b860b (88 changed paths PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0315-VR-031501.md",
+        "integrity_sha256": "d90364a5002a08cd7c55b7619422e725f8c6c8e5f1cc9a94d205fa22a9293d38"
+      }
+    },
+    {
+      "command": "Integration full test suite (1785 passed, 40 original env skipped)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0315-VR-031501.md",
+        "integrity_sha256": "d90364a5002a08cd7c55b7619422e725f8c6c8e5f1cc9a94d205fa22a9293d38"
+      }
+    },
+    {
+      "command": "Tri-package TypeScript typecheck and doctor-web production build PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0315-VR-031501.md",
+        "integrity_sha256": "d90364a5002a08cd7c55b7619422e725f8c6c8e5f1cc9a94d205fa22a9293d38"
+      }
+    },
+    {
+      "command": "Python jsonschema Draft202012 validator (4/4 PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0315-VR-031501.md",
+        "integrity_sha256": "d90364a5002a08cd7c55b7619422e725f8c6c8e5f1cc9a94d205fa22a9293d38"
+      }
+    },
+    {
+      "command": "Governance four-checks (work-items, governance, handoffs=185, sensitive-logs PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0315-VR-031501.md",
+        "integrity_sha256": "d90364a5002a08cd7c55b7619422e725f8c6c8e5f1cc9a94d205fa22a9293d38"
+      }
+    },
+    {
+      "command": "ESLint, Prettier and git diff --check HEAD~1..HEAD PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0315-VR-031501.md",
+        "integrity_sha256": "d90364a5002a08cd7c55b7619422e725f8c6c8e5f1cc9a94d205fa22a9293d38"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate SHA 724535d4d97611a9b987d387ce97cf0ab66cbbef and Parent 37b860b359e9b38fd2b36c30c641aff40ba9fbab verified in fresh detached worktree",
+    "88 files blob sha1 and raw sha256 100% verified",
+    "7 slice sources (0287, 0288, 0289, 0290, 0304, 0310, 0311) verified against inclusion map",
+    "Desktop print successor evaluated per owner ruling with opener detachment, epoch check, and double font scales",
+    "Zero-Bypass safety engine architecture preserved with zero downgrade",
+    "Deterministic dosage unit conversion verified without hardcoded quantity fallbacks",
+    "Safe knowledge migration 0076 additive and expense migration 0064 intact",
+    "Integration test suite 1785 passed, safety suite 50 passed, inclusion suite 58 passed, frontend pad/print suite 37 passed",
+    "Tri-package TypeScript zero errors and frontend production build verified",
+    "Draft202012 schema validator 4/4 PASS",
+    "Governance four-checks PASS with handoff continuity at 185 tasks"
+  ],
+  "unverified_items": [
+    "未 push 至 GitHub 远程仓库，远端 GitHub Actions 工作流运行回执与分支保护尚未验证",
+    "W02（不可变发布门禁与生产回读验证）尚未实施，不得宣称生产就绪或结案医护业务需求",
+    "不代项目所有者进行最终验收（等待 project_owner@ai-clinic-os 审查签收）"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0315-VR-031501.md",
+      "integrity_sha256": "d90364a5002a08cd7c55b7619422e725f8c6c8e5f1cc9a94d205fa22a9293d38"
+    }
+  ],
+  "integrity_sha256": "a2439e9c16dbd137ba618f2d976742dd248d12c420cf844bab58b972960e91d1"
+}

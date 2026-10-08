@@ -19647,3 +19647,15 @@ ode output/playwright/verify-adaptive-excel-intake.cjs：退出码 0，全 9 步
 - 阻塞或剩余风险：真实现场需确保 ERPNext 具备 `custom_ai_clinic_*` 元数据字段；离线 OCR 对手写及模糊单据仍需医护人员人工核验把关（保留人工门禁）；基线已冻结，后续非授权禁止改动。
 - 下一步明确动作：在岗锁释放为 FREE；代码库已打标签冻结；交付现场上线试用。
 - 建议使用的技能：clinic-production-qa、diagnosing-bugs。
+
+
+## 2026-10-08T11:58:15.910+08:00｜codex@host｜ACI-0315签收与ACI-0316 W02本地门禁候选
+
+- 状态：W01 OWNER_ACCEPTED/AP-031501；W02 LOCAL_TESTED/AWAITING_VALIDATION，非独立验收或生产就绪。
+- 目标：按直接用户指令签收724535d4d97611a9b987d387ce97cf0ab66cbbef并领取最终方案V1的W02/REL-01 REL-02/B0。
+- 完成：核VR-031501自hash、88路径原bytes/Parent/tree，记录实际所有者签收并固定freeze/aci-0315-w01-20261008；原Candidate/VR/AP不改。W02新build/deploy/verify入口、859业务路径/9项包含、严格manifest、签名批准/备份/配置知识规则/生产证据、实际运行与正式站字节/迁移回读及审计/超时/回退门禁。原W00脚本/schema/package/workflow保持byte，新增独立CI job。
+- 变更：隔离分支codex/aci-0316-immutable-release；Parent724535d4d97611a9b987d387ce97cf0ab66cbbef；exact候选提交后见evidence/ACI-0316-candidate.json。工单/消息/冻结/回执/发布入口/docs15/16/index/根交接；不修改apps/packages/services/锁文件/迁移。共享业务与index未写入，无合入/push/deploy。
+- 检查：70 Node合同（45W02+25原W00）及38固定安全/包含PASS/0SKIP；source-only9项与859路径、治理四检、严格Schema5/5+manifest及合成实例、切片ESLint/Prettier/diff通过；实际日志和修复记录见local-verification.md。提交后detached/base复验另追加。
+- 数据/权限/审计/安全：事实源与临床会签/患者/经营无变化；配置只绑定hash，日志不回显凭据，签名模拟只作合同测试。无生产写入/迁移或provider动作。
+- 剩余：Docker daemon实际不存在，真实镜像/Compose/运行回退未测；远端CI/分支保护、公钥托管/备份停写/临床和真实版本/正式站回读待。W00总账v1仍拒绝业务结单，OPEN/GO_LIVE_WITHHELD保持。
+- 下一步：不同AI按exact候选独立复核，Docker/Linux边界在授权可用环境补测；实际签收后另行具体发布批准。建议技能karpathy-guidelines；不由实施者自验收。

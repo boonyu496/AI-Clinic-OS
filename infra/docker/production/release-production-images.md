@@ -11,3 +11,7 @@ clinic-os/production-erpnext-marley@sha256:<64 hex>
 ```
 
 镜像不入库。digest 可以记交接，不得把构建日志里的密钥贴进 git。本流水线不是 `PRODUCTION-READY`。
+
+## ACI-0316 W02 发布门禁后继入口
+
+W02/B0新增受控入口 node infra/operations/release/release-production.mjs，合同见 infra/operations/release/README.md 与 docs/governance/ACI-0316-IMMUTABLE-RELEASE-GATE.md。使用 build/deploy/verify 分离阶段；正式发布必须绑定 exact 清洁候选、接受包含、签名批准、备份/停写/回滚与运行字节。旧镜像说明不能代替本入口。当前仅实施候选，未真实 Docker/远端 CI/生产验证，GO_LIVE_WITHHELD 不解除。

@@ -1,0 +1,361 @@
+TAP version 13
+# Subtest: accepted complete behavior and exact source facts
+ok 1 - accepted complete behavior and exact source facts
+  ---
+  duration_ms: 0.8298
+  ...
+# Subtest: signed synthetic release approval plus exact source AP is accepted
+ok 2 - signed synthetic release approval plus exact source AP is accepted
+  ---
+  duration_ms: 4.8007
+  ...
+# Subtest: runtime readback alone stays DEPLOYED_UNVERIFIED
+ok 3 - runtime readback alone stays DEPLOYED_UNVERIFIED
+  ---
+  duration_ms: 0.4726
+  ...
+# Subtest: independent synthetic signed full evidence can close only the matching manifest
+ok 4 - independent synthetic signed full evidence can close only the matching manifest
+  ---
+  duration_ms: 0.8046
+  ...
+# Subtest: wrong public target
+ok 5 - wrong public target
+  ---
+  duration_ms: 0.6122
+  ...
+# Subtest: missing accepted print item
+ok 6 - missing accepted print item
+  ---
+  duration_ms: 0.3512
+  ...
+# Subtest: unbound marker
+ok 7 - unbound marker
+  ---
+  duration_ms: 0.7171
+  ...
+# Subtest: empty migration list
+ok 8 - empty migration list
+  ---
+  duration_ms: 0.3866
+  ...
+# Subtest: mutable image reference
+ok 9 - mutable image reference
+  ---
+  duration_ms: 0.4328
+  ...
+# Subtest: missing dependency checksum
+ok 10 - missing dependency checksum
+  ---
+  duration_ms: 0.4356
+  ...
+# Subtest: unknown secret-bearing config field
+ok 11 - unknown secret-bearing config field
+  ---
+  duration_ms: 0.2373
+  ...
+# Subtest: missing rule approval version
+ok 12 - missing rule approval version
+  ---
+  duration_ms: 0.2572
+  ...
+# Subtest: unscoped tenant
+ok 13 - unscoped tenant
+  ---
+  duration_ms: 0.2716
+  ...
+# Subtest: path traversal
+ok 14 - path traversal
+  ---
+  duration_ms: 0.2969
+  ...
+# Subtest: same-name manifest edited one byte fails hash
+ok 15 - same-name manifest edited one byte fails hash
+  ---
+  duration_ms: 0.2078
+  ...
+# Subtest: old source-revision with new package
+ok 16 - old source-revision with new package
+  ---
+  duration_ms: 0.2183
+  ...
+# Subtest: wrong image
+ok 17 - wrong image
+  ---
+  duration_ms: 0.1617
+  ...
+# Subtest: dist writable-layer hot patch
+ok 18 - dist writable-layer hot patch
+  ---
+  duration_ms: 0.1732
+  ...
+# Subtest: static bundle hot patch
+ok 19 - static bundle hot patch
+  ---
+  duration_ms: 0.1604
+  ...
+# Subtest: unexpected extra JS
+ok 20 - unexpected extra JS
+  ---
+  duration_ms: 0.1928
+  ...
+# Subtest: missing applied migration
+ok 21 - missing applied migration
+  ---
+  duration_ms: 0.201
+  ...
+# Subtest: unauthorized configuration version
+ok 22 - unauthorized configuration version
+  ---
+  duration_ms: 0.5621
+  ...
+# Subtest: writable root
+ok 23 - writable root
+  ---
+  duration_ms: 0.1787
+  ...
+# Subtest: dist overlay mount
+ok 24 - dist overlay mount
+  ---
+  duration_ms: 0.1555
+  ...
+# Subtest: missing signed production evidence cannot close on runtime alone
+ok 25 - missing signed production evidence cannot close on runtime alone
+  ---
+  duration_ms: 0.2057
+  ...
+# Subtest: health-only evidence is insufficient
+ok 26 - health-only evidence is insufficient
+  ---
+  duration_ms: 0.8066
+  ...
+# Subtest: deployer cannot independently validate its own receipt
+ok 27 - deployer cannot independently validate its own receipt
+  ---
+  duration_ms: 0.6516
+  ...
+# Subtest: wrong candidate AP is rejected before deployment
+ok 28 - wrong candidate AP is rejected before deployment
+  ---
+  duration_ms: 0.8214
+  ...
+# Subtest: backup without actual restore evidence cannot publish
+ok 29 - backup without actual restore evidence cannot publish
+  ---
+  duration_ms: 3.7724
+  ...
+# Subtest: approval cannot authorize a different configuration
+ok 30 - approval cannot authorize a different configuration
+  ---
+  duration_ms: 3.4661
+  ...
+# Subtest: forged signature with matching hashes fails
+ok 31 - forged signature with matching hashes fails
+  ---
+  duration_ms: 0.4663
+  ...
+# Subtest: expired approval fails
+ok 32 - expired approval fails
+  ---
+  duration_ms: 0.0993
+  ...
+# Subtest: another role's key cannot sign deployment approval
+ok 33 - another role's key cannot sign deployment approval
+  ---
+  duration_ms: 0.0619
+  ...
+# Subtest: tampered external evidence fails actual raw-byte verification
+ok 34 - tampered external evidence fails actual raw-byte verification
+  ---
+  duration_ms: 2.9461
+  ...
+# Subtest: filesystem drift and extra paths are detected
+ok 35 - filesystem drift and extra paths are detected
+  ---
+  duration_ms: 16.2177
+  ...
+# Subtest: real CLI rejects dirty source before Docker or output writes
+ok 36 - real CLI rejects dirty source before Docker or output writes
+  ---
+  duration_ms: 168.3905
+  ...
+# Subtest: real CLI rejects unknown release modes
+ok 37 - real CLI rejects unknown release modes
+  ---
+  duration_ms: 56.9815
+  ...
+# Subtest: missing archive bytes reject an apparently valid bundle
+ok 38 - missing archive bytes reject an apparently valid bundle
+  ---
+  duration_ms: 0.4977
+  ...
+# Subtest: timeout-after-success restores the original application
+ok 39 - timeout-after-success restores the original application
+  ---
+  duration_ms: 0.429
+  ...
+# Subtest: initial audit failure makes no switch attempt
+ok 40 - initial audit failure makes no switch attempt
+  ---
+  duration_ms: 0.1467
+  ...
+# Subtest: audit failure after switch still attempts and verifies rollback
+ok 41 - audit failure after switch still attempts and verifies rollback
+  ---
+  duration_ms: 0.1482
+  ...
+# Subtest: failed rollback requires visible operator intervention
+ok 42 - failed rollback requires visible operator intervention
+  ---
+  duration_ms: 0.1046
+  ...
+# Subtest: npm scoped-package paths and internal dependency symlinks are fingerprinted
+ok 43 - npm scoped-package paths and internal dependency symlinks are fingerprinted
+  ---
+  duration_ms: 2.2588
+  ...
+# Subtest: accepted snapshot cannot silently omit an old behavior path
+ok 44 - accepted snapshot cannot silently omit an old behavior path
+  ---
+  duration_ms: 200.7983
+  ...
+# Subtest: changing an accepted CSS or proposer requires a reviewed successor
+ok 45 - changing an accepted CSS or proposer requires a reviewed successor
+  ---
+  duration_ms: 1027.2186
+  ...
+# warning: in the working copy of 'apps/doctor-web/src/Unregistered.tsx', LF will be replaced by CRLF the next time Git touches it
+# Subtest: registered open requirement and complete plan mappings pass
+ok 46 - registered open requirement and complete plan mappings pass
+  ---
+  duration_ms: 12.4537
+  ...
+# Subtest: unregistered changed button/API is rejected; exact registered path passes
+ok 47 - unregistered changed button/API is rejected; exact registered path passes
+  ---
+  duration_ms: 5.7628
+  ...
+# Subtest: no release target or batch is rejected by the actual schema/checker
+ok 48 - no release target or batch is rejected by the actual schema/checker
+  ---
+  duration_ms: 4.9074
+  ...
+# Subtest: fake completion without evidence cannot pass
+ok 49 - fake completion without evidence cannot pass
+  ---
+  duration_ms: 7.458
+  ...
+# Subtest: unapproved scope exclusion cannot pass
+ok 50 - unapproved scope exclusion cannot pass
+  ---
+  duration_ms: 8.1339
+  ...
+# Subtest: accepted but not released remains open and cannot be closed
+ok 51 - accepted but not released remains open and cannot be closed
+  ---
+  duration_ms: 31.3378
+  ...
+# Subtest: tampering same named PASS bytes is rejected
+ok 52 - tampering same named PASS bytes is rejected
+  ---
+  duration_ms: 17.4504
+  ...
+# Subtest: invented self hash rejected even if raw reference was recomputed
+ok 53 - invented self hash rejected even if raw reference was recomputed
+  ---
+  duration_ms: 19.037
+  ...
+# Subtest: self review and wrong candidate/scope/approval chain rejected
+ok 54 - self review and wrong candidate/scope/approval chain rejected
+  ---
+  duration_ms: 21.094
+  ...
+# Subtest: nested evidence byte corruption rejected
+ok 55 - nested evidence byte corruption rejected
+  ---
+  duration_ms: 15.7849
+  ...
+# Subtest: production claims fail closed pending W02 runtime verifier
+ok 56 - production claims fail closed pending W02 runtime verifier
+  ---
+  duration_ms: 19.5152
+  ...
+# Subtest: unknown state, extra property and fake document downgrade rejected
+ok 57 - unknown state, extra property and fake document downgrade rejected
+  ---
+  duration_ms: 4.613
+  ...
+# Subtest: dependency cycle and missing mapping rejected
+ok 58 - dependency cycle and missing mapping rejected
+  ---
+  duration_ms: 9.092
+  ...
+# Subtest: scope drop and erased requirement compared to base cannot pass
+ok 59 - scope drop and erased requirement compared to base cannot pass
+  ---
+  duration_ms: 4.4217
+  ...
+# Subtest: accepted status cannot be silently reset after acceptance
+ok 60 - accepted status cannot be silently reset after acceptance
+  ---
+  duration_ms: 15.5528
+  ...
+# Subtest: a fabricated PASS receipt with only a source document is rejected
+ok 61 - a fabricated PASS receipt with only a source document is rejected
+  ---
+  duration_ms: 10.125
+  ...
+# Subtest: implementation artifact bytes cannot drift after local testing
+ok 62 - implementation artifact bytes cannot drift after local testing
+  ---
+  duration_ms: 19.1496
+  ...
+# Subtest: path traversal and repo escape rejected without reading outside
+ok 63 - path traversal and repo escape rejected without reading outside
+  ---
+  duration_ms: 5.6634
+  ...
+# Subtest: no execution authority, unknown components or unclaimed WorkItem cannot cover code
+ok 64 - no execution authority, unknown components or unclaimed WorkItem cannot cover code
+  ---
+  duration_ms: 3.9006
+  ...
+# Subtest: new approved requirement can be appended without editing the frozen original plan
+ok 65 - new approved requirement can be appended without editing the frozen original plan
+  ---
+  duration_ms: 20.7453
+  ...
+# Subtest: new requirement decision cannot change its approved release target
+ok 66 - new requirement decision cannot change its approved release target
+  ---
+  duration_ms: 11.3077
+  ...
+# Subtest: real git CLI refuses an unregistered new button commit
+ok 67 - real git CLI refuses an unregistered new button commit
+  ---
+  duration_ms: 977.7013
+  ...
+# Subtest: actual CLI with git base refuses all four contract-negative classes
+ok 68 - actual CLI with git base refuses all four contract-negative classes
+  ---
+  duration_ms: 2002.6479
+  ...
+# Subtest: CI and root verification invoke the same gate, with full checkout and explicit base
+ok 69 - CI and root verification invoke the same gate, with full checkout and explicit base
+  ---
+  duration_ms: 0.6161
+  ...
+# Subtest: CLI fails closed for missing or invalid diff source
+ok 70 - CLI fails closed for missing or invalid diff source
+  ---
+  duration_ms: 175.587
+  ...
+1..70
+# tests 70
+# suites 0
+# pass 70
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3511.7173

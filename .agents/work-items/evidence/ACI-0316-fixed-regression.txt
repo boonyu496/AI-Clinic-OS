@@ -1,0 +1,8 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0316-immutable-release/Clinic Management System/services/integration
+
+
+ Test Files  2 passed (2)
+      Tests  38 passed (38)
+   Start at  11:50:42
+   Duration  719ms (transform 315ms, setup 0ms, import 492ms, tests 44ms, environment 0ms)

@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "requirement_id": "REQ-W02",
+  "work_item_id": "ACI-0316",
+  "implementation_principal": "codex@host",
+  "result": "PASS",
+  "evidence_grade": "LOCAL_UNIT_CONTRACT_REAL_GIT_FILES_AND_CLI_REJECTION_ONLY",
+  "commands": [
+    "node --test .agents/scripts/release-gate.test.mjs .agents/scripts/request-fulfillment.test.mjs: 70 PASS/0SKIP",
+    "integration fixed clinical safety + inclusion suite: 38 PASS/0SKIP",
+    "node check-release-gate.mjs: accepted items9/source-only PASS",
+    "governance/work-items/handoffs/sensitive-logs: PASS",
+    "changed-slice ESLint and Prettier: PASS"
+  ],
+  "artifacts": [
+    {
+      "uri": "repo://.agents/scripts/release-gate.mjs",
+      "integrity_sha256": "faadc9f36bff7f56f7cc57e20b0a0614925385809ad5ef3f88d894f44fa9d792"
+    },
+    {
+      "uri": "repo://.agents/scripts/release-gate.test.mjs",
+      "integrity_sha256": "8f1e40a5f5edcf8345293791f4d18c3bb274edd4a39a86fd933f2213b053280f"
+    },
+    {
+      "uri": "repo://.agents/scripts/check-release-gate.mjs",
+      "integrity_sha256": "bc482d3bc9a604885ed9a98d22a4535734cf69a1011d2d85fb41518e3a000553"
+    },
+    {
+      "uri": "repo://.agents/schemas/release-manifest.schema.json",
+      "integrity_sha256": "ff8b3479834f33ae3938d5cb188e86bc21dbc7b2a5bd53a4882c12b6943f6695"
+    },
+    {
+      "uri": "repo://.github/workflows/immutable-release.yml",
+      "integrity_sha256": "3de914bff491d8eeda148c7b0d0820c0baca4ec425116eaf8e69493564c78d34"
+    },
+    {
+      "uri": "repo://infra/operations/release/release-production.mjs",
+      "integrity_sha256": "72f9e97a62d588b31cf92113ab4b0ee2b5e73369fa0778e8d15fe14ea5746d0e"
+    },
+    {
+      "uri": "repo://infra/docker/production/Dockerfile.web-artifact",
+      "integrity_sha256": "8acd65b0512b78962ef11d1be1d3853121ea382e400d6723964a10e638c40d8c"
+    }
+  ],
+  "test_receipts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0316-unit-tests.txt",
+      "integrity_sha256": "ad0c7f5921d83c64c837b6a715330a8a5d83006ba37308c9599e3f6d14eff8b6"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0316-fixed-regression.txt",
+      "integrity_sha256": "e0bea626fb530cca8ed09727fc07754cabf0d088751e8bdde6fec8554289e272"
+    }
+  ],
+  "unverified": [
+    "Docker daemon unavailable; no real image build/load/Compose/runtime rollback",
+    "No remote CI/branch protection / push / merge / SSH / deployment",
+    "Production trust keys and operator evidence / backups / signed knowledge-rules readback not provisioned",
+    "No actual API/browser/FHIR/ERP/audit production verification; all simulated signing evidence remains synthetic",
+    "W00 ledger v1 still refuses business CLOSED and governed successor/production status promotions; no release obligations closed"
+  ]
+}

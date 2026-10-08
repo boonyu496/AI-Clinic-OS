@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-031501",
+  "work_item_id": "ACI-0315",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-08T03:35:06.517Z",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0315-owner-acceptance-and-W02-request.md",
+    "integrity_sha256": "16a649aac65565e7156c123fd7de95c55a9532274c1513154279b47338e73dd3"
+  },
+  "accepted_candidate": {
+    "commit_sha": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+    "parent_sha": "37b860b359e9b38fd2b36c30c641aff40ba9fbab",
+    "tree_sha": "39aab39437e349b9bfcb360a81ec3ddee0b3524f",
+    "validation_report": "VR-031501"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0315-VR-031501.json",
+      "integrity_sha256": "da7dacd50d93af869c0463b447c8b7d1c0104376eab23bca2719502f81aa2ce8"
+    }
+  ],
+  "acceptance_scope": "W01精确集成候选、七切片及已复核电脑打印兼容后继的软件签收；不继承旧源AP冲突的生产结论。W02/B0本地门禁实施授权。",
+  "remaining_gates": [
+    "W02 independent review and owner acceptance",
+    "Remote CI / branch protection",
+    "Actual authorized rollout / runtime readback / clinical gates"
+  ],
+  "deployment_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "e8fee40a03969d4a60dce17c44cfb693e34bfd91864372c379f9531b40c2752e"
+}

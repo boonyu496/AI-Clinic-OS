@@ -169,8 +169,8 @@
         "rule-contracts",
         "governance-ci"
       ],
-      "implementation_status": "TESTED",
-      "production_status": "NOT_RELEASED",
+      "implementation_status": "OWNER_ACCEPTED",
+      "production_status": "RELEASE_PENDING",
       "lifecycle": "OPEN",
       "execution_authorization_ref": {
         "uri": "repo://.agents/work-items/evidence/ACI-0314-owner-acceptance-and-W01-request.md",
@@ -180,13 +180,19 @@
         "uri": "repo://.agents/work-items/evidence/ACI-0315-implementation-tests.json",
         "integrity_sha256": "a253e605b9b38dbada2214f27e92d047d89cc8781429556f3336821a435292b0"
       },
-      "candidate_sha": null,
-      "validation_ref": null,
-      "acceptance_ref": null,
+      "candidate_sha": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+      "validation_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0315-VR-031501.json",
+        "integrity_sha256": "da7dacd50d93af869c0463b447c8b7d1c0104376eab23bca2719502f81aa2ce8"
+      },
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0315-owner-final-acceptance.json",
+        "integrity_sha256": "210e404df6ef021f7ca9cc7c21d938e7539f04ed9a247a4de64c69deda095124"
+      },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "",
-      "next_action": "Review exact ACI-0315 integrated candidate once pinned, including all seven sources and explicit compatible successors; no W02 or release before independent acceptance.",
+      "blocked_reason": "Accepted exact W01; no merge/push/deploy. W02 and actual release obligations remain OPEN.",
+      "next_action": "W02 B0 controlled release gate implementation and independent review.",
       "historical_claims": []
     },
     {
@@ -218,23 +224,55 @@
       ],
       "finding_ids": ["GOV02", "GOV03", "GOV04"],
       "depends_on": ["REQ-W00", "REQ-W01"],
-      "work_item_ids": [],
-      "allowed_change_paths": [],
+      "work_item_ids": ["ACI-0316"],
+      "allowed_change_paths": [
+        ".agents/scripts/release-gate.mjs",
+        ".agents/scripts/release-gate.test.mjs",
+        ".agents/scripts/check-release-gate.mjs",
+        ".agents/schemas/release-manifest.schema.json",
+        "infra/operations/release/release-production.mjs",
+        "infra/operations/release/README.md",
+        "infra/docker/production/release-production-images.md",
+        ".github/workflows/agent-governance.yml",
+        "package.json",
+        "docs/15-DEPLOYMENT.md",
+        "docs/16-TEST-STRATEGY.md",
+        "docs/governance/ACI-0316-IMMUTABLE-RELEASE-GATE.md",
+        "docs/README.md",
+        "docs/governance/NEXT-TASK-ROADMAP.md",
+        "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+        ".agents/work-items/ACI-0316.json",
+        ".agents/work-items/task-requests/ACI-0316.json",
+        ".agents/work-items/agent-outputs/ACI-0316.json",
+        ".agents/work-items/handoffs/ACI-0316.md",
+        ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+        "AI-ONDUTY.md",
+        "AI-HANDOFF.md",
+        "infra/docker/production/Dockerfile.web-artifact",
+        ".github/workflows/immutable-release.yml",
+        ".agents/work-items/evidence/ACI-0314-accepted-freeze.json"
+      ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",
       "components": ["governance-ci"],
-      "implementation_status": "NOT_STARTED",
-      "production_status": "NOT_RELEASED",
+      "implementation_status": "TESTED",
+      "production_status": "RELEASE_PENDING",
       "lifecycle": "OPEN",
-      "execution_authorization_ref": null,
-      "implementation_evidence_ref": null,
+      "execution_authorization_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0315-owner-acceptance-and-W02-request.md",
+        "integrity_sha256": "16a649aac65565e7156c123fd7de95c55a9532274c1513154279b47338e73dd3"
+      },
+      "implementation_evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0316-implementation-tests.json",
+        "integrity_sha256": "0e9b5425e854368b1dc38768b36f4b23bf5517274ee4be3b3a77e46a20c21e3b"
+      },
       "candidate_sha": null,
       "validation_ref": null,
       "acceptance_ref": null,
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "",
-      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "blocked_reason": "Local release gate candidate only; Docker daemon unavailable, actual build/deploy/remote CI not verified; independent review required.",
+      "next_action": "Fresh detached independent review of ACI-0316 exact candidate; then human acceptance and separately authorized real release/verification. No business closure.",
       "historical_claims": []
     },
     {
