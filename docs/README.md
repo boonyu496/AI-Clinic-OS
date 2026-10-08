@@ -113,3 +113,7 @@ W03 与 W05 已按所有者直接指令分别登记 AP-031701 与 AP-031801；�
 | [W04官方目录来源预览](./governance/ACI-0324-W04-DIAGNOSIS-SOURCE-PREVIEW.md) | DRAFT | 全量来源解析与Integration DRAFT合同已实现；现行2022原件/使用条件/纳入和FHIR确认接线仍未完成。 |
 
 | [W04诊断原确认回读后继](./governance/ACI-0325-W04-DIAGNOSIS-READBACK.md) | DRAFT | 精确原结果、显式原键恢复及切就诊隔离软件自测；独立复核待，完整W04未通过。 |
+
+## ACI-0326 W04来源前置核查后继
+
+ACI-0325软件已按VR-032501/AP-032501签收并冻结原caaef665候选，发布仍待B1门禁。ACI-0326见 [来源核查](./governance/ACI-0326-W04-SOURCE-PREFLIGHT.md)（DRAFT/待独立复核）：实际医院2022发布XLSX主目录37289条与2021全部相同，不能证明2022汇总版。正式2022原件、使用/医师纳入及真实FHIR仍缺，完整W04 PARTIAL，不越W06。

@@ -20527,3 +20527,7 @@ ode output/playwright/verify-adaptive-excel-intake.cjs：退出码 0，全 9 步
 - 数据归属/权限/审计/临床安全：FHIR事实源及医师确认/资格/scope保持；敏感读审计失败关闭，不自动签署、不扩大目录、不写真实Patient/ERP/provider。无新API/迁移/依赖或政策。
 - 阻塞/剩余：尚无本候选不同AI独立VR/所有者接受；真实FHIR/OIDC/数据库/生产E2E、现行目录许可/纳入未完成，W06不越过，W11设备/ASR/runtime未齐；原键仅组件存活期保留，刷新后需受控对账。共享业务/index不合入，无push/merge/deploy/SSH。
 - 下一步：其他AI隔离exact候选，按Parent/pin逐路径及红绿/安全/browser/schema/治理/发布拒绝复核，出独立VR再交所有者；不引用0324旧PASS替代035验收。建议技能diagnosing-bugs、karpathy-guidelines、playwright；离岗FREE。
+
+## codex@host | 2026-10-08T11:29:38.292Z | ACI-0325签收及ACI-0326来源前置核查
+
+状态：ACI-0325 ACCEPTED软件；ACI-0326 AWAITING_VALIDATION来源前置核查。目标：按所有者直接授权签收独立PASS候选并续作W04来源核查。结果：AP-032501与freeze/aci-0325-w04-readback-20261008绑定caaef665c625913ce081ace9d555fb0dbb001704（Parent945a4ea2062fe2dd9d12fc4fb976c64b82c6c7b0）；ACI-0326实际37289行比较全部相同，医院2022发布文件未证明2022汇总版；原解析器hash拒绝0输出。变更：0325新AP/freeze/工单/handoff、0326受控工单/只读来源脚本/证据/文档/索引/路线/总账，无业务变更。检查：来源raw/content哈希、全量主目录与实际拒绝；治理及schema结果见ACI-0326-tests/checks.json，精确后继见共享candidate pin。归属/权限/审计/临床安全：Medplum临床事实归属与医师确认等不变，没有FHIR/ERP写入、API/迁移或新依赖。剩余：正式2022原件/源使用权/医师纳入、真实FHIR，完整W04 PARTIAL与GO_LIVE_WITHHELD。下一步：其他AI按exact0326/Parentcaaef665复核来源前置核查，资料提供方取得正式原件与依据后才登记最小接线后继；不越W06，不push/merge/deploy/SSH。建议技能：karpathy-guidelines；取得新来源后再按来源格式读取相关技能。

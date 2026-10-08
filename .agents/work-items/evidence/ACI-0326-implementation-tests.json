@@ -1,0 +1,98 @@
+{
+  "work_item_id": "ACI-0326",
+  "classification": "NO_PATIENT_DATA",
+  "result": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0326-sources/audit_workbook.py",
+      "integrity_sha256": "398f4e4dc79ad2126310ad26c6df517bf3d401c4b41ae2f92a4ce17fae6a213c",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控公开来源核查证据；非独立复核/正式目录纳入或真实FHIR验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0326-sources/comparison.json",
+      "integrity_sha256": "06289839698f93da091c46224cd181901d608cf41e2c809e7c55f83c7a3cbcc6",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控公开来源核查证据；非独立复核/正式目录纳入或真实FHIR验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0326-sources/fetch-results.json",
+      "integrity_sha256": "5b493355e5f81a4ee77f1c46a61b1e9e368f3ed36ae11df3ba541b1d49c4734f",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控公开来源核查证据；非独立复核/正式目录纳入或真实FHIR验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0326-sources/manual-provenance.json",
+      "integrity_sha256": "db6263ada7cbd67c3d3fdc4c5f13289b86766c3e67000950d15010b40bd26b0c",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控公开来源核查证据；非独立复核/正式目录纳入或真实FHIR验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0326-sources/parser-rejection.json",
+      "integrity_sha256": "218e3aa65de5aa08e8c679b47619cc8bb234aa4046a432d5f90ac5c1952dd4de",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控公开来源核查证据；非独立复核/正式目录纳入或真实FHIR验收"
+    }
+  ],
+  "source_gate": "BLOCKED_OFFICIAL_2022_ORIGINAL_AND_USE_ADOPTION_MISSING",
+  "comparison": "37289 ordered main rows identical to accepted 2021 preview; no whole-workbook equivalence claim",
+  "runtime_changed": false,
+  "api_changed": false,
+  "migrations": false,
+  "dependencies_added": false,
+  "formal_catalog_activation_allowed": false,
+  "full_W04": "PARTIAL",
+  "real_fhir": "NOT_RUN",
+  "business_suite": "NOT_RERUN_NO_RUNTIME_CHANGE",
+  "independent_review": "PENDING",
+  "go_live": "GO_LIVE_WITHHELD",
+  "requirement_id": "REQ-W04",
+  "implementation_principal": "codex@host",
+  "evidence_grade": "ACTUAL_OFFLINE_PUBLIC_SOURCE_PREFLIGHT_NOT_CATALOG_ADOPTION_OR_FHIR",
+  "commands": [
+    "python audit_workbook.py --workbook <pinned actual XLSX> --preview <pinned accepted 2021 DRAFT> --output <new JSON> => 37289 exact ordered main rows, 0 differences",
+    "python existing parse_diagnosis_catalog.py --input <actual XLSX> --output <new preview> => expected HASH_MISMATCH, exit1, no output, unchanged input"
+  ],
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0326-sources/audit_workbook.py",
+      "integrity_sha256": "398f4e4dc79ad2126310ad26c6df517bf3d401c4b41ae2f92a4ce17fae6a213c",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控公开来源核查证据；非独立复核/正式目录纳入或真实FHIR验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0326-sources/comparison.json",
+      "integrity_sha256": "06289839698f93da091c46224cd181901d608cf41e2c809e7c55f83c7a3cbcc6",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控公开来源核查证据；非独立复核/正式目录纳入或真实FHIR验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0326-sources/fetch-results.json",
+      "integrity_sha256": "5b493355e5f81a4ee77f1c46a61b1e9e368f3ed36ae11df3ba541b1d49c4734f",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控公开来源核查证据；非独立复核/正式目录纳入或真实FHIR验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0326-sources/manual-provenance.json",
+      "integrity_sha256": "db6263ada7cbd67c3d3fdc4c5f13289b86766c3e67000950d15010b40bd26b0c",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控公开来源核查证据；非独立复核/正式目录纳入或真实FHIR验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0326-sources/parser-rejection.json",
+      "integrity_sha256": "218e3aa65de5aa08e8c679b47619cc8bb234aa4046a432d5f90ac5c1952dd4de",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控公开来源核查证据；非独立复核/正式目录纳入或真实FHIR验收"
+    }
+  ]
+}

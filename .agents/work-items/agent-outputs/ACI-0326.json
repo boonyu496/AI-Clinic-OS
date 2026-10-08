@@ -1,0 +1,134 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0326",
+  "correlation_id": "0326a001-2026-4316-a316-000000000002",
+  "causation_id": "0326a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0325-owner-acceptance-and-next-request.md",
+        "integrity_sha256": "920ec293674a2198d90b9ff02321a6edfc4fbb463a72dc6ed7f69619f9884f6a",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "公开来源前置核查；非临床目录启用或真实FHIR验收"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-15T16:00:00Z",
+      "scope_hash": "ca699d042aedb37de050fefbcdcbe55cb71a7b494ba05a2ae1286c6d8ba78f81"
+    }
+  },
+  "message_id": "0326a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0326-implementation-tests.json",
+      "integrity_sha256": "e80475f1ea6492779b7202278f4afffac4a2edde865cde102b16ddf65b7c2f9f",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控公开来源核查证据；非独立复核/正式目录纳入或真实FHIR验收"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0326-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0326-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "已执行W04公开来源全量对比与实际来源哈希拒绝；医院2022发布文件的37289条主目录与2021冻结数据相同，不能证明2022汇总版。来源前置核查待非实施者复核，正式原件及许可/医师纳入仍缺，完整W04 PARTIAL。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0326-implementation-tests.json",
+      "integrity_sha256": "e80475f1ea6492779b7202278f4afffac4a2edde865cde102b16ddf65b7c2f9f",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控公开来源核查证据；非独立复核/正式目录纳入或真实FHIR验收"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0326-W04-SOURCE-PREFLIGHT.md",
+      "integrity_sha256": "4602b2ec734071125bf3980bd0b420c7ca1af2cc371eeeed20c47f2381940816",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控公开来源核查证据；非独立复核/正式目录纳入或真实FHIR验收"
+    }
+  ],
+  "contracts_produced": [
+    "W04SourceProvenancePreflight@ACI-0326"
+  ],
+  "risk_and_fallback": "原件缺失/版本不明/许可或医师纳入未完成时保持DRAFT、STOP_NO_WRITE；不重建目录、不改已冻结source registry，不越W06。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "原件/公告/参考手册来源URL、大小、raw SHA及实际下载结果可复核；全量编码文件留受控临时目录",
+      "实际XLSX所有主目录行与冻结2021预览做有序system内code/additional/display/sourceRow比较，明确比较边界与差异",
+      "原解析器实际拒绝未登记hash且不生成预览；不改来源pin、不截断/补零映射WHO码",
+      "交付可重放只读脚本、编码合同与官方原件取得/版本/许可/医师纳入清单；完整W04 PARTIAL，非实施者复核待"
+    ],
+    "blocked_by": [
+      "Independent exact source-preflight candidate review",
+      "Official 2022 complete original and use/adoption/FHIR evidence"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0326-implementation-tests.json",
+      "integrity_sha256": "e80475f1ea6492779b7202278f4afffac4a2edde865cde102b16ddf65b7c2f9f",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控公开来源核查证据；非独立复核/正式目录纳入或真实FHIR验收"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0326-W04-SOURCE-PREFLIGHT.md",
+      "integrity_sha256": "4602b2ec734071125bf3980bd0b420c7ca1af2cc371eeeed20c47f2381940816",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控公开来源核查证据；非独立复核/正式目录纳入或真实FHIR验收"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0325-owner-acceptance-and-next-request.md",
+      "integrity_sha256": "920ec293674a2198d90b9ff02321a6edfc4fbb463a72dc6ed7f69619f9884f6a",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "公开来源前置核查；非临床目录启用或真实FHIR验收"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "9e9c8e60505b7ddb7d40349d07f30b9c005050aea2804a0b67a77c47f6e8c609"
+}

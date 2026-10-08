@@ -447,7 +447,8 @@
       ],
       "work_item_ids": [
         "ACI-0324",
-        "ACI-0325"
+        "ACI-0325",
+        "ACI-0326"
       ],
       "allowed_change_paths": [
         "tools/knowledge-ingestion/scripts/parse_diagnosis_catalog.py",
@@ -528,7 +529,29 @@
         ".agents/work-items/evidence/ACI-0325-owner-task-request.md",
         ".agents/work-items/evidence/ACI-0325-tests/gates70.txt",
         ".agents/work-items/evidence/ACI-0325-tests/schema.txt",
-        ".agents/work-items/evidence/ACI-0325-shared-preservation.json"
+        ".agents/work-items/evidence/ACI-0325-shared-preservation.json",
+        ".agents/work-items/approvals/ACI-0325-owner-final-acceptance.json",
+        ".agents/work-items/validation-reports/ACI-0325-VR-032501.json",
+        ".agents/work-items/validation-reports/ACI-0325-VR-032501.md",
+        ".agents/work-items/evidence/ACI-0325-accepted-freeze.json",
+        ".agents/work-items/evidence/ACI-0325-candidate.json",
+        ".agents/work-items/evidence/ACI-0325-owner-acceptance-and-next-request.md",
+        ".agents/work-items/evidence/ACI-0325-owner-acceptance-check.json",
+        ".agents/work-items/evidence/ACI-0325-pre-acceptance-work-item.json",
+        ".agents/work-items/ACI-0326.json",
+        ".agents/work-items/task-requests/ACI-0326.json",
+        ".agents/work-items/agent-outputs/ACI-0326.json",
+        ".agents/work-items/handoffs/ACI-0326.md",
+        "docs/governance/ACI-0326-W04-SOURCE-PREFLIGHT.md",
+        ".agents/work-items/evidence/ACI-0326-sources/audit_workbook.py",
+        ".agents/work-items/evidence/ACI-0326-sources/comparison.json",
+        ".agents/work-items/evidence/ACI-0326-sources/fetch-results.json",
+        ".agents/work-items/evidence/ACI-0326-sources/manual-provenance.json",
+        ".agents/work-items/evidence/ACI-0326-sources/parser-rejection.json",
+        ".agents/work-items/evidence/ACI-0326-implementation-tests.json",
+        ".agents/work-items/evidence/ACI-0326-shared-before.json",
+        ".agents/work-items/evidence/ACI-0326-tests/checks.json",
+        ".agents/work-items/evidence/ACI-0326-tests/checks-initial-fail.json"
       ],
       "release_batch_id": "B1",
       "target_environment": "https://clinic.boonai.cn/",
@@ -536,23 +559,29 @@
         "diagnosis-source-draft-preview"
       ],
       "implementation_status": "TESTED",
-      "production_status": "NOT_RELEASED",
+      "production_status": "RELEASE_PENDING",
       "lifecycle": "OPEN",
       "execution_authorization_ref": {
         "uri": "repo://.agents/work-items/evidence/ACI-0324-owner-next-task-request.md",
         "integrity_sha256": "6aee2cf3ca9ec32b232d55a33f843a7849dce6357473ff537588eff22a4adc36"
       },
       "implementation_evidence_ref": {
-        "uri": "repo://.agents/work-items/evidence/ACI-0324-implementation-tests.json",
-        "integrity_sha256": "f773c06e944e4dd3f7415f4e4c2fc2028819cb00942028e52e08fe9d60cb900d"
+        "uri": "repo://.agents/work-items/evidence/ACI-0326-implementation-tests.json",
+        "integrity_sha256": "e80475f1ea6492779b7202278f4afffac4a2edde865cde102b16ddf65b7c2f9f"
       },
-      "candidate_sha": null,
-      "validation_ref": null,
-      "acceptance_ref": null,
+      "candidate_sha": "caaef665c625913ce081ace9d555fb0dbb001704",
+      "validation_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0325-VR-032501.json",
+        "integrity_sha256": "d2c80ea7bd8b70e96d27f3a0df3f81a4fdd623f97762b77519f71e23e549f359"
+      },
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0325-owner-final-acceptance.json",
+        "integrity_sha256": "d1afb72571a51b233e00bc703c955ac995535f0e5cd1ea9ab1a0bed33e437104"
+      },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "2021 public workbook is not 2022 summary; clinical adoption, authorized use and current catalog/FHIR confirmation integration still open.",
-      "next_action": "ACI-0325原键精确回读/切就诊隔离自测候选待独立复核；目录现行/采纳/FHIR完整W04未通过，W06不越过。",
+      "blocked_reason": "AP-032501仅接受诊断回读软件；现行2022原件/使用许可/临床纳入与真实FHIR仍缺，完整W04 PARTIAL。",
+      "next_action": "ACI-0326来源前置核查候选独立复核；正式2022原件/许可/医师纳入仍缺，领取后继前先补齐。不得越W06。",
       "historical_claims": []
     },
     {

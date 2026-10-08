@@ -1,0 +1,43 @@
+[
+  {
+    "id": "byfy-page",
+    "url": "https://www.byfy.cn/Zlglbgs/Info/Text/Content_1406_24972.html",
+    "final_url": "https://www.byfy.cn/Zlglbgs/Info/Text/Content_1406_24972.html",
+    "http_status": 200,
+    "bytes": 3361,
+    "sha256": "719e73ec551990439e3c1996db7618e621272c6dfd8751e987f3dd54ef303491",
+    "links": [
+      {
+        "href": "/Resource/File/Upload/File/20221125/1669355572287189.xlsx",
+        "text": "疾病分类与代码国家临床版2.0.xlsx"
+      }
+    ]
+  },
+  {
+    "id": "nx-2022-notice",
+    "url": "https://wsjkw.nx.gov.cn/sy_279/jknx/zcwj/202211/t20221117_3846049.html",
+    "final_url": "https://wsjkw.nx.gov.cn/sy_279/jknx/zcwj/202211/t20221117_3846049.html",
+    "http_status": 200,
+    "bytes": 36744,
+    "sha256": "f391a3732f5dfcd3131379d5f982e56a5ae50274e9acd85b692a097e3fdcc7ee",
+    "links": [
+      {
+        "href": "http://www.nhc.gov.cn/yzygj/s3594q/202210/02b475b6a50b456588e982595e961462/files/0e4e8c2031204180a2cfb9a104fccbe9.pdf",
+        "text": "附件1部分手术操作分类代码调整目录"
+      },
+      {
+        "href": "http://www.nhc.gov.cn/yzygj/s3594q/202210/02b475b6a50b456588e982595e961462/files/9672ce3239264d5c8b754dacaf9d3473.pdf",
+        "text": "附件2绩效考核手术相关条目修订建议申请表(医院)"
+      },
+      {
+        "href": "http://www.nhc.gov.cn/yzygj/s3594q/202210/02b475b6a50b456588e982595e961462/files/ce8b1176c97f4e2995bfb01b448d87d0.pdf",
+        "text": "附件3绩效考核手术相关目录修订建议申请表(省级)"
+      }
+    ]
+  },
+  {
+    "id": "nhc-2025-notice",
+    "url": "https://www.nhc.gov.cn/yzygj/c100068/202501/3043d2d485c44eeab29ff121c143ebc9.shtml",
+    "error": "HTTP Error 412: Precondition Failed"
+  }
+]

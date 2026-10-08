@@ -1,0 +1,30 @@
+{
+  "head": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+  "index_sha256": "26332f0abc7f2dbae9717df6a59319d7e4656b3474f9a51c998b895f97d2a7c4",
+  "business": [
+    {
+      "path": "apps/doctor-web/src/api/clinic-api.ts",
+      "raw_sha256": "af26df323baf619a232518cbbd705fc80e6ba2cd81194d78cd9556b4ad0be999"
+    },
+    {
+      "path": "apps/doctor-web/src/api/clinic-api.test.ts",
+      "raw_sha256": "58e7dad050e88c0592576c88e8101c6821094a2a45ecf8a7fbc419f90afe7506"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/EncounterDiagnosisPanel.tsx",
+      "raw_sha256": "a3cf606f3a045a15c98bdc4b56db3250e96cd70bf78155c180491ca4eec0a347"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/EncounterDiagnosisPanel.test.tsx",
+      "raw_sha256": "b48a295d139ace8916684755a556c85fe7155b95c1ab3160623283aa471b4248"
+    },
+    {
+      "path": "services/integration/src/application/clinical-record-application-service.ts",
+      "raw_sha256": "4cf9a154e26584b8961131540754a7c0a86697f87cd1a9399717de8e3c6696b2"
+    },
+    {
+      "path": "services/integration/src/application/clinical-record-application-service.test.ts",
+      "raw_sha256": "1602087aafafea7b88d3b2267d15cd69c931050e7255c1ad19d0aa458c63b654"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "work_item_id": "ACI-0325",
+  "result": "PASS",
+  "candidate_sha": "caaef665c625913ce081ace9d555fb0dbb001704",
+  "path_count": 56,
+  "vr_self_hash": true,
+  "vr_raw_references": true,
+  "source_blob_raw_pin": true,
+  "tag_binding": "freeze/aci-0325-w04-readback-20261008",
+  "claim": "OWNER_ACCEPTED_SOFTWARE_ONLY",
+  "full_W04": "PARTIAL",
+  "release": "PENDING"
+}

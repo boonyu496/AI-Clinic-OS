@@ -313,4 +313,6 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 
 | ACI-0324 | AWAITING_VALIDATION | W04官方目录DRAFT全量解析与Integration预览校验，不激活临床。 |
 
-| ACI-0325 | AWAITING_VALIDATION | W04诊断原操作精确回读及切患者隔离小切片。 |
+| ACI-0325 | ACCEPTED | W04诊断原操作精确回读及切患者隔离小切片。 |
+
+| ACI-0326 | AWAITING_VALIDATION | W04现行完整原件与编码合同来源核查，不激活目录。 |

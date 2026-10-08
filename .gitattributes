@@ -36,3 +36,5 @@
 
 # Historical W01 client sources retained under ACI-0325 custody, not current implementation
 .agents/work-items/evidence/ACI-0325-W01-custody/** -whitespace -text
+
+.agents/work-items/validation-reports/ACI-0325-VR-032501.* -whitespace -text

@@ -1,0 +1,12 @@
+{
+  "work_item_id": "ACI-0326",
+  "classification": "NO_PATIENT_DATA",
+  "command": "python tools/knowledge-ingestion/scripts/parse_diagnosis_catalog.py --input <pinned hospital XLSX> --output <new temporary output>",
+  "exit_code": 1,
+  "stderr": "{\"error\": \"DIAGNOSIS_SOURCE_HASH_MISMATCH\"}",
+  "output_created": false,
+  "source_unchanged": true,
+  "result": "PASS_EXPECTED_FAIL_CLOSED",
+  "runtime_code_changed": false,
+  "source_registry_changed": false
+}

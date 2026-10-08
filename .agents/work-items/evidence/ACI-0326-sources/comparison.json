@@ -1,0 +1,31 @@
+{
+  "work_item_id": "ACI-0326",
+  "classification": "NO_PATIENT_DATA",
+  "comparison_scope": "ordered main sheet only; not full workbook or retirement equivalence",
+  "download_sha256": "f2162bdbdd34dca39bd84a51f507962f9b5bad58bdc89a1e8ac41edd495de226",
+  "download_bytes": 1973477,
+  "baseline_preview_raw_sha256": "c3b07265bbd27cdff2ff472f3bf7e1fc9af7e34a45ad861e83ab496a521c49a5",
+  "baseline_content_sha256": "1f5564bc5e67950a77203fbaaaa5c79ed8448fc1979aad40a49e60b5abb25380",
+  "baseline_dataset_version": "2.0-publication-2021-06-02",
+  "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
+  "original_rows": 37289,
+  "download_rows": 37289,
+  "primary_rows": 34708,
+  "additional_only_rows": 2581,
+  "same_ordered_main_rows": true,
+  "added_code_tuples": 0,
+  "removed_code_tuples": 0,
+  "changed_positions": 0,
+  "duplicate_code_tuples": 0,
+  "sheet_rows_including_headers": {
+    "2.0": 37290,
+    "国标1.1-20170125": 23057,
+    "补丁": 11913,
+    "补丁2": 2538,
+    "停用": 219,
+    "说明": 9
+  },
+  "example_exact_k04_code": "K04.000",
+  "version_verdict": "SAME_2021_MAIN_DATA_NOT_2022_PROOF",
+  "formal_catalog_activation_allowed": false
+}

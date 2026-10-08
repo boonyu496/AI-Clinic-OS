@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0325",
   "title": "W04原诊断确认结果精确回读与页面切患者隔离",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -46,7 +46,8 @@
     ".agents/work-items/evidence/ACI-0324-candidate.json",
     ".agents/work-items/evidence/ACI-0324-accepted-freeze.json",
     "apps/doctor-web/src/api/clinic-api.ts",
-    "apps/doctor-web/src/api/clinic-api.test.ts"
+    "apps/doctor-web/src/api/clinic-api.test.ts",
+    ".agents/work-items/approvals/ACI-0325-owner-final-acceptance.json"
   ],
   "forbidden_actions": [
     "不激活DRAFT、不增加诊断码、不修改来源许可/临床审批/确认/资格/租户/审计政策",
@@ -66,8 +67,8 @@
   "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0325-owner-task-request.md",
-    "integrity_sha256": "3845357569e29faf2670e0f28adbf105f70bc4341a717d0081e0449f82a6492e"
+    "uri": "repo://.agents/work-items/approvals/ACI-0325-owner-final-acceptance.json",
+    "integrity_sha256": "d1afb72571a51b233e00bc703c955ac995535f0e5cd1ea9ab1a0bed33e437104"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0325.json",
@@ -77,5 +78,9 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0325.json",
     "integrity_sha256": "bd7899ba291fcf2d1dab26182a764eafd170e464fdbd742d39a66f1f6311881f"
   },
-  "integrity_sha256": "a82af9d77de77f92b52362559601f32132a7f8bece117fd71f5ccb6527cfd7c7"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0325-VR-032501.json",
+    "integrity_sha256": "d2c80ea7bd8b70e96d27f3a0df3f81a4fdd623f97762b77519f71e23e549f359"
+  },
+  "integrity_sha256": "13468639888aed78262e60a1e510df3e4f1b7478ec50d7e2165d0d95d646cc93"
 }
