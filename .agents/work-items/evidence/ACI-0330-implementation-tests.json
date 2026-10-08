@@ -1,0 +1,54 @@
+{
+  "work_item_id": "ACI-0330",
+  "implementation_principal": "codex@host",
+  "status": "LOCAL_SOURCE_AND_CONTRACT_TESTED",
+  "accepted_controls_sha": "8211e07bc0c353172f27692d50d85d8a153dd4c4",
+  "tested_metadata_source": "56250f41393c6b816d887e8a41a543a23a3aae30",
+  "result": "PASS",
+  "scope": "Local metadata activation only; original controls OWNER_ACCEPTED via AP-032901; new metadata independent review PENDING",
+  "contracts": {
+    "passed": 96,
+    "failed": 0,
+    "skipped": 0
+  },
+  "source_probe": {
+    "work_item_id": "ACI-0330",
+    "result": "PASS",
+    "source_sha": "56250f41393c6b816d887e8a41a543a23a3aae30",
+    "accepted_controls_sha": "8211e07bc0c353172f27692d50d85d8a153dd4c4",
+    "acceptance": "AP-032901",
+    "required_items": 20,
+    "protected_business_paths": 873,
+    "unchanged_controls": 155,
+    "unchanged_control_hash": "02d2fb1bc9a908b51e482b3f49a7786d985830279533ec2e80873d02839acb69",
+    "missing_activation": "REJECTED",
+    "wrong_ap_raw_reference": "REJECTED",
+    "original_registry_ref": "UNCHANGED",
+    "deployment_authorized": false,
+    "no_build": true,
+    "no_deploy": true,
+    "evidence_grade": "LOCAL_GIT_REAL_ACCEPTANCE_SOURCE_ONLY"
+  },
+  "release_source_gate": "RELEASE_GATE=PASS accepted_items=20 evidence=LOCAL_SOURCE_ONLY no_deploy=true",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0330-tests/contract-tests.txt",
+      "integrity_sha256": "dd1fbc26d0e5378044f0428076f05524b9228e361f8789e25a7f7c216ccb78ac"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0330-tests/activation-probe-result.json",
+      "integrity_sha256": "2c8bf488875ced4591e685524bf6b2ac742968fed1c70b8004d9c85479a0c10d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0330-tests/release-source-gate.txt",
+      "integrity_sha256": "7507b82fd034391c3cc6a963ca4b79e353d8ad41fcbc7ffff87beeb59824b565"
+    }
+  ],
+  "not_run": [
+    "No build or image/container/remote CI",
+    "No deployment/SSH/provider/Patient/FHIR/ERP/production DB",
+    "Actual source/license/clinical/configuration/backup/runtime acceptance"
+  ],
+  "clinical_release_state": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "159a3152f84b151fa5f12ef3e2b4ed3f26453bb764d2b63dfbd2e0c13c2419e2"
+}

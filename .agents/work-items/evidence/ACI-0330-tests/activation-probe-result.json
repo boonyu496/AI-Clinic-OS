@@ -1,0 +1,18 @@
+{
+  "work_item_id": "ACI-0330",
+  "result": "PASS",
+  "source_sha": "56250f41393c6b816d887e8a41a543a23a3aae30",
+  "accepted_controls_sha": "8211e07bc0c353172f27692d50d85d8a153dd4c4",
+  "acceptance": "AP-032901",
+  "required_items": 20,
+  "protected_business_paths": 873,
+  "unchanged_controls": 155,
+  "unchanged_control_hash": "02d2fb1bc9a908b51e482b3f49a7786d985830279533ec2e80873d02839acb69",
+  "missing_activation": "REJECTED",
+  "wrong_ap_raw_reference": "REJECTED",
+  "original_registry_ref": "UNCHANGED",
+  "deployment_authorized": false,
+  "no_build": true,
+  "no_deploy": true,
+  "evidence_grade": "LOCAL_GIT_REAL_ACCEPTANCE_SOURCE_ONLY"
+}

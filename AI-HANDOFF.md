@@ -20550,3 +20550,8 @@ ode output/playwright/verify-adaptive-excel-intake.cjs：退出码 0，全 9 步
 ## codex@host | 2026-10-08T14:35:30.313285+00:00 | ACI-0329额度中断后续接与软件门禁收尾
 
 状态AWAITING_VALIDATION；0328已AP-032801签收，本0329未接受/未激活。完成版本化接受清单873路径/20必交项、原0320/0321授权关联与原件校验、实际入口接线；纠正任务请求前工单残留验收条款。原70+新26合同测试PASS/0skip，真实source-only PASS，实际release/build缺激活严格拒绝且无工件。变更仅门禁/schema/CI与治理文档证据，原registry/AP/VR/tag和业务字节保留，无迁移/API/依赖或数据所有权/权限/审计/医师确认变化。精确Candidate/直接Parent/review_base及后续治理结果见新pin与checks；不build/push/merge/deploy/SSH/provider/真实Patient/生产DB。下一步非实施者fresh exact逐路径独立复核后交所有者；完整W04/W12 PARTIAL、W06/W13/W16不越过、GO_LIVE_WITHHELD。建议技能karpathy-guidelines。
+
+
+## codex@host | 2026-10-08T15:04:01.545022+00:00 | ACI-0329签收与ACI-0330受控metadata激活
+
+状态：0329/AP-032901 ACCEPTED软件；0330 AWAITING_VALIDATION。按本次直接所有者授权核独立VR-032901/self/raw/exact146后签收并冻结原8211e07b，metadata后继只填真实AP引用；registry/custody/控制及873业务字节不改。96合同测试PASS/0skip，实际来源20必交项/873路径PASS，缺activation/错AP raw实际拒绝；source-only门禁PASS不是正式构建/部署批准，新metadata待其他AI独立复核。变更仅签收/selector/工单及文档证据，Medplum临床/ERP运营/知识归属、医师确认/权限/租户/审计不变，无API/迁移/依赖/业务改动；不build/push/merge/deploy/SSH/provider/真实Patient/生产DB。最终精确候选/治理/共享保全结果另补记；完整W04/W12 PARTIAL、W06/W13/W16不越依赖、GO_LIVE_WITHHELD。下一步不同AI exact metadata复核再交所有者，后续正式构建源/批次/资料/配置/恢复/运行准备须分别满足；建议karpathy-guidelines。

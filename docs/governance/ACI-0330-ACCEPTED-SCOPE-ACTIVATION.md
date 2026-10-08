@@ -19,3 +19,8 @@
 回滚是另一个受控metadata后继将activation引用恢复为null或恢复本前驱8211e07bc0c353172f27692d50d85d8a153dd4c4对应的完整受控源；不移动标签、不删除AP/VR、不用旧registry覆盖新业务、不自动回退DB。共享工作树未执行selector激活，执行只发生于隔离候选。
 
 Medplum/FHIR临床、ERP运营与知识归属、医师确认/租户/权限/审计均不变。无业务/API/schema/迁移/依赖或临床政策变化。
+
+
+## 本次实施自测结果
+
+96合同测试PASS/0skip；实际AP-032901/Git来源激活成功，20必交项/873路径，缺activation及错误AP raw引用实际拒绝；全部控制字节与原接受候选相同。check-release-gate实际PASS（LOCAL_SOURCE_ONLY/no_deploy=true）。没有调用build/deploy。新0330metadata候选待独立复核；旧0329软件签收不替代本后继复核或正式构建源/发布许可。

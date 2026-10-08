@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0330",
+  "correlation_id": "0330a001-2026-4316-a316-000000000002",
+  "causation_id": "0330a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0330-owner-execution-request.md",
+        "integrity_sha256": "ce7b7f14832240d633d6988e5b2b08084e61f4fbab9d016aa5dcbdc3382b3089",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "本次直接签收及下一受控metadata任务授权，不含构建部署"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "0330a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0330-implementation-tests.json",
+      "integrity_sha256": "999c370111c2e1b5b9e7f4b799c6d82ad23fa7b1df26703b5e7aa1a51c2dc791",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "本地受控metadata/来源与拒绝证据，非构建部署或独立验收"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0330-ACCEPTED-SCOPE-ACTIVATION.md",
+      "integrity_sha256": "efb85b073a4d98bfd5a5735e315a465fede1f1284091a474140d1ab4401a1617",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "本地受控metadata/来源与拒绝证据，非构建部署或独立验收"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0330-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0330-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "已接受0329清单受控metadata激活：真实AP/Git20必交项/873路径和source-only入口PASS，96合同测试PASS，全部控制字节保全；新metadata候选待独立复核，无构建部署。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0330-implementation-tests.json",
+      "integrity_sha256": "999c370111c2e1b5b9e7f4b799c6d82ad23fa7b1df26703b5e7aa1a51c2dc791",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "本地受控metadata/来源与拒绝证据，非构建部署或独立验收"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0330-ACCEPTED-SCOPE-ACTIVATION.md",
+      "integrity_sha256": "efb85b073a4d98bfd5a5735e315a465fede1f1284091a474140d1ab4401a1617",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "本地受控metadata/来源与拒绝证据，非构建部署或独立验收"
+    }
+  ],
+  "contracts_produced": [
+    "AcceptedScopeActivationMetadata@ACI0330"
+  ],
+  "risk_and_fallback": "仅本地来源门禁激活，控制/registry/custody/业务漂移与缺/错凭单仍失败关闭；正式构建源/批次/来源/运行门禁保留。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "AP-032901与原exact146/VR self/raw/tag/tree一致，原接受字节保全",
+      "真实acceptedScope及release source-only核对20必交项/873路径通过，拒绝缺AP/篡改/控制及业务漂移",
+      "已接受控制/registry/custody与共享HEAD/index/业务保持，schema/治理/精确总账与中文交接齐备",
+      "activation仅本地软件来源门禁，不等于正式构建源AP/批次/部署权限，新候选待非实施者复核"
+    ],
+    "blocked_by": [
+      "Independent metadata exact-candidate review",
+      "Formal build-source/batch/license/configuration/recovery/runtime gates"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0330-implementation-tests.json",
+      "integrity_sha256": "999c370111c2e1b5b9e7f4b799c6d82ad23fa7b1df26703b5e7aa1a51c2dc791",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "本地受控metadata/来源与拒绝证据，非构建部署或独立验收"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0330-ACCEPTED-SCOPE-ACTIVATION.md",
+      "integrity_sha256": "efb85b073a4d98bfd5a5735e315a465fede1f1284091a474140d1ab4401a1617",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "本地受控metadata/来源与拒绝证据，非构建部署或独立验收"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0330-owner-execution-request.md",
+      "integrity_sha256": "ce7b7f14832240d633d6988e5b2b08084e61f4fbab9d016aa5dcbdc3382b3089",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "本地受控metadata/来源与拒绝证据，非构建部署或独立验收"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "843eca1959f39971c809e8bbdb2b342091bdb8dc936202e955c762402b82bbd2"
+}

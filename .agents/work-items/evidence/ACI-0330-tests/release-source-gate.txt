@@ -1,0 +1,1 @@
+RELEASE_GATE=PASS accepted_items=20 evidence=LOCAL_SOURCE_ONLY no_deploy=true
