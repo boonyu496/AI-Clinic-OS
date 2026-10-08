@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0328",
   "title": "W24已签收软件包含与发布门禁前置核对",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -31,7 +31,10 @@
     "AI-ONDUTY.md",
     "AI-HANDOFF.md",
     ".gitattributes",
-    ".agents/work-items/evidence/ACI-0327-owner-acceptance-check.json"
+    ".agents/work-items/evidence/ACI-0327-owner-acceptance-check.json",
+    ".agents/work-items/approvals/ACI-0328-owner-final-acceptance.json",
+    ".agents/work-items/validation-reports/ACI-0328-VR-032801.json",
+    ".agents/work-items/validation-reports/ACI-0328-VR-032801.md"
   ],
   "forbidden_actions": [
     "不改业务/发布门禁实现、旧AP/VR/tag/迁移或原接受scope；不自签后继接受",
@@ -46,19 +49,23 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "codex@host",
-  "validation_principal": "verification-release@independent",
+  "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0328.json",
     "integrity_sha256": "dc2296193d5f676ece9742fbebe478ffdccb255641038b5838334653e265f688"
   },
-  "integrity_sha256": "5007ec6519b89aee9585272127bedfc8267e42ba34f3a773e1afa666db21cd8e",
+  "integrity_sha256": "fa25fbb2452899c5bd60e326439e1960dc2cd6c2a49c92640678d3c5301b3b08",
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0328-owner-next-request.md",
-    "integrity_sha256": "9a0410e9b4be3bbbe29bad7dd7cd0d7711e32d8ed4ddc99864011b4a4f7fa916"
+    "uri": "repo://.agents/work-items/approvals/ACI-0328-owner-final-acceptance.json",
+    "integrity_sha256": "f1b679e95c93853ca126bf6079d0b944b98e755c2796263da841daad181996af"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0328.json",
     "integrity_sha256": "b6c706c76def774ab7b30a47f7046e865b48d35e8790d24bcb2b666db491a933"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0328-VR-032801.json",
+    "integrity_sha256": "7ffc536aff086ae21ac19fbaf79a3b3d7384855fe23798fab2b937ea39990a46"
   }
 }

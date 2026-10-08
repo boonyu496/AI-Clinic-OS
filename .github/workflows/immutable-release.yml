@@ -23,6 +23,8 @@ jobs:
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
       - name: Test immutable release rejection paths
-        run: node --test .agents/scripts/release-gate.test.mjs
+        run: node --test .agents/scripts/release-gate.test.mjs .agents/scripts/accepted-scope-successor.test.mjs
+      - name: Validate versioned successor source evidence without activation
+        run: node .agents/scripts/accepted-scope-successor-check.mjs
       - name: Verify accepted inclusion and release entry wiring
         run: node .agents/scripts/check-release-gate.mjs

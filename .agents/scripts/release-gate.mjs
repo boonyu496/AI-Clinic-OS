@@ -3,6 +3,11 @@ import path from "node:path";
 import { createHash, createPublicKey, verify } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { canonicalHash } from "./request-fulfillment.mjs";
+import {
+  scopeSelector,
+  activeSuccessorScope,
+  validateSuccessorScope,
+} from "./accepted-scope-successor.mjs";
 
 export const sha256 = (bytes) =>
   createHash("sha256").update(bytes).digest("hex");
@@ -133,6 +138,18 @@ export function cleanSource(root, candidate) {
   };
 }
 export function acceptedScope(root, candidate) {
+  const h = {
+    git,
+    gitHashes,
+    sha256,
+    inside,
+    safeRelative,
+    readRef,
+    checkAcceptance,
+    requireGate,
+  };
+  const selector = scopeSelector(root, candidate, h);
+  if (selector) return activeSuccessorScope(root, candidate, selector, h);
   const registry = JSON.parse(
     fs.readFileSync(
       path.join(
@@ -238,6 +255,21 @@ export function acceptedScope(root, candidate) {
       ),
     ),
   };
+}
+export function successorScopePreflight(root, candidate) {
+  const h = {
+    git,
+    gitHashes,
+    sha256,
+    inside,
+    safeRelative,
+    readRef,
+    checkAcceptance,
+    requireGate,
+  };
+  const selector = scopeSelector(root, candidate, h);
+  requireGate(selector, "SCOPE_SELECTOR_REQUIRED");
+  return validateSuccessorScope(root, candidate, selector.registry_ref, h);
 }
 export function hashFiles(root) {
   const entries = {};

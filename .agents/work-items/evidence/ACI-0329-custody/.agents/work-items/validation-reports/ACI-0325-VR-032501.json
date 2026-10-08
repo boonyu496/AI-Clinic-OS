@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-032501",
+  "work_item_id": "ACI-0325",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INTEGRATION",
+  "commit_or_tree_ref": "caaef665c625913ce081ace9d555fb0dbb001704",
+  "commands": [
+    "git worktree add --detach C:/Temp/clinic-aci0325-review-caaef665 caaef665c625913ce081ace9d555fb0dbb001704",
+    "corepack pnpm --filter @ai-clinic/doctor-web test src/workspace/EncounterDiagnosisPanel.test.tsx src/api/clinic-api.test.ts",
+    "corepack pnpm --filter @ai-clinic/doctor-web test -- EncounterDiagnosisPanel clinic-api",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/application/clinical-record-application-service.test.ts src/application/clinical-write-reconciler.test.ts src/routes/clinical-records.test.ts src/domain/clinical-records.test.ts src/domain/prescription-safety.test.ts --maxWorkers=2",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/diagnosis-code-catalog.test.ts src/domain/clinical-safety-regression.suite.test.ts src/routes/prescription-safety.test.ts src/testing/accepted-integration-inclusion.test.ts --maxWorkers=2",
+    "corepack pnpm -r run typecheck",
+    "corepack pnpm -r run build",
+    "corepack pnpm exec eslint apps/doctor-web/src/api/clinic-api.ts apps/doctor-web/src/api/clinic-api.test.ts apps/doctor-web/src/workspace/EncounterDiagnosisPanel.tsx apps/doctor-web/src/workspace/EncounterDiagnosisPanel.test.tsx services/integration/src/application/clinical-record-application-service.ts services/integration/src/application/clinical-record-application-service.test.ts",
+    "corepack pnpm exec prettier --check apps/doctor-web/src/api/clinic-api.ts apps/doctor-web/src/api/clinic-api.test.ts apps/doctor-web/src/workspace/EncounterDiagnosisPanel.tsx apps/doctor-web/src/workspace/EncounterDiagnosisPanel.test.tsx services/integration/src/application/clinical-record-application-service.ts services/integration/src/application/clinical-record-application-service.test.ts",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "node --test .agents/scripts/release-gate.test.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs"
+  ],
+  "results": [
+    {
+      "command": "fresh detached checkout & exact candidate verification (caaef665, parent 945a4ea2, review base 945a4ea2)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0325-VR-032501.md",
+        "integrity_sha256": "2b8d36e26c2655a804ce4ab7502ddeb97d76dbef635bb9e251a533d9c6dac57f"
+      }
+    },
+    {
+      "command": "56 files vs review base matching allowed_paths and candidate pin",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0325-VR-032501.md",
+        "integrity_sha256": "2b8d36e26c2655a804ce4ab7502ddeb97d76dbef635bb9e251a533d9c6dac57f"
+      }
+    },
+    {
+      "command": "Doctor-web diagnosis panel and client tests (30 PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0325-VR-032501.md",
+        "integrity_sha256": "2b8d36e26c2655a804ce4ab7502ddeb97d76dbef635bb9e251a533d9c6dac57f"
+      }
+    },
+    {
+      "command": "Doctor-web full regression (61 files, 367 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0325-VR-032501.md",
+        "integrity_sha256": "2b8d36e26c2655a804ce4ab7502ddeb97d76dbef635bb9e251a533d9c6dac57f"
+      }
+    },
+    {
+      "command": "Integration core replay & application tests (5 files, 102 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0325-VR-032501.md",
+        "integrity_sha256": "2b8d36e26c2655a804ce4ab7502ddeb97d76dbef635bb9e251a533d9c6dac57f"
+      }
+    },
+    {
+      "command": "Integration safety & catalog regression (4 files, 46 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0325-VR-032501.md",
+        "integrity_sha256": "2b8d36e26c2655a804ce4ab7502ddeb97d76dbef635bb9e251a533d9c6dac57f"
+      }
+    },
+    {
+      "command": "Typecheck and build across workspace packages PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0325-VR-032501.md",
+        "integrity_sha256": "2b8d36e26c2655a804ce4ab7502ddeb97d76dbef635bb9e251a533d9c6dac57f"
+      }
+    },
+    {
+      "command": "ESLint & Prettier on modified business files PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0325-VR-032501.md",
+        "integrity_sha256": "2b8d36e26c2655a804ce4ab7502ddeb97d76dbef635bb9e251a533d9c6dac57f"
+      }
+    },
+    {
+      "command": "Governance suite (governance, work-items, request-fulfillment tests 25, release-gate tests 45, handoffs 193, sensitive-logs PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0325-VR-032501.md",
+        "integrity_sha256": "2b8d36e26c2655a804ce4ab7502ddeb97d76dbef635bb9e251a533d9c6dac57f"
+      }
+    },
+    {
+      "command": "Adversarial negative probes (exact Condition replay, audit fail-closed 503, version mismatch rejection, write gateway call count 0 PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0325-VR-032501.md",
+        "integrity_sha256": "2b8d36e26c2655a804ce4ab7502ddeb97d76dbef635bb9e251a533d9c6dac57f"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate SHA caaef665c625913ce081ace9d555fb0dbb001704 verified in clean isolated worktree",
+    "Parent 945a4ea2062fe2dd9d12fc4fb976c64b82c6c7b0 and review base verified",
+    "56 files 100% matched with allowed_paths and candidate pin",
+    "SUCCEEDED write intent condition replay strictly bound to idempotencyReference and exact ConditionDto match",
+    "Condition replay read audit fail-closed verified (throws 503, writes zero new condition)",
+    "Frontend operation locked and original key displayed on unverifiable outcomes",
+    "Re-check button reuses original operation key without allocating new UUID",
+    "Encounter switch isolates stale responses via epoch guard",
+    "Full workspace typecheck, build, lint, format and governance suite PASS"
+  ],
+  "unverified_items": [
+    "真实远程 Medplum/FHIR 服务端运行时 Condition 回读未执行",
+    "官方 2022 现行汇总版目录与小诊所临床适用性纳入范围尚未完成",
+    "完整 W04 保持 PARTIAL，依赖项 W06 不越过，GO_LIVE_WITHHELD 保持",
+    "W11 真实设备/麦克风/ASR 联调未完成",
+    "严格不代项目所有者进行最终验收，等待 project_owner@ai-clinic-os 人工门禁审查"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0325-VR-032501.md",
+      "integrity_sha256": "2b8d36e26c2655a804ce4ab7502ddeb97d76dbef635bb9e251a533d9c6dac57f"
+    }
+  ],
+  "integrity_sha256": "819591cdb4a4bbe4d26668a50f6bec1d2cd8912a3b8c49ced0eedd9726cb3965"
+}

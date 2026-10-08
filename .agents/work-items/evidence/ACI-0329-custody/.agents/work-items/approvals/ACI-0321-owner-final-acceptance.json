@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-032101",
+  "work_item_id": "ACI-0321",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-08T07:58:23.389Z",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0321-owner-acceptance-and-next-preparation.md",
+    "integrity_sha256": "976e2814cf574a14871acd6b5f34fe9e83e182a7731659857cde713c7971ed54"
+  },
+  "accepted_candidate": {
+    "commit_sha": "b2a90a3e64a1cab1a5c313eb83538f67843163c5",
+    "parent_sha": "34b0aab3d2f4b72eb882ac1d7ddebc3e904a1e13",
+    "review_base_sha": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+    "tree_sha": "7d78d3d666ab52fede9ce91a98e9ee579db900bb",
+    "validation_report": "VR-032101"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0321-VR-032101.json",
+      "integrity_sha256": "b13c04a3ba93bddfd89d396ab7b31c81f19fd77035a2cab6f6f3771cbe287049"
+    }
+  ],
+  "acceptance_scope": "W11/ACI-0321独立VR覆盖的软件修补与累计代码审查范围（含0320两路径），仅软件OWNER_ACCEPTED；未签收完整W11、独立PG/实体录音/真实ASR/privacy/runtime。ACI-0320原候选与原状态历史保留，禁止把历史PG自测当本次独立PG通过。",
+  "remaining_gates": [
+    "真实物理手机麦克风采音与零分片真实硬件根因待现场实机验证",
+    "独立真实 PostgreSQL 测试本轮未重跑（ACI-0320 真实PG证据作为历史参考保留）",
+    "真实外部 ASR、LLM、Medplum FHIR 写入及 OIDC 跨域会话未执行",
+    "W11 执行卡整体保持 PARTIAL / GO_LIVE_WITHHELD"
+  ],
+  "evidence_notes": [
+    "VR后端1834 PASS并明确53 SKIP；skip不是集成验证。validation_mode字段不是证据等级证明。",
+    "实际实体零分片根因仍未确认；本签收不改变空音频安全拒绝、同意/权限/租户/审计或医师确认政策。"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B1",
+    "status": "RELEASE_PENDING",
+    "reason": "独立PG与设备/ASR/runtime未验证，W02接受scope后继和正式发布授权未齐"
+  },
+  "deployment_authorized": false,
+  "push_authorized": false,
+  "merge_authorized": false,
+  "integrity_sha256": "ebad6a1fe5c14eb177b66f4ac6deb9f1d80c0ddd22f73ae2109aef02f600066c"
+}

@@ -344,3 +344,8 @@ W02/B0新增受控入口 node infra/operations/release/release-production.mjs，
 ## 2026-10-08 ACI-0317软件后继
 
 W03新平台装配软件候选；真实Dex/同账号TOTP/Compose未验证，不授权实际装配或部署。
+
+
+## ACI-0329版本化接受清单后继（DRAFT）
+
+既有不可变发布入口新增source-only前置与版本2选择器，原registry/接受历史保持；无本软件独立VR/AP时activation=null、实际build拒绝。详见[版本化合同](./governance/ACI-0329-VERSIONED-ACCEPTED-SCOPE.md)。不替代批次/真实配置/知识/恢复/发布授权。

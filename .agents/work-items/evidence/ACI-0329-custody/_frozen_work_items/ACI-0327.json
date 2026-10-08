@@ -1,0 +1,82 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0327",
+  "title": "W12来源边界F01-F04软件返修",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "W12/KNOW-01：按ACI-0322 F01-F04补来源许可一致性、原件/版本/审核与历史检索隔离；说明书导入/审核/生效绑定服务器登记许可及具体产品。保留原0322红灯和所有接受历史。",
+  "non_goals": [
+    "不制造真实许可/原件/临床审核；不发布真实知识或改历史ACTIVE记录",
+    "不改旧AP/VR/tag/迁移；不push/merge/deploy/SSH/真实患者/provider/生产DB",
+    "不自签最终验收；完整W12/W04 PARTIAL、GO_LIVE_WITHHELD"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/knowledge-provenance*",
+    "services/integration/src/domain/knowledge-source-catalog*",
+    "services/integration/src/domain/knowledge-review*",
+    "services/integration/src/domain/knowledge-retrieval*",
+    "services/integration/src/domain/knowledge-western-ingestion.ts",
+    "services/integration/src/domain/knowledge-western-import-entry.ts",
+    "services/integration/src/domain/knowledge-drug-instruction*",
+    "services/integration/src/routes/knowledge-drug-instructions*",
+    "services/integration/src/database/knowledge-reference-catalog-repository*",
+    "services/integration/src/database/knowledge-drug-instruction-postgres.test.ts",
+    "services/integration/src/database/knowledge-provenance*",
+    "services/integration/src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts",
+    "services/integration/migrations/0078_knowledge_release_provenance.sql",
+    "services/integration/src/ports/knowledge-reference-catalog-repository.ts",
+    ".agents/work-items/ACI-0327.json",
+    ".agents/work-items/task-requests/ACI-0327.json",
+    ".agents/work-items/agent-outputs/ACI-0327.json",
+    ".agents/work-items/evidence/ACI-0327-*",
+    ".agents/work-items/handoffs/ACI-0327.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "docs/governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    "services/integration/src/database/knowledge-source-catalog-repository.ts"
+  ],
+  "forbidden_actions": [
+    "不制造真实许可/原件/临床审核；不发布真实知识或改历史ACTIVE记录",
+    "不改旧AP/VR/tag/迁移；不push/merge/deploy/SSH/真实患者/provider/生产DB",
+    "不自签最终验收；完整W12/W04 PARTIAL、GO_LIVE_WITHHELD"
+  ],
+  "acceptance_criteria": [
+    "原0322不可变探针四反例转绿且两控制保持通过",
+    "缺/冲突/过期来源失败关闭；合成与官方身份L0区分；许可说明书严格产品映射",
+    "审核/审计/作用域/原键未知提交与历史记录保全；新增迁移不回填假可信",
+    "相称领域/HTTP/真实隔离PostgreSQL测试，精确候选等待其他AI复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0327-owner-repair-request.md",
+    "integrity_sha256": "ec31d3515deeef566ac6652f1ed90ba866ecd61ce879ed3f01249a637c4f6323"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0327.json",
+    "integrity_sha256": "6996fba720250b4c8a6275d87cf3265eb654e6e544fcee2e426dce1f1c807ab3"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0327.json",
+    "integrity_sha256": "c1ba7b7f10fafff337f8bab6a5e08f6bc1348db390c0715114369b8e500373a6"
+  },
+  "integrity_sha256": "7bdef6dce3f1a8299148ffe448b4cef07c35af89e85da74d0d547bfba475f476"
+}

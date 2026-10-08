@@ -1,0 +1,81 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0325",
+  "title": "W04原诊断确认结果精确回读与页面切患者隔离",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "W04诊断确认结果回读子项：以原幂等写回执绑定scope/Patient/Encounter/资源ID/版本和完整system+code，SUCCEEDED不能通过同码猜测或再写。确认页面切就诊后旧异步响应不能更新新页面或触发旧回读。沿既有合法六码复现/修复，不使DRAFT目录生效。",
+  "non_goals": [
+    "不激活DRAFT、不增加诊断码、不修改来源许可/临床审批/确认/资格/租户/审计政策",
+    "不改原AP/VR/tag/旧迁移，不做真实患者/Medplum/Provider/生产写入或push/merge/deploy/SSH",
+    "不越W06，不把单测/模拟HTTP/浏览器称真实FHIR/E2E或完整W04通过"
+  ],
+  "allowed_paths": [
+    "services/integration/src/application/clinical-record-application-service.ts",
+    "services/integration/src/application/clinical-record-application-service.test.ts",
+    "apps/doctor-web/src/workspace/EncounterDiagnosisPanel.tsx",
+    "apps/doctor-web/src/workspace/EncounterDiagnosisPanel.test.tsx",
+    "docs/governance/ACI-0325-W04-DIAGNOSIS-READBACK.md",
+    "docs/03-FHIR-DATA-MODEL.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".agents/work-items/ACI-0325.json",
+    ".agents/work-items/task-requests/ACI-0325.json",
+    ".agents/work-items/agent-outputs/ACI-0325.json",
+    ".agents/work-items/evidence/ACI-0325-*",
+    ".agents/work-items/handoffs/ACI-0325.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".gitattributes",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".agents/work-items/approvals/ACI-0324-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0324-owner-acceptance-and-next-request.md",
+    ".agents/work-items/validation-reports/ACI-0324-VR-032401.json",
+    ".agents/work-items/validation-reports/ACI-0324-VR-032401.md",
+    ".agents/work-items/evidence/ACI-0324-candidate.json",
+    ".agents/work-items/evidence/ACI-0324-accepted-freeze.json",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/api/clinic-api.test.ts"
+  ],
+  "forbidden_actions": [
+    "不激活DRAFT、不增加诊断码、不修改来源许可/临床审批/确认/资格/租户/审计政策",
+    "不改原AP/VR/tag/旧迁移，不做真实患者/Medplum/Provider/生产写入或push/merge/deploy/SSH",
+    "不越W06，不把单测/模拟HTTP/浏览器称真实FHIR/E2E或完整W04通过"
+  ],
+  "acceptance_criteria": [
+    "先在实际service与React组件构造失败反馈回路：同码错记录/成功回执结果缺失或版本错/切人迟到成功与失败",
+    "成功原键只能使用原idempotencyReference与回执ID/version准确结果，全编码system+code与确认状态一致；缺失/错绑/读取失败不得新增Condition或改旧回执",
+    "敏感原结果读取沿既有审计事件/actor/context/resource/correlation，审计失败不返回结果、不重写原成功事件",
+    "切患者/profile变化、晚成功/晚失败不触发旧回读/状态；当前合法确认与人工确认保留；服务端schema/权限/scope/审计安全回归通过",
+    "新HIGH候选独立复核及所有者接受；数据目录现行/资料纳入与实际FHIR/browser运行矩阵仍显式未验证",
+    "当前页面内诊断确认保留原键/请求，未核实结果禁止新签署并按原键核对；typed client验证响应身份/编码/确认字段。刷新/跨标签恢复未覆盖，仍不关闭完整W04。"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0325-owner-task-request.md",
+    "integrity_sha256": "3845357569e29faf2670e0f28adbf105f70bc4341a717d0081e0449f82a6492e"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0325.json",
+    "integrity_sha256": "ad79873c9fc249bde906d6043e60fcb7fe738e8bb60dc5d3459ba930f9d47414"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0325.json",
+    "integrity_sha256": "bd7899ba291fcf2d1dab26182a764eafd170e464fdbd742d39a66f1f6311881f"
+  },
+  "integrity_sha256": "a82af9d77de77f92b52362559601f32132a7f8bece117fd71f5ccb6527cfd7c7"
+}

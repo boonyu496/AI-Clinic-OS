@@ -175,3 +175,8 @@ Python9个受控输入/输出保护反例；实际XLS两次全量byte/digest一�
 ## ACI-0327 软件后继（DRAFT，待独立复核）
 
 原F01-F04探针保持不可变，新增来源/许可/产品/独立审核/旧向量回归及真实隔离PostgreSQL迁移、审计失败、原键提交回执丢失测试；合成知识不冒作临床/生产验收。见 [来源返修合同](./governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md)。
+
+
+## ACI-0329接受清单回归
+
+版本2合同用临时Git和显式合成AP/VR验证合法后继与漏项、未知迁移、未授权scope、raw/tag/控制漂移和缺激活拒绝；原70项门禁回归保留。真实候选source-only核对与build拒绝为本地源/入口证据，无Docker、远端CI或生产验证。

@@ -63,3 +63,8 @@ node .agents/scripts/check-request-fulfillment.mjs --base <完整Parent SHA>
 ```
 
 新增immutable-release.yml直接执行前两项；原agent-governance.yml和package.json保留W00签收字节，避免把旧证据改成新PASS。合并保护是否要求新job、远端执行是否通过均须实证。本地临时Ed25519、临时Git仓库和模拟运行字节只验证合同与拒绝分支，不是Docker/主机/第三方集成/生产证据。
+
+
+## ACI-0329版本2接受清单后继（DRAFT）
+
+旧registry和manifest合同保持。新增 `node .agents/scripts/accepted-scope-successor-check.mjs` 只验证source evidence，绝不授权build。版本选择器必须检入；真实build/deploy仍经acceptedScope。activation=null时RELEASE_SCOPE_AWAITING_ACCEPTANCE；只有新工单独立VR/AP批准并通过控制字节/原件验证，受控metadata后继才能激活。正式构建源AP和所有既有生产签名凭单仍另行需要。详见docs/governance/ACI-0329-VERSIONED-ACCEPTED-SCOPE.md。

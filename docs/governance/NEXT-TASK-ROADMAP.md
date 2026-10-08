@@ -405,3 +405,8 @@ AP-032601签收W04来源核查（非现行目录/完整W04）；官方原件处�
 ## ACI-0327签收与ACI-0328/W24前置核对
 
 所有者直接接受273f5263，AP-032701/freeze登记。W04/W12真实来源仍外部等待，W06/W13/W16不可领取；已执行W24只读源包含与W02拒绝核对，ACI-0328待非实施者复核。下一最小软件子项为W02/W24版本化接受scope与精确后继登记；保留旧registry/接受原件，不构建部署，GO_LIVE_WITHHELD。
+
+
+## ACI-0328签收与ACI-0329 W02/W24后继
+
+AP-032801/freeze绑定ea7740bc，只读前置接受；当前执行版本化scope软件后继0329，保留原scope/AP/VR/tag与资料门禁。下一步不同AI按exact累计范围复核，再交所有者。activation=null，W04/W12实际原件及许可/纳入/runtime未齐，W06/W13/W16不越过，无build/deploy，GO_LIVE_WITHHELD。

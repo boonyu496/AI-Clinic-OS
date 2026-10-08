@@ -1,0 +1,71 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0329",
+  "title": "W02/W24版本化接受清单与合法后继门禁",
+  "construction_phase": "INTEGRATION",
+  "status": "READY_FOR_IMPLEMENTATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "W02/W24 REL-01/REL-03：按已接受0328核对结果实现版本化来源/接受清单，保留旧scope；授权工单/独立VR/AP/tag及原blob绑定，全部已接受项/变化路径完整，真实入口接线且未接受软件控制后继拒绝。",
+  "non_goals": [
+    "不改旧scope、AP/VR/tag及已接受业务/迁移；不代签本候选接受",
+    "不build/merge/push/deploy/SSH或真实患者/provider/生产DB；不解除W04/W12实际资料及W06/W13/W16依赖",
+    "不把临时Git/合成凭单称生产或真实负责人批准，不自动启用draft scope"
+  ],
+  "allowed_paths": [
+    ".agents/scripts/release-gate.mjs",
+    ".agents/scripts/check-release-gate.mjs",
+    ".agents/scripts/accepted-scope-successor*",
+    ".agents/schemas/accepted-scope-successor.schema.json",
+    ".agents/work-items/ACI-0329.json",
+    ".agents/work-items/task-requests/ACI-0329.json",
+    ".agents/work-items/agent-outputs/ACI-0329.json",
+    ".agents/work-items/evidence/ACI-0329-*",
+    ".agents/work-items/evidence/accepted-scope-active.json",
+    ".agents/work-items/handoffs/ACI-0329.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "docs/governance/ACI-0329-VERSIONED-ACCEPTED-SCOPE.md",
+    "infra/operations/release/README.md",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".gitattributes",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    ".github/workflows/immutable-release.yml",
+    ".agents/work-items/approvals/ACI-0321-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0321-*",
+    ".agents/work-items/validation-reports/ACI-0321-VR-032101.*"
+  ],
+  "forbidden_actions": [
+    "不改旧scope、AP/VR/tag及已接受业务/迁移；不代签本候选接受",
+    "不build/merge/push/deploy/SSH或真实患者/provider/生产DB；不解除W04/W12实际资料及W06/W13/W16依赖",
+    "不把临时Git/合成凭单称生产或真实负责人批准，不自动启用draft scope"
+  ],
+  "acceptance_criteria": [
+    "旧门禁45项保留通过；合法接受后继及新增路径通过完整来源验证",
+    "漏必交项/路径、未批准变化、授权scope不符、篡改AP/VR/tag/raw、未知迁移均失败关闭",
+    "版本化registry和控制实现须独立VR/AP绑定后激活；未接受本软件后继在实际入口仍阻断",
+    "原接受/共享业务/index保全，schema/治理/精确源与中文交接齐备"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0329.json",
+    "integrity_sha256": "3b176cbff358a1802bae971ddfd702920ba6d958b9be59cebc88e1bf53e2ea20"
+  },
+  "integrity_sha256": "3b4d7ec80f506a41151e8bd40be35afb9b7a592f737897fde564b189225c190f",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0329-owner-execution-request.md",
+    "integrity_sha256": "04a6069df341b8492f1452b87a78f9e9c13991d4f2d697d5b8b06a6d922f7959"
+  }
+}

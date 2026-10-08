@@ -1,0 +1,291 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0321",
+  "execution_card": "W11",
+  "slice": "MOBILE_STOP_UPLOAD_SOFTWARE_SUCCESSOR_PLUS_UNACCEPTED_0320_NOT_FULL_W11",
+  "candidate_sha": "b2a90a3e64a1cab1a5c313eb83538f67843163c5",
+  "parent_sha": "34b0aab3d2f4b72eb882ac1d7ddebc3e904a1e13",
+  "review_base_sha": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+  "tree_sha": "7d78d3d666ab52fede9ce91a98e9ee579db900bb",
+  "branch": "codex/aci0321-scribe-stop-upload",
+  "implementation_worktree": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0321-scribe-stop-upload\\Clinic Management System",
+  "status": "AWAITING_INDEPENDENT_VALIDATION",
+  "evidence_grade": "CONTROLLED_FRONTEND_AND_BACKEND_LOCAL_REGRESSION_NOT_PHYSICAL_PHONE_PROVIDER_OR_CURRENT_PG_REVALIDATION",
+  "incremental_changed_paths": 31,
+  "changed_paths": 63,
+  "business_changed_paths": [
+    "apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
+    "apps/doctor-web/src/ClinicalScribeCapturePage.tsx",
+    "services/integration/src/database/clinical-scribe-capture-binding.postgres.test.ts",
+    "services/integration/src/database/clinical-scribe-capture-repository.ts"
+  ],
+  "files": {
+    ".agents/work-items/ACI-0319.json": {
+      "raw_sha256": "3f9950cd3bad5bea0ebd47c0784d97b94dbc2126ab3147401486f7f952b064e3",
+      "git_blob": "b190f3a155fce3ac245e53246d7d6e1d794be023"
+    },
+    ".agents/work-items/ACI-0320.json": {
+      "raw_sha256": "57bb6c56b90d82e6ac963ef193d6c9e217189c6a24550d6754d0b565bb7eced3",
+      "git_blob": "58df08f8258f5cde02b473f39372e6f7b0ffac4e"
+    },
+    ".agents/work-items/ACI-0321.json": {
+      "raw_sha256": "397fae38de51e89b4f7188f2d3dfc0263df6604de9fe662eaac224018d0343c7",
+      "git_blob": "2a8ae7f4404d346a6f53553a27a835cc4cd9f920"
+    },
+    ".agents/work-items/agent-outputs/ACI-0320.json": {
+      "raw_sha256": "5ab74b92df675135dfc2c38c72e005a00db179065fc297801b69104ce65c86e7",
+      "git_blob": "f68ab706453a2d5b0c2eb96ca1f89b01fd3342cd"
+    },
+    ".agents/work-items/agent-outputs/ACI-0321.json": {
+      "raw_sha256": "02424ffa7a0ba6e25747ca70ef769766b4266a83ee3b4a1f9bc60e1a9ada54d7",
+      "git_blob": "0445183058968054c9ee079e606a424fe1c37c64"
+    },
+    ".agents/work-items/approvals/ACI-0319-owner-final-acceptance.json": {
+      "raw_sha256": "98e542f8b365b611a181e9345462ffcf462e217dd8ce54d43e4608a893276dc1",
+      "git_blob": "cf54f77bfbb73a8abb5d546e7905f09c3af4714c"
+    },
+    ".agents/work-items/evidence/ACI-0319-accepted-freeze.json": {
+      "raw_sha256": "5115c2666a2e1fbc39d346f58e9a4f817c9e63ab36ed3a3947d826bc6191a99f",
+      "git_blob": "511e18e5bd33cf37b21cfd8b645adaf36d3618e5"
+    },
+    ".agents/work-items/evidence/ACI-0319-candidate.json": {
+      "raw_sha256": "6090aa9802396123caf1bf3b185dfaf419b17d30dc1591e5788589310ad9b481",
+      "git_blob": "f8efb933bf98440909bfffb8d49556319528fb77"
+    },
+    ".agents/work-items/evidence/ACI-0319-pre-acceptance-work-item.json": {
+      "raw_sha256": "f6d497411d3f48772a9c5912972092bf64a7c5e132bc09923cc4ef450f8059b5",
+      "git_blob": "81149bae93ecf6a2263be9e329023fd050a4c0bd"
+    },
+    ".agents/work-items/evidence/ACI-0320-W01-custody.json": {
+      "raw_sha256": "2aed3881318ae509266709697d36e0b35f50682ee306a4622cb4301509234ccd",
+      "git_blob": "151f01a8bbe913cc08504486b90c94279f95a711"
+    },
+    ".agents/work-items/evidence/ACI-0320-W01-custody/services/integration/src/database/clinical-scribe-capture-repository.ts": {
+      "raw_sha256": "8bb82eb026948cf7aa72ac9c76a5511859b8f496f2d00b41c47faefb319b8279",
+      "git_blob": "89a22405d07982243ff401d756e88f2652401a6d"
+    },
+    ".agents/work-items/evidence/ACI-0320-implementation-tests.json": {
+      "raw_sha256": "a7e3c740ac0c45b17e3ecd52926fcb3165fe3f7d19d4537b2ee4bf2b29e7727c",
+      "git_blob": "d49ad775dcc7cc9e56dcf7f402e5157d9e21b879"
+    },
+    ".agents/work-items/evidence/ACI-0320-owner-acceptance-and-next-request.md": {
+      "raw_sha256": "8a955b04d832bd1fd460fa57d35640777bbbbe64e6e50d9e2e810328618187c2",
+      "git_blob": "88810e0bf153e0551dfe94b5dcf8dcf51bc044de"
+    },
+    ".agents/work-items/evidence/ACI-0320-tests/build.txt": {
+      "raw_sha256": "d31e22cfca7ccf692f66708b845678eec0bf686ac677bab9a25139f57a3da9b6",
+      "git_blob": "86e6d7df43ae771e820d29e24dff488ad6040a68"
+    },
+    ".agents/work-items/evidence/ACI-0320-tests/format.txt": {
+      "raw_sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283",
+      "git_blob": "8bd88548b1f53ae8837325bfd8b859dbe57b4a24"
+    },
+    ".agents/work-items/evidence/ACI-0320-tests/frontend-35.txt": {
+      "raw_sha256": "24a04849375a743ec684f75338d295be5a64efe9860e5cda7813baec68de5f09",
+      "git_blob": "4c3dcb95c1e2f786ab378daa0aaedb87723986a9"
+    },
+    ".agents/work-items/evidence/ACI-0320-tests/lint.txt": {
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    ".agents/work-items/evidence/ACI-0320-tests/original-varchar-red.txt": {
+      "raw_sha256": "f40c03057d2b0194dd31d0eca47ed5faf948522c81e62625ef0ee89438a56b75",
+      "git_blob": "f1a46ead69564fe8945870c1d511c91e0b46e0fe"
+    },
+    ".agents/work-items/evidence/ACI-0320-tests/postgres-and-repository.txt": {
+      "raw_sha256": "5e2e03d48d072a92518905529c9dfa29b23be571fa50bc278ffd53ebb8a26ca1",
+      "git_blob": "8ca870c90cf4f19f1ce334cb0a2cd3fec167d7ee"
+    },
+    ".agents/work-items/evidence/ACI-0320-tests/postgres-cleanup.txt": {
+      "raw_sha256": "617d77e92cbcaa1421604ce7d244af9216388f763d1ca62bcca26233fd76d590",
+      "git_blob": "5fe33fbe4929c3fa620fda6ebb011ef956d9c799"
+    },
+    ".agents/work-items/evidence/ACI-0320-tests/postgres-initial-red.txt": {
+      "raw_sha256": "bd54287afebbc2e80335a314d7dd0c0cbfd5f02335f9c96d8ab92f3e7f4a46f2",
+      "git_blob": "49379e93a02e4bc064259ecb63565e0a0f51621c"
+    },
+    ".agents/work-items/evidence/ACI-0320-tests/release-negative.txt": {
+      "raw_sha256": "31d86e386ed8b5f49e44f9dab21fce949a235760cb5e3b31dc1fe62924596680",
+      "git_blob": "93264f2f75fe97c4af5022e322c7e9edbbb49b5c"
+    },
+    ".agents/work-items/evidence/ACI-0320-tests/scribe-153.txt": {
+      "raw_sha256": "27be6f0bc63b112a8771b05b73eaed109c30495573d46fc4aac945caf3d174fa",
+      "git_blob": "cad86ab42531f848e214736c53904a91d4b52dd0"
+    },
+    ".agents/work-items/evidence/ACI-0320-tests/targeted-87.txt": {
+      "raw_sha256": "ebdd04482b60adcf87bfc3dc9822c6efacb08d59922cf49f57078e5b08ff0025",
+      "git_blob": "24c015e6789a1cfbe58475e4ab3550988cf6b3da"
+    },
+    ".agents/work-items/evidence/ACI-0320-tests/typecheck.txt": {
+      "raw_sha256": "5a3973f79ed9becd5f23c4feff467513814de7ea381d75a4d2e339aa8b8edca9",
+      "git_blob": "65a3cea1e1d3dcdf347f390f0b2fff4019a52c64"
+    },
+    ".agents/work-items/evidence/ACI-0320-version-reconciliation.json": {
+      "raw_sha256": "4ecd9e23104e21e6c10fdd402afa5107ae41b6c0922c117499c10155e0243555",
+      "git_blob": "cf0f85217e8b05394957ff2d597eb1227e21fe20"
+    },
+    ".agents/work-items/evidence/ACI-0321-W01-custody.json": {
+      "raw_sha256": "add7f16e498b0a867ab526df002e040b9a28925ea3811be0c01567cab4268737",
+      "git_blob": "3ff29341ae28ae05c52dcb34ce9ef0bcdbdacf67"
+    },
+    ".agents/work-items/evidence/ACI-0321-W01-custody/apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx": {
+      "raw_sha256": "2aa6220d8ac96dcbcfd65ed7e5b5133d2cee4d7411a4db620928a266803e917c",
+      "git_blob": "0e5650cba4596b141075b755d19a2342c4aa57e4"
+    },
+    ".agents/work-items/evidence/ACI-0321-W01-custody/apps/doctor-web/src/ClinicalScribeCapturePage.tsx": {
+      "raw_sha256": "8ea9b64922190479cf88e0cbcbff9aea1720237d5c57d1f3676dedd3883cc167",
+      "git_blob": "a1136532c80020bf90481f49f94c172a47938514"
+    },
+    ".agents/work-items/evidence/ACI-0321-implementation-tests.json": {
+      "raw_sha256": "7fe4ab49fb4c0e19c4a6bfe70c2b01d5b74dd9f4affa542c53bd4518ecfaad17",
+      "git_blob": "de07fa49bb12f11fc8fa04c57d7497c9199f5c67"
+    },
+    ".agents/work-items/evidence/ACI-0321-owner-recording-failure-report.md": {
+      "raw_sha256": "32eef3bcf027837e7bf7f16fbb984eb6e0f7c37be8cc36fdb060a624ff893f4f",
+      "git_blob": "19857f54eb59a2f0e46c654fb2516c59c457e370"
+    },
+    ".agents/work-items/evidence/ACI-0321-source-custody.json": {
+      "raw_sha256": "80130f09378f3017baa775d23dccb7e8865902a28db2bec24578a5225ec632d6",
+      "git_blob": "b20d0ca1b0737d1085c85a3778ff9197f982264e"
+    },
+    ".agents/work-items/evidence/ACI-0321-tests/backend-143.txt": {
+      "raw_sha256": "fd4ce216ec25bfdca52cba26f8a60dad0dccd5c55c786696a880901b06215a5f",
+      "git_blob": "a2524c2198a352beb3c6a676008add6603957982"
+    },
+    ".agents/work-items/evidence/ACI-0321-tests/build.txt": {
+      "raw_sha256": "20d6dc7f9444c5294bc097d0ca0092922f2b6bc1e89495caf3ac252e85e7c147",
+      "git_blob": "5273c25082fce8586d58b1f7bb220a43738001c5"
+    },
+    ".agents/work-items/evidence/ACI-0321-tests/client-contract-16.txt": {
+      "raw_sha256": "00b7d6874ba09e19f1ea93626f90826f1b2386638fd8a0d09d5fd36624260ac4",
+      "git_blob": "33a669caa46fa9b21b9b85f5cb98defb170ab514"
+    },
+    ".agents/work-items/evidence/ACI-0321-tests/format.txt": {
+      "raw_sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283",
+      "git_blob": "8bd88548b1f53ae8837325bfd8b859dbe57b4a24"
+    },
+    ".agents/work-items/evidence/ACI-0321-tests/frontend-30.txt": {
+      "raw_sha256": "6e60661f30e447dd8fab0f914ca4784fbce3a1a387a8659d269408e7252b8174",
+      "git_blob": "9ab39099bfbc56d40d4601409d09a5f3082a1bfa"
+    },
+    ".agents/work-items/evidence/ACI-0321-tests/lint.txt": {
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    ".agents/work-items/evidence/ACI-0321-tests/original-stop-red.txt": {
+      "raw_sha256": "55e419a82ae0237d602f8b4d7949239e40d8b7ebdf548a9ea288ab55cbf99d80",
+      "git_blob": "71e598b72b03210a136742cad286b676b08b61c9"
+    },
+    ".agents/work-items/evidence/ACI-0321-tests/prior-initial-green.txt": {
+      "raw_sha256": "fbfa05d023e88fa8901ded486b780424f8dea1e140b9ee5756dccd9ef86501e5",
+      "git_blob": "cf63274a52423f9801fcc1e5ba7c6aa661c162ce"
+    },
+    ".agents/work-items/evidence/ACI-0321-tests/superseded-pause-race-red.txt": {
+      "raw_sha256": "7578b8ea71a4cdbc50d4fe90f32fc64be2b3fc89f822c595c0342251d29ac493",
+      "git_blob": "b9d5c47fbeb6a56e17851c60bdd48060272e9709"
+    },
+    ".agents/work-items/handoffs/ACI-0319.md": {
+      "raw_sha256": "8e3523a2bc6c9592ea5879f75f00708e9285cffd48898ade42778303ea5a6a0a",
+      "git_blob": "3c26df801919c9ea2066913b8551105c5b766a8f"
+    },
+    ".agents/work-items/handoffs/ACI-0320.md": {
+      "raw_sha256": "ee7df75fb9118ccaa20fadb7ba9bec792a4f0ae291bbc1670d5f8a8e66a4e536",
+      "git_blob": "e88eaa2c4585858d29df794730712aa931a08de4"
+    },
+    ".agents/work-items/handoffs/ACI-0321.md": {
+      "raw_sha256": "4f985689b74e76770bf5aa66d66403e8fcea9ebb576ee3d921630d6a82cec148",
+      "git_blob": "eda6067fc1e638e4c40f03900d5fe03ada3060d3"
+    },
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md": {
+      "raw_sha256": "0c2fd2626477e5fd44472e8070f0853be7a3a54c584cab421b5347f7ad0f9418",
+      "git_blob": "3e5fb079ac5e9e43195b912e776168a4575ff7c6"
+    },
+    ".agents/work-items/task-requests/ACI-0320.json": {
+      "raw_sha256": "eb5e1fc9b9e61c9da15a82fc78cc7ba52739c19b2a598c929998158e4b62d8cc",
+      "git_blob": "ec855d52857ef8a62bbb3f41d5ed9ea906b5bd5b"
+    },
+    ".agents/work-items/task-requests/ACI-0321.json": {
+      "raw_sha256": "e6cb7584e16890817a432e8a38d612d1391d8d40b38cd142f809832778a6bd14",
+      "git_blob": "d972aae9856c88c3067c887299f3a01d443b91e4"
+    },
+    ".agents/work-items/validation-reports/ACI-0319-VR-031901.json": {
+      "raw_sha256": "7f1ebf2c9af56151cb4442d994384964fcfebca514330aa4dcd4073e7cf829c4",
+      "git_blob": "abec446e8a75a97db7ca5208098db7e104e6670e"
+    },
+    ".agents/work-items/validation-reports/ACI-0319-VR-031901.md": {
+      "raw_sha256": "7ab67572bb818f0787f94f1a4d3de00c5c04cb2c051d7bada41c7e5d602b8c27",
+      "git_blob": "d341659c9cfaa4d6ee3cdd2c644fa07b81f9b3f9"
+    },
+    ".gitattributes": {
+      "raw_sha256": "100c8e48dde9ff6055e0b487dee7a4f482c70ab03c696787f4b12d99178d3cb1",
+      "git_blob": "b6444696c84941e5155cd58213a450dfe4f2e5ea"
+    },
+    "AI-HANDOFF.md": {
+      "raw_sha256": "742b8393af3c053bf0ac83914633d38e75b7fb051c17aa9ac3b931c490dc11dc",
+      "git_blob": "75724177791e86e17115a637f02c3b28dafeaf04"
+    },
+    "AI-ONDUTY.md": {
+      "raw_sha256": "e119c9bd5e6c402bc930173be48039e22e842c8ec681443a54fcd77e4b645163",
+      "git_blob": "b2a1ffadb8f29678520384b23da46c233a2db0a7"
+    },
+    "apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx": {
+      "raw_sha256": "2f21a94603d4a3f0f6840dea77b811e8cf088c8a89e347f9243509586ea3960f",
+      "git_blob": "ae3a9d25a35dae7bf5edac100f827cd111deebf4"
+    },
+    "apps/doctor-web/src/ClinicalScribeCapturePage.tsx": {
+      "raw_sha256": "d7d1410ba335cc3efbabdce873eeab25301f2bf56b34df99200a5609b0635a03",
+      "git_blob": "26234b88af857f7fa59f4d855c17c0598dd53b9a"
+    },
+    "docs/05-CLINICAL-SCRIBE-ROAMING-SYNC-R2.md": {
+      "raw_sha256": "e1897bdc8ba52d2acc01dc2d89aa11163220c5c061a79f0d832acc3451f0afc2",
+      "git_blob": "66de8dee838c78cf50cf88d4975b9bbfb3bbe3f4"
+    },
+    "docs/16-TEST-STRATEGY.md": {
+      "raw_sha256": "93a7c45e3edc770bc56e3d0c5b6cc002d6f3c4c96e0b0ccb21d7f2cd639ced4e",
+      "git_blob": "9713f4f778c5a4f35b395d56866b8517c2abf07f"
+    },
+    "docs/README.md": {
+      "raw_sha256": "ba577e0c33a3e7daefcd31d7db79260397d845a9407730ac9f346005f65babae",
+      "git_blob": "961bc9210a02e25afc0c3b5eab4166a8149bff58"
+    },
+    "docs/governance/ACI-0320-SCRIBE-BINDING-SUCCESSOR.md": {
+      "raw_sha256": "be65092e6d9965c3aa067cbb47005070f3c638b6309a32ea6ec2d6fc8e5a0f35",
+      "git_blob": "506b21e132144bc0209e6b4684684a51abf6ce02"
+    },
+    "docs/governance/ACI-0321-SCRIBE-STOP-UPLOAD-REPAIR.md": {
+      "raw_sha256": "040f4070f2f96d276da63b20c98896186585ea53022c4ace51194233a76596ec",
+      "git_blob": "738abe75232aaf0ee9447659f8a8b1c3744f3044"
+    },
+    "docs/governance/NEXT-TASK-ROADMAP.md": {
+      "raw_sha256": "73b544d86c3c92f34ac4ccb2c4976a15ae2d1e601b2c0fd05dc6895ba9e48a3d",
+      "git_blob": "0bb6b10163f03d8a675f749726c967eeaf11372e"
+    },
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json": {
+      "raw_sha256": "3d910be0ded16f776b9a8070bac85048728bd14bc00a1eb2e25fa2cfd2b7a758",
+      "git_blob": "535cf94acf5e2c128a0f964aa4a71014e30f9655"
+    },
+    "services/integration/src/database/clinical-scribe-capture-binding.postgres.test.ts": {
+      "raw_sha256": "b5fd8ffa92bb1bf3d65f209dc5bd6c4c20445d0f4051059842562174525d9156",
+      "git_blob": "cda7b96841aa412d03bc65eee40247530d2be95d"
+    },
+    "services/integration/src/database/clinical-scribe-capture-repository.ts": {
+      "raw_sha256": "b732fd16a4a0aa861c31f2bf78f331d76959d3ed653f38567dcfc3669f4608e7",
+      "git_blob": "8f1caffd4a88fcabbfce69c0342ec3342847fe17"
+    }
+  },
+  "independent_validation_completed": false,
+  "owner_accepted": false,
+  "shared_merge": false,
+  "pushed": false,
+  "deployed": false,
+  "full_card_status": "PARTIAL_PHYSICAL_DEVICE_ASR_AND_RUNTIME_GATES_OPEN",
+  "checks": {
+    "raw_blob": 63,
+    "request_fulfillment_incremental": 31,
+    "request_fulfillment_cumulative": 63,
+    "release_gate": "EXPECTED_REJECTION_UNAPPROVED_BEHAVIOR_PATHS",
+    "frozen_tags_unchanged": 7
+  },
+  "previous_candidate_preserved": "34b0aab3d2f4b72eb882ac1d7ddebc3e904a1e13",
+  "integrity_sha256": "6274343e0189bde817a90b7789e225d3d6006b1e69b4d4c7153c4c775fdbf839"
+}

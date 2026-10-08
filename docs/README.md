@@ -128,3 +128,8 @@ AP-032601签收W04来源核查（非现行目录/完整W04）；官方原件处�
 ## ACI-0327软件签收与ACI-0328发布前对账
 
 AP-032701/freeze绑定273f5263；完整W12仍PARTIAL。见[已接受包含核对](./governance/ACI-0328-ACCEPTED-INCLUSION-PREFLIGHT.md)（DRAFT/待独立复核）：859原路径和14新增可溯源，W02实际拒绝未登记后继；不称发布通过。
+
+
+## ACI-0328签收与ACI-0329版本化清单
+
+AP-032801签收ea7740bc只读前置。见[版本化接受清单](./governance/ACI-0329-VERSIONED-ACCEPTED-SCOPE.md)（DRAFT/待独立复核）：873业务路径/20必交项、原件保管、实际入口接线。新门禁未接受前不激活，不部署。

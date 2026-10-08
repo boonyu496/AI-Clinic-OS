@@ -1,0 +1,135 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-032101",
+  "work_item_id": "ACI-0321",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INTEGRATION",
+  "commit_or_tree_ref": "b2a90a3e64a1cab1a5c313eb83538f67843163c5",
+  "commands": [
+    "git worktree add --detach C:/Temp/clinic-aci0321-review-b2a90a3e b2a90a3e64a1cab1a5c313eb83538f67843163c5",
+    "corepack pnpm --filter @ai-clinic/doctor-web test -- ClinicalScribeCapturePage",
+    "corepack pnpm --filter @ai-clinic/integration test -- scribe",
+    "corepack pnpm -r run typecheck",
+    "corepack pnpm -r run build",
+    "corepack pnpm exec eslint apps/doctor-web/src/ClinicalScribeCapturePage.tsx apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx services/integration/src/database/clinical-scribe-capture-repository.ts services/integration/src/database/clinical-scribe-capture-binding.postgres.test.ts",
+    "corepack pnpm exec prettier --check apps/doctor-web/src/ClinicalScribeCapturePage.tsx apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx services/integration/src/database/clinical-scribe-capture-repository.ts services/integration/src/database/clinical-scribe-capture-binding.postgres.test.ts",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 34b0aab3d2f4b72eb882ac1d7ddebc3e904a1e13",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 1d8fe38edea54f217d8f8055e80c0c106cb41343",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "node --test .agents/scripts/release-gate.test.mjs",
+    "node .agents/scripts/check-release-gate.mjs"
+  ],
+  "results": [
+    {
+      "command": "fresh detached checkout & exact candidate verification (b2a90a3e, parent 34b0aab3, review base 1d8fe38e)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0321-VR-032101.md",
+        "integrity_sha256": "19b03eea586fd80a6bdad6bf28823f5ebe2f190c06d367f13fb126fbf0339608"
+      }
+    },
+    {
+      "command": "31 incremental files vs parent and 63 cumulative files vs review base verified",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0321-VR-032101.md",
+        "integrity_sha256": "19b03eea586fd80a6bdad6bf28823f5ebe2f190c06d367f13fb126fbf0339608"
+      }
+    },
+    {
+      "command": "doctor-web capture page & workspace tests (61 files, 356 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0321-VR-032101.md",
+        "integrity_sha256": "19b03eea586fd80a6bdad6bf28823f5ebe2f190c06d367f13fb126fbf0339608"
+      }
+    },
+    {
+      "command": "integration scribe tests (224 files, 1834 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0321-VR-032101.md",
+        "integrity_sha256": "19b03eea586fd80a6bdad6bf28823f5ebe2f190c06d367f13fb126fbf0339608"
+      }
+    },
+    {
+      "command": "typecheck & build across all workspace projects (PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0321-VR-032101.md",
+        "integrity_sha256": "19b03eea586fd80a6bdad6bf28823f5ebe2f190c06d367f13fb126fbf0339608"
+      }
+    },
+    {
+      "command": "eslint & prettier on changed business and test files (PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0321-VR-032101.md",
+        "integrity_sha256": "19b03eea586fd80a6bdad6bf28823f5ebe2f190c06d367f13fb126fbf0339608"
+      }
+    },
+    {
+      "command": "Governance four-checks (governance, work-items, handoffs=191, sensitive-logs PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0321-VR-032101.md",
+        "integrity_sha256": "19b03eea586fd80a6bdad6bf28823f5ebe2f190c06d367f13fb126fbf0339608"
+      }
+    },
+    {
+      "command": "request fulfillment checks (31 incremental / 63 cumulative changed paths PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0321-VR-032101.md",
+        "integrity_sha256": "19b03eea586fd80a6bdad6bf28823f5ebe2f190c06d367f13fb126fbf0339608"
+      }
+    },
+    {
+      "command": "release-gate negative check refuses unapproved candidate (PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0321-VR-032101.md",
+        "integrity_sha256": "19b03eea586fd80a6bdad6bf28823f5ebe2f190c06d367f13fb126fbf0339608"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate SHA b2a90a3e64a1cab1a5c313eb83538f67843163c5 verified in clean isolated worktree",
+    "Parent 34b0aab3d2f4b72eb882ac1d7ddebc3e904a1e13 and review base 1d8fe38edea54f217d8f8055e80c0c106cb41343 verified",
+    "31 incremental and 63 cumulative files 100% matched with candidate pin",
+    "Physical MediaRecorder stop event listener decoupled from slow conversion/upload for prompt STOP ack",
+    "Empty audio blob (0 byte) explicit error throw and fail-closed finalization block verified",
+    "Zero uploaded chunk guard preventing AI finalization verified",
+    "Superseded PAUSE tail draining by newer STOP without dropping audio segments verified",
+    "Encounter and epoch isolation across patient switches verified",
+    "Cumulative ACI-0320 database device projection and READY state return verified",
+    "Full unit, integration, typecheck, build, lint, format and governance suite PASS"
+  ],
+  "unverified_items": [
+    "真实物理手机麦克风采音与零分片真实硬件根因待现场实机验证",
+    "独立真实 PostgreSQL 测试本轮未重跑（ACI-0320 真实PG证据作为历史参考保留）",
+    "真实外部 ASR、LLM、Medplum FHIR 写入及 OIDC 跨域会话未执行",
+    "W11 执行卡整体保持 PARTIAL / GO_LIVE_WITHHELD",
+    "不代项目所有者进行最终验收（等待 project_owner@ai-clinic-os 审查签收）"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0321-VR-032101.md",
+      "integrity_sha256": "19b03eea586fd80a6bdad6bf28823f5ebe2f190c06d367f13fb126fbf0339608"
+    }
+  ],
+  "integrity_sha256": "8ba8ac7d1d0393dd578c46e5826aa61df9920be537158e1b8f815bfacbb6d0ef"
+}
