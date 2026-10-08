@@ -5,7 +5,7 @@
 - 最后活动时间：2026-10-08T11:29:38.311Z
 - 当前主线任务：ACI-0326来源前置核查候选待其他AI；ACI-0325软件已签收
 - 关联工单：ACI-0326
-- 起始/Parent SHA：caaef665c625913ce081ace9d555fb0dbb001704
+- 起始/review_base SHA：caaef665c625913ce081ace9d555fb0dbb001704
 - Candidate SHA：共享ACI-0326-candidate.json固定新后继
 - 允许修改路径：ACI-0326登记范围；业务/旧接受版本保全
 - 结果指针：.agents/work-items/handoffs/ACI-0326.md
