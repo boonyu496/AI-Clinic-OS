@@ -1211,7 +1211,8 @@
         ".agents/work-items/evidence/ACI-0322-pre-execution-task-request.json",
         ".agents/work-items/evidence/ACI-0322-tests/checks.json",
         ".agents/work-items/evidence/ACI-0322-tests/regression83.txt",
-        ".agents/work-items/evidence/ACI-0322-tests/checks-initial-fail.json"
+        ".agents/work-items/evidence/ACI-0322-tests/checks-initial-fail.json",
+        ".agents/work-items/evidence/ACI-0321-owner-acceptance-and-next-preparation.md"
       ],
       "release_batch_id": "B3",
       "target_environment": "https://clinic.boonai.cn/",

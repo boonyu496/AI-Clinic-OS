@@ -20,7 +20,7 @@
       "issuer": "project_owner@ai-clinic-os",
       "policy_version": "1.0.0",
       "expires_at": "2026-10-15T16:00:00Z",
-      "scope_hash": "842da42af3f7e324bece8c9cc3fe326aafe49c936f12e5242486457c6a9a01a9"
+      "scope_hash": "1a10aaeec27efeb0153b84a168a5916061e36299574b7bb2938c5eea21f5f45e"
     }
   },
   "message_id": "0322a001-2026-4316-a316-000000000001",
@@ -100,7 +100,8 @@
     ".agents/work-items/evidence/ACI-0326-owner-acceptance-check.json",
     ".agents/work-items/evidence/ACI-0322-preflight-inputs.json",
     ".gitattributes",
-    "docs/governance/ACI-0322-W12-SOURCE-AUDIT.md"
+    "docs/governance/ACI-0322-W12-SOURCE-AUDIT.md",
+    ".agents/work-items/evidence/ACI-0321-owner-acceptance-and-next-preparation.md"
   ],
   "forbidden_actions": [
     "禁止把附加报告建议当人类执行授权",
@@ -149,5 +150,5 @@
     "交付最小软件后继路径/合同/负例矩阵和来源补齐清单；不越过生产写入、版权或临床审核门禁"
   ],
   "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
-  "integrity_sha256": "39ad8b6d068cc0c5a088c40248ed468c3a9eb13d3d2a36b2110fa3223da83610"
+  "integrity_sha256": "760e99749d933a97213a723d0c0e052b7031999b60e4cf7e31fba6798688ff01"
 }

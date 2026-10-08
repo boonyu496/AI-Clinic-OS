@@ -42,7 +42,8 @@
     ".agents/work-items/evidence/ACI-0326-owner-acceptance-check.json",
     ".agents/work-items/evidence/ACI-0322-preflight-inputs.json",
     ".gitattributes",
-    "docs/governance/ACI-0322-W12-SOURCE-AUDIT.md"
+    "docs/governance/ACI-0322-W12-SOURCE-AUDIT.md",
+    ".agents/work-items/evidence/ACI-0321-owner-acceptance-and-next-preparation.md"
   ],
   "forbidden_actions": [
     "不修改任何已接受业务源码/旧AP/VR/tag/迁移或弱化来源/审核/安全合同",
@@ -65,11 +66,11 @@
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0322.json",
-    "integrity_sha256": "00d7d0ad0259a6df2b4e0510094cfe9520458413def7aeeff1219f1f137fdcae"
+    "integrity_sha256": "662f8ec88849afc4258e3a7e42bfba4a2e60c0e707d74ba31602ccb66f901e22"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0322.json",
-    "integrity_sha256": "b078e8b4058a3a69230925cee4d861170accaef590faf62dae57d80e91e55e88"
+    "integrity_sha256": "20f7c5ede7faa4d0c113ecf8b8a43ebfe174da048cadf12c87a9cd8da33099d5"
   },
-  "integrity_sha256": "d78ebe7ae970ce932a48fbf143b101e6a857ccd29626121cecb34d716b27de61"
+  "integrity_sha256": "e33e007a19bff746b33e2024e833aaaa9a2e9c8124404ac775b28d24c28a3295"
 }
