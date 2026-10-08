@@ -7,7 +7,7 @@
 .agents/work-items/evidence/ACI-0314-owner-request.md -whitespace
 
 # ACI-0319 controlled custody: preserve original accepted VR and raw test receipt bytes.
-.agents/work-items/validation-reports/ACI-0317-VR-031701.json -text
-.agents/work-items/validation-reports/ACI-0318-VR-031801.json -text
+.agents/work-items/validation-reports/ACI-0317-VR-031701.json -whitespace -text
+.agents/work-items/validation-reports/ACI-0318-VR-031801.json -whitespace -text
 .agents/work-items/evidence/ACI-0318-tests/*.txt -whitespace -text
 .agents/work-items/evidence/ACI-0319-tests/*.txt -whitespace -text
