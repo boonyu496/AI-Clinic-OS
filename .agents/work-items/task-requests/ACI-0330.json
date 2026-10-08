@@ -1,0 +1,123 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0330",
+  "correlation_id": "0330a001-2026-4316-a316-000000000002",
+  "causation_id": "0330a001-2026-4316-a316-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0330-owner-execution-request.md",
+        "integrity_sha256": "ce7b7f14832240d633d6988e5b2b08084e61f4fbab9d016aa5dcbdc3382b3089",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "本次直接签收及下一受控metadata任务授权，不含构建部署"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "0330a001-2026-4316-a316-000000000001",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0330-owner-execution-request.md",
+      "integrity_sha256": "ce7b7f14832240d633d6988e5b2b08084e61f4fbab9d016aa5dcbdc3382b3089",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "本次直接签收及下一受控metadata任务授权，不含构建部署"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0330-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0330-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W02/W24 REL-01/REL-03：签收0329后受控metadata激活，绑定真实AP-032901及独立VR和原Git字节；不改门禁代码/原registry，实际来源及授权/篡改/漂移拒绝验证。",
+  "non_goals": [
+    "不改接受代码/业务/schema/registry/custody或旧AP/VR/tag",
+    "不构建/合入/push/部署/SSH/provider/真实患者/生产DB，不提升临床来源和生产权限",
+    "新metadata候选不自验收，完整W04/W12 PARTIAL及GO_LIVE_WITHHELD"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0330.json",
+    ".agents/work-items/task-requests/ACI-0330.json",
+    ".agents/work-items/agent-outputs/ACI-0330.json",
+    ".agents/work-items/evidence/ACI-0330-*",
+    ".agents/work-items/evidence/accepted-scope-active.json",
+    ".agents/work-items/handoffs/ACI-0330.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/ACI-0329.json",
+    ".agents/work-items/handoffs/ACI-0329.md",
+    ".agents/work-items/approvals/ACI-0329-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0329-*",
+    ".agents/work-items/validation-reports/ACI-0329-VR-032901.*",
+    "docs/governance/ACI-0330-ACCEPTED-SCOPE-ACTIVATION.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/README.md",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "infra/operations/release/README.md",
+    ".gitattributes",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md"
+  ],
+  "forbidden_actions": [
+    "不改接受代码/业务/schema/registry/custody或旧AP/VR/tag",
+    "不构建/合入/push/部署/SSH/provider/真实患者/生产DB，不提升临床来源和生产权限",
+    "新metadata候选不自验收，完整W04/W12 PARTIAL及GO_LIVE_WITHHELD"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0330-owner-execution-request.md",
+      "integrity_sha256": "ce7b7f14832240d633d6988e5b2b08084e61f4fbab9d016aa5dcbdc3382b3089",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "本次直接签收及下一受控metadata任务授权，不含构建部署"
+    }
+  ],
+  "expected_outputs": [
+    "AP-032901与原exact146/VR self/raw/tag/tree一致，原接受字节保全",
+    "真实acceptedScope及release source-only核对20必交项/873路径通过，拒绝缺AP/篡改/控制及业务漂移",
+    "已接受控制/registry/custody与共享HEAD/index/业务保持，schema/治理/精确总账与中文交接齐备",
+    "activation仅本地软件来源门禁，不等于正式构建源AP/批次/部署权限，新候选待非实施者复核"
+  ],
+  "acceptance_criteria": [
+    "AP-032901与原exact146/VR self/raw/tag/tree一致，原接受字节保全",
+    "真实acceptedScope及release source-only核对20必交项/873路径通过，拒绝缺AP/篡改/控制及业务漂移",
+    "已接受控制/registry/custody与共享HEAD/index/业务保持，schema/治理/精确总账与中文交接齐备",
+    "activation仅本地软件来源门禁，不等于正式构建源AP/批次/部署权限，新候选待非实施者复核"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "21ccff2e0c1e539ed6aa02837ec2a89087c2f8b22fe9638ba7cfa7f08435701b"
+}

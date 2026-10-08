@@ -323,4 +323,6 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 
 | ACI-0328 | ACCEPTED | [W24已接受包含只读核对](./ACI-0328.md) | codex@host |
 
-| ACI-0329 | AWAITING_VALIDATION | verification-release | [交接](ACI-0329.md) |
+| ACI-0329 | ACCEPTED | verification-release | [交接](ACI-0329.md) |
+
+| ACI-0330 | READY_FOR_IMPLEMENTATION | [已接受清单metadata激活](./ACI-0330.md) | codex@host |

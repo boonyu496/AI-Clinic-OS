@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "exact_paths": 146,
+  "vr_self_raw": "PASS",
+  "tag": "freeze/aci-0329-versioned-accepted-scope-20261008",
+  "candidate": "8211e07bc0c353172f27692d50d85d8a153dd4c4",
+  "acceptance": "AP-032901",
+  "deployment_authorized": false
+}

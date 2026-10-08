@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0329",
   "title": "W02/W24版本化接受清单与合法后继门禁",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -42,7 +42,8 @@
     ".github/workflows/immutable-release.yml",
     ".agents/work-items/approvals/ACI-0321-owner-final-acceptance.json",
     ".agents/work-items/evidence/ACI-0321-*",
-    ".agents/work-items/validation-reports/ACI-0321-VR-032101.*"
+    ".agents/work-items/validation-reports/ACI-0321-VR-032101.*",
+    ".agents/work-items/approvals/ACI-0329-owner-final-acceptance.json"
   ],
   "forbidden_actions": [
     "不改旧scope、AP/VR/tag及已接受业务/迁移；不代签本候选接受",
@@ -57,19 +58,23 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "codex@host",
-  "validation_principal": "verification-release@independent",
+  "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0329.json",
     "integrity_sha256": "e94ab76a38ac85a2eb1cdfaa6f077e0ed1cd4464c9e2a06c82f6417e6b19a206"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0329-owner-execution-request.md",
-    "integrity_sha256": "04a6069df341b8492f1452b87a78f9e9c13991d4f2d697d5b8b06a6d922f7959"
+    "uri": "repo://.agents/work-items/approvals/ACI-0329-owner-final-acceptance.json",
+    "integrity_sha256": "faf48750055960109e8080b94cafb3e816053456d050204e396013f0c7559749"
   },
-  "integrity_sha256": "a064c9653e43a0b7d235b2ed698a9a83edcdcc9bbf725f91a76e26bbceac71aa",
+  "integrity_sha256": "46400a00c395a9ed689733726187174bae18a3391cc9cff0a665e17a60b6b6a1",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0329.json",
     "integrity_sha256": "5b62891899be6afc785277ae0954e8c7aa9f92f97b79cf9c0777ad680908ce2e"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0329-VR-032901.json",
+    "integrity_sha256": "303468dc0a7d31e881441e105e33398af66b435ce5aef70e0f36a90fae34221c"
   }
 }

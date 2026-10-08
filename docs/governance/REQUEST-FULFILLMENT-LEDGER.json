@@ -261,7 +261,8 @@
       "work_item_ids": [
         "ACI-0316",
         "ACI-0329",
-        "ACI-0328"
+        "ACI-0328",
+        "ACI-0330"
       ],
       "allowed_change_paths": [
         ".agents/scripts/release-gate.mjs",
@@ -423,7 +424,20 @@
         ".agents/work-items/evidence/ACI-0329-tests/final-request-fulfillment.txt",
         ".agents/work-items/evidence/ACI-0329-tests/final-sensitive-logs.txt",
         ".agents/work-items/evidence/ACI-0329-tests/final-sensitive-self-test.txt",
-        ".agents/work-items/evidence/ACI-0329-tests/final-work-items.txt"
+        ".agents/work-items/evidence/ACI-0329-tests/final-work-items.txt",
+        ".agents/work-items/ACI-0330.json",
+        ".agents/work-items/approvals/ACI-0329-owner-final-acceptance.json",
+        ".agents/work-items/evidence/ACI-0329-accepted-freeze.json",
+        ".agents/work-items/evidence/ACI-0329-candidate.json",
+        ".agents/work-items/evidence/ACI-0329-owner-acceptance-and-next-request.md",
+        ".agents/work-items/evidence/ACI-0329-owner-acceptance-check.json",
+        ".agents/work-items/evidence/ACI-0329-pre-acceptance-work-item.json",
+        ".agents/work-items/evidence/ACI-0330-owner-execution-request.md",
+        ".agents/work-items/handoffs/ACI-0330.md",
+        ".agents/work-items/task-requests/ACI-0330.json",
+        ".agents/work-items/validation-reports/ACI-0329-VR-032901.json",
+        ".agents/work-items/validation-reports/ACI-0329-VR-032901.md",
+        "docs/governance/ACI-0330-ACCEPTED-SCOPE-ACTIVATION.md"
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",
@@ -452,8 +466,8 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "ACI-0329 versioned scope software candidate pending independent review/owner acceptance; old accepts preserved, activation=null; complete release/runtime/source gates open.",
-      "next_action": "非实施者按新ACI-0329 exact/累计review_base逐路径独立复核，再交所有者；新scope待接受且activation=null，不构建部署。",
+      "blocked_reason": "AP-032901 accepts exact0329 controls; ACI-0330 metadata activation candidate pending independent review; formal build-source/batch/source/configuration/recovery/runtime gates remain open.",
+      "next_action": "复核0330受控metadata exact后交所有者；真实来源/配置/恢复与正式构建源和批次门禁未齐，不构建部署。",
       "historical_claims": []
     },
     {
@@ -2374,7 +2388,8 @@
       ],
       "work_item_ids": [
         "ACI-0328",
-        "ACI-0329"
+        "ACI-0329",
+        "ACI-0330"
       ],
       "allowed_change_paths": [
         ".agents/work-items/ACI-0328.json",
@@ -2612,7 +2627,20 @@
         ".agents/work-items/evidence/ACI-0329-tests/final-request-fulfillment.txt",
         ".agents/work-items/evidence/ACI-0329-tests/final-sensitive-logs.txt",
         ".agents/work-items/evidence/ACI-0329-tests/final-sensitive-self-test.txt",
-        ".agents/work-items/evidence/ACI-0329-tests/final-work-items.txt"
+        ".agents/work-items/evidence/ACI-0329-tests/final-work-items.txt",
+        ".agents/work-items/ACI-0330.json",
+        ".agents/work-items/approvals/ACI-0329-owner-final-acceptance.json",
+        ".agents/work-items/evidence/ACI-0329-accepted-freeze.json",
+        ".agents/work-items/evidence/ACI-0329-candidate.json",
+        ".agents/work-items/evidence/ACI-0329-owner-acceptance-and-next-request.md",
+        ".agents/work-items/evidence/ACI-0329-owner-acceptance-check.json",
+        ".agents/work-items/evidence/ACI-0329-pre-acceptance-work-item.json",
+        ".agents/work-items/evidence/ACI-0330-owner-execution-request.md",
+        ".agents/work-items/handoffs/ACI-0330.md",
+        ".agents/work-items/task-requests/ACI-0330.json",
+        ".agents/work-items/validation-reports/ACI-0329-VR-032901.json",
+        ".agents/work-items/validation-reports/ACI-0329-VR-032901.md",
+        "docs/governance/ACI-0330-ACCEPTED-SCOPE-ACTIVATION.md"
       ],
       "release_batch_id": "B7",
       "target_environment": "https://clinic.boonai.cn/",
@@ -2643,8 +2671,8 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "ACI-0329 versioned scope software candidate pending independent review/owner acceptance; old accepts preserved, activation=null; complete release/runtime/source gates open.",
-      "next_action": "非实施者按新ACI-0329 exact/累计review_base逐路径独立复核，再交所有者；新scope待接受且activation=null，不构建部署。",
+      "blocked_reason": "AP-032901 accepts exact0329 controls; ACI-0330 metadata activation candidate pending independent review; formal build-source/batch/source/configuration/recovery/runtime gates remain open.",
+      "next_action": "复核0330受控metadata exact后交所有者；真实来源/配置/恢复与正式构建源和批次门禁未齐，不构建部署。",
       "historical_claims": []
     }
   ]

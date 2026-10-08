@@ -133,3 +133,8 @@ AP-032701/freeze绑定273f5263；完整W12仍PARTIAL。见[已接受包含核对
 ## ACI-0328签收与ACI-0329版本化清单
 
 AP-032801签收ea7740bc只读前置。见[版本化接受清单](./governance/ACI-0329-VERSIONED-ACCEPTED-SCOPE.md)（DRAFT/待独立复核）：873业务路径/20必交项、原件保管、实际入口接线。新门禁未接受前不激活，不部署。
+
+
+## ACI-0329签收与ACI-0330受控清单激活
+
+AP-032901接受原8211e07b软件门禁，旧记录保留；[受控metadata激活](./governance/ACI-0330-ACCEPTED-SCOPE-ACTIVATION.md)为DRAFT后继，仅本地来源合同，正式构建/发布/临床及运行门禁另行满足。
