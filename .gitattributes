@@ -11,3 +11,7 @@
 .agents/work-items/validation-reports/ACI-0318-VR-031801.json -whitespace -text
 .agents/work-items/evidence/ACI-0318-tests/*.txt -whitespace -text
 .agents/work-items/evidence/ACI-0319-tests/*.txt -whitespace -text
+
+# ACI-0320: preserve newly registered frozen review and raw test evidence bytes
+.agents/work-items/validation-reports/ACI-0319-VR-031901.json -whitespace -text
+.agents/work-items/evidence/ACI-0320-tests/*.txt -whitespace -text

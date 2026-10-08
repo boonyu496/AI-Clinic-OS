@@ -1,0 +1,109 @@
+{
+  "work_item_id": "ACI-0320",
+  "execution_card": "W11",
+  "source_base": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+  "original_0311_capture": {
+    "candidate_sha": "ad3271930e908a48065e5ede397ded3c825b3ba8",
+    "path": "services/integration/src/database/clinical-scribe-capture-repository.ts",
+    "git_blob": "82447dd7938f085497bf688d0f0bd8cda479eaf3",
+    "raw_sha256": "57275c4ed5a17e546b7239f4d523234066316c0ec7d6985acfe309996675afa8"
+  },
+  "accepted_w01_capture": {
+    "candidate_sha": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+    "path": "services/integration/src/database/clinical-scribe-capture-repository.ts",
+    "git_blob": "89a22405d07982243ff401d756e88f2652401a6d",
+    "raw_sha256": "8bb82eb026948cf7aa72ac9c76a5511859b8f496f2d00b41c47faefb319b8279"
+  },
+  "accepted_predecessor_capture": {
+    "candidate_sha": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+    "path": "services/integration/src/database/clinical-scribe-capture-repository.ts",
+    "git_blob": "89a22405d07982243ff401d756e88f2652401a6d",
+    "raw_sha256": "8bb82eb026948cf7aa72ac9c76a5511859b8f496f2d00b41c47faefb319b8279"
+  },
+  "varchar_history": "The only source difference ad327193 -> W01 capture repository is two explicit varchar casts. W01 acceptance governs their inclusion; original AP-031101/VR-031102 are retained and are not retroactively claimed to have reviewed the online hotfix.",
+  "original_fault_result": "REAL_ISOLATED_POSTGRES_EXPECTED_FAIL_INCONSISTENT_PARAMETER_4",
+  "retained_accepted_capture_files": [
+    {
+      "candidate_sha": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+      "path": "services/integration/migrations/0012_create_clinical_scribe_session.sql",
+      "git_blob": "7b1fbae1cf901a7e229b052c97bb2a9afe5c0323",
+      "raw_sha256": "3f3da7965174a63e5fd14870da8dbfa79213f3248d15bb69cbcb3f19f584f69e",
+      "result": "EXACT_BYTE_PASS"
+    },
+    {
+      "candidate_sha": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+      "path": "services/integration/migrations/0040_clinical_scribe_repeat_sessions.sql",
+      "git_blob": "fc5472f327b46268bb6cc6b0c873d3a814a156f7",
+      "raw_sha256": "669748e3f7208329e9a817ef5f2b294a0c6f7b184b3cb8c3e5e341bea6ea7cf7",
+      "result": "EXACT_BYTE_PASS"
+    },
+    {
+      "candidate_sha": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+      "path": "services/integration/migrations/0042_clinical_scribe_remote_capture.sql",
+      "git_blob": "37d46c052f5cb5d4f9f553d0048cd7f3e52286a5",
+      "raw_sha256": "a08ee5308fdc123af2359083231dbc4b9092b8f1e7e43b12ad97509cf3ec482f",
+      "result": "EXACT_BYTE_PASS"
+    },
+    {
+      "candidate_sha": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+      "path": "services/integration/migrations/0074_clinical_scribe_device_active_encounter.sql",
+      "git_blob": "c70b7a434bae16d161c09d3e34a77764d1ac97fe",
+      "raw_sha256": "ec161026710f364f03de59acc25b857623bda1d70e538ff17ca0cdb96e2f1331",
+      "result": "EXACT_BYTE_PASS"
+    },
+    {
+      "candidate_sha": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+      "path": "services/integration/migrations/0075_clinical_scribe_binding_safety.sql",
+      "git_blob": "a441e0b77caaf94f0e73def7df69736b2633b1cc",
+      "raw_sha256": "64f5edafb03372875790fbb79c0bc8683ae4fd5215a9924ad57cf399003aa29a",
+      "result": "EXACT_BYTE_PASS"
+    },
+    {
+      "candidate_sha": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+      "path": "services/integration/src/application/clinical-scribe-capture-coordinator.ts",
+      "git_blob": "f4d4e26137b7fcdff9159bc245f540b4cc008c06",
+      "raw_sha256": "99513bf5555981bcfee9e2a672385051002c17b494e8682feb559dc970477e54",
+      "result": "EXACT_BYTE_PASS"
+    },
+    {
+      "candidate_sha": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+      "path": "services/integration/src/application/clinical-scribe-binding-safety.test.ts",
+      "git_blob": "48555e7c8a6d648e3d24094086896607ad8b596b",
+      "raw_sha256": "c6bd32a57b14951e49987c100bb23def3f2c1ed88ad730053c726e599a9dbe53",
+      "result": "EXACT_BYTE_PASS"
+    },
+    {
+      "candidate_sha": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+      "path": "services/integration/src/ports/clinical-scribe-capture-repository.ts",
+      "git_blob": "161d372f8bbbcd40302c014124722ec268497eca",
+      "raw_sha256": "d73ca5f12bce5efd4e4a0562dfdfa779a99c32be7081eb3afc59b875a4461520",
+      "result": "EXACT_BYTE_PASS"
+    },
+    {
+      "candidate_sha": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+      "path": "services/integration/src/domain/clinical-scribe-capture.ts",
+      "git_blob": "e9daf2cfaf4ec913abf1b7f50c5d5f0ae14807c3",
+      "raw_sha256": "c4912e1b30e4bf79de68fd44d2126ae14cc13fa320ab18caefa7905284c3a941",
+      "result": "EXACT_BYTE_PASS"
+    },
+    {
+      "candidate_sha": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+      "path": "apps/doctor-web/src/ClinicalScribeCapturePage.tsx",
+      "git_blob": "a1136532c80020bf90481f49f94c172a47938514",
+      "raw_sha256": "8ea9b64922190479cf88e0cbcbff9aea1720237d5c57d1f3676dedd3883cc167",
+      "result": "EXACT_BYTE_PASS"
+    },
+    {
+      "candidate_sha": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+      "path": "apps/doctor-web/src/RemoteClinicalScribeCard.tsx",
+      "git_blob": "723671468aea6ee47e79cbfa62deb33b887ece64",
+      "raw_sha256": "dbca64b438be767e408af21007c59875f06ae558f98871d418201c361b47f767",
+      "result": "EXACT_BYTE_PASS"
+    }
+  ],
+  "new_successor_scope": [
+    "Active same-device rearm returns complete existing binding projection",
+    "Consent withdrawal heartbeat returns committed READY rather than previous BUSY snapshot"
+  ],
+  "runtime_reconciliation": "NOT_RUN_NO_SSH_NO_DEPLOYMENT; prior cloud hotfix/version-marker discrepancy is not reconciled by local code tests."
+}

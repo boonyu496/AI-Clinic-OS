@@ -305,4 +305,6 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 
 | ACI-0318 | ACCEPTED | W05独立候选2fa84b37，review_base75c4ecd3，未含W03；35路径，需其他AI逐文件复核。 |
 
-| ACI-0319 | AWAITING_VALIDATION | W07显示投影与今日板恢复，隔离实施。 |
+| ACI-0319 | ACCEPTED | W07显示投影与今日板恢复，隔离实施。 |
+
+| ACI-0320 | AWAITING_VALIDATION | W11真实数据库绑定与设备投影后继子项，实体设备待验证。 |

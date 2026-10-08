@@ -20489,3 +20489,13 @@ ode output/playwright/verify-adaptive-excel-intake.cjs：退出码 0，全 9 步
 - 剩余风险：W07与新集成整体HIGH待其他AI精确复核及后续所有者签收；实际Dex/FHIR资格、会话持久化/现场E2E与Docker未验证。W02发布后继scope登记仍失败关闭，GO_LIVE_WITHHELD保持。
 - W04前置核查：现六码J06.9可用，K04.0被拒；无法据此判导航丢失。缺获准导入的完整现行目录及来源/许可/version/hash，见W04-preflight；W06依赖W04，不跳过。
 - 下一步：以共享candidate pin核对新Candidate/Parent/Tree，antigravity@host独立复核ACI-0319；再由所有者决定签收。建议技能：karpathy-guidelines、playwright；本次使用Playwright CLI作受控浏览器检查。
+
+
+## 2026-10-08T06:45:41.109Z｜codex@host｜W07签收与W11数据库/设备投影软件后继
+
+- 状态：W07软件OWNER_ACCEPTED/AP-031901；ACI-0320/W11子项IMPLEMENTED/TESTED/AWAITING_INDEPENDENT_VALIDATION，完整W11仍PARTIAL。
+- 目标/结果：绑定W07 exact1d8fe38/VR-031901核83路径登记所有者直接签收；W11前置满足，记录0311后varchar已由W01接受版本包含，真实PG复现原42P08，最小修复活动rearm丢失绑定与撤回ack返回旧BUSY。
+- 变更：一个capture仓储文件与新真实PG回归；旧0074/0075及11采音/PC/H5合同字节保留；新历史W01源码保管不改旧receipt/AP/VR/tag。其余为受控工单/证据/交接和docs，详见ACI-0320后继文档。
+- 检查：真实PG10、采音/固定安全/包含153、前端35、typecheck/build/lint/format、严格Schema3与治理/需求自检PASS；旧varchar实际反例与初始真实投影失败日志保留。自检不是独立验收；发布门禁按预期拒绝未批准后继。
+- 数据归属/权限/审计/安全：Medplum临床事实源、Integration采音工作態/加密短期片段不变；同意/资格/租户/诊所/审计/医师确认保持；无新API/迁移/依赖，无真实患者或ERP动作。
+- 风险/下一步：其他AI精确复核新Candidate/Parent；实体手机PC/弱网/后台/真实ASR/隐私删除、真实OIDC及云端版本对账NOT_RUN，整体W11不结案。W04可信目录缺失，W06不跳过。共享business/index保全，未push/merge/deploy/SSH；本轮PG55440已停止，schema零残留。建议karpathy-guidelines，实体浏览器获适用授权后playwright。

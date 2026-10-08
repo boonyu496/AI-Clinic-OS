@@ -105,7 +105,8 @@
       ],
       "work_item_ids": [
         "ACI-0315",
-        "ACI-0318"
+        "ACI-0318",
+        "ACI-0320"
       ],
       "allowed_change_paths": [
         "apps/doctor-web/src/AppPrescriptionPanel.tsx",
@@ -179,7 +180,9 @@
         "services/integration/src/domain/safety-rule-pack-governance.aci0287.test.ts",
         "services/integration/src/testing/accepted-integration-inclusion.test.ts",
         ".agents/work-items/evidence/ACI-0318-W01-custody.json",
-        ".agents/work-items/evidence/ACI-0318-W01-custody/services/integration/src/routes/prescriptions.test.ts"
+        ".agents/work-items/evidence/ACI-0318-W01-custody/services/integration/src/routes/prescriptions.test.ts",
+        ".agents/work-items/evidence/ACI-0320-W01-custody.json",
+        ".agents/work-items/evidence/ACI-0320-W01-custody/services/integration/src/database/clinical-scribe-capture-repository.ts"
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",
@@ -199,8 +202,8 @@
         "integrity_sha256": "206970fb225b28a6b8f6f502e5d96e6e0baa6e4b8d0bdab7a7a0e0836f1ded2d"
       },
       "implementation_evidence_ref": {
-        "uri": "repo://.agents/work-items/evidence/ACI-0318-W01-custody.json",
-        "integrity_sha256": "dfb1e1bbc17bb2c1d67c518a1ef1f881a07e26efe6b06b0b60a3be77aad6ceeb"
+        "uri": "repo://.agents/work-items/evidence/ACI-0320-W01-custody.json",
+        "integrity_sha256": "2aed3881318ae509266709697d36e0b35f50682ee306a4622cb4301509234ccd"
       },
       "candidate_sha": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
       "validation_ref": {
@@ -673,8 +676,8 @@
         "identity-domain-display-projection",
         "today-board-visit-header-recovery"
       ],
-      "implementation_status": "TESTED",
-      "production_status": "NOT_RELEASED",
+      "implementation_status": "OWNER_ACCEPTED",
+      "production_status": "RELEASE_PENDING",
       "lifecycle": "OPEN",
       "execution_authorization_ref": {
         "uri": "repo://.agents/work-items/evidence/ACI-0319-owner-acceptance-and-next-request.md",
@@ -684,13 +687,19 @@
         "uri": "repo://.agents/work-items/evidence/ACI-0319-implementation-tests.json",
         "integrity_sha256": "074aa4a799eaf28563d709a34a4122df636d37eca268525c55992a312fcc4b73"
       },
-      "candidate_sha": null,
-      "validation_ref": null,
-      "acceptance_ref": null,
+      "candidate_sha": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+      "validation_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0319-VR-031901.json",
+        "integrity_sha256": "7f1ebf2c9af56151cb4442d994384964fcfebca514330aa4dcd4073e7cf829c4"
+      },
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0319-owner-final-acceptance.json",
+        "integrity_sha256": "98e542f8b365b611a181e9345462ffcf462e217dd8ce54d43e4608a893276dc1"
+      },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
       "blocked_reason": "Implementer local controlled and real PG adapter checks only; independent review/new owner acceptance and real Dex/FHIR field evidence pending.",
-      "next_action": "其他AI按精确Candidate/Parent复核W07及接受组件包含；实际资格/会话对账另授权。",
+      "next_action": "原W07软件接受；实际Dex/FHIR与正式发布未验证。",
       "historical_claims": []
     },
     {
@@ -911,25 +920,58 @@
         "REQ-W01",
         "REQ-W02"
       ],
-      "work_item_ids": [],
-      "allowed_change_paths": [],
+      "work_item_ids": [
+        "ACI-0320"
+      ],
+      "allowed_change_paths": [
+        "services/integration/src/database/clinical-scribe-capture-repository.ts",
+        "services/integration/src/database/clinical-scribe-capture-binding.postgres.test.ts",
+        "docs/governance/ACI-0320-SCRIBE-BINDING-SUCCESSOR.md",
+        "docs/05-CLINICAL-SCRIBE-ROAMING-SYNC-R2.md",
+        "docs/16-TEST-STRATEGY.md",
+        "docs/README.md",
+        "docs/governance/NEXT-TASK-ROADMAP.md",
+        "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+        ".agents/work-items/ACI-0320.json",
+        ".agents/work-items/task-requests/ACI-0320.json",
+        ".agents/work-items/agent-outputs/ACI-0320.json",
+        ".agents/work-items/handoffs/ACI-0320.md",
+        ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+        "AI-ONDUTY.md",
+        "AI-HANDOFF.md",
+        ".gitattributes",
+        ".agents/work-items/ACI-0319.json",
+        ".agents/work-items/handoffs/ACI-0319.md",
+        ".agents/work-items/approvals/ACI-0319-owner-final-acceptance.json",
+        ".agents/work-items/validation-reports/ACI-0319-VR-031901.json",
+        ".agents/work-items/validation-reports/ACI-0319-VR-031901.md",
+        ".agents/work-items/evidence/ACI-0319-candidate.json",
+        ".agents/work-items/evidence/ACI-0319-pre-acceptance-work-item.json",
+        ".agents/work-items/evidence/ACI-0319-accepted-freeze.json"
+      ],
       "release_batch_id": "B1",
       "target_environment": "https://clinic.boonai.cn/",
       "components": [
-        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+        "scribe-binding-postgres-successor"
       ],
-      "implementation_status": "NOT_STARTED",
+      "implementation_status": "TESTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
-      "execution_authorization_ref": null,
-      "implementation_evidence_ref": null,
+      "execution_authorization_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0320-owner-acceptance-and-next-request.md",
+        "integrity_sha256": "8a955b04d832bd1fd460fa57d35640777bbbbe64e6e50d9e2e810328618187c2"
+      },
+      "implementation_evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0320-implementation-tests.json",
+        "integrity_sha256": "a7e3c740ac0c45b17e3ecd52926fcb3165fe3f7d19d4537b2ee4bf2b29e7727c"
+      },
       "candidate_sha": null,
       "validation_ref": null,
       "acceptance_ref": null,
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "",
-      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "blocked_reason": "Bounded software successor TESTED only; full W11 physical phone/PC, actual ASR/privacy lifecycle/runtime reconciliation not verified.",
+      "next_action": "其他AI精确候选复核ACI-0320软件子项；完整W11实际设备/ASR/发布未解除。",
       "historical_claims": [
         {
           "work_item_ref": {

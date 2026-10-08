@@ -1,0 +1,34 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0320-scribe-binding/Clinic Management System/services/integration
+
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts (10 tests | 1 failed | 9 skipped) 199ms
+     × executes varchar binding, no-op replay and null clear without parameter inference failure 197ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+   Start at  14:42:30
+   Duration  562ms (transform 76ms, setup 0ms, import 157ms, tests 199ms, environment 0ms)
+
+undefined
+C:\Users\陈雨\.codex\worktrees\aci0320-scribe-binding\Clinic Management System\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/database/clinical-scribe-capture-binding.postgres.test.ts -t executes "--maxWorkers=2"
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > executes varchar binding, no-op replay and null clear without parameter inference failure
+error: inconsistent types deduced for parameter $4
+ ❯ ../../node_modules/.pnpm/pg@8.23.0/node_modules/pg/lib/client.js:694:17
+ ❯ Object.query src/database/encounter-note-repository.ts:180:26
+    178|       const transaction: SqlExecutor = {
+    179|         query: async <Row>(text: string, values: readonly unknown[]) =…
+    180|           const result = await client.query(text, [...values]);
+       |                          ^
+    181|           return result as unknown as { rows: Row[] };
+    182|         },
+ ❯ src/database/clinical-scribe-capture-repository.ts:406:22
+ ❯ PostgresSqlDatabase.transaction src/database/encounter-note-repository.ts:184:22
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts:215:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

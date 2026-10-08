@@ -248,7 +248,7 @@ export class PostgresClinicalScribeCaptureRepository implements ClinicalScribeCa
               SET last_heartbeat_at = $2::timestamptz,
                   lease_expires_at = $2::timestamptz + INTERVAL '10 seconds',
                   updated_at = $2::timestamptz
-            WHERE id = $1 RETURNING id, state, last_heartbeat_at`,
+            WHERE id = $1 RETURNING id, state, last_heartbeat_at, active_encounter_id, active_patient_label, binding_version`,
           [input.deviceId, input.occurredAt],
         );
         await appendAudit(transaction, {
@@ -260,12 +260,7 @@ export class PostgresClinicalScribeCaptureRepository implements ClinicalScribeCa
           actorRole: input.actor.role,
           correlationId: input.correlationId,
         });
-        const row = refreshed.rows[0]!;
-        return {
-          id: row.id,
-          state: row.state,
-          lastHeartbeatAt: row.last_heartbeat_at.toISOString(),
-        };
+        return toDevice(refreshed.rows[0]!, input.occurredAt);
       }
       await transaction.query(
         `UPDATE clinical_scribe_capture_device
@@ -816,6 +811,9 @@ export class PostgresClinicalScribeCaptureRepository implements ClinicalScribeCa
                updated_at = $2::timestamptz WHERE id = $1 AND state = 'BUSY'`,
             [input.deviceId, input.occurredAt],
           );
+          // The device row is locked by this transaction. Return the committed
+          // READY state rather than the BUSY snapshot read before the update.
+          device.state = "READY";
         }
       } else if (run) {
         const updated = await transaction.query<RunRow>(

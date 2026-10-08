@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0320",
+  "correlation_id": "0320a001-2026-4316-a316-000000000002",
+  "causation_id": "0320a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0320-owner-acceptance-and-next-request.md",
+        "integrity_sha256": "8a955b04d832bd1fd460fa57d35640777bbbbe64e6e50d9e2e810328618187c2",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "本次所有者W07签收及依赖满足后续软件实施直接授权"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-15T16:00:00Z",
+      "scope_hash": "51b83c513c9440dec40c5cfa349fbee3cd2f78a27ebbbf05874bad9d7214cae6"
+    }
+  },
+  "message_id": "0320a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "ai-copilot",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0320-implementation-tests.json",
+      "integrity_sha256": "a7e3c740ac0c45b17e3ecd52926fcb3165fe3f7d19d4537b2ee4bf2b29e7727c",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者真实隔离PG10，采音153/前端35；不是实体或真实ASR"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0320-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0320-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "W11软件后继：varchar版本对齐与PG10，修复活动设备rearm绑定投影丢失及撤回ack返回旧BUSY；采音153/前端35通过，完整W11仍PARTIAL。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0320-implementation-tests.json",
+      "integrity_sha256": "a7e3c740ac0c45b17e3ecd52926fcb3165fe3f7d19d4537b2ee4bf2b29e7727c",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者真实隔离PG10，采音153/前端35；不是实体或真实ASR"
+    }
+  ],
+  "contracts_produced": [
+    "CaptureDeviceProjectionConsistency@W11",
+    "RealPostgresCaptureBindingRegression@W11"
+  ],
+  "risk_and_fallback": "不改变已有同意/资格/审计/隐私策略；设备或provider失败仍手工可用。完整W11与发布未通过。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "核0311原候选与W01/当前接受版的varchar修补差异，原代码原件保留并明确后继链",
+      "真实隔离PG执行0012/0040/0042/0074/0075，保留历史审计，旧切换run永久失效/唯一索引范围正确",
+      "真实DB证明varchar绑定及清空、同scope CAS并发恰有一胜、跨租户/诊所/医生不变更、不安全标签拒绝",
+      "切换患者时旧START/迟到ack不影响新run；审计失败真实事务回滚；重新启用活动设备与read/heartbeat返回相同绑定投影",
+      "其他AI复核精确新候选；实体手机+PC/弱网/后台/真实ASR/撤回删除仍待适用授权与实证，完整W11不结案"
+    ],
+    "blocked_by": [
+      "Other-AI exact candidate review and new owner acceptance",
+      "Physical phone/PC and actual ASR/audio lifecycle",
+      "Runtime version reconciliation and approved governed release inclusion"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0320-implementation-tests.json",
+      "integrity_sha256": "a7e3c740ac0c45b17e3ecd52926fcb3165fe3f7d19d4537b2ee4bf2b29e7727c",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者真实隔离PG10，采音153/前端35；不是实体或真实ASR"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0320-SCRIBE-BINDING-SUCCESSOR.md",
+      "integrity_sha256": "be65092e6d9965c3aa067cbb47005070f3c638b6309a32ea6ec2d6fc8e5a0f35",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "指定antigravity@host，尚无新候选独立VR"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0320-owner-acceptance-and-next-request.md",
+      "integrity_sha256": "8a955b04d832bd1fd460fa57d35640777bbbbe64e6e50d9e2e810328618187c2",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "后续软件实施授权，不是ACI-0320签收"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "76ac75128a3292f9892830c098fae1a115b6f5d841a374b1b0043b4ccbb1d117"
+}

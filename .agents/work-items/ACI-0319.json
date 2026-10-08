@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0319",
   "title": "IAM-01/OPS-01 W07医师显示投影与今日板姓名恢复",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -62,8 +62,8 @@
   "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0319-owner-acceptance-and-next-request.md",
-    "integrity_sha256": "88c06b1c99cda79c2095bacb9f4716711a6b32a965305ffbdcfee07ad8a9b7f5"
+    "uri": "repo://.agents/work-items/approvals/ACI-0319-owner-final-acceptance.json",
+    "integrity_sha256": "98e542f8b365b611a181e9345462ffcf462e217dd8ce54d43e4608a893276dc1"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0319.json",
@@ -73,5 +73,9 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0319.json",
     "integrity_sha256": "f7e2e63a70bfd732c406073009a7cd54dfd399547454bb233e5d1359963f4630"
   },
-  "integrity_sha256": "88a3cb5facec7f05812877120a7d249169c30652ff02d381480ba37dc1e50d9c"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0319-VR-031901.json",
+    "integrity_sha256": "7f1ebf2c9af56151cb4442d994384964fcfebca514330aa4dcd4073e7cf829c4"
+  },
+  "integrity_sha256": "20fdde07d513c58ebbb520e4263f51a4b59a41928fe6c03fd12695bbc834538b"
 }

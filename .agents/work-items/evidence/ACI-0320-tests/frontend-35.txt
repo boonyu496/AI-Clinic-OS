@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0320-scribe-binding/Clinic Management System/apps/doctor-web
+
+
+ Test Files  3 passed (3)
+      Tests  35 passed (35)
+   Start at  14:35:10
+   Duration  23.01s (transform 282ms, setup 1.11s, import 401ms, tests 20.83s, environment 4.71s)
+

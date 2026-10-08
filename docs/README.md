@@ -102,3 +102,9 @@ W03 与 W05 已按所有者直接指令分别登记 AP-031701 与 AP-031801；�
 | 文档 | 状态 | 说明 |
 | --- | --- | --- |
 | [ACI-0319 W07 医师显示与今日板恢复](./governance/ACI-0319-STAFF-DISPLAY-AND-TODAY-BOARD.md) | DRAFT | 隔离实施者测试候选；其他AI独立复核、所有者签收及真实Dex/FHIR验证待执行。 |
+
+## ACI-0320 W11 数据库与设备后继
+
+| 文档 | 状态 | 说明 |
+| --- | --- | --- |
+| [W11软件后继与未验证矩阵](./governance/ACI-0320-SCRIBE-BINDING-SUCCESSOR.md) | DRAFT | 实际隔离PG回归及两处投影修复，待其他AI，完整W11不结案。 |

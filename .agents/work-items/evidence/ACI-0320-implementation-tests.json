@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0.0",
+  "requirement_id": "REQ-W11",
+  "work_item_id": "ACI-0320",
+  "result": "PASS",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "recorded_at": "2026-10-08T06:40:36.401Z",
+  "evidence_grade": "REAL_ISOLATED_POSTGRES_REPOSITORY_AND_MIGRATIONS_PLUS_CONTROLLED_FRONTEND_TESTS_NOT_PHYSICAL_PHONE_ASR_OR_LIVE_E2E",
+  "source_base": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+  "commands": [
+    {
+      "command": "Original ad327193 repository in isolated checkout: vitest -t executes with ACI0320_TEST_DATABASE_URL",
+      "result": "EXPECTED_FAIL",
+      "code": "42P08",
+      "note": "First helper name-filter quoting selected no tests; corrected unquoted single-word filter reproduced expected failure. No no-test run counted as evidence."
+    },
+    {
+      "command": "Initial new PG8",
+      "result": "FAIL",
+      "passed": 5,
+      "failed": 3,
+      "note": "Two true device projection failures; one new fixture expected error name transcription corrected without weakening the denial check."
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run clinical-scribe src/testing/accepted-integration-inclusion.test.ts src/domain/clinical-safety-regression.suite.test.ts --maxWorkers=2 (ACI0320_TEST_DATABASE_URL set)",
+      "result": "PASS",
+      "passed": 153,
+      "files": 17,
+      "real_postgres_tests": 10,
+      "skipped": 0
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run src/ClinicalScribeCapturePage.test.tsx src/RemoteClinicalScribeCard.test.tsx src/api/clinic-api.test.ts --maxWorkers=2",
+      "result": "PASS",
+      "passed": 35,
+      "files": 3,
+      "skipped": 0
+    },
+    {
+      "command": "Integration typecheck/build, changed paths ESLint/Prettier",
+      "result": "PASS"
+    },
+    {
+      "command": "Existing accepted capture/PC/H5/migration byte custody",
+      "result": "PASS",
+      "unchanged_paths": 11
+    },
+    {
+      "command": "Governance/schema and release negative gate",
+      "result": "PASS",
+      "release_expected_rejection": "UNAPPROVED_BEHAVIOR_PATHS",
+      "note": "Initial new handoff lacked last-update field; corrected new handoff metadata, all checks PASS."
+    }
+  ],
+  "artifacts": [
+    {
+      "uri": "repo://services/integration/src/database/clinical-scribe-capture-repository.ts",
+      "integrity_sha256": "b732fd16a4a0aa861c31f2bf78f331d76959d3ed653f38567dcfc3669f4608e7"
+    },
+    {
+      "uri": "repo://services/integration/src/database/clinical-scribe-capture-binding.postgres.test.ts",
+      "integrity_sha256": "b5fd8ffa92bb1bf3d65f209dc5bd6c4c20445d0f4051059842562174525d9156"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0320-SCRIBE-BINDING-SUCCESSOR.md",
+      "integrity_sha256": "be65092e6d9965c3aa067cbb47005070f3c638b6309a32ea6ec2d6fc8e5a0f35"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0320-version-reconciliation.json",
+      "integrity_sha256": "4ecd9e23104e21e6c10fdd402afa5107ae41b6c0922c117499c10155e0243555"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0320-W01-custody.json",
+      "integrity_sha256": "2aed3881318ae509266709697d36e0b35f50682ee306a4622cb4301509234ccd"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0320-tests/build.txt",
+      "integrity_sha256": "d31e22cfca7ccf692f66708b845678eec0bf686ac677bab9a25139f57a3da9b6"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0320-tests/format.txt",
+      "integrity_sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0320-tests/frontend-35.txt",
+      "integrity_sha256": "24a04849375a743ec684f75338d295be5a64efe9860e5cda7813baec68de5f09"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0320-tests/lint.txt",
+      "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0320-tests/original-varchar-red.txt",
+      "integrity_sha256": "f40c03057d2b0194dd31d0eca47ed5faf948522c81e62625ef0ee89438a56b75"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0320-tests/postgres-and-repository.txt",
+      "integrity_sha256": "5e2e03d48d072a92518905529c9dfa29b23be571fa50bc278ffd53ebb8a26ca1"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0320-tests/postgres-initial-red.txt",
+      "integrity_sha256": "bd54287afebbc2e80335a314d7dd0c0cbfd5f02335f9c96d8ab92f3e7f4a46f2"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0320-tests/scribe-153.txt",
+      "integrity_sha256": "27be6f0bc63b112a8771b05b73eaed109c30495573d46fc4aac945caf3d174fa"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0320-tests/targeted-87.txt",
+      "integrity_sha256": "ebdd04482b60adcf87bfc3dc9822c6efacb08d59922cf49f57078e5b08ff0025"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0320-tests/typecheck.txt",
+      "integrity_sha256": "5a3973f79ed9becd5f23c4feff467513814de7ea381d75a4d2e339aa8b8edca9"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0320-tests/release-negative.txt",
+      "integrity_sha256": "31d86e386ed8b5f49e44f9dab21fce949a235760cb5e3b31dc1fe62924596680"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0320-tests/postgres-cleanup.txt",
+      "integrity_sha256": "617d77e92cbcaa1421604ce7d244af9216388f763d1ca62bcca26233fd76d590"
+    }
+  ],
+  "not_run": [
+    "Independent other-AI exact successor review and new owner acceptance",
+    "Physical phone/PC microphone, weak network/background and actual ASR/draft/privacy deletion",
+    "Real Medplum/OIDC provider session and cloud runtime/version/actual deployed artifacts",
+    "Remote CI/production full regression and governed release successor inclusion; full backend/frontend suites not repeated because affected suites/type/build suffice for two projection changes"
+  ],
+  "data_ownership": "Medplum clinical truth; Integration scoped capture working state; no clinical/ERP writes and no new API/migration/dependency.",
+  "integrity_sha256": "ff6f9510ab14d1fc2f8c636e9d9fc20e74b3c7123af97e2b4ff5e91c0981adc8"
+}

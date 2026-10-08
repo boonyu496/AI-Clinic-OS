@@ -1,0 +1,92 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0320-scribe-binding/Clinic Management System/services/integration
+
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts (8 tests | 3 failed) 1847ms
+     × denies cross-tenant, cross-clinic, cross-doctor and unsafe labels without writes 229ms
+     × preserves the active binding projection when the same recording device is rearmed 249ms
+     × returns the committed READY device after consent withdrawal acknowledgement 240ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > denies cross-tenant, cross-clinic, cross-doctor and unsafe labels without writes
+AssertionError: expected AppError: 患者标签必须脱敏。 { …(3) } to match object { Object (code) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "CAPTURE_PATIENT_LABEL_INVALID",
++ AppError {
++   "code": "CAPTURE_LABEL_INVALID",
+  }
+
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts:322:8
+    320|           patientLabel: "unmasked narrative",
+    321|         }),
+    322|       ).rejects.toMatchObject({ code: "CAPTURE_PATIENT_LABEL_INVALID" …
+       |        ^
+    323|       expect(
+    324|         await db.query("SELECT * FROM clinical_scribe_capture_device",…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > preserves the active binding projection when the same recording device is rearmed
+AssertionError: expected { …(3) } to deeply equal { …(7) }
+
+- Expected
++ Received
+
+  {
+-   "activeEncounterId": "encounter-old",
+-   "activePatientLabel": "测* · 门诊",
+-   "bindingVersion": 1,
+    "id": "00000000-0000-4000-8000-000000000032",
+    "lastHeartbeatAt": "2026-10-08T06:00:00.000Z",
+-   "observedAt": "2026-10-08T06:00:00.000Z",
+    "state": "BUSY",
+  }
+
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts:434:27
+    432|       await seedRun();
+    433|       const current = await device();
+    434|       expect(await arm()).toEqual(current);
+       |                           ^
+    435|       expect(
+    436|         await repository.heartbeat({ ...identity, deviceId }),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > returns the committed READY device after consent withdrawal acknowledgement
+AssertionError: expected { …(7) } to match object { state: 'READY', …(2) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "activeEncounterId": "encounter-old",
+    "bindingVersion": 1,
+-   "state": "READY",
++   "state": "BUSY",
+  }
+
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts:464:27
+    462|       });
+    463|       expect(view.run).toMatchObject({ state: "CONSENT_WITHDRAWN" });
+    464|       expect(view.device).toMatchObject({
+       |                           ^
+    465|         state: "READY",
+    466|         bindingVersion: 1,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 5 passed (8)
+   Start at  14:33:27
+   Duration  2.24s (transform 110ms, setup 0ms, import 184ms, tests 1.85s, environment 0ms)
+
+undefined
+C:\Users\陈雨\.codex\worktrees\aci0320-scribe-binding\Clinic Management System\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/database/clinical-scribe-capture-binding.postgres.test.ts "--maxWorkers=2"
