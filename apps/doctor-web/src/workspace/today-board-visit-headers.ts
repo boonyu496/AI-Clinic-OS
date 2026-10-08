@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   getTodayBoardVisitHeaders,
   type EncounterSummary,
@@ -37,6 +37,21 @@ export function visitHeaderLabel(header: VisitHeaderState | undefined): string {
   return header.displayName;
 }
 
+export function visitHeaderForTask(
+  header: VisitHeaderState | undefined,
+  task: { encounterId: string; patientId: string },
+): VisitHeaderState | undefined {
+  if (
+    header?.status === "ready" &&
+    (header.encounter.id !== task.encounterId ||
+      header.encounter.patientId !== task.patientId ||
+      header.patient.id !== task.patientId)
+  ) {
+    return { status: "unavailable" };
+  }
+  return header;
+}
+
 export function toVisitPatient(
   profile: PatientSafetyProfile,
 ): PatientCandidate {
@@ -51,25 +66,45 @@ export function toVisitPatient(
   };
 }
 
-export function useTodayBoardVisitHeaders(
-  encounterIds: readonly string[],
-): Record<string, VisitHeaderState> {
-  const [headers, setHeaders] = useState<Record<string, VisitHeaderState>>({});
-  const key = encounterIds.join("|");
+export function useTodayBoardVisitHeaders(encounterIds: readonly string[]): {
+  headers: Record<string, VisitHeaderState>;
+  retryUnavailable: () => void;
+} {
+  const key = [...new Set(encounterIds)].join("|");
+  const [snapshot, setSnapshot] = useState<{
+    key: string;
+    headers: Record<string, VisitHeaderState>;
+  }>({ key: "", headers: {} });
+  const [retry, setRetry] = useState<{
+    key: string;
+    ids: string[];
+    version: number;
+  }>();
+  const headers = snapshot.key === key ? snapshot.headers : {};
+  const activeKey = useRef<string>(undefined);
 
   useEffect(() => {
-    const ids = key === "" ? [] : key.split("|");
+    const retryOnly = retry?.key === key && activeKey.current === key;
+    activeKey.current = key;
+    const ids = retryOnly ? retry.ids : key === "" ? [] : key.split("|");
     if (ids.length === 0) {
-      setHeaders({});
+      setSnapshot({ key, headers: {} });
       return;
     }
 
     let cancelled = false;
-    setHeaders(
-      Object.fromEntries(
-        ids.map((encounterId) => [encounterId, { status: "loading" as const }]),
-      ),
-    );
+    setSnapshot((previous) => ({
+      key,
+      headers: {
+        ...(retryOnly && previous.key === key ? previous.headers : {}),
+        ...Object.fromEntries(
+          ids.map((encounterId) => [
+            encounterId,
+            { status: "loading" as const },
+          ]),
+        ),
+      },
+    }));
 
     const batches: string[][] = [];
     for (let index = 0; index < ids.length; index += 30)
@@ -90,30 +125,49 @@ export function useTodayBoardVisitHeaders(
           .flatMap((result) => result.value)
           .map((item) => [item.encounterId, item]),
       );
-      setHeaders(
-        Object.fromEntries(
-          ids.map((encounterId) => {
-            const item = found.get(encounterId);
-            return [
-              encounterId,
-              item
-                ? {
-                    status: "ready" as const,
-                    displayName: visiblePatientName(item.patient.displayName),
-                    patient: item.patient,
-                    encounter: item.encounter,
-                  }
-                : { status: "unavailable" as const },
-            ];
-          }),
-        ),
-      );
+      setSnapshot((previous) => ({
+        key,
+        headers: {
+          ...(retryOnly && previous.key === key ? previous.headers : {}),
+          ...Object.fromEntries(
+            ids.map((encounterId) => {
+              const item = found.get(encounterId);
+              return [
+                encounterId,
+                item &&
+                item.encounter.id === encounterId &&
+                item.encounter.patientId === item.patient.id
+                  ? {
+                      status: "ready" as const,
+                      displayName: visiblePatientName(item.patient.displayName),
+                      patient: item.patient,
+                      encounter: item.encounter,
+                    }
+                  : { status: "unavailable" as const },
+              ];
+            }),
+          ),
+        },
+      }));
     });
 
     return () => {
       cancelled = true;
     };
-  }, [key]);
+  }, [key, retry]);
 
-  return headers;
+  function retryUnavailable(): void {
+    const ids = Object.keys(headers).filter(
+      (id) => headers[id]?.status === "unavailable",
+    );
+    if (ids.length > 0) {
+      setRetry((previous) => ({
+        key,
+        ids,
+        version: (previous?.version ?? 0) + 1,
+      }));
+    }
+  }
+
+  return { headers, retryUnavailable };
 }

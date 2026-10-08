@@ -1,0 +1,14 @@
+{
+  "work_item_id": "ACI-0319",
+  "checked_card": "W04",
+  "scope": "READ_ONLY_PRECONDITION_CHECK_NOT_IMPLEMENTATION",
+  "actual_catalog_entries": 6,
+  "outcomes": {
+    "J06.9": "ALLOWED",
+    "K04.0": "DIAGNOSIS_CODE_NOT_IN_CATALOG",
+    "SYN-TEST": "DIAGNOSIS_CODE_NOT_IN_CATALOG"
+  },
+  "finding": "K04.0 rejected by current six-entry controlled catalog before a Condition write; navigation/data-loss causation not verified",
+  "missing": "No locally approved comprehensive current diagnosis catalog with source/version/license/hash available in the reviewed baseline; do not convert a seventh hardcoded code into catalog completion",
+  "next": "W04 governed source/licensing/import then confirm/readback negatives; W06 waits W04 acceptance"
+}

@@ -135,7 +135,23 @@ export interface AssembleSafetyFactSnapshotInput {
   clinicalNoteContentHash?: string;
 }
 
-export const ALLERGY_KEYWORD_REGEX = /(?:过敏|allergy|allergic)/iu;
+export const ALLERGY_KEYWORD_REGEX = /(?:过敏|allerg(?:y|ies|ic))/iu;
+
+// A bounded grammar for explicit generic denials, not a clinical NLP classifier.
+// Match the WHOLE clause: uncertain, historical, double-negative and mixed
+// statements must not inherit a denial from a substring. Text never creates NKA.
+const EXPLICIT_ALLERGY_DENIAL =
+  /^(?:(?:患者(?:自述|诉)?\s*)?(?:否认|无(?:已知)?|没有)(?:(?:食物|药物)(?:[及和、](?:食物|药物))*)?过敏(?:史)?|(?:食物|药物)?过敏(?:史)?\s*[:：]\s*(?:否认|无|无已知|没有)|(?:patient\s+)?(?:denies\s+(?:any\s+)?(?:(?:drug|food)\s+)?allerg(?:y|ies)|no\s+known\s+(?:(?:drug|food)\s+)?allerg(?:y|ies)|allerg(?:y|ies)\s*:\s*(?:none|denied)))$/iu;
+
+function hasUnresolvedAllergyMention(text: string | undefined): boolean {
+  return (text ?? "").split(/[，,。！？!?；;\r\n]+/u).some((clause) => {
+    const statement = clause.trim().replace(/\.+$/u, "");
+    return (
+      ALLERGY_KEYWORD_REGEX.test(statement) &&
+      !EXPLICIT_ALLERGY_DENIAL.test(statement)
+    );
+  });
+}
 
 function family(
   id: SafetyFactFamilyId,
@@ -292,7 +308,7 @@ function assembleAllergy(
     };
   }
   if (confirmedNka.length > 0) {
-    if (clinicalNoteText && ALLERGY_KEYWORD_REGEX.test(clinicalNoteText)) {
+    if (hasUnresolvedAllergyMention(clinicalNoteText)) {
       return {
         family: family(
           "ALLERGY",
@@ -328,7 +344,7 @@ function assembleAllergy(
       }),
     };
   }
-  if (clinicalNoteText && ALLERGY_KEYWORD_REGEX.test(clinicalNoteText)) {
+  if (hasUnresolvedAllergyMention(clinicalNoteText)) {
     return {
       family: family(
         "ALLERGY",

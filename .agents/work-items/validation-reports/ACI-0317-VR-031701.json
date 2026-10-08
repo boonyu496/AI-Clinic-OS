@@ -1,0 +1,112 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-031701",
+  "work_item_id": "ACI-0317",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INTEGRATION",
+  "commit_or_tree_ref": "94db7a0986b83654c1fba0fb53736980ad18a292",
+  "commands": [
+    "git worktree add --detach C:/Temp/clinic-aci0317-w03-review 94db7a0986b83654c1fba0fb53736980ad18a292",
+    "corepack pnpm install --offline --frozen-lockfile",
+    "pnpm exec vitest run services/integration/test/unit/platform-admin-bootstrap-proof.test.ts",
+    "pnpm exec vitest run services/integration/test/unit/staff-identity.test.ts",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 75c4ecd327599a341beedc6abc680de73d3423ad",
+    "python Draft202012 schema validator on ACI-0317 json files",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs"
+  ],
+  "results": [
+    {
+      "command": "fresh detached checkout & exact candidate verification (94db7a0 & parent 75c4ecd)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0317-VR-031701.md",
+        "integrity_sha256": "78f1bb806fd78f0f48ccedfdf84196b395f1668cf780cea7eb9fdb8b3e6d0f12"
+      }
+    },
+    {
+      "command": "36 files diff & blob sha1 / raw sha256 100% matched",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0317-VR-031701.md",
+        "integrity_sha256": "78f1bb806fd78f0f48ccedfdf84196b395f1668cf780cea7eb9fdb8b3e6d0f12"
+      }
+    },
+    {
+      "command": "platform-admin-bootstrap-proof.test.ts (8 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0317-VR-031701.md",
+        "integrity_sha256": "78f1bb806fd78f0f48ccedfdf84196b395f1668cf780cea7eb9fdb8b3e6d0f12"
+      }
+    },
+    {
+      "command": "staff-identity.test.ts (26 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0317-VR-031701.md",
+        "integrity_sha256": "78f1bb806fd78f0f48ccedfdf84196b395f1668cf780cea7eb9fdb8b3e6d0f12"
+      }
+    },
+    {
+      "command": "check-request-fulfillment with --base 75c4ecd (36 changed paths PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0317-VR-031701.md",
+        "integrity_sha256": "78f1bb806fd78f0f48ccedfdf84196b395f1668cf780cea7eb9fdb8b3e6d0f12"
+      }
+    },
+    {
+      "command": "Python jsonschema Draft202012 validator (3/3 PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0317-VR-031701.md",
+        "integrity_sha256": "78f1bb806fd78f0f48ccedfdf84196b395f1668cf780cea7eb9fdb8b3e6d0f12"
+      }
+    },
+    {
+      "command": "Governance four-checks (work-items, governance, handoffs=187, sensitive-logs PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0317-VR-031701.md",
+        "integrity_sha256": "78f1bb806fd78f0f48ccedfdf84196b395f1668cf780cea7eb9fdb8b3e6d0f12"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate SHA 94db7a0986b83654c1fba0fb53736980ad18a292 and Parent 75c4ecd327599a341beedc6abc680de73d3423ad verified in fresh detached worktree",
+    "36 files blob sha1 and raw sha256 100% verified",
+    "Dedicated OIDC signature verification (issuer, audience, subject, email verified true) verified",
+    "Rejection of loose JSON, test headers, debug tokens, and clinical identities verified",
+    "Audit reconciliation between original operation uuid, database journal, and platform audit log verified",
+    "Fail-closed recovery state machine with NEEDS_RECOVERY state preserved",
+    "Platform admin bootstrap unit test suite 8/8 PASS",
+    "Staff identity regression suite 26/26 PASS",
+    "Draft202012 schema validator 3/3 PASS",
+    "Governance four-checks PASS with handoff continuity at 187 tasks"
+  ],
+  "unverified_items": [
+    "真实 Dex PKCE 端到端 IdP 握手待生产环境验证",
+    "生产硬件 TOTP 动态码认证待现场环境验证",
+    "真实 Compose 多容器编排待生产环境就绪后执行",
+    "不代项目所有者进行最终验收（等待 project_owner@ai-clinic-os 审查签收）"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0317-VR-031701.md",
+      "integrity_sha256": "78f1bb806fd78f0f48ccedfdf84196b395f1668cf780cea7eb9fdb8b3e6d0f12"
+    }
+  ],
+  "integrity_sha256": "d4a00b14bc1b4c816ad480d8438a026dfbeb17ef0d05c76a137dcfcb039515ec"
+}

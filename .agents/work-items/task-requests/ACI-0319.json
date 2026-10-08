@@ -1,0 +1,134 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0319",
+  "correlation_id": "0319a001-2026-4316-a316-000000000002",
+  "causation_id": "0319a001-2026-4316-a316-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0319-owner-acceptance-and-next-request.md",
+        "integrity_sha256": "88c06b1c99cda79c2095bacb9f4716711a6b32a965305ffbdcfee07ad8a9b7f5",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "所有者签收两项并授权依赖齐全下一项实施"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-15T16:00:00Z",
+      "scope_hash": "910dfc84536b7e66b58ec3301e7ec60e86a5a6466428461a9661825b1c53570d"
+    }
+  },
+  "message_id": "0319a001-2026-4316-a316-000000000001",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "doctor-workspace",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-owner-acceptance-and-next-request.md",
+      "integrity_sha256": "88c06b1c99cda79c2095bacb9f4716711a6b32a965305ffbdcfee07ad8a9b7f5",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "所有者签收两项并授权依赖齐全下一项实施"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0319-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0319-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W07/IAM-01/OPS-01：修复数据库已审核display_name在身份投影中丢失，保留账号/执业资格/会话边界；今日板100+任务姓名按批失败可恢复，成功患者/Encounter精确绑定，禁止猜姓名与签署者。",
+  "non_goals": [
+    "不改变权限、资格、签署者、FHIR/ERP事实源，不从病历或OIDC自报姓名推断医师",
+    "不改写旧接受候选、VR/AP、旧迁移或共享既有业务改动",
+    "不push/merge/deploy/SSH、不真实患者/经营/管理员写入，不自签新HIGH验收"
+  ],
+  "allowed_paths": [
+    "services/integration/src/database/identity-domain-repository.ts",
+    "services/integration/src/database/identity-domain-repository.test.ts",
+    "services/integration/migrations/0077_identity_user_reviewed_display_name.sql",
+    "services/integration/src/database/identity-display-name.postgres.test.ts",
+    "apps/doctor-web/src/workspace/today-board-visit-headers.ts",
+    "apps/doctor-web/src/workspace/today-board-visit-headers.test.tsx",
+    "apps/doctor-web/src/workspace/DoctorTodayHome.tsx",
+    "apps/doctor-web/src/workspace/DoctorTodayHome.test.tsx",
+    "apps/doctor-web/src/auth/StaffAuthShell.test.tsx",
+    "docs/governance/ACI-0319-STAFF-DISPLAY-AND-TODAY-BOARD.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".agents/work-items/ACI-0319.json",
+    ".agents/work-items/task-requests/ACI-0319.json",
+    ".agents/work-items/agent-outputs/ACI-0319.json",
+    ".agents/work-items/evidence/ACI-0319-*",
+    ".agents/work-items/handoffs/ACI-0319.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes"
+  ],
+  "forbidden_actions": [
+    "禁止把附加报告建议当人类执行授权",
+    "禁止覆盖共享脏改动或自行最终验收高风险累积候选",
+    "禁止用关安全/清未知锁/假数据/假审批制造闭环",
+    "禁止将本地测试/只读UI/模板计划称全系统生产通过"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-owner-acceptance-and-next-request.md",
+      "integrity_sha256": "88c06b1c99cda79c2095bacb9f4716711a6b32a965305ffbdcfee07ad8a9b7f5",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "所有者签收两项并授权依赖齐全下一项实施"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-accepted-component-inclusion.json",
+      "integrity_sha256": "284ee771143de9d625d39ee27fba980f0ab4db447e727bf12660f5a42803dd43",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA",
+      "note": "精确接受组件来源与整体待复核"
+    }
+  ],
+  "expected_outputs": [
+    "W07最小软件后继、实际隔离数据库/固定身份与今日板回归",
+    "Candidate/Parent/Tree与其他AI独立复核交接"
+  ],
+  "acceptance_criteria": [
+    "现有身份数据库display_name经Postgres mapper到受保护principal及当前/新建会话；null/空/非字符串无编造，名字不授予资格",
+    "0077仅新增可空128字符显示投影，保留已有合法列及历史值；真实隔离Postgres验证fresh/legacy/reapply/rollback",
+    "今日板145条任务按30分批，失败批可显式重试、成功批保留、禁逐行风暴；过期响应/切换不能覆盖",
+    "姓名和打开目标均核对Encounter与Patient，缓存不匹配必须回查拒绝错误目标；跨诊所/审计失败保留已有服务端拦截",
+    "其他AI独立复核精确集成候选；实际Dex/Medplum与浏览器真实现场未跑如实记录"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "f7067ee3ff6cb55d76ed470d8c316ad8b710fd632dd8e7f825d9709aecb5dc9d"
+}

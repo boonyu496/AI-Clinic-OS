@@ -301,4 +301,8 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 23. T-01～T-09 仍须各走隔离候选。真正开诊走第 13.1 节。
 24. 未经另行书面授权禁止 push origin、deploy、改 DNS 或启动试点。
 
-| ACI-0317 | AWAITING_VALIDATION | W03软件后继已领取，真实Dex/MFA未验证。 |
+| ACI-0317 | ACCEPTED | W03软件后继已领取，真实Dex/MFA未验证。 |
+
+| ACI-0318 | ACCEPTED | W05独立候选2fa84b37，review_base75c4ecd3，未含W03；35路径，需其他AI逐文件复核。 |
+
+| ACI-0319 | AWAITING_VALIDATION | W07显示投影与今日板恢复，隔离实施。 |

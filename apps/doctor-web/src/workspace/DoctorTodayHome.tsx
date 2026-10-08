@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Button } from "@ai-clinic/ui";
 import {
   FONT_SCALE_OPTIONS,
   readGuestFontScale,
@@ -21,6 +22,7 @@ import {
   toVisitPatient,
   useTodayBoardVisitHeaders,
   visitHeaderLabel,
+  visitHeaderForTask,
 } from "./today-board-visit-headers";
 
 const stageCopy = {
@@ -193,9 +195,22 @@ export function DoctorTodayHome({
         .map((row) => row.item.encounterId),
     ),
   ];
-  const visitHeaders = useTodayBoardVisitHeaders(encounterIds);
+  const { headers: visitHeaders, retryUnavailable } =
+    useTodayBoardVisitHeaders(encounterIds);
+  const unavailableNames = Object.values(visitHeaders).filter(
+    (header) => header.status === "unavailable",
+  ).length;
   const [resumeError, setResumeError] = useState<string>();
   const [resumingId, setResumingId] = useState<string>();
+  const resumeVersion = useRef(0);
+  const targetKey = allRows
+    .map(({ item }) => `${item.encounterId}:${item.patientId}`)
+    .join("|");
+  useEffect(() => {
+    return () => {
+      resumeVersion.current += 1;
+    };
+  }, [targetKey]);
   const fontScale = FONT_SCALE_OPTIONS.find(
     (option) => option.id === readGuestFontScale(),
   );
@@ -211,6 +226,7 @@ export function DoctorTodayHome({
             : undefined;
 
   async function resumeItem(item: TodayTaskBoardItem) {
+    const version = ++resumeVersion.current;
     if (
       item.encounterId === "system" ||
       item.exceptionCode === "RECONCILIATION_FAILED"
@@ -221,7 +237,7 @@ export function DoctorTodayHome({
       return;
     }
 
-    const cached = visitHeaders[item.encounterId];
+    const cached = visitHeaderForTask(visitHeaders[item.encounterId], item);
     if (cached?.status === "ready") {
       setResumeError(undefined);
       onResumeVisit(toVisitPatient(cached.patient), cached.encounter);
@@ -232,6 +248,7 @@ export function DoctorTodayHome({
     setResumeError(undefined);
     try {
       const workspace = await getDoctorWorkspace(item.encounterId);
+      if (version !== resumeVersion.current) return;
       if (
         !workspace?.patient?.id ||
         workspace.currentEncounter?.id !== item.encounterId ||
@@ -246,9 +263,10 @@ export function DoctorTodayHome({
         workspace.currentEncounter,
       );
     } catch (requestError) {
-      setResumeError(errorMessage(requestError));
+      if (version === resumeVersion.current)
+        setResumeError(errorMessage(requestError));
     } finally {
-      setResumingId(undefined);
+      if (version === resumeVersion.current) setResumingId(undefined);
     }
   }
 
@@ -259,7 +277,12 @@ export function DoctorTodayHome({
   const primaryName = inProgressVisit
     ? inProgressVisit.patient.displayName
     : primaryRow
-      ? visitHeaderLabel(visitHeaders[primaryRow.item.encounterId])
+      ? visitHeaderLabel(
+          visitHeaderForTask(
+            visitHeaders[primaryRow.item.encounterId],
+            primaryRow.item,
+          ),
+        )
       : undefined;
 
   return (
@@ -483,7 +506,12 @@ export function DoctorTodayHome({
                     const patientName =
                       row.item.encounterId === "system"
                         ? "系统日结对账"
-                        : visitHeaderLabel(visitHeaders[row.item.encounterId]);
+                        : visitHeaderLabel(
+                            visitHeaderForTask(
+                              visitHeaders[row.item.encounterId],
+                              row.item,
+                            ),
+                          );
                     return (
                       <tr key={row.item.id}>
                         <td>{patientName}</td>
@@ -522,6 +550,14 @@ export function DoctorTodayHome({
               </tbody>
             </table>
           </div>
+          {unavailableNames > 0 && (
+            <p role="status">
+              {unavailableNames} 条就诊的姓名暂不可用，可继续按原就诊打开。
+              <Button onClick={retryUnavailable} variant="secondary">
+                重新读取姓名
+              </Button>
+            </p>
+          )}
           <p className="clinical-note">
             <span aria-hidden="true">ⓘ</span>
             <span>

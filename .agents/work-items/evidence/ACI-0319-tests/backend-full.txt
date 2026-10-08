@@ -1,0 +1,30 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0319-doctor-identity/Clinic Management System/services/integration
+
+ ❯ src/observability/operational-logger.test.ts (3 tests | 1 failed) 5416ms
+     × does not write authorization or cookie values to ordinary logs 5336ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/observability/operational-logger.test.ts > operational logger > does not write authorization or cookie values to ordinary logs
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/observability/operational-logger.test.ts:55:3
+     53|   });
+     54|
+     55|   it("does not write authorization or cookie values to ordinary logs",…
+       |   ^
+     56|     const capture = createLogCapture();
+     57|     const app = buildApp({ logger: capture.logger });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 223 passed | 17 skipped (241)
+      Tests  1 failed | 1833 passed | 43 skipped (1877)
+   Start at  13:53:41
+   Duration  33.76s (transform 88.48s, setup 0ms, import 231.25s, tests 84.88s, environment 38ms)
+
+undefined
+C:\Users\陈雨\.codex\worktrees\aci0319-doctor-identity\Clinic Management System\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run

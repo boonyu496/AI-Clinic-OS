@@ -1,0 +1,129 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0318",
+  "correlation_id": "0318a001-2026-4316-a316-000000000002",
+  "causation_id": "0318a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0316-owner-acceptance-and-W03-request.md",
+        "integrity_sha256": "837c485e245daa49b52120f3c4a9c6a487fd66c9c2680f0b76ba3b925a140126",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "用户直接授权按能力继续适用后续工单，W05仅依赖已接受W01"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-15T16:00:00Z",
+      "scope_hash": "0fb3c35fe1210a1d2cdf77933499bf7f8ba0327e1b57ed8d7429d62c781a55f6"
+    }
+  },
+  "message_id": "0318a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-safety",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0318-implementation-tests.json",
+      "integrity_sha256": "d334fba38935fa7a3449d5651b1cc8bcc6595eae675c67d8c761b52d31b04872",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "W05本地领域/真实路由调用与模拟FHIR合同，非真实临床验收"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0318-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0318-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "W05保守完整否认语法修复NKA误报，复数allergies保持肯定检测；自由文本不确认NKA，未知/混合/双重否定仍冲突；12 baseline-red、132定向固定安全/包含、50安全包与1815后端PASS/40环境skip。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0318-implementation-tests.json",
+      "integrity_sha256": "d334fba38935fa7a3449d5651b1cc8bcc6595eae675c67d8c761b52d31b04872",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "W05本地领域/真实路由调用与模拟FHIR合同，非真实临床验收"
+    }
+  ],
+  "contracts_produced": [
+    "ExplicitAllergyDenialConflictDetection@W05"
+  ],
+  "risk_and_fallback": "有限语法无法消歧时继续CONFLICT；NKA仅来自已确认FHIR事实，不放宽安全/审计/签署/患者范围。未自验收、不部署，接受后继登记待完成。",
+  "handoff": {
+    "next_agents": [
+      "verification-release",
+      "clinical-safety"
+    ],
+    "acceptance_conditions": [
+      "生产safety snapshot与evaluate路由复现明确否认误判后修复",
+      "确认NKA仍必须来自授权FHIR事实，否认文本本身不能使空/未确认过敏变为CONFIRMED",
+      "肯定/疑似/双重否定/历史/混合句保留CONFLICT；旧真实过敏、安全覆盖/证据hash与签署守卫不削弱",
+      "固定clinical-safety-regression全跑，定向路由/领域和安全包回归，独立AI复核"
+    ],
+    "blocked_by": [
+      "Other AI exact HIGH independent review",
+      "Owner software acceptance and accepted successor registration",
+      "Authorized real clinical/E2E evidence for production scope"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0318-implementation-tests.json",
+      "integrity_sha256": "d334fba38935fa7a3449d5651b1cc8bcc6595eae675c67d8c761b52d31b04872",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "W05本地领域/真实路由调用与模拟FHIR合同，非真实临床验收"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0318-ALLERGY-DENIAL-REPAIR.md",
+      "integrity_sha256": "b4ad962f8391a650b236471c038c741d289318b7f09dda0f15b634cac16d2417",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "指定独立复核与固定范围，非已复核凭单"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0316-owner-acceptance-and-W03-request.md",
+      "integrity_sha256": "837c485e245daa49b52120f3c4a9c6a487fd66c9c2680f0b76ba3b925a140126",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "用户直接授权按能力继续适用后续工单，W05仅依赖已接受W01"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "281782aa7a485bc4cae60292f60f1f0b6bd2d7647ff915286473f41b865fb3bd"
+}

@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0319-doctor-identity/Clinic Management System/services/integration
+
+
+ Test Files  10 passed (10)
+      Tests  198 passed (198)
+   Start at  13:57:44
+   Duration  4.65s (transform 2.54s, setup 0ms, import 4.79s, tests 1.95s, environment 1ms)
+

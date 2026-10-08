@@ -182,3 +182,7 @@ ACI-0224 / ADR-033 增加平台运营动作：
 ## 2026-10-08 ACI-0317软件后继
 
 W03继续保留专属GLOBAL平台角色；本人MFA复用现有服务端授权，不授予患者/签方权。
+
+## ACI-0319 W07 员工显示投影（候选）
+
+0077可空display_name及数据库mapper只用于显示；权限、本人会话、MFA、租户/诊所和FHIR资格投影判定保持。名字不授予医师权限，原病例文本和OIDC自报name不得替代执业事实。真实Dex/FHIR核对仍待授权验证。详见[W07修复](./governance/ACI-0319-STAFF-DISPLAY-AND-TODAY-BOARD.md)。

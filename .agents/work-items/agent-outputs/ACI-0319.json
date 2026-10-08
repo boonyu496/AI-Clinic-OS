@@ -1,0 +1,131 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0319",
+  "correlation_id": "0319a001-2026-4316-a316-000000000002",
+  "causation_id": "0319a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0319-owner-acceptance-and-next-request.md",
+        "integrity_sha256": "88c06b1c99cda79c2095bacb9f4716711a6b32a965305ffbdcfee07ad8a9b7f5",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "所有者签收两项并授权依赖齐全下一项实施"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-15T16:00:00Z",
+      "scope_hash": "910dfc84536b7e66b58ec3301e7ec60e86a5a6466428461a9661825b1c53570d"
+    }
+  },
+  "message_id": "0319a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "doctor-workspace",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-implementation-tests.json",
+      "integrity_sha256": "074aa4a799eaf28563d709a34a4122df636d37eca268525c55992a312fcc4b73",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者：真实隔离身份PG，session/IdP与浏览器API夹具"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0319-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0319-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "W07数据库display_name漏映射及今日板失败批恢复/目标绑定已实施：PG3、定向198、后端1834/43环境skip、前端347及Chrome145条受控夹具PASS；非独立或真实Dex/FHIR通过。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-implementation-tests.json",
+      "integrity_sha256": "074aa4a799eaf28563d709a34a4122df636d37eca268525c55992a312fcc4b73",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者：真实隔离身份PG，session/IdP与浏览器API夹具"
+    }
+  ],
+  "contracts_produced": [
+    "ReviewedStaffDisplayProjection@W07",
+    "BoundedTodayHeaderRecovery@W07"
+  ],
+  "risk_and_fallback": "姓名不可用可按原Encounter回查；不匹配拒绝打开，旧响应丢弃。真实同账号FHIR资格/会话对账和独立HIGH复核未完成。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "现有身份数据库display_name经Postgres mapper到受保护principal及当前/新建会话；null/空/非字符串无编造，名字不授予资格",
+      "0077仅新增可空128字符显示投影，保留已有合法列及历史值；真实隔离Postgres验证fresh/legacy/reapply/rollback",
+      "今日板145条任务按30分批，失败批可显式重试、成功批保留、禁逐行风暴；过期响应/切换不能覆盖",
+      "姓名和打开目标均核对Encounter与Patient，缓存不匹配必须回查拒绝错误目标；跨诊所/审计失败保留已有服务端拦截",
+      "其他AI独立复核精确集成候选；实际Dex/Medplum与浏览器真实现场未跑如实记录"
+    ],
+    "blocked_by": [
+      "Other-AI exact integrated candidate review",
+      "New W07 owner acceptance",
+      "Real Dex/FHIR/same-account qualification and field evidence",
+      "Approved release successor scope registry before deployment"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-implementation-tests.json",
+      "integrity_sha256": "074aa4a799eaf28563d709a34a4122df636d37eca268525c55992a312fcc4b73",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者：真实隔离身份PG，session/IdP与浏览器API夹具"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0319-STAFF-DISPLAY-AND-TODAY-BOARD.md",
+      "integrity_sha256": "0db4d86adc2cd1a7999e4e07870012494700660006050445b9ccc6864227f638",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "指定其他AI antigravity@host，尚非已复核"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-owner-acceptance-and-next-request.md",
+      "integrity_sha256": "88c06b1c99cda79c2095bacb9f4716711a6b32a965305ffbdcfee07ad8a9b7f5",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "所有者直接后续软件实施授权；不是新候选签收"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "d90ddbc7afcb6887902f19c322593e8c5bdc2a489e30f0caee309cc88221bdb4"
+}

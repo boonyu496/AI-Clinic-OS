@@ -1,0 +1,140 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-031801",
+  "work_item_id": "ACI-0318",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INTEGRATION",
+  "commit_or_tree_ref": "2fa84b37413a02a346be6fbf90dd6587e452f9a8",
+  "commands": [
+    "git worktree add --detach C:/Temp/clinic-aci0318-w05-review 2fa84b37413a02a346be6fbf90dd6587e452f9a8",
+    "corepack pnpm install --offline --frozen-lockfile",
+    "pnpm --filter @ai-clinic/integration exec vitest run src/domain/safety-fact-snapshot.test.ts src/routes/prescriptions.test.ts src/domain/clinical-safety-regression.suite.test.ts src/testing/accepted-integration-inclusion.test.ts",
+    "corepack pnpm --filter @ai-clinic/prescription-safety test",
+    "pnpm --filter @ai-clinic/integration run typecheck",
+    "pnpm --filter @ai-clinic/integration exec eslint src/domain/safety-fact-snapshot.ts src/domain/safety-fact-snapshot.test.ts src/routes/prescriptions.test.ts",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 75c4ecd327599a341beedc6abc680de73d3423ad",
+    "node .agents/scripts/check-release-gate.mjs",
+    "python Draft202012 schema validator on ACI-0318 json files",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs"
+  ],
+  "results": [
+    {
+      "command": "fresh detached checkout & exact candidate verification (2fa84b3 & review base 75c4ecd)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0318-VR-031801.md",
+        "integrity_sha256": "7b003f9fbe9b7c23a417d03c2ee3089eee23ab304b6339cade9e31fc73dffffe"
+      }
+    },
+    {
+      "command": "35 files diff vs review base & 3 core files raw sha256 100% matched",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0318-VR-031801.md",
+        "integrity_sha256": "7b003f9fbe9b7c23a417d03c2ee3089eee23ab304b6339cade9e31fc73dffffe"
+      }
+    },
+    {
+      "command": "Allergy safety and evaluate route suites (132 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0318-VR-031801.md",
+        "integrity_sha256": "7b003f9fbe9b7c23a417d03c2ee3089eee23ab304b6339cade9e31fc73dffffe"
+      }
+    },
+    {
+      "command": "prescription-safety package suite (50 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0318-VR-031801.md",
+        "integrity_sha256": "7b003f9fbe9b7c23a417d03c2ee3089eee23ab304b6339cade9e31fc73dffffe"
+      }
+    },
+    {
+      "command": "Integration typecheck and changed files ESLint PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0318-VR-031801.md",
+        "integrity_sha256": "7b003f9fbe9b7c23a417d03c2ee3089eee23ab304b6339cade9e31fc73dffffe"
+      }
+    },
+    {
+      "command": "check-request-fulfillment with --base 75c4ecd (35 changed paths PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0318-VR-031801.md",
+        "integrity_sha256": "7b003f9fbe9b7c23a417d03c2ee3089eee23ab304b6339cade9e31fc73dffffe"
+      }
+    },
+    {
+      "command": "Historical W01 custody wrapper and Git blob byte parity PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0318-VR-031801.md",
+        "integrity_sha256": "7b003f9fbe9b7c23a417d03c2ee3089eee23ab304b6339cade9e31fc73dffffe"
+      }
+    },
+    {
+      "command": "Release gate fail-closed verification against unaccepted successor PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0318-VR-031801.md",
+        "integrity_sha256": "7b003f9fbe9b7c23a417d03c2ee3089eee23ab304b6339cade9e31fc73dffffe"
+      }
+    },
+    {
+      "command": "Python jsonschema Draft202012 validator (3/3 PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0318-VR-031801.md",
+        "integrity_sha256": "7b003f9fbe9b7c23a417d03c2ee3089eee23ab304b6339cade9e31fc73dffffe"
+      }
+    },
+    {
+      "command": "Governance four-checks (work-items, governance, handoffs=187, sensitive-logs PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0318-VR-031801.md",
+        "integrity_sha256": "7b003f9fbe9b7c23a417d03c2ee3089eee23ab304b6339cade9e31fc73dffffe"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate SHA 2fa84b37413a02a346be6fbf90dd6587e452f9a8 and Parent e971e29d401e8e3653b9aa5470c1a018a90a19b8 verified in fresh detached worktree",
+    "Review base 75c4ecd327599a341beedc6abc680de73d3423ad 35 changed paths 100% verified",
+    "3 core code files raw sha256 100% verified",
+    "Explicit generic allergy denial grammar prevents false conflicts with confirmed NKA",
+    "Free text denial alone never establishes NKA without confirmed fact",
+    "Uncertain, historical, double-negative, or mixed allergy statements strictly remain conflict",
+    "Plural allergies detected correctly",
+    "Historical W01 receipt custody wrapper verified with exact blob match",
+    "Release gate fail-closed behavior verified for unapproved successor",
+    "Safety suites 132/132 PASS and prescription safety package 50/50 PASS",
+    "Draft202012 schema validator 3/3 PASS",
+    "Governance four-checks PASS with handoff continuity at 187 tasks"
+  ],
+  "unverified_items": [
+    "真实 Medplum FHIR 生产服务联调与现场医生真实就诊全流程验证待生产环境执行",
+    "真实 Docker 镜像与容器部署待生产就绪后执行",
+    "不代项目所有者进行最终验收（等待 project_owner@ai-clinic-os 审查签收）"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0318-VR-031801.md",
+      "integrity_sha256": "7b003f9fbe9b7c23a417d03c2ee3089eee23ab304b6339cade9e31fc73dffffe"
+    }
+  ],
+  "integrity_sha256": "fa6070e9f6a89608ee0a0e832cbc80bda729a18ff5ee2120d671312a5062bebd"
+}

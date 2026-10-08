@@ -151,3 +151,7 @@ W02/B0新增受控入口 node infra/operations/release/release-production.mjs，
 ## 2026-10-08 ACI-0317软件后继
 
 W03隔离真实PG27场景、合成签名TLS IdP/模拟Compose与1795后端PASS；40环境skip不代表真实Dex/MFA/E2E。
+
+## ACI-0319 W07 回归矩阵（候选）
+
+真实隔离PG验证0077 fresh/legacy/重放/保留值、身份数据库到受保护会话显示；IdP及session repository为受控夹具，不能提升为实际Dex/FHIR E2E。今日板覆盖145任务5批、部分失败只重试失败组、旧响应/切换、患者绑定与恢复/重登显示。定向198、后端1834/43环境skip、前端347通过，另3项真实PG通过；最初并发超时日志保留，降至2 workers后不改测试通过。见[W07修复](./governance/ACI-0319-STAFF-DISPLAY-AND-TODAY-BOARD.md)。

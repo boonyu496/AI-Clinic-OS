@@ -392,6 +392,53 @@ describe("StaffAuthShell", () => {
     );
   });
 
+  it.each(["restore", "callback"])(
+    "shows only the server-reviewed staff name during %s and keeps it out of browser storage",
+    async (flow) => {
+      if (flow === "callback") await prepareCallback();
+      vi.stubGlobal(
+        "fetch",
+        vi.fn((input: RequestInfo | URL) => {
+          const url = String(input);
+          if (url === config.tokenEndpoint)
+            return Promise.resolve(
+              jsonResponse({
+                access_token: "synthetic-access-token",
+                token_type: "Bearer",
+                expires_in: 300,
+              }),
+            );
+          if (
+            url.endsWith("/v1/staff-identity/sessions/current") ||
+            url.endsWith("/v1/staff-identity/sessions")
+          )
+            return Promise.resolve(
+              jsonResponse({
+                data: {
+                  sessionId: "controlled-session",
+                  status: "ACTIVE",
+                  workspaceRole: "DOCTOR",
+                  tenantId: "tenant-a",
+                  clinicId: "clinic-a",
+                  operatorDisplayName: "受控审核医师",
+                },
+              }),
+            );
+          return Promise.resolve(appBackgroundResponse(url));
+        }),
+      );
+      render(<StaffAuthShell config={config} />);
+      expect(
+        await screen.findByRole("heading", { name: "早上好，受控审核医师" }),
+      ).toBeInTheDocument();
+      expect(screen.getByText(/受控审核医师 · 医生/)).toBeInTheDocument();
+      expect(JSON.stringify({ ...sessionStorage })).not.toContain(
+        "受控审核医师",
+      );
+      expect(JSON.stringify({ ...localStorage })).not.toContain("受控审核医师");
+    },
+  );
+
   it("restores an authenticated doctor directly into the dedicated capture page", async () => {
     window.history.replaceState({}, "", "/scribe-capture");
     vi.stubGlobal(

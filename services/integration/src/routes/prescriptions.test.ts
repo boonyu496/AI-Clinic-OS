@@ -1455,6 +1455,52 @@ describe("ACI-0303 prescription fail-closed repairs", () => {
     expect(clinicalGateway.syncFormalMedicationRequest).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ["否认药物过敏史。", "CONFIRMED"],
+    ["否认过敏史，但有青霉素过敏。", "CONFLICT"],
+    ["不能否认过敏史。", "CONFLICT"],
+  ])(
+    "evaluates the scoped note with confirmed NKA: %s",
+    async (text, status) => {
+      const clinicalGateway = gateway();
+      const app = await appWith({
+        clinicalGateway,
+        encounterNoteRepository: noteRepository(allergyNote(text)),
+        clinicalRecordGateway: recordGateway({
+          listAllergies: vi.fn().mockResolvedValue([
+            {
+              id: "nka-1",
+              version: "1",
+              clinicalStatus: "active",
+              verificationStatus: "confirmed",
+              code: [{ system: "http://snomed.info/sct", code: "716186003" }],
+              recordedDate: "2026-09-05T09:00:00.000Z",
+              recorderReference: "PractitionerRole/role-1",
+              noKnownAllergy: true,
+            },
+          ]),
+        }),
+      });
+      const response = await app.inject({
+        method: "POST",
+        url: "/v1/encounters/encounter-7/prescription-draft/evaluate",
+        headers,
+        payload: {},
+      });
+      expect(response.statusCode).toBe(200);
+      expect(
+        response
+          .json()
+          .data.snapshot.families.find(
+            (item: { id: string }) => item.id === "ALLERGY",
+          ).status,
+      ).toBe(status);
+      expect(
+        clinicalGateway.syncFormalMedicationRequest,
+      ).not.toHaveBeenCalled();
+    },
+  );
+
   it("reads the scoped note and upgrades an allergy mention to a conflict", async () => {
     const app = await appWith({
       encounterNoteRepository: noteRepository(

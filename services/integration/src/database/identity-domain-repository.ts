@@ -13,10 +13,13 @@ import type {
 import type { SqlExecutor } from "./encounter-note-repository.js";
 
 function user(row: Record<string, unknown>): User {
+  const displayName =
+    typeof row.display_name === "string" ? row.display_name.trim() : undefined;
   return {
     userId: String(row.id),
     issuer: String(row.issuer),
     subject: String(row.subject),
+    ...(displayName ? { displayName } : {}),
     status: String(row.status) as User["status"],
     identityVersion: Number(row.identity_version),
   };

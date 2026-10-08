@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-031701",
+  "work_item_id": "ACI-0317",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-08T05:39:59.434Z",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0319-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "88c06b1c99cda79c2095bacb9f4716711a6b32a965305ffbdcfee07ad8a9b7f5"
+  },
+  "accepted_candidate": {
+    "commit_sha": "94db7a0986b83654c1fba0fb53736980ad18a292",
+    "parent_sha": "75c4ecd327599a341beedc6abc680de73d3423ad",
+    "review_base_sha": "75c4ecd327599a341beedc6abc680de73d3423ad",
+    "tree_sha": "b75422a4266bf858073de53486523a32faa2e414",
+    "validation_report": "VR-031701"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0317-VR-031701.json",
+      "integrity_sha256": "7ef3305bc94e247d2cc2e09d9533546cd307973b9c62852efb0bb7cd189fbc88"
+    }
+  ],
+  "acceptance_scope": "W03按独立VR证明的软件范围签收；实际Dex/Compose/Medplum及现场临床未验证。旧接受源码、证据与标签不可变；正式集成发布必须保留所有已接受必需功能。",
+  "remaining_gates": [
+    "真实 Dex PKCE 端到端 IdP 握手待生产环境验证",
+    "生产硬件 TOTP 动态码认证待现场环境验证",
+    "真实 Compose 多容器编排待生产环境就绪后执行"
+  ],
+  "evidence_notes": [
+    "VR命令清单的test/unit路径与实际src路径不一致，原独立报告保留；不把命令转录视为额外执行证据。"
+  ],
+  "deployment_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "ee7e74847db8f8fb92c33cf628a5fb7d3797cd6b05b273378c971697c0c1b3a4"
+}

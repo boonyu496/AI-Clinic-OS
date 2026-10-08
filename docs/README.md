@@ -94,3 +94,11 @@ Doctor Workspace、TCM、Pharmacy、Patient MiniApp 的详细产品规格会在�
 ## 2026-10-08 ACI-0317软件后继
 
 ACI-0316/W02已按直接指令登记AP-031601；ACI-0317/W03软件后继见 [返修说明](governance/ACI-0317-PLATFORM-IDENTITY-REPAIR.md)，待独立复核，非生产通过。
+
+## ACI-0319 W07 当前后继
+
+W03 与 W05 已按所有者直接指令分别登记 AP-031701 与 AP-031801；精确软件版本已接受，实际环境门禁保留。
+
+| 文档 | 状态 | 说明 |
+| --- | --- | --- |
+| [ACI-0319 W07 医师显示与今日板恢复](./governance/ACI-0319-STAFF-DISPLAY-AND-TODAY-BOARD.md) | DRAFT | 隔离实施者测试候选；其他AI独立复核、所有者签收及真实Dex/FHIR验证待执行。 |

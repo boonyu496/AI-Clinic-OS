@@ -311,3 +311,7 @@ ACI-0187 将 intent 终态转换限定为单调状态：只有 `PENDING` 可被�
 现有草稿更新接口允许已知 REVIEW_REQUIRED、无活动租约/未知错误的未提交原单修订；服务端在 0073 revision_from_json 保存旧输入，客户端不能提交 revisionFrom。写前追加版本/修改审计，清除旧金额确认；原 native 单据按旧快照核对后 PUT，重读新载荷并返回 REVIEW_REQUIRED，再次确认后才提交。回读失败保留旧快照和原操作身份，仅按原单恢复，不能继续编辑或换键再入库。重复核对已 POSTED 记录保留第一次记录的入库时间。无新增 HTTP 端点或财务接口。
 
 照片/PDF在浏览器同源识别，最多10份/10页、单份8 MB、总24 MB；有序原文件哈希防止同文件组合重复导入。多页不同表头分段解析；不能省略失败页后宣称完整。仅识别文本/源哈希进入受保护草稿，原图不上传；模糊、加密、损坏文件提示照片或手工输入。
+
+## ACI-0319 W07 显示契约后继（候选）
+
+沿既有员工session可选operatorDisplayName返回受保护身份数据库的已审核投影；不是执业身份、资格或签署者事实。visit-headers的POST/30条、鉴权/审计与响应契约保持；客户端仅对失败组重读并核对Encounter/Patient。详见[W07修复](./governance/ACI-0319-STAFF-DISPLAY-AND-TODAY-BOARD.md)。

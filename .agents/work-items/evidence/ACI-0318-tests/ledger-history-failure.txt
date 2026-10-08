@@ -1,0 +1,4 @@
+Original W05 implementation commit e971e29d401e8e3653b9aa5470c1a018a90a19b8; parent75c4ecd327599a341beedc6abc680de73d3423ad.
+REQUEST_FULFILLMENT=FAIL
+REQ-W01 implementation artifacts: evidence raw hash mismatch: services/integration/src/routes/prescriptions.test.ts
+Reason: immutable W01 receipt named the mutable live path. Preserved original receipt and exact accepted source; new historical custody record only. W05 is unaccepted; production release remains blocked.

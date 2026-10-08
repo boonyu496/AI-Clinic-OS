@@ -177,3 +177,7 @@ ACI-0179 正式诊断确认复用 `clinical_write_intent` / `clinical_write_audi
 ## 2026-10-08 ACI-0317软件后继
 
 W03 bootstrap用原操作UUID绑定同事务authentication_audit_event；响应丢失只读核对，未知保留恢复材料。
+
+## ACI-0319 W07 姓名恢复（候选）
+
+只重试既有受审计接诊摘要读取；保持每患者读取审计及失败关闭，无新增正式医疗/经营动作或绕过审计的姓名接口。员工显示名与患者名不写普通日志或浏览器持久存储。

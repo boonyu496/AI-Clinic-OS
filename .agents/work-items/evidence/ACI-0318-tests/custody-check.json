@@ -1,0 +1,20 @@
+{
+  "classification": "LOCAL_GOVERNANCE_CUSTODY_NOT_BUSINESS_ACCEPTANCE",
+  "before": {
+    "exit": 0,
+    "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=NOT_CHECKED_LOCAL_ONLY"
+  },
+  "tampered": {
+    "exit": 1,
+    "output": "REQUEST_FULFILLMENT=FAIL\nREQ-W01 implementation artifacts: evidence raw hash mismatch: .agents/work-items/evidence/ACI-0318-W01-custody/services/integration/src/routes/prescriptions.test.ts"
+  },
+  "restored": {
+    "exit": 0,
+    "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=NOT_CHECKED_LOCAL_ONLY"
+  },
+  "unaccepted_release_rejection": {
+    "exit": 1,
+    "output": "RELEASE_GATE=FAIL UNAPPROVED_SUCCESSOR:services/integration/src/domain/safety-fact-snapshot.test.ts"
+  },
+  "result": "PASS"
+}

@@ -2,13 +2,11 @@
 
 - 状态：FREE
 - 在岗主体：codex@host
-- 上岗时间：2026-10-08T11:58:15.910+08:00
-- 最后活动时间：2026-10-08T11:58:15.910+08:00
-- 离岗时间：2026-10-08T11:58:15.910+08:00
-- 当前主线任务：ACI-0315已签收AP-031501；ACI-0316 W02/B0本地候选待其他AI复核
-- 关联工单：ACI-0316（W02）、ACI-0315（W01 ACCEPTED）
-- 起始 SHA：724535d4d97611a9b987d387ce97cf0ab66cbbef
-- 允许修改路径：以ACI-0316工单为准；本候选不修改业务路径
-- 结果指针：.agents/work-items/handoffs/ACI-0316.md、evidence/ACI-0316-local-verification.md；exact提交后外部pin
-- 剩余风险：真实Docker/远端CI/生产未测；发布义务OPEN；W00业务结单仍拒绝
-- 下一步明确动作：不同AI fresh detached候选独立复核；补实际Docker/Linux验证；无合入/push/deploy
+- 上岗时间：2026-10-08T05:31:00Z
+- 最后活动时间：2026-10-08T06:05:53.718Z
+- 离岗时间：2026-10-08T06:05:53.718Z
+- 当前主线任务：W03/AP-031701、W05/AP-031801软件签收；ACI-0319 W07 IMPLEMENTED/TESTED待其他AI独立复核
+- 起始 SHA：94db7a0986b83654c1fba0fb53736980ad18a292
+- 允许修改路径：ACI-0319工单allowed_paths；此前接受登记/组件包含的来源均在AP与组件证据。共享业务未动。
+- 结果指针：.agents/work-items/evidence/ACI-0319-implementation-tests.json；docs/governance/ACI-0319-STAFF-DISPLAY-AND-TODAY-BOARD.md；精确Candidate/Parent/Tree在共享candidate pin。
+- 下一步明确动作：其他AI复核ACI-0319精确隔离候选；实际Dex/FHIR/现场未验证；W04可信目录前置未满足，W06不可越过；不push/merge/deploy。

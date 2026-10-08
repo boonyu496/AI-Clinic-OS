@@ -104,7 +104,8 @@
         "REQ-W00"
       ],
       "work_item_ids": [
-        "ACI-0315"
+        "ACI-0315",
+        "ACI-0318"
       ],
       "allowed_change_paths": [
         "apps/doctor-web/src/AppPrescriptionPanel.tsx",
@@ -176,7 +177,9 @@
         "services/integration/src/adapters/medication-candidates/knowledge-based-medication-candidate-proposer.ts",
         "services/integration/src/application/clinical-scribe-binding-safety.test.ts",
         "services/integration/src/domain/safety-rule-pack-governance.aci0287.test.ts",
-        "services/integration/src/testing/accepted-integration-inclusion.test.ts"
+        "services/integration/src/testing/accepted-integration-inclusion.test.ts",
+        ".agents/work-items/evidence/ACI-0318-W01-custody.json",
+        ".agents/work-items/evidence/ACI-0318-W01-custody/services/integration/src/routes/prescriptions.test.ts"
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",
@@ -196,8 +199,8 @@
         "integrity_sha256": "206970fb225b28a6b8f6f502e5d96e6e0baa6e4b8d0bdab7a7a0e0836f1ded2d"
       },
       "implementation_evidence_ref": {
-        "uri": "repo://.agents/work-items/evidence/ACI-0315-implementation-tests.json",
-        "integrity_sha256": "a253e605b9b38dbada2214f27e92d047d89cc8781429556f3336821a435292b0"
+        "uri": "repo://.agents/work-items/evidence/ACI-0318-W01-custody.json",
+        "integrity_sha256": "dfb1e1bbc17bb2c1d67c518a1ef1f881a07e26efe6b06b0b60a3be77aad6ceeb"
       },
       "candidate_sha": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
       "validation_ref": {
@@ -380,8 +383,8 @@
         "oidc-bootstrap-proof",
         "identity-mfa-regression"
       ],
-      "implementation_status": "TESTED",
-      "production_status": "NOT_RELEASED",
+      "implementation_status": "OWNER_ACCEPTED",
+      "production_status": "RELEASE_PENDING",
       "lifecycle": "OPEN",
       "execution_authorization_ref": {
         "uri": "repo://.agents/work-items/evidence/ACI-0316-owner-acceptance-and-W03-request.md",
@@ -391,13 +394,19 @@
         "uri": "repo://.agents/work-items/evidence/ACI-0317-implementation-tests.json",
         "integrity_sha256": "5d334e878113e40db91da37a473a201df3a372ec436b411c2a8e49abf8d9b839"
       },
-      "candidate_sha": null,
-      "validation_ref": null,
-      "acceptance_ref": null,
+      "candidate_sha": "94db7a0986b83654c1fba0fb53736980ad18a292",
+      "validation_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0317-VR-031701.json",
+        "integrity_sha256": "7ef3305bc94e247d2cc2e09d9533546cd307973b9c62852efb0bb7cd189fbc88"
+      },
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0317-owner-final-acceptance.json",
+        "integrity_sha256": "bb748cae7881402ba0bfdfedf303e9be6b9d1301a1b09ef748afb97a9e362a3d"
+      },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "Software self-tests only; current exact Dex/MFA/Compose and independent review not complete. W02 requires accepted successor registry before release.",
-      "next_action": "Other AI review W03 exact candidate using R6-F02/F03/F05; separately authorized real identity/runtime exercise.",
+      "blocked_reason": "软件已接受；实际环境/不可变集成发布后继仍待独立验证及发布授权。",
+      "next_action": "保留精确已接受组件；整体后继候选独立复核。",
       "historical_claims": []
     },
     {
@@ -484,25 +493,57 @@
       "depends_on": [
         "REQ-W01"
       ],
-      "work_item_ids": [],
-      "allowed_change_paths": [],
+      "work_item_ids": [
+        "ACI-0318"
+      ],
+      "allowed_change_paths": [
+        "services/integration/src/domain/safety-fact-snapshot.ts",
+        "services/integration/src/domain/safety-fact-snapshot.test.ts",
+        "services/integration/src/routes/prescriptions.test.ts",
+        "docs/07-AI-CLINICAL-SAFETY.md",
+        "docs/16-TEST-STRATEGY.md",
+        "docs/README.md",
+        "docs/governance/ACI-0318-ALLERGY-DENIAL-REPAIR.md",
+        "docs/governance/NEXT-TASK-ROADMAP.md",
+        "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+        ".agents/work-items/ACI-0318.json",
+        ".agents/work-items/task-requests/ACI-0318.json",
+        ".agents/work-items/agent-outputs/ACI-0318.json",
+        ".agents/work-items/handoffs/ACI-0318.md",
+        ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+        "AI-ONDUTY.md",
+        "AI-HANDOFF.md"
+      ],
       "release_batch_id": "B1",
       "target_environment": "https://clinic.boonai.cn/",
       "components": [
-        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+        "server-side-safety-fact-snapshot",
+        "prescription-evaluation-contract"
       ],
-      "implementation_status": "NOT_STARTED",
-      "production_status": "NOT_RELEASED",
+      "implementation_status": "OWNER_ACCEPTED",
+      "production_status": "RELEASE_PENDING",
       "lifecycle": "OPEN",
-      "execution_authorization_ref": null,
-      "implementation_evidence_ref": null,
-      "candidate_sha": null,
-      "validation_ref": null,
-      "acceptance_ref": null,
+      "execution_authorization_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0316-owner-acceptance-and-W03-request.md",
+        "integrity_sha256": "837c485e245daa49b52120f3c4a9c6a487fd66c9c2680f0b76ba3b925a140126"
+      },
+      "implementation_evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0318-implementation-tests.json",
+        "integrity_sha256": "d334fba38935fa7a3449d5651b1cc8bcc6595eae675c67d8c761b52d31b04872"
+      },
+      "candidate_sha": "2fa84b37413a02a346be6fbf90dd6587e452f9a8",
+      "validation_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0318-VR-031801.json",
+        "integrity_sha256": "11e936804c8a5832b2f280276d48528a4bbf805f42342c70ad6af1ab3e7e59a2"
+      },
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0318-owner-final-acceptance.json",
+        "integrity_sha256": "a57ee2edb8caf2c67c37e915065b7380f9785d01212bff37e39244bb2b69a440"
+      },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "",
-      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "blocked_reason": "软件已接受；实际环境/不可变集成发布后继仍待独立验证及发布授权。",
+      "next_action": "保留精确已接受组件；整体后继候选独立复核。",
       "historical_claims": []
     },
     {
@@ -596,25 +637,60 @@
       "depends_on": [
         "REQ-W01"
       ],
-      "work_item_ids": [],
-      "allowed_change_paths": [],
+      "work_item_ids": [
+        "ACI-0319"
+      ],
+      "allowed_change_paths": [
+        "services/integration/src/database/identity-domain-repository.ts",
+        "services/integration/src/database/identity-domain-repository.test.ts",
+        "services/integration/migrations/0077_identity_user_reviewed_display_name.sql",
+        "services/integration/src/database/identity-display-name.postgres.test.ts",
+        "apps/doctor-web/src/workspace/today-board-visit-headers.ts",
+        "apps/doctor-web/src/workspace/today-board-visit-headers.test.tsx",
+        "apps/doctor-web/src/workspace/DoctorTodayHome.tsx",
+        "apps/doctor-web/src/workspace/DoctorTodayHome.test.tsx",
+        "apps/doctor-web/src/auth/StaffAuthShell.test.tsx",
+        "docs/governance/ACI-0319-STAFF-DISPLAY-AND-TODAY-BOARD.md",
+        "docs/05-INTEGRATION-CONTRACT.md",
+        "docs/09-RBAC-PERMISSIONS.md",
+        "docs/10-AUDIT-SPEC.md",
+        "docs/16-TEST-STRATEGY.md",
+        "docs/README.md",
+        "docs/governance/NEXT-TASK-ROADMAP.md",
+        "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+        ".agents/work-items/ACI-0319.json",
+        ".agents/work-items/task-requests/ACI-0319.json",
+        ".agents/work-items/agent-outputs/ACI-0319.json",
+        ".agents/work-items/handoffs/ACI-0319.md",
+        ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+        "AI-ONDUTY.md",
+        "AI-HANDOFF.md",
+        ".gitattributes"
+      ],
       "release_batch_id": "B1",
       "target_environment": "https://clinic.boonai.cn/",
       "components": [
-        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+        "identity-domain-display-projection",
+        "today-board-visit-header-recovery"
       ],
-      "implementation_status": "NOT_STARTED",
+      "implementation_status": "TESTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
-      "execution_authorization_ref": null,
-      "implementation_evidence_ref": null,
+      "execution_authorization_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0319-owner-acceptance-and-next-request.md",
+        "integrity_sha256": "88c06b1c99cda79c2095bacb9f4716711a6b32a965305ffbdcfee07ad8a9b7f5"
+      },
+      "implementation_evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0319-implementation-tests.json",
+        "integrity_sha256": "074aa4a799eaf28563d709a34a4122df636d37eca268525c55992a312fcc4b73"
+      },
       "candidate_sha": null,
       "validation_ref": null,
       "acceptance_ref": null,
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "",
-      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "blocked_reason": "Implementer local controlled and real PG adapter checks only; independent review/new owner acceptance and real Dex/FHIR field evidence pending.",
+      "next_action": "其他AI按精确Candidate/Parent复核W07及接受组件包含；实际资格/会话对账另授权。",
       "historical_claims": []
     },
     {
