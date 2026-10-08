@@ -20,7 +20,7 @@
       "issuer": "project_owner@ai-clinic-os",
       "policy_version": "1.0.0",
       "expires_at": "2026-10-15T16:00:00Z",
-      "scope_hash": "8a08a6c72e385528b5062077ae92974fe1b96cc51f4959ef136d7a70148e5929"
+      "scope_hash": "0fb3c35fe1210a1d2cdf77933499bf7f8ba0327e1b57ed8d7429d62c781a55f6"
     }
   },
   "message_id": "0318a001-2026-4316-a316-000000000001",
@@ -86,7 +86,8 @@
     ".agents/work-items/handoffs/HANDOFF-INDEX.md",
     "AI-ONDUTY.md",
     "AI-HANDOFF.md",
-    "C:/Temp/ai-clinic-os-handoff.md"
+    "C:/Temp/ai-clinic-os-handoff.md",
+    ".agents/work-items/evidence/ACI-0318-tests/ledger-history-failure.txt"
   ],
   "forbidden_actions": [
     "禁止把附加报告建议当人类执行授权",
@@ -121,5 +122,5 @@
     "固定clinical-safety-regression全跑，定向路由/领域和安全包回归，独立AI复核"
   ],
   "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
-  "integrity_sha256": "1e11996d3ff2214dfaf8ceb65d6f0d2e6cee81b6f581efb3314029758cff81c3"
+  "integrity_sha256": "5e0a486da71aaf1530292c9cf7ca0f1ee376b80687a26e39d3d762b4e2be5e8b"
 }

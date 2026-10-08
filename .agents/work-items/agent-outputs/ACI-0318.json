@@ -20,7 +20,7 @@
       "issuer": "project_owner@ai-clinic-os",
       "policy_version": "1.0.0",
       "expires_at": "2026-10-15T16:00:00Z",
-      "scope_hash": "8a08a6c72e385528b5062077ae92974fe1b96cc51f4959ef136d7a70148e5929"
+      "scope_hash": "0fb3c35fe1210a1d2cdf77933499bf7f8ba0327e1b57ed8d7429d62c781a55f6"
     }
   },
   "message_id": "0318a001-2026-4316-a316-000000000004",
@@ -32,7 +32,7 @@
   "evidence": [
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0318-implementation-tests.json",
-      "integrity_sha256": "08db757149bdd89cc7569956f21cfb922ee4e175a72a3348f75f42aa1f910269",
+      "integrity_sha256": "d334fba38935fa7a3449d5651b1cc8bcc6595eae675c67d8c761b52d31b04872",
       "kind": "test",
       "classification": "NO_PATIENT_DATA",
       "note": "W05本地领域/真实路由调用与模拟FHIR合同，非真实临床验收"
@@ -69,7 +69,7 @@
   "artifacts": [
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0318-implementation-tests.json",
-      "integrity_sha256": "08db757149bdd89cc7569956f21cfb922ee4e175a72a3348f75f42aa1f910269",
+      "integrity_sha256": "d334fba38935fa7a3449d5651b1cc8bcc6595eae675c67d8c761b52d31b04872",
       "kind": "test",
       "classification": "NO_PATIENT_DATA",
       "note": "W05本地领域/真实路由调用与模拟FHIR合同，非真实临床验收"
@@ -104,14 +104,14 @@
   "segregation_attestation": {
     "implementation_principal_ref": {
       "uri": "repo://.agents/work-items/evidence/ACI-0318-implementation-tests.json",
-      "integrity_sha256": "08db757149bdd89cc7569956f21cfb922ee4e175a72a3348f75f42aa1f910269",
+      "integrity_sha256": "d334fba38935fa7a3449d5651b1cc8bcc6595eae675c67d8c761b52d31b04872",
       "kind": "test",
       "classification": "NO_PATIENT_DATA",
       "note": "W05本地领域/真实路由调用与模拟FHIR合同，非真实临床验收"
     },
     "validation_principal_ref": {
       "uri": "repo://docs/governance/ACI-0318-ALLERGY-DENIAL-REPAIR.md",
-      "integrity_sha256": "67371a5e5b2b50020e60366194e893a3f9526025ed33a25a710f9cfbd5ef5bda",
+      "integrity_sha256": "b4ad962f8391a650b236471c038c741d289318b7f09dda0f15b634cac16d2417",
       "kind": "decision",
       "classification": "NO_PATIENT_DATA",
       "note": "指定独立复核与固定范围，非已复核凭单"
@@ -125,5 +125,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "f614707291ac39cd1fc5673c6aba5dbc3704b3470d6007db105467c6a9307600"
+  "integrity_sha256": "281782aa7a485bc4cae60292f60f1f0b6bd2d7647ff915286473f41b865fb3bd"
 }

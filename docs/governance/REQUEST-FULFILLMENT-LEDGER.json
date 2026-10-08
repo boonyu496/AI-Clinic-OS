@@ -104,7 +104,8 @@
         "REQ-W00"
       ],
       "work_item_ids": [
-        "ACI-0315"
+        "ACI-0315",
+        "ACI-0318"
       ],
       "allowed_change_paths": [
         "apps/doctor-web/src/AppPrescriptionPanel.tsx",
@@ -176,7 +177,9 @@
         "services/integration/src/adapters/medication-candidates/knowledge-based-medication-candidate-proposer.ts",
         "services/integration/src/application/clinical-scribe-binding-safety.test.ts",
         "services/integration/src/domain/safety-rule-pack-governance.aci0287.test.ts",
-        "services/integration/src/testing/accepted-integration-inclusion.test.ts"
+        "services/integration/src/testing/accepted-integration-inclusion.test.ts",
+        ".agents/work-items/evidence/ACI-0318-W01-custody.json",
+        ".agents/work-items/evidence/ACI-0318-W01-custody/services/integration/src/routes/prescriptions.test.ts"
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",
@@ -196,8 +199,8 @@
         "integrity_sha256": "206970fb225b28a6b8f6f502e5d96e6e0baa6e4b8d0bdab7a7a0e0836f1ded2d"
       },
       "implementation_evidence_ref": {
-        "uri": "repo://.agents/work-items/evidence/ACI-0315-implementation-tests.json",
-        "integrity_sha256": "a253e605b9b38dbada2214f27e92d047d89cc8781429556f3336821a435292b0"
+        "uri": "repo://.agents/work-items/evidence/ACI-0318-W01-custody.json",
+        "integrity_sha256": "dfb1e1bbc17bb2c1d67c518a1ef1f881a07e26efe6b06b0b60a3be77aad6ceeb"
       },
       "candidate_sha": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
       "validation_ref": {
@@ -487,7 +490,7 @@
       },
       "implementation_evidence_ref": {
         "uri": "repo://.agents/work-items/evidence/ACI-0318-implementation-tests.json",
-        "integrity_sha256": "08db757149bdd89cc7569956f21cfb922ee4e175a72a3348f75f42aa1f910269"
+        "integrity_sha256": "d334fba38935fa7a3449d5651b1cc8bcc6595eae675c67d8c761b52d31b04872"
       },
       "candidate_sha": null,
       "validation_ref": null,

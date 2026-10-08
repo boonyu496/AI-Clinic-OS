@@ -41,6 +41,15 @@
     {
       "command": "integration typecheck + changed-path ESLint/Prettier",
       "result": "PASS"
+    },
+    {
+      "command": "check-request-fulfillment before historical source custody transfer",
+      "result": "FAIL",
+      "reason": "Original W01 receipt resolved mutable overlapping source path; retained original commit/failure and archived accepted bytes"
+    },
+    {
+      "command": "historical receipt custody: positive/tamper rejection/restoration + unaccepted release reject",
+      "result": "PASS"
     }
   ],
   "artifacts": [
@@ -81,6 +90,18 @@
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0318-tests/integration-1815.txt",
       "integrity_sha256": "318987c03c52e3c1d655083afae82f2f336d35c64a35ed7436545fdaec1219f2"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0318-tests/ledger-history-failure.txt",
+      "integrity_sha256": "984876e2f0b817a0f8c002cc704ce437c041dcf7060f66cad2e28343b078d163"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0318-W01-custody.json",
+      "integrity_sha256": "dfb1e1bbc17bb2c1d67c518a1ef1f881a07e26efe6b06b0b60a3be77aad6ceeb"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0318-tests/custody-check.json",
+      "integrity_sha256": "4e2c97db0ee2cafce01b3fd79b2dd2dde6d5241100ef74f2f2b027cd3051d559"
     }
   ],
   "not_run": [
@@ -89,5 +110,5 @@
     "Independent HIGH review and owner acceptance"
   ],
   "policy": "Explicit generic denials never create NKA; uncertain/unrecognized allergy mentions remain conflict. Existing confirmed fact/tenant/audit/sign guards and signed rule pack unchanged.",
-  "integrity_sha256": "1c22a1144dc09f79f44406c636e7b444c6edd173b7e130c74a30672e2a220f77"
+  "integrity_sha256": "6421d7bf51cc0b7fd8911d9f96acb40e6d58b65ecfc7be0c831fbaf51a334f58"
 }

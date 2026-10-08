@@ -35,7 +35,8 @@
     ".agents/work-items/handoffs/HANDOFF-INDEX.md",
     "AI-ONDUTY.md",
     "AI-HANDOFF.md",
-    "C:/Temp/ai-clinic-os-handoff.md"
+    "C:/Temp/ai-clinic-os-handoff.md",
+    ".agents/work-items/evidence/ACI-0318-tests/ledger-history-failure.txt"
   ],
   "forbidden_actions": [
     "不修改FHIR过敏事实，不从自由文本自动确认NKA",
@@ -58,11 +59,11 @@
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0318.json",
-    "integrity_sha256": "17b122bc05b0fa2bb6f1d0be78b4bc23c56b712eaafe86e14384e95ae82e702b"
+    "integrity_sha256": "d8e77867f5a05d4c1f9275f0d2d79e87e7d4eaa03be17e2267c4d4313175b850"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0318.json",
-    "integrity_sha256": "16f68cd2e7624b0c1a7de6e39d7e1299da064babf31195401ed40b0ad6b9c61a"
+    "integrity_sha256": "501018d750906043d781d3e936de7bb3794b0b814554119b1763d8fb540b2b96"
   },
-  "integrity_sha256": "c576e5f717fe5c1043403ea760e1fff8b78ddc4025bb59c2f159dffc2b87138f"
+  "integrity_sha256": "4285c35cbfb5648ed28a4bd996f56d111999f3624b6dc634618380a226556335"
 }
