@@ -1,0 +1,6 @@
+{
+  "host_platform": "win32",
+  "capability_grade": "LOCAL_READ_ONLY_NO_BUILD",
+  "context_route": "LOCAL_SOCKET",
+  "docker_server": "UNAVAILABLE"
+}

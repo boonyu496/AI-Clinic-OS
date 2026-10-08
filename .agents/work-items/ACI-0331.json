@@ -1,0 +1,68 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0331",
+  "title": "W02/W24批次就绪与正式构建输入只读核对",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "W02/W24 REL-01/REL-03：只读核对B0/B1与全30需求批次依赖、已接受873路径20项、正式构建/部署输入与接受原件可达性；具体列阻断及最小下一步，不构建部署。",
+  "non_goals": [
+    "不改业务/控制/schema/selector/registry/custody/旧AP/VR/tag",
+    "不build/push/merge/deploy/SSH/provider/真实患者或生产DB，不制造配置/许可/签字",
+    "不把软件接受或资料前置通过当完整W04/W12或生产验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0331.json",
+    ".agents/work-items/task-requests/ACI-0331.json",
+    ".agents/work-items/agent-outputs/ACI-0331.json",
+    ".agents/work-items/evidence/ACI-0331-*",
+    ".agents/work-items/handoffs/ACI-0331.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/ACI-0330.json",
+    ".agents/work-items/handoffs/ACI-0330.md",
+    ".agents/work-items/approvals/ACI-0330-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0330-*",
+    ".agents/work-items/validation-reports/ACI-0330-VR-033001.*",
+    "docs/governance/ACI-0331-RELEASE-READINESS-PREFLIGHT.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "docs/README.md",
+    ".gitattributes",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md"
+  ],
+  "forbidden_actions": [
+    "不改业务/控制/schema/selector/registry/custody/旧AP/VR/tag",
+    "不build/push/merge/deploy/SSH/provider/真实患者或生产DB，不制造配置/许可/签字",
+    "不把软件接受或资料前置通过当完整W04/W12或生产验收"
+  ],
+  "acceptance_criteria": [
+    "独立VR-033001与exact37/tag/raw/self绑定，原接受/共享字节保全",
+    "批次映射完整30需求，不丢已接受项；B0明确禁止生产业务部署，B1具体阻断保持",
+    "来源20项/873路径核对PASS；正式source acceptance原件可达性和全部构建/发布输入缺口准确留证",
+    "确定性重放及负例、原70门禁/schema/治理/精确候选与中文交接齐备；只读结果交其他AI复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0331.json",
+    "integrity_sha256": "a388800e43dda28d8b3d1114f85d915bbcb8693c537041fae35eb4f27def39e2"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0331-owner-execution-request.md",
+    "integrity_sha256": "80a66288e469d9aa728a624a9d733158f6dd3637d49e6dd032439ef486e1bcfe"
+  },
+  "integrity_sha256": "89918c62e72d961b0d117dd5928e2086ecbf83482a1c3ffb10a8e26a14784571",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0331.json",
+    "integrity_sha256": "66d21014c6fb72a3b1f2c4f3ba16a43563274b207a4042b9c75651f6118eede5"
+  }
+}

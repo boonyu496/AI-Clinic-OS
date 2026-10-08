@@ -262,7 +262,8 @@
         "ACI-0316",
         "ACI-0329",
         "ACI-0328",
-        "ACI-0330"
+        "ACI-0330",
+        "ACI-0331"
       ],
       "allowed_change_paths": [
         ".agents/scripts/release-gate.mjs",
@@ -451,7 +452,33 @@
         ".agents/work-items/evidence/ACI-0330-tests/final-request-fulfillment.txt",
         ".agents/work-items/evidence/ACI-0330-tests/final-sensitive-logs.txt",
         ".agents/work-items/evidence/ACI-0330-tests/final-sensitive-self-test.txt",
-        ".agents/work-items/evidence/ACI-0330-tests/final-work-items.txt"
+        ".agents/work-items/evidence/ACI-0330-tests/final-work-items.txt",
+        ".agents/work-items/ACI-0331.json",
+        ".agents/work-items/agent-outputs/ACI-0331.json",
+        ".agents/work-items/approvals/ACI-0330-owner-final-acceptance.json",
+        ".agents/work-items/evidence/ACI-0330-accepted-freeze.json",
+        ".agents/work-items/evidence/ACI-0330-candidate.json",
+        ".agents/work-items/evidence/ACI-0330-owner-acceptance-and-next-request.md",
+        ".agents/work-items/evidence/ACI-0330-owner-acceptance-check.json",
+        ".agents/work-items/evidence/ACI-0330-pre-acceptance-work-item.json",
+        ".agents/work-items/evidence/ACI-0331-implementation-tests.json",
+        ".agents/work-items/evidence/ACI-0331-owner-execution-request.md",
+        ".agents/work-items/evidence/ACI-0331-tests/local-capability.json",
+        ".agents/work-items/evidence/ACI-0331-tests/original-gate-tests.txt",
+        ".agents/work-items/evidence/ACI-0331-tests/readiness-replay.json",
+        ".agents/work-items/evidence/ACI-0331-tests/readiness-result.json",
+        ".agents/work-items/evidence/ACI-0331-tests/release-readiness.mjs",
+        ".agents/work-items/handoffs/ACI-0331.md",
+        ".agents/work-items/task-requests/ACI-0331.json",
+        ".agents/work-items/validation-reports/ACI-0330-VR-033001.json",
+        ".agents/work-items/validation-reports/ACI-0330-VR-033001.md",
+        "docs/governance/ACI-0331-RELEASE-READINESS-PREFLIGHT.md",
+        ".agents/work-items/evidence/ACI-0331-tests/final-check-governance.txt",
+        ".agents/work-items/evidence/ACI-0331-tests/final-check-handoffs.txt",
+        ".agents/work-items/evidence/ACI-0331-tests/final-check-request-fulfillment.txt",
+        ".agents/work-items/evidence/ACI-0331-tests/final-check-sensitive-logs.txt",
+        ".agents/work-items/evidence/ACI-0331-tests/final-check-work-items.txt",
+        ".agents/work-items/evidence/ACI-0331-tests/final-checks.json"
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",
@@ -480,8 +507,8 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "AP-032901 accepts exact0329 controls; ACI-0330 metadata activation candidate pending independent review; formal build-source/batch/source/configuration/recovery/runtime gates remain open.",
-      "next_action": "复核0330受控metadata exact后交所有者；真实来源/配置/恢复与正式构建源和批次门禁未齐，不构建部署。",
+      "blocked_reason": "AP-033001 accepts local metadata only; ACI-0331 read-only readiness finding pending independent review. F01 source acceptance custody, seven B1 tasks and actual source/configuration/backup/CI/runtime inputs block production.",
+      "next_action": "非实施者exact复核0331只读F01与批次/输入证据，通过后登记最小W02/W24控制后继；不构建部署、不越W04/W12依赖。",
       "historical_claims": []
     },
     {
@@ -2403,7 +2430,8 @@
       "work_item_ids": [
         "ACI-0328",
         "ACI-0329",
-        "ACI-0330"
+        "ACI-0330",
+        "ACI-0331"
       ],
       "allowed_change_paths": [
         ".agents/work-items/ACI-0328.json",
@@ -2668,7 +2696,33 @@
         ".agents/work-items/evidence/ACI-0330-tests/final-request-fulfillment.txt",
         ".agents/work-items/evidence/ACI-0330-tests/final-sensitive-logs.txt",
         ".agents/work-items/evidence/ACI-0330-tests/final-sensitive-self-test.txt",
-        ".agents/work-items/evidence/ACI-0330-tests/final-work-items.txt"
+        ".agents/work-items/evidence/ACI-0330-tests/final-work-items.txt",
+        ".agents/work-items/ACI-0331.json",
+        ".agents/work-items/agent-outputs/ACI-0331.json",
+        ".agents/work-items/approvals/ACI-0330-owner-final-acceptance.json",
+        ".agents/work-items/evidence/ACI-0330-accepted-freeze.json",
+        ".agents/work-items/evidence/ACI-0330-candidate.json",
+        ".agents/work-items/evidence/ACI-0330-owner-acceptance-and-next-request.md",
+        ".agents/work-items/evidence/ACI-0330-owner-acceptance-check.json",
+        ".agents/work-items/evidence/ACI-0330-pre-acceptance-work-item.json",
+        ".agents/work-items/evidence/ACI-0331-implementation-tests.json",
+        ".agents/work-items/evidence/ACI-0331-owner-execution-request.md",
+        ".agents/work-items/evidence/ACI-0331-tests/local-capability.json",
+        ".agents/work-items/evidence/ACI-0331-tests/original-gate-tests.txt",
+        ".agents/work-items/evidence/ACI-0331-tests/readiness-replay.json",
+        ".agents/work-items/evidence/ACI-0331-tests/readiness-result.json",
+        ".agents/work-items/evidence/ACI-0331-tests/release-readiness.mjs",
+        ".agents/work-items/handoffs/ACI-0331.md",
+        ".agents/work-items/task-requests/ACI-0331.json",
+        ".agents/work-items/validation-reports/ACI-0330-VR-033001.json",
+        ".agents/work-items/validation-reports/ACI-0330-VR-033001.md",
+        "docs/governance/ACI-0331-RELEASE-READINESS-PREFLIGHT.md",
+        ".agents/work-items/evidence/ACI-0331-tests/final-check-governance.txt",
+        ".agents/work-items/evidence/ACI-0331-tests/final-check-handoffs.txt",
+        ".agents/work-items/evidence/ACI-0331-tests/final-check-request-fulfillment.txt",
+        ".agents/work-items/evidence/ACI-0331-tests/final-check-sensitive-logs.txt",
+        ".agents/work-items/evidence/ACI-0331-tests/final-check-work-items.txt",
+        ".agents/work-items/evidence/ACI-0331-tests/final-checks.json"
       ],
       "release_batch_id": "B7",
       "target_environment": "https://clinic.boonai.cn/",
@@ -2699,8 +2753,8 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "AP-032901 accepts exact0329 controls; ACI-0330 metadata activation candidate pending independent review; formal build-source/batch/source/configuration/recovery/runtime gates remain open.",
-      "next_action": "复核0330受控metadata exact后交所有者；真实来源/配置/恢复与正式构建源和批次门禁未齐，不构建部署。",
+      "blocked_reason": "AP-033001 accepts local metadata only; ACI-0331 read-only readiness finding pending independent review. F01 source acceptance custody, seven B1 tasks and actual source/configuration/backup/CI/runtime inputs block production.",
+      "next_action": "非实施者exact复核0331只读F01与批次/输入证据，通过后登记最小W02/W24控制后继；不构建部署、不越W04/W12依赖。",
       "historical_claims": []
     }
   ]

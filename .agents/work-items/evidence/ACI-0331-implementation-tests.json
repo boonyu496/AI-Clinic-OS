@@ -1,0 +1,58 @@
+{
+  "work_item_id": "ACI-0331",
+  "implementation_principal": "codex@host",
+  "result": "READ_ONLY_PREFLIGHT_PASS_RELEASE_BLOCKED",
+  "source_sha": "c4a6ca637b289a5c5de1346a31783ff20f56bdb3",
+  "source_acceptance": "AP-033001",
+  "requirements": 30,
+  "batches": 8,
+  "scope_items": 20,
+  "protected_paths": 873,
+  "B1_blocking_tasks": [
+    "W04",
+    "W06",
+    "W08",
+    "W09",
+    "W10",
+    "W11",
+    "W23A"
+  ],
+  "finding": "F01_SOURCE_ACCEPTANCE_CUSTODY",
+  "finding_grade": "EXACT_GIT_AND_FILE_CONTRACT_NOT_PRODUCTION",
+  "replay_raw_sha256": "ac508bfabc365a913f2960f746d99efb69ae5d548473df0596a3d2cff72a9c9f",
+  "replay_equal": true,
+  "original_tests": {
+    "passed": 70,
+    "failed": 0,
+    "skipped": 0
+  },
+  "docker_capability": {
+    "host_platform": "win32",
+    "capability_grade": "LOCAL_READ_ONLY_NO_BUILD",
+    "context_route": "LOCAL_SOCKET",
+    "docker_server": "UNAVAILABLE"
+  },
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0331-tests/readiness-result.json",
+      "integrity_sha256": "ac508bfabc365a913f2960f746d99efb69ae5d548473df0596a3d2cff72a9c9f"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0331-tests/readiness-replay.json",
+      "integrity_sha256": "ac508bfabc365a913f2960f746d99efb69ae5d548473df0596a3d2cff72a9c9f"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0331-tests/original-gate-tests.txt",
+      "integrity_sha256": "5ea0318029a9295440b4d16938f6f8d77d2746e371597047ec5686415bfd963f"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0331-tests/local-capability.json",
+      "integrity_sha256": "402671ba67be4fd37b40681eac3d0f9cdd0beb96f63adebd3556d6399fb8332b"
+    }
+  ],
+  "no_build": true,
+  "no_deploy": true,
+  "independent_review": "PENDING",
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "f98554cc70f9cfa0c074e8b3dcbb0e7988eae04ca483833e0580a89e6c183a49"
+}

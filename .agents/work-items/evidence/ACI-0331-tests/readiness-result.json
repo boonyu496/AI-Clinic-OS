@@ -1,0 +1,930 @@
+{
+  "work_item_id": "ACI-0331",
+  "source_sha": "c4a6ca637b289a5c5de1346a31783ff20f56bdb3",
+  "source_tree": "d266e72a10f563b2d9de37c58ea3872d175080db",
+  "result": "READ_ONLY_AUDIT_COMPLETE_RELEASE_BLOCKED",
+  "source_acceptance": "AP-033001",
+  "source_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0330-owner-final-acceptance.json",
+    "integrity_sha256": "83a5b8350ebd4e144cc1059deff33565ad108b6b7ec49cc8554ee7aa8a2572c5"
+  },
+  "accepted_scope_items": [
+    "0287",
+    "0288",
+    "0289",
+    "0290",
+    "0304",
+    "0310",
+    "0311",
+    "ACI-0316",
+    "ACI-0317",
+    "ACI-0318",
+    "ACI-0319",
+    "ACI-0321",
+    "ACI-0324",
+    "ACI-0325",
+    "ACI-0326",
+    "ACI-0327",
+    "ACI-0328",
+    "ACI-0329",
+    "W00",
+    "drug-import-baseline"
+  ],
+  "protected_behavior_paths": 873,
+  "requirements": 30,
+  "batches": [
+    {
+      "batch_id": "B0",
+      "purpose": "需求/接受登记、候选/CI/发布门禁",
+      "production_business_deployment_policy": false,
+      "software_acceptance_registered": [
+        "W00",
+        "W01",
+        "W02"
+      ],
+      "blocking_tasks": [],
+      "production_ready": false,
+      "rows": [
+        {
+          "task_id": "W00",
+          "title": "需求落实总账与状态门禁",
+          "implementation_status": "OWNER_ACCEPTED",
+          "software_acceptance_registered": true,
+          "production_status": "RELEASE_PENDING",
+          "unmet_dependencies": [],
+          "remaining_scope": "Owner accepted exact W00 slice; remote CI/branch protection and W02 rollout enforcement still pending in B0. Not a production verification.",
+          "next_action": "Execute W01 local isolated integration; preserve accepted W00; then W02 actual release gate and remote CI evidence. Keep OPEN until applicable gate activation."
+        },
+        {
+          "task_id": "W01",
+          "title": "已签收切片汇聚为干净集成候选",
+          "implementation_status": "OWNER_ACCEPTED",
+          "software_acceptance_registered": true,
+          "production_status": "RELEASE_PENDING",
+          "unmet_dependencies": [],
+          "remaining_scope": "Accepted exact W01; no merge/push/deploy. W02 and actual release obligations remain OPEN.",
+          "next_action": "W02 B0 controlled release gate implementation and independent review."
+        },
+        {
+          "task_id": "W02",
+          "title": "不可变发布与正式站回执门禁",
+          "implementation_status": "OWNER_ACCEPTED",
+          "software_acceptance_registered": true,
+          "production_status": "RELEASE_PENDING",
+          "unmet_dependencies": [],
+          "remaining_scope": "AP-032901 accepts exact0329 controls; ACI-0330 metadata activation candidate pending independent review; formal build-source/batch/source/configuration/recovery/runtime gates remain open.",
+          "next_action": "复核0330受控metadata exact后交所有者；真实来源/配置/恢复与正式构建源和批次门禁未齐，不构建部署。"
+        }
+      ]
+    },
+    {
+      "batch_id": "B1",
+      "purpose": "管理员、手工临床阻断、姓名/点击/收费发药与手机回归",
+      "production_business_deployment_policy": "ONLY_AFTER_SCOPED_APPROVAL",
+      "software_acceptance_registered": [
+        "W03",
+        "W05",
+        "W07"
+      ],
+      "blocking_tasks": [
+        "W04",
+        "W06",
+        "W08",
+        "W09",
+        "W10",
+        "W11",
+        "W23A"
+      ],
+      "production_ready": false,
+      "rows": [
+        {
+          "task_id": "W03",
+          "title": "平台管理员身份装配闭环",
+          "implementation_status": "OWNER_ACCEPTED",
+          "software_acceptance_registered": true,
+          "production_status": "RELEASE_PENDING",
+          "unmet_dependencies": [],
+          "remaining_scope": "软件已接受；实际环境/不可变集成发布后继仍待独立验证及发布授权。",
+          "next_action": "保留精确已接受组件；整体后继候选独立复核。"
+        },
+        {
+          "task_id": "W04",
+          "title": "诊断目录与确认回读",
+          "implementation_status": "TESTED",
+          "software_acceptance_registered": false,
+          "production_status": "RELEASE_PENDING",
+          "unmet_dependencies": [],
+          "remaining_scope": "AP-032601签收来源前置核查；正式2022原件/使用依据/医师纳入/真实FHIR仍缺，完整W04 PARTIAL。",
+          "next_action": "W04等待有权资料方原件/审核；等待期间按原ACI-0323路线执行ACI-0322/W12来源只读核查，不越W06。"
+        },
+        {
+          "task_id": "W05",
+          "title": "否认过敏误判与事实一致性",
+          "implementation_status": "OWNER_ACCEPTED",
+          "software_acceptance_registered": true,
+          "production_status": "RELEASE_PENDING",
+          "unmet_dependencies": [],
+          "remaining_scope": "软件已接受；实际环境/不可变集成发布后继仍待独立验证及发布授权。",
+          "next_action": "保留精确已接受组件；整体后继候选独立复核。"
+        },
+        {
+          "task_id": "W06",
+          "title": "处方保存与原操作结果恢复",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W04"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W07",
+          "title": "医师身份显示与今日板姓名降级",
+          "implementation_status": "OWNER_ACCEPTED",
+          "software_acceptance_registered": true,
+          "production_status": "RELEASE_PENDING",
+          "unmet_dependencies": [],
+          "remaining_scope": "Implementer local controlled and real PG adapter checks only; independent review/new owner acceptance and real Dex/FHIR field evidence pending.",
+          "next_action": "原W07软件接受；实际Dex/FHIR与正式发布未验证。"
+        },
+        {
+          "task_id": "W08",
+          "title": "接诊点击、药品选择与确认语义",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W04",
+            "REQ-W06"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W09",
+          "title": "收费患者绑定与金额显示",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W06"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W10",
+          "title": "已签处方发药闭环与回读",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W06",
+            "REQ-W09"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W11",
+          "title": "PC与手机采音签收版本对齐",
+          "implementation_status": "TESTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [],
+          "remaining_scope": "Bounded software successor TESTED only; full W11 physical phone/PC, actual ASR/privacy lifecycle/runtime reconciliation not verified.",
+          "next_action": "其他AI按新的0321 Candidate、Parent34b0aab及累计review_base1d8fe38逐路径复核含0320后继；真实手机零分片/ASR/runtime未验证。"
+        },
+        {
+          "task_id": "W23A",
+          "title": "四角色、范围与审计复验",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W10"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        }
+      ]
+    },
+    {
+      "batch_id": "B2",
+      "purpose": "库存盘点/质量、付款应收/退款/日结和恢复",
+      "production_business_deployment_policy": "ONLY_AFTER_SCOPED_APPROVAL",
+      "software_acceptance_registered": [],
+      "blocking_tasks": [
+        "W21A",
+        "W21B",
+        "W22A",
+        "W22B",
+        "W22C",
+        "W23B"
+      ],
+      "production_ready": false,
+      "rows": [
+        {
+          "task_id": "W21A",
+          "title": "盘点与库存调整",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W10"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W21B",
+          "title": "效期、隔离与召回全链",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W10"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W22A",
+          "title": "付款、应收与期初AR",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W09"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W22B",
+          "title": "退款与退药补偿",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W10",
+            "REQ-W22A"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W22C",
+          "title": "日结、支出与今日待办",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W22A",
+            "REQ-W22B"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W23B",
+          "title": "打印、纸质连续性、备份与运维",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W22C"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        }
+      ]
+    },
+    {
+      "batch_id": "B3",
+      "purpose": "正式来源、西药提出器与完整证据",
+      "production_business_deployment_policy": "ONLY_AFTER_SCOPED_APPROVAL",
+      "software_acceptance_registered": [],
+      "blocking_tasks": [
+        "W12",
+        "W13",
+        "W16"
+      ],
+      "production_ready": false,
+      "rows": [
+        {
+          "task_id": "W12",
+          "title": "可信来源、说明书与知识发布",
+          "implementation_status": "PARTIAL",
+          "software_acceptance_registered": false,
+          "production_status": "RELEASE_PENDING",
+          "unmet_dependencies": [],
+          "remaining_scope": "AP-032701 accepts F01-F04 software only; full W12 PARTIAL, real source/license/product/adoption/runtime and independent PG gates remain open.",
+          "next_action": "Execute ACI-0328 W24 local accepted-inclusion preflight; W12 real sources external wait; do not enter W13/W16."
+        },
+        {
+          "task_id": "W13",
+          "title": "真实西药提出器与本地药品映射",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W04",
+            "REQ-W06",
+            "REQ-W12"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W16",
+          "title": "完整Evidence Card与来源冲突",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W12",
+            "REQ-W13"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        }
+      ]
+    },
+    {
+      "batch_id": "B4",
+      "purpose": "中药/中成药与中西药联合检查",
+      "production_business_deployment_policy": "ONLY_AFTER_CLINICAL_COSIGN_AND_SCOPED_APPROVAL",
+      "software_acceptance_registered": [],
+      "blocking_tasks": [
+        "W14",
+        "W15"
+      ],
+      "production_ready": false,
+      "rows": [
+        {
+          "task_id": "W14",
+          "title": "中药方剂与中成药真实候选",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W12",
+            "REQ-W13"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W15",
+          "title": "中西药合用成分检查与会签",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W14"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        }
+      ]
+    },
+    {
+      "batch_id": "B5",
+      "purpose": "历史摘要/缺失信息与诊断路径候选",
+      "production_business_deployment_policy": "ONLY_AFTER_PRODUCT_SAFETY_CONTRACT_AND_APPROVAL",
+      "software_acceptance_registered": [],
+      "blocking_tasks": [
+        "W17",
+        "W18"
+      ],
+      "production_ready": false,
+      "rows": [
+        {
+          "task_id": "W17",
+          "title": "患者历史摘要与缺失信息助手",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W12"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W18",
+          "title": "有证据的诊断路径候选",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W04",
+            "REQ-W16",
+            "REQ-W17"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        }
+      ]
+    },
+    {
+      "batch_id": "B6",
+      "purpose": "穴位经络、针灸艾灸与流派参考",
+      "production_business_deployment_policy": "ONLY_AFTER_SOURCE_CLINICAL_CONTRACT_AND_APPROVAL",
+      "software_acceptance_registered": [],
+      "blocking_tasks": [
+        "W19A",
+        "W19B",
+        "W20"
+      ],
+      "production_ready": false,
+      "rows": [
+        {
+          "task_id": "W19A",
+          "title": "穴位、经络与治疗知识浏览",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W12",
+            "REQ-W16"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W19B",
+          "title": "针灸与艾灸医生确认治疗流程",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W19A",
+            "REQ-W15"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W20",
+          "title": "倪海厦等流派参考",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W12",
+            "REQ-W16"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        }
+      ]
+    },
+    {
+      "batch_id": "B7",
+      "purpose": "全范围闭环回查、现场适用门禁与整体生产决策",
+      "production_business_deployment_policy": "FINAL_HUMAN_GATE",
+      "software_acceptance_registered": [
+        "W00",
+        "W01",
+        "W02",
+        "W03",
+        "W05",
+        "W07"
+      ],
+      "blocking_tasks": [
+        "W04",
+        "W06",
+        "W08",
+        "W09",
+        "W10",
+        "W11",
+        "W12",
+        "W13",
+        "W14",
+        "W15",
+        "W16",
+        "W17",
+        "W18",
+        "W19A",
+        "W19B",
+        "W20",
+        "W21A",
+        "W21B",
+        "W22A",
+        "W22B",
+        "W22C",
+        "W23A",
+        "W23B",
+        "W24"
+      ],
+      "production_ready": false,
+      "rows": [
+        {
+          "task_id": "W00",
+          "title": "需求落实总账与状态门禁",
+          "implementation_status": "OWNER_ACCEPTED",
+          "software_acceptance_registered": true,
+          "production_status": "RELEASE_PENDING",
+          "unmet_dependencies": [],
+          "remaining_scope": "Owner accepted exact W00 slice; remote CI/branch protection and W02 rollout enforcement still pending in B0. Not a production verification.",
+          "next_action": "Execute W01 local isolated integration; preserve accepted W00; then W02 actual release gate and remote CI evidence. Keep OPEN until applicable gate activation."
+        },
+        {
+          "task_id": "W01",
+          "title": "已签收切片汇聚为干净集成候选",
+          "implementation_status": "OWNER_ACCEPTED",
+          "software_acceptance_registered": true,
+          "production_status": "RELEASE_PENDING",
+          "unmet_dependencies": [],
+          "remaining_scope": "Accepted exact W01; no merge/push/deploy. W02 and actual release obligations remain OPEN.",
+          "next_action": "W02 B0 controlled release gate implementation and independent review."
+        },
+        {
+          "task_id": "W02",
+          "title": "不可变发布与正式站回执门禁",
+          "implementation_status": "OWNER_ACCEPTED",
+          "software_acceptance_registered": true,
+          "production_status": "RELEASE_PENDING",
+          "unmet_dependencies": [],
+          "remaining_scope": "AP-032901 accepts exact0329 controls; ACI-0330 metadata activation candidate pending independent review; formal build-source/batch/source/configuration/recovery/runtime gates remain open.",
+          "next_action": "复核0330受控metadata exact后交所有者；真实来源/配置/恢复与正式构建源和批次门禁未齐，不构建部署。"
+        },
+        {
+          "task_id": "W03",
+          "title": "平台管理员身份装配闭环",
+          "implementation_status": "OWNER_ACCEPTED",
+          "software_acceptance_registered": true,
+          "production_status": "RELEASE_PENDING",
+          "unmet_dependencies": [],
+          "remaining_scope": "软件已接受；实际环境/不可变集成发布后继仍待独立验证及发布授权。",
+          "next_action": "保留精确已接受组件；整体后继候选独立复核。"
+        },
+        {
+          "task_id": "W04",
+          "title": "诊断目录与确认回读",
+          "implementation_status": "TESTED",
+          "software_acceptance_registered": false,
+          "production_status": "RELEASE_PENDING",
+          "unmet_dependencies": [],
+          "remaining_scope": "AP-032601签收来源前置核查；正式2022原件/使用依据/医师纳入/真实FHIR仍缺，完整W04 PARTIAL。",
+          "next_action": "W04等待有权资料方原件/审核；等待期间按原ACI-0323路线执行ACI-0322/W12来源只读核查，不越W06。"
+        },
+        {
+          "task_id": "W05",
+          "title": "否认过敏误判与事实一致性",
+          "implementation_status": "OWNER_ACCEPTED",
+          "software_acceptance_registered": true,
+          "production_status": "RELEASE_PENDING",
+          "unmet_dependencies": [],
+          "remaining_scope": "软件已接受；实际环境/不可变集成发布后继仍待独立验证及发布授权。",
+          "next_action": "保留精确已接受组件；整体后继候选独立复核。"
+        },
+        {
+          "task_id": "W06",
+          "title": "处方保存与原操作结果恢复",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W04"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W07",
+          "title": "医师身份显示与今日板姓名降级",
+          "implementation_status": "OWNER_ACCEPTED",
+          "software_acceptance_registered": true,
+          "production_status": "RELEASE_PENDING",
+          "unmet_dependencies": [],
+          "remaining_scope": "Implementer local controlled and real PG adapter checks only; independent review/new owner acceptance and real Dex/FHIR field evidence pending.",
+          "next_action": "原W07软件接受；实际Dex/FHIR与正式发布未验证。"
+        },
+        {
+          "task_id": "W08",
+          "title": "接诊点击、药品选择与确认语义",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W04",
+            "REQ-W06"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W09",
+          "title": "收费患者绑定与金额显示",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W06"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W10",
+          "title": "已签处方发药闭环与回读",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W06",
+            "REQ-W09"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W11",
+          "title": "PC与手机采音签收版本对齐",
+          "implementation_status": "TESTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [],
+          "remaining_scope": "Bounded software successor TESTED only; full W11 physical phone/PC, actual ASR/privacy lifecycle/runtime reconciliation not verified.",
+          "next_action": "其他AI按新的0321 Candidate、Parent34b0aab及累计review_base1d8fe38逐路径复核含0320后继；真实手机零分片/ASR/runtime未验证。"
+        },
+        {
+          "task_id": "W12",
+          "title": "可信来源、说明书与知识发布",
+          "implementation_status": "PARTIAL",
+          "software_acceptance_registered": false,
+          "production_status": "RELEASE_PENDING",
+          "unmet_dependencies": [],
+          "remaining_scope": "AP-032701 accepts F01-F04 software only; full W12 PARTIAL, real source/license/product/adoption/runtime and independent PG gates remain open.",
+          "next_action": "Execute ACI-0328 W24 local accepted-inclusion preflight; W12 real sources external wait; do not enter W13/W16."
+        },
+        {
+          "task_id": "W13",
+          "title": "真实西药提出器与本地药品映射",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W04",
+            "REQ-W06",
+            "REQ-W12"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W14",
+          "title": "中药方剂与中成药真实候选",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W12",
+            "REQ-W13"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W15",
+          "title": "中西药合用成分检查与会签",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W14"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W16",
+          "title": "完整Evidence Card与来源冲突",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W12",
+            "REQ-W13"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W17",
+          "title": "患者历史摘要与缺失信息助手",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W12"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W18",
+          "title": "有证据的诊断路径候选",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W04",
+            "REQ-W16",
+            "REQ-W17"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W19A",
+          "title": "穴位、经络与治疗知识浏览",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W12",
+            "REQ-W16"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W19B",
+          "title": "针灸与艾灸医生确认治疗流程",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W19A",
+            "REQ-W15"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W20",
+          "title": "倪海厦等流派参考",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W12",
+            "REQ-W16"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W21A",
+          "title": "盘点与库存调整",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W10"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W21B",
+          "title": "效期、隔离与召回全链",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W10"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W22A",
+          "title": "付款、应收与期初AR",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W09"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W22B",
+          "title": "退款与退药补偿",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W10",
+            "REQ-W22A"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W22C",
+          "title": "日结、支出与今日待办",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W22A",
+            "REQ-W22B"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W23A",
+          "title": "四角色、范围与审计复验",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W10"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W23B",
+          "title": "打印、纸质连续性、备份与运维",
+          "implementation_status": "NOT_STARTED",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [
+            "REQ-W22C"
+          ],
+          "remaining_scope": "",
+          "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+        },
+        {
+          "task_id": "W24",
+          "title": "分批正式发布与全需求签收回查",
+          "implementation_status": "PARTIAL",
+          "software_acceptance_registered": false,
+          "production_status": "NOT_RELEASED",
+          "unmet_dependencies": [],
+          "remaining_scope": "AP-032901 accepts exact0329 controls; ACI-0330 metadata activation candidate pending independent review; formal build-source/batch/source/configuration/recovery/runtime gates remain open.",
+          "next_action": "复核0330受控metadata exact后交所有者；真实来源/配置/恢复与正式构建源和批次门禁未齐，不构建部署。"
+        }
+      ]
+    }
+  ],
+  "source_acceptance_custody": {
+    "root_live_record": "VALID",
+    "in_exact_accepted_tree": false,
+    "pure_file_reader_on_source_projection": "ENOENT",
+    "finding_id": "F01_SOURCE_ACCEPTANCE_CUSTODY",
+    "boundary": "Exact source projection/file contract only; not a Linux deployment or Docker test",
+    "trigger": "deploy/verify require cleanSource(root, manifest.source.commit_sha), then deploymentPreflight checkAcceptance(root, repo-relative AP ref, same SHA)",
+    "locator": "infra/operations/release/release-production.mjs:411,554; .agents/scripts/release-gate.mjs:489,61",
+    "minimum_successor": "Governed source-acceptance evidence custody external to the clean source tree, bound to the exact source and trusted deployment approval; preserve raw/self/independent review checks, immutable files and path/permission limits. New reviewed control candidate required; do not ignore evidence or weaken cleanSource.",
+    "required_tests": [
+      "accepted exact clean source plus complete external AP/VR/raw chain",
+      "wrong SHA/tree/principal/raw/missing or escaping evidence rejected",
+      "tampered external evidence or unbound deployment approval rejected",
+      "dirty source still rejected",
+      "timeout/read failure creates no deployment action"
+    ]
+  },
+  "authorized_inputs": [
+    "exact accepted source",
+    "AP-033001 and VR-033001",
+    "frozen execution queue and requirement ledger"
+  ],
+  "build_inputs": {
+    "batch_business_approval": "NOT_PROVIDED",
+    "release_id": "NOT_SELECTED",
+    "real_versions_config_knowledge_rules": "NOT_PROVIDED",
+    "exact_artifact_manifest_and_runtime_hashes": "NOT_BUILT",
+    "source_acceptance_custody": "BLOCKED_F01",
+    "remote_ci_and_branch_protection": "NOT_VERIFIED"
+  },
+  "signed_production_inputs": {
+    "DEPLOY_APPROVAL": "NOT_PROVIDED_FOR_THIS_CANDIDATE",
+    "DEPLOY_OPERATOR": "NOT_PROVIDED_FOR_THIS_CANDIDATE",
+    "BACKUP_RESTORE": "NOT_PROVIDED_FOR_THIS_CANDIDATE",
+    "SUPPLY_CHAIN": "NOT_PROVIDED_FOR_THIS_CANDIDATE",
+    "VERSION_READBACK": "NOT_PROVIDED_FOR_THIS_CANDIDATE",
+    "PRODUCTION_VERIFICATION": "NOT_PROVIDED_FOR_THIS_CANDIDATE"
+  },
+  "next_actions": [
+    "Independently review this read-only finding and its exact source/contract evidence; preserve original controls",
+    "Claim minimal W02/W24 source-acceptance custody repair successor, reviewed before activating changed controls",
+    "Obtain authorized official diagnosis/source/license/clinical adoption for W04/W12; do not enter W06/W13/W16 early",
+    "Complete all seven B1 blocking task contracts and applicable real integrations before B1 release approval",
+    "Only after applicable source/batch/configuration/backup/operator/CI gates authorize formal build/deployment separately"
+  ],
+  "no_build": true,
+  "no_deploy": true,
+  "clinical_release_state": "GO_LIVE_WITHHELD"
+}

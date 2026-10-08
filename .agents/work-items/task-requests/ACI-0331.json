@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0331",
+  "correlation_id": "0331a001-2026-4316-a316-000000000002",
+  "causation_id": "0331a001-2026-4316-a316-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0331-owner-execution-request.md",
+        "integrity_sha256": "80a66288e469d9aa728a624a9d733158f6dd3637d49e6dd032439ef486e1bcfe",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "直接下一任务授权，仅W02/W24发布就绪/输入只读核对"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "0331a001-2026-4316-a316-000000000001",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0331-owner-execution-request.md",
+      "integrity_sha256": "80a66288e469d9aa728a624a9d733158f6dd3637d49e6dd032439ef486e1bcfe",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "直接下一任务授权，仅W02/W24发布就绪/输入只读核对"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0331-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0331-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W02/W24 REL-01/REL-03：只读核对B0/B1与全30需求批次依赖、已接受873路径20项、正式构建/部署输入与接受原件可达性；具体列阻断及最小下一步，不构建部署。",
+  "non_goals": [
+    "不改业务/控制/schema/selector/registry/custody/旧AP/VR/tag",
+    "不build/push/merge/deploy/SSH/provider/真实患者或生产DB，不制造配置/许可/签字",
+    "不把软件接受或资料前置通过当完整W04/W12或生产验收"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0331.json",
+    ".agents/work-items/task-requests/ACI-0331.json",
+    ".agents/work-items/agent-outputs/ACI-0331.json",
+    ".agents/work-items/evidence/ACI-0331-*",
+    ".agents/work-items/handoffs/ACI-0331.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/ACI-0330.json",
+    ".agents/work-items/handoffs/ACI-0330.md",
+    ".agents/work-items/approvals/ACI-0330-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0330-*",
+    ".agents/work-items/validation-reports/ACI-0330-VR-033001.*",
+    "docs/governance/ACI-0331-RELEASE-READINESS-PREFLIGHT.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "docs/README.md",
+    ".gitattributes",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md"
+  ],
+  "forbidden_actions": [
+    "不改业务/控制/schema/selector/registry/custody/旧AP/VR/tag",
+    "不build/push/merge/deploy/SSH/provider/真实患者或生产DB，不制造配置/许可/签字",
+    "不把软件接受或资料前置通过当完整W04/W12或生产验收"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0331-owner-execution-request.md",
+      "integrity_sha256": "80a66288e469d9aa728a624a9d733158f6dd3637d49e6dd032439ef486e1bcfe",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "直接下一任务授权，仅W02/W24发布就绪/输入只读核对"
+    }
+  ],
+  "expected_outputs": [
+    "独立VR-033001与exact37/tag/raw/self绑定，原接受/共享字节保全",
+    "批次映射完整30需求，不丢已接受项；B0明确禁止生产业务部署，B1具体阻断保持",
+    "来源20项/873路径核对PASS；正式source acceptance原件可达性和全部构建/发布输入缺口准确留证",
+    "确定性重放及负例、原70门禁/schema/治理/精确候选与中文交接齐备；只读结果交其他AI复核"
+  ],
+  "acceptance_criteria": [
+    "独立VR-033001与exact37/tag/raw/self绑定，原接受/共享字节保全",
+    "批次映射完整30需求，不丢已接受项；B0明确禁止生产业务部署，B1具体阻断保持",
+    "来源20项/873路径核对PASS；正式source acceptance原件可达性和全部构建/发布输入缺口准确留证",
+    "确定性重放及负例、原70门禁/schema/治理/精确候选与中文交接齐备；只读结果交其他AI复核"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "26d6219075b8eadab68f16e0d5e74bed85cdcb0ce64d09d81d33add63079ea65"
+}

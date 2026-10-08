@@ -20555,3 +20555,8 @@ ode output/playwright/verify-adaptive-excel-intake.cjs：退出码 0，全 9 步
 ## codex@host | 2026-10-08T15:04:01.545022+00:00 | ACI-0329签收与ACI-0330受控metadata激活
 
 状态：0329/AP-032901 ACCEPTED软件；0330 AWAITING_VALIDATION。按本次直接所有者授权核独立VR-032901/self/raw/exact146后签收并冻结原8211e07b，metadata后继只填真实AP引用；registry/custody/控制及873业务字节不改。96合同测试PASS/0skip，实际来源20必交项/873路径PASS，缺activation/错AP raw实际拒绝；source-only门禁PASS不是正式构建/部署批准，新metadata待其他AI独立复核。变更仅签收/selector/工单及文档证据，Medplum临床/ERP运营/知识归属、医师确认/权限/租户/审计不变，无API/迁移/依赖/业务改动；不build/push/merge/deploy/SSH/provider/真实Patient/生产DB。最终精确候选/治理/共享保全结果另补记；完整W04/W12 PARTIAL、W06/W13/W16不越依赖、GO_LIVE_WITHHELD。下一步不同AI exact metadata复核再交所有者，后续正式构建源/批次/资料/配置/恢复/运行准备须分别满足；建议karpathy-guidelines。
+
+
+## codex@host | 2026-10-08T15:28:45.828743+00:00 | ACI-0330签收与ACI-0331发布就绪只读核对
+
+0330/AP-033001 ACCEPTED metadata，原c4a6ca63/独立VR-033001/exact37/tag/self/raw签收；0331 AWAITING_VALIDATION只读。核全30需求/8批次、20必交项/873业务路径，B0不得业务部署、B1七任务未完整接受；正式source AP不在其接受Git树中，当前cleanSource同root回读合同存在F01可达性缺口，纯文件projection ENOENT，不冒充生产复现。最小控制后继/必补测试见0331报告；原门禁未修。重放同raw SHA、原70 PASS/0skip，Docker本地socket只读不可用。变更仅新签收/工单/只读证据/文档，不改业务/控制/selector/registry/custody/旧AP/VR/tag，数据归属与医师确认/权限/租户/审计不变。最终exact及schema/治理/保全另补记；不build/push/merge/deploy/SSH/provider/Patient/生产DB，完整W04/W12 PARTIAL、GO_LIVE_WITHHELD。下一非实施者复核0331只读发现，再领取F01软件后继；资料与B1业务前置不跳过。建议karpathy-guidelines；F01实施时可用diagnosing-bugs。

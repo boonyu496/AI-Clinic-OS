@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "candidate": "c4a6ca637b289a5c5de1346a31783ff20f56bdb3",
+  "paths": 37,
+  "acceptance": "AP-033001",
+  "independent_tests": 70,
+  "implementation_tests": 96,
+  "vr_self_raw": "PASS",
+  "tag": "freeze/aci-0330-accepted-scope-activation-20261008",
+  "deployment_authorized": false
+}

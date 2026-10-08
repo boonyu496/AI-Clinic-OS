@@ -138,3 +138,8 @@ AP-032801签收ea7740bc只读前置。见[版本化接受清单](./governance/AC
 ## ACI-0329签收与ACI-0330受控清单激活
 
 AP-032901接受原8211e07b软件门禁，旧记录保留；[受控metadata激活](./governance/ACI-0330-ACCEPTED-SCOPE-ACTIVATION.md)为DRAFT后继，仅本地来源合同，正式构建/发布/临床及运行门禁另行满足。
+
+
+## ACI-0330签收与ACI-0331发布前置核对
+
+AP-033001接受原c4a6ca63 metadata；[发布就绪只读核对](./governance/ACI-0331-RELEASE-READINESS-PREFLIGHT.md)（DRAFT/待独立复核）列B1七阻断及F01接受原件可达性缺口。只读交付通过不代表F01修复或构建/生产就绪。
