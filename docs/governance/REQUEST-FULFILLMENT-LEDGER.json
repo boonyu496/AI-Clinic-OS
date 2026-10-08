@@ -551,7 +551,13 @@
         ".agents/work-items/evidence/ACI-0326-implementation-tests.json",
         ".agents/work-items/evidence/ACI-0326-shared-before.json",
         ".agents/work-items/evidence/ACI-0326-tests/checks.json",
-        ".agents/work-items/evidence/ACI-0326-tests/checks-initial-fail.json"
+        ".agents/work-items/evidence/ACI-0326-tests/checks-initial-fail.json",
+        ".agents/work-items/evidence/ACI-0324-shared-registration.json",
+        ".agents/work-items/evidence/ACI-0324-pre-acceptance-work-item.json",
+        ".agents/work-items/evidence/ACI-0326-owner-acceptance-and-next-request.md",
+        ".agents/work-items/approvals/ACI-0326-owner-final-acceptance.json",
+        ".agents/work-items/evidence/ACI-0326-accepted-freeze.json",
+        ".agents/work-items/evidence/ACI-0326-pre-acceptance-work-item.json"
       ],
       "release_batch_id": "B1",
       "target_environment": "https://clinic.boonai.cn/",
@@ -569,19 +575,19 @@
         "uri": "repo://.agents/work-items/evidence/ACI-0326-implementation-tests.json",
         "integrity_sha256": "e80475f1ea6492779b7202278f4afffac4a2edde865cde102b16ddf65b7c2f9f"
       },
-      "candidate_sha": "caaef665c625913ce081ace9d555fb0dbb001704",
+      "candidate_sha": "6379e5078a6d58f53d90e4a5c0a8f9e4e52dc935",
       "validation_ref": {
-        "uri": "repo://.agents/work-items/validation-reports/ACI-0325-VR-032501.json",
-        "integrity_sha256": "d2c80ea7bd8b70e96d27f3a0df3f81a4fdd623f97762b77519f71e23e549f359"
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0326-VR-032601.json",
+        "integrity_sha256": "647cb796ad69c5d4f2deb7aa726a9fc1458b58d7aeb978504a2a17ce49964ae6"
       },
       "acceptance_ref": {
-        "uri": "repo://.agents/work-items/approvals/ACI-0325-owner-final-acceptance.json",
-        "integrity_sha256": "d1afb72571a51b233e00bc703c955ac995535f0e5cd1ea9ab1a0bed33e437104"
+        "uri": "repo://.agents/work-items/approvals/ACI-0326-owner-final-acceptance.json",
+        "integrity_sha256": "b7d453210f60337e92768d6cc03cf8a7fc0abea07e735272793ca6908e885f2a"
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "AP-032501仅接受诊断回读软件；现行2022原件/使用许可/临床纳入与真实FHIR仍缺，完整W04 PARTIAL。",
-      "next_action": "ACI-0326来源前置核查候选独立复核；正式2022原件/许可/医师纳入仍缺，领取后继前先补齐。不得越W06。",
+      "blocked_reason": "AP-032601签收来源前置核查；正式2022原件/使用依据/医师纳入/真实FHIR仍缺，完整W04 PARTIAL。",
+      "next_action": "W04等待有权资料方原件/审核；等待期间按原ACI-0323路线执行ACI-0322/W12来源只读核查，不越W06。",
       "historical_claims": []
     },
     {
@@ -1163,25 +1169,74 @@
         "REQ-W01",
         "REQ-W03"
       ],
-      "work_item_ids": [],
-      "allowed_change_paths": [],
+      "work_item_ids": [
+        "ACI-0322"
+      ],
+      "allowed_change_paths": [
+        "docs/governance/ACI-0322-NEXT-TASK-PREPARATION.md",
+        ".agents/work-items/ACI-0322.json",
+        ".agents/work-items/task-requests/ACI-0322.json",
+        ".agents/work-items/agent-outputs/ACI-0322.json",
+        ".agents/work-items/handoffs/ACI-0322.md",
+        ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+        "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+        "docs/governance/NEXT-TASK-ROADMAP.md",
+        "docs/README.md",
+        "AI-ONDUTY.md",
+        "AI-HANDOFF.md",
+        ".agents/work-items/ACI-0326.json",
+        ".agents/work-items/handoffs/ACI-0326.md",
+        ".agents/work-items/approvals/ACI-0326-owner-final-acceptance.json",
+        ".agents/work-items/validation-reports/ACI-0326-VR-032601.json",
+        ".agents/work-items/validation-reports/ACI-0326-VR-032601.md",
+        ".agents/work-items/evidence/ACI-0326-candidate.json",
+        ".agents/work-items/evidence/ACI-0326-accepted-freeze.json",
+        ".agents/work-items/evidence/ACI-0326-pre-acceptance-work-item.json",
+        ".agents/work-items/evidence/ACI-0326-owner-acceptance-and-next-request.md",
+        ".agents/work-items/evidence/ACI-0326-owner-acceptance-check.json",
+        ".agents/work-items/evidence/ACI-0322-preflight-inputs.json",
+        ".gitattributes",
+        "docs/governance/ACI-0322-W12-SOURCE-AUDIT.md",
+        ".agents/work-items/evidence/ACI-0322-source-manifest.json",
+        ".agents/work-items/evidence/ACI-0322-source-inventory.json",
+        ".agents/work-items/evidence/ACI-0322-tests/probe-initial.txt",
+        ".agents/work-items/evidence/ACI-0322-tests/probe-repeat1.txt",
+        ".agents/work-items/evidence/ACI-0322-tests/probe-repeat2.txt",
+        ".agents/work-items/evidence/ACI-0322-tests/probe-result.json",
+        ".agents/work-items/evidence/ACI-0322-tests/probe.txt",
+        ".agents/work-items/evidence/ACI-0322-tests/source-probe-initial.mjs",
+        ".agents/work-items/evidence/ACI-0322-tests/source-probe.mjs",
+        ".agents/work-items/evidence/ACI-0322-implementation-tests.json",
+        ".agents/work-items/evidence/ACI-0322-pre-execution-work-item.json",
+        ".agents/work-items/evidence/ACI-0322-pre-execution-task-request.json",
+        ".agents/work-items/evidence/ACI-0322-tests/checks.json",
+        ".agents/work-items/evidence/ACI-0322-tests/regression83.txt",
+        ".agents/work-items/evidence/ACI-0322-tests/checks-initial-fail.json"
+      ],
       "release_batch_id": "B3",
       "target_environment": "https://clinic.boonai.cn/",
       "components": [
-        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+        "knowledge-source-preflight",
+        "knowledge-license-original-product-mapping-gates"
       ],
-      "implementation_status": "NOT_STARTED",
+      "implementation_status": "PARTIAL",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
-      "execution_authorization_ref": null,
-      "implementation_evidence_ref": null,
+      "execution_authorization_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0326-owner-acceptance-and-next-request.md",
+        "integrity_sha256": "85d3d1ad79d7aa73bae99f76974f42dc748f9da9652684e3a04b047a5492737f"
+      },
+      "implementation_evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0322-implementation-tests.json",
+        "integrity_sha256": "050e0994bd30cbf278577e43d53cced3fb885bb0184a63aaf053ef2589b5a82b"
+      },
       "candidate_sha": null,
       "validation_ref": null,
       "acceptance_ref": null,
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "",
-      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "blocked_reason": "只读核查交付待独立复核；4来源边界反例仍红，原件/许可/产品清单/医师纳入与runtime未齐，不自动批准知识。",
+      "next_action": "按exact0322复核只读交付；软件问题按报告新登记后继并逐项修复，正式内容输入仍须补齐。",
       "historical_claims": []
     },
     {

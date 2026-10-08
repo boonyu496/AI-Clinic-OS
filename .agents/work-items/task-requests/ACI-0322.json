@@ -1,0 +1,153 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0322",
+  "correlation_id": "0322a001-2026-4316-a316-000000000002",
+  "causation_id": "0322a001-2026-4316-a316-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0326-owner-acceptance-and-next-request.md",
+        "integrity_sha256": "85d3d1ad79d7aa73bae99f76974f42dc748f9da9652684e3a04b047a5492737f",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "所有者明确继续执行；按既定外部等待路线领取W12只读核查，非导入/发布授权"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-15T16:00:00Z",
+      "scope_hash": "842da42af3f7e324bece8c9cc3fe326aafe49c936f12e5242486457c6a9a01a9"
+    }
+  },
+  "message_id": "0322a001-2026-4316-a316-000000000001",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0321-owner-acceptance-and-next-preparation.md",
+      "integrity_sha256": "976e2814cf574a14871acd6b5f34fe9e83e182a7731659857cde713c7971ed54",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "所有者只授权签收及后续任务准备，本工单仅只读前置核查"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0326-owner-acceptance-and-next-request.md",
+      "integrity_sha256": "85d3d1ad79d7aa73bae99f76974f42dc748f9da9652684e3a04b047a5492737f",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "所有者明确继续执行；按既定外部等待路线领取W12只读核查，非导入/发布授权"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0322-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0322-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W12/KNOW-01来源前置只读核查：从已签收ACI-0321精确源码，核知识类别/原文hash/许可/版本/产品映射与已有安全合同；复现可疑来源边界、列清缺口和下一软件返修精确范围。不实施新业务、不导入或发布知识，不把历史runtime快照称当前证据。",
+  "non_goals": [
+    "不修改任何已接受业务源码/旧AP/VR/tag/迁移或弱化来源/审核/安全合同",
+    "不真实患者/provider/生产DB/SSH，不push/merge/deploy，不撤回或ACTIVE发布",
+    "不把源码核查、合成夹具、官方身份或准备文档称W12完整实施/数据交付/临床审核"
+  ],
+  "allowed_paths": [
+    "docs/governance/ACI-0322-NEXT-TASK-PREPARATION.md",
+    ".agents/work-items/ACI-0322.json",
+    ".agents/work-items/task-requests/ACI-0322.json",
+    ".agents/work-items/agent-outputs/ACI-0322.json",
+    ".agents/work-items/evidence/ACI-0322-*",
+    ".agents/work-items/handoffs/ACI-0322.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/README.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".agents/work-items/ACI-0326.json",
+    ".agents/work-items/handoffs/ACI-0326.md",
+    ".agents/work-items/approvals/ACI-0326-owner-final-acceptance.json",
+    ".agents/work-items/validation-reports/ACI-0326-VR-032601.json",
+    ".agents/work-items/validation-reports/ACI-0326-VR-032601.md",
+    ".agents/work-items/evidence/ACI-0326-candidate.json",
+    ".agents/work-items/evidence/ACI-0326-accepted-freeze.json",
+    ".agents/work-items/evidence/ACI-0326-pre-acceptance-work-item.json",
+    ".agents/work-items/evidence/ACI-0326-owner-acceptance-and-next-request.md",
+    ".agents/work-items/evidence/ACI-0326-owner-acceptance-check.json",
+    ".agents/work-items/evidence/ACI-0322-preflight-inputs.json",
+    ".gitattributes",
+    "docs/governance/ACI-0322-W12-SOURCE-AUDIT.md"
+  ],
+  "forbidden_actions": [
+    "禁止把附加报告建议当人类执行授权",
+    "禁止覆盖共享脏改动或自行最终验收高风险累积候选",
+    "禁止用关安全/清未知锁/假数据/假审批制造闭环",
+    "禁止将本地测试/只读UI/模板计划称全系统生产通过"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0321-owner-acceptance-and-next-preparation.md",
+      "integrity_sha256": "976e2814cf574a14871acd6b5f34fe9e83e182a7731659857cde713c7971ed54",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "所有者只授权签收及后续任务准备，本工单仅只读前置核查"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0322-preflight-inputs.json",
+      "integrity_sha256": "f133ee5145370d19f7e99861002c816827a4c2ea50bf4a67dfb266e7f268e295",
+      "kind": "code",
+      "classification": "NO_PATIENT_DATA",
+      "note": "本地精确源码和已签收依赖输入，不是运行态或内容许可证明"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0322-NEXT-TASK-PREPARATION.md",
+      "integrity_sha256": "137b174df0a8ea3827195d7c78ca3cb9b0acf06e514d945c1c8f29961ee3cc44",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "W11剩余验证与W12前置核查计划"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0326-owner-acceptance-and-next-request.md",
+      "integrity_sha256": "85d3d1ad79d7aa73bae99f76974f42dc748f9da9652684e3a04b047a5492737f",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "所有者明确继续执行；按既定外部等待路线领取W12只读核查，非导入/发布授权"
+    }
+  ],
+  "expected_outputs": [
+    "有精确版本/raw/hash的只读来源核查报告和缺口表",
+    "最小可复现回路、下一软件后继允许路径及验收矩阵"
+  ],
+  "acceptance_criteria": [
+    "以完整source_base、W01/W03 AP/tag、逐文件raw hash冻结本地核查边界，保护共享工作树",
+    "核来源原件/版权许可/version/hash、产品映射和显式审核；空许可/冲突/不明来源列为阻断",
+    "区分synth/official identity/licensed instruction，提供最小可复现回路与稳定失败码，不拿旧runtime快照推定现状",
+    "交付最小软件后继路径/合同/负例矩阵和来源补齐清单；不越过生产写入、版权或临床审核门禁"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "39ad8b6d068cc0c5a088c40248ed468c3a9eb13d3d2a36b2110fa3223da83610"
+}

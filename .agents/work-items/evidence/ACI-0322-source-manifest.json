@@ -1,0 +1,158 @@
+{
+  "work_item_id": "ACI-0322",
+  "classification": "NO_PATIENT_DATA",
+  "source_base_sha": "b2a90a3e64a1cab1a5c313eb83538f67843163c5",
+  "review_base_sha": "6379e5078a6d58f53d90e4a5c0a8f9e4e52dc935",
+  "source_files": [
+    {
+      "path": "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+      "source_base_raw_sha256": "21bfb560c213ff61b2d82074232ed398f29c66f159c71af3cb9ebbc67e183c66",
+      "current_raw_sha256": "21bfb560c213ff61b2d82074232ed398f29c66f159c71af3cb9ebbc67e183c66",
+      "current_git_blob": "07ba84b0b2b3eb02f4e62415a16275a3f91d46f1",
+      "unchanged_from_0321": true
+    },
+    {
+      "path": "docs/08-EVIDENCE-POLICY.md",
+      "source_base_raw_sha256": "d9f83ad99c5a9f64d35c5dfdc8fa895a064de327a4b66115c41bdf4018519e24",
+      "current_raw_sha256": "d9f83ad99c5a9f64d35c5dfdc8fa895a064de327a4b66115c41bdf4018519e24",
+      "current_git_blob": "b5c826dade11f3975b84dbd7b09fb7f2d88f9ca2",
+      "unchanged_from_0321": true
+    },
+    {
+      "path": "docs/09-RBAC-PERMISSIONS.md",
+      "source_base_raw_sha256": "119dee71cb385a30c9caa882e44a8d58f991f57069e7f59a68f5645733d08bec",
+      "current_raw_sha256": "119dee71cb385a30c9caa882e44a8d58f991f57069e7f59a68f5645733d08bec",
+      "current_git_blob": "62989bf19d5c0d0d77d38deaa6014c9311116f56",
+      "unchanged_from_0321": true
+    },
+    {
+      "path": "docs/10-AUDIT-SPEC.md",
+      "source_base_raw_sha256": "23393402c3984f62e65041f540b378881de3fc7f72acd95ed5149827beea6944",
+      "current_raw_sha256": "dd40260f6924f4d7fafd48dd3d4c73a976deaacd6da54a84ff0522f80557da3e",
+      "current_git_blob": "5b1a3e661681e3512c77bd5f35d56e65ef349742",
+      "unchanged_from_0321": false
+    },
+    {
+      "path": "docs/adr/ADR-038-OFFICIAL-NEDL-IDENTITY-INGEST.md",
+      "source_base_raw_sha256": "8f60ae1c6d9722a917d61f1b425f4126e0d769434bf8dcf622a9f6ac97b525fb",
+      "current_raw_sha256": "8f60ae1c6d9722a917d61f1b425f4126e0d769434bf8dcf622a9f6ac97b525fb",
+      "current_git_blob": "6cd2bd53154be5d090807a0518b4d12a6d6fc959",
+      "unchanged_from_0321": true
+    },
+    {
+      "path": "tools/knowledge-ingestion/README.md",
+      "source_base_raw_sha256": "b2484e14b4e7629aada7935c29504f93d6e16175d17730c70c43bbfb7c1d140b",
+      "current_raw_sha256": "ccbf4aa8c20d4ac47ef54a1ea976e7cd587eb28fd0d6e306532652cb56df4325",
+      "current_git_blob": "8edec68d799dda92e91faff83b4bce6f58a404e4",
+      "unchanged_from_0321": false
+    },
+    {
+      "path": "tools/knowledge-ingestion/sources.json",
+      "source_base_raw_sha256": "04e69738ad5f926b3ddad53c9f689a8718a3bf44057c8b97d723b4a3dee25482",
+      "current_raw_sha256": "04e69738ad5f926b3ddad53c9f689a8718a3bf44057c8b97d723b4a3dee25482",
+      "current_git_blob": "5f723d221fdfd45f09728d21d410bc3dc249b337",
+      "unchanged_from_0321": true
+    },
+    {
+      "path": "tools/knowledge-ingestion/fixtures/wp21-licensed-import-allowlist.json",
+      "source_base_raw_sha256": "155f8ec6854e1e5103ce5d49d1956da9eecd18911ef11354797d250203f7cd7a",
+      "current_raw_sha256": "155f8ec6854e1e5103ce5d49d1956da9eecd18911ef11354797d250203f7cd7a",
+      "current_git_blob": "0a54c7745b7c2ba8750503e74a47b2314b7c244f",
+      "unchanged_from_0321": true
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-source-catalog.ts",
+      "source_base_raw_sha256": "4fcd9e97d115a8a3afffd8858e9817a8a1bd7c4d123c0eb0ce01e7f9f22ce07e",
+      "current_raw_sha256": "4fcd9e97d115a8a3afffd8858e9817a8a1bd7c4d123c0eb0ce01e7f9f22ce07e",
+      "current_git_blob": "7c958b0f0733d03f987aece53cae452a0ba2884e",
+      "unchanged_from_0321": true
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-western-ingestion.ts",
+      "source_base_raw_sha256": "1d3faf076fbb8c3e1b7b190ed9bd714587e655c605f836e0d0e5d27380450e86",
+      "current_raw_sha256": "1d3faf076fbb8c3e1b7b190ed9bd714587e655c605f836e0d0e5d27380450e86",
+      "current_git_blob": "6b9b9ae8aa627c9b1a72852ae8bf6fdf30842231",
+      "unchanged_from_0321": true
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-review.ts",
+      "source_base_raw_sha256": "9848e1eae16a577bf6541899bc549295ebb25f6b9b02199b43a64c3daf87d645",
+      "current_raw_sha256": "9848e1eae16a577bf6541899bc549295ebb25f6b9b02199b43a64c3daf87d645",
+      "current_git_blob": "0dc2508c6505258bfdce908498cfb39dfbe4cf4d",
+      "unchanged_from_0321": true
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-review-entry.ts",
+      "source_base_raw_sha256": "8043cc253aff0f31cc4d7f5d40fb4f24bfff2355b36f6e73571f4def502f452f",
+      "current_raw_sha256": "8043cc253aff0f31cc4d7f5d40fb4f24bfff2355b36f6e73571f4def502f452f",
+      "current_git_blob": "e1b174e0a7d58f5b961097013d8d13cce9fda206",
+      "unchanged_from_0321": true
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-retrieval.ts",
+      "source_base_raw_sha256": "9d86c656b47e59aac362e14035474c0e2218601727b5f4034ffdb357ff59aebe",
+      "current_raw_sha256": "9d86c656b47e59aac362e14035474c0e2218601727b5f4034ffdb357ff59aebe",
+      "current_git_blob": "d54ad93a6fdf18c0575589b447cba5501396fd4a",
+      "unchanged_from_0321": true
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-retrieval-entry.ts",
+      "source_base_raw_sha256": "cfbfb006b35e7bbe16821ce971f213c774bd4d451e67206d72e29adcdcfc0b92",
+      "current_raw_sha256": "cfbfb006b35e7bbe16821ce971f213c774bd4d451e67206d72e29adcdcfc0b92",
+      "current_git_blob": "275068fe4f9f9ece14378fbb3f1b3758adec599c",
+      "unchanged_from_0321": true
+    },
+    {
+      "path": "services/integration/src/routes/knowledge-drug-instructions.ts",
+      "source_base_raw_sha256": "13e21f2745b1908c06f74a7e3595410fe72e9d303e46b060f3ac0e5d0c9c1e74",
+      "current_raw_sha256": "13e21f2745b1908c06f74a7e3595410fe72e9d303e46b060f3ac0e5d0c9c1e74",
+      "current_git_blob": "bb21cafd7c78ccfcbdd35a05f4e805cdf0f4d2b6",
+      "unchanged_from_0321": true
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-drug-instruction.ts",
+      "source_base_raw_sha256": "6828737fd1ae8a217b0638801de31360aeaec5594abc34811044fbfed2949e95",
+      "current_raw_sha256": "6828737fd1ae8a217b0638801de31360aeaec5594abc34811044fbfed2949e95",
+      "current_git_blob": "7a12d9e4ff1cdd1c87ca4e2be0b3fe2c9ba81e95",
+      "unchanged_from_0321": true
+    },
+    {
+      "path": "services/integration/src/database/knowledge-reference-catalog-repository.ts",
+      "source_base_raw_sha256": "801065315299171cbdbd0c7176d3507a5060d6840eef5c5486842da74bbde8a8",
+      "current_raw_sha256": "801065315299171cbdbd0c7176d3507a5060d6840eef5c5486842da74bbde8a8",
+      "current_git_blob": "2a451d996bcb8ec477f765ebf201951be16da098",
+      "unchanged_from_0321": true
+    },
+    {
+      "path": "services/integration/migrations/0037_knowledge_source_catalog.sql",
+      "source_base_raw_sha256": "0aff1aba0281479b385272e85c3501e34d02dddcf0ba85725d99f5b3cf403488",
+      "current_raw_sha256": "0aff1aba0281479b385272e85c3501e34d02dddcf0ba85725d99f5b3cf403488",
+      "current_git_blob": "545cbd794641c74736bcb7cc32276964c9da17d7",
+      "unchanged_from_0321": true
+    },
+    {
+      "path": "services/integration/migrations/0048_knowledge_reference_catalog.sql",
+      "source_base_raw_sha256": "f6d3735aa9c2b61afd51383b0c20349eee3741f770a448f7d74e1ac078aafbf7",
+      "current_raw_sha256": "f6d3735aa9c2b61afd51383b0c20349eee3741f770a448f7d74e1ac078aafbf7",
+      "current_git_blob": "cb5fd1942d977271ea8a9be184119d79a026925b",
+      "unchanged_from_0321": true
+    },
+    {
+      "path": "services/integration/migrations/0059_knowledge_reference_drug_instruction.sql",
+      "source_base_raw_sha256": "42667ff9b09168fa64aa2d427221a2adcd80815e8334d24a26a83cc72076213d",
+      "current_raw_sha256": "42667ff9b09168fa64aa2d427221a2adcd80815e8334d24a26a83cc72076213d",
+      "current_git_blob": "4fbe3e2f7fa28668626e2434fe29226853925297",
+      "unchanged_from_0321": true
+    }
+  ],
+  "dependencies": [
+    {
+      "candidate_sha": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+      "included_as_ancestor": true
+    },
+    {
+      "candidate_sha": "94db7a0986b83654c1fba0fb53736980ad18a292",
+      "included_as_ancestor": true
+    }
+  ]
+}

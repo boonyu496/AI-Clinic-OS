@@ -48,3 +48,38 @@
 .agents/work-items/evidence/ACI-0326-sources/parser-rejection.json -whitespace -text
 .agents/work-items/evidence/ACI-0326-tests/checks-initial-fail.json -whitespace -text
 .agents/work-items/evidence/ACI-0326-tests/checks.json -whitespace -text
+
+.agents/work-items/validation-reports/ACI-0326-VR-032601.* -whitespace -text
+
+# ACI-0322 immutable receipt/input byte custody
+.agents/work-items/ACI-0322.json -whitespace -text
+.agents/work-items/agent-outputs/ACI-0322.json -whitespace -text
+.agents/work-items/approvals/ACI-0326-owner-final-acceptance.json -whitespace -text
+.agents/work-items/evidence/ACI-0322-implementation-tests.json -whitespace -text
+.agents/work-items/evidence/ACI-0322-pre-execution-task-request.json -whitespace -text
+.agents/work-items/evidence/ACI-0322-pre-execution-work-item.json -whitespace -text
+.agents/work-items/evidence/ACI-0322-preflight-inputs.json -whitespace -text
+.agents/work-items/evidence/ACI-0322-source-inventory.json -whitespace -text
+.agents/work-items/evidence/ACI-0322-source-manifest.json -whitespace -text
+.agents/work-items/evidence/ACI-0322-tests/checks-initial-fail.json -whitespace -text
+.agents/work-items/evidence/ACI-0322-tests/checks.json -whitespace -text
+.agents/work-items/evidence/ACI-0322-tests/probe-initial.txt -whitespace -text
+.agents/work-items/evidence/ACI-0322-tests/probe-repeat1.txt -whitespace -text
+.agents/work-items/evidence/ACI-0322-tests/probe-repeat2.txt -whitespace -text
+.agents/work-items/evidence/ACI-0322-tests/probe-result.json -whitespace -text
+.agents/work-items/evidence/ACI-0322-tests/probe.txt -whitespace -text
+.agents/work-items/evidence/ACI-0322-tests/regression83.txt -whitespace -text
+.agents/work-items/evidence/ACI-0322-tests/source-probe-initial.mjs -whitespace -text
+.agents/work-items/evidence/ACI-0322-tests/source-probe.mjs -whitespace -text
+.agents/work-items/evidence/ACI-0326-accepted-freeze.json -whitespace -text
+.agents/work-items/evidence/ACI-0326-candidate.json -whitespace -text
+.agents/work-items/evidence/ACI-0326-owner-acceptance-and-next-request.md -whitespace -text
+.agents/work-items/evidence/ACI-0326-owner-acceptance-check.json -whitespace -text
+.agents/work-items/evidence/ACI-0326-pre-acceptance-work-item.json -whitespace -text
+.agents/work-items/handoffs/ACI-0322.md -whitespace -text
+.agents/work-items/handoffs/ACI-0326.md -whitespace -text
+.agents/work-items/handoffs/HANDOFF-INDEX.md -whitespace -text
+.agents/work-items/task-requests/ACI-0322.json -whitespace -text
+.agents/work-items/validation-reports/ACI-0326-VR-032601.json -whitespace -text
+.agents/work-items/validation-reports/ACI-0326-VR-032601.md -whitespace -text
+docs/governance/ACI-0322-NEXT-TASK-PREPARATION.md -whitespace -text

@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0322",
+  "title": "W12可信来源与说明书发布前置只读核查",
+  "construction_phase": "GOVERNANCE",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "W12/KNOW-01来源前置只读核查：从已签收ACI-0321精确源码，核知识类别/原文hash/许可/版本/产品映射与已有安全合同；复现可疑来源边界、列清缺口和下一软件返修精确范围。不实施新业务、不导入或发布知识，不把历史runtime快照称当前证据。",
+  "non_goals": [
+    "不修改任何已接受业务源码/旧AP/VR/tag/迁移或弱化来源/审核/安全合同",
+    "不真实患者/provider/生产DB/SSH，不push/merge/deploy，不撤回或ACTIVE发布",
+    "不把源码核查、合成夹具、官方身份或准备文档称W12完整实施/数据交付/临床审核"
+  ],
+  "allowed_paths": [
+    "docs/governance/ACI-0322-NEXT-TASK-PREPARATION.md",
+    ".agents/work-items/ACI-0322.json",
+    ".agents/work-items/task-requests/ACI-0322.json",
+    ".agents/work-items/agent-outputs/ACI-0322.json",
+    ".agents/work-items/evidence/ACI-0322-*",
+    ".agents/work-items/handoffs/ACI-0322.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/README.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".agents/work-items/ACI-0326.json",
+    ".agents/work-items/handoffs/ACI-0326.md",
+    ".agents/work-items/approvals/ACI-0326-owner-final-acceptance.json",
+    ".agents/work-items/validation-reports/ACI-0326-VR-032601.json",
+    ".agents/work-items/validation-reports/ACI-0326-VR-032601.md",
+    ".agents/work-items/evidence/ACI-0326-candidate.json",
+    ".agents/work-items/evidence/ACI-0326-accepted-freeze.json",
+    ".agents/work-items/evidence/ACI-0326-pre-acceptance-work-item.json",
+    ".agents/work-items/evidence/ACI-0326-owner-acceptance-and-next-request.md",
+    ".agents/work-items/evidence/ACI-0326-owner-acceptance-check.json",
+    ".agents/work-items/evidence/ACI-0322-preflight-inputs.json",
+    ".gitattributes",
+    "docs/governance/ACI-0322-W12-SOURCE-AUDIT.md"
+  ],
+  "forbidden_actions": [
+    "不修改任何已接受业务源码/旧AP/VR/tag/迁移或弱化来源/审核/安全合同",
+    "不真实患者/provider/生产DB/SSH，不push/merge/deploy，不撤回或ACTIVE发布",
+    "不把源码核查、合成夹具、官方身份或准备文档称W12完整实施/数据交付/临床审核"
+  ],
+  "acceptance_criteria": [
+    "以完整source_base、W01/W03 AP/tag、逐文件raw hash冻结本地核查边界，保护共享工作树",
+    "核来源原件/版权许可/version/hash、产品映射和显式审核；空许可/冲突/不明来源列为阻断",
+    "区分synth/official identity/licensed instruction，提供最小可复现回路与稳定失败码，不拿旧runtime快照推定现状",
+    "交付最小软件后继路径/合同/负例矩阵和来源补齐清单；不越过生产写入、版权或临床审核门禁"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0326-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "85d3d1ad79d7aa73bae99f76974f42dc748f9da9652684e3a04b047a5492737f"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0322.json",
+    "integrity_sha256": "00d7d0ad0259a6df2b4e0510094cfe9520458413def7aeeff1219f1f137fdcae"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0322.json",
+    "integrity_sha256": "b078e8b4058a3a69230925cee4d861170accaef590faf62dae57d80e91e55e88"
+  },
+  "integrity_sha256": "d78ebe7ae970ce932a48fbf143b101e6a857ccd29626121cecb34d716b27de61"
+}

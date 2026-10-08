@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0322",
+  "requirement_id": "REQ-W12",
+  "result": "PASS",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "source_base": "b2a90a3e64a1cab1a5c313eb83538f67843163c5",
+  "review_base": "6379e5078a6d58f53d90e4a5c0a8f9e4e52dc935",
+  "evidence_grade": "READONLY_SOURCE_AUDIT_WITH_ACTUAL_TS_AND_FASTIFY_IN_MEMORY_NOT_FIX_OR_DB",
+  "commands": [
+    "source-probe via actual TS/Fastify inject twice => expected exit1, 4 reproducible provenance findings, 2 controls PASS, 0 external writes",
+    "existing source/identity/license/review/retrieval/routes/repository Vitest => 10 files / 83 PASS / 0skip; one additional absent filter preserved",
+    "20 pinned source files, W01/W03 AP/freeze/tag/ancestor checks => PASS"
+  ],
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0322-source-manifest.json",
+      "integrity_sha256": "f1b245506bd929475e51549233382d3ba5b97636c5f6d8890027459126c416a9",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "只读来源核查与合成内存反例；不是来源许可/临床纳入/实库/生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0322-source-inventory.json",
+      "integrity_sha256": "a213aca189e909a9b292aae30e095f8f2c46347db1380025c2841b5514a340d2",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "只读来源核查与合成内存反例；不是来源许可/临床纳入/实库/生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0322-tests/probe-initial.txt",
+      "integrity_sha256": "f27d9cbf10ec73a8866bd9c27a4cc657b4183607f6758404cc7e3becd06a1beb",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "只读来源核查与合成内存反例；不是来源许可/临床纳入/实库/生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0322-tests/probe-repeat1.txt",
+      "integrity_sha256": "0c73faf5694443755ef669b87af3b672f7fb9f010c58086ec2aa5c427632c205",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "只读来源核查与合成内存反例；不是来源许可/临床纳入/实库/生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0322-tests/probe-repeat2.txt",
+      "integrity_sha256": "0c73faf5694443755ef669b87af3b672f7fb9f010c58086ec2aa5c427632c205",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "只读来源核查与合成内存反例；不是来源许可/临床纳入/实库/生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0322-tests/probe-result.json",
+      "integrity_sha256": "4ebf87536effffd5fd366e01efbe8a732b9f6031193c00898a590bc562070b32",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "只读来源核查与合成内存反例；不是来源许可/临床纳入/实库/生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0322-tests/probe.txt",
+      "integrity_sha256": "0e8b38b1836551bbd367a542b3baefba7c14dd07c74857c1d086c9acb61185f0",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "只读来源核查与合成内存反例；不是来源许可/临床纳入/实库/生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0322-tests/source-probe-initial.mjs",
+      "integrity_sha256": "67faad4b484dc4cc0a28ef35f75a3529cda6c71239519c8e5ae600552f36ff44",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "只读来源核查与合成内存反例；不是来源许可/临床纳入/实库/生产验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0322-tests/source-probe.mjs",
+      "integrity_sha256": "c28c9008ca87fd8e1c069bdd53c46a493bc1db372cd6b9fcdb428b4b2797c4a4",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "只读来源核查与合成内存反例；不是来源许可/临床纳入/实库/生产验收"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0322-W12-SOURCE-AUDIT.md",
+      "integrity_sha256": "662c8ae57b0204f8a8c2226627e5253664842ce4be66eaac7767e96087598d8e",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "只读来源核查与合成内存反例；不是来源许可/临床纳入/实库/生产验收"
+    }
+  ],
+  "findings_open": 4,
+  "code_repaired": false,
+  "runtime_currentness_verified": false,
+  "full_W12": "PARTIAL",
+  "independent_review": "PENDING",
+  "formal_knowledge_publish": false,
+  "go_live": "GO_LIVE_WITHHELD"
+}

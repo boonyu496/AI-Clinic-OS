@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0326",
   "title": "W04现行目录原件与编码合同来源前置核查",
   "construction_phase": "GOVERNANCE",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -40,7 +40,8 @@
     "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
     ".gitattributes",
     "AI-ONDUTY.md",
-    "AI-HANDOFF.md"
+    "AI-HANDOFF.md",
+    ".agents/work-items/approvals/ACI-0326-owner-final-acceptance.json"
   ],
   "forbidden_actions": [
     "不改变0324/0325已接受业务、来源registry、Safety Engine、医师确认、租户与审计合同",
@@ -62,12 +63,16 @@
     "integrity_sha256": "23041632e18220e20969e3a093f0eaef8e253cb2c32b4c58ce05e1f4df3025b6"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0325-owner-acceptance-and-next-request.md",
-    "integrity_sha256": "920ec293674a2198d90b9ff02321a6edfc4fbb463a72dc6ed7f69619f9884f6a"
+    "uri": "repo://.agents/work-items/approvals/ACI-0326-owner-final-acceptance.json",
+    "integrity_sha256": "b7d453210f60337e92768d6cc03cf8a7fc0abea07e735272793ca6908e885f2a"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0326.json",
     "integrity_sha256": "18f31e568b9d56203e3b1d71abfad0eacd8c49f434c2b8aa1137f8b936745b9b"
   },
-  "integrity_sha256": "6835e6e9f3f2ffef61597b4fa7174df203a78358c178ef13cd17339bfa23c9a6"
+  "integrity_sha256": "35734135f18cde693f49ed50498fc389f743956a795a851f06354dddb84fb3df",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0326-VR-032601.json",
+    "integrity_sha256": "647cb796ad69c5d4f2deb7aa726a9fc1458b58d7aeb978504a2a17ce49964ae6"
+  }
 }

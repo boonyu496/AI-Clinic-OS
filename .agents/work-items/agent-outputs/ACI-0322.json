@@ -1,0 +1,134 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0322",
+  "correlation_id": "0322a001-2026-4316-a316-000000000002",
+  "causation_id": "0322a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0326-owner-acceptance-and-next-request.md",
+        "integrity_sha256": "85d3d1ad79d7aa73bae99f76974f42dc748f9da9652684e3a04b047a5492737f",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "所有者明确继续执行；按既定外部等待路线领取W12只读核查，非导入/发布授权"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-15T16:00:00Z",
+      "scope_hash": "842da42af3f7e324bece8c9cc3fe326aafe49c936f12e5242486457c6a9a01a9"
+    }
+  },
+  "message_id": "0322a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0322-implementation-tests.json",
+      "integrity_sha256": "050e0994bd30cbf278577e43d53cced3fb885bb0184a63aaf053ef2589b5a82b",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "只读来源核查与合成内存反例；不是来源许可/临床纳入/实库/生产验收"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0322-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0322-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "W12来源前置核查已执行：许可包/产品映射为空且入口拒绝；实际TS/Fastify内存回路复现4项来源缺陷，既有83项PASS并不消除红反例。交付准确后继返修路径/矩阵；未修改业务、未真实导入/发布，待独立复核，完整W12 PARTIAL。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0322-implementation-tests.json",
+      "integrity_sha256": "050e0994bd30cbf278577e43d53cced3fb885bb0184a63aaf053ef2589b5a82b",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "只读来源核查与合成内存反例；不是来源许可/临床纳入/实库/生产验收"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0322-W12-SOURCE-AUDIT.md",
+      "integrity_sha256": "662c8ae57b0204f8a8c2226627e5253664842ce4be66eaac7767e96087598d8e",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "只读来源核查与合成内存反例；不是来源许可/临床纳入/实库/生产验收"
+    }
+  ],
+  "contracts_produced": [
+    "W12ProvenanceAuditAndBoundedRepairScope@ACI-0322"
+  ],
+  "risk_and_fallback": "保留4项未修复来源反例和无许可/原件/产品映射门禁；不将本轮核查当软件返修/内容许可/临床审核，先登记新后继。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "以完整source_base、W01/W03 AP/tag、逐文件raw hash冻结本地核查边界，保护共享工作树",
+      "核来源原件/版权许可/version/hash、产品映射和显式审核；空许可/冲突/不明来源列为阻断",
+      "区分synth/official identity/licensed instruction，提供最小可复现回路与稳定失败码，不拿旧runtime快照推定现状",
+      "交付最小软件后继路径/合同/负例矩阵和来源补齐清单；不越过生产写入、版权或临床审核门禁"
+    ],
+    "blocked_by": [
+      "Independent exact audit candidate review",
+      "4 provenance findings unrepaired; license/original/product/adoption/runtime evidence missing"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0322-implementation-tests.json",
+      "integrity_sha256": "050e0994bd30cbf278577e43d53cced3fb885bb0184a63aaf053ef2589b5a82b",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "只读来源核查与合成内存反例；不是来源许可/临床纳入/实库/生产验收"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0322-W12-SOURCE-AUDIT.md",
+      "integrity_sha256": "662c8ae57b0204f8a8c2226627e5253664842ce4be66eaac7767e96087598d8e",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "只读来源核查与合成内存反例；不是来源许可/临床纳入/实库/生产验收"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0326-owner-acceptance-and-next-request.md",
+      "integrity_sha256": "85d3d1ad79d7aa73bae99f76974f42dc748f9da9652684e3a04b047a5492737f",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "所有者明确继续执行；按既定外部等待路线领取W12只读核查，非导入/发布授权"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "d380021bd24ba55810c442b63438694b1ca38defd68400202f1215d569c6d5d7"
+}

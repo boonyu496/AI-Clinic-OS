@@ -1,0 +1,13 @@
+{
+  "work_item_id": "ACI-0326",
+  "result": "PASS",
+  "candidate_sha": "6379e5078a6d58f53d90e4a5c0a8f9e4e52dc935",
+  "path_count": 31,
+  "vr_self_hash": true,
+  "vr_raw_references": true,
+  "source_blob_pin": true,
+  "tag": "freeze/aci-0326-w04-source-preflight-20261008",
+  "claim": "OWNER_ACCEPTED_SOURCE_PREFLIGHT_ONLY",
+  "full_W04": "PARTIAL",
+  "release": "PENDING"
+}

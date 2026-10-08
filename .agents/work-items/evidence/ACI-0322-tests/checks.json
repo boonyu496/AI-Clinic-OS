@@ -1,0 +1,61 @@
+{
+  "work_item_id": "ACI-0322",
+  "classification": "NO_PATIENT_DATA",
+  "mode": "GOVERNANCE_FOR_READONLY_AUDIT_NOT_W12_FEATURE_ACCEPTANCE",
+  "checks": [
+    {
+      "check": "ACI-0322.json schema/self-hash",
+      "exit_code": 0
+    },
+    {
+      "check": "task-requests/ACI-0322.json schema/self-hash",
+      "exit_code": 0
+    },
+    {
+      "check": "agent-outputs/ACI-0322.json schema/self-hash",
+      "exit_code": 0
+    },
+    {
+      "check": "ACI-0326.json schema/self-hash",
+      "exit_code": 0
+    },
+    {
+      "check": "task-requests/ACI-0326.json schema/self-hash",
+      "exit_code": 0
+    },
+    {
+      "check": "agent-outputs/ACI-0326.json schema/self-hash",
+      "exit_code": 0
+    },
+    {
+      "check": "check-governance.mjs",
+      "exit_code": 0,
+      "stdout": "AGENT_GOVERNANCE_CONSTRUCTION=PASS\nagents=13\nschemas=5\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DEFERRED",
+      "stderr": ""
+    },
+    {
+      "check": "check-work-items.mjs",
+      "exit_code": 0,
+      "stdout": "CONSTRUCTION_WORK_ITEMS=PASS\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DISABLED",
+      "stderr": ""
+    },
+    {
+      "check": "check-handoffs.mjs",
+      "exit_code": 0,
+      "stdout": "HANDOFF_CONTINUITY=PASS\ntasks=195",
+      "stderr": ""
+    },
+    {
+      "check": "check-request-fulfillment.mjs",
+      "exit_code": 0,
+      "stdout": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=NOT_CHECKED_LOCAL_ONLY",
+      "stderr": ""
+    },
+    {
+      "check": "check-sensitive-logs.mjs",
+      "exit_code": 0,
+      "stdout": "SENSITIVE_LOG_SCAN=PASS",
+      "stderr": ""
+    }
+  ]
+}

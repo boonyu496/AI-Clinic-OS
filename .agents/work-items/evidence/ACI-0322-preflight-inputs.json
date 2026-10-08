@@ -1,0 +1,76 @@
+{
+  "work_item_id": "ACI-0322",
+  "source_base_sha": "b2a90a3e64a1cab1a5c313eb83538f67843163c5",
+  "scope": "PREPARATION_STATIC_INPUTS_NOT_IMPLEMENTATION_OR_RUNTIME_VERIFICATION",
+  "dependencies": [
+    {
+      "work_item_id": "ACI-0315",
+      "candidate_sha": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+      "freeze_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0315-accepted-freeze.json",
+        "integrity_sha256": "f911365537b997768ca7bb4991b1c3b46a76d8b3bd966d67e730c9180d27ea39"
+      },
+      "owner_acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0315-owner-final-acceptance.json",
+        "integrity_sha256": "210e404df6ef021f7ca9cc7c21d938e7539f04ed9a247a4de64c69deda095124"
+      },
+      "source_included": true
+    },
+    {
+      "work_item_id": "ACI-0317",
+      "candidate_sha": "94db7a0986b83654c1fba0fb53736980ad18a292",
+      "freeze_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0317-accepted-freeze.json",
+        "integrity_sha256": "6087473688941d1e1fb5717a428cf7a5ee2112d7e8fd8c9c8d2cb17ebbefd9bd"
+      },
+      "owner_acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0317-owner-final-acceptance.json",
+        "integrity_sha256": "bb748cae7881402ba0bfdfedf303e9be6b9d1301a1b09ef748afb97a9e362a3d"
+      },
+      "source_included": true
+    }
+  ],
+  "source_manifest": [
+    {
+      "path": "tools/knowledge-ingestion/README.md",
+      "raw_sha256": "b2484e14b4e7629aada7935c29504f93d6e16175d17730c70c43bbfb7c1d140b",
+      "git_blob": "fc3ba92b284a464ffe9375f960644bd1d7f5a116"
+    },
+    {
+      "path": "tools/knowledge-ingestion/sources.json",
+      "raw_sha256": "04e69738ad5f926b3ddad53c9f689a8718a3bf44057c8b97d723b4a3dee25482",
+      "git_blob": "5f723d221fdfd45f09728d21d410bc3dc249b337"
+    },
+    {
+      "path": "tools/knowledge-ingestion/fixtures/wp21-licensed-import-allowlist.json",
+      "raw_sha256": "155f8ec6854e1e5103ce5d49d1956da9eecd18911ef11354797d250203f7cd7a",
+      "git_blob": "0a54c7745b7c2ba8750503e74a47b2314b7c244f"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-western-ingestion.ts",
+      "raw_sha256": "1d3faf076fbb8c3e1b7b190ed9bd714587e655c605f836e0d0e5d27380450e86",
+      "git_blob": "6b9b9ae8aa627c9b1a72852ae8bf6fdf30842231"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-review.ts",
+      "raw_sha256": "9848e1eae16a577bf6541899bc549295ebb25f6b9b02199b43a64c3daf87d645",
+      "git_blob": "0dc2508c6505258bfdce908498cfb39dfbe4cf4d"
+    },
+    {
+      "path": "services/integration/src/domain/knowledge-review-entry.ts",
+      "raw_sha256": "8043cc253aff0f31cc4d7f5d40fb4f24bfff2355b36f6e73571f4def502f452f",
+      "git_blob": "e1b174e0a7d58f5b961097013d8d13cce9fda206"
+    }
+  ],
+  "facts": {
+    "licensed_allowlist_licensePack": null,
+    "licensed_allowlist_productLinks": 0
+  },
+  "not_run": [
+    "Runtime provenance",
+    "Licensed content collection/import",
+    "Clinical knowledge review/publication",
+    "W12 software repair/new candidate"
+  ],
+  "integrity_sha256": "880d79181022bc724fb83427d716fbe187aa500133897d3d26530e5246b15c29"
+}
