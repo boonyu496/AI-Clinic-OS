@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0321-scribe-stop-upload/Clinic Management System/services/integration
+
+
+ Test Files  16 passed (16)
+      Tests  143 passed (143)
+   Start at  15:13:56
+   Duration  4.66s (transform 2.35s, setup 0ms, import 4.28s, tests 1.44s, environment 1ms)
+

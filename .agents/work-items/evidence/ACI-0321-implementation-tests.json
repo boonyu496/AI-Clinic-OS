@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0.0",
+  "requirement_id": "REQ-W11",
+  "work_item_id": "ACI-0321",
+  "result": "PASS",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "recorded_at": "2026-10-08T07:17:13.558Z",
+  "evidence_grade": "CONTROLLED_COMPONENT_AND_LOCAL_BACKEND_REGRESSION_NOT_PHYSICAL_PHONE_PROVIDER_POSTGRES_OR_LIVE_E2E",
+  "source_base": "34b0aab3d2f4b72eb882ac1d7ddebc3e904a1e13",
+  "review_base": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+  "commands": [
+    {
+      "command": "Prior Codex: vitest run src/ClinicalScribeCapturePage.test.tsx -t W11 --maxWorkers=2 on original source",
+      "result": "EXPECTED_FAIL",
+      "failed": 4,
+      "note": "Three STOP stalls and empty-output feedback; prior-session log retained."
+    },
+    {
+      "command": "vitest run src/ClinicalScribeCapturePage.test.tsx -t \"physical stop event\" --maxWorkers=2 on initial fix",
+      "result": "EXPECTED_FAIL",
+      "failed": 1,
+      "note": "Superseded PAUSE returned before conversion finished."
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run src/ClinicalScribeCapturePage.test.tsx src/RemoteClinicalScribeCard.test.tsx src/clinical-scribe/browser-pcm-wav.test.ts --maxWorkers=2",
+      "result": "PASS",
+      "files": 3,
+      "passed": 30,
+      "skipped": 0
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run src/api/clinic-api.test.ts --maxWorkers=2",
+      "result": "PASS",
+      "files": 1,
+      "passed": 16,
+      "skipped": 0
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run clinical-scribe src/testing/accepted-integration-inclusion.test.ts src/domain/clinical-safety-regression.suite.test.ts --exclude **/clinical-scribe-capture-binding.postgres.test.ts --maxWorkers=2",
+      "result": "PASS",
+      "files": 16,
+      "passed": 143,
+      "skipped": 0,
+      "note": "PG suite not selected; prior 0320 database evidence retained, no PG rerun claimed."
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web build (includes tsc --noEmit)",
+      "result": "PASS",
+      "note": "Local validation build, existing bundle size warning; not a release artifact."
+    },
+    {
+      "command": "corepack pnpm exec eslint apps/doctor-web/src/ClinicalScribeCapturePage.tsx apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
+      "result": "PASS"
+    },
+    {
+      "command": "Prettier affected sources/new metadata/docs, strict Draft202012 Schema3, governance/work-items/handoffs/sensitive-logs/request-fulfillment and git diff --check",
+      "result": "PASS",
+      "note": "First request gate detected historical W01 artifact drift; preserved original bytes in a new custody wrapper without changing old evidence."
+    }
+  ],
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0321-tests/original-stop-red.txt",
+      "integrity_sha256": "55e419a82ae0237d602f8b4d7949239e40d8b7ebdf548a9ea288ab55cbf99d80"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0321-tests/prior-initial-green.txt",
+      "integrity_sha256": "fbfa05d023e88fa8901ded486b780424f8dea1e140b9ee5756dccd9ef86501e5"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0321-tests/superseded-pause-race-red.txt",
+      "integrity_sha256": "7578b8ea71a4cdbc50d4fe90f32fc64be2b3fc89f822c595c0342251d29ac493"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0321-tests/frontend-30.txt",
+      "integrity_sha256": "6e60661f30e447dd8fab0f914ca4784fbce3a1a387a8659d269408e7252b8174"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0321-tests/client-contract-16.txt",
+      "integrity_sha256": "00b7d6874ba09e19f1ea93626f90826f1b2386638fd8a0d09d5fd36624260ac4"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0321-tests/backend-143.txt",
+      "integrity_sha256": "fd4ce216ec25bfdca52cba26f8a60dad0dccd5c55c786696a880901b06215a5f"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0321-tests/build.txt",
+      "integrity_sha256": "20d6dc7f9444c5294bc097d0ca0092922f2b6bc1e89495caf3ac252e85e7c147"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0321-tests/lint.txt",
+      "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/ClinicalScribeCapturePage.tsx",
+      "integrity_sha256": "d7d1410ba335cc3efbabdce873eeab25301f2bf56b34df99200a5609b0635a03"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
+      "integrity_sha256": "2f21a94603d4a3f0f6840dea77b811e8cf088c8a89e347f9243509586ea3960f"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0321-source-custody.json",
+      "integrity_sha256": "80130f09378f3017baa775d23dccb7e8865902a28db2bec24578a5225ec632d6"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0321-SCRIBE-STOP-UPLOAD-REPAIR.md",
+      "integrity_sha256": "040f4070f2f96d276da63b20c98896186585ea53022c4ace51194233a76596ec"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0321-W01-custody.json",
+      "integrity_sha256": "add7f16e498b0a867ab526df002e040b9a28925ea3811be0c01567cab4268737"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0321-tests/format.txt",
+      "integrity_sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    }
+  ],
+  "not_run": [
+    "New exact candidate independent validation and owner acceptance",
+    "Actual phone/PC microphone, weak network/background, ASR/draft and deletion",
+    "Current PostgreSQL revalidation (no database changes); cumulative reviewer must rerun PG10",
+    "Real OIDC/Medplum and runtime/artifact reconciliation; release/push/merge/deployment",
+    "Full repository verify: bounded affected suites and local checks only"
+  ],
+  "data_ownership": "Medplum clinical truth; Integration scoped audio working layer; existing typed client; no new API/migration/dependency/clinical or ERP action.",
+  "integrity_sha256": "b47e882b96da57e5a28642afac2c8be62522bf6b8bc36d84220b267f7f0f51ac"
+}

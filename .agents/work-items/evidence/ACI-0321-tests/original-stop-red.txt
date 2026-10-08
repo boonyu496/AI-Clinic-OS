@@ -1,0 +1,1220 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0321-scribe-stop-upload/Clinic Management System/apps/doctor-web
+
+ ❯ src/ClinicalScribeCapturePage.test.tsx (19 tests | 4 failed | 15 skipped) 12812ms
+   × W11 STOP acknowledges actual stop while conversion is pending, never finalizes early 2281ms
+   × W11 STOP acknowledgement does not wait for the tail upload response 2230ms
+   × W11 STOP overtakes a PAUSE waiting for conversion without losing the prior tail 3267ms
+   × W11 empty recorder output remains visible and never requests AI finalization 5033ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/ClinicalScribeCapturePage.test.tsx > W11 STOP acknowledges actual stop while conversion is pending, never finalizes early
+AssertionError: expected false to be true // Object.is equality
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <main
+        class="h5-scribe-page"
+      >
+        <header
+          class="h5-scribe-header"
+        >
+          <div
+            class="h5-header-brand"
+          >
+            <div
+              class="h5-brand-logo"
+            >
+              AI
+            </div>
+            <div
+              class="h5-brand-titles"
+            >
+              <h1
+                class="h5-brand-title"
+              >
+                手机采音端
+              </h1>
+              <span
+                class="h5-brand-sub"
+              >
+                Clinic OS · 无线高灵敏度医患对谈麦克风
+              </span>
+            </div>
+          </div>
+        </header>
+        <div
+          class="h5-toast-sync"
+          role="status"
+        >
+          <span>
+            🔄
+          </span>
+          <strong>
+            已自动切换对接：张*
+          </strong>
+        </div>
+        <section
+          aria-label="当前对接患者信息"
+          class="h5-patient-card"
+        >
+          <div
+            class="h5-patient-avatar"
+          >
+            张
+          </div>
+          <div
+            class="h5-patient-info"
+          >
+            <div
+              class="h5-patient-name-row"
+            >
+              <span
+                class="h5-patient-name"
+              >
+                张*
+              </span>
+              <span
+                class="h5-patient-sync-badge"
+              >
+                <span
+                  class="h5-status-dot h5-pulse"
+                />
+                已对接
+              </span>
+            </div>
+            <div
+              class="h5-patient-meta"
+            >
+              电脑端切换患者时，本页将秒级自动漫游同步
+            </div>
+          </div>
+        </section>
+        <section
+          class="h5-visualizer-card"
+        >
+          <div
+            class="h5-status-pill h5-status-pill--uploading"
+          >
+            <span
+              class="h5-status-dot"
+            />
+            <span>
+              上传中
+            </span>
+          </div>
+          <div
+            aria-label="活动录音时长 00 分 00 秒"
+            class="h5-timer-display"
+          >
+            00
+            :
+            00
+          </div>
+          <div
+            aria-hidden="true"
+            class="h5-audio-visualizer"
+          >
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+          </div>
+          <div
+            class="h5-guidance-box"
+          >
+            <strong>
+              正在提交最后一个短分片，请不要关闭页面。
+            </strong>
+            <span>
+              开始采音、暂停、继续和生成病历草稿均由电脑工作台控制。
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 10px; width: 100%;"
+          />
+        </section>
+        <footer
+          class="h5-info-footer"
+        >
+          <div
+            class="h5-pills-row"
+          >
+            <span
+              class="h5-pill-stat h5-pill-stat--green"
+            >
+              💡 
+              屏幕常亮已请求
+            </span>
+            <span
+              class="h5-pill-stat"
+            >
+              🔒 加密已上传: 
+              0
+               分片
+            </span>
+            <span
+              class="h5-pill-stat h5-pill-stat--green"
+            >
+              ⚡ 
+              设备连接已确认
+            </span>
+          </div>
+          <p
+            class="h5-safety-notice"
+          >
+            音频仅在工作层短期分片缓存 · 按批准的保留策略到期删除 · 绝不自动生成处方或正式医疗签署
+          </p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ waitFor.timeout src/ClinicalScribeCapturePage.test.tsx:735:57
+    733|     try {
+    734|       expect(api.uploadClinicalScribeAudioChunk).not.toHaveBeenCalled(…
+    735|       await waitFor(() => expect(stopWasAcknowledged()).toBe(true), {
+       |                                                         ^
+    736|         timeout: 1200,
+    737|       });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/ClinicalScribeCapturePage.test.tsx > W11 STOP acknowledgement does not wait for the tail upload response
+AssertionError: expected false to be true // Object.is equality
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <main
+        class="h5-scribe-page"
+      >
+        <header
+          class="h5-scribe-header"
+        >
+          <div
+            class="h5-header-brand"
+          >
+            <div
+              class="h5-brand-logo"
+            >
+              AI
+            </div>
+            <div
+              class="h5-brand-titles"
+            >
+              <h1
+                class="h5-brand-title"
+              >
+                手机采音端
+              </h1>
+              <span
+                class="h5-brand-sub"
+              >
+                Clinic OS · 无线高灵敏度医患对谈麦克风
+              </span>
+            </div>
+          </div>
+        </header>
+        <div
+          class="h5-toast-sync"
+          role="status"
+        >
+          <span>
+            🔄
+          </span>
+          <strong>
+            已自动切换对接：张*
+          </strong>
+        </div>
+        <section
+          aria-label="当前对接患者信息"
+          class="h5-patient-card"
+        >
+          <div
+            class="h5-patient-avatar"
+          >
+            张
+          </div>
+          <div
+            class="h5-patient-info"
+          >
+            <div
+              class="h5-patient-name-row"
+            >
+              <span
+                class="h5-patient-name"
+              >
+                张*
+              </span>
+              <span
+                class="h5-patient-sync-badge"
+              >
+                <span
+                  class="h5-status-dot h5-pulse"
+                />
+                已对接
+              </span>
+            </div>
+            <div
+              class="h5-patient-meta"
+            >
+              电脑端切换患者时，本页将秒级自动漫游同步
+            </div>
+          </div>
+        </section>
+        <section
+          class="h5-visualizer-card"
+        >
+          <div
+            class="h5-status-pill h5-status-pill--uploading"
+          >
+            <span
+              class="h5-status-dot"
+            />
+            <span>
+              上传中
+            </span>
+          </div>
+          <div
+            aria-label="活动录音时长 00 分 00 秒"
+            class="h5-timer-display"
+          >
+            00
+            :
+            00
+          </div>
+          <div
+            aria-hidden="true"
+            class="h5-audio-visualizer"
+          >
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+          </div>
+          <div
+            class="h5-guidance-box"
+          >
+            <strong>
+              正在提交最后一个短分片，请不要关闭页面。
+            </strong>
+            <span>
+              开始采音、暂停、继续和生成病历草稿均由电脑工作台控制。
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 10px; width: 100%;"
+          />
+        </section>
+        <footer
+          class="h5-info-footer"
+        >
+          <div
+            class="h5-pills-row"
+          >
+            <span
+              class="h5-pill-stat h5-pill-stat--green"
+            >
+              💡 
+              屏幕常亮已请求
+            </span>
+            <span
+              class="h5-pill-stat"
+            >
+              🔒 加密已上传: 
+              0
+               分片
+            </span>
+            <span
+              class="h5-pill-stat h5-pill-stat--green"
+            >
+              ⚡ 
+              设备连接已确认
+            </span>
+          </div>
+          <p
+            class="h5-safety-notice"
+          >
+            音频仅在工作层短期分片缓存 · 按批准的保留策略到期删除 · 绝不自动生成处方或正式医疗签署
+          </p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ waitFor.timeout src/ClinicalScribeCapturePage.test.tsx:766:57
+    764|     });
+    765|     try {
+    766|       await waitFor(() => expect(stopWasAcknowledged()).toBe(true), {
+       |                                                         ^
+    767|         timeout: 1200,
+    768|       });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/ClinicalScribeCapturePage.test.tsx > W11 STOP overtakes a PAUSE waiting for conversion without losing the prior tail
+AssertionError: expected false to be true // Object.is equality
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <main
+        class="h5-scribe-page"
+      >
+        <header
+          class="h5-scribe-header"
+        >
+          <div
+            class="h5-header-brand"
+          >
+            <div
+              class="h5-brand-logo"
+            >
+              AI
+            </div>
+            <div
+              class="h5-brand-titles"
+            >
+              <h1
+                class="h5-brand-title"
+              >
+                手机采音端
+              </h1>
+              <span
+                class="h5-brand-sub"
+              >
+                Clinic OS · 无线高灵敏度医患对谈麦克风
+              </span>
+            </div>
+          </div>
+        </header>
+        <div
+          class="h5-toast-sync"
+          role="status"
+        >
+          <span>
+            🔄
+          </span>
+          <strong>
+            已自动切换对接：张*
+          </strong>
+        </div>
+        <section
+          aria-label="当前对接患者信息"
+          class="h5-patient-card"
+        >
+          <div
+            class="h5-patient-avatar"
+          >
+            张
+          </div>
+          <div
+            class="h5-patient-info"
+          >
+            <div
+              class="h5-patient-name-row"
+            >
+              <span
+                class="h5-patient-name"
+              >
+                张*
+              </span>
+              <span
+                class="h5-patient-sync-badge"
+              >
+                <span
+                  class="h5-status-dot h5-pulse"
+                />
+                已对接
+              </span>
+            </div>
+            <div
+              class="h5-patient-meta"
+            >
+              电脑端切换患者时，本页将秒级自动漫游同步
+            </div>
+          </div>
+        </section>
+        <section
+          class="h5-visualizer-card"
+        >
+          <div
+            class="h5-status-pill h5-status-pill--recording"
+          >
+            <span
+              class="h5-status-dot h5-pulse"
+            />
+            <span>
+              录音中
+            </span>
+          </div>
+          <div
+            aria-label="活动录音时长 00 分 00 秒"
+            class="h5-timer-display h5-timer-display--recording"
+          >
+            00
+            :
+            00
+          </div>
+          <div
+            aria-hidden="true"
+            class="h5-audio-visualizer"
+          >
+            <div
+              class="h5-wave-bar h5-wave-bar--recording"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar h5-wave-bar--recording"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar h5-wave-bar--recording"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar h5-wave-bar--recording"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar h5-wave-bar--recording"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar h5-wave-bar--recording"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar h5-wave-bar--recording"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar h5-wave-bar--recording"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar h5-wave-bar--recording"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar h5-wave-bar--recording"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar h5-wave-bar--recording"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar h5-wave-bar--recording"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar h5-wave-bar--recording"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar h5-wave-bar--recording"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar h5-wave-bar--recording"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar h5-wave-bar--recording"
+              style="height: 6px;"
+            />
+          </div>
+          <div
+            class="h5-guidance-box"
+          >
+            <strong>
+              正在采集问诊声音并按短分片安全上传。
+            </strong>
+            <span>
+              开始采音、暂停、继续和生成病历草稿均由电脑工作台控制。
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 10px; width: 100%;"
+          >
+            <button
+              class="h5-btn-action h5-btn-action--secondary"
+              type="button"
+            >
+              ⏸ 紧急静音暂停
+            </button>
+          </div>
+        </section>
+        <footer
+          class="h5-info-footer"
+        >
+          <div
+            class="h5-pills-row"
+          >
+            <span
+              class="h5-pill-stat h5-pill-stat--green"
+            >
+              💡 
+              屏幕常亮已请求
+            </span>
+            <span
+              class="h5-pill-stat"
+            >
+              🔒 加密已上传: 
+              0
+               分片
+            </span>
+            <span
+              class="h5-pill-stat h5-pill-stat--green"
+            >
+              ⚡ 
+              设备连接已确认
+            </span>
+          </div>
+          <p
+            class="h5-safety-notice"
+          >
+            音频仅在工作层短期分片缓存 · 按批准的保留策略到期删除 · 绝不自动生成处方或正式医疗签署
+          </p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ waitFor.timeout src/ClinicalScribeCapturePage.test.tsx:800:58
+    798|     sendStop(3);
+    799|     try {
+    800|       await waitFor(() => expect(stopWasAcknowledged(3)).toBe(true), {
+       |                                                          ^
+    801|         timeout: 2200,
+    802|       });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/ClinicalScribeCapturePage.test.tsx > W11 empty recorder output remains visible and never requests AI finalization
+TestingLibraryElementError: Unable to find an element with the text: /未产生可用音频|未上传任何音频/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="h5-scribe-page"
+    >
+      <header
+        class="h5-scribe-header"
+      >
+        <div
+          class="h5-header-brand"
+        >
+          <div
+            class="h5-brand-logo"
+          >
+            AI
+          </div>
+          <div
+            class="h5-brand-titles"
+          >
+            <h1
+              class="h5-brand-title"
+            >
+              手机采音端
+            </h1>
+            <span
+              class="h5-brand-sub"
+            >
+              Clinic OS · 无线高灵敏度医患对谈麦克风
+            </span>
+          </div>
+        </div>
+      </header>
+      <section
+        aria-label="当前对接患者信息"
+        class="h5-patient-card"
+      >
+        <div
+          class="h5-patient-avatar"
+        >
+          张
+        </div>
+        <div
+          class="h5-patient-info"
+        >
+          <div
+            class="h5-patient-name-row"
+          >
+            <span
+              class="h5-patient-name"
+            >
+              张*
+            </span>
+            <span
+              class="h5-patient-sync-badge"
+            >
+              <span
+                class="h5-status-dot h5-pulse"
+              />
+              已对接
+            </span>
+          </div>
+          <div
+            class="h5-patient-meta"
+          >
+            电脑端切换患者时，本页将秒级自动漫游同步
+          </div>
+        </div>
+      </section>
+      <section
+        class="h5-visualizer-card"
+      >
+        <div
+          class="h5-status-pill h5-status-pill--ready"
+        >
+          <span
+            class="h5-status-dot"
+          />
+          <span>
+            待命
+          </span>
+        </div>
+        <div
+          aria-label="活动录音时长 00 分 00 秒"
+          class="h5-timer-display"
+        >
+          00
+          :
+          00
+        </div>
+        <div
+          aria-hidden="true"
+          class="h5-audio-visualizer"
+        >
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+        </div>
+        <div
+          class="h5-guidance-box"
+        >
+          <strong>
+            采音设备在线。请保持本页在前台并接通电源。
+          </strong>
+          <span>
+            开始采音、暂停、继续和生成病历草稿均由电脑工作台控制。
+          </span>
+        </div>
+        <div
+          class="h5-guidance-box"
+          role="alert"
+          style="border-color: rgba(239, 68, 68, 0.4); color: rgb(252, 165, 165); margin-bottom: 16px;"
+        >
+          <strong>
+            提示信息
+          </strong>
+          <span>
+            本次录音已处理完成，可在电脑端查看 AI 结构化提炼提要。
+          </span>
+        </div>
+        <div
+          style="display: flex; gap: 10px; width: 100%;"
+        />
+      </section>
+      <footer
+        class="h5-info-footer"
+      >
+        <div
+          class="h5-pills-row"
+        >
+          <span
+            class="h5-pill-stat h5-pill-stat--green"
+          >
+            💡 
+            屏幕常亮已请求
+          </span>
+          <span
+            class="h5-pill-stat"
+          >
+            🔒 加密已上传: 
+            0
+             分片
+          </span>
+          <span
+            class="h5-pill-stat h5-pill-stat--green"
+          >
+            ⚡ 
+            设备连接已确认
+          </span>
+        </div>
+        <p
+          class="h5-safety-notice"
+        >
+          音频仅在工作层短期分片缓存 · 按批准的保留策略到期删除 · 绝不自动生成处方或正式医疗签署
+        </p>
+      </footer>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <main
+        class="h5-scribe-page"
+      >
+        <header
+          class="h5-scribe-header"
+        >
+          <div
+            class="h5-header-brand"
+          >
+            <div
+              class="h5-brand-logo"
+            >
+              AI
+            </div>
+            <div
+              class="h5-brand-titles"
+            >
+              <h1
+                class="h5-brand-title"
+              >
+                手机采音端
+              </h1>
+              <span
+                class="h5-brand-sub"
+              >
+                Clinic OS · 无线高灵敏度医患对谈麦克风
+              </span>
+            </div>
+          </div>
+        </header>
+        <section
+          aria-label="当前对接患者信息"
+          class="h5-patient-card"
+        >
+          <div
+            class="h5-patient-avatar"
+          >
+            张
+          </div>
+          <div
+            class="h5-patient-info"
+          >
+            <div
+              class="h5-patient-name-row"
+            >
+              <span
+                class="h5-patient-name"
+              >
+                张*
+              </span>
+              <span
+                class="h5-patient-sync-badge"
+              >
+                <span
+                  class="h5-status-dot h5-pulse"
+                />
+                已对接
+              </span>
+            </div>
+            <div
+              class="h5-patient-meta"
+            >
+              电脑端切换患者时，本页将秒级自动漫游同步
+            </div>
+          </div>
+        </section>
+        <section
+          class="h5-visualizer-card"
+        >
+          <div
+            class="h5-status-pill h5-status-pill--ready"
+          >
+            <span
+              class="h5-status-dot"
+            />
+            <span>
+              待命
+            </span>
+          </div>
+          <div
+            aria-label="活动录音时长 00 分 00 秒"
+            class="h5-timer-display"
+          >
+            00
+            :
+            00
+          </div>
+          <div
+            aria-hidden="true"
+            class="h5-audio-visualizer"
+          >
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+          </div>
+          <div
+            class="h5-guidance-box"
+          >
+            <strong>
+              采音设备在线。请保持本页在前台并接通电源。
+            </strong>
+            <span>
+              开始采音、暂停、继续和生成病历草稿均由电脑工作台控制。
+            </span>
+          </div>
+          <div
+            class="h5-guidance-box"
+            role="alert"
+            style="border-color: rgba(239, 68, 68, 0.4); color: rgb(252, 165, 165); margin-bottom: 16px;"
+          >
+            <strong>
+              提示信息
+            </strong>
+            <span>
+              本次录音已处理完成，可在电脑端查看 AI 结构化提炼提要。
+            </span>
+          </div>
+          <div
+            style="display: flex; gap: 10px; width: 100%;"
+          />
+        </section>
+        <footer
+          class="h5-info-footer"
+        >
+          <div
+            class="h5-pills-row"
+          >
+            <span
+              class="h5-pill-stat h5-pill-stat--green"
+            >
+              💡 
+              屏幕常亮已请求
+            </span>
+            <span
+              class="h5-pill-stat"
+            >
+              🔒 加密已上传: 
+              0
+               分片
+            </span>
+            <span
+              class="h5-pill-stat h5-pill-stat--green"
+            >
+              ⚡ 
+              设备连接已确认
+            </span>
+          </div>
+          <p
+            class="h5-safety-notice"
+          >
+            音频仅在工作层短期分片缓存 · 按批准的保留策略到期删除 · 绝不自动生成处方或正式医疗签署
+          </p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ Proxy.waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ src/ClinicalScribeCapturePage.test.tsx:827:11
+    825|     await startBoundCapture();
+    826|     sendStop();
+    827|     await waitFor(
+       |           ^
+    828|       () =>
+    829|         expect(screen.getByText(/未产生可用音频|未上传任何音频/)).toBeTruthy(),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 15 skipped (19)
+   Start at  14:56:50
+   Duration  15.46s (transform 97ms, setup 442ms, import 136ms, tests 12.81s, environment 1.83s)
+
+undefined
+C:\Users\陈雨\.codex\worktrees\aci0321-scribe-stop-upload\Clinic Management System\apps\doctor-web:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/ClinicalScribeCapturePage.test.tsx -t W11 "--maxWorkers=2"

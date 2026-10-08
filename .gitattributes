@@ -15,3 +15,9 @@
 # ACI-0320: preserve newly registered frozen review and raw test evidence bytes
 .agents/work-items/validation-reports/ACI-0319-VR-031901.json -whitespace -text
 .agents/work-items/evidence/ACI-0320-tests/*.txt -whitespace -text
+
+# ACI-0321 raw test evidence custody only
+.agents/work-items/evidence/ACI-0321-tests/*.txt -whitespace -text
+
+# Historical accepted W01 phone source; exact raw bytes, not current runtime
+.agents/work-items/evidence/ACI-0321-W01-custody/** -whitespace -text

@@ -31,6 +31,7 @@ class FakeMediaRecorder extends EventTarget {
   static deferredStops: (() => void)[] = [];
   static deferStop = false;
   static starts = 0;
+  static dataSize = 100;
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   static isTypeSupported(_: string) {
     return false;
@@ -54,7 +55,9 @@ class FakeMediaRecorder extends EventTarget {
       // 先发 dataavailable，再发 stop（顺序与真实 MediaRecorder 一致）
       this.dispatchEvent(
         new MessageEvent("dataavailable", {
-          data: new Blob([new Uint8Array(100)], { type: "audio/webm" }),
+          data: new Blob([new Uint8Array(FakeMediaRecorder.dataSize)], {
+            type: "audio/webm",
+          }),
         }),
       );
       this.dispatchEvent(new Event("stop"));
@@ -189,6 +192,7 @@ const HB_TIMEOUT = 5_000;
  * Setup / Teardown
  * ------------------------------------------------------------------ */
 beforeEach(() => {
+  FakeMediaRecorder.dataSize = 100;
   // 确保每个测试有独立的 device-id
   localStorage.clear();
   FakeMediaRecorder.deferStop = false;
@@ -689,5 +693,286 @@ it(
     });
     expect(FakeMediaRecorder.starts).toBe(1);
     expect(screen.getByText("录音中")).toBeTruthy();
+  },
+);
+
+function sendStop(version = 2) {
+  api.heartbeatClinicalScribeCaptureDevice.mockResolvedValue({
+    device: boundDevice(),
+    run: captureRun({ ...START_CMD, version, action: "STOP" }),
+  });
+}
+function stopWasAcknowledged(version = 2) {
+  return api.heartbeatClinicalScribeCaptureDevice.mock.calls.some(
+    ([input]) =>
+      input.acknowledgement?.state === "UPLOADING" &&
+      input.acknowledgement?.commandVersion === version &&
+      input.acknowledgement?.sessionId === "session-001" &&
+      input.acknowledgement?.encounterId === "encounter-001",
+  );
+}
+
+it(
+  "W11 STOP acknowledges actual stop while conversion is pending, never finalizes early",
+  { timeout: 10000 },
+  async () => {
+    let release!: (
+      value: Awaited<ReturnType<typeof convertBrowserAudioToWav>>,
+    ) => void;
+    vi.mocked(convertBrowserAudioToWav).mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          release = resolve;
+        }),
+    );
+    await startBoundCapture();
+    sendStop();
+    await waitFor(() => expect(release).toBeTypeOf("function"), {
+      timeout: HB_TIMEOUT,
+    });
+    try {
+      expect(api.uploadClinicalScribeAudioChunk).not.toHaveBeenCalled();
+      await waitFor(() => expect(stopWasAcknowledged()).toBe(true), {
+        timeout: 1200,
+      });
+      expect(api.finalizeClinicalScribeCapture).not.toHaveBeenCalled();
+    } finally {
+      release({ blob: new Blob([new Uint8Array(200)]), durationMs: 500 });
+    }
+    await waitFor(
+      () => expect(api.finalizeClinicalScribeCapture).toHaveBeenCalledTimes(1),
+      { timeout: HB_TIMEOUT },
+    );
+  },
+);
+
+it(
+  "W11 STOP acknowledgement does not wait for the tail upload response",
+  { timeout: 10000 },
+  async () => {
+    let release!: () => void;
+    api.uploadClinicalScribeAudioChunk.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          release = () => resolve({ replayed: false });
+        }),
+    );
+    await startBoundCapture();
+    sendStop();
+    await waitFor(() => expect(release).toBeTypeOf("function"), {
+      timeout: HB_TIMEOUT,
+    });
+    try {
+      await waitFor(() => expect(stopWasAcknowledged()).toBe(true), {
+        timeout: 1200,
+      });
+      expect(api.finalizeClinicalScribeCapture).not.toHaveBeenCalled();
+    } finally {
+      release();
+    }
+    await waitFor(
+      () => expect(api.finalizeClinicalScribeCapture).toHaveBeenCalledTimes(1),
+      { timeout: HB_TIMEOUT },
+    );
+  },
+);
+
+it(
+  "W11 STOP overtakes a PAUSE waiting for conversion without losing the prior tail",
+  { timeout: 10000 },
+  async () => {
+    let release!: (
+      value: Awaited<ReturnType<typeof convertBrowserAudioToWav>>,
+    ) => void;
+    vi.mocked(convertBrowserAudioToWav).mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          release = resolve;
+        }),
+    );
+    await startBoundCapture();
+    pauseOld();
+    await waitFor(() => expect(release).toBeTypeOf("function"), {
+      timeout: HB_TIMEOUT,
+    });
+    sendStop(3);
+    try {
+      await waitFor(() => expect(stopWasAcknowledged(3)).toBe(true), {
+        timeout: 2200,
+      });
+      expect(api.finalizeClinicalScribeCapture).not.toHaveBeenCalled();
+    } finally {
+      release({ blob: new Blob([new Uint8Array(200)]), durationMs: 500 });
+    }
+    await waitFor(
+      () => expect(api.finalizeClinicalScribeCapture).toHaveBeenCalledTimes(1),
+      { timeout: HB_TIMEOUT },
+    );
+    expect(api.uploadClinicalScribeAudioChunk).toHaveBeenCalledTimes(1);
+    expect(
+      api.heartbeatClinicalScribeCaptureDevice.mock.calls
+        .filter(([input]) => input.acknowledgement?.state === "PAUSED")
+        .every(([input]) => input.acknowledgement.commandVersion === 2),
+    ).toBe(true);
+  },
+);
+
+it(
+  "W11 empty recorder output remains visible and never requests AI finalization",
+  { timeout: 10000 },
+  async () => {
+    FakeMediaRecorder.dataSize = 0;
+    await startBoundCapture();
+    sendStop();
+    await waitFor(
+      () =>
+        expect(screen.getByText(/未产生可用音频|未上传任何音频/)).toBeTruthy(),
+      { timeout: HB_TIMEOUT },
+    );
+    expect(api.uploadClinicalScribeAudioChunk).not.toHaveBeenCalled();
+    expect(api.finalizeClinicalScribeCapture).not.toHaveBeenCalled();
+  },
+);
+
+it(
+  "W11 STOP waits for the physical stop event and drains a superseded PAUSE tail",
+  { timeout: 12000 },
+  async () => {
+    let release!: (
+      value: Awaited<ReturnType<typeof convertBrowserAudioToWav>>,
+    ) => void;
+    vi.mocked(convertBrowserAudioToWav).mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          release = resolve;
+        }),
+    );
+    await startBoundCapture();
+    FakeMediaRecorder.deferStop = true;
+    pauseOld();
+    await waitFor(
+      () => expect(FakeMediaRecorder.deferredStops).toHaveLength(1),
+      { timeout: HB_TIMEOUT },
+    );
+    sendStop(3);
+    await waitFor(() => expect(screen.getByText("上传中")).toBeTruthy(), {
+      timeout: HB_TIMEOUT,
+    });
+    expect(stopWasAcknowledged(3)).toBe(false);
+    expect(api.finalizeClinicalScribeCapture).not.toHaveBeenCalled();
+    FakeMediaRecorder.deferredStops.splice(0).forEach((emit) => emit());
+    await waitFor(() => expect(release).toBeTypeOf("function"), {
+      timeout: HB_TIMEOUT,
+    });
+    try {
+      await waitFor(() => expect(stopWasAcknowledged(3)).toBe(true), {
+        timeout: HB_TIMEOUT,
+      });
+      expect(screen.getByText("上传中")).toBeTruthy();
+      expect(api.finalizeClinicalScribeCapture).not.toHaveBeenCalled();
+    } finally {
+      release({ blob: new Blob([new Uint8Array(200)]), durationMs: 500 });
+    }
+    await waitFor(
+      () => expect(api.finalizeClinicalScribeCapture).toHaveBeenCalledTimes(1),
+      { timeout: HB_TIMEOUT },
+    );
+    expect(api.uploadClinicalScribeAudioChunk).toHaveBeenCalledTimes(1);
+    expect(
+      api.heartbeatClinicalScribeCaptureDevice.mock.calls.some(
+        ([input]) => input.acknowledgement?.state === "FAILED",
+      ),
+    ).toBe(false);
+  },
+);
+
+it.each(["conversion", "upload"] as const)(
+  "W11 %s failure after physical STOP is visible and cannot finalize",
+  { timeout: 10000 },
+  async (boundary) => {
+    const failure = new Error(`W11 ${boundary} unavailable`);
+    if (boundary === "conversion")
+      vi.mocked(convertBrowserAudioToWav).mockRejectedValueOnce(failure);
+    else api.uploadClinicalScribeAudioChunk.mockRejectedValueOnce(failure);
+    await startBoundCapture();
+    sendStop();
+    await waitFor(
+      () => expect(screen.getByText(failure.message)).toBeTruthy(),
+      { timeout: HB_TIMEOUT },
+    );
+    expect(stopWasAcknowledged()).toBe(true);
+    expect(api.finalizeClinicalScribeCapture).not.toHaveBeenCalled();
+    await waitFor(
+      () =>
+        expect(
+          api.heartbeatClinicalScribeCaptureDevice.mock.calls.some(
+            ([input]) =>
+              input.acknowledgement?.state === "FAILED" &&
+              input.acknowledgement?.commandVersion === 2,
+          ),
+        ).toBe(true),
+      { timeout: HB_TIMEOUT },
+    );
+  },
+);
+
+it(
+  "W11 successful earlier chunk does not hide a failed resumed tail",
+  { timeout: 12000 },
+  async () => {
+    await startBoundCapture();
+    pauseOld();
+    await waitFor(
+      () => expect(api.uploadClinicalScribeAudioChunk).toHaveBeenCalledTimes(1),
+      { timeout: HB_TIMEOUT },
+    );
+    await waitFor(() => expect(screen.getByText("已暂停")).toBeTruthy(), {
+      timeout: HB_TIMEOUT,
+    });
+    api.heartbeatClinicalScribeCaptureDevice.mockResolvedValue({
+      device: boundDevice(),
+      run: captureRun({ ...START_CMD, version: 3, action: "RESUME" }),
+    });
+    await waitFor(() => expect(FakeMediaRecorder.starts).toBe(2), {
+      timeout: HB_TIMEOUT,
+    });
+    api.uploadClinicalScribeAudioChunk.mockRejectedValueOnce(
+      new Error("tail upload failed"),
+    );
+    sendStop(4);
+    await waitFor(
+      () => expect(screen.getByText("tail upload failed")).toBeTruthy(),
+      { timeout: HB_TIMEOUT },
+    );
+    expect(stopWasAcknowledged(4)).toBe(true);
+    expect(api.finalizeClinicalScribeCapture).not.toHaveBeenCalled();
+    expect(
+      api.uploadClinicalScribeAudioChunk.mock.calls.map(
+        ([input]) => input.sequence,
+      ),
+    ).toEqual([0, 1]);
+  },
+);
+
+it(
+  "W11 rejected STOP acknowledgement never finalizes an uploaded tail",
+  { timeout: 12000 },
+  async () => {
+    await startBoundCapture();
+    const stop = captureRun({ ...START_CMD, version: 2, action: "STOP" });
+    api.heartbeatClinicalScribeCaptureDevice.mockImplementation(
+      async (input) => {
+        if (input.acknowledgement?.state === "UPLOADING")
+          throw new Error("stop acknowledgement rejected");
+        return { device: boundDevice(), run: stop };
+      },
+    );
+    await waitFor(
+      () => expect(screen.getByText(/停止确认尚未送达/)).toBeTruthy(),
+      { timeout: HB_TIMEOUT },
+    );
+    expect(stopWasAcknowledged()).toBe(true);
+    expect(api.uploadClinicalScribeAudioChunk).toHaveBeenCalledTimes(1);
+    expect(api.finalizeClinicalScribeCapture).not.toHaveBeenCalled();
   },
 );

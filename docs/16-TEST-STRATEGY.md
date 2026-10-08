@@ -159,3 +159,7 @@ W03隔离真实PG27场景、合成签名TLS IdP/模拟Compose与1795后端PASS�
 ## ACI-0320 W11 数据库后继回归（候选）
 
 ACI0320_TEST_DATABASE_URL仅指定独立测试数据库；clinical-scribe-capture-binding.postgres.test.ts默认环境缺失时明确SKIP，绝不降级fake当真实DB。真实PG10及采音/安全/包含153、前端35 PASS；实体手机/麦克风/实际ASR仍NOT_RUN。详见[矩阵](./governance/ACI-0320-SCRIBE-BINDING-SUCCESSOR.md)。
+
+## ACI-0321 / W11 停止确认与完整音频边界
+
+受控组件回归：真实 stop 事件前不应答；延迟转换/上传/PAUSE 不拖住 STOP ack；前序与尾片未结束、空音频、失败尾片、STOP ack 拒绝均不 finalize。覆盖 PAUSE stop 延迟时 STOP 抢先的竞态和旧会话回调隔离。该证据不替代实体手机、网络/后台、真实 ASR、隐私删除与运行版本对账；累计数据库后继仍需新独立 PG 复验。

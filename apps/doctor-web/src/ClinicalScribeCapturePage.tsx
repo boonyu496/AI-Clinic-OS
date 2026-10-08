@@ -141,6 +141,7 @@ export function ClinicalScribeCapturePage({
   const heartbeatBusyRef = useRef(false);
   const heartbeatFlightRef = useRef<Promise<void> | undefined>(undefined);
   const commandChainRef = useRef(Promise.resolve());
+  const uploadFailureRef = useRef<unknown>(undefined);
   const pendingAckRef = useRef<
     | {
         sessionId: string;
@@ -205,35 +206,44 @@ export function ClinicalScribeCapturePage({
     const blob = await stopped.finally(() =>
       stoppingSegmentsRef.current.delete(stopped),
     );
-    if (!upload || blob.size === 0) return;
+    if (!upload) return;
     if (!run) throw new Error("采音会话已丢失，请在电脑端结束并改用手工病历。");
     if (!captureIsCurrent(epoch, run)) return;
-    const wav = await convertBrowserAudioToWav(blob);
-    if (!captureIsCurrent(epoch, run)) return;
-    if (wav.blob.size > 1_048_576)
-      throw new Error("录音分片超过 1MiB 安全上限。");
-    const contentSha256 = await sha256(wav.blob);
-    if (!captureIsCurrent(epoch, run)) return;
-    await uploadClinicalScribeAudioChunk({
-      encounterId: run.encounterId,
-      sessionId: run.sessionId,
-      deviceId: deviceIdRef.current,
-      sequence,
-      durationMs: wav.durationMs,
-      contentSha256,
-      blob: wav.blob,
-    });
-    if (!captureIsCurrent(epoch, run)) return;
-    setChunkCount((prev) => prev + 1);
-    sequenceRef.current += 1;
-    accumulatedMsRef.current = Math.min(
-      MAX_ACTIVE_MS,
-      Math.max(
-        reportedActiveMsRef.current,
-        accumulatedMsRef.current + wav.durationMs,
-      ),
-    );
-    setActiveMs(accumulatedMsRef.current);
+    try {
+      if (blob.size === 0)
+        throw new Error(
+          "手机未产生可用音频，未开始提炼；请继续手工病历并核对麦克风采音。",
+        );
+      const wav = await convertBrowserAudioToWav(blob);
+      if (!captureIsCurrent(epoch, run)) return;
+      if (wav.blob.size > 1_048_576)
+        throw new Error("录音分片超过 1MiB 安全上限。");
+      const contentSha256 = await sha256(wav.blob);
+      if (!captureIsCurrent(epoch, run)) return;
+      await uploadClinicalScribeAudioChunk({
+        encounterId: run.encounterId,
+        sessionId: run.sessionId,
+        deviceId: deviceIdRef.current,
+        sequence,
+        durationMs: wav.durationMs,
+        contentSha256,
+        blob: wav.blob,
+      });
+      if (!captureIsCurrent(epoch, run)) return;
+      setChunkCount((prev) => prev + 1);
+      sequenceRef.current += 1;
+      accumulatedMsRef.current = Math.min(
+        MAX_ACTIVE_MS,
+        Math.max(
+          reportedActiveMsRef.current,
+          accumulatedMsRef.current + wav.durationMs,
+        ),
+      );
+      setActiveMs(accumulatedMsRef.current);
+    } catch (error) {
+      if (captureIsCurrent(epoch, run)) uploadFailureRef.current = error;
+      throw error;
+    }
   }
 
   function startSegment() {
@@ -313,7 +323,10 @@ export function ClinicalScribeCapturePage({
     };
   }
 
-  async function handleCommand(command: CaptureCommandView) {
+  async function handleCommand(
+    command: CaptureCommandView,
+    earlierCommands: Promise<void> = Promise.resolve(),
+  ) {
     if (command.version <= handledCommandRef.current) return;
     const epoch = captureEpochRef.current;
     const run = runRef.current;
@@ -337,10 +350,19 @@ export function ClinicalScribeCapturePage({
       return;
     }
     if (command.action === "PAUSE") {
-      await stopSegment(true);
+      const segment = stopSegment(true).then(
+        () => ({ ok: true as const }),
+        (error: unknown) => ({ ok: false as const, error }),
+      );
+      await Promise.all([...stoppingSegmentsRef.current]);
       if (!captureIsCurrent(epoch, run)) return;
-      setState("paused");
-      acknowledge(command, "PAUSED");
+      if (handledCommandRef.current === command.version) {
+        setState("paused");
+        acknowledge(command, "PAUSED");
+      }
+      // A newer STOP owns the state, but must still await this segment.
+      const result = await segment;
+      if (!result.ok) throw result.error;
       return;
     }
     if (command.action === "WITHDRAW_CONSENT") {
@@ -352,7 +374,13 @@ export function ClinicalScribeCapturePage({
       return;
     }
     setState("uploading");
-    await stopSegment(true);
+    const tail = stopSegment(true).then(
+      () => ({ ok: true as const }),
+      (error: unknown) => ({ ok: false as const, error }),
+    );
+    // Confirm the physical stop first. Conversion and transport can take
+    // longer than the command watchdog; they are not a stop acknowledgement.
+    await Promise.all([...stoppingSegmentsRef.current]);
     if (!captureIsCurrent(epoch, run)) return;
     acknowledge(command, "UPLOADING");
     await heartbeatOnce();
@@ -361,6 +389,14 @@ export function ClinicalScribeCapturePage({
     if (!captureIsCurrent(epoch, run)) return;
     if (pendingAckRef.current)
       throw new Error("手机停止确认尚未送达，未开始提炼；请在电脑端重试。");
+    const [, uploaded] = await Promise.all([earlierCommands, tail]);
+    if (!captureIsCurrent(epoch, run)) return;
+    if (!uploaded.ok) throw uploaded.error;
+    if (uploadFailureRef.current) throw uploadFailureRef.current;
+    if (sequenceRef.current === 0)
+      throw new Error(
+        "手机未上传任何音频，未开始提炼；请继续手工病历并核对采音与网络。",
+      );
     setState("processing");
     await finalizeClinicalScribeCapture({
       encounterId: command.encounterId,
@@ -393,6 +429,7 @@ export function ClinicalScribeCapturePage({
     sequenceRef.current = 0;
     accumulatedMsRef.current = 0;
     reportedActiveMsRef.current = 0;
+    uploadFailureRef.current = undefined;
     setActiveMs(0);
     setChunkCount(0);
     if (streamRef.current) setState("ready");
@@ -495,12 +532,30 @@ export function ClinicalScribeCapturePage({
           (result.run.state !== "INTERRUPTED" ||
             result.run.command.action === "RESUME")
         ) {
-          commandChainRef.current = commandChainRef.current
-            .then(() => handleCommand(result.run!.command!))
-            .catch((error) => {
-              if (runRef.current?.sessionId === result.run!.sessionId)
-                return interruptFromError(error);
-            });
+          const command = result.run.command;
+          const onCommandError = (error: unknown) => {
+            if (
+              runRef.current?.sessionId === result.run!.sessionId &&
+              handledCommandRef.current === command.version
+            ) {
+              if (command.action === "STOP") acknowledge(command, "FAILED");
+              return interruptFromError(error);
+            }
+          };
+          // A STOP must not queue behind an earlier segment's conversion or
+          // upload. It still drains that earlier work before finalization.
+          if (command.action === "STOP") {
+            if (command.version > handledCommandRef.current) {
+              const earlier = commandChainRef.current;
+              commandChainRef.current = handleCommand(command, earlier).catch(
+                onCommandError,
+              );
+            }
+          } else {
+            commandChainRef.current = commandChainRef.current
+              .then(() => handleCommand(command))
+              .catch(onCommandError);
+          }
         }
       }
     } catch (error) {

@@ -20499,3 +20499,12 @@ ode output/playwright/verify-adaptive-excel-intake.cjs：退出码 0，全 9 步
 - 检查：真实PG10、采音/固定安全/包含153、前端35、typecheck/build/lint/format、严格Schema3与治理/需求自检PASS；旧varchar实际反例与初始真实投影失败日志保留。自检不是独立验收；发布门禁按预期拒绝未批准后继。
 - 数据归属/权限/审计/安全：Medplum临床事实源、Integration采音工作態/加密短期片段不变；同意/资格/租户/诊所/审计/医师确认保持；无新API/迁移/依赖，无真实患者或ERP动作。
 - 风险/下一步：其他AI精确复核新Candidate/Parent；实体手机PC/弱网/后台/真实ASR/隐私删除、真实OIDC及云端版本对账NOT_RUN，整体W11不结案。W04可信目录缺失，W06不跳过。共享business/index保全，未push/merge/deploy/SSH；本轮PG55440已停止，schema零残留。建议karpathy-guidelines，实体浏览器获适用授权后playwright。
+
+## 2026-10-08T07:20:04.897Z｜codex@host｜ACI-0321 W11手机录音返修续接
+
+- 状态：IMPLEMENTED / TESTED / AWAITING_VALIDATION；完整W11仍PARTIAL / GO_LIVE_WITHHELD。
+- 目标/完成：接续上个Codex额度中断的初版；确认STOP在实际stop事件后独立应答，等待全部转换/上传后才封存；补修STOP抢先未停止PAUSE导致漏等尾片的竞态。空/转换/上传/ack失败不finalize。
+- 版本：Parent34b0aab3d2f4b72eb882ac1d7ddebc3e904a1e13；累计review_base1d8fe38edea54f217d8f8055e80c0c106cb41343；新Candidate外链pin见共享ACI-0321-candidate.json。业务2路径，变更完整清单及证据见工单/implementation-tests/source-custody/后继文档。
+- 实测：前端46、后端143、type/build/lint/format、Schema3及治理/需求PASS；原STOP4红测与初版PAUSE竞态1红测保留。PG10本轮未重跑，0320原真实PG证据不变，累计独立复核须再执行。
+- 数据归属/权限/审计/安全：Medplum事实源及Integration工作层、同意/scope/审计/完整音频拒绝/医师确认保持；无API/迁移/依赖和真实临床/ERP/provider写入。
+- 剩余风险/下一步：实体零分片原因尚无独立证据；手机PC/网络后台/ASR草稿/删除/OIDC/runtime未验证；其他AI逐路径累计复核后由所有者决定。无push/merge/deploy/SSH；旧接受原件/标签保留，共享业务/index保全。建议技能diagnosing-bugs、karpathy-guidelines。

@@ -108,3 +108,5 @@ W03 与 W05 已按所有者直接指令分别登记 AP-031701 与 AP-031801；�
 | 文档 | 状态 | 说明 |
 | --- | --- | --- |
 | [W11软件后继与未验证矩阵](./governance/ACI-0320-SCRIBE-BINDING-SUCCESSOR.md) | DRAFT | 实际隔离PG回归及两处投影修复，待其他AI，完整W11不结案。 |
+
+| [W11手机停止确认与上传返修](./governance/ACI-0321-SCRIBE-STOP-UPLOAD-REPAIR.md) | DRAFT | ACI-0321软件后继，前端46/后端143受控回归；待累计独立复核，实体零分片根因未确认。 |

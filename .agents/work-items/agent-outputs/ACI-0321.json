@@ -1,0 +1,129 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0321",
+  "correlation_id": "0321a001-2026-4316-a316-000000000002",
+  "causation_id": "0321a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0321-owner-recording-failure-report.md",
+        "integrity_sha256": "32eef3bcf027837e7bf7f16fbb984eb6e0f7c37be8cc36fdb060a624ff893f4f",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "W11续作授权与用户故障报告，非独立现场证据"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-15T16:00:00Z",
+      "scope_hash": "8c72267732a14254b4e0a83b3c2374e797ac6edb815bded5d3b1c983e71ccc58"
+    }
+  },
+  "message_id": "0321a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "ai-copilot",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0321-implementation-tests.json",
+      "integrity_sha256": "7fe4ab49fb4c0e19c4a6bfe70c2b01d5b74dd9f4affa542c53bd4518ecfaad17",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者组件46/后端143受控回归；不是实体手机/真实ASR/PG复验"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0321-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0321-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "W11手机软件后继：实际停止后独立确认STOP，等待全部尾片，空/失败音频不提炼；修复STOP取代未停止PAUSE时漏等片段的竞态。实体零分片根因未确认。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0321-implementation-tests.json",
+      "integrity_sha256": "7fe4ab49fb4c0e19c4a6bfe70c2b01d5b74dd9f4affa542c53bd4518ecfaad17",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者组件46/后端143受控回归；不是实体手机/真实ASR/PG复验"
+    }
+  ],
+  "contracts_produced": [
+    "PhysicalStopBeforeAcknowledgement@W11",
+    "CompleteAudioBeforeFinalize@W11"
+  ],
+  "risk_and_fallback": "空音频/上传/STOP确认失败仍拒绝提炼并保留手工病历；既有同意/资格/租户/审计/留存与医师确认不变。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "先构造真实组件反馈回路，分别延迟转换/上传及前一PAUSE处理，证实STOP原确认缺失，不把mock当真实手机",
+      "STOP必须等待实际MediaRecorder stop事件；转换/上传可慢但不阻塞STOP确认；只有正确session/Encounter版本的服务端应答成功才进入处理",
+      "封存必须等本次尾片和之前处理全部结束；空/失败片段明确错误，禁止finalize/AI，不清未知锁或换会话伪造修复",
+      "切人/撤回/旧stop/旧conversion/旧upload/finalize身份隔离回归保持，旧PAUSE不能覆盖较新的STOP",
+      "新累计候选涵盖未签收ACI-0320与本次手机软件，由其他AI独立复核；真实手机采音/网络/后台/ASR与线上版本对账仍需适用证据"
+    ],
+    "blocked_by": [
+      "Cumulative exact review including unaccepted 0320; new owner acceptance",
+      "Actual phone/PC/ASR/privacy and runtime evidence"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0321-implementation-tests.json",
+      "integrity_sha256": "7fe4ab49fb4c0e19c4a6bfe70c2b01d5b74dd9f4affa542c53bd4518ecfaad17",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者组件46/后端143受控回归；不是实体手机/真实ASR/PG复验"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0321-SCRIBE-STOP-UPLOAD-REPAIR.md",
+      "integrity_sha256": "040f4070f2f96d276da63b20c98896186585ea53022c4ace51194233a76596ec",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "指定其他AI，尚无本候选独立VR"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0321-owner-recording-failure-report.md",
+      "integrity_sha256": "32eef3bcf027837e7bf7f16fbb984eb6e0f7c37be8cc36fdb060a624ff893f4f",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "W11续作授权与用户故障报告，非独立现场证据"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "28dfcfe4d9d55de474c29f4791e3a14128f1c248e2ea6c4fc2d755d9701de355"
+}

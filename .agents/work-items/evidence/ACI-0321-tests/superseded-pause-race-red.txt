@@ -1,0 +1,265 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0321-scribe-stop-upload/Clinic Management System/apps/doctor-web
+
+ ❯ src/ClinicalScribeCapturePage.test.tsx (24 tests | 1 failed | 23 skipped) 2103ms
+   × W11 STOP waits for the physical stop event and drains a superseded PAUSE tail 2102ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/ClinicalScribeCapturePage.test.tsx > W11 STOP waits for the physical stop event and drains a superseded PAUSE tail
+TestingLibraryElementError: Unable to find an element with the text: 上传中. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="h5-scribe-page"
+    >
+      <header
+        class="h5-scribe-header"
+      >
+        <div
+          class="h5-header-brand"
+        >
+          <div
+            class="h5-brand-logo"
+          >
+            AI
+          </div>
+          <div
+            class="h5-brand-titles"
+          >
+            <h1
+              class="h5-brand-title"
+            >
+              手机采音端
+            </h1>
+            <span
+              class="h5-brand-sub"
+            >
+              Clinic OS · 无线高灵敏度医患对谈麦克风
+            </span>
+          </div>
+        </div>
+      </header>
+      <div
+        class="h5-toast-sync"
+        role="status"
+      >
+        <span>
+          🔄
+        </span>
+        <strong>
+          已自动切换对接：张*
+        </strong>
+      </div>
+      <section
+        aria-label="当前对接患者信息"
+        class="h5-patient-card"
+      >
+        <div
+          class="h5-patient-avatar"
+        >
+          张
+        </div>
+        <div
+          class="h5-patient-info"
+        >
+          <div
+            class="h5-patient-name-row"
+          >
+            <span
+              class="h5-patient-name"
+            >
+              张*
+            </span>
+            <span
+              class="h5-patient-sync-badge"
+            >
+              <span
+                class="h5-status-dot h5-pulse"
+              />
+              已对接
+            </span>
+          </div>
+          <div
+            class="h5-patient-meta"
+          >
+            电脑端切换患者时，本页将秒级自动漫游同步
+          </div>
+        </div>
+      </section>
+      <section
+        class="h5-visualizer-card"
+      >
+        <div
+          class="h5-status-pill h5-status-pill--interrupted"
+        >
+          <span
+            class="h5-status-dot"
+          />
+          <span>
+            已中断
+          </span>
+        </div>
+        <div
+          aria-label="活动录音时长 00 分 00 秒"
+          class="h5-timer-display"
+        >
+          00
+          :
+          00
+        </div>
+        <div
+          aria-hidden="true"
+          class="h5-audio-visualizer"
+        >
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+          <div
+            class="h5-wave-bar"
+            style="height: 6px;"
+          />
+        </div>
+        <div
+          class="h5-guidance-box"
+        >
+          <strong>
+            页面隐藏或连接不稳定，已在本地暂停。请在电脑端明确继续或结束。
+          </strong>
+          <span>
+            开始采音、暂停、继续和生成病历草稿均由电脑工作台控制。
+          </span>
+        </div>
+        <div
+          class="h5-guidance-box"
+          role="alert"
+          style="border-color: rgba(239, 68, 68, 0.4); color: rgb(252, 165, 165); margin-bottom: 16px;"
+        >
+          <strong>
+            提示信息
+          </strong>
+          <span>
+            手机未上传任何音频，未开始提炼；请继续手工病历并核对采音与网络。
+          </span>
+        </div>
+        <div
+          style="display: flex; gap: 10px; width: 100%;"
+        />
+      </section>
+      <footer
+        class="h5-info-footer"
+      >
+        <div
+          class="h5-pills-row"
+        >
+          <span
+            class="h5-pill-stat h5-pill-stat--green"
+          >
+            💡 
+            屏幕常亮已请求
+          </span>
+          <span
+            class="h5-pill-stat"
+          >
+            🔒 加密已上传: 
+            0
+             分片
+          </span>
+          <span
+            class="h5-pill-stat h5-pill-stat--green"
+          >
+            ⚡ 
+            设备连接已确认
+          </span>
+        </div>
+        <p
+          class="h5-safety-notice"
+        >
+          音频仅在工作层短期分片缓存 · 按批准的保留策略到期删除 · 绝不自动生成处方或正式医疗签署
+        </p>
+      </footer>
+    </main>
+  </div>
+</body>
+ ❯ Object.getElementError ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/ClinicalScribeCapturePage.test.tsx:859:21
+    857|     try {
+    858|       await waitFor(() => expect(stopWasAcknowledged(3)).toBe(true), {…
+    859|       expect(screen.getByText("上传中")).toBeTruthy();
+       |                     ^
+    860|       expect(api.finalizeClinicalScribeCapture).not.toHaveBeenCalled();
+    861|     } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 skipped (24)
+   Start at  15:12:52
+   Duration  4.49s (transform 101ms, setup 401ms, import 140ms, tests 2.10s, environment 1.64s)
+
+undefined
+C:\Users\陈雨\.codex\worktrees\aci0321-scribe-stop-upload\Clinic Management System\apps\doctor-web:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/ClinicalScribeCapturePage.test.tsx -t "physical stop event" "--maxWorkers=2"

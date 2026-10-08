@@ -1,0 +1,693 @@
+/**
+ * ClinicalScribeCapturePage.test.tsx
+ * G1-02-B / SCRIBE-H5-01 — 前端采音页面 happy-path 测试
+ *
+ * 策略：使用真实计时器（不 fake timers），让 setInterval 心跳自然触发。
+ * waitFor 可正常工作；每个测试给 8 s 超时以容纳 1-2 次心跳间隔。
+ *
+ * 覆盖场景：
+ *  1. 启用麦克风并待命（arm + 初始 heartbeat）
+ *  2. 接收 START 命令 → state = recording
+ *  3. 接收 PAUSE 命令 → state = paused
+ *  4. 接收 STOP 命令 → 上传 + finalize → 显示完成提示
+ *  5. 接收 WITHDRAW_CONSENT → 同意撤回提示，不上传音频
+ *  6. 录音中页面隐藏 → state = interrupted
+ */
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { convertBrowserAudioToWav } from "./clinical-scribe/browser-pcm-wav";
+import { ClinicalScribeCapturePage } from "./ClinicalScribeCapturePage";
+
+/* ------------------------------------------------------------------
+ * 1. MediaRecorder 最小 mock（jsdom 不提供）
+ * ------------------------------------------------------------------ */
+class FakeMediaRecorder extends EventTarget {
+  static deferredStops: (() => void)[] = [];
+  static deferStop = false;
+  static starts = 0;
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  static isTypeSupported(_: string) {
+    return false;
+  }
+  mimeType = "";
+  state: "inactive" | "recording" | "paused" = "inactive";
+
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  constructor(_stream: MediaStream, _opts?: MediaRecorderOptions) {
+    super();
+  }
+
+  start() {
+    this.state = "recording";
+    FakeMediaRecorder.starts += 1;
+  }
+
+  stop() {
+    this.state = "inactive";
+    const emit = () => {
+      // 先发 dataavailable，再发 stop（顺序与真实 MediaRecorder 一致）
+      this.dispatchEvent(
+        new MessageEvent("dataavailable", {
+          data: new Blob([new Uint8Array(100)], { type: "audio/webm" }),
+        }),
+      );
+      this.dispatchEvent(new Event("stop"));
+    };
+    if (FakeMediaRecorder.deferStop) FakeMediaRecorder.deferredStops.push(emit);
+    else emit();
+  }
+
+  pause() {
+    this.state = "paused";
+  }
+
+  resume() {
+    this.state = "recording";
+  }
+}
+
+Object.defineProperty(globalThis, "MediaRecorder", {
+  writable: true,
+  value: FakeMediaRecorder,
+});
+
+/* ------------------------------------------------------------------
+ * 2. navigator.mediaDevices.getUserMedia stub
+ * ------------------------------------------------------------------ */
+const fakeTrack = {
+  addEventListener: vi.fn(),
+  stop: vi.fn(),
+  kind: "audio",
+} as unknown as MediaStreamTrack;
+
+const fakeStream = {
+  getAudioTracks: () => [fakeTrack],
+  getTracks: () => [fakeTrack],
+} as unknown as MediaStream;
+
+Object.defineProperty(globalThis.navigator, "mediaDevices", {
+  writable: true,
+  value: {
+    getUserMedia: vi.fn().mockResolvedValue(fakeStream),
+  },
+});
+
+/* ------------------------------------------------------------------
+ * 3. WakeLock stub
+ * ------------------------------------------------------------------ */
+Object.defineProperty(globalThis.navigator, "wakeLock", {
+  writable: true,
+  value: { request: vi.fn().mockResolvedValue({ release: vi.fn() }) },
+});
+
+/* ------------------------------------------------------------------
+ * 4. clinic-api mock
+ * ------------------------------------------------------------------ */
+const api = vi.hoisted(() => ({
+  armClinicalScribeCaptureDevice: vi.fn(),
+  heartbeatClinicalScribeCaptureDevice: vi.fn(),
+  uploadClinicalScribeAudioChunk: vi.fn(),
+  finalizeClinicalScribeCapture: vi.fn(),
+  maskPatientLabel: (label: string) => {
+    const trimmed = label.trim();
+    if (!trimmed) return "";
+    const parts = trimmed.split(/(\s*·\s*|\s+)/);
+    const name = parts[0] ?? "";
+    const masked =
+      name.length <= 1
+        ? `${name}*`
+        : name.length === 2
+          ? `${name.charAt(0)}*`
+          : `${name.charAt(0)}${"*".repeat(name.length - 2)}${name.charAt(name.length - 1)}`;
+    parts[0] = masked;
+    return parts.join("");
+  },
+}));
+
+vi.mock("./api/clinic-api", () => api);
+
+/* ------------------------------------------------------------------
+ * 5. convertBrowserAudioToWav stub（跳过真实 AudioContext 依赖）
+ * ------------------------------------------------------------------ */
+vi.mock("./clinical-scribe/browser-pcm-wav", () => ({
+  convertBrowserAudioToWav: vi.fn().mockResolvedValue({
+    blob: new Blob([new Uint8Array(200)], { type: "audio/wav" }),
+    durationMs: 500,
+  }),
+}));
+
+/* ------------------------------------------------------------------
+ * Helpers
+ * ------------------------------------------------------------------ */
+function readyDevice() {
+  return {
+    id: "device-001",
+    state: "READY" as const,
+    lastHeartbeatAt: new Date().toISOString(),
+  };
+}
+
+type CommandAction = "START" | "PAUSE" | "RESUME" | "STOP" | "WITHDRAW_CONSENT";
+
+function captureRun(command?: {
+  version: number;
+  action: CommandAction;
+  encounterId: string;
+  sessionId: string;
+}) {
+  return {
+    sessionId: "session-001",
+    encounterId: "encounter-001",
+    deviceId: "device-001",
+    state: "RECORDING" as const,
+    activeRecordingMs: 0,
+    lastHeartbeatAt: new Date().toISOString(),
+    commandVersion: command?.version ?? 1,
+    acknowledgedCommandVersion: 0,
+    commandIssuedAt: new Date().toISOString(),
+    ...(command ? { command } : {}),
+  };
+}
+
+const START_CMD = {
+  version: 1,
+  action: "START" as CommandAction,
+  encounterId: "encounter-001",
+  sessionId: "session-001",
+};
+
+/** 等待时长（真实计时器，心跳间隔 1000ms） */
+const HB_TIMEOUT = 5_000;
+
+/* ------------------------------------------------------------------
+ * Setup / Teardown
+ * ------------------------------------------------------------------ */
+beforeEach(() => {
+  // 确保每个测试有独立的 device-id
+  localStorage.clear();
+  FakeMediaRecorder.deferStop = false;
+  FakeMediaRecorder.deferredStops = [];
+  FakeMediaRecorder.starts = 0;
+  vi.mocked(convertBrowserAudioToWav).mockResolvedValue({
+    blob: new Blob([new Uint8Array(200)], { type: "audio/wav" }),
+    durationMs: 500,
+  });
+
+  if (globalThis.crypto?.subtle) {
+    vi.spyOn(globalThis.crypto.subtle, "digest").mockResolvedValue(
+      new Uint8Array(32).buffer,
+    );
+  }
+
+  api.armClinicalScribeCaptureDevice.mockResolvedValue(readyDevice());
+  // 默认：心跳无活跃采音会话
+  api.heartbeatClinicalScribeCaptureDevice.mockResolvedValue({
+    device: readyDevice(),
+  });
+  api.uploadClinicalScribeAudioChunk.mockResolvedValue({ replayed: false });
+  api.finalizeClinicalScribeCapture.mockResolvedValue({
+    ...captureRun(),
+    state: "DRAFT_READY",
+  });
+});
+
+afterEach(() => {
+  FakeMediaRecorder.deferStop = false;
+  FakeMediaRecorder.deferredStops.splice(0).forEach((emit) => emit());
+  cleanup();
+  vi.clearAllMocks();
+  // 恢复 visibilityState（测试 6 会修改它）
+  Object.defineProperty(document, "visibilityState", {
+    configurable: true,
+    value: "visible",
+  });
+});
+
+/* ------------------------------------------------------------------
+ * Test Suite
+ * ------------------------------------------------------------------ */
+describe("ClinicalScribeCapturePage", () => {
+  it("1. 启用麦克风后呈现「待命」状态", { timeout: 10_000 }, async () => {
+    render(<ClinicalScribeCapturePage />);
+    // 初始状态：显示"未启用"
+    expect(screen.getByText("未启用")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "启用麦克风并待命" }));
+
+    // arm 被调用
+    await waitFor(
+      () => expect(api.armClinicalScribeCaptureDevice).toHaveBeenCalledTimes(1),
+      { timeout: HB_TIMEOUT },
+    );
+    // 状态变为"待命"
+    await waitFor(() => expect(screen.getByText("待命")).toBeInTheDocument(), {
+      timeout: HB_TIMEOUT,
+    });
+  });
+
+  it("2. 接收 START 命令后进入录音状态", { timeout: 10_000 }, async () => {
+    // 第 1 次心跳（来自 enable()）→ 无采音会话
+    // 第 2 次心跳（来自 setInterval）→ 有 START 命令
+    api.heartbeatClinicalScribeCaptureDevice
+      .mockResolvedValueOnce({ device: readyDevice() })
+      .mockResolvedValue({
+        device: readyDevice(),
+        run: captureRun(START_CMD),
+      });
+
+    render(<ClinicalScribeCapturePage />);
+    fireEvent.click(screen.getByRole("button", { name: "启用麦克风并待命" }));
+
+    await waitFor(() => expect(screen.getByText("待命")).toBeInTheDocument(), {
+      timeout: HB_TIMEOUT,
+    });
+
+    // 等待 setInterval 心跳处理 START 命令
+    await waitFor(
+      () => expect(screen.getByText("录音中")).toBeInTheDocument(),
+      { timeout: HB_TIMEOUT },
+    );
+  });
+
+  it("3. 接收 PAUSE 命令后进入已暂停状态", { timeout: 15_000 }, async () => {
+    api.heartbeatClinicalScribeCaptureDevice
+      .mockResolvedValueOnce({ device: readyDevice() }) // enable 内心跳
+      .mockResolvedValueOnce({
+        // START
+        device: readyDevice(),
+        run: captureRun(START_CMD),
+      })
+      .mockResolvedValue({
+        // PAUSE
+        device: readyDevice(),
+        run: captureRun({
+          version: 2,
+          action: "PAUSE",
+          encounterId: "encounter-001",
+          sessionId: "session-001",
+        }),
+      });
+
+    render(<ClinicalScribeCapturePage />);
+    fireEvent.click(screen.getByRole("button", { name: "启用麦克风并待命" }));
+    await waitFor(() => screen.getByText("录音中"), { timeout: HB_TIMEOUT });
+
+    await waitFor(
+      () => expect(screen.getByText("已暂停")).toBeInTheDocument(),
+      { timeout: HB_TIMEOUT },
+    );
+  });
+
+  it(
+    "4. 接收 STOP 命令 → 上传分片 + finalize → 显示完成提示",
+    { timeout: 15_000 },
+    async () => {
+      api.heartbeatClinicalScribeCaptureDevice
+        .mockResolvedValueOnce({ device: readyDevice() })
+        .mockResolvedValueOnce({
+          device: readyDevice(),
+          run: captureRun(START_CMD),
+        })
+        .mockResolvedValue({
+          device: readyDevice(),
+          run: captureRun({
+            version: 2,
+            action: "STOP",
+            encounterId: "encounter-001",
+            sessionId: "session-001",
+          }),
+        });
+
+      render(<ClinicalScribeCapturePage />);
+      fireEvent.click(screen.getByRole("button", { name: "启用麦克风并待命" }));
+      await waitFor(() => screen.getByText("录音中"), { timeout: HB_TIMEOUT });
+
+      await waitFor(
+        () =>
+          expect(api.finalizeClinicalScribeCapture).toHaveBeenCalledTimes(1),
+        { timeout: HB_TIMEOUT },
+      );
+      await waitFor(
+        () =>
+          expect(screen.getByText(/本次录音已处理完成/u)).toBeInTheDocument(),
+        { timeout: HB_TIMEOUT },
+      );
+    },
+  );
+
+  it(
+    "5. 接收 WITHDRAW_CONSENT → 同意撤回提示，不上传音频",
+    { timeout: 15_000 },
+    async () => {
+      api.heartbeatClinicalScribeCaptureDevice
+        .mockResolvedValueOnce({ device: readyDevice() })
+        .mockResolvedValueOnce({
+          device: readyDevice(),
+          run: captureRun(START_CMD),
+        })
+        .mockResolvedValue({
+          device: readyDevice(),
+          run: captureRun({
+            version: 2,
+            action: "WITHDRAW_CONSENT",
+            encounterId: "encounter-001",
+            sessionId: "session-001",
+          }),
+        });
+
+      render(<ClinicalScribeCapturePage />);
+      fireEvent.click(screen.getByRole("button", { name: "启用麦克风并待命" }));
+      await waitFor(() => screen.getByText("录音中"), { timeout: HB_TIMEOUT });
+
+      await waitFor(
+        () => expect(screen.getByText("已暂停")).toBeInTheDocument(),
+        { timeout: HB_TIMEOUT },
+      );
+      await waitFor(
+        () => expect(screen.getByText(/录音同意已撤回/u)).toBeInTheDocument(),
+        { timeout: HB_TIMEOUT },
+      );
+      // stopSegment(false) → 不上传音频
+      expect(api.uploadClinicalScribeAudioChunk).not.toHaveBeenCalled();
+    },
+  );
+
+  it(
+    "6. 录音中页面隐藏 → state 变为 interrupted",
+    { timeout: 15_000 },
+    async () => {
+      api.heartbeatClinicalScribeCaptureDevice
+        .mockResolvedValueOnce({ device: readyDevice() })
+        .mockResolvedValue({
+          device: readyDevice(),
+          run: captureRun(START_CMD),
+        });
+
+      render(<ClinicalScribeCapturePage />);
+      fireEvent.click(screen.getByRole("button", { name: "启用麦克风并待命" }));
+      await waitFor(() => screen.getByText("录音中"), { timeout: HB_TIMEOUT });
+
+      // 模拟页面进入隐藏状态
+      Object.defineProperty(document, "visibilityState", {
+        configurable: true,
+        value: "hidden",
+      });
+      document.dispatchEvent(new Event("visibilitychange"));
+
+      await waitFor(
+        () => expect(screen.getByText("已中断")).toBeInTheDocument(),
+        { timeout: HB_TIMEOUT },
+      );
+    },
+  );
+
+  it(
+    "7. 心跳返回当前患者时展示脱敏患者卡片与已对接徽章",
+    { timeout: 15_000 },
+    async () => {
+      api.heartbeatClinicalScribeCaptureDevice.mockResolvedValue({
+        device: {
+          ...readyDevice(),
+          activeEncounterId: "encounter-001",
+          activePatientLabel: "李小明 · 男 38岁",
+        },
+      });
+
+      render(<ClinicalScribeCapturePage />);
+      expect(screen.getByText("等待电脑工作台对接…")).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole("button", { name: "启用麦克风并待命" }));
+
+      // 验证姓名脱敏：李小明 -> 李*明
+      await waitFor(
+        () => expect(screen.getByText("李*明 · 男 38岁")).toBeInTheDocument(),
+        { timeout: HB_TIMEOUT },
+      );
+      expect(screen.getByText("已对接")).toBeInTheDocument();
+      // 头像显示首字
+      expect(screen.getByText("李")).toBeInTheDocument();
+    },
+  );
+
+  it(
+    "8. 电脑端切换患者时触发换人 Toast 并无缝漫游切换卡片",
+    { timeout: 15_000 },
+    async () => {
+      let patientLabel = "张三";
+      api.heartbeatClinicalScribeCaptureDevice.mockImplementation(async () => ({
+        device: {
+          ...readyDevice(),
+          activeEncounterId: patientLabel === "张三" ? "enc-1" : "enc-2",
+          activePatientLabel: patientLabel,
+        },
+      }));
+
+      render(<ClinicalScribeCapturePage />);
+      fireEvent.click(screen.getByRole("button", { name: "启用麦克风并待命" }));
+
+      // 第一位患者：张三 -> 张*
+      await waitFor(() => expect(screen.getByText("张*")).toBeInTheDocument(), {
+        timeout: HB_TIMEOUT,
+      });
+
+      // 模拟电脑端切换至第二位患者
+      patientLabel = "欧阳修远 · 门诊";
+
+      await waitFor(
+        () => expect(screen.getByText("欧**远 · 门诊")).toBeInTheDocument(),
+        { timeout: HB_TIMEOUT },
+      );
+      // Toast 显示换人提示
+      expect(
+        screen.getByText(/已自动切换对接：欧\*\*远 · 门诊/),
+      ).toBeInTheDocument();
+    },
+  );
+});
+
+it(
+  "ACI0311: switching encounter with the same masked label stops old recording",
+  { timeout: 10000 },
+  async () => {
+    const first = {
+      ...readyDevice(),
+      activeEncounterId: "encounter-001",
+      activePatientLabel: "张*",
+    };
+    api.heartbeatClinicalScribeCaptureDevice.mockResolvedValue({
+      device: first,
+      run: captureRun(START_CMD),
+    });
+    render(<ClinicalScribeCapturePage />);
+    fireEvent.click(screen.getByRole("button", { name: /启用麦克风/ }));
+    await waitFor(() => expect(screen.getByText("录音中")).toBeTruthy(), {
+      timeout: HB_TIMEOUT,
+    });
+    api.heartbeatClinicalScribeCaptureDevice.mockResolvedValue({
+      device: { ...first, activeEncounterId: "encounter-002" },
+    });
+    await waitFor(() => expect(screen.getByText("待命")).toBeTruthy(), {
+      timeout: 2500,
+    });
+    expect(api.uploadClinicalScribeAudioChunk).not.toHaveBeenCalled();
+  },
+);
+
+function boundDevice(encounterId = "encounter-001") {
+  return {
+    ...readyDevice(),
+    activeEncounterId: encounterId,
+    activePatientLabel: "张*",
+    bindingVersion: 1,
+  };
+}
+const nextStart = {
+  ...START_CMD,
+  encounterId: "encounter-002",
+  sessionId: "session-002",
+};
+function nextRun() {
+  return {
+    ...captureRun(nextStart),
+    encounterId: nextStart.encounterId,
+    sessionId: nextStart.sessionId,
+  };
+}
+async function startBoundCapture() {
+  api.heartbeatClinicalScribeCaptureDevice.mockResolvedValue({
+    device: boundDevice(),
+    run: captureRun(START_CMD),
+  });
+  render(<ClinicalScribeCapturePage />);
+  fireEvent.click(screen.getByRole("button", { name: /启用麦克风/ }));
+  await waitFor(() => expect(screen.getByText("录音中")).toBeTruthy(), {
+    timeout: HB_TIMEOUT,
+  });
+}
+function switchToNext() {
+  api.heartbeatClinicalScribeCaptureDevice.mockResolvedValue({
+    device: boundDevice("encounter-002"),
+    run: nextRun(),
+  });
+}
+function pauseOld() {
+  api.heartbeatClinicalScribeCaptureDevice.mockResolvedValue({
+    device: boundDevice(),
+    run: captureRun({ ...START_CMD, version: 2, action: "PAUSE" }),
+  });
+}
+it(
+  "waits for deferred old recorder stop and discards its bytes before new START",
+  { timeout: 15000 },
+  async () => {
+    await startBoundCapture();
+    FakeMediaRecorder.deferStop = true;
+    pauseOld();
+    await waitFor(
+      () => expect(FakeMediaRecorder.deferredStops.length).toBe(1),
+      { timeout: HB_TIMEOUT },
+    );
+    switchToNext();
+    await waitFor(() => expect(screen.getByText("待命")).toBeTruthy(), {
+      timeout: HB_TIMEOUT,
+    });
+    expect(FakeMediaRecorder.starts).toBe(1);
+    FakeMediaRecorder.deferStop = false;
+    FakeMediaRecorder.deferredStops.splice(0).forEach((emit) => emit());
+    await waitFor(() => expect(FakeMediaRecorder.starts).toBe(2), {
+      timeout: HB_TIMEOUT,
+    });
+    expect(api.uploadClinicalScribeAudioChunk).not.toHaveBeenCalled();
+  },
+);
+it(
+  "discards conversion completing after a same-label encounter switch",
+  { timeout: 15000 },
+  async () => {
+    let release!: (
+      value: Awaited<ReturnType<typeof convertBrowserAudioToWav>>,
+    ) => void;
+    vi.mocked(convertBrowserAudioToWav).mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          release = resolve;
+        }),
+    );
+    await startBoundCapture();
+    pauseOld();
+    await waitFor(() => expect(release).toBeTypeOf("function"), {
+      timeout: HB_TIMEOUT,
+    });
+    switchToNext();
+    await waitFor(() => expect(screen.getByText("待命")).toBeTruthy(), {
+      timeout: HB_TIMEOUT,
+    });
+    release({ blob: new Blob([new Uint8Array(200)]), durationMs: 500 });
+    await waitFor(() => expect(FakeMediaRecorder.starts).toBe(2), {
+      timeout: HB_TIMEOUT,
+    });
+    expect(api.uploadClinicalScribeAudioChunk).not.toHaveBeenCalled();
+  },
+);
+it(
+  "an in-flight upload retains old identity and cannot advance the next session counters",
+  { timeout: 15000 },
+  async () => {
+    let release!: () => void;
+    api.uploadClinicalScribeAudioChunk.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          release = () => resolve({ replayed: false });
+        }),
+    );
+    await startBoundCapture();
+    pauseOld();
+    await waitFor(() => expect(release).toBeTypeOf("function"), {
+      timeout: HB_TIMEOUT,
+    });
+    expect(api.uploadClinicalScribeAudioChunk.mock.calls[0]?.[0]).toMatchObject(
+      { encounterId: "encounter-001", sessionId: "session-001", sequence: 0 },
+    );
+    switchToNext();
+    await waitFor(() => expect(screen.getByText("待命")).toBeTruthy(), {
+      timeout: HB_TIMEOUT,
+    });
+    release();
+    await waitFor(() => expect(FakeMediaRecorder.starts).toBe(2), {
+      timeout: HB_TIMEOUT,
+    });
+    expect(screen.getByText(/加密已上传: 0 分片/)).toBeTruthy();
+  },
+);
+it(
+  "late finalization cannot reset or overwrite a new patient's recording",
+  { timeout: 15000 },
+  async () => {
+    let release!: (value: ReturnType<typeof captureRun>) => void;
+    api.finalizeClinicalScribeCapture.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          release = resolve;
+        }),
+    );
+    await startBoundCapture();
+    api.heartbeatClinicalScribeCaptureDevice.mockResolvedValue({
+      device: boundDevice(),
+      run: captureRun({ ...START_CMD, version: 2, action: "STOP" }),
+    });
+    await waitFor(() => expect(release).toBeTypeOf("function"), {
+      timeout: HB_TIMEOUT,
+    });
+    switchToNext();
+    await waitFor(() => expect(screen.getByText("待命")).toBeTruthy(), {
+      timeout: HB_TIMEOUT,
+    });
+    release(captureRun());
+    await waitFor(() => expect(FakeMediaRecorder.starts).toBe(2), {
+      timeout: HB_TIMEOUT,
+    });
+    expect(screen.queryByText(/本次录音已处理完成/)).toBeNull();
+  },
+);
+it(
+  "clearing the binding discards recording and never runs a stale START",
+  { timeout: 10000 },
+  async () => {
+    await startBoundCapture();
+    api.heartbeatClinicalScribeCaptureDevice.mockResolvedValue({
+      device: { ...readyDevice(), bindingVersion: 2 },
+      run: captureRun(START_CMD),
+    });
+    await waitFor(() => expect(screen.getByText("待命")).toBeTruthy(), {
+      timeout: HB_TIMEOUT,
+    });
+    expect(FakeMediaRecorder.starts).toBe(1);
+    expect(api.uploadClinicalScribeAudioChunk).not.toHaveBeenCalled();
+  },
+);
+it(
+  "label correction in the same encounter does not stop or restart recording",
+  { timeout: 10000 },
+  async () => {
+    await startBoundCapture();
+    api.heartbeatClinicalScribeCaptureDevice.mockResolvedValue({
+      device: {
+        ...boundDevice(),
+        activePatientLabel: "李*",
+        bindingVersion: 2,
+      },
+      run: captureRun(START_CMD),
+    });
+    await waitFor(() => expect(screen.getByText("李*")).toBeTruthy(), {
+      timeout: HB_TIMEOUT,
+    });
+    expect(FakeMediaRecorder.starts).toBe(1);
+    expect(screen.getByText("录音中")).toBeTruthy();
+  },
+);

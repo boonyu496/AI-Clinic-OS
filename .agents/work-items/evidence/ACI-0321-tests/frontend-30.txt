@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0321-scribe-stop-upload/Clinic Management System/apps/doctor-web
+
+
+ Test Files  3 passed (3)
+      Tests  30 passed (30)
+   Start at  15:13:20
+   Duration  38.39s (transform 195ms, setup 1.06s, import 306ms, tests 36.28s, environment 4.53s)
+

@@ -2,13 +2,18 @@
 
 - 状态：FREE
 - 在岗主体：codex@host
-- 上岗时间：2026-10-08T14:29:14.4365115+08:00
-- 最后活动时间：2026-10-08T06:45:41.109Z
-- 当前主线任务：按所有者直接指令签收 ACI-0319/W07；领取 V1 W11 的 varchar 修补与真实隔离数据库验证切片 ACI-0320
-- 起始 SHA：35428b94278d3ad40f4ddd38a4dfc4691f713ee5（共享）；隔离接受基线 1d8fe38edea54f217d8f8055e80c0c106cb41343
-- 允许修改路径：AI-ONDUTY.md、AI-HANDOFF.md、.agents/work-items/ACI-0319.json、.agents/work-items/handoffs/ACI-0319.md、.agents/work-items/handoffs/HANDOFF-INDEX.md、.agents/work-items/approvals/ACI-0319-owner-final-acceptance.json、.agents/work-items/evidence/ACI-0319-accepted-freeze.json、.agents/work-items/evidence/ACI-0319-pre-acceptance-work-item.json、.agents/work-items/*/ACI-0320*、.agents/work-items/ACI-0320.json、docs/governance/REQUEST-FULFILLMENT-LEDGER.json、docs/governance/NEXT-TASK-ROADMAP.md、docs/governance/ACI-0320-*、docs/README.md、docs/05-CLINICAL-SCRIBE-ROAMING-SYNC-R2.md、docs/16-TEST-STRATEGY.md；新隔离工作树允许 services/integration/src/database/clinical-scribe-capture-repository.ts、services/integration/src/database/clinical-scribe-capture-binding.postgres.test.ts、.gitattributes（仅新证据字节保管）
-- 保护边界：共享业务/index原样保全；旧候选/AP/VR/tag不改；不合并/推送/部署/SSH，不真实患者/经营/管理员写入；新HIGH候选需其他AI复核
-- 下一步：核VR/raw refs/83文件，登记AP-031901；隔离领取W11最小切片，实体设备/真实ASR待独立适用门禁
-
-- 离岗说明：隔离业务实施与检查结束，精确候选在本次提交后由外链pin登记；共享元数据登记完毕后同步释放根锁。
-- 下一步明确动作：非实施者独立复核ACI-0320/W11软件子项；完整W11保留设备/实际ASR门禁。
+- 上岗时间：2026-10-08T14:51:10.3857700+08:00
+- 最后活动时间：2026-10-08T07:20:04.897Z
+- 离岗时间：2026-10-08T07:20:04.897Z
+- 当前主线任务：ACI-0321 / W11手机STOP确认与上传阻塞软件返修完成，待累计独立复核
+- 关联工单：ACI-0321（原ACI-0320后继）
+- 起始/Parent SHA：34b0aab3d2f4b72eb882ac1d7ddebc3e904a1e13
+- 累计review_base SHA：1d8fe38edea54f217d8f8055e80c0c106cb41343
+- Candidate SHA：见共享 .agents/work-items/evidence/ACI-0321-candidate.json 外链pin
+- 允许修改路径：本工单allowed_paths；业务仅隔离树手机采音页与相邻回归；共享业务/index不改，旧AP/VR/tag/迁移不改。
+- 完成检查：前端46、后端143、type/build/lint/format、strict Schema3、治理四检及需求本地检查PASS；PG本轮不重复，待累计复核实跑。
+- 结果指针：AI-HANDOFF.md最后记录、.agents/work-items/handoffs/ACI-0321.md、docs/governance/ACI-0321-SCRIBE-STOP-UPLOAD-REPAIR.md
+- 剩余风险：真实手机零分片根因未确认；实体PC/手机/弱网/后台/ASR/删除/OIDC/runtime未验证；完整W11 PARTIAL，GO_LIVE_WITHHELD。
+- 下一步明确动作：其他AI按精确新Candidate/Parent及累计review_base逐路径复核0320+0321，重跑独立PG10和本后继回归；再由所有者决定签收。
+- 所有权/权限/审计/临床安全：Medplum临床事实源、Integration采音工作层；同意/租户/诊所/审计/空音频拒绝/人工确认不变，无真实临床/ERP/provider写入。
+- 保护边界：无push/merge/deploy/SSH、无旧候选改写，无本轮新增Clinic/PG服务。

@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0321",
+  "parent_sha": "34b0aab3d2f4b72eb882ac1d7ddebc3e904a1e13",
+  "review_base_sha": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+  "tags": [
+    {
+      "tag": "freeze/aci-0314-w00-20261008",
+      "commit": "37b860b359e9b38fd2b36c30c641aff40ba9fbab"
+    },
+    {
+      "tag": "freeze/aci-0315-w01-20261008",
+      "commit": "724535d4d97611a9b987d387ce97cf0ab66cbbef"
+    },
+    {
+      "tag": "freeze/aci-0316-w02-20261008",
+      "commit": "75c4ecd327599a341beedc6abc680de73d3423ad"
+    },
+    {
+      "tag": "freeze/aci-0317-w03-20261008",
+      "commit": "94db7a0986b83654c1fba0fb53736980ad18a292"
+    },
+    {
+      "tag": "freeze/aci-0318-w05-20261008",
+      "commit": "2fa84b37413a02a346be6fbf90dd6587e452f9a8"
+    },
+    {
+      "tag": "freeze/aci-0319-w07-20261008",
+      "commit": "1d8fe38edea54f217d8f8055e80c0c106cb41343"
+    },
+    {
+      "tag": "freeze/drug-import-go-live-20261007",
+      "commit": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5"
+    }
+  ],
+  "unchanged": [
+    {
+      "path": "services/integration/src/database/clinical-scribe-capture-repository.ts",
+      "sha256": "b732fd16a4a0aa861c31f2bf78f331d76959d3ed653f38567dcfc3669f4608e7",
+      "git_blob": "8f1caffd4a88fcabbfce69c0342ec3342847fe17"
+    },
+    {
+      "path": "services/integration/src/database/clinical-scribe-capture-binding.postgres.test.ts",
+      "sha256": "b5fd8ffa92bb1bf3d65f209dc5bd6c4c20445d0f4051059842562174525d9156",
+      "git_blob": "cda7b96841aa412d03bc65eee40247530d2be95d"
+    },
+    {
+      "path": "services/integration/migrations/0074_clinical_scribe_device_active_encounter.sql",
+      "sha256": "ec161026710f364f03de59acc25b857623bda1d70e538ff17ca0cdb96e2f1331",
+      "git_blob": "c70b7a434bae16d161c09d3e34a77764d1ac97fe"
+    },
+    {
+      "path": "services/integration/migrations/0075_clinical_scribe_binding_safety.sql",
+      "sha256": "64f5edafb03372875790fbb79c0bc8683ae4fd5215a9924ad57cf399003aa29a",
+      "git_blob": "a441e0b77caaf94f0e73def7df69736b2633b1cc"
+    },
+    {
+      "path": "apps/doctor-web/src/api/clinic-api.ts",
+      "sha256": "2913f61ed25aa16ef0e8019c0fdb0372316c0697f5e29d1f1b7e257771b6c8ba",
+      "git_blob": "d0636764e269705fb79bc8cc0cd1fe70b5b4e0fd"
+    },
+    {
+      "path": "apps/doctor-web/src/RemoteClinicalScribeCard.tsx",
+      "sha256": "dbca64b438be767e408af21007c59875f06ae558f98871d418201c361b47f767",
+      "git_blob": "723671468aea6ee47e79cbfa62deb33b887ece64"
+    }
+  ],
+  "successors": [
+    {
+      "path": "apps/doctor-web/src/ClinicalScribeCapturePage.tsx",
+      "parent_blob": "a1136532c80020bf90481f49f94c172a47938514",
+      "parent_sha256": "8ea9b64922190479cf88e0cbcbff9aea1720237d5c57d1f3676dedd3883cc167",
+      "successor_sha256": "d7d1410ba335cc3efbabdce873eeab25301f2bf56b34df99200a5609b0635a03"
+    },
+    {
+      "path": "apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
+      "parent_blob": "0e5650cba4596b141075b755d19a2342c4aa57e4",
+      "parent_sha256": "2aa6220d8ac96dcbcfd65ed7e5b5133d2cee4d7411a4db620928a266803e917c",
+      "successor_sha256": "2f21a94603d4a3f0f6840dea77b811e8cf088c8a89e347f9243509586ea3960f"
+    }
+  ],
+  "integrity_sha256": "dd32dbe04150cf35f7c2fb6533409e0dfcf5c2dba321b4d8ca2f3b374bc65df5"
+}
