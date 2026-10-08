@@ -1,6 +1,6 @@
 # ACI-0324 / W04 官方诊断目录来源预览软件子项
 
-状态：IMPLEMENTED / TESTED / AWAITING_INDEPENDENT_VALIDATION，仅来源前置软件；完整W04 PARTIAL / NOT_RELEASED，W06不越过依赖。实施codex@host，待其他AI与所有者。Parent/source_base为已软件接受 b2a90a3e64a1cab1a5c313eb83538f67843163c5，新Candidate/tree/逐路径pin在共享ACI-0324-candidate.json外链登记，原0321/AP/VR/tag不改。
+状态：IMPLEMENTED / TESTED / AWAITING_INDEPENDENT_VALIDATION，仅来源前置软件；完整W04 PARTIAL / NOT_RELEASED，W06不越过依赖。实施codex@host，待其他AI与所有者。source_base/review_base为已软件接受 b2a90a3e64a1cab1a5c313eb83538f67843163c5，新Candidate/tree/逐路径pin在共享ACI-0324-candidate.json外链登记，原0321/AP/VR/tag不改。
 
 ## 问题、最小范围与来源版本
 
@@ -31,3 +31,5 @@ Medplum/FHIR仍是正式诊断/Patient/Encounter事实源。此切片仅无患�
 下一步先非实施者按exact Candidate/Parent复核这个完整来源切片。W04剩余必须取得现行目标完整原件并核公开使用/纳入范围，绑定数据版本和临床适用性，设计经批准的current catalog后继；分别处理WHO SID与NHC namespace，不能猜等价。然后做实际服务端目录接线、选择/失败提示、FHIR确认事实回读与导航/刷新/重登/切患者、并发/幂等/跨scope/审计负例。新接线另开最小授权WorkItem与独立复核，不把本DRAFT输出称正式K04.000签署通过。W06等待完整W04适用签收。W11实体/真实ASR/runtime也仍未验证。
 
 复验：python scripts/test_diagnosis_catalog.py；按requirements-diagnosis-preview.txt --require-hashes安装到独立target后设置PYTHONPATH，从原raw SHA匹配XLS运行parse_diagnosis_catalog.py --input <raw.xls> --output <新外部路径>；以ACI0324_TEST_PREVIEW_PATH=<该JSON>运行Integration preview/catalog/profile及clinical相关套件。此流程不登录平台、不激活目录、不发布。
+
+首个未接受草稿提交1ba00649a3a3fe7e1f4c401675721807655b38d9保留。后继仅还原需求总账既有JSON排版并同步新证据引用，避免混入整表格式化；业务字节未再修改。最终physical Parent与累计review_base分别由共享candidate pin绑定，累计复核须使用review_base而非只看最后一个治理提交。

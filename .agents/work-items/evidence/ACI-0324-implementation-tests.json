@@ -75,7 +75,7 @@
     },
     {
       "uri": "repo://docs/governance/ACI-0324-W04-DIAGNOSIS-SOURCE-PREVIEW.md",
-      "integrity_sha256": "a73a7a73e533bcc11c9fa0d2887fa093cff62ae31a65000498ed939fedce70af"
+      "integrity_sha256": "3b4aa2066c69b93a8bfc53c843085575cfa926c6a4727c7b7536bf7fefa27dda"
     },
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0324-source-and-boundary.json",
@@ -93,5 +93,5 @@
   "runtime_dependency_added": false,
   "migration_or_api_added": false,
   "full_W04_status": "PARTIAL",
-  "integrity_sha256": "bce323a1bdfaaecf112ce2f5438327bd1a3b7acf6529fb580ae2c11c73c57ef3"
+  "integrity_sha256": "dca369ba9df963a2ecf114fd076bcf05b09e9c56b67e31c4cfd5ebc460c140fe"
 }

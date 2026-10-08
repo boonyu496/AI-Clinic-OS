@@ -26,13 +26,11 @@
   "message_id": "0324a001-2026-4316-a316-000000000004",
   "message_type": "AGENT_OUTPUT",
   "producer": "clinical-domain-data",
-  "consumer": [
-    "orchestrator"
-  ],
+  "consumer": ["orchestrator"],
   "evidence": [
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0324-implementation-tests.json",
-      "integrity_sha256": "bf567e77e2303935a6a81dbae0f4fda4e13749757a6967260ac2395139a96c62",
+      "integrity_sha256": "f773c06e944e4dd3f7415f4e4c2fc2028819cb00942028e52e08fe9d60cb900d",
       "kind": "test",
       "classification": "NO_PATIENT_DATA",
       "note": "实际官方XLS DRAFT提取/Python9/TS31/临床80，非当前目录/FHIR验收"
@@ -57,10 +55,7 @@
         "when": "BEFORE_ACCEPTANCE",
         "approver_role": "PROJECT_OWNER",
         "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
-        "evidence_kinds": [
-          "independent_review",
-          "final_implementation_plan"
-        ]
+        "evidence_kinds": ["independent_review", "final_implementation_plan"]
       }
     ]
   },
@@ -69,20 +64,16 @@
   "artifacts": [
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0324-implementation-tests.json",
-      "integrity_sha256": "bf567e77e2303935a6a81dbae0f4fda4e13749757a6967260ac2395139a96c62",
+      "integrity_sha256": "f773c06e944e4dd3f7415f4e4c2fc2028819cb00942028e52e08fe9d60cb900d",
       "kind": "test",
       "classification": "NO_PATIENT_DATA",
       "note": "实际官方XLS DRAFT提取/Python9/TS31/临床80，非当前目录/FHIR验收"
     }
   ],
-  "contracts_produced": [
-    "DiagnosisCatalogDraftPreview@W04"
-  ],
+  "contracts_produced": ["DiagnosisCatalogDraftPreview@W04"],
   "risk_and_fallback": "来源预览失败关闭且只输出稳定错误码；DRAFT从不成为当前临床目录，无自动签署/Patient匹配/临床或ERP写入。",
   "handoff": {
-    "next_agents": [
-      "verification-release"
-    ],
+    "next_agents": ["verification-release"],
     "acceptance_conditions": [
       "实际37,289条源表全量解析，区分34,708主码/2,581附加专用条目，并保留218条停用映射；K04.000原始行可追溯",
       "source raw/hash/worksheet/header/count与extract digest严格绑定，全部状态DRAFT/UNVERIFIED/许可PENDING，不生成current/approved或正式签署",
@@ -102,14 +93,14 @@
   "segregation_attestation": {
     "implementation_principal_ref": {
       "uri": "repo://.agents/work-items/evidence/ACI-0324-implementation-tests.json",
-      "integrity_sha256": "bf567e77e2303935a6a81dbae0f4fda4e13749757a6967260ac2395139a96c62",
+      "integrity_sha256": "f773c06e944e4dd3f7415f4e4c2fc2028819cb00942028e52e08fe9d60cb900d",
       "kind": "test",
       "classification": "NO_PATIENT_DATA",
       "note": "实际官方XLS DRAFT提取/Python9/TS31/临床80，非当前目录/FHIR验收"
     },
     "validation_principal_ref": {
       "uri": "repo://docs/governance/ACI-0324-W04-DIAGNOSIS-SOURCE-PREVIEW.md",
-      "integrity_sha256": "a73a7a73e533bcc11c9fa0d2887fa093cff62ae31a65000498ed939fedce70af",
+      "integrity_sha256": "3b4aa2066c69b93a8bfc53c843085575cfa926c6a4727c7b7536bf7fefa27dda",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA",
       "note": "指定不同AI，尚无034独立VR"
@@ -123,5 +114,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "d3848d6f8be82d4ae0c4b73a070fd0b97ce3c6142cb1d5a12bf8c04c8c505466"
+  "integrity_sha256": "ac58dcfed47a425826fb029fd1fb970c680b37e7075f7ddbfbb180641f1f2083"
 }
