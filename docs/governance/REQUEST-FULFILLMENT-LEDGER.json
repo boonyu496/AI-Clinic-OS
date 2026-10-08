@@ -25,11 +25,18 @@
       "acceptance_criteria": [
         "未登记新功能、虚构已完成、缺发布目标、错误范围裁决4类负例拒绝；已有签收需登记RELEASE_PENDING而不能结单。"
       ],
-      "task_ids": ["W00"],
+      "task_ids": [
+        "W00"
+      ],
       "scope_ids": [],
-      "finding_ids": ["GOV01", "GOV02"],
+      "finding_ids": [
+        "GOV01",
+        "GOV02"
+      ],
       "depends_on": [],
-      "work_item_ids": ["ACI-0314"],
+      "work_item_ids": [
+        "ACI-0314"
+      ],
       "allowed_change_paths": [
         ".agents/scripts/request-fulfillment.mjs",
         ".agents/scripts/request-fulfillment.test.mjs",
@@ -40,7 +47,9 @@
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",
-      "components": ["governance-ci"],
+      "components": [
+        "governance-ci"
+      ],
       "implementation_status": "OWNER_ACCEPTED",
       "production_status": "RELEASE_PENDING",
       "lifecycle": "OPEN",
@@ -82,11 +91,21 @@
       "acceptance_criteria": [
         "全接受项等价包含/获批后继；完整SHA/tree及配置/迁移/知识依赖登记；不得回到synthetic默认。"
       ],
-      "task_ids": ["W01"],
+      "task_ids": [
+        "W01"
+      ],
       "scope_ids": [],
-      "finding_ids": ["F05", "P03", "GOV03"],
-      "depends_on": ["REQ-W00"],
-      "work_item_ids": ["ACI-0315"],
+      "finding_ids": [
+        "F05",
+        "P03",
+        "GOV03"
+      ],
+      "depends_on": [
+        "REQ-W00"
+      ],
+      "work_item_ids": [
+        "ACI-0315"
+      ],
       "allowed_change_paths": [
         "apps/doctor-web/src/AppPrescriptionPanel.tsx",
         "apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
@@ -210,7 +229,9 @@
       "acceptance_criteria": [
         "漏一个已签收项、脏树、旧标记、新包错目标、可写层漂移、未授权配置均拒绝；真实部署后缺回读不能结单。"
       ],
-      "task_ids": ["W02"],
+      "task_ids": [
+        "W02"
+      ],
       "scope_ids": [
         "SCOPE-PLAT-01",
         "SCOPE-PLAT-02",
@@ -222,9 +243,18 @@
         "SCOPE-CONT-02",
         "SCOPE-TRAIN-01"
       ],
-      "finding_ids": ["GOV02", "GOV03", "GOV04"],
-      "depends_on": ["REQ-W00", "REQ-W01"],
-      "work_item_ids": ["ACI-0316"],
+      "finding_ids": [
+        "GOV02",
+        "GOV03",
+        "GOV04"
+      ],
+      "depends_on": [
+        "REQ-W00",
+        "REQ-W01"
+      ],
+      "work_item_ids": [
+        "ACI-0316"
+      ],
       "allowed_change_paths": [
         ".agents/scripts/release-gate.mjs",
         ".agents/scripts/release-gate.test.mjs",
@@ -254,8 +284,10 @@
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",
-      "components": ["governance-ci"],
-      "implementation_status": "TESTED",
+      "components": [
+        "governance-ci"
+      ],
+      "implementation_status": "OWNER_ACCEPTED",
       "production_status": "RELEASE_PENDING",
       "lifecycle": "OPEN",
       "execution_authorization_ref": {
@@ -266,13 +298,19 @@
         "uri": "repo://.agents/work-items/evidence/ACI-0316-implementation-tests.json",
         "integrity_sha256": "0e9b5425e854368b1dc38768b36f4b23bf5517274ee4be3b3a77e46a20c21e3b"
       },
-      "candidate_sha": null,
-      "validation_ref": null,
-      "acceptance_ref": null,
+      "candidate_sha": "75c4ecd327599a341beedc6abc680de73d3423ad",
+      "validation_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0316-VR-031601.json",
+        "integrity_sha256": "607b1fb2f93571b74deb32c2577fe373f919b2d344b50313d5b75f31fd4d4253"
+      },
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0316-owner-final-acceptance.json",
+        "integrity_sha256": "d1ec2f5b3486ddbe43e503b0de14bb4aa0d78a92d92fe9e661baafbe9ee9a991"
+      },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
       "blocked_reason": "Local release gate candidate only; Docker daemon unavailable, actual build/deploy/remote CI not verified; independent review required.",
-      "next_action": "Fresh detached independent review of ACI-0316 exact candidate; then human acceptance and separately authorized real release/verification. No business closure.",
+      "next_action": "W03实施；真实发布回执仍待授权。",
       "historical_claims": []
     },
     {
@@ -290,27 +328,76 @@
       "acceptance_criteria": [
         "真实Dex+TOTP进平台；医生/护士/诊所管理员拒绝平台动作；平台不能读患者/签方；审计失败回滚、会话吊销。"
       ],
-      "task_ids": ["W03"],
-      "scope_ids": ["SCOPE-IAM-01", "SCOPE-IAM-02", "SCOPE-IAM-03"],
-      "finding_ids": ["P09", "U03", "U08", "OWNER01"],
-      "depends_on": ["REQ-W01", "REQ-W02"],
-      "work_item_ids": [],
-      "allowed_change_paths": [],
+      "task_ids": [
+        "W03"
+      ],
+      "scope_ids": [
+        "SCOPE-IAM-01",
+        "SCOPE-IAM-02",
+        "SCOPE-IAM-03"
+      ],
+      "finding_ids": [
+        "P09",
+        "U03",
+        "U08",
+        "OWNER01"
+      ],
+      "depends_on": [
+        "REQ-W01",
+        "REQ-W02"
+      ],
+      "work_item_ids": [
+        "ACI-0317"
+      ],
+      "allowed_change_paths": [
+        "infra/docker/production/provision-platform-admin.sh",
+        "infra/docker/production/platform-admin-operation.py",
+        "services/integration/src/adapters/oidc/platform-admin-bootstrap-proof.ts",
+        "services/integration/src/adapters/oidc/platform-admin-bootstrap-proof.test.ts",
+        "services/integration/src/routes/staff-identity.test.ts",
+        "infra/operations/pre-pilot-gates/test-platform-admin-bootstrap.py",
+        "infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs",
+        "docs/governance/ACI-0317-PLATFORM-IDENTITY-REPAIR.md",
+        "docs/09-RBAC-PERMISSIONS.md",
+        "docs/10-AUDIT-SPEC.md",
+        "docs/15-DEPLOYMENT.md",
+        "docs/16-TEST-STRATEGY.md",
+        "docs/README.md",
+        "docs/governance/NEXT-TASK-ROADMAP.md",
+        "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+        ".agents/work-items/ACI-0317.json",
+        ".agents/work-items/task-requests/ACI-0317.json",
+        ".agents/work-items/agent-outputs/ACI-0317.json",
+        ".agents/work-items/handoffs/ACI-0317.md",
+        ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+        "AI-ONDUTY.md",
+        "AI-HANDOFF.md"
+      ],
       "release_batch_id": "B1",
       "target_environment": "https://clinic.boonai.cn/",
-      "components": ["TO_BE_SCOPED_BEFORE_IMPLEMENTATION"],
-      "implementation_status": "NOT_STARTED",
+      "components": [
+        "platform-admin-bootstrap",
+        "oidc-bootstrap-proof",
+        "identity-mfa-regression"
+      ],
+      "implementation_status": "TESTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
-      "execution_authorization_ref": null,
-      "implementation_evidence_ref": null,
+      "execution_authorization_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0316-owner-acceptance-and-W03-request.md",
+        "integrity_sha256": "837c485e245daa49b52120f3c4a9c6a487fd66c9c2680f0b76ba3b925a140126"
+      },
+      "implementation_evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0317-implementation-tests.json",
+        "integrity_sha256": "5d334e878113e40db91da37a473a201df3a372ec436b411c2a8e49abf8d9b839"
+      },
       "candidate_sha": null,
       "validation_ref": null,
       "acceptance_ref": null,
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "",
-      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "blocked_reason": "Software self-tests only; current exact Dex/MFA/Compose and independent review not complete. W02 requires accepted successor registry before release.",
+      "next_action": "Other AI review W03 exact candidate using R6-F02/F03/F05; separately authorized real identity/runtime exercise.",
       "historical_claims": []
     },
     {
@@ -328,7 +415,9 @@
       "acceptance_criteria": [
         "受控正式K04.0或对应合法目录正例；未授权系统/合成码拒绝；导航/刷新/重登/切患者、并发与审计负例。"
       ],
-      "task_ids": ["W04"],
+      "task_ids": [
+        "W04"
+      ],
       "scope_ids": [
         "SCOPE-CLIN-01",
         "SCOPE-CLIN-02",
@@ -337,13 +426,20 @@
         "SCOPE-CLIN-05",
         "SCOPE-CLIN-06"
       ],
-      "finding_ids": ["M01", "U08"],
-      "depends_on": ["REQ-W01"],
+      "finding_ids": [
+        "M01",
+        "U08"
+      ],
+      "depends_on": [
+        "REQ-W01"
+      ],
       "work_item_ids": [],
       "allowed_change_paths": [],
       "release_batch_id": "B1",
       "target_environment": "https://clinic.boonai.cn/",
-      "components": ["TO_BE_SCOPED_BEFORE_IMPLEMENTATION"],
+      "components": [
+        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+      ],
       "implementation_status": "NOT_STARTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
@@ -373,20 +469,28 @@
       "acceptance_criteria": [
         "已确认NKA+明确否认不误报冲突；无结构化事实仍未建立；肯定/疑似/双重否定/冲突保持拦截；固定安全套件全跑。"
       ],
-      "task_ids": ["W05"],
+      "task_ids": [
+        "W05"
+      ],
       "scope_ids": [
         "SCOPE-SAFE-01",
         "SCOPE-SAFE-02",
         "SCOPE-SAFE-03",
         "SCOPE-SAFE-04"
       ],
-      "finding_ids": ["M03"],
-      "depends_on": ["REQ-W01"],
+      "finding_ids": [
+        "M03"
+      ],
+      "depends_on": [
+        "REQ-W01"
+      ],
       "work_item_ids": [],
       "allowed_change_paths": [],
       "release_batch_id": "B1",
       "target_environment": "https://clinic.boonai.cn/",
-      "components": ["TO_BE_SCOPED_BEFORE_IMPLEMENTATION"],
+      "components": [
+        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+      ],
       "implementation_status": "NOT_STARTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
@@ -416,20 +520,29 @@
       "acceptance_criteria": [
         "正常保存可继续；timeout-after-success、刷新/多标签、CAS/重复键/未知COMMIT有真实回查；不得清sessionStorage或换键解锁。"
       ],
-      "task_ids": ["W06"],
+      "task_ids": [
+        "W06"
+      ],
       "scope_ids": [
         "SCOPE-SAFE-01",
         "SCOPE-SAFE-02",
         "SCOPE-SAFE-03",
         "SCOPE-SAFE-04"
       ],
-      "finding_ids": ["M02"],
-      "depends_on": ["REQ-W04", "REQ-W05"],
+      "finding_ids": [
+        "M02"
+      ],
+      "depends_on": [
+        "REQ-W04",
+        "REQ-W05"
+      ],
       "work_item_ids": [],
       "allowed_change_paths": [],
       "release_batch_id": "B1",
       "target_environment": "https://clinic.boonai.cn/",
-      "components": ["TO_BE_SCOPED_BEFORE_IMPLEMENTATION"],
+      "components": [
+        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+      ],
       "implementation_status": "NOT_STARTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
@@ -459,7 +572,9 @@
       "acceptance_criteria": [
         "同账号受保护身份/会话/FHIR资格一致；百条任务、部分失败/重登/切患者/跨诊所；不能从病历文本猜签署者。"
       ],
-      "task_ids": ["W07"],
+      "task_ids": [
+        "W07"
+      ],
       "scope_ids": [
         "SCOPE-IAM-01",
         "SCOPE-IAM-02",
@@ -474,13 +589,20 @@
         "SCOPE-OPS-02",
         "SCOPE-OPS-03"
       ],
-      "finding_ids": ["M05", "U04"],
-      "depends_on": ["REQ-W01"],
+      "finding_ids": [
+        "M05",
+        "U04"
+      ],
+      "depends_on": [
+        "REQ-W01"
+      ],
       "work_item_ids": [],
       "allowed_change_paths": [],
       "release_batch_id": "B1",
       "target_environment": "https://clinic.boonai.cn/",
-      "components": ["TO_BE_SCOPED_BEFORE_IMPLEMENTATION"],
+      "components": [
+        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+      ],
       "implementation_status": "NOT_STARTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
@@ -510,7 +632,9 @@
       "acceptance_criteria": [
         "真实浏览器标准/22px/320px/200%、键盘/触控；点击后到正确目标；身份确认按Encounter/候选范围展示，不永久全局确认。"
       ],
-      "task_ids": ["W08"],
+      "task_ids": [
+        "W08"
+      ],
       "scope_ids": [
         "SCOPE-CLIN-01",
         "SCOPE-CLIN-02",
@@ -521,13 +645,27 @@
         "SCOPE-A11Y-01",
         "SCOPE-A11Y-02"
       ],
-      "finding_ids": ["M07", "M08", "M09", "M10", "M14", "U09", "GOV04"],
-      "depends_on": ["REQ-W04", "REQ-W06", "REQ-W07"],
+      "finding_ids": [
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M14",
+        "U09",
+        "GOV04"
+      ],
+      "depends_on": [
+        "REQ-W04",
+        "REQ-W06",
+        "REQ-W07"
+      ],
       "work_item_ids": [],
       "allowed_change_paths": [],
       "release_batch_id": "B1",
       "target_environment": "https://clinic.boonai.cn/",
-      "components": ["TO_BE_SCOPED_BEFORE_IMPLEMENTATION"],
+      "components": [
+        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+      ],
       "implementation_status": "NOT_STARTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
@@ -566,15 +704,29 @@
       "acceptance_criteria": [
         "不把中文姓名/拼音当Patient ID；同名/跨患者/跨诊所拒绝；0.01/9.00/小数转换精确；不改变落账事实源。"
       ],
-      "task_ids": ["W09"],
-      "scope_ids": ["SCOPE-FIN-01", "SCOPE-FIN-02", "SCOPE-FIN-03"],
-      "finding_ids": ["M04", "M13"],
-      "depends_on": ["REQ-W06", "REQ-W07"],
+      "task_ids": [
+        "W09"
+      ],
+      "scope_ids": [
+        "SCOPE-FIN-01",
+        "SCOPE-FIN-02",
+        "SCOPE-FIN-03"
+      ],
+      "finding_ids": [
+        "M04",
+        "M13"
+      ],
+      "depends_on": [
+        "REQ-W06",
+        "REQ-W07"
+      ],
       "work_item_ids": [],
       "allowed_change_paths": [],
       "release_batch_id": "B1",
       "target_environment": "https://clinic.boonai.cn/",
-      "components": ["TO_BE_SCOPED_BEFORE_IMPLEMENTATION"],
+      "components": [
+        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+      ],
       "implementation_status": "NOT_STARTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
@@ -604,7 +756,9 @@
       "acceptance_criteria": [
         "未签不得发药；SOLO/MICRO、FEFO、扫码/获批无外设模式、负库存、过期隔离、审计/重试；FHIR/ERP/审计对账。"
       ],
-      "task_ids": ["W10"],
+      "task_ids": [
+        "W10"
+      ],
       "scope_ids": [
         "SCOPE-DISP-01",
         "SCOPE-DISP-02",
@@ -617,13 +771,24 @@
         "SCOPE-DISP-09",
         "SCOPE-DISP-10"
       ],
-      "finding_ids": ["M12", "F05", "P06", "P08", "P10"],
-      "depends_on": ["REQ-W06", "REQ-W09"],
+      "finding_ids": [
+        "M12",
+        "F05",
+        "P06",
+        "P08",
+        "P10"
+      ],
+      "depends_on": [
+        "REQ-W06",
+        "REQ-W09"
+      ],
       "work_item_ids": [],
       "allowed_change_paths": [],
       "release_batch_id": "B1",
       "target_environment": "https://clinic.boonai.cn/",
-      "components": ["TO_BE_SCOPED_BEFORE_IMPLEMENTATION"],
+      "components": [
+        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+      ],
       "implementation_status": "NOT_STARTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
@@ -653,20 +818,30 @@
       "acceptance_criteria": [
         "实体手机+PC开始/暂停/继续/停止、明确同意、切人/尾片/撤回、弱网/后台、真实ASR/草稿/删除；录音默认关闭。"
       ],
-      "task_ids": ["W11"],
+      "task_ids": [
+        "W11"
+      ],
       "scope_ids": [
         "SCOPE-SCRIBE-01",
         "SCOPE-SCRIBE-02",
         "SCOPE-SCRIBE-03",
         "SCOPE-SCRIBE-04"
       ],
-      "finding_ids": ["U01", "OWNER01"],
-      "depends_on": ["REQ-W01", "REQ-W02"],
+      "finding_ids": [
+        "U01",
+        "OWNER01"
+      ],
+      "depends_on": [
+        "REQ-W01",
+        "REQ-W02"
+      ],
       "work_item_ids": [],
       "allowed_change_paths": [],
       "release_batch_id": "B1",
       "target_environment": "https://clinic.boonai.cn/",
-      "components": ["TO_BE_SCOPED_BEFORE_IMPLEMENTATION"],
+      "components": [
+        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+      ],
       "implementation_status": "NOT_STARTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
@@ -705,7 +880,9 @@
       "acceptance_criteria": [
         "有合法来源与原件hash，ACTIVE+APPROVED有真实审核；官方身份不是适应证；未知提交原键对账；跨诊所、许可/撤回/过期拒绝。"
       ],
-      "task_ids": ["W12"],
+      "task_ids": [
+        "W12"
+      ],
       "scope_ids": [
         "SCOPE-KNOW-01",
         "SCOPE-KNOW-02",
@@ -723,12 +900,17 @@
         "U08",
         "OWNER02"
       ],
-      "depends_on": ["REQ-W01", "REQ-W03"],
+      "depends_on": [
+        "REQ-W01",
+        "REQ-W03"
+      ],
       "work_item_ids": [],
       "allowed_change_paths": [],
       "release_batch_id": "B3",
       "target_environment": "https://clinic.boonai.cn/",
-      "components": ["TO_BE_SCOPED_BEFORE_IMPLEMENTATION"],
+      "components": [
+        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+      ],
       "implementation_status": "NOT_STARTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
@@ -758,7 +940,9 @@
       "acceptance_criteria": [
         "运行实例真实proposer、来源可追、缺事实弃答、医生可修改后只写草稿、幂等/CAS真实DB；不补默认剂量或疗程。"
       ],
-      "task_ids": ["W13"],
+      "task_ids": [
+        "W13"
+      ],
       "scope_ids": [
         "SCOPE-KNOW-01",
         "SCOPE-KNOW-02",
@@ -769,13 +953,25 @@
         "SCOPE-SAFE-03",
         "SCOPE-SAFE-04"
       ],
-      "finding_ids": ["M06", "P03", "P10", "OWNER02"],
-      "depends_on": ["REQ-W04", "REQ-W05", "REQ-W06", "REQ-W12"],
+      "finding_ids": [
+        "M06",
+        "P03",
+        "P10",
+        "OWNER02"
+      ],
+      "depends_on": [
+        "REQ-W04",
+        "REQ-W05",
+        "REQ-W06",
+        "REQ-W12"
+      ],
       "work_item_ids": [],
       "allowed_change_paths": [],
       "release_batch_id": "B3",
       "target_environment": "https://clinic.boonai.cn/",
-      "components": ["TO_BE_SCOPED_BEFORE_IMPLEMENTATION"],
+      "components": [
+        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+      ],
       "implementation_status": "NOT_STARTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
@@ -814,7 +1010,9 @@
       "acceptance_criteria": [
         "方剂/饮片/中成药分别有真实正例与缺证据负例；特殊人群/剂量/配伍固定安全回归；未覆盖/未签不钉扎。"
       ],
-      "task_ids": ["W14"],
+      "task_ids": [
+        "W14"
+      ],
       "scope_ids": [
         "SCOPE-KNOW-01",
         "SCOPE-KNOW-02",
@@ -825,13 +1023,20 @@
         "SCOPE-SAFE-03",
         "SCOPE-SAFE-04"
       ],
-      "finding_ids": ["P01"],
-      "depends_on": ["REQ-W12", "REQ-W13"],
+      "finding_ids": [
+        "P01"
+      ],
+      "depends_on": [
+        "REQ-W12",
+        "REQ-W13"
+      ],
       "work_item_ids": [],
       "allowed_change_paths": [],
       "release_batch_id": "B4",
       "target_environment": "https://clinic.boonai.cn/",
-      "components": ["TO_BE_SCOPED_BEFORE_IMPLEMENTATION"],
+      "components": [
+        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+      ],
       "implementation_status": "NOT_STARTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
@@ -861,7 +1066,9 @@
       "acceptance_criteria": [
         "成分级联合检查、规则覆盖和医师/药师原件真实；多个备选不当同时服药；缺覆盖继续弃答，但不得据此永久删需求。"
       ],
-      "task_ids": ["W15"],
+      "task_ids": [
+        "W15"
+      ],
       "scope_ids": [
         "SCOPE-KNOW-01",
         "SCOPE-KNOW-02",
@@ -872,13 +1079,19 @@
         "SCOPE-SAFE-03",
         "SCOPE-SAFE-04"
       ],
-      "finding_ids": ["P02"],
-      "depends_on": ["REQ-W14"],
+      "finding_ids": [
+        "P02"
+      ],
+      "depends_on": [
+        "REQ-W14"
+      ],
       "work_item_ids": [],
       "allowed_change_paths": [],
       "release_batch_id": "B4",
       "target_environment": "https://clinic.boonai.cn/",
-      "components": ["TO_BE_SCOPED_BEFORE_IMPLEMENTATION"],
+      "components": [
+        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+      ],
       "implementation_status": "NOT_STARTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
@@ -908,20 +1121,34 @@
       "acceptance_criteria": [
         "一交互到达完整证据；官方/经典/流派区分；空/冲突/过期状态清楚，不能把标签冒作原文出处。"
       ],
-      "task_ids": ["W16"],
+      "task_ids": [
+        "W16"
+      ],
       "scope_ids": [
         "SCOPE-KNOW-01",
         "SCOPE-KNOW-02",
         "SCOPE-KNOW-03",
         "SCOPE-KNOW-04"
       ],
-      "finding_ids": ["M11", "P04", "P05", "U06", "U07", "OWNER02"],
-      "depends_on": ["REQ-W12", "REQ-W13"],
+      "finding_ids": [
+        "M11",
+        "P04",
+        "P05",
+        "U06",
+        "U07",
+        "OWNER02"
+      ],
+      "depends_on": [
+        "REQ-W12",
+        "REQ-W13"
+      ],
       "work_item_ids": [],
       "allowed_change_paths": [],
       "release_batch_id": "B3",
       "target_environment": "https://clinic.boonai.cn/",
-      "components": ["TO_BE_SCOPED_BEFORE_IMPLEMENTATION"],
+      "components": [
+        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+      ],
       "implementation_status": "NOT_STARTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
@@ -951,15 +1178,25 @@
       "acceptance_criteria": [
         "每条有资源/版本与事实来源；无记录/未核实/冲突/过期区分；跨患者/诊所拒绝、provider失败手工可用、患者数据不入共享知识。"
       ],
-      "task_ids": ["W17"],
+      "task_ids": [
+        "W17"
+      ],
       "scope_ids": [],
-      "finding_ids": ["F02", "F04"],
-      "depends_on": ["REQ-W07", "REQ-W12"],
+      "finding_ids": [
+        "F02",
+        "F04"
+      ],
+      "depends_on": [
+        "REQ-W07",
+        "REQ-W12"
+      ],
       "work_item_ids": [],
       "allowed_change_paths": [],
       "release_batch_id": "B5",
       "target_environment": "https://clinic.boonai.cn/",
-      "components": ["TO_BE_SCOPED_BEFORE_IMPLEMENTATION"],
+      "components": [
+        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+      ],
       "implementation_status": "NOT_STARTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
@@ -989,15 +1226,26 @@
       "acceptance_criteria": [
         "固定病例与专家标准：证据/安全召回、无支持断言、弃答、provider对照；AI不能自动Condition/sign；不以AI替代正常诊断输入。"
       ],
-      "task_ids": ["W18"],
+      "task_ids": [
+        "W18"
+      ],
       "scope_ids": [],
-      "finding_ids": ["F01"],
-      "depends_on": ["REQ-W04", "REQ-W05", "REQ-W16", "REQ-W17"],
+      "finding_ids": [
+        "F01"
+      ],
+      "depends_on": [
+        "REQ-W04",
+        "REQ-W05",
+        "REQ-W16",
+        "REQ-W17"
+      ],
       "work_item_ids": [],
       "allowed_change_paths": [],
       "release_batch_id": "B5",
       "target_environment": "https://clinic.boonai.cn/",
-      "components": ["TO_BE_SCOPED_BEFORE_IMPLEMENTATION"],
+      "components": [
+        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+      ],
       "implementation_status": "NOT_STARTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
@@ -1027,15 +1275,26 @@
       "acceptance_criteria": [
         "实际资料、版本与定位依据可回看；特殊部位/禁忌审核；无来源拒绝、跨诊所拒绝。"
       ],
-      "task_ids": ["W19A"],
+      "task_ids": [
+        "W19A"
+      ],
       "scope_ids": [],
-      "finding_ids": ["OWNER04", "OWNER05", "OWNER06"],
-      "depends_on": ["REQ-W12", "REQ-W16"],
+      "finding_ids": [
+        "OWNER04",
+        "OWNER05",
+        "OWNER06"
+      ],
+      "depends_on": [
+        "REQ-W12",
+        "REQ-W16"
+      ],
       "work_item_ids": [],
       "allowed_change_paths": [],
       "release_batch_id": "B6",
       "target_environment": "https://clinic.boonai.cn/",
-      "components": ["TO_BE_SCOPED_BEFORE_IMPLEMENTATION"],
+      "components": [
+        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+      ],
       "implementation_status": "NOT_STARTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
@@ -1065,15 +1324,25 @@
       "acceptance_criteria": [
         "无自动正式医疗动作；适用禁忌检查、出处、一条正式事实、执行/收费独立；不得误读禁止第二套记录为禁止功能。"
       ],
-      "task_ids": ["W19B"],
+      "task_ids": [
+        "W19B"
+      ],
       "scope_ids": [],
-      "finding_ids": ["OWNER04", "OWNER05"],
-      "depends_on": ["REQ-W19A", "REQ-W15"],
+      "finding_ids": [
+        "OWNER04",
+        "OWNER05"
+      ],
+      "depends_on": [
+        "REQ-W19A",
+        "REQ-W15"
+      ],
       "work_item_ids": [],
       "allowed_change_paths": [],
       "release_batch_id": "B6",
       "target_environment": "https://clinic.boonai.cn/",
-      "components": ["TO_BE_SCOPED_BEFORE_IMPLEMENTATION"],
+      "components": [
+        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+      ],
       "implementation_status": "NOT_STARTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
@@ -1103,15 +1372,24 @@
       "acceptance_criteria": [
         "已授权真实材料展示可追溯；与官方来源区分；知识不包含患者记录，不用公共URL代替版权许可。"
       ],
-      "task_ids": ["W20"],
+      "task_ids": [
+        "W20"
+      ],
       "scope_ids": [],
-      "finding_ids": ["OWNER03"],
-      "depends_on": ["REQ-W12", "REQ-W16"],
+      "finding_ids": [
+        "OWNER03"
+      ],
+      "depends_on": [
+        "REQ-W12",
+        "REQ-W16"
+      ],
       "work_item_ids": [],
       "allowed_change_paths": [],
       "release_batch_id": "B6",
       "target_environment": "https://clinic.boonai.cn/",
-      "components": ["TO_BE_SCOPED_BEFORE_IMPLEMENTATION"],
+      "components": [
+        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+      ],
       "implementation_status": "NOT_STARTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
@@ -1141,7 +1419,9 @@
       "acceptance_criteria": [
         "多仓/批次/单位差异、幂等/未知结果/审计/历史原件；ERP实际Stock Ledger回读。"
       ],
-      "task_ids": ["W21A"],
+      "task_ids": [
+        "W21A"
+      ],
       "scope_ids": [
         "SCOPE-DISP-01",
         "SCOPE-DISP-02",
@@ -1154,13 +1434,19 @@
         "SCOPE-DISP-09",
         "SCOPE-DISP-10"
       ],
-      "finding_ids": ["F06"],
-      "depends_on": ["REQ-W10"],
+      "finding_ids": [
+        "F06"
+      ],
+      "depends_on": [
+        "REQ-W10"
+      ],
       "work_item_ids": [],
       "allowed_change_paths": [],
       "release_batch_id": "B2",
       "target_environment": "https://clinic.boonai.cn/",
-      "components": ["TO_BE_SCOPED_BEFORE_IMPLEMENTATION"],
+      "components": [
+        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+      ],
       "implementation_status": "NOT_STARTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
@@ -1190,7 +1476,9 @@
       "acceptance_criteria": [
         "过期/隔离/召回不可正常发药；批次多仓/撤销追溯；正式临床推荐不受库存排序支配。"
       ],
-      "task_ids": ["W21B"],
+      "task_ids": [
+        "W21B"
+      ],
       "scope_ids": [
         "SCOPE-DISP-01",
         "SCOPE-DISP-02",
@@ -1203,13 +1491,19 @@
         "SCOPE-DISP-09",
         "SCOPE-DISP-10"
       ],
-      "finding_ids": ["P08"],
-      "depends_on": ["REQ-W10"],
+      "finding_ids": [
+        "P08"
+      ],
+      "depends_on": [
+        "REQ-W10"
+      ],
       "work_item_ids": [],
       "allowed_change_paths": [],
       "release_batch_id": "B2",
       "target_environment": "https://clinic.boonai.cn/",
-      "components": ["TO_BE_SCOPED_BEFORE_IMPLEMENTATION"],
+      "components": [
+        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+      ],
       "implementation_status": "NOT_STARTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
@@ -1239,15 +1533,27 @@
       "acceptance_criteria": [
         "全额/多次部分付款/跨日/同键/跨诊所与真实ERP对账；期初数据来源/审批明确、minor units不变。"
       ],
-      "task_ids": ["W22A"],
-      "scope_ids": ["SCOPE-FIN-01", "SCOPE-FIN-02", "SCOPE-FIN-03"],
-      "finding_ids": ["U05"],
-      "depends_on": ["REQ-W09"],
+      "task_ids": [
+        "W22A"
+      ],
+      "scope_ids": [
+        "SCOPE-FIN-01",
+        "SCOPE-FIN-02",
+        "SCOPE-FIN-03"
+      ],
+      "finding_ids": [
+        "U05"
+      ],
+      "depends_on": [
+        "REQ-W09"
+      ],
       "work_item_ids": [],
       "allowed_change_paths": [],
       "release_batch_id": "B2",
       "target_environment": "https://clinic.boonai.cn/",
-      "components": ["TO_BE_SCOPED_BEFORE_IMPLEMENTATION"],
+      "components": [
+        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+      ],
       "implementation_status": "NOT_STARTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
@@ -1277,15 +1583,28 @@
       "acceptance_criteria": [
         "真实退款/返库分别授权且可对账；超时成功/部分失败/撤销/审计失败恢复；不重复收费或扣库。"
       ],
-      "task_ids": ["W22B"],
-      "scope_ids": ["SCOPE-FIN-01", "SCOPE-FIN-02", "SCOPE-FIN-03"],
-      "finding_ids": ["U05"],
-      "depends_on": ["REQ-W10", "REQ-W22A"],
+      "task_ids": [
+        "W22B"
+      ],
+      "scope_ids": [
+        "SCOPE-FIN-01",
+        "SCOPE-FIN-02",
+        "SCOPE-FIN-03"
+      ],
+      "finding_ids": [
+        "U05"
+      ],
+      "depends_on": [
+        "REQ-W10",
+        "REQ-W22A"
+      ],
       "work_item_ids": [],
       "allowed_change_paths": [],
       "release_batch_id": "B2",
       "target_environment": "https://clinic.boonai.cn/",
-      "components": ["TO_BE_SCOPED_BEFORE_IMPLEMENTATION"],
+      "components": [
+        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+      ],
       "implementation_status": "NOT_STARTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
@@ -1315,7 +1634,9 @@
       "acceptance_criteria": [
         "临床时区/UTC审计、跨日更正、钱箱差异/原单追溯、100+今日板恢复，实际ERP回查。"
       ],
-      "task_ids": ["W22C"],
+      "task_ids": [
+        "W22C"
+      ],
       "scope_ids": [
         "SCOPE-FIN-01",
         "SCOPE-FIN-02",
@@ -1324,13 +1645,22 @@
         "SCOPE-OPS-02",
         "SCOPE-OPS-03"
       ],
-      "finding_ids": ["U04", "U05"],
-      "depends_on": ["REQ-W22A", "REQ-W22B", "REQ-W07"],
+      "finding_ids": [
+        "U04",
+        "U05"
+      ],
+      "depends_on": [
+        "REQ-W22A",
+        "REQ-W22B",
+        "REQ-W07"
+      ],
       "work_item_ids": [],
       "allowed_change_paths": [],
       "release_batch_id": "B2",
       "target_environment": "https://clinic.boonai.cn/",
-      "components": ["TO_BE_SCOPED_BEFORE_IMPLEMENTATION"],
+      "components": [
+        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+      ],
       "implementation_status": "NOT_STARTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
@@ -1360,7 +1690,9 @@
       "acceptance_criteria": [
         "平台/诊所管理员/医生/护士身份真实与权限拒绝、停用/会话吊销、患者范围/审计失败；合成和现场等级分列。"
       ],
-      "task_ids": ["W23A"],
+      "task_ids": [
+        "W23A"
+      ],
       "scope_ids": [
         "SCOPE-IAM-01",
         "SCOPE-IAM-02",
@@ -1379,13 +1711,21 @@
         "SCOPE-CONT-02",
         "SCOPE-TRAIN-01"
       ],
-      "finding_ids": ["U02", "U11"],
-      "depends_on": ["REQ-W03", "REQ-W10"],
+      "finding_ids": [
+        "U02",
+        "U11"
+      ],
+      "depends_on": [
+        "REQ-W03",
+        "REQ-W10"
+      ],
       "work_item_ids": [],
       "allowed_change_paths": [],
       "release_batch_id": "B1",
       "target_environment": "https://clinic.boonai.cn/",
-      "components": ["TO_BE_SCOPED_BEFORE_IMPLEMENTATION"],
+      "components": [
+        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+      ],
       "implementation_status": "NOT_STARTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
@@ -1415,7 +1755,9 @@
       "acceptance_criteria": [
         "当前版本RPO/RTO与隔离恢复实证、正式v1打印字段、告警/值守与纸质对账；缺设备/签字记BLOCKED，不伪造通过。"
       ],
-      "task_ids": ["W23B"],
+      "task_ids": [
+        "W23B"
+      ],
       "scope_ids": [
         "SCOPE-OPS-01",
         "SCOPE-OPS-02",
@@ -1430,13 +1772,21 @@
         "SCOPE-CONT-02",
         "SCOPE-TRAIN-01"
       ],
-      "finding_ids": ["U06", "U11"],
-      "depends_on": ["REQ-W02", "REQ-W22C"],
+      "finding_ids": [
+        "U06",
+        "U11"
+      ],
+      "depends_on": [
+        "REQ-W02",
+        "REQ-W22C"
+      ],
       "work_item_ids": [],
       "allowed_change_paths": [],
       "release_batch_id": "B2",
       "target_environment": "https://clinic.boonai.cn/",
-      "components": ["TO_BE_SCOPED_BEFORE_IMPLEMENTATION"],
+      "components": [
+        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+      ],
       "implementation_status": "NOT_STARTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
@@ -1466,7 +1816,9 @@
       "acceptance_criteria": [
         "范围项无漏发/退版；失败回退且保留原件；线上逐项验证后才PRODUCTION_VERIFIED。整体分母未齐不称整系统完成。"
       ],
-      "task_ids": ["W24"],
+      "task_ids": [
+        "W24"
+      ],
       "scope_ids": [
         "SCOPE-CLIN-01",
         "SCOPE-CLIN-02",
@@ -1484,13 +1836,21 @@
         "SCOPE-CONT-02",
         "SCOPE-TRAIN-01"
       ],
-      "finding_ids": ["U10", "U11", "GOV03"],
-      "depends_on": ["REQ-W02"],
+      "finding_ids": [
+        "U10",
+        "U11",
+        "GOV03"
+      ],
+      "depends_on": [
+        "REQ-W02"
+      ],
       "work_item_ids": [],
       "allowed_change_paths": [],
       "release_batch_id": "B7",
       "target_environment": "https://clinic.boonai.cn/",
-      "components": ["TO_BE_SCOPED_BEFORE_IMPLEMENTATION"],
+      "components": [
+        "TO_BE_SCOPED_BEFORE_IMPLEMENTATION"
+      ],
       "implementation_status": "NOT_STARTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",

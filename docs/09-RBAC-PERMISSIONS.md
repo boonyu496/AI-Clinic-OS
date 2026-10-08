@@ -177,3 +177,8 @@ ACI-0224 / ADR-033 增加平台运营动作：
 药品资料与供应商登记复用 `DRUG_CATALOG_WRITE`（现有授权目录中的 CLINIC_ADMIN 或 PLATFORM_ADMIN，且必须具备当前诊所有效 membership）；进货核对/草稿更新/确认收货复用 `DRUG_INTAKE_WRITE`（NURSE 或 CLINIC_ADMIN）；货位维护复用 `DRUG_SHELF_LOCATION_WRITE`。所有接口核验可信 principal、active tenant/clinic membership、当前资源与状态；调用方自报角色不授权。SOLO 医生采用既有复合角色配置，不自动授予权限。审计角色取当前范围的实际允许角色，不能取另一诊所首个 assignment。建档/经营候选不自动生成临床药品映射，独立人工映射遵循 ADR-032；库存收货不授予处方签署权。见 [实施报告](governance/DRUG-IMPORT-IMPLEMENTATION-2026-10-07.md)。
 
 2026-10-07 原单修订复用 DRUG_INTAKE_WRITE，仍受 tenant/clinic、草稿版本、单据状态、持久操作租约约束；不能因此扩大已提交记录修改或财务权限。供货公司选择和金额再次确认由操作者进行；不新增发票/应付/付款权限。实验室 API 只允许原生未提交 Purchase Receipt 更新，正式发布仍需生产字段和最小权限独立验证。
+
+
+## 2026-10-08 ACI-0317软件后继
+
+W03继续保留专属GLOBAL平台角色；本人MFA复用现有服务端授权，不授予患者/签方权。

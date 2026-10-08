@@ -1,0 +1,10 @@
+$ vitest run
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0317-platform-identity/Clinic Management System/services/integration
+
+
+ Test Files  223 passed | 16 skipped (239)
+      Tests  1795 passed | 40 skipped (1835)
+   Start at  12:42:45
+   Duration  24.53s (transform 73.31s, setup 0ms, import 179.31s, tests 147.35s, environment 32ms)
+

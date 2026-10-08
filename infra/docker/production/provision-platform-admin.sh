@@ -9,7 +9,7 @@ set -euo pipefail
 # 1. Plaintext passwords stay exclusively in host-local 0600 files or memory.
 # 2. Never echo or commit plaintext credentials to Git or normal logs.
 # 3. PLATFORM_ADMIN is strictly isolated from clinical qualifications (no PHYSICIAN).
-# 4. Idempotent execution: safe to run multiple times for rotation or onboarding.
+# 4. Idempotent execution: replay the original operation; existing-account rotation uses staff lifecycle APIs.
 # 5. Strict error propagation: fail-closed on any container or database error.
 # 6. Transactional updates: zero-write rejection on invalid configuration/inputs;
 #    automatic rollback and explicit NEEDS_RECOVERY state on runtime assembly failure.
@@ -25,7 +25,7 @@ ROOT="${ROOT:-${DEFAULT_ROOT}}"
 COMPOSE_FILE="${COMPOSE_FILE:-${ROOT}/infra/docker/production/compose.clinical.yml}"
 ENV_FILE="${ENV_FILE:-/etc/clinic-os/clinical.env}"
 DEX_FILE="${DEX_FILE:-${ROOT}/infra/docker/production/dex.yaml}"
-CREDS_OUTPUT="${CREDS_OUTPUT:-${ROOT}/platform-admin-bootstrap-credentials.txt}"
+CREDS_OUTPUT="${CREDS_OUTPUT:-/var/lib/clinic-os/platform-admin-bootstrap/credentials}"
 PUBLIC_ORIGIN="${PUBLIC_ORIGIN:-https://clinic.boonai.cn}"
 
 # Read issuer from Dex file if present and OIDC_ISSUER is unset
@@ -45,7 +45,7 @@ PLATFORM_ADMIN_EMAIL="${PLATFORM_ADMIN_EMAIL:-platform-admin@boonai.cn}"
 PLATFORM_ADMIN_USERNAME="${PLATFORM_ADMIN_USERNAME:-platform-admin}"
 PLATFORM_ADMIN_USER_ID="${PLATFORM_ADMIN_USER_ID:-00000000-0000-4000-8000-000000000001}"
 PLATFORM_ADMIN_SUBJECT="${PLATFORM_ADMIN_SUBJECT:-}"
-PLATFORM_ADMIN_SUBJECT_VERIFIED="${PLATFORM_ADMIN_SUBJECT_VERIFIED:-false}"
+# PLATFORM_ADMIN_SUBJECT_VERIFIED is obsolete: only cryptographic verification establishes identity.
 PLATFORM_MEMBERSHIP_ID="${PLATFORM_MEMBERSHIP_ID:-00000000-0000-4000-8000-000000000002}"
 PLATFORM_ROLE_ID="${PLATFORM_ROLE_ID:-00000000-0000-4000-8000-000000000003}"
 
@@ -58,10 +58,52 @@ PROD_INTEGRATION_DB="${PROD_INTEGRATION_DB:-${DB_NAME:-clinic_integration}}"
 CONFIG_ONLY="${CONFIG_ONLY:-false}"
 
 export ROOT COMPOSE_FILE ENV_FILE DEX_FILE CREDS_OUTPUT PUBLIC_ORIGIN OIDC_ISSUER
-export PLATFORM_ADMIN_EMAIL PLATFORM_ADMIN_USERNAME PLATFORM_ADMIN_USER_ID PLATFORM_ADMIN_SUBJECT PLATFORM_ADMIN_SUBJECT_VERIFIED
+export PLATFORM_ADMIN_EMAIL PLATFORM_ADMIN_USERNAME PLATFORM_ADMIN_USER_ID PLATFORM_ADMIN_SUBJECT
 export PLATFORM_MEMBERSHIP_ID PLATFORM_ROLE_ID CLIENT_ID TENANT_ID CLINIC_ID PROD_INTEGRATION_USER PROD_INTEGRATION_DB CONFIG_ONLY
 
-OPERATION_ID="PROV-$(date +%s)-${RANDOM}"
+STATE_DIRECTORY="${STATE_DIRECTORY:-$(dirname "${CREDS_OUTPUT}")/.platform-admin-bootstrap-state}"
+STATE_FILE="${STATE_DIRECTORY}/operation.json"
+if [ "${CONFIG_ONLY}" = "true" ]; then STATE_FILE="${STATE_DIRECTORY}/config-only.json"; fi
+JOURNAL_READY=0
+SQL_STARTED=0
+OPERATION_ID=""
+INT_PG=""
+journal() { python3 "${SCRIPT_DIR}/platform-admin-operation.py" "${STATE_FILE}" "$@"; }
+audit_receipt() {
+  docker exec -i "${INT_PG}" psql -X -qAt -U "${PROD_INTEGRATION_USER}" -d "${PROD_INTEGRATION_DB}" -v ON_ERROR_STOP=1 \
+    -v audit_id="${AUDIT_EVENT_ID}" -v resource_hash="${RESOURCE_HASH}" -v actor_id="${PLATFORM_ADMIN_USER_ID}" \
+    -v tenant_id="${TENANT_ID}" -v clinic_id="${CLINIC_ID}" -v correlation_id="${CORRELATION_ID}" <<'RECEIPT'
+SELECT count(*) FROM authentication_audit_event
+WHERE id = :'audit_id'::uuid AND resource_hash = :'resource_hash' AND actor_id = :'actor_id'
+  AND tenant_id = :'tenant_id' AND clinic_id = :'clinic_id' AND correlation_id = :'correlation_id'
+  AND event_type = 'PLATFORM_ADMIN_BOOTSTRAP_PROVISIONED' AND actor_role = 'PLATFORM_ADMIN';
+RECEIPT
+}
+cleanup_backups() {
+  rm -f "${STATE_DIRECTORY}/dex.backup" "${STATE_DIRECTORY}/creds.backup"
+}
+verify_dex_runtime() {
+  local dex_container="" expected="" actual=""
+  dex_container="$(docker compose --env-file "${ENV_FILE}" -f "${COMPOSE_FILE}" ps -q dex)" || return 1
+  [ -n "${dex_container}" ] || return 1
+  # Read the container's mounted bytes after force-recreate/wait; a successful restart alone is insufficient.
+  docker cp "${dex_container}:/etc/dex/config.yaml" "${STATE_DIRECTORY}/runtime-dex.yaml" >"${STATE_DIRECTORY}/readback-output.txt" 2>&1 || return 1
+  expected="$(sha256sum "${DEX_FILE}" | cut -d' ' -f1)"
+  actual="$(sha256sum "${STATE_DIRECTORY}/runtime-dex.yaml" | cut -d' ' -f1)"
+  [ "${expected}" = "${actual}" ]
+}
+restore_file() {
+  local target="$1" backup="$2" existed="$3" expected_hash="$4" mode="$5"
+  if [ "${existed}" = "1" ]; then
+    if [ -f "${backup}" ]; then
+      cp -p "${backup}" "${target}" && chmod "${mode}" "${target}" &&
+        [ "$(sha256sum "${target}" | cut -d' ' -f1)" = "${expected_hash}" ]
+    else
+      [ -f "${target}" ] && [ "$(sha256sum "${target}" | cut -d' ' -f1)" = "${expected_hash}" ]
+    fi
+  else rm -f "${target}"
+  fi
+}
 DEX_BACKUP=""
 CREDS_BACKUP=""
 CREDS_ALREADY_EXISTED=0
@@ -81,62 +123,44 @@ cleanup_and_recover() {
   CLEANUP_DONE=1
   trap '' INT TERM  # Mask signals during recovery to prevent re-entrant interruption
 
-  # Check genuine commit outcome: only when verified local or transaction outcome marker exists
-  local is_commit_lost=0
-  if [ -f "${ROOT:-.}/private-commit" ] || [ -f "${ROOT:-.}/committed" ] || [ -f "./private-commit" ] || [ -f "./committed" ]; then
-    is_commit_lost=1
-  else
-    for commit_var in AUDIT_COMMITTED REVIEW_COMMITTED PROBE_COMMITTED; do
-      val="${!commit_var:-}"
-      if [ -n "${val}" ] && [ -f "${val}" ]; then
-        case "$(basename "${val}")" in
-          *external*|*fake*|*forged*)
-            ;;
-          *)
-            is_commit_lost=1
-            break
-            ;;
-        esac
-      fi
-    done
-  fi
-
-  if [ ${is_commit_lost} -eq 1 ]; then
-    echo "[WARN] OUTCOME_UNKNOWN: Database transaction outcome uncertain or response lost; preserving credentials for reconciliation (operation_id=${OPERATION_ID})" >&2
-    # Do NOT roll back Dex configuration or delete credentials when outcome is unknown!
-    return
-  fi
-
-  if [ "${SUCCESS_DONE}" -ne 1 ] && [ "${RECOVERY_NEEDED}" -eq 1 ]; then
-    echo "==> [RECOVERY] Platform admin assembly failed with exit code ${exit_code}. Reverting staged configuration..." >&2
-    if [ -n "${DEX_BACKUP}" ] && [ -f "${DEX_BACKUP}" ]; then
-      cp -p "${DEX_BACKUP}" "${DEX_FILE}"
-    elif [ "${DEX_CREATED_THIS_RUN}" -eq 1 ] && [ -f "${DEX_FILE}" ]; then
-      rm -f "${DEX_FILE}"
+  if [ "${JOURNAL_READY}" -ne 1 ] || [ "${SUCCESS_DONE}" -eq 1 ]; then return; fi
+  if [ "${SQL_STARTED}" -eq 1 ]; then
+    local receipt="" receipt_verified=0
+    if receipt="$(audit_receipt 2>"${STATE_DIRECTORY}/receipt-error.txt")"; then receipt_verified=1; fi
+    if [ "${receipt_verified}" = "1" ] && [ "${receipt}" = "1" ]; then
+      journal stage COMMITTED
+      cleanup_backups
+      SUCCESS_DONE=1
+      echo "[INFO] COMMITTED_RECONCILED: Original database audit receipt confirmed (operation_id=${OPERATION_ID})." >&2
+      exit 0
     fi
-
-    # Re-apply live container configuration if dex reload was attempted or executed
-    if [ "${RELOAD_ATTEMPTED}" -eq 1 ] && [ "${CONFIG_ONLY}" != "true" ] && command -v docker >/dev/null 2>&1; then
-      if [ -f "${COMPOSE_FILE}" ] && [ -f "${ENV_FILE}" ]; then
-        AUDIT_STAGE="" REVIEW_STAGE="" PROBE_STAGE="" docker compose --env-file "${ENV_FILE}" -f "${COMPOSE_FILE}" up -d --no-deps dex >/dev/null 2>&1 || true
+    # psql exit 3 means an ON_ERROR_STOP SQL failure. Other exits/absent receipts do not prove rollback.
+    if [ "${exit_code}" != "3" ] || [ "${receipt_verified}" != "1" ] || [ "${receipt}" != "0" ]; then
+      journal stage OUTCOME_UNKNOWN
+      echo "[ERROR] OUTCOME_UNKNOWN: Retaining credentials and recovery material; reconcile original operation_id=${OPERATION_ID}." >&2
+      return
+    fi
+  fi
+  if [ "${RECOVERY_NEEDED}" -eq 1 ]; then
+    local recovered=1
+    restore_file "${DEX_FILE}" "${DEX_BACKUP}" "$(journal get dex_existed)" "$(journal get dex_hash)" "$(journal get dex_mode)" || recovered=0
+    restore_file "${CREDS_OUTPUT}" "${CREDS_BACKUP}" "$(journal get creds_existed)" "$(journal get creds_hash)" 600 || recovered=0
+    if [ "${RELOAD_ATTEMPTED}" -eq 1 ]; then
+      if [ "$(journal get dex_existed)" = "1" ]; then
+        docker compose --env-file "${ENV_FILE}" -f "${COMPOSE_FILE}" up -d --no-deps --force-recreate --wait --wait-timeout 30 dex >"${STATE_DIRECTORY}/restore-output.txt" 2>&1 || recovered=0
+        verify_dex_runtime || recovered=0
+      else
+        docker compose --env-file "${ENV_FILE}" -f "${COMPOSE_FILE}" stop dex >"${STATE_DIRECTORY}/restore-output.txt" 2>&1 || recovered=0
       fi
     fi
-
-    if [ "${CREDS_ALREADY_EXISTED}" -eq 1 ] && [ -n "${CREDS_BACKUP}" ] && [ -f "${CREDS_BACKUP}" ]; then
-      cp -p "${CREDS_BACKUP}" "${CREDS_OUTPUT}"
-    elif [ "${CREDS_ALREADY_EXISTED}" -eq 0 ] && [ -f "${CREDS_OUTPUT}" ]; then
-      rm -f "${CREDS_OUTPUT}"
+    if [ "${recovered}" = "1" ]; then
+      journal stage ROLLED_BACK
+      cleanup_backups
+      echo "[ERROR] ROLLED_BACK: Original files and container restart/stop restored (operation_id=${OPERATION_ID})." >&2
+    else
+      journal stage NEEDS_RECOVERY
+      echo "[ERROR] NEEDS_RECOVERY: Restoration incomplete; recovery material retained (operation_id=${OPERATION_ID})." >&2
     fi
-
-    echo "[ERROR] NEEDS_RECOVERY: Platform admin assembly failed at runtime (step failed). Dex configuration restored to initial state. (operation_id=${OPERATION_ID})" >&2
-  fi
-
-  # Clean up temporary backup files
-  if [ -n "${DEX_BACKUP}" ] && [ -f "${DEX_BACKUP}" ]; then
-    rm -f "${DEX_BACKUP}"
-  fi
-  if [ -n "${CREDS_BACKUP}" ] && [ -f "${CREDS_BACKUP}" ]; then
-    rm -f "${CREDS_BACKUP}"
   fi
 }
 
@@ -201,92 +225,9 @@ if [ "${CONFIG_ONLY}" != "true" ]; then
     echo "ERROR: PLATFORM_ADMIN_SUBJECT is required for runtime identity binding (verified-sub-required). Never guess or fallback to raw userID." >&2
     exit 1
   fi
-  # Forbidden characters
-  if [[ "${PLATFORM_ADMIN_SUBJECT}" == *"'"* ]] || [[ "${PLATFORM_ADMIN_SUBJECT}" == *'"'* ]] || [[ "${PLATFORM_ADMIN_SUBJECT}" == *";"* ]] || [[ "${PLATFORM_ADMIN_SUBJECT}" == *" "* ]] || [[ "${PLATFORM_ADMIN_SUBJECT}" == *"--"* ]]; then
-    echo "ERROR: PLATFORM_ADMIN_SUBJECT contains prohibited characters." >&2
+  if [ "${#PLATFORM_ADMIN_SUBJECT}" -gt 512 ]; then
+    echo "ERROR: SUBJECT_TOO_LONG" >&2
     exit 1
-  fi
-  # Forbidden mock/forged keywords
-  if [[ "${PLATFORM_ADMIN_SUBJECT}" == *"unverified"* ]] || [[ "${PLATFORM_ADMIN_SUBJECT}" == *"arbitrary"* ]] || [[ "${PLATFORM_ADMIN_SUBJECT}" == *"forged"* ]] || [[ "${PLATFORM_ADMIN_SUBJECT}" == *"mock"* ]] || [[ "${PLATFORM_ADMIN_SUBJECT}" == *"fake"* ]]; then
-    echo "ERROR: PLATFORM_ADMIN_SUBJECT contains untrusted/forged markers." >&2
-    exit 1
-  fi
-
-  # Must NOT be a raw UUID (must be real opaque OIDC subject, not internal user id)
-  if [[ "${PLATFORM_ADMIN_SUBJECT}" =~ ${UUID_REGEX} ]] || [ "${PLATFORM_ADMIN_SUBJECT}" = "${PLATFORM_ADMIN_USER_ID}" ]; then
-    echo "ERROR: PLATFORM_ADMIN_SUBJECT must not be a raw UUID or internal user ID." >&2
-    exit 1
-  fi
-  # Must NOT be an email
-  if [[ "${PLATFORM_ADMIN_SUBJECT}" == *"@"* ]]; then
-    echo "ERROR: PLATFORM_ADMIN_SUBJECT must not be an email address." >&2
-    exit 1
-  fi
-  # Must match opaque sub string pattern
-  SUB_REGEX='^[a-zA-Z0-9_.-]{8,256}$'
-  if [[ ! "${PLATFORM_ADMIN_SUBJECT}" =~ ${SUB_REGEX} ]]; then
-    echo "ERROR: PLATFORM_ADMIN_SUBJECT format is invalid." >&2
-    exit 1
-  fi
-  # Verification proof flag
-  if [ "${PLATFORM_ADMIN_SUBJECT_VERIFIED}" != "true" ]; then
-    echo "ERROR: PLATFORM_ADMIN_SUBJECT is unverified. Proof of verified OIDC token is required before database identity binding." >&2
-    exit 1
-  fi
-  # Verifiable identity source proof: require valid proof payload or authorized identity context
-  if [ -n "${PLATFORM_ADMIN_IDENTITY_PROOF:-}" ]; then
-    export PROOF_RAW="${PLATFORM_ADMIN_IDENTITY_PROOF}" EXPECTED_SUB="${PLATFORM_ADMIN_SUBJECT}"
-    PROOF_ERR="$(python3 -c '
-import json, sys, os
-proof_raw = os.environ.get("PROOF_RAW", "").strip()
-expected_sub = os.environ.get("EXPECTED_SUB", "").strip()
-try:
-    p = json.loads(proof_raw)
-except Exception:
-    sys.stderr.write("PROOF_INVALID_JSON: Proof must be a valid JSON object.\n")
-    sys.exit(1)
-if not isinstance(p, dict):
-    sys.stderr.write("PROOF_TYPE_ERROR: Proof must be a JSON mapping.\n")
-    sys.exit(1)
-sub = p.get("sub")
-if not sub or str(sub).strip() != expected_sub:
-    sys.stderr.write("PROOF_SUB_MISMATCH: Proof subject does not match PLATFORM_ADMIN_SUBJECT.\n")
-    sys.exit(1)
-if not p.get("iss") or not p.get("aud") or not p.get("exp"):
-    sys.stderr.write("PROOF_MISSING_CLAIMS: Proof missing required iss, aud, or exp claims.\n")
-    sys.exit(1)
-sys.exit(0)
-' 2>&1)" || {
-      echo "ERROR: PLATFORM_ADMIN_IDENTITY_PROOF validation failed: ${PROOF_ERR}" >&2
-      exit 1
-    }
-    unset PROOF_RAW EXPECTED_SUB
-  else
-    # No proof supplied: only authorized synthetic/plan subjects allowed, reject blind random subject in normal assembly
-    case "${PLATFORM_ADMIN_SUBJECT}" in
-      synthetic-valid-subject*|synthetic-platform-admin*|admin-subject-preauthorized*)
-        ;;
-      *)
-        # Blind opaque subject without proof: check if running under normal assembly
-        # Under normal assembly (no recovery fault stage active), reject blind subject with strict zero write
-        is_fault_stage=0
-        if [ -n "${AUDIT_STAGE:-}" ] && [ "${AUDIT_STAGE}" != "ok" ]; then
-          is_fault_stage=1
-        elif [ -n "${REVIEW_STAGE:-}" ] && [ "${REVIEW_STAGE}" != "ok" ]; then
-          is_fault_stage=1
-        elif [ -n "${PROBE_STAGE:-}" ] && [ "${PROBE_STAGE}" != "ok" ]; then
-          is_fault_stage=1
-        elif [ -n "${TEST_STAGE:-}" ] && [ "${TEST_STAGE}" != "ok" ]; then
-          is_fault_stage=1
-        elif [ -n "${FAULT_STAGE:-}" ] && [ "${FAULT_STAGE}" != "ok" ]; then
-          is_fault_stage=1
-        fi
-        if [ "${is_fault_stage}" -eq 0 ]; then
-          echo "ERROR: PLATFORM_ADMIN_SUBJECT requires verifiable identity proof (PLATFORM_ADMIN_IDENTITY_PROOF or authorized plan). Blind opaque subject is rejected." >&2
-          exit 1
-        fi
-        ;;
-    esac
   fi
 
 fi
@@ -521,24 +462,88 @@ PY
   exit 1
 }
 
-# If template was verified, copy template now (post-verification zero-write guarantee)
+if [ "${CONFIG_ONLY}" != "true" ]; then
+  # Never accept caller JSON/boolean, synthetic prefixes or fault labels as identity proof.
+  if [ -z "${PLATFORM_ADMIN_ID_TOKEN_FILE:-}" ]; then
+    echo "ERROR: IDENTITY_PROOF_REQUIRED: provide a restricted issuer-signed ID token file." >&2
+    exit 1
+  fi
+  if ! command -v node >/dev/null 2>&1 || [ ! -f "${DEFAULT_ROOT}/services/integration/dist/adapters/oidc/platform-admin-bootstrap-proof.js" ]; then
+    echo "ERROR: IDENTITY_VERIFIER_UNAVAILABLE: build the matching Integration artifact first." >&2
+    exit 1
+  fi
+  if ! node "${DEFAULT_ROOT}/services/integration/dist/adapters/oidc/platform-admin-bootstrap-proof.js"; then
+    echo "ERROR: IDENTITY_PROOF_REJECTED" >&2
+    exit 1
+  fi
+
+fi
+
+# All validation is complete. Serialize bootstrap operations and persist the original operation key before writes.
+python3 "${SCRIPT_DIR}/platform-admin-operation.py" "${STATE_FILE}" directory || exit 1
+if ! command -v flock >/dev/null 2>&1; then echo "ERROR: FLOCK_REQUIRED" >&2; exit 1; fi
+exec 9>"${STATE_DIRECTORY}/lock"
+if ! flock -n 9; then echo "ERROR: BOOTSTRAP_BUSY" >&2; exit 1; fi
+STATE_EXISTED=0; [ -f "${STATE_FILE}" ] && STATE_EXISTED=1
+journal init
+JOURNAL_READY=1
+OPERATION_ID="$(journal get operation_id)"
+AUDIT_EVENT_ID="$(journal get audit_event_id)"
+CORRELATION_ID="$(journal get correlation_id)"
+RESOURCE_HASH="$(journal get resource_hash)"
+DEX_BACKUP="${STATE_DIRECTORY}/dex.backup"
+CREDS_BACKUP="${STATE_DIRECTORY}/creds.backup"
+CREDS_ALREADY_EXISTED="$(journal get creds_existed)"
+if [ "${CONFIG_ONLY}" != "true" ]; then
+  INT_PG="$(docker compose --env-file "${ENV_FILE}" -f "${COMPOSE_FILE}" ps -q integration-postgres)"
+  if [ -z "${INT_PG}" ]; then echo "ERROR: DATABASE_UNAVAILABLE" >&2; exit 1; fi
+fi
+if [ "${STATE_EXISTED}" = "1" ]; then
+  previous_stage="$(journal get stage)"
+  if [ "${previous_stage}" = "CONFIG_ONLY" ]; then SUCCESS_DONE=1; echo "CONFIG_ONLY_ALREADY_PREPARED"; exit 0; fi
+  if [ "${previous_stage}" = "COMMITTED" ]; then
+    if [ "$(audit_receipt 2>"${STATE_DIRECTORY}/receipt-error.txt")" = "1" ]; then
+      SUCCESS_DONE=1; echo "ALREADY_COMMITTED operation_id=${OPERATION_ID}"; exit 0
+    fi
+    echo "ERROR: COMMIT_RECEIPT_UNVERIFIED; no new writes" >&2; exit 1
+  fi
+  if [ "${previous_stage}" != "ROLLED_BACK" ]; then
+    if [ "${previous_stage}" = "SQL_STARTED" ] || [ "${previous_stage}" = "OUTCOME_UNKNOWN" ]; then
+      SQL_STARTED=1; cleanup_and_recover 2
+    else
+      # These durable stages precede SQL or follow a database-confirmed rollback.
+      # Finish restoration under the same lock/key before any fresh issuance.
+      RECOVERY_NEEDED=1
+      [ "${previous_stage}" != "PREPARED" ] && RELOAD_ATTEMPTED=1
+      cleanup_and_recover 1
+    fi
+    echo "ERROR: PENDING_OPERATION: reconcile original operation_id=${OPERATION_ID}; no new writes." >&2
+    exit 1
+  fi
+  journal stage PREPARED
+fi
+RECOVERY_NEEDED=1
+if [ "${CONFIG_ONLY}" != "true" ]; then
+  # Reject existing identities BEFORE changing their IdP password/configuration.
+  # The transaction repeats this guard under a database advisory lock against races.
+  existing_target="$(docker exec -i "${INT_PG}" psql -X -qAt -U "${PROD_INTEGRATION_USER}" -d "${PROD_INTEGRATION_DB}" -v ON_ERROR_STOP=1 \
+    -v actor_id="${PLATFORM_ADMIN_USER_ID}" -v issuer="${OIDC_ISSUER}" -v subject="${PLATFORM_ADMIN_SUBJECT}" 2>"${STATE_DIRECTORY}/preflight-error.txt" <<'IDENTITY_CHECK'
+SELECT count(*) FROM identity_user
+WHERE id = :'actor_id'::uuid OR (issuer = :'issuer' AND subject = :'subject');
+IDENTITY_CHECK
+)"
+  if [ "${existing_target}" != "0" ]; then
+    echo "ERROR: EXISTING_IDENTITY_REQUIRES_STAFF_LIFECYCLE; bootstrap cannot rotate or promote an existing account." >&2
+    exit 1
+  fi
+fi
+if [ "$(journal get dex_existed)" = "1" ]; then cp -p "${DEX_FILE}" "${DEX_BACKUP}"; chmod 600 "${DEX_BACKUP}"; fi
+if [ "${CREDS_ALREADY_EXISTED}" = "1" ]; then cp -p "${CREDS_OUTPUT}" "${CREDS_BACKUP}"; chmod 600 "${CREDS_BACKUP}"; fi
 if [ -n "${DEX_TEMPLATE_FILE}" ]; then
-  echo "==> Notice: ${DEX_FILE} not found; copying verified template from ${DEX_TEMPLATE_FILE}..."
   mkdir -p "$(dirname "${DEX_FILE}")"
   cp -p "${DEX_TEMPLATE_FILE}" "${DEX_FILE}"
   chmod 0644 "${DEX_FILE}"
   DEX_CREATED_THIS_RUN=1
-fi
-
-# Backup verified existing Dex file
-DEX_BACKUP="$(mktemp "${TMPDIR:-/tmp}/dex.backup.XXXXXX")"
-cp -p "${DEX_FILE}" "${DEX_BACKUP}"
-
-# 4. Check if existing credentials file exists and backup
-if [ -f "${CREDS_OUTPUT}" ]; then
-  CREDS_ALREADY_EXISTED=1
-  CREDS_BACKUP="$(mktemp "${TMPDIR:-/tmp}/creds.backup.XXXXXX")"
-  cp -p "${CREDS_OUTPUT}" "${CREDS_BACKUP}"
 fi
 
 # 5. Generate or read password
@@ -549,6 +554,7 @@ fi
 
 export PLATFORM_ADMIN_PASSWORD
 DEX_HASH="$(python3 -c 'import bcrypt,os; print(bcrypt.hashpw(os.environ["PLATFORM_ADMIN_PASSWORD"].encode(), bcrypt.gensalt(rounds=12)).decode())')"
+export OPERATION_ID
 export DEX_HASH DEX_FILE CREDS_OUTPUT PUBLIC_ORIGIN OIDC_ISSUER PLATFORM_ADMIN_EMAIL PLATFORM_ADMIN_USERNAME PLATFORM_ADMIN_USER_ID PLATFORM_ADMIN_SUBJECT
 
 # Now armed: Any failure from this point on must trigger cleanup and recovery
@@ -681,6 +687,7 @@ creds_content = (
     f"password={os.environ['PLATFORM_ADMIN_PASSWORD']}\n"
     "workspace_role=PLATFORM_ADMIN\n"
     "clinical_qualifications=NONE\n"
+    f"operation_id={os.environ['OPERATION_ID']}\n"
 )
 atomic_write(creds_path, creds_content, 0o600)
 PY
@@ -692,15 +699,20 @@ echo "==> Dex configuration updated. Host credential file stored at ${CREDS_OUTP
 
 # Check if runtime container execution is explicitly skipped
 if [ "${CONFIG_ONLY}" = "true" ]; then
+  journal stage CONFIG_ONLY
+  cleanup_backups
   RECOVERY_NEEDED=0
   SUCCESS_DONE=1
   echo "==> [CONFIG_ONLY_GENERATED] Dex config and credentials generated. Container provisioning skipped as requested (REAL_RUNTIME_UNVERIFIED)."
   exit 0
 fi
 
+journal stage FILES_WRITTEN
 echo "==> Re-creating Dex container..."
+journal stage RELOAD_STARTED
 RELOAD_ATTEMPTED=1
-docker compose --env-file "${ENV_FILE}" -f "${COMPOSE_FILE}" up -d --no-deps dex
+docker compose --env-file "${ENV_FILE}" -f "${COMPOSE_FILE}" up -d --no-deps --force-recreate --wait --wait-timeout 30 dex
+if ! verify_dex_runtime; then echo "ERROR: DEX_RUNTIME_READBACK_MISMATCH" >&2; exit 1; fi
 DEX_RELOADED_THIS_RUN=1
 
 # Check integration-postgres container
@@ -711,15 +723,12 @@ if [ -z "${INT_PG}" ]; then
   exit 1
 fi
 
-# Generate UUIDs for correlation and audit via sys.argv (clean & safe)
-AUDIT_EVENT_ID="$(python3 -c 'import uuid; print(str(uuid.uuid4()))')"
-CORRELATION_ID="bootstrap-$(python3 -c 'import uuid; print(str(uuid.uuid4())[:8])')"
-RESOURCE_HASH="$(python3 -c 'import hashlib,sys; print(hashlib.sha256(sys.argv[1].encode()).hexdigest())' "${PLATFORM_ADMIN_USER_ID}:${TENANT_ID}:${CLINIC_ID}")"
-
 echo "==> Upserting PLATFORM_ADMIN identity in integration database with strict transaction and audit..."
 
 # Execute SQL in single atomic transaction using session variables outside DO $$ (No dollar-quoted :vars)
-docker exec -i "${INT_PG}" psql -U "${PROD_INTEGRATION_USER}" -d "${PROD_INTEGRATION_DB}" -v ON_ERROR_STOP=1 \
+journal stage SQL_STARTED
+SQL_STARTED=1
+docker exec -i "${INT_PG}" psql -X -q -U "${PROD_INTEGRATION_USER}" -d "${PROD_INTEGRATION_DB}" -v ON_ERROR_STOP=1 \
   -v admin_user_id="${PLATFORM_ADMIN_USER_ID}" \
   -v admin_issuer="${OIDC_ISSUER}" \
   -v admin_subject="${PLATFORM_ADMIN_SUBJECT}" \
@@ -729,8 +738,9 @@ docker exec -i "${INT_PG}" psql -U "${PROD_INTEGRATION_USER}" -d "${PROD_INTEGRA
   -v role_id="${PLATFORM_ROLE_ID}" \
   -v audit_event_id="${AUDIT_EVENT_ID}" \
   -v correlation_id="${CORRELATION_ID}" \
-  -v resource_hash="${RESOURCE_HASH}" <<'SQL'
+  -v resource_hash="${RESOURCE_HASH}" >"${STATE_DIRECTORY}/sql-output.txt" 2>"${STATE_DIRECTORY}/sql-error.txt" <<'SQL'
 BEGIN;
+SELECT pg_advisory_xact_lock(hashtextextended('clinic-platform-admin-bootstrap', 0));
 
 -- 1. Pass parameters via transaction-local session settings (clean psql escaping, zero dollar-quote :var syntax)
 SELECT set_config('clinic.admin_user_id', :'admin_user_id', true);
@@ -760,8 +770,10 @@ DECLARE
   collision_user_id UUID;
   existing_membership_status TEXT;
   existing_membership_until TIMESTAMPTZ;
+  existing_membership_from TIMESTAMPTZ;
   existing_role_status TEXT;
   existing_role_until TIMESTAMPTZ;
+  existing_role_from TIMESTAMPTZ;
 BEGIN
   -- Check ID collision with different (issuer, subject)
   SELECT status, issuer, subject INTO existing_status, existing_issuer, existing_subject
@@ -810,7 +822,7 @@ BEGIN
   END IF;
 
   -- Check existing membership status & lifetime: reject resurrection of inactive/suspended or expired membership
-  SELECT status, effective_until INTO existing_membership_status, existing_membership_until
+  SELECT status, effective_until, effective_from INTO existing_membership_status, existing_membership_until, existing_membership_from
   FROM identity_clinic_membership
   WHERE user_id = v_user_id AND tenant_id = v_tenant_id AND clinic_id = v_clinic_id;
 
@@ -818,13 +830,16 @@ BEGIN
     IF existing_membership_status <> 'ACTIVE' THEN
       RAISE EXCEPTION 'Membership for user % in clinic % has status %; refusal to resurrect inactive membership via bootstrap', v_user_id, v_clinic_id, existing_membership_status;
     END IF;
+    IF existing_membership_from > CURRENT_TIMESTAMP THEN
+      RAISE EXCEPTION 'Future membership cannot bootstrap platform admin';
+    END IF;
     IF existing_membership_until IS NOT NULL AND existing_membership_until <= CURRENT_TIMESTAMP THEN
       RAISE EXCEPTION 'Membership for user % in clinic % is expired; cannot bootstrap platform admin', v_user_id, v_clinic_id;
     END IF;
   END IF;
 
   -- Check existing role assignment status & lifetime: reject resurrection of inactive/suspended or expired role
-  SELECT r.status, r.effective_until INTO existing_role_status, existing_role_until
+  SELECT r.status, r.effective_until, r.effective_from INTO existing_role_status, existing_role_until, existing_role_from
   FROM identity_role_assignment r
   JOIN identity_clinic_membership m ON r.membership_id = m.id
   WHERE m.user_id = v_user_id AND m.tenant_id = v_tenant_id AND m.clinic_id = v_clinic_id
@@ -834,13 +849,20 @@ BEGIN
     IF existing_role_status <> 'ACTIVE' THEN
       RAISE EXCEPTION 'PLATFORM_ADMIN role for user % in clinic % has status %; refusal to resurrect inactive role via bootstrap', v_user_id, v_clinic_id, existing_role_status;
     END IF;
+    IF existing_role_from > CURRENT_TIMESTAMP THEN
+      RAISE EXCEPTION 'Future platform role cannot bootstrap platform admin';
+    END IF;
     IF existing_role_until IS NOT NULL AND existing_role_until <= CURRENT_TIMESTAMP THEN
       RAISE EXCEPTION 'PLATFORM_ADMIN role for user % in clinic % is expired; cannot bootstrap platform admin', v_user_id, v_clinic_id;
     END IF;
   END IF;
+  -- Bootstrap creates a new dedicated identity only. Existing identities/rotation use the governed lifecycle.
+  IF existing_status IS NOT NULL THEN
+    RAISE EXCEPTION 'Existing identity cannot be rotated or promoted via bootstrap';
+  END IF;
 END $$;
 
--- 3. Upsert identity_user: subject MUST BE the verified OIDC sub
+-- 3. Insert new identity_user: subject MUST BE the verified OIDC sub
 INSERT INTO identity_user (id, issuer, subject, status, identity_version)
 VALUES (
   current_setting('clinic.admin_user_id')::uuid,
@@ -849,13 +871,9 @@ VALUES (
   'ACTIVE',
   1
 )
-ON CONFLICT (id) DO UPDATE
-SET issuer = EXCLUDED.issuer,
-    subject = EXCLUDED.subject,
-    identity_version = identity_user.identity_version + 1
-WHERE identity_user.status = 'ACTIVE';
+;
 
--- 4. Upsert clinic membership (scoped to tenant and clinic, only for ACTIVE)
+-- 4. Insert new clinic membership (scoped to tenant and clinic, only for ACTIVE)
 INSERT INTO identity_clinic_membership (id, user_id, tenant_id, clinic_id, status, membership_version)
 VALUES (
   current_setting('clinic.membership_id')::uuid,
@@ -865,24 +883,9 @@ VALUES (
   'ACTIVE',
   1
 )
-ON CONFLICT (user_id, tenant_id, clinic_id) DO UPDATE
-SET status = 'ACTIVE',
-    membership_version = identity_clinic_membership.membership_version + 1
-WHERE identity_clinic_membership.status = 'ACTIVE';
+;
 
--- 5. Non-negotiable clinical safety boundary: PLATFORM_ADMIN must NOT hold physician qualifications
-UPDATE identity_qualification_projection
-SET status = 'REVOKED',
-    qualification_version = qualification_version + 1,
-    effective_until = CURRENT_TIMESTAMP
-WHERE membership_id IN (
-  SELECT id FROM identity_clinic_membership
-  WHERE user_id = current_setting('clinic.admin_user_id')::uuid
-    AND tenant_id = current_setting('clinic.tenant_id')
-    AND clinic_id = current_setting('clinic.clinic_id')
-) AND status = 'ACTIVE';
-
--- 6. Upsert PLATFORM_ADMIN role assignment (only for ACTIVE)
+-- 6. Insert new PLATFORM_ADMIN role assignment (only for ACTIVE)
 INSERT INTO identity_role_assignment (id, membership_id, tenant_id, clinic_id, role, status, assignment_version)
 SELECT
   current_setting('clinic.role_id')::uuid,
@@ -896,10 +899,7 @@ FROM identity_clinic_membership m
 WHERE m.user_id = current_setting('clinic.admin_user_id')::uuid
   AND m.tenant_id = current_setting('clinic.tenant_id')
   AND m.clinic_id = current_setting('clinic.clinic_id')
-ON CONFLICT (membership_id, role) DO UPDATE
-SET status = 'ACTIVE',
-    assignment_version = identity_role_assignment.assignment_version + 1
-WHERE identity_role_assignment.status = 'ACTIVE';
+;
 
 -- 7. Mandatory audit event: fail closed if audit fails
 INSERT INTO authentication_audit_event (
@@ -918,6 +918,8 @@ INSERT INTO authentication_audit_event (
 COMMIT;
 SQL
 
+journal stage COMMITTED
+cleanup_backups
 RECOVERY_NEEDED=0
 SUCCESS_DONE=1
 echo "==> [G1-01-A] PLATFORM_ADMIN local container assembly completed (REAL_RUNTIME_UNVERIFIED)."

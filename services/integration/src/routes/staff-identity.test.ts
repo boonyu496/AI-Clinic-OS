@@ -616,6 +616,113 @@ describe("staff identity lifecycle API", () => {
     expect(current.json().data.workspaceRole).toBe("NURSE");
   });
 
+  it("enrolls the same platform-admin identity and enforces MFA before its GLOBAL session", async () => {
+    const repository = inMemoryRepository();
+    const admin = principal("PLATFORM_ADMIN");
+    admin.roleAssignments = [
+      {
+        role: "PLATFORM_ADMIN",
+        tenantId: "GLOBAL",
+        clinicId: "GLOBAL",
+        active: true,
+      },
+    ];
+    admin.clinicMemberships = [
+      { tenantId: "GLOBAL", clinicId: "GLOBAL", active: true },
+    ];
+    const app = buildStaffApp({
+      staffIdentityRepository: repository,
+      principalResolver: { resolve: vi.fn().mockResolvedValue(admin) },
+      mfaEnforcementEnabled: true,
+    });
+    const scoped = {
+      ...headers,
+      "x-tenant-id": "GLOBAL",
+      "x-clinic-id": "GLOBAL",
+    };
+    const enroll = vi.spyOn(repository, "startTotpEnrollment");
+    const register = vi.spyOn(repository, "registerSession");
+    const setup = await app.inject({
+      method: "POST",
+      url: "/v1/staff-identity/mfa/totp/setup",
+      headers: scoped,
+    });
+    expect(setup.statusCode).toBe(200);
+    expect(enroll).toHaveBeenCalledWith(
+      expect.objectContaining({
+        subjectId: admin.id,
+        tenantId: "GLOBAL",
+        clinicId: "GLOBAL",
+      }),
+    );
+    const { totpCodeAt } =
+      await import("../domain/staff-identity-lifecycle.js");
+    const good = totpCodeAt(
+      setup.json().data.secretBase32 as string,
+      Math.floor(FIXED_NOW.getTime() / 30000),
+    );
+    const bad = good === "000000" ? "999999" : "000000";
+    const confirmed = await app.inject({
+      method: "POST",
+      url: "/v1/staff-identity/mfa/totp/confirm",
+      headers: scoped,
+      payload: { code: good },
+    });
+    expect(confirmed.statusCode).toBe(200);
+    const missing = await app.inject({
+      method: "POST",
+      url: "/v1/staff-identity/sessions",
+      headers: scoped,
+    });
+    expect(missing.statusCode).toBe(401);
+    expect(missing.json().error.code).toBe("MFA_CHALLENGE_REQUIRED");
+    const invalid = await app.inject({
+      method: "POST",
+      url: "/v1/staff-identity/sessions",
+      headers: scoped,
+      payload: { mfaCode: bad },
+    });
+    expect(invalid.statusCode).toBe(401);
+    expect(invalid.json().error.code).toBe("MFA_CODE_INVALID");
+    expect(register).not.toHaveBeenCalled();
+    const valid = await app.inject({
+      method: "POST",
+      url: "/v1/staff-identity/sessions",
+      headers: scoped,
+      payload: { mfaCode: good },
+    });
+    expect(valid.statusCode).toBe(200);
+    expect(valid.json().data).toMatchObject({
+      workspaceRole: "PLATFORM_ADMIN",
+      tenantId: "GLOBAL",
+      clinicId: "GLOBAL",
+    });
+    expect(register).toHaveBeenCalledWith(
+      expect.objectContaining({
+        subjectId: admin.id,
+        tenantId: "GLOBAL",
+        clinicId: "GLOBAL",
+        mfaVerifiedAt: FIXED_NOW,
+      }),
+    );
+  });
+
+  it("rejects platform-admin MFA enrollment outside its exact membership scope", async () => {
+    const repository = inMemoryRepository();
+    const enroll = vi.spyOn(repository, "startTotpEnrollment");
+    const app = buildStaffApp({
+      staffIdentityRepository: repository,
+      principalResolver: resolverFor("PLATFORM_ADMIN"),
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/staff-identity/mfa/totp/setup",
+      headers: { ...headers, "x-tenant-id": "other-tenant" },
+    });
+    expect(response.statusCode).toBe(403);
+    expect(enroll).not.toHaveBeenCalled();
+  });
+
   it("returns PLATFORM_ADMIN workspaceRole for a platform-admin-only session", async () => {
     const app = buildStaffApp({
       principalResolver: resolverFor("PLATFORM_ADMIN"),

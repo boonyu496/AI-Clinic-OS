@@ -1,0 +1,1 @@
+{"case": "unsigned-wrong-issuer-audience-expired-JSON", "exit": 1, "dexChanged": false, "credentialsWritten": false, "databaseCommandIssued": false, "expected": "STOP_NO_WRITE", "classification": "SYNTHETIC_FAKE_DOCKER_ACTUAL_SHELL"}

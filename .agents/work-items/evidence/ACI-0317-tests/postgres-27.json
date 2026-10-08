@@ -1,0 +1,546 @@
+{
+  "classification": "IMPLEMENTER_TEST_REAL_POSTGRESQL_REAL_TLS_SIGNED_SYNTHETIC_IDP_SIMULATED_COMPOSE_NOT_DEX_MFA",
+  "postgresVersion": "16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+  "total": 27,
+  "passed": 27,
+  "failed": 0,
+  "results": [
+    {
+      "case": "normal-and-idempotent",
+      "expected": "committed",
+      "exit": 0,
+      "stage": "COMMITTED",
+      "identityRows": 1,
+      "auditRows": 1,
+      "writeQueries": 1,
+      "dexRestored": false,
+      "oldCredsPreserved": false,
+      "liveDiskEqual": true,
+      "backupCount": 0,
+      "existingRowsUnchanged": false,
+      "secretLogged": false,
+      "diagnostics": [],
+      "replayExit": 0,
+      "replayStage": "COMMITTED",
+      "sameOperation": true,
+      "sameCreds": true,
+      "totalWrites": 1,
+      "pass": true
+    },
+    {
+      "case": "audit-atomic-rollback",
+      "expected": "rollback",
+      "exit": 3,
+      "stage": "ROLLED_BACK",
+      "identityRows": 0,
+      "auditRows": 0,
+      "writeQueries": 1,
+      "dexRestored": true,
+      "oldCredsPreserved": true,
+      "liveDiskEqual": true,
+      "backupCount": 0,
+      "existingRowsUnchanged": true,
+      "secretLogged": false,
+      "diagnostics": [
+        "[ERROR] ROLLED_BACK: Original files and container restart/stop restored (operation_id=9a9481fe-a656-4a8d-94c7-0cde4162ef81)."
+      ],
+      "pass": true
+    },
+    {
+      "case": "lost-commit-confirmed",
+      "expected": "committed",
+      "exit": 0,
+      "stage": "COMMITTED",
+      "identityRows": 1,
+      "auditRows": 1,
+      "writeQueries": 1,
+      "dexRestored": false,
+      "oldCredsPreserved": false,
+      "liveDiskEqual": true,
+      "backupCount": 0,
+      "existingRowsUnchanged": false,
+      "secretLogged": false,
+      "diagnostics": [
+        "[INFO] COMMITTED_RECONCILED: Original database audit receipt confirmed (operation_id=f6fd1ee5-16e5-4ce6-bd33-a71792625169)."
+      ],
+      "replayExit": 0,
+      "replayStage": "COMMITTED",
+      "sameOperation": true,
+      "sameCreds": true,
+      "totalWrites": 1,
+      "pass": true
+    },
+    {
+      "case": "lost-commit-unqueryable",
+      "expected": "unknown",
+      "exit": 2,
+      "stage": "OUTCOME_UNKNOWN",
+      "identityRows": 1,
+      "auditRows": 1,
+      "writeQueries": 1,
+      "dexRestored": false,
+      "oldCredsPreserved": false,
+      "liveDiskEqual": true,
+      "backupCount": 2,
+      "existingRowsUnchanged": false,
+      "secretLogged": false,
+      "diagnostics": [
+        "[ERROR] OUTCOME_UNKNOWN: Retaining credentials and recovery material; reconcile original operation_id=9050292f-68b6-4e06-b98b-fc7a53f601e6."
+      ],
+      "replayExit": 0,
+      "replayStage": "COMMITTED",
+      "sameOperation": true,
+      "sameCreds": true,
+      "totalWrites": 1,
+      "pass": true
+    },
+    {
+      "case": "restore-failure",
+      "expected": "recovery",
+      "exit": 3,
+      "stage": "NEEDS_RECOVERY",
+      "identityRows": 0,
+      "auditRows": 0,
+      "writeQueries": 1,
+      "dexRestored": true,
+      "oldCredsPreserved": true,
+      "liveDiskEqual": false,
+      "backupCount": 2,
+      "existingRowsUnchanged": true,
+      "secretLogged": false,
+      "diagnostics": [
+        "[ERROR] NEEDS_RECOVERY: Restoration incomplete; recovery material retained (operation_id=69bf3155-0822-4bef-9f61-e9bd6a107c6c)."
+      ],
+      "pass": true,
+      "recoveryRetryExit": 1,
+      "recoveryRetryStage": "ROLLED_BACK",
+      "recoverySameOperation": true,
+      "recoveryLiveDiskEqual": true,
+      "finalRetryExit": 0,
+      "finalRetryStage": "COMMITTED",
+      "finalSameOperation": true,
+      "finalAuditRows": 1
+    },
+    {
+      "case": "signal-during-reload",
+      "expected": "rollback",
+      "exit": 143,
+      "stage": "ROLLED_BACK",
+      "identityRows": 0,
+      "auditRows": 0,
+      "writeQueries": 0,
+      "dexRestored": true,
+      "oldCredsPreserved": true,
+      "liveDiskEqual": true,
+      "backupCount": 0,
+      "existingRowsUnchanged": true,
+      "secretLogged": false,
+      "diagnostics": [
+        "[ERROR] Process interrupted by signal (INT/TERM). Aborting immediately.",
+        "[ERROR] ROLLED_BACK: Original files and container restart/stop restored (operation_id=4e1d5a73-38b8-4eec-9b5c-6992b126b2e1)."
+      ],
+      "pass": true
+    },
+    {
+      "case": "successful-restart-wrong-mounted-bytes",
+      "expected": "rollback",
+      "exit": 1,
+      "stage": "ROLLED_BACK",
+      "identityRows": 0,
+      "auditRows": 0,
+      "writeQueries": 0,
+      "dexRestored": true,
+      "oldCredsPreserved": true,
+      "liveDiskEqual": true,
+      "backupCount": 0,
+      "existingRowsUnchanged": true,
+      "secretLogged": false,
+      "diagnostics": [
+        "ERROR: DEX_RUNTIME_READBACK_MISMATCH",
+        "[ERROR] ROLLED_BACK: Original files and container restart/stop restored (operation_id=f3c568a5-3a1d-4cf7-8970-2095b60dfa8b)."
+      ],
+      "pass": true
+    },
+    {
+      "case": "successful-restore-wrong-mounted-bytes",
+      "expected": "recovery",
+      "exit": 3,
+      "stage": "NEEDS_RECOVERY",
+      "identityRows": 0,
+      "auditRows": 0,
+      "writeQueries": 1,
+      "dexRestored": true,
+      "oldCredsPreserved": true,
+      "liveDiskEqual": false,
+      "backupCount": 2,
+      "existingRowsUnchanged": true,
+      "secretLogged": false,
+      "diagnostics": [
+        "[ERROR] NEEDS_RECOVERY: Restoration incomplete; recovery material retained (operation_id=ee8cb1aa-f826-4031-858d-7e8ea332e08d)."
+      ],
+      "pass": true
+    },
+    {
+      "case": "future-membership",
+      "expected": "rollback",
+      "exit": 1,
+      "stage": "ROLLED_BACK",
+      "identityRows": 1,
+      "auditRows": 0,
+      "writeQueries": 0,
+      "dexRestored": true,
+      "oldCredsPreserved": true,
+      "liveDiskEqual": true,
+      "backupCount": 0,
+      "existingRowsUnchanged": true,
+      "secretLogged": false,
+      "diagnostics": [
+        "ERROR: EXISTING_IDENTITY_REQUIRES_STAFF_LIFECYCLE; bootstrap cannot rotate or promote an existing account.",
+        "[ERROR] ROLLED_BACK: Original files and container restart/stop restored (operation_id=aa4a45f0-6ac0-48f0-bc10-93cc45cb8062)."
+      ],
+      "pass": true
+    },
+    {
+      "case": "future-platform-role",
+      "expected": "rollback",
+      "exit": 1,
+      "stage": "ROLLED_BACK",
+      "identityRows": 1,
+      "auditRows": 0,
+      "writeQueries": 0,
+      "dexRestored": true,
+      "oldCredsPreserved": true,
+      "liveDiskEqual": true,
+      "backupCount": 0,
+      "existingRowsUnchanged": true,
+      "secretLogged": false,
+      "diagnostics": [
+        "ERROR: EXISTING_IDENTITY_REQUIRES_STAFF_LIFECYCLE; bootstrap cannot rotate or promote an existing account.",
+        "[ERROR] ROLLED_BACK: Original files and container restart/stop restored (operation_id=d7304360-3286-4276-ad82-3cb4eb90f75c)."
+      ],
+      "pass": true
+    },
+    {
+      "case": "existing-clinical-nurse",
+      "expected": "rollback",
+      "exit": 1,
+      "stage": "ROLLED_BACK",
+      "identityRows": 1,
+      "auditRows": 0,
+      "writeQueries": 0,
+      "dexRestored": true,
+      "oldCredsPreserved": true,
+      "liveDiskEqual": true,
+      "backupCount": 0,
+      "existingRowsUnchanged": true,
+      "secretLogged": false,
+      "diagnostics": [
+        "ERROR: EXISTING_IDENTITY_REQUIRES_STAFF_LIFECYCLE; bootstrap cannot rotate or promote an existing account.",
+        "[ERROR] ROLLED_BACK: Original files and container restart/stop restored (operation_id=7881f496-afd2-4649-8e8b-7b2b0d712958)."
+      ],
+      "pass": true
+    },
+    {
+      "case": "existing-identity-session-not-rotated",
+      "expected": "rollback",
+      "exit": 1,
+      "stage": "ROLLED_BACK",
+      "identityRows": 1,
+      "auditRows": 0,
+      "writeQueries": 0,
+      "dexRestored": true,
+      "oldCredsPreserved": true,
+      "liveDiskEqual": true,
+      "backupCount": 0,
+      "existingRowsUnchanged": true,
+      "secretLogged": false,
+      "diagnostics": [
+        "ERROR: EXISTING_IDENTITY_REQUIRES_STAFF_LIFECYCLE; bootstrap cannot rotate or promote an existing account.",
+        "[ERROR] ROLLED_BACK: Original files and container restart/stop restored (operation_id=814723f5-ec5d-4177-a5b6-a6364102cf30)."
+      ],
+      "pass": true
+    },
+    {
+      "case": "existing-suspended",
+      "expected": "rollback",
+      "exit": 1,
+      "stage": "ROLLED_BACK",
+      "identityRows": 1,
+      "auditRows": 0,
+      "writeQueries": 0,
+      "dexRestored": true,
+      "oldCredsPreserved": true,
+      "liveDiskEqual": true,
+      "backupCount": 0,
+      "existingRowsUnchanged": true,
+      "secretLogged": false,
+      "diagnostics": [
+        "ERROR: EXISTING_IDENTITY_REQUIRES_STAFF_LIFECYCLE; bootstrap cannot rotate or promote an existing account.",
+        "[ERROR] ROLLED_BACK: Original files and container restart/stop restored (operation_id=d82d24ee-a2bc-462b-bb1b-7de1444fb43e)."
+      ],
+      "pass": true
+    },
+    {
+      "case": "existing-deactivated",
+      "expected": "rollback",
+      "exit": 1,
+      "stage": "ROLLED_BACK",
+      "identityRows": 1,
+      "auditRows": 0,
+      "writeQueries": 0,
+      "dexRestored": true,
+      "oldCredsPreserved": true,
+      "liveDiskEqual": true,
+      "backupCount": 0,
+      "existingRowsUnchanged": true,
+      "secretLogged": false,
+      "diagnostics": [
+        "ERROR: EXISTING_IDENTITY_REQUIRES_STAFF_LIFECYCLE; bootstrap cannot rotate or promote an existing account.",
+        "[ERROR] ROLLED_BACK: Original files and container restart/stop restored (operation_id=838b9fa0-f838-45cf-bf39-098c77b88012)."
+      ],
+      "pass": true
+    },
+    {
+      "case": "concurrent-bootstrap",
+      "firstExit": 0,
+      "secondExit": 1,
+      "secondBusy": true,
+      "writeQueries": 1,
+      "auditRows": 1,
+      "stage": "COMMITTED",
+      "pass": true
+    },
+    {
+      "case": "unknown-original-key-protected",
+      "expected": "unknown",
+      "exit": 2,
+      "stage": "OUTCOME_UNKNOWN",
+      "identityRows": 1,
+      "auditRows": 1,
+      "writeQueries": 1,
+      "dexRestored": false,
+      "oldCredsPreserved": false,
+      "liveDiskEqual": true,
+      "backupCount": 2,
+      "existingRowsUnchanged": false,
+      "secretLogged": false,
+      "diagnostics": [
+        "[ERROR] OUTCOME_UNKNOWN: Retaining credentials and recovery material; reconcile original operation_id=d0c6ac3e-22fc-4b9e-ae3d-be2b40c726b1."
+      ],
+      "pass": true,
+      "keyChangeExit": 1,
+      "originalJournalPreserved": true,
+      "originalCredsPreserved": true,
+      "noSecondWrite": true
+    },
+    {
+      "case": "proof-issuer",
+      "expected": "reject",
+      "exit": 1,
+      "stage": null,
+      "identityRows": 0,
+      "auditRows": 0,
+      "writeQueries": 0,
+      "dexRestored": true,
+      "oldCredsPreserved": true,
+      "liveDiskEqual": true,
+      "backupCount": 0,
+      "existingRowsUnchanged": true,
+      "secretLogged": false,
+      "diagnostics": [
+        "ERROR: IDENTITY_PROOF_REJECTED"
+      ],
+      "pass": true
+    },
+    {
+      "case": "proof-audience",
+      "expected": "reject",
+      "exit": 1,
+      "stage": null,
+      "identityRows": 0,
+      "auditRows": 0,
+      "writeQueries": 0,
+      "dexRestored": true,
+      "oldCredsPreserved": true,
+      "liveDiskEqual": true,
+      "backupCount": 0,
+      "existingRowsUnchanged": true,
+      "secretLogged": false,
+      "diagnostics": [
+        "ERROR: IDENTITY_PROOF_REJECTED"
+      ],
+      "pass": true
+    },
+    {
+      "case": "proof-expired",
+      "expected": "reject",
+      "exit": 1,
+      "stage": null,
+      "identityRows": 0,
+      "auditRows": 0,
+      "writeQueries": 0,
+      "dexRestored": true,
+      "oldCredsPreserved": true,
+      "liveDiskEqual": true,
+      "backupCount": 0,
+      "existingRowsUnchanged": true,
+      "secretLogged": false,
+      "diagnostics": [
+        "ERROR: IDENTITY_PROOF_REJECTED"
+      ],
+      "pass": true
+    },
+    {
+      "case": "proof-email",
+      "expected": "reject",
+      "exit": 1,
+      "stage": null,
+      "identityRows": 0,
+      "auditRows": 0,
+      "writeQueries": 0,
+      "dexRestored": true,
+      "oldCredsPreserved": true,
+      "liveDiskEqual": true,
+      "backupCount": 0,
+      "existingRowsUnchanged": true,
+      "secretLogged": false,
+      "diagnostics": [
+        "ERROR: IDENTITY_PROOF_REJECTED"
+      ],
+      "pass": true
+    },
+    {
+      "case": "proof-unsigned",
+      "expected": "reject",
+      "exit": 1,
+      "stage": null,
+      "identityRows": 0,
+      "auditRows": 0,
+      "writeQueries": 0,
+      "dexRestored": true,
+      "oldCredsPreserved": true,
+      "liveDiskEqual": true,
+      "backupCount": 0,
+      "existingRowsUnchanged": true,
+      "secretLogged": false,
+      "diagnostics": [
+        "ERROR: IDENTITY_PROOF_REJECTED"
+      ],
+      "pass": true
+    },
+    {
+      "case": "fault-marker-no-identity-authority",
+      "expected": "reject",
+      "exit": 1,
+      "stage": null,
+      "identityRows": 0,
+      "auditRows": 0,
+      "writeQueries": 0,
+      "dexRestored": true,
+      "oldCredsPreserved": true,
+      "liveDiskEqual": true,
+      "backupCount": 0,
+      "existingRowsUnchanged": true,
+      "secretLogged": false,
+      "diagnostics": [
+        "ERROR: IDENTITY_PROOF_REQUIRED: provide a restricted issuer-signed ID token file."
+      ],
+      "pass": true
+    },
+    {
+      "case": "forged-commit-marker-real-audit-failure",
+      "expected": "rollback",
+      "exit": 3,
+      "stage": "ROLLED_BACK",
+      "identityRows": 0,
+      "auditRows": 0,
+      "writeQueries": 1,
+      "dexRestored": true,
+      "oldCredsPreserved": true,
+      "liveDiskEqual": true,
+      "backupCount": 0,
+      "existingRowsUnchanged": true,
+      "secretLogged": false,
+      "diagnostics": [
+        "[ERROR] ROLLED_BACK: Original files and container restart/stop restored (operation_id=942876ef-47a0-4a03-a959-0061466dfa80)."
+      ],
+      "pass": true
+    },
+    {
+      "case": "token-file-public-permissions",
+      "expected": "reject",
+      "exit": 1,
+      "stage": null,
+      "identityRows": 0,
+      "auditRows": 0,
+      "writeQueries": 0,
+      "dexRestored": true,
+      "oldCredsPreserved": true,
+      "liveDiskEqual": true,
+      "backupCount": 0,
+      "existingRowsUnchanged": true,
+      "secretLogged": false,
+      "diagnostics": [
+        "ERROR: IDENTITY_PROOF_REJECTED"
+      ],
+      "pass": true
+    },
+    {
+      "case": "token-file-symbolic-link",
+      "expected": "reject",
+      "exit": 1,
+      "stage": null,
+      "identityRows": 0,
+      "auditRows": 0,
+      "writeQueries": 0,
+      "dexRestored": true,
+      "oldCredsPreserved": true,
+      "liveDiskEqual": true,
+      "backupCount": 0,
+      "existingRowsUnchanged": true,
+      "secretLogged": false,
+      "diagnostics": [
+        "ERROR: IDENTITY_PROOF_REJECTED"
+      ],
+      "pass": true
+    },
+    {
+      "case": "collision-25",
+      "expected": "reject",
+      "exit": 1,
+      "stage": null,
+      "identityRows": 0,
+      "auditRows": 0,
+      "writeQueries": 0,
+      "dexRestored": true,
+      "oldCredsPreserved": true,
+      "liveDiskEqual": true,
+      "backupCount": 0,
+      "existingRowsUnchanged": true,
+      "secretLogged": false,
+      "diagnostics": [
+        "ERROR: Dex pre-flight check failed on /tmp/clinic-bootstrap-integration-8a_dmb9x/collision-25/dex.yaml:"
+      ],
+      "pass": true
+    },
+    {
+      "case": "collision-26",
+      "expected": "reject",
+      "exit": 1,
+      "stage": null,
+      "identityRows": 0,
+      "auditRows": 0,
+      "writeQueries": 0,
+      "dexRestored": true,
+      "oldCredsPreserved": true,
+      "liveDiskEqual": true,
+      "backupCount": 0,
+      "existingRowsUnchanged": true,
+      "secretLogged": false,
+      "diagnostics": [
+        "ERROR: Dex pre-flight check failed on /tmp/clinic-bootstrap-integration-8a_dmb9x/collision-26/dex.yaml:"
+      ],
+      "pass": true
+    }
+  ]
+}

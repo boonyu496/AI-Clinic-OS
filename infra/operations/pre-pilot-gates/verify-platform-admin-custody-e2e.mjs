@@ -22,12 +22,13 @@ import {
   existsSync,
   readFileSync,
   writeFileSync,
-  mkdirSync,
+  mkdtempSync,
   rmSync,
   statSync,
 } from "node:fs";
 import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 import path from "node:path";
+import os from "node:os";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
@@ -630,12 +631,11 @@ export function runPlatformAdminCustodySelfTest() {
   let scriptConfigOnlyPass = false;
   if (scriptExists) {
     const normScriptPath = relScriptPath.replace(/\\/g, "/");
-    const testTempDir = path.join(
-      WORKSPACE_ROOT,
-      "node_modules",
-      ".tmp-custody-audit-" + Date.now(),
+    // Protected state needs actual POSIX owner/mode semantics. A mounted Windows
+    // workspace cannot prove 0700/0600; Linux tests use native temporary storage.
+    const testTempDir = mkdtempSync(
+      path.join(os.tmpdir(), "clinic-custody-audit-"),
     );
-    mkdirSync(testTempDir, { recursive: true });
 
     try {
       const relTempDir =

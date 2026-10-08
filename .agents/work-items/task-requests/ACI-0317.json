@@ -1,0 +1,131 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0317",
+  "correlation_id": "0317a001-2026-4316-a316-000000000002",
+  "causation_id": "0317a001-2026-4316-a316-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0316-owner-acceptance-and-W03-request.md",
+        "integrity_sha256": "837c485e245daa49b52120f3c4a9c6a487fd66c9c2680f0b76ba3b925a140126",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "直接W03及适用后续软件实施授权"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-15T16:00:00Z",
+      "scope_hash": "92d977a962fe54d212b69a150edee79097d7b5331a3955edf459f254611f3005"
+    }
+  },
+  "message_id": "0317a001-2026-4316-a316-000000000001",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "iam-audit",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0316-owner-acceptance-and-W03-request.md",
+      "integrity_sha256": "837c485e245daa49b52120f3c4a9c6a487fd66c9c2680f0b76ba3b925a140126",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "直接W03及适用后续软件实施授权"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0317-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0317-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W03/IAM-01/G1-01-A：沿VR-028307 R6-F02/F03/F05稳定合同，接入可信OIDC、原操作持久对账、Dex恢复与身份有效期，保留专属平台边界与本人MFA。",
+  "non_goals": [
+    "不改临床事实/ERP事实源，不授予平台临床权限",
+    "不push/merge/deploy/SSH、不操作真实管理员或患者",
+    "不自验收新HIGH候选；历史VR/AP/接受源码和标签原件保留"
+  ],
+  "allowed_paths": [
+    "infra/docker/production/provision-platform-admin.sh",
+    "infra/docker/production/platform-admin-operation.py",
+    "services/integration/src/adapters/oidc/platform-admin-bootstrap-proof.ts",
+    "services/integration/src/adapters/oidc/platform-admin-bootstrap-proof.test.ts",
+    "services/integration/src/routes/staff-identity.test.ts",
+    "infra/operations/pre-pilot-gates/test-platform-admin-bootstrap.py",
+    "infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs",
+    "docs/governance/ACI-0317-PLATFORM-IDENTITY-REPAIR.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".agents/work-items/ACI-0317.json",
+    ".agents/work-items/task-requests/ACI-0317.json",
+    ".agents/work-items/agent-outputs/ACI-0317.json",
+    ".agents/work-items/evidence/ACI-0317-*",
+    ".agents/work-items/handoffs/ACI-0317.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止把附加报告建议当人类执行授权",
+    "禁止覆盖共享脏改动或自行最终验收高风险累积候选",
+    "禁止用关安全/清未知锁/假数据/假审批制造闭环",
+    "禁止将本地测试/只读UI/模板计划称全系统生产通过"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0316-owner-acceptance-and-W03-request.md",
+      "integrity_sha256": "837c485e245daa49b52120f3c4a9c6a487fd66c9c2680f0b76ba3b925a140126",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "直接W03及适用后续软件实施授权"
+    },
+    {
+      "uri": "repo://.agents/work-items/approvals/ACI-0316-owner-final-acceptance.json",
+      "integrity_sha256": "d1ec2f5b3486ddbe43e503b0de14bb4aa0d78a92d92fe9e661baafbe9ee9a991",
+      "kind": "audit",
+      "classification": "NO_PATIENT_DATA",
+      "note": "W02精确接受软件基线"
+    }
+  ],
+  "expected_outputs": [
+    "平台身份闭环软件后继与固定矩阵证据",
+    "精确Candidate/Parent/独立复核交接"
+  ],
+  "acceptance_criteria": [
+    "真实生产入口删除JSON/前缀/测试变量信任，仅签名OIDC绑定issuer/aud/exp/sub/email可信身份",
+    "原操作UUID+journal+数据库同键审计核对；未知保留材料，恢复失败NEEDS_RECOVERY不可假称成功",
+    "有效期双端、已有临床身份拒绝、专属scope、原键重放/互斥/审计原子性",
+    "当前候选身份/MFA/四角色/临床拒绝回归及真实DB矩阵；Dex/TOTP/实际Compose缺环境如实NOT_RUN"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "587d59fa1296b8f35862992d9e7cd6b294627dabe6b73c98a6a145ad8a845ff8"
+}

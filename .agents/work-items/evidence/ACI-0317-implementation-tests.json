@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0.0",
+  "requirement_id": "REQ-W03",
+  "work_item_id": "ACI-0317",
+  "result": "PASS",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "recorded_at": "2026-10-08T04:45:26.688Z",
+  "evidence_grade": "IMPLEMENTER_REAL_POSTGRESQL_SYNTHETIC_TLS_IDP_SIMULATED_COMPOSE",
+  "source_base": "75c4ecd327599a341beedc6abc680de73d3423ad",
+  "reused_repair_source": "8a200d599af5c2c5307d49d329e2d8b4fb23343b",
+  "commands": [
+    {
+      "command": "corepack pnpm install --offline --frozen-lockfile --ignore-scripts",
+      "result": "PASS"
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration build",
+      "result": "PASS"
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration test",
+      "result": "PASS",
+      "passed": 1795,
+      "skipped": 40
+    },
+    {
+      "command": "python3 test-platform-admin-bootstrap.py --workspace exact-worktree --postgres-root /home/chenyu/.cache/aci0317-pg",
+      "result": "PASS",
+      "passed": 27,
+      "skipped": 0
+    },
+    {
+      "command": "aci0317-red.py before/after actual shell",
+      "result": "PASS",
+      "before": "exit0 and unauthorized writes",
+      "after": "exit1 STOP_NO_WRITE"
+    },
+    {
+      "command": "Windows corepack pnpm test:platform-admin-custody",
+      "result": "FAIL",
+      "passed": 13,
+      "failed": 1,
+      "reason": "NTFS mode cannot prove POSIX protected journal; original failure retained"
+    },
+    {
+      "command": "WSL Linux Node verify-platform-admin-custody-e2e.mjs --self-test (native temp directory)",
+      "result": "PASS",
+      "passed": 14,
+      "failed": 0
+    },
+    {
+      "command": "ESLint/Prettier changed TS/MJS + governance + full Draft202012 schemas",
+      "result": "PASS"
+    }
+  ],
+  "artifacts": [
+    {
+      "uri": "repo://infra/docker/production/provision-platform-admin.sh",
+      "integrity_sha256": "b068a4e462da3c00d64026e104a7ca277c8819ef0bbc726eb26686299b2b5c73"
+    },
+    {
+      "uri": "repo://infra/docker/production/platform-admin-operation.py",
+      "integrity_sha256": "1af2759499ae026093a29628f3c9bc39238bc9b6bab6ece3cecdc98048996b4c"
+    },
+    {
+      "uri": "repo://infra/operations/pre-pilot-gates/test-platform-admin-bootstrap.py",
+      "integrity_sha256": "e75f7ea979145b1ebbdc38504d9f6e85540c7c94a0f57944a4e47b3e37a6ab47"
+    },
+    {
+      "uri": "repo://services/integration/src/adapters/oidc/platform-admin-bootstrap-proof.ts",
+      "integrity_sha256": "8f4c7483897823161cb5d6d273ff04a4ac50d40893116540ed15a58022715036"
+    },
+    {
+      "uri": "repo://services/integration/src/adapters/oidc/platform-admin-bootstrap-proof.test.ts",
+      "integrity_sha256": "538be306e35fb845d7595a86dd3eaa2a002f732fcc4af0b4e7b40d1dc625bcd1"
+    },
+    {
+      "uri": "repo://services/integration/src/routes/staff-identity.test.ts",
+      "integrity_sha256": "4c3cd0678edc4287abe1a164dc88b428626c93d07a0b37b390b5d4cef27693c4"
+    },
+    {
+      "uri": "repo://infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs",
+      "integrity_sha256": "93ed28d3ded759c5c8894178fa7646ec70405bb0b1a11a79d6741fa7052d4f05"
+    }
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0317-tests/red-before.json",
+      "integrity_sha256": "0939bb0b9afa518c38c719f5d9a80ebac0724ae673b2900b6a8458d618b416ff"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0317-tests/red-after.json",
+      "integrity_sha256": "96c49357e16951aa38482c26618de8b54af939e2776fe249c151d18abd873eb1"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0317-tests/postgres-27.json",
+      "integrity_sha256": "68ba5c6ada76b1711f6bc6dbb9ad59910657ef3ab9ef88258fdc3ad3651dcba4"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0317-tests/integration-tests.txt",
+      "integrity_sha256": "35b4601a31c29af8898263a0433a467fed0eb1aa61a1b4c2bcd24c0d9b67beff"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0317-tests/custody.txt",
+      "integrity_sha256": "0cbf7e6ec1ea2a4298cdbcb07002894d30c7ff7538bdae174103005ad070b389"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0317-tests/custody-linux.txt",
+      "integrity_sha256": "ada3fcb397f27fe5f0b6e274b59f8e28de72da140e05295ca533efb710610b62"
+    }
+  ],
+  "not_run": [
+    "Real Dex Authorization Code+PKCE and same-account TOTP",
+    "Real Docker Compose restart/rollback",
+    "Remote CI/branch protection and production rollout",
+    "Independent review / owner acceptance"
+  ],
+  "policy": "No mock result is third-party Dex/MFA/E2E/production evidence; GO_LIVE_WITHHELD remains.",
+  "integrity_sha256": "647f5d6e893d4b570fdeeef3e8fffed13d6484d58f7a6d7c35861c128a382d8a"
+}

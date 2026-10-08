@@ -19659,3 +19659,13 @@ ode output/playwright/verify-adaptive-excel-intake.cjs：退出码 0，全 9 步
 - 数据/权限/审计/安全：事实源与临床会签/患者/经营无变化；配置只绑定hash，日志不回显凭据，签名模拟只作合同测试。无生产写入/迁移或provider动作。
 - 剩余：Docker daemon实际不存在，真实镜像/Compose/运行回退未测；远端CI/分支保护、公钥托管/备份停写/临床和真实版本/正式站回读待。W00总账v1仍拒绝业务结单，OPEN/GO_LIVE_WITHHELD保持。
 - 下一步：不同AI按exact候选独立复核，Docker/Linux边界在授权可用环境补测；实际签收后另行具体发布批准。建议技能karpathy-guidelines；不由实施者自验收。
+
+
+## codex@host | 2026-10-08T04:45:26.688Z | W02签收与ACI-0317/W03软件交接
+
+- 目标：按直接用户指令签收75c4ecd3并实施W03；AP-031601绑定真实VR-031601与37原路径，freeze/aci-0316-w02-20261008固定原候选。
+- 完成：按VR-028307固定合同接入历史逐文件返修，可信签名OIDC、原键journal/审计对账、生命周期/MFA、容器挂载byte回读和恢复失败保护；变更路径见工单，原件/共享业务/index保留。
+- 检查：实际shell旧JSON绕过红绿；真实隔离PG27/27、后端1795/40环境skip、build及定向lint/format；原始receipt见ACI-0317-implementation-tests.json。
+- 安全：Medplum/ERP事实源不变，无临床权限扩张，无API/迁移/真实写入；未知失败关闭，审计原子性。
+- 剩余：不同AI exact复核、同平台身份真实Dex/PKCE/TOTP、真实Compose恢复、远端CI/正式发布NOT_RUN；W02未获批后继不放行。
+- 下一步：其他AI复核W03；后续W05独立工单可继续。建议karpathy-guidelines，不由实施者最终验收。

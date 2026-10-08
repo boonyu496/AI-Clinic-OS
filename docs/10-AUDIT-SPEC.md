@@ -172,3 +172,8 @@ ACI-0179 正式诊断确认复用 `clinical_write_intent` / `clinical_write_audi
 ### 2026-10-07 未提交原单修改审计
 
 0073 revision_from_json 是协调操作恢复快照，不是第二份库存账；原修改 before/after 继续存于 append-only DRAFT_CORRECTED 事件。已知未提交预览允许修订；原 ERP 操作、首次载荷与 correlation 不改，当前修订哈希须由服务端生成并重读。更新原单后回读/终态审计故障保留恢复依据，不清除未知状态或创建新凭证。修改后必须重新人工确认金额。已提交单据不可用此入口改写。
+
+
+## 2026-10-08 ACI-0317软件后继
+
+W03 bootstrap用原操作UUID绑定同事务authentication_audit_event；响应丢失只读核对，未知保留恢复材料。

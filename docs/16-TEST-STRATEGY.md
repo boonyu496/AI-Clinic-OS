@@ -146,3 +146,8 @@ Doctor Web59文件306项通过，Integration定向4文件51项通过；多图片
 ## ACI-0316 W02 发布门禁后继入口
 
 W02/B0新增受控入口 node infra/operations/release/release-production.mjs，合同见 infra/operations/release/README.md 与 docs/governance/ACI-0316-IMMUTABLE-RELEASE-GATE.md。使用 build/deploy/verify 分离阶段；正式发布必须绑定 exact 清洁候选、接受包含、签名批准、备份/停写/回滚与运行字节。旧镜像说明不能代替本入口。当前仅实施候选，未真实 Docker/远端 CI/生产验证，GO_LIVE_WITHHELD 不解除。
+
+
+## 2026-10-08 ACI-0317软件后继
+
+W03隔离真实PG27场景、合成签名TLS IdP/模拟Compose与1795后端PASS；40环境skip不代表真实Dex/MFA/E2E。
