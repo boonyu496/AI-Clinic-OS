@@ -48,4 +48,3 @@
 .agents/work-items/evidence/ACI-0326-sources/parser-rejection.json -whitespace -text
 .agents/work-items/evidence/ACI-0326-tests/checks-initial-fail.json -whitespace -text
 .agents/work-items/evidence/ACI-0326-tests/checks.json -whitespace -text
-docs/governance/REQUEST-FULFILLMENT-LEDGER.json -whitespace -text
