@@ -1,0 +1,49 @@
+{
+  "work_item_id": "ACI-0333",
+  "implementation_principal": "codex@host",
+  "result": "CONTROL_CONTRACT_TESTED_AWAITING_INDEPENDENT_REVIEW",
+  "review_base": "cc489b4d01dbac20387a0841cee4593e0adb86f8",
+  "tests": {
+    "legacy": 96,
+    "posix": 39,
+    "control_successor": 15,
+    "failed": 0,
+    "skipped": 0
+  },
+  "business_registry": {
+    "original_items": 20,
+    "protected_paths": 873,
+    "unchanged": true
+  },
+  "selector_version": "2.0.0",
+  "prior_accepted_control_items": [
+    "ACI-0330",
+    "ACI-0332"
+  ],
+  "pending_controller_item": "ACI-0333",
+  "expected_items_after_governed_activation": 23,
+  "current_activation": null,
+  "synthetic_boundaries": "Controller AP/VR/freeze fixtures explicitly synthetic; Git and unchanged/changed control bytes are real. No production execution.",
+  "0332_acceptance": "AP-033201",
+  "0332_independent_tests_reported": 96,
+  "0332_posix_implementation_tests": 39,
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0333-tests/all-linux-contract-tests.txt",
+      "integrity_sha256": "021826d83687e775d8a190821f8833d9b9c0439d84569be93bdad839280b18aa"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0333-tests/lint.txt",
+      "integrity_sha256": "2ac57ac219eaf5a0035a8f8c31b2589bedaa877f7ce4d42690b9487b68c25e9d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0333-tests/format.txt",
+      "integrity_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    }
+  ],
+  "independent_review": "PENDING",
+  "no_build": true,
+  "no_deploy": true,
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "22fe170810cf7bff0b4503f8b4367aff30ab0a100b7f69a966719de3d28f2215"
+}

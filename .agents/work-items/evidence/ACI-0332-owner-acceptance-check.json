@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "candidate": "cc489b4d01dbac20387a0841cee4593e0adb86f8",
+  "paths": 47,
+  "acceptance": "AP-033201",
+  "tag": "freeze/aci-0332-source-acceptance-custody-20261009",
+  "independent_tests": 96,
+  "implementation_posix_tests": 39,
+  "deployment_authorized": false
+}

@@ -425,3 +425,8 @@ AP-033001/freeze接受c4a6ca63；0331已只读核全30/8批次，B1七项与F01�
 ## ACI-0332 F01独立控制后继
 
 按直接返修授权，从4c2a3263实施外部不可变AP/VR保管根及deploy/verify共享source前置，保留旧控制/registry/selector/AP/VR/tag。原0331独立PASS登记为VALIDATED_CANDIDATE，未代签所有者。下一其他AI按新exact/基线复核39 POSIX+原96、签名/字节/源码/权限/拒绝与实际入口；通过交所有者，之后另受控控制版本与metadata激活。B1七项/W04-W12实际资料与生产不越门禁，不build/deploy。
+
+
+## ACI-0332签收与ACI-0333控制后继合同
+
+AP-033201/freeze固定cc489b4d，独立96/实施39分列。当前333补selector2控制后继，保留旧registry20/873及历史控制义务。下一不同AI exact复核150/原件/源码/拒绝，PASS后所有者接受，再另受控metadata填写本333真实AP；不能以AP332批准本新合同。B1七项、W04/W12 PARTIAL、GO_LIVE_WITHHELD，无build/deploy/SSH。

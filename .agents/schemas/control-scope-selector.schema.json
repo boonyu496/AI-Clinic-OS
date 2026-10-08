@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Governed control successor selector with immutable business registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "registry_ref",
+    "activation_acceptance_ref",
+    "prior_control_acceptance_refs",
+    "control_activation_acceptance_ref"
+  ],
+  "properties": {
+    "schema_version": { "const": "2.0.0" },
+    "registry_ref": { "$ref": "#/$defs/reference" },
+    "activation_acceptance_ref": { "$ref": "#/$defs/reference" },
+    "prior_control_acceptance_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 64,
+      "items": { "$ref": "#/$defs/reference" }
+    },
+    "control_activation_acceptance_ref": {
+      "anyOf": [{ "$ref": "#/$defs/reference" }, { "type": "null" }]
+    }
+  },
+  "$defs": {
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uri", "integrity_sha256"],
+      "properties": {
+        "uri": { "type": "string", "pattern": "^repo://[A-Za-z0-9_./-]+$" },
+        "integrity_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    }
+  }
+}

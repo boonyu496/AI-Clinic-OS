@@ -20565,3 +20565,8 @@ ode output/playwright/verify-adaptive-excel-intake.cjs：退出码 0，全 9 步
 ## codex@host | 2026-10-08T16:10:29.050922+00:00 | ACI-0332独立控制后继返修F01
 
 状态AWAITING_VALIDATION。原0331只读VR-033101 PASS已核self/raw/exact35，登记VALIDATED_CANDIDATE，未代签AP；按本次直接返修授权独立领取0332/W02/W24。干净源码与签名index hash绑定的外部Linux/root不可变AP/VR根分离；deploy/verify共享来源前置，完整raw/self/独立主体/source SHA/tree/权限/路径/文件图保留，旧CLI/manifest/旧模式兼容。原F01 ENOENT红→绿；新39 POSIX/Git与原96 PASS/0skip，schema/目标lint/format通过，精确候选/治理/保全另补记。新控制尚未接受或激活，旧AP/VR/tag/selector/registry/custody与共享业务不改；不得借旧AP启用。AP/VR/批准/工件/备份明确合成合同；真实Linux/POSIX/Git函数边界不冒充生产。无业务/DB/API/临床规则/归属/权限/审计变化、无新依赖；不build/push/merge/deploy/SSH/provider/Patient/生产DB，不启停Clinic服务。下一不同AI按exact/基线4c2a3263独立复核，再交所有者及受控新控制版本/metadata激活；B1七项、完整W04/W12 PARTIAL和GO_LIVE_WITHHELD。建议diagnosing-bugs、karpathy-guidelines。
+
+
+## codex@host | 2026-10-08T16:54:47.238184+00:00 | ACI-0332签收与ACI-0333控制后继合同
+
+AP-033201签收原cc489b4d/VR-033201/exact47/self/raw/tag；原独立96与实施39分开，不冒称独立POSIX全部已跑；未签0331。新333/W02/W24 selector2控制后继保留原registry20/873和旧控制原件，原selector/prior AP列表/全代码/tree/祖先/freeze/tag绑定，后继继承控制必交义务；最新controller null，不借旧AP332接受本新合同。150合同PASS/0skip、目标lint/format/schema，AP/VR/tag/工件签名明确合成，真实Git/POSIX非生产。新控制/metadataAWAITING_VALIDATION；精确候选与治理/共享保全另补记。无业务/DB/临床规则/医师确认/权限/审计/归属变化，无新依赖/服务，不build/push/merge/deploy/SSH/provider/Patient/生产DB、不动Clinic服务。下一不同AI exact复核，再所有者接受本合同，另受控metadata填本333AP。B1七项、W04/W12 PARTIAL、GO_LIVE_WITHHELD。建议karpathy-guidelines。

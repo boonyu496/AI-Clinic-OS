@@ -354,3 +354,8 @@ W03新平台装配软件候选；真实Dex/同账号TOTP/Compose未验证，不�
 ## ACI-0332 F01外部source接受原件（DRAFT）
 
 新documents可选source_acceptance_custody指定源码外Linux/root不可变原件根与raw index_ref；可信DEPLOY_APPROVAL签名绑定source_acceptance_custody_sha256，index绑定实际source SHA/tree、AP/VR全raw/self链。deploy/verify共享来源前置并保留clean HEAD/tree/lock/acceptedScope。旧CLI/manifest1.0.0保持，不启用未独立接受的新控制。详见[0332合同](./governance/ACI-0332-SOURCE-ACCEPTANCE-CUSTODY-REPAIR.md)。没有真实主机/签名/配置/备份/批次或构建部署。
+
+
+## ACI-0333受控控制版本链（DRAFT）
+
+selector2保留原业务registry/AP，将当前controller与历史控制接受义务按原selector字段、AP/VR/freeze/tag/祖先/全字节绑定，原manifest不变。新合同未独立接受control_activation=null，实际入口拒绝。控制版本接受/metadata激活与正式source/配置/批次/恢复/生产授权分开。见[0333合同](./governance/ACI-0333-CONTROL-SCOPE-SUCCESSOR.md)。

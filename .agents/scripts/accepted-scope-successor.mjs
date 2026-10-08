@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { canonicalHash } from "./request-fulfillment.mjs";
+import { controlSuccessorScope } from "./control-scope-successor.mjs";
 
 export const selectorPath =
   ".agents/work-items/evidence/accepted-scope-active.json";
@@ -12,6 +13,13 @@ const controls = (p) =>
 const equal = (a, b) =>
   canonicalHash({ value: a }) === canonicalHash({ value: b });
 const unique = (values) => values.length === new Set(values).size;
+const selector2Keys = [
+  "schema_version",
+  "registry_ref",
+  "activation_acceptance_ref",
+  "prior_control_acceptance_refs",
+  "control_activation_acceptance_ref",
+];
 
 // Release evidence comes from the committed candidate, never an ignored/local AP.
 function tracked(root, source, relative, h) {
@@ -109,6 +117,10 @@ export function scopeSelector(root, source, h) {
     return null;
   }
   const selector = JSON.parse(tracked(root, source, selectorPath, h));
+  if (selector.schema_version === "2.0.0") {
+    keys(selector, selector2Keys, h);
+    return selector;
+  }
   keys(
     selector,
     ["schema_version", "registry_ref", "activation_acceptance_ref"],
@@ -458,6 +470,18 @@ export function validateSuccessorScope(root, source, registryRef, h) {
 }
 
 export function activeSuccessorScope(root, source, selector, h) {
+  if (selector.schema_version === "2.0.0")
+    return controlSuccessorScope(root, source, selector, h, {
+      validateSuccessorScope,
+      reference,
+      checkStoredRefs,
+      keys,
+      equal,
+      paths,
+      controls,
+      selectorPath,
+      selector2Keys,
+    });
   h.requireGate(
     selector.activation_acceptance_ref !== null,
     "RELEASE_SCOPE_AWAITING_ACCEPTANCE",

@@ -148,3 +148,8 @@ AP-033001接受原c4a6ca63 metadata；[发布就绪只读核对](./governance/AC
 ## ACI-0332 F01控制后继返修
 
 [外部接受原件保管合同](./governance/ACI-0332-SOURCE-ACCEPTANCE-CUSTODY-REPAIR.md)（DRAFT/待独立复核）将签收原件与干净源码分离，签名绑定raw清单；0331保持只读历史与未签收。新控制不得借旧AP启用，生产门禁保持。
+
+
+## ACI-0332签收与ACI-0333控制后继合同
+
+AP-033201冻结cc489b4d F01软件；[selector2控制版本链](./governance/ACI-0333-CONTROL-SCOPE-SUCCESSOR.md)（DRAFT/待独立复核）保留原20/873，历史和新控制义务不漏，新合同未接受不激活、不上线。

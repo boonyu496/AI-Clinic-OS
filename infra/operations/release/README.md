@@ -90,3 +90,8 @@ node .agents/scripts/check-request-fulfillment.mjs --base <完整Parent SHA>
 Linux root所有、目录0555/原件0444、不可由非root替换的祖先、无软硬链别名与源码重叠；所有raw/self/source SHA/tree和主体/签名/备份校验保留。缺/错/可写/越界/IO失败拒绝且不会进入切换。deploy和verify调用同一releaseSourcePreflight。没有custody和签名digest时旧repo相对合同保持；只有一个模式字段则拒绝，不能静默降级。
 
 本0332新控制需独立复核/所有者接受及受控控制版本激活；旧AP-032901不能批准本控制变化。此模式不替代真实versions、批次、恢复/供应链/操作或运行复验，不授权build/deploy。详见docs/governance/ACI-0332-SOURCE-ACCEPTANCE-CUSTODY-REPAIR.md。
+
+
+## ACI-0333 selector2控制版本（DRAFT）
+
+既有manifest和CLI保持；selector2保留原registry/base AP，prior_control_acceptance_refs列已接受控制义务，control_activation_acceptance_ref等待本新合同AP。控制源码/原selector/registry与全AP/VR/freeze/tag/tree/祖先和旧业务字节严格绑定，后继不漏旧mandatory项。原20当前暂定激活后23，不是发布已完成；没有独立新合同接受时RELEASE_CONTROL_AWAITING_ACCEPTANCE。见docs/governance/ACI-0333-CONTROL-SCOPE-SUCCESSOR.md。

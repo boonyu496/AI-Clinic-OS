@@ -13,7 +13,11 @@ import {
 import { selectorPath } from "./accepted-scope-successor.mjs";
 
 // Disposable local Git and explicit fake decisions prove only this contract.
-function fixture({ denyApp = false, supportingApp = false } = {}) {
+function fixture({
+  denyApp = false,
+  supportingApp = false,
+  controlSuccessor = false,
+} = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "clinic-scope-v2-test-"));
   const git = (...args) =>
     execFileSync("git", args, { cwd: root, stdio: ["ignore", "pipe", "pipe"] })
@@ -289,7 +293,76 @@ function fixture({ denyApp = false, supportingApp = false } = {}) {
     registry_ref: ref(registryPath),
     activation_acceptance_ref: ref(activationPath),
   });
-  const candidate = commit();
+  let candidate = commit();
+  let controllerCandidate;
+  function freezeControl(id, sha, apRef) {
+    const tag = "synthetic-control-freeze-" + id;
+    git("tag", tag, sha);
+    write(
+      ".agents/work-items/evidence/" + id + "-accepted-freeze.json",
+      seal({
+        work_item_id: id,
+        candidate_sha: sha,
+        tag,
+        owner_acceptance_ref: apRef,
+      }),
+    );
+  }
+  function rootApproval(id, sha) {
+    const prefix = "evidence/controls/" + id;
+    const original = approval(id, sha, prefix);
+    const file = prefix + "/" + original.uri.slice(7),
+      ap = read(file);
+    for (const r of [
+      ap.authorization_source_ref,
+      ...ap.accepted_validation_chain,
+    ])
+      r.uri = "repo://" + prefix + "/" + r.uri.slice(7);
+    const vrFile = ap.accepted_validation_chain[0].uri.slice(7),
+      vr = read(vrFile);
+    for (const result of vr.results)
+      result.evidence_ref.uri =
+        "repo://" + prefix + "/" + result.evidence_ref.uri.slice(7);
+    write(vrFile, seal(vr));
+    ap.accepted_validation_chain = [ref(vrFile)];
+    write(file, seal(ap));
+    return ref(file);
+  }
+  if (controlSuccessor) {
+    freezeControl("ACI-0329", controlsCandidate, ref(activationPath));
+    write(
+      ".agents/scripts/source-acceptance-custody.mjs",
+      fs.readFileSync(
+        new URL("./source-acceptance-custody.mjs", import.meta.url),
+        "utf8",
+      ),
+    );
+    const repaired = commit(),
+      prior = rootApproval("ACI-0332", repaired);
+    freezeControl("ACI-0332", repaired, prior);
+    write(
+      ".agents/scripts/control-scope-successor.mjs",
+      fs.readFileSync(
+        new URL("./control-scope-successor.mjs", import.meta.url),
+        "utf8",
+      ),
+    );
+    write(selectorPath, {
+      schema_version: "2.0.0",
+      registry_ref: ref(registryPath),
+      activation_acceptance_ref: ref(activationPath),
+      prior_control_acceptance_refs: [prior],
+      control_activation_acceptance_ref: null,
+    });
+    controllerCandidate = commit();
+    const latest = rootApproval("ACI-0333", controllerCandidate);
+    freezeControl("ACI-0333", controllerCandidate, latest);
+    write(selectorPath, {
+      ...read(selectorPath),
+      control_activation_acceptance_ref: latest,
+    });
+    candidate = commit();
+  }
   const changeRegistry = (mutate) => {
     const d = read(registryPath);
     mutate(d);
@@ -297,6 +370,20 @@ function fixture({ denyApp = false, supportingApp = false } = {}) {
     const s = read(selectorPath);
     s.registry_ref = ref(registryPath);
     write(selectorPath, s);
+    return commit();
+  };
+  const advanceController = () => {
+    write(
+      ".agents/scripts/future-reviewed.mjs",
+      "explicit approved next control",
+    );
+    const next = commit(),
+      nextRef = rootApproval("ACI-0334", next);
+    freezeControl("ACI-0334", next, nextRef);
+    write(selectorPath, {
+      ...read(selectorPath),
+      control_activation_acceptance_ref: nextRef,
+    });
     return commit();
   };
   return {
@@ -314,6 +401,8 @@ function fixture({ denyApp = false, supportingApp = false } = {}) {
     records,
     controlsCandidate,
     changeRegistry,
+    controllerCandidate,
+    advanceController,
   };
 }
 
@@ -507,3 +596,158 @@ test("supporting implementation authorization raw bytes are immutable", () => {
   const sha = f.commit();
   assert.throws(() => successorScopePreflight(f.root, sha), /CUSTODY_CHANGED/);
 });
+test("selector2 preserves every baseline item and includes accepted control versions", () => {
+  const f = fixture({ controlSuccessor: true });
+  const scope = acceptedScope(f.root, f.candidate);
+  assert.equal(scope.required_items.length, 14);
+  for (const id of ["ACI-0329", "ACI-0332", "ACI-0333"])
+    assert.ok(scope.required_items.includes(id));
+  assert.equal(
+    scope.acceptance_ref.integrity_sha256,
+    f.read(selectorPath).control_activation_acceptance_ref.integrity_sha256,
+  );
+});
+test("selector2 subsequent controllers retain the preceding controller obligation", () => {
+  const f = fixture({ controlSuccessor: true });
+  const scope = acceptedScope(f.root, f.advanceController());
+  assert.equal(scope.required_items.length, 15);
+  for (const id of ["ACI-0329", "ACI-0332", "ACI-0333", "ACI-0334"])
+    assert.ok(scope.required_items.includes(id));
+});
+for (const [name, mutate, pattern] of [
+  [
+    "unaccepted controller stays withheld",
+    (f) => {
+      f.write(selectorPath, {
+        ...f.read(selectorPath),
+        control_activation_acceptance_ref: null,
+      });
+    },
+    /RELEASE_CONTROL_AWAITING_ACCEPTANCE/,
+  ],
+  [
+    "old F01 AP cannot approve new selector2 code",
+    (f) => {
+      const s = f.read(selectorPath);
+      s.control_activation_acceptance_ref = s.prior_control_acceptance_refs[0];
+      f.write(selectorPath, s);
+    },
+    /SCOPE_SHAPE|CONTROL_SCOPE_NOT_REGISTERED/,
+  ],
+  [
+    "omit prior accepted control item",
+    (f) => {
+      f.write(selectorPath, {
+        ...f.read(selectorPath),
+        prior_control_acceptance_refs: [],
+      });
+    },
+    /CONTROL_SCOPE_NOT_REGISTERED/,
+  ],
+  [
+    "duplicate prior accepted control item",
+    (f) => {
+      const s = f.read(selectorPath);
+      s.prior_control_acceptance_refs.push(s.prior_control_acceptance_refs[0]);
+      f.write(selectorPath, s);
+    },
+    /CONTROL_SCOPE_NOT_REGISTERED|CONTROL_SCOPE_DUPLICATE/,
+  ],
+  [
+    "change already accepted business registry",
+    (f) => {
+      const d = f.read(f.registryPath);
+      d.scope_id = "changed";
+      f.write(f.registryPath, f.seal(d));
+      f.write(selectorPath, {
+        ...f.read(selectorPath),
+        registry_ref: f.ref(f.registryPath),
+      });
+    },
+    /CONTROL_SCOPE_REGISTRY/,
+  ],
+  [
+    "remove a baseline mandatory item",
+    (f) => {
+      const d = f.read(f.registryPath);
+      d.required_items.pop();
+      f.write(f.registryPath, f.seal(d));
+      f.write(selectorPath, {
+        ...f.read(selectorPath),
+        registry_ref: f.ref(f.registryPath),
+      });
+    },
+    /REQUIRED_ITEM_OMISSION/,
+  ],
+  [
+    "unknown new control path",
+    (f) => {
+      f.write("infra/unapproved.mjs", "unapproved control");
+    },
+    /SCOPE_UNKNOWN_CONTROL_PATH/,
+  ],
+  [
+    "change reviewed control bytes",
+    (f) => {
+      f.write(
+        ".agents/scripts/control-scope-successor.mjs",
+        "permission bypass",
+      );
+    },
+    /SCOPE_UNACCEPTED_CONTROL_SUCCESSOR/,
+  ],
+  [
+    "new unaccepted business migration",
+    (f) => {
+      f.write("services/core/migrations/9999_unknown.sql", "not accepted");
+    },
+    /UNKNOWN_BEHAVIOR_PATH/,
+  ],
+  [
+    "change reviewed clinical behavior",
+    (f) => {
+      f.write("apps/web/main.ts", "confirmation removed");
+    },
+    /SOURCE_BYTES/,
+  ],
+  [
+    "latest control raw approval edit",
+    (f) => {
+      const p = f
+        .read(selectorPath)
+        .control_activation_acceptance_ref.uri.slice(7);
+      f.write(p, { ...f.read(p), extra: true });
+    },
+    /SCOPE_REFERENCE_CHANGED/,
+  ],
+  [
+    "frozen latest control tag drift",
+    (f) => {
+      f.git(
+        "tag",
+        "-f",
+        "synthetic-control-freeze-ACI-0333",
+        f.controlsCandidate,
+      );
+    },
+    /CONTROL_SCOPE_FROZEN_TAG/,
+  ],
+  [
+    "missing control freeze receipt",
+    (f) => {
+      fs.unlinkSync(
+        path.join(
+          f.root,
+          ".agents/work-items/evidence/ACI-0333-accepted-freeze.json",
+        ),
+      );
+    },
+    /CONTROL_SCOPE_UNREADABLE/,
+  ],
+])
+  test("selector2 " + name, () => {
+    const f = fixture({ controlSuccessor: true });
+    mutate(f);
+    const sha = f.git("status", "--porcelain") ? f.commit() : f.candidate;
+    assert.throws(() => acceptedScope(f.root, sha), pattern);
+  });

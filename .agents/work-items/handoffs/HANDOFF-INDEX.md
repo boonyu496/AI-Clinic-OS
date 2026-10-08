@@ -329,4 +329,6 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 
 | ACI-0331 | VALIDATED_CANDIDATE | [发布就绪与输入只读核对](./ACI-0331.md) | codex@host |
 
-| ACI-0332 | AWAITING_VALIDATION | [F01外部不可变接受原件返修](./ACI-0332.md) | codex@host |
+| ACI-0332 | ACCEPTED | [F01外部不可变接受原件返修](./ACI-0332.md) | codex@host |
+
+| ACI-0333 | AWAITING_VALIDATION | [控制后继版本与激活合同](./ACI-0333.md) | codex@host |

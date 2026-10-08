@@ -185,3 +185,8 @@ Python9个受控输入/输出保护反例；实际XLS两次全量byte/digest一�
 ## ACI-0332 F01来源原件回归
 
 新增Linux/root真实POSIX/Git合同测试：干净源码+外部事后AP/VR红→绿、签名/主体/SHA/tree/raw/self/路径/软硬链/权限/祖先/缺文件/脏树/IO和超时拒绝；AP/VR/签名/工件明确合成。原96门禁保持；新控制未接受实际source gate必须拒绝旧AP。无真实deploy/Docker/provider/临床验收，独立主体复核后才接受。
+
+
+## ACI-0333控制版本链回归
+
+150合同测试（原96/F01 POSIX39/新15）覆盖后继继承、漏/重复项、旧AP冒用、registry/控制/业务/原件/tag漂移与缺freeze；显式合成AP/VR/tag和真实Git/POSIX。新合同实际未接受保持RELEASE_CONTROL_AWAITING_ACCEPTANCE，远端CI/生产未验证。
