@@ -319,4 +319,6 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 
 | ACI-0322 | AWAITING_VALIDATION | W12来源只读核查：4反例未修复、83既有回归通过，待独立复核。 |
 
-| ACI-0327 | AWAITING_VALIDATION | W12来源F01-F04软件返修 | [交接](./ACI-0327.md) | codex@host | 其他AI exact复核，真实资料/生产门禁保留 |
+| ACI-0327 | ACCEPTED | W12来源F01-F04软件返修 | [交接](./ACI-0327.md) | codex@host | 其他AI exact复核，真实资料/生产门禁保留 |
+
+| ACI-0328 | AWAITING_VALIDATION | [W24已接受包含只读核对](./ACI-0328.md) | codex@host |

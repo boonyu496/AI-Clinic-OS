@@ -20540,3 +20540,8 @@ ode output/playwright/verify-adaptive-excel-intake.cjs：退出码 0，全 9 步
 ## codex@host | 2026-10-08T13:10:07.481774+00:00 | ACI-0327来源边界F01-F04返修
 
 状态：AWAITING_VALIDATION软件后继。目标：按人类直接“请你执行修复”授权修复原0322业务缺陷；VR-032201 PASS仍只属于原只读核查。完成：来源/许可/原件/审核共用合同，旧发布身份/向量隔离、官方身份明确L0非说明书；说明书文号/剂型/规格/厂家与原件绑定、单独医师审核、已审核不能覆盖；0078加法迁移默认旧行NULL、来源不可改、原键对账。变更：仅新隔离分支业务/测试与0327治理；旧32探针/VR/AP/tag/迁移保全。检查：原6项探针PASS、知识31文件240PASS/0skip、固定安全57PASS/0skip、实库旧行/审计回滚/丢回执、typecheck/build/目标lint/format通过；精确候选见外链ACI-0327-candidate.json，review_base 3c5d3fc50400f1886845fdf8109806af98c35334。共享980业务/index/HEAD原hash保全。归属/权限/审计/临床安全：知识非患者库，Medplum临床/ERP事实不变，不放宽医师资格/租户/审计；无真实患者/provider/生产DB/FHIR/ERP或发布、push/merge/deploy/SSH。剩余：其他AI独立复核和所有者接受、真实原件/许可/产品/纳入与runtime/E2E，完整W12/W04 PARTIAL、GO_LIVE_WITHHELD。下一步：非实施者exact逐路径重跑来源/知识/实库/安全/治理；不套用原VR；通过后交所有者。建议技能：diagnosing-bugs、karpathy-guidelines。
+
+
+## codex@host | 2026-10-08T13:43:35.826610+00:00 | ACI-0327软件签收与ACI-0328/W24只读对账
+
+状态：0327 ACCEPTED软件/AP-032701；0328 AWAITING_VALIDATION只读交付。目标/结果：按本人直接授权签收exact273f5263及独立VR-032701，冻结原SHA；W24原859路径823相同/36有接受后继，14新增均可溯，11接受记录核对及冻结inputs重放同hash。变更：0327新AP/freeze/状态与0328工单/脚本/只读证据/文档/路线/总账/交接；运行代码不改。实际检查：exact66/VR self/raw/tag与只读两次PASS，W02实际拒UNAPPROVED_BEHAVIOR_PATHS；schema/治理结果与最终pin另补记。归属/权限/审计/临床安全：Medplum/ERP事实归属不变，无API/迁移/依赖、真实患者/provider/生产DB/SSH/构建/合入/部署。阻塞：原W02需新版本scope与接受纳入，0321/0327原接受路径未在被审查源内，资料/临床/运行与完整W04/W12仍PARTIAL。独立PG13skip不冒充实库通过。下一步：非实施者复核0328后，受控W02/W24软件后继；GO_LIVE_WITHHELD。建议技能karpathy-guidelines。

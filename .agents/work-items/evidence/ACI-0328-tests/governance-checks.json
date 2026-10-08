@@ -1,0 +1,22 @@
+[
+  {
+    "check": "check-governance",
+    "exit_code": 0
+  },
+  {
+    "check": "check-work-items",
+    "exit_code": 0
+  },
+  {
+    "check": "check-handoffs",
+    "exit_code": 0
+  },
+  {
+    "check": "check-request-fulfillment",
+    "exit_code": 1
+  },
+  {
+    "check": "check-sensitive-logs",
+    "exit_code": 0
+  }
+]

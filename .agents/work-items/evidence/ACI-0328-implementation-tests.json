@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0328",
+  "requirement_id": "REQ-W24",
+  "result": "PASS",
+  "source_base": "273f5263ac2ad6e8d0a27685ce011b32673ce437",
+  "review_base": "273f5263ac2ad6e8d0a27685ce011b32673ce437",
+  "evidence_grade": "LOCAL_EXACT_GIT_BYTES_NOT_SEMANTIC_OR_PRODUCTION_VERIFICATION",
+  "summary": {
+    "accepted_records": 11,
+    "baseline_items": 9,
+    "baseline_paths": 859,
+    "baseline_exact": 823,
+    "baseline_accepted_successor": 36,
+    "added_paths": 14,
+    "unaccounted_paths": 0
+  },
+  "release_gate": "EXPECTED_BLOCKED_UNAPPROVED_BEHAVIOR_PATHS",
+  "code_changed": false,
+  "release": "BLOCKED",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0328-tests/inclusion-result.json",
+      "integrity_sha256": "17795fd79f18e5dfe5fcc1f08e5f6504b95aef7797f69e7dc9ffe140d9079041"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0328-tests/release-gate.txt",
+      "integrity_sha256": "31d86e386ed8b5f49e44f9dab21fce949a235760cb5e3b31dc1fe62924596680"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0328-tests/replay-check.json",
+      "integrity_sha256": "846f5f7ff868093aaf4f566cb8334bc382f8e95e25ab141ac8021ba40bc070ae"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0328-tests/check-inclusion.py",
+      "integrity_sha256": "7f4f769dd347edb144150590f0cff38c07690fca6611922e649d3971d90cccbd"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0328-ACCEPTED-INCLUSION-PREFLIGHT.md",
+      "integrity_sha256": "0a30406efe266008aea0452a49735327920f8f9bb29ac719b976c99d86db1db8"
+    }
+  ],
+  "independent_review": "PENDING",
+  "go_live": "GO_LIVE_WITHHELD",
+  "result_scope": "LOCAL_READONLY_AUDIT_DELIVERY_ONLY",
+  "commands": [
+    "python check-inclusion.py --inputs shared --source 273f5263 --out frozen task evidence => source check PASS, actual W02 exit1 BLOCKED",
+    "python check-inclusion.py --inputs frozen custody --source 273f5263 --out independent temporary replay => identical report raw SHA",
+    "node --test request-fulfillment.test.mjs release-gate.test.mjs => 70PASS/0skip"
+  ],
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "approval_principal": "project_owner@ai-clinic-os"
+}

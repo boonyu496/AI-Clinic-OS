@@ -123,3 +123,8 @@ ACI-0325软件已按VR-032501/AP-032501签收并冻结原caaef665候选，发布
 AP-032601签收W04来源核查（非现行目录/完整W04）；官方原件处于外部等待，依ACI-0323路线执行已READY的ACI-0322。见 [W12来源核查](./governance/ACI-0322-W12-SOURCE-AUDIT.md)（DRAFT/待独立复核）：4来源边界反例未修复，2控制PASS，既有83项回归PASS；许可包/原件/产品映射/医师纳入仍缺。完整W12 PARTIAL，不解除W13/W16依赖，GO_LIVE_WITHHELD。
 
 | [ACI-0327 来源边界F01-F04软件返修](./governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md) | DRAFT | 来源/许可/原件/产品与独立审核门禁，实施自测后继；待独立复核与所有者接受 |
+
+
+## ACI-0327软件签收与ACI-0328发布前对账
+
+AP-032701/freeze绑定273f5263；完整W12仍PARTIAL。见[已接受包含核对](./governance/ACI-0328-ACCEPTED-INCLUSION-PREFLIGHT.md)（DRAFT/待独立复核）：859原路径和14新增可溯源，W02实际拒绝未登记后继；不称发布通过。

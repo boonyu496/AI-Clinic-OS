@@ -1,0 +1,12 @@
+{
+  "work_item_id": "ACI-0327",
+  "result": "PASS",
+  "candidate_sha": "273f5263ac2ad6e8d0a27685ce011b32673ce437",
+  "paths_verified": 66,
+  "vr_self_and_raw": "PASS",
+  "freeze_tag": "freeze/aci-0327-knowledge-provenance-20261008",
+  "owner_acceptance": "AP-032701",
+  "independent_pg": "NOT_RUN_13_SKIPPED",
+  "full_W12": "PARTIAL",
+  "deployment_authorized": false
+}

@@ -1,0 +1,7 @@
+{
+  "result": "PASS",
+  "original_result_sha256": "17795fd79f18e5dfe5fcc1f08e5f6504b95aef7797f69e7dc9ffe140d9079041",
+  "replay_result_sha256": "17795fd79f18e5dfe5fcc1f08e5f6504b95aef7797f69e7dc9ffe140d9079041",
+  "inputs": "Frozen input custody mirror, no mutable shared inputs on replay",
+  "source": "273f5263ac2ad6e8d0a27685ce011b32673ce437"
+}

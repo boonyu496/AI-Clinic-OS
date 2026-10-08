@@ -1,0 +1,43 @@
+{
+  "governance": [
+    {
+      "name": "check-governance",
+      "exit_code": 0,
+      "output": "AGENT_GOVERNANCE_CONSTRUCTION=PASS\nagents=13\nschemas=5\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DEFERRED"
+    },
+    {
+      "name": "check-work-items",
+      "exit_code": 0,
+      "output": "CONSTRUCTION_WORK_ITEMS=PASS\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DISABLED"
+    },
+    {
+      "name": "check-handoffs",
+      "exit_code": 0,
+      "output": "HANDOFF_CONTINUITY=PASS\ntasks=197"
+    },
+    {
+      "name": "check-request-fulfillment",
+      "exit_code": 0,
+      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=NOT_CHECKED_LOCAL_ONLY"
+    },
+    {
+      "name": "check-sensitive-logs",
+      "exit_code": 0,
+      "output": "SENSITIVE_LOG_SCAN=PASS"
+    }
+  ],
+  "strict_schema_selfhash": [
+    ".agents/work-items/ACI-0327.json",
+    ".agents/work-items/ACI-0328.json",
+    ".agents/work-items/task-requests/ACI-0328.json",
+    ".agents/work-items/agent-outputs/ACI-0328.json"
+  ],
+  "governance_tests": {
+    "passed": 70,
+    "failed": 0,
+    "skipped": 0
+  },
+  "runtime_tests": "NOT_RUN_NO_RUNTIME_CODE_CHANGE",
+  "source_replay": "PASS same report raw SHA",
+  "release_gate": "BLOCKED_EXPECTED_UNAPPROVED_BEHAVIOR_PATHS"
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "path": ".agents\\work-items\\ACI-0327.json",
+    "errors": [],
+    "selfhash": "PASS"
+  },
+  {
+    "path": ".agents\\work-items\\ACI-0328.json",
+    "errors": [],
+    "selfhash": "PASS"
+  },
+  {
+    "path": ".agents\\work-items\\task-requests\\ACI-0328.json",
+    "errors": [],
+    "selfhash": "PASS"
+  },
+  {
+    "path": ".agents\\work-items\\agent-outputs\\ACI-0328.json",
+    "errors": [],
+    "selfhash": "PASS"
+  }
+]

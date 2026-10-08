@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0327",
   "title": "W12来源边界F01-F04软件返修",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -49,7 +49,10 @@
     "AI-ONDUTY.md",
     "AI-HANDOFF.md",
     ".gitattributes",
-    "services/integration/src/database/knowledge-source-catalog-repository.ts"
+    "services/integration/src/database/knowledge-source-catalog-repository.ts",
+    ".agents/work-items/approvals/ACI-0327-owner-final-acceptance.json",
+    ".agents/work-items/validation-reports/ACI-0327-VR-032701.json",
+    ".agents/work-items/validation-reports/ACI-0327-VR-032701.md"
   ],
   "forbidden_actions": [
     "不制造真实许可/原件/临床审核；不发布真实知识或改历史ACTIVE记录",
@@ -67,8 +70,8 @@
   "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0327-owner-repair-request.md",
-    "integrity_sha256": "ec31d3515deeef566ac6652f1ed90ba866ecd61ce879ed3f01249a637c4f6323"
+    "uri": "repo://.agents/work-items/approvals/ACI-0327-owner-final-acceptance.json",
+    "integrity_sha256": "e2831fb4a838d21c354a1caa450e76101ffdc17f658ff6613f0af503fe6c3640"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0327.json",
@@ -78,5 +81,9 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0327.json",
     "integrity_sha256": "c1ba7b7f10fafff337f8bab6a5e08f6bc1348db390c0715114369b8e500373a6"
   },
-  "integrity_sha256": "7bdef6dce3f1a8299148ffe448b4cef07c35af89e85da74d0d547bfba475f476"
+  "integrity_sha256": "906256f827a6c9486156633a8f99c97fdb3825acf2a030b2311cb5f0c6521337",
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0327-VR-032701.json",
+    "integrity_sha256": "81e9bc1b68722ec974108c24140d9247624107a31e8c7425df040ab18718dfb7"
+  }
 }

@@ -1,0 +1,112 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0328",
+  "correlation_id": "0328a001-2026-4316-a316-000000000002",
+  "causation_id": "0328a001-2026-4316-a316-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0328-owner-next-request.md",
+        "integrity_sha256": "9a0410e9b4be3bbbe29bad7dd7cd0d7711e32d8ed4ddc99864011b4a4f7fa916",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "直接所有者下一任务授权，映射现有W24，只读发布前包含核对"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "0328a001-2026-4316-a316-000000000001",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0328-owner-next-request.md",
+      "integrity_sha256": "9a0410e9b4be3bbbe29bad7dd7cd0d7711e32d8ed4ddc99864011b4a4f7fa916",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "直接所有者下一任务授权，映射现有W24，只读发布前包含核对"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0328-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0328-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W24/REL-01/REL-03：在来源外部等待期间，只读核对已签收软件候选进入273f5263源码的情况、既有W02接受登记与实际拒绝原因；保留原接受与共享脏树，输出精确补齐矩阵。",
+  "non_goals": [
+    "不改业务/发布门禁实现、旧AP/VR/tag/迁移或原接受scope；不自签后继接受",
+    "不build/push/merge/deploy/SSH或真实Patient/Provider/数据库；不越W04/W12外部资料与W06/W13/W16依赖",
+    "源字节包含不等于语义/集成/生产验证；未发布不结单"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0328.json",
+    ".agents/work-items/task-requests/ACI-0328.json",
+    ".agents/work-items/agent-outputs/ACI-0328.json",
+    ".agents/work-items/evidence/ACI-0328-*",
+    ".agents/work-items/handoffs/ACI-0328.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "docs/governance/ACI-0328-ACCEPTED-INCLUSION-PREFLIGHT.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "docs/README.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes"
+  ],
+  "forbidden_actions": [
+    "不制造真实许可/原件/临床审核；不发布真实知识或改历史ACTIVE记录",
+    "不改旧AP/VR/tag/迁移；不push/merge/deploy/SSH/真实患者/provider/生产DB",
+    "不自签最终验收；完整W12/W04 PARTIAL、GO_LIVE_WITHHELD"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0328-owner-repair-request.md",
+      "integrity_sha256": "ec31d3515deeef566ac6652f1ed90ba866ecd61ce879ed3f01249a637c4f6323",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "所有者直接授权F01-F04软件返修"
+    }
+  ],
+  "expected_outputs": [
+    "已接受软件源包含/门禁拒绝原件和最小后继矩阵",
+    "原冻结保全与精确候选独立复核入口"
+  ],
+  "acceptance_criteria": [
+    "原0322不可变探针四反例转绿且两控制保持通过",
+    "缺/冲突/过期来源失败关闭；合成与官方身份L0区分；许可说明书严格产品映射",
+    "审核/审计/作用域/原键未知提交与历史记录保全；新增迁移不回填假可信",
+    "相称领域/HTTP/真实隔离PostgreSQL测试，精确候选等待其他AI复核"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "c2e295a13f14a426438218d0e30b85a65cdaf5195b2ae306bd78ce64b076d03f"
+}

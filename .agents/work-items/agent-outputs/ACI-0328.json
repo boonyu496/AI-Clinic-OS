@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0328",
+  "correlation_id": "0328a001-2026-4316-a316-000000000002",
+  "causation_id": "0328a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0328-owner-next-request.md",
+        "integrity_sha256": "9a0410e9b4be3bbbe29bad7dd7cd0d7711e32d8ed4ddc99864011b4a4f7fa916",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "直接所有者下一任务授权，映射现有W24，只读发布前包含核对"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "0328a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0328-implementation-tests.json",
+      "integrity_sha256": "02790beecefb96f16a8eba5497c922598ef5a23a6cec137102d90e3fb5a3cb35",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "只读源码包含/门禁拒绝证据，非独立语义或生产验收"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0328-ACCEPTED-INCLUSION-PREFLIGHT.md",
+      "integrity_sha256": "0a30406efe266008aea0452a49735327920f8f9bb29ac719b976c99d86db1db8",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "只读源码包含/门禁拒绝证据，非独立语义或生产验收"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0328-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0328-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "W24只读前置核对：859基线路径823相同/36已接受后继，14新增均可溯源；原W02实际拒绝，新scope登记与生产门禁未齐。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0328-implementation-tests.json",
+      "integrity_sha256": "02790beecefb96f16a8eba5497c922598ef5a23a6cec137102d90e3fb5a3cb35",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "只读源码包含/门禁拒绝证据，非独立语义或生产验收"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0328-ACCEPTED-INCLUSION-PREFLIGHT.md",
+      "integrity_sha256": "0a30406efe266008aea0452a49735327920f8f9bb29ac719b976c99d86db1db8",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "只读源码包含/门禁拒绝证据，非独立语义或生产验收"
+    }
+  ],
+  "contracts_produced": [
+    "AcceptedInclusionPreflight@ACI0328"
+  ],
+  "risk_and_fallback": "源字节核对不提升临床/运行证据；原W02拒绝保持；后续门禁必须新版本，旧范围不可覆盖。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "逐项复算0314以来AP/VR/self/raw、tag/tree与源pin；0315九个基线项不丢分母",
+      "逐路径源码等价或后续已接受exact blob见证；不能以祖先关系代替业务包含证明",
+      "真实W02检查按现行登记拒绝，具体缺口与最小后继范围保留；不编辑旧scope造PASS",
+      "证据脚本只读可重放，工单/schema/范围/共享保全相称通过，待非实施者复核"
+    ],
+    "blocked_by": [
+      "Independent governance review",
+      "Versioned accepted scope successor and batch/runtime/source gates"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0328-implementation-tests.json",
+      "integrity_sha256": "02790beecefb96f16a8eba5497c922598ef5a23a6cec137102d90e3fb5a3cb35",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "只读源码包含/门禁拒绝证据，非独立语义或生产验收"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0328-ACCEPTED-INCLUSION-PREFLIGHT.md",
+      "integrity_sha256": "0a30406efe266008aea0452a49735327920f8f9bb29ac719b976c99d86db1db8",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "只读源码包含/门禁拒绝证据，非独立语义或生产验收"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0328-owner-next-request.md",
+      "integrity_sha256": "9a0410e9b4be3bbbe29bad7dd7cd0d7711e32d8ed4ddc99864011b4a4f7fa916",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "只读源码包含/门禁拒绝证据，非独立语义或生产验收"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "075e5092822f7b3f99265aa9342ccec81270151299ac96866b07283579eb31b2"
+}
