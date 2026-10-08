@@ -17,6 +17,19 @@ const api = vi.hoisted(() => ({
   startClinicalScribeSession: vi.fn(),
   transitionClinicalScribeSession: vi.fn(),
   finalizeClinicalScribeCapture: vi.fn(),
+  setActiveClinicalScribeEncounter: vi.fn(),
+  maskPatientLabel: vi.fn((label: string) => {
+    const parts = label.split(/(\s*·\s*|\s+)/);
+    const name = parts[0] ?? "";
+    const masked =
+      name.length <= 2
+        ? name.charAt(0) + "*"
+        : name.charAt(0) +
+          "*".repeat(name.length - 2) +
+          name.charAt(name.length - 1);
+    parts[0] = masked;
+    return parts.join("");
+  }),
 }));
 
 vi.mock("./api/clinic-api", () => api);
@@ -154,5 +167,66 @@ describe("RemoteClinicalScribeCard", () => {
     expect(screen.queryByText(/· 拟诊：/u)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "✓ 采纳至病历草稿" }));
     expect(onAdopt).toHaveBeenCalledWith({ subjective: "合成主诉" });
+  });
+
+  it("synchronizes the open encounter and desensitized patient label to live phone", async () => {
+    api.setActiveClinicalScribeEncounter.mockResolvedValue({
+      ...device,
+      activeEncounterId: "encounter-1",
+      activePatientLabel: "张*",
+    });
+    render(
+      <RemoteClinicalScribeCard
+        encounterId="encounter-1"
+        onConfirmAdopt={vi.fn()}
+        patientCheckLabel="张三"
+      />,
+    );
+    expect(await screen.findByText("手机待命")).toBeInTheDocument();
+    await waitFor(() =>
+      expect(api.setActiveClinicalScribeEncounter).toHaveBeenCalledWith({
+        deviceId: device.id,
+        expectedBindingVersion: 0,
+        encounterId: "encounter-1",
+        patientLabel: "张*",
+      }),
+    );
+  });
+
+  it("synchronizes updated desensitized label when doctor switches patient", async () => {
+    api.setActiveClinicalScribeEncounter.mockResolvedValue({
+      ...device,
+      activeEncounterId: "encounter-1",
+      activePatientLabel: "张*",
+    });
+    const { rerender } = render(
+      <RemoteClinicalScribeCard
+        encounterId="encounter-1"
+        onConfirmAdopt={vi.fn()}
+        patientCheckLabel="张三"
+      />,
+    );
+    expect(await screen.findByText("手机待命")).toBeInTheDocument();
+
+    api.setActiveClinicalScribeEncounter.mockResolvedValue({
+      ...device,
+      activeEncounterId: "encounter-2",
+      activePatientLabel: "李*明 · 男 38岁",
+    });
+    rerender(
+      <RemoteClinicalScribeCard
+        encounterId="encounter-2"
+        onConfirmAdopt={vi.fn()}
+        patientCheckLabel="李小明 · 男 38岁"
+      />,
+    );
+    await waitFor(() =>
+      expect(api.setActiveClinicalScribeEncounter).toHaveBeenCalledWith({
+        deviceId: device.id,
+        expectedBindingVersion: 0,
+        encounterId: "encounter-2",
+        patientLabel: "李*明 · 男 38岁",
+      }),
+    );
   });
 });

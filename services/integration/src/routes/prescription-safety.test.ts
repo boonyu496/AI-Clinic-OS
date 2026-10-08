@@ -68,6 +68,65 @@ function payload(overrides: Record<string, unknown> = {}) {
 }
 
 describe("prescription safety evaluate API", () => {
+  it("rejects bypass fields at the HTTP boundary before evaluation or audit", async () => {
+    const provider = { getActivePack: vi.fn() };
+    const audit = new InMemoryPrescriptionSafetyAuditRepository();
+    const recordEvaluation = vi.spyOn(audit, "recordEvaluation");
+    const app = buildApp({
+      principalResolver: doctor,
+      safetyRulePackProvider: provider,
+      prescriptionSafetyAuditRepository: audit,
+    });
+    apps.push(app);
+
+    for (const requestPayload of [
+      payload({ bypassSafety: true }),
+      payload({
+        patientContext: {
+          ...payload().patientContext,
+          emergency_override: false,
+        },
+      }),
+      payload({
+        patientContext: {
+          ...payload().patientContext,
+          allergyEstablishment: "HAS_ALLERGIES",
+          allergies: [
+            {
+              substanceCode: "SYN.PENICILLIN",
+              clinicalStatus: "active",
+              bypassSafety: false,
+            },
+          ],
+        },
+      }),
+      payload({
+        patientContext: {
+          ...payload().patientContext,
+          allergyEstablishment: "HAS_ALLERGIES",
+          allergies: [
+            {
+              substanceCode: "SYN.PENICILLIN",
+              clinicalStatus: "active",
+              skip_safety: 0,
+            },
+          ],
+        },
+      }),
+    ]) {
+      const response = await app.inject({
+        method: "POST",
+        url: "/v1/prescription-safety/evaluate",
+        headers,
+        payload: requestPayload,
+      });
+      expect(response.statusCode).toBe(400);
+      expect(provider.getActivePack).not.toHaveBeenCalled();
+      expect(recordEvaluation).not.toHaveBeenCalled();
+    }
+    expect(audit.records).toHaveLength(0);
+  });
+
   it("evaluates a synthetic pack and records a minimized audit event", async () => {
     const audit = new InMemoryPrescriptionSafetyAuditRepository();
     const app = buildApp({

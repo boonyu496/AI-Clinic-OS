@@ -1,0 +1,13 @@
+{
+  "name": "@ai-clinic/prescription-safety",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "node ../../services/integration/node_modules/typescript/bin/tsc --noEmit",
+    "test": "node ../../services/integration/node_modules/vitest/vitest.mjs run"
+  }
+}

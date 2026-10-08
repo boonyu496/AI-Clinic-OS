@@ -58,10 +58,10 @@ INSERT INTO knowledge_reference_drug (
   id, release_id, tenant_id, clinic_id, drug_type, generic_name, pinyin,
   aliases, approval_number, atc_code, nedl_code, dosage_form, strength,
   manufacturer, tcm_category, tcm_nature, tcm_flavor, tcm_meridians,
-  tcm_toxicity, data_source, review_status
+  tcm_toxicity, data_source, review_status, indications, tcm_pattern, source_locator
 ) VALUES (
   $1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9, $10, $11, $12, $13, $14, $15,
-  $16, $17::jsonb, $18::jsonb, $19, $20, $21
+  $16, $17::jsonb, $18::jsonb, $19, $20, $21, $22, $23, $24
 )`.trim();
 
 export const insertKnowledgeFormulaSql = `
@@ -427,6 +427,9 @@ async function insertDrug(
     null,
     drug.dataSource,
     drug.reviewStatus,
+    null,
+    null,
+    null,
   ]);
 }
 
@@ -521,6 +524,9 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
             herb.tcmToxicity,
             herb.dataSource,
             herb.reviewStatus,
+            herb.indications ?? null,
+            herb.tcmPattern ?? null,
+            herb.sourceLocator ?? null,
           ]);
         }
         for (const formula of formulas) {
@@ -944,12 +950,17 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
       aliases: string[] | null;
       source_type: KnowledgeTcmFormulaRecord["sourceType"];
       source_book: string | null;
+      source_chapter: string | null;
       composition: KnowledgeTcmFormulaRecord["composition"];
+      functions: string | null;
+      indications: string | null;
+      tcm_pattern: string | null;
       copyright_status: KnowledgeTcmFormulaRecord["copyrightStatus"];
       review_status: KnowledgeTcmFormulaRecord["reviewStatus"];
     }>(
       `SELECT id, release_id, tenant_id, clinic_id, formula_name, formula_pinyin, aliases,
-              source_type, source_book, composition, copyright_status, review_status
+              source_type, source_book, source_chapter, composition, functions,
+              indications, tcm_pattern, copyright_status, review_status
          FROM knowledge_tcm_formula
         WHERE tenant_id = $1 AND clinic_id = $2 AND release_id = $3`,
       [scope.tenantId, scope.clinicId, scope.releaseId],
@@ -965,13 +976,75 @@ export class PostgresKnowledgeReferenceCatalogRepository implements KnowledgeRef
       aliases: row.aliases ?? [],
       sourceType: row.source_type,
       sourceBook: row.source_book,
-      sourceChapter: null,
+      sourceChapter: row.source_chapter,
       composition: row.composition,
-      functions: null,
-      indications: null,
-      tcmPattern: null,
+      functions: row.functions,
+      indications: row.indications,
+      tcmPattern: row.tcm_pattern,
       copyrightStatus: row.copyright_status,
       reviewStatus: row.review_status,
+    }));
+  }
+
+  async listHerbs(scope: {
+    tenantId: string;
+    clinicId: string;
+    releaseId: string;
+  }): Promise<KnowledgeHerbRecord[]> {
+    const result = await this.sql.query<{
+      id: string;
+      release_id: string;
+      tenant_id: string;
+      clinic_id: string;
+      generic_name: string;
+      pinyin: string | null;
+      aliases: string[] | null;
+      nedl_code: string;
+      tcm_category: string | null;
+      tcm_nature: string | null;
+      tcm_flavor: string[] | null;
+      tcm_meridians: string[] | null;
+      tcm_toxicity: string | null;
+      data_source: KnowledgeHerbRecord["dataSource"];
+      review_status: KnowledgeHerbRecord["reviewStatus"];
+      indications: string | null;
+      tcm_pattern: string | null;
+      source_locator: string | null;
+      dosage_form: string | null;
+      strength: string | null;
+    }>(
+      `SELECT id, release_id, tenant_id, clinic_id, generic_name, pinyin, aliases,
+              nedl_code, tcm_category, tcm_nature, tcm_flavor, tcm_meridians,
+              tcm_toxicity, data_source, review_status, indications, tcm_pattern,
+              source_locator, dosage_form, strength
+         FROM knowledge_reference_drug
+        WHERE tenant_id = $1 AND clinic_id = $2 AND release_id = $3
+          AND drug_type = 'TCM_HERB'`,
+      [scope.tenantId, scope.clinicId, scope.releaseId],
+    );
+    return result.rows.map((row) => ({
+      id: row.id,
+      releaseId: row.release_id,
+      tenantId: row.tenant_id,
+      clinicId: row.clinic_id,
+      drugType: "TCM_HERB",
+      genericName: row.generic_name,
+      pinyin: row.pinyin,
+      aliases: row.aliases,
+      nedlCode: row.nedl_code,
+      tcmCategory: row.tcm_category,
+      tcmNature: row.tcm_nature,
+      tcmFlavor: row.tcm_flavor,
+      tcmMeridians: row.tcm_meridians,
+      tcmToxicity: row.tcm_toxicity,
+      dataSource: row.data_source,
+      reviewStatus: row.review_status,
+      indications: row.indications,
+      tcmPattern: row.tcm_pattern,
+      sourceLocator: row.source_locator,
+      dosageForm: row.dosage_form,
+      strength: row.strength,
+      isPatientRecord: false,
     }));
   }
 

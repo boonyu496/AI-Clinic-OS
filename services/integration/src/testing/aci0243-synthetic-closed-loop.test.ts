@@ -736,7 +736,7 @@ describe("ACI-0243 E1 synthetic clinical closed loop", () => {
     expect(clinicalGateway.syncFormalMedicationRequest).not.toHaveBeenCalled();
 
     const signed = await signExplicitly(app, overall);
-    expect(signed.statusCode).toBe(200);
+    expect(signed.statusCode, signed.json().error?.code).toBe(200);
     expect(drafts.signDraftCalls).toBe(1);
     expect(drafts.current?.status).toBe("SIGNED");
     expect(clinicalGateway.syncFormalMedicationRequest).toHaveBeenCalledTimes(

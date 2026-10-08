@@ -64,15 +64,21 @@ function gateway(): ClinicalGateway {
   } as unknown as ClinicalGateway;
 }
 
-function testApp(capture = new InMemoryClinicalScribeCaptureRepository()) {
+function testApp(
+  capture = new InMemoryClinicalScribeCaptureRepository(),
+  clinicalGateway = gateway(),
+  authenticatedPrincipal = principal(),
+) {
   const sessions = new InMemoryClinicalScribeRepository();
   const storage = new InMemoryEncryptedClinicalScribeStorage();
   const transcripts = new InMemoryClinicalScribeTranscriptRepository();
   return {
     capture,
     app: buildApp({
-      clinicalGateway: gateway(),
-      principalResolver: { resolve: vi.fn().mockResolvedValue(principal()) },
+      clinicalGateway,
+      principalResolver: {
+        resolve: vi.fn().mockResolvedValue(authenticatedPrincipal),
+      },
       clinicalScribeRepository: sessions,
       clinicalScribeCaptureRepository: capture,
       clinicalScribeConsentMaterialProvider:
@@ -280,4 +286,234 @@ describe("ACI-0226 remote clinical scribe capture", () => {
     expect(response.statusCode).toBe(503);
     await app.close();
   });
+
+  it("synchronizes active encounter and patient label to device and heartbeat", async () => {
+    const capture = new InMemoryClinicalScribeCaptureRepository();
+    const { app } = testApp(capture);
+    const deviceId = randomUUID();
+
+    await app.inject({
+      method: "POST",
+      url: "/v1/clinical-scribe/capture-devices/arm",
+      headers,
+      payload: { deviceId },
+    });
+
+    const setRes = await app.inject({
+      method: "POST",
+      url: "/v1/clinical-scribe/capture-devices/active-encounter",
+      headers,
+      payload: {
+        deviceId,
+        expectedBindingVersion: 0,
+        encounterId: "encounter-1",
+        patientLabel: "张*",
+      },
+    });
+    expect(setRes.statusCode).toBe(200);
+    expect(setRes.json().data.device).toMatchObject({
+      activeEncounterId: "encounter-1",
+      activePatientLabel: "张*",
+    });
+
+    const hb = await app.inject({
+      method: "POST",
+      url: `/v1/clinical-scribe/capture-devices/${deviceId}/heartbeat`,
+      headers,
+      payload: {},
+    });
+    expect(hb.statusCode).toBe(200);
+    expect(hb.json().data.device).toMatchObject({
+      activeEncounterId: "encounter-1",
+      activePatientLabel: "张*",
+    });
+
+    await app.close();
+  });
+});
+
+describe("ACI0311 binding boundary", () => {
+  async function request(
+    label: string,
+    encounterId = "encounter-1",
+    capture = new InMemoryClinicalScribeCaptureRepository(),
+    clinicalGateway = gateway(),
+  ) {
+    const { app } = testApp(capture, clinicalGateway);
+    const deviceId = randomUUID();
+    await app.inject({
+      method: "POST",
+      url: "/v1/clinical-scribe/capture-devices/arm",
+      headers,
+      payload: { deviceId },
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/clinical-scribe/capture-devices/active-encounter",
+      headers,
+      payload: {
+        deviceId,
+        expectedBindingVersion: 0,
+        encounterId,
+        patientLabel: label,
+      },
+    });
+    await app.close();
+    return response;
+  }
+  it.each(["张强", "张强*", "张* · 张强", "张* · 身份1234", "J* Smith"])(
+    "rejects unmasked or injected label %s",
+    async (label) => {
+      expect((await request(label)).statusCode).toBe(400);
+    },
+  );
+  it("rejects unresolved encounter before repository write", async () => {
+    expect((await request("张*", "other-clinic")).statusCode).toBe(404);
+  });
+  it("requires ongoing encounter", async () => {
+    const g = gateway();
+    vi.mocked(g.getEncounter).mockResolvedValue({
+      ...(await g.getEncounter(
+        { tenantId: "tenant-a", clinicId: "clinic-a" },
+        "encounter-1",
+      )),
+      status: "finished",
+    } as never);
+    expect((await request("张*", "encounter-1", undefined, g)).statusCode).toBe(
+      409,
+    );
+  });
+  it("rolls back binding on audit failure", async () => {
+    const capture = new InMemoryClinicalScribeCaptureRepository();
+    const { app } = testApp(capture);
+    const deviceId = randomUUID();
+    await app.inject({
+      method: "POST",
+      url: "/v1/clinical-scribe/capture-devices/arm",
+      headers,
+      payload: { deviceId },
+    });
+    capture.failAudit = true;
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/clinical-scribe/capture-devices/active-encounter",
+      headers,
+      payload: {
+        deviceId,
+        expectedBindingVersion: 0,
+        encounterId: "encounter-1",
+        patientLabel: "张*",
+      },
+    });
+    expect(response.statusCode).toBe(503);
+    capture.failAudit = false;
+    expect(
+      (
+        await capture.readDevice({
+          context: { tenantId: "tenant-a", clinicId: "clinic-a" },
+          actor: { id: "doctor-1", role: "DOCTOR" },
+          correlationId: "test",
+          occurredAt: new Date().toISOString(),
+        })
+      )?.activeEncounterId,
+    ).toBeUndefined();
+    await app.close();
+  });
+});
+
+it.each(["NURSE", "NO_QUALIFICATION", "OTHER_CLINIC"])(
+  "ACI0311 rejects unauthorized binding %s",
+  async (kind) => {
+    const user = principal();
+    if (kind === "NURSE") user.roleAssignments[0]!.role = "NURSE";
+    if (kind === "NO_QUALIFICATION") user.clinicalQualifications = [];
+    if (kind === "OTHER_CLINIC") user.clinicMemberships = [];
+    const { app, capture } = testApp(undefined, undefined, user);
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/clinical-scribe/capture-devices/active-encounter",
+      headers,
+      payload: {
+        deviceId: randomUUID(),
+        expectedBindingVersion: 0,
+        encounterId: "encounter-1",
+        patientLabel: "张*",
+      },
+    });
+    expect(response.statusCode).toBe(403);
+    expect(capture.auditEvents).toHaveLength(0);
+    await app.close();
+  },
+);
+
+it("ACI0311 supports withdrawing old consent after switching and starting a new patient", async () => {
+  const g = gateway();
+  vi.mocked(g.getEncounter).mockImplementation(
+    async (_context, encounterId) => ({
+      id: encounterId,
+      patientId: encounterId + "-patient",
+      status: "in-progress",
+      startedAt: new Date().toISOString(),
+    }),
+  );
+  const { app } = testApp(undefined, g);
+  const deviceId = randomUUID();
+  await app.inject({
+    method: "POST",
+    url: "/v1/clinical-scribe/capture-devices/arm",
+    headers,
+    payload: { deviceId },
+  });
+  const bind = async (encounterId: string, expectedBindingVersion: number) =>
+    app.inject({
+      method: "POST",
+      url: "/v1/clinical-scribe/capture-devices/active-encounter",
+      headers,
+      payload: {
+        deviceId,
+        expectedBindingVersion,
+        encounterId,
+        patientLabel: "张*",
+      },
+    });
+  const start = async (encounterId: string) =>
+    app.inject({
+      method: "POST",
+      url: `/v1/encounters/${encounterId}/clinical-scribe/sessions`,
+      headers: { ...headers, "idempotency-key": encounterId },
+      payload: {
+        captureDeviceId: deviceId,
+        consent: {
+          materialVersion: material.version,
+          materialContentSha256: material.contentSha256,
+          subject: "PATIENT",
+          method: "VERBAL",
+          confirmedAt: new Date().toISOString(),
+          explicitlyConfirmed: true,
+        },
+      },
+    });
+  expect((await bind("encounter-a", 0)).statusCode).toBe(200);
+  const old = await start("encounter-a");
+  expect(old.statusCode).toBe(200);
+  const session = old.json().data.session;
+  expect((await bind("encounter-b", 1)).statusCode).toBe(200);
+  const next = await start("encounter-b");
+  expect(next.statusCode).toBe(200);
+  const withdrawn = await app.inject({
+    method: "POST",
+    url: `/v1/encounters/encounter-a/clinical-scribe/sessions/${session.id}/actions`,
+    headers: { ...headers, "idempotency-key": "withdraw-old-consent" },
+    payload: { action: "WITHDRAW_CONSENT", expectedVersion: session.version },
+  });
+  expect(withdrawn.statusCode).toBe(200);
+  expect(withdrawn.json().data.session.status).toBe("CONSENT_WITHDRAWN");
+  const current = await app.inject({
+    method: "GET",
+    url: "/v1/clinical-scribe/capture-devices/current",
+    headers,
+  });
+  expect(current.json().data.device.state).toBe("BUSY");
+  expect(current.json().data.device.activeEncounterId).toBe("encounter-b");
+  await app.close();
 });

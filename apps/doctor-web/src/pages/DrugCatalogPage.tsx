@@ -1,8 +1,9 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Button, Card, StatusBadge } from "@ai-clinic/ui";
 import {
   getDrug,
   getInventoryStatus,
+  listIntakeDrafts,
   scanBarcode,
   searchDrugs,
   type DrugCatalogItem,
@@ -95,6 +96,17 @@ export function DrugCatalogPage() {
   const [manualDrugOpen, setManualDrugOpen] = useState(false);
   const [importDrugOpen, setImportDrugOpen] = useState(false);
   const [shelfEditOpen, setShelfEditOpen] = useState(false);
+  const [pendingDraftsCount, setPendingDraftsCount] = useState<number | null>(
+    null,
+  );
+
+  const [pendingDraftsUnavailable, setPendingDraftsUnavailable] =
+    useState(false);
+  const [draftListRevision, setDraftListRevision] = useState(0);
+  const refreshPendingDrafts = useCallback(
+    () => setDraftListRevision((value) => value + 1),
+    [],
+  );
 
   async function loadDrugs(search?: string) {
     setState("loading");
@@ -113,6 +125,29 @@ export function DrugCatalogPage() {
   useEffect(() => {
     void loadDrugs();
   }, []);
+
+  useEffect(() => {
+    let active = true;
+    setPendingDraftsCount(null);
+    setPendingDraftsUnavailable(false);
+    void listIntakeDrafts(50, 0)
+      .then((items) => {
+        if (!active) return;
+        const count = items.filter(
+          (d) => d.status === "DRAFT" || d.status === "CONFIRMED",
+        ).length;
+        setPendingDraftsCount(count);
+      })
+      .catch(() => {
+        if (active) {
+          setPendingDraftsCount(null);
+          setPendingDraftsUnavailable(true);
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [section, draftListRevision]);
 
   useEffect(() => {
     const q = query.trim();
@@ -200,6 +235,8 @@ export function DrugCatalogPage() {
     );
   }
 
+  const unassignedShelfCount = drugs.filter((d) => !d.shelfLocation).length;
+
   return (
     <section aria-labelledby="drug-catalog-title" className="drug-catalog-page">
       <header className="drug-catalog-page__header">
@@ -208,10 +245,37 @@ export function DrugCatalogPage() {
           <h2 id="drug-catalog-title">药品目录</h2>
           <p>建立药品资料、记录摆放位置。上传进货清单，核对后确认收货入库。</p>
         </div>
-        <StatusBadge tone="neutral">核对后确认入库</StatusBadge>
+        <div className="drug-header-badges">
+          {pendingDraftsCount !== null && pendingDraftsCount > 0 && (
+            <button
+              type="button"
+              className="drug-header-badge drug-header-badge--warning"
+              onClick={() => setSection("purchasing")}
+              title="仅统计最近 50 条进货记录中的待复核草稿；切换至采购收货"
+            >
+              <span aria-hidden="true">⚠</span> 最近 50 条：待复核草稿{" "}
+              {pendingDraftsCount} 项 →
+            </button>
+          )}
+          {unassignedShelfCount > 0 && (
+            <button
+              type="button"
+              className="drug-header-badge drug-header-badge--neutral"
+              onClick={() => setSection("locations")}
+              title="切换至库位管理登记摆放位置"
+            >
+              <span aria-hidden="true">🔘</span> 当前列表：未登记货位{" "}
+              {unassignedShelfCount} 种 →
+            </button>
+          )}
+          {pendingDraftsUnavailable && (
+            <span role="status">待复核草稿指标暂不可用</span>
+          )}
+          <StatusBadge tone="neutral">核对后确认入库</StatusBadge>
+        </div>
       </header>
 
-      <div aria-label="药品分区" className="drug-subnav" role="group">
+      <div role="tablist" aria-label="药品分区" className="drug-catalog-tabbar">
         {(
           [
             ["catalog", "药品资料", "目录与建档"],
@@ -219,35 +283,94 @@ export function DrugCatalogPage() {
             ["purchasing", "采购收货", "上传清单与入库"],
             ["stock-moves", "库存事务", "入库记录"],
           ] as const
-        ).map(([id, label, detail]) => (
-          <button
-            aria-label={label}
-            aria-pressed={section === id}
-            className={
-              section === id
-                ? "drug-subnav__item drug-subnav__item--active"
-                : "drug-subnav__item"
-            }
-            key={id}
-            onClick={() => setSection(id)}
-            type="button"
-          >
-            <strong>{label}</strong>
-            <span aria-hidden="true">{detail}</span>
-          </button>
-        ))}
+        ).map(([id, label, detail], index, all) => {
+          const isActive = section === id;
+          return (
+            <button
+              id={`drug-tab-${id}`}
+              role="tab"
+              aria-label={label}
+              aria-selected={isActive}
+              aria-controls={`drug-tabpanel-${id}`}
+              tabIndex={isActive ? 0 : -1}
+              className={
+                isActive
+                  ? "drug-catalog-tab drug-catalog-tab--active"
+                  : "drug-catalog-tab"
+              }
+              key={id}
+              onClick={() => setSection(id)}
+              onKeyDown={(e) => {
+                if (e.key === "ArrowRight") {
+                  e.preventDefault();
+                  const nextIdx = (index + 1) % all.length;
+                  const nextTab = all[nextIdx]![0];
+                  setSection(nextTab);
+                  document.getElementById(`drug-tab-${nextTab}`)?.focus();
+                } else if (e.key === "Home" || e.key === "End") {
+                  e.preventDefault();
+                  const target = all[e.key === "Home" ? 0 : all.length - 1]![0];
+                  setSection(target);
+                  document.getElementById(`drug-tab-${target}`)?.focus();
+                } else if (e.key === "ArrowLeft") {
+                  e.preventDefault();
+                  const prevIdx = (index - 1 + all.length) % all.length;
+                  const prevTab = all[prevIdx]![0];
+                  setSection(prevTab);
+                  document.getElementById(`drug-tab-${prevTab}`)?.focus();
+                }
+              }}
+              type="button"
+            >
+              <strong>{label}</strong>
+              <span className="drug-catalog-tab__detail" aria-hidden="true">
+                {detail}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       {section === "locations" ? (
-        <DrugShelfLocationsWorkbench />
+        <div
+          id="drug-tabpanel-locations"
+          role="tabpanel"
+          tabIndex={0}
+          aria-labelledby="drug-tab-locations"
+        >
+          <DrugShelfLocationsWorkbench
+            onShelfLocationSaved={handleShelfLocationSaved}
+          />
+        </div>
       ) : section === "purchasing" ? (
-        <DrugIntakeWorkbench />
+        <div
+          id="drug-tabpanel-purchasing"
+          role="tabpanel"
+          tabIndex={0}
+          aria-labelledby="drug-tab-purchasing"
+        >
+          <DrugIntakeWorkbench onDraftListChanged={refreshPendingDrafts} />
+        </div>
       ) : section === "stock-moves" ? (
-        <DrugStockMovesWorkbench />
+        <div
+          id="drug-tabpanel-stock-moves"
+          role="tabpanel"
+          tabIndex={0}
+          aria-labelledby="drug-tab-stock-moves"
+        >
+          <DrugStockMovesWorkbench
+            onNavigatePurchasing={() => setSection("purchasing")}
+          />
+        </div>
       ) : null}
 
       {section === "catalog" ? (
-        <>
+        <div
+          id="drug-tabpanel-catalog"
+          role="tabpanel"
+          tabIndex={0}
+          aria-labelledby="drug-tab-catalog"
+        >
           <div
             style={{
               display: "flex",
@@ -407,41 +530,51 @@ export function DrugCatalogPage() {
               )}
               {state === "ready" && drugs.length > 0 && (
                 <ul className="drug-catalog-list">
-                  {drugs.map((drug) => (
-                    <li key={drug.id}>
-                      <div>
-                        <strong>{drug.name}</strong>
-                        <span>
-                          {drug.specification ?? "规格未记录"} ·{" "}
-                          {drug.dosageForm ?? "剂型未记录"}
-                        </span>
-                        <span>
-                          摆放货位：
-                          {drug.shelfLocation ? (
-                            <strong>{drug.shelfLocation}</strong>
-                          ) : (
-                            <span style={{ color: "#94a3b8" }}>未登记</span>
-                          )}{" "}
-                          · 来源：
-                          {drug.sourceSystem === "LOCAL_MVP"
-                            ? "本地 MVP 目录"
-                            : drug.sourceSystem}{" "}
-                          · 更新于：{formatDateTime(drug.updatedAt)}
-                        </span>
-                      </div>
-                      <div className="drug-catalog-list__actions">
-                        <StatusBadge tone={drugStatusTone(drug.status)}>
-                          {drugStatusLabel(drug.status)}
-                        </StatusBadge>
-                        <Button
-                          onClick={() => void selectDrug(drug.id)}
-                          variant="quiet"
-                        >
-                          查看详情
-                        </Button>
-                      </div>
-                    </li>
-                  ))}
+                  {drugs.map((drug) => {
+                    const isSelected = selectedDrug?.id === drug.id;
+                    return (
+                      <li
+                        key={drug.id}
+                        className={isSelected ? "is-selected" : undefined}
+                        onClick={() => void selectDrug(drug.id)}
+                      >
+                        <div>
+                          <strong>{drug.name}</strong>
+                          <span>
+                            {drug.specification ?? "规格未记录"} ·{" "}
+                            {drug.dosageForm ?? "剂型未记录"}
+                          </span>
+                          <span>
+                            摆放货位：
+                            {drug.shelfLocation ? (
+                              <strong>{drug.shelfLocation}</strong>
+                            ) : (
+                              <span style={{ color: "#94a3b8" }}>未登记</span>
+                            )}{" "}
+                            · 来源：
+                            {drug.sourceSystem === "LOCAL_MVP"
+                              ? "本地 MVP 目录"
+                              : drug.sourceSystem}{" "}
+                            · 更新于：{formatDateTime(drug.updatedAt)}
+                          </span>
+                        </div>
+                        <div className="drug-catalog-list__actions">
+                          <StatusBadge tone={drugStatusTone(drug.status)}>
+                            {drugStatusLabel(drug.status)}
+                          </StatusBadge>
+                          <Button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              void selectDrug(drug.id);
+                            }}
+                            variant="quiet"
+                          >
+                            查看详情
+                          </Button>
+                        </div>
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
             </Card>
@@ -472,16 +605,28 @@ export function DrugCatalogPage() {
                   aria-label={`${selectedDrug.name}详情`}
                   className="drug-catalog-detail"
                 >
-                  <div className="drug-catalog-detail__title">
-                    <div>
+                  <div className="drug-catalog-detail__header">
+                    <div className="drug-catalog-detail__title">
                       <h3>{selectedDrug.name}</h3>
                       <p>{selectedDrug.genericName ?? "通用名未记录"}</p>
                     </div>
-                    <StatusBadge tone={drugStatusTone(selectedDrug.status)}>
-                      状态：{drugStatusLabel(selectedDrug.status)}
-                    </StatusBadge>
+                    <div className="drug-catalog-detail__header-actions">
+                      <StatusBadge tone={drugStatusTone(selectedDrug.status)}>
+                        状态：{drugStatusLabel(selectedDrug.status)}
+                      </StatusBadge>
+                      <Button
+                        variant="secondary"
+                        onClick={() => setShelfEditOpen(true)}
+                        style={{
+                          padding: "0.25rem 0.625rem",
+                          fontSize: "0.8125rem",
+                        }}
+                      >
+                        修改货位
+                      </Button>
+                    </div>
                   </div>
-                  <dl>
+                  <dl className="drug-catalog-detail__meta">
                     <div>
                       <dt>规格</dt>
                       <dd>{selectedDrug.specification ?? "未记录"}</dd>
@@ -500,28 +645,14 @@ export function DrugCatalogPage() {
                     </div>
                     <div>
                       <dt>摆放货位</dt>
-                      <dd
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: "0.5rem",
-                        }}
-                      >
+                      <dd>
                         {selectedDrug.shelfLocation ? (
-                          <strong>{selectedDrug.shelfLocation}</strong>
+                          <strong className="shelf-location-value">
+                            {selectedDrug.shelfLocation}
+                          </strong>
                         ) : (
                           <StatusBadge tone="neutral">未登记</StatusBadge>
                         )}
-                        <Button
-                          variant="quiet"
-                          onClick={() => setShelfEditOpen(true)}
-                          style={{
-                            padding: "0.125rem 0.5rem",
-                            fontSize: "0.75rem",
-                          }}
-                        >
-                          修改货位
-                        </Button>
                       </dd>
                     </div>
                     <div>
@@ -598,11 +729,29 @@ export function DrugCatalogPage() {
                   <p className="drug-catalog-detail__notice">
                     目录状态仅供药品识别，不构成患者适用性、处方、发药或库存可用性判断。
                   </p>
+                  <details className="drug-danger-zone">
+                    <summary>停用或归档管理（受控操作）</summary>
+                    <div className="drug-danger-zone__body">
+                      <p>
+                        若此药品不再采购或使用，可在 ERPNext
+                        主数据中停用或归档。严禁在系统内直接硬删除已有业务历史的药品档案。
+                      </p>
+                      <div className="drug-danger-zone__actions">
+                        <Button
+                          variant="quiet"
+                          disabled
+                          title="药品状态受 ERPNext 事实源统一管控，诊所前端不单向篡改"
+                        >
+                          停用此药品（需 ERP 管理权限）
+                        </Button>
+                      </div>
+                    </div>
+                  </details>
                 </section>
               )}
             </Card>
           </section>
-        </>
+        </div>
       ) : null}
 
       {/* Dialogs */}

@@ -79,6 +79,15 @@ const coverageSchema = z.object({
   PROFESSIONAL_AUTHORITY: z.enum(ruleCoverageStates),
   RED_FLAG: z.enum(ruleCoverageStates),
 });
+const organRuleSchema = z.object({
+  drugCode: codeSchema,
+  impairedBlocked: z.boolean(),
+  maxImpairedAmount: z.string().transform(canonicalizeDecimalAmount).optional(),
+  maxImpairedDailyAmount: z
+    .string()
+    .transform(canonicalizeDecimalAmount)
+    .optional(),
+});
 
 export const safetyRulePackSchema = z.object({
   rulePackId: z.string().min(1).max(128),
@@ -125,12 +134,8 @@ export const safetyRulePackSchema = z.object({
       lactationBlocked: z.boolean(),
     }),
   ),
-  hepaticRules: z.array(
-    z.object({ drugCode: codeSchema, impairedBlocked: z.boolean() }),
-  ),
-  renalRules: z.array(
-    z.object({ drugCode: codeSchema, impairedBlocked: z.boolean() }),
-  ),
+  hepaticRules: z.array(organRuleSchema),
+  renalRules: z.array(organRuleSchema),
   routeRules: z.array(
     z.object({
       drugCode: codeSchema,
@@ -158,14 +163,14 @@ export const safetyRulePackSchema = z.object({
 export type SafetyRulePack = z.infer<typeof safetyRulePackSchema>;
 
 export const patientSafetyContextSchema = z
-  .object({
+  .strictObject({
     allergyEstablishment: z.enum([
       "NOT_ESTABLISHED",
       "NO_KNOWN_ALLERGY",
       "HAS_ALLERGIES",
     ]),
     allergies: z.array(
-      z.object({
+      z.strictObject({
         substanceCode: codeSchema,
         clinicalStatus: z.enum(["active", "inactive"]),
       }),
@@ -209,7 +214,7 @@ export const patientSafetyContextSchema = z
 
 export type PatientSafetyContext = z.infer<typeof patientSafetyContextSchema>;
 
-export const prescriptionSafetyLineSchema = z.object({
+export const prescriptionSafetyLineSchema = z.strictObject({
   lineId: z.string().min(1).max(64),
   drugCode: codeSchema,
   allergenCodes: z.array(codeSchema),
@@ -224,7 +229,7 @@ export type PrescriptionSafetyLine = z.infer<
   typeof prescriptionSafetyLineSchema
 >;
 
-export const prescriptionSafetyInputSchema = z.object({
+export const prescriptionSafetyInputSchema = z.strictObject({
   patientId: z.string().min(1).max(128),
   encounterId: z.string().min(1).max(128).optional(),
   actorQualification: z.enum(["PHYSICIAN", "NONE"]),
@@ -951,11 +956,14 @@ function evaluateOrgan(
       }),
     ];
   }
-  const blocked: SafetyFinding[] = [];
+  const findings: SafetyFinding[] = [];
   for (const line of input.lines) {
     const rule = rules.find((item) => item.drugCode === line.drugCode);
-    if (rule?.impairedBlocked && status === "IMPAIRED") {
-      blocked.push(
+    if (!rule || status !== "IMPAIRED") {
+      continue;
+    }
+    if (rule.impairedBlocked) {
+      findings.push(
         finding({
           checkKind: kind,
           outcome: "BLOCK",
@@ -965,17 +973,98 @@ function evaluateOrgan(
           lineIds: [line.lineId],
         }),
       );
+      continue;
+    }
+    if (
+      (rule.maxImpairedAmount !== undefined ||
+        rule.maxImpairedDailyAmount !== undefined) &&
+      (!pack.doseRules.some(
+        (doseRule) =>
+          doseRule.drugCode === line.drugCode &&
+          doseRule.unit === line.doseUnit,
+      ) ||
+        line.doseAmount === undefined)
+    ) {
+      findings.push(
+        finding({
+          checkKind: kind,
+          outcome: "ABSTAIN",
+          code: `${kind}_IMPAIRMENT_DOSE_UNIT_UNVERIFIED`,
+          message: "脏器受损剂量上限缺少同单位基础规则或处方剂量，不能比较。",
+          drugCodes: [line.drugCode],
+          lineIds: [line.lineId],
+        }),
+      );
+      continue;
+    }
+    if (rule.maxImpairedAmount !== undefined && line.doseAmount !== undefined) {
+      const amount = canonicalizeDecimalAmount(line.doseAmount);
+      if (Number(amount) > Number(rule.maxImpairedAmount)) {
+        findings.push(
+          finding({
+            checkKind: kind,
+            outcome: "BLOCK",
+            code: `${kind}_IMPAIRMENT_DOSE_EXCEEDED`,
+            message: "脏器功能受损时单次剂量超出受损极量。",
+            drugCodes: [line.drugCode],
+            lineIds: [line.lineId],
+          }),
+        );
+      }
+    }
+    if (rule.maxImpairedDailyAmount !== undefined) {
+      if (line.frequency === undefined) {
+        findings.push(
+          finding({
+            checkKind: kind,
+            outcome: "ABSTAIN",
+            code: `${kind}_IMPAIRMENT_DAILY_DOSE_FREQUENCY_MISSING`,
+            message: "存在脏器受损日极量规则但频次缺失，不能计算日剂量。",
+            drugCodes: [line.drugCode],
+            lineIds: [line.lineId],
+          }),
+        );
+      } else {
+        const multiplier = dailyDoseMultipliers[line.frequency];
+        if (multiplier === undefined) {
+          findings.push(
+            finding({
+              checkKind: kind,
+              outcome: "ABSTAIN",
+              code: `${kind}_IMPAIRMENT_DAILY_DOSE_FREQUENCY_INDETERMINATE`,
+              message: "按需频次无法确定日剂量，不能通过脏器受损日极量检查。",
+              drugCodes: [line.drugCode],
+              lineIds: [line.lineId],
+            }),
+          );
+        } else if (line.doseAmount !== undefined) {
+          const amount = canonicalizeDecimalAmount(line.doseAmount);
+          if (
+            Number(amount) * multiplier >
+            Number(rule.maxImpairedDailyAmount)
+          ) {
+            findings.push(
+              finding({
+                checkKind: kind,
+                outcome: "BLOCK",
+                code: `${kind}_IMPAIRMENT_DAILY_DOSE_EXCEEDED`,
+                message: "脏器功能受损时日剂量超出受损日极量。",
+                drugCodes: [line.drugCode],
+                lineIds: [line.lineId],
+              }),
+            );
+          }
+        }
+      }
     }
   }
-  if (blocked.length > 0) {
-    return blocked;
-  }
+
   if (status === "IMPAIRED") {
     const unwritten = input.lines.filter(
       (line) => !rules.some((rule) => rule.drugCode === line.drugCode),
     );
     if (unwritten.length > 0) {
-      return [
+      findings.push(
         finding({
           checkKind: kind,
           outcome: "ABSTAIN",
@@ -984,9 +1073,14 @@ function evaluateOrgan(
           drugCodes: unwritten.map((line) => line.drugCode),
           lineIds: unwritten.map((line) => line.lineId),
         }),
-      ];
+      );
     }
   }
+
+  if (findings.length > 0) {
+    return findings;
+  }
+
   return [
     finding({
       checkKind: kind,

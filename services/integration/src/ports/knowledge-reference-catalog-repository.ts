@@ -116,6 +116,11 @@ export interface KnowledgeReferenceCatalogRepository {
     clinicId: string;
     releaseId: string;
   }): Promise<KnowledgeTcmFormulaRecord[]>;
+  listHerbs(scope: {
+    tenantId: string;
+    clinicId: string;
+    releaseId: string;
+  }): Promise<KnowledgeHerbRecord[]>;
   registerClinicFormulaIntent(
     input: RegisterClinicFormulaIntentInput,
   ): Promise<

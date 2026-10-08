@@ -362,7 +362,7 @@ describe("DrugCatalogPage and Workbenches", () => {
       }),
     );
     render(<DrugCatalogPage />);
-    fireEvent.click(await screen.findByRole("button", { name: "采购收货" }));
+    fireEvent.click(await screen.findByRole("tab", { name: "采购收货" }));
     await screen.findByText("供应商：近期供货-0");
     expect(screen.queryByText("供应商：近期供货-20")).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "更早记录" }));
@@ -441,7 +441,7 @@ describe("DrugCatalogPage and Workbenches", () => {
   it("switches to locations tab and shows shelf locations workbench", async () => {
     render(<DrugCatalogPage />);
 
-    const locationsTab = screen.getByRole("button", { name: "库位管理" });
+    const locationsTab = screen.getByRole("tab", { name: "库位管理" });
     fireEvent.click(locationsTab);
 
     expect(
@@ -459,7 +459,7 @@ describe("DrugCatalogPage and Workbenches", () => {
   it("switches to purchasing tab without offering fake ERP posting", async () => {
     render(<DrugCatalogPage />);
 
-    const purchasingTab = screen.getByRole("button", { name: "采购收货" });
+    const purchasingTab = screen.getByRole("tab", { name: "采购收货" });
     fireEvent.click(purchasingTab);
 
     expect(await screen.findByText("采购进货入库工作台")).toBeInTheDocument();
@@ -540,12 +540,278 @@ describe("DrugCatalogPage and Workbenches", () => {
   it("switches to stock moves tab and displays ERP stock movements", async () => {
     render(<DrugCatalogPage />);
 
-    const movesTab = screen.getByRole("button", { name: "库存事务" });
+    const movesTab = screen.getByRole("tab", { name: "库存事务" });
     fireEvent.click(movesTab);
 
     expect(await screen.findByText("进货操作回执")).toBeInTheDocument();
     expect(
       screen.getByText(/这里只展示本地进货草稿的操作记录，不是 ERP 库存账本/i),
     ).toBeInTheDocument();
+  });
+
+  it("supports ARIA tab keyboard navigation and highlights selected drug in list", async () => {
+    render(<DrugCatalogPage />);
+
+    const catalogTab = await screen.findByRole("tab", { name: "药品资料" });
+    const locationsTab = screen.getByRole("tab", { name: "库位管理" });
+    expect(catalogTab).toHaveAttribute("aria-selected", "true");
+    expect(locationsTab).toHaveAttribute("aria-selected", "false");
+
+    // Arrow navigation
+    fireEvent.keyDown(catalogTab, { key: "ArrowRight" });
+    expect(locationsTab).toHaveAttribute("aria-selected", "true");
+    expect(
+      await screen.findByText("物理货位维护（柜/层/格）"),
+    ).toBeInTheDocument();
+
+    // Arrow back
+    fireEvent.keyDown(locationsTab, { key: "ArrowLeft" });
+    expect(catalogTab).toHaveAttribute("aria-selected", "true");
+
+    // Click drug list item to select
+    const amxItem = (await screen.findByText("阿莫西林胶囊")).closest("li");
+    expect(amxItem).not.toHaveClass("is-selected");
+    fireEvent.click(amxItem!);
+    expect(
+      await screen.findByRole("heading", { name: "阿莫西林胶囊" }),
+    ).toBeInTheDocument();
+    expect(amxItem).toHaveClass("is-selected");
+  });
+
+  it("renders detail danger zone and supports empty stock moves navigation to purchasing", async () => {
+    render(<DrugCatalogPage />);
+
+    // Select drug and verify detail card structure
+    const amxItem = (await screen.findByText("阿莫西林胶囊")).closest("li");
+    fireEvent.click(amxItem!);
+    expect(
+      await screen.findByRole("button", { name: "修改货位" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("停用或归档管理（受控操作）")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "停用此药品（需 ERP 管理权限）" }),
+    ).toBeDisabled();
+
+    // Navigate to stock moves tab
+    const movesTab = screen.getByRole("tab", { name: "库存事务" });
+    fireEvent.click(movesTab);
+
+    // Empty state and quick action
+    expect(await screen.findByText("暂无本地进货操作回执")).toBeInTheDocument();
+    const toPurchasingBtn = screen.getByRole("button", {
+      name: "前往采购收货",
+    });
+    fireEvent.click(toPurchasingBtn);
+
+    // Should switch to purchasing tab
+    expect(await screen.findByText("采购进货入库工作台")).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "采购收货" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+  });
+
+  it("renders header badges for pending drafts and unassigned shelves, and navigates correctly (B-13)", async () => {
+    render(<DrugCatalogPage />);
+
+    // Wait for drugs and draft badges to load
+    const pendingDraftBadge = await screen.findByRole("button", {
+      name: /待复核草稿 1 项/,
+    });
+    expect(pendingDraftBadge).toBeInTheDocument();
+    expect(pendingDraftBadge).toHaveClass("drug-header-badge--warning");
+
+    const unassignedShelfBadge = await screen.findByRole("button", {
+      name: /未登记货位 1 种/,
+    });
+    expect(unassignedShelfBadge).toBeInTheDocument();
+    expect(unassignedShelfBadge).toHaveClass("drug-header-badge--neutral");
+
+    // Click pending draft badge should navigate to purchasing tab
+    fireEvent.click(pendingDraftBadge);
+    expect(await screen.findByText("采购进货入库工作台")).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "采购收货" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+
+    // Click unassigned shelf badge should navigate to locations tab
+    fireEvent.click(unassignedShelfBadge);
+    expect(
+      await screen.findByText("物理货位维护（柜/层/格）"),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "库位管理" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+  });
+
+  it("prioritizes AI intake button and highlights pending drafts in intake workbench (B-14, B-15)", async () => {
+    render(<DrugCatalogPage />);
+
+    const purchasingTab = screen.getByRole("tab", { name: "采购收货" });
+    fireEvent.click(purchasingTab);
+
+    // AI Intake button is present with primary variant and correct accessible label
+    const aiIntakeBtn = await screen.findByRole("button", {
+      name: "解析进货草稿 (CSV / 已识别文本)",
+    });
+    expect(aiIntakeBtn).toBeInTheDocument();
+    expect(aiIntakeBtn.textContent).toContain("✨ 智能解析进货");
+
+    // Manual intake button is secondary
+    const manualBtn = screen.getByRole("button", { name: "手动录入进货单" });
+    expect(manualBtn).toBeInTheDocument();
+
+    // Pending draft item has pending highlight class
+    const pendingBadge = await screen.findByText("待复核草稿");
+    const pendingDraftItem = pendingBadge.closest("li");
+    expect(pendingDraftItem).toHaveClass("drug-draft-list-item--pending");
+  });
+
+  it("renders seamlessly across different font-scale levels (B-16)", async () => {
+    const scales = ["standard", "large", "extra-large"];
+    for (const scale of scales) {
+      document.documentElement.setAttribute("data-font-scale", scale);
+      const { unmount } = render(<DrugCatalogPage />);
+
+      expect(await screen.findByText("药品目录")).toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: "+ 手动录入药品资料" }),
+      ).toBeInTheDocument();
+
+      unmount();
+    }
+    document.documentElement.removeAttribute("data-font-scale");
+  });
+  it("excludes cancelled drafts from pending work", async () => {
+    const delegate = globalThis.fetch;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo, init?: RequestInit) => {
+        if (String(input).includes("/intake-drafts?"))
+          return {
+            ok: true,
+            json: async () => ({
+              data: { drafts: [{ id: "cancelled", status: "CANCELLED" }] },
+            }),
+          } as Response;
+        return delegate(input, init);
+      }),
+    );
+    render(<DrugCatalogPage />);
+    await screen.findByText("阿莫西林胶囊");
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("button", { name: /待复核草稿 1 项/ }),
+      ).not.toBeInTheDocument(),
+    );
+  });
+  it("labels the scope of a truncated pending count", async () => {
+    const delegate = globalThis.fetch;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo, init?: RequestInit) => {
+        if (String(input).includes("/intake-drafts?"))
+          return {
+            ok: true,
+            json: async () => ({
+              data: {
+                drafts: Array.from({ length: 50 }, (_, i) => ({
+                  id: String(i),
+                  status: "DRAFT",
+                })),
+              },
+            }),
+          } as Response;
+        return delegate(input, init);
+      }),
+    );
+    render(<DrugCatalogPage />);
+    const badge = await screen.findByRole("button", {
+      name: /待复核草稿 50 项/,
+    });
+    expect(badge).toHaveTextContent(/近期|最近|仅/);
+  });
+
+  it("shows degraded pending indicators when the read fails", async () => {
+    const delegate = globalThis.fetch;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo, init?: RequestInit) => {
+        if (String(input).includes("/intake-drafts?"))
+          throw new Error("read unavailable");
+        return delegate(input, init);
+      }),
+    );
+    render(<DrugCatalogPage />);
+    expect(
+      await screen.findByText("待复核草稿指标暂不可用"),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /待复核草稿/ }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "+ 手动录入药品资料" }),
+    ).toBeEnabled();
+  });
+  it("refreshes pending indicators after the intake workbench reloads records", async () => {
+    const delegate = globalThis.fetch;
+    let changed = false;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo, init?: RequestInit) => {
+        const url = String(input);
+        if (url.includes("/intake-drafts?")) {
+          if (url.includes("limit=21")) changed = true;
+          return new Response(
+            JSON.stringify({
+              data: {
+                drafts: changed ? [] : [{ id: "pending", status: "DRAFT" }],
+              },
+            }),
+            { status: 200 },
+          );
+        }
+        return delegate(input, init);
+      }),
+    );
+    render(<DrugCatalogPage />);
+    fireEvent.click(
+      await screen.findByRole("button", { name: /待复核草稿 1 项/ }),
+    );
+    await screen.findByText("暂无进货草稿或过账单据。点击上方按钮新建进货单。");
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("button", { name: /待复核草稿 1 项/ }),
+      ).not.toBeInTheDocument(),
+    );
+  });
+  it("keeps import actions outside the scrolling body without bypassing confirmation", async () => {
+    render(<DrugCatalogPage />);
+    fireEvent.click(
+      screen.getByRole("button", { name: "批量建档 (CSV / 已识别文本)" }),
+    );
+    const textarea = screen.getByPlaceholderText(/药品名称,规格,剂型,包装单位/);
+    fireEvent.change(textarea, { target: { value: "受控合成数据" } });
+    const preview = screen.getByRole("button", { name: "预览并核对" });
+    expect(preview.closest(".drug-catalog-import-dialog__body")).toBeNull();
+    fireEvent.click(preview);
+    const confirm = await screen.findByRole("button", { name: /确认导入所选/ });
+    expect(confirm.closest(".drug-dialog-footer")).not.toBeNull();
+    expect(confirm.closest(".drug-catalog-import-dialog__body")).toBeNull();
+    expect(confirm).toBeDisabled();
+  });
+  it("supports Home End wraparound and a focusable tab panel", async () => {
+    render(<DrugCatalogPage />);
+    const first = screen.getByRole("tab", { name: "药品资料" });
+    fireEvent.keyDown(first, { key: "End" });
+    const last = screen.getByRole("tab", { name: "库存事务" });
+    expect(last).toHaveFocus();
+    expect(screen.getByRole("tabpanel")).toHaveAttribute("tabindex", "0");
+    fireEvent.keyDown(last, { key: "ArrowRight" });
+    expect(first).toHaveFocus();
+    fireEvent.keyDown(first, { key: "Home" });
+    expect(first).toHaveAttribute("aria-selected", "true");
   });
 });

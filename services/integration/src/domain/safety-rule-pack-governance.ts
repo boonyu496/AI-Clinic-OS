@@ -11,8 +11,36 @@ export const productionSignedClinicP0CorePin = {
   signerPrincipalId: "principal-clinic-lead-01",
 } as const;
 
+export const clinicP0TcmCoreCandidateIdentity = {
+  rulePackId: "clinic.p0.tcm-core",
+  rulePackVersion: "1",
+  contentHash:
+    "e0ba6e2378da989c59f77a52dc125f993075683d1b10d20a864e6e19d864dfa3",
+} as const;
+
+export const clinicP0CrossCheckCandidateIdentity = {
+  rulePackId: "clinic.p0.cross-check",
+  rulePackVersion: "1",
+  contentHash:
+    "3789a1cc18353afc0987d6d175374619d67a0da5d4f7fb9e0909a99841b5cfc8",
+} as const;
+
+export const productionSignedPins = {
+  "clinic.p0.core": productionSignedClinicP0CorePin,
+} as const;
+
+/** Registration identifies candidates; it does not confer a clinical signature. */
+export const registeredRulePackIdentities = {
+  "clinic.p0.core": productionSignedClinicP0CorePin,
+  "clinic.p0.tcm-core": clinicP0TcmCoreCandidateIdentity,
+  "clinic.p0.cross-check": clinicP0CrossCheckCandidateIdentity,
+} as const;
+
 export type ProductionSignedClinicP0CorePin =
   typeof productionSignedClinicP0CorePin;
+
+export type ProductionSignedPin =
+  (typeof productionSignedPins)[keyof typeof productionSignedPins];
 
 export type ProposedRulePackIdentity = {
   rulePackId: string;
@@ -23,7 +51,7 @@ export type ProposedRulePackIdentity = {
 export type RulePackChangeEvaluation =
   | {
       outcome: "CURRENT_PIN";
-      pin: ProductionSignedClinicP0CorePin;
+      pin: ProductionSignedPin;
     }
   | {
       outcome: "REJECTED";
@@ -36,7 +64,7 @@ export type RulePackChangeEvaluation =
     }
   | {
       outcome: "CANDIDATE_REQUIRES_NEW_CLINIC_DOCTOR_SIGNOFF";
-      currentPin: ProductionSignedClinicP0CorePin;
+      currentPin: ProductionSignedPin;
       proposed: ProposedRulePackIdentity;
     };
 
@@ -45,29 +73,43 @@ export function evaluateProposedRulePackChange(input: {
   clinicDoctorConfirmed: boolean;
   requiresHospitalPharmacyCommittee?: boolean;
 }): RulePackChangeEvaluation {
-  const pin = productionSignedClinicP0CorePin;
   if (input.requiresHospitalPharmacyCommittee) {
     return { outcome: "REJECTED", reason: "HOSPITAL_PNT_NOT_REQUIRED" };
   }
-  if (input.proposed.rulePackId !== pin.rulePackId) {
+  const registered =
+    registeredRulePackIdentities[
+      input.proposed.rulePackId as keyof typeof registeredRulePackIdentities
+    ];
+  if (!registered) {
     return { outcome: "REJECTED", reason: "UNKNOWN_PACK_ID" };
   }
   if (
-    input.proposed.rulePackVersion === pin.rulePackVersion &&
-    input.proposed.contentHash === pin.contentHash
+    input.proposed.rulePackVersion === registered.rulePackVersion &&
+    input.proposed.contentHash === registered.contentHash
   ) {
+    const pin =
+      productionSignedPins[
+        input.proposed.rulePackId as keyof typeof productionSignedPins
+      ];
+    if (!pin) {
+      return { outcome: "REJECTED", reason: "UNSIGNED_PACK_FORBIDDEN" };
+    }
     return { outcome: "CURRENT_PIN", pin };
   }
   if (
-    input.proposed.rulePackVersion === pin.rulePackVersion &&
-    input.proposed.contentHash !== pin.contentHash
+    input.proposed.rulePackVersion === registered.rulePackVersion &&
+    input.proposed.contentHash !== registered.contentHash
   ) {
     return { outcome: "REJECTED", reason: "IN_PLACE_MUTATION_FORBIDDEN" };
   }
-  if (input.proposed.contentHash === pin.contentHash) {
+  if (input.proposed.contentHash === registered.contentHash) {
     return { outcome: "REJECTED", reason: "HASH_REUSED_ACROSS_VERSIONS" };
   }
-  if (!input.clinicDoctorConfirmed) {
+  const pin =
+    productionSignedPins[
+      input.proposed.rulePackId as keyof typeof productionSignedPins
+    ];
+  if (!pin || !input.clinicDoctorConfirmed) {
     return { outcome: "REJECTED", reason: "UNSIGNED_PACK_FORBIDDEN" };
   }
   return {

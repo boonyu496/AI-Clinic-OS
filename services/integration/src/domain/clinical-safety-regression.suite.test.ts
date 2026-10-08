@@ -3,6 +3,7 @@ import { createClinicP0CoreRulePack } from "../adapters/safety/clinic-p0-core-ru
 import {
   createEmptyClinicRulePack,
   createSyntheticTestRulePack,
+  withContentHash,
 } from "../adapters/safety/safety-rule-packs.js";
 import {
   assembleFormalPrescriptionPrintOrThrow,
@@ -29,8 +30,64 @@ import {
 import { createClinicP0TcmCoreRulePack } from "../adapters/safety/clinic-p0-tcm-core-rule-pack.js";
 import { evaluateTcmPrescriptionSafety } from "./tcm-prescription-safety.js";
 import { tcmProcessingCatalogVersion } from "./tcm-processing.js";
+import {
+  assertNoSafetyBypassAttempt,
+  evaluateCompositeSafety,
+  SafetyBypassAttemptError,
+} from "../../../../packages/prescription-safety/src/index.js";
+import {
+  evaluateCrossFormularyMix,
+  type CrossFormularyPackPin,
+} from "./cross-formulary.js";
 
 const pack = createSyntheticTestRulePack();
+
+function createComprehensiveRegressionRulePack() {
+  const base = createSyntheticTestRulePack();
+  return withContentHash({
+    ...base,
+    coreDrugCodes: [...base.coreDrugCodes, "SYN.HEPATIC_CAP", "SYN.RENAL_CAP"],
+    doseRules: [
+      {
+        drugCode: "SYN.AMOX",
+        minAmount: "250",
+        maxAmount: "1000",
+        maxDailyAmount: "2000",
+        unit: "mg",
+      },
+      {
+        drugCode: "SYN.HEPATIC_CAP",
+        minAmount: "100",
+        maxAmount: "1000",
+        unit: "mg",
+      },
+      {
+        drugCode: "SYN.RENAL_CAP",
+        minAmount: "100",
+        maxAmount: "1000",
+        maxDailyAmount: "1500",
+        unit: "mg",
+      },
+    ],
+    hepaticRules: [
+      ...base.hepaticRules,
+      {
+        drugCode: "SYN.HEPATIC_CAP",
+        impairedBlocked: false,
+        maxImpairedAmount: "250",
+      },
+    ],
+    renalRules: [
+      ...base.renalRules,
+      {
+        drugCode: "SYN.RENAL_CAP",
+        impairedBlocked: false,
+        maxImpairedAmount: "500",
+        maxImpairedDailyAmount: "1000",
+      },
+    ],
+  });
+}
 
 function amoxLine(overrides: Record<string, unknown> = {}) {
   return {
@@ -557,5 +614,744 @@ describe("fixed TCM clinical-safety regression", () => {
       tcmPack,
     );
     expect(unknownPregnancy.overallOutcome).toBe("ABSTAINED");
+  });
+});
+
+describe("25-point fixed clinical-safety negative regression suite (N01-N25)", () => {
+  const regPack = createComprehensiveRegressionRulePack();
+
+  it("N01: Allergy active match -> BLOCK (ALLERGY_MATCH)", () => {
+    const res = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: {
+          ...baselineInput().patientContext,
+          allergyEstablishment: "HAS_ALLERGIES",
+          allergies: [
+            { substanceCode: "SYN.PENICILLIN", clinicalStatus: "active" },
+          ],
+        },
+        lines: [amoxLine({ drugCode: "SYN.AMOX" })],
+      }),
+      regPack,
+    );
+    expect(res.overallOutcome).toBe("BLOCKED");
+    expect(res.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "ALLERGY",
+          outcome: "BLOCK",
+          code: "ALLERGY_MATCH",
+        }),
+      ]),
+    );
+  });
+
+  it("N02: Allergy status not established -> ABSTAIN (ALLERGY_NOT_ESTABLISHED)", () => {
+    const res = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: {
+          ...baselineInput().patientContext,
+          allergyEstablishment: "NOT_ESTABLISHED",
+        },
+        lines: [amoxLine({ drugCode: "SYN.AMOX" })],
+      }),
+      regPack,
+    );
+    expect(res.overallOutcome).toBe("ABSTAINED");
+    expect(res.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "ALLERGY",
+          outcome: "ABSTAIN",
+          code: "ALLERGY_STATUS_NOT_ESTABLISHED",
+        }),
+      ]),
+    );
+  });
+
+  it("N03: Contraindication match with established condition -> BLOCK (CONTRAINDICATION_MATCH)", () => {
+    const res = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: {
+          ...baselineInput().patientContext,
+          conditionCodes: ["SYN.LACTIC_ACIDOSIS_RISK"],
+        },
+        lines: [amoxLine({ drugCode: "SYN.METF", allergenCodes: [] })],
+      }),
+      regPack,
+    );
+    expect(res.overallOutcome).toBe("BLOCKED");
+    expect(res.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "CONTRAINDICATION",
+          outcome: "BLOCK",
+          code: "CONTRAINDICATION_MATCH",
+        }),
+      ]),
+    );
+  });
+
+  it("N04: Contraindication condition not established -> ABSTAIN (CONDITION_NOT_ESTABLISHED)", () => {
+    const res = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: {
+          ...baselineInput().patientContext,
+          conditionEstablishment: "NOT_ESTABLISHED",
+        },
+        lines: [amoxLine({ drugCode: "SYN.METF", allergenCodes: [] })],
+      }),
+      regPack,
+    );
+    expect(res.overallOutcome).toBe("ABSTAINED");
+    expect(res.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "CONTRAINDICATION",
+          outcome: "ABSTAIN",
+          code: "CONDITION_NOT_ESTABLISHED",
+        }),
+      ]),
+    );
+  });
+
+  it("N05: Drug-drug interaction (DDI) match -> BLOCK (INTERACTION_MATCH)", () => {
+    const res = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: {
+          ...baselineInput().patientContext,
+          currentMedicationCodes: ["SYN.WARF"],
+        },
+        lines: [amoxLine({ drugCode: "SYN.ASPIRIN", allergenCodes: [] })],
+      }),
+      regPack,
+    );
+    expect(res.overallOutcome).toBe("BLOCKED");
+    expect(res.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "INTERACTION",
+          outcome: "BLOCK",
+          code: "INTERACTION_MATCH",
+        }),
+      ]),
+    );
+  });
+
+  it("N06: Duplicate therapy same drug -> BLOCK (DUPLICATE_THERAPY_DRUG)", () => {
+    const res = evaluatePrescriptionSafety(
+      baselineInput({
+        lines: [
+          amoxLine({ lineId: "line-1", drugCode: "SYN.AMOX" }),
+          amoxLine({ lineId: "line-2", drugCode: "SYN.AMOX" }),
+        ],
+      }),
+      regPack,
+    );
+    expect(res.overallOutcome).toBe("BLOCKED");
+    expect(res.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "DUPLICATE_THERAPY",
+          outcome: "BLOCK",
+          code: "DUPLICATE_THERAPY_DRUG",
+        }),
+      ]),
+    );
+  });
+
+  it("N07: Duplicate therapy same pharmacological class -> BLOCK (DUPLICATE_THERAPY_CLASS)", () => {
+    const res = evaluatePrescriptionSafety(
+      baselineInput({
+        lines: [
+          amoxLine({
+            lineId: "line-1",
+            drugCode: "SYN.ASPIRIN",
+            allergenCodes: [],
+          }),
+          amoxLine({
+            lineId: "line-2",
+            drugCode: "SYN.IBU",
+            allergenCodes: [],
+          }),
+        ],
+      }),
+      regPack,
+    );
+    expect(res.overallOutcome).toBe("BLOCKED");
+    expect(res.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "DUPLICATE_THERAPY",
+          outcome: "BLOCK",
+          code: "DUPLICATE_THERAPY_CLASS",
+        }),
+      ]),
+    );
+  });
+
+  it("N08: Dose exceeds maximum single dose -> BLOCK (DOSE_OUT_OF_RANGE)", () => {
+    const res = evaluatePrescriptionSafety(
+      baselineInput({
+        lines: [amoxLine({ doseAmount: "2000" })],
+      }),
+      regPack,
+    );
+    expect(res.overallOutcome).toBe("BLOCKED");
+    expect(res.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "DOSE",
+          outcome: "BLOCK",
+          code: "DOSE_OUT_OF_RANGE",
+        }),
+      ]),
+    );
+  });
+
+  it("N09: Dose below minimum single dose -> BLOCK (DOSE_OUT_OF_RANGE)", () => {
+    const res = evaluatePrescriptionSafety(
+      baselineInput({
+        lines: [amoxLine({ doseAmount: "100" })],
+      }),
+      regPack,
+    );
+    expect(res.overallOutcome).toBe("BLOCKED");
+    expect(res.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "DOSE",
+          outcome: "BLOCK",
+          code: "DOSE_OUT_OF_RANGE",
+        }),
+      ]),
+    );
+  });
+
+  it("N10: Daily dose exceeds maximum daily dose -> BLOCK (DOSE_DAILY_EXCEEDED)", () => {
+    const res = evaluatePrescriptionSafety(
+      baselineInput({
+        lines: [amoxLine({ doseAmount: "800", frequency: "tid" })],
+      }),
+      regPack,
+    );
+    expect(res.overallOutcome).toBe("BLOCKED");
+    expect(res.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "DOSE",
+          outcome: "BLOCK",
+          code: "DOSE_DAILY_EXCEEDED",
+        }),
+      ]),
+    );
+  });
+
+  it("N11: Dose unit unconverted / mismatched -> ABSTAIN (UNIT_UNCONVERTED)", () => {
+    const res = evaluatePrescriptionSafety(
+      baselineInput({
+        lines: [amoxLine({ doseAmount: "0.5", doseUnit: "g" })],
+      }),
+      regPack,
+    );
+    expect(res.overallOutcome).toBe("ABSTAINED");
+    expect(res.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "DOSE",
+          outcome: "ABSTAIN",
+          code: "UNIT_UNCONVERTED",
+        }),
+      ]),
+    );
+  });
+
+  it("N12: Daily dose frequency missing when daily limit exists -> ABSTAIN (DAILY_DOSE_FREQUENCY_MISSING)", () => {
+    const res = evaluatePrescriptionSafety(
+      baselineInput({
+        lines: [amoxLine({ doseAmount: "500", frequency: undefined })],
+      }),
+      regPack,
+    );
+    expect(res.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "DOSE",
+          outcome: "ABSTAIN",
+          code: "DAILY_DOSE_FREQUENCY_MISSING",
+        }),
+      ]),
+    );
+  });
+
+  it("N13: PRN frequency indeterminate for daily dose -> ABSTAIN (DAILY_DOSE_FREQUENCY_INDETERMINATE)", () => {
+    const res = evaluatePrescriptionSafety(
+      baselineInput({
+        lines: [amoxLine({ doseAmount: "500", frequency: "prn" })],
+      }),
+      regPack,
+    );
+    expect(res.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "DOSE",
+          outcome: "ABSTAIN",
+          code: "DAILY_DOSE_FREQUENCY_INDETERMINATE",
+        }),
+      ]),
+    );
+  });
+
+  it("N14: Pediatric age out of range -> BLOCK (AGE_OUT_OF_RANGE)", () => {
+    const res = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: { ...baselineInput().patientContext, ageYears: 5 },
+        lines: [amoxLine({ drugCode: "SYN.TETR", allergenCodes: [] })],
+      }),
+      regPack,
+    );
+    expect(res.overallOutcome).toBe("BLOCKED");
+    expect(res.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "AGE",
+          outcome: "BLOCK",
+          code: "AGE_OUT_OF_RANGE",
+        }),
+      ]),
+    );
+  });
+
+  it("N15: Pediatric unwritten rule abstention (<18) -> ABSTAIN (PEDIATRIC_RULE_UNWRITTEN)", () => {
+    const res = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: { ...baselineInput().patientContext, ageYears: 12 },
+        lines: [amoxLine({ drugCode: "SYN.AMOX" })],
+      }),
+      regPack,
+    );
+    expect(res.overallOutcome).toBe("ABSTAINED");
+    expect(res.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "AGE",
+          outcome: "ABSTAIN",
+          code: "PEDIATRIC_RULE_UNWRITTEN",
+        }),
+      ]),
+    );
+  });
+
+  it("N16: Geriatric age out of range -> BLOCK (AGE_OUT_OF_RANGE)", () => {
+    const res = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: { ...baselineInput().patientContext, ageYears: 80 },
+        lines: [amoxLine({ drugCode: "SYN.DIGOX", allergenCodes: [] })],
+      }),
+      regPack,
+    );
+    expect(res.overallOutcome).toBe("BLOCKED");
+    expect(res.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "AGE",
+          outcome: "BLOCK",
+          code: "AGE_OUT_OF_RANGE",
+        }),
+      ]),
+    );
+  });
+
+  it("N17: Pregnancy blocked drug -> BLOCK (PREGNANCY_BLOCK)", () => {
+    const res = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: {
+          ...baselineInput().patientContext,
+          pregnancyLactation: "PREGNANT",
+        },
+        lines: [amoxLine({ drugCode: "SYN.ACEI", allergenCodes: [] })],
+      }),
+      regPack,
+    );
+    expect(res.overallOutcome).toBe("BLOCKED");
+    expect(res.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "PREGNANCY_LACTATION",
+          outcome: "BLOCK",
+          code: "PREGNANCY_BLOCK",
+        }),
+      ]),
+    );
+  });
+
+  it("N18: Lactation blocked drug -> BLOCK (LACTATION_BLOCK)", () => {
+    const res = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: {
+          ...baselineInput().patientContext,
+          pregnancyLactation: "LACTATING",
+        },
+        lines: [amoxLine({ drugCode: "SYN.ACEI", allergenCodes: [] })],
+      }),
+      regPack,
+    );
+    expect(res.overallOutcome).toBe("BLOCKED");
+    expect(res.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "PREGNANCY_LACTATION",
+          outcome: "BLOCK",
+          code: "LACTATION_BLOCK",
+        }),
+      ]),
+    );
+  });
+
+  it("N19: Pregnancy status not established -> ABSTAIN (PREGNANCY_STATUS_NOT_ESTABLISHED)", () => {
+    const res = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: {
+          ...baselineInput().patientContext,
+          pregnancyLactation: "NOT_ESTABLISHED",
+        },
+        lines: [amoxLine({ drugCode: "SYN.ACEI", allergenCodes: [] })],
+      }),
+      regPack,
+    );
+    expect(res.overallOutcome).toBe("ABSTAINED");
+    expect(res.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "PREGNANCY_LACTATION",
+          outcome: "ABSTAIN",
+          code: "PREGNANCY_STATUS_NOT_ESTABLISHED",
+        }),
+      ]),
+    );
+  });
+
+  it("N20: Hepatic impairment blocked -> BLOCK (HEPATIC_IMPAIRMENT_BLOCK)", () => {
+    const res = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: {
+          ...baselineInput().patientContext,
+          hepaticFunction: "IMPAIRED",
+        },
+        lines: [amoxLine({ drugCode: "SYN.WARF", allergenCodes: [] })],
+      }),
+      regPack,
+    );
+    expect(res.overallOutcome).toBe("BLOCKED");
+    expect(res.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "HEPATIC",
+          outcome: "BLOCK",
+          code: "HEPATIC_IMPAIRMENT_BLOCK",
+        }),
+      ]),
+    );
+  });
+
+  it("N21: Hepatic impairment single dose exceeded -> BLOCK (HEPATIC_IMPAIRMENT_DOSE_EXCEEDED)", () => {
+    const res = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: {
+          ...baselineInput().patientContext,
+          hepaticFunction: "IMPAIRED",
+        },
+        lines: [
+          amoxLine({
+            drugCode: "SYN.HEPATIC_CAP",
+            doseAmount: "500",
+            allergenCodes: [],
+          }),
+        ],
+      }),
+      regPack,
+    );
+    expect(res.overallOutcome).toBe("BLOCKED");
+    expect(res.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "HEPATIC",
+          outcome: "BLOCK",
+          code: "HEPATIC_IMPAIRMENT_DOSE_EXCEEDED",
+        }),
+      ]),
+    );
+  });
+
+  it("N22: Renal impairment blocked -> BLOCK (RENAL_IMPAIRMENT_BLOCK)", () => {
+    const res = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: {
+          ...baselineInput().patientContext,
+          renalFunction: "IMPAIRED",
+        },
+        lines: [amoxLine({ drugCode: "SYN.METF", allergenCodes: [] })],
+      }),
+      regPack,
+    );
+    expect(res.overallOutcome).toBe("BLOCKED");
+    expect(res.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "RENAL",
+          outcome: "BLOCK",
+          code: "RENAL_IMPAIRMENT_BLOCK",
+        }),
+      ]),
+    );
+  });
+
+  it("N23: Renal impairment daily dose exceeded -> BLOCK (RENAL_IMPAIRMENT_DAILY_DOSE_EXCEEDED)", () => {
+    const res = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: {
+          ...baselineInput().patientContext,
+          renalFunction: "IMPAIRED",
+        },
+        lines: [
+          amoxLine({
+            drugCode: "SYN.RENAL_CAP",
+            doseAmount: "400",
+            frequency: "tid",
+            allergenCodes: [],
+          }),
+        ],
+      }),
+      regPack,
+    );
+    expect(res.overallOutcome).toBe("BLOCKED");
+    expect(res.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "RENAL",
+          outcome: "BLOCK",
+          code: "RENAL_IMPAIRMENT_DAILY_DOSE_EXCEEDED",
+        }),
+      ]),
+    );
+  });
+
+  it("organ caps abstain without a matching unit rule and permit the exact cap", () => {
+    const input = baselineInput({
+      patientContext: {
+        ...baselineInput().patientContext,
+        hepaticFunction: "IMPAIRED",
+      },
+      lines: [
+        amoxLine({
+          drugCode: "SYN.HEPATIC_CAP",
+          doseAmount: "250",
+          allergenCodes: [],
+        }),
+      ],
+    });
+    const atCap = evaluatePrescriptionSafety(input, regPack);
+    expect(atCap.overallOutcome).toBe("PASS");
+
+    const missingUnitRule = withContentHash({
+      ...regPack,
+      doseRules: regPack.doseRules.filter(
+        (rule) => rule.drugCode !== "SYN.HEPATIC_CAP",
+      ),
+    });
+    const missing = evaluatePrescriptionSafety(input, missingUnitRule);
+    expect(missing.overallOutcome).toBe("ABSTAINED");
+    expect(missing.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "HEPATIC",
+          code: "HEPATIC_IMPAIRMENT_DOSE_UNIT_UNVERIFIED",
+        }),
+      ]),
+    );
+
+    const mismatched = evaluatePrescriptionSafety(
+      {
+        ...input,
+        lines: [
+          amoxLine({
+            drugCode: "SYN.HEPATIC_CAP",
+            doseUnit: "g",
+            allergenCodes: [],
+          }),
+        ],
+      },
+      regPack,
+    );
+    expect(mismatched.overallOutcome).toBe("ABSTAINED");
+    expect(mismatched.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "HEPATIC",
+          code: "HEPATIC_IMPAIRMENT_DOSE_UNIT_UNVERIFIED",
+        }),
+      ]),
+    );
+  });
+
+  it("N24: Organ status not established -> ABSTAIN (HEPATIC/RENAL_STATUS_NOT_ESTABLISHED)", () => {
+    const hepaticNotEstablished = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: {
+          ...baselineInput().patientContext,
+          hepaticFunction: "NOT_ESTABLISHED",
+        },
+        lines: [amoxLine({ drugCode: "SYN.WARF", allergenCodes: [] })],
+      }),
+      regPack,
+    );
+    expect(hepaticNotEstablished.overallOutcome).toBe("ABSTAINED");
+    expect(hepaticNotEstablished.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "HEPATIC",
+          outcome: "ABSTAIN",
+          code: "HEPATIC_STATUS_NOT_ESTABLISHED",
+        }),
+      ]),
+    );
+
+    const renalNotEstablished = evaluatePrescriptionSafety(
+      baselineInput({
+        patientContext: {
+          ...baselineInput().patientContext,
+          renalFunction: "NOT_ESTABLISHED",
+        },
+        lines: [amoxLine({ drugCode: "SYN.METF", allergenCodes: [] })],
+      }),
+      regPack,
+    );
+    expect(renalNotEstablished.overallOutcome).toBe("ABSTAINED");
+    expect(renalNotEstablished.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkKind: "RENAL",
+          outcome: "ABSTAIN",
+          code: "RENAL_STATUS_NOT_ESTABLISHED",
+        }),
+      ]),
+    );
+  });
+
+  it("N25: Zero-Bypass check: passing bypass flags fails to disable checks -> BLOCK / error (SAFETY_BYPASS_ATTEMPT_REJECTED)", () => {
+    expect(() =>
+      evaluatePrescriptionSafety(
+        { ...baselineInput(), bypassSafety: true },
+        regPack,
+      ),
+    ).toThrow();
+    expect(() =>
+      evaluatePrescriptionSafety(
+        {
+          ...baselineInput(),
+          patientContext: {
+            ...baselineInput().patientContext,
+            emergency_override: false,
+          },
+        },
+        regPack,
+      ),
+    ).toThrow();
+    expect(() =>
+      assertNoSafetyBypassAttempt({
+        bypassSafety: true,
+        patientId: "patient-1",
+      }),
+    ).toThrowError(SafetyBypassAttemptError);
+
+    const compositeBypassResult = evaluateCompositeSafety({
+      requestPayload: {
+        bypassSafety: true,
+        patientContext: { ageYears: 30 },
+      },
+      hasWesternItems: true,
+      hasTcmItems: false,
+      westernEvaluation: {
+        overallOutcome: "PASS",
+        findings: [{ outcome: "PASS", code: "PASS", message: "ok" }],
+      },
+    });
+    expect(compositeBypassResult.overallOutcome).toBe("BLOCKED");
+    expect(compositeBypassResult.zeroBypassVerified).toBe(false);
+    expect(compositeBypassResult.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          checkCategory: "SECURITY",
+          outcome: "BLOCK",
+          code: "SAFETY_BYPASS_ATTEMPT_REJECTED",
+        }),
+      ]),
+    );
+  });
+});
+
+describe("fixed Cross-Formulary safety regression", () => {
+  const tcmIngredient = {
+    source: "CANDIDATE" as const,
+    code: "gancao",
+    side: "TCM" as const,
+  };
+  const westernIngredient = {
+    source: "CANDIDATE" as const,
+    code: "AMOXICILLIN",
+    side: "WESTERN" as const,
+  };
+
+  const syntheticPack: CrossFormularyPackPin = {
+    rulePackId: "clinic.p0.cross-check",
+    rulePackVersion: "1",
+    contentHash:
+      "3789a1cc18353afc0987d6d175374619d67a0da5d4f7fb9e0909a99841b5cfc8",
+    signed: true,
+    productionPinned: true,
+    coverage: "COVERED",
+    hasPairwiseCoverage: true,
+  };
+
+  it("abstains when cross-formulary ingredients are unexpanded or current medication not established", () => {
+    const unexpanded = evaluateCrossFormularyMix({
+      background: [westernIngredient],
+      candidate: [tcmIngredient],
+      unexpanded: true,
+      pack: syntheticPack,
+    });
+    expect(unexpanded).toEqual({
+      outcome: "ABSTAIN",
+      code: "CROSS_FORMULARY_INGREDIENT_UNEXPANDED",
+    });
+
+    const notEstablished = evaluateCrossFormularyMix({
+      background: [],
+      candidate: [tcmIngredient],
+      unexpanded: false,
+      currentMedicationNotEstablished: true,
+      pack: syntheticPack,
+    });
+    expect(notEstablished).toEqual({
+      outcome: "ABSTAIN",
+      code: "CROSS_FORMULARY_INGREDIENT_UNEXPANDED",
+    });
+  });
+
+  it("abstains when cross-formulary pack lacks pairwise coverage or is not covered", () => {
+    const uncoveredPack: CrossFormularyPackPin = {
+      ...syntheticPack,
+      hasPairwiseCoverage: false,
+    };
+    const decision = evaluateCrossFormularyMix({
+      background: [westernIngredient],
+      candidate: [tcmIngredient],
+      unexpanded: false,
+      pack: uncoveredPack,
+    });
+    expect(decision).toEqual({
+      outcome: "ABSTAIN",
+      code: "CROSS_FORMULARY_UNAVAILABLE",
+    });
   });
 });

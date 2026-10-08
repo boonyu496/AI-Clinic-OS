@@ -577,3 +577,75 @@ describe("encounter draft write API gate", () => {
     ).toBe(false);
   });
 });
+
+describe("patient name masking and capture device synchronization", () => {
+  it("desensitizes Chinese patient names correctly", async () => {
+    const { maskPatientName, maskPatientLabel } = await import("./clinic-api");
+    expect(maskPatientName("王")).toBe("王*");
+    expect(maskPatientName("张三")).toBe("张*");
+    expect(maskPatientName("李小明")).toBe("李*明");
+    expect(maskPatientName("欧阳修远")).toBe("欧**远");
+    expect(maskPatientName("已脱敏*")).toBe("已***");
+    expect(maskPatientName("")).toBe("");
+
+    expect(maskPatientLabel("张三")).toBe("张*");
+    expect(maskPatientLabel("李小明 · 男 38岁")).toBe("李*明 · 男 38岁");
+    expect(maskPatientLabel("欧阳修远 · 门诊")).toBe("欧**远 · 门诊");
+  });
+
+  it("sends active encounter and desensitized label to backend", async () => {
+    const { setActiveClinicalScribeEncounter } = await import("./clinic-api");
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          data: {
+            device: {
+              id: "device-1",
+              state: "READY",
+              activeEncounterId: "enc-1",
+              activePatientLabel: "张*",
+            },
+          },
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      ),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const device = await setActiveClinicalScribeEncounter({
+      deviceId: "device-1",
+      expectedBindingVersion: 0,
+      encounterId: "enc-1",
+      patientLabel: "张*",
+    });
+
+    expect(device).toMatchObject({
+      id: "device-1",
+      activeEncounterId: "enc-1",
+      activePatientLabel: "张*",
+    });
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining(
+        "/v1/clinical-scribe/capture-devices/active-encounter",
+      ),
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({
+          deviceId: "device-1",
+          expectedBindingVersion: 0,
+          encounterId: "enc-1",
+          patientLabel: "张*",
+        }),
+      }),
+    );
+  });
+});
+
+it("masks the entire Unicode name and drops narrative suffixes", async () => {
+  const { maskPatientName, maskPatientLabel } = await import("./clinic-api");
+  expect(maskPatientName("张 强")).toBe("张*");
+  expect(maskPatientName("𠮷三")).toBe("𠮷*");
+  expect(maskPatientLabel("John Smith")).toBe("J*******h");
+  expect(maskPatientLabel("张强 · 李明身份证123")).toBe("张*");
+  expect(maskPatientLabel("张强*")).toBe("张**");
+});

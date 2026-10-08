@@ -1,9 +1,15 @@
 import { useState, useEffect } from "react";
-import { Card, StatusBadge } from "@ai-clinic/ui";
+import { Button, Card, StatusBadge } from "@ai-clinic/ui";
 import { listIntakeDrafts, type IntakeDraft } from "../api/clinic-api";
 import { errorMessage, formatDateTime } from "../workspace/ui-helpers";
 
-export function DrugStockMovesWorkbench() {
+interface DrugStockMovesWorkbenchProps {
+  onNavigatePurchasing?: () => void;
+}
+
+export function DrugStockMovesWorkbench({
+  onNavigatePurchasing,
+}: DrugStockMovesWorkbenchProps = {}) {
   const [drafts, setDrafts] = useState<IntakeDraft[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string>();
@@ -38,17 +44,7 @@ export function DrugStockMovesWorkbench() {
         <p>
           展示最近 20 份进货记录中的入库回执；较早单据请在“采购收货”中翻页查看。
         </p>
-        <div
-          style={{
-            padding: "0.75rem 1rem",
-            background: "#eff6ff",
-            border: "1px solid #bfdbfe",
-            borderRadius: 6,
-            fontSize: "0.875rem",
-            color: "#1e40af",
-            marginBottom: "1rem",
-          }}
-        >
+        <div className="drug-compliance-banner">
           <strong>证据边界</strong>：这里只展示本地进货草稿的操作记录，不是 ERP
           库存账本。实际过账状态必须从 ERP 单据和 Stock Ledger 独立回读确认。
         </div>
@@ -67,14 +63,25 @@ export function DrugStockMovesWorkbench() {
         {loading && <div style={{ padding: "1rem" }}>正在加载库存流水…</div>}
 
         {!loading && drafts.length === 0 && (
-          <div
-            style={{
-              padding: "3rem 1rem",
-              textAlign: "center",
-              color: "#64748b",
-            }}
-          >
-            暂无本地进货操作回执。
+          <div className="empty-state drug-stock-moves-empty">
+            <div
+              className="empty-icon"
+              aria-hidden="true"
+              style={{ fontSize: "2.5rem", marginBottom: "0.5rem" }}
+            >
+              📦
+            </div>
+            <strong>暂无本地进货操作回执</strong>
+            <p>完成采购收货并过账后，操作记录将在此处留存。</p>
+            {onNavigatePurchasing && (
+              <Button
+                variant="secondary"
+                onClick={onNavigatePurchasing}
+                style={{ marginTop: "0.75rem" }}
+              >
+                前往采购收货
+              </Button>
+            )}
           </div>
         )}
 

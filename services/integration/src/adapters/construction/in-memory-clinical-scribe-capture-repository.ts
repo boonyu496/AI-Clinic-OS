@@ -4,6 +4,7 @@ import {
   captureStateForAcknowledgement,
   validateCaptureChunk,
   validateCaptureProgress,
+  isSafeCapturePatientLabel,
   type CaptureDeviceView,
   type CaptureRunView,
 } from "../../domain/clinical-scribe-capture.js";
@@ -18,6 +19,7 @@ import type {
   ReadCaptureChunksInput,
   ReadCaptureDeviceInput,
   ReadCaptureRunInput,
+  SetActiveEncounterInput,
   UpdateCaptureRunStateInput,
   WriteCaptureChunkInput,
 } from "../../ports/clinical-scribe-capture-repository.js";
@@ -58,6 +60,7 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
     const activeRun = [...this.runs.values()].find(
       (run) =>
         run.scope === owner &&
+        run.failureCode !== "CAPTURE_ENCOUNTER_CHANGED" &&
         !["DRAFT_READY", "FAILED", "CONSENT_WITHDRAWN"].includes(run.state),
     );
     if (activeRun && activeRun.deviceId !== input.deviceId) {
@@ -117,6 +120,80 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
     };
   }
 
+  async setActiveEncounter(
+    input: SetActiveEncounterInput,
+  ): Promise<CaptureDeviceView | undefined> {
+    const owner = scope(input);
+    const device = this.devices.get(input.deviceId);
+    if (!device || device.scope !== owner || device.state === "REVOKED")
+      return undefined;
+    if (input.patientLabel && !isSafeCapturePatientLabel(input.patientLabel))
+      throw new AppError(
+        400,
+        "CAPTURE_LABEL_INVALID",
+        "患者标签必须脱敏。",
+        false,
+      );
+    if ((device.bindingVersion ?? 0) !== input.expectedBindingVersion)
+      throw new AppError(
+        409,
+        "CAPTURE_BINDING_CONFLICT",
+        "采音绑定已更新，请核对当前就诊。",
+        false,
+      );
+    if (
+      captureDeviceState(
+        device.state === "BUSY" ? "BUSY" : "READY",
+        device.lastHeartbeatAt,
+        new Date(input.occurredAt),
+      ) === "OFFLINE"
+    )
+      throw new AppError(
+        409,
+        "CAPTURE_DEVICE_OFFLINE",
+        "采音设备未就绪。",
+        false,
+      );
+    if (
+      device.activeEncounterId === input.encounterId &&
+      device.activePatientLabel === input.patientLabel
+    )
+      return structuredClone(device);
+    const changed = device.activeEncounterId !== input.encounterId;
+    const superseded = [...this.runs.values()].filter(
+      (run) =>
+        run.scope === owner &&
+        run.encounterId !== input.encounterId &&
+        run.failureCode !== "CAPTURE_ENCOUNTER_CHANGED" &&
+        ["STARTING", "RECORDING", "PAUSED", "INTERRUPTED"].includes(run.state),
+    );
+    // All audit checks precede mutation, matching the SQL transaction rollback.
+    this.audit("CAPTURE_ENCOUNTER_BOUND");
+    superseded.forEach(() => this.audit("CAPTURE_INTERRUPTED"));
+    for (const run of superseded) {
+      run.state = "INTERRUPTED";
+      run.failureCode = "CAPTURE_ENCOUNTER_CHANGED";
+      delete run.command;
+    }
+    const processing = [...this.runs.values()].some(
+      (run) =>
+        run.scope === owner &&
+        !["DRAFT_READY", "FAILED", "CONSENT_WITHDRAWN"].includes(run.state) &&
+        run.failureCode !== "CAPTURE_ENCOUNTER_CHANGED",
+    );
+    const updated = {
+      ...device,
+      bindingVersion: (device.bindingVersion ?? 0) + 1,
+      state: changed && !processing ? ("READY" as const) : device.state,
+    };
+    if (input.encounterId) updated.activeEncounterId = input.encounterId;
+    else delete updated.activeEncounterId;
+    if (input.patientLabel) updated.activePatientLabel = input.patientLabel;
+    else delete updated.activePatientLabel;
+    this.devices.set(device.id, updated);
+    return structuredClone(updated);
+  }
+
   async bindRun(input: BindCaptureRunInput): Promise<CaptureRunView> {
     const replay = this.runs.get(input.sessionId);
     if (
@@ -135,10 +212,21 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
         "采音设备未就绪。",
         false,
       );
+    if (
+      ((device.bindingVersion ?? 0) > 0 || device.activeEncounterId) &&
+      device.activeEncounterId !== input.encounterId
+    )
+      throw new AppError(
+        409,
+        "CAPTURE_BINDING_CONFLICT",
+        "采音设备已绑定其他就诊。",
+        false,
+      );
     const owner = scope(input);
     const active = [...this.runs.values()].find(
       (run) =>
         run.scope === owner &&
+        run.failureCode !== "CAPTURE_ENCOUNTER_CHANGED" &&
         !["DRAFT_READY", "FAILED", "CONSENT_WITHDRAWN"].includes(run.state),
     );
     if (active)
@@ -190,11 +278,25 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
     input: QueueCaptureCommandInput,
   ): Promise<{ run: CaptureRunView; replayed: boolean }> {
     const run = this.runs.get(input.sessionId);
-    if (!run || run.scope !== scope(input))
+    if (
+      !run ||
+      run.scope !== scope(input) ||
+      run.encounterId !== input.encounterId
+    )
       throw new AppError(
         404,
         "CAPTURE_RUN_NOT_FOUND",
         "未找到采音会话。",
+        false,
+      );
+    if (
+      run.failureCode === "CAPTURE_ENCOUNTER_CHANGED" &&
+      input.action !== "WITHDRAW_CONSENT"
+    )
+      throw new AppError(
+        409,
+        "CAPTURE_ENCOUNTER_CHANGED",
+        "旧采音会话已中断。",
         false,
       );
     const key = createHash("sha256")
@@ -216,6 +318,14 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
       return { run: structuredClone(run), replayed: true };
     }
     this.audit(`COMMAND_${input.action}`);
+    if (run.failureCode === "CAPTURE_ENCOUNTER_CHANGED") {
+      // Withdrawal is a privacy action, never a command to the new patient's phone.
+      this.commandReceipts.set(key, {
+        sessionId: input.sessionId,
+        action: input.action,
+      });
+      return { run: structuredClone(run), replayed: false };
+    }
     const next: CaptureRunView & { scope: string; commandKey?: string } = {
       ...run,
       commandVersion: run.commandVersion + 1,
@@ -256,6 +366,7 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
       (candidate) =>
         candidate.deviceId === input.deviceId &&
         candidate.scope === scope(input) &&
+        candidate.failureCode !== "CAPTURE_ENCOUNTER_CHANGED" &&
         !["DRAFT_READY", "FAILED", "CONSENT_WITHDRAWN"].includes(
           candidate.state,
         ),
@@ -263,6 +374,25 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
     if (
       run &&
       input.acknowledgement &&
+      (device.bindingVersion ?? 0) > 0 &&
+      (!input.acknowledgement.sessionId || !input.acknowledgement.encounterId)
+    )
+      throw new AppError(
+        409,
+        "CAPTURE_CLIENT_UPDATE_REQUIRED",
+        "采音页面需要刷新后重新启用。",
+        false,
+      );
+    const matchingAck =
+      input.acknowledgement &&
+      (!input.acknowledgement.sessionId ||
+        input.acknowledgement.sessionId === run?.sessionId) &&
+      (!input.acknowledgement.encounterId ||
+        input.acknowledgement.encounterId === run?.encounterId);
+    if (
+      run &&
+      input.acknowledgement &&
+      matchingAck &&
       input.acknowledgement.commandVersion >= run.acknowledgedCommandVersion
     ) {
       if (
@@ -295,9 +425,9 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
         acknowledgedCommandVersion: run.commandVersion,
         lastHeartbeatAt: input.occurredAt,
       };
+      if (state === "INTERRUPTED") this.audit("CAPTURE_INTERRUPTED");
       this.runs.set(run.sessionId, next);
       Object.assign(run, next);
-      if (state === "INTERRUPTED") this.audit("CAPTURE_INTERRUPTED");
       if (state === "CONSENT_WITHDRAWN") {
         const currentDevice = this.devices.get(run.deviceId);
         if (currentDevice)
@@ -318,7 +448,12 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
   ): Promise<{ replayed: boolean }> {
     validateCaptureChunk(input);
     const run = this.runs.get(input.sessionId);
-    if (!run || run.scope !== scope(input) || run.deviceId !== input.deviceId)
+    if (
+      !run ||
+      run.scope !== scope(input) ||
+      run.deviceId !== input.deviceId ||
+      run.encounterId !== input.encounterId
+    )
       throw new AppError(
         404,
         "CAPTURE_RUN_NOT_FOUND",
@@ -355,7 +490,12 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
 
   async readChunks(input: ReadCaptureChunksInput) {
     const run = this.runs.get(input.sessionId);
-    if (!run || run.scope !== scope(input) || run.deviceId !== input.deviceId)
+    if (
+      !run ||
+      run.scope !== scope(input) ||
+      run.deviceId !== input.deviceId ||
+      run.encounterId !== input.encounterId
+    )
       return [];
     return [...(this.chunks.get(input.sessionId)?.values() ?? [])]
       .sort((a, b) => a.manifest.sequence - b.manifest.sequence)
@@ -367,7 +507,12 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
 
   async deleteChunks(input: ReadCaptureChunksInput): Promise<void> {
     const run = this.runs.get(input.sessionId);
-    if (!run || run.scope !== scope(input) || run.deviceId !== input.deviceId) {
+    if (
+      !run ||
+      run.scope !== scope(input) ||
+      run.deviceId !== input.deviceId ||
+      run.encounterId !== input.encounterId
+    ) {
       throw new AppError(
         404,
         "CAPTURE_RUN_NOT_FOUND",
@@ -382,11 +527,22 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
     input: UpdateCaptureRunStateInput,
   ): Promise<CaptureRunView> {
     const run = this.runs.get(input.sessionId);
-    if (!run || run.scope !== scope(input))
+    if (
+      !run ||
+      run.scope !== scope(input) ||
+      run.encounterId !== input.encounterId
+    )
       throw new AppError(
         404,
         "CAPTURE_RUN_NOT_FOUND",
         "未找到采音会话。",
+        false,
+      );
+    if (run.failureCode === "CAPTURE_ENCOUNTER_CHANGED")
+      throw new AppError(
+        409,
+        "CAPTURE_ENCOUNTER_CHANGED",
+        "旧采音会话已中断。",
         false,
       );
     this.audit(input.auditEvent);
@@ -413,9 +569,9 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
     ) {
       return 0;
     }
-    const activeRun = !["DRAFT_READY", "FAILED", "CONSENT_WITHDRAWN"].includes(
-      run.state,
-    );
+    const activeRun =
+      run.failureCode !== "CAPTURE_ENCOUNTER_CHANGED" &&
+      !["DRAFT_READY", "FAILED", "CONSENT_WITHDRAWN"].includes(run.state);
     const count = this.chunks.get(input.sessionId)?.size ?? 0;
     if (activeRun || count > 0) this.audit("CAPTURE_CHUNKS_DELETED");
     if (activeRun) {

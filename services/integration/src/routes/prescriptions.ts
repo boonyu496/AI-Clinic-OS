@@ -32,6 +32,8 @@ import {
   prescriptionPrintCopy,
   PrescriptionPrintDeniedError,
   renderFormalPrescriptionPrintHtml,
+  prescriptionPrintModes,
+  type PrescriptionPrintMode,
 } from "../domain/prescription-print.js";
 import { evaluatePrescriptionSafety } from "../domain/prescription-safety.js";
 import {
@@ -1084,7 +1086,10 @@ export function registerPrescriptionRoutes(
     },
   );
 
-  async function loadSignedPrintDocument(request: FastifyRequest) {
+  async function loadSignedPrintDocument(
+    request: FastifyRequest,
+    mode: PrescriptionPrintMode = "standard",
+  ) {
     const context = requestContext(request);
     const currentEncounterId = encounterId(request);
     const gateway = requireConfigured(
@@ -1161,7 +1166,7 @@ export function registerPrescriptionRoutes(
         operationKey,
         encounter,
         document,
-        html: renderFormalPrescriptionPrintHtml(document),
+        html: renderFormalPrescriptionPrintHtml(document, { mode }),
       };
     } catch (error) {
       if (error instanceof PrescriptionPrintDeniedError) {
@@ -1172,7 +1177,12 @@ export function registerPrescriptionRoutes(
   }
 
   app.get("/v1/encounters/:encounterId/prescription-print", async (request) => {
-    const loaded = await loadSignedPrintDocument(request);
+    const { mode } = z
+      .strictObject({
+        mode: z.enum(prescriptionPrintModes).default("standard"),
+      })
+      .parse(request.query ?? {});
+    const loaded = await loadSignedPrintDocument(request, mode);
     await appendAuditOrThrow(
       loaded.audit,
       {
@@ -1181,6 +1191,11 @@ export function registerPrescriptionRoutes(
         correlationId: request.id,
         action: "PRESCRIPTION_PRINT_PREVIEW",
         outcome: "SUCCEEDED",
+        protectedSnapshotHash: createHash("sha256")
+          .update(
+            JSON.stringify({ contentHash: loaded.document.contentHash, mode }),
+          )
+          .digest("hex"),
         patientId: loaded.encounter.patientId,
         encounterId: loaded.encounter.id,
         resourceType: "MedicationRequest",
@@ -1194,6 +1209,7 @@ export function registerPrescriptionRoutes(
       data: {
         document: loaded.document,
         html: loaded.html,
+        mode,
         uiCopy: prescriptionPrintCopy,
       },
       correlationId: request.id,
@@ -1203,7 +1219,12 @@ export function registerPrescriptionRoutes(
   app.post(
     "/v1/encounters/:encounterId/prescription-print",
     async (request) => {
-      const loaded = await loadSignedPrintDocument(request);
+      const { mode } = z
+        .strictObject({
+          mode: z.enum(prescriptionPrintModes).default("standard"),
+        })
+        .parse(request.body ?? {});
+      const loaded = await loadSignedPrintDocument(request, mode);
       const key = idempotencyKey(request);
       const operationId = auditOperationId(loaded.operationKey, {
         action: "PRESCRIPTION_PRINT",
@@ -1219,6 +1240,14 @@ export function registerPrescriptionRoutes(
           correlationId: request.id,
           action: "PRESCRIPTION_PRINT",
           outcome: "ATTEMPTED",
+          protectedSnapshotHash: createHash("sha256")
+            .update(
+              JSON.stringify({
+                contentHash: loaded.document.contentHash,
+                mode,
+              }),
+            )
+            .digest("hex"),
           patientId: loaded.encounter.patientId,
           encounterId: loaded.encounter.id,
           resourceType: "MedicationRequest",
@@ -1236,6 +1265,14 @@ export function registerPrescriptionRoutes(
             correlationId: request.id,
             action: "PRESCRIPTION_PRINT",
             outcome: "SUCCEEDED",
+            protectedSnapshotHash: createHash("sha256")
+              .update(
+                JSON.stringify({
+                  contentHash: loaded.document.contentHash,
+                  mode,
+                }),
+              )
+              .digest("hex"),
             patientId: loaded.encounter.patientId,
             encounterId: loaded.encounter.id,
             resourceType: "MedicationRequest",
@@ -1251,6 +1288,7 @@ export function registerPrescriptionRoutes(
           data: {
             document: loaded.document,
             html: loaded.html,
+            mode,
             uiCopy: prescriptionPrintCopy,
           },
           correlationId: request.id,

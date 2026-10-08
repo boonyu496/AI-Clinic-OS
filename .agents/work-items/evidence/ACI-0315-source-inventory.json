@@ -1,0 +1,571 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0315",
+  "execution_card": "W01",
+  "accepted_governance_base": "37b860b359e9b38fd2b36c30c641aff40ba9fbab",
+  "drug_import_base": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+  "release_gate": "WITHHELD_UNTIL_ALL_REQUIRED_INCLUSION_AND_INDEPENDENT_REVIEW",
+  "sources": [
+    {
+      "id": "0287",
+      "sha": "b0aaa507c51453f252c6d12fcb60c3f0fe97e688",
+      "paths": [
+        {
+          "path": "services/integration/src/domain/safety-rule-pack-governance.aci0287.test.ts",
+          "source_blob": "496fa71f685ab2c6f105af3bd736c81e0aa6676f",
+          "base_blob": null,
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/domain/safety-rule-pack-governance.aci0287.test.ts"
+        },
+        {
+          "path": "services/integration/src/domain/safety-rule-pack-governance.test.ts",
+          "source_blob": "14e8dd9c2a401418696abd5b2977c997cf3af774",
+          "base_blob": "7b72cb1c95d1efab93832c9cb871c7ec78b092f1",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/domain/safety-rule-pack-governance.test.ts"
+        },
+        {
+          "path": "services/integration/src/domain/safety-rule-pack-governance.ts",
+          "source_blob": "9a30f3c9b2398c8fe28a4af2d4bc5e0f8fd0921b",
+          "base_blob": "eb985bd743909a828545d20d813ae349e9d4f314",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/domain/safety-rule-pack-governance.ts"
+        }
+      ],
+      "acceptance_metadata_status": "REFERENCE_REVIEW_SCOPE_NOT_RUNTIME_ACCEPTANCE"
+    },
+    {
+      "id": "0288",
+      "sha": "3e110394abc83dde4979fd22d5f926b31aa30529",
+      "paths": [
+        {
+          "path": "services/integration/migrations/0064_knowledge_tcm_clinical_evidence.sql",
+          "source_blob": "d082a4a627bdcebad5a50afbecfc952275f6aab6",
+          "base_blob": null,
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/migrations/0076_knowledge_tcm_clinical_evidence.sql"
+        },
+        {
+          "path": "services/integration/src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts",
+          "source_blob": "267004780894e9bdda8b33e9e290d4537055cf8a",
+          "base_blob": "ec3399ae6154ca3da536b6b5024996e22f3c0a1f",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts"
+        },
+        {
+          "path": "services/integration/src/adapters/medication-candidates/clinic-reviewed-drug-instructions.ts",
+          "source_blob": "c43e85942a14d48bf15b8aa85147492c63c589f9",
+          "base_blob": null,
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/adapters/medication-candidates/clinic-reviewed-drug-instructions.ts"
+        },
+        {
+          "path": "services/integration/src/adapters/medication-candidates/knowledge-based-medication-candidate-proposer.test.ts",
+          "source_blob": "42171bb4a364eb1c8b7671850046635ad8c92022",
+          "base_blob": null,
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/adapters/medication-candidates/knowledge-based-medication-candidate-proposer.test.ts"
+        },
+        {
+          "path": "services/integration/src/adapters/medication-candidates/knowledge-based-medication-candidate-proposer.ts",
+          "source_blob": "1a5b8c6fe0ba4d3a93457e050b165082017a1dbc",
+          "base_blob": null,
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/adapters/medication-candidates/knowledge-based-medication-candidate-proposer.ts"
+        },
+        {
+          "path": "services/integration/src/database/knowledge-reference-catalog-repository.ts",
+          "source_blob": "2a451d996bcb8ec477f765ebf201951be16da098",
+          "base_blob": "900828f0bfb485883e7f2813af28b89f4e4bdb13",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/database/knowledge-reference-catalog-repository.ts"
+        },
+        {
+          "path": "services/integration/src/domain/knowledge-tcm-ingestion.ts",
+          "source_blob": "313be1a9c36eb1a5da90d5b21421ddf2255210da",
+          "base_blob": "482b81502f28b6eab1f7ab8fa460509f729ed308",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/domain/knowledge-tcm-ingestion.ts"
+        },
+        {
+          "path": "services/integration/src/domain/medication-candidates.ts",
+          "source_blob": "604b6668434317bba8fff97eef8fc3c2ec22ee82",
+          "base_blob": "4510d1f581c33e807123854e98d957ef1d7a58f1",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/domain/medication-candidates.ts"
+        },
+        {
+          "path": "services/integration/src/ports/knowledge-reference-catalog-repository.ts",
+          "source_blob": "4d10986a3fa4fe6d477a8dd9f46e25d0ff625509",
+          "base_blob": "065f0a03a0cb72c72b23fdcf4dc7949bbcb36402",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/ports/knowledge-reference-catalog-repository.ts"
+        },
+        {
+          "path": "services/integration/src/ports/medication-candidate-proposer.ts",
+          "source_blob": "30fc30138957c0d3c7d1d7a8abcebf16041129e2",
+          "base_blob": "549d939fcfc3b221d41755e6868f6bd019710dcb",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/ports/medication-candidate-proposer.ts"
+        },
+        {
+          "path": "services/integration/src/routes/medication-candidates.test.ts",
+          "source_blob": "50ab6866c0998a72bfab8c79caaebc6063ff884b",
+          "base_blob": "930e5155350512371d7fe7ef05e096f757e0f682",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/routes/medication-candidates.test.ts"
+        },
+        {
+          "path": "services/integration/src/routes/medication-candidates.ts",
+          "source_blob": "c6a332b2c4b4c083a29076de0f11e8963f3d6d03",
+          "base_blob": "0114036ca840c103112ffdade8e82632c03faeac",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/routes/medication-candidates.ts"
+        },
+        {
+          "path": "services/integration/src/server.ts",
+          "source_blob": "fd29f8e7e936d305fa3aec77e72c2f84caae3460",
+          "base_blob": "ebc15fe785c9d60178a09d546d57d4470c3594f8",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/server.ts"
+        },
+        {
+          "path": "services/integration/src/domain/medication-candidate-applicability.ts",
+          "source_blob": "3a60d3b51935cbb9b621b98a6f19ef1f0a81c982",
+          "base_blob": "27616496a36ebf288e1063ec68138529dc0f8cd0",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/domain/medication-candidate-applicability.ts"
+        },
+        {
+          "path": "services/integration/src/domain/medication-candidate-applicability.test.ts",
+          "source_blob": "52bd9f36779ac3ffef8298c2665fac0cf1e34b5b",
+          "base_blob": "509f239730a41756a1cdf8ed0d7f6e402ffcd28e",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/domain/medication-candidate-applicability.test.ts"
+        },
+        {
+          "path": "services/integration/src/domain/knowledge-retrieval-entry.ts",
+          "source_blob": "275068fe4f9f9ece14378fbb3f1b3758adec599c",
+          "base_blob": "3a45bbd89499fce00aceb0485790bba3a7c8f105",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/domain/knowledge-retrieval-entry.ts"
+        }
+      ],
+      "acceptance_metadata_status": "REFERENCE_REVIEW_SCOPE_NOT_RUNTIME_ACCEPTANCE"
+    },
+    {
+      "id": "0289",
+      "sha": "3f9ea4d4b2fd53b2bd022dbb23f2cc8ffce6067e",
+      "paths": [
+        {
+          "path": "packages/prescription-safety/package.json",
+          "source_blob": "cba08f2b48a70722ad5b0a1443351d7c35b96f7d",
+          "base_blob": null,
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "packages/prescription-safety/package.json"
+        },
+        {
+          "path": "packages/prescription-safety/src/index.ts",
+          "source_blob": "5e4712f29145faf3e35f0ba0ba543e266bafae61",
+          "base_blob": null,
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "packages/prescription-safety/src/index.ts"
+        },
+        {
+          "path": "packages/prescription-safety/src/rule-pack-registry.ts",
+          "source_blob": "6a07d0a98dfee64260315f90a7ad37cbca15fae0",
+          "base_blob": null,
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "packages/prescription-safety/src/rule-pack-registry.ts"
+        },
+        {
+          "path": "packages/prescription-safety/src/three-category-governance.test.ts",
+          "source_blob": "8ba395d10fcefda76ae86eeb2295941f14244a2b",
+          "base_blob": null,
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "packages/prescription-safety/src/three-category-governance.test.ts"
+        },
+        {
+          "path": "packages/prescription-safety/src/three-category-governance.ts",
+          "source_blob": "69e7b12540b23de84356ea2e28e8279a0c3f53c3",
+          "base_blob": null,
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "packages/prescription-safety/src/three-category-governance.ts"
+        },
+        {
+          "path": "packages/prescription-safety/src/types.ts",
+          "source_blob": "e0931feefb5f21fdbf10efd8dff8734aecb8bffc",
+          "base_blob": null,
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "packages/prescription-safety/src/types.ts"
+        },
+        {
+          "path": "packages/prescription-safety/src/zero-bypass-safety.test.ts",
+          "source_blob": "a071eb8be13728ed2f72a54b0f79c97e049db76f",
+          "base_blob": null,
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "packages/prescription-safety/src/zero-bypass-safety.test.ts"
+        },
+        {
+          "path": "packages/prescription-safety/src/zero-bypass-safety.ts",
+          "source_blob": "e4b6eec2a69d0f5aca045863fb7ac77e0c22992e",
+          "base_blob": null,
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "packages/prescription-safety/src/zero-bypass-safety.ts"
+        },
+        {
+          "path": "packages/prescription-safety/tsconfig.json",
+          "source_blob": "b89fd26906220eab2afc9d60ac3443edf337291e",
+          "base_blob": null,
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "packages/prescription-safety/tsconfig.json"
+        },
+        {
+          "path": "services/integration/src/domain/clinical-safety-regression.suite.test.ts",
+          "source_blob": "f165bbfa5cf8f072cd5e3b9379777f1c878b8549",
+          "base_blob": "4634ee8cfcfdce19fca7284db36c407148e37827",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/domain/clinical-safety-regression.suite.test.ts"
+        },
+        {
+          "path": "services/integration/src/domain/prescription-safety.ts",
+          "source_blob": "2adf29fd4039e81ccace5a85ecbc85cddb82dc32",
+          "base_blob": "c0b8c35e6a2bef4837c559fd9a259ff9d946ace0",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/domain/prescription-safety.ts"
+        },
+        {
+          "path": "services/integration/src/routes/prescription-safety.test.ts",
+          "source_blob": "0adb374032a5ae0ea71725687b20dc65e361b17a",
+          "base_blob": "6e97fa463e9c324c7f8c9ba99a484a13ad8c189e",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/routes/prescription-safety.test.ts"
+        }
+      ],
+      "acceptance_metadata_status": "REFERENCE_REVIEW_SCOPE_NOT_RUNTIME_ACCEPTANCE"
+    },
+    {
+      "id": "0290",
+      "sha": "5163adf12b8c8431056463e40dad2723daa3e6f0",
+      "paths": [
+        {
+          "path": "apps/doctor-web/src/AppPrescriptionPanel.test.tsx",
+          "source_blob": "981cf79c03cd290c04f8a4d2a298090c8c330d8d",
+          "base_blob": "7c5385aae31c7a37f3ac3bc4d8d2a197540376ec",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "apps/doctor-web/src/AppPrescriptionPanel.test.tsx"
+        },
+        {
+          "path": "apps/doctor-web/src/AppPrescriptionPanel.tsx",
+          "source_blob": "e6b77c77adc9b913ca81a964b479a40311d3eb39",
+          "base_blob": "232af2adecdce032fc7dcf7c61462d40c32ff04c",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "apps/doctor-web/src/AppPrescriptionPanel.tsx"
+        },
+        {
+          "path": "apps/doctor-web/src/api/clinic-api.ts",
+          "source_blob": "b5d19b990f25002834ae7f8433c3d59f04d9d1d7",
+          "base_blob": "b7970a91136abd950560f61353a5212f10bfc362",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "apps/doctor-web/src/api/clinic-api.ts"
+        },
+        {
+          "path": "services/integration/src/domain/prescription-print.test.ts",
+          "source_blob": "f121e7cbfe0c5af9b733eadf0fef5155a0030ed2",
+          "base_blob": "7c190be0a3f3b4b177e0e01db756d24b985bafbb",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/domain/prescription-print.test.ts"
+        },
+        {
+          "path": "services/integration/src/domain/prescription-print.ts",
+          "source_blob": "03c91f1873b49e5eb90072d8fc3745b3ded90739",
+          "base_blob": "79694a8ff17a706e6e4bbba4e6e0c89d4e2424f8",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/domain/prescription-print.ts"
+        },
+        {
+          "path": "services/integration/src/domain/prescription.ts",
+          "source_blob": "4a45b9bd38ce9d5b3edda85fa9c2851432b20a7e",
+          "base_blob": "ca70547c4785d64fd49f30c7764c63f5386ece09",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/domain/prescription.ts"
+        },
+        {
+          "path": "services/integration/src/routes/prescriptions.test.ts",
+          "source_blob": "7a940854f213553eeba5dd92879e0192dcc46a66",
+          "base_blob": "38f6fdabcd0233d899781a52a8a78c7fc22f6cda",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/routes/prescriptions.test.ts"
+        },
+        {
+          "path": "services/integration/src/routes/prescriptions.ts",
+          "source_blob": "746b36f5f8763c648c9d5bd509fbce0b620ee4f4",
+          "base_blob": "9b0b5b88ad3db7178a3d8b0eb58d1aff2392a929",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/routes/prescriptions.ts"
+        }
+      ],
+      "acceptance_metadata_status": "REFERENCE_REVIEW_SCOPE_NOT_RUNTIME_ACCEPTANCE"
+    },
+    {
+      "id": "0304",
+      "sha": "d0b5eddd7ddbde8f9e4f9413b2da6b55d328bf78",
+      "paths": [
+        {
+          "path": "apps/doctor-web/src/App.test.tsx",
+          "source_blob": "14fcfaa45563f09726f502908dfe0b104edfb9f5",
+          "base_blob": "600ed1c8dda2cb9a7977f75b5add4da8e40198d8",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "apps/doctor-web/src/App.test.tsx"
+        },
+        {
+          "path": "apps/doctor-web/src/AppPrescriptionPanel.tsx",
+          "source_blob": "d122d8e230bf42367e6c3a57022ff1509a66cf68",
+          "base_blob": "232af2adecdce032fc7dcf7c61462d40c32ff04c",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "apps/doctor-web/src/AppPrescriptionPanel.tsx"
+        },
+        {
+          "path": "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+          "source_blob": "36dbf678187f49cdf19b3744e80a1dd10fbcbb12",
+          "base_blob": "8ed1ca70fc41582b023fcf6107f8d00e262a01e0",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx"
+        },
+        {
+          "path": "apps/doctor-web/src/styles.css",
+          "source_blob": "f26255086a7f7f0e7fc5b000cb638ca820a8be49",
+          "base_blob": "f49e756731b83f02e19ee6c8b57ba0231238dae0",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "apps/doctor-web/src/styles.css"
+        },
+        {
+          "path": "apps/doctor-web/src/workspace/MedicalPrescriptionPad.test.tsx",
+          "source_blob": "6121ba5e7a0e32c07376ccf544862d48f29fd69b",
+          "base_blob": null,
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "apps/doctor-web/src/workspace/MedicalPrescriptionPad.test.tsx"
+        },
+        {
+          "path": "apps/doctor-web/src/workspace/MedicalPrescriptionPad.tsx",
+          "source_blob": "4ed22d48c4d7637a70bd52bc947fe237e352fe79",
+          "base_blob": null,
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "apps/doctor-web/src/workspace/MedicalPrescriptionPad.tsx"
+        },
+        {
+          "path": "apps/doctor-web/src/workspace/MedicationCandidatesPanel.test.tsx",
+          "source_blob": "581b8365ea45a47f814ee9716271cce9e837f6cb",
+          "base_blob": "a5f57333aeebfa7a95a05da9a72ab058876545fd",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "apps/doctor-web/src/workspace/MedicationCandidatesPanel.test.tsx"
+        },
+        {
+          "path": "apps/doctor-web/src/workspace/MedicationCandidatesPanel.tsx",
+          "source_blob": "180afb23da91af2c8fe6789f9ed902213a80c1fe",
+          "base_blob": "5764eec4516b263bf71cc820f3a3279073d39f19",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "apps/doctor-web/src/workspace/MedicationCandidatesPanel.tsx"
+        }
+      ],
+      "acceptance_metadata_status": "REFERENCE_REVIEW_SCOPE_NOT_RUNTIME_ACCEPTANCE"
+    },
+    {
+      "id": "0310",
+      "sha": "e17afca7f53da3e128cdbbac093159bfcd4c6af0",
+      "paths": [
+        {
+          "path": "apps/doctor-web/src/pages/DrugCatalogImportDialog.tsx",
+          "source_blob": "71f452c4509c25b476801d8f6a26276bbad3e04a",
+          "base_blob": "a2329a27c98a922964130dbe4880d9d6a2d08653",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "apps/doctor-web/src/pages/DrugCatalogImportDialog.tsx"
+        },
+        {
+          "path": "apps/doctor-web/src/pages/DrugCatalogPage.test.tsx",
+          "source_blob": "a72b41750bf2206c3a66fe5d135ab20256253aab",
+          "base_blob": "2a079a7c86ca11c62e10975bbf9ee464a0c5797e",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "apps/doctor-web/src/pages/DrugCatalogPage.test.tsx"
+        },
+        {
+          "path": "apps/doctor-web/src/pages/DrugCatalogPage.tsx",
+          "source_blob": "58df8b70dd4b6776f65b09e01e6b8a950c6ef6c7",
+          "base_blob": "d481c9f1cc1b5bb427aaec5092cfc7221c529ca7",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "apps/doctor-web/src/pages/DrugCatalogPage.tsx"
+        },
+        {
+          "path": "apps/doctor-web/src/pages/DrugIntakeWorkbench.tsx",
+          "source_blob": "a7a0c51caf07f305da698065f6b8a914f826aa9f",
+          "base_blob": "ea1a4d46bb86f8eba7eee1354e627fb3f52cdf43",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "apps/doctor-web/src/pages/DrugIntakeWorkbench.tsx"
+        },
+        {
+          "path": "apps/doctor-web/src/pages/DrugShelfLocationsWorkbench.tsx",
+          "source_blob": "d91677d5b1a7480ba78c3abf323158da045a6a18",
+          "base_blob": "93d4295f074c97e608d616a708dc5de38bbf6648",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "apps/doctor-web/src/pages/DrugShelfLocationsWorkbench.tsx"
+        },
+        {
+          "path": "apps/doctor-web/src/pages/DrugStockMovesWorkbench.tsx",
+          "source_blob": "80485dcc37de7d5de6dca2d75e7a4befa5b56663",
+          "base_blob": "f1388ec8b181fb41297e48ee2d7dc74129cb79d8",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "apps/doctor-web/src/pages/DrugStockMovesWorkbench.tsx"
+        },
+        {
+          "path": "apps/doctor-web/src/styles.css",
+          "source_blob": "148365c91e59e78e96a4bae31214008fd461452d",
+          "base_blob": "f49e756731b83f02e19ee6c8b57ba0231238dae0",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "apps/doctor-web/src/styles.css"
+        }
+      ],
+      "acceptance_metadata_status": "HASH_OR_PARENT_CONFLICT_PRESERVE_ORIGINAL_REQUIRE_RECONCILIATION"
+    },
+    {
+      "id": "0311",
+      "sha": "ad3271930e908a48065e5ede397ded3c825b3ba8",
+      "paths": [
+        {
+          "path": "apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
+          "source_blob": "0e5650cba4596b141075b755d19a2342c4aa57e4",
+          "base_blob": "eb25360ed5ae9ccb1a688fdb00c99e58adedce3a",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx"
+        },
+        {
+          "path": "apps/doctor-web/src/ClinicalScribeCapturePage.tsx",
+          "source_blob": "a1136532c80020bf90481f49f94c172a47938514",
+          "base_blob": "2e3d835f0430dde579e383501a2b15a69c201c2c",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "apps/doctor-web/src/ClinicalScribeCapturePage.tsx"
+        },
+        {
+          "path": "apps/doctor-web/src/RemoteClinicalScribeCard.test.tsx",
+          "source_blob": "90b979ad4b66706295e869c21b3db4e084807e66",
+          "base_blob": "d7e51611595f4681c1e8424a32a50028b55d9176",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "apps/doctor-web/src/RemoteClinicalScribeCard.test.tsx"
+        },
+        {
+          "path": "apps/doctor-web/src/RemoteClinicalScribeCard.tsx",
+          "source_blob": "723671468aea6ee47e79cbfa62deb33b887ece64",
+          "base_blob": "94337ab2ada218c9aa047eb3c08cb622eae04ba7",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "apps/doctor-web/src/RemoteClinicalScribeCard.tsx"
+        },
+        {
+          "path": "apps/doctor-web/src/api/clinic-api.test.ts",
+          "source_blob": "43243b63d9468ff7b2f07eb071c48013829f3932",
+          "base_blob": "65deef85b6b7bf83af31439e5754ac97535a7efe",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "apps/doctor-web/src/api/clinic-api.test.ts"
+        },
+        {
+          "path": "apps/doctor-web/src/api/clinic-api.ts",
+          "source_blob": "5444ada607069a0d97c74f70ad03a82d34eab4ec",
+          "base_blob": "b7970a91136abd950560f61353a5212f10bfc362",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "apps/doctor-web/src/api/clinic-api.ts"
+        },
+        {
+          "path": "apps/doctor-web/src/styles.css",
+          "source_blob": "737ce29111dfc0d3134d280aacf4c4fcf38a5fa1",
+          "base_blob": "f49e756731b83f02e19ee6c8b57ba0231238dae0",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "apps/doctor-web/src/styles.css"
+        },
+        {
+          "path": "services/integration/migrations/0074_clinical_scribe_device_active_encounter.sql",
+          "source_blob": "c70b7a434bae16d161c09d3e34a77764d1ac97fe",
+          "base_blob": null,
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/migrations/0074_clinical_scribe_device_active_encounter.sql"
+        },
+        {
+          "path": "services/integration/migrations/0075_clinical_scribe_binding_safety.sql",
+          "source_blob": "a441e0b77caaf94f0e73def7df69736b2633b1cc",
+          "base_blob": null,
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/migrations/0075_clinical_scribe_binding_safety.sql"
+        },
+        {
+          "path": "services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts",
+          "source_blob": "a215dcea271717fdb713f4587bf7867dd81d58a5",
+          "base_blob": "56b31c4ee760abec8483a52a034b30d93e3b776f",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts"
+        },
+        {
+          "path": "services/integration/src/application/clinical-scribe-binding-safety.test.ts",
+          "source_blob": "48555e7c8a6d648e3d24094086896607ad8b596b",
+          "base_blob": null,
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/application/clinical-scribe-binding-safety.test.ts"
+        },
+        {
+          "path": "services/integration/src/application/clinical-scribe-capture-coordinator.ts",
+          "source_blob": "f4d4e26137b7fcdff9159bc245f540b4cc008c06",
+          "base_blob": "339b41524ac27aa005f87b0b15749663c5dfbf68",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/application/clinical-scribe-capture-coordinator.ts"
+        },
+        {
+          "path": "services/integration/src/database/clinical-scribe-capture-repository.test.ts",
+          "source_blob": "6e74de124006b9b4fb76c21dd8c2fd7fe0aaff08",
+          "base_blob": "2961831600546b6f488745dbf2ee2d8e3e6e1d5c",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/database/clinical-scribe-capture-repository.test.ts"
+        },
+        {
+          "path": "services/integration/src/database/clinical-scribe-capture-repository.ts",
+          "source_blob": "82447dd7938f085497bf688d0f0bd8cda479eaf3",
+          "base_blob": "ede91ce48f874b8f8a2b58a63b5bf10e8e84ddba",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/database/clinical-scribe-capture-repository.ts"
+        },
+        {
+          "path": "services/integration/src/domain/clinical-scribe-capture.ts",
+          "source_blob": "e9daf2cfaf4ec913abf1b7f50c5d5f0ae14807c3",
+          "base_blob": "05d814da068abb5b371ccd5a5a1fc1cbcf948c35",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/domain/clinical-scribe-capture.ts"
+        },
+        {
+          "path": "services/integration/src/ports/clinical-scribe-capture-repository.ts",
+          "source_blob": "161d372f8bbbcd40302c014124722ec268497eca",
+          "base_blob": "e0c383b1914c59a35af84b447f06a3fd0e1f62e3",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/ports/clinical-scribe-capture-repository.ts"
+        },
+        {
+          "path": "services/integration/src/routes/clinical-scribe-capture.test.ts",
+          "source_blob": "3150dad8cf3a1bce226052b75cc4c2a125bc693e",
+          "base_blob": "6c6b790df99cd9f432a71ab01d225a3a800c8a17",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/routes/clinical-scribe-capture.test.ts"
+        },
+        {
+          "path": "services/integration/src/routes/clinical-scribe.ts",
+          "source_blob": "ac917584db582c9fcf7965036ab6c08bc5132dee",
+          "base_blob": "da4a32c25f296ec50abbfae109d713af37b61e8f",
+          "inclusion_status": "REQUIRES_SCOPED_IMPORT_OR_MERGE",
+          "target_path": "services/integration/src/routes/clinical-scribe.ts"
+        }
+      ],
+      "acceptance_metadata_status": "HASH_OR_PARENT_CONFLICT_PRESERVE_ORIGINAL_REQUIRE_RECONCILIATION"
+    }
+  ],
+  "notes": [
+    "Do not bulk merge old branch; 0288 branch differs in 148 unrelated paths.",
+    "0064 expense migration immutable; choose additive unoccupied 0076 for previously un-applied knowledge evidence migration.",
+    "CSS and server/client API conflicts require explicit merge preserving newer drug-import/phone/prescription interfaces.",
+    "Current server synthetic default is known unresolved inclusion debt until real proposer wiring restored.",
+    "0311 published varchar casts need an authorized successor slice and dedicated regression, not silent old-artifact overwrite.",
+    "No knowledge data ingestion, physician cosign or actual DB migration authorized by this local assembly task."
+  ]
+}

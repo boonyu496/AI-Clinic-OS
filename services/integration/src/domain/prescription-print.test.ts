@@ -215,6 +215,27 @@ describe("formal prescription print gate", () => {
     expect(html).not.toContain("金额");
   });
 
+  it("renders standard and large font views with identical signed fields and total quantity", () => {
+    const document = assembleFormalPrescriptionPrintOrThrow(printInput());
+    const frozen = JSON.stringify(document);
+    const standard = renderFormalPrescriptionPrintHtml(document, {
+      mode: "standard",
+    });
+    const large = renderFormalPrescriptionPrintHtml(document, {
+      mode: "large_font",
+    });
+    for (const html of [standard, large]) {
+      expect(html).toContain("21 胶囊");
+      expect(html).toContain(document.medicationRequestIds[0]);
+      expect(html).toContain(document.fieldListVersion);
+      expect(html).toContain(document.prescriberDisplayName);
+    }
+    expect(standard).not.toContain("大字无障碍版");
+    expect(large).toContain("大字无障碍版");
+    expect(large).toContain("font-size: 18px");
+    expect(JSON.stringify(document)).toBe(frozen);
+  });
+
   it("escapes untrusted names in the print template", () => {
     const html = renderFormalPrescriptionPrintHtml(
       assembleFormalPrescriptionPrintOrThrow(

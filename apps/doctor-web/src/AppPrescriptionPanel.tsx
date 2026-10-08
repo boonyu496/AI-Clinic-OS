@@ -13,6 +13,7 @@ import {
   searchDrugs,
   signPrescription,
   printPrescription,
+  previewPrescriptionPrint,
   printDispenseLabel,
   getDispenseLeaflets,
   getDrugErpItemMapping,
@@ -46,6 +47,7 @@ import {
   type PrescriptionHistorySource,
 } from "./workspace/prescription-reuse";
 import { useEncounterDraftWriteGate } from "./workspace/use-encounter-draft-write-gate";
+import { openPrescriptionPrintWindow } from "./workspace/prescription-print-window";
 import {
   beginDispenseVerificationWrite,
   clearDispenseVerificationWriteGate,
@@ -450,6 +452,13 @@ function PrescriptionWorkspace({
 }) {
   const isPrescribe = mode === "prescribe";
   const isDispense = mode === "dispense";
+  const printEpoch = useRef(0);
+  useEffect(() => {
+    printEpoch.current += 1;
+    return () => {
+      printEpoch.current += 1;
+    };
+  }, [encounterId]);
   const [copy, setCopy] = useState<PrescriptionUiCopy>(fallbackCopy);
   const [draft, setDraft] = useState<PrescriptionDraft | null>(null);
   const [verification, setVerification] = useState<DispenseVerification | null>(
@@ -1925,29 +1934,18 @@ function PrescriptionWorkspace({
               disabled={!signed || working}
               onClick={() =>
                 void run(async () => {
-                  const printed = await printPrescription(
-                    encounterId,
-                    requestKey("rx-print"),
-                    { mode: "standard" },
+                  const epoch = ++printEpoch.current;
+                  await openPrescriptionPrintWindow(
+                    () =>
+                      printPrescription(encounterId, requestKey("rx-print"), {
+                        mode: "standard",
+                      }),
+                    { isCurrent: () => epoch === printEpoch.current },
                   );
-                  const popup = window.open(
-                    "",
-                    "_blank",
-                    "noopener,noreferrer",
-                  );
-                  if (!popup) {
-                    throw new ClinicApiError(
-                      "PRESCRIPTION_PRINT_WINDOW_BLOCKED",
-                      "无法打开打印窗口。",
-                    );
-                  }
-                  popup.document.write(printed.html);
-                  popup.document.close();
-                  popup.focus();
-                  popup.print();
                 })
               }
               variant={signed && !onContinueToBilling ? "primary" : "secondary"}
+              title="电脑打印 / 保存 PDF"
             >
               {ui.printAction}
             </Button>
@@ -1955,32 +1953,41 @@ function PrescriptionWorkspace({
               disabled={!signed || working}
               onClick={() =>
                 void run(async () => {
-                  const printed = await printPrescription(
-                    encounterId,
-                    requestKey("rx-print-large"),
-                    { mode: "large_font" },
+                  const epoch = ++printEpoch.current;
+                  await openPrescriptionPrintWindow(
+                    () =>
+                      printPrescription(
+                        encounterId,
+                        requestKey("rx-print-large"),
+                        { mode: "large_font" },
+                      ),
+                    { isCurrent: () => epoch === printEpoch.current },
                   );
-                  const popup = window.open(
-                    "",
-                    "_blank",
-                    "noopener,noreferrer",
-                  );
-                  if (!popup) {
-                    throw new ClinicApiError(
-                      "PRESCRIPTION_PRINT_WINDOW_BLOCKED",
-                      "无法打开打印窗口。",
-                    );
-                  }
-                  popup.document.write(printed.html);
-                  popup.document.close();
-                  popup.focus();
-                  popup.print();
                 })
               }
               variant="secondary"
               aria-label="大字版打印"
+              title="电脑打印 / 保存 PDF"
             >
               {ui.printLargeFontAction || "大字版打印"}
+            </Button>
+            <Button
+              disabled={!signed || working}
+              onClick={() =>
+                void run(async () => {
+                  const epoch = ++printEpoch.current;
+                  await openPrescriptionPrintWindow(
+                    () => previewPrescriptionPrint(encounterId),
+                    {
+                      previewOnly: true,
+                      isCurrent: () => epoch === printEpoch.current,
+                    },
+                  );
+                })
+              }
+              variant="quiet"
+            >
+              {ui.previewAction || "预览正式处方"}
             </Button>
             {signed && onContinueToBilling ? (
               <Button onClick={onContinueToBilling} variant="primary">

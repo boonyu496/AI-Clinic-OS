@@ -38,7 +38,10 @@ import type { ScribeNoteDraftGenerator } from "../ports/scribe-note-draft-genera
 import type { ClinicalScribeProviderRuntime } from "../application/clinical-scribe-provider-runtime.js";
 import { ClinicalScribeCaptureCoordinator } from "../application/clinical-scribe-capture-coordinator.js";
 import type { ClinicalScribeCaptureRepository } from "../ports/clinical-scribe-capture-repository.js";
-import { CAPTURE_MAX_ACTIVE_MS } from "../domain/clinical-scribe-capture.js";
+import {
+  CAPTURE_MAX_ACTIVE_MS,
+  isSafeCapturePatientLabel,
+} from "../domain/clinical-scribe-capture.js";
 
 const encounterParamsSchema = z.object({ encounterId: patientIdSchema });
 const sessionParamsSchema = z.object({
@@ -59,6 +62,8 @@ const captureHeartbeatBodySchema = z
   .object({
     acknowledgement: z
       .object({
+        sessionId: recordingSessionIdSchema.optional(),
+        encounterId: patientIdSchema.optional(),
         commandVersion: z.number().int().positive(),
         state: z.enum([
           "RECORDING",
@@ -428,6 +433,70 @@ export function registerClinicalScribeRoutes(
     return { data: { device: device ?? null }, correlationId: request.id };
   });
 
+  const captureActiveEncounterBodySchema = z
+    .object({
+      deviceId: z.string().uuid(),
+      expectedBindingVersion: z.number().int().nonnegative(),
+      encounterId: patientIdSchema.optional(),
+      patientLabel: z
+        .string()
+        .max(128)
+        .refine(isSafeCapturePatientLabel)
+        .optional(),
+    })
+    .strict()
+    .refine((body) => Boolean(body.encounterId) === Boolean(body.patientLabel));
+
+  app.post(
+    "/v1/clinical-scribe/capture-devices/active-encounter",
+    async (request) => {
+      const body = captureActiveEncounterBodySchema.parse(request.body ?? {});
+      const authorized = await authorizedRequest(
+        request,
+        options,
+        authorizationActionIds.CLINICAL_SCRIBE_CONTROL,
+      );
+      const coordinator = captureCoordinatorFrom(options);
+      if (body.encounterId) {
+        const encounter = await requireConfigured(
+          options.clinicalGateway,
+          "CLINICAL_GATEWAY_UNCONFIGURED",
+          "临床网关未配置。",
+        ).getEncounter(authorized.context, body.encounterId);
+        if (!encounter || encounter.id !== body.encounterId) {
+          throw new AppError(
+            404,
+            "ENCOUNTER_NOT_FOUND",
+            "未找到当前诊所的就诊。",
+            false,
+          );
+        }
+        if (encounter.status !== "in-progress") {
+          throw new AppError(
+            409,
+            "ENCOUNTER_NOT_IN_PROGRESS",
+            "就诊已结束，不能绑定采音。",
+            false,
+          );
+        }
+      }
+      const device = await coordinator.setActiveEncounter({
+        deviceId: body.deviceId,
+        expectedBindingVersion: body.expectedBindingVersion,
+        context: authorized.context,
+        actor: authorized.actor,
+        correlationId: request.id,
+        ...(body.encounterId !== undefined
+          ? { encounterId: body.encounterId }
+          : {}),
+        ...(body.patientLabel !== undefined
+          ? { patientLabel: body.patientLabel }
+          : {}),
+      });
+      return { data: { device: device ?? null }, correlationId: request.id };
+    },
+  );
+
   app.post(
     "/v1/clinical-scribe/capture-devices/:deviceId/heartbeat",
     async (request) => {
@@ -703,6 +772,17 @@ export function registerClinicalScribeRoutes(
             sessionId: params.sessionId,
           })
         : undefined;
+      if (
+        currentCapture?.failureCode === "CAPTURE_ENCOUNTER_CHANGED" &&
+        body.action !== "WITHDRAW_CONSENT"
+      ) {
+        throw new AppError(
+          409,
+          "CAPTURE_ENCOUNTER_CHANGED",
+          "就诊已切换，旧采音会话不能继续。",
+          false,
+        );
+      }
       const interruptedResume =
         body.action === "RESUME" && currentCapture?.state === "INTERRUPTED";
       const result = interruptedResume

@@ -76,6 +76,20 @@ export class ClinicalScribeCaptureCoordinator {
     });
   }
 
+  setActiveEncounter(
+    input: Identity & {
+      deviceId: string;
+      expectedBindingVersion: number;
+      encounterId?: string;
+      patientLabel?: string;
+    },
+  ) {
+    return this.dependencies.repository.setActiveEncounter({
+      ...input,
+      occurredAt: this.now().toISOString(),
+    });
+  }
+
   bindRun(
     input: Identity & {
       encounterId: string;
@@ -148,6 +162,8 @@ export class ClinicalScribeCaptureCoordinator {
     input: Identity & {
       deviceId: string;
       acknowledgement?: {
+        sessionId?: string | undefined;
+        encounterId?: string | undefined;
         commandVersion: number;
         state: CaptureRunState;
         activeRecordingMs: number;
@@ -191,6 +207,15 @@ export class ClinicalScribeCaptureCoordinator {
     },
   ) {
     const identity = { ...input, occurredAt: this.now().toISOString() };
+    const existing = await this.dependencies.repository.readRun(identity);
+    if (existing?.failureCode === "CAPTURE_ENCOUNTER_CHANGED") {
+      throw new AppError(
+        409,
+        "CAPTURE_ENCOUNTER_CHANGED",
+        "就诊已切换，旧采音会话不能继续。",
+        false,
+      );
+    }
     let processingState: CaptureRunState = "UPLOADING";
     try {
       const run = await this.dependencies.repository.readRun(identity);

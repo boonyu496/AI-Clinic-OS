@@ -6,6 +6,8 @@ import {
   getClinicalScribeSessionState,
   getCurrentClinicalScribeCaptureDevice,
   finalizeClinicalScribeCapture,
+  maskPatientLabel,
+  setActiveClinicalScribeEncounter,
   startClinicalScribeSession,
   transitionClinicalScribeSession,
   type CaptureDeviceView,
@@ -85,6 +87,7 @@ export function RemoteClinicalScribeCard({
   const [adopted, setAdopted] = useState(false);
   const [showQrModal, setShowQrModal] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const bindingIntentRef = useRef<string>("");
   const actionKeys = useRef(new Map<string, string>());
 
   const captureUrl = useMemo(() => {
@@ -100,6 +103,7 @@ export function RemoteClinicalScribeCard({
 
   useEffect(() => {
     let cancelled = false;
+    bindingIntentRef.current = "";
     setCapability(undefined);
     setDevice(null);
     setSession(null);
@@ -131,6 +135,8 @@ export function RemoteClinicalScribeCard({
   useEffect(() => {
     let cancelled = false;
     let inFlight = false;
+    let boundKey = "";
+    let bindInFlight = false;
     const poll = async () => {
       if (inFlight) return;
       inFlight = true;
@@ -152,25 +158,82 @@ export function RemoteClinicalScribeCard({
             ),
           );
         }
+
+        const live =
+          nextDevice &&
+          (nextDevice.state === "READY" || nextDevice.state === "BUSY") &&
+          Date.now() - Date.parse(nextDevice.lastHeartbeatAt) < 10_000
+            ? nextDevice
+            : null;
+        if (cancelled) return;
+        if (
+          live &&
+          bindingIntentRef.current &&
+          live.activeEncounterId &&
+          live.activeEncounterId !== encounterId
+        ) {
+          setError("手机已对接其他就诊，请核对后重新打开当前就诊。");
+        }
+        const maskedLabel = patientCheckLabel
+          ? maskPatientLabel(patientCheckLabel)
+          : "";
+        const liveKey = live ? `${live.id}:${encounterId}:${maskedLabel}` : "";
+        if (
+          live &&
+          live.activeEncounterId === encounterId &&
+          live.activePatientLabel === maskedLabel
+        ) {
+          boundKey = liveKey;
+        }
+        if (
+          live &&
+          boundKey !== liveKey &&
+          !bindInFlight &&
+          bindingIntentRef.current !== liveKey
+        ) {
+          if (cancelled) return;
+          bindInFlight = true;
+          try {
+            bindingIntentRef.current = liveKey;
+            const bound = await setActiveClinicalScribeEncounter({
+              deviceId: live.id,
+              expectedBindingVersion: live.bindingVersion ?? 0,
+              encounterId,
+              patientLabel: maskedLabel,
+            });
+            if (cancelled) return;
+            if (bound) {
+              boundKey = `${bound.id}:${encounterId}:${maskedLabel}`;
+              setDevice(bound);
+            }
+          } catch (requestError) {
+            if (!cancelled) setError(errorText(requestError));
+          } finally {
+            bindInFlight = false;
+          }
+        }
       } catch (requestError) {
         if (!cancelled) setError(errorText(requestError));
       } finally {
         inFlight = false;
       }
     };
+    void poll();
     const timer = window.setInterval(() => void poll(), 1_000);
     return () => {
       cancelled = true;
       window.clearInterval(timer);
     };
-  }, [draft, encounterId, session]);
+  }, [draft, encounterId, patientCheckLabel, session]);
 
   async function start() {
     if (
       capability?.state !== "READY" ||
       !capability.material ||
       !device ||
-      device.state !== "READY"
+      device.state !== "READY" ||
+      ((device.bindingVersion ?? 0) > 0 &&
+        device.activeEncounterId !== encounterId)
     )
       return;
     setBusy(true);
@@ -260,6 +323,8 @@ export function RemoteClinicalScribeCard({
   const canStart =
     capability?.state === "READY" &&
     device?.state === "READY" &&
+    (!(device.bindingVersion ?? 0) ||
+      device.activeEncounterId === encounterId) &&
     patientChecked &&
     consentConfirmed &&
     !busy &&
@@ -267,7 +332,9 @@ export function RemoteClinicalScribeCard({
   const state = capture?.state;
   const isRecording = state === "RECORDING";
   const canPause = isRecording;
-  const canResume = state === "PAUSED" || state === "INTERRUPTED";
+  const canResume =
+    capture?.failureCode !== "CAPTURE_ENCOUNTER_CHANGED" &&
+    (state === "PAUSED" || state === "INTERRUPTED");
   const canStop =
     session &&
     ["RECORDING", "PAUSED"].includes(session.status) &&

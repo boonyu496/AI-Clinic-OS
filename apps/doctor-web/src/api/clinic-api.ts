@@ -147,6 +147,7 @@ export interface CaptureDeviceView {
   lastHeartbeatAt: string;
   activeEncounterId?: string;
   activePatientLabel?: string;
+  bindingVersion?: number;
 }
 
 export interface CaptureCommandView {
@@ -180,6 +181,7 @@ export interface CaptureRunView {
   failureCode?:
     | "CAPTURE_DEVICE_OFFLINE"
     | "CAPTURE_COMMAND_TIMEOUT"
+    | "CAPTURE_ENCOUNTER_CHANGED"
     | "CAPTURE_AUDIO_INCOMPLETE"
     | "CAPTURE_LIMIT_REACHED"
     | "ASR_REJECTED"
@@ -2341,6 +2343,46 @@ export async function getCurrentClinicalScribeCaptureDevice(): Promise<CaptureDe
   return response.data.device;
 }
 
+/**
+ * 脱敏处理患者姓名（保护隐私红线）
+ * - 长度 <= 1: "王" -> "王*"
+ * - 长度 == 2: "张三" -> "张*"
+ * - 长度 >= 3: "李小明" -> "李*明"，"欧阳修远" -> "欧**远"
+ * - 只接受单字边界与连续星号形式；伪脱敏文本重新遮蔽
+ */
+export function maskPatientName(name: string): string {
+  const chars = Array.from(name.trim().replace(/\s+/gu, ""));
+  if (!chars.length) return "";
+  const compact = chars.join("");
+  if (/^[\p{L}\p{N}]\*{1,64}[\p{L}\p{N}]?$/u.test(compact)) return compact;
+  if (chars.length <= 2) return `${chars[0]}*`;
+  return `${chars[0]}${"*".repeat(Math.min(64, chars.length - 2))}${chars[chars.length - 1]}`;
+}
+
+export function maskPatientLabel(label: string): string {
+  const [name, ...metadata] = label.trim().split(/\s*·\s*/u);
+  if (!name) return "";
+  const suffix = metadata.join(" · ");
+  const safeSuffix = /^(?:(?:男|女|未知)(?: \d{1,3}岁)?|门诊)$/u.test(suffix);
+  return maskPatientName(name) + (safeSuffix ? ` · ${suffix}` : "");
+}
+
+export async function setActiveClinicalScribeEncounter(input: {
+  deviceId: string;
+  expectedBindingVersion: number;
+  encounterId?: string;
+  patientLabel?: string;
+}): Promise<CaptureDeviceView | null> {
+  const response = await apiRequest<{
+    data: { device: CaptureDeviceView | null };
+  }>("/v1/clinical-scribe/capture-devices/active-encounter", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
+  return response.data.device;
+}
+
 export async function getCurrentClinicalScribeCaptureRun(): Promise<CaptureRunView | null> {
   const response = await apiRequest<{
     data: { capture: CaptureRunView | null };
@@ -2376,6 +2418,8 @@ export async function getClinicalScribeCaptureRun(
 export async function heartbeatClinicalScribeCaptureDevice(input: {
   deviceId: string;
   acknowledgement?: {
+    sessionId?: string;
+    encounterId?: string;
     commandVersion: number;
     state:
       | "RECORDING"
@@ -3741,6 +3785,21 @@ export async function declinePrescription(
 
 export interface PrescriptionPrintOptions {
   mode?: "standard" | "large_font";
+}
+
+export async function previewPrescriptionPrint(
+  encounterId: string,
+  options?: PrescriptionPrintOptions,
+): Promise<{ html: string; document: { documentTitle: string } }> {
+  const query = options?.mode
+    ? `?mode=${encodeURIComponent(options.mode)}`
+    : "";
+  const response = await apiRequest<{
+    data: { html: string; document: { documentTitle: string } };
+  }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/prescription-print${query}`,
+  );
+  return response.data;
 }
 
 export async function printPrescription(

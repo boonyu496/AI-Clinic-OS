@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0314",
   "title": "REL-01 DLV-00 W00 R2精确候选固化与隔离可复现返修",
   "construction_phase": "GOVERNANCE",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -75,8 +75,8 @@
   "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0314-r2-owner-request.md",
-    "integrity_sha256": "787c5ab1c0c93e97f551f12c97886425ff6395c1404929f923f77ac2d5316500"
+    "uri": "repo://.agents/work-items/approvals/ACI-0314-owner-final-acceptance.json",
+    "integrity_sha256": "04ab3528171d26ea48d230417ab25dae5f95422344000d973e2b8a7eb6beaa1d"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0314-r2.json",
@@ -86,9 +86,9 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0314-r2.json",
     "integrity_sha256": "c335111e57898f8ed13eef273f8304d84a7a7e9becf36866e7dd80d9a36e5139"
   },
-  "integrity_sha256": "c7f1597ea6b38cc80f50dd11967f5f2329ef9f476f76992c26db175fdfb367fb",
+  "integrity_sha256": "a0beecc964fb46609dd0568ffc4f9037fd68a76c118d30aeaa565324a2cd88dc",
   "validation_report_ref": {
-    "uri": "repo://.agents/work-items/validation-reports/ACI-0314-VR-031401.json",
-    "integrity_sha256": "a99ce7ce63d382ee07aaffa04921ec82bcfffcc56e4b13d16711cc8425e7a452"
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0314-VR-031402.json",
+    "integrity_sha256": "c7a608a80ebe5dfa970a81e60a8e5ef26fddbb375012cbaea7795782cdad052b"
   }
 }

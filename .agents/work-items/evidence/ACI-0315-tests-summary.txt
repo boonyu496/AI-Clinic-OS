@@ -1,0 +1,4 @@
+Candidate integration selftests: backend 222 PASS files / 1785 PASS tests / 40 existing environment SKIP (16 files); frontend 61 PASS files / 338 PASS tests; prescription-safety 2 PASS files / 50 PASS tests. No test skipped/deleted/weakened by this change.
+Backend/frontend typecheck and build: PASS. Existing Vite native-config and chunk size warnings retained.
+New composition inclusion: 5 PASS; print window: 5 PASS; full clinical fixed suite included in backend run.
+Browser plugin/skill absent; Playwright CLI synthetic printer-free previews at localhost:5218, desktop 1366x900 and 390x844. Standard/large font visible, quantity/unit retained, opener=null; errors=0 after explicit synthetic favicon; no native printing invoked.

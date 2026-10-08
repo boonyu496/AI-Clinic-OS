@@ -25,6 +25,14 @@ export interface ReadCaptureDeviceInput extends CaptureIdentity {
   occurredAt: string;
 }
 
+export interface SetActiveEncounterInput extends CaptureIdentity {
+  deviceId: string;
+  expectedBindingVersion: number;
+  encounterId?: string | undefined;
+  patientLabel?: string;
+  occurredAt: string;
+}
+
 export interface BindCaptureRunInput extends CaptureIdentity {
   encounterId: string;
   sessionId: string;
@@ -47,6 +55,8 @@ export interface CaptureHeartbeatInput extends CaptureIdentity {
   deviceId: string;
   occurredAt: string;
   acknowledgement?: {
+    sessionId?: string | undefined;
+    encounterId?: string | undefined;
     commandVersion: number;
     state: CaptureRunState;
     activeRecordingMs: number;
@@ -97,6 +107,9 @@ export interface ClinicalScribeCaptureRepository {
   armDevice(input: ArmCaptureDeviceInput): Promise<CaptureDeviceView>;
   readDevice(
     input: ReadCaptureDeviceInput,
+  ): Promise<CaptureDeviceView | undefined>;
+  setActiveEncounter(
+    input: SetActiveEncounterInput,
   ): Promise<CaptureDeviceView | undefined>;
   bindRun(input: BindCaptureRunInput): Promise<CaptureRunView>;
   readRun(input: ReadCaptureRunInput): Promise<CaptureRunView | undefined>;

@@ -946,6 +946,47 @@ describe("prescription draft and sign API", () => {
     ]);
   });
 
+  it("honors large font and preview without removing quantity or creating clinical records", async () => {
+    const records: ClinicalRecordAuditInput[] = [];
+    const gateway = printGateway();
+    const app = await appWith({
+      clinicalGateway: gateway,
+      prescriptionDraftRepository: signedRepo(),
+      clinicProfileReadPort: printClinic(),
+      clinicalRecordAuditRepository: auditRepo(records),
+    });
+    const large = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/prescription-print",
+      headers,
+      payload: { mode: "large_font" },
+    });
+    expect(large.statusCode).toBe(200);
+    expect(large.json().data.mode).toBe("large_font");
+    expect(large.json().data.html).toContain("font-size: 18px");
+    expect(large.json().data.html).toContain("总量");
+    expect(records[0]?.protectedSnapshotHash).toMatch(/^[a-f0-9]{64}$/);
+    expect(records[0]?.protectedSnapshotHash).toBe(
+      records[1]?.protectedSnapshotHash,
+    );
+    const preview = await app.inject({
+      method: "GET",
+      url: "/v1/encounters/encounter-7/prescription-print?mode=large_font",
+      headers,
+    });
+    expect(preview.statusCode).toBe(200);
+    expect(preview.json().data.html).toBe(large.json().data.html);
+    expect(records.at(-1)?.action).toBe("PRESCRIPTION_PRINT_PREVIEW");
+    expect(gateway.syncFormalMedicationRequest).not.toHaveBeenCalled();
+    const invalid = await app.inject({
+      method: "POST",
+      url: "/v1/encounters/encounter-7/prescription-print",
+      headers,
+      payload: { mode: "unknown" },
+    });
+    expect(invalid.statusCode).toBe(400);
+  });
+
   it("refuses to print an unsigned or AI draft as a formal prescription", async () => {
     const unsigned = await appWith({
       clinicalGateway: printGateway(),

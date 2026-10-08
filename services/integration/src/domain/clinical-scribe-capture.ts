@@ -31,12 +31,17 @@ export type CaptureFailureCode =
   | "CAPTURE_COMMAND_TIMEOUT"
   | "CAPTURE_AUDIO_INCOMPLETE"
   | "CAPTURE_LIMIT_REACHED"
-  | "CAPTURE_AUDIO_DELETED";
+  | "CAPTURE_AUDIO_DELETED"
+  | "CAPTURE_ENCOUNTER_CHANGED";
 
 export interface CaptureDeviceView {
   id: string;
   state: CaptureDeviceState;
   lastHeartbeatAt: string;
+  observedAt?: string;
+  activeEncounterId?: string;
+  activePatientLabel?: string;
+  bindingVersion?: number;
 }
 
 export interface CaptureCommandView {
@@ -76,6 +81,36 @@ export function captureDeviceState(
   return now.getTime() - Date.parse(lastHeartbeatAt) >= CAPTURE_OFFLINE_AFTER_MS
     ? "OFFLINE"
     : stored;
+}
+
+export function presentCaptureDevice(input: {
+  id: string;
+  storedState: Exclude<CaptureDeviceState, "OFFLINE">;
+  lastHeartbeatAt: string;
+  now: Date;
+  activeEncounterId?: string;
+  activePatientLabel?: string;
+  bindingVersion?: number;
+}): CaptureDeviceView {
+  const state = captureDeviceState(
+    input.storedState,
+    input.lastHeartbeatAt,
+    input.now,
+  );
+  const dockingLive = state === "READY" || state === "BUSY";
+  return {
+    id: input.id,
+    state,
+    lastHeartbeatAt: input.lastHeartbeatAt,
+    observedAt: input.now.toISOString(),
+    bindingVersion: input.bindingVersion ?? 0,
+    ...(dockingLive && input.activeEncounterId
+      ? { activeEncounterId: input.activeEncounterId }
+      : {}),
+    ...(dockingLive && input.activePatientLabel
+      ? { activePatientLabel: input.activePatientLabel }
+      : {}),
+  };
 }
 
 export function captureConnectionIsUnstable(
@@ -163,4 +198,11 @@ export function validateCompleteCapture(
     throw new Error("CAPTURE_LIMIT_REACHED");
   }
   return { durationMs, byteLength };
+}
+
+// Device labels are deliberately a small whitelist, never arbitrary narrative.
+export function isSafeCapturePatientLabel(label: string): boolean {
+  return /^[\p{L}\p{N}]\*{1,64}[\p{L}\p{N}]?(?: · (?:男|女|未知)(?: \d{1,3}岁)?| · 门诊)?$/u.test(
+    label,
+  );
 }

@@ -333,11 +333,8 @@ export function DrugCatalogImportDialog({
       role="dialog"
       tabIndex={-1}
     >
-      <section
-        className="dialog-card drug-import-dialog"
-        style={{ maxWidth: 840, width: "95%" }}
-      >
-        <header className="dialog-header">
+      <section className="dialog-card drug-catalog-import-dialog">
+        <header className="dialog-header drug-catalog-import-dialog__header">
           <div>
             <p className="eyebrow">多格式自适应批量建档</p>
             <h2 id="import-drug-dialog-title">表格或照片导入药品资料</h2>
@@ -347,604 +344,591 @@ export function DrugCatalogImportDialog({
           </Button>
         </header>
 
-        {error && (
-          <div
-            className="drug-catalog-error"
-            role="alert"
-            style={{ marginBottom: "1rem" }}
-          >
-            <strong>操作遇到问题</strong>
-            <span>{error}</span>
-          </div>
-        )}
-
-        {photoUrl && (
-          <details>
-            <summary>查看原清单照片</summary>
-            {sourcePhotos.length > 1 && (
-              <label>
-                清单页
-                <select
-                  aria-label="选择原清单页"
-                  value={sourcePhotos.indexOf(sourcePhoto!)}
-                  onChange={(event) =>
-                    setSourcePhoto(sourcePhotos[Number(event.target.value)])
-                  }
-                >
-                  {sourcePhotos.map((file, index) => (
-                    <option key={index} value={index}>
-                      第{index + 1}页：{file.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            )}
-            <a href={photoUrl} target="_blank" rel="noreferrer">
-              放大原图
-            </a>
-            <img
-              src={photoUrl}
-              alt="本次导入的原清单照片"
-              style={{ maxWidth: "100%", maxHeight: 400, objectFit: "contain" }}
-            />
-          </details>
-        )}
-        {step === "INPUT" && (
-          <div>
+        <div className="drug-catalog-import-dialog__body">
+          {error && (
             <div
-              style={{ display: "flex", gap: "0.5rem", marginBottom: "1rem" }}
+              className="drug-catalog-error"
+              role="alert"
+              style={{ marginBottom: "1rem" }}
             >
-              <Button
-                variant={importType === "SPREADSHEET" ? "primary" : "secondary"}
-                onClick={() => {
-                  setImportType("SPREADSHEET");
-                  setContent("");
-                  setMatrix(null);
-                  setSheets([]);
-                  setCustomMapping({});
-                }}
-              >
-                表格文件 (.xlsx / .xls / .csv)
-              </Button>
-              <Button
-                variant={importType === "OCR_IMAGE" ? "primary" : "secondary"}
-                onClick={() => {
-                  setImportType("OCR_IMAGE");
-                  setContent("");
-                  setMatrix(null);
-                  setSheets([]);
-                  setCustomMapping({});
-                }}
-              >
-                拍照识别 / 粘贴文本
-              </Button>
+              <strong>操作遇到问题</strong>
+              <span>{error}</span>
             </div>
+          )}
 
-            <div style={{ marginBottom: "1rem" }}>
-              {importType === "SPREADSHEET" ? (
-                <div>
-                  <p
-                    style={{
-                      fontSize: "0.875rem",
-                      color: "var(--clinic-color-text-secondary, #64748b)",
-                    }}
+          {photoUrl && (
+            <details>
+              <summary>查看原清单照片</summary>
+              {sourcePhotos.length > 1 && (
+                <label>
+                  清单页
+                  <select
+                    aria-label="选择原清单页"
+                    value={sourcePhotos.indexOf(sourcePhoto!)}
+                    onChange={(event) =>
+                      setSourcePhoto(sourcePhotos[Number(event.target.value)])
+                    }
                   >
-                    支持 Excel (.xlsx, .xls) 或 CSV
-                    文件，系统自适应识别药品名称、规格、单位、货位等字段：
-                  </p>
-                  <div style={{ margin: "0.5rem 0" }}>
-                    <input
-                      type="file"
-                      accept=".xlsx,.xls,.csv,.txt"
-                      onChange={(e) => {
-                        const file = e.target.files?.[0];
-                        if (file) void handleFileRead(file);
+                    {sourcePhotos.map((file, index) => (
+                      <option key={index} value={index}>
+                        第{index + 1}页：{file.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              <a href={photoUrl} target="_blank" rel="noreferrer">
+                放大原图
+              </a>
+              <img
+                src={photoUrl}
+                alt="本次导入的原清单照片"
+                style={{
+                  maxWidth: "100%",
+                  maxHeight: 400,
+                  objectFit: "contain",
+                }}
+              />
+            </details>
+          )}
+          {step === "INPUT" && (
+            <div>
+              <div
+                style={{ display: "flex", gap: "0.5rem", marginBottom: "1rem" }}
+              >
+                <Button
+                  variant={
+                    importType === "SPREADSHEET" ? "primary" : "secondary"
+                  }
+                  onClick={() => {
+                    setImportType("SPREADSHEET");
+                    setContent("");
+                    setMatrix(null);
+                    setSheets([]);
+                    setCustomMapping({});
+                  }}
+                >
+                  表格文件 (.xlsx / .xls / .csv)
+                </Button>
+                <Button
+                  variant={importType === "OCR_IMAGE" ? "primary" : "secondary"}
+                  onClick={() => {
+                    setImportType("OCR_IMAGE");
+                    setContent("");
+                    setMatrix(null);
+                    setSheets([]);
+                    setCustomMapping({});
+                  }}
+                >
+                  拍照识别 / 粘贴文本
+                </Button>
+              </div>
+
+              <div style={{ marginBottom: "1rem" }}>
+                {importType === "SPREADSHEET" ? (
+                  <div>
+                    <p
+                      style={{
+                        fontSize: "0.875rem",
+                        color: "var(--clinic-color-text-secondary, #64748b)",
                       }}
-                    />
-                    {fileName && (
-                      <span
-                        style={{
-                          marginLeft: "0.75rem",
-                          fontSize: "0.8125rem",
-                          color: "#166534",
-                          fontWeight: 600,
+                    >
+                      支持 Excel (.xlsx, .xls) 或 CSV
+                      文件，系统自适应识别药品名称、规格、单位、货位等字段：
+                    </p>
+                    <div style={{ margin: "0.5rem 0" }}>
+                      <input
+                        type="file"
+                        accept=".xlsx,.xls,.csv,.txt"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (file) void handleFileRead(file);
                         }}
-                      >
-                        ✓ 已载入：{fileName}
-                      </span>
-                    )}
-                    {sheets.length > 1 && (
-                      <label style={{ display: "block", marginTop: "0.5rem" }}>
-                        选择含药品数据的工作表
-                        <select
-                          value={selectedSheetIndex}
-                          onChange={(event) => {
-                            const index = Number(event.target.value);
-                            setSelectedSheetIndex(index);
-                            setMatrix(sheets[index]!.matrix);
-                            setCustomMapping({});
+                      />
+                      {fileName && (
+                        <span
+                          style={{
+                            marginLeft: "0.75rem",
+                            fontSize: "0.8125rem",
+                            color: "#166534",
+                            fontWeight: 600,
                           }}
                         >
-                          {sheets.map((sheet, index) => (
-                            <option key={sheet.name} value={index}>
-                              {sheet.name}（{sheet.matrix.length} 行）
+                          ✓ 已载入：{fileName}
+                        </span>
+                      )}
+                      {sheets.length > 1 && (
+                        <label
+                          style={{ display: "block", marginTop: "0.5rem" }}
+                        >
+                          选择含药品数据的工作表
+                          <select
+                            value={selectedSheetIndex}
+                            onChange={(event) => {
+                              const index = Number(event.target.value);
+                              setSelectedSheetIndex(index);
+                              setMatrix(sheets[index]!.matrix);
+                              setCustomMapping({});
+                            }}
+                          >
+                            {sheets.map((sheet, index) => (
+                              <option key={sheet.name} value={index}>
+                                {sheet.name}（{sheet.matrix.length} 行）
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                      )}
+                    </div>
+                  </div>
+                ) : (
+                  <div style={{ marginBottom: "0.75rem" }}>
+                    <input
+                      aria-label="选择药品清单照片"
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,application/pdf"
+                      multiple
+                      disabled={recognizing}
+                      onChange={(event) => {
+                        const files = Array.from(event.target.files ?? []);
+                        if (files.length) void handleImageRead(files);
+                      }}
+                    />
+                    <p style={{ fontSize: "0.8125rem" }}>
+                      可一次选择多张照片或PDF（最多10页），本机识别，识别文字可在下方修改；模糊内容请对照原单核实。
+                    </p>
+                    {ocrProgress && <p role="status">{ocrProgress}</p>}
+                    {ocrConfidence !== undefined && ocrConfidence < 70 && (
+                      <p role="alert">照片文字较模糊，请逐行核对或重拍。</p>
+                    )}
+                  </div>
+                )}
+
+                <textarea
+                  rows={10}
+                  style={{
+                    width: "100%",
+                    fontFamily: "monospace",
+                    fontSize: "0.875rem",
+                    padding: "0.5rem",
+                    boxSizing: "border-box",
+                  }}
+                  value={content}
+                  onChange={(e) => setContent(e.target.value)}
+                  placeholder={
+                    importType === "SPREADSHEET"
+                      ? "药品名称,规格,剂型,包装单位,摆放货位\n阿莫西林胶囊,0.25g*24粒,胶囊剂,盒,A柜-1层\n布洛芬缓释胶囊,0.3g*20粒,胶囊剂,盒,B柜-2层"
+                      : "1. 阿莫西林胶囊 0.25g*24粒 胶囊剂 包装:盒 货位:A柜-1层\n2. 布洛芬缓释胶囊 0.3g*20粒 包装:盒 货位:B柜-2层"
+                  }
+                />
+              </div>
+            </div>
+          )}
+
+          {step === "PREVIEW" && (
+            <div>
+              {layout && (
+                <div
+                  style={{
+                    background: "#f0fdf4",
+                    border: "1px solid #bbf7d0",
+                    borderRadius: 6,
+                    padding: "0.75rem 1rem",
+                    marginBottom: "1rem",
+                    fontSize: "0.875rem",
+                    color: "#166534",
+                  }}
+                >
+                  <strong>表格列识别结果：</strong>
+                  <span>
+                    成功提取 <strong>{draftRows.length}</strong> 行药品数据。
+                    {layout.ignoredColumns.length > 0 && (
+                      <span>
+                        已自动识别并过滤{" "}
+                        <strong>{layout.ignoredColumns.length}</strong>{" "}
+                        列非目录数据。
+                      </span>
+                    )}
+                  </span>
+                </div>
+              )}
+              {layout && layout.headers.length > 0 && (
+                <details style={{ marginBottom: "0.75rem" }}>
+                  <summary>列识别不对？点此调整</summary>
+                  <p style={{ fontSize: "0.8125rem" }}>
+                    {layout.headerRowIndex < 0
+                      ? "未找到表头，首行已保留。请选择对应列。"
+                      : `识别第 ${layout.headerRowIndex + 1} 行为表头。`}
+                  </p>
+                  <div
+                    style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}
+                  >
+                    {(
+                      [
+                        ["drugName", "药品名称"],
+                        ["specification", "规格"],
+                        ["uom", "单位"],
+                        ["erpItemCode", "原商品编码"],
+                        ["shelfLocation", "货位"],
+                      ] as const
+                    ).map(([field, label]) => (
+                      <label key={field} style={{ fontSize: "0.8125rem" }}>
+                        {label}
+                        <select
+                          value={customMapping[field] ?? -1}
+                          onChange={(event) => {
+                            const updated = {
+                              ...customMapping,
+                              [field]: Number(event.target.value),
+                            };
+                            setCustomMapping(updated);
+                            void handleParse(updated);
+                          }}
+                        >
+                          <option value={-1}>未映射</option>
+                          {layout.headers.map((header, index) => (
+                            <option key={index} value={index}>
+                              {index + 1}. {header}
                             </option>
                           ))}
                         </select>
                       </label>
-                    )}
+                    ))}
                   </div>
-                </div>
-              ) : (
-                <div style={{ marginBottom: "0.75rem" }}>
-                  <input
-                    aria-label="选择药品清单照片"
-                    type="file"
-                    accept="image/jpeg,image/png,image/webp,application/pdf"
-                    multiple
-                    disabled={recognizing}
-                    onChange={(event) => {
-                      const files = Array.from(event.target.files ?? []);
-                      if (files.length) void handleImageRead(files);
-                    }}
-                  />
-                  <p style={{ fontSize: "0.8125rem" }}>
-                    可一次选择多张照片或PDF（最多10页），本机识别，识别文字可在下方修改；模糊内容请对照原单核实。
-                  </p>
-                  {ocrProgress && <p role="status">{ocrProgress}</p>}
-                  {ocrConfidence !== undefined && ocrConfidence < 70 && (
-                    <p role="alert">照片文字较模糊，请逐行核对或重拍。</p>
-                  )}
-                </div>
+                </details>
               )}
+              <p style={{ fontSize: "0.875rem", marginBottom: "0.75rem" }}>
+                共提取 <strong>{draftRows.length}</strong> 行；可选{" "}
+                <strong>{eligibleCount}</strong> 行，已选{" "}
+                <strong>{selectedIndices.size}</strong> 行。
+                {invalidCount > 0 && (
+                  <>另有 {invalidCount} 行需补齐字段，见表内红色原因。</>
+                )}
+                请逐行核对，未勾选行不会写入目录。
+              </p>
+              <p style={{ fontSize: "0.8125rem", marginBottom: "0.75rem" }}>
+                新药品不用填写内部编码，系统会生成。供应商清单的商品编号只供核对，
+                不代表诊所已有库存商品。货位是诊所内的柜架位置，可留空。
+              </p>
 
-              <textarea
-                rows={10}
+              <div className="drug-catalog-preview-table-wrap">
+                <table className="drug-preview-table">
+                  <thead>
+                    <tr>
+                      <th>
+                        <label
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: "0.25rem",
+                            cursor: "pointer",
+                            fontWeight: 600,
+                            userSelect: "none",
+                          }}
+                        >
+                          <input
+                            type="checkbox"
+                            aria-label="全选或反选所有有效药品"
+                            checked={
+                              draftRows.length > 0 &&
+                              draftRows.filter((r) => r.status !== "INVALID")
+                                .length > 0 &&
+                              draftRows.every(
+                                (r, idx) =>
+                                  r.status === "INVALID" ||
+                                  selectedIndices.has(idx),
+                              )
+                            }
+                            onChange={(e) => {
+                              if (e.target.checked) {
+                                const allValid = new Set<number>();
+                                draftRows.forEach((r, idx) => {
+                                  if (r.status !== "INVALID") allValid.add(idx);
+                                });
+                                setSelectedIndices(allValid);
+                              } else {
+                                setSelectedIndices(new Set());
+                              }
+                            }}
+                          />
+                          <span>全选可导入行</span>
+                        </label>
+                      </th>
+                      <th>行号</th>
+                      <th>药品名称</th>
+                      <th>规格</th>
+                      <th>生产厂家</th>
+                      <th>单位</th>
+                      <th>药品编码</th>
+                      <th>货位</th>
+                      <th>置信度</th>
+                      <th>状态</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {draftRows.map((row, idx) => (
+                      <tr
+                        key={idx}
+                        className={
+                          row.status === "INVALID"
+                            ? "drug-preview-row--invalid"
+                            : undefined
+                        }
+                      >
+                        <td style={{ padding: "0.5rem" }}>
+                          <input
+                            type="checkbox"
+                            checked={selectedIndices.has(idx)}
+                            disabled={row.status === "INVALID"}
+                            onChange={() => toggleRow(idx)}
+                          />
+                        </td>
+                        <td style={{ padding: "0.5rem" }}>#{row.rowNumber}</td>
+                        <td style={{ padding: "0.5rem" }}>
+                          <input
+                            aria-label={`第 ${row.rowNumber} 行 药品名称`}
+                            value={row.name}
+                            onChange={(event) =>
+                              updateName(idx, event.target.value)
+                            }
+                            style={{ width: "140px" }}
+                          />
+                          {row.genericName && (
+                            <div
+                              style={{ fontSize: "0.75rem", color: "#64748b" }}
+                            >
+                              {row.genericName}
+                            </div>
+                          )}
+                        </td>
+                        <td style={{ padding: "0.5rem" }}>
+                          <input
+                            aria-label={`第 ${row.rowNumber} 行 规格`}
+                            value={row.specification ?? ""}
+                            onChange={(event) =>
+                              updateSpecification(idx, event.target.value)
+                            }
+                            style={{ width: "105px" }}
+                          />
+                        </td>
+                        <td style={{ padding: "0.5rem" }}>
+                          <input
+                            aria-label={`第 ${row.rowNumber} 行 厂家`}
+                            value={row.manufacturer ?? ""}
+                            onChange={(event) => {
+                              setHumanConfirmed(false);
+                              setDraftRows((current) =>
+                                current.map((item, index) =>
+                                  index === idx
+                                    ? {
+                                        ...item,
+                                        manufacturer: event.target.value,
+                                      }
+                                    : item,
+                                ),
+                              );
+                            }}
+                            style={{ width: "125px" }}
+                          />
+                        </td>
+                        <td style={{ padding: "0.5rem" }}>
+                          <input
+                            aria-label={`第 ${row.rowNumber} 行 单位`}
+                            value={row.baseStockUnit}
+                            onChange={(event) =>
+                              updateBaseStockUnit(idx, event.target.value)
+                            }
+                            placeholder="请补单位"
+                            style={{ width: "70px" }}
+                          />
+                        </td>
+                        <td style={{ padding: "0.5rem" }}>
+                          <input
+                            aria-label={`第 ${row.rowNumber} 行 内部编号`}
+                            value={row.erpItemCode ?? ""}
+                            readOnly
+                            placeholder="创建时自动生成"
+                            style={{
+                              width: "115px",
+                              fontSize: "0.8125rem",
+                              padding: "3px 6px",
+                              borderRadius: "var(--clinic-radius-control, 8px)",
+                              border:
+                                "1px solid var(--clinic-color-border, #cbd5e1)",
+                            }}
+                          />
+                        </td>
+                        <td style={{ padding: "0.5rem" }}>
+                          <div
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: "0.25rem",
+                            }}
+                          >
+                            <input
+                              aria-label={`第 ${row.rowNumber} 行 货位`}
+                              value={row.shelfLocation ?? ""}
+                              onChange={(event) =>
+                                updateShelfLocation(idx, event.target.value)
+                              }
+                              placeholder="未登记"
+                              style={{
+                                width: "90px",
+                                fontSize: "0.8125rem",
+                                padding: "3px 6px",
+                                borderRadius:
+                                  "var(--clinic-radius-control, 8px)",
+                                border:
+                                  "1px solid var(--clinic-color-border, #cbd5e1)",
+                                color: row.shelfLocation
+                                  ? "#166534"
+                                  : "#64748b",
+                                fontWeight: row.shelfLocation ? 600 : "normal",
+                              }}
+                            />
+                            {row.autoMatchedLocation && (
+                              <span
+                                title="系统已自动读取仓库中该同品历史货位"
+                                style={{
+                                  fontSize: "0.6875rem",
+                                  background: "#dcfce7",
+                                  color: "#15803d",
+                                  padding: "1px 4px",
+                                  borderRadius:
+                                    "var(--clinic-radius-control, 4px)",
+                                  whiteSpace: "nowrap",
+                                }}
+                              >
+                                货位建议
+                              </span>
+                            )}
+                          </div>
+                        </td>
+                        <td style={{ padding: "0.5rem" }}>
+                          {(row.confidence * 100).toFixed(0)}%
+                        </td>
+                        <td className="drug-preview-td--status">
+                          <div className="drug-preview-status-block">
+                            <StatusBadge
+                              tone={
+                                row.status === "VALID"
+                                  ? "success"
+                                  : row.status === "WARNING"
+                                    ? "warning"
+                                    : "danger"
+                              }
+                            >
+                              {row.status === "VALID"
+                                ? "有效"
+                                : row.status === "WARNING"
+                                  ? "提示"
+                                  : "无效"}
+                            </StatusBadge>
+                            {row.errors.length > 0 && (
+                              <p className="drug-preview-errors">
+                                {row.errors.join("; ")}
+                              </p>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div
                 style={{
-                  width: "100%",
-                  fontFamily: "monospace",
-                  fontSize: "0.875rem",
-                  padding: "0.5rem",
-                  boxSizing: "border-box",
+                  padding: "0.75rem",
+                  background: "var(--clinic-color-surface-subtle, #f8fafc)",
+                  borderRadius: 6,
+                  border: "1px solid var(--clinic-color-border, #e2e8f0)",
+                  marginBottom: "1rem",
                 }}
-                value={content}
-                onChange={(e) => setContent(e.target.value)}
-                placeholder={
-                  importType === "SPREADSHEET"
-                    ? "药品名称,规格,剂型,包装单位,摆放货位\n阿莫西林胶囊,0.25g*24粒,胶囊剂,盒,A柜-1层\n布洛芬缓释胶囊,0.3g*20粒,胶囊剂,盒,B柜-2层"
-                    : "1. 阿莫西林胶囊 0.25g*24粒 胶囊剂 包装:盒 货位:A柜-1层\n2. 布洛芬缓释胶囊 0.3g*20粒 包装:盒 货位:B柜-2层"
-                }
-              />
+              >
+                <label
+                  style={{
+                    display: "flex",
+                    alignItems: "flex-start",
+                    gap: "0.5rem",
+                    cursor: "pointer",
+                  }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={humanConfirmed}
+                    onChange={(e) => setHumanConfirmed(e.target.checked)}
+                    style={{ marginTop: "0.25rem" }}
+                  />
+                  <span style={{ fontSize: "0.875rem", lineHeight: 1.4 }}>
+                    <strong>本人已核验上述所选药品主数据草稿</strong>
+                    ，确认无误并同意批量建立正式目录。
+                  </span>
+                </label>
+              </div>
             </div>
+          )}
 
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "flex-end",
-                gap: "0.75rem",
-              }}
+          {step === "SUCCESS" && (
+            <div style={{ textAlign: "center", padding: "2rem 1rem" }}>
+              <h3
+                style={{
+                  color: "var(--clinic-color-success, #16a34a)",
+                  marginBottom: "0.5rem",
+                }}
+              >
+                批量建档成功
+              </h3>
+              <p style={{ marginBottom: "1.5rem" }}>
+                成功创建 <strong>{resultCount}</strong> 个药品目录记录及对应 ERP
+                商品。临床用药映射须另行确认。
+              </p>
+              {existingCount > 0 && (
+                <p>另有 {existingCount} 行已建档，无需重复创建。</p>
+              )}
+              <Button variant="primary" onClick={onClose}>
+                完成并返回目录
+              </Button>
+            </div>
+          )}
+        </div>
+        {step === "INPUT" && (
+          <div className="drug-dialog-footer">
+            <Button onClick={onClose} variant="secondary">
+              取消
+            </Button>
+            <Button
+              variant="primary"
+              onClick={() => void handleParse()}
+              disabled={parsing || recognizing || (!matrix && !content.trim())}
             >
+              {parsing ? "正在提取解析…" : "预览并核对"}
+            </Button>
+          </div>
+        )}
+
+        {step === "PREVIEW" && (
+          <div className="drug-dialog-footer">
+            <Button onClick={() => setStep("INPUT")} variant="secondary">
+              返回修改输入
+            </Button>
+            <div style={{ display: "flex", gap: "0.75rem" }}>
               <Button onClick={onClose} variant="secondary">
                 取消
               </Button>
               <Button
                 variant="primary"
-                onClick={() => void handleParse()}
+                onClick={handleConfirm}
                 disabled={
-                  parsing || recognizing || (!matrix && !content.trim())
+                  confirming || selectedIndices.size === 0 || !humanConfirmed
                 }
               >
-                {parsing ? "正在提取解析…" : "预览并核对"}
+                {confirming
+                  ? "正在建档…"
+                  : `确认导入所选 (${selectedIndices.size}项)`}
               </Button>
             </div>
-          </div>
-        )}
-
-        {step === "PREVIEW" && (
-          <div>
-            {layout && (
-              <div
-                style={{
-                  background: "#f0fdf4",
-                  border: "1px solid #bbf7d0",
-                  borderRadius: 6,
-                  padding: "0.75rem 1rem",
-                  marginBottom: "1rem",
-                  fontSize: "0.875rem",
-                  color: "#166534",
-                }}
-              >
-                <strong>表格列识别结果：</strong>
-                <span>
-                  成功提取 <strong>{draftRows.length}</strong> 行药品数据。
-                  {layout.ignoredColumns.length > 0 && (
-                    <span>
-                      已自动识别并过滤{" "}
-                      <strong>{layout.ignoredColumns.length}</strong>{" "}
-                      列非目录数据。
-                    </span>
-                  )}
-                </span>
-              </div>
-            )}
-            {layout && layout.headers.length > 0 && (
-              <details style={{ marginBottom: "0.75rem" }}>
-                <summary>列识别不对？点此调整</summary>
-                <p style={{ fontSize: "0.8125rem" }}>
-                  {layout.headerRowIndex < 0
-                    ? "未找到表头，首行已保留。请选择对应列。"
-                    : `识别第 ${layout.headerRowIndex + 1} 行为表头。`}
-                </p>
-                <div
-                  style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}
-                >
-                  {(
-                    [
-                      ["drugName", "药品名称"],
-                      ["specification", "规格"],
-                      ["uom", "单位"],
-                      ["erpItemCode", "原商品编码"],
-                      ["shelfLocation", "货位"],
-                    ] as const
-                  ).map(([field, label]) => (
-                    <label key={field} style={{ fontSize: "0.8125rem" }}>
-                      {label}
-                      <select
-                        value={customMapping[field] ?? -1}
-                        onChange={(event) => {
-                          const updated = {
-                            ...customMapping,
-                            [field]: Number(event.target.value),
-                          };
-                          setCustomMapping(updated);
-                          void handleParse(updated);
-                        }}
-                      >
-                        <option value={-1}>未映射</option>
-                        {layout.headers.map((header, index) => (
-                          <option key={index} value={index}>
-                            {index + 1}. {header}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                  ))}
-                </div>
-              </details>
-            )}
-            <p style={{ fontSize: "0.875rem", marginBottom: "0.75rem" }}>
-              共提取 <strong>{draftRows.length}</strong> 行；可选{" "}
-              <strong>{eligibleCount}</strong> 行，已选{" "}
-              <strong>{selectedIndices.size}</strong> 行。
-              {invalidCount > 0 && (
-                <>另有 {invalidCount} 行需补齐字段，见表内红色原因。</>
-              )}
-              请逐行核对，未勾选行不会写入目录。
-            </p>
-            <p style={{ fontSize: "0.8125rem", marginBottom: "0.75rem" }}>
-              新药品不用填写内部编码，系统会生成。供应商清单的商品编号只供核对，
-              不代表诊所已有库存商品。货位是诊所内的柜架位置，可留空。
-            </p>
-
-            <div
-              style={{
-                maxHeight: 340,
-                overflowY: "auto",
-                border: "1px solid var(--clinic-color-border, #e2e8f0)",
-                borderRadius: 6,
-                marginBottom: "1rem",
-              }}
-            >
-              <table
-                style={{
-                  width: "100%",
-                  borderCollapse: "collapse",
-                  fontSize: "0.875rem",
-                }}
-              >
-                <thead>
-                  <tr
-                    style={{
-                      background: "var(--clinic-color-surface-subtle, #f8fafc)",
-                      borderBottom:
-                        "1px solid var(--clinic-color-border, #e2e8f0)",
-                      textAlign: "left",
-                    }}
-                  >
-                    <th style={{ padding: "0.5rem" }}>
-                      <label
-                        style={{
-                          display: "inline-flex",
-                          alignItems: "center",
-                          gap: "0.25rem",
-                          cursor: "pointer",
-                          fontWeight: 600,
-                          userSelect: "none",
-                        }}
-                      >
-                        <input
-                          type="checkbox"
-                          aria-label="全选或反选所有有效药品"
-                          checked={
-                            draftRows.length > 0 &&
-                            draftRows.filter((r) => r.status !== "INVALID")
-                              .length > 0 &&
-                            draftRows.every(
-                              (r, idx) =>
-                                r.status === "INVALID" ||
-                                selectedIndices.has(idx),
-                            )
-                          }
-                          onChange={(e) => {
-                            if (e.target.checked) {
-                              const allValid = new Set<number>();
-                              draftRows.forEach((r, idx) => {
-                                if (r.status !== "INVALID") allValid.add(idx);
-                              });
-                              setSelectedIndices(allValid);
-                            } else {
-                              setSelectedIndices(new Set());
-                            }
-                          }}
-                        />
-                        <span>全选可导入行</span>
-                      </label>
-                    </th>
-                    <th style={{ padding: "0.5rem" }}>行号</th>
-                    <th style={{ padding: "0.5rem" }}>药品名称</th>
-                    <th style={{ padding: "0.5rem" }}>规格</th>
-                    <th style={{ padding: "0.5rem" }}>生产厂家</th>
-                    <th style={{ padding: "0.5rem" }}>单位</th>
-                    <th style={{ padding: "0.5rem" }}>药品编码</th>
-                    <th style={{ padding: "0.5rem" }}>货位</th>
-                    <th style={{ padding: "0.5rem" }}>置信度</th>
-                    <th style={{ padding: "0.5rem" }}>状态</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {draftRows.map((row, idx) => (
-                    <tr
-                      key={idx}
-                      style={{
-                        borderBottom:
-                          "1px solid var(--clinic-color-border, #e2e8f0)",
-                        background:
-                          row.status === "INVALID" ? "#fff1f2" : undefined,
-                      }}
-                    >
-                      <td style={{ padding: "0.5rem" }}>
-                        <input
-                          type="checkbox"
-                          checked={selectedIndices.has(idx)}
-                          disabled={row.status === "INVALID"}
-                          onChange={() => toggleRow(idx)}
-                        />
-                      </td>
-                      <td style={{ padding: "0.5rem" }}>#{row.rowNumber}</td>
-                      <td style={{ padding: "0.5rem" }}>
-                        <input
-                          aria-label={`第 ${row.rowNumber} 行 药品名称`}
-                          value={row.name}
-                          onChange={(event) =>
-                            updateName(idx, event.target.value)
-                          }
-                          style={{ width: "140px" }}
-                        />
-                        {row.genericName && (
-                          <div
-                            style={{ fontSize: "0.75rem", color: "#64748b" }}
-                          >
-                            {row.genericName}
-                          </div>
-                        )}
-                      </td>
-                      <td style={{ padding: "0.5rem" }}>
-                        <input
-                          aria-label={`第 ${row.rowNumber} 行 规格`}
-                          value={row.specification ?? ""}
-                          onChange={(event) =>
-                            updateSpecification(idx, event.target.value)
-                          }
-                          style={{ width: "105px" }}
-                        />
-                      </td>
-                      <td style={{ padding: "0.5rem" }}>
-                        <input
-                          aria-label={`第 ${row.rowNumber} 行 厂家`}
-                          value={row.manufacturer ?? ""}
-                          onChange={(event) => {
-                            setHumanConfirmed(false);
-                            setDraftRows((current) =>
-                              current.map((item, index) =>
-                                index === idx
-                                  ? {
-                                      ...item,
-                                      manufacturer: event.target.value,
-                                    }
-                                  : item,
-                              ),
-                            );
-                          }}
-                          style={{ width: "125px" }}
-                        />
-                      </td>
-                      <td style={{ padding: "0.5rem" }}>
-                        <input
-                          aria-label={`第 ${row.rowNumber} 行 单位`}
-                          value={row.baseStockUnit}
-                          onChange={(event) =>
-                            updateBaseStockUnit(idx, event.target.value)
-                          }
-                          placeholder="请补单位"
-                          style={{ width: "70px" }}
-                        />
-                      </td>
-                      <td style={{ padding: "0.5rem" }}>
-                        <input
-                          aria-label={`第 ${row.rowNumber} 行 内部编号`}
-                          value={row.erpItemCode ?? ""}
-                          readOnly
-                          placeholder="创建时自动生成"
-                          style={{
-                            width: "115px",
-                            fontSize: "0.8125rem",
-                            padding: "3px 6px",
-                            borderRadius: 4,
-                            border:
-                              "1px solid var(--clinic-color-border, #cbd5e1)",
-                          }}
-                        />
-                      </td>
-                      <td style={{ padding: "0.5rem" }}>
-                        <div
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "0.25rem",
-                          }}
-                        >
-                          <input
-                            aria-label={`第 ${row.rowNumber} 行 货位`}
-                            value={row.shelfLocation ?? ""}
-                            onChange={(event) =>
-                              updateShelfLocation(idx, event.target.value)
-                            }
-                            placeholder="未登记"
-                            style={{
-                              width: "90px",
-                              fontSize: "0.8125rem",
-                              padding: "3px 6px",
-                              borderRadius: 4,
-                              border:
-                                "1px solid var(--clinic-color-border, #cbd5e1)",
-                              color: row.shelfLocation ? "#166534" : "#64748b",
-                              fontWeight: row.shelfLocation ? 600 : "normal",
-                            }}
-                          />
-                          {row.autoMatchedLocation && (
-                            <span
-                              title="系统已自动读取仓库中该同品历史货位"
-                              style={{
-                                fontSize: "0.6875rem",
-                                background: "#dcfce7",
-                                color: "#15803d",
-                                padding: "1px 4px",
-                                borderRadius: 3,
-                                whiteSpace: "nowrap",
-                              }}
-                            >
-                              货位建议
-                            </span>
-                          )}
-                        </div>
-                      </td>
-                      <td style={{ padding: "0.5rem" }}>
-                        {(row.confidence * 100).toFixed(0)}%
-                      </td>
-                      <td style={{ padding: "0.5rem" }}>
-                        <StatusBadge
-                          tone={
-                            row.status === "VALID"
-                              ? "success"
-                              : row.status === "WARNING"
-                                ? "warning"
-                                : "danger"
-                          }
-                        >
-                          {row.status === "VALID"
-                            ? "有效"
-                            : row.status === "WARNING"
-                              ? "提示"
-                              : "无效"}
-                        </StatusBadge>
-                        {row.errors.length > 0 && (
-                          <div
-                            style={{ fontSize: "0.75rem", color: "#dc2626" }}
-                          >
-                            {row.errors.join("; ")}
-                          </div>
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            <div
-              style={{
-                padding: "0.75rem",
-                background: "var(--clinic-color-surface-subtle, #f8fafc)",
-                borderRadius: 6,
-                border: "1px solid var(--clinic-color-border, #e2e8f0)",
-                marginBottom: "1rem",
-              }}
-            >
-              <label
-                style={{
-                  display: "flex",
-                  alignItems: "flex-start",
-                  gap: "0.5rem",
-                  cursor: "pointer",
-                }}
-              >
-                <input
-                  type="checkbox"
-                  checked={humanConfirmed}
-                  onChange={(e) => setHumanConfirmed(e.target.checked)}
-                  style={{ marginTop: "0.25rem" }}
-                />
-                <span style={{ fontSize: "0.875rem", lineHeight: 1.4 }}>
-                  <strong>本人已核验上述所选药品主数据草稿</strong>
-                  ，确认无误并同意批量建立正式目录。
-                </span>
-              </label>
-            </div>
-
-            <div style={{ display: "flex", justifyContent: "space-between" }}>
-              <Button onClick={() => setStep("INPUT")} variant="secondary">
-                返回修改输入
-              </Button>
-              <div style={{ display: "flex", gap: "0.75rem" }}>
-                <Button onClick={onClose} variant="secondary">
-                  取消
-                </Button>
-                <Button
-                  variant="primary"
-                  onClick={handleConfirm}
-                  disabled={
-                    confirming || selectedIndices.size === 0 || !humanConfirmed
-                  }
-                >
-                  {confirming
-                    ? "正在建档…"
-                    : `确认导入所选 (${selectedIndices.size}项)`}
-                </Button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {step === "SUCCESS" && (
-          <div style={{ textAlign: "center", padding: "2rem 1rem" }}>
-            <h3
-              style={{
-                color: "var(--clinic-color-success, #16a34a)",
-                marginBottom: "0.5rem",
-              }}
-            >
-              批量建档成功
-            </h3>
-            <p style={{ marginBottom: "1.5rem" }}>
-              成功创建 <strong>{resultCount}</strong> 个药品目录记录及对应 ERP
-              商品。临床用药映射须另行确认。
-            </p>
-            {existingCount > 0 && (
-              <p>另有 {existingCount} 行已建档，无需重复创建。</p>
-            )}
-            <Button variant="primary" onClick={onClose}>
-              完成并返回目录
-            </Button>
           </div>
         )}
       </section>

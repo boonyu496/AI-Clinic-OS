@@ -15,10 +15,13 @@ export {
 export const prescriptionPrintDocumentKind =
   "FORMAL_OUTPATIENT_PRESCRIPTION" as const;
 export const prescriptionPrintFieldListVersion = "d05-rx-print-v2" as const;
+export const prescriptionPrintModes = ["standard", "large_font"] as const;
+export type PrescriptionPrintMode = (typeof prescriptionPrintModes)[number];
 
 export const prescriptionPrintCopy = {
   documentTitle: "门诊正式处方",
   printAction: "打印正式处方",
+  printLargeFontAction: "大字版打印",
   previewAction: "预览正式处方",
   unsignedCannotPrint: "未签署处方不能打印成正式处方。",
   aiDraftCannotPrint: "AI 处方候选不能打印成正式处方。",
@@ -373,7 +376,9 @@ function escapeHtml(value: string): string {
 
 export function renderFormalPrescriptionPrintHtml(
   document: FormalPrescriptionPrintDocument,
+  options?: { mode?: PrescriptionPrintMode },
 ): string {
+  const large = options?.mode === "large_font";
   const lines = document.lines
     .map(
       (line) => `<tr>
@@ -398,19 +403,21 @@ export function renderFormalPrescriptionPrintHtml(
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<title>${escapeHtml(document.documentTitle)}</title>
+<title>${escapeHtml(document.documentTitle)}${large ? " - 大字无障碍版" : ""}</title>
 <style>
-body { font-family: "Source Han Sans SC", "Noto Sans SC", sans-serif; color: #111; margin: 24px; }
-h1 { font-size: 22px; }
-table { width: 100%; border-collapse: collapse; margin: 16px 0; }
-th, td { border: 1px solid #333; padding: 8px; text-align: left; }
+body { font-family: "Source Han Sans SC", "Noto Sans SC", sans-serif; color: #111; margin: 24px; font-size: ${large ? "18px" : "14px"}; line-height: 1.6; overflow-wrap: anywhere; }
+h1 { font-size: ${large ? "26px" : "22px"}; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: ${large ? "16px" : "14px"}; }
+th, td { border: 1px solid #333; padding: ${large ? "10px" : "8px"}; text-align: left; overflow-wrap: anywhere; }
 .banner { border: 2px solid #333; padding: 8px; font-weight: 600; }
-.meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media screen and (max-width: 480px) { .meta { grid-template-columns: 1fr; } }
 @media print { body { margin: 12mm; } .no-print { display: none; } }
 </style>
 </head>
 <body>
 <h1>${escapeHtml(document.documentTitle)}</h1>
+${large ? "<p>大字无障碍版</p>" : ""}
 <p>${escapeHtml(document.clinicDisplayName)}</p>
 ${optionalClinic}
 <section class="meta">
