@@ -20545,3 +20545,8 @@ ode output/playwright/verify-adaptive-excel-intake.cjs：退出码 0，全 9 步
 ## codex@host | 2026-10-08T13:43:35.826610+00:00 | ACI-0327软件签收与ACI-0328/W24只读对账
 
 状态：0327 ACCEPTED软件/AP-032701；0328 AWAITING_VALIDATION只读交付。目标/结果：按本人直接授权签收exact273f5263及独立VR-032701，冻结原SHA；W24原859路径823相同/36有接受后继，14新增均可溯，11接受记录核对及冻结inputs重放同hash。变更：0327新AP/freeze/状态与0328工单/脚本/只读证据/文档/路线/总账/交接；运行代码不改。实际检查：exact66/VR self/raw/tag与只读两次PASS，W02实际拒UNAPPROVED_BEHAVIOR_PATHS；schema/治理结果与最终pin另补记。归属/权限/审计/临床安全：Medplum/ERP事实归属不变，无API/迁移/依赖、真实患者/provider/生产DB/SSH/构建/合入/部署。阻塞：原W02需新版本scope与接受纳入，0321/0327原接受路径未在被审查源内，资料/临床/运行与完整W04/W12仍PARTIAL。独立PG13skip不冒充实库通过。下一步：非实施者复核0328后，受控W02/W24软件后继；GO_LIVE_WITHHELD。建议技能karpathy-guidelines。
+
+
+## codex@host | 2026-10-08T14:35:30.313285+00:00 | ACI-0329额度中断后续接与软件门禁收尾
+
+状态AWAITING_VALIDATION；0328已AP-032801签收，本0329未接受/未激活。完成版本化接受清单873路径/20必交项、原0320/0321授权关联与原件校验、实际入口接线；纠正任务请求前工单残留验收条款。原70+新26合同测试PASS/0skip，真实source-only PASS，实际release/build缺激活严格拒绝且无工件。变更仅门禁/schema/CI与治理文档证据，原registry/AP/VR/tag和业务字节保留，无迁移/API/依赖或数据所有权/权限/审计/医师确认变化。精确Candidate/直接Parent/review_base及后续治理结果见新pin与checks；不build/push/merge/deploy/SSH/provider/真实Patient/生产DB。下一步非实施者fresh exact逐路径独立复核后交所有者；完整W04/W12 PARTIAL、W06/W13/W16不越过、GO_LIVE_WITHHELD。建议技能karpathy-guidelines。

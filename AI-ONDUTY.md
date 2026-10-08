@@ -2,14 +2,14 @@
 
 - 状态：FREE
 - 在岗主体：无（上一主体 codex@host）
-- 上岗时间：见本轮长期交接
-- 最后活动时间：2026-10-08T13:47:13.042317+00:00
-- 离岗时间：2026-10-08T13:47:13.042317+00:00
-- 当前主线任务：ACI-0327软件已AP-032701签收；ACI-0328/W24只读包含核对待独立复核
-- 起始/review_base：273f5263ac2ad6e8d0a27685ce011b32673ce437
-- Candidate SHA：见共享 .agents/work-items/evidence/ACI-0328-candidate.json
-- 结果指针：.agents/work-items/handoffs/ACI-0328.md；docs/governance/ACI-0328-ACCEPTED-INCLUSION-PREFLIGHT.md
-- 实际检查：11接受记录/self/raw/tag/tree/pin与859路径及14新增；冻结inputs重放同hash；治理/严格schema4与治理测试70通过；实际W02拒绝UNAPPROVED_BEHAVIOR_PATHS，未放宽
-- 剩余：新版本scope与正式接受原件纳入、独立复核/所有者接受、完整W04/W12真实资料与运行门禁；GO_LIVE_WITHHELD
-- 下一步明确动作：其他AI按新exact0328/Parent273f5263复核只读交付；之后受控W02/W24接受scope软件后继。W06/W13/W16不越过，不build/push/merge/deploy/SSH
-- 保护边界：共享HEAD/index/业务原字节保全；旧Candidate/AP/VR/tag不改；Medplum临床/ERP运营归属、医师确认、租户/权限/审计不变
+- 上岗时间：2026-10-08T14:04:23.156715+00:00（同一身份接续）
+- 最后活动时间：2026-10-08T14:39:23.779577+00:00
+- 离岗时间：2026-10-08T14:39:23.779577+00:00
+- 当前主线任务：ACI-0328/AP-032801已签收；ACI-0329版本化接受清单软件候选AWAITING_VALIDATION
+- 起始/review_base：ea7740bca64742be901d39da165fc32702daec47
+- Candidate SHA：见共享 .agents/work-items/evidence/ACI-0329-candidate.json
+- 结果指针：.agents/work-items/handoffs/ACI-0329.md；docs/governance/ACI-0329-VERSIONED-ACCEPTED-SCOPE.md
+- 实际检查：旧70+新26合同测试PASS/0skip；source-only873路径/20必交项PASS；release/build缺activation明确拒绝且无工件；严格schema/selfhash5、raw/治理/范围与共享保全见final-check
+- 剩余：独立exact复核与所有者接受/activation后继；正式构建源/批次/恢复与真实来源/配置/知识/规则及运行门禁；完整W04/W12 PARTIAL、GO_LIVE_WITHHELD
+- 下一步明确动作：不同AI fresh exact按累计review_base逐路径复核329，PASS后交所有者；不自签，不build/push/merge/deploy/SSH，不越W06/W13/W16依赖
+- 保护边界：共享HEAD/index/954业务原字节保全；旧scope/AP/VR/tag不改；Medplum临床/ERP运营/知识归属、医师确认/租户/权限/审计不变

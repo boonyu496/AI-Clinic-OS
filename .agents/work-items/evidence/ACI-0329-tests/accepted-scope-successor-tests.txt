@@ -1,0 +1,140 @@
+TAP version 13
+# Subtest: approved versioned scope preserves nine baseline items, legal changes and additive migration
+ok 1 - approved versioned scope preserves nine baseline items, legal changes and additive migration
+  ---
+  duration_ms: 7788.9574
+  ...
+# Subtest: omit accepted item
+ok 2 - omit accepted item
+  ---
+  duration_ms: 5112.961
+  ...
+# Subtest: omit mandatory release item
+ok 3 - omit mandatory release item
+  ---
+  duration_ms: 7192.2915
+  ...
+# Subtest: duplicate required item
+ok 4 - duplicate required item
+  ---
+  duration_ms: 7097.3921
+  ...
+# Subtest: omit protected path
+ok 5 - omit protected path
+  ---
+  duration_ms: 7294.5271
+  ...
+# Subtest: invent original file hash
+ok 6 - invent original file hash
+  ---
+  duration_ms: 7375.5119
+  ...
+# Subtest: replace registered candidate
+ok 7 - replace registered candidate
+  ---
+  duration_ms: 6250.2371
+  ...
+# Subtest: replace original source tree
+ok 8 - replace original source tree
+  ---
+  duration_ms: 5127.4133
+  ...
+# Subtest: unknown schema field
+ok 9 - unknown schema field
+  ---
+  duration_ms: 4855.7056
+  ...
+# Subtest: uncommitted selector cannot change scope
+ok 10 - uncommitted selector cannot change scope
+  ---
+  duration_ms: 4457.1955
+  ...
+# Subtest: draft scope cannot activate
+ok 11 - draft scope cannot activate
+  ---
+  duration_ms: 7261.1868
+  ...
+# Subtest: new unknown migration remains blocked
+ok 12 - new unknown migration remains blocked
+  ---
+  duration_ms: 7150.078
+  ...
+# Subtest: unaccepted change to existing clinical bytes remains blocked
+ok 13 - unaccepted change to existing clinical bytes remains blocked
+  ---
+  duration_ms: 9217.3271
+  ...
+# Subtest: raw historical owner evidence cannot be edited
+ok 14 - raw historical owner evidence cannot be edited
+  ---
+  duration_ms: 8026.8394
+  ...
+# Subtest: reviewed control program cannot be patched
+ok 15 - reviewed control program cannot be patched
+  ---
+  duration_ms: 10287.204
+  ...
+# Subtest: unknown new control program remains blocked
+ok 16 - unknown new control program remains blocked
+  ---
+  duration_ms: 10915.1757
+  ...
+# Subtest: altered synthetic freeze tag is rejected
+ok 17 - altered synthetic freeze tag is rejected
+  ---
+  duration_ms: 8311.0977
+  ...
+# Subtest: changed schema registry cannot borrow old control approval
+ok 18 - changed schema registry cannot borrow old control approval
+  ---
+  duration_ms: 10398.4159
+  ...
+# Subtest: accepted source outside its authorized WorkItem scope is denied
+ok 19 - accepted source outside its authorized WorkItem scope is denied
+  ---
+  duration_ms: 8390.0089
+  ...
+# Subtest: uncommitted activation reviewer evidence cannot grant trust
+ok 20 - uncommitted activation reviewer evidence cannot grant trust
+  ---
+  duration_ms: 9841.663
+  ...
+# Subtest: broadened historical WorkItem must match the original reviewed blob
+ok 21 - broadened historical WorkItem must match the original reviewed blob
+  ---
+  duration_ms: 8685.6371
+  ...
+# Subtest: historical independent review raw bytes cannot change
+ok 22 - historical independent review raw bytes cannot change
+  ---
+  duration_ms: 8351.7698
+  ...
+# Subtest: cumulative accepted candidate uses original supporting implementation authorization
+ok 23 - cumulative accepted candidate uses original supporting implementation authorization
+  ---
+  duration_ms: 9872.9447
+  ...
+# Subtest: missing supporting authorization cannot permit cumulative changes
+ok 24 - missing supporting authorization cannot permit cumulative changes
+  ---
+  duration_ms: 9025.4775
+  ...
+# Subtest: supporting WorkItem cannot broaden its original reviewed permissions
+ok 25 - supporting WorkItem cannot broaden its original reviewed permissions
+  ---
+  duration_ms: 7906.506
+  ...
+# Subtest: supporting implementation authorization raw bytes are immutable
+ok 26 - supporting implementation authorization raw bytes are immutable
+  ---
+  duration_ms: 7353.1054
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 203630.9017

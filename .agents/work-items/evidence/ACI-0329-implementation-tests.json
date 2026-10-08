@@ -1,0 +1,51 @@
+{
+  "work_item_id": "ACI-0329",
+  "review_base": "ea7740bca64742be901d39da165fc32702daec47",
+  "tested_source": "72ae39fb2484a57209e135ab447c09054642f46b",
+  "implementation_principal": "codex@host",
+  "status": "LOCAL_SOURCE_AND_CONTRACT_TESTED",
+  "source_preflight": {
+    "status": "PASS",
+    "business_paths": 873,
+    "required_items": 20,
+    "activation": null
+  },
+  "contract_tests": {
+    "original": 70,
+    "successor": 26,
+    "failed": 0,
+    "skipped": 0
+  },
+  "actual_release_entry": "EXPECTED_REFUSAL_RELEASE_SCOPE_AWAITING_ACCEPTANCE",
+  "actual_build_entry": "EXPECTED_REFUSAL_NO_ARTIFACT_NO_BUILD",
+  "independent_review": "PENDING",
+  "production": "NOT_RUN",
+  "boundaries": [
+    "No business/API/migration/dependency changes",
+    "No build, push, merge, deploy, SSH, provider, Patient or production DB",
+    "W04/W12 PARTIAL; W06/W13/W16 dependencies remain; GO_LIVE_WITHHELD"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0329-tests/accepted-scope-successor-tests.txt",
+      "integrity_sha256": "f45f782535fbbdfcc641b027050a239f6fa0d1659ad0eb62a0a69a89cf0e5dba"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0329-tests/original-gate-tests.txt",
+      "integrity_sha256": "ddb7afa4dd9febcc217c5de5d48ec7a573f186143307d4e8422eb7c195c96b23"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0329-tests/source-preflight.txt",
+      "integrity_sha256": "024fc81db2bba1b87f6cb1ce2b520fa02e3d6a8de130014c25217b46ccc1d193"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0329-tests/release-entry-refusal.txt",
+      "integrity_sha256": "dffd70b25e8978109c04620e9cebed86234ca762c8f8a361a69410c1c173eccf"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0329-tests/actual-build-entry-refusal.txt",
+      "integrity_sha256": "732a522fb8d9a13cf4501f52f00505d2b0e571fc776a9a9213754d7c59a9b36b"
+    }
+  ],
+  "integrity_sha256": "2b0ee4797a79813c0be0b667453ab285ffd90a7346becf4af5da74007b46881f"
+}

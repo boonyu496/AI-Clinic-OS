@@ -260,7 +260,8 @@
       ],
       "work_item_ids": [
         "ACI-0316",
-        "ACI-0329"
+        "ACI-0329",
+        "ACI-0328"
       ],
       "allowed_change_paths": [
         ".agents/scripts/release-gate.mjs",
@@ -397,7 +398,32 @@
         ".agents/work-items/validation-reports/ACI-0321-VR-032101.json",
         ".agents/work-items/validation-reports/ACI-0321-VR-032101.md",
         ".agents/work-items/validation-reports/ACI-0328-VR-032801.json",
-        ".agents/work-items/validation-reports/ACI-0328-VR-032801.md"
+        ".agents/work-items/validation-reports/ACI-0328-VR-032801.md",
+        ".agents/work-items/evidence/ACI-0329-custody/_frozen_work_items/ACI-0320.json",
+        ".agents/work-items/evidence/ACI-0329-continuation-note.md",
+        ".agents/work-items/evidence/ACI-0329-implementation-tests.json",
+        ".agents/work-items/evidence/ACI-0329-tests/accepted-scope-successor-tests.txt",
+        ".agents/work-items/evidence/ACI-0329-tests/actual-build-entry-refusal.txt",
+        ".agents/work-items/evidence/ACI-0329-tests/original-gate-tests.txt",
+        ".agents/work-items/evidence/ACI-0329-tests/release-entry-refusal.txt",
+        ".agents/work-items/evidence/ACI-0329-tests/source-preflight.txt",
+        ".agents/work-items/evidence/ACI-0329-W02-predecessor-reconciliation.json",
+        ".agents/work-items/evidence/ACI-0329-tests/accepted-w02-original-artifacts/.agents/scripts/release-gate.mjs",
+        ".agents/work-items/evidence/ACI-0329-tests/accepted-w02-original-artifacts/.agents/scripts/release-gate.test.mjs",
+        ".agents/work-items/evidence/ACI-0329-tests/accepted-w02-original-artifacts/.agents/scripts/check-release-gate.mjs",
+        ".agents/work-items/evidence/ACI-0329-tests/accepted-w02-original-artifacts/.agents/schemas/release-manifest.schema.json",
+        ".agents/work-items/evidence/ACI-0329-tests/accepted-w02-original-artifacts/.github/workflows/immutable-release.yml",
+        ".agents/work-items/evidence/ACI-0329-tests/accepted-w02-original-artifacts/infra/operations/release/release-production.mjs",
+        ".agents/work-items/evidence/ACI-0329-tests/accepted-w02-original-artifacts/infra/docker/production/Dockerfile.web-artifact",
+        ".agents/work-items/evidence/ACI-0329-tests/final-checks.json",
+        ".agents/work-items/evidence/ACI-0329-tests/final-diff-check.txt",
+        ".agents/work-items/evidence/ACI-0329-tests/final-format.txt",
+        ".agents/work-items/evidence/ACI-0329-tests/final-governance.txt",
+        ".agents/work-items/evidence/ACI-0329-tests/final-handoffs.txt",
+        ".agents/work-items/evidence/ACI-0329-tests/final-request-fulfillment.txt",
+        ".agents/work-items/evidence/ACI-0329-tests/final-sensitive-logs.txt",
+        ".agents/work-items/evidence/ACI-0329-tests/final-sensitive-self-test.txt",
+        ".agents/work-items/evidence/ACI-0329-tests/final-work-items.txt"
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",
@@ -412,8 +438,8 @@
         "integrity_sha256": "16a649aac65565e7156c123fd7de95c55a9532274c1513154279b47338e73dd3"
       },
       "implementation_evidence_ref": {
-        "uri": "repo://.agents/work-items/evidence/ACI-0316-implementation-tests.json",
-        "integrity_sha256": "0e9b5425e854368b1dc38768b36f4b23bf5517274ee4be3b3a77e46a20c21e3b"
+        "uri": "repo://.agents/work-items/evidence/ACI-0329-W02-predecessor-reconciliation.json",
+        "integrity_sha256": "a4fea6112535402e519f57bb1575699db01abacd35c9dee971ba52cedb9b88be"
       },
       "candidate_sha": "75c4ecd327599a341beedc6abc680de73d3423ad",
       "validation_ref": {
@@ -427,7 +453,7 @@
       "release_receipt_ref": null,
       "scope_decision_ref": null,
       "blocked_reason": "ACI-0329 versioned scope software candidate pending independent review/owner acceptance; old accepts preserved, activation=null; complete release/runtime/source gates open.",
-      "next_action": "执行0329版本化接受scope软件后继，旧scope/接受原件保全；新候选独立复核与所有者门禁保留。",
+      "next_action": "非实施者按新ACI-0329 exact/累计review_base逐路径独立复核，再交所有者；新scope待接受且activation=null，不构建部署。",
       "historical_claims": []
     },
     {
@@ -2561,7 +2587,32 @@
         ".agents/work-items/evidence/ACI-0329-custody/_frozen_work_items/ACI-0328.json",
         ".agents/work-items/evidence/ACI-0329-owner-execution-request.md",
         ".agents/work-items/validation-reports/ACI-0321-VR-032101.json",
-        ".agents/work-items/validation-reports/ACI-0321-VR-032101.md"
+        ".agents/work-items/validation-reports/ACI-0321-VR-032101.md",
+        ".agents/work-items/evidence/ACI-0329-custody/_frozen_work_items/ACI-0320.json",
+        ".agents/work-items/evidence/ACI-0329-continuation-note.md",
+        ".agents/work-items/evidence/ACI-0329-implementation-tests.json",
+        ".agents/work-items/evidence/ACI-0329-tests/accepted-scope-successor-tests.txt",
+        ".agents/work-items/evidence/ACI-0329-tests/actual-build-entry-refusal.txt",
+        ".agents/work-items/evidence/ACI-0329-tests/original-gate-tests.txt",
+        ".agents/work-items/evidence/ACI-0329-tests/release-entry-refusal.txt",
+        ".agents/work-items/evidence/ACI-0329-tests/source-preflight.txt",
+        ".agents/work-items/evidence/ACI-0329-W02-predecessor-reconciliation.json",
+        ".agents/work-items/evidence/ACI-0329-tests/accepted-w02-original-artifacts/.agents/scripts/release-gate.mjs",
+        ".agents/work-items/evidence/ACI-0329-tests/accepted-w02-original-artifacts/.agents/scripts/release-gate.test.mjs",
+        ".agents/work-items/evidence/ACI-0329-tests/accepted-w02-original-artifacts/.agents/scripts/check-release-gate.mjs",
+        ".agents/work-items/evidence/ACI-0329-tests/accepted-w02-original-artifacts/.agents/schemas/release-manifest.schema.json",
+        ".agents/work-items/evidence/ACI-0329-tests/accepted-w02-original-artifacts/.github/workflows/immutable-release.yml",
+        ".agents/work-items/evidence/ACI-0329-tests/accepted-w02-original-artifacts/infra/operations/release/release-production.mjs",
+        ".agents/work-items/evidence/ACI-0329-tests/accepted-w02-original-artifacts/infra/docker/production/Dockerfile.web-artifact",
+        ".agents/work-items/evidence/ACI-0329-tests/final-checks.json",
+        ".agents/work-items/evidence/ACI-0329-tests/final-diff-check.txt",
+        ".agents/work-items/evidence/ACI-0329-tests/final-format.txt",
+        ".agents/work-items/evidence/ACI-0329-tests/final-governance.txt",
+        ".agents/work-items/evidence/ACI-0329-tests/final-handoffs.txt",
+        ".agents/work-items/evidence/ACI-0329-tests/final-request-fulfillment.txt",
+        ".agents/work-items/evidence/ACI-0329-tests/final-sensitive-logs.txt",
+        ".agents/work-items/evidence/ACI-0329-tests/final-sensitive-self-test.txt",
+        ".agents/work-items/evidence/ACI-0329-tests/final-work-items.txt"
       ],
       "release_batch_id": "B7",
       "target_environment": "https://clinic.boonai.cn/",
@@ -2593,7 +2644,7 @@
       "release_receipt_ref": null,
       "scope_decision_ref": null,
       "blocked_reason": "ACI-0329 versioned scope software candidate pending independent review/owner acceptance; old accepts preserved, activation=null; complete release/runtime/source gates open.",
-      "next_action": "执行0329版本化接受scope软件后继，旧scope/接受原件保全；新候选独立复核与所有者门禁保留。",
+      "next_action": "非实施者按新ACI-0329 exact/累计review_base逐路径独立复核，再交所有者；新scope待接受且activation=null，不构建部署。",
       "historical_claims": []
     }
   ]

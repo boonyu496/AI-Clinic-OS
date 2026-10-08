@@ -322,3 +322,5 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 | ACI-0327 | ACCEPTED | W12来源F01-F04软件返修 | [交接](./ACI-0327.md) | codex@host | 其他AI exact复核，真实资料/生产门禁保留 |
 
 | ACI-0328 | ACCEPTED | [W24已接受包含只读核对](./ACI-0328.md) | codex@host |
+
+| ACI-0329 | AWAITING_VALIDATION | verification-release | [交接](ACI-0329.md) |
