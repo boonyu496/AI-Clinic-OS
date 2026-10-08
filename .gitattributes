@@ -38,3 +38,14 @@
 .agents/work-items/evidence/ACI-0325-W01-custody/** -whitespace -text
 
 .agents/work-items/validation-reports/ACI-0325-VR-032501.* -whitespace -text
+
+# ACI-0326 receipt raw-byte custody
+.agents/work-items/ACI-0326.json -whitespace -text
+.agents/work-items/agent-outputs/ACI-0326.json -whitespace -text
+.agents/work-items/evidence/ACI-0326-implementation-tests.json -whitespace -text
+.agents/work-items/evidence/ACI-0326-sources/fetch-results.json -whitespace -text
+.agents/work-items/evidence/ACI-0326-sources/manual-provenance.json -whitespace -text
+.agents/work-items/evidence/ACI-0326-sources/parser-rejection.json -whitespace -text
+.agents/work-items/evidence/ACI-0326-tests/checks-initial-fail.json -whitespace -text
+.agents/work-items/evidence/ACI-0326-tests/checks.json -whitespace -text
+docs/governance/REQUEST-FULFILLMENT-LEDGER.json -whitespace -text
