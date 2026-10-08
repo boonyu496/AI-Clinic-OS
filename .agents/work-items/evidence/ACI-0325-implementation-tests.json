@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0325",
+  "requirement_id": "REQ-W04",
+  "result": "PASS_LOCAL_SOFTWARE_NOT_INDEPENDENT",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "source_base": "945a4ea2062fe2dd9d12fc4fb976c64b82c6c7b0",
+  "evidence_grade": "ACTUAL_REACT_TYPED_CLIENT_CONTROLLED_HTTP_AND_APPLICATION_FAKE_PORTS_NOT_REAL_FHIR_E2E",
+  "commands": [
+    "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run src/workspace/EncounterDiagnosisPanel.test.tsx src/api/clinic-api.test.ts --maxWorkers=2 => 30/0skip",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/application/clinical-record-application-service.test.ts src/application/clinical-write-reconciler.test.ts src/routes/clinical-records.test.ts src/domain/clinical-records.test.ts src/domain/prescription-safety.test.ts --maxWorkers=2 => 102/0skip (initial invocation additionally named 2 absent filters; 5 actual files)",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/diagnosis-code-catalog.test.ts src/domain/clinical-safety-regression.suite.test.ts src/routes/prescription-safety.test.ts src/testing/accepted-integration-inclusion.test.ts --maxWorkers=2 => 46/0skip",
+    "node browser-repro.mjs => real Chromium 390x844 / actual component+client / mock HTTP PASS",
+    "corepack pnpm typecheck/build; targeted ESLint => PASS",
+    "Strict Draft202012 schema WorkItem/TaskRequest/AgentOutput => 3 PASS",
+    "node --test request-fulfillment.test.mjs release-gate.test.mjs => 70 PASS/0skip"
+  ],
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0325-tests/backend-red.txt",
+      "integrity_sha256": "314be49110042b3e2e9dd21816b73d0e38ad39d3cf3d3ec5940f6b17ebf2199e",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控软件自测，非独立/真实FHIR验证"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0325-tests/frontend-red.txt",
+      "integrity_sha256": "058f1c2f7ed1bc976aa823c406f91096098adc95bf36efaf372bba85d1dac206",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控软件自测，非独立/真实FHIR验证"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0325-tests/backend-inherited-green.txt",
+      "integrity_sha256": "5c3405b88e6fa578d2f511c0c93343490b520d59c8ec25b1a9f5f56613111f02",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控软件自测，非独立/真实FHIR验证"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0325-tests/frontend-inherited-green.txt",
+      "integrity_sha256": "e07c2a318b063abfa0ea4ae5ae6a8dd461242f85c1682acc62fbac963c33cb72",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控软件自测，非独立/真实FHIR验证"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0325-tests/frontend30.txt",
+      "integrity_sha256": "1e26b76a0cc7ec1e188879fd7c960628d1c69da31ec433bae6df9add101d5a16",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控软件自测，非独立/真实FHIR验证"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0325-tests/backend102.txt",
+      "integrity_sha256": "384cab9bc92e167aea972c145a8233bd7da0b54e686340ccadb16781ab3ffcba",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控软件自测，非独立/真实FHIR验证"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0325-tests/safety46.txt",
+      "integrity_sha256": "4c5b2690743f72c0aebe20bc670a6367ad06f73e0ed025c161e06958c0373158",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控软件自测，非独立/真实FHIR验证"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0325-tests/typecheck.txt",
+      "integrity_sha256": "95d9b36d57275023c14bc4234893078fa4a3b1e561714f0103f41e814f7dc469",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控软件自测，非独立/真实FHIR验证"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0325-tests/build.txt",
+      "integrity_sha256": "235e81ef04557ea2fd1bad4cd5adca834b884998b22cdae8e42ec402e0a5274a",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控软件自测，非独立/真实FHIR验证"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0325-tests/lint.txt",
+      "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控软件自测，非独立/真实FHIR验证"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0325-tests/browser.txt",
+      "integrity_sha256": "4aad8ff0e408a9b11188ca6029d3f22554ad0410abc25c2c3e5d4b24a4a11d96",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控软件自测，非独立/真实FHIR验证"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0325-tests/browser-initial-incomplete.txt",
+      "integrity_sha256": "faa06d66a0d9c97f5a1f0f2a81d45cc99fbb8a7cb2459edfee613fa9b7ef2531",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控软件自测，非独立/真实FHIR验证"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0325-tests/visible-blocked.png",
+      "integrity_sha256": "772e272218c347c3b5e72c0b8dfab7ec0b3b99c1be51362a90c42d130c82be25",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控软件自测，非独立/真实FHIR验证"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0325-tests/recovered.png",
+      "integrity_sha256": "b520aedcb803fa0acfd350be4ab5546a846c85bd665ba97555e4222e56856d0c",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控软件自测，非独立/真实FHIR验证"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0325-tests/late-isolated.png",
+      "integrity_sha256": "f245514726612a3e1e9ec14b625c4a6423822137b2b2aa8bf08cff4658141515",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控软件自测，非独立/真实FHIR验证"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0325-tests/browser-repro.mjs",
+      "integrity_sha256": "0f4d90c6c1b2e7ae0a305a93b0460740f256d7e75ef8b19ab59a803162100c0b",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控软件自测，非独立/真实FHIR验证"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0325-tests/README.md",
+      "integrity_sha256": "29d62108440ba66768df1cbfb46175e8e1bd9204d00e2be50087b86d022c6f25",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控软件自测，非独立/真实FHIR验证"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0325-tests/schema.txt",
+      "integrity_sha256": "d03b1ae737bd54dbe5b201e46389742f7e2116d923a1b9f49bfcfd5880f471db",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者相称软件自测或保管，非独立验收"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0325-tests/gates70.txt",
+      "integrity_sha256": "fdde3e1a4c2cd57e0fb5cbc5f9c2663efae80f4a80c1882b3452878cf5a7e5ce",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者相称软件自测或保管，非独立验收"
+    }
+  ],
+  "not_run": [
+    "Real Medplum/FHIR/OIDC/database/production E2E",
+    "Current catalog/source licensing/clinical adoption",
+    "W11 real devices/ASR/runtime"
+  ],
+  "independent_validation_completed": false,
+  "owner_accepted": false,
+  "deployed": false
+}

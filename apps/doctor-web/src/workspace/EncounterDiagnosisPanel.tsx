@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button, StatusBadge } from "@ai-clinic/ui";
 import {
   confirmEncounterCondition,
+  type ConfirmConditionInput,
   type ClinicMedicalProfileView,
 } from "../api/clinic-api";
 import {
@@ -40,32 +41,54 @@ export function EncounterDiagnosisPanel({
   const [customDisplay, setCustomDisplay] = useState("");
   const [customCode, setCustomCode] = useState("");
   const [isCustom, setIsCustom] = useState(false);
-  const [status, setStatus] = useState<"idle" | "saving" | "error" | "success">(
-    "idle",
-  );
+  const [status, setStatus] = useState<
+    "idle" | "saving" | "error" | "success" | "unverifiable"
+  >("idle");
   const [errorMessage, setErrorMessage] = useState<string | undefined>();
+  const confirmationEpochRef = useRef(0);
+  const originalOperationRef = useRef<
+    | {
+        encounterId: string;
+        key: string;
+        input: ConfirmConditionInput;
+        uncertain: boolean;
+      }
+    | undefined
+  >(undefined);
 
   useEffect(() => {
+    confirmationEpochRef.current += 1;
     setSelectedCode("");
     setIsCustom(false);
     setCustomCode("");
     setCustomDisplay("");
+    const retained = originalOperationRef.current;
+    if (retained?.encounterId === encounterId) retained.uncertain = true;
+    setStatus(retained?.encounterId === encounterId ? "unverifiable" : "idle");
+    setErrorMessage(undefined);
+    return () => {
+      confirmationEpochRef.current += 1;
+    };
   }, [
     encounterId,
     medicalProfile?.medicineType,
     medicalProfile?.configured,
+    medicalProfile?.version,
     profileStatus,
   ]);
 
   const selected = catalog.find((item) => item.code === selectedCode);
+  const operationLocked = status === "saving" || status === "unverifiable";
   const canConfirm =
     signingEnabled &&
     (isCustom
       ? Boolean(customDisplay.trim() && customCode.trim())
       : Boolean(selected));
 
-  async function handleConfirm(e: React.FormEvent) {
+  async function handleConfirm(e: React.FormEvent, retryOriginal = false) {
     e.preventDefault();
+    if (status === "saving") return;
+    if (status === "unverifiable" && !retryOriginal) return;
     if (!signingEnabled) {
       setErrorMessage(
         profileStatus === "error"
@@ -75,13 +98,20 @@ export function EncounterDiagnosisPanel({
       );
       return;
     }
-    const code = isCustom ? customCode.trim() : selectedCode;
-    const display = isCustom
-      ? customDisplay.trim()
-      : selected?.display || selectedCode;
-    const system = isCustom
-      ? (medicalProfile?.diagnosisSystems[0] ?? FHIR_ICD10_SYSTEM)
-      : (selected?.system ?? FHIR_ICD10_SYSTEM);
+    const retainedCoding =
+      retryOriginal && originalOperationRef.current?.encounterId === encounterId
+        ? originalOperationRef.current.input.code[0]
+        : undefined;
+    const code =
+      retainedCoding?.code ?? (isCustom ? customCode.trim() : selectedCode);
+    const display =
+      retainedCoding?.display ??
+      (isCustom ? customDisplay.trim() : selected?.display || selectedCode);
+    const system =
+      retainedCoding?.system ??
+      (isCustom
+        ? (medicalProfile?.diagnosisSystems[0] ?? FHIR_ICD10_SYSTEM)
+        : (selected?.system ?? FHIR_ICD10_SYSTEM));
 
     if (!code || !display) {
       setErrorMessage("请选择或输入诊断编码与诊断名称");
@@ -90,28 +120,63 @@ export function EncounterDiagnosisPanel({
 
     if (
       !window.confirm(
-        `确定将【${display} (${code})】作为当前接诊的正式临床诊断签署并确认？签署后将作为法定事实写入临床记录。`,
+        retryOriginal
+          ? `按原确认核对或完成【${display} (${code})】的诊断确认？如原确认已成功，仅返回原结果；如尚未执行，将完成本次原确认。继续？`
+          : `确定将【${display} (${code})】作为当前接诊的正式临床诊断签署并确认？签署后将作为法定事实写入临床记录。`,
       )
     ) {
       return;
     }
 
+    const retained = originalOperationRef.current;
+    const operation =
+      retryOriginal && retained?.encounterId === encounterId
+        ? retained
+        : {
+            encounterId,
+            key: `cond-${crypto.randomUUID()}`,
+            input: { code: [{ system, code, display }] },
+            uncertain: false,
+          };
+    if (retryOriginal && operation !== retained) return;
+    originalOperationRef.current = operation;
     setStatus("saving");
     setErrorMessage(undefined);
+    const epoch = confirmationEpochRef.current;
     try {
-      await confirmEncounterCondition(encounterId, {
-        code: [
-          {
-            system,
-            code,
-            display,
-          },
-        ],
-      });
+      await confirmEncounterCondition(
+        operation.encounterId,
+        operation.input,
+        operation.key,
+      );
+      if (epoch !== confirmationEpochRef.current) return;
+      originalOperationRef.current = undefined;
       setStatus("success");
-      onConditionConfirmed();
+      try {
+        onConditionConfirmed();
+      } catch {
+        setErrorMessage(
+          "诊断已确认，页面回读暂不可用。请重新查看当前就诊记录。",
+        );
+      }
     } catch (err) {
-      setStatus("error");
+      if (epoch !== confirmationEpochRef.current) return;
+      const errorCode =
+        err && typeof err === "object" && "code" in err
+          ? String(err.code)
+          : undefined;
+      // Only a first attempt's explicit pre-write rejection proves no write.
+      const rejectedBeforeWrite =
+        !operation.uncertain &&
+        [
+          "VALIDATION_ERROR",
+          "DIAGNOSIS_CODE_NOT_IN_CATALOG",
+          "DIAGNOSIS_CATALOG_UNAVAILABLE",
+          "DIAGNOSIS_SYSTEM_NOT_ENABLED",
+        ].includes(errorCode ?? "");
+      operation.uncertain = !rejectedBeforeWrite;
+      if (rejectedBeforeWrite) originalOperationRef.current = undefined;
+      setStatus(rejectedBeforeWrite ? "error" : "unverifiable");
       setErrorMessage(err instanceof Error ? err.message : "诊断确认签署失败");
     }
   }
@@ -169,6 +234,7 @@ export function EncounterDiagnosisPanel({
         <label className="v4-dx-search">
           选择常用诊断
           <select
+            disabled={operationLocked}
             onChange={(e) => {
               setIsCustom(false);
               setSelectedCode(e.target.value);
@@ -197,12 +263,13 @@ export function EncounterDiagnosisPanel({
             }}
             placeholder="输入诊断名称或编码（手工连续性，不代替正式签署）"
             type="search"
+            disabled={operationLocked}
             value={isCustom ? customDisplay : ""}
           />
         </div>
         <button
           className="v4-dx-golden-pill"
-          disabled={status === "saving" || !canConfirm}
+          disabled={operationLocked || !canConfirm}
           onClick={(e) => void handleConfirm(e)}
           title={
             signingEnabled
@@ -255,7 +322,7 @@ export function EncounterDiagnosisPanel({
                 placeholder="例如：急性胃肠炎"
                 type="text"
                 value={customDisplay}
-                disabled={!signingEnabled}
+                disabled={!signingEnabled || operationLocked}
               />
             </label>
             <label>
@@ -265,24 +332,43 @@ export function EncounterDiagnosisPanel({
                 placeholder="例如：K52.9"
                 type="text"
                 value={customCode}
-                disabled={!signingEnabled}
+                disabled={!signingEnabled || operationLocked}
               />
             </label>
           </div>
         ) : null}
-        {errorMessage ? (
-          <div className="form-error" role="alert">
-            {errorMessage}
-          </div>
-        ) : null}
         <Button
-          disabled={status === "saving" || !canConfirm}
+          disabled={operationLocked || !canConfirm}
           onClick={(e) => void handleConfirm(e)}
           type="button"
         >
           {status === "saving" ? "正在确认诊断…" : "确认签署当前诊断"}
         </Button>
       </details>
+      {errorMessage ? (
+        <div className="form-error" role="alert">
+          {errorMessage}
+        </div>
+      ) : null}
+      {status === "unverifiable" &&
+      originalOperationRef.current?.encounterId === encounterId ? (
+        <div role="status">
+          <p>
+            原诊断确认结果待核实。请保留原操作，不要新建签署；手工病历仍可继续。
+          </p>
+          <details>
+            <summary>查看原操作核对编号</summary>
+            <code>{originalOperationRef.current.key}</code>
+          </details>
+          <Button
+            type="button"
+            disabled={!signingEnabled}
+            onClick={(e) => void handleConfirm(e, true)}
+          >
+            重新核对原确认
+          </Button>
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -2210,7 +2210,10 @@ export interface ConfirmConditionInput {
 export async function confirmEncounterCondition(
   encounterId: string,
   input: ConfirmConditionInput,
+  operationKey = `cond-${crypto.randomUUID()}`,
 ): Promise<ClinicalHistoryFact> {
+  if (!operationKey.trim())
+    throw new ClinicApiError("VALIDATION_ERROR", "诊断确认原操作键缺失。", 400);
   const response = await apiRequest<{
     data: {
       item: {
@@ -2227,7 +2230,7 @@ export async function confirmEncounterCondition(
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "Idempotency-Key": `cond-${encounterId}-${Date.now()}-${Math.random().toString(16).slice(2, 8)}`,
+      "Idempotency-Key": operationKey,
     },
     body: JSON.stringify({
       encounterId,
@@ -2238,6 +2241,29 @@ export async function confirmEncounterCondition(
     }),
   });
   const item = response.data.item;
+  const codingKeys = (codes: readonly { system: string; code: string }[]) =>
+    codes.map((c) => JSON.stringify([c.system, c.code])).sort();
+  if (
+    !item ||
+    typeof item.id !== "string" ||
+    !item.id.trim() ||
+    typeof item.version !== "string" ||
+    !item.version.trim() ||
+    item.encounterId !== encounterId ||
+    item.verificationStatus !== "confirmed" ||
+    item.clinicalStatus !== "active" ||
+    !Array.isArray(item.code) ||
+    !item.code.every(
+      (c) => c && typeof c.system === "string" && typeof c.code === "string",
+    ) ||
+    JSON.stringify(codingKeys(item.code)) !==
+      JSON.stringify(codingKeys(input.code))
+  )
+    throw new ClinicApiError(
+      "CLINICAL_CONFIRMATION_RESPONSE_UNVERIFIED",
+      "诊断确认响应无法核实。请保留原操作键重新核对，不要重新签署。",
+      503,
+    );
   const display = item.code.map((c) => c.display || c.code).join(", ");
   return {
     id: item.id,

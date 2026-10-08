@@ -1,0 +1,3 @@
+ACI-0325.json STRICT_SCHEMA_PASS
+task-requests/ACI-0325.json STRICT_SCHEMA_PASS
+agent-outputs/ACI-0325.json STRICT_SCHEMA_PASS

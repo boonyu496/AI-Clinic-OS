@@ -3,6 +3,7 @@ import {
   applyMedicationCandidate,
   ClinicApiError,
   getClinicalHistory,
+  confirmEncounterCondition,
   savePrescriptionDraft,
 } from "./clinic-api";
 import {
@@ -71,6 +72,71 @@ describe("clinical history API mapping", () => {
       ],
     });
   });
+});
+
+describe("W04 original diagnosis confirmation key and response identity", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const input = {
+    code: [{ system: "http://hl7.org/fhir/sid/icd-10", code: "I10" }],
+  };
+  const item = () => ({
+    id: "condition-original",
+    version: "7",
+    encounterId: "enc-1",
+    verificationStatus: "confirmed",
+    clinicalStatus: "active",
+    code: input.code,
+  });
+  it("passes the retained original key rather than generating a replacement", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ data: { item: item() } }), {
+        status: 200,
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    await confirmEncounterCondition(
+      "enc-1",
+      input,
+      "condition-original-operation",
+    );
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.any(String),
+      expect.objectContaining({
+        headers: expect.objectContaining({
+          "Idempotency-Key": "condition-original-operation",
+        }),
+      }),
+    );
+  });
+  it.each(["encounter", "namespace", "state", "version", "coding"])(
+    "cannot label an unverifiable response as confirmed: %s",
+    async (field) => {
+      const result = item();
+      if (field === "encounter") result.encounterId = "enc-2";
+      if (field === "namespace")
+        result.code = [{ system: "unverified-system", code: "I10" }];
+      if (field === "state") result.verificationStatus = "provisional";
+      if (field === "version") result.version = "";
+      if (field === "coding") result.code = [];
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValue(
+          new Response(JSON.stringify({ data: { item: result } }), {
+            status: 200,
+          }),
+        ),
+      );
+      await expect(
+        confirmEncounterCondition(
+          "enc-1",
+          input,
+          "condition-original-operation",
+        ),
+      ).rejects.toMatchObject({
+        code: "CLINICAL_CONFIRMATION_RESPONSE_UNVERIFIED",
+      });
+    },
+  );
 });
 
 describe("encounter draft write API gate", () => {

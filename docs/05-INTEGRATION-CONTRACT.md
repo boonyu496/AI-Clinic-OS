@@ -315,3 +315,7 @@ ACI-0187 将 intent 终态转换限定为单调状态：只有 `PENDING` 可被�
 ## ACI-0319 W07 显示契约后继（候选）
 
 沿既有员工session可选operatorDisplayName返回受保护身份数据库的已审核投影；不是执业身份、资格或签署者事实。visit-headers的POST/30条、鉴权/审计与响应契约保持；客户端仅对失败组重读并核对Encounter/Patient。详见[W07修复](./governance/ACI-0319-STAFF-DISPLAY-AND-TODAY-BOARD.md)。
+
+## ACI-0325 W04原确认结果回读软件后继
+
+原成功Condition仅按原意图幂等引用与resource ID/version、精确scope/Patient/Encounter及完整system+code恢复；失败不再写，敏感读取必需审计失败关闭。页面保留原键/请求，普通路径显示阻断与恢复，切就诊/配置丢弃旧响应。受控组件/HTTP和固定安全回归不代表真实FHIR/E2E。详见[ACI-0325](./governance/ACI-0325-W04-DIAGNOSIS-READBACK.md)。

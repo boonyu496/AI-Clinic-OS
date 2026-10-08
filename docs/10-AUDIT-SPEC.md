@@ -173,7 +173,6 @@ ACI-0179 正式诊断确认复用 `clinical_write_intent` / `clinical_write_audi
 
 0073 revision_from_json 是协调操作恢复快照，不是第二份库存账；原修改 before/after 继续存于 append-only DRAFT_CORRECTED 事件。已知未提交预览允许修订；原 ERP 操作、首次载荷与 correlation 不改，当前修订哈希须由服务端生成并重读。更新原单后回读/终态审计故障保留恢复依据，不清除未知状态或创建新凭证。修改后必须重新人工确认金额。已提交单据不可用此入口改写。
 
-
 ## 2026-10-08 ACI-0317软件后继
 
 W03 bootstrap用原操作UUID绑定同事务authentication_audit_event；响应丢失只读核对，未知保留恢复材料。
@@ -181,3 +180,7 @@ W03 bootstrap用原操作UUID绑定同事务authentication_audit_event；响应�
 ## ACI-0319 W07 姓名恢复（候选）
 
 只重试既有受审计接诊摘要读取；保持每患者读取审计及失败关闭，无新增正式医疗/经营动作或绕过审计的姓名接口。员工显示名与患者名不写普通日志或浏览器持久存储。
+
+## ACI-0325 W04原确认结果回读软件后继
+
+原成功Condition仅按原意图幂等引用与resource ID/version、精确scope/Patient/Encounter及完整system+code恢复；失败不再写，敏感读取必需审计失败关闭。页面保留原键/请求，普通路径显示阻断与恢复，切就诊/配置丢弃旧响应。受控组件/HTTP和固定安全回归不代表真实FHIR/E2E。详见[ACI-0325](./governance/ACI-0325-W04-DIAGNOSIS-READBACK.md)。

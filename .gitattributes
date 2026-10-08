@@ -24,3 +24,15 @@
 
 # ACI-0324 raw source-preview test evidence
 .agents/work-items/evidence/ACI-0324-tests/* -whitespace -text
+
+# ACI-0325: byte custody for raw test receipts and immutable predecessor records
+.agents/work-items/evidence/ACI-0325-tests/** -whitespace -text
+.agents/work-items/validation-reports/ACI-0324-VR-032401.json -whitespace -text
+.agents/work-items/validation-reports/ACI-0324-VR-032401.md -whitespace -text
+.agents/work-items/approvals/ACI-0324-owner-final-acceptance.json -whitespace -text
+.agents/work-items/evidence/ACI-0324-owner-acceptance-and-next-request.md -whitespace -text
+.agents/work-items/evidence/ACI-0324-accepted-freeze.json -whitespace -text
+.agents/work-items/evidence/ACI-0324-candidate.json -whitespace -text
+
+# Historical W01 client sources retained under ACI-0325 custody, not current implementation
+.agents/work-items/evidence/ACI-0325-W01-custody/** -whitespace -text

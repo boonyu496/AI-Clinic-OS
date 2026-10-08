@@ -1,0 +1,438 @@
+### Browser `aci0325-evidence` opened with pid 22416.
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:5181/');
+```
+### Page
+- Page URL: http://127.0.0.1:5181/
+- Page Title: ACI-0325 受控诊断确认回读
+### Snapshot
+- [Snapshot](.playwright-cli\page-2026-10-08T10-34-44-725Z.yml)
+### Events
+- New console entries: .playwright-cli\console-2026-10-08T10-34-44-566Z.log#L1
+
+### Ran Playwright code
+```js
+await page.setViewportSize({ width: 390, height: 844 });
+```
+
+### Result
+undefined
+### Ran Playwright code
+```js
+await page.evaluate('async()=>{await fetch(\'/fixture/reset\',{method:\'POST\',headers:{\'Content-Type\':\'application/json\'},body:JSON.stringify({mode:\'unknown-first\'})});}');
+```
+
+### Page
+- Page URL: http://127.0.0.1:5181/
+- Page Title: ACI-0325 受控诊断确认回读
+### Snapshot
+```yaml
+- generic [ref=e2]:
+  - paragraph [ref=e3]: 受控浏览器：真实诊断组件与typed client，mock HTTP/合成就诊；非真实FHIR签署、患者或生产验证。
+  - button "切换到就诊B" [ref=e4]
+  - paragraph [ref=e5]: 当前合成就诊：enc-a
+  - paragraph [ref=e6]: 结果回读：0
+  - generic [ref=e7]:
+    - generic [ref=e8]:
+      - heading "本次就诊临床诊断 (ICD-10) 接诊临床诊断签署" [level=3] [ref=e9]:
+        - text: 本次就诊临床诊断 (ICD-10)
+        - generic [ref=e10]: 接诊临床诊断签署
+      - generic [ref=e11]: 待确认
+    - generic [ref=e12]:
+      - text: 选择常用诊断
+      - combobox "选择常用诊断" [ref=e13]:
+        - option "请医生主动选择诊断" [selected]
+        - 'option "急性上呼吸道感染 (ICD-10: J06.9)"'
+        - 'option "原发性高血压 (ICD-10: I10)"'
+        - 'option "2型糖尿病 (ICD-10: E11.9)"'
+        - 'option "痛风 (ICD-10: M10.9)"'
+        - 'option "胃炎 (ICD-10: K29.7)"'
+        - 'option "急性支气管炎 (ICD-10: J20.9)"'
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - generic [aria-hidden] [ref=e16]: 🔍
+        - searchbox "输入诊断名称或编码（手工连续性，不代替正式签署）" [ref=e17]
+      - button [disabled] [ref=e18] [cursor=pointer]:
+        - strong [ref=e19]: 请先选择诊断
+    - group [ref=e20]:
+      - generic "手动输入诊断编码" [ref=e21]
+```
+
+### Ran Playwright code
+```js
+await page.getByLabel('选择常用诊断请医生主动选择诊断急性上呼吸道感染 (ICD-').selectOption('J06.9');
+```
+### Page
+- Page URL: http://127.0.0.1:5181/
+- Page Title: ACI-0325 受控诊断确认回读
+### Snapshot
+- [Snapshot](.playwright-cli\page-2026-10-08T10-34-47-076Z.yml)
+
+### Page
+- Page URL: http://127.0.0.1:5181/
+- Page Title: ACI-0325 受控诊断确认回读
+### Snapshot
+```yaml
+- generic [ref=e2]:
+  - paragraph [ref=e3]: 受控浏览器：真实诊断组件与typed client，mock HTTP/合成就诊；非真实FHIR签署、患者或生产验证。
+  - button "切换到就诊B" [ref=e4]
+  - paragraph [ref=e5]: 当前合成就诊：enc-a
+  - paragraph [ref=e6]: 结果回读：0
+  - generic [ref=e7]:
+    - generic [ref=e8]:
+      - heading "本次就诊临床诊断 (ICD-10) 接诊临床诊断签署" [level=3] [ref=e9]:
+        - text: 本次就诊临床诊断 (ICD-10)
+        - generic [ref=e10]: 接诊临床诊断签署
+      - generic [ref=e11]: 待确认
+    - generic [ref=e12]:
+      - text: 选择常用诊断
+      - combobox "选择常用诊断" [ref=e13]:
+        - option "请医生主动选择诊断"
+        - 'option "急性上呼吸道感染 (ICD-10: J06.9)" [selected]'
+        - 'option "原发性高血压 (ICD-10: I10)"'
+        - 'option "2型糖尿病 (ICD-10: E11.9)"'
+        - 'option "痛风 (ICD-10: M10.9)"'
+        - 'option "胃炎 (ICD-10: K29.7)"'
+        - 'option "急性支气管炎 (ICD-10: J20.9)"'
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - generic [aria-hidden] [ref=e16]: 🔍
+        - searchbox "输入诊断名称或编码（手工连续性，不代替正式签署）" [ref=e17]
+      - button [ref=e22] [cursor=pointer]:
+        - generic [aria-hidden] [ref=e23]: ✓
+        - strong [ref=e19]: 急性上呼吸道感染 (J06.9)
+    - group [ref=e20]:
+      - generic "手动输入诊断编码" [ref=e21]
+```
+
+### Ran Playwright code
+```js
+await page.getByRole('button', { name: '急性上呼吸道感染 (J06.9)' }).click();
+```
+### Page
+- Page URL: http://127.0.0.1:5181/
+### Modal state
+- ["confirm" dialog with message "确定将【急性上呼吸道感染 (J06.9)】作为当前接诊的正式临床诊断签署并确认？签署后将作为法定事实写入临床记录。"]: can be handled by dialog-accept or dialog-dismiss
+### Snapshot
+- [Snapshot](.playwright-cli\page-2026-10-08T10-34-47-728Z.yml)
+
+### Page
+- Page URL: http://127.0.0.1:5181/
+- Page Title: ACI-0325 受控诊断确认回读
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli\console-2026-10-08T10-34-44-566Z.log#L2
+
+### Page
+- Page URL: http://127.0.0.1:5181/
+- Page Title: ACI-0325 受控诊断确认回读
+- Console: 1 errors, 0 warnings
+### Snapshot
+```yaml
+- generic [ref=e2]:
+  - paragraph [ref=e3]: 受控浏览器：真实诊断组件与typed client，mock HTTP/合成就诊；非真实FHIR签署、患者或生产验证。
+  - button "切换到就诊B" [ref=e4]
+  - paragraph [ref=e5]: 当前合成就诊：enc-a
+  - paragraph [ref=e6]: 结果回读：0
+  - generic [ref=e7]:
+    - generic [ref=e8]:
+      - heading "本次就诊临床诊断 (ICD-10) 接诊临床诊断签署" [level=3] [ref=e9]:
+        - text: 本次就诊临床诊断 (ICD-10)
+        - generic [ref=e10]: 接诊临床诊断签署
+      - generic [ref=e11]: 待确认
+    - generic [ref=e12]:
+      - text: 选择常用诊断
+      - combobox "选择常用诊断" [disabled] [ref=e13]:
+        - option "请医生主动选择诊断"
+        - 'option "急性上呼吸道感染 (ICD-10: J06.9)" [selected]'
+        - 'option "原发性高血压 (ICD-10: I10)"'
+        - 'option "2型糖尿病 (ICD-10: E11.9)"'
+        - 'option "痛风 (ICD-10: M10.9)"'
+        - 'option "胃炎 (ICD-10: K29.7)"'
+        - 'option "急性支气管炎 (ICD-10: J20.9)"'
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - generic [aria-hidden] [ref=e16]: 🔍
+        - searchbox "输入诊断名称或编码（手工连续性，不代替正式签署）" [disabled] [ref=e17]
+      - button [disabled] [ref=e22] [cursor=pointer]:
+        - generic [aria-hidden] [ref=e23]: ✓
+        - strong [ref=e19]: 急性上呼吸道感染 (J06.9)
+    - group [ref=e20]:
+      - generic "手动输入诊断编码" [ref=e21]
+    - alert [ref=e24]: 受控测试：确认结果待核实
+    - status [ref=e25]:
+      - paragraph [ref=e26]: 原诊断确认结果待核实。请保留原操作，不要新建签署；手工病历仍可继续。
+      - group [ref=e27]:
+        - generic "查看原操作核对编号" [ref=e28]
+      - button "重新核对原确认" [ref=e29]
+```
+
+### Result
+{
+  "result": "PASS",
+  "recoveryVisible": true,
+  "manualDetailsClosed": true,
+  "newSignatureBlocked": true
+}
+### Ran Playwright code
+```js
+await page.evaluate('()=>{const b=Array.from(document.querySelectorAll(\'button\')).find(b=>b.textContent.includes(\'重新核对原确认\'));const p=Array.from(document.querySelectorAll(\'p\')).find(p=>p.textContent.includes(\'原诊断确认结果待核实\'));if(!b||b.closest(\'details\')||!b.getBoundingClientRect().height||!p||p.closest(\'details\')||document.querySelector(\'details\').open||!document.querySelector(\'select\').disabled)throw Error(\'Recovery visibility/blocking regression\');return {result:\'PASS\',recoveryVisible:true,manualDetailsClosed:true,newSignatureBlocked:true};}');
+```
+
+### Result
+- [Screenshot of viewport](./aci0325-visible-blocked.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ./aci0325-visible-blocked.png
+await page.screenshot({
+  path: './aci0325-visible-blocked.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+### Ran Playwright code
+```js
+await page.getByRole('button', { name: '重新核对原确认' }).click();
+```
+### Page
+- Page URL: http://127.0.0.1:5181/
+- Console: 1 errors, 0 warnings
+### Modal state
+- ["confirm" dialog with message "按原确认核对或完成【急性上呼吸道感染 (J06.9)】的诊断确认？如原确认已成功，仅返回原结果；如尚未执行，将完成本次原确认。继续？"]: can be handled by dialog-accept or dialog-dismiss
+### Snapshot
+- [Snapshot](.playwright-cli\page-2026-10-08T10-34-50-934Z.yml)
+
+### Page
+- Page URL: http://127.0.0.1:5181/
+- Page Title: ACI-0325 受控诊断确认回读
+- Console: 1 errors, 0 warnings
+
+### Page
+- Page URL: http://127.0.0.1:5181/
+- Page Title: ACI-0325 受控诊断确认回读
+- Console: 1 errors, 0 warnings
+### Snapshot
+```yaml
+- generic [ref=e2]:
+  - paragraph [ref=e3]: 受控浏览器：真实诊断组件与typed client，mock HTTP/合成就诊；非真实FHIR签署、患者或生产验证。
+  - button "切换到就诊B" [ref=e4]
+  - paragraph [ref=e5]: 当前合成就诊：enc-a
+  - paragraph [ref=e6]: 结果回读：1
+  - generic [ref=e7]:
+    - generic [ref=e8]:
+      - heading "本次就诊临床诊断 (ICD-10) 接诊临床诊断签署" [level=3] [ref=e9]:
+        - text: 本次就诊临床诊断 (ICD-10)
+        - generic [ref=e10]: 接诊临床诊断签署
+      - generic [ref=e11]: 待确认
+    - generic [ref=e12]:
+      - text: 选择常用诊断
+      - combobox "选择常用诊断" [ref=e13]:
+        - option "请医生主动选择诊断"
+        - 'option "急性上呼吸道感染 (ICD-10: J06.9)" [selected]'
+        - 'option "原发性高血压 (ICD-10: I10)"'
+        - 'option "2型糖尿病 (ICD-10: E11.9)"'
+        - 'option "痛风 (ICD-10: M10.9)"'
+        - 'option "胃炎 (ICD-10: K29.7)"'
+        - 'option "急性支气管炎 (ICD-10: J20.9)"'
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - generic [aria-hidden] [ref=e16]: 🔍
+        - searchbox "输入诊断名称或编码（手工连续性，不代替正式签署）" [ref=e17]
+      - button [ref=e22] [cursor=pointer]:
+        - generic [aria-hidden] [ref=e23]: ✓
+        - strong [ref=e19]: 急性上呼吸道感染 (J06.9)
+    - group [ref=e20]:
+      - generic "手动输入诊断编码" [ref=e21]
+```
+
+### Result
+{
+  "result": "PASS",
+  "writes": 1,
+  "requests": 2,
+  "sameKey": true,
+  "samePayload": true,
+  "readbacks": 1
+}
+### Ran Playwright code
+```js
+await page.evaluate('async()=>{const s=await(await fetch(\'/fixture/state\')).json();if(s.writes!==1||s.posts.length!==2||s.posts[0].key!==s.posts[1].key||JSON.stringify(s.posts[0].body)!==JSON.stringify(s.posts[1].body)||document.querySelector(\'[data-testid=readbacks]\').textContent!==\'结果回读：1\')throw Error(\'Original operation not recovered\');return {result:\'PASS\',writes:1,requests:2,sameKey:true,samePayload:true,readbacks:1};}');
+```
+
+### Result
+- [Screenshot of viewport](./aci0325-visible-recovered.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as ./aci0325-visible-recovered.png
+await page.screenshot({
+  path: './aci0325-visible-recovered.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+### Result
+undefined
+### Ran Playwright code
+```js
+await page.evaluate('async()=>{await fetch(\'/fixture/reset\',{method:\'POST\',headers:{\'Content-Type\':\'application/json\'},body:JSON.stringify({mode:\'delayed-success\'})});}');
+```
+
+### Ran Playwright code
+```js
+await page.reload();
+```
+### Page
+- Page URL: http://127.0.0.1:5181/
+- Page Title: ACI-0325 受控诊断确认回读
+### Snapshot
+- [Snapshot](.playwright-cli\page-2026-10-08T10-34-56-016Z.yml)
+### Events
+- New console entries: .playwright-cli\console-2026-10-08T10-34-44-566Z.log#L3
+
+### Page
+- Page URL: http://127.0.0.1:5181/
+- Page Title: ACI-0325 受控诊断确认回读
+### Snapshot
+```yaml
+- generic [ref=f1e2]:
+  - paragraph [ref=f1e3]: 受控浏览器：真实诊断组件与typed client，mock HTTP/合成就诊；非真实FHIR签署、患者或生产验证。
+  - button "切换到就诊B" [ref=f1e4]
+  - paragraph [ref=f1e5]: 当前合成就诊：enc-a
+  - paragraph [ref=f1e6]: 结果回读：0
+  - generic [ref=f1e7]:
+    - generic [ref=f1e8]:
+      - heading "本次就诊临床诊断 (ICD-10) 接诊临床诊断签署" [level=3] [ref=f1e9]:
+        - text: 本次就诊临床诊断 (ICD-10)
+        - generic [ref=f1e10]: 接诊临床诊断签署
+      - generic [ref=f1e11]: 待确认
+    - generic [ref=f1e12]:
+      - text: 选择常用诊断
+      - combobox "选择常用诊断" [ref=f1e13]:
+        - option "请医生主动选择诊断" [selected]
+        - 'option "急性上呼吸道感染 (ICD-10: J06.9)"'
+        - 'option "原发性高血压 (ICD-10: I10)"'
+        - 'option "2型糖尿病 (ICD-10: E11.9)"'
+        - 'option "痛风 (ICD-10: M10.9)"'
+        - 'option "胃炎 (ICD-10: K29.7)"'
+        - 'option "急性支气管炎 (ICD-10: J20.9)"'
+    - generic [ref=f1e14]:
+      - generic [ref=f1e15]:
+        - generic [aria-hidden] [ref=f1e16]: 🔍
+        - searchbox "输入诊断名称或编码（手工连续性，不代替正式签署）" [ref=f1e17]
+      - button [disabled] [ref=f1e18] [cursor=pointer]:
+        - strong [ref=f1e19]: 请先选择诊断
+    - group [ref=f1e20]:
+      - generic "手动输入诊断编码" [ref=f1e21]
+```
+
+### Ran Playwright code
+```js
+await page.getByLabel('选择常用诊断请医生主动选择诊断急性上呼吸道感染 (ICD-').selectOption('J06.9');
+```
+### Page
+- Page URL: http://127.0.0.1:5181/
+- Page Title: ACI-0325 受控诊断确认回读
+### Snapshot
+- [Snapshot](.playwright-cli\page-2026-10-08T10-34-56-711Z.yml)
+
+### Page
+- Page URL: http://127.0.0.1:5181/
+- Page Title: ACI-0325 受控诊断确认回读
+### Snapshot
+```yaml
+- generic [ref=f1e2]:
+  - paragraph [ref=f1e3]: 受控浏览器：真实诊断组件与typed client，mock HTTP/合成就诊；非真实FHIR签署、患者或生产验证。
+  - button "切换到就诊B" [ref=f1e4]
+  - paragraph [ref=f1e5]: 当前合成就诊：enc-a
+  - paragraph [ref=f1e6]: 结果回读：0
+  - generic [ref=f1e7]:
+    - generic [ref=f1e8]:
+      - heading "本次就诊临床诊断 (ICD-10) 接诊临床诊断签署" [level=3] [ref=f1e9]:
+        - text: 本次就诊临床诊断 (ICD-10)
+        - generic [ref=f1e10]: 接诊临床诊断签署
+      - generic [ref=f1e11]: 待确认
+    - generic [ref=f1e12]:
+      - text: 选择常用诊断
+      - combobox "选择常用诊断" [ref=f1e13]:
+        - option "请医生主动选择诊断"
+        - 'option "急性上呼吸道感染 (ICD-10: J06.9)" [selected]'
+        - 'option "原发性高血压 (ICD-10: I10)"'
+        - 'option "2型糖尿病 (ICD-10: E11.9)"'
+        - 'option "痛风 (ICD-10: M10.9)"'
+        - 'option "胃炎 (ICD-10: K29.7)"'
+        - 'option "急性支气管炎 (ICD-10: J20.9)"'
+    - generic [ref=f1e14]:
+      - generic [ref=f1e15]:
+        - generic [aria-hidden] [ref=f1e16]: 🔍
+        - searchbox "输入诊断名称或编码（手工连续性，不代替正式签署）" [ref=f1e17]
+      - button [ref=f1e22] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f1e23]: ✓
+        - strong [ref=f1e19]: 急性上呼吸道感染 (J06.9)
+    - group [ref=f1e20]:
+      - generic "手动输入诊断编码" [ref=f1e21]
+```
+
+### Ran Playwright code
+```js
+await page.getByRole('button', { name: '急性上呼吸道感染 (J06.9)' }).click();
+```
+### Page
+- Page URL: http://127.0.0.1:5181/
+### Modal state
+- ["confirm" dialog with message "确定将【急性上呼吸道感染 (J06.9)】作为当前接诊的正式临床诊断签署并确认？签署后将作为法定事实写入临床记录。"]: can be handled by dialog-accept or dialog-dismiss
+### Snapshot
+- [Snapshot](.playwright-cli\page-2026-10-08T10-34-57-368Z.yml)
+
+### Page
+- Page URL: http://127.0.0.1:5181/
+- Page Title: ACI-0325 受控诊断确认回读
+
+### Page
+- Page URL: http://127.0.0.1:5181/
+- Page Title: ACI-0325 受控诊断确认回读
+### Snapshot
+```yaml
+- generic [ref=f1e2]:
+  - paragraph [ref=f1e3]: 受控浏览器：真实诊断组件与typed client，mock HTTP/合成就诊；非真实FHIR签署、患者或生产验证。
+  - button "切换到就诊B" [ref=f1e4]
+  - paragraph [ref=f1e5]: 当前合成就诊：enc-a
+  - paragraph [ref=f1e6]: 结果回读：0
+  - generic [ref=f1e7]:
+    - generic [ref=f1e8]:
+      - heading "本次就诊临床诊断 (ICD-10) 接诊临床诊断签署" [level=3] [ref=f1e9]:
+        - text: 本次就诊临床诊断 (ICD-10)
+        - generic [ref=f1e10]: 接诊临床诊断签署
+      - generic [ref=f1e11]: 待确认
+    - generic [ref=f1e12]:
+      - text: 选择常用诊断
+      - combobox "选择常用诊断" [disabled] [ref=f1e13]:
+        - option "请医生主动选择诊断"
+        - 'option "急性上呼吸道感染 (ICD-10: J06.9)" [selected]'
+        - 'option "原发性高血压 (ICD-10: I10)"'
+        - 'option "2型糖尿病 (ICD-10: E11.9)"'
+        - 'option "痛风 (ICD-10: M10.9)"'
+        - 'option "胃炎 (ICD-10: K29.7)"'
+        - 'option "急性支气管炎 (ICD-10: J20.9)"'
+    - generic [ref=f1e14]:
+      - generic [ref=f1e15]:
+        - generic [aria-hidden] [ref=f1e16]: 🔍
+        - searchbox "输入诊断名称或编码（手工连续性，不代替正式签署）" [disabled] [ref=f1e17]
+      - button [disabled] [ref=f1e22] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f1e23]: ✓
+        - strong [ref=f1e19]: 急性上呼吸道感染 (J06.9)
+    - group [ref=f1e20]:
+      - generic "手动输入诊断编码" [ref=f1e21]
+```
+
+### Ran Playwright code
+```js
+await page.getByRole('button', { name: '切换到就诊B' }).click();
+```
+### Page
+- Page URL: http://127.0.0.1:5181/
+- Page Title: ACI-0325 受控诊断确认回读
+### Snapshot
+- [Snapshot](.playwright-cli\page-2026-10-08T10-35-04-933Z.yml)

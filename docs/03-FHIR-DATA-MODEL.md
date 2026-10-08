@@ -88,3 +88,7 @@ ScribeSession、TranscriptSegment、ClinicalFact 和 DraftClinicalNote 属于辅
 ## ACI-0324 W04来源预览子项
 
 NHC临床2.0来源DRAFT预览与WHO ICD-10正式目录分开；主码/附加码/附加专用条目/停用关系保留。DRAFT来源不成为Condition编码事实，2021原件不冒充2022现行汇总。来源纳入及current接线、医师确认/FHIR回读需后续受控切片，现有正式签署合同不改。详见governance/ACI-0324-W04-DIAGNOSIS-SOURCE-PREVIEW.md。
+
+## ACI-0325 W04原确认结果回读软件后继
+
+原成功Condition仅按原意图幂等引用与resource ID/version、精确scope/Patient/Encounter及完整system+code恢复；失败不再写，敏感读取必需审计失败关闭。页面保留原键/请求，普通路径显示阻断与恢复，切就诊/配置丢弃旧响应。受控组件/HTTP和固定安全回归不代表真实FHIR/E2E。详见[ACI-0325](./governance/ACI-0325-W04-DIAGNOSIS-READBACK.md)。

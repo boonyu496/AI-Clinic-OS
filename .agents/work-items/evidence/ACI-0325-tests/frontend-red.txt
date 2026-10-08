@@ -1,0 +1,60 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0323-w11-verification/Clinic Management System/apps/doctor-web
+
+ ❯ src/workspace/EncounterDiagnosisPanel.test.tsx (5 tests | 2 failed | 3 skipped) 157ms
+     × drops a late success after encounter A to B to A without invoking old readback 124ms
+     × a late failure cannot show an old patient's error or hold the new diagnosis button 33ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/workspace/EncounterDiagnosisPanel.test.tsx > W04 diagnosis confirmation context isolation > drops a late success after encounter A to B to A without invoking old readback
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array []
+
+
+Number of calls: 1
+
+ ❯ src/workspace/EncounterDiagnosisPanel.test.tsx:40:29
+     38|     view.rerender(<EncounterDiagnosisPanel {...props} encounterId="enc…
+     39|     await act(async()=>{release();await pending});
+     40|     expect(oldReadback).not.toHaveBeenCalled();expect(newReadback).not…
+       |                             ^
+     41|   });
+     42|   it("a late failure cannot show an old patient's error or hold the ne…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/workspace/EncounterDiagnosisPanel.test.tsx > W04 diagnosis confirmation context isolation > a late failure cannot show an old patient's error or hold the new diagnosis button
+Error: expect(element).not.toBeDisabled()
+
+Received element is disabled:
+  <button
+  class="v4-dx-golden-pill"
+  disabled=""
+  title="点击签署确认为当前接诊诊断"
+  type="button"
+/>
+ ❯ src/workspace/EncounterDiagnosisPanel.test.tsx:51:62
+     49|     view.rerender(<EncounterDiagnosisPanel {...props} encounterId="enc…
+     50|     fireEvent.change(screen.getByLabelText("选择常用诊断"),{target:{value:"J…
+     51|     expect(screen.getByRole("button",{name:/急性上呼吸道感染/})).not.toBeDisab…
+       |                                                              ^
+     52|     await act(async()=>{reject(new Error("old encounter readback faile…
+     53|     expect(screen.queryByRole("alert")).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 skipped (5)
+   Start at  17:41:37
+   Duration  2.91s (transform 80ms, setup 501ms, import 120ms, tests 157ms, environment 1.89s)
+
+undefined
+C:\Users\陈雨\.codex\worktrees\aci0323-w11-verification\Clinic Management System\apps\doctor-web:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/workspace/EncounterDiagnosisPanel.test.tsx -t "W04 diagnosis" "--maxWorkers=2"

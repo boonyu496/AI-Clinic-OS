@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0323-w11-verification/Clinic Management System/services/integration
+
+
+ Test Files  7 passed (7)
+      Tests  163 passed (163)
+   Start at  18:07:42
+   Duration  2.49s (transform 1.65s, setup 0ms, import 2.66s, tests 651ms, environment 1ms)
+

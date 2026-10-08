@@ -1,18 +1,15 @@
 # AI 在岗状态（唯一在岗锁）
 
 - 状态：FREE
-- 在岗主体：codex@host
-- 上岗时间：2026-10-08 本轮W04来源切片
-- 最后活动时间：2026-10-08T09:09:02.369Z
-- 离岗时间：2026-10-08T09:09:02.369Z
-- 当前主线任务：ACI-0324/W04来源DRAFT解析与预览合同完成，待独立复核；完整W04/current/FHIR仍未完成
-- 关联工单：ACI-0324
-- 起始/Parent SHA：b2a90a3e64a1cab1a5c313eb83538f67843163c5
-- Candidate SHA：见共享 .agents/work-items/evidence/ACI-0324-candidate.json 外链pin
-- 允许修改路径：仅本工单已冻结allowed_paths；共享业务/index与旧接受源码/AP/VR/tag保全
-- 完成检查：Python9、实际XLS重复byte/digest、TS31/0skip、临床80、type/build/built JS/lint/format/Schema3/治理及需求本地PASS；不是临床/FHIR或生产验收
-- 结果指针：AI-HANDOFF最新记录、ACI-0324工单/交接/implementation-tests/source-and-boundary、W04后继报告
-- 剩余风险：2021原件非2022汇总；当前目标源/使用/临床适用及current接线/FHIR/前端E2E未齐，W04 PARTIAL/W06不放行；W11真实设备/ASR/runtime开
-- 下一步明确动作：不同AI exact复核来源软件；补目标源/许可/适用/system合同后另开最小current/FHIR后继，不将DRAFT升格
-- 所有权/权限/审计/临床安全：FHIR事实源和医师确认/作用域/审计不变；公开来源DRAFT仅离线预览，无真实临床/ERP/Provider写入
-- 保护边界：无push/merge/deploy/SSH，原接受与共享业务/index保全
+- 在岗主体：无（上一主体codex@host）
+- 最后活动时间：2026-10-08T10:42:06.222Z
+- 离岗时间：2026-10-08T10:42:06.222Z
+- 当前主线任务：ACI-0325 W04诊断原结果精确回读/原键恢复/切就诊隔离待不同AI独立复核
+- 关联工单：ACI-0325
+- 起始/Parent SHA：945a4ea2062fe2dd9d12fc4fb976c64b82c6c7b0
+- Candidate SHA：见共享.agents/work-items/evidence/ACI-0325-candidate.json（外链exact pin）
+- 隔离工作树：C:/Users/陈雨/.codex/worktrees/aci0323-w11-verification/Clinic Management System
+- 允许修改路径：035工单allowed_paths；共享树仅治理与交接，业务/index保全
+- 结果指针：AI-HANDOFF最新记录、035implementation-tests及handoff
+- 剩余风险：独立复核/所有者接受/真实FHIR与现行目录未完成；完整W04 PARTIAL、W06不越过、GO_LIVE_WITHHELD
+- 下一步明确动作：非实施AI复核035精确候选并出VR，所有者再决定；无push/merge/deploy/SSH

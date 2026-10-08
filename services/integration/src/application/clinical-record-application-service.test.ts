@@ -31,6 +31,7 @@ function gateway(
       .fn()
       .mockResolvedValue({ id: "allergy-1", version: "2" }),
     findVitalSignByIdempotencyReference: vi.fn(),
+    findConditionByIdempotencyReference: vi.fn(),
     findAllergyByIdempotencyReference: vi.fn(),
     ...overrides,
   } as ClinicalRecordGateway;
@@ -831,4 +832,205 @@ describe("ClinicalRecordApplicationService", () => {
     ).rejects.toMatchObject({ code: "DIAGNOSIS_CATALOG_UNAVAILABLE" });
     expect(createCondition).not.toHaveBeenCalled();
   });
+});
+
+describe("W04 exact confirmed diagnosis replay", () => {
+  const confirmed = () => ({
+    id: "condition-original",
+    version: "7",
+    encounterId: "encounter-1",
+    clinicalStatus: "active" as const,
+    verificationStatus: "confirmed" as const,
+    code: [{ system: "http://hl7.org/fhir/sid/icd-10", code: "I10" }],
+  });
+  const input = () => ({
+    context,
+    actor,
+    encounterId: "encounter-1",
+    correlationId: "corr-replay",
+    idempotencyKey: "same-original-key",
+    condition: {
+      encounterId: "encounter-1",
+      code: confirmed().code,
+      clinicalStatus: "active" as const,
+      verificationStatus: "confirmed" as const,
+    },
+  });
+  function succeeded() {
+    return intentRepository({
+      begin: vi.fn().mockResolvedValue({
+        id: "intent-original",
+        idempotencyReference: "a".repeat(64),
+        isReplay: true,
+        status: "SUCCEEDED",
+        resourceType: "Condition",
+        resourceId: "condition-original",
+        resourceVersion: "7",
+      }),
+    });
+  }
+  it("returns the original operation resource instead of an earlier same-code record", async () => {
+    const find = vi.fn().mockResolvedValue(confirmed());
+    const broad = vi
+      .fn()
+      .mockResolvedValue([{ ...confirmed(), id: "same-code-wrong-record" }]);
+    const create = vi.fn();
+    const recordRead = vi.fn().mockResolvedValue(undefined);
+    const service = new ClinicalRecordApplicationService({
+      gateway: gateway({
+        findConditionByIdempotencyReference: find,
+        listConditions: broad,
+        createCondition: create,
+      }),
+      accessAuditRepository: { recordRead },
+      writeIntentRepository: succeeded(),
+    });
+    await expect(service.confirmCondition(input())).resolves.toMatchObject({
+      id: "condition-original",
+      version: "7",
+    });
+    expect(find).toHaveBeenCalledWith(
+      context,
+      "patient-1",
+      "encounter-1",
+      "a".repeat(64),
+    );
+    expect(broad).not.toHaveBeenCalled();
+    expect(create).not.toHaveBeenCalled();
+    expect(recordRead).toHaveBeenCalledWith(
+      expect.objectContaining({
+        context,
+        actorId: actor.id,
+        patientId: "patient-1",
+        encounterId: "encounter-1",
+        correlationId: "corr-replay",
+        resourceIds: ["Condition/condition-original"],
+      }),
+    );
+  });
+  it.each([
+    "missing",
+    "id",
+    "version",
+    "encounter",
+    "namespace",
+    "status",
+    "codes",
+  ])(
+    "cannot write again or return an unverified successful replay: %s",
+    async (field) => {
+      const item = confirmed();
+      if (field === "id") item.id = "other-condition";
+      if (field === "version") item.version = "8";
+      if (field === "encounter") item.encounterId = "encounter-2";
+      if (field === "namespace")
+        item.code[0]!.system = "urn:ai-clinic:nhc-icd10-clinical:2.0";
+      if (field === "status")
+        (item as { verificationStatus: string }).verificationStatus =
+          "entered-in-error";
+      if (field === "codes")
+        item.code.push({
+          system: "http://hl7.org/fhir/sid/icd-10",
+          code: "J06.9",
+        });
+      const create = vi
+        .fn()
+        .mockResolvedValue({ id: "new-duplicate", version: "1" });
+      const repository = succeeded();
+      const recordRead = vi.fn();
+      const service = new ClinicalRecordApplicationService({
+        gateway: gateway({
+          findConditionByIdempotencyReference: vi
+            .fn()
+            .mockResolvedValue(field === "missing" ? undefined : item),
+          listConditions: vi
+            .fn()
+            .mockResolvedValue(field === "missing" ? [] : [item]),
+          createCondition: create,
+        }),
+        accessAuditRepository: { recordRead },
+        writeIntentRepository: repository,
+      });
+      await expect(service.confirmCondition(input())).rejects.toMatchObject({
+        code: "CLINICAL_WRITE_REPLAY_UNAVAILABLE",
+      });
+      expect(create).not.toHaveBeenCalled();
+      expect(repository.recordSuccess).not.toHaveBeenCalled();
+      expect(repository.recordFailure).not.toHaveBeenCalled();
+      expect(repository.markOutcomeUnknown).not.toHaveBeenCalled();
+      expect(recordRead).not.toHaveBeenCalled();
+    },
+  );
+  it("requires read audit before returning the original successful result", async () => {
+    const create = vi.fn();
+    const repository = succeeded();
+    const service = new ClinicalRecordApplicationService({
+      gateway: gateway({
+        findConditionByIdempotencyReference: vi
+          .fn()
+          .mockResolvedValue(confirmed()),
+        listConditions: vi.fn().mockResolvedValue([confirmed()]),
+        createCondition: create,
+      }),
+      accessAuditRepository: {
+        recordRead: vi.fn().mockRejectedValue(new Error("audit unavailable")),
+      },
+      writeIntentRepository: repository,
+    });
+    await expect(service.confirmCondition(input())).rejects.toMatchObject({
+      code: "CLINICAL_AUDIT_UNAVAILABLE",
+    });
+    expect(create).not.toHaveBeenCalled();
+    expect(repository.recordSuccess).not.toHaveBeenCalled();
+  });
+  it("maps a failed source read without exposing the cause or retrying the write", async () => {
+    const create = vi.fn();
+    const recordRead = vi.fn();
+    const repository = succeeded();
+    const service = new ClinicalRecordApplicationService({
+      gateway: gateway({
+        findConditionByIdempotencyReference: vi
+          .fn()
+          .mockRejectedValue(new Error("untrusted upstream details")),
+        createCondition: create,
+      }),
+      accessAuditRepository: { recordRead },
+      writeIntentRepository: repository,
+    });
+    await expect(service.confirmCondition(input())).rejects.toMatchObject({
+      code: "CLINICAL_WRITE_REPLAY_UNAVAILABLE",
+    });
+    expect(create).not.toHaveBeenCalled();
+    expect(recordRead).not.toHaveBeenCalled();
+    expect(repository.markOutcomeUnknown).not.toHaveBeenCalled();
+  });
+  it.each([
+    "resourceType",
+    "resourceId",
+    "resourceVersion",
+    "idempotencyReference",
+  ])(
+    "an incomplete successful receipt cannot authorize a lookup or new write: %s",
+    async (field) => {
+      const repository = succeeded();
+      const receipt = await repository.begin({} as never);
+      (receipt as unknown as Record<string, unknown>)[field] = undefined;
+      repository.begin = vi.fn().mockResolvedValue(receipt);
+      const find = vi.fn();
+      const create = vi.fn();
+      const service = new ClinicalRecordApplicationService({
+        gateway: gateway({
+          findConditionByIdempotencyReference: find,
+          createCondition: create,
+        }),
+        accessAuditRepository: { recordRead: vi.fn() },
+        writeIntentRepository: repository,
+      });
+      await expect(service.confirmCondition(input())).rejects.toMatchObject({
+        code: "CLINICAL_WRITE_REPLAY_UNAVAILABLE",
+      });
+      expect(find).not.toHaveBeenCalled();
+      expect(create).not.toHaveBeenCalled();
+    },
+  );
 });

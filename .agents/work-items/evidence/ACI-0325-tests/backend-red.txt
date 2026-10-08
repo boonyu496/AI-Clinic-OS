@@ -1,0 +1,268 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0323-w11-verification/Clinic Management System/services/integration
+
+ ❯ src/application/clinical-record-application-service.test.ts (27 tests | 9 failed | 18 skipped) 20ms
+     × returns the original operation resource instead of an earlier same-code record 10ms
+     × cannot write again or return an unverified successful replay: missing 2ms
+     × cannot write again or return an unverified successful replay: id 1ms
+     × cannot write again or return an unverified successful replay: version 1ms
+     × cannot write again or return an unverified successful replay: encounter 1ms
+     × cannot write again or return an unverified successful replay: namespace 1ms
+     × cannot write again or return an unverified successful replay: status 1ms
+     × cannot write again or return an unverified successful replay: codes 1ms
+     × requires read audit before returning the original successful result 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/application/clinical-record-application-service.test.ts > W04 exact confirmed diagnosis replay > returns the original operation resource instead of an earlier same-code record
+AssertionError: expected { id: 'same-code-wrong-record', …(5) } to match object { id: 'condition-original', …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "id": "condition-original",
++   "id": "same-code-wrong-record",
+    "version": "7",
+  }
+
+ ❯ src/application/clinical-record-application-service.test.ts:860:52
+    858|       findConditionByIdempotencyReference: find, listConditions: broad…
+    859|     }), accessAuditRepository: { recordRead }, writeIntentRepository: …
+    860|     await expect(service.confirmCondition(input())).resolves.toMatchOb…
+       |                                                    ^
+    861|     expect(find).toHaveBeenCalledWith(context, "patient-1", "encounter…
+    862|     expect(broad).not.toHaveBeenCalled(); expect(create).not.toHaveBee…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  src/application/clinical-record-application-service.test.ts > W04 exact confirmed diagnosis replay > cannot write again or return an unverified successful replay: missing
+ FAIL  src/application/clinical-record-application-service.test.ts > W04 exact confirmed diagnosis replay > cannot write again or return an unverified successful replay: encounter
+AssertionError: promise resolved "{ id: 'new-duplicate', version: '1' }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "id": "new-duplicate",
++   "version": "1",
+  }
+
+ ❯ src/application/clinical-record-application-service.test.ts:883:54
+    881|         listConditions: vi.fn().mockResolvedValue(field === "missing" …
+    882|       }), accessAuditRepository: { recordRead }, writeIntentRepository…
+    883|       await expect(service.confirmCondition(input())).rejects.toMatchO…
+       |                                                      ^
+    884|       expect(create).not.toHaveBeenCalled(); expect(repository.recordS…
+    885|       expect(repository.recordFailure).not.toHaveBeenCalled(); expect(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  src/application/clinical-record-application-service.test.ts > W04 exact confirmed diagnosis replay > cannot write again or return an unverified successful replay: id
+AssertionError: promise resolved "{ id: 'other-condition', …(5) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "clinicalStatus": "active",
++   "code": [
++     {
++       "code": "I10",
++       "system": "http://hl7.org/fhir/sid/icd-10",
++     },
++   ],
++   "encounterId": "encounter-1",
++   "id": "other-condition",
++   "verificationStatus": "confirmed",
++   "version": "7",
+  }
+
+ ❯ src/application/clinical-record-application-service.test.ts:883:54
+    881|         listConditions: vi.fn().mockResolvedValue(field === "missing" …
+    882|       }), accessAuditRepository: { recordRead }, writeIntentRepository…
+    883|       await expect(service.confirmCondition(input())).rejects.toMatchO…
+       |                                                      ^
+    884|       expect(create).not.toHaveBeenCalled(); expect(repository.recordS…
+    885|       expect(repository.recordFailure).not.toHaveBeenCalled(); expect(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  src/application/clinical-record-application-service.test.ts > W04 exact confirmed diagnosis replay > cannot write again or return an unverified successful replay: version
+AssertionError: promise resolved "{ id: 'condition-original', …(5) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "clinicalStatus": "active",
++   "code": [
++     {
++       "code": "I10",
++       "system": "http://hl7.org/fhir/sid/icd-10",
++     },
++   ],
++   "encounterId": "encounter-1",
++   "id": "condition-original",
++   "verificationStatus": "confirmed",
++   "version": "8",
+  }
+
+ ❯ src/application/clinical-record-application-service.test.ts:883:54
+    881|         listConditions: vi.fn().mockResolvedValue(field === "missing" …
+    882|       }), accessAuditRepository: { recordRead }, writeIntentRepository…
+    883|       await expect(service.confirmCondition(input())).rejects.toMatchO…
+       |                                                      ^
+    884|       expect(create).not.toHaveBeenCalled(); expect(repository.recordS…
+    885|       expect(repository.recordFailure).not.toHaveBeenCalled(); expect(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  src/application/clinical-record-application-service.test.ts > W04 exact confirmed diagnosis replay > cannot write again or return an unverified successful replay: namespace
+AssertionError: promise resolved "{ id: 'condition-original', …(5) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "clinicalStatus": "active",
++   "code": [
++     {
++       "code": "I10",
++       "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++     },
++   ],
++   "encounterId": "encounter-1",
++   "id": "condition-original",
++   "verificationStatus": "confirmed",
++   "version": "7",
+  }
+
+ ❯ src/application/clinical-record-application-service.test.ts:883:54
+    881|         listConditions: vi.fn().mockResolvedValue(field === "missing" …
+    882|       }), accessAuditRepository: { recordRead }, writeIntentRepository…
+    883|       await expect(service.confirmCondition(input())).rejects.toMatchO…
+       |                                                      ^
+    884|       expect(create).not.toHaveBeenCalled(); expect(repository.recordS…
+    885|       expect(repository.recordFailure).not.toHaveBeenCalled(); expect(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  src/application/clinical-record-application-service.test.ts > W04 exact confirmed diagnosis replay > cannot write again or return an unverified successful replay: status
+AssertionError: promise resolved "{ id: 'condition-original', …(5) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "clinicalStatus": "active",
++   "code": [
++     {
++       "code": "I10",
++       "system": "http://hl7.org/fhir/sid/icd-10",
++     },
++   ],
++   "encounterId": "encounter-1",
++   "id": "condition-original",
++   "verificationStatus": "entered-in-error",
++   "version": "7",
+  }
+
+ ❯ src/application/clinical-record-application-service.test.ts:883:54
+    881|         listConditions: vi.fn().mockResolvedValue(field === "missing" …
+    882|       }), accessAuditRepository: { recordRead }, writeIntentRepository…
+    883|       await expect(service.confirmCondition(input())).rejects.toMatchO…
+       |                                                      ^
+    884|       expect(create).not.toHaveBeenCalled(); expect(repository.recordS…
+    885|       expect(repository.recordFailure).not.toHaveBeenCalled(); expect(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  src/application/clinical-record-application-service.test.ts > W04 exact confirmed diagnosis replay > cannot write again or return an unverified successful replay: codes
+AssertionError: promise resolved "{ id: 'condition-original', …(5) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "clinicalStatus": "active",
++   "code": [
++     {
++       "code": "I10",
++       "system": "http://hl7.org/fhir/sid/icd-10",
++     },
++     {
++       "code": "J06.9",
++       "system": "http://hl7.org/fhir/sid/icd-10",
++     },
++   ],
++   "encounterId": "encounter-1",
++   "id": "condition-original",
++   "verificationStatus": "confirmed",
++   "version": "7",
+  }
+
+ ❯ src/application/clinical-record-application-service.test.ts:883:54
+    881|         listConditions: vi.fn().mockResolvedValue(field === "missing" …
+    882|       }), accessAuditRepository: { recordRead }, writeIntentRepository…
+    883|       await expect(service.confirmCondition(input())).rejects.toMatchO…
+       |                                                      ^
+    884|       expect(create).not.toHaveBeenCalled(); expect(repository.recordS…
+    885|       expect(repository.recordFailure).not.toHaveBeenCalled(); expect(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  src/application/clinical-record-application-service.test.ts > W04 exact confirmed diagnosis replay > requires read audit before returning the original successful result
+AssertionError: promise resolved "{ id: 'condition-original', …(5) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "clinicalStatus": "active",
++   "code": [
++     {
++       "code": "I10",
++       "system": "http://hl7.org/fhir/sid/icd-10",
++     },
++   ],
++   "encounterId": "encounter-1",
++   "id": "condition-original",
++   "verificationStatus": "confirmed",
++   "version": "7",
+  }
+
+ ❯ src/application/clinical-record-application-service.test.ts:895:52
+    893|       listConditions: vi.fn().mockResolvedValue([confirmed()]), create…
+    894|     }), accessAuditRepository: { recordRead: vi.fn().mockRejectedValue…
+    895|     await expect(service.confirmCondition(input())).rejects.toMatchObj…
+       |                                                    ^
+    896|     expect(create).not.toHaveBeenCalled();expect(repository.recordSucc…
+    897|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 18 skipped (27)
+   Start at  17:41:37
+   Duration  455ms (transform 115ms, setup 0ms, import 207ms, tests 20ms, environment 0ms)
+
+undefined
+C:\Users\陈雨\.codex\worktrees\aci0323-w11-verification\Clinic Management System\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/application/clinical-record-application-service.test.ts -t "W04 exact" "--maxWorkers=2"

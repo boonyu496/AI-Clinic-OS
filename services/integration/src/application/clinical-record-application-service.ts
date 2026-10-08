@@ -337,18 +337,11 @@ export class ClinicalRecordApplicationService {
       payload: input.condition,
     });
     if (intent.status === "SUCCEEDED") {
-      const conditions = await this.dependencies.gateway.listConditions(
-        input.context,
+      return this.readSuccessfulConditionReplay(
+        input,
         encounter.patientId,
+        intent,
       );
-      const found = conditions.find(
-        (item) =>
-          item.encounterId === input.encounterId &&
-          item.code.some((c) =>
-            input.condition.code.some((req) => req.code === c.code),
-          ),
-      );
-      if (found) return found;
     }
     ensureFreshIntent(intent);
 
@@ -912,6 +905,77 @@ export class ClinicalRecordApplicationService {
       patientId,
       intent.resourceId,
     );
+  }
+
+  private async readSuccessfulConditionReplay(
+    input: {
+      context: RequestContext;
+      encounterId: string;
+      actor: ClinicalActor;
+      correlationId: string;
+      condition: ConditionRecordInput;
+    },
+    patientId: string,
+    intent: ClinicalWriteIntent,
+  ): Promise<ConditionDto> {
+    const unavailable = () =>
+      new AppError(
+        503,
+        "CLINICAL_WRITE_REPLAY_UNAVAILABLE",
+        "原诊断确认已成功，但结果目前无法核实。请保留原操作键核对原记录，不要重新签署。",
+        true,
+      );
+    if (
+      intent.resourceType !== "Condition" ||
+      !intent.resourceId ||
+      !intent.resourceVersion ||
+      !intent.idempotencyReference
+    )
+      throw unavailable();
+    let item: ConditionDto | undefined;
+    try {
+      item =
+        await this.dependencies.gateway.findConditionByIdempotencyReference(
+          input.context,
+          patientId,
+          input.encounterId,
+          intent.idempotencyReference,
+        );
+    } catch {
+      // A succeeded intent stays succeeded; a failed read never authorizes a write.
+      throw unavailable();
+    }
+    const codingKeys = (codes: readonly { system: string; code: string }[]) =>
+      codes
+        .map((coding) => JSON.stringify([coding.system, coding.code]))
+        .sort();
+    if (
+      !item ||
+      item.id !== intent.resourceId ||
+      item.version !== intent.resourceVersion ||
+      item.encounterId !== input.encounterId ||
+      item.verificationStatus !== "confirmed" ||
+      item.clinicalStatus !== input.condition.clinicalStatus ||
+      !Array.isArray(item.code) ||
+      JSON.stringify(codingKeys(item.code)) !==
+        JSON.stringify(codingKeys(input.condition.code))
+    )
+      throw unavailable();
+    try {
+      await this.dependencies.accessAuditRepository.recordRead({
+        context: input.context,
+        eventType: "CLINICAL_HISTORY_VIEWED",
+        patientId,
+        encounterId: input.encounterId,
+        actorId: input.actor.id,
+        actorRole: input.actor.role,
+        correlationId: input.correlationId,
+        resourceIds: [`Condition/${item.id}`],
+      });
+    } catch {
+      throw auditUnavailable("原诊断结果读取审计暂时不可用，未返回患者数据。");
+    }
+    return item;
   }
 
   private readSuccessfulAllergyReplay(

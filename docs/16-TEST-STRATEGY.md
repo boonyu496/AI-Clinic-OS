@@ -147,7 +147,6 @@ Doctor Web59文件306项通过，Integration定向4文件51项通过；多图片
 
 W02/B0新增受控入口 node infra/operations/release/release-production.mjs，合同见 infra/operations/release/README.md 与 docs/governance/ACI-0316-IMMUTABLE-RELEASE-GATE.md。使用 build/deploy/verify 分离阶段；正式发布必须绑定 exact 清洁候选、接受包含、签名批准、备份/停写/回滚与运行字节。旧镜像说明不能代替本入口。当前仅实施候选，未真实 Docker/远端 CI/生产验证，GO_LIVE_WITHHELD 不解除。
 
-
 ## 2026-10-08 ACI-0317软件后继
 
 W03隔离真实PG27场景、合成签名TLS IdP/模拟Compose与1795后端PASS；40环境skip不代表真实Dex/MFA/E2E。
@@ -167,3 +166,7 @@ ACI0320_TEST_DATABASE_URL仅指定独立测试数据库；clinical-scribe-captur
 ## W04 / ACI-0324 来源预览回归
 
 Python9个受控输入/输出保护反例；实际XLS两次全量byte/digest一致。ACI0324_TEST_PREVIEW_PATH仅指仓库外的真实官方DRAFT extract，preview/catalog/profile31项必须0 SKIP，临床service/routes/固定安全/包含80项回归。未给外部路径时SKIP不算全量验证；不等于当前目录、真实FHIR或临床签署验收。
+
+## ACI-0325 W04原确认结果回读软件后继
+
+原成功Condition仅按原意图幂等引用与resource ID/version、精确scope/Patient/Encounter及完整system+code恢复；失败不再写，敏感读取必需审计失败关闭。页面保留原键/请求，普通路径显示阻断与恢复，切就诊/配置丢弃旧响应。受控组件/HTTP和固定安全回归不代表真实FHIR/E2E。详见[ACI-0325](./governance/ACI-0325-W04-DIAGNOSIS-READBACK.md)。

@@ -90,7 +90,6 @@ Doctor Workspace、TCM、Pharmacy、Patient MiniApp 的详细产品规格会在�
 | [独立技术复核报告](governance/DRUG-IMPORT-VALIDATION-REPORT-2026-10-07.md)                        | PASS        | 由 `antigravity@host` 独立复核通过，定向测试、全量检查与负例全绿          |
 | [所有者签收与现场上线冻结记录](governance/DRUG-IMPORT-OWNER-ACCEPTANCE-AND-GO-LIVE-2026-10-07.md) | AP-APPROVED | 所有者明确授权签收与现场上线（AP-DRUG-IMPORT-20261007），基线已冻结防误改 |
 
-
 ## 2026-10-08 ACI-0317软件后继
 
 ACI-0316/W02已按直接指令登记AP-031601；ACI-0317/W03软件后继见 [返修说明](governance/ACI-0317-PLATFORM-IDENTITY-REPAIR.md)，待独立复核，非生产通过。
@@ -99,16 +98,18 @@ ACI-0316/W02已按直接指令登记AP-031601；ACI-0317/W03软件后继见 [返
 
 W03 与 W05 已按所有者直接指令分别登记 AP-031701 与 AP-031801；精确软件版本已接受，实际环境门禁保留。
 
-| 文档 | 状态 | 说明 |
-| --- | --- | --- |
+| 文档                                                                                        | 状态  | 说明                                                                     |
+| ------------------------------------------------------------------------------------------- | ----- | ------------------------------------------------------------------------ |
 | [ACI-0319 W07 医师显示与今日板恢复](./governance/ACI-0319-STAFF-DISPLAY-AND-TODAY-BOARD.md) | DRAFT | 隔离实施者测试候选；其他AI独立复核、所有者签收及真实Dex/FHIR验证待执行。 |
 
 ## ACI-0320 W11 数据库与设备后继
 
-| 文档 | 状态 | 说明 |
-| --- | --- | --- |
+| 文档                                                                         | 状态  | 说明                                                    |
+| ---------------------------------------------------------------------------- | ----- | ------------------------------------------------------- |
 | [W11软件后继与未验证矩阵](./governance/ACI-0320-SCRIBE-BINDING-SUCCESSOR.md) | DRAFT | 实际隔离PG回归及两处投影修复，待其他AI，完整W11不结案。 |
 
 | [W11手机停止确认与上传返修](./governance/ACI-0321-SCRIBE-STOP-UPLOAD-REPAIR.md) | DRAFT | ACI-0321软件后继，前端46/后端143受控回归；待累计独立复核，实体零分片根因未确认。 |
 
 | [W04官方目录来源预览](./governance/ACI-0324-W04-DIAGNOSIS-SOURCE-PREVIEW.md) | DRAFT | 全量来源解析与Integration DRAFT合同已实现；现行2022原件/使用条件/纳入和FHIR确认接线仍未完成。 |
+
+| [W04诊断原确认回读后继](./governance/ACI-0325-W04-DIAGNOSIS-READBACK.md) | DRAFT | 精确原结果、显式原键恢复及切就诊隔离软件自测；独立复核待，完整W04未通过。 |

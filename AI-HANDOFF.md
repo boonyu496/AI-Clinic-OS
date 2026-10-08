@@ -20517,3 +20517,13 @@ ode output/playwright/verify-adaptive-excel-intake.cjs：退出码 0，全 9 步
 - 实际检查：Python9、实际XLS两次全量byte/digest一致/已有输出拒绝、TS preview+catalog/profile31（实际外部JSON0skip）、clinical service/routes/固定安全/包含80、type/build/构建JS实际payload formal=false、ESLint/Prettier/Schema3/治理四检与需求本地校验PASS。严格trim首轮拒原件，改为保留原值+来源警示，没改旧临床规则；不把源草稿称临床签署验收。
 - 数据归属/权限/审计/安全：FHIR是正式诊断事实源；DRAFT公开编码来源不含Patient，不写临床/ERP、不增加API/DB/运行依赖。xlrd仅可选离线操作者工具，BSD/版本commit/wheelhash及成本已登记；同意/医师确认/tenant/clinic/auth/audit不变。
 - 剩余/下一步：其他AI按新exact Candidate/Parent逐路径复核软件；官方后续通知引用2022汇总版，当前2021原件不能冒称2022/当前。需目标完整原件、使用条件/临床纳入/system映射、current接线/真实FHIR回读及前端导航/并发等验证后才关闭W04，再W06。W11实体/ASR/runtime仍未验证；无push/merge/deploy/SSH。建议技能karpathy-guidelines、spreadsheets（只读来源核查）；离岗FREE。
+
+## 2026-10-08T10:42:06.222Z｜codex@host｜ACI-0325 W04诊断回读返修续接
+
+- 状态：IMPLEMENTED / TESTED / AWAITING_INDEPENDENT_VALIDATION；完整W04 PARTIAL / NOT_RELEASED，GO_LIVE_WITHHELD。
+- 目标/结果：续接上一Codex未提交切片，完成原成功意图精确resource/version/full coding回读及必需敏感读审计、原键同内容恢复、普通选择路径可见阻断/恢复、切就诊/配置迟到响应隔离；旧浏览器弹窗中断不能算PASS，本轮完整受控回放PASS。
+- 版本/文件：Parent 945a4ea2062fe2dd9d12fc4fb976c64b82c6c7b0，分支codex/aci0325-diagnosis-readback；exact Candidate/Tree/路径由共享外链ACI-0325-candidate.json记录。业务仅application、diagnosis panel、typed client及测试6路径；其余新035证据/治理/后继文档。两个W01旧接受客户端源按724535d4完整blob/raw保管，旧AP/VR/tag保持。
+- 实际检查：本轮前端30、后端102、固定安全/目录/包含46全部0skip；全包typecheck/build、变更eslint/format、strict schema3及需求/发布门禁tests70 PASS；受控真实Chromium390×844+实际组件/client+mock HTTP原键两请求只写1次、恢复回读1、15秒迟到成功切B后0回读。旧红测9/2和脚本等待语法错误保留；脚本修正不改accepted业务。详细命令/边界见implementation-tests和ACI-0325-tests。
+- 数据归属/权限/审计/临床安全：FHIR事实源及医师确认/资格/scope保持；敏感读审计失败关闭，不自动签署、不扩大目录、不写真实Patient/ERP/provider。无新API/迁移/依赖或政策。
+- 阻塞/剩余：尚无本候选不同AI独立VR/所有者接受；真实FHIR/OIDC/数据库/生产E2E、现行目录许可/纳入未完成，W06不越过，W11设备/ASR/runtime未齐；原键仅组件存活期保留，刷新后需受控对账。共享业务/index不合入，无push/merge/deploy/SSH。
+- 下一步：其他AI隔离exact候选，按Parent/pin逐路径及红绿/安全/browser/schema/治理/发布拒绝复核，出独立VR再交所有者；不引用0324旧PASS替代035验收。建议技能diagnosing-bugs、karpathy-guidelines、playwright；离岗FREE。

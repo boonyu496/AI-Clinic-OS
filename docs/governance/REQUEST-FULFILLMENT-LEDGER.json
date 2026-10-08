@@ -202,8 +202,8 @@
         "integrity_sha256": "206970fb225b28a6b8f6f502e5d96e6e0baa6e4b8d0bdab7a7a0e0836f1ded2d"
       },
       "implementation_evidence_ref": {
-        "uri": "repo://.agents/work-items/evidence/ACI-0321-W01-custody.json",
-        "integrity_sha256": "add7f16e498b0a867ab526df002e040b9a28925ea3811be0c01567cab4268737"
+        "uri": "repo://.agents/work-items/evidence/ACI-0325-W01-custody.json",
+        "integrity_sha256": "6de1ac65631b9b38443d98d5e7d249aeaca450d6c3d0712b5f05e2c3f76740e1"
       },
       "candidate_sha": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
       "validation_ref": {
@@ -446,7 +446,8 @@
         "REQ-W01"
       ],
       "work_item_ids": [
-        "ACI-0324"
+        "ACI-0324",
+        "ACI-0325"
       ],
       "allowed_change_paths": [
         "tools/knowledge-ingestion/scripts/parse_diagnosis_catalog.py",
@@ -480,7 +481,54 @@
         ".agents/work-items/evidence/ACI-0324-tests/overwrite-rejection.txt",
         ".agents/work-items/evidence/ACI-0324-tests/reader-hash.txt",
         ".agents/work-items/evidence/ACI-0324-implementation-tests.json",
-        ".agents/work-items/evidence/ACI-0324-source-and-boundary.json"
+        ".agents/work-items/evidence/ACI-0324-source-and-boundary.json",
+        "services/integration/src/application/clinical-record-application-service.ts",
+        "services/integration/src/application/clinical-record-application-service.test.ts",
+        "apps/doctor-web/src/workspace/EncounterDiagnosisPanel.tsx",
+        "apps/doctor-web/src/workspace/EncounterDiagnosisPanel.test.tsx",
+        "docs/governance/ACI-0325-W04-DIAGNOSIS-READBACK.md",
+        "docs/05-INTEGRATION-CONTRACT.md",
+        "docs/10-AUDIT-SPEC.md",
+        ".agents/work-items/ACI-0325.json",
+        ".agents/work-items/task-requests/ACI-0325.json",
+        ".agents/work-items/agent-outputs/ACI-0325.json",
+        ".agents/work-items/handoffs/ACI-0325.md",
+        ".agents/work-items/approvals/ACI-0324-owner-final-acceptance.json",
+        ".agents/work-items/evidence/ACI-0324-owner-acceptance-and-next-request.md",
+        ".agents/work-items/validation-reports/ACI-0324-VR-032401.json",
+        ".agents/work-items/validation-reports/ACI-0324-VR-032401.md",
+        ".agents/work-items/evidence/ACI-0324-candidate.json",
+        ".agents/work-items/evidence/ACI-0324-accepted-freeze.json",
+        "apps/doctor-web/src/api/clinic-api.ts",
+        "apps/doctor-web/src/api/clinic-api.test.ts",
+        ".agents/work-items/evidence/ACI-0325-tests/backend-red.txt",
+        ".agents/work-items/evidence/ACI-0325-tests/frontend-red.txt",
+        ".agents/work-items/evidence/ACI-0325-tests/backend-inherited-green.txt",
+        ".agents/work-items/evidence/ACI-0325-tests/frontend-inherited-green.txt",
+        ".agents/work-items/evidence/ACI-0325-tests/frontend30.txt",
+        ".agents/work-items/evidence/ACI-0325-tests/backend102.txt",
+        ".agents/work-items/evidence/ACI-0325-tests/safety46.txt",
+        ".agents/work-items/evidence/ACI-0325-tests/typecheck.txt",
+        ".agents/work-items/evidence/ACI-0325-tests/build.txt",
+        ".agents/work-items/evidence/ACI-0325-tests/lint.txt",
+        ".agents/work-items/evidence/ACI-0325-tests/browser.txt",
+        ".agents/work-items/evidence/ACI-0325-tests/browser-initial-incomplete.txt",
+        ".agents/work-items/evidence/ACI-0325-tests/visible-blocked.png",
+        ".agents/work-items/evidence/ACI-0325-tests/recovered.png",
+        ".agents/work-items/evidence/ACI-0325-tests/late-isolated.png",
+        ".agents/work-items/evidence/ACI-0325-tests/browser-repro.mjs",
+        ".agents/work-items/evidence/ACI-0325-tests/fixture-server.mjs",
+        ".agents/work-items/evidence/ACI-0325-tests/fixture-main.tsx",
+        ".agents/work-items/evidence/ACI-0325-tests/fixture-index.html",
+        ".agents/work-items/evidence/ACI-0325-tests/README.md",
+        ".agents/work-items/evidence/ACI-0325-W01-custody.json",
+        ".agents/work-items/evidence/ACI-0325-W01-custody/apps/doctor-web/src/api/clinic-api.test.ts",
+        ".agents/work-items/evidence/ACI-0325-W01-custody/apps/doctor-web/src/api/clinic-api.ts",
+        ".agents/work-items/evidence/ACI-0325-implementation-tests.json",
+        ".agents/work-items/evidence/ACI-0325-owner-task-request.md",
+        ".agents/work-items/evidence/ACI-0325-tests/gates70.txt",
+        ".agents/work-items/evidence/ACI-0325-tests/schema.txt",
+        ".agents/work-items/evidence/ACI-0325-shared-preservation.json"
       ],
       "release_batch_id": "B1",
       "target_environment": "https://clinic.boonai.cn/",
@@ -504,7 +552,7 @@
       "release_receipt_ref": null,
       "scope_decision_ref": null,
       "blocked_reason": "2021 public workbook is not 2022 summary; clinical adoption, authorized use and current catalog/FHIR confirmation integration still open.",
-      "next_action": "非实施者复核来源软件候选；完整W04待2022源/使用/临床纳入/current接线/FHIR回读，W06不越过。",
+      "next_action": "ACI-0325原键精确回读/切就诊隔离自测候选待独立复核；目录现行/采纳/FHIR完整W04未通过，W06不越过。",
       "historical_claims": []
     },
     {

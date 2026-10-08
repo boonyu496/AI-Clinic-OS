@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0323-w11-verification/Clinic Management System/apps/doctor-web
+
+
+ Test Files  4 passed (4)
+      Tests  72 passed (72)
+   Start at  18:07:42
+   Duration  11.10s (transform 1.30s, setup 1.57s, import 1.73s, tests 7.58s, environment 7.05s)
+

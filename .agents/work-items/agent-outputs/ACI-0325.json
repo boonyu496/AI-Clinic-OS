@@ -1,0 +1,136 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0325",
+  "correlation_id": "0325a001-2026-4316-a316-000000000002",
+  "causation_id": "0325a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0325-owner-task-request.md",
+        "integrity_sha256": "3845357569e29faf2670e0f28adbf105f70bc4341a717d0081e0449f82a6492e",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "签收后的W04软件续作，不是真实临床/生产授权"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-15T16:00:00Z",
+      "scope_hash": "9a798439234d927f4d27557b33f985935cce8e23e25bcccfbc5495b43dd3182f"
+    }
+  },
+  "message_id": "0325a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0325-implementation-tests.json",
+      "integrity_sha256": "ba8b5a5979d4845b78a0f484f91887ff1c92fc8809de8a5cc40cc6dd64be1d94",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者相称软件自测或保管，非独立验收"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0325-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0325-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "W04原成功Condition精确回读、原键恢复及切就诊隔离软件后继；受控自测通过，独立复核待，完整W04未通过。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0325-implementation-tests.json",
+      "integrity_sha256": "ba8b5a5979d4845b78a0f484f91887ff1c92fc8809de8a5cc40cc6dd64be1d94",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者相称软件自测或保管，非独立验收"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0325-W04-DIAGNOSIS-READBACK.md",
+      "integrity_sha256": "45c797e14bd860d43b4e26db2a073ebd25e17abb5242b8fdfb378281ef9f7104",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者相称软件自测或保管，非独立验收"
+    }
+  ],
+  "contracts_produced": [
+    "ConditionOriginalOperationReplay@W04"
+  ],
+  "risk_and_fallback": "原成功记录缺失/不匹配/读失败不重写；审计失败不返回；原键仅组件存活期保留，刷新后的持久恢复另行受控对账。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "先在实际service与React组件构造失败反馈回路：同码错记录/成功回执结果缺失或版本错/切人迟到成功与失败",
+      "成功原键只能使用原idempotencyReference与回执ID/version准确结果，全编码system+code与确认状态一致；缺失/错绑/读取失败不得新增Condition或改旧回执",
+      "敏感原结果读取沿既有审计事件/actor/context/resource/correlation，审计失败不返回结果、不重写原成功事件",
+      "切患者/profile变化、晚成功/晚失败不触发旧回读/状态；当前合法确认与人工确认保留；服务端schema/权限/scope/审计安全回归通过",
+      "新HIGH候选独立复核及所有者接受；数据目录现行/资料纳入与实际FHIR/browser运行矩阵仍显式未验证",
+      "当前页面内诊断确认保留原键/请求，未核实结果禁止新签署并按原键核对；typed client验证响应身份/编码/确认字段。刷新/跨标签恢复未覆盖，仍不关闭完整W04。"
+    ],
+    "blocked_by": [
+      "Other AI exact candidate review and owner gate",
+      "Current catalog/adoption and real FHIR E2E"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0325-implementation-tests.json",
+      "integrity_sha256": "ba8b5a5979d4845b78a0f484f91887ff1c92fc8809de8a5cc40cc6dd64be1d94",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者相称软件自测或保管，非独立验收"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0325-W04-DIAGNOSIS-READBACK.md",
+      "integrity_sha256": "45c797e14bd860d43b4e26db2a073ebd25e17abb5242b8fdfb378281ef9f7104",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "实施者相称软件自测或保管，非独立验收"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0325-owner-task-request.md",
+      "integrity_sha256": "3845357569e29faf2670e0f28adbf105f70bc4341a717d0081e0449f82a6492e",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "受控软件自测，非独立/真实FHIR验证"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "69401347ec211a650bebffdf4eb9bff544b3d5220b03f50144b6c23a2d548a9c"
+}
