@@ -32,7 +32,8 @@
       "work_item_ref": {
         "uri": "repo://_frozen_work_items/ACI-0314.json",
         "integrity_sha256": "9ff00243da431002954270ec6ab9979f74aab28791f9988a68f652f6d5ce53d7"
-      }
+      },
+      "supporting_work_items": []
     },
     {
       "work_item_id": "ACI-0315",
@@ -52,7 +53,8 @@
       "work_item_ref": {
         "uri": "repo://_frozen_work_items/ACI-0315.json",
         "integrity_sha256": "b2ac9fcf29b6f16394da51344414cb78929164ceacaa7a45a436228f978e3d06"
-      }
+      },
+      "supporting_work_items": []
     },
     {
       "work_item_id": "ACI-0316",
@@ -72,7 +74,8 @@
       "work_item_ref": {
         "uri": "repo://_frozen_work_items/ACI-0316.json",
         "integrity_sha256": "cc69af30b12baacb7f802ee7031b65c83369cf2d1a76125b2224592245c505c5"
-      }
+      },
+      "supporting_work_items": []
     },
     {
       "work_item_id": "ACI-0317",
@@ -92,7 +95,8 @@
       "work_item_ref": {
         "uri": "repo://_frozen_work_items/ACI-0317.json",
         "integrity_sha256": "e9fabf213f0156ed21786b37d21740451b2c844911e983ccb0e50f77d4b5b94e"
-      }
+      },
+      "supporting_work_items": []
     },
     {
       "work_item_id": "ACI-0318",
@@ -112,7 +116,8 @@
       "work_item_ref": {
         "uri": "repo://_frozen_work_items/ACI-0318.json",
         "integrity_sha256": "5b97dcf9ff17a9ce89e557c1324768875fe9865dda937c7c3a1947c82eaed573"
-      }
+      },
+      "supporting_work_items": []
     },
     {
       "work_item_id": "ACI-0319",
@@ -132,7 +137,8 @@
       "work_item_ref": {
         "uri": "repo://_frozen_work_items/ACI-0319.json",
         "integrity_sha256": "f6d497411d3f48772a9c5912972092bf64a7c5e132bc09923cc4ef450f8059b5"
-      }
+      },
+      "supporting_work_items": []
     },
     {
       "work_item_id": "ACI-0321",
@@ -152,7 +158,16 @@
       "work_item_ref": {
         "uri": "repo://_frozen_work_items/ACI-0321.json",
         "integrity_sha256": "397fae38de51e89b4f7188f2d3dfc0263df6604de9fe662eaac224018d0343c7"
-      }
+      },
+      "supporting_work_items": [
+        {
+          "work_item_id": "ACI-0320",
+          "work_item_ref": {
+            "uri": "repo://_frozen_work_items/ACI-0320.json",
+            "integrity_sha256": "57bb6c56b90d82e6ac963ef193d6c9e217189c6a24550d6754d0b565bb7eced3"
+          }
+        }
+      ]
     },
     {
       "work_item_id": "ACI-0324",
@@ -172,7 +187,8 @@
       "work_item_ref": {
         "uri": "repo://_frozen_work_items/ACI-0324.json",
         "integrity_sha256": "dba07ac3d636afc2f5d131612578d2a72ebbc7edcbe16bb6677574e89a01e06f"
-      }
+      },
+      "supporting_work_items": []
     },
     {
       "work_item_id": "ACI-0325",
@@ -192,7 +208,8 @@
       "work_item_ref": {
         "uri": "repo://_frozen_work_items/ACI-0325.json",
         "integrity_sha256": "3cdf3b9458083d4d0108584ef874f9b08195a822eaa1901d93daa6dbbfbd777f"
-      }
+      },
+      "supporting_work_items": []
     },
     {
       "work_item_id": "ACI-0326",
@@ -212,7 +229,8 @@
       "work_item_ref": {
         "uri": "repo://_frozen_work_items/ACI-0326.json",
         "integrity_sha256": "917fa40c86471c200fe557b31295c0ebfd064f522a8892b4666c7fcde96e26f3"
-      }
+      },
+      "supporting_work_items": []
     },
     {
       "work_item_id": "ACI-0327",
@@ -232,7 +250,8 @@
       "work_item_ref": {
         "uri": "repo://_frozen_work_items/ACI-0327.json",
         "integrity_sha256": "121807170ea0c6091bf352b515858c2da564a84ff75cf7cad373476f4ca68db6"
-      }
+      },
+      "supporting_work_items": []
     },
     {
       "work_item_id": "ACI-0328",
@@ -252,7 +271,8 @@
       "work_item_ref": {
         "uri": "repo://_frozen_work_items/ACI-0328.json",
         "integrity_sha256": "f03ff121585ac80761fbb0b9c5eb90f8ff2cacee86b9db16bfc624a62332217f"
-      }
+      },
+      "supporting_work_items": []
     }
   ],
   "required_items": [
@@ -1153,5 +1173,5 @@
     "services/integration/tsconfig.json": "ab928b07c79edc8b8a29b1aa7e540dc2845cf9b20b6b2f98af8c397b7ab8908a"
   },
   "scope_work_item_id": "ACI-0329",
-  "integrity_sha256": "9290826c48bfe47b0875617a1a8d1ab5f7b7ba93f5434fd70ac71812385745b6"
+  "integrity_sha256": "d026a15771f53794eeb8a5a8683076fd4deb822e73afb5c9b58036f747638597"
 }

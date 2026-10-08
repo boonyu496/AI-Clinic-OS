@@ -13,7 +13,7 @@ import {
 import { selectorPath } from "./accepted-scope-successor.mjs";
 
 // Disposable local Git and explicit fake decisions prove only this contract.
-function fixture({ denyApp = false } = {}) {
+function fixture({ denyApp = false, supportingApp = false } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "clinic-scope-v2-test-"));
   const git = (...args) =>
     execFileSync("git", args, { cwd: root, stdio: ["ignore", "pipe", "pipe"] })
@@ -53,6 +53,17 @@ function fixture({ denyApp = false } = {}) {
   write("pnpm-lock.yaml", "fixture lock");
   write(wip("ACI-0314"), work("ACI-0314"));
   write(wip("ACI-0315"), work("ACI-0315"));
+  if (supportingApp) {
+    write(
+      "evidence/supporting-owner.md",
+      "Explicit synthetic implementation authorization.",
+    );
+    write(wip("ACI-0320"), {
+      ...work("ACI-0320"),
+      allowed_paths: ["apps/*"],
+      human_gate_record: ref("evidence/supporting-owner.md"),
+    });
+  }
   const base = commit();
   const baselineItems = [
     "W00",
@@ -201,8 +212,34 @@ function fixture({ denyApp = false } = {}) {
       freeze_ref: localRef(freezePath),
       pin_ref,
       work_item_ref: localRef(frozenWork),
+      supporting_work_items: [],
     };
   });
+  if (supportingApp) {
+    const supportingPath = "frozen-work/ACI-0320.json";
+    write(
+      custody + "/" + supportingPath,
+      execFileSync("git", ["show", child + ":" + wip("ACI-0320")], {
+        cwd: root,
+      }),
+    );
+    write(
+      custody + "/evidence/supporting-owner.md",
+      execFileSync("git", ["show", child + ":evidence/supporting-owner.md"], {
+        cwd: root,
+      }),
+    );
+    records[2].supporting_work_items = [
+      {
+        work_item_id: "ACI-0320",
+        work_item_ref: {
+          uri: "repo://" + supportingPath,
+          integrity_sha256: ref(custody + "/" + supportingPath)
+            .integrity_sha256,
+        },
+      },
+    ];
+  }
   const registryPath = "evidence/registry-v2.json";
   const registry = seal({
     schema_version: "2.0.0",
@@ -433,4 +470,40 @@ test("historical independent review raw bytes cannot change", () => {
     () => successorScopePreflight(f.root, sha),
     /CUSTODY_CHANGED|REFERENCE_BYTES_CHANGED/,
   );
+});
+test("cumulative accepted candidate uses original supporting implementation authorization", () => {
+  const f = fixture({ denyApp: true, supportingApp: true });
+  assert.equal(
+    successorScopePreflight(f.root, f.candidate).registry.required_items.length,
+    12,
+  );
+});
+test("missing supporting authorization cannot permit cumulative changes", () => {
+  const f = fixture({ denyApp: true, supportingApp: true });
+  const sha = f.changeRegistry((r) => {
+    r.records[2].supporting_work_items = [];
+  });
+  assert.throws(
+    () => successorScopePreflight(f.root, sha),
+    /UNAUTHORIZED_PATH/,
+  );
+});
+test("supporting WorkItem cannot broaden its original reviewed permissions", () => {
+  const f = fixture({ denyApp: true, supportingApp: true });
+  const p = f.custody + "/frozen-work/ACI-0320.json";
+  f.write(p, { ...f.read(p), allowed_paths: ["services/*", "apps/*"] });
+  const sha = f.changeRegistry((r) => {
+    r.records[2].supporting_work_items[0].work_item_ref.integrity_sha256 =
+      f.ref(p).integrity_sha256;
+  });
+  assert.throws(
+    () => successorScopePreflight(f.root, sha),
+    /WORK_ITEM_NOT_REVIEWED/,
+  );
+});
+test("supporting implementation authorization raw bytes are immutable", () => {
+  const f = fixture({ denyApp: true, supportingApp: true });
+  f.write(f.custody + "/evidence/supporting-owner.md", "changed authorization");
+  const sha = f.commit();
+  assert.throws(() => successorScopePreflight(f.root, sha), /CUSTODY_CHANGED/);
 });

@@ -61,11 +61,11 @@
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0329.json",
-    "integrity_sha256": "3b176cbff358a1802bae971ddfd702920ba6d958b9be59cebc88e1bf53e2ea20"
+    "integrity_sha256": "e94ab76a38ac85a2eb1cdfaa6f077e0ed1cd4464c9e2a06c82f6417e6b19a206"
   },
-  "integrity_sha256": "3b4d7ec80f506a41151e8bd40be35afb9b7a592f737897fde564b189225c190f",
   "human_gate_record": {
     "uri": "repo://.agents/work-items/evidence/ACI-0329-owner-execution-request.md",
     "integrity_sha256": "04a6069df341b8492f1452b87a78f9e9c13991d4f2d697d5b8b06a6d922f7959"
-  }
+  },
+  "integrity_sha256": "b2b805b4abc6c6851e5a3bbb1928a7cd979201d4a31c875b19e6558c9dc9021b"
 }

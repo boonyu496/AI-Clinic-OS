@@ -108,7 +108,8 @@
         "acceptance_ref",
         "freeze_ref",
         "pin_ref",
-        "work_item_ref"
+        "work_item_ref",
+        "supporting_work_items"
       ],
       "properties": {
         "work_item_id": {
@@ -137,6 +138,23 @@
         },
         "work_item_ref": {
           "$ref": "#/$defs/reference"
+        },
+        "supporting_work_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["work_item_id", "work_item_ref"],
+            "properties": {
+              "work_item_id": {
+                "type": "string",
+                "pattern": "^ACI-[0-9]{4}$"
+              },
+              "work_item_ref": {
+                "$ref": "#/$defs/reference"
+              }
+            }
+          }
         }
       }
     }

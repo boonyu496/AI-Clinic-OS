@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "registry_ref": {
     "uri": "repo://.agents/work-items/evidence/ACI-0329-accepted-scope-v2.json",
-    "integrity_sha256": "0857ebbf7bce3ce14e167e536b099db9af119f5d655bf0f530c7fae14297e623"
+    "integrity_sha256": "0f80e33750909800ce93fa2d935021fda1defc025030546b822bc8dc95411c4c"
   },
   "activation_acceptance_ref": null
 }

@@ -206,6 +206,7 @@ export function validateSuccessorScope(root, source, registryRef, h) {
         "freeze_ref",
         "pin_ref",
         "work_item_ref",
+        "supporting_work_items",
       ],
       h,
     );
@@ -271,13 +272,70 @@ export function validateSuccessorScope(root, source, registryRef, h) {
       ) === row.work_item_ref.integrity_sha256,
       "SCOPE_WORK_ITEM_NOT_REVIEWED",
     );
+    h.requireGate(Array.isArray(row.supporting_work_items), "SCOPE_WORK_ITEM");
+    const supporting = row.supporting_work_items.map((entry) => {
+      keys(entry, ["work_item_id", "work_item_ref"], h);
+      h.requireGate(/^ACI-\d{4}$/.test(entry.work_item_id), "SCOPE_WORK_ITEM");
+      checkStoredRefs(
+        root,
+        source,
+        registry.evidence_root,
+        entry.work_item_ref,
+        h,
+      );
+      const original = JSON.parse(h.readRef(custodyRoot, entry.work_item_ref));
+      h.requireGate(
+        original.work_item_id === entry.work_item_id &&
+          original.implementation_principal === ap.implementation_principal &&
+          original.allowed_paths?.length > 0 &&
+          original.human_gate_record,
+        "SCOPE_SUPPORTING_WORK_ITEM",
+      );
+      h.requireGate(
+        h.sha256(
+          h.git(
+            root,
+            "show",
+            row.candidate_sha +
+              ":.agents/work-items/" +
+              entry.work_item_id +
+              ".json",
+          ),
+        ) === entry.work_item_ref.integrity_sha256,
+        "SCOPE_WORK_ITEM_NOT_REVIEWED",
+      );
+      checkStoredRefs(
+        root,
+        source,
+        registry.evidence_root,
+        original.human_gate_record,
+        h,
+      );
+      h.requireGate(
+        h.sha256(
+          h.git(
+            root,
+            "show",
+            row.candidate_sha + ":" + original.human_gate_record.uri.slice(7),
+          ),
+        ) === original.human_gate_record.integrity_sha256,
+        "SCOPE_SUPPORTING_AUTHORIZATION",
+      );
+      return original;
+    });
+    h.requireGate(
+      unique(row.supporting_work_items.map((s) => s.work_item_id)),
+      "SCOPE_WORK_ITEM",
+    );
     const matches = (file) =>
-      work.allowed_paths.some(
-        (allowed) =>
-          allowed === file ||
-          (allowed.endsWith("*") &&
-            !allowed.slice(0, -1).includes("*") &&
-            file.startsWith(allowed.slice(0, -1))),
+      [work, ...supporting].some((w) =>
+        w.allowed_paths.some(
+          (allowed) =>
+            allowed === file ||
+            (allowed.endsWith("*") &&
+              !allowed.slice(0, -1).includes("*") &&
+              file.startsWith(allowed.slice(0, -1))),
+        ),
       );
     ids.push(row.work_item_id);
     if (row.work_item_id === "ACI-0315")
@@ -329,11 +387,16 @@ export function validateSuccessorScope(root, source, registryRef, h) {
         )
       : {};
     for (const entry of checkedPaths) {
-      h.requireGate(matches(entry.path), "SCOPE_UNAUTHORIZED_PATH");
       const hash = entry.git_blob_sha256 || entry.raw_sha256;
       h.requireGate(
         /^[a-f0-9]{64}$/.test(hash) && hashes[entry.path] === hash,
         "SCOPE_PIN_BYTES",
+      );
+      // A cumulative pin can carry an earlier accepted path. That path inherits
+      // its original authorization only when the exact original bytes agree.
+      h.requireGate(
+        matches(entry.path) || witnesses.get(entry.path)?.has(hash),
+        "SCOPE_UNAUTHORIZED_PATH:" + row.work_item_id + ":" + entry.path,
       );
       if (!witnesses.has(entry.path)) witnesses.set(entry.path, new Set());
       witnesses.get(entry.path).add(hash);
