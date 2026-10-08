@@ -1,0 +1,128 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0314",
+  "correlation_id": "0314a001-2026-4314-a314-000000000002",
+  "causation_id": "0314a001-2026-4314-a314-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/evidence/ACI-0314-owner-request.md",
+        "integrity_sha256": "01af017d89a164876865fea55587c0f96f9e93bcc0a676c96dd358fd4b01c561",
+        "classification": "NO_PATIENT_DATA",
+        "note": "用户先复核方案再执行授权，仅W00切片，不是最终签收或生产发布授权"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-09T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "0314a001-2026-4314-a314-000000000001",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/evidence/ACI-0314-owner-request.md",
+      "integrity_sha256": "01af017d89a164876865fea55587c0f96f9e93bcc0a676c96dd358fd4b01c561",
+      "classification": "NO_PATIENT_DATA",
+      "note": "用户先复核方案再执行授权，仅W00切片，不是最终签收或生产发布授权"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0314-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0314-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "按所有者最新指令复核最终方案后实施W00：登记30执行义务、57范围/55发现映射，真实CI拒绝未登记代码、缺发布目标、无证据提升或范围降级；保留历史签收并不把未发布需求结案。",
+  "non_goals": [
+    "不实施W01/W02或业务功能、数据库迁移及患者/经营动作",
+    "不新部署、不授权账号、不读取凭据、不代临床会签",
+    "不修改ACI-0312/0313、旧VR/AP或共享业务改动",
+    "不对自己高风险候选最终验收或假称远端CI/正式生产通过"
+  ],
+  "allowed_paths": [
+    ".agents/scripts/request-fulfillment.mjs",
+    ".agents/scripts/request-fulfillment.test.mjs",
+    ".agents/scripts/check-request-fulfillment.mjs",
+    ".agents/schemas/request-fulfillment-ledger.schema.json",
+    ".github/workflows/agent-governance.yml",
+    "package.json",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "docs/governance/ACI-0314-*",
+    "docs/README.md",
+    ".agents/work-items/ACI-0314.json",
+    ".agents/work-items/task-requests/ACI-0314.json",
+    ".agents/work-items/agent-outputs/ACI-0314.json",
+    ".agents/work-items/evidence/ACI-0314-*",
+    ".agents/work-items/handoffs/ACI-0314.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "禁止把附加报告建议当人类执行授权",
+    "禁止覆盖共享脏改动或自行最终验收高风险累积候选",
+    "禁止用关安全/清未知锁/假数据/假审批制造闭环",
+    "禁止将本地测试/只读UI/模板计划称全系统生产通过"
+  ],
+  "inputs": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/evidence/ACI-0314-owner-request.md",
+      "integrity_sha256": "01af017d89a164876865fea55587c0f96f9e93bcc0a676c96dd358fd4b01c561",
+      "classification": "NO_PATIENT_DATA",
+      "note": "用户先复核方案再执行授权，仅W00切片，不是最终签收或生产发布授权"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://docs/governance/ACI-0313-EXECUTION-QUEUE.json",
+      "integrity_sha256": "9c8244bbe54165bebdd36931cdbabf61090c620cff7ff01d036725d7038c564f",
+      "classification": "NO_PATIENT_DATA",
+      "note": "冻结W00依赖、退出合同及完整分母"
+    }
+  ],
+  "expected_outputs": [
+    "需求总账及Schema、结构/证据/状态/差异覆盖检查器",
+    "拒绝负例及真实CI/verify入口接线",
+    "方案再复核、实际测试与独立验收待办交接"
+  ],
+  "acceptance_criteria": [
+    "30执行卡、57原范围48必交/9排除、55发现映射完整且依赖无环，不把旧签收或本地测试当云端闭环",
+    "四类负例：未登记新按钮/API、缺目标/批次、无证据完成、无授权排除均拒绝；同名原件改一字或自验收亦拒绝",
+    "真实agent-governance工作流与pnpm verify接线，以PR base或push before读取实际diff，缺diff来源失败关闭",
+    "已签收未发布不能CLOSED；历史争议单独登记，不覆盖原件或编造批准",
+    "自测/Schema/hash/lint/治理通过；独立复核和W02运行发布验证未做保持明确"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "b0191bce78914095193437029955b3919cf4eee2b2c8611804be746f92ac4d44"
+}

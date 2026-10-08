@@ -17,6 +17,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -37,6 +39,14 @@ jobs:
 
       - name: Validate controlled work items and independent evidence declarations
         run: pnpm validate:work-items
+
+      - name: Test requirement coverage and evidence rejection cases
+        run: pnpm test:request-fulfillment
+
+      - name: Require registered changes and truthful requirement states
+        env:
+          REQUIREMENT_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: pnpm validate:request-fulfillment --base "$REQUIREMENT_BASE_SHA"
 
       - name: Scan first-party source for sensitive ordinary logs
         run: pnpm scan:sensitive-logs

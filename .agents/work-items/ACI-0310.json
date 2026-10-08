@@ -1,0 +1,71 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0310",
+  "title": "「药品与库存」UI 全量重设计（P1~P4 闭环实施与复核就绪）",
+  "construction_phase": "UI",
+  "status": "ACCEPTED",
+  "risk_level": "MODERATE",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "codex@host",
+  "objective": "严格按照优化版实施方案落地「药品与库存」全量 UI 重设计（B-01 至 B-16）：1. 建档与采购入库弹窗 Flex 弹性重构，纵横分离独立滚动与消除遮挡，状态列垂直堆叠与异常高亮；2. 预览表格品名规格与数量单位清晰易读；3. 目录 Tab 标准 WAI-ARIA 键盘导航与药品列表直接点击高亮；4. 药品详情卡结构重组；5. 底部受控危险停用操作区并声明禁止硬删除；6. 库位管理表格系统化；7. 库存事务富交互空状态微引导；8. 页头待办驱动指标动态展示与路由跳转；9. 采购收货 AI 主路径强化；10. 进货草稿待复核优先级高亮与全字号无障碍测试全绿。",
+  "non_goals": [
+    "不修改 apps/doctor-web/src/api/clinic-api.ts 契约与接口签名",
+    "不绕过任何人工审核核验确认门禁 (humanConfirmed: true)",
+    "不删除三处合规声明横幅",
+    "不实现物理硬删除",
+    "不连接或修改生产环境外部平台配置"
+  ],
+  "allowed_paths": [
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:\\Temp\\ai-clinic-os-handoff.md",
+    ".agents/work-items/**",
+    "apps/doctor-web/src/pages/DrugCatalogPage.tsx",
+    "apps/doctor-web/src/pages/DrugIntakeWorkbench.tsx",
+    "apps/doctor-web/src/pages/DrugCatalogImportDialog.tsx",
+    "apps/doctor-web/src/pages/DrugShelfLocationsWorkbench.tsx",
+    "apps/doctor-web/src/pages/DrugStockMovesWorkbench.tsx",
+    "apps/doctor-web/src/styles.css",
+    "apps/doctor-web/src/pages/DrugCatalogPage.test.tsx"
+  ],
+  "forbidden_actions": [
+    "禁止实施者为自身实现出具最终合格验收报告",
+    "禁止绕过人工核验确认门禁自动入库或建档",
+    "禁止物理硬删除已有业务历史的药品数据"
+  ],
+  "acceptance_criteria": [
+    "WP-01: 建档与入库弹窗使用 Flex 容器分层，彻底消除双滚动条与按钮遮挡，状态列垂直堆叠清晰呈现错误",
+    "WP-02: 工作台预览表格品名与规格厂家横向二级行清晰，数量与单位具备醒目分隔符",
+    "WP-03: 目录 Tab 实现标准 WAI-ARIA 键盘箭头循环导航，药品列表支持直接点击高亮",
+    "WP-04: 药品详情卡实现顶部操作并排、双列属性网格；底部增加受控危险停用区并明确说明禁止硬删除",
+    "WP-05: 库位管理实现系统化表格；库存事务具备富交互空状态微引导",
+    "WP-06: 页头具备待办驱动指标徽章直达，采购收货具备 AI 主路径与待复核草稿高亮，支持全字号无损缩放",
+    "WP-07: exact候选doctor-web全量测试通过（实际59文件317测试）；tsc/切片ESLint/格式/build通过；历史60/323不能代替当前证据。"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0310.json",
+    "integrity_sha256": "41b0efdd7c85f18154ae63e3a96183634a9207bad330fa5fc3b85e6a6c482c21"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0310-r2.json",
+    "integrity_sha256": "94fcbcdf6b0680aed74db5000394e68ac8fb36b546e3a79cc7cbe0a342354a10"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0310-VR-031002.json",
+    "integrity_sha256": "70d7ae7084fe0e8c506843e65e254d41f7bd913b3c57181d53a2ba9a160b2f0e"
+  },
+  "final_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0310-owner-final-acceptance.json",
+    "integrity_sha256": "5d08ecdea940374c73e3fefeed9dab8818dba205f42db21240a10da0a4e71998",
+    "acceptance_id": "AP-031001"
+  },
+  "integrity_sha256": "bf804ff1cc6e9e69590f0ae8f72ead6d84a8e95d92ab650112ee8b5833eba46b"
+}

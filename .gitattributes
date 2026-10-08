@@ -2,3 +2,6 @@
 * text=auto eol=lf
 
 .agents/work-items/evidence/ACI-0283-VR-028305/recursive-integrity.json -whitespace -text
+
+# Preserve the byte-hashed historical owner snapshot, including its trailing blank line.
+.agents/work-items/evidence/ACI-0314-owner-request.md -whitespace

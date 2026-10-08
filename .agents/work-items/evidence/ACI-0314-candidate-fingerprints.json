@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0314",
+  "parent_shared_sha": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+  "candidate_sha": null,
+  "candidate_grade": "BYTE_FROZEN_UNCOMMITTED_SLICE_NOT_EXACT_COMMIT",
+  "branch": "feat/ui-drug-inventory-redesign",
+  "warning": "No commit/merge/push/deploy. Final independent validation requires authorized isolated exact Candidate/Parent. Preserve shared dirty worktree.",
+  "files": {
+    ".agents/scripts/request-fulfillment.mjs": "b34a777530fe328d45fd539d21fe5e93a2f5dcacb5ab9b1195032409c90f5c82",
+    ".agents/scripts/request-fulfillment.test.mjs": "8a26ff57bb7a50adca33f07cda10af82a99074d3b4d736f75dc6d235e6689c94",
+    ".agents/scripts/check-request-fulfillment.mjs": "df7b43149b45b8e8d921143519536b0daf52f95723c7d004c026f5a4c303e47a",
+    ".agents/schemas/request-fulfillment-ledger.schema.json": "b1fdfadc383455457a4b25b4dae2ae616e0bee16b73d9cae3b8404295312e048",
+    ".github/workflows/agent-governance.yml": "009df246eba6158d49c7a6eb421d9305b23b0045364f39ed5e15d81ef4d7f01b",
+    "package.json": "a944ac44491e39fe926426e60214f1b506d0cf12916d9381d62bdafb1ae23cc9",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json": "abc2ec2d5936eeabb11fb3fa63f7b468d0a75524802ad726bd2ef4aa61be245d",
+    "docs/governance/ACI-0314-REQUEST-FULFILLMENT-GATE.md": "0b744ba52329222b52502d3f27c8ce01cd6844a93d8efead955ad6bbdcc2f4a3",
+    ".agents/work-items/ACI-0314.json": "94e900d6bb2e29d44d82c7505595021c0d1c822430981b24cb412886a643b92b",
+    ".agents/work-items/task-requests/ACI-0314.json": "a84632181aa68b5560b85000b629267562654786b7d5a342f3b1da78e04719c5",
+    ".agents/work-items/agent-outputs/ACI-0314.json": "6b7554aab7d8f028b6a0b6921b3c16a8afa16c9386f73c1dfbf8159a39767266"
+  }
+}

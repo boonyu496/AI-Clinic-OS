@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-031401",
+  "work_item_id": "ACI-0314",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "STATIC_GOVERNANCE",
+  "commit_or_tree_ref": "parent:35428b94278d3ad40f4ddd38a4dfc4691f713ee5;candidate:BYTE_FROZEN_SLICE",
+  "commands": [
+    "corepack pnpm test:request-fulfillment",
+    "corepack pnpm validate:request-fulfillment",
+    "corepack pnpm validate:agent-governance",
+    "corepack pnpm validate:work-items",
+    "corepack pnpm validate:handoffs",
+    "corepack pnpm scan:sensitive-logs",
+    "npx eslint .agents/scripts/request-fulfillment.mjs .agents/scripts/request-fulfillment.test.mjs .agents/scripts/check-request-fulfillment.mjs",
+    "npx prettier --check .agents/scripts/request-fulfillment* docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "python Draft202012 schema validator on 4 schemas"
+  ],
+  "results": [
+    {
+      "command": "corepack pnpm test:request-fulfillment (25 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0314-VR-031401.md",
+        "integrity_sha256": "440b7096c3836efa2fe124d6b14def9e69d033fd09c3ecc89654e695f77c373f"
+      }
+    },
+    {
+      "command": "corepack pnpm validate:request-fulfillment (30 requirements checked)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0314-VR-031401.md",
+        "integrity_sha256": "440b7096c3836efa2fe124d6b14def9e69d033fd09c3ecc89654e695f77c373f"
+      }
+    },
+    {
+      "command": "Python jsonschema Draft202012 validator (4/4 PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0314-VR-031401.md",
+        "integrity_sha256": "440b7096c3836efa2fe124d6b14def9e69d033fd09c3ecc89654e695f77c373f"
+      }
+    },
+    {
+      "command": "canonicalHash and raw reference checks (3/3 self-hash, 53 raw refs PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0314-VR-031401.md",
+        "integrity_sha256": "440b7096c3836efa2fe124d6b14def9e69d033fd09c3ecc89654e695f77c373f"
+      }
+    },
+    {
+      "command": "Governance four-checks (governance, work-items, handoffs=187, sensitive-logs PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0314-VR-031401.md",
+        "integrity_sha256": "440b7096c3836efa2fe124d6b14def9e69d033fd09c3ecc89654e695f77c373f"
+      }
+    },
+    {
+      "command": "ESLint, Prettier, and git diff checks PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0314-VR-031401.md",
+        "integrity_sha256": "440b7096c3836efa2fe124d6b14def9e69d033fd09c3ecc89654e695f77c373f"
+      }
+    },
+    {
+      "command": "Exact git candidate commit SHA & isolated worktree check (candidate_sha is null)",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0314-VR-031401.md",
+        "integrity_sha256": "440b7096c3836efa2fe124d6b14def9e69d033fd09c3ecc89654e695f77c373f"
+      }
+    }
+  ],
+  "coverage": [
+    "W00 request-fulfillment test suite 25/25 PASS",
+    "30 execution cards, 48 required original scopes, 55 findings, 8 batches mapping PASS",
+    "DAG topological sort acyclic PASS",
+    "Draft202012 schema validator on 4 core files PASS",
+    "Self-hash and 53 raw byte references verified PASS",
+    "Governance four-checks PASS (handoffs=187)",
+    "ESLint and Prettier PASS"
+  ],
+  "unverified_items": [
+    "缺少精确提交候选（Candidate SHA 仍为 null，当前仅为工作区未提交字节切片）",
+    "缺少在独立干净工作树中检出 exact SHA 的 Parent/Candidate 树核验",
+    "缺少远端 GitHub Actions CI 真实运行回执（未 push）",
+    "W01、W02 及生产发布门禁尚未实施，禁止冒报生产就绪或将业务需求结单"
+  ],
+  "conclusion": "CONDITIONAL_PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0314-VR-031401.md",
+      "integrity_sha256": "440b7096c3836efa2fe124d6b14def9e69d033fd09c3ecc89654e695f77c373f"
+    }
+  ],
+  "integrity_sha256": "32d4dbeda94dbd84ba0f353e575759360f4f744ac0413d053c3f8074689369e2"
+}

@@ -9,6 +9,14 @@
 
 ## 当前未关闭 WorkItem
 
+| ACI-0314 | AWAITING_VALIDATION | W00需求兑现总账/Schema/实际CI与verify覆盖状态门禁实施候选；25本地测试PASS，待独立复核和正式CI；W01/W02及生产未实施。 |
+
+| ACI-0313 | AWAITING_VALIDATION | Muse三报告现状复核、55核验条目/57原范围、30执行卡/8发布批次及需求到生产闭环最终方案V1；作者已自复核，待非实施者治理复核；未业务返修/部署。 |
+
+| ACI-0312 | AWAITING_VALIDATION | 正式站只读复盘、57项范围及点名功能差异、R0–R7完善计划与已签收冻结规则；待非实施者复核，未业务返修/部署。 |
+
+| ACI-0311 | ACCEPTED | VR-031102 独立复核 PASS；AP-031101 项目所有者最终验收；手机采音端与医生工作台真实双向漫游同步与患者姓名脱敏（SCRIBE-01）全链路及 R2 缺陷闭环完成验收；授权部署上线 https://clinic.boonai.cn/ |
+| ACI-0310 | ACCEPTED | VR-031002 独立复核 PASS；AP-031001 项目所有者最终验收；「药品与库存」UI 全量重设计（Phase P1~P4）及返修闭环完成验收并已发布生产环境 https://clinic.boonai.cn/ |
 | ACI-0309 | IMPLEMENTED_CANDIDATE | R8 报告为实施者发布准备草案；其依赖的 ACI-0308 原候选复核 FAIL，暂不得发布；GO_LIVE_WITHHELD。 |
 | ACI-0308 | AWAITING_VALIDATION | 原候选 37154210 独立复核 FAIL / REQUEST_CHANGES，见 VR-030801；返修分支仅完成部分失败关闭，待新 exact SHA 非实施者复核；GO_LIVE_WITHHELD。 |
 | ACI-0307 | IMPLEMENTED_CANDIDATE | R2 医生端 320px 响应式与看板接诊目标恢复实施候选；等待独立复核；GO_LIVE_WITHHELD。 |

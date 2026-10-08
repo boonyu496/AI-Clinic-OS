@@ -1,0 +1,154 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0314",
+  "correlation_id": "0314c001-2026-4314-a314-000000000002",
+  "causation_id": "0314c001-2026-4314-a314-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/evidence/ACI-0314-r2-owner-request.md",
+        "integrity_sha256": "787c5ab1c0c93e97f551f12c97886425ff6395c1404929f923f77ac2d5316500",
+        "classification": "NO_PATIENT_DATA",
+        "note": "直接用户返修授权，不是签收/生产授权"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-09T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "0314c001-2026-4314-a314-000000000001",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "evidence": [
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/evidence/ACI-0314-r2-owner-request.md",
+      "integrity_sha256": "787c5ab1c0c93e97f551f12c97886425ff6395c1404929f923f77ac2d5316500",
+      "classification": "NO_PATIENT_DATA",
+      "note": "R2治理证据，非最终独立验收"
+    },
+    {
+      "kind": "audit",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0314-VR-031401.json",
+      "integrity_sha256": "a99ce7ce63d382ee07aaffa04921ec82bcfffcc56e4b13d16711cc8425e7a452",
+      "classification": "NO_PATIENT_DATA",
+      "note": "原独立CONDITIONAL_PASS报告，不覆盖"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0314-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0314-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "按所有者最新指令复核最终方案后实施W00：登记30执行义务、57范围/55发现映射，真实CI拒绝未登记代码、缺发布目标、无证据提升或范围降级；保留历史签收并不把未发布需求结案。；VR-031401返修仅固化精确候选/Parent及治理引用闭包，不修改已通过的6个核心文件。",
+  "non_goals": [
+    "不实施W01/W02或业务功能、数据库迁移及患者/经营动作",
+    "不新部署、不授权账号、不读取凭据、不代临床会签",
+    "不修改ACI-0312/0313、旧VR/AP或共享业务改动",
+    "不对自己高风险候选最终验收或假称远端CI/正式生产通过"
+  ],
+  "allowed_paths": [
+    ".agents/scripts/request-fulfillment.mjs",
+    ".agents/scripts/request-fulfillment.test.mjs",
+    ".agents/scripts/check-request-fulfillment.mjs",
+    ".agents/schemas/request-fulfillment-ledger.schema.json",
+    ".github/workflows/agent-governance.yml",
+    "package.json",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "docs/governance/ACI-0314-*",
+    "docs/README.md",
+    ".agents/work-items/ACI-0314.json",
+    ".agents/work-items/task-requests/ACI-0314.json",
+    ".agents/work-items/agent-outputs/ACI-0314.json",
+    ".agents/work-items/evidence/ACI-0314-*",
+    ".agents/work-items/handoffs/ACI-0314.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md",
+    ".agents/work-items/ACI-0288.json",
+    ".agents/work-items/ACI-0310.json",
+    ".agents/work-items/ACI-0311.json",
+    ".agents/work-items/evidence/ACI-0313-owner-request.md",
+    ".agents/work-items/evidence/ACI-0314-final-tests.txt",
+    ".agents/work-items/evidence/ACI-0314-implementation-tests.json",
+    ".agents/work-items/evidence/ACI-0314-owner-request.md",
+    ".agents/work-items/evidence/ACI-0314-plan-recheck.md",
+    ".agents/work-items/handoffs/ACI-0310.md",
+    ".agents/work-items/handoffs/ACI-0311.md",
+    "docs/governance/ACI-0313-EXECUTION-QUEUE.json",
+    "docs/governance/ACI-0313-FINAL-IMPLEMENTATION-PLAN.md",
+    "docs/governance/ACI-0314-REQUEST-FULFILLMENT-GATE.md",
+    ".agents/work-items/task-requests/ACI-0314-r2.json",
+    ".agents/work-items/agent-outputs/ACI-0314-r2.json",
+    ".agents/work-items/validation-reports/ACI-0314-VR-031401.json",
+    ".agents/work-items/validation-reports/ACI-0314-VR-031401.md",
+    ".gitattributes"
+  ],
+  "forbidden_actions": [
+    "禁止把附加报告建议当人类执行授权",
+    "禁止覆盖共享脏改动或自行最终验收高风险累积候选",
+    "禁止用关安全/清未知锁/假数据/假审批制造闭环",
+    "禁止将本地测试/只读UI/模板计划称全系统生产通过"
+  ],
+  "inputs": [
+    {
+      "kind": "audit",
+      "uri": "repo://.agents/work-items/evidence/ACI-0314-candidate-fingerprints.json",
+      "integrity_sha256": "4a57d95892ca20e824fa55584b92a5bc111f290522c348e1a862932e80cd9b29",
+      "classification": "NO_PATIENT_DATA",
+      "note": "原11文件指纹保留"
+    },
+    {
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/evidence/ACI-0314-r2-scope.md",
+      "integrity_sha256": "877906287e2993fe512d675b3f037b9287c5834e65113da919fbe91d41182be6",
+      "classification": "NO_PATIENT_DATA",
+      "note": "R2治理证据，非最终独立验收"
+    }
+  ],
+  "expected_outputs": [
+    "单一隔离exact候选提交，固定Parent和实际树/路径",
+    "提交后外部SHA pin及detached自测，不把自身SHA写回自身提交树",
+    "保留原预检报告/指纹/产出，移交非实施者最终复核"
+  ],
+  "acceptance_criteria": [
+    "30执行卡、57原范围48必交/9排除、55发现映射完整且依赖无环，不把旧签收或本地测试当云端闭环",
+    "四类负例：未登记新按钮/API、缺目标/批次、无证据完成、无授权排除均拒绝；同名原件改一字或自验收亦拒绝",
+    "真实agent-governance工作流与pnpm verify接线，以PR base或push before读取实际diff，缺diff来源失败关闭",
+    "已签收未发布不能CLOSED；历史争议单独登记，不覆盖原件或编造批准",
+    "自测/Schema/hash/lint/治理通过；独立复核和W02运行发布验证未做保持明确",
+    "精确Candidate/Parent/tree与实际changed_paths闭合，干净detached检出25测试/带base门禁/Schema/引用字节通过；原VR保持CONDITIONAL_PASS，返修自测不冒称最终PASS"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "c545bcd5db038b9727fe30e78af6eae5cbdeaf16df32db0e7bf26d6a4a48baf6"
+}

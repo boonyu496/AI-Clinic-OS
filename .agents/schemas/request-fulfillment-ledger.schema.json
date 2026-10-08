@@ -1,0 +1,331 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Request fulfillment ledger v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "plan_ref",
+    "source_request_ref",
+    "status_semantics",
+    "requirements"
+  ],
+  "$defs": {
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uri", "integrity_sha256"],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "pattern": "^repo://[A-Za-z0-9_./-]+$"
+        },
+        "integrity_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requirement_id",
+        "title",
+        "source_ref",
+        "source_locator",
+        "scope_status",
+        "delivery_kind",
+        "risk_level",
+        "owner",
+        "acceptance_criteria",
+        "task_ids",
+        "scope_ids",
+        "finding_ids",
+        "depends_on",
+        "work_item_ids",
+        "allowed_change_paths",
+        "release_batch_id",
+        "target_environment",
+        "components",
+        "implementation_status",
+        "production_status",
+        "lifecycle",
+        "execution_authorization_ref",
+        "implementation_evidence_ref",
+        "candidate_sha",
+        "validation_ref",
+        "acceptance_ref",
+        "release_receipt_ref",
+        "scope_decision_ref",
+        "blocked_reason",
+        "next_action",
+        "historical_claims"
+      ],
+      "properties": {
+        "requirement_id": {
+          "type": "string",
+          "pattern": "^REQ-[A-Z0-9-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "source_locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope_status": {
+          "type": "string",
+          "enum": ["REQUIRED", "OPTIONAL", "EXCLUDED", "POLICY_BLOCKED"]
+        },
+        "delivery_kind": {
+          "type": "string",
+          "enum": ["BUSINESS", "GOVERNANCE", "DOCUMENT"]
+        },
+        "risk_level": {
+          "type": "string",
+          "enum": ["LOW", "MODERATE", "HIGH", "CRITICAL"]
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "acceptance_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "task_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "scope_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "finding_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "work_item_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^ACI-[0-9]{4,}$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "allowed_change_paths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "release_batch_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_environment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "implementation_status": {
+          "type": "string",
+          "enum": [
+            "NOT_STARTED",
+            "PARTIAL",
+            "IMPLEMENTED",
+            "TESTED",
+            "INDEPENDENTLY_VALIDATED",
+            "OWNER_ACCEPTED",
+            "FAILED",
+            "SUPERSEDED"
+          ]
+        },
+        "production_status": {
+          "type": "string",
+          "enum": [
+            "NOT_RELEASED",
+            "RELEASE_PENDING",
+            "DEPLOYED_UNVERIFIED",
+            "PRODUCTION_VERIFIED",
+            "BLOCKED",
+            "ROLLED_BACK"
+          ]
+        },
+        "lifecycle": {
+          "type": "string",
+          "enum": ["OPEN", "CLOSED"]
+        },
+        "execution_authorization_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "implementation_evidence_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidate_sha": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "validation_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "acceptance_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "release_receipt_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope_decision_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "blocked_reason": {
+          "type": "string"
+        },
+        "next_action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "historical_claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["work_item_ref", "claim", "status"],
+            "properties": {
+              "work_item_ref": {
+                "$ref": "#/$defs/reference"
+              },
+              "claim": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "const": "REQUIRES_RECONCILIATION"
+              }
+            }
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "plan_ref": {
+      "$ref": "#/$defs/reference"
+    },
+    "source_request_ref": {
+      "$ref": "#/$defs/reference"
+    },
+    "status_semantics": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/requirement"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  }
+}

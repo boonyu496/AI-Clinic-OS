@@ -1,0 +1,86 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0311",
+  "title": "手机采音端与医生工作台真实双向漫游同步与患者姓名脱敏（SCRIBE-01）",
+  "construction_phase": "INTEGRATION",
+  "status": "ACCEPTED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "codex@host",
+  "objective": "ACI-0311 F01-F06软件切片返修；候选ad3271930e908a48065e5ede397ded3c825b3ba8；原候选14afbcd7c5f8f8bd0a82b3901a432d400c1a6b39独立FAIL保留；经VR-031102独立复验PASS并获所有者最终验收AP-031101。",
+  "non_goals": [
+    "严禁将患者未脱敏真实姓名持久化至设备网络通信表或日志中",
+    "严禁绕过医生对病历诊断的显式审查与处方确认",
+    "不修改 Medplum/FHIR 临床事实源核心模型",
+    "实施者严禁为自身实现出具最终验收报告"
+  ],
+  "allowed_paths": [
+    "services/integration/migrations/0074_clinical_scribe_device_active_encounter.sql",
+    "services/integration/src/domain/clinical-scribe-capture.ts",
+    "services/integration/src/ports/clinical-scribe-capture-repository.ts",
+    "services/integration/src/application/clinical-scribe-capture-coordinator.ts",
+    "services/integration/src/database/clinical-scribe-capture-repository.ts",
+    "services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts",
+    "services/integration/src/routes/clinical-scribe.ts",
+    "services/integration/src/routes/clinical-scribe-capture.test.ts",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/api/clinic-api.test.ts",
+    "apps/doctor-web/src/RemoteClinicalScribeCard.tsx",
+    "apps/doctor-web/src/RemoteClinicalScribeCard.test.tsx",
+    "apps/doctor-web/src/ClinicalScribeCapturePage.tsx",
+    "apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
+    "apps/doctor-web/src/styles.css",
+    "services/integration/migrations/0075_clinical_scribe_binding_safety.sql",
+    "services/integration/src/application/clinical-scribe-binding-safety.test.ts",
+    "services/integration/src/database/clinical-scribe-capture-repository.test.ts",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:\\Temp\\ai-clinic-os-handoff.md",
+    ".agents/work-items/ACI-0311.json",
+    ".agents/work-items/evidence/ACI-0311-*",
+    ".agents/work-items/agent-outputs/ACI-0311-r2.json",
+    ".agents/work-items/task-requests/ACI-0311-r2.json",
+    ".agents/work-items/validation-reports/ACI-0311-VR-031101.*",
+    ".agents/work-items/validation-reports/ACI-0311-VR-031102.*",
+    ".agents/work-items/approvals/ACI-0311-owner-final-acceptance.json",
+    ".agents/work-items/handoffs/ACI-0311.md",
+    "docs/05-CLINICAL-SCRIBE-ROAMING-SYNC-R2.md",
+    "docs/README.md"
+  ],
+  "forbidden_actions": [
+    "严禁将患者真实明文全名传输至外设或广播至日志",
+    "严禁跨患者保留上一患者未决音频分片",
+    "严禁实施者为自身实现出具最终合格验收报告"
+  ],
+  "acceptance_criteria": [
+    "WP-01/02: 就诊作用域、严格脱敏、设备CAS、原子审计、旧run永久中断与0075真实数据库验证",
+    "WP-03: 手机按Encounter/session隔离；同脱敏名及异步竞态回归；标签变化不改变临床状态",
+    "WP-04: exact R2全量1714+320 PASS，40既有环境测试SKIP；typecheck/build/lint/format/diff通过",
+    "WP-05: 修后不同AI独立复核、真实数据库/实体手机/OIDC/弱网验证、所有者签收；本轮不授权新生产发布"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0311-r2.json",
+    "integrity_sha256": "3d234e0436cb4f847b83990e3f992c1aee363f4c99adc211b2f19cee974acdec"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0311-r2.json",
+    "integrity_sha256": "cb693b94db3b45ae218579a55fe8de31c6f5f3f75566af5cb6797a8a0c3e9864"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0311-VR-031102.json",
+    "integrity_sha256": "91b8431a680c073aabdedaad30b04fefd816c0eaa591891abf269c25ef87a220"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0311-r2-human-gate.md",
+    "integrity_sha256": "abbe139c47c7ac16efeb44c241a315a62c25cfbf8e197e51c4e5d3280bc67f19"
+  },
+  "integrity_sha256": "ca14927454da1f25fc6070f272d4865a201d071a32e8ffbf966e7a4147d77a82"
+}

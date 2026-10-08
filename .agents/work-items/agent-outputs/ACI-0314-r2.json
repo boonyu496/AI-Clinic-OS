@@ -1,0 +1,154 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0314",
+  "correlation_id": "0314c001-2026-4314-a314-000000000002",
+  "causation_id": "0314c001-2026-4314-a314-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "kind": "decision",
+        "uri": "repo://.agents/work-items/evidence/ACI-0314-r2-owner-request.md",
+        "integrity_sha256": "787c5ab1c0c93e97f551f12c97886425ff6395c1404929f923f77ac2d5316500",
+        "classification": "NO_PATIENT_DATA",
+        "note": "直接用户返修授权，不是签收/生产授权"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-09T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "0314d001-2026-4314-a314-000000000001",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": [
+    "orchestrator",
+    "verification-release"
+  ],
+  "evidence": [
+    {
+      "kind": "audit",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0314-VR-031401.json",
+      "integrity_sha256": "a99ce7ce63d382ee07aaffa04921ec82bcfffcc56e4b13d16711cc8425e7a452",
+      "classification": "NO_PATIENT_DATA",
+      "note": "保留原独立CONDITIONAL_PASS，不能改为最终PASS"
+    },
+    {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/evidence/ACI-0314-r2-owner-request.md",
+      "integrity_sha256": "787c5ab1c0c93e97f551f12c97886425ff6395c1404929f923f77ac2d5316500",
+      "classification": "NO_PATIENT_DATA",
+      "note": "当前用户返修授权"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0314-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0314-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "VR-031401返修仅固化W00精确候选及治理引用闭包：Parent35428b94278d3ad40f4ddd38a4dfc4691f713ee5，隔离分支codex/aci-0314-request-fulfillment-r2。6核心文件原字节不变，已复制闭包并隔离跑25测试；单一提交的真实SHA/树/路径将在提交后外部ACI-0314-r2-candidate.json登记，避免提交自身SHA循环。独立最终复验、所有者签收与远端CI均未完成，不推进W01/W02或部署。",
+  "artifacts": [
+    {
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/evidence/ACI-0314-r2-scope.md",
+      "integrity_sha256": "877906287e2993fe512d675b3f037b9287c5834e65113da919fbe91d41182be6",
+      "classification": "NO_PATIENT_DATA",
+      "note": "R2原件证据，非最终验收"
+    },
+    {
+      "kind": "audit",
+      "uri": "repo://.agents/work-items/agent-outputs/ACI-0314.json",
+      "integrity_sha256": "6b7554aab7d8f028b6a0b6921b3c16a8afa16c9386f73c1dfbf8159a39767266",
+      "classification": "NO_PATIENT_DATA",
+      "note": "原产出保留；它的旧引用在冻结候选树内核验"
+    },
+    {
+      "kind": "audit",
+      "uri": "repo://.agents/work-items/evidence/ACI-0314-r2-original-work-item.json",
+      "integrity_sha256": "94e900d6bb2e29d44d82c7505595021c0d1c822430981b24cb412886a643b92b",
+      "classification": "NO_PATIENT_DATA",
+      "note": "原WorkItem归档，原字节不改"
+    }
+  ],
+  "contracts_produced": [
+    "RequestFulfillmentLedger@1.0.0",
+    "RequestChangeCoverageGate@1.0.0"
+  ],
+  "risk_and_fallback": "本轮为实施者候选固化与隔离自测，不是独立最终验收。原VR和签收历史保持；不合并共享脏树、不push/deploy，不改变业务代码或事实源。提交后外部pin指定真实exactCandidate/Parent，非实施者以detached目录复验。",
+  "handoff": {
+    "next_agents": [
+      "verification-release",
+      "orchestrator"
+    ],
+    "acceptance_conditions": [
+      "30执行卡、57原范围48必交/9排除、55发现映射完整且依赖无环，不把旧签收或本地测试当云端闭环",
+      "四类负例：未登记新按钮/API、缺目标/批次、无证据完成、无授权排除均拒绝；同名原件改一字或自验收亦拒绝",
+      "真实agent-governance工作流与pnpm verify接线，以PR base或push before读取实际diff，缺diff来源失败关闭",
+      "已签收未发布不能CLOSED；历史争议单独登记，不覆盖原件或编造批准",
+      "自测/Schema/hash/lint/治理通过；独立复核和W02运行发布验证未做保持明确",
+      "精确Candidate/Parent/tree与实际changed_paths闭合，干净detached检出25测试/带base门禁/Schema/引用字节通过；原VR保持CONDITIONAL_PASS，返修自测不冒称最终PASS"
+    ],
+    "blocked_by": [
+      "非实施者对新exact候选最终复验未完成",
+      "远端CI未push/未触发，实际所有者签收未完成",
+      "W01/W02及生产闭环尚未实施"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "kind": "spec",
+      "uri": "repo://.agents/work-items/task-requests/ACI-0314-r2.json",
+      "integrity_sha256": "8b2ccbc7fde64d3f0f05f515a4e875de0076cac263551ad45d75be309506c0c4",
+      "classification": "NO_PATIENT_DATA",
+      "note": "R2原件证据，非最终验收"
+    },
+    "validation_principal_ref": {
+      "kind": "audit",
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0314-VR-031401.json",
+      "integrity_sha256": "a99ce7ce63d382ee07aaffa04921ec82bcfffcc56e4b13d16711cc8425e7a452",
+      "classification": "NO_PATIENT_DATA",
+      "note": "反重力已完成原预检，新exact候选仍待复核"
+    },
+    "approval_principal_ref": {
+      "kind": "decision",
+      "uri": "repo://.agents/work-items/evidence/ACI-0314-r2-owner-request.md",
+      "integrity_sha256": "787c5ab1c0c93e97f551f12c97886425ff6395c1404929f923f77ac2d5316500",
+      "classification": "NO_PATIENT_DATA",
+      "note": "R2原件证据，非最终验收"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "32e12449a0b6abe76884071f12e41739bbaca9fc99dd69826598f723e75b750c"
+}

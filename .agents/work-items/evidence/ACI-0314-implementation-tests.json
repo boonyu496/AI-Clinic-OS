@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "requirement_id": "REQ-W00",
+  "work_item_id": "ACI-0314",
+  "implementation_principal": "codex@host",
+  "result": "PASS",
+  "evidence_grade": "LOCAL_GOVERNANCE_TEST_ONLY",
+  "commands": [
+    "corepack pnpm test:request-fulfillment (25 PASS/0 FAIL/0 SKIP)",
+    "corepack pnpm exec eslint .agents/scripts/request-fulfillment.mjs .agents/scripts/request-fulfillment.test.mjs .agents/scripts/check-request-fulfillment.mjs (PASS)"
+  ],
+  "artifacts": [
+    {
+      "uri": "repo://.agents/scripts/request-fulfillment.mjs",
+      "integrity_sha256": "b34a777530fe328d45fd539d21fe5e93a2f5dcacb5ab9b1195032409c90f5c82"
+    },
+    {
+      "uri": "repo://.agents/scripts/request-fulfillment.test.mjs",
+      "integrity_sha256": "8a26ff57bb7a50adca33f07cda10af82a99074d3b4d736f75dc6d235e6689c94"
+    },
+    {
+      "uri": "repo://.agents/scripts/check-request-fulfillment.mjs",
+      "integrity_sha256": "df7b43149b45b8e8d921143519536b0daf52f95723c7d004c026f5a4c303e47a"
+    },
+    {
+      "uri": "repo://.agents/schemas/request-fulfillment-ledger.schema.json",
+      "integrity_sha256": "b1fdfadc383455457a4b25b4dae2ae616e0bee16b73d9cae3b8404295312e048"
+    },
+    {
+      "uri": "repo://.github/workflows/agent-governance.yml",
+      "integrity_sha256": "009df246eba6158d49c7a6eb421d9305b23b0045364f39ed5e15d81ef4d7f01b"
+    },
+    {
+      "uri": "repo://package.json",
+      "integrity_sha256": "a944ac44491e39fe926426e60214f1b506d0cf12916d9381d62bdafb1ae23cc9"
+    }
+  ],
+  "test_receipt_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0314-final-tests.txt",
+    "integrity_sha256": "7da2cbb78efba46bdb42b81c70bb0fca9802e24d638e8f0991fe87ca473df213"
+  },
+  "unverified": [
+    "Remote GitHub CI not run; no push or branch-protection update",
+    "W02 runtime/successor verifier not implemented; production claims fail closed",
+    "No independent acceptance, clinical/provider/production actions"
+  ]
+}
