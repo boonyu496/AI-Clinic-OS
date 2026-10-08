@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0.0",
+  "root": "/tmp/clinic-custody-test-n4MBbR/custody",
+  "index_ref": {
+    "uri": "repo://custody-index.json",
+    "integrity_sha256": "df5ec1802f6ec7df7c774537a11ccc09b621fdcc659fa2ad48feb0e29fd9a4b8"
+  }
+}

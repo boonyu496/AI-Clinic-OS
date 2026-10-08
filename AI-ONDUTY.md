@@ -3,13 +3,13 @@
 - 状态：FREE
 - 在岗主体：无（上一主体 codex@host）
 - 上岗时间：见本轮中文交接
-- 最后活动时间：2026-10-08T15:28:45.828743+00:00
-- 离岗时间：2026-10-08T15:28:45.828743+00:00
-- 当前主线任务：ACI-0330/AP-033001已接受；ACI-0331发布就绪及输入只读核对AWAITING_VALIDATION
-- 起始/review_base：c4a6ca637b289a5c5de1346a31783ff20f56bdb3
-- Candidate SHA：见共享 .agents/work-items/evidence/ACI-0331-candidate.json
-- 结果指针：.agents/work-items/handoffs/ACI-0331.md；docs/governance/ACI-0331-RELEASE-READINESS-PREFLIGHT.md
-- 实际检查：原exact37/VR/raw/self/tag；全30/8批次、873/20、F01源内AP缺失和纯文件ENOENT、B1七阻断；重放一致、原70与schema/治理/精确总账/共享保全
-- 剩余：F01未修及新只读候选独立复核；B1业务/真实来源许可/配置知识规则/恢复/CI/运行门禁；完整W04/W12 PARTIAL、GO_LIVE_WITHHELD
-- 下一步明确动作：不同AI按pin fresh exact/Parentc4a6ca63复核只读发现；通过后登记F01最小控制后继。W04/W12资料与临床纳入不造假，W06/W13/W16不越依赖
-- 保护边界：业务/控制/selector/registry/custody/AP/VR/tag不改；共享HEAD/index/业务保全；不build/push/merge/deploy/SSH/provider/Patient/生产DB，不启停Clinic服务
+- 最后活动时间：2026-10-08T16:10:29.050922+00:00
+- 离岗时间：2026-10-08T16:10:29.050922+00:00
+- 当前主线任务：ACI-0332独立控制后继F01软件返修AWAITING_VALIDATION；0331独立PASS未签AP
+- 起始/review_base：4c2a3263a1f5ae6efc77d82b8f4c00b7f6aa050e
+- Candidate SHA：见共享 .agents/work-items/evidence/ACI-0332-candidate.json
+- 结果指针：.agents/work-items/handoffs/ACI-0332.md；docs/governance/ACI-0332-SOURCE-ACCEPTANCE-CUSTODY-REPAIR.md
+- 实际检查：原F01 ENOENT红→绿，新39真实POSIX/Git合同及旧96全通过；source SHA/tree/AP/VR/raw/self/主体/签名/权限/路径/IO拒绝；schema/目标lint/format/治理/精确总账/共享保全见final-check
+- 剩余：新控制独立复核/所有者接受和新版本/metadata激活；真实原件/root/签名/配置知识规则/恢复/批次/运行未齐；B1七阻断、完整W04/W12 PARTIAL、GO_LIVE_WITHHELD
+- 下一步明确动作：其他AI fresh exact/基线4c2a3263复核原96+新39及实际共享入口/CI/权限与拒绝；PASS后交所有者，再另受控激活，不能借旧AP启用新控制
+- 保护边界：原业务/selector/registry/custody/AP/VR/tag保留，共享HEAD/index/业务不改；仅隔离控制后继，不build/push/merge/deploy/SSH/provider/Patient/生产DB，不启停Clinic服务

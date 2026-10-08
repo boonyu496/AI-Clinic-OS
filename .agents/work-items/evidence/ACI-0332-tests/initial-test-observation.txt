@@ -1,0 +1,30 @@
+TAP version 13
+# Subtest: F01 clean exact source plus post-signoff external AP/VR is reachable without dirtying Git
+not ok 1 - F01 clean exact source plus post-signoff external AP/VR is reachable without dirtying Git
+  ---
+  duration_ms: 102.620582
+  location: '/mnt/c/Users/陈雨/.codex/worktrees/aci0323-w11-verification/Clinic Management System/.agents/scripts/source-acceptance-custody.test.mjs:101:1'
+  failureType: 'testCodeFailure'
+  error: 'REFERENCE_BYTES_CHANGED'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    requireGate (file:///mnt/c/Users/%E9%99%88%E9%9B%A8/.codex/worktrees/aci0323-w11-verification/Clinic%20Management%20System/.agents/scripts/release-gate.mjs:17:18)
+    readRef (file:///mnt/c/Users/%E9%99%88%E9%9B%A8/.codex/worktrees/aci0323-w11-verification/Clinic%20Management%20System/.agents/scripts/release-gate.mjs:44:3)
+    checkAcceptance (file:///mnt/c/Users/%E9%99%88%E9%9B%A8/.codex/worktrees/aci0323-w11-verification/Clinic%20Management%20System/.agents/scripts/release-gate.mjs:62:14)
+    deploymentPreflight (file:///mnt/c/Users/%E9%99%88%E9%9B%A8/.codex/worktrees/aci0323-w11-verification/Clinic%20Management%20System/.agents/scripts/release-gate.mjs:491:3)
+    Object.run (file:///mnt/c/Users/%E9%99%88%E9%9B%A8/.codex/worktrees/aci0323-w11-verification/Clinic%20Management%20System/.agents/scripts/source-acceptance-custody.test.mjs:91:7)
+    TestContext.<anonymous> (file:///mnt/c/Users/%E9%99%88%E9%9B%A8/.codex/worktrees/aci0323-w11-verification/Clinic%20Management%20System/.agents/scripts/source-acceptance-custody.test.mjs:109:18)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.start (node:internal/test_runner/test:877:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 197.807434

@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0331",
   "title": "W02/W24批次就绪与正式构建输入只读核对",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "VALIDATED_CANDIDATE",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -50,7 +50,7 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "codex@host",
-  "validation_principal": "verification-release@independent",
+  "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0331.json",
@@ -60,9 +60,13 @@
     "uri": "repo://.agents/work-items/evidence/ACI-0331-owner-execution-request.md",
     "integrity_sha256": "80a66288e469d9aa728a624a9d733158f6dd3637d49e6dd032439ef486e1bcfe"
   },
-  "integrity_sha256": "89918c62e72d961b0d117dd5928e2086ecbf83482a1c3ffb10a8e26a14784571",
+  "integrity_sha256": "1258cb58817d4a304b0d359879d70ee07bf68c0624aa878f85af1c329a37d9d5",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0331.json",
     "integrity_sha256": "66d21014c6fb72a3b1f2c4f3ba16a43563274b207a4042b9c75651f6118eede5"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0331-VR-033101.json",
+    "integrity_sha256": "ef624a078e5c1b4fa73d9d7281c7071b6bea570a01de17ee4cbb3ba53df2d352"
   }
 }

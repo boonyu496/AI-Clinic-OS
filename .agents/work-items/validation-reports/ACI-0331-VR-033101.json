@@ -1,0 +1,103 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-033101",
+  "work_item_id": "ACI-0331",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INTEGRATION",
+  "commit_or_tree_ref": "4c2a3263a1f5ae6efc77d82b8f4c00b7f6aa050e",
+  "commands": [
+    "git worktree add --detach C:/Temp/clinic-aci0331-review-4c2a3263 4c2a3263a1f5ae6efc77d82b8f4c00b7f6aa050e",
+    "git diff --stat c4a6ca63..4c2a3263 -- apps packages services .agents/scripts .agents/schemas",
+    "node .agents/work-items/evidence/ACI-0331-tests/release-readiness.mjs",
+    "node .agents/scripts/check-release-gate.mjs",
+    "node --test .agents/scripts/release-gate.test.mjs",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base c4a6ca637b289a5c5de1346a31783ff20f56bdb3"
+  ],
+  "results": [
+    {
+      "command": "fresh detached checkout & exact candidate verification (4c2a3263, parent c4a6ca63, tree e4db8583)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0331-VR-033101.md",
+        "integrity_sha256": "f0906726e60134ac2078d35134743837a1f8ada7b26135b2fce5b25922f935d5"
+      }
+    },
+    {
+      "command": "zero business and control code changes verified across apps, packages, services, .agents/scripts, .agents/schemas",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0331-VR-033101.md",
+        "integrity_sha256": "f0906726e60134ac2078d35134743837a1f8ada7b26135b2fce5b25922f935d5"
+      }
+    },
+    {
+      "command": "release-readiness.mjs verification (output hash ac508bfa..., 30 requirements, 8 batches, B1 7 blocking tasks, F01 source acceptance custody gap confirmed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0331-VR-033101.md",
+        "integrity_sha256": "f0906726e60134ac2078d35134743837a1f8ada7b26135b2fce5b25922f935d5"
+      }
+    },
+    {
+      "command": "check-release-gate.mjs execution (RELEASE_GATE=PASS accepted_items=20 evidence=LOCAL_SOURCE_ONLY no_deploy=true confirmed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0331-VR-033101.md",
+        "integrity_sha256": "f0906726e60134ac2078d35134743837a1f8ada7b26135b2fce5b25922f935d5"
+      }
+    },
+    {
+      "command": "Contract and regression test suites (release-gate 45, request-fulfillment 25 tests all PASS, 0 fail, 0 skip)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0331-VR-033101.md",
+        "integrity_sha256": "f0906726e60134ac2078d35134743837a1f8ada7b26135b2fce5b25922f935d5"
+      }
+    },
+    {
+      "command": "Governance checks (check-governance, check-work-items, check-handoffs 200, check-sensitive-logs PASS, check-request-fulfillment 35 paths PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0331-VR-033101.md",
+        "integrity_sha256": "f0906726e60134ac2078d35134743837a1f8ada7b26135b2fce5b25922f935d5"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate SHA 4c2a3263a1f5ae6efc77d82b8f4c00b7f6aa050e verified in clean isolated worktree",
+    "Review base c4a6ca63 parent relationship and cumulative base 8211e07b verified",
+    "35 files 100% matched with allowed_paths; zero business and control code changes",
+    "Readiness preflight probe confirms exact 30 requirements, 8 batches, B1 seven blocking tasks, and F01 acceptance custody gap",
+    "Passes check-release-gate with 20 accepted items and 873 protected behavior paths with explicit no_deploy flag",
+    "All negative controls hold: B0 prohibits business deployment, B1 blocks formal release, missing external assets recorded",
+    "70 gate tests pass with zero skips; 5 core work item and approval JSON self-hashes valid"
+  ],
+  "unverified_items": [
+    "真实西药说明书原件与官方许可包尚未取得（licensePack 仍为 null）",
+    "官方 2022 现行诊断目录全量原件未取得",
+    "完整 W12 与 W04 保持 PARTIAL，依赖门禁 W06/W13/W16 绝不越过，GO_LIVE_WITHHELD 保持",
+    "F01 源码内接受凭单可达性缺口待后续独立控制工单返修",
+    "严格不代项目所有者进行最终验收，等待 project_owner@ai-clinic-os 人工门禁审查"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0331-VR-033101.md",
+      "integrity_sha256": "f0906726e60134ac2078d35134743837a1f8ada7b26135b2fce5b25922f935d5"
+    }
+  ],
+  "integrity_sha256": "da1bb7028d3a903cf701428d1dfd6322d169ef4a1d924fc4e9587cf62c037882"
+}

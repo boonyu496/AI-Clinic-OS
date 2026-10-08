@@ -1,0 +1,15 @@
+TAP version 13
+# Subtest: F01 clean exact source plus post-signoff external AP/VR is reachable without dirtying Git
+ok 1 - F01 clean exact source plus post-signoff external AP/VR is reachable without dirtying Git
+  ---
+  duration_ms: 125.848594
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 242.612676

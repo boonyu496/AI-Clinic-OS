@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Immutable external source-acceptance custody index, bound by DEPLOY_APPROVAL",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source",
+    "acceptance_ref",
+    "files",
+    "integrity_sha256"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commit_sha", "tree_sha"],
+      "properties": {
+        "commit_sha": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+        "tree_sha": { "type": "string", "pattern": "^[a-f0-9]{40}$" }
+      }
+    },
+    "acceptance_ref": { "$ref": "#/$defs/reference" },
+    "files": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 4095,
+      "propertyNames": { "pattern": "^[A-Za-z0-9_./-]+$" },
+      "additionalProperties": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+    },
+    "integrity_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  },
+  "$defs": {
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uri", "integrity_sha256"],
+      "properties": {
+        "uri": { "type": "string", "pattern": "^repo://[A-Za-z0-9_./-]+$" },
+        "integrity_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "descriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "root", "index_ref"],
+      "properties": {
+        "schema_version": { "const": "1.0.0" },
+        "root": { "type": "string", "pattern": "^/" },
+        "index_ref": { "$ref": "#/$defs/reference" }
+      }
+    }
+  }
+}

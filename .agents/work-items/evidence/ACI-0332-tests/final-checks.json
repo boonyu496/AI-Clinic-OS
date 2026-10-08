@@ -1,0 +1,59 @@
+{
+  "strict_schema_selfhash": [
+    ".agents/work-items/ACI-0331.json",
+    ".agents/work-items/ACI-0332.json",
+    ".agents/work-items/task-requests/ACI-0332.json",
+    ".agents/work-items/agent-outputs/ACI-0332.json"
+  ],
+  "custody_schema": [
+    "synthetic-index.json",
+    "synthetic-descriptor.json"
+  ],
+  "checks": [
+    {
+      "name": "governance",
+      "exit_code": 0,
+      "output": "AGENT_GOVERNANCE_CONSTRUCTION=PASS\nagents=13\nschemas=5\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DEFERRED"
+    },
+    {
+      "name": "work-items",
+      "exit_code": 0,
+      "output": "CONSTRUCTION_WORK_ITEMS=PASS\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DISABLED"
+    },
+    {
+      "name": "handoffs",
+      "exit_code": 0,
+      "output": "HANDOFF_CONTINUITY=PASS\ntasks=201"
+    },
+    {
+      "name": "request-fulfillment",
+      "exit_code": 0,
+      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=NOT_CHECKED_LOCAL_ONLY"
+    },
+    {
+      "name": "sensitive-self-test",
+      "exit_code": 0,
+      "output": "SENSITIVE_LOG_SCAN_SELFTEST=PASS"
+    },
+    {
+      "name": "sensitive-logs",
+      "exit_code": 0,
+      "output": "SENSITIVE_LOG_SCAN=PASS"
+    },
+    {
+      "name": "diff-check",
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "tests": {
+    "legacy": 96,
+    "posix": 39,
+    "failed": 0,
+    "skipped": 0
+  },
+  "new_control_activation": "WITHHELD",
+  "independent_review": "PENDING",
+  "no_build": true,
+  "no_deploy": true
+}

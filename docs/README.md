@@ -143,3 +143,8 @@ AP-032901接受原8211e07b软件门禁，旧记录保留；[受控metadata激活
 ## ACI-0330签收与ACI-0331发布前置核对
 
 AP-033001接受原c4a6ca63 metadata；[发布就绪只读核对](./governance/ACI-0331-RELEASE-READINESS-PREFLIGHT.md)（DRAFT/待独立复核）列B1七阻断及F01接受原件可达性缺口。只读交付通过不代表F01修复或构建/生产就绪。
+
+
+## ACI-0332 F01控制后继返修
+
+[外部接受原件保管合同](./governance/ACI-0332-SOURCE-ACCEPTANCE-CUSTODY-REPAIR.md)（DRAFT/待独立复核）将签收原件与干净源码分离，签名绑定raw清单；0331保持只读历史与未签收。新控制不得借旧AP启用，生产门禁保持。

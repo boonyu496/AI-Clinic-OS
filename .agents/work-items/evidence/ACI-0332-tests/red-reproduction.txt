@@ -1,0 +1,30 @@
+TAP version 13
+# Subtest: F01 clean exact source plus post-signoff external AP/VR is reachable without dirtying Git
+not ok 1 - F01 clean exact source plus post-signoff external AP/VR is reachable without dirtying Git
+  ---
+  duration_ms: 106.038176
+  location: '/mnt/c/Users/陈雨/.codex/worktrees/aci0323-w11-verification/Clinic Management System/.agents/scripts/source-acceptance-custody.test.mjs:102:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, lstat '/tmp/clinic-custody-test-0BpkOt/source/evidence/final-ap.json'"
+  code: 'ENOENT'
+  stack: |-
+    Object.realpathSync (node:fs:2787:29)
+    inside (file:///mnt/c/Users/%E9%99%88%E9%9B%A8/.codex/worktrees/aci0323-w11-verification/Clinic%20Management%20System/.agents/scripts/release-gate.mjs:32:21)
+    readRef (file:///mnt/c/Users/%E9%99%88%E9%9B%A8/.codex/worktrees/aci0323-w11-verification/Clinic%20Management%20System/.agents/scripts/release-gate.mjs:43:33)
+    checkAcceptance (file:///mnt/c/Users/%E9%99%88%E9%9B%A8/.codex/worktrees/aci0323-w11-verification/Clinic%20Management%20System/.agents/scripts/release-gate.mjs:62:14)
+    deploymentPreflight (file:///mnt/c/Users/%E9%99%88%E9%9B%A8/.codex/worktrees/aci0323-w11-verification/Clinic%20Management%20System/.agents/scripts/release-gate.mjs:491:3)
+    Object.run (file:///mnt/c/Users/%E9%99%88%E9%9B%A8/.codex/worktrees/aci0323-w11-verification/Clinic%20Management%20System/.agents/scripts/source-acceptance-custody.test.mjs:92:7)
+    TestContext.<anonymous> (file:///mnt/c/Users/%E9%99%88%E9%9B%A8/.codex/worktrees/aci0323-w11-verification/Clinic%20Management%20System/.agents/scripts/source-acceptance-custody.test.mjs:110:18)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.start (node:internal/test_runner/test:877:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 248.478629

@@ -397,16 +397,14 @@ export async function collect(manifest, directory, documents, trusted) {
     removeTemp(scratch);
   }
 }
-export async function deploy(root, options) {
-  requireGate(
-    process.platform === "linux" && process.getuid() === 0,
-    "PRODUCTION_HOST_REQUIRED",
-  );
-  owned(COMPOSE);
-  const trusted = trust(),
-    documents = documentSet(options.documents);
-  const bundle = fs.realpathSync(options.bundle),
-    manifest = checkManifest(json(path.join(bundle, "manifest.json")));
+export function releaseSourcePreflight(
+  root,
+  manifest,
+  documents,
+  trusted,
+  now,
+) {
+  checkManifest(manifest);
   requireGate(
     canonicalHash(cleanSource(root, manifest.source.commit_sha)) ===
       canonicalHash(manifest.source),
@@ -417,13 +415,25 @@ export async function deploy(root, options) {
       canonicalHash(manifest.accepted_scope),
     "RELEASE_ACCEPTED_SCOPE_MISMATCH",
   );
-  bundleCheck(bundle, manifest);
-  const { backup, approval } = deploymentPreflight(
+  return deploymentPreflight(manifest, documents, trusted, root, now);
+}
+export async function deploy(root, options) {
+  requireGate(
+    process.platform === "linux" && process.getuid() === 0,
+    "PRODUCTION_HOST_REQUIRED",
+  );
+  owned(COMPOSE);
+  const trusted = trust(),
+    documents = documentSet(options.documents);
+  const bundle = fs.realpathSync(options.bundle),
+    manifest = checkManifest(json(path.join(bundle, "manifest.json")));
+  const { backup, approval } = releaseSourcePreflight(
+    root,
     manifest,
     documents,
     trusted,
-    root,
   );
+  bundleCheck(bundle, manifest);
   const operator = verifySigned(
     documents.operator,
     trusted,
@@ -550,12 +560,7 @@ export async function verifyProduction(root, options) {
   );
   const documents = documentSet(options.documents),
     trusted = trust();
-  requireGate(
-    canonicalHash(cleanSource(root, manifest.source.commit_sha)) ===
-      canonicalHash(manifest.source),
-    "SOURCE_TREE_LOCK_MISMATCH",
-  );
-  checkAcceptanceForVerification(root, documents, manifest);
+  releaseSourcePreflight(root, manifest, documents, trusted);
   bundleCheck(options.bundle, manifest);
   const actual = await collect(
     manifest,
@@ -579,10 +584,6 @@ export async function verifyProduction(root, options) {
     },
   );
   return receipt;
-}
-function checkAcceptanceForVerification(root, documents, manifest) {
-  // Reuse the same human/source/backup gate; a readback cannot bypass the approved release.
-  deploymentPreflight(manifest, documents, trust(), root);
 }
 export async function main(args, root = process.cwd()) {
   const [mode, ...rest] = args,

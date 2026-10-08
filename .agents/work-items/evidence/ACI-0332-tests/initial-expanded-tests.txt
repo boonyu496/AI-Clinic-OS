@@ -1,0 +1,227 @@
+TAP version 13
+# Subtest: F01 clean exact source plus post-signoff external AP/VR is reachable without dirtying Git
+ok 1 - F01 clean exact source plus post-signoff external AP/VR is reachable without dirtying Git
+  ---
+  duration_ms: 137.736798
+  ...
+# Subtest: missing custody cannot downgrade signed external authority to legacy
+ok 2 - missing custody cannot downgrade signed external authority to legacy
+  ---
+  duration_ms: 72.708208
+  ...
+# Subtest: external custody must be included in owner signature
+ok 3 - external custody must be included in owner signature
+  ---
+  duration_ms: 66.991396
+  ...
+# Subtest: unsigned custody digest edit rejected
+not ok 4 - unsigned custody digest edit rejected
+  ---
+  duration_ms: 68.687913
+  location: '/mnt/c/Users/陈雨/.codex/worktrees/aci0323-w11-verification/Clinic Management System/.agents/scripts/source-acceptance-custody.test.mjs:166:4'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /INVALID_SIGNATURE/. Input:
+    
+    'Error: SIGNATURE_REJECTED'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: 'SIGNATURE_REJECTED'
+  stack: |-
+    requireGate (file:///mnt/c/Users/%E9%99%88%E9%9B%A8/.codex/worktrees/aci0323-w11-verification/Clinic%20Management%20System/.agents/scripts/release-gate.mjs:18:18)
+    verifySigned (file:///mnt/c/Users/%E9%99%88%E9%9B%A8/.codex/worktrees/aci0323-w11-verification/Clinic%20Management%20System/.agents/scripts/release-gate.mjs:335:3)
+    deploymentPreflight (file:///mnt/c/Users/%E9%99%88%E9%9B%A8/.codex/worktrees/aci0323-w11-verification/Clinic%20Management%20System/.agents/scripts/release-gate.mjs:493:20)
+    Module.releaseSourcePreflight (file:///mnt/c/Users/%E9%99%88%E9%9B%A8/.codex/worktrees/aci0323-w11-verification/Clinic%20Management%20System/infra/operations/release/release-production.mjs:410:10)
+    run (file:///mnt/c/Users/%E9%99%88%E9%9B%A8/.codex/worktrees/aci0323-w11-verification/Clinic%20Management%20System/.agents/scripts/source-acceptance-custody.test.mjs:91:18)
+    getActual (node:assert:840:5)
+    Function.throws (node:assert:986:24)
+    TestContext.<anonymous> (file:///mnt/c/Users/%E9%99%88%E9%9B%A8/.codex/worktrees/aci0323-w11-verification/Clinic%20Management%20System/.agents/scripts/source-acceptance-custody.test.mjs:168:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/c/Users/%E9%99%88%E9%9B%A8/.codex/worktrees/aci0323-w11-verification/Clinic%20Management%20System/.agents/scripts/source-acceptance-custody.test.mjs:168:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: wrong AP URI rejected
+ok 5 - wrong AP URI rejected
+  ---
+  duration_ms: 65.729736
+  ...
+# Subtest: wrong custody source SHA rejected
+ok 6 - wrong custody source SHA rejected
+  ---
+  duration_ms: 70.337815
+  ...
+# Subtest: wrong custody source tree rejected
+ok 7 - wrong custody source tree rejected
+  ---
+  duration_ms: 97.698619
+  ...
+# Subtest: wrong AP source SHA rejected
+ok 8 - wrong AP source SHA rejected
+  ---
+  duration_ms: 97.252658
+  ...
+# Subtest: wrong AP tree rejected
+ok 9 - wrong AP tree rejected
+  ---
+  duration_ms: 67.775206
+  ...
+# Subtest: stale AP self hash rejected
+ok 10 - stale AP self hash rejected
+  ---
+  duration_ms: 66.111285
+  ...
+# Subtest: implementation cannot self-review
+ok 11 - implementation cannot self-review
+  ---
+  duration_ms: 64.884429
+  ...
+# Subtest: wrong owner principal rejected
+ok 12 - wrong owner principal rejected
+  ---
+  duration_ms: 67.522521
+  ...
+# Subtest: wrong independent review source rejected
+ok 13 - wrong independent review source rejected
+  ---
+  duration_ms: 67.585037
+  ...
+# Subtest: failed independent review rejected
+ok 14 - failed independent review rejected
+  ---
+  duration_ms: 67.73783
+  ...
+# Subtest: raw AP edit rejected
+ok 15 - raw AP edit rejected
+  ---
+  duration_ms: 66.310875
+  ...
+# Subtest: raw review evidence edit rejected
+ok 16 - raw review evidence edit rejected
+  ---
+  duration_ms: 78.011347
+  ...
+# Subtest: index path escape rejected
+ok 17 - index path escape rejected
+  ---
+  duration_ms: 65.61573
+  ...
+# Subtest: declared evidence path escape rejected
+ok 18 - declared evidence path escape rejected
+  ---
+  duration_ms: 69.942721
+  ...
+# Subtest: nested AP evidence path escape rejected
+ok 19 - nested AP evidence path escape rejected
+  ---
+  duration_ms: 106.160466
+  ...
+# Subtest: custody cannot overlap the source
+ok 20 - custody cannot overlap the source
+  ---
+  duration_ms: 118.130671
+  ...
+# Subtest: custody cannot contain source as a descendant
+ok 21 - custody cannot contain source as a descendant
+  ---
+  duration_ms: 73.44796
+  ...
+# Subtest: root symlink rejected
+ok 22 - root symlink rejected
+  ---
+  duration_ms: 78.437126
+  ...
+# Subtest: file symlink rejected
+ok 23 - file symlink rejected
+  ---
+  duration_ms: 80.155133
+  ...
+# Subtest: hard link alias rejected
+ok 24 - hard link alias rejected
+  ---
+  duration_ms: 98.174212
+  ...
+# Subtest: writable custody root rejected
+ok 25 - writable custody root rejected
+  ---
+  duration_ms: 114.685115
+  ...
+# Subtest: writable evidence directory rejected
+ok 26 - writable evidence directory rejected
+  ---
+  duration_ms: 84.903044
+  ...
+# Subtest: writable evidence file rejected
+ok 27 - writable evidence file rejected
+  ---
+  duration_ms: 106.144431
+  ...
+# Subtest: non-root evidence owner rejected
+ok 28 - non-root evidence owner rejected
+  ---
+  duration_ms: 85.932867
+  ...
+# Subtest: replaceable custody parent rejected
+ok 29 - replaceable custody parent rejected
+  ---
+  duration_ms: 70.129306
+  ...
+# Subtest: missing evidence rejected
+ok 30 - missing evidence rejected
+  ---
+  duration_ms: 72.800986
+  ...
+# Subtest: unknown file rejected
+ok 31 - unknown file rejected
+  ---
+  duration_ms: 66.856749
+  ...
+# Subtest: unrelated indexed authority file rejected
+ok 32 - unrelated indexed authority file rejected
+  ---
+  duration_ms: 69.812606
+  ...
+# Subtest: unknown descriptor fields rejected
+ok 33 - unknown descriptor fields rejected
+  ---
+  duration_ms: 66.690756
+  ...
+# Subtest: malformed or unreadable index rejected
+ok 34 - malformed or unreadable index rejected
+  ---
+  duration_ms: 67.628478
+  ...
+# Subtest: dirty source remains rejected
+ok 35 - dirty source remains rejected
+  ---
+  duration_ms: 52.946635
+  ...
+# Subtest: wrong source head rejected
+ok 36 - wrong source head rejected
+  ---
+  duration_ms: 54.542535
+  ...
+# Subtest: classified VR references retain raw and independent validation
+ok 37 - classified VR references retain raw and independent validation
+  ---
+  duration_ms: 75.356691
+  ...
+1..37
+# tests 37
+# suites 0
+# pass 36
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3116.854635

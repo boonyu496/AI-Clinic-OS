@@ -1,0 +1,205 @@
+TAP version 13
+# Subtest: F01 clean exact source plus post-signoff external AP/VR is reachable without dirtying Git
+ok 1 - F01 clean exact source plus post-signoff external AP/VR is reachable without dirtying Git
+  ---
+  duration_ms: 150.156201
+  ...
+# Subtest: missing custody cannot downgrade signed external authority to legacy
+ok 2 - missing custody cannot downgrade signed external authority to legacy
+  ---
+  duration_ms: 79.249176
+  ...
+# Subtest: external custody must be included in owner signature
+ok 3 - external custody must be included in owner signature
+  ---
+  duration_ms: 79.210566
+  ...
+# Subtest: unsigned custody digest edit rejected
+ok 4 - unsigned custody digest edit rejected
+  ---
+  duration_ms: 76.361271
+  ...
+# Subtest: wrong AP URI rejected
+ok 5 - wrong AP URI rejected
+  ---
+  duration_ms: 77.304049
+  ...
+# Subtest: wrong custody source SHA rejected
+ok 6 - wrong custody source SHA rejected
+  ---
+  duration_ms: 75.956352
+  ...
+# Subtest: wrong custody source tree rejected
+ok 7 - wrong custody source tree rejected
+  ---
+  duration_ms: 75.43929
+  ...
+# Subtest: wrong AP source SHA rejected
+ok 8 - wrong AP source SHA rejected
+  ---
+  duration_ms: 74.310589
+  ...
+# Subtest: wrong AP tree rejected
+ok 9 - wrong AP tree rejected
+  ---
+  duration_ms: 70.815024
+  ...
+# Subtest: stale AP self hash rejected
+ok 10 - stale AP self hash rejected
+  ---
+  duration_ms: 73.582451
+  ...
+# Subtest: implementation cannot self-review
+ok 11 - implementation cannot self-review
+  ---
+  duration_ms: 74.475723
+  ...
+# Subtest: wrong owner principal rejected
+ok 12 - wrong owner principal rejected
+  ---
+  duration_ms: 74.231874
+  ...
+# Subtest: wrong independent review source rejected
+ok 13 - wrong independent review source rejected
+  ---
+  duration_ms: 72.817388
+  ...
+# Subtest: failed independent review rejected
+ok 14 - failed independent review rejected
+  ---
+  duration_ms: 78.558478
+  ...
+# Subtest: raw AP edit rejected
+ok 15 - raw AP edit rejected
+  ---
+  duration_ms: 71.936808
+  ...
+# Subtest: raw review evidence edit rejected
+ok 16 - raw review evidence edit rejected
+  ---
+  duration_ms: 70.559838
+  ...
+# Subtest: index path escape rejected
+ok 17 - index path escape rejected
+  ---
+  duration_ms: 70.527046
+  ...
+# Subtest: declared evidence path escape rejected
+ok 18 - declared evidence path escape rejected
+  ---
+  duration_ms: 68.720277
+  ...
+# Subtest: nested AP evidence path escape rejected
+ok 19 - nested AP evidence path escape rejected
+  ---
+  duration_ms: 71.479377
+  ...
+# Subtest: custody cannot overlap the source
+ok 20 - custody cannot overlap the source
+  ---
+  duration_ms: 76.269734
+  ...
+# Subtest: custody cannot contain source as a descendant
+ok 21 - custody cannot contain source as a descendant
+  ---
+  duration_ms: 71.261394
+  ...
+# Subtest: root symlink rejected
+ok 22 - root symlink rejected
+  ---
+  duration_ms: 72.243886
+  ...
+# Subtest: file symlink rejected
+ok 23 - file symlink rejected
+  ---
+  duration_ms: 76.287648
+  ...
+# Subtest: hard link alias rejected
+ok 24 - hard link alias rejected
+  ---
+  duration_ms: 70.666355
+  ...
+# Subtest: writable custody root rejected
+ok 25 - writable custody root rejected
+  ---
+  duration_ms: 83.246121
+  ...
+# Subtest: writable evidence directory rejected
+ok 26 - writable evidence directory rejected
+  ---
+  duration_ms: 70.201935
+  ...
+# Subtest: writable evidence file rejected
+ok 27 - writable evidence file rejected
+  ---
+  duration_ms: 69.504458
+  ...
+# Subtest: non-root evidence owner rejected
+ok 28 - non-root evidence owner rejected
+  ---
+  duration_ms: 72.79104
+  ...
+# Subtest: replaceable custody parent rejected
+ok 29 - replaceable custody parent rejected
+  ---
+  duration_ms: 73.975257
+  ...
+# Subtest: missing evidence rejected
+ok 30 - missing evidence rejected
+  ---
+  duration_ms: 74.415124
+  ...
+# Subtest: unknown file rejected
+ok 31 - unknown file rejected
+  ---
+  duration_ms: 71.345754
+  ...
+# Subtest: unrelated indexed authority file rejected
+ok 32 - unrelated indexed authority file rejected
+  ---
+  duration_ms: 77.103327
+  ...
+# Subtest: unknown descriptor fields rejected
+ok 33 - unknown descriptor fields rejected
+  ---
+  duration_ms: 71.038169
+  ...
+# Subtest: malformed or unreadable index rejected
+ok 34 - malformed or unreadable index rejected
+  ---
+  duration_ms: 75.082401
+  ...
+# Subtest: dirty source remains rejected
+ok 35 - dirty source remains rejected
+  ---
+  duration_ms: 54.75847
+  ...
+# Subtest: wrong source head rejected
+ok 36 - wrong source head rejected
+  ---
+  duration_ms: 59.387486
+  ...
+# Subtest: classified VR references retain raw and independent validation
+ok 37 - classified VR references retain raw and independent validation
+  ---
+  duration_ms: 79.819328
+  ...
+# Subtest: custody read EIO fails closed with no sensitive diagnostic
+ok 38 - custody read EIO fails closed with no sensitive diagnostic
+  ---
+  duration_ms: 75.20477
+  ...
+# Subtest: custody read ETIMEDOUT fails closed with no sensitive diagnostic
+ok 39 - custody read ETIMEDOUT fails closed with no sensitive diagnostic
+  ---
+  duration_ms: 72.456356
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3146.660164

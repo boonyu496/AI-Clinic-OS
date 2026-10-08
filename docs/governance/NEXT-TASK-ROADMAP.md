@@ -420,3 +420,8 @@ AP-032801/freeze绑定ea7740bc，只读前置接受；当前执行版本化scope
 ## ACI-0330签收与ACI-0331 W02/W24输入核对
 
 AP-033001/freeze接受c4a6ca63；0331已只读核全30/8批次，B1七项与F01正式source AP可达性缺口保留，详见0331报告。下一不同AI复核只读发现，通过后登记F01最小控制后继（外部不可变接受原件与干净源码分离，严格绑定与全部旧校验）；不改本接受版本。W04/W12实际原件/许可/纳入等待，W06/W13/W16不越依赖，无build/push/merge/deploy/SSH。
+
+
+## ACI-0332 F01独立控制后继
+
+按直接返修授权，从4c2a3263实施外部不可变AP/VR保管根及deploy/verify共享source前置，保留旧控制/registry/selector/AP/VR/tag。原0331独立PASS登记为VALIDATED_CANDIDATE，未代签所有者。下一其他AI按新exact/基线复核39 POSIX+原96、签名/字节/源码/权限/拒绝与实际入口；通过交所有者，之后另受控控制版本与metadata激活。B1七项/W04-W12实际资料与生产不越门禁，不build/deploy。

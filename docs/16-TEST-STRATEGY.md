@@ -180,3 +180,8 @@ Python9个受控输入/输出保护反例；实际XLS两次全量byte/digest一�
 ## ACI-0329接受清单回归
 
 版本2合同用临时Git和显式合成AP/VR验证合法后继与漏项、未知迁移、未授权scope、raw/tag/控制漂移和缺激活拒绝；原70项门禁回归保留。真实候选source-only核对与build拒绝为本地源/入口证据，无Docker、远端CI或生产验证。
+
+
+## ACI-0332 F01来源原件回归
+
+新增Linux/root真实POSIX/Git合同测试：干净源码+外部事后AP/VR红→绿、签名/主体/SHA/tree/raw/self/路径/软硬链/权限/祖先/缺文件/脏树/IO和超时拒绝；AP/VR/签名/工件明确合成。原96门禁保持；新控制未接受实际source gate必须拒绝旧AP。无真实deploy/Docker/provider/临床验收，独立主体复核后才接受。

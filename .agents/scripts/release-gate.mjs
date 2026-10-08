@@ -3,6 +3,7 @@ import path from "node:path";
 import { createHash, createPublicKey, verify } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { canonicalHash } from "./request-fulfillment.mjs";
+import { sourceAcceptance } from "./source-acceptance-custody.mjs";
 import {
   scopeSelector,
   activeSuccessorScope,
@@ -488,11 +489,6 @@ export function bundleCheck(bundle, manifest) {
 }
 export function deploymentPreflight(manifest, documents, trust, root, now) {
   checkManifest(manifest);
-  checkAcceptance(
-    root,
-    documents.source_acceptance_ref,
-    manifest.source.commit_sha,
-  );
   const subject = manifest.integrity_sha256;
   const approval = verifySigned(
     documents.approval,
@@ -508,6 +504,7 @@ export function deploymentPreflight(manifest, documents, trust, root, now) {
       same(approval.required_items, manifest.accepted_scope.required_items),
     "DEPLOY_APPROVAL_SCOPE",
   );
+  sourceAcceptance(root, manifest, documents, approval);
   const backup = verifySigned(
     documents.backup,
     trust,

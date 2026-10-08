@@ -1,0 +1,69 @@
+{
+  "work_item_id": "ACI-0332",
+  "implementation_principal": "codex@host",
+  "result": "SOFTWARE_CONTRACT_TESTED_AWAITING_INDEPENDENT_REVIEW",
+  "review_base": "4c2a3263a1f5ae6efc77d82b8f4c00b7f6aa050e",
+  "F01": "RED_ENOENT_TO_GREEN_REAL_SHARED_SOURCE_PREFLIGHT",
+  "contract_tests": {
+    "legacy": 96,
+    "posix_custody": 39,
+    "failed": 0,
+    "skipped": 0
+  },
+  "real_boundaries": [
+    "Task-local Linux/root POSIX files and ownership/mode/symlink/hardlink checks",
+    "Real clean exact Git fixture and shared deploy/verify source preflight",
+    "Injected EIO/ETIMEDOUT rejected before actions"
+  ],
+  "synthetic_boundaries": [
+    "Explicitly synthetic source AP/VR/owner decisions/signatures/artifacts/backup proofs",
+    "No actual clinical/third-party/production backup acceptance"
+  ],
+  "checks": [
+    "Scoped ESLint PASS",
+    "Scoped Prettier PASS",
+    "Index and descriptor strict schema PASS"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0332-tests/red-reproduction.txt",
+      "integrity_sha256": "fd2781fff9630a243226f86f99602f6fab901c3652736747d95ab01603e0eeb8"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0332-tests/posix-final-tests.txt",
+      "integrity_sha256": "6f175a7ee120c8a7a9a387e75171e665e8901ff061e7624cb592355f841cb834"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0332-tests/original-96-tests.txt",
+      "integrity_sha256": "4539a01339206d118c5da19b0a48976f24635367b6736620502745e445836832"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0332-tests/final-lint.txt",
+      "integrity_sha256": "5db7dfeb35994962ad73e9c29f0746eca816f6f4fd290af5e419169dce3ecbc1"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0332-tests/final-format.txt",
+      "integrity_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0332-tests/synthetic-index.json",
+      "integrity_sha256": "fa904ed3640c384ba218d6d88457c442d3a38614507e8a2d0765bbd8fe9781fe"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0332-tests/synthetic-descriptor.json",
+      "integrity_sha256": "777ca7b5c8c2f9420ba5a7984133bbf91afe45fee888dcdfeb630c8e195b25d8"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0332-tests/linux-runtime-integrity.json",
+      "integrity_sha256": "eae4fcf3822a3f9665b76247aee52bca7e04cb3ab984f3d9c6f4def5c4729939"
+    }
+  ],
+  "not_run": [
+    "No Docker build/containers/deploy/SSH/Provider/Patient/production DB",
+    "No remote CI or protected branch merge/push",
+    "No independent acceptance; original 0331 remains VALIDATED_CANDIDATE without AP"
+  ],
+  "remaining_gate": "New controls are not activated and must not borrow old AP-032901; controlled successor acceptance/activation required",
+  "clinical_release_state": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "817d2d6481f00ecf56bccdb87516e390a20d643101cfb10d8c05b5c15ab294cc"
+}

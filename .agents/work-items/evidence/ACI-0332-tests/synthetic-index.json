@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "source": {
+    "commit_sha": "152baa05f68073218a12893404cc9d833f43fc72",
+    "tree_sha": "de8e370aa30065f0bbb2c2cb5632b29f16fd33a4"
+  },
+  "acceptance_ref": {
+    "uri": "repo://evidence/final-ap.json",
+    "integrity_sha256": "7668f3b36d094d9b54dd30fa1153b591c603871b4a03a7745b3e6addc2a6bdee"
+  },
+  "files": {
+    "evidence/final-ap.json": "7668f3b36d094d9b54dd30fa1153b591c603871b4a03a7745b3e6addc2a6bdee",
+    "evidence/vr.json": "6230b18fb67e8678e20ee750dc367c382c52a78e17459fa333404eafab539e8f",
+    "evidence/owner.md": "8211324d5dea5475bf26dc52498d3c8d7863e90536ef13a398541ce30ca80cca",
+    "evidence/review.md": "f6277a83857ee1583352935fd76425476c48dd559027f613c6b7e5f7384c2d8d"
+  },
+  "integrity_sha256": "4196bfd14f38d20b62d024fd35ef188c4c890ed98c5aa97c2f6e65f92080bbe5"
+}
