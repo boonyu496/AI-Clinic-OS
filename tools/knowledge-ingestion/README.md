@@ -119,3 +119,7 @@ TCM pack is:
 
 That pack is **unsigned**. Clinic-doctor sign-off is still required before any
 production pin, same as D-04 / ADR-028.
+
+## W04 official diagnosis DRAFT preview (ACI-0324)
+
+`parse_diagnosis_catalog.py --input <original.xls> --output <new-external.json>` reads the pinned legacy XLS offline. Source registry is `services/integration/src/domain/diagnosis-source-registry.json`; it is a DRAFT source, not an accepted current catalog or permission to publish. Use the optional `requirements-diagnosis-preview.txt` with `pip install --require-hashes --target <isolated-reader-dir>` and set PYTHONPATH. No runtime dependency is added. Primary, additional-only, composite and retired tuples retain row positions/symbols/uncertainty; the 2021 source is not relabeled as 2022. Existing output is never overwritten. Integration `validateDiagnosisCatalogPreview` checks the pinned extract and always returns `usableForFormalDiagnosis=false`. Full dictionaries stay outside git. See the W04 governance report for current source-use/adoption and FHIR confirmation gates.

@@ -84,3 +84,7 @@ ScribeSession、TranscriptSegment、ClinicalFact 和 DraftClinicalNote 属于辅
 - 首阶段只允许从服务端重新核验过的 Encounter/Patient 对显式创建 `requested` Task，并由员工显式转换为 `completed` 或 `cancelled`；不得由 AI、Encounter 完成、收费或发药状态自动创建或完成。
 - `Task.for` 精确引用 Patient，`Task.encounter` 精确引用 Encounter，`restriction.period.end` 保存带 offset 的到期时间；`code` 和取消原因只使用受控代码，不写自由文本医疗建议。
 - 创建与状态转换附加散列幂等 tag；状态更新使用不透明 `meta.versionId` 的 `If-Match`。FHIR 返回的 scope、Patient、Encounter、状态、代码、到期时间、版本或幂等 tag 不一致时失败关闭。
+
+## ACI-0324 W04来源预览子项
+
+NHC临床2.0来源DRAFT预览与WHO ICD-10正式目录分开；主码/附加码/附加专用条目/停用关系保留。DRAFT来源不成为Condition编码事实，2021原件不冒充2022现行汇总。来源纳入及current接线、医师确认/FHIR回读需后续受控切片，现有正式签署合同不改。详见governance/ACI-0324-W04-DIAGNOSIS-SOURCE-PREVIEW.md。

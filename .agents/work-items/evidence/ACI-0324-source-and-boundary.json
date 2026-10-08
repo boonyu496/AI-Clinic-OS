@@ -1,0 +1,51 @@
+{
+  "work_item_id": "ACI-0324",
+  "source_base": "b2a90a3e64a1cab1a5c313eb83538f67843163c5",
+  "original_xls": {
+    "local_path": "C:/Temp/aci0323-w04-official-candidate.xls",
+    "raw_sha256": "63ac67ec5b350df1b2d3e8b6c17f173628654505e8ec7869e80c49e9f6ffe1de",
+    "bytes": 6501888,
+    "sheet": "2.0",
+    "rows": 37289,
+    "primary_rows": 34708,
+    "additional_only_rows": 2581,
+    "retired_rows": 218
+  },
+  "draft_extract": {
+    "first_raw_sha256": "c3b07265bbd27cdff2ff472f3bf7e1fc9af7e34a45ad861e83ab496a521c49a5",
+    "second_raw_sha256": "c3b07265bbd27cdff2ff472f3bf7e1fc9af7e34a45ad861e83ab496a521c49a5",
+    "identical_raw_bytes": true,
+    "content_sha256": "1f5564bc5e67950a77203fbaaaa5c79ed8448fc1979aad40a49e60b5abb25380"
+  },
+  "protected_paths": [
+    {
+      "path": "services/integration/src/domain/diagnosis-code-catalog.ts",
+      "git_blob": "be14a4149dd1e2f962752e9bd9f0e1ac88013a53",
+      "raw_sha256": "6ec159fdf5c190dde893550dfddfc72afd4bfd9b4e74a894b6d94f7ff51bc33e"
+    },
+    {
+      "path": "services/integration/src/application/clinical-record-application-service.ts",
+      "git_blob": "822618564b004f502bad30f5ef7593ed94aa2711",
+      "raw_sha256": "4cf9a154e26584b8961131540754a7c0a86697f87cd1a9399717de8e3c6696b2"
+    },
+    {
+      "path": "services/integration/src/routes/clinical-records.ts",
+      "git_blob": "3d3da570d0cb59bc4dfe41cabfdf462ca915be42",
+      "raw_sha256": "3ca4edae216fe35e1e93cfdf698a188fe1d6334a2c5ad7a4e9a0bac8f24603b3"
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/EncounterDiagnosisPanel.tsx",
+      "git_blob": "d59d51fbada023a207012720c3e2b9fe8aca3a02",
+      "raw_sha256": "a3cf606f3a045a15c98bdc4b56db3250e96cd70bf78155c180491ca4eec0a347"
+    },
+    {
+      "path": "apps/doctor-web/src/ClinicalScribeCapturePage.tsx",
+      "git_blob": "26234b88af857f7fa59f4d855c17c0598dd53b9a",
+      "raw_sha256": "d7d1410ba335cc3efbabdce873eeab25301f2bf56b34df99200a5609b0635a03"
+    }
+  ],
+  "can_confirm_formal_diagnosis": false,
+  "source_use_approval": "PENDING",
+  "currentness": "UNVERIFIED_NOT_2022_SUMMARY",
+  "integrity_sha256": "f9bf9429a2b790838bff0827955aacf691c079906ba6dd5425f355adc29f8b15"
+}

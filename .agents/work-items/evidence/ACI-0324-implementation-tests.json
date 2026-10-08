@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0324",
+  "requirement_id": "REQ-W04",
+  "result": "PASS",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "source_base": "b2a90a3e64a1cab1a5c313eb83538f67843163c5",
+  "evidence_grade": "ACTUAL_PUBLIC_XLS_OFFLINE_DRAFT_EXTRACTION_AND_LOCAL_TYPED_CONTRACT_NOT_CURRENT_CATALOG_OR_FHIR_E2E",
+  "commands": [
+    "Python test_diagnosis_catalog.py => 9 PASS; controlled workbook stubs",
+    "Actual XLS twice => 37289 entries + 218 retirements, identical raw bytes/digest; existing output rejects without modification",
+    "ACI0324_TEST_PREVIEW_PATH actual external JSON; Integration preview/catalog/profile => 31 PASS / 0 SKIP",
+    "Clinical record application/routes/fixed safety/catalog/accepted inclusion => 80 PASS",
+    "Integration typecheck/build + built JS actual payload => PASS, formal=false; changed TS ESLint PASS",
+    "Pinned xlrd wheel pip download --require-hashes => PASS"
+  ],
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0324-tests/python9.txt",
+      "integrity_sha256": "38a3effb0a7670e3838b854b1d88eb84ea17c679b7644a209f810ecf02ce82c7"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0324-tests/preview31.txt",
+      "integrity_sha256": "48429e4de9146a31653a635c49914d2a92e8bec7772f9c8c7f818931b132bb6c"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0324-tests/clinical80.txt",
+      "integrity_sha256": "b1c5af8893ba0d7432a6d41d774cac5ff61f9a5d70a898496af0f208a4e30325"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0324-tests/build.txt",
+      "integrity_sha256": "d31e22cfca7ccf692f66708b845678eec0bf686ac677bab9a25139f57a3da9b6"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0324-tests/lint.txt",
+      "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0324-tests/actual-source.txt",
+      "integrity_sha256": "c3e6395d8561e712644026e34d582ae03e7de63b249cd29590efa4f350fdd47b"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0324-tests/overwrite-rejection.txt",
+      "integrity_sha256": "3f35e269bd677264190627f7b82678ed2d7826dd54de06903be4157b02bcefbc"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0324-tests/reader-hash.txt",
+      "integrity_sha256": "a78f5f713df29766a3bc0c4ccabe9841bb2bb130732aad6cf0f527535c7b22c6"
+    },
+    {
+      "uri": "repo://tools/knowledge-ingestion/scripts/parse_diagnosis_catalog.py",
+      "integrity_sha256": "b1a82c07eaddb8b2d9a367f1ba8cc0946b613ebb1c58b7387fd6612d69af17eb"
+    },
+    {
+      "uri": "repo://tools/knowledge-ingestion/scripts/test_diagnosis_catalog.py",
+      "integrity_sha256": "122f8a4e45356ba6601d46cf4d74e7598dcedbad8c96bee1913177488a74afb8"
+    },
+    {
+      "uri": "repo://tools/knowledge-ingestion/requirements-diagnosis-preview.txt",
+      "integrity_sha256": "54df92ba025e6d1f1e73725c74072087cf462b8de45306e0d1fb9a788e1b7ec3"
+    },
+    {
+      "uri": "repo://services/integration/src/domain/diagnosis-catalog-preview.ts",
+      "integrity_sha256": "c1cf195d88f294e6905b2ef0284caba89c5ce3a6ac94636767f3390e8b28bfd0"
+    },
+    {
+      "uri": "repo://services/integration/src/domain/diagnosis-catalog-preview.test.ts",
+      "integrity_sha256": "db33660275c5740c7637fb253beda5e55f76af90c0007e0aa06b41729686e8af"
+    },
+    {
+      "uri": "repo://services/integration/src/domain/diagnosis-source-registry.json",
+      "integrity_sha256": "124f6d4320ad50f1a926767c522a6386c961286cd04bd868a8dbbc595727ae15"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0324-W04-DIAGNOSIS-SOURCE-PREVIEW.md",
+      "integrity_sha256": "a73a7a73e533bcc11c9fa0d2887fa093cff62ae31a65000498ed939fedce70af"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0324-source-and-boundary.json",
+      "integrity_sha256": "3505ebac0a09b5e80d8c290b90ea65f81be1fc351c23c1346949129fd319f5aa"
+    }
+  ],
+  "not_run": [
+    "New independent exact candidate review and owner software acceptance",
+    "2022 full source, source-use and clinic clinical adoption approval",
+    "Current diagnosis runtime/authorized Condition confirmation and actual Medplum readback",
+    "Browser navigation/refresh/login/clinical concurrency/cross-scope real workflow E2E",
+    "Production release/CI/push/merge/deployment"
+  ],
+  "source_data_in_git": false,
+  "runtime_dependency_added": false,
+  "migration_or_api_added": false,
+  "full_W04_status": "PARTIAL",
+  "integrity_sha256": "bce323a1bdfaaecf112ce2f5438327bd1a3b7acf6529fb580ae2c11c73c57ef3"
+}

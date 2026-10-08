@@ -110,3 +110,5 @@ W03 与 W05 已按所有者直接指令分别登记 AP-031701 与 AP-031801；�
 | [W11软件后继与未验证矩阵](./governance/ACI-0320-SCRIBE-BINDING-SUCCESSOR.md) | DRAFT | 实际隔离PG回归及两处投影修复，待其他AI，完整W11不结案。 |
 
 | [W11手机停止确认与上传返修](./governance/ACI-0321-SCRIBE-STOP-UPLOAD-REPAIR.md) | DRAFT | ACI-0321软件后继，前端46/后端143受控回归；待累计独立复核，实体零分片根因未确认。 |
+
+| [W04官方目录来源预览](./governance/ACI-0324-W04-DIAGNOSIS-SOURCE-PREVIEW.md) | DRAFT | 全量来源解析与Integration DRAFT合同已实现；现行2022原件/使用条件/纳入和FHIR确认接线仍未完成。 |

@@ -163,3 +163,7 @@ ACI0320_TEST_DATABASE_URL仅指定独立测试数据库；clinical-scribe-captur
 ## ACI-0321 / W11 停止确认与完整音频边界
 
 受控组件回归：真实 stop 事件前不应答；延迟转换/上传/PAUSE 不拖住 STOP ack；前序与尾片未结束、空音频、失败尾片、STOP ack 拒绝均不 finalize。覆盖 PAUSE stop 延迟时 STOP 抢先的竞态和旧会话回调隔离。该证据不替代实体手机、网络/后台、真实 ASR、隐私删除与运行版本对账；累计数据库后继仍需新独立 PG 复验。
+
+## W04 / ACI-0324 来源预览回归
+
+Python9个受控输入/输出保护反例；实际XLS两次全量byte/digest一致。ACI0324_TEST_PREVIEW_PATH仅指仓库外的真实官方DRAFT extract，preview/catalog/profile31项必须0 SKIP，临床service/routes/固定安全/包含80项回归。未给外部路径时SKIP不算全量验证；不等于当前目录、真实FHIR或临床签署验收。

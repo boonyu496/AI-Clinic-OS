@@ -20508,3 +20508,12 @@ ode output/playwright/verify-adaptive-excel-intake.cjs：退出码 0，全 9 步
 - 实测：前端46、后端143、type/build/lint/format、Schema3及治理/需求PASS；原STOP4红测与初版PAUSE竞态1红测保留。PG10本轮未重跑，0320原真实PG证据不变，累计独立复核须再执行。
 - 数据归属/权限/审计/安全：Medplum事实源及Integration工作层、同意/scope/审计/完整音频拒绝/医师确认保持；无API/迁移/依赖和真实临床/ERP/provider写入。
 - 剩余风险/下一步：实体零分片原因尚无独立证据；手机PC/网络后台/ASR草稿/删除/OIDC/runtime未验证；其他AI逐路径累计复核后由所有者决定。无push/merge/deploy/SSH；旧接受原件/标签保留，共享业务/index保全。建议技能diagnosing-bugs、karpathy-guidelines。
+
+## 2026-10-08T09:09:02.369Z｜codex@host｜ACI-0324 W04官方目录来源软件切片
+
+- 状态：IMPLEMENTED / TESTED / AWAITING_VALIDATION，仅来源预览；完整W04 PARTIAL / NOT_RELEASED，W06不越过，GO_LIVE_WITHHELD保持。
+- 目标/完成：按用户“直接开始下一项”推进W04，已实现官方2021 XLS全量DRAFT解析器与Integration pin校验。37,289条=34,708主码+2,581附加专用条目，218停用关系；原行、双码/分类符号、1594行尾空格及停用217行缺替代均保留，不自动激活/代修。
+- 版本/文件：Parent/source_base b2a90a3e64a1cab1a5c313eb83538f67843163c5；分支codex/aci0324-diagnosis-catalog，复用隔离验证树；新Candidate外链共享ACI-0324-candidate.json。改动仅parse/test/registry/preview契约/可选操作者reader声明与对应治理，完整清单由pin核定。全量XLS/JSON在C:/Temp，不进git，既有正式catalog/FHIR写入及采音原件不改。
+- 实际检查：Python9、实际XLS两次全量byte/digest一致/已有输出拒绝、TS preview+catalog/profile31（实际外部JSON0skip）、clinical service/routes/固定安全/包含80、type/build/构建JS实际payload formal=false、ESLint/Prettier/Schema3/治理四检与需求本地校验PASS。严格trim首轮拒原件，改为保留原值+来源警示，没改旧临床规则；不把源草稿称临床签署验收。
+- 数据归属/权限/审计/安全：FHIR是正式诊断事实源；DRAFT公开编码来源不含Patient，不写临床/ERP、不增加API/DB/运行依赖。xlrd仅可选离线操作者工具，BSD/版本commit/wheelhash及成本已登记；同意/医师确认/tenant/clinic/auth/audit不变。
+- 剩余/下一步：其他AI按新exact Candidate/Parent逐路径复核软件；官方后续通知引用2022汇总版，当前2021原件不能冒称2022/当前。需目标完整原件、使用条件/临床纳入/system映射、current接线/真实FHIR回读及前端导航/并发等验证后才关闭W04，再W06。W11实体/ASR/runtime仍未验证；无push/merge/deploy/SSH。建议技能karpathy-guidelines、spreadsheets（只读来源核查）；离岗FREE。

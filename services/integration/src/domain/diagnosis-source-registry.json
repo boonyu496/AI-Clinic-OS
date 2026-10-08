@@ -1,0 +1,19 @@
+{
+  "registryId": "fj-nhc-clinical-2.0-20210602",
+  "datasetVersion": "2.0-publication-2021-06-02",
+  "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
+  "publicationDate": "2021-06-02",
+  "sourceUrl": "https://wjw.fujian.gov.cn/jggk/csxx/yzc/gzdt_33135/202106/P020210603544738447753.xls",
+  "sourceSha256": "63ac67ec5b350df1b2d3e8b6c17f173628654505e8ec7869e80c49e9f6ffe1de",
+  "expectedPreviewContentSha256": "1f5564bc5e67950a77203fbaaaa5c79ed8448fc1979aad40a49e60b5abb25380",
+  "mainSheet": "2.0",
+  "retirementSheet": "停用",
+  "expectedRows": 37289,
+  "expectedPrimaryRows": 34708,
+  "expectedAdditionalOnlyRows": 2581,
+  "expectedRetirementRows": 218,
+  "state": "DRAFT",
+  "currentness": "UNVERIFIED",
+  "licenseStatus": "PENDING_REVIEW",
+  "note": "Public source candidate, not the 2022 summary or an approved current clinical catalog. No activation, clinical confirmation or redistribution approval is granted by this registry."
+}

@@ -1,0 +1,4 @@
+Collecting xlrd==2.0.1 (from -r tools/knowledge-ingestion/requirements-diagnosis-preview.txt (line 2))
+  Using cached xlrd-2.0.1-py2.py3-none-any.whl (96 kB)
+Saved c:\temp\aci0324-reader-wheel\xlrd-2.0.1-py2.py3-none-any.whl
+Successfully downloaded xlrd

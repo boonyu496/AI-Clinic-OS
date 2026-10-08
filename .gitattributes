@@ -21,3 +21,6 @@
 
 # Historical accepted W01 phone source; exact raw bytes, not current runtime
 .agents/work-items/evidence/ACI-0321-W01-custody/** -whitespace -text
+
+# ACI-0324 raw source-preview test evidence
+.agents/work-items/evidence/ACI-0324-tests/* -whitespace -text
