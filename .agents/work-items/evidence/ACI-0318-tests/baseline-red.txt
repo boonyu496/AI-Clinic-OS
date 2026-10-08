@@ -1,0 +1,101 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0318-allergy-denial/Clinic Management System/services/integration
+
+ ❯ src/domain/safety-fact-snapshot.test.ts (55 tests | 11 failed) 56ms
+     × keeps clinician-confirmed NKA with explicit denial: 否认过敏史。 6ms
+     × keeps clinician-confirmed NKA with explicit denial: 患者否认药物过敏史。 1ms
+     × keeps clinician-confirmed NKA with explicit denial: 患者自述无食物及药物过敏史。 1ms
+     × keeps clinician-confirmed NKA with explicit denial: 否认食物、药物过敏史。 1ms
+     × keeps clinician-confirmed NKA with explicit denial: 无已知过敏。 1ms
+     × keeps clinician-confirmed NKA with explicit denial: 过敏史：否认。 1ms
+     × keeps clinician-confirmed NKA with explicit denial: 药物过敏史: 无。 1ms
+     × never establishes NKA from denial text without a confirmed fact: {"allergies":[]} 1ms
+     × never establishes NKA from denial text without a confirmed fact: {"allergies":[{"id":"allergy-1","version":"1","clinicalStatus":"active","verificationStatus":"unconfirmed","code":[{"system":"http://snomed.info/sct","code":"227493005"}],"recordedDate":"2026-09-05T09:00:00.000Z","recorderReference":"PractitionerRole/role-1","noKnownAllergy":true}]} 1ms
+     × preserves conflict with NKA for unresolved allergy text: Allergies to penicillin. 1ms
+     × preserves conflict with NKA for unresolved allergy text: Does not deny allergies. 0ms
+ ❯ src/routes/prescriptions.test.ts (39 tests | 1 failed) 653ms
+     × evaluates the scoped note with confirmed NKA: 否认药物过敏史。 20ms
+
+ Test Files  2 failed (2)
+      Tests  12 failed | 82 passed (94)
+   Start at  12:53:49
+   Duration  2.43s (transform 1.20s, setup 0ms, import 1.82s, tests 709ms, environment 0ms)
+
+undefined
+C:\Users\陈雨\.codex\worktrees\aci0318-allergy-denial\Clinic Management System\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/domain/safety-fact-snapshot.test.ts src/routes/prescriptions.test.ts
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/domain/safety-fact-snapshot.test.ts > assembleSafetyFactSnapshot > keeps clinician-confirmed NKA with explicit denial: 否认过敏史。
+ FAIL  src/domain/safety-fact-snapshot.test.ts > assembleSafetyFactSnapshot > keeps clinician-confirmed NKA with explicit denial: 患者否认药物过敏史。
+ FAIL  src/domain/safety-fact-snapshot.test.ts > assembleSafetyFactSnapshot > keeps clinician-confirmed NKA with explicit denial: 患者自述无食物及药物过敏史。
+ FAIL  src/domain/safety-fact-snapshot.test.ts > assembleSafetyFactSnapshot > keeps clinician-confirmed NKA with explicit denial: 否认食物、药物过敏史。
+ FAIL  src/domain/safety-fact-snapshot.test.ts > assembleSafetyFactSnapshot > keeps clinician-confirmed NKA with explicit denial: 无已知过敏。
+ FAIL  src/domain/safety-fact-snapshot.test.ts > assembleSafetyFactSnapshot > keeps clinician-confirmed NKA with explicit denial: 过敏史：否认。
+ FAIL  src/domain/safety-fact-snapshot.test.ts > assembleSafetyFactSnapshot > keeps clinician-confirmed NKA with explicit denial: 药物过敏史: 无。
+AssertionError: expected 'NOT_ESTABLISHED' to be 'NO_KNOWN_ALLERGY' // Object.is equality
+
+Expected: "NO_KNOWN_ALLERGY"
+Received: "NOT_ESTABLISHED"
+
+ ❯ src/domain/safety-fact-snapshot.test.ts:144:56
+    142|       clinicalNoteText: text,
+    143|     });
+    144|     expect(result.patientContext.allergyEstablishment).toBe("NO_KNOWN_…
+       |                                                        ^
+    145|     expect(result.families.find((item) => item.id === "ALLERGY")?.stat…
+    146|       "CONFIRMED",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  src/domain/safety-fact-snapshot.test.ts > assembleSafetyFactSnapshot > never establishes NKA from denial text without a confirmed fact: {"allergies":[]}
+ FAIL  src/domain/safety-fact-snapshot.test.ts > assembleSafetyFactSnapshot > never establishes NKA from denial text without a confirmed fact: {"allergies":[{"id":"allergy-1","version":"1","clinicalStatus":"active","verificationStatus":"unconfirmed","code":[{"system":"http://snomed.info/sct","code":"227493005"}],"recordedDate":"2026-09-05T09:00:00.000Z","recorderReference":"PractitionerRole/role-1","noKnownAllergy":true}]}
+AssertionError: expected 'CONFLICT' to be 'NOT_ESTABLISHED' // Object.is equality
+
+Expected: "NOT_ESTABLISHED"
+Received: "CONFLICT"
+
+ ❯ src/domain/safety-fact-snapshot.test.ts:170:9
+    168|       expect(
+    169|         result.families.find((item) => item.id === "ALLERGY")?.status,
+    170|       ).toBe("NOT_ESTABLISHED");
+       |         ^
+    171|     },
+    172|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  src/domain/safety-fact-snapshot.test.ts > assembleSafetyFactSnapshot > preserves conflict with NKA for unresolved allergy text: Allergies to penicillin.
+ FAIL  src/domain/safety-fact-snapshot.test.ts > assembleSafetyFactSnapshot > preserves conflict with NKA for unresolved allergy text: Does not deny allergies.
+AssertionError: expected 'CONFIRMED' to be 'CONFLICT' // Object.is equality
+
+Expected: "CONFLICT"
+Received: "CONFIRMED"
+
+ ❯ src/domain/safety-fact-snapshot.test.ts:193:75
+    191|       clinicalNoteText: text,
+    192|     });
+    193|     expect(result.families.find((item) => item.id === "ALLERGY")?.stat…
+       |                                                                           ^
+    194|       "CONFLICT",
+    195|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  src/routes/prescriptions.test.ts > ACI-0303 prescription fail-closed repairs > evaluates the scoped note with confirmed NKA: 否认药物过敏史。
+AssertionError: expected 'CONFLICT' to be 'CONFIRMED' // Object.is equality
+
+Expected: "CONFIRMED"
+Received: "CONFLICT"
+
+ ❯ src/routes/prescriptions.test.ts:1497:9
+    1495|             (item: { id: string }) => item.id === "ALLERGY",
+    1496|           ).status,
+    1497|       ).toBe(status);
+       |         ^
+    1498|       expect(
+    1499|         clinicalGateway.syncFormalMedicationRequest,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+

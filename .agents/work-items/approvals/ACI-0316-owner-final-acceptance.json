@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-031601",
+  "work_item_id": "ACI-0316",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-08T04:38:21.147Z",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0316-owner-acceptance-and-W03-request.md",
+    "integrity_sha256": "837c485e245daa49b52120f3c4a9c6a487fd66c9c2680f0b76ba3b925a140126"
+  },
+  "accepted_candidate": {
+    "commit_sha": "75c4ecd327599a341beedc6abc680de73d3423ad",
+    "parent_sha": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+    "tree_sha": "19f5c5e9eadce1f95d565b61e053917f777361ea",
+    "validation_report": "VR-031601"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0316-VR-031601.json",
+      "integrity_sha256": "607b1fb2f93571b74deb32c2577fe373f919b2d344b50313d5b75f31fd4d4253"
+    }
+  ],
+  "acceptance_scope": "W02不可变发布门禁软件签收；真实Docker/Compose、远端CI及生产发布回读未验证。授权W03及依赖齐全的独立后续软件工单实施。",
+  "remaining_gates": [
+    "当前环境未运行真实 Docker Linux Engine，真实镜像构建与 Compose 部署待环境就绪后执行",
+    "未 push 至 GitHub 远程仓库，远端 GitHub Actions 工作流运行回执与分支保护尚未验证",
+    "真实生产主机发布与运行时字节回读验证待环境就绪后执行"
+  ],
+  "deployment_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "ba3b72d734f4717d92819ec3a3ed0811300630088809163080a495341da8f8f6"
+}

@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0.0",
+  "requirement_id": "REQ-W05",
+  "work_item_id": "ACI-0318",
+  "result": "PASS",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "recorded_at": "2026-10-08T04:56:32.276Z",
+  "evidence_grade": "LOCAL_DOMAIN_ROUTE_SYNTHETIC_FHIR_CONTRACT_NOT_REAL_CLINICAL_E2E",
+  "source_base": "75c4ecd327599a341beedc6abc680de73d3423ad",
+  "commands": [
+    {
+      "command": "corepack pnpm install --offline --frozen-lockfile --ignore-scripts",
+      "result": "PASS"
+    },
+    {
+      "command": "Corrected contract tests against original exact baseline",
+      "result": "EXPECTED_FAIL",
+      "failed": 12,
+      "passed": 82
+    },
+    {
+      "command": "vitest snapshot/prescription evaluate + fixed clinical-safety-regression + accepted inclusion",
+      "result": "PASS",
+      "passed": 132,
+      "skipped": 0
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/prescription-safety test",
+      "result": "PASS",
+      "passed": 50,
+      "skipped": 0
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration test",
+      "result": "PASS",
+      "passed": 1815,
+      "skipped": 40
+    },
+    {
+      "command": "integration typecheck + changed-path ESLint/Prettier",
+      "result": "PASS"
+    }
+  ],
+  "artifacts": [
+    {
+      "uri": "repo://services/integration/src/domain/safety-fact-snapshot.ts",
+      "integrity_sha256": "9d9b08c8910baada2a35fca8e7badab86aee166daa740895639cd5e48fe24e8b"
+    },
+    {
+      "uri": "repo://services/integration/src/domain/safety-fact-snapshot.test.ts",
+      "integrity_sha256": "328712fbb40849897a737882f1e025a1f0f54f7af63fdc6c2d6176c519dff1b2"
+    },
+    {
+      "uri": "repo://services/integration/src/routes/prescriptions.test.ts",
+      "integrity_sha256": "10717c626246a1777a90ca0eaabcac43e62cdfbdb360bd99cb77ee20066a5f8e"
+    }
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0318-tests/initial-red.txt",
+      "integrity_sha256": "7ac96eb9d40f94a706ebc1309e3a14768108e9b6e08c8415d24965515bced002"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0318-tests/initial-green-fixture-errors.txt",
+      "integrity_sha256": "6d5c8830a8a28d1083a8a7f064c4dfb73c6a95c7cecfef603654a88a5a130d89"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0318-tests/baseline-red.txt",
+      "integrity_sha256": "853700db12aa7f7eb09631e0873e308c07d850f618428e43a3bed5adefec3e8d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0318-tests/safety-132.txt",
+      "integrity_sha256": "285140be79b334f2f5da3e7eadbf77aa950d69c53e4d44d6cc0bc30019020bd7"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0318-tests/safety-package-50.txt",
+      "integrity_sha256": "9f0c5dac25dc9a11f206f92e768919302cb15f79cc034ab08047e9eb7045d24f"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0318-tests/integration-1815.txt",
+      "integrity_sha256": "318987c03c52e3c1d655083afae82f2f336d35c64a35ed7436545fdaec1219f2"
+    }
+  ],
+  "not_run": [
+    "Real Medplum/E2E or real patient/authorized doctor field acceptance",
+    "Remote CI/branch protection or deployment",
+    "Independent HIGH review and owner acceptance"
+  ],
+  "policy": "Explicit generic denials never create NKA; uncertain/unrecognized allergy mentions remain conflict. Existing confirmed fact/tenant/audit/sign guards and signed rule pack unchanged.",
+  "integrity_sha256": "1c22a1144dc09f79f44406c636e7b444c6edd173b7e130c74a30672e2a220f77"
+}

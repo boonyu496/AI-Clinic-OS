@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0318-allergy-denial/Clinic Management System/services/integration
+
+
+ Test Files  4 passed (4)
+      Tests  132 passed (132)
+   Start at  12:53:15
+   Duration  2.44s (transform 1.46s, setup 0ms, import 2.33s, tests 749ms, environment 0ms)
+

@@ -124,6 +124,87 @@ describe("assembleSafetyFactSnapshot", () => {
     );
   });
 
+  it.each([
+    "否认过敏史。",
+    "患者否认药物过敏史。",
+    "患者自述无食物及药物过敏史。",
+    "否认食物、药物过敏史。",
+    "无已知过敏。",
+    "过敏史：否认。",
+    "药物过敏史: 无。",
+    "Denies any drug allergies.",
+    "No known allergies.",
+    "No known drug allergies.",
+    "Allergies: denied.",
+  ])("keeps clinician-confirmed NKA with explicit denial: %s", (text) => {
+    const result = snapshot({
+      allergies: [allergy({ noKnownAllergy: true })],
+      clinicalNoteText: text,
+    });
+    expect(result.patientContext.allergyEstablishment).toBe("NO_KNOWN_ALLERGY");
+    expect(result.families.find((item) => item.id === "ALLERGY")?.status).toBe(
+      "CONFIRMED",
+    );
+  });
+
+  it.each([
+    { allergies: [] },
+    {
+      allergies: [
+        allergy({ noKnownAllergy: true, verificationStatus: "unconfirmed" }),
+      ],
+    },
+  ])(
+    "never establishes NKA from denial text without a confirmed fact: %j",
+    ({ allergies }) => {
+      const result = snapshot({
+        allergies,
+        clinicalNoteText: "否认药物过敏史。",
+      });
+      expect(result.patientContext.allergyEstablishment).toBe(
+        "NOT_ESTABLISHED",
+      );
+      expect(result.incompleteFamilies).toContain("ALLERGY");
+      expect(
+        result.families.find((item) => item.id === "ALLERGY")?.status,
+      ).toBe("NOT_ESTABLISHED");
+    },
+  );
+
+  it.each([
+    "疑似青霉素过敏。",
+    "过敏史不详。",
+    "不能排除药物过敏。",
+    "不能否认过敏史。",
+    "并非没有过敏史。",
+    "无明显过敏史。",
+    "既往青霉素过敏，现在无过敏症状。",
+    "否认过敏史，但有青霉素过敏。",
+    "否认过敏史；疑似药物过敏。",
+    "否认过敏史\n既往药物过敏",
+    "Allergies to penicillin.",
+    "No known allergies, possible penicillin allergy.",
+    "Does not deny allergies.",
+  ])("preserves conflict with NKA for unresolved allergy text: %s", (text) => {
+    const result = snapshot({
+      allergies: [allergy({ noKnownAllergy: true })],
+      clinicalNoteText: text,
+    });
+    expect(result.families.find((item) => item.id === "ALLERGY")?.status).toBe(
+      "CONFLICT",
+    );
+    expect(result.patientContext.allergyEstablishment).toBe("NOT_ESTABLISHED");
+  });
+
+  it("does not erase a confirmed active allergy when the note denies it", () => {
+    const result = snapshot({
+      allergies: [allergy()],
+      clinicalNoteText: "否认过敏史。",
+    });
+    expect(result.patientContext.allergyEstablishment).toBe("HAS_ALLERGIES");
+    expect(result.patientContext.allergies).toHaveLength(1);
+  });
+
   it("marks allergy conflict when NKA and active allergies coexist", () => {
     const result = snapshot({
       allergies: [

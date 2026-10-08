@@ -1,0 +1,48 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0318-allergy-denial/Clinic Management System/services/integration
+
+ ❯ src/domain/safety-fact-snapshot.test.ts (54 tests | 2 failed) 58ms
+     × never establishes NKA from denial text without a confirmed fact: undefined 5ms
+     × never establishes NKA from denial text without a confirmed fact: {"id":"allergy-1","version":"1","clinicalStatus":"active","verificationStatus":"unconfirmed","code":[{"system":"http://snomed.info/sct","code":"227493005"}],"recordedDate":"2026-09-05T09:00:00.000Z","recorderReference":"PractitionerRole/role-1","noKnownAllergy":true} 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/domain/safety-fact-snapshot.test.ts > assembleSafetyFactSnapshot > never establishes NKA from denial text without a confirmed fact: undefined
+TypeError: Cannot read properties of undefined (reading 'filter')
+ ❯ assembleAllergy src/domain/safety-fact-snapshot.ts:294:31
+    292|   items: PatientSafetyContext["allergies"];
+    293| } {
+    294|   const confirmed = allergies.filter(isConfirmedAllergyFact);
+       |                               ^
+    295|   const confirmedNka = confirmed.filter((item) => item.noKnownAllergy);
+    296|   const confirmedActive = confirmed.filter(
+ ❯ assembleSafetyFactSnapshot src/domain/safety-fact-snapshot.ts:709:19
+ ❯ snapshot src/domain/safety-fact-snapshot.test.ts:77:10
+ ❯ src/domain/safety-fact-snapshot.test.ts:155:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/domain/safety-fact-snapshot.test.ts > assembleSafetyFactSnapshot > never establishes NKA from denial text without a confirmed fact: {"id":"allergy-1","version":"1","clinicalStatus":"active","verificationStatus":"unconfirmed","code":[{"system":"http://snomed.info/sct","code":"227493005"}],"recordedDate":"2026-09-05T09:00:00.000Z","recorderReference":"PractitionerRole/role-1","noKnownAllergy":true}
+TypeError: allergies.filter is not a function
+ ❯ assembleAllergy src/domain/safety-fact-snapshot.ts:294:31
+    292|   items: PatientSafetyContext["allergies"];
+    293| } {
+    294|   const confirmed = allergies.filter(isConfirmedAllergyFact);
+       |                               ^
+    295|   const confirmedNka = confirmed.filter((item) => item.noKnownAllergy);
+    296|   const confirmedActive = confirmed.filter(
+ ❯ assembleSafetyFactSnapshot src/domain/safety-fact-snapshot.ts:709:19
+ ❯ snapshot src/domain/safety-fact-snapshot.test.ts:77:10
+ ❯ src/domain/safety-fact-snapshot.test.ts:155:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 129 passed (131)
+   Start at  12:52:13
+   Duration  2.40s (transform 1.48s, setup 0ms, import 2.32s, tests 748ms, environment 0ms)
+
+undefined
+C:\Users\陈雨\.codex\worktrees\aci0318-allergy-denial\Clinic Management System\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/domain/safety-fact-snapshot.test.ts src/routes/prescriptions.test.ts src/domain/clinical-safety-regression.suite.test.ts src/testing/accepted-integration-inclusion.test.ts

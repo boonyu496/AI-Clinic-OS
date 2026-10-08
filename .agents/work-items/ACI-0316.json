@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0316",
   "title": "REL-01 REL-02 W02不可变发布与正式站回执门禁",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -62,16 +62,20 @@
   "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0315-owner-acceptance-and-W02-request.md",
-    "integrity_sha256": "16a649aac65565e7156c123fd7de95c55a9532274c1513154279b47338e73dd3"
+    "uri": "repo://.agents/work-items/approvals/ACI-0316-owner-final-acceptance.json",
+    "integrity_sha256": "d1ec2f5b3486ddbe43e503b0de14bb4aa0d78a92d92fe9e661baafbe9ee9a991"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0316.json",
     "integrity_sha256": "62b5de9b730ad3ec603196cbf313b29cc490b7a7a51264c514322ae81080891a"
   },
-  "integrity_sha256": "e49c5e2ca2155063dec63c262e853051ae21513eff18ac005ec9637e3fff1a1c",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0316.json",
     "integrity_sha256": "d1a8ae7a19f77fea2b8d0321d0e59464e355d9c6397b8b2bac660131e0b4d880"
-  }
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0316-VR-031601.json",
+    "integrity_sha256": "607b1fb2f93571b74deb32c2577fe373f919b2d344b50313d5b75f31fd4d4253"
+  },
+  "integrity_sha256": "c74183ee3cb90d542de9e6fc740df4b393a91e2106cfd88382eb5f4594c2c4bf"
 }

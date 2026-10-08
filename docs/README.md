@@ -89,3 +89,8 @@ Doctor Workspace、TCM、Pharmacy、Patient MiniApp 的详细产品规格会在�
 | [基层诊所药品导入返修](governance/DRUG-IMPORT-IMPLEMENTATION-2026-10-07.md)                       | ACCEPTED    | 原生 ERP/独立 PostgreSQL、受控浏览器证据与输入限制；实施者候选已通过复核  |
 | [独立技术复核报告](governance/DRUG-IMPORT-VALIDATION-REPORT-2026-10-07.md)                        | PASS        | 由 `antigravity@host` 独立复核通过，定向测试、全量检查与负例全绿          |
 | [所有者签收与现场上线冻结记录](governance/DRUG-IMPORT-OWNER-ACCEPTANCE-AND-GO-LIVE-2026-10-07.md) | AP-APPROVED | 所有者明确授权签收与现场上线（AP-DRUG-IMPORT-20261007），基线已冻结防误改 |
+
+
+## 2026-10-08 ACI-0318软件后继
+
+W02 AP-031601已按直接指令登记；W05后继 [ACI-0318](governance/ACI-0318-ALLERGY-DENIAL-REPAIR.md) 待独立HIGH复核，软件自测不等于真实临床/生产签收。

@@ -1,0 +1,112 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0318-allergy-denial/Clinic Management System/services/integration
+
+ ❯ src/domain/safety-fact-snapshot.test.ts (54 tests | 10 failed) 59ms
+     × keeps clinician-confirmed NKA with explicit denial: 否认过敏史。 6ms
+     × keeps clinician-confirmed NKA with explicit denial: 患者否认药物过敏史。 1ms
+     × keeps clinician-confirmed NKA with explicit denial: 患者自述无食物及药物过敏史。 1ms
+     × keeps clinician-confirmed NKA with explicit denial: 无已知过敏。 1ms
+     × keeps clinician-confirmed NKA with explicit denial: 过敏史：否认。 1ms
+     × keeps clinician-confirmed NKA with explicit denial: 药物过敏史: 无。 1ms
+     × never establishes NKA from denial text without a confirmed fact: undefined 1ms
+     × never establishes NKA from denial text without a confirmed fact: {"id":"allergy-1","version":"1","clinicalStatus":"active","verificationStatus":"unconfirmed","code":[{"system":"http://snomed.info/sct","code":"227493005"}],"recordedDate":"2026-09-05T09:00:00.000Z","recorderReference":"PractitionerRole/role-1","noKnownAllergy":true} 2ms
+     × preserves conflict with NKA for unresolved allergy text: Allergies to penicillin. 1ms
+     × preserves conflict with NKA for unresolved allergy text: Does not deny allergies. 1ms
+ ❯ src/routes/prescriptions.test.ts (39 tests | 1 failed) 614ms
+     × evaluates the scoped note with confirmed NKA: 否认药物过敏史。 15ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/routes/prescriptions.test.ts > ACI-0303 prescription fail-closed repairs > evaluates the scoped note with confirmed NKA: 否认药物过敏史。
+AssertionError: expected 'CONFLICT' to be 'CONFIRMED' // Object.is equality
+
+Expected: "CONFIRMED"
+Received: "CONFLICT"
+
+ ❯ src/routes/prescriptions.test.ts:1484:15
+    1482|     expect(response.json().data.snapshot.families.find(
+    1483|       (item: {id: string}) => item.id === "ALLERGY",
+    1484|     ).status).toBe(status);
+       |               ^
+    1485|     expect(clinicalGateway.syncFormalMedicationRequest).not.toHaveBeen…
+    1486|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  src/domain/safety-fact-snapshot.test.ts > assembleSafetyFactSnapshot > keeps clinician-confirmed NKA with explicit denial: 否认过敏史。
+ FAIL  src/domain/safety-fact-snapshot.test.ts > assembleSafetyFactSnapshot > keeps clinician-confirmed NKA with explicit denial: 患者否认药物过敏史。
+ FAIL  src/domain/safety-fact-snapshot.test.ts > assembleSafetyFactSnapshot > keeps clinician-confirmed NKA with explicit denial: 患者自述无食物及药物过敏史。
+ FAIL  src/domain/safety-fact-snapshot.test.ts > assembleSafetyFactSnapshot > keeps clinician-confirmed NKA with explicit denial: 无已知过敏。
+ FAIL  src/domain/safety-fact-snapshot.test.ts > assembleSafetyFactSnapshot > keeps clinician-confirmed NKA with explicit denial: 过敏史：否认。
+ FAIL  src/domain/safety-fact-snapshot.test.ts > assembleSafetyFactSnapshot > keeps clinician-confirmed NKA with explicit denial: 药物过敏史: 无。
+AssertionError: expected 'NOT_ESTABLISHED' to be 'NO_KNOWN_ALLERGY' // Object.is equality
+
+Expected: "NO_KNOWN_ALLERGY"
+Received: "NOT_ESTABLISHED"
+
+ ❯ src/domain/safety-fact-snapshot.test.ts:143:56
+    141|       clinicalNoteText: text,
+    142|     });
+    143|     expect(result.patientContext.allergyEstablishment).toBe("NO_KNOWN_…
+       |                                                        ^
+    144|     expect(result.families.find((item) => item.id === "ALLERGY")?.stat…
+    145|       "CONFIRMED",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  src/domain/safety-fact-snapshot.test.ts > assembleSafetyFactSnapshot > never establishes NKA from denial text without a confirmed fact: undefined
+TypeError: Cannot read properties of undefined (reading 'filter')
+ ❯ assembleAllergy src/domain/safety-fact-snapshot.ts:278:31
+    276|   items: PatientSafetyContext["allergies"];
+    277| } {
+    278|   const confirmed = allergies.filter(isConfirmedAllergyFact);
+       |                               ^
+    279|   const confirmedNka = confirmed.filter((item) => item.noKnownAllergy);
+    280|   const confirmedActive = confirmed.filter(
+ ❯ assembleSafetyFactSnapshot src/domain/safety-fact-snapshot.ts:693:19
+ ❯ snapshot src/domain/safety-fact-snapshot.test.ts:77:10
+ ❯ src/domain/safety-fact-snapshot.test.ts:152:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  src/domain/safety-fact-snapshot.test.ts > assembleSafetyFactSnapshot > never establishes NKA from denial text without a confirmed fact: {"id":"allergy-1","version":"1","clinicalStatus":"active","verificationStatus":"unconfirmed","code":[{"system":"http://snomed.info/sct","code":"227493005"}],"recordedDate":"2026-09-05T09:00:00.000Z","recorderReference":"PractitionerRole/role-1","noKnownAllergy":true}
+TypeError: allergies.filter is not a function
+ ❯ assembleAllergy src/domain/safety-fact-snapshot.ts:278:31
+    276|   items: PatientSafetyContext["allergies"];
+    277| } {
+    278|   const confirmed = allergies.filter(isConfirmedAllergyFact);
+       |                               ^
+    279|   const confirmedNka = confirmed.filter((item) => item.noKnownAllergy);
+    280|   const confirmedActive = confirmed.filter(
+ ❯ assembleSafetyFactSnapshot src/domain/safety-fact-snapshot.ts:693:19
+ ❯ snapshot src/domain/safety-fact-snapshot.test.ts:77:10
+ ❯ src/domain/safety-fact-snapshot.test.ts:152:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  src/domain/safety-fact-snapshot.test.ts > assembleSafetyFactSnapshot > preserves conflict with NKA for unresolved allergy text: Allergies to penicillin.
+ FAIL  src/domain/safety-fact-snapshot.test.ts > assembleSafetyFactSnapshot > preserves conflict with NKA for unresolved allergy text: Does not deny allergies.
+AssertionError: expected 'CONFIRMED' to be 'CONFLICT' // Object.is equality
+
+Expected: "CONFLICT"
+Received: "CONFIRMED"
+
+ ❯ src/domain/safety-fact-snapshot.test.ts:180:75
+    178|       clinicalNoteText: text,
+    179|     });
+    180|     expect(result.families.find((item) => item.id === "ALLERGY")?.stat…
+       |                                                                           ^
+    181|       "CONFLICT",
+    182|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  11 failed | 82 passed (93)
+   Start at  12:51:31
+   Duration  2.35s (transform 1.18s, setup 0ms, import 1.77s, tests 674ms, environment 0ms)
+
+undefined
+C:\Users\陈雨\.codex\worktrees\aci0318-allergy-denial\Clinic Management System\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/domain/safety-fact-snapshot.test.ts src/routes/prescriptions.test.ts

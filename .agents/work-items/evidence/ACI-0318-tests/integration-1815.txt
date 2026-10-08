@@ -1,0 +1,10 @@
+$ vitest run
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0318-allergy-denial/Clinic Management System/services/integration
+
+
+ Test Files  222 passed | 16 skipped (238)
+      Tests  1815 passed | 40 skipped (1855)
+   Start at  12:53:53
+   Duration  17.15s (transform 30.28s, setup 0ms, import 112.71s, tests 67.28s, environment 41ms)
+

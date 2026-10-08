@@ -1,0 +1,68 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0318",
+  "title": "RX-01 W05否认过敏误判与事实一致性",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-safety",
+  "objective": "W05/RX-01/SAFE-ENGINE-01：已确认结构化NKA+明确否认文本不误报冲突；不从文本建立NKA；肯定/不确定/双重否定/历史及混合冲突保持失败关闭。",
+  "non_goals": [
+    "不修改FHIR过敏事实，不从自由文本自动确认NKA",
+    "不改签方/审计/租户/权限/安全豁免，不使用LLM分类",
+    "不push/merge/deploy/真实患者写入，不自验收高风险候选；W03 sibling待验不作为依赖"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/safety-fact-snapshot.ts",
+    "services/integration/src/domain/safety-fact-snapshot.test.ts",
+    "services/integration/src/routes/prescriptions.test.ts",
+    "docs/07-AI-CLINICAL-SAFETY.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "docs/governance/ACI-0318-ALLERGY-DENIAL-REPAIR.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".agents/work-items/ACI-0318.json",
+    ".agents/work-items/task-requests/ACI-0318.json",
+    ".agents/work-items/agent-outputs/ACI-0318.json",
+    ".agents/work-items/evidence/ACI-0318-*",
+    ".agents/work-items/handoffs/ACI-0318.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "不修改FHIR过敏事实，不从自由文本自动确认NKA",
+    "不改签方/审计/租户/权限/安全豁免，不使用LLM分类",
+    "不push/merge/deploy/真实患者写入，不自验收高风险候选；W03 sibling待验不作为依赖"
+  ],
+  "acceptance_criteria": [
+    "生产safety snapshot与evaluate路由复现明确否认误判后修复",
+    "确认NKA仍必须来自授权FHIR事实，否认文本本身不能使空/未确认过敏变为CONFIRMED",
+    "肯定/疑似/双重否定/历史/混合句保留CONFLICT；旧真实过敏、安全覆盖/证据hash与签署守卫不削弱",
+    "固定clinical-safety-regression全跑，定向路由/领域和安全包回归，独立AI复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0316-owner-acceptance-and-W03-request.md",
+    "integrity_sha256": "837c485e245daa49b52120f3c4a9c6a487fd66c9c2680f0b76ba3b925a140126"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0318.json",
+    "integrity_sha256": "17b122bc05b0fa2bb6f1d0be78b4bc23c56b712eaafe86e14384e95ae82e702b"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0318.json",
+    "integrity_sha256": "16f68cd2e7624b0c1a7de6e39d7e1299da064babf31195401ed40b0ad6b9c61a"
+  },
+  "integrity_sha256": "c576e5f717fe5c1043403ea760e1fff8b78ddc4025bb59c2f159dffc2b87138f"
+}
