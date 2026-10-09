@@ -58,7 +58,7 @@ reject('omitted_business_path',()=>registryCase(r=>delete r.files[Object.keys(r.
 reject('unreviewed_registry_hash',()=>registryCase(r=>r.files[Object.keys(r.files)[0]]='0'.repeat(64)),'SCOPE_REGISTRY_BYTES');
 reject('altered_custody_original',()=>write(originalReg.evidence_root+'/'+originalReg.source_acceptance_ref.uri.slice(7),'altered original\n'),'SCOPE_CUSTODY_CHANGED');
 reject('wrong_source_acceptance',()=>registryCase(r=>r.candidate_sha='575025844a8d5bfca05adf14230c7dcd3bf7b1e8'),'ACCEPTANCE_BINDING');
-reject('inventory_not_in_accepted_source',()=>registryCase(r=>{r.inventory_ref={uri:'repo://.agents/work-items/evidence/ACI-0353-authority-archive-index.json',integrity_sha256:release.sha256(fs.readFileSync(path.join(root,'.agents/work-items/evidence/ACI-0353-authority-archive-index.json')))};}),'SCOPE_INVENTORY_NOT_ACCEPTED');
+reject('inventory_not_in_accepted_source',()=>{const changed=read(ip);changed.status='UNACCEPTED_MUTATION';write(ip,changed);registryCase(r=>{r.inventory_ref.integrity_sha256=release.sha256(fs.readFileSync(path.join(root,ip)));});},'SCOPE_INVENTORY_NOT_ACCEPTED');
 reject('changed_frozen_tag',()=>{
  const record=originalReg.records.at(-1);const p=originalReg.evidence_root+'/'+record.freeze_ref.uri.slice(7);const frozen=read(p);frozen.tag=originalReg.records[0]&&read(originalReg.evidence_root+'/'+originalReg.records[0].freeze_ref.uri.slice(7)).tag;write(p,frozen);
 },'SCOPE_CUSTODY_CHANGED');
