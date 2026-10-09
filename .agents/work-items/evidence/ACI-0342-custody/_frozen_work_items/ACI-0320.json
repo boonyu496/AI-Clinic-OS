@@ -1,0 +1,76 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0320",
+  "title": "SCRIBE-01 W11数据库绑定与设备投影后继子项",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "ai-copilot",
+  "objective": "V1 W11/SCRIBE-01/G1-02-A/B：登记0311后varchar修补已由W01集成的真实版本链；补真实隔离PostgreSQL迁移、绑定/CAS/审计回滚/切换及重新启用设备状态回归，修复复现的投影不一致。仅软件子项，完整W11保留实体手机和真实ASR门禁。",
+  "non_goals": [
+    "不改旧接受候选/AP/VR/tag、0074/0075迁移原件、既有同意/音频保留/确认/鉴权政策",
+    "不push/merge/deploy/SSH，不使用真实患者/Clinic数据库/真实ASR凭据",
+    "不把本地PostgreSQL或模拟音频/手机测试称现场或完整W11通过"
+  ],
+  "allowed_paths": [
+    "services/integration/src/database/clinical-scribe-capture-repository.ts",
+    "services/integration/src/database/clinical-scribe-capture-binding.postgres.test.ts",
+    "docs/governance/ACI-0320-SCRIBE-BINDING-SUCCESSOR.md",
+    "docs/05-CLINICAL-SCRIBE-ROAMING-SYNC-R2.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".agents/work-items/ACI-0320.json",
+    ".agents/work-items/task-requests/ACI-0320.json",
+    ".agents/work-items/agent-outputs/ACI-0320.json",
+    ".agents/work-items/evidence/ACI-0320-*",
+    ".agents/work-items/handoffs/ACI-0320.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/work-items/ACI-0319.json",
+    ".agents/work-items/handoffs/ACI-0319.md",
+    ".agents/work-items/approvals/ACI-0319-owner-final-acceptance.json",
+    ".agents/work-items/validation-reports/ACI-0319-VR-031901.json",
+    ".agents/work-items/validation-reports/ACI-0319-VR-031901.md",
+    ".agents/work-items/evidence/ACI-0319-candidate.json",
+    ".agents/work-items/evidence/ACI-0319-pre-acceptance-work-item.json",
+    ".agents/work-items/evidence/ACI-0319-accepted-freeze.json"
+  ],
+  "forbidden_actions": [
+    "不改旧接受候选/AP/VR/tag、0074/0075迁移原件、既有同意/音频保留/确认/鉴权政策",
+    "不push/merge/deploy/SSH，不使用真实患者/Clinic数据库/真实ASR凭据",
+    "不把本地PostgreSQL或模拟音频/手机测试称现场或完整W11通过"
+  ],
+  "acceptance_criteria": [
+    "核0311原候选与W01/当前接受版的varchar修补差异，原代码原件保留并明确后继链",
+    "真实隔离PG执行0012/0040/0042/0074/0075，保留历史审计，旧切换run永久失效/唯一索引范围正确",
+    "真实DB证明varchar绑定及清空、同scope CAS并发恰有一胜、跨租户/诊所/医生不变更、不安全标签拒绝",
+    "切换患者时旧START/迟到ack不影响新run；审计失败真实事务回滚；重新启用活动设备与read/heartbeat返回相同绑定投影",
+    "其他AI复核精确新候选；实体手机+PC/弱网/后台/真实ASR/撤回删除仍待适用授权与实证，完整W11不结案"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0320-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "8a955b04d832bd1fd460fa57d35640777bbbbe64e6e50d9e2e810328618187c2"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0320.json",
+    "integrity_sha256": "eb5e1fc9b9e61c9da15a82fc78cc7ba52739c19b2a598c929998158e4b62d8cc"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0320.json",
+    "integrity_sha256": "5ab74b92df675135dfc2c38c72e005a00db179065fc297801b69104ce65c86e7"
+  },
+  "integrity_sha256": "75f9c221599e783fad272e9096f8f5eaf20f63f5d0d3425b11f55eb06de47cc3"
+}

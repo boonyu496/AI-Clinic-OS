@@ -1,0 +1,376 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0315",
+  "execution_card": "W01",
+  "candidate_sha": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+  "parent_sha": "37b860b359e9b38fd2b36c30c641aff40ba9fbab",
+  "tree_sha": "39aab39437e349b9bfcb360a81ec3ddee0b3524f",
+  "branch": "codex/aci-0315-accepted-integration",
+  "implementation_worktree": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0314-r2-detached-check\\Clinic Management System",
+  "status": "AWAITING_INDEPENDENT_VALIDATION",
+  "source_inclusion_ref": ".agents/work-items/evidence/ACI-0315-inclusion-map.json",
+  "independent_validation_completed": false,
+  "owner_acceptance_granted": false,
+  "shared_merge": false,
+  "pushed": false,
+  "deployed": false,
+  "files": {
+    ".agents/work-items/ACI-0314.json": {
+      "raw_sha256": "c788221549fd40dbdf5a9ff8d4939d87632c55b666069468be4379f193d199d4",
+      "git_blob": "c855b53c6e967fb8ba2de6184ad33fa6d926fe7b"
+    },
+    ".agents/work-items/ACI-0315.json": {
+      "raw_sha256": "b2ac9fcf29b6f16394da51344414cb78929164ceacaa7a45a436228f978e3d06",
+      "git_blob": "a7c2fe6cddabcfe1a56db942da4b8f6ab838ab70"
+    },
+    ".agents/work-items/agent-outputs/ACI-0315.json": {
+      "raw_sha256": "6476b3c4b22936d4d5905865b3328a5c10a871b183f485560722980faa64c4f4",
+      "git_blob": "d7e677eeb1849e31061b0c1f26a83b4b90f76711"
+    },
+    ".agents/work-items/approvals/ACI-0314-owner-final-acceptance.json": {
+      "raw_sha256": "04ab3528171d26ea48d230417ab25dae5f95422344000d973e2b8a7eb6beaa1d",
+      "git_blob": "a74986264df8660c56f3b69a4aba643e3748b36e"
+    },
+    ".agents/work-items/evidence/ACI-0314-owner-acceptance-and-W01-request.md": {
+      "raw_sha256": "206970fb225b28a6b8f6f502e5d96e6e0baa6e4b8d0bdab7a7a0e0836f1ded2d",
+      "git_blob": "9c9f8d70a48d5b89e7af6772c574d2d8ea1c2e51"
+    },
+    ".agents/work-items/evidence/ACI-0315-implementation-tests.json": {
+      "raw_sha256": "a253e605b9b38dbada2214f27e92d047d89cc8781429556f3336821a435292b0",
+      "git_blob": "fc19b04ce6702e7018f30389f9dbcfeff470b1c6"
+    },
+    ".agents/work-items/evidence/ACI-0315-inclusion-map.json": {
+      "raw_sha256": "65103d9814de25b11623215e552de4cd0ff917ed866efc1e64c608d0ac59f44c",
+      "git_blob": "ded91baa693d2ab0705b5d391e573359a875b55d"
+    },
+    ".agents/work-items/evidence/ACI-0315-print-owner-decision.md": {
+      "raw_sha256": "aacaf4ee2a60c344a95dc4ad33079134a5acfae354de3565ad9cdd6ff2d7c352",
+      "git_blob": "298a75691b491b7ed57d5961acda7806d0d35570"
+    },
+    ".agents/work-items/evidence/ACI-0315-source-inventory.json": {
+      "raw_sha256": "9d4aa2bd5503b9d1a7025dc4bc8ebb7fe83d25fa94136b0a2b71146fbd1f5b3f",
+      "git_blob": "b7cbe6e9ec74dea401bcb55513d6855f6d157534"
+    },
+    ".agents/work-items/evidence/ACI-0315-test-receipt.md": {
+      "raw_sha256": "6f23394306c39b2fd4816aaf16c09da87591f70d5d0f869aaa0c9cbeec183eba",
+      "git_blob": "e82cb4c5d1ea3fcffc61cbc79c7970b2dda2d76c"
+    },
+    ".agents/work-items/evidence/ACI-0315-tests-summary.txt": {
+      "raw_sha256": "34442ffa591e45de8b19d2856436af4519d0f51759f5b6fc63e5f73f50392ff4",
+      "git_blob": "fe42a8e5c3978263d2a93ce6b515642d9f04a1e4"
+    },
+    ".agents/work-items/handoffs/ACI-0314.md": {
+      "raw_sha256": "0fecb576f1929712e7f31187af07389dc3cecf281d472c044cd4301eb36e0516",
+      "git_blob": "35bb2015e8e3d9712b9a647f68163b7fd5c3f337"
+    },
+    ".agents/work-items/handoffs/ACI-0315.md": {
+      "raw_sha256": "a5da0e4b913d8e8ead5623d41c5cd446a17fea71990bce72145c7ce63f927821",
+      "git_blob": "17c04301807c33e555c04329d7b359e801c7ca5c"
+    },
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md": {
+      "raw_sha256": "59ad681a9fb1833ce6efc195e20834120ec3106c8d9eca901ce9412cfbc7427f",
+      "git_blob": "f249410cbd27689adffe4f1ea25b08c890989130"
+    },
+    ".agents/work-items/task-requests/ACI-0315.json": {
+      "raw_sha256": "1266e6fb62559c78b9776adbec4fa293734bc4b530706483f3837f7349d5ccfc",
+      "git_blob": "eeb6536b76ede0812fff4f757445c97ce135d517"
+    },
+    ".agents/work-items/validation-reports/ACI-0314-VR-031402.json": {
+      "raw_sha256": "c7a608a80ebe5dfa970a81e60a8e5ef26fddbb375012cbaea7795782cdad052b",
+      "git_blob": "d555775cd6483985ed254e9172d5163ed499456e"
+    },
+    ".agents/work-items/validation-reports/ACI-0314-VR-031402.md": {
+      "raw_sha256": "074f4576421437bcc77be34a2de9f3654ac4cdcf056bb31be3dacdb022952228",
+      "git_blob": "1b8bc7d1d7346cd9c4aae3ed691c4813741da936"
+    },
+    "apps/doctor-web/src/AppPrescriptionPanel.tsx": {
+      "raw_sha256": "afe6170454d4a5f8903ab51fd039b467b027e0a659bdb4843a0c748605d00ca6",
+      "git_blob": "08cc9cb8ff25723805f16b29827acf4212c789e4"
+    },
+    "apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx": {
+      "raw_sha256": "2aa6220d8ac96dcbcfd65ed7e5b5133d2cee4d7411a4db620928a266803e917c",
+      "git_blob": "0e5650cba4596b141075b755d19a2342c4aa57e4"
+    },
+    "apps/doctor-web/src/ClinicalScribeCapturePage.tsx": {
+      "raw_sha256": "8ea9b64922190479cf88e0cbcbff9aea1720237d5c57d1f3676dedd3883cc167",
+      "git_blob": "a1136532c80020bf90481f49f94c172a47938514"
+    },
+    "apps/doctor-web/src/RemoteClinicalScribeCard.test.tsx": {
+      "raw_sha256": "77dcb38fcb6f4b41df384464eb6ee70a43eae4ae8bc2a796f7ce534dd8c5d14b",
+      "git_blob": "90b979ad4b66706295e869c21b3db4e084807e66"
+    },
+    "apps/doctor-web/src/RemoteClinicalScribeCard.tsx": {
+      "raw_sha256": "dbca64b438be767e408af21007c59875f06ae558f98871d418201c361b47f767",
+      "git_blob": "723671468aea6ee47e79cbfa62deb33b887ece64"
+    },
+    "apps/doctor-web/src/api/clinic-api.test.ts": {
+      "raw_sha256": "58e7dad050e88c0592576c88e8101c6821094a2a45ecf8a7fbc419f90afe7506",
+      "git_blob": "43243b63d9468ff7b2f07eb071c48013829f3932"
+    },
+    "apps/doctor-web/src/api/clinic-api.ts": {
+      "raw_sha256": "2913f61ed25aa16ef0e8019c0fdb0372316c0697f5e29d1f1b7e257771b6c8ba",
+      "git_blob": "d0636764e269705fb79bc8cc0cd1fe70b5b4e0fd"
+    },
+    "apps/doctor-web/src/pages/DrugCatalogImportDialog.tsx": {
+      "raw_sha256": "8912dea1087a4c56d72c4fb60a06745ff7dc4967a221710bbdecca26f76d9e92",
+      "git_blob": "71f452c4509c25b476801d8f6a26276bbad3e04a"
+    },
+    "apps/doctor-web/src/pages/DrugCatalogPage.test.tsx": {
+      "raw_sha256": "43a1adfe131806d16b27f1ed6cdfe93d2006cf27432732e9cdde76af12e1e7f5",
+      "git_blob": "a72b41750bf2206c3a66fe5d135ab20256253aab"
+    },
+    "apps/doctor-web/src/pages/DrugCatalogPage.tsx": {
+      "raw_sha256": "c087827dc4649e3fa5f0d7bb460171f36918338707cc01759599ef5dfe4b4a6a",
+      "git_blob": "58df8b70dd4b6776f65b09e01e6b8a950c6ef6c7"
+    },
+    "apps/doctor-web/src/pages/DrugIntakeWorkbench.tsx": {
+      "raw_sha256": "3bd8f79a7409251e285133da56dd8cd39867e89ab93488df7375883a6cd787cf",
+      "git_blob": "a7a0c51caf07f305da698065f6b8a914f826aa9f"
+    },
+    "apps/doctor-web/src/pages/DrugShelfLocationsWorkbench.tsx": {
+      "raw_sha256": "e7170e626276b0c0d8ac2a8a0c06779a4c8a3466b4730bf05ade2bc8a02d65b7",
+      "git_blob": "d91677d5b1a7480ba78c3abf323158da045a6a18"
+    },
+    "apps/doctor-web/src/pages/DrugStockMovesWorkbench.tsx": {
+      "raw_sha256": "0cb51ffa127ff1068d152fdfe101a134099e87b8fde87765b63783125380d494",
+      "git_blob": "80485dcc37de7d5de6dca2d75e7a4befa5b56663"
+    },
+    "apps/doctor-web/src/styles.css": {
+      "raw_sha256": "a247fc713dd2d4285881e5bb0c4ccdc8d0a20faa5877304c8b144c90e19f30d9",
+      "git_blob": "83651f177e3ae06c57fca99840d50a7cf1abcf7e"
+    },
+    "apps/doctor-web/src/workspace/MedicalPrescriptionPad.test.tsx": {
+      "raw_sha256": "c6e6bbffdee57eace19b6604fd5d02a82d852a25fe305bcc85472028ceca9887",
+      "git_blob": "6121ba5e7a0e32c07376ccf544862d48f29fd69b"
+    },
+    "apps/doctor-web/src/workspace/MedicalPrescriptionPad.tsx": {
+      "raw_sha256": "63989e2a86ba6d113b041615b8fb677a8b1178bcfb4332863c91694d6bae806d",
+      "git_blob": "4ed22d48c4d7637a70bd52bc947fe237e352fe79"
+    },
+    "apps/doctor-web/src/workspace/prescription-print-window.test.ts": {
+      "raw_sha256": "00f28044378060a938130c6d3e732c2e24fe2165dedea6bced4e3f07b5f0d4eb",
+      "git_blob": "cd0c44051f7a9ea3bd7685ee09850580a3811803"
+    },
+    "apps/doctor-web/src/workspace/prescription-print-window.ts": {
+      "raw_sha256": "c152373982cb9538a892814d1318aa8517311678a45637737f12bcf667b5df79",
+      "git_blob": "95522c4f9579d3d4fb2882c17eea5b7d35807899"
+    },
+    "apps/doctor-web/testing/accepted-integration-print/fixtures.json": {
+      "raw_sha256": "45d51f022033c901ce70d639ca623f04b860670af40c8b383013f21b93309eda",
+      "git_blob": "c7f093843588fcdf74fd554dc3709800317c296a"
+    },
+    "apps/doctor-web/testing/accepted-integration-print/index.html": {
+      "raw_sha256": "3137abc15053b9611620734217045237d11d593cb14fecc6f83a67e560875c48",
+      "git_blob": "12e7aece3674449c4144f9b68bc16df06bd79c41"
+    },
+    "apps/doctor-web/testing/accepted-integration-print/main.ts": {
+      "raw_sha256": "47ec89bb46de10424f659a8fa7aaec7d68a18bf0cb4ef8a24f02b66df15b90f2",
+      "git_blob": "d67beefa39d16d1a4200f79921f8d99a94d46a2f"
+    },
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json": {
+      "raw_sha256": "ac9c8e8b44aab3b2b272176e5ce783be7f6e407f85fc22ea3b7987719c9c75d2",
+      "git_blob": "ef4758e8c1033bcde26ae1886ec013d9c52f0692"
+    },
+    "packages/prescription-safety/package.json": {
+      "raw_sha256": "1e6bc70ec52215e589e57fd1cd1e64fc89e94028c16a9e1c814ebf58ce19eb00",
+      "git_blob": "cba08f2b48a70722ad5b0a1443351d7c35b96f7d"
+    },
+    "packages/prescription-safety/src/index.ts": {
+      "raw_sha256": "219e52e80fdcb5dbf76d772858a8309b749bd46566eefdb090298f5c2091b117",
+      "git_blob": "5e4712f29145faf3e35f0ba0ba543e266bafae61"
+    },
+    "packages/prescription-safety/src/rule-pack-registry.ts": {
+      "raw_sha256": "9e2480e7843459da7f48bcc8bc110d8847876a181cbf1e450a59b63ef2671353",
+      "git_blob": "6a07d0a98dfee64260315f90a7ad37cbca15fae0"
+    },
+    "packages/prescription-safety/src/three-category-governance.test.ts": {
+      "raw_sha256": "e911267cce65db78ea430afc4d2f8955058c0af55511808824d4857fb5190994",
+      "git_blob": "8ba395d10fcefda76ae86eeb2295941f14244a2b"
+    },
+    "packages/prescription-safety/src/three-category-governance.ts": {
+      "raw_sha256": "0b464ce15e96d1744be741dc6677774204d4d9c29e2eca18ab4b013c93d2ad38",
+      "git_blob": "69e7b12540b23de84356ea2e28e8279a0c3f53c3"
+    },
+    "packages/prescription-safety/src/types.ts": {
+      "raw_sha256": "56acc98769e5948d4b4ad15a938bbe6b06c7f4c02e623b0b54c6b802043d196b",
+      "git_blob": "e0931feefb5f21fdbf10efd8dff8734aecb8bffc"
+    },
+    "packages/prescription-safety/src/zero-bypass-safety.test.ts": {
+      "raw_sha256": "5205dafbd82f5f3358a43e60215d0c0fa644327c5de327337034c77c4ab7cefc",
+      "git_blob": "a071eb8be13728ed2f72a54b0f79c97e049db76f"
+    },
+    "packages/prescription-safety/src/zero-bypass-safety.ts": {
+      "raw_sha256": "5086d36f64c86213a22dc9f51269ffb5627d32aee5d47a340a1583bd9e6b8125",
+      "git_blob": "e4b6eec2a69d0f5aca045863fb7ac77e0c22992e"
+    },
+    "packages/prescription-safety/tsconfig.json": {
+      "raw_sha256": "08a429bca4df81a13bb0588b01d05058aa17f0183a7cd48df0ee74a4f3d3dfd8",
+      "git_blob": "b89fd26906220eab2afc9d60ac3443edf337291e"
+    },
+    "pnpm-lock.yaml": {
+      "raw_sha256": "5f6e850f1d07f8c08aa497dc478fa98894bc6183ff1b152eca62429b9d60c279",
+      "git_blob": "c9d4d4395344acdc040d19f9e5b36e059cf33a57"
+    },
+    "services/integration/migrations/0074_clinical_scribe_device_active_encounter.sql": {
+      "raw_sha256": "ec161026710f364f03de59acc25b857623bda1d70e538ff17ca0cdb96e2f1331",
+      "git_blob": "c70b7a434bae16d161c09d3e34a77764d1ac97fe"
+    },
+    "services/integration/migrations/0075_clinical_scribe_binding_safety.sql": {
+      "raw_sha256": "64f5edafb03372875790fbb79c0bc8683ae4fd5215a9924ad57cf399003aa29a",
+      "git_blob": "a441e0b77caaf94f0e73def7df69736b2633b1cc"
+    },
+    "services/integration/migrations/0076_knowledge_tcm_clinical_evidence.sql": {
+      "raw_sha256": "0d7c2add3ebd5f3c530497052a0a81ac790f90737392fdcb5c9c27940d4f07d6",
+      "git_blob": "d082a4a627bdcebad5a50afbecfc952275f6aab6"
+    },
+    "services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts": {
+      "raw_sha256": "3920375c808bdd87a216ea00e8fafc1da45954e3e6940b8320aab5dc736ecf22",
+      "git_blob": "a215dcea271717fdb713f4587bf7867dd81d58a5"
+    },
+    "services/integration/src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts": {
+      "raw_sha256": "614ee1a8052bbbef6884fdf4b7230c7fb1b2dc6a1306b48f2e667bb66c50c87f",
+      "git_blob": "267004780894e9bdda8b33e9e290d4537055cf8a"
+    },
+    "services/integration/src/adapters/medication-candidates/clinic-reviewed-drug-instructions.ts": {
+      "raw_sha256": "1cd262ff7f94a335b95546994eaad23a81f4eb635b56447287a95f41c7963c83",
+      "git_blob": "c43e85942a14d48bf15b8aa85147492c63c589f9"
+    },
+    "services/integration/src/adapters/medication-candidates/knowledge-based-medication-candidate-proposer.test.ts": {
+      "raw_sha256": "0929b7b3378ce4b9b5f3cc4a54b7127740da707678aaaaf10806270c225aaae2",
+      "git_blob": "42171bb4a364eb1c8b7671850046635ad8c92022"
+    },
+    "services/integration/src/adapters/medication-candidates/knowledge-based-medication-candidate-proposer.ts": {
+      "raw_sha256": "e9ce3c51c7b9bc806155342ef18daf068a45975661aa704bfe616e34a6343dd2",
+      "git_blob": "1a5b8c6fe0ba4d3a93457e050b165082017a1dbc"
+    },
+    "services/integration/src/application/clinical-scribe-binding-safety.test.ts": {
+      "raw_sha256": "c6bd32a57b14951e49987c100bb23def3f2c1ed88ad730053c726e599a9dbe53",
+      "git_blob": "48555e7c8a6d648e3d24094086896607ad8b596b"
+    },
+    "services/integration/src/application/clinical-scribe-capture-coordinator.ts": {
+      "raw_sha256": "99513bf5555981bcfee9e2a672385051002c17b494e8682feb559dc970477e54",
+      "git_blob": "f4d4e26137b7fcdff9159bc245f540b4cc008c06"
+    },
+    "services/integration/src/database/clinical-scribe-capture-repository.test.ts": {
+      "raw_sha256": "cdc7e18edd58f73d78fa96fbf58c6931825bac01a4425dce4ed142f4160d92f6",
+      "git_blob": "9ed0c4e54ef91db7c9950ba42840d40ba1fb9f43"
+    },
+    "services/integration/src/database/clinical-scribe-capture-repository.ts": {
+      "raw_sha256": "8bb82eb026948cf7aa72ac9c76a5511859b8f496f2d00b41c47faefb319b8279",
+      "git_blob": "89a22405d07982243ff401d756e88f2652401a6d"
+    },
+    "services/integration/src/database/knowledge-reference-catalog-repository.ts": {
+      "raw_sha256": "801065315299171cbdbd0c7176d3507a5060d6840eef5c5486842da74bbde8a8",
+      "git_blob": "2a451d996bcb8ec477f765ebf201951be16da098"
+    },
+    "services/integration/src/domain/clinical-safety-regression.suite.test.ts": {
+      "raw_sha256": "c1da287c17f8c762ae25ff24439223986e36b6acf7bf862b49d0a393ad4cc4a3",
+      "git_blob": "f165bbfa5cf8f072cd5e3b9379777f1c878b8549"
+    },
+    "services/integration/src/domain/clinical-scribe-capture.ts": {
+      "raw_sha256": "c4912e1b30e4bf79de68fd44d2126ae14cc13fa320ab18caefa7905284c3a941",
+      "git_blob": "e9daf2cfaf4ec913abf1b7f50c5d5f0ae14807c3"
+    },
+    "services/integration/src/domain/knowledge-retrieval-entry.ts": {
+      "raw_sha256": "cfbfb006b35e7bbe16821ce971f213c774bd4d451e67206d72e29adcdcfc0b92",
+      "git_blob": "275068fe4f9f9ece14378fbb3f1b3758adec599c"
+    },
+    "services/integration/src/domain/knowledge-tcm-ingestion.ts": {
+      "raw_sha256": "78c4a86d88a80a3a4f99c893e1587c5f88a7590b7a00be3ad035b907ed00374f",
+      "git_blob": "313be1a9c36eb1a5da90d5b21421ddf2255210da"
+    },
+    "services/integration/src/domain/medication-candidate-applicability.test.ts": {
+      "raw_sha256": "f67e5fb129ad2385e9d6e97adc17987d6b5e1a2307e92bc7824dc459087efe3d",
+      "git_blob": "52bd9f36779ac3ffef8298c2665fac0cf1e34b5b"
+    },
+    "services/integration/src/domain/medication-candidate-applicability.ts": {
+      "raw_sha256": "6241b7e0822ae1a6ab8f97214b7dd1c844a04d3cf8a0356c62e5f8993e2e0f61",
+      "git_blob": "3a60d3b51935cbb9b621b98a6f19ef1f0a81c982"
+    },
+    "services/integration/src/domain/medication-candidates.ts": {
+      "raw_sha256": "fcdfd20a66bf7b2c6ae5f1e2ddb6dc70bcd8b356376ec4bef43736651080cbb2",
+      "git_blob": "604b6668434317bba8fff97eef8fc3c2ec22ee82"
+    },
+    "services/integration/src/domain/prescription-print.test.ts": {
+      "raw_sha256": "5cb66e69f8cfccfcb072a9214446b30d7c5c2672817a96769d697c3c6fcff150",
+      "git_blob": "b37d2f70a60a26ef38c6192cea54badda1d4e3c0"
+    },
+    "services/integration/src/domain/prescription-print.ts": {
+      "raw_sha256": "c4bda565dbf97f5bdde5b5ee8c50a6cfb1f60c69530c1aa3912e6f25edaa8524",
+      "git_blob": "84dbaa9dc52b2ecd0493ff7100aa6f91cf3cf88c"
+    },
+    "services/integration/src/domain/prescription-safety.ts": {
+      "raw_sha256": "6429af1fee16fe09a15b3c2a00290f9932c3b8daccc2248447d408ff861b265a",
+      "git_blob": "419bed028558e6908b20f328154ca8dc5aec4f87"
+    },
+    "services/integration/src/domain/safety-rule-pack-governance.aci0287.test.ts": {
+      "raw_sha256": "c6faa47374f676769eb910c49703e37b0b84e276d5bd37449bf63882edfee89a",
+      "git_blob": "496fa71f685ab2c6f105af3bd736c81e0aa6676f"
+    },
+    "services/integration/src/domain/safety-rule-pack-governance.test.ts": {
+      "raw_sha256": "aafb65ad4c9b20057dc10d182643715a28bf0ed64167ee90267f21d0bf81035e",
+      "git_blob": "14e8dd9c2a401418696abd5b2977c997cf3af774"
+    },
+    "services/integration/src/domain/safety-rule-pack-governance.ts": {
+      "raw_sha256": "3bbc2cef300ae7b84ede626b4ff7c03b84100204a09d04fdb080cce5d2b223ca",
+      "git_blob": "9a30f3c9b2398c8fe28a4af2d4bc5e0f8fd0921b"
+    },
+    "services/integration/src/ports/clinical-scribe-capture-repository.ts": {
+      "raw_sha256": "d73ca5f12bce5efd4e4a0562dfdfa779a99c32be7081eb3afc59b875a4461520",
+      "git_blob": "161d372f8bbbcd40302c014124722ec268497eca"
+    },
+    "services/integration/src/ports/knowledge-reference-catalog-repository.ts": {
+      "raw_sha256": "c2ad04fe16395603436942d4c92ab4002a3d93994e3d3f7d92805cf9454e498f",
+      "git_blob": "4d10986a3fa4fe6d477a8dd9f46e25d0ff625509"
+    },
+    "services/integration/src/ports/medication-candidate-proposer.ts": {
+      "raw_sha256": "7cfef86445d8d97f3113f89584cc7426c0d5a25a055ce5c7a0290b26e1a57c64",
+      "git_blob": "30fc30138957c0d3c7d1d7a8abcebf16041129e2"
+    },
+    "services/integration/src/routes/clinical-scribe-capture.test.ts": {
+      "raw_sha256": "8394f1c7d99539c6e7726e3669eac000091969ba69f69b797f3ca858d5dca8e7",
+      "git_blob": "3150dad8cf3a1bce226052b75cc4c2a125bc693e"
+    },
+    "services/integration/src/routes/clinical-scribe.ts": {
+      "raw_sha256": "b701cd670249011fb4ee43d2a819d1e0d7996559d27ed28deb09b56c8d328583",
+      "git_blob": "ac917584db582c9fcf7965036ab6c08bc5132dee"
+    },
+    "services/integration/src/routes/medication-candidates.test.ts": {
+      "raw_sha256": "560bd730e26a51523a65ac8471ab873cf8d4857dccefb72b154e61d02769c341",
+      "git_blob": "50ab6866c0998a72bfab8c79caaebc6063ff884b"
+    },
+    "services/integration/src/routes/medication-candidates.ts": {
+      "raw_sha256": "a2eed0e3365fcabc2bfd053099e9487efbfa89e25c3bc523255b960774950d32",
+      "git_blob": "1b3fb6e4d006e5a7c4f62be4448fb64f0f050be1"
+    },
+    "services/integration/src/routes/prescription-safety.test.ts": {
+      "raw_sha256": "b3b605759a7ffb9a788d30259852cf7b09b359b2713f2ce6d7b9e6cb33d06f98",
+      "git_blob": "0adb374032a5ae0ea71725687b20dc65e361b17a"
+    },
+    "services/integration/src/routes/prescriptions.test.ts": {
+      "raw_sha256": "37f874a2e5611c873831beadaf30be89b41a75128acb233ffd41608fac6a1b4e",
+      "git_blob": "ce440d9e6728e4ed0ea91f52939c0333cf225994"
+    },
+    "services/integration/src/routes/prescriptions.ts": {
+      "raw_sha256": "9b0bee06564fd1d41547301d4dd4db13548f946101d6d1817f0e81d18af22ec0",
+      "git_blob": "fc8ae6598281a22058c2951fdf4010c893ac6a65"
+    },
+    "services/integration/src/server.ts": {
+      "raw_sha256": "2d61a09c74392e9fc8287ea639fd9d09c5518afc8c70aff118205d88f007c8cc",
+      "git_blob": "6535ab30a60c5baa725de522d975567442c5efaa"
+    },
+    "services/integration/src/testing/accepted-integration-inclusion.test.ts": {
+      "raw_sha256": "485944d638a2d31498f52f5466617e2a5fa7173bd42d500f8d8a39f1a810e662",
+      "git_blob": "6295d3fd692f8968eb7f90186ed3f33a82befab7"
+    },
+    "services/integration/src/testing/aci0243-synthetic-closed-loop.test.ts": {
+      "raw_sha256": "543e5f7c64407f403e9e8516cfa3b5b4d95a476d2eb826fa8d62c0951bc29ef1",
+      "git_blob": "cfde6c2e43c9031a8ca29c311d4acdc614db31b4"
+    }
+  },
+  "warnings": [
+    "Scope is local code assembly and compatible successors, not production-readiness",
+    "Old AP/Parent/hash conflicts preserved; reviewer must verify declared compatibility",
+    "Only source code present; actual knowledge data/licensing/physician cosign/DB migrations/physical devices still pending"
+  ]
+}

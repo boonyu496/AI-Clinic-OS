@@ -1,0 +1,68 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0337",
+  "title": "W02/W24真实远端main/CI/保护只读对账",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "W02/W24 REL-01/REL-03：真实remote main/tree/CI/保护只读GET与accepted source逐项核对，验证代码包含与source CI/保护状态，不触发CI/修改远端或输出凭据。",
+  "non_goals": [
+    "不改控制/业务/schema/selector/registry/旧AP/VR/tag/源码或原件包",
+    "不fetch改原repo/触发CI/PR/push/merge/保护规则变更/部署/SSH/clinical Provider/Patient/DB，不动Clinic服务",
+    "不输出或保存token/secret/真实患者，API拒绝不当未保护证据，B1/W04-W12/GO_LIVE_WITHHELD保留"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0337.json",
+    ".agents/work-items/task-requests/ACI-0337.json",
+    ".agents/work-items/agent-outputs/ACI-0337.json",
+    ".agents/work-items/evidence/ACI-0337-*",
+    ".agents/work-items/handoffs/ACI-0337.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/ACI-0336.json",
+    ".agents/work-items/handoffs/ACI-0336.md",
+    ".agents/work-items/approvals/ACI-0336-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0336-*",
+    ".agents/work-items/validation-reports/ACI-0336-VR-033601.*",
+    "docs/governance/ACI-0337-REMOTE-CI-READONLY-RECONCILIATION.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".gitattributes",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md"
+  ],
+  "forbidden_actions": [
+    "不改控制/业务/schema/selector/registry/旧AP/VR/tag/源码或原件包",
+    "不fetch改原repo/触发CI/PR/push/merge/保护规则变更/部署/SSH/clinical Provider/Patient/DB，不动Clinic服务",
+    "不输出或保存token/secret/真实患者，API拒绝不当未保护证据，B1/W04-W12/GO_LIVE_WITHHELD保留"
+  ],
+  "acceptance_criteria": [
+    "AP-033601/独立VR/exact38/raw/self/tag绑定，原共享保全",
+    "actual GET repo/default main SHA/full tree逐项对照873业务/160控制与accepted source，误差/缺项不提升状态",
+    "实际CI/workflows/checks/保护与无法访问分别记录；不把old SHA绿CI当新候选通过、不触发或改变远端",
+    "固定响应证据可重放，schema/治理/精确新候选/中文交接齐备，秘密不输出/不落盘，新候选独立复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0337.json",
+    "integrity_sha256": "41d7481da2990f7e2a3c917ea94973cdf096541805a053ffdd788083f5d32976"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0337-owner-execution-request.md",
+    "integrity_sha256": "8071b3990c355504505b3967b64fb39a31645f00130e5e12ba903bd899c34e08"
+  },
+  "integrity_sha256": "299b43c83ef84ddc5dbc4a1545c00c0b8823a9f23b7f0bceb4f1435f811f1076",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0337.json",
+    "integrity_sha256": "aab3d74dbaeea76321b169f779a0ee489a950fc9b0df4559980d0fe5d47d3003"
+  }
+}

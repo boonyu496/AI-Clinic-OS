@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-033901",
+  "work_item_id": "ACI-0339",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-09T04:00:09.254447+00:00",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0339-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "cbcaee399ca6e5d0ea8ef37334105aeb1b7f5b83b1934d4b87c2b5d64aeb458b"
+  },
+  "accepted_candidate": {
+    "commit_sha": "d64da298a7d430b266d2baa716e99b7ca610639b",
+    "parent_sha": "abcaf256f710d11923a43e017c16c13c8ccce570",
+    "review_base_sha": "224957d0d9c537396a280a3ffdf0b03415977110",
+    "tree_sha": "9ba926c389e92c2529e2529cff43e7b9cb23a1f7",
+    "validation_report": "VR-033901"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0339-VR-033901.json",
+      "integrity_sha256": "3ebbbac761ed84751b15776b8c43f8ce10a0b0cf2825c8ca500c5bc99e685484"
+    }
+  ],
+  "acceptance_scope": "W02/W24 CI十文件精确版式返修OWNER_ACCEPTED：10文件语义等价/幂等/24+150通过，完整formatter遗留20/发布gate SCOPE_SOURCE_BYTES保持，不是remote CI绿灯或生产验收。",
+  "remaining_gates": [
+    "exact main CI失败子项诊断、受控干净集成候选/remote变更实际归属及新source CI/保护生效",
+    "真实config/许可/临床/签名/生产DB恢复/批次/操作/runtime与B1七项，W04/W12 PARTIAL、GO_LIVE_WITHHELD"
+  ],
+  "evidence_notes": [
+    "0339已修复10文件/语义保留/24+150通过；20遗留format与发布scope接纳另行处理，完整CI未通过，不自行扩大接受。",
+    "下一精确版式返修只本地verify/隔离build，不跑临床生产入口，不触发或修改remote、不输出原始敏感日志。"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B0",
+    "status": "RELEASE_PENDING",
+    "reason": "Actual remote readonly gaps accepted; CI failure diagnosis/protected integration and actual clinical/configuration/signature/production DB/runtime gates remain open"
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "11a61852e368a20b8c9d225175bc0a1272e3f5eb1e8b209427cac602a7992da4"
+}

@@ -1,0 +1,22 @@
+{
+  "work_item_id": "ACI-0332",
+  "acceptance_id": "AP-033201",
+  "candidate_sha": "cc489b4d01dbac20387a0841cee4593e0adb86f8",
+  "parent_sha": "4c2a3263a1f5ae6efc77d82b8f4c00b7f6aa050e",
+  "review_base_sha": "4c2a3263a1f5ae6efc77d82b8f4c00b7f6aa050e",
+  "tree_sha": "acc054d7928c32b1d853409633b1c8bf13d10746",
+  "tag": "freeze/aci-0332-source-acceptance-custody-20261009",
+  "owner_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0332-owner-final-acceptance.json",
+    "integrity_sha256": "93286b127291713eef697269cf7c8f40bd9b17c85a1ca86a12c743cf163e73fc"
+  },
+  "candidate_pin_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0332-candidate.json",
+    "integrity_sha256": "8cd94fbc6aef1b8c4920265a1dee5e746ff6c9688ae69184f4c7ee5953f17602"
+  },
+  "release_status": "RELEASE_PENDING",
+  "release_owner": "verification-release",
+  "target_batch": "B0",
+  "deployed": false,
+  "integrity_sha256": "20f1b6f7c9d9fd940ae565fb5a6e4fb9ac0b0271ec632afd972bf8951da9330e"
+}

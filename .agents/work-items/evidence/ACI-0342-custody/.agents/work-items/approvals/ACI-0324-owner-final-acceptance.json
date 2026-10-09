@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-032401",
+  "work_item_id": "ACI-0324",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-08T09:35:57.688Z",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0324-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "09db290d90810e2918badc802eca0fae5a003814cd9be114d0126a5eb4605da6"
+  },
+  "accepted_candidate": {
+    "commit_sha": "945a4ea2062fe2dd9d12fc4fb976c64b82c6c7b0",
+    "parent_sha": "1ba00649a3a3fe7e1f4c401675721807655b38d9",
+    "review_base_sha": "b2a90a3e64a1cab1a5c313eb83538f67843163c5",
+    "tree_sha": "8c2c5c8d8914e1960e069feaeee216a913af16a6",
+    "validation_report": "VR-032401"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0324-VR-032401.json",
+      "integrity_sha256": "de606cc54b6b38b7b329735b98106cc99ba3c7e80cff71695529522922baf271"
+    }
+  ],
+  "acceptance_scope": "W04/ACI-0324来源DRAFT解析/预览校验软件OWNER_ACCEPTED，仅按独立VR证据范围；不是2022现行目录/资料使用或临床采纳批准，不是FHIR签署/E2E/完整W04。",
+  "remaining_gates": [
+    "2021 原件非 2022 汇总现行版本，官方后续 2022 原件与小诊所临床适用性纳入未齐",
+    "非当前有效目录，未执行实际 Medplum FHIR Condition 写入及前端回读",
+    "完整 W04 保持 PARTIAL，依赖项 W06 不越过，GO_LIVE_WITHHELD 保持",
+    "W11 真实设备/麦克风/ASR/runtime 联调仍未完成"
+  ],
+  "evidence_notes": [
+    "clinical suite 76+是独立报告原始描述，不推算为完整FHIR联调。validation_mode不是证据等级。",
+    "DRAFT正式签署禁用、原目录六条与全部既有安全/医师确认规则不变。"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B1",
+    "status": "RELEASE_PENDING",
+    "reason": "Source preview software only; full W04 current-source/adoption/wiring/FHIR and release gates remain open"
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "d6bf73f445bdc3821cc9676df95a6a9420a27201a334bf0bc3927d0c85a797b9"
+}

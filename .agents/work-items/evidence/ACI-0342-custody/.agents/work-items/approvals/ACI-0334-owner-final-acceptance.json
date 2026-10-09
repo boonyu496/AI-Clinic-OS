@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-033401",
+  "work_item_id": "ACI-0334",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-09T01:13:56.825379+00:00",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0334-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "da5edb8d4f85f7697192a7696c7957b0c587d3cbdc5b5aefbe1646cf28408b4f"
+  },
+  "accepted_candidate": {
+    "commit_sha": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+    "parent_sha": "1e851c3fe7bc2062601b8ca5502d20798bb08cb0",
+    "review_base_sha": "d1fd6102b45f7ce0582124ec69c8ec20628cf9de",
+    "tree_sha": "1acc45d4f64d1c1eb63353731e0e1f187c23b33f",
+    "validation_report": "VR-033401"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0334-VR-033401.json",
+      "integrity_sha256": "62c8d310555b5a5a1601bd2b805c10f23d89c0b789c1eb49ca96768ef55491fa"
+    }
+  ],
+  "acceptance_scope": "W02/W24已接受控制后继受控metadata激活OWNER_ACCEPTED，来源23/873/160本地闭环；不含构建/批次/临床或生产权限。",
+  "remaining_gates": [
+    "真实外部原件准备/权限验证、正式source/batch配置/知识规则/许可/恢复/操作/供应链/签名批准/真实运行",
+    "B1七项与W04/W12真实来源/许可/临床纳入；完整PARTIAL、GO_LIVE_WITHHELD"
+  ],
+  "evidence_notes": [
+    "VR-033401跨平台111及39 Linux专用测试保持全绿，真实AP/Git来源23/873/160，但仍非生产证据。",
+    "下一任务只本地原件包准备；不生成真实部署签字，不扩大生产授权。"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B0",
+    "status": "RELEASE_PENDING",
+    "reason": "Local accepted source scope closes; actual batch/source/configuration/recovery/CI/runtime gates remain open"
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "bdbf28290bc7b24b7242b7b37a3750bdad248110693e932e29db25cd0458c19a"
+}
