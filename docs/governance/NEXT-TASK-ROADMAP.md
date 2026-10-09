@@ -455,3 +455,7 @@ AP-033901接受d64da298。0340集中完成剩余20版式、全扫描且固定129
 ## ACI-0340签收与ACI-0341 scope纳入前置
 
 AP-034001/freeze接受c37fdf8本地CI返修。0341完成全量接受inventory（23真实AP/30义务/875业务/163控制及原件）；不同AI exact复核/所有者接受后，以本accepted inventory依既有scope合同生成新的完整registry、受控复核接受后激活。严禁改旧hash或提前改selector；source-only及本地verify不是remote CI/正式发布，W04/W12 PARTIAL、GO_LIVE_WITHHELD。
+
+## ACI-0341签收与ACI-0342完整registry
+
+AP-034101/freeze接受ef1dfe5b盘点。0342依既有schema/门禁建立24版本/32义务/875业务的完整registry和原件根，163控制不改，隔离注册activation=null。下一不同AI exact复核/PASS交所有者；只有本registry自身AP-034201才可授权后继metadata激活，不能用盘点AP。实际newsource remoteCI/保护/许可/临床/配置/签名/批次/生产DB恢复/runtime仍单独满足，W04/W12 PARTIAL、GO_LIVE_WITHHELD。

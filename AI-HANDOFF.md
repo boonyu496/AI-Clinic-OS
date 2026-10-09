@@ -20620,3 +20620,8 @@ AP-033901已签收d64da298a7d430b266d2baa716e99b7ca610639b；0340一次集中完
 ## codex@host | 2026-10-09T13:36:06.809005+08:00 | ACI-0340签收与ACI-0341完整接受盘点
 
 AP-034001/freeze签收c37fdf8/独立VR-034001/exact86/Parent/tree/raw/self/tag。0341 AWAITING_VALIDATION：23真实接受、旧20→控制23→完整30义务、875业务/163控制、7+5后继字节与授权、154原件引用/23原WorkItem保管及补充旧W00ledger原Git胶囊；真实Git重放7负例与Linux161合同/0skip通过。原scope门禁SCOPE_UNKNOWN_BEHAVIOR_PATH保持；既有合同要求inventory自身成为accepted exact source后才能新registry/独立接受/激活，本次不自签或改旧hash。仅治理，无业务/控制/schema/API/迁移/依赖、Medplum/ERP/知识/医师确认/权限/审计改变。共享HEAD/index/原业务控制/旧tag保全，共享ledger历史引用缺口保留。下一不同AI exact复核后所有者，再新完整registry/受控激活；实际remoteCI/保护/许可/临床/配置/签名/批次/生产DB恢复/runtime、W04/W12 PARTIAL和GO_LIVE_WITHHELD。无build/push/merge/deploy/SSH/远端CI触发/Provider/Patient/生产DB或Clinic服务操作。建议karpathy-guidelines/独立复核协议。
+
+
+## codex@host | 2026-10-09T14:24:08.424805+08:00 | ACI-0341签收与ACI-0342完整接受registry
+
+AP-034101/freeze接受ef1dfe5b/独立VR034101/exact56/Parent/tree/raw/self/tag；81独立与161实施分开。0342 AWAITING_VALIDATION，完整registry24真实接受/32义务/875业务/163控制与145原引用/原审核工单保管；旧registry/原件/AP/VR/tag保持，隔离selector注册新清单activation=null。实际scope preflight PASS、9真AP/Git拒绝及Linux161/0skip、schema/治理/format/source-lint/精确ledger通过；发布gate RELEASE_SCOPE_AWAITING_ACCEPTANCE。下一不同AI exact复核再所有者，须自身AP-034201才能另metadata激活，不借盘点AP、不当正式source/remoteCI/生产完成。共享HEAD/index/业务控制/旧AP-VR-tag保全、共享ledger历史引用缺口保留。无生产业务/控制/schema/API/迁移/依赖改变，Medplum/ERP/知识及医师确认/tenant/权限/审计不变；无build/remoteCI触发/push/merge/deploy/SSH/Provider/Patient/生产DB或Clinic服务操作，W04/W12 PARTIAL/GO_LIVE_WITHHELD。建议karpathy-guidelines及独立复核协议。

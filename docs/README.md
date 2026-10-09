@@ -179,3 +179,7 @@ AP-033901签收d64da298；[集中剩余CI返修](./governance/ACI-0340-COMPLETE-
 ## ACI-0340签收与ACI-0341后继接受盘点
 
 AP-034001签收c37fdf8；[完整接受盘点](./governance/ACI-0341-ACCEPTED-SUCCESSOR-INVENTORY.md)（DRAFT/待独立复核）保留23接受与30必交、875业务/163控制及原件。不激活旧selector，现有scope门禁仍拒绝新路径；remoteCI与生产门禁保持。
+
+## ACI-0341签收与ACI-0342完整范围清单
+
+AP-034101接受ef1dfe5b原inventory；[完整接受registry](./governance/ACI-0342-COMPLETE-ACCEPTED-SCOPE.md)（DRAFT/待独立复核）24版本/32义务/875业务/163控制，真实scope预检PASS；新registry activation=null、发布gate拒绝，未构建部署。

@@ -1,0 +1,7 @@
+{
+  "work_item_id": "ACI-0342",
+  "earlier_probe": "Task-local harness initially aborted at empty final restore commit. Added --allow-empty only to task fixture commits, no gate/assertion weakening; intact nine-case matrix rerun.",
+  "lint_fix": "Probe conditional expression changed to equivalent if/else to satisfy existing no-unused-expressions. Final exact probe rerun on Linux and source-lint passed.",
+  "linux_clone_setup": "Root borrowed-repository clone refused ownership; ran real probe as existing repository owner chenyu, no global safe.directory changes. POSIX/root-only 161 contract suite separately ran as root.",
+  "integrity_sha256": "66de34e6192b09a1b89937f445c4a172ff341dbaa91cbfd76bdda92dc3cb50e9"
+}

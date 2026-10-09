@@ -1,0 +1,156 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0342",
+  "correlation_id": "0342a001-2026-4316-a316-000000000002",
+  "causation_id": "0342a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0342-owner-execution-request.md",
+        "integrity_sha256": "f0506aff080b117bfb0642ae5bb1516a7d319fc09a895adb983fe653ab4d760d",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "直接下一项授权；按既有合同生成完整registry，未经自身接受不激活"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "0342a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0342-implementation-tests.json",
+      "integrity_sha256": "8b29ead529796463d7fca5a461e22a21161266c6e687285417e6d60698b22c92",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实接受来源registry预检和显式本地合同，activation=null，非独立验收/生产"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0342-accepted-scope-v2.json",
+      "integrity_sha256": "48b27bfd57528e2746d9e1354de5a3e9645ef0b3e8c765b1c6cecf251725e25d",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实接受来源registry预检和显式本地合同，activation=null，非独立验收/生产"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0342-COMPLETE-ACCEPTED-SCOPE.md",
+      "integrity_sha256": "613ab71c7ae53efe9cbcd7c1d9133a45e908b622c696c16cede9f161d1b35051",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实接受来源registry预检和显式本地合同，activation=null，非独立验收/生产"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0342-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0342-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "AP-034101签收原盘点；新完整registry24接受/32义务/875业务，163控制字节保持；真实source preflight及9拒绝、Linux161通过；activation=null且发布gate拒绝，旧版本原件保留，待独立复核。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0342-implementation-tests.json",
+      "integrity_sha256": "8b29ead529796463d7fca5a461e22a21161266c6e687285417e6d60698b22c92",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实接受来源registry预检和显式本地合同，activation=null，非独立验收/生产"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0342-accepted-scope-v2.json",
+      "integrity_sha256": "48b27bfd57528e2746d9e1354de5a3e9645ef0b3e8c765b1c6cecf251725e25d",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实接受来源registry预检和显式本地合同，activation=null，非独立验收/生产"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0342-COMPLETE-ACCEPTED-SCOPE.md",
+      "integrity_sha256": "613ab71c7ae53efe9cbcd7c1d9133a45e908b622c696c16cede9f161d1b35051",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实接受来源registry预检和显式本地合同，activation=null，非独立验收/生产"
+    }
+  ],
+  "contracts_produced": [
+    "CompleteAcceptedScopeRegistryV2@ACI0342"
+  ],
+  "risk_and_fallback": "新registry自身AP未有，activation=null保持失败关闭；正式source/build/remoteCI/批次/临床与生产门禁未齐，不上线。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "AP-034101绑定独立VR/exact56/Parent/tree/raw/self/tag，81独立与161实施证据分开，保护旧版本和共享字节",
+      "完整新registry来源为accepted0341inventory，24真实接受/32义务/875业务、原件与权限路径通过既有scope preflight，163控制字节保留",
+      "漏接受/义务/业务/原件、错AP/source/inventory、未提交/业务漂移与未授权激活拒绝；旧scope原件保留",
+      "activation=null且真实发布gate拒绝新registry未接受；Linux合同/schema/治理/格式/精确ledger/三层中文交接，交不同AI复核"
+    ],
+    "blocked_by": [
+      "Independent exact registry review and owner acceptance",
+      "Separate metadata activation with registry own AP-034201",
+      "Actual new-source remoteCI/protection, clinical/license/configuration/signature/batch/DB recovery/runtime gates"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0342-implementation-tests.json",
+      "integrity_sha256": "8b29ead529796463d7fca5a461e22a21161266c6e687285417e6d60698b22c92",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实接受来源registry预检和显式本地合同，activation=null，非独立验收/生产"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0342-COMPLETE-ACCEPTED-SCOPE.md",
+      "integrity_sha256": "613ab71c7ae53efe9cbcd7c1d9133a45e908b622c696c16cede9f161d1b35051",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实接受来源registry预检和显式本地合同，activation=null，非独立验收/生产"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0342-owner-execution-request.md",
+      "integrity_sha256": "f0506aff080b117bfb0642ae5bb1516a7d319fc09a895adb983fe653ab4d760d",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实接受来源registry预检和显式本地合同，activation=null，非独立验收/生产"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "02b437d8e26b08d929b05345db038a9ab5fc6709e5e6436761892db0329665ae"
+}

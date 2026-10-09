@@ -1,0 +1,3 @@
+command: node .agents/scripts/accepted-scope-successor-check.mjs
+exit_code: 0
+ACCEPTED_SCOPE_PREFLIGHT=PASS source_paths=875 required_items=32 activation=SEPARATE_GATE no_build=true no_deploy=true

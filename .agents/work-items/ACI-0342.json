@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0342",
   "title": "W02/W24完整接受scope registry生成与激活前置验证",
   "construction_phase": "INTEGRATION",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -65,5 +65,9 @@
     "uri": "repo://.agents/work-items/evidence/ACI-0342-owner-execution-request.md",
     "integrity_sha256": "f0506aff080b117bfb0642ae5bb1516a7d319fc09a895adb983fe653ab4d760d"
   },
-  "integrity_sha256": "b2ab5345898e62c02e1f408530122eaac69f18f788575657b17eb51e28c9a466"
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0342.json",
+    "integrity_sha256": "e35a74f48cd6d1a9de350fd7e2a7cde2723a8019d755244f305c3b7dae6c0f31"
+  },
+  "integrity_sha256": "3ccd7f2bdc46185ed081a7d16eb82ee02a980c026ca4c2bdfbf987a86f71519e"
 }
