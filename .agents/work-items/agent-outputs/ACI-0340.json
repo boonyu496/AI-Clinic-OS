@@ -1,0 +1,143 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0340",
+  "correlation_id": "0340a001-2026-4316-a316-000000000002",
+  "causation_id": "0340a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0340-owner-execution-request.md",
+        "integrity_sha256": "931b9841dd70a9db767b1ab79fb37efe0da2d4ddff3e255fae26ef8985a3af7a",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "直接集中返修授权：20文件版式及本地CI最小因果修复/隔离验证构建，最后一次复核，无远端或生产行为"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "0340a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0340-implementation-tests.json",
+      "integrity_sha256": "09e73b4a55b215292737037036fd63add921031c2165a79d5cfd70fdc3fd2dd2",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "集中本地CI因果返修/明确来源守卫/冻结历史诊断与未执行实际边界；无远端或生产行为"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0340-COMPLETE-CI-REMEDIATION.md",
+      "integrity_sha256": "8cabbe8bd88ac72d4fa08edbe718b938527033134c1b5f52feaa5e06f3aca9c3",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "集中本地CI因果返修/明确来源守卫/冻结历史诊断与未执行实际边界；无远端或生产行为"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0340-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0340-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "集中完成20格式/冻结129历史lint守卫/16旧fixture失败与来源loader合同对齐；246原断言不变，2327工作区测试+161合同/56专项/typecheck/干净checkpoint build通过；77真实边界未执行，后继纳入准备而未激活，最后统一独立复核。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0340-implementation-tests.json",
+      "integrity_sha256": "09e73b4a55b215292737037036fd63add921031c2165a79d5cfd70fdc3fd2dd2",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "集中本地CI因果返修/明确来源守卫/冻结历史诊断与未执行实际边界；无远端或生产行为"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0340-COMPLETE-CI-REMEDIATION.md",
+      "integrity_sha256": "8cabbe8bd88ac72d4fa08edbe718b938527033134c1b5f52feaa5e06f3aca9c3",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "集中本地CI因果返修/明确来源守卫/冻结历史诊断与未执行实际边界；无远端或生产行为"
+    }
+  ],
+  "contracts_produced": [
+    "ConsolidatedLocalCIRemediation@ACI0340",
+    "FrozenEvidenceSourceLint@ACI0340"
+  ],
+  "risk_and_fallback": "本批次生产loader与新控制脚本需非实施者完整一次复核/所有者；原ESLint历史129仍显式报告，新错误拒绝；unit licensed metadata不是实际许可。77DB/外部测试未执行，scope gate拒绝新未接受来源，实际remote/临床/生产门禁保持。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "AP-033901/独立VR/exact48/raw/self/Parent/tree/tag绑定，原共享和旧版保全",
+      "20定位文件由Prettier3.9.6确定性格式化，JSON/MD/TSX语义等价，全库格式警告全部消除，未扩大ignore",
+      "本地lint/typecheck/test及隔离干净候选build逐项执行，失败定位和最小因果修复/必补验证，未完成项诚实保留，不冒充真实remoteCI/E2E/生产",
+      "已接受0339与当前待复核后继版本映射/来源纳入准备齐备，最终候选schema/治理/精确台账/中文交接/一次非实施者复核，source gate未获本批次接受不自行放行"
+    ],
+    "blocked_by": [
+      "One consolidated independent exact review and owner acceptance",
+      "Governed approved successor scope inclusion; original scope intentionally rejects new paths",
+      "Actual remote CI/protection, clinical/license/configuration/signature/production DB recovery/runtime gates"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0340-implementation-tests.json",
+      "integrity_sha256": "09e73b4a55b215292737037036fd63add921031c2165a79d5cfd70fdc3fd2dd2",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "集中本地CI因果返修/明确来源守卫/冻结历史诊断与未执行实际边界；无远端或生产行为"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0340-COMPLETE-CI-REMEDIATION.md",
+      "integrity_sha256": "8cabbe8bd88ac72d4fa08edbe718b938527033134c1b5f52feaa5e06f3aca9c3",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "集中本地CI因果返修/明确来源守卫/冻结历史诊断与未执行实际边界；无远端或生产行为"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0340-owner-execution-request.md",
+      "integrity_sha256": "931b9841dd70a9db767b1ab79fb37efe0da2d4ddff3e255fae26ef8985a3af7a",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "集中本地CI因果返修/明确来源守卫/冻结历史诊断与未执行实际边界；无远端或生产行为"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "2d2c4eaedf62527bdef0d4cc3eb74a7cdb9b86ee3a2e1f04a60e339dae525b35"
+}

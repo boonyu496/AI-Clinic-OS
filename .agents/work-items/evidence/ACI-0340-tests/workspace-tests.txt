@@ -1,0 +1,61 @@
+Scope: 5 of 6 workspace projects
+packages/design-tokens test$ node --test font-scale.test.mjs
+packages/prescription-safety test$ node ../../services/integration/node_modules/vitest/vitest.mjs run
+services/integration test$ vitest run
+packages/design-tokens test: TAP version 13
+packages/design-tokens test: # Subtest: ACI-0110 font scale tokens
+packages/design-tokens test:     # Subtest: freezes the owner-approved three tiers
+packages/design-tokens test:     ok 1 - freezes the owner-approved three tiers
+packages/design-tokens test:       ---
+packages/design-tokens test:       duration_ms: 1.0665
+packages/design-tokens test:       ...
+packages/design-tokens test:     # Subtest: keeps CSS custom properties aligned with the frozen factors
+packages/design-tokens test:     ok 2 - keeps CSS custom properties aligned with the frozen factors
+packages/design-tokens test:       ---
+packages/design-tokens test:       duration_ms: 0.2738
+packages/design-tokens test:       ...
+packages/design-tokens test:     # Subtest: locks print media to the standard scale
+packages/design-tokens test:     ok 3 - locks print media to the standard scale
+packages/design-tokens test:       ---
+packages/design-tokens test:       duration_ms: 0.0887
+packages/design-tokens test:       ...
+packages/design-tokens test:     # Subtest: applies a known scale onto a host element
+packages/design-tokens test:     ok 4 - applies a known scale onto a host element
+packages/design-tokens test:       ---
+packages/design-tokens test:       duration_ms: 0.1817
+packages/design-tokens test:       ...
+packages/design-tokens test:     1..4
+packages/design-tokens test: ok 1 - ACI-0110 font scale tokens
+packages/design-tokens test:   ---
+packages/design-tokens test:   duration_ms: 2.3124
+packages/design-tokens test:   type: 'suite'
+packages/design-tokens test:   ...
+packages/design-tokens test: 1..1
+packages/design-tokens test: # tests 4
+packages/design-tokens test: # suites 1
+packages/design-tokens test: # pass 4
+packages/design-tokens test: # fail 0
+packages/design-tokens test: # cancelled 0
+packages/design-tokens test: # skipped 0
+packages/design-tokens test: # todo 0
+packages/design-tokens test: # duration_ms 76.2969
+packages/design-tokens test: Done
+packages/prescription-safety test:  RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0323-w11-verification/Clinic Management System/packages/prescription-safety
+services/integration test:  RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0323-w11-verification/Clinic Management System/services/integration
+packages/prescription-safety test:  Test Files  2 passed (2)
+packages/prescription-safety test:       Tests  50 passed (50)
+packages/prescription-safety test:    Start at  12:15:33
+packages/prescription-safety test:    Duration  442ms (transform 168ms, setup 0ms, import 288ms, tests 27ms, environment 0ms)
+packages/prescription-safety test: Done
+services/integration test:  Test Files  228 passed | 19 skipped (247)
+services/integration test:       Tests  1906 passed | 77 skipped (1983)
+services/integration test:    Start at  12:15:33
+services/integration test:    Duration  17.99s (transform 29.99s, setup 0ms, import 116.64s, tests 70.48s, environment 40ms)
+services/integration test: Done
+apps/doctor-web test$ vitest run
+apps/doctor-web test:  RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0323-w11-verification/Clinic Management System/apps/doctor-web
+apps/doctor-web test:  Test Files  61 passed (61)
+apps/doctor-web test:       Tests  367 passed (367)
+apps/doctor-web test:    Start at  12:15:52
+apps/doctor-web test:    Duration  68.08s (transform 18.91s, setup 163.82s, import 35.37s, tests 89.43s, environment 782.92s)
+apps/doctor-web test: Done

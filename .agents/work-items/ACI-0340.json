@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0340",
   "title": "W02/W24 完整剩余CI返修与本地验证批次",
   "construction_phase": "INTEGRATION",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -86,5 +86,9 @@
     "uri": "repo://.agents/work-items/evidence/ACI-0340-owner-execution-request.md",
     "integrity_sha256": "931b9841dd70a9db767b1ab79fb37efe0da2d4ddff3e255fae26ef8985a3af7a"
   },
-  "integrity_sha256": "5110da2713592bc44878a5cf217ec7aabf6d89257ec4693cc85251441617cf7f"
+  "integrity_sha256": "9757b515d176ae44f801cbbea8f3341d1da7140d5f141f90eb440f8ebac2797e",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0340.json",
+    "integrity_sha256": "bb32f7e6c64e7c03a8ce86df194b824fe61387cbedc3f2b8d088f0c0502ae2db"
+  }
 }

@@ -1,0 +1,16 @@
+[
+  {
+    "path": "services/integration/src/routes/medication-candidates.test.ts",
+    "expectation_call_trees": 179,
+    "test_case_labels": 38,
+    "exact_semantic_equality": true,
+    "canonical_witness_sha256": "dd81336926e272026b5d50e18cc9e07d7a055a2faefa664611fbd3076e217777"
+  },
+  {
+    "path": "services/integration/src/testing/aci0243-synthetic-closed-loop.test.ts",
+    "expectation_call_trees": 67,
+    "test_case_labels": 6,
+    "exact_semantic_equality": true,
+    "canonical_witness_sha256": "1a77edc950b52599d083e999319b655af65748be4fb3a7852dbf07dcf0937218"
+  }
+]

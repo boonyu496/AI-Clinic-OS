@@ -171,3 +171,7 @@ AP-033701冻结adbd真实remote差异记录；[精确main失败诊断](./governa
 ## ACI-0338签收与ACI-0339精确版式返修
 
 AP-033801冻结224957诊断；[十文件后继版式返修](./governance/ACI-0339-PRECISE-FORMAT-REMEDIATION.md)（DRAFT/待独立复核）。目标十文件通过，JSON/MD/TS语义保留；24域测试和150合同通过。全库formatter遗留20文件仍阻断，新后继待复核，未认定完整CI绿色。
+
+## ACI-0339签收与ACI-0340集中CI返修
+
+AP-033901签收d64da298；[集中剩余CI返修](./governance/ACI-0340-COMPLETE-CI-REMEDIATION.md)（DRAFT/一次待独立复核）：20格式/冻结历史lint守卫/来源loader与fixture返修，2327测试和161合同/本地build通过。77真实边界测试未执行，发布scope待本批次接受纳入，未部署。

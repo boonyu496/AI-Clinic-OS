@@ -1,0 +1,4 @@
+REQUEST_FULFILLMENT=FAIL
+REQ-W00 implementation artifacts: evidence raw hash mismatch: package.json
+REQ-W01 implementation artifacts: evidence raw hash mismatch: services/integration/src/routes/medication-candidates.test.ts
+REQ-W12 implementation artifacts: evidence raw hash mismatch: docs/governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md

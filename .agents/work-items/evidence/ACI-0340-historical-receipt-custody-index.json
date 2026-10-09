@@ -1,0 +1,38 @@
+{
+  "work_item_id": "ACI-0340",
+  "source_candidate": "d64da298a7d430b266d2baa716e99b7ca610639b",
+  "purpose": "Three historical receipt URI successors preserve five raw originals; no status promotion or accepted raw hash rewrite.",
+  "relocations": [
+    {
+      "original_uri": "repo://package.json",
+      "custody_uri": "repo://.agents/work-items/evidence/ACI-0340-historical-receipt-custody/package.json",
+      "integrity_sha256": "a944ac44491e39fe926426e60214f1b506d0cf12916d9381d62bdafb1ae23cc9",
+      "source_candidate": "d64da298a7d430b266d2baa716e99b7ca610639b"
+    },
+    {
+      "original_uri": "repo://services/integration/src/routes/medication-candidates.test.ts",
+      "custody_uri": "repo://.agents/work-items/evidence/ACI-0340-historical-receipt-custody/services/integration/src/routes/medication-candidates.test.ts",
+      "integrity_sha256": "560bd730e26a51523a65ac8471ab873cf8d4857dccefb72b154e61d02769c341",
+      "source_candidate": "d64da298a7d430b266d2baa716e99b7ca610639b"
+    },
+    {
+      "original_uri": "repo://services/integration/src/testing/aci0243-synthetic-closed-loop.test.ts",
+      "custody_uri": "repo://.agents/work-items/evidence/ACI-0340-historical-receipt-custody/services/integration/src/testing/aci0243-synthetic-closed-loop.test.ts",
+      "integrity_sha256": "543e5f7c64407f403e9e8516cfa3b5b4d95a476d2eb826fa8d62c0951bc29ef1",
+      "source_candidate": "d64da298a7d430b266d2baa716e99b7ca610639b"
+    },
+    {
+      "original_uri": "repo://services/integration/src/adapters/medication-candidates/clinic-reviewed-drug-instructions.ts",
+      "custody_uri": "repo://.agents/work-items/evidence/ACI-0340-historical-receipt-custody/services/integration/src/adapters/medication-candidates/clinic-reviewed-drug-instructions.ts",
+      "integrity_sha256": "1cd262ff7f94a335b95546994eaad23a81f4eb635b56447287a95f41c7963c83",
+      "source_candidate": "d64da298a7d430b266d2baa716e99b7ca610639b"
+    },
+    {
+      "original_uri": "repo://docs/governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md",
+      "custody_uri": "repo://.agents/work-items/evidence/ACI-0340-historical-receipt-custody/docs/governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md",
+      "integrity_sha256": "edf6c7228f384d9cd123bf47f26040a4ab8d59ad7329c3d7f588ac3f8fcf5e23",
+      "source_candidate": "d64da298a7d430b266d2baa716e99b7ca610639b"
+    }
+  ],
+  "integrity_sha256": "19d8aaf55565548aeb07a75b9d6bcc02e993e97dcb68f87db8431244ed9a2d6c"
+}

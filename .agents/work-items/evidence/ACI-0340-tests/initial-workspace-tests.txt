@@ -1,0 +1,245 @@
+Scope: 5 of 6 workspace projects
+packages/design-tokens test$ node --test font-scale.test.mjs
+packages/prescription-safety test$ node ../../services/integration/node_modules/vitest/vitest.mjs run
+services/integration test$ vitest run
+packages/design-tokens test: TAP version 13
+packages/design-tokens test: # Subtest: ACI-0110 font scale tokens
+packages/design-tokens test:     # Subtest: freezes the owner-approved three tiers
+packages/design-tokens test:     ok 1 - freezes the owner-approved three tiers
+packages/design-tokens test:       ---
+packages/design-tokens test:       duration_ms: 1.0076
+packages/design-tokens test:       ...
+packages/design-tokens test:     # Subtest: keeps CSS custom properties aligned with the frozen factors
+packages/design-tokens test:     ok 2 - keeps CSS custom properties aligned with the frozen factors
+packages/design-tokens test:       ---
+packages/design-tokens test:       duration_ms: 0.2658
+packages/design-tokens test:       ...
+packages/design-tokens test:     # Subtest: locks print media to the standard scale
+packages/design-tokens test:     ok 3 - locks print media to the standard scale
+packages/design-tokens test:       ---
+packages/design-tokens test:       duration_ms: 0.0938
+packages/design-tokens test:       ...
+packages/design-tokens test:     # Subtest: applies a known scale onto a host element
+packages/design-tokens test:     ok 4 - applies a known scale onto a host element
+packages/design-tokens test:       ---
+packages/design-tokens test:       duration_ms: 0.1762
+packages/design-tokens test:       ...
+packages/design-tokens test:     1..4
+packages/design-tokens test: ok 1 - ACI-0110 font scale tokens
+packages/design-tokens test:   ---
+packages/design-tokens test:   duration_ms: 2.238
+packages/design-tokens test:   type: 'suite'
+packages/design-tokens test:   ...
+packages/design-tokens test: 1..1
+packages/design-tokens test: # tests 4
+packages/design-tokens test: # suites 1
+packages/design-tokens test: # pass 4
+packages/design-tokens test: # fail 0
+packages/design-tokens test: # cancelled 0
+packages/design-tokens test: # skipped 0
+packages/design-tokens test: # todo 0
+packages/design-tokens test: # duration_ms 73.6037
+packages/design-tokens test: Done
+packages/prescription-safety test:  RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0323-w11-verification/Clinic Management System/packages/prescription-safety
+services/integration test:  RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0323-w11-verification/Clinic Management System/services/integration
+packages/prescription-safety test:  Test Files  2 passed (2)
+packages/prescription-safety test:       Tests  50 passed (50)
+packages/prescription-safety test:    Start at  12:04:46
+packages/prescription-safety test:    Duration  525ms (transform 200ms, setup 0ms, import 392ms, tests 29ms, environment 0ms)
+packages/prescription-safety test: Done
+services/integration test:  ❯ src/testing/aci0243-synthetic-closed-loop.test.ts (6 tests | 2 failed) 5857ms
+services/integration test:      × uses labeled synthetic approved knowledge, apply stays draft-only, then explicit sign creates MedicationRequest 75ms
+services/integration test:      × does not change candidate conclusions when inventory or price spies are present 1ms
+services/integration test:  ❯ src/routes/medication-candidates.test.ts (39 tests | 14 failed) 10035ms
+services/integration test:      × abstains through the real proposer when an approved instruction has no usable retrieval (identity present: false) 72ms
+services/integration test:      × abstains through the real proposer when an approved instruction has no usable retrieval (identity present: true) 1ms
+services/integration test:      × writes a non-blocked western candidate into the prescription draft only 18ms
+services/integration test:      × enriches western medication candidate with approved instruction dosage and applies it to draft 1ms
+services/integration test:      × does not fake durationDays=3 when instruction lacks minDurationDays and rejects apply with 409 (P1-5) 3ms
+services/integration test:      × rejects apply when confirmed diagnosis ICD does not match instruction indications 10ms
+services/integration test:      × does not match instruction ICD-10 from a SNOMED coding with the same code string 1ms
+services/integration test:      × rejects apply of adultDosage to a pediatric patient 1ms
+services/integration test:      × rejects apply when current medication plus candidate is a blocked whole prescription 1ms
+services/integration test:      × applies a matching instruction after reading synthetic FHIR observations 8ms
+services/integration test:      × replays the same apply key and conflicts on a different payload 1ms
+services/integration test:      × rejects apply when the client expectedVersion does not match the stored draft 1ms
+services/integration test:      × proposes approved formula from clinic knowledge when indications match diagnosis 105ms
+services/integration test:      × abstains from an official instruction when retrieval is empty and from a synthetic instruction 3ms
+services/integration test: ⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+services/integration test:  FAIL  src/testing/aci0243-synthetic-closed-loop.test.ts > ACI-0243 E1 synthetic clinical closed loop > uses labeled synthetic approved knowledge, apply stays draft-only, then explicit sign creates MedicationRequest
+services/integration test: AppError: 只能向草稿批次导入说明书。
+services/integration test:  ❯ InMemoryKnowledgeReferenceCatalogRepository.saveDrugInstructions src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts:980:13
+services/integration test:     978|       release.reviewStatus !== "DRAFT"
+services/integration test:     979|     )
+services/integration test:     980|       throw new AppError(
+services/integration test:        |             ^
+services/integration test:     981|         409,
+services/integration test:     982|         "KNOWLEDGE_RELEASE_NOT_STAGED",
+services/integration test:  ❯ seedSyntheticApproved src/testing/aci0243-synthetic-closed-loop.test.ts:514:3
+services/integration test:  ❯ src/testing/aci0243-synthetic-closed-loop.test.ts:656:5
+services/integration test: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯
+services/integration test:  FAIL  src/testing/aci0243-synthetic-closed-loop.test.ts > ACI-0243 E1 synthetic clinical closed loop > does not change candidate conclusions when inventory or price spies are present
+services/integration test: AppError: 只能向草稿批次导入说明书。
+services/integration test:  ❯ InMemoryKnowledgeReferenceCatalogRepository.saveDrugInstructions src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts:980:13
+services/integration test:     978|       release.reviewStatus !== "DRAFT"
+services/integration test:     979|     )
+services/integration test:     980|       throw new AppError(
+services/integration test:        |             ^
+services/integration test:     981|         409,
+services/integration test:     982|         "KNOWLEDGE_RELEASE_NOT_STAGED",
+services/integration test:  ❯ seedSyntheticApproved src/testing/aci0243-synthetic-closed-loop.test.ts:514:3
+services/integration test:  ❯ src/testing/aci0243-synthetic-closed-loop.test.ts:873:5
+services/integration test: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯
+services/integration test:  FAIL  src/routes/medication-candidates.test.ts > medication candidate API > abstains through the real proposer when an approved instruction has no usable retrieval (identity present: false)
+services/integration test:  FAIL  src/routes/medication-candidates.test.ts > medication candidate API > abstains through the real proposer when an approved instruction has no usable retrieval (identity present: true)
+services/integration test: AppError: 只能向草稿批次导入说明书。
+services/integration test:  ❯ InMemoryKnowledgeReferenceCatalogRepository.saveDrugInstructions src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts:980:13
+services/integration test:     978|       release.reviewStatus !== "DRAFT"
+services/integration test:     979|     )
+services/integration test:     980|       throw new AppError(
+services/integration test:        |             ^
+services/integration test:     981|         409,
+services/integration test:     982|         "KNOWLEDGE_RELEASE_NOT_STAGED",
+services/integration test:  ❯ src/routes/medication-candidates.test.ts:387:7
+services/integration test: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯
+services/integration test:  FAIL  src/routes/medication-candidates.test.ts > medication candidate API > writes a non-blocked western candidate into the prescription draft only
+services/integration test: AppError: 只能向草稿批次导入说明书。
+services/integration test:  ❯ InMemoryKnowledgeReferenceCatalogRepository.saveDrugInstructions src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts:980:13
+services/integration test:     978|       release.reviewStatus !== "DRAFT"
+services/integration test:     979|     )
+services/integration test:     980|       throw new AppError(
+services/integration test:        |             ^
+services/integration test:     981|         409,
+services/integration test:     982|         "KNOWLEDGE_RELEASE_NOT_STAGED",
+services/integration test:  ❯ src/routes/medication-candidates.test.ts:743:5
+services/integration test: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/16]⎯
+services/integration test:  FAIL  src/routes/medication-candidates.test.ts > medication candidate API > enriches western medication candidate with approved instruction dosage and applies it to draft
+services/integration test: AppError: 只能向草稿批次导入说明书。
+services/integration test:  ❯ InMemoryKnowledgeReferenceCatalogRepository.saveDrugInstructions src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts:980:13
+services/integration test:     978|       release.reviewStatus !== "DRAFT"
+services/integration test:     979|     )
+services/integration test:     980|       throw new AppError(
+services/integration test:        |             ^
+services/integration test:     981|         409,
+services/integration test:     982|         "KNOWLEDGE_RELEASE_NOT_STAGED",
+services/integration test:  ❯ src/routes/medication-candidates.test.ts:1088:5
+services/integration test: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/16]⎯
+services/integration test:  FAIL  src/routes/medication-candidates.test.ts > medication candidate API > does not fake durationDays=3 when instruction lacks minDurationDays and rejects apply with 409 (P1-5)
+services/integration test: AppError: 只能向草稿批次导入说明书。
+services/integration test:  ❯ InMemoryKnowledgeReferenceCatalogRepository.saveDrugInstructions src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts:980:13
+services/integration test:     978|       release.reviewStatus !== "DRAFT"
+services/integration test:     979|     )
+services/integration test:     980|       throw new AppError(
+services/integration test:        |             ^
+services/integration test:     981|         409,
+services/integration test:     982|         "KNOWLEDGE_RELEASE_NOT_STAGED",
+services/integration test:  ❯ src/routes/medication-candidates.test.ts:1270:5
+services/integration test: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/16]⎯
+services/integration test:  FAIL  src/routes/medication-candidates.test.ts > medication candidate API > rejects apply when confirmed diagnosis ICD does not match instruction indications
+services/integration test: AppError: 只能向草稿批次导入说明书。
+services/integration test:  ❯ InMemoryKnowledgeReferenceCatalogRepository.saveDrugInstructions src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts:980:13
+services/integration test:     978|       release.reviewStatus !== "DRAFT"
+services/integration test:     979|     )
+services/integration test:     980|       throw new AppError(
+services/integration test:        |             ^
+services/integration test:     981|         409,
+services/integration test:     982|         "KNOWLEDGE_RELEASE_NOT_STAGED",
+services/integration test:  ❯ src/routes/medication-candidates.test.ts:1386:5
+services/integration test: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/16]⎯
+services/integration test:  FAIL  src/routes/medication-candidates.test.ts > medication candidate API > does not match instruction ICD-10 from a SNOMED coding with the same code string
+services/integration test: AppError: 只能向草稿批次导入说明书。
+services/integration test:  ❯ InMemoryKnowledgeReferenceCatalogRepository.saveDrugInstructions src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts:980:13
+services/integration test:     978|       release.reviewStatus !== "DRAFT"
+services/integration test:     979|     )
+services/integration test:     980|       throw new AppError(
+services/integration test:        |             ^
+services/integration test:     981|         409,
+services/integration test:     982|         "KNOWLEDGE_RELEASE_NOT_STAGED",
+services/integration test:  ❯ src/routes/medication-candidates.test.ts:1500:5
+services/integration test: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/16]⎯
+services/integration test:  FAIL  src/routes/medication-candidates.test.ts > medication candidate API > rejects apply of adultDosage to a pediatric patient
+services/integration test: AppError: 只能向草稿批次导入说明书。
+services/integration test:  ❯ InMemoryKnowledgeReferenceCatalogRepository.saveDrugInstructions src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts:980:13
+services/integration test:     978|       release.reviewStatus !== "DRAFT"
+services/integration test:     979|     )
+services/integration test:     980|       throw new AppError(
+services/integration test:        |             ^
+services/integration test:     981|         409,
+services/integration test:     982|         "KNOWLEDGE_RELEASE_NOT_STAGED",
+services/integration test:  ❯ src/routes/medication-candidates.test.ts:1638:5
+services/integration test: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/16]⎯
+services/integration test:  FAIL  src/routes/medication-candidates.test.ts > medication candidate API > rejects apply when current medication plus candidate is a blocked whole prescription
+services/integration test: AppError: 只能向草稿批次导入说明书。
+services/integration test:  ❯ InMemoryKnowledgeReferenceCatalogRepository.saveDrugInstructions src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts:980:13
+services/integration test:     978|       release.reviewStatus !== "DRAFT"
+services/integration test:     979|     )
+services/integration test:     980|       throw new AppError(
+services/integration test:        |             ^
+services/integration test:     981|         409,
+services/integration test:     982|         "KNOWLEDGE_RELEASE_NOT_STAGED",
+services/integration test:  ❯ src/routes/medication-candidates.test.ts:1767:5
+services/integration test: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/16]⎯
+services/integration test:  FAIL  src/routes/medication-candidates.test.ts > medication candidate API > applies a matching instruction after reading synthetic FHIR observations
+services/integration test: AppError: 只能向草稿批次导入说明书。
+services/integration test:  ❯ InMemoryKnowledgeReferenceCatalogRepository.saveDrugInstructions src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts:980:13
+services/integration test:     978|       release.reviewStatus !== "DRAFT"
+services/integration test:     979|     )
+services/integration test:     980|       throw new AppError(
+services/integration test:        |             ^
+services/integration test:     981|         409,
+services/integration test:     982|         "KNOWLEDGE_RELEASE_NOT_STAGED",
+services/integration test:  ❯ src/routes/medication-candidates.test.ts:1912:5
+services/integration test: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/16]⎯
+services/integration test:  FAIL  src/routes/medication-candidates.test.ts > medication candidate API > replays the same apply key and conflicts on a different payload
+services/integration test: AppError: 只能向草稿批次导入说明书。
+services/integration test:  ❯ InMemoryKnowledgeReferenceCatalogRepository.saveDrugInstructions src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts:980:13
+services/integration test:     978|       release.reviewStatus !== "DRAFT"
+services/integration test:     979|     )
+services/integration test:     980|       throw new AppError(
+services/integration test:        |             ^
+services/integration test:     981|         409,
+services/integration test:     982|         "KNOWLEDGE_RELEASE_NOT_STAGED",
+services/integration test:  ❯ src/routes/medication-candidates.test.ts:2094:5
+services/integration test: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/16]⎯
+services/integration test:  FAIL  src/routes/medication-candidates.test.ts > medication candidate API > rejects apply when the client expectedVersion does not match the stored draft
+services/integration test: AppError: 只能向草稿批次导入说明书。
+services/integration test:  ❯ InMemoryKnowledgeReferenceCatalogRepository.saveDrugInstructions src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts:980:13
+services/integration test:     978|       release.reviewStatus !== "DRAFT"
+services/integration test:     979|     )
+services/integration test:     980|       throw new AppError(
+services/integration test:        |             ^
+services/integration test:     981|         409,
+services/integration test:     982|         "KNOWLEDGE_RELEASE_NOT_STAGED",
+services/integration test:  ❯ src/routes/medication-candidates.test.ts:2267:5
+services/integration test: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/16]⎯
+services/integration test:  FAIL  src/routes/medication-candidates.test.ts > medication candidate published TCM formula expansion > proposes approved formula from clinic knowledge when indications match diagnosis
+services/integration test: AssertionError: expected undefined to be defined
+services/integration test:  ❯ src/routes/medication-candidates.test.ts:2851:21
+services/integration test:     2849|         (item: { code: string }) => item.code === "CLINIC-INCOMPAT",
+services/integration test:     2850|       );
+services/integration test:     2851|     expect(formula).toBeDefined();
+services/integration test:        |                     ^
+services/integration test:     2852|     expect(formula.kind).toBe("TCM_FORMULA");
+services/integration test:     2853|     expect(formula.displayName).toBe("上呼吸道感染甘草甘遂方");
+services/integration test: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/16]⎯
+services/integration test:  FAIL  src/routes/medication-candidates.test.ts > medication candidate published TCM formula expansion > abstains from an official instruction when retrieval is empty and from a synthetic instruction
+services/integration test: AppError: 只能向草稿批次导入说明书。
+services/integration test:  ❯ InMemoryKnowledgeReferenceCatalogRepository.saveDrugInstructions src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts:980:13
+services/integration test:     978|       release.reviewStatus !== "DRAFT"
+services/integration test:     979|     )
+services/integration test:     980|       throw new AppError(
+services/integration test:        |             ^
+services/integration test:     981|         409,
+services/integration test:     982|         "KNOWLEDGE_RELEASE_NOT_STAGED",
+services/integration test:  ❯ seedInstruction src/routes/medication-candidates.test.ts:3392:7
+services/integration test:  ❯ src/routes/medication-candidates.test.ts:3425:44
+services/integration test: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/16]⎯
+services/integration test:  Test Files  2 failed | 225 passed | 19 skipped (246)
+services/integration test:       Tests  16 failed | 1879 passed | 77 skipped (1972)
+services/integration test:    Start at  12:04:46
+services/integration test:    Duration  26.06s (transform 69.50s, setup 0ms, import 201.17s, tests 164.78s, environment 32ms)
+services/integration test: Failed
+C:\Users\陈雨\.codex\worktrees\aci0323-w11-verification\Clinic Management System\services\integration:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @ai-clinic/integration@0.2.0 test: `vitest run`
+Exit status 1
+[ELIFECYCLE] Test failed. See above for more details.

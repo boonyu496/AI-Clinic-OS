@@ -1,0 +1,102 @@
+{
+  "work_item_id": "ACI-0340",
+  "implementation_principal": "codex@host",
+  "result": "CONSOLIDATED_LOCAL_CI_REPAIRS_IMPLEMENTED_FULL_VERIFY_PENDING",
+  "format_targets": 20,
+  "format_warnings_after": 0,
+  "historical_eslint_errors_reported": 129,
+  "frozen_eslint_files_unchanged": 38,
+  "source_lint_tests": 11,
+  "workspace_tests_pass": 2327,
+  "workspace_tests_skipped": 77,
+  "original_expectation_trees_preserved": 246,
+  "original_test_case_labels_preserved": 44,
+  "governance_contract_tests": 161,
+  "targeted_provenance_tests": 56,
+  "dependency_high_critical": 0,
+  "dependency_moderate": 4,
+  "clean_build_checkpoint": "3411befa446758d5f7b95c08d266c71c3e569d43",
+  "prior_local_dist_preserved_files": 1061,
+  "release_gate": "FAIL SCOPE_UNKNOWN_BEHAVIOR_PATH",
+  "successor_inclusion": "PREPARED_NOT_ACTIVATED",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0340-tests/format-result.json",
+      "integrity_sha256": "2b849ee3d728d008276c9b76d877cc5256054d5488569eff4df8aea38db060e6"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0340-tests/assertions-preserved.json",
+      "integrity_sha256": "54b3f24d3fd7157ff870dc7207b5e89d845e7b30329920a982bf0352e591d171"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0340-tests/targeted-provenance-tests.txt",
+      "integrity_sha256": "6bd34ee7efd7e7f354e9e6f8aa8db59785f9edd32a88121bdc5c86fa217255d8"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0340-tests/workspace-tests.txt",
+      "integrity_sha256": "988f5754bfbe14ed68b4ed6a49afef7cb404e24df5ab68d7a7a0803d102db561"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0340-tests/contract-tests.txt",
+      "integrity_sha256": "1b734bb88081985734681a90e5aeb2191317366ec0746cd796aaa43b29637420"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0340-tests/source-lint.txt",
+      "integrity_sha256": "7554ea2daa1b9f17ad049071792a1fb1d9b716bc0ad1783d20be2ed41519fc09"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0340-tests/typecheck.txt",
+      "integrity_sha256": "f0178dba7931f01632ef7820eb1d1052577277e48f4f7c44759264dc789c23c7"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0340-tests/dependency-audit.json",
+      "integrity_sha256": "7cd0187e8b8d40431fe2a6ea5f1822a35dd1fc91ea0161ba957560a88842a806"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0340-tests/clean-build-checkpoint.json",
+      "integrity_sha256": "cca149f339763bd1b3901ca8adbbe66f7750442b34f90da96b1758a3805f6595"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0340-tests/clean-checkpoint-build.txt",
+      "integrity_sha256": "9830823c693d36e833a715e903b8be0d5b7345e6d6b9316918d925e1e72c529d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0340-tests/prior-local-dist-preserved.json",
+      "integrity_sha256": "0b00cba132c2a566b79832d9e2f9273d4045eba4cf4cd9c597741ffcfaefd4cb"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0340-tests/pending-release-gate.txt",
+      "integrity_sha256": "84cfe8251168474c0796706327cb7769faa16e5e573c914d135f17adc47fe05b"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0340-successor-inclusion-plan.json",
+      "integrity_sha256": "6490caadd53ffa219434e7f99baeac912d20dd5cd5afbd084cb507681618a3ca"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0340-REQ-W00-historical-custody-receipt.json",
+      "integrity_sha256": "c6a3c553aaaf27f5adb3365a24341f55074f577be30172d7ba9e7bd36ce41c58"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0340-REQ-W01-historical-custody-receipt.json",
+      "integrity_sha256": "1a519451de886cb090a40fde49e08ccb296eb0c0f57b61283b9d5026afa4175e"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0340-REQ-W12-historical-custody-receipt.json",
+      "integrity_sha256": "01d14f2f87d0f08b28a5c6a83aaad4f29bce65c31058e50925bbad93de077933"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0340-historical-receipt-custody-index.json",
+      "integrity_sha256": "83ab00e55d55f8c60f9c61d8a9446695e899d7dd393ae4c8f54db5351d6ea842"
+    }
+  ],
+  "local_validation_build_executed": true,
+  "formal_release_build": false,
+  "remote_mutated": false,
+  "ci_triggered": false,
+  "no_deploy": true,
+  "independent_review": "PENDING",
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "d75f465fa4845d41bb0b401a656c5eaae7b50dbebac38045b2eb8dd5cc425714",
+  "historical_receipt_uri_relocations": 5,
+  "historical_receipt_capsules": 3
+}

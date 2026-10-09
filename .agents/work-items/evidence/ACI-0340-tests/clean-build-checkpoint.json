@@ -1,0 +1,9 @@
+{
+  "candidate_sha": "3411befa446758d5f7b95c08d266c71c3e569d43",
+  "tree": "923072dbf4f8d2cb1d1c0df2bfeb8ba2168eb527",
+  "parent": "d64da298a7d430b266d2baa716e99b7ca610639b",
+  "clean": true,
+  "prior_local_dist_preserved_files": 1061,
+  "build_authorized": "Explicit owner request for concentrated remaining CI repairs; local validation only",
+  "no_deploy": true
+}

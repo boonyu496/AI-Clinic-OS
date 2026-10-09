@@ -344,3 +344,5 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 | ACI-0338 | ACCEPTED | [exact remote CI安全失败诊断](./ACI-0338.md) | codex@host |
 
 | ACI-0339 | ACCEPTED | [exact remote CI安全失败诊断](./ACI-0339.md) | codex@host |
+
+| ACI-0340 | AWAITING_VALIDATION | [集中剩余CI返修](./ACI-0340.md) | codex@host |

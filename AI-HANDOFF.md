@@ -20605,3 +20605,8 @@ AP-033801签收224957d0d9c537396a280a3ffdf0b03415977110/独立VR033801/exact37/r
 ## codex@host | 2026-10-09T03:41:49.808017+00:00 | ACI-0339返修后门禁实证补充
 
 十目标已修复/语义等价/24+150通过；完整format遗留20，发布门禁返修后实际FAIL SCOPE_SOURCE_BYTES，新测试字节未获后继接受/scope纳入，保留原registry/selector与全部旧接受版本。首稿abcaf256f710d11923a43e017c16c13c8ccce570保留，追加门禁回执与说明为最终候选，review_base 224957d0d9c537396a280a3ffdf0b03415977110不变、独立复核看累积全部变更。下一先非实施者/所有者，再受控接受scope后继版本纳入和非目标20返修，不能自行放宽门禁。无远端/build/CI触发/生产行为。
+
+
+## codex@host | 2026-10-09T04:25:20.386101+00:00 | ACI-0339签收与ACI-0340集中CI返修
+
+AP-033901签收d64da298a7d430b266d2baa716e99b7ca610639b/独立VR/exact48/raw/self/tree/tag。0340统一20格式→0；129/38错误均为冻结历史lint，保留全扫描/rules/ignore与原字节/指纹校验，新增/活动错误拒绝；16旧fixture失败修复合法DRAFT导入/review/audit与现有licensed INTERNAL来源loader/产品/独立review/tenant约束，246原expect/44原用例不变。2327工作区/161合同/56专项/typecheck/clean checkpoint build通过，77DB外部测试未执行；4moderate依赖未升级。scope纳入完整映射准备，原selector/registry不动，新路径release gate拒绝，最后整批一次独立复核/所有者。API/迁移/依赖版本/医疗归属/确认/Safety/权限/审计政策不变，无远端/CI触发/部署/SSH/Provider/Patient/生产DB，Clinic服务不动，GO_LIVE_WITHHELD。最终verify/候选/共享保全另封存。

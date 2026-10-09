@@ -1,0 +1,231 @@
+{
+  "work_item_id": "ACI-0340",
+  "parent": "d64da298a7d430b266d2baa716e99b7ca610639b",
+  "prettier_version": "3.9.6",
+  "node_version": "v22.14.0",
+  "formatter_cli_sha256": "6e922134a3c76fd4de202959bb6aef50bde0c994148075003a15569b7197906e",
+  "files": [
+    {
+      "path": "apps/doctor-web/src/pages/DrugShelfLocationDialog.tsx",
+      "before_sha256": "658e212611551671df08acb14de4b1639117ff367a8b7401a65f97ea6d514779",
+      "after_sha256": "ef382b2e4447feea9d0a4f34371c8e797c725687b89d23bc9c44edbfaaf447d3",
+      "semantic_equal": true,
+      "validation": "TypeScript semantic syntax-tree and comment text equality",
+      "idempotent": true
+    },
+    {
+      "path": "docs/05-CLINICAL-SCRIBE-ROAMING-SYNC-R2.md",
+      "before_sha256": "e1897bdc8ba52d2acc01dc2d89aa11163220c5c061a79f0d832acc3451f0afc2",
+      "after_sha256": "6d86c2be13afd2012373064956ef4bb71920e1e71a1b8a9c7bbb3aaa0a2bb8dd",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/05-INTEGRATION-CONTRACT.md",
+      "before_sha256": "4bde5f9b5daecdc8d35fbbe623a516d87c636b9dc5cc39eb139055cfc1212df4",
+      "after_sha256": "0b631a888b690f12e8831ec6cd06db1509b5d092c77179f40ea8bac3ba75bf5d",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+      "before_sha256": "8b0dd1c6b5bbf23295dcfe2bdb29c706b828370ed530250f58bec1e8287309e8",
+      "after_sha256": "3a1f2cbf6e81e85d6f12a629dc59256baa453b00f245f2be242aed033510d404",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/09-RBAC-PERMISSIONS.md",
+      "before_sha256": "119dee71cb385a30c9caa882e44a8d58f991f57069e7f59a68f5645733d08bec",
+      "after_sha256": "e9e79b04d1710e8df4d31eb6a395233d0f598d5d34d47c1f6ab9fbc54e778ce1",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/10-AUDIT-SPEC.md",
+      "before_sha256": "eedd408beb376e0742187b53c528b4b77dc2c4e9eace39e11b4b1527dbd6c4f9",
+      "after_sha256": "9f0a370aa3ed7727127565d3844a98213055f28e860b0aea4c92a1a5419f7fbc",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/15-DEPLOYMENT.md",
+      "before_sha256": "e97c6413353915733415a4fc93f8072cc3b6db0a53f63d48db2f319330b15d65",
+      "after_sha256": "84f285056a46c5e3bb95dde423cfec1588d1c69d195233eccd297abc08fe63cc",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/16-TEST-STRATEGY.md",
+      "before_sha256": "aeb84c8c41e78fc7cf0906b75bb70d5b027a75a660fd60c082d3e043cb4ffac6",
+      "after_sha256": "488408385426b870041c9b7c5a943e8e9e6128e3357dd63f96a21aa8e83b80c9",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/governance/ACI-0318-ALLERGY-DENIAL-REPAIR.md",
+      "before_sha256": "b4ad962f8391a650b236471c038c741d289318b7f09dda0f15b634cac16d2417",
+      "after_sha256": "d30c35ad21e78a6361f8bc1fdd0194fb3c3c62c9d0964a2f0ffbce237c0ca0cc",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md",
+      "before_sha256": "edf6c7228f384d9cd123bf47f26040a4ab8d59ad7329c3d7f588ac3f8fcf5e23",
+      "after_sha256": "5d7fd05a797ca493a7c45291b51fef057e02957ff360d06db32eebc7b7b83386",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/governance/ACI-0329-VERSIONED-ACCEPTED-SCOPE.md",
+      "before_sha256": "12ec9c8719e43210c685dabfb93d92a58dcb3558b8875eb651c65250ab9f0a77",
+      "after_sha256": "0789fb7c66820d0dd03daa809ed17070ffcbb3d8b81f8ac74512da7a599c5ac4",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/governance/ACI-0330-ACCEPTED-SCOPE-ACTIVATION.md",
+      "before_sha256": "efb85b073a4d98bfd5a5735e315a465fede1f1284091a474140d1ab4401a1617",
+      "after_sha256": "c8cda596eb3bc9274b501d8197a53310959d99f67ce923a38a798259e742bc2b",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/governance/ACI-0331-RELEASE-READINESS-PREFLIGHT.md",
+      "before_sha256": "a74fa25efd250d38df9f9e7f1807400d47a7c114eade0acc9acd9fe8091b3073",
+      "after_sha256": "fb7e9804fd80707b5ff661dd43b48a89014468fe1c040604b07bad58ab3484ad",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/governance/ACI-0337-REMOTE-CI-READONLY-RECONCILIATION.md",
+      "before_sha256": "fe6a44bcc28945f1f5fdcb009c8113c2cfd8aca541609808d97e36f81b7eae55",
+      "after_sha256": "af7e2d73eb32c7adc658e0ec96cf93459df27df90bda4a2ee45e0b8bef872913",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/governance/CLINIC-R0-EVIDENCE-RECONCILIATION-2026-10-06.md",
+      "before_sha256": "700bcd477225e58bb371eb1515f995212eea74d9f5ec9357d555316e96101f84",
+      "after_sha256": "0110d7100ec0d7fe9dd754e686fb73530254fc8a6e9f358f7370f93887d0aaaf",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/governance/CLINIC-REMEDIATION-EXECUTION-PLAN-2026-10-05.md",
+      "before_sha256": "d012d1419a40c5fcb59650ae5625fbad362d35397aa02eed9d7fda857030dbe8",
+      "after_sha256": "ea7bab3ba0ee9844970262dc92551c27549f58e932ba67b96957cdbbe2545cfa",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/governance/NEXT-TASK-ROADMAP.md",
+      "before_sha256": "a13517fef373b41cd847f6e6b4f07c965f1a095ab979021436dadf67ce433a8a",
+      "after_sha256": "fbfbd32431d5891b5ecb4df1b93b2eda95b0a3e763d1326284269a9ef717253d",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+      "before_sha256": "3fb8638245848cbc729a84f07c812fa6b832f7485e15c6d4b94ad6a03a58557e",
+      "after_sha256": "f4397cf9cf0281a4a7d6967d2600d97ef8679f2bd3aeab6fdbbc078a9500396d",
+      "semantic_equal": true,
+      "validation": "JSON parse deep equality",
+      "idempotent": true
+    },
+    {
+      "path": "docs/README.md",
+      "before_sha256": "9c8d1a1894d429acf03ce3e48f703bdcbbc00ab723c61d6e863e23013f667214",
+      "after_sha256": "11ce45908e0765b56846adaa52ea203b3dcceb336c76919049015398386868b1",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "infra/operations/release/README.md",
+      "before_sha256": "d1e0d060903cc5fef48004a596135577118f8b2b452dc33c35051677e2fb5e15",
+      "after_sha256": "fb05225c974d9fc81205cffbd96ae5ee312a12551e928641069ab6777bf29c02",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    }
+  ],
+  "target_check": {
+    "exit_code": 0,
+    "warning_paths": [],
+    "output": "Checking formatting...\nAll matched files use Prettier code style!\n"
+  },
+  "full_before": {
+    "exit_code": 1,
+    "warning_paths": [
+      "apps/doctor-web/src/pages/DrugShelfLocationDialog.tsx",
+      "docs/05-CLINICAL-SCRIBE-ROAMING-SYNC-R2.md",
+      "docs/05-INTEGRATION-CONTRACT.md",
+      "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+      "docs/09-RBAC-PERMISSIONS.md",
+      "docs/10-AUDIT-SPEC.md",
+      "docs/15-DEPLOYMENT.md",
+      "docs/16-TEST-STRATEGY.md",
+      "docs/governance/ACI-0318-ALLERGY-DENIAL-REPAIR.md",
+      "docs/governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md",
+      "docs/governance/ACI-0329-VERSIONED-ACCEPTED-SCOPE.md",
+      "docs/governance/ACI-0330-ACCEPTED-SCOPE-ACTIVATION.md",
+      "docs/governance/ACI-0331-RELEASE-READINESS-PREFLIGHT.md",
+      "docs/governance/ACI-0337-REMOTE-CI-READONLY-RECONCILIATION.md",
+      "docs/governance/CLINIC-R0-EVIDENCE-RECONCILIATION-2026-10-06.md",
+      "docs/governance/CLINIC-REMEDIATION-EXECUTION-PLAN-2026-10-05.md",
+      "docs/governance/NEXT-TASK-ROADMAP.md",
+      "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+      "docs/README.md",
+      "infra/operations/release/README.md"
+    ],
+    "output": "Checking formatting...\n[warn] apps/doctor-web/src/pages/DrugShelfLocationDialog.tsx\n[warn] docs/05-CLINICAL-SCRIBE-ROAMING-SYNC-R2.md\n[warn] docs/05-INTEGRATION-CONTRACT.md\n[warn] docs/06-KNOWLEDGE-ARCHITECTURE.md\n[warn] docs/09-RBAC-PERMISSIONS.md\n[warn] docs/10-AUDIT-SPEC.md\n[warn] docs/15-DEPLOYMENT.md\n[warn] docs/16-TEST-STRATEGY.md\n[warn] docs/governance/ACI-0318-ALLERGY-DENIAL-REPAIR.md\n[warn] docs/governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md\n[warn] docs/governance/ACI-0329-VERSIONED-ACCEPTED-SCOPE.md\n[warn] docs/governance/ACI-0330-ACCEPTED-SCOPE-ACTIVATION.md\n[warn] docs/governance/ACI-0331-RELEASE-READINESS-PREFLIGHT.md\n[warn] docs/governance/ACI-0337-REMOTE-CI-READONLY-RECONCILIATION.md\n[warn] docs/governance/CLINIC-R0-EVIDENCE-RECONCILIATION-2026-10-06.md\n[warn] docs/governance/CLINIC-REMEDIATION-EXECUTION-PLAN-2026-10-05.md\n[warn] docs/governance/NEXT-TASK-ROADMAP.md\n[warn] docs/governance/REQUEST-FULFILLMENT-LEDGER.json\n[warn] docs/README.md\n[warn] infra/operations/release/README.md\n[warn] Code style issues found in 20 files. Run Prettier with --write to fix.\n"
+  },
+  "full_after": {
+    "exit_code": 0,
+    "warning_paths": [],
+    "output": "Checking formatting...\nAll matched files use Prettier code style!\n"
+  },
+  "fixed_paths": [
+    "apps/doctor-web/src/pages/DrugShelfLocationDialog.tsx",
+    "docs/05-CLINICAL-SCRIBE-ROAMING-SYNC-R2.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/ACI-0318-ALLERGY-DENIAL-REPAIR.md",
+    "docs/governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md",
+    "docs/governance/ACI-0329-VERSIONED-ACCEPTED-SCOPE.md",
+    "docs/governance/ACI-0330-ACCEPTED-SCOPE-ACTIVATION.md",
+    "docs/governance/ACI-0331-RELEASE-READINESS-PREFLIGHT.md",
+    "docs/governance/ACI-0337-REMOTE-CI-READONLY-RECONCILIATION.md",
+    "docs/governance/CLINIC-R0-EVIDENCE-RECONCILIATION-2026-10-06.md",
+    "docs/governance/CLINIC-REMEDIATION-EXECUTION-PLAN-2026-10-05.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "docs/README.md",
+    "infra/operations/release/README.md"
+  ],
+  "non_target_warning_set_preserved": true,
+  "introduced_warnings": [],
+  "remote_modified": false,
+  "build_executed": false
+}
