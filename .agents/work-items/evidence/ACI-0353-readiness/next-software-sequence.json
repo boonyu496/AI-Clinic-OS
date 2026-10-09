@@ -1,0 +1,302 @@
+{
+  "work_item_id": "ACI-0353",
+  "rows": [
+    {
+      "task": "W04",
+      "title": "诊断目录与确认回读",
+      "owner": "clinical-domain-data",
+      "batch": "B1",
+      "registered_status": "TESTED",
+      "unsatisfied_registered_dependencies": [],
+      "next_action": "W04等待有权资料方原件/审核；等待期间按原ACI-0323路线执行ACI-0322/W12来源只读核查，不越W06。",
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+    },
+    {
+      "task": "W06",
+      "title": "处方保存与原操作结果恢复",
+      "owner": "api-workflow",
+      "batch": "B1",
+      "registered_status": "NOT_STARTED",
+      "unsatisfied_registered_dependencies": [
+        "W04"
+      ],
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+    },
+    {
+      "task": "W08",
+      "title": "接诊点击、药品选择与确认语义",
+      "owner": "doctor-workspace",
+      "batch": "B1",
+      "registered_status": "NOT_STARTED",
+      "unsatisfied_registered_dependencies": [
+        "W04",
+        "W06"
+      ],
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+    },
+    {
+      "task": "W09",
+      "title": "收费患者绑定与金额显示",
+      "owner": "dispense-financial-reconciliation",
+      "batch": "B1",
+      "registered_status": "NOT_STARTED",
+      "unsatisfied_registered_dependencies": [
+        "W06"
+      ],
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+    },
+    {
+      "task": "W10",
+      "title": "已签处方发药闭环与回读",
+      "owner": "dispense-financial-reconciliation",
+      "batch": "B1",
+      "registered_status": "NOT_STARTED",
+      "unsatisfied_registered_dependencies": [
+        "W06",
+        "W09"
+      ],
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+    },
+    {
+      "task": "W11",
+      "title": "PC与手机采音签收版本对齐",
+      "owner": "ai-copilot",
+      "batch": "B1",
+      "registered_status": "TESTED",
+      "unsatisfied_registered_dependencies": [],
+      "next_action": "不同AI复核ACI0352 exact全接受清单并交owner；接受后用本盘点自己的AP生成/独立接受后继完整registry再受控激活，避免已接受dev后继及旧功能遗漏。Pro可选不阻断；按真实前置继续V1任务，临床/发布权限保持。",
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+    },
+    {
+      "task": "W12",
+      "title": "可信来源、说明书与知识发布",
+      "owner": "clinical-domain-data",
+      "batch": "B3",
+      "registered_status": "PARTIAL",
+      "unsatisfied_registered_dependencies": [],
+      "next_action": "Execute ACI-0328 W24 local accepted-inclusion preflight; W12 real sources external wait; do not enter W13/W16.",
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+    },
+    {
+      "task": "W13",
+      "title": "真实西药提出器与本地药品映射",
+      "owner": "ai-copilot",
+      "batch": "B3",
+      "registered_status": "NOT_STARTED",
+      "unsatisfied_registered_dependencies": [
+        "W04",
+        "W06",
+        "W12"
+      ],
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+    },
+    {
+      "task": "W14",
+      "title": "中药方剂与中成药真实候选",
+      "owner": "clinical-safety",
+      "batch": "B4",
+      "registered_status": "NOT_STARTED",
+      "unsatisfied_registered_dependencies": [
+        "W12",
+        "W13"
+      ],
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+    },
+    {
+      "task": "W15",
+      "title": "中西药合用成分检查与会签",
+      "owner": "clinical-safety",
+      "batch": "B4",
+      "registered_status": "NOT_STARTED",
+      "unsatisfied_registered_dependencies": [
+        "W14"
+      ],
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+    },
+    {
+      "task": "W16",
+      "title": "完整Evidence Card与来源冲突",
+      "owner": "doctor-workspace",
+      "batch": "B3",
+      "registered_status": "NOT_STARTED",
+      "unsatisfied_registered_dependencies": [
+        "W12",
+        "W13"
+      ],
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+    },
+    {
+      "task": "W17",
+      "title": "患者历史摘要与缺失信息助手",
+      "owner": "ai-copilot",
+      "batch": "B5",
+      "registered_status": "NOT_STARTED",
+      "unsatisfied_registered_dependencies": [
+        "W12"
+      ],
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+    },
+    {
+      "task": "W18",
+      "title": "有证据的诊断路径候选",
+      "owner": "clinical-safety",
+      "batch": "B5",
+      "registered_status": "NOT_STARTED",
+      "unsatisfied_registered_dependencies": [
+        "W04",
+        "W16",
+        "W17"
+      ],
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+    },
+    {
+      "task": "W19A",
+      "title": "穴位、经络与治疗知识浏览",
+      "owner": "clinical-domain-data",
+      "batch": "B6",
+      "registered_status": "NOT_STARTED",
+      "unsatisfied_registered_dependencies": [
+        "W12",
+        "W16"
+      ],
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+    },
+    {
+      "task": "W19B",
+      "title": "针灸与艾灸医生确认治疗流程",
+      "owner": "clinical-domain-data",
+      "batch": "B6",
+      "registered_status": "NOT_STARTED",
+      "unsatisfied_registered_dependencies": [
+        "W19A",
+        "W15"
+      ],
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+    },
+    {
+      "task": "W20",
+      "title": "倪海厦等流派参考",
+      "owner": "clinical-domain-data",
+      "batch": "B6",
+      "registered_status": "NOT_STARTED",
+      "unsatisfied_registered_dependencies": [
+        "W12",
+        "W16"
+      ],
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+    },
+    {
+      "task": "W21A",
+      "title": "盘点与库存调整",
+      "owner": "dispense-financial-reconciliation",
+      "batch": "B2",
+      "registered_status": "NOT_STARTED",
+      "unsatisfied_registered_dependencies": [
+        "W10"
+      ],
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+    },
+    {
+      "task": "W21B",
+      "title": "效期、隔离与召回全链",
+      "owner": "dispense-financial-reconciliation",
+      "batch": "B2",
+      "registered_status": "NOT_STARTED",
+      "unsatisfied_registered_dependencies": [
+        "W10"
+      ],
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+    },
+    {
+      "task": "W22A",
+      "title": "付款、应收与期初AR",
+      "owner": "dispense-financial-reconciliation",
+      "batch": "B2",
+      "registered_status": "NOT_STARTED",
+      "unsatisfied_registered_dependencies": [
+        "W09"
+      ],
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+    },
+    {
+      "task": "W22B",
+      "title": "退款与退药补偿",
+      "owner": "dispense-financial-reconciliation",
+      "batch": "B2",
+      "registered_status": "NOT_STARTED",
+      "unsatisfied_registered_dependencies": [
+        "W10",
+        "W22A"
+      ],
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+    },
+    {
+      "task": "W22C",
+      "title": "日结、支出与今日待办",
+      "owner": "dispense-financial-reconciliation",
+      "batch": "B2",
+      "registered_status": "NOT_STARTED",
+      "unsatisfied_registered_dependencies": [
+        "W22A",
+        "W22B"
+      ],
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+    },
+    {
+      "task": "W23A",
+      "title": "四角色、范围与审计复验",
+      "owner": "verification-release",
+      "batch": "B1",
+      "registered_status": "NOT_STARTED",
+      "unsatisfied_registered_dependencies": [
+        "W10"
+      ],
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+    },
+    {
+      "task": "W23B",
+      "title": "打印、纸质连续性、备份与运维",
+      "owner": "verification-release",
+      "batch": "B2",
+      "registered_status": "NOT_STARTED",
+      "unsatisfied_registered_dependencies": [
+        "W22C"
+      ],
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+    },
+    {
+      "task": "W24",
+      "title": "分批正式发布与全需求签收回查",
+      "owner": "verification-release",
+      "batch": "B7",
+      "registered_status": "PARTIAL",
+      "unsatisfied_registered_dependencies": [],
+      "next_action": "不同AI复核ACI0352 exact全接受清单并交owner；接受后用本盘点自己的AP生成/独立接受后继完整registry再受控激活，避免已接受dev后继及旧功能遗漏。Pro可选不阻断；按真实前置继续V1任务，临床/发布权限保持。",
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+    }
+  ],
+  "registered_dependency_policy": "Owner acceptance required as recorded; clinical/source/role gates remain separate",
+  "github_pro": "OPTIONAL_NOT_A_GATE",
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "cb9b5aa6424f940371b29e968cbc0d89cdbfb247080825695d6c1fa3ab759c2b"
+}

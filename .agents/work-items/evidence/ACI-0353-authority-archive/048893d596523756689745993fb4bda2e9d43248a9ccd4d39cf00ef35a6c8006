@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-033801",
+  "work_item_id": "ACI-0338",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-09T03:29:06.026556+00:00",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0338-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "8cbb318832d8bd3f209f2399cb17db13949c33a1f2087aafb12c904521994356"
+  },
+  "accepted_candidate": {
+    "commit_sha": "224957d0d9c537396a280a3ffdf0b03415977110",
+    "parent_sha": "adbd41a954b725d30967f6209be9b68329d8dd9b",
+    "review_base_sha": "adbd41a954b725d30967f6209be9b68329d8dd9b",
+    "tree_sha": "6a6c0322327cce9d513ecf424570462234985e35",
+    "validation_report": "VR-033801"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0338-VR-033801.json",
+      "integrity_sha256": "1ca64800c3fae1079980b1bdfef5c11061612739d15e1b188f1a016c8103f248"
+    }
+  ],
+  "acceptance_scope": "W02/W24 exact remote main CI安全诊断OWNER_ACCEPTED：真实日志10路径与同SHA同版本Prettier失败复现/三静态通过/最小返修方案，未实施修复，不是remote CI绿灯或生产验收。",
+  "remaining_gates": [
+    "exact main CI失败子项诊断、受控干净集成候选/remote变更实际归属及新source CI/保护生效",
+    "真实config/许可/临床/签名/生产DB恢复/批次/操作/runtime与B1七项，W04/W12 PARTIAL、GO_LIVE_WITHHELD"
+  ],
+  "evidence_notes": [
+    "实际format:check失败10路径、三个安全静态PASS如实接受；4依赖漏洞计数不作安全定论，后续lint/typecheck/test/build未通过证明，返修须新候选。",
+    "下一精确版式返修不跑含build完整verify，不触发或修改remote、不输出原始敏感日志。"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B0",
+    "status": "RELEASE_PENDING",
+    "reason": "Actual remote readonly gaps accepted; CI failure diagnosis/protected integration and actual clinical/configuration/signature/production DB/runtime gates remain open"
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "d918926d176a59674dffa9426e682a15c11f0c2f163be87cdc2351171ddf36a7"
+}

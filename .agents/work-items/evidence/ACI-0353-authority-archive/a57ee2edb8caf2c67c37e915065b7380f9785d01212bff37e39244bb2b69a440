@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-031801",
+  "work_item_id": "ACI-0318",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-08T05:39:59.434Z",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0319-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "88c06b1c99cda79c2095bacb9f4716711a6b32a965305ffbdcfee07ad8a9b7f5"
+  },
+  "accepted_candidate": {
+    "commit_sha": "2fa84b37413a02a346be6fbf90dd6587e452f9a8",
+    "parent_sha": "e971e29d401e8e3653b9aa5470c1a018a90a19b8",
+    "review_base_sha": "75c4ecd327599a341beedc6abc680de73d3423ad",
+    "tree_sha": "ccb50d7654e570cef498efde763a6e52b25c2441",
+    "validation_report": "VR-031801"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0318-VR-031801.json",
+      "integrity_sha256": "11e936804c8a5832b2f280276d48528a4bbf805f42342c70ad6af1ab3e7e59a2"
+    }
+  ],
+  "acceptance_scope": "W05按独立VR证明的软件范围签收；实际Dex/Compose/Medplum及现场临床未验证。旧接受源码、证据与标签不可变；正式集成发布必须保留所有已接受必需功能。",
+  "remaining_gates": [
+    "真实 Medplum FHIR 生产服务联调与现场医生真实就诊全流程验证待生产环境执行",
+    "真实 Docker 镜像与容器部署待生产就绪后执行"
+  ],
+  "evidence_notes": [],
+  "deployment_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "956559e80cef90ffcec421cc83fb045fb1df5d7b9f7f8593524e17bf9ebb83b3"
+}

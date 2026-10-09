@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-032501",
+  "work_item_id": "ACI-0325",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-08T11:16:56.903Z",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0325-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "920ec293674a2198d90b9ff02321a6edfc4fbb463a72dc6ed7f69619f9884f6a"
+  },
+  "accepted_candidate": {
+    "commit_sha": "caaef665c625913ce081ace9d555fb0dbb001704",
+    "parent_sha": "945a4ea2062fe2dd9d12fc4fb976c64b82c6c7b0",
+    "review_base_sha": "945a4ea2062fe2dd9d12fc4fb976c64b82c6c7b0",
+    "tree_sha": "ef161f43b1bc882c4484ca868e8b8105b3d7a307",
+    "validation_report": "VR-032501"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0325-VR-032501.json",
+      "integrity_sha256": "d2c80ea7bd8b70e96d27f3a0df3f81a4fdd623f97762b77519f71e23e549f359"
+    }
+  ],
+  "acceptance_scope": "W04原Condition精确回读/读审计失败关闭、原键恢复与页面切就诊隔离软件OWNER_ACCEPTED；不是现行完整目录纳入、真实FHIR或完整W04验收。",
+  "remaining_gates": [
+    "真实远程 Medplum/FHIR 服务端运行时 Condition 回读未执行",
+    "官方 2022 现行汇总版目录与小诊所临床适用性纳入范围尚未完成",
+    "完整 W04 保持 PARTIAL，依赖项 W06 不越过，GO_LIVE_WITHHELD 保持",
+    "W11 真实设备/麦克风/ASR 联调未完成"
+  ],
+  "evidence_notes": [
+    "validation_mode INTEGRATION是报告分类，不将mock HTTP/合成组件提升为真实FHIR集成。",
+    "保留原键组件生命周期局限和W04现行目录/许可/临床采纳门禁。"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B1",
+    "status": "RELEASE_PENDING",
+    "reason": "Governed source aggregation/accepted inclusion, W04 current-source and real FHIR/runtime gates remain open"
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "0928298228e8c9d2ea69c3ddbd4580acf15fec085f51c4321f1e8cd00b7b9031"
+}

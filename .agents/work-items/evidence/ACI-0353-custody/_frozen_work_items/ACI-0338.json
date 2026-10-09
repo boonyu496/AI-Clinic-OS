@@ -1,0 +1,68 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0338",
+  "title": "W02/W24 exact remote main CI安全失败子项诊断",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "W02/W24 REL-01/REL-03：exact remote main隔离源码中安全verify子项独立诊断，捕捉可重复失败和最小返修/集成方案，不运行build/临床边界或修改源/远端。",
+  "non_goals": [
+    "不改源/业务/控制/schema/selector/registry/旧AP/VR/tag，不改或弱化失败测试",
+    "不跑含build/Provider/Patient/DB的完整verify、不触发CI/PR/push/merge/规则变更/部署/SSH，不动Clinic服务",
+    "不输出保存secret/原始CI日志，不把local诊断或旧SHA成功当新source remote绿灯，B1/临床门禁保持"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0338.json",
+    ".agents/work-items/task-requests/ACI-0338.json",
+    ".agents/work-items/agent-outputs/ACI-0338.json",
+    ".agents/work-items/evidence/ACI-0338-*",
+    ".agents/work-items/handoffs/ACI-0338.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/ACI-0337.json",
+    ".agents/work-items/handoffs/ACI-0337.md",
+    ".agents/work-items/approvals/ACI-0337-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0337-*",
+    ".agents/work-items/validation-reports/ACI-0337-VR-033701.*",
+    "docs/governance/ACI-0338-REMOTE-CI-SAFE-DIAGNOSIS.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".gitattributes",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md"
+  ],
+  "forbidden_actions": [
+    "不改源/业务/控制/schema/selector/registry/旧AP/VR/tag，不改或弱化失败测试",
+    "不跑含build/Provider/Patient/DB的完整verify、不触发CI/PR/push/merge/规则变更/部署/SSH，不动Clinic服务",
+    "不输出保存secret/原始CI日志，不把local诊断或旧SHA成功当新source remote绿灯，B1/临床门禁保持"
+  ],
+  "acceptance_criteria": [
+    "AP-033701/独立VR/exact39/raw/self/tag绑定，原共享保全",
+    "精确remote main SHA/tree/安全命令与verify顺序绑定，可重复错误信号及未执行子项明确",
+    "根因/定位/最小有边界修复/必补测试与remote步骤证据和本地环境差异分开，不猜未证明原因",
+    "诊断回放/本地150/schema/治理/精确候选/中文交接齐备，源/远端/签名/临床生产权限不变，新候选独立复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0338.json",
+    "integrity_sha256": "aef35a62d8b403896b23aada408662dadf71cfac6b6da733d316e8158d2239d5"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0338-owner-execution-request.md",
+    "integrity_sha256": "91e4b841921561f4d30c4899669c8bc2bc8421f104abcebfc0787ff166e5be3a"
+  },
+  "integrity_sha256": "662319e2ec77dca4007370c1c5c1236af59b18336ca1a0fbd7fe0c656ffaa016",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0338.json",
+    "integrity_sha256": "e6cedaa279cafc9bfa2a3f54cdcc138d9125a5af326768b6d725b2ebb662748f"
+  }
+}

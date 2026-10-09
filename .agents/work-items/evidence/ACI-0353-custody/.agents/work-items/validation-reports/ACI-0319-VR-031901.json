@@ -1,0 +1,158 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-031901",
+  "work_item_id": "ACI-0319",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INTEGRATION",
+  "commit_or_tree_ref": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+  "commands": [
+    "git worktree add --detach C:/Temp/clinic-aci0319-w07-review 1d8fe38edea54f217d8f8055e80c0c106cb41343",
+    "corepack pnpm install --offline --frozen-lockfile",
+    "pnpm --filter @ai-clinic/integration exec vitest run src/database/identity-domain-repository.test.ts",
+    "pnpm --filter @ai-clinic/integration exec vitest run src/adapters/oidc/platform-admin-bootstrap-proof.test.ts src/routes/staff-identity.test.ts",
+    "pnpm --filter @ai-clinic/integration exec vitest run src/domain/safety-fact-snapshot.test.ts src/routes/prescriptions.test.ts src/domain/clinical-safety-regression.suite.test.ts src/testing/accepted-integration-inclusion.test.ts",
+    "pnpm --filter @ai-clinic/doctor-web exec vitest run src/auth/StaffAuthShell.test.tsx src/workspace/DoctorTodayHome.test.tsx src/workspace/today-board-visit-headers.test.tsx",
+    "corepack pnpm --filter @ai-clinic/prescription-safety test",
+    "pnpm --filter @ai-clinic/integration run typecheck && pnpm --filter @ai-clinic/doctor-web run typecheck",
+    "pnpm eslint on changed files in integration and doctor-web",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 94db7a0986b83654c1fba0fb53736980ad18a292",
+    "node .agents/scripts/check-release-gate.mjs",
+    "python Draft202012 schema validator on ACI-0319 json files",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs"
+  ],
+  "results": [
+    {
+      "command": "fresh detached checkout & exact candidate verification (1d8fe38 & review base 94db7a0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0319-VR-031901.md",
+        "integrity_sha256": "7ab67572bb818f0787f94f1a4d3de00c5c04cb2c051d7bada41c7e5d602b8c27"
+      }
+    },
+    {
+      "command": "83 files diff vs review base & blob sha1 / raw sha256 100% matched",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0319-VR-031901.md",
+        "integrity_sha256": "7ab67572bb818f0787f94f1a4d3de00c5c04cb2c051d7bada41c7e5d602b8c27"
+      }
+    },
+    {
+      "command": "Identity domain mapper tests (9 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0319-VR-031901.md",
+        "integrity_sha256": "7ab67572bb818f0787f94f1a4d3de00c5c04cb2c051d7bada41c7e5d602b8c27"
+      }
+    },
+    {
+      "command": "W03 platform admin & staff identity regression (34 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0319-VR-031901.md",
+        "integrity_sha256": "7ab67572bb818f0787f94f1a4d3de00c5c04cb2c051d7bada41c7e5d602b8c27"
+      }
+    },
+    {
+      "command": "W05 allergy safety & evaluate route regression (132 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0319-VR-031901.md",
+        "integrity_sha256": "7ab67572bb818f0787f94f1a4d3de00c5c04cb2c051d7bada41c7e5d602b8c27"
+      }
+    },
+    {
+      "command": "Doctor-web today board & staff auth shell tests (23 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0319-VR-031901.md",
+        "integrity_sha256": "7ab67572bb818f0787f94f1a4d3de00c5c04cb2c051d7bada41c7e5d602b8c27"
+      }
+    },
+    {
+      "command": "Prescription safety package tests (50 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0319-VR-031901.md",
+        "integrity_sha256": "7ab67572bb818f0787f94f1a4d3de00c5c04cb2c051d7bada41c7e5d602b8c27"
+      }
+    },
+    {
+      "command": "Integration and doctor-web typecheck & lint PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0319-VR-031901.md",
+        "integrity_sha256": "7ab67572bb818f0787f94f1a4d3de00c5c04cb2c051d7bada41c7e5d602b8c27"
+      }
+    },
+    {
+      "command": "check-request-fulfillment with --base 94db7a09 (83 changed paths PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0319-VR-031901.md",
+        "integrity_sha256": "7ab67572bb818f0787f94f1a4d3de00c5c04cb2c051d7bada41c7e5d602b8c27"
+      }
+    },
+    {
+      "command": "Release gate fail-closed verification against unapproved behavior paths PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0319-VR-031901.md",
+        "integrity_sha256": "7ab67572bb818f0787f94f1a4d3de00c5c04cb2c051d7bada41c7e5d602b8c27"
+      }
+    },
+    {
+      "command": "Python jsonschema Draft202012 validator (3/3 PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0319-VR-031901.md",
+        "integrity_sha256": "7ab67572bb818f0787f94f1a4d3de00c5c04cb2c051d7bada41c7e5d602b8c27"
+      }
+    },
+    {
+      "command": "Governance four-checks (work-items, governance, handoffs=189, sensitive-logs PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0319-VR-031901.md",
+        "integrity_sha256": "7ab67572bb818f0787f94f1a4d3de00c5c04cb2c051d7bada41c7e5d602b8c27"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate SHA 1d8fe38edea54f217d8f8055e80c0c106cb41343 and Parent c1f07a71a82fa25c6d6accea44267fcdbbce473b verified in fresh detached worktree",
+    "Review base 94db7a0986b83654c1fba0fb53736980ad18a292 83 changed paths 100% verified",
+    "Database display_name mapping to domain principal verified without conferring roles or qualifications",
+    "Migration 0077 nullable display_name column idempotency and rollback safety verified",
+    "Today board 30-encounter batching, partial failure isolation, and retryUnavailable verified",
+    "Strict encounter/patient identity binding verification (visitHeaderForTask) verified",
+    "Async race condition prevention via resumeVersion in DoctorTodayHome verified",
+    "Original raw CRLF evidence custody preservation in .gitattributes verified",
+    "Full regression coverage: identity 43 tests, allergy safety 132 tests, today board 23 tests, safety package 50 tests all PASS",
+    "Draft202012 schema validator 3/3 PASS",
+    "Governance four-checks PASS with handoff continuity at 189 tasks"
+  ],
+  "unverified_items": [
+    "真实 Dex 同账号 MFA 会话持久化与生产环境会话吊销待实地验证",
+    "真实 FHIR PractitionerRole 资格对账及真实现场 Medplum 接诊 E2E 待生产环境就绪后验证",
+    "不代项目所有者进行最终验收（等待 project_owner@ai-clinic-os 审查签收）"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0319-VR-031901.md",
+      "integrity_sha256": "7ab67572bb818f0787f94f1a4d3de00c5c04cb2c051d7bada41c7e5d602b8c27"
+    }
+  ],
+  "integrity_sha256": "b3b3a6e641f82d2c4d1b80f7b28612be6d3c7ec0b951d9775f2bd8926210d5e4"
+}

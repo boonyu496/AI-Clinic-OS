@@ -1,0 +1,74 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0317",
+  "title": "IAM-01 W03平台管理员身份装配闭环",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "iam-audit",
+  "objective": "W03/IAM-01/G1-01-A：沿VR-028307 R6-F02/F03/F05稳定合同，接入可信OIDC、原操作持久对账、Dex恢复与身份有效期，保留专属平台边界与本人MFA。",
+  "non_goals": [
+    "不改临床事实/ERP事实源，不授予平台临床权限",
+    "不push/merge/deploy/SSH、不操作真实管理员或患者",
+    "不自验收新HIGH候选；历史VR/AP/接受源码和标签原件保留"
+  ],
+  "allowed_paths": [
+    "infra/docker/production/provision-platform-admin.sh",
+    "infra/docker/production/platform-admin-operation.py",
+    "services/integration/src/adapters/oidc/platform-admin-bootstrap-proof.ts",
+    "services/integration/src/adapters/oidc/platform-admin-bootstrap-proof.test.ts",
+    "services/integration/src/routes/staff-identity.test.ts",
+    "infra/operations/pre-pilot-gates/test-platform-admin-bootstrap.py",
+    "infra/operations/pre-pilot-gates/verify-platform-admin-custody-e2e.mjs",
+    "docs/governance/ACI-0317-PLATFORM-IDENTITY-REPAIR.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".agents/work-items/ACI-0317.json",
+    ".agents/work-items/task-requests/ACI-0317.json",
+    ".agents/work-items/agent-outputs/ACI-0317.json",
+    ".agents/work-items/evidence/ACI-0317-*",
+    ".agents/work-items/handoffs/ACI-0317.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "C:/Temp/ai-clinic-os-handoff.md"
+  ],
+  "forbidden_actions": [
+    "不改临床事实/ERP事实源，不授予平台临床权限",
+    "不push/merge/deploy/SSH、不操作真实管理员或患者",
+    "不自验收新HIGH候选；历史VR/AP/接受源码和标签原件保留"
+  ],
+  "acceptance_criteria": [
+    "真实生产入口删除JSON/前缀/测试变量信任，仅签名OIDC绑定issuer/aud/exp/sub/email可信身份",
+    "原操作UUID+journal+数据库同键审计核对；未知保留材料，恢复失败NEEDS_RECOVERY不可假称成功",
+    "有效期双端、已有临床身份拒绝、专属scope、原键重放/互斥/审计原子性",
+    "当前候选身份/MFA/四角色/临床拒绝回归及真实DB矩阵；Dex/TOTP/实际Compose缺环境如实NOT_RUN"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0316-owner-acceptance-and-W03-request.md",
+    "integrity_sha256": "837c485e245daa49b52120f3c4a9c6a487fd66c9c2680f0b76ba3b925a140126"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0317.json",
+    "integrity_sha256": "c041179888546a68a57e8e831e9a78045c4e4a12431277a254e8558e683a5513"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0317.json",
+    "integrity_sha256": "4e73a32a4635d0c3eaee28d6307cbefc779daefc4e5526eb63cdda7a45c693a8"
+  },
+  "integrity_sha256": "4b6ec7311b5439935b036a3c4a0a655924f7f6b3411da0630652a8e6f46b8ca4"
+}

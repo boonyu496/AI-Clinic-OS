@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-033501",
+  "work_item_id": "ACI-0335",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-09T01:47:28.655090+00:00",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0335-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "e080c79179d8ed7e7eb73c0da5983d1611d30f025704624a81cc81fcd4068e96"
+  },
+  "accepted_candidate": {
+    "commit_sha": "b57ce92817dbb17decce2525b1ac02ee428d2fe2",
+    "parent_sha": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+    "review_base_sha": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+    "tree_sha": "94a4d9cd9045278eed1afd1a5fdb37f3e31dfc1a",
+    "validation_report": "VR-033501"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0335-VR-033501.json",
+      "integrity_sha256": "dd0fae6423dd39acccb4e204a6b14140b14d89c9928cfec72592591494dfddc5"
+    }
+  ],
+  "acceptance_scope": "W02/W24真实本地source外部原件包准备与只读回读OWNER_ACCEPTED；不是生产root装配、真实部署/backup签字、构建或上线。",
+  "remaining_gates": [
+    "独立自包含源码材料恢复，不当生产DB/现场backup验收",
+    "真实host/签名/manifest/配置知识规则/批次/恢复操作/供应链/CI/runtime及业务资料前置",
+    "B1七项/W04-W12真实原件许可/纳入、完整PARTIAL和GO_LIVE_WITHHELD"
+  ],
+  "evidence_notes": [
+    "VR-033501真实4原件/原e5树/外部回读与未签上下文拒绝，合同测试全绿；软件和本地物理文件证据不提升生产。",
+    "下一独立恢复只代码与接受材料，不自动签发生产BACKUP_RESTORE。"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B0",
+    "status": "RELEASE_PENDING",
+    "reason": "Accepted local source custody prepared; independent offline material restore and actual production/batch/source/signature/recovery/runtime gates remain open"
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "6bda12c27b024b56e8dd7c643828d8a0c0328410a946d354f818539767f5e542"
+}

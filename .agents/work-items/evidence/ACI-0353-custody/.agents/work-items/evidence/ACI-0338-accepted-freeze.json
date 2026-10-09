@@ -1,0 +1,22 @@
+{
+  "work_item_id": "ACI-0338",
+  "acceptance_id": "AP-033801",
+  "candidate_sha": "224957d0d9c537396a280a3ffdf0b03415977110",
+  "parent_sha": "adbd41a954b725d30967f6209be9b68329d8dd9b",
+  "review_base_sha": "adbd41a954b725d30967f6209be9b68329d8dd9b",
+  "tree_sha": "6a6c0322327cce9d513ecf424570462234985e35",
+  "tag": "freeze/aci-0338-remote-ci-safe-diagnosis-20261009",
+  "owner_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0338-owner-final-acceptance.json",
+    "integrity_sha256": "048893d596523756689745993fb4bda2e9d43248a9ccd4d39cf00ef35a6c8006"
+  },
+  "candidate_pin_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0338-candidate.json",
+    "integrity_sha256": "c0fcd5362b90e8c357525efa32e4831ef8a3d2d6bd2777fa563add114794b9c6"
+  },
+  "release_status": "RELEASE_PENDING",
+  "release_owner": "verification-release",
+  "target_batch": "B0",
+  "deployed": false,
+  "integrity_sha256": "7e8fef5c16965937198c00b9c64ac19de8da2c4cb8026cd47f8ef49c9e63ea2b"
+}

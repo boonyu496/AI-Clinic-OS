@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-035201",
+  "work_item_id": "ACI-0352",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-09T23:34:40.311664+08:00",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0352-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "aa951c012c9637fddb94510f630defd28d43e2e32d67da00f68e6c487111d9a3"
+  },
+  "accepted_candidate": {
+    "commit_sha": "c4488b8f948f86b5f48bb6fbf591d65c705d612a",
+    "parent_sha": "0a3fee626415c57036ca4a49c5d5e19972a80f09",
+    "review_base_sha": "575025844a8d5bfca05adf14230c7dcd3bf7b1e8",
+    "tree_sha": "bb3e9a2aa3b55505b21bb1014f0a68829df4c220",
+    "validation_report": "VR-035201"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0352-VR-035201.json",
+      "integrity_sha256": "d881ed9e87991e767eaa1c3367bda77415473d7054c2c2075f17b63855f9c57e"
+    }
+  ],
+  "acceptance_scope": "OWNER_ACCEPTED exact0352/77路径：完整接受纳入盘点34接受41义务876业务163控制234原件/34审核工单，唯一已接受0351 dev配置授权，7实际拒绝。非新registry接受、激活或生产发布。",
+  "remaining_gates": [
+    "新完整registry自身独立复核及owner接受后受控激活",
+    "W11实体真实ASR/auth/runtime，完整W04/W12及许可未齐",
+    "适用配置知识规则/实际镜像工件签名/生产恢复/runtime与具体发布授权分别满足，GO_LIVE_WITHHELD"
+  ],
+  "evidence_notes": [
+    "独立122 Windows合同与7实际拒绝；原实施161 Linux合同单列，不冒称临床E2E。",
+    "本AP仅接受盘点，不接受或激活ACI0353。GitHub Pro可选非门禁。"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B0",
+    "status": "RELEASE_PENDING",
+    "reason": "Complete accepted source inclusion in successor registry; own review/acceptance and controlled activation, applicable exact release artifacts and authorization pending. GitHub Pro optional."
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "ec32d7f092b8f16537f5d182554523028646408e74c711a77b9e43b3adba40bc"
+}

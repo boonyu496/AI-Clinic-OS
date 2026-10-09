@@ -1,0 +1,102 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-033001",
+  "work_item_id": "ACI-0330",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INTEGRATION",
+  "commit_or_tree_ref": "c4a6ca637b289a5c5de1346a31783ff20f56bdb3",
+  "commands": [
+    "git worktree add --detach C:/Temp/clinic-aci0330-review-c4a6ca63 c4a6ca637b289a5c5de1346a31783ff20f56bdb3",
+    "git diff --stat 8211e07b..c4a6ca63 -- apps packages services .agents/scripts .agents/schemas",
+    "node .agents/work-items/evidence/ACI-0330-tests/activation-probe.mjs",
+    "node .agents/scripts/check-release-gate.mjs",
+    "node --test .agents/scripts/release-gate.test.mjs",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 8211e07bc0c353172f27692d50d85d8a153dd4c4"
+  ],
+  "results": [
+    {
+      "command": "fresh detached checkout & exact candidate verification (c4a6ca63, parent 56250f41, review base 8211e07b)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0330-VR-033001.md",
+        "integrity_sha256": "1136e66ad4ca79fe8bad11b7b0789fcd1fc68a166fdafdd08ebac45b69d19637"
+      }
+    },
+    {
+      "command": "zero business and control code changes verified across apps, packages, services, .agents/scripts, .agents/schemas",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0330-VR-033001.md",
+        "integrity_sha256": "1136e66ad4ca79fe8bad11b7b0789fcd1fc68a166fdafdd08ebac45b69d19637"
+      }
+    },
+    {
+      "command": "activation-probe.mjs verification (real AP-032901 binding, 20 required items, 873 behavior paths, 155 control files zero drift, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0330-VR-033001.md",
+        "integrity_sha256": "1136e66ad4ca79fe8bad11b7b0789fcd1fc68a166fdafdd08ebac45b69d19637"
+      }
+    },
+    {
+      "command": "check-release-gate.mjs execution (RELEASE_GATE=PASS accepted_items=20 evidence=LOCAL_SOURCE_ONLY no_deploy=true confirmed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0330-VR-033001.md",
+        "integrity_sha256": "1136e66ad4ca79fe8bad11b7b0789fcd1fc68a166fdafdd08ebac45b69d19637"
+      }
+    },
+    {
+      "command": "Contract and regression test suites (release-gate 45, request-fulfillment 25 tests all PASS, 0 fail, 0 skip)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0330-VR-033001.md",
+        "integrity_sha256": "1136e66ad4ca79fe8bad11b7b0789fcd1fc68a166fdafdd08ebac45b69d19637"
+      }
+    },
+    {
+      "command": "Governance checks (check-governance, check-work-items, check-handoffs 199, check-sensitive-logs PASS, check-request-fulfillment 37 paths PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0330-VR-033001.md",
+        "integrity_sha256": "1136e66ad4ca79fe8bad11b7b0789fcd1fc68a166fdafdd08ebac45b69d19637"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate SHA c4a6ca637b289a5c5de1346a31783ff20f56bdb3 verified in clean isolated worktree",
+    "Review base 8211e07b ancestor relationship verified",
+    "37 files 100% matched with allowed_paths; zero business and control code changes",
+    "Selector activated with real owner acceptance AP-032901 referencing exact accepted candidate 8211e07b",
+    "Passes check-release-gate with 20 accepted items and 873 protected behavior paths with explicit no_deploy flag",
+    "All negative controls hold: missing activation rejected, forged AP raw reference rejected, control programs unchanged",
+    "70 gate tests pass with zero skips; 4 core work item and output JSON self-hashes valid"
+  ],
+  "unverified_items": [
+    "真实西药说明书原件与官方许可包尚未取得（licensePack 仍为 null）",
+    "官方 2022 现行诊断目录全量原件未取得",
+    "完整 W12 与 W04 保持 PARTIAL，依赖门禁 W06/W13/W16 绝不越过，GO_LIVE_WITHHELD 保持",
+    "严格不代项目所有者进行最终验收，等待 project_owner@ai-clinic-os 人工门禁审查"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0330-VR-033001.md",
+      "integrity_sha256": "1136e66ad4ca79fe8bad11b7b0789fcd1fc68a166fdafdd08ebac45b69d19637"
+    }
+  ],
+  "integrity_sha256": "ab6948687f00780af1d2d704f7e3beb47704c21fc610b027796c6dc2174f25dd"
+}

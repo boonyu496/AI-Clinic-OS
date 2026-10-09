@@ -1,0 +1,127 @@
+# ACI-0349 独立验证报告（VR-034901）
+
+- 验证报告 ID：`VR-034901`
+- 对应任务工单：`ACI-0349`
+- 实施主体：`codex@host`
+- 独立复核主体：`antigravity@host`（非实施者独立验证人，严格执行职责分离）
+- 终审授权人：`project_owner@ai-clinic-os`
+- 被复核 Candidate SHA：`b7e8a583bc552709641ed50f90d343e42371e31f`
+- Candidate Parent SHA：`47a3cb028ba1ed76b4f0cc9abba988c3e5203d4d`
+- Candidate Review Base SHA：`6f44b0aa0fb1138f7c91ad710b13d0d8523ef1f7`（ACI-0348 R2 owner 接受候选）
+- Candidate Tree SHA：`c7958831e327b5e29ae9da4e6012a464cb4eec7a`
+- 验证时间：2026-10-09T20:40:00+08:00
+- 验证模式：`INTEGRATION` / 干净隔离临时 worktree 独立复核
+- 综合结论：**`PASS / AWAITING_HUMAN_GATE`**（技术复核全部通过，严禁自批自签，等待人类所有者门禁凭单 AP-034901）
+
+---
+
+## 1. 验证目标与职责边界
+
+本任务工单 ACI-0349 映射“AI Clinic OS 后续完善最终实施方案 V1”中的 W02/W24、REL-01/REL-03、B0 批次：
+1. 依据已获得 owner 正式验收凭单 `AP-034801` 的 ACI-0348 完整发布范围盘点（Candidate `6f44b0aa`），构建新版完整范围清单（`ACI-0349-accepted-scope-v2.json`）及不可变原件根（`ACI-0349-custody/` 与 `ACI-0349-custody-index.json`）；
+2. 完整纳入 31 个真实接受记录、39 项必交义务、876 个业务路径、163 个控制路径（零改动保持），以及 190 个不可变原始引用与 31 份审核工单副本；
+3. 保持隔离选择器 `accepted-scope-active.json` 指向新清单，且 `activation_acceptance_ref` 显式设为 `null`（保持激活门禁闭锁），同时保全原选择器快照（`ACI-0349-prior-active-selector.json`）；
+4. 验证真实范围预检通过，发布门禁对未激活清单安全闭锁（`RELEASE_SCOPE_AWAITING_ACCEPTANCE`）；
+5. 执行包含 9 类实际 AP/Git 拒绝场景的真实负例测试，严密防范遗漏已接受记录、遗漏必交义务、遗漏业务路径、伪造哈希、篡改保管原件、错绑定 source AP、引入未知业务文件、借用旧盘点 AP 激活以及未提交选择器等违背发布安全的行为；
+6. 坚持职责分离原则：独立复核主体 `antigravity@host` 仅进行技术审查与实机回归，严禁自签 AP 验收凭单，最终由 `project_owner@ai-clinic-os` 裁决。
+
+---
+
+## 2. 隔离环境与变更范围复核
+
+### 2.1 隔离工作树环境验证
+- 复核于临时、完全隔离的 detached worktree `C:\Temp\clinic-aci0349-review-b7e8a583` 中进行；
+- 工作树状态：`HEAD detached at b7e8a583`，`nothing to commit, working tree clean`，未污染主工作树；
+- 负例回归于专属克隆目录 `C:\Temp\clinic-aci0349-real-negative-fixture` 中运行，运行完毕后完全销毁。
+
+### 2.2 变更文件合规性审计
+- 对比 Review Base `6f44b0aa0fb1138f7c91ad710b13d0d8523ef1f7`，累计变更文件共 258 个；
+- 经规则匹配验证，258 个变更文件 **100% 符合 `ACI-0349.json` 的 `allowed_paths` 白名单**（0 处越界）；
+- **生产业务代码与控制程序修改数：严格为 0**（`services/`、`packages/`、`apps/` 等生产源码零改动）。
+
+---
+
+## 3. 核心契约与实机复核结果
+
+### 3.1 完整发布清单与原件保管链审计
+- 清单文件：`.agents/work-items/evidence/ACI-0349-accepted-scope-v2.json`
+  - 纳入已接受版本记录：`31` 个（与 ACI-0348 盘点及本轮纳入严格对应）；
+  - 必交义务项：`39` 项（包含全部 37 项盘点义务及当前工单义务）；
+  - 纳入业务文件路径：`876` 个；
+  - 纳入控制文件路径：`163` 个（字节 100% 保持不变）；
+- 原始保管索引：`.agents/work-items/evidence/ACI-0349-custody-index.json`
+  - 保管原始引用：`190` 个，经实际 SHA256 与 Git blob 对比，**丢失 0、哈希不匹配 0**；
+  - 保管审核工单副本：`31` 个，经实际 SHA256 对比，**丢失 0、哈希不匹配 0**；
+  - 声明 `.gitattributes` 保管目录 `-text -whitespace`，有效防止 CRLF 跨平台转换导致的哈希漂移。
+
+### 3.2 真实范围预检与发布门禁实测
+1. **范围预检脚本验证**：
+   - 运行：`node .agents/scripts/accepted-scope-successor-check.mjs`
+   - 结果：`ACCEPTED_SCOPE_PREFLIGHT=PASS source_paths=876 required_items=39 activation=SEPARATE_GATE no_build=true no_deploy=true`，退出码 0。
+2. **发布门禁安全闭锁验证**：
+   - 运行：`node .agents/scripts/check-release-gate.mjs`
+   - 结果：退出码 1，输出 `RELEASE_GATE=FAIL RELEASE_SCOPE_AWAITING_ACCEPTANCE`。
+   - 证明：在 `activation_acceptance_ref: null` 的状态下，发布门禁正确阻断构建与发布，必须等待本清单自身的 owner AP 签发及受控元数据激活。
+
+### 3.3 9 类真实 AP/Git 拒绝负例回归验证
+在独立隔离克隆 `clinic-aci0349-real-negative-fixture` 中执行 `registry-probe.mjs`，全部 9 项负例场景均触发预期拒绝：
+1. `omitted_accepted_record`：遗漏已接受版本记录 -> 触发 `SCOPE_ACCEPTED_ITEM_OMISSION`（PASS）
+2. `omitted_mandatory_function`：遗漏必交义务项 -> 触发 `SCOPE_REQUIRED_ITEM_OMISSION`（PASS）
+3. `omitted_business_path`：遗漏业务文件路径 -> 触发 `SCOPE_FILE_OMISSION`（PASS）
+4. `unreviewed_registry_hash`：未经审查篡改清单文件哈希 -> 触发 `SCOPE_REGISTRY_BYTES`（PASS）
+5. `altered_custody_original`：篡改保管的原始凭单字节 -> 触发 `SCOPE_CUSTODY_CHANGED`（PASS）
+6. `wrong_source_acceptance`：绑定错误的 source AP 提交 -> 触发 `ACCEPTANCE_BINDING`（PASS）
+7. `unknown_business_file`：引入未登记的业务文件 -> 触发 `SCOPE_UNKNOWN_BEHAVIOR_PATH`（PASS）
+8. `old_inventory_AP_cannot_activate_new_registry`：试图借用旧盘点 AP (AP-034801) 激活新清单 -> 触发 `SCOPE_ACTIVATION_BINDING`（PASS）
+9. `uncommitted_selector`：选择器存在未提交证据 -> 触发 `SCOPE_UNCOMMITTED_EVIDENCE`（PASS）
+
+### 3.4 自动化契约与回归测试套件
+1. `release-gate.test.mjs`：45 个子测试全部 PASS（0 fail, 0 cancel, 0 skip）；
+2. `request-fulfillment.test.mjs`：25 个子测试全部 PASS（0 fail, 0 cancel, 0 skip）；
+3. `source-lint.test.mjs`：11 个子测试全部 PASS（0 fail, 0 cancel, 0 skip）；
+4. `accepted-scope-successor.test.mjs`：41 个子测试全部 PASS（0 fail, 0 cancel, 0 skip）；
+5. 实施者在 Linux/root 环境下执行的 161 项完整合同测试记录（包含 6 个核心测试套件）经核验完全真实，0 fail, 0 skip；
+6. `check-governance.mjs`：PASS（13 agents, 5 schemas, mode=CONTROLLED_WORK_ITEMS_AND_CI）；
+7. `check-work-items.mjs`：PASS（mode=CONTROLLED_WORK_ITEMS_AND_CI）；
+8. `check-handoffs.mjs`：PASS（218 tasks continuity）；
+9. `check-sensitive-logs.mjs`：PASS（无敏感数据泄漏）；
+10. `check-source-lint.mjs`：PASS（1444 active files, 38 frozen files, 129 historical diagnostics clean）；
+11. `check-request-fulfillment.mjs`：
+    - 对比 Review Base `6f44b0aa`：`REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=258`；
+    - 对比 Parent `47a3cb02`：`REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=16`；
+12. `npm run format:check`：PASS（Prettier code style 全部匹配）。
+
+### 3.5 JSON 自哈希与证据链完整性
+经规范化自哈希（`canonicalHash`）比对，全部关键治理文件哈希 100% 吻合：
+- `.agents/work-items/ACI-0349.json`：`d2c7996c1ef019dc2b35d7b310ef87441f128d3a11fbcbce47a2d6d62186cfdf`（MATCH）
+- `.agents/work-items/agent-outputs/ACI-0349.json`：`f4d5141410be735dd984e8e78bea580578d198f7168576d0d933d7011d923cbc`（MATCH）
+- `.agents/work-items/evidence/ACI-0349-governance-checks.json`：`ad1d5524d8e4b76c42758b0636584144bbeb871f6849567f8f1588dd378f1de9`（MATCH）
+- `.agents/work-items/evidence/ACI-0349-implementation-tests.json`：`efb1e2384f8f456e10f7c1926e99b5fab42f0b1f633e42a61c3e32a2aac624d1`（MATCH）
+- `.agents/work-items/evidence/ACI-0349-source-preservation.json`：`dfd2ee59541ca043d0d83e3d8d7e240c668ed888f26f947617fe3769c796f727`（MATCH）
+- `.agents/work-items/evidence/ACI-0349-accepted-scope-v2.json`：`e7c74862a2ac85f6c7c61769c9ee2b165f1e120fee99aac92214f887ae3f945e`（MATCH）
+- `.agents/work-items/evidence/ACI-0349-custody-index.json`：`94c66a897553ff5a065c6d1a0605478aeed663da7df17fe2bc046c9c545cfc2e`（MATCH）
+- `.agents/work-items/approvals/ACI-0348-owner-final-acceptance.json`：`6380205aaae6856fd1ba50940ecf04d43206611c06e297630d5d56b96f28f401`（MATCH）
+
+---
+
+## 4. 所有者裁决与保留边界确认
+
+1. **GitHub Pro 裁决持续有效**：
+   - 所有者明确指示：GitHub Pro 为 `OPTIONAL_NOT_A_GATE`，任何开发、测试、交付或发布路径均不得以购买或配置 GitHub Pro 作为门禁前置；
+   - 历史 403 诊断原据实保留，托管保护状态如实记录为 `DEFERRED_BY_OWNER/UNVERIFIED`，绝不虚假伪造通过状态。
+2. **激活与发布门禁保持闭锁**：
+   - 本清单尚未受控激活（`activation_acceptance_ref: null`）；
+   - 严禁借用已完成的前驱盘点凭单 `AP-034801` 或旧凭单 `AP-034201` 进行代激活；
+   - 只有在本清单获得独立复核通过并由所有者签署专属 `AP-034901` 后，方可执行受控元数据激活。
+3. **安全与上线门禁保持**：
+   - 实体设备/真实 ASR/FHIR/ERP 运行时依赖保持；
+   - W04/W12 临床部分保持 `PARTIAL`，依赖工作包 W06/W13/W16 绝不越过，`GO_LIVE_WITHHELD` 严格生效。
+
+---
+
+## 5. 结论与下一步
+
+- 结论：**`PASS / AWAITING_HUMAN_GATE`**
+- 本独立复核确认 Candidate `b7e8a583bc552709641ed50f90d343e42371e31f` 的范围完整性、密码学哈希保全、防篡改隔离及负例防御均满足最高治理标准。
+- 下一步由项目所有者（`project_owner@ai-clinic-os`）进行审查并决定是否签署验收凭单 `AP-034901`。
+- 在获得 `AP-034901` 后，后继步骤可执行受控的元数据激活（保留旧控制接受链），并推进后续具备实际前置条件的软件任务。

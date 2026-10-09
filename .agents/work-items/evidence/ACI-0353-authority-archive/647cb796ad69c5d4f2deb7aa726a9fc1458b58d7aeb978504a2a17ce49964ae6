@@ -1,0 +1,111 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-032601",
+  "work_item_id": "ACI-0326",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "STATIC_GOVERNANCE",
+  "commit_or_tree_ref": "6379e5078a6d58f53d90e4a5c0a8f9e4e52dc935",
+  "commands": [
+    "git worktree add --detach C:/Temp/clinic-aci0326-review-6379e507 6379e5078a6d58f53d90e4a5c0a8f9e4e52dc935",
+    "python .agents/work-items/evidence/ACI-0326-sources/audit_workbook.py --workbook C:/Temp/aci0326-sources/byfy-20221125-diagnosis.xlsx --preview C:/Temp/aci0324-full-draft-preview.json --output C:/Temp/aci0326-sources/review-audit-out.json",
+    "python tools/knowledge-ingestion/scripts/parse_diagnosis_catalog.py --input C:/Temp/aci0326-sources/byfy-20221125-diagnosis.xlsx --output C:/Temp/aci0326-sources/should-not-exist.json",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base caaef665c625913ce081ace9d555fb0dbb001704",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "node --test .agents/scripts/release-gate.test.mjs"
+  ],
+  "results": [
+    {
+      "command": "fresh detached checkout & exact candidate verification (6379e507, parent 74aab256, review base caaef665)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0326-VR-032601.md",
+        "integrity_sha256": "372652457d70c8283bcb4277d455044a9bb4a855360d46483a7db0dcc75e2045"
+      }
+    },
+    {
+      "command": "31 files vs review base matching allowed_paths with zero business code modifications",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0326-VR-032601.md",
+        "integrity_sha256": "372652457d70c8283bcb4277d455044a9bb4a855360d46483a7db0dcc75e2045"
+      }
+    },
+    {
+      "command": "audit_workbook.py verification (37289 rows identical to 2021 data, publication date does not equal dataset version)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0326-VR-032601.md",
+        "integrity_sha256": "372652457d70c8283bcb4277d455044a9bb4a855360d46483a7db0dcc75e2045"
+      }
+    },
+    {
+      "command": "parse_diagnosis_catalog.py rejection verification (exit code 1, DIAGNOSIS_SOURCE_HASH_MISMATCH, zero output)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0326-VR-032601.md",
+        "integrity_sha256": "372652457d70c8283bcb4277d455044a9bb4a855360d46483a7db0dcc75e2045"
+      }
+    },
+    {
+      "command": "Governance and work items verification (check-governance, check-work-items, check-handoffs 194, check-sensitive-logs PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0326-VR-032601.md",
+        "integrity_sha256": "372652457d70c8283bcb4277d455044a9bb4a855360d46483a7db0dcc75e2045"
+      }
+    },
+    {
+      "command": "Request fulfillment and release gate test suites (check-request-fulfillment PASS 31 changed paths, request-fulfillment tests 25, release-gate tests 45 PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0326-VR-032601.md",
+        "integrity_sha256": "372652457d70c8283bcb4277d455044a9bb4a855360d46483a7db0dcc75e2045"
+      }
+    },
+    {
+      "command": "Evidence artifacts byte-for-byte SHA256 integrity and self-hash validation (audit_workbook, comparison, fetch-results, manual-provenance, parser-rejection PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0326-VR-032601.md",
+        "integrity_sha256": "372652457d70c8283bcb4277d455044a9bb4a855360d46483a7db0dcc75e2045"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate SHA 6379e5078a6d58f53d90e4a5c0a8f9e4e52dc935 verified in clean isolated worktree",
+    "Immediate parent 74aab256 and review base caaef665 verified",
+    "31 files 100% matched with allowed_paths and candidate pin with zero business code change",
+    "37289 ordered main sheet rows verified identical to 2021 frozen dataset",
+    "Publication date distinction established: 2022-11-25 hospital release does not equal 2022 summary dataset",
+    "Parser security defense verified: unpinned file strictly rejected with code 1 and DIAGNOSIS_SOURCE_HASH_MISMATCH",
+    "Official 2022 original marked NOT_ACQUIRED; no simulated or forged catalog created",
+    "Full governance suite, schema checks, and contract test suites PASS"
+  ],
+  "unverified_items": [
+    "国家医管中心官方 2022 现行汇总版全量原件尚未取得",
+    "官方现行目录使用许可与基层诊所临床适用性纳入清单尚未完成",
+    "真实 Medplum FHIR Condition 服务端写回及生产运行时链路未执行",
+    "完整 W04 保持 PARTIAL，依赖门禁 W06 绝不越过，GO_LIVE_WITHHELD 保持",
+    "严格不代项目所有者进行最终验收，等待 project_owner@ai-clinic-os 人工门禁审查"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0326-VR-032601.md",
+      "integrity_sha256": "372652457d70c8283bcb4277d455044a9bb4a855360d46483a7db0dcc75e2045"
+    }
+  ],
+  "integrity_sha256": "0e2bee004ac2e4b1ce2a33f09879cc9c3c7e4dc20b8a2d99e4b812b2b4909eed"
+}

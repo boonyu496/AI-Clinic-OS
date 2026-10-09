@@ -223,3 +223,7 @@ AP035001接受exact0eec；[精确已接受源本地构建与离线恢复](./gove
 ## ACI-0351签收与ACI-0352测试配置后继纳入
 
 AP035101接受exact575；[完整接受纳入盘点](./governance/ACI-0352-TEST-SUCCESSOR-INCLUSION.md)（DRAFT / LOCAL_INVENTORY_TESTED / 待独立复核）绑定34接受/41义务/876业务/163控制/234原件，旧selector/registry不改。GitHub Pro OPTIONAL_NOT_A_GATE，临床安全与具体发布授权保持。
+
+## ACI-0352签收与ACI-0353完整范围及恢复准备
+
+AP035201接受exact c448；[完整注册表、就绪核对与离线证据恢复准备](./governance/ACI-0353-COMPLETE-SCOPE-AND-RESTORE-PREPARATION.md)（DRAFT / AWAITING_VALIDATION），35接受43必交876业务163控制、原件保管/真实拒绝/30任务8批次/本地离线恢复一起完成；新registry activation=null，需自身独立接受，不是生产授权。

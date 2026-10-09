@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-033701",
+  "work_item_id": "ACI-0337",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-09T03:01:04.205597+00:00",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0337-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "91e4b841921561f4d30c4899669c8bc2bc8421f104abcebfc0787ff166e5be3a"
+  },
+  "accepted_candidate": {
+    "commit_sha": "adbd41a954b725d30967f6209be9b68329d8dd9b",
+    "parent_sha": "8569e68d362ca698cf566b129168de6780f5c106",
+    "review_base_sha": "8569e68d362ca698cf566b129168de6780f5c106",
+    "tree_sha": "fd4852e544939edfd8866be35d85f5dc55bdab8a",
+    "validation_report": "VR-033701"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0337-VR-033701.json",
+      "integrity_sha256": "eedec8261939a5c8f60a9c187c0ce81f195cc2cc2d414767edd431078be6bbd5"
+    }
+  ],
+  "acceptance_scope": "W02/W24实际remote main/tree/CI/保护只读对账OWNER_ACCEPTED，接受差异/失败/无法访问证据等级，不是remote CI绿灯或生产验收。",
+  "remaining_gates": [
+    "exact main CI失败子项诊断、受控干净集成候选/remote变更实际归属及新source CI/保护生效",
+    "真实config/许可/临床/签名/生产DB恢复/批次/操作/runtime与B1七项，W04/W12 PARTIAL、GO_LIVE_WITHHELD"
+  ],
+  "evidence_notes": [
+    "实际main与accepted e5字节差异/缺immutable workflow/CI最终verify失败与403/422边界如实接受，不改写成已完成集成。",
+    "下一独立诊断不跑含build完整verify，不触发或修改remote、不输出原始敏感日志。"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B0",
+    "status": "RELEASE_PENDING",
+    "reason": "Actual remote readonly gaps accepted; CI failure diagnosis/protected integration and actual clinical/configuration/signature/production DB/runtime gates remain open"
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "fb5a01ca860a7f72d5fb329820329becc41a60394c51d5b77564a94d113425a2"
+}

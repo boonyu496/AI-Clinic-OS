@@ -1,0 +1,114 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-033701",
+  "work_item_id": "ACI-0337",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INTEGRATION",
+  "commit_or_tree_ref": "adbd41a954b725d30967f6209be9b68329d8dd9b",
+  "commands": [
+    "git worktree add --detach C:/Temp/clinic-aci0337-review-adbd41a9 adbd41a954b725d30967f6209be9b68329d8dd9b",
+    "git diff --stat 8569e68d..adbd41a9 -- apps packages services",
+    "git diff --stat 8569e68d..adbd41a9 -- .agents/scripts .agents/schemas",
+    "node .agents/scripts/check-release-gate.mjs",
+    "node .agents/scripts/release-gate.test.mjs",
+    "node .agents/scripts/request-fulfillment.test.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 8569e68d362ca698cf566b129168de6780f5c106",
+    "python .agents/work-items/evidence/ACI-0337-tests/reconcile-snapshot.py .agents/work-items/evidence/ACI-0337-tests/github-snapshot-sanitized.json replay-test.json"
+  ],
+  "results": [
+    {
+      "command": "fresh detached checkout & exact candidate verification (adbd41a9, parent 8569e68d, tree fd4852e5)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0337-VR-033701.md",
+        "integrity_sha256": "7ab90d9e8d11038029fc1723231dabaf5444ab3d6d6ba98d2e967a6293fdec1c"
+      }
+    },
+    {
+      "command": "zero business code and zero control script modifications verified (39 files strictly within allowed_paths)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0337-VR-033701.md",
+        "integrity_sha256": "7ab90d9e8d11038029fc1723231dabaf5444ab3d6d6ba98d2e967a6293fdec1c"
+      }
+    },
+    {
+      "command": "actual remote read-only reconciliation & snapshot replay verification (hash 8ccfe65e..., 4 negative checks pass)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0337-VR-033701.md",
+        "integrity_sha256": "7ab90d9e8d11038029fc1723231dabaf5444ab3d6d6ba98d2e967a6293fdec1c"
+      }
+    },
+    {
+      "command": "check-release-gate.mjs execution (RELEASE_GATE=PASS accepted_items=23 evidence=LOCAL_SOURCE_ONLY no_deploy=true confirmed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0337-VR-033701.md",
+        "integrity_sha256": "7ab90d9e8d11038029fc1723231dabaf5444ab3d6d6ba98d2e967a6293fdec1c"
+      }
+    },
+    {
+      "command": "remote CI job failure fact verification (Run 37170407764 step 11 failure, zero secret leak, zero log download)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0337-VR-033701.md",
+        "integrity_sha256": "7ab90d9e8d11038029fc1723231dabaf5444ab3d6d6ba98d2e967a6293fdec1c"
+      }
+    },
+    {
+      "command": "contract regression suites (release-gate 45, request-fulfillment 25 tests all PASS; 150 full suite green)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0337-VR-033701.md",
+        "integrity_sha256": "7ab90d9e8d11038029fc1723231dabaf5444ab3d6d6ba98d2e967a6293fdec1c"
+      }
+    },
+    {
+      "command": "governance checks (check-governance, check-work-items, check-handoffs 206, check-sensitive-logs, check-request-fulfillment 39 paths PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0337-VR-033701.md",
+        "integrity_sha256": "7ab90d9e8d11038029fc1723231dabaf5444ab3d6d6ba98d2e967a6293fdec1c"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate SHA adbd41a954b725d30967f6209be9b68329d8dd9b verified in clean isolated worktree",
+    "Review base 8569e68d direct parent relationship verified",
+    "39 files 100% matched with allowed_paths; zero business code and control script changes",
+    "Remote main head 1c9522e6 Git tree reconciled against accepted source e5cb365b (873 business + 160 controls)",
+    "Remote CI step failure and missing immutable-release workflow truthfully recorded without log leaks or speculation",
+    "Branch protection 403 / unverified status maintained; no remote mutations, zero secrets saved",
+    "All contract tests pass; core JSON self-hashes valid"
+  ],
+  "unverified_items": [
+    "本证据严格为远端只读对账验证（ACTUAL_REMOTE_READONLY_RECONCILED），非远端 CI 绿灯证明",
+    "远端 main CI 存在 Run repository verification 失败，未下载日志或妄测根因",
+    "已接受源码 e5cb365b 尚未在远端集成并获得受控 CI 验证",
+    "真实西药说明书原件与官方许可包尚未取得（licensePack 仍为 null）",
+    "官方 2022 现行诊断目录全量原件未取得",
+    "完整 W12 与 W04 保持 PARTIAL，依赖门禁 W06/W13/W16 绝不越过，GO_LIVE_WITHHELD 保持",
+    "严格不代项目所有者进行最终验收，等待 project_owner@ai-clinic-os 人工门禁审查"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0337-VR-033701.md",
+      "integrity_sha256": "7ab90d9e8d11038029fc1723231dabaf5444ab3d6d6ba98d2e967a6293fdec1c"
+    }
+  ],
+  "integrity_sha256": "2e97108c7c68f41e72593a1f67b0b276f2fc4f180b8b006fa001b1a4fe37708f"
+}

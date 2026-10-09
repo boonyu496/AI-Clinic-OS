@@ -1,5 +1,9 @@
 # AI Clinic OS Next Task Roadmap
 
+## 当前下一项（ACI-0353，2026-10-09）
+
+AP035201已接受exact c448完整盘点；[完整registry与恢复准备](ACI-0353-COMPLETE-SCOPE-AND-RESTORE-PREPARATION.md)35接受43必交876业务163控制、234来源边/214运行原件、全30任务8批次/离线恢复集中验证，隔离activation=null。其他AI fresh累计复核PASS后owner AP035301，后继可集中受控激活与具备真实前置的软件工作。不能借inventory AP提前激活；W11/W04/W12与临床生产边界保持，Pro可选非门禁。
+
 ## 当前下一项（ACI-0352，2026-10-09）
 
 AP035101接受exact575；[测试配置后继完整纳入盘点](ACI-0352-TEST-SUCCESSOR-INCLUSION.md)34接受/41义务/876业务163控制/234原件与唯一已接受dev配置变化核对，7拒绝及161既有合同通过，旧registry/selector保持。待本inventory独立复核/owner接受后以其AP生成后继完整registry，再自身接受/受控激活，不借旧AP。Pro可选不阻断；W11实体ASR/runtime和W04/W12 PARTIAL及适用临床/发布证据不抬级。

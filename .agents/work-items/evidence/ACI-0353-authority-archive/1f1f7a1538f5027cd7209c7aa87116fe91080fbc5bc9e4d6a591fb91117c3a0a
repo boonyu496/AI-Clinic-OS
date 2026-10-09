@@ -1,0 +1,20 @@
+{
+  "work_item_id": "ACI-0344",
+  "acceptance_id": "AP-034401",
+  "candidate_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+  "parent_sha": "e152baaa846cb5592a97105eef783137da0c2577",
+  "review_base_sha": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+  "tree_sha": "4a58c9388389fc00e6b02ae4020834ec7b23dba1",
+  "tag": "freeze/aci-0344-remote-ci-preflight-20261009",
+  "owner_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0344-owner-final-acceptance.json",
+    "integrity_sha256": "8ce6bb323baf30888174c75d38e0d009592d6742e0b514e658250f9126491f9c"
+  },
+  "candidate_pin_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0344-candidate.json",
+    "integrity_sha256": "41894bd05c7d48167d0fb27442bf419c8bd1b46a99c483f08cc635293a631e3d"
+  },
+  "release_status": "RELEASE_PENDING",
+  "deployed": false,
+  "integrity_sha256": "ac3269ab4eb7f807808ddcd32b7029a3d9abd63e64e90c258b48ee0760b1d57f"
+}

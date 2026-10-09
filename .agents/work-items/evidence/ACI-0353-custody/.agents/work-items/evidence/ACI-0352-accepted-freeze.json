@@ -1,0 +1,23 @@
+{
+  "work_item_id": "ACI-0352",
+  "acceptance_id": "AP-035201",
+  "candidate_sha": "c4488b8f948f86b5f48bb6fbf591d65c705d612a",
+  "parent_sha": "0a3fee626415c57036ca4a49c5d5e19972a80f09",
+  "review_base_sha": "575025844a8d5bfca05adf14230c7dcd3bf7b1e8",
+  "tree_sha": "bb3e9a2aa3b55505b21bb1014f0a68829df4c220",
+  "tag": "freeze/aci-0352-complete-test-successor-inventory-20261009",
+  "owner_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0352-owner-final-acceptance.json",
+    "integrity_sha256": "d07bb505c25bd27b684a3848e74c4f21bfbc2a34094eb688239ad2897e302690"
+  },
+  "candidate_pin_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0352-candidate.json",
+    "integrity_sha256": "e41355816151f1730c3795b52cb84dbb2d3de32aaed82f622f0626c172e74ac7"
+  },
+  "release_status": "RELEASE_PENDING",
+  "release_owner": "verification-release",
+  "target_batch": "B0",
+  "github_pro": "OPTIONAL_NOT_A_GATE",
+  "deployed": false,
+  "integrity_sha256": "eee1e88c3a8060d2013e466ef119a291ab9e5372640636bba746793764fb22bd"
+}

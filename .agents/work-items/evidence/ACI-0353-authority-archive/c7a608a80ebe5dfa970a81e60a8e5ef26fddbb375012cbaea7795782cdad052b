@@ -1,0 +1,123 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-031402",
+  "work_item_id": "ACI-0314",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "STATIC_GOVERNANCE",
+  "commit_or_tree_ref": "37b860b359e9b38fd2b36c30c641aff40ba9fbab",
+  "commands": [
+    "git worktree add --detach C:/Temp/clinic-aci0314-r2-review 37b860b359e9b38fd2b36c30c641aff40ba9fbab",
+    "git -C C:/Temp/clinic-aci0314-r2-review rev-parse HEAD",
+    "git -C C:/Temp/clinic-aci0314-r2-review log -1 --pretty=format:%P",
+    "git -C C:/Temp/clinic-aci0314-r2-review diff --check HEAD~1..HEAD",
+    "corepack pnpm install --offline --frozen-lockfile",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs",
+    "corepack pnpm exec eslint .agents/scripts/request-fulfillment.mjs .agents/scripts/request-fulfillment.test.mjs .agents/scripts/check-request-fulfillment.mjs",
+    "npx prettier --check .agents/scripts/request-fulfillment* docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "python Draft202012 schema validator on 4 core files"
+  ],
+  "results": [
+    {
+      "command": "fresh detached checkout & exact candidate verification (37b860b & parent 35428b9)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0314-VR-031402.md",
+        "integrity_sha256": "074f4576421437bcc77be34a2de9f3654ac4cdcf056bb31be3dacdb022952228"
+      }
+    },
+    {
+      "command": "33 files diff & blob sha1 / raw sha256 100% matched",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0314-VR-031402.md",
+        "integrity_sha256": "074f4576421437bcc77be34a2de9f3654ac4cdcf056bb31be3dacdb022952228"
+      }
+    },
+    {
+      "command": "node --test .agents/scripts/request-fulfillment.test.mjs (25 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0314-VR-031402.md",
+        "integrity_sha256": "074f4576421437bcc77be34a2de9f3654ac4cdcf056bb31be3dacdb022952228"
+      }
+    },
+    {
+      "command": "check-request-fulfillment with --base 35428b94278d3ad40f4ddd38a4dfc4691f713ee5 (33 changed paths PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0314-VR-031402.md",
+        "integrity_sha256": "074f4576421437bcc77be34a2de9f3654ac4cdcf056bb31be3dacdb022952228"
+      }
+    },
+    {
+      "command": "Python jsonschema Draft202012 validator (4/4 PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0314-VR-031402.md",
+        "integrity_sha256": "074f4576421437bcc77be34a2de9f3654ac4cdcf056bb31be3dacdb022952228"
+      }
+    },
+    {
+      "command": "canonicalHash and raw reference checks (3/3 self-hash, 53 raw refs PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0314-VR-031402.md",
+        "integrity_sha256": "074f4576421437bcc77be34a2de9f3654ac4cdcf056bb31be3dacdb022952228"
+      }
+    },
+    {
+      "command": "Governance four-checks (work-items, governance, handoffs=184, sensitive-logs PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0314-VR-031402.md",
+        "integrity_sha256": "074f4576421437bcc77be34a2de9f3654ac4cdcf056bb31be3dacdb022952228"
+      }
+    },
+    {
+      "command": "ESLint and Prettier code style checks PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0314-VR-031402.md",
+        "integrity_sha256": "074f4576421437bcc77be34a2de9f3654ac4cdcf056bb31be3dacdb022952228"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate SHA 37b860b359e9b38fd2b36c30c641aff40ba9fbab and Parent 35428b94278d3ad40f4ddd38a4dfc4691f713ee5 verified in fresh detached worktree",
+    "33 files blob sha1 and raw sha256 100% verified",
+    "W00 request-fulfillment test suite 25/25 PASS",
+    "Real git base diff covering 33 changed paths PASS",
+    "30 execution cards, 48 required original scopes, 55 findings, 8 batches mapping PASS",
+    "DAG topological sort acyclic PASS",
+    "Draft202012 schema validator on 4 core files PASS",
+    "Self-hash and 53 raw byte references verified PASS",
+    "Governance four-checks PASS",
+    "VR-031401 preserved without modification"
+  ],
+  "unverified_items": [
+    "未 push 至 GitHub 远程仓库，远端 GitHub Actions 工作流运行回执与分支保护尚未验证",
+    "W01（已签收切片汇聚）与 W02（不可变发布门禁）尚未实施，不得宣称生产就绪或结案医护业务需求",
+    "不代项目所有者进行最终验收（等待 project_owner@ai-clinic-os 审查签收）"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0314-VR-031402.md",
+      "integrity_sha256": "074f4576421437bcc77be34a2de9f3654ac4cdcf056bb31be3dacdb022952228"
+    }
+  ],
+  "integrity_sha256": "362140a17689afa5185f2838dc21b7c335d80f7c07d8c83b4cc63b43291acdd1"
+}

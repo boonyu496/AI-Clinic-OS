@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-034301",
+  "work_item_id": "ACI-0343",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-09T15:24:08.835711+08:00",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0343-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "987001c3c296b225a3c09b3cac54bdf3e84fca343622992c5a5b52550f961f30"
+  },
+  "accepted_candidate": {
+    "commit_sha": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+    "parent_sha": "667a27eef3a045044899a69dcfa990d32c7b7133",
+    "review_base_sha": "e59dceb54f027e17bba0aaa0a28dd67bc0d2372b",
+    "tree_sha": "34890a7ad35c03c62ba244ea11156834a5477d62",
+    "validation_report": "VR-034301"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0343-VR-034301.json",
+      "integrity_sha256": "16415e277ff0ec6354eeffbf1791be644f9355f0fff0a9d1d055e1a4526dfc19"
+    }
+  ],
+  "acceptance_scope": "W02/W24 scope激活及干净集成源码整包OWNER_ACCEPTED：32义务/875业务/163控制，真实自身AP激活、12拒绝、全本地验证和源码证据恢复；77真实边界未执行，不是生产DB备份或生产发布接受。",
+  "remaining_gates": [
+    "本证据严格为受控 Scope 激活与离线源码整包验证（SCOPE_ACTIVATED_SOURCE_BUNDLE_VERIFIED），非生产发布批准",
+    "非生产数据库备份证明（production_db_backup === false）",
+    "真实西药说明书原件与官方许可包尚未取得（licensePack 仍为 null）",
+    "官方 2022 现行诊断目录全量原件未取得",
+    "完整 W12 与 W04 保持 PARTIAL，依赖门禁 W06/W13/W16 绝不越过，GO_LIVE_WITHHELD 保持"
+  ],
+  "evidence_notes": [
+    "独立VR034301明确实跑81合同；实施全本地verify2328PASS77skip/Linux161/12拒绝分列，不编造独立执行。",
+    "下一344实际main基线CI覆盖与集成准备；本AP接受原c620，不批准新344source，也不授权远端写入。"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B0",
+    "status": "RELEASE_PENDING",
+    "reason": "Governed metadata activation and integrated source preparation; actual remoteCI/protection/clinical/configuration/signature/recovery/runtime gates open."
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "5454af7a4aa79a8785e0d2c5e848be59ce8f4f6940c4e2eedf700c3cb501ea19"
+}

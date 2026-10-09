@@ -1,0 +1,20 @@
+{
+  "work_item_id": "ACI-0345",
+  "acceptance_id": "AP-034501",
+  "candidate_sha": "9b462113539a70c4ab377ba7de0f068ffc374b0d",
+  "parent_sha": "b3e42d54215e8a5b314b4d4a5470d6c33369743f",
+  "review_base_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+  "tree_sha": "cf9bad063a30fcd89768bf4f212a453b8b246730",
+  "tag": "freeze/aci-0345-controlled-remote-pr-ci-20261009",
+  "owner_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0345-owner-final-acceptance.json",
+    "integrity_sha256": "dc6e7e9486c1e05c9b0a93e7efb62537ed35afa899c6cfa947ccd4f543e67649"
+  },
+  "candidate_pin_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0345-candidate.json",
+    "integrity_sha256": "25f05088f11496e3aa8aff3d41f98e49d41c0f2d6a257cae6fdc5083501d0d92"
+  },
+  "release_status": "RELEASE_PENDING",
+  "deployed": false,
+  "integrity_sha256": "bdb3d142985c5863e4c506503e9e8a8a1110b6afb958b53809953b323dba24a9"
+}

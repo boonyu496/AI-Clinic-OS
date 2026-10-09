@@ -1,0 +1,121 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-034001",
+  "work_item_id": "ACI-0340",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INTEGRATION",
+  "commit_or_tree_ref": "c37fdf8a78093b121a34709ef151243783037fa7",
+  "commands": [
+    "git worktree add --detach C:/Temp/clinic-aci0340-review-c37fdf8a c37fdf8a78093b121a34709ef151243783037fa7",
+    "node .agents/scripts/check-release-gate.mjs",
+    "node .agents/scripts/release-gate.test.mjs",
+    "node .agents/scripts/request-fulfillment.test.mjs",
+    "node .agents/scripts/source-lint.test.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base d64da298a7d430b266d2baa716e99b7ca610639b"
+  ],
+  "results": [
+    {
+      "command": "fresh detached checkout & exact candidate verification (c37fdf8a, parent a097f0c3, base d64da298, tree 1c173006)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0340-VR-034001.md",
+        "integrity_sha256": "87c88ddd166d1737b7a8620a6760329aceb234478ea6091d6a8335bff1cc5782"
+      }
+    },
+    {
+      "command": "all 86 changed files strictly within allowed_paths (zero unauthorized production implementation changes)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0340-VR-034001.md",
+        "integrity_sha256": "87c88ddd166d1737b7a8620a6760329aceb234478ea6091d6a8335bff1cc5782"
+      }
+    },
+    {
+      "command": "remaining 20 files formatted & whole repo format warnings reduced to zero (Prettier 3.9.6, AST/semantics verified)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0340-VR-034001.md",
+        "integrity_sha256": "87c88ddd166d1737b7a8620a6760329aceb234478ea6091d6a8335bff1cc5782"
+      }
+    },
+    {
+      "command": "source-lint mechanism verified (129 errors in 38 historical files pinned to blobs and fingerprints, zero active source errors tolerated, 11 contract tests pass)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0340-VR-034001.md",
+        "integrity_sha256": "87c88ddd166d1737b7a8620a6760329aceb234478ea6091d6a8335bff1cc5782"
+      }
+    },
+    {
+      "command": "test fixture and instruction loader alignment (STAGED/DRAFT batch import, provenance enforcement, all 246 expect assertions preserved, 12 negative rejection tests added, 57 targeted tests pass)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0340-VR-034001.md",
+        "integrity_sha256": "87c88ddd166d1737b7a8620a6760329aceb234478ea6091d6a8335bff1cc5782"
+      }
+    },
+    {
+      "command": "release-gate truthful check verification (exit 1 RELEASE_GATE=FAIL SCOPE_UNKNOWN_BEHAVIOR_PATH truthfully recorded, zero bypass)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0340-VR-034001.md",
+        "integrity_sha256": "87c88ddd166d1737b7a8620a6760329aceb234478ea6091d6a8335bff1cc5782"
+      }
+    },
+    {
+      "command": "contract regression suites (release-gate 45, request-fulfillment 25, source-lint 11 tests all PASS; 161 full suite green)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0340-VR-034001.md",
+        "integrity_sha256": "87c88ddd166d1737b7a8620a6760329aceb234478ea6091d6a8335bff1cc5782"
+      }
+    },
+    {
+      "command": "governance checks (check-governance, check-work-items, check-handoffs 209, check-sensitive-logs, check-request-fulfillment 86 paths PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0340-VR-034001.md",
+        "integrity_sha256": "87c88ddd166d1737b7a8620a6760329aceb234478ea6091d6a8335bff1cc5782"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate SHA c37fdf8a78093b121a34709ef151243783037fa7 verified in clean isolated worktree",
+    "Review base d64da298 and direct parent a097f0c3 relationships verified",
+    "86 files 100% matched with allowed_paths",
+    "20 remaining legacy files formatted by Prettier 3.9.6; whole repo format check zero warnings",
+    "source-lint control mechanism validated without mutating frozen evidence files",
+    "ADR-027 knowledge provenance guard enforced on instruction loader, preserving all existing expectations",
+    "2328 workspace tests pass; clean local build dist archived",
+    "Release gate accurately blocks with SCOPE_UNKNOWN_BEHAVIOR_PATH without tampering active scope",
+    "All contract tests pass; core JSON self-hashes valid"
+  ],
+  "unverified_items": [
+    "本证据严格为本地 CI 返修与待纳入范围凭证（LOCAL_CI_REPAIRED_UNACCEPTED_SCOPE），非远端 CI 绿灯证明",
+    "新后继尚未通过 scope 工单纳入已接受范围，门禁真实返回 SCOPE_UNKNOWN_BEHAVIOR_PATH",
+    "真实西药说明书原件与官方许可包尚未取得（licensePack 仍为 null）",
+    "官方 2022 现行诊断目录全量原件未取得",
+    "完整 W12 与 W04 保持 PARTIAL，依赖门禁 W06/W13/W16 绝不越过，GO_LIVE_WITHHELD 保持",
+    "严格不代项目所有者进行最终验收，等待 project_owner@ai-clinic-os 人工门禁审查"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0340-VR-034001.md",
+      "integrity_sha256": "87c88ddd166d1737b7a8620a6760329aceb234478ea6091d6a8335bff1cc5782"
+    }
+  ],
+  "integrity_sha256": "a63454cffcec5fdafa251597309a54768ed43398edcdf57179bdcb7778c4fd95"
+}

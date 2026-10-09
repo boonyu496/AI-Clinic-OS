@@ -1,0 +1,128 @@
+# 独立技术复核验证报告（ACI-0345 / VR-034501）
+
+## 1. 报告基本信息
+
+- **工单编号**：ACI-0345
+- **工单标题**：W02/W24精确已接受源码受控远端推送与PR-CI回读
+- **报告标识**：VR-034501
+- **复核结论**：**PASS / AWAITING_HUMAN_GATE**
+- **复核时间**：2026-10-09T16:41:00+08:00
+- **实施者主体**：`codex@host`
+- **独立复核人**：`antigravity@host`（独立第三方复核主体，非实施者）
+- **项目审批人**：`project_owner@ai-clinic-os`（人类项目所有者）
+- **审查候选 Commit**：`9b462113539a70c4ab377ba7de0f068ffc374b0d`
+- **直接父提交（Parent）**：`b3e42d54215e8a5b314b4d4a5470d6c33369743f`
+- **复核基线（Review Base）**：`b1311178a5c39b30ecafd990f5552f25ad7060b7`
+- **候选 Commit Tree SHA**：`cf9bad063a30fcd89768bf4f212a453b8b246730`
+- **复核环境**：隔离 Git Worktree `C:\Temp\clinic-aci0345-review-9b462113`（clean detached HEAD，复验后彻底清理）
+
+---
+
+## 2. 变更范围与代码零改动核验
+
+1. **变更文件清单核对**：
+   - 经 `git diff --name-only b1311178..9b462113` 逐项比对，累积变更包含 43 个文件，**100% 严格落在工单 `allowed_paths` 及治理白名单内**；
+   - 核心变更：ACI-0344 最终所有者验收凭据归档、受控推送与 PR 凭证记录（`ACI-0345-push-result.json`、`ACI-0345-pr-result.json`）、GitHub Actions 真实 CI 执行快照回读归档、治理路线图与履约总账台账更新；
+2. **生产业务与控制程序零修改核验**：
+   - 生产实现代码：`apps/`, `packages/`, `services/` 差异严格为 **0 行**；
+   - 控制与门禁程序：`.agents/scripts/`, `.agents/schemas/` 差异严格为 **0 行**；
+   - `git diff --check b1311178..9b462113` 无任何空白行或合并冲突错误；
+   - 无新增运行时生产依赖，无数据库 Schema 或迁移变更。
+
+---
+
+## 3. 受控远端推送与 CI 回读穿透审计实测
+
+1. **精确已接受源码受控推送核验**：
+   - 经 [.agents/work-items/evidence/ACI-0345-push-result.json](file:///d:/chengxu/Clinic%20Management%20System/.agents/work-items/evidence/ACI-0345-push-result.json) 证实，实际推送到分支 `codex/aci0344-remote-ci-integration-preflight` 的 Commit 严格为已接受基线 `b1311178a5c39b30ecafd990f5552f25ad7060b7`；
+   - 27 个冻结 tag 引用精确原子推送，peeled commit 散列 100% 吻合；
+   - `origin/main` 保持在 `1c9522e60d0894de447ddf71324cc75f0e9a301c`，未向 main 执行直推；
+2. **Draft PR #3 创建状态核验**：
+   - 经 [.agents/work-items/evidence/ACI-0345-pr-result.json](file:///d:/chengxu/Clinic%20Management%20System/.agents/work-items/evidence/ACI-0345-pr-result.json) 证实，PR #3（[https://github.com/boonyu496/AI-Clinic-OS/pull/3](https://github.com/boonyu496/AI-Clinic-OS/pull/3)）处于 `draft: true` 状态；
+   - `head`: `codex/aci0344-remote-ci-integration-preflight` (`b1311178`)；
+   - `base`: `main` (`1c9522e6`)；
+   - `maintainer_can_modify`: `false`，未执行任何自动合并或合并尝试；
+3. **远端 GitHub Actions 真实 CI 执行结果核验**：
+   - 经 [.agents/work-items/evidence/ACI-0345-tests/final-ci-snapshot.json](file:///d:/chengxu/Clinic%20Management%20System/.agents/work-items/evidence/ACI-0345-tests/final-ci-snapshot.json) 回读快照证实：
+     - Check Suite `Agent Governance` (37903005931)：`conclusion: "success"`；
+     - Check Suite `Immutable Release` (37903006047)：`conclusion: "success"`；
+   - 分支保护规则 API 返回 403 Forbidden（非管理员权限），严格保持为 `UNVERIFIED`，未发生权限越界；
+4. **本地发布门禁持续保持 PASS**：
+   - 在隔离工作树运行发布门禁脚本：
+     ```bash
+     node .agents/scripts/check-release-gate.mjs
+     ```
+   - **实测输出**：
+     ```text
+     RELEASE_GATE=PASS accepted_items=32 evidence=LOCAL_SOURCE_ONLY no_deploy=true
+     ```
+   - 门禁脚本真实放行 32 项已接受必交义务，证据等级为 `LOCAL_SOURCE_ONLY`，`no_deploy=true`。
+
+---
+
+## 四、 全量测试套件与治理契约实测
+
+| 测试/检查套件 | 命令 / 范围 | 预期结果 | 实测输出 | 结论 |
+| :--- | :--- | :--- | :--- | :--- |
+| **发布门禁检验** | `node .agents/scripts/check-release-gate.mjs` | RELEASE_GATE=PASS | `RELEASE_GATE=PASS (items=32)` | **PASS** |
+| **Release Gate 测试** | `node .agents/scripts/release-gate.test.mjs` | 45 tests pass | **45 passed, 0 failed** | **PASS** |
+| **Request Fulfillment 测试** | `node .agents/scripts/request-fulfillment.test.mjs` | 25 tests pass | **25 passed, 0 failed** | **PASS** |
+| **Source Lint 合同测试** | `node .agents/scripts/source-lint.test.mjs` | 11 tests pass | **11 passed, 0 failed** | **PASS** |
+| **治理架构审查** | `node .agents/scripts/check-governance.mjs` | 13 agents, 5 schemas | `AGENT_GOVERNANCE_CONSTRUCTION=PASS` | **PASS** |
+| **工单流水线审查** | `node .agents/scripts/check-work-items.mjs` | 控制工单与 CI 模式 | `CONSTRUCTION_WORK_ITEMS=PASS` | **PASS** |
+| **交接链条连续性** | `node .agents/scripts/check-handoffs.mjs` | 连续交接记录 | `HANDOFF_CONTINUITY=PASS (tasks=214)` | **PASS** |
+| **敏感信息日志扫描** | `node .agents/scripts/check-sensitive-logs.mjs`| 零密钥与明文患者数据 | `SENSITIVE_LOG_SCAN=PASS` | **PASS** |
+| **履约基线比对 (Base b1311178)** | `node .agents/scripts/check-request-fulfillment.mjs --base b1311178` | 30 项需求, 43 文件 | `REQUEST_FULFILLMENT=PASS` | **PASS** |
+| **履约基线比对 (Base c6204ff8)** | `node .agents/scripts/check-request-fulfillment.mjs --base c6204ff8` | 30 项需求, 77 文件 | `REQUEST_FULFILLMENT=PASS` | **PASS** |
+
+### 规范化自哈希（Canonical Hash）逐项验证结果
+
+- [ACI-0345.json](file:///d:/chengxu/Clinic%20Management%20System/.agents/work-items/ACI-0345.json)：`a6601dda73108e4fc2311d27262850777842aa095d4612f11f814cb00e6a5533` (**MATCH**)
+- [agent-outputs/ACI-0345.json](file:///d:/chengxu/Clinic%20Management%20System/.agents/work-items/agent-outputs/ACI-0345.json)：`27d16089b6e7cb3b499002d053b41994ad2f9125567de89d3cfd05b80820a53f` (**MATCH**)
+- [task-requests/ACI-0345.json](file:///d:/chengxu/Clinic%20Management%20System/.agents/work-items/task-requests/ACI-0345.json)：`19b63e099d1db732c3927cb4a88d537051a10e09421d1faa5af8cc88fddebb95` (**MATCH**)
+- [approvals/ACI-0344-owner-final-acceptance.json](file:///d:/chengxu/Clinic%20Management%20System/.agents/work-items/approvals/ACI-0344-owner-final-acceptance.json)：`ab4a34495744d9568d9622a7da58c11c98edb8199300f835ca0aa0ffbd5d6184` (**MATCH**)
+- [evidence/ACI-0344-accepted-freeze.json](file:///d:/chengxu/Clinic%20Management%20System/.agents/work-items/evidence/ACI-0344-accepted-freeze.json)：`ac3269ab4eb7f807808ddcd32b7029a3d9abd63e64e90c258b48ee0760b1d57f` (**MATCH**)
+- [evidence/ACI-0344-candidate.json](file:///d:/chengxu/Clinic%20Management%20System/.agents/work-items/evidence/ACI-0344-candidate.json)：`54a88c8955966cd52f13c1841c83648f8aecbacce599f7bdf3d1dc4832fe005f` (**MATCH**)
+- [validation-reports/ACI-0344-VR-034401.json](file:///d:/chengxu/Clinic%20Management%20System/.agents/work-items/validation-reports/ACI-0344-VR-034401.json)：`552694b2e8854217a58aefe414911e275b609c86731102f8a69a7d9538d35f68` (**MATCH**)
+- [evidence/ACI-0345-publication-authorization.json](file:///d:/chengxu/Clinic%20Management%20System/.agents/work-items/evidence/ACI-0345-publication-authorization.json)：`6f3d6d9bd8a4d3adc731063bc876f52dab436c8c3efd4021457bd932a374cf3e` (**MATCH**)
+- [evidence/ACI-0345-publication-preflight.json](file:///d:/chengxu/Clinic%20Management%20System/.agents/work-items/evidence/ACI-0345-publication-preflight.json)：`3015218e3578693f88757e58f4ad719bbf9ffe6762737fd9c9a695b09dc3f012` (**MATCH**)
+- [evidence/ACI-0345-push-result.json](file:///d:/chengxu/Clinic%20Management%20System/.agents/work-items/evidence/ACI-0345-push-result.json)：`0cc9a9622042d5b44f8ef0d8c6e80151b30609046f142c653bac8c5817702f2b` (**MATCH**)
+- [validation-reports/ACI-0345-VR-034501.json](file:///d:/chengxu/Clinic%20Management%20System/.agents/work-items/validation-reports/ACI-0345-VR-034501.json)：`76c34091a13470ce2ea48da708cb837c768dafb0fa98246a48f3fb40aeecda38` (**MATCH**)
+
+---
+
+## 五、 安全边界与未决风险声明（NON-NEGOTIABLE）
+
+1. **证据等级界定为远端 CI 执行成功但 PR 未合并（`REMOTE_CI_CHECK_SUCCESS_PR_UNMERGED`）**：
+   - 远端 CI 真实放行（Agent Governance 与 Immutable Release 均为 success）；
+   - PR #3 保持为草稿未合并状态（`draft: true`）；
+   - **绝非生产发布批准**：`deployment_authorized === false`；
+2. **零 main 写入与零生产行为（ZERO MAIN MUTATION & ZERO PROD TOUCH）**：
+   - 未向 `origin/main` 直推代码，未合入 PR #3，未修改仓库分支保护规则；
+   - 零 secret 或凭据泄露；
+   - 未连接生产数据库，未调用外部商业 Provider，无真实患者数据；
+3. **关键业务与门禁未决状态保持**：
+   - B0 业务生产禁令保持，B1 七项未闭环项保持；
+   - W04（真实西医诊断目录原件）与 W12（真实西药说明书与官方许可包）保持 `PARTIAL`；
+   - `GO_LIVE_WITHHELD` 严格生效中；
+4. **角色职责严格分离**：
+   - 复核主体 `antigravity@host` 严格履行第三方复核职责，**绝不越权代人类所有者签署 AP-034501 最终验收凭据**。
+
+---
+
+## 六、 工件归档与交接状态
+
+1. **已生成独立技术复核报告工件**：
+   - Markdown 报告：[.agents/work-items/validation-reports/ACI-0345-VR-034501.md](file:///d:/chengxu/Clinic%20Management%20System/.agents/work-items/validation-reports/ACI-0345-VR-034501.md)
+   - JSON 结构体：[.agents/work-items/validation-reports/ACI-0345-VR-034501.json](file:///d:/chengxu/Clinic%20Management%20System/.agents/work-items/validation-reports/ACI-0345-VR-034501.json)
+2. **交接流水已同步**：
+   - [AI-HANDOFF.md](file:///d:/chengxu/Clinic%20Management%20System/AI-HANDOFF.md) 已追加 VR-034501 记录；
+   - [C:\Temp\ai-clinic-os-handoff.md](file:///C:/Temp/ai-clinic-os-handoff.md) 已覆盖最新快照；
+3. **在岗锁状态**：
+   - [AI-ONDUTY.md](file:///d:/chengxu/Clinic%20Management%20System/AI-ONDUTY.md) 状态已变更为 **`FREE`**。
+
+---
+
+## 七、 后续建议
+
+候选提交 `9b462113539a70c4ab377ba7de0f068ffc374b0d` 技术指标与治理契约**全部合格（PASS）**。建议项目所有者（`project_owner@ai-clinic-os`）进行人类门禁审查，并在确认后签署 `AP-034501` 最终验收凭单。签署后，由仓库管理员核验 main ruleset 与 required checks 要求，并由所有者决断是否授权合入 PR #3。

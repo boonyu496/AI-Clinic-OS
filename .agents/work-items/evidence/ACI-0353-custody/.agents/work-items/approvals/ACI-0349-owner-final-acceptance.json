@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-034901",
+  "work_item_id": "ACI-0349",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-09T20:49:56.903723+08:00",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0349-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "8066df04d794035ef73a8e80113be3d5f6b6be73de36dc73fc7f6675206cfad5"
+  },
+  "accepted_candidate": {
+    "commit_sha": "b7e8a583bc552709641ed50f90d343e42371e31f",
+    "parent_sha": "47a3cb028ba1ed76b4f0cc9abba988c3e5203d4d",
+    "review_base_sha": "6f44b0aa0fb1138f7c91ad710b13d0d8523ef1f7",
+    "tree_sha": "c7958831e327b5e29ae9da4e6012a464cb4eec7a",
+    "validation_report": "VR-034901"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0349-VR-034901.json",
+      "integrity_sha256": "861a92819ea7e5db57421f8613cc43bb833fb72c669af2fd8c76ed0f10f24183"
+    }
+  ],
+  "acceptance_scope": "完整清单OWNER_ACCEPTED：258路径、31真实接受/39必交/876业务/163控制保持、190原件/31原审核工单，真实预检/9拒绝与独立122合同。受控激活为后继0350，非后继接受或生产批准。",
+  "remaining_gates": [
+    "ACI0350受控激活自身独立复核/owner接受",
+    "W11实体/真实ASR/auth/runtime与W04/W12完整临床原件/许可未齐",
+    "适用配置知识规则/签名/生产恢复/真实工件/runtime及明确发布授权分别满足，GO_LIVE_WITHHELD"
+  ],
+  "evidence_notes": [
+    "VR034901独立实际122合同与9真实拒绝；原Linux161整套为实施证据，分列。",
+    "本AP仅精确接受0349；后继0350需要自己的独立VR/AP。",
+    "GitHub Pro可选不能阻断项目，历史403不冒充保护PASS。"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B0",
+    "status": "RELEASE_PENDING",
+    "reason": "Controlled scope activation successor requires independent review; applicable actual artifact release evidence and explicit authorization remain. GitHub Pro optional, never a gate."
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "60c1686299b9197f5d6827c3845839f76d050f5f133405faef4f6b9ee604f2ca"
+}

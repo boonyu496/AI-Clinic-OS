@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-032901",
+  "work_item_id": "ACI-0329",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-08T14:57:52.844785+00:00",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0329-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "ce7b7f14832240d633d6988e5b2b08084e61f4fbab9d016aa5dcbdc3382b3089"
+  },
+  "accepted_candidate": {
+    "commit_sha": "8211e07bc0c353172f27692d50d85d8a153dd4c4",
+    "parent_sha": "72ae39fb2484a57209e135ab447c09054642f46b",
+    "review_base_sha": "ea7740bca64742be901d39da165fc32702daec47",
+    "tree_sha": "93a26a262d08a0ff61cefac66e94c1d65a0230a9",
+    "validation_report": "VR-032901"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0329-VR-032901.json",
+      "integrity_sha256": "303468dc0a7d31e881441e105e33398af66b435ce5aef70e0f36a90fae34221c"
+    }
+  ],
+  "acceptance_scope": "W02/W24版本化接受清单及合法后继门禁软件OWNER_ACCEPTED；允许后续受控metadata绑定此AP激活，不包含构建、正式批次/部署或完整W04/W12。",
+  "remaining_gates": [
+    "受控metadata后继来源与激活验证及新候选独立复核",
+    "正式构建源接受、批次批准、配置/知识/规则、备份回退与真实运行验证",
+    "真实说明书原件/许可和官方2022目录、临床纳入；完整W04/W12 PARTIAL、W06/W13/W16依赖、GO_LIVE_WITHHELD"
+  ],
+  "evidence_notes": [
+    "独立VR-032901实测96 PASS/0skip、873路径/20必交项；原9分母和历史接受不改。",
+    "本次仅按直接所有者授权记录签收，实施者不自作独立验收。"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B0",
+    "status": "RELEASE_PENDING",
+    "reason": "受控activation后继与正式构建源、批次、实际来源/配置/恢复/运行门禁未齐"
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "7f2fd25183f5926759d3b5e667ee4fb5ae4e8945d4bb246e741b1888be2652c2"
+}

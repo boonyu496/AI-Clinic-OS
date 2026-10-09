@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-031401",
+  "work_item_id": "ACI-0314",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-08T09:15:00+08:00",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0314-owner-acceptance-and-W01-request.md",
+    "integrity_sha256": "206970fb225b28a6b8f6f502e5d96e6e0baa6e4b8d0bdab7a7a0e0836f1ded2d"
+  },
+  "accepted_candidate": {
+    "commit_sha": "37b860b359e9b38fd2b36c30c641aff40ba9fbab",
+    "parent_sha": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+    "tree_sha": "d7e3b964ff4fe60b47a13bd13be611567a70180f",
+    "validation_report": "VR-031402"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0314-VR-031402.json",
+      "integrity_sha256": "c7a608a80ebe5dfa970a81e60a8e5ef26fddbb375012cbaea7795782cdad052b"
+    }
+  ],
+  "acceptance_scope": "W00治理软件切片及本地精确候选技术签收，允许W01本地隔离汇聚；未实际执行远端CI/分支保护及生产门禁保持待交付。",
+  "remaining_gates": [
+    "Remote Actions and branch protection NOT_VERIFIED",
+    "W01/W02 and production rollout pending"
+  ],
+  "deployment_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "8cfca742d706582b2c1d24773c968e062c1355dadbb56902a2066db2354be2d2"
+}

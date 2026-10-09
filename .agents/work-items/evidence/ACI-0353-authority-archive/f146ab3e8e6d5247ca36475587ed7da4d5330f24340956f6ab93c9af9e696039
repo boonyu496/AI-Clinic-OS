@@ -1,0 +1,22 @@
+{
+  "work_item_id": "ACI-0335",
+  "acceptance_id": "AP-033501",
+  "candidate_sha": "b57ce92817dbb17decce2525b1ac02ee428d2fe2",
+  "parent_sha": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+  "review_base_sha": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+  "tree_sha": "94a4d9cd9045278eed1afd1a5fdb37f3e31dfc1a",
+  "tag": "freeze/aci-0335-real-source-custody-20261009",
+  "owner_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0335-owner-final-acceptance.json",
+    "integrity_sha256": "84fd8455e1a223fa34410acd1a3abe1a887b7a0f87dce9349e76ace3ccd61a30"
+  },
+  "candidate_pin_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0335-candidate.json",
+    "integrity_sha256": "ed06f5b72a1a5ca84299f17a3a54766f58035129fe679bbda4d2c9ce23d9cb38"
+  },
+  "release_status": "RELEASE_PENDING",
+  "release_owner": "verification-release",
+  "target_batch": "B0",
+  "deployed": false,
+  "integrity_sha256": "c6191b4f126ee49b61adde99dcbfb5ae4bd1a9d2804bc388391ea641c16d477c"
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-033301",
+  "work_item_id": "ACI-0333",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-09T00:25:30.752020+00:00",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0333-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "fcab1a6ba6917cead9d1fd88acf5cf6f6084d829cb0b21e3da0f62bd3d2222e7"
+  },
+  "accepted_candidate": {
+    "commit_sha": "d1fd6102b45f7ce0582124ec69c8ec20628cf9de",
+    "parent_sha": "cc489b4d01dbac20387a0841cee4593e0adb86f8",
+    "review_base_sha": "cc489b4d01dbac20387a0841cee4593e0adb86f8",
+    "tree_sha": "970d658089b68326180918aa71ef765d7298ce95",
+    "validation_report": "VR-033301"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0333-VR-033301.json",
+      "integrity_sha256": "4c8b9f39ff6e87215c6c08de6be037e27700e4be83ab00db2c406957f96b57ae"
+    }
+  ],
+  "acceptance_scope": "W02/W24 selector2控制后继版本与激活合同OWNER_ACCEPTED；允许下一受控metadata填写本AP，不包括新metadata自身接受/正式构建或生产发布。",
+  "remaining_gates": [
+    "新metadata独立复核/所有者接受，正式source接受与真实Linux/root/原件/签名/配置知识规则/恢复/批次/运行门禁",
+    "B1七项与真实W04/W12来源/许可/临床纳入；完整PARTIAL、GO_LIVE_WITHHELD"
+  ],
+  "evidence_notes": [
+    "VR-033301独立111合同+39 Linux专用，合计150；仍是软件/合同证据，不提升生产。",
+    "历史AP332独立96/实施39原等级保持；本333独立150是新的验证，不改写旧报告。"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B0",
+    "status": "RELEASE_PENDING",
+    "reason": "Local control version accepted; governed metadata successor and actual batch/source/configuration/recovery/runtime gates remain open"
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "7c52161553c3f233b526eed058bd6a3e4b576cf0809b419004effad991a65549"
+}

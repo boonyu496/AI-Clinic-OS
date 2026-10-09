@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-034101",
+  "work_item_id": "ACI-0341",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-09T14:06:35.332904+08:00",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0341-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "f0506aff080b117bfb0642ae5bb1516a7d319fc09a895adb983fe653ab4d760d"
+  },
+  "accepted_candidate": {
+    "commit_sha": "ef1dfe5b2a3a37c3db131ff37d74e2f7377890a1",
+    "parent_sha": "457a12309d3b8d1f2a0be3e9c771c40d0d771c74",
+    "review_base_sha": "c37fdf8a78093b121a34709ef151243783037fa7",
+    "tree_sha": "7fcd1f08ceb3bc998bf84ab8e7f7b85ebee11f5f",
+    "validation_report": "VR-034101"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0341-VR-034101.json",
+      "integrity_sha256": "53435fff95462be21500a7286510000afd1701391d98ac3206b7d5cbd1295269"
+    }
+  ],
+  "acceptance_scope": "W02/W24完整接受盘点OWNER_ACCEPTED：23真实接受/30必交/875业务/163控制、154原件与23原WorkItem及本地拒绝重放；不是scope激活、remote CI或生产验收。",
+  "remaining_gates": [
+    "本证据严格为本地清单盘点测试凭证（LOCAL_INVENTORY_TESTED），非 Scope 激活凭证",
+    "新后继尚未通过 scope 工单纳入已接受范围，门禁真实返回 SCOPE_UNKNOWN_BEHAVIOR_PATH",
+    "真实西药说明书原件与官方许可包尚未取得（licensePack 仍为 null）",
+    "官方 2022 现行诊断目录全量原件未取得",
+    "完整 W12 与 W04 保持 PARTIAL，依赖门禁 W06/W13/W16 绝不越过，GO_LIVE_WITHHELD 保持"
+  ],
+  "evidence_notes": [
+    "VR-034101独立实跑release45/request25/source-lint11共81合同；161整套Linux属于实施证据，分开保留。",
+    "签收本inventory不批准新0342registry；必须原合同验证、非实施者复核与自身所有者AP后才能metadata激活。"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B0",
+    "status": "RELEASE_PENDING",
+    "reason": "New complete registry independent acceptance/activation, actual new-source remote CI/protection and clinical/configuration/recovery/runtime production gates remain open"
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "45630d2cd1e1c90f6a80c5210b2f9a7979e247817af0f155d9ff727f4af99789"
+}

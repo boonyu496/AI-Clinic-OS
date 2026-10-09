@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0347",
+  "candidate_sha": "313c19b4a358838ad4567da3c26e7f874d397b49",
+  "direct_parent_sha": "e37752f62f6308d6d8b9cdadbbaa653728a489ec",
+  "review_base": "e37752f62f6308d6d8b9cdadbbaa653728a489ec",
+  "candidate_tree": "e2840789100fe7ce9e2e524369bd7e03de64db5b",
+  "branch": "codex/aci0347-w11-retention-postgres",
+  "workspace": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System",
+  "status": "AWAITING_VALIDATION",
+  "changed_paths_count": 24,
+  "existing_business_source_paths_changed": 1,
+  "new_business_test_paths": 1,
+  "control_paths_changed": 0,
+  "paths": [
+    {
+      "path": ".agents/work-items/ACI-0347.json",
+      "git_blob_id": "43b9f3c52e8a10ffa5f9698bb1e07850f0187378",
+      "git_blob_sha256": "0ad881bd60eac02449f415cc144ea498bd452458d5222bfa93bc0e385499386a",
+      "raw_sha256": "0ad881bd60eac02449f415cc144ea498bd452458d5222bfa93bc0e385499386a"
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0347.json",
+      "git_blob_id": "3007ae73c161f1f2047d0670f493012ddaf22431",
+      "git_blob_sha256": "5bf6dbf8bdee5a4f4265eeddb9f09fa21fda93e562a74bdd34dfe27dcb96ded5",
+      "raw_sha256": "5bf6dbf8bdee5a4f4265eeddb9f09fa21fda93e562a74bdd34dfe27dcb96ded5"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0347-cleanup.json",
+      "git_blob_id": "306b296c36dde5737c6287e077085e0017c98155",
+      "git_blob_sha256": "2b6cea7f8513128ec32c5553fe4b910c8f5544906896a89b84766e80bc417db7",
+      "raw_sha256": "2b6cea7f8513128ec32c5553fe4b910c8f5544906896a89b84766e80bc417db7"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0347-governance-checks.json",
+      "git_blob_id": "506e1aa57e4a497d98a178f2f5248e8e85f0b94c",
+      "git_blob_sha256": "93a0c0f89cdeb916bfd72da6e8271154f28284a69c69cfe2a7c22f31a28bb30f",
+      "raw_sha256": "93a0c0f89cdeb916bfd72da6e8271154f28284a69c69cfe2a7c22f31a28bb30f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0347-implementation-tests.json",
+      "git_blob_id": "83b170500290de338cb9dde33bab427826afe814",
+      "git_blob_sha256": "470b94fe1a73f1346dc3a053d769f4d23b5de464681df4dd2cbbd4385e10ebc7",
+      "raw_sha256": "470b94fe1a73f1346dc3a053d769f4d23b5de464681df4dd2cbbd4385e10ebc7"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0347-owner-development-decision.md",
+      "git_blob_id": "f34d83c8c35a54c48104b233a597256a6b57ed4c",
+      "git_blob_sha256": "1dd3fb1f12deb7f92f70ee9cd8c8ab7f3fb5bd69d8149066ef2c088f73c4debc",
+      "raw_sha256": "1dd3fb1f12deb7f92f70ee9cd8c8ab7f3fb5bd69d8149066ef2c088f73c4debc"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0347-pg-green.json",
+      "git_blob_id": "c3947311b421ff67527b7bfbc4b758d0948a7c21",
+      "git_blob_sha256": "d4a9d90bad678a2b981c92cb26d549cb36cca4eaab1a18c79b17603c0424f2ac",
+      "raw_sha256": "d4a9d90bad678a2b981c92cb26d549cb36cca4eaab1a18c79b17603c0424f2ac"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0347-pg-red-exact.json",
+      "git_blob_id": "e26a5bcd0a77483a1a531b77792af64f1c19f7eb",
+      "git_blob_sha256": "f1d44968df1e9a930d14b6b6c57627f9366c2cfd8c60b3632679b39f8dae25a9",
+      "raw_sha256": "f1d44968df1e9a930d14b6b6c57627f9366c2cfd8c60b3632679b39f8dae25a9"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0347-scribe-unit.json",
+      "git_blob_id": "a2547376ad12806ae394b9160af598897a7c00c7",
+      "git_blob_sha256": "4ea3f23c580ae05be02edfe2ee4a2578fa8efb1b03de3ac13ff5ab23119573a8",
+      "raw_sha256": "4ea3f23c580ae05be02edfe2ee4a2578fa8efb1b03de3ac13ff5ab23119573a8"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0347-source-preservation.json",
+      "git_blob_id": "c1cab1052d4ca414cf390ecd3e796ba4f414149e",
+      "git_blob_sha256": "c4c0d3708664208e228d5f59f31ef718bf78c3c8378f778cf288a06d23ab0374",
+      "raw_sha256": "c4c0d3708664208e228d5f59f31ef718bf78c3c8378f778cf288a06d23ab0374"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0347-typecheck.txt",
+      "git_blob_id": "65a3cea1e1d3dcdf347f390f0b2fff4019a52c64",
+      "git_blob_sha256": "5a3973f79ed9becd5f23c4feff467513814de7ea381d75a4d2e339aa8b8edca9",
+      "raw_sha256": "5a3973f79ed9becd5f23c4feff467513814de7ea381d75a4d2e339aa8b8edca9"
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0347.md",
+      "git_blob_id": "a5a4087e50ba03612adc54e0d23f0ef4e51c2957",
+      "git_blob_sha256": "759c4654f7eb4f41af13b770073cc818e9c096454c2e507aa7cd1b5de08f6954",
+      "raw_sha256": "759c4654f7eb4f41af13b770073cc818e9c096454c2e507aa7cd1b5de08f6954"
+    },
+    {
+      "path": ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+      "git_blob_id": "8df915fcab691dfb430d4fa12e54674329d668b2",
+      "git_blob_sha256": "f6a1ca46104b161d33556831d4b0723c2d9a435be9a5c907cf711000236aaca4",
+      "raw_sha256": "f6a1ca46104b161d33556831d4b0723c2d9a435be9a5c907cf711000236aaca4"
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0347.json",
+      "git_blob_id": "126c5e22d9fe664a0b84b0d6b861a87e27bf796b",
+      "git_blob_sha256": "b9402b90c6eac963a32712ab6e00598e5c98d2296d2e96a89349b70e6ceb44ea",
+      "raw_sha256": "b9402b90c6eac963a32712ab6e00598e5c98d2296d2e96a89349b70e6ceb44ea"
+    },
+    {
+      "path": ".gitattributes",
+      "git_blob_id": "6e3cace9b1679827ab38ef066814b56565f7f21a",
+      "git_blob_sha256": "770eaba8442e21cde6c4f4b6d50c650f4a6177474219f3d76c59491c2bbac754",
+      "raw_sha256": "770eaba8442e21cde6c4f4b6d50c650f4a6177474219f3d76c59491c2bbac754"
+    },
+    {
+      "path": "AI-HANDOFF.md",
+      "git_blob_id": "a3dba585fbd54597b061e675c0be78e4504c43d0",
+      "git_blob_sha256": "ae7b17ef62f72d605954929b431c245248bfb3efd6598b3d188b5fb6a3e840fc",
+      "raw_sha256": "ae7b17ef62f72d605954929b431c245248bfb3efd6598b3d188b5fb6a3e840fc"
+    },
+    {
+      "path": "AI-ONDUTY.md",
+      "git_blob_id": "bf555f4448b96eed8bf9316599259fd2540d4859",
+      "git_blob_sha256": "8e6b96beedada8488ef1e13b9ca48336f5ccc4ecc59693fe56082d45d92efbc2",
+      "raw_sha256": "8e6b96beedada8488ef1e13b9ca48336f5ccc4ecc59693fe56082d45d92efbc2"
+    },
+    {
+      "path": "docs/16-TEST-STRATEGY.md",
+      "git_blob_id": "0fbb948d2eb00bf3f24ddca3469de3d9e0302033",
+      "git_blob_sha256": "6409ba3ee3bb14b3e1d76b1d3dfc0bfc59777576441a69f9769ed908de2dc4e6",
+      "raw_sha256": "6409ba3ee3bb14b3e1d76b1d3dfc0bfc59777576441a69f9769ed908de2dc4e6"
+    },
+    {
+      "path": "docs/README.md",
+      "git_blob_id": "8a1a14ce905e134e59ae931dcc5ccd255ec650da",
+      "git_blob_sha256": "57a6f418008f97385691f7c2026a3188b481752e595d05d3349fe37885f9dbc0",
+      "raw_sha256": "57a6f418008f97385691f7c2026a3188b481752e595d05d3349fe37885f9dbc0"
+    },
+    {
+      "path": "docs/governance/ACI-0347-DEVELOPMENT-CONTINUATION-AND-SCRIBE-RETENTION.md",
+      "git_blob_id": "6aef1bf81e97da50d75748f5ca48559a412b0f7d",
+      "git_blob_sha256": "e62f5689b055ab2f91d7507d888d2ae76c6231341ba7173ad971529fbd438c48",
+      "raw_sha256": "e62f5689b055ab2f91d7507d888d2ae76c6231341ba7173ad971529fbd438c48"
+    },
+    {
+      "path": "docs/governance/NEXT-TASK-ROADMAP.md",
+      "git_blob_id": "322538b3a763bd16e8bbd473c291017d0cea2905",
+      "git_blob_sha256": "7b61bd9e366678c3ebf7fad8d78e23ff30747b5052f49698035ba3e2c9650319",
+      "raw_sha256": "7b61bd9e366678c3ebf7fad8d78e23ff30747b5052f49698035ba3e2c9650319"
+    },
+    {
+      "path": "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+      "git_blob_id": "4697af483f4143c7b37c6bd3e132486e1438b7c1",
+      "git_blob_sha256": "a17835f0e4275126e49b5ca2bc584869bf1ddfe822549656ebade6768e64add1",
+      "raw_sha256": "a17835f0e4275126e49b5ca2bc584869bf1ddfe822549656ebade6768e64add1"
+    },
+    {
+      "path": "services/integration/src/database/clinical-scribe-capture-repository.ts",
+      "git_blob_id": "c7bd88af7fdf82f70aa28783ca086dd4ce1ced98",
+      "git_blob_sha256": "a25b22eeb2b4dc592a94e3e27a70ae266526dd557d594b245ae0e7d46b0a7273",
+      "raw_sha256": "a25b22eeb2b4dc592a94e3e27a70ae266526dd557d594b245ae0e7d46b0a7273"
+    },
+    {
+      "path": "services/integration/src/database/clinical-scribe-retention.postgres.test.ts",
+      "git_blob_id": "e922f77ff78ceabc4d816334d0687f73ef6e4953",
+      "git_blob_sha256": "a8b71385b3eb581eaad3d7147a9307b658dfc616757d79c4848b8b6755be68ca",
+      "raw_sha256": "a8b71385b3eb581eaad3d7147a9307b658dfc616757d79c4848b8b6755be68ca"
+    }
+  ],
+  "not_owner_accepted": true,
+  "host_enforcement": "DEFERRED_BY_OWNER_UNVERIFIED",
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "c5a834c6d5dd273df6d317c62f32b027b036b6edb32d0b6363a3b01226e387a3"
+}

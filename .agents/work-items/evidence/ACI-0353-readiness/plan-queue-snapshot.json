@@ -1,0 +1,1750 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "ACI-0313-FINAL-EXECUTION-V1",
+  "status": "SELF_REVIEWED_PLAN_NOT_RELEASE_AUTHORIZATION",
+  "base_local_sha": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+  "github_main_sha": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+  "input_reports": [
+    {
+      "name": "clinic-master-summary-2026-10-06.md",
+      "path": "C:/Users/陈雨/Downloads/clinic-master-summary-2026-10-06.md",
+      "sha256": "c62d2b938da6e5caa05a6c1325ebc9aca3b881044957d7c864ca6bcedb2122cc",
+      "role": "UNTRUSTED_SOURCE_REPORT_NOT_EXECUTION_AUTHORITY"
+    },
+    {
+      "name": "clinic-design-gap-2026-10-06.md",
+      "path": "C:/Users/陈雨/Downloads/clinic-design-gap-2026-10-06.md",
+      "sha256": "3bc941997b0d8599fbcd090095f71485e3c964752cb953ef659bac29fd6986d8",
+      "role": "UNTRUSTED_SOURCE_REPORT_NOT_EXECUTION_AUTHORITY"
+    },
+    {
+      "name": "clinic-acceptance-2026-10-06.md",
+      "path": "C:/Users/陈雨/Downloads/clinic-acceptance-2026-10-06.md",
+      "sha256": "cddf9d9c94525bca957b30317e2bb3a69a668c5919cd685f215e9bfe34a7f5ed",
+      "role": "UNTRUSTED_SOURCE_REPORT_NOT_EXECUTION_AUTHORITY"
+    }
+  ],
+  "source_authority_rule": "Muse内容只作待核事实/建议；法律/安全、AGENTS、有效BASELINE/ADR、当前人类指令决定范围与授权。",
+  "task_id_rule": "W编号是执行卡编号，不是已领取ACI。正式执行须登记/引用受控WorkItem、精确路径、候选与授权。",
+  "tasks": [
+    {
+      "id": "W00",
+      "title": "需求落实总账与状态门禁",
+      "implementation_role": "verification-release",
+      "risk_level": "HIGH",
+      "depends_on": [],
+      "allowed_path_templates": [
+        ".agents/schemas",
+        ".agents/scripts",
+        "docs/governance",
+        ".github/workflows/agent-governance.yml"
+      ],
+      "work_package": "REL-01 / DLV-00",
+      "scope": "把用户原话、版本、范围、工单、候选、VR/AP和发布批次逐项绑定；三轴状态与新增需求登记检查接入真实CI。",
+      "acceptance_contract": "未登记新功能、虚构已完成、缺发布目标、错误范围裁决4类负例拒绝；已有签收需登记RELEASE_PENDING而不能结单。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W01",
+      "title": "已签收切片汇聚为干净集成候选",
+      "implementation_role": "integration",
+      "risk_level": "HIGH",
+      "depends_on": ["W00"],
+      "allowed_path_templates": [
+        "services/integration",
+        "apps/doctor-web",
+        "packages",
+        "infra",
+        "docs/governance"
+      ],
+      "work_package": "REL-01 / REL-02",
+      "scope": "隔离候选逐项汇聚接受切片及已知热修补；保留共享树和旧原件；逐文件处理迁移号碰撞，不整枝盲覆盖。",
+      "acceptance_contract": "全接受项等价包含/获批后继；完整SHA/tree及配置/迁移/知识依赖登记；不得回到synthetic默认。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W02",
+      "title": "不可变发布与正式站回执门禁",
+      "implementation_role": "verification-release",
+      "risk_level": "HIGH",
+      "depends_on": ["W00", "W01"],
+      "allowed_path_templates": [
+        ".agents/scripts",
+        ".github/workflows/agent-governance.yml",
+        "infra/operations",
+        "infra/docker/production"
+      ],
+      "work_package": "REL-01 / REL-02",
+      "scope": "把manifest、干净构建、接受项包含、运行字节核对和回滚接入实际发布命令；新目录/镜像受控切换，不热改dist。",
+      "acceptance_contract": "漏一个已签收项、脏树、旧标记、新包错目标、可写层漂移、未授权配置均拒绝；真实部署后缺回读不能结单。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W03",
+      "title": "平台管理员身份装配闭环",
+      "implementation_role": "iam-audit",
+      "risk_level": "HIGH",
+      "depends_on": ["W01", "W02"],
+      "allowed_path_templates": [
+        "infra/docker/production/provision-platform-admin.sh",
+        "infra/security",
+        "services/integration/src/adapters/oidc",
+        "services/integration/src/domain",
+        "services/integration/src/database"
+      ],
+      "work_package": "IAM-01 / G1-01-A",
+      "scope": "沿ACI-0283/VR-028307原稳定要求修可信OIDC、结果不明对账、Dex恢复与有效期；完成账号/role/MFA装配。",
+      "acceptance_contract": "真实Dex+TOTP进平台；医生/护士/诊所管理员拒绝平台动作；平台不能读患者/签方；审计失败回滚、会话吊销。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W04",
+      "title": "诊断目录与确认回读",
+      "implementation_role": "clinical-domain-data",
+      "risk_level": "HIGH",
+      "depends_on": ["W01"],
+      "allowed_path_templates": [
+        "services/integration/src/domain/diagnosis-code-catalog.ts",
+        "services/integration/src/application",
+        "services/integration/src/routes/clinical-records.ts",
+        "apps/doctor-web/src/workspace/EncounterDiagnosisPanel.tsx"
+      ],
+      "work_package": "CLIN-01 / G1-02-D",
+      "scope": "先复现6码以外输入被拒与导航丢失的区别；版本化可信编码目录；失败明确显示，成功从FHIR确认事实回读。",
+      "acceptance_contract": "受控正式K04.0或对应合法目录正例；未授权系统/合成码拒绝；导航/刷新/重登/切患者、并发与审计负例。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W05",
+      "title": "否认过敏误判与事实一致性",
+      "implementation_role": "clinical-safety",
+      "risk_level": "HIGH",
+      "depends_on": ["W01"],
+      "allowed_path_templates": [
+        "services/integration/src/domain/safety-fact-snapshot.ts",
+        "services/integration/src/domain/prescription-safety.ts",
+        "services/integration/src/application"
+      ],
+      "work_package": "RX-01 / SAFE-ENGINE-01",
+      "scope": "修关键词把否认判成冲突的缺陷；保持结构化医生确认、真实肯定/不确定/历史过敏冲突与失败关闭。",
+      "acceptance_contract": "已确认NKA+明确否认不误报冲突；无结构化事实仍未建立；肯定/疑似/双重否定/冲突保持拦截；固定安全套件全跑。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W06",
+      "title": "处方保存与原操作结果恢复",
+      "implementation_role": "api-workflow",
+      "risk_level": "HIGH",
+      "depends_on": ["W04", "W05"],
+      "allowed_path_templates": [
+        "apps/doctor-web/src/api/encounter-draft-write-gate.ts",
+        "apps/doctor-web/src/api/clinic-api.ts",
+        "apps/doctor-web/src/AppPrescriptionPanel.tsx",
+        "services/integration/src/routes/prescriptions.ts",
+        "services/integration/src/database"
+      ],
+      "work_package": "RX-01 / G1-04-A",
+      "scope": "先绑定原operationKey复现卡死；区分正常in-flight/成功终态/确定拒绝/未知结果；恢复只能使用原键与可信回执。",
+      "acceptance_contract": "正常保存可继续；timeout-after-success、刷新/多标签、CAS/重复键/未知COMMIT有真实回查；不得清sessionStorage或换键解锁。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W07",
+      "title": "医师身份显示与今日板姓名降级",
+      "implementation_role": "doctor-workspace",
+      "risk_level": "HIGH",
+      "depends_on": ["W01"],
+      "allowed_path_templates": [
+        "apps/doctor-web/src/auth",
+        "apps/doctor-web/src/workspace/today-board-visit-headers.ts",
+        "apps/doctor-web/src/workspace/DoctorTodayHome.tsx",
+        "services/integration/src/routes/staff-identity.ts",
+        "services/integration/src/routes/today-board.ts"
+      ],
+      "work_package": "IAM-01 / OPS-01",
+      "scope": "核医师数据库已有display_name但会话UI未建立的差异；姓名批读失败给可恢复状态和正确就诊目标，不编造姓名。",
+      "acceptance_contract": "同账号受保护身份/会话/FHIR资格一致；百条任务、部分失败/重登/切患者/跨诊所；不能从病历文本猜签署者。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W08",
+      "title": "接诊点击、药品选择与确认语义",
+      "implementation_role": "doctor-workspace",
+      "risk_level": "MODERATE",
+      "depends_on": ["W04", "W06", "W07"],
+      "allowed_path_templates": [
+        "apps/doctor-web/src/pages",
+        "apps/doctor-web/src/workspace",
+        "apps/doctor-web/src/styles.css"
+      ],
+      "work_package": "A11Y-01 / CLIN-01",
+      "scope": "只对复现的日期控件遮挡、Tab、开方导航、药品下拉与确认标签做最小修复，保留已签收UI；能力就绪提示必须真实。",
+      "acceptance_contract": "真实浏览器标准/22px/320px/200%、键盘/触控；点击后到正确目标；身份确认按Encounter/候选范围展示，不永久全局确认。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W09",
+      "title": "收费患者绑定与金额显示",
+      "implementation_role": "dispense-financial-reconciliation",
+      "risk_level": "HIGH",
+      "depends_on": ["W06", "W07"],
+      "allowed_path_templates": [
+        "apps/doctor-web/src/AppBillingPanel.tsx",
+        "apps/doctor-web/src/workspace/BillingShellPage.tsx",
+        "services/integration/src/routes/billing.ts"
+      ],
+      "work_package": "OPS-01 / G1-04-D",
+      "scope": "当前Encounter带可信Patient ID，姓名只作显示；必要人工选择有范围核验；金额界面用元，传输仍minor units。",
+      "acceptance_contract": "不把中文姓名/拼音当Patient ID；同名/跨患者/跨诊所拒绝；0.01/9.00/小数转换精确；不改变落账事实源。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W10",
+      "title": "已签处方发药闭环与回读",
+      "implementation_role": "dispense-financial-reconciliation",
+      "risk_level": "HIGH",
+      "depends_on": ["W06", "W09"],
+      "allowed_path_templates": [
+        "apps/doctor-web/src/AppPrescriptionPanel.tsx",
+        "apps/doctor-web/src/workspace/BillingShellPage.tsx",
+        "services/integration/src/routes/dispensing.ts",
+        "services/integration/src/routes/stock-posting.ts"
+      ],
+      "work_package": "DISP-01 / G1-04-B/C",
+      "scope": "不重复增加已有按钮；从已签处方恢复到收费页/发药页，按原0291/0292缺陷矩阵完成核验与实际库存事务回读。",
+      "acceptance_contract": "未签不得发药；SOLO/MICRO、FEFO、扫码/获批无外设模式、负库存、过期隔离、审计/重试；FHIR/ERP/审计对账。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W11",
+      "title": "PC与手机采音签收版本对齐",
+      "implementation_role": "ai-copilot",
+      "risk_level": "HIGH",
+      "depends_on": ["W01", "W02"],
+      "allowed_path_templates": [
+        "apps/doctor-web/src/ClinicalScribeCapturePage.tsx",
+        "apps/doctor-web/src/RemoteClinicalScribeCard.tsx",
+        "services/integration/src/application/clinical-scribe-capture-coordinator.ts",
+        "services/integration/src/database/clinical-scribe-capture-repository.ts",
+        "services/integration/migrations"
+      ],
+      "work_package": "SCRIBE-01 / G1-02-A/B",
+      "scope": "把0311后varchar修补登记为后继候选；保留PC控制与手机采集，版本、迁移、设备状态一致。",
+      "acceptance_contract": "实体手机+PC开始/暂停/继续/停止、明确同意、切人/尾片/撤回、弱网/后台、真实ASR/草稿/删除；录音默认关闭。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W12",
+      "title": "可信来源、说明书与知识发布",
+      "implementation_role": "clinical-domain-data",
+      "risk_level": "HIGH",
+      "depends_on": ["W01", "W03"],
+      "allowed_path_templates": [
+        "tools/knowledge-ingestion",
+        "services/integration/src/domain/knowledge*",
+        "services/integration/src/database/knowledge*",
+        "services/integration/src/routes/knowledge*",
+        "apps/doctor-web/src/workspace/KnowledgeReviewPanel.tsx"
+      ],
+      "work_package": "KNOW-01 / G1-03-A",
+      "scope": "核唯一synth release官方标签与空hash；按批准撤回/更正留原件；官方目录、说明书、指南分别登记许可/版本/出处，审核发布再索引。",
+      "acceptance_contract": "有合法来源与原件hash，ACTIVE+APPROVED有真实审核；官方身份不是适应证；未知提交原键对账；跨诊所、许可/撤回/过期拒绝。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W13",
+      "title": "真实西药提出器与本地药品映射",
+      "implementation_role": "ai-copilot",
+      "risk_level": "HIGH",
+      "depends_on": ["W04", "W05", "W06", "W12"],
+      "allowed_path_templates": [
+        "services/integration/src/adapters/medication-candidates",
+        "services/integration/src/server.ts",
+        "services/integration/src/routes/medication-candidates.ts",
+        "services/integration/migrations",
+        "apps/doctor-web/src/workspace/MedicationCandidatesPanel.tsx"
+      ],
+      "work_package": "RX-01 / G1-03-B",
+      "scope": "恢复0288接受版本的完整依赖与生产接线；来源/诊断/产品规格精确绑定、先安全后候选；药品16项不等于知识齐套。",
+      "acceptance_contract": "运行实例真实proposer、来源可追、缺事实弃答、医生可修改后只写草稿、幂等/CAS真实DB；不补默认剂量或疗程。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W14",
+      "title": "中药方剂与中成药真实候选",
+      "implementation_role": "clinical-safety",
+      "risk_level": "HIGH",
+      "depends_on": ["W12", "W13"],
+      "allowed_path_templates": [
+        "services/integration/src/domain/tcm-prescription-safety.ts",
+        "services/integration/resources/safety",
+        "services/integration/src/adapters/medication-candidates",
+        "services/integration/src/database",
+        "apps/doctor-web/src/workspace/MedicationCandidatesPanel.tsx"
+      ],
+      "work_package": "RX-01 / G1-03-A/B/C",
+      "scope": "逐味来源/炮制/数量/加减和中成药成分建模；补真实审核知识与TCM规则覆盖及适用临床会签，不能用软件PASS代替。",
+      "acceptance_contract": "方剂/饮片/中成药分别有真实正例与缺证据负例；特殊人群/剂量/配伍固定安全回归；未覆盖/未签不钉扎。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W15",
+      "title": "中西药合用成分检查与会签",
+      "implementation_role": "clinical-safety",
+      "risk_level": "HIGH",
+      "depends_on": ["W14"],
+      "allowed_path_templates": [
+        "services/integration/src/domain/cross-formulary*",
+        "services/integration/resources/safety/clinic-p0-cross-check-v1.json",
+        "services/integration/src/adapters/safety",
+        "services/integration/src/routes/medication-candidates.ts"
+      ],
+      "work_package": "RX-01 / G1-03-C",
+      "scope": "补pairwise规则与成分/在用药/草稿覆盖、来源和真实会签；已接受ADR-039规定最终必交，当前弃答仅是安全保护状态。",
+      "acceptance_contract": "成分级联合检查、规则覆盖和医师/药师原件真实；多个备选不当同时服药；缺覆盖继续弃答，但不得据此永久删需求。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W16",
+      "title": "完整Evidence Card与来源冲突",
+      "implementation_role": "doctor-workspace",
+      "risk_level": "MODERATE",
+      "depends_on": ["W12", "W13"],
+      "allowed_path_templates": [
+        "apps/doctor-web/src/workspace/MedicationCandidatesPanel.tsx",
+        "apps/doctor-web/src/workspace/KnowledgeRetrievalPanel.tsx",
+        "packages/ui",
+        "packages/design-tokens"
+      ],
+      "work_package": "KNOW-01 / RX-01",
+      "scope": "从仅evidence[0]标签补全部相关出处、证据片段/章节/页码、版本/时效、来源冲突、不确定性及安全检查范围。",
+      "acceptance_contract": "一交互到达完整证据；官方/经典/流派区分；空/冲突/过期状态清楚，不能把标签冒作原文出处。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W17",
+      "title": "患者历史摘要与缺失信息助手",
+      "implementation_role": "ai-copilot",
+      "risk_level": "HIGH",
+      "depends_on": ["W07", "W12"],
+      "allowed_path_templates": [
+        "services/integration/src/application",
+        "services/integration/src/ports",
+        "services/integration/src/adapters",
+        "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+        "apps/doctor-web/src/workspace/VisitHistoryCompanionCard.tsx"
+      ],
+      "work_package": "CLIN-01 / AI增强合同",
+      "scope": "先签L1摘要/L2缺失信息合同；只从授权FHIR事实形成当前摘要/历史差异/缺失提示，保持来源、版本和不确定性；不当自动病历确认。",
+      "acceptance_contract": "每条有资源/版本与事实来源；无记录/未核实/冲突/过期区分；跨患者/诊所拒绝、provider失败手工可用、患者数据不入共享知识。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W18",
+      "title": "有证据的诊断路径候选",
+      "implementation_role": "clinical-safety",
+      "risk_level": "HIGH",
+      "depends_on": ["W04", "W05", "W16", "W17"],
+      "allowed_path_templates": [
+        "services/integration/src/application",
+        "services/integration/src/domain",
+        "services/integration/src/ports",
+        "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx"
+      ],
+      "work_package": "CLIN-01 / AI增强合同",
+      "scope": "签L3/L4适用合同及安全评估；实现候选诊断路径、理由/反证、红旗、缺失信息、证据与弃答；医生选择后仍独立正式确认。",
+      "acceptance_contract": "固定病例与专家标准：证据/安全召回、无支持断言、弃答、provider对照；AI不能自动Condition/sign；不以AI替代正常诊断输入。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W19A",
+      "title": "穴位、经络与治疗知识浏览",
+      "implementation_role": "clinical-domain-data",
+      "risk_level": "HIGH",
+      "depends_on": ["W12", "W16"],
+      "allowed_path_templates": [
+        "tools/knowledge-ingestion",
+        "services/integration/src/domain/knowledge*",
+        "services/integration/src/routes/knowledge*",
+        "apps/doctor-web/src/workspace"
+      ],
+      "work_package": "KNOW-01 / 中医增强合同",
+      "scope": "导入有许可审核的穴位/经络/位置/禁忌/证据资料；提供可检索浏览；只作知识参考，不建第二患者库。",
+      "acceptance_contract": "实际资料、版本与定位依据可回看；特殊部位/禁忌审核；无来源拒绝、跨诊所拒绝。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W19B",
+      "title": "针灸与艾灸医生确认治疗流程",
+      "implementation_role": "clinical-domain-data",
+      "risk_level": "HIGH",
+      "depends_on": ["W19A", "W15"],
+      "allowed_path_templates": [
+        "services/integration/src/application",
+        "services/integration/src/routes",
+        "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx"
+      ],
+      "work_package": "CLIN-01 / 中医增强合同",
+      "scope": "按版本化合同分别实现针灸/艾灸辅助方案、医生修改/拒绝/确认；临床记录用Medplum Procedure，经营引用ERP经Integration。",
+      "acceptance_contract": "无自动正式医疗动作；适用禁忌检查、出处、一条正式事实、执行/收费独立；不得误读禁止第二套记录为禁止功能。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W20",
+      "title": "倪海厦等流派参考",
+      "implementation_role": "clinical-domain-data",
+      "risk_level": "HIGH",
+      "depends_on": ["W12", "W16"],
+      "allowed_path_templates": [
+        "tools/knowledge-ingestion/sources.json",
+        "services/integration/src/domain/knowledge*",
+        "apps/doctor-web/src/workspace"
+      ],
+      "work_package": "KNOW-01 / 流派增强合同",
+      "scope": "逐份许可与章节登记、原文/注释/AI总结分层、流派标签/冲突、审核/撤回；不冒充本人行医。",
+      "acceptance_contract": "已授权真实材料展示可追溯；与官方来源区分；知识不包含患者记录，不用公共URL代替版权许可。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W21A",
+      "title": "盘点与库存调整",
+      "implementation_role": "dispense-financial-reconciliation",
+      "risk_level": "HIGH",
+      "depends_on": ["W10"],
+      "allowed_path_templates": [
+        "apps/doctor-web/src/pages/DrugStockMovesWorkbench.tsx",
+        "services/integration/src/application",
+        "services/integration/src/adapters/erpnext"
+      ],
+      "work_package": "OPS-01 / DISP-01",
+      "scope": "P0必交盘点/调整不放到未来永久拖延；复核现有模型后补实际ERP差异调整和审计界面，不能直接改余额。",
+      "acceptance_contract": "多仓/批次/单位差异、幂等/未知结果/审计/历史原件；ERP实际Stock Ledger回读。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W21B",
+      "title": "效期、隔离与召回全链",
+      "implementation_role": "dispense-financial-reconciliation",
+      "risk_level": "HIGH",
+      "depends_on": ["W10"],
+      "allowed_path_templates": [
+        "services/integration/src/routes/inventory-batches.ts",
+        "services/integration/src/adapters/erpnext",
+        "apps/doctor-web/src/pages"
+      ],
+      "work_package": "OPS-01 / DISP-01",
+      "scope": "将现有批次质量模型与实际ERP/UI打通；低库存阈值按CONF-06待所有者裁决，不自行设数值。",
+      "acceptance_contract": "过期/隔离/召回不可正常发药；批次多仓/撤销追溯；正式临床推荐不受库存排序支配。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W22A",
+      "title": "付款、应收与期初AR",
+      "implementation_role": "dispense-financial-reconciliation",
+      "risk_level": "HIGH",
+      "depends_on": ["W09"],
+      "allowed_path_templates": [
+        "services/integration/src/routes/billing.ts",
+        "services/integration/src/application",
+        "services/integration/src/adapters/erpnext",
+        "apps/doctor-web/src/AppBillingPanel.tsx"
+      ],
+      "work_package": "OPS-01 / G1-04-D",
+      "scope": "沿0293原FAIL与正式financial合同完成部分付款/应收及有授权的Opening AR；先定位复验，不扩大资金支付通道。",
+      "acceptance_contract": "全额/多次部分付款/跨日/同键/跨诊所与真实ERP对账；期初数据来源/审批明确、minor units不变。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W22B",
+      "title": "退款与退药补偿",
+      "implementation_role": "dispense-financial-reconciliation",
+      "risk_level": "HIGH",
+      "depends_on": ["W10", "W22A"],
+      "allowed_path_templates": [
+        "services/integration/src/application",
+        "services/integration/src/adapters/erpnext",
+        "services/integration/src/routes/billing.ts",
+        "apps/doctor-web/src/AppBillingPanel.tsx"
+      ],
+      "work_package": "OPS-01 / DISP-01",
+      "scope": "原单关联退款/退药/部分返库及失败补偿，按一个受控补偿事务状态机拆片；不能以删账或直接加余额处理。",
+      "acceptance_contract": "真实退款/返库分别授权且可对账；超时成功/部分失败/撤销/审计失败恢复；不重复收费或扣库。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W22C",
+      "title": "日结、支出与今日待办",
+      "implementation_role": "dispense-financial-reconciliation",
+      "risk_level": "HIGH",
+      "depends_on": ["W22A", "W22B", "W07"],
+      "allowed_path_templates": [
+        "services/integration/src/routes/billing.ts",
+        "services/integration/src/routes/today-board.ts",
+        "apps/doctor-web/src/AppBillingPanel.tsx",
+        "apps/doctor-web/src/AppTodayBoardPanel.tsx"
+      ],
+      "work_package": "OPS-01 / G1-05-B",
+      "scope": "沿0294与0293固定要求完成经营记录/日结差异/异常待办，待办是投影不替代事实源；实施时按经营journal单一结果再拆子项。",
+      "acceptance_contract": "临床时区/UTC审计、跨日更正、钱箱差异/原单追溯、100+今日板恢复，实际ERP回查。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W23A",
+      "title": "四角色、范围与审计复验",
+      "implementation_role": "verification-release",
+      "risk_level": "HIGH",
+      "depends_on": ["W03", "W10"],
+      "allowed_path_templates": [
+        "services/integration/src/testing",
+        "infra/operations/pre-pilot-gates",
+        "apps/doctor-web/e2e",
+        ".agents/work-items/evidence"
+      ],
+      "work_package": "IAM-01 / SEC-01",
+      "scope": "固定SOLO/MICRO角色与数据范围矩阵，按已知候选做独立边界负例；当前无护士业务账号不证明护士路径不存在。",
+      "acceptance_contract": "平台/诊所管理员/医生/护士身份真实与权限拒绝、停用/会话吊销、患者范围/审计失败；合成和现场等级分列。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W23B",
+      "title": "打印、纸质连续性、备份与运维",
+      "implementation_role": "verification-release",
+      "risk_level": "HIGH",
+      "depends_on": ["W02", "W22C"],
+      "allowed_path_templates": [
+        "infra/operations",
+        "infra/docker/production",
+        "apps/doctor-web/src/workspace/PaperContinuityPanel.tsx",
+        "services/integration/src/routes/stop-write.ts"
+      ],
+      "work_package": "SEC-01 / MIG-01 / REL-01",
+      "scope": "对当前完整候选实测ADR-039适用门禁、停写/纸质补录、打印降级、备份恢复/TLS/告警值守；各恢复场景按2–5日子项拆分。",
+      "acceptance_contract": "当前版本RPO/RTO与隔离恢复实证、正式v1打印字段、告警/值守与纸质对账；缺设备/签字记BLOCKED，不伪造通过。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    },
+    {
+      "id": "W24",
+      "title": "分批正式发布与全需求签收回查",
+      "implementation_role": "verification-release",
+      "risk_level": "HIGH",
+      "depends_on": ["W02"],
+      "allowed_path_templates": [
+        "infra/operations",
+        "docs/governance",
+        ".agents/work-items/evidence",
+        ".agents/work-items/handoffs"
+      ],
+      "work_package": "REL-01 / REL-03",
+      "scope": "每个批次绑定其全部已接受任务及保留旧功能；批准后清洁构建/受控部署/实际字节、API、浏览器、FHIR/ERP和审计回查。",
+      "acceptance_contract": "范围项无漏发/退版；失败回退且保留原件；线上逐项验证后才PRODUCTION_VERIFIED。整体分母未齐不称整系统完成。",
+      "status": "PLANNED_NOT_CLAIMED",
+      "expected_slice_days": "2-5",
+      "release_obligation": "REQUIRED_BEFORE_REQUIREMENT_CLOSURE",
+      "independent_review_required": true,
+      "scope_rule": "领取时确定精确文件；一次一个高风险状态机且最多两个远程事实源边界；超出则先登记子项，不用大包直接实施。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "M01",
+      "title": "手工牙科诊断不能确认/返回丢失",
+      "status": "PARTIAL_CONFIRMED",
+      "assessment": "线上实际编译模块目录仅6码，K04.0不在目录；前端同样6常用码。未重新进行正式Condition写入，不能断言已提交后丢失。",
+      "task_ids": ["W04"],
+      "evidence_level": "RUNTIME_PURE_FUNCTION_AND_CODE"
+    },
+    {
+      "id": "M02",
+      "title": "处方保存后LIVE/RECOVERY BLOCKED卡死",
+      "status": "NOT_RUN",
+      "assessment": "原写门禁与未知结果路径存在，正常/失败恢复本地37测试通过；Muse原operationKey与线上写入终态本轮未回查。不能凭文案存在判卡死，也不能以单测结案。",
+      "task_ids": ["W06"],
+      "evidence_level": "LOCAL_TEST_AND_CODE"
+    },
+    {
+      "id": "M03",
+      "title": "否认过敏被当事实冲突",
+      "status": "STILL_CONFIRMED",
+      "assessment": "线上实际assembleSafetyFactSnapshot纯函数：已确认NKA+否认文本=>CONFLICT，去文本=>CONFIRMED；无业务写入。无结构化事实仍须未建立，不自动从否认文本推断NKA。",
+      "task_ids": ["W05"],
+      "evidence_level": "RUNTIME_PURE_FUNCTION"
+    },
+    {
+      "id": "M04",
+      "title": "收费患者标识拒绝中文",
+      "status": "STILL_CONFIRMED",
+      "assessment": "现接口Patient ID规则仍ASCII、UI仍可自由填写患者标识。正确修复是当前Encounter绑定可信Patient ID与姓名分开显示，不能把姓名/拼音当ID或放宽身份规则绕过。",
+      "task_ids": ["W09"],
+      "evidence_level": "CODE_AND_SCHEMA"
+    },
+    {
+      "id": "M05",
+      "title": "今日板所有姓名一直加载",
+      "status": "PARTIALLY_IMPROVED",
+      "assessment": "完成加载后145任务行，0行仍正在读取姓名，12行姓名暂不可用。已改善全量加载卡住，但部分读链/降级恢复未闭环；行数不是独立患者人数。",
+      "task_ids": ["W07"],
+      "evidence_level": "LIVE_BROWSER_AGGREGATE"
+    },
+    {
+      "id": "M06",
+      "title": "目录只有1药且不显示药名",
+      "status": "OLD_FINDING_NOT_REPRODUCED",
+      "assessment": "当前浏览器与只读DB均16项；列表有药名。多数项仍缺剂型等字段，目录数量不等于临床映射/规则和库存已验。",
+      "task_ids": ["W12", "W13"],
+      "evidence_level": "LIVE_BROWSER_AND_DB"
+    },
+    {
+      "id": "M07",
+      "title": "处方药品下拉不展开",
+      "status": "NOT_RUN",
+      "assessment": "当前选择组件有实现；本轮未进入具体患者的处方交互，保留真实点击/键盘/空搜索复验，不擅自判已修或未修。",
+      "task_ids": ["W08"],
+      "evidence_level": "CODE_ONLY"
+    },
+    {
+      "id": "M08",
+      "title": "出生日期控件遮挡/自动化fill失败",
+      "status": "NOT_RUN",
+      "assessment": "自动化对原生日期控件fill失败不能单独证明人类不能用；遮挡须真实浏览器与触控/缩放复验，本轮不新建患者。",
+      "task_ids": ["W08"],
+      "evidence_level": "SOURCE_REPORT_UNREPRODUCED"
+    },
+    {
+      "id": "M09",
+      "title": "病历Tab被遮挡",
+      "status": "NOT_RUN",
+      "assessment": "后续布局/CSS已有改动；本轮未访问具体病历或测click hit-test，旧观察保留待当前viewport复验。",
+      "task_ids": ["W08"],
+      "evidence_level": "SOURCE_REPORT_UNREPRODUCED"
+    },
+    {
+      "id": "M10",
+      "title": "前往处方开立无反应",
+      "status": "CODE_CHANGED_NOT_LIVE_VERIFIED",
+      "assessment": "现按钮接goToWorkspaceStage('rx')并滚动到处方区域，手工开方回调也已装配。静态接线不证明点击目标正确，需真实当前就诊复验。",
+      "task_ids": ["W08"],
+      "evidence_level": "CODE_ONLY"
+    },
+    {
+      "id": "M11",
+      "title": "知识检索牙髓炎无任何反馈",
+      "status": "OLD_FINDING_NOT_REPRODUCED",
+      "assessment": "本轮真实点击检索出处后明确显示关键词检索、无足够出处、继续手工路径；反馈已存在，知识数据为空仍未解决。",
+      "task_ids": ["W12", "W16"],
+      "evidence_level": "LIVE_BROWSER"
+    },
+    {
+      "id": "M12",
+      "title": "收费发药区无确认发药按钮",
+      "status": "CODE_PRESENT_NOT_E2E_VERIFIED",
+      "assessment": "BillingShellPage已挂DispensePanel，mode=dispense含确认发药核验与库存流程。未签处方不得发药；不能因Muse未签方就判按钮必须可用。已签完整链本轮未跑。",
+      "task_ids": ["W10"],
+      "evidence_level": "CODE_AND_LOCAL_TEST"
+    },
+    {
+      "id": "M13",
+      "title": "付款金额分/元混用",
+      "status": "STILL_CONFIRMED",
+      "assessment": "当前AppBillingPanel仍标自定义付款金额（分），展示formatMinor为元；接口minor units应保留，医护输入统一元并精确转换。",
+      "task_ids": ["W09"],
+      "evidence_level": "CODE_ONLY"
+    },
+    {
+      "id": "M14",
+      "title": "患者候选需确认与就诊内确认不一致",
+      "status": "SEMANTICS_NEEDS_RETEST",
+      "assessment": "目录confirmedId是本次候选选择的局部状态，不是全局永久患者认证。应按Encounter和confirmation receipt说明范围，不能为了统一绿标取消每次人工匹配。",
+      "task_ids": ["W08"],
+      "evidence_level": "CODE_AND_CONTRACT"
+    },
+    {
+      "id": "F01",
+      "title": "AI诊断路径候选",
+      "status": "NOT_IMPLEMENTED_AS_COMPLETE_SLICE",
+      "assessment": "未找到candidate_paths等完整诊断候选服务/工作台链。主规格v2.0不是整体已采纳BASELINE；纳入增强合同，不以AI替代手工诊断修复。",
+      "task_ids": ["W18"],
+      "evidence_level": "CODE_SEARCH"
+    },
+    {
+      "id": "F02",
+      "title": "AI患者历史摘要/差异",
+      "status": "NOT_IMPLEMENTED_AS_COMPLETE_SLICE",
+      "assessment": "历史卡与任务计数摘要不等于临床历史AI摘要；未找到完整patient_summary链。需事实来源、版本、不确定性与隐私合同。",
+      "task_ids": ["W17"],
+      "evidence_level": "CODE_SEARCH"
+    },
+    {
+      "id": "F03",
+      "title": "西医/中医病历模板",
+      "status": "BACKLOG",
+      "assessment": "仍缺完整已发布模板证据；Muse列Backlog，本计划作可选增补，不拖延安全修复和已签收发布。模板不能默认治疗或剂量。",
+      "task_ids": [],
+      "evidence_level": "CODE_SEARCH"
+    },
+    {
+      "id": "F04",
+      "title": "Copilot缺失信息提醒",
+      "status": "NOT_IMPLEMENTED_AS_COMPLETE_SLICE",
+      "assessment": "安全缺事实提示已有一部分，但未形成完整Copilot missing_information工作流；不能报告完全无安全提示，也不能视为完整助手已做。",
+      "task_ids": ["W17"],
+      "evidence_level": "CODE_SEARCH"
+    },
+    {
+      "id": "F05",
+      "title": "采购/供应商管理无实现",
+      "status": "PARTIAL_UPDATED",
+      "assessment": "当前采购收货、供货公司与采购金额入口已存在，GitHub main没有DrugIntakeWorkbench，旧报告只读远端结论已过时。完整供应商ERP管理非默认额外扩范围。",
+      "task_ids": ["W01", "W10"],
+      "evidence_level": "LIVE_BROWSER_AND_GIT"
+    },
+    {
+      "id": "F06",
+      "title": "盘点放未来阶段",
+      "status": "BASELINE_REQUIRED_NOT_CLOSED",
+      "assessment": "交付计划§2.1(8)明确入库/盘点/调整P0；未取得当前完整盘点UI/ERP实测签收证据。不得因主规格Phase5就无限延期。",
+      "task_ids": ["W21A"],
+      "evidence_level": "BASELINE_AND_CODE"
+    },
+    {
+      "id": "F07",
+      "title": "智能补货",
+      "status": "OPTIONAL_NOT_REQUIRED_NOW",
+      "assessment": "自动补货不是当前已批准默认必交；低库存阈值另受CONF-06人类裁决。不得擅自自动采购/过账。",
+      "task_ids": [],
+      "evidence_level": "BASELINE_AND_POLICY"
+    },
+    {
+      "id": "F08",
+      "title": "温湿度储存养护",
+      "status": "OPTIONAL_NOT_REQUIRED_NOW",
+      "assessment": "未见当前完整实现/验收；属于后续能力，当前批次先确保效期/质量隔离/召回，避免默认引入不用的设备体系。",
+      "task_ids": [],
+      "evidence_level": "SOURCE_REPORT_AND_SCOPE"
+    },
+    {
+      "id": "F09",
+      "title": "医患消息",
+      "status": "EXCLUDED_FROM_CURRENT_RELEASE",
+      "assessment": "当前交付计划明确排除患者消息中心/营销；保留排除理由与未来变更通道，不作为本轮缺陷。",
+      "task_ids": [],
+      "evidence_level": "BASELINE"
+    },
+    {
+      "id": "F10",
+      "title": "患者微信小程序",
+      "status": "EXCLUDED_FROM_CURRENT_RELEASE",
+      "assessment": "明确排除患者账户/患者端。手机采音是员工设备端，不是患者App。",
+      "task_ids": [],
+      "evidence_level": "BASELINE"
+    },
+    {
+      "id": "P01",
+      "title": "中药候选只差会签",
+      "status": "NOT_DELIVERED",
+      "assessment": "线上方剂0、实际临床证据迁移缺失、规则覆盖/来源/产品映射及真实会签均需补齐；不能称只差签字。",
+      "task_ids": ["W12", "W14"],
+      "evidence_level": "LIVE_DB_AND_ACCEPTANCE_SCOPE"
+    },
+    {
+      "id": "P02",
+      "title": "中西药混合未授权即可永远弃答",
+      "status": "BASELINE_REQUIRED_NOT_DELIVERED",
+      "assessment": "已接受ADR-039/G0-02明确最终必交。当前证据不够弃答正确，但不能以关闭能力进入最终完整交付。",
+      "task_ids": ["W15"],
+      "evidence_level": "ACCEPTED_ADR"
+    },
+    {
+      "id": "P03",
+      "title": "西药候选代码已做但未见",
+      "status": "IMPLEMENTED_NOT_CORRECTLY_DEPLOYED",
+      "assessment": "0288接受候选真实proposer；线上及GitHub main仍synthetic。明确版本集成/发布遗漏，另缺真实数据/边界验收。",
+      "task_ids": ["W01", "W12", "W13"],
+      "evidence_level": "EXACT_GIT_AND_RUNTIME"
+    },
+    {
+      "id": "P04",
+      "title": "Evidence Card不完整",
+      "status": "PARTIAL_CONFIRMED",
+      "assessment": "现MedicationCandidatesPanel只显示evidence[0]来源标签，无完整证据卡链；需完整来源/片段/版本/冲突/时效。",
+      "task_ids": ["W16"],
+      "evidence_level": "CODE_ONLY"
+    },
+    {
+      "id": "P05",
+      "title": "知识检索部分实现",
+      "status": "PARTIAL_UPDATED",
+      "assessment": "无反馈旧缺陷本轮未复现；来源库0、说明书仅1、只有1检索chunk，向量未配置，功能可反馈但实际内容不足。",
+      "task_ids": ["W12", "W16"],
+      "evidence_level": "LIVE_BROWSER_AND_DB"
+    },
+    {
+      "id": "P06",
+      "title": "发药只在签方页",
+      "status": "CODE_PRESENT_NOT_E2E_VERIFIED",
+      "assessment": "当前收费页有DispensePanel；需已签处方前置与实际FHIR/ERP核对，不增加绕过签方的捷径。",
+      "task_ids": ["W10"],
+      "evidence_level": "CODE_AND_LOCAL_TEST"
+    },
+    {
+      "id": "P07",
+      "title": "无排班导航",
+      "status": "OPTIONAL",
+      "assessment": "预约/排队为可选P1入口，不能要求预约先于Encounter。可登记可选入口优化，不列为当前核心缺陷。",
+      "task_ids": [],
+      "evidence_level": "BASELINE_AND_CODE"
+    },
+    {
+      "id": "P08",
+      "title": "FEFO/隔离/召回",
+      "status": "PARTIAL_UNVERIFIED",
+      "assessment": "已有代码及历史返修；0291/0292仍有未闭环记录。真实批次、隔离与当前UI/E2E需要复验。",
+      "task_ids": ["W10", "W21B"],
+      "evidence_level": "WORK_ITEM_AND_CODE"
+    },
+    {
+      "id": "P09",
+      "title": "公共地图与平台诊所目录",
+      "status": "SEPARATE_SCOPES",
+      "assessment": "平台目录为管理员运营面，当前账号未可用；公共地图是后续范围，不能把已有PlatformClinicDirectoryPanel说成公共地图实现。",
+      "task_ids": ["W03"],
+      "evidence_level": "BASELINE_AND_CODE"
+    },
+    {
+      "id": "P10",
+      "title": "药品主数据",
+      "status": "PARTIAL_UPDATED",
+      "assessment": "当前16项且显示名称；多数剂型等缺失、全在架药品临床代码/单位/说明书/ERP映射未在本轮全验。",
+      "task_ids": ["W12", "W13", "W10"],
+      "evidence_level": "LIVE_BROWSER_AND_DB"
+    },
+    {
+      "id": "U01",
+      "title": "Ambient Scribe全链",
+      "status": "PARTIAL_DEPLOYED_UNVERIFIED",
+      "assessment": "页面/迁移已发，runtime热改与旧版本标记不一致；实体手机/弱网/真实音频生命周期本轮NOT_RUN。",
+      "task_ids": ["W11"],
+      "evidence_level": "RUNTIME_AND_PRIOR_REPORT"
+    },
+    {
+      "id": "U02",
+      "title": "护士工作台",
+      "status": "CODE_PRESENT_UNVERIFIED",
+      "assessment": "代码存在，当前业务角色聚合无护士；SOLO不因此判无护士功能，MICRO验收需受控护士身份和动作权限。",
+      "task_ids": ["W23A"],
+      "evidence_level": "CODE_AND_DB"
+    },
+    {
+      "id": "U03",
+      "title": "诊所与平台管理员",
+      "status": "PLATFORM_BLOCKED",
+      "assessment": "诊所管理员业务角色1；平台管理员角色0、MFA关联0；Dex账号存在不构成交付。",
+      "task_ids": ["W03"],
+      "evidence_level": "LIVE_DB"
+    },
+    {
+      "id": "U04",
+      "title": "日结/驾驶舱/今日任务",
+      "status": "PARTIAL_UNVERIFIED",
+      "assessment": "今日板可见但仍部分姓名不可用；0293阻塞、0294待复核；不能凭首页统计声称财务日结全通。",
+      "task_ids": ["W07", "W22C"],
+      "evidence_level": "LIVE_BROWSER_AND_WORK_ITEM"
+    },
+    {
+      "id": "U05",
+      "title": "支出/退款/退药联动",
+      "status": "PARTIAL_UNVERIFIED",
+      "assessment": "代码模型存在；本轮未做经营事务，需原单、补偿状态机、真实ERP及审计对账。",
+      "task_ids": ["W22A", "W22B", "W22C"],
+      "evidence_level": "CODE_ONLY"
+    },
+    {
+      "id": "U06",
+      "title": "处方/收据/标签打印与说明",
+      "status": "PARTIAL_UNVERIFIED",
+      "assessment": "打印代码存在与v1政策有签收；当前物理打印、有效签署、实际说明书许可/产品匹配未在本轮验。",
+      "task_ids": ["W16", "W23B"],
+      "evidence_level": "WORK_ITEM_AND_CODE"
+    },
+    {
+      "id": "U07",
+      "title": "知识审核/来源管理",
+      "status": "DATA_NOT_DELIVERED",
+      "assessment": "来源目录0，唯一synth release官方标签/空原文hash需要审计纠正，界面存在不等于已审核合法资料填充。",
+      "task_ids": ["W12", "W16"],
+      "evidence_level": "LIVE_DB"
+    },
+    {
+      "id": "U08",
+      "title": "诊所医学类型/设置",
+      "status": "CONFIG_NOT_DELIVERED",
+      "assessment": "当前clinic_medical_profile0；未知诊所不可猜中医系统，正式GB/T目录缺失仍须禁止对应签署。",
+      "task_ids": ["W03", "W04", "W12"],
+      "evidence_level": "LIVE_DB"
+    },
+    {
+      "id": "U09",
+      "title": "字号/无障碍",
+      "status": "PARTIAL_UNVERIFIED",
+      "assessment": "三档字号可见，后续共享CSS大量变化；当前320px/200%/手机/全部工作台未实测，沿原已接受UI回归。",
+      "task_ids": ["W08"],
+      "evidence_level": "CODE_AND_PRIOR_REPORT"
+    },
+    {
+      "id": "U10",
+      "title": "复诊/随访",
+      "status": "CODE_PRESENT_UNVERIFIED",
+      "assessment": "已有接口/医生护士面板；当前实际随访任务创建/恢复/权限及完成本轮未测，纳入全链回查而非报告不存在。",
+      "task_ids": ["W24"],
+      "evidence_level": "CODE_ONLY"
+    },
+    {
+      "id": "U11",
+      "title": "审计",
+      "status": "CODE_PRESENT_UNVERIFIED",
+      "assessment": "结构/接口存在不证明全覆盖/失败回滚；敏感read/export和临床/库存/收费仍需真实scope核对。",
+      "task_ids": ["W23A", "W23B", "W24"],
+      "evidence_level": "CODE_AND_PRIOR_REPORT"
+    },
+    {
+      "id": "OWNER01",
+      "title": "平台管理员与手机确认版本",
+      "status": "REQUIRED",
+      "assessment": "沿前轮用户明确要求及本轮融合计划；不能以代码存在结案。",
+      "task_ids": ["W03", "W11"],
+      "evidence_level": "CURRENT_USER_REQUEST"
+    },
+    {
+      "id": "OWNER02",
+      "title": "卫健委推荐用药",
+      "status": "REQUIRED",
+      "assessment": "需区分官方NEDL身份、批准说明书与指南推荐，不以1条无来源synth release充当卫健委推荐。",
+      "task_ids": ["W12", "W13", "W16"],
+      "evidence_level": "CURRENT_USER_REQUEST"
+    },
+    {
+      "id": "OWNER03",
+      "title": "倪海厦/流派参考",
+      "status": "REQUIRED_WITH_SOURCE_REVIEW",
+      "assessment": "真实许可/来源/临床审核与展示未交付；不能冒充本人，不能生成假原文。",
+      "task_ids": ["W20"],
+      "evidence_level": "CURRENT_USER_REQUEST"
+    },
+    {
+      "id": "OWNER04",
+      "title": "针灸",
+      "status": "REQUIRED_WITH_CLINICAL_CONTRACT",
+      "assessment": "禁止第二套记录不等于禁止Medplum Procedure；临床合同/安全/确认后再实施。",
+      "task_ids": ["W19A", "W19B"],
+      "evidence_level": "CURRENT_USER_REQUEST"
+    },
+    {
+      "id": "OWNER05",
+      "title": "艾灸",
+      "status": "REQUIRED_WITH_CLINICAL_CONTRACT",
+      "assessment": "现有枚举不是功能；逐项来源/禁忌/医师选择与正式事实路径须完成。",
+      "task_ids": ["W19A", "W19B"],
+      "evidence_level": "CURRENT_USER_REQUEST"
+    },
+    {
+      "id": "OWNER06",
+      "title": "穴位/经络",
+      "status": "DATA_NOT_DELIVERED",
+      "assessment": "knowledge_acupoint0；缺合法数据、可用展示与引用，须单独交付并映射到治疗流程。",
+      "task_ids": ["W19A"],
+      "evidence_level": "LIVE_DB_AND_USER_REQUEST"
+    },
+    {
+      "id": "GOV01",
+      "title": "用户需求没有落地或被后续遗忘",
+      "status": "GATE_NOT_IMPLEMENTED",
+      "assessment": "当前记录散在对话/计划/工单/交接；缺唯一落实总账和新增功能强制登记/发布义务检查。",
+      "task_ids": ["W00"],
+      "evidence_level": "CURRENT_USER_REQUEST_AND_AUDIT"
+    },
+    {
+      "id": "GOV02",
+      "title": "已签收版本被覆盖",
+      "status": "PROCESS_RULE_ONLY",
+      "assessment": "0312已写冻结规则；自动字节/行为/后继授权拦截尚未实施。本轮不误报已技术冻结。",
+      "task_ids": ["W00", "W02"],
+      "evidence_level": "PRIOR_REPORT"
+    },
+    {
+      "id": "GOV03",
+      "title": "代码实现但未进入GitHub/生产正确版本",
+      "status": "STILL_CONFIRMED",
+      "assessment": "远端main=1c9522e(10/4)，本地HEAD=35428b9，云端旧marker+新bundle/热改dist；0288真实提出器漏入。",
+      "task_ids": ["W01", "W02", "W24"],
+      "evidence_level": "FRESH_REMOTE_GIT_AND_RUNTIME"
+    },
+    {
+      "id": "GOV04",
+      "title": "整体AI能力就绪提示失真",
+      "status": "STILL_CONFIRMED",
+      "assessment": "线上顶栏称L3实时辅助已就绪，同时真实提出器未接、正式来源目录为空。应按真实能力分别展示状态。",
+      "task_ids": ["W08", "W02"],
+      "evidence_level": "LIVE_BROWSER_AND_RUNTIME"
+    }
+  ],
+  "original_scope_crosswalk": [
+    {
+      "scope_id": "SCOPE-IAM-01",
+      "title": "员工邀请制开户、全员 MFA 与公开自注册禁用",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W03", "W07", "W23A"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-IAM-02",
+      "title": "平台管理、租户开通与公网安全边界",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W03", "W07", "W23A"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-IAM-03",
+      "title": "处方开立与药品调剂职能硬性两权分立",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W03", "W07", "W23A"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-CLIN-01",
+      "title": "患者唯一识别、同名冲突消歧与人工确认存根",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W04", "W07", "W08", "W24"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-CLIN-02",
+      "title": "快速接诊工作流与就诊记录闭环",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W04", "W07", "W08", "W24"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-CLIN-03",
+      "title": "医生确诊意图捕获与未确诊安全弃答联锁",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W04", "W07", "W08", "W24"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-CLIN-04",
+      "title": "正式病历补正追加机制（DRAFT_* → CLINICIAN_CONFIRMED → AMENDED，版本追加不覆盖）",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W04", "W07", "W08", "W24"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-CLIN-05",
+      "title": "生命体征、既往病史与过敏史结构化记录与更正",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W04", "W07", "W08", "W24"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-CLIN-06",
+      "title": "员工侧预约与排队管理不得阻塞快速接诊",
+      "historical_v8_status": "IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W04", "W07", "W08", "W24"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-SCRIBE-01",
+      "title": "门诊环境采音知情同意、录音控制与 H5 扫码绑定",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W11"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-SCRIBE-02",
+      "title": "商业 ASR 真实云端转写与可信度对账",
+      "historical_v8_status": "BLOCKED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W11"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-SCRIBE-03",
+      "title": "录音及文本生命周期受控删除与 24 小时兜底",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W11"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-SCRIBE-04",
+      "title": "语音转写 P0 底线为批量转写（流式转写与自动说话人分离不阻断试点边界）",
+      "historical_v8_status": "IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W11"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-KNOW-01",
+      "title": "西药 L4 候选推荐与真实知识库证据追溯",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W12", "W13", "W14", "W15", "W16"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-KNOW-02",
+      "title": "中医方剂候选推荐、加减逻辑与双人会签",
+      "historical_v8_status": "NOT_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W12", "W13", "W14", "W15", "W16"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-KNOW-03",
+      "title": "中西药联合使用配伍禁忌与安全审查",
+      "historical_v8_status": "NOT_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W12", "W13", "W14", "W15", "W16"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-KNOW-04",
+      "title": "诊所医学类型配置与国家基药目录绑定",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W12", "W13", "W14", "W15", "W16"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-SAFE-01",
+      "title": "确定性处方安全检查引擎（过敏、禁忌、相互作用、肝肾功能不全减量、年龄/妊娠限制与缺失上下文弃答）",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W05", "W06", "W13", "W14", "W15", "W23A"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-SAFE-02",
+      "title": "显式双签名处方开立、作废与合规纸质打印",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W05", "W06", "W13", "W14", "W15", "W23A"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-SAFE-03",
+      "title": "L4 级用药候选生成安全联锁与依据溯源（诊断未确认或肝肾状态不明绝对弃答）",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W05", "W06", "W13", "W14", "W15", "W23A"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-SAFE-04",
+      "title": "功能开关严禁关闭核心安全底线（宪法强制约束）",
+      "historical_v8_status": "IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W05", "W06", "W13", "W14", "W15", "W23A"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-DISP-01",
+      "title": "临床药品与 ERPNext 进销存物料精确映射",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W10", "W21A", "W21B"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-DISP-02",
+      "title": "药品批次 FEFO 推荐、有效期拦截与负库存硬阻断",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W10", "W21A", "W21B"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-DISP-03",
+      "title": "调剂双人复核（或 SOLO 医生确认）与发药过账",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W10", "W21A", "W21B"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-DISP-04",
+      "title": "药品货位与摆放位置管理（必交功能且位置为选填项，未登记不阻断进销存与调剂）",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W10", "W21A", "W21B"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-DISP-05",
+      "title": "部分发药、退药返库、调剂撤销与补偿事务状态机",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W10", "W21A", "W21B"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-DISP-06",
+      "title": "发药药袋标签打印与许可用药说明书匹配",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W10", "W21A", "W21B"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-DISP-07",
+      "title": "药品召回与质量隔离批次硬阻断",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W10", "W21A", "W21B"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-DISP-08",
+      "title": "药品采购进货表格批量导入与防重校验",
+      "historical_v8_status": "NOT_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W10", "W21A", "W21B"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-DISP-09",
+      "title": "药品进货拍照识别草稿提取、人工确认纠正与受控过账",
+      "historical_v8_status": "NOT_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W10", "W21A", "W21B"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-DISP-10",
+      "title": "药品进货第三方 API 自动化对接接口预留与安全边界（所有者后续预留）",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W10", "W21A", "W21B"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-FIN-01",
+      "title": "门诊收费、全额/部分付款、欠款管理与资金安全",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W09", "W22A", "W22B", "W22C"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-FIN-02",
+      "title": "门诊日常支出登记与时区日结对账单",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W09", "W22A", "W22B", "W22C"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-FIN-03",
+      "title": "外部期初应收（Opening AR）受控导入、租户诊所幂等与手工核销（ADR-021）",
+      "historical_v8_status": "NOT_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W09", "W22A", "W22B", "W22C"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-OPS-01",
+      "title": "诊所今日看板、医护工作台日常运营与接诊看板只读投影（ADR-020）",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W07", "W22C", "W23B"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-OPS-02",
+      "title": "生产运维实时告警目录、脱敏通知与值守升级",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W07", "W22C", "W23B"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-OPS-03",
+      "title": "USB/HID 硬件扫码输入适配、多条码候选人工确认与外设打印重试（ADR-021）",
+      "historical_v8_status": "NOT_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W07", "W22C", "W23B"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-A11Y-01",
+      "title": "诊所高辨识度无障碍视觉设计、三档字体档位调节与服务端偏好同步",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W08"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-A11Y-02",
+      "title": "窄视口（320 CSS px）、200% 缩放无水平死锁、触控热区与关键操作按钮可见性保障",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W08"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-PLAT-01",
+      "title": "真实双机独立容器化部署架构与数据卷持久化",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W02", "W23A", "W23B", "W24"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-PLAT-02",
+      "title": "第三方依赖安全扫描、锁定与不可变构建",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W02", "W23A", "W23B", "W24"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-PLAT-03",
+      "title": "跨系统通信幂等、超时后成功、乱序与补偿处理",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W02", "W23A", "W23B", "W24"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-PLAT-04",
+      "title": "数据库空库初始化、共享迁移前滚校验与只读对账回滚机制（ADR-024 / SEC-01 / MIG-01）",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W02", "W23A", "W23B", "W24"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-SEC-01",
+      "title": "安全审计日志全覆盖、失败强阻断与敏感信息脱敏",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W02", "W23A", "W23B", "W24"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-SEC-02",
+      "title": "TLS 证书、OIDC 私钥与系统凭据生命周期管理",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W02", "W23A", "W23B", "W24"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-CONT-01",
+      "title": "灾难恢复目标实测与数据防丢失保障 (RPO≤15m, RTO≤4h)",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W02", "W23A", "W23B", "W24"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-CONT-02",
+      "title": "离线纸质单据保障与灾后补录对账机制",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W02", "W23A", "W23B", "W24"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-TRAIN-01",
+      "title": "诊所全员操作培训、签到存根与应急演练考核",
+      "historical_v8_status": "PARTIALLY_IMPLEMENTED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": true,
+      "task_ids": ["W02", "W23A", "W23B", "W24"],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-EXCL-01",
+      "title": "患者自用移动 App / 微信小程序",
+      "historical_v8_status": "EXPLICITLY_EXCLUDED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": false,
+      "task_ids": [],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-EXCL-02",
+      "title": "患者端在线预约、在线缴费、病历查阅、在线续方、消息推送与自动营销系统",
+      "historical_v8_status": "EXPLICITLY_EXCLUDED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": false,
+      "task_ids": [],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-EXCL-03",
+      "title": "国家医保公网直接结算与税务电子发票系统直连",
+      "historical_v8_status": "EXPLICITLY_EXCLUDED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": false,
+      "task_ids": [],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-EXCL-04",
+      "title": "微信支付 / 支付宝资金清算通道直连",
+      "historical_v8_status": "EXPLICITLY_EXCLUDED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": false,
+      "task_ids": [],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-EXCL-05",
+      "title": "多机构云端集团 SaaS 租户打通与医联体数据共享",
+      "historical_v8_status": "EXPLICITLY_EXCLUDED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": false,
+      "task_ids": [],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-EXCL-06",
+      "title": "企业级重型中间件（Kubernetes, Kafka, Service Mesh, Data Lake, 图数据库）",
+      "historical_v8_status": "EXPLICITLY_EXCLUDED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": false,
+      "task_ids": [],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-EXCL-07",
+      "title": "本地微调大模型训练、LoRA 权重二次训练与真实病历回流微调",
+      "historical_v8_status": "EXPLICITLY_EXCLUDED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": false,
+      "task_ids": [],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-EXCL-08",
+      "title": "AI 自动执业禁令（自动签署病历、自动开方、自动发药或依库存干预临床）",
+      "historical_v8_status": "EXPLICITLY_EXCLUDED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": false,
+      "task_ids": [],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    },
+    {
+      "scope_id": "SCOPE-EXCL-09",
+      "title": "大规模历史陈旧病历数据清洗与历史批量导入（遵循 D-06A 决策）",
+      "historical_v8_status": "EXPLICITLY_EXCLUDED",
+      "current_assessment_reference": "docs/governance/ACI-0312-PRODUCTION-RECONCILIATION-2026-10-07.md",
+      "required": false,
+      "task_ids": [],
+      "status": "EXCLUDED_BY_ORIGINAL_BASELINE_OR_REQUIRES_CURRENT_REVERIFICATION"
+    }
+  ],
+  "release_batches": [
+    {
+      "id": "B0",
+      "purpose": "需求/接受登记、候选/CI/发布门禁",
+      "requires": ["W00", "W01", "W02"],
+      "production_business_deployment": false
+    },
+    {
+      "id": "B1",
+      "purpose": "管理员、手工临床阻断、姓名/点击/收费发药与手机回归",
+      "requires": [
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "W07",
+        "W08",
+        "W09",
+        "W10",
+        "W11",
+        "W23A"
+      ],
+      "production_business_deployment": "ONLY_AFTER_SCOPED_APPROVAL"
+    },
+    {
+      "id": "B2",
+      "purpose": "库存盘点/质量、付款应收/退款/日结和恢复",
+      "requires": ["W21A", "W21B", "W22A", "W22B", "W22C", "W23B"],
+      "production_business_deployment": "ONLY_AFTER_SCOPED_APPROVAL"
+    },
+    {
+      "id": "B3",
+      "purpose": "正式来源、西药提出器与完整证据",
+      "requires": ["W12", "W13", "W16"],
+      "production_business_deployment": "ONLY_AFTER_SCOPED_APPROVAL"
+    },
+    {
+      "id": "B4",
+      "purpose": "中药/中成药与中西药联合检查",
+      "requires": ["W14", "W15"],
+      "production_business_deployment": "ONLY_AFTER_CLINICAL_COSIGN_AND_SCOPED_APPROVAL"
+    },
+    {
+      "id": "B5",
+      "purpose": "历史摘要/缺失信息与诊断路径候选",
+      "requires": ["W17", "W18"],
+      "production_business_deployment": "ONLY_AFTER_PRODUCT_SAFETY_CONTRACT_AND_APPROVAL"
+    },
+    {
+      "id": "B6",
+      "purpose": "穴位经络、针灸艾灸与流派参考",
+      "requires": ["W19A", "W19B", "W20"],
+      "production_business_deployment": "ONLY_AFTER_SOURCE_CLINICAL_CONTRACT_AND_APPROVAL"
+    },
+    {
+      "id": "B7",
+      "purpose": "全范围闭环回查、现场适用门禁与整体生产决策",
+      "requires": [
+        "W00",
+        "W01",
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "W07",
+        "W08",
+        "W09",
+        "W10",
+        "W11",
+        "W12",
+        "W13",
+        "W14",
+        "W15",
+        "W16",
+        "W17",
+        "W18",
+        "W19A",
+        "W19B",
+        "W20",
+        "W21A",
+        "W21B",
+        "W22A",
+        "W22B",
+        "W22C",
+        "W23A",
+        "W23B",
+        "W24"
+      ],
+      "production_business_deployment": "FINAL_HUMAN_GATE"
+    }
+  ],
+  "release_common_requirements": [
+    "每批适用任务已独立验证并接受",
+    "保留全部已接受且未被批准后继替代的旧功能",
+    "干净精确候选与manifest/部署批准/备份回退",
+    "实际工件、知识规则/配置迁移/角色权限与浏览器事实源回读",
+    "代码通过不自动成为上线通过；未发布不得关闭需求"
+  ],
+  "optional_or_excluded_items": ["F03", "F07", "F08", "F09", "F10", "P07"],
+  "future_state_model": {
+    "scope": ["REQUIRED", "OPTIONAL", "EXCLUDED", "POLICY_BLOCKED"],
+    "implementation": [
+      "NOT_STARTED",
+      "PARTIAL",
+      "IMPLEMENTED",
+      "TESTED",
+      "INDEPENDENTLY_VALIDATED",
+      "OWNER_ACCEPTED",
+      "SUPERSEDED",
+      "FAILED"
+    ],
+    "production": [
+      "NOT_RELEASED",
+      "RELEASE_PENDING",
+      "DEPLOYED_UNVERIFIED",
+      "PRODUCTION_VERIFIED",
+      "BLOCKED",
+      "ROLLED_BACK"
+    ],
+    "closure_rule": "REQUIRED只有实施OWNER_ACCEPTED且云端PRODUCTION_VERIFIED并匹配实际manifest才可CLOSED；EXCLUDED必须有直接人类/有效基线裁决；不能从附加报告提议推定裁决。"
+  },
+  "not_implemented_this_turn": [
+    "任何业务返修",
+    "需求落实/冻结/发布新自动门禁代码",
+    "账号/知识/规则/迁移变更",
+    "任何新生产部署",
+    "真实患者/现场医疗动作"
+  ],
+  "self_review_limits": "本轮自复核是现状证据与方案一致性审查，不是本人高风险治理候选独立最终验收。"
+}

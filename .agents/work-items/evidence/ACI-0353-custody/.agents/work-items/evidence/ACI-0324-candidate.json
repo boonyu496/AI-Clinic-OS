@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0324",
+  "requirement_id": "REQ-W04",
+  "candidate_sha": "945a4ea2062fe2dd9d12fc4fb976c64b82c6c7b0",
+  "parent_sha": "1ba00649a3a3fe7e1f4c401675721807655b38d9",
+  "review_base_sha": "b2a90a3e64a1cab1a5c313eb83538f67843163c5",
+  "source_base_sha": "b2a90a3e64a1cab1a5c313eb83538f67843163c5",
+  "tree_sha": "8c2c5c8d8914e1960e069feaeee216a913af16a6",
+  "branch": "codex/aci0324-diagnosis-catalog",
+  "implementation_worktree": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System",
+  "changed_paths": 33,
+  "files": {
+    ".agents/work-items/ACI-0324.json": {
+      "git_blob": "b04165539f83d181c07ac9ac40b86a2fdbacf521",
+      "raw_sha256": "dba07ac3d636afc2f5d131612578d2a72ebbc7edcbe16bb6677574e89a01e06f"
+    },
+    ".agents/work-items/agent-outputs/ACI-0324.json": {
+      "git_blob": "be1ee782bf124fa107eb8983f340681f73b1343a",
+      "raw_sha256": "1c2bf3f4b9a1575f8c193beb6fe55c571df6be78377edbeb2a9f57bedf5a7b52"
+    },
+    ".agents/work-items/evidence/ACI-0324-implementation-tests.json": {
+      "git_blob": "e4601d2eac7efe14f2ad864ec430a208a237465f",
+      "raw_sha256": "f773c06e944e4dd3f7415f4e4c2fc2028819cb00942028e52e08fe9d60cb900d"
+    },
+    ".agents/work-items/evidence/ACI-0324-owner-next-task-request.md": {
+      "git_blob": "5d343b00522cef1b35b4c6bc67606c0070141180",
+      "raw_sha256": "6aee2cf3ca9ec32b232d55a33f843a7849dce6357473ff537588eff22a4adc36"
+    },
+    ".agents/work-items/evidence/ACI-0324-source-and-boundary.json": {
+      "git_blob": "41bda5dec9c78f4023001972654d26e62772f14a",
+      "raw_sha256": "3505ebac0a09b5e80d8c290b90ea65f81be1fc351c23c1346949129fd319f5aa"
+    },
+    ".agents/work-items/evidence/ACI-0324-tests/actual-source.txt": {
+      "git_blob": "136085245ce5bdb437ef585b99af1e5164970c77",
+      "raw_sha256": "c3e6395d8561e712644026e34d582ae03e7de63b249cd29590efa4f350fdd47b"
+    },
+    ".agents/work-items/evidence/ACI-0324-tests/build.txt": {
+      "git_blob": "86e6d7df43ae771e820d29e24dff488ad6040a68",
+      "raw_sha256": "d31e22cfca7ccf692f66708b845678eec0bf686ac677bab9a25139f57a3da9b6"
+    },
+    ".agents/work-items/evidence/ACI-0324-tests/clinical80.txt": {
+      "git_blob": "4df8bc22869a5608dddb06aec240585314bf2256",
+      "raw_sha256": "b1c5af8893ba0d7432a6d41d774cac5ff61f9a5d70a898496af0f208a4e30325"
+    },
+    ".agents/work-items/evidence/ACI-0324-tests/lint.txt": {
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".agents/work-items/evidence/ACI-0324-tests/overwrite-rejection.txt": {
+      "git_blob": "b9d1090ef32cadf4708ec725d1f04befcddc5565",
+      "raw_sha256": "3f35e269bd677264190627f7b82678ed2d7826dd54de06903be4157b02bcefbc"
+    },
+    ".agents/work-items/evidence/ACI-0324-tests/preview31.txt": {
+      "git_blob": "cbdfe38c8231c9fcea2718b7e9654b74f67988d4",
+      "raw_sha256": "48429e4de9146a31653a635c49914d2a92e8bec7772f9c8c7f818931b132bb6c"
+    },
+    ".agents/work-items/evidence/ACI-0324-tests/python9.txt": {
+      "git_blob": "8bbdcf0feaf7eefec2ebfcb0a33c94ef73783485",
+      "raw_sha256": "38a3effb0a7670e3838b854b1d88eb84ea17c679b7644a209f810ecf02ce82c7"
+    },
+    ".agents/work-items/evidence/ACI-0324-tests/reader-hash.txt": {
+      "git_blob": "ae7306815b0a5d702ed81814ab752662326b9286",
+      "raw_sha256": "a78f5f713df29766a3bc0c4ccabe9841bb2bb130732aad6cf0f527535c7b22c6"
+    },
+    ".agents/work-items/handoffs/ACI-0324.md": {
+      "git_blob": "70c97fb8d999a57027fbf48e21e4f59ac615275e",
+      "raw_sha256": "0d1780313871a6514c994f6404573c35100c3808ea5ed52e64c7ee0924ea0ce3"
+    },
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md": {
+      "git_blob": "7e25dc9e206f96c8489ee4ea998d212757d7867f",
+      "raw_sha256": "ab123ec09129ccd7e44bb1aca82249ce5a2250598704402a78238dcbcc7b4433"
+    },
+    ".agents/work-items/task-requests/ACI-0324.json": {
+      "git_blob": "3b543d92473774092974bc887cc0d8836df94b8b",
+      "raw_sha256": "34322cb427071386fdcadfc93441500ef613dc0e7cecc28d02faa263cb586824"
+    },
+    ".gitattributes": {
+      "git_blob": "398ed3d591959ed131aa3cf8a4afdcde5951478f",
+      "raw_sha256": "ccd4a193596b13bb30dde30dee4b4c5965ad4b4ad8b784cefeaef2055b3501af"
+    },
+    "AI-HANDOFF.md": {
+      "git_blob": "15219c510fc32547095dfe6e72a920a772eb7cdf",
+      "raw_sha256": "7e6b0984970d76fea81a7661f6a39f37261a3a77a93a7193887f96e3ca37f5f2"
+    },
+    "AI-ONDUTY.md": {
+      "git_blob": "50e20ad681024193fcd057d58adf2e8f50f22b6d",
+      "raw_sha256": "648a321ece48e6d2f46cdf0edf5abb7ae900cf1ec3e1a79f0f726026101ebeef"
+    },
+    "docs/03-FHIR-DATA-MODEL.md": {
+      "git_blob": "289821fb2eefbeb20d93c34760a5e3b69b8c0c06",
+      "raw_sha256": "17dde3bffca1e108ae369b15239cba840a44ffd941a88d3233818a22e6b3a05f"
+    },
+    "docs/16-TEST-STRATEGY.md": {
+      "git_blob": "43af2f74e5bd177e0952cdd02365c12b94e7bc12",
+      "raw_sha256": "6c5ba56f010ba662fed380b4242fde5c6382aa3702f424f863faf67318ad34ea"
+    },
+    "docs/README.md": {
+      "git_blob": "6f6d9971315a1888b82c8e760f4d4d2736f95e4b",
+      "raw_sha256": "a243f9a04c0ff425dff54d093d6c27283d571499442884e60c646ceb4d3cad6d"
+    },
+    "docs/governance/ACI-0324-W04-DIAGNOSIS-SOURCE-PREVIEW.md": {
+      "git_blob": "01b2f5389a53391e4a381780b47469c25e2b8584",
+      "raw_sha256": "3b4aa2066c69b93a8bfc53c843085575cfa926c6a4727c7b7536bf7fefa27dda"
+    },
+    "docs/governance/NEXT-TASK-ROADMAP.md": {
+      "git_blob": "d791224cd62c0c45b57769375f0684f35f80d852",
+      "raw_sha256": "b5e1a0467c40214155dd47e4f3e260c10bf07e1f64e20b83dc0d692084587176"
+    },
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json": {
+      "git_blob": "0293ea9bc63d4d96a7c61d4f2b93262bc70b1dd7",
+      "raw_sha256": "b2450a78b07787e91ca3c9cf747bdf7e5a56a17417eb1c69383a19a05fbee4ce"
+    },
+    "services/integration/src/domain/diagnosis-catalog-preview.test.ts": {
+      "git_blob": "d14943682e378a0823c6362249a31453a5402c13",
+      "raw_sha256": "db33660275c5740c7637fb253beda5e55f76af90c0007e0aa06b41729686e8af"
+    },
+    "services/integration/src/domain/diagnosis-catalog-preview.ts": {
+      "git_blob": "cb080eb1a2eb799c022fd387bf0c2a1c1454f61d",
+      "raw_sha256": "c1cf195d88f294e6905b2ef0284caba89c5ce3a6ac94636767f3390e8b28bfd0"
+    },
+    "services/integration/src/domain/diagnosis-source-registry.json": {
+      "git_blob": "80d904800670268d13c970228bfd757a1d0f88e9",
+      "raw_sha256": "124f6d4320ad50f1a926767c522a6386c961286cd04bd868a8dbbc595727ae15"
+    },
+    "third-party-reference/xlrd-diagnosis-preview.md": {
+      "git_blob": "9ce02b807318dbd4b53a81a6c7d6ddd651c6d37e",
+      "raw_sha256": "946fe611856b1336c172a7acda3f151d07dcac1464677b2fe468b766765042b1"
+    },
+    "tools/knowledge-ingestion/README.md": {
+      "git_blob": "8edec68d799dda92e91faff83b4bce6f58a404e4",
+      "raw_sha256": "ccbf4aa8c20d4ac47ef54a1ea976e7cd587eb28fd0d6e306532652cb56df4325"
+    },
+    "tools/knowledge-ingestion/requirements-diagnosis-preview.txt": {
+      "git_blob": "d48f87ebca22583536c7eb43143f5d88d89be9dd",
+      "raw_sha256": "54df92ba025e6d1f1e73725c74072087cf462b8de45306e0d1fb9a788e1b7ec3"
+    },
+    "tools/knowledge-ingestion/scripts/parse_diagnosis_catalog.py": {
+      "git_blob": "17a68758354b10f18bc42b8163f9bba5c097e365",
+      "raw_sha256": "b1a82c07eaddb8b2d9a367f1ba8cc0946b613ebb1c58b7387fd6612d69af17eb"
+    },
+    "tools/knowledge-ingestion/scripts/test_diagnosis_catalog.py": {
+      "git_blob": "f5b51633480cd62adf9ecbbdfdd1a53c27e78f75",
+      "raw_sha256": "122f8a4e45356ba6601d46cf4d74e7598dcedbad8c96bee1913177488a74afb8"
+    }
+  },
+  "initial_draft_preserved": "1ba00649a3a3fe7e1f4c401675721807655b38d9",
+  "last_commit_governance_only": true,
+  "status": "AWAITING_INDEPENDENT_VALIDATION",
+  "full_W04_status": "PARTIAL_NOT_RELEASED",
+  "evidence_grade": "ACTUAL_OFFLINE_XLS_DRAFT_PLUS_CONTROLLED_CONTRACT_NOT_CURRENT_CATALOG_FHIR_OR_E2E",
+  "independent_validation_completed": false,
+  "owner_accepted": false,
+  "deployed": false,
+  "pushed": false,
+  "shared_merge": false,
+  "source_in_git": false,
+  "release_gate": "EXPECTED_REJECTION_UNAPPROVED_BEHAVIOR_PATHS",
+  "integrity_sha256": "2b2657594fd420473b1b30f0342e1624471d4b0cd2b5d52a2ed8302d7fef209d"
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-034601",
+  "work_item_id": "ACI-0346",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-09T17:55:08.722416+08:00",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0346-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "aa6015ab92be6a8e1b0ecf7402b9e55a977039bb5bc0d6aadfe31cd3cae802c3"
+  },
+  "accepted_candidate": {
+    "commit_sha": "c9313f0cef1394d023114cbc4369843ea456fad8",
+    "parent_sha": "59a3abfce5ce52b08d7ebad4239d5f70366a6c05",
+    "review_base_sha": "9b462113539a70c4ab377ba7de0f068ffc374b0d",
+    "tree_sha": "328c4142e8163df850e9e97b47ccb22c2b42d241",
+    "validation_report": "VR-034601"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0346-VR-034601.json",
+      "integrity_sha256": "3a16c91237436e0ab99a89191d965209df3ce70a1a277fb3d89c783352a22800"
+    }
+  ],
+  "acceptance_scope": "W02/W24 main管理员保护能力/403根因及具体处理方案OWNER_ACCEPTED：33metadata路径、业务/控制0变化；8项为未来配置验收矩阵未执行，实际保护门禁仍BLOCKED_EXTERNAL_ENTITLEMENT，非规则安装或合并/部署批准。",
+  "remaining_gates": [
+    "外部阻断状态：私有仓库保护功能受限于 GitHub 套餐计划（BLOCKED_EXTERNAL_ENTITLEMENT）",
+    "PR #3 保持未合并状态（未执行 main 写入，未修改保护规则）",
+    "非生产发布批准（deployment_authorized === false）",
+    "真实西药说明书原件与官方许可包尚未取得（licensePack 仍为 null）",
+    "官方 2022 现行诊断目录全量原件未取得",
+    "完整 W12 与 W04 保持 PARTIAL，依赖门禁 W06/W13/W16 绝不越过，GO_LIVE_WITHHELD 保持",
+    "严格不代项目所有者进行最终验收，等待 project_owner@ai-clinic-os 人工门禁审查"
+  ],
+  "evidence_notes": [
+    "独立VR034601实际81合同；真实admin角色/三接口private产品能力阻断/PR-CI回读及具体方案被接受，原件保持。",
+    "签收不解除产品能力，也不批准规则政策空缺、订阅付款/公开仓库/保护写入/PR合并或生产。本次只续办接受并重新核下一步外部前置。"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B0",
+    "status": "RELEASE_PENDING",
+    "reason": "Owner must enable supported private protection capability; original effective-rule read/policy approval/enforcement acceptance and explicit merge authorization; clinical/production gates remain."
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "7c7154bc68cd628eb171f222c57aa08d3f83dd7ffa0ca0780c60756b6bb33dd5"
+}
