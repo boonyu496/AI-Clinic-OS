@@ -1,0 +1,120 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0334",
+  "correlation_id": "0334a001-2026-4316-a316-000000000002",
+  "causation_id": "0334a001-2026-4316-a316-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0334-owner-execution-request.md",
+        "integrity_sha256": "fcab1a6ba6917cead9d1fd88acf5cf6f6084d829cb0b21e3da0f62bd3d2222e7",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "直接下一任务授权，只本地受控metadata激活不构建上线"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "0334a001-2026-4316-a316-000000000001",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0334-owner-execution-request.md",
+      "integrity_sha256": "fcab1a6ba6917cead9d1fd88acf5cf6f6084d829cb0b21e3da0f62bd3d2222e7",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "直接下一任务授权，只本地受控metadata激活不构建上线"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0334-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0334-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W02/W24 REL-01/REL-03：已接受selector2受控metadata激活，只绑定AP-033301；验证原字段/23必交/873路径/控制字节及缺旧AP拒绝，不改控制代码或临床生产权限。",
+  "non_goals": [
+    "不改控制/业务/schema/registry/custody/旧AP/VR/tag，selector只改最后AP引用",
+    "不build/push/merge/deploy/SSH/provider/Patient/生产DB，不动Clinic服务",
+    "新metadata不自验收，不签0331，B1七项与W04/W12 PARTIAL、GO_LIVE_WITHHELD保留"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0334.json",
+    ".agents/work-items/task-requests/ACI-0334.json",
+    ".agents/work-items/agent-outputs/ACI-0334.json",
+    ".agents/work-items/evidence/ACI-0334-*",
+    ".agents/work-items/evidence/accepted-scope-active.json",
+    ".agents/work-items/handoffs/ACI-0334.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/ACI-0333.json",
+    ".agents/work-items/handoffs/ACI-0333.md",
+    ".agents/work-items/approvals/ACI-0333-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0333-*",
+    ".agents/work-items/validation-reports/ACI-0333-VR-033301.*",
+    "docs/governance/ACI-0334-CONTROL-SCOPE-ACTIVATION.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".gitattributes",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md"
+  ],
+  "forbidden_actions": [
+    "不改控制/业务/schema/registry/custody/旧AP/VR/tag，selector只改最后AP引用",
+    "不build/push/merge/deploy/SSH/provider/Patient/生产DB，不动Clinic服务",
+    "新metadata不自验收，不签0331，B1七项与W04/W12 PARTIAL、GO_LIVE_WITHHELD保留"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0334-owner-execution-request.md",
+      "integrity_sha256": "fcab1a6ba6917cead9d1fd88acf5cf6f6084d829cb0b21e3da0f62bd3d2222e7",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "直接下一任务授权，只本地受控metadata激活不构建上线"
+    }
+  ],
+  "expected_outputs": [
+    "AP-033301绑定独立VR150/exact41/raw/self/tag，原版本及共享字节保全",
+    "实际来源入口和控制链23必交/873业务通过，原20必交/原字段/全控制字节/祖先/freeze绑定",
+    "缺/旧/错AP和原字段或控制/业务漂移拒绝，原150与schema/治理/精确候选证据齐备",
+    "仅来源门禁激活，不扩展构建/生产权限，新metadata交其他AI独立复核"
+  ],
+  "acceptance_criteria": [
+    "AP-033301绑定独立VR150/exact41/raw/self/tag，原版本及共享字节保全",
+    "实际来源入口和控制链23必交/873业务通过，原20必交/原字段/全控制字节/祖先/freeze绑定",
+    "缺/旧/错AP和原字段或控制/业务漂移拒绝，原150与schema/治理/精确候选证据齐备",
+    "仅来源门禁激活，不扩展构建/生产权限，新metadata交其他AI独立复核"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "29eaa7ab25e1bec89128fbbea74b8e8f0cff1cad095debb26abecf5b65d4efe0"
+}

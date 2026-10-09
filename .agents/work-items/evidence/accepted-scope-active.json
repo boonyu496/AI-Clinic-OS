@@ -18,5 +18,8 @@
       "integrity_sha256": "93286b127291713eef697269cf7c8f40bd9b17c85a1ca86a12c743cf163e73fc"
     }
   ],
-  "control_activation_acceptance_ref": null
+  "control_activation_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0333-owner-final-acceptance.json",
+    "integrity_sha256": "ad2c7c5dace18d5a98bfa0ca7f20416ddf884c0cd89ce4b43b46dcd665dab7ad"
+  }
 }

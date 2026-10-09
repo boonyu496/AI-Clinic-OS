@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "candidate": "d1fd6102b45f7ce0582124ec69c8ec20628cf9de",
+  "paths": 41,
+  "acceptance": "AP-033301",
+  "tag": "freeze/aci-0333-control-scope-successor-20261009",
+  "independent_tests": 150,
+  "deployment_authorized": false
+}
