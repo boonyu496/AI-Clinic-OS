@@ -349,4 +349,6 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 
 | ACI-0341 | ACCEPTED | [CI后继完整接受盘点](./ACI-0341.md) | codex@host |
 
-| ACI-0342 | AWAITING_VALIDATION | [完整接受registry](./ACI-0342.md) | codex@host |
+| ACI-0342 | ACCEPTED | [完整接受registry](./ACI-0342.md) | codex@host |
+
+| ACI-0343 | READY_FOR_IMPLEMENTATION | verification-release | [激活与集成源码整包](ACI-0343.md) |

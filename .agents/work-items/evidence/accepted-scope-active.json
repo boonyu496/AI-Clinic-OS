@@ -4,5 +4,8 @@
     "uri": "repo://.agents/work-items/evidence/ACI-0342-accepted-scope-v2.json",
     "integrity_sha256": "48b27bfd57528e2746d9e1354de5a3e9645ef0b3e8c765b1c6cecf251725e25d"
   },
-  "activation_acceptance_ref": null
+  "activation_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0342-owner-final-acceptance.json",
+    "integrity_sha256": "622afa46a2c0c7b194e2d171777ecafc85040a069b00296310201f68ca799582"
+  }
 }

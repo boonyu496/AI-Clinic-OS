@@ -183,3 +183,7 @@ AP-034001签收c37fdf8；[完整接受盘点](./governance/ACI-0341-ACCEPTED-SUC
 ## ACI-0341签收与ACI-0342完整范围清单
 
 AP-034101接受ef1dfe5b原inventory；[完整接受registry](./governance/ACI-0342-COMPLETE-ACCEPTED-SCOPE.md)（DRAFT/待独立复核）24版本/32义务/875业务/163控制，真实scope预检PASS；新registry activation=null、发布gate拒绝，未构建部署。
+
+## ACI-0342签收与ACI-0343整包准备
+
+AP-034201接受e59dceb5完整registry；[范围激活与干净源码整包](./governance/ACI-0343-INTEGRATED-SOURCE-PREPARATION.md)（DRAFT/实施中）集中完成受控激活、本地verify与离线恢复、全需求就绪核对；非生产发布。

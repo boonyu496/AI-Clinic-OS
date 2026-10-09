@@ -244,7 +244,8 @@
         "ACI-0339",
         "ACI-0340",
         "ACI-0341",
-        "ACI-0342"
+        "ACI-0342",
+        "ACI-0343"
       ],
       "allowed_change_paths": [
         ".agents/scripts/release-gate.mjs",
@@ -1011,7 +1012,21 @@
         ".agents/work-items/evidence/ACI-0342-tests/release-source-gate.txt",
         ".agents/work-items/evidence/ACI-0342-tests/scope-preflight.txt",
         ".agents/work-items/handoffs/ACI-0342.md",
-        "docs/governance/ACI-0342-COMPLETE-ACCEPTED-SCOPE.md"
+        "docs/governance/ACI-0342-COMPLETE-ACCEPTED-SCOPE.md",
+        ".agents/work-items/ACI-0343.json",
+        ".agents/work-items/approvals/ACI-0342-owner-final-acceptance.json",
+        ".agents/work-items/evidence/ACI-0342-accepted-freeze.json",
+        ".agents/work-items/evidence/ACI-0342-candidate.json",
+        ".agents/work-items/evidence/ACI-0342-owner-acceptance-and-next-request.md",
+        ".agents/work-items/evidence/ACI-0342-owner-acceptance-check.json",
+        ".agents/work-items/evidence/ACI-0342-pre-acceptance-work-item.json",
+        ".agents/work-items/evidence/ACI-0343-owner-execution-request.md",
+        ".agents/work-items/evidence/ACI-0343-selector-before.json",
+        ".agents/work-items/handoffs/ACI-0343.md",
+        ".agents/work-items/task-requests/ACI-0343.json",
+        ".agents/work-items/validation-reports/ACI-0342-VR-034201.json",
+        ".agents/work-items/validation-reports/ACI-0342-VR-034201.md",
+        "docs/governance/ACI-0343-INTEGRATED-SOURCE-PREPARATION.md"
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",
@@ -1038,7 +1053,7 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "AP-034101 accepts exact inventory0341; complete registry0342 preflight passes but awaits independent review/own owner AP and controlled activation. Formal source/remoteCI/protection/clinical/configuration/recovery/runtime gates remain open.",
+      "blocked_reason": "Complete registry owner accepted AP-034201; governed activation/source preparation in progress. New metadata requires independent review/own acceptance; actual remote/clinical/runtime gates open.",
       "next_action": "完整复核0342 registry，PASS交所有者后用自身AP-034201受控metadata激活；保留所有旧义务和原件，实际remote/临床/生产门禁另行满足。",
       "historical_claims": []
     },
@@ -2680,7 +2695,8 @@
         "ACI-0339",
         "ACI-0340",
         "ACI-0341",
-        "ACI-0342"
+        "ACI-0342",
+        "ACI-0343"
       ],
       "allowed_change_paths": [
         ".agents/work-items/ACI-0328.json",
@@ -3525,7 +3541,21 @@
         ".agents/work-items/evidence/ACI-0342-tests/release-source-gate.txt",
         ".agents/work-items/evidence/ACI-0342-tests/scope-preflight.txt",
         ".agents/work-items/handoffs/ACI-0342.md",
-        "docs/governance/ACI-0342-COMPLETE-ACCEPTED-SCOPE.md"
+        "docs/governance/ACI-0342-COMPLETE-ACCEPTED-SCOPE.md",
+        ".agents/work-items/ACI-0343.json",
+        ".agents/work-items/approvals/ACI-0342-owner-final-acceptance.json",
+        ".agents/work-items/evidence/ACI-0342-accepted-freeze.json",
+        ".agents/work-items/evidence/ACI-0342-candidate.json",
+        ".agents/work-items/evidence/ACI-0342-owner-acceptance-and-next-request.md",
+        ".agents/work-items/evidence/ACI-0342-owner-acceptance-check.json",
+        ".agents/work-items/evidence/ACI-0342-pre-acceptance-work-item.json",
+        ".agents/work-items/evidence/ACI-0343-owner-execution-request.md",
+        ".agents/work-items/evidence/ACI-0343-selector-before.json",
+        ".agents/work-items/handoffs/ACI-0343.md",
+        ".agents/work-items/task-requests/ACI-0343.json",
+        ".agents/work-items/validation-reports/ACI-0342-VR-034201.json",
+        ".agents/work-items/validation-reports/ACI-0342-VR-034201.md",
+        "docs/governance/ACI-0343-INTEGRATED-SOURCE-PREPARATION.md"
       ],
       "release_batch_id": "B7",
       "target_environment": "https://clinic.boonai.cn/",
@@ -3556,7 +3586,7 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "AP-034101 accepts exact inventory0341; complete registry0342 preflight passes but awaits independent review/own owner AP and controlled activation. Formal source/remoteCI/protection/clinical/configuration/recovery/runtime gates remain open.",
+      "blocked_reason": "Complete registry owner accepted AP-034201; governed activation/source preparation in progress. New metadata requires independent review/own acceptance; actual remote/clinical/runtime gates open.",
       "next_action": "完整复核0342 registry，PASS交所有者后用自身AP-034201受控metadata激活；保留所有旧义务和原件，实际remote/临床/生产门禁另行满足。",
       "historical_claims": []
     }

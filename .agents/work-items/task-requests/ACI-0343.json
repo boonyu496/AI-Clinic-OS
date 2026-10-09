@@ -1,0 +1,126 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0343",
+  "correlation_id": "0343a001-2026-4316-a316-000000000002",
+  "causation_id": "0343a001-2026-4316-a316-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0343-owner-execution-request.md",
+        "integrity_sha256": "b0ad74b1d0e8a7d4722d52c2a771d20171ca9c92f7a6cb01d9e32d8bdeaace32",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "所有者同一交付链扩大后继授权；local验证build/离线恢复不是正式release"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "0343a001-2026-4316-a316-000000000001",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0343-owner-execution-request.md",
+      "integrity_sha256": "b0ad74b1d0e8a7d4722d52c2a771d20171ca9c92f7a6cb01d9e32d8bdeaace32",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "所有者同一交付链扩大后继授权；local验证build/离线恢复不是正式release"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0343-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0343-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W02/W24 REL-01/REL-03/B0整包：签收完整registry0342后，仅隔离selector activation引用真实AP-034201；实测来源正负例、全本地verify/typecheck/test/build及Linux161；自包含Git bundle与真实接受证据离线恢复、更新全30需求/8批次就绪材料。只准备可独立复核的干净集成源，不自行接受新metadata或发布。",
+  "non_goals": [
+    "业务/控制/schema/API/迁移/依赖及旧registry/custody/AP/VR/tag不改；不以本地来源PASS或软件自测当正式source批准/生产就绪",
+    "共享selector不改；不运行正式release build/deploy，不写远端/触发CI/push/merge/PR/SSH/改保护；不触碰Provider/Patient/生产DB或Clinic服务",
+    "W04/W12真实原件/许可/临床纳入未齐保持PARTIAL；W06/W13/W16依赖与GO_LIVE_WITHHELD保持"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0343.json",
+    ".agents/work-items/task-requests/ACI-0343.json",
+    ".agents/work-items/agent-outputs/ACI-0343.json",
+    ".agents/work-items/evidence/ACI-0343-*",
+    ".agents/work-items/evidence/accepted-scope-active.json",
+    ".agents/work-items/handoffs/ACI-0343.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/ACI-0342.json",
+    ".agents/work-items/handoffs/ACI-0342.md",
+    ".agents/work-items/approvals/ACI-0342-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0342-accepted-freeze.json",
+    ".agents/work-items/evidence/ACI-0342-owner-acceptance-and-next-request.md",
+    ".agents/work-items/evidence/ACI-0342-owner-acceptance-check.json",
+    ".agents/work-items/evidence/ACI-0342-pre-acceptance-work-item.json",
+    ".agents/work-items/evidence/ACI-0342-candidate.json",
+    ".agents/work-items/validation-reports/ACI-0342-VR-034201.*",
+    "docs/governance/ACI-0343-INTEGRATED-SOURCE-PREPARATION.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".gitattributes",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md"
+  ],
+  "forbidden_actions": [
+    "业务/控制/schema/API/迁移/依赖及旧registry/custody/AP/VR/tag不改；不以本地来源PASS或软件自测当正式source批准/生产就绪",
+    "共享selector不改；不运行正式release build/deploy，不写远端/触发CI/push/merge/PR/SSH/改保护；不触碰Provider/Patient/生产DB或Clinic服务",
+    "W04/W12真实原件/许可/临床纳入未齐保持PARTIAL；W06/W13/W16依赖与GO_LIVE_WITHHELD保持"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0343-owner-execution-request.md",
+      "integrity_sha256": "b0ad74b1d0e8a7d4722d52c2a771d20171ca9c92f7a6cb01d9e32d8bdeaace32",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "所有者同一交付链扩大后继授权；local验证build/离线恢复不是正式release"
+    }
+  ],
+  "expected_outputs": [
+    "AP-034201精确绑定205路径/原Parent/tree/raw/self/VR034201和freeze，独立81与实施161分列",
+    "隔离selector仅activation_acceptance_ref变化；原完整registry24/32/875及163控制和原件字节保持，来源入口PASS；缺/旧/错AP、原件/源码/控制漂移拒绝",
+    "整套pnpm verify在记录的干净checkpoint执行，适用Linux161/0skip；明确局测与77真实边界未执行，不升级集成/E2E/production",
+    "源码Git bundle自包含恢复，无原对象依赖；真AP/VR原件POSIX恢复、损坏拒绝；全30需求/8批次与外部阻断归属明示",
+    "schema/治理/格式/lint/精确ledger及共享保全、三层中文交接完整，新候选待不同AI复核与所有者，非发布"
+  ],
+  "acceptance_criteria": [
+    "AP-034201精确绑定205路径/原Parent/tree/raw/self/VR034201和freeze，独立81与实施161分列",
+    "隔离selector仅activation_acceptance_ref变化；原完整registry24/32/875及163控制和原件字节保持，来源入口PASS；缺/旧/错AP、原件/源码/控制漂移拒绝",
+    "整套pnpm verify在记录的干净checkpoint执行，适用Linux161/0skip；明确局测与77真实边界未执行，不升级集成/E2E/production",
+    "源码Git bundle自包含恢复，无原对象依赖；真AP/VR原件POSIX恢复、损坏拒绝；全30需求/8批次与外部阻断归属明示",
+    "schema/治理/格式/lint/精确ledger及共享保全、三层中文交接完整，新候选待不同AI复核与所有者，非发布"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "76c27b3827ece9ea95d7cbda7e1bfd1ec4b4127ecbd0eae98d74ec2b9b7f9ebf"
+}

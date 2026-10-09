@@ -459,3 +459,7 @@ AP-034001/freeze接受c37fdf8本地CI返修。0341完成全量接受inventory（
 ## ACI-0341签收与ACI-0342完整registry
 
 AP-034101/freeze接受ef1dfe5b盘点。0342依既有schema/门禁建立24版本/32义务/875业务的完整registry和原件根，163控制不改，隔离注册activation=null。下一不同AI exact复核/PASS交所有者；只有本registry自身AP-034201才可授权后继metadata激活，不能用盘点AP。实际newsource remoteCI/保护/许可/临床/配置/签名/批次/生产DB恢复/runtime仍单独满足，W04/W12 PARTIAL、GO_LIVE_WITHHELD。
+
+## ACI-0342签收与ACI-0343集成交付链
+
+AP-034201签收完整registry；0343受控接入真实自身AP并完成全本地verify/源码证据离线恢复/全30需求8批次核对，新整包独立复核后所有者；正式remoteCI/保护/临床许可/配置/签名/DB恢复/runtime另门禁。
