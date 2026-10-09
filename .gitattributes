@@ -166,3 +166,7 @@ docs/governance/ACI-0322-NEXT-TASK-PREPARATION.md -whitespace -text
 
 # Preserve exact historical WorkItem bytes in ACI0348 evidence custody
 .agents/work-items/evidence/ACI-0348-frozen-work-items/** -text -whitespace
+
+.agents/work-items/validation-reports/ACI-0348-VR-034801.* -text -whitespace
+.agents/work-items/evidence/ACI-0349-* -text -whitespace
+.agents/work-items/evidence/ACI-0349-*/** -text -whitespace

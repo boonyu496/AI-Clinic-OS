@@ -1,0 +1,112 @@
+{
+  "work_item_id": "ACI-0348",
+  "candidate": "6f44b0aa0fb1138f7c91ad710b13d0d8523ef1f7",
+  "parent": "1fb05e4df1ed9907433575bba692310779a8e999",
+  "review_base": "313c19b4a358838ad4567da3c26e7f874d397b49",
+  "tree": "6ac195f461e35bbdde3b0fb56bdcb51ae591517c",
+  "changed_paths": 66,
+  "business_control_changes": 0,
+  "accepted_records": 30,
+  "required_items": 37,
+  "business_paths": 876,
+  "control_paths": 163,
+  "original_reference_edges": 203,
+  "committed_candidate_replay": {
+    "result": "PASS",
+    "accepted_records": 30,
+    "required_items": 37,
+    "business_paths": 876,
+    "control_paths": 163,
+    "original_reference_edges": 203,
+    "negative_cases": [
+      {
+        "case": "missing_business_path",
+        "rejection": "BUSINESS_INVENTORY"
+      },
+      {
+        "case": "altered_business_byte",
+        "rejection": "BUSINESS_INVENTORY"
+      },
+      {
+        "case": "missing_control_path",
+        "rejection": "CONTROL_INVENTORY"
+      },
+      {
+        "case": "missing_legacy_obligation",
+        "rejection": "REQUIRED_OMISSION"
+      },
+      {
+        "case": "omitted_accepted_record",
+        "rejection": "RECORD_OMISSION"
+      },
+      {
+        "case": "wrong_exact_candidate",
+        "rejection": "ACCEPTANCE_VERSION"
+      },
+      {
+        "case": "unreviewed_inventory_activation",
+        "rejection": "UNAUTHORIZED_ACTIVATION"
+      }
+    ]
+  },
+  "all_30_frozen_work_items_actual_git_bytes_match_original_candidates": true,
+  "all_changed_git_blob_and_raw_bytes_equal": true,
+  "linux_root_contract_tests": 161,
+  "contracts_repeated_after_correction": false,
+  "reason_not_repeated": "Only new archival folder text attribute, exact historical copy byte normalization and task metadata; original six contract implementations/fixtures unchanged. Real Git replay and seven negatives rerun after corrective commit.",
+  "strict_schemas": 3,
+  "actual_post_commit_checks": [
+    {
+      "command": "exact-changed-path-coverage",
+      "base": "313c19b4a358838ad4567da3c26e7f874d397b49",
+      "exit_code": 0,
+      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=66"
+    },
+    {
+      "command": "exact-changed-path-coverage",
+      "base": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+      "exit_code": 0,
+      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=1658"
+    },
+    {
+      "command": "exact-r2-source-release-gate",
+      "source": "6f44b0aa0fb1138f7c91ad710b13d0d8523ef1f7",
+      "exit_code": 1,
+      "expected_result": "NOT_YET_REGISTERED_SUCCESSOR_SOURCE",
+      "output": "RELEASE_GATE=FAIL SCOPE_UNKNOWN_BEHAVIOR_PATH",
+      "github_pro_dependency": false
+    }
+  ],
+  "shared_checks": [
+    {
+      "command": "check-work-items",
+      "exit_code": 0,
+      "output": "CONSTRUCTION_WORK_ITEMS=PASS\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DISABLED"
+    },
+    {
+      "command": "check-handoffs",
+      "exit_code": 0,
+      "output": "HANDOFF_CONTINUITY=PASS\ntasks=221"
+    },
+    {
+      "command": "check-request-fulfillment",
+      "exit_code": 1,
+      "output": "REQUEST_FULFILLMENT=FAIL\nREQ-W02: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W03 implementation evidence: invalid evidence reference\nREQ-W03: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W03: dependency not OWNER_ACCEPTED REQ-W02\nREQ-W04: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W05 implementation evidence: invalid evidence reference\nREQ-W05: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W07 implementation evidence: invalid evidence reference\nREQ-W07: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W11: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W11: dependency not OWNER_ACCEPTED REQ-W02\nREQ-W12: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W12: dependency not OWNER_ACCEPTED REQ-W03\nREQ-W24: dependency not OWNER_ACCEPTED REQ-W02"
+    }
+  ],
+  "shared_head_index_protected_preserved": 1999,
+  "old_tags_preserved": 36,
+  "unchanged_original_source_inputs": 1040,
+  "registry_selector_preserved": true,
+  "owner_acceptance": "AP-034701 exact313",
+  "new_inventory_self_accepted": false,
+  "github_pro": "OPTIONAL_NOT_A_GATE",
+  "supersedes_unaccepted_candidate": "1fb05e4df1ed9907433575bba692310779a8e999",
+  "prior_pin_and_final_check_preserved": true,
+  "scope_activated": false,
+  "remote_mutated": false,
+  "merge": false,
+  "deploy": false,
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "322cae418264e178b54a6d1b1b5391fcef5804360e3766d8ad22468913e73009"
+}

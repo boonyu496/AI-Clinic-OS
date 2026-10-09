@@ -1,0 +1,18 @@
+{
+  "result": "PASS",
+  "candidate_sha": "6f44b0aa0fb1138f7c91ad710b13d0d8523ef1f7",
+  "parent_sha": "1fb05e4df1ed9907433575bba692310779a8e999",
+  "tree_sha": "6ac195f461e35bbdde3b0fb56bdcb51ae591517c",
+  "paths": 66,
+  "acceptance_id": "AP-034801",
+  "independent_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0348-VR-034801.json",
+    "integrity_sha256": "07b248c291a2288245d9be20fbe0e2ec314f96205ac42968389cbd5df4d0a042"
+  },
+  "independent_contract_tests": 81,
+  "implementation_contract_tests": 161,
+  "tag": "freeze/aci-0348-scribe-successor-inventory-20261009",
+  "github_pro": "OPTIONAL_NOT_A_GATE",
+  "deployment_authorized": false,
+  "integrity_sha256": "c1547fd1674352378b48bcfa505294c18a8875c19a81cd52b1502ff1e32aa52e"
+}
