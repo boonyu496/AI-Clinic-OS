@@ -1,0 +1,26 @@
+{
+  "result": "PASS",
+  "work_item_id": "ACI-0350",
+  "review_base": "b7e8a583bc552709641ed50f90d343e42371e31f",
+  "business_control_input_count": 1040,
+  "business_control_schema_dependency_changes": 0,
+  "old_committed_accepted_evidence_AP_VR_bytes_preserved": true,
+  "old_tags_preserved": 38,
+  "new_tag_source": "b7e8a583bc552709641ed50f90d343e42371e31f",
+  "old_registry_bytes_preserved": true,
+  "old_selector_original_byte_snapshot": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0350-prior-active-selector.json",
+    "integrity_sha256": "fe5b657e7ad3d343b0f3a45277bc0ea2fef4577f3119b9f5d0d9175543fe1e20"
+  },
+  "only_selector_field_changed": "activation_acceptance_ref",
+  "new_activation_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0349-owner-final-acceptance.json",
+    "integrity_sha256": "9d32dc6ae18966d182b633ba14165060045a60e53dccc1678666d05a0f0a72b7"
+  },
+  "shared_selector_changed": false,
+  "plan_tasks": 30,
+  "release_batches": 8,
+  "owner_github_pro": "OPTIONAL_NOT_A_GATE",
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "756317a43a63a27a18b22abc4e761b69cbab30376b7809ee1321a8a1678fa7a1"
+}

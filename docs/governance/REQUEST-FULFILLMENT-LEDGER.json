@@ -320,7 +320,8 @@
         "ACI-0346",
         "ACI-0347",
         "ACI-0348",
-        "ACI-0349"
+        "ACI-0349",
+        "ACI-0350"
       ],
       "allowed_change_paths": [
         ".agents/scripts/release-gate.mjs",
@@ -1548,7 +1549,34 @@
         ".agents/work-items/handoffs/ACI-0349.md",
         "docs/governance/ACI-0349-SCRIBE-ACCEPTED-SCOPE.md",
         ".agents/work-items/evidence/ACI-0349-governance-checks.json",
-        ".agents/work-items/evidence/ACI-0349-source-preservation.json"
+        ".agents/work-items/evidence/ACI-0349-source-preservation.json",
+        ".agents/work-items/ACI-0350.json",
+        ".agents/work-items/approvals/ACI-0349-owner-final-acceptance.json",
+        ".agents/work-items/evidence/ACI-0349-accepted-freeze.json",
+        ".agents/work-items/evidence/ACI-0349-candidate.json",
+        ".agents/work-items/evidence/ACI-0349-final-check.json",
+        ".agents/work-items/evidence/ACI-0349-owner-acceptance-and-next-request.md",
+        ".agents/work-items/evidence/ACI-0349-owner-acceptance-check.json",
+        ".agents/work-items/evidence/ACI-0349-pre-acceptance-work-item.json",
+        ".agents/work-items/evidence/ACI-0350-owner-execution-request.md",
+        ".agents/work-items/evidence/ACI-0350-prior-active-selector.json",
+        ".agents/work-items/task-requests/ACI-0350.json",
+        ".agents/work-items/validation-reports/ACI-0349-VR-034901.json",
+        ".agents/work-items/validation-reports/ACI-0349-VR-034901.md",
+        ".agents/work-items/agent-outputs/ACI-0350.json",
+        ".agents/work-items/evidence/ACI-0350-implementation-tests.json",
+        ".agents/work-items/evidence/ACI-0350-readiness/README.md",
+        ".agents/work-items/evidence/ACI-0350-readiness/ledger-snapshot.json",
+        ".agents/work-items/evidence/ACI-0350-readiness/plan-queue-snapshot.json",
+        ".agents/work-items/evidence/ACI-0350-readiness/result.json",
+        ".agents/work-items/evidence/ACI-0350-tests/activation-probe-result.json",
+        ".agents/work-items/evidence/ACI-0350-tests/activation-probe.mjs",
+        ".agents/work-items/evidence/ACI-0350-tests/harness-notes.json",
+        ".agents/work-items/evidence/ACI-0350-tests/linux-contract-tests.txt",
+        ".agents/work-items/handoffs/ACI-0350.md",
+        "docs/governance/ACI-0350-SCRIBE-SCOPE-ACTIVATION.md",
+        ".agents/work-items/evidence/ACI-0350-governance-checks.json",
+        ".agents/work-items/evidence/ACI-0350-source-preservation.json"
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",
@@ -1561,8 +1589,8 @@
         "integrity_sha256": "16a649aac65565e7156c123fd7de95c55a9532274c1513154279b47338e73dd3"
       },
       "implementation_evidence_ref": {
-        "uri": "repo://.agents/work-items/evidence/ACI-0349-implementation-tests.json",
-        "integrity_sha256": "0fd56bab148bef6eef6fc0ce5ebad1ae57bcd5500ffd898fe002a2430914afe6"
+        "uri": "repo://.agents/work-items/evidence/ACI-0350-implementation-tests.json",
+        "integrity_sha256": "729bdc77a2f365e7b48ca5372260cc6ee31a01e5b3c60b0afe90b93e50e0f34f"
       },
       "candidate_sha": "75c4ecd327599a341beedc6abc680de73d3423ad",
       "validation_ref": {
@@ -1575,8 +1603,8 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "AP034801 accepts exact6f44 inventory. ACI0349 complete registry 31 accepted/39 mandatory/876 business/190 original refs, 163 controls preserved: real source preflight and 9 AP-Git refusals PASS, activation null pending own independent review/owner AP and controlled activation. GitHub Pro optional never a project gate; applicable clinical/runtime/exact-artifact release authorization remains.",
-      "next_action": "不同AI以6f44为review_base复核新完整registry/原件/31接受39义务876业务163控制/activation=null及9拒绝，PASS交owner。仅新registry自己的AP034901才能后继受控激活，保存旧控制接受链/全量功能；Pro可选不阻断项目，继续具备实际前置的软件任务。",
+      "blocked_reason": "AP034901 accepts exactb7 complete registry. ACI0350 own-AP controlled local activation 39 mandatory/876 business, 31 accepted/163 controls/190 originals preserved: positive and 13 actual AP-Git refusals, Linux161 and complete30/8 readiness PASS. Successor independent review/own owner AP pending; applicable physical/ASR/runtime clinical/license/actual-artifact release authorization remains. GitHub Pro optional never a project gate.",
+      "next_action": "不同AI以b7为review_base复核本清单自身AP激活、39义务876业务163控制190原件及13拒绝/30任务8批次/共享保全，PASS交owner接受本0350。随后按readiness实际前置继续软件任务，Pro可选不阻断；不升完整W11/W04/W12或临床/生产状态。",
       "historical_claims": []
     },
     {
@@ -2203,7 +2231,8 @@
         "ACI-0321",
         "ACI-0347",
         "ACI-0348",
-        "ACI-0349"
+        "ACI-0349",
+        "ACI-0350"
       ],
       "allowed_change_paths": [
         "services/integration/src/database/clinical-scribe-capture-repository.ts",
@@ -2572,7 +2601,34 @@
         ".agents/work-items/handoffs/ACI-0349.md",
         "docs/governance/ACI-0349-SCRIBE-ACCEPTED-SCOPE.md",
         ".agents/work-items/evidence/ACI-0349-governance-checks.json",
-        ".agents/work-items/evidence/ACI-0349-source-preservation.json"
+        ".agents/work-items/evidence/ACI-0349-source-preservation.json",
+        ".agents/work-items/ACI-0350.json",
+        ".agents/work-items/approvals/ACI-0349-owner-final-acceptance.json",
+        ".agents/work-items/evidence/ACI-0349-accepted-freeze.json",
+        ".agents/work-items/evidence/ACI-0349-candidate.json",
+        ".agents/work-items/evidence/ACI-0349-final-check.json",
+        ".agents/work-items/evidence/ACI-0349-owner-acceptance-and-next-request.md",
+        ".agents/work-items/evidence/ACI-0349-owner-acceptance-check.json",
+        ".agents/work-items/evidence/ACI-0349-pre-acceptance-work-item.json",
+        ".agents/work-items/evidence/ACI-0350-owner-execution-request.md",
+        ".agents/work-items/evidence/ACI-0350-prior-active-selector.json",
+        ".agents/work-items/task-requests/ACI-0350.json",
+        ".agents/work-items/validation-reports/ACI-0349-VR-034901.json",
+        ".agents/work-items/validation-reports/ACI-0349-VR-034901.md",
+        ".agents/work-items/agent-outputs/ACI-0350.json",
+        ".agents/work-items/evidence/ACI-0350-implementation-tests.json",
+        ".agents/work-items/evidence/ACI-0350-readiness/README.md",
+        ".agents/work-items/evidence/ACI-0350-readiness/ledger-snapshot.json",
+        ".agents/work-items/evidence/ACI-0350-readiness/plan-queue-snapshot.json",
+        ".agents/work-items/evidence/ACI-0350-readiness/result.json",
+        ".agents/work-items/evidence/ACI-0350-tests/activation-probe-result.json",
+        ".agents/work-items/evidence/ACI-0350-tests/activation-probe.mjs",
+        ".agents/work-items/evidence/ACI-0350-tests/harness-notes.json",
+        ".agents/work-items/evidence/ACI-0350-tests/linux-contract-tests.txt",
+        ".agents/work-items/handoffs/ACI-0350.md",
+        "docs/governance/ACI-0350-SCRIBE-SCOPE-ACTIVATION.md",
+        ".agents/work-items/evidence/ACI-0350-governance-checks.json",
+        ".agents/work-items/evidence/ACI-0350-source-preservation.json"
       ],
       "release_batch_id": "B1",
       "target_environment": "https://clinic.boonai.cn/",
@@ -2596,8 +2652,8 @@
       "acceptance_ref": null,
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "AP034801 accepts exact6f44 inventory. ACI0349 complete registry 31 accepted/39 mandatory/876 business/190 original refs, 163 controls preserved: real source preflight and 9 AP-Git refusals PASS, activation null pending own independent review/owner AP and controlled activation. GitHub Pro optional never a project gate; applicable clinical/runtime/exact-artifact release authorization remains.",
-      "next_action": "不同AI以6f44为review_base复核新完整registry/原件/31接受39义务876业务163控制/activation=null及9拒绝，PASS交owner。仅新registry自己的AP034901才能后继受控激活，保存旧控制接受链/全量功能；Pro可选不阻断项目，继续具备实际前置的软件任务。",
+      "blocked_reason": "AP034901 accepts exactb7 complete registry. ACI0350 own-AP controlled local activation 39 mandatory/876 business, 31 accepted/163 controls/190 originals preserved: positive and 13 actual AP-Git refusals, Linux161 and complete30/8 readiness PASS. Successor independent review/own owner AP pending; applicable physical/ASR/runtime clinical/license/actual-artifact release authorization remains. GitHub Pro optional never a project gate.",
+      "next_action": "不同AI以b7为review_base复核本清单自身AP激活、39义务876业务163控制190原件及13拒绝/30任务8批次/共享保全，PASS交owner接受本0350。随后按readiness实际前置继续软件任务，Pro可选不阻断；不升完整W11/W04/W12或临床/生产状态。",
       "historical_claims": [
         {
           "work_item_ref": {
@@ -3552,7 +3608,8 @@
         "ACI-0346",
         "ACI-0347",
         "ACI-0348",
-        "ACI-0349"
+        "ACI-0349",
+        "ACI-0350"
       ],
       "allowed_change_paths": [
         ".agents/work-items/ACI-0328.json",
@@ -4858,7 +4915,34 @@
         ".agents/work-items/handoffs/ACI-0349.md",
         "docs/governance/ACI-0349-SCRIBE-ACCEPTED-SCOPE.md",
         ".agents/work-items/evidence/ACI-0349-governance-checks.json",
-        ".agents/work-items/evidence/ACI-0349-source-preservation.json"
+        ".agents/work-items/evidence/ACI-0349-source-preservation.json",
+        ".agents/work-items/ACI-0350.json",
+        ".agents/work-items/approvals/ACI-0349-owner-final-acceptance.json",
+        ".agents/work-items/evidence/ACI-0349-accepted-freeze.json",
+        ".agents/work-items/evidence/ACI-0349-candidate.json",
+        ".agents/work-items/evidence/ACI-0349-final-check.json",
+        ".agents/work-items/evidence/ACI-0349-owner-acceptance-and-next-request.md",
+        ".agents/work-items/evidence/ACI-0349-owner-acceptance-check.json",
+        ".agents/work-items/evidence/ACI-0349-pre-acceptance-work-item.json",
+        ".agents/work-items/evidence/ACI-0350-owner-execution-request.md",
+        ".agents/work-items/evidence/ACI-0350-prior-active-selector.json",
+        ".agents/work-items/task-requests/ACI-0350.json",
+        ".agents/work-items/validation-reports/ACI-0349-VR-034901.json",
+        ".agents/work-items/validation-reports/ACI-0349-VR-034901.md",
+        ".agents/work-items/agent-outputs/ACI-0350.json",
+        ".agents/work-items/evidence/ACI-0350-implementation-tests.json",
+        ".agents/work-items/evidence/ACI-0350-readiness/README.md",
+        ".agents/work-items/evidence/ACI-0350-readiness/ledger-snapshot.json",
+        ".agents/work-items/evidence/ACI-0350-readiness/plan-queue-snapshot.json",
+        ".agents/work-items/evidence/ACI-0350-readiness/result.json",
+        ".agents/work-items/evidence/ACI-0350-tests/activation-probe-result.json",
+        ".agents/work-items/evidence/ACI-0350-tests/activation-probe.mjs",
+        ".agents/work-items/evidence/ACI-0350-tests/harness-notes.json",
+        ".agents/work-items/evidence/ACI-0350-tests/linux-contract-tests.txt",
+        ".agents/work-items/handoffs/ACI-0350.md",
+        "docs/governance/ACI-0350-SCRIBE-SCOPE-ACTIVATION.md",
+        ".agents/work-items/evidence/ACI-0350-governance-checks.json",
+        ".agents/work-items/evidence/ACI-0350-source-preservation.json"
       ],
       "release_batch_id": "B7",
       "target_environment": "https://clinic.boonai.cn/",
@@ -4889,8 +4973,8 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "AP034801 accepts exact6f44 inventory. ACI0349 complete registry 31 accepted/39 mandatory/876 business/190 original refs, 163 controls preserved: real source preflight and 9 AP-Git refusals PASS, activation null pending own independent review/owner AP and controlled activation. GitHub Pro optional never a project gate; applicable clinical/runtime/exact-artifact release authorization remains.",
-      "next_action": "不同AI以6f44为review_base复核新完整registry/原件/31接受39义务876业务163控制/activation=null及9拒绝，PASS交owner。仅新registry自己的AP034901才能后继受控激活，保存旧控制接受链/全量功能；Pro可选不阻断项目，继续具备实际前置的软件任务。",
+      "blocked_reason": "AP034901 accepts exactb7 complete registry. ACI0350 own-AP controlled local activation 39 mandatory/876 business, 31 accepted/163 controls/190 originals preserved: positive and 13 actual AP-Git refusals, Linux161 and complete30/8 readiness PASS. Successor independent review/own owner AP pending; applicable physical/ASR/runtime clinical/license/actual-artifact release authorization remains. GitHub Pro optional never a project gate.",
+      "next_action": "不同AI以b7为review_base复核本清单自身AP激活、39义务876业务163控制190原件及13拒绝/30任务8批次/共享保全，PASS交owner接受本0350。随后按readiness实际前置继续软件任务，Pro可选不阻断；不升完整W11/W04/W12或临床/生产状态。",
       "historical_claims": []
     }
   ]

@@ -1,5 +1,9 @@
 # AI Clinic OS Next Task Roadmap
 
+## 当前下一项（ACI-0350，2026-10-09）
+
+AP034901接受exact b7完整清单；[受控激活与交付就绪核对](ACI-0350-SCRIBE-SCOPE-ACTIVATION.md)仅隔离绑定本清单自己的AP，39必交/876业务本地source gate通过，163控制/190原件与旧接受链保持。新0350待独立复核与自身owner接受；随后依据readiness全30任务/8批次实际前置继续软件切片，不抬级完整W11/W04/W12或临床/生产状态。GitHub Pro OPTIONAL_NOT_A_GATE，任何流程均不能恢复付费前置。
+
 ## 当前下一项（ACI-0349，2026-10-09）
 
 AP034801接受6f44 R2完整inventory；[新完整范围清单](ACI-0349-SCRIBE-ACCEPTED-SCOPE.md)31接受/39义务/876业务及190原件、163控制保持，隔离activation=null待独立复核与自身owner AP。接受后以本清单自己的AP受控激活/保留旧控制接受链，再继续具备前置的软件任务。GitHub Pro OPTIONAL_NOT_A_GATE始终有效，不能恢复付费前置；临床/生产证据与具体授权分别满足。

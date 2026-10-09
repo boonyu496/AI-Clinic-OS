@@ -1,0 +1,66 @@
+{
+  "work_item_id": "ACI-0350",
+  "result": "PASS",
+  "status": "ACTIVE_COMPLETE_SCOPE_LOCAL_SOURCE_TESTED_AWAITING_INDEPENDENT_REVIEW",
+  "requirement_id": "REQ-W02",
+  "implementation_principal": "codex@host",
+  "accepted_registry_sha": "b7e8a583bc552709641ed50f90d343e42371e31f",
+  "registry_activation_acceptance": "AP-034901",
+  "source_checkpoint": "c604cb29edae4827dc03ca5493e103289e261985",
+  "commands": [
+    "node .agents/scripts/accepted-scope-successor-check.mjs: PASS39/876",
+    "node .agents/scripts/check-release-gate.mjs: PASS39 LOCAL_SOURCE_ONLY",
+    "Linux task-owned actual AP/VR/Git activation probe: positive and 13 rejections",
+    "Linux/root node --test six existing scope/control/custody/release/request/source-lint contracts: 161/0skip",
+    "V1 frozen ledger/queue readiness: all30 tasks/8batches and dependencies/owners preserved"
+  ],
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0350-tests/activation-probe.mjs",
+      "integrity_sha256": "3457bfc3da3cf7b42945f0e20b17f921697dcc34539e7e881b482e36efe731be"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0350-tests/activation-probe-result.json",
+      "integrity_sha256": "8543acb25a6c17bb14c96e932869a5956c3401567a3fb437be90e07df2b7143f"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0350-tests/linux-contract-tests.txt",
+      "integrity_sha256": "8fbe22af4775235c34553fa346c4029bdd273a4f1e7919c206994fb2cd7065f7"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0350-tests/harness-notes.json",
+      "integrity_sha256": "3d1da96bfb35e4ca127897ced08b95d65cdec19a596f9bf8f863914aa33797d7"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0350-readiness/result.json",
+      "integrity_sha256": "3397e45a4a3bf38bee0f0abcbd11ff19b338dc9a9befd6aaa5c39a3c314802d4"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/accepted-scope-active.json",
+      "integrity_sha256": "9249a646ddbd7677d6907a79affda2188092df513450b83ccb0b0a7193059319"
+    }
+  ],
+  "accepted_records": 31,
+  "required_items": 39,
+  "business_paths": 876,
+  "unchanged_controls": 163,
+  "immutable_original_refs": 190,
+  "reviewed_work_item_raw_copies": 31,
+  "source_preflight": "PASS_SOURCE_ONLY",
+  "source_gate": "PASS_LOCAL_SOURCE_ONLY",
+  "evidence_grade": "REAL_LOCAL_ACCEPTED_AP_VR_GIT_BYTE_PROBE_AND_EXPLICIT_SYNTHETIC_CONTRACTS_NOT_RUNTIME_PRODUCTION",
+  "github_pro": "OPTIONAL_NOT_A_GATE",
+  "independent_review": "PENDING",
+  "not_run": [
+    "New independent exact successor review",
+    "Clinical application unit/typecheck/build because business/control/schema/dependency unchanged",
+    "Physical recording/real ASR/FHIR/ERP/auth/runtime/production E2E",
+    "Remote CI trigger/push/merge/deploy/production runtime"
+  ],
+  "remote_mutated": false,
+  "no_business_control_changes": true,
+  "build": false,
+  "deploy": false,
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "07d2b72323de286581c2ed22cb93d6856496a43960492b0badf7b4e2baab65fc"
+}

@@ -1,0 +1,1104 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0350",
+  "result": "PASS",
+  "source_checkpoint": "c604cb29edae4827dc03ca5493e103289e261985",
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0350-readiness/plan-queue-snapshot.json",
+      "integrity_sha256": "9c8244bbe54165bebdd36931cdbabf61090c620cff7ff01d036725d7038c564f"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0350-readiness/ledger-snapshot.json",
+      "integrity_sha256": "53f60eb75d27fae30e3201ed7fe1a63e4bdf483313dbcf12ed53588254938cc0"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0349-accepted-scope-v2.json",
+      "integrity_sha256": "2caa7fe500ff966bc9dfb884c717a7045c0259a7398e801c77b23f994cbb26b1"
+    }
+  ],
+  "all_tasks": 30,
+  "all_batches": 8,
+  "required_scope_items": [
+    "0287",
+    "0288",
+    "0289",
+    "0290",
+    "0304",
+    "0310",
+    "0311",
+    "ACI-0316",
+    "ACI-0317",
+    "ACI-0318",
+    "ACI-0319",
+    "ACI-0321",
+    "ACI-0324",
+    "ACI-0325",
+    "ACI-0326",
+    "ACI-0327",
+    "ACI-0328",
+    "ACI-0329",
+    "ACI-0330",
+    "ACI-0332",
+    "ACI-0333",
+    "ACI-0334",
+    "ACI-0335",
+    "ACI-0336",
+    "ACI-0337",
+    "ACI-0338",
+    "ACI-0339",
+    "ACI-0340",
+    "ACI-0341",
+    "ACI-0342",
+    "ACI-0343",
+    "ACI-0344",
+    "ACI-0345",
+    "ACI-0346",
+    "ACI-0347",
+    "ACI-0348",
+    "ACI-0349",
+    "W00",
+    "drug-import-baseline"
+  ],
+  "rows": [
+    {
+      "requirement_id": "REQ-W00",
+      "title": "需求落实总账与状态门禁",
+      "owner": "verification-release",
+      "implementation_status": "OWNER_ACCEPTED",
+      "production_status": "RELEASE_PENDING",
+      "release_batch_id": "B0",
+      "depends_on": [],
+      "work_item_ids": [
+        "ACI-0314"
+      ],
+      "candidate_sha": "37b860b359e9b38fd2b36c30c641aff40ba9fbab",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0314-owner-final-acceptance.json",
+        "integrity_sha256": "04ab3528171d26ea48d230417ab25dae5f95422344000d973e2b8a7eb6beaa1d"
+      },
+      "validation_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0314-VR-031402.json",
+        "integrity_sha256": "c7a608a80ebe5dfa970a81e60a8e5ef26fddbb375012cbaea7795782cdad052b"
+      },
+      "release_receipt_ref": null,
+      "blocked_reason": "Owner accepted exact W00 slice; remote CI/branch protection and W02 rollout enforcement still pending in B0. Not a production verification.",
+      "next_action": "Execute W01 local isolated integration; preserve accepted W00; then W02 actual release gate and remote CI evidence. Keep OPEN until applicable gate activation."
+    },
+    {
+      "requirement_id": "REQ-W01",
+      "title": "已签收切片汇聚为干净集成候选",
+      "owner": "integration",
+      "implementation_status": "OWNER_ACCEPTED",
+      "production_status": "RELEASE_PENDING",
+      "release_batch_id": "B0",
+      "depends_on": [
+        "REQ-W00"
+      ],
+      "work_item_ids": [
+        "ACI-0315",
+        "ACI-0318",
+        "ACI-0320",
+        "ACI-0344"
+      ],
+      "candidate_sha": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0315-owner-final-acceptance.json",
+        "integrity_sha256": "210e404df6ef021f7ca9cc7c21d938e7539f04ed9a247a4de64c69deda095124"
+      },
+      "validation_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0315-VR-031501.json",
+        "integrity_sha256": "da7dacd50d93af869c0463b447c8b7d1c0104376eab23bca2719502f81aa2ce8"
+      },
+      "release_receipt_ref": null,
+      "blocked_reason": "Accepted exact W01; no merge/push/deploy. W02 and actual release obligations remain OPEN.",
+      "next_action": "W02 B0 controlled release gate implementation and independent review."
+    },
+    {
+      "requirement_id": "REQ-W02",
+      "title": "不可变发布与正式站回执门禁",
+      "owner": "verification-release",
+      "implementation_status": "OWNER_ACCEPTED",
+      "production_status": "RELEASE_PENDING",
+      "release_batch_id": "B0",
+      "depends_on": [
+        "REQ-W00",
+        "REQ-W01"
+      ],
+      "work_item_ids": [
+        "ACI-0316",
+        "ACI-0329",
+        "ACI-0328",
+        "ACI-0330",
+        "ACI-0331",
+        "ACI-0332",
+        "ACI-0333",
+        "ACI-0334",
+        "ACI-0335",
+        "ACI-0336",
+        "ACI-0337",
+        "ACI-0338",
+        "ACI-0339",
+        "ACI-0340",
+        "ACI-0341",
+        "ACI-0342",
+        "ACI-0343",
+        "ACI-0344",
+        "ACI-0345",
+        "ACI-0346",
+        "ACI-0347",
+        "ACI-0348",
+        "ACI-0349"
+      ],
+      "candidate_sha": "75c4ecd327599a341beedc6abc680de73d3423ad",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0316-owner-final-acceptance.json",
+        "integrity_sha256": "d1ec2f5b3486ddbe43e503b0de14bb4aa0d78a92d92fe9e661baafbe9ee9a991"
+      },
+      "validation_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0316-VR-031601.json",
+        "integrity_sha256": "607b1fb2f93571b74deb32c2577fe373f919b2d344b50313d5b75f31fd4d4253"
+      },
+      "release_receipt_ref": null,
+      "blocked_reason": "AP034801 accepts exact6f44 inventory. ACI0349 complete registry 31 accepted/39 mandatory/876 business/190 original refs, 163 controls preserved: real source preflight and 9 AP-Git refusals PASS, activation null pending own independent review/owner AP and controlled activation. GitHub Pro optional never a project gate; applicable clinical/runtime/exact-artifact release authorization remains.",
+      "next_action": "不同AI以6f44为review_base复核新完整registry/原件/31接受39义务876业务163控制/activation=null及9拒绝，PASS交owner。仅新registry自己的AP034901才能后继受控激活，保存旧控制接受链/全量功能；Pro可选不阻断项目，继续具备实际前置的软件任务。"
+    },
+    {
+      "requirement_id": "REQ-W03",
+      "title": "平台管理员身份装配闭环",
+      "owner": "iam-audit",
+      "implementation_status": "OWNER_ACCEPTED",
+      "production_status": "RELEASE_PENDING",
+      "release_batch_id": "B1",
+      "depends_on": [
+        "REQ-W01",
+        "REQ-W02"
+      ],
+      "work_item_ids": [
+        "ACI-0317"
+      ],
+      "candidate_sha": "94db7a0986b83654c1fba0fb53736980ad18a292",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0317-owner-final-acceptance.json",
+        "integrity_sha256": "bb748cae7881402ba0bfdfedf303e9be6b9d1301a1b09ef748afb97a9e362a3d"
+      },
+      "validation_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0317-VR-031701.json",
+        "integrity_sha256": "7ef3305bc94e247d2cc2e09d9533546cd307973b9c62852efb0bb7cd189fbc88"
+      },
+      "release_receipt_ref": null,
+      "blocked_reason": "软件已接受；实际环境/不可变集成发布后继仍待独立验证及发布授权。",
+      "next_action": "保留精确已接受组件；整体后继候选独立复核。"
+    },
+    {
+      "requirement_id": "REQ-W04",
+      "title": "诊断目录与确认回读",
+      "owner": "clinical-domain-data",
+      "implementation_status": "TESTED",
+      "production_status": "RELEASE_PENDING",
+      "release_batch_id": "B1",
+      "depends_on": [
+        "REQ-W01"
+      ],
+      "work_item_ids": [
+        "ACI-0324",
+        "ACI-0325",
+        "ACI-0326"
+      ],
+      "candidate_sha": "6379e5078a6d58f53d90e4a5c0a8f9e4e52dc935",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0326-owner-final-acceptance.json",
+        "integrity_sha256": "b7d453210f60337e92768d6cc03cf8a7fc0abea07e735272793ca6908e885f2a"
+      },
+      "validation_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0326-VR-032601.json",
+        "integrity_sha256": "647cb796ad69c5d4f2deb7aa726a9fc1458b58d7aeb978504a2a17ce49964ae6"
+      },
+      "release_receipt_ref": null,
+      "blocked_reason": "AP-032601签收来源前置核查；正式2022原件/使用依据/医师纳入/真实FHIR仍缺，完整W04 PARTIAL。",
+      "next_action": "W04等待有权资料方原件/审核；等待期间按原ACI-0323路线执行ACI-0322/W12来源只读核查，不越W06。"
+    },
+    {
+      "requirement_id": "REQ-W05",
+      "title": "否认过敏误判与事实一致性",
+      "owner": "clinical-safety",
+      "implementation_status": "OWNER_ACCEPTED",
+      "production_status": "RELEASE_PENDING",
+      "release_batch_id": "B1",
+      "depends_on": [
+        "REQ-W01"
+      ],
+      "work_item_ids": [
+        "ACI-0318"
+      ],
+      "candidate_sha": "2fa84b37413a02a346be6fbf90dd6587e452f9a8",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0318-owner-final-acceptance.json",
+        "integrity_sha256": "a57ee2edb8caf2c67c37e915065b7380f9785d01212bff37e39244bb2b69a440"
+      },
+      "validation_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0318-VR-031801.json",
+        "integrity_sha256": "11e936804c8a5832b2f280276d48528a4bbf805f42342c70ad6af1ab3e7e59a2"
+      },
+      "release_receipt_ref": null,
+      "blocked_reason": "软件已接受；实际环境/不可变集成发布后继仍待独立验证及发布授权。",
+      "next_action": "保留精确已接受组件；整体后继候选独立复核。"
+    },
+    {
+      "requirement_id": "REQ-W06",
+      "title": "处方保存与原操作结果恢复",
+      "owner": "api-workflow",
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B1",
+      "depends_on": [
+        "REQ-W04",
+        "REQ-W05"
+      ],
+      "work_item_ids": [],
+      "candidate_sha": null,
+      "acceptance_ref": null,
+      "validation_ref": null,
+      "release_receipt_ref": null,
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "requirement_id": "REQ-W07",
+      "title": "医师身份显示与今日板姓名降级",
+      "owner": "doctor-workspace",
+      "implementation_status": "OWNER_ACCEPTED",
+      "production_status": "RELEASE_PENDING",
+      "release_batch_id": "B1",
+      "depends_on": [
+        "REQ-W01"
+      ],
+      "work_item_ids": [
+        "ACI-0319"
+      ],
+      "candidate_sha": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0319-owner-final-acceptance.json",
+        "integrity_sha256": "98e542f8b365b611a181e9345462ffcf462e217dd8ce54d43e4608a893276dc1"
+      },
+      "validation_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0319-VR-031901.json",
+        "integrity_sha256": "7f1ebf2c9af56151cb4442d994384964fcfebca514330aa4dcd4073e7cf829c4"
+      },
+      "release_receipt_ref": null,
+      "blocked_reason": "Implementer local controlled and real PG adapter checks only; independent review/new owner acceptance and real Dex/FHIR field evidence pending.",
+      "next_action": "原W07软件接受；实际Dex/FHIR与正式发布未验证。"
+    },
+    {
+      "requirement_id": "REQ-W08",
+      "title": "接诊点击、药品选择与确认语义",
+      "owner": "doctor-workspace",
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B1",
+      "depends_on": [
+        "REQ-W04",
+        "REQ-W06",
+        "REQ-W07"
+      ],
+      "work_item_ids": [],
+      "candidate_sha": null,
+      "acceptance_ref": null,
+      "validation_ref": null,
+      "release_receipt_ref": null,
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "requirement_id": "REQ-W09",
+      "title": "收费患者绑定与金额显示",
+      "owner": "dispense-financial-reconciliation",
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B1",
+      "depends_on": [
+        "REQ-W06",
+        "REQ-W07"
+      ],
+      "work_item_ids": [],
+      "candidate_sha": null,
+      "acceptance_ref": null,
+      "validation_ref": null,
+      "release_receipt_ref": null,
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "requirement_id": "REQ-W10",
+      "title": "已签处方发药闭环与回读",
+      "owner": "dispense-financial-reconciliation",
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B1",
+      "depends_on": [
+        "REQ-W06",
+        "REQ-W09"
+      ],
+      "work_item_ids": [],
+      "candidate_sha": null,
+      "acceptance_ref": null,
+      "validation_ref": null,
+      "release_receipt_ref": null,
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "requirement_id": "REQ-W11",
+      "title": "PC与手机采音签收版本对齐",
+      "owner": "ai-copilot",
+      "implementation_status": "TESTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B1",
+      "depends_on": [
+        "REQ-W01",
+        "REQ-W02"
+      ],
+      "work_item_ids": [
+        "ACI-0320",
+        "ACI-0321",
+        "ACI-0347",
+        "ACI-0348",
+        "ACI-0349"
+      ],
+      "candidate_sha": null,
+      "acceptance_ref": null,
+      "validation_ref": null,
+      "release_receipt_ref": null,
+      "blocked_reason": "AP034801 accepts exact6f44 inventory. ACI0349 complete registry 31 accepted/39 mandatory/876 business/190 original refs, 163 controls preserved: real source preflight and 9 AP-Git refusals PASS, activation null pending own independent review/owner AP and controlled activation. GitHub Pro optional never a project gate; applicable clinical/runtime/exact-artifact release authorization remains.",
+      "next_action": "不同AI以6f44为review_base复核新完整registry/原件/31接受39义务876业务163控制/activation=null及9拒绝，PASS交owner。仅新registry自己的AP034901才能后继受控激活，保存旧控制接受链/全量功能；Pro可选不阻断项目，继续具备实际前置的软件任务。"
+    },
+    {
+      "requirement_id": "REQ-W12",
+      "title": "可信来源、说明书与知识发布",
+      "owner": "clinical-domain-data",
+      "implementation_status": "PARTIAL",
+      "production_status": "RELEASE_PENDING",
+      "release_batch_id": "B3",
+      "depends_on": [
+        "REQ-W01",
+        "REQ-W03"
+      ],
+      "work_item_ids": [
+        "ACI-0322",
+        "ACI-0327"
+      ],
+      "candidate_sha": "273f5263ac2ad6e8d0a27685ce011b32673ce437",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0327-owner-final-acceptance.json",
+        "integrity_sha256": "e2831fb4a838d21c354a1caa450e76101ffdc17f658ff6613f0af503fe6c3640"
+      },
+      "validation_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0327-VR-032701.json",
+        "integrity_sha256": "81e9bc1b68722ec974108c24140d9247624107a31e8c7425df040ab18718dfb7"
+      },
+      "release_receipt_ref": null,
+      "blocked_reason": "AP-032701 accepts F01-F04 software only; full W12 PARTIAL, real source/license/product/adoption/runtime and independent PG gates remain open.",
+      "next_action": "Execute ACI-0328 W24 local accepted-inclusion preflight; W12 real sources external wait; do not enter W13/W16."
+    },
+    {
+      "requirement_id": "REQ-W13",
+      "title": "真实西药提出器与本地药品映射",
+      "owner": "ai-copilot",
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B3",
+      "depends_on": [
+        "REQ-W04",
+        "REQ-W05",
+        "REQ-W06",
+        "REQ-W12"
+      ],
+      "work_item_ids": [],
+      "candidate_sha": null,
+      "acceptance_ref": null,
+      "validation_ref": null,
+      "release_receipt_ref": null,
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "requirement_id": "REQ-W14",
+      "title": "中药方剂与中成药真实候选",
+      "owner": "clinical-safety",
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B4",
+      "depends_on": [
+        "REQ-W12",
+        "REQ-W13"
+      ],
+      "work_item_ids": [],
+      "candidate_sha": null,
+      "acceptance_ref": null,
+      "validation_ref": null,
+      "release_receipt_ref": null,
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "requirement_id": "REQ-W15",
+      "title": "中西药合用成分检查与会签",
+      "owner": "clinical-safety",
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B4",
+      "depends_on": [
+        "REQ-W14"
+      ],
+      "work_item_ids": [],
+      "candidate_sha": null,
+      "acceptance_ref": null,
+      "validation_ref": null,
+      "release_receipt_ref": null,
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "requirement_id": "REQ-W16",
+      "title": "完整Evidence Card与来源冲突",
+      "owner": "doctor-workspace",
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B3",
+      "depends_on": [
+        "REQ-W12",
+        "REQ-W13"
+      ],
+      "work_item_ids": [],
+      "candidate_sha": null,
+      "acceptance_ref": null,
+      "validation_ref": null,
+      "release_receipt_ref": null,
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "requirement_id": "REQ-W17",
+      "title": "患者历史摘要与缺失信息助手",
+      "owner": "ai-copilot",
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B5",
+      "depends_on": [
+        "REQ-W07",
+        "REQ-W12"
+      ],
+      "work_item_ids": [],
+      "candidate_sha": null,
+      "acceptance_ref": null,
+      "validation_ref": null,
+      "release_receipt_ref": null,
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "requirement_id": "REQ-W18",
+      "title": "有证据的诊断路径候选",
+      "owner": "clinical-safety",
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B5",
+      "depends_on": [
+        "REQ-W04",
+        "REQ-W05",
+        "REQ-W16",
+        "REQ-W17"
+      ],
+      "work_item_ids": [],
+      "candidate_sha": null,
+      "acceptance_ref": null,
+      "validation_ref": null,
+      "release_receipt_ref": null,
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "requirement_id": "REQ-W19A",
+      "title": "穴位、经络与治疗知识浏览",
+      "owner": "clinical-domain-data",
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B6",
+      "depends_on": [
+        "REQ-W12",
+        "REQ-W16"
+      ],
+      "work_item_ids": [],
+      "candidate_sha": null,
+      "acceptance_ref": null,
+      "validation_ref": null,
+      "release_receipt_ref": null,
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "requirement_id": "REQ-W19B",
+      "title": "针灸与艾灸医生确认治疗流程",
+      "owner": "clinical-domain-data",
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B6",
+      "depends_on": [
+        "REQ-W19A",
+        "REQ-W15"
+      ],
+      "work_item_ids": [],
+      "candidate_sha": null,
+      "acceptance_ref": null,
+      "validation_ref": null,
+      "release_receipt_ref": null,
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "requirement_id": "REQ-W20",
+      "title": "倪海厦等流派参考",
+      "owner": "clinical-domain-data",
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B6",
+      "depends_on": [
+        "REQ-W12",
+        "REQ-W16"
+      ],
+      "work_item_ids": [],
+      "candidate_sha": null,
+      "acceptance_ref": null,
+      "validation_ref": null,
+      "release_receipt_ref": null,
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "requirement_id": "REQ-W21A",
+      "title": "盘点与库存调整",
+      "owner": "dispense-financial-reconciliation",
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B2",
+      "depends_on": [
+        "REQ-W10"
+      ],
+      "work_item_ids": [],
+      "candidate_sha": null,
+      "acceptance_ref": null,
+      "validation_ref": null,
+      "release_receipt_ref": null,
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "requirement_id": "REQ-W21B",
+      "title": "效期、隔离与召回全链",
+      "owner": "dispense-financial-reconciliation",
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B2",
+      "depends_on": [
+        "REQ-W10"
+      ],
+      "work_item_ids": [],
+      "candidate_sha": null,
+      "acceptance_ref": null,
+      "validation_ref": null,
+      "release_receipt_ref": null,
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "requirement_id": "REQ-W22A",
+      "title": "付款、应收与期初AR",
+      "owner": "dispense-financial-reconciliation",
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B2",
+      "depends_on": [
+        "REQ-W09"
+      ],
+      "work_item_ids": [],
+      "candidate_sha": null,
+      "acceptance_ref": null,
+      "validation_ref": null,
+      "release_receipt_ref": null,
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "requirement_id": "REQ-W22B",
+      "title": "退款与退药补偿",
+      "owner": "dispense-financial-reconciliation",
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B2",
+      "depends_on": [
+        "REQ-W10",
+        "REQ-W22A"
+      ],
+      "work_item_ids": [],
+      "candidate_sha": null,
+      "acceptance_ref": null,
+      "validation_ref": null,
+      "release_receipt_ref": null,
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "requirement_id": "REQ-W22C",
+      "title": "日结、支出与今日待办",
+      "owner": "dispense-financial-reconciliation",
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B2",
+      "depends_on": [
+        "REQ-W22A",
+        "REQ-W22B",
+        "REQ-W07"
+      ],
+      "work_item_ids": [],
+      "candidate_sha": null,
+      "acceptance_ref": null,
+      "validation_ref": null,
+      "release_receipt_ref": null,
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "requirement_id": "REQ-W23A",
+      "title": "四角色、范围与审计复验",
+      "owner": "verification-release",
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B1",
+      "depends_on": [
+        "REQ-W03",
+        "REQ-W10"
+      ],
+      "work_item_ids": [],
+      "candidate_sha": null,
+      "acceptance_ref": null,
+      "validation_ref": null,
+      "release_receipt_ref": null,
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "requirement_id": "REQ-W23B",
+      "title": "打印、纸质连续性、备份与运维",
+      "owner": "verification-release",
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B2",
+      "depends_on": [
+        "REQ-W02",
+        "REQ-W22C"
+      ],
+      "work_item_ids": [],
+      "candidate_sha": null,
+      "acceptance_ref": null,
+      "validation_ref": null,
+      "release_receipt_ref": null,
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "requirement_id": "REQ-W24",
+      "title": "分批正式发布与全需求签收回查",
+      "owner": "verification-release",
+      "implementation_status": "PARTIAL",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B7",
+      "depends_on": [
+        "REQ-W02"
+      ],
+      "work_item_ids": [
+        "ACI-0328",
+        "ACI-0329",
+        "ACI-0330",
+        "ACI-0331",
+        "ACI-0332",
+        "ACI-0333",
+        "ACI-0334",
+        "ACI-0335",
+        "ACI-0336",
+        "ACI-0337",
+        "ACI-0338",
+        "ACI-0339",
+        "ACI-0340",
+        "ACI-0341",
+        "ACI-0342",
+        "ACI-0343",
+        "ACI-0344",
+        "ACI-0345",
+        "ACI-0346",
+        "ACI-0347",
+        "ACI-0348",
+        "ACI-0349"
+      ],
+      "candidate_sha": "ea7740bca64742be901d39da165fc32702daec47",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0328-owner-final-acceptance.json",
+        "integrity_sha256": "f1b679e95c93853ca126bf6079d0b944b98e755c2796263da841daad181996af"
+      },
+      "validation_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0328-VR-032801.json",
+        "integrity_sha256": "7ffc536aff086ae21ac19fbaf79a3b3d7384855fe23798fab2b937ea39990a46"
+      },
+      "release_receipt_ref": null,
+      "blocked_reason": "AP034801 accepts exact6f44 inventory. ACI0349 complete registry 31 accepted/39 mandatory/876 business/190 original refs, 163 controls preserved: real source preflight and 9 AP-Git refusals PASS, activation null pending own independent review/owner AP and controlled activation. GitHub Pro optional never a project gate; applicable clinical/runtime/exact-artifact release authorization remains.",
+      "next_action": "不同AI以6f44为review_base复核新完整registry/原件/31接受39义务876业务163控制/activation=null及9拒绝，PASS交owner。仅新registry自己的AP034901才能后继受控激活，保存旧控制接受链/全量功能；Pro可选不阻断项目，继续具备实际前置的软件任务。"
+    }
+  ],
+  "batches": [
+    {
+      "id": "B0",
+      "purpose": "需求/接受登记、候选/CI/发布门禁",
+      "requires": [
+        "W00",
+        "W01",
+        "W02"
+      ],
+      "production_business_deployment": false,
+      "all_requirements_preserved": true,
+      "software_owner_accepted_items": [
+        "W00",
+        "W01",
+        "W02"
+      ],
+      "not_full_owner_accepted_items": [],
+      "production_verification_missing": [
+        "W00",
+        "W01",
+        "W02"
+      ],
+      "deployment_authorized": false
+    },
+    {
+      "id": "B1",
+      "purpose": "管理员、手工临床阻断、姓名/点击/收费发药与手机回归",
+      "requires": [
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "W07",
+        "W08",
+        "W09",
+        "W10",
+        "W11",
+        "W23A"
+      ],
+      "production_business_deployment": "ONLY_AFTER_SCOPED_APPROVAL",
+      "all_requirements_preserved": true,
+      "software_owner_accepted_items": [
+        "W03",
+        "W05",
+        "W07"
+      ],
+      "not_full_owner_accepted_items": [
+        "W04",
+        "W06",
+        "W08",
+        "W09",
+        "W10",
+        "W11",
+        "W23A"
+      ],
+      "production_verification_missing": [
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "W07",
+        "W08",
+        "W09",
+        "W10",
+        "W11",
+        "W23A"
+      ],
+      "deployment_authorized": false
+    },
+    {
+      "id": "B2",
+      "purpose": "库存盘点/质量、付款应收/退款/日结和恢复",
+      "requires": [
+        "W21A",
+        "W21B",
+        "W22A",
+        "W22B",
+        "W22C",
+        "W23B"
+      ],
+      "production_business_deployment": "ONLY_AFTER_SCOPED_APPROVAL",
+      "all_requirements_preserved": true,
+      "software_owner_accepted_items": [],
+      "not_full_owner_accepted_items": [
+        "W21A",
+        "W21B",
+        "W22A",
+        "W22B",
+        "W22C",
+        "W23B"
+      ],
+      "production_verification_missing": [
+        "W21A",
+        "W21B",
+        "W22A",
+        "W22B",
+        "W22C",
+        "W23B"
+      ],
+      "deployment_authorized": false
+    },
+    {
+      "id": "B3",
+      "purpose": "正式来源、西药提出器与完整证据",
+      "requires": [
+        "W12",
+        "W13",
+        "W16"
+      ],
+      "production_business_deployment": "ONLY_AFTER_SCOPED_APPROVAL",
+      "all_requirements_preserved": true,
+      "software_owner_accepted_items": [],
+      "not_full_owner_accepted_items": [
+        "W12",
+        "W13",
+        "W16"
+      ],
+      "production_verification_missing": [
+        "W12",
+        "W13",
+        "W16"
+      ],
+      "deployment_authorized": false
+    },
+    {
+      "id": "B4",
+      "purpose": "中药/中成药与中西药联合检查",
+      "requires": [
+        "W14",
+        "W15"
+      ],
+      "production_business_deployment": "ONLY_AFTER_CLINICAL_COSIGN_AND_SCOPED_APPROVAL",
+      "all_requirements_preserved": true,
+      "software_owner_accepted_items": [],
+      "not_full_owner_accepted_items": [
+        "W14",
+        "W15"
+      ],
+      "production_verification_missing": [
+        "W14",
+        "W15"
+      ],
+      "deployment_authorized": false
+    },
+    {
+      "id": "B5",
+      "purpose": "历史摘要/缺失信息与诊断路径候选",
+      "requires": [
+        "W17",
+        "W18"
+      ],
+      "production_business_deployment": "ONLY_AFTER_PRODUCT_SAFETY_CONTRACT_AND_APPROVAL",
+      "all_requirements_preserved": true,
+      "software_owner_accepted_items": [],
+      "not_full_owner_accepted_items": [
+        "W17",
+        "W18"
+      ],
+      "production_verification_missing": [
+        "W17",
+        "W18"
+      ],
+      "deployment_authorized": false
+    },
+    {
+      "id": "B6",
+      "purpose": "穴位经络、针灸艾灸与流派参考",
+      "requires": [
+        "W19A",
+        "W19B",
+        "W20"
+      ],
+      "production_business_deployment": "ONLY_AFTER_SOURCE_CLINICAL_CONTRACT_AND_APPROVAL",
+      "all_requirements_preserved": true,
+      "software_owner_accepted_items": [],
+      "not_full_owner_accepted_items": [
+        "W19A",
+        "W19B",
+        "W20"
+      ],
+      "production_verification_missing": [
+        "W19A",
+        "W19B",
+        "W20"
+      ],
+      "deployment_authorized": false
+    },
+    {
+      "id": "B7",
+      "purpose": "全范围闭环回查、现场适用门禁与整体生产决策",
+      "requires": [
+        "W00",
+        "W01",
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "W07",
+        "W08",
+        "W09",
+        "W10",
+        "W11",
+        "W12",
+        "W13",
+        "W14",
+        "W15",
+        "W16",
+        "W17",
+        "W18",
+        "W19A",
+        "W19B",
+        "W20",
+        "W21A",
+        "W21B",
+        "W22A",
+        "W22B",
+        "W22C",
+        "W23A",
+        "W23B",
+        "W24"
+      ],
+      "production_business_deployment": "FINAL_HUMAN_GATE",
+      "all_requirements_preserved": true,
+      "software_owner_accepted_items": [
+        "W00",
+        "W01",
+        "W02",
+        "W03",
+        "W05",
+        "W07"
+      ],
+      "not_full_owner_accepted_items": [
+        "W04",
+        "W06",
+        "W08",
+        "W09",
+        "W10",
+        "W11",
+        "W12",
+        "W13",
+        "W14",
+        "W15",
+        "W16",
+        "W17",
+        "W18",
+        "W19A",
+        "W19B",
+        "W20",
+        "W21A",
+        "W21B",
+        "W22A",
+        "W22B",
+        "W22C",
+        "W23A",
+        "W23B",
+        "W24"
+      ],
+      "production_verification_missing": [
+        "W00",
+        "W01",
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "W07",
+        "W08",
+        "W09",
+        "W10",
+        "W11",
+        "W12",
+        "W13",
+        "W14",
+        "W15",
+        "W16",
+        "W17",
+        "W18",
+        "W19A",
+        "W19B",
+        "W20",
+        "W21A",
+        "W21B",
+        "W22A",
+        "W22B",
+        "W22C",
+        "W23A",
+        "W23B",
+        "W24"
+      ],
+      "deployment_authorized": false
+    }
+  ],
+  "open_gates": [
+    {
+      "gate": "ACI0350_SUCCESSOR_REVIEW",
+      "owner": "independent AI + project owner",
+      "missing": "New exact activation candidate needs its own independent VR/AP; AP034901 accepts only b7 registry, not successor SHA."
+    },
+    {
+      "gate": "NEW_EXACT_SOURCE_CI_REVIEW",
+      "owner": "verification-release / repository maintainer",
+      "missing": "Actual CI and independent review for any subsequently authorized remote exact source. Historical CI/403 remains history; remote not refreshed or changed here. GitHub Pro OPTIONAL_NOT_A_GATE, hosted branch protection is optional and UNVERIFIED, never a project blocker."
+    },
+    {
+      "gate": "W11_PHYSICAL_ASR_RUNTIME",
+      "owner": "authorized recording/provider/runtime verifier",
+      "missing": "Physical device and actual ASR, authorization, FHIR/ERP and browser/runtime journey; accepted privacy/software slices do not prove complete W11."
+    },
+    {
+      "gate": "W04_FULL_SOURCE_AND_READBACK",
+      "owner": "authorized source provider + clinician + integration",
+      "missing": "Current full official diagnosis source/license/applicability and clinician inclusion with actual FHIR Condition readback. Complete W04 PARTIAL."
+    },
+    {
+      "gate": "W12_FULL_LICENSED_KNOWLEDGE",
+      "owner": "source/license provider + clinical/knowledge owner",
+      "missing": "Real drug source and license pack, licensed clinical inclusion. Complete W12 PARTIAL; W06/W13/W16 dependent clinical scope does not bypass it."
+    },
+    {
+      "gate": "CONFIG_KNOWLEDGE_RULE_VERSIONS",
+      "owner": "operations + clinical knowledge/safety owners",
+      "missing": "Actual approved non-secret versions and rule/knowledge hashes/readback for release scope."
+    },
+    {
+      "gate": "SIGNED_RELEASE_BATCH",
+      "owner": "project owner + authorized deployment operator",
+      "missing": "Exact clean source/artifact manifest and scoped signed deployment/operator/supply-chain/version-readback approvals. No release authorized here."
+    },
+    {
+      "gate": "PRODUCTION_DB_RECOVERY",
+      "owner": "authorized operations/database owner",
+      "missing": "Actual production DB backup/restore/rollback evidence; source metadata tests are not DB restore."
+    },
+    {
+      "gate": "RUNTIME_CLINICAL_E2E",
+      "owner": "authorized onsite staff + independent verifier",
+      "missing": "Actual approved API/browser/FHIR/ERP/audit/role and clinical P0 journey; local/mock source tests do not prove it."
+    }
+  ],
+  "status_source": "FROZEN_LEDGER_SNAPSHOT_NOT_UPGRADED_BY_THIS_AUDIT",
+  "local_scope": "ACTIVE_39_ITEMS_LOCAL_SOURCE_ONLY",
+  "new_metadata_independent_review": "PENDING",
+  "github_pro": "OPTIONAL_NOT_A_GATE",
+  "remote_state": "NOT_REFRESHED",
+  "production": "GO_LIVE_WITHHELD",
+  "deployment_authorized": false,
+  "integrity_sha256": "b07b84ad46477c04cde9b501a00ff26056a3d7ae21fde12cb56697c55df3357a"
+}

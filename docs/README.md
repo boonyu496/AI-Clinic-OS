@@ -211,3 +211,7 @@ AP034701接受313；[完整接受纳入盘点及Pro可选路线](./governance/AC
 ## ACI-0348签收与ACI-0349完整范围清单
 
 AP034801签收唯一R2；[W11隐私后继完整范围清单](./governance/ACI-0349-SCRIBE-ACCEPTED-SCOPE.md)（DRAFT / SOURCE_PREFLIGHT_TESTED / 待独立复核）31真实接受/39义务/876业务及190原件，163控制保持。仅隔离selector注册activation=null，新清单自己的独立接受后才可后继激活，非上线。GitHub Pro OPTIONAL_NOT_A_GATE继续有效。
+
+## ACI-0349签收与ACI-0350受控激活
+
+AP034901签收精确b7；[完整清单受控激活与就绪核对](./governance/ACI-0350-SCRIBE-SCOPE-ACTIVATION.md)（DRAFT / LOCAL_SOURCE_TESTED / 待独立复核），本清单自身AP激活39必交/876业务、保持163控制/190原件/旧接受链；全30任务/8批次不抬级。仅本地源通过，非上线，GitHub Pro可选非门禁。

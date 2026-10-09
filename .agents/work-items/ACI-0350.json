@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0350",
   "title": "W02/W24 完整清单受控激活与交付就绪核对",
   "construction_phase": "INTEGRATION",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -66,5 +66,9 @@
     "uri": "repo://.agents/work-items/evidence/ACI-0350-owner-execution-request.md",
     "integrity_sha256": "8066df04d794035ef73a8e80113be3d5f6b6be73de36dc73fc7f6675206cfad5"
   },
-  "integrity_sha256": "e6715f69410a271d5e01cdc066c0ee9b7f3042b67a78aef7d3f472b034b51d3f"
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0350.json",
+    "integrity_sha256": "d22e3a2b51672d3da0e55a2c4663e5e24bcdde51a3bee2aa1aa10d7a388ca38c"
+  },
+  "integrity_sha256": "e229cc33fe95a40013b68df9bd692c7ff7bf4f4190743c051afa03d615364c0e"
 }

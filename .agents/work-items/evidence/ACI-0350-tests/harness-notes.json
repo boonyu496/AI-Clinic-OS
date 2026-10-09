@@ -1,0 +1,9 @@
+{
+  "work_item_id": "ACI-0350",
+  "actual_probe": "Linux user chenyu task-owned ext4 clone from common local repository --shared --no-checkout, detach exact checkpoint; actual committed AP/VR/registry/Git bytes and 13 rejection commits; no remote network",
+  "contract_environment": "Existing six contracts run Linux/root for POSIX owner fixtures: 161 PASS/0FAIL/0SKIP; explicit synthetic contracts separate from actual AP/Git probe",
+  "source_git_config_changed": false,
+  "assertions_changed": false,
+  "negative_commits_entered_candidate": false,
+  "integrity_sha256": "5028954bc479121b5749089599a07c55e8755a2016411f3e0dd8478343fd45fd"
+}

@@ -1,0 +1,156 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0350",
+  "correlation_id": "0350a001-2026-4316-a316-000000000002",
+  "causation_id": "0350a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0350-owner-execution-request.md",
+        "integrity_sha256": "8066df04d794035ef73a8e80113be3d5f6b6be73de36dc73fc7f6675206cfad5",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Exact registry acceptance and mapped controlled activation; successor review separate; Pro optional."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "94a19d89585e43c92c00d94f7cae5b9e257acfa8ef3f70bd6b7c754268832f42"
+    }
+  },
+  "message_id": "0350a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0350-implementation-tests.json",
+      "integrity_sha256": "729bdc77a2f365e7b48ca5372260cc6ee31a01e5b3c60b0afe90b93e50e0f34f",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted AP/Git controlled activation and complete plan readiness; successor independent review pending, source-only no deploy."
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0350-readiness/result.json",
+      "integrity_sha256": "3397e45a4a3bf38bee0f0abcbd11ff19b338dc9a9befd6aaa5c39a3c314802d4",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted AP/Git controlled activation and complete plan readiness; successor independent review pending, source-only no deploy."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0350-SCRIBE-SCOPE-ACTIVATION.md",
+      "integrity_sha256": "41d230d43bcf0cd8c4f15445e1e332561621757dcdb82d35c52e97aaace58277",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted AP/Git controlled activation and complete plan readiness; successor independent review pending, source-only no deploy."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0350-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0350-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "AP034901精确b7签收；仅隔离本清单自身AP受控激活39必交/876业务、31接受/163控制/190原件与旧接受链保持，实际13拒绝/Linux161/30任务8批次就绪核对通过，Pro可选非门禁，新0350待自身独立复核。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0350-implementation-tests.json",
+      "integrity_sha256": "729bdc77a2f365e7b48ca5372260cc6ee31a01e5b3c60b0afe90b93e50e0f34f",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted AP/Git controlled activation and complete plan readiness; successor independent review pending, source-only no deploy."
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0350-readiness/result.json",
+      "integrity_sha256": "3397e45a4a3bf38bee0f0abcbd11ff19b338dc9a9befd6aaa5c39a3c314802d4",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted AP/Git controlled activation and complete plan readiness; successor independent review pending, source-only no deploy."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0350-SCRIBE-SCOPE-ACTIVATION.md",
+      "integrity_sha256": "41d230d43bcf0cd8c4f15445e1e332561621757dcdb82d35c52e97aaace58277",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted AP/Git controlled activation and complete plan readiness; successor independent review pending, source-only no deploy."
+    }
+  ],
+  "contracts_produced": [
+    "ControlledAcceptedScopeActivation@ACI0350",
+    "V1CompleteReadinessAudit30Tasks8Batches@ACI0350"
+  ],
+  "risk_and_fallback": "Active scope is local source-only. New exact successor needs independent VR and its own owner AP. Preserve old scope/control acceptance chain; no production/remote authorization. GitHub Pro optional never a gate.",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "AP034901精确258/raw/self/Parent/tree/独立VR/freeze/tag及旧原件保全，独立122与原实施161分列",
+      "仅隔离selector.activation_acceptance_ref绑定本清单自己的AP034901，实际acceptedScope与source gate PASS39/876，控制163/原190保持",
+      "实际AP-Git至少13拒绝覆盖漏项/hash/原件/错sourceAP/旧inventoryAP/旧registryAP/缺AP/控制漂移/未提交等，不使用伪PASS",
+      "30任务/8批次及实际前置/责任/下一步齐全不抬级，Linux合同/schema/治理/格式/ledger/中文交接与新exact候选待其他AI"
+    ],
+    "blocked_by": [
+      "Independent exact ACI0350 review and its own owner acceptance",
+      "Applicable physical/ASR/runtime clinical/source/license/configuration/signature/recovery/actual-artifact release authorization"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0350-implementation-tests.json",
+      "integrity_sha256": "729bdc77a2f365e7b48ca5372260cc6ee31a01e5b3c60b0afe90b93e50e0f34f",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted AP/Git controlled activation and complete plan readiness; successor independent review pending, source-only no deploy."
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0350-SCRIBE-SCOPE-ACTIVATION.md",
+      "integrity_sha256": "41d230d43bcf0cd8c4f15445e1e332561621757dcdb82d35c52e97aaace58277",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted AP/Git controlled activation and complete plan readiness; successor independent review pending, source-only no deploy."
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0350-owner-execution-request.md",
+      "integrity_sha256": "8066df04d794035ef73a8e80113be3d5f6b6be73de36dc73fc7f6675206cfad5",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Exact registry acceptance and mapped controlled activation; successor review separate; Pro optional."
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "6a81e7c51eb80126da67767baa73ea78af3b47464b37658bba302b2bfa733051"
+}
