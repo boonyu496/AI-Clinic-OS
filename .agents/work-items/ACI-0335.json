@@ -1,0 +1,68 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0335",
+  "title": "W02/W24真实source接受原件外部包准备与只读验证",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "W02/W24 REL-01/REL-03：真实source接受原件外部不可变包准备，只读验证真实AP334/VR/raw/self引用图、index/目录POSIX权限与干净exact source可达性，缺部署签名仍拒绝，不构建上线。",
+  "non_goals": [
+    "不改控制/业务/schema/selector/registry/旧AP/VR/tag/原件，不修改原source树",
+    "不build/push/merge/deploy/SSH/provider/Patient/生产DB，不动Clinic服务，不制造真实签名或配置",
+    "新准备候选待独立复核，B1七项/W04-W12 PARTIAL与GO_LIVE_WITHHELD保持"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0335.json",
+    ".agents/work-items/task-requests/ACI-0335.json",
+    ".agents/work-items/agent-outputs/ACI-0335.json",
+    ".agents/work-items/evidence/ACI-0335-*",
+    ".agents/work-items/handoffs/ACI-0335.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/ACI-0334.json",
+    ".agents/work-items/handoffs/ACI-0334.md",
+    ".agents/work-items/approvals/ACI-0334-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0334-*",
+    ".agents/work-items/validation-reports/ACI-0334-VR-033401.*",
+    "docs/governance/ACI-0335-REAL-SOURCE-CUSTODY-PREPARATION.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".gitattributes",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md"
+  ],
+  "forbidden_actions": [
+    "不改控制/业务/schema/selector/registry/旧AP/VR/tag/原件，不修改原source树",
+    "不build/push/merge/deploy/SSH/provider/Patient/生产DB，不动Clinic服务，不制造真实签名或配置",
+    "新准备候选待独立复核，B1七项/W04-W12 PARTIAL与GO_LIVE_WITHHELD保持"
+  ],
+  "acceptance_criteria": [
+    "AP-033401绑定独立VR/exact35/raw/self/tag，原版本/共享保全",
+    "真实原件完整复制并raw/self/图验证，portable index固定source SHA/tree/AP/所有文件，权限实际root所有/只读",
+    "在干净exact source副本确认原树无事后AP而外部包回读/来源23/873/160通过；未提供可信部署批准仍拒绝",
+    "准备合同/150回归/schema/治理/精确新候选与中文交接齐备，不将签名参数或测试上下文伪称生产批准"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0335.json",
+    "integrity_sha256": "27bad3d64bdb98bbedc58e714e53354fb61bc5a7ba0fdcb04348baaa5b6671a8"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0335-owner-execution-request.md",
+    "integrity_sha256": "da5edb8d4f85f7697192a7696c7957b0c587d3cbdc5b5aefbe1646cf28408b4f"
+  },
+  "integrity_sha256": "3d60eb4c8e035670e8c5bb1868796f11ad7e511bc955754f077102d28651e49c",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0335.json",
+    "integrity_sha256": "21aa2f8dbafcde5becf3fcbc28adac7f3cb30b41df6d86abe20c6951bc6930b6"
+  }
+}

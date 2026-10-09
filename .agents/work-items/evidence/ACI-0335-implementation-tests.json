@@ -1,0 +1,70 @@
+{
+  "work_item_id": "ACI-0335",
+  "implementation_principal": "codex@host",
+  "result": "REAL_LOCAL_CUSTODY_SOURCE_READ_TESTED_DEPLOYMENT_WITHHELD",
+  "source_sha": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+  "source_acceptance": "AP-033401",
+  "real_originals": 4,
+  "real_source_probe": {
+    "work_item_id": "ACI-0335",
+    "result": "REAL_CUSTODY_SOURCE_CONTRACT_PASS_DEPLOYMENT_WITHHELD",
+    "source": {
+      "commit_sha": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+      "tree_sha": "1acc45d4f64d1c1eb63353731e0e1f187c23b33f",
+      "lock_sha256": "5f6e850f1d07f8c08aa497dc478fa98894bc6183ff1b152eca62429b9d60c279"
+    },
+    "acceptance": "AP-033401",
+    "source_tree_has_post_signoff_ap": false,
+    "external_real_ap_readable": true,
+    "custody_root": "/var/tmp/clinic-aci0335-e5cb365b/custody",
+    "original_files": 4,
+    "index_sha256": "9d5500e906e4da108eb2e7431ff19c7b36dc7cc4acc81c936c2af275cd94f6e3",
+    "actual_posix_root_and_readonly_checks": "PASS",
+    "complete_ap_vr_raw_self_graph": "PASS",
+    "source_scope_items": 23,
+    "protected_behavior_paths": 873,
+    "controls": 160,
+    "clean_source_preserved": true,
+    "unsigned_digest_context_is_approval": false,
+    "actual_trusted_deployment_signature_provided": false,
+    "missing_custody_binding": "REJECTED",
+    "missing_deployment_signature": "SIGNED_DOCUMENT_MISSING",
+    "deployment_preflight_executed": false,
+    "no_build": true,
+    "no_deploy": true,
+    "production": "GO_LIVE_WITHHELD"
+  },
+  "contract_tests": {
+    "passed": 150,
+    "failed": 0,
+    "skipped": 0
+  },
+  "index_raw_sha256": "9d5500e906e4da108eb2e7431ff19c7b36dc7cc4acc81c936c2af275cd94f6e3",
+  "schema_index_descriptor": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0335-tests/real-probe-result.json",
+      "integrity_sha256": "9430bd2cd09d76c4575f18e7de0c1e60a445a96fa75ebeb7e2c116207ed3e740"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0335-tests/native-prepare-result.json",
+      "integrity_sha256": "1752c924a7f42266b330525450a6ee5a8c58d0caac93c66de999a1ce14db1acd"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0335-tests/custody-export-result.json",
+      "integrity_sha256": "5de58b466f99358dae57fbd9b9d9e315ed1a85bee971e9072e30007058785e47"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0335-tests/all-linux-contract-tests.txt",
+      "integrity_sha256": "93e898d0ed452618b377b3cdd5959406ad3b1af8a8d61f4032a89278cb73f25d"
+    }
+  ],
+  "unsigned_digest_context_is_approval": false,
+  "production_signature_generated": false,
+  "deployment_preflight_executed": false,
+  "no_build": true,
+  "no_deploy": true,
+  "independent_review": "PENDING",
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "d1e3700aca11eb1e81289803d7de08e80aad7ff6599824ad43cbbb959257a6dd"
+}

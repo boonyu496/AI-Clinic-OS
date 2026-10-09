@@ -1,0 +1,7 @@
+{
+  "source": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+  "files": 4,
+  "index_sha256": "9d5500e906e4da108eb2e7431ff19c7b36dc7cc4acc81c936c2af275cd94f6e3",
+  "native_root": "/var/tmp/clinic-aci0335-e5cb365b/custody",
+  "scope": "REAL_AP_VR_CUSTODY_PREPARATION_NO_DEPLOY_APPROVAL"
+}

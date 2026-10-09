@@ -1,0 +1,760 @@
+TAP version 13
+# Subtest: approved versioned scope preserves nine baseline items, legal changes and additive migration
+ok 1 - approved versioned scope preserves nine baseline items, legal changes and additive migration
+  ---
+  duration_ms: 278.823379
+  ...
+# Subtest: omit accepted item
+ok 2 - omit accepted item
+  ---
+  duration_ms: 150.315887
+  ...
+# Subtest: omit mandatory release item
+ok 3 - omit mandatory release item
+  ---
+  duration_ms: 207.261709
+  ...
+# Subtest: duplicate required item
+ok 4 - duplicate required item
+  ---
+  duration_ms: 206.417122
+  ...
+# Subtest: omit protected path
+ok 5 - omit protected path
+  ---
+  duration_ms: 207.494035
+  ...
+# Subtest: invent original file hash
+ok 6 - invent original file hash
+  ---
+  duration_ms: 214.417003
+  ...
+# Subtest: replace registered candidate
+ok 7 - replace registered candidate
+  ---
+  duration_ms: 173.812149
+  ...
+# Subtest: replace original source tree
+ok 8 - replace original source tree
+  ---
+  duration_ms: 139.000907
+  ...
+# Subtest: unknown schema field
+ok 9 - unknown schema field
+  ---
+  duration_ms: 130.372782
+  ...
+# Subtest: uncommitted selector cannot change scope
+ok 10 - uncommitted selector cannot change scope
+  ---
+  duration_ms: 125.490189
+  ...
+# Subtest: draft scope cannot activate
+ok 11 - draft scope cannot activate
+  ---
+  duration_ms: 218.605857
+  ...
+# Subtest: new unknown migration remains blocked
+ok 12 - new unknown migration remains blocked
+  ---
+  duration_ms: 215.520223
+  ...
+# Subtest: unaccepted change to existing clinical bytes remains blocked
+ok 13 - unaccepted change to existing clinical bytes remains blocked
+  ---
+  duration_ms: 215.824774
+  ...
+# Subtest: raw historical owner evidence cannot be edited
+ok 14 - raw historical owner evidence cannot be edited
+  ---
+  duration_ms: 171.648324
+  ...
+# Subtest: reviewed control program cannot be patched
+ok 15 - reviewed control program cannot be patched
+  ---
+  duration_ms: 245.64382
+  ...
+# Subtest: unknown new control program remains blocked
+ok 16 - unknown new control program remains blocked
+  ---
+  duration_ms: 238.1477
+  ...
+# Subtest: altered synthetic freeze tag is rejected
+ok 17 - altered synthetic freeze tag is rejected
+  ---
+  duration_ms: 215.790343
+  ...
+# Subtest: changed schema registry cannot borrow old control approval
+ok 18 - changed schema registry cannot borrow old control approval
+  ---
+  duration_ms: 272.895451
+  ...
+# Subtest: accepted source outside its authorized WorkItem scope is denied
+ok 19 - accepted source outside its authorized WorkItem scope is denied
+  ---
+  duration_ms: 180.683579
+  ...
+# Subtest: uncommitted activation reviewer evidence cannot grant trust
+ok 20 - uncommitted activation reviewer evidence cannot grant trust
+  ---
+  duration_ms: 211.224156
+  ...
+# Subtest: broadened historical WorkItem must match the original reviewed blob
+ok 21 - broadened historical WorkItem must match the original reviewed blob
+  ---
+  duration_ms: 183.641514
+  ...
+# Subtest: historical independent review raw bytes cannot change
+ok 22 - historical independent review raw bytes cannot change
+  ---
+  duration_ms: 171.438005
+  ...
+# Subtest: cumulative accepted candidate uses original supporting implementation authorization
+ok 23 - cumulative accepted candidate uses original supporting implementation authorization
+  ---
+  duration_ms: 215.946113
+  ...
+# Subtest: missing supporting authorization cannot permit cumulative changes
+ok 24 - missing supporting authorization cannot permit cumulative changes
+  ---
+  duration_ms: 188.720042
+  ...
+# Subtest: supporting WorkItem cannot broaden its original reviewed permissions
+ok 25 - supporting WorkItem cannot broaden its original reviewed permissions
+  ---
+  duration_ms: 202.176308
+  ...
+# Subtest: supporting implementation authorization raw bytes are immutable
+ok 26 - supporting implementation authorization raw bytes are immutable
+  ---
+  duration_ms: 203.409147
+  ...
+# Subtest: selector2 preserves every baseline item and includes accepted control versions
+ok 27 - selector2 preserves every baseline item and includes accepted control versions
+  ---
+  duration_ms: 354.587434
+  ...
+# Subtest: selector2 subsequent controllers retain the preceding controller obligation
+ok 28 - selector2 subsequent controllers retain the preceding controller obligation
+  ---
+  duration_ms: 366.245608
+  ...
+# Subtest: selector2 unaccepted controller stays withheld
+ok 29 - selector2 unaccepted controller stays withheld
+  ---
+  duration_ms: 174.081345
+  ...
+# Subtest: selector2 old F01 AP cannot approve new selector2 code
+ok 30 - selector2 old F01 AP cannot approve new selector2 code
+  ---
+  duration_ms: 282.378929
+  ...
+# Subtest: selector2 omit prior accepted control item
+ok 31 - selector2 omit prior accepted control item
+  ---
+  duration_ms: 270.278768
+  ...
+# Subtest: selector2 duplicate prior accepted control item
+ok 32 - selector2 duplicate prior accepted control item
+  ---
+  duration_ms: 273.754797
+  ...
+# Subtest: selector2 change already accepted business registry
+ok 33 - selector2 change already accepted business registry
+  ---
+  duration_ms: 257.457416
+  ...
+# Subtest: selector2 remove a baseline mandatory item
+ok 34 - selector2 remove a baseline mandatory item
+  ---
+  duration_ms: 242.018366
+  ...
+# Subtest: selector2 unknown new control path
+ok 35 - selector2 unknown new control path
+  ---
+  duration_ms: 279.471902
+  ...
+# Subtest: selector2 change reviewed control bytes
+ok 36 - selector2 change reviewed control bytes
+  ---
+  duration_ms: 284.862033
+  ...
+# Subtest: selector2 new unaccepted business migration
+ok 37 - selector2 new unaccepted business migration
+  ---
+  duration_ms: 251.667092
+  ...
+# Subtest: selector2 change reviewed clinical behavior
+ok 38 - selector2 change reviewed clinical behavior
+  ---
+  duration_ms: 248.949458
+  ...
+# Subtest: selector2 latest control raw approval edit
+ok 39 - selector2 latest control raw approval edit
+  ---
+  duration_ms: 273.609354
+  ...
+# Subtest: selector2 frozen latest control tag drift
+ok 40 - selector2 frozen latest control tag drift
+  ---
+  duration_ms: 262.380125
+  ...
+# Subtest: selector2 missing control freeze receipt
+ok 41 - selector2 missing control freeze receipt
+  ---
+  duration_ms: 267.346287
+  ...
+# Subtest: accepted complete behavior and exact source facts
+ok 42 - accepted complete behavior and exact source facts
+  ---
+  duration_ms: 0.6848
+  ...
+# Subtest: signed synthetic release approval plus exact source AP is accepted
+ok 43 - signed synthetic release approval plus exact source AP is accepted
+  ---
+  duration_ms: 4.389729
+  ...
+# Subtest: runtime readback alone stays DEPLOYED_UNVERIFIED
+ok 44 - runtime readback alone stays DEPLOYED_UNVERIFIED
+  ---
+  duration_ms: 0.348577
+  ...
+# Subtest: independent synthetic signed full evidence can close only the matching manifest
+ok 45 - independent synthetic signed full evidence can close only the matching manifest
+  ---
+  duration_ms: 0.662959
+  ...
+# Subtest: wrong public target
+ok 46 - wrong public target
+  ---
+  duration_ms: 0.684989
+  ...
+# Subtest: missing accepted print item
+ok 47 - missing accepted print item
+  ---
+  duration_ms: 0.32169
+  ...
+# Subtest: unbound marker
+ok 48 - unbound marker
+  ---
+  duration_ms: 0.367617
+  ...
+# Subtest: empty migration list
+ok 49 - empty migration list
+  ---
+  duration_ms: 0.433675
+  ...
+# Subtest: mutable image reference
+ok 50 - mutable image reference
+  ---
+  duration_ms: 0.583276
+  ...
+# Subtest: missing dependency checksum
+ok 51 - missing dependency checksum
+  ---
+  duration_ms: 0.562628
+  ...
+# Subtest: unknown secret-bearing config field
+ok 52 - unknown secret-bearing config field
+  ---
+  duration_ms: 0.277737
+  ...
+# Subtest: missing rule approval version
+ok 53 - missing rule approval version
+  ---
+  duration_ms: 0.342646
+  ...
+# Subtest: unscoped tenant
+ok 54 - unscoped tenant
+  ---
+  duration_ms: 1.010574
+  ...
+# Subtest: path traversal
+ok 55 - path traversal
+  ---
+  duration_ms: 0.272309
+  ...
+# Subtest: same-name manifest edited one byte fails hash
+ok 56 - same-name manifest edited one byte fails hash
+  ---
+  duration_ms: 0.170436
+  ...
+# Subtest: old source-revision with new package
+ok 57 - old source-revision with new package
+  ---
+  duration_ms: 0.159976
+  ...
+# Subtest: wrong image
+ok 58 - wrong image
+  ---
+  duration_ms: 0.111855
+  ...
+# Subtest: dist writable-layer hot patch
+ok 59 - dist writable-layer hot patch
+  ---
+  duration_ms: 0.124353
+  ...
+# Subtest: static bundle hot patch
+ok 60 - static bundle hot patch
+  ---
+  duration_ms: 0.11429
+  ...
+# Subtest: unexpected extra JS
+ok 61 - unexpected extra JS
+  ---
+  duration_ms: 0.23568
+  ...
+# Subtest: missing applied migration
+ok 62 - missing applied migration
+  ---
+  duration_ms: 0.308131
+  ...
+# Subtest: unauthorized configuration version
+ok 63 - unauthorized configuration version
+  ---
+  duration_ms: 0.204795
+  ...
+# Subtest: writable root
+ok 64 - writable root
+  ---
+  duration_ms: 0.241358
+  ...
+# Subtest: dist overlay mount
+ok 65 - dist overlay mount
+  ---
+  duration_ms: 0.221494
+  ...
+# Subtest: missing signed production evidence cannot close on runtime alone
+ok 66 - missing signed production evidence cannot close on runtime alone
+  ---
+  duration_ms: 0.27328
+  ...
+# Subtest: health-only evidence is insufficient
+ok 67 - health-only evidence is insufficient
+  ---
+  duration_ms: 1.009825
+  ...
+# Subtest: deployer cannot independently validate its own receipt
+ok 68 - deployer cannot independently validate its own receipt
+  ---
+  duration_ms: 1.337001
+  ...
+# Subtest: wrong candidate AP is rejected before deployment
+ok 69 - wrong candidate AP is rejected before deployment
+  ---
+  duration_ms: 0.586659
+  ...
+# Subtest: backup without actual restore evidence cannot publish
+ok 70 - backup without actual restore evidence cannot publish
+  ---
+  duration_ms: 0.946689
+  ...
+# Subtest: approval cannot authorize a different configuration
+ok 71 - approval cannot authorize a different configuration
+  ---
+  duration_ms: 0.790975
+  ...
+# Subtest: forged signature with matching hashes fails
+ok 72 - forged signature with matching hashes fails
+  ---
+  duration_ms: 0.430377
+  ...
+# Subtest: expired approval fails
+ok 73 - expired approval fails
+  ---
+  duration_ms: 0.086463
+  ...
+# Subtest: another role's key cannot sign deployment approval
+ok 74 - another role's key cannot sign deployment approval
+  ---
+  duration_ms: 0.052188
+  ...
+# Subtest: tampered external evidence fails actual raw-byte verification
+ok 75 - tampered external evidence fails actual raw-byte verification
+  ---
+  duration_ms: 0.790602
+  ...
+# Subtest: filesystem drift and extra paths are detected
+ok 76 - filesystem drift and extra paths are detected
+  ---
+  duration_ms: 45.963047
+  ...
+# Subtest: real CLI rejects dirty source before Docker or output writes
+ok 77 - real CLI rejects dirty source before Docker or output writes
+  ---
+  duration_ms: 36.352523
+  ...
+# Subtest: real CLI rejects unknown release modes
+ok 78 - real CLI rejects unknown release modes
+  ---
+  duration_ms: 30.630536
+  ...
+# Subtest: missing archive bytes reject an apparently valid bundle
+ok 79 - missing archive bytes reject an apparently valid bundle
+  ---
+  duration_ms: 0.419882
+  ...
+# Subtest: timeout-after-success restores the original application
+ok 80 - timeout-after-success restores the original application
+  ---
+  duration_ms: 0.318188
+  ...
+# Subtest: initial audit failure makes no switch attempt
+ok 81 - initial audit failure makes no switch attempt
+  ---
+  duration_ms: 0.119316
+  ...
+# Subtest: audit failure after switch still attempts and verifies rollback
+ok 82 - audit failure after switch still attempts and verifies rollback
+  ---
+  duration_ms: 0.125773
+  ...
+# Subtest: failed rollback requires visible operator intervention
+ok 83 - failed rollback requires visible operator intervention
+  ---
+  duration_ms: 0.092762
+  ...
+# Subtest: npm scoped-package paths and internal dependency symlinks are fingerprinted
+ok 84 - npm scoped-package paths and internal dependency symlinks are fingerprinted
+  ---
+  duration_ms: 0.78887
+  ...
+# Subtest: accepted snapshot cannot silently omit an old behavior path
+ok 85 - accepted snapshot cannot silently omit an old behavior path
+  ---
+  duration_ms: 8.564912
+  ...
+# Subtest: changing an accepted CSS or proposer requires a reviewed successor
+ok 86 - changing an accepted CSS or proposer requires a reviewed successor
+  ---
+  duration_ms: 29.778121
+  ...
+# Subtest: registered open requirement and complete plan mappings pass
+ok 87 - registered open requirement and complete plan mappings pass
+  ---
+  duration_ms: 7.102176
+  ...
+# Subtest: unregistered changed button/API is rejected; exact registered path passes
+ok 88 - unregistered changed button/API is rejected; exact registered path passes
+  ---
+  duration_ms: 3.046766
+  ...
+# Subtest: no release target or batch is rejected by the actual schema/checker
+ok 89 - no release target or batch is rejected by the actual schema/checker
+  ---
+  duration_ms: 3.106183
+  ...
+# Subtest: fake completion without evidence cannot pass
+ok 90 - fake completion without evidence cannot pass
+  ---
+  duration_ms: 2.408911
+  ...
+# Subtest: unapproved scope exclusion cannot pass
+ok 91 - unapproved scope exclusion cannot pass
+  ---
+  duration_ms: 2.613759
+  ...
+# Subtest: accepted but not released remains open and cannot be closed
+ok 92 - accepted but not released remains open and cannot be closed
+  ---
+  duration_ms: 4.949412
+  ...
+# Subtest: tampering same named PASS bytes is rejected
+ok 93 - tampering same named PASS bytes is rejected
+  ---
+  duration_ms: 3.929011
+  ...
+# Subtest: invented self hash rejected even if raw reference was recomputed
+ok 94 - invented self hash rejected even if raw reference was recomputed
+  ---
+  duration_ms: 3.666942
+  ...
+# Subtest: self review and wrong candidate/scope/approval chain rejected
+ok 95 - self review and wrong candidate/scope/approval chain rejected
+  ---
+  duration_ms: 2.48882
+  ...
+# Subtest: nested evidence byte corruption rejected
+ok 96 - nested evidence byte corruption rejected
+  ---
+  duration_ms: 2.553327
+  ...
+# Subtest: production claims fail closed pending W02 runtime verifier
+ok 97 - production claims fail closed pending W02 runtime verifier
+  ---
+  duration_ms: 2.230813
+  ...
+# Subtest: unknown state, extra property and fake document downgrade rejected
+ok 98 - unknown state, extra property and fake document downgrade rejected
+  ---
+  duration_ms: 1.630402
+  ...
+# Subtest: dependency cycle and missing mapping rejected
+ok 99 - dependency cycle and missing mapping rejected
+  ---
+  duration_ms: 1.996701
+  ...
+# Subtest: scope drop and erased requirement compared to base cannot pass
+ok 100 - scope drop and erased requirement compared to base cannot pass
+  ---
+  duration_ms: 1.488313
+  ...
+# Subtest: accepted status cannot be silently reset after acceptance
+ok 101 - accepted status cannot be silently reset after acceptance
+  ---
+  duration_ms: 2.234117
+  ...
+# Subtest: a fabricated PASS receipt with only a source document is rejected
+ok 102 - a fabricated PASS receipt with only a source document is rejected
+  ---
+  duration_ms: 1.820241
+  ...
+# Subtest: implementation artifact bytes cannot drift after local testing
+ok 103 - implementation artifact bytes cannot drift after local testing
+  ---
+  duration_ms: 2.139743
+  ...
+# Subtest: path traversal and repo escape rejected without reading outside
+ok 104 - path traversal and repo escape rejected without reading outside
+  ---
+  duration_ms: 1.196539
+  ...
+# Subtest: no execution authority, unknown components or unclaimed WorkItem cannot cover code
+ok 105 - no execution authority, unknown components or unclaimed WorkItem cannot cover code
+  ---
+  duration_ms: 1.213994
+  ...
+# Subtest: new approved requirement can be appended without editing the frozen original plan
+ok 106 - new approved requirement can be appended without editing the frozen original plan
+  ---
+  duration_ms: 2.451506
+  ...
+# Subtest: new requirement decision cannot change its approved release target
+ok 107 - new requirement decision cannot change its approved release target
+  ---
+  duration_ms: 1.461841
+  ...
+# Subtest: real git CLI refuses an unregistered new button commit
+ok 108 - real git CLI refuses an unregistered new button commit
+  ---
+  duration_ms: 69.651622
+  ...
+# Subtest: actual CLI with git base refuses all four contract-negative classes
+ok 109 - actual CLI with git base refuses all four contract-negative classes
+  ---
+  duration_ms: 210.981362
+  ...
+# Subtest: CI and root verification invoke the same gate, with full checkout and explicit base
+ok 110 - CI and root verification invoke the same gate, with full checkout and explicit base
+  ---
+  duration_ms: 0.803287
+  ...
+# Subtest: CLI fails closed for missing or invalid diff source
+ok 111 - CLI fails closed for missing or invalid diff source
+  ---
+  duration_ms: 81.167289
+  ...
+# Subtest: F01 clean exact source plus post-signoff external AP/VR is reachable without dirtying Git
+ok 112 - F01 clean exact source plus post-signoff external AP/VR is reachable without dirtying Git
+  ---
+  duration_ms: 127.30364
+  ...
+# Subtest: missing custody cannot downgrade signed external authority to legacy
+ok 113 - missing custody cannot downgrade signed external authority to legacy
+  ---
+  duration_ms: 68.234939
+  ...
+# Subtest: external custody must be included in owner signature
+ok 114 - external custody must be included in owner signature
+  ---
+  duration_ms: 66.052758
+  ...
+# Subtest: unsigned custody digest edit rejected
+ok 115 - unsigned custody digest edit rejected
+  ---
+  duration_ms: 66.356503
+  ...
+# Subtest: wrong AP URI rejected
+ok 116 - wrong AP URI rejected
+  ---
+  duration_ms: 66.471757
+  ...
+# Subtest: wrong custody source SHA rejected
+ok 117 - wrong custody source SHA rejected
+  ---
+  duration_ms: 63.733103
+  ...
+# Subtest: wrong custody source tree rejected
+ok 118 - wrong custody source tree rejected
+  ---
+  duration_ms: 62.009954
+  ...
+# Subtest: wrong AP source SHA rejected
+ok 119 - wrong AP source SHA rejected
+  ---
+  duration_ms: 62.588997
+  ...
+# Subtest: wrong AP tree rejected
+ok 120 - wrong AP tree rejected
+  ---
+  duration_ms: 62.769489
+  ...
+# Subtest: stale AP self hash rejected
+ok 121 - stale AP self hash rejected
+  ---
+  duration_ms: 62.822493
+  ...
+# Subtest: implementation cannot self-review
+ok 122 - implementation cannot self-review
+  ---
+  duration_ms: 63.581401
+  ...
+# Subtest: wrong owner principal rejected
+ok 123 - wrong owner principal rejected
+  ---
+  duration_ms: 62.928071
+  ...
+# Subtest: wrong independent review source rejected
+ok 124 - wrong independent review source rejected
+  ---
+  duration_ms: 62.743752
+  ...
+# Subtest: failed independent review rejected
+ok 125 - failed independent review rejected
+  ---
+  duration_ms: 62.438314
+  ...
+# Subtest: raw AP edit rejected
+ok 126 - raw AP edit rejected
+  ---
+  duration_ms: 62.017587
+  ...
+# Subtest: raw review evidence edit rejected
+ok 127 - raw review evidence edit rejected
+  ---
+  duration_ms: 63.279596
+  ...
+# Subtest: index path escape rejected
+ok 128 - index path escape rejected
+  ---
+  duration_ms: 64.645512
+  ...
+# Subtest: declared evidence path escape rejected
+ok 129 - declared evidence path escape rejected
+  ---
+  duration_ms: 62.488115
+  ...
+# Subtest: nested AP evidence path escape rejected
+ok 130 - nested AP evidence path escape rejected
+  ---
+  duration_ms: 62.850263
+  ...
+# Subtest: custody cannot overlap the source
+ok 131 - custody cannot overlap the source
+  ---
+  duration_ms: 62.611394
+  ...
+# Subtest: custody cannot contain source as a descendant
+ok 132 - custody cannot contain source as a descendant
+  ---
+  duration_ms: 62.353886
+  ...
+# Subtest: root symlink rejected
+ok 133 - root symlink rejected
+  ---
+  duration_ms: 63.059983
+  ...
+# Subtest: file symlink rejected
+ok 134 - file symlink rejected
+  ---
+  duration_ms: 62.105752
+  ...
+# Subtest: hard link alias rejected
+ok 135 - hard link alias rejected
+  ---
+  duration_ms: 62.628512
+  ...
+# Subtest: writable custody root rejected
+ok 136 - writable custody root rejected
+  ---
+  duration_ms: 63.128149
+  ...
+# Subtest: writable evidence directory rejected
+ok 137 - writable evidence directory rejected
+  ---
+  duration_ms: 63.169442
+  ...
+# Subtest: writable evidence file rejected
+ok 138 - writable evidence file rejected
+  ---
+  duration_ms: 70.192921
+  ...
+# Subtest: non-root evidence owner rejected
+ok 139 - non-root evidence owner rejected
+  ---
+  duration_ms: 63.059549
+  ...
+# Subtest: replaceable custody parent rejected
+ok 140 - replaceable custody parent rejected
+  ---
+  duration_ms: 62.29394
+  ...
+# Subtest: missing evidence rejected
+ok 141 - missing evidence rejected
+  ---
+  duration_ms: 63.735773
+  ...
+# Subtest: unknown file rejected
+ok 142 - unknown file rejected
+  ---
+  duration_ms: 63.092189
+  ...
+# Subtest: unrelated indexed authority file rejected
+ok 143 - unrelated indexed authority file rejected
+  ---
+  duration_ms: 63.659092
+  ...
+# Subtest: unknown descriptor fields rejected
+ok 144 - unknown descriptor fields rejected
+  ---
+  duration_ms: 63.701455
+  ...
+# Subtest: malformed or unreadable index rejected
+ok 145 - malformed or unreadable index rejected
+  ---
+  duration_ms: 62.148852
+  ...
+# Subtest: dirty source remains rejected
+ok 146 - dirty source remains rejected
+  ---
+  duration_ms: 46.55188
+  ...
+# Subtest: wrong source head rejected
+ok 147 - wrong source head rejected
+  ---
+  duration_ms: 50.710463
+  ...
+# Subtest: classified VR references retain raw and independent validation
+ok 148 - classified VR references retain raw and independent validation
+  ---
+  duration_ms: 71.402034
+  ...
+# Subtest: custody read EIO fails closed with no sensitive diagnostic
+ok 149 - custody read EIO fails closed with no sensitive diagnostic
+  ---
+  duration_ms: 61.742077
+  ...
+# Subtest: custody read ETIMEDOUT fails closed with no sensitive diagnostic
+ok 150 - custody read ETIMEDOUT fails closed with no sensitive diagnostic
+  ---
+  duration_ms: 61.016025
+  ...
+1..150
+# tests 150
+# suites 0
+# pass 150
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9356.925856

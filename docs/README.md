@@ -158,3 +158,8 @@ AP-033201冻结cc489b4d F01软件；[selector2控制版本链](./governance/ACI-
 ## ACI-0333签收与ACI-0334控制metadata激活
 
 AP-033301冻结d1fd6102合同；[已接受控制激活metadata](./governance/ACI-0334-CONTROL-SCOPE-ACTIVATION.md)（DRAFT/待独立复核）来源23/873/160保持，实际no_deploy门禁PASS。不是正式构建或生产就绪，B1/临床及运行门禁保留。
+
+
+## ACI-0334签收与ACI-0335真实source原件准备
+
+AP-033401冻结e5cb365b来源metadata；[真实外部原件包准备](./governance/ACI-0335-REAL-SOURCE-CUSTODY-PREPARATION.md)（DRAFT/待独立复核）4份真实原件/index/本地POSIX与干净exact回读通过，缺真实部署签名保持拒绝，未构建或上线。

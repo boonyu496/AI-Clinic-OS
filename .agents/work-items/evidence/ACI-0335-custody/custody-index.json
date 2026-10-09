@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "source": {
+    "commit_sha": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+    "tree_sha": "1acc45d4f64d1c1eb63353731e0e1f187c23b33f"
+  },
+  "acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0334-owner-final-acceptance.json",
+    "integrity_sha256": "75d384c5d0b917f243e8712fafade3ecb7d3d5c898911a4b339ad265a35524b6"
+  },
+  "files": {
+    ".agents/work-items/approvals/ACI-0334-owner-final-acceptance.json": "75d384c5d0b917f243e8712fafade3ecb7d3d5c898911a4b339ad265a35524b6",
+    ".agents/work-items/evidence/ACI-0334-owner-acceptance-and-next-request.md": "da5edb8d4f85f7697192a7696c7957b0c587d3cbdc5b5aefbe1646cf28408b4f",
+    ".agents/work-items/validation-reports/ACI-0334-VR-033401.json": "62c8d310555b5a5a1601bd2b805c10f23d89c0b789c1eb49ca96768ef55491fa",
+    ".agents/work-items/validation-reports/ACI-0334-VR-033401.md": "4598c169c99fd79eba2d997707c61884d1c90e7f1d0c2c97cea43d35eaf2eeb9"
+  },
+  "integrity_sha256": "db7a74a941a84767b37651efaf2fa0761ba3dfe98282f125d095ca718ae5030c"
+}

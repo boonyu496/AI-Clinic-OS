@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0335",
+  "correlation_id": "0335a001-2026-4316-a316-000000000002",
+  "causation_id": "0335a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0335-owner-execution-request.md",
+        "integrity_sha256": "da5edb8d4f85f7697192a7696c7957b0c587d3cbdc5b5aefbe1646cf28408b4f",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "直接下一任务授权，仅本地真实source原件准备及只读验证"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "0335a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0335-implementation-tests.json",
+      "integrity_sha256": "f2926b3e749e4e9bea401f866ff96df9ef1c8b6cc291337cb72be82fc238d5b1",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实本地AP/VR/raw/POSIX/source准备证据，未签名比较参数不是批准，未构建部署"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0335-REAL-SOURCE-CUSTODY-PREPARATION.md",
+      "integrity_sha256": "da8a6428faa9a592ff7b84f0e9dbbeab8d9ead6662477c4fb99c6fc25d3d68d8",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实本地AP/VR/raw/POSIX/source准备证据，未签名比较参数不是批准，未构建部署"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0335-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0335-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "真实source外部原件包4份AP/VR/授权报告，portable index及Linux/root只读权限/干净exact回读23/873/160通过；缺部署签名拒绝，150回归通过，新准备候选待独立复核，无控制/业务改变或构建上线。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0335-implementation-tests.json",
+      "integrity_sha256": "f2926b3e749e4e9bea401f866ff96df9ef1c8b6cc291337cb72be82fc238d5b1",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实本地AP/VR/raw/POSIX/source准备证据，未签名比较参数不是批准，未构建部署"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0335-REAL-SOURCE-CUSTODY-PREPARATION.md",
+      "integrity_sha256": "da8a6428faa9a592ff7b84f0e9dbbeab8d9ead6662477c4fb99c6fc25d3d68d8",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实本地AP/VR/raw/POSIX/source准备证据，未签名比较参数不是批准，未构建部署"
+    }
+  ],
+  "contracts_produced": [
+    "RealSourceCustodyPreparation@ACI0335"
+  ],
+  "risk_and_fallback": "本地原件/源码读取通过不等于生产root装配、签名批准或deploymentPreflight通过；未签名digest参数仅比较上下文，真实batch/configuration/backup/业务/临床/runtime门禁保留。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "AP-033401绑定独立VR/exact35/raw/self/tag，原版本/共享保全",
+      "真实原件完整复制并raw/self/图验证，portable index固定source SHA/tree/AP/所有文件，权限实际root所有/只读",
+      "在干净exact source副本确认原树无事后AP而外部包回读/来源23/873/160通过；未提供可信部署批准仍拒绝",
+      "准备合同/150回归/schema/治理/精确新候选与中文交接齐备，不将签名参数或测试上下文伪称生产批准"
+    ],
+    "blocked_by": [
+      "Independent real custody preparation review and owner acceptance",
+      "Actual batch/source/knowledge/configuration/signature/backup/operator/runtime gates"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0335-implementation-tests.json",
+      "integrity_sha256": "f2926b3e749e4e9bea401f866ff96df9ef1c8b6cc291337cb72be82fc238d5b1",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实本地AP/VR/raw/POSIX/source准备证据，未签名比较参数不是批准，未构建部署"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0335-REAL-SOURCE-CUSTODY-PREPARATION.md",
+      "integrity_sha256": "da8a6428faa9a592ff7b84f0e9dbbeab8d9ead6662477c4fb99c6fc25d3d68d8",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实本地AP/VR/raw/POSIX/source准备证据，未签名比较参数不是批准，未构建部署"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0335-owner-execution-request.md",
+      "integrity_sha256": "da5edb8d4f85f7697192a7696c7957b0c587d3cbdc5b5aefbe1646cf28408b4f",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实本地AP/VR/raw/POSIX/source准备证据，未签名比较参数不是批准，未构建部署"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "49854bfd70a1cb0c6c7175d4caf488a343c8ba845a1d1241e45685ce42b4b691"
+}

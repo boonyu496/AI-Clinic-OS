@@ -1,0 +1,12 @@
+{
+  "native_task_root": "/var/tmp/clinic-aci0335-e5cb365b",
+  "source_root": "/var/tmp/clinic-aci0335-e5cb365b/source",
+  "custody_root": "/var/tmp/clinic-aci0335-e5cb365b/custody",
+  "source_sha": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+  "source_tree": "1acc45d4f64d1c1eb63353731e0e1f187c23b33f",
+  "git_clean": true,
+  "source_copy_method": "NEW_TASK_REPO_READ_ONLY_OBJECT_ALTERNATES_AND_SNAPSHOT_TAGS",
+  "shared_source_index_modified": false,
+  "global_git_configuration_modified": false,
+  "production_operation": false
+}

@@ -20575,3 +20575,8 @@ AP-033201签收原cc489b4d/VR-033201/exact47/self/raw/tag；原独立96与实施
 ## codex@host | 2026-10-09T00:31:34.510070+00:00 | ACI-0333签收与ACI-0334控制metadata激活
 
 AP-033301/freeze签收原d1fd6102/独立VR-033301/150/exact41/self/raw/tag；新0334AWAITING_VALIDATION，只填已接受selector2最后控制AP引用，registry/base/prior AP/160控制/873业务原字节不改。真实来源23必交（旧20保留+控制330/332/333）PASS，缺/旧AP实测拒绝，150 Linux回归全PASS/0skip；真实AP/Git探针与合成原件/签名/工件合同区分，不冒充生产。schema/治理/精确候选/共享保全另补记。无控制代码/临床/DB/API/权限/医师确认/审计/归属/依赖变化，不build/push/merge/deploy/SSH/provider/Patient/生产DB，不动Clinic服务；共享selector未执行激活。下一不同AI exact metadata复核再所有者，之后实际发布准备/B1业务/资料门禁仍分别满足。B0无业务生产，B1七项/W04-W12 PARTIAL与GO_LIVE_WITHHELD。建议karpathy-guidelines。
+
+
+## codex@host | 2026-10-09T01:25:48.659264+00:00 | ACI-0334签收与ACI-0335真实source原件准备
+
+AP-033401/freeze签收原e5cb365b/独立VR/exact35/raw/self/tag；新0335AWAITING_VALIDATION，仅真实接受原件包准备。4份AP/VR/授权报告原件完整raw/self图与index/source tree绑定；本机/var/tmp/clinic-aci0335-e5cb365b/root只读外部根及干净exact source，原树无事后AP/外部回读通过，来源23/873/160/150回归通过。未签名digest只是读取比较参数，不是DEPLOY_APPROVAL；未执行deploymentPreflight，缺签名SIGNED_DOCUMENT_MISSING拒绝，不造真实签名/配置/许可。跨OSclone所有权失败后采用任务新repo+read-only对象alternates，不改global safe.directory/原index/业务源码，不当离线backup。无控制/业务/schema/selector/registry/临床规则/权限/审计/归属/DB/API/依赖变化，不build/push/merge/deploy/SSH/provider/Patient/生产DB、不改Clinic服务；后续治理/exact/保全另补记。下一非实施者复核真实准备和未签名边界，再所有者；真实批次/配置/签名/恢复/CI/运行与B1七项/资料独立补齐，W04/W12 PARTIAL、GO_LIVE_WITHHELD。建议karpathy-guidelines。

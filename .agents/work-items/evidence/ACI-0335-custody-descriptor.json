@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0.0",
+  "root": "/var/tmp/clinic-aci0335-e5cb365b/custody",
+  "index_ref": {
+    "uri": "repo://custody-index.json",
+    "integrity_sha256": "9d5500e906e4da108eb2e7431ff19c7b36dc7cc4acc81c936c2af275cd94f6e3"
+  }
+}

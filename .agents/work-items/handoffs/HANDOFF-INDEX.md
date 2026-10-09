@@ -333,4 +333,6 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 
 | ACI-0333 | ACCEPTED | [控制后继版本与激活合同](./ACI-0333.md) | codex@host |
 
-| ACI-0334 | AWAITING_VALIDATION | [已接受控制后继metadata激活](./ACI-0334.md) | codex@host |
+| ACI-0334 | ACCEPTED | [已接受控制后继metadata激活](./ACI-0334.md) | codex@host |
+
+| ACI-0335 | AWAITING_VALIDATION | [真实source外部原件包准备](./ACI-0335.md) | codex@host |

@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "candidate": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+  "paths": 35,
+  "acceptance": "AP-033401",
+  "tag": "freeze/aci-0334-control-scope-activation-20261009",
+  "independent_tests_reported": 150,
+  "deployment_authorized": false
+}

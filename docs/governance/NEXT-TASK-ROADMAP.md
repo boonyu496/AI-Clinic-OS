@@ -435,3 +435,8 @@ AP-033201/freeze固定cc489b4d，独立96/实施39分列。当前333补selector2
 ## ACI-0333签收与ACI-0334受控metadata激活
 
 直接所有者签收AP-033301/freeze d1fd6102，独立150明确通过。0334metadata单字段绑定此AP，真实source-only23必交/873业务/160控制保持，缺旧AP拒绝；新metadata待不同AI exact复核与所有者。之后按W02/W24实际source/批次/配置知识规则/恢复/CI/运行与B1七项/资料前置推进，不跳过W04/W12，不build/push/merge/deploy/SSH。
+
+
+## ACI-0334签收与ACI-0335真实source原件包
+
+AP-033401/freeze固定e5cb365b，来源23/873/160本地闭环。0335准备4份真实AP/VR等外部原件+index，实际Linux/root只读与干净exact源回读通过，未签名比较上下文不是批准，SIGNED_DOCUMENT_MISSING继续拒绝生产。下一不同AI复核准备结果/150，再所有者；真实签名/配置知识规则/批次/backup/operator/CI/runtime与B1七项和W04/W12资料门禁分别满足。无控制/业务变化，不build/push/merge/deploy/SSH。
