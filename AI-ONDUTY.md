@@ -1,13 +1,13 @@
 # AI 在岗状态（唯一在岗锁）
 
-- 状态：FREE
-- 在岗主体：无（上一主体 codex@host）
-- 最后活动/离岗时间：2026-10-09T18:53:24.991909+08:00
-- 当前主线任务：ACI0347 W11录音到期删除真实PG返修候选待独立复核；开发继续，不要求购买Pro
-- 起始/复核基线SHA：e37752f62f6308d6d8b9cdadbbaa653728a489ec；原接受c931/AP034601保留
-- 结果指针：.agents/work-items/evidence/ACI-0347-candidate.json、implementation-tests.json、source-preservation.json；.agents/work-items/handoffs/ACI-0347.md
-- 完成：原PG17中9PASS/8FAIL，活跃清理SQL未用参数错误已最小修为连续5参数；新17+原绑定10=27PASS/0SKIP，采音105/typecheck/lint/治理/格式通过；原unit字节保持
-- owner裁决：明确不买Pro，付费private托管保护DEFERRED_BY_OWNER/UNVERIFIED，后期需要再上；取消以此阻断整个开发的路由。现有CI、独立复核、精确接受/冻结继续，原403不改成PASS
-- 下一步明确动作：其他AI按ACI0347新exact候选/此基线累计逐文件复核，独立合成PG重跑27/采音105；通过交owner签收与既有newsource纳入，再继续V1具备软件前置的任务。不得再次要求开Pro来领取本地软件任务
-- 保留边界：full W11实体phone/真实ASR/实际FHIR-ERP-auth/runtime未验证；W04/W12 PARTIAL与W06/W13等临床资料依赖不越过；B1 RELEASE_PENDING/GO_LIVE_WITHHELD
-- 保全/操作：共享业务HEAD/index/旧AP-VR-tag/registry-selector保持；仅隔离一条SQL及新PG回归、owner路由/证据/文书变化。own合成PG schema残留0/cluster已停，无remote/付款/公开/merge/deploy/SSH/Provider/Patient/生产DB/Clinic服务操作
+- 状态：ACTIVE
+- 在岗主体：codex@host
+- 上岗/最后活动时间：2026-10-09T19:41:36.224983+08:00
+- 当前主线任务：ACI0347 exact313签收AP034701；ACI0348 W02/W24 B0纳入已接受W11隐私后继完整inventory及Pro可选执行裁决
+- 起始SHA：共享35428b94278d3ad40f4ddd38a4dfc4691f713ee5；隔离771a0de27c8fcd5c34531840072adf84d44d9221（仅归档）；review_base=313c19b4a358838ad4567da3c26e7f874d397b49
+- 允许修改路径：0347新AP/freeze/接受状态/VR副本；0348工单/task/output/handoff/evidence/doc；README/路线/总账/.gitattributes/AI-HANDOFF/ONDUTY；C:/Temp专属材料
+- 验证矩阵：exact24/raw/self/parent/tree/独立VR；全部AP/VR/tag与源码授权/原件图；拒绝重放/原selector不变；schema/治理/格式/ledger/共享字节保全
+- owner裁决：GitHub Pro OPTIONAL_NOT_A_GATE，开发/测试/交付/发布流程不得以开通付费套餐为阻断；旧403证据保留，不伪称托管保护安装
+- 禁止：不改业务/控制/schema/旧AP-VR-tag/selector/registry，不自验收新inventory；无远端写入/merge/push/deploy/SSH/Provider/Patient/生产DB/Clinic服务操作
+- 数据归属/权限/审计/临床安全：Medplum/ERP/知识、医师确认/tenant/权限/审计保持，W04/W12 PARTIAL、GO_LIVE_WITHHELD
+- 下一步：inventory独立接受后依既有合同生成新的registry/原件根，再独立接受/激活；Pro不列依赖，其余真实安全/发布授权仍分别满足

@@ -1,0 +1,68 @@
+{
+  "work_item_id": "ACI-0347",
+  "candidate": "313c19b4a358838ad4567da3c26e7f874d397b49",
+  "parent": "e37752f62f6308d6d8b9cdadbbaa653728a489ec",
+  "review_base": "e37752f62f6308d6d8b9cdadbbaa653728a489ec",
+  "tree": "e2840789100fe7ce9e2e524369bd7e03de64db5b",
+  "changed_paths": 24,
+  "actual_post_commit_checks": [
+    {
+      "name": "exact-changed-path-coverage",
+      "base": "e37752f62f6308d6d8b9cdadbbaa653728a489ec",
+      "exit_code": 0,
+      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=24"
+    },
+    {
+      "name": "exact-changed-path-coverage",
+      "base": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+      "exit_code": 0,
+      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=1601"
+    },
+    {
+      "name": "new-exact-candidate-release-gate",
+      "candidate": "313c19b4a358838ad4567da3c26e7f874d397b49",
+      "exit_code": 1,
+      "expected_result": "BLOCK_UNACCEPTED_SUCCESSOR_SOURCE",
+      "output": "RELEASE_GATE=FAIL SCOPE_UNKNOWN_BEHAVIOR_PATH"
+    }
+  ],
+  "shared_checks": [
+    {
+      "name": "check-work-items",
+      "exit_code": 0,
+      "output": "CONSTRUCTION_WORK_ITEMS=PASS\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DISABLED"
+    },
+    {
+      "name": "check-handoffs",
+      "exit_code": 0,
+      "output": "HANDOFF_CONTINUITY=PASS\ntasks=220"
+    },
+    {
+      "name": "check-request-fulfillment",
+      "exit_code": 1,
+      "output": "REQUEST_FULFILLMENT=FAIL\nREQ-W02: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W03 implementation evidence: invalid evidence reference\nREQ-W03: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W03: dependency not OWNER_ACCEPTED REQ-W02\nREQ-W04: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W05 implementation evidence: invalid evidence reference\nREQ-W05: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W07 implementation evidence: invalid evidence reference\nREQ-W07: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W11: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W11: dependency not OWNER_ACCEPTED REQ-W02\nREQ-W12: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W12: dependency not OWNER_ACCEPTED REQ-W03\nREQ-W24: dependency not OWNER_ACCEPTED REQ-W02"
+    }
+  ],
+  "shared_head_index_protected_files_preserved": 1996,
+  "original_source_input_count": 1038,
+  "unchanged_original_source_inputs": 1037,
+  "one_authorized_existing_source_successor": "services/integration/src/database/clinical-scribe-capture-repository.ts",
+  "new_PG_regression": "services/integration/src/database/clinical-scribe-retention.postgres.test.ts",
+  "original_unit_final_rerun": {
+    "passed": 6,
+    "failed": 0,
+    "skip": 0,
+    "report_sha256": "8a1c9c870c9233c58cc7e9c4809822fb68920d65db07e0c4388a262061de5606"
+  },
+  "old_tags_preserved": 36,
+  "registry_selector_original_accepted_evidence_preserved": true,
+  "owner_host_protection": "DEFERRED_BY_OWNER_NOT_A_DEVELOPMENT_PREREQUISITE",
+  "status": "AWAITING_INDEPENDENT_VALIDATION",
+  "new_self_final_acceptance": false,
+  "shared_business_copied": false,
+  "remote_mutated": false,
+  "merge": false,
+  "deploy": false,
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "3c2e0e4927fe6f4a5e6f84e3c59ed4e944e57a5f5bbda1982898b2d0d6343c17"
+}

@@ -359,4 +359,4 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 
 | ACI-0346 | ACCEPTED | verification-release | [main保护与合并前置](ACI-0346.md) |
 
-| ACI-0347 | AWAITING_VALIDATION | ai-copilot | [W11录音到期删除](ACI-0347.md) |
+| ACI-0347 | ACCEPTED | ai-copilot | [W11录音到期删除](ACI-0347.md) |

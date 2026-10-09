@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "candidate_sha": "313c19b4a358838ad4567da3c26e7f874d397b49",
+  "parent_sha": "e37752f62f6308d6d8b9cdadbbaa653728a489ec",
+  "tree_sha": "e2840789100fe7ce9e2e524369bd7e03de64db5b",
+  "paths": 24,
+  "acceptance_id": "AP-034701",
+  "independent_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0347-VR-034701.json",
+    "integrity_sha256": "6a80254ebb3a71f7f6fda5d190968c3d00e5167699e1847c3e6608abf3fb9782"
+  },
+  "tag": "freeze/aci-0347-w11-retention-20261009",
+  "github_pro": "OPTIONAL_NOT_A_GATE",
+  "deployment_authorized": false,
+  "integrity_sha256": "1704b2cfc9fad84a7acfc93bb9b6503aa3230e70f7ca980b1d16ed4194e9fbd0"
+}

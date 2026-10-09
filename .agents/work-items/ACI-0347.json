@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0347",
   "title": "W11 录音到期删除真实PG补测与因果返修；托管付费保护后置",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -34,7 +34,8 @@
     "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
     "AI-ONDUTY.md",
     "AI-HANDOFF.md",
-    ".gitattributes"
+    ".gitattributes",
+    ".agents/work-items/approvals/ACI-0347-owner-final-acceptance.json"
   ],
   "forbidden_actions": [
     "不付款/公开仓库/改保护或remote/ready/merge/deploy/SSH/真实Provider/Patient/生产DB/Clinic服务操作",
@@ -49,19 +50,23 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "codex@host",
-  "validation_principal": "verification-release@independent",
+  "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0347.json",
     "integrity_sha256": "b9402b90c6eac963a32712ab6e00598e5c98d2296d2e96a89349b70e6ceb44ea"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0347-owner-development-decision.md",
-    "integrity_sha256": "1dd3fb1f12deb7f92f70ee9cd8c8ab7f3fb5bd69d8149066ef2c088f73c4debc"
+    "uri": "repo://.agents/work-items/approvals/ACI-0347-owner-final-acceptance.json",
+    "integrity_sha256": "0b9b1ea4aeed55b889f474cbd5c92226136307f4f4a9e73fd2bf36ecb2e028cc"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0347.json",
     "integrity_sha256": "5bf6dbf8bdee5a4f4265eeddb9f09fa21fda93e562a74bdd34dfe27dcb96ded5"
   },
-  "integrity_sha256": "941ecf138362e556ef2a3505046dbf240ad9696a020d129ea69ffce27de57d4a"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0347-VR-034701.json",
+    "integrity_sha256": "6a80254ebb3a71f7f6fda5d190968c3d00e5167699e1847c3e6608abf3fb9782"
+  },
+  "integrity_sha256": "bb39d782508d6f32e052dd0b51b23876b209e4fcb7d27c260e511c78e4930db9"
 }

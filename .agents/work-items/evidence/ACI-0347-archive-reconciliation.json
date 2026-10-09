@@ -1,0 +1,32 @@
+{
+  "work_item_id": "ACI-0347",
+  "recorded_at": "2026-10-09T18:56:40.301012+08:00",
+  "result": "FROZEN_IMPLEMENTATION_CANDIDATE_UNCHANGED_ARCHIVE_ONLY_COMMIT_RECONCILED",
+  "implementation_candidate": "313c19b4a358838ad4567da3c26e7f874d397b49",
+  "candidate_pin_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0347-candidate.json",
+    "integrity_sha256": "760d5a892a6b5f6e1e239a146b559e9b13213bc8fdb5cc55b290acdcb2881a2d"
+  },
+  "source_review_base": "e37752f62f6308d6d8b9cdadbbaa653728a489ec",
+  "archive_only_commit": "771a0de27c8fcd5c34531840072adf84d44d9221",
+  "archive_direct_parent": "313c19b4a358838ad4567da3c26e7f874d397b49",
+  "archive_changed_paths": [
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md"
+  ],
+  "archive_is_new_implementation_candidate": false,
+  "all_business_control_tests_and_other_evidence_identical_between_commits": true,
+  "sole_independent_review_target": "313c19b4a358838ad4567da3c26e7f874d397b49",
+  "original_source_inputs": 1038,
+  "original_unchanged_source_inputs": 1037,
+  "new_PG_test_source_inputs": 1,
+  "candidate_total_source_inputs": 1039,
+  "preserved_tags": 36,
+  "shared_head_index_and_protected_files_preserved": 1996,
+  "remote_mutated": false,
+  "merge": false,
+  "deploy": false,
+  "host_protection": "DEFERRED_BY_OWNER_UNVERIFIED_NOT_DEVELOPMENT_BLOCKER",
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "e612174827ee23526fa486431144ff1dbcdc70d0894eb3656c378942e05f3e5d"
+}
