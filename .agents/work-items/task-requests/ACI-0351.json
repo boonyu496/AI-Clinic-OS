@@ -62,9 +62,9 @@
       }
     ]
   },
-  "objective": "V1 W02/W24 REL01/REL03 B0：对已接受exact0eec fresh clean源执行完整pnpm verify含build，绑定实际web/integration文件及迁移/lockfile/源和全部必交scope；外置真实source AP原件与freeze形成离线包，实际离线restore/字节和权限拒绝验证，保全共享原源，Pro可选。",
+  "objective": "V1 W02/W24 REL01/REL03 B0：保留exact已接受0eec原失败和AP，修后继测试并发上限2（断言/超时不变）后完整verify含build；原已接受源单独本地编译与真实AP/offline源/产物恢复，新后继构建/源/范围漂移分别绑定并待独立接受。",
   "non_goals": [
-    "不改业务/控制/schema/原registry/selector/custody/旧AP-VR/tag，不升W11/W04/W12或临床/生产等级",
+    "不改运行业务/临床控制/schema/原registry/selector/custody/旧AP-VR/tag；仅新后继dev vitest并发配置，保留原接受行为版本，不升W11/W04/W12或生产等级",
     "不remote/CI触发/push/merge/deploy/SSH/Provider/Patient/生产DB/Clinic服务操作；不创建生产配置/密钥或实际生产镜像",
     "不自验收本0351，不把本地dist/source包当正式release/runtime或DB备份；GitHub Pro可选非门禁"
   ],
@@ -92,10 +92,11 @@
     "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
     ".gitattributes",
     "AI-HANDOFF.md",
-    "AI-ONDUTY.md"
+    "AI-ONDUTY.md",
+    "apps/doctor-web/vitest.config.ts"
   ],
   "forbidden_actions": [
-    "不改业务/控制/schema/原registry/selector/custody/旧AP-VR/tag，不升W11/W04/W12或临床/生产等级",
+    "不改运行业务/临床控制/schema/原registry/selector/custody/旧AP-VR/tag；仅新后继dev vitest并发配置，保留原接受行为版本，不升W11/W04/W12或生产等级",
     "不remote/CI触发/push/merge/deploy/SSH/Provider/Patient/生产DB/Clinic服务操作；不创建生产配置/密钥或实际生产镜像",
     "不自验收本0351，不把本地dist/source包当正式release/runtime或DB备份；GitHub Pro可选非门禁"
   ],
@@ -110,16 +111,16 @@
   ],
   "expected_outputs": [
     "AP035001精确37/raw/self/Parent/tree/独立VR/freeze/tag及旧原件保全；独立122与原实施161分列",
-    "fresh干净exact接受源0eec，不复制共享脏树/dist/env；frozen lock安装，完整pnpm verify含build、前后clean与原文件hash不变，实际产物/迁移/source/scope哈希绑定",
-    "离线bundle无alternates恢复exact源/tree/freeze，真实source AP外置不可变POSIX保管读取/缺绑定错源旧AP可写原件和缺生产签名拒绝，包/hash篡改拒绝；明确不是生产DB恢复",
+    "已接受0eec默认verify两次失败原件保留，原源单独pnpm build/前后clean/真实产物绑定；新后继唯一测试并发2改动，无断言/超时/config外改动，fresh clean exact后继完整pnpm verify含build通过，实际源tree/hash分开登记",
+    "离线bundle无alternates恢复原已接受源/tree/freeze，真实source AP外置保管/错源旧AP可写原件及缺签名拒绝；本地zip全hash/篡改拒绝，新source不能借AP035001或旧registry自动接受",
     "全部39必交876业务/163控制190原件及原selector/共享HEAD-index源-tag保全，schema治理格式ledger/中文交接和新exact候选交不同AI"
   ],
   "acceptance_criteria": [
     "AP035001精确37/raw/self/Parent/tree/独立VR/freeze/tag及旧原件保全；独立122与原实施161分列",
-    "fresh干净exact接受源0eec，不复制共享脏树/dist/env；frozen lock安装，完整pnpm verify含build、前后clean与原文件hash不变，实际产物/迁移/source/scope哈希绑定",
-    "离线bundle无alternates恢复exact源/tree/freeze，真实source AP外置不可变POSIX保管读取/缺绑定错源旧AP可写原件和缺生产签名拒绝，包/hash篡改拒绝；明确不是生产DB恢复",
+    "已接受0eec默认verify两次失败原件保留，原源单独pnpm build/前后clean/真实产物绑定；新后继唯一测试并发2改动，无断言/超时/config外改动，fresh clean exact后继完整pnpm verify含build通过，实际源tree/hash分开登记",
+    "离线bundle无alternates恢复原已接受源/tree/freeze，真实source AP外置保管/错源旧AP可写原件及缺签名拒绝；本地zip全hash/篡改拒绝，新source不能借AP035001或旧registry自动接受",
     "全部39必交876业务/163控制190原件及原selector/共享HEAD-index源-tag保全，schema治理格式ledger/中文交接和新exact候选交不同AI"
   ],
   "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
-  "integrity_sha256": "d74300554e64f45a882c183ab43f4ed3eabad1758b003b53a455eada01c57d3b"
+  "integrity_sha256": "71e7507f850628a60bfa1a6b02d051dc584ac6e213df7372028d8e5b6d9b0547"
 }

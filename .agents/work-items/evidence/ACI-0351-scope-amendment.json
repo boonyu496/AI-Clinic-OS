@@ -1,0 +1,17 @@
+{
+  "work_item_id": "ACI-0351",
+  "time": "2026-10-09T21:59:00.118141+08:00",
+  "recording_principal": "codex@host",
+  "authorization": "Owner directly requested signoff and continue the next mapped software task; implementation choice within W02/W24 reproducible build verification, not a clinical or accepted policy change",
+  "reason": "真实fresh exact接受源默认完整verify两次失败：UI10再2，保留失败；单文件2与maxWorkers2全367通过。按owner继续下一项W02/W24授权，在独立后继ACI0351修开发测试并发为2，不改断言/超时/临床或运行行为，原接受源0eec/tag/AP/registry不动。旧源本地包与后继全verify分列，新后继需自己的独立VR/AP；不得借AP035001接受新source。",
+  "accepted_source_preserved": "0eec72752d06df103b157b75fe4eabb4ea4f893f",
+  "new_test_config_successor": "apps/doctor-web/vitest.config.ts",
+  "maxWorkers": 2,
+  "test_assertions_changed": false,
+  "test_timeouts_changed": false,
+  "runtime_code_changed": false,
+  "independent_review_required": true,
+  "own_owner_acceptance_required": true,
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "4fa7634893d5aff156b6d542bfab4fe24786ff40d0c29d4e6d399c2b12fa9807"
+}
