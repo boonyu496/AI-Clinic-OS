@@ -471,3 +471,7 @@ AP-034301接受c620；344核最新remote/CI/保护与actual main基线PR覆盖�
 ## ACI-0344签收与ACI-0345实际远端PR-CI
 
 AP034401签收b131；345按冻结publication-plan具体branch/原27ref执行已接受源码发布和draft PR至main/CI回读，新metadata自身独立复核，合并/保护修改/部署分别保留门禁；W04/W12 PARTIAL与GO_LIVE_WITHHELD。
+
+## ACI-0345签收与ACI-0346 main保护
+
+AP034501接受9b；346完成管理员能力/保护与required checks核验、403根因和可执行处理方案，owner具体merge与保护变更/产品账号前置分别授权；PR3未合并，W04/W12 PARTIAL、GO_LIVE_WITHHELD。

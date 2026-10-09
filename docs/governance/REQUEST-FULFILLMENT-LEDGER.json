@@ -316,7 +316,8 @@
         "ACI-0342",
         "ACI-0343",
         "ACI-0344",
-        "ACI-0345"
+        "ACI-0345",
+        "ACI-0346"
       ],
       "allowed_change_paths": [
         ".agents/scripts/release-gate.mjs",
@@ -1188,7 +1189,20 @@
         ".agents/work-items/evidence/ACI-0345-tests/git-capture-helper.py",
         ".agents/work-items/evidence/ACI-0345-tests/managed-read-helper.py",
         ".agents/work-items/evidence/ACI-0345-tests/publish.py",
-        ".agents/work-items/evidence/ACI-0345-governance-checks.json"
+        ".agents/work-items/evidence/ACI-0345-governance-checks.json",
+        ".agents/work-items/ACI-0346.json",
+        ".agents/work-items/approvals/ACI-0345-owner-final-acceptance.json",
+        ".agents/work-items/evidence/ACI-0345-accepted-freeze.json",
+        ".agents/work-items/evidence/ACI-0345-candidate.json",
+        ".agents/work-items/evidence/ACI-0345-owner-acceptance-and-next-request.md",
+        ".agents/work-items/evidence/ACI-0345-owner-acceptance-check.json",
+        ".agents/work-items/evidence/ACI-0345-pre-acceptance-work-item.json",
+        ".agents/work-items/evidence/ACI-0346-owner-execution-request.md",
+        ".agents/work-items/handoffs/ACI-0346.md",
+        ".agents/work-items/task-requests/ACI-0346.json",
+        ".agents/work-items/validation-reports/ACI-0345-VR-034501.json",
+        ".agents/work-items/validation-reports/ACI-0345-VR-034501.md",
+        "docs/governance/ACI-0346-MAIN-PROTECTION-MERGE-PREFLIGHT.md"
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",
@@ -1215,7 +1229,7 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "Exact acceptedb131/27refs published and draftPR3 realCI both success; new345 metadata independent review/owner AP, admin protection403 and specific merge authorization pending. Clinical/runtime gates remain.",
+      "blocked_reason": "AP034501 accepts exact9b remote execution receipts. Main admin protection/required-check preflight and403 classification in progress; merge/production gates remain.",
       "next_action": "不同AI复核345执行证据与本地新metadata；owner签收后管理员规则/required检查核验及具体merge决定，临床生产另门禁。",
       "historical_claims": []
     },
@@ -2860,7 +2874,8 @@
         "ACI-0342",
         "ACI-0343",
         "ACI-0344",
-        "ACI-0345"
+        "ACI-0345",
+        "ACI-0346"
       ],
       "allowed_change_paths": [
         ".agents/work-items/ACI-0328.json",
@@ -3810,7 +3825,20 @@
         ".agents/work-items/evidence/ACI-0345-tests/git-capture-helper.py",
         ".agents/work-items/evidence/ACI-0345-tests/managed-read-helper.py",
         ".agents/work-items/evidence/ACI-0345-tests/publish.py",
-        ".agents/work-items/evidence/ACI-0345-governance-checks.json"
+        ".agents/work-items/evidence/ACI-0345-governance-checks.json",
+        ".agents/work-items/ACI-0346.json",
+        ".agents/work-items/approvals/ACI-0345-owner-final-acceptance.json",
+        ".agents/work-items/evidence/ACI-0345-accepted-freeze.json",
+        ".agents/work-items/evidence/ACI-0345-candidate.json",
+        ".agents/work-items/evidence/ACI-0345-owner-acceptance-and-next-request.md",
+        ".agents/work-items/evidence/ACI-0345-owner-acceptance-check.json",
+        ".agents/work-items/evidence/ACI-0345-pre-acceptance-work-item.json",
+        ".agents/work-items/evidence/ACI-0346-owner-execution-request.md",
+        ".agents/work-items/handoffs/ACI-0346.md",
+        ".agents/work-items/task-requests/ACI-0346.json",
+        ".agents/work-items/validation-reports/ACI-0345-VR-034501.json",
+        ".agents/work-items/validation-reports/ACI-0345-VR-034501.md",
+        "docs/governance/ACI-0346-MAIN-PROTECTION-MERGE-PREFLIGHT.md"
       ],
       "release_batch_id": "B7",
       "target_environment": "https://clinic.boonai.cn/",
@@ -3841,7 +3869,7 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "Exact acceptedb131/27refs published and draftPR3 realCI both success; new345 metadata independent review/owner AP, admin protection403 and specific merge authorization pending. Clinical/runtime gates remain.",
+      "blocked_reason": "AP034501 accepts exact9b remote execution receipts. Main admin protection/required-check preflight and403 classification in progress; merge/production gates remain.",
       "next_action": "不同AI复核345执行证据与本地新metadata；owner签收后管理员规则/required检查核验及具体merge决定，临床生产另门禁。",
       "historical_claims": []
     }

@@ -195,3 +195,7 @@ AP-034301接受c620整包；[实际主线与PR-CI集成前置](./governance/ACI-
 ## ACI-0344签收与ACI-0345实际远端PR-CI
 
 AP034401签收b131；[实际受控远端PR-CI](./governance/ACI-0345-CONTROLLED-REMOTE-PR-CI.md)（DRAFT）按冻结方案精确发布已接受源码及原27ref，draft PR与真实CI回读，合并/部署保留门禁。
+
+## ACI-0345签收与ACI-0346 main保护
+
+AP034501签收9b执行回执；[main保护与合并前置](./governance/ACI-0346-MAIN-PROTECTION-MERGE-PREFLIGHT.md)（DRAFT）核管理员权限/规则强制/403根因与PR/CI，实际合并与生产门禁分别满足。

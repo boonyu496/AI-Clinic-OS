@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "candidate": "9b462113539a70c4ab377ba7de0f068ffc374b0d",
+  "review_base": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+  "tree": "cf9bad063a30fcd89768bf4f212a453b8b246730",
+  "paths": 43,
+  "acceptance": "AP-034501",
+  "tag": "freeze/aci-0345-controlled-remote-pr-ci-20261009",
+  "independent_contract_tests": 81,
+  "vr_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0345-VR-034501.json",
+    "integrity_sha256": "438535eb6537f4bb6ea4eb16765173a517f063d9bda815ac092dff99ca59ad83"
+  },
+  "merge_authorized": false,
+  "deployment_authorized": false,
+  "integrity_sha256": "8005b0200b08313dcc466b9c8a72daa48aef9715f866e1b307e16ac94a4ac5d6"
+}
