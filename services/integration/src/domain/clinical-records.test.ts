@@ -14,7 +14,10 @@ import {
 describe("ACI-0114 clinical record contract", () => {
   it("accepts a clinician-confirmed NKA alone and rejects an empty safety submission", () => {
     expect(
-      safetyObservationRecordInputSchema.safeParse({ facts: [], noKnownAllergy: true }).success,
+      safetyObservationRecordInputSchema.safeParse({
+        facts: [],
+        noKnownAllergy: true,
+      }).success,
     ).toBe(true);
     expect(
       safetyObservationRecordInputSchema.safeParse({ facts: [] }).success,

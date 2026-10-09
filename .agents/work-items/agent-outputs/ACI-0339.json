@@ -1,0 +1,142 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0339",
+  "correlation_id": "0339a001-2026-4316-a316-000000000002",
+  "causation_id": "0339a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0339-owner-execution-request.md",
+        "integrity_sha256": "8cbb318832d8bd3f209f2399cb17db13949c33a1f2087aafb12c904521994356",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "直接精确版式返修授权，仅10文件后继版式/只读验证，无远端或生产行为"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "0339a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0339-implementation-tests.json",
+      "integrity_sha256": "4710860e5c9919afca63f5047ee18e88698fd59bb8adb820d3ca869a820b4beb",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "十文件授权后继版式/语义等价和原测试回归；完整formatter遗留20路径保持阻断，无远端或生产行为"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0339-PRECISE-FORMAT-REMEDIATION.md",
+      "integrity_sha256": "67261999c4aecba9282f8fa03fb31a3e9bea7b9434c6531257497cdb5c40dd79",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "十文件授权后继版式/语义等价和原测试回归；完整formatter遗留20路径保持阻断，无远端或生产行为"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0339-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0339-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "AP-033801签收诊断后继：Prettier3.9.6修复exact十文件，JSON/MD/TS语义等价且幂等，24原域测试及150合同PASS；完整formatter30到20，非目标遗留集不变，未扩大ignore/改断言/认定远端CI绿色。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0339-implementation-tests.json",
+      "integrity_sha256": "4710860e5c9919afca63f5047ee18e88698fd59bb8adb820d3ca869a820b4beb",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "十文件授权后继版式/语义等价和原测试回归；完整formatter遗留20路径保持阻断，无远端或生产行为"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0339-PRECISE-FORMAT-REMEDIATION.md",
+      "integrity_sha256": "67261999c4aecba9282f8fa03fb31a3e9bea7b9434c6531257497cdb5c40dd79",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "十文件授权后继版式/语义等价和原测试回归；完整formatter遗留20路径保持阻断，无远端或生产行为"
+    }
+  ],
+  "contracts_produced": [
+    "PreciseFormatSuccessor@ACI0339"
+  ],
+  "risk_and_fallback": "旧接受源码/凭单/标签保留，后继需独立复核/所有者才纳入；全库formatter剩余20遗留错误/完整CI及远端集成未完成，生产门禁保持。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "AP-033801/独立VR/exact37/raw/self/tag绑定，原共享保全",
+      "仅10个定位文件由Prettier3.9.6确定性格式化，JSON结构/TS语义AST/comment用例断言/文档语义不变，旧accepted源原件保留",
+      "目标10文件format通过且formatter幂等；完整check报告全部非目标阻断并与基线比较，不增ignore/弱化测试",
+      "clinical-records全部原用例及150合同、schema/治理/精确候选/中文交接齐备，无远端/生产行为，新候选独立复核"
+    ],
+    "blocked_by": [
+      "Independent exact successor review and owner acceptance",
+      "Non-target 20 legacy formatter warnings; protected clean integration and actual new-source CI",
+      "Actual configuration/clinical/signature/production DB recovery/batch/runtime gates"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0339-implementation-tests.json",
+      "integrity_sha256": "4710860e5c9919afca63f5047ee18e88698fd59bb8adb820d3ca869a820b4beb",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "十文件授权后继版式/语义等价和原测试回归；完整formatter遗留20路径保持阻断，无远端或生产行为"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0339-PRECISE-FORMAT-REMEDIATION.md",
+      "integrity_sha256": "67261999c4aecba9282f8fa03fb31a3e9bea7b9434c6531257497cdb5c40dd79",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "十文件授权后继版式/语义等价和原测试回归；完整formatter遗留20路径保持阻断，无远端或生产行为"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0339-owner-execution-request.md",
+      "integrity_sha256": "8cbb318832d8bd3f209f2399cb17db13949c33a1f2087aafb12c904521994356",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "十文件授权后继版式/语义等价和原测试回归；完整formatter遗留20路径保持阻断，无远端或生产行为"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "1fc35c0e2bc5f7f42762981741b019331dd957451755cfe5bca56d4066b00335"
+}

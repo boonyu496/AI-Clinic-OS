@@ -455,3 +455,8 @@ AP-033601/freeze接受8569源码材料恢复。0337真实GET发现main包含差�
 ## ACI-0337签收与ACI-0338 CI失败定位
 
 AP-033701/freeze接受adbd远端只读缺口。0338 actual job日志白名单与exact main Prettier3.9.6复现同10路径/exit1，已定位format:check；三个安全静态项PASS，不表示完整verify通过。下一不同AI exact诊断复核，PASS交所有者，再新授权后继治理工单修复这10文件版式/保留accepted原件及TS断言、核JSON结构/完整formatter/适用测试；受控干净集成、新source真实CI与保护生效另行满足，不从本诊断扩推远端/部署权限。B1七项/W04-W12 PARTIAL、GO_LIVE_WITHHELD。
+
+
+## ACI-0338签收与ACI-0339十文件返修
+
+AP-033801签收224957诊断。0339在隔离新后继只修复已定位十文件版式，语义/原测试保持，目标format/24+150通过。全库30到20，非目标遗留20保持阻断。下一非实施者fresh exact复核，PASS交所有者后继接受，再授权独立工单逐路径处理遗留20、保留原接受版本/语义，不增ignore/删改测试；实际受控集成/newSHA remote CI/保护及生产门禁另行满足。

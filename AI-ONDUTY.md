@@ -2,14 +2,13 @@
 
 - 状态：FREE
 - 在岗主体：无（上一主体 codex@host）
-- 上岗时间：见本轮中文交接
-- 最后活动时间：2026-10-09T03:12:19.202556+00:00
-- 离岗时间：2026-10-09T03:12:19.202556+00:00
-- 当前主线任务：ACI-0337/AP-033701签收；ACI-0338 exact remote CI安全失败诊断AWAITING_VALIDATION
-- 起始/review_base：adbd41a954b725d30967f6209be9b68329d8dd9b
-- Candidate SHA：见共享 .agents/work-items/evidence/ACI-0338-candidate.json
-- 结果指针：.agents/work-items/handoffs/ACI-0338.md；docs/governance/ACI-0338-REMOTE-CI-SAFE-DIAGNOSIS.md
-- 实际检查：原exact39/VR/raw/self/tag；actual失败job日志仅内存白名单/同exact main同Prettier3.9.6格式检查exit1同10路径/三静态PASS/本地150/schema/治理/精确总账/共享保全
-- 剩余：新诊断独立复核/所有者，新后继格式返修未实施；新source真实CI/受控集成/immutable job/保护效果；实际config/知识许可/临床/签名/生产DB恢复/批次/runtime，B1七项/W04-W12 PARTIAL、GO_LIVE_WITHHELD
-- 下一步明确动作：不同AI fresh exact诊断复核，PASS交所有者，再新授权后继治理工单修复10文件版式且保留accepted原件/JSON语义/TS用例断言、完整formatter/适用测试；远端/完整CI/build/部署按独立权限门禁处理
-- 保护边界：源/业务/控制/schema/selector/registry/旧AP/VR/tag/原件/共享HEAD-index业务不改；无rawlog/secret/URL输出落盘，无远端修改/CI触发/PR/push/merge/改保护/服务/Provider/Patient/生产DB/SSH/build/deploy
+- 最后活动时间：2026-10-09T03:37:23.917046+00:00
+- 离岗时间：2026-10-09T03:37:23.917046+00:00
+- 当前主线任务：0338/AP-033801签收；0339十文件版式后继AWAITING_VALIDATION
+- 起始/review_base：224957d0d9c537396a280a3ffdf0b03415977110
+- Candidate SHA：见共享 .agents/work-items/evidence/ACI-0339-candidate.json
+- 结果指针：.agents/work-items/handoffs/ACI-0339.md
+- 实际检查：独立VR/exact37/raw/self/tree/tag；十文件format/确定性/语义等价/24原域测试/150合同/schema/治理/精确总账/共享保全
+- 剩余：新后继独立复核/所有者；完整formatter20遗留/完整CI/实际受控集成/newSHA remote CI/保护；实际配置/临床/许可/签名/生产DB恢复/批次/runtime，B1七项/W04-W12 PARTIAL、GO_LIVE_WITHHELD
+- 下一步：不同AI exact0339后继复核，PASS交所有者；再授权独立工单返修非目标20，保留接受版本/语义，不增ignore/删测试，remote/build/生产另行按权限门禁处理
+- 保护边界：一测试源码/九docs仅版式，生产实现/控制/schema/selector/registry/依赖/旧原件/AP/VR/tag/共享HEAD-index业务未改；无build/完整verify/remote/CI触发/PR/push/merge/deploy/SSH/provider/Patient/生产DB，不动Clinic服务

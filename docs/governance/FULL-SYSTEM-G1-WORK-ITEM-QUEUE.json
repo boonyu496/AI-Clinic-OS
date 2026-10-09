@@ -12,50 +12,27 @@
     {
       "group_id": "G1-01",
       "title": "生产等价平台、身份与租户配置",
-      "items": [
-        "G1-01-A",
-        "G1-01-B",
-        "G1-01-C"
-      ]
+      "items": ["G1-01-A", "G1-01-B", "G1-01-C"]
     },
     {
       "group_id": "G1-02",
       "title": "临床事实与问诊闭环",
-      "items": [
-        "G1-02-A",
-        "G1-02-B",
-        "G1-02-C",
-        "G1-02-D"
-      ]
+      "items": ["G1-02-A", "G1-02-B", "G1-02-C", "G1-02-D"]
     },
     {
       "group_id": "G1-03",
       "title": "知识、三类用药推荐与确定性安全",
-      "items": [
-        "G1-03-A",
-        "G1-03-B",
-        "G1-03-C"
-      ]
+      "items": ["G1-03-A", "G1-03-B", "G1-03-C"]
     },
     {
       "group_id": "G1-04",
       "title": "处方、发药、库存与收费",
-      "items": [
-        "G1-04-A",
-        "G1-04-B",
-        "G1-04-C",
-        "G1-04-D"
-      ]
+      "items": ["G1-04-A", "G1-04-B", "G1-04-C", "G1-04-D"]
     },
     {
       "group_id": "G1-05",
       "title": "运营、设备、可访问性与恢复",
-      "items": [
-        "G1-05-A",
-        "G1-05-B",
-        "G1-05-C",
-        "G1-05-D"
-      ]
+      "items": ["G1-05-A", "G1-05-B", "G1-05-C", "G1-05-D"]
     }
   ],
   "items": [
@@ -63,10 +40,7 @@
       "id": "G1-01-A",
       "slug": "IAM-PROD-01",
       "title": "平台管理员账号初始化、OIDC/MFA 与真实凭据托管实机装配",
-      "mapped_ledger_items": [
-        "SCOPE-IAM-02",
-        "SCOPE-PLAT-01"
-      ],
+      "mapped_ledger_items": ["SCOPE-IAM-02", "SCOPE-PLAT-01"],
       "dependencies": [],
       "status": "COMPLETED",
       "active_claim": {
@@ -81,13 +55,8 @@
       "id": "G1-01-B",
       "slug": "IAM-SCOPE-01",
       "title": "四类内部工作台服务端鉴权隔离、邀请制与会话即时吊销",
-      "mapped_ledger_items": [
-        "SCOPE-IAM-01",
-        "SCOPE-IAM-03"
-      ],
-      "dependencies": [
-        "G1-01-A"
-      ],
+      "mapped_ledger_items": ["SCOPE-IAM-01", "SCOPE-IAM-03"],
+      "dependencies": ["G1-01-A"],
       "status": "COMPLETED",
       "active_claim": {
         "work_item_id": "ACI-0284",
@@ -101,10 +70,7 @@
       "id": "G1-01-C",
       "slug": "PLAT-NET-01",
       "title": "反向代理 443 单端口收敛、TLS 终结与内部数据库/平台端口屏蔽",
-      "mapped_ledger_items": [
-        "SCOPE-PLAT-02",
-        "SCOPE-SEC-01"
-      ],
+      "mapped_ledger_items": ["SCOPE-PLAT-02", "SCOPE-SEC-01"],
       "dependencies": [],
       "status": "COMPLETED",
       "estimated_days": 2,
@@ -120,12 +86,8 @@
       "id": "G1-02-A",
       "slug": "SCRIBE-FIX-01",
       "title": "讯飞语音转写 26601/26610 云端阻断修复与真机现场联调",
-      "mapped_ledger_items": [
-        "SCOPE-SCRIBE-02"
-      ],
-      "dependencies": [
-        "G1-01-A"
-      ],
+      "mapped_ledger_items": ["SCOPE-SCRIBE-02"],
+      "dependencies": ["G1-01-A"],
       "status": "COMPLETED",
       "estimated_days": 3,
       "recommended_next": false,
@@ -140,14 +102,8 @@
       "id": "G1-02-B",
       "slug": "SCRIBE-H5-01",
       "title": "移动端 H5 扫码录音采音、知情同意与音频加密生命周期",
-      "mapped_ledger_items": [
-        "SCOPE-SCRIBE-01",
-        "SCOPE-SCRIBE-03"
-      ],
-      "dependencies": [
-        "G1-01-B",
-        "G1-02-A"
-      ],
+      "mapped_ledger_items": ["SCOPE-SCRIBE-01", "SCOPE-SCRIBE-03"],
+      "dependencies": ["G1-01-B", "G1-02-A"],
       "status": "COMPLETED",
       "estimated_days": 4,
       "recommended_next": false,
@@ -162,13 +118,8 @@
       "id": "G1-02-C",
       "slug": "CLIN-CORE-01",
       "title": "真实 Medplum 平台合成患者建档/消歧、No-Appointment Quick Visit 与 Encounter 读写",
-      "mapped_ledger_items": [
-        "SCOPE-CLIN-01",
-        "SCOPE-CLIN-02"
-      ],
-      "dependencies": [
-        "G1-01-B"
-      ],
+      "mapped_ledger_items": ["SCOPE-CLIN-01", "SCOPE-CLIN-02"],
+      "dependencies": ["G1-01-B"],
       "status": "COMPLETED",
       "active_claim": {
         "work_item_id": "ACI-0285",
@@ -182,13 +133,8 @@
       "id": "G1-02-D",
       "slug": "CLIN-DX-01",
       "title": "正式病历独立确认与诊断确认状态机（未确诊用药建议结构化弃答）",
-      "mapped_ledger_items": [
-        "SCOPE-CLIN-03",
-        "SCOPE-CLIN-04"
-      ],
-      "dependencies": [
-        "G1-02-C"
-      ],
+      "mapped_ledger_items": ["SCOPE-CLIN-03", "SCOPE-CLIN-04"],
+      "dependencies": ["G1-02-C"],
       "status": "COMPLETED",
       "active_claim": {
         "work_item_id": "ACI-0286",
@@ -202,12 +148,8 @@
       "id": "G1-03-A",
       "slug": "KNOW-RULE-01",
       "title": "三类用药规则包会签与 docs/31 口径修订",
-      "mapped_ledger_items": [
-        "SCOPE-KNOW-01"
-      ],
-      "dependencies": [
-        "G1-02-D"
-      ],
+      "mapped_ledger_items": ["SCOPE-KNOW-01"],
+      "dependencies": ["G1-02-D"],
       "status": "COMPLETED",
       "active_claim": {
         "work_item_id": "ACI-0287",
@@ -226,9 +168,7 @@
         "SCOPE-KNOW-03",
         "SCOPE-KNOW-04"
       ],
-      "dependencies": [
-        "G1-03-A"
-      ],
+      "dependencies": ["G1-03-A"],
       "status": "COMPLETED",
       "active_claim": {
         "work_item_id": "ACI-0288",
@@ -242,13 +182,8 @@
       "id": "G1-03-C",
       "slug": "SAFE-ENGINE-01",
       "title": "确定性 Safety Engine 规则层与特殊人群/中医药安全拦截",
-      "mapped_ledger_items": [
-        "SCOPE-SAFE-01",
-        "SCOPE-SAFE-02"
-      ],
-      "dependencies": [
-        "G1-03-B"
-      ],
+      "mapped_ledger_items": ["SCOPE-SAFE-01", "SCOPE-SAFE-02"],
+      "dependencies": ["G1-03-B"],
       "status": "COMPLETED",
       "estimated_days": 5,
       "recommended_next": false,
@@ -263,13 +198,8 @@
       "id": "G1-04-A",
       "slug": "RX-SIGN-01",
       "title": "医生显式签方与正式处方受控打印（含大字版）",
-      "mapped_ledger_items": [
-        "SCOPE-RX-01",
-        "SCOPE-RX-02"
-      ],
-      "dependencies": [
-        "G1-03-C"
-      ],
+      "mapped_ledger_items": ["SCOPE-RX-01", "SCOPE-RX-02"],
+      "dependencies": ["G1-03-C"],
       "status": "COMPLETED",
       "active_claim": {
         "work_item_id": "ACI-0290",
@@ -284,14 +214,8 @@
       "id": "G1-04-B",
       "slug": "DISP-FEFO-01",
       "title": "发药核验、扫码复核与 FEFO 批次效期匹配",
-      "mapped_ledger_items": [
-        "SCOPE-DISP-01",
-        "SCOPE-DISP-02"
-      ],
-      "dependencies": [
-        "G1-04-A",
-        "G1-04-C"
-      ],
+      "mapped_ledger_items": ["SCOPE-DISP-01", "SCOPE-DISP-02"],
+      "dependencies": ["G1-04-A", "G1-04-C"],
       "status": "COMPLETED",
       "active_claim": {
         "work_item_id": "ACI-0292",
@@ -306,13 +230,8 @@
       "id": "G1-04-C",
       "slug": "STOCK-POST-01",
       "title": "ERPNext 药品物料显式映射与库存实时过账",
-      "mapped_ledger_items": [
-        "SCOPE-DISP-03",
-        "SCOPE-DISP-04"
-      ],
-      "dependencies": [
-        "G1-01-A"
-      ],
+      "mapped_ledger_items": ["SCOPE-DISP-03", "SCOPE-DISP-04"],
+      "dependencies": ["G1-01-A"],
       "status": "COMPLETED",
       "estimated_days": 4,
       "recommended_next": false,
@@ -327,13 +246,8 @@
       "id": "G1-04-D",
       "slug": "OPS-BILL-01",
       "title": "门诊收费、部分付款（挂账/应收记账）与日常支出记录",
-      "mapped_ledger_items": [
-        "SCOPE-OPS-01",
-        "SCOPE-OPS-02"
-      ],
-      "dependencies": [
-        "G1-04-A"
-      ],
+      "mapped_ledger_items": ["SCOPE-OPS-01", "SCOPE-OPS-02"],
+      "dependencies": ["G1-04-A"],
       "status": "COMPLETED",
       "active_claim": {
         "work_item_id": "ACI-0293",
@@ -348,10 +262,7 @@
       "id": "G1-05-A",
       "slug": "A11Y-UX-01",
       "title": "A11Y 三档字体服务端同步、320px/200% 视口无水平死锁与触控目标",
-      "mapped_ledger_items": [
-        "SCOPE-A11Y-01",
-        "SCOPE-A11Y-02"
-      ],
+      "mapped_ledger_items": ["SCOPE-A11Y-01", "SCOPE-A11Y-02"],
       "dependencies": [],
       "status": "COMPLETED",
       "estimated_days": 3,
@@ -367,12 +278,8 @@
       "id": "G1-05-B",
       "slug": "OPS-TASK-01",
       "title": "今日任务板、日结对账、随访任务与异常待办",
-      "mapped_ledger_items": [
-        "SCOPE-OPS-03"
-      ],
-      "dependencies": [
-        "G1-04-D"
-      ],
+      "mapped_ledger_items": ["SCOPE-OPS-03"],
+      "dependencies": ["G1-04-D"],
       "status": "COMPLETED",
       "estimated_days": 3,
       "recommended_next": false,
@@ -387,13 +294,8 @@
       "id": "G1-05-C",
       "slug": "MIG-BACKUP-01",
       "title": "数据备份恢复演练、损坏镜像导入拒绝负例实测与 RPO/RTO 实测",
-      "mapped_ledger_items": [
-        "SCOPE-MIG-01",
-        "SCOPE-MIG-02"
-      ],
-      "dependencies": [
-        "G1-01-C"
-      ],
+      "mapped_ledger_items": ["SCOPE-MIG-01", "SCOPE-MIG-02"],
+      "dependencies": ["G1-01-C"],
       "status": "COMPLETED",
       "estimated_days": 4,
       "recommended_next": false,
@@ -408,13 +310,8 @@
       "id": "G1-05-D",
       "slug": "OPS-PAPER-01",
       "title": "停写机制（RB-STOP-WRITE）、纸质连续性与只读补录对账演练",
-      "mapped_ledger_items": [
-        "SCOPE-OPS-04",
-        "SCOPE-SEC-02"
-      ],
-      "dependencies": [
-        "G1-04-B"
-      ],
+      "mapped_ledger_items": ["SCOPE-OPS-04", "SCOPE-SEC-02"],
+      "dependencies": ["G1-04-B"],
       "status": "COMPLETED",
       "estimated_days": 3,
       "active_claim": {

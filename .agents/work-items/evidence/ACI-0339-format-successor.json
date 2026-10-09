@@ -1,0 +1,101 @@
+{
+  "work_item_id": "ACI-0339",
+  "parent": "224957d0d9c537396a280a3ffdf0b03415977110",
+  "accepted_diagnosis": "AP-033801",
+  "accepted_diagnosis_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0338-owner-final-acceptance.json",
+    "integrity_sha256": "048893d596523756689745993fb4bda2e9d43248a9ccd4d39cf00ef35a6c8006"
+  },
+  "proposed_successor_of_source": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+  "reason": "Explicit owner-authorized exact formatter repair of ten diagnosed files; behavior unchanged; original accepted version preserved.",
+  "status": "IMPLEMENTED_AWAITING_INDEPENDENT_VALIDATION",
+  "replacement_activated": false,
+  "accepted_registry_selector_changed": false,
+  "files": [
+    {
+      "path": "docs/20-GO-LIVE-ROLLBACK.md",
+      "before_sha256": "42fad1de6c394d493bc762589e3e385f98f5b5e29b4c41918e515de0c4c67613",
+      "after_sha256": "c8ab05b1535d09007f50cc21d40bddc2c7453131d81fc36343af854cb032adfb",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
+      "before_sha256": "54843a7a58794e168e57340150a5db0df74d36048c62f643dde795d67a3eaad3",
+      "after_sha256": "be7a49420c82e1d39ffdf385388a9ba3c3e3ae9fc2ad7d8db00812932574e899",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/adr/ADR-019-VOID-REFUND-REVERSAL-AND-DAILY-CLOSE.md",
+      "before_sha256": "2fb1cd1f08fc0b93c46e434094ad7db72fec67986c238966df7d99b97dc237bc",
+      "after_sha256": "fa894fcd14468b64b568a6552415bf9926ea58ce432d6de3fead0cb2d081ab44",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/adr/ADR-039-FULL-SYSTEM-REHEARSAL-AND-EVIDENCE-GO-LIVE-GATES.md",
+      "before_sha256": "0c5b129f3c2a3d66d4faaa185436deb46d3d83b5f101e3eefbe4d9fea7fe1d4a",
+      "after_sha256": "d586a760f519bebc8506c9aecaf1feb4fac3b8c17fd24a122a2304753e8e3966",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/adr/ADR-040-OFFICIAL-REFERENCE-CANDIDATE-CURATION.md",
+      "before_sha256": "b8830d739806e435fad38c20f35405c8c4867f832c5cd73ad800e04303c75b4f",
+      "after_sha256": "d7c1e8dafd4ce0358aea6036f570b6a821c5ee5376cfe255daf28d8b45b8cab2",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+      "before_sha256": "5ac7ac50f1f852235526adcab35909e7817997b1eb2b00a954e256503d0d7c0f",
+      "after_sha256": "f0d49da7c2f70a47345e34bd8670245001b9f758cd5963f4bb4a9464f2b98743",
+      "semantic_equal": true,
+      "validation": "JSON parse deep equality",
+      "idempotent": true
+    },
+    {
+      "path": "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+      "before_sha256": "2e039ceb72b4043509f938844fc3ad20bc6a864c75d41cf31a2a7cb25a5769cb",
+      "after_sha256": "9db5f00cb9387dbbec7798bd1df391c95d7553fd8ab39b2d0039aaad1d72a726",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.json",
+      "before_sha256": "6728db40532195f6c9fd2e129fb7df80ae9e7584844ce32856fe24504f13648f",
+      "after_sha256": "148bd7b3bd7aebb264c85ee926a125aa74579861108e13e1e5ff2829f67aee67",
+      "semantic_equal": true,
+      "validation": "JSON parse deep equality",
+      "idempotent": true
+    },
+    {
+      "path": "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md",
+      "before_sha256": "64f90e6d2c8a9ff44071604cfe92665002f791fdd4a504fca3ba9a11d466b51b",
+      "after_sha256": "a8abc295c54399d39408e9c5359a2e97ab55db9db1b341bf6a1152c0f68e3572",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "services/integration/src/domain/clinical-records.test.ts",
+      "before_sha256": "956871949bb7d9e512af050c1693fe6142d6e99395cac4565b67594a86d65627",
+      "after_sha256": "9aab39de5da66a7c0cd9665b9994d8121375057fd4853b70630a38b6b6051bd2",
+      "semantic_equal": true,
+      "validation": "TypeScript semantic syntax-tree and comment text equality",
+      "idempotent": true
+    }
+  ],
+  "source_origin": "Existing isolated parent candidate, not shared dirty tree or remote overwrite",
+  "rollback": "Retain exact original candidate/freeze/source bytes; do not activate or merge unreviewed successor",
+  "migration_required": false,
+  "api_change": false,
+  "integrity_sha256": "673987cf83e45d8a1057e655ff4c09cd4b6af8d1a683ec4cb4611847e4059010"
+}

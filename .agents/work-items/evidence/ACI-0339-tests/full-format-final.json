@@ -1,0 +1,28 @@
+{
+  "exit_code": 1,
+  "warning_paths": [
+    "apps/doctor-web/src/pages/DrugShelfLocationDialog.tsx",
+    "docs/05-CLINICAL-SCRIBE-ROAMING-SYNC-R2.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/ACI-0318-ALLERGY-DENIAL-REPAIR.md",
+    "docs/governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md",
+    "docs/governance/ACI-0329-VERSIONED-ACCEPTED-SCOPE.md",
+    "docs/governance/ACI-0330-ACCEPTED-SCOPE-ACTIVATION.md",
+    "docs/governance/ACI-0331-RELEASE-READINESS-PREFLIGHT.md",
+    "docs/governance/ACI-0337-REMOTE-CI-READONLY-RECONCILIATION.md",
+    "docs/governance/CLINIC-R0-EVIDENCE-RECONCILIATION-2026-10-06.md",
+    "docs/governance/CLINIC-REMEDIATION-EXECUTION-PLAN-2026-10-05.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "docs/README.md",
+    "infra/operations/release/README.md"
+  ],
+  "matches_original_non_target_set": true,
+  "target_warning_count": 0,
+  "output": "Checking formatting...\n[warn] apps/doctor-web/src/pages/DrugShelfLocationDialog.tsx\n[warn] docs/05-CLINICAL-SCRIBE-ROAMING-SYNC-R2.md\n[warn] docs/05-INTEGRATION-CONTRACT.md\n[warn] docs/06-KNOWLEDGE-ARCHITECTURE.md\n[warn] docs/09-RBAC-PERMISSIONS.md\n[warn] docs/10-AUDIT-SPEC.md\n[warn] docs/15-DEPLOYMENT.md\n[warn] docs/16-TEST-STRATEGY.md\n[warn] docs/governance/ACI-0318-ALLERGY-DENIAL-REPAIR.md\n[warn] docs/governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md\n[warn] docs/governance/ACI-0329-VERSIONED-ACCEPTED-SCOPE.md\n[warn] docs/governance/ACI-0330-ACCEPTED-SCOPE-ACTIVATION.md\n[warn] docs/governance/ACI-0331-RELEASE-READINESS-PREFLIGHT.md\n[warn] docs/governance/ACI-0337-REMOTE-CI-READONLY-RECONCILIATION.md\n[warn] docs/governance/CLINIC-R0-EVIDENCE-RECONCILIATION-2026-10-06.md\n[warn] docs/governance/CLINIC-REMEDIATION-EXECUTION-PLAN-2026-10-05.md\n[warn] docs/governance/NEXT-TASK-ROADMAP.md\n[warn] docs/governance/REQUEST-FULFILLMENT-LEDGER.json\n[warn] docs/README.md\n[warn] infra/operations/release/README.md\n[warn] Code style issues found in 20 files. Run Prettier with --write to fix.\n"
+}

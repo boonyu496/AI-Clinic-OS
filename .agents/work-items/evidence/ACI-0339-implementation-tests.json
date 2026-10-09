@@ -1,0 +1,52 @@
+{
+  "work_item_id": "ACI-0339",
+  "implementation_principal": "codex@host",
+  "result": "TEN_TARGET_FORMAT_REPAIRS_IMPLEMENTED_FULL_FORMAT_STILL_BLOCKED",
+  "parent": "224957d0d9c537396a280a3ffdf0b03415977110",
+  "format_target_pass": 10,
+  "formatter": "Prettier3.9.6",
+  "json_deep_equal": 2,
+  "markdown_semantic_ast_equal": 7,
+  "typescript_semantic_ast_comment_equal": 1,
+  "target_idempotent": 10,
+  "clinical_records_tests": 24,
+  "local_contract_tests": 150,
+  "baseline_full_format_warnings": 30,
+  "after_target_full_format_warnings": 20,
+  "non_target_set_unchanged": true,
+  "new_document_only_formatted": "docs/governance/ACI-0339-PRECISE-FORMAT-REMEDIATION.md",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0339-tests/format-result.json",
+      "integrity_sha256": "b28666097a377517e519833e80a7b7b1fb1981639f1b70e9507dadd87be05f4d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0339-tests/format-semantic-verification.mjs",
+      "integrity_sha256": "731a71382c8c81ffeb3d9f4f3c24630b27c03dbc77bd2f86ece5ffd2301d2a31"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0339-tests/full-format-before.json",
+      "integrity_sha256": "06175f708e296b50985a0edba2078fe720dd13c8ee3f87358839f68031bccbe1"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0339-tests/clinical-records-tests.txt",
+      "integrity_sha256": "c0dc9725ae301b1e531c4427d5231f167dfd45452ca5c65a4b9219c03a0d92a8"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0339-tests/local-contract-tests.txt",
+      "integrity_sha256": "bb3555576f893452498720e5b0d2ada86afe0d49f40678a8ac455c7bad975fbb"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0339-format-successor.json",
+      "integrity_sha256": "aadf237746ebf14a97e63ed73c2c1c3325f1aae7edf355e35574868733f8b0e3"
+    }
+  ],
+  "replacement_activated": false,
+  "remote_mutated": false,
+  "ci_triggered": false,
+  "no_build": true,
+  "no_deploy": true,
+  "independent_review": "PENDING",
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "4fc64b37b341a163ac67cb9b49ee76ad3e4d3a075be5fb262adbeb6ae4988031"
+}

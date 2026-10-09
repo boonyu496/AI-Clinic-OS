@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "candidate": "224957d0d9c537396a280a3ffdf0b03415977110",
+  "paths": 39,
+  "acceptance": "AP-033801",
+  "tag": "freeze/aci-0338-remote-ci-safe-diagnosis-20261009",
+  "remote_ci_green": false,
+  "deployment_authorized": false
+}

@@ -178,3 +178,8 @@ AP-033601冻结8569源材料恢复；[远端main/CI/保护只读对账](./govern
 ## ACI-0337签收与ACI-0338安全CI诊断
 
 AP-033701冻结adbd真实remote差异记录；[精确main失败诊断](./governance/ACI-0338-REMOTE-CI-SAFE-DIAGNOSIS.md)（DRAFT/待独立复核）真实日志与同版本formatter复现10路径/exit1，三个静态项通过。下一新后继格式返修/受控集成，不认定CI已绿。
+
+
+## ACI-0338签收与ACI-0339精确版式返修
+
+AP-033801冻结224957诊断；[十文件后继版式返修](./governance/ACI-0339-PRECISE-FORMAT-REMEDIATION.md)（DRAFT/待独立复核）。目标十文件通过，JSON/MD/TS语义保留；24域测试和150合同通过。全库formatter遗留20文件仍阻断，新后继待复核，未认定完整CI绿色。

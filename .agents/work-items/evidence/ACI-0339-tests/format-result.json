@@ -1,0 +1,172 @@
+{
+  "work_item_id": "ACI-0339",
+  "parent": "224957d0d9c537396a280a3ffdf0b03415977110",
+  "prettier_version": "3.9.6",
+  "node_version": "v22.14.0",
+  "formatter_cli_sha256": "6e922134a3c76fd4de202959bb6aef50bde0c994148075003a15569b7197906e",
+  "files": [
+    {
+      "path": "docs/20-GO-LIVE-ROLLBACK.md",
+      "before_sha256": "42fad1de6c394d493bc762589e3e385f98f5b5e29b4c41918e515de0c4c67613",
+      "after_sha256": "c8ab05b1535d09007f50cc21d40bddc2c7453131d81fc36343af854cb032adfb",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
+      "before_sha256": "54843a7a58794e168e57340150a5db0df74d36048c62f643dde795d67a3eaad3",
+      "after_sha256": "be7a49420c82e1d39ffdf385388a9ba3c3e3ae9fc2ad7d8db00812932574e899",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/adr/ADR-019-VOID-REFUND-REVERSAL-AND-DAILY-CLOSE.md",
+      "before_sha256": "2fb1cd1f08fc0b93c46e434094ad7db72fec67986c238966df7d99b97dc237bc",
+      "after_sha256": "fa894fcd14468b64b568a6552415bf9926ea58ce432d6de3fead0cb2d081ab44",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/adr/ADR-039-FULL-SYSTEM-REHEARSAL-AND-EVIDENCE-GO-LIVE-GATES.md",
+      "before_sha256": "0c5b129f3c2a3d66d4faaa185436deb46d3d83b5f101e3eefbe4d9fea7fe1d4a",
+      "after_sha256": "d586a760f519bebc8506c9aecaf1feb4fac3b8c17fd24a122a2304753e8e3966",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/adr/ADR-040-OFFICIAL-REFERENCE-CANDIDATE-CURATION.md",
+      "before_sha256": "b8830d739806e435fad38c20f35405c8c4867f832c5cd73ad800e04303c75b4f",
+      "after_sha256": "d7c1e8dafd4ce0358aea6036f570b6a821c5ee5376cfe255daf28d8b45b8cab2",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+      "before_sha256": "5ac7ac50f1f852235526adcab35909e7817997b1eb2b00a954e256503d0d7c0f",
+      "after_sha256": "f0d49da7c2f70a47345e34bd8670245001b9f758cd5963f4bb4a9464f2b98743",
+      "semantic_equal": true,
+      "validation": "JSON parse deep equality",
+      "idempotent": true
+    },
+    {
+      "path": "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+      "before_sha256": "2e039ceb72b4043509f938844fc3ad20bc6a864c75d41cf31a2a7cb25a5769cb",
+      "after_sha256": "9db5f00cb9387dbbec7798bd1df391c95d7553fd8ab39b2d0039aaad1d72a726",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.json",
+      "before_sha256": "6728db40532195f6c9fd2e129fb7df80ae9e7584844ce32856fe24504f13648f",
+      "after_sha256": "148bd7b3bd7aebb264c85ee926a125aa74579861108e13e1e5ff2829f67aee67",
+      "semantic_equal": true,
+      "validation": "JSON parse deep equality",
+      "idempotent": true
+    },
+    {
+      "path": "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md",
+      "before_sha256": "64f90e6d2c8a9ff44071604cfe92665002f791fdd4a504fca3ba9a11d466b51b",
+      "after_sha256": "a8abc295c54399d39408e9c5359a2e97ab55db9db1b341bf6a1152c0f68e3572",
+      "semantic_equal": true,
+      "validation": "Markdown AST equal except source positions and paragraph whitespace",
+      "idempotent": true
+    },
+    {
+      "path": "services/integration/src/domain/clinical-records.test.ts",
+      "before_sha256": "956871949bb7d9e512af050c1693fe6142d6e99395cac4565b67594a86d65627",
+      "after_sha256": "9aab39de5da66a7c0cd9665b9994d8121375057fd4853b70630a38b6b6051bd2",
+      "semantic_equal": true,
+      "validation": "TypeScript semantic syntax-tree and comment text equality",
+      "idempotent": true
+    }
+  ],
+  "target_check": {
+    "exit_code": 0,
+    "warning_paths": [],
+    "output": "Checking formatting...\nAll matched files use Prettier code style!\n"
+  },
+  "full_before": {
+    "exit_code": 1,
+    "warning_paths": [
+      "apps/doctor-web/src/pages/DrugShelfLocationDialog.tsx",
+      "docs/05-CLINICAL-SCRIBE-ROAMING-SYNC-R2.md",
+      "docs/05-INTEGRATION-CONTRACT.md",
+      "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+      "docs/09-RBAC-PERMISSIONS.md",
+      "docs/10-AUDIT-SPEC.md",
+      "docs/15-DEPLOYMENT.md",
+      "docs/16-TEST-STRATEGY.md",
+      "docs/20-GO-LIVE-ROLLBACK.md",
+      "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
+      "docs/adr/ADR-019-VOID-REFUND-REVERSAL-AND-DAILY-CLOSE.md",
+      "docs/adr/ADR-039-FULL-SYSTEM-REHEARSAL-AND-EVIDENCE-GO-LIVE-GATES.md",
+      "docs/adr/ADR-040-OFFICIAL-REFERENCE-CANDIDATE-CURATION.md",
+      "docs/governance/ACI-0318-ALLERGY-DENIAL-REPAIR.md",
+      "docs/governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md",
+      "docs/governance/ACI-0329-VERSIONED-ACCEPTED-SCOPE.md",
+      "docs/governance/ACI-0330-ACCEPTED-SCOPE-ACTIVATION.md",
+      "docs/governance/ACI-0331-RELEASE-READINESS-PREFLIGHT.md",
+      "docs/governance/ACI-0337-REMOTE-CI-READONLY-RECONCILIATION.md",
+      "docs/governance/CLINIC-R0-EVIDENCE-RECONCILIATION-2026-10-06.md",
+      "docs/governance/CLINIC-REMEDIATION-EXECUTION-PLAN-2026-10-05.md",
+      "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+      "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+      "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.json",
+      "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md",
+      "docs/governance/NEXT-TASK-ROADMAP.md",
+      "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+      "docs/README.md",
+      "infra/operations/release/README.md",
+      "services/integration/src/domain/clinical-records.test.ts"
+    ],
+    "output": "Checking formatting...\n[warn] apps/doctor-web/src/pages/DrugShelfLocationDialog.tsx\n[warn] docs/05-CLINICAL-SCRIBE-ROAMING-SYNC-R2.md\n[warn] docs/05-INTEGRATION-CONTRACT.md\n[warn] docs/06-KNOWLEDGE-ARCHITECTURE.md\n[warn] docs/09-RBAC-PERMISSIONS.md\n[warn] docs/10-AUDIT-SPEC.md\n[warn] docs/15-DEPLOYMENT.md\n[warn] docs/16-TEST-STRATEGY.md\n[warn] docs/20-GO-LIVE-ROLLBACK.md\n[warn] docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md\n[warn] docs/adr/ADR-019-VOID-REFUND-REVERSAL-AND-DAILY-CLOSE.md\n[warn] docs/adr/ADR-039-FULL-SYSTEM-REHEARSAL-AND-EVIDENCE-GO-LIVE-GATES.md\n[warn] docs/adr/ADR-040-OFFICIAL-REFERENCE-CANDIDATE-CURATION.md\n[warn] docs/governance/ACI-0318-ALLERGY-DENIAL-REPAIR.md\n[warn] docs/governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md\n[warn] docs/governance/ACI-0329-VERSIONED-ACCEPTED-SCOPE.md\n[warn] docs/governance/ACI-0330-ACCEPTED-SCOPE-ACTIVATION.md\n[warn] docs/governance/ACI-0331-RELEASE-READINESS-PREFLIGHT.md\n[warn] docs/governance/ACI-0337-REMOTE-CI-READONLY-RECONCILIATION.md\n[warn] docs/governance/CLINIC-R0-EVIDENCE-RECONCILIATION-2026-10-06.md\n[warn] docs/governance/CLINIC-REMEDIATION-EXECUTION-PLAN-2026-10-05.md\n[warn] docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json\n[warn] docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md\n[warn] docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.json\n[warn] docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md\n[warn] docs/governance/NEXT-TASK-ROADMAP.md\n[warn] docs/governance/REQUEST-FULFILLMENT-LEDGER.json\n[warn] docs/README.md\n[warn] infra/operations/release/README.md\n[warn] services/integration/src/domain/clinical-records.test.ts\n[warn] Code style issues found in 30 files. Run Prettier with --write to fix.\n"
+  },
+  "full_after": {
+    "exit_code": 1,
+    "warning_paths": [
+      "apps/doctor-web/src/pages/DrugShelfLocationDialog.tsx",
+      "docs/05-CLINICAL-SCRIBE-ROAMING-SYNC-R2.md",
+      "docs/05-INTEGRATION-CONTRACT.md",
+      "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+      "docs/09-RBAC-PERMISSIONS.md",
+      "docs/10-AUDIT-SPEC.md",
+      "docs/15-DEPLOYMENT.md",
+      "docs/16-TEST-STRATEGY.md",
+      "docs/governance/ACI-0318-ALLERGY-DENIAL-REPAIR.md",
+      "docs/governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md",
+      "docs/governance/ACI-0329-VERSIONED-ACCEPTED-SCOPE.md",
+      "docs/governance/ACI-0330-ACCEPTED-SCOPE-ACTIVATION.md",
+      "docs/governance/ACI-0331-RELEASE-READINESS-PREFLIGHT.md",
+      "docs/governance/ACI-0337-REMOTE-CI-READONLY-RECONCILIATION.md",
+      "docs/governance/CLINIC-R0-EVIDENCE-RECONCILIATION-2026-10-06.md",
+      "docs/governance/CLINIC-REMEDIATION-EXECUTION-PLAN-2026-10-05.md",
+      "docs/governance/NEXT-TASK-ROADMAP.md",
+      "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+      "docs/README.md",
+      "infra/operations/release/README.md"
+    ],
+    "output": "Checking formatting...\n[warn] apps/doctor-web/src/pages/DrugShelfLocationDialog.tsx\n[warn] docs/05-CLINICAL-SCRIBE-ROAMING-SYNC-R2.md\n[warn] docs/05-INTEGRATION-CONTRACT.md\n[warn] docs/06-KNOWLEDGE-ARCHITECTURE.md\n[warn] docs/09-RBAC-PERMISSIONS.md\n[warn] docs/10-AUDIT-SPEC.md\n[warn] docs/15-DEPLOYMENT.md\n[warn] docs/16-TEST-STRATEGY.md\n[warn] docs/governance/ACI-0318-ALLERGY-DENIAL-REPAIR.md\n[warn] docs/governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md\n[warn] docs/governance/ACI-0329-VERSIONED-ACCEPTED-SCOPE.md\n[warn] docs/governance/ACI-0330-ACCEPTED-SCOPE-ACTIVATION.md\n[warn] docs/governance/ACI-0331-RELEASE-READINESS-PREFLIGHT.md\n[warn] docs/governance/ACI-0337-REMOTE-CI-READONLY-RECONCILIATION.md\n[warn] docs/governance/CLINIC-R0-EVIDENCE-RECONCILIATION-2026-10-06.md\n[warn] docs/governance/CLINIC-REMEDIATION-EXECUTION-PLAN-2026-10-05.md\n[warn] docs/governance/NEXT-TASK-ROADMAP.md\n[warn] docs/governance/REQUEST-FULFILLMENT-LEDGER.json\n[warn] docs/README.md\n[warn] infra/operations/release/README.md\n[warn] Code style issues found in 20 files. Run Prettier with --write to fix.\n"
+  },
+  "fixed_paths": [
+    "docs/20-GO-LIVE-ROLLBACK.md",
+    "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
+    "docs/adr/ADR-019-VOID-REFUND-REVERSAL-AND-DAILY-CLOSE.md",
+    "docs/adr/ADR-039-FULL-SYSTEM-REHEARSAL-AND-EVIDENCE-GO-LIVE-GATES.md",
+    "docs/adr/ADR-040-OFFICIAL-REFERENCE-CANDIDATE-CURATION.md",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.json",
+    "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md",
+    "services/integration/src/domain/clinical-records.test.ts"
+  ],
+  "non_target_warning_set_preserved": true,
+  "introduced_warnings": [],
+  "remote_modified": false,
+  "build_executed": false
+}

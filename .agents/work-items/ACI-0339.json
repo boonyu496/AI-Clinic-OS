@@ -1,0 +1,78 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0339",
+  "title": "W02/W24 CI十文件精确版式返修",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "W02/W24 REL-01/REL-03：在224957d0诊断后继干净隔离候选中，用既有Prettier3.9.6精确返修已定位10文件版式；保留JSON结构/TS用例断言/文档语义/历史证据，验证目标格式、完整formatter及现有域测试/合同，非远端CI或生产集成。",
+  "non_goals": [
+    "不改业务生产实现/控制/schema/依赖/selector/registry/旧AP/VR/tag/证据原件，不增ignore或删/改测试断言",
+    "不运行build/完整verify，不触发或修改远端/PR/push/merge/保护/部署/SSH，不动Clinic服务，不访问Provider/Patient/生产DB",
+    "完整formatter非目标遗留错误只如实定位，不扩大版式范围或宣称全部CI通过"
+  ],
+  "allowed_paths": [
+    "docs/20-GO-LIVE-ROLLBACK.md",
+    "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
+    "docs/adr/ADR-019-VOID-REFUND-REVERSAL-AND-DAILY-CLOSE.md",
+    "docs/adr/ADR-039-FULL-SYSTEM-REHEARSAL-AND-EVIDENCE-GO-LIVE-GATES.md",
+    "docs/adr/ADR-040-OFFICIAL-REFERENCE-CANDIDATE-CURATION.md",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.json",
+    "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md",
+    "services/integration/src/domain/clinical-records.test.ts",
+    ".agents/work-items/ACI-0339.json",
+    ".agents/work-items/task-requests/ACI-0339.json",
+    ".agents/work-items/agent-outputs/ACI-0339.json",
+    ".agents/work-items/evidence/ACI-0339-*",
+    ".agents/work-items/handoffs/ACI-0339.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/ACI-0338.json",
+    ".agents/work-items/handoffs/ACI-0338.md",
+    ".agents/work-items/approvals/ACI-0338-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0338-*",
+    ".agents/work-items/validation-reports/ACI-0338-VR-033801.*",
+    "docs/governance/ACI-0339-PRECISE-FORMAT-REMEDIATION.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".gitattributes",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md"
+  ],
+  "forbidden_actions": [
+    "不改业务生产实现/控制/schema/依赖/selector/registry/旧AP/VR/tag/证据原件，不增ignore或删/改测试断言",
+    "不运行build/完整verify，不触发或修改远端/PR/push/merge/保护/部署/SSH，不动Clinic服务，不访问Provider/Patient/生产DB",
+    "完整formatter非目标遗留错误只如实定位，不扩大版式范围或宣称全部CI通过"
+  ],
+  "acceptance_criteria": [
+    "AP-033801/独立VR/exact37/raw/self/tag绑定，原共享保全",
+    "仅10个定位文件由Prettier3.9.6确定性格式化，JSON结构/TS语义AST/comment用例断言/文档语义不变，旧accepted源原件保留",
+    "目标10文件format通过且formatter幂等；完整check报告全部非目标阻断并与基线比较，不增ignore/弱化测试",
+    "clinical-records全部原用例及150合同、schema/治理/精确候选/中文交接齐备，无远端/生产行为，新候选独立复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0339.json",
+    "integrity_sha256": "136744bfb66695c0ded957981d3be3993d774aedfcbd15a535688db321f71786"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0339-owner-execution-request.md",
+    "integrity_sha256": "8cbb318832d8bd3f209f2399cb17db13949c33a1f2087aafb12c904521994356"
+  },
+  "integrity_sha256": "708f803be87c493d37e69ff70b7264d5e8698c8abb1d2501cbd268584d27e0f8",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0339.json",
+    "integrity_sha256": "1cadec34f52d01e54868a1c74ae0a07b2cfd07a9700649bd9aee93d710633544"
+  }
+}
