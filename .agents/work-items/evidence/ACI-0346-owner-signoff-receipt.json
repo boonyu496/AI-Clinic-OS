@@ -1,0 +1,31 @@
+{
+  "work_item_id": "ACI-0346",
+  "result": "OWNER_ACCEPTANCE_RECORDED_NEXT_ACTION_BLOCKED_EXTERNAL_ENTITLEMENT",
+  "owner_acceptance_id": "AP-034601",
+  "accepted_sha": "c9313f0cef1394d023114cbc4369843ea456fad8",
+  "acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0346-owner-final-acceptance.json",
+    "integrity_sha256": "b81343dd720951bf1b5a556203f481aa50c053c37fdcbd284c1fc4b7514052dd"
+  },
+  "freeze_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0346-accepted-freeze.json",
+    "integrity_sha256": "a29195f6d7c46d4ce9345b848a29268b5e7d5557bddc2db4a94403d47f807895"
+  },
+  "fresh_external_precondition_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0346-owner-signoff-entitlement-recheck.json",
+    "integrity_sha256": "63a1b504feafd68d05cb72dc362d3e86a596bf9b79cf8afc71a7a212a96859eb"
+  },
+  "not_a_new_software_implementation_candidate": true,
+  "no_new_repeat_diagnosis_work_item": true,
+  "next_action": "OWNER_ENABLE_SUPPORTED_PRIVATE_PROTECTION_CAPABILITY_THEN_ADMIN_ORIGINAL_RULE_READ_AND_SPECIFIC_POLICY_AUTHORIZATION",
+  "rule_binding_started": false,
+  "rule_binding_complete": false,
+  "billing_account_or_visibility_change_authorized": false,
+  "private_repository_preserved": true,
+  "remote_mutated": false,
+  "PR_still_draft": true,
+  "merge": false,
+  "deploy": false,
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "9244f3c2f6874dc09444ab644eb5753d3a2c3c801f1a17c3a0e174478dfc9e5c"
+}

@@ -1213,7 +1213,17 @@
         ".agents/work-items/evidence/ACI-0346-tests/admin-read.py",
         ".agents/work-items/evidence/ACI-0346-tests/check-apps.py",
         ".agents/work-items/evidence/ACI-0346-tests/managed-read-helper.py",
-        ".agents/work-items/evidence/ACI-0346-governance-checks.json"
+        ".agents/work-items/evidence/ACI-0346-governance-checks.json",
+        ".agents/work-items/approvals/ACI-0346-owner-final-acceptance.json",
+        ".agents/work-items/evidence/ACI-0346-accepted-freeze.json",
+        ".agents/work-items/evidence/ACI-0346-candidate.json",
+        ".agents/work-items/evidence/ACI-0346-owner-acceptance-and-next-request.md",
+        ".agents/work-items/evidence/ACI-0346-owner-signoff-entitlement-recheck.json",
+        ".agents/work-items/evidence/ACI-0346-owner-signoff-receipt.json",
+        ".agents/work-items/evidence/ACI-0346-pre-acceptance-work-item.json",
+        ".agents/work-items/validation-reports/ACI-0346-VR-034601.json",
+        ".agents/work-items/validation-reports/ACI-0346-VR-034601.md",
+        ".agents/work-items/evidence/ACI-0346-owner-signoff-checks.json"
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",
@@ -1240,8 +1250,8 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "AP034501 accepts exact9b execution metadata. 346 GET verifies repo admin=true and three403 explicit private protection plan entitlement blocker; actual enforcement/merge blocked pending owner product and rule decisions. New346 metadata independent review pending; clinical/runtime gates open.",
-      "next_action": "独立复核346诊断与方案；owner启用支持private保护能力，管理员读取旧规则与有效权限，owner具体配置/merge授权及强制负例验收；不重复源码或CI准备。",
+      "blocked_reason": "AP034601 accepts c931 diagnosis/plan. Fresh GET still private protection entitlement403; next actual rule binding blocked pending owner account capability. No repeated implementation work item or new unreviewed software scope; clinical/runtime gates remain.",
+      "next_action": "owner启用支持private保护能力，再管理员原规则回读/权限与owner具体策略及规则配置验收；不得继续重复AI签收试图解除产品阻断。",
       "historical_claims": []
     },
     {
@@ -3860,7 +3870,17 @@
         ".agents/work-items/evidence/ACI-0346-tests/admin-read.py",
         ".agents/work-items/evidence/ACI-0346-tests/check-apps.py",
         ".agents/work-items/evidence/ACI-0346-tests/managed-read-helper.py",
-        ".agents/work-items/evidence/ACI-0346-governance-checks.json"
+        ".agents/work-items/evidence/ACI-0346-governance-checks.json",
+        ".agents/work-items/approvals/ACI-0346-owner-final-acceptance.json",
+        ".agents/work-items/evidence/ACI-0346-accepted-freeze.json",
+        ".agents/work-items/evidence/ACI-0346-candidate.json",
+        ".agents/work-items/evidence/ACI-0346-owner-acceptance-and-next-request.md",
+        ".agents/work-items/evidence/ACI-0346-owner-signoff-entitlement-recheck.json",
+        ".agents/work-items/evidence/ACI-0346-owner-signoff-receipt.json",
+        ".agents/work-items/evidence/ACI-0346-pre-acceptance-work-item.json",
+        ".agents/work-items/validation-reports/ACI-0346-VR-034601.json",
+        ".agents/work-items/validation-reports/ACI-0346-VR-034601.md",
+        ".agents/work-items/evidence/ACI-0346-owner-signoff-checks.json"
       ],
       "release_batch_id": "B7",
       "target_environment": "https://clinic.boonai.cn/",
@@ -3891,8 +3911,8 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "AP034501 accepts exact9b execution metadata. 346 GET verifies repo admin=true and three403 explicit private protection plan entitlement blocker; actual enforcement/merge blocked pending owner product and rule decisions. New346 metadata independent review pending; clinical/runtime gates open.",
-      "next_action": "独立复核346诊断与方案；owner启用支持private保护能力，管理员读取旧规则与有效权限，owner具体配置/merge授权及强制负例验收；不重复源码或CI准备。",
+      "blocked_reason": "AP034601 accepts c931 diagnosis/plan. Fresh GET still private protection entitlement403; next actual rule binding blocked pending owner account capability. No repeated implementation work item or new unreviewed software scope; clinical/runtime gates remain.",
+      "next_action": "owner启用支持private保护能力，再管理员原规则回读/权限与owner具体策略及规则配置验收；不得继续重复AI签收试图解除产品阻断。",
       "historical_claims": []
     }
   ]

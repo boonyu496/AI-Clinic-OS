@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0346",
   "title": "W02/W24 main管理员保护规则与受控合并前置核验",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -39,7 +39,10 @@
     "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
     ".gitattributes",
     "AI-HANDOFF.md",
-    "AI-ONDUTY.md"
+    "AI-ONDUTY.md",
+    ".agents/work-items/approvals/ACI-0346-owner-final-acceptance.json",
+    ".agents/work-items/validation-reports/ACI-0346-VR-034601.json",
+    ".agents/work-items/validation-reports/ACI-0346-VR-034601.md"
   ],
   "forbidden_actions": [
     "不push/main写入/PR变更/ready/merge/auto-merge/保护修改/改private可见性/账号订阅付款/部署/SSH/Provider/Patient/生产DB或Clinic服务操作",
@@ -54,19 +57,23 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "codex@host",
-  "validation_principal": "verification-release@independent",
+  "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0346.json",
     "integrity_sha256": "f0ac5f9986698462d328475189350167cf0fc17d9b4e340846a0c75feea910c2"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0346-owner-execution-request.md",
-    "integrity_sha256": "55c6565912fbfc1b8bd6ea5ff017f8e41f5dd23ebb0c5dccc323e15238b13fd6"
+    "uri": "repo://.agents/work-items/approvals/ACI-0346-owner-final-acceptance.json",
+    "integrity_sha256": "b81343dd720951bf1b5a556203f481aa50c053c37fdcbd284c1fc4b7514052dd"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0346.json",
     "integrity_sha256": "94eedf00c2b76270012aa54fa235aacf0ee5217cd3e3a41bff3e9faf940eacf3"
   },
-  "integrity_sha256": "d29d569af4b514df005f46272f58cb8e094fb0dae26a125c3990fc188f996bdb"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0346-VR-034601.json",
+    "integrity_sha256": "3a16c91237436e0ab99a89191d965209df3ce70a1a277fb3d89c783352a22800"
+  },
+  "integrity_sha256": "727832443a1b9d9149ec3dcdc3b4354b3b35171db93d86dee4cdc83cdf99fa19"
 }

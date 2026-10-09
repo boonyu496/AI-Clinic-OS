@@ -475,3 +475,7 @@ AP034401签收b131；345按冻结publication-plan具体branch/原27ref执行已�
 ## ACI-0345签收与ACI-0346 main保护
 
 AP034501接受9b；346完成管理员能力/保护与required checks核验、403根因和可执行处理方案，owner具体merge与保护变更/产品账号前置分别授权；PR3未合并，W04/W12 PARTIAL、GO_LIVE_WITHHELD。
+
+## ACI-0346已签收：外部能力未启用，等待所有者动作
+
+AP034601接受原c931诊断/方案；下一main规则绑定前新GET仍三个private套餐能力403，PR3/main/CI不变。先由owner启用支持private保护能力，再管理员读旧规则与owner具体规则/merge授权；不新开重复诊断任务或继续签收假装解除外部阻断。

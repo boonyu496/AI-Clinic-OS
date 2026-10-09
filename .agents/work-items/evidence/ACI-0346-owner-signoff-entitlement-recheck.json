@@ -1,0 +1,119 @@
+{
+  "work_item_id": "ACI-0346",
+  "owner_acceptance": "AP-034601",
+  "observation_utc": "2026-10-09T09:56:11.539436+00:00",
+  "repository": "boonyu496/AI-Clinic-OS",
+  "private": true,
+  "reported_repo_admin": true,
+  "capability_interfaces": {
+    "protection": {
+      "http_status": 403,
+      "classification": "PRIVATE_REPO_PROTECTION_PLAN_UNAVAILABLE",
+      "value": null
+    },
+    "rules": {
+      "http_status": 403,
+      "classification": "PRIVATE_REPO_PROTECTION_PLAN_UNAVAILABLE",
+      "value": null
+    },
+    "rulesets": {
+      "http_status": 403,
+      "classification": "PRIVATE_REPO_PROTECTION_PLAN_UNAVAILABLE",
+      "value": null
+    }
+  },
+  "actual_main_sha": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+  "PR": {
+    "number": 3,
+    "url": "https://github.com/boonyu496/AI-Clinic-OS/pull/3",
+    "head_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+    "base_sha": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+    "draft": true,
+    "state": "open",
+    "merged": false,
+    "auto_merge": null
+  },
+  "previous_published_source_and_PR_state_unchanged": true,
+  "checks_for_accepted_published_source": [
+    {
+      "context": "immutable-release-gates",
+      "app_id": 15368,
+      "head_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "context": "agent-governance",
+      "app_id": 15368,
+      "head_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "private_protection_capability_still_blocked": true,
+  "next_action": "OWNER_ENABLE_PRIVATE_PROTECTION_CAPABILITY_FIRST",
+  "requests": [
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/branches/main/protection",
+      "http_status": 403,
+      "classification": "PRIVATE_REPO_PROTECTION_PLAN_UNAVAILABLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/rules/branches/main",
+      "http_status": 403,
+      "classification": "PRIVATE_REPO_PROTECTION_PLAN_UNAVAILABLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/rulesets?includes_parents=true&per_page=100",
+      "http_status": 403,
+      "classification": "PRIVATE_REPO_PROTECTION_PLAN_UNAVAILABLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/branches/main",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/pulls/3",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/commits/b1311178a5c39b30ecafd990f5552f25ad7060b7/check-runs?per_page=100",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/branches/main",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    }
+  ],
+  "all_GET": true,
+  "error_body_headers_or_secrets_saved": false,
+  "remote_mutated": false,
+  "merge": false,
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "eb5062693bc651a931741cfc81bc65e61e3f88ae9ea6def33b64a936393beaf9"
+}
