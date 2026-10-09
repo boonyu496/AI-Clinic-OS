@@ -413,7 +413,7 @@
     "services/integration/src/adapters/knowledge/openai-compatible-knowledge-embedding-provider.test.ts": "f56122ae30cf09927bbae65f6b12de46d29369ec428a0c17fce14937bbbd1180",
     "services/integration/src/adapters/knowledge/openai-compatible-knowledge-embedding-provider.ts": "aaca0680dcce9bc195aea2fab364d3ca6cf1c4c88899bed9091eaea44af57952",
     "services/integration/src/adapters/knowledge/synthetic-licensed-drug-leaflet-provider.ts": "a350173ed889fd82141be279acdd44561c8a423d6602d8b5ac53178a96b05611",
-    "services/integration/src/adapters/medication-candidates/clinic-reviewed-drug-instructions.test.ts": "9969edd2d3ccd1114aa0a8d61c18434daca6fef27a6495fb631c4c5a3dca8da5",
+    "services/integration/src/adapters/medication-candidates/clinic-reviewed-drug-instructions.test.ts": "c2cd2dd0ac1e4727bc4d5b9e9a95b87542d6bc1c78b8d186a6a7912bcae956f6",
     "services/integration/src/adapters/medication-candidates/clinic-reviewed-drug-instructions.ts": "cc2cd50339d75331a0edf5a8bfffee0467c1d401f528c5b7ed9678c65e6dd389",
     "services/integration/src/adapters/medication-candidates/in-memory-medication-candidate-apply-receipt-repository.ts": "ec534faa786576d324f0ef2edab30f22bdbb07f252c6c14f913934b3761bc971",
     "services/integration/src/adapters/medication-candidates/in-memory-medication-candidate-audit-repository.ts": "6b654e6c3f2723f4a4347b5aa922a1779d0ee194a33ab1ed5308656985c0054d",
@@ -879,7 +879,7 @@
     "services/integration/src/routes/knowledge-retrieval.ts": "9ddf56c4c31615f9e490585abc63ac23bfabb57c5cc5b724224519db6c68c264",
     "services/integration/src/routes/knowledge-sources.test.ts": "4dc9c7906b8000133ec9f83d5e95f37eea65c8f9439d93157f36ad9f3d33df7d",
     "services/integration/src/routes/knowledge-sources.ts": "122634ca705238848b166bcba04c18a2cfae392ecebbbdd5b6184a001b36fc8f",
-    "services/integration/src/routes/medication-candidates.test.ts": "616e0ed9e17799c44b8e4e1ea5c61e8f857376e86586d9d7fc8a9a30791f498b",
+    "services/integration/src/routes/medication-candidates.test.ts": "3d92274cb221545423951679bdbe4a1b8ada880473987af7dd0f82373759a6c6",
     "services/integration/src/routes/medication-candidates.ts": "a2eed0e3365fcabc2bfd053099e9487efbfa89e25c3bc523255b960774950d32",
     "services/integration/src/routes/patients.test.ts": "280bb95e9c4b820cf2d94b5a90341f4dd7dd9336fdd450eb44f9b4aae47ee147",
     "services/integration/src/routes/patients.ts": "0a7f2030a1333042c0a92856a57b1bd6d7e80b06793da58acf23728784ec697a",
@@ -907,7 +907,7 @@
     "services/integration/src/testing/aci0241-postgres-persist.test.ts": "263fc7ec83f4baa481c427da1a697daed96b5573526b28b9ea0ed8cd014e92e6",
     "services/integration/src/testing/aci0242-postgres-licensed.test.ts": "17235c0d402d8e0932a6bb5bc227d8d93688246eb3214d7cf93e966396f14c35",
     "services/integration/src/testing/aci0243-postgres-closed-loop.test.ts": "3abb5d2a91e5e3adb04f4c3194a0d585d30fc8507ad77cf2530a3dd1ba5c4bf5",
-    "services/integration/src/testing/aci0243-synthetic-closed-loop.test.ts": "56a461aec4d26c9fc46cfc157201ecca96dc6c47ce896ca9c39e5bc0a1612f76",
+    "services/integration/src/testing/aci0243-synthetic-closed-loop.test.ts": "0acef5c534642750b0aec7f1abe0f5b12ee032f4849c97a61c478b69cc700624",
     "services/integration/src/testing/beijing-dual-host-production-bom.test.ts": "a68006cc7ebd83813d47b551ba1878805d04e67ef21da245bc522a5839e3bf6e",
     "services/integration/src/testing/cloud-test-practitioner-role-binding.test.ts": "9027c2e426b8d3ea60484674a4d57e104c9f82ea65c251f2fc0e08583cb6664f",
     "services/integration/src/testing/live/aci0139-live-env.ts": "8d4466007943d64dc3fb52e9884226ab8c520f7b04a28255997dc006106fbc10",
@@ -925,7 +925,7 @@
     "services/integration/src/testing/live/postgres-migrations.live.test.ts": "553d38c83c774322c54abda1cfd80e93b9e00626f217518027bb9ab7bda9c8de",
     "services/integration/src/testing/live/serve-drug-import-lab.ts": "f54854ae565a947c2e1c45777ec7daf3b1cad0131e12074a3adbe4459ba92af9",
     "services/integration/src/testing/production-dex-template.test.ts": "90c568f42dca153e3790936cf12bab7901dfb891be1f4904e1eca5ed8124f98e",
-    "services/integration/src/testing/reviewed-instruction-test-fixture.ts": "e6ec921c58a1aec3901090d8eba1094d71bf4f3f80190aedaed47c7b3ca3af58",
+    "services/integration/src/testing/reviewed-instruction-test-fixture.ts": "9d41d0260b8bcca5805a6330f4658cd703cc30c367a8482304f80f3b800dafe3",
     "services/integration/src/testing/synthetic-identity-fixtures.test.ts": "6e65b6a94586d4012923e9cfabce3416b765a09ad9c98deea986fc304e3afb49",
     "services/integration/src/testing/synthetic-identity-fixtures.ts": "6334f4878329a78f536b9fab36d4eb5d540829575dce2bb5545af33296ff92ad",
     "services/integration/src/testing/today-board-route-fixture.ts": "5ca2acadcce4d1e1d6b75f5b0209c741bf2ac301b8b2b1b9111edce814bf6b19",
@@ -1108,7 +1108,7 @@
     {
       "path": "services/integration/src/adapters/medication-candidates/clinic-reviewed-drug-instructions.test.ts",
       "accepted_baseline_sha256": null,
-      "current_sha256": "9969edd2d3ccd1114aa0a8d61c18434daca6fef27a6495fb631c4c5a3dca8da5",
+      "current_sha256": "c2cd2dd0ac1e4727bc4d5b9e9a95b87542d6bc1c78b8d186a6a7912bcae956f6",
       "status": "PENDING_THIS_BATCH_REVIEW_AND_OWNER_ACCEPTANCE"
     },
     {
@@ -1126,19 +1126,19 @@
     {
       "path": "services/integration/src/routes/medication-candidates.test.ts",
       "accepted_baseline_sha256": "560bd730e26a51523a65ac8471ab873cf8d4857dccefb72b154e61d02769c341",
-      "current_sha256": "616e0ed9e17799c44b8e4e1ea5c61e8f857376e86586d9d7fc8a9a30791f498b",
+      "current_sha256": "3d92274cb221545423951679bdbe4a1b8ada880473987af7dd0f82373759a6c6",
       "status": "PENDING_THIS_BATCH_REVIEW_AND_OWNER_ACCEPTANCE"
     },
     {
       "path": "services/integration/src/testing/aci0243-synthetic-closed-loop.test.ts",
       "accepted_baseline_sha256": "543e5f7c64407f403e9e8516cfa3b5b4d95a476d2eb826fa8d62c0951bc29ef1",
-      "current_sha256": "56a461aec4d26c9fc46cfc157201ecca96dc6c47ce896ca9c39e5bc0a1612f76",
+      "current_sha256": "0acef5c534642750b0aec7f1abe0f5b12ee032f4849c97a61c478b69cc700624",
       "status": "PENDING_THIS_BATCH_REVIEW_AND_OWNER_ACCEPTANCE"
     },
     {
       "path": "services/integration/src/testing/reviewed-instruction-test-fixture.ts",
       "accepted_baseline_sha256": null,
-      "current_sha256": "e6ec921c58a1aec3901090d8eba1094d71bf4f3f80190aedaed47c7b3ca3af58",
+      "current_sha256": "9d41d0260b8bcca5805a6330f4658cd703cc30c367a8482304f80f3b800dafe3",
       "status": "PENDING_THIS_BATCH_REVIEW_AND_OWNER_ACCEPTANCE"
     }
   ],
@@ -1151,5 +1151,5 @@
     "Actual new-source remote CI/protection, clinical/source license/configuration/signature/DB recovery/runtime release requirements"
   ],
   "reason": "Current batch changes 2 new business paths and accepted bytes/control files; the original gate correctly returns SCOPE_UNKNOWN_BEHAVIOR_PATH. Local verify is not scope activation or production release.",
-  "integrity_sha256": "0079a934044fb318c019ecd5570afc09bf72dbfb2a8b467d670853ca9e9b9f0c"
+  "integrity_sha256": "8513daf1be204255741c1315d238f35ddd91afc6c62745a0acc7cf1c67383a6d"
 }

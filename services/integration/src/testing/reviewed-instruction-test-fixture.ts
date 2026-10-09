@@ -20,12 +20,9 @@ export async function saveReviewedInstructionTestFixture(
       r.clinicId === input.clinicId,
   );
   if (!release) throw new Error("TEST_FIXTURE_RELEASE_MISSING");
-  // The preceding saveStagedRelease constructs a snapshot. Establish the legal
-  // starting state before exercising import, independent review and publish.
-  release.status = "STAGED";
-  release.reviewStatus = "DRAFT";
-  release.reviewedBy = null;
-  release.reviewedAt = null;
+  // Fixture callers must construct a draft; never reset a published snapshot.
+  if (release.status !== "STAGED" || release.reviewStatus !== "DRAFT")
+    throw new Error("TEST_FIXTURE_REQUIRES_STAGED_DRAFT");
   const synthetic = release.licenseKind === "SYNTHETIC_TEST_ONLY";
   const instructions = input.instructions.map((item) => ({
     ...item,

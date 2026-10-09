@@ -73,6 +73,18 @@ async function fixture() {
 const load = (repository: InMemoryKnowledgeReferenceCatalogRepository) =>
   loadClinicReviewedDrugInstructions({ repository, ...scope });
 describe("reviewed instruction loader follows the accepted provenance contract", () => {
+  it("fixture construction cannot reset a published release to bypass import guards", async () => {
+    const repository = await fixture();
+    const before = JSON.stringify(repository.releases);
+    await expect(
+      saveReviewedInstructionTestFixture(repository, {
+        ...scope,
+        releaseId: repository.releases[0]!.id,
+        instructions: repository.drugInstructions,
+      }),
+    ).rejects.toThrow("TEST_FIXTURE_REQUIRES_STAGED_DRAFT");
+    expect(JSON.stringify(repository.releases)).toBe(before);
+  });
   it("loads independently reviewed licensed INTERNAL instructions with matching product/source", async () => {
     const repository = await fixture();
     const result = await load(repository);

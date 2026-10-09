@@ -86,9 +86,9 @@
     "uri": "repo://.agents/work-items/evidence/ACI-0340-owner-execution-request.md",
     "integrity_sha256": "931b9841dd70a9db767b1ab79fb37efe0da2d4ddff3e255fae26ef8985a3af7a"
   },
-  "integrity_sha256": "9757b515d176ae44f801cbbea8f3341d1da7140d5f141f90eb440f8ebac2797e",
+  "integrity_sha256": "b7b3cb9b67c08d2d93f5b5f96464f0a62dee034130e05f7ffa4360ab99c3d169",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0340.json",
-    "integrity_sha256": "bb32f7e6c64e7c03a8ce86df194b824fe61387cbedc3f2b8d088f0c0502ae2db"
+    "integrity_sha256": "22c32e343e17c93cf8d7d55fb424b5a3c9f255760be7d12022f2e2d146840ab7"
   }
 }

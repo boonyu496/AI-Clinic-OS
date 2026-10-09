@@ -7,12 +7,12 @@
   "historical_eslint_errors_reported": 129,
   "frozen_eslint_files_unchanged": 38,
   "source_lint_tests": 11,
-  "workspace_tests_pass": 2327,
+  "workspace_tests_pass": 2328,
   "workspace_tests_skipped": 77,
   "original_expectation_trees_preserved": 246,
   "original_test_case_labels_preserved": 44,
   "governance_contract_tests": 161,
-  "targeted_provenance_tests": 56,
+  "targeted_provenance_tests": 57,
   "dependency_high_critical": 0,
   "dependency_moderate": 4,
   "clean_build_checkpoint": "3411befa446758d5f7b95c08d266c71c3e569d43",
@@ -30,7 +30,7 @@
     },
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0340-tests/targeted-provenance-tests.txt",
-      "integrity_sha256": "6bd34ee7efd7e7f354e9e6f8aa8db59785f9edd32a88121bdc5c86fa217255d8"
+      "integrity_sha256": "7d54e86ba987cf093806ad0e6bb061f0f74cb59567b2ed844cf1f5bbaf4453a3"
     },
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0340-tests/workspace-tests.txt",
@@ -70,7 +70,7 @@
     },
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0340-successor-inclusion-plan.json",
-      "integrity_sha256": "6490caadd53ffa219434e7f99baeac912d20dd5cd5afbd084cb507681618a3ca"
+      "integrity_sha256": "2518c1a38615f707deb44d462abddf5aa9f7ea2493d5325ada4a2fd527309928"
     },
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0340-REQ-W00-historical-custody-receipt.json",
@@ -96,7 +96,8 @@
   "no_deploy": true,
   "independent_review": "PENDING",
   "production": "GO_LIVE_WITHHELD",
-  "integrity_sha256": "d75f465fa4845d41bb0b401a656c5eaae7b50dbebac38045b2eb8dd5cc425714",
+  "integrity_sha256": "6535e95ecea6961a1e52b75f19528c2000cf08211843d81434ad381ece363cfe",
   "historical_receipt_uri_relocations": 5,
-  "historical_receipt_capsules": 3
+  "historical_receipt_capsules": 3,
+  "loader_regression_tests": 12
 }
