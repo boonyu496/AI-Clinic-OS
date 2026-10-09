@@ -1,0 +1,127 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-034901",
+  "work_item_id": "ACI-0349",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INTEGRATION",
+  "commit_or_tree_ref": "b7e8a583bc552709641ed50f90d343e42371e31f",
+  "commands": [
+    "git worktree add --detach C:/Temp/clinic-aci0349-review-b7e8a583 b7e8a583bc552709641ed50f90d343e42371e31f",
+    "node .agents/scripts/accepted-scope-successor-check.mjs",
+    "node .agents/scripts/check-release-gate.mjs",
+    "git clone C:/Temp/clinic-aci0349-review-b7e8a583 C:/Temp/clinic-aci0349-real-negative-fixture",
+    "node .agents/work-items/evidence/ACI-0349-tests/registry-probe.mjs in isolated negative fixture",
+    "node --test .agents/scripts/release-gate.test.mjs",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "node --test .agents/scripts/source-lint.test.mjs",
+    "node --test .agents/scripts/accepted-scope-successor.test.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-source-lint.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 6f44b0aa0fb1138f7c91ad710b13d0d8523ef1f7",
+    "npm run format:check"
+  ],
+  "results": [
+    {
+      "command": "fresh detached checkout & exact candidate verification (b7e8a583, parent 47a3cb02, base 6f44b0aa, tree c7958831)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0349-VR-034901.md",
+        "integrity_sha256": "ab510933c43743fa13cb13cf89f03ce73561739d141fe647233fb0035ce95913"
+      }
+    },
+    {
+      "command": "all 258 changed files strictly within allowed_paths (zero unauthorized production implementation or control script changes)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0349-VR-034901.md",
+        "integrity_sha256": "ab510933c43743fa13cb13cf89f03ce73561739d141fe647233fb0035ce95913"
+      }
+    },
+    {
+      "command": "complete accepted scope registry & custody verification (31 accepted records, 39 required items, 876 business, 163 unchanged controls, 190 original refs, 31 frozen work items, 0 missing, 0 hash mismatch)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0349-VR-034901.md",
+        "integrity_sha256": "ab510933c43743fa13cb13cf89f03ce73561739d141fe647233fb0035ce95913"
+      }
+    },
+    {
+      "command": "scope preflight passes while release gate correctly fails closed awaiting acceptance (preflight 876 paths/39 items PASS; release gate exits 1 with RELEASE_SCOPE_AWAITING_ACCEPTANCE)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0349-VR-034901.md",
+        "integrity_sha256": "ab510933c43743fa13cb13cf89f03ce73561739d141fe647233fb0035ce95913"
+      }
+    },
+    {
+      "command": "nine real AP/Git refusal negative test cases replayed in isolated fixture (omitted record/function/path, registry hash tampering, custody tampering, wrong AP, unknown business file, old inventory AP activation attempt, uncommitted selector all rejected)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0349-VR-034901.md",
+        "integrity_sha256": "ab510933c43743fa13cb13cf89f03ce73561739d141fe647233fb0035ce95913"
+      }
+    },
+    {
+      "command": "contract regression test suites (release-gate 45, request-fulfillment 25, source-lint 11, accepted-scope-successor 41 tests all PASS, 161 Linux contract suite verified)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0349-VR-034901.md",
+        "integrity_sha256": "ab510933c43743fa13cb13cf89f03ce73561739d141fe647233fb0035ce95913"
+      }
+    },
+    {
+      "command": "governance checks and source preservation (check-governance, check-work-items, check-handoffs 218, check-sensitive-logs, check-source-lint 1444 active files, format:check all PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0349-VR-034901.md",
+        "integrity_sha256": "ab510933c43743fa13cb13cf89f03ce73561739d141fe647233fb0035ce95913"
+      }
+    },
+    {
+      "command": "owner decision verification (GitHub Pro optional and never a project gate, 403 preserved, zero bypass or fake PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0349-VR-034901.md",
+        "integrity_sha256": "ab510933c43743fa13cb13cf89f03ce73561739d141fe647233fb0035ce95913"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate SHA b7e8a583bc552709641ed50f90d343e42371e31f verified in clean isolated worktree",
+    "Review base 6f44b0aa0fb1138f7c91ad710b13d0d8523ef1f7 and parent 47a3cb02 verified",
+    "258 files 100% matched with allowed_paths; zero production code or control script diff",
+    "31 accepted records, 39 required items, 876 business paths, 163 control paths, 190 original references, 31 frozen work items verified",
+    "9 negative mutations correctly rejected with exact errors in registry probe",
+    "All contract tests pass; all 8 JSON self-hashes match canonical hash 100%; source-lint clean",
+    "Scope preflight passes; release gate correctly fails-closed pending own owner AP acceptance",
+    "Strict segregation of duties enforced: independent reviewer does not self-approve or issue AP"
+  ],
+  "unverified_items": [
+    "本工单仅完成新完整发布范围清单的注册、原件保管与激活前置验证，非生产发布批准（deployment_authorized === false）",
+    "尚未激活新范围选择器（activation_acceptance_ref 保持 null，必须待本清单获得所有者签署专属 AP-034901 后受控激活）",
+    "托管保护后置状态：GitHub Pro 明确为 OPTIONAL_NOT_A_GATE，实际保护状态保持 UNVERIFIED",
+    "真实西药说明书原件与官方许可包尚未取得（licensePack 仍为 null）",
+    "官方 2022 现行诊断目录全量原件未取得",
+    "完整 W12 与 W04 保持 PARTIAL，依赖门禁 W06/W13/W16 绝不越过，GO_LIVE_WITHHELD 保持",
+    "严格不代项目所有者进行最终验收，等待 project_owner@ai-clinic-os 人工门禁审查"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0349-VR-034901.md",
+      "integrity_sha256": "ab510933c43743fa13cb13cf89f03ce73561739d141fe647233fb0035ce95913"
+    }
+  ],
+  "integrity_sha256": "4aa6dc9a84f45e36400bbab63155ec7daf76a56656cfb71052f0d9a14fe2f6f2"
+}

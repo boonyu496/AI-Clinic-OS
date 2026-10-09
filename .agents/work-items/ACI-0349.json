@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0349",
   "title": "W02/W24 W11隐私后继完整registry及受控激活前置验证",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -43,7 +43,8 @@
     "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
     ".gitattributes",
     "AI-HANDOFF.md",
-    "AI-ONDUTY.md"
+    "AI-ONDUTY.md",
+    ".agents/work-items/approvals/ACI-0349-owner-final-acceptance.json"
   ],
   "forbidden_actions": [
     "不改业务/控制/schema/旧registry/custody/AP-VR-tag，不能借inventory AP接受或激活新registry",
@@ -58,19 +59,23 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "codex@host",
-  "validation_principal": "verification-release@independent",
+  "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0349.json",
     "integrity_sha256": "c9f11e3a4377a6c8682522ab6f2145fb4e24ce8afb8666316eed7704d8555927"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0349-owner-execution-request.md",
-    "integrity_sha256": "550806f528357c42f8fb78f91ea17ba0e8081dabced9ab2422e58462f233fab4"
+    "uri": "repo://.agents/work-items/approvals/ACI-0349-owner-final-acceptance.json",
+    "integrity_sha256": "9d32dc6ae18966d182b633ba14165060045a60e53dccc1678666d05a0f0a72b7"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0349.json",
     "integrity_sha256": "bb13ce0f4e64c2b62c499f50595d83b654e86b2cd7b95c0d6e599323813f56c5"
   },
-  "integrity_sha256": "d2c7996c1ef019dc2b35d7b310ef87441f128d3a11fbcbce47a2d6d62186cfdf"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0349-VR-034901.json",
+    "integrity_sha256": "861a92819ea7e5db57421f8613cc43bb833fb72c669af2fd8c76ed0f10f24183"
+  },
+  "integrity_sha256": "f8fb065f2b108549dc0e7be5e862f974fa9b13b53e4812e4e7c0c4add22400bf"
 }

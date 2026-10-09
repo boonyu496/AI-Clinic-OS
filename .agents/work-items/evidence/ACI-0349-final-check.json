@@ -1,0 +1,77 @@
+{
+  "work_item_id": "ACI-0349",
+  "candidate": "b7e8a583bc552709641ed50f90d343e42371e31f",
+  "parent": "47a3cb028ba1ed76b4f0cc9abba988c3e5203d4d",
+  "review_base": "6f44b0aa0fb1138f7c91ad710b13d0d8523ef1f7",
+  "tree": "c7958831e327b5e29ae9da4e6012a464cb4eec7a",
+  "changed_paths": 258,
+  "business_control_changes": 0,
+  "accepted_records": 31,
+  "required_items": 39,
+  "business_paths": 876,
+  "unchanged_controls": 163,
+  "immutable_original_refs": 190,
+  "reviewed_work_item_raw_copies": 31,
+  "all_changed_git_blob_and_raw_bytes_equal": true,
+  "actual_source_probe_rejections": 9,
+  "linux_root_contract_tests": 161,
+  "strict_schema_documents": 5,
+  "actual_post_commit_checks": [
+    {
+      "command": "accepted-scope-successor-check",
+      "candidate": "b7e8a583bc552709641ed50f90d343e42371e31f",
+      "exit_code": 0,
+      "output": "ACCEPTED_SCOPE_PREFLIGHT=PASS source_paths=876 required_items=39 activation=SEPARATE_GATE no_build=true no_deploy=true"
+    },
+    {
+      "command": "check-release-gate",
+      "candidate": "b7e8a583bc552709641ed50f90d343e42371e31f",
+      "exit_code": 1,
+      "output": "RELEASE_GATE=FAIL RELEASE_SCOPE_AWAITING_ACCEPTANCE"
+    },
+    {
+      "command": "exact-changed-path-coverage",
+      "base": "6f44b0aa0fb1138f7c91ad710b13d0d8523ef1f7",
+      "exit_code": 0,
+      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=258"
+    },
+    {
+      "command": "exact-changed-path-coverage",
+      "base": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+      "exit_code": 0,
+      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=1906"
+    }
+  ],
+  "shared_checks": [
+    {
+      "command": "check-work-items",
+      "exit_code": 0,
+      "output": "CONSTRUCTION_WORK_ITEMS=PASS\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DISABLED"
+    },
+    {
+      "command": "check-handoffs",
+      "exit_code": 0,
+      "output": "HANDOFF_CONTINUITY=PASS\ntasks=222"
+    },
+    {
+      "command": "check-request-fulfillment",
+      "exit_code": 1,
+      "output": "REQUEST_FULFILLMENT=FAIL\nREQ-W02: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W03 implementation evidence: invalid evidence reference\nREQ-W03: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W03: dependency not OWNER_ACCEPTED REQ-W02\nREQ-W04: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W05 implementation evidence: invalid evidence reference\nREQ-W05: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W07 implementation evidence: invalid evidence reference\nREQ-W07: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W11: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W11: dependency not OWNER_ACCEPTED REQ-W02\nREQ-W12: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W12: dependency not OWNER_ACCEPTED REQ-W03\nREQ-W24: dependency not OWNER_ACCEPTED REQ-W02"
+    }
+  ],
+  "shared_head_index_protected_preserved": 2002,
+  "old_tags_preserved": 37,
+  "unchanged_original_source_inputs": 1040,
+  "old_registry_and_original_selector_snapshot_preserved": true,
+  "shared_selector_unchanged": true,
+  "owner_acceptance": "AP-034801 exact6f44",
+  "new_registry_self_accepted": false,
+  "activation_acceptance_ref": null,
+  "github_pro": "OPTIONAL_NOT_A_GATE",
+  "build": false,
+  "remote_mutated": false,
+  "merge": false,
+  "deploy": false,
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "e054c12e2c7171bde83a092623ae794afb8506e9c06050959ed441bc92de6883"
+}

@@ -1,0 +1,23 @@
+{
+  "work_item_id": "ACI-0349",
+  "acceptance_id": "AP-034901",
+  "candidate_sha": "b7e8a583bc552709641ed50f90d343e42371e31f",
+  "parent_sha": "47a3cb028ba1ed76b4f0cc9abba988c3e5203d4d",
+  "review_base_sha": "6f44b0aa0fb1138f7c91ad710b13d0d8523ef1f7",
+  "tree_sha": "c7958831e327b5e29ae9da4e6012a464cb4eec7a",
+  "tag": "freeze/aci-0349-scribe-accepted-scope-20261009",
+  "owner_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0349-owner-final-acceptance.json",
+    "integrity_sha256": "9d32dc6ae18966d182b633ba14165060045a60e53dccc1678666d05a0f0a72b7"
+  },
+  "candidate_pin_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0349-candidate.json",
+    "integrity_sha256": "ed29e50dce9e366132c53be1f4c1485d29c297ca22100ad8c5bd79416331ff38"
+  },
+  "release_status": "RELEASE_PENDING",
+  "release_owner": "verification-release",
+  "target_batch": "B0",
+  "github_pro": "OPTIONAL_NOT_A_GATE",
+  "deployed": false,
+  "integrity_sha256": "12c3401efd042ee5d9b3073fed043c11ab959bd0827c6fca10a84aebb1594580"
+}
