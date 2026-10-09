@@ -1,0 +1,77 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0319",
+  "title": "IAM-01/OPS-01 W07医师显示投影与今日板姓名恢复",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "doctor-workspace",
+  "objective": "W07/IAM-01/OPS-01：修复数据库已审核display_name在身份投影中丢失，保留账号/执业资格/会话边界；今日板100+任务姓名按批失败可恢复，成功患者/Encounter精确绑定，禁止猜姓名与签署者。",
+  "non_goals": [
+    "不改变权限、资格、签署者、FHIR/ERP事实源，不从病历或OIDC自报姓名推断医师",
+    "不改写旧接受候选、VR/AP、旧迁移或共享既有业务改动",
+    "不push/merge/deploy/SSH、不真实患者/经营/管理员写入，不自签新HIGH验收"
+  ],
+  "allowed_paths": [
+    "services/integration/src/database/identity-domain-repository.ts",
+    "services/integration/src/database/identity-domain-repository.test.ts",
+    "services/integration/migrations/0077_identity_user_reviewed_display_name.sql",
+    "services/integration/src/database/identity-display-name.postgres.test.ts",
+    "apps/doctor-web/src/workspace/today-board-visit-headers.ts",
+    "apps/doctor-web/src/workspace/today-board-visit-headers.test.tsx",
+    "apps/doctor-web/src/workspace/DoctorTodayHome.tsx",
+    "apps/doctor-web/src/workspace/DoctorTodayHome.test.tsx",
+    "apps/doctor-web/src/auth/StaffAuthShell.test.tsx",
+    "docs/governance/ACI-0319-STAFF-DISPLAY-AND-TODAY-BOARD.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".agents/work-items/ACI-0319.json",
+    ".agents/work-items/task-requests/ACI-0319.json",
+    ".agents/work-items/agent-outputs/ACI-0319.json",
+    ".agents/work-items/evidence/ACI-0319-*",
+    ".agents/work-items/handoffs/ACI-0319.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes"
+  ],
+  "forbidden_actions": [
+    "不改变权限、资格、签署者、FHIR/ERP事实源，不从病历或OIDC自报姓名推断医师",
+    "不改写旧接受候选、VR/AP、旧迁移或共享既有业务改动",
+    "不push/merge/deploy/SSH、不真实患者/经营/管理员写入，不自签新HIGH验收"
+  ],
+  "acceptance_criteria": [
+    "现有身份数据库display_name经Postgres mapper到受保护principal及当前/新建会话；null/空/非字符串无编造，名字不授予资格",
+    "0077仅新增可空128字符显示投影，保留已有合法列及历史值；真实隔离Postgres验证fresh/legacy/reapply/rollback",
+    "今日板145条任务按30分批，失败批可显式重试、成功批保留、禁逐行风暴；过期响应/切换不能覆盖",
+    "姓名和打开目标均核对Encounter与Patient，缓存不匹配必须回查拒绝错误目标；跨诊所/审计失败保留已有服务端拦截",
+    "其他AI独立复核精确集成候选；实际Dex/Medplum与浏览器真实现场未跑如实记录"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0319-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "88c06b1c99cda79c2095bacb9f4716711a6b32a965305ffbdcfee07ad8a9b7f5"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0319.json",
+    "integrity_sha256": "4bd087f7cda7b85062fb205b73f05dcf86d0ccb14b0ab952c9fd6f6a92f53dd0"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0319.json",
+    "integrity_sha256": "f7e2e63a70bfd732c406073009a7cd54dfd399547454bb233e5d1359963f4630"
+  },
+  "integrity_sha256": "88a3cb5facec7f05812877120a7d249169c30652ff02d381480ba37dc1e50d9c"
+}

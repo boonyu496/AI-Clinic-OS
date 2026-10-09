@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0326",
+  "title": "W04现行目录原件与编码合同来源前置核查",
+  "construction_phase": "GOVERNANCE",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "W04现行2022汇总版目录来源前置核查：固定下载原件与官方说明哈希，逐行对比已冻结2021目录，识别发布日期与数据版本差异，核对完整system/code合同及取得/许可/临床纳入门禁；不修改已接受软件或激活目录。",
+  "non_goals": [
+    "不改变0324/0325已接受业务、来源registry、Safety Engine、医师确认、租户与审计合同",
+    "不以医院发布日期或5新增2改名说明重建/冒充2022全量原件，不默认许可或基层诊所临床采纳",
+    "不登录受限下载平台、不绕验证码、不做真实Patient/FHIR/Provider或生产写入、push/merge/deploy/SSH，不越W06"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0325.json",
+    ".agents/work-items/handoffs/ACI-0325.md",
+    ".agents/work-items/approvals/ACI-0325-owner-final-acceptance.json",
+    ".agents/work-items/validation-reports/ACI-0325-VR-032501.json",
+    ".agents/work-items/validation-reports/ACI-0325-VR-032501.md",
+    ".agents/work-items/evidence/ACI-0325-accepted-freeze.json",
+    ".agents/work-items/evidence/ACI-0325-candidate.json",
+    ".agents/work-items/evidence/ACI-0325-owner-acceptance-and-next-request.md",
+    ".agents/work-items/evidence/ACI-0325-owner-acceptance-check.json",
+    ".agents/work-items/evidence/ACI-0325-pre-acceptance-work-item.json",
+    ".agents/work-items/ACI-0326.json",
+    ".agents/work-items/task-requests/ACI-0326.json",
+    ".agents/work-items/agent-outputs/ACI-0326.json",
+    ".agents/work-items/evidence/ACI-0326-*",
+    ".agents/work-items/handoffs/ACI-0326.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "docs/governance/ACI-0326-W04-SOURCE-PREFLIGHT.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".gitattributes",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md"
+  ],
+  "forbidden_actions": [
+    "不改变0324/0325已接受业务、来源registry、Safety Engine、医师确认、租户与审计合同",
+    "不以医院发布日期或5新增2改名说明重建/冒充2022全量原件，不默认许可或基层诊所临床采纳",
+    "不登录受限下载平台、不绕验证码、不做真实Patient/FHIR/Provider或生产写入、push/merge/deploy/SSH，不越W06"
+  ],
+  "acceptance_criteria": [
+    "原件/公告/参考手册来源URL、大小、raw SHA及实际下载结果可复核；全量编码文件留受控临时目录",
+    "实际XLSX所有主目录行与冻结2021预览做有序system内code/additional/display/sourceRow比较，明确比较边界与差异",
+    "原解析器实际拒绝未登记hash且不生成预览；不改来源pin、不截断/补零映射WHO码",
+    "交付可重放只读脚本、编码合同与官方原件取得/版本/许可/医师纳入清单；完整W04 PARTIAL，非实施者复核待"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0326.json",
+    "integrity_sha256": "23041632e18220e20969e3a093f0eaef8e253cb2c32b4c58ce05e1f4df3025b6"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0325-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "920ec293674a2198d90b9ff02321a6edfc4fbb463a72dc6ed7f69619f9884f6a"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0326.json",
+    "integrity_sha256": "18f31e568b9d56203e3b1d71abfad0eacd8c49f434c2b8aa1137f8b936745b9b"
+  },
+  "integrity_sha256": "6835e6e9f3f2ffef61597b4fa7174df203a78358c178ef13cd17339bfa23c9a6"
+}

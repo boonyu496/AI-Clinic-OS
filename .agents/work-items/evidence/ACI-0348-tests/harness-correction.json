@@ -1,0 +1,9 @@
+{
+  "initial_run": "WSL user chenyu, 122 pass/1 suite prerequisite failure",
+  "cause": "Existing source-acceptance-custody.test.mjs requires Linux UID 0 for real ownership fixtures; no clinical code failure",
+  "second_attempt": "WSL root node command absent from root PATH, no tests ran",
+  "corrected_command": "WSL root /home/chenyu/.local/bin/node --test same six unchanged suites",
+  "assertions_changed": false,
+  "skipped": false,
+  "integrity_sha256": "48c3f42fc0dfe1d239c803151aa7f6ff1e97835654920e81b6691b0d33d1ce7e"
+}

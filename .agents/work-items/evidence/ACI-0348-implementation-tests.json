@@ -1,0 +1,43 @@
+{
+  "work_item_id": "ACI-0348",
+  "result": "PASS",
+  "status": "LOCAL_INVENTORY_TESTED_AWAITING_INDEPENDENT_REVIEW",
+  "requirement_id": "REQ-W02",
+  "implementation_principal": "codex@host",
+  "checked_source": "313c19b4a358838ad4567da3c26e7f874d397b49",
+  "commands": [
+    "python C:/Temp/aci0348-check-inventory.py --negative",
+    "Linux node --test accepted-scope-successor/control-scope-successor/release-gate/source-acceptance-custody/request-fulfillment/source-lint existing contracts"
+  ],
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0348-tests/inventory-replay.json",
+      "integrity_sha256": "d7b6c0a1d2269e347b540bacaa16f90eb955574cb0cc4a197e2a35070ee16503"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0348-tests/linux-contract-tests.txt",
+      "integrity_sha256": "fd194b98401a04db364e0bb1e96d7378339fcc9938298f515ca43c0884a220b8"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0348-inclusion-result.json",
+      "integrity_sha256": "14a5d8e42a878feb360203749de480bc7e8c90f28c8d1a446c8d6a83c35c33f0"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0348-original-evidence-graph.json",
+      "integrity_sha256": "8fd424b97958a50d7674692af64b340b8e255ed279ad80435c88b97bdd004c5e"
+    }
+  ],
+  "evidence_grade": "REAL_LOCAL_GIT_ACCEPTED_BYTES_AND_SYNTHETIC_CONTRACTS_NOT_RUNTIME_OR_PRODUCTION",
+  "github_pro": "OPTIONAL_NOT_A_GATE",
+  "new_inventory_self_accepted": false,
+  "selector_changed": false,
+  "remote_mutated": false,
+  "not_run": [
+    "New independent exact candidate review",
+    "Clinical application unit/typecheck/build because source/control/schema/dependency unchanged",
+    "Physical recording/real ASR/FHIR/ERP/production E2E",
+    "New remote CI/merge/push/deploy/production runtime"
+  ],
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "ce84c581ed426892d93d7a1f42025e3a903524bbc7281afb448023ca57d86cf0"
+}

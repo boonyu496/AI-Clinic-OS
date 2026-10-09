@@ -1,0 +1,158 @@
+✔ approved versioned scope preserves nine baseline items, legal changes and additive migration (315.975579ms)
+✔ omit accepted item (165.274167ms)
+✔ omit mandatory release item (233.951058ms)
+✔ duplicate required item (233.188136ms)
+✔ omit protected path (243.691593ms)
+✔ invent original file hash (270.885123ms)
+✔ replace registered candidate (189.080122ms)
+✔ replace original source tree (160.052912ms)
+✔ unknown schema field (161.030565ms)
+✔ uncommitted selector cannot change scope (133.941607ms)
+✔ draft scope cannot activate (236.331714ms)
+✔ new unknown migration remains blocked (241.246602ms)
+✔ unaccepted change to existing clinical bytes remains blocked (241.551417ms)
+✔ raw historical owner evidence cannot be edited (194.489126ms)
+✔ reviewed control program cannot be patched (269.115612ms)
+✔ unknown new control program remains blocked (417.686332ms)
+✔ altered synthetic freeze tag is rejected (192.734672ms)
+✔ changed schema registry cannot borrow old control approval (249.417603ms)
+✔ accepted source outside its authorized WorkItem scope is denied (203.079356ms)
+✔ uncommitted activation reviewer evidence cannot grant trust (243.445259ms)
+✔ broadened historical WorkItem must match the original reviewed blob (214.021135ms)
+✔ historical independent review raw bytes cannot change (247.29762ms)
+✔ cumulative accepted candidate uses original supporting implementation authorization (256.207759ms)
+✔ missing supporting authorization cannot permit cumulative changes (211.811793ms)
+✔ supporting WorkItem cannot broaden its original reviewed permissions (239.609202ms)
+✔ supporting implementation authorization raw bytes are immutable (221.781631ms)
+✔ selector2 preserves every baseline item and includes accepted control versions (352.233059ms)
+✔ selector2 subsequent controllers retain the preceding controller obligation (470.407393ms)
+✔ selector2 unaccepted controller stays withheld (207.50554ms)
+✔ selector2 old F01 AP cannot approve new selector2 code (331.17412ms)
+✔ selector2 omit prior accepted control item (347.327446ms)
+✔ selector2 duplicate prior accepted control item (356.890205ms)
+✔ selector2 change already accepted business registry (326.22722ms)
+✔ selector2 remove a baseline mandatory item (275.610724ms)
+✔ selector2 unknown new control path (443.693962ms)
+✔ selector2 change reviewed control bytes (335.216809ms)
+✔ selector2 new unaccepted business migration (292.598407ms)
+✔ selector2 change reviewed clinical behavior (283.970844ms)
+✔ selector2 latest control raw approval edit (293.629302ms)
+✔ selector2 frozen latest control tag drift (298.329999ms)
+✔ selector2 missing control freeze receipt (336.785669ms)
+✔ accepted complete behavior and exact source facts (1.09693ms)
+✔ signed synthetic release approval plus exact source AP is accepted (3.400977ms)
+✔ runtime readback alone stays DEPLOYED_UNVERIFIED (0.684149ms)
+✔ independent synthetic signed full evidence can close only the matching manifest (0.620827ms)
+✔ wrong public target (1.428064ms)
+✔ missing accepted print item (0.214531ms)
+✔ unbound marker (0.537249ms)
+✔ empty migration list (0.472912ms)
+✔ mutable image reference (0.499597ms)
+✔ missing dependency checksum (0.710066ms)
+✔ unknown secret-bearing config field (0.334446ms)
+✔ missing rule approval version (0.481154ms)
+✔ unscoped tenant (0.371319ms)
+✔ path traversal (0.32391ms)
+✔ same-name manifest edited one byte fails hash (0.26028ms)
+✔ old source-revision with new package (1.159439ms)
+✔ wrong image (0.204161ms)
+✔ dist writable-layer hot patch (0.169804ms)
+✔ static bundle hot patch (0.131645ms)
+✔ unexpected extra JS (0.31638ms)
+✔ missing applied migration (0.225635ms)
+✔ unauthorized configuration version (0.181708ms)
+✔ writable root (0.293971ms)
+✔ dist overlay mount (0.151066ms)
+✔ missing signed production evidence cannot close on runtime alone (0.176175ms)
+✔ health-only evidence is insufficient (0.678176ms)
+✔ deployer cannot independently validate its own receipt (0.503446ms)
+✔ wrong candidate AP is rejected before deployment (0.536394ms)
+✔ backup without actual restore evidence cannot publish (0.925256ms)
+✔ approval cannot authorize a different configuration (0.476012ms)
+✔ forged signature with matching hashes fails (0.368626ms)
+✔ expired approval fails (0.158488ms)
+✔ another role's key cannot sign deployment approval (0.08512ms)
+✔ tampered external evidence fails actual raw-byte verification (0.729011ms)
+✔ filesystem drift and extra paths are detected (19.177483ms)
+✔ real CLI rejects dirty source before Docker or output writes (97.975386ms)
+✔ real CLI rejects unknown release modes (83.585288ms)
+✔ missing archive bytes reject an apparently valid bundle (0.380264ms)
+✔ timeout-after-success restores the original application (0.322827ms)
+✔ initial audit failure makes no switch attempt (0.128825ms)
+✔ audit failure after switch still attempts and verifies rollback (0.13781ms)
+✔ failed rollback requires visible operator intervention (0.104833ms)
+✔ npm scoped-package paths and internal dependency symlinks are fingerprinted (1.364704ms)
+✔ accepted snapshot cannot silently omit an old behavior path (9.690962ms)
+✔ changing an accepted CSS or proposer requires a reviewed successor (35.117113ms)
+✔ registered open requirement and complete plan mappings pass (6.949925ms)
+✔ unregistered changed button/API is rejected; exact registered path passes (1.925118ms)
+✔ no release target or batch is rejected by the actual schema/checker (2.412707ms)
+✔ fake completion without evidence cannot pass (2.487992ms)
+✔ unapproved scope exclusion cannot pass (2.451894ms)
+✔ accepted but not released remains open and cannot be closed (4.627546ms)
+✔ tampering same named PASS bytes is rejected (5.307414ms)
+✔ invented self hash rejected even if raw reference was recomputed (3.803829ms)
+✔ self review and wrong candidate/scope/approval chain rejected (3.115399ms)
+✔ nested evidence byte corruption rejected (2.880921ms)
+✔ production claims fail closed pending W02 runtime verifier (2.631724ms)
+✔ unknown state, extra property and fake document downgrade rejected (1.451361ms)
+✔ dependency cycle and missing mapping rejected (1.796176ms)
+✔ scope drop and erased requirement compared to base cannot pass (1.104778ms)
+✔ accepted status cannot be silently reset after acceptance (2.787015ms)
+✔ a fabricated PASS receipt with only a source document is rejected (1.814801ms)
+✔ implementation artifact bytes cannot drift after local testing (3.28456ms)
+✔ path traversal and repo escape rejected without reading outside (1.623599ms)
+✔ no execution authority, unknown components or unclaimed WorkItem cannot cover code (1.243029ms)
+✔ new approved requirement can be appended without editing the frozen original plan (3.035008ms)
+✔ new requirement decision cannot change its approved release target (1.451737ms)
+✔ real git CLI refuses an unregistered new button commit (96.08033ms)
+✔ actual CLI with git base refuses all four contract-negative classes (308.402996ms)
+✔ CI and root verification invoke the same gate, with full checkout and explicit base (4.536272ms)
+✔ CLI fails closed for missing or invalid diff source (134.550629ms)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Root ownership is tested in a task-local fixture
+
+1000 !== 0
+
+    at file:///mnt/c/Users/%E9%99%88%E9%9B%A8/.codex/worktrees/aci0323-w11-verification/Clinic%20Management%20System/.agents/scripts/source-acceptance-custody.test.mjs:20:8
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1000,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.20.0
+✖ .agents/scripts/source-acceptance-custody.test.mjs (113.061242ms)
+✔ identical frozen evidence diagnostics coexist with error-free active sources (2.183801ms)
+✔ rejects new active error (0.661664ms)
+✔ rejects new evidence error (0.306541ms)
+✔ rejects changed historical diagnostic (0.247895ms)
+✔ rejects missing historical scan (0.173886ms)
+✔ rejects fatal parser error (0.216928ms)
+✔ rejects duplicate report (0.219886ms)
+✔ rejects baseline hash tampering (0.135372ms)
+✔ rejects modified archive bytes (0.295997ms)
+✔ rejects archive bytes not present in accepted source (0.416398ms)
+✔ rejects a resealed baseline attempting to exempt an active source (0.270684ms)
+ℹ tests 123
+ℹ suites 0
+ℹ pass 122
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11071.022227
+
+✖ failing tests:
+
+test at .agents/scripts/source-acceptance-custody.test.mjs:1:1
+✖ .agents/scripts/source-acceptance-custody.test.mjs (113.061242ms)
+  'test failed'

@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0348",
   "title": "W02/W24 W11隐私后继全量接受纳入盘点；Pro可选非门禁",
   "construction_phase": "INTEGRATION",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -66,5 +66,9 @@
     "uri": "repo://.agents/work-items/evidence/ACI-0348-owner-execution-request.md",
     "integrity_sha256": "24cb0c71a6b0d6329b9da97842995d77be0612baed2f622f91a7bdedf23345af"
   },
-  "integrity_sha256": "2ba25ced61db647e62a1d62f16ddc6d7faec15bab108b16a0ea6e403ebc2cb57"
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0348.json",
+    "integrity_sha256": "a82ebead7efa024ce2f6df8012f30acc399cfe0713fb41dfc4f7b5095b261d7e"
+  },
+  "integrity_sha256": "2838b8135ebff06dd2c0d24218f9ea2e6589025b5d8cbc5c83a14cfe4f00ec51"
 }

@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "work_item_id": "ACI-0348",
+  "review_base": "313c19b4a358838ad4567da3c26e7f874d397b49",
+  "business_control_input_count": 1040,
+  "business_control_changes": 0,
+  "old_committed_accepted_evidence_AP_VR_bytes_preserved": true,
+  "old_tags_preserved": 36,
+  "new_tag": "refs/tags/freeze/aci-0347-w11-retention-20261009",
+  "new_tag_source": "313c19b4a358838ad4567da3c26e7f874d397b49",
+  "old_registry_selector_bytes_preserved": true,
+  "plan_tasks": 30,
+  "release_batches": 8,
+  "owner_github_pro": "OPTIONAL_NOT_A_GATE",
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "9bf882997473115e273a0e03f9f3b2d46af45bcaa9d98f6901c9f1a78acdf2bc"
+}

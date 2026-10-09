@@ -1,0 +1,42 @@
+{
+  "result": "PASS",
+  "command": "python C:/Temp/aci0348-check-inventory.py --negative",
+  "exit_code": 0,
+  "accepted_records": 30,
+  "required_items": 37,
+  "business_paths": 876,
+  "control_paths": 163,
+  "original_reference_edges": 203,
+  "negative_cases": [
+    {
+      "case": "missing_business_path",
+      "rejection": "BUSINESS_INVENTORY"
+    },
+    {
+      "case": "altered_business_byte",
+      "rejection": "BUSINESS_INVENTORY"
+    },
+    {
+      "case": "missing_control_path",
+      "rejection": "CONTROL_INVENTORY"
+    },
+    {
+      "case": "missing_legacy_obligation",
+      "rejection": "REQUIRED_OMISSION"
+    },
+    {
+      "case": "omitted_accepted_record",
+      "rejection": "RECORD_OMISSION"
+    },
+    {
+      "case": "wrong_exact_candidate",
+      "rejection": "ACCEPTANCE_VERSION"
+    },
+    {
+      "case": "unreviewed_inventory_activation",
+      "rejection": "UNAUTHORIZED_ACTIVATION"
+    }
+  ],
+  "provenance": "Captured completed exec session 48998; all assertions in archived identical replay script executed.",
+  "integrity_sha256": "07059b72bd53e2861d8c69fff345ccf8d3ce1a30c0fde56408d92c8728143e97"
+}

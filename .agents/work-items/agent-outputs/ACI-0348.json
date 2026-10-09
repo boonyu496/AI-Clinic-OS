@@ -1,0 +1,142 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0348",
+  "correlation_id": "0348a001-2026-4316-a316-000000000002",
+  "causation_id": "0348a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0348-owner-execution-request.md",
+        "integrity_sha256": "24cb0c71a6b0d6329b9da97842995d77be0612baed2f622f91a7bdedf23345af",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner exact signoff and mapped successor inventory continuation; GitHub Pro optional and never a project gate."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "94a19d89585e43c92c00d94f7cae5b9e257acfa8ef3f70bd6b7c754268832f42"
+    }
+  },
+  "message_id": "0348a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0348-implementation-tests.json",
+      "integrity_sha256": "0c77e4665098cbf19048e8c1e92e649c4d88372bd6e1de135b69ce05260d0bc4",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Real Git acceptance/source/evidence replay plus seven refusals and existing Linux contracts; not independent acceptance."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0348-SCRIBE-SUCCESSOR-INCLUSION.md",
+      "integrity_sha256": "ef5a0dff1175390d7fbaa3e1c8e7cfd597a89c9d7da535ef24f155695a9bfd47",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Complete inclusion and current owner optional-Pro execution route, awaiting independent review."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0348-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0348-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "AP034701签收原313；完整30接受/37义务/876业务/163控制与203原件纳入盘点、2业务变化授权/7项拒绝通过；Pro可选不能阻断任何项目流程，原selector不改，新候选待独立复核。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0348-implementation-tests.json",
+      "integrity_sha256": "0c77e4665098cbf19048e8c1e92e649c4d88372bd6e1de135b69ce05260d0bc4",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Real Git acceptance/source/evidence replay plus seven refusals and existing Linux contracts; not independent acceptance."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0348-SCRIBE-SUCCESSOR-INCLUSION.md",
+      "integrity_sha256": "ef5a0dff1175390d7fbaa3e1c8e7cfd597a89c9d7da535ef24f155695a9bfd47",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Complete inclusion and current owner optional-Pro execution route, awaiting independent review."
+    }
+  ],
+  "contracts_produced": [
+    "AcceptedSuccessorInventory@ACI0348"
+  ],
+  "risk_and_fallback": "New inventory requires independent review and own owner acceptance before successor registry generation. GitHub Pro optional, not a gate; actual hosted enforcement unverified. Clinical/release authorization remains.",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "AP034701精确313/parent/tree/raw/独立VR/tag，771仅归档，实施PG与独立检查不混同",
+      "全部当前接受版本/AP/VR/tag/原WorkItem与原件引用可达，旧32及新义务不漏，876业务/163控制逐字节及授权来源绑定",
+      "漏接受/义务/源路径、改字节/错候选/越权激活必须拒绝；原registry-selector和共享源/index/旧原件/tag保全",
+      "Pro OPTIONAL_NOT_A_GATE覆盖后续开发/测试/交付/发布路线，不伪造保护已启用；schema/治理/格式/精确ledger/中文交接与不同AI复核入口完整"
+    ],
+    "blocked_by": [
+      "Independent exact inventory validation and own owner acceptance",
+      "Governed registry generation/review/activation before mandatory release inclusion",
+      "Applicable clinical data/permission/audit/runtime/production authorization evidence"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0348-implementation-tests.json",
+      "integrity_sha256": "0c77e4665098cbf19048e8c1e92e649c4d88372bd6e1de135b69ce05260d0bc4",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Real Git acceptance/source/evidence replay plus seven refusals and existing Linux contracts; not independent acceptance."
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0348-SCRIBE-SUCCESSOR-INCLUSION.md",
+      "integrity_sha256": "ef5a0dff1175390d7fbaa3e1c8e7cfd597a89c9d7da535ef24f155695a9bfd47",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Complete inclusion and current owner optional-Pro execution route, awaiting independent review."
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0348-owner-execution-request.md",
+      "integrity_sha256": "24cb0c71a6b0d6329b9da97842995d77be0612baed2f622f91a7bdedf23345af",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner exact signoff and mapped successor inventory continuation; GitHub Pro optional and never a project gate."
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "0eb0b971b682b9d38f185afb53c1770c3131bd109fe624b92107adf5f6fe1a80"
+}

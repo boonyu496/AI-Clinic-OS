@@ -1,5 +1,9 @@
 # AI Clinic OS Next Task Roadmap
 
+## 当前所有者裁决与执行入口（ACI-0348，2026-10-09）
+
+GitHub Pro OPTIONAL_NOT_A_GATE：开发、测试、交付、合并/发布流程不能以购买或启用为前置。历史403/AP034601的套餐阻断仅保留为历史诊断；当前依据[ACI-0348-SCRIBE-SUCCESSOR-INCLUSION.md](ACI-0348-SCRIBE-SUCCESSOR-INCLUSION.md)执行既有CI/独立复核/精确冻结/全量纳入/具体操作授权及回执。AP034701接受313录音隐私修复，0348完整inventory30接受/37义务/876业务/163控制待独立复核；接受后生成并独立接受新registry/受控激活，再继续具备前置的软件工作。临床安全/资料许可及生产授权仍分别满足。下方为历史路线记录，不把已被本裁决替代的“先开通Pro”恢复为当前要求。
+
 状态：BASELINE / CURRENT GOVERNANCE CANDIDATE
 核对时间：2026-09-12
 权威交付基线：delivery/dlv00-clean-baseline@93f1db322a44efe14718eaccccf3266430e91ddb

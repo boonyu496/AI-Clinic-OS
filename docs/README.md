@@ -203,3 +203,7 @@ AP034501签收9b执行回执；[main保护与合并前置](./governance/ACI-0346
 ## ACI-0347 建设阶段继续开发与W11录音到期删除
 
 [开发路由与真实PG返修](./governance/ACI-0347-DEVELOPMENT-CONTINUATION-AND-SCRIBE-RETENTION.md)（DRAFT / TESTED / 待独立复核）：owner明确不买Pro、托管付费保护后期需要再上；不阻断当前软件开发。实际新增录音到期删除PG17与原绑定PG10通过，SQL参数类型故障最小返修；实体手机/ASR/正式运行尚未验证，完整W11 PARTIAL、GO_LIVE_WITHHELD。
+
+## ACI-0347签收与ACI-0348隐私后继纳入
+
+AP034701接受313；[完整接受纳入盘点及Pro可选路线](./governance/ACI-0348-SCRIBE-SUCCESSOR-INCLUSION.md)（DRAFT / LOCAL_INVENTORY_TESTED / 待独立复核）保存30真实接受/37必交/876业务/163控制与203原件引用。GitHub Pro OPTIONAL_NOT_A_GATE，不能阻断开发、测试、交付或发布流程；托管保护不虚称已安装，临床安全与具体发布授权保持。旧selector/registry不改，新盘点接受后按既有合同生成后继。
