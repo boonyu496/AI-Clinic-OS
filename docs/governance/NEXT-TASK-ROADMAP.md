@@ -463,3 +463,7 @@ AP-034101/freeze接受ef1dfe5b盘点。0342依既有schema/门禁建立24版本/
 ## ACI-0342签收与ACI-0343集成交付链
 
 AP-034201签收完整registry；0343受控接入真实自身AP并完成全本地verify/源码证据离线恢复/全30需求8批次核对，新整包独立复核后所有者；正式remoteCI/保护/临床许可/配置/签名/DB恢复/runtime另门禁。
+
+## ACI-0343签收与ACI-0344真实主线基线
+
+AP-034301接受c620；344核最新remote/CI/保护与actual main基线PR覆盖，处理有原接受证据的范围映射，形成具体受控PR准备；新候选独立复核/所有者及remote写入权限不混同，W04/W12 PARTIAL/GO_LIVE_WITHHELD。

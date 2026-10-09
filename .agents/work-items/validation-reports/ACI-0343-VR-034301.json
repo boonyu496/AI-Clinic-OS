@@ -1,0 +1,103 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-034301",
+  "work_item_id": "ACI-0343",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INTEGRATION",
+  "commit_or_tree_ref": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+  "commands": [
+    "git worktree add --detach C:/Temp/clinic-aci0343-review-c6204ff8 c6204ff88028dda29aaebffa38bfb30507bda3fa",
+    "node .agents/scripts/check-release-gate.mjs",
+    "node .agents/scripts/release-gate.test.mjs",
+    "node .agents/scripts/request-fulfillment.test.mjs",
+    "node .agents/scripts/source-lint.test.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base e59dceb54f027e17bba0aaa0a28dd67bc0d2372b"
+  ],
+  "results": [
+    {
+      "command": "fresh detached checkout & exact candidate verification (c6204ff8, parent 667a27ee, base e59dceb5, tree 34890a7a)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0343-VR-034301.md",
+        "integrity_sha256": "bc6120bedba512c6568fa5aa43746bd106778d835d7c28b35bce749d1a0c1104"
+      }
+    },
+    {
+      "command": "all 50 changed files strictly within allowed_paths (zero unauthorized production implementation or control script changes)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0343-VR-034301.md",
+        "integrity_sha256": "bc6120bedba512c6568fa5aa43746bd106778d835d7c28b35bce749d1a0c1104"
+      }
+    },
+    {
+      "command": "release-gate verification (exit 0 RELEASE_GATE=PASS accepted_items=32 evidence=LOCAL_SOURCE_ONLY no_deploy=true)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0343-VR-034301.md",
+        "integrity_sha256": "bc6120bedba512c6568fa5aa43746bd106778d835d7c28b35bce749d1a0c1104"
+      }
+    },
+    {
+      "command": "offline bundle restoration & materials verification (source.bundle, 26 freeze refs verified without alternates)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0343-VR-034301.md",
+        "integrity_sha256": "bc6120bedba512c6568fa5aa43746bd106778d835d7c28b35bce749d1a0c1104"
+      }
+    },
+    {
+      "command": "contract regression suites (release-gate 45, request-fulfillment 25, source-lint 11 tests all PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0343-VR-034301.md",
+        "integrity_sha256": "bc6120bedba512c6568fa5aa43746bd106778d835d7c28b35bce749d1a0c1104"
+      }
+    },
+    {
+      "command": "governance checks (check-governance, check-work-items, check-handoffs 212, check-sensitive-logs, check-request-fulfillment 50 paths PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0343-VR-034301.md",
+        "integrity_sha256": "bc6120bedba512c6568fa5aa43746bd106778d835d7c28b35bce749d1a0c1104"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate SHA c6204ff88028dda29aaebffa38bfb30507bda3fa verified in clean isolated worktree",
+    "Review base e59dceb5 and direct parent 667a27ee relationships verified",
+    "50 files 100% matched with allowed_paths; zero business or control script diff",
+    "ACI-0342 AP-034201 and accepted freeze records verified",
+    "Scope activation verified in accepted-scope-active.json (RELEASE_GATE=PASS accepted_items=32)",
+    "Offline git bundle verified: source.bundle restored without alternates",
+    "All contract tests pass; all 8 JSON self-hashes valid"
+  ],
+  "unverified_items": [
+    "本证据严格为受控 Scope 激活与离线源码整包验证（SCOPE_ACTIVATED_SOURCE_BUNDLE_VERIFIED），非生产发布批准",
+    "非生产数据库备份证明（production_db_backup === false）",
+    "真实西药说明书原件与官方许可包尚未取得（licensePack 仍为 null）",
+    "官方 2022 现行诊断目录全量原件未取得",
+    "完整 W12 与 W04 保持 PARTIAL，依赖门禁 W06/W13/W16 绝不越过，GO_LIVE_WITHHELD 保持",
+    "严格不代项目所有者进行最终验收，等待 project_owner@ai-clinic-os 人工门禁审查"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0343-VR-034301.md",
+      "integrity_sha256": "bc6120bedba512c6568fa5aa43746bd106778d835d7c28b35bce749d1a0c1104"
+    }
+  ],
+  "integrity_sha256": "57b58af065418666b78abf2e36dc416a05132a526ab330d7246ce1f8148c5ec7"
+}

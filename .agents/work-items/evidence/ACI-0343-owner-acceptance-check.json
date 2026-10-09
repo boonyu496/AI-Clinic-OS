@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+  "review_base": "e59dceb54f027e17bba0aaa0a28dd67bc0d2372b",
+  "tree": "34890a7ad35c03c62ba244ea11156834a5477d62",
+  "paths": 50,
+  "acceptance": "AP-034301",
+  "tag": "freeze/aci-0343-integrated-source-20261009",
+  "vr_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0343-VR-034301.json",
+    "integrity_sha256": "16415e277ff0ec6354eeffbf1791be644f9355f0fff0a9d1d055e1a4526dfc19"
+  },
+  "independent_contract_tests": 81,
+  "implementation_contract_tests": 161,
+  "deployment_authorized": false,
+  "integrity_sha256": "8f728fd2ad1bbec6ae6d0c7aa58de8f33c188ce6a5278ace950f1234fb9cb629"
+}

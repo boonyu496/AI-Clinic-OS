@@ -1,4 +1,4 @@
-﻿# 工程文档索引
+# 工程文档索引
 
 状态约定：`BASELINE` 表示已冻结为首批开发边界；`DRAFT` 表示需要在对应阶段补充真实平台验证；`PLANNED` 表示尚未进入实现；`ASSESSMENT` 表示基于当前证据形成的治理快照，不产生实现或上线证明。
 
@@ -187,3 +187,7 @@ AP-034101接受ef1dfe5b原inventory；[完整接受registry](./governance/ACI-03
 ## ACI-0342签收与ACI-0343整包准备
 
 AP-034201接受e59dceb5完整registry；[范围激活与干净源码整包](./governance/ACI-0343-INTEGRATED-SOURCE-PREPARATION.md)（DRAFT/实施中）集中完成受控激活、本地verify与离线恢复、全需求就绪核对；非生产发布。
+
+## ACI-0343签收与ACI-0344实际主线CI前置
+
+AP-034301接受c620整包；[实际主线与PR-CI集成前置](./governance/ACI-0344-REMOTE-CI-INTEGRATION-PREFLIGHT.md)（DRAFT/实施中），只读remote并在隔离后继预检，保留全部已接受版本；具体remote操作另授权。

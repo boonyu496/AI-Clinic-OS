@@ -245,7 +245,8 @@
         "ACI-0340",
         "ACI-0341",
         "ACI-0342",
-        "ACI-0343"
+        "ACI-0343",
+        "ACI-0344"
       ],
       "allowed_change_paths": [
         ".agents/scripts/release-gate.mjs",
@@ -1051,7 +1052,22 @@
         ".agents/work-items/evidence/ACI-0343-tests/native-fsck.txt",
         ".agents/work-items/evidence/ACI-0343-tests/native-restore-result.json",
         ".agents/work-items/evidence/ACI-0343-tests/native-restore.py",
-        ".agents/work-items/evidence/ACI-0343-tests/prior-local-dist-preservation.json"
+        ".agents/work-items/evidence/ACI-0343-tests/prior-local-dist-preservation.json",
+        ".agents/work-items/ACI-0344.json",
+        ".agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        ".agents/work-items/evidence/ACI-0343-accepted-freeze.json",
+        ".agents/work-items/evidence/ACI-0343-candidate.json",
+        ".agents/work-items/evidence/ACI-0343-owner-acceptance-and-next-request.md",
+        ".agents/work-items/evidence/ACI-0343-owner-acceptance-check.json",
+        ".agents/work-items/evidence/ACI-0343-pre-acceptance-work-item.json",
+        ".agents/work-items/evidence/ACI-0344-owner-execution-request.md",
+        ".agents/work-items/evidence/ACI-0344-selector-before.json",
+        ".agents/work-items/handoffs/ACI-0344.md",
+        ".agents/work-items/task-requests/ACI-0344.json",
+        ".agents/work-items/validation-reports/ACI-0343-VR-034301.json",
+        ".agents/work-items/validation-reports/ACI-0343-VR-034301.md",
+        "docs/governance/0344-TASK-ROADMAP.md",
+        "docs/governance/ACI-0344-REMOTE-CI-INTEGRATION-PREFLIGHT.md"
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",
@@ -1078,7 +1094,7 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "AP-034201 accepts registry; activation and clean source localverify/offline preparation completed in new343 candidate awaiting independent review/own owner AP. Actual remoteCI/protection/clinical/configuration/signature/production DB/runtime gates remain.",
+      "blocked_reason": "Complete registry owner accepted AP-034301; governed activation/source preparation in progress. New metadata requires independent review/own acceptance; actual remote/clinical/runtime gates open.",
       "next_action": "整包非实施者复核343/PASS交所有者；自身source接受后具体remote集成/真实CI与保护任务、资料/临床与实际生产准备，不重复scope激活或源码恢复。",
       "historical_claims": []
     },
@@ -2721,7 +2737,8 @@
         "ACI-0340",
         "ACI-0341",
         "ACI-0342",
-        "ACI-0343"
+        "ACI-0343",
+        "ACI-0344"
       ],
       "allowed_change_paths": [
         ".agents/work-items/ACI-0328.json",
@@ -3605,7 +3622,22 @@
         ".agents/work-items/evidence/ACI-0343-tests/native-fsck.txt",
         ".agents/work-items/evidence/ACI-0343-tests/native-restore-result.json",
         ".agents/work-items/evidence/ACI-0343-tests/native-restore.py",
-        ".agents/work-items/evidence/ACI-0343-tests/prior-local-dist-preservation.json"
+        ".agents/work-items/evidence/ACI-0343-tests/prior-local-dist-preservation.json",
+        ".agents/work-items/ACI-0344.json",
+        ".agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        ".agents/work-items/evidence/ACI-0343-accepted-freeze.json",
+        ".agents/work-items/evidence/ACI-0343-candidate.json",
+        ".agents/work-items/evidence/ACI-0343-owner-acceptance-and-next-request.md",
+        ".agents/work-items/evidence/ACI-0343-owner-acceptance-check.json",
+        ".agents/work-items/evidence/ACI-0343-pre-acceptance-work-item.json",
+        ".agents/work-items/evidence/ACI-0344-owner-execution-request.md",
+        ".agents/work-items/evidence/ACI-0344-selector-before.json",
+        ".agents/work-items/handoffs/ACI-0344.md",
+        ".agents/work-items/task-requests/ACI-0344.json",
+        ".agents/work-items/validation-reports/ACI-0343-VR-034301.json",
+        ".agents/work-items/validation-reports/ACI-0343-VR-034301.md",
+        "docs/governance/0344-TASK-ROADMAP.md",
+        "docs/governance/ACI-0344-REMOTE-CI-INTEGRATION-PREFLIGHT.md"
       ],
       "release_batch_id": "B7",
       "target_environment": "https://clinic.boonai.cn/",
@@ -3636,7 +3668,7 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "AP-034201 accepts registry; activation and clean source localverify/offline preparation completed in new343 candidate awaiting independent review/own owner AP. Actual remoteCI/protection/clinical/configuration/signature/production DB/runtime gates remain.",
+      "blocked_reason": "Complete registry owner accepted AP-034301; governed activation/source preparation in progress. New metadata requires independent review/own acceptance; actual remote/clinical/runtime gates open.",
       "next_action": "整包非实施者复核343/PASS交所有者；自身source接受后具体remote集成/真实CI与保护任务、资料/临床与实际生产准备，不重复scope激活或源码恢复。",
       "historical_claims": []
     }

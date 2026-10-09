@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0343",
   "title": "W02/W24完整scope受控激活与干净集成源码整包准备",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -40,7 +40,8 @@
     "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
     ".gitattributes",
     "AI-HANDOFF.md",
-    "AI-ONDUTY.md"
+    "AI-ONDUTY.md",
+    ".agents/work-items/approvals/ACI-0343-owner-final-acceptance.json"
   ],
   "forbidden_actions": [
     "业务/控制/schema/API/迁移/依赖及旧registry/custody/AP/VR/tag不改；不以本地来源PASS或软件自测当正式source批准/生产就绪",
@@ -56,19 +57,23 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "codex@host",
-  "validation_principal": "verification-release@independent",
+  "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0343.json",
     "integrity_sha256": "37117b02571f25fa2159155ebcf76aa96194eeee31f86f16141dcaf40f888d99"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0343-owner-execution-request.md",
-    "integrity_sha256": "b0ad74b1d0e8a7d4722d52c2a771d20171ca9c92f7a6cb01d9e32d8bdeaace32"
+    "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+    "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0343.json",
     "integrity_sha256": "be33589157696d73d1c5fd7ea97daa52c827c3fa1c4dc885177a453b22a4fe1a"
   },
-  "integrity_sha256": "a5a0372b32afb2d4d082382deb8896b5a4e561bfe0772337e9732a6b7beec997"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0343-VR-034301.json",
+    "integrity_sha256": "16415e277ff0ec6354eeffbf1791be644f9355f0fff0a9d1d055e1a4526dfc19"
+  },
+  "integrity_sha256": "602ab7b59e3e855ed0da1d69901e067bb33feeca8635f5c0bb8a219064107101"
 }
