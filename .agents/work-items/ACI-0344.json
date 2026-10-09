@@ -37,7 +37,7 @@
     ".agents/work-items/validation-reports/ACI-0343-VR-034301.*",
     "docs/governance/ACI-0344-REMOTE-CI-INTEGRATION-PREFLIGHT.md",
     "docs/README.md",
-    "docs/governance/0344-TASK-ROADMAP.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
     "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
     ".gitattributes",
     "AI-HANDOFF.md",
@@ -132,7 +132,7 @@
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0344.json",
-    "integrity_sha256": "1d2580c119d7bf11285b9a8e1c6d42e582738d80297710c4fecc3787f8aec439"
+    "integrity_sha256": "d1e4270fc024e95574f23c7e19ef67fb6ef928ded0483b60b103591b9d023b09"
   },
   "human_gate_record": {
     "uri": "repo://.agents/work-items/evidence/ACI-0344-owner-execution-request.md",
@@ -142,5 +142,5 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0344.json",
     "integrity_sha256": "ddb4e86723e85ae6fadcc542892af699a19ce21d5466ae758434875164338d8e"
   },
-  "integrity_sha256": "9472af7dea32fcfa4258194b1f7d589137ec6a2e93cc7c8f1de5e626f27e69be"
+  "integrity_sha256": "e07ad3b06ec02661067a1aff282cd714c69b07ba1458e68f63b726a148c34ef1"
 }

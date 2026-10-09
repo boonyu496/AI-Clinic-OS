@@ -95,7 +95,7 @@
     ".agents/work-items/validation-reports/ACI-0343-VR-034301.*",
     "docs/governance/ACI-0344-REMOTE-CI-INTEGRATION-PREFLIGHT.md",
     "docs/README.md",
-    "docs/governance/0344-TASK-ROADMAP.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
     "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
     ".gitattributes",
     "AI-HANDOFF.md",
@@ -209,5 +209,5 @@
     "69历史差异按真实AP034301/精确c620/tree逐路径归属，仅metadata纳入：64保持原blob/5保持原缺席，保全所有原代码与接受义务；actual main基线检查PASS，删覆盖或业务/控制漂移拒绝。"
   ],
   "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
-  "integrity_sha256": "b5bc10de34b658c8e8a5bef7b3a58c5a577c85595f1871cd69940166d0ad1aa5"
+  "integrity_sha256": "c7b953bd330fc8b53c750826970801adb1c1dcd3543a131af480ef781e82b3c8"
 }

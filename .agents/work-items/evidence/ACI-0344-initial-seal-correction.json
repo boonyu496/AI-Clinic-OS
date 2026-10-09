@@ -1,0 +1,9 @@
+{
+  "checkpoint_sha": "d65b82521faef3243b19728f3c8476f06c003c3a",
+  "result": "FINAL_EXACT_PATH_CHECK_REJECTED",
+  "path": "docs/governance/NEXT-TASK-ROADMAP.md",
+  "cause": "Task template renamed NEXT literal within an existing shared roadmap path. Final exact candidate pin correctly rejected the mismatch.",
+  "repair": "Correct only the WorkItem/TaskRequest literal path to existing standard roadmap; source/gate/schema/tests unchanged.",
+  "accepted_candidate": false,
+  "integrity_sha256": "730ca8d42944de6d46fb557be9f0a36cc8b98747bb0a17034597b16e1651d101"
+}
