@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0353",
   "title": "W02/W24 完整注册表、就绪核对与离线证据恢复准备",
   "construction_phase": "INTEGRATION",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -66,5 +66,9 @@
     "uri": "repo://.agents/work-items/evidence/ACI-0353-owner-execution-request.md",
     "integrity_sha256": "aa951c012c9637fddb94510f630defd28d43e2e32d67da00f68e6c487111d9a3"
   },
-  "integrity_sha256": "cfa5bfea2a9e5bdbcef70a6748c9cdb09e2936af4e7e1c390004f0d6d13bf004"
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0353.json",
+    "integrity_sha256": "3745802679ee75172da42831f7427f4c729b344d2d0ce44f638b24ca6b255b45"
+  },
+  "integrity_sha256": "2771e8021c1b3a76c4e2c176302e0d61f61a187413d3834b142739c8500fe3d4"
 }

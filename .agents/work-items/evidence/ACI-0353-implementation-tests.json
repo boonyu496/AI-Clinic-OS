@@ -1,0 +1,106 @@
+{
+  "work_item_id": "ACI-0353",
+  "result": "PASS",
+  "status": "COMPLETE_SCOPE_AND_OFFLINE_SOURCE_RESTORE_TESTED_AWAITING_INDEPENDENT_VALIDATION",
+  "requirement_id": "REQ-W02",
+  "implementation_principal": "codex@host",
+  "accepted_inventory_sha": "c4488b8f948f86b5f48bb6fbf591d65c705d612a",
+  "source_acceptance": "AP-035201",
+  "commands": [
+    "node .agents/scripts/accepted-scope-successor-check.mjs: PASS876/43",
+    "node .agents/scripts/check-release-gate.mjs: expected RELEASE_SCOPE_AWAITING_ACCEPTANCE",
+    "Linux/root task-owned restored clone node registry-probe.mjs: 12 actual AP/VR/Git refusals",
+    "Linux/root node --test .agents/scripts/{accepted-scope-successor,control-scope-successor,release-gate,source-acceptance-custody,request-fulfillment,source-lint}.test.mjs: 161PASS/0FAIL/0SKIP",
+    "git bundle create local exact checkpoint + 35 frozen tags; isolated clone/no-alternates/fsck/234edges214originals35WorkItems actual byte replay; corrupted transport hash rejected"
+  ],
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0353-accepted-scope-v2.json",
+      "integrity_sha256": "7c7f3ceafdd9c465856401b3d27f6c65583bb910e4df3598f99b65d81ebbf00f"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0353-custody-index.json",
+      "integrity_sha256": "4e81d8f59be96932709f7893105c7addc522595e8a4be3fdd77d8ad262d705a0"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0353-authority-archive-index.json",
+      "integrity_sha256": "9e47213106f43a5743966b2dde6664ab32ab87b247139464e1a64d470eb1916b"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0353-readiness/result.json",
+      "integrity_sha256": "3b495c40e13f104cf5050f07da4201272bbd5ed13b7ed17cf5d99fc242559d37"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0353-readiness/next-software-sequence.json",
+      "integrity_sha256": "347460b8ca471ee333f0fc4286584fe309268b501d81b2833107d4a0497bccec"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0353-tests/registry-probe.mjs",
+      "integrity_sha256": "8ab2d6177ccf216bb07b7e23e62a1cd80ebfb1967de9d745c193c1ac09808d21"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0353-tests/registry-probe-result.json",
+      "integrity_sha256": "d17bf122015f18f5841cdb8245052570f65dc990e94651d37c40dd8ccc2367e0"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0353-tests/linux-contract-tests.txt",
+      "integrity_sha256": "4757bf0bf4fbf98d0889e6ef036e85a7e23fe692be70eb71fdb5fe989e9c3017"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0353-tests/offline-restore-result.json",
+      "integrity_sha256": "2b13f1dfed078b85a91eabcecf814a2ab114fdb752fd55090a7a8cabe1b96943"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0353-tests/restored-originals-result.json",
+      "integrity_sha256": "cbb88dd47800851e63be73c38495628d152fabc7fedc4441674596e032096403"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0353-tests/restore-originals.py",
+      "integrity_sha256": "1e64eba1cf1a09879acd8a62cbe4bf734d2fd62d8fb21614d922eafb694e11ea"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0353-tests/restored-source-preflight.txt",
+      "integrity_sha256": "f4112ef9b4930837aabf8116ace6f694cc8a3ebc5ab3360d89d2af2b07a81a7d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0353-tests/restored-release-closed.txt",
+      "integrity_sha256": "7429454a9041541442e8f8064556068338f0c1345e06ded67d3debf3680b0b2d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0353-tests/offline-fsck.txt",
+      "integrity_sha256": "2f6d7d008bd0cc790c994a2dd76c36e707d89c805aa26dabc0fcb85d913225c7"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0353-tests/verify-bundle.py",
+      "integrity_sha256": "9dacba8f6e9dd2ce456ed5b170ad1ccf80038e4d901fdfea65378252cee002e9"
+    }
+  ],
+  "accepted_records": 35,
+  "required_items": 43,
+  "business_paths": 876,
+  "unchanged_controls": 163,
+  "immutable_gate_original_refs": 214,
+  "inventory_authority_edges": 234,
+  "reviewed_work_item_raw_copies": 35,
+  "plan_tasks": 30,
+  "release_batches": 8,
+  "registry_activation": null,
+  "source_preflight": "PASS_SOURCE_ONLY",
+  "source_gate": "RELEASE_SCOPE_AWAITING_ACCEPTANCE",
+  "evidence_grade": "LOCAL_ACTUAL_GIT_AP_SOURCE_RESTORE_AND_EXPLICIT_SYNTHETIC_CONTRACTS_NOT_RUNTIME_PRODUCTION",
+  "github_pro": "OPTIONAL_NOT_A_GATE",
+  "independent_review": "PENDING",
+  "not_run": [
+    "New independent exact registry validation and own owner acceptance",
+    "Application test/typecheck/build: runtime/control/schema/dependencies unchanged; predecessor actual2328PASS94skip evidence retained",
+    "Physical recording/real ASR/FHIR/ERP/auth/runtime/clinical production E2E",
+    "Actual production DB/image artifact recovery and signed release manifest",
+    "Remote CI trigger/push/merge/deploy/production access"
+  ],
+  "remote_mutated": false,
+  "no_business_control_changes": true,
+  "build": false,
+  "deploy": false,
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "96cc5f2d64c05c9b51733f0c810182dad895c1ff0f90a0164081914991889990"
+}

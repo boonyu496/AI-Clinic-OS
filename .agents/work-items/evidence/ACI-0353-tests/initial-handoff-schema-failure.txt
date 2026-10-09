@@ -1,0 +1,10 @@
+[ELIFECYCLE] Command failed with exit code 1.
+$ node .agents/scripts/check-handoffs.mjs
+HANDOFF_CONTINUITY=FAIL
+- ACI-0353 交接文件缺少章节 ## 当前状态
+- ACI-0353 交接文件缺少章节 ## 已完成事实与证据
+- ACI-0353 交接文件缺少章节 ## 尚未完成与阻塞
+- ACI-0353 交接文件缺少章节 ## 验证状态
+- ACI-0353 交接文件缺少章节 ## 下一位 Agent 的安全下一步
+- ACI-0353 交接文件缺少章节 ## 更新日志
+- ACI-0353 交接文件缺少最后更新时间

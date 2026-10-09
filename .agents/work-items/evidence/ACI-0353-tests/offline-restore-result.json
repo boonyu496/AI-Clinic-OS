@@ -1,0 +1,58 @@
+{
+  "result": "PASS",
+  "source_checkpoint": "c6cca468f3214709275fbfb4ecb4d97bfecc4258",
+  "bundle_path": "C:\\Temp\\aci0353-complete-scope-source.bundle",
+  "bundle_sha256": "2ca349ac15b16faf9e21c111b5b46b5884c20d0d44c6777f3b1990e84e4f8bfe",
+  "bundle_bytes": 32373851,
+  "frozen_tag_refs": 35,
+  "originals": {
+    "result": "PASS",
+    "authority_edges": 234,
+    "custody_originals": 214,
+    "reviewed_work_items": 35,
+    "alternates": false
+  },
+  "fsck": "PASS",
+  "clone_alternates": false,
+  "source_preflight": "PASS_43_REQUIRED_876_BUSINESS",
+  "release_gate": "RELEASE_SCOPE_AWAITING_ACCEPTANCE",
+  "transport_mutation_rejected": "BUNDLE_SHA256_MISMATCH",
+  "negative_commits_entered_candidate": false,
+  "production_database_restore": false,
+  "deploy": false,
+  "actual_transport_checks": [
+    {
+      "command": [
+        "python",
+        "verify-bundle.py",
+        "--bundle",
+        "C:\\Temp\\aci0353-complete-scope-source.bundle",
+        "--sha256",
+        "2ca349ac15b16faf9e21c111b5b46b5884c20d0d44c6777f3b1990e84e4f8bfe"
+      ],
+      "exit_code": 0,
+      "result": {
+        "result": "PASS",
+        "bundle_sha256": "2ca349ac15b16faf9e21c111b5b46b5884c20d0d44c6777f3b1990e84e4f8bfe",
+        "bytes": 32373851,
+        "refs": 36
+      }
+    },
+    {
+      "command": [
+        "python",
+        "verify-bundle.py",
+        "--bundle",
+        "C:/Temp/aci0353-explicit-corrupt-bundle.fixture",
+        "--sha256",
+        "2ca349ac15b16faf9e21c111b5b46b5884c20d0d44c6777f3b1990e84e4f8bfe"
+      ],
+      "exit_code": 1,
+      "result": {
+        "result": "FAIL",
+        "code": "BUNDLE_SHA256_MISMATCH"
+      }
+    }
+  ],
+  "integrity_sha256": "af623eee79783dd657ef244cbbd9890cdb0deaf7afbe7f0ca1afdfbd34e4fad8"
+}

@@ -8,8 +8,9 @@
       "batch": "B1",
       "registered_status": "TESTED",
       "unsatisfied_registered_dependencies": [],
-      "next_action": "W04等待有权资料方原件/审核；等待期间按原ACI-0323路线执行ACI-0322/W12来源只读核查，不越W06。",
-      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS",
+      "historical_next_action": "W04等待有权资料方原件/审核；等待期间按原ACI-0323路线执行ACI-0322/W12来源只读核查，不越W06。",
+      "current_next_action": "取得有权正式现行诊断全量原件/适用许可与临床采纳，随后受控FHIR确认回读；现有预览不代替现行目录。"
     },
     {
       "task": "W06",
@@ -20,8 +21,9 @@
       "unsatisfied_registered_dependencies": [
         "W04"
       ],
-      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
-      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS",
+      "historical_next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "current_next_action": "先满足列明依赖，再登记单独软件WorkItem；合并同一功能的实现与相称验证，不跳临床/发布门禁。"
     },
     {
       "task": "W08",
@@ -33,8 +35,9 @@
         "W04",
         "W06"
       ],
-      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
-      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS",
+      "historical_next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "current_next_action": "先满足列明依赖，再登记单独软件WorkItem；合并同一功能的实现与相称验证，不跳临床/发布门禁。"
     },
     {
       "task": "W09",
@@ -45,8 +48,9 @@
       "unsatisfied_registered_dependencies": [
         "W06"
       ],
-      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
-      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS",
+      "historical_next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "current_next_action": "先满足列明依赖，再登记单独软件WorkItem；合并同一功能的实现与相称验证，不跳临床/发布门禁。"
     },
     {
       "task": "W10",
@@ -58,8 +62,9 @@
         "W06",
         "W09"
       ],
-      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
-      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS",
+      "historical_next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "current_next_action": "先满足列明依赖，再登记单独软件WorkItem；合并同一功能的实现与相称验证，不跳临床/发布门禁。"
     },
     {
       "task": "W11",
@@ -68,8 +73,9 @@
       "batch": "B1",
       "registered_status": "TESTED",
       "unsatisfied_registered_dependencies": [],
-      "next_action": "不同AI复核ACI0352 exact全接受清单并交owner；接受后用本盘点自己的AP生成/独立接受后继完整registry再受控激活，避免已接受dev后继及旧功能遗漏。Pro可选不阻断；按真实前置继续V1任务，临床/发布权限保持。",
-      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS",
+      "historical_next_action": "不同AI复核ACI0352 exact全接受清单并交owner；接受后用本盘点自己的AP生成/独立接受后继完整registry再受控激活，避免已接受dev后继及旧功能遗漏。Pro可选不阻断；按真实前置继续V1任务，临床/发布权限保持。",
+      "current_next_action": "完成新registry自身复核签收后可受控激活；完整录音还需授权真实设备/ASR/auth/runtime验证，不继续重复接受盘点。"
     },
     {
       "task": "W12",
@@ -78,8 +84,9 @@
       "batch": "B3",
       "registered_status": "PARTIAL",
       "unsatisfied_registered_dependencies": [],
-      "next_action": "Execute ACI-0328 W24 local accepted-inclusion preflight; W12 real sources external wait; do not enter W13/W16.",
-      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS",
+      "historical_next_action": "Execute ACI-0328 W24 local accepted-inclusion preflight; W12 real sources external wait; do not enter W13/W16.",
+      "current_next_action": "取得真实说明书来源/许可包及知识所有者临床审核；当前null许可证不冒充批准。"
     },
     {
       "task": "W13",
@@ -92,8 +99,9 @@
         "W06",
         "W12"
       ],
-      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
-      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS",
+      "historical_next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "current_next_action": "先满足列明依赖，再登记单独软件WorkItem；合并同一功能的实现与相称验证，不跳临床/发布门禁。"
     },
     {
       "task": "W14",
@@ -105,8 +113,9 @@
         "W12",
         "W13"
       ],
-      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
-      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS",
+      "historical_next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "current_next_action": "先满足列明依赖，再登记单独软件WorkItem；合并同一功能的实现与相称验证，不跳临床/发布门禁。"
     },
     {
       "task": "W15",
@@ -117,8 +126,9 @@
       "unsatisfied_registered_dependencies": [
         "W14"
       ],
-      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
-      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS",
+      "historical_next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "current_next_action": "先满足列明依赖，再登记单独软件WorkItem；合并同一功能的实现与相称验证，不跳临床/发布门禁。"
     },
     {
       "task": "W16",
@@ -130,8 +140,9 @@
         "W12",
         "W13"
       ],
-      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
-      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS",
+      "historical_next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "current_next_action": "先满足列明依赖，再登记单独软件WorkItem；合并同一功能的实现与相称验证，不跳临床/发布门禁。"
     },
     {
       "task": "W17",
@@ -142,8 +153,9 @@
       "unsatisfied_registered_dependencies": [
         "W12"
       ],
-      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
-      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS",
+      "historical_next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "current_next_action": "先满足列明依赖，再登记单独软件WorkItem；合并同一功能的实现与相称验证，不跳临床/发布门禁。"
     },
     {
       "task": "W18",
@@ -156,8 +168,9 @@
         "W16",
         "W17"
       ],
-      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
-      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS",
+      "historical_next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "current_next_action": "先满足列明依赖，再登记单独软件WorkItem；合并同一功能的实现与相称验证，不跳临床/发布门禁。"
     },
     {
       "task": "W19A",
@@ -169,8 +182,9 @@
         "W12",
         "W16"
       ],
-      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
-      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS",
+      "historical_next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "current_next_action": "先满足列明依赖，再登记单独软件WorkItem；合并同一功能的实现与相称验证，不跳临床/发布门禁。"
     },
     {
       "task": "W19B",
@@ -182,8 +196,9 @@
         "W19A",
         "W15"
       ],
-      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
-      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS",
+      "historical_next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "current_next_action": "先满足列明依赖，再登记单独软件WorkItem；合并同一功能的实现与相称验证，不跳临床/发布门禁。"
     },
     {
       "task": "W20",
@@ -195,8 +210,9 @@
         "W12",
         "W16"
       ],
-      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
-      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS",
+      "historical_next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "current_next_action": "先满足列明依赖，再登记单独软件WorkItem；合并同一功能的实现与相称验证，不跳临床/发布门禁。"
     },
     {
       "task": "W21A",
@@ -207,8 +223,9 @@
       "unsatisfied_registered_dependencies": [
         "W10"
       ],
-      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
-      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS",
+      "historical_next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "current_next_action": "先满足列明依赖，再登记单独软件WorkItem；合并同一功能的实现与相称验证，不跳临床/发布门禁。"
     },
     {
       "task": "W21B",
@@ -219,8 +236,9 @@
       "unsatisfied_registered_dependencies": [
         "W10"
       ],
-      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
-      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS",
+      "historical_next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "current_next_action": "先满足列明依赖，再登记单独软件WorkItem；合并同一功能的实现与相称验证，不跳临床/发布门禁。"
     },
     {
       "task": "W22A",
@@ -231,8 +249,9 @@
       "unsatisfied_registered_dependencies": [
         "W09"
       ],
-      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
-      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS",
+      "historical_next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "current_next_action": "先满足列明依赖，再登记单独软件WorkItem；合并同一功能的实现与相称验证，不跳临床/发布门禁。"
     },
     {
       "task": "W22B",
@@ -244,8 +263,9 @@
         "W10",
         "W22A"
       ],
-      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
-      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS",
+      "historical_next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "current_next_action": "先满足列明依赖，再登记单独软件WorkItem；合并同一功能的实现与相称验证，不跳临床/发布门禁。"
     },
     {
       "task": "W22C",
@@ -257,8 +277,9 @@
         "W22A",
         "W22B"
       ],
-      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
-      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS",
+      "historical_next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "current_next_action": "先满足列明依赖，再登记单独软件WorkItem；合并同一功能的实现与相称验证，不跳临床/发布门禁。"
     },
     {
       "task": "W23A",
@@ -269,8 +290,9 @@
       "unsatisfied_registered_dependencies": [
         "W10"
       ],
-      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
-      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS",
+      "historical_next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "current_next_action": "先满足列明依赖，再登记单独软件WorkItem；合并同一功能的实现与相称验证，不跳临床/发布门禁。"
     },
     {
       "task": "W23B",
@@ -281,8 +303,9 @@
       "unsatisfied_registered_dependencies": [
         "W22C"
       ],
-      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
-      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS",
+      "historical_next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion.",
+      "current_next_action": "先满足列明依赖，再登记单独软件WorkItem；合并同一功能的实现与相称验证，不跳临床/发布门禁。"
     },
     {
       "task": "W24",
@@ -291,12 +314,13 @@
       "batch": "B7",
       "registered_status": "PARTIAL",
       "unsatisfied_registered_dependencies": [],
-      "next_action": "不同AI复核ACI0352 exact全接受清单并交owner；接受后用本盘点自己的AP生成/独立接受后继完整registry再受控激活，避免已接受dev后继及旧功能遗漏。Pro可选不阻断；按真实前置继续V1任务，临床/发布权限保持。",
-      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS"
+      "authorization": "SOFTWARE_ONLY_WITH_NEW_WORKITEM_AND_APPLICABLE_CONTRACTS",
+      "historical_next_action": "不同AI复核ACI0352 exact全接受清单并交owner；接受后用本盘点自己的AP生成/独立接受后继完整registry再受控激活，避免已接受dev后继及旧功能遗漏。Pro可选不阻断；按真实前置继续V1任务，临床/发布权限保持。",
+      "current_next_action": "ACI0353 registry独立PASS与owner AP035301后受控激活；随后按适用配置/工件签名/恢复/runtime与具体发布授权推进，不再重复已有inventory。"
     }
   ],
   "registered_dependency_policy": "Owner acceptance required as recorded; clinical/source/role gates remain separate",
   "github_pro": "OPTIONAL_NOT_A_GATE",
   "production": "GO_LIVE_WITHHELD",
-  "integrity_sha256": "cb9b5aa6424f940371b29e968cbc0d89cdbfb247080825695d6c1fa3ab759c2b"
+  "integrity_sha256": "01a91496add6d272ae988dc3050d536052686cab413c332e5f5cd066e2b04ae2"
 }

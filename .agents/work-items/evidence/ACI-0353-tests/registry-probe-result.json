@@ -1,0 +1,63 @@
+{
+  "result": "PASS",
+  "real_source_checkpoint": "c6cca468f3214709275fbfb4ecb4d97bfecc4258",
+  "accepted_records": 35,
+  "required_items": 43,
+  "business_paths": 876,
+  "unchanged_controls": 163,
+  "source_scope": "PREFLIGHT_PASS_ACTIVATION_WITHHELD",
+  "source_gate": "RELEASE_SCOPE_AWAITING_ACCEPTANCE",
+  "negatives": [
+    {
+      "name": "omitted_accepted_record",
+      "rejection": "SCOPE_ACCEPTED_ITEM_OMISSION"
+    },
+    {
+      "name": "omitted_mandatory_function",
+      "rejection": "SCOPE_REQUIRED_ITEM_OMISSION"
+    },
+    {
+      "name": "omitted_business_path",
+      "rejection": "SCOPE_FILE_OMISSION"
+    },
+    {
+      "name": "unreviewed_registry_hash",
+      "rejection": "SCOPE_REGISTRY_BYTES"
+    },
+    {
+      "name": "altered_custody_original",
+      "rejection": "SCOPE_CUSTODY_CHANGED"
+    },
+    {
+      "name": "wrong_source_acceptance",
+      "rejection": "ACCEPTANCE_BINDING"
+    },
+    {
+      "name": "inventory_not_in_accepted_source",
+      "rejection": "SCOPE_INVENTORY_NOT_ACCEPTED"
+    },
+    {
+      "name": "changed_frozen_tag",
+      "rejection": "SCOPE_CUSTODY_CHANGED"
+    },
+    {
+      "name": "changed_reviewed_workitem",
+      "rejection": "SCOPE_CUSTODY_CHANGED"
+    },
+    {
+      "name": "unknown_business_file",
+      "rejection": "SCOPE_UNKNOWN_BEHAVIOR_PATH"
+    },
+    {
+      "name": "old_inventory_AP_cannot_activate_new_registry",
+      "rejection": "SCOPE_ACTIVATION_BINDING"
+    },
+    {
+      "name": "uncommitted_selector",
+      "rejection": "SCOPE_UNCOMMITTED_EVIDENCE"
+    }
+  ],
+  "fixture": "TASK_LOCAL_COMMITS_USING_ACTUAL_AP_VR_GIT_BYTES_NOT_RELEASE_APPROVAL",
+  "no_build": true,
+  "no_deploy": true
+}

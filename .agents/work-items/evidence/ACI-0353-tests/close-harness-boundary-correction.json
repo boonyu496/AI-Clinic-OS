@@ -1,0 +1,7 @@
+{
+  "initial_failure": "Evidence-preservation harness incorrectly classified the separately authorized active selector registration as immutable original evidence",
+  "correction": "Exclude only accepted-scope-active.json from original-evidence equality; independently require exact old selector hash in prior-active-selector.json, old registry immutable, new activation null, and shared selector unchanged",
+  "production_contract_or_assertions_changed": false,
+  "other_original_evidence_must_remain_byte_identical": true,
+  "candidate_not_frozen_during_initial_failure": true
+}

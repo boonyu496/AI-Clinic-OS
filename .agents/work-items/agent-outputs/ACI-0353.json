@@ -1,0 +1,157 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0353",
+  "correlation_id": "0353a001-2026-4316-a316-000000000002",
+  "causation_id": "0353a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0353-owner-execution-request.md",
+        "integrity_sha256": "aa951c012c9637fddb94510f630defd28d43e2e32d67da00f68e6c487111d9a3",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Direct owner signoff and broader coherent local release preparation; own successor acceptance before activation."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "94a19d89585e43c92c00d94f7cae5b9e257acfa8ef3f70bd6b7c754268832f42"
+    }
+  },
+  "message_id": "0353a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0353-implementation-tests.json",
+      "integrity_sha256": "db490a14acca7de934e0a24b5ec83cc41b3223d2dde2adab97eb22cfa37c7d35",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual local source scope and offline-original recovery; own independent review/acceptance pending, no activation."
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0353-accepted-scope-v2.json",
+      "integrity_sha256": "7c7f3ceafdd9c465856401b3d27f6c65583bb910e4df3598f99b65d81ebbf00f",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual local source scope and offline-original recovery; own independent review/acceptance pending, no activation."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0353-COMPLETE-SCOPE-AND-RESTORE-PREPARATION.md",
+      "integrity_sha256": "078fae9d562c72f917b19f7d62b7570cad26a03951db49ca2d2b4ef7a1c0b1c4",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual local source scope and offline-original recovery; own independent review/acceptance pending, no activation."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0353-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0353-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "AP035201精确c448/77签收；新registry35接受43必交876业务163控制，214门禁原件35审核工单和234来源边保管；实际scope预检/12拒绝、Linux161合同、30任务8批次和离线源码证据恢复/fsck/损坏拒绝通过；activation=null待自身独立接受。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0353-implementation-tests.json",
+      "integrity_sha256": "db490a14acca7de934e0a24b5ec83cc41b3223d2dde2adab97eb22cfa37c7d35",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual local source scope and offline-original recovery; own independent review/acceptance pending, no activation."
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0353-accepted-scope-v2.json",
+      "integrity_sha256": "7c7f3ceafdd9c465856401b3d27f6c65583bb910e4df3598f99b65d81ebbf00f",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual local source scope and offline-original recovery; own independent review/acceptance pending, no activation."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0353-COMPLETE-SCOPE-AND-RESTORE-PREPARATION.md",
+      "integrity_sha256": "078fae9d562c72f917b19f7d62b7570cad26a03951db49ca2d2b4ef7a1c0b1c4",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual local source scope and offline-original recovery; own independent review/acceptance pending, no activation."
+    }
+  ],
+  "contracts_produced": [
+    "CompleteAcceptedScopeRegistryV2@ACI0353",
+    "LocalOfflineScopeEvidenceRecovery@ACI0353"
+  ],
+  "risk_and_fallback": "Own exact independent review and owner AP035301 before controlled activation. Local bundle source/authority recovery is not production DB recovery, signed deployment manifest or clinical E2E. Pro optional; all old accepted behavior and evidence immutable.",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "AP035201绑定exact77/raw/self/Parent/tree/独立VR/freeze并保全旧接受",
+      "完整35接受43义务876业务163控制/原件/原授权通过既有scope preflight，旧接受功能不漏",
+      "真实漏记录/义务/路径、改hash/原件、错AP/source/inventory、未提交/越权激活拒绝；离线包restore/fsck/hash及损坏拒绝",
+      "全30任务8批次责任状态前置保留；schema/治理/格式/精确ledger/中文交接，新候选待不同AI累计复核，不自接受"
+    ],
+    "blocked_by": [
+      "Own ACI0353 exact independent validation and owner AP035301",
+      "Separate controlled activation using this registry own AP; do not reuse inventory AP035201",
+      "Applicable clinical sources/licensing, recording device/ASR/runtime, versions/signatures/production recovery and specific release authority"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0353-implementation-tests.json",
+      "integrity_sha256": "db490a14acca7de934e0a24b5ec83cc41b3223d2dde2adab97eb22cfa37c7d35",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual local source scope and offline-original recovery; own independent review/acceptance pending, no activation."
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0353-COMPLETE-SCOPE-AND-RESTORE-PREPARATION.md",
+      "integrity_sha256": "078fae9d562c72f917b19f7d62b7570cad26a03951db49ca2d2b4ef7a1c0b1c4",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual local source scope and offline-original recovery; own independent review/acceptance pending, no activation."
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0353-owner-execution-request.md",
+      "integrity_sha256": "aa951c012c9637fddb94510f630defd28d43e2e32d67da00f68e6c487111d9a3",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Direct owner signoff and broader coherent local release preparation; own successor acceptance before activation."
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "88d2dfe5e344abf17242309ffbd857dad5d8f610353810819332881781b4b396"
+}
