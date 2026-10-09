@@ -1,0 +1,142 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0347",
+  "correlation_id": "0347a001-2026-4316-a316-000000000002",
+  "causation_id": "0347a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0347-owner-development-decision.md",
+        "integrity_sha256": "1dd3fb1f12deb7f92f70ee9cd8c8ab7f3fb5bd69d8149066ef2c088f73c4debc",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner defers paid host protection and continues mapped W11 local controlled retention verification/repair; no remote or production authority."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "94a19d89585e43c92c00d94f7cae5b9e257acfa8ef3f70bd6b7c754268832f42"
+    }
+  },
+  "message_id": "0347a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "ai-copilot",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0347-implementation-tests.json",
+      "integrity_sha256": "470b94fe1a73f1346dc3a053d769f4d23b5de464681df4dd2cbbd4385e10ebc7",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual local synthetic PostgreSQL 27/0skip, scribe 105, typecheck/lint; no physical provider or production acceptance."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0347-DEVELOPMENT-CONTINUATION-AND-SCRIBE-RETENTION.md",
+      "integrity_sha256": "e62f5689b055ab2f91d7507d888d2ae76c6231341ba7173ad971529fbd438c48",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Current owner deferral and bounded W11 successor, awaiting independent validation."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0347-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0347-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "按owner明确不买Pro/后期再上裁决继续具备软件前置的W11：实际PG复现到期删除SQL参数错误，最小五参数绑定修复；17新+10原PG/105采音/typecheck/lint通过，原红测保留，新候选待独立复核。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0347-implementation-tests.json",
+      "integrity_sha256": "470b94fe1a73f1346dc3a053d769f4d23b5de464681df4dd2cbbd4385e10ebc7",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual local synthetic PostgreSQL 27/0skip, scribe 105, typecheck/lint; no physical provider or production acceptance."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0347-DEVELOPMENT-CONTINUATION-AND-SCRIBE-RETENTION.md",
+      "integrity_sha256": "e62f5689b055ab2f91d7507d888d2ae76c6231341ba7173ad971529fbd438c48",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Current owner deferral and bounded W11 successor, awaiting independent validation."
+    }
+  ],
+  "contracts_produced": [
+    "RecordingRetentionPostgresRegression@W11-ACI0347"
+  ],
+  "risk_and_fallback": "Hosted protection DEFERRED_BY_OWNER/UNVERIFIED, local/CI/review/freeze controls maintained. Full W11 physical device/ASR/runtime and clinical/production gates remain open.",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "owner不购买Pro/后期再上裁决及开发/合并/生产边界可追溯；保留原403证据/全部30卡8批次/32源码义务",
+      "独立本地PG、真实migration/SqlDatabase/三真实仓储与应用服务验证到期删除；原代码故障先保留，然后最小原因修复，不弱化断言",
+      "覆盖并发claim、范围隔离、活跃/终态run、审计失败回滚、容器删除失败/重试、原审计保留及到期后上传拒绝；原绑定PG10和采音回归通过",
+      "strict schema/自哈希/治理/格式/精确总账与共享HEAD/index/旧tag/registry/selector/既有源字节保全；新candidate给非实施者，不宣称完整W11或production"
+    ],
+    "blocked_by": [
+      "Independent exact new candidate validation and own owner acceptance",
+      "Physical device/actual ASR/privacy and runtime evidence for full W11",
+      "Governed accepted-scope inclusion and separately authorized release; clinical gates remain"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0347-implementation-tests.json",
+      "integrity_sha256": "470b94fe1a73f1346dc3a053d769f4d23b5de464681df4dd2cbbd4385e10ebc7",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual local synthetic PostgreSQL 27/0skip, scribe 105, typecheck/lint; no physical provider or production acceptance."
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0347-DEVELOPMENT-CONTINUATION-AND-SCRIBE-RETENTION.md",
+      "integrity_sha256": "e62f5689b055ab2f91d7507d888d2ae76c6231341ba7173ad971529fbd438c48",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Current owner deferral and bounded W11 successor, awaiting independent validation."
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0347-owner-development-decision.md",
+      "integrity_sha256": "1dd3fb1f12deb7f92f70ee9cd8c8ab7f3fb5bd69d8149066ef2c088f73c4debc",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner defers paid host protection and continues mapped W11 local controlled retention verification/repair; no remote or production authority."
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "c7c8bb036ffcb34138ef6ee84108844b42f2ac9066c254aa24e16993ff32d2dd"
+}

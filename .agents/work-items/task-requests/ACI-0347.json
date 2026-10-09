@@ -1,0 +1,118 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0347",
+  "correlation_id": "0347a001-2026-4316-a316-000000000002",
+  "causation_id": "0347a001-2026-4316-a316-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0347-owner-development-decision.md",
+        "integrity_sha256": "1dd3fb1f12deb7f92f70ee9cd8c8ab7f3fb5bd69d8149066ef2c088f73c4debc",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner defers paid host protection and continues mapped W11 local controlled retention verification/repair; no remote or production authority."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "94a19d89585e43c92c00d94f7cae5b9e257acfa8ef3f70bd6b7c754268832f42"
+    }
+  },
+  "message_id": "0347a001-2026-4316-a316-000000000001",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "ai-copilot",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0347-owner-development-decision.md",
+      "integrity_sha256": "1dd3fb1f12deb7f92f70ee9cd8c8ab7f3fb5bd69d8149066ef2c088f73c4debc",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner defers paid host protection and continues mapped W11 local controlled retention verification/repair; no remote or production authority."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0347-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0347-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "V1 W11/B1 SCRIBE-01：真实本地合成PostgreSQL录音到期删除/采集终止/审计回滚/重试/隔离与并发补测；发现因果SQL缺陷仅最小后继修复。按owner决定后置付费托管保护，继续软件开发，原证据/临床门禁保留。",
+  "non_goals": [
+    "不付款/公开仓库/改保护或remote/ready/merge/deploy/SSH/真实Provider/Patient/生产DB/Clinic服务操作",
+    "不改临床政策/TTL/数据归属/旧AP-VR-tag/registry-selector或迁移/依赖，不跳过W04/W06/W12等依赖，不自验收新候选",
+    "本地合成PG不当实体phone/实际ASR/FHIR/ERP/生产E2E；本期托管保护延期不伪造强制PASS"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0347.json",
+    ".agents/work-items/task-requests/ACI-0347.json",
+    ".agents/work-items/agent-outputs/ACI-0347.json",
+    ".agents/work-items/evidence/ACI-0347-*",
+    ".agents/work-items/handoffs/ACI-0347.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "services/integration/src/database/clinical-scribe-retention.postgres.test.ts",
+    "services/integration/src/database/clinical-scribe-capture-repository.ts",
+    "services/integration/src/database/clinical-scribe-capture-repository.test.ts",
+    "docs/governance/ACI-0347-DEVELOPMENT-CONTINUATION-AND-SCRIBE-RETENTION.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes"
+  ],
+  "forbidden_actions": [
+    "不付款/公开仓库/改保护或remote/ready/merge/deploy/SSH/真实Provider/Patient/生产DB/Clinic服务操作",
+    "不改临床政策/TTL/数据归属/旧AP-VR-tag/registry-selector或迁移/依赖，不跳过W04/W06/W12等依赖，不自验收新候选",
+    "本地合成PG不当实体phone/实际ASR/FHIR/ERP/生产E2E；本期托管保护延期不伪造强制PASS"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0347-owner-development-decision.md",
+      "integrity_sha256": "1dd3fb1f12deb7f92f70ee9cd8c8ab7f3fb5bd69d8149066ef2c088f73c4debc",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner defers paid host protection and continues mapped W11 local controlled retention verification/repair; no remote or production authority."
+    }
+  ],
+  "expected_outputs": [
+    "owner不购买Pro/后期再上裁决及开发/合并/生产边界可追溯；保留原403证据/全部30卡8批次/32源码义务",
+    "独立本地PG、真实migration/SqlDatabase/三真实仓储与应用服务验证到期删除；原代码故障先保留，然后最小原因修复，不弱化断言",
+    "覆盖并发claim、范围隔离、活跃/终态run、审计失败回滚、容器删除失败/重试、原审计保留及到期后上传拒绝；原绑定PG10和采音回归通过",
+    "strict schema/自哈希/治理/格式/精确总账与共享HEAD/index/旧tag/registry/selector/既有源字节保全；新candidate给非实施者，不宣称完整W11或production"
+  ],
+  "acceptance_criteria": [
+    "owner不购买Pro/后期再上裁决及开发/合并/生产边界可追溯；保留原403证据/全部30卡8批次/32源码义务",
+    "独立本地PG、真实migration/SqlDatabase/三真实仓储与应用服务验证到期删除；原代码故障先保留，然后最小原因修复，不弱化断言",
+    "覆盖并发claim、范围隔离、活跃/终态run、审计失败回滚、容器删除失败/重试、原审计保留及到期后上传拒绝；原绑定PG10和采音回归通过",
+    "strict schema/自哈希/治理/格式/精确总账与共享HEAD/index/旧tag/registry/selector/既有源字节保全；新candidate给非实施者，不宣称完整W11或production"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "782d044051b3ae2e032e3e387319c9ff275eaf22ac3120b425208602d74075f5"
+}

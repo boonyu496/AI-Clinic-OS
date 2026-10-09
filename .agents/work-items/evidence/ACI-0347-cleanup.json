@@ -1,0 +1,12 @@
+{
+  "database": "DISPOSABLE_LOCAL_SYNTHETIC_POSTGRESQL",
+  "PG_version": "16.15",
+  "cluster": "aci0347-retention-pg",
+  "listen": "127.0.0.1:55447",
+  "generated_test_schema_remaining": 0,
+  "own_cluster_stopped": true,
+  "Clinic_services_changed": false,
+  "observed_pg_stop_script_exit_code": 0,
+  "physical_device_or_real_provider_test": false,
+  "integrity_sha256": "08167908d1ee08af181762334029252be1ff226787b1c8b793f70f1d9a36ba89"
+}

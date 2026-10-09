@@ -1,0 +1,103 @@
+{
+  "work_item_id": "ACI-0347",
+  "source_parent": "e37752f62f6308d6d8b9cdadbbaa653728a489ec",
+  "result": "PASS",
+  "requirement": "REQ-W11",
+  "batch": "B1",
+  "owner_paid_protection_decision": "DEFERRED_BY_OWNER_NOT_A_DEVELOPMENT_PREREQUISITE",
+  "host_enforcement": "UNVERIFIED",
+  "original_PG": {
+    "passed": 9,
+    "failed": 8,
+    "skip": 0,
+    "source_unchanged": true,
+    "report": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0347-pg-red-exact.json",
+      "integrity_sha256": "f1d44968df1e9a930d14b6b6c57627f9366c2cfd8c60b3632679b39f8dae25a9"
+    }
+  },
+  "fixed_real_PG": {
+    "new_retention": 17,
+    "original_binding": 10,
+    "passed": 27,
+    "failed": 0,
+    "skip": 0,
+    "report": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0347-pg-green.json",
+      "integrity_sha256": "d4a9d90bad678a2b981c92cb26d549cb36cca4eaab1a18c79b17603c0424f2ac"
+    }
+  },
+  "scribe_contract_tests": {
+    "passed": 105,
+    "failed": 0,
+    "skip": 0,
+    "report": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0347-scribe-unit.json",
+      "integrity_sha256": "4ea3f23c580ae05be02edfe2ee4a2578fa8efb1b03de3ac13ff5ab23119573a8"
+    }
+  },
+  "typecheck": {
+    "exit_code": 0,
+    "report": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0347-typecheck.txt",
+      "integrity_sha256": "5a3973f79ed9becd5f23c4feff467513814de7ea381d75a4d2e339aa8b8edca9"
+    }
+  },
+  "lint": {
+    "name": "corepack pnpm lint",
+    "exit_code": 0,
+    "output": "SOURCE_LINT=PASS {\"active_files\":1443,\"frozen_files\":38,\"historical_diagnostics\":129} original_eslint_exit=1 evidence=FROZEN_BYTES_AND_DIAGNOSTICS no_ignore_or_rule_changes=true\n$ node .agents/scripts/check-source-lint.mjs"
+  },
+  "cleanup_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0347-cleanup.json",
+    "integrity_sha256": "2b6cea7f8513128ec32c5553fe4b910c8f5544906896a89b84766e80bc417db7"
+  },
+  "root_cause": "Unused positional parameters $3/$4 in active-run device release UPDATE prevent PostgreSQL parameter type inference; simulated executor did not parse SQL.",
+  "minimal_change": "Only that UPDATE now uses five consecutive explicitly mapped parameters; scope/state/transaction/audit/TTL and all assertions preserved.",
+  "not_run": [
+    "Independent exact new candidate review",
+    "Physical phone/PC microphone/weak-network/background/real ASR and note draft",
+    "Actual FHIR/ERP/production authentication/full clinical E2E",
+    "Production release/runtime reconciliation",
+    "Hosted protection configuration/required-check enforcement (owner deferred)",
+    "Full repository verify/build (SQL adapter slice uses focused tests/typecheck/lint; no release authorization)"
+  ],
+  "remote_mutated": false,
+  "merge": false,
+  "deploy": false,
+  "production": "GO_LIVE_WITHHELD",
+  "status": "LOCAL_SOFTWARE_TESTED_AWAITING_INDEPENDENT_VALIDATION",
+  "requirement_id": "REQ-W11",
+  "implementation_principal": "codex@host",
+  "evidence_grade": "REAL_LOCAL_SYNTHETIC_POSTGRESQL_AND_UNIT_ONLY_NOT_PHYSICAL_ASR_FHIR_OR_PRODUCTION",
+  "commands": [
+    "Before repair: explicit disposable DB vitest retention PG17 => 9PASS/8FAIL/0SKIP",
+    "After repair: explicit disposable DB vitest retention17 and original binding10 => 27PASS/0FAIL/0SKIP",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run clinical-scribe --exclude **/*.postgres.test.ts => 105PASS/0FAIL/0SKIP",
+    "corepack pnpm --filter @ai-clinic/integration typecheck => exit0",
+    "corepack pnpm lint => exit0"
+  ],
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0347-pg-red-exact.json",
+      "integrity_sha256": "f1d44968df1e9a930d14b6b6c57627f9366c2cfd8c60b3632679b39f8dae25a9"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0347-pg-green.json",
+      "integrity_sha256": "d4a9d90bad678a2b981c92cb26d549cb36cca4eaab1a18c79b17603c0424f2ac"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0347-scribe-unit.json",
+      "integrity_sha256": "4ea3f23c580ae05be02edfe2ee4a2578fa8efb1b03de3ac13ff5ab23119573a8"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0347-typecheck.txt",
+      "integrity_sha256": "5a3973f79ed9becd5f23c4feff467513814de7ea381d75a4d2e339aa8b8edca9"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0347-cleanup.json",
+      "integrity_sha256": "2b6cea7f8513128ec32c5553fe4b910c8f5544906896a89b84766e80bc417db7"
+    }
+  ],
+  "integrity_sha256": "9b84cd7e68697d6df4f6ec4160c2f4a1615e9a571906a2aa0a4312e2e9dd2938"
+}

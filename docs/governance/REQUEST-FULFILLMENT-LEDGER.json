@@ -317,7 +317,8 @@
         "ACI-0343",
         "ACI-0344",
         "ACI-0345",
-        "ACI-0346"
+        "ACI-0346",
+        "ACI-0347"
       ],
       "allowed_change_paths": [
         ".agents/scripts/release-gate.mjs",
@@ -1223,7 +1224,24 @@
         ".agents/work-items/evidence/ACI-0346-pre-acceptance-work-item.json",
         ".agents/work-items/validation-reports/ACI-0346-VR-034601.json",
         ".agents/work-items/validation-reports/ACI-0346-VR-034601.md",
-        ".agents/work-items/evidence/ACI-0346-owner-signoff-checks.json"
+        ".agents/work-items/evidence/ACI-0346-owner-signoff-checks.json",
+        ".agents/work-items/ACI-0347.json",
+        ".agents/work-items/task-requests/ACI-0347.json",
+        ".agents/work-items/agent-outputs/ACI-0347.json",
+        ".agents/work-items/handoffs/ACI-0347.md",
+        "services/integration/src/database/clinical-scribe-retention.postgres.test.ts",
+        "services/integration/src/database/clinical-scribe-capture-repository.ts",
+        "services/integration/src/database/clinical-scribe-capture-repository.test.ts",
+        "docs/governance/ACI-0347-DEVELOPMENT-CONTINUATION-AND-SCRIBE-RETENTION.md",
+        ".agents/work-items/evidence/ACI-0347-cleanup.json",
+        ".agents/work-items/evidence/ACI-0347-implementation-tests.json",
+        ".agents/work-items/evidence/ACI-0347-owner-development-decision.md",
+        ".agents/work-items/evidence/ACI-0347-pg-green.json",
+        ".agents/work-items/evidence/ACI-0347-pg-red-exact.json",
+        ".agents/work-items/evidence/ACI-0347-scribe-unit.json",
+        ".agents/work-items/evidence/ACI-0347-typecheck.txt",
+        ".agents/work-items/evidence/ACI-0347-governance-checks.json",
+        ".agents/work-items/evidence/ACI-0347-source-preservation.json"
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",
@@ -1250,8 +1268,8 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "AP034601 accepts c931 diagnosis/plan. Fresh GET still private protection entitlement403; next actual rule binding blocked pending owner account capability. No repeated implementation work item or new unreviewed software scope; clinical/runtime gates remain.",
-      "next_action": "owner启用支持private保护能力，再管理员原规则回读/权限与owner具体策略及规则配置验收；不得继续重复AI签收试图解除产品阻断。",
+      "blocked_reason": "Owner explicitly defers paid private-host protection to later (ACI0347 decision). Actual enforcement remains UNVERIFIED/DEFERRED_BY_OWNER; it is not a prerequisite for continued isolated software development. Other merge/release/clinical/runtime gates stay open.",
+      "next_action": "继续V1具备软件前置的W11录音到期删除PG补测/返修；托管保护后期按owner决定启用，不买Pro/不重复诊断/不merge或部署。",
       "historical_claims": []
     },
     {
@@ -1873,7 +1891,7 @@
       ],
       "finding_ids": ["U01", "OWNER01"],
       "depends_on": ["REQ-W01", "REQ-W02"],
-      "work_item_ids": ["ACI-0320", "ACI-0321"],
+      "work_item_ids": ["ACI-0320", "ACI-0321", "ACI-0347"],
       "allowed_change_paths": [
         "services/integration/src/database/clinical-scribe-capture-repository.ts",
         "services/integration/src/database/clinical-scribe-capture-binding.postgres.test.ts",
@@ -1919,7 +1937,23 @@
         ".agents/work-items/evidence/ACI-0321-W01-custody.json",
         ".agents/work-items/evidence/ACI-0321-W01-custody/apps/doctor-web/src/ClinicalScribeCapturePage.tsx",
         ".agents/work-items/evidence/ACI-0321-W01-custody/apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
-        ".agents/work-items/evidence/ACI-0321-tests/format.txt"
+        ".agents/work-items/evidence/ACI-0321-tests/format.txt",
+        ".agents/work-items/ACI-0347.json",
+        ".agents/work-items/task-requests/ACI-0347.json",
+        ".agents/work-items/agent-outputs/ACI-0347.json",
+        ".agents/work-items/handoffs/ACI-0347.md",
+        "services/integration/src/database/clinical-scribe-retention.postgres.test.ts",
+        "services/integration/src/database/clinical-scribe-capture-repository.test.ts",
+        "docs/governance/ACI-0347-DEVELOPMENT-CONTINUATION-AND-SCRIBE-RETENTION.md",
+        ".agents/work-items/evidence/ACI-0347-cleanup.json",
+        ".agents/work-items/evidence/ACI-0347-implementation-tests.json",
+        ".agents/work-items/evidence/ACI-0347-owner-development-decision.md",
+        ".agents/work-items/evidence/ACI-0347-pg-green.json",
+        ".agents/work-items/evidence/ACI-0347-pg-red-exact.json",
+        ".agents/work-items/evidence/ACI-0347-scribe-unit.json",
+        ".agents/work-items/evidence/ACI-0347-typecheck.txt",
+        ".agents/work-items/evidence/ACI-0347-governance-checks.json",
+        ".agents/work-items/evidence/ACI-0347-source-preservation.json"
       ],
       "release_batch_id": "B1",
       "target_environment": "https://clinic.boonai.cn/",
@@ -1935,16 +1969,16 @@
         "integrity_sha256": "32eef3bcf027837e7bf7f16fbb984eb6e0f7c37be8cc36fdb060a624ff893f4f"
       },
       "implementation_evidence_ref": {
-        "uri": "repo://.agents/work-items/evidence/ACI-0321-implementation-tests.json",
-        "integrity_sha256": "7fe4ab49fb4c0e19c4a6bfe70c2b01d5b74dd9f4affa542c53bd4518ecfaad17"
+        "uri": "repo://.agents/work-items/evidence/ACI-0347-implementation-tests.json",
+        "integrity_sha256": "470b94fe1a73f1346dc3a053d769f4d23b5de464681df4dd2cbbd4385e10ebc7"
       },
       "candidate_sha": null,
       "validation_ref": null,
       "acceptance_ref": null,
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "Bounded software successor TESTED only; full W11 physical phone/PC, actual ASR/privacy lifecycle/runtime reconciliation not verified.",
-      "next_action": "其他AI按新的0321 Candidate、Parent34b0aab及累计review_base1d8fe38逐路径复核含0320后继；真实手机零分片/ASR/runtime未验证。",
+      "blocked_reason": "W11 bounded SQL retention successor locally tested on real synthetic PG27/0skip + scribe105; independent exact new review, physical phone/actual ASR/clinical auth/runtime/full W11 remain open. Paid hosted protection deferred by direct owner, not a software-development blocker.",
+      "next_action": "其他AI独立复核新ACI0347/真实PG27/采音105后交owner；沿V1继续软件工作，不重复索要Pro，正式设备/ASR/runtime及来源/临床门禁保持。",
       "historical_claims": [
         {
           "work_item_ref": {
@@ -2896,7 +2930,8 @@
         "ACI-0343",
         "ACI-0344",
         "ACI-0345",
-        "ACI-0346"
+        "ACI-0346",
+        "ACI-0347"
       ],
       "allowed_change_paths": [
         ".agents/work-items/ACI-0328.json",
@@ -3880,7 +3915,24 @@
         ".agents/work-items/evidence/ACI-0346-pre-acceptance-work-item.json",
         ".agents/work-items/validation-reports/ACI-0346-VR-034601.json",
         ".agents/work-items/validation-reports/ACI-0346-VR-034601.md",
-        ".agents/work-items/evidence/ACI-0346-owner-signoff-checks.json"
+        ".agents/work-items/evidence/ACI-0346-owner-signoff-checks.json",
+        ".agents/work-items/ACI-0347.json",
+        ".agents/work-items/task-requests/ACI-0347.json",
+        ".agents/work-items/agent-outputs/ACI-0347.json",
+        ".agents/work-items/handoffs/ACI-0347.md",
+        "services/integration/src/database/clinical-scribe-retention.postgres.test.ts",
+        "services/integration/src/database/clinical-scribe-capture-repository.ts",
+        "services/integration/src/database/clinical-scribe-capture-repository.test.ts",
+        "docs/governance/ACI-0347-DEVELOPMENT-CONTINUATION-AND-SCRIBE-RETENTION.md",
+        ".agents/work-items/evidence/ACI-0347-cleanup.json",
+        ".agents/work-items/evidence/ACI-0347-implementation-tests.json",
+        ".agents/work-items/evidence/ACI-0347-owner-development-decision.md",
+        ".agents/work-items/evidence/ACI-0347-pg-green.json",
+        ".agents/work-items/evidence/ACI-0347-pg-red-exact.json",
+        ".agents/work-items/evidence/ACI-0347-scribe-unit.json",
+        ".agents/work-items/evidence/ACI-0347-typecheck.txt",
+        ".agents/work-items/evidence/ACI-0347-governance-checks.json",
+        ".agents/work-items/evidence/ACI-0347-source-preservation.json"
       ],
       "release_batch_id": "B7",
       "target_environment": "https://clinic.boonai.cn/",
@@ -3911,8 +3963,8 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "AP034601 accepts c931 diagnosis/plan. Fresh GET still private protection entitlement403; next actual rule binding blocked pending owner account capability. No repeated implementation work item or new unreviewed software scope; clinical/runtime gates remain.",
-      "next_action": "owner启用支持private保护能力，再管理员原规则回读/权限与owner具体策略及规则配置验收；不得继续重复AI签收试图解除产品阻断。",
+      "blocked_reason": "Owner explicitly defers paid private-host protection to later (ACI0347 decision). Actual enforcement remains UNVERIFIED/DEFERRED_BY_OWNER; it is not a prerequisite for continued isolated software development. Other merge/release/clinical/runtime gates stay open.",
+      "next_action": "继续V1具备软件前置的W11录音到期删除PG补测/返修；托管保护后期按owner决定启用，不买Pro/不重复诊断/不merge或部署。",
       "historical_claims": []
     }
   ]

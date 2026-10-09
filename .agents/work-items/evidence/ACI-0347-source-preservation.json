@@ -1,0 +1,20 @@
+{
+  "work_item_id": "ACI-0347",
+  "source_parent": "e37752f62f6308d6d8b9cdadbbaa653728a489ec",
+  "original_source_inputs": 1038,
+  "modified_existing_source_paths": [
+    "services/integration/src/database/clinical-scribe-capture-repository.ts"
+  ],
+  "new_source_paths": [
+    "services/integration/src/database/clinical-scribe-retention.postgres.test.ts"
+  ],
+  "existing_unit_test_bytes_unchanged": true,
+  "control_scripts_schemas_workflows_migrations_dependencies_unchanged": true,
+  "original_accepted_evidence_AP_VR_tags_registry_selector_unchanged": true,
+  "old_source_sha256": "b732fd16a4a0aa861c31f2bf78f331d76959d3ed653f38567dcfc3669f4608e7",
+  "successor_source_sha256": "a25b22eeb2b4dc592a94e3e27a70ae266526dd557d594b245ae0e7d46b0a7273",
+  "release_inclusion": "UNACCEPTED_SUCCESSOR_REQUIRES_INDEPENDENT_REVIEW_AND_OWNER_ACCEPTANCE_BEFORE_REGISTRY_INCLUSION",
+  "shared_source_copied": false,
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "71e77eae222b80e11c6252271c4b12719a7dff628b5d860009111d4ed033ef14"
+}

@@ -199,3 +199,7 @@ AP034401签收b131；[实际受控远端PR-CI](./governance/ACI-0345-CONTROLLED-
 ## ACI-0345签收与ACI-0346 main保护
 
 AP034501签收9b执行回执；[main保护与合并前置](./governance/ACI-0346-MAIN-PROTECTION-MERGE-PREFLIGHT.md)（DRAFT）核管理员权限/规则强制/403根因与PR/CI，实际合并与生产门禁分别满足。
+
+## ACI-0347 建设阶段继续开发与W11录音到期删除
+
+[开发路由与真实PG返修](./governance/ACI-0347-DEVELOPMENT-CONTINUATION-AND-SCRIBE-RETENTION.md)（DRAFT / TESTED / 待独立复核）：owner明确不买Pro、托管付费保护后期需要再上；不阻断当前软件开发。实际新增录音到期删除PG17与原绑定PG10通过，SQL参数类型故障最小返修；实体手机/ASR/正式运行尚未验证，完整W11 PARTIAL、GO_LIVE_WITHHELD。

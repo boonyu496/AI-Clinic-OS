@@ -1105,10 +1105,16 @@ export class PostgresClinicalScribeCaptureRepository implements ClinicalScribeCa
         );
         await transaction.query(
           `UPDATE clinical_scribe_capture_device SET state = 'READY',
-              updated_at = $6::timestamptz
-            WHERE tenant_id = $1 AND clinic_id = $2 AND doctor_id = $5
-              AND id = $7 AND state = 'BUSY'`,
-          [...values, input.occurredAt, run.rows[0]!.device_id],
+              updated_at = $4::timestamptz
+            WHERE tenant_id = $1 AND clinic_id = $2 AND doctor_id = $3
+              AND id = $5 AND state = 'BUSY'`,
+          [
+            input.context.tenantId,
+            input.context.clinicId,
+            input.doctorId,
+            input.occurredAt,
+            run.rows[0]!.device_id,
+          ],
         );
       }
       const deleted = await transaction.query<{ id: string }>(
