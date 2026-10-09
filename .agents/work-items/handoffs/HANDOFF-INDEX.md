@@ -347,4 +347,4 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 
 | ACI-0340 | ACCEPTED | [集中剩余CI返修](./ACI-0340.md) | codex@host |
 
-| ACI-0341 | AWAITING_VALIDATION | [CI后继完整接受盘点](./ACI-0341.md) | codex@host |
+| ACI-0341 | ACCEPTED | [CI后继完整接受盘点](./ACI-0341.md) | codex@host |

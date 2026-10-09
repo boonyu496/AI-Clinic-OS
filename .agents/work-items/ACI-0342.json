@@ -1,0 +1,69 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0342",
+  "title": "W02/W24完整接受scope registry生成与激活前置验证",
+  "construction_phase": "INTEGRATION",
+  "status": "READY_FOR_IMPLEMENTATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "W02/W24 REL-01/REL-03/B0：使用已接受0341inventory生成新的完整scope registry和不可变原件根，24真实接受版本/32必交/875业务/163控制原字节不漏；隔离selector注册新registry但activation=null，实跑既有scope preflight/拒绝合同，新registry待独立接受后受控激活。",
+  "non_goals": [
+    "不改业务/控制/schema/旧registry/custody/AP/VR/tag，不以旧AP批准新registry、不自验收激活",
+    "共享selector不改，无build/remoteCI触发/push/merge/deploy/SSH/保护修改/Provider/Patient/生产DB或Clinic服务操作",
+    "完整W04/W12 PARTIAL、GO_LIVE_WITHHELD及真实临床生产门禁保持"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0342.json",
+    ".agents/work-items/task-requests/ACI-0342.json",
+    ".agents/work-items/agent-outputs/ACI-0342.json",
+    ".agents/work-items/evidence/ACI-0342-*",
+    ".agents/work-items/evidence/accepted-scope-active.json",
+    ".agents/work-items/handoffs/ACI-0342.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/ACI-0341.json",
+    ".agents/work-items/handoffs/ACI-0341.md",
+    ".agents/work-items/approvals/ACI-0341-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0341-accepted-freeze.json",
+    ".agents/work-items/evidence/ACI-0341-owner-acceptance-and-next-request.md",
+    ".agents/work-items/evidence/ACI-0341-owner-acceptance-check.json",
+    ".agents/work-items/evidence/ACI-0341-pre-acceptance-work-item.json",
+    ".agents/work-items/evidence/ACI-0341-candidate.json",
+    ".agents/work-items/validation-reports/ACI-0341-VR-034101.*",
+    "docs/governance/ACI-0342-COMPLETE-ACCEPTED-SCOPE.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".gitattributes",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md"
+  ],
+  "forbidden_actions": [
+    "不改业务/控制/schema/旧registry/custody/AP/VR/tag，不以旧AP批准新registry、不自验收激活",
+    "共享selector不改，无build/remoteCI触发/push/merge/deploy/SSH/保护修改/Provider/Patient/生产DB或Clinic服务操作",
+    "完整W04/W12 PARTIAL、GO_LIVE_WITHHELD及真实临床生产门禁保持"
+  ],
+  "acceptance_criteria": [
+    "AP-034101绑定独立VR/exact56/Parent/tree/raw/self/tag，81独立与161实施证据分开，保护旧版本和共享字节",
+    "完整新registry来源为accepted0341inventory，24真实接受/32义务/875业务、原件与权限路径通过既有scope preflight，163控制字节保留",
+    "漏接受/义务/业务/原件、错AP/source/inventory、未提交/业务漂移与未授权激活拒绝；旧scope原件保留",
+    "activation=null且真实发布gate拒绝新registry未接受；Linux合同/schema/治理/格式/精确ledger/三层中文交接，交不同AI复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0342.json",
+    "integrity_sha256": "fbc298e2a4364019bc920c2e617fd5e482b6bab0b69bf4deeab63b83ba7bde24"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0342-owner-execution-request.md",
+    "integrity_sha256": "f0506aff080b117bfb0642ae5bb1516a7d319fc09a895adb983fe653ab4d760d"
+  },
+  "integrity_sha256": "b2ab5345898e62c02e1f408530122eaac69f18f788575657b17eb51e28c9a466"
+}

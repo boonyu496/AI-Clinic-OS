@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "candidate": "ef1dfe5b2a3a37c3db131ff37d74e2f7377890a1",
+  "review_base": "c37fdf8a78093b121a34709ef151243783037fa7",
+  "tree": "7fcd1f08ceb3bc998bf84ab8e7f7b85ebee11f5f",
+  "paths": 56,
+  "acceptance": "AP-034101",
+  "tag": "freeze/aci-0341-accepted-successor-inventory-20261009",
+  "vr_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0341-VR-034101.json",
+    "integrity_sha256": "53435fff95462be21500a7286510000afd1701391d98ac3206b7d5cbd1295269"
+  },
+  "independent_contract_tests": 81,
+  "implementation_linux_contract_tests": 161,
+  "deployment_authorized": false,
+  "integrity_sha256": "bf0663eec84ae6351163ef9415da3b4ca523eb6758a3968e42c89b206526301c"
+}
