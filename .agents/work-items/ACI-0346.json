@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0346",
   "title": "W02/W24 main管理员保护规则与受控合并前置核验",
   "construction_phase": "INTEGRATION",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -64,5 +64,9 @@
     "uri": "repo://.agents/work-items/evidence/ACI-0346-owner-execution-request.md",
     "integrity_sha256": "55c6565912fbfc1b8bd6ea5ff017f8e41f5dd23ebb0c5dccc323e15238b13fd6"
   },
-  "integrity_sha256": "f22d12ae7520c58e456123b07e5811394c895d75ea7be899d2e2f43fc9ee6f5a"
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0346.json",
+    "integrity_sha256": "94eedf00c2b76270012aa54fa235aacf0ee5217cd3e3a41bff3e9faf940eacf3"
+  },
+  "integrity_sha256": "d29d569af4b514df005f46272f58cb8e094fb0dae26a125c3990fc188f996bdb"
 }

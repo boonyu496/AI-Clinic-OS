@@ -1,0 +1,511 @@
+{
+  "work_item_id": "ACI-0346",
+  "observation_utc": "2026-10-09T09:02:12.822127+00:00",
+  "repository": "boonyu496/AI-Clinic-OS",
+  "repository_configuration": {
+    "private": true,
+    "default_branch": "main",
+    "allow_merge_commit": true,
+    "allow_squash_merge": true,
+    "allow_rebase_merge": true,
+    "allow_auto_merge": false,
+    "delete_branch_on_merge": false
+  },
+  "credential_effective_repo_permissions": {
+    "admin": true,
+    "maintain": true,
+    "push": true,
+    "triage": true,
+    "pull": true
+  },
+  "main_sha": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+  "main_head_stable": true,
+  "branch_protected_advertised": false,
+  "branch_protection": {
+    "http_status": 403,
+    "classification": "PRIVATE_REPO_PROTECTION_PLAN_UNAVAILABLE",
+    "value": null
+  },
+  "branch_rules": {
+    "http_status": 403,
+    "classification": "PRIVATE_REPO_PROTECTION_PLAN_UNAVAILABLE",
+    "value": null
+  },
+  "rulesets": {
+    "http_status": 403,
+    "classification": "PRIVATE_REPO_PROTECTION_PLAN_UNAVAILABLE",
+    "complete": false,
+    "items": []
+  },
+  "PR": {
+    "number": 3,
+    "url": "https://github.com/boonyu496/AI-Clinic-OS/pull/3",
+    "head_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+    "base_sha": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+    "draft": true,
+    "state": "open",
+    "merged": false,
+    "auto_merge": null,
+    "mergeable": true,
+    "mergeable_state": "clean",
+    "maintainer_can_modify": false,
+    "review_counts": {
+      "APPROVED": 0,
+      "CHANGES_REQUESTED": 0,
+      "COMMENTED": 0,
+      "DISMISSED": 0,
+      "PENDING": 0
+    }
+  },
+  "checks": [
+    {
+      "id": 113729714082,
+      "name": "immutable-release-gates",
+      "head_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 113729713563,
+      "name": "agent-governance",
+      "head_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "freeze_refs": [
+    {
+      "ref": "refs/tags/freeze/aci-0314-w00-20261008",
+      "raw_object_sha": "b6590fdf43d4c5287989490347b8e7d004c8673c",
+      "object_type": "tag",
+      "exact_match": true
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0315-w01-20261008",
+      "raw_object_sha": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+      "object_type": "commit",
+      "exact_match": true
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0316-w02-20261008",
+      "raw_object_sha": "75c4ecd327599a341beedc6abc680de73d3423ad",
+      "object_type": "commit",
+      "exact_match": true
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0317-w03-20261008",
+      "raw_object_sha": "94db7a0986b83654c1fba0fb53736980ad18a292",
+      "object_type": "commit",
+      "exact_match": true
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0318-w05-20261008",
+      "raw_object_sha": "2fa84b37413a02a346be6fbf90dd6587e452f9a8",
+      "object_type": "commit",
+      "exact_match": true
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0319-w07-20261008",
+      "raw_object_sha": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+      "object_type": "commit",
+      "exact_match": true
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0321-w11-20261008",
+      "raw_object_sha": "b2a90a3e64a1cab1a5c313eb83538f67843163c5",
+      "object_type": "commit",
+      "exact_match": true
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0324-w04-source-20261008",
+      "raw_object_sha": "945a4ea2062fe2dd9d12fc4fb976c64b82c6c7b0",
+      "object_type": "commit",
+      "exact_match": true
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0325-w04-readback-20261008",
+      "raw_object_sha": "caaef665c625913ce081ace9d555fb0dbb001704",
+      "object_type": "commit",
+      "exact_match": true
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0326-w04-source-preflight-20261008",
+      "raw_object_sha": "6379e5078a6d58f53d90e4a5c0a8f9e4e52dc935",
+      "object_type": "commit",
+      "exact_match": true
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0327-knowledge-provenance-20261008",
+      "raw_object_sha": "273f5263ac2ad6e8d0a27685ce011b32673ce437",
+      "object_type": "commit",
+      "exact_match": true
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0328-inclusion-preflight-20261008",
+      "raw_object_sha": "ea7740bca64742be901d39da165fc32702daec47",
+      "object_type": "commit",
+      "exact_match": true
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0329-versioned-accepted-scope-20261008",
+      "raw_object_sha": "8211e07bc0c353172f27692d50d85d8a153dd4c4",
+      "object_type": "commit",
+      "exact_match": true
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0330-accepted-scope-activation-20261008",
+      "raw_object_sha": "c4a6ca637b289a5c5de1346a31783ff20f56bdb3",
+      "object_type": "commit",
+      "exact_match": true
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0332-source-acceptance-custody-20261009",
+      "raw_object_sha": "cc489b4d01dbac20387a0841cee4593e0adb86f8",
+      "object_type": "commit",
+      "exact_match": true
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0333-control-scope-successor-20261009",
+      "raw_object_sha": "d1fd6102b45f7ce0582124ec69c8ec20628cf9de",
+      "object_type": "commit",
+      "exact_match": true
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0334-control-scope-activation-20261009",
+      "raw_object_sha": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+      "object_type": "commit",
+      "exact_match": true
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0335-real-source-custody-20261009",
+      "raw_object_sha": "b57ce92817dbb17decce2525b1ac02ee428d2fe2",
+      "object_type": "commit",
+      "exact_match": true
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0336-offline-source-restore-20261009",
+      "raw_object_sha": "8569e68d362ca698cf566b129168de6780f5c106",
+      "object_type": "commit",
+      "exact_match": true
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0337-remote-ci-readonly-20261009",
+      "raw_object_sha": "adbd41a954b725d30967f6209be9b68329d8dd9b",
+      "object_type": "commit",
+      "exact_match": true
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0338-remote-ci-safe-diagnosis-20261009",
+      "raw_object_sha": "224957d0d9c537396a280a3ffdf0b03415977110",
+      "object_type": "commit",
+      "exact_match": true
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0339-precise-format-remediation-20261009",
+      "raw_object_sha": "d64da298a7d430b266d2baa716e99b7ca610639b",
+      "object_type": "commit",
+      "exact_match": true
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0340-complete-ci-remediation-20261009",
+      "raw_object_sha": "c37fdf8a78093b121a34709ef151243783037fa7",
+      "object_type": "commit",
+      "exact_match": true
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0341-accepted-successor-inventory-20261009",
+      "raw_object_sha": "ef1dfe5b2a3a37c3db131ff37d74e2f7377890a1",
+      "object_type": "commit",
+      "exact_match": true
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0342-complete-accepted-scope-20261009",
+      "raw_object_sha": "e59dceb54f027e17bba0aaa0a28dd67bc0d2372b",
+      "object_type": "commit",
+      "exact_match": true
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0343-integrated-source-20261009",
+      "raw_object_sha": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "object_type": "commit",
+      "exact_match": true
+    },
+    {
+      "ref": "refs/tags/freeze/drug-import-go-live-20261007",
+      "raw_object_sha": "b0c4473471033ae7e8f7e628f64e80c3ada23e33",
+      "object_type": "tag",
+      "exact_match": true
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/branches/main",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/branches/main/protection",
+      "http_status": 403,
+      "classification": "PRIVATE_REPO_PROTECTION_PLAN_UNAVAILABLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/rules/branches/main",
+      "http_status": 403,
+      "classification": "PRIVATE_REPO_PROTECTION_PLAN_UNAVAILABLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/rulesets?includes_parents=true&per_page=100",
+      "http_status": 403,
+      "classification": "PRIVATE_REPO_PROTECTION_PLAN_UNAVAILABLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/pulls/3",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/commits/b1311178a5c39b30ecafd990f5552f25ad7060b7/check-runs?per_page=100",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/pulls/3/reviews?per_page=100",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/heads/codex/aci0344-remote-ci-integration-preflight",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/tags/freeze/aci-0314-w00-20261008",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/tags/freeze/aci-0315-w01-20261008",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/tags/freeze/aci-0316-w02-20261008",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/tags/freeze/aci-0317-w03-20261008",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/tags/freeze/aci-0318-w05-20261008",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/tags/freeze/aci-0319-w07-20261008",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/tags/freeze/aci-0321-w11-20261008",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/tags/freeze/aci-0324-w04-source-20261008",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/tags/freeze/aci-0325-w04-readback-20261008",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/tags/freeze/aci-0326-w04-source-preflight-20261008",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/tags/freeze/aci-0327-knowledge-provenance-20261008",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/tags/freeze/aci-0328-inclusion-preflight-20261008",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/tags/freeze/aci-0329-versioned-accepted-scope-20261008",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/tags/freeze/aci-0330-accepted-scope-activation-20261008",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/tags/freeze/aci-0332-source-acceptance-custody-20261009",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/tags/freeze/aci-0333-control-scope-successor-20261009",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/tags/freeze/aci-0334-control-scope-activation-20261009",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/tags/freeze/aci-0335-real-source-custody-20261009",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/tags/freeze/aci-0336-offline-source-restore-20261009",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/tags/freeze/aci-0337-remote-ci-readonly-20261009",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/tags/freeze/aci-0338-remote-ci-safe-diagnosis-20261009",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/tags/freeze/aci-0339-precise-format-remediation-20261009",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/tags/freeze/aci-0340-complete-ci-remediation-20261009",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/tags/freeze/aci-0341-accepted-successor-inventory-20261009",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/tags/freeze/aci-0342-complete-accepted-scope-20261009",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/tags/freeze/aci-0343-integrated-source-20261009",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/tags/freeze/drug-import-go-live-20261007",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/branches/main",
+      "http_status": 200,
+      "classification": "ACCESSIBLE",
+      "error_body_saved": false
+    }
+  ],
+  "raw_error_body_or_headers_saved": false,
+  "secret_saved": false,
+  "all_GET": true,
+  "remote_mutated": false,
+  "ci_triggered": false,
+  "merge": false,
+  "protection_modified": false,
+  "private_visibility_unchanged": true,
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "bc285a7431e6ec69173c550ff64e2e66166277cb88e2de7d265249c6096f0e83"
+}

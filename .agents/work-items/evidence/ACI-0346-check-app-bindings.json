@@ -1,0 +1,25 @@
+{
+  "published_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+  "observed_actual_check_app_bindings": [
+    {
+      "context": "immutable-release-gates",
+      "integration_id": 15368,
+      "app_slug": "github-actions",
+      "head_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "context": "agent-governance",
+      "integration_id": 15368,
+      "app_slug": "github-actions",
+      "head_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "observation_utc": "2026-10-09T09:03:45.658048+00:00",
+  "all_GET": true,
+  "remote_mutated": false,
+  "integrity_sha256": "00d1dffb5ee82e3b8494607b3751cb712cb2851681be62b5ab027067dfc76e72"
+}

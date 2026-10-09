@@ -1202,7 +1202,18 @@
         ".agents/work-items/task-requests/ACI-0346.json",
         ".agents/work-items/validation-reports/ACI-0345-VR-034501.json",
         ".agents/work-items/validation-reports/ACI-0345-VR-034501.md",
-        "docs/governance/ACI-0346-MAIN-PROTECTION-MERGE-PREFLIGHT.md"
+        "docs/governance/ACI-0346-MAIN-PROTECTION-MERGE-PREFLIGHT.md",
+        ".agents/work-items/agent-outputs/ACI-0346.json",
+        ".agents/work-items/evidence/ACI-0346-admin-snapshot.json",
+        ".agents/work-items/evidence/ACI-0346-administrator-action-plan.json",
+        ".agents/work-items/evidence/ACI-0346-check-app-bindings.json",
+        ".agents/work-items/evidence/ACI-0346-findings.json",
+        ".agents/work-items/evidence/ACI-0346-implementation-tests.json",
+        ".agents/work-items/evidence/ACI-0346-official-sources.json",
+        ".agents/work-items/evidence/ACI-0346-tests/admin-read.py",
+        ".agents/work-items/evidence/ACI-0346-tests/check-apps.py",
+        ".agents/work-items/evidence/ACI-0346-tests/managed-read-helper.py",
+        ".agents/work-items/evidence/ACI-0346-governance-checks.json"
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",
@@ -1229,8 +1240,8 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "AP034501 accepts exact9b remote execution receipts. Main admin protection/required-check preflight and403 classification in progress; merge/production gates remain.",
-      "next_action": "不同AI复核345执行证据与本地新metadata；owner签收后管理员规则/required检查核验及具体merge决定，临床生产另门禁。",
+      "blocked_reason": "AP034501 accepts exact9b execution metadata. 346 GET verifies repo admin=true and three403 explicit private protection plan entitlement blocker; actual enforcement/merge blocked pending owner product and rule decisions. New346 metadata independent review pending; clinical/runtime gates open.",
+      "next_action": "独立复核346诊断与方案；owner启用支持private保护能力，管理员读取旧规则与有效权限，owner具体配置/merge授权及强制负例验收；不重复源码或CI准备。",
       "historical_claims": []
     },
     {
@@ -3838,7 +3849,18 @@
         ".agents/work-items/task-requests/ACI-0346.json",
         ".agents/work-items/validation-reports/ACI-0345-VR-034501.json",
         ".agents/work-items/validation-reports/ACI-0345-VR-034501.md",
-        "docs/governance/ACI-0346-MAIN-PROTECTION-MERGE-PREFLIGHT.md"
+        "docs/governance/ACI-0346-MAIN-PROTECTION-MERGE-PREFLIGHT.md",
+        ".agents/work-items/agent-outputs/ACI-0346.json",
+        ".agents/work-items/evidence/ACI-0346-admin-snapshot.json",
+        ".agents/work-items/evidence/ACI-0346-administrator-action-plan.json",
+        ".agents/work-items/evidence/ACI-0346-check-app-bindings.json",
+        ".agents/work-items/evidence/ACI-0346-findings.json",
+        ".agents/work-items/evidence/ACI-0346-implementation-tests.json",
+        ".agents/work-items/evidence/ACI-0346-official-sources.json",
+        ".agents/work-items/evidence/ACI-0346-tests/admin-read.py",
+        ".agents/work-items/evidence/ACI-0346-tests/check-apps.py",
+        ".agents/work-items/evidence/ACI-0346-tests/managed-read-helper.py",
+        ".agents/work-items/evidence/ACI-0346-governance-checks.json"
       ],
       "release_batch_id": "B7",
       "target_environment": "https://clinic.boonai.cn/",
@@ -3869,8 +3891,8 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "AP034501 accepts exact9b remote execution receipts. Main admin protection/required-check preflight and403 classification in progress; merge/production gates remain.",
-      "next_action": "不同AI复核345执行证据与本地新metadata；owner签收后管理员规则/required检查核验及具体merge决定，临床生产另门禁。",
+      "blocked_reason": "AP034501 accepts exact9b execution metadata. 346 GET verifies repo admin=true and three403 explicit private protection plan entitlement blocker; actual enforcement/merge blocked pending owner product and rule decisions. New346 metadata independent review pending; clinical/runtime gates open.",
+      "next_action": "独立复核346诊断与方案；owner启用支持private保护能力，管理员读取旧规则与有效权限，owner具体配置/merge授权及强制负例验收；不重复源码或CI准备。",
       "historical_claims": []
     }
   ]

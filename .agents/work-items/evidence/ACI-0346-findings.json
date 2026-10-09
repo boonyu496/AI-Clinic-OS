@@ -1,0 +1,26 @@
+{
+  "result": "ADMIN_PREFLIGHT_COMPLETE_PROTECTION_GATE_BLOCKED_EXTERNAL_ENTITLEMENT",
+  "credential_repo_admin": true,
+  "three_API_403_classified_as_private_plan_requirement": true,
+  "raw_error_bodies_not_saved": true,
+  "not_proof_of_full_token_admin_endpoint_permissions": true,
+  "not_claiming_exact_account_plan_name": true,
+  "effective_rules_required_checks": "UNVERIFIED_AND_BLOCKED",
+  "PR_draft": true,
+  "main_unchanged": true,
+  "actual_two_CI_success": true,
+  "original27_refs_exact": true,
+  "observed_App_id": 15368,
+  "owner_subscription_and_policy_actions_required": true,
+  "next_plan_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0346-administrator-action-plan.json",
+    "integrity_sha256": "86bbc9126c032c18f15fe5c7e96cc37cb7418fce7d5eb1f560390c128e5acf05"
+  },
+  "source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0346-official-sources.json",
+    "integrity_sha256": "bd6863a7de0ffde7600200e85f6d112247d6a0d8604913abcbc98ab3414a369d"
+  },
+  "remote_mutated": false,
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "aacd930453b48a25b545ace628a45bfa068e9ac6dcf1887d8172f49e5be18731"
+}

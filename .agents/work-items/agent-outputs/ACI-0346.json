@@ -1,0 +1,157 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0346",
+  "correlation_id": "0346a001-2026-4316-a316-000000000002",
+  "causation_id": "0346a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0346-owner-execution-request.md",
+        "integrity_sha256": "55c6565912fbfc1b8bd6ea5ff017f8e41f5dd23ebb0c5dccc323e15238b13fd6",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Direct owner signing latest exact9b and mapped main-admin protection/merge preflight, no mutation authority."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "0346a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0346-implementation-tests.json",
+      "integrity_sha256": "54560bdcbe2a25379726ab8eadc8d9fbceb2c53dbbd67ac060f36b6d518e489f",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual fixed-repo GET/private protection capability diagnosis; configuration/merge not authorized or performed."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0346-MAIN-PROTECTION-MERGE-PREFLIGHT.md",
+      "integrity_sha256": "d676ee6266d717196bf3db789ef7b309d38e9c7055e2825fb8c53e8e8ad6241e",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual fixed-repo GET/private protection capability diagnosis; configuration/merge not authorized or performed."
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0346-administrator-action-plan.json",
+      "integrity_sha256": "86bbc9126c032c18f15fe5c7e96cc37cb7418fce7d5eb1f560390c128e5acf05",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual fixed-repo GET/private protection capability diagnosis; configuration/merge not authorized or performed."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0346-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0346-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "签收AP034501/exact9b；真实repo admin角色与三个403根因查明为private保护能力套餐阻断，PR3/main/27ref/真实CI及App来源核对、管理员具体方案与8未来验收负例完成；本新metadata待独立复核，实际保护门禁外部阻断。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0346-implementation-tests.json",
+      "integrity_sha256": "54560bdcbe2a25379726ab8eadc8d9fbceb2c53dbbd67ac060f36b6d518e489f",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual fixed-repo GET/private protection capability diagnosis; configuration/merge not authorized or performed."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0346-MAIN-PROTECTION-MERGE-PREFLIGHT.md",
+      "integrity_sha256": "d676ee6266d717196bf3db789ef7b309d38e9c7055e2825fb8c53e8e8ad6241e",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual fixed-repo GET/private protection capability diagnosis; configuration/merge not authorized or performed."
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0346-administrator-action-plan.json",
+      "integrity_sha256": "86bbc9126c032c18f15fe5c7e96cc37cb7418fce7d5eb1f560390c128e5acf05",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual fixed-repo GET/private protection capability diagnosis; configuration/merge not authorized or performed."
+    }
+  ],
+  "contracts_produced": [
+    "MainAdminProtectionCapabilityDiagnosisAndGovernedMergePreflight@ACI0346"
+  ],
+  "risk_and_fallback": "保护/rulesets产品能力未启用，强制required checks未验证；owner产品与具体规则/merge决定待办，不公开/付款/绕过。W04/W12及临床生产门禁GO_LIVE_WITHHELD。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "AP034501绑定exact43/VR/raw/self/Parent/tree/freeze，保留所有旧接受与共享source/index",
+      "固定GET重新核repo管理权限与main保护/rules/rulesets，403区分权限/产品套餐/未知，不泄露凭据或原错误body",
+      "PR3精确head b131/base main稳定/原27ref与真实两个CI上下文匹配；实际强制required checks未证实不称完成、不merge",
+      "给出原规则读取与保留、owner具体政策决策/权限/产品前置和配置后负例/回读验收矩阵，不绕保护或临床生产门禁；新metadata待独立复核"
+    ],
+    "blocked_by": [
+      "Independent exact new346 metadata review and own owner acceptance",
+      "Owner enables supported private protection capability; administrator reads original effective rules and confirms token permissions",
+      "Specific owner policy/configuration/merge authorization and actual enforcement acceptance",
+      "Clinical/configuration/signature/batch/production DB/runtime gates"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0346-implementation-tests.json",
+      "integrity_sha256": "54560bdcbe2a25379726ab8eadc8d9fbceb2c53dbbd67ac060f36b6d518e489f",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual fixed-repo GET/private protection capability diagnosis; configuration/merge not authorized or performed."
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0346-MAIN-PROTECTION-MERGE-PREFLIGHT.md",
+      "integrity_sha256": "d676ee6266d717196bf3db789ef7b309d38e9c7055e2825fb8c53e8e8ad6241e",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual fixed-repo GET/private protection capability diagnosis; configuration/merge not authorized or performed."
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0346-owner-execution-request.md",
+      "integrity_sha256": "55c6565912fbfc1b8bd6ea5ff017f8e41f5dd23ebb0c5dccc323e15238b13fd6",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual fixed-repo GET/private protection capability diagnosis; configuration/merge not authorized or performed."
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "50d2bc008690dd03452a8fcf3fb3afd938693a2a4321baeaf8e75d7a2a952a44"
+}

@@ -1,0 +1,157 @@
+{
+  "work_item_id": "ACI-0346",
+  "status": "DRAFT_NOT_EXECUTABLE_NOT_AUTHORIZED_CONFIGURATION",
+  "not_an_HTTP_payload": true,
+  "repository": "boonyu496/AI-Clinic-OS",
+  "target_ref": "refs/heads/main",
+  "actual_main_sha": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+  "actual_PR": {
+    "number": 3,
+    "url": "https://github.com/boonyu496/AI-Clinic-OS/pull/3",
+    "head_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+    "base_sha": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+    "draft": true,
+    "state": "open",
+    "merged": false,
+    "auto_merge": null,
+    "mergeable": true,
+    "mergeable_state": "clean",
+    "maintainer_can_modify": false,
+    "review_counts": {
+      "APPROVED": 0,
+      "CHANGES_REQUESTED": 0,
+      "COMMENTED": 0,
+      "DISMISSED": 0,
+      "PENDING": 0
+    }
+  },
+  "blocker": "PRIVATE_REPO_PROTECTION_PLAN_UNAVAILABLE",
+  "private_repo_must_remain_private": true,
+  "account_subscription_name_or_billing_not_read": true,
+  "actual_required_check_App_sources": [
+    {
+      "context": "agent-governance",
+      "integration_id": 15368
+    },
+    {
+      "context": "immutable-release-gates",
+      "integration_id": 15368
+    }
+  ],
+  "suggested_required_policy": {
+    "required_status_checks": [
+      {
+        "context": "agent-governance",
+        "integration_id": 15368
+      },
+      {
+        "context": "immutable-release-gates",
+        "integration_id": 15368
+      }
+    ],
+    "strict_up_to_date_base": true,
+    "allow_force_pushes": false,
+    "allow_deletions": false,
+    "admin_bypass": "DISALLOWED_PROPOSAL_OWNER_APPROVAL_REQUIRED",
+    "preserve_or_strengthen_existing_reviews": true,
+    "required_approving_review_count": "OWNER_DECISION_AFTER_EXISTING_RULE_READ_AND_DISTINCT_ELIGIBLE_REVIEWER_CHECK",
+    "bypass_actors": "NO_NEW_BYPASS_PROPOSED",
+    "merge_method": "OWNER_DECISION_PREFER_HISTORY_PRESERVING_MERGE_NO_REWRITE_OF_ACCEPTED_COMMITS",
+    "source_acceptance": "Exact published b131 AP034401/VR034401 and execution9b AP034501/VR034501; new merged source own exact provenance/approval remains applicable"
+  },
+  "ordered_actions": [
+    {
+      "owner": "project_owner",
+      "action": "Enable supported private-repo protection capability in GitHub account; current API response requires upgrade. No payment/visibility action performed by AI."
+    },
+    {
+      "owner": "administrator",
+      "action": "Re-read main protection/rules/rulesets; export full non-secret existing config before any authorized additive update; token read/write abilities must be independently confirmed."
+    },
+    {
+      "owner": "project_owner",
+      "action": "Approve exact policy diff, review count/eligible independent reviewer, admin enforcement, merge method and bounded PR3 head/base; do not silently set0 or weaken existing rules."
+    },
+    {
+      "owner": "administrator",
+      "action": "After explicit configuration authorization, install actual two required contexts tied to live GitHub Actions App15368; strict base, no force/deletion/bypass; preserve stronger rules."
+    },
+    {
+      "owner": "verification-release@independent",
+      "action": "Read back active effective main rules and requirement enforcement. Verify controlled negative cases in an owner-authorized isolated test scope; do not test direct main pushes or touch frozen tags."
+    },
+    {
+      "owner": "project_owner",
+      "action": "After all preconditions decide explicit PR3 merge; re-read exact head/base/checks at action time; draft stays until authorized ready/merge. CI success alone is insufficient."
+    },
+    {
+      "owner": "verification-release",
+      "action": "After authorized merge, record actual main merge SHA/tree/parents and inclusion32/source/CI, preserve rollback refs and require applicable fresh source acceptance. No deployment."
+    }
+  ],
+  "negative_acceptance_matrix": [
+    {
+      "case": "missing/failing required context",
+      "expected": "Merge denied by active required checks"
+    },
+    {
+      "case": "same context from wrong App",
+      "expected": "Merge denied by integration_id binding"
+    },
+    {
+      "case": "main advances after prior checks",
+      "expected": "Strict check requires updated base/reverification; exact base preflight stops"
+    },
+    {
+      "case": "PR head drifts",
+      "expected": "Exact requested accepted SHA mismatch stops before merge"
+    },
+    {
+      "case": "admin attempts bypass",
+      "expected": "Approved admin enforcement applies; no added bypass exception"
+    },
+    {
+      "case": "force/delete protected branch or frozen ref",
+      "expected": "Rules prevent unauthorized operation; test only specifically authorized expendable scope, nevermain/freeze"
+    },
+    {
+      "case": "insufficient independent GitHub approvals if required",
+      "expected": "Merge denied; local VR not impersonated as GitHub review"
+    },
+    {
+      "case": "old owner AP used for distinct merged source",
+      "expected": "Applicable exact source/approval binding rejects reuse without own governed acceptance"
+    }
+  ],
+  "sources": [
+    {
+      "title": "About protected branches",
+      "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+      "supports": [
+        "Private protection capability requires supported Pro/Team/Enterprise plan",
+        "Strict required status checks and expected App source",
+        "Admin enforcement and original review preservation"
+      ]
+    },
+    {
+      "title": "Available rules for rulesets",
+      "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets",
+      "supports": [
+        "Private rulesets capability requires supported plan"
+      ]
+    },
+    {
+      "title": "REST API endpoints for rules",
+      "url": "https://docs.github.com/en/rest/repos/rules",
+      "supports": [
+        "Required check context/integration identity and strict policy structure"
+      ]
+    }
+  ],
+  "production": "GO_LIVE_WITHHELD",
+  "remote_mutated": false,
+  "merge": false,
+  "private_visibility_changed": false,
+  "subscription_purchased": false,
+  "integrity_sha256": "b8b170a8ecbe934547c6cbafb2635e3b465a72a9e91810be239f27016ce135b7"
+}

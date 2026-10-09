@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-10-09T17:05:36.709821+08:00",
+  "sources": [
+    {
+      "title": "About protected branches",
+      "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+      "supports": [
+        "Private protection capability requires supported Pro/Team/Enterprise plan",
+        "Strict required status checks and expected App source",
+        "Admin enforcement and original review preservation"
+      ]
+    },
+    {
+      "title": "Available rules for rulesets",
+      "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets",
+      "supports": [
+        "Private rulesets capability requires supported plan"
+      ]
+    },
+    {
+      "title": "REST API endpoints for rules",
+      "url": "https://docs.github.com/en/rest/repos/rules",
+      "supports": [
+        "Required check context/integration identity and strict policy structure"
+      ]
+    }
+  ],
+  "no_quote_or_article_copy": true,
+  "integrity_sha256": "aa84981d7bb76e66d8b6be421a00ccaedf633136057c584f8f664f02727219c5"
+}
