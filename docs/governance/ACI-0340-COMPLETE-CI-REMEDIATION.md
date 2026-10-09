@@ -32,3 +32,7 @@ successor-inclusion-plan.json准备了旧scope全部873路径到当前875路径�
 首次完整verify在W00/W01/W12发现历史raw引用漂移；递归核查合计三个receipt中的五个原文件。新增独立custody capsule，只将引用URI转到Parent d64da298中哈希完全相同的旧字节；原receipt/AP/VR/tag/hash/commands/evidence_grade全部不改，追加original_implementation_receipt_ref和迁移清单，禁止将历史PASS称为本轮改动接受。共享原文件不改、原ledger引用保持。新软件仍待本批次接受，发布scope门禁未放行。
 
 - 最后强化fixture构造：13处调用在saveStagedRelease时就创建STAGED/DRAFT，helper对任何已发布状态直接拒绝，绝不倒退ACTIVE；新增不可重置发布批次测试。原246 expect/44标签仍全部保持，专项57通过。
+
+## 最终完整本地入口实证
+
+最终完整 `corepack pnpm verify` 在干净exact source `a097f0c38a7a12526dee672370b52998f9e9e11b` / tree `7c3a0cb37f393ecc0b3a7528b8439b2f33c986ae` 上实际exit0，覆盖治理/需求台账/恢复模拟/依赖审计/format/source-lint负例/全源码lint/typecheck/2328工作区测试/本地build。77真实DB测试未执行，历史ESLint129仍按原字节/指纹报告，原始ESLint不宣称exit0。回执见final-full-verify.json；本地输出sha索引标明非release。最终封存commit若仅追加这些证据/metadata，生产与控制输入须逐字节等同此验证source。本批次仅一次最终非实施者复核，scope接纳/真正remote与临床生产门禁继续保持。

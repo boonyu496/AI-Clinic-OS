@@ -1,7 +1,7 @@
 {
   "work_item_id": "ACI-0340",
   "implementation_principal": "codex@host",
-  "result": "CONSOLIDATED_LOCAL_CI_REPAIRS_IMPLEMENTED_FULL_VERIFY_PENDING",
+  "result": "CONSOLIDATED_LOCAL_VERIFY_PASS_AWAITING_ONE_INDEPENDENT_REVIEW",
   "format_targets": 20,
   "format_warnings_after": 0,
   "historical_eslint_errors_reported": 129,
@@ -87,6 +87,14 @@
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0340-historical-receipt-custody-index.json",
       "integrity_sha256": "83ab00e55d55f8c60f9c61d8a9446695e899d7dd393ae4c8f54db5351d6ea842"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0340-tests/final-full-verify.json",
+      "integrity_sha256": "1ca5434a837b95b0bdf2718c915fc5b86ba58580f6ebd2f9a70771775fd9fcc5"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0340-tests/local-build-output-index.json",
+      "integrity_sha256": "3a25367ffc805c566d63d0e3f8d5710eea5156345aba9be5fee2aeef8e3b8168"
     }
   ],
   "local_validation_build_executed": true,
@@ -96,8 +104,11 @@
   "no_deploy": true,
   "independent_review": "PENDING",
   "production": "GO_LIVE_WITHHELD",
-  "integrity_sha256": "6535e95ecea6961a1e52b75f19528c2000cf08211843d81434ad381ece363cfe",
+  "integrity_sha256": "0f06921f9f9ecfa9f4aa5bff85f6bae1683945df180cc4154598e2581635ce5c",
   "historical_receipt_uri_relocations": 5,
   "historical_receipt_capsules": 3,
-  "loader_regression_tests": 12
+  "loader_regression_tests": 12,
+  "full_verify_exit": 0,
+  "full_verify_source": "a097f0c38a7a12526dee672370b52998f9e9e11b",
+  "full_verify_source_tree": "7c3a0cb37f393ecc0b3a7528b8439b2f33c986ae"
 }

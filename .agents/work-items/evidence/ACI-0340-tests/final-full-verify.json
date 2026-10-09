@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0340",
+  "command": "corepack pnpm verify",
+  "exit_code": 0,
+  "source_sha": "a097f0c38a7a12526dee672370b52998f9e9e11b",
+  "source_tree": "7c3a0cb37f393ecc0b3a7528b8439b2f33c986ae",
+  "clean_exact_source": true,
+  "workspace_tests_pass": 2328,
+  "workspace_tests_skipped": 77,
+  "source_lint_tests": 11,
+  "source_lint": "PASS_ACTIVE_AND_NEW_CODE",
+  "original_eslint_historical_diagnostics_reported": 129,
+  "typecheck": "PASS",
+  "full_format": "PASS_ZERO_WARNINGS",
+  "local_build": "PASS",
+  "formal_release_build": false,
+  "original_local_dist_preserved_files": 1061,
+  "receipt_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0340-tests/full-verify.txt",
+    "integrity_sha256": "26b8db832b256ee3ab45002ea3d92f037e80b866bb3b76af62bea019a3839faa"
+  },
+  "completed_recorded_utc": "2026-10-09T04:50:51.339546+00:00",
+  "remote_ci_triggered": false,
+  "no_deploy": true,
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "10bc6d63c52e5deb1af352ac430e4c7f038e00642c825b17ff51058aac7dbcb5"
+}

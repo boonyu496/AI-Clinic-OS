@@ -32,14 +32,14 @@
   "evidence": [
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0340-implementation-tests.json",
-      "integrity_sha256": "406cdf978d77473c245a633bf4b67582124eef369e18c1e6855c7bbc6ebc4607",
+      "integrity_sha256": "ad9d027201f2b67273bc33ae327b73fa7d4656f8c2b83ab3ac2cbb6c757e1868",
       "kind": "test",
       "classification": "NO_PATIENT_DATA",
       "note": "集中本地CI因果返修/明确来源守卫/冻结历史诊断与未执行实际边界；无远端或生产行为"
     },
     {
       "uri": "repo://docs/governance/ACI-0340-COMPLETE-CI-REMEDIATION.md",
-      "integrity_sha256": "8054351057ff0064a044b354c32c456e3182412435ba968d68cfdf6ba9f87c4b",
+      "integrity_sha256": "72ede78b60fa05b7bbe867eea66db77aa0029b7fafe8e8382b103bae5f4bde38",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA",
       "note": "集中本地CI因果返修/明确来源守卫/冻结历史诊断与未执行实际边界；无远端或生产行为"
@@ -72,18 +72,18 @@
     ]
   },
   "claim_status": "DRAFT",
-  "summary": "集中完成20格式/冻结129历史lint守卫/16旧fixture失败与来源loader合同对齐；246原断言不变，2328工作区测试+161合同/57专项/typecheck/干净checkpoint build通过；77真实边界未执行，后继纳入准备而未激活，最后统一独立复核。 发布批次fixture不能重置，13处初始构造合法DRAFT，57专项保持原断言。",
+  "summary": "集中完成20格式/冻结129历史lint守卫/16旧fixture失败与来源loader合同对齐；246原断言不变，2328工作区测试+161合同/57专项/typecheck/干净checkpoint build通过；77真实边界未执行，后继纳入准备而未激活，最后统一独立复核。 发布批次fixture不能重置，13处初始构造合法DRAFT，57专项保持原断言。 最终clean exact完整pnpm verify exit0（2328 PASS/77真实DB未执行），统一一次复核，来源scope未激活。",
   "artifacts": [
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0340-implementation-tests.json",
-      "integrity_sha256": "406cdf978d77473c245a633bf4b67582124eef369e18c1e6855c7bbc6ebc4607",
+      "integrity_sha256": "ad9d027201f2b67273bc33ae327b73fa7d4656f8c2b83ab3ac2cbb6c757e1868",
       "kind": "test",
       "classification": "NO_PATIENT_DATA",
       "note": "集中本地CI因果返修/明确来源守卫/冻结历史诊断与未执行实际边界；无远端或生产行为"
     },
     {
       "uri": "repo://docs/governance/ACI-0340-COMPLETE-CI-REMEDIATION.md",
-      "integrity_sha256": "8054351057ff0064a044b354c32c456e3182412435ba968d68cfdf6ba9f87c4b",
+      "integrity_sha256": "72ede78b60fa05b7bbe867eea66db77aa0029b7fafe8e8382b103bae5f4bde38",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA",
       "note": "集中本地CI因果返修/明确来源守卫/冻结历史诊断与未执行实际边界；无远端或生产行为"
@@ -118,14 +118,14 @@
   "segregation_attestation": {
     "implementation_principal_ref": {
       "uri": "repo://.agents/work-items/evidence/ACI-0340-implementation-tests.json",
-      "integrity_sha256": "406cdf978d77473c245a633bf4b67582124eef369e18c1e6855c7bbc6ebc4607",
+      "integrity_sha256": "ad9d027201f2b67273bc33ae327b73fa7d4656f8c2b83ab3ac2cbb6c757e1868",
       "kind": "test",
       "classification": "NO_PATIENT_DATA",
       "note": "集中本地CI因果返修/明确来源守卫/冻结历史诊断与未执行实际边界；无远端或生产行为"
     },
     "validation_principal_ref": {
       "uri": "repo://docs/governance/ACI-0340-COMPLETE-CI-REMEDIATION.md",
-      "integrity_sha256": "8054351057ff0064a044b354c32c456e3182412435ba968d68cfdf6ba9f87c4b",
+      "integrity_sha256": "72ede78b60fa05b7bbe867eea66db77aa0029b7fafe8e8382b103bae5f4bde38",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA",
       "note": "集中本地CI因果返修/明确来源守卫/冻结历史诊断与未执行实际边界；无远端或生产行为"
@@ -139,5 +139,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "f02e09ca0e26cac87cdde19db64cffd482db82d07b396d72548f16a4e67bbf66"
+  "integrity_sha256": "68b361d6fee0738ceb26a24e1f67819382ae434bf23abcd50d5323ad1945ddf3"
 }

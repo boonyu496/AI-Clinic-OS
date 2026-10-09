@@ -766,7 +766,10 @@
         ".agents/work-items/evidence/ACI-0340-tests/pre-verify-check-handoffs.txt",
         ".agents/work-items/evidence/ACI-0340-tests/pre-verify-check-request-fulfillment.txt",
         ".agents/work-items/evidence/ACI-0340-tests/pre-verify-check-work-items.txt",
-        ".agents/work-items/evidence/ACI-0340-tests/stage-fixture-construction.mjs"
+        ".agents/work-items/evidence/ACI-0340-tests/stage-fixture-construction.mjs",
+        ".agents/work-items/evidence/ACI-0340-tests/final-full-verify.json",
+        ".agents/work-items/evidence/ACI-0340-tests/full-verify.txt",
+        ".agents/work-items/evidence/ACI-0340-tests/local-build-output-index.json"
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",
@@ -3035,7 +3038,10 @@
         ".agents/work-items/evidence/ACI-0340-tests/pre-verify-check-handoffs.txt",
         ".agents/work-items/evidence/ACI-0340-tests/pre-verify-check-request-fulfillment.txt",
         ".agents/work-items/evidence/ACI-0340-tests/pre-verify-check-work-items.txt",
-        ".agents/work-items/evidence/ACI-0340-tests/stage-fixture-construction.mjs"
+        ".agents/work-items/evidence/ACI-0340-tests/stage-fixture-construction.mjs",
+        ".agents/work-items/evidence/ACI-0340-tests/final-full-verify.json",
+        ".agents/work-items/evidence/ACI-0340-tests/full-verify.txt",
+        ".agents/work-items/evidence/ACI-0340-tests/local-build-output-index.json"
       ],
       "release_batch_id": "B7",
       "target_environment": "https://clinic.boonai.cn/",
