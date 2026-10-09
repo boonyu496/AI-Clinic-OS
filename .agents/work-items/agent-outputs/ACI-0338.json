@@ -1,0 +1,142 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0338",
+  "correlation_id": "0338a001-2026-4316-a316-000000000002",
+  "causation_id": "0338a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0338-owner-execution-request.md",
+        "integrity_sha256": "91e4b841921561f4d30c4899669c8bc2bc8421f104abcebfc0787ff166e5be3a",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "直接下一任务授权，只在exact main隔离副本诊断安全CI子项不跑build/修改remote"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "0338a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0338-implementation-tests.json",
+      "integrity_sha256": "06bf5ef53b9e1f3e7f4faaa63eabd778ded8f58a4dfbafc65066faee5d2cca94",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Exact remote main安全静态诊断与真实日志固定白名单元数据；无raw日志/credential或源/远端修改"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0338-REMOTE-CI-SAFE-DIAGNOSIS.md",
+      "integrity_sha256": "7e66a03a79c0792b1e9b06d21f8d43b5f9ca88f027d0b0623e8d3a2b3d0526b3",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Exact remote main安全静态诊断与真实日志固定白名单元数据；无raw日志/credential或源/远端修改"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0338-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0338-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "Exact remote main安全静态三项PASS；真实CI格式警告10路径与同版本Prettier3.9.6本地只读检查exit1完全一致，10文件在accepted e5字节也相同；已定位format:check阻断并给新后继最小返修/必补验证，本地150通过，不改源/远端，不认定CI绿或实现修复。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0338-implementation-tests.json",
+      "integrity_sha256": "06bf5ef53b9e1f3e7f4faaa63eabd778ded8f58a4dfbafc65066faee5d2cca94",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Exact remote main安全静态诊断与真实日志固定白名单元数据；无raw日志/credential或源/远端修改"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0338-REMOTE-CI-SAFE-DIAGNOSIS.md",
+      "integrity_sha256": "7e66a03a79c0792b1e9b06d21f8d43b5f9ca88f027d0b0623e8d3a2b3d0526b3",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Exact remote main安全静态诊断与真实日志固定白名单元数据；无raw日志/credential或源/远端修改"
+    }
+  ],
+  "contracts_produced": [
+    "RemoteCISafeFailureDiagnosis@ACI0338"
+  ],
+  "risk_and_fallback": "修复必须新候选保留accepted版本，format阻断不说明后续lint/typecheck/test/build已过；4 vulnerabilities计数不作完整依赖安全结论；不跑build/生产边界，不保存rawCI日志/secret，GO_LIVE_WITHHELD。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "AP-033701/独立VR/exact39/raw/self/tag绑定，原共享保全",
+      "精确remote main SHA/tree/安全命令与verify顺序绑定，可重复错误信号及未执行子项明确",
+      "根因/定位/最小有边界修复/必补测试与remote步骤证据和本地环境差异分开，不猜未证明原因",
+      "诊断回放/本地150/schema/治理/精确候选/中文交接齐备，源/远端/签名/临床生产权限不变，新候选独立复核"
+    ],
+    "blocked_by": [
+      "Independent exact diagnosis review and owner acceptance",
+      "Authorized clean successor format remediation/protected integration and actual new-source CI",
+      "Actual configuration/clinical/signature/production DB recovery/batch/runtime gates"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0338-implementation-tests.json",
+      "integrity_sha256": "06bf5ef53b9e1f3e7f4faaa63eabd778ded8f58a4dfbafc65066faee5d2cca94",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Exact remote main安全静态诊断与真实日志固定白名单元数据；无raw日志/credential或源/远端修改"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0338-REMOTE-CI-SAFE-DIAGNOSIS.md",
+      "integrity_sha256": "7e66a03a79c0792b1e9b06d21f8d43b5f9ca88f027d0b0623e8d3a2b3d0526b3",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Exact remote main安全静态诊断与真实日志固定白名单元数据；无raw日志/credential或源/远端修改"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0338-owner-execution-request.md",
+      "integrity_sha256": "91e4b841921561f4d30c4899669c8bc2bc8421f104abcebfc0787ff166e5be3a",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Exact remote main安全静态诊断与真实日志固定白名单元数据；无raw日志/credential或源/远端修改"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "04a8f3e3b5a94d878c7af26c52de8f9460ecc7461b26b6be5b25774bcd667385"
+}

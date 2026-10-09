@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0338",
+  "correlation_id": "0338a001-2026-4316-a316-000000000002",
+  "causation_id": "0338a001-2026-4316-a316-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0338-owner-execution-request.md",
+        "integrity_sha256": "91e4b841921561f4d30c4899669c8bc2bc8421f104abcebfc0787ff166e5be3a",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "直接下一任务授权，只在exact main隔离副本诊断安全CI子项不跑build/修改remote"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "0338a001-2026-4316-a316-000000000001",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0338-owner-execution-request.md",
+      "integrity_sha256": "91e4b841921561f4d30c4899669c8bc2bc8421f104abcebfc0787ff166e5be3a",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "直接下一任务授权，只在exact main隔离副本诊断安全CI子项不跑build/修改remote"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0338-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0338-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W02/W24 REL-01/REL-03：exact remote main隔离源码中安全verify子项独立诊断，捕捉可重复失败和最小返修/集成方案，不运行build/临床边界或修改源/远端。",
+  "non_goals": [
+    "不改源/业务/控制/schema/selector/registry/旧AP/VR/tag，不改或弱化失败测试",
+    "不跑含build/Provider/Patient/DB的完整verify、不触发CI/PR/push/merge/规则变更/部署/SSH，不动Clinic服务",
+    "不输出保存secret/原始CI日志，不把local诊断或旧SHA成功当新source remote绿灯，B1/临床门禁保持"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0338.json",
+    ".agents/work-items/task-requests/ACI-0338.json",
+    ".agents/work-items/agent-outputs/ACI-0338.json",
+    ".agents/work-items/evidence/ACI-0338-*",
+    ".agents/work-items/handoffs/ACI-0338.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/ACI-0337.json",
+    ".agents/work-items/handoffs/ACI-0337.md",
+    ".agents/work-items/approvals/ACI-0337-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0337-*",
+    ".agents/work-items/validation-reports/ACI-0337-VR-033701.*",
+    "docs/governance/ACI-0338-REMOTE-CI-SAFE-DIAGNOSIS.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".gitattributes",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md"
+  ],
+  "forbidden_actions": [
+    "不改源/业务/控制/schema/selector/registry/旧AP/VR/tag，不改或弱化失败测试",
+    "不跑含build/Provider/Patient/DB的完整verify、不触发CI/PR/push/merge/规则变更/部署/SSH，不动Clinic服务",
+    "不输出保存secret/原始CI日志，不把local诊断或旧SHA成功当新source remote绿灯，B1/临床门禁保持"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0338-owner-execution-request.md",
+      "integrity_sha256": "91e4b841921561f4d30c4899669c8bc2bc8421f104abcebfc0787ff166e5be3a",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "直接下一任务授权，只在exact main隔离副本诊断安全CI子项不跑build/修改remote"
+    }
+  ],
+  "expected_outputs": [
+    "AP-033701/独立VR/exact39/raw/self/tag绑定，原共享保全",
+    "精确remote main SHA/tree/安全命令与verify顺序绑定，可重复错误信号及未执行子项明确",
+    "根因/定位/最小有边界修复/必补测试与remote步骤证据和本地环境差异分开，不猜未证明原因",
+    "诊断回放/本地150/schema/治理/精确候选/中文交接齐备，源/远端/签名/临床生产权限不变，新候选独立复核"
+  ],
+  "acceptance_criteria": [
+    "AP-033701/独立VR/exact39/raw/self/tag绑定，原共享保全",
+    "精确remote main SHA/tree/安全命令与verify顺序绑定，可重复错误信号及未执行子项明确",
+    "根因/定位/最小有边界修复/必补测试与remote步骤证据和本地环境差异分开，不猜未证明原因",
+    "诊断回放/本地150/schema/治理/精确候选/中文交接齐备，源/远端/签名/临床生产权限不变，新候选独立复核"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "75c7044d28cf82160cba6d021a131ccc184fee659a4c82f04bee648264bbbc1e"
+}

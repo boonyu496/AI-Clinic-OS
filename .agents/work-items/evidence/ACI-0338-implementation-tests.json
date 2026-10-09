@@ -1,0 +1,67 @@
+{
+  "work_item_id": "ACI-0338",
+  "implementation_principal": "codex@host",
+  "result": "DIAGNOSED_REMOTE_FORMAT_CHECK_FAILURE_REPAIR_NOT_IMPLEMENTED",
+  "remote_head": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+  "remote_tree": "62fe89c7edbb3354452a32576a136555d91a2527",
+  "remote_run": 37170407764,
+  "remote_job": 111342055392,
+  "remote_raw_log_sha256": "7c61651e2c02da6498c51a2519c74e1cb1f586dbab665a6f8ffff9fee8f3dc25",
+  "safe_prefix_pass": 3,
+  "format_expected_failure_exit": 1,
+  "actual_ci_matching_warning_paths": [
+    "docs/20-GO-LIVE-ROLLBACK.md",
+    "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
+    "docs/adr/ADR-019-VOID-REFUND-REVERSAL-AND-DAILY-CLOSE.md",
+    "docs/adr/ADR-039-FULL-SYSTEM-REHEARSAL-AND-EVIDENCE-GO-LIVE-GATES.md",
+    "docs/adr/ADR-040-OFFICIAL-REFERENCE-CANDIDATE-CURATION.md",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.json",
+    "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md",
+    "services/integration/src/domain/clinical-records.test.ts"
+  ],
+  "same_accepted_source_bytes": 10,
+  "local_contract_tests": 150,
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0338-tests/ci-sanitized-diagnostic.json",
+      "integrity_sha256": "b212b9a3f75c7fa7a80691235e670d79c05a577af43bd7a8c9c611477e8a37ad"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0338-tests/static-prefix-results.json",
+      "integrity_sha256": "5b8c66528e010ac178adac848394b1ddc92c690f56765f1df31436fc03c11917"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0338-tests/format-reproduction.json",
+      "integrity_sha256": "7291d0fec398c773ac85cc8f24f3410aba34e14cc0abbaedc58a9269d4e1432a"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0338-tests/ci-log-memory-diagnostic.py",
+      "integrity_sha256": "6610d739a861170adf4ee35aceb403320dd01b65d3bc790d943784e87550c7e5"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0338-tests/static-prefix-diagnostic.py",
+      "integrity_sha256": "cdc8032ff27b02bd8ec8c4960a8975a769dd78f2129699dd75ab46875ceb25dd"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0338-tests/format-reproduce.py",
+      "integrity_sha256": "6abc30705675f09ab25937033c3ac15bd7f62cce85a99999a3e8e7b8cf20919d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0338-tests/local-contract-tests.txt",
+      "integrity_sha256": "ff0c18a2f5c82155d083d2c2738109b5c833877143ad2b7ce81f35fde5441faf"
+    }
+  ],
+  "source_modified": false,
+  "raw_log_saved_or_printed": false,
+  "credential_saved_or_printed": false,
+  "remote_mutated": false,
+  "ci_triggered": false,
+  "full_verify_executed": false,
+  "no_build": true,
+  "no_deploy": true,
+  "independent_review": "PENDING",
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "cc30177c640945f1cc63bc5f11d72de296dbc0d315b77039f1b80bac68364b06"
+}

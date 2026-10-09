@@ -1,0 +1,51 @@
+{
+  "remote_main_sha": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+  "tree": "62fe89c7edbb3354452a32576a136555d91a2527",
+  "source_root": "/var/tmp/clinic-aci0338-main-diagnosis/source",
+  "command": [
+    "/mnt/c/Temp/aci0332-runtime/node-v22.14.0-linux-x64/bin/node",
+    "/mnt/c/Users/陈雨/.codex/worktrees/aci0323-w11-verification/Clinic Management System/node_modules/prettier/bin/prettier.cjs",
+    "--check",
+    "."
+  ],
+  "prettier_version": "3.9.6",
+  "prettier_cli_sha256": "6e922134a3c76fd4de202959bb6aef50bde0c994148075003a15569b7197906e",
+  "prettier_version_matches_exact_main": true,
+  "node_version": "v22.14.0",
+  "exit_code": 1,
+  "elapsed_seconds": 14.883,
+  "warning_paths": [
+    "docs/20-GO-LIVE-ROLLBACK.md",
+    "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
+    "docs/adr/ADR-019-VOID-REFUND-REVERSAL-AND-DAILY-CLOSE.md",
+    "docs/adr/ADR-039-FULL-SYSTEM-REHEARSAL-AND-EVIDENCE-GO-LIVE-GATES.md",
+    "docs/adr/ADR-040-OFFICIAL-REFERENCE-CANDIDATE-CURATION.md",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.json",
+    "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md",
+    "services/integration/src/domain/clinical-records.test.ts"
+  ],
+  "matches_actual_remote_ci_warning_paths": true,
+  "same_bytes_in_accepted_source": [
+    "docs/20-GO-LIVE-ROLLBACK.md",
+    "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
+    "docs/adr/ADR-019-VOID-REFUND-REVERSAL-AND-DAILY-CLOSE.md",
+    "docs/adr/ADR-039-FULL-SYSTEM-REHEARSAL-AND-EVIDENCE-GO-LIVE-GATES.md",
+    "docs/adr/ADR-040-OFFICIAL-REFERENCE-CANDIDATE-CURATION.md",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.json",
+    "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md",
+    "services/integration/src/domain/clinical-records.test.ts"
+  ],
+  "different_bytes_in_accepted_source": [],
+  "git_clean_before_after": true,
+  "raw_ci_log_saved_or_printed": false,
+  "source_modified": false,
+  "full_verify_executed": false,
+  "build_executed": false,
+  "remote_mutated": false,
+  "ci_triggered": false,
+  "production_accessed": false
+}

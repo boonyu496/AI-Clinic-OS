@@ -173,3 +173,8 @@ AP-033501冻结b57ce928；[自包含源码/接受材料恢复](./governance/ACI-
 ## ACI-0336签收与ACI-0337真实remote对账
 
 AP-033601冻结8569源材料恢复；[远端main/CI/保护只读对账](./governance/ACI-0337-REMOTE-CI-READONLY-RECONCILIATION.md)（DRAFT/待独立复核）实际main业务77缺/89异、控制24缺/12异，release工作流缺/CI失败/保护403未核验，不推送合并或上线。
+
+
+## ACI-0337签收与ACI-0338安全CI诊断
+
+AP-033701冻结adbd真实remote差异记录；[精确main失败诊断](./governance/ACI-0338-REMOTE-CI-SAFE-DIAGNOSIS.md)（DRAFT/待独立复核）真实日志与同版本formatter复现10路径/exit1，三个静态项通过。下一新后继格式返修/受控集成，不认定CI已绿。

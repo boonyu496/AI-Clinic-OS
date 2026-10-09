@@ -20590,3 +20590,8 @@ AP-033501/freeze签收原b57/独立VR/exact43/raw/self/tag；新0336AWAITING_VAL
 ## codex@host | 2026-10-09T02:37:28.592775+00:00 | ACI-0336签收与ACI-0337真实remote对账
 
 AP-033601/freeze签收原8569/独立VR/exact38/raw/self/tag，仅源材料恢复。新0337AWAITING_VALIDATION；既有GitHub private repo全部GET，不触发/改remote/输出保存凭据/headers/错误body或CI日志。实际main 1c9522e60d0894de447ddf71324cc75f0e9a301c稳定/full tree，对accepted e5业务707同/77缺/89异、控制124同/24缺/12异，immutable release workflow缺；当前head CI failure，job steps只最终Run repository verification失败，细子项未定位。保护/rules403未核验不当无保护证明，e5 commit API422不可达不推定隐历史无存在；本地150非remoteCI，固定snapshot重放与4负例通过。没有控制/业务/schema/服务/医疗归属/确认/权限/审计变更，不build/push/merge/deploy/SSH/provider/Patient/生产DB；精确候选/治理/共享保全另补记。下一非实施者复核真实读结果，再受控干净集成/CI失败子项诊断；remote写入及CI触发/规则变更需具体授权，B1七项/W04-W12 PARTIAL、GO_LIVE_WITHHELD。建议karpathy-guidelines；CI明确返修可用diagnosing-bugs。
+
+
+## codex@host | 2026-10-09T03:12:19.202556+00:00 | ACI-0337签收与ACI-0338安全CI诊断
+
+AP-033701/freeze签收adbd41a954b725d30967f6209be9b68329d8dd9b/VR-033701/exact39/raw/self/tag。0338 AWAITING_VALIDATION，main 1c9522e60d0894de447ddf71324cc75f0e9a301c实际失败job日志只在内存GET提取raw hash/已跟踪白名单/固定格式错误及退出码，不输出落盘raw/credential/URL。exact main前三安全静态项PASS，Prettier3.9.6只读check全源exit1/10路径与CI一致/前后clean，明确format:check阻断，10文件在accepted e5同字节，给新后继最小修复/必补测试，不改旧源或宣称CI绿。本地150 PASS/0skip非远端CI；schema/治理/精确候选/共享保全另补。变更仅0337签收和0338工单/诊断/evidence/doc/路线/总账/交接，业务/控制/API/migration/依赖/医疗归属/权限/审计/确认不变。不跑完整verify/build/SSH，不push/PR/merge/部署/改保护/触发CI，不访问Provider/Patient/生产DB，不动Clinic服务。下一非实施者复核再所有者、新授权后继格式返修/受控集成，B1七项/W04-W12 PARTIAL、GO_LIVE_WITHHELD。建议diagnosing-bugs/karpathy-guidelines。

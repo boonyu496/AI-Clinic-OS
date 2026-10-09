@@ -1,0 +1,37 @@
+{
+  "remote_main_sha": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+  "job_id": 111342055392,
+  "log_http_status": 200,
+  "raw_log_sha256": "7c61651e2c02da6498c51a2519c74e1cb1f586dbab665a6f8ffff9fee8f3dc25",
+  "raw_log_bytes": 26021,
+  "script_headers": [],
+  "tracked_format_warning_paths": [
+    "docs/20-GO-LIVE-ROLLBACK.md",
+    "docs/26-N3-PRE-PILOT-GATES-FIELD-PACK.md",
+    "docs/adr/ADR-019-VOID-REFUND-REVERSAL-AND-DAILY-CLOSE.md",
+    "docs/adr/ADR-039-FULL-SYSTEM-REHEARSAL-AND-EVIDENCE-GO-LIVE-GATES.md",
+    "docs/adr/ADR-040-OFFICIAL-REFERENCE-CANDIDATE-CURATION.md",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.json",
+    "docs/governance/FULL-SYSTEM-G1-WORK-ITEM-QUEUE.md",
+    "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.json",
+    "docs/governance/FULL-SYSTEM-PRODUCTION-SCOPE-LEDGER.md",
+    "services/integration/src/domain/clinical-records.test.ts"
+  ],
+  "format_style_issue_summary_observed": true,
+  "exit_codes": [
+    1,
+    1
+  ],
+  "dependency_summary": [
+    {
+      "vulnerabilities_count": 4
+    }
+  ],
+  "raw_log_saved_or_printed": false,
+  "free_text_error_saved_or_printed": false,
+  "signed_download_url_saved_or_printed": false,
+  "credential_saved_or_printed": false,
+  "ci_triggered": false,
+  "remote_mutated": false,
+  "production_accessed": false
+}

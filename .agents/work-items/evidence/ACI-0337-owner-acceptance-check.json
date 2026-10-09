@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "candidate": "adbd41a954b725d30967f6209be9b68329d8dd9b",
+  "paths": 39,
+  "acceptance": "AP-033701",
+  "tag": "freeze/aci-0337-remote-ci-readonly-20261009",
+  "remote_ci_green": false,
+  "deployment_authorized": false
+}

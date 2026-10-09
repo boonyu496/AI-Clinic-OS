@@ -450,3 +450,8 @@ AP-033501/freeze接受b57原件准备。0336把原exact source e5及冻结来源
 ## ACI-0336签收与ACI-0337真实remote前置
 
 AP-033601/freeze接受8569源码材料恢复。0337真实GET发现main包含差异/缺immutable release workflow/最终verify失败、保护403/source422访问边界。下一不同AI exact复核只读证据，再受控干净保护集成候选及具体CI子项诊断，写remote/触发CI/PR/push/merge/admin保护变更须具体授权，不从本读取扩推。真实配置/临床资料/签名/恢复/批次/runtime门禁继续保持。
+
+
+## ACI-0337签收与ACI-0338 CI失败定位
+
+AP-033701/freeze接受adbd远端只读缺口。0338 actual job日志白名单与exact main Prettier3.9.6复现同10路径/exit1，已定位format:check；三个安全静态项PASS，不表示完整verify通过。下一不同AI exact诊断复核，PASS交所有者，再新授权后继治理工单修复这10文件版式/保留accepted原件及TS断言、核JSON结构/完整formatter/适用测试；受控干净集成、新source真实CI与保护生效另行满足，不从本诊断扩推远端/部署权限。B1七项/W04-W12 PARTIAL、GO_LIVE_WITHHELD。
