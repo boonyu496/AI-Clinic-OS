@@ -1,0 +1,22 @@
+[
+  {
+    "name": "unstable_head",
+    "rejected": true,
+    "error_body_or_credentials_recorded": false
+  },
+  {
+    "name": "truncated_tree",
+    "rejected": true,
+    "error_body_or_credentials_recorded": false
+  },
+  {
+    "name": "duplicate_path",
+    "rejected": true,
+    "error_body_or_credentials_recorded": false
+  },
+  {
+    "name": "invalid_blob",
+    "rejected": true,
+    "error_body_or_credentials_recorded": false
+  }
+]

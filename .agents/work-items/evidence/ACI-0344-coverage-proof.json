@@ -1,0 +1,917 @@
+{
+  "work_item_id": "ACI-0344",
+  "source_sha": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+  "source_tree": "34890a7ad35c03c62ba244ea11156834a5477d62",
+  "actual_remote_main": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+  "main_is_ancestor_of_accepted_source": true,
+  "initial_unregistered_paths": 69,
+  "accepted_present_paths": 64,
+  "accepted_absent_paths": 5,
+  "rows": [
+    {
+      "path": "apps/doctor-web/drug-import-ocr-assets.ts",
+      "remote_main_blob": null,
+      "accepted_source_blob": "449cdb7879fb1f6f171fd7b0f9351e71484a8981",
+      "accepted_source_raw_sha256": "9ca46e38922a375ded14060c019681b34918ba1f5f26b71e221e04f321d0d3df",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "apps/doctor-web/package.json",
+      "remote_main_blob": "900fdd44578d41caa29462063a3ee1756b0d5f9d",
+      "accepted_source_blob": "de8ff17547a3df9ac2e1a7a54eb211a848782df1",
+      "accepted_source_raw_sha256": "3eb2036255e0130b24b9bdcafdc81c53577fb316b4f2749ee81f51ec73406cac",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "apps/doctor-web/src/App.session-restore.test.tsx",
+      "remote_main_blob": "b02c1fc5d81f7ab794c79cc8bd2fc55c22b89c0e",
+      "accepted_source_blob": "d4ea565af2e6935095344aabf672157085cabb9c",
+      "accepted_source_raw_sha256": "3fbe198fa8e8834bbaf5a923cd8d06567bb4238fc40e91d916b44fde00b5a1f8",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "apps/doctor-web/src/App.test.tsx",
+      "remote_main_blob": "a4a848f9ad0d4dfb9170eeea0c4963e5d1483e27",
+      "accepted_source_blob": "600ed1c8dda2cb9a7977f75b5add4da8e40198d8",
+      "accepted_source_raw_sha256": "63914542c26b7c6b878aee70a4a14bf7e925879579cc0c571956ce8ea9b699f0",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "apps/doctor-web/src/AppClinicalScribePanel.test.tsx",
+      "remote_main_blob": "f2a8148a1b9438b94aedb22eee0c4c739cecaf23",
+      "accepted_source_blob": null,
+      "accepted_source_raw_sha256": null,
+      "action": "PRESERVE_ACCEPTED_SOURCE_ABSENCE",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "apps/doctor-web/src/AppClinicalScribePanel.tsx",
+      "remote_main_blob": "524d6b462bf414f471e44be3d144758b7d2baed5",
+      "accepted_source_blob": null,
+      "accepted_source_raw_sha256": null,
+      "action": "PRESERVE_ACCEPTED_SOURCE_ABSENCE",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "apps/doctor-web/src/assets/figma/scribe-capture-marks.tsx",
+      "remote_main_blob": "8bf4cdbb708f531e6b8820b6c78f13d93cdf1254",
+      "accepted_source_blob": null,
+      "accepted_source_raw_sha256": null,
+      "action": "PRESERVE_ACCEPTED_SOURCE_ABSENCE",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "apps/doctor-web/src/auth/StaffAuthShell.tsx",
+      "remote_main_blob": "74eab721db345032bb3bb23c0a3f2487a1bdd52e",
+      "accepted_source_blob": "3356900c560d0abd5c7520bb7c53dc954c09194b",
+      "accepted_source_raw_sha256": "d39b260ccea63a3f683a33fd2ba06cbd9e11146a16e2409034ce61c5ce694601",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "apps/doctor-web/src/auth/oidc-client.ts",
+      "remote_main_blob": "4f0e58d8155c2dc8e4814eccf43f71dc04adfc52",
+      "accepted_source_blob": "5b30f37fbfaa552987415687c9050167741a56d2",
+      "accepted_source_raw_sha256": "e5f3238b26ac97981b33a8778caca8dde73c9835ef71bc6d73394c66e8b412a2",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "apps/doctor-web/src/clinical-scribe/artifact-idempotency.test.ts",
+      "remote_main_blob": "e8b28a6f9f0c4b7def5ada07fd7a2743115a3c82",
+      "accepted_source_blob": null,
+      "accepted_source_raw_sha256": null,
+      "action": "PRESERVE_ACCEPTED_SOURCE_ABSENCE",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "apps/doctor-web/src/clinical-scribe/artifact-idempotency.ts",
+      "remote_main_blob": "085e1bfb786a95831191add902df4e9174e648d8",
+      "accepted_source_blob": null,
+      "accepted_source_raw_sha256": null,
+      "action": "PRESERVE_ACCEPTED_SOURCE_ABSENCE",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+      "remote_main_blob": "98a161e10809b904a0d54014e33061eb37b85b9b",
+      "accepted_source_blob": "8ed1ca70fc41582b023fcf6107f8d00e262a01e0",
+      "accepted_source_raw_sha256": "69412bf6b475b1a0001d1e2171b7b73693a8a5634b91e81bb041063d1e65ee0c",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "apps/doctor-web/src/pages/DrugCatalogManualDialog.tsx",
+      "remote_main_blob": null,
+      "accepted_source_blob": "6d73b1b0896eb8b05c873cd2b33fd0d2c15cd632",
+      "accepted_source_raw_sha256": "16d318a95577cc68b07c04ebfb297a4885126028ec38b8d4680523edd45c2c72",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "apps/doctor-web/src/pages/drug-import-document-ocr.test.ts",
+      "remote_main_blob": null,
+      "accepted_source_blob": "c0d703b6c0531a10d0c20ca0624db9a4c3fbdf2f",
+      "accepted_source_raw_sha256": "f112082d2a0f487313b82636a1db7f890c74ba56f9444ac4c42435eefa922cb1",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "apps/doctor-web/src/pages/drug-import-document-ocr.ts",
+      "remote_main_blob": null,
+      "accepted_source_blob": "65105ddb05c5f6db23daf2e09cf1ada05a3d4c4b",
+      "accepted_source_raw_sha256": "0a24b0dfa54e98607052cec23bb869b2d51b1a6d1bbb934fc30fdb9c06ffe562",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "apps/doctor-web/src/pages/drug-import-image-ocr.ts",
+      "remote_main_blob": null,
+      "accepted_source_blob": "5505d93b55a2f6272129579170e36b5fe3bcff49",
+      "accepted_source_raw_sha256": "bccdd5cc2ccde68647b1615cc1cfebba6ddb6b57cfbdbc0f1f6bfdc1c1fb9f82",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "apps/doctor-web/src/pages/drug-import-spreadsheet.test.ts",
+      "remote_main_blob": null,
+      "accepted_source_blob": "787951c2e4e8f0c99290d340ecab57389916479b",
+      "accepted_source_raw_sha256": "7f98866fb709c15470867a9cfbc8fa7515b3162754e362ee71843d4b9f6791e9",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "apps/doctor-web/src/pages/drug-import-spreadsheet.ts",
+      "remote_main_blob": null,
+      "accepted_source_blob": "04b87d9b5b54e318b78989571694b93df250f271",
+      "accepted_source_raw_sha256": "04a1f6411a4d7361ce6e8c030ab8b00a075b19f798ecfe996278112bfbb0110b",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/DoctorWorkspaceView.test.tsx",
+      "remote_main_blob": null,
+      "accepted_source_blob": "125e2c96c180584395c3d071bf39ac435a353f97",
+      "accepted_source_raw_sha256": "ffe7813878752b5dc655d35c2882eea04ea0b073af0775a6fea0a2d7a26d1da9",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/DoctorWorkspaceView.tsx",
+      "remote_main_blob": "64f848b6d231a904ed798439b55fe67e0d6669d2",
+      "accepted_source_blob": "e2a3593d9655cf9312b90c4ddb706ffb36d78b7b",
+      "accepted_source_raw_sha256": "ac3b3a5560745dff243a105bed52b822b6897351cf585801e664d9a19834e61a",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/WorkspaceChrome.tsx",
+      "remote_main_blob": "3b304902f7040559fc954c681ef1af29592e70a0",
+      "accepted_source_blob": "4a1361e46cc6c20499701e31aae254f2fb32003a",
+      "accepted_source_raw_sha256": "d60d678a717a46421227443ff5322480965d682f8f60f00d00e4ee476c9ff7b9",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/prescription-usage-copy.ts",
+      "remote_main_blob": "d505c3519d83f38cb0e707b2bdbbea23fefa6cb5",
+      "accepted_source_blob": "4cba27657e385af66d7b2ba3315bf7c8667bf4f4",
+      "accepted_source_raw_sha256": "70e8f79364cb0fdf776e3cfa656579480140c15fb4887c8b512e8b4a4e8731ee",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "apps/doctor-web/src/workspace/visit-v4-status.ts",
+      "remote_main_blob": "4cd362440c041ed7f6e2f9596481f0e883099bc5",
+      "accepted_source_blob": "3e8326e36ae367f5fb167ee22a4eb0d37a85699c",
+      "accepted_source_raw_sha256": "8cc298d66d35e9a637b3f1f548725c2ca6e5e5e33c52af7137e3957861fc422e",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "apps/doctor-web/testing/drug-import/index.html",
+      "remote_main_blob": null,
+      "accepted_source_blob": "13395c1299b4b33dbb5a16f75b16b53eea5cdcb1",
+      "accepted_source_raw_sha256": "5126b4eb44e3cd422c79c51891aece1b901a31a3868c2b2649ba98d082227871",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "apps/doctor-web/testing/drug-import/main.tsx",
+      "remote_main_blob": null,
+      "accepted_source_blob": "0fd7ea7193e26ef82249f22ad4aa53c9d3bfd385",
+      "accepted_source_raw_sha256": "c1f08813ba2b2d2f54337f6cf721d8d89661a085025d32dbb6aad04321e90470",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "apps/doctor-web/testing/drug-import/vite.config.ts",
+      "remote_main_blob": null,
+      "accepted_source_blob": "c6de32921b6456ecb04eb425077a4e7add62a5df",
+      "accepted_source_raw_sha256": "88e6042c24b805808369382c7ba29ab0b8fb77fc53f4fe15c8e9a27794dd7d03",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "apps/doctor-web/vite.config.ts",
+      "remote_main_blob": "33fe92952a63f07f15fcd398c8b90aba1e6851ef",
+      "accepted_source_blob": "5bddc7ace278bf3e2a89cff2d8107598459aec94",
+      "accepted_source_raw_sha256": "cd61d12eaa92aa8f8011cc55528a616410f9f24e16448856d82e3e7f5fc3674b",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "infra/docker/cloud-test/dex-web/templates/approval.html",
+      "remote_main_blob": "39877337736a0a5a3d58a52db573d0c8a05de855",
+      "accepted_source_blob": "780250f10732d4e9680671b302a8514bee577271",
+      "accepted_source_raw_sha256": "e689320dcef8988b25144e1484fc100c8b4446968c3b2f11d568518fc5fbd094",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "infra/docker/cloud-test/dex-web/templates/header.html",
+      "remote_main_blob": "e3a26acc5e11ae3c5058c259c7d69af09929032f",
+      "accepted_source_blob": "368a5ea30d782d470146c86a8682d0b13e60bf1e",
+      "accepted_source_raw_sha256": "946b3705621c500e7c8f5043178cdefdbaafa348d3094f52ccfa642f2204cb4a",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "infra/docker/dex.production.yaml.example",
+      "remote_main_blob": "11d92fe4ccc9bf16aa2ba521b5bcdeb3ca013f78",
+      "accepted_source_blob": "c3bc5bda0aeccf18f3bb25c2993bb80b62cecc45",
+      "accepted_source_raw_sha256": "671825c7a851423e4018f872c55ab373804fdfbdbe939e620c0ca7f7fb8584e5",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "infra/docker/erpnext-lab/README.md",
+      "remote_main_blob": "90c00c061dce4993552b43ccdd22efda339d0aea",
+      "accepted_source_blob": "2c8dc2a565ea51073c0561f40c236266bd6a9a51",
+      "accepted_source_raw_sha256": "01ad4341384851dcf769562056e41941d23b6344dfb1f41a323ed80493b25b18",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "infra/docker/erpnext-lab/bootstrap-drug-import-lab.py",
+      "remote_main_blob": null,
+      "accepted_source_blob": "b80099374b2a67cee53f4016365b29190060bb6d",
+      "accepted_source_raw_sha256": "d94a77ad2e64803d1414d34262a91aec4d309b9b4ef680dbfb866cace8c21f45",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "infra/docker/erpnext-lab/compose.drug-import-db-test.yml",
+      "remote_main_blob": null,
+      "accepted_source_blob": "489234607d2c135107ba20986976d8f7bbf1e022",
+      "accepted_source_raw_sha256": "dfab6c7d8aefed797ca888a1ed92f365c8153299a22c2198a89be15cf6b67b6e",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "infra/docker/production/dex-web/templates/approval.html",
+      "remote_main_blob": "39877337736a0a5a3d58a52db573d0c8a05de855",
+      "accepted_source_blob": "780250f10732d4e9680671b302a8514bee577271",
+      "accepted_source_raw_sha256": "e689320dcef8988b25144e1484fc100c8b4446968c3b2f11d568518fc5fbd094",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "infra/docker/production/dex-web/templates/header.html",
+      "remote_main_blob": "e3a26acc5e11ae3c5058c259c7d69af09929032f",
+      "accepted_source_blob": "368a5ea30d782d470146c86a8682d0b13e60bf1e",
+      "accepted_source_raw_sha256": "946b3705621c500e7c8f5043178cdefdbaafa348d3094f52ccfa642f2204cb4a",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "infra/docker/production/dex.yaml.example",
+      "remote_main_blob": "7ba05257b4f4978d57e221587ae8f6c387c97bce",
+      "accepted_source_blob": "62c206a46ae87b00b151754c3cf46e4e9efe0199",
+      "accepted_source_raw_sha256": "9c1bf0e85daef6481f3d6dc73879e51bd474573d69576ea1b91d98d3dd478360",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "remote_main_blob": "238406a785b604c317548849b0b9042c5c29f21d",
+      "accepted_source_blob": "a4d82930b7bf596113041bbec69a7bca2a756897",
+      "accepted_source_raw_sha256": "ccaa4273a0168e964321326e184d27b8ab7dafab0e51dc743ab653254f9a8ce3",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/migrations/0068_drug_intake_shelf_location_and_ocr_draft.sql",
+      "remote_main_blob": null,
+      "accepted_source_blob": "a148412a646af7fda9ec93f8d2595f9bfa336bc4",
+      "accepted_source_raw_sha256": "ee20eeda9f658d6e34147127faad8722e5d364a89a0ed8da7dfd84cd63cc0b85",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/migrations/0069_drug_purchase_receipt_intent.sql",
+      "remote_main_blob": null,
+      "accepted_source_blob": "0e28409ffc117f6d5dca44f30758c4220e00d98c",
+      "accepted_source_raw_sha256": "268a1b0864635d81714d1e57e0af7b72e7efd2b231c79139ff7e41d02f303148",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/migrations/0070_drug_intake_draft_review.sql",
+      "remote_main_blob": null,
+      "accepted_source_blob": "bc31a26122e915c16dcf63532460d315dc21a0e0",
+      "accepted_source_raw_sha256": "84525338246920c27da267b8d85aec36492d43aded9ae5c8901e0552b9271cfb",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/migrations/0071_drug_supplier_import_audit.sql",
+      "remote_main_blob": null,
+      "accepted_source_blob": "3ece286e5b1685d876a5fb36f013a2ae00005c13",
+      "accepted_source_raw_sha256": "eaa66c2da24a352598917902a1e57ec3a49b5a8e8d4821f541857969aea30d30",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/migrations/0072_drug_import_scoped_references.sql",
+      "remote_main_blob": null,
+      "accepted_source_blob": "286d2e05e7ec511d5679953cab365b993d546341",
+      "accepted_source_raw_sha256": "0fe53451abdd0ab2f64e8b9dc4f47add64dda5ab41b356a83465a26cfbb47f6e",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/migrations/0073_drug_receipt_revision.sql",
+      "remote_main_blob": null,
+      "accepted_source_blob": "6f34e4f91fe6ba3eecdea68935197e89dfb6796e",
+      "accepted_source_raw_sha256": "7f941b0bffdcbcd42485e07d06014348004376dfef839026b7a4cb71d2a2f6c9",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/src/adapters/erpnext/erpnext-rest-drug-import-writer.ts",
+      "remote_main_blob": null,
+      "accepted_source_blob": "c6c44d30b0570d67d948a335a59f16fb9c591a25",
+      "accepted_source_raw_sha256": "b9e5e82bea14dc0b5922a474c7c5c354c1eae0a18e070204eba502f6680abc8a",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/src/adapters/erpnext/in-memory-erpnext-item-intake-writer.ts",
+      "remote_main_blob": null,
+      "accepted_source_blob": "498eede8b707872db02852f561f90c2bc4b80671",
+      "accepted_source_raw_sha256": "5812e6a35635669cd9814f099e44f18622b9eb24580fd81dee035265ce013a94",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/src/app.ts",
+      "remote_main_blob": "f88e69541decafc5759a48394dff8cfefba36467",
+      "accepted_source_blob": "c622aeaeab677fba4449f747294623f06131d2ce",
+      "accepted_source_raw_sha256": "2d5d89fe0910697d7ce8df2e8e9af6650536f17a0d4f977216ba9fb1984f9838",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/src/database/local-drug-catalog-provider.ts",
+      "remote_main_blob": "de4566a6d2fa3f4a5dc361fe3ccfc00ad643c3d3",
+      "accepted_source_blob": "ffe8ac1006c38bf230bd19173ea943d6f4068f5f",
+      "accepted_source_raw_sha256": "0c4de8ee009e1a8243b9dfb5a9f5f0a62d44ae924a35c17740ae05e89838d3c2",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/src/database/local-drug-catalog-writer.test.ts",
+      "remote_main_blob": null,
+      "accepted_source_blob": "da4c379883910b38de6f9c52d66434312dd5c6ea",
+      "accepted_source_raw_sha256": "1466951f7ffbe22bfa0d47c8aadeedbc3c065a7bf9288a90b42415fbd56666fa",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/src/database/local-drug-catalog-writer.ts",
+      "remote_main_blob": null,
+      "accepted_source_blob": "e3c70fdcf1f89d318b1179287b2c7873f27a4ae7",
+      "accepted_source_raw_sha256": "85cf5452470b915345392f0b736ae300ef7900a517542df84426189c9ab029da",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/src/database/purchase-drug-intake-store.ts",
+      "remote_main_blob": null,
+      "accepted_source_blob": "f571227d986445a2473f0a4c739b9787d9f64102",
+      "accepted_source_raw_sha256": "6eb5b7260e6a4953c90b967ffc9d7dacabde2c817acd6986451aa03ce131b85d",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/src/domain/authorization-actions.ts",
+      "remote_main_blob": "0a5d42bc11f17ffcc403170b9d5b497bfc6d3c37",
+      "accepted_source_blob": "b56e16baa22ce1c430e1613b26e846df878afdfb",
+      "accepted_source_raw_sha256": "df5e1de96014c9ba1444cfd25462fe741fd979e0423fa897c928623614081daf",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/src/domain/authorization.test.ts",
+      "remote_main_blob": "88fe945c1c01136b2d97f0e497ff4b0c42e1d58f",
+      "accepted_source_blob": "6bae0c459e0f1f1ff3c07cfec79968ca0102eda1",
+      "accepted_source_raw_sha256": "4799179c59306a90ec9771d4e7b19343fe7b54a918276f37cc8e6951d4721bc9",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/src/domain/dispensing.ts",
+      "remote_main_blob": "29bec1a50185876f724ced9bed05378a9ee912e9",
+      "accepted_source_blob": "ff468dd8da658e4ed13f3673302827c73bf7aea1",
+      "accepted_source_raw_sha256": "027f3b71aecf0bf5435a6d3f0f761eb0748dfa4fe2e5033c7aa556bc0dec9795",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/src/domain/drug-catalog.ts",
+      "remote_main_blob": "f7639c0876edd6b5a1ae39c657626843bf7b56b0",
+      "accepted_source_blob": "8d81ca5fb33c0d34208ff097d063135c9ef0f816",
+      "accepted_source_raw_sha256": "eda9babc683ad25990a11c2333fd23005f6421b5ced901bdf8129dceaca47992",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/src/domain/drug-intake-shelf.test.ts",
+      "remote_main_blob": null,
+      "accepted_source_blob": "ac1b0c9c5bb2bb246a9769045db9b38dc5da26d0",
+      "accepted_source_raw_sha256": "0d82382f1c0c57b0463209806c81cc64581d13af498e66bfd3aa89b85d031868",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/src/domain/drug-intake-shelf.ts",
+      "remote_main_blob": null,
+      "accepted_source_blob": "fdaaa1372150f09ca3106a42cdbff124500f02f6",
+      "accepted_source_raw_sha256": "c840805924e6eba4fd9a2bd8756eeec4b94f437b520eda214f6dcb788a0cf47f",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/src/ports/drug-catalog-writer.ts",
+      "remote_main_blob": null,
+      "accepted_source_blob": "7c851a7f5b3560fdf652d1950505579d2f9e2882",
+      "accepted_source_raw_sha256": "7157707e7edf17296fbdb4e0444b76849ea5ce1f5698876f7f2b526175616a6a",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/src/ports/erpnext-item-intake-writer.ts",
+      "remote_main_blob": null,
+      "accepted_source_blob": "82c58d3136453b9eae80573c39ef1c6dea17309c",
+      "accepted_source_raw_sha256": "a67a2b8096b6828b18f6c78ebe964efd28b6c5fcf818c7a20eb02002ef80ac37",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/src/routes/clinic-admin-drug-intake.test.ts",
+      "remote_main_blob": null,
+      "accepted_source_blob": "785c83c202d2855dd0b6d6d1d8565248f68e0f0d",
+      "accepted_source_raw_sha256": "e60944f46b27e0cc86cb1e0ef08e20562ff93df063aae0304600a5a003e3ed6e",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/src/routes/clinic-admin.test.ts",
+      "remote_main_blob": "18ba17886297da739a7dfd23c913958b57fb9735",
+      "accepted_source_blob": "ba63d1d549dab29d4f6db40c4d52dd33f5e0c8aa",
+      "accepted_source_raw_sha256": "2b722a86d61787d4e1d1ba28bf1f8bc8c6cd5f5869b45bd011417e53ec5eb1b4",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/src/routes/clinic-admin.ts",
+      "remote_main_blob": "14d0ae69c52e5bf5692a6ec8ba347108ec80e7a2",
+      "accepted_source_blob": "b9754067dc9eb2f18f98b7410c416ff5133c06b8",
+      "accepted_source_raw_sha256": "21072356fe8d8ee26fc27dbb57167a17df467b6b67877d5372c0a3f274284e9e",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/src/routes/doctor-workspace.test.ts",
+      "remote_main_blob": "7e3e9a7e3e7093f21ba10c0ddcb42eb69ad99369",
+      "accepted_source_blob": "0b88ecf3c4c9af737d7b3defb6b1bb7d3e632183",
+      "accepted_source_raw_sha256": "a4b3b44b4e9d13ddaf7323d6044c3edf78c62ad6cc1146c416489f11ed53d818",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/src/routes/doctor-workspace.ts",
+      "remote_main_blob": "3871a575705b194df5a9460ab71307f6b889a51b",
+      "accepted_source_blob": "6ced30818cbc30c8a08d06505eb48c4e9f1ecdbc",
+      "accepted_source_raw_sha256": "d07ad12dd54f230f3e090b6a567484a4bdf5f5a2921fa1ce7f1aeeec6303794a",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/src/routes/drug-catalog.ts",
+      "remote_main_blob": "8c4b4920694e772818d294c72e7e1810b0d155f9",
+      "accepted_source_blob": "6f4ba95952cc7bb0818f76231b6e580104f40775",
+      "accepted_source_raw_sha256": "84df5a8eaadc01264705b5f65c5cdb785580ce298bfe1f4b690ebd55774b191d",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/src/testing/beijing-dual-host-production-bom.test.ts",
+      "remote_main_blob": "49bf644bffc7f6eabf340aa3b2f048bdd2a64a19",
+      "accepted_source_blob": "5d9d8a5e233407419de769d687772c46887061a8",
+      "accepted_source_raw_sha256": "a68006cc7ebd83813d47b551ba1878805d04e67ef21da245bc522a5839e3bf6e",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/src/testing/live/drug-import-postgres.live.test.ts",
+      "remote_main_blob": null,
+      "accepted_source_blob": "a4d9817570faee3128ce35b3b72aac1a4edda0aa",
+      "accepted_source_raw_sha256": "61db02b66e520cde1310fb6ada391f3e008f0e0e9294156ef1004ee1396af88e",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/src/testing/live/drug-import.live.test.ts",
+      "remote_main_blob": null,
+      "accepted_source_blob": "91963df1e227a7ff7720df2c5729c9b7efaf7c8d",
+      "accepted_source_raw_sha256": "5d2fb2ded8a8369f050a9a1a58588bd0b7444534bc10cb131b86c7093a62a665",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/src/testing/live/serve-drug-import-lab.ts",
+      "remote_main_blob": null,
+      "accepted_source_blob": "a4b6418300b08522094beecc6b683505076205c6",
+      "accepted_source_raw_sha256": "f54854ae565a947c2e1c45777ec7daf3b1cad0131e12074a3adbe4459ba92af9",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    },
+    {
+      "path": "services/integration/src/testing/production-dex-template.test.ts",
+      "remote_main_blob": "ef343d648e22313a333109f84e2be77965507ea0",
+      "accepted_source_blob": "fe303826408008d23a1eb6233d3d4140af324294",
+      "accepted_source_raw_sha256": "90c568f42dca153e3790936cf12bab7901dfb891be1f4904e1eca5ed8124f98e",
+      "action": "PRESERVE_ACCEPTED_SOURCE_BYTES",
+      "acceptance_ref": {
+        "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+        "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+      },
+      "acceptance_candidate": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "new_code_write_authorized": false
+    }
+  ],
+  "scope": "CUMULATIVE_PR_INCLUSION_ATTRIBUTION_ONLY_NO_NEW_IMPLEMENTATION",
+  "no_new_behavior_or_control_writes": true,
+  "old_acceptances_preserved": true,
+  "authoritative_source_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json",
+    "integrity_sha256": "188987594be0a238ff0d4417d57597b71cdececc089f172a682d95eeb0f626fb"
+  },
+  "integrity_sha256": "893333d03063da99e86c04cbd5bd5c4ff61d684903192182540faff92b2f88fc"
+}

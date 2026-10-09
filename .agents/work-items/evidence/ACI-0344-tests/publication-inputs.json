@@ -1,0 +1,39 @@
+{
+  "repository": "boonyu496/AI-Clinic-OS",
+  "observation_utc": "2026-10-09T07:29:52.204549+00:00",
+  "main_sha": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+  "all_remote_tags_read": true,
+  "tags": [
+    {
+      "name": "stage02-gate0-rc-366b97b",
+      "commit_sha": "366b97badf2d821acd5caf4550b2743cbaf1b965"
+    }
+  ],
+  "planned_branch": "codex/aci0344-remote-ci-integration-preflight",
+  "planned_branch_http_status": 404,
+  "planned_branch_sha": null,
+  "requests": [
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/tags?per_page=100&page=1",
+      "http_status": 200,
+      "error_body_logged": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/heads/codex/aci0344-remote-ci-integration-preflight",
+      "http_status": 404,
+      "error_body_logged": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/branches/main",
+      "http_status": 200,
+      "error_body_logged": false
+    }
+  ],
+  "all_get": true,
+  "remote_mutated": false,
+  "ci_triggered": false,
+  "secret_saved": false
+}
