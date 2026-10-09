@@ -1,0 +1,104 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-034201",
+  "work_item_id": "ACI-0342",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INTEGRATION",
+  "commit_or_tree_ref": "e59dceb54f027e17bba0aaa0a28dd67bc0d2372b",
+  "commands": [
+    "git worktree add --detach C:/Temp/clinic-aci0342-review-e59dceb5 e59dceb54f027e17bba0aaa0a28dd67bc0d2372b",
+    "node .agents/scripts/check-release-gate.mjs",
+    "node .agents/scripts/release-gate.test.mjs",
+    "node .agents/scripts/request-fulfillment.test.mjs",
+    "node .agents/scripts/source-lint.test.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base ef1dfe5b2a3a37c3db131ff37d74e2f7377890a1"
+  ],
+  "results": [
+    {
+      "command": "fresh detached checkout & exact candidate verification (e59dceb5, parent d0553456, base ef1dfe5b, tree 9d2efb96)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0342-VR-034201.md",
+        "integrity_sha256": "4457f89686d1f00391d1539d6996598c624f59e490182263409df1da7204e83a"
+      }
+    },
+    {
+      "command": "all 205 changed files strictly within allowed_paths (zero unauthorized production implementation or control script changes)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0342-VR-034201.md",
+        "integrity_sha256": "4457f89686d1f00391d1539d6996598c624f59e490182263409df1da7204e83a"
+      }
+    },
+    {
+      "command": "successor scope preflight verification (24 accepted records, 32 mandatory obligations, 875 business paths, 163 control paths matching git blobs)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0342-VR-034201.md",
+        "integrity_sha256": "4457f89686d1f00391d1539d6996598c624f59e490182263409df1da7204e83a"
+      }
+    },
+    {
+      "command": "release-gate truthful check verification (exit 1 RELEASE_GATE=FAIL RELEASE_SCOPE_AWAITING_ACCEPTANCE truthfully recorded, zero bypass)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0342-VR-034201.md",
+        "integrity_sha256": "4457f89686d1f00391d1539d6996598c624f59e490182263409df1da7204e83a"
+      }
+    },
+    {
+      "command": "contract regression suites (release-gate 45, request-fulfillment 25, source-lint 11 tests all PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0342-VR-034201.md",
+        "integrity_sha256": "4457f89686d1f00391d1539d6996598c624f59e490182263409df1da7204e83a"
+      }
+    },
+    {
+      "command": "governance checks (check-governance, check-work-items, check-handoffs 211, check-sensitive-logs, check-request-fulfillment 205 paths PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0342-VR-034201.md",
+        "integrity_sha256": "4457f89686d1f00391d1539d6996598c624f59e490182263409df1da7204e83a"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate SHA e59dceb54f027e17bba0aaa0a28dd67bc0d2372b verified in clean isolated worktree",
+    "Review base ef1dfe5b and direct parent d0553456 relationships verified",
+    "205 files 100% matched with allowed_paths; zero business or control script diff",
+    "ACI-0341 AP-034101 and accepted freeze records verified",
+    "24 accepted versions and frozen original work items preserved byte-for-byte",
+    "Successor scope preflight passed with 24 records, 32 obligations, 875 files, 163 controls",
+    "Release gate accurately blocks with RELEASE_SCOPE_AWAITING_ACCEPTANCE without pre-activating",
+    "All contract tests pass; all 8 JSON self-hashes valid"
+  ],
+  "unverified_items": [
+    "本证据严格为 Registry 预检通过但激活暂扣（SCOPE_PREFLIGHT_VERIFIED_ACTIVATION_WITHHELD），非 Scope 激活生效",
+    "选择器中 activation_acceptance_ref 为 null，门禁真实返回 RELEASE_SCOPE_AWAITING_ACCEPTANCE",
+    "真实西药说明书原件与官方许可包尚未取得（licensePack 仍为 null）",
+    "官方 2022 现行诊断目录全量原件未取得",
+    "完整 W12 与 W04 保持 PARTIAL，依赖门禁 W06/W13/W16 绝不越过，GO_LIVE_WITHHELD 保持",
+    "严格不代项目所有者进行最终验收，等待 project_owner@ai-clinic-os 人工门禁审查"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0342-VR-034201.md",
+      "integrity_sha256": "4457f89686d1f00391d1539d6996598c624f59e490182263409df1da7204e83a"
+    }
+  ],
+  "integrity_sha256": "9aa1cbb985a82508cbfbe29639adfcf20d8eb3aa831600ab95b0bbfcd39670a0"
+}

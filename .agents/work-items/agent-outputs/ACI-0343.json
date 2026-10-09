@@ -1,0 +1,156 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0343",
+  "correlation_id": "0343a001-2026-4316-a316-000000000002",
+  "causation_id": "0343a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0343-owner-execution-request.md",
+        "integrity_sha256": "b0ad74b1d0e8a7d4722d52c2a771d20171ca9c92f7a6cb01d9e32d8bdeaace32",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "所有者同一交付链扩大后继授权；local验证build/离线恢复不是正式release"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "0343a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0343-implementation-tests.json",
+      "integrity_sha256": "d24cbfc26dfb7298cf6053ada7dea69f413cfd65490895a44648021a3c4384ee",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实接受来源/localverify/离线源码恢复，不是新source批准/DB恢复或production"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0343-INTEGRATED-SOURCE-PREPARATION.md",
+      "integrity_sha256": "ef1ed65f679ac5354f070319d2ce09444c529a9eddd211ddc82bbe90a1d616e0",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实接受来源/localverify/离线源码恢复，不是新source批准/DB恢复或production"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0343-readiness/result.json",
+      "integrity_sha256": "efd7eae06ecae50405e080e53629abe437a1f94fa71a835801be79434da00943",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实接受来源/localverify/离线源码恢复，不是新source批准/DB恢复或production"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0343-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0343-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "签收AP-034201；scope真实自身AP受控激活32/875/163及12拒绝、161Linux；clean checkpoint全pnpm verify/typecheck/2328PASS77skip/localbuild、自包含源码证据恢复、全30需求8批次保留，新整包待独立复核。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0343-implementation-tests.json",
+      "integrity_sha256": "d24cbfc26dfb7298cf6053ada7dea69f413cfd65490895a44648021a3c4384ee",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实接受来源/localverify/离线源码恢复，不是新source批准/DB恢复或production"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0343-INTEGRATED-SOURCE-PREPARATION.md",
+      "integrity_sha256": "ef1ed65f679ac5354f070319d2ce09444c529a9eddd211ddc82bbe90a1d616e0",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实接受来源/localverify/离线源码恢复，不是新source批准/DB恢复或production"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0343-readiness/result.json",
+      "integrity_sha256": "efd7eae06ecae50405e080e53629abe437a1f94fa71a835801be79434da00943",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实接受来源/localverify/离线源码恢复，不是新source批准/DB恢复或production"
+    }
+  ],
+  "contracts_produced": [
+    "AcceptedScopeActivationAndIntegratedSourcePreparation@ACI0343"
+  ],
+  "risk_and_fallback": "新metadata/source自身VR/AP未齐；actual remoteCI/保护/临床许可/配置/签名/DB恢复/runtime保持，GO_LIVE_WITHHELD，不发布。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "AP-034201精确绑定205路径/原Parent/tree/raw/self/VR034201和freeze，独立81与实施161分列",
+      "隔离selector仅activation_acceptance_ref变化；原完整registry24/32/875及163控制和原件字节保持，来源入口PASS；缺/旧/错AP、原件/源码/控制漂移拒绝",
+      "整套pnpm verify在记录的干净checkpoint执行，适用Linux161/0skip；明确局测与77真实边界未执行，不升级集成/E2E/production",
+      "源码Git bundle自包含恢复，无原对象依赖；真AP/VR原件POSIX恢复、损坏拒绝；全30需求/8批次与外部阻断归属明示",
+      "schema/治理/格式/lint/精确ledger及共享保全、三层中文交接完整，新候选待不同AI复核与所有者，非发布"
+    ],
+    "blocked_by": [
+      "Independent exact ACI-0343 review and its own owner acceptance",
+      "Actual remoteCI/protection and clinical/source/license/configuration/signature/batch/production DB/runtime gates"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0343-implementation-tests.json",
+      "integrity_sha256": "d24cbfc26dfb7298cf6053ada7dea69f413cfd65490895a44648021a3c4384ee",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实接受来源/localverify/离线源码恢复，不是新source批准/DB恢复或production"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0343-INTEGRATED-SOURCE-PREPARATION.md",
+      "integrity_sha256": "ef1ed65f679ac5354f070319d2ce09444c529a9eddd211ddc82bbe90a1d616e0",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实接受来源/localverify/离线源码恢复，不是新source批准/DB恢复或production"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0343-owner-execution-request.md",
+      "integrity_sha256": "b0ad74b1d0e8a7d4722d52c2a771d20171ca9c92f7a6cb01d9e32d8bdeaace32",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实接受来源/localverify/离线源码恢复，不是新source批准/DB恢复或production"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "fc6fbe85d4faf9c200458689be8433f012f869c2841a04aef7f5f0562c6276a1"
+}

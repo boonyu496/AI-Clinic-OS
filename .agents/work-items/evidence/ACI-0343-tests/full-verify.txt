@@ -1,0 +1,392 @@
+$ corepack pnpm validate:agent-governance && corepack pnpm validate:request-fulfillment && corepack pnpm test:request-fulfillment && corepack pnpm validate:work-items && corepack pnpm validate:handoffs && corepack pnpm scan:sensitive-logs && corepack pnpm validate:deployment-security && corepack pnpm test:recovery-drill && corepack pnpm test:migration-lab && corepack pnpm test:p0-rehearsal && corepack pnpm test:pilot-monitor && corepack pnpm test:go-live-decision && corepack pnpm audit:dependencies && corepack pnpm format:check && corepack pnpm test:source-lint && corepack pnpm lint && corepack pnpm typecheck && corepack pnpm test && corepack pnpm build
+$ node .agents/scripts/check-governance.mjs
+AGENT_GOVERNANCE_CONSTRUCTION=PASS
+agents=13
+schemas=5
+mode=CONTROLLED_WORK_ITEMS_AND_CI
+automatic_runtime=DEFERRED
+$ node .agents/scripts/check-request-fulfillment.mjs
+REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=NOT_CHECKED_LOCAL_ONLY
+$ node --test .agents/scripts/request-fulfillment.test.mjs
+TAP version 13
+# warning: in the working copy of 'apps/doctor-web/src/Unregistered.tsx', LF will be replaced by CRLF the next time Git touches it
+# Subtest: registered open requirement and complete plan mappings pass
+ok 1 - registered open requirement and complete plan mappings pass
+  ---
+  duration_ms: 12.357
+  ...
+# Subtest: unregistered changed button/API is rejected; exact registered path passes
+ok 2 - unregistered changed button/API is rejected; exact registered path passes
+  ---
+  duration_ms: 5.0503
+  ...
+# Subtest: no release target or batch is rejected by the actual schema/checker
+ok 3 - no release target or batch is rejected by the actual schema/checker
+  ---
+  duration_ms: 4.2985
+  ...
+# Subtest: fake completion without evidence cannot pass
+ok 4 - fake completion without evidence cannot pass
+  ---
+  duration_ms: 7.6692
+  ...
+# Subtest: unapproved scope exclusion cannot pass
+ok 5 - unapproved scope exclusion cannot pass
+  ---
+  duration_ms: 8.0506
+  ...
+# Subtest: accepted but not released remains open and cannot be closed
+ok 6 - accepted but not released remains open and cannot be closed
+  ---
+  duration_ms: 30.921
+  ...
+# Subtest: tampering same named PASS bytes is rejected
+ok 7 - tampering same named PASS bytes is rejected
+  ---
+  duration_ms: 16.9627
+  ...
+# Subtest: invented self hash rejected even if raw reference was recomputed
+ok 8 - invented self hash rejected even if raw reference was recomputed
+  ---
+  duration_ms: 17.534
+  ...
+# Subtest: self review and wrong candidate/scope/approval chain rejected
+ok 9 - self review and wrong candidate/scope/approval chain rejected
+  ---
+  duration_ms: 18.5017
+  ...
+# Subtest: nested evidence byte corruption rejected
+ok 10 - nested evidence byte corruption rejected
+  ---
+  duration_ms: 13.4678
+  ...
+# Subtest: production claims fail closed pending W02 runtime verifier
+ok 11 - production claims fail closed pending W02 runtime verifier
+  ---
+  duration_ms: 16.9518
+  ...
+# Subtest: unknown state, extra property and fake document downgrade rejected
+ok 12 - unknown state, extra property and fake document downgrade rejected
+  ---
+  duration_ms: 4.151
+  ...
+# Subtest: dependency cycle and missing mapping rejected
+ok 13 - dependency cycle and missing mapping rejected
+  ---
+  duration_ms: 6.723
+  ...
+# Subtest: scope drop and erased requirement compared to base cannot pass
+ok 14 - scope drop and erased requirement compared to base cannot pass
+  ---
+  duration_ms: 3.8466
+  ...
+# Subtest: accepted status cannot be silently reset after acceptance
+ok 15 - accepted status cannot be silently reset after acceptance
+  ---
+  duration_ms: 12.3001
+  ...
+# Subtest: a fabricated PASS receipt with only a source document is rejected
+ok 16 - a fabricated PASS receipt with only a source document is rejected
+  ---
+  duration_ms: 8.8199
+  ...
+# Subtest: implementation artifact bytes cannot drift after local testing
+ok 17 - implementation artifact bytes cannot drift after local testing
+  ---
+  duration_ms: 16.9083
+  ...
+# Subtest: path traversal and repo escape rejected without reading outside
+ok 18 - path traversal and repo escape rejected without reading outside
+  ---
+  duration_ms: 5.3858
+  ...
+# Subtest: no execution authority, unknown components or unclaimed WorkItem cannot cover code
+ok 19 - no execution authority, unknown components or unclaimed WorkItem cannot cover code
+  ---
+  duration_ms: 3.6309
+  ...
+# Subtest: new approved requirement can be appended without editing the frozen original plan
+ok 20 - new approved requirement can be appended without editing the frozen original plan
+  ---
+  duration_ms: 15.6503
+  ...
+# Subtest: new requirement decision cannot change its approved release target
+ok 21 - new requirement decision cannot change its approved release target
+  ---
+  duration_ms: 8.9702
+  ...
+# Subtest: real git CLI refuses an unregistered new button commit
+ok 22 - real git CLI refuses an unregistered new button commit
+  ---
+  duration_ms: 937.2059
+  ...
+# Subtest: actual CLI with git base refuses all four contract-negative classes
+ok 23 - actual CLI with git base refuses all four contract-negative classes
+  ---
+  duration_ms: 1919.1874
+  ...
+# Subtest: CI and root verification invoke the same gate, with full checkout and explicit base
+ok 24 - CI and root verification invoke the same gate, with full checkout and explicit base
+  ---
+  duration_ms: 0.5699
+  ...
+# Subtest: CLI fails closed for missing or invalid diff source
+ok 25 - CLI fails closed for missing or invalid diff source
+  ---
+  duration_ms: 169.5203
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3347.5258
+$ node .agents/scripts/check-work-items.mjs
+CONSTRUCTION_WORK_ITEMS=PASS
+mode=CONTROLLED_WORK_ITEMS_AND_CI
+automatic_runtime=DISABLED
+$ node .agents/scripts/check-handoffs.mjs
+HANDOFF_CONTINUITY=PASS
+tasks=212
+$ node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs
+SENSITIVE_LOG_SCAN_SELFTEST=PASS
+SENSITIVE_LOG_SCAN=PASS
+$ node infra/security/validate-deployment-security.mjs --self-test && node infra/security/validate-deployment-security.mjs && node infra/security/scan-loopback-ports.mjs --self-test
+ACI-0134 / ACI-0296 deployment security validator self-test: PASS
+ACI-0134 deployment security baseline: PASS (development/test scope only)
+ACI-0296 network perimeter validation: PASS (TLSv1.2/1.3, HSTS, port isolation)
+ACI-0134 loopback port scanner self-test: PASS
+$ node infra/operations/recovery-lab/run-recovery-drill.mjs --self-test
+ACI-0302 recovery drill self-test: PASS
+$ node scripts/migration-lab/run-migration-lab.mjs --self-test
+ACI-0135 migration lab self-test: PASS
+$ node testing/rehearsal/run-p0-rehearsal.mjs --self-test
+{
+  "ok": true,
+  "evidenceGrade": "TESTED",
+  "classification": "SYNTHETIC_TEST_ONLY",
+  "correlationId": "339130e2-3b97-44b0-b5d5-aa72eb64adb9",
+  "soloSteps": 16,
+  "microOk": true,
+  "degradedOk": true,
+  "forbiddenBlocked": 10,
+  "notClaimed": [
+    "INTEGRATION-VERIFIED",
+    "E2E-VERIFIED",
+    "PRODUCTION-READY",
+    "BROWSER_E2E",
+    "REAL_MEDPLUM",
+    "REAL_ERPNEXT"
+  ]
+}
+$ node infra/operations/pilot-monitor/run-pilot-monitor.mjs --self-test
+{
+  "ok": true,
+  "evidenceGrade": "TESTED",
+  "classification": "SYNTHETIC_TEST_ONLY",
+  "correlationId": "034d7c1e-4824-45ed-805e-d69f04d982de",
+  "paperForms": 5,
+  "monitorSignals": 15,
+  "section131BlockedCount": 5,
+  "notClaimed": [
+    "CONTROLLED_PILOT_READY",
+    "INTEGRATION-VERIFIED",
+    "E2E-VERIFIED",
+    "PRODUCTION-READY"
+  ]
+}
+$ node infra/operations/go-live-decision/run-go-live-decision.mjs --self-test
+{
+  "ok": true,
+  "evidenceGrade": "TESTED",
+  "classification": "SYNTHETIC_TEST_ONLY",
+  "correlationId": "052a770b-d97a-4ff3-be09-5d8a38f8daad",
+  "goLiveCriteria": 13,
+  "rollbackActions": 5,
+  "blockedCount": 12,
+  "notClaimed": [
+    "CONTROLLED_PILOT_READY",
+    "INTEGRATION-VERIFIED",
+    "E2E-VERIFIED",
+    "PRODUCTION-READY"
+  ]
+}
+$ corepack pnpm audit --prod --audit-level=high
+4 vulnerabilities found
+Severity: 4 moderate
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+$ node --test .agents/scripts/source-lint.test.mjs
+TAP version 13
+# Subtest: identical frozen evidence diagnostics coexist with error-free active sources
+ok 1 - identical frozen evidence diagnostics coexist with error-free active sources
+  ---
+  duration_ms: 1.8728
+  ...
+# Subtest: rejects new active error
+ok 2 - rejects new active error
+  ---
+  duration_ms: 0.5794
+  ...
+# Subtest: rejects new evidence error
+ok 3 - rejects new evidence error
+  ---
+  duration_ms: 0.3252
+  ...
+# Subtest: rejects changed historical diagnostic
+ok 4 - rejects changed historical diagnostic
+  ---
+  duration_ms: 0.2668
+  ...
+# Subtest: rejects missing historical scan
+ok 5 - rejects missing historical scan
+  ---
+  duration_ms: 0.1604
+  ...
+# Subtest: rejects fatal parser error
+ok 6 - rejects fatal parser error
+  ---
+  duration_ms: 0.1455
+  ...
+# Subtest: rejects duplicate report
+ok 7 - rejects duplicate report
+  ---
+  duration_ms: 0.2218
+  ...
+# Subtest: rejects baseline hash tampering
+ok 8 - rejects baseline hash tampering
+  ---
+  duration_ms: 0.1101
+  ...
+# Subtest: rejects modified archive bytes
+ok 9 - rejects modified archive bytes
+  ---
+  duration_ms: 0.339
+  ...
+# Subtest: rejects archive bytes not present in accepted source
+ok 10 - rejects archive bytes not present in accepted source
+  ---
+  duration_ms: 0.4149
+  ...
+# Subtest: rejects a resealed baseline attempting to exempt an active source
+ok 11 - rejects a resealed baseline attempting to exempt an active source
+  ---
+  duration_ms: 0.194
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 80.5409
+$ node .agents/scripts/check-source-lint.mjs
+SOURCE_LINT=PASS {"active_files":1439,"frozen_files":38,"historical_diagnostics":129} original_eslint_exit=1 evidence=FROZEN_BYTES_AND_DIAGNOSTICS no_ignore_or_rule_changes=true
+$ corepack pnpm -r --if-present run typecheck
+Scope: 5 of 6 workspace projects
+packages/prescription-safety typecheck$ node ../../services/integration/node_modules/typescript/bin/tsc --noEmit
+packages/ui typecheck$ tsc --noEmit
+services/integration typecheck$ tsc --noEmit
+packages/prescription-safety typecheck: Done
+packages/ui typecheck: Done
+services/integration typecheck: Done
+apps/doctor-web typecheck$ tsc --noEmit
+apps/doctor-web typecheck: Done
+$ corepack pnpm -r --if-present run test
+Scope: 5 of 6 workspace projects
+packages/design-tokens test$ node --test font-scale.test.mjs
+packages/prescription-safety test$ node ../../services/integration/node_modules/vitest/vitest.mjs run
+services/integration test$ vitest run
+packages/design-tokens test: TAP version 13
+packages/design-tokens test: # Subtest: ACI-0110 font scale tokens
+packages/design-tokens test:     # Subtest: freezes the owner-approved three tiers
+packages/design-tokens test:     ok 1 - freezes the owner-approved three tiers
+packages/design-tokens test:       ---
+packages/design-tokens test:       duration_ms: 1.3316
+packages/design-tokens test:       ...
+packages/design-tokens test:     # Subtest: keeps CSS custom properties aligned with the frozen factors
+packages/design-tokens test:     ok 2 - keeps CSS custom properties aligned with the frozen factors
+packages/design-tokens test:       ---
+packages/design-tokens test:       duration_ms: 0.3033
+packages/design-tokens test:       ...
+packages/design-tokens test:     # Subtest: locks print media to the standard scale
+packages/design-tokens test:     ok 3 - locks print media to the standard scale
+packages/design-tokens test:       ---
+packages/design-tokens test:       duration_ms: 0.2006
+packages/design-tokens test:       ...
+packages/design-tokens test:     # Subtest: applies a known scale onto a host element
+packages/design-tokens test:     ok 4 - applies a known scale onto a host element
+packages/design-tokens test:       ---
+packages/design-tokens test:       duration_ms: 0.3854
+packages/design-tokens test:       ...
+packages/design-tokens test:     1..4
+packages/design-tokens test: ok 1 - ACI-0110 font scale tokens
+packages/design-tokens test:   ---
+packages/design-tokens test:   duration_ms: 3.0849
+packages/design-tokens test:   type: 'suite'
+packages/design-tokens test:   ...
+packages/design-tokens test: 1..1
+packages/design-tokens test: # tests 4
+packages/design-tokens test: # suites 1
+packages/design-tokens test: # pass 4
+packages/design-tokens test: # fail 0
+packages/design-tokens test: # cancelled 0
+packages/design-tokens test: # skipped 0
+packages/design-tokens test: # todo 0
+packages/design-tokens test: # duration_ms 79.3641
+packages/design-tokens test: Done
+services/integration test:  RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0323-w11-verification/Clinic Management System/services/integration
+packages/prescription-safety test:  RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0323-w11-verification/Clinic Management System/packages/prescription-safety
+packages/prescription-safety test:  Test Files  2 passed (2)
+packages/prescription-safety test:       Tests  50 passed (50)
+packages/prescription-safety test:    Start at  14:56:25
+packages/prescription-safety test:    Duration  822ms (transform 197ms, setup 0ms, import 323ms, tests 17ms, environment 0ms)
+packages/prescription-safety test: Done
+services/integration test:  Test Files  228 passed | 19 skipped (247)
+services/integration test:       Tests  1907 passed | 77 skipped (1984)
+services/integration test:    Start at  14:56:25
+services/integration test:    Duration  27.74s (transform 33.59s, setup 0ms, import 175.57s, tests 124.14s, environment 60ms)
+services/integration test: Done
+apps/doctor-web test$ vitest run
+apps/doctor-web test:  RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0323-w11-verification/Clinic Management System/apps/doctor-web
+apps/doctor-web test:  Test Files  61 passed (61)
+apps/doctor-web test:       Tests  367 passed (367)
+apps/doctor-web test:    Start at  14:56:54
+apps/doctor-web test:    Duration  73.50s (transform 21.13s, setup 205.74s, import 38.91s, tests 104.34s, environment 899.84s)
+apps/doctor-web test: Done
+$ corepack pnpm -r --if-present run build
+Scope: 5 of 6 workspace projects
+services/integration build$ node -e "fs.rmSync('dist', { recursive: true, force: true })" && tsc -p tsconfig.json
+services/integration build: Done
+apps/doctor-web build$ tsc --noEmit && vite build
+apps/doctor-web build: (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+apps/doctor-web build:   - import "./drug-import-ocr-assets" without a file extension (vite.config.ts:3:37). Add the file extension
+apps/doctor-web build: Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+apps/doctor-web build: vite v8.2.1 building client environment for production...
+apps/doctor-web build: [2K
+apps/doctor-web build: transforming...✓ 128 modules transformed.
+apps/doctor-web build: rendering chunks...
+apps/doctor-web build: computing gzip size...
+apps/doctor-web build: dist/index.html                                       0.45 kB │ gzip:   0.29 kB
+apps/doctor-web build: dist/assets/worker.min-32WLk7pY.js                  111.30 kB
+apps/doctor-web build: dist/assets/pdf.worker.min-CjEcRF4W.mjs           1,264.34 kB
+apps/doctor-web build: dist/drug-import-ocr/v1/chi_sim.traineddata.gz    1,718.76 kB
+apps/doctor-web build: dist/drug-import-ocr/v1/eng.traineddata.gz        2,952.87 kB
+apps/doctor-web build: dist/assets/tesseract-core-lstm.wasm-DhgzXyTR.js  3,896.48 kB
+apps/doctor-web build: dist/assets/index-C9oq7CR3.css                      200.22 kB │ gzip:  29.51 kB
+apps/doctor-web build: dist/assets/src-D1A03ksQ.js                          17.23 kB │ gzip:   7.30 kB
+apps/doctor-web build: dist/assets/pdf-thPHntPf.js                         430.88 kB │ gzip: 129.36 kB
+apps/doctor-web build: dist/assets/index-_xnJktIW.js                     1,005.88 kB │ gzip: 311.97 kB
+apps/doctor-web build: ✓ built in 811ms
+apps/doctor-web build: [plugin builtin:vite-reporter] 
+apps/doctor-web build: (!) Some chunks are larger than 500 kB after minification. Consider:
+apps/doctor-web build: - Using dynamic import() to code-split the application
+apps/doctor-web build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+apps/doctor-web build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+apps/doctor-web build: Done

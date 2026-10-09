@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0343",
   "title": "W02/W24完整scope受控激活与干净集成源码整包准备",
   "construction_phase": "INTEGRATION",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -66,5 +66,9 @@
     "uri": "repo://.agents/work-items/evidence/ACI-0343-owner-execution-request.md",
     "integrity_sha256": "b0ad74b1d0e8a7d4722d52c2a771d20171ca9c92f7a6cb01d9e32d8bdeaace32"
   },
-  "integrity_sha256": "bb49222b97647b9f9157b82fdbedfbde1286e393f62fc2169b130c2f9bc93306"
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0343.json",
+    "integrity_sha256": "be33589157696d73d1c5fd7ea97daa52c827c3fa1c4dc885177a453b22a4fe1a"
+  },
+  "integrity_sha256": "a5a0372b32afb2d4d082382deb8896b5a4e561bfe0772337e9732a6b7beec997"
 }

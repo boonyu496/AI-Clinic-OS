@@ -1,0 +1,13 @@
+{
+  "command": "corepack pnpm verify",
+  "exit_code": 1,
+  "source_sha": "3c99a4bf9d36e383e99ce3c46b64d4b99cb9f6c6",
+  "tree": "c2db6f8ec9722af426374ec82b6621605bac02ee",
+  "seconds": 7.22,
+  "clean_before": true,
+  "clean_after": true,
+  "prior_local_outputs_preserved": 1064,
+  "formal_release_build": false,
+  "remote_ci_triggered": false,
+  "no_deploy": true
+}

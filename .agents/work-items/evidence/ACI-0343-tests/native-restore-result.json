@@ -1,0 +1,53 @@
+{
+  "work_item_id": "ACI-0343",
+  "result": "PASS_OFFLINE_SOURCE_RESTORE_NOT_PRODUCTION_BACKUP",
+  "source": {
+    "commit_sha": "667a27eef3a045044899a69dcfa990d32c7b7133",
+    "tree_sha": "e83259c8e2e08cd74d5f5255fe46f36d1a30561d"
+  },
+  "accepted_registry_source": {
+    "commit_sha": "e59dceb54f027e17bba0aaa0a28dd67bc0d2372b",
+    "tree_sha": "9d2efb96d4b80ec898962cc6c539867e642f8255"
+  },
+  "restore_seconds": 4.44,
+  "restored_source_root": "/var/tmp/clinic-aci0343-offline/source",
+  "restored_custody_root": "/var/tmp/clinic-aci0343-offline/custody",
+  "bundle_sha256": "153fcf0dc543502f38f29ae82cc432b9002a3af0580eba1ee4f9035e61fb6910",
+  "bundle_bytes": 30487775,
+  "freeze_refs_verified": 26,
+  "git_clean": true,
+  "alternates": false,
+  "external_git_object_store_required": false,
+  "full_git_object_connectivity": "PASS",
+  "bundle_verify": "PASS",
+  "corrupt_bundle_rejected_before_restore": "PASS_SHA256_MISMATCH",
+  "modified_index_rejected": "PASS_SELF_HASH_MISMATCH",
+  "custody_files": 5,
+  "native_posix_permissions_restored": true,
+  "source_and_custody_probe": {
+    "result": "PASS_REAL_SOURCE_AND_CUSTODY_CONTRACTS",
+    "source": {
+      "commit_sha": "667a27eef3a045044899a69dcfa990d32c7b7133",
+      "tree_sha": "e83259c8e2e08cd74d5f5255fe46f36d1a30561d",
+      "lock_sha256": "5f6e850f1d07f8c08aa497dc478fa98894bc6183ff1b152eca62429b9d60c279"
+    },
+    "scope_items": 32,
+    "registry_acceptance": "AP-034201",
+    "custody_originals": 4,
+    "post_signoff_AP_absent_in_original_accepted_tree": true,
+    "actual_posix_immutable_root_checks": "PASS",
+    "new_source_has_owner_AP": false,
+    "old_AP_for_new_source": "REJECTED",
+    "old_custody_index_for_new_source": "REJECTED",
+    "missing_custody_binding": "REJECTED",
+    "mutable_custody": "REJECTED",
+    "missing_deployment_signature": "SIGNED_DOCUMENT_MISSING",
+    "unsigned_context_is_approval": false,
+    "production_backup_restore": false,
+    "no_deploy": true
+  },
+  "production_db_backup": false,
+  "production_backup_restore_receipt": false,
+  "deployment_approval": false,
+  "no_deploy": true
+}
