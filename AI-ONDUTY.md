@@ -1,14 +1,13 @@
 # AI 在岗状态（唯一在岗锁）
 
-- 状态：FREE
-- 在岗主体：无（上一主体 codex@host）
-- 最后活动/离岗时间：2026-10-09T20:58:11.919432+08:00
-- 当前主线任务：AP034901接受exact b7/独立VR034901；ACI0350完整清单受控激活及30任务8批次就绪核对完成，待不同AI exact复核
-- 起始/review_base SHA：b7e8a583bc552709641ed50f90d343e42371e31f；新Candidate/实际Parent/tree见ACI0350-candidate.json
-- 结果指针：.agents/work-items/evidence/ACI-0350-candidate.json、implementation-tests.json、readiness/result.json、source-preservation.json、final-check.json；handoffs/ACI-0350.md
-- 完成：31真实接受/39必交/876业务、163控制/190原件/31原审核工单保持；仅隔离本清单自身AP034901激活，实际source gate PASS LOCAL_SOURCE_ONLY，13真实AP-Git拒绝/Linux161/5schema/治理格式ledger通过；全30任务8批次不抬级
-- 保全：旧registry/custody/AP-VR/tag与控制接受链保留，原selector字节snapshot；共享selector/源/HEAD/index保持，历史总账缺口不覆盖
-- 下一步明确动作：其他AI以b7为review_base fresh exact累计复核39/876/163/190原件及本AP激活、13拒绝、30任务8批次和共享保全；PASS交owner签收本0350。随后按readiness真实前置继续已授权软件切片，不借AP034901签收后继SHA
-- GitHub Pro：OPTIONAL_NOT_A_GATE，不能阻断任何开发测试交付发布；历史403保持，真实托管保护UNVERIFIED不虚称已安装
-- 临床/生产边界：完整W11实体/真实ASR/auth/runtime，W04/W12 PARTIAL及W06/W13/W16依赖、许可/配置知识规则/签名/生产恢复/真实工件/runtime和具体发布授权分别满足，GO_LIVE_WITHHELD
-- 操作/安全：业务控制schema/API/migration/依赖0改，无build/remote/CI触发/merge/push/deploy/SSH/Provider/Patient/生产DB/Clinic操作；Medplum/ERP/知识/确认/tenant/权限/审计保持
+- 状态：ACTIVE
+- 在岗主体：codex@host
+- 上岗/最后活动时间：2026-10-09T21:38:26.202820+08:00
+- 当前主线任务：AP035001签收exact b7；ACI0351 W02/W24 REL01/REL03 B0 exact已接受源清洁构建与本地离线材料恢复
+- 起始/review_base SHA：共享35428b94278d3ad40f4ddd38a4dfc4691f713ee5；隔离0eec72752d06df103b157b75fe4eabb4ea4f893f
+- 允许路径：0350新AP/freeze/接受状态/VR副本、0351工单/task/output/handoff/evidence/doc、selector不改；README/路线/总账/.gitattributes/交接；C:/Temp与WSL专属构建clone/离线包
+- 矩阵：37/raw/self/parent/tree/独立VR/tag；31接受/39义务/876业务/163控制/190原件；exact源pnpm verify含build/产物及迁移hash、actual source AP原件保管/离线restore/拒绝、schema治理格式ledger与共享保全
+- 边界：不改业务/控制/schema/原registry/custody/AP-VR/tag/共享selector；不自验收，允许专属fresh exact源本地build；无remote/CI触发/merge/push/deploy/SSH/Provider/Patient/生产DB/Clinic服务操作
+- GitHub Pro：OPTIONAL_NOT_A_GATE，不阻断开发测试交付发布，真实托管保护不虚称安装
+- 安全：Medplum/ERP/知识/医师确认/tenant/权限/审计保持；W11实体/ASR/runtime与W04/W12 PARTIAL、临床/许可/生产门禁独立保持，GO_LIVE_WITHHELD
+- 下一步：本0351 exact不同AI复核；随后按当前30/8真实前置继续软件切片

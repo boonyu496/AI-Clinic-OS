@@ -365,4 +365,4 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 
 | ACI-0349 | ACCEPTED | [W11隐私后继完整范围清单](./ACI-0349.md) | codex@host |
 
-| ACI-0350 | AWAITING_VALIDATION | [完整清单受控激活](./ACI-0350.md) | codex@host |
+| ACI-0350 | ACCEPTED | [完整清单受控激活](./ACI-0350.md) | codex@host |

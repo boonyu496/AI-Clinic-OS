@@ -1,0 +1,83 @@
+{
+  "work_item_id": "ACI-0350",
+  "candidate": "0eec72752d06df103b157b75fe4eabb4ea4f893f",
+  "parent": "c604cb29edae4827dc03ca5493e103289e261985",
+  "review_base": "b7e8a583bc552709641ed50f90d343e42371e31f",
+  "tree": "f0d9a42b53c92f7d3907c7f30bd4ad544cf010df",
+  "changed_paths": 37,
+  "business_control_changes": 0,
+  "accepted_records": 31,
+  "required_items": 39,
+  "business_paths": 876,
+  "unchanged_controls": 163,
+  "immutable_original_refs": 190,
+  "reviewed_work_item_raw_copies": 31,
+  "all_changed_git_blob_and_raw_bytes_equal": true,
+  "actual_source_probe_rejections": 13,
+  "linux_root_contract_tests": 161,
+  "strict_schema_documents": 5,
+  "all_v1_tasks": 30,
+  "release_batches": 8,
+  "readiness_status_upgrades": 0,
+  "actual_post_commit_checks": [
+    {
+      "command": "accepted-scope-successor-check",
+      "candidate": "0eec72752d06df103b157b75fe4eabb4ea4f893f",
+      "exit_code": 0,
+      "output": "ACCEPTED_SCOPE_PREFLIGHT=PASS source_paths=876 required_items=39 activation=SEPARATE_GATE no_build=true no_deploy=true"
+    },
+    {
+      "command": "check-release-gate",
+      "candidate": "0eec72752d06df103b157b75fe4eabb4ea4f893f",
+      "exit_code": 0,
+      "output": "RELEASE_GATE=PASS accepted_items=39 evidence=LOCAL_SOURCE_ONLY no_deploy=true"
+    },
+    {
+      "command": "exact-changed-path-coverage",
+      "base": "b7e8a583bc552709641ed50f90d343e42371e31f",
+      "exit_code": 0,
+      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=37"
+    },
+    {
+      "command": "exact-changed-path-coverage",
+      "base": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+      "exit_code": 0,
+      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=1933"
+    }
+  ],
+  "shared_checks": [
+    {
+      "command": "check-work-items",
+      "exit_code": 0,
+      "output": "CONSTRUCTION_WORK_ITEMS=PASS\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DISABLED"
+    },
+    {
+      "command": "check-handoffs",
+      "exit_code": 0,
+      "output": "HANDOFF_CONTINUITY=PASS\ntasks=223"
+    },
+    {
+      "command": "check-request-fulfillment",
+      "exit_code": 1,
+      "output": "REQUEST_FULFILLMENT=FAIL\nREQ-W02 implementation artifacts: ENOENT: no such file or directory, lstat 'D:\\chengxu\\Clinic Management System\\.agents\\work-items\\evidence\\accepted-scope-active.json'\nREQ-W02: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W03 implementation evidence: invalid evidence reference\nREQ-W03: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W03: dependency not OWNER_ACCEPTED REQ-W02\nREQ-W04: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W05 implementation evidence: invalid evidence reference\nREQ-W05: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W07 implementation evidence: invalid evidence reference\nREQ-W07: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W11: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W11: dependency not OWNER_ACCEPTED REQ-W02\nREQ-W12: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W12: dependency not OWNER_ACCEPTED REQ-W03\nREQ-W24: dependency not OWNER_ACCEPTED REQ-W02"
+    }
+  ],
+  "shared_head_index_protected_preserved": 2005,
+  "old_tags_preserved": 38,
+  "unchanged_original_source_inputs": 1040,
+  "old_registry_and_original_selector_snapshot_preserved": true,
+  "shared_selector_unchanged": true,
+  "owner_acceptance": "AP-034901 exactb7",
+  "successor_self_accepted": false,
+  "activation_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0349-owner-final-acceptance.json",
+    "integrity_sha256": "9d32dc6ae18966d182b633ba14165060045a60e53dccc1678666d05a0f0a72b7"
+  },
+  "github_pro": "OPTIONAL_NOT_A_GATE",
+  "build": false,
+  "remote_mutated": false,
+  "merge": false,
+  "deploy": false,
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "441e7e25f17d7c73d5cd2ec245c6c2e1709ade84cb330f33dff4315a23f66a9f"
+}

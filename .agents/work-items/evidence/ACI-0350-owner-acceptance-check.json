@@ -1,0 +1,18 @@
+{
+  "result": "PASS",
+  "candidate_sha": "0eec72752d06df103b157b75fe4eabb4ea4f893f",
+  "parent_sha": "c604cb29edae4827dc03ca5493e103289e261985",
+  "tree_sha": "f0d9a42b53c92f7d3907c7f30bd4ad544cf010df",
+  "paths": 37,
+  "acceptance_id": "AP-035001",
+  "independent_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0350-VR-035001.json",
+    "integrity_sha256": "2556d848814cbd59d81cd96c6f5d9033ace7a85ee30b76d1b654f11652d6fce2"
+  },
+  "independent_contract_tests": 122,
+  "implementation_contract_tests": 161,
+  "tag": "freeze/aci-0350-complete-scope-activation-20261009",
+  "github_pro": "OPTIONAL_NOT_A_GATE",
+  "deployment_authorized": false,
+  "integrity_sha256": "79fac4eb8ce3d3dab2fa785dd0ecbbf84a3af4db6461006821f500d8963660e3"
+}
