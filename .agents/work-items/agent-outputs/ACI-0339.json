@@ -32,14 +32,14 @@
   "evidence": [
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0339-implementation-tests.json",
-      "integrity_sha256": "4710860e5c9919afca63f5047ee18e88698fd59bb8adb820d3ca869a820b4beb",
+      "integrity_sha256": "79ce361dca96598ae059b6f1264f9827026e7a4e4e60041f989e992dcc53067c",
       "kind": "test",
       "classification": "NO_PATIENT_DATA",
       "note": "十文件授权后继版式/语义等价和原测试回归；完整formatter遗留20路径保持阻断，无远端或生产行为"
     },
     {
       "uri": "repo://docs/governance/ACI-0339-PRECISE-FORMAT-REMEDIATION.md",
-      "integrity_sha256": "67261999c4aecba9282f8fa03fb31a3e9bea7b9434c6531257497cdb5c40dd79",
+      "integrity_sha256": "26407d4396b130ee8381e2ba42080720dd238f0f8082e4ad6648b36ca7c9652d",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA",
       "note": "十文件授权后继版式/语义等价和原测试回归；完整formatter遗留20路径保持阻断，无远端或生产行为"
@@ -72,18 +72,18 @@
     ]
   },
   "claim_status": "DRAFT",
-  "summary": "AP-033801签收诊断后继：Prettier3.9.6修复exact十文件，JSON/MD/TS语义等价且幂等，24原域测试及150合同PASS；完整formatter30到20，非目标遗留集不变，未扩大ignore/改断言/认定远端CI绿色。",
+  "summary": "AP-033801签收诊断后继：Prettier3.9.6修复exact十文件，JSON/MD/TS语义等价且幂等，24原域测试及150合同PASS；完整formatter30到20，非目标遗留集不变，未扩大ignore/改断言/认定远端CI绿色。 返修后release-gate实际FAIL SCOPE_SOURCE_BYTES，须独立复核/所有者批准的scope后继纳入，不改变原接受清单。",
   "artifacts": [
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0339-implementation-tests.json",
-      "integrity_sha256": "4710860e5c9919afca63f5047ee18e88698fd59bb8adb820d3ca869a820b4beb",
+      "integrity_sha256": "79ce361dca96598ae059b6f1264f9827026e7a4e4e60041f989e992dcc53067c",
       "kind": "test",
       "classification": "NO_PATIENT_DATA",
       "note": "十文件授权后继版式/语义等价和原测试回归；完整formatter遗留20路径保持阻断，无远端或生产行为"
     },
     {
       "uri": "repo://docs/governance/ACI-0339-PRECISE-FORMAT-REMEDIATION.md",
-      "integrity_sha256": "67261999c4aecba9282f8fa03fb31a3e9bea7b9434c6531257497cdb5c40dd79",
+      "integrity_sha256": "26407d4396b130ee8381e2ba42080720dd238f0f8082e4ad6648b36ca7c9652d",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA",
       "note": "十文件授权后继版式/语义等价和原测试回归；完整formatter遗留20路径保持阻断，无远端或生产行为"
@@ -106,7 +106,8 @@
     "blocked_by": [
       "Independent exact successor review and owner acceptance",
       "Non-target 20 legacy formatter warnings; protected clean integration and actual new-source CI",
-      "Actual configuration/clinical/signature/production DB recovery/batch/runtime gates"
+      "Actual configuration/clinical/signature/production DB recovery/batch/runtime gates",
+      "Release gate SCOPE_SOURCE_BYTES: successor not accepted/included; original registry remains enforced"
     ]
   },
   "approval_status": {
@@ -117,14 +118,14 @@
   "segregation_attestation": {
     "implementation_principal_ref": {
       "uri": "repo://.agents/work-items/evidence/ACI-0339-implementation-tests.json",
-      "integrity_sha256": "4710860e5c9919afca63f5047ee18e88698fd59bb8adb820d3ca869a820b4beb",
+      "integrity_sha256": "79ce361dca96598ae059b6f1264f9827026e7a4e4e60041f989e992dcc53067c",
       "kind": "test",
       "classification": "NO_PATIENT_DATA",
       "note": "十文件授权后继版式/语义等价和原测试回归；完整formatter遗留20路径保持阻断，无远端或生产行为"
     },
     "validation_principal_ref": {
       "uri": "repo://docs/governance/ACI-0339-PRECISE-FORMAT-REMEDIATION.md",
-      "integrity_sha256": "67261999c4aecba9282f8fa03fb31a3e9bea7b9434c6531257497cdb5c40dd79",
+      "integrity_sha256": "26407d4396b130ee8381e2ba42080720dd238f0f8082e4ad6648b36ca7c9652d",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA",
       "note": "十文件授权后继版式/语义等价和原测试回归；完整formatter遗留20路径保持阻断，无远端或生产行为"
@@ -138,5 +139,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "1fc35c0e2bc5f7f42762981741b019331dd957451755cfe5bca56d4066b00335"
+  "integrity_sha256": "8cdb60a765058c023d5296194a496b5482fcb8f376c4891b431edcaef9c4349d"
 }

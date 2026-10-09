@@ -20600,3 +20600,8 @@ AP-033701/freeze签收adbd41a954b725d30967f6209be9b68329d8dd9b/VR-033701/exact39
 ## codex@host | 2026-10-09T03:37:23.917046+00:00 | ACI-0338签收与ACI-0339十文件版式后继
 
 AP-033801签收224957d0d9c537396a280a3ffdf0b03415977110/独立VR033801/exact37/raw/self/tree/tag。0339AWAITING_VALIDATION，隔离候选十文件由Prettier3.9.6确定性格式化；JSON2深等价/MD7语法树等价/TS1语义AST-comment一致且保留24原用例，150合同通过。完整formatter30到20遗留非目标集合不变，未扩大ignore或篡改断言，未宣称完整CI绿。变更九docs+一test版式及授权治理资料，生产实现/控制/schema/selector/registry/依赖/API/migration/医疗归属/权限/审计/确认不变，共享目标不覆盖。剩余20/实际受控集成/真实newSHA CI/保护及临床生产门禁另行满足，GO_LIVE_WITHHELD。无build/完整verify/远端/CI触发/PR/push/merge/deploy/SSH/Provider/Patient/生产DB，不动Clinic服务；下一不同AI exact后继复核再所有者、新授权遗留返修。建议karpathy-guidelines。
+
+
+## codex@host | 2026-10-09T03:41:49.808017+00:00 | ACI-0339返修后门禁实证补充
+
+十目标已修复/语义等价/24+150通过；完整format遗留20，发布门禁返修后实际FAIL SCOPE_SOURCE_BYTES，新测试字节未获后继接受/scope纳入，保留原registry/selector与全部旧接受版本。首稿abcaf256f710d11923a43e017c16c13c8ccce570保留，追加门禁回执与说明为最终候选，review_base 224957d0d9c537396a280a3ffdf0b03415977110不变、独立复核看累积全部变更。下一先非实施者/所有者，再受控接受scope后继版本纳入和非目标20返修，不能自行放宽门禁。无远端/build/CI触发/生产行为。

@@ -59,3 +59,16 @@
 其他AI fresh exact以224957d0d9c537396a280a3ffdf0b03415977110为直接Parent/review_base，核AP-033801/VR、目标10 raw blob/确定性formatter/JSON deep equality/MD AST/TS semantic AST-comment/24测试/150合同，核非目标30到20及最终完整检查如实FAIL。验证脚本提供--verify-only；不要执行默认写入模式或在冻结源码/共享脏树上格式化。新候选PASS后由所有者决定后继接受；只有明确后继批准才纳入受控集成/新source真实CI，不能借本地局测认定远端CI绿色。
 
 非目标20遗留版式、lint/typecheck/test/build完整链、远端额外变更归属/受控干净集成/immutable-release实际job/保护生效仍未完成。实际配置/知识许可/临床资料/签名/生产DB恢复/批次/操作/runtime与B1七项继续分别满足，W04/W12 PARTIAL、W06/W13/W16不越过、GO_LIVE_WITHHELD。
+
+## 返修后发布门禁实际结果
+
+封存首稿abcaf256f710d11923a43e017c16c13c8ccce570后，运行既有
+`node .agents/scripts/check-release-gate.mjs` 实际exit1：
+`RELEASE_GATE=FAIL SCOPE_SOURCE_BYTES`。原接受scope仍绑定旧业务原字节；
+这次clinical-records.test.ts已因格式化产生新字节，语义等价与24测试通过
+不能替代后继接受。保留原registry/selector，不重签旧证据、不弱化门禁。
+这是当前新后继尚未纳入接受scope的真实阻断；不是本轮临床行为失败证据。
+下一须先独立复核/所有者接受本后继，再由受控scope后继工单登记批准的新版本
+纳入并验证；完整formatter20遗留和真实新SHA CI/生产门禁仍分别保持。
+首稿在Git历史与共享first-draft-candidate.json保留；最终候选在其后追加
+本段及实际门禁回执，review_base仍是已签收224957d0，复核须看累积范围。

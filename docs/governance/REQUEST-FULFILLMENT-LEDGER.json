@@ -728,7 +728,8 @@
         ".agents/work-items/evidence/ACI-0339-tests/final-check-sensitive-logs.txt",
         ".agents/work-items/evidence/ACI-0339-tests/final-check-work-items.txt",
         ".agents/work-items/evidence/ACI-0339-tests/final-checks.json",
-        ".agents/work-items/evidence/ACI-0339-tests/full-format-final.json"
+        ".agents/work-items/evidence/ACI-0339-tests/full-format-final.json",
+        ".agents/work-items/evidence/ACI-0339-tests/release-gate-post-repair.json"
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",
@@ -757,7 +758,7 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "AP-033801 accepts exact CI diagnosis. ACI-0339 exact ten-file successor formatting is implemented with semantic equality/24 domain tests/150 contracts; full formatter retains 20 non-target legacy warnings. Independent successor acceptance, controlled integration/new-source CI and actual production gates remain open.",
+      "blocked_reason": "AP-033801 accepts exact CI diagnosis. ACI-0339 exact ten-file successor formatting is implemented with semantic equality/24 domain tests/150 contracts; full formatter retains 20 non-target legacy warnings. Independent successor acceptance, controlled integration/new-source CI and actual production gates remain open. Post-repair static release gate FAIL SCOPE_SOURCE_BYTES: new test source bytes require independent/owner successor acceptance and approved scope inclusion; original registry remains enforced.",
       "next_action": "不同AI exact复核0339十文件版式/JSON-MD-TS语义等价/24+150及全库30到20遗留，PASS交所有者后继接受，再新授权工单仅非目标遗留20有边界返修/受控集成，实际newsource CI/保护/生产门禁分别满足。",
       "historical_claims": []
     },
@@ -3223,7 +3224,8 @@
         ".agents/work-items/evidence/ACI-0339-tests/final-check-sensitive-logs.txt",
         ".agents/work-items/evidence/ACI-0339-tests/final-check-work-items.txt",
         ".agents/work-items/evidence/ACI-0339-tests/final-checks.json",
-        ".agents/work-items/evidence/ACI-0339-tests/full-format-final.json"
+        ".agents/work-items/evidence/ACI-0339-tests/full-format-final.json",
+        ".agents/work-items/evidence/ACI-0339-tests/release-gate-post-repair.json"
       ],
       "release_batch_id": "B7",
       "target_environment": "https://clinic.boonai.cn/",
@@ -3254,7 +3256,7 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "AP-033801 accepts exact CI diagnosis. ACI-0339 exact ten-file successor formatting is implemented with semantic equality/24 domain tests/150 contracts; full formatter retains 20 non-target legacy warnings. Independent successor acceptance, controlled integration/new-source CI and actual production gates remain open.",
+      "blocked_reason": "AP-033801 accepts exact CI diagnosis. ACI-0339 exact ten-file successor formatting is implemented with semantic equality/24 domain tests/150 contracts; full formatter retains 20 non-target legacy warnings. Independent successor acceptance, controlled integration/new-source CI and actual production gates remain open. Post-repair static release gate FAIL SCOPE_SOURCE_BYTES: new test source bytes require independent/owner successor acceptance and approved scope inclusion; original registry remains enforced.",
       "next_action": "不同AI exact复核0339十文件版式/JSON-MD-TS语义等价/24+150及全库30到20遗留，PASS交所有者后继接受，再新授权工单仅非目标遗留20有边界返修/受控集成，实际newsource CI/保护/生产门禁分别满足。",
       "historical_claims": []
     }

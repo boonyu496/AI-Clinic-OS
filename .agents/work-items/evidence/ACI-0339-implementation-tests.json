@@ -39,6 +39,10 @@
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0339-format-successor.json",
       "integrity_sha256": "aadf237746ebf14a97e63ed73c2c1c3325f1aae7edf355e35574868733f8b0e3"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0339-tests/release-gate-post-repair.json",
+      "integrity_sha256": "7b49b29ab5165fa32cab2a1b4122cf5ebeddbf094d85c0165c78fc936ceedf6f"
     }
   ],
   "replacement_activated": false,
@@ -48,5 +52,7 @@
   "no_deploy": true,
   "independent_review": "PENDING",
   "production": "GO_LIVE_WITHHELD",
-  "integrity_sha256": "4fc64b37b341a163ac67cb9b49ee76ad3e4d3a075be5fb262adbeb6ae4988031"
+  "integrity_sha256": "16e3a94a49f101b4c59213351718b8c61cf6ad6ca16ae14fde770179d7950825",
+  "release_gate_post_repair": "FAIL SCOPE_SOURCE_BYTES",
+  "successor_source_inclusion": "PENDING_INDEPENDENT_REVIEW_AND_OWNER_ACCEPTANCE"
 }

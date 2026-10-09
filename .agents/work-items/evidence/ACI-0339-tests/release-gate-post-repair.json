@@ -1,0 +1,11 @@
+{
+  "work_item_id": "ACI-0339",
+  "tested_draft_candidate": "abcaf256f710d11923a43e017c16c13c8ccce570",
+  "check": "node .agents/scripts/check-release-gate.mjs",
+  "exit_code": 1,
+  "output": "RELEASE_GATE=FAIL SCOPE_SOURCE_BYTES",
+  "accepted_registry_selector_changed": false,
+  "meaning": "Current successor changes accepted raw source test bytes; old accepted scope remains enforced. Requires independent review/owner-approved successor inclusion, not bypass or an implementation behavior regression finding.",
+  "remote_ci_green": false,
+  "no_deploy": true
+}
