@@ -1,0 +1,185 @@
+{
+  "work_item_id": "ACI-0345",
+  "accepted_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+  "acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0344-owner-final-acceptance.json",
+    "integrity_sha256": "8ce6bb323baf30888174c75d38e0d009592d6742e0b514e658250f9126491f9c"
+  },
+  "authorization_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0345-owner-execution-request.md",
+    "integrity_sha256": "dc9220a5e51ee9a93685dbab6ec01b38c4682cbc564829fd9e01908cf9f6c372"
+  },
+  "repository": "boonyu496/AI-Clinic-OS",
+  "head_branch": "codex/aci0344-remote-ci-integration-preflight",
+  "base_branch": "main",
+  "required_frozen_refs": [
+    {
+      "ref": "refs/tags/freeze/aci-0314-w00-20261008",
+      "commit_sha": "b6590fdf43d4c5287989490347b8e7d004c8673c",
+      "remote_commit_sha": null,
+      "action": "CREATE_MISSING_IMMUTABLE_REF"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0315-w01-20261008",
+      "commit_sha": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+      "remote_commit_sha": null,
+      "action": "CREATE_MISSING_IMMUTABLE_REF"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0316-w02-20261008",
+      "commit_sha": "75c4ecd327599a341beedc6abc680de73d3423ad",
+      "remote_commit_sha": null,
+      "action": "CREATE_MISSING_IMMUTABLE_REF"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0317-w03-20261008",
+      "commit_sha": "94db7a0986b83654c1fba0fb53736980ad18a292",
+      "remote_commit_sha": null,
+      "action": "CREATE_MISSING_IMMUTABLE_REF"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0318-w05-20261008",
+      "commit_sha": "2fa84b37413a02a346be6fbf90dd6587e452f9a8",
+      "remote_commit_sha": null,
+      "action": "CREATE_MISSING_IMMUTABLE_REF"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0319-w07-20261008",
+      "commit_sha": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+      "remote_commit_sha": null,
+      "action": "CREATE_MISSING_IMMUTABLE_REF"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0321-w11-20261008",
+      "commit_sha": "b2a90a3e64a1cab1a5c313eb83538f67843163c5",
+      "remote_commit_sha": null,
+      "action": "CREATE_MISSING_IMMUTABLE_REF"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0324-w04-source-20261008",
+      "commit_sha": "945a4ea2062fe2dd9d12fc4fb976c64b82c6c7b0",
+      "remote_commit_sha": null,
+      "action": "CREATE_MISSING_IMMUTABLE_REF"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0325-w04-readback-20261008",
+      "commit_sha": "caaef665c625913ce081ace9d555fb0dbb001704",
+      "remote_commit_sha": null,
+      "action": "CREATE_MISSING_IMMUTABLE_REF"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0326-w04-source-preflight-20261008",
+      "commit_sha": "6379e5078a6d58f53d90e4a5c0a8f9e4e52dc935",
+      "remote_commit_sha": null,
+      "action": "CREATE_MISSING_IMMUTABLE_REF"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0327-knowledge-provenance-20261008",
+      "commit_sha": "273f5263ac2ad6e8d0a27685ce011b32673ce437",
+      "remote_commit_sha": null,
+      "action": "CREATE_MISSING_IMMUTABLE_REF"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0328-inclusion-preflight-20261008",
+      "commit_sha": "ea7740bca64742be901d39da165fc32702daec47",
+      "remote_commit_sha": null,
+      "action": "CREATE_MISSING_IMMUTABLE_REF"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0329-versioned-accepted-scope-20261008",
+      "commit_sha": "8211e07bc0c353172f27692d50d85d8a153dd4c4",
+      "remote_commit_sha": null,
+      "action": "CREATE_MISSING_IMMUTABLE_REF"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0330-accepted-scope-activation-20261008",
+      "commit_sha": "c4a6ca637b289a5c5de1346a31783ff20f56bdb3",
+      "remote_commit_sha": null,
+      "action": "CREATE_MISSING_IMMUTABLE_REF"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0332-source-acceptance-custody-20261009",
+      "commit_sha": "cc489b4d01dbac20387a0841cee4593e0adb86f8",
+      "remote_commit_sha": null,
+      "action": "CREATE_MISSING_IMMUTABLE_REF"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0333-control-scope-successor-20261009",
+      "commit_sha": "d1fd6102b45f7ce0582124ec69c8ec20628cf9de",
+      "remote_commit_sha": null,
+      "action": "CREATE_MISSING_IMMUTABLE_REF"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0334-control-scope-activation-20261009",
+      "commit_sha": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+      "remote_commit_sha": null,
+      "action": "CREATE_MISSING_IMMUTABLE_REF"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0335-real-source-custody-20261009",
+      "commit_sha": "b57ce92817dbb17decce2525b1ac02ee428d2fe2",
+      "remote_commit_sha": null,
+      "action": "CREATE_MISSING_IMMUTABLE_REF"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0336-offline-source-restore-20261009",
+      "commit_sha": "8569e68d362ca698cf566b129168de6780f5c106",
+      "remote_commit_sha": null,
+      "action": "CREATE_MISSING_IMMUTABLE_REF"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0337-remote-ci-readonly-20261009",
+      "commit_sha": "adbd41a954b725d30967f6209be9b68329d8dd9b",
+      "remote_commit_sha": null,
+      "action": "CREATE_MISSING_IMMUTABLE_REF"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0338-remote-ci-safe-diagnosis-20261009",
+      "commit_sha": "224957d0d9c537396a280a3ffdf0b03415977110",
+      "remote_commit_sha": null,
+      "action": "CREATE_MISSING_IMMUTABLE_REF"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0339-precise-format-remediation-20261009",
+      "commit_sha": "d64da298a7d430b266d2baa716e99b7ca610639b",
+      "remote_commit_sha": null,
+      "action": "CREATE_MISSING_IMMUTABLE_REF"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0340-complete-ci-remediation-20261009",
+      "commit_sha": "c37fdf8a78093b121a34709ef151243783037fa7",
+      "remote_commit_sha": null,
+      "action": "CREATE_MISSING_IMMUTABLE_REF"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0341-accepted-successor-inventory-20261009",
+      "commit_sha": "ef1dfe5b2a3a37c3db131ff37d74e2f7377890a1",
+      "remote_commit_sha": null,
+      "action": "CREATE_MISSING_IMMUTABLE_REF"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0342-complete-accepted-scope-20261009",
+      "commit_sha": "e59dceb54f027e17bba0aaa0a28dd67bc0d2372b",
+      "remote_commit_sha": null,
+      "action": "CREATE_MISSING_IMMUTABLE_REF"
+    },
+    {
+      "ref": "refs/tags/freeze/aci-0343-integrated-source-20261009",
+      "commit_sha": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "remote_commit_sha": null,
+      "action": "CREATE_MISSING_IMMUTABLE_REF"
+    },
+    {
+      "ref": "refs/tags/freeze/drug-import-go-live-20261007",
+      "commit_sha": "b0c4473471033ae7e8f7e628f64e80c3ada23e33",
+      "remote_commit_sha": null,
+      "action": "CREATE_MISSING_IMMUTABLE_REF"
+    }
+  ],
+  "new_acceptance_freeze_tag_local_only": "freeze/aci-0344-remote-ci-preflight-20261009",
+  "draft_PR": true,
+  "merge": false,
+  "deploy": false,
+  "new_345_metadata_push": false,
+  "integrity_sha256": "6f3d6d9bd8a4d3adc731063bc876f52dab436c8c3efd4021457bd932a374cf3e"
+}

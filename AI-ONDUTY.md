@@ -1,14 +1,12 @@
 # AI 在岗状态（唯一在岗锁）
 
-- 状态：FREE
-- 在岗主体：无（上一主体 codex@host）
-- 最后活动/离岗时间：2026-10-09T15:42:13.260592+08:00
-- 当前主线任务：AP-034301签收c620；ACI-0344 W02/W24实际远端PR/CI前置完成待不同AI复核
-- review_base：c6204ff88028dda29aaebffa38bfb30507bda3fa
-- 新Candidate：.agents/work-items/evidence/ACI-0344-candidate.json；Parent/tree/exact路径见pin
-- 完成：actual main祖先/稳定，69历史差异精确归属64原blob/5缺席，1038输入/32来源义务保持；6真实拒绝/4快照拒绝/161合同；27freeze引用及PR具体计划
-- 结果：.agents/work-items/evidence/ACI-0344-final-check.json、handoffs/ACI-0344.md、docs/governance/ACI-0344-REMOTE-CI-INTEGRATION-PREFLIGHT.md
-- 下一步：不同AI以c620 fresh exact复核整包；PASS交owner签收新344，再具体授权branch/27ref/PR；回读真实checks及管理员保护规则，merge/main/部署另行授权
-- 剩余：新候选VR/AP、remote授权/真实CI及保护403未验证、W04/W12原件许可临床/配置/签名/批次/生产DB恢复/runtime；GO_LIVE_WITHHELD
-- 保护：共享HEAD/index/业务控制/AP-VR/旧tag/selector保持，无remote写入/CI触发/push/PR/merge/部署/SSH/Provider/Patient/生产DB/Clinic服务操作
-- 数据归属与临床安全：Medplum/ERP/知识、医师确认/tenant/权限/审计不变
+- 状态：ACTIVE
+- 在岗主体：codex@host
+- 上岗/最后活动时间：2026-10-09T16:02:58.247077+08:00
+- 当前主线任务：AP034401签收b131；ACI0345 W02/W24 REL-01/REL-03/B0 实际受控推送与PR/CI回读
+- 起始SHA：共享35428b94278d3ad40f4ddd38a4dfc4691f713ee5；隔离b1311178a5c39b30ecafd990f5552f25ad7060b7
+- 允许路径：0344新AP/freeze/状态/VR原件；0345工单/evidence/输出/交接与doc/index/路线/总账/锁/.gitattributes；C:/Temp专属材料
+- 远端精确范围：boonyu496/AI-Clinic-OS；branch codex/aci0344-remote-ci-integration-preflight→已签收b1311178a5c39b30ecafd990f5552f25ad7060b7；原27冻结ref精确SHA新建或同值保持；创建draft PR至main并回读CI；不推本新345未复核metadata
+- 禁止：force/tag覆盖/main写入/merge/auto-merge/保护修改/部署/SSH/Provider/Patient/生产DB/Clinic服务操作；不改业务/控制/schema/selector/registry/旧AP/VR/tag
+- 验证：exact43/VR81/raw/self/parent/tree、最新main稳定/祖先、ref碰撞、push remote精确SHA、draft PR head/base、真实CI/check context、治理/保全
+- 数据归属与临床安全：Medplum/ERP/知识、医师确认/tenant/权限/审计保持；W04/W12 PARTIAL，GO_LIVE_WITHHELD

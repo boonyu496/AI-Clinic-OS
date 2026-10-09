@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0344",
   "title": "W02/W24实际远端主线基线与PR-CI集成前置",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -110,7 +110,8 @@
     "services/integration/src/testing/live/drug-import-postgres.live.test.ts",
     "services/integration/src/testing/live/drug-import.live.test.ts",
     "services/integration/src/testing/live/serve-drug-import-lab.ts",
-    "services/integration/src/testing/production-dex-template.test.ts"
+    "services/integration/src/testing/production-dex-template.test.ts",
+    ".agents/work-items/approvals/ACI-0344-owner-final-acceptance.json"
   ],
   "forbidden_actions": [
     "业务/控制/schema/API/迁移/依赖及旧registry/selector/custody/AP/VR/tag不改；不伪造远端CI或以旧AP接受新source",
@@ -128,19 +129,23 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "codex@host",
-  "validation_principal": "verification-release@independent",
+  "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0344.json",
     "integrity_sha256": "d1e4270fc024e95574f23c7e19ef67fb6ef928ded0483b60b103591b9d023b09"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0344-owner-execution-request.md",
-    "integrity_sha256": "987001c3c296b225a3c09b3cac54bdf3e84fca343622992c5a5b52550f961f30"
+    "uri": "repo://.agents/work-items/approvals/ACI-0344-owner-final-acceptance.json",
+    "integrity_sha256": "8ce6bb323baf30888174c75d38e0d009592d6742e0b514e658250f9126491f9c"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0344.json",
     "integrity_sha256": "ddb4e86723e85ae6fadcc542892af699a19ce21d5466ae758434875164338d8e"
   },
-  "integrity_sha256": "e07ad3b06ec02661067a1aff282cd714c69b07ba1458e68f63b726a148c34ef1"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0344-VR-034401.json",
+    "integrity_sha256": "43197d02a84fa9cb42b9e942c4bbad341b4a7e62e64ace233d608adba4be1ba2"
+  },
+  "integrity_sha256": "4c2b1d587644adac769d27f8abc4ba665799c3eb31a20205f0eef71e92774337"
 }

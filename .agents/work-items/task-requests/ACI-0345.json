@@ -1,0 +1,123 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0345",
+  "correlation_id": "0345a001-2026-4316-a316-000000000002",
+  "causation_id": "0345a001-2026-4316-a316-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0345-owner-execution-request.md",
+        "integrity_sha256": "dc9220a5e51ee9a93685dbab6ec01b38c4682cbc564829fd9e01908cf9f6c372",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Direct owner acceptance and continuation of mapped controlled branch27ref/draft PR task; no merge/deploy."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "0345a001-2026-4316-a316-000000000001",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0345-owner-execution-request.md",
+      "integrity_sha256": "dc9220a5e51ee9a93685dbab6ec01b38c4682cbc564829fd9e01908cf9f6c372",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Direct owner acceptance and continuation of mapped controlled branch27ref/draft PR task; no merge/deploy."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0345-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0345-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W02/W24 REL-01/REL-03/B0：签收ACI0344后按冻结计划将精确已接受b131与原27冻结ref受控纳入远端，创建draft PR到main并回读真实CI/check contexts/保护可见性；不推本新未复核metadata、不合并或部署。",
+  "non_goals": [
+    "不改业务/控制/schema/API/迁移/依赖、旧selector/registry/custody/AP/VR/tag，不覆盖共享脏工作树",
+    "不推未复核345metadata，不force、覆盖tag、直推main/merge/auto-merge/admin保护修改/deploy/SSH/Provider/Patient/生产DB或Clinic服务操作",
+    "W04/W12原件许可临床保持PARTIAL；CI不当生产或临床E2E，GO_LIVE_WITHHELD"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0345.json",
+    ".agents/work-items/task-requests/ACI-0345.json",
+    ".agents/work-items/agent-outputs/ACI-0345.json",
+    ".agents/work-items/evidence/ACI-0345-*",
+    ".agents/work-items/handoffs/ACI-0345.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/ACI-0344.json",
+    ".agents/work-items/handoffs/ACI-0344.md",
+    ".agents/work-items/approvals/ACI-0344-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0344-accepted-freeze.json",
+    ".agents/work-items/evidence/ACI-0344-owner-acceptance-and-next-request.md",
+    ".agents/work-items/evidence/ACI-0344-owner-acceptance-check.json",
+    ".agents/work-items/evidence/ACI-0344-pre-acceptance-work-item.json",
+    ".agents/work-items/evidence/ACI-0344-candidate.json",
+    ".agents/work-items/validation-reports/ACI-0344-VR-034401.*",
+    "docs/governance/ACI-0345-CONTROLLED-REMOTE-PR-CI.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".gitattributes",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md"
+  ],
+  "forbidden_actions": [
+    "不改业务/控制/schema/API/迁移/依赖、旧selector/registry/custody/AP/VR/tag，不覆盖共享脏工作树",
+    "不推未复核345metadata，不force、覆盖tag、直推main/merge/auto-merge/admin保护修改/deploy/SSH/Provider/Patient/生产DB或Clinic服务操作",
+    "W04/W12原件许可临床保持PARTIAL；CI不当生产或临床E2E，GO_LIVE_WITHHELD"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0345-owner-execution-request.md",
+      "integrity_sha256": "dc9220a5e51ee9a93685dbab6ec01b38c4682cbc564829fd9e01908cf9f6c372",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Direct owner acceptance and continuation of mapped controlled branch27ref/draft PR task; no merge/deploy."
+    }
+  ],
+  "expected_outputs": [
+    "AP034401精确43/VR/raw/self/Parent/tree/freeze正确，旧证据保持；纠偏分支名来自实际冻结方案",
+    "发布前重新核main稳定祖先/完整远端ref，tag碰撞拒绝；只发布已接受b131及原27ref逐项精确SHA",
+    "draft PR精确head b131/base main，实际CI/run/check contexts与保护读取明确，失败保留定位最小修复方案，不改已接受候选",
+    "本新345只产生治理/执行证据，严格schema/治理/格式/ledger和共享保全，新metadata交另一AI复核"
+  ],
+  "acceptance_criteria": [
+    "AP034401精确43/VR/raw/self/Parent/tree/freeze正确，旧证据保持；纠偏分支名来自实际冻结方案",
+    "发布前重新核main稳定祖先/完整远端ref，tag碰撞拒绝；只发布已接受b131及原27ref逐项精确SHA",
+    "draft PR精确head b131/base main，实际CI/run/check contexts与保护读取明确，失败保留定位最小修复方案，不改已接受候选",
+    "本新345只产生治理/执行证据，严格schema/治理/格式/ledger和共享保全，新metadata交另一AI复核"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "19b63e099d1db732c3927cb4a88d537051a10e09421d1faa5af8cc88fddebb95"
+}

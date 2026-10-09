@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "candidate": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+  "review_base": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+  "tree": "4a58c9388389fc00e6b02ae4020834ec7b23dba1",
+  "paths": 43,
+  "acceptance": "AP-034401",
+  "tag": "freeze/aci-0344-remote-ci-preflight-20261009",
+  "independent_contract_tests": 81,
+  "vr_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0344-VR-034401.json",
+    "integrity_sha256": "43197d02a84fa9cb42b9e942c4bbad341b4a7e62e64ace233d608adba4be1ba2"
+  },
+  "deployment_authorized": false,
+  "branch_discrepancy_recorded": true,
+  "integrity_sha256": "af0d1d86897668c9c10f844630862b48c6a4636ba89035253cf8c5d714177c90"
+}

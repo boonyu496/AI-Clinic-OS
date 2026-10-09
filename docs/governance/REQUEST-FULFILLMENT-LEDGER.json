@@ -315,7 +315,8 @@
         "ACI-0341",
         "ACI-0342",
         "ACI-0343",
-        "ACI-0344"
+        "ACI-0344",
+        "ACI-0345"
       ],
       "allowed_change_paths": [
         ".agents/scripts/release-gate.mjs",
@@ -1153,7 +1154,22 @@
         ".agents/work-items/evidence/ACI-0344-implementation-tests.json",
         ".agents/work-items/evidence/ACI-0344-tests/linux-contract-tests.txt",
         ".agents/work-items/evidence/ACI-0344-tests/pr-base-probe-result.json",
-        ".agents/work-items/evidence/ACI-0344-tests/pr-base-probe.mjs"
+        ".agents/work-items/evidence/ACI-0344-tests/pr-base-probe.mjs",
+        ".agents/work-items/ACI-0345.json",
+        ".agents/work-items/approvals/ACI-0344-owner-final-acceptance.json",
+        ".agents/work-items/evidence/ACI-0344-accepted-freeze.json",
+        ".agents/work-items/evidence/ACI-0344-candidate.json",
+        ".agents/work-items/evidence/ACI-0344-owner-acceptance-and-next-request.md",
+        ".agents/work-items/evidence/ACI-0344-owner-acceptance-check.json",
+        ".agents/work-items/evidence/ACI-0344-pre-acceptance-work-item.json",
+        ".agents/work-items/evidence/ACI-0345-owner-execution-request.md",
+        ".agents/work-items/evidence/ACI-0345-publication-authorization.json",
+        ".agents/work-items/handoffs/ACI-0345.md",
+        ".agents/work-items/task-requests/ACI-0345.json",
+        ".agents/work-items/validation-reports/ACI-0344-VR-034401.json",
+        ".agents/work-items/validation-reports/ACI-0344-VR-034401.md",
+        "docs/governance/ACI-0345-CONTROLLED-REMOTE-PR-CI.md",
+        ".agents/work-items/evidence/ACI-0345-*"
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",
@@ -1180,7 +1196,7 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "AP034301 accepts c620. Actual remote main ancestor, cumulative69 path coverage and27 frozen refs/PR plan prepared; new344 exact independent review/own owner AP and specific remote authorization, actual CI/protection and clinical/runtime gates pending.",
+      "blocked_reason": "AP034401 accepts exactb131. Controlled remote branch27refs/draft PR/actual CI execution in progress under345; no merge/deploy; clinical/runtime gates remain.",
       "next_action": "非实施者复核344/PASS交所有者；自身AP后具体branch+27freeze ref+PR授权，真实checks/保护核验；临床和生产门禁另行满足。",
       "historical_claims": []
     },
@@ -2824,7 +2840,8 @@
         "ACI-0341",
         "ACI-0342",
         "ACI-0343",
-        "ACI-0344"
+        "ACI-0344",
+        "ACI-0345"
       ],
       "allowed_change_paths": [
         ".agents/work-items/ACI-0328.json",
@@ -3740,7 +3757,22 @@
         ".agents/work-items/evidence/ACI-0344-implementation-tests.json",
         ".agents/work-items/evidence/ACI-0344-tests/linux-contract-tests.txt",
         ".agents/work-items/evidence/ACI-0344-tests/pr-base-probe-result.json",
-        ".agents/work-items/evidence/ACI-0344-tests/pr-base-probe.mjs"
+        ".agents/work-items/evidence/ACI-0344-tests/pr-base-probe.mjs",
+        ".agents/work-items/ACI-0345.json",
+        ".agents/work-items/approvals/ACI-0344-owner-final-acceptance.json",
+        ".agents/work-items/evidence/ACI-0344-accepted-freeze.json",
+        ".agents/work-items/evidence/ACI-0344-candidate.json",
+        ".agents/work-items/evidence/ACI-0344-owner-acceptance-and-next-request.md",
+        ".agents/work-items/evidence/ACI-0344-owner-acceptance-check.json",
+        ".agents/work-items/evidence/ACI-0344-pre-acceptance-work-item.json",
+        ".agents/work-items/evidence/ACI-0345-owner-execution-request.md",
+        ".agents/work-items/evidence/ACI-0345-publication-authorization.json",
+        ".agents/work-items/handoffs/ACI-0345.md",
+        ".agents/work-items/task-requests/ACI-0345.json",
+        ".agents/work-items/validation-reports/ACI-0344-VR-034401.json",
+        ".agents/work-items/validation-reports/ACI-0344-VR-034401.md",
+        "docs/governance/ACI-0345-CONTROLLED-REMOTE-PR-CI.md",
+        ".agents/work-items/evidence/ACI-0345-*"
       ],
       "release_batch_id": "B7",
       "target_environment": "https://clinic.boonai.cn/",
@@ -3771,7 +3803,7 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "AP034301 accepts c620. Actual remote main ancestor, cumulative69 path coverage and27 frozen refs/PR plan prepared; new344 exact independent review/own owner AP and specific remote authorization, actual CI/protection and clinical/runtime gates pending.",
+      "blocked_reason": "AP034401 accepts exactb131. Controlled remote branch27refs/draft PR/actual CI execution in progress under345; no merge/deploy; clinical/runtime gates remain.",
       "next_action": "非实施者复核344/PASS交所有者；自身AP后具体branch+27freeze ref+PR授权，真实checks/保护核验；临床和生产门禁另行满足。",
       "historical_claims": []
     }
