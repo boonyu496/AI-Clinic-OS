@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0352",
   "title": "W02/W24 已接受测试配置后继完整纳入盘点",
   "construction_phase": "INTEGRATION",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -65,5 +65,9 @@
     "uri": "repo://.agents/work-items/evidence/ACI-0352-owner-execution-request.md",
     "integrity_sha256": "4e2251f7ebe414cbee98cb26f72e80690cc9618be2970a46b5424b11a8d40ecd"
   },
-  "integrity_sha256": "ee3fa3ccb7c81ef2acb189a0b8fe894ad21ad446609d602e44ef670bfbf844ae"
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0352.json",
+    "integrity_sha256": "e1a8479d4304f7d1fd49be9f6c95e47e54e8572d649445778656b71ec0b7afb2"
+  },
+  "integrity_sha256": "d6a59e59a751f9050df717904e1520989dfd5b326f15ad8dec18aeb38c6d6515"
 }

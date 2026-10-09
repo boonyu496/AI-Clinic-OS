@@ -1,0 +1,43 @@
+{
+  "result": "PASS",
+  "accepted_records": 34,
+  "required_items": 41,
+  "business_paths": 876,
+  "control_paths": 163,
+  "original_reference_edges": 234,
+  "negative_cases": [
+    {
+      "case": "missing_business_path",
+      "rejection": "BUSINESS_INVENTORY"
+    },
+    {
+      "case": "altered_business_byte",
+      "rejection": "BUSINESS_INVENTORY"
+    },
+    {
+      "case": "missing_control_path",
+      "rejection": "CONTROL_INVENTORY"
+    },
+    {
+      "case": "missing_legacy_obligation",
+      "rejection": "REQUIRED_OMISSION"
+    },
+    {
+      "case": "omitted_accepted_record",
+      "rejection": "RECORD_OMISSION"
+    },
+    {
+      "case": "wrong_exact_candidate",
+      "rejection": "ACCEPTANCE_VERSION"
+    },
+    {
+      "case": "unreviewed_inventory_activation",
+      "rejection": "UNAUTHORIZED_ACTIVATION"
+    }
+  ],
+  "command": "python .agents/work-items/evidence/ACI-0352-tests/check-inventory.py --negative",
+  "exit_code": 0,
+  "implementation_principal": "codex@host",
+  "actual_execution": true,
+  "integrity_sha256": "c00d10747e5a5c25d6faac80cc69380bb90c3a5b104ec3fb3a8ed29ff5c695e8"
+}

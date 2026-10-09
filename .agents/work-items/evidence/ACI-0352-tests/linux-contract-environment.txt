@@ -1,0 +1,8 @@
+wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。
+Cloning into '/var/tmp/clinic-aci0352-contracts-bundle-0a3fee62'...
+wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。
+HEAD is now at 0a3fee62 Record exact ACI-0351 acceptance and claim complete successor inventory (by codex@host)
+
+Source checkpoint 0a3fee626415c57036ca4a49c5d5e19972a80f09
+Local clone /var/tmp/clinic-aci0352-contracts-bundle-0a3fee62
+Root-owned POSIX fixtures; explicit synthetic contracts.

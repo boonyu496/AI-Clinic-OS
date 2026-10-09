@@ -1,0 +1,10 @@
+{
+  "work_item_id": "ACI-0352",
+  "first_attempt": "WSL prep warning emitted UTF16LE stderr alongside UTF8 process output; Windows runner decode failed before tests. No tests claimed.",
+  "second_attempt": "Local source clone under Linux/root refused real original .git ownership; no tests ran. Global safe.directory/proxy/source configuration unchanged.",
+  "completed_attempt": "Fresh native ext4 clone from task-owned exact checkpoint Git bundle, root node existing six POSIX contracts: 161PASS0FAIL0SKIP. Bundle fixture source clean before/after; explicit synthetic contracts not clinical integration.",
+  "assertions_weakened": false,
+  "production_config_changed": false,
+  "offline_bundle_purpose": "Contract fixture transport only; not production recovery or release package",
+  "integrity_sha256": "5a43f9fe11a57d8c33a017d9bb4e62aefe3dccb215c3cbc199ead5275bee1d39"
+}

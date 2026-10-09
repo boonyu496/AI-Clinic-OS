@@ -1,0 +1,142 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0352",
+  "correlation_id": "0352a001-2026-4316-a316-000000000002",
+  "causation_id": "0352a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0352-owner-execution-request.md",
+        "integrity_sha256": "4e2251f7ebe414cbee98cb26f72e80690cc9618be2970a46b5424b11a8d40ecd",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Exact signoff and mapped successor inclusion, independent acceptance separate; Pro optional."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "94a19d89585e43c92c00d94f7cae5b9e257acfa8ef3f70bd6b7c754268832f42"
+    }
+  },
+  "message_id": "0352a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0352-implementation-tests.json",
+      "integrity_sha256": "f8cce9d8ae24ba2f992e19b32183a2fe27103f99fba12f8664dbc542ba1644bc",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual complete acceptance/source/authority replay; own independent review pending, Pro optional."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0352-TEST-SUCCESSOR-INCLUSION.md",
+      "integrity_sha256": "2a3b3d79ae71712e16c2bd9bb22be2bbfd43c2589a9bf7f2d4996f7aa0f28032",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual complete acceptance/source/authority replay; own independent review pending, Pro optional."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0352-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0352-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "AP035101精确575签收；完整34接受/41义务/876业务163控制与234原件、34原审核WorkItem/唯一已接受dev配置漂移授权，真实Git7拒绝与Linux161合同通过，旧registry-selector和共享源保持，Pro可选非门禁；0352待独立复核。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0352-implementation-tests.json",
+      "integrity_sha256": "f8cce9d8ae24ba2f992e19b32183a2fe27103f99fba12f8664dbc542ba1644bc",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual complete acceptance/source/authority replay; own independent review pending, Pro optional."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0352-TEST-SUCCESSOR-INCLUSION.md",
+      "integrity_sha256": "2a3b3d79ae71712e16c2bd9bb22be2bbfd43c2589a9bf7f2d4996f7aa0f28032",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual complete acceptance/source/authority replay; own independent review pending, Pro optional."
+    }
+  ],
+  "contracts_produced": [
+    "AcceptedSuccessorInventory@ACI0352"
+  ],
+  "risk_and_fallback": "Own inventory independent VR/owner AP required before successor registry generation/review/activation. Preserve all mandatory functions and old evidence. GitHub Pro optional; actual clinical/runtime/release authorization separate.",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "AP035101精确65/raw/self/Parent/tree/独立VR/freeze/tag及旧原件保全，实施2328PASS94skip与独立122分列",
+      "全34真实接受/41必交/876业务/163控制纳入，唯一旧registry业务输入变化为已接受0351 dev配置且原pin/WorkItem授权匹配，全部旧功能保持",
+      "原AP-VR/owner/WorkItem/raw/tree/tag闭包真实Git重放，缺路径/改字节/漏义务或接受/错SHA/越权激活至少7实际拒绝；不使用自造PASS",
+      "旧registry/selector/共享HEAD-index源码/旧tag原件与30任务8批次保全，既有合同/schema/治理/格式/ledger/中文交接及新exact候选待不同AI复核"
+    ],
+    "blocked_by": [
+      "Own ACI0352 independent exact review/owner AP",
+      "Governed successor inventory/registry inclusion, not old AP reuse",
+      "Applicable physical/ASR/runtime/clinical licensing/configuration/images/signatures/production recovery and specific release authority"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0352-implementation-tests.json",
+      "integrity_sha256": "f8cce9d8ae24ba2f992e19b32183a2fe27103f99fba12f8664dbc542ba1644bc",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual complete acceptance/source/authority replay; own independent review pending, Pro optional."
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0352-TEST-SUCCESSOR-INCLUSION.md",
+      "integrity_sha256": "2a3b3d79ae71712e16c2bd9bb22be2bbfd43c2589a9bf7f2d4996f7aa0f28032",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual complete acceptance/source/authority replay; own independent review pending, Pro optional."
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0352-owner-execution-request.md",
+      "integrity_sha256": "4e2251f7ebe414cbee98cb26f72e80690cc9618be2970a46b5424b11a8d40ecd",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Exact signoff and mapped successor inclusion, independent acceptance separate; Pro optional."
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "4f570ad82e95c18e7a3f3a363e71017b2b9297d7c14eb57d400275a6ea19acd8"
+}

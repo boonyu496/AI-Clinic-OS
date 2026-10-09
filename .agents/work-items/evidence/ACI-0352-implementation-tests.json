@@ -1,0 +1,66 @@
+{
+  "work_item_id": "ACI-0352",
+  "result": "PASS",
+  "status": "LOCAL_INVENTORY_TESTED_AWAITING_INDEPENDENT_REVIEW",
+  "requirement_id": "REQ-W02",
+  "implementation_principal": "codex@host",
+  "checked_source": "575025844a8d5bfca05adf14230c7dcd3bf7b1e8",
+  "commands": [
+    "python .agents/work-items/evidence/ACI-0352-tests/check-inventory.py --negative",
+    "Linux/root existing six scope/control/custody/release/request/source-lint contracts:161PASS0FAIL0SKIP"
+  ],
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0352-tests/inventory-replay.json",
+      "integrity_sha256": "84f538a4d324f41b1e35b1b8d70e75a5a2462309ca92b2f78fa2fc4f9969022b"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0352-tests/inventory-replay.txt",
+      "integrity_sha256": "b976809e9007e596ba72226dd21aae58b59c6c4d8edd5d7524cec1e7823ffecf"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0352-tests/check-inventory.py",
+      "integrity_sha256": "ef33b6ebffc32622050fb42730a1ce79591f759eec7aa3fe9b0b9b80498072e6"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0352-tests/linux-contract-tests.txt",
+      "integrity_sha256": "96acd6bbff69c7c817dfa52db92345b2687dff642ee49aa221baca52c6974fb8"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0352-tests/linux-contract-environment.txt",
+      "integrity_sha256": "3944597e18f09c043f9dc8d01854597cd1d9978bb523a460e1a3c72a8c0fdad4"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0352-tests/harness-notes.json",
+      "integrity_sha256": "053bd9e718fbb823e79da8b3c6997bb9d8c966066772eff674f640b5a32e6eb4"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0352-inclusion-result.json",
+      "integrity_sha256": "7f30d5aa7b5994b7794f1426f6799bdaa14932b2f3d53067b0b88bdd2f39abaf"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0352-original-evidence-graph.json",
+      "integrity_sha256": "040d437af7a43c9f4d5f6d3cee0f4d51bbae504b4df562bc9ab85933924e5cbd"
+    }
+  ],
+  "accepted_records": 34,
+  "mandatory_items": 41,
+  "business_paths": 876,
+  "control_paths": 163,
+  "original_reference_edges": 234,
+  "accepted_configuration_change_count": 1,
+  "runtime_source_changes": 0,
+  "evidence_grade": "REAL_LOCAL_GIT_ACCEPTED_BYTE_REPLAY_AND_SYNTHETIC_CONTRACTS_NOT_CLINICAL_RUNTIME_OR_PRODUCTION",
+  "github_pro": "OPTIONAL_NOT_A_GATE",
+  "new_inventory_self_accepted": false,
+  "selector_changed": false,
+  "remote_mutated": false,
+  "not_run": [
+    "Own independent exact inventory review/owner AP",
+    "Clinical application unit/typecheck/build: business/control/schema/dependencies unchanged; prior2328PASS94skip not rerun",
+    "Physical recording/realASR/FHIR/ERP/auth/production E2E",
+    "Remote CI/merge/push/deploy/production runtime"
+  ],
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "078e71063b89cd98145d76ea52ac2c095543406696c6336aecdf660bb3964681"
+}

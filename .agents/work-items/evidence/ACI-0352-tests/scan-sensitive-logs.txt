@@ -1,0 +1,3 @@
+SENSITIVE_LOG_SCAN_SELFTEST=PASS
+SENSITIVE_LOG_SCAN=PASS
+$ node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs

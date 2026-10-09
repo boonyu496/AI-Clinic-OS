@@ -1,0 +1,64 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0328",
+  "title": "W24已签收软件包含与发布门禁前置核对",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "W24/REL-01/REL-03：在来源外部等待期间，只读核对已签收软件候选进入273f5263源码的情况、既有W02接受登记与实际拒绝原因；保留原接受与共享脏树，输出精确补齐矩阵。",
+  "non_goals": [
+    "不改业务/发布门禁实现、旧AP/VR/tag/迁移或原接受scope；不自签后继接受",
+    "不build/push/merge/deploy/SSH或真实Patient/Provider/数据库；不越W04/W12外部资料与W06/W13/W16依赖",
+    "源字节包含不等于语义/集成/生产验证；未发布不结单"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0328.json",
+    ".agents/work-items/task-requests/ACI-0328.json",
+    ".agents/work-items/agent-outputs/ACI-0328.json",
+    ".agents/work-items/evidence/ACI-0328-*",
+    ".agents/work-items/handoffs/ACI-0328.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "docs/governance/ACI-0328-ACCEPTED-INCLUSION-PREFLIGHT.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "docs/README.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes",
+    ".agents/work-items/evidence/ACI-0327-owner-acceptance-check.json"
+  ],
+  "forbidden_actions": [
+    "不改业务/发布门禁实现、旧AP/VR/tag/迁移或原接受scope；不自签后继接受",
+    "不build/push/merge/deploy/SSH或真实Patient/Provider/数据库；不越W04/W12外部资料与W06/W13/W16依赖",
+    "源字节包含不等于语义/集成/生产验证；未发布不结单"
+  ],
+  "acceptance_criteria": [
+    "逐项复算0314以来AP/VR/self/raw、tag/tree与源pin；0315九个基线项不丢分母",
+    "逐路径源码等价或后续已接受exact blob见证；不能以祖先关系代替业务包含证明",
+    "真实W02检查按现行登记拒绝，具体缺口与最小后继范围保留；不编辑旧scope造PASS",
+    "证据脚本只读可重放，工单/schema/范围/共享保全相称通过，待非实施者复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0328.json",
+    "integrity_sha256": "dc2296193d5f676ece9742fbebe478ffdccb255641038b5838334653e265f688"
+  },
+  "integrity_sha256": "5007ec6519b89aee9585272127bedfc8267e42ba34f3a773e1afa666db21cd8e",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0328-owner-next-request.md",
+    "integrity_sha256": "9a0410e9b4be3bbbe29bad7dd7cd0d7711e32d8ed4ddc99864011b4a4f7fa916"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0328.json",
+    "integrity_sha256": "b6c706c76def774ab7b30a47f7046e865b48d35e8790d24bcb2b666db491a933"
+  }
+}

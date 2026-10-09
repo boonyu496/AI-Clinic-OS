@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "work_item_id": "ACI-0352",
+  "review_base": "575025844a8d5bfca05adf14230c7dcd3bf7b1e8",
+  "business_control_input_count": 1040,
+  "business_control_changes": 0,
+  "accepted_config_changes_vs_old_registry": 1,
+  "accepted_configuration_work_item": "ACI-0351",
+  "old_committed_evidence_AP_VR_bytes_preserved": true,
+  "old_registry_selector_bytes_preserved": true,
+  "shared_selector_changed": false,
+  "old_tags_preserved": 40,
+  "new_tag_source": "575025844a8d5bfca05adf14230c7dcd3bf7b1e8",
+  "plan_tasks": 30,
+  "release_batches": 8,
+  "github_pro": "OPTIONAL_NOT_A_GATE",
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "5a6e5b6ec3a4dce87902e8928e587808aef65e2d7aef62dc82bc06a0f9a0204d"
+}

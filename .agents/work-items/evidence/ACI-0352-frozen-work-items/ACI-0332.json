@@ -1,0 +1,74 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0332",
+  "title": "W02/W24 F01外部接受凭单保管根控制返修",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "W02/W24 REL-01/REL-03：独立控制后继修复F01，分离干净源码与签名批准绑定的外部不可变接受凭单保管根；真实deploy/verify来源前置接线，严格AP/VR/raw/self/SHA/tree/主体/路径/权限与失败关闭。",
+  "non_goals": [
+    "不改业务/旧AP/VR/tag/registry/selector/已接受控制原件，不以旧AP激活新控制",
+    "不build/push/merge/deploy/SSH/provider/Patient/生产DB，不变更Clinic服务",
+    "不签0331只读交付或本候选最终接受；W04/W12 PARTIAL和GO_LIVE_WITHHELD保留"
+  ],
+  "allowed_paths": [
+    ".agents/scripts/release-gate.mjs",
+    ".agents/scripts/source-acceptance-custody*",
+    ".agents/schemas/source-acceptance-custody.schema.json",
+    "infra/operations/release/release-production.mjs",
+    "infra/operations/release/README.md",
+    ".agents/work-items/ACI-0332.json",
+    ".agents/work-items/task-requests/ACI-0332.json",
+    ".agents/work-items/agent-outputs/ACI-0332.json",
+    ".agents/work-items/evidence/ACI-0332-*",
+    ".agents/work-items/handoffs/ACI-0332.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/ACI-0331.json",
+    ".agents/work-items/handoffs/ACI-0331.md",
+    ".agents/work-items/validation-reports/ACI-0331-VR-033101.*",
+    "docs/governance/ACI-0332-SOURCE-ACCEPTANCE-CUSTODY-REPAIR.md",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".gitattributes",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    ".github/workflows/immutable-release.yml"
+  ],
+  "forbidden_actions": [
+    "不改业务/旧AP/VR/tag/registry/selector/已接受控制原件，不以旧AP激活新控制",
+    "不build/push/merge/deploy/SSH/provider/Patient/生产DB，不变更Clinic服务",
+    "不签0331只读交付或本候选最终接受；W04/W12 PARTIAL和GO_LIVE_WITHHELD保留"
+  ],
+  "acceptance_criteria": [
+    "原F01干净exact源码+外部原件正例从红转绿；原源码不改且Git干净",
+    "外部原件清单与签名发布批准/精确source/tree/AP绑定；主体分离/完整VR/raw/self验证",
+    "缺原件/错SHA-tree-主体-hash/路径逃逸/软链/可写目录/未签绑定/脏树/读失败拒绝且不产生部署动作",
+    "deploy/verify共享实际来源前置，旧路径兼容和96回归/schema/治理/精确候选保全，其他AI独立复核"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0332.json",
+    "integrity_sha256": "6b805c64b2442ac00a14e0e6e0664428cfff5e863672c15ba205088090e10797"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0332-owner-repair-request.md",
+    "integrity_sha256": "4064e5651b5a99816e0ec463c2229b9e660ca1b6707add756b64619d65e2151f"
+  },
+  "integrity_sha256": "0655bc823e929b043dfe51558f450951f009f183e9c31fa37ac023a060644aed",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0332.json",
+    "integrity_sha256": "7d556f7e083a5f6531863574b3348aacc393a78383acf898b45f291d7f7a82c0"
+  }
+}
