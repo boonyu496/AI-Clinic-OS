@@ -2,7 +2,7 @@
 
 - 状态：FREE
 - 在岗主体：无（上一主体 codex@host）
-- 最后活动/离岗时间：2026-10-09T18:49:02.188570+08:00
+- 最后活动/离岗时间：2026-10-09T18:53:24.991909+08:00
 - 当前主线任务：ACI0347 W11录音到期删除真实PG返修候选待独立复核；开发继续，不要求购买Pro
 - 起始/复核基线SHA：e37752f62f6308d6d8b9cdadbbaa653728a489ec；原接受c931/AP034601保留
 - 结果指针：.agents/work-items/evidence/ACI-0347-candidate.json、implementation-tests.json、source-preservation.json；.agents/work-items/handoffs/ACI-0347.md
