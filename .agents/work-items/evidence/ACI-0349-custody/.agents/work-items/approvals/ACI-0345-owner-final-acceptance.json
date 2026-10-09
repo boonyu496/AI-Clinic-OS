@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-034501",
+  "work_item_id": "ACI-0345",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-09T16:59:31.180548+08:00",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0345-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "55c6565912fbfc1b8bd6ea5ff017f8e41f5dd23ebb0c5dccc323e15238b13fd6"
+  },
+  "accepted_candidate": {
+    "commit_sha": "9b462113539a70c4ab377ba7de0f068ffc374b0d",
+    "parent_sha": "b3e42d54215e8a5b314b4d4a5470d6c33369743f",
+    "review_base_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+    "tree_sha": "cf9bad063a30fcd89768bf4f212a453b8b246730",
+    "validation_report": "VR-034501"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0345-VR-034501.json",
+      "integrity_sha256": "438535eb6537f4bb6ea4eb16765173a517f063d9bda815ac092dff99ca59ad83"
+    }
+  ],
+  "acceptance_scope": "W02/W24实际已接受b131/27freeze引用原子推送、draftPR3与两个真实CI success回执OWNER_ACCEPTED；本345仅43 metadata路径/源控制0变更，非main合并或部署批准。",
+  "remaining_gates": [
+    "本证据严格为远端 CI 执行成功但 PR 未合并（REMOTE_CI_CHECK_SUCCESS_PR_UNMERGED）",
+    "零 main 写入：未向 origin/main 直推代码，未合入 PR #3，未修改仓库分支保护规则",
+    "非生产发布批准（deployment_authorized === false）",
+    "真实西药说明书原件与官方许可包尚未取得（licensePack 仍为 null）",
+    "官方 2022 现行诊断目录全量原件未取得",
+    "完整 W12 与 W04 保持 PARTIAL，依赖门禁 W06/W13/W16 绝不越过，GO_LIVE_WITHHELD 保持",
+    "严格不代项目所有者进行最终验收，等待 project_owner@ai-clinic-os 人工门禁审查"
+  ],
+  "evidence_notes": [
+    "独立VR034501实际81合同与actual remote receipt复核；原执行证据及主线/私有边界保留。",
+    "远端PR head仍b131、345执行metadata9b未推远端；本AP接受9b回执，不批准新346或main合并/改保护/公开/订阅/部署。"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B0",
+    "status": "RELEASE_PENDING",
+    "reason": "Main protection/rules/required checks and specific owner merge decision, clinical/configuration/signature/recovery/runtime gates remain."
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "0315a741a11c28d39a31e892c3dcbce185a8057064489183d782fefc9f96cf80"
+}

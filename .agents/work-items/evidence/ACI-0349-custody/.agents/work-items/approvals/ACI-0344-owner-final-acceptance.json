@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-034401",
+  "work_item_id": "ACI-0344",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-09T16:02:58.247077+08:00",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0344-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "dc9220a5e51ee9a93685dbab6ec01b38c4682cbc564829fd9e01908cf9f6c372"
+  },
+  "accepted_candidate": {
+    "commit_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+    "parent_sha": "e152baaa846cb5592a97105eef783137da0c2577",
+    "review_base_sha": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+    "tree_sha": "4a58c9388389fc00e6b02ae4020834ec7b23dba1",
+    "validation_report": "VR-034401"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0344-VR-034401.json",
+      "integrity_sha256": "43197d02a84fa9cb42b9e942c4bbad341b4a7e62e64ace233d608adba4be1ba2"
+    }
+  ],
+  "acceptance_scope": "W02/W24实际远端PR/CI前置OWNER_ACCEPTED：43 metadata路径、69历史归属64原blob/5原缺席、1038原输入不改、32来源义务；不是远端CI绿灯或生产批准。",
+  "remaining_gates": [
+    "本证据严格为远端 CI 前置验证通过但发布暂扣（REMOTE_CI_PREFLIGHT_VERIFIED_PUBLICATION_WITHHELD）",
+    "零远端写入：本次未向远端 GitHub 推送任何分支或标签，未创建 PR，未修改分支保护规则",
+    "非远端 GitHub Actions 绿灯证明（remote CI 尚未实际触发）",
+    "非生产发布批准（deployment_authorized === false）",
+    "真实西药说明书原件与官方许可包尚未取得（licensePack 仍为 null）",
+    "官方 2022 现行诊断目录全量原件未取得",
+    "完整 W12 与 W04 保持 PARTIAL，依赖门禁 W06/W13/W16 绝不越过，GO_LIVE_WITHHELD 保持",
+    "严格不代项目所有者进行最终验收，等待 project_owner@ai-clinic-os 人工门禁审查"
+  ],
+  "evidence_notes": [
+    "独立VR034401实际81合同；实施161/6真实拒绝/4快照拒绝分列。",
+    "原VR错误分支名保留；受控publication-plan明确codex/aci0344-remote-ci-integration-preflight，按新ACI0345实际执行原冻结计划。",
+    "自身接受仅原b131；当前继续下一项授权具体记录在新345任务中，不以旧AP接受新metadata。"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B0",
+    "status": "RELEASE_PENDING",
+    "reason": "Actual remote PR CI/protection and clinical/configuration/signature/recovery/runtime gates remain."
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "ab4a34495744d9568d9622a7da58c11c98edb8199300f835ca0aa0ffbd5d6184"
+}

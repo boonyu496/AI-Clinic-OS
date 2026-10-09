@@ -1,0 +1,124 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-032701",
+  "work_item_id": "ACI-0327",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INTEGRATION",
+  "commit_or_tree_ref": "273f5263ac2ad6e8d0a27685ce011b32673ce437",
+  "commands": [
+    "git worktree add --detach C:/Temp/clinic-aci0327-review-273f5263 273f5263ac2ad6e8d0a27685ce011b32673ce437",
+    "corepack pnpm --filter @ai-clinic/integration exec tsx ../../.agents/work-items/evidence/ACI-0322-tests/source-probe.mjs ../..",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run knowledge --maxWorkers=2",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/clinical-safety-regression.suite.test.ts src/domain/prescription-safety.test.ts src/routes/prescription-safety.test.ts --maxWorkers=2",
+    "corepack pnpm --filter @ai-clinic/integration typecheck",
+    "corepack pnpm --filter @ai-clinic/integration build",
+    "corepack pnpm --filter @ai-clinic/integration exec eslint src/domain/knowledge-provenance.ts src/domain/knowledge-source-catalog.ts src/domain/knowledge-review.ts src/domain/knowledge-retrieval.ts src/domain/knowledge-drug-instruction.ts src/routes/knowledge-drug-instructions.ts",
+    "corepack pnpm --filter @ai-clinic/integration exec prettier --check src/domain/knowledge-provenance.ts src/domain/knowledge-source-catalog.ts src/domain/knowledge-review.ts src/domain/knowledge-retrieval.ts src/domain/knowledge-drug-instruction.ts src/routes/knowledge-drug-instructions.ts",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 3c5d3fc50400f1886845fdf8109806af98c35334",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "node --test .agents/scripts/release-gate.test.mjs"
+  ],
+  "results": [
+    {
+      "command": "fresh detached checkout & exact candidate verification (273f5263, parent 3c5d3fc5, review base 3c5d3fc5)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0327-VR-032701.md",
+        "integrity_sha256": "b8e2de87ec857accb5ad809abf552cece04949b7f2e22ac11efc51e281af3b20"
+      }
+    },
+    {
+      "command": "66 files vs review base matching allowed_paths and candidate pin",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0327-VR-032701.md",
+        "integrity_sha256": "b8e2de87ec857accb5ad809abf552cece04949b7f2e22ac11efc51e281af3b20"
+      }
+    },
+    {
+      "command": "Immutable ACI-0322 source-probe.mjs red-to-green verification (6/6 checks PASS, ALL_SOURCE_GUARDS_HOLD, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0327-VR-032701.md",
+        "integrity_sha256": "b8e2de87ec857accb5ad809abf552cece04949b7f2e22ac11efc51e281af3b20"
+      }
+    },
+    {
+      "command": "Full knowledge suite Vitest regression (31 files / 240 tests PASS, 0 fail, 0 unhandled)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0327-VR-032701.md",
+        "integrity_sha256": "b8e2de87ec857accb5ad809abf552cece04949b7f2e22ac11efc51e281af3b20"
+      }
+    },
+    {
+      "command": "Clinical prescription safety suite Vitest regression (3 files / 57 tests PASS, 0 skipped)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0327-VR-032701.md",
+        "integrity_sha256": "b8e2de87ec857accb5ad809abf552cece04949b7f2e22ac11efc51e281af3b20"
+      }
+    },
+    {
+      "command": "Typecheck, build, ESLint and Prettier across modified business files PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0327-VR-032701.md",
+        "integrity_sha256": "b8e2de87ec857accb5ad809abf552cece04949b7f2e22ac11efc51e281af3b20"
+      }
+    },
+    {
+      "command": "Governance and work items verification (check-governance, check-work-items, check-handoffs 196, check-sensitive-logs PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0327-VR-032701.md",
+        "integrity_sha256": "b8e2de87ec857accb5ad809abf552cece04949b7f2e22ac11efc51e281af3b20"
+      }
+    },
+    {
+      "command": "Request fulfillment and release gate test suites (check-request-fulfillment PASS 66 changed paths, request-fulfillment tests 25, release-gate tests 45 PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0327-VR-032701.md",
+        "integrity_sha256": "b8e2de87ec857accb5ad809abf552cece04949b7f2e22ac11efc51e281af3b20"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate SHA 273f5263ac2ad6e8d0a27685ce011b32673ce437 verified in clean isolated worktree",
+    "Immediate parent and review base 3c5d3fc5 verified",
+    "66 files 100% matched with allowed_paths and candidate pin",
+    "F01: Source kind and license kind consistency enforced; non-synthetic source missing original SHA/license/reviewer returns insufficient",
+    "F02: Knowledge release review and publish shared provenance contract; merged payload hash cannot replace original file receipt",
+    "F03: Published identity projection retains license, original, usage, and review metadata; unverified legacy identity demoted to synthetic test",
+    "F04: Drug instruction import, review, and active readback strictly validate license usage, original/version, and product mapping",
+    "Additive migration 0078 defaults old rows to NULL without fabricating historical trust",
+    "Full governance suite, schema checks, and contract test suites PASS"
+  ],
+  "unverified_items": [
+    "真实西药说明书原件与官方许可包尚未取得（licensePack 仍为 null）",
+    "真实生产数据库/Provider/FHIR/真实患者或内容 ACTIVE 发布未执行",
+    "完整 W12 与 W04 保持 PARTIAL，依赖门禁 W06/W13/W16 绝不越过，GO_LIVE_WITHHELD 保持",
+    "严格不代项目所有者进行最终验收，等待 project_owner@ai-clinic-os 人工门禁审查"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0327-VR-032701.md",
+      "integrity_sha256": "b8e2de87ec857accb5ad809abf552cece04949b7f2e22ac11efc51e281af3b20"
+    }
+  ],
+  "integrity_sha256": "0a70516d33c8b18bad78c4c14ef5402ce7bbbb38c2cbcd118a5be04393f935e4"
+}

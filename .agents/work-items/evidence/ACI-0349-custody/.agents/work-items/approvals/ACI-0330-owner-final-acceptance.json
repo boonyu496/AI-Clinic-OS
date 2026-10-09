@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-033001",
+  "work_item_id": "ACI-0330",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-08T15:20:21.238498+00:00",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0330-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "80a66288e469d9aa728a624a9d733158f6dd3637d49e6dd032439ef486e1bcfe"
+  },
+  "accepted_candidate": {
+    "commit_sha": "c4a6ca637b289a5c5de1346a31783ff20f56bdb3",
+    "parent_sha": "56250f41393c6b816d887e8a41a543a23a3aae30",
+    "review_base_sha": "8211e07bc0c353172f27692d50d85d8a153dd4c4",
+    "tree_sha": "d266e72a10f563b2d9de37c58ea3872d175080db",
+    "validation_report": "VR-033001"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0330-VR-033001.json",
+      "integrity_sha256": "9eca07f62e9321b2bf06b5e1af0786a038f69d5f5a721fa0bffbb7e290cc7cab"
+    }
+  ],
+  "acceptance_scope": "W02/W24已接受scope受控metadata激活OWNER_ACCEPTED；仅本地来源门禁，不包含构建/批次/生产发布或完整W04/W12。",
+  "remaining_gates": [
+    "正式构建源/批次批准、真实配置/知识规则与许可/临床纳入、备份回退及真实运行验证",
+    "完整W04/W12 PARTIAL与W06/W13/W16依赖、GO_LIVE_WITHHELD"
+  ],
+  "evidence_notes": [
+    "独立VR-033001重跑70 PASS/0skip及真实activation/source-only20项/873路径、155控制不漂移；实施96与独立70分开保留。",
+    "下一0331只读就绪核对不能生成正式构建/发布批准。"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B0",
+    "status": "RELEASE_PENDING",
+    "reason": "B0本地来源门禁接受，远端CI/正式构建源与批次/真实运行门禁尚未满足"
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "ac3a40e29737d6c3dc6a7dd73a8d8904f7d886f0476a5ecc70a489242c0d73ac"
+}

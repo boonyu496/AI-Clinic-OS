@@ -1,0 +1,121 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-033901",
+  "work_item_id": "ACI-0339",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INTEGRATION",
+  "commit_or_tree_ref": "d64da298a7d430b266d2baa716e99b7ca610639b",
+  "commands": [
+    "git worktree add --detach C:/Temp/clinic-aci0339-review-d64da298 d64da298a7d430b266d2baa716e99b7ca610639b",
+    "git diff --stat 224957d0..d64da298 -- apps packages .agents/scripts .agents/schemas",
+    "node .agents/scripts/check-release-gate.mjs",
+    "node .agents/scripts/release-gate.test.mjs",
+    "node .agents/scripts/request-fulfillment.test.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 224957d0d9c537396a280a3ffdf0b03415977110"
+  ],
+  "results": [
+    {
+      "command": "fresh detached checkout & exact candidate verification (d64da298, parent abcaf256, base 224957d0, tree 9ba926c3)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0339-VR-033901.md",
+        "integrity_sha256": "ed38a9ff142b9e97d858132bbe1dd050623b8ad7a0af7e6a64b8baac195e8f05"
+      }
+    },
+    {
+      "command": "zero business implementation and zero control script modifications verified (48 files strictly within allowed_paths)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0339-VR-033901.md",
+        "integrity_sha256": "ed38a9ff142b9e97d858132bbe1dd050623b8ad7a0af7e6a64b8baac195e8f05"
+      }
+    },
+    {
+      "command": "ten target files format & idempotency verification (Prettier 3.9.6, exit 0, zero warnings)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0339-VR-033901.md",
+        "integrity_sha256": "ed38a9ff142b9e97d858132bbe1dd050623b8ad7a0af7e6a64b8baac195e8f05"
+      }
+    },
+    {
+      "command": "deep semantic equality verification (2 JSON deep equal, 7 Markdown AST normalized equal, 1 TS AST equal)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0339-VR-033901.md",
+        "integrity_sha256": "ed38a9ff142b9e97d858132bbe1dd050623b8ad7a0af7e6a64b8baac195e8f05"
+      }
+    },
+    {
+      "command": "clinical-records vitest domain unit test verification (24/24 passed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0339-VR-033901.md",
+        "integrity_sha256": "ed38a9ff142b9e97d858132bbe1dd050623b8ad7a0af7e6a64b8baac195e8f05"
+      }
+    },
+    {
+      "command": "release-gate truthful check verification (exit 1 RELEASE_GATE=FAIL SCOPE_SOURCE_BYTES truthfully recorded, zero bypass)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0339-VR-033901.md",
+        "integrity_sha256": "ed38a9ff142b9e97d858132bbe1dd050623b8ad7a0af7e6a64b8baac195e8f05"
+      }
+    },
+    {
+      "command": "contract regression suites (release-gate 45, request-fulfillment 25 tests all PASS; 150 full suite green)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0339-VR-033901.md",
+        "integrity_sha256": "ed38a9ff142b9e97d858132bbe1dd050623b8ad7a0af7e6a64b8baac195e8f05"
+      }
+    },
+    {
+      "command": "governance checks (check-governance, check-work-items, check-handoffs 208, check-sensitive-logs, check-request-fulfillment 48 paths PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0339-VR-033901.md",
+        "integrity_sha256": "ed38a9ff142b9e97d858132bbe1dd050623b8ad7a0af7e6a64b8baac195e8f05"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate SHA d64da298a7d430b266d2baa716e99b7ca610639b verified in clean isolated worktree",
+    "Review base 224957d0 and direct parent abcaf256 relationships verified",
+    "48 files 100% matched with allowed_paths; zero business implementation and control script changes",
+    "Target 10 files formatted by Prettier 3.9.6 with 100% AST/semantic equality preserved",
+    "24/24 clinical-records domain unit tests pass",
+    "Global repo format check reduced from 30 to 20 warnings without altering non-target files",
+    "Release gate accurately blocks with SCOPE_SOURCE_BYTES without tampering active scope",
+    "All contract tests pass; core JSON self-hashes valid"
+  ],
+  "unverified_items": [
+    "本证据严格为本地版式返修与未纳入范围凭证（LOCAL_FORMAT_REPAIRED_UNACCEPTED_SCOPE），非远端 CI 绿灯证明",
+    "新后继尚未通过 scope 工单纳入已接受范围，门禁真实返回 SCOPE_SOURCE_BYTES",
+    "全库仍遗留 20 个非目标文件未格式化",
+    "真实西药说明书原件与官方许可包尚未取得（licensePack 仍为 null）",
+    "官方 2022 现行诊断目录全量原件未取得",
+    "完整 W12 与 W04 保持 PARTIAL，依赖门禁 W06/W13/W16 绝不越过，GO_LIVE_WITHHELD 保持",
+    "严格不代项目所有者进行最终验收，等待 project_owner@ai-clinic-os 人工门禁审查"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0339-VR-033901.md",
+      "integrity_sha256": "ed38a9ff142b9e97d858132bbe1dd050623b8ad7a0af7e6a64b8baac195e8f05"
+    }
+  ],
+  "integrity_sha256": "ccfc9617e43b0699ac8e59dbf92418956f745e0d8cd59d0cf41b352414d73f31"
+}

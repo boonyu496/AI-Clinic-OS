@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0324",
+  "title": "W04官方诊断目录DRAFT解析与导入前校验",
+  "construction_phase": "DOMAIN",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "W04/CLIN-01/G1-02-D首个软件切片：从完整官方XLS候选生成可复现DRAFT目录预览，保持主码/附加码/附加专用条目/停用替换/原始行与source/hash；Integration验证预览合同与pin，禁止版本冒用/错误namespace/篡改/重复。2022现行版本及使用条件/临床采纳未齐前不接入正式Condition。",
+  "non_goals": [
+    "不改变既有六码、正式诊断签署/医师确认/租户/审计/临床事实源，不把source preview当当前目录",
+    "不将2021发布原件伪标2022汇总版、不把附加码提升主诊断、不把NHC扩展码标WHO SID",
+    "不提交全文XLS/全量字典，不新数据库/API/运行依赖；无真实患者/生产/Provider/SSH/push/merge/deploy"
+  ],
+  "allowed_paths": [
+    "tools/knowledge-ingestion/scripts/parse_diagnosis_catalog.py",
+    "tools/knowledge-ingestion/scripts/test_diagnosis_catalog.py",
+    "services/integration/src/domain/diagnosis-source-registry.json",
+    "tools/knowledge-ingestion/requirements-diagnosis-preview.txt",
+    "tools/knowledge-ingestion/README.md",
+    "services/integration/src/domain/diagnosis-catalog-preview.ts",
+    "services/integration/src/domain/diagnosis-catalog-preview.test.ts",
+    "docs/03-FHIR-DATA-MODEL.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "docs/governance/ACI-0324-W04-DIAGNOSIS-SOURCE-PREVIEW.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".agents/work-items/ACI-0324.json",
+    ".agents/work-items/task-requests/ACI-0324.json",
+    ".agents/work-items/agent-outputs/ACI-0324.json",
+    ".agents/work-items/evidence/ACI-0324-*",
+    ".agents/work-items/handoffs/ACI-0324.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".gitattributes",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "third-party-reference/xlrd-diagnosis-preview.md"
+  ],
+  "forbidden_actions": [
+    "不改变既有六码、正式诊断签署/医师确认/租户/审计/临床事实源，不把source preview当当前目录",
+    "不将2021发布原件伪标2022汇总版、不把附加码提升主诊断、不把NHC扩展码标WHO SID",
+    "不提交全文XLS/全量字典，不新数据库/API/运行依赖；无真实患者/生产/Provider/SSH/push/merge/deploy"
+  ],
+  "acceptance_criteria": [
+    "实际37,289条源表全量解析，区分34,708主码/2,581附加专用条目，并保留218条停用映射；K04.000原始行可追溯",
+    "source raw/hash/worksheet/header/count与extract digest严格绑定，全部状态DRAFT/UNVERIFIED/许可PENDING，不生成current/approved或正式签署",
+    "空/错误来源/版本冒用/namespace串台/重复tuple/停用矛盾/非法字段/overwrite拒绝，错误不泄露临床数据",
+    "实际XLS重复运行相同digest，Python/TS/已有诊断/采音安全回归及治理/schema/精确范围核验，其他AI独立复核后才签软件子项；完整W04仍PARTIAL"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0324-owner-next-task-request.md",
+    "integrity_sha256": "6aee2cf3ca9ec32b232d55a33f843a7849dce6357473ff537588eff22a4adc36"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0324.json",
+    "integrity_sha256": "34322cb427071386fdcadfc93441500ef613dc0e7cecc28d02faa263cb586824"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0324.json",
+    "integrity_sha256": "1c2bf3f4b9a1575f8c193beb6fe55c571df6be78377edbeb2a9f57bedf5a7b52"
+  },
+  "integrity_sha256": "ac29360a0dcad1796cf7108828813fb26ae807056ef620cd0cb09ba83de06394"
+}

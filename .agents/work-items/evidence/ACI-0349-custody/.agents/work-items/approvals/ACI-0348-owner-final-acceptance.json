@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-034801",
+  "work_item_id": "ACI-0348",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-09T20:08:05.576027+08:00",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0348-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "550806f528357c42f8fb78f91ea17ba0e8081dabced9ab2422e58462f233fab4"
+  },
+  "accepted_candidate": {
+    "commit_sha": "6f44b0aa0fb1138f7c91ad710b13d0d8523ef1f7",
+    "parent_sha": "1fb05e4df1ed9907433575bba692310779a8e999",
+    "review_base_sha": "313c19b4a358838ad4567da3c26e7f874d397b49",
+    "tree_sha": "6ac195f461e35bbdde3b0fb56bdcb51ae591517c",
+    "validation_report": "VR-034801"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0348-VR-034801.json",
+      "integrity_sha256": "07b248c291a2288245d9be20fbe0e2ec314f96205ac42968389cbd5df4d0a042"
+    }
+  ],
+  "acceptance_scope": "W02/W24 W11隐私后继完整接受纳入inventory OWNER_ACCEPTED：66路径/业务控制0改，30真实接受/37义务/876业务/163控制/203原件，原0326保管副本CRLF字节纠正和7拒绝；Pro可选非门禁。非scope激活或生产接受。",
+  "remaining_gates": [
+    "新完整registry生成/独立复核/自身owner接受与受控metadata激活",
+    "完整W11实体设备/真实ASR/FHIR/ERP/auth/runtime及W04/W12临床原件/许可未齐",
+    "适用配置/知识规则/签名/批次/生产恢复/实际工件/runtime与明确发布授权分别满足，GO_LIVE_WITHHELD"
+  ],
+  "evidence_notes": [
+    "独立VR034801实跑真实Git盘点/203原件/7拒绝与81合同；161整套Linux是原实施证据，不冒称独立161。",
+    "接受inventory不接受新ACI0349 registry，既有SCOPE_INVENTORY_NOT_ACCEPTED/activation主体分离保持。",
+    "GitHub Pro OPTIONAL_NOT_A_GATE有效，旧403仅历史证据，不成为项目阻断。"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B0",
+    "status": "RELEASE_PENDING",
+    "reason": "Governed new registry independent acceptance and controlled activation needed for mandatory W11 privacy source inclusion; applicable exact-artifact release evidence/authorization remain. GitHub Pro optional, never a gate."
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "6380205aaae6856fd1ba50940ecf04d43206611c06e297630d5d56b96f28f401"
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-032801",
+  "work_item_id": "ACI-0328",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-08T14:07:43.109416+00:00",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0328-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "04a6069df341b8492f1452b87a78f9e9c13991d4f2d697d5b8b06a6d922f7959"
+  },
+  "accepted_candidate": {
+    "commit_sha": "ea7740bca64742be901d39da165fc32702daec47",
+    "parent_sha": "273f5263ac2ad6e8d0a27685ce011b32673ce437",
+    "review_base_sha": "273f5263ac2ad6e8d0a27685ce011b32673ce437",
+    "tree_sha": "2868e1ad5e1367764c53aa48249f9b562837cb9a",
+    "validation_report": "VR-032801"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0328-VR-032801.json",
+      "integrity_sha256": "7ffc536aff086ae21ac19fbaf79a3b3d7384855fe23798fab2b937ea39990a46"
+    }
+  ],
+  "acceptance_scope": "W24只读已接受源码包含与原发布拒绝核对OWNER_ACCEPTED；不是门禁后继软件接受、批次构建部署或完整W04/W12。",
+  "remaining_gates": [
+    "旧 W02 登记未版本化纳入后续接受范围（需后续版本化 scope 工单处理）",
+    "真实西药说明书原件与官方许可包尚未取得（licensePack 仍为 null）",
+    "官方 2022 现行诊断目录全量原件未取得",
+    "完整 W12 与 W04 保持 PARTIAL，依赖门禁 W06/W13/W16 绝不越过，GO_LIVE_WITHHELD 保持"
+  ],
+  "evidence_notes": [
+    "859路径823相同/36接受后继与14新增源码可追溯；原W02拒绝保留，字节核对不是语义或生产验收。"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B0",
+    "status": "RELEASE_PENDING",
+    "reason": "Versioned scope successor independent review/owner acceptance and batch/runtime gates remain open"
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "4bb652149efbb28e4136f377de8ab46aa4842a1b0c520b26a847f5354fb305f8"
+}

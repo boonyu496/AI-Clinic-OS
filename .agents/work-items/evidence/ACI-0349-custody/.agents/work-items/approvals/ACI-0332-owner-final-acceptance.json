@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-033201",
+  "work_item_id": "ACI-0332",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-08T16:37:29.945514+00:00",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0332-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "195de514a3d5a027ea119cf4deb1c2da501f6c2ddba158652fadcc4a0f27bf0d"
+  },
+  "accepted_candidate": {
+    "commit_sha": "cc489b4d01dbac20387a0841cee4593e0adb86f8",
+    "parent_sha": "4c2a3263a1f5ae6efc77d82b8f4c00b7f6aa050e",
+    "review_base_sha": "4c2a3263a1f5ae6efc77d82b8f4c00b7f6aa050e",
+    "tree_sha": "acc054d7928c32b1d853409633b1c8bf13d10746",
+    "validation_report": "VR-033201"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0332-VR-033201.json",
+      "integrity_sha256": "a09fd7ff33b3054053a8b5d695f32e45afd313944eac8f5d9da5ddf77eb845c8"
+    }
+  ],
+  "acceptance_scope": "F01外部接受凭单保管根软件控制后继OWNER_ACCEPTED；新控制版本/metadata激活另受控，不含本后继333接受或构建/生产权限。",
+  "remaining_gates": [
+    "受控新控制版本合同与metadata激活需独立复核/所有者接受",
+    "独立VR明确96测试，39 POSIX属于实施证据；实际Linux权限/root/外部真实原件及生产验证未补齐",
+    "真实来源/许可/纳入、配置知识规则/恢复/批次/CI/runtime门禁；W04/W12 PARTIAL、GO_LIVE_WITHHELD"
+  ],
+  "evidence_notes": [
+    "VR-033201 PASS软件合同及原96；新39实施POSIX结果与独立证据等级分开保留。",
+    "签收不扩大构建/上线或本33新控制合同最终接受。"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B0",
+    "status": "RELEASE_PENDING",
+    "reason": "Control successor version/activation and actual batch/source/configuration/recovery/runtime gates remain open"
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "5df0980d421139c8c9b66389cc9b9ba4233c2883c347dc9e43bfe16215e3bec7"
+}

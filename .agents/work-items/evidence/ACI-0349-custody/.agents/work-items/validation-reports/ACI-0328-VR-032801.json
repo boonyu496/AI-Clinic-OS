@@ -1,0 +1,103 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-032801",
+  "work_item_id": "ACI-0328",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INTEGRATION",
+  "commit_or_tree_ref": "ea7740bca64742be901d39da165fc32702daec47",
+  "commands": [
+    "git worktree add --detach C:/Temp/clinic-aci0328-review-ea7740bc ea7740bca64742be901d39da165fc32702daec47",
+    "git diff --stat 273f5263..ea7740bc -- apps packages services",
+    "python .agents/work-items/evidence/ACI-0328-tests/check-inclusion.py --inputs .agents/work-items/evidence/ACI-0328-tests/inputs --git-root . --source 273f5263ac2ad6e8d0a27685ce011b32673ce437 --out C:/Temp/test-aci0328-out",
+    "node .agents/scripts/check-release-gate.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 273f5263ac2ad6e8d0a27685ce011b32673ce437",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "node --test .agents/scripts/release-gate.test.mjs"
+  ],
+  "results": [
+    {
+      "command": "fresh detached checkout & exact candidate verification (ea7740bc, parent 273f5263, review base 273f5263)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0328-VR-032801.md",
+        "integrity_sha256": "af5522a5e86dad41f45321e027e7035f1f31d365f07a6f74f855838220dc31a1"
+      }
+    },
+    {
+      "command": "zero business code changes verified across apps, packages, services",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0328-VR-032801.md",
+        "integrity_sha256": "af5522a5e86dad41f45321e027e7035f1f31d365f07a6f74f855838220dc31a1"
+      }
+    },
+    {
+      "command": "check-inclusion.py execution & inclusion-result.json SHA256 reproducibility verification (859 baseline, 823 identical, 36 accepted successor, 14 added, 0 unaccounted, exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0328-VR-032801.md",
+        "integrity_sha256": "af5522a5e86dad41f45321e027e7035f1f31d365f07a6f74f855838220dc31a1"
+      }
+    },
+    {
+      "command": "Current release gate defense verification (exit code 1, RELEASE_GATE=FAIL UNAPPROVED_BEHAVIOR_PATHS fail-closed confirmed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0328-VR-032801.md",
+        "integrity_sha256": "af5522a5e86dad41f45321e027e7035f1f31d365f07a6f74f855838220dc31a1"
+      }
+    },
+    {
+      "command": "Governance checks (check-governance, check-work-items, check-handoffs 197, check-sensitive-logs PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0328-VR-032801.md",
+        "integrity_sha256": "af5522a5e86dad41f45321e027e7035f1f31d365f07a6f74f855838220dc31a1"
+      }
+    },
+    {
+      "command": "Request fulfillment and release gate suites (check-request-fulfillment PASS 108 paths, tests 25 & 45 PASS, 4 work-items schema PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0328-VR-032801.md",
+        "integrity_sha256": "af5522a5e86dad41f45321e027e7035f1f31d365f07a6f74f855838220dc31a1"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate SHA ea7740bca64742be901d39da165fc32702daec47 verified in clean isolated worktree",
+    "Immediate parent and review base 273f5263 verified",
+    "108 files 100% matched with allowed_paths; zero business code changes across apps/packages/services",
+    "859 baseline paths: 823 identical bytes, 36 accepted successor blobs; 14 added paths verified with accepted sources; 0 unaccounted",
+    "11 accepted records (ACI-0314 to ACI-0327) AP/VR/tag/tree/pin raw references and segregation of duties verified",
+    "Current release gate fail-closed behavior confirmed (UNAPPROVED_BEHAVIOR_PATHS on legacy registry)",
+    "Full governance suite, schema self-hashes, and gate contract test suites PASS"
+  ],
+  "unverified_items": [
+    "旧 W02 登记未版本化纳入后续接受范围（需后续版本化 scope 工单处理）",
+    "真实西药说明书原件与官方许可包尚未取得（licensePack 仍为 null）",
+    "官方 2022 现行诊断目录全量原件未取得",
+    "完整 W12 与 W04 保持 PARTIAL，依赖门禁 W06/W13/W16 绝不越过，GO_LIVE_WITHHELD 保持",
+    "严格不代项目所有者进行最终验收，等待 project_owner@ai-clinic-os 人工门禁审查"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0328-VR-032801.md",
+      "integrity_sha256": "af5522a5e86dad41f45321e027e7035f1f31d365f07a6f74f855838220dc31a1"
+    }
+  ],
+  "integrity_sha256": "23b006eb06189cf3791ed58b89db2535a89b53a1486ecc0494105665eed922e9"
+}

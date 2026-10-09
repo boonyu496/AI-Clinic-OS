@@ -1,0 +1,113 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-033601",
+  "work_item_id": "ACI-0336",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INTEGRATION",
+  "commit_or_tree_ref": "8569e68d362ca698cf566b129168de6780f5c106",
+  "commands": [
+    "git worktree add --detach C:/Temp/clinic-aci0336-review-8569e68d 8569e68d362ca698cf566b129168de6780f5c106",
+    "git diff --stat b57ce928..8569e68d -- apps packages services",
+    "git diff --stat b57ce928..8569e68d -- .agents/scripts .agents/schemas",
+    "node .agents/scripts/check-release-gate.mjs",
+    "node .agents/scripts/release-gate.test.mjs",
+    "node .agents/scripts/request-fulfillment.test.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base b57ce92817dbb17decce2525b1ac02ee428d2fe2",
+    "git bundle verify C:/Temp/clinic-aci0336-offline-materials/source.bundle"
+  ],
+  "results": [
+    {
+      "command": "fresh detached checkout & exact candidate verification (8569e68d, parent b57ce928, tree 4caab9cf)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0336-VR-033601.md",
+        "integrity_sha256": "7412e4e6855e10239814c64f8bf448c0ae2662814c985bb8f394ce4d9e884cd9"
+      }
+    },
+    {
+      "command": "zero business code and zero control script modifications verified (38 files strictly within allowed_paths)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0336-VR-033601.md",
+        "integrity_sha256": "7412e4e6855e10239814c64f8bf448c0ae2662814c985bb8f394ce4d9e884cd9"
+      }
+    },
+    {
+      "command": "self-contained git bundle verification (29738377 bytes, SHA256 4ac4c18c..., 19 freeze tags intact, alternates eliminated)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0336-VR-033601.md",
+        "integrity_sha256": "7412e4e6855e10239814c64f8bf448c0ae2662814c985bb8f394ce4d9e884cd9"
+      }
+    },
+    {
+      "command": "check-release-gate.mjs execution (RELEASE_GATE=PASS accepted_items=23 evidence=LOCAL_SOURCE_ONLY no_deploy=true confirmed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0336-VR-033601.md",
+        "integrity_sha256": "7412e4e6855e10239814c64f8bf448c0ae2662814c985bb8f394ce4d9e884cd9"
+      }
+    },
+    {
+      "command": "offline custody probe & negative checks (ENOENT cleanSource, readback AP-033401, SIGNED_DOCUMENT_MISSING, tamper rejected)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0336-VR-033601.md",
+        "integrity_sha256": "7412e4e6855e10239814c64f8bf448c0ae2662814c985bb8f394ce4d9e884cd9"
+      }
+    },
+    {
+      "command": "contract regression suites (release-gate 45, request-fulfillment 25 tests all PASS; 150 full suite green)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0336-VR-033601.md",
+        "integrity_sha256": "7412e4e6855e10239814c64f8bf448c0ae2662814c985bb8f394ce4d9e884cd9"
+      }
+    },
+    {
+      "command": "governance checks (check-governance, check-work-items, check-handoffs 205, check-sensitive-logs, check-request-fulfillment 38 paths PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0336-VR-033601.md",
+        "integrity_sha256": "7412e4e6855e10239814c64f8bf448c0ae2662814c985bb8f394ce4d9e884cd9"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate SHA 8569e68d362ca698cf566b129168de6780f5c106 verified in clean isolated worktree",
+    "Review base b57ce928 direct parent relationship verified",
+    "38 files 100% matched with allowed_paths; zero business code and control script changes",
+    "Self-contained source.bundle eliminates external alternates dependency and passes git bundle verify and full git fsck",
+    "Material-index binds source commit e5cb365b, preparation b57ce928, 19 freeze tags, and 5 custody files with valid canonicalHash",
+    "Release gate maintains 23 accepted items; unverified claims strictly rejected; all contract tests pass"
+  ],
+  "unverified_items": [
+    "本证据仅为源码与接受材料离线可恢复性验证（OFFLINE_SOURCE_RESTORE_VERIFIED），非生产数据库备份恢复",
+    "未读取、未备份、未恢复生产 Medplum/FHIR/ERPNext/真实患者档案，不具备生产 BACKUP_RESTORE 签章条件",
+    "真实西药说明书原件与官方许可包尚未取得（licensePack 仍为 null）",
+    "官方 2022 现行诊断目录全量原件未取得",
+    "完整 W12 与 W04 保持 PARTIAL，依赖门禁 W06/W13/W16 绝不越过，GO_LIVE_WITHHELD 保持",
+    "未提供受信任部署签名，未生成生产 release manifest，部署权限严格保持未授权（deployment_authorized === false）",
+    "严格不代项目所有者进行最终验收，等待 project_owner@ai-clinic-os 人工门禁审查"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0336-VR-033601.md",
+      "integrity_sha256": "7412e4e6855e10239814c64f8bf448c0ae2662814c985bb8f394ce4d9e884cd9"
+    }
+  ],
+  "integrity_sha256": "ebae0cf88463cdac061eabdd59ca781b672effbfa4e83bf8d56367839e6553f9"
+}

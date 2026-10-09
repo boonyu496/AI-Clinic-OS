@@ -1,0 +1,23 @@
+{
+  "work_item_id": "ACI-0348",
+  "acceptance_id": "AP-034801",
+  "candidate_sha": "6f44b0aa0fb1138f7c91ad710b13d0d8523ef1f7",
+  "parent_sha": "1fb05e4df1ed9907433575bba692310779a8e999",
+  "review_base_sha": "313c19b4a358838ad4567da3c26e7f874d397b49",
+  "tree_sha": "6ac195f461e35bbdde3b0fb56bdcb51ae591517c",
+  "tag": "freeze/aci-0348-scribe-successor-inventory-20261009",
+  "owner_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0348-owner-final-acceptance.json",
+    "integrity_sha256": "de0e7d3fedaac8177d18d255114713fa070cf4ce0a2bf406098ea0ddb43d02fa"
+  },
+  "candidate_pin_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0348-candidate-r2.json",
+    "integrity_sha256": "ac84eb3e13c4635de7cee56182cf0c951a1371547ea1cb00149cba16761e501e"
+  },
+  "release_status": "RELEASE_PENDING",
+  "release_owner": "verification-release",
+  "target_batch": "B0",
+  "github_pro": "OPTIONAL_NOT_A_GATE",
+  "deployed": false,
+  "integrity_sha256": "b2e9a89cc7de3cd80fe68ac39459ad2097cd7f3ae45862d04798c8918f1143ca"
+}

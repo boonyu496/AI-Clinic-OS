@@ -1,0 +1,125 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-034701",
+  "work_item_id": "ACI-0347",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INTEGRATION",
+  "commit_or_tree_ref": "313c19b4a358838ad4567da3c26e7f874d397b49",
+  "commands": [
+    "git worktree add --detach C:/Temp/clinic-aci0347-review-313c19b4 313c19b4a358838ad4567da3c26e7f874d397b49",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/release-gate.test.mjs",
+    "node .agents/scripts/request-fulfillment.test.mjs",
+    "node .agents/scripts/source-lint.test.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base e37752f62f6308d6d8b9cdadbbaa653728a489ec",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run clinical-scribe --exclude **/*.postgres.test.ts",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/database/clinical-scribe-capture-repository.test.ts",
+    "corepack pnpm --filter @ai-clinic/integration typecheck",
+    "node .agents/scripts/check-source-lint.mjs",
+    "node .agents/scripts/check-release-gate.mjs"
+  ],
+  "results": [
+    {
+      "command": "fresh detached checkout & exact candidate verification (313c19b4, parent e37752f6, base e37752f6, tree e2840789)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0347-VR-034701.md",
+        "integrity_sha256": "3ac9f305a0e2e5e95de66b873c34fd0671a0687f9ea782d7d9ac7c98cec744de"
+      }
+    },
+    {
+      "command": "all 24 changed files strictly within allowed_paths (1 minimal production SQL parameter fix, 1 new PG regression test, zero control script drift)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0347-VR-034701.md",
+        "integrity_sha256": "3ac9f305a0e2e5e95de66b873c34fd0671a0687f9ea782d7d9ac7c98cec744de"
+      }
+    },
+    {
+      "command": "owner development continuation decision verification (GitHub Pro deferred by owner, development continuation authorized, 403 preserved)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0347-VR-034701.md",
+        "integrity_sha256": "3ac9f305a0e2e5e95de66b873c34fd0671a0687f9ea782d7d9ac7c98cec744de"
+      }
+    },
+    {
+      "command": "recording retention lifecycle penetration verification (active device release 5-param fix, tenant isolation, atomic audit rollback, terminal run protection)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0347-VR-034701.md",
+        "integrity_sha256": "3ac9f305a0e2e5e95de66b873c34fd0671a0687f9ea782d7d9ac7c98cec744de"
+      }
+    },
+    {
+      "command": "contract regression suites (release-gate 45, request-fulfillment 25, source-lint 11 tests all PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0347-VR-034701.md",
+        "integrity_sha256": "3ac9f305a0e2e5e95de66b873c34fd0671a0687f9ea782d7d9ac7c98cec744de"
+      }
+    },
+    {
+      "command": "governance checks (check-governance, check-work-items, check-handoffs 216, check-sensitive-logs, check-source-lint 1443 files all PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0347-VR-034701.md",
+        "integrity_sha256": "3ac9f305a0e2e5e95de66b873c34fd0671a0687f9ea782d7d9ac7c98cec744de"
+      }
+    },
+    {
+      "command": "domain unit and contract tests (105 scribe unit tests pass, 6 capture repository unit tests pass, typecheck exit 0)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0347-VR-034701.md",
+        "integrity_sha256": "3ac9f305a0e2e5e95de66b873c34fd0671a0687f9ea782d7d9ac7c98cec744de"
+      }
+    },
+    {
+      "command": "release-gate fail-closed verification (exit 1 RELEASE_GATE=FAIL SCOPE_UNKNOWN_BEHAVIOR_PATH prevents unaccepted release before owner AP)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0347-VR-034701.md",
+        "integrity_sha256": "3ac9f305a0e2e5e95de66b873c34fd0671a0687f9ea782d7d9ac7c98cec744de"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate SHA 313c19b4a358838ad4567da3c26e7f874d397b49 verified in clean isolated worktree",
+    "Review base e37752f62f6308d6d8b9cdadbbaa653728a489ec and direct parent verified",
+    "24 files 100% matched with allowed_paths; minimal single-SQL fix in capture repository",
+    "Owner decision to defer paid GitHub Pro protection verified and tracked",
+    "Active capture device release UPDATE parameter inference root cause verified and fixed",
+    "105 scribe unit/contract tests passed; capture repository unit tests passed; typecheck exit 0",
+    "All contract tests pass; all 7 JSON self-hashes valid; source-lint clean",
+    "Release gate correctly fails-closed for unaccepted successor source paths"
+  ],
+  "unverified_items": [
+    "托管保护后置状态：付费 GitHub 私有仓库保护功能按所有者决策后置（DEFERRED_BY_OWNER/UNVERIFIED）",
+    "证据等级界定为 LOCAL_SOFTWARE_TESTED_AWAITING_INDEPENDENT_VALIDATION，非真机/物理麦克风/弱网/商业ASR验收",
+    "非生产发布批准（deployment_authorized === false）",
+    "真实西药说明书原件与官方许可包尚未取得（licensePack 仍为 null）",
+    "官方 2022 现行诊断目录全量原件未取得",
+    "完整 W12 与 W04 保持 PARTIAL，依赖门禁 W06/W13/W16 绝不越过，GO_LIVE_WITHHELD 保持",
+    "严格不代项目所有者进行最终验收，等待 project_owner@ai-clinic-os 人工门禁审查"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0347-VR-034701.md",
+      "integrity_sha256": "3ac9f305a0e2e5e95de66b873c34fd0671a0687f9ea782d7d9ac7c98cec744de"
+    }
+  ],
+  "integrity_sha256": "eeb2a939f88a5aca4d9e1065e20eadbf6b73fa010c8b4097419b2590a6e5437d"
+}

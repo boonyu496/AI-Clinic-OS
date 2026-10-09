@@ -1,0 +1,102 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-033301",
+  "work_item_id": "ACI-0333",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INTEGRATION",
+  "commit_or_tree_ref": "d1fd6102b45f7ce0582124ec69c8ec20628cf9de",
+  "commands": [
+    "git worktree add --detach C:/Temp/clinic-aci0333-review-d1fd6102 d1fd6102b45f7ce0582124ec69c8ec20628cf9de",
+    "git diff --stat cc489b4d..d1fd6102 -- apps packages services",
+    "node .agents/scripts/accepted-scope-successor.test.mjs",
+    "node .agents/scripts/release-gate.test.mjs",
+    "node .agents/scripts/request-fulfillment.test.mjs",
+    "node .agents/scripts/check-release-gate.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base cc489b4d01dbac20387a0841cee4593e0adb86f8"
+  ],
+  "results": [
+    {
+      "command": "fresh detached checkout & exact candidate verification (d1fd6102, parent cc489b4d, tree 970d6580)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0333-VR-033301.md",
+        "integrity_sha256": "c22e0d19d52a56009194e65bf2eab478ea6544920916bb93f454afca24e60240"
+      }
+    },
+    {
+      "command": "zero business code changes verified across apps, packages, services",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0333-VR-033301.md",
+        "integrity_sha256": "c22e0d19d52a56009194e65bf2eab478ea6544920916bb93f454afca24e60240"
+      }
+    },
+    {
+      "command": "control scope successor (selector2) additive version chain and historical obligation inheritance verification",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0333-VR-033301.md",
+        "integrity_sha256": "c22e0d19d52a56009194e65bf2eab478ea6544920916bb93f454afca24e60240"
+      }
+    },
+    {
+      "command": "check-release-gate.mjs defense execution (RELEASE_GATE=FAIL RELEASE_CONTROL_AWAITING_ACCEPTANCE confirmed as expected)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0333-VR-033301.md",
+        "integrity_sha256": "c22e0d19d52a56009194e65bf2eab478ea6544920916bb93f454afca24e60240"
+      }
+    },
+    {
+      "command": "Contract and adversarial negative test suites (accepted-scope-successor 41, release-gate 45, request-fulfillment 25 tests all PASS, 0 fail, 0 skip)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0333-VR-033301.md",
+        "integrity_sha256": "c22e0d19d52a56009194e65bf2eab478ea6544920916bb93f454afca24e60240"
+      }
+    },
+    {
+      "command": "Governance checks (check-governance, check-work-items, check-handoffs 202, check-sensitive-logs PASS, check-request-fulfillment 41 paths PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0333-VR-033301.md",
+        "integrity_sha256": "c22e0d19d52a56009194e65bf2eab478ea6544920916bb93f454afca24e60240"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate SHA d1fd6102b45f7ce0582124ec69c8ec20628cf9de verified in clean isolated worktree",
+    "Review base cc489b4d parent relationship verified",
+    "41 files 100% matched with allowed_paths; zero business code changes",
+    "Control scope successor selector2 establishes additive control chain while preserving 20 mandatory items and 873 business paths",
+    "Preserves strict defense: current release gate fails closed when control_activation_acceptance_ref is null",
+    "All 111 cross-platform contract tests pass with zero skips; core work item and output JSON self-hashes valid"
+  ],
+  "unverified_items": [
+    "真实西药说明书原件与官方许可包尚未取得（licensePack 仍为 null）",
+    "官方 2022 现行诊断目录全量原件未取得",
+    "完整 W12 与 W04 保持 PARTIAL，依赖门禁 W06/W13/W16 绝不越过，GO_LIVE_WITHHELD 保持",
+    "本控制后继合同尚需项目所有者签发 AP 并由后续受控 metadata 工单激活",
+    "严格不代项目所有者进行最终验收，等待 project_owner@ai-clinic-os 人工门禁审查"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0333-VR-033301.md",
+      "integrity_sha256": "c22e0d19d52a56009194e65bf2eab478ea6544920916bb93f454afca24e60240"
+    }
+  ],
+  "integrity_sha256": "3158c784bbf8456e12b0abba6fac00b3c85b289f2787d1c1bb937b109d893101"
+}

@@ -1,0 +1,135 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-031601",
+  "work_item_id": "ACI-0316",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INTEGRATION",
+  "commit_or_tree_ref": "75c4ecd327599a341beedc6abc680de73d3423ad",
+  "commands": [
+    "git worktree add --detach C:/Temp/clinic-aci0316-w02-review 75c4ecd327599a341beedc6abc680de73d3423ad",
+    "git -C C:/Temp/clinic-aci0316-w02-review rev-parse HEAD",
+    "git -C C:/Temp/clinic-aci0316-w02-review log -1 --pretty=format:%P",
+    "git -C C:/Temp/clinic-aci0316-w02-review diff --check HEAD~1..HEAD",
+    "corepack pnpm install --offline --frozen-lockfile",
+    "node --test .agents/scripts/release-gate.test.mjs",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "node .agents/scripts/check-request-fulfillment.mjs --base 724535d4d97611a9b987d387ce97cf0ab66cbbef",
+    "pnpm --filter @ai-clinic/prescription-safety test",
+    "npx vitest run src/testing/accepted-integration-inclusion.test.ts src/domain/clinical-safety-regression.suite.test.ts",
+    "python Draft202012 schema validator on core JSON files and manifest schema",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs",
+    "pnpm eslint .agents/scripts/ && pnpm prettier --check .agents/scripts/ packages/prescription-safety/"
+  ],
+  "results": [
+    {
+      "command": "fresh detached checkout & exact candidate verification (75c4ecd & parent 724535d)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0316-VR-031601.md",
+        "integrity_sha256": "522d9f774298a47c0709683c408c6a5873a9a4e155a8980a793cfc83e91bf756"
+      }
+    },
+    {
+      "command": "37 files diff & blob sha1 / raw sha256 100% matched",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0316-VR-031601.md",
+        "integrity_sha256": "522d9f774298a47c0709683c408c6a5873a9a4e155a8980a793cfc83e91bf756"
+      }
+    },
+    {
+      "command": "release-gate.test.mjs (45 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0316-VR-031601.md",
+        "integrity_sha256": "522d9f774298a47c0709683c408c6a5873a9a4e155a8980a793cfc83e91bf756"
+      }
+    },
+    {
+      "command": "request-fulfillment.test.mjs (25 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0316-VR-031601.md",
+        "integrity_sha256": "522d9f774298a47c0709683c408c6a5873a9a4e155a8980a793cfc83e91bf756"
+      }
+    },
+    {
+      "command": "check-request-fulfillment with --base 724535d (37 changed paths PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0316-VR-031601.md",
+        "integrity_sha256": "522d9f774298a47c0709683c408c6a5873a9a4e155a8980a793cfc83e91bf756"
+      }
+    },
+    {
+      "command": "Safety and inclusion suites (50 + 38 = 88 tests PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0316-VR-031601.md",
+        "integrity_sha256": "522d9f774298a47c0709683c408c6a5873a9a4e155a8980a793cfc83e91bf756"
+      }
+    },
+    {
+      "command": "Python jsonschema Draft202012 validator (5/5 PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0316-VR-031601.md",
+        "integrity_sha256": "522d9f774298a47c0709683c408c6a5873a9a4e155a8980a793cfc83e91bf756"
+      }
+    },
+    {
+      "command": "Governance four-checks (work-items, governance, handoffs=186, sensitive-logs PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0316-VR-031601.md",
+        "integrity_sha256": "522d9f774298a47c0709683c408c6a5873a9a4e155a8980a793cfc83e91bf756"
+      }
+    },
+    {
+      "command": "ESLint, Prettier and git diff --check HEAD~1..HEAD PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0316-VR-031601.md",
+        "integrity_sha256": "522d9f774298a47c0709683c408c6a5873a9a4e155a8980a793cfc83e91bf756"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate SHA 75c4ecd327599a341beedc6abc680de73d3423ad and Parent 724535d4d97611a9b987d387ce97cf0ab66cbbef verified in fresh detached worktree",
+    "37 files blob sha1 and raw sha256 100% verified",
+    "Release gate cleanSource verified with dirty worktree rejection",
+    "Accepted scope protection verified covering 859 business paths and 9 required base items",
+    "Release manifest schema and signature verification evaluated with synthetic Ed25519 keys",
+    "Runtime readback and rollback state machines evaluated across timeout and failure cases",
+    "W02 release-gate test suite 45/45 PASS",
+    "W00 request-fulfillment test suite 25/25 PASS and changed_paths=37 verified",
+    "Safety and accepted inclusion suites 88/88 PASS",
+    "Draft202012 schema validator 5/5 PASS",
+    "Governance four-checks PASS with handoff continuity at 186 tasks"
+  ],
+  "unverified_items": [
+    "当前环境未运行真实 Docker Linux Engine，真实镜像构建与 Compose 部署待环境就绪后执行",
+    "未 push 至 GitHub 远程仓库，远端 GitHub Actions 工作流运行回执与分支保护尚未验证",
+    "真实生产主机发布与运行时字节回读验证待环境就绪后执行",
+    "不代项目所有者进行最终验收（等待 project_owner@ai-clinic-os 审查签收）"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0316-VR-031601.md",
+      "integrity_sha256": "522d9f774298a47c0709683c408c6a5873a9a4e155a8980a793cfc83e91bf756"
+    }
+  ],
+  "integrity_sha256": "ab037f8704ddab39ae8558512ee6917f801d4a64d12bc288a2c8692e83f323bb"
+}

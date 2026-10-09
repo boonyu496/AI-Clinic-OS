@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-034001",
+  "work_item_id": "ACI-0340",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-09T13:21:44.745875+08:00",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0340-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "bc7fcc6d42a19d2644e9256c4f0cfe24f4df53fb77f2cf277425dfa2e261396b"
+  },
+  "accepted_candidate": {
+    "commit_sha": "c37fdf8a78093b121a34709ef151243783037fa7",
+    "parent_sha": "a097f0c38a7a12526dee672370b52998f9e9e11b",
+    "review_base_sha": "d64da298a7d430b266d2baa716e99b7ca610639b",
+    "tree_sha": "1c173006ca19e37eb1b2555df77be3e9065e21cd",
+    "validation_report": "VR-034001"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0340-VR-034001.json",
+      "integrity_sha256": "202df9f39c0c93773f986f6a7d731979c39f118ae2adf8a63a854b6103b0b4db"
+    }
+  ],
+  "acceptance_scope": "W02/W24 集中本地CI返修OWNER_ACCEPTED：86路径、20版式、冻结129/38历史lint守卫、来源loader/fixture与原断言保持、原件保管；scope后继纳入待独立受控，不是remote CI/临床生产验收。",
+  "remaining_gates": [
+    "本证据严格为本地 CI 返修与待纳入范围凭证（LOCAL_CI_REPAIRED_UNACCEPTED_SCOPE），非远端 CI 绿灯证明",
+    "新后继尚未通过 scope 工单纳入已接受范围，门禁真实返回 SCOPE_UNKNOWN_BEHAVIOR_PATH",
+    "真实西药说明书原件与官方许可包尚未取得（licensePack 仍为 null）",
+    "官方 2022 现行诊断目录全量原件未取得",
+    "完整 W12 与 W04 保持 PARTIAL，依赖门禁 W06/W13/W16 绝不越过，GO_LIVE_WITHHELD 保持"
+  ],
+  "evidence_notes": [
+    "独立VR-034001绑定exact c37fdf8，完整累积review_base d64da298；2328工作区PASS/77真实DB未执行与161合同均保留证据等级。",
+    "source-only发布gate仍SCOPE_UNKNOWN_BEHAVIOR_PATH，签收不直接激活scope，不批准本ACI-0341候选。"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B0",
+    "status": "RELEASE_PENDING",
+    "reason": "Governed successor inclusion inventory/registry/activation, actual new-source remote CI/protection and applicable production gates remain open"
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "42b165a144e3800569efe9e500dd13616eaa0339dc1b4a24d6e29af413c128b9"
+}

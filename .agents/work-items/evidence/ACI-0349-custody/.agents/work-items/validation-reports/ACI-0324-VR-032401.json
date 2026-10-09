@@ -1,0 +1,160 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-032401",
+  "work_item_id": "ACI-0324",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INTEGRATION",
+  "commit_or_tree_ref": "945a4ea2062fe2dd9d12fc4fb976c64b82c6c7b0",
+  "commands": [
+    "git worktree add --detach C:/Temp/clinic-aci0324-review-945a4ea2 945a4ea2062fe2dd9d12fc4fb976c64b82c6c7b0",
+    "python tools/knowledge-ingestion/scripts/test_diagnosis_catalog.py",
+    "python tools/knowledge-ingestion/scripts/parse_diagnosis_catalog.py --input C:/Temp/aci0323-w04-official-candidate.xls --output C:/Temp/clinic-aci0324-review-parsed.json",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/diagnosis-catalog-preview.test.ts",
+    "ACI0324_TEST_PREVIEW_PATH=... corepack pnpm --filter @ai-clinic/integration exec vitest run src/domain/diagnosis-catalog-preview.test.ts src/domain/diagnosis-code-catalog.test.ts src/domain/clinic-medical-profile.test.ts",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/application/clinical-record-application-service.test.ts src/routes/clinical-records.test.ts ...",
+    "corepack pnpm --filter @ai-clinic/prescription-safety test",
+    "corepack pnpm --filter @ai-clinic/integration typecheck",
+    "corepack pnpm --filter @ai-clinic/integration build",
+    "corepack pnpm exec eslint services/integration/src/domain/diagnosis-catalog-preview.ts services/integration/src/domain/diagnosis-catalog-preview.test.ts",
+    "corepack pnpm exec prettier --check services/integration/src/domain/diagnosis-catalog-preview.ts services/integration/src/domain/diagnosis-catalog-preview.test.ts services/integration/src/domain/diagnosis-source-registry.json",
+    "node .agents/scripts/check-governance.mjs",
+    "node .agents/scripts/check-work-items.mjs",
+    "node --test .agents/scripts/request-fulfillment.test.mjs",
+    "node .agents/scripts/check-handoffs.mjs",
+    "node .agents/scripts/check-sensitive-logs.mjs"
+  ],
+  "results": [
+    {
+      "command": "fresh detached checkout & exact candidate verification (945a4ea2, parent 1ba00649, review base b2a90a3e)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0324-VR-032401.md",
+        "integrity_sha256": "68d7caeffcb970139c4a2add9e6523cc36b7a06e953c8142e729da70bcdd7470"
+      }
+    },
+    {
+      "command": "33 files vs review base b2a90a3e matching allowed_paths and candidate pin",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0324-VR-032401.md",
+        "integrity_sha256": "68d7caeffcb970139c4a2add9e6523cc36b7a06e953c8142e729da70bcdd7470"
+      }
+    },
+    {
+      "command": "Python 9 unit tests PASS (controlled stubs)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0324-VR-032401.md",
+        "integrity_sha256": "68d7caeffcb970139c4a2add9e6523cc36b7a06e953c8142e729da70bcdd7470"
+      }
+    },
+    {
+      "command": "Actual 6.5MB official XLS candidate parsing & deterministic raw bytes digest match (37289 entries, 218 retirements)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0324-VR-032401.md",
+        "integrity_sha256": "68d7caeffcb970139c4a2add9e6523cc36b7a06e953c8142e729da70bcdd7470"
+      }
+    },
+    {
+      "command": "Overwrite prevention check on existing preview output (PASS with DIAGNOSIS_OUTPUT_EXISTS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0324-VR-032401.md",
+        "integrity_sha256": "68d7caeffcb970139c4a2add9e6523cc36b7a06e953c8142e729da70bcdd7470"
+      }
+    },
+    {
+      "command": "Integration preview, catalog and profile tests (31 PASS / 0 SKIP with external JSON)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0324-VR-032401.md",
+        "integrity_sha256": "68d7caeffcb970139c4a2add9e6523cc36b7a06e953c8142e729da70bcdd7470"
+      }
+    },
+    {
+      "command": "Clinical records & domain suites regression (76+ PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0324-VR-032401.md",
+        "integrity_sha256": "68d7caeffcb970139c4a2add9e6523cc36b7a06e953c8142e729da70bcdd7470"
+      }
+    },
+    {
+      "command": "Prescription safety test suite (50 PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0324-VR-032401.md",
+        "integrity_sha256": "68d7caeffcb970139c4a2add9e6523cc36b7a06e953c8142e729da70bcdd7470"
+      }
+    },
+    {
+      "command": "Integration typecheck and build PASS, built JS module dynamic validation PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0324-VR-032401.md",
+        "integrity_sha256": "68d7caeffcb970139c4a2add9e6523cc36b7a06e953c8142e729da70bcdd7470"
+      }
+    },
+    {
+      "command": "ESLint & Prettier on changed TypeScript files PASS",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0324-VR-032401.md",
+        "integrity_sha256": "68d7caeffcb970139c4a2add9e6523cc36b7a06e953c8142e729da70bcdd7470"
+      }
+    },
+    {
+      "command": "Governance suite (governance, work-items, request-fulfillment tests 25, handoffs 192, sensitive-logs PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0324-VR-032401.md",
+        "integrity_sha256": "68d7caeffcb970139c4a2add9e6523cc36b7a06e953c8142e729da70bcdd7470"
+      }
+    },
+    {
+      "command": "Adversarial negative probes (formal denial, status tampering rejection, usableForFormalDiagnosis=false PASS)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0324-VR-032401.md",
+        "integrity_sha256": "68d7caeffcb970139c4a2add9e6523cc36b7a06e953c8142e729da70bcdd7470"
+      }
+    }
+  ],
+  "coverage": [
+    "Candidate SHA 945a4ea2062fe2dd9d12fc4fb976c64b82c6c7b0 verified in clean isolated worktree",
+    "Parent 1ba00649a3a3fe7e1f4c401675721807655b38d9 and review base b2a90a3e64a1cab1a5c313eb83538f67843163c5 verified",
+    "33 cumulative files 100% matched with allowed_paths and candidate pin",
+    "Offline parser extracting 37289 entries (34708 primary, 2581 additional-only) and 218 retirements verified",
+    "Two original uncertainty warnings preserved without guessing or repairing official classifications",
+    "K04.000 traceably preserved at sourceRow 15573 with PRIMARY kind",
+    "validateDiagnosisCatalogPreview contract strictly returns usableForFormalDiagnosis: false",
+    "Existing formal catalog maintained with 6 items, K04.0 formal assert strictly blocked",
+    "Adversarial state tampering (APPROVED/ACTIVE/extra property/rehash) fail-closed verified",
+    "Built JS module executes identical verification on parsed JSON",
+    "No runtime dependency added to Node/integration layer; xlrd pinned for offline tooling only"
+  ],
+  "unverified_items": [
+    "2021 原件非 2022 汇总现行版本，官方后续 2022 原件与小诊所临床适用性纳入未齐",
+    "非当前有效目录，未执行实际 Medplum FHIR Condition 写入及前端回读",
+    "完整 W04 保持 PARTIAL，依赖项 W06 不越过，GO_LIVE_WITHHELD 保持",
+    "W11 真实设备/麦克风/ASR/runtime 联调仍未完成",
+    "严格不代项目所有者进行最终验收，等待 project_owner@ai-clinic-os 人工门禁审查"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0324-VR-032401.md",
+      "integrity_sha256": "68d7caeffcb970139c4a2add9e6523cc36b7a06e953c8142e729da70bcdd7470"
+    }
+  ],
+  "integrity_sha256": "9c5b9b68c46d640f6bb103e01658e621b23878c116c843867401b1791cd9f0d7"
+}

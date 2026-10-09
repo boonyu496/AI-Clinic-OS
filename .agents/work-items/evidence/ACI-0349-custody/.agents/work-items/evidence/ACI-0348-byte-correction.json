@@ -1,0 +1,29 @@
+{
+  "work_item_id": "ACI-0348",
+  "result": "CORRECTION_PENDING_COMMITTED_REPLAY",
+  "first_unaccepted_candidate": "1fb05e4df1ed9907433575bba692310779a8e999",
+  "first_candidate_pin_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0348-candidate.json",
+    "integrity_sha256": "ea3b0cc7d53bbe8c6e12acae4a0de9c4cedc552edfeffa35eb56fc1d25dd59e5"
+  },
+  "first_candidate_final_check_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0348-final-check.json",
+    "integrity_sha256": "01c71b27c2375f06f26e2d7a4bbbbfa0bbeaeebdc3917e889573ca60da393cf8"
+  },
+  "changed_archival_paths": [
+    {
+      "path": ".agents/work-items/evidence/ACI-0348-frozen-work-items/ACI-0326.json",
+      "original_sha256": "917fa40c86471c200fe557b31295c0ebfd064f522a8892b4666c7fcde96e26f3",
+      "first_candidate_blob_sha256": "2de70dba23af6f8d8f8671327aaed17e4b6498b80c1d39e8b529d21a2f9d6578",
+      "original_candidate": "6379e5078a6d58f53d90e4a5c0a8f9e4e52dc935",
+      "reason": "Git text=auto CRLF to LF conversion of new archival copy"
+    }
+  ],
+  "accepted_original_modified": false,
+  "business_control_modified": false,
+  "all_old_candidate_pin_and_report_preserved": true,
+  "successor_review_base": "313c19b4a358838ad4567da3c26e7f874d397b49",
+  "new_exact_candidate_requires_independent_review": true,
+  "github_pro": "OPTIONAL_NOT_A_GATE",
+  "integrity_sha256": "8e74fae78fcab15d430ccc88c768715199b17021e045a7139a707014eb179ee6"
+}

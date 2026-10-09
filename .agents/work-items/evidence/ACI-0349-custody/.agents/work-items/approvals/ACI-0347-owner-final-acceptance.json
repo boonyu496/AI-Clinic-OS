@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-034701",
+  "work_item_id": "ACI-0347",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-09T19:41:36.224983+08:00",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0347-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "24cb0c71a6b0d6329b9da97842995d77be0612baed2f622f91a7bdedf23345af"
+  },
+  "accepted_candidate": {
+    "commit_sha": "313c19b4a358838ad4567da3c26e7f874d397b49",
+    "parent_sha": "e37752f62f6308d6d8b9cdadbbaa653728a489ec",
+    "review_base_sha": "e37752f62f6308d6d8b9cdadbbaa653728a489ec",
+    "tree_sha": "e2840789100fe7ce9e2e524369bd7e03de64db5b",
+    "validation_report": "VR-034701"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0347-VR-034701.json",
+      "integrity_sha256": "6a80254ebb3a71f7f6fda5d190968c3d00e5167699e1847c3e6608abf3fb9782"
+    }
+  ],
+  "acceptance_scope": "W11/B1录音到期删除本地软件后继OWNER_ACCEPTED：24路径，1生产SQL最小绑定修复/1新增PG回归，控制0变更；本地合成PG27与原红测保留，非完整实体phone/ASR/生产验收。",
+  "remaining_gates": [
+    "完整W11实体设备/弱网/真实ASR/FHIR/ERP/auth/runtime未验证",
+    "纳入新已接受inventory/registry及受控激活，真实适用发布配置/签名/恢复/工件/授权仍需分别满足",
+    "W04/W12 PARTIAL，真实临床原件/许可及W06/W13/W16依赖保持，GO_LIVE_WITHHELD"
+  ],
+  "evidence_notes": [
+    "独立VR034701 exact313 PASS；实施PG27与独立实际105单元/6重叠仓储单元/81合同分开，不虚构独立PG命令。",
+    "GitHub Pro OPTIONAL_NOT_A_GATE；旧403保留为历史事实，不阻断项目；签收不批准远端/merge/部署，下一inventory仍须不同AI独立复核。"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B1",
+    "status": "RELEASE_PENDING",
+    "reason": "Mandatory retention privacy fix must be included via governed successor inventory/registry and applicable exact-artifact release authorization. GitHub Pro is optional and is not a release/development dependency."
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "aeaa54e82463df66ef84c4a8bc87e1af6cf5f3991ffcb24df8c739eb2aa0c6d8"
+}
