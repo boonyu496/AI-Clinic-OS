@@ -1,0 +1,17 @@
+{
+  "command": "corepack.cmd pnpm verify",
+  "exit_code": 1,
+  "source_sha": "0eec72752d06df103b157b75fe4eabb4ea4f893f",
+  "tree": "f0d9a42b53c92f7d3907c7f30bd4ad544cf010df",
+  "seconds": 213.16,
+  "clean_before": true,
+  "clean_after": true,
+  "all_tracked_bytes_preserved": true,
+  "tracked_files": 6212,
+  "test_assertions_timeouts_config_unchanged": true,
+  "worker_override": false,
+  "log_sha256": "500ec44f251e813ef562088a9cce311511339197de1f9ce32922af3af38d7e7e",
+  "reason": "After retaining initial UI timeout failures and isolated/minimal/concurrency feedback, rerun original exact command in same source and dependencies without simultaneous recovery work.",
+  "deployment": false,
+  "integrity_sha256": "e7c165b4bc039031abaf99dcf37d54af02723179329220c56c39a64cc6789fea"
+}

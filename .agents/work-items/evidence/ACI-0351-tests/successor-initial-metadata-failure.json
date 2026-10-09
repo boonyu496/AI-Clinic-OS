@@ -1,0 +1,21 @@
+{
+  "work_item_id": "ACI-0351",
+  "command": "corepack.cmd pnpm verify",
+  "exit_code": 1,
+  "source_sha": "99aeadd5b70d2f8d6051a3ecb7c134f74d090e10",
+  "tree_sha": "d22d85d17332259176981341b70b4d8ba9ed617f",
+  "source_root": "C:\\Temp\\clinic-aci0351-successor-99aeadd5",
+  "seconds": 8.55,
+  "clean_before": true,
+  "clean_after": true,
+  "all_tracked_bytes_preserved": true,
+  "tracked_files": 6229,
+  "test_assertions_timeouts_changed": false,
+  "configuration_successor": "apps/doctor-web/vitest.config.ts maxWorkers:2 only",
+  "source_owner_accepted": false,
+  "log_sha256": "30ead981801af9b04a77d8bdc5483f0d109d14fa4ec8e0fa8b08e2d8c6b6ea43",
+  "install_log_sha256": "f0c47bd258ee807045a25cbdd885b3fe20936902c98120b86aabaebc703fa14d",
+  "formal_release": false,
+  "no_deploy": true,
+  "integrity_sha256": "04044ad156062babbd90fc64f8804211e29051e050165e5359442a9dd5df4686"
+}

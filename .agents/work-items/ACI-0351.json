@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0351",
   "title": "W02/W24 测试并发稳定性后继与精确源构建恢复",
   "construction_phase": "INTEGRATION",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -61,11 +61,15 @@
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0351.json",
-    "integrity_sha256": "f19ccfce6f28c2354593f23c0c2eeb8e0719df94c27e82baeec8177ea5a4a583"
+    "integrity_sha256": "ee6e100185a6b489a412f0c36546b19b59368a03661406bcb7f07a7188a4621e"
   },
   "human_gate_record": {
     "uri": "repo://.agents/work-items/evidence/ACI-0351-owner-execution-request.md",
     "integrity_sha256": "f8b695c23e135cbff8bfd8271863a19d343e856038e1826e625c68e1334e5dd7"
   },
-  "integrity_sha256": "eb42559fafb190d2541f9139ad645a26e4d225741c19afd74aaf08371a486c60"
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0351.json",
+    "integrity_sha256": "3d74b5aedfd545d8620b28c04904fc3d7e547ad3a4da78bf61dd9c3eebe68943"
+  },
+  "integrity_sha256": "07f3fca6fecbc2d4e5b79cfb54f1a6478c8a07542582f9586a193421eda72964"
 }

@@ -1,0 +1,39 @@
+
+/var/tmp/clinic-aci0351-offline/source.bundle is okay
+The bundle contains these 34 refs:
+b6590fdf43d4c5287989490347b8e7d004c8673c refs/tags/freeze/aci-0314-w00-20261008
+724535d4d97611a9b987d387ce97cf0ab66cbbef refs/tags/freeze/aci-0315-w01-20261008
+75c4ecd327599a341beedc6abc680de73d3423ad refs/tags/freeze/aci-0316-w02-20261008
+94db7a0986b83654c1fba0fb53736980ad18a292 refs/tags/freeze/aci-0317-w03-20261008
+2fa84b37413a02a346be6fbf90dd6587e452f9a8 refs/tags/freeze/aci-0318-w05-20261008
+1d8fe38edea54f217d8f8055e80c0c106cb41343 refs/tags/freeze/aci-0319-w07-20261008
+b2a90a3e64a1cab1a5c313eb83538f67843163c5 refs/tags/freeze/aci-0321-w11-20261008
+945a4ea2062fe2dd9d12fc4fb976c64b82c6c7b0 refs/tags/freeze/aci-0324-w04-source-20261008
+caaef665c625913ce081ace9d555fb0dbb001704 refs/tags/freeze/aci-0325-w04-readback-20261008
+6379e5078a6d58f53d90e4a5c0a8f9e4e52dc935 refs/tags/freeze/aci-0326-w04-source-preflight-20261008
+273f5263ac2ad6e8d0a27685ce011b32673ce437 refs/tags/freeze/aci-0327-knowledge-provenance-20261008
+ea7740bca64742be901d39da165fc32702daec47 refs/tags/freeze/aci-0328-inclusion-preflight-20261008
+8211e07bc0c353172f27692d50d85d8a153dd4c4 refs/tags/freeze/aci-0329-versioned-accepted-scope-20261008
+c4a6ca637b289a5c5de1346a31783ff20f56bdb3 refs/tags/freeze/aci-0330-accepted-scope-activation-20261008
+cc489b4d01dbac20387a0841cee4593e0adb86f8 refs/tags/freeze/aci-0332-source-acceptance-custody-20261009
+d1fd6102b45f7ce0582124ec69c8ec20628cf9de refs/tags/freeze/aci-0333-control-scope-successor-20261009
+e5cb365b06b023575423f1d8db0e6f2723d63f7d refs/tags/freeze/aci-0334-control-scope-activation-20261009
+b57ce92817dbb17decce2525b1ac02ee428d2fe2 refs/tags/freeze/aci-0335-real-source-custody-20261009
+8569e68d362ca698cf566b129168de6780f5c106 refs/tags/freeze/aci-0336-offline-source-restore-20261009
+adbd41a954b725d30967f6209be9b68329d8dd9b refs/tags/freeze/aci-0337-remote-ci-readonly-20261009
+224957d0d9c537396a280a3ffdf0b03415977110 refs/tags/freeze/aci-0338-remote-ci-safe-diagnosis-20261009
+d64da298a7d430b266d2baa716e99b7ca610639b refs/tags/freeze/aci-0339-precise-format-remediation-20261009
+c37fdf8a78093b121a34709ef151243783037fa7 refs/tags/freeze/aci-0340-complete-ci-remediation-20261009
+ef1dfe5b2a3a37c3db131ff37d74e2f7377890a1 refs/tags/freeze/aci-0341-accepted-successor-inventory-20261009
+e59dceb54f027e17bba0aaa0a28dd67bc0d2372b refs/tags/freeze/aci-0342-complete-accepted-scope-20261009
+c6204ff88028dda29aaebffa38bfb30507bda3fa refs/tags/freeze/aci-0343-integrated-source-20261009
+b1311178a5c39b30ecafd990f5552f25ad7060b7 refs/tags/freeze/aci-0344-remote-ci-preflight-20261009
+9b462113539a70c4ab377ba7de0f068ffc374b0d refs/tags/freeze/aci-0345-controlled-remote-pr-ci-20261009
+c9313f0cef1394d023114cbc4369843ea456fad8 refs/tags/freeze/aci-0346-main-protection-preflight-20261009
+313c19b4a358838ad4567da3c26e7f874d397b49 refs/tags/freeze/aci-0347-w11-retention-20261009
+6f44b0aa0fb1138f7c91ad710b13d0d8523ef1f7 refs/tags/freeze/aci-0348-scribe-successor-inventory-20261009
+b7e8a583bc552709641ed50f90d343e42371e31f refs/tags/freeze/aci-0349-scribe-accepted-scope-20261009
+0eec72752d06df103b157b75fe4eabb4ea4f893f refs/tags/freeze/aci-0350-complete-scope-activation-20261009
+b0c4473471033ae7e8f7e628f64e80c3ada23e33 refs/tags/freeze/drug-import-go-live-20261007
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1

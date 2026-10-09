@@ -1,5 +1,9 @@
 # AI Clinic OS Next Task Roadmap
 
+## 当前下一项（ACI-0351，2026-10-09）
+
+AP035001签收0eec受控激活；[精确源本地构建与离线恢复](ACI-0351-EXACT-SOURCE-BUILD-AND-RESTORE.md)已按W02/W24 B0实际前置执行，原接受源默认verify FAIL与单独build保留，新后继仅worker2的fresh exact完整verify PASS含build/本地包hash、外置source AP与离线bundle/zip恢复；原UI失败及默认并发敏感/94skip保留，待不同AI fresh exact累计复核与自身owner接受。随后按真实前置推进受控准备，不能借本包推导远端或生产授权。39必交876业务/旧接受链/Pro可选非门禁保持，W11实体/ASR和W04/W12 PARTIAL不抬级。
+
 ## 当前下一项（ACI-0350，2026-10-09）
 
 AP034901接受exact b7完整清单；[受控激活与交付就绪核对](ACI-0350-SCRIBE-SCOPE-ACTIVATION.md)仅隔离绑定本清单自己的AP，39必交/876业务本地source gate通过，163控制/190原件与旧接受链保持。新0350待独立复核与自身owner接受；随后依据readiness全30任务/8批次实际前置继续软件切片，不抬级完整W11/W04/W12或临床/生产状态。GitHub Pro OPTIONAL_NOT_A_GATE，任何流程均不能恢复付费前置。

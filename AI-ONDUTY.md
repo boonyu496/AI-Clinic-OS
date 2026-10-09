@@ -1,15 +1,15 @@
 # AI 在岗状态（唯一在岗锁）
 
-- 状态：ACTIVE
-- 在岗主体：codex@host
-- 上岗/最后活动时间：2026-10-09T21:52:09.322718+08:00
-- 当前主线任务：AP035001签收exact b7；ACI0351 W02/W24 REL01/REL03 B0 exact已接受源清洁构建与本地离线材料恢复
-- 起始/review_base SHA：共享35428b94278d3ad40f4ddd38a4dfc4691f713ee5；隔离0eec72752d06df103b157b75fe4eabb4ea4f893f
-- 允许路径：0350新AP/freeze/接受状态/VR副本、0351工单/task/output/handoff/evidence/doc、selector不改；README/路线/总账/.gitattributes/交接；C:/Temp与WSL专属构建clone/离线包
-- 矩阵：37/raw/self/parent/tree/独立VR/tag；31接受/39义务/876业务/163控制/190原件；exact源pnpm verify含build/产物及迁移hash、actual source AP原件保管/离线restore/拒绝、schema治理格式ledger与共享保全
-- 边界：不改业务/控制/schema/原registry/custody/AP-VR/tag/共享selector；不自验收，允许专属fresh exact源本地build；无remote/CI触发/merge/push/deploy/SSH/Provider/Patient/生产DB/Clinic服务操作
-- GitHub Pro：OPTIONAL_NOT_A_GATE，不阻断开发测试交付发布，真实托管保护不虚称安装
-- 安全：Medplum/ERP/知识/医师确认/tenant/权限/审计保持；W11实体/ASR/runtime与W04/W12 PARTIAL、临床/许可/生产门禁独立保持，GO_LIVE_WITHHELD
-- 下一步：本0351 exact不同AI复核；随后按当前30/8真实前置继续软件切片
-
-- 2026-10-09T21:59:00.118141+08:00 ACI0351范围补充：真实fresh exact接受源默认完整verify两次失败：UI10再2，保留失败；单文件2与maxWorkers2全367通过。按owner继续下一项W02/W24授权，在独立后继ACI0351修开发测试并发为2，不改断言/超时/临床或运行行为，原接受源0eec/tag/AP/registry不动。旧源本地包与后继全verify分列，新后继需自己的独立VR/AP；不得借AP035001接受新source。；新增允许apps/doctor-web/vitest.config.ts；具体记录scope-amendment.json。
+- 状态：FREE
+- 在岗主体：无（上一主体 codex@host）
+- 最后活动/离岗时间：2026-10-09T22:23:30.137288+08:00
+- 当前主线任务：AP035001接受精确0eec/VR035001；ACI0351 W02/W24 并发稳定性后继与精确源构建恢复实施自测完成，待不同AI exact独立复核
+- 起始/review_base SHA：0eec72752d06df103b157b75fe4eabb4ea4f893f；新Candidate/Parent/tree见ACI0351-candidate.json
+- 结果指针：.agents/work-items/evidence/ACI-0351-candidate.json、implementation-tests.json、tests/build-result.json、tests/material-index.json、final-check.json；handoffs/ACI-0351.md
+- 完成：原接受源两次默认verify UI10再2失败保留、单独build PASS；新后继唯一dev maxWorkers2、不改断言/timeout/运行源码；fresh exact后继原pnpm verify PASS含build，2328 PASS/94skip；两套运行产物逐文件hash相同
+- 恢复：实际旧接受源/AP外置只读原件、34freeze/无alternates/fsck、6 custody拒绝；新bundle及zip2201文件hash/篡改拒绝，旧AP接受新源拒绝/旧清单SCOPE_SOURCE_BYTES保持。初次新task缺索引/新bundle缺tagrefs与harness错码期望保留并纠正，不弱化生产门禁
+- 保全：原registry/selector/custody/AP-VR/tag与共享源HEAD/index保留；仅隔离新测试配置1行，业务运行/控制/schema/API/migration/依赖0改，旧source/AP不替代新接受
+- 下一步明确动作：其他AI以0eec为review_base fresh exact累计核AP035001/37及新配置/原FAIL和新全verify/94skip/实际包与原件恢复/所有保全；PASS交owner AP035101。然后新接受后继纳入受控source/scope，不复用旧AP或借本地包发布；按真实前置继续软件/交付准备
+- GitHub Pro：OPTIONAL_NOT_A_GATE，任何开发测试交付发布均不能恢复付费前置；旧403/托管保护UNVERIFIED保留
+- 临床/生产：完整W11实体ASR/auth/runtime、W04/W12 PARTIAL及依赖、许可/配置规则/实际镜像与签名/生产DB恢复/runtime与具体发布授权分别满足，GO_LIVE_WITHHELD；本地编译/source恢复非正式release或DB恢复
+- 操作：无remote Git操作/CI触发/merge/push/deploy/SSH/Provider/Patient/生产DB/Clinic操作；依赖审计注册库查询不等于Clinic访问；Medplum/ERP/知识/确认/tenant/权限/审计保持

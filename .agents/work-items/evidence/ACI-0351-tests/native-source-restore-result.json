@@ -1,0 +1,70 @@
+{
+  "work_item_id": "ACI-0351",
+  "result": "PASS_OFFLINE_EXACT_ACCEPTED_SOURCE_NOT_PRODUCTION_BACKUP",
+  "source": {
+    "commit_sha": "0eec72752d06df103b157b75fe4eabb4ea4f893f",
+    "tree_sha": "f0d9a42b53c92f7d3907c7f30bd4ad544cf010df"
+  },
+  "source_acceptance": "AP-035001",
+  "restore_seconds": 23.8,
+  "restored_source_root": "/var/tmp/clinic-aci0351-offline/source",
+  "restored_custody_root": "/var/tmp/clinic-aci0351-offline/custody",
+  "bundle_sha256": "0c4e0f2b0093ddc8c2ba60430c046c07f0b7fd745b23622a9abc26d4bc19c919",
+  "bundle_bytes": 31832646,
+  "freeze_refs_verified": 34,
+  "git_clean": true,
+  "alternates": false,
+  "external_git_object_store_required": false,
+  "full_git_object_connectivity": "PASS",
+  "bundle_verify": "PASS",
+  "corrupt_bundle_rejected_before_restore": "PASS_SHA256_MISMATCH",
+  "modified_index_rejected": "PASS_SELF_HASH_MISMATCH",
+  "custody_files": 5,
+  "native_POSIX_permissions_restored": true,
+  "source_and_custody_probe": {
+    "result": "PASS_REAL_ACCEPTED_SOURCE_AP_CUSTODY",
+    "source": {
+      "commit_sha": "0eec72752d06df103b157b75fe4eabb4ea4f893f",
+      "tree_sha": "f0d9a42b53c92f7d3907c7f30bd4ad544cf010df",
+      "lock_sha256": "5f6e850f1d07f8c08aa497dc478fa98894bc6183ff1b152eca62429b9d60c279"
+    },
+    "scope_items": 39,
+    "source_acceptance": "AP-035001",
+    "custody_originals": 4,
+    "post_signoff_AP_absent_in_original_accepted_tree": true,
+    "actual_POSIX_immutable_root_checks": "PASS",
+    "negatives": [
+      {
+        "name": "missing_custody_approval_binding",
+        "rejection": "SOURCE_CUSTODY_APPROVAL_BINDING"
+      },
+      {
+        "name": "wrong_accepted_source",
+        "rejection": "SOURCE_CUSTODY_SOURCE_BINDING"
+      },
+      {
+        "name": "old_AP_cannot_accept_new_source",
+        "rejection": "ACCEPTANCE_BINDING"
+      },
+      {
+        "name": "missing_deployment_signature",
+        "rejection": "SIGNED_DOCUMENT_MISSING"
+      },
+      {
+        "name": "mutable_custody_root",
+        "rejection": "SOURCE_CUSTODY_MUTABLE_OR_UNOWNED"
+      },
+      {
+        "name": "altered_source_AP_original",
+        "rejection": "SOURCE_CUSTODY_BYTES_CHANGED"
+      }
+    ],
+    "unsigned_context_is_deployment_approval": false,
+    "production_DB_restore": false,
+    "no_deploy": true
+  },
+  "production_DB_backup": false,
+  "production_BACKUP_RESTORE_receipt": false,
+  "deployment_approval": false,
+  "no_deploy": true
+}

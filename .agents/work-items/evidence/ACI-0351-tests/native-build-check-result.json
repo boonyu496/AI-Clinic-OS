@@ -1,0 +1,33 @@
+{
+  "work_item_id": "ACI-0351",
+  "result": "PASS_OFFLINE_COMPILED_ARTIFACT_BYTES_NOT_RUNTIME",
+  "source": {
+    "commit_sha": "0eec72752d06df103b157b75fe4eabb4ea4f893f",
+    "tree_sha": "f0d9a42b53c92f7d3907c7f30bd4ad544cf010df"
+  },
+  "successor_source": {
+    "commit_sha": "2fd4e68ff7208ce7cf058112d7e054d8c2743f30",
+    "tree_sha": "c96259069ad0656ae7ff876ae6ada61c429b8f47"
+  },
+  "successor_source_owner_accepted": false,
+  "build_zip_sha256": "029dc196d02f737041c3d90ed436fff9904a08a0494b10f60f9391d2aed13acb",
+  "build_zip_bytes": 16937608,
+  "restored_files": 2201,
+  "all_build_files_hash_match": true,
+  "source_bundle_and_AP_index_binding": true,
+  "successor_bundle_restored_no_alternates": true,
+  "successor_freeze_refs_verified": 34,
+  "only_nonmetadata_source_delta": "apps/doctor-web/vitest.config.ts",
+  "new_source_acceptance_guards": {
+    "old_AP_for_new_source": "ACCEPTANCE_BINDING",
+    "unaccepted_test_config_successor": "SCOPE_SOURCE_BYTES",
+    "old_registry_not_rewritten": true,
+    "no_deploy": true
+  },
+  "corrupt_zip_rejected_before_extract": "SHA256_MISMATCH",
+  "artifact_mutation_detected": "SHA256_MISMATCH",
+  "initial_missing_successor_tag_failure_preserved": true,
+  "no_runtime_started": true,
+  "not_production_DB_restore": true,
+  "no_deploy": true
+}

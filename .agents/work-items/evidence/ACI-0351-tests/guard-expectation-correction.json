@@ -1,0 +1,8 @@
+{
+  "work_item_id": "ACI-0351",
+  "initial_expected": "SCOPE_UNACCEPTED_SUCCESSOR:apps/doctor-web/vitest.config.ts",
+  "actual_expected": "SCOPE_SOURCE_BYTES",
+  "contract": ".agents/scripts/accepted-scope-successor.mjs:465 current source hashes must equal fixed accepted registry files",
+  "reason": "Wrong harness error-code expectation corrected from actual frozen contract; exact rejection still mandatory. No production/controller/test assertions changed. Original expectation preserved.",
+  "original_harness": "C:/Temp/aci0351-native-build-recheck-initial-wrong-code.py"
+}

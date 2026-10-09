@@ -215,3 +215,7 @@ AP034801签收唯一R2；[W11隐私后继完整范围清单](./governance/ACI-03
 ## ACI-0349签收与ACI-0350受控激活
 
 AP034901签收精确b7；[完整清单受控激活与就绪核对](./governance/ACI-0350-SCRIBE-SCOPE-ACTIVATION.md)（DRAFT / LOCAL_SOURCE_TESTED / 待独立复核），本清单自身AP激活39必交/876业务、保持163控制/190原件/旧接受链；全30任务/8批次不抬级。仅本地源通过，非上线，GitHub Pro可选非门禁。
+
+## ACI-0350签收与ACI-0351精确源构建
+
+AP035001接受exact0eec；[精确已接受源本地构建与离线恢复](./governance/ACI-0351-EXACT-SOURCE-BUILD-AND-RESTORE.md)（DRAFT / LOCAL_BUILD_SOURCE_RESTORE_TESTED / 待独立复核）原接受源默认verify两次FAIL保留；仅新后继dev worker上限2的原完整verify PASS与实际产物/迁移绑定、外置真实AP保管和离线恢复验证；首次UI超时FAIL及94skip保留，非正式镜像或生产DB恢复，Pro可选非门禁。

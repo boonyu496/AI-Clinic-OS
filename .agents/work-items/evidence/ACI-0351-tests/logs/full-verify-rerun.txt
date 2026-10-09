@@ -1,0 +1,1399 @@
+$ corepack pnpm validate:agent-governance && corepack pnpm validate:request-fulfillment && corepack pnpm test:request-fulfillment && corepack pnpm validate:work-items && corepack pnpm validate:handoffs && corepack pnpm scan:sensitive-logs && corepack pnpm validate:deployment-security && corepack pnpm test:recovery-drill && corepack pnpm test:migration-lab && corepack pnpm test:p0-rehearsal && corepack pnpm test:pilot-monitor && corepack pnpm test:go-live-decision && corepack pnpm audit:dependencies && corepack pnpm format:check && corepack pnpm test:source-lint && corepack pnpm lint && corepack pnpm typecheck && corepack pnpm test && corepack pnpm build
+$ node .agents/scripts/check-governance.mjs
+AGENT_GOVERNANCE_CONSTRUCTION=PASS
+agents=13
+schemas=5
+mode=CONTROLLED_WORK_ITEMS_AND_CI
+automatic_runtime=DEFERRED
+$ node .agents/scripts/check-request-fulfillment.mjs
+REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=NOT_CHECKED_LOCAL_ONLY
+$ node --test .agents/scripts/request-fulfillment.test.mjs
+TAP version 13
+# warning: in the working copy of 'apps/doctor-web/src/Unregistered.tsx', LF will be replaced by CRLF the next time Git touches it
+# Subtest: registered open requirement and complete plan mappings pass
+ok 1 - registered open requirement and complete plan mappings pass
+  ---
+  duration_ms: 13.5411
+  ...
+# Subtest: unregistered changed button/API is rejected; exact registered path passes
+ok 2 - unregistered changed button/API is rejected; exact registered path passes
+  ---
+  duration_ms: 5.3535
+  ...
+# Subtest: no release target or batch is rejected by the actual schema/checker
+ok 3 - no release target or batch is rejected by the actual schema/checker
+  ---
+  duration_ms: 5.2891
+  ...
+# Subtest: fake completion without evidence cannot pass
+ok 4 - fake completion without evidence cannot pass
+  ---
+  duration_ms: 7.496
+  ...
+# Subtest: unapproved scope exclusion cannot pass
+ok 5 - unapproved scope exclusion cannot pass
+  ---
+  duration_ms: 8.9903
+  ...
+# Subtest: accepted but not released remains open and cannot be closed
+ok 6 - accepted but not released remains open and cannot be closed
+  ---
+  duration_ms: 30.1938
+  ...
+# Subtest: tampering same named PASS bytes is rejected
+ok 7 - tampering same named PASS bytes is rejected
+  ---
+  duration_ms: 16.8477
+  ...
+# Subtest: invented self hash rejected even if raw reference was recomputed
+ok 8 - invented self hash rejected even if raw reference was recomputed
+  ---
+  duration_ms: 17.7625
+  ...
+# Subtest: self review and wrong candidate/scope/approval chain rejected
+ok 9 - self review and wrong candidate/scope/approval chain rejected
+  ---
+  duration_ms: 18.9574
+  ...
+# Subtest: nested evidence byte corruption rejected
+ok 10 - nested evidence byte corruption rejected
+  ---
+  duration_ms: 14.7724
+  ...
+# Subtest: production claims fail closed pending W02 runtime verifier
+ok 11 - production claims fail closed pending W02 runtime verifier
+  ---
+  duration_ms: 18.9729
+  ...
+# Subtest: unknown state, extra property and fake document downgrade rejected
+ok 12 - unknown state, extra property and fake document downgrade rejected
+  ---
+  duration_ms: 4.5448
+  ...
+# Subtest: dependency cycle and missing mapping rejected
+ok 13 - dependency cycle and missing mapping rejected
+  ---
+  duration_ms: 6.679
+  ...
+# Subtest: scope drop and erased requirement compared to base cannot pass
+ok 14 - scope drop and erased requirement compared to base cannot pass
+  ---
+  duration_ms: 4.0311
+  ...
+# Subtest: accepted status cannot be silently reset after acceptance
+ok 15 - accepted status cannot be silently reset after acceptance
+  ---
+  duration_ms: 12.9424
+  ...
+# Subtest: a fabricated PASS receipt with only a source document is rejected
+ok 16 - a fabricated PASS receipt with only a source document is rejected
+  ---
+  duration_ms: 12.2514
+  ...
+# Subtest: implementation artifact bytes cannot drift after local testing
+ok 17 - implementation artifact bytes cannot drift after local testing
+  ---
+  duration_ms: 18.2425
+  ...
+# Subtest: path traversal and repo escape rejected without reading outside
+ok 18 - path traversal and repo escape rejected without reading outside
+  ---
+  duration_ms: 6.288
+  ...
+# Subtest: no execution authority, unknown components or unclaimed WorkItem cannot cover code
+ok 19 - no execution authority, unknown components or unclaimed WorkItem cannot cover code
+  ---
+  duration_ms: 4.4873
+  ...
+# Subtest: new approved requirement can be appended without editing the frozen original plan
+ok 20 - new approved requirement can be appended without editing the frozen original plan
+  ---
+  duration_ms: 14.7787
+  ...
+# Subtest: new requirement decision cannot change its approved release target
+ok 21 - new requirement decision cannot change its approved release target
+  ---
+  duration_ms: 9.318
+  ...
+# Subtest: real git CLI refuses an unregistered new button commit
+ok 22 - real git CLI refuses an unregistered new button commit
+  ---
+  duration_ms: 1087.2759
+  ...
+# Subtest: actual CLI with git base refuses all four contract-negative classes
+ok 23 - actual CLI with git base refuses all four contract-negative classes
+  ---
+  duration_ms: 2077.2024
+  ...
+# Subtest: CI and root verification invoke the same gate, with full checkout and explicit base
+ok 24 - CI and root verification invoke the same gate, with full checkout and explicit base
+  ---
+  duration_ms: 1.8775
+  ...
+# Subtest: CLI fails closed for missing or invalid diff source
+ok 25 - CLI fails closed for missing or invalid diff source
+  ---
+  duration_ms: 208.3743
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3710.9758
+$ node .agents/scripts/check-work-items.mjs
+CONSTRUCTION_WORK_ITEMS=PASS
+mode=CONTROLLED_WORK_ITEMS_AND_CI
+automatic_runtime=DISABLED
+$ node .agents/scripts/check-handoffs.mjs
+HANDOFF_CONTINUITY=PASS
+tasks=219
+$ node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs
+SENSITIVE_LOG_SCAN_SELFTEST=PASS
+SENSITIVE_LOG_SCAN=PASS
+$ node infra/security/validate-deployment-security.mjs --self-test && node infra/security/validate-deployment-security.mjs && node infra/security/scan-loopback-ports.mjs --self-test
+ACI-0134 / ACI-0296 deployment security validator self-test: PASS
+ACI-0134 deployment security baseline: PASS (development/test scope only)
+ACI-0296 network perimeter validation: PASS (TLSv1.2/1.3, HSTS, port isolation)
+ACI-0134 loopback port scanner self-test: PASS
+$ node infra/operations/recovery-lab/run-recovery-drill.mjs --self-test
+ACI-0302 recovery drill self-test: PASS
+$ node scripts/migration-lab/run-migration-lab.mjs --self-test
+ACI-0135 migration lab self-test: PASS
+$ node testing/rehearsal/run-p0-rehearsal.mjs --self-test
+{
+  "ok": true,
+  "evidenceGrade": "TESTED",
+  "classification": "SYNTHETIC_TEST_ONLY",
+  "correlationId": "035022f3-1938-4b00-81a9-63c9e1e06dfa",
+  "soloSteps": 16,
+  "microOk": true,
+  "degradedOk": true,
+  "forbiddenBlocked": 10,
+  "notClaimed": [
+    "INTEGRATION-VERIFIED",
+    "E2E-VERIFIED",
+    "PRODUCTION-READY",
+    "BROWSER_E2E",
+    "REAL_MEDPLUM",
+    "REAL_ERPNEXT"
+  ]
+}
+$ node infra/operations/pilot-monitor/run-pilot-monitor.mjs --self-test
+{
+  "ok": true,
+  "evidenceGrade": "TESTED",
+  "classification": "SYNTHETIC_TEST_ONLY",
+  "correlationId": "7f852480-b730-4627-9f12-f6949a38a7a1",
+  "paperForms": 5,
+  "monitorSignals": 15,
+  "section131BlockedCount": 5,
+  "notClaimed": [
+    "CONTROLLED_PILOT_READY",
+    "INTEGRATION-VERIFIED",
+    "E2E-VERIFIED",
+    "PRODUCTION-READY"
+  ]
+}
+$ node infra/operations/go-live-decision/run-go-live-decision.mjs --self-test
+{
+  "ok": true,
+  "evidenceGrade": "TESTED",
+  "classification": "SYNTHETIC_TEST_ONLY",
+  "correlationId": "15fd9f1e-4311-42f7-968f-5b9707002773",
+  "goLiveCriteria": 13,
+  "rollbackActions": 5,
+  "blockedCount": 12,
+  "notClaimed": [
+    "CONTROLLED_PILOT_READY",
+    "INTEGRATION-VERIFIED",
+    "E2E-VERIFIED",
+    "PRODUCTION-READY"
+  ]
+}
+$ corepack pnpm audit --prod --audit-level=high
+4 vulnerabilities found
+Severity: 4 moderate
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+$ node --test .agents/scripts/source-lint.test.mjs
+TAP version 13
+# Subtest: identical frozen evidence diagnostics coexist with error-free active sources
+ok 1 - identical frozen evidence diagnostics coexist with error-free active sources
+  ---
+  duration_ms: 2.0484
+  ...
+# Subtest: rejects new active error
+ok 2 - rejects new active error
+  ---
+  duration_ms: 0.5541
+  ...
+# Subtest: rejects new evidence error
+ok 3 - rejects new evidence error
+  ---
+  duration_ms: 0.281
+  ...
+# Subtest: rejects changed historical diagnostic
+ok 4 - rejects changed historical diagnostic
+  ---
+  duration_ms: 0.2357
+  ...
+# Subtest: rejects missing historical scan
+ok 5 - rejects missing historical scan
+  ---
+  duration_ms: 0.1371
+  ...
+# Subtest: rejects fatal parser error
+ok 6 - rejects fatal parser error
+  ---
+  duration_ms: 0.1286
+  ...
+# Subtest: rejects duplicate report
+ok 7 - rejects duplicate report
+  ---
+  duration_ms: 0.2065
+  ...
+# Subtest: rejects baseline hash tampering
+ok 8 - rejects baseline hash tampering
+  ---
+  duration_ms: 0.1073
+  ...
+# Subtest: rejects modified archive bytes
+ok 9 - rejects modified archive bytes
+  ---
+  duration_ms: 0.3357
+  ...
+# Subtest: rejects archive bytes not present in accepted source
+ok 10 - rejects archive bytes not present in accepted source
+  ---
+  duration_ms: 0.3941
+  ...
+# Subtest: rejects a resealed baseline attempting to exempt an active source
+ok 11 - rejects a resealed baseline attempting to exempt an active source
+  ---
+  duration_ms: 0.1891
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 79.7687
+$ node .agents/scripts/check-source-lint.mjs
+SOURCE_LINT=PASS {"active_files":1445,"frozen_files":38,"historical_diagnostics":129} original_eslint_exit=1 evidence=FROZEN_BYTES_AND_DIAGNOSTICS no_ignore_or_rule_changes=true
+$ corepack pnpm -r --if-present run typecheck
+Scope: 5 of 6 workspace projects
+packages/ui typecheck$ tsc --noEmit
+services/integration typecheck$ tsc --noEmit
+packages/prescription-safety typecheck$ node ../../services/integration/node_modules/typescript/bin/tsc --noEmit
+packages/prescription-safety typecheck: Done
+packages/ui typecheck: Done
+services/integration typecheck: Done
+apps/doctor-web typecheck$ tsc --noEmit
+apps/doctor-web typecheck: Done
+$ corepack pnpm -r --if-present run test
+Scope: 5 of 6 workspace projects
+packages/design-tokens test$ node --test font-scale.test.mjs
+services/integration test$ vitest run
+packages/prescription-safety test$ node ../../services/integration/node_modules/vitest/vitest.mjs run
+packages/design-tokens test: TAP version 13
+packages/design-tokens test: # Subtest: ACI-0110 font scale tokens
+packages/design-tokens test:     # Subtest: freezes the owner-approved three tiers
+packages/design-tokens test:     ok 1 - freezes the owner-approved three tiers
+packages/design-tokens test:       ---
+packages/design-tokens test:       duration_ms: 1.0412
+packages/design-tokens test:       ...
+packages/design-tokens test:     # Subtest: keeps CSS custom properties aligned with the frozen factors
+packages/design-tokens test:     ok 2 - keeps CSS custom properties aligned with the frozen factors
+packages/design-tokens test:       ---
+packages/design-tokens test:       duration_ms: 0.264
+packages/design-tokens test:       ...
+packages/design-tokens test:     # Subtest: locks print media to the standard scale
+packages/design-tokens test:     ok 3 - locks print media to the standard scale
+packages/design-tokens test:       ---
+packages/design-tokens test:       duration_ms: 0.0914
+packages/design-tokens test:       ...
+packages/design-tokens test:     # Subtest: applies a known scale onto a host element
+packages/design-tokens test:     ok 4 - applies a known scale onto a host element
+packages/design-tokens test:       ---
+packages/design-tokens test:       duration_ms: 0.1885
+packages/design-tokens test:       ...
+packages/design-tokens test:     1..4
+packages/design-tokens test: ok 1 - ACI-0110 font scale tokens
+packages/design-tokens test:   ---
+packages/design-tokens test:   duration_ms: 2.3017
+packages/design-tokens test:   type: 'suite'
+packages/design-tokens test:   ...
+packages/design-tokens test: 1..1
+packages/design-tokens test: # tests 4
+packages/design-tokens test: # suites 1
+packages/design-tokens test: # pass 4
+packages/design-tokens test: # fail 0
+packages/design-tokens test: # cancelled 0
+packages/design-tokens test: # skipped 0
+packages/design-tokens test: # todo 0
+packages/design-tokens test: # duration_ms 75.7411
+packages/design-tokens test: Done
+packages/prescription-safety test:  RUN  v4.1.10 C:/Temp/clinic-aci0351-build-0eec7275/packages/prescription-safety
+services/integration test:  RUN  v4.1.10 C:/Temp/clinic-aci0351-build-0eec7275/services/integration
+packages/prescription-safety test:  Test Files  2 passed (2)
+packages/prescription-safety test:       Tests  50 passed (50)
+packages/prescription-safety test:    Start at  21:52:32
+packages/prescription-safety test:    Duration  490ms (transform 133ms, setup 0ms, import 284ms, tests 24ms, environment 0ms)
+packages/prescription-safety test: Done
+services/integration test:  Test Files  228 passed | 20 skipped (248)
+services/integration test:       Tests  1907 passed | 94 skipped (2001)
+services/integration test:    Start at  21:52:32
+services/integration test:    Duration  30.25s (transform 93.51s, setup 0ms, import 223.88s, tests 178.41s, environment 38ms)
+services/integration test: Done
+apps/doctor-web test$ vitest run
+apps/doctor-web test:  RUN  v4.1.10 C:/Temp/clinic-aci0351-build-0eec7275/apps/doctor-web
+apps/doctor-web test:  ❯ src/workspace/MedicalPrescriptionPad.test.tsx (2 tests | 1 failed) 3831ms
+apps/doctor-web test:      × uses the authorized catalog search terms and requires clinician-entered usage before Enter adds a line 2526ms
+apps/doctor-web test:  ❯ src/App.test.tsx (41 tests | 1 failed) 45232ms
+apps/doctor-web test:      × renders the confirmed workspace safety information, scoped history, and only supported task states 6171ms
+apps/doctor-web test: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+apps/doctor-web test:  FAIL  src/App.test.tsx > Doctor Web patient slice > renders the confirmed workspace safety information, scoped history, and only supported task states
+apps/doctor-web test: Error: Test timed out in 5000ms.
+apps/doctor-web test: If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+apps/doctor-web test:  ❯ src/App.test.tsx:654:3
+apps/doctor-web test:     652|   });
+apps/doctor-web test:     653|
+apps/doctor-web test:     654|   it("renders the confirmed workspace safety information, scoped histo…
+apps/doctor-web test:        |   ^
+apps/doctor-web test:     655|     const fetchMock = workspaceAndNoteFetch({
+apps/doctor-web test:     656|       patient: {
+apps/doctor-web test: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+apps/doctor-web test:  FAIL  src/workspace/MedicalPrescriptionPad.test.tsx > MedicalPrescriptionPad (高仿真门诊处方笺) > uses the authorized catalog search terms and requires clinician-entered usage before Enter adds a line
+apps/doctor-web test: TestingLibraryElementError: Unable to find role="option" and name `/阿莫仙/`
+apps/doctor-web test: Ignored nodes: comments, script, style
+apps/doctor-web test: [36m<body>[39m
+apps/doctor-web test:   [36m<div>[39m
+apps/doctor-web test:     [36m<section[39m
+apps/doctor-web test:       [33maria-labelledby[39m=[32m"prescription-title"[39m
+apps/doctor-web test:       [33mclass[39m=[32m"prescription-panel medical-prescription-pad"[39m
+apps/doctor-web test:     [36m>[39m
+apps/doctor-web test:       [36m<div[39m
+apps/doctor-web test:         [33mclass[39m=[32m"rx-pad__institution-header"[39m
+apps/doctor-web test:       [36m>[39m
+apps/doctor-web test:         [36m<div[39m
+apps/doctor-web test:           [33mclass[39m=[32m"rx-pad__crest"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [36m<span[39m
+apps/doctor-web test:             [33mclass[39m=[32m"rx-pad__crest-title"[39m
+apps/doctor-web test:           [36m>[39m
+apps/doctor-web test:             [0m医疗机构门诊处方笺[0m
+apps/doctor-web test:           [36m</span>[39m
+apps/doctor-web test:           [36m<span[39m
+apps/doctor-web test:             [33mclass[39m=[32m"rx-pad__crest-sub"[39m
+apps/doctor-web test:           [36m>[39m
+apps/doctor-web test:             [0mOUTPATIENT PRESCRIPTION SLIP · 普通处方[0m
+apps/doctor-web test:           [36m</span>[39m
+apps/doctor-web test:         [36m</div>[39m
+apps/doctor-web test:         [36m<div[39m
+apps/doctor-web test:           [33mclass[39m=[32m"rx-pad__safety-status"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [36m<span[39m
+apps/doctor-web test:             [33mclass[39m=[32m"rx-pad__safety-pill rx-pad__safety-pill--neutral"[39m
+apps/doctor-web test:           [36m>[39m
+apps/doctor-web test:             [0m○ 安全核验未完成[0m
+apps/doctor-web test:           [36m</span>[39m
+apps/doctor-web test:         [36m</div>[39m
+apps/doctor-web test:         [36m<div[39m
+apps/doctor-web test:           [33mclass[39m=[32m"rx-pad__meta-grid"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [36m<div>[39m
+apps/doctor-web test:             [36m<span>[39m
+apps/doctor-web test:               [0m草稿标识：[0m
+apps/doctor-web test:             [36m</span>[39m
+apps/doctor-web test:             [36m<strong>[39m
+apps/doctor-web test:               [0m尚未保存[0m
+apps/doctor-web test:             [36m</strong>[39m
+apps/doctor-web test:           [36m</div>[39m
+apps/doctor-web test:           [36m<div>[39m
+apps/doctor-web test:             [36m<span>[39m
+apps/doctor-web test:               [0m费别：[0m
+apps/doctor-web test:             [36m</span>[39m
+apps/doctor-web test:             [36m<strong>[39m
+apps/doctor-web test:               [0m未登记[0m
+apps/doctor-web test:             [36m</strong>[39m
+apps/doctor-web test:           [36m</div>[39m
+apps/doctor-web test:           [36m<div>[39m
+apps/doctor-web test:             [36m<span>[39m
+apps/doctor-web test:               [0m就诊标识：[0m
+apps/doctor-web test:             [36m</span>[39m
+apps/doctor-web test:             [36m<strong>[39m
+apps/doctor-web test:               [0mencounter-pad-2[0m
+apps/doctor-web test:             [36m</strong>[39m
+apps/doctor-web test:           [36m</div>[39m
+apps/doctor-web test:           [36m<div>[39m
+apps/doctor-web test:             [36m<span>[39m
+apps/doctor-web test:               [0m最近保存：[0m
+apps/doctor-web test:             [36m</span>[39m
+apps/doctor-web test:             [36m<strong>[39m
+apps/doctor-web test:               [0m尚未保存[0m
+apps/doctor-web test:             [36m</strong>[39m
+apps/doctor-web test:           [36m</div>[39m
+apps/doctor-web test:         [36m</div>[39m
+apps/doctor-web test:       [36m</div>[39m
+apps/doctor-web test:       [36m<div[39m
+apps/doctor-web test:         [33mclass[39m=[32m"rx-pad__patient-strip"[39m
+apps/doctor-web test:       [36m>[39m
+apps/doctor-web test:         [36m<div[39m
+apps/doctor-web test:           [33mclass[39m=[32m"rx-pad__patient-field"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [36m<span>[39m
+apps/doctor-web test:             [0m患者姓名：[0m
+apps/doctor-web test:           [36m</span>[39m
+apps/doctor-web test:           [36m<strong>[39m
+apps/doctor-web test:             [0m未登记[0m
+apps/doctor-web test:           [36m</strong>[39m
+apps/doctor-web test:         [36m</div>[39m
+apps/doctor-web test:         [36m<div[39m
+apps/doctor-web test:           [33mclass[39m=[32m"rx-pad__patient-field"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [36m<span>[39m
+apps/doctor-web test:             [0m就诊科室：[0m
+apps/doctor-web test:           [36m</span>[39m
+apps/doctor-web test:           [36m<strong>[39m
+apps/doctor-web test:             [0m未登记[0m
+apps/doctor-web test:           [36m</strong>[39m
+apps/doctor-web test:         [36m</div>[39m
+apps/doctor-web test:         [36m<div[39m
+apps/doctor-web test:           [33mclass[39m=[32m"rx-pad__patient-field rx-pad__patient-dx"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [36m<span>[39m
+apps/doctor-web test:             [0m临床诊断：[0m
+apps/doctor-web test:           [36m</span>[39m
+apps/doctor-web test:           [36m<strong>[39m
+apps/doctor-web test:             [0m未确认诊断[0m
+apps/doctor-web test:           [36m</strong>[39m
+apps/doctor-web test:         [36m</div>[39m
+apps/doctor-web test:       [36m</div>[39m
+apps/doctor-web test:       [36m<div[39m
+apps/doctor-web test:         [33mclass[39m=[32m"rx-pad__rp-section-header"[39m
+apps/doctor-web test:       [36m>[39m
+apps/doctor-web test:         [36m<span[39m
+apps/doctor-web test:           [33mclass[39m=[32m"rx-pad__rp-mark"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [0mRp:[0m
+apps/doctor-web test:         [36m</span>[39m
+apps/doctor-web test:         [36m<span[39m
+apps/doctor-web test:           [33mclass[39m=[32m"rx-pad__rp-guide"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [0m（请遵医嘱规范调配使用）[0m
+apps/doctor-web test:         [36m</span>[39m
+apps/doctor-web test:       [36m</div>[39m
+apps/doctor-web test:       [36m<header>[39m
+apps/doctor-web test:         [36m<h2[39m
+apps/doctor-web test:           [33mid[39m=[32m"prescription-title"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [0m处方[0m
+apps/doctor-web test:         [36m</h2>[39m
+apps/doctor-web test:         [36m<span[39m
+apps/doctor-web test:           [33mclass[39m=[32m"clinic-status clinic-status--neutral"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [0m处方草稿（非正式处方）[0m
+apps/doctor-web test:         [36m</span>[39m
+apps/doctor-web test:       [36m</header>[39m
+apps/doctor-web test:       [36m<p>[39m
+apps/doctor-web test:         [0m保存不会签方。只有「[0m
+apps/doctor-web test:         [0m签署正式处方[0m
+apps/doctor-web test:         [0m」会生成正式处方。护士或 AI 不能签署。[0m
+apps/doctor-web test:       [36m</p>[39m
+apps/doctor-web test:       [36m<section[39m
+apps/doctor-web test:         [33maria-label[39m=[32m"常用药与历史复用"[39m
+apps/doctor-web test:         [33mclass[39m=[32m"prescription-reuse"[39m
+apps/doctor-web test:         [33mid[39m=[32m"visit-prescription-reuse"[39m
+apps/doctor-web test:       [36m>[39m
+apps/doctor-web test:         [36m<p>[39m
+apps/doctor-web test:           [0m常用药只填药品身份。历史复制生成待审核草稿。受控诊所模板尚未启用，不会自动配治疗套餐。[0m
+apps/doctor-web test:         [36m</p>[39m
+apps/doctor-web test:         [36m<p>[39m
+apps/doctor-web test:           [0m当前患者没有可复用的已签署药品。请从目录检索。[0m
+apps/doctor-web test:         [36m</p>[39m
+apps/doctor-web test:         [36m<p[39m
+apps/doctor-web test:           [33mrole[39m=[32m"note"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [0m受控诊所处方模板尚未发布。不能把历史处方当作跨患者共享治疗方案，也不能因病名自动配药。[0m
+apps/doctor-web test:         [36m</p>[39m
+apps/doctor-web test:       [36m</section>[39m
+apps/doctor-web test:       [36m<div[39m
+apps/doctor-web test:         [33mclass[39m=[32m"drug-search"[39m
+apps/doctor-web test:         [33mid[39m=[32m"visit-drug-search"[39m
+apps/doctor-web test:       [36m>[39m
+apps/doctor-web test:         [36m<label[39m
+apps/doctor-web test:           [33mclass[39m=[32m"drug-search__field"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [0m检索本诊所药品目录[0m
+apps/doctor-web test:           [36m<input[39m
+apps/doctor-web test:             [33maria-autocomplete[39m=[32m"list"[39m
+apps/doctor-web test:             [33maria-controls[39m=[32m"_r_1_"[39m
+apps/doctor-web test:             [33maria-expanded[39m=[32m"false"[39m
+apps/doctor-web test:             [33mautocomplete[39m=[32m"off"[39m
+apps/doctor-web test:             [33mplaceholder[39m=[32m"中文名、拼音或商品名，例如：阿莫西林"[39m
+apps/doctor-web test:             [33mrole[39m=[32m"combobox"[39m
+apps/doctor-web test:             [33mtype[39m=[32m"search"[39m
+apps/doctor-web test:             [33mvalue[39m=[32m"amxl"[39m
+apps/doctor-web test:           [36m/>[39m
+apps/doctor-web test:         [36m</label>[39m
+apps/doctor-web test:       [36m</div>[39m
+apps/doctor-web test:       [36m<p>[39m
+apps/doctor-web test:         [0m请从本诊所目录选择药品。不能手填英文内部编码。[0m
+apps/doctor-web test:       [36m</p>[39m
+apps/doctor-web test:       [36m<div[39m
+apps/doctor-web test:         [33mclass[39m=[32m"prescription-usage-card"[39m
+apps/doctor-web test:       [36m>[39m
+apps/doctor-web test:         [36m<label>[39m
+apps/doctor-web test:           [0m单次剂量[0m
+apps/doctor-web test:           [36m<input[39m
+apps/doctor-web test:             [33minputmode[39m=[32m"decimal"[39m
+apps/doctor-web test:             [33mvalue[39m=[32m""[39m
+apps/doctor-web test:           [36m/>[39m
+apps/doctor-web test:         [36m</label>[39m
+apps/doctor-web test:         [36m<label>[39m
+apps/doctor-web test:           [0m剂量单位[0m
+apps/doctor-web test:           [36m<select>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m""[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m请选择[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"mg"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m毫克[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"mcg"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m微克[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"g"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m克[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"mL"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m毫升[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"IU"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m国际单位[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"unit"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m单位[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:           [36m</select>[39m
+apps/doctor-web test:         [36m</label>[39m
+apps/doctor-web test:         [36m<label>[39m
+apps/doctor-web test:           [0m给药途径[0m
+apps/doctor-web test:           [36m<select>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m""[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m请选择[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"oral"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m口服[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"iv"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m静脉注射[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"im"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m肌肉注射[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"sc"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m皮下注射[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"topical"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m外用[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"inhale"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m吸入[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"rectal"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m直肠给药[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:           [36m</select>[39m
+apps/doctor-web test:         [36m</label>[39m
+apps/doctor-web test:         [36m<label>[39m
+apps/doctor-web test:           [0m频次[0m
+apps/doctor-web test:           [36m<select>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m""[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m请选择[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"once"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m一次[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"bid"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m每日两次[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"tid"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m每日三次[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"qid"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m每日四次[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"qhs"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m每晚一次[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"prn"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m必要时[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"q8h"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m每8小时一次[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:           [36m</select>[39m
+apps/doctor-web test:         [36m</label>[39m
+apps/doctor-web test:         [36m<label>[39m
+apps/doctor-web test:           [0m疗程（日）[0m
+apps/doctor-web test:           [36m<input[39m
+apps/doctor-web test:             [33minputmode[39m=[32m"decimal"[39m
+apps/doctor-web test:             [33mvalue[39m=[32m""[39m
+apps/doctor-web test:           [36m/>[39m
+apps/doctor-web test:         [36m</label>[39m
+apps/doctor-web test:         [36m<label>[39m
+apps/doctor-web test:           [0m总量[0m
+apps/doctor-web test:           [36m<input[39m
+apps/doctor-web test:             [33minputmode[39m=[32m"decimal"[39m
+apps/doctor-web test:             [33mvalue[39m=[32m""[39m
+apps/doctor-web test:           [36m/>[39m
+apps/doctor-web test:         [36m</label>[39m
+apps/doctor-web test:         [36m<label>[39m
+apps/doctor-web test:           [0m发药单位[0m
+apps/doctor-web test:           [36m<select>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m""[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m请选择[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"tablet"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m片[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"capsule"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m胶囊[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"drop"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m滴[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"puff"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m喷[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"mL"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m毫升[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"patch"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m贴[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"unit"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m单位[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:           [36m</select>[39m
+apps/doctor-web test:         [36m</label>[39m
+apps/doctor-web test:       [36m</div>[39m
+apps/doctor-web test:       [36m<section[39m
+apps/doctor-web test:         [33maria-labelledby[39m=[32m"prescription-safety-title"[39m
+apps/doctor-web test:         [33mclass[39m=[32m"prescription-safety"[39m
+apps/doctor-web test:         [33mrole[39m=[32m"status"[39m
+apps/doctor-web test:       [36m>[39m
+apps/doctor-web test:         [36m<div[39m
+apps/doctor-web test:           [33mclass[39m=[32m"prescription-safety__summary"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [36m<span[39m
+apps/doctor-web test:             [33mclass[39m=[32m"clinic-status clinic-status--warning"[39m
+apps/doctor-web test:           [36m>[39m
+apps/doctor-web test:             [0m安全检查[0m
+apps/doctor-web test:           [36m</span>[39m
+apps/doctor-web test:           [36m<p[39m
+apps/doctor-web test:             [33mid[39m=[32m"prescription-safety-title"[39m
+apps/doctor-web test:           [36m>[39m
+apps/doctor-web test:             [0m尚未检查当前处方[0m
+apps/doctor-web test:           [36m</p>[39m
+apps/doctor-web test:         [36m</div>[39m
+apps/doctor-web test:         [36m<details[39m
+apps/doctor-web test:           [33mclass[39m=[32m"prescription-safety__details"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [36m<summary>[39m
+apps/doctor-web test:             [0m安全检查事实快照[0m
+apps/doctor-web test:           [36m</summary>[39m
+apps/doctor-web test:           [36m<p>[39m
+apps/doctor-web test:             [0m年龄、过敏、妊娠/哺乳、肝肾功能、诊断、当前用药和红旗均来自服务端临床事实，不能在处方页临时勾选。空过敏史不是无已知过敏。[0m
+apps/doctor-web test:           [36m</p>[39m
+apps/doctor-web test:           [36m<p>[39m
+apps/doctor-web test:             [0m运行安全检查后显示当时使用的事实快照。[0m
+apps/doctor-web test:           [36m</p>[39m
+apps/doctor-web test:         [36m</details>[39m
+apps/doctor-web test:       [36m</section>[39m
+apps/doctor-web test:       [36m<div[39m
+apps/doctor-web test:         [33mclass[39m=[32m"rx-pad__signature-strip"[39m
+apps/doctor-web test:       [36m>[39m
+apps/doctor-web test:         [36m<div[39m
+apps/doctor-web test:           [33mclass[39m=[32m"rx-pad__sig-item"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [36m<span>[39m
+apps/doctor-web test:             [0m处方医师：[0m
+apps/doctor-web test:           [36m</span>[39m
+apps/doctor-web test:           [36m<strong>[39m
+apps/doctor-web test:             [0m待医师本人显式签署[0m
+apps/doctor-web test:           [36m</strong>[39m
+apps/doctor-web test:         [36m</div>[39m
+apps/doctor-web test:         [36m<div[39m
+apps/doctor-web test:           [33mclass[39m=[32m"rx-pad__sig-item"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [36m<span>[39m
+apps/doctor-web test:             [0m调配药师：[0m
+apps/doctor-web test:           [36m</span>[39m
+apps/doctor-web test:           [36m<strong>[39m
+apps/doctor-web test:             [0m未签方[0m
+apps/doctor-web test:           [36m</strong>[39m
+apps/doctor-web test:         [36m</div>[39m
+apps/doctor-web test:         [36m<div[39m
+apps/doctor-web test:           [33mclass[39m=[32m"rx-pad__sig-item"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [36m<span>[39m
+apps/doctor-web test:             [0m处方金额：[0m
+apps/doctor-web test:           [36m</span>[39m
+apps/doctor-web test:           [36m<strong>[39m
+apps/doctor-web test:             [0m草稿待核算[0m
+apps/doctor-web test:           [36m</strong>[39m
+apps/doctor-web test:         [36m</div>[39m
+apps/doctor-web test:       [36m</div>[39m
+apps/doctor-web test:       [36m<div[39m
+apps/doctor-web test:         [33mclass[39m=[32m"prescription-panel__actions"[39m
+apps/doctor-web test:       [36m>[39m
+apps/doctor-web test:         [36m<button[39m
+apps/doctor-web test:           [33mclass[39m=[32m"clinic-button clinic-button--secondary"[39m
+apps/doctor-web test:           [33mdisabled[39m=[32m""[39m
+apps/doctor-web test:           [33mtype[39m=[32m"button"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [0m保存并检查[0m
+apps/doctor-web test:         [36m</button>[39m
+apps/doctor-web test:         [36m<button[39m
+apps/doctor-web test:           [33mclass[39m=[32m"clinic-button clinic-button--quiet"[39m
+apps/doctor-web test:           [33mdisabled[39m=[32m""[39m
+apps/doctor-web test:           [33mtype[39m=[32m"button"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [0m保存处方草稿[0m
+apps/doctor-web test:         [36m</button>[39m
+apps/doctor-web test:         [36m<button[39m
+apps/doctor-web test:           [33mclass[39m=[32m"clinic-button clinic-button--secondary"[39m
+apps/doctor-web test:           [33mdisabled[39m=[32m""[39m
+apps/doctor-web test:           [33mtype[39m=[32m"button"[39m
+apps/doctor-web test:         [36m/>[39m
+apps/doctor-web test:         [36m<button[39m
+apps/doctor-web test:           [33mclass[39m=[32m"clinic-button clinic-button--secondary"[39m
+apps/doctor-web test:           [33mdisabled[39m=[32m""[39m
+apps/doctor-web test:           [33mtype[39m=[32m"button"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [0m审阅并签署[0m
+apps/doctor-web test:         [36m</button>[39m
+apps/doctor-web test:         [36m<button[39m
+apps/doctor-web test:           [33mclass[39m=[32m"clinic-button clinic-button--quiet"[39m
+apps/doctor-web test:           [33mdisabled[39m=[32m""[39m
+apps/doctor-web test:           [33mtype[39m=[32m"button"[39m
+apps/doctor-web test:         [36m/>[39m
+apps/doctor-web test:         [36m<button[39m
+apps/doctor-web test:           [33mclass[39m=[32m"clinic-button clinic-button--secondary"[39m
+apps/doctor-web test:           [33mdisabled[39m=[32m""[39m
+apps/doctor-web test:           [33mtitle[39m=[32m"电脑打印 / 保存 PDF"[39m
+apps/doctor-web test:           [33mtype[39m=[32m"button"[39m
+apps/doctor-web test:         [36m/>[39m
+apps/doctor-web test:         [36m<button[39m
+apps/doctor-web test:           [33maria-label[39m=[32m"大字版打印"[39m
+apps/doctor-web test:           [33mclass[39m=[32m"clinic-button clinic-button--secondary"[39m
+apps/doctor-web test:           [33mdisabled[39m=[32m""[39m
+apps/doctor-web test:           [33mtitle[39m=[32m"电脑打印 / 保存 PDF"[39m
+apps/doctor-web test:           [33mtype[39m=[32m"button"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [0m大字版打印[0m
+apps/doctor-web test:         [36m</button>[39m
+apps/doctor-web test:         [36m<button[39m
+apps/doctor-web test:           [33mclass[39m=[32m"clinic-button clinic-button--quiet"[39m
+apps/doctor-web test:           [33mdisabled[39m=[32m""[39m
+apps/doctor-web test:           [33mtype[39m=[32m"button"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [0m预览正式处方[0m
+apps/doctor-web test:         [36m</button>[39m
+apps/doctor-web test:       [36m</div>[39m
+apps/doctor-web test:     [36m</section>[39m
+apps/doctor-web test:   [36m</div>[39m
+apps/doctor-web test: [36m</body>[39m
+apps/doctor-web test: Ignored nodes: comments, script, style
+apps/doctor-web test: [36m<body>[39m
+apps/doctor-web test:   [36m<div>[39m
+apps/doctor-web test:     [36m<section[39m
+apps/doctor-web test:       [33maria-labelledby[39m=[32m"prescription-title"[39m
+apps/doctor-web test:       [33mclass[39m=[32m"prescription-panel medical-prescription-pad"[39m
+apps/doctor-web test:     [36m>[39m
+apps/doctor-web test:       [36m<div[39m
+apps/doctor-web test:         [33mclass[39m=[32m"rx-pad__institution-header"[39m
+apps/doctor-web test:       [36m>[39m
+apps/doctor-web test:         [36m<div[39m
+apps/doctor-web test:           [33mclass[39m=[32m"rx-pad__crest"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [36m<span[39m
+apps/doctor-web test:             [33mclass[39m=[32m"rx-pad__crest-title"[39m
+apps/doctor-web test:           [36m>[39m
+apps/doctor-web test:             [0m医疗机构门诊处方笺[0m
+apps/doctor-web test:           [36m</span>[39m
+apps/doctor-web test:           [36m<span[39m
+apps/doctor-web test:             [33mclass[39m=[32m"rx-pad__crest-sub"[39m
+apps/doctor-web test:           [36m>[39m
+apps/doctor-web test:             [0mOUTPATIENT PRESCRIPTION SLIP · 普通处方[0m
+apps/doctor-web test:           [36m</span>[39m
+apps/doctor-web test:         [36m</div>[39m
+apps/doctor-web test:         [36m<div[39m
+apps/doctor-web test:           [33mclass[39m=[32m"rx-pad__safety-status"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [36m<span[39m
+apps/doctor-web test:             [33mclass[39m=[32m"rx-pad__safety-pill rx-pad__safety-pill--neutral"[39m
+apps/doctor-web test:           [36m>[39m
+apps/doctor-web test:             [0m○ 安全核验未完成[0m
+apps/doctor-web test:           [36m</span>[39m
+apps/doctor-web test:         [36m</div>[39m
+apps/doctor-web test:         [36m<div[39m
+apps/doctor-web test:           [33mclass[39m=[32m"rx-pad__meta-grid"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [36m<div>[39m
+apps/doctor-web test:             [36m<span>[39m
+apps/doctor-web test:               [0m草稿标识：[0m
+apps/doctor-web test:             [36m</span>[39m
+apps/doctor-web test:             [36m<strong>[39m
+apps/doctor-web test:               [0m尚未保存[0m
+apps/doctor-web test:             [36m</strong>[39m
+apps/doctor-web test:           [36m</div>[39m
+apps/doctor-web test:           [36m<div>[39m
+apps/doctor-web test:             [36m<span>[39m
+apps/doctor-web test:               [0m费别：[0m
+apps/doctor-web test:             [36m</span>[39m
+apps/doctor-web test:             [36m<strong>[39m
+apps/doctor-web test:               [0m未登记[0m
+apps/doctor-web test:             [36m</strong>[39m
+apps/doctor-web test:           [36m</div>[39m
+apps/doctor-web test:           [36m<div>[39m
+apps/doctor-web test:             [36m<span>[39m
+apps/doctor-web test:               [0m就诊标识：[0m
+apps/doctor-web test:             [36m</span>[39m
+apps/doctor-web test:             [36m<strong>[39m
+apps/doctor-web test:               [0mencounter-pad-2[0m
+apps/doctor-web test:             [36m</strong>[39m
+apps/doctor-web test:           [36m</div>[39m
+apps/doctor-web test:           [36m<div>[39m
+apps/doctor-web test:             [36m<span>[39m
+apps/doctor-web test:               [0m最近保存：[0m
+apps/doctor-web test:             [36m</span>[39m
+apps/doctor-web test:             [36m<strong>[39m
+apps/doctor-web test:               [0m尚未保存[0m
+apps/doctor-web test:             [36m</strong>[39m
+apps/doctor-web test:           [36m</div>[39m
+apps/doctor-web test:         [36m</div>[39m
+apps/doctor-web test:       [36m</div>[39m
+apps/doctor-web test:       [36m<div[39m
+apps/doctor-web test:         [33mclass[39m=[32m"rx-pad__patient-strip"[39m
+apps/doctor-web test:       [36m>[39m
+apps/doctor-web test:         [36m<div[39m
+apps/doctor-web test:           [33mclass[39m=[32m"rx-pad__patient-field"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [36m<span>[39m
+apps/doctor-web test:             [0m患者姓名：[0m
+apps/doctor-web test:           [36m</span>[39m
+apps/doctor-web test:           [36m<strong>[39m
+apps/doctor-web test:             [0m未登记[0m
+apps/doctor-web test:           [36m</strong>[39m
+apps/doctor-web test:         [36m</div>[39m
+apps/doctor-web test:         [36m<div[39m
+apps/doctor-web test:           [33mclass[39m=[32m"rx-pad__patient-field"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [36m<span>[39m
+apps/doctor-web test:             [0m就诊科室：[0m
+apps/doctor-web test:           [36m</span>[39m
+apps/doctor-web test:           [36m<strong>[39m
+apps/doctor-web test:             [0m未登记[0m
+apps/doctor-web test:           [36m</strong>[39m
+apps/doctor-web test:         [36m</div>[39m
+apps/doctor-web test:         [36m<div[39m
+apps/doctor-web test:           [33mclass[39m=[32m"rx-pad__patient-field rx-pad__patient-dx"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [36m<span>[39m
+apps/doctor-web test:             [0m临床诊断：[0m
+apps/doctor-web test:           [36m</span>[39m
+apps/doctor-web test:           [36m<strong>[39m
+apps/doctor-web test:             [0m未确认诊断[0m
+apps/doctor-web test:           [36m</strong>[39m
+apps/doctor-web test:         [36m</div>[39m
+apps/doctor-web test:       [36m</div>[39m
+apps/doctor-web test:       [36m<div[39m
+apps/doctor-web test:         [33mclass[39m=[32m"rx-pad__rp-section-header"[39m
+apps/doctor-web test:       [36m>[39m
+apps/doctor-web test:         [36m<span[39m
+apps/doctor-web test:           [33mclass[39m=[32m"rx-pad__rp-mark"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [0mRp:[0m
+apps/doctor-web test:         [36m</span>[39m
+apps/doctor-web test:         [36m<span[39m
+apps/doctor-web test:           [33mclass[39m=[32m"rx-pad__rp-guide"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [0m（请遵医嘱规范调配使用）[0m
+apps/doctor-web test:         [36m</span>[39m
+apps/doctor-web test:       [36m</div>[39m
+apps/doctor-web test:       [36m<header>[39m
+apps/doctor-web test:         [36m<h2[39m
+apps/doctor-web test:           [33mid[39m=[32m"prescription-title"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [0m处方[0m
+apps/doctor-web test:         [36m</h2>[39m
+apps/doctor-web test:         [36m<span[39m
+apps/doctor-web test:           [33mclass[39m=[32m"clinic-status clinic-status--neutral"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [0m处方草稿（非正式处方）[0m
+apps/doctor-web test:         [36m</span>[39m
+apps/doctor-web test:       [36m</header>[39m
+apps/doctor-web test:       [36m<p>[39m
+apps/doctor-web test:         [0m保存不会签方。只有「[0m
+apps/doctor-web test:         [0m签署正式处方[0m
+apps/doctor-web test:         [0m」会生成正式处方。护士或 AI 不能签署。[0m
+apps/doctor-web test:       [36m</p>[39m
+apps/doctor-web test:       [36m<section[39m
+apps/doctor-web test:         [33maria-label[39m=[32m"常用药与历史复用"[39m
+apps/doctor-web test:         [33mclass[39m=[32m"prescription-reuse"[39m
+apps/doctor-web test:         [33mid[39m=[32m"visit-prescription-reuse"[39m
+apps/doctor-web test:       [36m>[39m
+apps/doctor-web test:         [36m<p>[39m
+apps/doctor-web test:           [0m常用药只填药品身份。历史复制生成待审核草稿。受控诊所模板尚未启用，不会自动配治疗套餐。[0m
+apps/doctor-web test:         [36m</p>[39m
+apps/doctor-web test:         [36m<p>[39m
+apps/doctor-web test:           [0m当前患者没有可复用的已签署药品。请从目录检索。[0m
+apps/doctor-web test:         [36m</p>[39m
+apps/doctor-web test:         [36m<p[39m
+apps/doctor-web test:           [33mrole[39m=[32m"note"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [0m受控诊所处方模板尚未发布。不能把历史处方当作跨患者共享治疗方案，也不能因病名自动配药。[0m
+apps/doctor-web test:         [36m</p>[39m
+apps/doctor-web test:       [36m</section>[39m
+apps/doctor-web test:       [36m<div[39m
+apps/doctor-web test:         [33mclass[39m=[32m"drug-search"[39m
+apps/doctor-web test:         [33mid[39m=[32m"visit-drug-search"[39m
+apps/doctor-web test:       [36m>[39m
+apps/doctor-web test:         [36m<label[39m
+apps/doctor-web test:           [33mclass[39m=[32m"drug-search__field"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [0m检索本诊所药品目录[0m
+apps/doctor-web test:           [36m<input[39m
+apps/doctor-web test:             [33maria-autocomplete[39m=[32m"list"[39m
+apps/doctor-web test:             [33maria-controls[39m=[32m"_r_1_"[39m
+apps/doctor-web test:             [33maria-expanded[39m=[32m"false"[39m
+apps/doctor-web test:             [33mautocomplete[39m=[32m"off"[39m
+apps/doctor-web test:             [33mplaceholder[39m=[32m"中文名、拼音或商品名，例如：阿莫西林"[39m
+apps/doctor-web test:             [33mrole[39m=[32m"combobox"[39m
+apps/doctor-web test:             [33mtype[39m=[32m"search"[39m
+apps/doctor-web test:             [33mvalue[39m=[32m"amxl"[39m
+apps/doctor-web test:           [36m/>[39m
+apps/doctor-web test:         [36m</label>[39m
+apps/doctor-web test:       [36m</div>[39m
+apps/doctor-web test:       [36m<p>[39m
+apps/doctor-web test:         [0m请从本诊所目录选择药品。不能手填英文内部编码。[0m
+apps/doctor-web test:       [36m</p>[39m
+apps/doctor-web test:       [36m<div[39m
+apps/doctor-web test:         [33mclass[39m=[32m"prescription-usage-card"[39m
+apps/doctor-web test:       [36m>[39m
+apps/doctor-web test:         [36m<label>[39m
+apps/doctor-web test:           [0m单次剂量[0m
+apps/doctor-web test:           [36m<input[39m
+apps/doctor-web test:             [33minputmode[39m=[32m"decimal"[39m
+apps/doctor-web test:             [33mvalue[39m=[32m""[39m
+apps/doctor-web test:           [36m/>[39m
+apps/doctor-web test:         [36m</label>[39m
+apps/doctor-web test:         [36m<label>[39m
+apps/doctor-web test:           [0m剂量单位[0m
+apps/doctor-web test:           [36m<select>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m""[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m请选择[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"mg"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m毫克[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"mcg"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m微克[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"g"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m克[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"mL"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m毫升[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"IU"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m国际单位[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"unit"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m单位[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:           [36m</select>[39m
+apps/doctor-web test:         [36m</label>[39m
+apps/doctor-web test:         [36m<label>[39m
+apps/doctor-web test:           [0m给药途径[0m
+apps/doctor-web test:           [36m<select>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m""[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m请选择[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"oral"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m口服[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"iv"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m静脉注射[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"im"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m肌肉注射[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"sc"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m皮下注射[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"topical"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m外用[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"inhale"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m吸入[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"rectal"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m直肠给药[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:           [36m</select>[39m
+apps/doctor-web test:         [36m</label>[39m
+apps/doctor-web test:         [36m<label>[39m
+apps/doctor-web test:           [0m频次[0m
+apps/doctor-web test:           [36m<select>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m""[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m请选择[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"once"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m一次[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"bid"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m每日两次[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"tid"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m每日三次[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"qid"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m每日四次[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"qhs"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m每晚一次[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"prn"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m必要时[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"q8h"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m每8小时一次[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:           [36m</select>[39m
+apps/doctor-web test:         [36m</label>[39m
+apps/doctor-web test:         [36m<label>[39m
+apps/doctor-web test:           [0m疗程（日）[0m
+apps/doctor-web test:           [36m<input[39m
+apps/doctor-web test:             [33minputmode[39m=[32m"decimal"[39m
+apps/doctor-web test:             [33mvalue[39m=[32m""[39m
+apps/doctor-web test:           [36m/>[39m
+apps/doctor-web test:         [36m</label>[39m
+apps/doctor-web test:         [36m<label>[39m
+apps/doctor-web test:           [0m总量[0m
+apps/doctor-web test:           [36m<input[39m
+apps/doctor-web test:             [33minputmode[39m=[32m"decimal"[39m
+apps/doctor-web test:             [33mvalue[39m=[32m""[39m
+apps/doctor-web test:           [36m/>[39m
+apps/doctor-web test:         [36m</label>[39m
+apps/doctor-web test:         [36m<label>[39m
+apps/doctor-web test:           [0m发药单位[0m
+apps/doctor-web test:           [36m<select>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m""[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m请选择[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"tablet"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m片[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"capsule"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m胶囊[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"drop"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m滴[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"puff"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m喷[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"mL"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m毫升[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"patch"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m贴[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:             [36m<option[39m
+apps/doctor-web test:               [33mvalue[39m=[32m"unit"[39m
+apps/doctor-web test:             [36m>[39m
+apps/doctor-web test:               [0m单位[0m
+apps/doctor-web test:             [36m</option>[39m
+apps/doctor-web test:           [36m</select>[39m
+apps/doctor-web test:         [36m</label>[39m
+apps/doctor-web test:       [36m</div>[39m
+apps/doctor-web test:       [36m<section[39m
+apps/doctor-web test:         [33maria-labelledby[39m=[32m"prescription-safety-title"[39m
+apps/doctor-web test:         [33mclass[39m=[32m"prescription-safety"[39m
+apps/doctor-web test:         [33mrole[39m=[32m"status"[39m
+apps/doctor-web test:       [36m>[39m
+apps/doctor-web test:         [36m<div[39m
+apps/doctor-web test:           [33mclass[39m=[32m"prescription-safety__summary"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [36m<span[39m
+apps/doctor-web test:             [33mclass[39m=[32m"clinic-status clinic-status--warning"[39m
+apps/doctor-web test:           [36m>[39m
+apps/doctor-web test:             [0m安全检查[0m
+apps/doctor-web test:           [36m</span>[39m
+apps/doctor-web test:           [36m<p[39m
+apps/doctor-web test:             [33mid[39m=[32m"prescription-safety-title"[39m
+apps/doctor-web test:           [36m>[39m
+apps/doctor-web test:             [0m尚未检查当前处方[0m
+apps/doctor-web test:           [36m</p>[39m
+apps/doctor-web test:         [36m</div>[39m
+apps/doctor-web test:         [36m<details[39m
+apps/doctor-web test:           [33mclass[39m=[32m"prescription-safety__details"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [36m<summary>[39m
+apps/doctor-web test:             [0m安全检查事实快照[0m
+apps/doctor-web test:           [36m</summary>[39m
+apps/doctor-web test:           [36m<p>[39m
+apps/doctor-web test:             [0m年龄、过敏、妊娠/哺乳、肝肾功能、诊断、当前用药和红旗均来自服务端临床事实，不能在处方页临时勾选。空过敏史不是无已知过敏。[0m
+apps/doctor-web test:           [36m</p>[39m
+apps/doctor-web test:           [36m<p>[39m
+apps/doctor-web test:             [0m运行安全检查后显示当时使用的事实快照。[0m
+apps/doctor-web test:           [36m</p>[39m
+apps/doctor-web test:         [36m</details>[39m
+apps/doctor-web test:       [36m</section>[39m
+apps/doctor-web test:       [36m<div[39m
+apps/doctor-web test:         [33mclass[39m=[32m"rx-pad__signature-strip"[39m
+apps/doctor-web test:       [36m>[39m
+apps/doctor-web test:         [36m<div[39m
+apps/doctor-web test:           [33mclass[39m=[32m"rx-pad__sig-item"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [36m<span>[39m
+apps/doctor-web test:             [0m处方医师：[0m
+apps/doctor-web test:           [36m</span>[39m
+apps/doctor-web test:           [36m<strong>[39m
+apps/doctor-web test:             [0m待医师本人显式签署[0m
+apps/doctor-web test:           [36m</strong>[39m
+apps/doctor-web test:         [36m</div>[39m
+apps/doctor-web test:         [36m<div[39m
+apps/doctor-web test:           [33mclass[39m=[32m"rx-pad__sig-item"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [36m<span>[39m
+apps/doctor-web test:             [0m调配药师：[0m
+apps/doctor-web test:           [36m</span>[39m
+apps/doctor-web test:           [36m<strong>[39m
+apps/doctor-web test:             [0m未签方[0m
+apps/doctor-web test:           [36m</strong>[39m
+apps/doctor-web test:         [36m</div>[39m
+apps/doctor-web test:         [36m<div[39m
+apps/doctor-web test:           [33mclass[39m=[32m"rx-pad__sig-item"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [36m<span>[39m
+apps/doctor-web test:             [0m处方金额：[0m
+apps/doctor-web test:           [36m</span>[39m
+apps/doctor-web test:           [36m<strong>[39m
+apps/doctor-web test:             [0m草稿待核算[0m
+apps/doctor-web test:           [36m</strong>[39m
+apps/doctor-web test:         [36m</div>[39m
+apps/doctor-web test:       [36m</div>[39m
+apps/doctor-web test:       [36m<div[39m
+apps/doctor-web test:         [33mclass[39m=[32m"prescription-panel__actions"[39m
+apps/doctor-web test:       [36m>[39m
+apps/doctor-web test:         [36m<button[39m
+apps/doctor-web test:           [33mclass[39m=[32m"clinic-button clinic-button--secondary"[39m
+apps/doctor-web test:           [33mdisabled[39m=[32m""[39m
+apps/doctor-web test:           [33mtype[39m=[32m"button"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [0m保存并检查[0m
+apps/doctor-web test:         [36m</button>[39m
+apps/doctor-web test:         [36m<button[39m
+apps/doctor-web test:           [33mclass[39m=[32m"clinic-button clinic-button--quiet"[39m
+apps/doctor-web test:           [33mdisabled[39m=[32m""[39m
+apps/doctor-web test:           [33mtype[39m=[32m"button"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [0m保存处方草稿[0m
+apps/doctor-web test:         [36m</button>[39m
+apps/doctor-web test:         [36m<button[39m
+apps/doctor-web test:           [33mclass[39m=[32m"clinic-button clinic-button--secondary"[39m
+apps/doctor-web test:           [33mdisabled[39m=[32m""[39m
+apps/doctor-web test:           [33mtype[39m=[32m"button"[39m
+apps/doctor-web test:         [36m/>[39m
+apps/doctor-web test:         [36m<button[39m
+apps/doctor-web test:           [33mclass[39m=[32m"clinic-button clinic-button--secondary"[39m
+apps/doctor-web test:           [33mdisabled[39m=[32m""[39m
+apps/doctor-web test:           [33mtype[39m=[32m"button"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [0m审阅并签署[0m
+apps/doctor-web test:         [36m</button>[39m
+apps/doctor-web test:         [36m<button[39m
+apps/doctor-web test:           [33mclass[39m=[32m"clinic-button clinic-button--quiet"[39m
+apps/doctor-web test:           [33mdisabled[39m=[32m""[39m
+apps/doctor-web test:           [33mtype[39m=[32m"button"[39m
+apps/doctor-web test:         [36m/>[39m
+apps/doctor-web test:         [36m<button[39m
+apps/doctor-web test:           [33mclass[39m=[32m"clinic-button clinic-button--secondary"[39m
+apps/doctor-web test:           [33mdisabled[39m=[32m""[39m
+apps/doctor-web test:           [33mtitle[39m=[32m"电脑打印 / 保存 PDF"[39m
+apps/doctor-web test:           [33mtype[39m=[32m"button"[39m
+apps/doctor-web test:         [36m/>[39m
+apps/doctor-web test:         [36m<button[39m
+apps/doctor-web test:           [33maria-label[39m=[32m"大字版打印"[39m
+apps/doctor-web test:           [33mclass[39m=[32m"clinic-button clinic-button--secondary"[39m
+apps/doctor-web test:           [33mdisabled[39m=[32m""[39m
+apps/doctor-web test:           [33mtitle[39m=[32m"电脑打印 / 保存 PDF"[39m
+apps/doctor-web test:           [33mtype[39m=[32m"button"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [0m大字版打印[0m
+apps/doctor-web test:         [36m</button>[39m
+apps/doctor-web test:         [36m<button[39m
+apps/doctor-web test:           [33mclass[39m=[32m"clinic-button clinic-button--quiet"[39m
+apps/doctor-web test:           [33mdisabled[39m=[32m""[39m
+apps/doctor-web test:           [33mtype[39m=[32m"button"[39m
+apps/doctor-web test:         [36m>[39m
+apps/doctor-web test:           [0m预览正式处方[0m
+apps/doctor-web test:         [36m</button>[39m
+apps/doctor-web test:       [36m</div>[39m
+apps/doctor-web test:     [36m</section>[39m
+apps/doctor-web test:   [36m</div>[39m
+apps/doctor-web test: [36m</body>[39m
+apps/doctor-web test:  Test Files  2 failed | 59 passed (61)
+apps/doctor-web test:       Tests  2 failed | 365 passed (367)
+apps/doctor-web test:    Start at  21:53:03
+apps/doctor-web test:    Duration  79.29s (transform 60.31s, setup 214.32s, import 98.44s, tests 257.39s, environment 547.62s)
+apps/doctor-web test:  ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+apps/doctor-web test:  ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+apps/doctor-web test:  ❯ src/workspace/MedicalPrescriptionPad.test.tsx:114:33
+apps/doctor-web test:     112|     fireEvent.change(searchInput, { target: { value: "amxl" } });
+apps/doctor-web test:     113|
+apps/doctor-web test:     114|     const option = await screen.findByRole("option", { name: /阿莫仙/ });
+apps/doctor-web test:        |                                 ^
+apps/doctor-web test:     115|     expect(
+apps/doctor-web test:     116|       fetchMock.mock.calls.some(([input]) =>
+apps/doctor-web test: ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+apps/doctor-web test: Failed
+C:\Temp\clinic-aci0351-build-0eec7275\apps\doctor-web:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @ai-clinic/doctor-web@0.2.0 test: `vitest run`
+Exit status 1
+[ELIFECYCLE] Test failed. See above for more details.
+[ELIFECYCLE] Command failed with exit code 1.

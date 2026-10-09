@@ -15,7 +15,7 @@
         "integrity_sha256": "f8b695c23e135cbff8bfd8271863a19d343e856038e1826e625c68e1334e5dd7",
         "kind": "decision",
         "classification": "NO_PATIENT_DATA",
-        "note": "Exact registry acceptance and mapped controlled activation; successor review separate; Pro optional."
+        "note": "Exact activation acceptance and mapped clean accepted-source build/restore; only governed new dev worker bound, no assertion/timeout changes or formal release; Pro optional."
       },
       "issuer": "project_owner@ai-clinic-os",
       "policy_version": "1.0.0",
@@ -33,7 +33,7 @@
       "integrity_sha256": "f8b695c23e135cbff8bfd8271863a19d343e856038e1826e625c68e1334e5dd7",
       "kind": "decision",
       "classification": "NO_PATIENT_DATA",
-      "note": "Exact registry acceptance and mapped controlled activation; successor review separate; Pro optional."
+      "note": "Exact activation acceptance and mapped clean accepted-source build/restore; only governed new dev worker bound, no assertion/timeout changes or formal release; Pro optional."
     }
   ],
   "approval_plan": {
@@ -106,7 +106,7 @@
       "integrity_sha256": "f8b695c23e135cbff8bfd8271863a19d343e856038e1826e625c68e1334e5dd7",
       "kind": "decision",
       "classification": "NO_PATIENT_DATA",
-      "note": "Exact registry acceptance and mapped controlled activation; successor review separate; Pro optional."
+      "note": "Exact activation acceptance and mapped clean accepted-source build/restore; only governed new dev worker bound, no assertion/timeout changes or formal release; Pro optional."
     }
   ],
   "expected_outputs": [
@@ -122,5 +122,5 @@
     "全部39必交876业务/163控制190原件及原selector/共享HEAD-index源-tag保全，schema治理格式ledger/中文交接和新exact候选交不同AI"
   ],
   "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
-  "integrity_sha256": "71e7507f850628a60bfa1a6b02d051dc584ac6e213df7372028d8e5b6d9b0547"
+  "integrity_sha256": "8bf371bc843b5b34c67bd9d13ceba0ff8d5f7d20cb4961aec6b2aa885264c875"
 }

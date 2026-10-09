@@ -1,0 +1,30 @@
+{
+  "result": "PASS",
+  "work_item_id": "ACI-0351",
+  "review_base": "0eec72752d06df103b157b75fe4eabb4ea4f893f",
+  "business_control_input_count": 1040,
+  "runtime_control_schema_dependency_changes": 0,
+  "business_input_paths_changed": 1,
+  "old_committed_accepted_evidence_AP_VR_bytes_preserved": true,
+  "old_tags_preserved": 39,
+  "new_tag_source": "0eec72752d06df103b157b75fe4eabb4ea4f893f",
+  "old_registry_bytes_preserved": true,
+  "old_selector_original_byte_snapshot": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0351-prior-active-selector.json",
+    "integrity_sha256": "9249a646ddbd7677d6907a79affda2188092df513450b83ccb0b0a7193059319"
+  },
+  "selector_changed": false,
+  "test_configuration_successor_paths_changed": 1,
+  "changed_configuration": "apps/doctor-web/vitest.config.ts maxWorkers2",
+  "runtime_business_changes": 0,
+  "new_activation_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0349-owner-final-acceptance.json",
+    "integrity_sha256": "9d32dc6ae18966d182b633ba14165060045a60e53dccc1678666d05a0f0a72b7"
+  },
+  "shared_selector_changed": false,
+  "plan_tasks": 30,
+  "release_batches": 8,
+  "owner_github_pro": "OPTIONAL_NOT_A_GATE",
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "d120c0e9a6b2543ffb62e562356e7c7c64ac2323892e373212a70c143fd226f2"
+}

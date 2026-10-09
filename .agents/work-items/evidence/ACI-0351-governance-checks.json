@@ -1,0 +1,47 @@
+{
+  "result": "PASS",
+  "strict_schema_documents": 5,
+  "checks": [
+    {
+      "command": "check-governance",
+      "exit_code": 0,
+      "output": "AGENT_GOVERNANCE_CONSTRUCTION=PASS\nagents=13\nschemas=5\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DEFERRED"
+    },
+    {
+      "command": "check-work-items",
+      "exit_code": 0,
+      "output": "CONSTRUCTION_WORK_ITEMS=PASS\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DISABLED"
+    },
+    {
+      "command": "check-handoffs",
+      "exit_code": 0,
+      "output": "HANDOFF_CONTINUITY=PASS\ntasks=220"
+    },
+    {
+      "command": "check-sensitive-logs",
+      "exit_code": 0,
+      "output": "SENSITIVE_LOG_SCAN=PASS"
+    },
+    {
+      "command": "check-source-lint",
+      "exit_code": 0,
+      "output": "SOURCE_LINT=PASS {\"active_files\":1446,\"frozen_files\":38,\"historical_diagnostics\":129} original_eslint_exit=1 evidence=FROZEN_BYTES_AND_DIAGNOSTICS no_ignore_or_rule_changes=true"
+    },
+    {
+      "command": "check-request-fulfillment",
+      "exit_code": 0,
+      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=NOT_CHECKED_LOCAL_ONLY"
+    },
+    {
+      "command": "format:check",
+      "exit_code": 0,
+      "output": "Checking formatting...\nAll matched files use Prettier code style!\n"
+    }
+  ],
+  "original_source_owner_accepted": true,
+  "successor_source_owner_accepted": false,
+  "registry_selector_unchanged": true,
+  "metadata_original_failure": "REQ-W02 incomplete implementation evidence because artifacts array omitted; named refs already present, explicit artifact refs added and self/raw downstream refs recalculated, no validator change",
+  "github_pro": "OPTIONAL_NOT_A_GATE",
+  "integrity_sha256": "15bf67fa334c28e80fe29480b1e35f1888f401a4731bb462c55f23a606aaf25e"
+}

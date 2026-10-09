@@ -1,0 +1,171 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0351",
+  "correlation_id": "0351a001-2026-4316-a316-000000000002",
+  "causation_id": "0351a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0351-owner-execution-request.md",
+        "integrity_sha256": "f8b695c23e135cbff8bfd8271863a19d343e856038e1826e625c68e1334e5dd7",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Exact activation acceptance and mapped clean accepted-source build/restore; only governed new dev worker bound, no assertion/timeout changes or formal release; Pro optional."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "94a19d89585e43c92c00d94f7cae5b9e257acfa8ef3f70bd6b7c754268832f42"
+    }
+  },
+  "message_id": "0351a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0351-implementation-tests.json",
+      "integrity_sha256": "4928363f59476caca25b2797919ab8f6c8eeb9d3f78dfaccb505c9604183dded",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted-source local build and offline byte/custody verification; initial failure preserved; no runtime/production approval."
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0351-tests/build-result.json",
+      "integrity_sha256": "8d8e63e796d64b69f850eb3d11e5f0e7f98457ddcfe526174abe3df7b95136a3",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted-source local build and offline byte/custody verification; initial failure preserved; no runtime/production approval."
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0351-tests/material-index.json",
+      "integrity_sha256": "5755b6d3b473c52e67412add870245faa18d7c682659e5132270e3fbe3c8cb8f",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted-source local build and offline byte/custody verification; initial failure preserved; no runtime/production approval."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0351-EXACT-SOURCE-BUILD-AND-RESTORE.md",
+      "integrity_sha256": "29a069b9488bb049fd5772801d8e0e0987e0b939f971ea1e7bca869b5f79a053",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted-source local build and offline byte/custody verification; initial failure preserved; no runtime/production approval."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0351-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0351-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "AP035001精确0eec签收；原接受源两次默认verify FAIL保留、单独build PASS；新后继唯一dev并发2改动，fresh exact原完整verify PASS含build/实际产物及迁移绑定，源码及真实外置AP/编译zip离线恢复与拒绝通过。首轮UI10失败、负载时序风险和94skip保留；39必交876业务与共享原源保全，Pro可选非门禁，新0351待独立复核。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0351-implementation-tests.json",
+      "integrity_sha256": "4928363f59476caca25b2797919ab8f6c8eeb9d3f78dfaccb505c9604183dded",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted-source local build and offline byte/custody verification; initial failure preserved; no runtime/production approval."
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0351-tests/build-result.json",
+      "integrity_sha256": "8d8e63e796d64b69f850eb3d11e5f0e7f98457ddcfe526174abe3df7b95136a3",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted-source local build and offline byte/custody verification; initial failure preserved; no runtime/production approval."
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0351-tests/material-index.json",
+      "integrity_sha256": "5755b6d3b473c52e67412add870245faa18d7c682659e5132270e3fbe3c8cb8f",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted-source local build and offline byte/custody verification; initial failure preserved; no runtime/production approval."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0351-EXACT-SOURCE-BUILD-AND-RESTORE.md",
+      "integrity_sha256": "29a069b9488bb049fd5772801d8e0e0987e0b939f971ea1e7bca869b5f79a053",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted-source local build and offline byte/custody verification; initial failure preserved; no runtime/production approval."
+    }
+  ],
+  "contracts_produced": [
+    "ExactAcceptedSourceLocalBuildIndex@ACI0351",
+    "OfflineSourceAndCompiledArtifactMaterials@ACI0351"
+  ],
+  "risk_and_fallback": "Local source/build only, not deployable manifest, runtime or production DB recovery. Initial UI timeout failures and default concurrency sensitivity retained. Own exact independent review/AP and applicable release artifacts/authorization still required. GitHub Pro optional.",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "AP035001精确37/raw/self/Parent/tree/独立VR/freeze/tag及旧原件保全；独立122与原实施161分列",
+      "已接受0eec默认verify两次失败原件保留，原源单独pnpm build/前后clean/真实产物绑定；新后继唯一测试并发2改动，无断言/超时/config外改动，fresh clean exact后继完整pnpm verify含build通过，实际源tree/hash分开登记",
+      "离线bundle无alternates恢复原已接受源/tree/freeze，真实source AP外置保管/错源旧AP可写原件及缺签名拒绝；本地zip全hash/篡改拒绝，新source不能借AP035001或旧registry自动接受",
+      "全部39必交876业务/163控制190原件及原selector/共享HEAD-index源-tag保全，schema治理格式ledger/中文交接和新exact候选交不同AI"
+    ],
+    "blocked_by": [
+      "Own ACI0351 independent exact review/owner AP",
+      "Independent acceptance of proposed bounded-worker successor; old-source UI timing failures and 94 unconfigured external integration tests",
+      "Actual clinical/license/configuration/images/signatures/production DB restore/runtime and specific release authorization"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0351-implementation-tests.json",
+      "integrity_sha256": "4928363f59476caca25b2797919ab8f6c8eeb9d3f78dfaccb505c9604183dded",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted-source local build and offline byte/custody verification; initial failure preserved; no runtime/production approval."
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0351-EXACT-SOURCE-BUILD-AND-RESTORE.md",
+      "integrity_sha256": "29a069b9488bb049fd5772801d8e0e0987e0b939f971ea1e7bca869b5f79a053",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted-source local build and offline byte/custody verification; initial failure preserved; no runtime/production approval."
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0351-owner-execution-request.md",
+      "integrity_sha256": "f8b695c23e135cbff8bfd8271863a19d343e856038e1826e625c68e1334e5dd7",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Exact activation acceptance and mapped clean accepted-source build/restore; only governed new dev worker bound, no assertion/timeout changes or formal release; Pro optional."
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "d825c2ee33072560b3968a67cf424f444621f52094132dcc434735d6153787cc"
+}

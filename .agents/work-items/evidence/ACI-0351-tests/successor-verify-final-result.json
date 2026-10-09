@@ -1,0 +1,22 @@
+{
+  "work_item_id": "ACI-0351",
+  "command": "corepack.cmd pnpm verify",
+  "exit_code": 0,
+  "source_sha": "2fd4e68ff7208ce7cf058112d7e054d8c2743f30",
+  "tree_sha": "c96259069ad0656ae7ff876ae6ada61c429b8f47",
+  "source_root": "C:\\Temp\\clinic-aci0351-successor-99aeadd5",
+  "seconds": 321.19,
+  "fresh_clone": true,
+  "clean_before": true,
+  "clean_after": true,
+  "all_tracked_bytes_preserved": true,
+  "tracked_files": 6229,
+  "test_assertions_timeouts_changed": false,
+  "configuration_successor": "apps/doctor-web/vitest.config.ts maxWorkers:2 only",
+  "source_owner_accepted": false,
+  "log_sha256": "8eb294b9aa522c2d526163547ef31d51e13334c8fb665ad7f5d5aa822b2ecc5c",
+  "only_retry_delta": "Task-owned handoff index registration missing in initial checkpoint; original failure retained, no application/test changes",
+  "formal_release": false,
+  "no_deploy": true,
+  "integrity_sha256": "fbddb892c91b3500e624fac14d1b50be9d2399f8b529f18121436f87687fbe48"
+}

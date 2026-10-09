@@ -1,0 +1,14 @@
+{
+  "work_item_id": "ACI-0351",
+  "result": "FAIL_SUCCESSOR_BUNDLE_REF_INCLUSION",
+  "accepted_source_bundle_and_AP_restore": "PASS",
+  "compiled_zip_hash_and_mutation_checks": "PASS",
+  "failed_guard": "Required freeze/aci-0314-w00-20261008 tag missing in successor clone; bundle contained branch objects only, not freeze ref advertisements",
+  "initial_index_ref": {
+    "uri": "repo://aci0351-material-index-initial-missing-successor-tag-refs.json",
+    "integrity_sha256": "bd00e1936d1b0deca9861393efb55b6b4d0b704500013d2144795e09da7463e7"
+  },
+  "repair": "Create separate successor-source-with-freeze.bundle including all existing exact freeze refs, preserve old incomplete bundle/index, rerun original source acceptance guards without weakening",
+  "old_source_and_freeze_tags_changed": false,
+  "integrity_sha256": "d853e28a337f47f78ee75bf88be5d265ab56fb2e054560d95930ab798dfc509a"
+}

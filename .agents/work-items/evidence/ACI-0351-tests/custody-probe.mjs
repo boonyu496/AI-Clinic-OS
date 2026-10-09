@@ -1,0 +1,30 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import { pathToFileURL } from 'node:url';
+const root='/var/tmp/clinic-aci0351-offline';
+const sourceRoot=root+'/source', custodyRoot=root+'/custody';
+const gate=await import(pathToFileURL(sourceRoot+'/.agents/scripts/release-gate.mjs'));
+const custody=await import(pathToFileURL(sourceRoot+'/.agents/scripts/source-acceptance-custody.mjs'));
+const head=gate.git(sourceRoot,'rev-parse','HEAD').toString().trim();
+assert.equal(head,'0eec72752d06df103b157b75fe4eabb4ea4f893f');
+const source=gate.cleanSource(sourceRoot,head), indexBytes=fs.readFileSync(custodyRoot+'/custody-index.json'), index=JSON.parse(indexBytes), apRef=index.acceptance_ref;
+assert.equal(gate.git(sourceRoot,'ls-tree','--name-only',head,'--',apRef.uri.slice(7)).toString().trim(),'');
+assert.equal(gate.checkAcceptance(custodyRoot,apRef,head).acceptance_id,'AP-035001');
+const descriptor={schema_version:'1.0.0',root:custodyRoot,index_ref:{uri:'repo://custody-index.json',integrity_sha256:gate.sha256(indexBytes)}};
+const documents={source_acceptance_ref:apRef,source_acceptance_custody:descriptor};
+// An unsigned digest context exercises custody reading, and is not a verified deployment approval.
+const context={source_acceptance_custody_sha256:descriptor.index_ref.integrity_sha256}, manifest={source};
+assert.equal(custody.sourceAcceptance(sourceRoot,manifest,documents,context).acceptance_id,'AP-035001');
+const negatives=[];
+function reject(name,fn,code){assert.throws(fn,new RegExp('^Error: '+code+'$'));negatives.push({name,rejection:code});}
+reject('missing_custody_approval_binding',()=>custody.sourceAcceptance(sourceRoot,manifest,documents,{}),'SOURCE_CUSTODY_APPROVAL_BINDING');
+reject('wrong_accepted_source',()=>custody.sourceAcceptance(sourceRoot,{source:{commit_sha:'b7e8a583bc552709641ed50f90d343e42371e31f',tree_sha:'c7958831e327b5e29ae9da4e6012a464cb4eec7a'}},documents,context),'SOURCE_CUSTODY_SOURCE_BINDING');
+const old='.agents/work-items/approvals/ACI-0349-owner-final-acceptance.json';
+reject('old_AP_cannot_accept_new_source',()=>gate.checkAcceptance(sourceRoot,{uri:'repo://'+old,integrity_sha256:gate.sha256(fs.readFileSync(sourceRoot+'/'+old))},head),'ACCEPTANCE_BINDING');
+reject('missing_deployment_signature',()=>gate.verifySigned(undefined,{keys:[]},'DEPLOY_APPROVAL',gate.sha256('LOCAL_BUILD_NOT_RELEASE')),'SIGNED_DOCUMENT_MISSING');
+fs.chmodSync(custodyRoot,0o755);reject('mutable_custody_root',()=>custody.sourceAcceptance(sourceRoot,manifest,documents,context),'SOURCE_CUSTODY_MUTABLE_OR_UNOWNED');fs.chmodSync(custodyRoot,0o555);
+const file=custodyRoot+'/'+apRef.uri.slice(7), original=fs.readFileSync(file);fs.writeFileSync(file,Buffer.concat([original,Buffer.from('\n')]));
+reject('altered_source_AP_original',()=>custody.sourceAcceptance(sourceRoot,manifest,documents,context),'SOURCE_CUSTODY_BYTES_CHANGED');fs.writeFileSync(file,original);
+assert.equal(custody.sourceAcceptance(sourceRoot,manifest,documents,context).acceptance_id,'AP-035001');
+const scope=gate.acceptedScope(sourceRoot,head);assert.equal(scope.required_items.length,39);assert.deepEqual(gate.cleanSource(sourceRoot,head),source);
+console.log(JSON.stringify({result:'PASS_REAL_ACCEPTED_SOURCE_AP_CUSTODY',source,scope_items:39,source_acceptance:'AP-035001',custody_originals:Object.keys(index.files).length,post_signoff_AP_absent_in_original_accepted_tree:true,actual_POSIX_immutable_root_checks:'PASS',negatives,unsigned_context_is_deployment_approval:false,production_DB_restore:false,no_deploy:true}));
