@@ -1,0 +1,60 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import { pathToFileURL } from 'node:url';
+import { execFileSync } from 'node:child_process';
+
+// Actual accepted AP/Git bytes. Writes are confined to this named task clone.
+const root=process.cwd();
+assert(root.replaceAll('\\','/').endsWith('/clinic-aci0344-real-negative-fixture'));
+const release=await import(pathToFileURL(path.join(root,'.agents/scripts/release-gate.mjs')));
+const coverage=await import(pathToFileURL(path.join(root,'.agents/scripts/request-fulfillment.mjs')));
+const git=(...a)=>execFileSync('git',a,{cwd:root,stdio:['ignore','pipe','pipe'],maxBuffer:64*1024*1024}).toString().trim();
+const read=p=>JSON.parse(fs.readFileSync(path.join(root,p)));
+const ledgerPath='docs/governance/REQUEST-FULFILLMENT-LEDGER.json';
+const workPath='.agents/work-items/ACI-0344.json';
+const ledger=read(ledgerPath),work=read(workPath),proof=read('.agents/work-items/evidence/ACI-0344-coverage-proof.json');
+const base=git('rev-parse','HEAD'),main=proof.actual_remote_main;
+assert.equal(git('status','--porcelain'),'');
+git('merge-base','--is-ancestor',main,base);
+const diff=()=>git('diff','--name-only','--no-renames',main,'HEAD').split('\n').filter(Boolean);
+assert.deepEqual(coverage.verifyChangedPaths(ledger,diff(),{root}),[]);
+assert.equal(release.acceptedScope(root,base).required_items.length,32);
+git('config','user.name','codex task local negative fixture');
+git('config','user.email','local-fixture@example.invalid');
+const negatives=[];
+const p=proof.rows[0].path;
+const omitted=structuredClone(ledger);
+for(const r of omitted.requirements)r.allowed_change_paths=r.allowed_change_paths.filter(x=>x!==p);
+assert(coverage.verifyChangedPaths(omitted,diff(),{root}).includes('unregistered controlled change: '+p));
+negatives.push({name:'missing_historical_ledger_path',rejection:'unregistered controlled change: '+p});
+const originalWork=fs.readFileSync(path.join(root,workPath));
+const missingWork=structuredClone(work);missingWork.allowed_paths=missingWork.allowed_paths.filter(x=>x!==p);missingWork.integrity_sha256=coverage.canonicalHash(missingWork);
+fs.writeFileSync(path.join(root,workPath),JSON.stringify(missingWork,null,2)+'\n');
+assert(coverage.verifyChangedPaths(ledger,diff(),{root}).includes('unregistered controlled change: '+p));
+fs.writeFileSync(path.join(root,workPath),originalWork);
+negatives.push({name:'missing_work_item_path',rejection:'unregistered controlled change: '+p});
+const restore=new Map();
+function change(p){const f=path.join(root,p);restore.set(p,fs.readFileSync(f));fs.appendFileSync(f,'\n');}
+function reset(){for(const[p,b]of restore)fs.writeFileSync(path.join(root,p),b);}
+function commit(){git('add','--all');git('commit','--quiet','--allow-empty','-m','Actual main-base negative contract in task-local clone');return git('rev-parse','HEAD');}
+const added='apps/doctor-web/aci0344-unregistered-negative.ts';
+fs.writeFileSync(path.join(root,added),'// explicit task-local negative file\n');
+const unknown=commit();
+assert(coverage.verifyChangedPaths(ledger,diff(),{root}).includes('unregistered controlled change: '+added));
+assert.throws(()=>release.acceptedScope(root,unknown),/^Error: SCOPE_UNKNOWN_BEHAVIOR_PATH$/);
+negatives.push({name:'new_unregistered_business_path',rejection:'coverage and SCOPE_UNKNOWN_BEHAVIOR_PATH'});
+assert(path.resolve(root,added).startsWith(path.resolve(root)+path.sep));
+fs.unlinkSync(path.join(root,added));
+change(p);const changedBusiness=commit();
+assert.throws(()=>release.acceptedScope(root,changedBusiness),/^Error: SCOPE_SOURCE_BYTES$/);
+negatives.push({name:'registered_historical_business_byte_drift',rejection:'SCOPE_SOURCE_BYTES'});
+reset();change('.github/workflows/immutable-release.yml');const changedControl=commit();
+assert.throws(()=>release.acceptedScope(root,changedControl),/^Error: SCOPE_UNACCEPTED_CONTROL_SUCCESSOR$/);
+negatives.push({name:'registered_control_byte_drift',rejection:'SCOPE_UNACCEPTED_CONTROL_SUCCESSOR'});
+reset();const restored=commit();assert.deepEqual(coverage.verifyChangedPaths(ledger,diff(),{root}),[]);assert.equal(release.acceptedScope(root,restored).required_items.length,32);
+const apRef={uri:'repo://.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json',integrity_sha256:release.sha256(fs.readFileSync(path.join(root,'.agents/work-items/approvals/ACI-0343-owner-final-acceptance.json')))};
+assert.equal(release.checkAcceptance(root,apRef,proof.source_sha).acceptance_id,'AP-034301');
+assert.throws(()=>release.checkAcceptance(root,apRef,base),/^Error: ACCEPTANCE_BINDING$/);
+negatives.push({name:'prior_AP_cannot_accept_new_metadata_source',rejection:'ACCEPTANCE_BINDING'});
+console.log(JSON.stringify({result:'PASS',actual_main:main,source_checkpoint:base,registered_historical_paths:69,accepted_original_files:64,accepted_absences:5,source_gate_items:32,negatives,remote_mutated:false,no_business_changes_in_source_candidate:true,no_deploy:true}));

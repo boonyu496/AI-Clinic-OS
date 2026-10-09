@@ -1,0 +1,134 @@
+{
+  "work_item_id": "ACI-0344",
+  "result": "REMOTE_CI_PREFLIGHT_TESTED_AWAITING_INDEPENDENT_REVIEW",
+  "implementation_principal": "codex@host",
+  "accepted_source": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+  "owner_acceptance": "AP-034301",
+  "actual_remote_main": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+  "historical_coverage": {
+    "total": 69,
+    "preserved_original_blobs": 64,
+    "preserved_absences": 5,
+    "proof_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0344-coverage-proof.json",
+      "integrity_sha256": "0ec10805881d93da6c53b3b4b2952b83e6311ed9a55cbb3111d3142d56731f99"
+    }
+  },
+  "real_AP_Git_coverage_negatives": {
+    "result": "PASS",
+    "actual_main": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+    "source_checkpoint": "6b27cefe3eaf93e5f49f0b10ba847fa294afcb73",
+    "registered_historical_paths": 69,
+    "accepted_original_files": 64,
+    "accepted_absences": 5,
+    "source_gate_items": 32,
+    "negatives": [
+      {
+        "name": "missing_historical_ledger_path",
+        "rejection": "unregistered controlled change: apps/doctor-web/drug-import-ocr-assets.ts"
+      },
+      {
+        "name": "missing_work_item_path",
+        "rejection": "unregistered controlled change: apps/doctor-web/drug-import-ocr-assets.ts"
+      },
+      {
+        "name": "new_unregistered_business_path",
+        "rejection": "coverage and SCOPE_UNKNOWN_BEHAVIOR_PATH"
+      },
+      {
+        "name": "registered_historical_business_byte_drift",
+        "rejection": "SCOPE_SOURCE_BYTES"
+      },
+      {
+        "name": "registered_control_byte_drift",
+        "rejection": "SCOPE_UNACCEPTED_CONTROL_SUCCESSOR"
+      },
+      {
+        "name": "prior_AP_cannot_accept_new_metadata_source",
+        "rejection": "ACCEPTANCE_BINDING"
+      }
+    ],
+    "remote_mutated": false,
+    "no_business_changes_in_source_candidate": true,
+    "no_deploy": true
+  },
+  "remote_snapshot_negatives": [
+    {
+      "name": "unstable_head",
+      "rejected": true,
+      "error_body_or_credentials_recorded": false
+    },
+    {
+      "name": "truncated_tree",
+      "rejected": true,
+      "error_body_or_credentials_recorded": false
+    },
+    {
+      "name": "duplicate_path",
+      "rejected": true,
+      "error_body_or_credentials_recorded": false
+    },
+    {
+      "name": "invalid_blob",
+      "rejected": true,
+      "error_body_or_credentials_recorded": false
+    }
+  ],
+  "linux_contracts": {
+    "passed": 161,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "EXPLICIT_SYNTHETIC_CONTRACTS"
+  },
+  "source_gate_items": 32,
+  "preserved_source_control_inputs": 1038,
+  "required_freeze_refs_to_publish": 27,
+  "source_and_control_changes": 0,
+  "application_tests_typecheck_build_rerun": false,
+  "reason_not_rerun": "Metadata-only; exact source/control blobs preserved. ACI0343 fullverify remains bound to checkpoint667a27ee, with77 real-boundary skips.",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0344-tests/pr-base-probe.mjs",
+      "integrity_sha256": "826b6adb5c0eb2f203db4b60773f644707d49d9290a3f09f170e54b3627c5ca7"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0344-tests/pr-base-probe-result.json",
+      "integrity_sha256": "67f62e0ab051a655f103ce4ef33bbef5adc830b58ef82589cf72f4d0e8b78134"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0344-tests/linux-contract-tests.txt",
+      "integrity_sha256": "5f495ba8f1b5421ada5417b692fdf6498a7f20c3fde9eafb158b40084daddc0a"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0344-tests/github-snapshot-sanitized.json",
+      "integrity_sha256": "1ce6e16f204ea6554bbda0d88c82e4a7e8e181000e66f810125277dbbd603f7b"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0344-tests/reconcile-result.json",
+      "integrity_sha256": "31a6f98aedcac4b6f9b418fa36936aad0602884d0e301e5c2ffcedb1a24035c6"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0344-tests/publication-inputs.json",
+      "integrity_sha256": "4516625d94f47126e0bf2c94fd1a597067aea3c33e89798b73679989dacf3ffc"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0344-tests/replay-negatives.json",
+      "integrity_sha256": "9ff1767029cef2530d48e8df32a530dd9f5c36c5ce960c46902c9c9d89f51d69"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0344-tests/initial-main-base-coverage.txt",
+      "integrity_sha256": "6c5217232cec7285e4f80128a52265d54a66b880cb79d65d459c7b1840c9124c"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0344-tests/main-base-coverage-after-mapping.txt",
+      "integrity_sha256": "2cc17b396c7b776a6797e4ad44b75d5464a306b5a352ec7f98e6838fed27406e"
+    }
+  ],
+  "new_candidate_independent_review": "PENDING",
+  "remote_mutated": false,
+  "ci_triggered": false,
+  "formal_release_build": false,
+  "no_deploy": true,
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "56803c3bab9ab6d1cf59900836ebc30ca59aa3c5586b087e5f706004c39b40a5"
+}

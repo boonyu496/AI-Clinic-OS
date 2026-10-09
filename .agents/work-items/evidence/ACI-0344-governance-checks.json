@@ -1,0 +1,61 @@
+{
+  "result": "PASS",
+  "strict_schemas": 4,
+  "checks": [
+    {
+      "name": "check-governance",
+      "exit_code": 0,
+      "output": "AGENT_GOVERNANCE_CONSTRUCTION=PASS\nagents=13\nschemas=5\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DEFERRED"
+    },
+    {
+      "name": "check-work-items",
+      "exit_code": 0,
+      "output": "CONSTRUCTION_WORK_ITEMS=PASS\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DISABLED"
+    },
+    {
+      "name": "check-handoffs",
+      "exit_code": 0,
+      "output": "HANDOFF_CONTINUITY=PASS\ntasks=213"
+    },
+    {
+      "name": "check-sensitive-logs",
+      "exit_code": 0,
+      "output": "SENSITIVE_LOG_SCAN=PASS"
+    },
+    {
+      "name": "check-request-fulfillment",
+      "exit_code": 0,
+      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=NOT_CHECKED_LOCAL_ONLY"
+    },
+    {
+      "name": "check-source-lint",
+      "exit_code": 0,
+      "output": "SOURCE_LINT=PASS {\"active_files\":1442,\"frozen_files\":38,\"historical_diagnostics\":129} original_eslint_exit=1 evidence=FROZEN_BYTES_AND_DIAGNOSTICS no_ignore_or_rule_changes=true"
+    },
+    {
+      "name": "check-release-gate",
+      "exit_code": 0,
+      "output": "RELEASE_GATE=PASS accepted_items=32 evidence=LOCAL_SOURCE_ONLY no_deploy=true"
+    },
+    {
+      "name": "coverage-base-c6204ff88028dda29aaebffa38bfb30507bda3fa",
+      "exit_code": 0,
+      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=36"
+    },
+    {
+      "name": "coverage-base-1c9522e60d0894de447ddf71324cc75f0e9a301c",
+      "exit_code": 0,
+      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=1512"
+    },
+    {
+      "name": "format:check",
+      "exit_code": 0,
+      "output": "Checking formatting...\nAll matched files use Prettier code style!\n"
+    }
+  ],
+  "probe_checkpoint": "6b27cefe3eaf93e5f49f0b10ba847fa294afcb73",
+  "original_inputs": 1038,
+  "registry_selector_unchanged": true,
+  "historical_source_paths_preserved": 69,
+  "integrity_sha256": "68475722d69874196f1e1ceb18e844eea2bfca053056ad79016c3c53ca22e700"
+}

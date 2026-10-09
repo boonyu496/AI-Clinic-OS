@@ -1149,7 +1149,12 @@
         ".agents/work-items/evidence/ACI-0344-tests/reconcile-result.json",
         ".agents/work-items/evidence/ACI-0344-tests/reconcile-snapshot.py",
         ".agents/work-items/evidence/ACI-0344-tests/remote-run-steps.json",
-        ".agents/work-items/evidence/ACI-0344-tests/replay-negatives.json"
+        ".agents/work-items/evidence/ACI-0344-tests/replay-negatives.json",
+        ".agents/work-items/agent-outputs/ACI-0344.json",
+        ".agents/work-items/evidence/ACI-0344-implementation-tests.json",
+        ".agents/work-items/evidence/ACI-0344-tests/linux-contract-tests.txt",
+        ".agents/work-items/evidence/ACI-0344-tests/pr-base-probe-result.json",
+        ".agents/work-items/evidence/ACI-0344-tests/pr-base-probe.mjs"
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",
@@ -1176,8 +1181,8 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "Complete registry owner accepted AP-034301; governed activation/source preparation in progress. New metadata requires independent review/own acceptance; actual remote/clinical/runtime gates open.",
-      "next_action": "整包非实施者复核343/PASS交所有者；自身source接受后具体remote集成/真实CI与保护任务、资料/临床与实际生产准备，不重复scope激活或源码恢复。",
+      "blocked_reason": "AP034301 accepts c620. Actual remote main ancestor, cumulative69 path coverage and27 frozen refs/PR plan prepared; new344 exact independent review/own owner AP and specific remote authorization, actual CI/protection and clinical/runtime gates pending.",
+      "next_action": "非实施者复核344/PASS交所有者；自身AP后具体branch+27freeze ref+PR授权，真实checks/保护核验；临床和生产门禁另行满足。",
       "historical_claims": []
     },
     {
@@ -3732,7 +3737,12 @@
         ".agents/work-items/evidence/ACI-0344-tests/reconcile-result.json",
         ".agents/work-items/evidence/ACI-0344-tests/reconcile-snapshot.py",
         ".agents/work-items/evidence/ACI-0344-tests/remote-run-steps.json",
-        ".agents/work-items/evidence/ACI-0344-tests/replay-negatives.json"
+        ".agents/work-items/evidence/ACI-0344-tests/replay-negatives.json",
+        ".agents/work-items/agent-outputs/ACI-0344.json",
+        ".agents/work-items/evidence/ACI-0344-implementation-tests.json",
+        ".agents/work-items/evidence/ACI-0344-tests/linux-contract-tests.txt",
+        ".agents/work-items/evidence/ACI-0344-tests/pr-base-probe-result.json",
+        ".agents/work-items/evidence/ACI-0344-tests/pr-base-probe.mjs"
       ],
       "release_batch_id": "B7",
       "target_environment": "https://clinic.boonai.cn/",
@@ -3763,8 +3773,8 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "Complete registry owner accepted AP-034301; governed activation/source preparation in progress. New metadata requires independent review/own acceptance; actual remote/clinical/runtime gates open.",
-      "next_action": "整包非实施者复核343/PASS交所有者；自身source接受后具体remote集成/真实CI与保护任务、资料/临床与实际生产准备，不重复scope激活或源码恢复。",
+      "blocked_reason": "AP034301 accepts c620. Actual remote main ancestor, cumulative69 path coverage and27 frozen refs/PR plan prepared; new344 exact independent review/own owner AP and specific remote authorization, actual CI/protection and clinical/runtime gates pending.",
+      "next_action": "非实施者复核344/PASS交所有者；自身AP后具体branch+27freeze ref+PR授权，真实checks/保护核验；临床和生产门禁另行满足。",
       "historical_claims": []
     }
   ]

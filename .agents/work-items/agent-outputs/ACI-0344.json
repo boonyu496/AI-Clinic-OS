@@ -1,0 +1,158 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0344",
+  "correlation_id": "0344a001-2026-4316-a316-000000000002",
+  "causation_id": "0344a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0344-owner-execution-request.md",
+        "integrity_sha256": "987001c3c296b225a3c09b3cac54bdf3e84fca343622992c5a5b52550f961f30",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "所有者同一交付链扩大后继授权；local验证build/离线恢复不是正式release"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "0344a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0344-implementation-tests.json",
+      "integrity_sha256": "b888c33be15661ca4c551aa684b8e57fba9b8f7c215c4d025b674807db0963d6",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual remote GET and metadata/source scope verification; new independent review and publication authorization pending."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0344-REMOTE-CI-INTEGRATION-PREFLIGHT.md",
+      "integrity_sha256": "7cf56b2ecdfba89ddd4dc0cd00ed7a784e584fa96c4a385f16f479b75fdb9c02",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual remote GET and metadata/source scope verification; new independent review and publication authorization pending."
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0344-publication-plan.json",
+      "integrity_sha256": "86fb345f01d42e9893d8f8a5b55b623ad21be71783fb78c64c4e8d553e3ddbb3",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual remote GET and metadata/source scope verification; new independent review and publication authorization pending."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0344-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0344-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "签收AP034301/c620；实际remote main祖先/CI/保护对账、精确69历史纳入覆盖返修、27冻结ref及PR计划，6真实拒绝/4重放拒绝/161合同通过；原业务/控制保持，新344待独立复核。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0344-implementation-tests.json",
+      "integrity_sha256": "b888c33be15661ca4c551aa684b8e57fba9b8f7c215c4d025b674807db0963d6",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual remote GET and metadata/source scope verification; new independent review and publication authorization pending."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0344-REMOTE-CI-INTEGRATION-PREFLIGHT.md",
+      "integrity_sha256": "7cf56b2ecdfba89ddd4dc0cd00ed7a784e584fa96c4a385f16f479b75fdb9c02",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual remote GET and metadata/source scope verification; new independent review and publication authorization pending."
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0344-publication-plan.json",
+      "integrity_sha256": "86fb345f01d42e9893d8f8a5b55b623ad21be71783fb78c64c4e8d553e3ddbb3",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual remote GET and metadata/source scope verification; new independent review and publication authorization pending."
+    }
+  ],
+  "contracts_produced": [
+    "ActualRemoteMainCumulativeCoverageAndPublicationPreflight@ACI0344"
+  ],
+  "risk_and_fallback": "新候选VR/AP及具体remote branch/27tag/PR授权待办；保护读取403、旧mainCI失败、临床/生产门禁保持GO_LIVE_WITHHELD。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "AP-034301精确绑定c620/50路径/原Parent/tree/raw/self/VR034301/freeze，独立81与实施2328/161/12和77skip分列",
+      "最新GitHub只用固定GET取得稳定main/fulltree/checks/workflows/保护实际状态，密钥仅内存，不落盘输出，403/422如实而不误推无保护/不存在",
+      "业务875/控制163及全部1038输入不改，actual main ancestry及逐路径差异包含全部接受源；来源32门禁真实PASS",
+      "actual PR base coverage按当前main执行，缺覆盖只能凭原授权工单/AP/VR逐项补总账metadata，禁止降级检查或将未做业务标接受",
+      "产出精确candidate/main差异与拟定分支/PR/required check、阻断和权限边界；原合同/schema/治理/格式/lint/实际范围/共享保全，交不同AI独立复核",
+      "69历史差异按真实AP034301/精确c620/tree逐路径归属，仅metadata纳入：64保持原blob/5保持原缺席，保全所有原代码与接受义务；actual main基线检查PASS，删覆盖或业务/控制漂移拒绝。"
+    ],
+    "blocked_by": [
+      "Independent exact ACI0344 review and own owner acceptance",
+      "Specific branch/freeze refs/PR authorization and actual remote checks/protection",
+      "Clinical/source/license/configuration/signature/batch/production DB/runtime gates"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0344-implementation-tests.json",
+      "integrity_sha256": "b888c33be15661ca4c551aa684b8e57fba9b8f7c215c4d025b674807db0963d6",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual remote GET and metadata/source scope verification; new independent review and publication authorization pending."
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0344-REMOTE-CI-INTEGRATION-PREFLIGHT.md",
+      "integrity_sha256": "7cf56b2ecdfba89ddd4dc0cd00ed7a784e584fa96c4a385f16f479b75fdb9c02",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual remote GET and metadata/source scope verification; new independent review and publication authorization pending."
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0344-owner-execution-request.md",
+      "integrity_sha256": "987001c3c296b225a3c09b3cac54bdf3e84fca343622992c5a5b52550f961f30",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual remote GET and metadata/source scope verification; new independent review and publication authorization pending."
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "3035d862ab1881fa8f6568f299718591b7e439f4dc3b2a1c230b889bd5beb4f5"
+}

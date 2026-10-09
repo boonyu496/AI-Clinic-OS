@@ -1,0 +1,38 @@
+{
+  "result": "PASS",
+  "actual_main": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+  "source_checkpoint": "6b27cefe3eaf93e5f49f0b10ba847fa294afcb73",
+  "registered_historical_paths": 69,
+  "accepted_original_files": 64,
+  "accepted_absences": 5,
+  "source_gate_items": 32,
+  "negatives": [
+    {
+      "name": "missing_historical_ledger_path",
+      "rejection": "unregistered controlled change: apps/doctor-web/drug-import-ocr-assets.ts"
+    },
+    {
+      "name": "missing_work_item_path",
+      "rejection": "unregistered controlled change: apps/doctor-web/drug-import-ocr-assets.ts"
+    },
+    {
+      "name": "new_unregistered_business_path",
+      "rejection": "coverage and SCOPE_UNKNOWN_BEHAVIOR_PATH"
+    },
+    {
+      "name": "registered_historical_business_byte_drift",
+      "rejection": "SCOPE_SOURCE_BYTES"
+    },
+    {
+      "name": "registered_control_byte_drift",
+      "rejection": "SCOPE_UNACCEPTED_CONTROL_SUCCESSOR"
+    },
+    {
+      "name": "prior_AP_cannot_accept_new_metadata_source",
+      "rejection": "ACCEPTANCE_BINDING"
+    }
+  ],
+  "remote_mutated": false,
+  "no_business_changes_in_source_candidate": true,
+  "no_deploy": true
+}

@@ -1,13 +1,14 @@
 # AI 在岗状态（唯一在岗锁）
 
-- 状态：ACTIVE
-- 在岗主体：codex@host
-- 上岗时间：2026-10-09T15:24:08.835711+08:00
-- 最后活动时间：2026-10-09T15:24:08.835711+08:00
-- 当前主线任务：ACI-0343授权签收；ACI-0344实际remote main基线/CI/保护及受控PR集成准备
-- 起始SHA：共享35428b94278d3ad40f4ddd38a4dfc4691f713ee5；隔离c6204ff88028dda29aaebffa38bfb30507bda3fa
-- 允许路径：0343签收/AP/freeze/状态/VR原件；0344工单/evidence/handoff/doc、README/路线/总账/交接/.gitattributes；任务专属CTemp测试材料
-- 验证：exact50/self/raw/VR/tag、GitHub固定GET/stable main/fulltree/CI/保护、875/163/1038输入与actual main祖先/PR base覆盖，真实来源32、拒绝/schema/治理/format/lint/共享保全
-- 保护：旧registry/selector/custody/AP/VR/tag不改；无业务/控制/schema/API/迁移/依赖改动；无远端写入/CI触发/push/PR/merge/保护改动/正式build/deploy/SSH/Provider/Patient/生产DB/Clinic服务
-- 临床安全：Medplum/ERP/知识/医师确认/tenant/权限/审计不变，W04/W12 PARTIAL、GO_LIVE_WITHHELD
-- 下一步：精确PR集成预检候选交非实施者/所有者；具体remote权限独立办理
+- 状态：FREE
+- 在岗主体：无（上一主体 codex@host）
+- 最后活动/离岗时间：2026-10-09T15:42:13.260592+08:00
+- 当前主线任务：AP-034301签收c620；ACI-0344 W02/W24实际远端PR/CI前置完成待不同AI复核
+- review_base：c6204ff88028dda29aaebffa38bfb30507bda3fa
+- 新Candidate：.agents/work-items/evidence/ACI-0344-candidate.json；Parent/tree/exact路径见pin
+- 完成：actual main祖先/稳定，69历史差异精确归属64原blob/5缺席，1038输入/32来源义务保持；6真实拒绝/4快照拒绝/161合同；27freeze引用及PR具体计划
+- 结果：.agents/work-items/evidence/ACI-0344-final-check.json、handoffs/ACI-0344.md、docs/governance/ACI-0344-REMOTE-CI-INTEGRATION-PREFLIGHT.md
+- 下一步：不同AI以c620 fresh exact复核整包；PASS交owner签收新344，再具体授权branch/27ref/PR；回读真实checks及管理员保护规则，merge/main/部署另行授权
+- 剩余：新候选VR/AP、remote授权/真实CI及保护403未验证、W04/W12原件许可临床/配置/签名/批次/生产DB恢复/runtime；GO_LIVE_WITHHELD
+- 保护：共享HEAD/index/业务控制/AP-VR/旧tag/selector保持，无remote写入/CI触发/push/PR/merge/部署/SSH/Provider/Patient/生产DB/Clinic服务操作
+- 数据归属与临床安全：Medplum/ERP/知识、医师确认/tenant/权限/审计不变

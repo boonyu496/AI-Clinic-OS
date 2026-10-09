@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0344",
   "title": "W02/W24实际远端主线基线与PR-CI集成前置",
   "construction_phase": "INTEGRATION",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -138,5 +138,9 @@
     "uri": "repo://.agents/work-items/evidence/ACI-0344-owner-execution-request.md",
     "integrity_sha256": "987001c3c296b225a3c09b3cac54bdf3e84fca343622992c5a5b52550f961f30"
   },
-  "integrity_sha256": "848dea18027b737ce84ee7f091f53c04d161858a10e48e91bd0a8abd00c92842"
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0344.json",
+    "integrity_sha256": "ddb4e86723e85ae6fadcc542892af699a19ce21d5466ae758434875164338d8e"
+  },
+  "integrity_sha256": "9472af7dea32fcfa4258194b1f7d589137ec6a2e93cc7c8f1de5e626f27e69be"
 }

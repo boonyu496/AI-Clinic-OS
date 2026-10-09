@@ -13,7 +13,7 @@
 | 业务/lock             |      875 |      706 |         79 |       90 |
 | 控制/infra/CI/package |      163 |      124 |         27 |       12 |
 
-字节差异是来源/纳入证据，不等于证明相应临床行为缺失。actual main的Run repository verification仍failure（run37170407764），原ACI0338已定位该exact head格式问题、039/040本地后继修复；本轮不重复改已接受代码、不伪称旧main绿色。远端缺immutable-release.yml且工作流未登记；protected广告false、protection/rules读取403，规则执行UNVERIFIED，403不是无保护的完整证明。
+字节差异是来源/纳入证据，不等于证明相应临床行为缺失。actual main的Run repository verification仍failure（run37170407764），原ACI0338已定位该exact head格式问题、0339/0340本地后继修复；本轮不重复改已接受代码、不伪称旧main绿色。远端缺immutable-release.yml且工作流未登记；protected广告false、protection/rules读取403，规则执行UNVERIFIED，403不是无保护的完整证明。
 
 ## 实际PR基线覆盖返修
 
@@ -32,3 +32,5 @@
 tests给出最新sanitized snapshot、完整逐路径比较、真实jobs/标签/目标branch、确定性重放4拒绝、actual main覆盖初始FAIL/最终PASS和来源/治理合同。新候选待不同AI完整复核，建议一次核接受/actual base差异、69逐路径权限和原字节/缺席、负例以及具体发布计划，PASS交所有者后按具体remote授权执行。源/控制不改，未重跑应用2328/typecheck/build；本轮证据是metadata/来源/CI范围检查，原343 fullverify仍绑定667a27ee，77真实边界未执行。
 
 W04/W12原件/许可/临床纳入保持PARTIAL，W06/W13/W16依赖不越过。实际配置/知识规则、签名/批次、生产DB恢复/值守/runtime与现场/API/FHIR/ERP/审计仍开放，GO_LIVE_WITHHELD。Medplum临床/ERP运营/知识、医师确认/tenant/权限/审计不变；无Patient/Provider/生产DB/SSH/Clinic服务操作、无正式build/deploy/远端写入。共享HEAD/index/业务控制/AP-VR/旧tag/selector保全，shared ledger历史引用/依赖缺口单列不覆盖。
+
+实际完成验证：6真实AP/Git/actual-main覆盖拒绝、4远端快照重放拒绝、161 Linux合同PASS/0skip；未重跑应用/typecheck/build，保持上述checkpoint证据界限。最终准确基线路径数见封存governance-checks及共享final-check。

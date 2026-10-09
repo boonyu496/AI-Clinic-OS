@@ -353,4 +353,4 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 
 | ACI-0343 | ACCEPTED | verification-release | [激活与集成源码整包](ACI-0343.md) |
 
-| ACI-0344 | READY_FOR_IMPLEMENTATION | verification-release | [激活与集成源码整包](ACI-0344.md) |
+| ACI-0344 | AWAITING_VALIDATION | verification-release | [激活与集成源码整包](ACI-0344.md) |
