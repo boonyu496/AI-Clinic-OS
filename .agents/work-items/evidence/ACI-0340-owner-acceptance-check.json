@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "candidate": "c37fdf8a78093b121a34709ef151243783037fa7",
+  "review_base": "d64da298a7d430b266d2baa716e99b7ca610639b",
+  "tree": "1c173006ca19e37eb1b2555df77be3e9065e21cd",
+  "paths": 86,
+  "acceptance": "AP-034001",
+  "tag": "freeze/aci-0340-complete-ci-remediation-20261009",
+  "vr_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0340-VR-034001.json",
+    "integrity_sha256": "202df9f39c0c93773f986f6a7d731979c39f118ae2adf8a63a854b6103b0b4db"
+  },
+  "deployment_authorized": false,
+  "integrity_sha256": "3841d096dbaca1ee3530b3f40482a391ef4d46eb6102a1574d4f3279f4465b5d"
+}
