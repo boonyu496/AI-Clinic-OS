@@ -1,0 +1,27 @@
+{
+  "work_item_id": "ACI-0354",
+  "result": "PASS_LOCAL_OFFLINE_SOURCE_ORIGINALS_NOT_PRODUCTION_BACKUP",
+  "source_sha": "5c71110d8aaf75b65c674a327eedeb0b3930cf37",
+  "source_tree": "b48c903dbfb08cc531cbc6dd0a3430d7c20390d0",
+  "bundle_sha256": "c40b30581e46993de0e9c3549823f9000a976fda9bc22eede974d6f80e11d123",
+  "freeze_refs": 36,
+  "alternates": false,
+  "fsck": "PASS",
+  "originals": {
+    "result": "PASS",
+    "authority_edges": 234,
+    "custody_originals": 214,
+    "reviewed_work_items": 35,
+    "alternates": false
+  },
+  "source_acceptance_guards": {
+    "result": "PASS",
+    "old_AP_for_new_build_source": "ACCEPTANCE_BINDING",
+    "active_local_source_required_items": 43,
+    "source_owner_accepted": false,
+    "no_deploy": true
+  },
+  "production_db_backup_restore": false,
+  "deploy": false,
+  "integrity_sha256": "56b67a9f2c8dc21493d2322e5b1d6a41781af414e8d12de5891956be0fc9a7b7"
+}

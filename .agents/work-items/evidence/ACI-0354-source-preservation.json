@@ -1,0 +1,24 @@
+{
+  "result": "PASS",
+  "work_item_id": "ACI-0354",
+  "review_base": "12b9ba37b1b71f7b415f1672a2809f66ad9d0c48",
+  "business_control_input_count": 1040,
+  "business_control_changes": 0,
+  "old_committed_evidence_AP_VR_paths": 4298,
+  "old_committed_evidence_AP_VR_bytes_preserved": true,
+  "old_registry_preserved": true,
+  "old_selector_bytes_snapshotted": true,
+  "new_selector_registration_only": false,
+  "new_selector_activation": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0353-owner-final-acceptance.json",
+    "integrity_sha256": "8748997f619f699b174c089611a353a017402d75d209c0d5366987ea7560595e"
+  },
+  "shared_selector_changed": false,
+  "old_tags_preserved": 42,
+  "new_tag_source": "12b9ba37b1b71f7b415f1672a2809f66ad9d0c48",
+  "plan_tasks": 30,
+  "release_batches": 8,
+  "github_pro": "OPTIONAL_NOT_A_GATE",
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "501e59a26b58c420d4795b5684d7e12e2903d01454772fa37324ee3009568403"
+}

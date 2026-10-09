@@ -1,0 +1,47 @@
+{
+  "work_item_id": "ACI-0354",
+  "result": "PASS_LOCAL_COMPILED_BYTES_NOT_RUNTIME",
+  "index_sha256": "5a77c7c53981c309f007fdc8ad64032cb8257e644192950bf5fe73bce1f62cac",
+  "artifact_zip_sha256": "2acdf96465cc6ebc4bea5ec799fc22323a4bb16c19b3f61a24707935dd086676",
+  "actual_restore": {
+    "result": "PASS",
+    "restored": true,
+    "files": 1137,
+    "archive_sha256": "2acdf96465cc6ebc4bea5ec799fc22323a4bb16c19b3f61a24707935dd086676",
+    "runtime_started": false,
+    "production_database_restored": false,
+    "deployment_authorized": false
+  },
+  "actual_byte_readback": {
+    "result": "PASS",
+    "all_restored_files_match": true,
+    "actual_js_drift_detected": true,
+    "restored_files": 1137,
+    "runtime_started": false
+  },
+  "actual_rejections": [
+    {
+      "case": "damaged_transported_zip",
+      "exit_code": 1,
+      "rejection": "ARTIFACT_PACKAGE_SHA256"
+    },
+    {
+      "case": "rehashed_index_wrong_source",
+      "exit_code": 1,
+      "rejection": "ARTIFACT_INDEX_SHA256"
+    },
+    {
+      "case": "rehashed_index_missing_migration",
+      "exit_code": 1,
+      "rejection": "ARTIFACT_INDEX_SHA256"
+    }
+  ],
+  "compiled_web_files": 10,
+  "compiled_integration_files": 1054,
+  "migration_count": 73,
+  "migrations_executed": false,
+  "production_database_restored": false,
+  "runtime_started": false,
+  "deploy": false,
+  "integrity_sha256": "c017eb9782d82db7eab2debdb0dc8d5229bfe1590fd51970dc44e66132cfcaf1"
+}

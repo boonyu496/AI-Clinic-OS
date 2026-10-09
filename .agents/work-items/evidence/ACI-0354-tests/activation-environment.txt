@@ -1,0 +1,4 @@
+wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。
+Cloning into '/var/tmp/clinic-aci0354-real-negative-fixture'...
+wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。
+HEAD is now at 5c71110d Prepare complete local verification and artifact scope after accepted registry activation (by codex@host)

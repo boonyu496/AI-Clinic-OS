@@ -1,0 +1,20 @@
+Scope: all 6 workspace projects
+✓ Lockfile passes supply-chain policies (verified 2d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +286
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 286, reused 173, downloaded 0, added 0
+Progress: resolved 286, reused 284, downloaded 0, added 108
+Progress: resolved 286, reused 286, downloaded 0, added 244
+Progress: resolved 286, reused 286, downloaded 0, added 281
+Progress: resolved 286, reused 286, downloaded 0, added 286, done
+
+devDependencies:
++ @eslint/js 10.0.1
++ eslint 10.8.1
++ globals 16.5.0
++ prettier 3.9.6
++ typescript-eslint 8.67.0
+
+Done in 5.6s using pnpm v11.16.0

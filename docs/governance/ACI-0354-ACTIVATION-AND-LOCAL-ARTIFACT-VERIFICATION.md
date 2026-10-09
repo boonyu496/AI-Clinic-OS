@@ -13,3 +13,11 @@ AP035301按直接所有者授权接受 `12b9ba37b1b71f7b415f1672a2809f66ad9d0c48
 Medplum临床事实、ERP运营事实、知识所有权、医师确认/tenant/权限/审计保持。无业务/控制/schema/API/migration/依赖变更、无remote写入/CI触发/merge/push/deploy/SSH/Provider/Patient/生产DB/Clinic服务操作。W04/W12正式来源许可、W11实体设备/真实ASR/auth/runtime及W06/W08/W09等依赖不跳过；GO_LIVE_WITHHELD，GitHub Pro OPTIONAL_NOT_A_GATE。
 
 后继自身独立复核及owner接受之后，按真实外部条件推进已登记的软件/发布任务，不继续生成重复inventory。回退为暂停本新本地候选使用，保留prior-selector及新旧原件与故障日志；不移旧tag、不删用户文件、不改DB。
+
+## 完成结果与证据边界
+
+本地activation/source release gate实际PASS43/876，13真实拒绝和Linux/root161合同通过。fresh clean/no-alternates checkpoint `5c71110d8aaf75b65c674a327eedeb0b3930cf37` 原完整verify首次Integration两项5000ms超时FAIL保留；原两个文件44项单独PASS无参数覆盖，安静同exact源/依赖/配置重新执行完整原命令PASS，2328通过/94跳过、含typecheck/完整build。首次超时的根因未证实，本轮没有改断言、timeout、worker设置或源码；环境敏感测试稳定性仍需独立复核关注，不写成已修复程序bug。94项依现有配置跳过；真实数据库/平台边界仍未验证。
+
+实际编译web 10、integration 1054文件及73迁移共1137文件逐hash绑定；本地编译包实际恢复/全部字节回读、损坏zip拒绝、重算hash的错source与漏迁移索引仍因原始index绑定拒绝、实际JS篡改检测通过。完整source bundle带36freeze refs，无alternates/fsck/234来源214原件35工单回放；AP035301对新build SHA明确ACCEPTANCE_BINDING拒绝，active local source scope仅证明43项纳入，不代签新source。
+
+本0354 IMPLEMENTED / LOCAL_FULL_VERIFY_BUILD_ARTIFACT_RESTORE_TESTED，待不同AI以12b9为review_base fresh exact累计复核及自身owner签收。已接受12b9行为与新构建source876业务/163控制逐字节等价；新build checkpoint和最终治理候选不同，后续正式发布仍须从其最终批准的clean exact integrated source重新绑定实际镜像/工件、配置知识规则、签名/恢复/发布批准及运行回读，不能复用本包作为生产证明。

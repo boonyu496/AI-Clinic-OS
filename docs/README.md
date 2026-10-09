@@ -230,4 +230,4 @@ AP035201接受exact c448；[完整注册表、就绪核对与离线证据恢复�
 
 ## ACI-0353签收与ACI-0354集中激活及工件验证
 
-AP035301接受exact12b9；[受控激活与完整本地构建工件验证](./governance/ACI-0354-ACTIVATION-AND-LOCAL-ARTIFACT-VERIFICATION.md)（DRAFT / IN_PROGRESS）仅隔离激活43必交876业务、集中fresh完整verify/build与实际编译产物/73迁移绑定及离线恢复；新后继独立接受未完成，非生产授权。
+AP035301接受exact12b9；[受控激活与完整本地构建工件验证](./governance/ACI-0354-ACTIVATION-AND-LOCAL-ARTIFACT-VERIFICATION.md)（DRAFT / LOCAL_FULL_VERIFY_BUILD_ARTIFACT_RESTORE_TESTED / AWAITING_VALIDATION）仅隔离激活43必交876业务、集中fresh完整verify/build与实际编译产物/73迁移绑定及离线恢复；新后继独立接受未完成，非生产授权。

@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0354",
   "title": "W02/W24 受控激活与完整本地构建工件验证",
   "construction_phase": "INTEGRATION",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -66,5 +66,9 @@
     "uri": "repo://.agents/work-items/evidence/ACI-0354-owner-execution-request.md",
     "integrity_sha256": "2bcf23390812d328b8fc445d86b665070a05653b007e0d48ca116d38547cda0e"
   },
-  "integrity_sha256": "bdc4da481b47d7324fdbfcc776c5cb688f9932871f88d125ab5ab050fdc6d193"
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0354.json",
+    "integrity_sha256": "2465e2b937990de79b5d920b64f3d33aef863dd19e41007a63752892174b3d24"
+  },
+  "integrity_sha256": "b60f3185059c3135e4427b9d8ce64b85c641753175e06c0e316b5543832841ab"
 }

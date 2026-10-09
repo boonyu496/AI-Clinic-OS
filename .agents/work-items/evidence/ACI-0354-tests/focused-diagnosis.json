@@ -1,0 +1,8 @@
+{
+  "command": "corepack.cmd pnpm --filter @ai-clinic/integration exec vitest run src/routes/staff-identity.test.ts src/routes/stop-write.test.ts",
+  "exit_code": 0,
+  "max_worker_override": false,
+  "timeout_override": false,
+  "source_or_assertions_changed": false,
+  "integrity_sha256": "9fc6dfe9960b64834a317bf3635424ce960cd7add3a8b442941d66a627f3a43a"
+}

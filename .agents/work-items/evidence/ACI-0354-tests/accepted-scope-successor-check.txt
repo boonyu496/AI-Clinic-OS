@@ -1,0 +1,2 @@
+wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。
+ACCEPTED_SCOPE_PREFLIGHT=PASS source_paths=876 required_items=43 activation=SEPARATE_GATE no_build=true no_deploy=true

@@ -1,0 +1,23 @@
+{
+  "work_item_id": "ACI-0354",
+  "command": "corepack pnpm verify",
+  "exit_code": 1,
+  "source_sha": "5c71110d8aaf75b65c674a327eedeb0b3930cf37",
+  "tree_sha": "b48c903dbfb08cc531cbc6dd0a3430d7c20390d0",
+  "source_root": "C:\\Temp\\clinic-aci0354-full-build-5c71110d8aaf",
+  "seconds": 123.23,
+  "clean_before": true,
+  "clean_after": true,
+  "all_tracked_bytes_preserved": true,
+  "tracked_files": 6864,
+  "test_assertions_timeouts_source_dependencies_changed": false,
+  "source_owner_accepted": false,
+  "accepted_behavior_source": "12b9ba37b1b71f7b415f1672a2809f66ad9d0c48",
+  "accepted_behavior_AP": "AP-035301",
+  "log_sha256": "93c14fa4547854bb557ca1387d7378f955034eb3d2b58bf1cb8decc076a52271",
+  "install_log_sha256": "9fab289a8bf0496d0d51debab2d7050bcb2a1d4096a3dd39c6aaf299fcafce00",
+  "source_bundle_sha256": "c40b30581e46993de0e9c3549823f9000a976fda9bc22eede974d6f80e11d123",
+  "formal_release": false,
+  "no_deploy": true,
+  "integrity_sha256": "b64a39f8567df3d6f34c34094bcaf42e271f36a652527a7392b151153bb5d2dc"
+}

@@ -1,0 +1,30 @@
+{
+  "work_item_id": "ACI-0354",
+  "command": "corepack pnpm verify",
+  "exit_code": 0,
+  "source_sha": "5c71110d8aaf75b65c674a327eedeb0b3930cf37",
+  "tree_sha": "b48c903dbfb08cc531cbc6dd0a3430d7c20390d0",
+  "source_root": "C:\\Temp\\clinic-aci0354-full-build-5c71110d8aaf",
+  "seconds": 289.56,
+  "clean_before": true,
+  "clean_after": true,
+  "all_tracked_bytes_preserved": true,
+  "tracked_files": 6864,
+  "test_assertions_timeouts_source_dependencies_changed": false,
+  "source_owner_accepted": false,
+  "accepted_behavior_source": "12b9ba37b1b71f7b415f1672a2809f66ad9d0c48",
+  "accepted_behavior_AP": "AP-035301",
+  "log_sha256": "fccdb87e2ff69d9bf450183c10edc15442f26fd1be01f8fcacc842edf81bd54f",
+  "install_log_sha256": "9fab289a8bf0496d0d51debab2d7050bcb2a1d4096a3dd39c6aaf299fcafce00",
+  "source_bundle_sha256": "c40b30581e46993de0e9c3549823f9000a976fda9bc22eede974d6f80e11d123",
+  "formal_release": false,
+  "no_deploy": true,
+  "initial_failure_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0354-tests/initial-full-verify-result.json",
+    "integrity_sha256": "7eff0d2a8264d906ee6d0828e02312c316ab645ad891c15e6940cf5b6f8a49a6"
+  },
+  "retry_reason": "Two first integration test executions timed out at original5000ms; focused original44 tests pass. Repeat original exact verify without competing local diagnostic/recovery work, without source/assertion/timeout/config/dependency change. Initial FAIL remains evidence.",
+  "worker_override": false,
+  "timeout_override": false,
+  "integrity_sha256": "83b7dc1666273691046530c0751efcbb937fe0045c3c1dc031f32c7b842a9df0"
+}

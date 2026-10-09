@@ -1,0 +1,143 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0354",
+  "correlation_id": "0354a001-2026-4316-a316-000000000002",
+  "causation_id": "0354a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0354-owner-execution-request.md",
+        "integrity_sha256": "2bcf23390812d328b8fc445d86b665070a05653b007e0d48ca116d38547cda0e",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Direct owner signoff and broader coherent local release preparation; own successor acceptance before activation."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "94a19d89585e43c92c00d94f7cae5b9e257acfa8ef3f70bd6b7c754268832f42"
+    }
+  },
+  "message_id": "0354a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0354-implementation-tests.json",
+      "integrity_sha256": "a937d0f5c993a1b73dcd0099a56d8ca8773a9c552cf3c3be92a5397d9da7eee5",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual controlled local activation/full exact verify/build and offline byte recovery. Own independent review pending, no production authorization."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0354-ACTIVATION-AND-LOCAL-ARTIFACT-VERIFICATION.md",
+      "integrity_sha256": "14f9b414c75105f1c70a5862cd5c62884071991017817457c3a56b783cff3bd4",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual controlled local activation/full exact verify/build and offline byte recovery. Own independent review pending, no production authorization."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0354-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0354-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "AP035301精确12b9/523签收；43必交876业务本地受控激活，原registry35接受163控制/原件保持；13实际拒绝/Linux161、fresh完整verify2328PASS94skip含build及实际编译产物73迁移绑定/离线恢复与损坏拒绝通过。首次两个Integration5000ms超时FAIL保留，原focused44与同source完整重跑PASS，根因未证实且未改测试。新后继待独立接受，GO_LIVE_WITHHELD。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0354-implementation-tests.json",
+      "integrity_sha256": "a937d0f5c993a1b73dcd0099a56d8ca8773a9c552cf3c3be92a5397d9da7eee5",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual controlled local activation/full exact verify/build and offline byte recovery. Own independent review pending, no production authorization."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0354-ACTIVATION-AND-LOCAL-ARTIFACT-VERIFICATION.md",
+      "integrity_sha256": "14f9b414c75105f1c70a5862cd5c62884071991017817457c3a56b783cff3bd4",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual controlled local activation/full exact verify/build and offline byte recovery. Own independent review pending, no production authorization."
+    }
+  ],
+  "contracts_produced": [
+    "ControlledAcceptedScopeActivation@ACI0354",
+    "LocalCompiledArtifactAndSourceRecovery@ACI0354"
+  ],
+  "risk_and_fallback": "Own ACI0354 independent review/owner acceptance required. Initial Integration test timeout remains evidence and stability concern. Local compiled index explicitly distinguishes new unaccepted build SHA from accepted behavior SHA; no signed release or actual runtime/DB recovery is asserted. Preserve old registry/source/AP-VR/tag and shared selector.",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "AP035301精确523/raw/self/Parent/tree/独立VR/freeze保全，独立122和实施161/12分列",
+      "仅隔离selector激活绑定本registry自己的AP035301，实际source/release gate PASS43/876，35接受163控制/原件不变；旧AP/无AP/控制漂移/未提交等真实拒绝",
+      "fresh clean exact候选frozen-offline依赖安装后完整pnpm verify含build；保持源码/断言/超时/依赖不改，失败保留并按授权边界处理",
+      "实际编译web/integration和73迁移原字节/源tree/接受绑定；独立本地编译包与完整源码证据恢复/fsck/篡改拒绝，不视为正式发布；schema/治理/格式/ledger/中文交接/新exact候选待其他AI"
+    ],
+    "blocked_by": [
+      "Own ACI0354 independent exact validation and owner acceptance",
+      "Actual clinical source/licensing/physical recording-ASR/runtime and registered dependencies",
+      "Production exact accepted integrated source/artifacts/configuration-knowledge-rules/signatures/database recovery and explicit release authority"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0354-implementation-tests.json",
+      "integrity_sha256": "a937d0f5c993a1b73dcd0099a56d8ca8773a9c552cf3c3be92a5397d9da7eee5",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual controlled local activation/full exact verify/build and offline byte recovery. Own independent review pending, no production authorization."
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0354-ACTIVATION-AND-LOCAL-ARTIFACT-VERIFICATION.md",
+      "integrity_sha256": "14f9b414c75105f1c70a5862cd5c62884071991017817457c3a56b783cff3bd4",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual controlled local activation/full exact verify/build and offline byte recovery. Own independent review pending, no production authorization."
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0354-owner-execution-request.md",
+      "integrity_sha256": "2bcf23390812d328b8fc445d86b665070a05653b007e0d48ca116d38547cda0e",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Direct owner signoff and broader coherent local release preparation; own successor acceptance before activation."
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "4fe2fbf6baf4b878fce296575d3d6d533837ed486ea18e81e52967c4f283dbaf"
+}

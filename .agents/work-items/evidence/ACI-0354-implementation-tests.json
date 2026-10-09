@@ -1,0 +1,118 @@
+{
+  "work_item_id": "ACI-0354",
+  "result": "PASS",
+  "requirement_id": "REQ-W02",
+  "status": "LOCAL_FULL_VERIFY_BUILD_AND_ARTIFACT_SOURCE_RESTORE_TESTED_AWAITING_INDEPENDENT_VALIDATION",
+  "implementation_principal": "codex@host",
+  "accepted_registry_sha": "12b9ba37b1b71f7b415f1672a2809f66ad9d0c48",
+  "source_acceptance": "AP-035301",
+  "activation_gate": "PASS_43_REQUIRED_876_BUSINESS_LOCAL_SOURCE_ONLY",
+  "accepted_records": 35,
+  "required_items": 43,
+  "business_paths": 876,
+  "controls": 163,
+  "gate_originals": 214,
+  "authority_edges": 234,
+  "reviewed_work_items": 35,
+  "real_AP_Git_rejections": 13,
+  "existing_linux_root_contract_tests": 161,
+  "full_verify": {
+    "build_source": "5c71110d8aaf75b65c674a327eedeb0b3930cf37",
+    "exit_code": 0,
+    "passed": 2328,
+    "skipped": 94,
+    "clean_before_after": true,
+    "all_tracked_bytes_preserved": true,
+    "source_assertions_timeouts_workers_dependencies_unchanged": true,
+    "initial_exit_code": 1,
+    "initial_failure": "Two Integration5000ms timeouts; original focused44 pass, original exact full quiet retry pass; root cause not established"
+  },
+  "actual_compiled_web_files": 10,
+  "actual_compiled_integration_files": 1054,
+  "actual_migration_files": 73,
+  "migrations_executed": false,
+  "archive_files": 1137,
+  "actual_artifact_rejections": 3,
+  "artifact_js_drift_detected": true,
+  "offline_source_freeze_refs": 36,
+  "bundle_without_alternates": true,
+  "source_AP_for_new_build_rejected": "ACCEPTANCE_BINDING",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0354-tests/activation-probe.mjs",
+      "integrity_sha256": "83be6febc77becae8b3759903d93012b13addf0a6fc42be7ca1c2d32fb4862cc"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0354-tests/activation-probe-result.json",
+      "integrity_sha256": "ed99c2f38e66ea7d836ea521f88ab9d6454b8f4698be079e1aad9a977c77be63"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0354-tests/linux-contract-tests.txt",
+      "integrity_sha256": "8a8f9e935e05ce07eaab597fdd989f785a2e11fdb15d69a0e05a78a0b11a6623"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0354-tests/full-verify-result.json",
+      "integrity_sha256": "67774deb47998cfdab714ed60339ce7389b0ee78d07846bc99cfaa29481b1552"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0354-tests/initial-full-verify-result.json",
+      "integrity_sha256": "7eff0d2a8264d906ee6d0828e02312c316ab645ad891c15e6940cf5b6f8a49a6"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0354-tests/focused-diagnosis.json",
+      "integrity_sha256": "c2c27297cedfcbb067674a72bb883c1cf5546899a65182322042d1724d576fdf"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0354-tests/local-artifact-index.json",
+      "integrity_sha256": "5a77c7c53981c309f007fdc8ad64032cb8257e644192950bf5fe73bce1f62cac"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0354-tests/artifact-restore-result.json",
+      "integrity_sha256": "597abb8401d9315c4e8b412403f4b0995bd79cb4d5a060e71ca44dbb077a9f36"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0354-tests/source-restore-result.json",
+      "integrity_sha256": "f93e29ac7d6f480cc0357709712e95cc84723794b0f925420a70c7af94e54358"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0354-tests/verify-artifact-package.py",
+      "integrity_sha256": "e56308f1cc2288b697b45bb3c431a52a043bc3e52081663c3d0efec52ab306a9"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0354-tests/verify-restored-bytes.py",
+      "integrity_sha256": "ff4847d2e1c80dee69e0f8289c7aa55593ada00ee69f58b761d6b802cd713907"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0354-tests/build-logs/initial-full-verify.txt",
+      "integrity_sha256": "93c14fa4547854bb557ca1387d7378f955034eb3d2b58bf1cb8decc076a52271"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0354-tests/build-logs/verify-retry.txt",
+      "integrity_sha256": "fccdb87e2ff69d9bf450183c10edc15442f26fd1be01f8fcacc842edf81bd54f"
+    }
+  ],
+  "evidence_grade": "LOCAL_ACTUAL_COMPILED_BYTES_AND_ACCEPTED_GIT_RECOVERY_PLUS_EXPLICIT_SYNTHETIC_CONTRACTS_NOT_RUNTIME_OR_PRODUCTION",
+  "not_run": [
+    "New ACI0354 independent exact review and owner acceptance",
+    "94 tests skipped under existing configuration; real database/platform verification not asserted",
+    "Physical PC/mobile recording/real ASR/auth/runtime and real clinical FHIR/ERP E2E",
+    "Production DB restore; production image artifacts and signed manifest/configuration/knowledge/rules",
+    "Remote CI trigger/push/merge/deploy/SSH/production access"
+  ],
+  "github_pro": "OPTIONAL_NOT_A_GATE",
+  "independent_review": "PENDING",
+  "production_database_restored": false,
+  "signed_release_manifest_created": false,
+  "remote_mutated": false,
+  "deploy": false,
+  "production": "GO_LIVE_WITHHELD",
+  "commands": [
+    "Linux/root node --test accepted/control/release/custody/request/source-lint contracts:161PASS",
+    "Linux/root activation-probe.mjs:13 actual refusals; accepted scope and local release gate PASS43/876",
+    "corepack pnpm verify: initial exit1 preserved, unchanged exact full retry exit0 2328PASS94skip including build",
+    "corepack pnpm --filter @ai-clinic/integration exec vitest run src/routes/staff-identity.test.ts src/routes/stop-write.test.ts:44PASS",
+    "Python actual ZIP recovery/hash/readback, three transport/index rejections and actual JS drift detection",
+    "git bundle clone/no-alternates/fsck and Python original evidence replay; AP353 rejects new build source"
+  ],
+  "integrity_sha256": "8d25e5e61ef69ce4adb3e7f45355074cd42f3226cb4eaae6dbeff13094f27391"
+}
