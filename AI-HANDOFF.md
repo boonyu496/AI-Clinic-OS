@@ -20665,3 +20665,8 @@ AP034501/freeze接受exact9b/VR034501/43metadata/独立81；346固定GET实读re
 ## codex@host | 2026-10-09T19:49:37.770006+08:00 | ACI0347签收与ACI0348完整隐私后继接受盘点
 
 直接owner授权签收AP034701：唯一313c19b4a358838ad4567da3c26e7f874d397b49/Parent e37752f62f6308d6d8b9cdadbbaa653728a489ec/tree e2840789100fe7ce9e2e524369bd7e03de64db5b/独立VR034701/exact24/raw/self及新freeze；771仅归档。原PG27为实施证据，独立实际105采音/6重叠仓储/81合同及类型/治理证据分开，未虚构独立PG命令。按owner强调GitHub Pro OPTIONAL_NOT_A_GATE，当前任何开发/测试/交付/发布流程不能要求开通套餐，历史403/AP034601原件保留而后续付费前置被最新直接owner裁决覆盖；现有CI/独立复核/接受冻结/全量纳入/具体操作授权及回执保持，不伪造保护生效。下一ACI0348映射V1 W02/W24 REL01/REL03 B0，实际完成30真实接受/37必交/876业务/163控制、两项ACI0347业务变化的pin/原授权、203原件引用/30原WorkItem；真实Git重放7项拒绝、Linux/root161合同0失败0skip、3schema/治理/格式/ledger通过。首次非root合同检查的前置失败保留，按原Linux/root断言重跑全部，不弱化/跳过测试。业务/控制/schema/API/migration/依赖0变更，旧registry-selector/AP/VR/evidence/tag/共享源码保持；完整30卡/8批次与B1录音隐私修复mandatory RELEASE_PENDING/verification-release不漏。新盘点IMPLEMENTED/LOCAL_INVENTORY_TESTED待其他AI exact复核及自身owner AP，不自验收；依据既有SCOPE_INVENTORY_NOT_ACCEPTED合同，接受后再生成新的完整registry/原件根及独立接受/受控激活。Pro从此不列阻断，继续V1具备实际前置的软件任务；完整W11实体/ASR/runtime与W04/W12 PARTIAL、临床/许可/配置/签名/生产恢复/发布授权分别保持，GO_LIVE_WITHHELD。Medplum/ERP/知识/确认/tenant/权限/审计不变，无remote/CI触发/merge/push/deploy/SSH/Provider/Patient/生产DB/Clinic服务操作。建议karpathy-guidelines/独立复核协议。
+
+
+## codex@host | 2026-10-09T19:51:32.941783+08:00 | ACI0348提交原字节纠正
+
+首次未接受候选1fb05e4df1ed9907433575bba692310779a8e999的Git text=auto将新保管副本ACI0326 CRLF转LF，工作区原件与原引用hash没有变化，但提交blob须纠正。仅对本任务frozen-work-items目录声明-text并重新纳入原字节，旧已接受0326/313及首次candidate/final-check原件保持，新candidate-r2取代首次未接受候选作为唯一下一独立复核入口；不改业务/控制/规则/selector/registry，不自签，不用该归档纠正重写历史接受。
