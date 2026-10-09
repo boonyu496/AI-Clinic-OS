@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0345",
   "title": "W02/W24精确已接受源码受控远端推送与PR-CI回读",
   "construction_phase": "INTEGRATION",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -64,5 +64,9 @@
     "uri": "repo://.agents/work-items/evidence/ACI-0345-owner-execution-request.md",
     "integrity_sha256": "dc9220a5e51ee9a93685dbab6ec01b38c4682cbc564829fd9e01908cf9f6c372"
   },
-  "integrity_sha256": "d6ba44d52d6bda6f14604614e0ac1c90b777ea5727f9ff0e0605609a995bb2e2"
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0345.json",
+    "integrity_sha256": "ad04f81a92e5fe02f2e583b93467aac739527df3bbada8ef8895fba5909b0347"
+  },
+  "integrity_sha256": "a6601dda73108e4fc2311d27262850777842aa095d4612f11f814cb00e6a5533"
 }

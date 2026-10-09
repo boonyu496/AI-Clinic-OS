@@ -1,0 +1,156 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0345",
+  "correlation_id": "0345a001-2026-4316-a316-000000000002",
+  "causation_id": "0345a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0345-owner-execution-request.md",
+        "integrity_sha256": "dc9220a5e51ee9a93685dbab6ec01b38c4682cbc564829fd9e01908cf9f6c372",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Direct owner acceptance and continuation of mapped controlled branch27ref/draft PR task; no merge/deploy."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "0345a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0345-implementation-tests.json",
+      "integrity_sha256": "f8d3d158812ced2026b9d607dfd44437e69d488025784e8240e3054c3f9179be",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted-source remote publication/PR CI receipt; new metadata review and production/admin gates remain."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0345-CONTROLLED-REMOTE-PR-CI.md",
+      "integrity_sha256": "367921125a591666ff3793103ec21f18be7bba5795ff4f1e9a560d5f1c113fd7",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted-source remote publication/PR CI receipt; new metadata review and production/admin gates remain."
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0345-push-result.json",
+      "integrity_sha256": "5ad10eba918a9a20fd1c6026669c763bed78a105492d536288d67466b1c47ebd",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted-source remote publication/PR CI receipt; new metadata review and production/admin gates remain."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0345-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0345-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "签收AP034401；按冻结计划原子发布精确b131及27ref，draft PR3实际两CI success/main保持；保护403未验证，新345 metadata待独立复核，未merge/deploy。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0345-implementation-tests.json",
+      "integrity_sha256": "f8d3d158812ced2026b9d607dfd44437e69d488025784e8240e3054c3f9179be",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted-source remote publication/PR CI receipt; new metadata review and production/admin gates remain."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0345-CONTROLLED-REMOTE-PR-CI.md",
+      "integrity_sha256": "367921125a591666ff3793103ec21f18be7bba5795ff4f1e9a560d5f1c113fd7",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted-source remote publication/PR CI receipt; new metadata review and production/admin gates remain."
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0345-push-result.json",
+      "integrity_sha256": "5ad10eba918a9a20fd1c6026669c763bed78a105492d536288d67466b1c47ebd",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted-source remote publication/PR CI receipt; new metadata review and production/admin gates remain."
+    }
+  ],
+  "contracts_produced": [
+    "ControlledAcceptedSourceRemotePublicationAndRealPRCIReceipts@ACI0345"
+  ],
+  "risk_and_fallback": "管理员保护/required contexts403未验证，owner具体merge未授权；临床/配置/签名/恢复/runtime门禁保持。新345metadata自身VR/AP待办，GO_LIVE_WITHHELD。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "AP034401精确43/VR/raw/self/Parent/tree/freeze正确，旧证据保持；纠偏分支名来自实际冻结方案",
+      "发布前重新核main稳定祖先/完整远端ref，tag碰撞拒绝；只发布已接受b131及原27ref逐项精确SHA",
+      "draft PR精确head b131/base main，实际CI/run/check contexts与保护读取明确，失败保留定位最小修复方案，不改已接受候选",
+      "本新345只产生治理/执行证据，严格schema/治理/格式/ledger和共享保全，新metadata交另一AI复核"
+    ],
+    "blocked_by": [
+      "Independent exact ACI0345 metadata review and own owner acceptance",
+      "Admin main ruleset/required checks confirmation and specific owner merge authorization",
+      "Clinical/configuration/signature/batch/production DB/runtime gates"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0345-implementation-tests.json",
+      "integrity_sha256": "f8d3d158812ced2026b9d607dfd44437e69d488025784e8240e3054c3f9179be",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted-source remote publication/PR CI receipt; new metadata review and production/admin gates remain."
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0345-CONTROLLED-REMOTE-PR-CI.md",
+      "integrity_sha256": "367921125a591666ff3793103ec21f18be7bba5795ff4f1e9a560d5f1c113fd7",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted-source remote publication/PR CI receipt; new metadata review and production/admin gates remain."
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0345-owner-execution-request.md",
+      "integrity_sha256": "dc9220a5e51ee9a93685dbab6ec01b38c4682cbc564829fd9e01908cf9f6c372",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted-source remote publication/PR CI receipt; new metadata review and production/admin gates remain."
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "27d16089b6e7cb3b499002d053b41994ad2f9125567de89d3cfd05b80820a53f"
+}

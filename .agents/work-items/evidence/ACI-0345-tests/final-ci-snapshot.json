@@ -1,0 +1,316 @@
+{
+  "work_item_id": "ACI-0345",
+  "observation_utc": "2026-10-09T08:14:48.954384+00:00",
+  "pr_number": 3,
+  "pr_url": "https://github.com/boonyu496/AI-Clinic-OS/pull/3",
+  "head_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+  "base_sha": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+  "main_sha": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+  "draft": true,
+  "mergeable": true,
+  "mergeable_state": "clean",
+  "runs": [
+    {
+      "id": 37903006047,
+      "name": "Immutable Release Gates",
+      "path": ".github/workflows/immutable-release.yml",
+      "head_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "created_at": "2026-10-09T08:07:15Z",
+      "updated_at": "2026-10-09T08:08:06Z",
+      "html_url": "https://github.com/boonyu496/AI-Clinic-OS/actions/runs/37903006047",
+      "jobs": [
+        {
+          "id": 113729714082,
+          "name": "immutable-release-gates",
+          "head_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-10-09T08:07:18Z",
+          "completed_at": "2026-10-09T08:08:05Z",
+          "html_url": "https://github.com/boonyu496/AI-Clinic-OS/actions/runs/37903006047/job/113729714082",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run corepack enable",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run pnpm install --frozen-lockfile",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test immutable release rejection paths",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test external acceptance custody with real POSIX ownership",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate versioned successor source evidence without activation",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify accepted inclusion and release entry wiring",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "number": 17,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "number": 18,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "number": 19,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 37903005931,
+      "name": "Agent Governance",
+      "path": ".github/workflows/agent-governance.yml",
+      "head_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "created_at": "2026-10-09T08:07:15Z",
+      "updated_at": "2026-10-09T08:13:42Z",
+      "html_url": "https://github.com/boonyu496/AI-Clinic-OS/actions/runs/37903005931",
+      "jobs": [
+        {
+          "id": 113729713563,
+          "name": "agent-governance",
+          "head_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-10-09T08:07:18Z",
+          "completed_at": "2026-10-09T08:13:41Z",
+          "html_url": "https://github.com/boonyu496/AI-Clinic-OS/actions/runs/37903005931/job/113729713563",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Node",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Enable package manager",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Confirm package manager",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install locked dependencies",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate Agent governance schemas and policies",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate controlled work items and independent evidence declarations",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Test requirement coverage and evidence rejection cases",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Require registered changes and truthful requirement states",
+              "number": 10,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Scan first-party source for sensitive ordinary logs",
+              "number": 11,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate TLS, secret, port and recovery controls",
+              "number": 12,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run repository verification",
+              "number": 13,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup Node",
+              "number": 25,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout",
+              "number": 26,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "number": 27,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": 113729714082,
+      "name": "immutable-release-gates",
+      "head_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-10-09T08:07:18Z",
+      "completed_at": "2026-10-09T08:08:05Z",
+      "html_url": "https://github.com/boonyu496/AI-Clinic-OS/actions/runs/37903006047/job/113729714082",
+      "details_url": "https://github.com/boonyu496/AI-Clinic-OS/actions/runs/37903006047/job/113729714082"
+    },
+    {
+      "id": 113729713563,
+      "name": "agent-governance",
+      "head_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-10-09T08:07:18Z",
+      "completed_at": "2026-10-09T08:13:41Z",
+      "html_url": "https://github.com/boonyu496/AI-Clinic-OS/actions/runs/37903005931/job/113729713563",
+      "details_url": "https://github.com/boonyu496/AI-Clinic-OS/actions/runs/37903005931/job/113729713563"
+    }
+  ],
+  "branch_protection_http": 403,
+  "branch_rules_http": 403,
+  "branch_protection": null,
+  "branch_rules": null,
+  "requests": [
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/pulls/3",
+      "http_status": 200,
+      "error_body_logged": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/actions/runs?head_sha=b1311178a5c39b30ecafd990f5552f25ad7060b7&event=pull_request&per_page=100",
+      "http_status": 200,
+      "error_body_logged": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/actions/runs/37903006047/jobs?per_page=100",
+      "http_status": 200,
+      "error_body_logged": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/actions/runs/37903005931/jobs?per_page=100",
+      "http_status": 200,
+      "error_body_logged": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/commits/b1311178a5c39b30ecafd990f5552f25ad7060b7/check-runs?per_page=100",
+      "http_status": 200,
+      "error_body_logged": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/branches/main/protection",
+      "http_status": 403,
+      "error_body_logged": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/rules/branches/main",
+      "http_status": 403,
+      "error_body_logged": false
+    },
+    {
+      "method": "GET",
+      "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/branches/main",
+      "http_status": 200,
+      "error_body_logged": false
+    }
+  ],
+  "no_CI_logs_downloaded": true,
+  "all_get": true,
+  "no_merge_deploy": true,
+  "integrity_sha256": "5bb3e8c8429b154cd4cb9dc1c3fd19ec1fe126d3c5ae6d869077f64dbdbaab8d"
+}

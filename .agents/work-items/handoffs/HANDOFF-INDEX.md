@@ -355,4 +355,4 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 
 | ACI-0344 | ACCEPTED | verification-release | [激活与集成源码整包](ACI-0344.md) |
 
-| ACI-0345 | READY_FOR_IMPLEMENTATION | verification-release | [实际受控PR与CI](ACI-0345.md) |
+| ACI-0345 | AWAITING_VALIDATION | verification-release | [实际受控PR与CI](ACI-0345.md) |

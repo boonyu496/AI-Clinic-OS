@@ -1,0 +1,681 @@
+{
+  "work_item_id": "ACI-0345",
+  "result": "ACCEPTED_SOURCE_PUBLISHED_DRAFT_PR_REMOTE_CI_VERIFIED_NOT_MERGED_NOT_DEPLOYED",
+  "implementation_principal": "codex@host",
+  "accepted_remote_source": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+  "owner_acceptance": "AP-034401",
+  "remote_PR": {
+    "repository": "boonyu496/AI-Clinic-OS",
+    "number": 3,
+    "url": "https://github.com/boonyu496/AI-Clinic-OS/pull/3",
+    "head_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+    "head_ref": "codex/aci0344-remote-ci-integration-preflight",
+    "base_sha": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+    "base_ref": "main",
+    "draft": true,
+    "state": "open",
+    "created": true,
+    "maintainer_can_modify": false,
+    "created_at": "2026-10-09T08:07:11Z",
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/branches/main",
+        "http_status": 200,
+        "error_body_logged": false
+      },
+      {
+        "method": "GET",
+        "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/git/ref/heads/codex/aci0344-remote-ci-integration-preflight",
+        "http_status": 200,
+        "error_body_logged": false
+      },
+      {
+        "method": "GET",
+        "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/pulls?state=open&head=boonyu496%3Acodex%2Faci0344-remote-ci-integration-preflight&base=main&per_page=100",
+        "http_status": 200,
+        "error_body_logged": false
+      },
+      {
+        "method": "POST",
+        "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/pulls",
+        "http_status": 201,
+        "error_body_logged": false
+      }
+    ],
+    "connector_fallback": "GitHub connector USER_NOT_LOGGED_IN; existing managed Git credential used in memory for fixed repository REST only.",
+    "merge": false,
+    "deploy": false,
+    "secret_saved": false
+  },
+  "atomic_push": {
+    "work_item_id": "ACI-0345",
+    "accepted_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+    "push_exit_code": 0,
+    "main_before": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+    "main_after": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+    "main_unchanged": true,
+    "refs": [
+      {
+        "ref": "refs/heads/codex/aci0344-remote-ci-integration-preflight",
+        "expected_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+        "object_type": "commit",
+        "peeled_commit_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+        "exact_match": true
+      },
+      {
+        "ref": "refs/tags/freeze/aci-0314-w00-20261008",
+        "expected_sha": "b6590fdf43d4c5287989490347b8e7d004c8673c",
+        "object_type": "tag",
+        "peeled_commit_sha": "37b860b359e9b38fd2b36c30c641aff40ba9fbab",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "b6590fdf43d4c5287989490347b8e7d004c8673c",
+        "exact_match": true
+      },
+      {
+        "ref": "refs/tags/freeze/aci-0315-w01-20261008",
+        "expected_sha": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+        "object_type": "commit",
+        "peeled_commit_sha": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+        "exact_match": true
+      },
+      {
+        "ref": "refs/tags/freeze/aci-0316-w02-20261008",
+        "expected_sha": "75c4ecd327599a341beedc6abc680de73d3423ad",
+        "object_type": "commit",
+        "peeled_commit_sha": "75c4ecd327599a341beedc6abc680de73d3423ad",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "75c4ecd327599a341beedc6abc680de73d3423ad",
+        "exact_match": true
+      },
+      {
+        "ref": "refs/tags/freeze/aci-0317-w03-20261008",
+        "expected_sha": "94db7a0986b83654c1fba0fb53736980ad18a292",
+        "object_type": "commit",
+        "peeled_commit_sha": "94db7a0986b83654c1fba0fb53736980ad18a292",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "94db7a0986b83654c1fba0fb53736980ad18a292",
+        "exact_match": true
+      },
+      {
+        "ref": "refs/tags/freeze/aci-0318-w05-20261008",
+        "expected_sha": "2fa84b37413a02a346be6fbf90dd6587e452f9a8",
+        "object_type": "commit",
+        "peeled_commit_sha": "2fa84b37413a02a346be6fbf90dd6587e452f9a8",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "2fa84b37413a02a346be6fbf90dd6587e452f9a8",
+        "exact_match": true
+      },
+      {
+        "ref": "refs/tags/freeze/aci-0319-w07-20261008",
+        "expected_sha": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+        "object_type": "commit",
+        "peeled_commit_sha": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "1d8fe38edea54f217d8f8055e80c0c106cb41343",
+        "exact_match": true
+      },
+      {
+        "ref": "refs/tags/freeze/aci-0321-w11-20261008",
+        "expected_sha": "b2a90a3e64a1cab1a5c313eb83538f67843163c5",
+        "object_type": "commit",
+        "peeled_commit_sha": "b2a90a3e64a1cab1a5c313eb83538f67843163c5",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "b2a90a3e64a1cab1a5c313eb83538f67843163c5",
+        "exact_match": true
+      },
+      {
+        "ref": "refs/tags/freeze/aci-0324-w04-source-20261008",
+        "expected_sha": "945a4ea2062fe2dd9d12fc4fb976c64b82c6c7b0",
+        "object_type": "commit",
+        "peeled_commit_sha": "945a4ea2062fe2dd9d12fc4fb976c64b82c6c7b0",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "945a4ea2062fe2dd9d12fc4fb976c64b82c6c7b0",
+        "exact_match": true
+      },
+      {
+        "ref": "refs/tags/freeze/aci-0325-w04-readback-20261008",
+        "expected_sha": "caaef665c625913ce081ace9d555fb0dbb001704",
+        "object_type": "commit",
+        "peeled_commit_sha": "caaef665c625913ce081ace9d555fb0dbb001704",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "caaef665c625913ce081ace9d555fb0dbb001704",
+        "exact_match": true
+      },
+      {
+        "ref": "refs/tags/freeze/aci-0326-w04-source-preflight-20261008",
+        "expected_sha": "6379e5078a6d58f53d90e4a5c0a8f9e4e52dc935",
+        "object_type": "commit",
+        "peeled_commit_sha": "6379e5078a6d58f53d90e4a5c0a8f9e4e52dc935",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "6379e5078a6d58f53d90e4a5c0a8f9e4e52dc935",
+        "exact_match": true
+      },
+      {
+        "ref": "refs/tags/freeze/aci-0327-knowledge-provenance-20261008",
+        "expected_sha": "273f5263ac2ad6e8d0a27685ce011b32673ce437",
+        "object_type": "commit",
+        "peeled_commit_sha": "273f5263ac2ad6e8d0a27685ce011b32673ce437",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "273f5263ac2ad6e8d0a27685ce011b32673ce437",
+        "exact_match": true
+      },
+      {
+        "ref": "refs/tags/freeze/aci-0328-inclusion-preflight-20261008",
+        "expected_sha": "ea7740bca64742be901d39da165fc32702daec47",
+        "object_type": "commit",
+        "peeled_commit_sha": "ea7740bca64742be901d39da165fc32702daec47",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "ea7740bca64742be901d39da165fc32702daec47",
+        "exact_match": true
+      },
+      {
+        "ref": "refs/tags/freeze/aci-0329-versioned-accepted-scope-20261008",
+        "expected_sha": "8211e07bc0c353172f27692d50d85d8a153dd4c4",
+        "object_type": "commit",
+        "peeled_commit_sha": "8211e07bc0c353172f27692d50d85d8a153dd4c4",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "8211e07bc0c353172f27692d50d85d8a153dd4c4",
+        "exact_match": true
+      },
+      {
+        "ref": "refs/tags/freeze/aci-0330-accepted-scope-activation-20261008",
+        "expected_sha": "c4a6ca637b289a5c5de1346a31783ff20f56bdb3",
+        "object_type": "commit",
+        "peeled_commit_sha": "c4a6ca637b289a5c5de1346a31783ff20f56bdb3",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "c4a6ca637b289a5c5de1346a31783ff20f56bdb3",
+        "exact_match": true
+      },
+      {
+        "ref": "refs/tags/freeze/aci-0332-source-acceptance-custody-20261009",
+        "expected_sha": "cc489b4d01dbac20387a0841cee4593e0adb86f8",
+        "object_type": "commit",
+        "peeled_commit_sha": "cc489b4d01dbac20387a0841cee4593e0adb86f8",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "cc489b4d01dbac20387a0841cee4593e0adb86f8",
+        "exact_match": true
+      },
+      {
+        "ref": "refs/tags/freeze/aci-0333-control-scope-successor-20261009",
+        "expected_sha": "d1fd6102b45f7ce0582124ec69c8ec20628cf9de",
+        "object_type": "commit",
+        "peeled_commit_sha": "d1fd6102b45f7ce0582124ec69c8ec20628cf9de",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "d1fd6102b45f7ce0582124ec69c8ec20628cf9de",
+        "exact_match": true
+      },
+      {
+        "ref": "refs/tags/freeze/aci-0334-control-scope-activation-20261009",
+        "expected_sha": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+        "object_type": "commit",
+        "peeled_commit_sha": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+        "exact_match": true
+      },
+      {
+        "ref": "refs/tags/freeze/aci-0335-real-source-custody-20261009",
+        "expected_sha": "b57ce92817dbb17decce2525b1ac02ee428d2fe2",
+        "object_type": "commit",
+        "peeled_commit_sha": "b57ce92817dbb17decce2525b1ac02ee428d2fe2",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "b57ce92817dbb17decce2525b1ac02ee428d2fe2",
+        "exact_match": true
+      },
+      {
+        "ref": "refs/tags/freeze/aci-0336-offline-source-restore-20261009",
+        "expected_sha": "8569e68d362ca698cf566b129168de6780f5c106",
+        "object_type": "commit",
+        "peeled_commit_sha": "8569e68d362ca698cf566b129168de6780f5c106",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "8569e68d362ca698cf566b129168de6780f5c106",
+        "exact_match": true
+      },
+      {
+        "ref": "refs/tags/freeze/aci-0337-remote-ci-readonly-20261009",
+        "expected_sha": "adbd41a954b725d30967f6209be9b68329d8dd9b",
+        "object_type": "commit",
+        "peeled_commit_sha": "adbd41a954b725d30967f6209be9b68329d8dd9b",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "adbd41a954b725d30967f6209be9b68329d8dd9b",
+        "exact_match": true
+      },
+      {
+        "ref": "refs/tags/freeze/aci-0338-remote-ci-safe-diagnosis-20261009",
+        "expected_sha": "224957d0d9c537396a280a3ffdf0b03415977110",
+        "object_type": "commit",
+        "peeled_commit_sha": "224957d0d9c537396a280a3ffdf0b03415977110",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "224957d0d9c537396a280a3ffdf0b03415977110",
+        "exact_match": true
+      },
+      {
+        "ref": "refs/tags/freeze/aci-0339-precise-format-remediation-20261009",
+        "expected_sha": "d64da298a7d430b266d2baa716e99b7ca610639b",
+        "object_type": "commit",
+        "peeled_commit_sha": "d64da298a7d430b266d2baa716e99b7ca610639b",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "d64da298a7d430b266d2baa716e99b7ca610639b",
+        "exact_match": true
+      },
+      {
+        "ref": "refs/tags/freeze/aci-0340-complete-ci-remediation-20261009",
+        "expected_sha": "c37fdf8a78093b121a34709ef151243783037fa7",
+        "object_type": "commit",
+        "peeled_commit_sha": "c37fdf8a78093b121a34709ef151243783037fa7",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "c37fdf8a78093b121a34709ef151243783037fa7",
+        "exact_match": true
+      },
+      {
+        "ref": "refs/tags/freeze/aci-0341-accepted-successor-inventory-20261009",
+        "expected_sha": "ef1dfe5b2a3a37c3db131ff37d74e2f7377890a1",
+        "object_type": "commit",
+        "peeled_commit_sha": "ef1dfe5b2a3a37c3db131ff37d74e2f7377890a1",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "ef1dfe5b2a3a37c3db131ff37d74e2f7377890a1",
+        "exact_match": true
+      },
+      {
+        "ref": "refs/tags/freeze/aci-0342-complete-accepted-scope-20261009",
+        "expected_sha": "e59dceb54f027e17bba0aaa0a28dd67bc0d2372b",
+        "object_type": "commit",
+        "peeled_commit_sha": "e59dceb54f027e17bba0aaa0a28dd67bc0d2372b",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "e59dceb54f027e17bba0aaa0a28dd67bc0d2372b",
+        "exact_match": true
+      },
+      {
+        "ref": "refs/tags/freeze/aci-0343-integrated-source-20261009",
+        "expected_sha": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+        "object_type": "commit",
+        "peeled_commit_sha": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "c6204ff88028dda29aaebffa38bfb30507bda3fa",
+        "exact_match": true
+      },
+      {
+        "ref": "refs/tags/freeze/drug-import-go-live-20261007",
+        "expected_sha": "b0c4473471033ae7e8f7e628f64e80c3ada23e33",
+        "object_type": "tag",
+        "peeled_commit_sha": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+        "before": null,
+        "action": "CREATE_MISSING_IMMUTABLE_REF",
+        "after": "b0c4473471033ae7e8f7e628f64e80c3ada23e33",
+        "exact_match": true
+      }
+    ],
+    "unrelated_remote_refs_preserved": true,
+    "atomic": true,
+    "forced": false,
+    "new_345_metadata_pushed": false,
+    "remote_mutated": true,
+    "merge": false,
+    "deploy": false,
+    "secret_saved": false,
+    "integrity_sha256": "0cc9a9622042d5b44f8ef0d8c6e80151b30609046f142c653bac8c5817702f2b"
+  },
+  "real_remote_ci": {
+    "work_item_id": "ACI-0345",
+    "observation_utc": "2026-10-09T08:14:48.954384+00:00",
+    "pr_number": 3,
+    "pr_url": "https://github.com/boonyu496/AI-Clinic-OS/pull/3",
+    "head_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+    "base_sha": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+    "main_sha": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+    "draft": true,
+    "mergeable": true,
+    "mergeable_state": "clean",
+    "runs": [
+      {
+        "id": 37903006047,
+        "name": "Immutable Release Gates",
+        "path": ".github/workflows/immutable-release.yml",
+        "head_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+        "status": "completed",
+        "conclusion": "success",
+        "event": "pull_request",
+        "created_at": "2026-10-09T08:07:15Z",
+        "updated_at": "2026-10-09T08:08:06Z",
+        "html_url": "https://github.com/boonyu496/AI-Clinic-OS/actions/runs/37903006047",
+        "jobs": [
+          {
+            "id": 113729714082,
+            "name": "immutable-release-gates",
+            "head_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-10-09T08:07:18Z",
+            "completed_at": "2026-10-09T08:08:05Z",
+            "html_url": "https://github.com/boonyu496/AI-Clinic-OS/actions/runs/37903006047/job/113729714082",
+            "steps": [
+              {
+                "name": "Set up job",
+                "number": 1,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "number": 2,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Run actions/setup-node@v4",
+                "number": 3,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Run corepack enable",
+                "number": 4,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Run pnpm install --frozen-lockfile",
+                "number": 5,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Test immutable release rejection paths",
+                "number": 6,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Test external acceptance custody with real POSIX ownership",
+                "number": 7,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Validate versioned successor source evidence without activation",
+                "number": 8,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Verify accepted inclusion and release entry wiring",
+                "number": 9,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Run actions/setup-node@v4",
+                "number": 17,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "number": 18,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "number": 19,
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 37903005931,
+        "name": "Agent Governance",
+        "path": ".github/workflows/agent-governance.yml",
+        "head_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+        "status": "completed",
+        "conclusion": "success",
+        "event": "pull_request",
+        "created_at": "2026-10-09T08:07:15Z",
+        "updated_at": "2026-10-09T08:13:42Z",
+        "html_url": "https://github.com/boonyu496/AI-Clinic-OS/actions/runs/37903005931",
+        "jobs": [
+          {
+            "id": 113729713563,
+            "name": "agent-governance",
+            "head_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-10-09T08:07:18Z",
+            "completed_at": "2026-10-09T08:13:41Z",
+            "html_url": "https://github.com/boonyu496/AI-Clinic-OS/actions/runs/37903005931/job/113729713563",
+            "steps": [
+              {
+                "name": "Set up job",
+                "number": 1,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Checkout",
+                "number": 2,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Setup Node",
+                "number": 3,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Enable package manager",
+                "number": 4,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Confirm package manager",
+                "number": 5,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Install locked dependencies",
+                "number": 6,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Validate Agent governance schemas and policies",
+                "number": 7,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Validate controlled work items and independent evidence declarations",
+                "number": 8,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Test requirement coverage and evidence rejection cases",
+                "number": 9,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Require registered changes and truthful requirement states",
+                "number": 10,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Scan first-party source for sensitive ordinary logs",
+                "number": 11,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Validate TLS, secret, port and recovery controls",
+                "number": 12,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Run repository verification",
+                "number": 13,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Setup Node",
+                "number": 25,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Checkout",
+                "number": 26,
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "number": 27,
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "id": 113729714082,
+        "name": "immutable-release-gates",
+        "head_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-10-09T08:07:18Z",
+        "completed_at": "2026-10-09T08:08:05Z",
+        "html_url": "https://github.com/boonyu496/AI-Clinic-OS/actions/runs/37903006047/job/113729714082",
+        "details_url": "https://github.com/boonyu496/AI-Clinic-OS/actions/runs/37903006047/job/113729714082"
+      },
+      {
+        "id": 113729713563,
+        "name": "agent-governance",
+        "head_sha": "b1311178a5c39b30ecafd990f5552f25ad7060b7",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-10-09T08:07:18Z",
+        "completed_at": "2026-10-09T08:13:41Z",
+        "html_url": "https://github.com/boonyu496/AI-Clinic-OS/actions/runs/37903005931/job/113729713563",
+        "details_url": "https://github.com/boonyu496/AI-Clinic-OS/actions/runs/37903005931/job/113729713563"
+      }
+    ],
+    "branch_protection_http": 403,
+    "branch_rules_http": 403,
+    "branch_protection": null,
+    "branch_rules": null,
+    "requests": [
+      {
+        "method": "GET",
+        "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/pulls/3",
+        "http_status": 200,
+        "error_body_logged": false
+      },
+      {
+        "method": "GET",
+        "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/actions/runs?head_sha=b1311178a5c39b30ecafd990f5552f25ad7060b7&event=pull_request&per_page=100",
+        "http_status": 200,
+        "error_body_logged": false
+      },
+      {
+        "method": "GET",
+        "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/actions/runs/37903006047/jobs?per_page=100",
+        "http_status": 200,
+        "error_body_logged": false
+      },
+      {
+        "method": "GET",
+        "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/actions/runs/37903005931/jobs?per_page=100",
+        "http_status": 200,
+        "error_body_logged": false
+      },
+      {
+        "method": "GET",
+        "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/commits/b1311178a5c39b30ecafd990f5552f25ad7060b7/check-runs?per_page=100",
+        "http_status": 200,
+        "error_body_logged": false
+      },
+      {
+        "method": "GET",
+        "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/branches/main/protection",
+        "http_status": 403,
+        "error_body_logged": false
+      },
+      {
+        "method": "GET",
+        "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/rules/branches/main",
+        "http_status": 403,
+        "error_body_logged": false
+      },
+      {
+        "method": "GET",
+        "url": "https://api.github.com/repos/boonyu496/AI-Clinic-OS/branches/main",
+        "http_status": 200,
+        "error_body_logged": false
+      }
+    ],
+    "no_CI_logs_downloaded": true,
+    "all_get": true,
+    "no_merge_deploy": true
+  },
+  "expected_actual_check_contexts": [
+    "agent-governance",
+    "immutable-release-gates"
+  ],
+  "checks_actually_required_by_admin_rules": "UNVERIFIED_403",
+  "new_345_metadata_pushed": false,
+  "local_source_control_inputs_preserved": 1039,
+  "application_tests_typecheck_build_local_rerun": false,
+  "reason_not_rerun": "Metadata-only successor; actual accepted b131 PR CI completed full workflows. Previous local fullverify evidence remains bound to667a27ee with77 real-boundary skips. No new clinical E2E/third-party DB proof.",
+  "new_candidate_independent_review": "PENDING",
+  "merge": false,
+  "auto_merge": false,
+  "protection_modified": false,
+  "deploy": false,
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "b7fa2b607273b548e095d8e000ce10e9a60f144a6c4da91e940522effcb0c54e"
+}

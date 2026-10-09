@@ -1,0 +1,18 @@
+{
+  "work_item_id": "ACI-0345",
+  "failures": [
+    {
+      "gate": "check-handoffs",
+      "message": "missing 更新日志 heading",
+      "repair": "Append mandatory heading and actual progress; existing history unchanged."
+    },
+    {
+      "gate": "check-request-fulfillment",
+      "message": "ledger allowed_change_paths pattern mismatch for ACI-0345-*",
+      "repair": "Remove only new invalid broad metadata glob and register each actual metadata path exactly; no checker/schema changes."
+    }
+  ],
+  "remote_head_affected": false,
+  "accepted_b131_unchanged": true,
+  "integrity_sha256": "784ccf493429cf6eee149559cb7b3164d6f75f390f82f80c27acb0728cab61f5"
+}
