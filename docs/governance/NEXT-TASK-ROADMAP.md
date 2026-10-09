@@ -445,3 +445,8 @@ AP-033401/freeze固定e5cb365b，来源23/873/160本地闭环。0335准备4份�
 ## ACI-0335签收与ACI-0336源码恢复准备
 
 AP-033501/freeze接受b57原件准备。0336把原exact source e5及冻结来源/真实接受材料转为自包含离线材料，新repo无旧objects依赖恢复SHA/tree/tag/AP图/scope23与150/损坏负例通过；源码恢复不当生产DB/RPO/RTO/BACKUP_RESTORE。下一不同AI exact复核再所有者；实际config/临床资料/签名/批次/DB及运行恢复前置分别满足，不build/push/merge/deploy/SSH。
+
+
+## ACI-0336签收与ACI-0337真实remote前置
+
+AP-033601/freeze接受8569源码材料恢复。0337真实GET发现main包含差异/缺immutable release workflow/最终verify失败、保护403/source422访问边界。下一不同AI exact复核只读证据，再受控干净保护集成候选及具体CI子项诊断，写remote/触发CI/PR/push/merge/admin保护变更须具体授权，不从本读取扩推。真实配置/临床资料/签名/恢复/批次/runtime门禁继续保持。

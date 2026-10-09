@@ -20585,3 +20585,8 @@ AP-033401/freeze签收原e5cb365b/独立VR/exact35/raw/self/tag；新0335AWAITIN
 ## codex@host | 2026-10-09T01:54:15.070406+00:00 | ACI-0335签收与ACI-0336离线源码材料恢复
 
 AP-033501/freeze签收原b57/独立VR/exact43/raw/self/tag；新0336AWAITING_VALIDATION。保留0335带对象alternates副本，用自包含离线bundle 29738377 bytes/19冻refs与真实接受材料，在新/var/tmp/clinic-aci0336-offline repo无外部objects/alternates恢复e5/tree、full fsck/tag/源Git干净/AP回读23/873/160和readonly POSIX通过；损坏bundle/改index拒绝、150合同PASS/0skip。源材料恢复不是生产DB/真实backup/RPO/RTO签字，未签名digest非批准，缺signature保持拒绝，不调用deploymentPreflight。无代码/临床/DB/API/权限/审计/归属/依赖变化，不改旧Root/AP/VR/tag/0335包/selector/global Git/sharedindex，不build/push/merge/deploy/SSH/provider/Patient/生产DB、不动Clinic服务；精确新候选/治理/共享保全另补记。下一非实施者复核再所有者，实际configuration/临床资料/签名/批次/生产DB恢复/运行前置独立满足；B1七项/W04-W12 PARTIAL、GO_LIVE_WITHHELD。建议karpathy-guidelines。
+
+
+## codex@host | 2026-10-09T02:37:28.592775+00:00 | ACI-0336签收与ACI-0337真实remote对账
+
+AP-033601/freeze签收原8569/独立VR/exact38/raw/self/tag，仅源材料恢复。新0337AWAITING_VALIDATION；既有GitHub private repo全部GET，不触发/改remote/输出保存凭据/headers/错误body或CI日志。实际main 1c9522e60d0894de447ddf71324cc75f0e9a301c稳定/full tree，对accepted e5业务707同/77缺/89异、控制124同/24缺/12异，immutable release workflow缺；当前head CI failure，job steps只最终Run repository verification失败，细子项未定位。保护/rules403未核验不当无保护证明，e5 commit API422不可达不推定隐历史无存在；本地150非remoteCI，固定snapshot重放与4负例通过。没有控制/业务/schema/服务/医疗归属/确认/权限/审计变更，不build/push/merge/deploy/SSH/provider/Patient/生产DB；精确候选/治理/共享保全另补记。下一非实施者复核真实读结果，再受控干净集成/CI失败子项诊断；remote写入及CI触发/规则变更需具体授权，B1七项/W04-W12 PARTIAL、GO_LIVE_WITHHELD。建议karpathy-guidelines；CI明确返修可用diagnosing-bugs。

@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "candidate": "8569e68d362ca698cf566b129168de6780f5c106",
+  "paths": 38,
+  "acceptance": "AP-033601",
+  "tag": "freeze/aci-0336-offline-source-restore-20261009",
+  "production_backup_restore": false,
+  "deployment_authorized": false
+}

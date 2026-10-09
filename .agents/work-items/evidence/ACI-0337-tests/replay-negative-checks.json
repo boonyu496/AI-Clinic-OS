@@ -1,0 +1,22 @@
+[
+  {
+    "case": "unstable_head",
+    "exit_code": 1,
+    "rejected": true
+  },
+  {
+    "case": "truncated_tree",
+    "exit_code": 1,
+    "rejected": true
+  },
+  {
+    "case": "invalid_blob",
+    "exit_code": 1,
+    "rejected": true
+  },
+  {
+    "case": "duplicate_path",
+    "exit_code": 1,
+    "rejected": true
+  }
+]

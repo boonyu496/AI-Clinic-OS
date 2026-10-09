@@ -337,4 +337,6 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 
 | ACI-0335 | ACCEPTED | [真实source外部原件包准备](./ACI-0335.md) | codex@host |
 
-| ACI-0336 | AWAITING_VALIDATION | [离线源码材料独立恢复](./ACI-0336.md) | codex@host |
+| ACI-0336 | ACCEPTED | [离线源码材料独立恢复](./ACI-0336.md) | codex@host |
+
+| ACI-0337 | AWAITING_VALIDATION | [真实remote main/CI/保护只读对账](./ACI-0337.md) | codex@host |

@@ -1,0 +1,70 @@
+{
+  "work_item_id": "ACI-0337",
+  "implementation_principal": "codex@host",
+  "result": "ACTUAL_REMOTE_READONLY_RECONCILIATION_COMPLETE_RELEASE_BLOCKED",
+  "repository": "boonyu496/AI-Clinic-OS",
+  "observation_utc": "2026-10-09T02:24:45.889907+00:00",
+  "remote_head": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+  "accepted_source": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+  "tree_comparison": {
+    "business": {
+      "required_paths": 873,
+      "same": 707,
+      "missing": 77,
+      "changed": 89
+    },
+    "controls": {
+      "required_paths": 160,
+      "same": 124,
+      "missing": 24,
+      "changed": 12
+    }
+  },
+  "remote_ci_head_conclusion": "failure",
+  "failed_job_step": [
+    "Run repository verification"
+  ],
+  "remote_immutable_release_workflow": "ABSENT_IN_COMPLETE_TREE_AND_WORKFLOW_LIST",
+  "protection_api": 403,
+  "rules_api": 403,
+  "protection_verified": false,
+  "accepted_source_commit_api": 422,
+  "fixed_snapshot_replay_equal": true,
+  "snapshot_negatives": 4,
+  "local_contract_tests": 150,
+  "remote_ci_triggered": false,
+  "remote_mutated": false,
+  "secret_saved_or_logged": false,
+  "ci_logs_downloaded": false,
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0337-tests/github-snapshot-sanitized.json",
+      "integrity_sha256": "3f31b835181ed73d7f9d3472a04a0612f348ed719b75c92261a4408ebc3e6d65"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0337-tests/reconcile-result.json",
+      "integrity_sha256": "8ccfe65e246e14571528b877e8ccd92c2ec6762e67e8b15727f9972c6f354cac"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0337-tests/reconcile-replay.json",
+      "integrity_sha256": "8ccfe65e246e14571528b877e8ccd92c2ec6762e67e8b15727f9972c6f354cac"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0337-tests/remote-run-steps.json",
+      "integrity_sha256": "e367514ce101bb2ff6e1956043adb4d6e65d334ad785f260cd576b228e8167ad"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0337-tests/replay-negative-checks.json",
+      "integrity_sha256": "2aa706e3ef82dbd0af39101cb30449ebc5fb9c9907aeb5edf864dbb6ec2be071"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0337-tests/local-contract-tests.txt",
+      "integrity_sha256": "3f5745b2207afd39c0fd071a0bd56838c84373edd01b0d7baa2a6631dc1bfe48"
+    }
+  ],
+  "independent_review": "PENDING",
+  "no_build": true,
+  "no_deploy": true,
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "73344fc7d97c5aa9c3d33f54557a319b783b1d738a6b218d00b5ead9f6db482a"
+}

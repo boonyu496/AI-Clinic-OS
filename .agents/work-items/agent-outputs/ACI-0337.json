@@ -1,0 +1,142 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0337",
+  "correlation_id": "0337a001-2026-4316-a316-000000000002",
+  "causation_id": "0337a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0337-owner-execution-request.md",
+        "integrity_sha256": "8071b3990c355504505b3967b64fb39a31645f00130e5e12ba903bd899c34e08",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "直接下一任务授权，现有origin远端CI/源码GET只读，不触发或修改"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "0337a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0337-implementation-tests.json",
+      "integrity_sha256": "ea70d397ec5eec1d50607100f78661abce58d58596bd31329fb6264933548f85",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实GitHub GET及固定源OID对照、访问失败边界，无凭据/CI日志或remote修改"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0337-REMOTE-CI-READONLY-RECONCILIATION.md",
+      "integrity_sha256": "fe6a44bcc28945f1f5fdcb009c8113c2cfd8aca541609808d97e36f81b7eae55",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实GitHub GET及固定源OID对照、访问失败边界，无凭据/CI日志或remote修改"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0337-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0337-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "真实private GitHub main/CI/保护只读GET：main业务77缺/89异、控制24缺/12异，未有immutable release工作流；现main治理CI失败在Run repository verification，保护403未核验，新source不可达/无CI证据；固定快照重放/四负例与本地150通过，未改远端。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0337-implementation-tests.json",
+      "integrity_sha256": "ea70d397ec5eec1d50607100f78661abce58d58596bd31329fb6264933548f85",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实GitHub GET及固定源OID对照、访问失败边界，无凭据/CI日志或remote修改"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0337-REMOTE-CI-READONLY-RECONCILIATION.md",
+      "integrity_sha256": "fe6a44bcc28945f1f5fdcb009c8113c2cfd8aca541609808d97e36f81b7eae55",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实GitHub GET及固定源OID对照、访问失败边界，无凭据/CI日志或remote修改"
+    }
+  ],
+  "contracts_produced": [
+    "RemoteSourceCIReadonlyReconciliation@ACI0337"
+  ],
+  "risk_and_fallback": "旧headCI或本地PASS不能推定accepted source remote通过；403不当无保护证明，字节diff不当临床功能FAIL；保护集成/具体CI失败/署名/临床/生产门禁需独立处理，秘密不输出或保存。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "AP-033601/独立VR/exact38/raw/self/tag绑定，原共享保全",
+      "actual GET repo/default main SHA/full tree逐项对照873业务/160控制与accepted source，误差/缺项不提升状态",
+      "实际CI/workflows/checks/保护与无法访问分别记录；不把old SHA绿CI当新候选通过、不触发或改变远端",
+      "固定响应证据可重放，schema/治理/精确新候选/中文交接齐备，秘密不输出/不落盘，新候选独立复核"
+    ],
+    "blocked_by": [
+      "Independent actual remote reconciliation review and owner acceptance",
+      "Governed protected integration/CI failure diagnosis and specifically authorized remote changes",
+      "Actual clinical/source/configuration/signature/production DB recovery/batch/runtime gates"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0337-implementation-tests.json",
+      "integrity_sha256": "ea70d397ec5eec1d50607100f78661abce58d58596bd31329fb6264933548f85",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实GitHub GET及固定源OID对照、访问失败边界，无凭据/CI日志或remote修改"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0337-REMOTE-CI-READONLY-RECONCILIATION.md",
+      "integrity_sha256": "fe6a44bcc28945f1f5fdcb009c8113c2cfd8aca541609808d97e36f81b7eae55",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实GitHub GET及固定源OID对照、访问失败边界，无凭据/CI日志或remote修改"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0337-owner-execution-request.md",
+      "integrity_sha256": "8071b3990c355504505b3967b64fb39a31645f00130e5e12ba903bd899c34e08",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实GitHub GET及固定源OID对照、访问失败边界，无凭据/CI日志或remote修改"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "77af0009490c5f0ed9423f2f1305135e6bd07fa118109fc6561fb1731f7f516f"
+}

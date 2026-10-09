@@ -168,3 +168,8 @@ AP-033401冻结e5cb365b来源metadata；[真实外部原件包准备](./governan
 ## ACI-0335签收与ACI-0336离线材料恢复
 
 AP-033501冻结b57ce928；[自包含源码/接受材料恢复](./governance/ACI-0336-OFFLINE-SOURCE-RESTORE.md)（DRAFT/待独立复核）约28.4MiB/19冻refs在无alternates新repo恢复same exact源/原件，150通过。不是生产DB/backup restore或构建部署验收。
+
+
+## ACI-0336签收与ACI-0337真实remote对账
+
+AP-033601冻结8569源材料恢复；[远端main/CI/保护只读对账](./governance/ACI-0337-REMOTE-CI-READONLY-RECONCILIATION.md)（DRAFT/待独立复核）实际main业务77缺/89异、控制24缺/12异，release工作流缺/CI失败/保护403未核验，不推送合并或上线。
