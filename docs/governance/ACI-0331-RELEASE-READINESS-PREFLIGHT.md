@@ -8,15 +8,15 @@
 
 ## B1阻断（3项登记软件接受、7项不满足完整接受）
 
-| 任务 | 冻结源状态 | 必须补齐 |
-| --- | --- | --- |
-| W04 诊断目录/回读 | TESTED，完整W04 PARTIAL | 有权提供方官方现行全量原件、许可/诊所适用及医师纳入；实际FHIR Condition回读 |
-| W06 处方原操作恢复 | NOT_STARTED | W04/W05满足后登记最小原键保存/丢应答恢复修复和安全/审计/FHIR验证 |
-| W08 接诊/药品选择/确认 | NOT_STARTED | W04/W06/W07满足后按已接受交互合同补UI/API实际走查 |
-| W09 收费绑定/金额 | NOT_STARTED | W06/W07满足后患者/Encounter绑定、minor units与ERP对账 |
-| W10 已签方发药/回读 | NOT_STARTED | W06/W09满足后医师确认、ERP FEFO/账本、原键恢复与审计 |
-| W11 手机采音版本 | TESTED，完整W11 PARTIAL | 自测/合成补测与软件接受之外，实体设备、真实ASR/privacy/OIDC/runtime验证 |
-| W23A 角色/范围/审计 | NOT_STARTED | W03/W10满足后四角色真实范围/会话撤销/审计失败负例 |
+| 任务                   | 冻结源状态              | 必须补齐                                                                    |
+| ---------------------- | ----------------------- | --------------------------------------------------------------------------- |
+| W04 诊断目录/回读      | TESTED，完整W04 PARTIAL | 有权提供方官方现行全量原件、许可/诊所适用及医师纳入；实际FHIR Condition回读 |
+| W06 处方原操作恢复     | NOT_STARTED             | W04/W05满足后登记最小原键保存/丢应答恢复修复和安全/审计/FHIR验证            |
+| W08 接诊/药品选择/确认 | NOT_STARTED             | W04/W06/W07满足后按已接受交互合同补UI/API实际走查                           |
+| W09 收费绑定/金额      | NOT_STARTED             | W06/W07满足后患者/Encounter绑定、minor units与ERP对账                       |
+| W10 已签方发药/回读    | NOT_STARTED             | W06/W09满足后医师确认、ERP FEFO/账本、原键恢复与审计                        |
+| W11 手机采音版本       | TESTED，完整W11 PARTIAL | 自测/合成补测与软件接受之外，实体设备、真实ASR/privacy/OIDC/runtime验证     |
+| W23A 角色/范围/审计    | NOT_STARTED             | W03/W10满足后四角色真实范围/会话撤销/审计失败负例                           |
 
 W03/W05/W07登记软件OWNER_ACCEPTED，实际生产部署未证明。完整W12仍PARTIAL，不越过W13/W16；其余批次逐任务状态/依赖及下一动作均见readiness-result.json，不削减全30需求或20个已接受项。
 

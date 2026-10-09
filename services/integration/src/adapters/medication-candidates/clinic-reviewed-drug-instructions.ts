@@ -1,4 +1,10 @@
 import { isOfficialKnowledgeSourceKind } from "../../domain/knowledge-profile.js";
+import {
+  canUseDrugInstructionSource,
+  drugInstructionMatchesSource,
+  hasIndependentDrugInstructionReview,
+  hasValidKnowledgeReleaseSource,
+} from "../../domain/knowledge-provenance.js";
 import type { StructuredDrugInstruction } from "../../domain/knowledge-drug-instruction.js";
 import type { KnowledgeReferenceCatalogRepository } from "../../ports/knowledge-reference-catalog-repository.js";
 import type {
@@ -15,24 +21,42 @@ export async function loadClinicReviewedDrugInstructions(input: {
     tenantId: input.tenantId,
     clinicId: input.clinicId,
   });
-  const officialReleaseIds = releases
-    .filter(
-      (release) =>
-        release.tenantId === input.tenantId &&
-        release.clinicId === input.clinicId &&
-        release.status === "ACTIVE" &&
-        release.reviewStatus === "APPROVED" &&
-        isOfficialKnowledgeSourceKind(release.sourceKind),
-    )
-    .map((release) => release.id);
+  const usableReleases = releases.filter(
+    (release) =>
+      release.tenantId === input.tenantId &&
+      release.clinicId === input.clinicId &&
+      release.status === "ACTIVE" &&
+      release.reviewStatus === "APPROVED" &&
+      canUseDrugInstructionSource(release) &&
+      hasValidKnowledgeReleaseSource(release, new Date(), true),
+  );
   const listed = await Promise.all(
-    officialReleaseIds.map((releaseId) =>
-      input.repository.listDrugInstructionsByRelease({
+    usableReleases.map(async (release) => {
+      const scope = {
         tenantId: input.tenantId,
         clinicId: input.clinicId,
-        releaseId,
-      }),
-    ),
+        releaseId: release.id,
+      };
+      const [instructions, products] = await Promise.all([
+        input.repository.listDrugInstructionsByRelease(scope),
+        input.repository.listDrugs(scope),
+      ]);
+      return instructions.filter(
+        (instruction) =>
+          instruction.releaseId === release.id &&
+          hasIndependentDrugInstructionReview(instruction, release) &&
+          drugInstructionMatchesSource(
+            instruction,
+            release,
+            products.filter(
+              (product) =>
+                product.tenantId === input.tenantId &&
+                product.clinicId === input.clinicId &&
+                product.releaseId === release.id,
+            ),
+          ),
+      );
+    }),
   );
   return listed
     .flat()

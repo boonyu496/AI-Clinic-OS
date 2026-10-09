@@ -26,7 +26,6 @@ accepted-scope-active.json是版本选择器，属于Git候选。未提交选择
 
 数据归属及安全：没有Patient/FHIR/ERP写入、Provider、生产DB/SSH或新依赖。Medplum临床、ERP运营和知识层归属不变；医师确认/许可/权限/租户/审计要求不减弱。没有业务测试替代临床审核：W04/W12仍PARTIAL，W06/W13/W16不越过，GO_LIVE_WITHHELD。
 
-
 ## 续接收尾证据
 
 前一Codex因额度中断。已补齐累计0320/0321原始授权工单关联：只有接受候选中原工单与授权原字节均相同，且原allowed_paths覆盖该路径，才允许作为来源见证；未扩大0321工单权限。任务请求中的前工单遗留条款已改为本任务合同并重算hash。原70项门禁与新26项合同测试通过、0 skip；真实source-only核对873路径/20必交项通过。实际release入口和build函数均因activation=null返回RELEASE_SCOPE_AWAITING_ACCEPTANCE，未进入构建、未生成工件。此为实施自测，不能替代独立复核。

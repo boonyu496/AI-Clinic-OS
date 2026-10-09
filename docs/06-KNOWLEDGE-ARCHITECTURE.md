@@ -106,7 +106,6 @@ Integration 迁移 `0048_knowledge_reference_catalog.sql` 增加平台知识参�
 - 生效说明书查询（`findActiveDrugInstruction` 与 `GET /v1/knowledge/drugs/:drugCode/instruction`）要求说明书所属批次处于 `ACTIVE + APPROVED` 且说明书行本身处于 `APPROVED`。GET 查询接口必须执行主体解析与权限校验，未授权请求拒绝（403）。
 - 说明书数据作为诊所范围知识参考层，绝不持久化为 Medplum 患者事实记录或第二套患者数据。
 
-
 ## ACI-0327 软件后继（DRAFT，待独立复核）
 
 来源可信性、许可用途、说明书独立审核和历史行失败关闭合同；新增迁移0078，不更改事实归属。见 [来源返修合同](./governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md)。

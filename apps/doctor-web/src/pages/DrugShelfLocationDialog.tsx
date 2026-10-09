@@ -85,7 +85,10 @@ export function DrugShelfLocationDialog({
       role="dialog"
       tabIndex={-1}
     >
-      <section className="dialog-card shelf-location-dialog" style={{ maxWidth: 520 }}>
+      <section
+        className="dialog-card shelf-location-dialog"
+        style={{ maxWidth: 520 }}
+      >
         <header className="dialog-header">
           <div>
             <p className="eyebrow">物理位置维护</p>
@@ -111,12 +114,18 @@ export function DrugShelfLocationDialog({
               marginTop: "0.5rem",
             }}
           >
-            <strong>边界说明</strong>：物理摆放位置（柜/层/格）仅用于日常快速找药。ERP 仓库仍为库存账面余额与批次扣减的唯一事实源。货位未登记绝不阻断发药或进货。
+            <strong>边界说明</strong>
+            ：物理摆放位置（柜/层/格）仅用于日常快速找药。ERP
+            仓库仍为库存账面余额与批次扣减的唯一事实源。货位未登记绝不阻断发药或进货。
           </div>
         </div>
 
         {error && (
-          <div className="drug-catalog-error" role="alert" style={{ marginBottom: "1rem" }}>
+          <div
+            className="drug-catalog-error"
+            role="alert"
+            style={{ marginBottom: "1rem" }}
+          >
             <strong>保存失败</strong>
             <span>{error}</span>
           </div>
@@ -130,7 +139,11 @@ export function DrugShelfLocationDialog({
               onChange={(e) => setLocation(e.target.value)}
               placeholder="例如：A柜-2层-03格（清空保存则置为未登记）"
               disabled={saving || loading}
-              style={{ width: "100%", marginTop: "0.25rem", boxSizing: "border-box" }}
+              style={{
+                width: "100%",
+                marginTop: "0.25rem",
+                boxSizing: "border-box",
+              }}
             />
           </label>
 
@@ -141,15 +154,29 @@ export function DrugShelfLocationDialog({
               onChange={(e) => setNotes(e.target.value)}
               placeholder="例如：整理药架重新分类 / 临时移柜"
               disabled={saving || loading}
-              style={{ width: "100%", marginTop: "0.25rem", boxSizing: "border-box" }}
+              style={{
+                width: "100%",
+                marginTop: "0.25rem",
+                boxSizing: "border-box",
+              }}
             />
           </label>
 
-          <div style={{ display: "flex", justifyContent: "flex-end", gap: "0.75rem" }}>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "flex-end",
+              gap: "0.75rem",
+            }}
+          >
             <Button onClick={onClose} disabled={saving} variant="secondary">
               取消
             </Button>
-            <Button type="submit" disabled={saving || loading} variant="primary">
+            <Button
+              type="submit"
+              disabled={saving || loading}
+              variant="primary"
+            >
               {saving ? "正在保存…" : "保存货位"}
             </Button>
           </div>

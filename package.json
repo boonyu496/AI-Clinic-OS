@@ -5,8 +5,8 @@
   "description": "AI-native operating system for solo and micro clinics.",
   "packageManager": "pnpm@11.16.0",
   "engines": {
-    "node": "^22.12.0 || \u003e=24.0.0",
-    "pnpm": "\u003e=11 \u003c12"
+    "node": "^22.12.0 || >=24.0.0",
+    "pnpm": ">=11 <12"
   },
   "scripts": {
     "build": "corepack pnpm -r --if-present run build",
@@ -14,7 +14,7 @@
     "dev:doctor": "corepack pnpm --filter @ai-clinic/doctor-web run dev",
     "dev:integration": "corepack pnpm --filter @ai-clinic/integration run dev",
     "format:check": "prettier --check .",
-    "lint": "eslint .",
+    "lint": "node .agents/scripts/check-source-lint.mjs",
     "test": "corepack pnpm -r --if-present run test",
     "typecheck": "corepack pnpm -r --if-present run typecheck",
     "verify": "corepack pnpm validate:agent-governance && corepack pnpm validate:request-fulfillment && corepack pnpm test:request-fulfillment && corepack pnpm validate:work-items && corepack pnpm validate:handoffs && corepack pnpm scan:sensitive-logs && corepack pnpm validate:deployment-security && corepack pnpm test:recovery-drill && corepack pnpm test:migration-lab && corepack pnpm test:p0-rehearsal && corepack pnpm test:pilot-monitor && corepack pnpm test:go-live-decision && corepack pnpm audit:dependencies && corepack pnpm format:check && corepack pnpm lint && corepack pnpm typecheck && corepack pnpm test && corepack pnpm build",

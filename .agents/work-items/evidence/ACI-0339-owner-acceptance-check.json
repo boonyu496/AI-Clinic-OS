@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "candidate": "d64da298a7d430b266d2baa716e99b7ca610639b",
+  "paths": 48,
+  "acceptance": "AP-033901",
+  "tag": "freeze/aci-0339-precise-format-remediation-20261009",
+  "remote_ci_green": false,
+  "deployment_authorized": false
+}

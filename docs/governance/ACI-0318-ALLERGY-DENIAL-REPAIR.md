@@ -25,7 +25,6 @@
 
 新HIGH行为需其他AI按本工单和原W05卡独立复核，再由所有者签收。W01/W02接受原件及freeze tag保持；W02发布门禁仍拒绝未获批的接受业务变化，不为本候选加豁免。W04可信目录、W06原操作恢复等保留各自前置，不在本批扩入。
 
-
 ## 历史W01源码证据保管修正
 
 初始W05提交e971e29d后，总账复验正确发现旧W01 receipt引用当前prescriptions.test.ts产生hash不匹配；原失败保留。未改W00 checker/schema、W01原WorkItem/TaskRequest/AgentOutput/VR/AP或原receipt。只把重叠的1份源码从实际接受候选724535d4原字节归档，新增W01历史receipt保管包装并绑定原receipt hash和accepted SHA；其余artifact逐一核Git原件并保持原引用。当前总账使用新保管记录，W01仍指原AP/VR/Candidate，W05独立状态仍TESTED待验。包装的PASS只陈述历史自测事实，不是当前W05通过或后继授权。W03未混入；W02字节门禁仍拒绝未接受W05。

@@ -1,3 +1,4 @@
+import { saveReviewedInstructionTestFixture } from "../testing/reviewed-instruction-test-fixture.js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -384,7 +385,7 @@ describe("medication candidate API", () => {
           recordedAt: "2026-09-18T01:00:00.000Z",
         },
       });
-      await repository.saveDrugInstructions({
+      await saveReviewedInstructionTestFixture(repository, {
         releaseId,
         tenantId: "tenant-a",
         clinicId: "clinic-a",
@@ -740,7 +741,7 @@ describe("medication candidate API", () => {
         recordedAt: "2026-09-18T00:00:00.000Z",
       },
     });
-    await catalogRepo.saveDrugInstructions({
+    await saveReviewedInstructionTestFixture(catalogRepo, {
       releaseId,
       tenantId: "tenant-a",
       clinicId: "clinic-a",
@@ -1085,7 +1086,7 @@ describe("medication candidate API", () => {
       },
     });
 
-    await catalogRepo.saveDrugInstructions({
+    await saveReviewedInstructionTestFixture(catalogRepo, {
       releaseId,
       tenantId: "tenant-a",
       clinicId: "clinic-a",
@@ -1267,7 +1268,7 @@ describe("medication candidate API", () => {
       },
     });
 
-    await catalogRepo.saveDrugInstructions({
+    await saveReviewedInstructionTestFixture(catalogRepo, {
       releaseId,
       tenantId: "tenant-a",
       clinicId: "clinic-a",
@@ -1383,7 +1384,7 @@ describe("medication candidate API", () => {
         recordedAt: "2026-09-18T00:00:00.000Z",
       },
     });
-    await catalogRepo.saveDrugInstructions({
+    await saveReviewedInstructionTestFixture(catalogRepo, {
       releaseId,
       tenantId: "tenant-a",
       clinicId: "clinic-a",
@@ -1497,7 +1498,7 @@ describe("medication candidate API", () => {
         recordedAt: "2026-09-18T00:00:00.000Z",
       },
     });
-    await catalogRepo.saveDrugInstructions({
+    await saveReviewedInstructionTestFixture(catalogRepo, {
       releaseId,
       tenantId: "tenant-a",
       clinicId: "clinic-a",
@@ -1635,7 +1636,7 @@ describe("medication candidate API", () => {
         recordedAt: "2026-09-18T00:00:00.000Z",
       },
     });
-    await catalogRepo.saveDrugInstructions({
+    await saveReviewedInstructionTestFixture(catalogRepo, {
       releaseId,
       tenantId: "tenant-a",
       clinicId: "clinic-a",
@@ -1764,7 +1765,7 @@ describe("medication candidate API", () => {
         recordedAt: "2026-09-18T00:00:00.000Z",
       },
     });
-    await catalogRepo.saveDrugInstructions({
+    await saveReviewedInstructionTestFixture(catalogRepo, {
       releaseId,
       tenantId: "tenant-a",
       clinicId: "clinic-a",
@@ -1909,7 +1910,7 @@ describe("medication candidate API", () => {
         recordedAt: "2026-09-18T00:00:00.000Z",
       },
     });
-    await catalogRepo.saveDrugInstructions({
+    await saveReviewedInstructionTestFixture(catalogRepo, {
       releaseId,
       tenantId: "tenant-a",
       clinicId: "clinic-a",
@@ -2091,7 +2092,7 @@ describe("medication candidate API", () => {
         recordedAt: "2026-09-18T00:00:00.000Z",
       },
     });
-    await catalogRepo.saveDrugInstructions({
+    await saveReviewedInstructionTestFixture(catalogRepo, {
       releaseId,
       tenantId: "tenant-a",
       clinicId: "clinic-a",
@@ -2264,7 +2265,7 @@ describe("medication candidate API", () => {
         recordedAt: "2026-09-18T00:00:00.000Z",
       },
     });
-    await catalogRepo.saveDrugInstructions({
+    await saveReviewedInstructionTestFixture(catalogRepo, {
       releaseId,
       tenantId: "tenant-a",
       clinicId: "clinic-a",
@@ -2637,6 +2638,18 @@ describe("medication candidate published TCM formula expansion", () => {
         licenseKind,
         sourceUrl: null,
         sourceRevision: null,
+        ...(sourceKind === "OFFICIAL"
+          ? {
+              sourceProvenance: {
+                purpose: "IDENTITY_ONLY" as const,
+                sourceFileSha256: input.contentSha256,
+                sourceUrl: "https://fixture.example.test/official-identity",
+                versionLabel: input.versionLabel,
+                licenseReference: "UNIT_TEST_ONLY_OFFICIAL_IDENTITY_NOTICE",
+                allowedUse: "clinic-scoped-identity-fields",
+              },
+            }
+          : {}),
         contentSha256: input.contentSha256,
         rowCount: 1,
         status: "STAGED",
@@ -2674,7 +2687,10 @@ describe("medication candidate published TCM formula expansion", () => {
       reviewStatus: "APPROVED" as const,
       importedBy: "doctor-1",
       importedAt: "2026-09-19T00:00:00.000Z",
-      reviewedBy: "doctor-1",
+      reviewedBy:
+        sourceKind === "OFFICIAL"
+          ? "unit-fixture-independent-reviewer"
+          : "doctor-1",
       reviewedAt: "2026-09-19T00:00:00.000Z",
       isPatientRecord: false as const,
     };
@@ -3389,7 +3405,7 @@ describe("medication candidate published TCM formula expansion", () => {
           recordedAt: "2026-09-18T00:00:00.000Z",
         },
       });
-      await catalog.saveDrugInstructions({
+      await saveReviewedInstructionTestFixture(catalog, {
         releaseId,
         tenantId: "tenant-a",
         clinicId: "clinic-a",

@@ -171,21 +171,17 @@ Python9个受控输入/输出保护反例；实际XLS两次全量byte/digest一�
 
 原成功Condition仅按原意图幂等引用与resource ID/version、精确scope/Patient/Encounter及完整system+code恢复；失败不再写，敏感读取必需审计失败关闭。页面保留原键/请求，普通路径显示阻断与恢复，切就诊/配置丢弃旧响应。受控组件/HTTP和固定安全回归不代表真实FHIR/E2E。详见[ACI-0325](./governance/ACI-0325-W04-DIAGNOSIS-READBACK.md)。
 
-
 ## ACI-0327 软件后继（DRAFT，待独立复核）
 
 原F01-F04探针保持不可变，新增来源/许可/产品/独立审核/旧向量回归及真实隔离PostgreSQL迁移、审计失败、原键提交回执丢失测试；合成知识不冒作临床/生产验收。见 [来源返修合同](./governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md)。
-
 
 ## ACI-0329接受清单回归
 
 版本2合同用临时Git和显式合成AP/VR验证合法后继与漏项、未知迁移、未授权scope、raw/tag/控制漂移和缺激活拒绝；原70项门禁回归保留。真实候选source-only核对与build拒绝为本地源/入口证据，无Docker、远端CI或生产验证。
 
-
 ## ACI-0332 F01来源原件回归
 
 新增Linux/root真实POSIX/Git合同测试：干净源码+外部事后AP/VR红→绿、签名/主体/SHA/tree/raw/self/路径/软硬链/权限/祖先/缺文件/脏树/IO和超时拒绝；AP/VR/签名/工件明确合成。原96门禁保持；新控制未接受实际source gate必须拒绝旧AP。无真实deploy/Docker/provider/临床验收，独立主体复核后才接受。
-
 
 ## ACI-0333控制版本链回归
 

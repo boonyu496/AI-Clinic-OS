@@ -1,3 +1,4 @@
+import { saveReviewedInstructionTestFixture } from "./reviewed-instruction-test-fixture.js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
@@ -511,7 +512,7 @@ async function seedSyntheticApproved(
       recordedAt: "2026-09-19T00:00:00.000Z",
     },
   });
-  await catalog.saveDrugInstructions({
+  await saveReviewedInstructionTestFixture(catalog, {
     releaseId: RELEASE_ID,
     tenantId: TENANT,
     clinicId: CLINIC,

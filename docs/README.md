@@ -124,61 +124,49 @@ AP-032601签收W04来源核查（非现行目录/完整W04）；官方原件处�
 
 | [ACI-0327 来源边界F01-F04软件返修](./governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md) | DRAFT | 来源/许可/原件/产品与独立审核门禁，实施自测后继；待独立复核与所有者接受 |
 
-
 ## ACI-0327软件签收与ACI-0328发布前对账
 
 AP-032701/freeze绑定273f5263；完整W12仍PARTIAL。见[已接受包含核对](./governance/ACI-0328-ACCEPTED-INCLUSION-PREFLIGHT.md)（DRAFT/待独立复核）：859原路径和14新增可溯源，W02实际拒绝未登记后继；不称发布通过。
-
 
 ## ACI-0328签收与ACI-0329版本化清单
 
 AP-032801签收ea7740bc只读前置。见[版本化接受清单](./governance/ACI-0329-VERSIONED-ACCEPTED-SCOPE.md)（DRAFT/待独立复核）：873业务路径/20必交项、原件保管、实际入口接线。新门禁未接受前不激活，不部署。
 
-
 ## ACI-0329签收与ACI-0330受控清单激活
 
 AP-032901接受原8211e07b软件门禁，旧记录保留；[受控metadata激活](./governance/ACI-0330-ACCEPTED-SCOPE-ACTIVATION.md)为DRAFT后继，仅本地来源合同，正式构建/发布/临床及运行门禁另行满足。
-
 
 ## ACI-0330签收与ACI-0331发布前置核对
 
 AP-033001接受原c4a6ca63 metadata；[发布就绪只读核对](./governance/ACI-0331-RELEASE-READINESS-PREFLIGHT.md)（DRAFT/待独立复核）列B1七阻断及F01接受原件可达性缺口。只读交付通过不代表F01修复或构建/生产就绪。
 
-
 ## ACI-0332 F01控制后继返修
 
 [外部接受原件保管合同](./governance/ACI-0332-SOURCE-ACCEPTANCE-CUSTODY-REPAIR.md)（DRAFT/待独立复核）将签收原件与干净源码分离，签名绑定raw清单；0331保持只读历史与未签收。新控制不得借旧AP启用，生产门禁保持。
-
 
 ## ACI-0332签收与ACI-0333控制后继合同
 
 AP-033201冻结cc489b4d F01软件；[selector2控制版本链](./governance/ACI-0333-CONTROL-SCOPE-SUCCESSOR.md)（DRAFT/待独立复核）保留原20/873，历史和新控制义务不漏，新合同未接受不激活、不上线。
 
-
 ## ACI-0333签收与ACI-0334控制metadata激活
 
 AP-033301冻结d1fd6102合同；[已接受控制激活metadata](./governance/ACI-0334-CONTROL-SCOPE-ACTIVATION.md)（DRAFT/待独立复核）来源23/873/160保持，实际no_deploy门禁PASS。不是正式构建或生产就绪，B1/临床及运行门禁保留。
-
 
 ## ACI-0334签收与ACI-0335真实source原件准备
 
 AP-033401冻结e5cb365b来源metadata；[真实外部原件包准备](./governance/ACI-0335-REAL-SOURCE-CUSTODY-PREPARATION.md)（DRAFT/待独立复核）4份真实原件/index/本地POSIX与干净exact回读通过，缺真实部署签名保持拒绝，未构建或上线。
 
-
 ## ACI-0335签收与ACI-0336离线材料恢复
 
 AP-033501冻结b57ce928；[自包含源码/接受材料恢复](./governance/ACI-0336-OFFLINE-SOURCE-RESTORE.md)（DRAFT/待独立复核）约28.4MiB/19冻refs在无alternates新repo恢复same exact源/原件，150通过。不是生产DB/backup restore或构建部署验收。
-
 
 ## ACI-0336签收与ACI-0337真实remote对账
 
 AP-033601冻结8569源材料恢复；[远端main/CI/保护只读对账](./governance/ACI-0337-REMOTE-CI-READONLY-RECONCILIATION.md)（DRAFT/待独立复核）实际main业务77缺/89异、控制24缺/12异，release工作流缺/CI失败/保护403未核验，不推送合并或上线。
 
-
 ## ACI-0337签收与ACI-0338安全CI诊断
 
 AP-033701冻结adbd真实remote差异记录；[精确main失败诊断](./governance/ACI-0338-REMOTE-CI-SAFE-DIAGNOSIS.md)（DRAFT/待独立复核）真实日志与同版本formatter复现10路径/exit1，三个静态项通过。下一新后继格式返修/受控集成，不认定CI已绿。
-
 
 ## ACI-0338签收与ACI-0339精确版式返修
 

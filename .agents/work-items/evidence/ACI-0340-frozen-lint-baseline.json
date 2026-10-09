@@ -1,0 +1,2011 @@
+{
+  "schema_version": "1.0.0",
+  "work_item_id": "ACI-0340",
+  "source_sha": "d64da298a7d430b266d2baa716e99b7ca610639b",
+  "source_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0339-owner-final-acceptance.json",
+    "integrity_sha256": "9ab664a4d0b0e34de9d602d0ecdf0b433de7448ca3336630d09ba83fe239ce7d"
+  },
+  "files": [
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-VR-028301/integrity.cjs",
+      "sha256": "02e3980d8d644a2b18c4e4cc4011cd6532ca90c70e89d472c7b4410be9fcfd2c",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 12,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 25
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 2,
+          "column": 12,
+          "messageId": "noRequireImports",
+          "endLine": 2,
+          "endColumn": 29
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 3,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 3,
+          "endColumn": 25
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-VR-028302/integrity.cjs",
+      "sha256": "21f3f3005396ac04d1bf68c97a3cf4414dfa9813b90f47624f724858773f3597",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 12,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 25
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 2,
+          "column": 12,
+          "messageId": "noRequireImports",
+          "endLine": 2,
+          "endColumn": 29
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 3,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 3,
+          "endColumn": 25
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-VR-028302/run-checks.cjs",
+      "sha256": "bb4214c254215a50d7e6ee7c83b065c88f8a8608a85bc3a74e9175c92cb8ab38",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 12,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 25
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 2,
+          "column": 8,
+          "messageId": "noRequireImports",
+          "endLine": 2,
+          "endColumn": 32
+        },
+        {
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "severity": 2,
+          "message": "'path' is assigned a value but never used.",
+          "line": 3,
+          "column": 3,
+          "messageId": "unusedVar",
+          "endLine": 3,
+          "endColumn": 7
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 3,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 3,
+          "endColumn": 25
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-VR-028303/integrity.cjs",
+      "sha256": "0df0a0372974a9d5e10e01b5ac0a5cc6b68c510f60930000372c6c56cb6bf78d",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 23
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 31,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 48
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 54,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 69
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-VR-028303/run-checks.cjs",
+      "sha256": "2c02b47caa5a862d1cf6a467c2544e8287898c250094a3c61fc8daf6c5e5616e",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 23
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 27,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 51
+        },
+        {
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "severity": 2,
+          "message": "'path' is assigned a value but never used.",
+          "line": 1,
+          "column": 52,
+          "messageId": "unusedVar",
+          "endLine": 1,
+          "endColumn": 56
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 57,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 72
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-VR-028304/integrity.cjs",
+      "sha256": "0df0a0372974a9d5e10e01b5ac0a5cc6b68c510f60930000372c6c56cb6bf78d",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 23
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 31,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 48
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 54,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 69
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-VR-028304/recursive-integrity.cjs",
+      "sha256": "450d9d863cf5d0d95266844dbb38aa61b6b1ca65d407e1c7d1710fec1ede7be9",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 23
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 29,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 44
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 52,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 69
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-VR-028304/run-checks.cjs",
+      "sha256": "a373a7f3e8bc357784db77cd33c377ffe4bad8d6b197dd5a09330025024ba5d2",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 23
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 27,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 51
+        },
+        {
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "severity": 2,
+          "message": "'path' is assigned a value but never used.",
+          "line": 1,
+          "column": 52,
+          "messageId": "unusedVar",
+          "endLine": 1,
+          "endColumn": 56
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 57,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 72
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-VR-028305/integrity.cjs",
+      "sha256": "0df0a0372974a9d5e10e01b5ac0a5cc6b68c510f60930000372c6c56cb6bf78d",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 23
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 31,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 48
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 54,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 69
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-VR-028305/recursive-integrity.cjs",
+      "sha256": "450d9d863cf5d0d95266844dbb38aa61b6b1ca65d407e1c7d1710fec1ede7be9",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 23
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 29,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 44
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 52,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 69
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-VR-028305/run-checks.cjs",
+      "sha256": "454063f332bd704f3e3a532ff04096e6f5e4445383b4c761eb2e9e348ad9cb17",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 23
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 27,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 51
+        },
+        {
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "severity": 2,
+          "message": "'path' is assigned a value but never used.",
+          "line": 1,
+          "column": 52,
+          "messageId": "unusedVar",
+          "endLine": 1,
+          "endColumn": 56
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 57,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 72
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-VR-028306/integrity.cjs",
+      "sha256": "0df0a0372974a9d5e10e01b5ac0a5cc6b68c510f60930000372c6c56cb6bf78d",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 23
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 31,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 48
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 54,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 69
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-VR-028306/recursive-integrity.cjs",
+      "sha256": "450d9d863cf5d0d95266844dbb38aa61b6b1ca65d407e1c7d1710fec1ede7be9",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 23
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 29,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 44
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 52,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 69
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-VR-028306/run-checks.cjs",
+      "sha256": "273e47f3e2d2edad3713f3df44b829a1f2f41c19efc4aed1fa11b8cb66336b2e",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 23
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 27,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 51
+        },
+        {
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "severity": 2,
+          "message": "'path' is assigned a value but never used.",
+          "line": 1,
+          "column": 52,
+          "messageId": "unusedVar",
+          "endLine": 1,
+          "endColumn": 56
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 57,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 72
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-VR-028307/archive-integrity.cjs",
+      "sha256": "564038499b3c8f4269b1fd23abea68208162c8ccb435f7f2ed68a047d9cd94c7",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 23
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 29,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 44
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 52,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 69
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-VR-028307/integrity.cjs",
+      "sha256": "0df0a0372974a9d5e10e01b5ac0a5cc6b68c510f60930000372c6c56cb6bf78d",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 23
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 31,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 48
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 54,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 69
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-VR-028307/recursive-integrity.cjs",
+      "sha256": "450d9d863cf5d0d95266844dbb38aa61b6b1ca65d407e1c7d1710fec1ede7be9",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 23
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 29,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 44
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 52,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 69
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-VR-028307/run-checks.cjs",
+      "sha256": "92e494ac5ea98f0f8d5398afe0aadf1c09ab55abf97e362c9fb912fc42924a87",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 23
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 27,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 51
+        },
+        {
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "severity": 2,
+          "message": "'path' is assigned a value but never used.",
+          "line": 1,
+          "column": 52,
+          "messageId": "unusedVar",
+          "endLine": 1,
+          "endColumn": 56
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 57,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 72
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-codex-root-repair/archive-integrity.cjs",
+      "sha256": "8fe9b0dc51490a8c0c020952800b578773947d8eeb64f0e98f00a9f136d5aac2",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 23
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 29,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 44
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 52,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 69
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-codex-root-repair/integrity.cjs",
+      "sha256": "0df0a0372974a9d5e10e01b5ac0a5cc6b68c510f60930000372c6c56cb6bf78d",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 23
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 31,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 48
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 54,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 69
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0283-codex-root-repair/run-code-checks.cjs",
+      "sha256": "23b350b5893e3c79c49608504cf70107f6984d89d2363725f61a9f6f8b733569",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 23
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 27,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 51
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028501/check-integrity.cjs",
+      "sha256": "fefdf5330ec1f7cc87a76149788d9e218b7d1071e0f4be66c3d9a7f6ac6acd38",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 28
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 36,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 58
+        },
+        {
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "severity": 2,
+          "message": "'path' is assigned a value but never used.",
+          "line": 1,
+          "column": 59,
+          "messageId": "unusedVar",
+          "endLine": 1,
+          "endColumn": 63
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 64,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 84
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028501/reviewer-probes.test.ts",
+      "sha256": "cc9e8ab074b11d9ec416abee1a7e9e05943d92fec0a5bbccb4a0efb3e3c4e27b",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-explicit-any",
+          "severity": 2,
+          "message": "Unexpected any. Specify a different type.",
+          "line": 12,
+          "column": 26,
+          "messageId": "unexpectedAny",
+          "endLine": 12,
+          "endColumn": 29,
+          "suggestions": [
+            {
+              "messageId": "suggestUnknown",
+              "fix": {
+                "range": [
+                  1321,
+                  1324
+                ],
+                "text": "unknown"
+              },
+              "desc": "Use `unknown` instead, this will force you to explicitly, and safely assert the type is correct."
+            },
+            {
+              "messageId": "suggestNever",
+              "fix": {
+                "range": [
+                  1321,
+                  1324
+                ],
+                "text": "never"
+              },
+              "desc": "Use `never` instead, this is useful when instantiating generic type parameters that you don't need to know the type of."
+            }
+          ]
+        },
+        {
+          "ruleId": "@typescript-eslint/no-explicit-any",
+          "severity": 2,
+          "message": "Unexpected any. Specify a different type.",
+          "line": 12,
+          "column": 64,
+          "messageId": "unexpectedAny",
+          "endLine": 12,
+          "endColumn": 67,
+          "suggestions": [
+            {
+              "messageId": "suggestUnknown",
+              "fix": {
+                "range": [
+                  1359,
+                  1362
+                ],
+                "text": "unknown"
+              },
+              "desc": "Use `unknown` instead, this will force you to explicitly, and safely assert the type is correct."
+            },
+            {
+              "messageId": "suggestNever",
+              "fix": {
+                "range": [
+                  1359,
+                  1362
+                ],
+                "text": "never"
+              },
+              "desc": "Use `never` instead, this is useful when instantiating generic type parameters that you don't need to know the type of."
+            }
+          ]
+        },
+        {
+          "ruleId": "@typescript-eslint/no-explicit-any",
+          "severity": 2,
+          "message": "Unexpected any. Specify a different type.",
+          "line": 12,
+          "column": 138,
+          "messageId": "unexpectedAny",
+          "endLine": 12,
+          "endColumn": 141,
+          "suggestions": [
+            {
+              "messageId": "suggestUnknown",
+              "fix": {
+                "range": [
+                  1433,
+                  1436
+                ],
+                "text": "unknown"
+              },
+              "desc": "Use `unknown` instead, this will force you to explicitly, and safely assert the type is correct."
+            },
+            {
+              "messageId": "suggestNever",
+              "fix": {
+                "range": [
+                  1433,
+                  1436
+                ],
+                "text": "never"
+              },
+              "desc": "Use `never` instead, this is useful when instantiating generic type parameters that you don't need to know the type of."
+            }
+          ]
+        },
+        {
+          "ruleId": "@typescript-eslint/no-explicit-any",
+          "severity": 2,
+          "message": "Unexpected any. Specify a different type.",
+          "line": 20,
+          "column": 25,
+          "messageId": "unexpectedAny",
+          "endLine": 20,
+          "endColumn": 28,
+          "suggestions": [
+            {
+              "messageId": "suggestUnknown",
+              "fix": {
+                "range": [
+                  2493,
+                  2496
+                ],
+                "text": "unknown"
+              },
+              "desc": "Use `unknown` instead, this will force you to explicitly, and safely assert the type is correct."
+            },
+            {
+              "messageId": "suggestNever",
+              "fix": {
+                "range": [
+                  2493,
+                  2496
+                ],
+                "text": "never"
+              },
+              "desc": "Use `never` instead, this is useful when instantiating generic type parameters that you don't need to know the type of."
+            }
+          ]
+        },
+        {
+          "ruleId": "@typescript-eslint/no-explicit-any",
+          "severity": 2,
+          "message": "Unexpected any. Specify a different type.",
+          "line": 21,
+          "column": 17,
+          "messageId": "unexpectedAny",
+          "endLine": 21,
+          "endColumn": 20,
+          "suggestions": [
+            {
+              "messageId": "suggestUnknown",
+              "fix": {
+                "range": [
+                  2644,
+                  2647
+                ],
+                "text": "unknown"
+              },
+              "desc": "Use `unknown` instead, this will force you to explicitly, and safely assert the type is correct."
+            },
+            {
+              "messageId": "suggestNever",
+              "fix": {
+                "range": [
+                  2644,
+                  2647
+                ],
+                "text": "never"
+              },
+              "desc": "Use `never` instead, this is useful when instantiating generic type parameters that you don't need to know the type of."
+            }
+          ]
+        },
+        {
+          "ruleId": "@typescript-eslint/no-explicit-any",
+          "severity": 2,
+          "message": "Unexpected any. Specify a different type.",
+          "line": 21,
+          "column": 154,
+          "messageId": "unexpectedAny",
+          "endLine": 21,
+          "endColumn": 157,
+          "suggestions": [
+            {
+              "messageId": "suggestUnknown",
+              "fix": {
+                "range": [
+                  2781,
+                  2784
+                ],
+                "text": "unknown"
+              },
+              "desc": "Use `unknown` instead, this will force you to explicitly, and safely assert the type is correct."
+            },
+            {
+              "messageId": "suggestNever",
+              "fix": {
+                "range": [
+                  2781,
+                  2784
+                ],
+                "text": "never"
+              },
+              "desc": "Use `never` instead, this is useful when instantiating generic type parameters that you don't need to know the type of."
+            }
+          ]
+        },
+        {
+          "ruleId": "@typescript-eslint/no-explicit-any",
+          "severity": 2,
+          "message": "Unexpected any. Specify a different type.",
+          "line": 21,
+          "column": 223,
+          "messageId": "unexpectedAny",
+          "endLine": 21,
+          "endColumn": 226,
+          "suggestions": [
+            {
+              "messageId": "suggestUnknown",
+              "fix": {
+                "range": [
+                  2850,
+                  2853
+                ],
+                "text": "unknown"
+              },
+              "desc": "Use `unknown` instead, this will force you to explicitly, and safely assert the type is correct."
+            },
+            {
+              "messageId": "suggestNever",
+              "fix": {
+                "range": [
+                  2850,
+                  2853
+                ],
+                "text": "never"
+              },
+              "desc": "Use `never` instead, this is useful when instantiating generic type parameters that you don't need to know the type of."
+            }
+          ]
+        },
+        {
+          "ruleId": "@typescript-eslint/no-explicit-any",
+          "severity": 2,
+          "message": "Unexpected any. Specify a different type.",
+          "line": 22,
+          "column": 20,
+          "messageId": "unexpectedAny",
+          "endLine": 22,
+          "endColumn": 23,
+          "suggestions": [
+            {
+              "messageId": "suggestUnknown",
+              "fix": {
+                "range": [
+                  3012,
+                  3015
+                ],
+                "text": "unknown"
+              },
+              "desc": "Use `unknown` instead, this will force you to explicitly, and safely assert the type is correct."
+            },
+            {
+              "messageId": "suggestNever",
+              "fix": {
+                "range": [
+                  3012,
+                  3015
+                ],
+                "text": "never"
+              },
+              "desc": "Use `never` instead, this is useful when instantiating generic type parameters that you don't need to know the type of."
+            }
+          ]
+        },
+        {
+          "ruleId": "@typescript-eslint/no-explicit-any",
+          "severity": 2,
+          "message": "Unexpected any. Specify a different type.",
+          "line": 24,
+          "column": 34,
+          "messageId": "unexpectedAny",
+          "endLine": 24,
+          "endColumn": 37,
+          "suggestions": [
+            {
+              "messageId": "suggestUnknown",
+              "fix": {
+                "range": [
+                  3153,
+                  3156
+                ],
+                "text": "unknown"
+              },
+              "desc": "Use `unknown` instead, this will force you to explicitly, and safely assert the type is correct."
+            },
+            {
+              "messageId": "suggestNever",
+              "fix": {
+                "range": [
+                  3153,
+                  3156
+                ],
+                "text": "never"
+              },
+              "desc": "Use `never` instead, this is useful when instantiating generic type parameters that you don't need to know the type of."
+            }
+          ]
+        },
+        {
+          "ruleId": "@typescript-eslint/no-explicit-any",
+          "severity": 2,
+          "message": "Unexpected any. Specify a different type.",
+          "line": 29,
+          "column": 136,
+          "messageId": "unexpectedAny",
+          "endLine": 29,
+          "endColumn": 139,
+          "suggestions": [
+            {
+              "messageId": "suggestUnknown",
+              "fix": {
+                "range": [
+                  5893,
+                  5896
+                ],
+                "text": "unknown"
+              },
+              "desc": "Use `unknown` instead, this will force you to explicitly, and safely assert the type is correct."
+            },
+            {
+              "messageId": "suggestNever",
+              "fix": {
+                "range": [
+                  5893,
+                  5896
+                ],
+                "text": "never"
+              },
+              "desc": "Use `never` instead, this is useful when instantiating generic type parameters that you don't need to know the type of."
+            }
+          ]
+        },
+        {
+          "ruleId": "@typescript-eslint/no-explicit-any",
+          "severity": 2,
+          "message": "Unexpected any. Specify a different type.",
+          "line": 29,
+          "column": 156,
+          "messageId": "unexpectedAny",
+          "endLine": 29,
+          "endColumn": 159,
+          "suggestions": [
+            {
+              "messageId": "suggestUnknown",
+              "fix": {
+                "range": [
+                  5913,
+                  5916
+                ],
+                "text": "unknown"
+              },
+              "desc": "Use `unknown` instead, this will force you to explicitly, and safely assert the type is correct."
+            },
+            {
+              "messageId": "suggestNever",
+              "fix": {
+                "range": [
+                  5913,
+                  5916
+                ],
+                "text": "never"
+              },
+              "desc": "Use `never` instead, this is useful when instantiating generic type parameters that you don't need to know the type of."
+            }
+          ]
+        },
+        {
+          "ruleId": "@typescript-eslint/no-explicit-any",
+          "severity": 2,
+          "message": "Unexpected any. Specify a different type.",
+          "line": 29,
+          "column": 184,
+          "messageId": "unexpectedAny",
+          "endLine": 29,
+          "endColumn": 187,
+          "suggestions": [
+            {
+              "messageId": "suggestUnknown",
+              "fix": {
+                "range": [
+                  5941,
+                  5944
+                ],
+                "text": "unknown"
+              },
+              "desc": "Use `unknown` instead, this will force you to explicitly, and safely assert the type is correct."
+            },
+            {
+              "messageId": "suggestNever",
+              "fix": {
+                "range": [
+                  5941,
+                  5944
+                ],
+                "text": "never"
+              },
+              "desc": "Use `never` instead, this is useful when instantiating generic type parameters that you don't need to know the type of."
+            }
+          ]
+        },
+        {
+          "ruleId": "@typescript-eslint/no-explicit-any",
+          "severity": 2,
+          "message": "Unexpected any. Specify a different type.",
+          "line": 30,
+          "column": 122,
+          "messageId": "unexpectedAny",
+          "endLine": 30,
+          "endColumn": 125,
+          "suggestions": [
+            {
+              "messageId": "suggestUnknown",
+              "fix": {
+                "range": [
+                  6479,
+                  6482
+                ],
+                "text": "unknown"
+              },
+              "desc": "Use `unknown` instead, this will force you to explicitly, and safely assert the type is correct."
+            },
+            {
+              "messageId": "suggestNever",
+              "fix": {
+                "range": [
+                  6479,
+                  6482
+                ],
+                "text": "never"
+              },
+              "desc": "Use `never` instead, this is useful when instantiating generic type parameters that you don't need to know the type of."
+            }
+          ]
+        },
+        {
+          "ruleId": "@typescript-eslint/no-explicit-any",
+          "severity": 2,
+          "message": "Unexpected any. Specify a different type.",
+          "line": 30,
+          "column": 401,
+          "messageId": "unexpectedAny",
+          "endLine": 30,
+          "endColumn": 404,
+          "suggestions": [
+            {
+              "messageId": "suggestUnknown",
+              "fix": {
+                "range": [
+                  6758,
+                  6761
+                ],
+                "text": "unknown"
+              },
+              "desc": "Use `unknown` instead, this will force you to explicitly, and safely assert the type is correct."
+            },
+            {
+              "messageId": "suggestNever",
+              "fix": {
+                "range": [
+                  6758,
+                  6761
+                ],
+                "text": "never"
+              },
+              "desc": "Use `never` instead, this is useful when instantiating generic type parameters that you don't need to know the type of."
+            }
+          ]
+        },
+        {
+          "ruleId": "@typescript-eslint/no-explicit-any",
+          "severity": 2,
+          "message": "Unexpected any. Specify a different type.",
+          "line": 30,
+          "column": 413,
+          "messageId": "unexpectedAny",
+          "endLine": 30,
+          "endColumn": 416,
+          "suggestions": [
+            {
+              "messageId": "suggestUnknown",
+              "fix": {
+                "range": [
+                  6770,
+                  6773
+                ],
+                "text": "unknown"
+              },
+              "desc": "Use `unknown` instead, this will force you to explicitly, and safely assert the type is correct."
+            },
+            {
+              "messageId": "suggestNever",
+              "fix": {
+                "range": [
+                  6770,
+                  6773
+                ],
+                "text": "never"
+              },
+              "desc": "Use `never` instead, this is useful when instantiating generic type parameters that you don't need to know the type of."
+            }
+          ]
+        },
+        {
+          "ruleId": "@typescript-eslint/no-explicit-any",
+          "severity": 2,
+          "message": "Unexpected any. Specify a different type.",
+          "line": 30,
+          "column": 496,
+          "messageId": "unexpectedAny",
+          "endLine": 30,
+          "endColumn": 499,
+          "suggestions": [
+            {
+              "messageId": "suggestUnknown",
+              "fix": {
+                "range": [
+                  6853,
+                  6856
+                ],
+                "text": "unknown"
+              },
+              "desc": "Use `unknown` instead, this will force you to explicitly, and safely assert the type is correct."
+            },
+            {
+              "messageId": "suggestNever",
+              "fix": {
+                "range": [
+                  6853,
+                  6856
+                ],
+                "text": "never"
+              },
+              "desc": "Use `never` instead, this is useful when instantiating generic type parameters that you don't need to know the type of."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028503/audit.cjs",
+      "sha256": "f3079bddcdc059196e838decbd60f527b4ee564730dbedd8881bd7351dc060f9",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 28
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 32,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 61
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 69,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 91
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 97,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 117
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028503/build-report.cjs",
+      "sha256": "c35f3aa05f798390dd047db561f72f2d9357774cb7a57d34392375a2998d38be",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 28
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 32,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 61
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 69,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 91
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028503/check-contract.cjs",
+      "sha256": "a2360b33ff14895dd49f7348fb3a32f88a7613afce4af5d1e9a8937ee51760e2",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 28
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 36,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 65
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028503/repair.cjs",
+      "sha256": "10b996929d6eac4ba9a2526297d7bd6b12935df786a3f3d7794165eb314506b9",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 28
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 36,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 58
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028503/run-checks.cjs",
+      "sha256": "8325206ee95aeb11334f71a898f8ac6c9066bd1cf826e232f92ac38d3c108f9b",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 12,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 30
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 2,
+          "column": 12,
+          "messageId": "noRequireImports",
+          "endLine": 2,
+          "endColumn": 41
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 3,
+          "column": 14,
+          "messageId": "noRequireImports",
+          "endLine": 3,
+          "endColumn": 34
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 4,
+          "column": 16,
+          "messageId": "noRequireImports",
+          "endLine": 4,
+          "endColumn": 38
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028503/seal.cjs",
+      "sha256": "6ae2a1730fc5ab9811af4d12922ef13b841d103a861e2babe783312f09adb940",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 28
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 31,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 53
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 63,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 82
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028503/verify-clean.cjs",
+      "sha256": "bbc65ecbbb1cdb6514c3e7b814bd695ad61c496061e7bc6c407d6f4fb7108a5d",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 10,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 28
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 32,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 61
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 69,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 91
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028504/verify-independent.cjs",
+      "sha256": "289e319268a4f8b51cd68d21bd0b0d3d00d0d784617d938f6aa5e7264e48e895",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 3,
+          "column": 16,
+          "messageId": "noRequireImports",
+          "endLine": 3,
+          "endColumn": 38
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 4,
+          "column": 12,
+          "messageId": "noRequireImports",
+          "endLine": 4,
+          "endColumn": 30
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 5,
+          "column": 14,
+          "messageId": "noRequireImports",
+          "endLine": 5,
+          "endColumn": 34
+        },
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 6,
+          "column": 37,
+          "messageId": "noRequireImports",
+          "endLine": 6,
+          "endColumn": 66
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0285-VR-028504/write-handoff.cjs",
+      "sha256": "6b4ff7a7e0cacfb271709665d818887a7e7eda4911487d0b9ef022680c698b93",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "severity": 2,
+          "message": "A `require()` style import is forbidden.",
+          "line": 1,
+          "column": 12,
+          "messageId": "noRequireImports",
+          "endLine": 1,
+          "endColumn": 30
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0286-VR-028603/independent-probe.test.ts",
+      "sha256": "ae31fa89d712e2b198973de1c2b20b0566edcdbb744c0d4b5795d54302dea61f",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "severity": 2,
+          "message": "'ClinicalRecordAuditRepository' is defined but never used.",
+          "line": 12,
+          "column": 3,
+          "messageId": "unusedVar",
+          "endLine": 12,
+          "endColumn": 32,
+          "suggestions": [
+            {
+              "messageId": "removeUnusedVar",
+              "data": {
+                "varName": "ClinicalRecordAuditRepository"
+              },
+              "fix": {
+                "range": [
+                  422,
+                  455
+                ],
+                "text": ""
+              },
+              "desc": "Remove unused variable \"ClinicalRecordAuditRepository\"."
+            }
+          ]
+        },
+        {
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "severity": 2,
+          "message": "'EncounterNoteRepository' is defined but never used.",
+          "line": 17,
+          "column": 3,
+          "messageId": "unusedVar",
+          "endLine": 17,
+          "endColumn": 26,
+          "suggestions": [
+            {
+              "messageId": "removeUnusedVar",
+              "data": {
+                "varName": "EncounterNoteRepository"
+              },
+              "fix": {
+                "range": [
+                  582,
+                  609
+                ],
+                "text": ""
+              },
+              "desc": "Remove unused variable \"EncounterNoteRepository\"."
+            }
+          ]
+        },
+        {
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "severity": 2,
+          "message": "'input' is defined but never used.",
+          "line": 136,
+          "column": 31,
+          "messageId": "unusedVar",
+          "endLine": 136,
+          "endColumn": 36
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0292-VR-029201/original-code/AppPrescriptionPanel.tsx",
+      "sha256": "cd17a46cd2f749374c61b23d91b1e315be9740b6709f01ac14fc93200acb2e51",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "severity": 2,
+          "message": "'scanDispenseBarcode' is defined but never used.",
+          "line": 19,
+          "column": 3,
+          "messageId": "unusedVar",
+          "endLine": 19,
+          "endColumn": 22,
+          "suggestions": [
+            {
+              "messageId": "removeUnusedVar",
+              "data": {
+                "varName": "scanDispenseBarcode"
+              },
+              "fix": {
+                "range": [
+                  485,
+                  508
+                ],
+                "text": ""
+              },
+              "desc": "Remove unused variable \"scanDispenseBarcode\"."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0295-VR-029501-review/independent-probe.ts",
+      "sha256": "65baae99923a15108ccfb6c5fed8ddb2f3584ac64c9dbbcc2b6aaa1d68c041e0",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-explicit-any",
+          "severity": 2,
+          "message": "Unexpected any. Specify a different type.",
+          "line": 11,
+          "column": 106,
+          "messageId": "unexpectedAny",
+          "endLine": 11,
+          "endColumn": 109,
+          "suggestions": [
+            {
+              "messageId": "suggestUnknown",
+              "fix": {
+                "range": [
+                  1000,
+                  1003
+                ],
+                "text": "unknown"
+              },
+              "desc": "Use `unknown` instead, this will force you to explicitly, and safely assert the type is correct."
+            },
+            {
+              "messageId": "suggestNever",
+              "fix": {
+                "range": [
+                  1000,
+                  1003
+                ],
+                "text": "never"
+              },
+              "desc": "Use `never` instead, this is useful when instantiating generic type parameters that you don't need to know the type of."
+            }
+          ]
+        },
+        {
+          "ruleId": "@typescript-eslint/no-explicit-any",
+          "severity": 2,
+          "message": "Unexpected any. Specify a different type.",
+          "line": 13,
+          "column": 37,
+          "messageId": "unexpectedAny",
+          "endLine": 13,
+          "endColumn": 40,
+          "suggestions": [
+            {
+              "messageId": "suggestUnknown",
+              "fix": {
+                "range": [
+                  1291,
+                  1294
+                ],
+                "text": "unknown"
+              },
+              "desc": "Use `unknown` instead, this will force you to explicitly, and safely assert the type is correct."
+            },
+            {
+              "messageId": "suggestNever",
+              "fix": {
+                "range": [
+                  1291,
+                  1294
+                ],
+                "text": "never"
+              },
+              "desc": "Use `never` instead, this is useful when instantiating generic type parameters that you don't need to know the type of."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0302/collect-precheck.mjs",
+      "sha256": "346e8ddff9df3927c5b71c7e616c602f75f0663684d4295c70000d9f63754193",
+      "diagnostics": [
+        {
+          "ruleId": "no-useless-assignment",
+          "severity": 2,
+          "message": "The value assigned to 'inspect' is not used in subsequent statements.",
+          "line": 38,
+          "column": 7,
+          "messageId": "unnecessaryAssignment",
+          "endLine": 38,
+          "endColumn": 14
+        },
+        {
+          "ruleId": "no-useless-assignment",
+          "severity": 2,
+          "message": "The value assigned to 'stdout' is not used in subsequent statements.",
+          "line": 104,
+          "column": 7,
+          "messageId": "unnecessaryAssignment",
+          "endLine": 104,
+          "endColumn": 13
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0319-tests/browser-setup.js",
+      "sha256": "6668010e852babe240d5b44b0bf3eb3b970f9063de03b2029891b8f707222708",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-unused-expressions",
+          "severity": 2,
+          "message": "Expected an assignment or function call and instead saw an expression.",
+          "line": 1,
+          "column": 1,
+          "messageId": "unusedExpression",
+          "endLine": 27,
+          "endColumn": 2
+        },
+        {
+          "ruleId": "no-undef",
+          "severity": 2,
+          "message": "'window' is not defined.",
+          "line": 5,
+          "column": 33,
+          "messageId": "undef",
+          "endLine": 5,
+          "endColumn": 39
+        },
+        {
+          "ruleId": "no-undef",
+          "severity": 2,
+          "message": "'window' is not defined.",
+          "line": 14,
+          "column": 32,
+          "messageId": "undef",
+          "endLine": 14,
+          "endColumn": 38
+        },
+        {
+          "ruleId": "no-undef",
+          "severity": 2,
+          "message": "'window' is not defined.",
+          "line": 26,
+          "column": 121,
+          "messageId": "undef",
+          "endLine": 26,
+          "endColumn": 127
+        }
+      ]
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0319-tests/browser-verify.js",
+      "sha256": "87da65ec41edee71af811d04f341564ae605dd27e03fe0035e571b182e54e555",
+      "diagnostics": [
+        {
+          "ruleId": "@typescript-eslint/no-unused-expressions",
+          "severity": 2,
+          "message": "Expected an assignment or function call and instead saw an expression.",
+          "line": 1,
+          "column": 1,
+          "messageId": "unusedExpression",
+          "endLine": 15,
+          "endColumn": 2
+        },
+        {
+          "ruleId": "no-undef",
+          "severity": 2,
+          "message": "'window' is not defined.",
+          "line": 3,
+          "column": 41,
+          "messageId": "undef",
+          "endLine": 3,
+          "endColumn": 47
+        },
+        {
+          "ruleId": "no-undef",
+          "severity": 2,
+          "message": "'window' is not defined.",
+          "line": 12,
+          "column": 45,
+          "messageId": "undef",
+          "endLine": 12,
+          "endColumn": 51
+        }
+      ]
+    }
+  ],
+  "reason": "Only immutable historic archived evidence. No active source/test lint exceptions, no ignore/rule changes. All new files/errors fail closed.",
+  "integrity_sha256": "79bd78a50e531174ea7573ad2a1952e8e96cbb1e28c90bdb9624a3e871f45fe3"
+}

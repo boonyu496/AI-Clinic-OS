@@ -128,3 +128,6 @@ docs/governance/ACI-0322-NEXT-TASK-PREPARATION.md -whitespace -text
 
 .agents/work-items/validation-reports/ACI-0338-VR-033801.* -text -whitespace
 .agents/work-items/evidence/ACI-0339-tests/** -text -whitespace
+
+.agents/work-items/validation-reports/ACI-0339-VR-033901.* -text -whitespace
+.agents/work-items/evidence/ACI-0340-tests/** -text -whitespace

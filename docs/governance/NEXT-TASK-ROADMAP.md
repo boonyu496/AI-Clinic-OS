@@ -396,66 +396,53 @@ ACI-0325软件已按VR-032501/AP-032501签收并冻结原caaef665候选，发布
 
 AP-032601签收W04来源核查（非现行目录/完整W04）；官方原件处于外部等待，依ACI-0323路线执行已READY的ACI-0322。见 [W12来源核查](./ACI-0322-W12-SOURCE-AUDIT.md)（DRAFT/待独立复核）：4来源边界反例未修复，2控制PASS，既有83项回归PASS；许可包/原件/产品映射/医师纳入仍缺。完整W12 PARTIAL，不解除W13/W16依赖，GO_LIVE_WITHHELD。
 
-
 ### 2026-10-08 ACI-0327/W12返修后继
 
 所有者直接授权F01-F04软件修复；新候选见ACI-0327-candidate.json，其他AI先exact独立复核再交所有者。原0322核查PASS与4缺陷历史保留。真实原件/许可/产品清单和医师纳入仍缺，完整W12/W04 PARTIAL，W06/W13/W16不越过，GO_LIVE_WITHHELD。
-
 
 ## ACI-0327签收与ACI-0328/W24前置核对
 
 所有者直接接受273f5263，AP-032701/freeze登记。W04/W12真实来源仍外部等待，W06/W13/W16不可领取；已执行W24只读源包含与W02拒绝核对，ACI-0328待非实施者复核。下一最小软件子项为W02/W24版本化接受scope与精确后继登记；保留旧registry/接受原件，不构建部署，GO_LIVE_WITHHELD。
 
-
 ## ACI-0328签收与ACI-0329 W02/W24后继
 
 AP-032801/freeze绑定ea7740bc，只读前置接受；当前执行版本化scope软件后继0329，保留原scope/AP/VR/tag与资料门禁。下一步不同AI按exact累计范围复核，再交所有者。activation=null，W04/W12实际原件及许可/纳入/runtime未齐，W06/W13/W16不越过，无build/deploy，GO_LIVE_WITHHELD。
-
 
 ## ACI-0329签收与ACI-0330 metadata后继
 
 直接所有者授权AP-032901/freeze绑定8211e07b/VR-032901；0330仅把真实AP接入selector并验证来源/拒绝合同，控制和业务不改。下一步非实施者fresh exact复核metadata，然后所有者；不build/deploy，W04/W12 PARTIAL及GO_LIVE_WITHHELD。
 
-
 ## ACI-0330签收与ACI-0331 W02/W24输入核对
 
 AP-033001/freeze接受c4a6ca63；0331已只读核全30/8批次，B1七项与F01正式source AP可达性缺口保留，详见0331报告。下一不同AI复核只读发现，通过后登记F01最小控制后继（外部不可变接受原件与干净源码分离，严格绑定与全部旧校验）；不改本接受版本。W04/W12实际原件/许可/纳入等待，W06/W13/W16不越依赖，无build/push/merge/deploy/SSH。
-
 
 ## ACI-0332 F01独立控制后继
 
 按直接返修授权，从4c2a3263实施外部不可变AP/VR保管根及deploy/verify共享source前置，保留旧控制/registry/selector/AP/VR/tag。原0331独立PASS登记为VALIDATED_CANDIDATE，未代签所有者。下一其他AI按新exact/基线复核39 POSIX+原96、签名/字节/源码/权限/拒绝与实际入口；通过交所有者，之后另受控控制版本与metadata激活。B1七项/W04-W12实际资料与生产不越门禁，不build/deploy。
 
-
 ## ACI-0332签收与ACI-0333控制后继合同
 
 AP-033201/freeze固定cc489b4d，独立96/实施39分列。当前333补selector2控制后继，保留旧registry20/873及历史控制义务。下一不同AI exact复核150/原件/源码/拒绝，PASS后所有者接受，再另受控metadata填写本333真实AP；不能以AP332批准本新合同。B1七项、W04/W12 PARTIAL、GO_LIVE_WITHHELD，无build/deploy/SSH。
-
 
 ## ACI-0333签收与ACI-0334受控metadata激活
 
 直接所有者签收AP-033301/freeze d1fd6102，独立150明确通过。0334metadata单字段绑定此AP，真实source-only23必交/873业务/160控制保持，缺旧AP拒绝；新metadata待不同AI exact复核与所有者。之后按W02/W24实际source/批次/配置知识规则/恢复/CI/运行与B1七项/资料前置推进，不跳过W04/W12，不build/push/merge/deploy/SSH。
 
-
 ## ACI-0334签收与ACI-0335真实source原件包
 
 AP-033401/freeze固定e5cb365b，来源23/873/160本地闭环。0335准备4份真实AP/VR等外部原件+index，实际Linux/root只读与干净exact源回读通过，未签名比较上下文不是批准，SIGNED_DOCUMENT_MISSING继续拒绝生产。下一不同AI复核准备结果/150，再所有者；真实签名/配置知识规则/批次/backup/operator/CI/runtime与B1七项和W04/W12资料门禁分别满足。无控制/业务变化，不build/push/merge/deploy/SSH。
-
 
 ## ACI-0335签收与ACI-0336源码恢复准备
 
 AP-033501/freeze接受b57原件准备。0336把原exact source e5及冻结来源/真实接受材料转为自包含离线材料，新repo无旧objects依赖恢复SHA/tree/tag/AP图/scope23与150/损坏负例通过；源码恢复不当生产DB/RPO/RTO/BACKUP_RESTORE。下一不同AI exact复核再所有者；实际config/临床资料/签名/批次/DB及运行恢复前置分别满足，不build/push/merge/deploy/SSH。
 
-
 ## ACI-0336签收与ACI-0337真实remote前置
 
 AP-033601/freeze接受8569源码材料恢复。0337真实GET发现main包含差异/缺immutable release workflow/最终verify失败、保护403/source422访问边界。下一不同AI exact复核只读证据，再受控干净保护集成候选及具体CI子项诊断，写remote/触发CI/PR/push/merge/admin保护变更须具体授权，不从本读取扩推。真实配置/临床资料/签名/恢复/批次/runtime门禁继续保持。
 
-
 ## ACI-0337签收与ACI-0338 CI失败定位
 
 AP-033701/freeze接受adbd远端只读缺口。0338 actual job日志白名单与exact main Prettier3.9.6复现同10路径/exit1，已定位format:check；三个安全静态项PASS，不表示完整verify通过。下一不同AI exact诊断复核，PASS交所有者，再新授权后继治理工单修复这10文件版式/保留accepted原件及TS断言、核JSON结构/完整formatter/适用测试；受控干净集成、新source真实CI与保护生效另行满足，不从本诊断扩推远端/部署权限。B1七项/W04-W12 PARTIAL、GO_LIVE_WITHHELD。
-
 
 ## ACI-0338签收与ACI-0339十文件返修
 

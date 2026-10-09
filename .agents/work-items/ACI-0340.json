@@ -1,0 +1,90 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0340",
+  "title": "W02/W24 完整剩余CI返修与本地验证批次",
+  "construction_phase": "INTEGRATION",
+  "status": "READY_FOR_IMPLEMENTATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "W02/W24 REL-01/REL-03：完整剩余CI返修批次。修复20遗留文件版式，保留MD/JSON/TSX语义；顺序诊断并修复本地lint/typecheck/test/build所需最小因果软件错误，准备已签收0339及本批次后继来源纳入材料，只最后集中一次独立复核。 ESLint错误129/38均在冻结历史evidence：保持原eslint全扫描与ignore/rules，新增固定原字节+完整诊断指纹校验，不容忍活动源码/新证据错误，不改历史原件。 本地全量测试16失败定位两份旧知识fixture，修复构造顺序/正确来源mock，保留原所有expect/测试用例和生产guard，不宣称真实许可或临床知识验收。 合法licensed INTERNAL说明书fixture复验揭示西药loader仍只按OFFICIAL标签取行，与已接受knowledge-provenance合同冲突；最小复用现有来源/独立review/产品映射确定性guard，拒绝缺证明legacyOFFICIAL行，不放宽政策，并补拒绝路径测试。",
+  "non_goals": [
+    "不改临床/权限/租户/审计/数据归属政策，不删改/跳测试断言或增ignore，不升级依赖/重写控制门禁",
+    "不改旧接受版本/AP/VR/tag/证据原件，不自签本批次、不激活未独立复核后继",
+    "仅隔离本地验证构建，无远端修改/CI触发/PR/push/merge/保护/部署/SSH，不访问Provider/Patient/生产DB，不动Clinic服务"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/src/pages/DrugShelfLocationDialog.tsx",
+    "docs/05-CLINICAL-SCRIBE-ROAMING-SYNC-R2.md",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/15-DEPLOYMENT.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/governance/ACI-0318-ALLERGY-DENIAL-REPAIR.md",
+    "docs/governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md",
+    "docs/governance/ACI-0329-VERSIONED-ACCEPTED-SCOPE.md",
+    "docs/governance/ACI-0330-ACCEPTED-SCOPE-ACTIVATION.md",
+    "docs/governance/ACI-0331-RELEASE-READINESS-PREFLIGHT.md",
+    "docs/governance/ACI-0337-REMOTE-CI-READONLY-RECONCILIATION.md",
+    "docs/governance/CLINIC-R0-EVIDENCE-RECONCILIATION-2026-10-06.md",
+    "docs/governance/CLINIC-REMEDIATION-EXECUTION-PLAN-2026-10-05.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "docs/README.md",
+    "infra/operations/release/README.md",
+    ".agents/work-items/ACI-0340.json",
+    ".agents/work-items/task-requests/ACI-0340.json",
+    ".agents/work-items/agent-outputs/ACI-0340.json",
+    ".agents/work-items/evidence/ACI-0340-*",
+    ".agents/work-items/handoffs/ACI-0340.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/ACI-0339.json",
+    ".agents/work-items/handoffs/ACI-0339.md",
+    ".agents/work-items/approvals/ACI-0339-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0339-*",
+    ".agents/work-items/validation-reports/ACI-0339-VR-033901.*",
+    "docs/governance/ACI-0340-COMPLETE-CI-REMEDIATION.md",
+    ".gitattributes",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    ".agents/scripts/source-lint.mjs",
+    ".agents/scripts/source-lint.test.mjs",
+    ".agents/scripts/check-source-lint.mjs",
+    "package.json",
+    "services/integration/src/routes/medication-candidates.test.ts",
+    "services/integration/src/testing/aci0243-synthetic-closed-loop.test.ts",
+    "services/integration/src/testing/reviewed-instruction-test-fixture.ts",
+    "services/integration/src/adapters/medication-candidates/clinic-reviewed-drug-instructions.ts",
+    "services/integration/src/adapters/medication-candidates/clinic-reviewed-drug-instructions.test.ts"
+  ],
+  "forbidden_actions": [
+    "不改临床/权限/租户/审计/数据归属政策，不删改/跳测试断言或增ignore，不升级依赖/重写控制门禁",
+    "不改旧接受版本/AP/VR/tag/证据原件，不自签本批次、不激活未独立复核后继",
+    "仅隔离本地验证构建，无远端修改/CI触发/PR/push/merge/保护/部署/SSH，不访问Provider/Patient/生产DB，不动Clinic服务"
+  ],
+  "acceptance_criteria": [
+    "AP-033901/独立VR/exact48/raw/self/Parent/tree/tag绑定，原共享和旧版保全",
+    "20定位文件由Prettier3.9.6确定性格式化，JSON/MD/TSX语义等价，全库格式警告全部消除，未扩大ignore",
+    "本地lint/typecheck/test及隔离干净候选build逐项执行，失败定位和最小因果修复/必补验证，未完成项诚实保留，不冒充真实remoteCI/E2E/生产",
+    "已接受0339与当前待复核后继版本映射/来源纳入准备齐备，最终候选schema/治理/精确台账/中文交接/一次非实施者复核，source gate未获本批次接受不自行放行"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0340.json",
+    "integrity_sha256": "a36e06dec64d8f367ad3e6e96496612dde1c504457b754ef8fcc17652ff19ea5"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0340-owner-execution-request.md",
+    "integrity_sha256": "931b9841dd70a9db767b1ab79fb37efe0da2d4ddff3e255fae26ef8985a3af7a"
+  },
+  "integrity_sha256": "5110da2713592bc44878a5cf217ec7aabf6d89257ec4693cc85251441617cf7f"
+}
