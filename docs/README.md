@@ -207,3 +207,7 @@ AP034501签收9b执行回执；[main保护与合并前置](./governance/ACI-0346
 ## ACI-0347签收与ACI-0348隐私后继纳入
 
 AP034701接受313；[完整接受纳入盘点及Pro可选路线](./governance/ACI-0348-SCRIBE-SUCCESSOR-INCLUSION.md)（DRAFT / LOCAL_INVENTORY_TESTED / 待独立复核）保存30真实接受/37必交/876业务/163控制与203原件引用。GitHub Pro OPTIONAL_NOT_A_GATE，不能阻断开发、测试、交付或发布流程；托管保护不虚称已安装，临床安全与具体发布授权保持。旧selector/registry不改，新盘点接受后按既有合同生成后继。
+
+## ACI-0348签收与ACI-0349完整范围清单
+
+AP034801签收唯一R2；[W11隐私后继完整范围清单](./governance/ACI-0349-SCRIBE-ACCEPTED-SCOPE.md)（DRAFT / SOURCE_PREFLIGHT_TESTED / 待独立复核）31真实接受/39义务/876业务及190原件，163控制保持。仅隔离selector注册activation=null，新清单自己的独立接受后才可后继激活，非上线。GitHub Pro OPTIONAL_NOT_A_GATE继续有效。

@@ -1539,7 +1539,16 @@
         ".agents/work-items/evidence/ACI-0349-custody/_frozen_work_items/ACI-0347.json",
         ".agents/work-items/evidence/ACI-0349-custody/_frozen_work_items/ACI-0348.json",
         ".agents/work-items/evidence/ACI-0349-prior-active-selector.json",
-        ".agents/work-items/evidence/ACI-0349-tests/registry-probe.mjs"
+        ".agents/work-items/evidence/ACI-0349-tests/registry-probe.mjs",
+        ".agents/work-items/agent-outputs/ACI-0349.json",
+        ".agents/work-items/evidence/ACI-0349-implementation-tests.json",
+        ".agents/work-items/evidence/ACI-0349-tests/harness-notes.json",
+        ".agents/work-items/evidence/ACI-0349-tests/linux-contract-tests.txt",
+        ".agents/work-items/evidence/ACI-0349-tests/registry-probe-result.json",
+        ".agents/work-items/handoffs/ACI-0349.md",
+        "docs/governance/ACI-0349-SCRIBE-ACCEPTED-SCOPE.md",
+        ".agents/work-items/evidence/ACI-0349-governance-checks.json",
+        ".agents/work-items/evidence/ACI-0349-source-preservation.json"
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",
@@ -1552,8 +1561,8 @@
         "integrity_sha256": "16a649aac65565e7156c123fd7de95c55a9532274c1513154279b47338e73dd3"
       },
       "implementation_evidence_ref": {
-        "uri": "repo://.agents/work-items/evidence/ACI-0348-implementation-tests.json",
-        "integrity_sha256": "0c77e4665098cbf19048e8c1e92e649c4d88372bd6e1de135b69ce05260d0bc4"
+        "uri": "repo://.agents/work-items/evidence/ACI-0349-implementation-tests.json",
+        "integrity_sha256": "0fd56bab148bef6eef6fc0ce5ebad1ae57bcd5500ffd898fe002a2430914afe6"
       },
       "candidate_sha": "75c4ecd327599a341beedc6abc680de73d3423ad",
       "validation_ref": {
@@ -1566,8 +1575,8 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "GitHub Pro OPTIONAL_NOT_A_GATE by direct owner; historical 403 is not a project/release prerequisite. AP034701 accepted exact313 bounded W11 retention privacy fix. ACI0348 complete inventory 30 accepted/37 required/876 business/163 controls/203 evidence edges tested; new inventory independent acceptance, successor registry activation and applicable clinical/runtime/release authorization remain.",
-      "next_action": "不同AI复核ACI0348 exact inventory并交owner；接受后依既有合同生成/独立接受新的完整registry并受控激活，确保B1录音隐私修复不漏。Pro可选不阻断开发/测试/交付/发布，继续V1具备实际前置的软件任务；临床安全和具体发布授权保持。",
+      "blocked_reason": "AP034801 accepts exact6f44 inventory. ACI0349 complete registry 31 accepted/39 mandatory/876 business/190 original refs, 163 controls preserved: real source preflight and 9 AP-Git refusals PASS, activation null pending own independent review/owner AP and controlled activation. GitHub Pro optional never a project gate; applicable clinical/runtime/exact-artifact release authorization remains.",
+      "next_action": "不同AI以6f44为review_base复核新完整registry/原件/31接受39义务876业务163控制/activation=null及9拒绝，PASS交owner。仅新registry自己的AP034901才能后继受控激活，保存旧控制接受链/全量功能；Pro可选不阻断项目，继续具备实际前置的软件任务。",
       "historical_claims": []
     },
     {
@@ -2554,7 +2563,16 @@
         ".agents/work-items/evidence/ACI-0349-custody/_frozen_work_items/ACI-0347.json",
         ".agents/work-items/evidence/ACI-0349-custody/_frozen_work_items/ACI-0348.json",
         ".agents/work-items/evidence/ACI-0349-prior-active-selector.json",
-        ".agents/work-items/evidence/ACI-0349-tests/registry-probe.mjs"
+        ".agents/work-items/evidence/ACI-0349-tests/registry-probe.mjs",
+        ".agents/work-items/agent-outputs/ACI-0349.json",
+        ".agents/work-items/evidence/ACI-0349-implementation-tests.json",
+        ".agents/work-items/evidence/ACI-0349-tests/harness-notes.json",
+        ".agents/work-items/evidence/ACI-0349-tests/linux-contract-tests.txt",
+        ".agents/work-items/evidence/ACI-0349-tests/registry-probe-result.json",
+        ".agents/work-items/handoffs/ACI-0349.md",
+        "docs/governance/ACI-0349-SCRIBE-ACCEPTED-SCOPE.md",
+        ".agents/work-items/evidence/ACI-0349-governance-checks.json",
+        ".agents/work-items/evidence/ACI-0349-source-preservation.json"
       ],
       "release_batch_id": "B1",
       "target_environment": "https://clinic.boonai.cn/",
@@ -2578,8 +2596,8 @@
       "acceptance_ref": null,
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "GitHub Pro OPTIONAL_NOT_A_GATE by direct owner; historical 403 is not a project/release prerequisite. AP034701 accepted exact313 bounded W11 retention privacy fix. ACI0348 complete inventory 30 accepted/37 required/876 business/163 controls/203 evidence edges tested; new inventory independent acceptance, successor registry activation and applicable clinical/runtime/release authorization remain.",
-      "next_action": "不同AI复核ACI0348 exact inventory并交owner；接受后依既有合同生成/独立接受新的完整registry并受控激活，确保B1录音隐私修复不漏。Pro可选不阻断开发/测试/交付/发布，继续V1具备实际前置的软件任务；临床安全和具体发布授权保持。",
+      "blocked_reason": "AP034801 accepts exact6f44 inventory. ACI0349 complete registry 31 accepted/39 mandatory/876 business/190 original refs, 163 controls preserved: real source preflight and 9 AP-Git refusals PASS, activation null pending own independent review/owner AP and controlled activation. GitHub Pro optional never a project gate; applicable clinical/runtime/exact-artifact release authorization remains.",
+      "next_action": "不同AI以6f44为review_base复核新完整registry/原件/31接受39义务876业务163控制/activation=null及9拒绝，PASS交owner。仅新registry自己的AP034901才能后继受控激活，保存旧控制接受链/全量功能；Pro可选不阻断项目，继续具备实际前置的软件任务。",
       "historical_claims": [
         {
           "work_item_ref": {
@@ -4831,7 +4849,16 @@
         ".agents/work-items/evidence/ACI-0349-custody/_frozen_work_items/ACI-0347.json",
         ".agents/work-items/evidence/ACI-0349-custody/_frozen_work_items/ACI-0348.json",
         ".agents/work-items/evidence/ACI-0349-prior-active-selector.json",
-        ".agents/work-items/evidence/ACI-0349-tests/registry-probe.mjs"
+        ".agents/work-items/evidence/ACI-0349-tests/registry-probe.mjs",
+        ".agents/work-items/agent-outputs/ACI-0349.json",
+        ".agents/work-items/evidence/ACI-0349-implementation-tests.json",
+        ".agents/work-items/evidence/ACI-0349-tests/harness-notes.json",
+        ".agents/work-items/evidence/ACI-0349-tests/linux-contract-tests.txt",
+        ".agents/work-items/evidence/ACI-0349-tests/registry-probe-result.json",
+        ".agents/work-items/handoffs/ACI-0349.md",
+        "docs/governance/ACI-0349-SCRIBE-ACCEPTED-SCOPE.md",
+        ".agents/work-items/evidence/ACI-0349-governance-checks.json",
+        ".agents/work-items/evidence/ACI-0349-source-preservation.json"
       ],
       "release_batch_id": "B7",
       "target_environment": "https://clinic.boonai.cn/",
@@ -4862,8 +4889,8 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "GitHub Pro OPTIONAL_NOT_A_GATE by direct owner; historical 403 is not a project/release prerequisite. AP034701 accepted exact313 bounded W11 retention privacy fix. ACI0348 complete inventory 30 accepted/37 required/876 business/163 controls/203 evidence edges tested; new inventory independent acceptance, successor registry activation and applicable clinical/runtime/release authorization remain.",
-      "next_action": "不同AI复核ACI0348 exact inventory并交owner；接受后依既有合同生成/独立接受新的完整registry并受控激活，确保B1录音隐私修复不漏。Pro可选不阻断开发/测试/交付/发布，继续V1具备实际前置的软件任务；临床安全和具体发布授权保持。",
+      "blocked_reason": "AP034801 accepts exact6f44 inventory. ACI0349 complete registry 31 accepted/39 mandatory/876 business/190 original refs, 163 controls preserved: real source preflight and 9 AP-Git refusals PASS, activation null pending own independent review/owner AP and controlled activation. GitHub Pro optional never a project gate; applicable clinical/runtime/exact-artifact release authorization remains.",
+      "next_action": "不同AI以6f44为review_base复核新完整registry/原件/31接受39义务876业务163控制/activation=null及9拒绝，PASS交owner。仅新registry自己的AP034901才能后继受控激活，保存旧控制接受链/全量功能；Pro可选不阻断项目，继续具备实际前置的软件任务。",
       "historical_claims": []
     }
   ]

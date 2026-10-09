@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0349",
   "title": "W02/W24 W11隐私后继完整registry及受控激活前置验证",
   "construction_phase": "INTEGRATION",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -68,5 +68,9 @@
     "uri": "repo://.agents/work-items/evidence/ACI-0349-owner-execution-request.md",
     "integrity_sha256": "550806f528357c42f8fb78f91ea17ba0e8081dabced9ab2422e58462f233fab4"
   },
-  "integrity_sha256": "09bcde4abff602d4fa4f4f4bf4b5b163cbb3ace270de04963cc6b1ccd48f386b"
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0349.json",
+    "integrity_sha256": "bb13ce0f4e64c2b62c499f50595d83b654e86b2cd7b95c0d6e599323813f56c5"
+  },
+  "integrity_sha256": "d2c7996c1ef019dc2b35d7b310ef87441f128d3a11fbcbce47a2d6d62186cfdf"
 }

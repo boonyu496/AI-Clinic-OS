@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "work_item_id": "ACI-0349",
+  "review_base": "6f44b0aa0fb1138f7c91ad710b13d0d8523ef1f7",
+  "business_control_input_count": 1040,
+  "business_control_schema_dependency_changes": 0,
+  "old_committed_accepted_evidence_AP_VR_bytes_preserved": true,
+  "old_tags_preserved": 37,
+  "new_tag_source": "6f44b0aa0fb1138f7c91ad710b13d0d8523ef1f7",
+  "old_registry_bytes_preserved": true,
+  "old_selector_original_byte_snapshot": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0349-prior-active-selector.json",
+    "integrity_sha256": "03e510ba467fe3510c78fdf5ac7a589baf4d8315d81d1213ea97fed486a9bf4d"
+  },
+  "isolated_selector_registered_new_registry_with_activation": null,
+  "shared_selector_changed": false,
+  "plan_tasks": 30,
+  "release_batches": 8,
+  "owner_github_pro": "OPTIONAL_NOT_A_GATE",
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "dfd2ee59541ca043d0d83e3d8d7e240c668ed888f26f947617fe3769c796f727"
+}

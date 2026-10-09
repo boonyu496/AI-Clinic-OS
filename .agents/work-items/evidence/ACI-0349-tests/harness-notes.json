@@ -1,0 +1,9 @@
+{
+  "work_item_id": "ACI-0349",
+  "actual_probe": "Native Linux user chenyu disposable ext4 clone of common local repository at exact Windows worktree checkpoint; all real tags/AP/VR/Git bytes checked. No remote network used.",
+  "initial_clone_attempt": "Native WSL cannot resolve Windows worktree .git D: pointer; failed before creating fixture. Clone common repository with --no-checkout then detach exact checkpoint, without changing source Git config or objects.",
+  "contract_environment": "Unchanged six contracts run explicitly Linux/root /home/chenyu/.local/bin/node for POSIX ownership fixtures. 161 PASS/0FAIL/0SKIP",
+  "assertions_changed": false,
+  "source_clone_negative_commits_entered_candidate": false,
+  "integrity_sha256": "b53573398d6b24726a7b56575e6af3a130c7da0f39711b866a697a6ba31a8e62"
+}

@@ -1,0 +1,156 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0349",
+  "correlation_id": "0349a001-2026-4316-a316-000000000002",
+  "causation_id": "0349a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0349-owner-execution-request.md",
+        "integrity_sha256": "550806f528357c42f8fb78f91ea17ba0e8081dabced9ab2422e58462f233fab4",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Exact inventory signoff and authorized new complete registry; own review/acceptance before activation, Pro optional."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "94a19d89585e43c92c00d94f7cae5b9e257acfa8ef3f70bd6b7c754268832f42"
+    }
+  },
+  "message_id": "0349a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0349-implementation-tests.json",
+      "integrity_sha256": "0fd56bab148bef6eef6fc0ce5ebad1ae57bcd5500ffd898fe002a2430914afe6",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted scope source/evidence probe; registry activation null, own independent review and owner AP required."
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0349-accepted-scope-v2.json",
+      "integrity_sha256": "2caa7fe500ff966bc9dfb884c717a7045c0259a7398e801c77b23f994cbb26b1",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted scope source/evidence probe; registry activation null, own independent review and owner AP required."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0349-SCRIBE-ACCEPTED-SCOPE.md",
+      "integrity_sha256": "c6cf8205e309cf0c112c0d48b67f6f3db0f3dcb31711accad35fb25a433c77b3",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted scope source/evidence probe; registry activation null, own independent review and owner AP required."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0349-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0349-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "AP034801签收唯一R2；新完整registry31接受/39义务/876业务与190原件、163控制保持，实际scope预检/9 AP-Git拒绝及Linux/root161通过；隔离activation=null，新候选待自身独立接受，Pro可选非门禁。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0349-implementation-tests.json",
+      "integrity_sha256": "0fd56bab148bef6eef6fc0ce5ebad1ae57bcd5500ffd898fe002a2430914afe6",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted scope source/evidence probe; registry activation null, own independent review and owner AP required."
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0349-accepted-scope-v2.json",
+      "integrity_sha256": "2caa7fe500ff966bc9dfb884c717a7045c0259a7398e801c77b23f994cbb26b1",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted scope source/evidence probe; registry activation null, own independent review and owner AP required."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0349-SCRIBE-ACCEPTED-SCOPE.md",
+      "integrity_sha256": "c6cf8205e309cf0c112c0d48b67f6f3db0f3dcb31711accad35fb25a433c77b3",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted scope source/evidence probe; registry activation null, own independent review and owner AP required."
+    }
+  ],
+  "contracts_produced": [
+    "CompleteAcceptedScopeRegistryV2@ACI0349"
+  ],
+  "risk_and_fallback": "New registry activation null until own exact independent review and owner acceptance; source preflight not release/build authorization. GitHub Pro optional and never a gate; clinical and specific production authorization remain.",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "AP034801精确R2/66/raw/self/parent/tree/独立VR/freeze/tag保全，首次未接受历史保留，81独立和161实施证据分列",
+      "完整新registry依accepted inventory，31真实接受/39义务/876业务/原件/授权通过既有scope preflight，163控制字节保持",
+      "漏接受/义务/业务/原件、错AP/source/inventory、未提交及越权激活拒绝；旧scope与共享source/index/旧原件/tag保全",
+      "activation=null，真实发布入口拒绝未经接受新registry；Linux合同/schema/治理/格式/精确ledger/中文交接/新exact候选交不同AI，不自验收"
+    ],
+    "blocked_by": [
+      "Independent exact registry validation and own owner AP034901",
+      "Separate controlled metadata activation with new registry own AP, preserving old control chain",
+      "Applicable clinical/license/configuration/signature/recovery/runtime and actual-artifact release authorization"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0349-implementation-tests.json",
+      "integrity_sha256": "0fd56bab148bef6eef6fc0ce5ebad1ae57bcd5500ffd898fe002a2430914afe6",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted scope source/evidence probe; registry activation null, own independent review and owner AP required."
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0349-SCRIBE-ACCEPTED-SCOPE.md",
+      "integrity_sha256": "c6cf8205e309cf0c112c0d48b67f6f3db0f3dcb31711accad35fb25a433c77b3",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual accepted scope source/evidence probe; registry activation null, own independent review and owner AP required."
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0349-owner-execution-request.md",
+      "integrity_sha256": "550806f528357c42f8fb78f91ea17ba0e8081dabced9ab2422e58462f233fab4",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Exact inventory signoff and authorized new complete registry; own review/acceptance before activation, Pro optional."
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "f4d5141410be735dd984e8e78bea580578d198f7168576d0d933d7011d923cbc"
+}
