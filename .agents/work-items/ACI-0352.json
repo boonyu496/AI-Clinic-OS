@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0352",
   "title": "W02/W24 已接受测试配置后继完整纳入盘点",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -40,7 +40,8 @@
     "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
     ".gitattributes",
     "AI-HANDOFF.md",
-    "AI-ONDUTY.md"
+    "AI-ONDUTY.md",
+    ".agents/work-items/approvals/ACI-0352-owner-final-acceptance.json"
   ],
   "forbidden_actions": [
     "不改业务/控制/schema/API/migration/依赖、旧registry/selector/原件/AP-VR/tag，不抬级W11/W04/W12或生产状态",
@@ -55,19 +56,23 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "codex@host",
-  "validation_principal": "verification-release@independent",
+  "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0352.json",
     "integrity_sha256": "823c94b89e2cdc0f0da40d13306a1ad03e4a8cc2d7f1e4e57c13f0bd475af0ab"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0352-owner-execution-request.md",
-    "integrity_sha256": "4e2251f7ebe414cbee98cb26f72e80690cc9618be2970a46b5424b11a8d40ecd"
+    "uri": "repo://.agents/work-items/approvals/ACI-0352-owner-final-acceptance.json",
+    "integrity_sha256": "d07bb505c25bd27b684a3848e74c4f21bfbc2a34094eb688239ad2897e302690"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0352.json",
     "integrity_sha256": "e1a8479d4304f7d1fd49be9f6c95e47e54e8572d649445778656b71ec0b7afb2"
   },
-  "integrity_sha256": "d6a59e59a751f9050df717904e1520989dfd5b326f15ad8dec18aeb38c6d6515"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0352-VR-035201.json",
+    "integrity_sha256": "d881ed9e87991e767eaa1c3367bda77415473d7054c2c2075f17b63855f9c57e"
+  },
+  "integrity_sha256": "e5e30a62a0b066fe5c127eb4eab21c1670bebb5adb8c73b105ce8e58ff2dd6f1"
 }

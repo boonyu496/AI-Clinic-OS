@@ -1,0 +1,18 @@
+{
+  "result": "PASS",
+  "candidate_sha": "c4488b8f948f86b5f48bb6fbf591d65c705d612a",
+  "parent_sha": "0a3fee626415c57036ca4a49c5d5e19972a80f09",
+  "tree_sha": "bb3e9a2aa3b55505b21bb1014f0a68829df4c220",
+  "paths": 77,
+  "acceptance_id": "AP-035201",
+  "independent_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0352-VR-035201.json",
+    "integrity_sha256": "d881ed9e87991e767eaa1c3367bda77415473d7054c2c2075f17b63855f9c57e"
+  },
+  "independent_contract_tests": 122,
+  "implementation_contract_tests": 161,
+  "tag": "freeze/aci-0352-complete-test-successor-inventory-20261009",
+  "github_pro": "OPTIONAL_NOT_A_GATE",
+  "deployment_authorized": false,
+  "integrity_sha256": "ba04b42a2396e682a68123eabf7190cb7db4b3ad4876e33f8d3ac50527a37819"
+}

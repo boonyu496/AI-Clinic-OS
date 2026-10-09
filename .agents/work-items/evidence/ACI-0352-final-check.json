@@ -1,0 +1,126 @@
+{
+  "work_item_id": "ACI-0352",
+  "candidate": "c4488b8f948f86b5f48bb6fbf591d65c705d612a",
+  "parent": "0a3fee626415c57036ca4a49c5d5e19972a80f09",
+  "review_base": "575025844a8d5bfca05adf14230c7dcd3bf7b1e8",
+  "tree": "bb3e9a2aa3b55505b21bb1014f0a68829df4c220",
+  "changed_paths": 77,
+  "business_control_changes": 0,
+  "accepted_records": 34,
+  "required_items": 41,
+  "business_paths": 876,
+  "control_paths": 163,
+  "original_reference_edges": 234,
+  "frozen_reviewed_work_items": 34,
+  "all_changed_git_blob_raw_bytes_equal": true,
+  "accepted_configuration_changes_vs_old_registry": 1,
+  "configuration_acceptance": "AP-035101 exact575",
+  "replay_rejection_cases": 7,
+  "linux_root_contract_tests": 161,
+  "strict_schema_documents": 4,
+  "actual_post_commit_checks": [
+    {
+      "command": "committed-candidate-inventory-replay",
+      "candidate": "c4488b8f948f86b5f48bb6fbf591d65c705d612a",
+      "exit_code": 0,
+      "result": {
+        "result": "PASS",
+        "accepted_records": 34,
+        "required_items": 41,
+        "business_paths": 876,
+        "control_paths": 163,
+        "original_reference_edges": 234,
+        "negative_cases": [
+          {
+            "case": "missing_business_path",
+            "rejection": "BUSINESS_INVENTORY"
+          },
+          {
+            "case": "altered_business_byte",
+            "rejection": "BUSINESS_INVENTORY"
+          },
+          {
+            "case": "missing_control_path",
+            "rejection": "CONTROL_INVENTORY"
+          },
+          {
+            "case": "missing_legacy_obligation",
+            "rejection": "REQUIRED_OMISSION"
+          },
+          {
+            "case": "omitted_accepted_record",
+            "rejection": "RECORD_OMISSION"
+          },
+          {
+            "case": "wrong_exact_candidate",
+            "rejection": "ACCEPTANCE_VERSION"
+          },
+          {
+            "case": "unreviewed_inventory_activation",
+            "rejection": "UNAUTHORIZED_ACTIVATION"
+          }
+        ]
+      }
+    },
+    {
+      "command": "exact-changed-path-coverage",
+      "base": "575025844a8d5bfca05adf14230c7dcd3bf7b1e8",
+      "exit_code": 0,
+      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=77"
+    },
+    {
+      "command": "exact-changed-path-coverage",
+      "base": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+      "exit_code": 0,
+      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=2057"
+    },
+    {
+      "command": "accepted-scope-successor-check",
+      "candidate": "c4488b8f948f86b5f48bb6fbf591d65c705d612a",
+      "exit_code": 1,
+      "expected_result": "NOT_YET_REGISTERED_ACCEPTED_CONFIGURATION_SUCCESSOR",
+      "output": "ACCEPTED_SCOPE_PREFLIGHT=FAIL SCOPE_SOURCE_BYTES",
+      "github_pro_dependency": false
+    },
+    {
+      "command": "check-release-gate",
+      "candidate": "c4488b8f948f86b5f48bb6fbf591d65c705d612a",
+      "exit_code": 1,
+      "expected_result": "NOT_YET_REGISTERED_ACCEPTED_CONFIGURATION_SUCCESSOR",
+      "output": "RELEASE_GATE=FAIL SCOPE_SOURCE_BYTES",
+      "github_pro_dependency": false
+    }
+  ],
+  "shared_checks": [
+    {
+      "command": "check-work-items",
+      "exit_code": 0,
+      "output": "CONSTRUCTION_WORK_ITEMS=PASS\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DISABLED"
+    },
+    {
+      "command": "check-handoffs",
+      "exit_code": 0,
+      "output": "HANDOFF_CONTINUITY=PASS\ntasks=225"
+    },
+    {
+      "command": "check-request-fulfillment",
+      "exit_code": 1,
+      "output": "REQUEST_FULFILLMENT=FAIL\nREQ-W02: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W03 implementation evidence: invalid evidence reference\nREQ-W03: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W03: dependency not OWNER_ACCEPTED REQ-W02\nREQ-W04: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W05 implementation evidence: invalid evidence reference\nREQ-W05: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W07 implementation evidence: invalid evidence reference\nREQ-W07: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W11: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W11: dependency not OWNER_ACCEPTED REQ-W02\nREQ-W12: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W12: dependency not OWNER_ACCEPTED REQ-W03\nREQ-W24: dependency not OWNER_ACCEPTED REQ-W02"
+    }
+  ],
+  "shared_head_index_protected_preserved": 2011,
+  "old_tags_preserved": 40,
+  "unchanged_original_source_inputs": 1040,
+  "registry_selector_preserved": true,
+  "shared_selector_unchanged": true,
+  "owner_acceptance": "AP-035101 exact575",
+  "new_inventory_self_accepted": false,
+  "github_pro": "OPTIONAL_NOT_A_GATE",
+  "scope_activated": false,
+  "build": false,
+  "remote_mutated": false,
+  "merge": false,
+  "deploy": false,
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "58af20a23e67da9ffd9a437eecbfb3d2cb2521bfde1ce36f9fcbc95444e54489"
+}
