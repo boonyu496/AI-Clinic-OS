@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "candidate": "b57ce92817dbb17decce2525b1ac02ee428d2fe2",
+  "paths": 43,
+  "acceptance": "AP-033501",
+  "tag": "freeze/aci-0335-real-source-custody-20261009",
+  "deployment_authorized": false
+}

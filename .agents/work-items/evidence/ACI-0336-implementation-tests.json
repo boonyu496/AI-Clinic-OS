@@ -1,0 +1,105 @@
+{
+  "work_item_id": "ACI-0336",
+  "implementation_principal": "codex@host",
+  "result": "LOCAL_OFFLINE_SOURCE_AND_ACCEPTANCE_MATERIAL_RESTORE_TESTED",
+  "source_sha": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+  "accepted_preparation_sha": "b57ce92817dbb17decce2525b1ac02ee428d2fe2",
+  "bundle": {
+    "file": "source.bundle",
+    "sha256": "4ac4c18c5a90cd4939961a49028a1bc2ab6c4ba9a660474f11fb196bbea21ae0",
+    "bytes": 29738377
+  },
+  "native_restore": {
+    "source": {
+      "commit_sha": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+      "tree_sha": "1acc45d4f64d1c1eb63353731e0e1f187c23b33f"
+    },
+    "restored_source_root": "/var/tmp/clinic-aci0336-offline/source",
+    "restored_custody_root": "/var/tmp/clinic-aci0336-offline/custody",
+    "bundle_sha256": "4ac4c18c5a90cd4939961a49028a1bc2ab6c4ba9a660474f11fb196bbea21ae0",
+    "bundle_bytes": 29738377,
+    "freeze_refs_verified": 19,
+    "git_clean": true,
+    "alternates": false,
+    "external_git_object_store_required": false,
+    "full_git_object_connectivity": "PASS",
+    "bundle_verify": "PASS",
+    "corrupt_bundle_rejected_before_restore": "PASS_SHA256_MISMATCH",
+    "modified_index_rejected": "PASS_SELF_HASH_MISMATCH",
+    "custody_files": 5,
+    "native_posix_permissions_restored": true,
+    "production_db_backup": false,
+    "production_backup_restore_receipt": false,
+    "deployment_approval": false,
+    "no_build": true,
+    "no_deploy": true
+  },
+  "real_custody_probe": {
+    "work_item_id": "ACI-0336",
+    "result": "REAL_CUSTODY_SOURCE_CONTRACT_PASS_DEPLOYMENT_WITHHELD",
+    "source": {
+      "commit_sha": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+      "tree_sha": "1acc45d4f64d1c1eb63353731e0e1f187c23b33f",
+      "lock_sha256": "5f6e850f1d07f8c08aa497dc478fa98894bc6183ff1b152eca62429b9d60c279"
+    },
+    "acceptance": "AP-033401",
+    "source_tree_has_post_signoff_ap": false,
+    "external_real_ap_readable": true,
+    "custody_root": "/var/tmp/clinic-aci0336-offline/custody",
+    "original_files": 4,
+    "index_sha256": "9d5500e906e4da108eb2e7431ff19c7b36dc7cc4acc81c936c2af275cd94f6e3",
+    "actual_posix_root_and_readonly_checks": "PASS",
+    "complete_ap_vr_raw_self_graph": "PASS",
+    "source_scope_items": 23,
+    "protected_behavior_paths": 873,
+    "controls": 160,
+    "clean_source_preserved": true,
+    "unsigned_digest_context_is_approval": false,
+    "actual_trusted_deployment_signature_provided": false,
+    "missing_custody_binding": "REJECTED",
+    "missing_deployment_signature": "SIGNED_DOCUMENT_MISSING",
+    "deployment_preflight_executed": false,
+    "no_build": true,
+    "no_deploy": true,
+    "production": "GO_LIVE_WITHHELD"
+  },
+  "contract_tests": {
+    "passed": 150,
+    "failed": 0,
+    "skipped": 0
+  },
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0336-tests/material-index.json",
+      "integrity_sha256": "cc8aa5425b9372f2a82d1c3be28a2fe75042792c02fa06fbe1fc44eb25631323"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0336-tests/native-restore-result.json",
+      "integrity_sha256": "dbe951ff811c85ec452f8e17b4bb73a120f86f9fb40c0ff5fc3249ea128dca67"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0336-tests/offline-custody-probe-result.json",
+      "integrity_sha256": "13841670c2f377ef09701ecbca11101b01515843f2ba8d2c707d5380d238367b"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0336-tests/all-linux-contract-tests.txt",
+      "integrity_sha256": "29d353402c9db46193f10849b30541e7b463792f2a11825c8c6068327fd48d3d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0336-tests/native-full-fsck.txt",
+      "integrity_sha256": "92b32f33f73350f38100459ee4d963fab40b7c35ddf90790a2c529125936fe5c"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0336-tests/bundle-verify.txt",
+      "integrity_sha256": "1d1b49f9ce72b869db2dc03b6c7892d00b80c5c381cee4387e3da1706d3557f5"
+    }
+  ],
+  "production_backup_restore_receipt": false,
+  "production_db_touched": false,
+  "deployment_preflight_executed": false,
+  "independent_review": "PENDING",
+  "no_build": true,
+  "no_deploy": true,
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "df7c6a753ba7402c294ae049f5d140666c6e42151ca65a627695d6d07b0bffae"
+}

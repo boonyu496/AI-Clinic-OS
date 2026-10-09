@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0335",
   "title": "W02/W24真实source接受原件外部包准备与只读验证",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -35,7 +35,8 @@
     "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
     ".gitattributes",
     "AI-HANDOFF.md",
-    "AI-ONDUTY.md"
+    "AI-ONDUTY.md",
+    ".agents/work-items/approvals/ACI-0335-owner-final-acceptance.json"
   ],
   "forbidden_actions": [
     "不改控制/业务/schema/selector/registry/旧AP/VR/tag/原件，不修改原source树",
@@ -50,19 +51,23 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "codex@host",
-  "validation_principal": "verification-release@independent",
+  "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0335.json",
     "integrity_sha256": "27bad3d64bdb98bbedc58e714e53354fb61bc5a7ba0fdcb04348baaa5b6671a8"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0335-owner-execution-request.md",
-    "integrity_sha256": "da5edb8d4f85f7697192a7696c7957b0c587d3cbdc5b5aefbe1646cf28408b4f"
+    "uri": "repo://.agents/work-items/approvals/ACI-0335-owner-final-acceptance.json",
+    "integrity_sha256": "84fd8455e1a223fa34410acd1a3abe1a887b7a0f87dce9349e76ace3ccd61a30"
   },
-  "integrity_sha256": "3d60eb4c8e035670e8c5bb1868796f11ad7e511bc955754f077102d28651e49c",
+  "integrity_sha256": "83843ccf315214ddcacaf2eb448fdae45ba8bbf3259c1b509f71235ada591bc7",
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0335.json",
     "integrity_sha256": "21aa2f8dbafcde5becf3fcbc28adac7f3cb30b41df6d86abe20c6951bc6930b6"
+  },
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0335-VR-033501.json",
+    "integrity_sha256": "dd0fae6423dd39acccb4e204a6b14140b14d89c9928cfec72592591494dfddc5"
   }
 }

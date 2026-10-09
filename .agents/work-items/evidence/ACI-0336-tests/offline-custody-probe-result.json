@@ -1,0 +1,29 @@
+{
+  "work_item_id": "ACI-0336",
+  "result": "REAL_CUSTODY_SOURCE_CONTRACT_PASS_DEPLOYMENT_WITHHELD",
+  "source": {
+    "commit_sha": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+    "tree_sha": "1acc45d4f64d1c1eb63353731e0e1f187c23b33f",
+    "lock_sha256": "5f6e850f1d07f8c08aa497dc478fa98894bc6183ff1b152eca62429b9d60c279"
+  },
+  "acceptance": "AP-033401",
+  "source_tree_has_post_signoff_ap": false,
+  "external_real_ap_readable": true,
+  "custody_root": "/var/tmp/clinic-aci0336-offline/custody",
+  "original_files": 4,
+  "index_sha256": "9d5500e906e4da108eb2e7431ff19c7b36dc7cc4acc81c936c2af275cd94f6e3",
+  "actual_posix_root_and_readonly_checks": "PASS",
+  "complete_ap_vr_raw_self_graph": "PASS",
+  "source_scope_items": 23,
+  "protected_behavior_paths": 873,
+  "controls": 160,
+  "clean_source_preserved": true,
+  "unsigned_digest_context_is_approval": false,
+  "actual_trusted_deployment_signature_provided": false,
+  "missing_custody_binding": "REJECTED",
+  "missing_deployment_signature": "SIGNED_DOCUMENT_MISSING",
+  "deployment_preflight_executed": false,
+  "no_build": true,
+  "no_deploy": true,
+  "production": "GO_LIVE_WITHHELD"
+}

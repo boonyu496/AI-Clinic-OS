@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0336",
+  "correlation_id": "0336a001-2026-4316-a316-000000000002",
+  "causation_id": "0336a001-2026-4316-a316-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0336-owner-execution-request.md",
+        "integrity_sha256": "e080c79179d8ed7e7eb73c0da5983d1611d30f025704624a81cc81fcd4068e96",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "直接下一任务授权，仅本地源码/接受材料自包含恢复不当生产签字"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "0336a001-2026-4316-a316-000000000001",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "verification-release",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0336-owner-execution-request.md",
+      "integrity_sha256": "e080c79179d8ed7e7eb73c0da5983d1611d30f025704624a81cc81fcd4068e96",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "直接下一任务授权，仅本地源码/接受材料自包含恢复不当生产签字"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0336-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0336-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "W02/W24 REL-01/REL-03：accepted source与所需冻结历史/真实接受原件自包含离线材料独立恢复，消除0335对象alternates依赖，验证exact SHA/tree/tag/原件/POSIX/source scope和损坏拒绝，不当生产DB或部署签字。",
+  "non_goals": [
+    "不改控制/业务/schema/selector/registry/旧AP/VR/tag/0335包或源码树，不依赖原对象库恢复",
+    "不build/push/merge/deploy/SSH/provider/Patient/生产DB，不动Clinic服务、不生成真实backup/deploy批准",
+    "新恢复候选待独立复核，源材料恢复不等于完整生产恢复，B1七项/W04-W12 PARTIAL/GO_LIVE_WITHHELD保留"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0336.json",
+    ".agents/work-items/task-requests/ACI-0336.json",
+    ".agents/work-items/agent-outputs/ACI-0336.json",
+    ".agents/work-items/evidence/ACI-0336-*",
+    ".agents/work-items/handoffs/ACI-0336.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/ACI-0335.json",
+    ".agents/work-items/handoffs/ACI-0335.md",
+    ".agents/work-items/approvals/ACI-0335-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0335-*",
+    ".agents/work-items/validation-reports/ACI-0335-VR-033501.*",
+    "docs/governance/ACI-0336-OFFLINE-SOURCE-RESTORE.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".gitattributes",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md"
+  ],
+  "forbidden_actions": [
+    "不改控制/业务/schema/selector/registry/旧AP/VR/tag/0335包或源码树，不依赖原对象库恢复",
+    "不build/push/merge/deploy/SSH/provider/Patient/生产DB，不动Clinic服务、不生成真实backup/deploy批准",
+    "新恢复候选待独立复核，源材料恢复不等于完整生产恢复，B1七项/W04-W12 PARTIAL/GO_LIVE_WITHHELD保留"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0336-owner-execution-request.md",
+      "integrity_sha256": "e080c79179d8ed7e7eb73c0da5983d1611d30f025704624a81cc81fcd4068e96",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "直接下一任务授权，仅本地源码/接受材料自包含恢复不当生产签字"
+    }
+  ],
+  "expected_outputs": [
+    "AP-033501/独立VR/exact43/raw/self/tag绑定，原版本及共享保全",
+    "自包含bundle所需冻结来源/ref完整、hash固定，在新repo无alternates恢复same source SHA/tree/tag及真实原件/index",
+    "损坏材料/index拒绝、源回读23/873/160且干净、POSIX只读及缺真实部署签名保持拒绝",
+    "150回归/schema/治理/精确候选/中文交接齐备，明确源材料与生产DB/RPO/RTO/备份签字的证据区别"
+  ],
+  "acceptance_criteria": [
+    "AP-033501/独立VR/exact43/raw/self/tag绑定，原版本及共享保全",
+    "自包含bundle所需冻结来源/ref完整、hash固定，在新repo无alternates恢复same source SHA/tree/tag及真实原件/index",
+    "损坏材料/index拒绝、源回读23/873/160且干净、POSIX只读及缺真实部署签名保持拒绝",
+    "150回归/schema/治理/精确候选/中文交接齐备，明确源材料与生产DB/RPO/RTO/备份签字的证据区别"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "5bb9e7e3d49d635e70bfd0f6454ae27c8ebbb749b33438ae1c5a980abd973f3c"
+}

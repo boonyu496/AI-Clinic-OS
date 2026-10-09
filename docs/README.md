@@ -163,3 +163,8 @@ AP-033301冻结d1fd6102合同；[已接受控制激活metadata](./governance/ACI
 ## ACI-0334签收与ACI-0335真实source原件准备
 
 AP-033401冻结e5cb365b来源metadata；[真实外部原件包准备](./governance/ACI-0335-REAL-SOURCE-CUSTODY-PREPARATION.md)（DRAFT/待独立复核）4份真实原件/index/本地POSIX与干净exact回读通过，缺真实部署签名保持拒绝，未构建或上线。
+
+
+## ACI-0335签收与ACI-0336离线材料恢复
+
+AP-033501冻结b57ce928；[自包含源码/接受材料恢复](./governance/ACI-0336-OFFLINE-SOURCE-RESTORE.md)（DRAFT/待独立复核）约28.4MiB/19冻refs在无alternates新repo恢复same exact源/原件，150通过。不是生产DB/backup restore或构建部署验收。

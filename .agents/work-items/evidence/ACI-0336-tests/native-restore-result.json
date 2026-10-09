@@ -1,0 +1,25 @@
+{
+  "source": {
+    "commit_sha": "e5cb365b06b023575423f1d8db0e6f2723d63f7d",
+    "tree_sha": "1acc45d4f64d1c1eb63353731e0e1f187c23b33f"
+  },
+  "restored_source_root": "/var/tmp/clinic-aci0336-offline/source",
+  "restored_custody_root": "/var/tmp/clinic-aci0336-offline/custody",
+  "bundle_sha256": "4ac4c18c5a90cd4939961a49028a1bc2ab6c4ba9a660474f11fb196bbea21ae0",
+  "bundle_bytes": 29738377,
+  "freeze_refs_verified": 19,
+  "git_clean": true,
+  "alternates": false,
+  "external_git_object_store_required": false,
+  "full_git_object_connectivity": "PASS",
+  "bundle_verify": "PASS",
+  "corrupt_bundle_rejected_before_restore": "PASS_SHA256_MISMATCH",
+  "modified_index_rejected": "PASS_SELF_HASH_MISMATCH",
+  "custody_files": 5,
+  "native_posix_permissions_restored": true,
+  "production_db_backup": false,
+  "production_backup_restore_receipt": false,
+  "deployment_approval": false,
+  "no_build": true,
+  "no_deploy": true
+}

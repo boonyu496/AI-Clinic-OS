@@ -440,3 +440,8 @@ AP-033201/freeze固定cc489b4d，独立96/实施39分列。当前333补selector2
 ## ACI-0334签收与ACI-0335真实source原件包
 
 AP-033401/freeze固定e5cb365b，来源23/873/160本地闭环。0335准备4份真实AP/VR等外部原件+index，实际Linux/root只读与干净exact源回读通过，未签名比较上下文不是批准，SIGNED_DOCUMENT_MISSING继续拒绝生产。下一不同AI复核准备结果/150，再所有者；真实签名/配置知识规则/批次/backup/operator/CI/runtime与B1七项和W04/W12资料门禁分别满足。无控制/业务变化，不build/push/merge/deploy/SSH。
+
+
+## ACI-0335签收与ACI-0336源码恢复准备
+
+AP-033501/freeze接受b57原件准备。0336把原exact source e5及冻结来源/真实接受材料转为自包含离线材料，新repo无旧objects依赖恢复SHA/tree/tag/AP图/scope23与150/损坏负例通过；源码恢复不当生产DB/RPO/RTO/BACKUP_RESTORE。下一不同AI exact复核再所有者；实际config/临床资料/签名/批次/DB及运行恢复前置分别满足，不build/push/merge/deploy/SSH。
