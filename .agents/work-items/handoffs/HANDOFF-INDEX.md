@@ -367,4 +367,4 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 
 | ACI-0350 | ACCEPTED | [完整清单受控激活](./ACI-0350.md) | codex@host |
 
-| ACI-0351 | AWAITING_VALIDATION | [并发稳定性与精确源恢复](./ACI-0351.md) | codex@host |
+| ACI-0351 | ACCEPTED | [并发稳定性与精确源恢复](./ACI-0351.md) | codex@host |

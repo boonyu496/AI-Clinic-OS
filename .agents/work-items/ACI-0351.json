@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0351",
   "title": "W02/W24 测试并发稳定性后继与精确源构建恢复",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -42,7 +42,8 @@
     ".gitattributes",
     "AI-HANDOFF.md",
     "AI-ONDUTY.md",
-    "apps/doctor-web/vitest.config.ts"
+    "apps/doctor-web/vitest.config.ts",
+    ".agents/work-items/approvals/ACI-0351-owner-final-acceptance.json"
   ],
   "forbidden_actions": [
     "不改运行业务/临床控制/schema/原registry/selector/custody/旧AP-VR/tag；仅新后继dev vitest并发配置，保留原接受行为版本，不升W11/W04/W12或生产等级",
@@ -57,19 +58,23 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "codex@host",
-  "validation_principal": "verification-release@independent",
+  "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0351.json",
     "integrity_sha256": "ee6e100185a6b489a412f0c36546b19b59368a03661406bcb7f07a7188a4621e"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0351-owner-execution-request.md",
-    "integrity_sha256": "f8b695c23e135cbff8bfd8271863a19d343e856038e1826e625c68e1334e5dd7"
+    "uri": "repo://.agents/work-items/approvals/ACI-0351-owner-final-acceptance.json",
+    "integrity_sha256": "db4c07f5f361a38984ae419f71aca11e91f07486d8aad30db459c179457f049a"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0351.json",
     "integrity_sha256": "3d74b5aedfd545d8620b28c04904fc3d7e547ad3a4da78bf61dd9c3eebe68943"
   },
-  "integrity_sha256": "07f3fca6fecbc2d4e5b79cfb54f1a6478c8a07542582f9586a193421eda72964"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0351-VR-035101.json",
+    "integrity_sha256": "8c620822c14b0dd93783a6c5fa0ae2484b6c8767ccd6bce9a8064b5877b36ed2"
+  },
+  "integrity_sha256": "e99415fc9c051f5cf6a412a127177cf80a891e2fee2fd18a37191e08a897e1d5"
 }

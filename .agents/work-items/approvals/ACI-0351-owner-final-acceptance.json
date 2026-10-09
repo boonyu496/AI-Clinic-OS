@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-035101",
+  "work_item_id": "ACI-0351",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-09T22:50:44.922711+08:00",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0351-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "4e2251f7ebe414cbee98cb26f72e80690cc9618be2970a46b5424b11a8d40ecd"
+  },
+  "accepted_candidate": {
+    "commit_sha": "575025844a8d5bfca05adf14230c7dcd3bf7b1e8",
+    "parent_sha": "2fd4e68ff7208ce7cf058112d7e054d8c2743f30",
+    "review_base_sha": "0eec72752d06df103b157b75fe4eabb4ea4f893f",
+    "tree_sha": "3a580f88a45083823af01f98dd46b85d51e026ea",
+    "validation_report": "VR-035101"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0351-VR-035101.json",
+      "integrity_sha256": "8c620822c14b0dd93783a6c5fa0ae2484b6c8767ccd6bce9a8064b5877b36ed2"
+    }
+  ],
+  "acceptance_scope": "OWNER_ACCEPTED exact0351/65路径：唯一dev测试并发配置maxWorkers2，不改断言/超时；本地精确源构建与离线恢复验证，实施2328PASS/94skip和运行产物字节相同，独立122合同/真实门禁拒绝及实施构建恢复证据核验。非inventory/registry后继接受、生产发布或DB恢复批准。",
+  "remaining_gates": [
+    "0352新完整接受inventory及后继registry需各自独立复核/owner接受后受控激活",
+    "W11实体/真实ASR/auth/runtime与W04/W12 PARTIAL及临床原件/许可未齐",
+    "适用实际配置知识规则/镜像工件签名/生产恢复/runtime与具体发布授权分别满足，GO_LIVE_WITHHELD"
+  ],
+  "evidence_notes": [
+    "独立VR035101实跑122合同/门禁，实施2328PASS94skip与本地编译离线恢复分列；不冒称真实临床E2E或生产恢复。",
+    "原已接受0eec两次verify失败和单独build通过保存；2fd实现完整verify通过，最终575仅治理后继且业务输入相同。",
+    "本AP不接受0352或授权激活/发布。GitHub Pro OPTIONAL_NOT_A_GATE。"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B0",
+    "status": "RELEASE_PENDING",
+    "reason": "Accepted dev-test successor requires controlled inventory/registry inclusion and applicable exact-artifact release evidence/authorization. GitHub Pro optional, never a gate."
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "bd1c7811b080df52fb8607a3a5976629a19945174e0551ea5a7f4d7ca2a0fbd6"
+}

@@ -1,15 +1,13 @@
 # AI 在岗状态（唯一在岗锁）
 
-- 状态：FREE
-- 在岗主体：无（上一主体 codex@host）
-- 最后活动/离岗时间：2026-10-09T22:23:30.137288+08:00
-- 当前主线任务：AP035001接受精确0eec/VR035001；ACI0351 W02/W24 并发稳定性后继与精确源构建恢复实施自测完成，待不同AI exact独立复核
-- 起始/review_base SHA：0eec72752d06df103b157b75fe4eabb4ea4f893f；新Candidate/Parent/tree见ACI0351-candidate.json
-- 结果指针：.agents/work-items/evidence/ACI-0351-candidate.json、implementation-tests.json、tests/build-result.json、tests/material-index.json、final-check.json；handoffs/ACI-0351.md
-- 完成：原接受源两次默认verify UI10再2失败保留、单独build PASS；新后继唯一dev maxWorkers2、不改断言/timeout/运行源码；fresh exact后继原pnpm verify PASS含build，2328 PASS/94skip；两套运行产物逐文件hash相同
-- 恢复：实际旧接受源/AP外置只读原件、34freeze/无alternates/fsck、6 custody拒绝；新bundle及zip2201文件hash/篡改拒绝，旧AP接受新源拒绝/旧清单SCOPE_SOURCE_BYTES保持。初次新task缺索引/新bundle缺tagrefs与harness错码期望保留并纠正，不弱化生产门禁
-- 保全：原registry/selector/custody/AP-VR/tag与共享源HEAD/index保留；仅隔离新测试配置1行，业务运行/控制/schema/API/migration/依赖0改，旧source/AP不替代新接受
-- 下一步明确动作：其他AI以0eec为review_base fresh exact累计核AP035001/37及新配置/原FAIL和新全verify/94skip/实际包与原件恢复/所有保全；PASS交owner AP035101。然后新接受后继纳入受控source/scope，不复用旧AP或借本地包发布；按真实前置继续软件/交付准备
-- GitHub Pro：OPTIONAL_NOT_A_GATE，任何开发测试交付发布均不能恢复付费前置；旧403/托管保护UNVERIFIED保留
-- 临床/生产：完整W11实体ASR/auth/runtime、W04/W12 PARTIAL及依赖、许可/配置规则/实际镜像与签名/生产DB恢复/runtime与具体发布授权分别满足，GO_LIVE_WITHHELD；本地编译/source恢复非正式release或DB恢复
-- 操作：无remote Git操作/CI触发/merge/push/deploy/SSH/Provider/Patient/生产DB/Clinic操作；依赖审计注册库查询不等于Clinic访问；Medplum/ERP/知识/确认/tenant/权限/审计保持
+- 状态：ACTIVE
+- 在岗主体：codex@host
+- 上岗/最后活动时间：2026-10-09T22:50:44.922711+08:00
+- 当前主线任务：签收ACI0351 exact57502584/AP035101；ACI0352 W02/W24 B0 测试配置后继完整接受纳入盘点
+- 起始/review_base SHA：共享35428b94278d3ad40f4ddd38a4dfc4691f713ee5；隔离575025844a8d5bfca05adf14230c7dcd3bf7b1e8
+- 允许路径：0351新AP/freeze/接受状态/VR副本；0352工单/task/output/handoff/evidence/doc；README/路线/总账/.gitattributes/交接；C:/Temp专属脚本与WSL仅本地测试。详见0352 WorkItem allowed_paths
+- 矩阵：原65/raw/self/Parent/tree/独立VR；全接受34/必交41/876业务163控制与原AP/VR/授权/tag；唯一旧scope的已接受dev配置漂移0351见证；真实Git重放至少7拒绝/既有治理合同/schema/格式/ledger与共享保全
+- 边界：无业务/控制/schema/API/migration/依赖改动；旧registry/selector/原件/AP-VR/tag保持；新inventory不自接受，不激活registry；无remote/CI触发/merge/push/deploy/SSH/Provider/Patient/生产DB/Clinic操作
+- GitHub Pro：OPTIONAL_NOT_A_GATE，不能阻断开发测试交付发布，旧403与托管保护UNVERIFIED保留
+- 安全：Medplum/ERP/知识/医师确认/tenant/权限/审计保持；W11实体/真实ASR/runtime、W04/W12 PARTIAL及临床许可/实际配置规则/镜像签名/生产恢复/具体发布授权分别保持，GO_LIVE_WITHHELD
+- 下一步：0352 exact其他AI独立复核再owner接受；按既有合同生成后继完整registry并自身接受后受控激活

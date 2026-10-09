@@ -1,0 +1,112 @@
+{
+  "work_item_id": "ACI-0351",
+  "candidate": "575025844a8d5bfca05adf14230c7dcd3bf7b1e8",
+  "parent": "2fd4e68ff7208ce7cf058112d7e054d8c2743f30",
+  "review_base": "0eec72752d06df103b157b75fe4eabb4ea4f893f",
+  "tree": "3a580f88a45083823af01f98dd46b85d51e026ea",
+  "changed_paths": 65,
+  "runtime_control_changes": 0,
+  "test_configuration_paths_changed": 1,
+  "accepted_records": 31,
+  "required_items": 39,
+  "business_paths": 876,
+  "unchanged_controls": 163,
+  "immutable_original_refs": 190,
+  "reviewed_work_item_raw_copies": 31,
+  "all_changed_git_blob_and_raw_bytes_equal": true,
+  "actual_custody_rejections": 6,
+  "successor_source_acceptance_rejections": 2,
+  "workspace_tests_passed": 2328,
+  "workspace_tests_skipped": 94,
+  "original_default_verify_failed_runs": 2,
+  "successor_full_verify": {
+    "work_item_id": "ACI-0351",
+    "command": "corepack.cmd pnpm verify",
+    "exit_code": 0,
+    "source_sha": "2fd4e68ff7208ce7cf058112d7e054d8c2743f30",
+    "tree_sha": "c96259069ad0656ae7ff876ae6ada61c429b8f47",
+    "source_root": "C:\\Temp\\clinic-aci0351-successor-99aeadd5",
+    "seconds": 321.19,
+    "fresh_clone": true,
+    "clean_before": true,
+    "clean_after": true,
+    "all_tracked_bytes_preserved": true,
+    "tracked_files": 6229,
+    "test_assertions_timeouts_changed": false,
+    "configuration_successor": "apps/doctor-web/vitest.config.ts maxWorkers:2 only",
+    "source_owner_accepted": false,
+    "log_sha256": "8eb294b9aa522c2d526163547ef31d51e13334c8fb665ad7f5d5aa822b2ecc5c",
+    "only_retry_delta": "Task-owned handoff index registration missing in initial checkpoint; original failure retained, no application/test changes",
+    "formal_release": false,
+    "no_deploy": true,
+    "integrity_sha256": "fbddb892c91b3500e624fac14d1b50be9d2399f8b529f18121436f87687fbe48"
+  },
+  "compiled_runtime_artifacts_equal": true,
+  "offline_build_files_hash_match": 2201,
+  "strict_schema_documents": 5,
+  "all_v1_tasks": 30,
+  "release_batches": 8,
+  "readiness_status_upgrades": 0,
+  "actual_post_commit_checks": [
+    {
+      "command": "accepted-scope-successor-check",
+      "candidate": "575025844a8d5bfca05adf14230c7dcd3bf7b1e8",
+      "exit_code": 1,
+      "output": "ACCEPTED_SCOPE_PREFLIGHT=FAIL SCOPE_SOURCE_BYTES"
+    },
+    {
+      "command": "check-release-gate",
+      "candidate": "575025844a8d5bfca05adf14230c7dcd3bf7b1e8",
+      "exit_code": 1,
+      "output": "RELEASE_GATE=FAIL SCOPE_SOURCE_BYTES"
+    },
+    {
+      "command": "exact-changed-path-coverage",
+      "base": "0eec72752d06df103b157b75fe4eabb4ea4f893f",
+      "exit_code": 0,
+      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=65"
+    },
+    {
+      "command": "exact-changed-path-coverage",
+      "base": "1c9522e60d0894de447ddf71324cc75f0e9a301c",
+      "exit_code": 0,
+      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=1989"
+    }
+  ],
+  "shared_checks": [
+    {
+      "command": "check-work-items",
+      "exit_code": 0,
+      "output": "CONSTRUCTION_WORK_ITEMS=PASS\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DISABLED"
+    },
+    {
+      "command": "check-handoffs",
+      "exit_code": 0,
+      "output": "HANDOFF_CONTINUITY=PASS\ntasks=224"
+    },
+    {
+      "command": "check-request-fulfillment",
+      "exit_code": 1,
+      "output": "REQUEST_FULFILLMENT=FAIL\nREQ-W02: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W03 implementation evidence: invalid evidence reference\nREQ-W03: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W03: dependency not OWNER_ACCEPTED REQ-W02\nREQ-W04: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W05 implementation evidence: invalid evidence reference\nREQ-W05: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W07 implementation evidence: invalid evidence reference\nREQ-W07: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W11: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W11: dependency not OWNER_ACCEPTED REQ-W02\nREQ-W12: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W12: dependency not OWNER_ACCEPTED REQ-W03\nREQ-W24: dependency not OWNER_ACCEPTED REQ-W02"
+    }
+  ],
+  "shared_head_index_protected_preserved": 2008,
+  "old_tags_preserved": 39,
+  "unchanged_original_source_inputs": 1040,
+  "old_registry_and_original_selector_snapshot_preserved": true,
+  "shared_selector_unchanged": true,
+  "owner_acceptance": "AP-035001 exact0eec",
+  "successor_self_accepted": false,
+  "activation_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0349-owner-final-acceptance.json",
+    "integrity_sha256": "9d32dc6ae18966d182b633ba14165060045a60e53dccc1678666d05a0f0a72b7"
+  },
+  "github_pro": "OPTIONAL_NOT_A_GATE",
+  "build_local": true,
+  "formal_release_build": false,
+  "remote_mutated": false,
+  "merge": false,
+  "deploy": false,
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "d053e26ebfa48140a092a1dd8b1ee55fe9a20adb44ab28c4c950eb70c8649474"
+}

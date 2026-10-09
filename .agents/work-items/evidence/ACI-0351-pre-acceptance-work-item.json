@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0351",
+  "title": "W02/W24 测试并发稳定性后继与精确源构建恢复",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "verification-release",
+  "objective": "V1 W02/W24 REL01/REL03 B0：保留exact已接受0eec原失败和AP，修后继测试并发上限2（断言/超时不变）后完整verify含build；原已接受源单独本地编译与真实AP/offline源/产物恢复，新后继构建/源/范围漂移分别绑定并待独立接受。",
+  "non_goals": [
+    "不改运行业务/临床控制/schema/原registry/selector/custody/旧AP-VR/tag；仅新后继dev vitest并发配置，保留原接受行为版本，不升W11/W04/W12或生产等级",
+    "不remote/CI触发/push/merge/deploy/SSH/Provider/Patient/生产DB/Clinic服务操作；不创建生产配置/密钥或实际生产镜像",
+    "不自验收本0351，不把本地dist/source包当正式release/runtime或DB备份；GitHub Pro可选非门禁"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0351.json",
+    ".agents/work-items/task-requests/ACI-0351.json",
+    ".agents/work-items/agent-outputs/ACI-0351.json",
+    ".agents/work-items/evidence/ACI-0351-*",
+    ".agents/work-items/evidence/accepted-scope-active.json",
+    ".agents/work-items/handoffs/ACI-0351.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    ".agents/work-items/ACI-0350.json",
+    ".agents/work-items/handoffs/ACI-0350.md",
+    ".agents/work-items/approvals/ACI-0350-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0350-accepted-freeze.json",
+    ".agents/work-items/evidence/ACI-0350-owner-acceptance-and-next-request.md",
+    ".agents/work-items/evidence/ACI-0350-owner-acceptance-check.json",
+    ".agents/work-items/evidence/ACI-0350-pre-acceptance-work-item.json",
+    ".agents/work-items/evidence/ACI-0350-candidate.json",
+    ".agents/work-items/evidence/ACI-0350-final-check.json",
+    ".agents/work-items/validation-reports/ACI-0350-VR-035001.*",
+    "docs/governance/ACI-0351-EXACT-SOURCE-BUILD-AND-RESTORE.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".gitattributes",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "apps/doctor-web/vitest.config.ts"
+  ],
+  "forbidden_actions": [
+    "不改运行业务/临床控制/schema/原registry/selector/custody/旧AP-VR/tag；仅新后继dev vitest并发配置，保留原接受行为版本，不升W11/W04/W12或生产等级",
+    "不remote/CI触发/push/merge/deploy/SSH/Provider/Patient/生产DB/Clinic服务操作；不创建生产配置/密钥或实际生产镜像",
+    "不自验收本0351，不把本地dist/source包当正式release/runtime或DB备份；GitHub Pro可选非门禁"
+  ],
+  "acceptance_criteria": [
+    "AP035001精确37/raw/self/Parent/tree/独立VR/freeze/tag及旧原件保全；独立122与原实施161分列",
+    "已接受0eec默认verify两次失败原件保留，原源单独pnpm build/前后clean/真实产物绑定；新后继唯一测试并发2改动，无断言/超时/config外改动，fresh clean exact后继完整pnpm verify含build通过，实际源tree/hash分开登记",
+    "离线bundle无alternates恢复原已接受源/tree/freeze，真实source AP外置保管/错源旧AP可写原件及缺签名拒绝；本地zip全hash/篡改拒绝，新source不能借AP035001或旧registry自动接受",
+    "全部39必交876业务/163控制190原件及原selector/共享HEAD-index源-tag保全，schema治理格式ledger/中文交接和新exact候选交不同AI"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0351.json",
+    "integrity_sha256": "ee6e100185a6b489a412f0c36546b19b59368a03661406bcb7f07a7188a4621e"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0351-owner-execution-request.md",
+    "integrity_sha256": "f8b695c23e135cbff8bfd8271863a19d343e856038e1826e625c68e1334e5dd7"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0351.json",
+    "integrity_sha256": "3d74b5aedfd545d8620b28c04904fc3d7e547ad3a4da78bf61dd9c3eebe68943"
+  },
+  "integrity_sha256": "07f3fca6fecbc2d4e5b79cfb54f1a6478c8a07542582f9586a193421eda72964"
+}
