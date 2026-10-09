@@ -1,0 +1,19 @@
+{
+  "work_item_id": "ACI-0334",
+  "result": "PASS",
+  "source_sha": "1e851c3fe7bc2062601b8ca5502d20798bb08cb0",
+  "accepted_controls_sha": "d1fd6102b45f7ce0582124ec69c8ec20628cf9de",
+  "acceptance": "AP-033301",
+  "required_items": 23,
+  "original_business_items": 20,
+  "protected_paths": 873,
+  "unchanged_controls": 160,
+  "controls_sha256": "75b23af5dae4aa86ac7ee338cb0028ec7d282bdf9497cd70d09f2e42569f04e5",
+  "selector_original_fields": "UNCHANGED",
+  "missing_control_acceptance": "REJECTED",
+  "old_F01_acceptance": "REJECTED",
+  "deployment_authorized": false,
+  "no_build": true,
+  "no_deploy": true,
+  "evidence_grade": "REAL_LOCAL_AP_GIT_SOURCE_ONLY"
+}

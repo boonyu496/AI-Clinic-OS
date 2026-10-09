@@ -153,3 +153,8 @@ AP-033001接受原c4a6ca63 metadata；[发布就绪只读核对](./governance/AC
 ## ACI-0332签收与ACI-0333控制后继合同
 
 AP-033201冻结cc489b4d F01软件；[selector2控制版本链](./governance/ACI-0333-CONTROL-SCOPE-SUCCESSOR.md)（DRAFT/待独立复核）保留原20/873，历史和新控制义务不漏，新合同未接受不激活、不上线。
+
+
+## ACI-0333签收与ACI-0334控制metadata激活
+
+AP-033301冻结d1fd6102合同；[已接受控制激活metadata](./governance/ACI-0334-CONTROL-SCOPE-ACTIVATION.md)（DRAFT/待独立复核）来源23/873/160保持，实际no_deploy门禁PASS。不是正式构建或生产就绪，B1/临床及运行门禁保留。

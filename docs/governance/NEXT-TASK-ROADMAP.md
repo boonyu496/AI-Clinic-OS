@@ -430,3 +430,8 @@ AP-033001/freeze接受c4a6ca63；0331已只读核全30/8批次，B1七项与F01�
 ## ACI-0332签收与ACI-0333控制后继合同
 
 AP-033201/freeze固定cc489b4d，独立96/实施39分列。当前333补selector2控制后继，保留旧registry20/873及历史控制义务。下一不同AI exact复核150/原件/源码/拒绝，PASS后所有者接受，再另受控metadata填写本333真实AP；不能以AP332批准本新合同。B1七项、W04/W12 PARTIAL、GO_LIVE_WITHHELD，无build/deploy/SSH。
+
+
+## ACI-0333签收与ACI-0334受控metadata激活
+
+直接所有者签收AP-033301/freeze d1fd6102，独立150明确通过。0334metadata单字段绑定此AP，真实source-only23必交/873业务/160控制保持，缺旧AP拒绝；新metadata待不同AI exact复核与所有者。之后按W02/W24实际source/批次/配置知识规则/恢复/CI/运行与B1七项/资料前置推进，不跳过W04/W12，不build/push/merge/deploy/SSH。

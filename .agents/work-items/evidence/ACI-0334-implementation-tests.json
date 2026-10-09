@@ -1,0 +1,51 @@
+{
+  "work_item_id": "ACI-0334",
+  "implementation_principal": "codex@host",
+  "result": "METADATA_ACTIVATION_SOURCE_TESTED_AWAITING_INDEPENDENT_REVIEW",
+  "accepted_controls_sha": "d1fd6102b45f7ce0582124ec69c8ec20628cf9de",
+  "real_source_probe": {
+    "work_item_id": "ACI-0334",
+    "result": "PASS",
+    "source_sha": "1e851c3fe7bc2062601b8ca5502d20798bb08cb0",
+    "accepted_controls_sha": "d1fd6102b45f7ce0582124ec69c8ec20628cf9de",
+    "acceptance": "AP-033301",
+    "required_items": 23,
+    "original_business_items": 20,
+    "protected_paths": 873,
+    "unchanged_controls": 160,
+    "controls_sha256": "75b23af5dae4aa86ac7ee338cb0028ec7d282bdf9497cd70d09f2e42569f04e5",
+    "selector_original_fields": "UNCHANGED",
+    "missing_control_acceptance": "REJECTED",
+    "old_F01_acceptance": "REJECTED",
+    "deployment_authorized": false,
+    "no_build": true,
+    "no_deploy": true,
+    "evidence_grade": "REAL_LOCAL_AP_GIT_SOURCE_ONLY"
+  },
+  "contract_tests": {
+    "passed": 150,
+    "failed": 0,
+    "skipped": 0
+  },
+  "source_gate": "RELEASE_GATE=PASS accepted_items=23 evidence=LOCAL_SOURCE_ONLY no_deploy=true",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0334-tests/all-linux-contract-tests.txt",
+      "integrity_sha256": "7bb7d05eb5547054f644f95e8540ffbe7bd61146fc05f6adb3e1f80a141b4d27"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0334-tests/activation-probe-result.json",
+      "integrity_sha256": "d2d0cb7cedd74e9e96a83166c5558e61c3a3cc1205377bfa519bfd78d2957efe"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0334-tests/release-source-gate.txt",
+      "integrity_sha256": "a345620a2b210bda8382eac00b217c318bf6d9f810ce39f5ac4e4058cce49852"
+    }
+  ],
+  "synthetic_boundaries": "150 regression AP/VR/tag/signature/artifact fixtures are explicit synthetic contracts; actual activation probe binds repository AP-033301 and real Git bytes",
+  "independent_review": "PENDING",
+  "no_build": true,
+  "no_deploy": true,
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "81c0cae3baec42475617385ef79cf794f6d871cf33160c16d189fa561dc738dd"
+}

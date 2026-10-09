@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0334",
   "title": "W02/W24已接受控制后继受控metadata激活",
   "construction_phase": "INTEGRATION",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -61,5 +61,9 @@
     "uri": "repo://.agents/work-items/evidence/ACI-0334-owner-execution-request.md",
     "integrity_sha256": "fcab1a6ba6917cead9d1fd88acf5cf6f6084d829cb0b21e3da0f62bd3d2222e7"
   },
-  "integrity_sha256": "da5deaed292c7772d774f06a80c1710a7000083ca9ebb950b0787da1d04c7eb8"
+  "integrity_sha256": "0b25000eef35fdc53341cc52c9ada1a0d01b9736a2edf353a8053ce7d3fe391f",
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0334.json",
+    "integrity_sha256": "179e1a2d75a16d0e372a67294ac7423de0b8dd5aad660c740db1828a007de379"
+  }
 }

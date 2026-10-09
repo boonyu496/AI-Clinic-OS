@@ -20570,3 +20570,8 @@ ode output/playwright/verify-adaptive-excel-intake.cjs：退出码 0，全 9 步
 ## codex@host | 2026-10-08T16:54:47.238184+00:00 | ACI-0332签收与ACI-0333控制后继合同
 
 AP-033201签收原cc489b4d/VR-033201/exact47/self/raw/tag；原独立96与实施39分开，不冒称独立POSIX全部已跑；未签0331。新333/W02/W24 selector2控制后继保留原registry20/873和旧控制原件，原selector/prior AP列表/全代码/tree/祖先/freeze/tag绑定，后继继承控制必交义务；最新controller null，不借旧AP332接受本新合同。150合同PASS/0skip、目标lint/format/schema，AP/VR/tag/工件签名明确合成，真实Git/POSIX非生产。新控制/metadataAWAITING_VALIDATION；精确候选与治理/共享保全另补记。无业务/DB/临床规则/医师确认/权限/审计/归属变化，无新依赖/服务，不build/push/merge/deploy/SSH/provider/Patient/生产DB、不动Clinic服务。下一不同AI exact复核，再所有者接受本合同，另受控metadata填本333AP。B1七项、W04/W12 PARTIAL、GO_LIVE_WITHHELD。建议karpathy-guidelines。
+
+
+## codex@host | 2026-10-09T00:31:34.510070+00:00 | ACI-0333签收与ACI-0334控制metadata激活
+
+AP-033301/freeze签收原d1fd6102/独立VR-033301/150/exact41/self/raw/tag；新0334AWAITING_VALIDATION，只填已接受selector2最后控制AP引用，registry/base/prior AP/160控制/873业务原字节不改。真实来源23必交（旧20保留+控制330/332/333）PASS，缺/旧AP实测拒绝，150 Linux回归全PASS/0skip；真实AP/Git探针与合成原件/签名/工件合同区分，不冒充生产。schema/治理/精确候选/共享保全另补记。无控制代码/临床/DB/API/权限/医师确认/审计/归属/依赖变化，不build/push/merge/deploy/SSH/provider/Patient/生产DB，不动Clinic服务；共享selector未执行激活。下一不同AI exact metadata复核再所有者，之后实际发布准备/B1业务/资料门禁仍分别满足。B0无业务生产，B1七项/W04-W12 PARTIAL与GO_LIVE_WITHHELD。建议karpathy-guidelines。
