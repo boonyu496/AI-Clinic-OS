@@ -1,0 +1,83 @@
+{
+  "work_item_id": "ACI-0353",
+  "candidate": "12b9ba37b1b71f7b415f1672a2809f66ad9d0c48",
+  "parent": "c6cca468f3214709275fbfb4ecb4d97bfecc4258",
+  "review_base": "c4488b8f948f86b5f48bb6fbf591d65c705d612a",
+  "tree": "b70021e94ace6aa7decdc3f84905ff91e4acdd19",
+  "changed_paths": 523,
+  "business_control_changes": 0,
+  "accepted_records": 35,
+  "required_items": 43,
+  "business_paths": 876,
+  "control_paths": 163,
+  "gate_custody_originals": 214,
+  "inventory_authority_edges": 234,
+  "reviewed_work_item_originals": 35,
+  "all_changed_git_blob_raw_bytes_equal": true,
+  "real_refusal_cases": 12,
+  "linux_root_contract_tests": 161,
+  "strict_schema_documents": 5,
+  "source_offline_restore_checkpoint": "c6cca468f3214709275fbfb4ecb4d97bfecc4258",
+  "actual_corrupted_bundle_rejected": true,
+  "shared_checks": [
+    {
+      "command": "check-work-items",
+      "exit_code": 0,
+      "output": "CONSTRUCTION_WORK_ITEMS=PASS\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DISABLED"
+    },
+    {
+      "command": "check-handoffs",
+      "exit_code": 0,
+      "output": "HANDOFF_CONTINUITY=PASS\ntasks=226"
+    },
+    {
+      "command": "check-request-fulfillment",
+      "exit_code": 1,
+      "output": "REQUEST_FULFILLMENT=FAIL\nREQ-W02: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W03 implementation evidence: invalid evidence reference\nREQ-W03: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W03: dependency not OWNER_ACCEPTED REQ-W02\nREQ-W04: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W05 implementation evidence: invalid evidence reference\nREQ-W05: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W07 implementation evidence: invalid evidence reference\nREQ-W07: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W11: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W11: dependency not OWNER_ACCEPTED REQ-W02\nREQ-W12: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W12: dependency not OWNER_ACCEPTED REQ-W03\nREQ-W24: dependency not OWNER_ACCEPTED REQ-W02"
+    }
+  ],
+  "shared_head_index_protected_preserved": 2014,
+  "old_tags_preserved": 41,
+  "unchanged_source_inputs": 1040,
+  "old_registry_preserved": true,
+  "prior_selector_snapshot_preserved": true,
+  "shared_selector_unchanged": true,
+  "owner_acceptance": "AP-035201 exactc448",
+  "new_registry_self_accepted": false,
+  "github_pro": "OPTIONAL_NOT_A_GATE",
+  "scope_activated": false,
+  "build": false,
+  "remote_mutated": false,
+  "merge": false,
+  "deploy": false,
+  "production": "GO_LIVE_WITHHELD",
+  "actual_final_exact_source_checks": [
+    {
+      "command": "accepted-scope-successor-check",
+      "exit_code": 0,
+      "output": "ACCEPTED_SCOPE_PREFLIGHT=PASS source_paths=876 required_items=43 activation=SEPARATE_GATE no_build=true no_deploy=true"
+    },
+    {
+      "command": "check-release-gate",
+      "exit_code": 1,
+      "output": "RELEASE_GATE=FAIL RELEASE_SCOPE_AWAITING_ACCEPTANCE"
+    },
+    {
+      "command": "check-request-fulfillment --base c4488b8f948f86b5f48bb6fbf591d65c705d612a",
+      "exit_code": 0,
+      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=523"
+    },
+    {
+      "command": "check-request-fulfillment --base 1c9522e60d0894de447ddf71324cc75f0e9a301c",
+      "exit_code": 0,
+      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=2570"
+    }
+  ],
+  "final_exact_source_offline_materials": {
+    "uri": "local://C:/Temp/aci0353-final-offline-materials.json",
+    "integrity_sha256": "9089d398317b8e1f94df1bb7eb5a5a325042b0223e3c3ca6fd7d1d8ad1b9ae64"
+  },
+  "final_bundle_sha256": "6df96ed506678a715ad6af6280cacdd2684b0807e8681e64f4db50e5f3c97184",
+  "final_clean_source_restored": "12b9ba37b1b71f7b415f1672a2809f66ad9d0c48",
+  "integrity_sha256": "cd2c1075d13181890feacedd933ae1b26731ff6591d4b5e17ddd9ed4cc73919e"
+}

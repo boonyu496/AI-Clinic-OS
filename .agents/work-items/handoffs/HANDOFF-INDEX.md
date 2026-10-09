@@ -371,4 +371,4 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 
 | ACI-0352 | ACCEPTED | [已接受测试配置后继完整纳入盘点](./ACI-0352.md) | codex@host |
 
-| ACI-0353 | AWAITING_VALIDATION | [完整注册表与恢复准备](./ACI-0353.md) | codex@host |
+| ACI-0353 | ACCEPTED | [完整注册表与恢复准备](./ACI-0353.md) | codex@host |
