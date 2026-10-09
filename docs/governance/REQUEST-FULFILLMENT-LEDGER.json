@@ -324,7 +324,8 @@
         "ACI-0350",
         "ACI-0351",
         "ACI-0352",
-        "ACI-0353"
+        "ACI-0353",
+        "ACI-0354"
       ],
       "allowed_change_paths": [
         ".agents/scripts/release-gate.mjs",
@@ -2216,7 +2217,23 @@
         ".agents/work-items/evidence/ACI-0353-tests/lint.txt",
         ".agents/work-items/evidence/ACI-0353-tests/scan-sensitive-logs.txt",
         ".agents/work-items/evidence/ACI-0353-tests/validate-request-fulfillment.txt",
-        ".agents/work-items/evidence/ACI-0353-tests/verify-bundle.py"
+        ".agents/work-items/evidence/ACI-0353-tests/verify-bundle.py",
+        ".agents/work-items/ACI-0354.json",
+        ".agents/work-items/approvals/ACI-0353-owner-final-acceptance.json",
+        ".agents/work-items/evidence/ACI-0353-accepted-freeze.json",
+        ".agents/work-items/evidence/ACI-0353-candidate.json",
+        ".agents/work-items/evidence/ACI-0353-final-check.json",
+        ".agents/work-items/evidence/ACI-0353-owner-acceptance-and-next-request.md",
+        ".agents/work-items/evidence/ACI-0353-owner-acceptance-check.json",
+        ".agents/work-items/evidence/ACI-0353-pre-acceptance-work-item.json",
+        ".agents/work-items/evidence/ACI-0354-owner-execution-request.md",
+        ".agents/work-items/evidence/ACI-0354-prior-active-selector.json",
+        ".agents/work-items/task-requests/ACI-0354.json",
+        ".agents/work-items/validation-reports/ACI-0353-VR-035301.json",
+        ".agents/work-items/validation-reports/ACI-0353-VR-035301.md",
+        ".agents/work-items/evidence/ACI-0354-tests/activation-probe.mjs",
+        ".agents/work-items/handoffs/ACI-0354.md",
+        "docs/governance/ACI-0354-ACTIVATION-AND-LOCAL-ARTIFACT-VERIFICATION.md"
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",
@@ -2243,8 +2260,8 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "AP035201 accepts exactc448 inventory. ACI0353 registry35 accepted/43 mandatory/876 business163 controls, 214 gate originals35 reviewed WorkItems234 authority edges, actual source preflight12 refusals/Linux161/30-task8-batch reconciliation/offline local source recovery tested. Registry own independent acceptance and controlled activation pending. Clinical source/license/runtime/release authority remain; Pro optional.",
-      "next_action": "不同AI以c448为review_base fresh累计复核ACI0353完整registry/原件/就绪/离线恢复，PASS交owner AP035301；只有自身AP才可后继受控激活。下一次集中激活与具备真实前置的软件任务，不重复旧inventory；W04来源、W12许可、W11真实设备ASR/runtime按readiness责任补齐，Pro可选不阻断。",
+      "blocked_reason": "AP035301 accepts exact12b9 complete registry; ACI0354 controlled activation, full exact local verification/build and compiled artifact/source recovery in progress. Not a release authorization. Pro optional.",
+      "next_action": "完成ACI0354实际完整验证与产物恢复并冻结新候选交不同AI，保持正式来源/许可/实机/发布前置，不重复inventory。",
       "historical_claims": []
     },
     {
@@ -2875,7 +2892,8 @@
         "ACI-0350",
         "ACI-0351",
         "ACI-0352",
-        "ACI-0353"
+        "ACI-0353",
+        "ACI-0354"
       ],
       "allowed_change_paths": [
         "services/integration/src/database/clinical-scribe-capture-repository.ts",
@@ -3908,7 +3926,23 @@
         ".agents/work-items/evidence/ACI-0353-tests/lint.txt",
         ".agents/work-items/evidence/ACI-0353-tests/scan-sensitive-logs.txt",
         ".agents/work-items/evidence/ACI-0353-tests/validate-request-fulfillment.txt",
-        ".agents/work-items/evidence/ACI-0353-tests/verify-bundle.py"
+        ".agents/work-items/evidence/ACI-0353-tests/verify-bundle.py",
+        ".agents/work-items/ACI-0354.json",
+        ".agents/work-items/approvals/ACI-0353-owner-final-acceptance.json",
+        ".agents/work-items/evidence/ACI-0353-accepted-freeze.json",
+        ".agents/work-items/evidence/ACI-0353-candidate.json",
+        ".agents/work-items/evidence/ACI-0353-final-check.json",
+        ".agents/work-items/evidence/ACI-0353-owner-acceptance-and-next-request.md",
+        ".agents/work-items/evidence/ACI-0353-owner-acceptance-check.json",
+        ".agents/work-items/evidence/ACI-0353-pre-acceptance-work-item.json",
+        ".agents/work-items/evidence/ACI-0354-owner-execution-request.md",
+        ".agents/work-items/evidence/ACI-0354-prior-active-selector.json",
+        ".agents/work-items/task-requests/ACI-0354.json",
+        ".agents/work-items/validation-reports/ACI-0353-VR-035301.json",
+        ".agents/work-items/validation-reports/ACI-0353-VR-035301.md",
+        ".agents/work-items/evidence/ACI-0354-tests/activation-probe.mjs",
+        ".agents/work-items/handoffs/ACI-0354.md",
+        "docs/governance/ACI-0354-ACTIVATION-AND-LOCAL-ARTIFACT-VERIFICATION.md"
       ],
       "release_batch_id": "B1",
       "target_environment": "https://clinic.boonai.cn/",
@@ -3932,8 +3966,8 @@
       "acceptance_ref": null,
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "AP035201 accepts exactc448 inventory. ACI0353 registry35 accepted/43 mandatory/876 business163 controls, 214 gate originals35 reviewed WorkItems234 authority edges, actual source preflight12 refusals/Linux161/30-task8-batch reconciliation/offline local source recovery tested. Registry own independent acceptance and controlled activation pending. Clinical source/license/runtime/release authority remain; Pro optional.",
-      "next_action": "不同AI以c448为review_base fresh累计复核ACI0353完整registry/原件/就绪/离线恢复，PASS交owner AP035301；只有自身AP才可后继受控激活。下一次集中激活与具备真实前置的软件任务，不重复旧inventory；W04来源、W12许可、W11真实设备ASR/runtime按readiness责任补齐，Pro可选不阻断。",
+      "blocked_reason": "AP035301 accepts exact12b9 complete registry; ACI0354 controlled activation, full exact local verification/build and compiled artifact/source recovery in progress. Not a release authorization. Pro optional.",
+      "next_action": "完成ACI0354实际完整验证与产物恢复并冻结新候选交不同AI，保持正式来源/许可/实机/发布前置，不重复inventory。",
       "historical_claims": [
         {
           "work_item_ref": {
@@ -4892,7 +4926,8 @@
         "ACI-0350",
         "ACI-0351",
         "ACI-0352",
-        "ACI-0353"
+        "ACI-0353",
+        "ACI-0354"
       ],
       "allowed_change_paths": [
         ".agents/work-items/ACI-0328.json",
@@ -6862,7 +6897,23 @@
         ".agents/work-items/evidence/ACI-0353-tests/lint.txt",
         ".agents/work-items/evidence/ACI-0353-tests/scan-sensitive-logs.txt",
         ".agents/work-items/evidence/ACI-0353-tests/validate-request-fulfillment.txt",
-        ".agents/work-items/evidence/ACI-0353-tests/verify-bundle.py"
+        ".agents/work-items/evidence/ACI-0353-tests/verify-bundle.py",
+        ".agents/work-items/ACI-0354.json",
+        ".agents/work-items/approvals/ACI-0353-owner-final-acceptance.json",
+        ".agents/work-items/evidence/ACI-0353-accepted-freeze.json",
+        ".agents/work-items/evidence/ACI-0353-candidate.json",
+        ".agents/work-items/evidence/ACI-0353-final-check.json",
+        ".agents/work-items/evidence/ACI-0353-owner-acceptance-and-next-request.md",
+        ".agents/work-items/evidence/ACI-0353-owner-acceptance-check.json",
+        ".agents/work-items/evidence/ACI-0353-pre-acceptance-work-item.json",
+        ".agents/work-items/evidence/ACI-0354-owner-execution-request.md",
+        ".agents/work-items/evidence/ACI-0354-prior-active-selector.json",
+        ".agents/work-items/task-requests/ACI-0354.json",
+        ".agents/work-items/validation-reports/ACI-0353-VR-035301.json",
+        ".agents/work-items/validation-reports/ACI-0353-VR-035301.md",
+        ".agents/work-items/evidence/ACI-0354-tests/activation-probe.mjs",
+        ".agents/work-items/handoffs/ACI-0354.md",
+        "docs/governance/ACI-0354-ACTIVATION-AND-LOCAL-ARTIFACT-VERIFICATION.md"
       ],
       "release_batch_id": "B7",
       "target_environment": "https://clinic.boonai.cn/",
@@ -6893,8 +6944,8 @@
       },
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "AP035201 accepts exactc448 inventory. ACI0353 registry35 accepted/43 mandatory/876 business163 controls, 214 gate originals35 reviewed WorkItems234 authority edges, actual source preflight12 refusals/Linux161/30-task8-batch reconciliation/offline local source recovery tested. Registry own independent acceptance and controlled activation pending. Clinical source/license/runtime/release authority remain; Pro optional.",
-      "next_action": "不同AI以c448为review_base fresh累计复核ACI0353完整registry/原件/就绪/离线恢复，PASS交owner AP035301；只有自身AP才可后继受控激活。下一次集中激活与具备真实前置的软件任务，不重复旧inventory；W04来源、W12许可、W11真实设备ASR/runtime按readiness责任补齐，Pro可选不阻断。",
+      "blocked_reason": "AP035301 accepts exact12b9 complete registry; ACI0354 controlled activation, full exact local verification/build and compiled artifact/source recovery in progress. Not a release authorization. Pro optional.",
+      "next_action": "完成ACI0354实际完整验证与产物恢复并冻结新候选交不同AI，保持正式来源/许可/实机/发布前置，不重复inventory。",
       "historical_claims": []
     }
   ]

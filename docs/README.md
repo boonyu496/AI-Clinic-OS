@@ -227,3 +227,7 @@ AP035101接受exact575；[完整接受纳入盘点](./governance/ACI-0352-TEST-S
 ## ACI-0352签收与ACI-0353完整范围及恢复准备
 
 AP035201接受exact c448；[完整注册表、就绪核对与离线证据恢复准备](./governance/ACI-0353-COMPLETE-SCOPE-AND-RESTORE-PREPARATION.md)（DRAFT / AWAITING_VALIDATION），35接受43必交876业务163控制、原件保管/真实拒绝/30任务8批次/本地离线恢复一起完成；新registry activation=null，需自身独立接受，不是生产授权。
+
+## ACI-0353签收与ACI-0354集中激活及工件验证
+
+AP035301接受exact12b9；[受控激活与完整本地构建工件验证](./governance/ACI-0354-ACTIVATION-AND-LOCAL-ARTIFACT-VERIFICATION.md)（DRAFT / IN_PROGRESS）仅隔离激活43必交876业务、集中fresh完整verify/build与实际编译产物/73迁移绑定及离线恢复；新后继独立接受未完成，非生产授权。
