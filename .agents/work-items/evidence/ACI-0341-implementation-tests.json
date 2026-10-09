@@ -1,0 +1,93 @@
+{
+  "work_item_id": "ACI-0341",
+  "implementation_principal": "codex@host",
+  "result": "LOCAL_EXACT_ACCEPTANCE_INVENTORY_TESTED_AWAITING_INDEPENDENT_REVIEW",
+  "checked_source": "c37fdf8a78093b121a34709ef151243783037fa7",
+  "source_tree": "1c173006ca19e37eb1b2555df77be3e9065e21cd",
+  "real_inventory_replay": {
+    "result": "PASS",
+    "accepted_records": 23,
+    "required_items": 30,
+    "business_paths": 875,
+    "control_paths": 163,
+    "original_reference_edges": 154,
+    "negative_cases": [
+      {
+        "case": "missing_business_path",
+        "rejection": "BUSINESS_INVENTORY"
+      },
+      {
+        "case": "altered_business_byte",
+        "rejection": "BUSINESS_INVENTORY"
+      },
+      {
+        "case": "missing_control_path",
+        "rejection": "CONTROL_INVENTORY"
+      },
+      {
+        "case": "missing_legacy_obligation",
+        "rejection": "REQUIRED_OMISSION"
+      },
+      {
+        "case": "omitted_accepted_record",
+        "rejection": "RECORD_OMISSION"
+      },
+      {
+        "case": "wrong_exact_candidate",
+        "rejection": "ACCEPTANCE_VERSION"
+      },
+      {
+        "case": "unreviewed_inventory_activation",
+        "rejection": "UNAUTHORIZED_ACTIVATION"
+      }
+    ]
+  },
+  "accepted_records": 23,
+  "required_items": 30,
+  "business_paths": 875,
+  "control_paths": 163,
+  "accepted_business_changes": 7,
+  "accepted_control_changes": 5,
+  "original_evidence_references": 154,
+  "frozen_work_items": 23,
+  "contract_tests": {
+    "platform": "Linux/root",
+    "node": "24.20.0",
+    "passed": 161,
+    "failed": 0,
+    "skipped": 0,
+    "grade": "EXPLICIT_SYNTHETIC_CONTRACTS_NOT_THIRD_PARTY_OR_PRODUCTION"
+  },
+  "earlier_windows_attempt": "Cancelled: included POSIX/Linux/root-only suite; reran intact suite on required Linux/root environment. No assertion changes.",
+  "release_gate": "FAIL SCOPE_UNKNOWN_BEHAVIOR_PATH",
+  "selector_registry_changed": false,
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0341-tests/inventory-replay-result.json",
+      "integrity_sha256": "c514fa1980a44fe0f463508097764a2836ca710cfe048596551d2c565cf18b80"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0341-tests/check-inventory.py",
+      "integrity_sha256": "808cb590c1530f86738b36e656f158cec6a3a986af2a98d74171857ae378e511"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0341-tests/linux-contract-tests.txt",
+      "integrity_sha256": "6a9be04d1fe1639721e6c6bd34dc02ef430516b1d82a38ea18057a564858854a"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0341-tests/release-source-gate.txt",
+      "integrity_sha256": "0cbecaeab2c08f95e812276586860b463594b543e534637da3791887b46e850c"
+    }
+  ],
+  "unverified": [
+    "New inventory independent exact review and owner acceptance",
+    "New complete registry acceptance and controlled activation",
+    "Remote new-source CI/protection, real source/license/clinical/configuration/signature/batch/production DB restore/runtime gates"
+  ],
+  "no_business_control_changes": true,
+  "no_build": true,
+  "no_remote_mutation": true,
+  "no_deploy": true,
+  "production": "GO_LIVE_WITHHELD",
+  "integrity_sha256": "315d212ada9b9ed94fca81e14f2a89d5c5ba91d3b986c551da533758cc11f9b3"
+}

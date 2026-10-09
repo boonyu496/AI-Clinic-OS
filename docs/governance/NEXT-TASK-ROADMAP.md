@@ -451,3 +451,7 @@ AP-033801签收224957诊断。0339在隔离新后继只修复已定位十文件�
 ## ACI-0339签收与ACI-0340集中批次
 
 AP-033901接受d64da298。0340集中完成剩余20版式、全扫描且固定129/38历史lint、16旧fixture与来源loader复用既有provenance门禁；本地2327/161/56、typecheck/build通过。最后一次非实施者累积exact复核后所有者；受控scope后继纳入准备完整，旧selector/registry未改，新增路径仍拒绝发布。真实remote CI/保护/临床/许可/配置/签名/生产DB恢复/runtime门禁不扩推。
+
+## ACI-0340签收与ACI-0341 scope纳入前置
+
+AP-034001/freeze接受c37fdf8本地CI返修。0341完成全量接受inventory（23真实AP/30义务/875业务/163控制及原件）；不同AI exact复核/所有者接受后，以本accepted inventory依既有scope合同生成新的完整registry、受控复核接受后激活。严禁改旧hash或提前改selector；source-only及本地verify不是remote CI/正式发布，W04/W12 PARTIAL、GO_LIVE_WITHHELD。

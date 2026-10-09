@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0341",
   "title": "W02/W24已批准CI后继完整接受盘点",
   "construction_phase": "INTEGRATION",
-  "status": "READY_FOR_IMPLEMENTATION",
+  "status": "AWAITING_VALIDATION",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -64,5 +64,9 @@
     "uri": "repo://.agents/work-items/evidence/ACI-0341-owner-execution-request.md",
     "integrity_sha256": "bc7fcc6d42a19d2644e9256c4f0cfe24f4df53fb77f2cf277425dfa2e261396b"
   },
-  "integrity_sha256": "5731e8e84cf028c87aae3fd894c82b54d19f4719219fa527596461662138ad65"
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0341.json",
+    "integrity_sha256": "385024265383b6d5d2e6cdfb7252d894c398f5cb1a71b810e0e88dd1e056ac98"
+  },
+  "integrity_sha256": "6a922b17ce19f92c8392a0467dfa06c1409bb81d04d1aa028b624cf8d63eef6d"
 }

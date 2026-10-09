@@ -1,0 +1,24 @@
+ACI-0314 exact acceptance/independent review/tag/original checked
+ACI-0315 exact acceptance/independent review/tag/original checked
+ACI-0316 exact acceptance/independent review/tag/original checked
+ACI-0317 exact acceptance/independent review/tag/original checked
+ACI-0318 exact acceptance/independent review/tag/original checked
+ACI-0319 exact acceptance/independent review/tag/original checked
+ACI-0321 exact acceptance/independent review/tag/original checked
+ACI-0324 exact acceptance/independent review/tag/original checked
+ACI-0325 exact acceptance/independent review/tag/original checked
+ACI-0326 exact acceptance/independent review/tag/original checked
+ACI-0327 exact acceptance/independent review/tag/original checked
+ACI-0328 exact acceptance/independent review/tag/original checked
+ACI-0329 exact acceptance/independent review/tag/original checked
+ACI-0330 exact acceptance/independent review/tag/original checked
+ACI-0332 exact acceptance/independent review/tag/original checked
+ACI-0333 exact acceptance/independent review/tag/original checked
+ACI-0334 exact acceptance/independent review/tag/original checked
+ACI-0335 exact acceptance/independent review/tag/original checked
+ACI-0336 exact acceptance/independent review/tag/original checked
+ACI-0337 exact acceptance/independent review/tag/original checked
+ACI-0338 exact acceptance/independent review/tag/original checked
+ACI-0339 exact acceptance/independent review/tag/original checked
+ACI-0340 exact acceptance/independent review/tag/original checked
+{"result": "PASS", "accepted_records": 23, "required_items": 30, "business": 875, "controls": 163, "business_changes": 7, "control_changes": 5, "original_reference_edges": 154, "raw_byte_capsules": 0, "new_scope_activated": false}

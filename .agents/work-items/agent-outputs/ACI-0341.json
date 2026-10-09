@@ -1,0 +1,156 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0341",
+  "correlation_id": "0341a001-2026-4316-a316-000000000002",
+  "causation_id": "0341a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0341-owner-execution-request.md",
+        "integrity_sha256": "bc7fcc6d42a19d2644e9256c4f0cfe24f4df53fb77f2cf277425dfa2e261396b",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "直接V1下一项授权，完整接受盘点/本地合同，不激活发布"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-16T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "0341a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "verification-release",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0341-implementation-tests.json",
+      "integrity_sha256": "9a3ace22b92aff7ab157d572b77198eae5c38177adf90ac663816825c6be6669",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实接受/Git盘点与显式合成合同，未激活/未上线/待独立复核"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0341-inclusion-result.json",
+      "integrity_sha256": "e5ea155f7485d34abc8c260f878e9d590b20606b8fa75c6d91b08c5f6a08e7c1",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实接受/Git盘点与显式合成合同，未激活/未上线/待独立复核"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0341-ACCEPTED-SUCCESSOR-INVENTORY.md",
+      "integrity_sha256": "983c00b136229f6ff3fe310ca94c317999561f2987eabd453d2dde245a719a54",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实接受/Git盘点与显式合成合同，未激活/未上线/待独立复核"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0341-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0341-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "AP-034001接受原c37fdf8；新盘点23真实接受/30义务/875业务/163控制及7+5后继来源，154原件与23原WorkItem保管；真实Git重放及7负例、Linux161合同通过，原scope继续拒绝，不自验收或发布。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0341-implementation-tests.json",
+      "integrity_sha256": "9a3ace22b92aff7ab157d572b77198eae5c38177adf90ac663816825c6be6669",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实接受/Git盘点与显式合成合同，未激活/未上线/待独立复核"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0341-inclusion-result.json",
+      "integrity_sha256": "e5ea155f7485d34abc8c260f878e9d590b20606b8fa75c6d91b08c5f6a08e7c1",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实接受/Git盘点与显式合成合同，未激活/未上线/待独立复核"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0341-ACCEPTED-SUCCESSOR-INVENTORY.md",
+      "integrity_sha256": "983c00b136229f6ff3fe310ca94c317999561f2987eabd453d2dde245a719a54",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实接受/Git盘点与显式合成合同，未激活/未上线/待独立复核"
+    }
+  ],
+  "contracts_produced": [
+    "AcceptedSuccessorInclusionInventory@ACI0341"
+  ],
+  "risk_and_fallback": "本inventory精确复核/所有者接受后才能按原scope合同创建完整registry；保持原selector/registry/业务控制字节及GO_LIVE_WITHHELD。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "AP-034001绑定原exact86/独立VR/raw/self/Parent/tree/tag，保护共享与旧接受版本",
+      "所有当前接受项精确盘点，原20及控制必交义务不丢失，875业务及163控制没有未解释路径或版本漂移",
+      "0339/0340后继版本来源及原授权、原件闭包可达性可重放，缺/改/错版本拒绝",
+      "既有门禁真实结果及合同/schema/治理/格式/精确ledger/中文三层交接齐备，新盘点交不同AI精确复核"
+    ],
+    "blocked_by": [
+      "New inventory independent exact review and owner acceptance",
+      "New complete registry acceptance and controlled activation",
+      "Remote new-source CI/protection, real source/license/clinical/configuration/signature/batch/production DB restore/runtime gates"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0341-implementation-tests.json",
+      "integrity_sha256": "9a3ace22b92aff7ab157d572b77198eae5c38177adf90ac663816825c6be6669",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实接受/Git盘点与显式合成合同，未激活/未上线/待独立复核"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0341-ACCEPTED-SUCCESSOR-INVENTORY.md",
+      "integrity_sha256": "983c00b136229f6ff3fe310ca94c317999561f2987eabd453d2dde245a719a54",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实接受/Git盘点与显式合成合同，未激活/未上线/待独立复核"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0341-owner-execution-request.md",
+      "integrity_sha256": "bc7fcc6d42a19d2644e9256c4f0cfe24f4df53fb77f2cf277425dfa2e261396b",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "真实接受/Git盘点与显式合成合同，未激活/未上线/待独立复核"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "a2c963f4ce3eebe8839f148f217d226f2abf3c101462f0a34551b79b79a63c29"
+}

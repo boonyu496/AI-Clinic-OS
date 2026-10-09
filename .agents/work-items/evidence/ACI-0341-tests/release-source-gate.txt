@@ -1,0 +1,3 @@
+command: node .agents/scripts/check-release-gate.mjs
+exit_code: 1
+RELEASE_GATE=FAIL SCOPE_UNKNOWN_BEHAVIOR_PATH

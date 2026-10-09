@@ -1,0 +1,38 @@
+{
+  "result": "PASS",
+  "accepted_records": 23,
+  "required_items": 30,
+  "business_paths": 875,
+  "control_paths": 163,
+  "original_reference_edges": 154,
+  "negative_cases": [
+    {
+      "case": "missing_business_path",
+      "rejection": "BUSINESS_INVENTORY"
+    },
+    {
+      "case": "altered_business_byte",
+      "rejection": "BUSINESS_INVENTORY"
+    },
+    {
+      "case": "missing_control_path",
+      "rejection": "CONTROL_INVENTORY"
+    },
+    {
+      "case": "missing_legacy_obligation",
+      "rejection": "REQUIRED_OMISSION"
+    },
+    {
+      "case": "omitted_accepted_record",
+      "rejection": "RECORD_OMISSION"
+    },
+    {
+      "case": "wrong_exact_candidate",
+      "rejection": "ACCEPTANCE_VERSION"
+    },
+    {
+      "case": "unreviewed_inventory_activation",
+      "rejection": "UNAUTHORIZED_ACTIVATION"
+    }
+  ]
+}

@@ -175,3 +175,7 @@ AP-033801冻结224957诊断；[十文件后继版式返修](./governance/ACI-033
 ## ACI-0339签收与ACI-0340集中CI返修
 
 AP-033901签收d64da298；[集中剩余CI返修](./governance/ACI-0340-COMPLETE-CI-REMEDIATION.md)（DRAFT/一次待独立复核）：20格式/冻结历史lint守卫/来源loader与fixture返修，2327测试和161合同/本地build通过。77真实边界测试未执行，发布scope待本批次接受纳入，未部署。
+
+## ACI-0340签收与ACI-0341后继接受盘点
+
+AP-034001签收c37fdf8；[完整接受盘点](./governance/ACI-0341-ACCEPTED-SUCCESSOR-INVENTORY.md)（DRAFT/待独立复核）保留23接受与30必交、875业务/163控制及原件。不激活旧selector，现有scope门禁仍拒绝新路径；remoteCI与生产门禁保持。

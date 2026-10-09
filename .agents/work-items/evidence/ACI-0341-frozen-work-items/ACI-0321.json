@@ -1,0 +1,68 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0321",
+  "title": "SCRIBE-01 W11手机STOP确认与音频上传阻塞返修",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "ai-copilot",
+  "objective": "W11续作：按用户零分片->STOP10秒超时->空音频422事实链定位手机端；复现并解除停止应答对转换/上传的串行依赖，只在实际录音停止后确认，尾片完成前不得finalize，保留空/失败音频弃答及旧患者隔离。真实手机零分片的具体根因无证据不猜。",
+  "non_goals": [
+    "不降低空音频/缺片/哈希/看门狗安全边界，不伪造音频/应答/提炼完成",
+    "不改旧ACI-0320候选或旧接受AP/VR/tag/迁移，不自行最终验收HIGH后继",
+    "不push/merge/deploy/SSH，不真实患者/生产数据库/provider操作"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/src/ClinicalScribeCapturePage.tsx",
+    "apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
+    "docs/governance/ACI-0321-SCRIBE-STOP-UPLOAD-REPAIR.md",
+    "docs/05-CLINICAL-SCRIBE-ROAMING-SYNC-R2.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".agents/work-items/ACI-0321.json",
+    ".agents/work-items/task-requests/ACI-0321.json",
+    ".agents/work-items/agent-outputs/ACI-0321.json",
+    ".agents/work-items/evidence/ACI-0321-*",
+    ".agents/work-items/handoffs/ACI-0321.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    ".gitattributes"
+  ],
+  "forbidden_actions": [
+    "不降低空音频/缺片/哈希/看门狗安全边界，不伪造音频/应答/提炼完成",
+    "不改旧ACI-0320候选或旧接受AP/VR/tag/迁移，不自行最终验收HIGH后继",
+    "不push/merge/deploy/SSH，不真实患者/生产数据库/provider操作"
+  ],
+  "acceptance_criteria": [
+    "先构造真实组件反馈回路，分别延迟转换/上传及前一PAUSE处理，证实STOP原确认缺失，不把mock当真实手机",
+    "STOP必须等待实际MediaRecorder stop事件；转换/上传可慢但不阻塞STOP确认；只有正确session/Encounter版本的服务端应答成功才进入处理",
+    "封存必须等本次尾片和之前处理全部结束；空/失败片段明确错误，禁止finalize/AI，不清未知锁或换会话伪造修复",
+    "切人/撤回/旧stop/旧conversion/旧upload/finalize身份隔离回归保持，旧PAUSE不能覆盖较新的STOP",
+    "新累计候选涵盖未签收ACI-0320与本次手机软件，由其他AI独立复核；真实手机采音/网络/后台/ASR与线上版本对账仍需适用证据"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0321-owner-recording-failure-report.md",
+    "integrity_sha256": "32eef3bcf027837e7bf7f16fbb984eb6e0f7c37be8cc36fdb060a624ff893f4f"
+  },
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0321.json",
+    "integrity_sha256": "e6cb7584e16890817a432e8a38d612d1391d8d40b38cd142f809832778a6bd14"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0321.json",
+    "integrity_sha256": "02424ffa7a0ba6e25747ca70ef769766b4266a83ee3b4a1f9bc60e1a9ada54d7"
+  },
+  "integrity_sha256": "2409788b83d7488ea66ae92d5ccb418b5105fa37355172649773eb4db0afa14a"
+}
