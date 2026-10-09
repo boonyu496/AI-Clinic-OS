@@ -5,5 +5,6 @@
   "cause": "Task template renamed NEXT literal within an existing shared roadmap path. Final exact candidate pin correctly rejected the mismatch.",
   "repair": "Correct only the WorkItem/TaskRequest literal path to existing standard roadmap; source/gate/schema/tests unchanged.",
   "accepted_candidate": false,
-  "integrity_sha256": "730ca8d42944de6d46fb557be9f0a36cc8b98747bb0a17034597b16e1651d101"
+  "additional_repair": "Remove only the task-created unaccepted duplicate roadmap after proving absence in accepted c620 and identical generated text (isolated formatting only removed a leading blank line). Preserve standard NEXT-TASK-ROADMAP and all accepted paths.",
+  "integrity_sha256": "cedacec2f903e45574e382f59eabf9d63536c3a0fe961afb515824e4c2a403fd"
 }

@@ -40,12 +40,12 @@
     {
       "name": "coverage-base-c6204ff88028dda29aaebffa38bfb30507bda3fa",
       "exit_code": 0,
-      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=43"
+      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=44"
     },
     {
       "name": "coverage-base-1c9522e60d0894de447ddf71324cc75f0e9a301c",
       "exit_code": 0,
-      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=1518"
+      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=1519"
     },
     {
       "name": "format:check",
@@ -57,5 +57,5 @@
   "original_inputs": 1038,
   "registry_selector_unchanged": true,
   "historical_source_paths_preserved": 69,
-  "integrity_sha256": "c0416e774a22678a6caba37bb505909c1d4057191b7cb61e0be62fa2b1a3f8d7"
+  "integrity_sha256": "5c81eb14d88aa7ac6edb6ba360af5bb0a219e445893ca06b5fc0c8e394a0e172"
 }
