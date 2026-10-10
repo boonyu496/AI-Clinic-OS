@@ -1,0 +1,27 @@
+{
+  "work_item_id": "ACI-0358",
+  "checked_at": "2026-10-10T20:46:01.967045+08:00",
+  "shared_head_unchanged": true,
+  "shared_index_unchanged": true,
+  "protected_shared_files": 7364,
+  "shared_file_mismatches": [],
+  "old_tag_mismatches": [],
+  "schema_errors": [],
+  "scope_mismatches": [],
+  "exact_coverage": {
+    "exit_code": 0,
+    "output": "EXACT_PENDING_DIFF_COVERAGE=PASS paths=91\n"
+  },
+  "parent_review_base": "ccec2b76bce00069813b60663896b45914c2856b",
+  "business_changed_paths": [
+    "apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
+    "apps/doctor-web/src/ClinicalScribeCapturePage.tsx",
+    "apps/doctor-web/src/RemoteClinicalScribeCard.test.tsx",
+    "apps/doctor-web/src/RemoteClinicalScribeCard.tsx",
+    "services/integration/src/database/clinical-scribe-capture-binding.postgres.test.ts",
+    "services/integration/src/database/clinical-scribe-capture-repository.ts",
+    "services/integration/src/domain/clinical-scribe-capture.ts"
+  ],
+  "independent_acceptance": false,
+  "integrity_sha256": "34200bf0aae35a330b9028f8dafff3b9b07dd56efe69096fe646a769e168368e"
+}

@@ -34,11 +34,18 @@ function formatDuration(ms: number): string {
   return `${String(Math.floor(totalSeconds / 60)).padStart(2, "0")}:${String(totalSeconds % 60).padStart(2, "0")}`;
 }
 
+function deviceIsLive(device: CaptureDeviceView | null): boolean {
+  if (!device || !["READY", "BUSY"].includes(device.state)) return false;
+  const age = Date.now() - Date.parse(device.lastHeartbeatAt);
+  return Number.isFinite(age) && age >= 0 && age < 10_000;
+}
+
 function captureLabel(
   capture: CaptureRunView | null,
   device: CaptureDeviceView | null,
 ): string {
-  if (!device || device.state === "OFFLINE") return "手机离线";
+  if (!deviceIsLive(device)) return "手机离线";
+  if (!device) return "手机离线";
   if (Date.now() - Date.parse(device.lastHeartbeatAt) >= 5_000) {
     return "手机连接不稳定";
   }
@@ -92,6 +99,7 @@ export function RemoteClinicalScribeCard({
   const [showQrModal, setShowQrModal] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const bindingIntentRef = useRef<string>("");
+  const recoverableErrorRef = useRef<string | undefined>(undefined);
   const actionKeys = useRef(new Map<string, string>());
   const requestEpoch = useRef(0);
   const currentDraft =
@@ -132,6 +140,21 @@ export function RemoteClinicalScribeCard({
     return generateQrSvg(captureUrl, 160);
   }, [captureUrl]);
 
+  function recordError(requestError: unknown) {
+    const text = errorText(requestError);
+    const code =
+      requestError instanceof Error && "code" in requestError
+        ? requestError.code
+        : text;
+    recoverableErrorRef.current = [
+      "CAPTURE_COMMAND_TIMEOUT",
+      "CAPTURE_DEVICE_OFFLINE",
+    ].includes(String(code))
+      ? text
+      : undefined;
+    setError(text);
+  }
+
   useEffect(() => {
     requestEpoch.current += 1;
     let cancelled = false;
@@ -160,7 +183,7 @@ export function RemoteClinicalScribeCard({
         setCapture(state.capture);
       })
       .catch((requestError) => {
-        if (!cancelled) setError(errorText(requestError));
+        if (!cancelled) recordError(requestError);
       });
     return () => {
       cancelled = true;
@@ -181,14 +204,34 @@ export function RemoteClinicalScribeCard({
       if (inFlight) return;
       inFlight = true;
       try {
-        const [nextDevice, nextCapture] = await Promise.all([
+        const [nextDevice, nextState, polledCapture] = await Promise.all([
           getCurrentClinicalScribeCaptureDevice(),
+          getClinicalScribeSessionState(encounterId),
           session
             ? getClinicalScribeCaptureRun(encounterId, session.id)
             : Promise.resolve(null),
         ]);
         if (cancelled) return;
+        const closed =
+          session &&
+          ["RECORDING", "PAUSED"].includes(session.status) &&
+          nextState.session?.id === session.id &&
+          nextState.session.version >= session.version &&
+          nextState.session &&
+          ["STOPPED", "CONSENT_WITHDRAWN"].includes(nextState.session.status);
+        const nextCapture =
+          closed && deviceIsLive(nextDevice) && nextDevice?.state === "READY"
+            ? nextState.capture
+            : session
+              ? polledCapture
+              : nextState.capture;
         setDevice(nextDevice);
+        // Preserve a just-created session while its state read is in flight.
+        // Only a matching session's closure can retire the current control state.
+        if (!session || closed) {
+          if (JSON.stringify(nextState.session) !== JSON.stringify(session))
+            setSession(nextState.session);
+        }
         setCapture(nextCapture);
         if (nextCapture?.state === "DRAFT_READY" && !draft) {
           const nextDraft = await getClinicalScribeNoteDraft(
@@ -199,12 +242,7 @@ export function RemoteClinicalScribeCard({
           setDraft(nextDraft);
         }
 
-        const live =
-          nextDevice &&
-          (nextDevice.state === "READY" || nextDevice.state === "BUSY") &&
-          Date.now() - Date.parse(nextDevice.lastHeartbeatAt) < 10_000
-            ? nextDevice
-            : null;
+        const live = nextDevice && deviceIsLive(nextDevice) ? nextDevice : null;
         if (cancelled) return;
         if (
           live &&
@@ -224,6 +262,22 @@ export function RemoteClinicalScribeCard({
           live.activePatientLabel === maskedLabel
         ) {
           boundKey = liveKey;
+        }
+        if (
+          live?.state === "READY" &&
+          live.activeEncounterId === encounterId &&
+          (!nextState.session ||
+            ["STOPPED", "CONSENT_WITHDRAWN"].includes(
+              nextState.session.status,
+            )) &&
+          (!nextCapture ||
+            ["FAILED", "CONSENT_WITHDRAWN", "DRAFT_READY"].includes(
+              nextCapture.state,
+            ))
+        ) {
+          setError((previous) =>
+            previous === recoverableErrorRef.current ? undefined : previous,
+          );
         }
         if (
           live &&
@@ -247,13 +301,13 @@ export function RemoteClinicalScribeCard({
               setDevice(bound);
             }
           } catch (requestError) {
-            if (!cancelled) setError(errorText(requestError));
+            if (!cancelled) recordError(requestError);
           } finally {
             bindInFlight = false;
           }
         }
       } catch (requestError) {
-        if (!cancelled) setError(errorText(requestError));
+        if (!cancelled) recordError(requestError);
       } finally {
         inFlight = false;
       }
@@ -271,6 +325,7 @@ export function RemoteClinicalScribeCard({
       capability?.state !== "READY" ||
       !capability.material ||
       !device ||
+      !deviceIsLive(device) ||
       device.state !== "READY" ||
       ((device.bindingVersion ?? 0) > 0 &&
         device.activeEncounterId !== encounterId)
@@ -305,7 +360,7 @@ export function RemoteClinicalScribeCard({
       if (requestEpoch.current !== epoch) return;
       setCapture(nextCapture);
     } catch (requestError) {
-      if (requestEpoch.current === epoch) setError(errorText(requestError));
+      if (requestEpoch.current === epoch) recordError(requestError);
     } finally {
       if (requestEpoch.current === epoch) setBusy(false);
     }
@@ -342,7 +397,7 @@ export function RemoteClinicalScribeCard({
       if (requestEpoch.current !== epoch) return;
       setCapture(nextCapture);
     } catch (requestError) {
-      if (requestEpoch.current === epoch) setError(errorText(requestError));
+      if (requestEpoch.current === epoch) recordError(requestError);
     } finally {
       if (requestEpoch.current === epoch) setBusy(false);
     }
@@ -372,7 +427,7 @@ export function RemoteClinicalScribeCard({
         }),
       );
     } catch (requestError) {
-      setError(errorText(requestError));
+      recordError(requestError);
     } finally {
       setBusy(false);
     }
@@ -389,6 +444,7 @@ export function RemoteClinicalScribeCard({
   const canStart =
     capability?.state === "READY" &&
     device?.state === "READY" &&
+    deviceIsLive(device) &&
     (!(device.bindingVersion ?? 0) ||
       device.activeEncounterId === encounterId) &&
     patientChecked &&
@@ -410,7 +466,15 @@ export function RemoteClinicalScribeCard({
     !["UPLOADING", "TRANSCRIBING", "DRAFTING", "DRAFT_READY"].includes(
       state ?? "",
     );
-  const commandTimedOut = capture?.failureCode === "CAPTURE_COMMAND_TIMEOUT";
+  const recoveredEmptyStart =
+    capture?.state === "FAILED" &&
+    capture.failureCode === "CAPTURE_COMMAND_TIMEOUT" &&
+    session?.status === "STOPPED" &&
+    device?.state === "READY" &&
+    deviceIsLive(device) &&
+    device.activeEncounterId === encounterId;
+  const commandTimedOut =
+    capture?.failureCode === "CAPTURE_COMMAND_TIMEOUT" && !recoveredEmptyStart;
   const recoveryAction =
     session?.status === "PAUSED"
       ? "RESUME"
@@ -467,7 +531,7 @@ export function RemoteClinicalScribeCard({
       setRecoveryChecked(false);
       await act(action, latest.session);
     } catch (requestError) {
-      if (requestEpoch.current === epoch) setError(errorText(requestError));
+      if (requestEpoch.current === epoch) recordError(requestError);
     } finally {
       if (requestEpoch.current === epoch) setBusy(false);
     }
@@ -756,7 +820,8 @@ export function RemoteClinicalScribeCard({
             )}
           </div>
         ) : (
-          capture?.failureCode && (
+          capture?.failureCode &&
+          !recoveredEmptyStart && (
             <div className="form-error" role="alert">
               失败码：{capture.failureCode}。未使用不完整音频生成提要。
             </div>

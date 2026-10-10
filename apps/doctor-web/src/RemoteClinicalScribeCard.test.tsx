@@ -754,3 +754,142 @@ describe("RemoteClinicalScribeCard", () => {
     );
   });
 });
+
+describe("ACI0358 PC presence recovery", () => {
+  it("retires the matching timed-out session after a fresh phone recovers", async () => {
+    const open = { ...session, status: "RECORDING" as const, version: 1 };
+    const run = {
+      sessionId: session.id,
+      encounterId: "encounter-1",
+      deviceId: device.id,
+      state: "INTERRUPTED",
+      failureCode: "CAPTURE_COMMAND_TIMEOUT",
+      commandVersion: 1,
+      acknowledgedCommandVersion: 0,
+      activeRecordingMs: 0,
+    };
+    api.getCurrentClinicalScribeCaptureDevice.mockResolvedValue({
+      ...device,
+      state: "BUSY",
+      bindingVersion: 1,
+      activeEncounterId: "encounter-1",
+      activePatientLabel: "张*",
+    });
+    api.getClinicalScribeSessionState.mockResolvedValue({
+      session: open,
+      capture: run,
+    });
+    api.getClinicalScribeCaptureRun.mockResolvedValue(run);
+    render(
+      <RemoteClinicalScribeCard
+        encounterId="encounter-1"
+        patientCheckLabel="张三"
+        onConfirmAdopt={vi.fn()}
+      />,
+    );
+    await screen.findByText(/手机未在 10/u);
+    api.getCurrentClinicalScribeCaptureDevice.mockResolvedValue({
+      ...device,
+      lastHeartbeatAt: new Date().toISOString(),
+      bindingVersion: 1,
+      activeEncounterId: "encounter-1",
+      activePatientLabel: "张*",
+    });
+    const failed = { ...run, state: "FAILED" };
+    api.getClinicalScribeSessionState.mockResolvedValue({
+      session,
+      capture: failed,
+    });
+    api.getClinicalScribeCaptureRun.mockResolvedValue(failed);
+    const button = await screen.findByRole(
+      "button",
+      { name: "开始问诊录音" },
+      { timeout: 2500 },
+    );
+    fireEvent.click(screen.getByLabelText("已核对当前患者（张三）"));
+    fireEvent.click(screen.getByLabelText("已完成告知并取得本次明确同意"));
+    expect(button).toBeEnabled();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(api.startClinicalScribeSession).not.toHaveBeenCalled();
+  });
+  it("clears only an old command timeout when fresh READY and closed session converge", async () => {
+    api.getCurrentClinicalScribeCaptureDevice.mockResolvedValue({
+      ...device,
+      bindingVersion: 1,
+      activeEncounterId: "encounter-1",
+      activePatientLabel: "张*",
+    });
+    api.startClinicalScribeSession.mockRejectedValueOnce(
+      Object.assign(new Error("手机确认超时"), {
+        code: "CAPTURE_COMMAND_TIMEOUT",
+      }),
+    );
+    render(
+      <RemoteClinicalScribeCard
+        encounterId="encounter-1"
+        patientCheckLabel="张三"
+        onConfirmAdopt={vi.fn()}
+      />,
+    );
+    await screen.findByRole("button", { name: "开始问诊录音" });
+    fireEvent.click(screen.getByLabelText("已核对当前患者（张三）"));
+    fireEvent.click(screen.getByLabelText("已完成告知并取得本次明确同意"));
+    fireEvent.click(screen.getByRole("button", { name: "开始问诊录音" }));
+    await screen.findByRole("alert");
+    await waitFor(
+      () => expect(screen.queryByRole("alert")).not.toBeInTheDocument(),
+      { timeout: 2500 },
+    );
+    expect(screen.getByRole("button", { name: "开始问诊录音" })).toBeEnabled();
+  });
+  it("keeps audit failures visible despite a healthy phone", async () => {
+    api.getCurrentClinicalScribeCaptureDevice.mockResolvedValue({
+      ...device,
+      bindingVersion: 1,
+      activeEncounterId: "encounter-1",
+      activePatientLabel: "张*",
+    });
+    api.startClinicalScribeSession.mockRejectedValueOnce(
+      new Error("CLINICAL_SCRIBE_AUDIT_UNAVAILABLE"),
+    );
+    render(
+      <RemoteClinicalScribeCard
+        encounterId="encounter-1"
+        patientCheckLabel="张三"
+        onConfirmAdopt={vi.fn()}
+      />,
+    );
+    await screen.findByRole("button", { name: "开始问诊录音" });
+    fireEvent.click(screen.getByLabelText("已核对当前患者（张三）"));
+    fireEvent.click(screen.getByLabelText("已完成告知并取得本次明确同意"));
+    fireEvent.click(screen.getByRole("button", { name: "开始问诊录音" }));
+    await screen.findByRole("alert");
+    await waitFor(
+      () =>
+        expect(
+          api.getCurrentClinicalScribeCaptureDevice.mock.calls.length,
+        ).toBeGreaterThan(2),
+      { timeout: 2500 },
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "CLINICAL_SCRIBE_AUDIT_UNAVAILABLE",
+    );
+  });
+  it("does not enable START for a persisted READY with heartbeat older than ten seconds", async () => {
+    api.getCurrentClinicalScribeCaptureDevice.mockResolvedValue({
+      ...device,
+      lastHeartbeatAt: new Date(Date.now() - 11000).toISOString(),
+    });
+    render(
+      <RemoteClinicalScribeCard
+        encounterId="encounter-1"
+        patientCheckLabel="张三"
+        onConfirmAdopt={vi.fn()}
+      />,
+    );
+    await screen.findByRole("button", { name: "开始问诊录音" });
+    fireEvent.click(screen.getByLabelText("已核对当前患者（张三）"));
+    fireEvent.click(screen.getByLabelText("已完成告知并取得本次明确同意"));
+    expect(screen.getByRole("button", { name: "开始问诊录音" })).toBeDisabled();
+  });
+});

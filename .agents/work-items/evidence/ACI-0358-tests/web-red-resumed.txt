@@ -1,0 +1,658 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0358-scribe-presence/Clinic Management System/apps/doctor-web
+
+------------------------------------------xxxx
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/ClinicalScribeCapturePage.test.tsx > ACI0358 page presence > heartbeats and docks on open without microphone permission or another scan
+AssertionError: expected "vi.fn()" to be called at least once
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <main
+        class="h5-scribe-page"
+      >
+        <header
+          class="h5-scribe-header"
+        >
+          <div
+            class="h5-header-brand"
+          >
+            <div
+              class="h5-brand-logo"
+            >
+              AI
+            </div>
+            <div
+              class="h5-brand-titles"
+            >
+              <h1
+                class="h5-brand-title"
+              >
+                手机采音端
+              </h1>
+              <span
+                class="h5-brand-sub"
+              >
+                Clinic OS · 无线高灵敏度医患对谈麦克风
+              </span>
+            </div>
+          </div>
+        </header>
+        <section
+          aria-label="当前对接患者信息"
+          class="h5-patient-card"
+        >
+          <div
+            class="h5-patient-avatar h5-patient-avatar--waiting"
+          >
+            👤
+          </div>
+          <div
+            class="h5-patient-info"
+          >
+            <div
+              class="h5-patient-name-row"
+            >
+              <span
+                class="h5-patient-name"
+              >
+                等待电脑工作台对接…
+              </span>
+            </div>
+            <div
+              class="h5-patient-meta"
+            >
+              请在医生电脑工作台打开任意患者即可自动对接
+            </div>
+          </div>
+        </section>
+        <section
+          class="h5-visualizer-card"
+        >
+          <div
+            class="h5-status-pill h5-status-pill--idle"
+          >
+            <span
+              class="h5-status-dot"
+            />
+            <span>
+              未启用
+            </span>
+          </div>
+          <div
+            aria-label="活动录音时长 00 分 00 秒"
+            class="h5-timer-display"
+          >
+            00
+            :
+            00
+          </div>
+          <div
+            aria-hidden="true"
+            class="h5-audio-visualizer"
+          >
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+          </div>
+          <div
+            class="h5-guidance-box"
+          >
+            <strong>
+              点击一次启用麦克风，之后由电脑端控制本次问诊。
+            </strong>
+            <span>
+              点击下方启用按钮授权麦克风即可待命。
+            </span>
+          </div>
+          <button
+            aria-label="启用麦克风并待命"
+            class="h5-btn-action h5-btn-action--primary"
+            type="button"
+          >
+            🎙️ 启用麦克风并待命
+          </button>
+        </section>
+        <footer
+          class="h5-info-footer"
+        >
+          <div
+            class="h5-pills-row"
+          >
+            <span
+              class="h5-pill-stat h5-pill-stat--green"
+            >
+              💡 
+              请保持屏幕常亮
+            </span>
+            <span
+              class="h5-pill-stat"
+            >
+              🔒 加密已上传: 
+              0
+               分片
+            </span>
+            <span
+              class="h5-pill-stat h5-pill-stat--green"
+            >
+              ⚡ 
+              设备连接未确认
+            </span>
+          </div>
+          <p
+            class="h5-safety-notice"
+          >
+            音频仅在工作层短期分片缓存 · 按批准的保留策略到期删除 · 绝不自动生成处方或正式医疗签署
+          </p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ waitFor.timeout src/ClinicalScribeCapturePage.test.tsx:984:72
+    982|     api.heartbeatClinicalScribeCaptureDevice.mockResolvedValue({device…
+    983|     render(<ClinicalScribeCapturePage />);
+    984|     await waitFor(()=>expect(api.heartbeatClinicalScribeCaptureDevice)…
+       |                                                                        ^
+    985|     expect(api.armClinicalScribeCaptureDevice).toHaveBeenCalledTimes(1…
+    986|     expect(FakeMediaRecorder.starts).toBe(0);
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/ClinicalScribeCapturePage.test.tsx > ACI0358 page presence > never acknowledges recording from presence alone without a microphone
+AssertionError: expected "vi.fn()" to be called at least once
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <main
+        class="h5-scribe-page"
+      >
+        <header
+          class="h5-scribe-header"
+        >
+          <div
+            class="h5-header-brand"
+          >
+            <div
+              class="h5-brand-logo"
+            >
+              AI
+            </div>
+            <div
+              class="h5-brand-titles"
+            >
+              <h1
+                class="h5-brand-title"
+              >
+                手机采音端
+              </h1>
+              <span
+                class="h5-brand-sub"
+              >
+                Clinic OS · 无线高灵敏度医患对谈麦克风
+              </span>
+            </div>
+          </div>
+        </header>
+        <section
+          aria-label="当前对接患者信息"
+          class="h5-patient-card"
+        >
+          <div
+            class="h5-patient-avatar h5-patient-avatar--waiting"
+          >
+            👤
+          </div>
+          <div
+            class="h5-patient-info"
+          >
+            <div
+              class="h5-patient-name-row"
+            >
+              <span
+                class="h5-patient-name"
+              >
+                等待电脑工作台对接…
+              </span>
+            </div>
+            <div
+              class="h5-patient-meta"
+            >
+              请在医生电脑工作台打开任意患者即可自动对接
+            </div>
+          </div>
+        </section>
+        <section
+          class="h5-visualizer-card"
+        >
+          <div
+            class="h5-status-pill h5-status-pill--idle"
+          >
+            <span
+              class="h5-status-dot"
+            />
+            <span>
+              未启用
+            </span>
+          </div>
+          <div
+            aria-label="活动录音时长 00 分 00 秒"
+            class="h5-timer-display"
+          >
+            00
+            :
+            00
+          </div>
+          <div
+            aria-hidden="true"
+            class="h5-audio-visualizer"
+          >
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+            <div
+              class="h5-wave-bar"
+              style="height: 6px;"
+            />
+          </div>
+          <div
+            class="h5-guidance-box"
+          >
+            <strong>
+              点击一次启用麦克风，之后由电脑端控制本次问诊。
+            </strong>
+            <span>
+              点击下方启用按钮授权麦克风即可待命。
+            </span>
+          </div>
+          <button
+            aria-label="启用麦克风并待命"
+            class="h5-btn-action h5-btn-action--primary"
+            type="button"
+          >
+            🎙️ 启用麦克风并待命
+          </button>
+        </section>
+        <footer
+          class="h5-info-footer"
+        >
+          <div
+            class="h5-pills-row"
+          >
+            <span
+              class="h5-pill-stat h5-pill-stat--green"
+            >
+              💡 
+              请保持屏幕常亮
+            </span>
+            <span
+              class="h5-pill-stat"
+            >
+              🔒 加密已上传: 
+              0
+               分片
+            </span>
+            <span
+              class="h5-pill-stat h5-pill-stat--green"
+            >
+              ⚡ 
+              设备连接未确认
+            </span>
+          </div>
+          <p
+            class="h5-safety-notice"
+          >
+            音频仅在工作层短期分片缓存 · 按批准的保留策略到期删除 · 绝不自动生成处方或正式医疗签署
+          </p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
+ ❯ waitFor.timeout src/ClinicalScribeCapturePage.test.tsx:993:72
+    991|     api.heartbeatClinicalScribeCaptureDevice.mockResolvedValue({device…
+    992|     render(<ClinicalScribeCapturePage />);
+    993|     await waitFor(()=>expect(api.heartbeatClinicalScribeCaptureDevice)…
+       |                                                                        ^
+    994|     await waitFor(()=>expect(api.heartbeatClinicalScribeCaptureDevice)…
+    995|     expect(FakeMediaRecorder.starts).toBe(0);
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > ACI0358 PC presence recovery > clears only an old command timeout when fresh READY and closed session converge
+Error: expect(element).not.toBeInTheDocument()
+
+expected document not to contain element, found <div
+  class="form-error"
+  role="alert"
+>
+  CAPTURE_COMMAND_TIMEOUT
+   手工病历仍可使用。
+</div> instead
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <div
+        class="v4-companion-card v4-companion-card--purple"
+      >
+        <div
+          class="v4-companion-card-header"
+        >
+          <div
+            class="v4-companion-header-left"
+          >
+            <span
+              aria-hidden="true"
+              class="v4-header-dot v4-header-dot--purple"
+            />
+            <h3
+              aria-label="AI 辅助病历"
+            >
+              AI 问诊录音
+            </h3>
+          </div>
+          <div
+            aria-live="polite"
+            class="v4-recording-indicator"
+          >
+            <span
+              aria-hidden="true"
+              class="v4-status-dot--green"
+            />
+            <span>
+              手机待命
+            </span>
+          </div>
+        </div>
+        <div
+          class="v4-companion-card-body"
+        >
+          <div
+            class="remote-scribe-consent"
+          >
+            <p
+              class="v4-consent-material-text"
+            >
+              已告知录音用途、暂停停止方式和拒绝不影响就诊。
+            </p>
+            <div
+              class="v4-consent-checks"
+            >
+              <label
+                class="v4-consent-checkbox-label"
+              >
+                <input
+                  type="checkbox"
+                />
+                <span>
+                  已核对当前患者（
+                  张三
+                  ）
+                </span>
+              </label>
+              <label
+                class="v4-consent-checkbox-label"
+              >
+                <input
+                  type="checkbox"
+                />
+                <span>
+                  已完成告知并取得本次明确同意
+                </span>
+              </label>
+            </div>
+            <div
+              class="remote-scribe-consent__choices"
+            >
+              <label>
+                同意人
+                <select>
+                  <option
+                    value="PATIENT"
+                  >
+                    患者本人
+                  </option>
+                  <option
+                    value="LEGAL_REPRESENTATIVE"
+                  >
+                    法定代理人
+                  </option>
+                </select>
+              </label>
+              <label>
+                方式
+                <select>
+                  <option
+                    value="VERBAL"
+                  >
+                    口头
+                  </option>
+                  <option
+                    value="WRITTEN"
+                  >
+                    书面
+                  </option>
+                </select>
+              </label>
+            </div>
+            <div
+              class="v4-scribe-action-cluster"
+            >
+              <button
+                class="v4-scribe-btn v4-scribe-btn--primary"
+                type="button"
+              >
+                开始问诊录音
+              </button>
+            </div>
+          </div>
+          <div
+            class="v4-scribe-preview-box"
+          >
+            <div
+              class="v4-scribe-preview-title"
+            >
+              【AI 结构化提炼提要】
+            </div>
+            <div
+              class="v4-scribe-preview-content"
+            >
+              <p>
+                完成录音和提炼后在此显示。不会生成诊断、处方或治疗方案。
+              </p>
+            </div>
+          </div>
+          <button
+            class="v4-btn-adopt-purple"
+            disabled=""
+            type="button"
+          >
+            ✓ 采纳至病历草稿
+          </button>
+          <div
+            class="form-error"
+            role="alert"
+          >
+            CAPTURE_COMMAND_TIMEOUT
+             手工病历仍可使用。
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ waitFor.timeout src/RemoteClinicalScribeCard.test.tsx:767:87
+    765|     fireEvent.click(screen.getByRole("button",{name:"开始问诊录音"}));
+    766|     await screen.findByRole("alert");
+    767|     await waitFor(()=>expect(screen.queryByText(/CAPTURE_COMMAND_TIMEO…
+       |                                                                                       ^
+    768|     expect(screen.getByRole("button",{name:"开始问诊录音"})).toBeEnabled();
+    769|   });
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > ACI0358 PC presence recovery > does not enable START for a persisted READY with heartbeat older than ten seconds
+Error: expect(element).toBeDisabled()
+
+Received element is not disabled:
+  <button
+  class="v4-scribe-btn v4-scribe-btn--primary"
+  type="button"
+/>
+ ❯ src/RemoteClinicalScribeCard.test.tsx:776:56
+    774|     fireEvent.click(screen.getByLabelText("已核对当前患者（张三）"));
+    775|     fireEvent.click(screen.getByLabelText("已完成告知并取得本次明确同意"));
+    776|     expect(screen.getByRole("button",{name:"开始问诊录音"})).toBeDisabled();
+       |                                                        ^
+    777|   });
+    778| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 42 skipped (46)
+   Start at  20:27:02
+   Duration  7.26s (transform 300ms, setup 1.11s, import 461ms, tests 6.80s, environment 4.40s)
+
+undefined
+C:\Users\陈雨\.codex\worktrees\aci0358-scribe-presence\Clinic Management System\apps\doctor-web:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/ClinicalScribeCapturePage.test.tsx src/RemoteClinicalScribeCard.test.tsx -t ACI0358 "--maxWorkers=2" "--reporter=dot"

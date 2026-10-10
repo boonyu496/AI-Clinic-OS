@@ -12,6 +12,7 @@ import {
   validateCaptureChunk,
   validateCaptureProgress,
   isSafeCapturePatientLabel,
+  canRetireUnconfirmedCaptureStart,
   type CaptureCommandAction,
   type CaptureDeviceState,
   type CaptureDeviceView,
@@ -124,6 +125,8 @@ function toRun(row: RunRow): CaptureRunView {
   };
   if (
     row.command_action &&
+    row.failure_code !== "CAPTURE_COMMAND_TIMEOUT" &&
+    !["FAILED", "CONSENT_WITHDRAWN", "DRAFT_READY"].includes(row.state) &&
     row.command_version > row.acknowledged_command_version
   ) {
     run.command = {
@@ -624,13 +627,17 @@ export class PostgresClinicalScribeCaptureRepository implements ClinicalScribeCa
           false,
         );
       if (
-        row.failure_code === "CAPTURE_ENCOUNTER_CHANGED" &&
+        (row.failure_code === "CAPTURE_ENCOUNTER_CHANGED" ||
+          (row.state === "FAILED" &&
+            row.failure_code === "CAPTURE_COMMAND_TIMEOUT")) &&
         input.action !== "WITHDRAW_CONSENT"
       )
         throw new AppError(
           409,
-          "CAPTURE_ENCOUNTER_CHANGED",
-          "旧采音会话已中断。",
+          row.failure_code === "CAPTURE_COMMAND_TIMEOUT"
+            ? "CAPTURE_COMMAND_TIMEOUT"
+            : "CAPTURE_ENCOUNTER_CHANGED",
+          "旧采音会话已中断，不能恢复已关闭的录音。",
           false,
         );
       if (receipt.rows[0]) {
@@ -646,7 +653,11 @@ export class PostgresClinicalScribeCaptureRepository implements ClinicalScribeCa
         }
         return { run: toRun(row), replayed: true };
       }
-      if (row.failure_code === "CAPTURE_ENCOUNTER_CHANGED") {
+      if (
+        row.failure_code === "CAPTURE_ENCOUNTER_CHANGED" ||
+        (row.state === "FAILED" &&
+          row.failure_code === "CAPTURE_COMMAND_TIMEOUT")
+      ) {
         await appendAudit(transaction, {
           tenantId: input.context.tenantId,
           clinicId: input.context.clinicId,
@@ -733,6 +744,119 @@ export class PostgresClinicalScribeCaptureRepository implements ClinicalScribeCa
       let run = runResult.rows[0];
       if (
         run &&
+        run.command_action === "START" &&
+        canRetireUnconfirmedCaptureStart(toRun(run), new Date(input.occurredAt))
+      ) {
+        const chunks = await transaction.query<{ present: boolean }>(
+          `SELECT EXISTS(SELECT 1 FROM clinical_scribe_audio_chunk
+             WHERE tenant_id=$1 AND clinic_id=$2 AND doctor_id=$3 AND session_id=$4) AS present`,
+          [
+            input.context.tenantId,
+            input.context.clinicId,
+            input.actor.id,
+            run.session_id,
+          ],
+        );
+        // A late physical RECORDING acknowledgement can carry audio still in
+        // flight. Fence the command, but leave that run for explicit recovery.
+        const activeAck =
+          input.acknowledgement &&
+          input.acknowledgement.sessionId === run.session_id &&
+          input.acknowledgement.encounterId === run.encounter_id &&
+          ["RECORDING", "PAUSED", "UPLOADING"].includes(
+            input.acknowledgement.state,
+          );
+        if (!chunks.rows[0]?.present && !activeAck) {
+          await transaction.query(
+            `UPDATE clinical_scribe_session SET status='STOPPED', version=version+1,
+               stopped_at=$5::timestamptz, updated_at=$5::timestamptz
+             WHERE tenant_id=$1 AND clinic_id=$2 AND actor_id=$3 AND id=$4
+               AND status IN ('RECORDING','PAUSED')`,
+            [
+              input.context.tenantId,
+              input.context.clinicId,
+              input.actor.id,
+              run.session_id,
+              input.occurredAt,
+            ],
+          );
+          await transaction.query(
+            `UPDATE clinical_scribe_capture_run SET state='FAILED',
+               failure_code='CAPTURE_COMMAND_TIMEOUT', command_action=NULL,
+               updated_at=$2::timestamptz WHERE session_id=$1`,
+            [run.session_id, input.occurredAt],
+          );
+          await appendAudit(transaction, {
+            tenantId: input.context.tenantId,
+            clinicId: input.context.clinicId,
+            encounterId: run.encounter_id,
+            sessionId: run.session_id,
+            eventType: "CAPTURE_START_ABANDONED",
+            actorId: input.actor.id,
+            actorRole: input.actor.role,
+            correlationId: input.correlationId,
+            failureCode: "CAPTURE_COMMAND_TIMEOUT",
+          });
+          run = undefined;
+        }
+      }
+      if (!run && device.state === "BUSY") {
+        await transaction.query(
+          `UPDATE clinical_scribe_capture_device SET state='READY', updated_at=$2::timestamptz WHERE id=$1`,
+          [input.deviceId, input.occurredAt],
+        );
+        await appendAudit(transaction, {
+          tenantId: input.context.tenantId,
+          clinicId: input.context.clinicId,
+          encounterId: `capture-device:${input.deviceId}`,
+          eventType: "CAPTURE_DEVICE_RECOVERED",
+          actorId: input.actor.id,
+          actorRole: input.actor.role,
+          correlationId: input.correlationId,
+        });
+        device.state = "READY";
+      }
+      if (
+        run &&
+        ["STARTING", "RECORDING", "PAUSED", "INTERRUPTED"].includes(
+          run.state,
+        ) &&
+        run.command_action &&
+        run.command_version > run.acknowledged_command_version &&
+        Date.parse(input.occurredAt) - run.command_issued_at.getTime() >= 10_000
+      ) {
+        const ack = input.acknowledgement;
+        const progress =
+          ack?.sessionId === run.session_id &&
+          ack.encounterId === run.encounter_id &&
+          ack.commandVersion === run.command_version
+            ? ack.activeRecordingMs
+            : run.active_recording_ms;
+        validateCaptureProgress({
+          previousActiveMs: run.active_recording_ms,
+          nextActiveMs: progress,
+        });
+        const interrupted = await transaction.query<RunRow>(
+          `UPDATE clinical_scribe_capture_run SET state='INTERRUPTED', failure_code='CAPTURE_COMMAND_TIMEOUT',
+             command_action=NULL, active_recording_ms=$3, updated_at=$2::timestamptz
+           WHERE session_id=$1 RETURNING ${RUN_COLUMNS}`,
+          [run.session_id, input.occurredAt, progress],
+        );
+        run = interrupted.rows[0]!;
+        await appendAudit(transaction, {
+          tenantId: input.context.tenantId,
+          clinicId: input.context.clinicId,
+          encounterId: run.encounter_id,
+          sessionId: run.session_id,
+          eventType: "CAPTURE_INTERRUPTED",
+          actorId: input.actor.id,
+          actorRole: input.actor.role,
+          correlationId: input.correlationId,
+          failureCode: "CAPTURE_COMMAND_TIMEOUT",
+        });
+      }
+      if (
+        run &&
         input.acknowledgement &&
         (device.binding_version ?? 0) > 0 &&
         (!input.acknowledgement.sessionId || !input.acknowledgement.encounterId)
@@ -744,6 +868,7 @@ export class PostgresClinicalScribeCaptureRepository implements ClinicalScribeCa
           false,
         );
       const matchingAck =
+        run?.failure_code !== "CAPTURE_COMMAND_TIMEOUT" &&
         input.acknowledgement &&
         (!input.acknowledgement.sessionId ||
           input.acknowledgement.sessionId === run?.session_id) &&
@@ -1004,12 +1129,28 @@ export class PostgresClinicalScribeCaptureRepository implements ClinicalScribeCa
     input: UpdateCaptureRunStateInput,
   ): Promise<CaptureRunView> {
     return this.database.transaction(async (transaction) => {
+      // Heartbeat and binding acquire the device before its run. Keep that
+      // order so a concurrent timeout observer cannot deadlock recovery.
+      await transaction.query(
+        `SELECT device.id FROM clinical_scribe_capture_device AS device
+           JOIN clinical_scribe_capture_run AS run ON run.device_id=device.id
+         WHERE run.tenant_id=$1 AND run.clinic_id=$2 AND run.doctor_id=$3
+           AND run.encounter_id=$4 AND run.session_id=$5 FOR UPDATE OF device`,
+        [
+          input.context.tenantId,
+          input.context.clinicId,
+          input.actor.id,
+          input.encounterId,
+          input.sessionId,
+        ],
+      );
       const updated = await transaction.query<RunRow>(
         `UPDATE clinical_scribe_capture_run SET state = $6, failure_code = $7,
            updated_at = $8::timestamptz
          WHERE tenant_id = $1 AND clinic_id = $2 AND doctor_id = $3
            AND encounter_id = $4 AND session_id = $5
-           AND failure_code IS DISTINCT FROM 'CAPTURE_ENCOUNTER_CHANGED' RETURNING ${RUN_COLUMNS}`,
+           AND failure_code IS DISTINCT FROM 'CAPTURE_ENCOUNTER_CHANGED'
+           AND NOT (state='FAILED' AND failure_code='CAPTURE_COMMAND_TIMEOUT') RETURNING ${RUN_COLUMNS}`,
         [
           input.context.tenantId,
           input.context.clinicId,
@@ -1021,13 +1162,20 @@ export class PostgresClinicalScribeCaptureRepository implements ClinicalScribeCa
           input.occurredAt,
         ],
       );
-      if (!updated.rows[0])
+      if (!updated.rows[0]) {
+        const existing = await this.readRun(input);
+        if (
+          existing?.state === "FAILED" &&
+          existing.failureCode === "CAPTURE_COMMAND_TIMEOUT"
+        )
+          return existing;
         throw new AppError(
           404,
           "CAPTURE_RUN_NOT_FOUND",
           "未找到采音会话。",
           false,
         );
+      }
       if (
         ["DRAFT_READY", "FAILED", "CONSENT_WITHDRAWN"].includes(input.state)
       ) {

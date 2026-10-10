@@ -1,0 +1,106 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0358-scribe-presence/Clinic Management System/services/integration
+
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts (19 tests | 3 failed | 10 skipped) 2047ms
+     × ACI0358 heals orphan BUSY on phone heartbeat while keeping binding 220ms
+     × ACI0358 fences an expired unacknowledged empty START and closes its session 207ms
+     × ACI0358 recovery audit failure rolls back device, run and session 260ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 heals orphan BUSY on phone heartbeat while keeping binding
+AssertionError: expected { …(7) } to match object { state: 'READY', …(2) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "activeEncounterId": "encounter-old",
+    "bindingVersion": 1,
+-   "state": "READY",
++   "state": "BUSY",
+  }
+
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts:561:27
+    559|       await db.query("UPDATE clinical_scribe_capture_device SET state=…
+    560|       const view = await repository.heartbeat({...identity, deviceId});
+    561|       expect(view.device).toMatchObject({state:"READY",bindingVersion:…
+       |                           ^
+    562|       expect(view.run).toBeUndefined();
+    563|       expect(await device()).toEqual(view.device);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 fences an expired unacknowledged empty START and closes its session
+AssertionError: expected 'BUSY' to be 'READY' // Object.is equality
+
+Expected: "READY"
+Received: "BUSY"
+
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts:573:33
+    571|       const later={...identity,occurredAt:"2026-10-08T06:00:11.000Z",d…
+    572|       const view=await repository.heartbeat(later);
+    573|       expect(view.device.state).toBe("READY"); expect(view.run).toBeUn…
+       |                                 ^
+    574|       expect(await readRun()).toMatchObject({state:"FAILED",failureCod…
+    575|       expect(await readRun()).not.toHaveProperty("command");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 recovery audit failure rolls back device, run and session
+AssertionError: promise resolved "{ device: { …(7) }, run: { …(10) } }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "device": {
++     "activeEncounterId": "encounter-old",
++     "activePatientLabel": "测* · 门诊",
++     "bindingVersion": 1,
++     "id": "00000000-0000-4000-8000-000000000032",
++     "lastHeartbeatAt": "2026-10-08T06:00:11.000Z",
++     "observedAt": "2026-10-08T06:00:11.000Z",
++     "state": "BUSY",
++   },
++   "run": {
++     "acknowledgedCommandVersion": 0,
++     "activeRecordingMs": 0,
++     "command": {
++       "action": "START",
++       "encounterId": "encounter-old",
++       "sessionId": "00000000-0000-4000-8000-000000000033",
++       "version": 1,
++     },
++     "commandIssuedAt": "2026-10-08T06:00:00.000Z",
++     "commandVersion": 1,
++     "deviceId": "00000000-0000-4000-8000-000000000032",
++     "encounterId": "encounter-old",
++     "lastHeartbeatAt": "2026-10-08T06:00:11.000Z",
++     "sessionId": "00000000-0000-4000-8000-000000000033",
++     "state": "STARTING",
++   },
+  }
+
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts:599:103
+    597|       await db.query(`CREATE FUNCTION reject_recovery() RETURNS trigge…
+    598|       CREATE TRIGGER reject_recovery BEFORE INSERT ON clinical_scribe_…
+    599|       await expect(repository.heartbeat({...identity,deviceId,occurred…
+       |                                                                                                       ^
+    600|       expect(await device()).toMatchObject({state:"BUSY"}); expect(awa…
+    601|       expect((await db.query("SELECT status,version FROM clinical_scri…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 6 passed | 10 skipped (19)
+   Start at  20:28:19
+   Duration  2.44s (transform 79ms, setup 0ms, import 182ms, tests 2.05s, environment 0ms)
+
+undefined
+C:\Users\陈雨\.codex\worktrees\aci0358-scribe-presence\Clinic Management System\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/database/clinical-scribe-capture-binding.postgres.test.ts -t ACI0358 "--maxWorkers=2"

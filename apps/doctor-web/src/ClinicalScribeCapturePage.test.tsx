@@ -976,3 +976,52 @@ it(
     expect(api.finalizeClinicalScribeCapture).not.toHaveBeenCalled();
   },
 );
+
+describe("ACI0358 page presence", () => {
+  it("heartbeats and docks on open without microphone permission or another scan", async () => {
+    api.heartbeatClinicalScribeCaptureDevice.mockResolvedValue({
+      device: {
+        ...readyDevice(),
+        bindingVersion: 1,
+        activeEncounterId: "encounter-current",
+        activePatientLabel: "测* · 门诊",
+      },
+    });
+    render(<ClinicalScribeCapturePage />);
+    await waitFor(
+      () => expect(api.heartbeatClinicalScribeCaptureDevice).toHaveBeenCalled(),
+      { timeout: 2000 },
+    );
+    expect(api.armClinicalScribeCaptureDevice).toHaveBeenCalledTimes(1);
+    expect(FakeMediaRecorder.starts).toBe(0);
+    expect(screen.getByText("测* · 门诊")).toBeInTheDocument();
+    await waitFor(
+      () =>
+        expect(
+          api.heartbeatClinicalScribeCaptureDevice.mock.calls.length,
+        ).toBeGreaterThan(1),
+      { timeout: 2500 },
+    );
+  });
+  it("never acknowledges recording from presence alone without a microphone", async () => {
+    api.heartbeatClinicalScribeCaptureDevice.mockResolvedValue({
+      device: readyDevice(),
+      run: captureRun(START_CMD),
+    });
+    render(<ClinicalScribeCapturePage />);
+    await waitFor(
+      () => expect(api.heartbeatClinicalScribeCaptureDevice).toHaveBeenCalled(),
+      { timeout: 2000 },
+    );
+    await waitFor(
+      () =>
+        expect(api.heartbeatClinicalScribeCaptureDevice).toHaveBeenCalledWith(
+          expect.objectContaining({
+            acknowledgement: expect.objectContaining({ state: "INTERRUPTED" }),
+          }),
+        ),
+      { timeout: 2500 },
+    );
+    expect(FakeMediaRecorder.starts).toBe(0);
+  });
+});

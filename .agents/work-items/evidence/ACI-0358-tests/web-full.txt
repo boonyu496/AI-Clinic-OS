@@ -1,0 +1,10 @@
+$ vitest run "--maxWorkers=2"
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0358-scribe-presence/Clinic Management System/apps/doctor-web
+
+
+ Test Files  63 passed (63)
+      Tests  406 passed (406)
+   Start at  20:34:33
+   Duration  106.79s (transform 4.48s, setup 22.40s, import 8.46s, tests 67.41s, environment 99.57s)
+

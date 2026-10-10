@@ -1,0 +1,9 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "format:check"
+  ],
+  "exit_code": 1,
+  "log": "repo://.agents/work-items/evidence/ACI-0358-tests/format.txt"
+}

@@ -1,0 +1,15 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--filter",
+    "@ai-clinic/integration",
+    "exec",
+    "vitest",
+    "run",
+    "src/database/clinical-scribe-capture-binding.postgres.test.ts",
+    "--maxWorkers=2"
+  ],
+  "exit_code": 0,
+  "log": "repo://.agents/work-items/evidence/ACI-0358-tests/pg-green3.txt"
+}

@@ -1,0 +1,9 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "validate:work-items"
+  ],
+  "exit_code": 0,
+  "log": "repo://.agents/work-items/evidence/ACI-0358-tests/work-items.txt"
+}

@@ -1,0 +1,134 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0358",
+  "correlation_id": "0358a001-2026-4316-a316-000000000002",
+  "causation_id": "0358a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0358-owner-request.md",
+        "integrity_sha256": "308b34a346d869c505c0b1f8efbb1dedb59dbd0d7cec4232649457c4735691fe",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Direct owner authorizes W11 presence recovery successor and candidate for antigravity review."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-17T16:00:00Z",
+      "scope_hash": "ca699d042aedb37de050fefbcdcbe55cb71a7b494ba05a2ae1286c6d8ba78f81"
+    }
+  },
+  "message_id": "0358a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "ai-copilot",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0358-implementation-tests.json",
+      "integrity_sha256": "9b893c0b7b35f03d2dfe98f8223db7d5037cba53c84a4d840de11f99291736be",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer regressions and real isolated PostgreSQL only; independent and physical device gates pending."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0358-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0358-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "ACI0358已完成手机开页presence、审计事务BUSY/空START恢复和PC当前就诊闭环；独立复核与实机未执行。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0358-implementation-tests.json",
+      "integrity_sha256": "9b893c0b7b35f03d2dfe98f8223db7d5037cba53c84a4d840de11f99291736be",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer regressions and real isolated PostgreSQL only; independent and physical device gates pending."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0358-SCRIBE-PRESENCE-RECOVERY.md",
+      "integrity_sha256": "8ca66681ff9dd4bcfa942143b06d8a47790171e4d4456091321b50190e287fe4",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Recovery conditions, ownership, rollback and independent review matrix."
+    }
+  ],
+  "contracts_produced": [
+    "ScribeCapturePresenceRecovery@ACI-0358"
+  ],
+  "risk_and_fallback": "有效录音/暂停/音频/处理保留；旧START不可重放，核患者/同意/麦克风与显式录音保持，错误只按已恢复连接码清除。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "手机进入采音页无需再次扫码/启用即可持续presence心跳，10秒内PC待命；启动前仍需麦克风授权、核患者和版本化同意",
+      "真实PostgreSQL持久BUSY无活跃run可自愈，超时旧指令不可重放；有效录音/暂停/上传/提炼不得误释放，撤回/绑定fence/审计保持",
+      "PC当前Encounter安全CAS自动对接，心跳恢复清除旧连接/超时UI错误，开始按钮在既有安全条件满足后可点",
+      "QR/转写/提炼/采纳回填及旧接受证据保持；相称组件/真实PG/并发/授权回归与typecheck/build/lint/治理通过，新exact候选由反重力独立复核"
+    ],
+    "blocked_by": [
+      "Independent antigravity exact-SHA review and owner acceptance",
+      "Authorized runtime alignment and physical PC/phone/ASR matrix; not whole W11/V1"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0358-implementation-tests.json",
+      "integrity_sha256": "9b893c0b7b35f03d2dfe98f8223db7d5037cba53c84a4d840de11f99291736be",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer regressions and real isolated PostgreSQL only; independent and physical device gates pending."
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0358-SCRIBE-PRESENCE-RECOVERY.md",
+      "integrity_sha256": "8ca66681ff9dd4bcfa942143b06d8a47790171e4d4456091321b50190e287fe4",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Recovery conditions, ownership, rollback and independent review matrix."
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0358-owner-request.md",
+      "integrity_sha256": "308b34a346d869c505c0b1f8efbb1dedb59dbd0d7cec4232649457c4735691fe",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Direct owner requests completion of presence recovery successor; candidate only."
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "1f402846d96ca0dfb66a3da51f60bff6b5a8505e905915e5472210686773330c"
+}

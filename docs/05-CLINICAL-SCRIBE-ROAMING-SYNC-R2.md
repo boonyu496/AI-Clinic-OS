@@ -35,3 +35,7 @@ Medplum 是 Encounter/Patient 的事实源。Integration 保存医生/租户/诊
 ## ACI-0321 W11 手机停止时序软件后继（候选）
 
 STOP 等实际录音停止事件后独立确认 UPLOADING，再等待本次及前序全部转换/上传；旧 PAUSE 不能覆盖 STOP，也不能提前丢失其尾片等待。空输出/失败片段/确认失败禁止 finalize；旧 Encounter/session/epoch 隔离保持。无服务端 API、迁移或策略变更，完整实体/ASR/runtime 验证仍待执行。详见[停止与上传返修](./governance/ACI-0321-SCRIBE-STOP-UPLOAD-REPAIR.md)。
+
+## ACI-0358 手机presence与BUSY恢复后继（候选）
+
+手机登录开页即注册并每秒心跳，麦克风仍须显式允许；PC现有CAS对接当前Encounter并轮询关闭会话。真实PG只在没有活动run或十秒过期的首次未确认、无进度/无分片START时恢复READY；后者原会话STOPPED、run FAILED与审计原子提交。有效录音/暂停/分片/处理保持占用，晚ack/旧timeout observer/旧恢复指令不得复活退休run。新鲜心跳与当前绑定/关闭状态收敛才清旧连接超时错误，审计/授权/绑定错误保持。原核患者/同意/音频完整/隐私规则不变，无API或迁移，实体runtime/E2E未验证。详见[恢复条件与复验矩阵](./governance/ACI-0358-SCRIBE-PRESENCE-RECOVERY.md)。

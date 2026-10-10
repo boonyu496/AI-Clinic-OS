@@ -553,5 +553,300 @@ withPostgres(
       });
       expect(view.device).toEqual(await device());
     });
+
+    it("ACI0358 heals orphan BUSY on phone heartbeat while keeping binding", async () => {
+      await upgrade();
+      await arm();
+      await bind();
+      await db.query(
+        "UPDATE clinical_scribe_capture_device SET state='BUSY' WHERE id=$1",
+        [deviceId],
+      );
+      const view = await repository.heartbeat({ ...identity, deviceId });
+      expect(view.device).toMatchObject({
+        state: "READY",
+        bindingVersion: 1,
+        activeEncounterId: "encounter-old",
+      });
+      expect(view.run).toBeUndefined();
+      expect(await device()).toEqual(view.device);
+      const audits = await db.query(
+        "SELECT event_type FROM clinical_scribe_audit_event WHERE event_type='CAPTURE_DEVICE_RECOVERED'",
+        [],
+      );
+      expect(audits.rows).toHaveLength(1);
+      await repository.heartbeat({ ...identity, deviceId });
+      expect(
+        (
+          await db.query(
+            "SELECT event_type FROM clinical_scribe_audit_event WHERE event_type='CAPTURE_DEVICE_RECOVERED'",
+            [],
+          )
+        ).rows,
+      ).toHaveLength(1);
+    });
+    it("ACI0358 fences an expired unacknowledged empty START and closes its session", async () => {
+      await upgrade();
+      await arm();
+      await bind();
+      await seedRun();
+      const later = {
+        ...identity,
+        occurredAt: "2026-10-08T06:00:11.000Z",
+        deviceId,
+      };
+      const view = await repository.heartbeat(later);
+      expect(view.device.state).toBe("READY");
+      expect(view.run).toBeUndefined();
+      expect(await readRun()).toMatchObject({
+        state: "FAILED",
+        failureCode: "CAPTURE_COMMAND_TIMEOUT",
+      });
+      expect(await readRun()).not.toHaveProperty("command");
+      expect(
+        (
+          await db.query(
+            "SELECT status,version FROM clinical_scribe_session WHERE id=$1",
+            [oldSessionId],
+          )
+        ).rows,
+      ).toEqual([{ status: "STOPPED", version: 2 }]);
+      await repository.heartbeat({
+        ...later,
+        acknowledgement: {
+          sessionId: oldSessionId,
+          encounterId: "encounter-old",
+          commandVersion: 1,
+          state: "RECORDING",
+          activeRecordingMs: 0,
+        },
+      });
+      expect(await readRun()).toMatchObject({ state: "FAILED" });
+      // The actual active unique constraint is released without deleting history.
+      await seedRun(newSessionId);
+      expect(await readRun(newSessionId)).toMatchObject({ state: "STARTING" });
+    });
+    it.each(["RECORDING", "PAUSED", "UPLOADING", "TRANSCRIBING", "DRAFTING"])(
+      "ACI0358 preserves occupied %s",
+      async (state) => {
+        await upgrade();
+        await arm();
+        await bind();
+        await seedRun(oldSessionId, "encounter-old", state);
+        await db.query(
+          "UPDATE clinical_scribe_capture_run SET acknowledged_command_version=1 WHERE session_id=$1",
+          [oldSessionId],
+        );
+        const view = await repository.heartbeat({
+          ...identity,
+          deviceId,
+          occurredAt: "2026-10-08T06:00:11.000Z",
+        });
+        expect(view.device.state).toBe("BUSY");
+        expect(view.run?.state).toBe(state);
+      },
+    );
+    it("ACI0358 does not abandon interrupted audio or replay its timed out START", async () => {
+      await upgrade();
+      await arm();
+      await bind();
+      await seedRun(
+        oldSessionId,
+        "encounter-old",
+        "INTERRUPTED",
+        "CAPTURE_COMMAND_TIMEOUT",
+      );
+      await db.query(
+        "UPDATE clinical_scribe_capture_run SET active_recording_ms=500,acknowledged_command_version=1 WHERE session_id=$1",
+        [oldSessionId],
+      );
+      const view = await repository.heartbeat({
+        ...identity,
+        deviceId,
+        occurredAt: "2026-10-08T06:00:11.000Z",
+      });
+      expect(view.device.state).toBe("BUSY");
+      expect(view.run?.state).toBe("INTERRUPTED");
+      expect(view.run).not.toHaveProperty("command");
+    });
+    it("ACI0358 recovery audit failure rolls back device, run and session", async () => {
+      await upgrade();
+      await arm();
+      await bind();
+      await seedRun();
+      await db.query(
+        `CREATE FUNCTION reject_recovery() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'controlled audit failure'; END $$;
+      CREATE TRIGGER reject_recovery BEFORE INSERT ON clinical_scribe_audit_event FOR EACH ROW EXECUTE FUNCTION reject_recovery()`,
+        [],
+      );
+      await expect(
+        repository.heartbeat({
+          ...identity,
+          deviceId,
+          occurredAt: "2026-10-08T06:00:11.000Z",
+        }),
+      ).rejects.toThrow("controlled audit failure");
+      expect(await device()).toMatchObject({ state: "BUSY" });
+      expect(await readRun()).toMatchObject({ state: "STARTING" });
+      expect(
+        (
+          await db.query(
+            "SELECT status,version FROM clinical_scribe_session WHERE id=$1",
+            [oldSessionId],
+          )
+        ).rows,
+      ).toEqual([{ status: "RECORDING", version: 1 }]);
+    });
+    it("ACI0358 retains encrypted chunks and fences expired commands", async () => {
+      await upgrade();
+      await arm();
+      await bind();
+      await seedRun(oldSessionId, "encounter-old", "RECORDING");
+      const bytes = new Uint8Array([1, 2, 3]);
+      const chunk = {
+        ...identity,
+        deviceId,
+        sessionId: oldSessionId,
+        encounterId: "encounter-old",
+        bytes,
+        manifest: {
+          sequence: 0,
+          durationMs: 100,
+          byteLength: 3,
+          contentSha256: createHash("sha256").update(bytes).digest("hex"),
+        },
+      };
+      await repository.writeChunk(chunk);
+      await db.query(
+        "UPDATE clinical_scribe_capture_run SET state='STARTING' WHERE session_id=$1",
+        [oldSessionId],
+      );
+      const view = await repository.heartbeat({
+        ...identity,
+        deviceId,
+        occurredAt: "2026-10-08T06:00:11.000Z",
+      });
+      expect(view.device.state).toBe("BUSY");
+      expect(view.run).toMatchObject({
+        state: "INTERRUPTED",
+        failureCode: "CAPTURE_COMMAND_TIMEOUT",
+      });
+      expect(view.run).not.toHaveProperty("command");
+      expect((await repository.readChunks(chunk))[0]?.bytes).toEqual(bytes);
+      expect(
+        (
+          await db.query(
+            "SELECT status FROM clinical_scribe_session WHERE id=$1",
+            [oldSessionId],
+          )
+        ).rows,
+      ).toEqual([{ status: "RECORDING" }]);
+    });
+    it("ACI0358 late physical recording acknowledgement retains progress without restarting", async () => {
+      await upgrade();
+      await arm();
+      await bind();
+      await seedRun();
+      const view = await repository.heartbeat({
+        ...identity,
+        deviceId,
+        occurredAt: "2026-10-08T06:00:11.000Z",
+        acknowledgement: {
+          sessionId: oldSessionId,
+          encounterId: "encounter-old",
+          commandVersion: 1,
+          state: "RECORDING",
+          activeRecordingMs: 500,
+        },
+      });
+      expect(view.device.state).toBe("BUSY");
+      expect(view.run).toMatchObject({
+        state: "INTERRUPTED",
+        activeRecordingMs: 500,
+        failureCode: "CAPTURE_COMMAND_TIMEOUT",
+      });
+      expect(view.run).not.toHaveProperty("command");
+    });
+    it("ACI0358 rejects cross-scope recovery", async () => {
+      await upgrade();
+      await arm();
+      await bind();
+      await seedRun();
+      for (const foreign of [
+        { context: { ...identity.context, tenantId: "foreign" } },
+        { context: { ...identity.context, clinicId: "foreign" } },
+        { actor: { ...identity.actor, id: "foreign" } },
+      ]) {
+        await expect(
+          repository.heartbeat({
+            ...identity,
+            ...foreign,
+            deviceId,
+            occurredAt: "2026-10-08T06:00:11.000Z",
+          }),
+        ).rejects.toMatchObject({ code: "CAPTURE_DEVICE_REVOKED" });
+      }
+      expect(await device()).toMatchObject({ state: "BUSY" });
+      expect(await readRun()).toMatchObject({ state: "STARTING" });
+    });
+    it("ACI0358 serializes repeated recovery and stale timeout observers without resurrection", async () => {
+      await upgrade();
+      await arm();
+      await bind();
+      await seedRun();
+      const later = { ...identity, occurredAt: "2026-10-08T06:00:11.000Z" };
+      await Promise.all([
+        repository.heartbeat({ ...later, deviceId }),
+        repository.heartbeat({ ...later, deviceId }),
+        repository.updateRunState({
+          ...later,
+          encounterId: "encounter-old",
+          sessionId: oldSessionId,
+          state: "INTERRUPTED",
+          failureCode: "CAPTURE_COMMAND_TIMEOUT",
+          auditEvent: "CAPTURE_INTERRUPTED",
+        }),
+      ]);
+      expect(await device()).toMatchObject({ state: "READY" });
+      expect(await readRun()).toMatchObject({
+        state: "FAILED",
+        failureCode: "CAPTURE_COMMAND_TIMEOUT",
+      });
+      expect(
+        (
+          await db.query(
+            "SELECT event_type FROM clinical_scribe_audit_event WHERE event_type='CAPTURE_DEVICE_RECOVERED'",
+            [],
+          )
+        ).rows,
+      ).toHaveLength(1);
+      expect(
+        (
+          await db.query(
+            "SELECT status,version FROM clinical_scribe_session WHERE id=$1",
+            [oldSessionId],
+          )
+        ).rows,
+      ).toEqual([{ status: "STOPPED", version: 2 }]);
+      await expect(
+        repository.queueCommand({
+          ...later,
+          sessionId: oldSessionId,
+          encounterId: "encounter-old",
+          action: "RESUME",
+          idempotencyKey: "old-resume",
+        }),
+      ).rejects.toMatchObject({ code: "CAPTURE_COMMAND_TIMEOUT" });
+      await seedRun(newSessionId);
+      await repository.queueCommand({
+        ...later,
+        sessionId: oldSessionId,
+        encounterId: "encounter-old",
+        action: "WITHDRAW_CONSENT",
+        idempotencyKey: "old-withdraw",
+      });
+      expect(await device()).toMatchObject({ state: "BUSY" });
+      expect(await readRun(newSessionId)).toMatchObject({ state: "STARTING" });
+    });
   },
 );

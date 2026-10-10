@@ -1,5 +1,9 @@
 # AI Clinic OS Next Task Roadmap
 
+## 当前下一项（ACI-0358，2026-10-10）
+
+[W11手机presence与BUSY恢复](ACI-0358-SCRIBE-PRESENCE-RECOVERY.md)已完成本地实施与真实隔离PG回归；反重力按exact SHA/Parent独立复核，具体获准对齐前后端后用户配合手机实跑，最后所有者签收。旧QR/采纳/转写/接受原件和全V1门禁保持，GO_LIVE_WITHHELD。
+
 ## 当前下一项（ACI-0357，2026-10-10）
 
 [VR035601三项受控后继](ACI-0357-SCRIBE-QR-STATE-TIMEOUT-REPAIR.md)：标准QR/采纳状态/超时重试，待exact新候选独立复核与获准运行对齐后手机实测。旧候选/阻断和全V1依赖保留，GO_LIVE_WITHHELD。

@@ -72,6 +72,23 @@ export interface CaptureAudioChunkManifest {
   contentSha256: string;
 }
 
+// Recovery is limited to the first START which the phone never confirmed.
+// A paused/recorded/processing run remains occupied, even after its lease expires.
+export function canRetireUnconfirmedCaptureStart(
+  run: CaptureRunView,
+  now: Date,
+): boolean {
+  return (
+    ["STARTING", "INTERRUPTED"].includes(run.state) &&
+    run.commandVersion === 1 &&
+    run.acknowledgedCommandVersion === 0 &&
+    run.activeRecordingMs === 0 &&
+    run.failureCode !== "CAPTURE_ENCOUNTER_CHANGED" &&
+    now.getTime() - Date.parse(run.commandIssuedAt) >=
+      CAPTURE_COMMAND_TIMEOUT_MS
+  );
+}
+
 export function captureDeviceState(
   stored: Exclude<CaptureDeviceState, "OFFLINE">,
   lastHeartbeatAt: string,

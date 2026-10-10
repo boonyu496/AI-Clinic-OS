@@ -1,0 +1,16 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--filter",
+    "@ai-clinic/doctor-web",
+    "exec",
+    "vitest",
+    "run",
+    "src/ClinicalScribeCapturePage.test.tsx",
+    "src/RemoteClinicalScribeCard.test.tsx",
+    "--maxWorkers=2"
+  ],
+  "exit_code": 1,
+  "log": "repo://.agents/work-items/evidence/ACI-0358-tests/web-green1.txt"
+}

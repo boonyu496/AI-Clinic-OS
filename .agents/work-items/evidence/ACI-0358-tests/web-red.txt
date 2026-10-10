@@ -1,0 +1,10 @@
+$ vitest run "--" "src/ClinicalScribeCapturePage.test.tsx" "src/RemoteClinicalScribeCard.test.tsx" "-t" "ACI0358" "--maxWorkers=2"
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0358-scribe-presence/Clinic Management System/apps/doctor-web
+
+ ❯ src/RemoteClinicalScribeCard.test.tsx (20 tests | 2 failed) 3274ms
+     × clears only an old command timeout when fresh READY and closed session converge 2548ms
+     × does not enable START for a persisted READY with heartbeat older than ten seconds 32ms
+ ❯ src/ClinicalScribeCapturePage.test.tsx (26 tests | 2 failed) 40140ms
+     × heartbeats and docks on open without microphone permission or another scan 2021ms
+     × never acknowledges recording from presence alone without a microphone 2012ms

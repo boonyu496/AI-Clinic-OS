@@ -1,0 +1,218 @@
+{
+  "work_item_id": "ACI-0358",
+  "result": "PASS",
+  "checks": [
+    {
+      "command": [
+        "corepack.cmd",
+        "pnpm",
+        "validate:agent-governance"
+      ],
+      "exit_code": 0,
+      "output": "AGENT_GOVERNANCE_CONSTRUCTION=PASS\nagents=13\nschemas=5\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DEFERRED\n$ node .agents/scripts/check-governance.mjs\n"
+    },
+    {
+      "command": [
+        "corepack.cmd",
+        "pnpm",
+        "validate:work-items"
+      ],
+      "exit_code": 0,
+      "output": "CONSTRUCTION_WORK_ITEMS=PASS\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DISABLED\n$ node .agents/scripts/check-work-items.mjs\n"
+    },
+    {
+      "command": [
+        "corepack.cmd",
+        "pnpm",
+        "validate:handoffs"
+      ],
+      "exit_code": 0,
+      "output": "HANDOFF_CONTINUITY=PASS\ntasks=227\n$ node .agents/scripts/check-handoffs.mjs\n"
+    },
+    {
+      "command": [
+        "corepack.cmd",
+        "pnpm",
+        "validate:request-fulfillment"
+      ],
+      "exit_code": 0,
+      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=NOT_CHECKED_LOCAL_ONLY\n$ node .agents/scripts/check-request-fulfillment.mjs\n"
+    },
+    {
+      "command": [
+        "corepack.cmd",
+        "pnpm",
+        "format:check"
+      ],
+      "exit_code": 0,
+      "output": "Checking formatting...\nAll matched files use Prettier code style!\n$ prettier --check .\n"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "successful_receipts": [
+    {
+      "name": "pg-final",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0358-tests/pg-final.json",
+        "integrity_sha256": "66b248ffae346003dd6c1196f3daf82e66620b29d9147477d5bbf57aca832ee4"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0358-tests/pg-final.txt",
+        "integrity_sha256": "b2725cc6054f5e0e891134d2a8d87d411e5b6c9e156a8fa2ee3269c1eec2b68f"
+      }
+    },
+    {
+      "name": "web-final",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0358-tests/web-final.json",
+        "integrity_sha256": "79fcc3490e0c458e9b340ba60d541c8ca2d72e6f1c17c37673fb70e582c89d40"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0358-tests/web-final.txt",
+        "integrity_sha256": "801a0eb0d7b4bf8e3c6d08686e44aa791b14014850d25cfed5d7c3ac0914bcf0"
+      }
+    },
+    {
+      "name": "integration-scribe",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0358-tests/integration-scribe.json",
+        "integrity_sha256": "1bedb87aa735739f6f8c3e6707f10b6d2166dcf2f7eab1b8fb470681a3609bc1"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0358-tests/integration-scribe.txt",
+        "integrity_sha256": "5055a8f764e72939183b29ad02fd04ee5f0c8469aba0c15e2cf8494a64752987"
+      }
+    },
+    {
+      "name": "typecheck-final",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0358-tests/typecheck-final.json",
+        "integrity_sha256": "00ff39b3cfb8b4a127c8fd4b79e7777c3f25d54f2bf43f41e910c1e03552b801"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0358-tests/typecheck-final.txt",
+        "integrity_sha256": "5ea21f4cc35e2039a03f340979fc836f68639c1e41e39fb1d75a33e516c561e8"
+      }
+    },
+    {
+      "name": "build",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0358-tests/build.json",
+        "integrity_sha256": "e2cd5799daf7005e26d378f3f082de351f2c25e50b7f42bb409aa69b8008e415"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0358-tests/build.txt",
+        "integrity_sha256": "3ee1ca7dc4a8c2b7250080774902d061dc9fdd0f0153ab862f4141b629170d16"
+      }
+    },
+    {
+      "name": "lint-final",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0358-tests/lint-final.json",
+        "integrity_sha256": "06bbb2835ed54d7dd2591753a2beb4cf407e5e6c74399a85ba56a17918f2fd69"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0358-tests/lint-final.txt",
+        "integrity_sha256": "cf70ed7f2ea5da200e68c4b4f48d4a785acbb4fb77e3c996b404143d676ca5f7"
+      }
+    },
+    {
+      "name": "request-tests",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0358-tests/request-tests.json",
+        "integrity_sha256": "774c5895708fee711e74a28f480cfebe117cb46324ac097f41f8e1a5ee56ab79"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0358-tests/request-tests.txt",
+        "integrity_sha256": "efd7b31316d399294fc88e8ca07e231676081a134031267eb97f5c98d2950188"
+      }
+    },
+    {
+      "name": "sensitive",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0358-tests/sensitive.json",
+        "integrity_sha256": "ee4f415eabb8fe3b8100baa4e9e415eb6ffcee153416b1ca986d903d9e1084f7"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0358-tests/sensitive.txt",
+        "integrity_sha256": "f11105a1288e71d3e3fc64dd4a158bb67cb7b59575b8de976996196255c7198a"
+      }
+    },
+    {
+      "name": "governance-final",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0358-tests/governance-final.json",
+        "integrity_sha256": "268a652b1715303633b71e5925bfcfd8eb9561f23983a975782e8325dd9a149d"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0358-tests/governance-final.txt",
+        "integrity_sha256": "da900b334fa92b93746a1f071a8cc22e8ce05772a429e9eceaeec63c49e5deb2"
+      }
+    },
+    {
+      "name": "work-items-final",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0358-tests/work-items-final.json",
+        "integrity_sha256": "8e4af8283e61e6f8c45a3939a07a1d938ad1c53f57ae3f294fb1aa8d2e6c652d"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0358-tests/work-items-final.txt",
+        "integrity_sha256": "881f6a186d8f19566e30756611e5e8bab5ffdef1891b63f20aa59dc0e3081382"
+      }
+    },
+    {
+      "name": "handoffs-delivery",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0358-tests/handoffs-delivery.json",
+        "integrity_sha256": "5a1c51cae891553d3117a6c53288b93c344f0bc384debae7d0278eee3fd688ff"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0358-tests/handoffs-delivery.txt",
+        "integrity_sha256": "d84e2f3f59a5441fa258afa005b29f36189aae2f12e26705e531def494d5d070"
+      }
+    },
+    {
+      "name": "ledger-delivery",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0358-tests/ledger-delivery.json",
+        "integrity_sha256": "08a15032a34441226ec823a7e01c2e10678ed119161a15b826eeb0c40d3450d4"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0358-tests/ledger-delivery.txt",
+        "integrity_sha256": "769291397f2137c31130361ef7078605452b65a6cc49ed3d454f0bdde228d31f"
+      }
+    },
+    {
+      "name": "format-delivery",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0358-tests/format-delivery.json",
+        "integrity_sha256": "d2ff127fff4355b8d500e788920d558e468f5123a5830c0f72015338072d9fe1"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0358-tests/format-delivery.txt",
+        "integrity_sha256": "1d66faad74f5e8709353f7288592866bd3a9095da1174a916e7aa632949971e2"
+      }
+    }
+  ],
+  "source_scope_preservation_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0358-scope-check.json",
+    "integrity_sha256": "11f9361f4f5cab6c7fccc12130bc83d1f19e2a00afb05ebd8713c4c6152fe737"
+  },
+  "implementation_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0358-implementation-tests.json",
+    "integrity_sha256": "9b893c0b7b35f03d2dfe98f8223db7d5037cba53c84a4d840de11f99291736be"
+  },
+  "independent_review": false,
+  "owner_acceptance": false,
+  "actual_runtime_images": "NOT_BUILT_OR_ASSERTED",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "6fbe7c5610672c8fe93cd2da829b804619326cabdd2cb04ab2daa42a85e39751"
+}

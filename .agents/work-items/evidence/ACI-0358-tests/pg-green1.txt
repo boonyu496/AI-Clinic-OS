@@ -1,0 +1,50 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0358-scribe-presence/Clinic Management System/services/integration
+
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts (19 tests | 2 failed) 4604ms
+     × ACI0358 preserves occupied RECORDING 245ms
+     × ACI0358 preserves occupied PAUSED 229ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 preserves occupied RECORDING
+AssertionError: expected 'INTERRUPTED' to be 'RECORDING' // Object.is equality
+
+Expected: "RECORDING"
+Received: "INTERRUPTED"
+
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts:586:71
+    584|       await upgrade(); await arm(); await bind(); await seedRun(oldSes…
+    585|       const view=await repository.heartbeat({...identity,deviceId,occu…
+    586|       expect(view.device.state).toBe("BUSY"); expect(view.run?.state).…
+       |                                                                       ^
+    587|     });
+    588|     it("ACI0358 does not abandon interrupted audio or replay its timed…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 preserves occupied PAUSED
+AssertionError: expected 'INTERRUPTED' to be 'PAUSED' // Object.is equality
+
+Expected: "PAUSED"
+Received: "INTERRUPTED"
+
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts:586:71
+    584|       await upgrade(); await arm(); await bind(); await seedRun(oldSes…
+    585|       const view=await repository.heartbeat({...identity,deviceId,occu…
+    586|       expect(view.device.state).toBe("BUSY"); expect(view.run?.state).…
+       |                                                                       ^
+    587|     });
+    588|     it("ACI0358 does not abandon interrupted audio or replay its timed…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 17 passed (19)
+   Start at  20:30:42
+   Duration  5.01s (transform 81ms, setup 0ms, import 171ms, tests 4.60s, environment 0ms)
+
+undefined
+C:\Users\陈雨\.codex\worktrees\aci0358-scribe-presence\Clinic Management System\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/database/clinical-scribe-capture-binding.postgres.test.ts "--maxWorkers=2"

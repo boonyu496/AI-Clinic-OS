@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0358-scribe-presence/Clinic Management System/services/integration
+
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  20:31:51
+   Duration  4.95s (transform 84ms, setup 0ms, import 175ms, tests 4.56s, environment 0ms)
+

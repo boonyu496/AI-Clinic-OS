@@ -237,3 +237,7 @@ AP035301接受exact12b9；[受控激活与完整本地构建工件验证](./gove
 - [ACI-0356 W11采纳回填、空状态与来源文案返修](governance/ACI-0356-SCRIBE-ADOPTION-REPAIR.md) — `DRAFT`；VR035501三项后继候选，实施自测不等于独立验收。
 
 - [ACI-0357 W11标准二维码、采纳状态与超时重试后继](governance/ACI-0357-SCRIBE-QR-STATE-TIMEOUT-REPAIR.md) — `DRAFT`；旧VR035601阻断保留，新候选待独立复核和实机。
+
+## 2026-10-10 ACI-0358 W11录音presence后继
+
+[手机presence与BUSY恢复](./governance/ACI-0358-SCRIBE-PRESENCE-RECOVERY.md)为IMPLEMENTED/TESTED候选，待独立复核与实体运行矩阵，非整体/生产验收。

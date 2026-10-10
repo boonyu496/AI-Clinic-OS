@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0358-scribe-presence/Clinic Management System/apps/doctor-web
+
+
+ Test Files  63 passed (63)
+      Tests  407 passed (407)
+   Start at  20:38:09
+   Duration  106.35s (transform 3.52s, setup 21.54s, import 7.18s, tests 73.60s, environment 96.61s)
+

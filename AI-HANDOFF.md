@@ -20728,3 +20728,11 @@ AP035001精确接受0eec72752d06df103b157b75fe4eabb4ea4f893f/Parentc604cb29/revi
 - 历史证据：首次总账报旧锁文件raw hash不匹配，保留失败日志；从Parent核旧hash保存W01原锁文件，创建新的历史custody引用，原receipt/VR/AP与接受SHA不改，不继承旧PASS。未弱化门禁/跳过测试。
 - 数据/权限/审计/临床安全：仍Medplum临床事实、Integration工作态/未确认草稿、ERP不变；使用既有typed API/服务端绑定授权审计。无API/schema/迁移/生命周期或安全规则变更，拒绝离线/错患者/错会话/撤回/旧响应；不自动正式确认，无真实患者外发。
 - 剩余风险与下一步：新exact Candidate必须由其他AI独立复核后所有者签收；运行版本获准对齐后用户手机实际扫码/采音/ASR、超时重连/暂停确认/继续与审计矩阵仍待验。未跑真实Provider/实体手机、FHIR/ERP/PG和发布全verify（未改这些边界，未授权发布），本地组件mock/SVG解码非E2E；旧VR035601 BLOCKED保留，全W11/V1未终验，GO_LIVE_WITHHELD。未push/merge/deploy/SSH。建议diagnosing-bugs、karpathy-guidelines，现场复验用适用浏览器/clinic-production-qa技能。
+
+## codex@host | 2026-10-10T20:44:29.593643+08:00 | ACI-0358 W11 presence/BUSY恢复 AWAITING_VALIDATION
+
+- 目标与结果：续接0358隔离红测试完成手机开页每秒心跳/既有CAS当前Encounter对接，真实PG审计事务恢复orphan BUSY并退休过期未确认无进度无分片START；有效录音/暂停/音频/处理中占用保持。PC回读匹配会话关闭、新鲜当前绑定收敛才清旧连接超时；麦克风/核患者/版本化同意/显式录音保持。详见ACI-0358-SCRIBE-PRESENCE-RECOVERY。
+- 变更：七个业务/测试文件、0358工单/证据/doc/需求总账及交接；Parent/review_base ccec2b76bce00069813b60663896b45914c2856b。共享7364受保护文件、HEAD/index及旧接受/tag保全，仅新0358治理与锁/追加交接同步，既有业务不覆盖。
+- 检查：前端4红FAIL、真实PG3红FAIL/6PASS历史保留；最终Doctor Web63文件407PASS、相关后端14文件105PASS、真实隔离PG23PASS、25需求合同及全typecheck/build/lint/治理/工单/格式/敏感日志/schema/raw refs/精确范围通过，以原日志为准。lint原38冻结文件129历史诊断不改。最初fixture/投影、交接章节/格式/历史W01raw引用失败记录保留；原领域blob核hash后新custody重定位，原receipt/AP不改，未弱化门禁。
+- 数据/权限/审计/安全：Medplum临床事实、Integration工作态、ERP不变；审计失败恢复整体回滚，旧ack/RESUME/observer不复活退休run，旧同意撤回不释放新run；无迁移/依赖/Provider/正式医疗确认变化。
+- 未执行与下一步：实体PC手机/弱网/后台、真实ASR/LLM、OIDC/FHIR/ERP/E2E与发布全verify未跑（未授权运行/发布及未改相关边界）；mock和隔离PG非生产验收。新exact候选由反重力独立复核，获具体前后端运行对齐授权后用户配合实机，最后owner签收。旧BLOCKED与全V1门禁保留，GO_LIVE_WITHHELD。未push/merge/deploy/SSH/生产DB。建议diagnosing-bugs、karpathy-guidelines，现场复核使用适用浏览器/clinic-production-qa。

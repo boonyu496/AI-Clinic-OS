@@ -1,0 +1,2 @@
+$ node .agents/scripts/check-request-fulfillment.mjs
+REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=NOT_CHECKED_LOCAL_ONLY

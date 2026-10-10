@@ -1,0 +1,28 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--filter",
+    "@ai-clinic/integration",
+    "exec",
+    "vitest",
+    "run",
+    "src/routes/clinical-scribe.test.ts",
+    "src/routes/clinical-scribe-capture.test.ts",
+    "src/domain/clinical-scribe-capture.test.ts",
+    "src/domain/clinical-scribe.test.ts",
+    "src/domain/clinical-scribe-transcript.test.ts",
+    "src/application/clinical-scribe-capture-coordinator.test.ts",
+    "src/application/clinical-scribe-binding-safety.test.ts",
+    "src/application/clinical-scribe-application-service.test.ts",
+    "src/application/clinical-scribe-provider-runtime.test.ts",
+    "src/application/clinical-scribe-transcript-application-service.test.ts",
+    "src/database/clinical-scribe-capture-repository.test.ts",
+    "src/database/clinical-scribe-repository.test.ts",
+    "src/database/clinical-scribe-transcript-repository.test.ts",
+    "src/adapters/scribe/scribe-note-draft-generator.test.ts",
+    "--maxWorkers=2"
+  ],
+  "exit_code": 0,
+  "log": "repo://.agents/work-items/evidence/ACI-0358-tests/integration-scribe.txt"
+}

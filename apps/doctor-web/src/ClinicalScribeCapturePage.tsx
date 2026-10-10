@@ -107,6 +107,7 @@ export function ClinicalScribeCapturePage({
   const [pageState, setPageState] = useState<PageState>("idle");
   const [wakeLockActive, setWakeLockActive] = useState(false);
   const [heartbeatHealthy, setHeartbeatHealthy] = useState(false);
+  const [microphoneEnabled, setMicrophoneEnabled] = useState(false);
   const [message, setMessage] = useState<string>();
   const [activeMs, setActiveMs] = useState(0);
   const [activePatientLabel, setActivePatientLabel] = useState<string>();
@@ -139,6 +140,9 @@ export function ClinicalScribeCapturePage({
   const handledCommandRef = useRef(0);
   const failuresRef = useRef(0);
   const heartbeatBusyRef = useRef(false);
+  const presenceReadyRef = useRef(false);
+  const presenceFlightRef = useRef<Promise<void> | undefined>(undefined);
+  const mountedRef = useRef(false);
   const heartbeatFlightRef = useRef<Promise<void> | undefined>(undefined);
   const commandChainRef = useRef(Promise.resolve());
   const uploadFailureRef = useRef<unknown>(undefined);
@@ -447,7 +451,7 @@ export function ClinicalScribeCapturePage({
   }
 
   async function performHeartbeat() {
-    if (heartbeatBusyRef.current || stateRef.current === "idle") return;
+    if (heartbeatBusyRef.current || !presenceReadyRef.current) return;
     heartbeatBusyRef.current = true;
     const commandVersion = runRef.current?.commandVersion;
     const liveActiveMs =
@@ -480,6 +484,7 @@ export function ClinicalScribeCapturePage({
         deviceId: deviceIdRef.current,
         ...(acknowledgement ? { acknowledgement } : {}),
       });
+      if (!mountedRef.current) return;
       failuresRef.current = 0;
       setHeartbeatHealthy(true);
       if (pendingAckRef.current === acknowledgement)
@@ -494,6 +499,11 @@ export function ClinicalScribeCapturePage({
         runRef.current &&
         result.run.sessionId !== runRef.current.sessionId;
       if (bindingChanged || sessionChanged) await resetCapture();
+      if (!result.run && runRef.current) await resetCapture();
+      if (!result.run && result.device.state === "READY") {
+        setState("ready");
+        setMessage(undefined);
+      }
       activeEncounterRef.current = nextEncounter;
       const newLabel = result.device.activePatientLabel
         ? maskPatientLabel(result.device.activePatientLabel)
@@ -527,6 +537,15 @@ export function ClinicalScribeCapturePage({
           reportedActiveMsRef.current,
           result.run.activeRecordingMs,
         );
+        if (
+          result.run.state === "INTERRUPTED" &&
+          !result.run.command &&
+          stateRef.current === "recording"
+        ) {
+          await interruptFromError(
+            new Error("电脑端已中断本次录音，请核对后明确继续或结束。"),
+          );
+        }
         if (
           result.run.command &&
           (result.run.state !== "INTERRUPTED" ||
@@ -600,6 +619,7 @@ export function ClinicalScribeCapturePage({
         },
       });
       streamRef.current = stream;
+      setMicrophoneEnabled(true);
       for (const track of stream.getAudioTracks()) {
         track.addEventListener(
           "ended",
@@ -627,13 +647,7 @@ export function ClinicalScribeCapturePage({
       }
 
       await requestWakeLock();
-      const armed = await armClinicalScribeCaptureDevice(deviceIdRef.current);
-      setState(armed.state === "BUSY" ? "interrupted" : "ready");
-      if (armed.state === "BUSY") {
-        setMessage(
-          "检测到未结束的采音会话。已保持暂停，须由电脑端明确继续或结束。",
-        );
-      }
+      await registerPresence();
       await heartbeatOnce();
     } catch (error) {
       setState("failed");
@@ -641,8 +655,36 @@ export function ClinicalScribeCapturePage({
     }
   }
 
+  function registerPresence(): Promise<void> {
+    if (presenceReadyRef.current) return Promise.resolve();
+    if (presenceFlightRef.current) return presenceFlightRef.current;
+    presenceFlightRef.current = armClinicalScribeCaptureDevice(
+      deviceIdRef.current,
+    )
+      .then((armed) => {
+        if (!mountedRef.current) return;
+        presenceReadyRef.current = true;
+        setState(armed.state === "BUSY" ? "interrupted" : "ready");
+      })
+      .finally(() => {
+        presenceFlightRef.current = undefined;
+      });
+    return presenceFlightRef.current;
+  }
+
   // 声波频谱仪动态动画帧
   useEffect(() => {
+    mountedRef.current = true;
+    void registerPresence()
+      .then(() => heartbeatOnce())
+      .catch((error: unknown) => {
+        if (mountedRef.current) {
+          setState("failed");
+          setMessage(
+            error instanceof Error ? error.message : "设备连接未完成，请重试。",
+          );
+        }
+      });
     let animFrame: number;
     const updateWave = () => {
       if (analyserRef.current && stateRef.current === "recording") {
@@ -681,6 +723,7 @@ export function ClinicalScribeCapturePage({
     };
     document.addEventListener("visibilitychange", onVisibility);
     return () => {
+      mountedRef.current = false;
       captureEpochRef.current += 1;
       window.clearInterval(timer);
       window.clearTimeout(segmentTimerRef.current);
@@ -699,6 +742,8 @@ export function ClinicalScribeCapturePage({
   }, []);
 
   const copy = statusCopy(pageState);
+  if (pageState === "ready" && !microphoneEnabled)
+    copy.detail = "设备已在线。首次使用请启用麦克风；录音由电脑端明确开始。";
   const minutes = String(Math.floor(activeMs / 60_000)).padStart(2, "0");
   const seconds = String(Math.floor((activeMs % 60_000) / 1_000)).padStart(
     2,
@@ -834,7 +879,7 @@ export function ClinicalScribeCapturePage({
         )}
 
         {/* 操作按钮区 */}
-        {pageState === "idle" || pageState === "failed" ? (
+        {!microphoneEnabled || pageState === "failed" ? (
           <button
             aria-label="启用麦克风并待命"
             className="h5-btn-action h5-btn-action--primary"
