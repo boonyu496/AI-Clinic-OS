@@ -1,0 +1,38 @@
+{
+  "work_item_id": "ACI-0360",
+  "original_receipts_ap_vr_untouched": true,
+  "moves": [
+    {
+      "original_path": "services/integration/src/application/clinical-scribe-capture-coordinator.ts",
+      "original_sha256": "99513bf5555981bcfee9e2a672385051002c17b494e8682feb559dc970477e54",
+      "custody_path": ".agents/work-items/evidence/ACI-0360-REQ-W01-custody/services/integration/src/application/clinical-scribe-capture-coordinator.ts",
+      "source_commit": "c828832cab9eadf5b077232693922db51ffdb417"
+    },
+    {
+      "original_path": "services/integration/src/ports/clinical-scribe-capture-repository.ts",
+      "original_sha256": "d73ca5f12bce5efd4e4a0562dfdfa779a99c32be7081eb3afc59b875a4461520",
+      "custody_path": ".agents/work-items/evidence/ACI-0360-REQ-W01-custody/services/integration/src/ports/clinical-scribe-capture-repository.ts",
+      "source_commit": "c828832cab9eadf5b077232693922db51ffdb417"
+    },
+    {
+      "original_path": "services/integration/src/routes/clinical-scribe-capture.test.ts",
+      "original_sha256": "8394f1c7d99539c6e7726e3669eac000091969ba69f69b797f3ca858d5dca8e7",
+      "custody_path": ".agents/work-items/evidence/ACI-0360-REQ-W01-custody/services/integration/src/routes/clinical-scribe-capture.test.ts",
+      "source_commit": "c828832cab9eadf5b077232693922db51ffdb417"
+    },
+    {
+      "original_path": "services/integration/src/routes/clinical-scribe.ts",
+      "original_sha256": "b701cd670249011fb4ee43d2a819d1e0d7996559d27ed28deb09b56c8d328583",
+      "custody_path": ".agents/work-items/evidence/ACI-0360-REQ-W01-custody/services/integration/src/routes/clinical-scribe.ts",
+      "source_commit": "c828832cab9eadf5b077232693922db51ffdb417"
+    },
+    {
+      "original_path": "services/integration/src/application/clinical-scribe-binding-safety.test.ts",
+      "original_sha256": "c6bd32a57b14951e49987c100bb23def3f2c1ed88ad730053c726e599a9dbe53",
+      "custody_path": ".agents/work-items/evidence/ACI-0360-REQ-W01-custody/services/integration/src/application/clinical-scribe-binding-safety.test.ts",
+      "source_commit": "c828832cab9eadf5b077232693922db51ffdb417"
+    }
+  ],
+  "successor_accepted": false,
+  "integrity_sha256": "f5e248353a559a7a2056def06928033d6a3e2196b70df7dab3641392ae433ee7"
+}

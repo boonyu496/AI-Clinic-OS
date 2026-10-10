@@ -1,0 +1,10 @@
+{
+  "session": "phone",
+  "command": [
+    "click",
+    "e40"
+  ],
+  "exit_code": 1,
+  "recorded_at": "2026-10-10T22:35:07.338950",
+  "classification": "SYNTHETIC_TEST_ONLY"
+}

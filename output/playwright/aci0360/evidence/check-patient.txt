@@ -1,0 +1,4 @@
+### Ran Playwright code
+```js
+await page.getByRole('checkbox', { name: '已核对当前患者（合成患者甲）' }).check();
+```

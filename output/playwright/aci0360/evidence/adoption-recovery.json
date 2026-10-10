@@ -1,0 +1,11 @@
+{
+  "session": "pc",
+  "command": [
+    "run-code",
+    "--filename",
+    "output/playwright/aci0360/adoption-recovery.cjs"
+  ],
+  "exit_code": 1,
+  "recorded_at": "2026-10-10T22:52:20.656156",
+  "classification": "SYNTHETIC_TEST_ONLY"
+}

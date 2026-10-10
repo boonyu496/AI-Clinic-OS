@@ -18,6 +18,10 @@ describe("ClinicalScribeCaptureCoordinator", () => {
       now: () => now,
     });
     await coordinator.armDevice({ ...identity, deviceId });
+    await coordinator.heartbeat({
+      ...{ ...identity, deviceId },
+      microphoneReady: true,
+    });
     await coordinator.bindRun({
       ...identity,
       encounterId: "encounter-a",
@@ -58,6 +62,10 @@ describe("ClinicalScribeCaptureCoordinator", () => {
       now: () => new Date("2026-09-16T00:00:00.000Z"),
     });
     await coordinator.armDevice({ ...identity, deviceId });
+    await coordinator.heartbeat({
+      ...{ ...identity, deviceId },
+      microphoneReady: true,
+    });
     await coordinator.bindRun({
       ...identity,
       encounterId: "encounter-a",
@@ -103,6 +111,10 @@ describe("ClinicalScribeCaptureCoordinator", () => {
     const firstDevice = randomUUID();
     const coordinator = new ClinicalScribeCaptureCoordinator({ repository });
     await coordinator.armDevice({ ...identity, deviceId: firstDevice });
+    await coordinator.heartbeat({
+      ...{ ...identity, deviceId: firstDevice },
+      microphoneReady: true,
+    });
     await coordinator.bindRun({
       ...identity,
       encounterId: "encounter-a",

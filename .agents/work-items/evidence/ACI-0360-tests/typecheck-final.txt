@@ -1,0 +1,5 @@
+Scope: 2 of 6 workspace projects
+apps/doctor-web typecheck$ tsc --noEmit
+services/integration typecheck$ tsc --noEmit
+services/integration typecheck: Done
+apps/doctor-web typecheck: Done

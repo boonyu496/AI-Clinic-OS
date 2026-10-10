@@ -1,0 +1,47 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0360-scribe-simple-flow/Clinic Management System/services/integration
+
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts (24 tests | 1 failed) 11233ms
+     × preserves the active binding projection when the same recording device is rearmed 534ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > preserves the active binding projection when the same recording device is rearmed
+AssertionError: expected { device: { …(8) }, run: { …(10) } } to match object { device: { …(8) } }
+(11 matching properties omitted from actual)
+
+- Expected
++ Received
+
+@@ -3,10 +3,10 @@
+      "activeEncounterId": "encounter-old",
+      "activePatientLabel": "测* · 门诊",
+      "bindingVersion": 1,
+      "id": "00000000-0000-4000-8000-000000000032",
+      "lastHeartbeatAt": "2026-10-08T06:00:00.000Z",
+-     "microphoneReady": true,
++     "microphoneReady": false,
+      "observedAt": "2026-10-08T06:00:00.000Z",
+      "state": "BUSY",
+    },
+  }
+
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts:423:9
+    421|       expect(
+    422|         await repository.heartbeat({ ...identity, deviceId }),
+    423|       ).toMatchObject({ device: current });
+       |         ^
+    424|     });
+    425|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+   Start at  22:24:11
+   Duration  11.63s (transform 91ms, setup 0ms, import 173ms, tests 11.23s, environment 0ms)
+
+undefined
+C:\Users\陈雨\.codex\worktrees\aci0360-scribe-simple-flow\Clinic Management System\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/database/clinical-scribe-capture-binding.postgres.test.ts

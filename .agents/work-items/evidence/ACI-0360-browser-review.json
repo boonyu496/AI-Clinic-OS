@@ -1,0 +1,1005 @@
+{
+  "work_item_id": "ACI-0360",
+  "classification": "SYNTHETIC_TEST_ONLY",
+  "real_postgresql": true,
+  "actual_browser_capture_and_ui": true,
+  "actual_integration_routes": true,
+  "physical_phone": false,
+  "external_provider": false,
+  "formal_clinical_confirmation": false,
+  "independent_acceptance": false,
+  "repeated_three_segment_runs": [
+    {
+      "classification": "SYNTHETIC_TEST_ONLY",
+      "events": [
+        {
+          "round": 1,
+          "result": "PASS",
+          "automatic_adoption": false
+        },
+        {
+          "round": 2,
+          "result": "PASS",
+          "automatic_adoption": false
+        },
+        {
+          "round": 3,
+          "result": "PASS",
+          "automatic_adoption": false
+        }
+      ],
+      "counts": {
+        "sessions": 4,
+        "drafts": 4,
+        "notes": 1,
+        "sources": 0
+      }
+    },
+    {
+      "classification": "SYNTHETIC_TEST_ONLY",
+      "events": [
+        {
+          "round": 1,
+          "result": "PASS",
+          "automatic_adoption": false
+        },
+        {
+          "round": 2,
+          "result": "PASS",
+          "automatic_adoption": false
+        },
+        {
+          "round": 3,
+          "result": "PASS",
+          "automatic_adoption": false
+        }
+      ],
+      "counts": {
+        "sessions": 7,
+        "drafts": 7,
+        "notes": 2,
+        "sources": 4
+      }
+    },
+    {
+      "classification": "SYNTHETIC_TEST_ONLY",
+      "events": [
+        {
+          "round": 1,
+          "result": "PASS",
+          "automatic_adoption": false
+        },
+        {
+          "round": 2,
+          "result": "PASS",
+          "automatic_adoption": false
+        },
+        {
+          "round": 3,
+          "result": "PASS",
+          "automatic_adoption": false
+        }
+      ],
+      "counts": {
+        "sessions": 3,
+        "drafts": 3,
+        "notes": 1,
+        "sources": 0
+      }
+    },
+    {
+      "classification": "SYNTHETIC_TEST_ONLY",
+      "events": [
+        {
+          "round": 1,
+          "result": "PASS",
+          "automatic_adoption": false
+        },
+        {
+          "round": 2,
+          "result": "PASS",
+          "automatic_adoption": false
+        },
+        {
+          "round": 3,
+          "result": "PASS",
+          "automatic_adoption": false
+        }
+      ],
+      "counts": {
+        "sessions": 3,
+        "drafts": 3,
+        "notes": 1,
+        "sources": 0
+      }
+    }
+  ],
+  "normal_stop_states": [
+    "待命",
+    "录音中",
+    "已暂停",
+    "录音中",
+    "上传中",
+    "处理中",
+    "待命",
+    "录音中",
+    "上传中",
+    "处理中",
+    "待命",
+    "录音中",
+    "上传中",
+    "处理中",
+    "待命"
+  ],
+  "normal_stop_interruptions": 0,
+  "save_failure_retry_and_out_of_order_adoption": "Asserted before initial hidden-status wait timeout; four scoped sources persisted; CLI raw failure retained",
+  "reload_and_switch_result": {
+    "classification": "SYNTHETIC_TEST_ONLY",
+    "save_failure_retry": "PASS",
+    "out_of_order_append": "PASS",
+    "reload_persistent_dedup": "PASS",
+    "patient_switch_reset": "PASS",
+    "counts": {
+      "sessions": 4,
+      "drafts": 4,
+      "notes": 1,
+      "sources": 4
+    }
+  },
+  "offline_reconnect": "Interrupted locally and remained stopped after reconnection; explicit RESUME observed in screenshot; browser developer refresh required after source HMR, not a physical-phone proof",
+  "withdrawal_initial_failure": "Monotonic duration error reproduced with real PostgreSQL; old failure and controlled diagnostic retained",
+  "withdrawal_final": "Phone READY with timer reset, no capture error in controlled diagnostic, clinician original retained in PC snapshot",
+  "retired_withdrawal_timeout_pg": "35 real PostgreSQL cases include live-session negative and required recovery audit rollback",
+  "unrelated_clinical_workflows": "Explicitly unconfigured/degraded in synthetic fixture; not full P0 E2E",
+  "raw_evidence": [
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/adoption-recovery-fixed.json",
+      "integrity_sha256": "dc2c95746cdadbdb18f0c1a13ce469697816ff21785c0ad95b25b635667938d8"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/adoption-recovery-fixed.txt",
+      "integrity_sha256": "9f1fb430fc1c898be98ebea923b69b205ad06b5d732ecd9e1afdf16d74616871"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/adoption-recovery.json",
+      "integrity_sha256": "3deaee3d28d6fd8040ebe36621aa28d32e96a2baff2e756d52bf46941ece7dca"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/adoption-recovery.txt",
+      "integrity_sha256": "ad72bac110d8604d7fe05021dd541827d959c3d162806294e56a7e9a01375f74"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/after-source-reload.json",
+      "integrity_sha256": "7a639b2b256742605444757d474580e05e4b38634569cf396d7a5322d91a2e43"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/after-source-reload.txt",
+      "integrity_sha256": "bd5b69aeb63cbb6d292c338c1a9eba46e5cfa36c80983ac623de1675eb59212e"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/after-three.json",
+      "integrity_sha256": "bbcac8e21b5a5315fd6a2f86e8562b0400d2bc4f7680ed648bdc362ace757c71"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/after-three.txt",
+      "integrity_sha256": "fe8edb25e45aa630092f39a3fd1aa9ba140d5891dba4bcf3106e49cc06a00294"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/after-withdraw-history.json",
+      "integrity_sha256": "7268b82c4bed3d22ae8415338f045d9c70b4c63e0a642df9a93a274b2b41a93d"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/after-withdraw-history.txt",
+      "integrity_sha256": "1c51426cbace85a943c1e7d8e69c37d84ead9339a71f39d14bd6be8333b9139c"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/after-withdraw-visible.json",
+      "integrity_sha256": "103fb64350e0b891e060b632aa2590d78fccccdf428a79c5928950399a67dd9b"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/after-withdraw-visible.txt",
+      "integrity_sha256": "f8e0cdeb6baf33fef4827c5d15510b1f49d986ff7b499869338136f7bda220b1"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/b-before-offline.json",
+      "integrity_sha256": "e5aa97f01ed1f3b276e53ff31aadf3253bf6ac01d83c512a74f9e2cd90c01ce5"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/b-before-offline.txt",
+      "integrity_sha256": "61fdaedc38567af5f0a60734e5fc79994f4f23076b08ae9fe9c5be202b839edc"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/check-consent.json",
+      "integrity_sha256": "71ba6f987f8fb2570c725f096d4c8b60a5b922019125411d80faa58adacf4c99"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/check-consent.txt",
+      "integrity_sha256": "27325e0739e358ef1c5851994d468791b884788ba2f5d930f26ace9b5fe371ce"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/check-patient.json",
+      "integrity_sha256": "447cd2ee99ff7d10230a858349c99564ee9b26f570114d3c57cd985b06ae1d94"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/check-patient.txt",
+      "integrity_sha256": "50dbdd1489d626dbfd252f7fc6b5d121b28165494c3b0f001afad970027a09c1"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/concurrent-phone.json",
+      "integrity_sha256": "825056b7a9b2dd90eddfa6237989001726c619bf7b20f4f31b4e95ced118e16f"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/concurrent-phone.txt",
+      "integrity_sha256": "8197d4aaab893555ec4ac597e697cb4589f98a82a0b89b9b44fa268d1aaa5d4d"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/exam-paused.json",
+      "integrity_sha256": "c9e5b84e2d441359b9274162a9c2404182f73ee835815d0bc81168747f7d6362"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/exam-paused.txt",
+      "integrity_sha256": "3800b8708c3f4d1192507de2c66ae00362cd1405e687738247a53034ffadc996"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/explicit-resume.png",
+      "integrity_sha256": "51abd68ca9da2de977f23901c179e7cd444cab7c5bb7baebcf488887107bd9b0"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-before-withdraw.json",
+      "integrity_sha256": "787399ec40eb8341a39720e6a99f99e08c42159d1c143d350b7405b249db4e47"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-before-withdraw.txt",
+      "integrity_sha256": "f33b9c5a4a6bf260728280ca2ebcf78e906b254190a517de03f13aac03212c2b"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-fourth-start.json",
+      "integrity_sha256": "c1c54f43be05698239ce05f05553a24b878e20362bbeb4f0de62b65c0f988086"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-fourth-start.txt",
+      "integrity_sha256": "0a391331ab449c2904b9a1c339b91148805b6733ad18734a5027104ad6523892"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-mic-on.json",
+      "integrity_sha256": "4a73d1a9ef84d9a9405bb11776483d6c16eed2146520f9fad10780df94c1cd8a"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-mic-on.txt",
+      "integrity_sha256": "8e29e5feec730323a32d17e4a0dd98474d1f4566d1fc9dfbcd92c7d4d72b4e8b"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-normal-states.json",
+      "integrity_sha256": "11e3becd0b37daa5baeb5a75cd82f7ad20a4bde8169211c4e44e9aaf91766496"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-normal-states.txt",
+      "integrity_sha256": "ebc63bdd2d2035b20b1d612d849723f983fbb2627d6474d99b048eda73fd1003"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-observer.json",
+      "integrity_sha256": "24c65494ba0546dc7c5540653ae6bfee2158308a986a37c8e51b4b9f7786c723"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-observer.txt",
+      "integrity_sha256": "39c03779a4c5c701f0305e332e12ffffe0c2cac0e0c74a910a5d6581af1cb7ae"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-pc-reload.json",
+      "integrity_sha256": "1ab6bf719410808b40e0c531c097c8a42691611b366f7ccecbb7d69e1a233d33"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-pc-reload.txt",
+      "integrity_sha256": "8114fb0132bf3d51a763dbbaea44143cfd36f658c2a92c43f527046eafc6775d"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-phone-reload.json",
+      "integrity_sha256": "a17dc66f277390acbe4a47e24454084b17562189bb684d8006e63fa09e270256"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-phone-reload.txt",
+      "integrity_sha256": "d8bc2aead5f07f157af0879dcee8e862793312c563548984fe97955c95a0b504"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-phone-state.json",
+      "integrity_sha256": "3ca39d21932d60bcee5fe117d33746845c4bf3ff007d8319ba98dc52403398a9"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-phone-state.txt",
+      "integrity_sha256": "2cf4d326b0f9c68f632fccfc2dda5f83bbdecf29271b68d734843308e96a1672"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-three-segments.json",
+      "integrity_sha256": "5f9759b4aa2c1b431bfa4a49133888541959d49e4065d0dc3d293dacbaa1227c"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-three-segments.txt",
+      "integrity_sha256": "93b026b1a78815d20347c89f3a4b66296202c26365e5ea6cf993d7f87bc59152"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-withdraw-accept.json",
+      "integrity_sha256": "e3b7373c310df7fe479e1e42981c192011a80bcd7629f57b996220c3b899c400"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-withdraw-accept.txt",
+      "integrity_sha256": "e675b328ec9b8d660299fc5bb993ac7171effcf17ac11911d30895db96159f5f"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-withdraw-click.json",
+      "integrity_sha256": "bcfb151771c426ba804438ff3d446a2eff8763fa353c1a0f0c34b69909990d3d"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-withdraw-click.txt",
+      "integrity_sha256": "1e2817e3a9e19ef0c3c5096f34bda3f3ef27369a4b23accdd6a64176dd75a3de"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-withdraw-diagnostics.json",
+      "integrity_sha256": "8d1f83d315b08b77fbeb758b8f31aa809ae934233b2b316ea05e7588b8e1b78c"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-withdraw-later.json",
+      "integrity_sha256": "c2c26299a46abde2f707c5c157dd28509f59cac97fc553b93cfd205d66957063"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-withdraw-later.txt",
+      "integrity_sha256": "b748c2fd39b5894e0dddc8742d95529441e39f109bad800f8baf3af10d29c2be"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-withdraw-pc.json",
+      "integrity_sha256": "12143846c94b85920c06485695ac24c3ac8334eddfe8efedc35308888a182669"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-withdraw-pc.txt",
+      "integrity_sha256": "fa6686e7c9fa86e2363223bdfab4496288f77a25e8b93fb9f94e571c351aef24"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-withdraw-phone.json",
+      "integrity_sha256": "6d4af1e8f1b6501df5e4644f082340c8d8e48a9ee112c3ad90757ec4006cba98"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/final-withdraw-phone.txt",
+      "integrity_sha256": "b748c2fd39b5894e0dddc8742d95529441e39f109bad800f8baf3af10d29c2be"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/finish-pc-close.json",
+      "integrity_sha256": "83a22f916ed6d2974764781ebac8ec67e16ef4eb69673697d1985a266163db2b"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/finish-pc-close.txt",
+      "integrity_sha256": "cd94cb9f73d990573c3ab6b4dd944674d07ba03df070b914ed180a1a25d1b4b0"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/finish-phone-close.json",
+      "integrity_sha256": "dddde95ffa855753edc3112c9551352e27f8fafe67356154bd487ce70ea24640"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/finish-phone-close.txt",
+      "integrity_sha256": "62f35be914efd0412b6ad2110b1d525003fd1152f1fd0202fadcf93e4a961303"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/first-recording-state.json",
+      "integrity_sha256": "35588a298bfbd5e51a0039b91d19acfe0061016f0750b3a4b3dec9ee3ab5fe8a"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/first-recording-state.txt",
+      "integrity_sha256": "6d8fdf2fcf30f9c9aa8a1cb830e7eeec3ff496c4ebaa42efc3a0c03685b6ff3b"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/first-recording.json",
+      "integrity_sha256": "2d6cc5b669908f959d7a675a6769e4fe02e6bd714efdcc29caec8b31787c73c1"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/first-recording.txt",
+      "integrity_sha256": "553c2361f00378d1bfc239b913df8ac549ddb6f96bf02b06a1f5f50e3e8df8f1"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/first-result.json",
+      "integrity_sha256": "dec11d3cdb3def76cfbf5b6b9676495d36d404dac698978b6128d6e8ae886de3"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/first-result.txt",
+      "integrity_sha256": "3c79da2378c5e882efe11fee4345273b3ded81ce830bf5504b00a855f8c9ed16"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/fourth-enable.json",
+      "integrity_sha256": "accda10cc6a153081bf2f85317038dc1cea3eb6bd1ae553a4a0ed3dd9d01a279"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/fourth-enable.txt",
+      "integrity_sha256": "481ba4decc08b4e905235f6e8f9efc41837292fae4e6dd90f75e0a9b1058fa0f"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/fourth-pc.json",
+      "integrity_sha256": "cc322747bf252b2965070e062c4842dbe2b60859fc590cb5c6f5a344b2284744"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/fourth-pc.txt",
+      "integrity_sha256": "2a33860c303ef729cf14a411975fedc5c451ece01dbaf40cd8903f3d7e6e6296"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/fresh-backend-pc.json",
+      "integrity_sha256": "5593effaafb3d82cb5b186084c46c760d0d8bc72658caf4ef3d2078655b25e56"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/fresh-backend-pc.txt",
+      "integrity_sha256": "adb8f32720bbcb10849c7ab26828ddd1d0fbe3373e6ccf45aafef61b1760d0d7"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/fresh-backend-phone-state.json",
+      "integrity_sha256": "e29c4ecb1b213e1290e407869305a492dc39377b6b1a6fa7b8a96a0a629cd5d6"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/fresh-backend-phone-state.txt",
+      "integrity_sha256": "ef19aaa11fc15ef4f3012d6448b5906d836c1439bf7c3f9e808fec98d89e621c"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/fresh-backend-phone.json",
+      "integrity_sha256": "cdb7d1cb69e48dd40eee4631de00e9e9885e7a7396f85043d087b3244dd5a60e"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/fresh-backend-phone.txt",
+      "integrity_sha256": "2db008b2c12d6f52f7e4903d0744746919e54dcb4e7985c4e395c915e741403f"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/fresh-before-withdraw.json",
+      "integrity_sha256": "f5901486f2b1fd8191387b99520bd6db8425a3dbcf711250672db5c945fa7391"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/fresh-before-withdraw.txt",
+      "integrity_sha256": "80672766dabe4cfb1e29ad3fea2b81adc7cd54518139dbcef449a8279b05e276"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/fresh-fixture-pc.json",
+      "integrity_sha256": "8a39124a2e003d1c53b15c9db15cf620f93fc350dde6aec5a9a0d84c42fc0f72"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/fresh-fixture-pc.txt",
+      "integrity_sha256": "341a1b6ea42ab5024c1c9d401f654e9529be292dc8e33b871ac47582028bee50"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/fresh-fourth-start.json",
+      "integrity_sha256": "b4800d648a10449e0c8dac0080d52b92b065ccd576b0adb86bca2366ea1aa11e"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/fresh-fourth-start.txt",
+      "integrity_sha256": "0a391331ab449c2904b9a1c339b91148805b6733ad18734a5027104ad6523892"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/fresh-mic-on.json",
+      "integrity_sha256": "dd406fbb2aa30f945a7c87c367e6db1200367d2b488c05f3817319588c20c788"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/fresh-mic-on.txt",
+      "integrity_sha256": "597f41b649477d3286f59a0deee49802bc52c95f8a875203bb8f2d63eb40cae9"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/fresh-three-segments.json",
+      "integrity_sha256": "d7abc8e8b515d1381fd0e85f1215d4eac7ba8e63cbb269e4cfff10ec3e259a34"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/fresh-three-segments.txt",
+      "integrity_sha256": "a3a1d60435ce5355439d8a675a473b1eff01d43109e74d0811075de939eaae26"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/fresh-withdraw-accept.json",
+      "integrity_sha256": "2af3dc11bd747d31c6913ee9c3bb73db41c71ba6f7941edd082e8c5b8b5b1f10"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/fresh-withdraw-accept.txt",
+      "integrity_sha256": "e675b328ec9b8d660299fc5bb993ac7171effcf17ac11911d30895db96159f5f"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/fresh-withdraw-click.json",
+      "integrity_sha256": "446b1b362f5a34522bdca0d4401b188a50e67eef448f6fc5982db70724fdb55d"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/fresh-withdraw-click.txt",
+      "integrity_sha256": "8146922abcf210f5bb16b9b101e64d3c8cdba80a5fd5052ea893656f60caea60"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/fresh-withdraw-diagnostics.json",
+      "integrity_sha256": "2eedd89b58d559ddc7f680769dbfdf7d38fd7a4b9d7d17e249fd324a2a3f6540"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/fresh-withdraw-phone.json",
+      "integrity_sha256": "f134d5d330e26e06821849906a1c43fc82511c496428c5296906ad532da56edd"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/fresh-withdraw-phone.txt",
+      "integrity_sha256": "b18388dfccdd003ac97b1f25aecdf5b5269324d9bf00433064134e9c7ea83bde"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/history-visible.json",
+      "integrity_sha256": "109dcf1bd1864f5feac951d0cc28047983a25828ae4729d631b62f104143f781"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/history-visible.txt",
+      "integrity_sha256": "8c058dc599ba0f3ab2b7ccd0266f8cadbb3c1a2ac639003ddcee8e38121bc961"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/mic-after-hmr.json",
+      "integrity_sha256": "fd0784c1051d20a0c2cefaaa96fd2017c284ba4826a5907787dbf0a06a6cd061"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/mic-after-hmr.txt",
+      "integrity_sha256": "b8f3874f2812a64fad158b204a0f599007eed5b2df83b927c59bc4dec2f44d42"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/mic-ready-recovery.json",
+      "integrity_sha256": "4e89cb5eb31077a12f23cd7c30e3306037839e6162fd298c75325a03c6c75d79"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/mic-ready-recovery.txt",
+      "integrity_sha256": "95fb9daa7850ed820709479a7da85996e501b83ceab2e1aa6b827d8a55343c39"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/mic-restored-recovery.json",
+      "integrity_sha256": "e975d5cd9cc1f4b39546f1e65ea9e52a4d9408c09182bc258f6cd836175fff4b"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/mic-restored-recovery.txt",
+      "integrity_sha256": "6b336a74fb94484b184c62b1e78140ef4bd339c7ef71e24103dfa18fdd97e242"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/normal-stop-states.json",
+      "integrity_sha256": "56053909ba51893af86755278f347bbf6878ea4346ec279c05c5edd1172f4711"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/normal-stop-states.txt",
+      "integrity_sha256": "c44d6646c7820fd5959a8126072e0221f42cb718f37dafd19b4357990f694683"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/offline-later.json",
+      "integrity_sha256": "c4ddf0e4b29aeb130a274ed49c014f4b6d8409dfdd6f15090e7d2157d106a17e"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/offline-later.txt",
+      "integrity_sha256": "cca4f8813fe1dbdce7b8e79cf2cf1c1a50686e202e0c343a570b7270ea42c84f"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/offline-off.json",
+      "integrity_sha256": "687ab24acc6581bc4926318e3b6be2243451ec5c500222f8301971511f9864dd"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/offline-off.txt",
+      "integrity_sha256": "6b0b891b1305f7184d9ad02e1bcdc4fbad87783ea7c45493acab01f5c448dfd6"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/offline-on.json",
+      "integrity_sha256": "e9a98289229808d193caef73de9f3d50311c8bfe2ed5ceb543b35b5dd870ddc5"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/offline-on.txt",
+      "integrity_sha256": "a19d48082eb122221d758f6e5021703f9c4aab603c474a67b3830f35bb435df7"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/offline-pc-state.json",
+      "integrity_sha256": "5c88eae6f7b1cca518298fbb3d5736762428dee09d5fd6f53bc7c121121a27dd"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/offline-pc-state.txt",
+      "integrity_sha256": "cca4f8813fe1dbdce7b8e79cf2cf1c1a50686e202e0c343a570b7270ea42c84f"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/offline-start.json",
+      "integrity_sha256": "03dd4c6d715ab45ae3e0e83fe0e2a8d053241c6ffda7e01653095a720b5dfb06"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/offline-start.txt",
+      "integrity_sha256": "881e6a9fd0f62b64fed587dc7a92e8ded1020e176bf70a6f9a1a33751dc34ce2"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/offline-state.json",
+      "integrity_sha256": "2d128d36d655561616a01b15e356ae85a1d8c549d889c831048decdf6dfe9a3f"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/offline-state.txt",
+      "integrity_sha256": "2cecb50282a06a1c2a5688d3dd517989acacab472e0c6518dcc5f475b9b37fbf"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/open-history.json",
+      "integrity_sha256": "9fceeed812e8e0205b01f9a3d7b7a8e6d90883e920d23c009d127d128b6d8b85"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/open-history.txt",
+      "integrity_sha256": "4743d7e5c92dcef9ee29e2d70a2c3ebdd0196d11dece4c7832911eae5a275a09"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/patient-b-three-segments.json",
+      "integrity_sha256": "20d77ca31bcff952284aa2f727326d597d268285733b8c58ce6d4c902884feac"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/patient-b-three-segments.txt",
+      "integrity_sha256": "b663c6c3f65a3048870430d56b8f2981efcd85bd567cc3e8bf5aa37b467e17ff"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/patient-switch.png",
+      "integrity_sha256": "5e72b6e51afffe9c67f7e5fcd16e8fa66b83687999d31919d7bdd3dfd756d25a"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/pause-for-exam.json",
+      "integrity_sha256": "e2fc8657341a19870f11e8344a5e29f5e0949ad5a13bf971ced2a930be4c0b3a"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/pause-for-exam.txt",
+      "integrity_sha256": "c028a291f8a61baf72626d598e10e99d46f36b4ed3b9d2215acaa169212773b6"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/pc-after-round-failure.json",
+      "integrity_sha256": "c7079b154a3ff98b4003f4643ce07beae2fa58710cf4a01a4f693b8c4714924d"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/pc-after-round-failure.txt",
+      "integrity_sha256": "c6efea177ced695ea29dece6396f73a4109caafb7a0268655eb17be1d5d48367"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/pc-mic-ready.json",
+      "integrity_sha256": "d0ca826354ca413a5acbbd98aecde7df716c67f3b8552413b2a120c3e26e1fdd"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/pc-mic-ready.txt",
+      "integrity_sha256": "f77f04712904264a24d26541508604e57381bc03a1f74561e419c035e5db7732"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/pc-online-no-mic.json",
+      "integrity_sha256": "1292d1c002a2058a974544604d8c2cb7845b00330a9ca4ad6bbd37999c266d20"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/pc-online-no-mic.txt",
+      "integrity_sha256": "ab33eaf47d29b7aaa4e1dc9df1d8d40937ad1984e1ec6bc3f4c9f4cf9cb94d4c"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/pc-ready-now.json",
+      "integrity_sha256": "363724ad07643a65e79fbeef1a1803a4419a579767d49905f1909650cb39570d"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/pc-ready-now.txt",
+      "integrity_sha256": "f77f04712904264a24d26541508604e57381bc03a1f74561e419c035e5db7732"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/pc-reload.json",
+      "integrity_sha256": "8e902a84fcd88fde8a6ee01ff003d081ca42b7b809ac9eed707d2eea639b17da"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/pc-reload.txt",
+      "integrity_sha256": "b8c6b59e4b292af246151ced3b410121aeb0b765ba15a2f0278a5d5fb5bee0d3"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/pc-start-ready.json",
+      "integrity_sha256": "3ee76a81dc9f7e7bfeef96a9d809a29a5f4fa1fd59db8b433284c175df5b364c"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/pc-start-ready.txt",
+      "integrity_sha256": "7c659a61492dd88fe2b7bf7b847a2c4115d6d704102ddd348d5b391425a065cf"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/phone-after-stop.json",
+      "integrity_sha256": "8052cbb47afbbcbe165de4814d4bd93886fe9522eb591eaf2b2f0eb16e63775c"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/phone-after-stop.txt",
+      "integrity_sha256": "2351d7293de92b3e101b07583ac4d969c0da876607026cd5ff7774569e3fc85e"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/phone-console.json",
+      "integrity_sha256": "a6d5a7136bca845ab07821f869744a2144e1c1a543da82944b20f0b7ad6679a6"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/phone-console.txt",
+      "integrity_sha256": "43be0adbf75e822f19500bec479ad355e2175bf3dd433cefeae9f0a28f15e56b"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/phone-enable-new.json",
+      "integrity_sha256": "1b821b3485a30860989a54eb3319e29f8120fba7e01ba5cef97ddf5209a3d8fa"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/phone-enable-new.txt",
+      "integrity_sha256": "2357264c1f5e314baaafeb92ae281a0cc4570eb58fbad95fb782c369a881d3bd"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/phone-enable-ok.json",
+      "integrity_sha256": "f10e646e4c5257160c749def5992380fe623bdde4077a1ad52cc85888acf4ecc"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/phone-enable-ok.txt",
+      "integrity_sha256": "2861fe3af0f7f20333403382dbd3fb02db0ec038e3c4171e247c408021f585aa"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/phone-enable.json",
+      "integrity_sha256": "14a1bf7269e11f43bd1fd9c82e1bbe5390c5a3b653e51ca5efa24addcbbf3dfe"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/phone-enable.txt",
+      "integrity_sha256": "58df69661f0135b09e3e35506776acfac936f6dd02bd5e54500ea0b039e451ca"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/phone-fresh-third.json",
+      "integrity_sha256": "7c1bdeee8be93ac2532b721f45d817e37dd787d16495fcce5067dcae363a0cf7"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/phone-fresh-third.txt",
+      "integrity_sha256": "784430ea4e48c9a9c72628524a36d3a459099f4c0b37b93e12624aef6bc684f6"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/phone-fresh.json",
+      "integrity_sha256": "b749f4393c617342b00eca91d5b6ecc350bda1fda388f262b98f9914690ef9d3"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/phone-fresh.txt",
+      "integrity_sha256": "697edf66b42a815da93c020f1d340c19da857214cd8790583e10a313661f19d4"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/phone-full-state.json",
+      "integrity_sha256": "ce245dc6cdae01a71e87dee3091b94da303c1e8edf96f55c91efb7091c1fcc56"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/phone-full-state.txt",
+      "integrity_sha256": "c5c8b5e68601804a10555fd5b625ca0b93f3d90abf490a5d1a9eb84db241ad5e"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/phone-observe.json",
+      "integrity_sha256": "2072eab4d60addd6b7dadfed7c1ac2e0aa4492a8b795fa8d4bf2590a73b7c8bd"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/phone-observe.txt",
+      "integrity_sha256": "39c03779a4c5c701f0305e332e12ffffe0c2cac0e0c74a910a5d6581af1cb7ae"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/phone-paused.json",
+      "integrity_sha256": "f1718229db0a232a43665e605ca53d458df9db08b7a7f300177d142c5d21334a"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/phone-paused.txt",
+      "integrity_sha256": "1f076b4e9f4ece1f9896662527a242c660d47a81bb803c0f41f8ef0550b3165a"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/phone-pre-enable.json",
+      "integrity_sha256": "66c25d50de3c79fe004ccf311a5d72fbf27490f4cb5a649ccb844383daca6cb9"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/phone-pre-enable.txt",
+      "integrity_sha256": "697edf66b42a815da93c020f1d340c19da857214cd8790583e10a313661f19d4"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/phone-processing-error.json",
+      "integrity_sha256": "a7f28d59abab78e2e5f6fd244d7ab082e561700c9c8fd35f48a90a04c937bd61"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/phone-processing-error.txt",
+      "integrity_sha256": "4d44dbb47e41b824a0824e52240244f994ed3cc4e4e10694d7b513b64e2af7e3"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/phone-reload.json",
+      "integrity_sha256": "336e212e3911d9420c7f64c9dbec878a0acc429fb70745c36d5252524f6c38b0"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/phone-reload.txt",
+      "integrity_sha256": "4fef619caf91a5e55c3e44d27c55ccf6503cef80fed09c70c408bb78a6b1192c"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/post-network-full.json",
+      "integrity_sha256": "8311fa4f9389655d5689cf8fdba6cbc19525f3062e6c5530398954bbb55dda70"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/post-network-full.txt",
+      "integrity_sha256": "688496b144f049dbeb2bc4cde7c57bacbe9422a388270b978c8495531a006cb0"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/post-network-pc.json",
+      "integrity_sha256": "ef412414b0be23a26cbf0ab6eaf59d1819449bf3289cd04b1071bccbc5109b40"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/post-network-pc.txt",
+      "integrity_sha256": "f19eb4f3056438dcd4c74c71a1ac08fb7ec2dee5bc88926ef0ecd74435b55fc5"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/post-network-pc.yml",
+      "integrity_sha256": "e3aed0f8a5f70978b030b012f40af013e046c666b259114c0f737fb50f8795a9"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/post-network-phone.yml",
+      "integrity_sha256": "8164058340df480783dc39950f1b442468c859eff9104111657cf67720a0e919"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/recovery-button-after-fix.json",
+      "integrity_sha256": "dc0512e01770b32f5ac05514f3d9d42d11887cb6fb4b422d6b81531e8ff8d352"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/recovery-button-after-fix.txt",
+      "integrity_sha256": "08a22170e205682f750a3d8f6ae75391000b7b6247305ba4a0e8256a2a9b8306"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/recovery-final-button.json",
+      "integrity_sha256": "8ea970bcf1236c2308dc87c2899862f960bd6b5dd53bdde13deae680592bb865"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/recovery-final-button.txt",
+      "integrity_sha256": "019fcdf2216e9ed564f5a86e836f4ba2089eb15ece4ca0dee4860a9a9b41a944"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/recovery-progress.json",
+      "integrity_sha256": "3b1927648d52d6a07eff667f1684c6cf85c4d9bce740ee0c605d309967b38bc4"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/recovery-progress.txt",
+      "integrity_sha256": "58e9cec2c5ae733c756724d3f7f5d162bbe0114e9fba819da05f16707cf5dc8e"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/recovery-withdraw.json",
+      "integrity_sha256": "1ce62d992a9b946a252ac5ec3b50a5f5055c711aedd712382dc090c5730abce8"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/recovery-withdraw.txt",
+      "integrity_sha256": "a32532e4e0673e075a88ea4edf6887abaa8bd0961b00399cd626f322f8b2dcbb"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/reload-after-source-update.json",
+      "integrity_sha256": "f469fe589a765693c6aaf5361fbcf071db6d31cd6d276594f697b646c7dc29c8"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/reload-after-source-update.txt",
+      "integrity_sha256": "9f56fa505d61a3e2e7fe03dd3663418f50a72cd9a3dc234ecb804c1ca236d988"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/reload-dedup.png",
+      "integrity_sha256": "e5c215b0efd4055ade863378030486c1201ffb6e00340d7e11a633b1b3157719"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/reload-switch.json",
+      "integrity_sha256": "a37b87607de2781b89b5144b9889ffc5286b8683a15f9eb7cd388510e0ab7d9e"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/reload-switch.txt",
+      "integrity_sha256": "75aee1c6cf1a4904a8055c952fac9f95f33cd314b8a15dde1c76ffe8fd8aba66"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/repair-retry.json",
+      "integrity_sha256": "4f883b753a865850c5091426071e672edda6f2e5af296ada1dec1b128644ff95"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/repair-retry.txt",
+      "integrity_sha256": "3cec759c3fba7acddd188754acb9c786fd4cc9e31693239cdff36e0b8ceda56c"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/repaired-phone.json",
+      "integrity_sha256": "a99bb6de0fd482a61021dd6e777b00548fcdb40a0469f6a80f92da0b21ceb26f"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/repaired-phone.txt",
+      "integrity_sha256": "8197d4aaab893555ec4ac597e697cb4589f98a82a0b89b9b44fa268d1aaa5d4d"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/repaired-state.json",
+      "integrity_sha256": "58a83303e663735cd6d6ec399dccc6af56c691fd7892c565b0e9fd8dee0dc8a3"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/repaired-state.txt",
+      "integrity_sha256": "de1898916eb18a97d486569f5b14c538855fac10c53ea11ea63a540dd6aa19c0"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/result-after-stop.json",
+      "integrity_sha256": "a440fbdb20acae768c6706e4bbcb819cdc14d4dce1e8894f0c04a2ab13314eed"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/result-after-stop.txt",
+      "integrity_sha256": "3c79da2378c5e882efe11fee4345273b3ded81ce830bf5504b00a855f8c9ed16"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/resume-after-exam.json",
+      "integrity_sha256": "54ea8babf583b901ce33ca4260ed0fca6444d5bf30a2867bac97c89bc351ee58"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/resume-after-exam.txt",
+      "integrity_sha256": "885ac62b2b6ca9dcc80389f042919a950b383d0fccaf3242a84daafad2c36fb2"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/segment-1.png",
+      "integrity_sha256": "2291d562c048d32ceb25d9ccd2fbe29c3cedd95f9b3e2cd05c7ddec6caa427de"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/segment-2.png",
+      "integrity_sha256": "449d74342a2d7ca7cd2dda92bed323066ab14e31eb29ecdd4982f214c0ccae65"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/segment-3.png",
+      "integrity_sha256": "b05a575c0aa0f756cfb6b03be7018db2fd21ed232158e59df18f75a99bc449ec"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/start-first.json",
+      "integrity_sha256": "f93d38a242423a62e673d7f6ed58eb0f4b1807eda1ce6c0c50f9b343b42cee6a"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/start-first.txt",
+      "integrity_sha256": "0a5a7c50012028f707b31aeffc645ea38bad691b3b5c4d0470a2dc3941ece7d6"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/stop-first.json",
+      "integrity_sha256": "6ccf65a152d2b6821cdf3d7dbfd7e2215a4bec0952f5458d71b723f856ed9c79"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/stop-first.txt",
+      "integrity_sha256": "8c2a7c24fd7891b81b7b257997b1447b8ad4cdeb77a7d6518d7a0d8cabae8557"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/third-pc-snapshot.json",
+      "integrity_sha256": "ecb762f630b1b5e823ee73ce122daee407e1c22a7a4e2cb70d7225a18f13d877"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/third-pc-snapshot.txt",
+      "integrity_sha256": "7c32514c6b54db8d121fc1466b9a82447fd72504fb97ce5dd89740d90e6b2c3b"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/third-phone-snapshot.json",
+      "integrity_sha256": "3d4d2fa20a0b4ace07d6ac0c8acefcf2191e5e0f2bf2087c02a590d08d681257"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/third-phone-snapshot.txt",
+      "integrity_sha256": "784430ea4e48c9a9c72628524a36d3a459099f4c0b37b93e12624aef6bc684f6"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/third-reload-phone.json",
+      "integrity_sha256": "c899df7563ba83dd4751949047b07941721619715da92f77faf3a6291d7562e8"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/third-reload-phone.txt",
+      "integrity_sha256": "a525399aca30c6159a17ed9ba8a8c60b9093ff8308d30113ccb74940aff0f7d1"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/third-reload.json",
+      "integrity_sha256": "10dc6cc589dca4d378017e2c64779701f6578bdd7dc16a0b46d9f48f0e307c6d"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/third-reload.txt",
+      "integrity_sha256": "f1ce795cc962c7b196f353611c08e3ea5aa615a73179e66d49dcef9bfc6754e8"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/three-segments-recovered.json",
+      "integrity_sha256": "9ed7d92645bfe36ba243ea84c22e9abf66284070561e7306afe08728a2501441"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/three-segments-recovered.txt",
+      "integrity_sha256": "d8e3ecd0a9d0d64d5350708ba9eb836f58e2f6f8d126489c4e1289e5acbaa7d7"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/three-segments.json",
+      "integrity_sha256": "ba3115c39587ef4db248b88f0698fcfc5c5414d35c0af90d63e3e9ec7d5be3d1"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/three-segments.txt",
+      "integrity_sha256": "dbbd30d5509d3e44b158c7700d5341777630492172a3a8b4d74efbba5a212952"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/withdraw-dialog.json",
+      "integrity_sha256": "2c35ac3d3efec0ae0f85345924e3bed8468324912fb565092391d94fb3d14a7e"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/withdraw-dialog.txt",
+      "integrity_sha256": "f8f31e068ac9ff7c2abb2d7882ca383e8dd7fb3f56c41a84b7790a058d9e4d1a"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/withdraw-later.json",
+      "integrity_sha256": "89bdc2af4d1f5a7d935c0bc39869877092f659a27e383502e048b03effe7edde"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/withdraw-later.txt",
+      "integrity_sha256": "7beb02fcbb6359b2549d87234e756d9fb0aeccca3072632fc0a7a8011990abdd"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/withdraw-phone.json",
+      "integrity_sha256": "9c3750f55744daef000f107938671d7657c599f4da611db92c5996accd8cbdc6"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/withdraw-phone.txt",
+      "integrity_sha256": "3c2ed089683d6fcc275fa5a23f0ee31de7a6c1ea90edba8eab9ff864753add10"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/withdraw-result.json",
+      "integrity_sha256": "ae15df14f852a1475b31289ccb4c955b764b4b81b690b7d366635459fabd9b28"
+    },
+    {
+      "uri": "repo://output/playwright/aci0360/evidence/withdraw-result.txt",
+      "integrity_sha256": "d25e8a3638f580977b23cc9520d1e6c7ad9945ce1a971570bb82d4a80c8f3dff"
+    }
+  ],
+  "integrity_sha256": "5e70d0e5e16e3ccebb9192794a545cb2a7b3a108d06b9685c107f7e4aa6718d3"
+}

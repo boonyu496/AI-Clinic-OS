@@ -1,0 +1,36 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0360-scribe-simple-flow/Clinic Management System/services/integration
+
+ ❯ src/routes/clinical-scribe-capture.test.ts (15 tests | 1 failed) 495ms
+     × arms, records, uploads contiguous WAV, finalizes once, and exposes only a draft 303ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/routes/clinical-scribe-capture.test.ts > ACI-0226 remote clinical scribe capture > arms, records, uploads contiguous WAV, finalizes once, and exposes only a draft
+AssertionError: expected 409 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 409
+
+ ❯ src/routes/clinical-scribe-capture.test.ts:194:32
+    192|       payload: { action: "RESUME", expectedVersion: session.version },
+    193|     });
+    194|     expect(resumed.statusCode).toBe(200);
+       |                                ^
+    195|     expect(resumed.json().data.session).toMatchObject({
+    196|       status: "RECORDING",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 28 passed (29)
+   Start at  22:57:43
+   Duration  2.43s (transform 2.19s, setup 0ms, import 3.39s, tests 971ms, environment 0ms)
+
+undefined
+C:\Users\陈雨\.codex\worktrees\aci0360-scribe-simple-flow\Clinic Management System\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/routes/clinical-scribe-capture.test.ts src/routes/clinical-scribe.test.ts

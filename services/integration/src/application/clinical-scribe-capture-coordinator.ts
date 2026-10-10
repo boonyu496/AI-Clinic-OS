@@ -161,6 +161,7 @@ export class ClinicalScribeCaptureCoordinator {
   heartbeat(
     input: Identity & {
       deviceId: string;
+      microphoneReady?: boolean;
       acknowledgement?: {
         sessionId?: string | undefined;
         encounterId?: string | undefined;

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--filter",
+    "@ai-clinic/doctor-web",
+    "exec",
+    "vitest",
+    "run",
+    "src/RemoteClinicalScribeCard.test.tsx",
+    "src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx",
+    "src/ClinicalScribeCapturePage.test.tsx"
+  ],
+  "exit_code": 0,
+  "log": "repo://.agents/work-items/evidence/ACI-0360-tests/frontend-round3.txt"
+}

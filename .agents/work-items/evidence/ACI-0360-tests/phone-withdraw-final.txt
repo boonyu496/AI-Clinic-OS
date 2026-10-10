@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0360-scribe-simple-flow/Clinic Management System/apps/doctor-web
+
+
+ Test Files  2 passed (2)
+      Tests  58 passed (58)
+   Start at  23:11:53
+   Duration  55.26s (transform 274ms, setup 782ms, import 482ms, tests 56.56s, environment 3.51s)
+

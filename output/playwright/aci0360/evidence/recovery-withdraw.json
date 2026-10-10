@@ -1,0 +1,11 @@
+{
+  "session": "pc",
+  "command": [
+    "run-code",
+    "--filename",
+    "output/playwright/aci0360/recovery-withdraw.cjs"
+  ],
+  "exit_code": 0,
+  "recorded_at": "2026-10-10T23:02:07.634575",
+  "classification": "SYNTHETIC_TEST_ONLY"
+}

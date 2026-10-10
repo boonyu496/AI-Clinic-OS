@@ -1,0 +1,291 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0360-scribe-simple-flow/Clinic Management System/apps/doctor-web
+
+ ❯ src/RemoteClinicalScribeCard.test.tsx (23 tests | 23 failed) 93ms
+     × decodes the QR actually rendered by the connection dialog to this site's exact capture URL 33ms
+     × refuses timeout recovery after offline preflight changes 5ms
+     × refuses timeout recovery after other-patient preflight changes 4ms
+     × refuses timeout recovery after other-session preflight changes 3ms
+     × refuses timeout recovery after withdrawn preflight changes 3ms
+     × ignores an old timeout preflight after the workspace changes encounter 2ms
+     × clears the previous adoption and loads an empty draft for a new session in the same encounter 2ms
+     × clears adopted facts after withdrawing consent 2ms
+     × guides a timed out PAUSED session through only an explicit valid recovery action 3ms
+     × guides a timed out RECORDING session through only an explicit valid recovery action 2ms
+     × requires patient verification and versioned consent before starting the ready phone 5ms
+     × shows only allowed draft fields with provenance and adopts into the manual draft callback 3ms
+     × explains empty extracted content and prevents adoption ({"fields":[]}) 2ms
+     × explains empty extracted content and prevents adoption ({"fields":[{"field":"CHIEF_COMPLAINT","text":" \n ","sourceSpanIds":[],"uncertaintyPreserved":false}]}) 2ms
+     × omits unavailable provenance, retains uncertainty and waits for editor acknowledgement 2ms
+     × ignores a late draft from the previous encounter 2ms
+     × synchronizes the open encounter and desensitized patient label to live phone 2ms
+     × synchronizes updated desensitized label when doctor switches patient 2ms
+     × retires the matching timed-out session after a fresh phone recovers 2ms
+     × clears only an old command timeout when fresh READY and closed session converge 2ms
+     × keeps audit failures visible despite a healthy phone 2ms
+     × does not enable START for a persisted READY with heartbeat older than ten seconds 2ms
+   × ACI0359 requires preserving the current extraction, then explicitly continues the same encounter 2ms
+ ❯ src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx (10 tests | 1 failed) 1301ms
+     × preserves doctor text, gives a visible reason and retries after the doctor clears the segment 99ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 24 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > decodes the QR actually rendered by the connection dialog to this site's exact capture URL
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > refuses timeout recovery after offline preflight changes
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > refuses timeout recovery after other-patient preflight changes
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > refuses timeout recovery after other-session preflight changes
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > refuses timeout recovery after withdrawn preflight changes
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > ignores an old timeout preflight after the workspace changes encounter
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > clears the previous adoption and loads an empty draft for a new session in the same encounter
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > clears adopted facts after withdrawing consent
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > guides a timed out PAUSED session through only an explicit valid recovery action
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > guides a timed out RECORDING session through only an explicit valid recovery action
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > requires patient verification and versioned consent before starting the ready phone
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > shows only allowed draft fields with provenance and adopts into the manual draft callback
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > explains empty extracted content and prevents adoption ({"fields":[]})
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > explains empty extracted content and prevents adoption ({"fields":[{"field":"CHIEF_COMPLAINT","text":" \n ","sourceSpanIds":[],"uncertaintyPreserved":false}]})
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > omits unavailable provenance, retains uncertainty and waits for editor acknowledgement
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > ignores a late draft from the previous encounter
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > synchronizes the open encounter and desensitized patient label to live phone
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > synchronizes updated desensitized label when doctor switches patient
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > ACI0358 PC presence recovery > retires the matching timed-out session after a fresh phone recovers
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > ACI0358 PC presence recovery > clears only an old command timeout when fresh READY and closed session converge
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > ACI0358 PC presence recovery > keeps audit failures visible despite a healthy phone
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > ACI0358 PC presence recovery > does not enable START for a persisted READY with heartbeat older than ten seconds
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > ACI0359 requires preserving the current extraction, then explicitly continues the same encounter
+Error: [vitest] No "getClinicalScribeSessionHistory" export is defined on the "./api/clinic-api" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+
+vi.mock(import("./api/clinic-api"), async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    // your mocked methods
+  }
+})
+
+ ❯ src/RemoteClinicalScribeCard.tsx:203:10
+    201|   useEffect(() => {
+    202|     let cancelled = false;
+    203|     void getClinicalScribeSessionHistory(encounterId).then(history => {
+       |          ^
+    204|       if (cancelled) return;
+    205|       setSegments(history);
+ ❯ Object.react_stack_bottom_frame ../../node_modules/.pnpm/react-dom@19.2.8_react@19.2.8/node_modules/react-dom/cjs/react-dom-client.development.js:25989:20
+ ❯ runWithFiberInDEV ../../node_modules/.pnpm/react-dom@19.2.8_react@19.2.8/node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ commitHookEffectListMount ../../node_modules/.pnpm/react-dom@19.2.8_react@19.2.8/node_modules/react-dom/cjs/react-dom-client.development.js:13249:29
+ ❯ commitHookPassiveMountEffects ../../node_modules/.pnpm/react-dom@19.2.8_react@19.2.8/node_modules/react-dom/cjs/react-dom-client.development.js:13336:11
+ ❯ commitPassiveMountOnFiber ../../node_modules/.pnpm/react-dom@19.2.8_react@19.2.8/node_modules/react-dom/cjs/react-dom-client.development.js:15484:13
+ ❯ recursivelyTraversePassiveMountEffects ../../node_modules/.pnpm/react-dom@19.2.8_react@19.2.8/node_modules/react-dom/cjs/react-dom-client.development.js:15439:11
+ ❯ commitPassiveMountOnFiber ../../node_modules/.pnpm/react-dom@19.2.8_react@19.2.8/node_modules/react-dom/cjs/react-dom-client.development.js:15519:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/24]⎯
+
+ FAIL  src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx > real workspace scribe adoption > preserves doctor text, gives a visible reason and retries after the doctor clears the segment
+TestingLibraryElementError: Unable to find an element with the text: /未回填：已保留医生填写的内容/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"医生工作台"[39m
+      [33mclass[39m=[32m"doctor-workspace visit-screen"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"patient-safety-header-title"[39m
+        [33mclass[39m=[32m"visit-patient-strip v4-patient-strip"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-patient-strip__top"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-patient-strip__info"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"visit-patient-strip__identity v4-patient-identity-gold"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"visit-patient-strip__avatar v4-patient-avatar"[39m
+              [36m>[39m
+                [0m合[0m
+              [36m</span>[39m
+              [36m<h2[39m
+                [33mid[39m=[32m"patient-safety-header-title"[39m
+              [36m>[39m
+                [0m合成患者[0m
+              [36m</h2>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"v4-patient-tag v4-tag-demographics"[39m
+              [36m>[39m
+                [0m未知[0m
+                [0m ·[0m
+                [0m [0m
+                [0m未记录[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"v4-patient-tag v4-tag-mrn"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"v4-mrn-label"[39m
+                [36m>[39m
+                  [0m病历号: [0m
+                [36m</span>[39m
+                [36m<span>[39m
+                  [0m未登记[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"v4-patient-pill"[39m
+              [36m>[39m
+                [0m医保状态未知[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"v4-patient-pill v4-pill--allergy-pending"[39m
+              [36m>[39m
+                [0m! [0m
+                [0m过敏史待核实[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"visually-hidden"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"clinic-status clinic-status--success"[39m
+                [36m>[39m
+                  [0m✓ 身份已人工确认[0m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"clinic-status clinic-status--warning"[39m
+                [36m>[39m
+                  [0m过敏史待核实[0m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"clinic-status clinic-status--warning"[39m
+                [36m>[39m
+                  [0m诊断待确认[0m
+                [36m</span>[39m
+                [0m当前数据来自受范围保护的临床来源；本接诊已通过服务端人工确认门禁。确认回执不是 Patient 临床事实。[0m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-vitals-gold-strip"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"v4-vital-item"[39m
+            [36m>[39m
+              [0m生命体征来源不可用，未当作正常。[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-visit-timer-pill"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"v4-status-dot-pulse v4-pulse--green"[39m
+            [36m/>[39m
+            [36m<span[39m
+              [33mid[39m=[32m"visit-header-timer-status"[39m
+            [36m>[39m
+              [0m普通就诊 · 00:08:42[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<details[39m
+        [33mclass[39m=[32m"visit-workflow-details v4-stepper-drawer"[39m
+      [36m>[39m
+        [36m<summary>[39m
+          [0m接诊步骤与完整状态[0m
+        [36m</summary>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-stepper-bar"[39m
+        [36m>[39m
+          [36m<ol[39m
+            [33maria-label[39m=[32m"接诊工作区"[39m
+            [33mclass[39m=[32m"visit-stepper"[39m
+          [36m>[39m
+            [36m<li[39m
+              [33mclass[39m=[32m"visit-stepper__item visit-stepper__item--warning visit-stepper__item--current"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-current[39m=[32m"step"[39m
+                [33mclass[39m=[32m"visit-stepper__button"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"visit-stepper__index"[39m
+                [36m>[39m
+                  [0m1[0m
+                [36m</span>[39m
+                [36m<span>[39m
+                  [36m<span>[39m
+                    [0m病历与诊断[0m
+                  [36m</span>[39m
+                  [36m<span>[39m
+                    [0m书写病历并确认诊断[0m
+                  [36m</span>[39m
+                [36m</span>[39m
+              [36m</button>[39m
+            [36m</li>[39m
+            [36m<li[39m
+              [33mclass[39m=[32m"visit-stepper__item visit-stepper__item--warning"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"visit-stepper__button"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"visit-stepper__index"[39m
+                [36m>[39m
+                  [0m2[0m
+                [36m</span>[39m
+                [36m<span>[39m
+                  [36m<span>[39m
+                    [0m处方[0m
+                  [36m</span>[39m
+                  [36m<span>[39m
+                    [0m开具并签署正式处方[0m
+                  [36m</span>[39m
+                [36m</span>[39m
+              [36m</button>[39m
+            [36m</li>[39m
+            [36m<li[39m
+              [33mclass[39m=[32m"visit-stepper__item visit-stepper__item--warning"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"visit-stepper__button"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"visit-stepper__index"[39m
+                [36m>[39m
+                  [0m3[0m
+                [36m</span>[39m
+                ...
+ ❯ Object.getElementError ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx:219:14
+    217|     expect(screen.getByLabelText("主诉与现病史")).toHaveValue("医生已写内容");
+    218|     expect(
+    219|       screen.getByText(/未回填：已保留医生填写的内容/),
+       |              ^
+    220|     ).toBeInTheDocument();
+    221|     expect(api.saveEncounterNoteDraft).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/24]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  24 failed | 37 passed (61)
+   Start at  22:20:32
+   Duration  46.92s (transform 500ms, setup 1.11s, import 767ms, tests 45.81s, environment 4.88s)
+
+undefined
+C:\Users\陈雨\.codex\worktrees\aci0360-scribe-simple-flow\Clinic Management System\apps\doctor-web:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/RemoteClinicalScribeCard.test.tsx src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx src/ClinicalScribeCapturePage.test.tsx

@@ -1,0 +1,15 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--filter",
+    "@ai-clinic/doctor-web",
+    "exec",
+    "vitest",
+    "run",
+    "src/ClinicalScribeCapturePage.test.tsx",
+    "src/RemoteClinicalScribeCard.test.tsx"
+  ],
+  "exit_code": 0,
+  "log": "repo://.agents/work-items/evidence/ACI-0360-tests/phone-withdraw-final.txt"
+}

@@ -165,6 +165,9 @@ function ManualNoteDraft({
   const contextVersion = useRef(0);
   const [scribeFilled, setScribeFilled] = useState(false);
   const appendedSources = useRef(new Set<string>());
+  const pendingSources = useRef(
+    new Map<string, { sessionId: string; draftId: string; version: number }>(),
+  );
   const working = workingKind !== undefined;
   const readOnly =
     formalState === "confirmed" || formalState === "entered_in_error";
@@ -178,6 +181,7 @@ function ManualNoteDraft({
     setFormalState("none");
     setScribeFilled(false);
     appendedSources.current.clear();
+    pendingSources.current.clear();
     setWorkingKind(undefined);
     contextVersion.current += 1;
     editVersion.current = 0;
@@ -196,6 +200,15 @@ function ManualNoteDraft({
         setAssessment(draft?.assessment ?? "");
         setPlan(draft?.plan ?? "");
         setSavedVersion(draft?.version);
+        for (const source of draft?.scribeSources ?? [])
+          appendedSources.current.add(
+            JSON.stringify([
+              encounter.id,
+              source.sessionId,
+              source.draftId,
+              source.version,
+            ]),
+          );
         setDirty(false);
         setFormalState(nextFormal);
         setDraftLoadState("ready");
@@ -243,15 +256,24 @@ function ManualNoteDraft({
         Boolean(facts.subjective?.trim() || facts.objective?.trim())
       ) {
         appendedSources.current.add(options.sourceKey);
+        const [sourceEncounter, sessionId, draftId, version] = JSON.parse(
+          options.sourceKey,
+        ) as [string, string, string, number];
+        if (sourceEncounter === encounter.id)
+          pendingSources.current.set(options.sourceKey, {
+            sessionId,
+            draftId,
+            version,
+          });
       }
-      if (!merged.changed) {
+      if (!merged.changed && !options) {
         const alreadyPresent =
           Boolean(facts.subjective?.trim() || facts.objective?.trim()) &&
           (!facts.subjective?.trim() ||
             subjective.trim() === facts.subjective.trim()) &&
           (!facts.objective?.trim() ||
             objective.trim() === facts.objective.trim());
-        return alreadyPresent || options?.mode === "APPEND"
+        return alreadyPresent
           ? { outcome: "ALREADY_PRESENT" }
           : {
               outcome: "BLOCKED",
@@ -268,6 +290,9 @@ function ManualNoteDraft({
       const submittedEditVersion = editVersion.current;
       const submittedContextVersion = contextVersion.current;
       const payload = {
+        ...(pendingSources.current.size
+          ? { scribeSources: [...pendingSources.current.values()] }
+          : {}),
         ...(merged.subjective.trim()
           ? { subjective: merged.subjective.trim() }
           : {}),
@@ -292,6 +317,15 @@ function ManualNoteDraft({
         .then((note) => {
           if (contextVersion.current !== submittedContextVersion) return;
           setSavedVersion(note.version);
+          for (const source of payload.scribeSources ?? [])
+            pendingSources.current.delete(
+              JSON.stringify([
+                encounter.id,
+                source.sessionId,
+                source.draftId,
+                source.version,
+              ]),
+            );
           if (editVersion.current !== submittedEditVersion) return;
           const nextFormal = displayStateFromNote(note.formalState, true);
           setDirty(false);
@@ -359,6 +393,9 @@ function ManualNoteDraft({
     setError(undefined);
     try {
       const payload = {
+        ...(pendingSources.current.size
+          ? { scribeSources: [...pendingSources.current.values()] }
+          : {}),
         ...(subjective.trim() ? { subjective: subjective.trim() } : {}),
         ...(objective.trim() ? { objective: objective.trim() } : {}),
         ...(assessment.trim() ? { assessment: assessment.trim() } : {}),
@@ -378,6 +415,15 @@ function ManualNoteDraft({
       );
       const nextFormal = displayStateFromNote(note.formalState, true);
       setSavedVersion(note.version);
+      for (const source of payload.scribeSources ?? [])
+        pendingSources.current.delete(
+          JSON.stringify([
+            encounter.id,
+            source.sessionId,
+            source.draftId,
+            source.version,
+          ]),
+        );
       setDirty(false);
       setFormalState(nextFormal);
       onWorkflowState("saved");

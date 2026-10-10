@@ -6,7 +6,7 @@ export interface ScribeWorkingNoteFacts {
 }
 
 export interface ScribeWorkingNoteAdoptionOptions {
-  mode: "APPEND";
+  mode: "APPEND" | "FILL_EMPTY";
   sourceKey: string;
 }
 

@@ -1,0 +1,1 @@
+async(page)=>{await page.getByRole('button',{name:'续问诊录音',exact:true}).click();await page.getByRole('button',{name:'⏸ 暂停',exact:true}).waitFor();return {classification:'SYNTHETIC_TEST_ONLY',fourth_recording:'STARTED'};}

@@ -1,0 +1,13 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--filter",
+    "@ai-clinic/doctor-web",
+    "--filter",
+    "@ai-clinic/integration",
+    "typecheck"
+  ],
+  "exit_code": 0,
+  "log": "repo://.agents/work-items/evidence/ACI-0360-tests/typecheck-final.txt"
+}

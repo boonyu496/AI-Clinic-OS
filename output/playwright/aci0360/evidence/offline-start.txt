@@ -1,0 +1,10 @@
+### Ran Playwright code
+```js
+await page.getByRole('button', { name: '续问诊录音' }).click();
+```
+### Page
+- Page URL: http://127.0.0.1:5180/
+- Page Title: ACI0360 合成接诊走查
+- Console: 10 errors, 0 warnings
+### Snapshot
+- [Snapshot](.playwright-cli\page-2026-10-10T14-55-31-891Z.yml)

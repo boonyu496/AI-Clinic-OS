@@ -43,3 +43,7 @@ STOP 等实际录音停止事件后独立确认 UPLOADING，再等待本次及�
 ## ACI-0359 W11停止与续问诊后继（候选）
 
 旧ack返回新指令；每段session独立重置；同Encounter显式续问诊与追加未确认草稿，不自动确认/覆盖原文。无迁移/API字段变更，见[诊断与复验](./governance/ACI-0359-SCRIBE-CONTINUATION.md)。旧R2/接受与全W11门禁保持。
+
+## ACI-0360 W11分段短流程后继（候选）
+
+心跳可选microphoneReady省略视为false，服务端新段须有效麦克风；GET既有sessions路径返回作用域内最近100段元数据及读取审计。note-draft可选scribeSources存精确session/draft/version，核来源/未撤回/当前Patient/版本/重复并与正文审计原子保存；手工编辑保留原来源。未采纳也能显式续问诊，历史可回看，单按钮追加未确认草稿。0076历史正文不改；正式确认、同意、音频保留、患者确认等边界不变。[范围与复验](governance/ACI-0360-SCRIBE-SIMPLE-FLOW.md)仅实施者本地合成/真实PG证据，非最终或生产验收。

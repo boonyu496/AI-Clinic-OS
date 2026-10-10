@@ -1117,3 +1117,115 @@ it(
     ).toBe(2000);
   },
 );
+
+it(
+  "ACI0360 hidden page acknowledges interruption after the START command has already cleared",
+  { timeout: 15000 },
+  async () => {
+    api.heartbeatClinicalScribeCaptureDevice
+      .mockResolvedValueOnce({ device: readyDevice() })
+      .mockResolvedValue({ device: readyDevice(), run: captureRun(START_CMD) });
+    render(<ClinicalScribeCapturePage />);
+    fireEvent.click(screen.getByRole("button", { name: "启用麦克风并待命" }));
+    await waitFor(() => screen.getByText("录音中"), { timeout: HB_TIMEOUT });
+    api.heartbeatClinicalScribeCaptureDevice.mockResolvedValue({
+      device: readyDevice(),
+      run: { ...captureRun(), acknowledgedCommandVersion: 1 },
+    });
+    await new Promise((r) => setTimeout(r, 1100));
+    Object.defineProperty(document, "visibilityState", {
+      configurable: true,
+      value: "hidden",
+    });
+    document.dispatchEvent(new Event("visibilitychange"));
+    await waitFor(
+      () =>
+        expect(api.heartbeatClinicalScribeCaptureDevice).toHaveBeenCalledWith(
+          expect.objectContaining({
+            microphoneReady: false,
+            acknowledgement: expect.objectContaining({
+              sessionId: "session-001",
+              encounterId: "encounter-001",
+              commandVersion: 1,
+              state: "INTERRUPTED",
+            }),
+          }),
+        ),
+      { timeout: HB_TIMEOUT },
+    );
+  },
+);
+it(
+  "ACI0360 finalization failure preserves the server processing phase instead of acknowledging FAILED",
+  { timeout: 15000 },
+  async () => {
+    const stop = { ...START_CMD, version: 2, action: "STOP" as CommandAction };
+    api.heartbeatClinicalScribeCaptureDevice
+      .mockResolvedValueOnce({ device: readyDevice() })
+      .mockResolvedValueOnce({
+        device: readyDevice(),
+        run: captureRun(START_CMD),
+      })
+      .mockResolvedValue({ device: readyDevice(), run: captureRun(stop) });
+    api.finalizeClinicalScribeCapture.mockRejectedValue(
+      new Error("controlled provider unavailable"),
+    );
+    render(<ClinicalScribeCapturePage />);
+    fireEvent.click(screen.getByRole("button", { name: "启用麦克风并待命" }));
+    await screen.findByText(
+      "controlled provider unavailable",
+      {},
+      { timeout: 10000 },
+    );
+    expect(screen.getByText("提炼暂不可用")).toBeTruthy();
+    await new Promise((r) => setTimeout(r, 1100));
+    expect(
+      api.heartbeatClinicalScribeCaptureDevice.mock.calls.some(
+        (call) => call[0].acknowledgement?.state === "FAILED",
+      ),
+    ).toBe(false);
+    expect(
+      api.heartbeatClinicalScribeCaptureDevice.mock.calls.some(
+        (call) => call[0].acknowledgement?.state === "UPLOADING",
+      ),
+    ).toBe(true);
+  },
+);
+
+it(
+  "ACI0360 withdrawal freezes already reported duration and discards audio even when capture is interrupted",
+  { timeout: 15000 },
+  async () => {
+    let clock = 1000;
+    vi.spyOn(performance, "now").mockImplementation(() => clock);
+    await startBoundCapture();
+    clock = 5000;
+    const withdrawal = {
+      ...START_CMD,
+      version: 2,
+      action: "WITHDRAW_CONSENT" as CommandAction,
+    };
+    api.heartbeatClinicalScribeCaptureDevice.mockResolvedValue({
+      device: boundDevice(),
+      run: {
+        ...captureRun(withdrawal),
+        state: "INTERRUPTED",
+        activeRecordingMs: 4000,
+      },
+    });
+    await screen.findByText(/录音同意已撤回/, {}, { timeout: HB_TIMEOUT });
+    await waitFor(
+      () =>
+        expect(api.heartbeatClinicalScribeCaptureDevice).toHaveBeenCalledWith(
+          expect.objectContaining({
+            acknowledgement: expect.objectContaining({
+              state: "CONSENT_WITHDRAWN",
+              activeRecordingMs: 4000,
+            }),
+          }),
+        ),
+      { timeout: HB_TIMEOUT },
+    );
+    expect(api.uploadClinicalScribeAudioChunk).not.toHaveBeenCalled();
+  },
+);

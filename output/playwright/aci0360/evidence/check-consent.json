@@ -1,0 +1,10 @@
+{
+  "session": "pc",
+  "command": [
+    "check",
+    "f2e205"
+  ],
+  "exit_code": 0,
+  "recorded_at": "2026-10-10T22:35:46.909901",
+  "classification": "SYNTHETIC_TEST_ONLY"
+}

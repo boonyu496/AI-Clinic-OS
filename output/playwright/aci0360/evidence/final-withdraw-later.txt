@@ -1,0 +1,31 @@
+### Page
+- Page URL: http://127.0.0.1:5180/scribe-capture
+- Page Title: ACI0360 合成接诊走查
+### Snapshot
+```yaml
+- main [ref=f9e3]:
+  - generic [ref=f9e5]:
+    - generic [ref=f9e6]: AI
+    - generic [ref=f9e7]:
+      - heading "手机采音端" [level=1] [ref=f9e8]
+      - generic [ref=f9e9]: Clinic OS · 无线高灵敏度医患对谈麦克风
+  - region "当前对接患者信息" [ref=f9e10]:
+    - generic [ref=f9e11]: 合
+    - generic [ref=f9e12]:
+      - generic [ref=f9e13]:
+        - generic [ref=f9e14]: 合***甲
+        - generic [ref=f9e47]: 已对接
+      - generic [ref=f9e15]: 电脑端切换患者时，本页将秒级自动漫游同步
+  - generic [ref=f9e16]:
+    - generic [ref=f9e17]: 待命
+    - generic "活动录音时长 00 分 00 秒" [ref=f9e20]: 00:00
+    - generic [ref=f9e38]:
+      - strong [ref=f9e39]: 采音设备在线。请保持本页在前台并接通电源。
+      - text: 开始采音、暂停、继续和生成病历草稿均由电脑工作台控制。
+  - generic [ref=f9e41]:
+    - generic [ref=f9e42]:
+      - generic [ref=f9e43]: 💡 屏幕常亮已请求
+      - generic [ref=f9e44]: "🔒 加密已上传: 0 分片"
+      - generic [ref=f9e45]: ⚡ 设备连接已确认
+    - paragraph [ref=f9e46]: 音频仅在工作层短期分片缓存 · 按批准的保留策略到期删除 · 绝不自动生成处方或正式医疗签署
+```

@@ -54,6 +54,7 @@ export interface QueueCaptureCommandInput extends ReadCaptureRunInput {
 export interface CaptureHeartbeatInput extends CaptureIdentity {
   deviceId: string;
   occurredAt: string;
+  microphoneReady?: boolean;
   acknowledgement?: {
     sessionId?: string | undefined;
     encounterId?: string | undefined;

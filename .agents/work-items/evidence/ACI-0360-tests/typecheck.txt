@@ -1,0 +1,10 @@
+Scope: 2 of 6 workspace projects
+services/integration typecheck$ tsc --noEmit
+apps/doctor-web typecheck$ tsc --noEmit
+services/integration typecheck: Done
+apps/doctor-web typecheck: src/pages/DoctorWorkspacePanel.tsx(259,43): error TS2339: Property 'mode' does not exist on type 'never'.
+apps/doctor-web typecheck: src/pages/DoctorWorkspacePanel.tsx(442,28): error TS2304: Cannot find name 'payload'.
+apps/doctor-web typecheck: Failed
+C:\Users\陈雨\.codex\worktrees\aci0360-scribe-simple-flow\Clinic Management System\apps\doctor-web:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @ai-clinic/doctor-web@0.2.0 typecheck: `tsc --noEmit`
+Exit status 2

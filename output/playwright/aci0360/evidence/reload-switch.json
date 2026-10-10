@@ -1,0 +1,11 @@
+{
+  "session": "pc",
+  "command": [
+    "run-code",
+    "--filename",
+    "output/playwright/aci0360/reload-switch.cjs"
+  ],
+  "exit_code": 0,
+  "recorded_at": "2026-10-10T22:53:53.510525",
+  "classification": "SYNTHETIC_TEST_ONLY"
+}

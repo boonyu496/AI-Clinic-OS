@@ -49,6 +49,7 @@ withPostgres("W11 real PostgreSQL recording retention and recovery", () => {
     });
     database = new PostgresSqlDatabase(scopedPool);
     for (const name of [
+      "0002_create_encounter_note_draft.sql",
       "0012_create_clinical_scribe_session.sql",
       "0019_create_staff_identity_lifecycle.sql",
       "0031_clinic_scribe_runtime_custody.sql",
@@ -59,6 +60,7 @@ withPostgres("W11 real PostgreSQL recording retention and recovery", () => {
       "0042_clinical_scribe_remote_capture.sql",
       "0074_clinical_scribe_device_active_encounter.sql",
       "0075_clinical_scribe_binding_safety.sql",
+      "0076_clinical_scribe_visit_segments.sql",
     ]) {
       await database.query(
         await readFile(

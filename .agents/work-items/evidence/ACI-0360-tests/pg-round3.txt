@@ -1,0 +1,110 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0360-scribe-simple-flow/Clinic Management System/services/integration
+
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts (32 tests | 8 failed) 14620ms
+     × ACI0360 refuses online-only microphone START, reports fresh readiness and expires it 383ms
+     × ACI0360 atomically persists source with the note and replays an ambiguous successful save 367ms
+     × ACI0360 source other-tenant fails closed without saving content or provenance 388ms
+     × ACI0360 source other-encounter fails closed without saving content or provenance 386ms
+     × ACI0360 source withdrawn fails closed without saving content or provenance 389ms
+     × ACI0360 source wrong-version fails closed without saving content or provenance 399ms
+     × ACI0360 audit failure rolls back both note and source, then retry succeeds 429ms
+     × ACI0360 session history remains encounter and tenant scoped with read audit 406ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 refuses online-only microphone START, reports fresh readiness and expires it
+AssertionError: expected { …(6) } to match object { state: 'READY', …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "microphoneReady": false,
+-   "state": "READY",
++   "state": "BUSY",
+  }
+
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts:903:30
+    901|       await seedRun(); await db.query("DELETE FROM clinical_scribe_cap…
+    902|       const input={...identity,deviceId,sessionId:oldSessionId,encount…
+    903|       expect(await device()).toMatchObject({state:"READY",microphoneRe…
+       |                              ^
+    904|       await expect(repository.bindRun(input)).rejects.toMatchObject({c…
+    905|       await repository.heartbeat({...identity,deviceId,microphoneReady…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 atomically persists source with the note and replays an ambiguous successful save
+error: column "transcript_idempotency_key_hash" of relation "clinical_scribe_transcript" does not exist
+ ❯ ../../node_modules/.pnpm/pg-pool@3.14.0_pg@8.23.0/node_modules/pg-pool/index.js:45:11
+ ❯ PostgresSqlDatabase.query src/database/encounter-note-repository.ts:169:20
+    167|     values: readonly unknown[],
+    168|   ): Promise<{ rows: Row[] }> {
+    169|     const result = await this.pool.query(text, [...values]);
+       |                    ^
+    170|     return result as unknown as { rows: Row[] };
+    171|   }
+ ❯ source src/database/clinical-scribe-capture-binding.postgres.test.ts:913:7
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts:919:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 source other-tenant fails closed without saving content or provenance
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 source other-encounter fails closed without saving content or provenance
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 source withdrawn fails closed without saving content or provenance
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 source wrong-version fails closed without saving content or provenance
+error: column "transcript_idempotency_key_hash" of relation "clinical_scribe_transcript" does not exist
+ ❯ ../../node_modules/.pnpm/pg-pool@3.14.0_pg@8.23.0/node_modules/pg-pool/index.js:45:11
+ ❯ PostgresSqlDatabase.query src/database/encounter-note-repository.ts:169:20
+    167|     values: readonly unknown[],
+    168|   ): Promise<{ rows: Row[] }> {
+    169|     const result = await this.pool.query(text, [...values]);
+       |                    ^
+    170|     return result as unknown as { rows: Row[] };
+    171|   }
+ ❯ source src/database/clinical-scribe-capture-binding.postgres.test.ts:913:7
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts:931:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 audit failure rolls back both note and source, then retry succeeds
+error: column "transcript_idempotency_key_hash" of relation "clinical_scribe_transcript" does not exist
+ ❯ ../../node_modules/.pnpm/pg-pool@3.14.0_pg@8.23.0/node_modules/pg-pool/index.js:45:11
+ ❯ PostgresSqlDatabase.query src/database/encounter-note-repository.ts:169:20
+    167|     values: readonly unknown[],
+    168|   ): Promise<{ rows: Row[] }> {
+    169|     const result = await this.pool.query(text, [...values]);
+       |                    ^
+    170|     return result as unknown as { rows: Row[] };
+    171|   }
+ ❯ source src/database/clinical-scribe-capture-binding.postgres.test.ts:913:7
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts:941:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 session history remains encounter and tenant scoped with read audit
+error: duplicate key value violates unique constraint "clinical_scribe_one_active_capture_run_per_doctor_idx"
+ ❯ ../../node_modules/.pnpm/pg-pool@3.14.0_pg@8.23.0/node_modules/pg-pool/index.js:45:11
+ ❯ PostgresSqlDatabase.query src/database/encounter-note-repository.ts:169:20
+    167|     values: readonly unknown[],
+    168|   ): Promise<{ rows: Row[] }> {
+    169|     const result = await this.pool.query(text, [...values]);
+       |                    ^
+    170|     return result as unknown as { rows: Row[] };
+    171|   }
+ ❯ seedRun src/database/clinical-scribe-capture-binding.postgres.test.ts:125:7
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts:949:54
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 24 passed (32)
+   Start at  22:28:14
+   Duration  15.07s (transform 112ms, setup 0ms, import 232ms, tests 14.62s, environment 0ms)
+
+undefined
+C:\Users\陈雨\.codex\worktrees\aci0360-scribe-simple-flow\Clinic Management System\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/database/clinical-scribe-capture-binding.postgres.test.ts

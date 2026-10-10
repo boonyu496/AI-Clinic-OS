@@ -1,0 +1,15 @@
+$ corepack pnpm -r --if-present run typecheck
+Scope: 5 of 6 workspace projects
+packages/prescription-safety typecheck$ node ../../services/integration/node_modules/typescript/bin/tsc --noEmit
+packages/ui typecheck$ tsc --noEmit
+services/integration typecheck$ tsc --noEmit
+packages/prescription-safety typecheck: Done
+packages/ui typecheck: Done
+services/integration typecheck: Done
+apps/doctor-web typecheck$ tsc --noEmit
+apps/doctor-web typecheck: src/RemoteClinicalScribeCard.test.tsx(1067,11): error TS2741: Property 'patientCheckLabel' is missing in type '{ encounterId: string; onConfirmAdopt: Mock<Procedure>; }' but required in type '{ encounterId: string; patientCheckLabel: string; onConfirmAdopt: (facts: ScribeWorkingNoteFacts, options?: ScribeWorkingNoteAdoptionOptions | undefined) => ScribeWorkingNoteAdoptionResult; }'.
+apps/doctor-web typecheck: Failed
+C:\Users\陈雨\.codex\worktrees\aci0360-scribe-simple-flow\Clinic Management System\apps\doctor-web:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @ai-clinic/doctor-web@0.2.0 typecheck: `tsc --noEmit`
+Exit status 2
+[ELIFECYCLE] Command failed with exit code 2.

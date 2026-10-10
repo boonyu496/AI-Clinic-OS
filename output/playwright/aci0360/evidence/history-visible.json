@@ -1,0 +1,9 @@
+{
+  "session": "pc",
+  "command": [
+    "snapshot"
+  ],
+  "exit_code": 0,
+  "recorded_at": "2026-10-10T22:51:44.722336",
+  "classification": "SYNTHETIC_TEST_ONLY"
+}

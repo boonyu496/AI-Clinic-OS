@@ -1,0 +1,134 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0360",
+  "correlation_id": "0360a001-2026-4316-a316-000000000002",
+  "causation_id": "0360a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0360-owner-request.md",
+        "integrity_sha256": "dd465ac03ace3a3f7f922d5927e87382449a2486aa1f321490c5d70b3754e236",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Direct user request for read-only diagnosis and continuation software repair; no deploy or final acceptance."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-17T16:00:00Z",
+      "scope_hash": "ca699d042aedb37de050fefbcdcbe55cb71a7b494ba05a2ae1286c6d8ba78f81"
+    }
+  },
+  "message_id": "0360a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "ai-copilot",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0360-implementation-tests.json",
+      "integrity_sha256": "a7b6ae460542b3a32ff9c16bd0c53688e7a7c2175bd57324c2afba9c762c0f57",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer regressions and real isolated PostgreSQL; device/provider/independent gates pending."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0360-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0360-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "ACI0360已完成持久分段来源、单按钮追加、麦克风准备和显式断网恢复，执行实际浏览器多轮合成走查及真实PG；未发布，待不同AI/实机。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0360-implementation-tests.json",
+      "integrity_sha256": "a7b6ae460542b3a32ff9c16bd0c53688e7a7c2175bd57324c2afba9c762c0f57",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer regressions and real isolated PostgreSQL; device/provider/independent gates pending."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0360-SCRIBE-SIMPLE-FLOW.md",
+      "integrity_sha256": "16ce057c48b4b27b2fe25843f5c041a3febc42deee2bea4d6f73eb78fd398aa7",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual sanitized timeline, minimal change, clinical boundaries, limitations and rereview matrix."
+    }
+  ],
+  "contracts_produced": [
+    "ScribeStopAndContinuation@ACI-0360"
+  ],
+  "risk_and_fallback": "原文/正式记录/同意/租户/审计保持；不自动采音/确认，不消解临床矛盾；真实手机和真实Provider未验证；持久来源已实现并真实PG测试。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "同Encounter多段历史可回看，续问诊不要求先采纳，草稿保存和来源原子持久化，正式记录保持保护",
+      "电脑区分手机在线和麦克风可用，录音仍须显式启动；后台、权限丢失、撤回及切人不得自动恢复",
+      "首次问诊/暂停查体/补充/保存失败/重复采纳/刷新/切人多轮本地合成走查及真实PG回归",
+      "相称类型构建治理通过，新exact候选交不同AI复核；实体手机/真实Provider另验"
+    ],
+    "blocked_by": [
+      "Other AI exact-SHA review and owner acceptance",
+      "Explicit deployment authorization and physical PC/phone repeat-segment validation"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0360-implementation-tests.json",
+      "integrity_sha256": "a7b6ae460542b3a32ff9c16bd0c53688e7a7c2175bd57324c2afba9c762c0f57",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer regressions and real isolated PostgreSQL; device/provider/independent gates pending."
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0360-SCRIBE-SIMPLE-FLOW.md",
+      "integrity_sha256": "16ce057c48b4b27b2fe25843f5c041a3febc42deee2bea4d6f73eb78fd398aa7",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Actual sanitized timeline, minimal change, clinical boundaries, limitations and rereview matrix."
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0360-owner-request.md",
+      "integrity_sha256": "dd465ac03ace3a3f7f922d5927e87382449a2486aa1f321490c5d70b3754e236",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Direct user request for read-only diagnosis and continuation software repair; no deploy or final acceptance."
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "b2f742ef535344d06f4db4bc7b25c46929dc99be1ec746964f804976078f4952"
+}

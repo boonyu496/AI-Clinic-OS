@@ -13,8 +13,10 @@ import {
 import { PostgresClinicalScribeCaptureRepository } from "./clinical-scribe-capture-repository.js";
 import {
   PostgresSqlDatabase,
+  PostgresEncounterNoteRepository,
   type TransactionalSqlExecutor,
 } from "./encounter-note-repository.js";
+import { PostgresClinicalScribeRepository } from "./clinical-scribe-repository.js";
 import type {
   CaptureCommandAction,
   CaptureRunState,
@@ -58,10 +60,14 @@ withPostgres(
       // separate connections for concurrent CAS requests.
       db = new PostgresSqlDatabase(scopedPool);
       for (const name of [
+        "0002_create_encounter_note_draft.sql",
+        "0011_create_note_confirmation_correction.sql",
         "0012_create_clinical_scribe_session.sql",
+        "0013_create_clinical_scribe_transcript.sql",
         "0040_clinical_scribe_repeat_sessions.sql",
         "0042_clinical_scribe_remote_capture.sql",
         "0074_clinical_scribe_device_active_encounter.sql",
+        "0076_clinical_scribe_visit_segments.sql",
       ]) {
         await db.query(await migration(name), []);
       }
@@ -82,7 +88,16 @@ withPostgres(
     });
     const upgrade = async () =>
       db.query(await migration("0075_clinical_scribe_binding_safety.sql"), []);
-    const arm = () => repository.armDevice({ ...identity, deviceId });
+    const arm = async () => {
+      await repository.armDevice({ ...identity, deviceId });
+      return (
+        await repository.heartbeat({
+          ...identity,
+          deviceId,
+          microphoneReady: true,
+        })
+      ).device;
+    };
     const bind = (encounterId = "encounter-old", expectedBindingVersion = 0) =>
       repository.setActiveEncounter({
         ...identity,
@@ -415,7 +430,11 @@ withPostgres(
       const current = await device();
       expect(await arm()).toEqual(current);
       expect(
-        await repository.heartbeat({ ...identity, deviceId }),
+        await repository.heartbeat({
+          ...identity,
+          deviceId,
+          microphoneReady: true,
+        }),
       ).toMatchObject({ device: current });
     });
 
@@ -889,6 +908,299 @@ withPostgres(
       });
       expect(await device()).toMatchObject({ state: "BUSY" });
       expect(await readRun(newSessionId)).toMatchObject({ state: "STARTING" });
+    });
+    it("ACI0360 refuses online-only microphone START, reports fresh readiness and expires it", async () => {
+      await upgrade();
+      await repository.armDevice({ ...identity, deviceId });
+      await seedRun();
+      await db.query("DELETE FROM clinical_scribe_capture_run", []);
+      await repository.heartbeat({
+        ...identity,
+        deviceId,
+        microphoneReady: false,
+      });
+      const input = {
+        ...identity,
+        deviceId,
+        sessionId: oldSessionId,
+        encounterId: "encounter-old",
+      };
+      expect(await device()).toMatchObject({
+        state: "READY",
+        microphoneReady: false,
+      });
+      await expect(repository.bindRun(input)).rejects.toMatchObject({
+        code: "CAPTURE_MICROPHONE_NOT_READY",
+      });
+      await repository.heartbeat({
+        ...identity,
+        deviceId,
+        microphoneReady: true,
+      });
+      expect(await repository.bindRun(input)).toMatchObject({
+        state: "STARTING",
+      });
+      expect(
+        await repository.readDevice({
+          ...identity,
+          deviceId,
+          occurredAt: "2026-10-08T06:00:11.000Z",
+        }),
+      ).toMatchObject({ state: "OFFLINE", microphoneReady: false });
+    });
+
+    it.each(["RECORDING", "CONSENT_WITHDRAWN"])(
+      "ACI0360 timed-out withdrawal recovery only releases a durably withdrawn session: %s",
+      async (status) => {
+        await upgrade();
+        await arm();
+        await seedRun(
+          oldSessionId,
+          "encounter-old",
+          "INTERRUPTED",
+          "CAPTURE_COMMAND_TIMEOUT",
+        );
+        await db.query("UPDATE clinical_scribe_session SET status=$1", [
+          status,
+        ]);
+        const result = await repository.heartbeat({
+          ...identity,
+          deviceId,
+          microphoneReady: true,
+        });
+        expect(result.device.state).toBe(
+          status === "CONSENT_WITHDRAWN" ? "READY" : "BUSY",
+        );
+        expect(await readRun()).toMatchObject({
+          state:
+            status === "CONSENT_WITHDRAWN"
+              ? "CONSENT_WITHDRAWN"
+              : "INTERRUPTED",
+        });
+      },
+    );
+    it("ACI0360 withdrawal timeout recovery rolls back when its recovery audit fails", async () => {
+      await upgrade();
+      await arm();
+      await seedRun(
+        oldSessionId,
+        "encounter-old",
+        "INTERRUPTED",
+        "CAPTURE_COMMAND_TIMEOUT",
+      );
+      await db.query(
+        "UPDATE clinical_scribe_session SET status='CONSENT_WITHDRAWN'",
+        [],
+      );
+      const faulty: TransactionalSqlExecutor = {
+        query: db.query.bind(db),
+        transaction: (work) =>
+          db.transaction((tx) =>
+            work({
+              query: async (sql, values) => {
+                if (sql.includes("INSERT INTO clinical_scribe_audit_event"))
+                  throw new Error("controlled recovery audit failure");
+                return tx.query(sql, values);
+              },
+            }),
+          ),
+      };
+      const broken = new PostgresClinicalScribeCaptureRepository(
+        faulty,
+        "ab".repeat(32),
+      );
+      await expect(
+        broken.heartbeat({ ...identity, deviceId, microphoneReady: true }),
+      ).rejects.toThrow("controlled recovery audit failure");
+      expect(await device()).toMatchObject({ state: "BUSY" });
+      expect(await readRun()).toMatchObject({ state: "INTERRUPTED" });
+      expect(
+        (
+          await repository.heartbeat({
+            ...identity,
+            deviceId,
+            microphoneReady: true,
+          })
+        ).device.state,
+      ).toBe("READY");
+    });
+    const source = async () => {
+      await upgrade();
+      await arm();
+      await seedRun();
+      await db.query("UPDATE clinical_scribe_session SET status='STOPPED'", []);
+      await db.query(
+        "UPDATE clinical_scribe_capture_run SET state='DRAFT_READY'",
+        [],
+      );
+      const transcriptId = randomUUID(),
+        draftId = randomUUID();
+      await db.query(
+        `INSERT INTO clinical_scribe_transcript(id,tenant_id,clinic_id,encounter_id,session_id,provider,model,model_version,language,spans_json,ingest_idempotency_key_hash,created_at,updated_at) VALUES($1,$2,$3,'encounter-old',$4,'SYNTHETIC_TEST_ONLY','fixture','1','zh-CN','[]',$5,$6,$6)`,
+        [
+          transcriptId,
+          identity.context.tenantId,
+          identity.context.clinicId,
+          oldSessionId,
+          digest(transcriptId),
+          identity.occurredAt,
+        ],
+      );
+      await db.query(
+        `INSERT INTO clinical_scribe_working_note_draft(id,tenant_id,clinic_id,encounter_id,session_id,transcript_id,formal_state,draft_only,fields_json,generator_provider,generator_model,generator_model_version,original_transcript_hash,draft_idempotency_key_hash,created_at) VALUES($1,$2,$3,'encounter-old',$4,$5,'DRAFT_AI_GENERATED',TRUE,'[]','SYNTHETIC_TEST_ONLY','fixture','1',$6,$7,$8)`,
+        [
+          draftId,
+          identity.context.tenantId,
+          identity.context.clinicId,
+          oldSessionId,
+          transcriptId,
+          digest("controlled-transcript"),
+          digest(draftId),
+          identity.occurredAt,
+        ],
+      );
+      return { sessionId: oldSessionId, draftId, version: 1 };
+    };
+    const saveInput = (
+      sources?: Array<{ sessionId: string; draftId: string; version: number }>,
+    ) => ({
+      context: identity.context,
+      encounterId: "encounter-old",
+      patientId: "controlled-patient",
+      authorId: identity.actor.id,
+      idempotencyKey: randomUUID(),
+      correlationId: identity.correlationId,
+      draft: {
+        subjective: "合成医生原文",
+        ...(sources ? { scribeSources: sources } : {}),
+      },
+    });
+    it("ACI0360 atomically persists source with the note and replays an ambiguous successful save", async () => {
+      const provenance = await source(),
+        notes = new PostgresEncounterNoteRepository(db);
+      const input = saveInput([provenance]);
+      const saved = await notes.saveDraft(input);
+      expect(saved).toMatchObject({
+        formalState: "blocked",
+        version: 1,
+        scribeSources: [provenance],
+      });
+      expect(await notes.saveDraft(input)).toEqual(saved);
+      const restored = await notes.findDraft({
+        ...input,
+        actorId: identity.actor.id,
+      });
+      expect(restored?.scribeSources).toEqual([provenance]);
+      await expect(
+        notes.saveDraft({
+          ...input,
+          idempotencyKey: randomUUID(),
+          draft: {
+            ...input.draft,
+            subjective: "医生修改后原文",
+            expectedVersion: 1,
+          },
+        }),
+      ).rejects.toMatchObject({ code: "CLINICAL_SCRIBE_ALREADY_ADOPTED" });
+      const manual = await notes.saveDraft({
+        ...saveInput(),
+        draft: { subjective: "医生修改后原文", expectedVersion: 1 },
+      });
+      expect(manual).toMatchObject({
+        version: 2,
+        subjective: "医生修改后原文",
+        scribeSources: [provenance],
+      });
+    });
+    it.each(["other-tenant", "other-encounter", "withdrawn", "wrong-version"])(
+      "ACI0360 source %s fails closed without saving content or provenance",
+      async (condition) => {
+        const provenance = await source(),
+          notes = new PostgresEncounterNoteRepository(db);
+        let input = saveInput([provenance]);
+        if (condition === "other-tenant")
+          input = {
+            ...input,
+            context: { ...input.context, tenantId: "other-tenant" },
+          };
+        if (condition === "other-encounter")
+          input = { ...input, encounterId: "another-encounter" };
+        if (condition === "wrong-version")
+          input.draft.scribeSources = [{ ...provenance, version: 2 }];
+        if (condition === "withdrawn")
+          await db.query(
+            "UPDATE clinical_scribe_session SET status='CONSENT_WITHDRAWN'",
+            [],
+          );
+        await expect(notes.saveDraft(input)).rejects.toMatchObject({
+          code: "CLINICAL_SCRIBE_SOURCE_INVALID",
+        });
+        expect(
+          (
+            await db.query<{ count: number }>(
+              "SELECT count(*)::int AS count FROM encounter_note_draft",
+              [],
+            )
+          ).rows[0]?.count,
+        ).toBe(0);
+      },
+    );
+    it("ACI0360 audit failure rolls back both note and source, then retry succeeds", async () => {
+      const provenance = await source();
+      const faulty: TransactionalSqlExecutor = {
+        query: db.query.bind(db),
+        transaction: (work) =>
+          db.transaction((tx) =>
+            work({
+              query: async (sql, values) => {
+                if (sql.includes("INSERT INTO clinical_audit_event"))
+                  throw new Error("controlled audit failure");
+                return tx.query(sql, values);
+              },
+            }),
+          ),
+      };
+      const input = saveInput([provenance]);
+      await expect(
+        new PostgresEncounterNoteRepository(faulty).saveDraft(input),
+      ).rejects.toThrow("controlled audit failure");
+      expect(
+        (
+          await db.query<{ count: number }>(
+            "SELECT count(*)::int AS count FROM encounter_note_draft",
+            [],
+          )
+        ).rows[0]?.count,
+      ).toBe(0);
+      expect(
+        await new PostgresEncounterNoteRepository(db).saveDraft(input),
+      ).toMatchObject({ scribeSources: [provenance] });
+    });
+    it("ACI0360 session history remains encounter and tenant scoped with read audit", async () => {
+      await upgrade();
+      await arm();
+      await seedRun(oldSessionId, "encounter-old", "DRAFT_READY");
+      await db.query("UPDATE clinical_scribe_session SET status='STOPPED'", []);
+      await seedRun(newSessionId, "encounter-new", "DRAFT_READY");
+      const sessions = new PostgresClinicalScribeRepository(db);
+      const input = { ...identity, encounterId: "encounter-old" };
+      expect(
+        (await sessions.readSessionHistory(input)).map((s) => s.id),
+      ).toEqual([oldSessionId]);
+      expect(
+        await sessions.readSessionHistory({
+          ...input,
+          context: { ...identity.context, clinicId: "other-clinic" },
+        }),
+      ).toEqual([]);
+      expect(
+        (
+          await db.query<{ count: number }>(
+            "SELECT count(*)::int AS count FROM clinical_scribe_audit_event WHERE event_type='SESSION_VIEWED'",
+            [],
+          )
+        ).rows[0]?.count,
+      ).toBe(1);
     });
   },
 );

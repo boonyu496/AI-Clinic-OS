@@ -1,0 +1,4 @@
+$ node .agents/scripts/check-handoffs.mjs
+HANDOFF_CONTINUITY=FAIL
+- 交接索引缺少 ACI-0360
+[ELIFECYCLE] Command failed with exit code 1.

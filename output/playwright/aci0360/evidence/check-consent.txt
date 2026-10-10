@@ -1,0 +1,4 @@
+### Ran Playwright code
+```js
+await page.getByRole('checkbox', { name: '已完成告知并取得本次明确同意' }).check();
+```

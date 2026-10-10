@@ -1,0 +1,9 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "validate:request-fulfillment"
+  ],
+  "exit_code": 0,
+  "log": "repo://.agents/work-items/evidence/ACI-0360-tests/ledger-complete.txt"
+}

@@ -285,6 +285,13 @@ export function registerClinicalNoteRoutes(
 
     const encounter = await gateway.getEncounter(context, currentEncounterId);
     const draft = noteDraftInputSchema.parse(request.body);
+    if (draft.scribeSources?.length)
+      requireAllowed(
+        authorizationService,
+        principal,
+        authorizationActionIds.CLINICAL_SCRIBE_READ,
+        context,
+      );
     const saved = await repository.saveDraft({
       context,
       encounterId: encounter.id,

@@ -60,6 +60,7 @@ const captureChunkParamsSchema = z.object({
 });
 const captureHeartbeatBodySchema = z
   .object({
+    microphoneReady: z.boolean().optional(),
     acknowledgement: z
       .object({
         sessionId: recordingSessionIdSchema.optional(),
@@ -513,6 +514,7 @@ export function registerClinicalScribeRoutes(
         actor: authorized.actor,
         correlationId: request.id,
         deviceId: params.deviceId,
+        microphoneReady: body.microphoneReady === true,
         ...(body.acknowledgement
           ? { acknowledgement: body.acknowledgement }
           : {}),
@@ -610,6 +612,28 @@ export function registerClinicalScribeRoutes(
     },
   );
 
+  app.get(
+    "/v1/encounters/:encounterId/clinical-scribe/sessions",
+    async (request) => {
+      const params = encounterParamsSchema.parse(request.params);
+      const authorized = await authorizedRequest(
+        request,
+        options,
+        authorizationActionIds.CLINICAL_SCRIBE_READ,
+      );
+      const sessions = await authorized.service.readSessionHistory({
+        context: authorized.context,
+        encounterId: params.encounterId,
+        actor: authorized.actor,
+        correlationId: request.id,
+      });
+      return {
+        data: { sessions: sessions.map(publicSession) },
+        correlationId: request.id,
+      };
+    },
+  );
+
   app.post(
     "/v1/encounters/:encounterId/clinical-scribe/sessions",
     async (request) => {
@@ -640,6 +664,13 @@ export function registerClinicalScribeRoutes(
             409,
             "CAPTURE_DEVICE_OFFLINE",
             "采音设备未就绪。",
+            false,
+          );
+        if (device.microphoneReady !== true)
+          throw new AppError(
+            409,
+            "CAPTURE_MICROPHONE_NOT_READY",
+            "请在手机启用麦克风并保持采音页在前台。",
             false,
           );
       }
@@ -785,26 +816,62 @@ export function registerClinicalScribeRoutes(
       }
       const interruptedResume =
         body.action === "RESUME" && currentCapture?.state === "INTERRUPTED";
-      const result = interruptedResume
-        ? {
-            session: await authorized.service.readCurrentSession({
+      let recoveringSession;
+      if (interruptedResume) {
+        recoveringSession = await authorized.service.readCurrentSession({
+          context: authorized.context,
+          encounterId: params.encounterId,
+          actor: authorized.actor,
+          correlationId: request.id,
+        });
+        if (
+          !recoveringSession ||
+          recoveringSession.id !== params.sessionId ||
+          !["RECORDING", "PAUSED"].includes(recoveringSession.status) ||
+          recoveringSession.version !== body.expectedVersion
+        ) {
+          throw new AppError(
+            409,
+            "CLINICAL_SCRIBE_VERSION_CONFLICT",
+            "录音状态已变化，请重新核对本次问诊。",
+            false,
+          );
+        }
+        const device = await captureCoordinatorFrom(options).readDevice({
+          context: authorized.context,
+          actor: authorized.actor,
+          correlationId: request.id,
+          deviceId: currentCapture!.deviceId,
+        });
+        if (
+          !device ||
+          device.state === "OFFLINE" ||
+          device.state === "REVOKED" ||
+          device.microphoneReady !== true ||
+          ((device.bindingVersion ?? 0) > 0 &&
+            device.activeEncounterId !== params.encounterId)
+        ) {
+          throw new AppError(
+            409,
+            "CAPTURE_MICROPHONE_NOT_READY",
+            "请在手机上启用麦克风并保持采音页在前台。",
+            false,
+          );
+        }
+      }
+      const result =
+        recoveringSession?.status === "RECORDING"
+          ? { session: recoveringSession, replayed: false }
+          : await authorized.service.transitionSession({
               context: authorized.context,
               encounterId: params.encounterId,
+              sessionId: params.sessionId,
               actor: authorized.actor,
               correlationId: request.id,
-            }),
-            replayed: false,
-          }
-        : await authorized.service.transitionSession({
-            context: authorized.context,
-            encounterId: params.encounterId,
-            sessionId: params.sessionId,
-            actor: authorized.actor,
-            correlationId: request.id,
-            idempotencyKey: actionIdempotencyKey,
-            action: body.action,
-            expectedVersion: body.expectedVersion,
-          });
+              idempotencyKey: actionIdempotencyKey,
+              action: body.action,
+              expectedVersion: body.expectedVersion,
+            });
       if (!result.session || result.session.id !== params.sessionId) {
         throw new AppError(
           404,

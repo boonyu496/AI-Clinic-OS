@@ -1,0 +1,9 @@
+{
+  "session": "phone",
+  "command": [
+    "snapshot"
+  ],
+  "exit_code": 0,
+  "recorded_at": "2026-10-10T23:00:02.106316",
+  "classification": "SYNTHETIC_TEST_ONLY"
+}

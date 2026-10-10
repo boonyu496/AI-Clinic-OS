@@ -75,6 +75,9 @@ export interface ClinicalScribeRepository {
   createSession(
     input: CreateClinicalScribeSessionInput,
   ): Promise<{ session: ClinicalScribeSession; replayed: boolean }>;
+  readSessionHistory(
+    input: ReadClinicalScribeSessionInput,
+  ): Promise<ClinicalScribeSession[]>;
   readCurrentSession(
     input: ReadClinicalScribeSessionInput,
   ): Promise<ClinicalScribeSession | undefined>;

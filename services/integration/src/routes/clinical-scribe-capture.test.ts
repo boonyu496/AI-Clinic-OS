@@ -135,6 +135,12 @@ describe("ACI-0226 remote clinical scribe capture", () => {
     });
     expect(armed.statusCode).toBe(200);
     expect(armed.json().data.device.state).toBe("READY");
+    await app.inject({
+      method: "POST",
+      url: `/v1/clinical-scribe/capture-devices/${deviceId}/heartbeat`,
+      headers,
+      payload: { microphoneReady: true },
+    });
 
     const started = await app.inject({
       method: "POST",
@@ -184,6 +190,27 @@ describe("ACI-0226 remote clinical scribe capture", () => {
       },
     });
     expect(hidden.json().data.run.state).toBe("INTERRUPTED");
+    const resumeRequest = (version: number, key: string) =>
+      app.inject({
+        method: "POST",
+        url: `/v1/encounters/encounter-1/clinical-scribe/sessions/${session.id}/actions`,
+        headers: { ...headers, "idempotency-key": key },
+        payload: { action: "RESUME", expectedVersion: version },
+      });
+    expect(
+      (await resumeRequest(session.version, "resume-mic-disabled")).json().error
+        .code,
+    ).toBe("CAPTURE_MICROPHONE_NOT_READY");
+    await app.inject({
+      method: "POST",
+      url: `/v1/clinical-scribe/capture-devices/${deviceId}/heartbeat`,
+      headers,
+      payload: { microphoneReady: true },
+    });
+    expect(
+      (await resumeRequest(session.version + 1, "resume-stale-version")).json()
+        .error.code,
+    ).toBe("CLINICAL_SCRIBE_VERSION_CONFLICT");
     const resumed = await app.inject({
       method: "POST",
       url: `/v1/encounters/encounter-1/clinical-scribe/sessions/${session.id}/actions`,
@@ -493,6 +520,12 @@ it("ACI0311 supports withdrawing old consent after switching and starting a new 
         },
       },
     });
+  await app.inject({
+    method: "POST",
+    url: `/v1/clinical-scribe/capture-devices/${deviceId}/heartbeat`,
+    headers,
+    payload: { microphoneReady: true },
+  });
   expect((await bind("encounter-a", 0)).statusCode).toBe(200);
   const old = await start("encounter-a");
   expect(old.statusCode).toBe(200);

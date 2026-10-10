@@ -1,0 +1,6 @@
+### Error
+TimeoutError: locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByText('草稿已保存', { exact: true }).first() to be visible[22m
+[2m    61 × locator resolved to hidden <span class="clinic-status clinic-status--success">草稿已保存</span>[22m
+

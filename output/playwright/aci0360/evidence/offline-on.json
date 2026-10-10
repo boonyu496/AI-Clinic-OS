@@ -1,0 +1,10 @@
+{
+  "session": "phone",
+  "command": [
+    "network-state-set",
+    "offline"
+  ],
+  "exit_code": 0,
+  "recorded_at": "2026-10-10T22:55:36.451729",
+  "classification": "SYNTHETIC_TEST_ONLY"
+}

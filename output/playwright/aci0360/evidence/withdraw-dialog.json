@@ -1,0 +1,9 @@
+{
+  "session": "pc",
+  "command": [
+    "dialog-accept"
+  ],
+  "exit_code": 1,
+  "recorded_at": "2026-10-10T23:02:22.817746",
+  "classification": "SYNTHETIC_TEST_ONLY"
+}

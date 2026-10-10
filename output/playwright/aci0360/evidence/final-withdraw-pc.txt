@@ -1,0 +1,240 @@
+### Page
+- Page URL: http://127.0.0.1:5180/
+- Page Title: ACI0360 合成接诊走查
+- Console: 5 errors, 0 warnings
+### Snapshot
+```yaml
+- generic [ref=f9e2]:
+  - paragraph [ref=f9e3]: 仅本地合成走查 · 非临床验收
+  - button "模拟切换下一位患者" [ref=f9e4]
+  - region "医生工作台" [ref=f9e5]:
+    - region [ref=f9e155]:
+      - generic [ref=f9e156]:
+        - generic [ref=f9e158]:
+          - generic [aria-hidden] [ref=f9e159]: 合
+          - heading "合成患者甲" [level=2] [ref=f9e160]
+          - generic [ref=f9e161]: 未知 · 未记录
+          - generic [ref=f9e162]: "病历号: 未登记"
+          - generic [ref=f9e163]: 医保状态未知
+          - generic [ref=f9e164]: "! 过敏史待核实"
+          - generic [ref=f9e165]: ✓ 身份已人工确认过敏史待核实诊断待确认当前数据来自受范围保护的临床来源；本接诊已通过服务端人工确认门禁。确认回执不是 Patient 临床事实。
+        - generic [ref=f9e166]: 生命体征来源不可用，未当作正常。
+        - generic [ref=f9e168]: 普通就诊 · 00:08:42
+    - group [ref=f9e170]:
+      - generic "接诊步骤与完整状态" [ref=f9e171] [cursor=pointer]
+    - generic [ref=f9e7]:
+      - generic [ref=f9e8]:
+        - region [ref=f9e10]:
+          - generic [ref=f9e11]:
+            - heading "医生草稿" [level=2] [ref=f9e13]: 门诊病历（SOAP 连续流记录）
+            - generic [ref=f9e14]:
+              - generic [ref=f9e15]: 草稿已保存
+              - generic [ref=f9e16]: 仅草稿 · 保存不会成为正式病历
+              - button "+ 常用模板" [ref=f9e17] [cursor=pointer]
+          - generic [ref=f9e18]:
+            - tablist "病历段落" [ref=f9e19]:
+              - tab "主诉" [selected] [ref=f9e20]
+              - tab "现病史" [ref=f9e21]
+              - tab "查体" [ref=f9e22]
+              - tab "诊断" [ref=f9e23]
+              - tab "处置" [ref=f9e24]
+            - generic [ref=f9e25]:
+              - generic [ref=f9e26]:
+                - text: 主诉与现病史
+                - generic [aria-hidden] [ref=f9e27]: (Subjective)
+              - textbox "主诉与现病史" [ref=f9e28]:
+                - /placeholder: 咽痛3天，伴轻微干咳咳痰，自测体温最高37.8℃，无发冷寒战，自服感冒清热颗粒无缓解，纳眠可。
+                - text: 合成医生原文
+            - generic [ref=f9e29]:
+              - generic [ref=f9e30]:
+                - generic [ref=f9e31]: 体格检查 (Objective)
+                - button "＋ 一键填常规阴性" [ref=f9e32] [cursor=pointer]
+              - generic [ref=f9e33]:
+                - generic [ref=f9e34]: 查体 / 客观检查
+                - textbox "查体 / 客观检查" [ref=f9e35]:
+                  - /placeholder: 咽部黏膜明显充血，双侧扁桃体 II 度肿大，表面见散在脓点。双肺呼吸音清，未闻及干湿啰音，心律齐。
+            - generic [ref=f9e172]:
+              - status [ref=f9e173]: 医学类型未配置。当前接诊仍按既有 ICD-10 诊断路径，不猜测中医病证系统。平台管理员配置后才会切换知识域、处方模式与诊断编码。
+              - generic [ref=f9e174]:
+                - heading "本次就诊临床诊断 (ICD-10) 接诊临床诊断签署" [level=3] [ref=f9e175]:
+                  - text: 本次就诊临床诊断 (ICD-10)
+                  - generic [ref=f9e176]: 接诊临床诊断签署
+                - generic [ref=f9e177]: 待确认
+              - generic [ref=f9e178]:
+                - text: 选择常用诊断
+                - combobox "选择常用诊断" [ref=f9e179]:
+                  - option "请医生主动选择诊断" [selected]
+                  - 'option "急性上呼吸道感染 (ICD-10: J06.9)"'
+                  - 'option "原发性高血压 (ICD-10: I10)"'
+                  - 'option "2型糖尿病 (ICD-10: E11.9)"'
+                  - 'option "痛风 (ICD-10: M10.9)"'
+                  - 'option "胃炎 (ICD-10: K29.7)"'
+                  - 'option "急性支气管炎 (ICD-10: J20.9)"'
+              - generic [ref=f9e180]:
+                - generic [ref=f9e181]:
+                  - generic [aria-hidden] [ref=f9e182]: 🔍
+                  - searchbox "输入诊断名称或编码（手工连续性，不代替正式签署）" [ref=f9e183]
+                - button [disabled] [ref=f9e184] [cursor=pointer]:
+                  - strong [ref=f9e185]: 请先选择诊断
+              - group [ref=f9e186]:
+                - generic "手动输入诊断编码" [ref=f9e187]
+            - group [ref=f9e36]:
+              - generic "诊断评估与处置计划明细（选填）▾" [ref=f9e37] [cursor=pointer]
+            - status [ref=f9e188]: 当前草稿版本：1。保存时将执行版本校验，避免覆盖他人更新。保存不会成为正式病历。
+          - generic [ref=f9e40]:
+            - button "保存医生草稿" [ref=f9e41]
+            - button "确认正式病历" [ref=f9e42]
+            - generic [ref=f9e43]: 草稿已同步 (v1)
+        - generic [ref=f9e45]:
+          - generic [ref=f9e46]:
+            - generic [ref=f9e47]:
+              - heading "处方开立与用药大检查" [level=2] [ref=f9e48]
+              - generic [ref=f9e49]: 合计 0 种 · 金额不在处方草稿中
+              - generic [ref=f9e50]: 当前接诊处方
+            - generic [ref=f9e51]:
+              - paragraph [ref=f9e52]: 本区不提供未接线的药品搜索。知识或用药候选不可用时，请到处方签署页手工开方。AI 失败不阻断手工路径。待核实的草稿写入会暂时锁住本接诊的草稿写入口。
+              - button "✍️ 就地开具/修改处方" [ref=f9e53]
+          - generic [ref=f9e54]:
+            - note [ref=f9e55]: 本表只读显示正式草稿。删除与改行请到处方签署页处理。本切片不在可见表发起第二条写入。
+            - alert [ref=f9e189]: 处方草稿读取失败。未当作已保存。
+            - table [ref=f9e56]:
+              - rowgroup [ref=f9e57]:
+                - row [ref=f9e58]:
+                  - columnheader "药品名称 / 规格" [ref=f9e59]
+                  - columnheader "单次剂量" [ref=f9e60]
+                  - columnheader "给药途径" [ref=f9e61]
+                  - columnheader "频次" [ref=f9e62]
+                  - columnheader "疗程" [ref=f9e63]
+                  - columnheader "总量" [ref=f9e64]
+                  - columnheader "金额" [ref=f9e65]
+                  - columnheader "状态" [ref=f9e66]
+              - rowgroup [ref=f9e67]:
+                - row [ref=f9e190]:
+                  - cell "当前暂未开立处方草稿。可从右侧显式请求用药候选写入草稿，或前往处方签署页手工开方。" [ref=f9e191]
+          - generic [ref=f9e70]:
+            - generic [ref=f9e71]:
+              - generic [ref=f9e72]:
+                - generic [aria-hidden] [ref=f9e73]: "!"
+                - strong [ref=f9e74]: 处方安全与库存核验
+              - generic [ref=f9e75]: 存在阻断或失败，不能当作安全通过
+            - generic [ref=f9e76]:
+              - generic [ref=f9e77]:
+                - generic [ref=f9e78]: 1 1. 药物配伍与禁忌核验
+                - generic [ref=f9e79]:
+                  - strong [ref=f9e80]: 未评估
+                  - paragraph [ref=f9e81]: 过敏史来源不可用，未解释为无过敏。
+              - generic [ref=f9e82]:
+                - generic [ref=f9e83]: 2 2. 每日极量与用法核规
+                - generic [ref=f9e84]:
+                  - strong [ref=f9e85]: 未评估
+                  - paragraph [ref=f9e86]: 待处方步骤运行确定性用量检查。未评估时不会显示通过。
+              - generic [ref=f9e87]:
+                - generic [ref=f9e88]: 3 3. 院内库存核验
+                - generic [ref=f9e89]:
+                  - strong [ref=f9e90]: 未完成 · 库存不参与临床建议
+                  - paragraph [ref=f9e91]: 发药库存仍未完成：发药状态暂不可用；未视为已发药。未当作发药成功。
+            - generic [ref=f9e93]:
+              - button "运行处方安全核验" [disabled] [ref=f9e94]
+              - button "签署正式处方" [disabled] [ref=f9e95]
+      - generic [ref=f9e96]:
+        - generic [ref=f9e192]:
+          - generic [ref=f9e193]:
+            - heading "AI 辅助病历" [level=3] [ref=f9e195]: AI 问诊录音
+            - generic [ref=f9e196]: 同意已撤回
+          - generic [ref=f9e199]:
+            - generic [ref=f9e200]:
+              - paragraph [ref=f9e228]: 合成测试：已告知用途、暂停/停止/撤回，拒绝不影响接诊。
+              - generic [ref=f9e229]:
+                - generic [ref=f9e230] [cursor=pointer]:
+                  - checkbox "已核对当前患者（合成患者甲）" [checked] [ref=f9e231]
+                  - generic [ref=f9e232]: 已核对当前患者（合成患者甲）
+                - generic [ref=f9e233] [cursor=pointer]:
+                  - checkbox "已完成告知并取得本次明确同意" [checked] [ref=f9e234]
+                  - generic [ref=f9e235]: 已完成告知并取得本次明确同意
+              - generic [ref=f9e236]:
+                - generic [ref=f9e237]:
+                  - text: 同意人
+                  - combobox "同意人" [ref=f9e238]:
+                    - option "患者本人" [selected]
+                    - option "法定代理人"
+                - generic [ref=f9e239]:
+                  - text: 方式
+                  - combobox "方式" [ref=f9e240]:
+                    - option "口头" [selected]
+                    - option "书面"
+              - button "开始问诊录音" [ref=f9e242] [cursor=pointer]
+            - group [ref=f9e204]:
+              - generic "本次问诊记录（最近 4 段）" [ref=f9e205]
+            - generic [ref=f9e206]:
+              - generic [ref=f9e207]: 【AI 结构化提炼提要】
+              - paragraph [ref=f9e209]: 完成录音和提炼后在此显示。不会生成诊断、处方或治疗方案。
+            - button "✓ 追加到病历草稿" [disabled] [ref=f9e210] [cursor=pointer]
+        - article "用药方案候选" [ref=f9e211]:
+          - generic [ref=f9e212]:
+            - generic [ref=f9e213]:
+              - generic [aria-hidden] [ref=f9e214]: ✦
+              - heading "用药方案候选" [level=3] [ref=f9e215]
+            - generic [ref=f9e216]: 须显式请求。仅草稿，不是已通过推荐，不能代替签方。
+          - generic [ref=f9e217]:
+            - paragraph [ref=f9e218]: 仅草稿，不是正式处方，不能代替签方。
+            - paragraph [ref=f9e219]:
+              - button "请求用药候选" [ref=f9e220] [cursor=pointer]
+            - status [ref=f9e221]: 尚未请求。系统不会自动推荐用药。
+            - paragraph [ref=f9e222]: 知识或用药候选不可用时，请到处方签署页手工开方。AI 失败不阻断手工路径。
+            - button "前往手工开方（处方签署）" [disabled] [ref=f9e223]
+        - article "针灸 / 艾灸记录" [ref=f9e97]:
+          - heading "针灸 / 艾灸记录" [level=3] [ref=f9e100]
+          - status [ref=f9e102]: 正式针灸/艾灸操作属于 Medplum Procedure。本切片未接线写路径，不得另建临床记录表。请继续手工病历。
+        - generic [ref=f9e103]:
+          - generic [ref=f9e105]:
+            - generic [aria-hidden] [ref=f9e106]: 📋
+            - heading "慢病档案与历史处方" [level=3] [ref=f9e107]
+          - generic [ref=f9e108]:
+            - generic [ref=f9e109]:
+              - strong [ref=f9e224]: "既往慢病: 来源不可用，无法核实。"
+              - paragraph [ref=f9e225]: 来源不可用，无法核实。
+            - generic [ref=f9e112]:
+              - generic [ref=f9e113]: 上次就诊处方
+              - paragraph [ref=f9e114]: 未建立可核实的上次正式处方。
+            - button "📋 复制上次处方到本次" [disabled] [ref=f9e115] [cursor=pointer]
+            - status [ref=f9e116]: 当前范围内未建立可复制的正式历史处方，复制已禁用。
+            - generic [ref=f9e117]:
+              - heading "接诊安全事实核实" [level=3] [ref=f9e119]
+              - generic [ref=f9e120]:
+                - paragraph [ref=f9e121]: 仅勾选已亲自核实的事实。阳性或未知项目保持未确认，安全检查会按规则处理。
+                - generic [ref=f9e122] [cursor=pointer]:
+                  - checkbox "已核实无已知过敏" [ref=f9e123]
+                  - text: 已核实无已知过敏
+                - generic [ref=f9e124] [cursor=pointer]:
+                  - checkbox "已核实无妊娠或哺乳" [ref=f9e125]
+                  - text: 已核实无妊娠或哺乳
+                - generic [ref=f9e126] [cursor=pointer]:
+                  - checkbox "已核实肝功能未见受损" [ref=f9e127]
+                  - text: 已核实肝功能未见受损
+                - generic [ref=f9e128] [cursor=pointer]:
+                  - checkbox "已核实肾功能未见受损" [ref=f9e129]
+                  - text: 已核实肾功能未见受损
+                - generic [ref=f9e130] [cursor=pointer]:
+                  - checkbox "已核实无红旗风险" [ref=f9e131]
+                  - text: 已核实无红旗风险
+                - button "核实接诊安全事实" [disabled] [ref=f9e132] [cursor=pointer]
+            - generic [ref=f9e133]:
+              - generic [ref=f9e134]:
+                - heading "生命体征" [level=3] [ref=f9e136]
+                - paragraph [ref=f9e137]: 尚未建立体征记录
+              - heading "过敏史" [level=3] [ref=f9e140]
+              - generic [ref=f9e141]:
+                - heading "临床安全引擎" [level=3] [ref=f9e143]
+                - paragraph [ref=f9e144]: 未建立已确认记录不能解释为未见禁忌或重复用药阻断。
+              - group [ref=f9e226]:
+                - generic "患者档案与历史" [ref=f9e227]
+    - generic [ref=f9e145]:
+      - generic [ref=f9e146]:
+        - generic [ref=f9e147]: 未确认同步
+        - generic [aria-hidden] [ref=f9e148]: "|"
+        - generic [ref=f9e149]: 存在阻断或失败，不能当作安全通过
+        - generic [aria-hidden] [ref=f9e150]: "|"
+        - generic [ref=f9e151]: "预估总计: 金额不在处方草稿中 (0 种)"
+        - generic [ref=f9e152]: 病历草稿已保存存在阻断或失败，不能当作安全通过
+      - button "前往处方开立" [ref=f9e154] [cursor=pointer]: 下一步：处方开立
+```

@@ -41,6 +41,7 @@ import type {
 } from "./encounter-note-repository.js";
 
 interface DeviceRow {
+  microphone_ready?: boolean;
   id: string;
   state: Exclude<CaptureDeviceState, "OFFLINE">;
   last_heartbeat_at: Date;
@@ -143,6 +144,7 @@ function toDevice(row: DeviceRow, occurredAt: string): CaptureDeviceView {
   return presentCaptureDevice({
     id: row.id,
     storedState: row.state,
+    microphoneReady: row.microphone_ready === true,
     lastHeartbeatAt: row.last_heartbeat_at.toISOString(),
     now: new Date(occurredAt),
     bindingVersion: row.binding_version ?? 0,
@@ -248,10 +250,10 @@ export class PostgresClinicalScribeCaptureRepository implements ClinicalScribeCa
         }
         const refreshed = await transaction.query<DeviceRow>(
           `UPDATE clinical_scribe_capture_device
-              SET last_heartbeat_at = $2::timestamptz,
+              SET microphone_ready = FALSE, last_heartbeat_at = $2::timestamptz,
                   lease_expires_at = $2::timestamptz + INTERVAL '10 seconds',
                   updated_at = $2::timestamptz
-            WHERE id = $1 RETURNING id, state, last_heartbeat_at, active_encounter_id, active_patient_label, binding_version`,
+            WHERE id = $1 RETURNING id, state, last_heartbeat_at, active_encounter_id, active_patient_label, binding_version, microphone_ready`,
           [input.deviceId, input.occurredAt],
         );
         await appendAudit(transaction, {
@@ -284,13 +286,13 @@ export class PostgresClinicalScribeCaptureRepository implements ClinicalScribeCa
            lease_expires_at, created_at, updated_at
          ) VALUES ($1,$2,$3,$4,'READY',$5::timestamptz,$5::timestamptz + INTERVAL '10 seconds',$5::timestamptz,$5::timestamptz)
          ON CONFLICT (id) DO UPDATE SET
-           state = 'READY', last_heartbeat_at = EXCLUDED.last_heartbeat_at,
+           state = 'READY', microphone_ready = FALSE, last_heartbeat_at = EXCLUDED.last_heartbeat_at,
            lease_expires_at = EXCLUDED.lease_expires_at,
            updated_at = EXCLUDED.updated_at
          WHERE clinical_scribe_capture_device.tenant_id = EXCLUDED.tenant_id
            AND clinical_scribe_capture_device.clinic_id = EXCLUDED.clinic_id
            AND clinical_scribe_capture_device.doctor_id = EXCLUDED.doctor_id
-         RETURNING id, state, last_heartbeat_at, active_encounter_id, active_patient_label, binding_version`,
+         RETURNING id, state, last_heartbeat_at, active_encounter_id, active_patient_label, binding_version, microphone_ready`,
         [
           input.deviceId,
           input.context.tenantId,
@@ -329,7 +331,7 @@ export class PostgresClinicalScribeCaptureRepository implements ClinicalScribeCa
       ? `AND id = $${values.push(input.deviceId)}`
       : "";
     const result = await this.database.query<DeviceRow>(
-      `SELECT id, state, last_heartbeat_at, active_encounter_id, active_patient_label, binding_version FROM clinical_scribe_capture_device
+      `SELECT id, state, last_heartbeat_at, active_encounter_id, active_patient_label, binding_version, microphone_ready FROM clinical_scribe_capture_device
         WHERE tenant_id = $1 AND clinic_id = $2 AND doctor_id = $3
           AND state <> 'REVOKED' ${deviceFilter}
         ORDER BY updated_at DESC LIMIT 1`,
@@ -352,7 +354,7 @@ export class PostgresClinicalScribeCaptureRepository implements ClinicalScribeCa
       );
     return this.database.transaction(async (transaction) => {
       const locked = await transaction.query<DeviceRow>(
-        `SELECT id, state, last_heartbeat_at, active_encounter_id, active_patient_label, binding_version
+        `SELECT id, state, last_heartbeat_at, active_encounter_id, active_patient_label, binding_version, microphone_ready
          FROM clinical_scribe_capture_device
          WHERE tenant_id=$1 AND clinic_id=$2 AND doctor_id=$3 AND id=$4 AND state <> 'REVOKED' FOR UPDATE`,
         [
@@ -410,7 +412,7 @@ export class PostgresClinicalScribeCaptureRepository implements ClinicalScribeCa
                AND failure_code IS DISTINCT FROM 'CAPTURE_ENCOUNTER_CHANGED') THEN 'READY' ELSE state END,
            updated_at=$6::timestamptz
          WHERE tenant_id=$1 AND clinic_id=$2 AND doctor_id=$3 AND id=$7
-         RETURNING id,state,last_heartbeat_at,active_encounter_id,active_patient_label,binding_version`,
+         RETURNING id,state,last_heartbeat_at,active_encounter_id,active_patient_label,binding_version,microphone_ready`,
         [
           input.context.tenantId,
           input.context.clinicId,
@@ -475,7 +477,7 @@ export class PostgresClinicalScribeCaptureRepository implements ClinicalScribeCa
       );
       if (replay.rows[0]) return toRun(replay.rows[0]);
       const device = await transaction.query<DeviceRow>(
-        `SELECT id, state, last_heartbeat_at, active_encounter_id, binding_version FROM clinical_scribe_capture_device
+        `SELECT id, state, last_heartbeat_at, active_encounter_id, binding_version, microphone_ready FROM clinical_scribe_capture_device
           WHERE id = $1 AND tenant_id = $2 AND clinic_id = $3 AND doctor_id = $4
             AND state = 'READY' AND lease_expires_at > $5::timestamptz
           FOR UPDATE`,
@@ -492,6 +494,13 @@ export class PostgresClinicalScribeCaptureRepository implements ClinicalScribeCa
           409,
           "CAPTURE_DEVICE_OFFLINE",
           "采音设备未就绪。",
+          false,
+        );
+      if (device.rows[0].microphone_ready !== true)
+        throw new AppError(
+          409,
+          "CAPTURE_MICROPHONE_NOT_READY",
+          "请在手机启用麦克风并保持采音页在前台。",
           false,
         );
       if (
@@ -709,15 +718,16 @@ export class PostgresClinicalScribeCaptureRepository implements ClinicalScribeCa
     return this.database.transaction(async (transaction) => {
       const deviceResult = await transaction.query<DeviceRow>(
         `UPDATE clinical_scribe_capture_device SET last_heartbeat_at = $5::timestamptz,
-           lease_expires_at = $5::timestamptz + INTERVAL '10 seconds', updated_at = $5::timestamptz
+           lease_expires_at = $5::timestamptz + INTERVAL '10 seconds', microphone_ready = $6::boolean, updated_at = $5::timestamptz
          WHERE id = $1 AND tenant_id = $2 AND clinic_id = $3 AND doctor_id = $4
-           AND state <> 'REVOKED' RETURNING id, state, last_heartbeat_at, active_encounter_id, active_patient_label, binding_version`,
+           AND state <> 'REVOKED' RETURNING id, state, last_heartbeat_at, active_encounter_id, active_patient_label, binding_version, microphone_ready`,
         [
           input.deviceId,
           input.context.tenantId,
           input.context.clinicId,
           input.actor.id,
           input.occurredAt,
+          input.microphoneReady === true,
         ],
       );
       const device = deviceResult.rows[0];
@@ -742,6 +752,32 @@ export class PostgresClinicalScribeCaptureRepository implements ClinicalScribeCa
         ],
       );
       let run = runResult.rows[0];
+      if (
+        run?.state === "INTERRUPTED" &&
+        run.failure_code === "CAPTURE_COMMAND_TIMEOUT"
+      ) {
+        const withdrawn = await transaction.query<{ id: string }>(
+          `SELECT id FROM clinical_scribe_session WHERE id=$1 AND tenant_id=$2
+             AND clinic_id=$3 AND actor_id=$4 AND status='CONSENT_WITHDRAWN' FOR SHARE`,
+          [
+            run.session_id,
+            input.context.tenantId,
+            input.context.clinicId,
+            input.actor.id,
+          ],
+        );
+        if (withdrawn.rows[0]) {
+          await transaction.query(
+            `UPDATE clinical_scribe_capture_run SET state='CONSENT_WITHDRAWN',
+               command_action=NULL, failure_code=NULL, updated_at=$2::timestamptz
+             WHERE session_id=$1`,
+            [run.session_id, input.occurredAt],
+          );
+          // Only a durably withdrawn session is retired. The existing recovery
+          // event below and READY projection share this transaction and device lock.
+          run = undefined;
+        }
+      }
       if (
         run &&
         run.command_action === "START" &&

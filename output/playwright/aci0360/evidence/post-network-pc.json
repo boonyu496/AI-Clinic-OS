@@ -1,0 +1,11 @@
+{
+  "session": "pc",
+  "command": [
+    "snapshot",
+    "--filename",
+    "output/playwright/aci0360/evidence/post-network-pc.yml"
+  ],
+  "exit_code": 0,
+  "recorded_at": "2026-10-10T22:59:06.461315",
+  "classification": "SYNTHETIC_TEST_ONLY"
+}

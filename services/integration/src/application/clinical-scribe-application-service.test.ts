@@ -434,6 +434,10 @@ describe("ClinicalScribeApplicationService", () => {
       occurredAt: now.toISOString(),
     };
     await captureRepository.armDevice(captureInput);
+    await captureRepository.heartbeat({
+      ...captureInput,
+      microphoneReady: true,
+    });
     await captureRepository.bindRun(captureInput);
     await captureRepository.heartbeat({
       ...captureInput,
@@ -507,6 +511,10 @@ describe("ClinicalScribeApplicationService", () => {
       occurredAt: now.toISOString(),
     };
     await captureRepository.armDevice(captureInput);
+    await captureRepository.heartbeat({
+      ...captureInput,
+      microphoneReady: true,
+    });
     await captureRepository.bindRun(captureInput);
     await captureRepository.heartbeat({
       ...captureInput,

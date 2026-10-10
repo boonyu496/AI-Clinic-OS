@@ -1,0 +1,11 @@
+### Ran Playwright code
+```js
+await page.reload();
+```
+### Page
+- Page URL: http://127.0.0.1:5180/scribe-capture
+- Page Title: ACI0360 合成接诊走查
+### Snapshot
+- [Snapshot](.playwright-cli\page-2026-10-10T14-59-50-709Z.yml)
+### Events
+- New console entries: .playwright-cli\console-2026-10-10T14-30-34-940Z.log#L26

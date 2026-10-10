@@ -325,6 +325,24 @@ export class ClinicalScribeApplicationService {
     }
   }
 
+  async readSessionHistory(
+    input: ClinicalScribeRequestIdentity,
+  ): Promise<ClinicalScribeSession[]> {
+    const encounter = await this.dependencies.clinicalGateway.getEncounter(
+      input.context,
+      input.encounterId,
+    );
+    const sessions = await this.repository().readSessionHistory(input);
+    if (sessions.some((session) => session.patientId !== encounter.patientId))
+      throw new AppError(
+        404,
+        "CLINICAL_SCRIBE_SESSION_NOT_FOUND",
+        "未找到当前录音会话。",
+        false,
+      );
+    return sessions;
+  }
+
   async readCurrentSession(
     input: ClinicalScribeRequestIdentity,
   ): Promise<ClinicalScribeSession | undefined> {

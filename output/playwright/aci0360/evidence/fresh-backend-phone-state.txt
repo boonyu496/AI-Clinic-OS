@@ -1,0 +1,32 @@
+### Page
+- Page URL: http://127.0.0.1:5180/scribe-capture
+- Page Title: ACI0360 合成接诊走查
+### Snapshot
+```yaml
+- main [ref=f7e3]:
+  - generic [ref=f7e5]:
+    - generic [ref=f7e6]: AI
+    - generic [ref=f7e7]:
+      - heading "手机采音端" [level=1] [ref=f7e8]
+      - generic [ref=f7e9]: Clinic OS · 无线高灵敏度医患对谈麦克风
+  - region "当前对接患者信息" [ref=f7e10]:
+    - generic [ref=f7e11]: 合
+    - generic [ref=f7e12]:
+      - generic [ref=f7e13]:
+        - generic [ref=f7e14]: 合***甲
+        - generic [ref=f7e47]: 已对接
+      - generic [ref=f7e15]: 电脑端切换患者时，本页将秒级自动漫游同步
+  - generic [ref=f7e16]:
+    - generic [ref=f7e17]: 待命
+    - generic "活动录音时长 00 分 00 秒" [ref=f7e20]: 00:00
+    - generic [ref=f7e38]:
+      - strong [ref=f7e39]: 设备已在线。首次使用请启用麦克风；录音由电脑端明确开始。
+      - text: 开始采音、暂停、继续和生成病历草稿均由电脑工作台控制。
+    - button "启用麦克风并待命" [ref=f7e40] [cursor=pointer]: 🎙️ 启用麦克风并待命
+  - generic [ref=f7e41]:
+    - generic [ref=f7e42]:
+      - generic [ref=f7e43]: 💡 请保持屏幕常亮
+      - generic [ref=f7e44]: "🔒 加密已上传: 0 分片"
+      - generic [ref=f7e45]: ⚡ 设备连接已确认
+    - paragraph [ref=f7e46]: 音频仅在工作层短期分片缓存 · 按批准的保留策略到期删除 · 绝不自动生成处方或正式医疗签署
+```

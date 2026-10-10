@@ -1,0 +1,28 @@
+- main [ref=f4e3]:
+  - generic [ref=f4e5]:
+    - generic [ref=f4e6]: AI
+    - generic [ref=f4e7]:
+      - heading "手机采音端" [level=1] [ref=f4e8]
+      - generic [ref=f4e9]: Clinic OS · 无线高灵敏度医患对谈麦克风
+  - region "当前对接患者信息" [ref=f4e10]:
+    - generic [ref=f4e11]: 合
+    - generic [ref=f4e12]:
+      - generic [ref=f4e13]:
+        - generic [ref=f4e14]: 合***乙
+        - generic [ref=f4e47]: 已对接
+      - generic [ref=f4e15]: 电脑端切换患者时，本页将秒级自动漫游同步
+  - generic [ref=f4e16]:
+    - generic [ref=f4e17]: 已中断
+    - generic "活动录音时长 00 分 07 秒" [ref=f4e54]: 00:07
+    - generic [ref=f4e38]:
+      - strong [ref=f4e39]: 页面隐藏或连接不稳定，已在本地暂停。请在电脑端明确继续或结束。
+      - text: 开始采音、暂停、继续和生成病历草稿均由电脑工作台控制。
+    - alert [ref=f4e55]:
+      - strong [ref=f4e56]: 提示信息
+      - text: Failed to fetch
+  - generic [ref=f4e41]:
+    - generic [ref=f4e42]:
+      - generic [ref=f4e43]: 💡 屏幕常亮已请求
+      - generic [ref=f4e44]: "🔒 加密已上传: 0 分片"
+      - generic [ref=f4e45]: ⚡ 设备连接已确认
+    - paragraph [ref=f4e46]: 音频仅在工作层短期分片缓存 · 按批准的保留策略到期删除 · 绝不自动生成处方或正式医疗签署

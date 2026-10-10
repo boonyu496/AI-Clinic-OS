@@ -1,0 +1,11 @@
+### Ran Playwright code
+```js
+await page.getByRole('button', { name: '撤回同意' }).click();
+```
+### Page
+- Page URL: http://127.0.0.1:5180/
+- Console: 5 errors, 0 warnings
+### Modal state
+- ["confirm" dialog with message "确认撤回本次录音同意并进入音频删除流程？手工病历仍可继续。"]: can be handled by dialog-accept or dialog-dismiss
+### Snapshot
+- [Snapshot](.playwright-cli\page-2026-10-10T15-16-54-020Z.yml)

@@ -10,6 +10,10 @@ const id = {
 async function setup() {
   const r = new InMemoryClinicalScribeCaptureRepository();
   await r.armDevice({ ...id, deviceId: "device" });
+  await r.heartbeat({
+    ...{ ...id, deviceId: "device" },
+    microphoneReady: true,
+  });
   await r.bindRun({
     ...id,
     deviceId: "device",
@@ -80,6 +84,10 @@ describe("ACI0311 binding lifecycle", () => {
   async function armed() {
     const r = new InMemoryClinicalScribeCaptureRepository();
     await r.armDevice({ ...id, deviceId: "device" });
+    await r.heartbeat({
+      ...{ ...id, deviceId: "device" },
+      microphoneReady: true,
+    });
     return r;
   }
   const target = {

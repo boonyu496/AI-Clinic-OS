@@ -4,6 +4,7 @@ import {
   getClinicalScribeCaptureRun,
   getClinicalScribeNoteDraft,
   getClinicalScribeSessionState,
+  getClinicalScribeSessionHistory,
   getCurrentClinicalScribeCaptureDevice,
   finalizeClinicalScribeCapture,
   maskPatientLabel,
@@ -50,7 +51,12 @@ function captureLabel(
   if (Date.now() - Date.parse(device.lastHeartbeatAt) >= 5_000) {
     return "手机连接不稳定";
   }
-  if (!capture) return device.state === "READY" ? "手机待命" : "等待会话";
+  if (!capture)
+    return device.microphoneReady !== true
+      ? "手机在线 · 请启用麦克风"
+      : device.state === "READY"
+        ? "手机待命"
+        : "等待会话";
   return {
     STARTING: "等待手机确认",
     RECORDING: `录音中 ${formatDuration(capture.activeRecordingMs)}`,
@@ -98,6 +104,11 @@ export function RemoteClinicalScribeCard({
   const [error, setError] = useState<string>();
   const [adoptedDraftKey, setAdoptedDraftKey] = useState<string>();
   const [continuation, setContinuation] = useState(false);
+  const [segments, setSegments] = useState<ClinicalScribeSession[]>([]);
+  const [reviewSessionId, setReviewSessionId] = useState<string>();
+  const [historyError, setHistoryError] = useState<string>();
+  const actionFlightRef = useRef(false);
+  const reviewEpochRef = useRef(0);
   const [recoveryChecked, setRecoveryChecked] = useState(false);
   const [showQrModal, setShowQrModal] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
@@ -105,14 +116,18 @@ export function RemoteClinicalScribeCard({
   const recoverableErrorRef = useRef<string | undefined>(undefined);
   const actionKeys = useRef(new Map<string, string>());
   const requestEpoch = useRef(0);
+  const selectedSession = reviewSessionId
+    ? segments.find((segment) => segment.id === reviewSessionId)
+    : session;
   const currentDraft =
     draft &&
     draft.encounterId === encounterId &&
-    draft.sessionId === session?.id &&
-    session.status !== "CONSENT_WITHDRAWN" &&
-    capture?.state === "DRAFT_READY" &&
-    capture.encounterId === encounterId &&
-    capture.sessionId === session.id
+    draft.sessionId === selectedSession?.id &&
+    selectedSession.status !== "CONSENT_WITHDRAWN" &&
+    (reviewSessionId ||
+      (capture?.state === "DRAFT_READY" &&
+        capture.encounterId === encounterId &&
+        capture.sessionId === session?.id))
       ? draft
       : undefined;
   const workingFacts = currentDraft
@@ -172,6 +187,11 @@ export function RemoteClinicalScribeCard({
     setBusy(false);
     setAdoptedDraftKey(undefined);
     setContinuation(false);
+    setSegments([]);
+    setReviewSessionId(undefined);
+    setHistoryError(undefined);
+    reviewEpochRef.current += 1;
+    actionFlightRef.current = false;
     setRecoveryChecked(false);
     setError(undefined);
     void Promise.all([
@@ -194,6 +214,63 @@ export function RemoteClinicalScribeCard({
       requestEpoch.current += 1;
     };
   }, [encounterId]);
+
+  useEffect(() => {
+    if (capability?.state !== "READY" && !session) return;
+    let cancelled = false;
+    let retryTimer: number | undefined;
+    const load = async () => {
+      try {
+        const history = await getClinicalScribeSessionHistory(encounterId);
+        if (cancelled) return;
+        setSegments(history);
+        setHistoryError(undefined);
+        setContinuation((previous) => previous || history.length > 1);
+      } catch {
+        if (cancelled) return;
+        setHistoryError(
+          "分段记录暂未加载，正在重新读取；上一段已保留，手工病历可继续。",
+        );
+        retryTimer = window.setTimeout(() => void load(), 1_000);
+      }
+    };
+    void load();
+    return () => {
+      cancelled = true;
+      window.clearTimeout(retryTimer);
+    };
+  }, [encounterId, session?.id, session?.status, capability?.state]);
+
+  async function reviewSegment(segment: ClinicalScribeSession) {
+    if (
+      segment.encounterId !== encounterId ||
+      segment.status === "CONSENT_WITHDRAWN"
+    )
+      return;
+    const epoch = requestEpoch.current;
+    const reviewEpoch = ++reviewEpochRef.current;
+    setReviewSessionId(segment.id);
+    setDraft(null);
+    try {
+      const nextDraft = await getClinicalScribeNoteDraft(
+        encounterId,
+        segment.id,
+      );
+      if (
+        requestEpoch.current !== epoch ||
+        reviewEpochRef.current !== reviewEpoch
+      )
+        return;
+      setDraft(nextDraft);
+      setError(undefined);
+    } catch (requestError) {
+      if (
+        requestEpoch.current === epoch &&
+        reviewEpochRef.current === reviewEpoch
+      )
+        recordError(requestError);
+    }
+  }
 
   useEffect(() => {
     setRecoveryChecked(false);
@@ -237,7 +314,11 @@ export function RemoteClinicalScribeCard({
             setSession(nextState.session);
         }
         setCapture(nextCapture);
-        if (nextCapture?.state === "DRAFT_READY" && !draft) {
+        if (
+          nextCapture?.state === "DRAFT_READY" &&
+          !draft &&
+          !reviewSessionId
+        ) {
           const nextDraft = await getClinicalScribeNoteDraft(
             encounterId,
             nextCapture.sessionId,
@@ -322,9 +403,11 @@ export function RemoteClinicalScribeCard({
       cancelled = true;
       window.clearInterval(timer);
     };
-  }, [draft, encounterId, patientCheckLabel, session]);
+  }, [draft, encounterId, patientCheckLabel, session, reviewSessionId]);
 
   async function start() {
+    if (!canStart || actionFlightRef.current) return;
+    actionFlightRef.current = true;
     if (
       capability?.state !== "READY" ||
       !capability.material ||
@@ -355,6 +438,8 @@ export function RemoteClinicalScribeCard({
       if (requestEpoch.current !== epoch) return;
       setContinuation(continuation || capture?.state === "DRAFT_READY");
       setDraft(null);
+      setReviewSessionId(undefined);
+      reviewEpochRef.current += 1;
       setAdoptedDraftKey(undefined);
       setRecoveryChecked(false);
       setSession(next);
@@ -367,16 +452,21 @@ export function RemoteClinicalScribeCard({
     } catch (requestError) {
       if (requestEpoch.current === epoch) recordError(requestError);
     } finally {
-      if (requestEpoch.current === epoch) setBusy(false);
+      if (requestEpoch.current === epoch) {
+        actionFlightRef.current = false;
+        setBusy(false);
+      }
     }
   }
 
   async function act(action: ClinicalScribeAction, targetSession = session) {
-    if (!targetSession) return;
+    if (!targetSession || actionFlightRef.current) return;
+    actionFlightRef.current = true;
     const epoch = requestEpoch.current;
     setBusy(true);
     setError(undefined);
     if (action === "WITHDRAW_CONSENT") {
+      setConsentConfirmed(false);
       setDraft(null);
       setAdoptedDraftKey(undefined);
     }
@@ -404,16 +494,18 @@ export function RemoteClinicalScribeCard({
     } catch (requestError) {
       if (requestEpoch.current === epoch) recordError(requestError);
     } finally {
-      if (requestEpoch.current === epoch) setBusy(false);
+      if (requestEpoch.current === epoch) {
+        actionFlightRef.current = false;
+        setBusy(false);
+      }
     }
   }
 
   function adopt(mode: "FILL_EMPTY" | "APPEND" = "FILL_EMPTY") {
     if (!workingFacts || !hasWorkingFacts || busy) return;
-    const result =
-      mode === "APPEND" && draftKey
-        ? onConfirmAdopt(workingFacts, { mode, sourceKey: draftKey })
-        : onConfirmAdopt(workingFacts);
+    const result = draftKey
+      ? onConfirmAdopt(workingFacts, { mode, sourceKey: draftKey })
+      : onConfirmAdopt(workingFacts);
     if (!result || result.outcome === "BLOCKED") {
       setError(result?.message ?? "未能回填病历草稿，请核对当前接诊后重试。");
       return;
@@ -423,21 +515,25 @@ export function RemoteClinicalScribeCard({
   }
 
   async function retryProcessing() {
-    if (!capture) return;
+    if (!capture || actionFlightRef.current) return;
+    actionFlightRef.current = true;
+    const epoch = requestEpoch.current;
     setBusy(true);
     setError(undefined);
     try {
-      setCapture(
-        await finalizeClinicalScribeCapture({
-          encounterId,
-          sessionId: capture.sessionId,
-          deviceId: capture.deviceId,
-        }),
-      );
+      const next = await finalizeClinicalScribeCapture({
+        encounterId,
+        sessionId: capture.sessionId,
+        deviceId: capture.deviceId,
+      });
+      if (requestEpoch.current === epoch) setCapture(next);
     } catch (requestError) {
-      recordError(requestError);
+      if (requestEpoch.current === epoch) recordError(requestError);
     } finally {
-      setBusy(false);
+      if (requestEpoch.current === epoch) {
+        actionFlightRef.current = false;
+        setBusy(false);
+      }
     }
   }
 
@@ -452,19 +548,25 @@ export function RemoteClinicalScribeCard({
   const canStart =
     capability?.state === "READY" &&
     device?.state === "READY" &&
+    device.microphoneReady === true &&
     deviceIsLive(device) &&
     (!(device.bindingVersion ?? 0) ||
       device.activeEncounterId === encounterId) &&
     patientChecked &&
     consentConfirmed &&
     !busy &&
-    (!hasWorkingFacts || adopted) &&
+    !historyError &&
     (!session || ["STOPPED", "CONSENT_WITHDRAWN"].includes(session.status));
   const state = capture?.state;
   const isRecording = state === "RECORDING";
   const canPause = isRecording;
   const canResume =
-    session?.status === "PAUSED" &&
+    (session?.status === "PAUSED" ||
+      (session?.status === "RECORDING" && state === "INTERRUPTED")) &&
+    device?.microphoneReady === true &&
+    deviceIsLive(device) &&
+    (!(device.bindingVersion ?? 0) ||
+      device.activeEncounterId === encounterId) &&
     capture?.failureCode !== "CAPTURE_ENCOUNTER_CHANGED" &&
     capture?.failureCode !== "CAPTURE_COMMAND_TIMEOUT" &&
     capture?.commandVersion === capture?.acknowledgedCommandVersion &&
@@ -480,6 +582,7 @@ export function RemoteClinicalScribeCard({
     capture.failureCode === "CAPTURE_COMMAND_TIMEOUT" &&
     session?.status === "STOPPED" &&
     device?.state === "READY" &&
+    device.microphoneReady === true &&
     deviceIsLive(device) &&
     device.activeEncounterId === encounterId;
   const commandTimedOut =
@@ -542,7 +645,10 @@ export function RemoteClinicalScribeCard({
     } catch (requestError) {
       if (requestEpoch.current === epoch) recordError(requestError);
     } finally {
-      if (requestEpoch.current === epoch) setBusy(false);
+      if (requestEpoch.current === epoch) {
+        actionFlightRef.current = false;
+        setBusy(false);
+      }
     }
   }
 
@@ -639,9 +745,9 @@ export function RemoteClinicalScribeCard({
                   </label>
                 </div>
 
-                {hasWorkingFacts && !adopted && (
+                {session?.status === "STOPPED" && (
                   <p role="status">
-                    请先采纳或追加本段提炼，再续问诊；原病历内容会保留。
+                    本段已结束，就诊仍在进行。可以继续问诊，提炼记录会保留供稍后核对。
                   </p>
                 )}
                 <div className="v4-scribe-action-cluster">
@@ -651,8 +757,7 @@ export function RemoteClinicalScribeCard({
                     onClick={() => void start()}
                     type="button"
                   >
-                    {session?.status === "STOPPED" &&
-                    capture?.state === "DRAFT_READY"
+                    {session?.status === "STOPPED" && !recoveredEmptyStart
                       ? "续问诊录音"
                       : "开始问诊录音"}
                   </button>
@@ -690,7 +795,7 @@ export function RemoteClinicalScribeCard({
                 onClick={() => void act("STOP")}
                 type="button"
               >
-                ⏹ 结束并提炼
+                ⏹ 结束本段并提炼
               </button>
             )}
             {session.status !== "CONSENT_WITHDRAWN" && (
@@ -712,6 +817,49 @@ export function RemoteClinicalScribeCard({
               </button>
             )}
           </div>
+        )}
+
+        {historyError && <p role="alert">{historyError}</p>}
+        {segments.length > 0 && (
+          <details>
+            <summary>本次问诊记录（最近 {segments.length} 段）</summary>
+            {segments.map((segment, index) => (
+              <div key={segment.id}>
+                <button
+                  type="button"
+                  className="v4-scribe-btn"
+                  disabled={
+                    busy ||
+                    segment.status === "CONSENT_WITHDRAWN" ||
+                    ["RECORDING", "PAUSED"].includes(segment.status)
+                  }
+                  onClick={() => void reviewSegment(segment)}
+                >
+                  核对第 {index + 1} 段提炼
+                </button>
+                <span>
+                  {segment.status === "CONSENT_WITHDRAWN"
+                    ? "同意已撤回"
+                    : ["RECORDING", "PAUSED"].includes(segment.status)
+                      ? "录音未结束"
+                      : "录音已结束 · 提炼保留"}
+                </span>
+              </div>
+            ))}
+          </details>
+        )}
+        {reviewSessionId && (
+          <button
+            className="v4-scribe-btn"
+            type="button"
+            onClick={() => {
+              reviewEpochRef.current += 1;
+              setReviewSessionId(undefined);
+              setDraft(null);
+            }}
+          >
+            返回当前录音
+          </button>
         )}
 
         <div className="v4-scribe-preview-box">
@@ -768,7 +916,7 @@ export function RemoteClinicalScribeCard({
               : "v4-btn-adopt-purple"
           }
           disabled={!hasWorkingFacts || adopted || busy}
-          onClick={() => adopt(continuation ? "APPEND" : "FILL_EMPTY")}
+          onClick={() => adopt("APPEND")}
           type="button"
         >
           {adopted
@@ -778,14 +926,6 @@ export function RemoteClinicalScribeCard({
               : "✓ 采纳至病历草稿"}
         </button>
 
-        <button
-          className="v4-scribe-btn"
-          disabled={!hasWorkingFacts || adopted || busy}
-          onClick={() => adopt("APPEND")}
-          type="button"
-        >
-          ＋ 追加到未确认病历草稿
-        </button>
         {currentDraft && (
           <p>本段提炼仅供核对，追加保留原文；医生确认病历前仍为草稿。</p>
         )}

@@ -20746,3 +20746,13 @@ AP035001精确接受0eec72752d06df103b157b75fe4eabb4ea4f893f/Parentc604cb29/revi
 - 实际检查：原症状PG红1FAIL、前端红2FAIL、时长红1FAIL保留；最终PG24PASS、后端14文件105PASS、全Doctor Web63文件414PASS；后继主追加操作与最终4文件65PASS。typecheck/build/lint（38冻结文件129历史诊断保持）/敏感日志/治理/25合同/交接/ledger已通过，格式/schema/raw refs/精确diff见scope及最终日志。两项旧按钮名称断言与首次ledger失败保留，修正批准的新文案和原件custody后复验。
 - 数据/权限/安全：Medplum临床事实/Integration工作层/ERP归属保持；无迁移/API字段/依赖/Provider变化；正式确认、原文、tenant/clinic/医生、同意与审计边界保持。仅云只读，无部署/云写库/重启/真实Provider探针/正式医疗操作。
 - 剩余/下一步：其他AI按新exact候选累计复核前驱及增量；获具体发布授权后前后端一起对齐，用户实体连续三段/STOP/暂停继续/弱网后台/切人/撤回/保存失败/正式确认保护实测。mock/隔离PG不是设备E2E或整体W11/生产验收；初始手机日志缺失、跨页面持久分段采纳履历未实施、旧VR035801计数/文件矛盾待独立补证。GO_LIVE_WITHHELD保持。建议clinic-production-qa、diagnosing-bugs、karpathy-guidelines。
+
+## codex@host | 2026-10-10T23:22:39.696434+08:00 | ACI-0360 分段续问诊短流程与受控合成复验
+
+- 状态：IMPLEMENTED / TESTED / AWAITING_VALIDATION。用户授权后继；Parent/review_base c828832cab9eadf5b077232693922db51ffdb417，新exact pin交付后置于共享0360-candidate.json；旧候选/VR/AP保留，未发布。
+- 结果：未采纳也可续问诊、最近100段历史可回看、一个按钮追加并持久来源防重复、mic准备门禁、断网显式继续、提炼失败保持重试；撤回尾片计时竞争及只有持久撤回状态才允许的超时BUSY恢复修复。撤回清同意，正式病历确认保持独立。
+- 变更：29业务/测试/迁移文件与0360治理/受控合成夹具证据；0076新增现有表mic/source元数据，旧正文与旧迁移不改，历史引用5个原业务字节新custody保管而非改旧receipt/VR/AP。
+- 实际检查：前端63文件422PASS，最终采音两组件58PASS、同意清除后卡片27PASS；后端10文件125PASS；真实PG35+保留删除17PASS；四轮各三段12个正常片段、暂停查体、保存失败/乱序追加/刷新去重/切人/断线、最后撤回READY实证。全类型/build/lint/敏感日志通过；治理/原始hash/精确范围看最终回执。红阶段、夹具错误、撤回时长500、测试过早更换新段mock、首次范围glob/索引检查FAIL均保留并修复再验。
+- 数据/权限/审计/临床安全：Medplum临床事实、Integration工作层、ERP经营归属保持；显式同意/合格医生/tenant/clinic/患者绑定/来源精确版本/审计原子与正式确认保护保持，无外部Provider、真实患者或云库写入。
+- 下一步：其他AI按新Candidate+review_base累计前驱与29业务文件fresh独立复核；有具体发布授权再协调PC/H5/Integration/0076，授权现场人员实机复验。实体Android/iOS、真实Provider/OIDC/FHIR/ERP及全P0闭环未验，实施者自检不等于最终验收，不保证绝无故障，GO_LIVE_WITHHELD。
+- 建议技能：diagnosing-bugs、karpathy-guidelines、playwright，发布授权后clinic-production-qa。

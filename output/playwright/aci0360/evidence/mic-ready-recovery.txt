@@ -1,0 +1,12 @@
+### Ran Playwright code
+```js
+await page.getByRole('button', { name: '启用麦克风并待命' }).click();
+```
+### Page
+- Page URL: http://127.0.0.1:5180/scribe-capture
+- Page Title: ACI0360 合成接诊走查
+- Console: 1 errors, 0 warnings
+### Snapshot
+- [Snapshot](.playwright-cli\page-2026-10-10T15-01-02-274Z.yml)
+### Events
+- New console entries: .playwright-cli\console-2026-10-10T14-30-34-940Z.log#L27

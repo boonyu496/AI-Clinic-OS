@@ -345,6 +345,30 @@ export class PostgresClinicalScribeRepository implements ClinicalScribeRepositor
     });
   }
 
+  async readSessionHistory(
+    input: ReadClinicalScribeSessionInput,
+  ): Promise<ClinicalScribeSession[]> {
+    return this.database.transaction(async (transaction) => {
+      const result = await transaction.query<ClinicalScribeSessionRow>(
+        `SELECT ${RETURNING_COLUMNS} FROM clinical_scribe_session WHERE tenant_id=$1 AND clinic_id=$2 AND encounter_id=$3 ORDER BY started_at DESC, id DESC LIMIT 100`,
+        [input.context.tenantId, input.context.clinicId, input.encounterId],
+      );
+      for (const row of result.rows)
+        await appendAudit(transaction, {
+          tenantId: input.context.tenantId,
+          clinicId: input.context.clinicId,
+          encounterId: input.encounterId,
+          sessionId: row.id,
+          eventType: "SESSION_VIEWED",
+          outcome: "SUCCEEDED",
+          actorId: input.actor.id,
+          actorRole: input.actor.role,
+          correlationId: input.correlationId,
+        });
+      return result.rows.reverse().map(toSession);
+    });
+  }
+
   async readCurrentSession(
     input: ReadClinicalScribeSessionInput,
   ): Promise<ClinicalScribeSession | undefined> {

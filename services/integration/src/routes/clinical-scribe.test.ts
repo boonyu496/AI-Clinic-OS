@@ -564,3 +564,23 @@ describe("ACI-0119 transcript and working-layer draft routes", () => {
     await app.close();
   });
 });
+
+it("ACI0360 segment history is scoped and denies a nurse without the scribe-read qualification", async () => {
+  const doctorApp = appWith();
+  const response = await doctorApp.inject({
+    method: "GET",
+    url: "/v1/encounters/encounter-1/clinical-scribe/sessions",
+    headers,
+  });
+  expect(response.statusCode).toBe(200);
+  expect(response.json().data.sessions).toEqual([]);
+  await doctorApp.close();
+  const nurseApp = appWith({ actor: principal("NURSE") });
+  const denied = await nurseApp.inject({
+    method: "GET",
+    url: "/v1/encounters/encounter-1/clinical-scribe/sessions",
+    headers,
+  });
+  expect(denied.statusCode).toBe(403);
+  await nurseApp.close();
+});

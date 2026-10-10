@@ -1,5 +1,12 @@
 import { z } from "zod";
 
+export const scribeNoteSourceSchema = z.strictObject({
+  sessionId: z.string().uuid(),
+  draftId: z.string().uuid(),
+  version: z.number().int().positive(),
+});
+export type ScribeNoteSource = z.infer<typeof scribeNoteSourceSchema>;
+
 const noteText = (field: string) =>
   z
     .string({ error: `${field}为必填项。` })
@@ -14,6 +21,7 @@ export const noteDraftInputSchema = z
     assessment: noteText("临床评估").optional(),
     plan: noteText("处置计划").optional(),
     expectedVersion: z.number().int().min(1).optional(),
+    scribeSources: z.array(scribeNoteSourceSchema).min(1).max(100).optional(),
   })
   .refine(
     ({ subjective, objective, assessment, plan }) =>
@@ -108,6 +116,7 @@ export interface EncounterNoteDraft {
   version: number;
   authorId: string;
   provenance: NoteDraftProvenance;
+  scribeSources?: ScribeNoteSource[];
   subjective?: string;
   objective?: string;
   assessment?: string;

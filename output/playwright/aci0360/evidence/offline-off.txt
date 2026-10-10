@@ -1,0 +1,12 @@
+### Result
+Network is now online
+### Ran Playwright code
+```js
+await page.context().setOffline(false);
+```
+### Page
+- Page URL: http://127.0.0.1:5180/scribe-capture
+- Page Title: ACI0360 合成接诊走查
+- Console: 10 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli\console-2026-10-10T14-30-34-940Z.log#L22-L25

@@ -1,0 +1,52 @@
+{
+  "classification": "SYNTHETIC_TEST_ONLY",
+  "only_exact_owned_schemas": true,
+  "results": [
+    {
+      "schema": "aci0360_browser_82e696d65be94486be7b97dcde5ccfc8",
+      "counts": {
+        "sessions": 0,
+        "drafts": 0,
+        "notes": 0
+      },
+      "removed": true
+    },
+    {
+      "schema": "aci0360_browser_524b6c2d80f84b3490e2a6225af06b43",
+      "counts": {
+        "sessions": 1,
+        "drafts": 0,
+        "notes": 0
+      },
+      "removed": true
+    },
+    {
+      "schema": "aci0360_browser_325ef48122e54ceda4db6a90d1be8766",
+      "counts": {
+        "sessions": 8,
+        "drafts": 7,
+        "notes": 2
+      },
+      "removed": true
+    },
+    {
+      "schema": "aci0360_browser_d72a62b26be94a6bb85a2be7feacb8a7",
+      "counts": {
+        "sessions": 4,
+        "drafts": 3,
+        "notes": 1
+      },
+      "removed": true
+    },
+    {
+      "schema": "aci0360_browser_062d62b8a4084e398b5945d4e70fdae8",
+      "counts": {
+        "sessions": 4,
+        "drafts": 3,
+        "notes": 1
+      },
+      "removed": true
+    }
+  ],
+  "remaining": []
+}

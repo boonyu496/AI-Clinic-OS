@@ -1,0 +1,11 @@
+{
+  "session": "phone",
+  "command": [
+    "snapshot",
+    "--filename",
+    "output/playwright/aci0360/evidence/post-network-phone.yml"
+  ],
+  "exit_code": 0,
+  "recorded_at": "2026-10-10T22:59:01.531617",
+  "classification": "SYNTHETIC_TEST_ONLY"
+}

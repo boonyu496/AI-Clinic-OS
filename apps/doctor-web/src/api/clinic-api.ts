@@ -142,6 +142,7 @@ export interface ClinicalScribeSession {
 }
 
 export interface CaptureDeviceView {
+  microphoneReady?: boolean;
   id: string;
   state: "READY" | "BUSY" | "OFFLINE" | "REVOKED";
   lastHeartbeatAt: string;
@@ -231,7 +232,14 @@ export interface ClinicalScribeNoteDraft {
 export type ClinicalScribeAction =
   "PAUSE" | "RESUME" | "STOP" | "WITHDRAW_CONSENT";
 
+export interface ScribeNoteSource {
+  sessionId: string;
+  draftId: string;
+  version: number;
+}
+
 export interface NoteDraftInput {
+  scribeSources?: ScribeNoteSource[];
   subjective?: string;
   objective?: string;
   assessment?: string;
@@ -2331,6 +2339,30 @@ export async function getClinicalScribeSession(
   return response.data.session;
 }
 
+export async function getClinicalScribeSessionHistory(
+  encounterId: string,
+): Promise<ClinicalScribeSession[]> {
+  const response = await apiRequest<{
+    data: { sessions: ClinicalScribeSession[] };
+  }>(
+    `/v1/encounters/${encodeURIComponent(encounterId)}/clinical-scribe/sessions`,
+  );
+  if (
+    !Array.isArray(response.data?.sessions) ||
+    response.data.sessions.some(
+      (s) =>
+        !s ||
+        typeof s.id !== "string" ||
+        s.encounterId !== encounterId ||
+        !["RECORDING", "PAUSED", "STOPPED", "CONSENT_WITHDRAWN"].includes(
+          s.status,
+        ),
+    )
+  )
+    throw new Error("问诊记录响应不完整，请稍后重试。");
+  return response.data.sessions;
+}
+
 export async function getClinicalScribeSessionState(
   encounterId: string,
 ): Promise<{
@@ -2443,6 +2475,7 @@ export async function getClinicalScribeCaptureRun(
 
 export async function heartbeatClinicalScribeCaptureDevice(input: {
   deviceId: string;
+  microphoneReady?: boolean;
   acknowledgement?: {
     sessionId?: string;
     encounterId?: string;
@@ -2464,9 +2497,12 @@ export async function heartbeatClinicalScribeCaptureDevice(input: {
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(
-        input.acknowledgement ? { acknowledgement: input.acknowledgement } : {},
-      ),
+      body: JSON.stringify({
+        microphoneReady: input.microphoneReady === true,
+        ...(input.acknowledgement
+          ? { acknowledgement: input.acknowledgement }
+          : {}),
+      }),
     },
   );
   return response.data;

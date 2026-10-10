@@ -147,6 +147,30 @@ export class InMemoryClinicalScribeRepository implements ClinicalScribeRepositor
     return { session: clone(session), replayed: false };
   }
 
+  async readSessionHistory(
+    input: ReadClinicalScribeSessionInput,
+  ): Promise<ClinicalScribeSession[]> {
+    const sessions = scopedSessions(this.sessions.values(), input)
+      .sort(
+        (a, b) =>
+          b.startedAt.localeCompare(a.startedAt) || b.id.localeCompare(a.id),
+      )
+      .slice(0, 100)
+      .reverse();
+    for (const session of sessions)
+      this.appendAudit({
+        action: "SESSION_VIEWED",
+        outcome: "SUCCEEDED",
+        tenantId: input.context.tenantId,
+        clinicId: input.context.clinicId,
+        encounterId: input.encounterId,
+        sessionId: session.id,
+        actorId: input.actor.id,
+        correlationId: input.correlationId,
+      });
+    return sessions.map(clone);
+  }
+
   async readCurrentSession(
     input: ReadClinicalScribeSessionInput,
   ): Promise<ClinicalScribeSession | undefined> {

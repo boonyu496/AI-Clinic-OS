@@ -1,0 +1,10 @@
+{
+  "session": "pc",
+  "command": [
+    "click",
+    "f5e153"
+  ],
+  "exit_code": 0,
+  "recorded_at": "2026-10-10T22:55:31.933138",
+  "classification": "SYNTHETIC_TEST_ONLY"
+}

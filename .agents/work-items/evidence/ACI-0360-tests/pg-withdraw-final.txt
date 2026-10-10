@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0360-scribe-simple-flow/Clinic Management System/services/integration
+
+
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  23:11:42
+   Duration  15.49s (transform 110ms, setup 0ms, import 241ms, tests 15.03s, environment 0ms)
+

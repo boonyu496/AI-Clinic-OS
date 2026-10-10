@@ -1,0 +1,114 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0360-scribe-simple-flow/Clinic Management System/services/integration
+
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts (32 tests | 8 failed) 14241ms
+     × ACI0360 refuses online-only microphone START, reports fresh readiness and expires it 381ms
+     × ACI0360 atomically persists source with the note and replays an ambiguous successful save 409ms
+     × ACI0360 source other-tenant fails closed without saving content or provenance 384ms
+     × ACI0360 source other-encounter fails closed without saving content or provenance 363ms
+     × ACI0360 source withdrawn fails closed without saving content or provenance 357ms
+     × ACI0360 source wrong-version fails closed without saving content or provenance 347ms
+     × ACI0360 audit failure rolls back both note and source, then retry succeeds 343ms
+     × ACI0360 session history remains encounter and tenant scoped with read audit 379ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 refuses online-only microphone START, reports fresh readiness and expires it
+error: column "binding_version" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.23.0/node_modules/pg/lib/client.js:694:17
+ ❯ Object.query src/database/encounter-note-repository.ts:184:26
+    182|       const transaction: SqlExecutor = {
+    183|         query: async <Row>(text: string, values: readonly unknown[]) =…
+    184|           const result = await client.query(text, [...values]);
+       |                          ^
+    185|           return result as unknown as { rows: Row[] };
+    186|         },
+ ❯ src/database/clinical-scribe-capture-repository.ts:283:22
+ ❯ PostgresSqlDatabase.transaction src/database/encounter-note-repository.ts:188:22
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts:900:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 atomically persists source with the note and replays an ambiguous successful save
+error: column "binding_version" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.23.0/node_modules/pg/lib/client.js:694:17
+ ❯ Object.query src/database/encounter-note-repository.ts:184:26
+    182|       const transaction: SqlExecutor = {
+    183|         query: async <Row>(text: string, values: readonly unknown[]) =…
+    184|           const result = await client.query(text, [...values]);
+       |                          ^
+    185|           return result as unknown as { rows: Row[] };
+    186|         },
+ ❯ src/database/clinical-scribe-capture-repository.ts:283:22
+ ❯ PostgresSqlDatabase.transaction src/database/encounter-note-repository.ts:188:22
+ ❯ arm src/database/clinical-scribe-capture-binding.postgres.test.ts:91:30
+ ❯ source src/database/clinical-scribe-capture-binding.postgres.test.ts:911:7
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts:919:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 source other-tenant fails closed without saving content or provenance
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 source other-encounter fails closed without saving content or provenance
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 source withdrawn fails closed without saving content or provenance
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 source wrong-version fails closed without saving content or provenance
+error: column "binding_version" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.23.0/node_modules/pg/lib/client.js:694:17
+ ❯ Object.query src/database/encounter-note-repository.ts:184:26
+    182|       const transaction: SqlExecutor = {
+    183|         query: async <Row>(text: string, values: readonly unknown[]) =…
+    184|           const result = await client.query(text, [...values]);
+       |                          ^
+    185|           return result as unknown as { rows: Row[] };
+    186|         },
+ ❯ src/database/clinical-scribe-capture-repository.ts:283:22
+ ❯ PostgresSqlDatabase.transaction src/database/encounter-note-repository.ts:188:22
+ ❯ arm src/database/clinical-scribe-capture-binding.postgres.test.ts:91:30
+ ❯ source src/database/clinical-scribe-capture-binding.postgres.test.ts:911:7
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts:931:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 audit failure rolls back both note and source, then retry succeeds
+error: column "binding_version" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.23.0/node_modules/pg/lib/client.js:694:17
+ ❯ Object.query src/database/encounter-note-repository.ts:184:26
+    182|       const transaction: SqlExecutor = {
+    183|         query: async <Row>(text: string, values: readonly unknown[]) =…
+    184|           const result = await client.query(text, [...values]);
+       |                          ^
+    185|           return result as unknown as { rows: Row[] };
+    186|         },
+ ❯ src/database/clinical-scribe-capture-repository.ts:283:22
+ ❯ PostgresSqlDatabase.transaction src/database/encounter-note-repository.ts:188:22
+ ❯ arm src/database/clinical-scribe-capture-binding.postgres.test.ts:91:30
+ ❯ source src/database/clinical-scribe-capture-binding.postgres.test.ts:911:7
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts:941:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 session history remains encounter and tenant scoped with read audit
+error: column "binding_version" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.23.0/node_modules/pg/lib/client.js:694:17
+ ❯ Object.query src/database/encounter-note-repository.ts:184:26
+    182|       const transaction: SqlExecutor = {
+    183|         query: async <Row>(text: string, values: readonly unknown[]) =…
+    184|           const result = await client.query(text, [...values]);
+       |                          ^
+    185|           return result as unknown as { rows: Row[] };
+    186|         },
+ ❯ src/database/clinical-scribe-capture-repository.ts:283:22
+ ❯ PostgresSqlDatabase.transaction src/database/encounter-note-repository.ts:188:22
+ ❯ arm src/database/clinical-scribe-capture-binding.postgres.test.ts:91:30
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts:949:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 24 passed (32)
+   Start at  22:26:34
+   Duration  14.71s (transform 120ms, setup 0ms, import 246ms, tests 14.24s, environment 0ms)
+
+undefined
+C:\Users\陈雨\.codex\worktrees\aci0360-scribe-simple-flow\Clinic Management System\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/database/clinical-scribe-capture-binding.postgres.test.ts

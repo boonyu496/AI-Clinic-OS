@@ -1,0 +1,9 @@
+{
+  "session": "phone",
+  "command": [
+    "reload"
+  ],
+  "exit_code": 0,
+  "recorded_at": "2026-10-10T22:41:15.130371",
+  "classification": "SYNTHETIC_TEST_ONLY"
+}

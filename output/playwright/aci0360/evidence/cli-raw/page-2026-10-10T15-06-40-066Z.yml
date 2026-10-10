@@ -1,0 +1,24 @@
+- main [ref=f7e3]:
+  - generic [ref=f7e5]:
+    - generic [ref=f7e6]: AI
+    - generic [ref=f7e7]:
+      - heading "手机采音端" [level=1] [ref=f7e8]
+      - generic [ref=f7e9]: Clinic OS · 无线高灵敏度医患对谈麦克风
+  - region "当前对接患者信息" [ref=f7e10]:
+    - generic [ref=f7e11]: 👤
+    - generic [ref=f7e12]:
+      - generic [ref=f7e13]: 等待电脑工作台对接…
+      - generic [ref=f7e15]: 请在医生电脑工作台打开任意患者即可自动对接
+  - generic [ref=f7e16]:
+    - generic [ref=f7e17]: 未启用
+    - generic "活动录音时长 00 分 00 秒" [ref=f7e20]: 00:00
+    - generic [ref=f7e38]:
+      - strong [ref=f7e39]: 点击一次启用麦克风，之后由电脑端控制本次问诊。
+      - text: 点击下方启用按钮授权麦克风即可待命。
+    - button "启用麦克风并待命" [ref=f7e40] [cursor=pointer]: 🎙️ 启用麦克风并待命
+  - generic [ref=f7e41]:
+    - generic [ref=f7e42]:
+      - generic [ref=f7e43]: 💡 请保持屏幕常亮
+      - generic [ref=f7e44]: "🔒 加密已上传: 0 分片"
+      - generic [ref=f7e45]: ⚡ 设备连接未确认
+    - paragraph [ref=f7e46]: 音频仅在工作层短期分片缓存 · 按批准的保留策略到期删除 · 绝不自动生成处方或正式医疗签署

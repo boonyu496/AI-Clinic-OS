@@ -89,6 +89,7 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
       id: input.deviceId,
       state: "READY" as const,
       lastHeartbeatAt: input.occurredAt,
+      microphoneReady: false,
       scope: owner,
     };
     this.devices.set(input.deviceId, device);
@@ -212,6 +213,13 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
         "采音设备未就绪。",
         false,
       );
+    if (device.microphoneReady !== true)
+      throw new AppError(
+        409,
+        "CAPTURE_MICROPHONE_NOT_READY",
+        "请在手机启用麦克风并保持采音页在前台。",
+        false,
+      );
     if (
       ((device.bindingVersion ?? 0) > 0 || device.activeEncounterId) &&
       device.activeEncounterId !== input.encounterId
@@ -253,6 +261,7 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
         encounterId: input.encounterId,
         sessionId: input.sessionId,
       },
+      microphoneReady: false,
       scope: owner,
     };
     this.runs.set(input.sessionId, run);
@@ -361,6 +370,7 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
     this.devices.set(input.deviceId, {
       ...device,
       lastHeartbeatAt: input.occurredAt,
+      microphoneReady: input.microphoneReady === true,
     });
     const run = [...this.runs.values()].find(
       (candidate) =>

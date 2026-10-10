@@ -41,6 +41,7 @@ interface EncounterNoteRow {
   current_revision_no?: number | null;
   version: number;
   author_id: string;
+  scribe_sources?: NonNullable<NoteDraftInput["scribeSources"]>;
   subjective: string | null;
   objective: string | null;
   assessment: string | null;
@@ -68,6 +69,7 @@ const RETURNING_COLUMNS = `
   content_hash,
   idempotency_key_hash,
   last_correlation_id,
+  scribe_sources,
   created_at,
   updated_at`;
 
@@ -82,6 +84,9 @@ function contentHash(draft: NoteDraftInput): string {
       objective: draft.objective ?? null,
       assessment: draft.assessment ?? null,
       plan: draft.plan ?? null,
+      ...(draft.scribeSources?.length
+        ? { scribeSources: draft.scribeSources }
+        : {}),
     }),
   );
 }
@@ -139,6 +144,9 @@ function toDraft(row: EncounterNoteRow): EncounterNoteDraft {
       updatedAt: row.updated_at.toISOString(),
     },
     updatedAt: row.updated_at.toISOString(),
+    ...(row.scribe_sources?.length
+      ? { scribeSources: row.scribe_sources }
+      : {}),
     ...(row.subjective ? { subjective: row.subjective } : {}),
     ...(row.objective ? { objective: row.objective } : {}),
     ...(row.assessment ? { assessment: row.assessment } : {}),
@@ -339,6 +347,45 @@ export class PostgresEncounterNoteRepository implements EncounterNoteRepository 
         "病历已处于正式确认或作废状态，禁止通过草稿保存路径修改。请通过 /note-corrections 提交修订。",
         false,
       );
+    }
+    if (input.draft.scribeSources?.length) {
+      const keys = input.draft.scribeSources.map((s) => JSON.stringify(s));
+      if (
+        new Set(keys).size !== keys.length ||
+        input.draft.scribeSources.some((s) =>
+          existingRow?.scribe_sources?.some(
+            (old) =>
+              old.sessionId === s.sessionId &&
+              old.draftId === s.draftId &&
+              old.version === s.version,
+          ),
+        )
+      )
+        throw new AppError(
+          409,
+          "CLINICAL_SCRIBE_ALREADY_ADOPTED",
+          "这段提炼已采纳，请刷新核对已有病历。",
+          false,
+        );
+      const valid = await transaction.query<{ id: string }>(
+        `SELECT d.id FROM clinical_scribe_working_note_draft d JOIN clinical_scribe_session s ON s.id=d.session_id AND s.tenant_id=d.tenant_id AND s.clinic_id=d.clinic_id
+        JOIN jsonb_to_recordset($4::jsonb) AS requested("sessionId" uuid, "draftId" uuid, version integer) ON requested."sessionId"=d.session_id AND requested."draftId"=d.id AND requested.version=d.version
+        WHERE d.tenant_id=$1 AND d.clinic_id=$2 AND d.encounter_id=$3 AND s.encounter_id=$3 AND s.patient_id=$5 AND s.status = 'STOPPED' FOR SHARE OF s,d`,
+        [
+          input.context.tenantId,
+          input.context.clinicId,
+          input.encounterId,
+          JSON.stringify(input.draft.scribeSources),
+          input.patientId,
+        ],
+      );
+      if (valid.rows.length !== keys.length)
+        throw new AppError(
+          409,
+          "CLINICAL_SCRIBE_SOURCE_INVALID",
+          "提炼来源已变化或不属于当前接诊，请重新核对。",
+          false,
+        );
     }
     const saved = existingRow
       ? await this.updateDraft(
@@ -752,8 +799,8 @@ export class PostgresEncounterNoteRepository implements EncounterNoteRepository 
       `INSERT INTO encounter_note_draft (
         id, tenant_id, clinic_id, encounter_id, patient_id, status, version,
         author_id, subjective, objective, assessment, plan, content_hash,
-        idempotency_key_hash, last_correlation_id
-      ) VALUES ($1, $2, $3, $4, $5, 'draft', 1, $6, $7, $8, $9, $10, $11, $12, $13)
+        idempotency_key_hash, last_correlation_id, scribe_sources
+      ) VALUES ($1, $2, $3, $4, $5, 'draft', 1, $6, $7, $8, $9, $10, $11, $12, $13, $14::jsonb)
       RETURNING ${RETURNING_COLUMNS}`,
       [
         randomUUID(),
@@ -769,6 +816,7 @@ export class PostgresEncounterNoteRepository implements EncounterNoteRepository 
         requestedContentHash,
         idempotencyKeyHash,
         input.correlationId,
+        JSON.stringify(input.draft.scribeSources ?? []),
       ],
     );
     const row = result.rows[0];
@@ -803,7 +851,7 @@ export class PostgresEncounterNoteRepository implements EncounterNoteRepository 
       `UPDATE encounter_note_draft
        SET version = version + 1, author_id = $1, subjective = $2, objective = $3,
            assessment = $4, plan = $5, content_hash = $6, idempotency_key_hash = $7,
-           last_correlation_id = $8, updated_at = CURRENT_TIMESTAMP
+           last_correlation_id = $8, scribe_sources = scribe_sources || $13::jsonb, updated_at = CURRENT_TIMESTAMP
        WHERE tenant_id = $9 AND clinic_id = $10 AND encounter_id = $11 AND version = $12
        RETURNING ${RETURNING_COLUMNS}`,
       [
@@ -819,6 +867,7 @@ export class PostgresEncounterNoteRepository implements EncounterNoteRepository 
         input.context.clinicId,
         input.encounterId,
         input.draft.expectedVersion,
+        JSON.stringify(input.draft.scribeSources ?? []),
       ],
     );
     const row = result.rows[0];

@@ -38,6 +38,7 @@ export interface CaptureDeviceView {
   id: string;
   state: CaptureDeviceState;
   lastHeartbeatAt: string;
+  microphoneReady?: boolean;
   observedAt?: string;
   activeEncounterId?: string;
   activePatientLabel?: string;
@@ -102,6 +103,7 @@ export function captureDeviceState(
 
 export function presentCaptureDevice(input: {
   id: string;
+  microphoneReady?: boolean;
   storedState: Exclude<CaptureDeviceState, "OFFLINE">;
   lastHeartbeatAt: string;
   now: Date;
@@ -119,6 +121,10 @@ export function presentCaptureDevice(input: {
     id: input.id,
     state,
     lastHeartbeatAt: input.lastHeartbeatAt,
+    microphoneReady:
+      state !== "OFFLINE" &&
+      state !== "REVOKED" &&
+      input.microphoneReady === true,
     observedAt: input.now.toISOString(),
     bindingVersion: input.bindingVersion ?? 0,
     ...(dockingLive && input.activeEncounterId

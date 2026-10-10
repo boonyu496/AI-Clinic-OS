@@ -1,0 +1,5 @@
+### Result
+Total messages: 4 (Errors: 1, Warnings: 0)
+Returning 1 messages for level "error"
+
+[ERROR] Failed to load resource: the server responded with a status of 503 (Service Unavailable) @ http://127.0.0.1:5180/api/v1/encounters/synthetic-visit-a/clinical-scribe/sessions/72678ac3-f86a-4336-9856-07d03fecf658/audio/finalize:0

@@ -243,3 +243,5 @@ AP035301接受exact12b9；[受控激活与完整本地构建工件验证](./gove
 [手机presence与BUSY恢复](./governance/ACI-0358-SCRIBE-PRESENCE-RECOVERY.md)为IMPLEMENTED/TESTED候选，待独立复核与实体运行矩阵，非整体/生产验收。
 
 - [ACI-0359 W11停止冲突与续问诊追加](governance/ACI-0359-SCRIBE-CONTINUATION.md) — DRAFT；现场脱敏证据、先红后绿软件后继，待独立复核/实机，未发布。
+
+- [ACI-0360 分段续问诊短流程与多轮合成走查](governance/ACI-0360-SCRIBE-SIMPLE-FLOW.md) — DRAFT；持久分段来源、单按钮追加、麦克风准备与故障恢复；待独立复核/实机，未发布。

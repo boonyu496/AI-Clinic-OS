@@ -1,0 +1,46 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0360-scribe-simple-flow/Clinic Management System/services/integration
+
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts (35 tests | 1 failed) 17889ms
+     × ACI0360 withdrawal timeout recovery rolls back when its recovery audit fails 519ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 withdrawal timeout recovery rolls back when its recovery audit fails
+AssertionError: promise resolved "{ device: { …(6) } }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "device": {
++     "bindingVersion": 0,
++     "id": "00000000-0000-4000-8000-000000000032",
++     "lastHeartbeatAt": "2026-10-08T06:00:00.000Z",
++     "microphoneReady": true,
++     "observedAt": "2026-10-08T06:00:00.000Z",
++     "state": "READY",
++   },
+  }
+
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts:994:84
+    992|       };
+    993|       const broken = new PostgresClinicalScribeCaptureRepository(fault…
+    994|       await expect(broken.heartbeat({...identity, deviceId, microphone…
+       |                                                                                    ^
+    995|       expect(await device()).toMatchObject({state:"BUSY"});
+    996|       expect(await readRun()).toMatchObject({state:"INTERRUPTED"});
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 34 passed (35)
+   Start at  23:13:34
+   Duration  18.34s (transform 108ms, setup 0ms, import 236ms, tests 17.89s, environment 0ms)
+
+undefined
+C:\Users\陈雨\.codex\worktrees\aci0360-scribe-simple-flow\Clinic Management System\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/database/clinical-scribe-capture-binding.postgres.test.ts

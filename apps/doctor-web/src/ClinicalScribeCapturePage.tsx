@@ -21,6 +21,7 @@ type PageState =
   | "paused"
   | "uploading"
   | "processing"
+  | "processing-failed"
   | "interrupted"
   | "failed";
 
@@ -74,6 +75,11 @@ function statusCopy(state: PageState): {
       label: "处理中",
       detail: "音频已封存，服务器正在转写并生成可编辑草稿。",
       tone: "neutral",
+    },
+    "processing-failed": {
+      label: "提炼暂不可用",
+      detail: "本段录音已结束。请在电脑端重试提炼，手工病历可继续。",
+      tone: "warning",
     },
     interrupted: {
       label: "已中断",
@@ -197,7 +203,7 @@ export function ClinicalScribeCapturePage({
     const parts = segmentPartsRef.current;
     // Detach this segment before stop events; the next recorder owns another buffer.
     recorderRef.current = undefined;
-    if (upload && segmentStartedAtRef.current !== undefined) {
+    if (segmentStartedAtRef.current !== undefined) {
       accumulatedMsRef.current = Math.min(
         MAX_ACTIVE_MS,
         Math.max(
@@ -494,6 +500,13 @@ export function ClinicalScribeCapturePage({
     try {
       const result = await heartbeatClinicalScribeCaptureDevice({
         deviceId: deviceIdRef.current,
+        microphoneReady:
+          document.visibilityState === "visible" &&
+          Boolean(
+            streamRef.current
+              ?.getAudioTracks()
+              .some((track) => track.readyState === "live" && track.enabled),
+          ),
         ...(acknowledgement ? { acknowledgement } : {}),
       });
       if (!mountedRef.current) return;
@@ -566,7 +579,9 @@ export function ClinicalScribeCapturePage({
         if (
           result.run.command &&
           (result.run.state !== "INTERRUPTED" ||
-            result.run.command.action === "RESUME")
+            ["RESUME", "PAUSE", "STOP", "WITHDRAW_CONSENT"].includes(
+              result.run.command.action,
+            ))
         ) {
           const command = result.run.command;
           const onCommandError = (error: unknown) => {
@@ -574,6 +589,20 @@ export function ClinicalScribeCapturePage({
               runRef.current?.sessionId === result.run!.sessionId &&
               handledCommandRef.current === command.version
             ) {
+              if (
+                command.action === "STOP" &&
+                stateRef.current === "processing"
+              ) {
+                // Physical STOP has already been acknowledged. A provider failure
+                // must not overwrite the server's retryable processing stage.
+                setState("processing-failed");
+                setMessage(
+                  error instanceof Error
+                    ? error.message
+                    : "提炼暂不可用，请在电脑端重试；手工病历可继续。",
+                );
+                return;
+              }
               if (command.action === "STOP") acknowledge(command, "FAILED");
               return interruptFromError(error);
             }
@@ -613,7 +642,14 @@ export function ClinicalScribeCapturePage({
       }
       if (epoch !== captureEpochRef.current) return;
       const run = runRef.current;
-      if (run?.command) acknowledge(run.command, "INTERRUPTED");
+      if (run && handledCommandRef.current)
+        pendingAckRef.current = {
+          sessionId: run.sessionId,
+          encounterId: run.encounterId,
+          commandVersion: handledCommandRef.current,
+          state: "INTERRUPTED",
+          activeRecordingMs: accumulatedMsRef.current,
+        };
     }
     if (epoch !== captureEpochRef.current) return;
     setState("interrupted");
@@ -638,10 +674,10 @@ export function ClinicalScribeCapturePage({
       streamRef.current = stream;
       setMicrophoneEnabled(true);
       for (const track of stream.getAudioTracks()) {
-        track.addEventListener(
-          "ended",
-          () => void interruptFromError(new Error("麦克风采音能力已失效。")),
-        );
+        track.addEventListener("ended", () => {
+          setMicrophoneEnabled(false);
+          void interruptFromError(new Error("麦克风采音能力已失效。"));
+        });
       }
 
       // 可选开启 Web Audio 实时声波可视化
