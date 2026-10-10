@@ -1,0 +1,105 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-035501",
+  "work_item_id": "ACI-0355",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INTEGRATION",
+  "commit_or_tree_ref": "3ad81564344d1eb3a1b4ef4ae24c087c139f09f8",
+  "commands": [
+    "curl.exe -ILs https://clinic.boonai.cn/",
+    "curl.exe -s https://clinic.boonai.cn/api/health/ready",
+    "node .agents/scripts/check-work-items.mjs",
+    "node .agents/scripts/check-governance.mjs",
+    "field_walkthrough: real phone audio capture -> iflytek lfasr -> deepseek extract -> doctor-web card"
+  ],
+  "results": [
+    {
+      "command": "verify live site static assets against candidate bundle (index-_xnJktIW.js and index-C9oq7CR3.css matched)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0355-VR-035501.md",
+        "integrity_sha256": "e6c715444a2a2e9c2d8500b289d7d13c126168ff3e0e10356de33bc19d57387c"
+      }
+    },
+    {
+      "command": "verify commercial provider AES-GCM wrapping and cloud probe (DeepSeek 200, iFlytek order placed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0355-VR-035501.md",
+        "integrity_sha256": "e6c715444a2a2e9c2d8500b289d7d13c126168ff3e0e10356de33bc19d57387c"
+      }
+    },
+    {
+      "command": "field test: real phone audio chunk recording and encrypted upload (6 chunks, ~75s, encrypted in clinical_scribe_audio_chunk)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0355-VR-035501.md",
+        "integrity_sha256": "e6c715444a2a2e9c2d8500b289d7d13c126168ff3e0e10356de33bc19d57387c"
+      }
+    },
+    {
+      "command": "field test: official iFlytek medical ASR transcription (clinical_scribe_transcript fd823cce persisted)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0355-VR-035501.md",
+        "integrity_sha256": "e6c715444a2a2e9c2d8500b289d7d13c126168ff3e0e10356de33bc19d57387c"
+      }
+    },
+    {
+      "command": "field test: DeepSeek structured chief complaint extraction (persisted as DRAFT_AI_GENERATED 23501558)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0355-VR-035501.md",
+        "integrity_sha256": "e6c715444a2a2e9c2d8500b289d7d13c126168ff3e0e10356de33bc19d57387c"
+      }
+    },
+    {
+      "command": "field test: PC doctor workspace summary card display",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0355-VR-035501.md",
+        "integrity_sha256": "e6c715444a2a2e9c2d8500b289d7d13c126168ff3e0e10356de33bc19d57387c"
+      }
+    },
+    {
+      "command": "field test: adopt facts into unconfirmed note draft (ManualNoteDraft Subjective input backfill)",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0355-VR-035501.md",
+        "integrity_sha256": "e6c715444a2a2e9c2d8500b289d7d13c126168ff3e0e10356de33bc19d57387c"
+      }
+    }
+  ],
+  "coverage": [
+    "Verified candidate SHA 3ad81564344d1eb3a1b4ef4ae24c087c139f09f8 against live public site",
+    "Verified live static HTML/JS/CSS vs candidate compiled materials 100% matched",
+    "Executed end-to-end real device walkthrough on clinic.boonai.cn",
+    "Verified real iFlytek ASR transcription & DeepSeek LLM fact extraction successfully persisted to database",
+    "Audited frontend adopt facts backfill mechanism and identified root cause in mergeScribeFactsIntoNote & DoctorWorkspacePanel",
+    "Documented 3 concrete rework items (DEFECT-01 blocker, DEFECT-02 empty-state hint, DEFECT-03 label polish)",
+    "Strict segregation of duties enforced: independent reviewer reports BLOCKED, does not modify frontend production code or self-approve AP"
+  ],
+  "unverified_items": [
+    "DEFECT-01: PC医生工作台点击“采纳至未确认病历草稿”后，主工作台门诊病历（Subjective）未自动填入提取的事实（核心阻断缺陷）",
+    "DEFECT-02: 提炼结果为空时卡片未呈现友好空状态提示（直接空白留白，易导致误判系统故障）",
+    "DEFECT-03: 提炼卡片“来源片段 未提供”兜底文案生硬，需优化为贴合临床医生视角的表述",
+    "前端3项缺陷修复后需由 codex@host 提请重新走查采纳至草稿、医生二次编辑及确认生成正式病历的完整闭环",
+    "保持 GO_LIVE_WITHHELD，移交实施者 codex@host 修复"
+  ],
+  "conclusion": "BLOCKED",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0355-VR-035501.md",
+      "integrity_sha256": "e6c715444a2a2e9c2d8500b289d7d13c126168ff3e0e10356de33bc19d57387c"
+    }
+  ],
+  "integrity_sha256": "730c788c6b20c161c868f57401e400a4add74aaf58cd9e420199a7643b52781f"
+}

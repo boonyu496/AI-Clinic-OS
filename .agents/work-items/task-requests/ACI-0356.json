@@ -1,0 +1,120 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0356",
+  "correlation_id": "0356a001-2026-4316-a316-000000000002",
+  "causation_id": "0356a001-2026-4316-a316-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-owner-repair-request.md",
+        "integrity_sha256": "d4e4c3d24bcadd137e888f50ca01155b286809ffb04b45a167a294a638eaef70",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Direct owner authorizes three frontend defects only; candidate submission, no final self-acceptance."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-17T16:00:00Z",
+      "scope_hash": "ca699d042aedb37de050fefbcdcbe55cb71a7b494ba05a2ae1286c6d8ba78f81"
+    }
+  },
+  "message_id": "0356a001-2026-4316-a316-000000000001",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "ai-copilot",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0356-owner-repair-request.md",
+      "integrity_sha256": "d4e4c3d24bcadd137e888f50ca01155b286809ffb04b45a167a294a638eaef70",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Direct owner authorizes three frontend defects only; candidate submission, no final self-acceptance."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0356-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0356-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "严格V1 W11/SCOPE-SCRIBE-04：依据VR035501 2.2修复采纳回填、提炼空态、来源片段提示三个前端缺陷；保存原未确认/手工文本/隔离与正式确认边界，提交可独立复核后继候选。",
+  "non_goals": [
+    "不改后端/API/迁移/依赖/规则/旧VR/AP/接受scope或selector",
+    "不覆盖医师已写文本或已确认病历，不虚构来源/转写/确认",
+    "不自验最终通过，不部署/push/merge/DB/Provider/真实患者"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+    "apps/doctor-web/src/clinical-scribe/working-note-facts.ts",
+    "apps/doctor-web/src/clinical-scribe/working-note-facts.test.ts",
+    "apps/doctor-web/src/RemoteClinicalScribeCard.tsx",
+    "apps/doctor-web/src/RemoteClinicalScribeCard.test.tsx",
+    "apps/doctor-web/src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx",
+    ".agents/work-items/ACI-0356.json",
+    ".agents/work-items/task-requests/ACI-0356.json",
+    ".agents/work-items/agent-outputs/ACI-0356.json",
+    ".agents/work-items/evidence/ACI-0356-*",
+    ".agents/work-items/handoffs/ACI-0356.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "docs/governance/ACI-0356-SCRIBE-ADOPTION-REPAIR.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".gitattributes",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md"
+  ],
+  "forbidden_actions": [
+    "不改后端/API/迁移/依赖/规则/旧VR/AP/接受scope或selector",
+    "不覆盖医师已写文本或已确认病历，不虚构来源/转写/确认",
+    "不自验最终通过，不部署/push/merge/DB/Provider/真实患者"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0356-owner-repair-request.md",
+      "integrity_sha256": "d4e4c3d24bcadd137e888f50ca01155b286809ffb04b45a167a294a638eaef70",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Direct owner authorizes three frontend defects only; candidate submission, no final self-acceptance."
+    }
+  ],
+  "expected_outputs": [
+    "DEFECT01实际Card→工作台→ManualNoteDraft回填/dirty及确认结果一致；恢复加载、重复采纳、保存失败/期间编辑和切Encounter/只读场景覆盖，不能假成功或覆盖手工/正式记录",
+    "DEFECT02已提炼空内容显式提示且不假采纳；加载/未录音状态分开",
+    "DEFECT03无sourceSpan时不显示未提供或伪造全段来源；真实片段/不确定性保留",
+    "Doctor Web单测、全typecheck/相关build、治理/工单/交接/覆盖/格式/lint/敏感日志及共享源/index/旧标签保全通过；完整候选待不同AI复核"
+  ],
+  "acceptance_criteria": [
+    "DEFECT01实际Card→工作台→ManualNoteDraft回填/dirty及确认结果一致；恢复加载、重复采纳、保存失败/期间编辑和切Encounter/只读场景覆盖，不能假成功或覆盖手工/正式记录",
+    "DEFECT02已提炼空内容显式提示且不假采纳；加载/未录音状态分开",
+    "DEFECT03无sourceSpan时不显示未提供或伪造全段来源；真实片段/不确定性保留",
+    "Doctor Web单测、全typecheck/相关build、治理/工单/交接/覆盖/格式/lint/敏感日志及共享源/index/旧标签保全通过；完整候选待不同AI复核"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "aa9a9a1c002e198c8cb136d067c16ba55f97375566bd6834dbd12842ab23bc95"
+}

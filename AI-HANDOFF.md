@@ -20710,3 +20710,12 @@ AP035001精确接受0eec72752d06df103b157b75fe4eabb4ea4f893f/Parentc604cb29/revi
 - 数据/权限/审计/安全：只读公开资料，无第三方正文入Git或导入发布，无临床数据/Provider/DB/SSH/部署；原所有权、租户/审计/医师确认及冻结规则不变。
 - 阻塞与下一步：全30卡8批次保留，W04/W12真实资料/审核、W11实际版本/实体ASR仍待；不越W06/W13/W16。推荐Antigravity非实施者技术验收，用户PC手机操作配合，合格医师医学审核，最后所有者签收。资料由实施AI继续官方渠道取得，机构平台受限原件只能有权方导出，无账户/验证码绕过。整体未完，按用户要求未做整体最终复核签收。GO_LIVE_WITHHELD，Pro可选。
 - 建议技能：karpathy-guidelines；扫描原件读取pdf技能；实际浏览器验证时playwright或相应浏览器工具，临床纳入由医师。
+
+## codex@host | 2026-10-10T15:13:18.582700+08:00 | ACI-0356 W11三项返修 AWAITING_VALIDATION
+
+- 目标：按所有者直接指令修复VR035501 2.2 DEFECT01实际采纳回填、02空态、03来源文案，仅Doctor Web后继切片。
+- 结果：实际编辑器结果反馈后才显示采纳；加载/只读/已有医生内容阻断并允许重试；保存失败保留输入及未保存，新编辑/切接诊防旧响应；采纳保存期间禁并发保存/确认。空内容提示并禁采纳；缺sourceSpan省略标签而不造来源，真实片段/不确定性保留。详见ACI-0356-SCRIBE-ADOPTION-REPAIR。
+- 变更：3实现+3测试及0356受控工单/证据/doc/总账/交接；共享业务及index未改/未提交，隔离codex/aci0356-scribe-adoption-repair，Parent/review_base 3ad81564344d1eb3a1b4ef4ae24c087c139f09f8。旧VR/AP/标签保持。
+- 检查：修复前真实组件回归2FAIL/1PASS，单纯空白原本通过；最终组件18PASS、完整Doctor Web62文件379PASS、全typecheck/医生端build PASS。治理/工单/交接/总账/25合同/格式/敏感日志/源码lint/精确范围与共享保全PASS；lint既有38冻结文件129历史诊断由现行门禁绑定，未忽略/改规则，新测试lint与fixture断言失败历史保留并修正。没有实机/Provider/FHIR/ERP/PG/临床安全suite/发布全verify（本轮未改这些边界），mock不写成E2E。
+- 数据/权限/审计/临床安全：仍既有未确认note-draft API和服务端审计授权，医生文本不覆盖、正式记录不回填、无自动confirm；无数据归属/API/迁移/依赖/临床规则或许可变更，合成测试无真实患者外发。
+- 阻塞与下一步：exact新候选须其他AI独立复核并由所有者签收；原VR035501阻断保留，获准运行对齐后复验实际Subjective及未确认保存/失败/只读/切接诊/空态/来源。全W11/V1未终验，GO_LIVE_WITHHELD；未push/merge/deploy。建议技能diagnosing-bugs、karpathy-guidelines，实测时相应浏览器工具。

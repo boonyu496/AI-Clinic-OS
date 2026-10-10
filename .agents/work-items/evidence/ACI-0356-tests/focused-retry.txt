@@ -1,0 +1,1247 @@
+$ vitest run "src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx" "src/RemoteClinicalScribeCard.test.tsx" "src/clinical-scribe/working-note-facts.test.ts"
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0323-w11-verification/Clinic Management System/apps/doctor-web
+
+ ❯ src/RemoteClinicalScribeCard.test.tsx (7 tests | 5 failed) 9772ms
+     × explains empty extracted content and prevents adoption (undefined) 2511ms
+     × explains empty extracted content and prevents adoption ({"field":"CHIEF_COMPLAINT","text":" \n ","sourceSpanIds":[],"uncertaintyPreserved":false}) 2521ms
+     × omits unavailable provenance, retains uncertainty and waits for editor acknowledgement 2524ms
+     × synchronizes the open encounter and desensitized patient label to live phone 1020ms
+     × synchronizes updated desensitized label when doctor switches patient 1024ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > explains empty extracted content and prevents adoption (undefined)
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > explains empty extracted content and prevents adoption ({"field":"CHIEF_COMPLAINT","text":" \n ","sourceSpanIds":[],"uncertaintyPreserved":false})
+TestingLibraryElementError: Unable to find an element with the text: 未提取到可采纳的病历内容，请手动输入或补充录音。. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"v4-companion-card v4-companion-card--purple"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v4-companion-card-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-companion-header-left"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"v4-header-dot v4-header-dot--purple"[39m
+          [36m/>[39m
+          [36m<h3[39m
+            [33maria-label[39m=[32m"AI 辅助病历"[39m
+          [36m>[39m
+            [0mAI 问诊录音[0m
+          [36m</h3>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-live[39m=[32m"polite"[39m
+          [33mclass[39m=[32m"v4-recording-indicator"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"v4-status-dot--green"[39m
+          [36m/>[39m
+          [36m<span>[39m
+            [0m手机待命[0m
+          [36m</span>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v4-companion-card-body"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"remote-scribe-consent"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"v4-consent-material-text"[39m
+          [36m>[39m
+            [0m已告知录音用途、暂停停止方式和拒绝不影响就诊。[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-consent-checks"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"v4-consent-checkbox-label"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mtype[39m=[32m"checkbox"[39m
+              [36m/>[39m
+              [36m<span>[39m
+                [0m已核对当前患者（[0m
+                [0m合成患者[0m
+                [0m）[0m
+              [36m</span>[39m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"v4-consent-checkbox-label"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mtype[39m=[32m"checkbox"[39m
+              [36m/>[39m
+              [36m<span>[39m
+                [0m已完成告知并取得本次明确同意[0m
+              [36m</span>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"remote-scribe-consent__choices"[39m
+          [36m>[39m
+            [36m<label>[39m
+              [0m同意人[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"PATIENT"[39m
+                [36m>[39m
+                  [0m患者本人[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"LEGAL_REPRESENTATIVE"[39m
+                [36m>[39m
+                  [0m法定代理人[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+            [36m<label>[39m
+              [0m方式[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"VERBAL"[39m
+                [36m>[39m
+                  [0m口头[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"WRITTEN"[39m
+                [36m>[39m
+                  [0m书面[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-action-cluster"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"v4-scribe-btn v4-scribe-btn--primary"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m开始问诊录音[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-scribe-preview-box"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-preview-title"[39m
+          [36m>[39m
+            [0m【AI 结构化提炼提要】[0m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-preview-content"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0m完成录音和提炼后在此显示。不会生成诊断、处方或治疗方案。[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"v4-btn-adopt-purple"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m✓ 采纳至病历草稿[0m
+        [36m</button>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"v4-companion-card v4-companion-card--purple"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v4-companion-card-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-companion-header-left"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"v4-header-dot v4-header-dot--purple"[39m
+          [36m/>[39m
+          [36m<h3[39m
+            [33maria-label[39m=[32m"AI 辅助病历"[39m
+          [36m>[39m
+            [0mAI 问诊录音[0m
+          [36m</h3>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-live[39m=[32m"polite"[39m
+          [33mclass[39m=[32m"v4-recording-indicator"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"v4-status-dot--green"[39m
+          [36m/>[39m
+          [36m<span>[39m
+            [0m手机待命[0m
+          [36m</span>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v4-companion-card-body"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"remote-scribe-consent"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"v4-consent-material-text"[39m
+          [36m>[39m
+            [0m已告知录音用途、暂停停止方式和拒绝不影响就诊。[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-consent-checks"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"v4-consent-checkbox-label"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mtype[39m=[32m"checkbox"[39m
+              [36m/>[39m
+              [36m<span>[39m
+                [0m已核对当前患者（[0m
+                [0m合成患者[0m
+                [0m）[0m
+              [36m</span>[39m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"v4-consent-checkbox-label"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mtype[39m=[32m"checkbox"[39m
+              [36m/>[39m
+              [36m<span>[39m
+                [0m已完成告知并取得本次明确同意[0m
+              [36m</span>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"remote-scribe-consent__choices"[39m
+          [36m>[39m
+            [36m<label>[39m
+              [0m同意人[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"PATIENT"[39m
+                [36m>[39m
+                  [0m患者本人[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"LEGAL_REPRESENTATIVE"[39m
+                [36m>[39m
+                  [0m法定代理人[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+            [36m<label>[39m
+              [0m方式[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"VERBAL"[39m
+                [36m>[39m
+                  [0m口头[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"WRITTEN"[39m
+                [36m>[39m
+                  [0m书面[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-action-cluster"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"v4-scribe-btn v4-scribe-btn--primary"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m开始问诊录音[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-scribe-preview-box"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-preview-title"[39m
+          [36m>[39m
+            [0m【AI 结构化提炼提要】[0m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-preview-content"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0m完成录音和提炼后在此显示。不会生成诊断、处方或治疗方案。[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"v4-btn-adopt-purple"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m✓ 采纳至病历草稿[0m
+        [36m</button>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/RemoteClinicalScribeCard.test.tsx:183:25
+    181|     const onAdopt = vi.fn();
+    182|     render(<RemoteClinicalScribeCard encounterId="encounter-1" onConfi…
+    183|     expect(await screen.findByText("未提取到可采纳的病历内容，请手动输入或补充录音。", {}, { t…
+       |                         ^
+    184|     const button = screen.getByRole("button", { name: "✓ 采纳至病历草稿" });
+    185|     expect(button).toBeDisabled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > omits unavailable provenance, retains uncertainty and waits for editor acknowledgement
+TestingLibraryElementError: Unable to find an element with the text: · 主诉：合成提炼. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"v4-companion-card v4-companion-card--purple"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v4-companion-card-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-companion-header-left"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"v4-header-dot v4-header-dot--purple"[39m
+          [36m/>[39m
+          [36m<h3[39m
+            [33maria-label[39m=[32m"AI 辅助病历"[39m
+          [36m>[39m
+            [0mAI 问诊录音[0m
+          [36m</h3>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-live[39m=[32m"polite"[39m
+          [33mclass[39m=[32m"v4-recording-indicator"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"v4-status-dot--green"[39m
+          [36m/>[39m
+          [36m<span>[39m
+            [0m手机连接不稳定[0m
+          [36m</span>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v4-companion-card-body"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"remote-scribe-consent"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"v4-consent-material-text"[39m
+          [36m>[39m
+            [0m已告知录音用途、暂停停止方式和拒绝不影响就诊。[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-consent-checks"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"v4-consent-checkbox-label"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mtype[39m=[32m"checkbox"[39m
+              [36m/>[39m
+              [36m<span>[39m
+                [0m已核对当前患者（[0m
+                [0m合成患者[0m
+                [0m）[0m
+              [36m</span>[39m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"v4-consent-checkbox-label"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mtype[39m=[32m"checkbox"[39m
+              [36m/>[39m
+              [36m<span>[39m
+                [0m已完成告知并取得本次明确同意[0m
+              [36m</span>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"remote-scribe-consent__choices"[39m
+          [36m>[39m
+            [36m<label>[39m
+              [0m同意人[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"PATIENT"[39m
+                [36m>[39m
+                  [0m患者本人[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"LEGAL_REPRESENTATIVE"[39m
+                [36m>[39m
+                  [0m法定代理人[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+            [36m<label>[39m
+              [0m方式[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"VERBAL"[39m
+                [36m>[39m
+                  [0m口头[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"WRITTEN"[39m
+                [36m>[39m
+                  [0m书面[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-action-cluster"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"v4-scribe-btn v4-scribe-btn--primary"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m开始问诊录音[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-scribe-preview-box"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-preview-title"[39m
+          [36m>[39m
+            [0m【AI 结构化提炼提要】[0m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-preview-content"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0m完成录音和提炼后在此显示。不会生成诊断、处方或治疗方案。[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"v4-btn-adopt-purple"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m✓ 采纳至病历草稿[0m
+        [36m</button>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"v4-companion-card v4-companion-card--purple"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v4-companion-card-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-companion-header-left"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"v4-header-dot v4-header-dot--purple"[39m
+          [36m/>[39m
+          [36m<h3[39m
+            [33maria-label[39m=[32m"AI 辅助病历"[39m
+          [36m>[39m
+            [0mAI 问诊录音[0m
+          [36m</h3>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-live[39m=[32m"polite"[39m
+          [33mclass[39m=[32m"v4-recording-indicator"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"v4-status-dot--green"[39m
+          [36m/>[39m
+          [36m<span>[39m
+            [0m手机连接不稳定[0m
+          [36m</span>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v4-companion-card-body"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"remote-scribe-consent"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"v4-consent-material-text"[39m
+          [36m>[39m
+            [0m已告知录音用途、暂停停止方式和拒绝不影响就诊。[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-consent-checks"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"v4-consent-checkbox-label"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mtype[39m=[32m"checkbox"[39m
+              [36m/>[39m
+              [36m<span>[39m
+                [0m已核对当前患者（[0m
+                [0m合成患者[0m
+                [0m）[0m
+              [36m</span>[39m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"v4-consent-checkbox-label"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mtype[39m=[32m"checkbox"[39m
+              [36m/>[39m
+              [36m<span>[39m
+                [0m已完成告知并取得本次明确同意[0m
+              [36m</span>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"remote-scribe-consent__choices"[39m
+          [36m>[39m
+            [36m<label>[39m
+              [0m同意人[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"PATIENT"[39m
+                [36m>[39m
+                  [0m患者本人[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"LEGAL_REPRESENTATIVE"[39m
+                [36m>[39m
+                  [0m法定代理人[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+            [36m<label>[39m
+              [0m方式[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"VERBAL"[39m
+                [36m>[39m
+                  [0m口头[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"WRITTEN"[39m
+                [36m>[39m
+                  [0m书面[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-action-cluster"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"v4-scribe-btn v4-scribe-btn--primary"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m开始问诊录音[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-scribe-preview-box"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-preview-title"[39m
+          [36m>[39m
+            [0m【AI 结构化提炼提要】[0m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-preview-content"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0m完成录音和提炼后在此显示。不会生成诊断、处方或治疗方案。[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"v4-btn-adopt-purple"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m✓ 采纳至病历草稿[0m
+        [36m</button>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/RemoteClinicalScribeCard.test.tsx:202:25
+    200|       .mockReturnValueOnce({ outcome: "ALREADY_PRESENT" });
+    201|     render(<RemoteClinicalScribeCard encounterId="encounter-1" onConfi…
+    202|     expect(await screen.findByText("· 主诉：合成提炼", {}, { timeout: 2500 })…
+       |                         ^
+    203|     expect(screen.getByText("已保留不确定性")).toBeInTheDocument();
+    204|     expect(screen.queryByText(/来源片段|未提供|基于整段录音/u)).not.toBeInTheDocume…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > synchronizes the open encounter and desensitized patient label to live phone
+TestingLibraryElementError: Unable to find an element with the text: 手机待命. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"v4-companion-card v4-companion-card--purple"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v4-companion-card-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-companion-header-left"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"v4-header-dot v4-header-dot--purple"[39m
+          [36m/>[39m
+          [36m<h3[39m
+            [33maria-label[39m=[32m"AI 辅助病历"[39m
+          [36m>[39m
+            [0mAI 问诊录音[0m
+          [36m</h3>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-live[39m=[32m"polite"[39m
+          [33mclass[39m=[32m"v4-recording-indicator"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"v4-status-dot--green"[39m
+          [36m/>[39m
+          [36m<span>[39m
+            [0m手机连接不稳定[0m
+          [36m</span>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v4-companion-card-body"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"remote-scribe-consent"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"v4-consent-material-text"[39m
+          [36m>[39m
+            [0m已告知录音用途、暂停停止方式和拒绝不影响就诊。[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-consent-checks"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"v4-consent-checkbox-label"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mtype[39m=[32m"checkbox"[39m
+              [36m/>[39m
+              [36m<span>[39m
+                [0m已核对当前患者（[0m
+                [0m张三[0m
+                [0m）[0m
+              [36m</span>[39m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"v4-consent-checkbox-label"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mtype[39m=[32m"checkbox"[39m
+              [36m/>[39m
+              [36m<span>[39m
+                [0m已完成告知并取得本次明确同意[0m
+              [36m</span>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"remote-scribe-consent__choices"[39m
+          [36m>[39m
+            [36m<label>[39m
+              [0m同意人[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"PATIENT"[39m
+                [36m>[39m
+                  [0m患者本人[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"LEGAL_REPRESENTATIVE"[39m
+                [36m>[39m
+                  [0m法定代理人[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+            [36m<label>[39m
+              [0m方式[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"VERBAL"[39m
+                [36m>[39m
+                  [0m口头[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"WRITTEN"[39m
+                [36m>[39m
+                  [0m书面[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-action-cluster"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"v4-scribe-btn v4-scribe-btn--primary"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m开始问诊录音[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-scribe-preview-box"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-preview-title"[39m
+          [36m>[39m
+            [0m【AI 结构化提炼提要】[0m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-preview-content"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0m完成录音和提炼后在此显示。不会生成诊断、处方或治疗方案。[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"v4-btn-adopt-purple"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m✓ 采纳至病历草稿[0m
+        [36m</button>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"v4-companion-card v4-companion-card--purple"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v4-companion-card-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-companion-header-left"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"v4-header-dot v4-header-dot--purple"[39m
+          [36m/>[39m
+          [36m<h3[39m
+            [33maria-label[39m=[32m"AI 辅助病历"[39m
+          [36m>[39m
+            [0mAI 问诊录音[0m
+          [36m</h3>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-live[39m=[32m"polite"[39m
+          [33mclass[39m=[32m"v4-recording-indicator"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"v4-status-dot--green"[39m
+          [36m/>[39m
+          [36m<span>[39m
+            [0m手机连接不稳定[0m
+          [36m</span>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v4-companion-card-body"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"remote-scribe-consent"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"v4-consent-material-text"[39m
+          [36m>[39m
+            [0m已告知录音用途、暂停停止方式和拒绝不影响就诊。[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-consent-checks"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"v4-consent-checkbox-label"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mtype[39m=[32m"checkbox"[39m
+              [36m/>[39m
+              [36m<span>[39m
+                [0m已核对当前患者（[0m
+                [0m张三[0m
+                [0m）[0m
+              [36m</span>[39m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"v4-consent-checkbox-label"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mtype[39m=[32m"checkbox"[39m
+              [36m/>[39m
+              [36m<span>[39m
+                [0m已完成告知并取得本次明确同意[0m
+              [36m</span>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"remote-scribe-consent__choices"[39m
+          [36m>[39m
+            [36m<label>[39m
+              [0m同意人[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"PATIENT"[39m
+                [36m>[39m
+                  [0m患者本人[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"LEGAL_REPRESENTATIVE"[39m
+                [36m>[39m
+                  [0m法定代理人[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+            [36m<label>[39m
+              [0m方式[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"VERBAL"[39m
+                [36m>[39m
+                  [0m口头[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"WRITTEN"[39m
+                [36m>[39m
+                  [0m书面[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-action-cluster"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"v4-scribe-btn v4-scribe-btn--primary"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m开始问诊录音[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-scribe-preview-box"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-preview-title"[39m
+          [36m>[39m
+            [0m【AI 结构化提炼提要】[0m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-preview-content"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0m完成录音和提炼后在此显示。不会生成诊断、处方或治疗方案。[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"v4-btn-adopt-purple"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m✓ 采纳至病历草稿[0m
+        [36m</button>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/RemoteClinicalScribeCard.test.tsx:226:25
+    224|       />,
+    225|     );
+    226|     expect(await screen.findByText("手机待命")).toBeInTheDocument();
+       |                         ^
+    227|     await waitFor(() =>
+    228|       expect(api.setActiveClinicalScribeEncounter).toHaveBeenCalledWit…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > synchronizes updated desensitized label when doctor switches patient
+TestingLibraryElementError: Unable to find an element with the text: 手机待命. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"v4-companion-card v4-companion-card--purple"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v4-companion-card-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-companion-header-left"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"v4-header-dot v4-header-dot--purple"[39m
+          [36m/>[39m
+          [36m<h3[39m
+            [33maria-label[39m=[32m"AI 辅助病历"[39m
+          [36m>[39m
+            [0mAI 问诊录音[0m
+          [36m</h3>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-live[39m=[32m"polite"[39m
+          [33mclass[39m=[32m"v4-recording-indicator"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"v4-status-dot--green"[39m
+          [36m/>[39m
+          [36m<span>[39m
+            [0m手机连接不稳定[0m
+          [36m</span>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v4-companion-card-body"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"remote-scribe-consent"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"v4-consent-material-text"[39m
+          [36m>[39m
+            [0m已告知录音用途、暂停停止方式和拒绝不影响就诊。[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-consent-checks"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"v4-consent-checkbox-label"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mtype[39m=[32m"checkbox"[39m
+              [36m/>[39m
+              [36m<span>[39m
+                [0m已核对当前患者（[0m
+                [0m张三[0m
+                [0m）[0m
+              [36m</span>[39m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"v4-consent-checkbox-label"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mtype[39m=[32m"checkbox"[39m
+              [36m/>[39m
+              [36m<span>[39m
+                [0m已完成告知并取得本次明确同意[0m
+              [36m</span>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"remote-scribe-consent__choices"[39m
+          [36m>[39m
+            [36m<label>[39m
+              [0m同意人[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"PATIENT"[39m
+                [36m>[39m
+                  [0m患者本人[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"LEGAL_REPRESENTATIVE"[39m
+                [36m>[39m
+                  [0m法定代理人[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+            [36m<label>[39m
+              [0m方式[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"VERBAL"[39m
+                [36m>[39m
+                  [0m口头[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"WRITTEN"[39m
+                [36m>[39m
+                  [0m书面[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-action-cluster"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"v4-scribe-btn v4-scribe-btn--primary"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m开始问诊录音[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-scribe-preview-box"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-preview-title"[39m
+          [36m>[39m
+            [0m【AI 结构化提炼提要】[0m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-preview-content"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0m完成录音和提炼后在此显示。不会生成诊断、处方或治疗方案。[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"v4-btn-adopt-purple"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m✓ 采纳至病历草稿[0m
+        [36m</button>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"v4-companion-card v4-companion-card--purple"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v4-companion-card-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-companion-header-left"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"v4-header-dot v4-header-dot--purple"[39m
+          [36m/>[39m
+          [36m<h3[39m
+            [33maria-label[39m=[32m"AI 辅助病历"[39m
+          [36m>[39m
+            [0mAI 问诊录音[0m
+          [36m</h3>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-live[39m=[32m"polite"[39m
+          [33mclass[39m=[32m"v4-recording-indicator"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"v4-status-dot--green"[39m
+          [36m/>[39m
+          [36m<span>[39m
+            [0m手机连接不稳定[0m
+          [36m</span>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v4-companion-card-body"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"remote-scribe-consent"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"v4-consent-material-text"[39m
+          [36m>[39m
+            [0m已告知录音用途、暂停停止方式和拒绝不影响就诊。[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-consent-checks"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"v4-consent-checkbox-label"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mtype[39m=[32m"checkbox"[39m
+              [36m/>[39m
+              [36m<span>[39m
+                [0m已核对当前患者（[0m
+                [0m张三[0m
+                [0m）[0m
+              [36m</span>[39m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"v4-consent-checkbox-label"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mtype[39m=[32m"checkbox"[39m
+              [36m/>[39m
+              [36m<span>[39m
+                [0m已完成告知并取得本次明确同意[0m
+              [36m</span>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"remote-scribe-consent__choices"[39m
+          [36m>[39m
+            [36m<label>[39m
+              [0m同意人[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"PATIENT"[39m
+                [36m>[39m
+                  [0m患者本人[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"LEGAL_REPRESENTATIVE"[39m
+                [36m>[39m
+                  [0m法定代理人[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+            [36m<label>[39m
+              [0m方式[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"VERBAL"[39m
+                [36m>[39m
+                  [0m口头[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"WRITTEN"[39m
+                [36m>[39m
+                  [0m书面[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-action-cluster"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"v4-scribe-btn v4-scribe-btn--primary"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m开始问诊录音[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-scribe-preview-box"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-preview-title"[39m
+          [36m>[39m
+            [0m【AI 结构化提炼提要】[0m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-preview-content"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0m完成录音和提炼后在此显示。不会生成诊断、处方或治疗方案。[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"v4-btn-adopt-purple"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m✓ 采纳至病历草稿[0m
+        [36m</button>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/RemoteClinicalScribeCard.test.tsx:250:25
+    248|       />,
+    249|     );
+    250|     expect(await screen.findByText("手机待命")).toBeInTheDocument();
+       |                         ^
+    251|
+    252|     api.setActiveClinicalScribeEncounter.mockResolvedValue({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  5 failed | 12 passed (17)
+   Start at  15:00:08
+   Duration  12.22s (transform 373ms, setup 1.11s, import 489ms, tests 10.81s, environment 4.81s)
+
+C:\Users\陈雨\.codex\worktrees\aci0323-w11-verification\Clinic Management System\apps\doctor-web:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @ai-clinic/doctor-web@0.2.0 test: `vitest run "src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx" "src/RemoteClinicalScribeCard.test.tsx" "src/clinical-scribe/working-note-facts.test.ts"`
+Exit status 1

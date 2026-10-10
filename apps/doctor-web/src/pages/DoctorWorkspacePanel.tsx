@@ -1,10 +1,12 @@
 import {
   useCallback,
   useEffect,
+  useImperativeHandle,
   useMemo,
   useRef,
   useState,
   type ReactNode,
+  type Ref,
 } from "react";
 import { Button, Card, StatusBadge } from "@ai-clinic/ui";
 import { BillingPanel } from "../AppBillingPanel";
@@ -59,6 +61,7 @@ import {
 import {
   mergeScribeFactsIntoNote,
   type ScribeWorkingNoteFacts,
+  type ScribeWorkingNoteAdoptionResult,
 } from "../clinical-scribe/working-note-facts";
 import {
   billingDisplayState,
@@ -119,19 +122,26 @@ function displayStateFromNote(
   return formalState ?? "blocked";
 }
 
+interface ScribeNoteEditor {
+  adopt(
+    facts: ScribeWorkingNoteFacts,
+    encounterId: string,
+  ): ScribeWorkingNoteAdoptionResult;
+}
+
 function ManualNoteDraft({
   encounter,
   onWorkflowState,
   onFormalState,
   onDirtyChange,
-  aiWorkingFacts,
+  scribeAdoptionRef,
   diagnosisSlot,
 }: {
   encounter: EncounterSummary;
   onWorkflowState: (state: DraftWorkflowState) => void;
   onFormalState: (state: NoteFormalDisplayState) => void;
   onDirtyChange?: (dirty: boolean) => void;
-  aiWorkingFacts?: ScribeWorkingNoteFacts | undefined;
+  scribeAdoptionRef: Ref<ScribeNoteEditor>;
   diagnosisSlot?: ReactNode;
 }) {
   const [draftTab, setDraftTab] = useState<VisitDraftTab>("chief");
@@ -149,7 +159,8 @@ function ManualNoteDraft({
     "loading" | "ready" | "failed"
   >("loading");
   const idempotencyKeys = useRef(new Map<string, string>());
-  const adoptedFactsKey = useRef<string | undefined>(undefined);
+  const editVersion = useRef(0);
+  const contextVersion = useRef(0);
   const [scribeFilled, setScribeFilled] = useState(false);
   const working = workingKind !== undefined;
   const readOnly =
@@ -163,7 +174,9 @@ function ManualNoteDraft({
     setDirty(false);
     setFormalState("none");
     setScribeFilled(false);
-    adoptedFactsKey.current = undefined;
+    setWorkingKind(undefined);
+    contextVersion.current += 1;
+    editVersion.current = 0;
     onWorkflowState("loading");
     onFormalState("none");
 
@@ -198,68 +211,101 @@ function ManualNoteDraft({
     };
   }, [encounter.id, onFormalState, onWorkflowState]);
 
-  useEffect(() => {
-    if (!aiWorkingFacts || draftLoadState !== "ready" || readOnly) return;
-    const factsKey = `${aiWorkingFacts.subjective ?? ""}|${aiWorkingFacts.objective ?? ""}`;
-    if (adoptedFactsKey.current === factsKey) return;
-    const merged = mergeScribeFactsIntoNote(
-      { subjective, objective },
-      aiWorkingFacts,
-    );
-    adoptedFactsKey.current = factsKey;
-    if (!merged.changed) return;
-    setSubjective(merged.subjective);
-    setObjective(merged.objective);
-    setScribeFilled(merged.filledFromScribe);
-    const payload = {
-      ...(merged.subjective.trim()
-        ? { subjective: merged.subjective.trim() }
-        : {}),
-      ...(merged.objective.trim()
-        ? { objective: merged.objective.trim() }
-        : {}),
-      ...(assessment.trim() ? { assessment: assessment.trim() } : {}),
-      ...(plan.trim() ? { plan: plan.trim() } : {}),
-      ...(savedVersion !== undefined ? { expectedVersion: savedVersion } : {}),
-    };
-    if (
-      !payload.subjective &&
-      !payload.objective &&
-      !payload.assessment &&
-      !payload.plan
-    ) {
-      return;
-    }
-    let cancelled = false;
-    void saveEncounterNoteDraft(
-      encounter.id,
-      payload,
-      getStableKey(
-        idempotencyKeys.current,
-        "scribe-adopt",
-        `scribe-adopt:${encounter.id}:${factsKey}`,
-      ),
-    )
-      .then((note) => {
-        if (cancelled) return;
-        const nextFormal = displayStateFromNote(note.formalState, true);
-        setSavedVersion(note.version);
-        setDirty(false);
-        setFormalState(nextFormal);
-        onWorkflowState("saved");
-        onFormalState(nextFormal);
-      })
-      .catch(() => {
-        if (cancelled) return;
-        setDirty(true);
-        onWorkflowState("unsaved");
-      });
-    return () => {
-      cancelled = true;
-    };
-    // Adopt only when the working-layer facts or draft load state change.
-    // Current field values are read from the ready render, not listed as deps.
-  }, [aiWorkingFacts, draftLoadState, readOnly, encounter.id]);
+  useImperativeHandle(scribeAdoptionRef, () => ({
+    adopt(facts, targetEncounterId) {
+      if (targetEncounterId !== encounter.id || draftLoadState !== "ready") {
+        return {
+          outcome: "BLOCKED",
+          message: "请等待当前接诊病历草稿恢复完成后再采纳。",
+        };
+      }
+      if (readOnly || working) {
+        return {
+          outcome: "BLOCKED",
+          message: readOnly
+            ? "已确认病历不能回填，请按病历更正流程处理。"
+            : "病历正在保存或确认，请稍后再采纳。",
+        };
+      }
+      const merged = mergeScribeFactsIntoNote({ subjective, objective }, facts);
+      if (!merged.changed) {
+        const alreadyPresent =
+          Boolean(facts.subjective?.trim() || facts.objective?.trim()) &&
+          (!facts.subjective?.trim() ||
+            subjective.trim() === facts.subjective.trim()) &&
+          (!facts.objective?.trim() ||
+            objective.trim() === facts.objective.trim());
+        return alreadyPresent
+          ? { outcome: "ALREADY_PRESENT" }
+          : {
+              outcome: "BLOCKED",
+              message:
+                "未回填：已保留医生填写的内容。请核对提炼内容后手动补充，或清空需要回填的段落后重试。",
+            };
+      }
+      setSubjective(merged.subjective);
+      setObjective(merged.objective);
+      setScribeFilled(merged.filledFromScribe);
+      setError(undefined);
+      markUnsaved();
+      setWorkingKind("save");
+      const submittedEditVersion = editVersion.current;
+      const submittedContextVersion = contextVersion.current;
+      const payload = {
+        ...(merged.subjective.trim()
+          ? { subjective: merged.subjective.trim() }
+          : {}),
+        ...(merged.objective.trim()
+          ? { objective: merged.objective.trim() }
+          : {}),
+        ...(assessment.trim() ? { assessment: assessment.trim() } : {}),
+        ...(plan.trim() ? { plan: plan.trim() } : {}),
+        ...(savedVersion !== undefined
+          ? { expectedVersion: savedVersion }
+          : {}),
+      };
+      void saveEncounterNoteDraft(
+        encounter.id,
+        payload,
+        getStableKey(
+          idempotencyKeys.current,
+          "scribe-adopt",
+          `scribe-adopt:${encounter.id}:${JSON.stringify(payload)}`,
+        ),
+      )
+        .then((note) => {
+          if (contextVersion.current !== submittedContextVersion) return;
+          setSavedVersion(note.version);
+          if (editVersion.current !== submittedEditVersion) return;
+          const nextFormal = displayStateFromNote(note.formalState, true);
+          setDirty(false);
+          setFormalState(nextFormal);
+          onWorkflowState("saved");
+          onFormalState(nextFormal);
+        })
+        .catch((requestError) => {
+          if (contextVersion.current !== submittedContextVersion) return;
+          setError(
+            `采纳内容已填入，但草稿保存失败：${errorMessage(requestError)}。请核对后重试保存。`,
+          );
+          setDirty(true);
+          onWorkflowState("unsaved");
+        })
+        .finally(() => {
+          if (contextVersion.current === submittedContextVersion) {
+            setWorkingKind(undefined);
+          }
+        });
+      return { outcome: "APPLIED" };
+    },
+  }));
+
+  useEffect(
+    () => () => {
+      contextVersion.current += 1;
+    },
+    [],
+  );
 
   const hasContent = Boolean(
     subjective.trim() || objective.trim() || assessment.trim() || plan.trim(),
@@ -273,6 +319,7 @@ function ManualNoteDraft({
 
   function markUnsaved() {
     if (readOnly) return;
+    editVersion.current += 1;
     setDirty(true);
     onWorkflowState("unsaved");
   }
@@ -756,9 +803,7 @@ export function DoctorWorkspacePanel({
   const [visitStage, setVisitStage] = useState<VisitWorkspaceStage>("note");
   const [noteDirty, setNoteDirty] = useState(false);
   const [prescriptionDirty, setPrescriptionDirty] = useState(false);
-  const [scribeWorkingFacts, setScribeWorkingFacts] = useState<
-    ScribeWorkingNoteFacts | undefined
-  >(undefined);
+  const scribeNoteEditor = useRef<ScribeNoteEditor>(null);
   const [prescriptionSafety, setPrescriptionSafety] =
     useState<PrescriptionSafetyView>({
       dirty: false,
@@ -785,7 +830,6 @@ export function DoctorWorkspacePanel({
     setVisitStage("note");
     setNoteDirty(false);
     setPrescriptionDirty(false);
-    setScribeWorkingFacts(undefined);
     setPrescriptionSafety({ dirty: false, unavailable: false });
     completionKeys.current.clear();
 
@@ -1570,7 +1614,7 @@ export function DoctorWorkspacePanel({
         <div className="v4-main-stage">
           <div className="visit-charting-slot" hidden={!clinicalOpen}>
             <ManualNoteDraft
-              aiWorkingFacts={scribeWorkingFacts}
+              scribeAdoptionRef={scribeNoteEditor}
               diagnosisSlot={
                 workspaceState === "ready" && workspace ? (
                   <EncounterDiagnosisPanel
@@ -1971,7 +2015,15 @@ export function DoctorWorkspacePanel({
           {workspaceState === "ready" && workspace ? (
             <RemoteClinicalScribeCard
               encounterId={workspace.currentEncounter.id}
-              onConfirmAdopt={setScribeWorkingFacts}
+              onConfirmAdopt={(facts) =>
+                scribeNoteEditor.current?.adopt(
+                  facts,
+                  workspace.currentEncounter.id,
+                ) ?? {
+                  outcome: "BLOCKED",
+                  message: "当前接诊病历编辑器尚未就绪，请稍后重试。",
+                }
+              }
               patientCheckLabel={[
                 workspace.patient.displayName,
                 workspace.patient.patientNumber,

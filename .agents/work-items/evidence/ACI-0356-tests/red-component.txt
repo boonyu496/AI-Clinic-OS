@@ -1,0 +1,59 @@
+$ vitest run "src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx"
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0323-w11-verification/Clinic Management System/apps/doctor-web
+
+ ❯ src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx (3 tests | 2 failed) 475ms
+     × does not report adoption while the note is still restoring and allows retry once ready 107ms
+     × preserves confirmed records and never displays a false successful adoption 121ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx > real workspace scribe adoption > does not report adoption while the note is still restoring and allows retry once ready
+Error: expect(element).not.toBeInTheDocument()
+
+expected document not to contain element, found <button
+  class="v4-btn-adopt-purple v4-btn-adopt-purple--active"
+  disabled=""
+  type="button"
+>
+  ✓ 已采纳至未确认病历草稿
+</button> instead
+ ❯ src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx:61:73
+     59|     await showCard();
+     60|     fireEvent.click(screen.getByRole("button", { name: "✓ 采纳至病历草稿" }));
+     61|     expect(screen.queryByRole("button", { name: "✓ 已采纳至未确认病历草稿" })).no…
+       |                                                                         ^
+     62|     expect(api.saveEncounterNoteDraft).not.toHaveBeenCalled();
+     63|     await act(async () => { load.resolve(null); });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx > real workspace scribe adoption > preserves confirmed records and never displays a false successful adoption
+Error: expect(element).not.toBeInTheDocument()
+
+expected document not to contain element, found <button
+  class="v4-btn-adopt-purple v4-btn-adopt-purple--active"
+  disabled=""
+  type="button"
+>
+  ✓ 已采纳至未确认病历草稿
+</button> instead
+ ❯ src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx:75:73
+     73|     fireEvent.click(screen.getByRole("button", { name: "✓ 采纳至病历草稿" }));
+     74|     expect(screen.getByLabelText("主诉与现病史")).toHaveValue("");
+     75|     expect(screen.queryByRole("button", { name: "✓ 已采纳至未确认病历草稿" })).no…
+       |                                                                         ^
+     76|     expect(api.saveEncounterNoteDraft).not.toHaveBeenCalled();
+     77|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  14:53:02
+   Duration  2.89s (transform 266ms, setup 361ms, import 337ms, tests 475ms, environment 1.51s)
+
+C:\Users\陈雨\.codex\worktrees\aci0323-w11-verification\Clinic Management System\apps\doctor-web:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @ai-clinic/doctor-web@0.2.0 test: `vitest run "src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx"`
+Exit status 1

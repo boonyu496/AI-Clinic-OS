@@ -1,0 +1,1 @@
+SOURCE_LINT=FAIL LINT_NEW_DIAGNOSTIC:apps/doctor-web/src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx

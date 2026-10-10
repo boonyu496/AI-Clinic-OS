@@ -1,0 +1,624 @@
+{
+  "requirement_id": "REQ-W11",
+  "work_item_id": "ACI-0356",
+  "implementation_principal": "codex@host",
+  "result": "PASS",
+  "scope": "VR035501 DEFECT01-03 frontend repair only; unconfirmed drafts",
+  "commands": [
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "test",
+        "src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx",
+        "src/RemoteClinicalScribeCard.test.tsx",
+        "src/clinical-scribe/working-note-facts.test.ts"
+      ],
+      "exit_code": 0,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\focused-complete-pass.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/focused-complete-pass.json",
+        "integrity_sha256": "4821b66dad16078f0750e2e8c437ac5bf6bf79d47dc17ee2ebe727b2073b23a4"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/focused-complete-pass.txt",
+        "integrity_sha256": "18d246ca6398e0855540c24c201472a5d8e08a1264c4599bfc35128382d1aef6"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "test",
+        "src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx",
+        "src/RemoteClinicalScribeCard.test.tsx",
+        "src/clinical-scribe/working-note-facts.test.ts"
+      ],
+      "exit_code": 1,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\focused-complete.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/focused-complete.json",
+        "integrity_sha256": "55376ef9b9b4080a564a7bcb9358f1c2613cfe4e2273f3a98c7e2314e6a5dd57"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/focused-complete.txt",
+        "integrity_sha256": "5c0916fcdb5ce5728c5ecb4e54161bff7cb972636f1b682b1e4889320737d036"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "test",
+        "src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx",
+        "src/RemoteClinicalScribeCard.test.tsx",
+        "src/clinical-scribe/working-note-facts.test.ts"
+      ],
+      "exit_code": 0,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\focused-final-18.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/focused-final-18.json",
+        "integrity_sha256": "479b3dddf108139f218c583d52238bc0b0945fb45daee9129d7e0e55b889eb54"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/focused-final-18.txt",
+        "integrity_sha256": "2a830c793d4bab8b569f40a614c882fd0d29f8cfb83f492fb6e3a587eb593799"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "test",
+        "src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx",
+        "src/RemoteClinicalScribeCard.test.tsx",
+        "src/clinical-scribe/working-note-facts.test.ts"
+      ],
+      "exit_code": 1,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\focused-final.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/focused-final.json",
+        "integrity_sha256": "504e5e34c8a61acf903133d419caefb15035668d5cfbd559846aef383b6f6507"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/focused-final.txt",
+        "integrity_sha256": "4962778c7e446bd01e0b23417cc2a618a3c6ddd1aa59875416f06a5f6fd33b76"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "test",
+        "src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx",
+        "src/RemoteClinicalScribeCard.test.tsx",
+        "src/clinical-scribe/working-note-facts.test.ts"
+      ],
+      "exit_code": 0,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\focused-pass.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/focused-pass.json",
+        "integrity_sha256": "eac71e736c2eb1c7c783ac508d0160e1aa13e3f49a3a26f2f0580bf158b1f25a"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/focused-pass.txt",
+        "integrity_sha256": "dc9c9a9320e2774bd4e1757fd1bb4a9f5104661a9cc03dada9ab8390de7e2091"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "test",
+        "src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx",
+        "src/RemoteClinicalScribeCard.test.tsx",
+        "src/clinical-scribe/working-note-facts.test.ts"
+      ],
+      "exit_code": 1,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\focused-retry.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/focused-retry.json",
+        "integrity_sha256": "665b25cad797485e395fe7cfbfefcf3d145851be35c0a3f1a6b49b2651657ee5"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/focused-retry.txt",
+        "integrity_sha256": "6461cb64beed5841987ef46295f66c97be98af487ffda4ee9742a9bf4cba9460"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "test",
+        "src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx",
+        "src/RemoteClinicalScribeCard.test.tsx",
+        "src/clinical-scribe/working-note-facts.test.ts"
+      ],
+      "exit_code": 1,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\focused.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/focused.json",
+        "integrity_sha256": "f58102bb560e43061b7e7353d399108b11cddb323922a911d3483946a7c2e1a4"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/focused.txt",
+        "integrity_sha256": "0f506bd7141073ce5ef8e23740b90121ebc0da08538da5c2ae77a507bcf6e870"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "format:check"
+      ],
+      "exit_code": 0,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\format-final.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/format-final.json",
+        "integrity_sha256": "bad2a68be3a56fa23db8902b8dee0f4d48faf8468afc037974573f18bdb1065c"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/format-final.txt",
+        "integrity_sha256": "1d66faad74f5e8709353f7288592866bd3a9095da1174a916e7aa632949971e2"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "format:check"
+      ],
+      "exit_code": 1,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\format.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/format.json",
+        "integrity_sha256": "f45047563233a0999bfc3bd2075138fb180958ee55d022019b64170a2974826f"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/format.txt",
+        "integrity_sha256": "adbc095911a36d8a16eaf1f95827bb173435cf84a246b0bc3beaffe8b61237ff"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "validate:agent-governance"
+      ],
+      "exit_code": 0,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\governance.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/governance.json",
+        "integrity_sha256": "7557c5e104960aeee27c5524935c7d94578275da45541df47b90f74a00c6a323"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/governance.txt",
+        "integrity_sha256": "da900b334fa92b93746a1f071a8cc22e8ce05772a429e9eceaeec63c49e5deb2"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "test",
+        "src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx"
+      ],
+      "exit_code": 0,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\green-component.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/green-component.json",
+        "integrity_sha256": "3b33ee7c2edc388c5e3268c015b99c71cd7fac12041204131ce9ee79376fc423"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/green-component.txt",
+        "integrity_sha256": "158007bda10b6845371ca1fef67263181badc0f369ff7360c35c0ae340c73717"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "validate:handoffs"
+      ],
+      "exit_code": 0,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\handoffs.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/handoffs.json",
+        "integrity_sha256": "04dc4ffb4b2ab466ea8b276e7cff38b12a0c95b7be9473c8262b701e54d47e31"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/handoffs.txt",
+        "integrity_sha256": "9d3a80770822cdd78290d2e05327df5038bf5c89e98dc4f082d986831465b742"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "validate:request-fulfillment"
+      ],
+      "exit_code": 0,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\ledger-custody.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/ledger-custody.json",
+        "integrity_sha256": "93abc25e5338bfa0d940dd88332a2eb11bfbd4fc635e53c2c966d7d7d0995b30"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/ledger-custody.txt",
+        "integrity_sha256": "769291397f2137c31130361ef7078605452b65a6cc49ed3d454f0bdde228d31f"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "validate:request-fulfillment"
+      ],
+      "exit_code": 1,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\ledger.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/ledger.json",
+        "integrity_sha256": "b7e926622fdda477006fdab428cb7dd9d81ee02609fd05e548ac72c6c594c07b"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/ledger.txt",
+        "integrity_sha256": "52ee1d2c429e84ed8bcb601f11e69f8adfe40e51fb44c274248105800af26ea6"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "lint"
+      ],
+      "exit_code": 0,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\lint-accepted-code.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/lint-accepted-code.json",
+        "integrity_sha256": "a43fa3898f8e7a83864b151c42fe1471338cf33893680307058685c593b4b988"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/lint-accepted-code.txt",
+        "integrity_sha256": "ffe27288cb38cbac8802bbffe285753c20252550fd1ba23f83617c730e2428d5"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "lint"
+      ],
+      "exit_code": 0,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\lint-final.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/lint-final.json",
+        "integrity_sha256": "0bf56cb47683a73f92ee2e29578c8dca0c2cf09157fb2f2d6b33e851b2c31991"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/lint-final.txt",
+        "integrity_sha256": "ffe27288cb38cbac8802bbffe285753c20252550fd1ba23f83617c730e2428d5"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "exec",
+        "node",
+        ".agents/scripts/check-source-lint.mjs"
+      ],
+      "exit_code": 1,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\lint.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/lint.json",
+        "integrity_sha256": "94736f5801333c2324d1242b36d6d25d868c60041dc2e273eae722ed1f915504"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/lint.txt",
+        "integrity_sha256": "1140e2a9f7750ad5cd3b7ef7098cb2e1603026a3668f47cd654e94d219f42d98"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "test",
+        "src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx"
+      ],
+      "exit_code": 1,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\red-component.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/red-component.json",
+        "integrity_sha256": "74192249de1f14a5c29602128d93b85fcecd875f6e3bfd4db2a42fd87b46c7f0"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/red-component.txt",
+        "integrity_sha256": "20befde76c52a366675c629214616ee573b6c81de89c71d37824125b5f35b3f2"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "test:request-fulfillment"
+      ],
+      "exit_code": 0,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\request-tests.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/request-tests.json",
+        "integrity_sha256": "cecbccfaf0bb313a1c892411cb4fc178a2d3f9a13d30ebb16cf6aad644cd6f97"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/request-tests.txt",
+        "integrity_sha256": "f0ab9b18b3f76af4586df676b4665341753b2143cb0eb499541c507edfefc5d5"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "scan:sensitive-logs"
+      ],
+      "exit_code": 0,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\sensitive-final.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/sensitive-final.json",
+        "integrity_sha256": "5bc4a204089bfc002333d0217d70af3e84a5bc38248bd04f0c822babfbfc9908"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/sensitive-final.txt",
+        "integrity_sha256": "f11105a1288e71d3e3fc64dd4a158bb67cb7b59575b8de976996196255c7198a"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "scan:sensitive-logs"
+      ],
+      "exit_code": 0,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\sensitive.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/sensitive.json",
+        "integrity_sha256": "d84a741fa95a15ce7c821d6a403d56b6440cac5414f3acaeabf2ae06647bdd2a"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/sensitive.txt",
+        "integrity_sha256": "f11105a1288e71d3e3fc64dd4a158bb67cb7b59575b8de976996196255c7198a"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\typecheck-accepted-code.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/typecheck-accepted-code.json",
+        "integrity_sha256": "cb0718836fd0cac524a11ee9bbd5d79145f68a8eeb24f84595e93ffdd7a548c1"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/typecheck-accepted-code.txt",
+        "integrity_sha256": "b31f08980cd7d3c517dc2c4ace935243f45ba500356cf1bdbc8268c971992587"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\typecheck-code-final.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/typecheck-code-final.json",
+        "integrity_sha256": "7afab1335ae2d1e5dd2778ee3030a49e45fd8b0e3a42e180889fffaccc724d57"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/typecheck-code-final.txt",
+        "integrity_sha256": "5ea21f4cc35e2039a03f340979fc836f68639c1e41e39fb1d75a33e516c561e8"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\typecheck-final.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/typecheck-final.json",
+        "integrity_sha256": "a035e3264c2f3182abdd8760bf7df060650e933092b7ee141a6ac4955a674e86"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/typecheck-final.txt",
+        "integrity_sha256": "8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\typecheck.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/typecheck.json",
+        "integrity_sha256": "3b12168de166e53e08e3135274b913673686092f4d6b4a6828d73405b3c2899c"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/typecheck.txt",
+        "integrity_sha256": "85139e8b7f648267a9e13866c26ab5881a5b4c97a69030b2ee32a5568b75bd77"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "build"
+      ],
+      "exit_code": 0,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\web-build-accepted-code.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/web-build-accepted-code.json",
+        "integrity_sha256": "3ce975c6d0dd3497d5ca7c24a9e15c230177a83be808980a27abddd65ffd35b7"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/web-build-accepted-code.txt",
+        "integrity_sha256": "4eb7f4dd95fedea93234681568895a3e9e4cba71473d232abf363d5be1bd1ae9"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "build"
+      ],
+      "exit_code": 0,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\web-build-final.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/web-build-final.json",
+        "integrity_sha256": "939afeb6eaa6bfce3c12e0cdae5f6c71ef48b7a725a349c51cfee869feabdf46"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/web-build-final.txt",
+        "integrity_sha256": "391f51d7081b8fabade0b66b4fe3c0507ece188776bdc3072846c426127cda37"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "build"
+      ],
+      "exit_code": 0,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\web-build.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/web-build.json",
+        "integrity_sha256": "295eae20522d7cbd223c982649e595dc41a252f08b13d845e58c86e8ce9df228"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/web-build.txt",
+        "integrity_sha256": "c7fe1413ccbc73751a5e738f6fdb361ef3f2067c8024ec7fc31a488a28f8f493"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "test"
+      ],
+      "exit_code": 0,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\web-suite-accepted-code.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/web-suite-accepted-code.json",
+        "integrity_sha256": "04680861fb50bfc59918e55f7aa12c032253b987170dff23a1e603c20806e480"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/web-suite-accepted-code.txt",
+        "integrity_sha256": "a89245ff81e6848259c5d0196eae065933625ed928bfd420ee9063a6c95f87bb"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "test"
+      ],
+      "exit_code": 1,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\web-suite-final.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/web-suite-final.json",
+        "integrity_sha256": "7f623089febaccaffb54a2a8957f2284fce7a8e4b7b55984c008301968b138ee"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/web-suite-final.txt",
+        "integrity_sha256": "b9ce0e0c21f737a3908ec3c17655c784a07373f7463176e09c6f224200c1f5ee"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "test"
+      ],
+      "exit_code": 0,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\web-suite.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/web-suite.json",
+        "integrity_sha256": "2744d17895428def661ee145a54ee00d2f4a739fc18fc36051aab0c5636fc7cd"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/web-suite.txt",
+        "integrity_sha256": "78760c41846799ee6891439352a295cf43dd05d96b5487990aaf06a623aa847b"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "validate:work-items"
+      ],
+      "exit_code": 0,
+      "log": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\work-items.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/work-items.json",
+        "integrity_sha256": "ab551a2c829216e33e51220b7da3b112c5228d40f654aa501200edeb4c1e1da8"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-tests/work-items.txt",
+        "integrity_sha256": "881f6a186d8f19566e30756611e5e8bab5ffdef1891b63f20aa59dc0e3081382"
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "uri": "repo://docs/governance/ACI-0356-SCRIBE-ADOPTION-REPAIR.md",
+      "integrity_sha256": "7e94ed0b506324138f9cc4e6e38e90e7caa23b03cd4d58f5bc20f6653b23d0dc"
+    }
+  ],
+  "whole_w11_verified": false,
+  "whole_plan_complete": false,
+  "real_asr_or_device_verified_this_turn": false,
+  "independent_acceptance": false,
+  "deployment_performed": false,
+  "go_live": "WITHHELD",
+  "note": "Full Doctor Web suite 379; targeted 18. Original red tests/fixture/lint failures retained. No automatic clinician confirmation.",
+  "integrity_sha256": "6db93bce3eed31813b6fcd3e04ca13d70e45801bb43aa65332142ac5c89250d5"
+}

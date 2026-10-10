@@ -1,0 +1,27 @@
+{
+  "work_item_id": "ACI-0356",
+  "checked_at": "2026-10-10T15:14:20.999953+08:00",
+  "shared_head_unchanged": true,
+  "shared_index_unchanged": true,
+  "protected_shared_files": 2023,
+  "shared_file_mismatches": [],
+  "old_tag_mismatches": [],
+  "schema_errors": [],
+  "scope_mismatches": [],
+  "business_changed_paths": [
+    "apps/doctor-web/src/RemoteClinicalScribeCard.test.tsx",
+    "apps/doctor-web/src/RemoteClinicalScribeCard.tsx",
+    "apps/doctor-web/src/clinical-scribe/working-note-facts.test.ts",
+    "apps/doctor-web/src/clinical-scribe/working-note-facts.ts",
+    "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+    "apps/doctor-web/src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx"
+  ],
+  "exact_coverage": {
+    "exit_code": 0,
+    "output": "EXACT_PENDING_DIFF_COVERAGE=PASS paths=99\n"
+  },
+  "parent_review_base": "3ad81564344d1eb3a1b4ef4ae24c087c139f09f8",
+  "whole_plan_complete": false,
+  "independent_acceptance": false,
+  "integrity_sha256": "e56a43c6e38bce7af40f321e40ebda4bb7b537f1d6650eb3bdb717485283ef5d"
+}

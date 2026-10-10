@@ -1,5 +1,9 @@
 # AI Clinic OS Next Task Roadmap
 
+## 当前下一项（ACI-0356，2026-10-10）
+
+[W11三项前端返修](ACI-0356-SCRIBE-ADOPTION-REPAIR.md)已进入候选准备；非实施者复验实际采纳回填、空态与来源文案，旧VR035501阻断保留。本候选仅隔离分支，未部署；全V1依赖和原30卡8批次不变，GO_LIVE_WITHHELD。
+
 ## 当前下一项（ACI-0355，2026-10-10）
 
 AP035401签收exact5ae/VR035401本地工件范围；[V1严格续作](ACI-0355-V1-CONTINUATION.md)实际取得官方来源页面/药品上游并核完整附件，保留来源冲突与全30卡8批次。W04仍缺现行全量目录；W12许可/产品映射/医师纳入、W11真实运行/PC手机ASR待，按用户补充由AI取得资料、推荐Antigravity独立技术验收及用户配合设备，不重复registry。W06/W13/W16不越依赖，方案完成后整体独立复核和签收，GO_LIVE_WITHHELD。

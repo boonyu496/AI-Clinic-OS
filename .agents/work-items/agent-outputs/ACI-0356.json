@@ -1,0 +1,134 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0356",
+  "correlation_id": "0356a001-2026-4316-a316-000000000002",
+  "causation_id": "0356a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0356-owner-repair-request.md",
+        "integrity_sha256": "d4e4c3d24bcadd137e888f50ca01155b286809ffb04b45a167a294a638eaef70",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Direct owner authorizes three frontend defects only; candidate submission, no final self-acceptance."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-17T16:00:00Z",
+      "scope_hash": "ca699d042aedb37de050fefbcdcbe55cb71a7b494ba05a2ae1286c6d8ba78f81"
+    }
+  },
+  "message_id": "0356a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "ai-copilot",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0356-implementation-tests.json",
+      "integrity_sha256": "ab094632b6fa139d1f6cba83946eb5a9839e370f587dba7294a4b2a111584d9a",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer component/unit checks only; real providers and final independent review not run."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0356-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0356-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "VR035501三项前端缺陷已返修并单测；新候选等待未实施者独立复核，旧BLOCKED保留。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0356-implementation-tests.json",
+      "integrity_sha256": "ab094632b6fa139d1f6cba83946eb5a9839e370f587dba7294a4b2a111584d9a",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer component/unit checks only; real providers and final independent review not run."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0356-SCRIBE-ADOPTION-REPAIR.md",
+      "integrity_sha256": "7e94ed0b506324138f9cc4e6e38e90e7caa23b03cd4d58f5bc20f6653b23d0dc",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Successor repair scope and non-implementer rereview requirements."
+    }
+  ],
+  "contracts_produced": [
+    "ScribeWorkingNoteAdoptionResult@ACI-0356"
+  ],
+  "risk_and_fallback": "恢复/只读/医师已有内容阻断且保留；失败保留未保存草稿；不自动确认、不造来源、不部署。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "DEFECT01实际Card→工作台→ManualNoteDraft回填/dirty及确认结果一致；恢复加载、重复采纳、保存失败/期间编辑和切Encounter/只读场景覆盖，不能假成功或覆盖手工/正式记录",
+      "DEFECT02已提炼空内容显式提示且不假采纳；加载/未录音状态分开",
+      "DEFECT03无sourceSpan时不显示未提供或伪造全段来源；真实片段/不确定性保留",
+      "Doctor Web单测、全typecheck/相关build、治理/工单/交接/覆盖/格式/lint/敏感日志及共享源/index/旧标签保全通过；完整候选待不同AI复核"
+    ],
+    "blocked_by": [
+      "Independent exact successor rereview and owner acceptance",
+      "Authorized runtime alignment and real device recurrence, whole W11/V1 remaining"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0356-implementation-tests.json",
+      "integrity_sha256": "ab094632b6fa139d1f6cba83946eb5a9839e370f587dba7294a4b2a111584d9a",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer component/unit checks only; real providers and final independent review not run."
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0356-SCRIBE-ADOPTION-REPAIR.md",
+      "integrity_sha256": "7e94ed0b506324138f9cc4e6e38e90e7caa23b03cd4d58f5bc20f6653b23d0dc",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Successor repair scope and non-implementer rereview requirements."
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0356-owner-repair-request.md",
+      "integrity_sha256": "d4e4c3d24bcadd137e888f50ca01155b286809ffb04b45a167a294a638eaef70",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Direct owner authorizes three frontend repairs and candidate, no final acceptance/deployment."
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "22053abdee83dfd77f31f3cbe0c52e9f00d242651eaaaea3f3c7ad1e71bc012e"
+}

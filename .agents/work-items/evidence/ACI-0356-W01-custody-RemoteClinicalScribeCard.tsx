@@ -1,0 +1,632 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  getClinicalScribeCapability,
+  getClinicalScribeCaptureRun,
+  getClinicalScribeNoteDraft,
+  getClinicalScribeSessionState,
+  getCurrentClinicalScribeCaptureDevice,
+  finalizeClinicalScribeCapture,
+  maskPatientLabel,
+  setActiveClinicalScribeEncounter,
+  startClinicalScribeSession,
+  transitionClinicalScribeSession,
+  type CaptureDeviceView,
+  type CaptureRunView,
+  type ClinicalScribeAction,
+  type ClinicalScribeCapability,
+  type ClinicalScribeNoteDraft,
+  type ClinicalScribeSession,
+} from "./api/clinic-api";
+import {
+  scribeFieldLabel,
+  scribeWorkingFactsFromDraft,
+  type ScribeWorkingNoteFacts,
+} from "./clinical-scribe/working-note-facts";
+import { generateQrSvg } from "./clinical-scribe/qr-code-svg";
+
+function requestKey(prefix: string): string {
+  return `${prefix}:${crypto.randomUUID()}`;
+}
+
+function formatDuration(ms: number): string {
+  const totalSeconds = Math.max(0, Math.floor(ms / 1_000));
+  return `${String(Math.floor(totalSeconds / 60)).padStart(2, "0")}:${String(totalSeconds % 60).padStart(2, "0")}`;
+}
+
+function captureLabel(
+  capture: CaptureRunView | null,
+  device: CaptureDeviceView | null,
+): string {
+  if (!device || device.state === "OFFLINE") return "手机离线";
+  if (Date.now() - Date.parse(device.lastHeartbeatAt) >= 5_000) {
+    return "手机连接不稳定";
+  }
+  if (!capture) return device.state === "READY" ? "手机待命" : "等待会话";
+  return {
+    STARTING: "等待手机确认",
+    RECORDING: `录音中 ${formatDuration(capture.activeRecordingMs)}`,
+    PAUSED: `已暂停 ${formatDuration(capture.activeRecordingMs)}`,
+    UPLOADING: "上传尾片",
+    TRANSCRIBING: "正在转写",
+    DRAFTING: "正在结构化提炼",
+    DRAFT_READY: "提炼草稿就绪",
+    INTERRUPTED: "采音已中断",
+    FAILED: "处理失败",
+    CONSENT_WITHDRAWN: "同意已撤回",
+  }[capture.state];
+}
+
+function errorText(error: unknown): string {
+  return error instanceof Error
+    ? error.message
+    : "录音控制请求未完成；请继续手工病历。";
+}
+
+export function RemoteClinicalScribeCard({
+  encounterId,
+  patientCheckLabel,
+  onConfirmAdopt,
+}: {
+  encounterId: string;
+  patientCheckLabel: string;
+  onConfirmAdopt: (facts: ScribeWorkingNoteFacts) => void;
+}) {
+  const [capability, setCapability] = useState<ClinicalScribeCapability>();
+  const [device, setDevice] = useState<CaptureDeviceView | null>(null);
+  const [session, setSession] = useState<ClinicalScribeSession | null>(null);
+  const [capture, setCapture] = useState<CaptureRunView | null>(null);
+  const [draft, setDraft] = useState<ClinicalScribeNoteDraft | null>(null);
+  const [patientChecked, setPatientChecked] = useState(false);
+  const [consentConfirmed, setConsentConfirmed] = useState(false);
+  const [subject, setSubject] = useState<"PATIENT" | "LEGAL_REPRESENTATIVE">(
+    "PATIENT",
+  );
+  const [method, setMethod] = useState<"VERBAL" | "WRITTEN">("VERBAL");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string>();
+  const [adopted, setAdopted] = useState(false);
+  const [showQrModal, setShowQrModal] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
+  const bindingIntentRef = useRef<string>("");
+  const actionKeys = useRef(new Map<string, string>());
+
+  const captureUrl = useMemo(() => {
+    if (typeof window !== "undefined") {
+      return `${window.location.origin}/scribe-capture`;
+    }
+    return "https://clinic-preview.boonai.cn/scribe-capture";
+  }, []);
+
+  const qrSvg = useMemo(() => {
+    return generateQrSvg(captureUrl, 160);
+  }, [captureUrl]);
+
+  useEffect(() => {
+    let cancelled = false;
+    bindingIntentRef.current = "";
+    setCapability(undefined);
+    setDevice(null);
+    setSession(null);
+    setCapture(null);
+    setDraft(null);
+    setPatientChecked(false);
+    setConsentConfirmed(false);
+    setError(undefined);
+    void Promise.all([
+      getClinicalScribeCapability(encounterId),
+      getCurrentClinicalScribeCaptureDevice(),
+      getClinicalScribeSessionState(encounterId),
+    ])
+      .then(([nextCapability, nextDevice, state]) => {
+        if (cancelled) return;
+        setCapability(nextCapability);
+        setDevice(nextDevice);
+        setSession(state.session);
+        setCapture(state.capture);
+      })
+      .catch((requestError) => {
+        if (!cancelled) setError(errorText(requestError));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [encounterId]);
+
+  useEffect(() => {
+    let cancelled = false;
+    let inFlight = false;
+    let boundKey = "";
+    let bindInFlight = false;
+    const poll = async () => {
+      if (inFlight) return;
+      inFlight = true;
+      try {
+        const [nextDevice, nextCapture] = await Promise.all([
+          getCurrentClinicalScribeCaptureDevice(),
+          session
+            ? getClinicalScribeCaptureRun(encounterId, session.id)
+            : Promise.resolve(null),
+        ]);
+        if (cancelled) return;
+        setDevice(nextDevice);
+        setCapture(nextCapture);
+        if (nextCapture?.state === "DRAFT_READY" && !draft) {
+          setDraft(
+            await getClinicalScribeNoteDraft(
+              encounterId,
+              nextCapture.sessionId,
+            ),
+          );
+        }
+
+        const live =
+          nextDevice &&
+          (nextDevice.state === "READY" || nextDevice.state === "BUSY") &&
+          Date.now() - Date.parse(nextDevice.lastHeartbeatAt) < 10_000
+            ? nextDevice
+            : null;
+        if (cancelled) return;
+        if (
+          live &&
+          bindingIntentRef.current &&
+          live.activeEncounterId &&
+          live.activeEncounterId !== encounterId
+        ) {
+          setError("手机已对接其他就诊，请核对后重新打开当前就诊。");
+        }
+        const maskedLabel = patientCheckLabel
+          ? maskPatientLabel(patientCheckLabel)
+          : "";
+        const liveKey = live ? `${live.id}:${encounterId}:${maskedLabel}` : "";
+        if (
+          live &&
+          live.activeEncounterId === encounterId &&
+          live.activePatientLabel === maskedLabel
+        ) {
+          boundKey = liveKey;
+        }
+        if (
+          live &&
+          boundKey !== liveKey &&
+          !bindInFlight &&
+          bindingIntentRef.current !== liveKey
+        ) {
+          if (cancelled) return;
+          bindInFlight = true;
+          try {
+            bindingIntentRef.current = liveKey;
+            const bound = await setActiveClinicalScribeEncounter({
+              deviceId: live.id,
+              expectedBindingVersion: live.bindingVersion ?? 0,
+              encounterId,
+              patientLabel: maskedLabel,
+            });
+            if (cancelled) return;
+            if (bound) {
+              boundKey = `${bound.id}:${encounterId}:${maskedLabel}`;
+              setDevice(bound);
+            }
+          } catch (requestError) {
+            if (!cancelled) setError(errorText(requestError));
+          } finally {
+            bindInFlight = false;
+          }
+        }
+      } catch (requestError) {
+        if (!cancelled) setError(errorText(requestError));
+      } finally {
+        inFlight = false;
+      }
+    };
+    void poll();
+    const timer = window.setInterval(() => void poll(), 1_000);
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+    };
+  }, [draft, encounterId, patientCheckLabel, session]);
+
+  async function start() {
+    if (
+      capability?.state !== "READY" ||
+      !capability.material ||
+      !device ||
+      device.state !== "READY" ||
+      ((device.bindingVersion ?? 0) > 0 &&
+        device.activeEncounterId !== encounterId)
+    )
+      return;
+    setBusy(true);
+    setError(undefined);
+    try {
+      const next = await startClinicalScribeSession({
+        encounterId,
+        idempotencyKey: requestKey("remote-scribe-start"),
+        captureDeviceId: device.id,
+        consent: {
+          materialVersion: capability.material.version,
+          materialContentSha256: capability.material.contentSha256,
+          subject,
+          method,
+          confirmedAt: new Date().toISOString(),
+          explicitlyConfirmed: true,
+        },
+      });
+      setSession(next);
+      setCapture(await getClinicalScribeCaptureRun(encounterId, next.id));
+    } catch (requestError) {
+      setError(errorText(requestError));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function act(action: ClinicalScribeAction) {
+    if (!session) return;
+    setBusy(true);
+    setError(undefined);
+    const identity = `${session.id}:${session.version}:${action}`;
+    const key =
+      actionKeys.current.get(identity) ??
+      requestKey(`remote-scribe-${action.toLowerCase()}`);
+    actionKeys.current.set(identity, key);
+    try {
+      const next = await transitionClinicalScribeSession({
+        encounterId,
+        sessionId: session.id,
+        action,
+        expectedVersion: session.version,
+        idempotencyKey: key,
+      });
+      setSession(next);
+      setCapture(await getClinicalScribeCaptureRun(encounterId, next.id));
+    } catch (requestError) {
+      setError(errorText(requestError));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function adopt() {
+    if (!draft) return;
+    onConfirmAdopt(scribeWorkingFactsFromDraft(draft));
+    setAdopted(true);
+  }
+
+  async function retryProcessing() {
+    if (!capture) return;
+    setBusy(true);
+    setError(undefined);
+    try {
+      setCapture(
+        await finalizeClinicalScribeCapture({
+          encounterId,
+          sessionId: capture.sessionId,
+          deviceId: capture.deviceId,
+        }),
+      );
+    } catch (requestError) {
+      setError(errorText(requestError));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function handleCopyLink() {
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      void navigator.clipboard.writeText(captureUrl);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2500);
+    }
+  }
+
+  const canStart =
+    capability?.state === "READY" &&
+    device?.state === "READY" &&
+    (!(device.bindingVersion ?? 0) ||
+      device.activeEncounterId === encounterId) &&
+    patientChecked &&
+    consentConfirmed &&
+    !busy &&
+    (!session || ["STOPPED", "CONSENT_WITHDRAWN"].includes(session.status));
+  const state = capture?.state;
+  const isRecording = state === "RECORDING";
+  const canPause = isRecording;
+  const canResume =
+    capture?.failureCode !== "CAPTURE_ENCOUNTER_CHANGED" &&
+    (state === "PAUSED" || state === "INTERRUPTED");
+  const canStop =
+    session &&
+    ["RECORDING", "PAUSED"].includes(session.status) &&
+    !["UPLOADING", "TRANSCRIBING", "DRAFTING", "DRAFT_READY"].includes(
+      state ?? "",
+    );
+
+  return (
+    <div className="v4-companion-card v4-companion-card--purple">
+      <div className="v4-companion-card-header">
+        <div className="v4-companion-header-left">
+          <span
+            className="v4-header-dot v4-header-dot--purple"
+            aria-hidden="true"
+          />
+          <h3 aria-label="AI 辅助病历">AI 问诊录音</h3>
+        </div>
+        <div className="v4-recording-indicator" aria-live="polite">
+          <span
+            className={
+              isRecording
+                ? "v4-status-dot-pulse v4-pulse--red"
+                : device?.state === "READY"
+                  ? "v4-status-dot--green"
+                  : "v4-status-dot--amber"
+            }
+            aria-hidden="true"
+          />
+          <span>{captureLabel(capture, device)}</span>
+          {(!device || device.state !== "READY") && (
+            <button
+              className="v4-btn-qr-trigger"
+              onClick={() => setShowQrModal(true)}
+              title="查看手机连接二维码与链接"
+              type="button"
+            >
+              📱 扫码
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div className="v4-companion-card-body">
+        {!session ||
+        ["STOPPED", "CONSENT_WITHDRAWN"].includes(session.status) ? (
+          <div className="remote-scribe-consent">
+            {capability?.state === "READY" ? (
+              <>
+                <p className="v4-consent-material-text">
+                  {capability.material.displayText}
+                </p>
+                <div className="v4-consent-checks">
+                  <label className="v4-consent-checkbox-label">
+                    <input
+                      checked={patientChecked}
+                      onChange={(event) =>
+                        setPatientChecked(event.target.checked)
+                      }
+                      type="checkbox"
+                    />
+                    <span>已核对当前患者（{patientCheckLabel}）</span>
+                  </label>
+                  <label className="v4-consent-checkbox-label">
+                    <input
+                      checked={consentConfirmed}
+                      onChange={(event) =>
+                        setConsentConfirmed(event.target.checked)
+                      }
+                      type="checkbox"
+                    />
+                    <span>已完成告知并取得本次明确同意</span>
+                  </label>
+                </div>
+                <div className="remote-scribe-consent__choices">
+                  <label>
+                    同意人
+                    <select
+                      onChange={(event) =>
+                        setSubject(event.target.value as typeof subject)
+                      }
+                      value={subject}
+                    >
+                      <option value="PATIENT">患者本人</option>
+                      <option value="LEGAL_REPRESENTATIVE">法定代理人</option>
+                    </select>
+                  </label>
+                  <label>
+                    方式
+                    <select
+                      onChange={(event) =>
+                        setMethod(event.target.value as typeof method)
+                      }
+                      value={method}
+                    >
+                      <option value="VERBAL">口头</option>
+                      <option value="WRITTEN">书面</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div className="v4-scribe-action-cluster">
+                  <button
+                    className="v4-scribe-btn v4-scribe-btn--primary"
+                    disabled={!canStart}
+                    onClick={() => void start()}
+                    type="button"
+                  >
+                    开始问诊录音
+                  </button>
+                  {(!device || device.state !== "READY") && (
+                    <button
+                      className="v4-scribe-btn v4-scribe-btn--connect"
+                      onClick={() => setShowQrModal(true)}
+                      type="button"
+                    >
+                      📱 扫码连接手机麦克风
+                    </button>
+                  )}
+                </div>
+              </>
+            ) : (
+              <p>录音能力暂不可用。手工病历保持可用。</p>
+            )}
+          </div>
+        ) : (
+          <div className="v4-scribe-controls">
+            {(canPause || canResume) && (
+              <button
+                className="v4-scribe-btn"
+                disabled={busy}
+                onClick={() => void act(canPause ? "PAUSE" : "RESUME")}
+                type="button"
+              >
+                {canPause ? "⏸ 暂停" : "▶ 继续"}
+              </button>
+            )}
+            {canStop && (
+              <button
+                className="v4-scribe-btn v4-scribe-btn--stop"
+                disabled={busy}
+                onClick={() => void act("STOP")}
+                type="button"
+              >
+                ⏹ 结束并提炼
+              </button>
+            )}
+            {session.status !== "CONSENT_WITHDRAWN" && (
+              <button
+                className="v4-scribe-btn v4-scribe-btn--withdraw"
+                disabled={busy}
+                onClick={() => {
+                  if (
+                    window.confirm(
+                      "确认撤回本次录音同意并进入音频删除流程？手工病历仍可继续。",
+                    )
+                  ) {
+                    void act("WITHDRAW_CONSENT");
+                  }
+                }}
+                type="button"
+              >
+                撤回同意
+              </button>
+            )}
+          </div>
+        )}
+
+        <div className="v4-scribe-preview-box">
+          <div className="v4-scribe-preview-title">【AI 结构化提炼提要】</div>
+          <div className="v4-scribe-preview-content">
+            {draft ? (
+              draft.fields.map((field) => (
+                <div
+                  className="remote-scribe-field"
+                  key={`${field.field}:${field.sourceSpanIds.join(",")}`}
+                >
+                  <p>
+                    · {scribeFieldLabel(field.field)}：{field.text}
+                  </p>
+                  <small>
+                    来源片段 {field.sourceSpanIds.join("、") || "未提供"}
+                    {field.uncertaintyPreserved ? " · 已保留不确定性" : ""}
+                  </small>
+                </div>
+              ))
+            ) : (
+              <p>完成录音和提炼后在此显示。不会生成诊断、处方或治疗方案。</p>
+            )}
+          </div>
+        </div>
+
+        {capture &&
+          capture.activeRecordingMs >= 29 * 60 * 1_000 &&
+          capture.activeRecordingMs < 30 * 60 * 1_000 && (
+            <p className="scribe-capture-message" role="status">
+              已接近 30 分钟上限，系统将自动结束并进入提炼。
+            </p>
+          )}
+
+        <button
+          className={
+            adopted
+              ? "v4-btn-adopt-purple v4-btn-adopt-purple--active"
+              : "v4-btn-adopt-purple"
+          }
+          disabled={!draft || adopted}
+          onClick={adopt}
+          type="button"
+        >
+          {adopted ? "✓ 已采纳至未确认病历草稿" : "✓ 采纳至病历草稿"}
+        </button>
+
+        {(state === "TRANSCRIBING" || state === "DRAFTING") && (
+          <button
+            className="v4-scribe-btn"
+            disabled={busy}
+            onClick={() => void retryProcessing()}
+            type="button"
+          >
+            重试当前处理阶段
+          </button>
+        )}
+
+        {error && (
+          <div className="form-error" role="alert">
+            {error} 手工病历仍可使用。
+          </div>
+        )}
+        {capture?.failureCode && (
+          <div className="form-error" role="alert">
+            失败码：{capture.failureCode}。未使用不完整音频生成提要。
+          </div>
+        )}
+      </div>
+
+      {/* 手机采音端连接二维码弹窗 */}
+      {showQrModal && (
+        <div
+          className="v4-qr-modal-overlay"
+          onClick={() => setShowQrModal(false)}
+        >
+          <div
+            aria-labelledby="qr-modal-title"
+            aria-modal="true"
+            className="v4-qr-modal-card"
+            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+          >
+            <div className="v4-qr-modal-header">
+              <h3 id="qr-modal-title">📱 手机采音麦克风连接</h3>
+              <button
+                aria-label="关闭"
+                className="v4-qr-modal-close"
+                onClick={() => setShowQrModal(false)}
+                type="button"
+              >
+                ✕
+              </button>
+            </div>
+            <div className="v4-qr-modal-body">
+              <div
+                className="v4-qr-svg-wrapper"
+                dangerouslySetInnerHTML={{ __html: qrSvg }}
+              />
+              <div className="v4-qr-info">
+                <p className="v4-qr-guide-step">
+                  <strong>第 1 步：</strong>用 Android 手机（推荐 Edge
+                  浏览器）或相机扫码打开。
+                </p>
+                <p className="v4-qr-guide-step">
+                  <strong>第 2 步：</strong>
+                  登录同一医生账号，点击<strong>「启用麦克风并待命」</strong>。
+                </p>
+                <p className="v4-qr-guide-step">
+                  <strong>第 3 步：</strong>
+                  保持手机屏幕点亮在前台，电脑端将显示「手机待命」，由电脑全权控制录音。
+                </p>
+                <div className="v4-qr-url-box">
+                  <code>{captureUrl}</code>
+                  <button
+                    className="v4-btn-copy-url"
+                    onClick={handleCopyLink}
+                    type="button"
+                  >
+                    {copiedLink ? "✓ 已复制" : "📋 复制链接"}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -5,6 +5,10 @@ export interface ScribeWorkingNoteFacts {
   objective?: string;
 }
 
+export type ScribeWorkingNoteAdoptionResult =
+  | { outcome: "APPLIED" | "ALREADY_PRESENT" }
+  | { outcome: "BLOCKED"; message: string };
+
 export function scribeFieldLabel(field: string): string {
   return (
     (
@@ -23,14 +27,16 @@ export function scribeFieldLabel(field: string): string {
 export function scribeWorkingFactsFromDraft(
   draft: ClinicalScribeNoteDraft,
 ): ScribeWorkingNoteFacts {
-  const subjectiveFields = draft.fields.filter((field) =>
-    [
-      "CHIEF_COMPLAINT",
-      "HISTORY_OF_PRESENT_ILLNESS",
-      "PAST_MEDICAL_HISTORY",
-      "ALLERGY",
-      "MEDICATION_HISTORY",
-    ].includes(field.field),
+  const subjectiveFields = draft.fields.filter(
+    (field) =>
+      field.text.trim() &&
+      [
+        "CHIEF_COMPLAINT",
+        "HISTORY_OF_PRESENT_ILLNESS",
+        "PAST_MEDICAL_HISTORY",
+        "ALLERGY",
+        "MEDICATION_HISTORY",
+      ].includes(field.field),
   );
   const subjective =
     subjectiveFields.length === 1 &&
@@ -64,13 +70,13 @@ export function mergeScribeFactsIntoNote(
 } {
   const subjective = current.subjective.trim()
     ? current.subjective
-    : (facts.subjective ?? current.subjective);
+    : facts.subjective?.trim() || current.subjective;
   const objective = current.objective.trim()
     ? current.objective
-    : (facts.objective ?? current.objective);
+    : facts.objective?.trim() || current.objective;
   const filledFromScribe =
-    (!current.subjective.trim() && Boolean(facts.subjective)) ||
-    (!current.objective.trim() && Boolean(facts.objective));
+    (!current.subjective.trim() && Boolean(facts.subjective?.trim())) ||
+    (!current.objective.trim() && Boolean(facts.objective?.trim()));
   return {
     subjective,
     objective,

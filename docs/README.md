@@ -233,3 +233,5 @@ AP035201接受exact c448；[完整注册表、就绪核对与离线证据恢复�
 AP035301接受exact12b9；[受控激活与完整本地构建工件验证](./governance/ACI-0354-ACTIVATION-AND-LOCAL-ARTIFACT-VERIFICATION.md)（DRAFT / LOCAL_FULL_VERIFY_BUILD_ARTIFACT_RESTORE_TESTED / AWAITING_VALIDATION）仅隔离激活43必交876业务、集中fresh完整verify/build与实际编译产物/73迁移绑定及离线恢复；新后继独立接受未完成，非生产授权。
 
 - [ACI-0355 V1诊断/药品资料取得与设备ASR验证准备](governance/ACI-0355-V1-CONTINUATION.md) — `DRAFT`；AP035401仅本地范围，现行全量目录未取得，真实原件逐项核验，整方案和设备/ASR未完成。
+
+- [ACI-0356 W11采纳回填、空状态与来源文案返修](governance/ACI-0356-SCRIBE-ADOPTION-REPAIR.md) — `DRAFT`；VR035501三项后继候选，实施自测不等于独立验收。

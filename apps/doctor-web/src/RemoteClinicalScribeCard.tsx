@@ -21,6 +21,7 @@ import {
   scribeFieldLabel,
   scribeWorkingFactsFromDraft,
   type ScribeWorkingNoteFacts,
+  type ScribeWorkingNoteAdoptionResult,
 } from "./clinical-scribe/working-note-facts";
 import { generateQrSvg } from "./clinical-scribe/qr-code-svg";
 
@@ -69,7 +70,9 @@ export function RemoteClinicalScribeCard({
 }: {
   encounterId: string;
   patientCheckLabel: string;
-  onConfirmAdopt: (facts: ScribeWorkingNoteFacts) => void;
+  onConfirmAdopt: (
+    facts: ScribeWorkingNoteFacts,
+  ) => ScribeWorkingNoteAdoptionResult;
 }) {
   const [capability, setCapability] = useState<ClinicalScribeCapability>();
   const [device, setDevice] = useState<CaptureDeviceView | null>(null);
@@ -89,6 +92,15 @@ export function RemoteClinicalScribeCard({
   const [copiedLink, setCopiedLink] = useState(false);
   const bindingIntentRef = useRef<string>("");
   const actionKeys = useRef(new Map<string, string>());
+  const workingFacts =
+    draft &&
+    draft.encounterId === encounterId &&
+    draft.sessionId === session?.id
+      ? scribeWorkingFactsFromDraft(draft)
+      : undefined;
+  const hasWorkingFacts = Boolean(
+    workingFacts?.subjective || workingFacts?.objective,
+  );
 
   const captureUrl = useMemo(() => {
     if (typeof window !== "undefined") {
@@ -111,6 +123,7 @@ export function RemoteClinicalScribeCard({
     setDraft(null);
     setPatientChecked(false);
     setConsentConfirmed(false);
+    setAdopted(false);
     setError(undefined);
     void Promise.all([
       getClinicalScribeCapability(encounterId),
@@ -151,12 +164,12 @@ export function RemoteClinicalScribeCard({
         setDevice(nextDevice);
         setCapture(nextCapture);
         if (nextCapture?.state === "DRAFT_READY" && !draft) {
-          setDraft(
-            await getClinicalScribeNoteDraft(
-              encounterId,
-              nextCapture.sessionId,
-            ),
+          const nextDraft = await getClinicalScribeNoteDraft(
+            encounterId,
+            nextCapture.sessionId,
           );
+          if (cancelled) return;
+          setDraft(nextDraft);
         }
 
         const live =
@@ -288,8 +301,13 @@ export function RemoteClinicalScribeCard({
   }
 
   function adopt() {
-    if (!draft) return;
-    onConfirmAdopt(scribeWorkingFactsFromDraft(draft));
+    if (!workingFacts || !hasWorkingFacts) return;
+    const result = onConfirmAdopt(workingFacts);
+    if (!result || result.outcome === "BLOCKED") {
+      setError(result?.message ?? "未能回填病历草稿，请核对当前接诊后重试。");
+      return;
+    }
+    setError(undefined);
     setAdopted(true);
   }
 
@@ -506,20 +524,35 @@ export function RemoteClinicalScribeCard({
           <div className="v4-scribe-preview-title">【AI 结构化提炼提要】</div>
           <div className="v4-scribe-preview-content">
             {draft ? (
-              draft.fields.map((field) => (
-                <div
-                  className="remote-scribe-field"
-                  key={`${field.field}:${field.sourceSpanIds.join(",")}`}
-                >
-                  <p>
-                    · {scribeFieldLabel(field.field)}：{field.text}
-                  </p>
-                  <small>
-                    来源片段 {field.sourceSpanIds.join("、") || "未提供"}
-                    {field.uncertaintyPreserved ? " · 已保留不确定性" : ""}
-                  </small>
-                </div>
-              ))
+              !hasWorkingFacts ? (
+                <p role="status">
+                  未提取到可采纳的病历内容，请手动输入或补充录音。
+                </p>
+              ) : (
+                draft.fields
+                  .filter((field) => field.text.trim())
+                  .map((field) => (
+                    <div
+                      className="remote-scribe-field"
+                      key={`${field.field}:${field.sourceSpanIds.join(",")}`}
+                    >
+                      <p>
+                        · {scribeFieldLabel(field.field)}：{field.text}
+                      </p>
+                      {(field.sourceSpanIds.length > 0 ||
+                        field.uncertaintyPreserved) && (
+                        <small>
+                          {field.sourceSpanIds.length > 0
+                            ? `来源片段 ${field.sourceSpanIds.join("、")}`
+                            : ""}
+                          {field.uncertaintyPreserved
+                            ? `${field.sourceSpanIds.length > 0 ? " · " : ""}已保留不确定性`
+                            : ""}
+                        </small>
+                      )}
+                    </div>
+                  ))
+              )
             ) : (
               <p>完成录音和提炼后在此显示。不会生成诊断、处方或治疗方案。</p>
             )}
@@ -540,7 +573,7 @@ export function RemoteClinicalScribeCard({
               ? "v4-btn-adopt-purple v4-btn-adopt-purple--active"
               : "v4-btn-adopt-purple"
           }
-          disabled={!draft || adopted}
+          disabled={!hasWorkingFacts || adopted}
           onClick={adopt}
           type="button"
         >

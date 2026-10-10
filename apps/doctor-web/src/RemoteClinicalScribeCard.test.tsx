@@ -1,4 +1,5 @@
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -64,6 +65,8 @@ const session = {
 };
 
 beforeEach(() => {
+  vi.resetAllMocks();
+  device.lastHeartbeatAt = new Date().toISOString();
   api.getClinicalScribeCapability.mockResolvedValue({
     state: "READY",
     material,
@@ -149,7 +152,7 @@ describe("RemoteClinicalScribeCard", () => {
         },
       ],
     });
-    const onAdopt = vi.fn();
+    const onAdopt = vi.fn(() => ({ outcome: "APPLIED" as const }));
     render(
       <RemoteClinicalScribeCard
         encounterId="encounter-1"
@@ -167,6 +170,191 @@ describe("RemoteClinicalScribeCard", () => {
     expect(screen.queryByText(/· 拟诊：/u)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "✓ 采纳至病历草稿" }));
     expect(onAdopt).toHaveBeenCalledWith({ subjective: "合成主诉" });
+    expect(
+      screen.getByRole("button", { name: "✓ 已采纳至未确认病历草稿" }),
+    ).toBeDisabled();
+  });
+
+  it.each([
+    { fields: [] },
+    {
+      fields: [
+        {
+          field: "CHIEF_COMPLAINT",
+          text: " \n ",
+          sourceSpanIds: [],
+          uncertaintyPreserved: false,
+        },
+      ],
+    },
+  ])(
+    "explains empty extracted content and prevents adoption (%j)",
+    async ({ fields }) => {
+      api.getClinicalScribeSessionState.mockResolvedValue({
+        session,
+        capture: null,
+      });
+      api.getClinicalScribeCaptureRun.mockResolvedValue({
+        sessionId: session.id,
+        encounterId: "encounter-1",
+        state: "DRAFT_READY",
+      });
+      api.getClinicalScribeNoteDraft.mockResolvedValue({
+        id: "draft-empty",
+        sessionId: session.id,
+        encounterId: "encounter-1",
+        formalState: "DRAFT_AI_GENERATED",
+        draftOnly: true,
+        version: 1,
+        createdAt: session.updatedAt,
+        fields,
+      });
+      const onAdopt = vi.fn();
+      render(
+        <RemoteClinicalScribeCard
+          encounterId="encounter-1"
+          onConfirmAdopt={onAdopt}
+          patientCheckLabel="合成患者"
+        />,
+      );
+      expect(
+        await screen.findByText(
+          "未提取到可采纳的病历内容，请手动输入或补充录音。",
+          {},
+          { timeout: 2500 },
+        ),
+      ).toBeInTheDocument();
+      const button = screen.getByRole("button", { name: "✓ 采纳至病历草稿" });
+      expect(button).toBeDisabled();
+      fireEvent.click(button);
+      expect(onAdopt).not.toHaveBeenCalled();
+    },
+  );
+
+  it("omits unavailable provenance, retains uncertainty and waits for editor acknowledgement", async () => {
+    api.getClinicalScribeSessionState.mockResolvedValue({
+      session,
+      capture: null,
+    });
+    api.getClinicalScribeCaptureRun.mockResolvedValue({
+      sessionId: session.id,
+      encounterId: "encounter-1",
+      state: "DRAFT_READY",
+    });
+    api.getClinicalScribeNoteDraft.mockResolvedValue({
+      id: "draft-unmapped",
+      sessionId: session.id,
+      encounterId: "encounter-1",
+      formalState: "DRAFT_AI_GENERATED",
+      draftOnly: true,
+      version: 1,
+      createdAt: session.updatedAt,
+      fields: [
+        {
+          field: "CHIEF_COMPLAINT",
+          text: "合成提炼",
+          sourceSpanIds: [],
+          uncertaintyPreserved: true,
+        },
+      ],
+    });
+    const onAdopt = vi
+      .fn()
+      .mockReturnValueOnce({
+        outcome: "BLOCKED",
+        message: "请等待编辑器恢复。",
+      })
+      .mockReturnValueOnce({ outcome: "ALREADY_PRESENT" });
+    render(
+      <RemoteClinicalScribeCard
+        encounterId="encounter-1"
+        onConfirmAdopt={onAdopt}
+        patientCheckLabel="合成患者"
+      />,
+    );
+    expect(
+      await screen.findByText("· 主诉：合成提炼", {}, { timeout: 2500 }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("已保留不确定性")).toBeInTheDocument();
+    expect(
+      screen.queryByText(/来源片段|未提供|基于整段录音/u),
+    ).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "✓ 采纳至病历草稿" }));
+    expect(screen.getByText(/请等待编辑器恢复。/u)).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "✓ 已采纳至未确认病历草稿" }),
+    ).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "✓ 采纳至病历草稿" }));
+    expect(
+      screen.getByRole("button", { name: "✓ 已采纳至未确认病历草稿" }),
+    ).toBeDisabled();
+    expect(screen.queryByText(/请等待编辑器恢复。/u)).not.toBeInTheDocument();
+  });
+
+  it("ignores a late draft from the previous encounter", async () => {
+    let resolveDraft!: (value: unknown) => void;
+    api.getClinicalScribeSessionState.mockResolvedValue({
+      session,
+      capture: null,
+    });
+    api.getClinicalScribeCaptureRun.mockResolvedValue({
+      sessionId: session.id,
+      encounterId: "encounter-1",
+      state: "DRAFT_READY",
+    });
+    api.getClinicalScribeNoteDraft.mockReturnValue(
+      new Promise((resolve) => {
+        resolveDraft = resolve;
+      }),
+    );
+    const onAdopt = vi.fn(() => ({ outcome: "APPLIED" as const }));
+    const view = render(
+      <RemoteClinicalScribeCard
+        encounterId="encounter-1"
+        onConfirmAdopt={onAdopt}
+        patientCheckLabel="合成患者甲"
+      />,
+    );
+    await waitFor(() =>
+      expect(api.getClinicalScribeNoteDraft).toHaveBeenCalledTimes(1),
+    );
+    api.getClinicalScribeSessionState.mockResolvedValue({
+      session: null,
+      capture: null,
+    });
+    api.getClinicalScribeCaptureRun.mockResolvedValue(null);
+    view.rerender(
+      <RemoteClinicalScribeCard
+        encounterId="encounter-2"
+        onConfirmAdopt={onAdopt}
+        patientCheckLabel="合成患者乙"
+      />,
+    );
+    await waitFor(() =>
+      expect(api.getClinicalScribeSessionState).toHaveBeenCalledWith(
+        "encounter-2",
+      ),
+    );
+    await act(async () => {
+      resolveDraft({
+        id: "late-draft",
+        sessionId: session.id,
+        encounterId: "encounter-1",
+        fields: [
+          {
+            field: "CHIEF_COMPLAINT",
+            text: "上一患者合成主诉",
+            sourceSpanIds: [],
+            uncertaintyPreserved: false,
+          },
+        ],
+      });
+    });
+    expect(screen.queryByText(/上一患者合成主诉/u)).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "✓ 采纳至病历草稿" }),
+    ).toBeDisabled();
+    expect(onAdopt).not.toHaveBeenCalled();
   });
 
   it("synchronizes the open encounter and desensitized patient label to live phone", async () => {

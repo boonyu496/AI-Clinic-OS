@@ -1,0 +1,14 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--filter",
+    "@ai-clinic/doctor-web",
+    "test",
+    "src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx",
+    "src/RemoteClinicalScribeCard.test.tsx",
+    "src/clinical-scribe/working-note-facts.test.ts"
+  ],
+  "exit_code": 1,
+  "log": "C:\\Users\\\u9648\u96e8\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\focused-retry.txt"
+}

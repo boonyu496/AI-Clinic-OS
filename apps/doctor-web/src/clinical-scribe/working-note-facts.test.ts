@@ -62,4 +62,19 @@ describe("scribe working note facts", () => {
       filledFromScribe: true,
     });
   });
+
+  it("does not turn whitespace-only extracted fields into a clinical fact or fill", () => {
+    expect(
+      scribeWorkingFactsFromDraft({
+        ...draft,
+        fields: draft.fields.map((field) => ({ ...field, text: " \n " })),
+      }),
+    ).toEqual({});
+    expect(
+      mergeScribeFactsIntoNote(
+        { subjective: "", objective: "" },
+        { subjective: "  ", objective: "\n" },
+      ),
+    ).toMatchObject({ changed: false, filledFromScribe: false });
+  });
 });

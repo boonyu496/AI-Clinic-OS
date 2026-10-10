@@ -1,0 +1,11 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--filter",
+    "@ai-clinic/doctor-web",
+    "build"
+  ],
+  "exit_code": 0,
+  "log": "C:\\Users\\\u9648\u96e8\\.codex\\worktrees\\aci0323-w11-verification\\Clinic Management System\\.agents\\work-items\\evidence\\ACI-0356-tests\\web-build-accepted-code.txt"
+}

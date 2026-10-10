@@ -1,0 +1,196 @@
+$ vitest run "src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx" "src/RemoteClinicalScribeCard.test.tsx" "src/clinical-scribe/working-note-facts.test.ts"
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0323-w11-verification/Clinic Management System/apps/doctor-web
+
+ ❯ src/RemoteClinicalScribeCard.test.tsx (7 tests | 1 failed) 305ms
+     × omits unavailable provenance, retains uncertainty and waits for editor acknowledgement 21ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > omits unavailable provenance, retains uncertainty and waits for editor acknowledgement
+TestingLibraryElementError: Unable to find an element with the text: 请等待编辑器恢复。. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"v4-companion-card v4-companion-card--purple"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v4-companion-card-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-companion-header-left"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"v4-header-dot v4-header-dot--purple"[39m
+          [36m/>[39m
+          [36m<h3[39m
+            [33maria-label[39m=[32m"AI 辅助病历"[39m
+          [36m>[39m
+            [0mAI 问诊录音[0m
+          [36m</h3>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-live[39m=[32m"polite"[39m
+          [33mclass[39m=[32m"v4-recording-indicator"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"v4-status-dot--green"[39m
+          [36m/>[39m
+          [36m<span>[39m
+            [0m提炼草稿就绪[0m
+          [36m</span>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v4-companion-card-body"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"remote-scribe-consent"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"v4-consent-material-text"[39m
+          [36m>[39m
+            [0m已告知录音用途、暂停停止方式和拒绝不影响就诊。[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-consent-checks"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"v4-consent-checkbox-label"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mtype[39m=[32m"checkbox"[39m
+              [36m/>[39m
+              [36m<span>[39m
+                [0m已核对当前患者（[0m
+                [0m合成患者[0m
+                [0m）[0m
+              [36m</span>[39m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"v4-consent-checkbox-label"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mtype[39m=[32m"checkbox"[39m
+              [36m/>[39m
+              [36m<span>[39m
+                [0m已完成告知并取得本次明确同意[0m
+              [36m</span>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"remote-scribe-consent__choices"[39m
+          [36m>[39m
+            [36m<label>[39m
+              [0m同意人[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"PATIENT"[39m
+                [36m>[39m
+                  [0m患者本人[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"LEGAL_REPRESENTATIVE"[39m
+                [36m>[39m
+                  [0m法定代理人[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+            [36m<label>[39m
+              [0m方式[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"VERBAL"[39m
+                [36m>[39m
+                  [0m口头[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"WRITTEN"[39m
+                [36m>[39m
+                  [0m书面[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-action-cluster"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"v4-scribe-btn v4-scribe-btn--primary"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m开始问诊录音[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-scribe-preview-box"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-preview-title"[39m
+          [36m>[39m
+            [0m【AI 结构化提炼提要】[0m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-preview-content"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"remote-scribe-field"[39m
+            [36m>[39m
+              [36m<p>[39m
+                [0m· [0m
+                [0m主诉[0m
+                [0m：[0m
+                [0m合成提炼[0m
+              [36m</p>[39m
+              [36m<small>[39m
+                [0m已保留不确定性[0m
+              [36m</small>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"v4-btn-adopt-purple"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m✓ 采纳至病历草稿[0m
+        [36m</button>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"form-error"[39m
+          [33mrole[39m=[32m"alert"[39m
+        [36m>[39m
+          [0m请等待编辑器恢复。[0m
+          [0m 手工病历仍可使用。[0m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/RemoteClinicalScribeCard.test.tsx:209:19
+    207|     expect(screen.queryByText(/来源片段|未提供|基于整段录音/u)).not.toBeInTheDocume…
+    208|     fireEvent.click(screen.getByRole("button", { name: "✓ 采纳至病历草稿" }));
+    209|     expect(screen.getByText("请等待编辑器恢复。")).toBeInTheDocument();
+       |                   ^
+    210|     expect(screen.queryByRole("button", { name: "✓ 已采纳至未确认病历草稿" })).no…
+    211|     fireEvent.click(screen.getByRole("button", { name: "✓ 采纳至病历草稿" }));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 16 passed (17)
+   Start at  15:00:46
+   Duration  4.76s (transform 326ms, setup 1.10s, import 493ms, tests 1.39s, environment 4.81s)
+
+C:\Users\陈雨\.codex\worktrees\aci0323-w11-verification\Clinic Management System\apps\doctor-web:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @ai-clinic/doctor-web@0.2.0 test: `vitest run "src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx" "src/RemoteClinicalScribeCard.test.tsx" "src/clinical-scribe/working-note-facts.test.ts"`
+Exit status 1

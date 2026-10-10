@@ -1,0 +1,10 @@
+$ vitest run "src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx"
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0323-w11-verification/Clinic Management System/apps/doctor-web
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  14:55:27
+   Duration  2.93s (transform 269ms, setup 350ms, import 340ms, tests 551ms, environment 1.49s)
+
