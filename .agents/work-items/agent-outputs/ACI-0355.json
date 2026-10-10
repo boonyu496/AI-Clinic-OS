@@ -1,0 +1,136 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0355",
+  "correlation_id": "0355a001-2026-4316-a316-000000000002",
+  "causation_id": "0355a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0355-owner-execution-request.md",
+        "integrity_sha256": "72980d87ec53d27621d4634f8d08f51a4199fd3cb56459e500357fbf0970449c",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Direct owner authorizes strict V1 continuation; unknown successors remain unaccepted."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-17T16:00:00Z",
+      "scope_hash": "ca699d042aedb37de050fefbcdcbe55cb71a7b494ba05a2ae1286c6d8ba78f81"
+    }
+  },
+  "message_id": "0355a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0355-implementation-tests.json",
+      "integrity_sha256": "cb0ab8b13262d0730378a9ec78d9a78e9786e4336f55f89dc7749564ebb77ebb",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Source acquisition/audit and local source-only checks; no clinical/runtime final acceptance."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0355-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0355-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "AP035401已记录；公开目录取得未获得现行全量，原药品上游真实许可/身份冲突已核，NMPA附件状态以原件记录为准。实体PC手机/ASR独立方案已准备，资料/医师/运行前置未齐，整体V1未完成。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0355-implementation-tests.json",
+      "integrity_sha256": "cb0ab8b13262d0730378a9ec78d9a78e9786e4336f55f89dc7749564ebb77ebb",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Source acquisition/audit and local source-only checks; no clinical/runtime final acceptance."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0355-V1-CONTINUATION.md",
+      "integrity_sha256": "0dfc5440a4c48353734f24c9ada3dd7fbbb2ec74f30adf38a63099972775a478",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Whole-plan dependencies retained; no independent validation receipt."
+    }
+  ],
+  "contracts_produced": [
+    "V1SourceAndDevicePreparation@ACI-0355"
+  ],
+  "risk_and_fallback": "来源缺失/冲突/许可/医师纳入未齐保持DRAFT；实体ASR/最终整体复核未执行，不越依赖、不代签、不上线。",
+  "handoff": {
+    "next_agents": [
+      "clinical-domain-data",
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "真实公开来源取得结果/文件hash/版本与使用依据可回查；未获得必须明确BLOCKED",
+      "V1全部30卡/8批次与原依赖保留，W04/W11/W12具体缺口及可执行续作动作列清",
+      "AP035401绑定exact54/Parent/tree/独立VR，旧接受原件/标签与共享源/index保全",
+      "相称schema/治理/格式/覆盖/真实source gate检查；最终整体独立复核和后继签收尚未执行"
+    ],
+    "blocked_by": [
+      "Current full official catalog and use/clinical adoption",
+      "Product-specific instruction originals, use rights and clinician approval",
+      "Independent actual device/ASR/runtime verification; whole-plan completion first"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0355-implementation-tests.json",
+      "integrity_sha256": "cb0ab8b13262d0730378a9ec78d9a78e9786e4336f55f89dc7749564ebb77ebb",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Source acquisition/audit and local source-only checks; no clinical/runtime final acceptance."
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0355-V1-CONTINUATION.md",
+      "integrity_sha256": "0dfc5440a4c48353734f24c9ada3dd7fbbb2ec74f30adf38a63099972775a478",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Whole-plan dependencies retained; no independent validation receipt."
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0355-owner-execution-request.md",
+      "integrity_sha256": "72980d87ec53d27621d4634f8d08f51a4199fd3cb56459e500357fbf0970449c",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner authorizes V1 strict continuation, not whole-plan acceptance or deployment."
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "22dbd18ad73db5e91809ee2f789df9d44afa3549d4d2b951f94ececf7d76ad01"
+}

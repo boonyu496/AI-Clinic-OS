@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0354",
   "title": "W02/W24 受控激活与完整本地构建工件验证",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -41,7 +41,8 @@
     "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
     ".gitattributes",
     "AI-HANDOFF.md",
-    "AI-ONDUTY.md"
+    "AI-ONDUTY.md",
+    ".agents/work-items/approvals/ACI-0354-owner-final-acceptance.json"
   ],
   "forbidden_actions": [
     "不改业务/控制/schema/API/migration/依赖、旧registry/custody/AP-VR/tag或共享selector，不抬级W11/W04/W12和生产",
@@ -56,19 +57,23 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "codex@host",
-  "validation_principal": "verification-release@independent",
+  "validation_principal": "antigravity@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0354.json",
     "integrity_sha256": "aab8fdb8423d31c0f96706e4ac2b5016e343d6861a6283bfc39c15ca222cf571"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0354-owner-execution-request.md",
-    "integrity_sha256": "2bcf23390812d328b8fc445d86b665070a05653b007e0d48ca116d38547cda0e"
+    "uri": "repo://.agents/work-items/approvals/ACI-0354-owner-final-acceptance.json",
+    "integrity_sha256": "971995e2ee240d5dfe21c7a2f45abdd43dbbd00171bb99ef097629b7ee5688e0"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0354.json",
     "integrity_sha256": "2465e2b937990de79b5d920b64f3d33aef863dd19e41007a63752892174b3d24"
   },
-  "integrity_sha256": "b60f3185059c3135e4427b9d8ce64b85c641753175e06c0e316b5543832841ab"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0354-VR-035401.json",
+    "integrity_sha256": "766a18affd8d847387d2ca4822cc54e113e56f05ee75821b36545ecc392b894f"
+  },
+  "integrity_sha256": "36b33e4bcc607184977af54b435d42581373b829e13900d98440fa8ec38542c7"
 }

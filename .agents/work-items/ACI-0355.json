@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0355",
+  "title": "V1诊断原件取得、药品既有采集核查与实体ASR验证准备",
+  "construction_phase": "GOVERNANCE",
+  "status": "BLOCKED",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "严格V1续作：W04官方全量诊断目录取得；用户补充授权W12既有药品采集核查/公开说明书原件取得及W11实体PC手机/独立ASR验证准备。缺真实前置保持阻断，30卡8批次不漏不越依赖。",
+  "non_goals": [
+    "不改冻结来源pin/业务/控制/迁移/依赖，不将2021原件重标2022或按差异数量手补",
+    "不造许可/临床签字，不越W06/W13/W16；不做真实患者/FHIR/ERP/Provider/生产DB/SSH/部署动作",
+    "不自验最终候选；方案未完成不签未知后继，不新建重复registry循环"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0354.json",
+    ".agents/work-items/handoffs/ACI-0354.md",
+    ".agents/work-items/approvals/ACI-0354-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0354-owner-acceptance-and-next-request.md",
+    ".agents/work-items/evidence/ACI-0354-accepted-freeze.json",
+    ".agents/work-items/evidence/ACI-0354-owner-acceptance-check.json",
+    ".agents/work-items/evidence/ACI-0354-pre-acceptance-work-item.json",
+    ".agents/work-items/evidence/ACI-0354-candidate.json",
+    ".agents/work-items/evidence/ACI-0354-final-check.json",
+    ".agents/work-items/validation-reports/ACI-0354-VR-035401.*",
+    ".agents/work-items/ACI-0355.json",
+    ".agents/work-items/task-requests/ACI-0355.json",
+    ".agents/work-items/agent-outputs/ACI-0355.json",
+    ".agents/work-items/evidence/ACI-0355-*",
+    ".agents/work-items/handoffs/ACI-0355.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "docs/governance/ACI-0355-V1-CONTINUATION.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".gitattributes",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md"
+  ],
+  "forbidden_actions": [
+    "不改冻结来源pin/业务/控制/迁移/依赖，不将2021原件重标2022或按差异数量手补",
+    "不造许可/临床签字，不越W06/W13/W16；不做真实患者/FHIR/ERP/Provider/生产DB/SSH/部署动作",
+    "不自验最终候选；方案未完成不签未知后继，不新建重复registry循环"
+  ],
+  "acceptance_criteria": [
+    "真实公开来源取得结果/文件hash/版本与使用依据可回查；未获得必须明确BLOCKED",
+    "V1全部30卡/8批次与原依赖保留，W04/W11/W12具体缺口及可执行续作动作列清",
+    "AP035401绑定exact54/Parent/tree/独立VR，旧接受原件/标签与共享源/index保全",
+    "相称schema/治理/格式/覆盖/真实source gate检查；最终整体独立复核和后继签收尚未执行"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0355.json",
+    "integrity_sha256": "d8b8029baf5ecdb883754f731087cf7938ca2fe7a50491a1fbeda073fe0fae84"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0355-owner-execution-request.md",
+    "integrity_sha256": "72980d87ec53d27621d4634f8d08f51a4199fd3cb56459e500357fbf0970449c"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0355.json",
+    "integrity_sha256": "1e0c8e92fdd62b4d751e0b5f47b89cce54bd9885632e88808ae89f8fe0a5faf8"
+  },
+  "integrity_sha256": "7a3ff3dee01b221e03cc7bf4b2176f8b7669ce35ce694d2cd50e4ab8eca7a24f"
+}

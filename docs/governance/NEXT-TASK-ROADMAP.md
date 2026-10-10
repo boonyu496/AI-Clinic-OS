@@ -1,5 +1,9 @@
 # AI Clinic OS Next Task Roadmap
 
+## 当前下一项（ACI-0355，2026-10-10）
+
+AP035401签收exact5ae/VR035401本地工件范围；[V1严格续作](ACI-0355-V1-CONTINUATION.md)实际取得官方来源页面/药品上游并核完整附件，保留来源冲突与全30卡8批次。W04仍缺现行全量目录；W12许可/产品映射/医师纳入、W11真实运行/PC手机ASR待，按用户补充由AI取得资料、推荐Antigravity独立技术验收及用户配合设备，不重复registry。W06/W13/W16不越依赖，方案完成后整体独立复核和签收，GO_LIVE_WITHHELD。
+
 ## 当前下一项（ACI-0354，2026-10-10）
 
 AP035301接受exact12b9；[集中激活与本地工件验证](ACI-0354-ACTIVATION-AND-LOCAL-ARTIFACT-VERIFICATION.md)凭registry自身AP在隔离树受控激活43必交876业务，集中fresh完整verify/build、实际编译产物/73迁移hash与离线恢复。原registry/源码/控制/接受原件不改，后继0354待自身独立接受；正式资料许可和设备ASR/runtime等前置保持，不重复旧inventory，Pro可选非门禁。

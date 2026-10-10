@@ -1,0 +1,98 @@
+{
+  "work_item_id": "ACI-0354",
+  "candidate": "5ae261d429391dd603a10faf1c7e49f29300b2f7",
+  "parent": "5c71110d8aaf75b65c674a327eedeb0b3930cf37",
+  "review_base": "12b9ba37b1b71f7b415f1672a2809f66ad9d0c48",
+  "tree": "f72c51e0b4b207d9f31573c938a91c1b1f11364b",
+  "changed_paths": 54,
+  "business_control_changes": 0,
+  "accepted_records": 35,
+  "required_items": 43,
+  "business_paths": 876,
+  "control_paths": 163,
+  "gate_custody_originals": 214,
+  "inventory_authority_edges": 234,
+  "reviewed_work_item_originals": 35,
+  "all_changed_git_blob_raw_bytes_equal": true,
+  "real_refusal_cases": 13,
+  "linux_root_contract_tests": 161,
+  "strict_schema_documents": 4,
+  "source_offline_restore_checkpoint": "5c71110d8aaf75b65c674a327eedeb0b3930cf37",
+  "full_verify_passed": 2328,
+  "full_verify_skipped": 94,
+  "initial_full_verify_failed_preserved": true,
+  "actual_compiled_artifact_files": 1137,
+  "actual_migrations_bound": 73,
+  "source_AP_not_reused_for_new_build": true,
+  "actual_corrupted_compiled_package_rejected": true,
+  "shared_checks": [
+    {
+      "command": "check-work-items",
+      "exit_code": 0,
+      "output": "CONSTRUCTION_WORK_ITEMS=PASS\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DISABLED"
+    },
+    {
+      "command": "check-handoffs",
+      "exit_code": 0,
+      "output": "HANDOFF_CONTINUITY=PASS\ntasks=227"
+    },
+    {
+      "command": "check-request-fulfillment",
+      "exit_code": 1,
+      "output": "REQUEST_FULFILLMENT=FAIL\nREQ-W02: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W03 implementation evidence: invalid evidence reference\nREQ-W03: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W03: dependency not OWNER_ACCEPTED REQ-W02\nREQ-W04: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W05 implementation evidence: invalid evidence reference\nREQ-W05: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W07 implementation evidence: invalid evidence reference\nREQ-W07: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W11: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W11: dependency not OWNER_ACCEPTED REQ-W02\nREQ-W12: dependency not OWNER_ACCEPTED REQ-W01\nREQ-W12: dependency not OWNER_ACCEPTED REQ-W03\nREQ-W24: dependency not OWNER_ACCEPTED REQ-W02"
+    }
+  ],
+  "shared_head_index_protected_preserved": 2017,
+  "old_tags_preserved": 42,
+  "unchanged_source_inputs": 1040,
+  "old_registry_preserved": true,
+  "prior_selector_snapshot_preserved": true,
+  "shared_selector_unchanged": true,
+  "owner_acceptance": "AP-035301 exact12b9",
+  "new_successor_self_accepted": false,
+  "github_pro": "OPTIONAL_NOT_A_GATE",
+  "scope_activated": true,
+  "build": true,
+  "remote_mutated": false,
+  "merge": false,
+  "deploy": false,
+  "production": "GO_LIVE_WITHHELD",
+  "actual_final_exact_source_checks": [
+    {
+      "command": "accepted-scope-successor-check",
+      "exit_code": 0,
+      "output": "ACCEPTED_SCOPE_PREFLIGHT=PASS source_paths=876 required_items=43 activation=SEPARATE_GATE no_build=true no_deploy=true"
+    },
+    {
+      "command": "check-release-gate",
+      "exit_code": 0,
+      "output": "RELEASE_GATE=PASS accepted_items=43 evidence=LOCAL_SOURCE_ONLY no_deploy=true"
+    },
+    {
+      "command": "check-request-fulfillment --base 12b9ba37b1b71f7b415f1672a2809f66ad9d0c48",
+      "exit_code": 0,
+      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=54"
+    },
+    {
+      "command": "check-request-fulfillment --base 1c9522e60d0894de447ddf71324cc75f0e9a301c",
+      "exit_code": 0,
+      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=2614"
+    }
+  ],
+  "final_exact_source_offline_materials": {
+    "uri": "local://C:/Temp/aci0354-final-offline-materials.json",
+    "integrity_sha256": "9b4834ac7e211d20077f27095ff4b76eeb370ef0f45461cb423d6b5e69e5528f"
+  },
+  "final_bundle_sha256": "1f1b69841edc7b5c0c1e850699c5a22a3c0baeb13bc29dc32af26151bf0e5bb5",
+  "final_clean_source_restored": "5ae261d429391dd603a10faf1c7e49f29300b2f7",
+  "actual_final_artifact_verification": {
+    "result": "PASS",
+    "restored": false,
+    "files": 1137,
+    "archive_sha256": "2acdf96465cc6ebc4bea5ec799fc22323a4bb16c19b3f61a24707935dd086676",
+    "runtime_started": false,
+    "production_database_restored": false,
+    "deployment_authorized": false
+  },
+  "integrity_sha256": "78213a54411c9149453dc415d7e8320a1380b3c24984ae68943ff48f1a34b424"
+}

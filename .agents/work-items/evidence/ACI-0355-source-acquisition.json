@@ -1,0 +1,73 @@
+{
+  "work_item_id": "ACI-0355",
+  "checked_at": "2026-10-10T07:54:17.820679+08:00",
+  "evidence_grade": "LIVE_PUBLIC_HTTP_AND_SEARCH_DISCOVERY_NO_FORMAL_CATALOG",
+  "sources": [
+    {
+      "name": "nhc-2025",
+      "url": "https://www.nhc.gov.cn/yzygj/c100068/202501/3043d2d485c44eeab29ff121c143ebc9.shtml",
+      "retrieved_at": "2026-10-10T07:54:17.820679+08:00",
+      "official_full_catalog_acquired": false,
+      "http_status": 412,
+      "error": "HTTP_ACCESS_REJECTED"
+    },
+    {
+      "name": "nx-2022",
+      "url": "https://wsjkw.nx.gov.cn/sy_279/jknx/zcwj/202211/t20221117_3846049.html",
+      "retrieved_at": "2026-10-10T07:54:17.820679+08:00",
+      "official_full_catalog_acquired": false,
+      "http_status": 200,
+      "bytes": 36744,
+      "raw_sha256": "f391a3732f5dfcd3131379d5f982e56a5ae50274e9acd85b692a097e3fdcc7ee",
+      "redirect_url": "https://wsjkw.nx.gov.cn/sy_279/jknx/zcwj/202211/t20221117_3846049.html",
+      "content_type": "text/html; charset=utf-8",
+      "xlsx_links": [],
+      "has_login_controls": false,
+      "mentions_performance_platform_download": true
+    },
+    {
+      "name": "hqms-entry",
+      "url": "https://www.hqms.org.cn/",
+      "retrieved_at": "2026-10-10T07:54:17.820679+08:00",
+      "official_full_catalog_acquired": false,
+      "http_status": 200,
+      "bytes": 31588,
+      "raw_sha256": "2a425549d1307f1471343fecdff5ad12086cb65bb6c3cfcb12e39d78cd848026",
+      "redirect_url": "https://www.hqms.org.cn/",
+      "content_type": "text/html;charset=utf-8",
+      "xlsx_links": [],
+      "has_login_controls": true,
+      "mentions_performance_platform_download": false
+    },
+    {
+      "name": "fcgs-2023",
+      "url": "https://www.fcgs.gov.cn/wjw/tzgg/t17373997.shtml",
+      "retrieved_at": "2026-10-10T07:54:17.820679+08:00",
+      "official_full_catalog_acquired": false,
+      "http_status": 200,
+      "bytes": 71043,
+      "raw_sha256": "f1ad6b8e4b6b3032ddfe16addbb01ac38d7e42eb2a20c99eed842f11da746745",
+      "redirect_url": "https://www.fcgs.gov.cn/wjw/tzgg/t17373997.shtml",
+      "content_type": "text/html",
+      "xlsx_links": [],
+      "has_login_controls": false,
+      "mentions_performance_platform_download": true
+    }
+  ],
+  "search_queries": [
+    "疾病分类与代码 国家临床版 2.0 2022 汇总版 xlsx site:gov.cn",
+    "疾病分类与代码 2022汇总版 xlsx",
+    "疾病分类代码 2022汇总版 下载"
+  ],
+  "search_discovery": "Official notices/manual describe platform download and version; no verifiable full 2022 file acquired in this bounded search. Paid third-party previews are not source authority.",
+  "not_accessed": [
+    "No account login or captcha bypass",
+    "No purchase or paid download",
+    "No source pin change, formal import, clinical adoption or publication"
+  ],
+  "official_original_acquired": false,
+  "use_rights_verified": false,
+  "clinical_adoption_record_acquired": false,
+  "next_action": "Authorized source provider obtains complete official original and channel/version/use basis; qualified clinic clinician records adoption before W04 runtime successor.",
+  "integrity_sha256": "aa6736640cb62b0d89a7e5b56bd010f44fd1cd4e8c0efe024b3e20706a2c37d3"
+}

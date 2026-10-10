@@ -1,0 +1,18 @@
+{
+  "url": "https://www.nmpa.gov.cn/directory/web/nmpa/images/1672728602691034318.pdf",
+  "retrieved_at": "2026-10-10T07:57:19.619425+08:00",
+  "status": "RAW_BYTES_ACQUIRED_DRAFT_ONLY",
+  "source_role": "OFFICIAL_OTC_TEMPLATE_NOT_MANUFACTURER_SPECIFIC_APPROVED_PRODUCT_LABEL",
+  "use_rights": "PENDING_DOCUMENT_SPECIFIC_REVIEW",
+  "clinical_adoption": "PENDING",
+  "scope": "DRAFT_SOURCE_ACQUISITION_ONLY",
+  "clinical_usable": false,
+  "product_mapping_created": false,
+  "license_pack_created": false,
+  "http_status": 200,
+  "bytes": 10000000,
+  "raw_sha256": "7909e0ede04f5c5b06d02f4bd33808d02261324ea9dfb641eb83968ab10c721e",
+  "pdf_header": true,
+  "local_path": "C:\\Temp\\aci0355-sources\\nmpa-ibuprofen-arginine-template.pdf",
+  "integrity_sha256": "b33a804cfd716faac86a263e61f947c1c80524e95e39cffac120b39fb267cb28"
+}

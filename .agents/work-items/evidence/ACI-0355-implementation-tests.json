@@ -1,0 +1,27 @@
+{
+  "work_item_id": "ACI-0355",
+  "source_original_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0355-source-acquisition.json",
+    "integrity_sha256": "f906faeba7abf80dfdd326da2df6a0377ee41f7faa6253701649c4d32d1c54e6"
+  },
+  "drug_audit_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0355-prior-drug-collection-audit.json",
+    "integrity_sha256": "4e0d7e4584a3a81b11126428eea86487ed9627426031405be955dc5426c32b17"
+  },
+  "nmpa_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0355-nmpa-template-acquisition.json",
+    "integrity_sha256": "2eac8ff331e67efb3d8d1d51e2b157d14c4174943db046babced5306fbfa13a8"
+  },
+  "status": "SOURCE_ACQUISITION_PROGRESS_ONLY",
+  "source_gate_commands": {
+    "accepted-scope-successor-check.mjs": "PASS 43 obligations / 876 business",
+    "check-release-gate.mjs": "PASS LOCAL_SOURCE_ONLY no_deploy=true"
+  },
+  "source_gate_execution_note": "Executed this turn before doc-only updates. Source/control/selector inputs unchanged; no full test replay claimed.",
+  "code_api_migrations_dependencies_changed": false,
+  "whole_plan_complete": false,
+  "real_asr_or_device_tested": false,
+  "runtime_db_or_import_publish_accessed": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "931c95011e46b2ff8aef9962d83e0fd747184aa86a918454973b3b3fdc099997"
+}

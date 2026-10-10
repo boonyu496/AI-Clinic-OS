@@ -1,0 +1,33 @@
+{
+  "url": "https://www.nmpa.gov.cn/directory/web/nmpa/images/1672728602691034318.pdf",
+  "retrieved_at": "2026-10-10T07:57:19.619425+08:00",
+  "status": "COMPLETE_OFFICIAL_RAW_DRAFT_ONLY",
+  "source_role": "OFFICIAL_OTC_TEMPLATE_NOT_MANUFACTURER_SPECIFIC_APPROVED_PRODUCT_LABEL",
+  "use_rights": "PENDING_DOCUMENT_SPECIFIC_REVIEW",
+  "clinical_adoption": "PENDING",
+  "scope": "DRAFT_SOURCE_ACQUISITION_ONLY",
+  "clinical_usable": false,
+  "product_mapping_created": false,
+  "license_pack_created": false,
+  "http_status": 200,
+  "pdf_header": true,
+  "initial_download_bytes": 10000000,
+  "initial_download_result": "EOF_MISSING_READ_CAP_REACHED",
+  "raw_original_verified": true,
+  "content_length": "15641777",
+  "bytes": 15641777,
+  "raw_sha256": "c4f5ced5e886b4cff0d1b5915bb418314ac279986da948c167be607d8710c9e4",
+  "local_path": "C:\\Temp\\aci0355-sources\\nmpa-otc-template-complete.pdf",
+  "pages": 45,
+  "scan_only": true,
+  "text_extraction_result": "0 text chars on first page; empty text search is not drug absence proof",
+  "first_page_visual_document_title": "安尔眠胶囊等36种非处方药说明书范本",
+  "visual_pages_inspected": [
+    1,
+    45
+  ],
+  "full_product_content_review_completed": false,
+  "completeness_verified_at": "2026-10-10T08:06:23.880918+08:00",
+  "second_http_fetch_same_bytes": true,
+  "integrity_sha256": "75d8461f850b121931c3c671cd304c7b9d25ee4910f71107447973c53020162a"
+}

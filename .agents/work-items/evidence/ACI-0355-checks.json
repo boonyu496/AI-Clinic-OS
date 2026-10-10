@@ -1,0 +1,98 @@
+{
+  "work_item_id": "ACI-0355",
+  "initial_checks": [
+    {
+      "name": "validate:agent-governance",
+      "chunk_id": "51226c",
+      "wall_time_seconds": 1.33e-05,
+      "exit_code": 0,
+      "original_token_count": 40,
+      "output": "$ node .agents/scripts/check-governance.mjs\nAGENT_GOVERNANCE_CONSTRUCTION=PASS\nagents=13\nschemas=5\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DEFERRED\n"
+    },
+    {
+      "name": "validate:work-items",
+      "chunk_id": "9ef18e",
+      "wall_time_seconds": 1.03e-05,
+      "exit_code": 0,
+      "original_token_count": 34,
+      "output": "$ node .agents/scripts/check-work-items.mjs\nCONSTRUCTION_WORK_ITEMS=PASS\nmode=CONTROLLED_WORK_ITEMS_AND_CI\nautomatic_runtime=DISABLED\n"
+    },
+    {
+      "name": "validate:handoffs",
+      "chunk_id": "0e3078",
+      "wall_time_seconds": 1.34e-05,
+      "exit_code": 0,
+      "original_token_count": 19,
+      "output": "$ node .agents/scripts/check-handoffs.mjs\nHANDOFF_CONTINUITY=PASS\ntasks=224\n"
+    },
+    {
+      "name": "validate:request-fulfillment",
+      "chunk_id": "5b0f09",
+      "wall_time_seconds": 1.44e-05,
+      "exit_code": 1,
+      "original_token_count": 117,
+      "output": "$ node .agents/scripts/check-request-fulfillment.mjs\nREQUEST_FULFILLMENT=FAIL\nledger.requirements[2].allowed_change_paths[1959]: pattern mismatch\nledger.requirements[4].allowed_change_paths[134]: pattern mismatch\nledger.requirements[11].allowed_change_paths[1100]: pattern mismatch\nledger.requirements[12].allowed_change_paths[134]: pattern mismatch\nledger.requirements[29].allowed_change_paths[2037]: pattern mismatch\n[ELIFECYCLE] Command failed with exit code 1.\n"
+    },
+    {
+      "name": "scan:sensitive-logs",
+      "chunk_id": "197acb",
+      "wall_time_seconds": 0.6481512,
+      "exit_code": 0,
+      "original_token_count": 42,
+      "output": "$ node .agents/scripts/check-sensitive-logs.mjs --self-test && node .agents/scripts/check-sensitive-logs.mjs\nSENSITIVE_LOG_SCAN_SELFTEST=PASS\nSENSITIVE_LOG_SCAN=PASS\n"
+    },
+    {
+      "name": "format:check",
+      "chunk_id": "54072b",
+      "wall_time_seconds": 10.0006149,
+      "session_id": 54461,
+      "original_token_count": 11,
+      "output": "$ prettier --check .\nChecking formatting...\n"
+    },
+    {
+      "name": "lint",
+      "chunk_id": "382140",
+      "wall_time_seconds": 10.0071489,
+      "session_id": 43845,
+      "original_token_count": 12,
+      "output": "$ node .agents/scripts/check-source-lint.mjs\n"
+    }
+  ],
+  "follow_up": [
+    {
+      "command": "corepack pnpm validate:request-fulfillment",
+      "exit_code": 0,
+      "output": "REQUEST_FULFILLMENT=PASS requirements=30 changed_paths=NOT_CHECKED_LOCAL_ONLY",
+      "repair": "Removed task-local wildcard in ledger allowed_change_paths; concrete exact files used. No validator/schema changed."
+    },
+    {
+      "command": "corepack pnpm format:check",
+      "exit_code": 0,
+      "output": "All matched files use Prettier code style!"
+    },
+    {
+      "command": "corepack pnpm lint",
+      "exit_code": 0,
+      "output": "SOURCE_LINT=PASS active_files=1448 frozen_files=38 historical_diagnostics=129 original_eslint_exit=1 evidence=FROZEN_BYTES_AND_DIAGNOSTICS no_ignore_or_rule_changes=true"
+    }
+  ],
+  "schema_and_preservation": "ACI-0355-source-preservation.json",
+  "not_run": [
+    "No business/API/migration/dependency change: full verify/typecheck/build and fixed clinical suite not rerun.",
+    "Actual FHIR/ERP/runtime/device/ASR E2E not run; authorization and aligned runtime prerequisites pending."
+  ],
+  "whole_plan_completed": false,
+  "independent_final_review": false,
+  "owner_final_plan_acceptance": false,
+  "exact_changed_path_coverage": {
+    "command": "node C:/Temp/aci0355-cover.mjs",
+    "changed_paths": 34,
+    "errors": [],
+    "result": "PASS"
+  },
+  "git_diff_check": {
+    "command": "git diff --check",
+    "exit_code": 0
+  },
+  "integrity_sha256": "b9766811e5697b0beb04ae45c373d421aa9b0a1b2b47d8d054831e63fb059095"
+}

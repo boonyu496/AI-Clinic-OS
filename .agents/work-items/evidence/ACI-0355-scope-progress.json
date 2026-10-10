@@ -1,0 +1,549 @@
+{
+  "work_item_id": "ACI-0355",
+  "plan_ref": {
+    "uri": "repo://docs/governance/ACI-0313-EXECUTION-QUEUE.json",
+    "integrity_sha256": "9c8244bbe54165bebdd36931cdbabf61090c620cff7ff01d036725d7038c564f"
+  },
+  "tasks": [
+    {
+      "id": "W00",
+      "title": "需求落实总账与状态门禁",
+      "depends_on": [],
+      "implementation_status": "OWNER_ACCEPTED",
+      "production_status": "RELEASE_PENDING",
+      "release_batch_id": "B0",
+      "owner": "verification-release",
+      "blocked_reason": "Owner accepted exact W00 slice; remote CI/branch protection and W02 rollout enforcement still pending in B0. Not a production verification.",
+      "next_action": "Execute W01 local isolated integration; preserve accepted W00; then W02 actual release gate and remote CI evidence. Keep OPEN until applicable gate activation."
+    },
+    {
+      "id": "W01",
+      "title": "已签收切片汇聚为干净集成候选",
+      "depends_on": [
+        "W00"
+      ],
+      "implementation_status": "OWNER_ACCEPTED",
+      "production_status": "RELEASE_PENDING",
+      "release_batch_id": "B0",
+      "owner": "integration",
+      "blocked_reason": "Accepted exact W01; no merge/push/deploy. W02 and actual release obligations remain OPEN.",
+      "next_action": "W02 B0 controlled release gate implementation and independent review."
+    },
+    {
+      "id": "W02",
+      "title": "不可变发布与正式站回执门禁",
+      "depends_on": [
+        "W00",
+        "W01"
+      ],
+      "implementation_status": "OWNER_ACCEPTED",
+      "production_status": "RELEASE_PENDING",
+      "release_batch_id": "B0",
+      "owner": "verification-release",
+      "blocked_reason": "AP035401 accepts exact5ae/VR035401 local activation43/876, complete local build artifacts/offline recovery; first timeouts and94skip retained. Actual final release/approved configuration/knowledge/rules/DB recovery/runtime/clinical/onsite gates remain; Pro optional.",
+      "next_action": "按V1实际前置继续W04现行原件取得/W12说明书原件许可/W11实体ASR；不再重复registry链。最终发布另需干净exact最终源码构建、获批manifest、运行回读与整体独立复核/owner签收。"
+    },
+    {
+      "id": "W03",
+      "title": "平台管理员身份装配闭环",
+      "depends_on": [
+        "W01",
+        "W02"
+      ],
+      "implementation_status": "OWNER_ACCEPTED",
+      "production_status": "RELEASE_PENDING",
+      "release_batch_id": "B1",
+      "owner": "iam-audit",
+      "blocked_reason": "软件已接受；实际环境/不可变集成发布后继仍待独立验证及发布授权。",
+      "next_action": "保留精确已接受组件；整体后继候选独立复核。"
+    },
+    {
+      "id": "W04",
+      "title": "诊断目录与确认回读",
+      "depends_on": [
+        "W01"
+      ],
+      "implementation_status": "TESTED",
+      "production_status": "RELEASE_PENDING",
+      "release_batch_id": "B1",
+      "owner": "clinical-domain-data",
+      "blocked_reason": "AP032601仅签收来源核查。ACI0355实际官方页面/平台取得记录仍无现行全量目录；旧2022医院下载与2021全量相同。正式目录版本、使用依据、医师纳入和FHIR回读未完成。",
+      "next_action": "实施AI按官方公开渠道继续取得全量原件和版本/使用依据；当前官方公告指向机构平台下载，没有授权账户不能代登录。原件核验、医师纳入后登记current目录接线后继；不越W06。"
+    },
+    {
+      "id": "W05",
+      "title": "否认过敏误判与事实一致性",
+      "depends_on": [
+        "W01"
+      ],
+      "implementation_status": "OWNER_ACCEPTED",
+      "production_status": "RELEASE_PENDING",
+      "release_batch_id": "B1",
+      "owner": "clinical-safety",
+      "blocked_reason": "软件已接受；实际环境/不可变集成发布后继仍待独立验证及发布授权。",
+      "next_action": "保留精确已接受组件；整体后继候选独立复核。"
+    },
+    {
+      "id": "W06",
+      "title": "处方保存与原操作结果恢复",
+      "depends_on": [
+        "W04",
+        "W05"
+      ],
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B1",
+      "owner": "api-workflow",
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "id": "W07",
+      "title": "医师身份显示与今日板姓名降级",
+      "depends_on": [
+        "W01"
+      ],
+      "implementation_status": "OWNER_ACCEPTED",
+      "production_status": "RELEASE_PENDING",
+      "release_batch_id": "B1",
+      "owner": "doctor-workspace",
+      "blocked_reason": "Implementer local controlled and real PG adapter checks only; independent review/new owner acceptance and real Dex/FHIR field evidence pending.",
+      "next_action": "原W07软件接受；实际Dex/FHIR与正式发布未验证。"
+    },
+    {
+      "id": "W08",
+      "title": "接诊点击、药品选择与确认语义",
+      "depends_on": [
+        "W04",
+        "W06",
+        "W07"
+      ],
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B1",
+      "owner": "doctor-workspace",
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "id": "W09",
+      "title": "收费患者绑定与金额显示",
+      "depends_on": [
+        "W06",
+        "W07"
+      ],
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B1",
+      "owner": "dispense-financial-reconciliation",
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "id": "W10",
+      "title": "已签处方发药闭环与回读",
+      "depends_on": [
+        "W06",
+        "W09"
+      ],
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B1",
+      "owner": "dispense-financial-reconciliation",
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "id": "W11",
+      "title": "PC与手机采音签收版本对齐",
+      "depends_on": [
+        "W01",
+        "W02"
+      ],
+      "implementation_status": "TESTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B1",
+      "owner": "ai-copilot",
+      "blocked_reason": "AP035401仅接受本地源/工件。实体PC与手机、真实ASR/运行版本回读仍未执行；用户明确本机PC和可配合手机。已准备独立验证矩阵，未宣称实跑。",
+      "next_action": "非实施者Antigravity领取独立验证工单，核对获准合成站点/运行字节/ASR测试配置后按ACI0355-device-asr-verification-plan执行；所有者操作设备，医师另审临床内容。"
+    },
+    {
+      "id": "W12",
+      "title": "可信来源、说明书与知识发布",
+      "depends_on": [
+        "W01",
+        "W03"
+      ],
+      "implementation_status": "PARTIAL",
+      "production_status": "RELEASE_PENDING",
+      "release_batch_id": "B3",
+      "owner": "clinical-domain-data",
+      "blocked_reason": "AP032701软件来源/产品门禁保持；本次真实上游克隆证实CC-BY-SA-4.0、身份schema与冲突，不是完整正式说明书。NMPA官方通用附件取得状态见0355记录，许可/产品特定绑定/医师纳入/知识发布仍未完成；不抹去VR032701真实PG已有证据。",
+      "next_action": "实施AI优先取得诊所实际品种的官方/厂家完整说明书与批准文号/厂家/剂型规格/版本对应，核使用依据与医师纳入；公开通用模板保留DRAFT，不凭药名或身份数据填适应证/剂量。不越W13/W16。"
+    },
+    {
+      "id": "W13",
+      "title": "真实西药提出器与本地药品映射",
+      "depends_on": [
+        "W04",
+        "W05",
+        "W06",
+        "W12"
+      ],
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B3",
+      "owner": "ai-copilot",
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "id": "W14",
+      "title": "中药方剂与中成药真实候选",
+      "depends_on": [
+        "W12",
+        "W13"
+      ],
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B4",
+      "owner": "clinical-safety",
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "id": "W15",
+      "title": "中西药合用成分检查与会签",
+      "depends_on": [
+        "W14"
+      ],
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B4",
+      "owner": "clinical-safety",
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "id": "W16",
+      "title": "完整Evidence Card与来源冲突",
+      "depends_on": [
+        "W12",
+        "W13"
+      ],
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B3",
+      "owner": "doctor-workspace",
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "id": "W17",
+      "title": "患者历史摘要与缺失信息助手",
+      "depends_on": [
+        "W07",
+        "W12"
+      ],
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B5",
+      "owner": "ai-copilot",
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "id": "W18",
+      "title": "有证据的诊断路径候选",
+      "depends_on": [
+        "W04",
+        "W05",
+        "W16",
+        "W17"
+      ],
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B5",
+      "owner": "clinical-safety",
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "id": "W19A",
+      "title": "穴位、经络与治疗知识浏览",
+      "depends_on": [
+        "W12",
+        "W16"
+      ],
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B6",
+      "owner": "clinical-domain-data",
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "id": "W19B",
+      "title": "针灸与艾灸医生确认治疗流程",
+      "depends_on": [
+        "W19A",
+        "W15"
+      ],
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B6",
+      "owner": "clinical-domain-data",
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "id": "W20",
+      "title": "倪海厦等流派参考",
+      "depends_on": [
+        "W12",
+        "W16"
+      ],
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B6",
+      "owner": "clinical-domain-data",
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "id": "W21A",
+      "title": "盘点与库存调整",
+      "depends_on": [
+        "W10"
+      ],
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B2",
+      "owner": "dispense-financial-reconciliation",
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "id": "W21B",
+      "title": "效期、隔离与召回全链",
+      "depends_on": [
+        "W10"
+      ],
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B2",
+      "owner": "dispense-financial-reconciliation",
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "id": "W22A",
+      "title": "付款、应收与期初AR",
+      "depends_on": [
+        "W09"
+      ],
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B2",
+      "owner": "dispense-financial-reconciliation",
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "id": "W22B",
+      "title": "退款与退药补偿",
+      "depends_on": [
+        "W10",
+        "W22A"
+      ],
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B2",
+      "owner": "dispense-financial-reconciliation",
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "id": "W22C",
+      "title": "日结、支出与今日待办",
+      "depends_on": [
+        "W22A",
+        "W22B",
+        "W07"
+      ],
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B2",
+      "owner": "dispense-financial-reconciliation",
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "id": "W23A",
+      "title": "四角色、范围与审计复验",
+      "depends_on": [
+        "W03",
+        "W10"
+      ],
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B1",
+      "owner": "verification-release",
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "id": "W23B",
+      "title": "打印、纸质连续性、备份与运维",
+      "depends_on": [
+        "W02",
+        "W22C"
+      ],
+      "implementation_status": "NOT_STARTED",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B2",
+      "owner": "verification-release",
+      "blocked_reason": "",
+      "next_action": "Claim a scoped WorkItem after dependencies; reconcile current evidence before state promotion."
+    },
+    {
+      "id": "W24",
+      "title": "分批正式发布与全需求签收回查",
+      "depends_on": [
+        "W02"
+      ],
+      "implementation_status": "PARTIAL",
+      "production_status": "NOT_RELEASED",
+      "release_batch_id": "B7",
+      "owner": "verification-release",
+      "blocked_reason": "AP035401 accepts exact5ae/VR035401 local activation43/876, complete local build artifacts/offline recovery; first timeouts and94skip retained. Actual final release/approved configuration/knowledge/rules/DB recovery/runtime/clinical/onsite gates remain; Pro optional.",
+      "next_action": "按V1实际前置继续W04现行原件取得/W12说明书原件许可/W11实体ASR；不再重复registry链。最终发布另需干净exact最终源码构建、获批manifest、运行回读与整体独立复核/owner签收。"
+    }
+  ],
+  "release_batches": [
+    {
+      "id": "B0",
+      "purpose": "需求/接受登记、候选/CI/发布门禁",
+      "requires": [
+        "W00",
+        "W01",
+        "W02"
+      ],
+      "production_business_deployment": false
+    },
+    {
+      "id": "B1",
+      "purpose": "管理员、手工临床阻断、姓名/点击/收费发药与手机回归",
+      "requires": [
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "W07",
+        "W08",
+        "W09",
+        "W10",
+        "W11",
+        "W23A"
+      ],
+      "production_business_deployment": "ONLY_AFTER_SCOPED_APPROVAL"
+    },
+    {
+      "id": "B2",
+      "purpose": "库存盘点/质量、付款应收/退款/日结和恢复",
+      "requires": [
+        "W21A",
+        "W21B",
+        "W22A",
+        "W22B",
+        "W22C",
+        "W23B"
+      ],
+      "production_business_deployment": "ONLY_AFTER_SCOPED_APPROVAL"
+    },
+    {
+      "id": "B3",
+      "purpose": "正式来源、西药提出器与完整证据",
+      "requires": [
+        "W12",
+        "W13",
+        "W16"
+      ],
+      "production_business_deployment": "ONLY_AFTER_SCOPED_APPROVAL"
+    },
+    {
+      "id": "B4",
+      "purpose": "中药/中成药与中西药联合检查",
+      "requires": [
+        "W14",
+        "W15"
+      ],
+      "production_business_deployment": "ONLY_AFTER_CLINICAL_COSIGN_AND_SCOPED_APPROVAL"
+    },
+    {
+      "id": "B5",
+      "purpose": "历史摘要/缺失信息与诊断路径候选",
+      "requires": [
+        "W17",
+        "W18"
+      ],
+      "production_business_deployment": "ONLY_AFTER_PRODUCT_SAFETY_CONTRACT_AND_APPROVAL"
+    },
+    {
+      "id": "B6",
+      "purpose": "穴位经络、针灸艾灸与流派参考",
+      "requires": [
+        "W19A",
+        "W19B",
+        "W20"
+      ],
+      "production_business_deployment": "ONLY_AFTER_SOURCE_CLINICAL_CONTRACT_AND_APPROVAL"
+    },
+    {
+      "id": "B7",
+      "purpose": "全范围闭环回查、现场适用门禁与整体生产决策",
+      "requires": [
+        "W00",
+        "W01",
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "W07",
+        "W08",
+        "W09",
+        "W10",
+        "W11",
+        "W12",
+        "W13",
+        "W14",
+        "W15",
+        "W16",
+        "W17",
+        "W18",
+        "W19A",
+        "W19B",
+        "W20",
+        "W21A",
+        "W21B",
+        "W22A",
+        "W22B",
+        "W22C",
+        "W23A",
+        "W23B",
+        "W24"
+      ],
+      "production_business_deployment": "FINAL_HUMAN_GATE"
+    }
+  ],
+  "all_30_tasks_preserved": true,
+  "all_8_batches_preserved": true,
+  "whole_plan_complete": false,
+  "whole_plan_independent_review_executed": false,
+  "whole_plan_owner_acceptance_executed": false,
+  "go_live": "WITHHELD",
+  "accepted_source_slice": "AP035401 exact 5ae261d429391dd603a10faf1c7e49f29300b2f7",
+  "note": "Existing software statuses describe slices; they are not completion of entire task cards or production. No old acceptance/candidate is replaced.",
+  "integrity_sha256": "a32a5996d2206b613395964e8ba23527bfae6c32ef46c316ddb506145ae61d32"
+}

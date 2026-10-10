@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "candidate_sha": "5ae261d429391dd603a10faf1c7e49f29300b2f7",
+  "parent_sha": "5c71110d8aaf75b65c674a327eedeb0b3930cf37",
+  "tree_sha": "f72c51e0b4b207d9f31573c938a91c1b1f11364b",
+  "changed_paths": 54,
+  "raw_git_scope_selfhash_verified": true,
+  "acceptance_id": "AP-035401",
+  "independent_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0354-VR-035401.json",
+    "integrity_sha256": "766a18affd8d847387d2ca4822cc54e113e56f05ee75821b36545ecc392b894f"
+  },
+  "independent_contract_tests": 122,
+  "implementation_full_verify": {
+    "pass": 2328,
+    "skip": 94,
+    "initial_fail_retained": true
+  },
+  "tag": "freeze/aci-0354-local-artifact-verification-20261010",
+  "deployment_authorized": false,
+  "integrity_sha256": "ad00c326dec29aabb255aaf16a683e680944e88d5868126b9c55e372ad40d62f"
+}

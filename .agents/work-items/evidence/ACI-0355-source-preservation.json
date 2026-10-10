@@ -1,0 +1,15 @@
+{
+  "work_item_id": "ACI-0355",
+  "checked_at": "2026-10-10T08:06:26.646920+08:00",
+  "shared_head_unchanged": true,
+  "shared_index_unchanged": true,
+  "protected_shared_files": 2020,
+  "shared_file_mismatches": [],
+  "old_tag_mismatches": [],
+  "isolated_source_inputs": 1040,
+  "isolated_source_mismatches": [],
+  "accepted_0354_sha": "5ae261d429391dd603a10faf1c7e49f29300b2f7",
+  "whole_plan_complete": false,
+  "schema_errors": [],
+  "integrity_sha256": "7bbe5c1ce35a1693faf69729e8520741cba9ec1d3157744546a5327adbaa1569"
+}
