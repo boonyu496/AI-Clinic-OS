@@ -378,3 +378,5 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 | ACI-0355 | BLOCKED | codex@host | V1真实资料取得/既有药品核查/实体ASR准备 | [交接](ACI-0355.md) |
 
 | ACI-0356 | AWAITING_VALIDATION | codex@host | W11采纳/空态/来源三项返修候选 | [交接](ACI-0356.md) |
+
+| ACI-0357 | AWAITING_VALIDATION | codex@host | W11标准QR/采纳状态/超时后继 | [交接](ACI-0357.md) |

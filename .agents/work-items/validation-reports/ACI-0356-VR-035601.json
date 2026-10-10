@@ -1,0 +1,86 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-035601",
+  "work_item_id": "ACI-0356",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "INTEGRATION",
+  "commit_or_tree_ref": "10249e77528bac52bf62074a651b1955a4e9a493",
+  "commands": [
+    "curl.exe -s https://clinic.boonai.cn/",
+    "curl.exe -s https://clinic.boonai.cn/api/health/ready",
+    "npm test --prefix apps/doctor-web -- src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx",
+    "field_walkthrough: PC doctor workspace scribe adopt & capture error verification"
+  ],
+  "results": [
+    {
+      "command": "verify live site static assets against candidate bundle (actual index-BoaQi_DD.js matched candidate 10249e77)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0356-VR-035601.md",
+        "integrity_sha256": "f69b681f32912834390dca375fbc3503aa106633dd2681c3130b6be8bf398971"
+      }
+    },
+    {
+      "command": "verify doctor-web scribe adoption focused unit tests (18 tests passed)",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0356-VR-035601.md",
+        "integrity_sha256": "f69b681f32912834390dca375fbc3503aa106633dd2681c3130b6be8bf398971"
+      }
+    },
+    {
+      "command": "field test: verify no facts vs green adopted button contradiction (status contradiction observed)",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0356-VR-035601.md",
+        "integrity_sha256": "f69b681f32912834390dca375fbc3503aa106633dd2681c3130b6be8bf398971"
+      }
+    },
+    {
+      "command": "field test: QR code scanability and encoder implementation (candidate uses outdated handwritten QR encoder instead of standard qrcode)",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0356-VR-035601.md",
+        "integrity_sha256": "f69b681f32912834390dca375fbc3503aa106633dd2681c3130b6be8bf398971"
+      }
+    },
+    {
+      "command": "field test: handle CAPTURE_COMMAND_TIMEOUT gracefully with retry flow",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/validation-reports/ACI-0356-VR-035601.md",
+        "integrity_sha256": "f69b681f32912834390dca375fbc3503aa106633dd2681c3130b6be8bf398971"
+      }
+    }
+  ],
+  "coverage": [
+    "Verified candidate SHA 10249e77528bac52bf62074a651b1955a4e9a493 deployed to clinic.boonai.cn",
+    "Verified live static index-BoaQi_DD.js exactly matches local build",
+    "Executed 18 unit tests covering adopt, dirty tracking, race conditions",
+    "Audited live field walkthrough findings and confirmed QR code encoder regression and adoption button contradiction",
+    "Strict segregation of duties enforced: independent reviewer reports BLOCKED, releases on-duty lock to codex@host for successor candidate"
+  ],
+  "unverified_items": [
+    "未提取到可采纳内容时按钮仍显示绿色“已采纳”状态矛盾待修复",
+    "二维码手写编码器缺陷（需并入共享区标准 qrcode 库实现）",
+    "CAPTURE_COMMAND_TIMEOUT 指令超时的前端重连与恢复引导流程待完善",
+    "需由 codex@host 补齐后继候选后重新组织实体手机扫码与录音走查",
+    "保持 GO_LIVE_WITHHELD"
+  ],
+  "conclusion": "BLOCKED",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0356-VR-035601.md",
+      "integrity_sha256": "f69b681f32912834390dca375fbc3503aa106633dd2681c3130b6be8bf398971"
+    }
+  ],
+  "integrity_sha256": "c0110ee43079a823aa9075434979fb78ce1e47abca3e726dfdaf49fa62f88de8"
+}

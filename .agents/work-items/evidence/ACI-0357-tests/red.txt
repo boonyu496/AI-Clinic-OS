@@ -1,0 +1,409 @@
+$ vitest run "src/RemoteClinicalScribeCard.test.tsx" "src/clinical-scribe/qr-code-svg.test.ts"
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0323-w11-verification/Clinic Management System/apps/doctor-web
+
+ ❯ src/clinical-scribe/qr-code-svg.test.ts (12 tests | 9 failed) 263ms
+     × decodes the actual capture SVG back to its exact URL at 160 px 64ms
+     × decodes the actual capture SVG back to its exact URL at 180 px 32ms
+     × decodes the actual capture SVG back to its exact URL at 200 px 27ms
+     × decodes the actual capture SVG back to its exact URL at 256 px 22ms
+     × decodes supported capture links without truncation: https://clinic-preview.boonai.cn/scribe-capture 21ms
+     × decodes supported capture links without truncation: https://clinic.boonai.cn/scribe-capture?encounterId=enc-00001&practitionerId=prac-00001 25ms
+     × decodes supported capture links without truncation: https://clinic.boonai.cn/scribe-capture?return=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 32ms
+     × decodes supported capture links without truncation: https://clinic.boonai.cn/scribe-capture?label=手机采音 23ms
+     × keeps at least four white modules around whole-pixel QR modules 12ms
+ ❯ src/RemoteClinicalScribeCard.test.tsx (12 tests | 4 failed) 2458ms
+     × clears the previous adoption and loads an empty draft for a new session in the same encounter 163ms
+     × clears adopted facts after withdrawing consent 65ms
+     × guides a timed out PAUSED session through only an explicit valid recovery action 1007ms
+     × guides a timed out RECORDING session through only an explicit valid recovery action 1022ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > clears the previous adoption and loads an empty draft for a new session in the same encounter
+Error: expect(element).not.toBeInTheDocument()
+
+expected document not to contain element, found <button
+  class="v4-btn-adopt-purple v4-btn-adopt-purple--active"
+  disabled=""
+  type="button"
+>
+  ✓ 已采纳至未确认病历草稿
+</button> instead
+ ❯ src/RemoteClinicalScribeCard.test.tsx:113:73
+    111|     fireEvent.click(screen.getByRole("button", { name: "开始问诊录音" }));
+    112|     await screen.findByText("未提取到可采纳的病历内容，请手动输入或补充录音。");
+    113|     expect(screen.queryByRole("button", { name: "✓ 已采纳至未确认病历草稿" })).no…
+       |                                                                         ^
+    114|     expect(screen.getByRole("button", { name: "✓ 采纳至病历草稿" })).toBeDisa…
+    115|     expect(screen.queryByText(/上一轮合成提要/u)).not.toBeInTheDocument();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > clears adopted facts after withdrawing consent
+Error: expect(element).not.toBeInTheDocument()
+
+expected document not to contain element, found <button
+  class="v4-btn-adopt-purple v4-btn-adopt-purple--active"
+  disabled=""
+  type="button"
+>
+  ✓ 已采纳至未确认病历草稿
+</button> instead
+ ❯ src/RemoteClinicalScribeCard.test.tsx:132:73
+    130|     fireEvent.click(await screen.findByRole("button", { name: "撤回同意" }…
+    131|     await waitFor(() => expect(api.transitionClinicalScribeSession).to…
+    132|     expect(screen.queryByRole("button", { name: "✓ 已采纳至未确认病历草稿" })).no…
+       |                                                                         ^
+    133|     expect(screen.queryByText(/上一轮合成提要/u)).not.toBeInTheDocument();
+    134|     confirm.mockRestore();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > guides a timed out PAUSED session through only an explicit valid recovery action
+ FAIL  src/RemoteClinicalScribeCard.test.tsx > RemoteClinicalScribeCard > guides a timed out RECORDING session through only an explicit valid recovery action
+TestingLibraryElementError: Unable to find an element with the text: /手机未在 10 秒内确认采音指令/u. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"v4-companion-card v4-companion-card--purple"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v4-companion-card-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-companion-header-left"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"v4-header-dot v4-header-dot--purple"[39m
+          [36m/>[39m
+          [36m<h3[39m
+            [33maria-label[39m=[32m"AI 辅助病历"[39m
+          [36m>[39m
+            [0mAI 问诊录音[0m
+          [36m</h3>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-live[39m=[32m"polite"[39m
+          [33mclass[39m=[32m"v4-recording-indicator"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"v4-status-dot--amber"[39m
+          [36m/>[39m
+          [36m<span>[39m
+            [0m采音已中断[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"v4-btn-qr-trigger"[39m
+            [33mtitle[39m=[32m"查看手机连接二维码与链接"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m📱 扫码[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v4-companion-card-body"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-scribe-controls"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"v4-scribe-btn"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m▶ 继续[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"v4-scribe-btn v4-scribe-btn--stop"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m⏹ 结束并提炼[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"v4-scribe-btn v4-scribe-btn--withdraw"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m撤回同意[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-scribe-preview-box"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-preview-title"[39m
+          [36m>[39m
+            [0m【AI 结构化提炼提要】[0m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-preview-content"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0m完成录音和提炼后在此显示。不会生成诊断、处方或治疗方案。[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"v4-btn-adopt-purple"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m✓ 采纳至病历草稿[0m
+        [36m</button>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"form-error"[39m
+          [33mrole[39m=[32m"alert"[39m
+        [36m>[39m
+          [0m失败码：[0m
+          [0mCAPTURE_COMMAND_TIMEOUT[0m
+          [0m。未使用不完整音频生成提要。[0m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"v4-companion-card v4-companion-card--purple"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v4-companion-card-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-companion-header-left"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"v4-header-dot v4-header-dot--purple"[39m
+          [36m/>[39m
+          [36m<h3[39m
+            [33maria-label[39m=[32m"AI 辅助病历"[39m
+          [36m>[39m
+            [0mAI 问诊录音[0m
+          [36m</h3>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-live[39m=[32m"polite"[39m
+          [33mclass[39m=[32m"v4-recording-indicator"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"v4-status-dot--amber"[39m
+          [36m/>[39m
+          [36m<span>[39m
+            [0m采音已中断[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"v4-btn-qr-trigger"[39m
+            [33mtitle[39m=[32m"查看手机连接二维码与链接"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m📱 扫码[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v4-companion-card-body"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-scribe-controls"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"v4-scribe-btn"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m▶ 继续[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"v4-scribe-btn v4-scribe-btn--stop"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m⏹ 结束并提炼[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"v4-scribe-btn v4-scribe-btn--withdraw"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m撤回同意[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-scribe-preview-box"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-preview-title"[39m
+          [36m>[39m
+            [0m【AI 结构化提炼提要】[0m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-preview-content"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [0m完成录音和提炼后在此显示。不会生成诊断、处方或治疗方案。[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"v4-btn-adopt-purple"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m✓ 采纳至病历草稿[0m
+        [36m</button>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"form-error"[39m
+          [33mrole[39m=[32m"alert"[39m
+        [36m>[39m
+          [0m失败码：[0m
+          [0mCAPTURE_COMMAND_TIMEOUT[0m
+          [0m。未使用不完整音频生成提要。[0m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/RemoteClinicalScribeCard.test.tsx:146:25
+    144|     api.transitionClinicalScribeSession.mockResolvedValue({ ...current…
+    145|     render(<RemoteClinicalScribeCard encounterId="encounter-1" onConfi…
+    146|     expect(await screen.findByText(/手机未在 10 秒内确认采音指令/u)).toBeInTheDocu…
+       |                         ^
+    147|     expect(screen.getByText(/未使用不完整音频生成提要/u)).toBeInTheDocument();
+    148|     const button = screen.getByRole("button", { name: status === "PAUS…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  src/clinical-scribe/qr-code-svg.test.ts > qr-code-svg > decodes the actual capture SVG back to its exact URL at 160 px
+ FAIL  src/clinical-scribe/qr-code-svg.test.ts > qr-code-svg > decodes the actual capture SVG back to its exact URL at 180 px
+ FAIL  src/clinical-scribe/qr-code-svg.test.ts > qr-code-svg > decodes the actual capture SVG back to its exact URL at 200 px
+ FAIL  src/clinical-scribe/qr-code-svg.test.ts > qr-code-svg > decodes the actual capture SVG back to its exact URL at 256 px
+AssertionError: expected undefined to be 'https://clinic.boonai.cn/scribe-captu…' // Object.is equality
+
+- Expected:
+"https://clinic.boonai.cn/scribe-capture"
+
++ Received:
+undefined
+
+ ❯ src/clinical-scribe/qr-code-svg.test.ts:33:36
+     31|     (size) => {
+     32|       const url = "https://clinic.boonai.cn/scribe-capture";
+     33|       expect(decodeSvg(url, size)).toBe(url);
+       |                                    ^
+     34|     },
+     35|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  src/clinical-scribe/qr-code-svg.test.ts > qr-code-svg > decodes supported capture links without truncation: https://clinic-preview.boonai.cn/scribe-capture
+AssertionError: expected undefined to be 'https://clinic-preview.boonai.cn/scri…' // Object.is equality
+
+- Expected:
+"https://clinic-preview.boonai.cn/scribe-capture"
+
++ Received:
+undefined
+
+ ❯ src/clinical-scribe/qr-code-svg.test.ts:43:33
+     41|     "https://clinic.boonai.cn/scribe-capture?label=手机采音",
+     42|   ])("decodes supported capture links without truncation: %s", (url) =…
+     43|     expect(decodeSvg(url, 256)).toBe(url);
+       |                                 ^
+     44|   });
+     45|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  src/clinical-scribe/qr-code-svg.test.ts > qr-code-svg > decodes supported capture links without truncation: https://clinic.boonai.cn/scribe-capture?encounterId=enc-00001&practitionerId=prac-00001
+AssertionError: expected undefined to be 'https://clinic.boonai.cn/scribe-captu…' // Object.is equality
+
+- Expected:
+"https://clinic.boonai.cn/scribe-capture?encounterId=enc-00001&practitionerId=prac-00001"
+
++ Received:
+undefined
+
+ ❯ src/clinical-scribe/qr-code-svg.test.ts:43:33
+     41|     "https://clinic.boonai.cn/scribe-capture?label=手机采音",
+     42|   ])("decodes supported capture links without truncation: %s", (url) =…
+     43|     expect(decodeSvg(url, 256)).toBe(url);
+       |                                 ^
+     44|   });
+     45|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  src/clinical-scribe/qr-code-svg.test.ts > qr-code-svg > decodes supported capture links without truncation: https://clinic.boonai.cn/scribe-capture?return=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+AssertionError: expected undefined to be 'https://clinic.boonai.cn/scribe-captu…' // Object.is equality
+
+- Expected:
+"https://clinic.boonai.cn/scribe-capture?return=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+
++ Received:
+undefined
+
+ ❯ src/clinical-scribe/qr-code-svg.test.ts:43:33
+     41|     "https://clinic.boonai.cn/scribe-capture?label=手机采音",
+     42|   ])("decodes supported capture links without truncation: %s", (url) =…
+     43|     expect(decodeSvg(url, 256)).toBe(url);
+       |                                 ^
+     44|   });
+     45|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  src/clinical-scribe/qr-code-svg.test.ts > qr-code-svg > decodes supported capture links without truncation: https://clinic.boonai.cn/scribe-capture?label=手机采音
+AssertionError: expected undefined to be 'https://clinic.boonai.cn/scribe-captu…' // Object.is equality
+
+- Expected:
+"https://clinic.boonai.cn/scribe-capture?label=手机采音"
+
++ Received:
+undefined
+
+ ❯ src/clinical-scribe/qr-code-svg.test.ts:43:33
+     41|     "https://clinic.boonai.cn/scribe-capture?label=手机采音",
+     42|   ])("decodes supported capture links without truncation: %s", (url) =…
+     43|     expect(decodeSvg(url, 256)).toBe(url);
+       |                                 ^
+     44|   });
+     45|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  src/clinical-scribe/qr-code-svg.test.ts > qr-code-svg > keeps at least four white modules around whole-pixel QR modules
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/clinical-scribe/qr-code-svg.test.ts:57:61
+     55|       const width = Number(rect.getAttribute("width"));
+     56|       const height = Number(rect.getAttribute("height"));
+     57|       expect([x, y, width, height].every(Number.isInteger)).toBe(true);
+       |                                                             ^
+     58|       expect(
+     59|         Math.min(x, y, size - x - width, size - y - height),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  13 failed | 11 passed (24)
+   Start at  15:50:02
+   Duration  5.31s (transform 204ms, setup 993ms, import 268ms, tests 2.72s, environment 3.96s)
+
+C:\Users\陈雨\.codex\worktrees\aci0323-w11-verification\Clinic Management System\apps\doctor-web:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @ai-clinic/doctor-web@0.2.0 test: `vitest run "src/RemoteClinicalScribeCard.test.tsx" "src/clinical-scribe/qr-code-svg.test.ts"`
+Exit status 1

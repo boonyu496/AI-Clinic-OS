@@ -20719,3 +20719,12 @@ AP035001精确接受0eec72752d06df103b157b75fe4eabb4ea4f893f/Parentc604cb29/revi
 - 检查：修复前真实组件回归2FAIL/1PASS，单纯空白原本通过；最终组件18PASS、完整Doctor Web62文件379PASS、全typecheck/医生端build PASS。治理/工单/交接/总账/25合同/格式/敏感日志/源码lint/精确范围与共享保全PASS；lint既有38冻结文件129历史诊断由现行门禁绑定，未忽略/改规则，新测试lint与fixture断言失败历史保留并修正。没有实机/Provider/FHIR/ERP/PG/临床安全suite/发布全verify（本轮未改这些边界），mock不写成E2E。
 - 数据/权限/审计/临床安全：仍既有未确认note-draft API和服务端审计授权，医生文本不覆盖、正式记录不回填、无自动confirm；无数据归属/API/迁移/依赖/临床规则或许可变更，合成测试无真实患者外发。
 - 阻塞与下一步：exact新候选须其他AI独立复核并由所有者签收；原VR035501阻断保留，获准运行对齐后复验实际Subjective及未确认保存/失败/只读/切接诊/空态/来源。全W11/V1未终验，GO_LIVE_WITHHELD；未push/merge/deploy。建议技能diagnosing-bugs、karpathy-guidelines，实测时相应浏览器工具。
+
+## codex@host | 2026-10-10T16:05:47.708156+08:00 | ACI-0357 W11三项受控后继 AWAITING_VALIDATION
+
+- 目标与结果：按所有者直接请求及VR035601补齐标准qrcode与精确解码；采纳绑定当前Encounter/session/draft/version，空态/新录音/撤回不留旧绿色；超时提供手机前台重连、核患者、回读设备/会话并显式合法重试。RECORDING先PAUSE并等手机确认，PAUSED才RESUME；不自动恢复/提炼，不忽略不完整音频。详见0357实施文档和工单交接。
+- 变更：4卡片/QR实现与测试、Doctor Web package和最小pnpm-lock，三个固定依赖；0357治理/证据/doc/总账及中文交接。隔离分支codex/aci0357-scribe-qr-state-timeout-repair；Parent/review_base 10249e77528bac52bf62074a651b1955a4e9a493。共享2025受保护文件、HEAD/index与旧标签/接受证据保全，无共享业务提交。
+- 检查：红13FAIL/11PASS原日志保留，定向36PASS；最终完整Doctor Web63文件401PASS（含实际弹窗SVG精确链接解码），全typecheck/build/source lint PASS；治理/工单/交接/总账/25合同/格式/敏感日志/完整schema/raw refs/精确范围PASS。生产依赖高风险audit PASS，4 moderate原结果保留；锁文件结构比对仅三个直接依赖新增，所有旧importer/package/snapshot不改。
+- 历史证据：首次总账报旧锁文件raw hash不匹配，保留失败日志；从Parent核旧hash保存W01原锁文件，创建新的历史custody引用，原receipt/VR/AP与接受SHA不改，不继承旧PASS。未弱化门禁/跳过测试。
+- 数据/权限/审计/临床安全：仍Medplum临床事实、Integration工作态/未确认草稿、ERP不变；使用既有typed API/服务端绑定授权审计。无API/schema/迁移/生命周期或安全规则变更，拒绝离线/错患者/错会话/撤回/旧响应；不自动正式确认，无真实患者外发。
+- 剩余风险与下一步：新exact Candidate必须由其他AI独立复核后所有者签收；运行版本获准对齐后用户手机实际扫码/采音/ASR、超时重连/暂停确认/继续与审计矩阵仍待验。未跑真实Provider/实体手机、FHIR/ERP/PG和发布全verify（未改这些边界，未授权发布），本地组件mock/SVG解码非E2E；旧VR035601 BLOCKED保留，全W11/V1未终验，GO_LIVE_WITHHELD。未push/merge/deploy/SSH。建议diagnosing-bugs、karpathy-guidelines，现场复验用适用浏览器/clinic-production-qa技能。

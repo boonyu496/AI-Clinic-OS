@@ -1,0 +1,4 @@
+$ node .agents/scripts/check-work-items.mjs
+CONSTRUCTION_WORK_ITEMS=PASS
+mode=CONTROLLED_WORK_ITEMS_AND_CI
+automatic_runtime=DISABLED

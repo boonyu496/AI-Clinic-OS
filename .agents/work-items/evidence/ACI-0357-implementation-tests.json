@@ -1,0 +1,194 @@
+{
+  "requirement_id": "REQ-W11",
+  "work_item_id": "ACI-0357",
+  "implementation_principal": "codex@host",
+  "result": "PASS",
+  "scope": "VR035601 standard QR, current draft adoption identity and explicit timeout recovery frontend successor only",
+  "commands": [
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "audit:dependencies"
+      ],
+      "exit_code": 0,
+      "log": "repo://.agents/work-items/evidence/ACI-0357-tests/audit.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0357-tests/audit.json",
+        "integrity_sha256": "0703f3ef3ea6531f600498d49e95850698a82d0af1a53abb56b892bc6e462617"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0357-tests/audit.txt",
+        "integrity_sha256": "9d9e033b91238d3fe5172092b14c2413cd5115a221f08752546d573b7f4fad67"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "test",
+        "src/RemoteClinicalScribeCard.test.tsx",
+        "src/clinical-scribe/qr-code-svg.test.ts",
+        "src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx"
+      ],
+      "exit_code": 0,
+      "log": "repo://.agents/work-items/evidence/ACI-0357-tests/focused-final.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0357-tests/focused-final.json",
+        "integrity_sha256": "fcdbd3bfbfac9e4dd5c7b9efa818797343561cfc6fa9831e8e05a1114d747dc6"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0357-tests/focused-final.txt",
+        "integrity_sha256": "ea377643309d6d04098cfc079c67df003f1d914db38f3eed28f4884b7b94c729"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "test",
+        "src/RemoteClinicalScribeCard.test.tsx",
+        "src/clinical-scribe/qr-code-svg.test.ts",
+        "src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx"
+      ],
+      "exit_code": 0,
+      "log": "repo://.agents/work-items/evidence/ACI-0357-tests/focused.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0357-tests/focused.json",
+        "integrity_sha256": "1b868049e11868a6a75e289d15e2fca19a2a07f7e8200547bcab914b7b4269b1"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0357-tests/focused.txt",
+        "integrity_sha256": "b357a1f10992bb8713538741b16877be441f8a6c3c1845576d67cedda532edd7"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "lint"
+      ],
+      "exit_code": 0,
+      "log": "repo://.agents/work-items/evidence/ACI-0357-tests/lint.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0357-tests/lint.json",
+        "integrity_sha256": "36a0c3b073da4e252beaea95a0b48a4d8c1c73943e8d49cf4280241a588e77d1"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0357-tests/lint.txt",
+        "integrity_sha256": "b48c3a19d931e312c313c00f33fbc219e580645d316309b72030d6505a2989e9"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "test",
+        "src/RemoteClinicalScribeCard.test.tsx",
+        "src/clinical-scribe/qr-code-svg.test.ts"
+      ],
+      "exit_code": 1,
+      "log": "repo://.agents/work-items/evidence/ACI-0357-tests/red.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0357-tests/red.json",
+        "integrity_sha256": "17294f1c4cd8719ca01817e8088a062b59d89cbe30215531edf0041aead8e85e"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0357-tests/red.txt",
+        "integrity_sha256": "47fb5e4886ec82ef898eb57553f0c0bbb36303744ee8d215ee3f4eed275c5421"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "log": "repo://.agents/work-items/evidence/ACI-0357-tests/typecheck-final.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0357-tests/typecheck-final.json",
+        "integrity_sha256": "8562b734e3288faf7bf96f7c0121d683fb5beff1be9fe0b32ac20d915eb15286"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0357-tests/typecheck-final.txt",
+        "integrity_sha256": "85139e8b7f648267a9e13866c26ab5881a5b4c97a69030b2ee32a5568b75bd77"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "log": "repo://.agents/work-items/evidence/ACI-0357-tests/typecheck.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0357-tests/typecheck.json",
+        "integrity_sha256": "2bc592e81c7ffe8973dd21c64890753f9ae7a661740ebd21977b40be266ff7d4"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0357-tests/typecheck.txt",
+        "integrity_sha256": "5ea21f4cc35e2039a03f340979fc836f68639c1e41e39fb1d75a33e516c561e8"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "build"
+      ],
+      "exit_code": 0,
+      "log": "repo://.agents/work-items/evidence/ACI-0357-tests/web-build.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0357-tests/web-build.json",
+        "integrity_sha256": "b10c700666c23878155b9b73aede4b366a524db41865eab64889f64b30da4aa7"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0357-tests/web-build.txt",
+        "integrity_sha256": "c5a2221a88dd4938e608761c65211a159bfe327114be42c5b836abf8fddfaa32"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "test"
+      ],
+      "exit_code": 0,
+      "log": "repo://.agents/work-items/evidence/ACI-0357-tests/web-suite.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0357-tests/web-suite.json",
+        "integrity_sha256": "ed847a3dbfac2f2f6e9cbbf3716bb9e3dd9563fca8dc3f0cf1ef51af7edc956c"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0357-tests/web-suite.txt",
+        "integrity_sha256": "f1b107784a6d888396db448d77b5db5306d5435e8bed49b342027c90efaad3ce"
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "uri": "repo://docs/governance/ACI-0357-SCRIBE-QR-STATE-TIMEOUT-REPAIR.md",
+      "integrity_sha256": "5897091ff6b0e410ba0ee33b61d1802fa07cf4bf473d59241e053e305bc33b80"
+    }
+  ],
+  "whole_w11_verified": false,
+  "whole_plan_complete": false,
+  "real_asr_or_device_verified_this_turn": false,
+  "independent_acceptance": false,
+  "deployment_performed": false,
+  "go_live": "WITHHELD",
+  "note": "Final Doctor Web 63 files/401 tests PASS. Red 13 FAIL/11 PASS retained. Targeted 36 PASS before one additional real dialog SVG decoding test included in final 401. No automatic clinical confirmation or capture recovery.",
+  "integrity_sha256": "8711e99053fd7bed8d160c4666cf522821f07ca31282a966b77622a091e92e47"
+}

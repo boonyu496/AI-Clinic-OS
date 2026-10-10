@@ -1,0 +1,9 @@
+{
+  "path": "apps/doctor-web/src/clinical-scribe/qr-code-svg.ts",
+  "shared_raw_sha256": "80e8352452e15c7db32088be95845eebfe78fc651ae20514ee591a847e5753ce",
+  "tests_path": "apps/doctor-web/src/clinical-scribe/qr-code-svg.test.ts",
+  "shared_test_raw_sha256": "36236addd794b3b5fbdfec5ccb54fe0f8f818b15f89e4fcef35e3b27c5f386f1",
+  "original_parent_sha": "10249e77528bac52bf62074a651b1955a4e9a493",
+  "scope": "Only reviewed narrow standard encoder/test input, not wholesale shared worktree integration",
+  "integrity_sha256": "c5934c0c446e6fc66f6e7be2bcb0396950cf12a3f8d03fdb7d25b398ddb9f16a"
+}

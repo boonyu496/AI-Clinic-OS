@@ -235,3 +235,5 @@ AP035301接受exact12b9；[受控激活与完整本地构建工件验证](./gove
 - [ACI-0355 V1诊断/药品资料取得与设备ASR验证准备](governance/ACI-0355-V1-CONTINUATION.md) — `DRAFT`；AP035401仅本地范围，现行全量目录未取得，真实原件逐项核验，整方案和设备/ASR未完成。
 
 - [ACI-0356 W11采纳回填、空状态与来源文案返修](governance/ACI-0356-SCRIBE-ADOPTION-REPAIR.md) — `DRAFT`；VR035501三项后继候选，实施自测不等于独立验收。
+
+- [ACI-0357 W11标准二维码、采纳状态与超时重试后继](governance/ACI-0357-SCRIBE-QR-STATE-TIMEOUT-REPAIR.md) — `DRAFT`；旧VR035601阻断保留，新候选待独立复核和实机。

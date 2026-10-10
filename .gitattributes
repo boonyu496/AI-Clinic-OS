@@ -197,3 +197,7 @@ docs/governance/ACI-0322-NEXT-TASK-PREPARATION.md -whitespace -text
 
 .agents/work-items/evidence/ACI-0356-* -text -whitespace
 .agents/work-items/evidence/ACI-0356-*/** -text -whitespace
+
+.agents/work-items/evidence/ACI-0357-* -text -whitespace
+.agents/work-items/evidence/ACI-0357-*/** -text -whitespace
+.agents/work-items/validation-reports/ACI-0356-VR-035601.* -text -whitespace

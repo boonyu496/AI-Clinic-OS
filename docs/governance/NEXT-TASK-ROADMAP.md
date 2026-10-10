@@ -1,5 +1,9 @@
 # AI Clinic OS Next Task Roadmap
 
+## 当前下一项（ACI-0357，2026-10-10）
+
+[VR035601三项受控后继](ACI-0357-SCRIBE-QR-STATE-TIMEOUT-REPAIR.md)：标准QR/采纳状态/超时重试，待exact新候选独立复核与获准运行对齐后手机实测。旧候选/阻断和全V1依赖保留，GO_LIVE_WITHHELD。
+
 ## 当前下一项（ACI-0356，2026-10-10）
 
 [W11三项前端返修](ACI-0356-SCRIBE-ADOPTION-REPAIR.md)已进入候选准备；非实施者复验实际采纳回填、空态与来源文案，旧VR035501阻断保留。本候选仅隔离分支，未部署；全V1依赖和原30卡8批次不变，GO_LIVE_WITHHELD。

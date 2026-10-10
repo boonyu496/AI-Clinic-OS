@@ -1,0 +1,4 @@
+$ node .agents/scripts/check-request-fulfillment.mjs
+REQUEST_FULFILLMENT=FAIL
+REQ-W01 implementation artifacts: evidence raw hash mismatch: pnpm-lock.yaml
+[ELIFECYCLE] Command failed with exit code 1.

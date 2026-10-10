@@ -1,0 +1,134 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0357",
+  "correlation_id": "0357a001-2026-4316-a316-000000000002",
+  "causation_id": "0357a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0357-owner-request.md",
+        "integrity_sha256": "a40c6ff5c13990c2e07846f2a342d23b4bb9ed413c93827c2a2d9ca1dfdad9cc",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Direct owner authorizes three W11 repairs and minimal QR dependencies; successor candidate only."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-17T16:00:00Z",
+      "scope_hash": "ca699d042aedb37de050fefbcdcbe55cb71a7b494ba05a2ae1286c6d8ba78f81"
+    }
+  },
+  "message_id": "0357a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "ai-copilot",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0357-implementation-tests.json",
+      "integrity_sha256": "002673de8e449a4149b96232303c57d47ec9caca79436e3486458c42349102e4",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Local implementer tests only; independent review and physical mobile/ASR still pending."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0357-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0357-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "VR035601三项受控后继已实施并单测；标准QR/当前草稿采纳身份/显式超时重试，新候选待独立复核，原BLOCKED保留。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0357-implementation-tests.json",
+      "integrity_sha256": "002673de8e449a4149b96232303c57d47ec9caca79436e3486458c42349102e4",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Local implementer tests only; independent review and physical mobile/ASR still pending."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0357-SCRIBE-QR-STATE-TIMEOUT-REPAIR.md",
+      "integrity_sha256": "5897091ff6b0e410ba0ee33b61d1802fa07cf4bf473d59241e053e305bc33b80",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Exact successor scope, dependency impact and independent rereview matrix."
+    }
+  ],
+  "contracts_produced": [
+    "ScribeCaptureUiRecovery@ACI-0357"
+  ],
+  "risk_and_fallback": "离线/错患者/错会话/撤回/晚回包拒绝重试，保留不完整音频拒绝；空态不得假采纳，不自动录音/恢复/确认。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "实际二维码SVG在160/180/200/256与正式/预览/长参数/中文链接解码回精确URL，标准qrcode固定依赖和最小锁文件可追溯",
+      "采纳反馈绑定当前Encounter/session/draft/version，空态/新录音/撤回/晚回包不能显示旧绿色已采纳或回填旧事实；既有医师草稿确认保护保持",
+      "CAPTURE_COMMAND_TIMEOUT明确解释与手机前台/连接/患者核对/显式重试引导；无自动恢复或绕过同意/身份/不完整音频保护；不把重新下达命令写成设备已恢复",
+      "Doctor Web完整单测/全typecheck/build/lint/依赖audit与治理/工单/交接/总账覆盖/格式/敏感日志/共享保全通过；新exact候选待其他AI独立复核及实体设备复验"
+    ],
+    "blocked_by": [
+      "Independent exact successor rereview and owner acceptance",
+      "Authorized runtime alignment and physical device/ASR matrix; whole W11/V1 remaining"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0357-implementation-tests.json",
+      "integrity_sha256": "002673de8e449a4149b96232303c57d47ec9caca79436e3486458c42349102e4",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Local implementer tests only; independent review and physical mobile/ASR still pending."
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0357-SCRIBE-QR-STATE-TIMEOUT-REPAIR.md",
+      "integrity_sha256": "5897091ff6b0e410ba0ee33b61d1802fa07cf4bf473d59241e053e305bc33b80",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Exact successor scope, dependency impact and independent rereview matrix."
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0357-owner-request.md",
+      "integrity_sha256": "a40c6ff5c13990c2e07846f2a342d23b4bb9ed413c93827c2a2d9ca1dfdad9cc",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner directly authorizes three successor repairs and candidate only."
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "d300c5c66ec344613951577e3a4b51c453d4bc3e48fd95409051bb7942672c1f"
+}

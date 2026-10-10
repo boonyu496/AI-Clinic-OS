@@ -1,0 +1,121 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0357",
+  "correlation_id": "0357a001-2026-4316-a316-000000000002",
+  "causation_id": "0357a001-2026-4316-a316-000000000003",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0357-owner-request.md",
+        "integrity_sha256": "a40c6ff5c13990c2e07846f2a342d23b4bb9ed413c93827c2a2d9ca1dfdad9cc",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Direct owner authorizes three W11 repairs and minimal QR dependencies; successor candidate only."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-17T16:00:00Z",
+      "scope_hash": "ca699d042aedb37de050fefbcdcbe55cb71a7b494ba05a2ae1286c6d8ba78f81"
+    }
+  },
+  "message_id": "0357a001-2026-4316-a316-000000000001",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "ai-copilot",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0357-owner-request.md",
+      "integrity_sha256": "a40c6ff5c13990c2e07846f2a342d23b4bb9ed413c93827c2a2d9ca1dfdad9cc",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Direct owner authorizes three W11 repairs and minimal QR dependencies; successor candidate only."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0357-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0357-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "V1 W11：严格依据VR035601补齐标准二维码库与解码回归，采纳状态绑定当前草稿身份，超时重连/显式重试引导；保留失败关闭和医师未确认边界，提交受控后继候选。",
+  "non_goals": [
+    "不改后端/API/迁移/生命周期/安全规则或旧VR/AP/接受证据",
+    "不修改共享业务/index或覆盖既有脏树，不扩展无关依赖升级/重构",
+    "不自动录音/恢复/采纳/确认、不造来源、不忽略不完整音频；不自终验、不push/merge/deploy/SSH/Provider/DB/真实患者"
+  ],
+  "allowed_paths": [
+    "apps/doctor-web/src/RemoteClinicalScribeCard.tsx",
+    "apps/doctor-web/src/RemoteClinicalScribeCard.test.tsx",
+    "apps/doctor-web/src/clinical-scribe/qr-code-svg.ts",
+    "apps/doctor-web/src/clinical-scribe/qr-code-svg.test.ts",
+    "apps/doctor-web/package.json",
+    "pnpm-lock.yaml",
+    ".agents/work-items/ACI-0357.json",
+    ".agents/work-items/task-requests/ACI-0357.json",
+    ".agents/work-items/agent-outputs/ACI-0357.json",
+    ".agents/work-items/evidence/ACI-0357-*",
+    ".agents/work-items/handoffs/ACI-0357.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "docs/governance/ACI-0357-SCRIBE-QR-STATE-TIMEOUT-REPAIR.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".gitattributes",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    ".agents/work-items/validation-reports/ACI-0356-VR-035601.*"
+  ],
+  "forbidden_actions": [
+    "不改后端/API/迁移/生命周期/安全规则或旧VR/AP/接受证据",
+    "不修改共享业务/index或覆盖既有脏树，不扩展无关依赖升级/重构",
+    "不自动录音/恢复/采纳/确认、不造来源、不忽略不完整音频；不自终验、不push/merge/deploy/SSH/Provider/DB/真实患者"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0357-owner-request.md",
+      "integrity_sha256": "a40c6ff5c13990c2e07846f2a342d23b4bb9ed413c93827c2a2d9ca1dfdad9cc",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Direct owner authorizes three W11 repairs and minimal QR dependencies; successor candidate only."
+    }
+  ],
+  "expected_outputs": [
+    "实际二维码SVG在160/180/200/256与正式/预览/长参数/中文链接解码回精确URL，标准qrcode固定依赖和最小锁文件可追溯",
+    "采纳反馈绑定当前Encounter/session/draft/version，空态/新录音/撤回/晚回包不能显示旧绿色已采纳或回填旧事实；既有医师草稿确认保护保持",
+    "CAPTURE_COMMAND_TIMEOUT明确解释与手机前台/连接/患者核对/显式重试引导；无自动恢复或绕过同意/身份/不完整音频保护；不把重新下达命令写成设备已恢复",
+    "Doctor Web完整单测/全typecheck/build/lint/依赖audit与治理/工单/交接/总账覆盖/格式/敏感日志/共享保全通过；新exact候选待其他AI独立复核及实体设备复验"
+  ],
+  "acceptance_criteria": [
+    "实际二维码SVG在160/180/200/256与正式/预览/长参数/中文链接解码回精确URL，标准qrcode固定依赖和最小锁文件可追溯",
+    "采纳反馈绑定当前Encounter/session/draft/version，空态/新录音/撤回/晚回包不能显示旧绿色已采纳或回填旧事实；既有医师草稿确认保护保持",
+    "CAPTURE_COMMAND_TIMEOUT明确解释与手机前台/连接/患者核对/显式重试引导；无自动恢复或绕过同意/身份/不完整音频保护；不把重新下达命令写成设备已恢复",
+    "Doctor Web完整单测/全typecheck/build/lint/依赖audit与治理/工单/交接/总账覆盖/格式/敏感日志/共享保全通过；新exact候选待其他AI独立复核及实体设备复验"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "43e5b42b62ec12a66d121cf1d181812e76fa543ab1919bf0d47ad63323b2dfe5"
+}

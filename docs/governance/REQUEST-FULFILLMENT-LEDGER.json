@@ -91,7 +91,8 @@
         "ACI-0318",
         "ACI-0320",
         "ACI-0344",
-        "ACI-0356"
+        "ACI-0356",
+        "ACI-0357"
       ],
       "allowed_change_paths": [
         "apps/doctor-web/src/AppPrescriptionPanel.tsx",
@@ -239,7 +240,9 @@
         "services/integration/src/testing/production-dex-template.test.ts",
         ".agents/work-items/evidence/ACI-0356-REQ-W01-historical-custody-receipt.json",
         ".agents/work-items/evidence/ACI-0356-W01-custody-RemoteClinicalScribeCard.test.tsx",
-        ".agents/work-items/evidence/ACI-0356-W01-custody-RemoteClinicalScribeCard.tsx"
+        ".agents/work-items/evidence/ACI-0356-W01-custody-RemoteClinicalScribeCard.tsx",
+        ".agents/work-items/evidence/ACI-0357-REQ-W01-historical-custody-receipt.json",
+        ".agents/work-items/evidence/ACI-0357-W01-custody-pnpm-lock.yaml"
       ],
       "release_batch_id": "B0",
       "target_environment": "repository-ci",
@@ -259,8 +262,8 @@
         "integrity_sha256": "206970fb225b28a6b8f6f502e5d96e6e0baa6e4b8d0bdab7a7a0e0836f1ded2d"
       },
       "implementation_evidence_ref": {
-        "uri": "repo://.agents/work-items/evidence/ACI-0356-REQ-W01-historical-custody-receipt.json",
-        "integrity_sha256": "b5f352cf716505ad536f54af7bb1a40ddf1cc10dbf0b1785e10a6f5b0bff8bac"
+        "uri": "repo://.agents/work-items/evidence/ACI-0357-REQ-W01-historical-custody-receipt.json",
+        "integrity_sha256": "766ab971493a5fe675c47b3b0aa45ac2b9346948ca6aaec1f91b9e37d8f0fe05"
       },
       "candidate_sha": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
       "validation_ref": {
@@ -2985,7 +2988,8 @@
         "ACI-0353",
         "ACI-0354",
         "ACI-0355",
-        "ACI-0356"
+        "ACI-0356",
+        "ACI-0357"
       ],
       "allowed_change_paths": [
         "services/integration/src/database/clinical-scribe-capture-repository.ts",
@@ -4179,33 +4183,94 @@
         ".agents/work-items/evidence/ACI-0356-tests/work-items-final.txt",
         ".agents/work-items/evidence/ACI-0356-tests/work-items-final.json",
         ".agents/work-items/evidence/ACI-0356-tests/handoffs-final.txt",
-        ".agents/work-items/evidence/ACI-0356-tests/handoffs-final.json"
+        ".agents/work-items/evidence/ACI-0356-tests/handoffs-final.json",
+        "apps/doctor-web/package.json",
+        "apps/doctor-web/src/clinical-scribe/qr-code-svg.ts",
+        "pnpm-lock.yaml",
+        ".agents/work-items/ACI-0357.json",
+        ".agents/work-items/agent-outputs/ACI-0357.json",
+        ".agents/work-items/evidence/ACI-0357-implementation-tests.json",
+        ".agents/work-items/evidence/ACI-0357-owner-request.md",
+        ".agents/work-items/evidence/ACI-0357-received-VR-035601.json",
+        ".agents/work-items/evidence/ACI-0357-received-VR-035601.md",
+        ".agents/work-items/evidence/ACI-0357-shared-qr-source-input.json",
+        ".agents/work-items/evidence/ACI-0357-tests/audit.json",
+        ".agents/work-items/evidence/ACI-0357-tests/audit.txt",
+        ".agents/work-items/evidence/ACI-0357-tests/focused-final.json",
+        ".agents/work-items/evidence/ACI-0357-tests/focused-final.txt",
+        ".agents/work-items/evidence/ACI-0357-tests/focused.json",
+        ".agents/work-items/evidence/ACI-0357-tests/focused.txt",
+        ".agents/work-items/evidence/ACI-0357-tests/lint.json",
+        ".agents/work-items/evidence/ACI-0357-tests/lint.txt",
+        ".agents/work-items/evidence/ACI-0357-tests/red.json",
+        ".agents/work-items/evidence/ACI-0357-tests/red.txt",
+        ".agents/work-items/evidence/ACI-0357-tests/typecheck-final.json",
+        ".agents/work-items/evidence/ACI-0357-tests/typecheck-final.txt",
+        ".agents/work-items/evidence/ACI-0357-tests/typecheck.json",
+        ".agents/work-items/evidence/ACI-0357-tests/typecheck.txt",
+        ".agents/work-items/evidence/ACI-0357-tests/web-build.json",
+        ".agents/work-items/evidence/ACI-0357-tests/web-build.txt",
+        ".agents/work-items/evidence/ACI-0357-tests/web-suite.json",
+        ".agents/work-items/evidence/ACI-0357-tests/web-suite.txt",
+        ".agents/work-items/handoffs/ACI-0357.md",
+        ".agents/work-items/task-requests/ACI-0357.json",
+        ".agents/work-items/validation-reports/ACI-0356-VR-035601.json",
+        ".agents/work-items/validation-reports/ACI-0356-VR-035601.md",
+        "apps/doctor-web/src/clinical-scribe/qr-code-svg.test.ts",
+        "docs/governance/ACI-0357-SCRIBE-QR-STATE-TIMEOUT-REPAIR.md",
+        ".agents/work-items/evidence/ACI-0357-checks.json",
+        ".agents/work-items/evidence/ACI-0357-source-preservation.json",
+        ".agents/work-items/evidence/ACI-0357-tests/governance.json",
+        ".agents/work-items/evidence/ACI-0357-tests/governance.txt",
+        ".agents/work-items/evidence/ACI-0357-tests/work-items.json",
+        ".agents/work-items/evidence/ACI-0357-tests/work-items.txt",
+        ".agents/work-items/evidence/ACI-0357-tests/handoffs.json",
+        ".agents/work-items/evidence/ACI-0357-tests/handoffs.txt",
+        ".agents/work-items/evidence/ACI-0357-tests/ledger.json",
+        ".agents/work-items/evidence/ACI-0357-tests/ledger.txt",
+        ".agents/work-items/evidence/ACI-0357-tests/request-tests.json",
+        ".agents/work-items/evidence/ACI-0357-tests/request-tests.txt",
+        ".agents/work-items/evidence/ACI-0357-tests/sensitive.json",
+        ".agents/work-items/evidence/ACI-0357-tests/sensitive.txt",
+        ".agents/work-items/evidence/ACI-0357-tests/format-final.json",
+        ".agents/work-items/evidence/ACI-0357-tests/format-final.txt",
+        ".agents/work-items/evidence/ACI-0357-tests/format-handoff.json",
+        ".agents/work-items/evidence/ACI-0357-tests/format-handoff.txt",
+        ".agents/work-items/evidence/ACI-0357-tests/ledger-final.json",
+        ".agents/work-items/evidence/ACI-0357-tests/ledger-final.txt",
+        ".agents/work-items/evidence/ACI-0357-tests/work-items-final.json",
+        ".agents/work-items/evidence/ACI-0357-tests/work-items-final.txt",
+        ".agents/work-items/evidence/ACI-0357-tests/handoffs-final.json",
+        ".agents/work-items/evidence/ACI-0357-tests/handoffs-final.txt",
+        ".agents/work-items/evidence/ACI-0357-tests/ledger-custody.json",
+        ".agents/work-items/evidence/ACI-0357-tests/ledger-custody.txt"
       ],
       "release_batch_id": "B1",
       "target_environment": "https://clinic.boonai.cn/",
       "components": [
         "scribe-binding-postgres-successor",
         "scribe-mobile-stop-upload-successor",
-        "scribe-draft-adoption-successor"
+        "scribe-draft-adoption-successor",
+        "scribe-qr-adoption-timeout-successor"
       ],
       "implementation_status": "TESTED",
       "production_status": "NOT_RELEASED",
       "lifecycle": "OPEN",
       "execution_authorization_ref": {
-        "uri": "repo://.agents/work-items/evidence/ACI-0356-owner-repair-request.md",
-        "integrity_sha256": "d4e4c3d24bcadd137e888f50ca01155b286809ffb04b45a167a294a638eaef70"
+        "uri": "repo://.agents/work-items/evidence/ACI-0357-owner-request.md",
+        "integrity_sha256": "a40c6ff5c13990c2e07846f2a342d23b4bb9ed413c93827c2a2d9ca1dfdad9cc"
       },
       "implementation_evidence_ref": {
-        "uri": "repo://.agents/work-items/evidence/ACI-0356-implementation-tests.json",
-        "integrity_sha256": "ab094632b6fa139d1f6cba83946eb5a9839e370f587dba7294a4b2a111584d9a"
+        "uri": "repo://.agents/work-items/evidence/ACI-0357-implementation-tests.json",
+        "integrity_sha256": "002673de8e449a4149b96232303c57d47ec9caca79436e3486458c42349102e4"
       },
       "candidate_sha": null,
       "validation_ref": null,
       "acceptance_ref": null,
       "release_receipt_ref": null,
       "scope_decision_ref": null,
-      "blocked_reason": "VR035501现场指出采纳回填阻断；ACI0356仅三项前端返修自测，须exact后继独立复核与获准运行版本再实测，未签收W11全矩阵。",
-      "next_action": "非实施者按ACI0356返修文档核exact候选并重验三项；既有设备/ASR矩阵其余项与全V1依赖保留，最后所有者签收。",
+      "blocked_reason": "VR035601 BLOCKED保留；ACI0357只完成三个前端后继缺陷的自测，exact新候选独立复核、获准运行对齐和实体手机/ASR矩阵及所有者签收待执行，非W11全体验收。",
+      "next_action": "反重力或其他未实施AI按ACI0357 exact候选/Parent独立复核QR解码、采纳身份和显式超时重试；运行对齐后协调用户手机实测，最后所有者签收；全V1其余依赖保持。",
       "historical_claims": [
         {
           "work_item_ref": {
