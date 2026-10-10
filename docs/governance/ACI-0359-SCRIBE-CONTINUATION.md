@@ -1,6 +1,6 @@
 # ACI-0359：停止冲突与续问诊追加
 
-状态：DRAFT / IMPLEMENTED / 本地测试候选，待独立复核。实施者 codex@host；Parent/review_base `5b10c3dd78598deea6ef618182805ecfbb148364`。映射交付计划 W11；整体 W11 与 GO_LIVE_WITHHELD 保持。旧候选/VR/AP/运行历史不覆盖。
+状态：DRAFT / IMPLEMENTED / 本地测试候选，待独立复核。实施者 codex@host；Parent `f0cd4c73c957b6b302a6722789ba4daa0f8b35ca`；review_base `5b10c3dd78598deea6ef618182805ecfbb148364`。映射交付计划 W11；整体 W11 与 GO_LIVE_WITHHELD 保持。旧候选/VR/AP/运行历史不覆盖。
 
 ## 现场证据与诊断
 
@@ -42,3 +42,5 @@ Medplum临床事实、Integration录音/AI工作层、ERP经营事实归属保�
 ## 回滚
 
 回滚须使用受控新发布回到已知基线并停用续问诊追加入口，保留已保存草稿、原每段AI提炼/审计和音频生命周期；不删除临床记录、迁移、历史候选或手工改写线上dist。旧基线存在本报告缺陷，不能宣称回退后功能正常。
+
+首次f0cd候选的证据换行规范化问题已记录在0359-git-byte-repair；原SHA保留，不供验收。后继只给本轮新证据追加既有raw字节规则并重新核所有Git blob；不改业务结果和旧规则。

@@ -1,0 +1,70 @@
+{
+  "work_item_id": "ACI-0359",
+  "candidate_sha": "f0cd4c73c957b6b302a6722789ba4daa0f8b35ca",
+  "tree_sha": "6a8c472014ed734232505a46ef8e3374c96c8481",
+  "build_started_from_clean_exact_candidate": true,
+  "build_finished_clean": true,
+  "command": [
+    "corepack",
+    "pnpm",
+    "build"
+  ],
+  "exit_code": 0,
+  "log_sha256": "49b99e946075bab7bd563c8413fe8f9e68f033adcdc7d4b7ba2896108c06280e",
+  "artifacts": [
+    {
+      "path": "apps/doctor-web/dist/assets/index-B-TF3dqp.js",
+      "sha256": "472b65a4dd6fbd43611175a500f4a3bfbdb28e2c3bb65c39539cc1ee45f21aba",
+      "bytes": 1033950
+    },
+    {
+      "path": "apps/doctor-web/dist/assets/index-C9oq7CR3.css",
+      "sha256": "8a38e3af19c04893c7cd5209de5e9ef0f2eb56e88557a74bbf78c0598fe22084",
+      "bytes": 200221
+    },
+    {
+      "path": "apps/doctor-web/dist/assets/pdf-DQ-_qi0O.js",
+      "sha256": "8862c86fc3ac9037ad2a54026fc2080d42fed3c68fa9ddd58e385b3caf305dd1",
+      "bytes": 430880
+    },
+    {
+      "path": "apps/doctor-web/dist/assets/pdf.worker.min-CjEcRF4W.mjs",
+      "sha256": "9536359f1b8367850d485731ca1d5e45c159a7b7a0912325e539937aa21ceb18",
+      "bytes": 1264342
+    },
+    {
+      "path": "apps/doctor-web/dist/assets/src-BXlfrOXB.js",
+      "sha256": "01d934ebe22fcddc7adfe2b8b79b8e477881abfa522791d17175d170bbee571c",
+      "bytes": 17238
+    },
+    {
+      "path": "apps/doctor-web/dist/assets/tesseract-core-lstm.wasm-DhgzXyTR.js",
+      "sha256": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680",
+      "bytes": 3896484
+    },
+    {
+      "path": "apps/doctor-web/dist/assets/worker.min-32WLk7pY.js",
+      "sha256": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d",
+      "bytes": 111307
+    },
+    {
+      "path": "apps/doctor-web/dist/drug-import-ocr/v1/chi_sim.traineddata.gz",
+      "sha256": "b8a23f10c7de500891eb458a8adc9cc58ab7f242f08b7d149f5e9aea4ad5db7c",
+      "bytes": 1718768
+    },
+    {
+      "path": "apps/doctor-web/dist/drug-import-ocr/v1/eng.traineddata.gz",
+      "sha256": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+      "bytes": 2952873
+    },
+    {
+      "path": "apps/doctor-web/dist/index.html",
+      "sha256": "0a0d400ba0077436fb47694df97da92d15530784ecb4ce520e96fc7f7aaa1df7",
+      "bytes": 450
+    }
+  ],
+  "capture_repository_dist_sha256": "97198b523f8faacb1ce5d10267106fcabac35d9d34c768ed23072ec544c93dd0",
+  "runtime_image_built_or_deployed": false,
+  "independent_acceptance": false,
+  "integrity_sha256": "98fa0708fc718bf564c79acc454c703df4e2702dded53cb4cf37bcd67c4cfb09"
+}

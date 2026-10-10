@@ -204,3 +204,7 @@ docs/governance/ACI-0322-NEXT-TASK-PREPARATION.md -whitespace -text
 
 .agents/work-items/evidence/ACI-0358-* -text -whitespace
 .agents/work-items/evidence/ACI-0358-*/** -text -whitespace
+
+# ACI-0359: preserve new raw log and receipt bytes across Git checkout.
+.agents/work-items/evidence/ACI-0359-* -text -whitespace
+.agents/work-items/evidence/ACI-0359-*/** -text -whitespace

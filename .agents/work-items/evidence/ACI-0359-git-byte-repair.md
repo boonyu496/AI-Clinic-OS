@@ -1,0 +1,1 @@
+First candidate f0cd4c73c957b6b302a6722789ba4daa0f8b35ca preserved; NOT_REVIEW_READY because new raw evidence CRLF was normalized in Git. Successor adds only own evidence byte attributes plus refreshed raw refs. Business source and test behavior unchanged.

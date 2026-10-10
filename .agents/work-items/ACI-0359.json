@@ -41,31 +41,7 @@
     ".agents/work-items/agent-outputs/ACI-0359.json",
     ".agents/work-items/handoffs/ACI-0359.md",
     ".agents/work-items/evidence/ACI-0359-*",
-    ".agents/work-items/ACI-0359.json",
-    ".agents/work-items/task-requests/ACI-0359.json",
-    ".agents/work-items/agent-outputs/ACI-0359.json",
-    ".agents/work-items/handoffs/ACI-0359.md",
-    ".agents/work-items/evidence/ACI-0359-*",
-    ".agents/work-items/ACI-0359.json",
-    ".agents/work-items/task-requests/ACI-0359.json",
-    ".agents/work-items/agent-outputs/ACI-0359.json",
-    ".agents/work-items/handoffs/ACI-0359.md",
-    ".agents/work-items/evidence/ACI-0359-*",
-    ".agents/work-items/ACI-0359.json",
-    ".agents/work-items/task-requests/ACI-0359.json",
-    ".agents/work-items/agent-outputs/ACI-0359.json",
-    ".agents/work-items/handoffs/ACI-0359.md",
-    ".agents/work-items/evidence/ACI-0359-*",
-    ".agents/work-items/ACI-0359.json",
-    ".agents/work-items/task-requests/ACI-0359.json",
-    ".agents/work-items/agent-outputs/ACI-0359.json",
-    ".agents/work-items/handoffs/ACI-0359.md",
-    ".agents/work-items/evidence/ACI-0359-*",
-    ".agents/work-items/ACI-0359.json",
-    ".agents/work-items/task-requests/ACI-0359.json",
-    ".agents/work-items/agent-outputs/ACI-0359.json",
-    ".agents/work-items/handoffs/ACI-0359.md",
-    ".agents/work-items/evidence/ACI-0359-*",
+    ".gitattributes",
     ".agents/work-items/ACI-0359.json",
     ".agents/work-items/task-requests/ACI-0359.json",
     ".agents/work-items/agent-outputs/ACI-0359.json",
@@ -92,11 +68,11 @@
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0359.json",
-    "integrity_sha256": "d656ca5ad7e044e376694ee32ddc6becc0b1b62ad5c989513a69aa0011bf3818"
+    "integrity_sha256": "9b43e3614132d49d23dcf1c507f7e2e63a5dadeb28a3ba86b47821466fec1c95"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0359.json",
-    "integrity_sha256": "e932eeb67b3d872df3a30e677f3e5616641dad74cdd3b47e36aa6a289d81dd87"
+    "integrity_sha256": "08d046d9b7c0e1bcf9cfd869f444dd708c1013ee35d0315a726cf03bc542ab65"
   },
-  "integrity_sha256": "6ccd8ecd21ac5e44c35c47b62e0f5fc6bf6ff6efb17c6b0ffd9f1097c6fbb268"
+  "integrity_sha256": "be4c0ae32d5efa8de057e4ad4eee4ec1b4ce19a68539bd1f06235e7a209a51a8"
 }

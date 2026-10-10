@@ -530,7 +530,7 @@
   "artifacts": [
     {
       "uri": "repo://docs/governance/ACI-0359-SCRIBE-CONTINUATION.md",
-      "integrity_sha256": "78d95ef7e3799bbd1db4aabf3641f35024887bab14b3dc9ad94b02973c4f8ece"
+      "integrity_sha256": "b5ecae6abff1df67818e401ff5d13cd691b0e03aa14c12acd4671e9448aadc15"
     }
   ],
   "runtime_evidence_ref": {
@@ -543,5 +543,5 @@
   "independent_acceptance": false,
   "deployment_performed": false,
   "go_live": "WITHHELD",
-  "integrity_sha256": "63263615ec1692e197e2c9ef75de5fb4646f6fd9d29488dc1ee3bb5633c01b3f"
+  "integrity_sha256": "d92aee19bbf19912ed6b9031515f77e59bcd0db953e2987517ffe23e7130a821"
 }

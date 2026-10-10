@@ -32,7 +32,7 @@
   "evidence": [
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0359-implementation-tests.json",
-      "integrity_sha256": "6119cab3927b9bcabbafa6d80b6bab138b0463301b64cc1de893b3f1c4abf2cc",
+      "integrity_sha256": "a131672c9307adf28823437b9aa10430851b4047ba1392e4fcac173d96cf4912",
       "kind": "test",
       "classification": "NO_PATIENT_DATA",
       "note": "Implementer regressions and real isolated PostgreSQL; device/provider/independent gates pending."
@@ -69,14 +69,14 @@
   "artifacts": [
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0359-implementation-tests.json",
-      "integrity_sha256": "6119cab3927b9bcabbafa6d80b6bab138b0463301b64cc1de893b3f1c4abf2cc",
+      "integrity_sha256": "a131672c9307adf28823437b9aa10430851b4047ba1392e4fcac173d96cf4912",
       "kind": "test",
       "classification": "NO_PATIENT_DATA",
       "note": "Implementer regressions and real isolated PostgreSQL; device/provider/independent gates pending."
     },
     {
       "uri": "repo://docs/governance/ACI-0359-SCRIBE-CONTINUATION.md",
-      "integrity_sha256": "78d95ef7e3799bbd1db4aabf3641f35024887bab14b3dc9ad94b02973c4f8ece",
+      "integrity_sha256": "b5ecae6abff1df67818e401ff5d13cd691b0e03aa14c12acd4671e9448aadc15",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA",
       "note": "Actual sanitized timeline, minimal change, clinical boundaries, limitations and rereview matrix."
@@ -110,14 +110,14 @@
   "segregation_attestation": {
     "implementation_principal_ref": {
       "uri": "repo://.agents/work-items/evidence/ACI-0359-implementation-tests.json",
-      "integrity_sha256": "6119cab3927b9bcabbafa6d80b6bab138b0463301b64cc1de893b3f1c4abf2cc",
+      "integrity_sha256": "a131672c9307adf28823437b9aa10430851b4047ba1392e4fcac173d96cf4912",
       "kind": "test",
       "classification": "NO_PATIENT_DATA",
       "note": "Implementer regressions and real isolated PostgreSQL; device/provider/independent gates pending."
     },
     "validation_principal_ref": {
       "uri": "repo://docs/governance/ACI-0359-SCRIBE-CONTINUATION.md",
-      "integrity_sha256": "78d95ef7e3799bbd1db4aabf3641f35024887bab14b3dc9ad94b02973c4f8ece",
+      "integrity_sha256": "b5ecae6abff1df67818e401ff5d13cd691b0e03aa14c12acd4671e9448aadc15",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA",
       "note": "Actual sanitized timeline, minimal change, clinical boundaries, limitations and rereview matrix."
@@ -131,5 +131,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "d092c2046f9f3a4eb01a6dfce6b53f82687180510ed416251d9bcd46fa682a26"
+  "integrity_sha256": "5007817baddbf2c1fcbdce9e4bdd83ea26647227365def0d7b5fcad956dc2422"
 }

@@ -4401,7 +4401,11 @@
         ".agents/work-items/evidence/ACI-0359-tests/ledger-delivery.json",
         ".agents/work-items/evidence/ACI-0359-tests/ledger-delivery.txt",
         ".agents/work-items/evidence/ACI-0359-tests/work-items-final.json",
-        ".agents/work-items/evidence/ACI-0359-tests/work-items-final.txt"
+        ".agents/work-items/evidence/ACI-0359-tests/work-items-final.txt",
+        ".agents/work-items/evidence/ACI-0359-git-byte-repair.md",
+        ".agents/work-items/evidence/ACI-0359-superseded-f0cd-candidate.json",
+        ".agents/work-items/evidence/ACI-0359-superseded-f0cd-exact-clean-build.json",
+        ".agents/work-items/evidence/ACI-0359-superseded-f0cd-exact-clean-build.txt"
       ],
       "release_batch_id": "B1",
       "target_environment": "https://clinic.boonai.cn/",
@@ -4422,7 +4426,7 @@
       },
       "implementation_evidence_ref": {
         "uri": "repo://.agents/work-items/evidence/ACI-0359-implementation-tests.json",
-        "integrity_sha256": "6119cab3927b9bcabbafa6d80b6bab138b0463301b64cc1de893b3f1c4abf2cc"
+        "integrity_sha256": "a131672c9307adf28823437b9aa10430851b4047ba1392e4fcac173d96cf4912"
       },
       "candidate_sha": null,
       "validation_ref": null,

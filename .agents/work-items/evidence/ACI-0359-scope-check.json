@@ -1,6 +1,6 @@
 {
   "work_item_id": "ACI-0359",
-  "checked_at": "2026-10-10T21:58:27.252375+08:00",
+  "checked_at": "2026-10-10T22:00:06.790773+08:00",
   "parent_review_base": "5b10c3dd78598deea6ef618182805ecfbb148364",
   "protected_shared_files": 7452,
   "shared_file_mismatches": [],
@@ -10,7 +10,7 @@
   "scope_mismatches": [],
   "exact_coverage": {
     "exit_code": 0,
-    "output": "EXACT_DIFF_COVERAGE=PASS paths=83\n"
+    "output": "EXACT_DIFF_COVERAGE=PASS paths=88\n"
   },
   "business_paths": [
     "apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
@@ -26,5 +26,5 @@
     "services/integration/src/database/clinical-scribe-capture-repository.ts"
   ],
   "independent_acceptance": false,
-  "integrity_sha256": "7e5170bd9df9d18e418dbc31350549d2848a1c2a345e0085609eeca02e9f0d28"
+  "integrity_sha256": "6d96f5373ee7e17b62b47c2d4ee6fb2d42b0b859949842cacb6a981660ef7fe9"
 }
