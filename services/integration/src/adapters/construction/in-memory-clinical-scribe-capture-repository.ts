@@ -393,7 +393,8 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
       run &&
       input.acknowledgement &&
       matchingAck &&
-      input.acknowledgement.commandVersion >= run.acknowledgedCommandVersion
+      input.acknowledgement.commandVersion >= run.acknowledgedCommandVersion &&
+      input.acknowledgement.commandVersion >= run.commandVersion
     ) {
       if (
         input.acknowledgement.commandVersion !== run.commandVersion ||

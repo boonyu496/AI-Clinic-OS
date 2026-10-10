@@ -1,0 +1,5 @@
+$ node .agents/scripts/check-request-fulfillment.mjs
+REQUEST_FULFILLMENT=FAIL
+REQ-W01 implementation artifacts: evidence raw hash mismatch: services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts
+REQ-W11: incomplete implementation evidence
+[ELIFECYCLE] Command failed with exit code 1.

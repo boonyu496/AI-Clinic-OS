@@ -1,0 +1,715 @@
+{
+  "work_item_id": "ACI-0359",
+  "collection": "READ_ONLY_ALLOWLIST_NO_CLINICAL_TEXT",
+  "window": "2026-10-10T20:55:00+08:00 to collection at 21:35-21:38 +08:00",
+  "runtime_started_at": "2026-10-10T12:58:39.594985412Z",
+  "runtime_image": "sha256:14fefbfa6d2eaaae70ca4917257c9ef10e8e19532a3d5a6ae1300d29c85a5336",
+  "current_release": "/opt/clinic-os/releases/candidate-5b10c3dd-20261010",
+  "frontend_entry_sha256": "a369301363e827d61abb91e1ba894f61b8c125f2d6710e3c923da86ef658c396",
+  "capture_repository_sha256": "e7885f88adf1ac5ec61eaac9e4554991fec8359d1b4cba0d0d62559dec607110",
+  "matches_prior_exact_clean_build": true,
+  "requests": {
+    "request_counts": [
+      {
+        "method": "GET",
+        "path": "/v1/clinical-scribe/capture-devices/current",
+        "status": 200,
+        "count": 782
+      },
+      {
+        "method": "GET",
+        "path": "/v1/encounters/{id}/clinical-scribe/session",
+        "status": 200,
+        "count": 782
+      },
+      {
+        "method": "POST",
+        "path": "/v1/clinical-scribe/capture-devices/arm",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "method": "POST",
+        "path": "/v1/clinical-scribe/capture-devices/{id}/heartbeat",
+        "status": 200,
+        "count": 700
+      },
+      {
+        "method": "GET",
+        "path": "/v1/encounters/{id}/clinical-scribe/capability",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "method": "GET",
+        "path": "/v1/encounters/{id}/clinical-scribe/sessions/{id}/capture",
+        "status": 200,
+        "count": 651
+      },
+      {
+        "method": "GET",
+        "path": "/v1/encounters/{id}/clinical-scribe/sessions/{id}/note-draft",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "method": "POST",
+        "path": "/v1/clinical-scribe/capture-devices/active-encounter",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "method": "POST",
+        "path": "/v1/encounters/{id}/clinical-scribe/sessions",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "method": "POST",
+        "path": "/v1/encounters/{id}/clinical-scribe/sessions/{id}/actions",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "method": "POST",
+        "path": "/v1/clinical-scribe/capture-devices/{id}/heartbeat",
+        "status": 409,
+        "count": 6
+      },
+      {
+        "method": "PUT",
+        "path": "/v1/encounters/{id}/clinical-scribe/sessions/{id}/audio-chunks/0",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "method": "PUT",
+        "path": "/v1/encounters/{id}/clinical-scribe/sessions/{id}/audio-chunks/1",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "method": "POST",
+        "path": "/v1/encounters/{id}/clinical-scribe/sessions/{id}/audio/finalize",
+        "status": 200,
+        "count": 2
+      }
+    ],
+    "mutations": [
+      {
+        "time": 1791637621771,
+        "reqId": "525c27be-1b9d-42a3-bce1-d98e3201af23",
+        "method": "POST",
+        "path": "/v1/clinical-scribe/capture-devices/arm",
+        "status": 200,
+        "responseTime": 12.310105000040494
+      },
+      {
+        "time": 1791637740256,
+        "reqId": "4e63f294-4ac9-4a1f-af4c-19546c2f4c5d",
+        "method": "POST",
+        "path": "/v1/clinical-scribe/capture-devices/arm",
+        "status": 200,
+        "responseTime": 17.013064000057057
+      },
+      {
+        "time": 1791637741043,
+        "reqId": "8237d387-86bd-4d85-830d-c64f73ea7316",
+        "method": "POST",
+        "path": "/v1/clinical-scribe/capture-devices/active-encounter",
+        "status": 200,
+        "responseTime": 17.134722999995574
+      },
+      {
+        "time": 1791637751042,
+        "reqId": "2da3aaf2-8616-4185-9401-07f0266196be",
+        "method": "POST",
+        "path": "/v1/encounters/{id}/clinical-scribe/sessions",
+        "status": 200,
+        "responseTime": 69.2969489999814
+      },
+      {
+        "time": 1791637765690,
+        "reqId": "6b2e256c-82b2-4ad4-945a-da2195386954",
+        "method": "POST",
+        "path": "/v1/encounters/{id}/clinical-scribe/sessions/{id}/actions",
+        "status": 200,
+        "responseTime": 21.720683000050485
+      },
+      {
+        "time": 1791637766730,
+        "reqId": "1d1fdf04-54e1-4a12-9a19-837335f366bc",
+        "method": "PUT",
+        "path": "/v1/encounters/{id}/clinical-scribe/sessions/{id}/audio-chunks/0",
+        "status": 200,
+        "responseTime": 39.458219999913126
+      },
+      {
+        "time": 1791637768447,
+        "reqId": "9b4a60fa-9bc5-476e-8cc6-c27ce952a3d2",
+        "method": "PUT",
+        "path": "/v1/encounters/{id}/clinical-scribe/sessions/{id}/audio-chunks/1",
+        "status": 200,
+        "responseTime": 14.66272200003732
+      },
+      {
+        "time": 1791637773123,
+        "reqId": "dab6c7ee-d376-47b1-b9a3-2db7cc015fd3",
+        "method": "POST",
+        "path": "/v1/encounters/{id}/clinical-scribe/sessions/{id}/audio/finalize",
+        "status": 200,
+        "responseTime": 3703.9559979999904
+      },
+      {
+        "time": 1791637797651,
+        "reqId": "bf87ce50-f02b-42db-a5b7-4ad582eb358a",
+        "method": "POST",
+        "path": "/v1/encounters/{id}/clinical-scribe/sessions",
+        "status": 200,
+        "responseTime": 27.568536999984644
+      },
+      {
+        "time": 1791637819884,
+        "reqId": "33ce60cc-2c9b-4718-9d69-c0fc4e9e1fa8",
+        "method": "POST",
+        "path": "/v1/encounters/{id}/clinical-scribe/sessions",
+        "status": 200,
+        "responseTime": 31.31371399993077
+      },
+      {
+        "time": 1791637831024,
+        "reqId": "5c9117b0-37ff-45df-91f7-59490e85588e",
+        "method": "POST",
+        "path": "/v1/encounters/{id}/clinical-scribe/sessions/{id}/actions",
+        "status": 200,
+        "responseTime": 22.09927499992773
+      },
+      {
+        "time": 1791637833699,
+        "reqId": "b7865292-4fb8-490e-a303-d65c03c724a0",
+        "method": "PUT",
+        "path": "/v1/encounters/{id}/clinical-scribe/sessions/{id}/audio-chunks/0",
+        "status": 200,
+        "responseTime": 26.315248999977484
+      },
+      {
+        "time": 1791637839281,
+        "reqId": "405bc58f-554f-4344-85f7-154ff6c1c426",
+        "method": "POST",
+        "path": "/v1/encounters/{id}/clinical-scribe/sessions/{id}/audio/finalize",
+        "status": 200,
+        "responseTime": 4893.80594900006
+      }
+    ],
+    "failures": [
+      {
+        "time": 1791637766254,
+        "reqId": "0b8767fd-5f5d-4ac6-9383-5d72346b0a17",
+        "method": "POST",
+        "path": "/v1/clinical-scribe/capture-devices/{id}/heartbeat",
+        "status": 409,
+        "responseTime": 8.556530999951065
+      },
+      {
+        "time": 1791637767255,
+        "reqId": "78fe767e-88af-4a4e-9339-bfca98be38b1",
+        "method": "POST",
+        "path": "/v1/clinical-scribe/capture-devices/{id}/heartbeat",
+        "status": 409,
+        "responseTime": 9.274632000015117
+      },
+      {
+        "time": 1791637768252,
+        "reqId": "0573217d-c46c-47c8-a344-5bfc32f3f759",
+        "method": "POST",
+        "path": "/v1/clinical-scribe/capture-devices/{id}/heartbeat",
+        "status": 409,
+        "responseTime": 8.898234999971464
+      },
+      {
+        "time": 1791637831257,
+        "reqId": "ff6bd195-94b1-4e99-aad0-7432ce5f1452",
+        "method": "POST",
+        "path": "/v1/clinical-scribe/capture-devices/{id}/heartbeat",
+        "status": 409,
+        "responseTime": 8.3654010000173
+      },
+      {
+        "time": 1791637832260,
+        "reqId": "c37ee83b-830b-4197-a0c2-09406c7b0abe",
+        "method": "POST",
+        "path": "/v1/clinical-scribe/capture-devices/{id}/heartbeat",
+        "status": 409,
+        "responseTime": 11.272321999887936
+      },
+      {
+        "time": 1791637833267,
+        "reqId": "b2a14d61-09b3-4687-8d5c-c8ffdb07f29d",
+        "method": "POST",
+        "path": "/v1/clinical-scribe/capture-devices/{id}/heartbeat",
+        "status": 409,
+        "responseTime": 8.858318999991752
+      }
+    ],
+    "slow_requests": [
+      {
+        "time": 1791637773123,
+        "reqId": "dab6c7ee-d376-47b1-b9a3-2db7cc015fd3",
+        "method": "POST",
+        "path": "/v1/encounters/{id}/clinical-scribe/sessions/{id}/audio/finalize",
+        "status": 200,
+        "responseTime": 3703.9559979999904
+      },
+      {
+        "time": 1791637839281,
+        "reqId": "405bc58f-554f-4344-85f7-154ff6c1c426",
+        "method": "POST",
+        "path": "/v1/encounters/{id}/clinical-scribe/sessions/{id}/audio/finalize",
+        "status": 200,
+        "responseTime": 4893.80594900006
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "kind": "run",
+      "session": "220e0dfa98c90ed7ab348380dd03587b",
+      "state": "DRAFT_READY",
+      "command": "STOP",
+      "command_version": 2,
+      "ack_version": 2,
+      "active_ms": 119476,
+      "failure": null,
+      "created": "2026-10-10T13:09:11.035+00:00",
+      "updated": "2026-10-10T13:09:29.426+00:00"
+    },
+    {
+      "kind": "run",
+      "session": "420c0e0da17908b0e7b913890a11813f",
+      "state": "FAILED",
+      "command": null,
+      "command_version": 1,
+      "ack_version": 0,
+      "active_ms": 0,
+      "failure": "CAPTURE_COMMAND_TIMEOUT",
+      "created": "2026-10-10T13:09:57.647+00:00",
+      "updated": "2026-10-10T13:10:08.254+00:00"
+    },
+    {
+      "kind": "run",
+      "session": "1edb8ec96666f74757906b4c2309f210",
+      "state": "DRAFT_READY",
+      "command": "STOP",
+      "command_version": 2,
+      "ack_version": 2,
+      "active_ms": 66320,
+      "failure": null,
+      "created": "2026-10-10T13:10:19.876+00:00",
+      "updated": "2026-10-10T13:10:34.394+00:00"
+    },
+    {
+      "kind": "audit",
+      "session": null,
+      "event": "CAPTURE_DEVICE_REARMED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:05:00.88818+00:00",
+      "correlation": "8b3f0dfc-a90e-42a8-b2b8-114983337cda"
+    },
+    {
+      "kind": "audit",
+      "session": null,
+      "event": "CAPTURE_DEVICE_REARMED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:05:01.076906+00:00",
+      "correlation": "a7530319-ddde-4d85-9fe9-3e88af7ccd20"
+    },
+    {
+      "kind": "audit",
+      "session": "1319c49fde044eb074af37af1cf16e00",
+      "event": "CAPTURE_INTERRUPTED",
+      "outcome": "SUCCEEDED",
+      "failure": "CAPTURE_COMMAND_TIMEOUT",
+      "time": "2026-10-10T13:05:01.135855+00:00",
+      "correlation": "24aab3d0-e10a-4818-b1bd-4d6dc766586d"
+    },
+    {
+      "kind": "audit",
+      "session": null,
+      "event": "CAPTURE_DEVICE_REARMED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:05:49.539847+00:00",
+      "correlation": "a90b47c1-cc49-43ac-9a86-ba0bdf11d256"
+    },
+    {
+      "kind": "audit",
+      "session": null,
+      "event": "CAPTURE_ENCOUNTER_BOUND",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:06:29.926789+00:00",
+      "correlation": "bdd71df8-309e-45d3-b695-252d7b8ca0af"
+    },
+    {
+      "kind": "audit",
+      "session": "1319c49fde044eb074af37af1cf16e00",
+      "event": "CAPTURE_INTERRUPTED",
+      "outcome": "SUCCEEDED",
+      "failure": "CAPTURE_ENCOUNTER_CHANGED",
+      "time": "2026-10-10T13:06:29.926789+00:00",
+      "correlation": "bdd71df8-309e-45d3-b695-252d7b8ca0af"
+    },
+    {
+      "kind": "audit",
+      "session": null,
+      "event": "CAPTURE_DEVICE_ARMED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:07:01.766108+00:00",
+      "correlation": "525c27be-1b9d-42a3-bce1-d98e3201af23"
+    },
+    {
+      "kind": "audit",
+      "session": null,
+      "event": "CAPTURE_DEVICE_ARMED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:09:00.249019+00:00",
+      "correlation": "4e63f294-4ac9-4a1f-af4c-19546c2f4c5d"
+    },
+    {
+      "kind": "audit",
+      "session": null,
+      "event": "CAPTURE_ENCOUNTER_BOUND",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:09:01.037582+00:00",
+      "correlation": "8237d387-86bd-4d85-830d-c64f73ea7316"
+    },
+    {
+      "kind": "audit",
+      "session": "220e0dfa98c90ed7ab348380dd03587b",
+      "event": "SESSION_STARTED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:09:11.014+00:00",
+      "correlation": "2da3aaf2-8616-4185-9401-07f0266196be"
+    },
+    {
+      "kind": "audit",
+      "session": "220e0dfa98c90ed7ab348380dd03587b",
+      "event": "CAPTURE_START_REQUESTED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:09:11.035846+00:00",
+      "correlation": "2da3aaf2-8616-4185-9401-07f0266196be"
+    },
+    {
+      "kind": "audit",
+      "session": "220e0dfa98c90ed7ab348380dd03587b",
+      "event": "SESSION_STOPPED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:09:25.681+00:00",
+      "correlation": "6b2e256c-82b2-4ad4-945a-da2195386954"
+    },
+    {
+      "kind": "audit",
+      "session": "220e0dfa98c90ed7ab348380dd03587b",
+      "event": "CAPTURE_STOP_REQUESTED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:09:25.686431+00:00",
+      "correlation": "6b2e256c-82b2-4ad4-945a-da2195386954"
+    },
+    {
+      "kind": "audit",
+      "session": "220e0dfa98c90ed7ab348380dd03587b",
+      "event": "CAPTURE_AUDIO_CHUNK_STORED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:09:26.714857+00:00",
+      "correlation": "1d1fdf04-54e1-4a12-9a19-837335f366bc"
+    },
+    {
+      "kind": "audit",
+      "session": "220e0dfa98c90ed7ab348380dd03587b",
+      "event": "CAPTURE_AUDIO_CHUNK_STORED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:09:28.440463+00:00",
+      "correlation": "9b4a60fa-9bc5-476e-8cc6-c27ce952a3d2"
+    },
+    {
+      "kind": "audit",
+      "session": "220e0dfa98c90ed7ab348380dd03587b",
+      "event": "SESSION_AUDIO_UPLOADED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:09:29.438505+00:00",
+      "correlation": "dab6c7ee-d376-47b1-b9a3-2db7cc015fd3"
+    },
+    {
+      "kind": "audit",
+      "session": "220e0dfa98c90ed7ab348380dd03587b",
+      "event": "AUDIO_SEALED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:09:29.481236+00:00",
+      "correlation": "dab6c7ee-d376-47b1-b9a3-2db7cc015fd3"
+    },
+    {
+      "kind": "audit",
+      "session": "220e0dfa98c90ed7ab348380dd03587b",
+      "event": "TRANSCRIPT_INGESTED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:09:32.306764+00:00",
+      "correlation": "dab6c7ee-d376-47b1-b9a3-2db7cc015fd3"
+    },
+    {
+      "kind": "audit",
+      "session": "220e0dfa98c90ed7ab348380dd03587b",
+      "event": "STORAGE_DELETED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:09:32.317+00:00",
+      "correlation": "dab6c7ee-d376-47b1-b9a3-2db7cc015fd3"
+    },
+    {
+      "kind": "audit",
+      "session": "220e0dfa98c90ed7ab348380dd03587b",
+      "event": "DRAFTING_STARTED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:09:32.320712+00:00",
+      "correlation": "dab6c7ee-d376-47b1-b9a3-2db7cc015fd3"
+    },
+    {
+      "kind": "audit",
+      "session": "220e0dfa98c90ed7ab348380dd03587b",
+      "event": "TRANSCRIPT_VIEWED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:09:32.330286+00:00",
+      "correlation": "dab6c7ee-d376-47b1-b9a3-2db7cc015fd3"
+    },
+    {
+      "kind": "audit",
+      "session": "220e0dfa98c90ed7ab348380dd03587b",
+      "event": "NOTE_DRAFT_GENERATED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:09:33.112917+00:00",
+      "correlation": "dab6c7ee-d376-47b1-b9a3-2db7cc015fd3"
+    },
+    {
+      "kind": "audit",
+      "session": "220e0dfa98c90ed7ab348380dd03587b",
+      "event": "DRAFT_READY",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:09:33.11847+00:00",
+      "correlation": "dab6c7ee-d376-47b1-b9a3-2db7cc015fd3"
+    },
+    {
+      "kind": "audit",
+      "session": "420c0e0da17908b0e7b913890a11813f",
+      "event": "SESSION_STARTED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:09:57.63+00:00",
+      "correlation": "bf87ce50-f02b-42db-a5b7-4ad582eb358a"
+    },
+    {
+      "kind": "audit",
+      "session": "420c0e0da17908b0e7b913890a11813f",
+      "event": "CAPTURE_START_REQUESTED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:09:57.647244+00:00",
+      "correlation": "bf87ce50-f02b-42db-a5b7-4ad582eb358a"
+    },
+    {
+      "kind": "audit",
+      "session": "420c0e0da17908b0e7b913890a11813f",
+      "event": "CAPTURE_INTERRUPTED",
+      "outcome": "SUCCEEDED",
+      "failure": "CAPTURE_COMMAND_TIMEOUT",
+      "time": "2026-10-10T13:10:07.718283+00:00",
+      "correlation": "225e2f8f-bf88-4d38-ba72-aa3f09540471"
+    },
+    {
+      "kind": "audit",
+      "session": null,
+      "event": "CAPTURE_DEVICE_RECOVERED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:10:08.254178+00:00",
+      "correlation": "8e826282-13c7-4a35-a4d4-d7c82e2c6df3"
+    },
+    {
+      "kind": "audit",
+      "session": "420c0e0da17908b0e7b913890a11813f",
+      "event": "CAPTURE_START_ABANDONED",
+      "outcome": "SUCCEEDED",
+      "failure": "CAPTURE_COMMAND_TIMEOUT",
+      "time": "2026-10-10T13:10:08.254178+00:00",
+      "correlation": "8e826282-13c7-4a35-a4d4-d7c82e2c6df3"
+    },
+    {
+      "kind": "audit",
+      "session": "1edb8ec96666f74757906b4c2309f210",
+      "event": "SESSION_STARTED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:10:19.86+00:00",
+      "correlation": "33ce60cc-2c9b-4718-9d69-c0fc4e9e1fa8"
+    },
+    {
+      "kind": "audit",
+      "session": "1edb8ec96666f74757906b4c2309f210",
+      "event": "CAPTURE_START_REQUESTED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:10:19.876236+00:00",
+      "correlation": "33ce60cc-2c9b-4718-9d69-c0fc4e9e1fa8"
+    },
+    {
+      "kind": "audit",
+      "session": "1edb8ec96666f74757906b4c2309f210",
+      "event": "SESSION_STOPPED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:10:31.012+00:00",
+      "correlation": "5c9117b0-37ff-45df-91f7-59490e85588e"
+    },
+    {
+      "kind": "audit",
+      "session": "1edb8ec96666f74757906b4c2309f210",
+      "event": "CAPTURE_STOP_REQUESTED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:10:31.020244+00:00",
+      "correlation": "5c9117b0-37ff-45df-91f7-59490e85588e"
+    },
+    {
+      "kind": "audit",
+      "session": "1edb8ec96666f74757906b4c2309f210",
+      "event": "CAPTURE_AUDIO_CHUNK_STORED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:10:33.688463+00:00",
+      "correlation": "b7865292-4fb8-490e-a303-d65c03c724a0"
+    },
+    {
+      "kind": "audit",
+      "session": "1edb8ec96666f74757906b4c2309f210",
+      "event": "SESSION_AUDIO_UPLOADED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:10:34.402768+00:00",
+      "correlation": "405bc58f-554f-4344-85f7-154ff6c1c426"
+    },
+    {
+      "kind": "audit",
+      "session": "1edb8ec96666f74757906b4c2309f210",
+      "event": "AUDIO_SEALED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:10:34.412919+00:00",
+      "correlation": "405bc58f-554f-4344-85f7-154ff6c1c426"
+    },
+    {
+      "kind": "audit",
+      "session": "1edb8ec96666f74757906b4c2309f210",
+      "event": "TRANSCRIPT_INGESTED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:10:38.749486+00:00",
+      "correlation": "405bc58f-554f-4344-85f7-154ff6c1c426"
+    },
+    {
+      "kind": "audit",
+      "session": "1edb8ec96666f74757906b4c2309f210",
+      "event": "STORAGE_DELETED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:10:38.756+00:00",
+      "correlation": "405bc58f-554f-4344-85f7-154ff6c1c426"
+    },
+    {
+      "kind": "audit",
+      "session": "1edb8ec96666f74757906b4c2309f210",
+      "event": "DRAFTING_STARTED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:10:38.759002+00:00",
+      "correlation": "405bc58f-554f-4344-85f7-154ff6c1c426"
+    },
+    {
+      "kind": "audit",
+      "session": "1edb8ec96666f74757906b4c2309f210",
+      "event": "TRANSCRIPT_VIEWED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:10:38.767617+00:00",
+      "correlation": "405bc58f-554f-4344-85f7-154ff6c1c426"
+    },
+    {
+      "kind": "audit",
+      "session": "1edb8ec96666f74757906b4c2309f210",
+      "event": "NOTE_DRAFT_GENERATED",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:10:39.273003+00:00",
+      "correlation": "405bc58f-554f-4344-85f7-154ff6c1c426"
+    },
+    {
+      "kind": "audit",
+      "session": "1edb8ec96666f74757906b4c2309f210",
+      "event": "DRAFT_READY",
+      "outcome": "SUCCEEDED",
+      "failure": null,
+      "time": "2026-10-10T13:10:39.278098+00:00",
+      "correlation": "405bc58f-554f-4344-85f7-154ff6c1c426"
+    },
+    {
+      "kind": "session",
+      "session": "220e0dfa98c90ed7ab348380dd03587b",
+      "status": "STOPPED",
+      "storage": "DELETED",
+      "version": 2,
+      "start": "2026-10-10T13:09:11.014+00:00",
+      "stop": "2026-10-10T13:09:25.681+00:00"
+    },
+    {
+      "kind": "session",
+      "session": "420c0e0da17908b0e7b913890a11813f",
+      "status": "STOPPED",
+      "storage": "READY",
+      "version": 2,
+      "start": "2026-10-10T13:09:57.63+00:00",
+      "stop": "2026-10-10T13:10:08.254+00:00"
+    },
+    {
+      "kind": "session",
+      "session": "1edb8ec96666f74757906b4c2309f210",
+      "status": "STOPPED",
+      "storage": "DELETED",
+      "version": 2,
+      "start": "2026-10-10T13:10:19.86+00:00",
+      "stop": "2026-10-10T13:10:31.012+00:00"
+    }
+  ],
+  "not_collected": [
+    "patient identity or medical text",
+    "audio/transcript/draft field contents",
+    "secrets/environment/token",
+    "browser-local state before first successful recording"
+  ],
+  "deployment_performed_this_turn": false,
+  "integrity_sha256": "ca849a1d6a9098c2cffb61c5dd72f645db2a2d6a11cb7be3500b67d8606c7e8d"
+}

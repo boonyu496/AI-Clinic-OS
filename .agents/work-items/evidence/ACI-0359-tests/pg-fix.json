@@ -1,0 +1,12 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--filter",
+    "@ai-clinic/integration",
+    "test",
+    "src/database/clinical-scribe-capture-binding.postgres.test.ts"
+  ],
+  "exit_code": 0,
+  "log": "repo://.agents/work-items/evidence/ACI-0359-tests/pg-fix.txt"
+}

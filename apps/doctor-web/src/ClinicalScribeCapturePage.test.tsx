@@ -225,6 +225,7 @@ afterEach(() => {
   FakeMediaRecorder.deferStop = false;
   FakeMediaRecorder.deferredStops.splice(0).forEach((emit) => emit());
   cleanup();
+  vi.restoreAllMocks();
   vi.clearAllMocks();
   // 恢复 visibilityState（测试 6 会修改它）
   Object.defineProperty(document, "visibilityState", {
@@ -1025,3 +1026,94 @@ describe("ACI0358 page presence", () => {
     expect(FakeMediaRecorder.starts).toBe(0);
   });
 });
+
+it(
+  "ACI0359 starts the next segment in the same encounter after finalize without an empty heartbeat",
+  { timeout: 12000 },
+  async () => {
+    await startBoundCapture();
+    const stop = { ...START_CMD, version: 2, action: "STOP" as CommandAction };
+    api.heartbeatClinicalScribeCaptureDevice.mockResolvedValue({
+      device: boundDevice(),
+      run: captureRun(stop),
+    });
+    await waitFor(
+      () => expect(api.finalizeClinicalScribeCapture).toHaveBeenCalledTimes(1),
+      { timeout: HB_TIMEOUT },
+    );
+    await waitFor(() =>
+      expect(screen.getByText(/本次录音已处理完成/)).toBeTruthy(),
+    );
+    const next = { ...START_CMD, sessionId: "session-002" };
+    api.heartbeatClinicalScribeCaptureDevice.mockResolvedValue({
+      device: boundDevice(),
+      run: {
+        ...captureRun(next),
+        sessionId: next.sessionId,
+        state: "STARTING",
+      },
+    });
+    await waitFor(() => expect(FakeMediaRecorder.starts).toBe(2), {
+      timeout: HB_TIMEOUT,
+    });
+    expect(screen.getByText("录音中")).toBeTruthy();
+    await waitFor(
+      () =>
+        expect(api.heartbeatClinicalScribeCaptureDevice).toHaveBeenCalledWith(
+          expect.objectContaining({
+            acknowledgement: expect.objectContaining({
+              sessionId: next.sessionId,
+              commandVersion: 1,
+              state: "RECORDING",
+              activeRecordingMs: expect.any(Number),
+            }),
+          }),
+        ),
+      { timeout: HB_TIMEOUT },
+    );
+  },
+);
+
+it(
+  "ACI0359 heartbeat echoes do not count the same recording interval twice",
+  { timeout: 10000 },
+  async () => {
+    let clock = 1000;
+    vi.spyOn(performance, "now").mockImplementation(() => clock);
+    api.heartbeatClinicalScribeCaptureDevice.mockImplementation(
+      async (input) => ({
+        device: boundDevice(),
+        run: {
+          ...captureRun(START_CMD),
+          activeRecordingMs: input.acknowledgement?.activeRecordingMs ?? 0,
+        },
+      }),
+    );
+    render(<ClinicalScribeCapturePage />);
+    fireEvent.click(screen.getByRole("button", { name: /启用麦克风/ }));
+    await waitFor(() => expect(screen.getByText("录音中")).toBeTruthy());
+    clock = 2000;
+    await waitFor(
+      () =>
+        expect(
+          api.heartbeatClinicalScribeCaptureDevice.mock.calls.some(
+            ([i]) => i.acknowledgement?.activeRecordingMs === 1000,
+          ),
+        ).toBe(true),
+      { timeout: HB_TIMEOUT },
+    );
+    const count = api.heartbeatClinicalScribeCaptureDevice.mock.calls.length;
+    clock = 3000;
+    await waitFor(
+      () =>
+        expect(
+          api.heartbeatClinicalScribeCaptureDevice.mock.calls.length,
+        ).toBeGreaterThan(count),
+      { timeout: HB_TIMEOUT },
+    );
+    expect(
+      api.heartbeatClinicalScribeCaptureDevice.mock.calls.at(-1)?.[0]
+        .acknowledgement?.activeRecordingMs,
+    ).toBe(2000);
+  },
+);

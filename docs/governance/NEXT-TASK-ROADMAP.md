@@ -1,5 +1,9 @@
 # AI Clinic OS Next Task Roadmap
 
+## 当前下一项（ACI-0359，2026-10-10）
+
+[现场停止冲突与续问诊追加](ACI-0359-SCRIBE-CONTINUATION.md)新软件候选。旧0358现场日志已读，STOP409/第二段START/时长重复回归复现后修复；不同AI精确候选复核，再获具体发布授权后用户连续三段走查。旧VR/AP与门禁保持，GO_LIVE_WITHHELD。
+
 ## 当前下一项（ACI-0358，2026-10-10）
 
 [W11手机presence与BUSY恢复](ACI-0358-SCRIBE-PRESENCE-RECOVERY.md)已完成本地实施与真实隔离PG回归；反重力按exact SHA/Parent独立复核，具体获准对齐前后端后用户配合手机实跑，最后所有者签收。旧QR/采纳/转写/接受原件和全V1门禁保持，GO_LIVE_WITHHELD。

@@ -1,0 +1,15 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--filter",
+    "@ai-clinic/doctor-web",
+    "test",
+    "src/ClinicalScribeCapturePage.test.tsx",
+    "src/clinical-scribe/working-note-facts.test.ts",
+    "-t",
+    "ACI0359"
+  ],
+  "exit_code": 1,
+  "log": "repo://.agents/work-items/evidence/ACI-0359-tests/web-red.txt"
+}

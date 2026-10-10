@@ -1,0 +1,30 @@
+{
+  "work_item_id": "ACI-0359",
+  "checked_at": "2026-10-10T21:58:27.252375+08:00",
+  "parent_review_base": "5b10c3dd78598deea6ef618182805ecfbb148364",
+  "protected_shared_files": 7452,
+  "shared_file_mismatches": [],
+  "shared_head_unchanged": true,
+  "shared_index_unchanged": true,
+  "schema_and_ref_errors": [],
+  "scope_mismatches": [],
+  "exact_coverage": {
+    "exit_code": 0,
+    "output": "EXACT_DIFF_COVERAGE=PASS paths=83\n"
+  },
+  "business_paths": [
+    "apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
+    "apps/doctor-web/src/ClinicalScribeCapturePage.tsx",
+    "apps/doctor-web/src/RemoteClinicalScribeCard.test.tsx",
+    "apps/doctor-web/src/RemoteClinicalScribeCard.tsx",
+    "apps/doctor-web/src/clinical-scribe/working-note-facts.test.ts",
+    "apps/doctor-web/src/clinical-scribe/working-note-facts.ts",
+    "apps/doctor-web/src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx",
+    "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+    "services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts",
+    "services/integration/src/database/clinical-scribe-capture-binding.postgres.test.ts",
+    "services/integration/src/database/clinical-scribe-capture-repository.ts"
+  ],
+  "independent_acceptance": false,
+  "integrity_sha256": "7e5170bd9df9d18e418dbc31350549d2848a1c2a345e0085609eeca02e9f0d28"
+}

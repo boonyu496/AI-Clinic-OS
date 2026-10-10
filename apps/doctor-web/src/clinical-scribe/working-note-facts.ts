@@ -5,6 +5,11 @@ export interface ScribeWorkingNoteFacts {
   objective?: string;
 }
 
+export interface ScribeWorkingNoteAdoptionOptions {
+  mode: "APPEND";
+  sourceKey: string;
+}
+
 export type ScribeWorkingNoteAdoptionResult =
   | { outcome: "APPLIED" | "ALREADY_PRESENT" }
   | { outcome: "BLOCKED"; message: string };
@@ -62,19 +67,28 @@ export function mergeScribeFactsIntoNote(
     objective: string;
   },
   facts: ScribeWorkingNoteFacts,
+  mode: "FILL_EMPTY" | "APPEND" = "FILL_EMPTY",
 ): {
   subjective: string;
   objective: string;
   changed: boolean;
   filledFromScribe: boolean;
 } {
-  const subjective = current.subjective.trim()
-    ? current.subjective
-    : facts.subjective?.trim() || current.subjective;
-  const objective = current.objective.trim()
-    ? current.objective
-    : facts.objective?.trim() || current.objective;
+  function merge(existing: string, incoming?: string): string {
+    const text = incoming?.trim();
+    if (!text) return existing;
+    if (!existing.trim()) return text;
+    if (mode === "FILL_EMPTY") return existing;
+    // Exact paragraph replay only. Never reconcile conflicting clinical facts.
+    if (("\n\n" + existing + "\n\n").includes("\n\n" + text + "\n\n"))
+      return existing;
+    return `${existing}\n\n${text}`;
+  }
+  const subjective = merge(current.subjective, facts.subjective);
+  const objective = merge(current.objective, facts.objective);
   const filledFromScribe =
+    (mode === "APPEND" &&
+      (subjective !== current.subjective || objective !== current.objective)) ||
     (!current.subjective.trim() && Boolean(facts.subjective?.trim())) ||
     (!current.objective.trim() && Boolean(facts.objective?.trim()));
   return {

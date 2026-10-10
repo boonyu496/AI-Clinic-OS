@@ -1,0 +1,14 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--filter",
+    "@ai-clinic/doctor-web",
+    "test",
+    "src/ClinicalScribeCapturePage.test.tsx",
+    "-t",
+    "heartbeat echoes"
+  ],
+  "exit_code": 1,
+  "log": "repo://.agents/work-items/evidence/ACI-0359-tests/timing-red.txt"
+}

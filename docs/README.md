@@ -241,3 +241,5 @@ AP035301接受exact12b9；[受控激活与完整本地构建工件验证](./gove
 ## 2026-10-10 ACI-0358 W11录音presence后继
 
 [手机presence与BUSY恢复](./governance/ACI-0358-SCRIBE-PRESENCE-RECOVERY.md)为IMPLEMENTED/TESTED候选，待独立复核与实体运行矩阵，非整体/生产验收。
+
+- [ACI-0359 W11停止冲突与续问诊追加](governance/ACI-0359-SCRIBE-CONTINUATION.md) — DRAFT；现场脱敏证据、先红后绿软件后继，待独立复核/实机，未发布。

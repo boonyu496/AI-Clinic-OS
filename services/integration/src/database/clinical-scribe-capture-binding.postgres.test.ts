@@ -767,6 +767,48 @@ withPostgres(
       });
       expect(view.run).not.toHaveProperty("command");
     });
+    it("ACI0359 delivers STOP despite an in-flight previous RECORDING acknowledgement", async () => {
+      await upgrade();
+      await arm();
+      await bind();
+      await seedRun();
+      const ack = {
+        sessionId: oldSessionId,
+        encounterId: "encounter-old",
+        commandVersion: 1,
+        state: "RECORDING" as const,
+        activeRecordingMs: 500,
+      };
+      await repository.heartbeat({
+        ...identity,
+        deviceId,
+        acknowledgement: ack,
+      });
+      await repository.queueCommand({
+        ...identity,
+        sessionId: oldSessionId,
+        encounterId: "encounter-old",
+        action: "STOP",
+        idempotencyKey: "controlled-stop",
+      });
+      const view = await repository.heartbeat({
+        ...identity,
+        deviceId,
+        acknowledgement: { ...ack, activeRecordingMs: 600 },
+      });
+      expect(view.run).toMatchObject({
+        command: { action: "STOP", version: 2 },
+        acknowledgedCommandVersion: 1,
+      });
+      expect(view.device.state).toBe("BUSY");
+      await expect(
+        repository.heartbeat({
+          ...identity,
+          deviceId,
+          acknowledgement: { ...ack, commandVersion: 99 },
+        }),
+      ).rejects.toMatchObject({ code: "CAPTURE_COMMAND_VERSION_CONFLICT" });
+    });
     it("ACI0358 rejects cross-scope recovery", async () => {
       await upgrade();
       await arm();

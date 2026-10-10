@@ -1,0 +1,10 @@
+$ vitest run "src/database/clinical-scribe-capture-binding.postgres.test.ts"
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0359-scribe-continuation/Clinic Management System/services/integration
+
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  21:42:23
+   Duration  5.87s (transform 94ms, setup 0ms, import 174ms, tests 5.49s, environment 0ms)
+

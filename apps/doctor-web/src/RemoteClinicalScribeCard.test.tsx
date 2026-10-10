@@ -300,13 +300,13 @@ describe("RemoteClinicalScribeCard", () => {
     });
     fireEvent.click(screen.getByLabelText("已核对当前患者（合成患者）"));
     fireEvent.click(screen.getByLabelText("已完成告知并取得本次明确同意"));
-    fireEvent.click(screen.getByRole("button", { name: "开始问诊录音" }));
+    fireEvent.click(screen.getByRole("button", { name: "续问诊录音" }));
     await screen.findByText("未提取到可采纳的病历内容，请手动输入或补充录音。");
     expect(
       screen.queryByRole("button", { name: "✓ 已采纳至未确认病历草稿" }),
     ).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "✓ 采纳至病历草稿" }),
+      screen.getByRole("button", { name: "✓ 追加到病历草稿" }),
     ).toBeDisabled();
     expect(screen.queryByText(/上一轮合成提要/u)).not.toBeInTheDocument();
     expect(onAdopt).toHaveBeenCalledTimes(1);
@@ -339,7 +339,7 @@ describe("RemoteClinicalScribeCard", () => {
     });
     fireEvent.click(screen.getByLabelText("已核对当前患者（合成患者）"));
     fireEvent.click(screen.getByLabelText("已完成告知并取得本次明确同意"));
-    fireEvent.click(screen.getByRole("button", { name: "开始问诊录音" }));
+    fireEvent.click(screen.getByRole("button", { name: "续问诊录音" }));
     const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
     fireEvent.click(await screen.findByRole("button", { name: "撤回同意" }));
     await waitFor(() =>
@@ -892,4 +892,124 @@ describe("ACI0358 PC presence recovery", () => {
     fireEvent.click(screen.getByLabelText("已完成告知并取得本次明确同意"));
     expect(screen.getByRole("button", { name: "开始问诊录音" })).toBeDisabled();
   });
+});
+
+it("ACI0359 requires preserving the current extraction, then explicitly continues the same encounter", async () => {
+  const ready = {
+    sessionId: session.id,
+    encounterId: "encounter-1",
+    deviceId: device.id,
+    state: "DRAFT_READY",
+    activeRecordingMs: 1000,
+  };
+  api.getClinicalScribeSessionState.mockResolvedValue({
+    session,
+    capture: ready,
+  });
+  api.getClinicalScribeCaptureRun.mockResolvedValue(ready);
+  api.getClinicalScribeNoteDraft.mockResolvedValue({
+    id: "draft-current",
+    sessionId: session.id,
+    encounterId: "encounter-1",
+    version: 1,
+    fields: [
+      {
+        field: "CHIEF_COMPLAINT",
+        text: "补充合成事实",
+        sourceSpanIds: ["controlled-span"],
+        uncertaintyPreserved: true,
+      },
+    ],
+  });
+  const adopt = vi.fn(() => ({ outcome: "APPLIED" as const }));
+  api.startClinicalScribeSession.mockResolvedValue({
+    ...session,
+    id: "continuation-session",
+    status: "RECORDING",
+    version: 1,
+  });
+  render(
+    <RemoteClinicalScribeCard
+      encounterId="encounter-1"
+      patientCheckLabel="合成患者"
+      onConfirmAdopt={adopt}
+    />,
+  );
+  await screen.findByText("· 主诉：补充合成事实");
+  fireEvent.click(screen.getByLabelText("已核对当前患者（合成患者）"));
+  fireEvent.click(screen.getByLabelText("已完成告知并取得本次明确同意"));
+  expect(screen.getByRole("button", { name: "续问诊录音" })).toBeDisabled();
+  expect(api.startClinicalScribeSession).not.toHaveBeenCalled();
+  fireEvent.click(
+    screen.getByRole("button", { name: "＋ 追加到未确认病历草稿" }),
+  );
+  expect(adopt).toHaveBeenCalledWith(
+    { subjective: "补充合成事实" },
+    {
+      mode: "APPEND",
+      sourceKey: JSON.stringify([
+        "encounter-1",
+        session.id,
+        "draft-current",
+        1,
+      ]),
+    },
+  );
+  fireEvent.click(
+    screen.getByRole("button", { name: "＋ 追加到未确认病历草稿" }),
+  );
+  expect(adopt).toHaveBeenCalledTimes(1);
+  expect(screen.getByRole("button", { name: "续问诊录音" })).toBeEnabled();
+  fireEvent.click(screen.getByRole("button", { name: "续问诊录音" }));
+  await waitFor(() =>
+    expect(api.startClinicalScribeSession).toHaveBeenCalledWith(
+      expect.objectContaining({
+        encounterId: "encounter-1",
+        captureDeviceId: device.id,
+        consent: expect.objectContaining({
+          explicitlyConfirmed: true,
+          materialVersion: material.version,
+        }),
+      }),
+    ),
+  );
+  const second = { ...ready, sessionId: "continuation-session" };
+  api.getClinicalScribeSessionState.mockResolvedValue({
+    session: {
+      ...session,
+      id: second.sessionId,
+      status: "STOPPED",
+      version: 2,
+    },
+    capture: second,
+  });
+  api.getClinicalScribeCaptureRun.mockResolvedValue(second);
+  api.getClinicalScribeNoteDraft.mockResolvedValue({
+    id: "draft-second",
+    sessionId: second.sessionId,
+    encounterId: "encounter-1",
+    version: 1,
+    fields: [
+      {
+        field: "CHIEF_COMPLAINT",
+        text: "第二段合成事实",
+        sourceSpanIds: ["second-span"],
+        uncertaintyPreserved: true,
+      },
+    ],
+  });
+  await screen.findByText("· 主诉：第二段合成事实", {}, { timeout: 2500 });
+  fireEvent.click(screen.getByRole("button", { name: "✓ 追加到病历草稿" }));
+  expect(adopt).toHaveBeenLastCalledWith(
+    { subjective: "第二段合成事实" },
+    {
+      mode: "APPEND",
+      sourceKey: JSON.stringify([
+        "encounter-1",
+        second.sessionId,
+        "draft-second",
+        1,
+      ]),
+    },
+  );
 });

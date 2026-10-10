@@ -78,3 +78,25 @@ describe("scribe working note facts", () => {
     ).toMatchObject({ changed: false, filledFromScribe: false });
   });
 });
+
+it("ACI0359 appends reviewed continuation facts while preserving the first segment and clinician edits", () => {
+  const current = { subjective: "第一段与医生补充", objective: "原查体" };
+  const result = mergeScribeFactsIntoNote(
+    current,
+    { subjective: "续问诊补充", objective: "新查体" },
+    "APPEND",
+  );
+  expect(result).toMatchObject({
+    subjective: "第一段与医生补充\n\n续问诊补充",
+    objective: "原查体\n\n新查体",
+    changed: true,
+    filledFromScribe: true,
+  });
+  expect(
+    mergeScribeFactsIntoNote(
+      result,
+      { subjective: "续问诊补充", objective: "新查体" },
+      "APPEND",
+    ).changed,
+  ).toBe(false);
+});

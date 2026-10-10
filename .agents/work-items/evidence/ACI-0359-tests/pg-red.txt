@@ -1,0 +1,32 @@
+$ vitest run "src/database/clinical-scribe-capture-binding.postgres.test.ts" "-t" "ACI0359"
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0359-scribe-continuation/Clinic Management System/services/integration
+
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts (24 tests | 1 failed | 23 skipped) 384ms
+     × ACI0359 delivers STOP despite an in-flight previous RECORDING acknowledgement 381ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0359 delivers STOP despite an in-flight previous RECORDING acknowledgement
+AppError: 采音命令版本已更新。
+ ❯ src/database/clinical-scribe-capture-repository.ts:887:17
+    885|           !run.command_action
+    886|         )
+    887|           throw new AppError(
+       |                 ^
+    888|             409,
+    889|             "CAPTURE_COMMAND_VERSION_CONFLICT",
+ ❯ PostgresSqlDatabase.transaction src/database/encounter-note-repository.ts:184:22
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts:775:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 skipped (24)
+   Start at  21:38:52
+   Duration  1.32s (transform 91ms, setup 0ms, import 688ms, tests 384ms, environment 0ms)
+
+C:\Users\陈雨\.codex\worktrees\aci0359-scribe-continuation\Clinic Management System\services\integration:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @ai-clinic/integration@0.2.0 test: `vitest run "src/database/clinical-scribe-capture-binding.postgres.test.ts" "-t" "ACI0359"`
+Exit status 1

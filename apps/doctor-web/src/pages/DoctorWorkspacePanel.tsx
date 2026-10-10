@@ -62,6 +62,7 @@ import {
   mergeScribeFactsIntoNote,
   type ScribeWorkingNoteFacts,
   type ScribeWorkingNoteAdoptionResult,
+  type ScribeWorkingNoteAdoptionOptions,
 } from "../clinical-scribe/working-note-facts";
 import {
   billingDisplayState,
@@ -126,6 +127,7 @@ interface ScribeNoteEditor {
   adopt(
     facts: ScribeWorkingNoteFacts,
     encounterId: string,
+    options?: ScribeWorkingNoteAdoptionOptions,
   ): ScribeWorkingNoteAdoptionResult;
 }
 
@@ -162,6 +164,7 @@ function ManualNoteDraft({
   const editVersion = useRef(0);
   const contextVersion = useRef(0);
   const [scribeFilled, setScribeFilled] = useState(false);
+  const appendedSources = useRef(new Set<string>());
   const working = workingKind !== undefined;
   const readOnly =
     formalState === "confirmed" || formalState === "entered_in_error";
@@ -174,6 +177,7 @@ function ManualNoteDraft({
     setDirty(false);
     setFormalState("none");
     setScribeFilled(false);
+    appendedSources.current.clear();
     setWorkingKind(undefined);
     contextVersion.current += 1;
     editVersion.current = 0;
@@ -212,7 +216,7 @@ function ManualNoteDraft({
   }, [encounter.id, onFormalState, onWorkflowState]);
 
   useImperativeHandle(scribeAdoptionRef, () => ({
-    adopt(facts, targetEncounterId) {
+    adopt(facts, targetEncounterId, options) {
       if (targetEncounterId !== encounter.id || draftLoadState !== "ready") {
         return {
           outcome: "BLOCKED",
@@ -227,7 +231,19 @@ function ManualNoteDraft({
             : "病历正在保存或确认，请稍后再采纳。",
         };
       }
-      const merged = mergeScribeFactsIntoNote({ subjective, objective }, facts);
+      if (options && appendedSources.current.has(options.sourceKey))
+        return { outcome: "ALREADY_PRESENT" };
+      const merged = mergeScribeFactsIntoNote(
+        { subjective, objective },
+        facts,
+        options?.mode,
+      );
+      if (
+        options &&
+        Boolean(facts.subjective?.trim() || facts.objective?.trim())
+      ) {
+        appendedSources.current.add(options.sourceKey);
+      }
       if (!merged.changed) {
         const alreadyPresent =
           Boolean(facts.subjective?.trim() || facts.objective?.trim()) &&
@@ -235,7 +251,7 @@ function ManualNoteDraft({
             subjective.trim() === facts.subjective.trim()) &&
           (!facts.objective?.trim() ||
             objective.trim() === facts.objective.trim());
-        return alreadyPresent
+        return alreadyPresent || options?.mode === "APPEND"
           ? { outcome: "ALREADY_PRESENT" }
           : {
               outcome: "BLOCKED",
@@ -2015,10 +2031,11 @@ export function DoctorWorkspacePanel({
           {workspaceState === "ready" && workspace ? (
             <RemoteClinicalScribeCard
               encounterId={workspace.currentEncounter.id}
-              onConfirmAdopt={(facts) =>
+              onConfirmAdopt={(facts, options) =>
                 scribeNoteEditor.current?.adopt(
                   facts,
                   workspace.currentEncounter.id,
+                  options,
                 ) ?? {
                   outcome: "BLOCKED",
                   message: "当前接诊病历编辑器尚未就绪，请稍后重试。",

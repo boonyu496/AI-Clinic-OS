@@ -308,3 +308,73 @@ describe("real workspace scribe adoption", () => {
     expect(screen.getByRole("button", { name: "保存医生草稿" })).toBeEnabled();
   });
 });
+
+it("ACI0359 explicitly appends into a nonempty unconfirmed doctor draft and preserves assessment/plan", async () => {
+  api.getEncounterNoteDraft.mockResolvedValue({
+    subjective: "第一段与医生修改",
+    objective: "原查体",
+    assessment: "医生判断",
+    plan: "医生计划",
+    version: 2,
+    formalState: "blocked",
+  });
+  await showCard();
+  fireEvent.click(
+    screen.getByRole("button", { name: "＋ 追加到未确认病历草稿" }),
+  );
+  await waitFor(() =>
+    expect(api.saveEncounterNoteDraft).toHaveBeenCalledWith(
+      encounter.id,
+      expect.objectContaining({
+        subjective: "第一段与医生修改\n\n合成主诉",
+        objective: "原查体",
+        assessment: "医生判断",
+        plan: "医生计划",
+        expectedVersion: 2,
+      }),
+      expect.any(String),
+    ),
+  );
+  expect(api.confirmEncounterNote).not.toHaveBeenCalled();
+  expect(
+    screen.getByRole("button", { name: "＋ 追加到未确认病历草稿" }),
+  ).toBeDisabled();
+  fireEvent.click(
+    screen.getByRole("button", { name: "＋ 追加到未确认病历草稿" }),
+  );
+  expect(api.saveEncounterNoteDraft).toHaveBeenCalledTimes(1);
+});
+it("ACI0359 append cannot change a confirmed note", async () => {
+  api.getEncounterNoteDraft.mockResolvedValue({
+    subjective: "已确认正文",
+    version: 2,
+    formalState: "confirmed",
+  });
+  await showCard();
+  fireEvent.click(
+    screen.getByRole("button", { name: "＋ 追加到未确认病历草稿" }),
+  );
+  expect(screen.getByLabelText("主诉与现病史")).toHaveValue("已确认正文");
+  expect(api.saveEncounterNoteDraft).not.toHaveBeenCalled();
+  expect(screen.getByText(/已确认病历不能回填/)).toBeInTheDocument();
+});
+it("ACI0359 failed append save retains the combined text for manual retry without confirming", async () => {
+  api.getEncounterNoteDraft.mockResolvedValue({
+    subjective: "原病历",
+    version: 2,
+    formalState: "blocked",
+  });
+  api.saveEncounterNoteDraft.mockRejectedValueOnce(
+    new Error("controlled append save failure"),
+  );
+  await showCard();
+  fireEvent.click(
+    screen.getByRole("button", { name: "＋ 追加到未确认病历草稿" }),
+  );
+  await screen.findByText(/采纳内容已填入，但草稿保存失败/);
+  expect(screen.getByLabelText("主诉与现病史")).toHaveValue(
+    "原病历\n\n合成主诉",
+  );
+  expect(screen.getByRole("button", { name: "保存医生草稿" })).toBeEnabled();
+  expect(api.confirmEncounterNote).not.toHaveBeenCalled();
+});

@@ -133,6 +133,7 @@ export function ClinicalScribeCapturePage({
   const segmentTimerRef = useRef<number | undefined>(undefined);
   const segmentStartedAtRef = useRef<number | undefined>(undefined);
   const accumulatedMsRef = useRef(0);
+  const uploadedAudioMsRef = useRef(0);
   const reportedActiveMsRef = useRef(0);
   const sequenceRef = useRef(0);
   const runRef = useRef<CaptureRunView | undefined>(undefined);
@@ -196,6 +197,17 @@ export function ClinicalScribeCapturePage({
     const parts = segmentPartsRef.current;
     // Detach this segment before stop events; the next recorder owns another buffer.
     recorderRef.current = undefined;
+    if (upload && segmentStartedAtRef.current !== undefined) {
+      accumulatedMsRef.current = Math.min(
+        MAX_ACTIVE_MS,
+        Math.max(
+          reportedActiveMsRef.current,
+          accumulatedMsRef.current +
+            Math.floor(performance.now() - segmentStartedAtRef.current),
+        ),
+      );
+      reportedActiveMsRef.current = accumulatedMsRef.current;
+    }
     segmentStartedAtRef.current = undefined;
     segmentPartsRef.current = [];
     const stopped = new Promise<Blob>((resolve) => {
@@ -236,11 +248,13 @@ export function ClinicalScribeCapturePage({
       if (!captureIsCurrent(epoch, run)) return;
       setChunkCount((prev) => prev + 1);
       sequenceRef.current += 1;
+      uploadedAudioMsRef.current += wav.durationMs;
       accumulatedMsRef.current = Math.min(
         MAX_ACTIVE_MS,
         Math.max(
           reportedActiveMsRef.current,
-          accumulatedMsRef.current + wav.durationMs,
+          accumulatedMsRef.current,
+          uploadedAudioMsRef.current,
         ),
       );
       setActiveMs(accumulatedMsRef.current);
@@ -408,10 +422,7 @@ export function ClinicalScribeCapturePage({
       deviceId: deviceIdRef.current,
     });
     if (!captureIsCurrent(epoch, run)) return;
-    runRef.current = undefined;
-    sequenceRef.current = 0;
-    accumulatedMsRef.current = 0;
-    setActiveMs(0);
+    await resetCapture();
     setState("ready");
     setMessage("本次录音已处理完成，可在电脑端查看 AI 结构化提炼提要。");
   }
@@ -433,6 +444,7 @@ export function ClinicalScribeCapturePage({
     sequenceRef.current = 0;
     accumulatedMsRef.current = 0;
     reportedActiveMsRef.current = 0;
+    uploadedAudioMsRef.current = 0;
     uploadFailureRef.current = undefined;
     setActiveMs(0);
     setChunkCount(0);
@@ -495,9 +507,7 @@ export function ClinicalScribeCapturePage({
         : (result.device.activeEncounterId ?? result.run?.encounterId);
       const bindingChanged = nextEncounter !== activeEncounterRef.current;
       const sessionChanged =
-        result.run &&
-        runRef.current &&
-        result.run.sessionId !== runRef.current.sessionId;
+        result.run && result.run.sessionId !== runRef.current?.sessionId;
       if (bindingChanged || sessionChanged) await resetCapture();
       if (!result.run && runRef.current) await resetCapture();
       if (!result.run && result.device.state === "READY") {
@@ -529,10 +539,17 @@ export function ClinicalScribeCapturePage({
       ) {
         runRef.current = result.run;
         setActiveMs(result.run.activeRecordingMs);
-        accumulatedMsRef.current = Math.max(
-          accumulatedMsRef.current,
-          result.run.activeRecordingMs,
-        );
+        // Server progress includes this live segment; do not add it again
+        // to the segment's starting baseline on the next heartbeat.
+        if (
+          stateRef.current !== "recording" ||
+          segmentStartedAtRef.current === undefined
+        ) {
+          accumulatedMsRef.current = Math.max(
+            accumulatedMsRef.current,
+            result.run.activeRecordingMs,
+          );
+        }
         reportedActiveMsRef.current = Math.max(
           reportedActiveMsRef.current,
           result.run.activeRecordingMs,

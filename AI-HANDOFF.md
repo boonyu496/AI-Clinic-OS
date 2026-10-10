@@ -20736,3 +20736,13 @@ AP035001精确接受0eec72752d06df103b157b75fe4eabb4ea4f893f/Parentc604cb29/revi
 - 检查：前端4红FAIL、真实PG3红FAIL/6PASS历史保留；最终Doctor Web63文件407PASS、相关后端14文件105PASS、真实隔离PG23PASS、25需求合同及全typecheck/build/lint/治理/工单/格式/敏感日志/schema/raw refs/精确范围通过，以原日志为准。lint原38冻结文件129历史诊断不改。最初fixture/投影、交接章节/格式/历史W01raw引用失败记录保留；原领域blob核hash后新custody重定位，原receipt/AP不改，未弱化门禁。
 - 数据/权限/审计/安全：Medplum临床事实、Integration工作态、ERP不变；审计失败恢复整体回滚，旧ack/RESUME/observer不复活退休run，旧同意撤回不释放新run；无迁移/依赖/Provider/正式医疗确认变化。
 - 未执行与下一步：实体PC手机/弱网/后台、真实ASR/LLM、OIDC/FHIR/ERP/E2E与发布全verify未跑（未授权运行/发布及未改相关边界）；mock和隔离PG非生产验收。新exact候选由反重力独立复核，获具体前后端运行对齐授权后用户配合实机，最后owner签收。旧BLOCKED与全V1门禁保留，GO_LIVE_WITHHELD。未push/merge/deploy/SSH/生产DB。建议diagnosing-bugs、karpathy-guidelines，现场复核使用适用浏览器/clinic-production-qa。
+
+
+## codex@host | 2026-10-10T21:55:52.001309+08:00 | ACI-0359 W11现场停止冲突与续问诊追加后继
+
+- 状态：IMPLEMENTED / TESTED / AWAITING_VALIDATION。Parent/review_base 5b10c3dd78598deea6ef618182805ecfbb148364；新exact候选由0359-candidate pin绑定，实施者不自终验，未发布。
+- 目标/结果：现场只读脱敏请求/审计/hash确认两次STOP后各三个409、新段START10秒无ack退休、重复计时；软件已修旧ack竞争、新session完整重置和计时echo累加。新增同Encounter显式续问诊及显式追加到未确认草稿，保留医生原文/判断/计划和每段AI来源。初始手机端不稳定未全因，详见0359-SCRIBE-CONTINUATION。
+- 变更：11个业务/测试文件、0359治理/报告/原始日志、需求总账新后继及旧W01原字节custody。旧候选/VR/AP不改，共享既有业务与index保全。
+- 实际检查：原症状PG红1FAIL、前端红2FAIL、时长红1FAIL保留；最终PG24PASS、后端14文件105PASS、全Doctor Web63文件414PASS；后继主追加操作与最终4文件65PASS。typecheck/build/lint（38冻结文件129历史诊断保持）/敏感日志/治理/25合同/交接/ledger已通过，格式/schema/raw refs/精确diff见scope及最终日志。两项旧按钮名称断言与首次ledger失败保留，修正批准的新文案和原件custody后复验。
+- 数据/权限/安全：Medplum临床事实/Integration工作层/ERP归属保持；无迁移/API字段/依赖/Provider变化；正式确认、原文、tenant/clinic/医生、同意与审计边界保持。仅云只读，无部署/云写库/重启/真实Provider探针/正式医疗操作。
+- 剩余/下一步：其他AI按新exact候选累计复核前驱及增量；获具体发布授权后前后端一起对齐，用户实体连续三段/STOP/暂停继续/弱网后台/切人/撤回/保存失败/正式确认保护实测。mock/隔离PG不是设备E2E或整体W11/生产验收；初始手机日志缺失、跨页面持久分段采纳履历未实施、旧VR035801计数/文件矛盾待独立补证。GO_LIVE_WITHHELD保持。建议clinic-production-qa、diagnosing-bugs、karpathy-guidelines。

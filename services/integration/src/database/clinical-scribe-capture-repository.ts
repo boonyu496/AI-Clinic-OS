@@ -878,7 +878,11 @@ export class PostgresClinicalScribeCaptureRepository implements ClinicalScribeCa
         run &&
         input.acknowledgement &&
         matchingAck &&
-        input.acknowledgement.commandVersion >= run.acknowledged_command_version
+        input.acknowledgement.commandVersion >=
+          run.acknowledged_command_version &&
+        // A previous command acknowledgement races naturally with PC STOP.
+        // Ignore its state/progress and return the new command in this heartbeat.
+        input.acknowledgement.commandVersion >= run.command_version
       ) {
         if (
           input.acknowledgement.commandVersion !== run.command_version ||

@@ -1,0 +1,37 @@
+$ vitest run "src/ClinicalScribeCapturePage.test.tsx" "-t" "heartbeat echoes"
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0359-scribe-continuation/Clinic Management System/apps/doctor-web
+
+ ❯ src/ClinicalScribeCapturePage.test.tsx (28 tests | 1 failed | 27 skipped) 3054ms
+   × ACI0359 heartbeat echoes do not count the same recording interval twice 3053ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/ClinicalScribeCapturePage.test.tsx > ACI0359 heartbeat echoes do not count the same recording interval twice
+AssertionError: expected 3000 to be 2000 // Object.is equality
+
+- Expected
++ Received
+
+- 2000
++ 3000
+
+ ❯ src/ClinicalScribeCapturePage.test.tsx:1054:110
+    1052|   clock = 3000;
+    1053|   await waitFor(() => expect(api.heartbeatClinicalScribeCaptureDevice.…
+    1054|   expect(api.heartbeatClinicalScribeCaptureDevice.mock.calls.at(-1)?.[…
+       |                                                                                                              ^
+    1055| });
+    1056|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 27 skipped (28)
+   Start at  21:40:27
+   Duration  5.60s (transform 108ms, setup 424ms, import 145ms, tests 3.05s, environment 1.77s)
+
+C:\Users\陈雨\.codex\worktrees\aci0359-scribe-continuation\Clinic Management System\apps\doctor-web:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @ai-clinic/doctor-web@0.2.0 test: `vitest run "src/ClinicalScribeCapturePage.test.tsx" "-t" "heartbeat echoes"`
+Exit status 1

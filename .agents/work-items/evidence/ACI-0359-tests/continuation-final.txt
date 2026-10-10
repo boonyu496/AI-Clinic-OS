@@ -1,0 +1,10 @@
+$ vitest run "src/RemoteClinicalScribeCard.test.tsx" "src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx" "src/clinical-scribe/working-note-facts.test.ts"
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0359-scribe-continuation/Clinic Management System/apps/doctor-web
+
+
+ Test Files  3 passed (3)
+      Tests  37 passed (37)
+   Start at  21:46:25
+   Duration  9.84s (transform 1.00s, setup 1.20s, import 1.47s, tests 8.98s, environment 5.39s)
+

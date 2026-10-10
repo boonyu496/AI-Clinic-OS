@@ -39,3 +39,7 @@ STOP 等实际录音停止事件后独立确认 UPLOADING，再等待本次及�
 ## ACI-0358 手机presence与BUSY恢复后继（候选）
 
 手机登录开页即注册并每秒心跳，麦克风仍须显式允许；PC现有CAS对接当前Encounter并轮询关闭会话。真实PG只在没有活动run或十秒过期的首次未确认、无进度/无分片START时恢复READY；后者原会话STOPPED、run FAILED与审计原子提交。有效录音/暂停/分片/处理保持占用，晚ack/旧timeout observer/旧恢复指令不得复活退休run。新鲜心跳与当前绑定/关闭状态收敛才清旧连接超时错误，审计/授权/绑定错误保持。原核患者/同意/音频完整/隐私规则不变，无API或迁移，实体runtime/E2E未验证。详见[恢复条件与复验矩阵](./governance/ACI-0358-SCRIBE-PRESENCE-RECOVERY.md)。
+
+## ACI-0359 W11停止与续问诊后继（候选）
+
+旧ack返回新指令；每段session独立重置；同Encounter显式续问诊与追加未确认草稿，不自动确认/覆盖原文。无迁移/API字段变更，见[诊断与复验](./governance/ACI-0359-SCRIBE-CONTINUATION.md)。旧R2/接受与全W11门禁保持。

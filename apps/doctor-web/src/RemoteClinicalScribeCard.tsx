@@ -22,6 +22,7 @@ import {
   scribeWorkingFactsFromDraft,
   type ScribeWorkingNoteFacts,
   type ScribeWorkingNoteAdoptionResult,
+  type ScribeWorkingNoteAdoptionOptions,
 } from "./clinical-scribe/working-note-facts";
 import { generateQrSvg } from "./clinical-scribe/qr-code-svg";
 
@@ -79,6 +80,7 @@ export function RemoteClinicalScribeCard({
   patientCheckLabel: string;
   onConfirmAdopt: (
     facts: ScribeWorkingNoteFacts,
+    options?: ScribeWorkingNoteAdoptionOptions,
   ) => ScribeWorkingNoteAdoptionResult;
 }) {
   const [capability, setCapability] = useState<ClinicalScribeCapability>();
@@ -95,6 +97,7 @@ export function RemoteClinicalScribeCard({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
   const [adoptedDraftKey, setAdoptedDraftKey] = useState<string>();
+  const [continuation, setContinuation] = useState(false);
   const [recoveryChecked, setRecoveryChecked] = useState(false);
   const [showQrModal, setShowQrModal] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
@@ -168,6 +171,7 @@ export function RemoteClinicalScribeCard({
     setConsentConfirmed(false);
     setBusy(false);
     setAdoptedDraftKey(undefined);
+    setContinuation(false);
     setRecoveryChecked(false);
     setError(undefined);
     void Promise.all([
@@ -349,6 +353,7 @@ export function RemoteClinicalScribeCard({
         },
       });
       if (requestEpoch.current !== epoch) return;
+      setContinuation(continuation || capture?.state === "DRAFT_READY");
       setDraft(null);
       setAdoptedDraftKey(undefined);
       setRecoveryChecked(false);
@@ -403,9 +408,12 @@ export function RemoteClinicalScribeCard({
     }
   }
 
-  function adopt() {
+  function adopt(mode: "FILL_EMPTY" | "APPEND" = "FILL_EMPTY") {
     if (!workingFacts || !hasWorkingFacts || busy) return;
-    const result = onConfirmAdopt(workingFacts);
+    const result =
+      mode === "APPEND" && draftKey
+        ? onConfirmAdopt(workingFacts, { mode, sourceKey: draftKey })
+        : onConfirmAdopt(workingFacts);
     if (!result || result.outcome === "BLOCKED") {
       setError(result?.message ?? "未能回填病历草稿，请核对当前接诊后重试。");
       return;
@@ -450,6 +458,7 @@ export function RemoteClinicalScribeCard({
     patientChecked &&
     consentConfirmed &&
     !busy &&
+    (!hasWorkingFacts || adopted) &&
     (!session || ["STOPPED", "CONSENT_WITHDRAWN"].includes(session.status));
   const state = capture?.state;
   const isRecording = state === "RECORDING";
@@ -630,6 +639,11 @@ export function RemoteClinicalScribeCard({
                   </label>
                 </div>
 
+                {hasWorkingFacts && !adopted && (
+                  <p role="status">
+                    请先采纳或追加本段提炼，再续问诊；原病历内容会保留。
+                  </p>
+                )}
                 <div className="v4-scribe-action-cluster">
                   <button
                     className="v4-scribe-btn v4-scribe-btn--primary"
@@ -637,7 +651,10 @@ export function RemoteClinicalScribeCard({
                     onClick={() => void start()}
                     type="button"
                   >
-                    开始问诊录音
+                    {session?.status === "STOPPED" &&
+                    capture?.state === "DRAFT_READY"
+                      ? "续问诊录音"
+                      : "开始问诊录音"}
                   </button>
                   {(!device || device.state !== "READY") && (
                     <button
@@ -751,11 +768,27 @@ export function RemoteClinicalScribeCard({
               : "v4-btn-adopt-purple"
           }
           disabled={!hasWorkingFacts || adopted || busy}
-          onClick={adopt}
+          onClick={() => adopt(continuation ? "APPEND" : "FILL_EMPTY")}
           type="button"
         >
-          {adopted ? "✓ 已采纳至未确认病历草稿" : "✓ 采纳至病历草稿"}
+          {adopted
+            ? "✓ 已采纳至未确认病历草稿"
+            : continuation
+              ? "✓ 追加到病历草稿"
+              : "✓ 采纳至病历草稿"}
         </button>
+
+        <button
+          className="v4-scribe-btn"
+          disabled={!hasWorkingFacts || adopted || busy}
+          onClick={() => adopt("APPEND")}
+          type="button"
+        >
+          ＋ 追加到未确认病历草稿
+        </button>
+        {currentDraft && (
+          <p>本段提炼仅供核对，追加保留原文；医生确认病历前仍为草稿。</p>
+        )}
 
         {(state === "TRANSCRIBING" || state === "DRAFTING") && (
           <button

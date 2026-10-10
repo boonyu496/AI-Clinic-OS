@@ -1,11 +1,11 @@
 # AI 在岗状态（唯一在岗锁）
 
 - 状态：FREE
-- 在岗主体：无（上一位 codex@host）
-- 上岗/最后活动时间：2026-10-10T20:44:29.608100+08:00
-- 当前主线任务：ACI-0358 / V1 W11 双向presence、BUSY恢复、当前Encounter自动对接后继
-- 允许修改路径：隔离C:\Users\陈雨\.codex\worktrees\aci0358-scribe-presence\Clinic Management System中工单allowed_paths；共享仅AI-ONDUTY/AI-HANDOFF追加及新0358治理文件，已有业务/index/证据全部只读
-- 起始/review_base SHA：ccec2b76bce00069813b60663896b45914c2856b；共享35428b94278d3ad40f4ddd38a4dfc4691f713ee5
-- 接管说明：旧antigravity锁16:09，当前2026-10-10T20:20:29.591866+08:00超过60分钟；已有共享改动逐文件hash分类为继承保护，不纳入新实施，旧锁保存在0358-previous-onduty。用户直接调度codex接岗。
-- 下一步：ACI0358受控候选由反重力独立复核；后续获准对齐前后端与用户实机复验，实施者不自签。
-- 保留边界：GO_LIVE_WITHHELD；不自动录音/临床确认，无push/merge/deploy/SSH/生产DB/Provider/真实患者
+- 在岗主体：FREE
+- 上岗/最后活动时间：2026-10-10T21:55:52.002594+08:00
+- 当前主线任务：无（ACI-0359停止竞争/计时/续问诊追加软件候选待其他AI独立复核，未发布）
+- 允许修改路径：AI-ONDUTY.md, AI-HANDOFF.md, .agents/work-items/**
+- 起始/review_base SHA：5b10c3dd78598deea6ef618182805ecfbb148364
+- 结果指针：.agents/work-items/handoffs/ACI-0359.md；docs/governance/ACI-0359-SCRIBE-CONTINUATION.md；新SHA见0359-candidate pin
+- 下一步明确动作：其他AI复核新exact候选及前驱；具体发布授权后用户实体连续多段走查；实施者不自终验。
+- 保留边界：GO_LIVE_WITHHELD；旧VR/AP历史及共享脏树保持，初始不稳定未全因。

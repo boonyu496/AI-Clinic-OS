@@ -1,0 +1,15 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--filter",
+    "@ai-clinic/doctor-web",
+    "test",
+    "src/ClinicalScribeCapturePage.test.tsx",
+    "src/clinical-scribe/working-note-facts.test.ts",
+    "src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx",
+    "src/RemoteClinicalScribeCard.test.tsx"
+  ],
+  "exit_code": 0,
+  "log": "repo://.agents/work-items/evidence/ACI-0359-tests/business-final.txt"
+}
