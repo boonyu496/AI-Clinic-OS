@@ -1,0 +1,26 @@
+{
+  "result": "PASS",
+  "shared_head": "35428b94278d3ad40f4ddd38a4dfc4691f713ee5",
+  "shared_existing_status_preserved": true,
+  "shared_index_sha256": "26332f0abc7f2dbae9717df6a59319d7e4656b3474f9a51c998b895f97d2a7c4",
+  "isolated_parent": "d573da3acdcd586b3fbd930318e3a057755e2ddb",
+  "protected_paths": [
+    {
+      "path": "services/integration/src/domain/diagnosis-source-registry.json",
+      "raw_sha256": "124f6d4320ad50f1a926767c522a6386c961286cd04bd868a8dbbc595727ae15"
+    },
+    {
+      "path": "tools/knowledge-ingestion/scripts/parse_diagnosis_catalog.py",
+      "raw_sha256": "b1a82c07eaddb8b2d9a367f1ba8cc0946b613ebb1c58b7387fd6612d69af17eb"
+    },
+    {
+      "path": "services/integration/src/domain/diagnosis-code-catalog.ts",
+      "raw_sha256": "6ec159fdf5c190dde893550dfddfc72afd4bfd9b4e74a894b6d94f7ff51bc33e"
+    },
+    {
+      "path": "services/integration/src/application/clinical-record-application-service.ts",
+      "raw_sha256": "8efabf4684b5f68e3c47f4eea6b6a2759cb297607490bcf4a199ca7a196be3cf"
+    }
+  ],
+  "old_candidates_and_refs_unchanged": true
+}

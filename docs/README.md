@@ -253,3 +253,7 @@ AP035301接受exact12b9；[受控激活与完整本地构建工件验证](./gove
 ## ACI-0362签收与ACI-0363来源前置
 
 AP-036201已签收ad377a6c/VR-036202当前W11软件与测试站版本，owner直接确认现场复核；[W04官方完整目录来源核验](governance/ACI-0363-W04-OFFICIAL-CATALOG-SOURCE.md)为DRAFT/BLOCKED_SOURCE_ORIGINAL，未接临床目录或越W06，GO_LIVE_WITHHELD。
+
+## ACI-0365 W04完整2022来源后继
+
+[2022原件恢复及既有解析复用](governance/ACI-0365-W04-2022-SOURCE-SUCCESSOR.md)为DRAFT/AWAITING_VALIDATION；完整35867行已取得并核对，旧0363未取得记录保留历史。正式目录、医师确认和W06依赖不抬级。

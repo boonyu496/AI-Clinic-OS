@@ -1,0 +1,156 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0365",
+  "correlation_id": "d8007789-1ceb-4940-9e1d-79f2bdf02fb0",
+  "causation_id": "0056540d-4cf9-4eb5-b193-42239a5b03fd",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0365/owner-authorization.md",
+        "integrity_sha256": "da50040f038221526362c8b499876e50142d148b17bbaae60f26362824d8f66e",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Direct owner authorizes takeover and W04 reuse implementation."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-18T16:00:00Z",
+      "scope_hash": "fa025535272879d10be21c79473b5d4149387a90e267384fb8be91e4eca3b8e6"
+    }
+  },
+  "message_id": "a40364f4-c9eb-4e2e-9c4a-1d2bcdb84aa6",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0365/owner-authorization.md",
+      "integrity_sha256": "da50040f038221526362c8b499876e50142d148b17bbaae60f26362824d8f66e",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Direct owner authorizes takeover and W04 reuse implementation."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0365-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0365-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "V1 W04/CLIN-01/G1-02-D：原件已找回，复用历史第一方解析及既有预览合同，保留完整源码与来源，制作可审核2022 DRAFT来源后继，避免重复开发。",
+  "non_goals": [
+    "不改已接受业务/迁移/来源registry及旧候选/VR/AP；不手工拼凑2022差异或截短补零编码",
+    "不登录机构账户/绕验证码/购付费来源，不造版权许可/医师纳入/临床签名",
+    "不merge/push/deploy/SSH/Provider/患者/FHIR/ERP写入，不越W06/W13/W16前置"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "docs/06-KNOWLEDGE-ARCHITECTURE.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "services/integration/src/domain/diagnosis-catalog-preview.ts",
+    ".agents/work-items/ACI-0365.json",
+    ".agents/work-items/agent-outputs/ACI-0365.json",
+    ".agents/work-items/evidence/ACI-0365/catalog-tests.txt",
+    ".agents/work-items/evidence/ACI-0365/checks.json",
+    ".agents/work-items/evidence/ACI-0365/cli-negative.txt",
+    ".agents/work-items/evidence/ACI-0365/clinical-regression.txt",
+    ".agents/work-items/evidence/ACI-0365/existing-parser-replay.json",
+    ".agents/work-items/evidence/ACI-0365/format.txt",
+    ".agents/work-items/evidence/ACI-0365/full-source-verification.json",
+    ".agents/work-items/evidence/ACI-0365/governance.txt",
+    ".agents/work-items/evidence/ACI-0365/handoffs.txt",
+    ".agents/work-items/evidence/ACI-0365/implementation-tests.json",
+    ".agents/work-items/evidence/ACI-0365/initial-failures.txt",
+    ".agents/work-items/evidence/ACI-0365/ledger.txt",
+    ".agents/work-items/evidence/ACI-0365/lint.txt",
+    ".agents/work-items/evidence/ACI-0365/owner-authorization.md",
+    ".agents/work-items/evidence/ACI-0365/prior-code-inventory.json",
+    ".agents/work-items/evidence/ACI-0365/protection.json",
+    ".agents/work-items/evidence/ACI-0365/review-prompt.md",
+    ".agents/work-items/evidence/ACI-0365/schema.txt",
+    ".agents/work-items/evidence/ACI-0365/sensitive.txt",
+    ".agents/work-items/evidence/ACI-0365/source-receipt.json",
+    ".agents/work-items/evidence/ACI-0365/source-verification.py",
+    ".agents/work-items/evidence/ACI-0365/strict-schema.mjs",
+    ".agents/work-items/evidence/ACI-0365/typecheck.txt",
+    ".agents/work-items/evidence/ACI-0365/work-items.txt",
+    ".agents/work-items/handoffs/ACI-0365.md",
+    ".agents/work-items/task-requests/ACI-0365.json",
+    "docs/governance/ACI-0365-W04-2022-SOURCE-SUCCESSOR.md",
+    "services/integration/src/adapters/diagnosis-code-catalog/README.md",
+    "services/integration/src/adapters/diagnosis-code-catalog/nhc-2022-preview.test.ts",
+    "services/integration/src/adapters/diagnosis-code-catalog/nhc-2022-preview.ts",
+    "services/integration/src/adapters/diagnosis-code-catalog/nhc-icd10-clinical-workbook.ts",
+    "services/integration/src/adapters/diagnosis-code-catalog/nhc-workbook.test-fixtures.ts",
+    "services/integration/src/domain/diagnosis-source-registry-2022.json",
+    "services/integration/src/domain/nhc-clinical-workbook.ts",
+    "services/integration/src/scripts/preview-nhc-2022-catalog.ts",
+    ".agents/work-items/evidence/ACI-0365/strict-schema.py",
+    ".agents/work-items/evidence/ACI-0365/strict-schema.cjs"
+  ],
+  "forbidden_actions": [
+    "不覆盖原ACI-0364/已接受候选、VR/AP/tag或共享业务/index/HEAD",
+    "不复用旧迁移编号、不整枝恢复历史模块、不造适用性/许可/医师签名",
+    "不导入现有数据库、不激活正式目录、不调用Provider/FHIR/ERP，不merge/push/deploy"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0365/owner-authorization.md",
+      "integrity_sha256": "da50040f038221526362c8b499876e50142d148b17bbaae60f26362824d8f66e",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Direct owner authorizes takeover and W04 reuse implementation."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0365-W04-2022-SOURCE-SUCCESSOR.md",
+      "integrity_sha256": "73d4583f885d6539cbd0aa02eae0fa46bd129e9b11589b6039a16b06a4adec97",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "W04 source successor only; no clinical activation."
+    }
+  ],
+  "expected_outputs": [
+    "完整2022原件固定raw hash、35867原始编码名称/来源行与新增5/改名2全量核对",
+    "复用旧解析/检索，新增2022 pin接入既有DRAFT校验；2021历史原件/pin/脚本与正式确认行为保持",
+    "缺表、重复、伪造来源、修改重hash、调用者抬级与输出覆盖拒绝；两真实来源回归",
+    "新候选独立复核前保持AWAITING_VALIDATION；无目录激活或患者/云端操作"
+  ],
+  "acceptance_criteria": [
+    "完整2022原件固定raw hash、35867原始编码名称/来源行与新增5/改名2全量核对",
+    "复用旧解析/检索，新增2022 pin接入既有DRAFT校验；2021历史原件/pin/脚本与正式确认行为保持",
+    "缺表、重复、伪造来源、修改重hash、调用者抬级与输出覆盖拒绝；两真实来源回归",
+    "新候选独立复核前保持AWAITING_VALIDATION；无目录激活或患者/云端操作"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "2f031f09741724e344e376ac4734f8bf1f30bd32fe7fcbda93078076bcb686c9"
+}

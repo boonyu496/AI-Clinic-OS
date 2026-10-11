@@ -397,3 +397,5 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 | ACI-0362 发布 | TEST_SITE_PUBLISHED / INDEPENDENT_READBACK_PASS | codex@host + independent reviewer | ad377a6c前后端同步发布；74SQL历史字节兼容；待现场主诉复验 | [交接](ACI-0362.md) |
 
 | ACI-0363 | W04官方全量诊断目录原件取得与核验 | [交接](ACI-0363.md) |
+
+| ACI-0365 | AWAITING_VALIDATION | W04完整2022目录已找回，旧代码复用/43测试 | [交接](ACI-0365.md) |

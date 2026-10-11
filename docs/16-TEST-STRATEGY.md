@@ -190,3 +190,7 @@ Python9个受控输入/输出保护反例；实际XLS两次全量byte/digest一�
 ## ACI-0347 W11录音到期删除真实PG回归
 
 ACI0347_TEST_DATABASE_URL只指定独立本地合成PG；未设置时17项明确SKIP、不称真实DB通过。clinical-scribe-retention.postgres.test.ts执行现有10份完整迁移和真实session/capture/audio仓储/SqlDatabase/应用清理入口。覆盖到期/并发claim、scope错配、审计真实回滚、删除失败租约重试、终态/切就诊run保留和晚到分片拒绝，原红测8失败/9通过、最小SQL绑定修复后17+原绑定10 PASS/0skip。临床网关禁止调用，非手机/ASR/生产验收。复核人使用新独立schema/数据库重跑；仅删除测试生成schema并停止本任务集群，不触碰Clinic环境。
+
+## ACI-0365完整2022来源校验
+
+真实源测试需设置ACI0365_TEST_WORKBOOK_PATH；2021回归设置ACI0324_TEST_PREVIEW_PATH。除目录单测外逐行与另一阅读器openpyxl核对35867条，覆盖新增/改名、源hash、缺表/重复/源行/重hash篡改、DRAFT抬级、CLI覆盖/激活参数拒绝。实施者交叉阅读器不是独立验收；不替代真实FHIR/E2E。执行回执见work-items/evidence/ACI-0365/checks.json。

@@ -535,3 +535,7 @@ AP034601接受原c931诊断/方案；下一main规则绑定前新GET仍三个pri
 ## 2026-10-11 当前接续（ACI-0363，优先于旧条目）
 
 AP-036201签收ACI-0362 exact ad377a6c/VR-036202及当前测试站版本，owner报告现场复核完成。接续[V1 W04官方完整目录来源核验](ACI-0363-W04-OFFICIAL-CATALOG-SOURCE.md)：6条公开HTTP实际取得尚未获得完整原件；有权资料提供方导出原件和出处说明，核使用依据/具资格医师纳入后才开目录接线。W12真实产品原件资料可按原授权续备，W06/W13/W16不越依赖，全部30卡/8批次保持，GO_LIVE_WITHHELD。
+
+## ACI-0365 W04原件已恢复并复用解析
+
+2022完整原件已在D:/Knowledge/AI-Clinic-OS/reference-data/diagnosis/nhc-2.0-2022-summary/取得；当前SOURCE_ORIGINAL_RECOVERED，旧0363 BLOCKED_SOURCE_ORIGINAL仅保留历史。2022 DRAFT预览/双版本校验后继待其他AIexact增量复核；旧解析/目录版本管理/API/平台维护已定位，不重复下载或重写。运行纳入须核既有tenant/clinic/审核审计合同及医师适用性；完整W04仍PARTIAL，W06依赖保持。见ACI-0365-W04-2022-SOURCE-SUCCESSOR.md。

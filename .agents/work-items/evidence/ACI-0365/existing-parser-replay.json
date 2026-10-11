@@ -1,0 +1,27 @@
+{
+  "result": "PASS",
+  "mode": "OFFLINE_REPLAY_OF_UNMODIFIED_HISTORICAL_FIRST_PARTY_PARSER",
+  "historical_commit": "8a5333bc4d2c3edbfc97c3e68c3d0d9022a8449c",
+  "catalog_path": "D:/Knowledge/AI-Clinic-OS/reference-data/diagnosis/nhc-2.0-2022-summary/疾病分类与代码国家临床版2.0（2022汇总版）.xlsx",
+  "parsed_rows": 35867,
+  "unique_codes": 35867,
+  "examples": [
+    {
+      "code": "I25.103",
+      "display": "冠状动脉粥样硬化性心脏病"
+    },
+    {
+      "code": "J06.900",
+      "display": "急性上呼吸道感染"
+    },
+    {
+      "code": "K04.000",
+      "display": "牙髓炎"
+    }
+  ],
+  "heart_search_results": 20,
+  "current_business_code_modified": false,
+  "database_written": false,
+  "activated": false,
+  "provider_called": false
+}

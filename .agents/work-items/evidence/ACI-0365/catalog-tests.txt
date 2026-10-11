@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 C:/Temp/clinic-aci0365-w04-2022/services/integration
+
+
+ Test Files  3 passed (3)
+      Tests  43 passed (43)
+   Start at  19:50:44
+   Duration  4.23s (transform 196ms, setup 0ms, import 385ms, tests 5.74s, environment 0ms)
+

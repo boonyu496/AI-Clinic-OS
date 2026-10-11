@@ -22172,3 +22172,11 @@ Candidate 5ae261d429391dd603a10faf1c7e49f29300b2f7；Parent 5c71110d8aaf75b65c67
 - 检查/变更：新AP/freeze/签收检查、0362当前工单/交接、新0363工单/task/output/evidence/handoff/doc与索引/路线/总账指针。隔离exact ad377基线及本轮源后继治理/工单/交接/需求门禁/敏感/相称format PASS，4个Draft202012 schema与self/raw引用PASS，25治理合同PASS；8117共享原文件/HEAD/index/原tag与append前缀保全。共享原脏树需求门禁FAIL保持（AppPrescriptionPanel历史hash与旧依赖），不以隔离PASS冒充共享绿。原scope glob/夹具标记检查/复制缺VR/格式初FAIL已记录修正。
 - 归属/权限/审计/临床安全：Medplum临床、Integration工作层、ERP经营归属保持；业务/来源pin/API/migration/dependency未改，无Provider/SSH/云端/患者/正式临床动作。纯来源与治理材料没有新临床或E2E测试；W11整卡最终生产结案与旧聚合合同另需证据对账，不能删FAIL或改门禁。GO_LIVE_WITHHELD。
 - 下一步：有权资料提供方按ACI-0363-source-provider-checklist导出完整官方原件/出处说明，不交账户；核全量版本与使用依据，具资格医师纳入后领取最小接线后继。新治理来源候选见0363-candidate外置pin，未独立接受/未merge/push/deploy；建议来源实物审查与适用独立复核协议，业务接线时按模块使用技能。
+
+## codex@host | 2026-10-11T11:56:46.979Z | ACI-0365强制接管与W04完整2022来源复用后继
+
+- 授权/目标：owner明确授权强制接管；保留原0364锁/共享未提交成果，找回的原件直接用于V1 W04受控后继，不重复写已有功能。
+- 结果：完整2022原件35867行与第二阅读器逐行相同、新增5/改名2核对；复用8a5333bc历史解析/检索，修正大小写/空格归一化及首表回退，来源行/hash前置、2022独立pin与既有DRAFT校验/CLI完成。原2021pin/脚本及正式目录/确认保持；原0363未取得原件仅是历史，当前来源阻断已解除。
+- 变更/检查：仅隔离树C:/Temp/clinic-aci0365-w04-2022的W04来源软件和对应工单/证据/文档；目录43和临床回归62通过、Integration类型检查、实际CLI/覆盖/激活参数拒绝、严格Schema/self-hash/raw引用通过；最终checks.json记录实际门禁。原首次登记/lint失败保留，不冒称独立复核。共享HEAD/index和既有status及受保护源字节核对保全。
+- 安全/剩余：DRAFT不可正式诊断，未导入数据库/激活/Provider/FHIR/ERP/发布。Medplum临床、Integration工作层、ERP经营归属和权限/审计/医师确认不改，无API/迁移/依赖变更。完整W04 PARTIAL，医师适用性/使用依据、独立复核及运行接线仍待，GO_LIVE_WITHHELD。
+- 下一步：其他AI复核ACI-0365新exact增量与两真实来源；之后复用已定位版本管理/平台维护，仅补tenant/clinic/审核审计差异，不覆盖旧0045/0046迁移。具体入口见ACI-0365交接/来源后继报告；建议karpathy-guidelines控制范围、来源文件核对用spreadsheets。
