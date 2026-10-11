@@ -1,0 +1,80 @@
+{
+  "work_item_id": "ACI-0367",
+  "classification": "IMPLEMENTER_SELF_CHECK_NOT_FINAL_INDEPENDENT_ACCEPTANCE",
+  "new_tests": 35,
+  "private_pg_tests": 10,
+  "regression_tests": 146,
+  "skipped": 0,
+  "typecheck": true,
+  "schemas": 3,
+  "checks": [
+    {
+      "name": "governance",
+      "command": ["node", ".agents/scripts/check-governance.mjs"],
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "work-items",
+      "command": ["node", ".agents/scripts/check-work-items.mjs"],
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "handoffs",
+      "command": ["node", ".agents/scripts/check-handoffs.mjs"],
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "sensitive-logs",
+      "command": ["node", ".agents/scripts/check-sensitive-logs.mjs"],
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "source-lint",
+      "command": ["node", ".agents/scripts/check-source-lint.mjs"],
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "format",
+      "command": [
+        "node",
+        "C:\\Temp\\clinic-aci0367-w04-scoped-catalog\\node_modules\\prettier\\bin\\prettier.cjs",
+        "--check",
+        "services/integration/src/app.ts",
+        "services/integration/src/clinical-write-runtime.ts",
+        "services/integration/src/domain/authorization-actions.ts",
+        "services/integration/src/domain/authorization.test.ts",
+        "services/integration/src/server.ts",
+        ".agents/work-items/ACI-0367.json",
+        ".agents/work-items/agent-outputs/ACI-0367.json",
+        ".agents/work-items/evidence/ACI-0367/REQ-W01-historical-custody-receipt.json",
+        ".agents/work-items/evidence/ACI-0367/W01-custody/services/integration/src/server.ts",
+        ".agents/work-items/evidence/ACI-0367/checks.json",
+        ".agents/work-items/evidence/ACI-0367/owner-authorization.md",
+        ".agents/work-items/evidence/ACI-0367/source-reuse-audit.json",
+        ".agents/work-items/evidence/ACI-0367/test-infrastructure.json",
+        ".agents/work-items/handoffs/ACI-0367.md",
+        ".agents/work-items/task-requests/ACI-0367.json",
+        "docs/governance/ACI-0367-W04-SCOPED-STAGING.md",
+        "services/integration/src/adapters/diagnosis-code-catalog/source-use-receipt-file.test.ts",
+        "services/integration/src/adapters/diagnosis-code-catalog/source-use-receipt-file.ts",
+        "services/integration/src/application/diagnosis-catalog-release-service.test.ts",
+        "services/integration/src/application/diagnosis-catalog-release-service.ts",
+        "services/integration/src/database/diagnosis-catalog-release-repository.pg.test.ts",
+        "services/integration/src/database/diagnosis-catalog-release-repository.ts",
+        "services/integration/src/domain/diagnosis-catalog-release.test.ts",
+        "services/integration/src/domain/diagnosis-catalog-release.ts",
+        "services/integration/src/ports/diagnosis-catalog-release-repository.ts",
+        "services/integration/src/routes/diagnosis-catalog-releases.test.ts",
+        "services/integration/src/routes/diagnosis-catalog-releases.ts",
+        "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+      ],
+      "exit_code": 0,
+      "passed": true
+    }
+  ]
+}

@@ -188,3 +188,8 @@ W03 bootstrap用原操作UUID绑定同事务authentication_audit_event；响应�
 ## ACI-0327 软件后继（DRAFT，待独立复核）
 
 说明书导入审计绑定完整规范化payload hash；审核绑定resource_id、scope、actor及决定。同事务失败回滚，丢提交回执须原键对账；不记录正文到普通日志。见 [来源返修合同](./governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md)。
+
+
+## ACI-0367 W04范围暂存与审核后继（DRAFT）
+
+新增scoped_diagnosis_catalog_audit记录actor/role/tenant/clinic/correlation及hash/version结果，审计append-only；stage/review同事务失败关闭，读审计成功才返回。原key收据用于unknown提交核对，replayed是原结果不是当前状态。 完整合同见[ACI-0367](governance/ACI-0367-W04-SCOPED-STAGING.md)。批准仍STAGED/不可正式诊断，无患者或FHIR/ERP写入；独立验收、真实资料和医师会签、正式启用/E2E待证，GO_LIVE_WITHHELD。

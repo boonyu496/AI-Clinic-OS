@@ -194,3 +194,8 @@ ACI0347_TEST_DATABASE_URL只指定独立本地合成PG；未设置时17项明确
 ## ACI-0365完整2022来源校验
 
 真实源测试需设置ACI0365_TEST_WORKBOOK_PATH；2021回归设置ACI0324_TEST_PREVIEW_PATH。除目录单测外逐行与另一阅读器openpyxl核对35867条，覆盖新增/改名、源hash、缺表/重复/源行/重hash篡改、DRAFT抬级、CLI覆盖/激活参数拒绝。实施者交叉阅读器不是独立验收；不替代真实FHIR/E2E。执行回执见work-items/evidence/ACI-0365/checks.json。
+
+
+## ACI-0367 W04范围暂存与审核后继（DRAFT）
+
+新35项含10真实私有PG与实际app端点，原件35867行全量保真/隔离/并发/幂等/immutable/审计fail与unknown commit；现行146项全执行通过。PGsuite明确要求DIAGNOSIS_CATALOG_TEST_DATABASE_URL及DIAGNOSIS_CATALOG_TEST_WORKBOOK_PATH；2021/2022回归设置既有ACI0324_TEST_PREVIEW_PATH与ACI0365_TEST_WORKBOOK_PATH，源码材料Git外。 完整合同见[ACI-0367](governance/ACI-0367-W04-SCOPED-STAGING.md)。批准仍STAGED/不可正式诊断，无患者或FHIR/ERP写入；独立验收、真实资料和医师会签、正式启用/E2E待证，GO_LIVE_WITHHELD。

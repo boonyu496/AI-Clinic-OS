@@ -15,3 +15,6 @@ node --import tsx src/scripts/preview-nhc-2022-catalog.ts --input '<完整2022�
 后继目录运行接线须依据既有版本管理合同补齐租户/诊所范围、审计、来源使用依据与具资格医师适用性确认，再经独立复核。正式Condition仍由Integration在医师显式确认后写入Medplum。
 
 真实原件检查须显式设置`ACI0365_TEST_WORKBOOK_PATH`；2021回归设置`ACI0324_TEST_PREVIEW_PATH`。缺文件显示SKIP，不能作为全量验证通过证据。
+# ACI-0367 scoped暂存/审核接线
+
+继续复用本文现有原件解析和pin，不重新下载。source-use-receipt-file.ts读取server受控文件（最多64KiB，raw SHA-256固定），不能接受caller授予来源使用权；未配置/错hash/过期阻断APPROVE，正式目录仍不可使用。API、版本事务、迁移及人工步骤见[ACI-0367](../../../../../docs/governance/ACI-0367-W04-SCOPED-STAGING.md)。2021/2022 DRAFT源合同、六码现行目录和Condition流程保持冻结。

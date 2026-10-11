@@ -62,6 +62,9 @@ export const authorizationActionIds = {
   DISPENSE_LEAFLET_READ: "DISPENSE_LEAFLET_READ",
   KNOWLEDGE_SOURCE_READ: "KNOWLEDGE_SOURCE_READ",
   KNOWLEDGE_RELEASE_READ: "KNOWLEDGE_RELEASE_READ",
+  DIAGNOSIS_CATALOG_STAGE: "DIAGNOSIS_CATALOG_STAGE",
+  DIAGNOSIS_CATALOG_READ: "DIAGNOSIS_CATALOG_READ",
+  DIAGNOSIS_CATALOG_REVIEW: "DIAGNOSIS_CATALOG_REVIEW",
   KNOWLEDGE_RELEASE_REVIEW: "KNOWLEDGE_RELEASE_REVIEW",
   KNOWLEDGE_RELEASE_PUBLISH: "KNOWLEDGE_RELEASE_PUBLISH",
   KNOWLEDGE_CLINIC_FORMULA_AUTHOR: "KNOWLEDGE_CLINIC_FORMULA_AUTHOR",
@@ -393,6 +396,21 @@ export const authorizationActionCatalog: Record<
     requiredQualification: null,
   },
   [authorizationActionIds.KNOWLEDGE_RELEASE_READ]: {
+    resourceKind: "KNOWLEDGE_REFERENCE",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
+  },
+  [authorizationActionIds.DIAGNOSIS_CATALOG_STAGE]: {
+    resourceKind: "KNOWLEDGE_REFERENCE",
+    allowedRoles: ["DOCTOR", "CLINIC_ADMIN"],
+    requiredQualification: null,
+  },
+  [authorizationActionIds.DIAGNOSIS_CATALOG_READ]: {
+    resourceKind: "KNOWLEDGE_REFERENCE",
+    allowedRoles: ["DOCTOR"],
+    requiredQualification: "PHYSICIAN",
+  },
+  [authorizationActionIds.DIAGNOSIS_CATALOG_REVIEW]: {
     resourceKind: "KNOWLEDGE_REFERENCE",
     allowedRoles: ["DOCTOR"],
     requiredQualification: "PHYSICIAN",

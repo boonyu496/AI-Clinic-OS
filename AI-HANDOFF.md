@@ -22187,3 +22187,11 @@ Candidate 5ae261d429391dd603a10faf1c7e49f29300b2f7；Parent 5c71110d8aaf75b65c67
 - AP-036501接受exact ee2b502905e63653e98b36e42c1f765b3d198922/VR-036501来源软件切片，freeze freeze/aci-0365-w04-source-accepted-20261011；46路径、14独立raw引用/selfhash、原件hash核验一致。未重跑43+62测试，不把报告核验当自身独立终验。完整W04 PARTIAL，GO_LIVE_WITHHELD。
 - ACI-0366仅准备：9旧文件/7实际差异及最小修复/验证矩阵，既有NMPA36范本与GitHub101资料回执/原件核对复用。用户提名确认人采用本地受控引用，非资格/目录会签；适用使用依据待证。无运行代码/数据库/激活/API/迁移/依赖/Provider/患者/merge/push/deploy动作。
 - Medplum临床/Integration知识工作层/ERP经营归属和权限/审计/显式医师确认保持；候选业务与共享HEAD/index不改。下一不同AI核准备范围；后继scoped STAGED审核软件与正式目录激活分清门禁，不越W06。建议karpathy-guidelines及独立复核协议。
+
+
+## codex@host | 2026-10-11T13:27:39.824Z | ACI-0367 W04范围暂存/审核软件后继
+
+- ACI0365已经AP-036501签收：原件/VR14raw/46path重新核验，旧AP/候选/解析器不改。ACI0367复用已取得原件、全量校验、排名、授权和事务，新增诊所scoped STAGED/医师显式审核/来源使用pin文件/append-only事务审计、幂等/unknown commit核对，实际API/runtime组装；0079加法迁移，不改0045/46或Condition。
+- 35项新测试（10私有PG）和146项目录/临床/授权回归全通过无跳过，typecheck通过；原件35867行往返、跨诊所/租户、并发重试、审计失败回滚/读取阻断、真实PG未知提交回读及实际app端点。首轮环境/登记/校验失败保留，最终日志见evidence/ACI-0367。高风险后继待其他AI exact独立复核，实施自测非最终验收。
+- 变更只在隔离后继工作树；共享脏树业务/HEAD/index和已接受来源保全。Integration知识工作层/Medplum临床/ERP经营归属不变，无患者/FHIR/ERP/Provider操作、真实资料许可/医师签名或merge/push/deploy。
+- 完整W04 PARTIAL、GO_LIVE_WITHHELD；APPROVED仍STAGED、usableForFormalDiagnosis=false，无activate。人按治理文档3步骤核具资格医师、exact目录适用范围和来源实际用途依据；工程由AI整理接线，后继才接同approved scoped release的正式检索/Condition并做真实FHIR/浏览器验证。建议karpathy-guidelines与独立复核协议。

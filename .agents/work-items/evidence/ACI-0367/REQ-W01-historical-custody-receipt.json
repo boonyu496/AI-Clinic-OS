@@ -1,0 +1,418 @@
+{
+  "schema_version": "1.0.0",
+  "requirement_id": "REQ-W01",
+  "work_item_id": "ACI-0315",
+  "implementation_principal": "codex@host",
+  "result": "PASS",
+  "evidence_grade": "LOCAL_ISOLATED_UNIT_CONTRACT_BUILD_AND_SYNTHETIC_BROWSER_ONLY",
+  "commands": [
+    "integration full suite 1785 PASS / 40 pre-existing environment SKIP",
+    "doctor-web full suite 338 PASS / 0 FAIL",
+    "prescription-safety 50 PASS / 0 FAIL",
+    "integration and doctor-web typecheck/build PASS",
+    "actual changed slice eslint/prettier PASS (SQL parser unsupported, migration bytes verified separately)",
+    "synthetic print preview browser desktop/mobile and opener/quantity checks"
+  ],
+  "artifacts": [
+    {
+      "uri": "repo://apps/doctor-web/src/AppPrescriptionPanel.tsx",
+      "integrity_sha256": "afe6170454d4a5f8903ab51fd039b467b027e0a659bdb4843a0c748605d00ca6"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0321-W01-custody/apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
+      "integrity_sha256": "2aa6220d8ac96dcbcfd65ed7e5b5133d2cee4d7411a4db620928a266803e917c"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0321-W01-custody/apps/doctor-web/src/ClinicalScribeCapturePage.tsx",
+      "integrity_sha256": "8ea9b64922190479cf88e0cbcbff9aea1720237d5c57d1f3676dedd3883cc167"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0356-W01-custody-RemoteClinicalScribeCard.test.tsx",
+      "integrity_sha256": "77dcb38fcb6f4b41df384464eb6ee70a43eae4ae8bc2a796f7ce534dd8c5d14b"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0356-W01-custody-RemoteClinicalScribeCard.tsx",
+      "integrity_sha256": "dbca64b438be767e408af21007c59875f06ae558f98871d418201c361b47f767"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0325-W01-custody/apps/doctor-web/src/api/clinic-api.test.ts",
+      "integrity_sha256": "58e7dad050e88c0592576c88e8101c6821094a2a45ecf8a7fbc419f90afe7506"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0325-W01-custody/apps/doctor-web/src/api/clinic-api.ts",
+      "integrity_sha256": "2913f61ed25aa16ef0e8019c0fdb0372316c0697f5e29d1f1b7e257771b6c8ba"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/pages/DrugCatalogImportDialog.tsx",
+      "integrity_sha256": "8912dea1087a4c56d72c4fb60a06745ff7dc4967a221710bbdecca26f76d9e92"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/pages/DrugCatalogPage.test.tsx",
+      "integrity_sha256": "43a1adfe131806d16b27f1ed6cdfe93d2006cf27432732e9cdde76af12e1e7f5"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/pages/DrugCatalogPage.tsx",
+      "integrity_sha256": "c087827dc4649e3fa5f0d7bb460171f36918338707cc01759599ef5dfe4b4a6a"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/pages/DrugIntakeWorkbench.tsx",
+      "integrity_sha256": "3bd8f79a7409251e285133da56dd8cd39867e89ab93488df7375883a6cd787cf"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/pages/DrugShelfLocationsWorkbench.tsx",
+      "integrity_sha256": "e7170e626276b0c0d8ac2a8a0c06779a4c8a3466b4730bf05ade2bc8a02d65b7"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/pages/DrugStockMovesWorkbench.tsx",
+      "integrity_sha256": "0cb51ffa127ff1068d152fdfe101a134099e87b8fde87765b63783125380d494"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/styles.css",
+      "integrity_sha256": "a247fc713dd2d4285881e5bb0c4ccdc8d0a20faa5877304c8b144c90e19f30d9"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0357-W01-custody-pnpm-lock.yaml",
+      "integrity_sha256": "5f6e850f1d07f8c08aa497dc478fa98894bc6183ff1b152eca62429b9d60c279"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0359-W01-custody/services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts",
+      "integrity_sha256": "3920375c808bdd87a216ea00e8fafc1da45954e3e6940b8320aab5dc736ecf22"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-W01-custody/services/integration/src/adapters/construction/in-memory-knowledge-reference-catalog-repository.ts",
+      "integrity_sha256": "614ee1a8052bbbef6884fdf4b7230c7fb1b2dc6a1306b48f2e667bb66c50c87f"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0360-REQ-W01-custody/services/integration/src/application/clinical-scribe-capture-coordinator.ts",
+      "integrity_sha256": "99513bf5555981bcfee9e2a672385051002c17b494e8682feb559dc970477e54"
+    },
+    {
+      "uri": "repo://services/integration/src/database/clinical-scribe-capture-repository.test.ts",
+      "integrity_sha256": "cdc7e18edd58f73d78fa96fbf58c6931825bac01a4425dce4ed142f4160d92f6"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0320-W01-custody/services/integration/src/database/clinical-scribe-capture-repository.ts",
+      "integrity_sha256": "8bb82eb026948cf7aa72ac9c76a5511859b8f496f2d00b41c47faefb319b8279"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-W01-custody/services/integration/src/database/knowledge-reference-catalog-repository.ts",
+      "integrity_sha256": "801065315299171cbdbd0c7176d3507a5060d6840eef5c5486842da74bbde8a8"
+    },
+    {
+      "uri": "repo://services/integration/src/domain/clinical-safety-regression.suite.test.ts",
+      "integrity_sha256": "c1da287c17f8c762ae25ff24439223986e36b6acf7bf862b49d0a393ad4cc4a3"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0358-W01-custody/services/integration/src/domain/clinical-scribe-capture.ts",
+      "integrity_sha256": "c4912e1b30e4bf79de68fd44d2126ae14cc13fa320ab18caefa7905284c3a941"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0327-W01-custody/services/integration/src/domain/knowledge-retrieval-entry.ts",
+      "integrity_sha256": "cfbfb006b35e7bbe16821ce971f213c774bd4d451e67206d72e29adcdcfc0b92"
+    },
+    {
+      "uri": "repo://services/integration/src/domain/knowledge-tcm-ingestion.ts",
+      "integrity_sha256": "78c4a86d88a80a3a4f99c893e1587c5f88a7590b7a00be3ad035b907ed00374f"
+    },
+    {
+      "uri": "repo://services/integration/src/domain/medication-candidate-applicability.test.ts",
+      "integrity_sha256": "f67e5fb129ad2385e9d6e97adc17987d6b5e1a2307e92bc7824dc459087efe3d"
+    },
+    {
+      "uri": "repo://services/integration/src/domain/medication-candidate-applicability.ts",
+      "integrity_sha256": "6241b7e0822ae1a6ab8f97214b7dd1c844a04d3cf8a0356c62e5f8993e2e0f61"
+    },
+    {
+      "uri": "repo://services/integration/src/domain/medication-candidates.ts",
+      "integrity_sha256": "fcdfd20a66bf7b2c6ae5f1e2ddb6dc70bcd8b356376ec4bef43736651080cbb2"
+    },
+    {
+      "uri": "repo://services/integration/src/domain/prescription-print.test.ts",
+      "integrity_sha256": "5cb66e69f8cfccfcb072a9214446b30d7c5c2672817a96769d697c3c6fcff150"
+    },
+    {
+      "uri": "repo://services/integration/src/domain/prescription-print.ts",
+      "integrity_sha256": "c4bda565dbf97f5bdde5b5ee8c50a6cfb1f60c69530c1aa3912e6f25edaa8524"
+    },
+    {
+      "uri": "repo://services/integration/src/domain/prescription-safety.ts",
+      "integrity_sha256": "6429af1fee16fe09a15b3c2a00290f9932c3b8daccc2248447d408ff861b265a"
+    },
+    {
+      "uri": "repo://services/integration/src/domain/safety-rule-pack-governance.test.ts",
+      "integrity_sha256": "aafb65ad4c9b20057dc10d182643715a28bf0ed64167ee90267f21d0bf81035e"
+    },
+    {
+      "uri": "repo://services/integration/src/domain/safety-rule-pack-governance.ts",
+      "integrity_sha256": "3bbc2cef300ae7b84ede626b4ff7c03b84100204a09d04fdb080cce5d2b223ca"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0360-REQ-W01-custody/services/integration/src/ports/clinical-scribe-capture-repository.ts",
+      "integrity_sha256": "d73ca5f12bce5efd4e4a0562dfdfa779a99c32be7081eb3afc59b875a4461520"
+    },
+    {
+      "uri": "repo://services/integration/src/ports/knowledge-reference-catalog-repository.ts",
+      "integrity_sha256": "c2ad04fe16395603436942d4c92ab4002a3d93994e3d3f7d92805cf9454e498f"
+    },
+    {
+      "uri": "repo://services/integration/src/ports/medication-candidate-proposer.ts",
+      "integrity_sha256": "7cfef86445d8d97f3113f89584cc7426c0d5a25a055ce5c7a0290b26e1a57c64"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0360-REQ-W01-custody/services/integration/src/routes/clinical-scribe-capture.test.ts",
+      "integrity_sha256": "8394f1c7d99539c6e7726e3669eac000091969ba69f69b797f3ca858d5dca8e7"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0360-REQ-W01-custody/services/integration/src/routes/clinical-scribe.ts",
+      "integrity_sha256": "b701cd670249011fb4ee43d2a819d1e0d7996559d27ed28deb09b56c8d328583"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0340-historical-receipt-custody/services/integration/src/routes/medication-candidates.test.ts",
+      "integrity_sha256": "560bd730e26a51523a65ac8471ab873cf8d4857dccefb72b154e61d02769c341"
+    },
+    {
+      "uri": "repo://services/integration/src/routes/medication-candidates.ts",
+      "integrity_sha256": "a2eed0e3365fcabc2bfd053099e9487efbfa89e25c3bc523255b960774950d32"
+    },
+    {
+      "uri": "repo://services/integration/src/routes/prescription-safety.test.ts",
+      "integrity_sha256": "b3b605759a7ffb9a788d30259852cf7b09b359b2713f2ce6d7b9e6cb33d06f98"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0318-W01-custody/services/integration/src/routes/prescriptions.test.ts",
+      "integrity_sha256": "37f874a2e5611c873831beadaf30be89b41a75128acb233ffd41608fac6a1b4e"
+    },
+    {
+      "uri": "repo://services/integration/src/routes/prescriptions.ts",
+      "integrity_sha256": "9b0bee06564fd1d41547301d4dd4db13548f946101d6d1817f0e81d18af22ec0"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0367/W01-custody/services/integration/src/server.ts",
+      "integrity_sha256": "2d61a09c74392e9fc8287ea639fd9d09c5518afc8c70aff118205d88f007c8cc"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0340-historical-receipt-custody/services/integration/src/testing/aci0243-synthetic-closed-loop.test.ts",
+      "integrity_sha256": "543e5f7c64407f403e9e8516cfa3b5b4d95a476d2eb826fa8d62c0951bc29ef1"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/workspace/MedicalPrescriptionPad.test.tsx",
+      "integrity_sha256": "c6e6bbffdee57eace19b6604fd5d02a82d852a25fe305bcc85472028ceca9887"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/workspace/MedicalPrescriptionPad.tsx",
+      "integrity_sha256": "63989e2a86ba6d113b041615b8fb677a8b1178bcfb4332863c91694d6bae806d"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/workspace/prescription-print-window.test.ts",
+      "integrity_sha256": "00f28044378060a938130c6d3e732c2e24fe2165dedea6bced4e3f07b5f0d4eb"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/workspace/prescription-print-window.ts",
+      "integrity_sha256": "c152373982cb9538a892814d1318aa8517311678a45637737f12bcf667b5df79"
+    },
+    {
+      "uri": "repo://apps/doctor-web/testing/accepted-integration-print/fixtures.json",
+      "integrity_sha256": "45d51f022033c901ce70d639ca623f04b860670af40c8b383013f21b93309eda"
+    },
+    {
+      "uri": "repo://apps/doctor-web/testing/accepted-integration-print/index.html",
+      "integrity_sha256": "3137abc15053b9611620734217045237d11d593cb14fecc6f83a67e560875c48"
+    },
+    {
+      "uri": "repo://apps/doctor-web/testing/accepted-integration-print/main.ts",
+      "integrity_sha256": "47ec89bb46de10424f659a8fa7aaec7d68a18bf0cb4ef8a24f02b66df15b90f2"
+    },
+    {
+      "uri": "repo://packages/prescription-safety/package.json",
+      "integrity_sha256": "1e6bc70ec52215e589e57fd1cd1e64fc89e94028c16a9e1c814ebf58ce19eb00"
+    },
+    {
+      "uri": "repo://packages/prescription-safety/src/index.ts",
+      "integrity_sha256": "219e52e80fdcb5dbf76d772858a8309b749bd46566eefdb090298f5c2091b117"
+    },
+    {
+      "uri": "repo://packages/prescription-safety/src/rule-pack-registry.ts",
+      "integrity_sha256": "9e2480e7843459da7f48bcc8bc110d8847876a181cbf1e450a59b63ef2671353"
+    },
+    {
+      "uri": "repo://packages/prescription-safety/src/three-category-governance.test.ts",
+      "integrity_sha256": "e911267cce65db78ea430afc4d2f8955058c0af55511808824d4857fb5190994"
+    },
+    {
+      "uri": "repo://packages/prescription-safety/src/three-category-governance.ts",
+      "integrity_sha256": "0b464ce15e96d1744be741dc6677774204d4d9c29e2eca18ab4b013c93d2ad38"
+    },
+    {
+      "uri": "repo://packages/prescription-safety/src/types.ts",
+      "integrity_sha256": "56acc98769e5948d4b4ad15a938bbe6b06c7f4c02e623b0b54c6b802043d196b"
+    },
+    {
+      "uri": "repo://packages/prescription-safety/src/zero-bypass-safety.test.ts",
+      "integrity_sha256": "5205dafbd82f5f3358a43e60215d0c0fa644327c5de327337034c77c4ab7cefc"
+    },
+    {
+      "uri": "repo://packages/prescription-safety/src/zero-bypass-safety.ts",
+      "integrity_sha256": "5086d36f64c86213a22dc9f51269ffb5627d32aee5d47a340a1583bd9e6b8125"
+    },
+    {
+      "uri": "repo://packages/prescription-safety/tsconfig.json",
+      "integrity_sha256": "08a429bca4df81a13bb0588b01d05058aa17f0183a7cd48df0ee74a4f3d3dfd8"
+    },
+    {
+      "uri": "repo://services/integration/migrations/0074_clinical_scribe_device_active_encounter.sql",
+      "integrity_sha256": "ec161026710f364f03de59acc25b857623bda1d70e538ff17ca0cdb96e2f1331"
+    },
+    {
+      "uri": "repo://services/integration/migrations/0075_clinical_scribe_binding_safety.sql",
+      "integrity_sha256": "64f5edafb03372875790fbb79c0bc8683ae4fd5215a9924ad57cf399003aa29a"
+    },
+    {
+      "uri": "repo://services/integration/migrations/0076_knowledge_tcm_clinical_evidence.sql",
+      "integrity_sha256": "0d7c2add3ebd5f3c530497052a0a81ac790f90737392fdcb5c9c27940d4f07d6"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0340-historical-receipt-custody/services/integration/src/adapters/medication-candidates/clinic-reviewed-drug-instructions.ts",
+      "integrity_sha256": "1cd262ff7f94a335b95546994eaad23a81f4eb635b56447287a95f41c7963c83"
+    },
+    {
+      "uri": "repo://services/integration/src/adapters/medication-candidates/knowledge-based-medication-candidate-proposer.test.ts",
+      "integrity_sha256": "0929b7b3378ce4b9b5f3cc4a54b7127740da707678aaaaf10806270c225aaae2"
+    },
+    {
+      "uri": "repo://services/integration/src/adapters/medication-candidates/knowledge-based-medication-candidate-proposer.ts",
+      "integrity_sha256": "e9ce3c51c7b9bc806155342ef18daf068a45975661aa704bfe616e34a6343dd2"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0360-REQ-W01-custody/services/integration/src/application/clinical-scribe-binding-safety.test.ts",
+      "integrity_sha256": "c6bd32a57b14951e49987c100bb23def3f2c1ed88ad730053c726e599a9dbe53"
+    },
+    {
+      "uri": "repo://services/integration/src/domain/safety-rule-pack-governance.aci0287.test.ts",
+      "integrity_sha256": "c6faa47374f676769eb910c49703e37b0b84e276d5bd37449bf63882edfee89a"
+    },
+    {
+      "uri": "repo://services/integration/src/testing/accepted-integration-inclusion.test.ts",
+      "integrity_sha256": "485944d638a2d31498f52f5466617e2a5fa7173bd42d500f8d8a39f1a810e662"
+    }
+  ],
+  "unverified": [
+    "Independent validation and owner acceptance of W01",
+    "Actual database migrations, OIDC/Medplum/ERP/provider/physical phone/printer/onsite/production",
+    "Remote CI and deployment gates W02"
+  ],
+  "artifact_custody": "HISTORICAL_ACCEPTED_VERSION_NOT_CURRENT_IMPLEMENTATION",
+  "accepted_candidate_sha": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+  "recording_clerk": "codex@host",
+  "custody_work_item_id": "ACI-0320",
+  "original_receipt_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0325-W01-custody.json",
+    "integrity_sha256": "6de1ac65631b9b38443d98d5e7d249aeaca450d6c3d0712b5f05e2c3f76740e1"
+  },
+  "previous_custody_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0318-W01-custody.json",
+    "integrity_sha256": "dfb1e1bbc17bb2c1d67c518a1ef1f881a07e26efe6b06b0b60a3be77aad6ceeb"
+  },
+  "mobile_successor_custody": {
+    "previous_wrapper_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0320-W01-custody.json",
+      "integrity_sha256": "2aed3881318ae509266709697d36e0b35f50682ee306a4622cb4301509234ccd"
+    },
+    "source_custody": [
+      {
+        "original_path": "apps/doctor-web/src/ClinicalScribeCapturePage.tsx",
+        "accepted_sha": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+        "original_sha256": "8ea9b64922190479cf88e0cbcbff9aea1720237d5c57d1f3676dedd3883cc167",
+        "preserved_ref": {
+          "uri": "repo://.agents/work-items/evidence/ACI-0321-W01-custody/apps/doctor-web/src/ClinicalScribeCapturePage.tsx",
+          "integrity_sha256": "8ea9b64922190479cf88e0cbcbff9aea1720237d5c57d1f3676dedd3883cc167"
+        },
+        "successor_work_item": "ACI-0321",
+        "note": "Only historical W01 source custody; old tests do not validate the new mobile successor."
+      },
+      {
+        "original_path": "apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
+        "accepted_sha": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+        "original_sha256": "2aa6220d8ac96dcbcfd65ed7e5b5133d2cee4d7411a4db620928a266803e917c",
+        "preserved_ref": {
+          "uri": "repo://.agents/work-items/evidence/ACI-0321-W01-custody/apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
+          "integrity_sha256": "2aa6220d8ac96dcbcfd65ed7e5b5133d2cee4d7411a4db620928a266803e917c"
+        },
+        "successor_work_item": "ACI-0321",
+        "note": "Only historical W01 source custody; old tests do not validate the new mobile successor."
+      }
+    ],
+    "note": "Preserve accepted evidence original; new phone code is pending other-AI validation, not covered by original W01 PASS."
+  },
+  "diagnosis_successor_custody": {
+    "previous_wrapper_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0321-W01-custody.json",
+      "integrity_sha256": "add7f16e498b0a867ab526df002e040b9a28925ea3811be0c01567cab4268737"
+    },
+    "source_custody": [
+      {
+        "original_path": "apps/doctor-web/src/api/clinic-api.test.ts",
+        "accepted_sha": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+        "preserved_ref": {
+          "uri": "repo://.agents/work-items/evidence/ACI-0325-W01-custody/apps/doctor-web/src/api/clinic-api.test.ts",
+          "integrity_sha256": "58e7dad050e88c0592576c88e8101c6821094a2a45ecf8a7fbc419f90afe7506"
+        },
+        "successor_work_item": "ACI-0325"
+      },
+      {
+        "original_path": "apps/doctor-web/src/api/clinic-api.ts",
+        "accepted_sha": "724535d4d97611a9b987d387ce97cf0ab66cbbef",
+        "preserved_ref": {
+          "uri": "repo://.agents/work-items/evidence/ACI-0325-W01-custody/apps/doctor-web/src/api/clinic-api.ts",
+          "integrity_sha256": "2913f61ed25aa16ef0e8019c0fdb0372316c0697f5e29d1f1b7e257771b6c8ba"
+        },
+        "successor_work_item": "ACI-0325"
+      }
+    ],
+    "note": "Historical W01 artifacts only. Current diagnosis client is the unaccepted ACI-0325 successor; old PASS is not successor acceptance."
+  },
+  "custody_note": "Preserves original PASS/commands/evidence_grade and original receipt bytes. URI relocation only; not revalidation or acceptance of current changes.",
+  "source_base": "3c5d3fc50400f1886845fdf8109806af98c35334",
+  "custody_only": true,
+  "original_implementation_receipt_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0327-W01-custody.json",
+    "integrity_sha256": "c0ccee47cf178589f4103306cb9fb926d92826ca9d7b5ed185f519bba400c912"
+  },
+  "custody_source_candidate": "d64da298a7d430b266d2baa716e99b7ca610639b",
+  "custody_relocations": [
+    {
+      "original_uri": "repo://services/integration/src/routes/medication-candidates.test.ts",
+      "custody_uri": "repo://.agents/work-items/evidence/ACI-0340-historical-receipt-custody/services/integration/src/routes/medication-candidates.test.ts",
+      "integrity_sha256": "560bd730e26a51523a65ac8471ab873cf8d4857dccefb72b154e61d02769c341",
+      "source_candidate": "d64da298a7d430b266d2baa716e99b7ca610639b"
+    },
+    {
+      "original_uri": "repo://services/integration/src/testing/aci0243-synthetic-closed-loop.test.ts",
+      "custody_uri": "repo://.agents/work-items/evidence/ACI-0340-historical-receipt-custody/services/integration/src/testing/aci0243-synthetic-closed-loop.test.ts",
+      "integrity_sha256": "543e5f7c64407f403e9e8516cfa3b5b4d95a476d2eb826fa8d62c0951bc29ef1",
+      "source_candidate": "d64da298a7d430b266d2baa716e99b7ca610639b"
+    },
+    {
+      "original_uri": "repo://services/integration/src/adapters/medication-candidates/clinic-reviewed-drug-instructions.ts",
+      "custody_uri": "repo://.agents/work-items/evidence/ACI-0340-historical-receipt-custody/services/integration/src/adapters/medication-candidates/clinic-reviewed-drug-instructions.ts",
+      "integrity_sha256": "1cd262ff7f94a335b95546994eaad23a81f4eb635b56447287a95f41c7963c83",
+      "source_candidate": "d64da298a7d430b266d2baa716e99b7ca610639b"
+    }
+  ],
+  "custody_successor_note": "Old W01 evidence bytes retained from verified Parent blob; no old receipt or AP edited. This wrapper does not accept the0359 software.",
+  "custody_successor": {
+    "previous_receipt_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0360-REQ-W01-historical-custody-receipt.json",
+      "integrity_sha256": "8da53ad476de0d2146bd10e07d3df4bba2e5584444403ee24fabcf6ba748dbed"
+    },
+    "snapshot_git_commit": "0bc6337c3c3fb179c9654b0752671639cf4a11c3",
+    "mapped": [
+      {
+        "original_path": "services/integration/src/server.ts",
+        "snapshot_path": ".agents/work-items/evidence/ACI-0367/W01-custody/services/integration/src/server.ts",
+        "accepted_raw_sha256": "2d61a09c74392e9fc8287ea639fd9d09c5518afc8c70aff118205d88f007c8cc"
+      }
+    ],
+    "description": "Preserves accepted historical W01 bytes/grade only. ACI0367 software successor remains unaccepted and not released; no old receipt/AP/VR altered."
+  },
+  "integrity_sha256": "da945ca3e416ca6debfe31916a3ae8f85e30621c2657e80256283b2933105136"
+}
