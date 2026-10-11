@@ -73,7 +73,8 @@
     ".agents/work-items/evidence/ACI-0367-VR-036701/handoffs.txt",
     ".agents/work-items/evidence/ACI-0367-VR-036701/ledger.txt",
     ".agents/work-items/evidence/ACI-0367-VR-036701/sensitive.txt",
-    ".agents/work-items/evidence/ACI-0367-VR-036701/lint.txt"
+    ".agents/work-items/evidence/ACI-0367-VR-036701/lint.txt",
+    ".gitattributes"
   ],
   "forbidden_actions": [
     "不实施新正式2022检索/激活；不伪造现行医师注册或目录本人会签、来源许可",
@@ -93,7 +94,7 @@
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0368.json",
-    "integrity_sha256": "a5a2fbb642006391bb1f7133c2ecc2451f61b6c1cbd3d42a0806354e967ee6ad"
+    "integrity_sha256": "350c1701ad502b36e75057b8e0cf822f7ded87651bf4dabc1b0119ad3ff6391e"
   },
   "human_gate_record": {
     "uri": "repo://.agents/work-items/evidence/ACI-0368/owner-authorization.md",
@@ -103,5 +104,5 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0368.json",
     "integrity_sha256": "383bb972ac82a5759fa491e76f24162f235d8354697e580cce47d6a20c79fb90"
   },
-  "integrity_sha256": "62ef02818e4903b6a1cbd648e90d863562a924ae43b17c77c2dc81107ad1b58f"
+  "integrity_sha256": "7ca24b3b00cf74fa77a8699496a3fddc83e5ad888e791964ad67fb74d9dc4904"
 }

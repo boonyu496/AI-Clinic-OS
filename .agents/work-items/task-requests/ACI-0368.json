@@ -128,7 +128,8 @@
     ".agents/work-items/evidence/ACI-0367-VR-036701/handoffs.txt",
     ".agents/work-items/evidence/ACI-0367-VR-036701/ledger.txt",
     ".agents/work-items/evidence/ACI-0367-VR-036701/sensitive.txt",
-    ".agents/work-items/evidence/ACI-0367-VR-036701/lint.txt"
+    ".agents/work-items/evidence/ACI-0367-VR-036701/lint.txt",
+    ".gitattributes"
   ],
   "forbidden_actions": [
     "不实施新正式2022检索/激活；不伪造现行医师注册或目录本人会签、来源许可",
@@ -164,5 +165,5 @@
     "相称临床/目录/授权/恢复回归、类型/治理/实际路径覆盖通过，真实FHIR/生产未验证明确保留"
   ],
   "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
-  "integrity_sha256": "1617c77fddf0529011f188d41fc875c9ea5db71692f7b4c1243ac5674cdc7717"
+  "integrity_sha256": "809855472f856d933eb17e9a5bcc66bab280073f6de906e246c042df12c44380"
 }
