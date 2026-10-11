@@ -20,7 +20,7 @@
       "issuer": "project_owner@ai-clinic-os",
       "policy_version": "1.0.0",
       "expires_at": "2026-10-18T16:00:00Z",
-      "scope_hash": "fa025535272879d10be21c79473b5d4149387a90e267384fb8be91e4eca3b8e6"
+      "scope_hash": "67fd68f8fffd274143e21eca75aba1fb2f0c2350c51d9ddd0cfae6a718998c84"
     }
   },
   "message_id": "bf4c405b-1158-4529-809f-9adffecccf36",
@@ -39,7 +39,7 @@
     },
     {
       "uri": "repo://docs/governance/ACI-0365-W04-2022-SOURCE-SUCCESSOR.md",
-      "integrity_sha256": "73d4583f885d6539cbd0aa02eae0fa46bd129e9b11589b6039a16b06a4adec97",
+      "integrity_sha256": "94635640293c20c0ac82dd4e739332a5474fdeb7357815f70604136eee90f506",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA",
       "note": "W04 source successor only; no clinical activation."
@@ -83,14 +83,14 @@
     },
     {
       "uri": "repo://docs/governance/ACI-0365-W04-2022-SOURCE-SUCCESSOR.md",
-      "integrity_sha256": "73d4583f885d6539cbd0aa02eae0fa46bd129e9b11589b6039a16b06a4adec97",
+      "integrity_sha256": "94635640293c20c0ac82dd4e739332a5474fdeb7357815f70604136eee90f506",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA",
       "note": "W04 source successor only; no clinical activation."
     },
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0365/full-source-verification.json",
-      "integrity_sha256": "fdb0f0e921e90bddac688d6d60492e7200490dcc447e98591b758d5bb28ff572",
+      "integrity_sha256": "11c9a3925175b611b72621cac05c863c1953bf4acc893ea319aeaaf5f6e7cbb2",
       "kind": "test",
       "classification": "NO_PATIENT_DATA",
       "note": "W04 source successor only; no clinical activation."
@@ -130,7 +130,7 @@
     },
     "validation_principal_ref": {
       "uri": "repo://docs/governance/ACI-0365-W04-2022-SOURCE-SUCCESSOR.md",
-      "integrity_sha256": "73d4583f885d6539cbd0aa02eae0fa46bd129e9b11589b6039a16b06a4adec97",
+      "integrity_sha256": "94635640293c20c0ac82dd4e739332a5474fdeb7357815f70604136eee90f506",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA",
       "note": "W04 source successor only; no clinical activation."
@@ -144,5 +144,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "a6690970a37914673ed92d9717c63c0f0d705034c66aea9b9be5bc1b386dfa50"
+  "integrity_sha256": "8d78709109438e5b671240be729ec8547891eb5fa01bc60d66c9c0e81543d7b2"
 }

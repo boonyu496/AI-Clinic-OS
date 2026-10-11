@@ -57,5 +57,5 @@ receipt = {
 }
 out=Path(__file__).resolve().parent
 out.mkdir(parents=True,exist_ok=True)
-(out/'full-source-verification.json').write_text(json.dumps(receipt, ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+(out/'full-source-verification.json').write_text(json.dumps(receipt, ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
 print(json.dumps(receipt,ensure_ascii=False))

@@ -5,3 +5,5 @@
 }
 
 后续初失败：lint发现复用解析器的未使用LOCAL_HEADER；bundled Python缺jsonschema（改用已安装Ajv2020）；严格Schema拒绝WorkItem引用多余kind/classification/note。均最小修正，原失败不删除。
+
+04337730初候选四份外部回执存在raw CRLF与Git LF差异；保留历史，最终后继统一新增回执LF并重绑定原始引用，逐路径raw/Git再核。字节核查初次输出buffer不足，扩大受控预算后仅输出路径清单。
