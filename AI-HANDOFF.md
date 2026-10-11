@@ -22180,3 +22180,10 @@ Candidate 5ae261d429391dd603a10faf1c7e49f29300b2f7；Parent 5c71110d8aaf75b65c67
 - 变更/检查：仅隔离树C:/Temp/clinic-aci0365-w04-2022的W04来源软件和对应工单/证据/文档；目录43和临床回归62通过、Integration类型检查、实际CLI/覆盖/激活参数拒绝、严格Schema/self-hash/raw引用通过；最终checks.json记录实际门禁。原首次登记/lint失败保留，不冒称独立复核。共享HEAD/index和既有status及受保护源字节核对保全。
 - 安全/剩余：DRAFT不可正式诊断，未导入数据库/激活/Provider/FHIR/ERP/发布。Medplum临床、Integration工作层、ERP经营归属和权限/审计/医师确认不改，无API/迁移/依赖变更。完整W04 PARTIAL，医师适用性/使用依据、独立复核及运行接线仍待，GO_LIVE_WITHHELD。
 - 下一步：其他AI复核ACI-0365新exact增量与两真实来源；之后复用已定位版本管理/平台维护，仅补tenant/clinic/审核审计差异，不覆盖旧0045/0046迁移。具体入口见ACI-0365交接/来源后继报告；建议karpathy-guidelines控制范围、来源文件核对用spreadsheets。
+
+
+## codex@host | 2026-10-11T12:50:40.925Z | ACI-0365签收与ACI-0366 W04接线准备
+
+- AP-036501接受exact ee2b502905e63653e98b36e42c1f765b3d198922/VR-036501来源软件切片，freeze freeze/aci-0365-w04-source-accepted-20261011；46路径、14独立raw引用/selfhash、原件hash核验一致。未重跑43+62测试，不把报告核验当自身独立终验。完整W04 PARTIAL，GO_LIVE_WITHHELD。
+- ACI-0366仅准备：9旧文件/7实际差异及最小修复/验证矩阵，既有NMPA36范本与GitHub101资料回执/原件核对复用。用户提名确认人采用本地受控引用，非资格/目录会签；适用使用依据待证。无运行代码/数据库/激活/API/迁移/依赖/Provider/患者/merge/push/deploy动作。
+- Medplum临床/Integration知识工作层/ERP经营归属和权限/审计/显式医师确认保持；候选业务与共享HEAD/index不改。下一不同AI核准备范围；后继scoped STAGED审核软件与正式目录激活分清门禁，不越W06。建议karpathy-guidelines及独立复核协议。

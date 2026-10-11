@@ -1,0 +1,8 @@
+首次交接检查FAIL：0365标题状态未同步接受；0366状态/更新时间格式缺失。仅补当前metadata/状态头，原候选不改；后续复验见checks.json。
+默认py3.10缺jsonschema；改用已安装可用运行时，不安装新项目依赖。
+冻结tag首次不存在，正常新建到ee2b；未覆盖既有引用。
+需求覆盖初FAIL：继承VR/新证据路径未加入后继精确允许清单，glob不被此门禁展开。已登记本后继实际metadata路径并复算受控raw引用；冻结业务和旧候选不改。bundled Python同样缺jsonschema，改用既有Ajv8.20.0/ajv-formats3.0.1，未安装依赖。
+严格schema初FAIL：WorkItem引用只允许uri/hash，已缩为现行两字段合同；Ajv重复加载同schema ID初FAIL，复用编译器缓存后重验，未改schema。初format警告保留：历史README/roadmap整体非规范，保全前缀只格式新append；ledger仅替换REQ-W04，避免非任务格式化。
+严格schema初FAIL：WorkItem引用只允许uri/hash，已缩为现行两字段合同；Ajv重复加载同schema ID初FAIL，复用编译器缓存后重验，未改schema。初format警告保留：历史README/roadmap整体非规范，保全前缀只格式新append；ledger仅替换REQ-W04，避免非任务格式化。
+需求覆盖初FAIL：继承VR/新证据路径未加入后继精确允许清单，glob不被此门禁展开。已登记本后继实际metadata路径并复算受控raw引用；冻结业务和旧候选不改。bundled Python同样缺jsonschema，改用既有Ajv8.20.0/ajv-formats3.0.1，未安装依赖。
+format核对更正：baseline README/roadmap本来符合Prettier，初警告为新增段落间隔；只格式新段落后全文件PASS且旧前缀保全。验证脚本首次复跑遇check.command缺值已修缓存过滤；Windows绝对ESM导入改用file URL。均属本次取证工具错误，不改产品/schema/原VR。

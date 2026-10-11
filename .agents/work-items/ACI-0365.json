@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0365",
   "title": "V1 W04完整2022目录找回后的既有解析/来源预览后继",
   "construction_phase": "DOMAIN",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -87,12 +87,16 @@
     "integrity_sha256": "8f8a9809ce450026afdaed621472a5c5557ded508be9ffe21c6038528cf61243"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0365/owner-authorization.md",
-    "integrity_sha256": "da50040f038221526362c8b499876e50142d148b17bbaae60f26362824d8f66e"
+    "uri": "repo://.agents/work-items/approvals/ACI-0365-owner-final-acceptance.json",
+    "integrity_sha256": "79aab3ebb757373c2d925de76d2cd7a7dabbfe4230544fd89f65192cbcfa66e2"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0365.json",
     "integrity_sha256": "00527340903b7bfa58c23b08d4188dd0a73ebd4946c88e06c7423dfb0fa44fe6"
   },
-  "integrity_sha256": "61f4470acdae39e27b6026668f538ecd898bcb7a89570b202f9e5dd10bb6c322"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+    "integrity_sha256": "32c930fe0848e69808f428447135e079f3787c68799a3e0144b8d900b2f5bcda"
+  },
+  "integrity_sha256": "1c1d8c7b1bb2c6263e370c94390b4a049a9bfd741b57649cedf129d8b3416140"
 }

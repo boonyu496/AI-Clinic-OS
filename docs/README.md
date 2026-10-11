@@ -257,3 +257,7 @@ AP-036201已签收ad377a6c/VR-036202当前W11软件与测试站版本，owner直
 ## ACI-0365 W04完整2022来源后继
 
 [2022原件恢复及既有解析复用](governance/ACI-0365-W04-2022-SOURCE-SUCCESSOR.md)为DRAFT/AWAITING_VALIDATION；完整35867行已取得并核对，旧0363未取得记录保留历史。正式目录、医师确认和W06依赖不抬级。
+
+## ACI-0365来源签收与ACI-0366接线准备
+
+AP-036501接受ee2b5029完整2022 DRAFT预览；[W04运行接线差异准备](governance/ACI-0366-W04-RUNTIME-PREFLIGHT.md)（DRAFT/待独立复核）复用旧版本维护与已取得资料，仅核实际scope/审核/审计/Condition差异。完整W04 PARTIAL，目录未激活，GO_LIVE_WITHHELD。

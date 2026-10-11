@@ -1,0 +1,35 @@
+{
+  "work_item_id": "ACI-0365",
+  "acceptance_id": "AP-036501",
+  "candidate_sha": "ee2b502905e63653e98b36e42c1f765b3d198922",
+  "parent_sha": "5ea6167b1cfb79298c0b26feba999852c53a0d33",
+  "review_base_sha": "d573da3acdcd586b3fbd930318e3a057755e2ddb",
+  "tree_sha": "a87ee5464f8689a7c59919ff2731b95dbb8fc996",
+  "tag": "freeze/aci-0365-w04-source-accepted-20261011",
+  "owner_acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0365-owner-final-acceptance.json",
+    "integrity_sha256": "79aab3ebb757373c2d925de76d2cd7a7dabbfe4230544fd89f65192cbcfa66e2",
+    "kind": "decision",
+    "classification": "NO_PATIENT_DATA",
+    "note": "Controlled W04 source/preflight evidence."
+  },
+  "candidate_pin_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0365-candidate.json",
+    "integrity_sha256": "0f5db6cd1f2806f0713cac6030aa87150a3a074b1825b3a1809c0cde371f939d",
+    "kind": "decision",
+    "classification": "NO_PATIENT_DATA",
+    "note": "Controlled W04 source/preflight evidence."
+  },
+  "immutable_refs": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0365-VR-036501.json",
+      "integrity_sha256": "32c930fe0848e69808f428447135e079f3787c68799a3e0144b8d900b2f5bcda",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Controlled W04 source/preflight evidence."
+    }
+  ],
+  "release_status": "RELEASE_PENDING",
+  "full_w04_status": "PARTIAL",
+  "integrity_sha256": "08187a30e7756aff33c6c74e3c9bbb70e9a1d041c417ac71d557bc155e30d38c"
+}

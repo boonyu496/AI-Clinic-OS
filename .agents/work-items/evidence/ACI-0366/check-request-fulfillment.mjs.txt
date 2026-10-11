@@ -1,0 +1,26 @@
+REQUEST_FULFILLMENT=FAIL
+REQ-W04: path not in controlled WorkItem .agents/work-items/approvals/ACI-0365-owner-final-acceptance.json
+REQ-W04: path not in controlled WorkItem .agents/work-items/evidence/ACI-0365-VR-036501/catalog-tests.txt
+REQ-W04: path not in controlled WorkItem .agents/work-items/evidence/ACI-0365-VR-036501/cli-negative.txt
+REQ-W04: path not in controlled WorkItem .agents/work-items/evidence/ACI-0365-VR-036501/clinical-regression.txt
+REQ-W04: path not in controlled WorkItem .agents/work-items/evidence/ACI-0365-VR-036501/format.txt
+REQ-W04: path not in controlled WorkItem .agents/work-items/evidence/ACI-0365-VR-036501/full-source-verification.json
+REQ-W04: path not in controlled WorkItem .agents/work-items/evidence/ACI-0365-VR-036501/governance.txt
+REQ-W04: path not in controlled WorkItem .agents/work-items/evidence/ACI-0365-VR-036501/handoffs.txt
+REQ-W04: path not in controlled WorkItem .agents/work-items/evidence/ACI-0365-VR-036501/ledger.txt
+REQ-W04: path not in controlled WorkItem .agents/work-items/evidence/ACI-0365-VR-036501/lint.txt
+REQ-W04: path not in controlled WorkItem .agents/work-items/evidence/ACI-0365-VR-036501/schema.txt
+REQ-W04: path not in controlled WorkItem .agents/work-items/evidence/ACI-0365-VR-036501/scope.txt
+REQ-W04: path not in controlled WorkItem .agents/work-items/evidence/ACI-0365-VR-036501/sensitive.txt
+REQ-W04: path not in controlled WorkItem .agents/work-items/evidence/ACI-0365-VR-036501/typecheck.txt
+REQ-W04: path not in controlled WorkItem .agents/work-items/evidence/ACI-0365-VR-036501/work-items.txt
+REQ-W04: path not in controlled WorkItem .agents/work-items/evidence/ACI-0365-accepted-freeze.json
+REQ-W04: path not in controlled WorkItem .agents/work-items/evidence/ACI-0365-candidate.json
+REQ-W04: path not in controlled WorkItem .agents/work-items/evidence/ACI-0365-owner-acceptance-and-next-request.md
+REQ-W04: path not in controlled WorkItem .agents/work-items/evidence/ACI-0365-owner-acceptance-check.json
+REQ-W04: path not in controlled WorkItem .agents/work-items/evidence/ACI-0365-pre-acceptance-work-item.json
+REQ-W04: path not in controlled WorkItem .agents/work-items/evidence/ACI-0366/runtime-contract-delta.json
+REQ-W04: path not in controlled WorkItem .agents/work-items/evidence/ACI-0366/source-evidence-inventory.json
+REQ-W04: path not in controlled WorkItem .agents/work-items/validation-reports/ACI-0365-VR-036501.json
+REQ-W04: path not in controlled WorkItem .agents/work-items/validation-reports/ACI-0365-VR-036501.md
+REQ-W04: path not in controlled WorkItem .agents/work-items/evidence/ACI-0366/checks.json

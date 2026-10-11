@@ -539,3 +539,7 @@ AP-036201签收ACI-0362 exact ad377a6c/VR-036202及当前测试站版本，owner
 ## ACI-0365 W04原件已恢复并复用解析
 
 2022完整原件已在D:/Knowledge/AI-Clinic-OS/reference-data/diagnosis/nhc-2.0-2022-summary/取得；当前SOURCE_ORIGINAL_RECOVERED，旧0363 BLOCKED_SOURCE_ORIGINAL仅保留历史。2022 DRAFT预览/双版本校验后继待其他AIexact增量复核；旧解析/目录版本管理/API/平台维护已定位，不重复下载或重写。运行纳入须核既有tenant/clinic/审核审计合同及医师适用性；完整W04仍PARTIAL，W06依赖保持。见ACI-0365-W04-2022-SOURCE-SUCCESSOR.md。
+
+## ACI-0366 W04受控接线准备
+
+AP-036501仅接受来源预览。ACI-0366完成现有代码差异与资料复用准备，待独立复核；下一软件后继复用版本维护，补verified tenant/clinic、scoped STAGED、审计和医师/来源审核合同。正式导库/激活须文档使用与有资格医师exact纳入证据；保持现行Condition精确回读/切人和W06依赖，完整W04 PARTIAL。

@@ -1,0 +1,46 @@
+{
+  "checked_at": "2026-10-11T12:50:40.925Z",
+  "w04": {
+    "status": "ORIGINAL_AND_PREVIEW_CONFIRMED",
+    "source_receipt": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0365/source-receipt.json",
+      "integrity_sha256": "5093274df15d3223261f61c8b747ddf5dcbfb20a6e08e428172caf3b187a09a1",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Controlled W04 source/preflight evidence."
+    },
+    "raw_sha256": "b047f0d9fe0de45778891cd16712e58bafb9ae72d7b85bf950304cb7816d1623",
+    "rows": 35867,
+    "use_review": "PENDING_DOCUMENT_SPECIFIC_REVIEW",
+    "physician_review": "NOMINATED_NOT_SIGNED",
+    "identity_ref": "secure://local/ACI-0366/nominated-reviewer"
+  },
+  "prior_nmpa": {
+    "receipt_uri": "repo://.agents/work-items/evidence/ACI-0355-nmpa-template-acquisition.json",
+    "receipt_raw_sha256": "2eac8ff331e67efb3d8d1d51e2b157d14c4174943db046babced5306fbfa13a8",
+    "title": "安尔眠胶囊等36种非处方药说明书范本",
+    "pages": 45,
+    "original_present": true,
+    "original_hash_equal": true,
+    "use_rights": "PENDING_DOCUMENT_SPECIFIC_REVIEW",
+    "clinical_adoption": "PENDING",
+    "scope": "W12 OTC通用范本；不是W04目录或厂家产品逐项采纳"
+  },
+  "prior_github": {
+    "receipt_uri": "repo://.agents/work-items/evidence/ACI-0355-prior-drug-collection-audit.json",
+    "receipt_raw_sha256": "4e0d7e4584a3a81b11126428eea86487ed9627426031405be955dc5426c32b17",
+    "url": "https://github.com/dongzhenye/yuanyanyao",
+    "commit": "a348f5462f400c9511d0c89be6f31415234762a3",
+    "license_from_original": "CC-BY-SA-4.0",
+    "license_original_hash_equal": true,
+    "rows": 101,
+    "formal_instruction_dataset_verified": false,
+    "scope": "W12身份/参考来源；旧sources.json预期MIT已被原许可证CC-BY-SA-4.0纠正，不能拿预期值当实际许可"
+  },
+  "prior_pharmacopoeia": {
+    "ref": "repo://.agents/work-items/approvals/ACI-0186-owner-d01-d02-d04-facts.json",
+    "status": "PRIOR_OWNER_INTENT_FOUND_NO_EXACT_EDITION_USE_RIGHTS_OR_SIGNOFF_PROOF_IN_INSPECTED_RECORDS"
+  },
+  "scope_note": "只核上述既有回执及本地原件，不宣称全磁盘/运行数据库无其他资料；不重复下载。",
+  "integrity_sha256": "b69fcbd79c3241b08768acd0be6d3e7c5d7c3cc26a1d708b63b9a9af008b8698"
+}
