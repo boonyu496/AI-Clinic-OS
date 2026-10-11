@@ -1,0 +1,102 @@
+{
+  "schema_version": "2.1.0",
+  "work_item_id": "ACI-0370",
+  "title": "W04目录会签当前医师角色绑定返修",
+  "construction_phase": "INTEGRATION",
+  "status": "AWAITING_VALIDATION",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "owner_agent": "clinical-domain-data",
+  "objective": "修复ACI-0369 VR-036901会签PractitionerRole未绑定当前医师，检索与Condition/FHIR前复查使用同一失败关闭准入。",
+  "non_goals": [
+    "不造真实医师/用途APPROVED收据，不配置实际临床启用，不写实际账号/患者/FHIR/ERP",
+    "不改旧接受候选/原件/迁移；不增加全局active或第二患者SoT",
+    "不merge/push/deploy，不解除W06依赖或GO_LIVE_WITHHELD"
+  ],
+  "allowed_paths": [
+    "services/integration/src/application/diagnosis-catalog-formal-service.ts",
+    "services/integration/src/application/diagnosis-catalog-formal-service.test.ts",
+    "services/integration/src/application/clinical-record-catalog.test.ts",
+    "services/integration/src/routes/diagnosis-catalog-formal.test.ts",
+    ".agents/work-items/validation-reports/ACI-0369-VR-036901.md",
+    ".agents/work-items/validation-reports/ACI-0369-VR-036901.json",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/scope.txt",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/tests.txt",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/pg-tests.txt",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/pg-identity.txt",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/typecheck.txt",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/lint.txt",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/format.txt",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/schema.txt",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/governance.txt",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/work-items.txt",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/handoffs.txt",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/sensitive.txt",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/ledger.txt",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/defect.txt",
+    "docs/governance/ACI-0370-W04-COSIGN-ROLE-REPAIR.md",
+    ".gitattributes",
+    ".agents/work-items/ACI-0370.json",
+    ".agents/work-items/task-requests/ACI-0370.json",
+    ".agents/work-items/agent-outputs/ACI-0370.json",
+    ".agents/work-items/handoffs/ACI-0370.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".agents/work-items/evidence/ACI-0370/owner-authorization.md",
+    ".agents/work-items/evidence/ACI-0370/prior-review-audit.json",
+    ".agents/work-items/evidence/ACI-0370/red-tests.txt",
+    ".agents/work-items/evidence/ACI-0370/tests.txt",
+    ".agents/work-items/evidence/ACI-0370/pg-tests.txt",
+    ".agents/work-items/evidence/ACI-0370/pg-identity.json",
+    ".agents/work-items/evidence/ACI-0370/pg-stop.txt",
+    ".agents/work-items/evidence/ACI-0370/typecheck.txt",
+    ".agents/work-items/evidence/ACI-0370/lint.txt",
+    ".agents/work-items/evidence/ACI-0370/source-lint.txt",
+    ".agents/work-items/evidence/ACI-0370/format.txt",
+    ".agents/work-items/evidence/ACI-0370/schema.txt",
+    ".agents/work-items/evidence/ACI-0370/governance.txt",
+    ".agents/work-items/evidence/ACI-0370/work-items.txt",
+    ".agents/work-items/evidence/ACI-0370/handoffs.txt",
+    ".agents/work-items/evidence/ACI-0370/sensitive.txt",
+    ".agents/work-items/evidence/ACI-0370/ledger.txt",
+    ".agents/work-items/evidence/ACI-0370/checks.json",
+    ".agents/work-items/evidence/ACI-0370/initial-failures.txt"
+  ],
+  "forbidden_actions": [
+    "不造真实医师/用途APPROVED收据，不配置实际临床启用，不写实际账号/患者/FHIR/ERP",
+    "不改旧接受候选/原件/迁移；不增加全局active或第二患者SoT",
+    "不merge/push/deploy，不解除W06依赖或GO_LIVE_WITHHELD"
+  ],
+  "acceptance_criteria": [
+    "同诊所异角色会签拒绝检索、选择及HTTP确认，createCondition不得调用",
+    "患者/意图I/O后换会签角色也拒绝并记录FAILED；匹配角色仍成功",
+    "未来会签和过期时间严格拒绝，不增加时间宽容",
+    "原347项全部重跑0skip，包括隔离真PG11项；类型/lint/治理通过",
+    "旧候选/pin/FAIL/AP冻结保留，新exact待非实施者复验及owner签收"
+  ],
+  "safe_default": "STOP_NO_WRITE",
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "task_request_ref": {
+    "uri": "repo://.agents/work-items/task-requests/ACI-0370.json",
+    "integrity_sha256": "3fedfa1e974d4ac2a55712d03a64a07338e6014be4f353b16cb68ac831088068"
+  },
+  "human_gate_record": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0370/owner-authorization.md",
+    "integrity_sha256": "12e1cb97b6f76306ccd31f68b4f6c7261d0fde13cf58a43fb5231dfe4ca431d0"
+  },
+  "agent_output_ref": {
+    "uri": "repo://.agents/work-items/agent-outputs/ACI-0370.json",
+    "integrity_sha256": "038d9a07ecadb734bb7d4938b33bfc736afdaba1322ef4c6608ca1d29c21beed"
+  },
+  "integrity_sha256": "463462bff7ffb0886631b796ef617e8749e3de5fb7c1cc1ebeba284a08a523e9"
+}

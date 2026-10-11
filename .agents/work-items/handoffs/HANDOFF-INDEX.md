@@ -409,3 +409,5 @@ ACI-0368 | IN_PROGRESS | codex@host | W04正式确认来源字段拒绝前置 | 
 
 
 ACI-0369 | IN_PROGRESS | codex@host | W04受控正式目录同版确认后端 | .agents/work-items/handoffs/ACI-0369.md
+
+ACI-0370 | AWAITING_VALIDATION | codex@host | VR036901会签角色绑定返修 | .agents/work-items/handoffs/ACI-0370.md

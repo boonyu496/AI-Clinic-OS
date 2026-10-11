@@ -90,6 +90,40 @@ it("confirms the selected official non-legacy code through the existing audited 
     }),
   );
 });
+it.each(["differentRole", "future"])(
+  "blocks %s cosign before opening a clinical intent or writing FHIR",
+  async (mode) => {
+    const f = conditionFixture();
+    f.cosigns.read.mockResolvedValue({
+      ...f.cosign,
+      ...(mode === "differentRole"
+        ? { practitionerRoleReference: "PractitionerRole/SYNTHETIC-other" }
+        : { reviewedAt: new Date(f.now.getTime() + 60000).toISOString() }),
+    });
+    await expect(
+      f.clinicalService.confirmCondition(f.input),
+    ).rejects.toMatchObject({ code: "DIAGNOSIS_PHYSICIAN_COSIGN_REQUIRED" });
+    expect(f.intents.begin).not.toHaveBeenCalled();
+    expect(f.gateway.createCondition).not.toHaveBeenCalled();
+  },
+);
+it("rechecks the cosign role after encounter/intent I/O before writing FHIR", async () => {
+  const f = conditionFixture();
+  f.cosigns.read.mockResolvedValueOnce(f.cosign).mockResolvedValueOnce({
+    ...f.cosign,
+    practitionerRoleReference: "PractitionerRole/SYNTHETIC-other",
+  });
+  await expect(
+    f.clinicalService.confirmCondition(f.input),
+  ).rejects.toMatchObject({ code: "DIAGNOSIS_PHYSICIAN_COSIGN_REQUIRED" });
+  expect(f.intents.begin).toHaveBeenCalledOnce();
+  expect(f.gateway.createCondition).not.toHaveBeenCalled();
+  expect(f.intents.recordFailure).toHaveBeenCalledWith(
+    expect.objectContaining({
+      errorCode: "DIAGNOSIS_PHYSICIAN_COSIGN_REQUIRED",
+    }),
+  );
+});
 it.each([
   "missingCosign",
   "differentCode",

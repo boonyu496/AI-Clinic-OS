@@ -1,0 +1,2 @@
+corepack pnpm --filter @ai-clinic/integration exec tsc --noEmit
+EXIT=0 SECONDS=10.16

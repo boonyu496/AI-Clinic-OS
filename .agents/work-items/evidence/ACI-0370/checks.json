@@ -1,0 +1,30 @@
+{
+  "implementation_principal": "codex@host",
+  "evidence_level": "SELF_TESTED_BACKEND_AND_ISOLATED_PG",
+  "original_regressions": 347,
+  "new_tests": 8,
+  "total_tests": 355,
+  "test_files": 23,
+  "skipped": 0,
+  "unit_http_transport_tests": 344,
+  "real_pg_tests": 11,
+  "red_tests": {
+    "failed": 5,
+    "passed": 45,
+    "reason": "Same-clinic other-role cosign passed original code"
+  },
+  "typecheck": "PASS",
+  "eslint": "PASS",
+  "source_lint": "PASS_WITH_EXISTING_FROZEN_BASELINE",
+  "migrations_changed": false,
+  "sql_changed": false,
+  "api_schema_changed": false,
+  "dependencies_changed": false,
+  "real_fhir": false,
+  "browser_e2e": false,
+  "actual_receipts_generated": false,
+  "actual_runtime_configured": false,
+  "independent_review": false,
+  "whole_w04": "PARTIAL",
+  "go_live": "WITHHELD"
+}

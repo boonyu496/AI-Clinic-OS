@@ -51,6 +51,47 @@ function fixture() {
   });
   return { ...f, app, begin, createCondition };
 }
+it.each(["search", "confirm"])(
+  "rejects another role's cosign at the %s HTTP boundary",
+  async (operation) => {
+    const f = fixture();
+    try {
+      f.cosigns.read.mockResolvedValue({
+        ...f.cosign,
+        practitionerRoleReference: "PractitionerRole/SYNTHETIC-other",
+      });
+      const response = await f.app.inject(
+        operation === "search"
+          ? {
+              method: "GET",
+              url: `/v1/diagnosis-catalog/releases/${f.release.id}/formal-codes?q=K04`,
+              headers,
+            }
+          : {
+              method: "POST",
+              url: "/v1/encounters/fixture-encounter/conditions",
+              headers: {
+                ...headers,
+                "idempotency-key": "fixture-condition-key",
+              },
+              payload: {
+                encounterId: "fixture-encounter",
+                code: f.code,
+                catalogSelection: f.selection,
+              },
+            },
+      );
+      expect(response.statusCode).toBe(409);
+      expect(response.json().error.code).toBe(
+        "DIAGNOSIS_PHYSICIAN_COSIGN_REQUIRED",
+      );
+      expect(f.begin).not.toHaveBeenCalled();
+      expect(f.createCondition).not.toHaveBeenCalled();
+    } finally {
+      await f.app.close();
+    }
+  },
+);
 it("searches and confirms exactly the same official row through real buildApp HTTP", async () => {
   const f = fixture();
   try {

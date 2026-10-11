@@ -1,0 +1,2 @@
+cosign.practitionerRoleReference is parsed and pinned but never compared with the current physician qualification or actor role.
+location=diagnosis-catalog-admission.ts validatePhysicianCatalogCosign; diagnosis-catalog-formal-service.ts admitted/assertSelection

@@ -1,0 +1,2 @@
+Precommit exact changed-path coverage via validateLedger + verifyChangedPaths: PASS, requirements=30, paths=51 (including this receipt); base=2774cc1756a268f19ab40c6266c67c960ec63b38.
+No requirements removed; non-W04 rows unchanged. Postcommit --base check to be captured in external candidate evidence.

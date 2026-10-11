@@ -554,3 +554,5 @@ AP036701接受f23d3544的STAGED软件。0368先关闭Condition未知来源字段
 
 
 AP036801已接受fb1f3744；ACI0369接同版正式目录检索与Condition确认后端，实际server材料缺失继续关闭。新候选独立复核再owner，后继补已有Doctor Workspace选择入口/UI及真实FHIR/浏览器；真实诊所资格/本人会签/用途审核分别满足，不越W06。
+
+ACI-0369 VR-036901 FAIL：ACI-0370受控后继绑定当前医师会签角色，完成后独立exact复验及owner门禁；实际启用、UI/FHIR/browser另行满足。

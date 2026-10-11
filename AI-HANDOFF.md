@@ -22212,3 +22212,15 @@ AP036701接受前驱f23d3544；新候选strict schema与应用入口复验，4�
 ## codex@host | 2026-10-11T15:35:55.109Z | ACI-0369 FHIR边界最后复验
 
 新加FHIR调用前第二次同版准入检查，覆盖遇诊/写意图I/O之后会签撤回和用途到期；无FHIR写的失败记FAILED，不确定审计保留原键恢复。最终18文件300、恢复4文件36、私有PG1文件11，共347/23文件0skip（75新+272回归），typecheck/lint再次通过。未改SQL、实际配置、UI或旧候选；新后继仍待独立复核。
+
+## codex@host | 2026-10-11T16:01:53.823Z | ACI-0370 / ACI-0369返修
+
+VR-036901缺陷CONFIRMED，原76路径/14raw引用/selfhash核验见.agents/work-items/evidence/ACI-0370/prior-review-audit.json。共用admitted绑定会签与当前有效医师PractitionerRole，1生产+3测试文件；详见docs/governance/ACI-0370-W04-COSIGN-ROLE-REPAIR.md与checks.json。原候选/pin/FAIL/AP不改。
+## 尚未完成与阻塞
+新exact非实施者独立复验/owner签收；实际现行诊所注册/本人exact会签/来源用途审核、UI/真实FHIR/browser未齐，不配置启用。
+## 验证状态
+355项/23文件0skip：344单位/HTTP/transport和11本次新空库PG16.15；修复前5RED/45PASS，新增8项。类型/4路径ESLint/source-lint通过，治理另见raw证据。私库/桥已停，schema保留。mock不是FHIR/browser；无SQL/迁移/API/依赖变更。全仓verify/build未跑：本项仅权限窄返修，无发布。
+## 下一位 Agent 的安全下一步
+其他AI按新pin完整exact复验，重点异角色检索/确认及FHIR前二次核验、未来/过期和原347无跳过；PASS后owner。未签收前不启用、不写真实FHIR/ERP、不merge/push/deploy。
+## 更新日志
+- 2026-10-11T16:01:53.823Z codex@host完成用户授权返修自测，原独立FAIL保留；建议karpathy-guidelines及独立复核协议。

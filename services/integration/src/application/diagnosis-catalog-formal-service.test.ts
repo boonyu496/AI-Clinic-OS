@@ -6,6 +6,34 @@ import {
   preview,
 } from "./diagnosis-catalog-formal.test-fixtures.js";
 
+it.each(["differentRole", "future", "expired"])(
+  "blocks %s cosign at both search and selection admission",
+  async (mode) => {
+    const f = formalFixture();
+    f.cosigns.read.mockResolvedValue({
+      ...f.cosign,
+      ...(mode === "differentRole"
+        ? { practitionerRoleReference: "PractitionerRole/SYNTHETIC-other" }
+        : mode === "future"
+          ? { reviewedAt: new Date(f.now.getTime() + 60000).toISOString() }
+          : { validUntil: f.now.toISOString() }),
+    });
+    await expect(
+      f.service.search(principal, scope, "fixture-corr", f.release.id, "K04"),
+    ).rejects.toMatchObject({ code: "DIAGNOSIS_PHYSICIAN_COSIGN_REQUIRED" });
+    await expect(
+      f.service.assertSelection(
+        principal,
+        scope,
+        "fixture-corr",
+        f.selection,
+        f.code,
+        "PractitionerRole/SYNTHETIC-role",
+      ),
+    ).rejects.toMatchObject({ code: "DIAGNOSIS_PHYSICIAN_COSIGN_REQUIRED" });
+  },
+);
+
 it("returns a legal official row unchanged with the exact selection later confirmed", async () => {
   const f = formalFixture(),
     result = await f.service.search(

@@ -1,0 +1,4 @@
+ACI-0369 work-item/task-request/agent-output PASS schema/self-hash/raw-refs
+ACI-0368 VR-036801 self-hash PASS commit fb1f3744
+AP-036801 and freeze self-hash PASS candidate fb1f3744
+ACI-0368 pin 54 parent blobs mismatch=0

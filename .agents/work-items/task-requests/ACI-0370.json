@@ -1,0 +1,160 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0370",
+  "correlation_id": "e2138419-1a20-4987-8752-40f78457d1e1",
+  "causation_id": "a0774252-93b3-4ded-b196-40906b4067a3",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0370/owner-authorization.md",
+        "integrity_sha256": "12e1cb97b6f76306ccd31f68b4f6c7261d0fde13cf58a43fb5231dfe4ca431d0",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-18T16:00:00Z",
+      "scope_hash": "157f3eb7a63f021663a7e7d0fd03a7d8a987da2e909bdac0415ebbb25eca1840"
+    }
+  },
+  "message_id": "a3b72132-2e9d-4967-bbe4-26597eba6741",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370/owner-authorization.md",
+      "integrity_sha256": "12e1cb97b6f76306ccd31f68b4f6c7261d0fde13cf58a43fb5231dfe4ca431d0",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0369-VR-036901.md",
+      "integrity_sha256": "ce0b3b25cba4adb8be3765426211027291ee11d2ee38b03717833f535c9d8f29",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0370-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0370-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["independent_review", "final_implementation_plan"]
+      }
+    ]
+  },
+  "objective": "修复ACI-0369 VR-036901会签PractitionerRole未绑定当前医师，检索与Condition/FHIR前复查使用同一失败关闭准入。",
+  "non_goals": [
+    "不造真实医师/用途APPROVED收据，不配置实际临床启用，不写实际账号/患者/FHIR/ERP",
+    "不改旧接受候选/原件/迁移；不增加全局active或第二患者SoT",
+    "不merge/push/deploy，不解除W06依赖或GO_LIVE_WITHHELD"
+  ],
+  "allowed_paths": [
+    "services/integration/src/application/diagnosis-catalog-formal-service.ts",
+    "services/integration/src/application/diagnosis-catalog-formal-service.test.ts",
+    "services/integration/src/application/clinical-record-catalog.test.ts",
+    "services/integration/src/routes/diagnosis-catalog-formal.test.ts",
+    ".agents/work-items/validation-reports/ACI-0369-VR-036901.md",
+    ".agents/work-items/validation-reports/ACI-0369-VR-036901.json",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/scope.txt",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/tests.txt",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/pg-tests.txt",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/pg-identity.txt",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/typecheck.txt",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/lint.txt",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/format.txt",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/schema.txt",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/governance.txt",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/work-items.txt",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/handoffs.txt",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/sensitive.txt",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/ledger.txt",
+    ".agents/work-items/evidence/ACI-0369-VR-036901/defect.txt",
+    "docs/governance/ACI-0370-W04-COSIGN-ROLE-REPAIR.md",
+    ".gitattributes",
+    ".agents/work-items/ACI-0370.json",
+    ".agents/work-items/task-requests/ACI-0370.json",
+    ".agents/work-items/agent-outputs/ACI-0370.json",
+    ".agents/work-items/handoffs/ACI-0370.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".agents/work-items/evidence/ACI-0370/owner-authorization.md",
+    ".agents/work-items/evidence/ACI-0370/prior-review-audit.json",
+    ".agents/work-items/evidence/ACI-0370/red-tests.txt",
+    ".agents/work-items/evidence/ACI-0370/tests.txt",
+    ".agents/work-items/evidence/ACI-0370/pg-tests.txt",
+    ".agents/work-items/evidence/ACI-0370/pg-identity.json",
+    ".agents/work-items/evidence/ACI-0370/pg-stop.txt",
+    ".agents/work-items/evidence/ACI-0370/typecheck.txt",
+    ".agents/work-items/evidence/ACI-0370/lint.txt",
+    ".agents/work-items/evidence/ACI-0370/source-lint.txt",
+    ".agents/work-items/evidence/ACI-0370/format.txt",
+    ".agents/work-items/evidence/ACI-0370/schema.txt",
+    ".agents/work-items/evidence/ACI-0370/governance.txt",
+    ".agents/work-items/evidence/ACI-0370/work-items.txt",
+    ".agents/work-items/evidence/ACI-0370/handoffs.txt",
+    ".agents/work-items/evidence/ACI-0370/sensitive.txt",
+    ".agents/work-items/evidence/ACI-0370/ledger.txt",
+    ".agents/work-items/evidence/ACI-0370/checks.json",
+    ".agents/work-items/evidence/ACI-0370/initial-failures.txt"
+  ],
+  "forbidden_actions": [
+    "不造真实医师/用途APPROVED收据，不配置实际临床启用，不写实际账号/患者/FHIR/ERP",
+    "不改旧接受候选/原件/迁移；不增加全局active或第二患者SoT",
+    "不merge/push/deploy，不解除W06依赖或GO_LIVE_WITHHELD"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370/owner-authorization.md",
+      "integrity_sha256": "12e1cb97b6f76306ccd31f68b4f6c7261d0fde13cf58a43fb5231dfe4ca431d0",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0369-VR-036901.md",
+      "integrity_sha256": "ce0b3b25cba4adb8be3765426211027291ee11d2ee38b03717833f535c9d8f29",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "同诊所异角色会签拒绝检索、选择及HTTP确认，createCondition不得调用",
+    "患者/意图I/O后换会签角色也拒绝并记录FAILED；匹配角色仍成功",
+    "未来会签和过期时间严格拒绝，不增加时间宽容",
+    "原347项全部重跑0skip，包括隔离真PG11项；类型/lint/治理通过",
+    "旧候选/pin/FAIL/AP冻结保留，新exact待非实施者复验及owner签收"
+  ],
+  "acceptance_criteria": [
+    "同诊所异角色会签拒绝检索、选择及HTTP确认，createCondition不得调用",
+    "患者/意图I/O后换会签角色也拒绝并记录FAILED；匹配角色仍成功",
+    "未来会签和过期时间严格拒绝，不增加时间宽容",
+    "原347项全部重跑0skip，包括隔离真PG11项；类型/lint/治理通过",
+    "旧候选/pin/FAIL/AP冻结保留，新exact待非实施者复验及owner签收"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "021b7e85d3cd7664dd5334da54ab7fb2503658dc494701459f41e58e042bc09b"
+}

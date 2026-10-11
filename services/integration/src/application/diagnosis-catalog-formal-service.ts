@@ -139,7 +139,10 @@ export class DiagnosisCatalogFormalService extends DiagnosisCatalogReleaseServic
       sourceUse,
       now,
     );
-    if (!cosign)
+    if (
+      !cosign ||
+      cosign.practitionerRoleReference !== qualification.practitionerReference
+    )
       throw new AppError(
         409,
         "DIAGNOSIS_PHYSICIAN_COSIGN_REQUIRED",
