@@ -1,0 +1,48 @@
+{
+  "result": "PASS",
+  "scope": "publication metadata/governance/shared-preservation; software regressions inherited only from frozen VR036202",
+  "checks": [
+    {
+      "id": "governance",
+      "command": "node .agents/scripts/check-governance.mjs",
+      "result": "AGENT_GOVERNANCE_CONSTRUCTION=PASS",
+      "exit_code": 0,
+      "codex_tool_chunk": "7779a8"
+    },
+    {
+      "id": "work-items",
+      "command": "node .agents/scripts/check-work-items.mjs",
+      "result": "CONSTRUCTION_WORK_ITEMS=PASS",
+      "exit_code": 0,
+      "codex_tool_chunk": "f7266a"
+    },
+    {
+      "id": "handoffs",
+      "command": "node .agents/scripts/check-handoffs.mjs",
+      "result": "HANDOFF_CONTINUITY=PASS tasks=235",
+      "exit_code": 0,
+      "codex_tool_chunk": "4edfff"
+    },
+    {
+      "id": "sensitive-selftest",
+      "command": "node .agents/scripts/check-sensitive-logs.mjs --self-test",
+      "result": "SENSITIVE_LOG_SCAN_SELFTEST=PASS",
+      "exit_code": 0,
+      "codex_tool_chunk": "19fa95"
+    },
+    {
+      "id": "sensitive",
+      "command": "node .agents/scripts/check-sensitive-logs.mjs",
+      "result": "SENSITIVE_LOG_SCAN=PASS",
+      "exit_code": 0,
+      "codex_tool_chunk": "fa5a67"
+    },
+    {
+      "id": "preservation",
+      "command": "python C:/Temp/aci0362-preserve-final-prep.py",
+      "result": "PASS protected7898files sharedHEAD/index originalappendprefix frozenR2clean",
+      "exit_code": 0,
+      "codex_tool_chunk": "fa5a67"
+    }
+  ]
+}

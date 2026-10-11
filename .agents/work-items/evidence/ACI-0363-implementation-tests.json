@@ -1,0 +1,24 @@
+{
+  "work_item_id": "ACI-0363",
+  "status": "SOURCE_PRECHECK_COMPLETED_FULL_ORIGINAL_NOT_OBTAINED",
+  "acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0362-owner-final-acceptance.json",
+    "integrity_sha256": "285f84f67d2de6b1093c1388903c5d07ab30a14ee5e71b58778e796cc1cb8cd8"
+  },
+  "acceptance_check_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0362-owner-acceptance-check.json",
+    "integrity_sha256": "d12aa033bf0908f4d37e6a8bf7e9abe9eb022481862a1b3afec37ca735cb2bb1"
+  },
+  "source_acquisition_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0363-source-acquisition.json",
+    "integrity_sha256": "6b14414d06faee374384c9a385e13900bddeab1b14f9f06530a0ddf6bcd427f7"
+  },
+  "source_provider_checklist_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0363-source-provider-checklist.md",
+    "integrity_sha256": "683a4bc9498afc44f93901909be14d64108053bd3acd87c1245ec31a80845cdf"
+  },
+  "runtime_or_clinical_tests_run": false,
+  "reason": "No runtime behavior/clinical source registry changed; governance and source checks are appropriate.",
+  "whole_plan_complete": false,
+  "integrity_sha256": "1f36af2664494cafc3ddbad3324bcdacdb1790cfcd03a987ffb2f4a70258ccb5"
+}

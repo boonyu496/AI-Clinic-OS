@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "acceptance_id": "AP-036201",
+  "work_item_id": "ACI-0362",
+  "acceptance_type": "OWNER_FINAL_ACCEPTANCE",
+  "acceptance_principal": "project_owner@ai-clinic-os",
+  "accepted_at": "2026-10-11T17:05:07.066127+08:00",
+  "recording_clerk": "codex@host",
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "gate_result": "PASS",
+  "acceptance_granted": true,
+  "final_owner_decision": "ACCEPTED",
+  "authorization_source_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0362-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "55a5d5c79a2a46cc525b067e38c606198dbeb485bf430256ef57bc969e9fb24f"
+  },
+  "accepted_candidate": {
+    "commit_sha": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+    "parent_sha": "329145cee937aa376cd8dc653a949e3b78ac3e7e",
+    "review_base_sha": "84cee52bd390f713829673bd0a32a24d5a4a5055",
+    "tree_sha": "3f0ccc0389ea9f36e10f5ac95c15882d91d09975",
+    "validation_report": "VR-036202"
+  },
+  "accepted_validation_chain": [
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0362-VR-036202.json",
+      "integrity_sha256": "dfbbc84f577317809f2cad13c91ae1a9de2419a75e4b8e0540380124473b9b6f"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-test-site-publication/independent-publication-review.json",
+      "integrity_sha256": "fe3d21a525f8cfec094161404b09404bd462d2f82620dc10a45e6b414fb36f3b"
+    }
+  ],
+  "acceptance_scope": "ACI-0362 exact166路径：空/畸形/无来源提炼拒绝、保留转写/UNKNOWN、原文核对审计、失败释放占位、原段重试与新段隔离、并发/撤回晚保存保护；已发布测试站版本；所有者直接报告W11现场复核完成并签收。",
+  "field_verification": {
+    "authority": "DIRECT_OWNER_ATTESTATION",
+    "new_independent_device_report_attached": false,
+    "new_test_execution_by_recording_clerk": false
+  },
+  "remaining_gates": [
+    "未新增逐例实体矩阵/模型质量/对象生命周期回执，不推定未提供的实跑证据",
+    "W11整卡生产结案仍需适用完整来源/接受包含与正式发布级证据，当前AP不解除GO_LIVE_WITHHELD",
+    "VR-036202含保留的夹具初FAIL及其后修正PASS；不删除历史以满足旧总账全PASS聚合器",
+    "W04完整来源/使用依据/具资格医师纳入与W12产品特定原件等其他V1前置保留"
+  ],
+  "release_obligation": {
+    "owner": "verification-release",
+    "target_batch": "B1",
+    "status": "RELEASE_PENDING",
+    "reason": "Test-site exact version published and owner accepted; overall formal release inclusion/production gates remain."
+  },
+  "test_site_publication_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0362-test-site-publication/publication-completion.json",
+    "integrity_sha256": "0f1e126099b0a5fa5827fab7ce74941d1d9b16e7c8e7e0e4201751c2a66c8028"
+  },
+  "deployment_authorized": false,
+  "merge_authorized": false,
+  "push_authorized": false,
+  "integrity_sha256": "04c59643f13fcdb735c3a79c7b82907540e7ea0c1e4b2a04ba4104032708bf07"
+}

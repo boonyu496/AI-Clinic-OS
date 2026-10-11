@@ -1,0 +1,24 @@
+{
+  "work_item_id": "ACI-0362",
+  "candidate_sha": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+  "tree_sha": "3f0ccc0389ea9f36e10f5ac95c15882d91d09975",
+  "authorized_at": "2026-10-11T15:14:09.016261+08:00",
+  "owner_statement": "授权将这个版本的前端和后端一起更新到测试站",
+  "scope": "clinic.boonai.cn controlled test-site frontend and Integration successor image",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "independent_review": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0362-VR-036202.json",
+    "integrity_sha256": "dfbbc84f577317809f2cad13c91ae1a9de2419a75e4b8e0540380124473b9b6f"
+  },
+  "candidate_pin": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0362-candidate-r2.json",
+    "integrity_sha256": "c1be327b8fb524451f8e55e2c8f6146ce762be83571f0371683d6bb76689b394"
+  },
+  "not_authorized": [
+    "formal production readiness or clinical acceptance",
+    "patient data changes or active clinical/provider probes",
+    "third-party service upgrades or configuration/policy changes"
+  ],
+  "go_live": "WITHHELD",
+  "integrity_sha256": "5971e11bdcfc1315d330f90639232a304f9c32510756e1a2cf5e47bcb59cf1bf"
+}

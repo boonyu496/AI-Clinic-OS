@@ -1,0 +1,15 @@
+{
+  "script": "/opt/clinic-os/releases/candidate-ad377a6c-20261011-aci0362/rollback-guarded.py",
+  "script_sha256": "e9c204def4d32f57f16f98a6ebadad3101b6c55bf14e88d708ae6418b84398b8",
+  "safe_preflight": {
+    "mode": "SAFE_PREFLIGHT_ONLY",
+    "active_recordings": 0,
+    "rollback_static": "/opt/clinic-os/releases/candidate-84cee52b-20261011-aci0361",
+    "rollback_image": "sha256:8ac833e2b014adce8d6bbdc78acde5d9b5e4e348f89233aa1b0e575bbd417748"
+  },
+  "execution": "NOT_EXECUTED: current publication retained; use python3 script --execute after checking recording/processing is idle",
+  "legacy_rollback_sh": "retained operation history; prefer guarded script",
+  "old_release_retained": true,
+  "old_image_retained": true,
+  "rollback_rehearsed": false
+}

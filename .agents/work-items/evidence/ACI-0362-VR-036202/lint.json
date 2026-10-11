@@ -1,0 +1,14 @@
+{
+  "reviewer": "Codex isolated non-implementer /root/aci0362_independent_review",
+  "candidate": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+  "command": [
+    "corepack",
+    "pnpm",
+    "lint"
+  ],
+  "exit_code": 0,
+  "seconds": 22.68,
+  "log": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/lint.txt",
+  "raw_sha256": "a1eb6fb2f672d1d0cf4fc4800cf46ab4852604f8654a8f997d5c3bd209abc62f",
+  "infrastructure": "isolated local"
+}

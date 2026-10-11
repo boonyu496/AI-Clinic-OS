@@ -1,0 +1,29 @@
+{
+  "work_item_id": "ACI-0362",
+  "result": "PASS",
+  "publication_completion_raw_sha256": "0f1e126099b0a5fa5827fab7ce74941d1d9b16e7c8e7e0e4201751c2a66c8028",
+  "post_handoff_checks": {
+    "handoff": {
+      "result": "PASS",
+      "tool_chunk": "8e2ea4"
+    },
+    "sensitive": {
+      "result": "PASS",
+      "tool_chunk": "b4f67f"
+    },
+    "shared_preservation": {
+      "result": "PASS",
+      "tool_chunk": "9dfdf5",
+      "protected_files": 7898,
+      "shared_head_index_unchanged": true,
+      "original_append_prefixes_unchanged": true,
+      "isolated_candidate_clean": true
+    }
+  },
+  "handoff_raw_sha256": "6d9d205d3c20f329fb5b3a5fd0a3d5318051814d16ccd8ae0a6981818d0718ed",
+  "task_handoff_raw_sha256": "82b7e6bbb296b3773b36dafe20a3468e93794d508202cb1996488bd3854b5bbc",
+  "index_raw_sha256": "fe8e06de5e7b566680b62a436507029fcf2bdae2bec90c55e2bdb3d29b13c483",
+  "created_at": "2026-10-11T15:33:29.850442+08:00",
+  "production_ready": false,
+  "integrity_sha256": "d2699c38f19d0b82d70e0cd91df2baf81bd5d1d4f5b6eb08dce7188bf12eb2ef"
+}

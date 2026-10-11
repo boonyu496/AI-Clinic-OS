@@ -1,0 +1,33 @@
+{
+  "kind": "INDEPENDENT_PREPUBLICATION_BOUNDARY_REVIEW",
+  "candidate_sha": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+  "tree_sha": "3f0ccc0389ea9f36e10f5ac95c15882d91d09975",
+  "reviewer": "verification-release@independent",
+  "actual_identity": "Codex child agent /root/aci0362_independent_review; isolated from implementation; read-only operator root SSH metadata role planned",
+  "checks": {
+    "authorization_self_hash": true,
+    "candidate_tree_binding": true,
+    "source_package_hash": true,
+    "static_package_hash": true,
+    "build_raw_ref": true,
+    "vr_raw_ref": true,
+    "base_compiled_exact": true,
+    "static_archive_10_exact": false,
+    "migration_73_exact_1_CRLF_exact": true,
+    "migration_0075_prior_candidate_unchanged": true
+  },
+  "counts": {
+    "static": 10,
+    "compiled": 1054,
+    "source_migrations": 74,
+    "runtime_migrations": 74,
+    "ledger_rows": 75
+  },
+  "ledger_only": [
+    "0068_identity_user_display_name.sql"
+  ],
+  "compatibility_assessment": "Permitted narrow release packaging transform only 0075 LF->CRLF; final runtime image and unchanged migration ledger still require independent observation",
+  "observed_at": "2026-10-11T07:24:54.886158+00:00",
+  "go_live": "WITHHELD",
+  "integrity_sha256": "649da67352e362c7af65aa0aa6241cd598135865b088657c16e0b4acb4bb0318"
+}

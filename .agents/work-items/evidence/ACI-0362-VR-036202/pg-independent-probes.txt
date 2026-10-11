@@ -1,0 +1,24 @@
+
+ RUN  v4.1.10 C:/Temp/clinic-aci0362-review-ad377a6/services/integration
+
+ ❯ src/database/clinical-scribe-transcript.independent-r2.postgres.test.ts (16 tests | 1 failed | 11 skipped) 11129ms
+     × INDEPENDENT withdrawal lock waiting: a delayed save sees the newly withdrawn session 10091ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/database/clinical-scribe-transcript.independent-r2.postgres.test.ts > ACI-0362 PostgreSQL empty extraction and audited original reading > INDEPENDENT withdrawal lock waiting: a delayed save sees the newly withdrawn session
+AssertionError: expected 0 to be greater than 0
+ ❯ vi.waitFor.timeout src/database/clinical-scribe-transcript.independent-r2.postgres.test.ts:554:245
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 11 skipped (16)
+   Start at  15:03:02
+   Duration  11.64s (transform 162ms, setup 0ms, import 308ms, tests 11.13s, environment 0ms)
+
+undefined
+C:\Temp\clinic-aci0362-review-ad377a6\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/database/clinical-scribe-transcript.independent-r2.postgres.test.ts -t INDEPENDENT

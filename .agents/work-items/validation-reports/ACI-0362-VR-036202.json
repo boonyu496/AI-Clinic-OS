@@ -1,0 +1,338 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-036202",
+  "work_item_id": "ACI-0362",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+  "commands": [
+    "FRESH non-implementer: corepack pnpm --filter @ai-clinic/integration exec vitest run src/adapters/scribe src/domain/clinical-scribe src/routes/clinical-scribe src/application/clinical-scribe src/database/clinical-scribe-repository.test.ts src/database/clinical-scribe-capture-repository.test.ts src/database/clinical-scribe-transcript-repository.test.ts; seconds=4.01",
+    "FRESH non-implementer: corepack pnpm --filter @ai-clinic/integration exec vitest run src/database/clinical-scribe-transcript.postgres.test.ts src/database/clinical-scribe-capture-binding.postgres.test.ts src/database/clinical-scribe-retention.postgres.test.ts src/database/clinical-note-correction.postgres.test.ts; seconds=27.13",
+    "FRESH non-implementer: corepack pnpm --filter @ai-clinic/doctor-web test; seconds=138.93",
+    "FRESH non-implementer: corepack pnpm build; seconds=21.25",
+    "FRESH non-implementer: corepack pnpm typecheck; seconds=20.72",
+    "FRESH non-implementer: corepack pnpm lint; seconds=22.68",
+    "FRESH non-implementer: corepack pnpm format:check; seconds=24.89",
+    "FRESH non-implementer: corepack pnpm validate:agent-governance; seconds=0.64",
+    "FRESH non-implementer: corepack pnpm validate:work-items; seconds=0.74",
+    "FRESH non-implementer: corepack pnpm validate:handoffs; seconds=0.96",
+    "FRESH non-implementer: corepack pnpm scan:sensitive-logs; seconds=1.31",
+    "FRESH non-implementer: corepack pnpm exec node .agents/scripts/check-request-fulfillment.mjs --base 84cee52bd390f713829673bd0a32a24d5a4a5055; seconds=2.28",
+    "FRESH non-implementer: corepack pnpm test:request-fulfillment; seconds=6.27",
+    "FRESH non-implementer: corepack pnpm --filter @ai-clinic/integration exec vitest run src/database/clinical-scribe-transcript.independent-r2.postgres.test.ts -t INDEPENDENT; seconds=12.6; initial independent probe instrumentation failure, corrected below, original preserved",
+    "FRESH non-implementer: corepack pnpm --filter @ai-clinic/integration exec vitest run src/database/clinical-scribe-transcript.independent-r2.postgres.test.ts -t INDEPENDENT; seconds=2.63",
+    "FRESH exact Candidate/Parent/tree,166 cumulative paths/108 incremental paths,17 business/test paths,3 Draft202012 schemas/self hashes/13 raw references",
+    "FRESH private PostgreSQL postcheck and stop, own55477 only, residual schemas0"
+  ],
+  "results": [
+    {
+      "command": "FRESH non-implementer: corepack pnpm --filter @ai-clinic/integration exec vitest run src/adapters/scribe src/domain/clinical-scribe src/routes/clinical-scribe src/application/clinical-scribe src/database/clinical-scribe-repository.test.ts src/database/clinical-scribe-capture-repository.test.ts src/database/clinical-scribe-transcript-repository.test.ts; seconds=4.01",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/backend.txt",
+        "integrity_sha256": "1fd6bfd2109b721aa7564182f501931be5a4b0be7b75d2779fe6d6955d7bc83b"
+      }
+    },
+    {
+      "command": "FRESH non-implementer: corepack pnpm --filter @ai-clinic/integration exec vitest run src/database/clinical-scribe-transcript.postgres.test.ts src/database/clinical-scribe-capture-binding.postgres.test.ts src/database/clinical-scribe-retention.postgres.test.ts src/database/clinical-note-correction.postgres.test.ts; seconds=27.13",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/pg-contract.txt",
+        "integrity_sha256": "94d86a8ad255a78b8c5d294f5f8f256cef4f6080b930c9fc0d7325be41a74030"
+      }
+    },
+    {
+      "command": "FRESH non-implementer: corepack pnpm --filter @ai-clinic/doctor-web test; seconds=138.93",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/frontend.txt",
+        "integrity_sha256": "8462df91ac123f2dcda712a4e97783004a4abd95f59c332fc6e65d5079f5eece"
+      }
+    },
+    {
+      "command": "FRESH non-implementer: corepack pnpm build; seconds=21.25",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/build.txt",
+        "integrity_sha256": "f8e1e0ace6a6dd5d1f33258da815b172aa6064c9e35c7b1e04d4334dbf1af4ce"
+      }
+    },
+    {
+      "command": "FRESH non-implementer: corepack pnpm typecheck; seconds=20.72",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/typecheck.txt",
+        "integrity_sha256": "b1910152fced50b769e42a8eb0edd0b1d0f776e0e10325bf782b2234ffefe8e1"
+      }
+    },
+    {
+      "command": "FRESH non-implementer: corepack pnpm lint; seconds=22.68",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/lint.txt",
+        "integrity_sha256": "a1eb6fb2f672d1d0cf4fc4800cf46ab4852604f8654a8f997d5c3bd209abc62f"
+      }
+    },
+    {
+      "command": "FRESH non-implementer: corepack pnpm format:check; seconds=24.89",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/format.txt",
+        "integrity_sha256": "1d66faad74f5e8709353f7288592866bd3a9095da1174a916e7aa632949971e2"
+      }
+    },
+    {
+      "command": "FRESH non-implementer: corepack pnpm validate:agent-governance; seconds=0.64",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/governance.txt",
+        "integrity_sha256": "da900b334fa92b93746a1f071a8cc22e8ce05772a429e9eceaeec63c49e5deb2"
+      }
+    },
+    {
+      "command": "FRESH non-implementer: corepack pnpm validate:work-items; seconds=0.74",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/work-items.txt",
+        "integrity_sha256": "881f6a186d8f19566e30756611e5e8bab5ffdef1891b63f20aa59dc0e3081382"
+      }
+    },
+    {
+      "command": "FRESH non-implementer: corepack pnpm validate:handoffs; seconds=0.96",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/handoffs.txt",
+        "integrity_sha256": "347883ac170c424e8a096e041a0bf370399bf68f39eb82d6254e5b4effd48e9a"
+      }
+    },
+    {
+      "command": "FRESH non-implementer: corepack pnpm scan:sensitive-logs; seconds=1.31",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/sensitive.txt",
+        "integrity_sha256": "f11105a1288e71d3e3fc64dd4a158bb67cb7b59575b8de976996196255c7198a"
+      }
+    },
+    {
+      "command": "FRESH non-implementer: corepack pnpm exec node .agents/scripts/check-request-fulfillment.mjs --base 84cee52bd390f713829673bd0a32a24d5a4a5055; seconds=2.28",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/ledger.txt",
+        "integrity_sha256": "90a7768dc3ff4188bf2ff4c06a621dd95a33b969ab1711981e2084bdb8360216"
+      }
+    },
+    {
+      "command": "FRESH non-implementer: corepack pnpm test:request-fulfillment; seconds=6.27",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/request-contracts.txt",
+        "integrity_sha256": "ca13feb7304285584451bedebcd27974f04ebb1627b22d026efb47aa9b752f45"
+      }
+    },
+    {
+      "command": "FRESH non-implementer: corepack pnpm --filter @ai-clinic/integration exec vitest run src/database/clinical-scribe-transcript.independent-r2.postgres.test.ts -t INDEPENDENT; seconds=12.6; initial independent probe instrumentation failure, corrected below, original preserved",
+      "status": "FAIL",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/pg-independent-probes.txt",
+        "integrity_sha256": "19e072c0b203e3c980ef1cf7a4fe2d849d877e8e58458a076c7e7f2e78b270ec"
+      }
+    },
+    {
+      "command": "FRESH non-implementer: corepack pnpm --filter @ai-clinic/integration exec vitest run src/database/clinical-scribe-transcript.independent-r2.postgres.test.ts -t INDEPENDENT; seconds=2.63",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/pg-independent-probes-corrected.txt",
+        "integrity_sha256": "a384c3fbe8f7e3bf5513889a2896a491a4e7c62f64187586962693fb4ff46b90"
+      }
+    },
+    {
+      "command": "FRESH exact Candidate/Parent/tree,166 cumulative paths/108 incremental paths,17 business/test paths,3 Draft202012 schemas/self hashes/13 raw references",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/metadata.json",
+        "integrity_sha256": "4d9d3527c3c114a5008eb9dfad9144602c0e959f2bb405191dcd4f95c08b1469"
+      }
+    },
+    {
+      "command": "FRESH private PostgreSQL postcheck and stop, own55477 only, residual schemas0",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/pg-postcheck.json",
+        "integrity_sha256": "4b5ee7fa3ef269638199e0380812ec877af3f21a4171b754c6dc0d2573d0ca6d"
+      }
+    }
+  ],
+  "coverage": [
+    "Actual reviewer is Codex child /root/aci0362_independent_review, separate non-implementer, new isolated detached exact worktree with frozen install; no external institution or owner acceptance claimed.",
+    "Candidatead377a6c576dd7372c3894008d0fad63ae0c96ce; Parent329145cee937aa376cd8dc653a949e3b78ac3e7e; review_base84cee52bd390f713829673bd0a32a24d5a4a5055; tree3f0ccc0389ea9f36e10f5ac95c15882d91d09975.166 cumulative paths/17 business-test paths and108 incremental paths match actual Git/pin/scope/raw bytes. Old VR-036201 FAIL is preserved.",
+    "FRESH frontend468/68 files; backend125/17 files; private real PostgreSQL16.15 69/4 files, zero failures/skips in these suites. No original implementer results are used as independent test evidence.",
+    "FRESH5 independent realPG probes PASS: original R1 BUSY and active-slot negatives now green; row-lock waiting binder/old completion keeps newBUSY; concurrent late failure cannot downgrade ready; withdrawal session-lock waiting prevents late draft save.11 copied candidate tests intentionally omitted by -t INDEPENDENT in probe file, already run in69-test suite.",
+    "First independent withdrawal probe locked session before transcript read, causing the read-audit foreign-key write to wait before the intended save lock. Instrumentation assertion timed out;4 other probes passed. Moved lock acquisition after generator-entry barrier, changed only untracked probe, all5 PASS. Original failed log/source preserved; not a candidate bug or weakened test.",
+    "Known draft failures terminate FAILED with scoped failure audit, release recording slot; explicit retry uses retained transcript without ASR or recapturing active slot. Non-draft failures cannot resurrect. Newer same/cross Encounter run/device/commands remain isolated.",
+    "Draft save locks existing tenant/clinic/Encounter/session; concurrent same-key draft and generation audit commit once, withdrawn session blocks late save, other qualified same-scope physician compatibility and actual audit actor retained.",
+    "Strict empty/malformed/no-source Provider contract and domain validation, UNKNOWN provenance/uncertainty, explicit scoped audited original/revision display, no automatic adoption, historical-empty preservation and async context isolation covered by fresh controlled suites.",
+    "Typecheck/build/format/source-lint/governance/work-item/handoff/sensitive/exact166-path ledger and25 request-contract tests PASS. Lint retains38 frozen files/129 historical diagnostics without disabling rules. Fresh private PG55477 stopped, residual fixture schemas0."
+  ],
+  "unverified_items": [
+    "Actual Chinese ASR/LLM semantic extraction accuracy and why the second main-complaint/symptom segment produced empty facts NOT_RUN. No live provider raw output, clinical body/audio read or actual-session reprocessing. The fixed schema/abstention contract is not true-model quality validation.",
+    "Physical Android/iOS recording, fresh dual-browser E2E and real OIDC/FHIR/ERP integrations/full P0 NOT_RUN in this review. Controlled DOM/HTTP tests and real PostgreSQL are limited to their boundaries.",
+    "Runtime image/artifact deployment, owner acceptance and production readiness NOT_RUN. No AP/merge/push/deploy executed; GO_LIVE_WITHHELD.",
+    "Historical empty draft rows remain immutable; legacy extraction is not silently regenerated or replaced. Explicit original-text verification/manual notes remain the continuation path."
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/backend.json",
+      "integrity_sha256": "ab6c7ce06c47ad8da9eac990039dc0c8fe489c36a93958faf4d650ad05bfe09c"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/backend.txt",
+      "integrity_sha256": "1fd6bfd2109b721aa7564182f501931be5a4b0be7b75d2779fe6d6955d7bc83b"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/pg-contract.json",
+      "integrity_sha256": "2d12a633ec0775350bda404df05c86bb543823723229c6562d9308c6465f1474"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/pg-contract.txt",
+      "integrity_sha256": "94d86a8ad255a78b8c5d294f5f8f256cef4f6080b930c9fc0d7325be41a74030"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/frontend.json",
+      "integrity_sha256": "75306431f5db68a3e8a69ee8d289e66e255c36a17ea41c453df57db27ef3a694"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/frontend.txt",
+      "integrity_sha256": "8462df91ac123f2dcda712a4e97783004a4abd95f59c332fc6e65d5079f5eece"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/build.json",
+      "integrity_sha256": "46e3d773324bc7e530463af5baf5eafe400e63d42750bc1b3a5a3c2f2ac154af"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/build.txt",
+      "integrity_sha256": "f8e1e0ace6a6dd5d1f33258da815b172aa6064c9e35c7b1e04d4334dbf1af4ce"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/typecheck.json",
+      "integrity_sha256": "e4d0383ac8fc15036e037a893a2e6a28418b8882c5efa06a094cdf0d0b98fa40"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/typecheck.txt",
+      "integrity_sha256": "b1910152fced50b769e42a8eb0edd0b1d0f776e0e10325bf782b2234ffefe8e1"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/lint.json",
+      "integrity_sha256": "8c24d0d018aff03b8d760204f1d5a4473200a4026ad3d300dccba0350cb88248"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/lint.txt",
+      "integrity_sha256": "a1eb6fb2f672d1d0cf4fc4800cf46ab4852604f8654a8f997d5c3bd209abc62f"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/format.json",
+      "integrity_sha256": "d9430646e5fd87a82336590fd24586615b20f1c77853c0286c6ebf76b56d9307"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/format.txt",
+      "integrity_sha256": "1d66faad74f5e8709353f7288592866bd3a9095da1174a916e7aa632949971e2"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/governance.json",
+      "integrity_sha256": "0a9320f4bd717d2c0270253e96dbc53cf45051843b578d6951e206911f3dc233"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/governance.txt",
+      "integrity_sha256": "da900b334fa92b93746a1f071a8cc22e8ce05772a429e9eceaeec63c49e5deb2"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/work-items.json",
+      "integrity_sha256": "b62c7309131bb18936af50e93a77121567981a862c080c5602d913b7ffe38d29"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/work-items.txt",
+      "integrity_sha256": "881f6a186d8f19566e30756611e5e8bab5ffdef1891b63f20aa59dc0e3081382"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/handoffs.json",
+      "integrity_sha256": "b9510cff3169cdc31cdb7fd3dd4a56793fb5977a1329ea78c32f805502a96036"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/handoffs.txt",
+      "integrity_sha256": "347883ac170c424e8a096e041a0bf370399bf68f39eb82d6254e5b4effd48e9a"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/sensitive.json",
+      "integrity_sha256": "01023137b5bfc342b6d66f77b3c593da5a15c7adbbb05539b1d0a7f6e0f9f114"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/sensitive.txt",
+      "integrity_sha256": "f11105a1288e71d3e3fc64dd4a158bb67cb7b59575b8de976996196255c7198a"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/ledger.json",
+      "integrity_sha256": "1309e1e837b54f6f97cb962294288d893236d5a0b8c7aa0b51fb7d587eea6aeb"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/ledger.txt",
+      "integrity_sha256": "90a7768dc3ff4188bf2ff4c06a621dd95a33b969ab1711981e2084bdb8360216"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/request-contracts.json",
+      "integrity_sha256": "3c48de752e1db40ef7beb44b9c292a3654db7b2b0028bc97cdaa4797454ff2e2"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/request-contracts.txt",
+      "integrity_sha256": "ca13feb7304285584451bedebcd27974f04ebb1627b22d026efb47aa9b752f45"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/pg-independent-probes.json",
+      "integrity_sha256": "8500113dcafbf0df84b2933fd29c4480c266b42a3752b0bd03780511ce35ddcf"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/pg-independent-probes.txt",
+      "integrity_sha256": "19e072c0b203e3c980ef1cf7a4fe2d849d877e8e58458a076c7e7f2e78b270ec"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/pg-independent-probes-corrected.json",
+      "integrity_sha256": "8f43f5c56178b099122a3b0d119b1074a5f059609bcfdb5c62bb47212fe797a3"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/pg-independent-probes-corrected.txt",
+      "integrity_sha256": "a384c3fbe8f7e3bf5513889a2896a491a4e7c62f64187586962693fb4ff46b90"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/metadata.json",
+      "integrity_sha256": "4d9d3527c3c114a5008eb9dfad9144602c0e959f2bb405191dcd4f95c08b1469"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/pg-postcheck.json",
+      "integrity_sha256": "4b5ee7fa3ef269638199e0380812ec877af3f21a4171b754c6dc0d2573d0ca6d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/clinical-scribe-transcript.independent-r2.postgres.test.ts",
+      "integrity_sha256": "1964b4eaea46457fd2c3b46770b6065564249eea4d6111c162cf4deb92921eb0"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/clinical-scribe-transcript.independent-r2-corrected.postgres.test.ts",
+      "integrity_sha256": "16f1a37b6fb53c079070b3f2bce645599998089255994ac8756ef2d436f989f0"
+    },
+    {
+      "uri": "repo://.agents/work-items/validation-reports/ACI-0362-VR-036201.json",
+      "integrity_sha256": "56912b501d094fdfd1df1966f6fac01198aeaf4844b36a18169de911a294d2e3"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-candidate-r2.json",
+      "integrity_sha256": "c1be327b8fb524451f8e55e2c8f6146ce762be83571f0371683d6bb76689b394"
+    }
+  ],
+  "integrity_sha256": "13f2b5c1ec62faa50ca72846a76c285fedb15a58b4b02d981e9804e5873a6383"
+}
