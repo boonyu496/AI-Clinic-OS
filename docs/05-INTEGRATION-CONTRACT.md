@@ -323,3 +323,7 @@ ACI-0187 将 intent 终态转换限定为单调状态：只有 `PENDING` 可被�
 ## ACI-0327 软件后继（DRAFT，待独立复核）
 
 KnowledgeReleaseProvenance及说明书原件/厂家/审核元数据为加法字段。409来源/产品冲突、503 KNOWLEDGE_INSTRUCTION_OUTCOME_UNKNOWN保留原auditId；官方身份不是说明书。见 [来源返修合同](./governance/ACI-0327-KNOWLEDGE-PROVENANCE-REPAIR.md)。
+
+### ACI-0361 前端受控补正入口（候选）
+
+既有note-corrections/revisions合同不变；Doctor Web新增明确理由/当前修订/医生提交入口，已确认或作废不能借AI回填或保存草稿覆盖。补正回执有30秒截止；不明结果保留原key/payload并阻断新补正，刷新只保存非正文操作元数据，需同范围正式修订读取与医生明确核对。采音心跳另设5秒截止和10秒租约降级，恢复连接不自动录音。此说明为ACI-0361候选客户端落地，不改变服务端权限/审计/Medplum归属或既有BASELINE确认政策。

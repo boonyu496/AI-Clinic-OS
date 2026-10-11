@@ -1,0 +1,25 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--config.verify-deps-before-run=false",
+    "--filter",
+    "@ai-clinic/integration",
+    "exec",
+    "vitest",
+    "run",
+    "src/routes/clinical-notes.test.ts",
+    "src/database/encounter-note-repository.test.ts",
+    "src/routes/clinical-scribe.test.ts",
+    "src/routes/clinical-scribe-capture.test.ts",
+    "src/database/clinical-scribe-repository.test.ts",
+    "src/database/clinical-scribe-capture-repository.test.ts",
+    "src/application/clinical-scribe-application-service.test.ts",
+    "src/application/clinical-scribe-capture-coordinator.test.ts",
+    "src/application/clinical-scribe-binding-safety.test.ts",
+    "src/domain/clinical-scribe-capture.test.ts"
+  ],
+  "exit_code": 0,
+  "seconds": 7.66,
+  "log": "repo://.agents/work-items/evidence/ACI-0361-tests/backend-contract-final.txt"
+}

@@ -212,3 +212,7 @@ docs/governance/ACI-0322-NEXT-TASK-PREPARATION.md -whitespace -text
 .agents/work-items/evidence/ACI-0360-* -text -whitespace
 .agents/work-items/evidence/ACI-0360-*/** -text -whitespace
 output/playwright/aci0360*/** -text -whitespace
+
+.agents/work-items/evidence/ACI-0361-* -text -whitespace
+.agents/work-items/evidence/ACI-0361-*/** -text -whitespace
+output/playwright/aci0361*/** -text -whitespace

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--config.verify-deps-before-run=false",
+    "--filter",
+    "@ai-clinic/integration",
+    "exec",
+    "vitest",
+    "run",
+    "src/database/clinical-scribe-capture-binding.postgres.test.ts",
+    "src/database/clinical-scribe-retention.postgres.test.ts"
+  ],
+  "exit_code": 1,
+  "seconds": 2.49,
+  "log": "repo://.agents/work-items/evidence/ACI-0361-tests/pg-existing-scribe.txt"
+}

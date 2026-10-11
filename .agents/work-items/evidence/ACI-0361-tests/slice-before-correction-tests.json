@@ -1,0 +1,19 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--config.verify-deps-before-run=false",
+    "--filter",
+    "@ai-clinic/doctor-web",
+    "exec",
+    "vitest",
+    "run",
+    "src/RemoteClinicalScribeCard.field-flow.test.tsx",
+    "src/ClinicalScribeCapturePage.connection.test.tsx",
+    "src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx",
+    "src/workspace/DoctorTodayHome.test.tsx"
+  ],
+  "exit_code": 0,
+  "seconds": 47.69,
+  "log": "repo://.agents/work-items/evidence/ACI-0361-tests/slice-before-correction-tests.txt"
+}

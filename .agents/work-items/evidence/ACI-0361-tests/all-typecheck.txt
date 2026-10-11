@@ -1,0 +1,13 @@
+$ corepack pnpm -r --if-present run typecheck
+Scope: 5 of 6 workspace projects
+packages/prescription-safety typecheck$ node ../../services/integration/node_modules/typescript/bin/tsc --noEmit
+packages/ui typecheck$ tsc --noEmit
+services/integration typecheck$ tsc --noEmit
+packages/ui typecheck: 'tsc' is not recognized as an internal or external command,
+packages/ui typecheck: operable program or batch file.
+packages/ui typecheck: Failed
+C:\Users\陈雨\.codex\worktrees\aci0361-field-flow-repair\Clinic Management System\packages\ui:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @ai-clinic/ui@0.1.0 typecheck: `tsc --noEmit`
+Exit status 1
+[WARN]  Local package.json exists, but node_modules missing, did you mean to install?
+[ELIFECYCLE] Command failed with exit code 1.

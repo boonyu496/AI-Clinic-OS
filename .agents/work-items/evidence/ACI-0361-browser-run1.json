@@ -1,0 +1,63 @@
+{
+  "classification": "SYNTHETIC_TEST_ONLY",
+  "normal_segments": 3,
+  "original_doctor_text_unchanged": true,
+  "explicit_adoption_saved_version": 2,
+  "scope": "real browser/Integration routes/Postgres; FHIR/audio storage/ASR/LLM test adapters",
+  "metadata": {
+    "sessions": 3,
+    "drafts": 3,
+    "notes": 2,
+    "sources": 1
+  },
+  "errors": {
+    "classification": "SYNTHETIC_TEST_ONLY",
+    "errors": [
+      {
+        "code": "PRESCRIPTION_WORKFLOW_UNCONFIGURED",
+        "message": "处方草稿工作流尚未配置。"
+      },
+      {
+        "code": "PERMISSION_DENIED",
+        "message": "缺少当前诊所有效临床资格或 PractitionerRole 绑定。"
+      },
+      {
+        "code": "BILLING_PROVIDER_UNCONFIGURED",
+        "message": "经营收费来源尚未配置。"
+      },
+      {
+        "code": "PRESCRIPTION_WORKFLOW_UNCONFIGURED",
+        "message": "处方草稿工作流尚未配置。"
+      },
+      {
+        "code": "PRESCRIPTION_WORKFLOW_UNCONFIGURED",
+        "message": "处方草稿工作流尚未配置。"
+      },
+      {
+        "code": "PRESCRIPTION_WORKFLOW_UNCONFIGURED",
+        "message": "处方草稿工作流尚未配置。"
+      },
+      {
+        "code": "PERMISSION_DENIED",
+        "message": "缺少当前诊所有效临床资格或 PractitionerRole 绑定。"
+      },
+      {
+        "code": "BILLING_PROVIDER_UNCONFIGURED",
+        "message": "经营收费来源尚未配置。"
+      },
+      {
+        "code": "PRESCRIPTION_WORKFLOW_UNCONFIGURED",
+        "message": "处方草稿工作流尚未配置。"
+      },
+      {
+        "code": "PRESCRIPTION_WORKFLOW_UNCONFIGURED",
+        "message": "处方草稿工作流尚未配置。"
+      },
+      {
+        "code": "CLINICAL_AUDIT_UNCONFIGURED",
+        "message": "临床操作审计尚未配置，系统不会执行病历确认或补正。"
+      }
+    ]
+  },
+  "correction_result": "BLOCKED_PRECONDITION_AUDIT_UNCONFIGURED; original operation key held and no new submit allowed; fixture repair pending"
+}

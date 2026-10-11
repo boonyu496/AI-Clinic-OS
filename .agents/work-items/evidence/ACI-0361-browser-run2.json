@@ -1,0 +1,99 @@
+{
+  "classification": "SYNTHETIC_TEST_ONLY",
+  "correction_route_with_real_pg_audit": "PASS",
+  "read_current_revision_and_explicit_human_resolution": "PASS",
+  "correction_added_revision_and_formal_editor_remained_read_only": true,
+  "metadata": {
+    "sessions": 0,
+    "drafts": 0,
+    "notes": 1,
+    "sources": 0
+  },
+  "errors": {
+    "classification": "SYNTHETIC_TEST_ONLY",
+    "errors": [
+      {
+        "code": "PRESCRIPTION_WORKFLOW_UNCONFIGURED",
+        "message": "处方草稿工作流尚未配置。"
+      },
+      {
+        "code": "PERMISSION_DENIED",
+        "message": "缺少当前诊所有效临床资格或 PractitionerRole 绑定。"
+      },
+      {
+        "code": "BILLING_PROVIDER_UNCONFIGURED",
+        "message": "经营收费来源尚未配置。"
+      },
+      {
+        "code": "PRESCRIPTION_WORKFLOW_UNCONFIGURED",
+        "message": "处方草稿工作流尚未配置。"
+      },
+      {
+        "code": "PRESCRIPTION_WORKFLOW_UNCONFIGURED",
+        "message": "处方草稿工作流尚未配置。"
+      },
+      {
+        "code": "PERMISSION_DENIED",
+        "message": "缺少当前诊所有效临床资格或 PractitionerRole 绑定。"
+      },
+      {
+        "code": "BILLING_PROVIDER_UNCONFIGURED",
+        "message": "经营收费来源尚未配置。"
+      },
+      {
+        "code": "PRESCRIPTION_WORKFLOW_UNCONFIGURED",
+        "message": "处方草稿工作流尚未配置。"
+      },
+      {
+        "code": "PRESCRIPTION_WORKFLOW_UNCONFIGURED",
+        "message": "处方草稿工作流尚未配置。"
+      },
+      {
+        "code": "PRESCRIPTION_WORKFLOW_UNCONFIGURED",
+        "message": "处方草稿工作流尚未配置。"
+      },
+      {
+        "code": "PRESCRIPTION_WORKFLOW_UNCONFIGURED",
+        "message": "处方草稿工作流尚未配置。"
+      },
+      {
+        "code": "PERMISSION_DENIED",
+        "message": "缺少当前诊所有效临床资格或 PractitionerRole 绑定。"
+      },
+      {
+        "code": "BILLING_PROVIDER_UNCONFIGURED",
+        "message": "经营收费来源尚未配置。"
+      },
+      {
+        "code": "PRESCRIPTION_WORKFLOW_UNCONFIGURED",
+        "message": "处方草稿工作流尚未配置。"
+      },
+      {
+        "code": "PRESCRIPTION_WORKFLOW_UNCONFIGURED",
+        "message": "处方草稿工作流尚未配置。"
+      },
+      {
+        "code": "PRESCRIPTION_WORKFLOW_UNCONFIGURED",
+        "message": "处方草稿工作流尚未配置。"
+      },
+      {
+        "code": "PERMISSION_DENIED",
+        "message": "缺少当前诊所有效临床资格或 PractitionerRole 绑定。"
+      },
+      {
+        "code": "BILLING_PROVIDER_UNCONFIGURED",
+        "message": "经营收费来源尚未配置。"
+      },
+      {
+        "code": "PRESCRIPTION_WORKFLOW_UNCONFIGURED",
+        "message": "处方草稿工作流尚未配置。"
+      },
+      {
+        "code": "PRESCRIPTION_WORKFLOW_UNCONFIGURED",
+        "message": "处方草稿工作流尚未配置。"
+      }
+    ]
+  },
+  "ui_observation": "Original formal text now includes synthetic supplement; original editor remains disabled; prior operation metadata was recovered after reload and required audited scoped revision read and human acknowledgement",
+  "HMR": "Source changes after this observation require a fresh final run; not phone weak-network evidence"
+}

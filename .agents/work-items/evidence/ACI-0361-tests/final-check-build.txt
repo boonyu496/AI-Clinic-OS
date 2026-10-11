@@ -1,0 +1,30 @@
+$ corepack pnpm -r --if-present run build
+Scope: 5 of 6 workspace projects
+services/integration build$ node -e "fs.rmSync('dist', { recursive: true, force: true })" && tsc -p tsconfig.json
+services/integration build: Done
+apps/doctor-web build$ tsc --noEmit && vite build
+apps/doctor-web build: (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+apps/doctor-web build:   - import "./drug-import-ocr-assets" without a file extension (vite.config.ts:3:37). Add the file extension
+apps/doctor-web build: Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+apps/doctor-web build: vite v8.2.1 building client environment for production...
+apps/doctor-web build: [2K
+apps/doctor-web build: transforming...✓ 157 modules transformed.
+apps/doctor-web build: rendering chunks...
+apps/doctor-web build: computing gzip size...
+apps/doctor-web build: dist/index.html                                       0.45 kB │ gzip:   0.29 kB
+apps/doctor-web build: dist/assets/worker.min-32WLk7pY.js                  111.30 kB
+apps/doctor-web build: dist/assets/pdf.worker.min-CjEcRF4W.mjs           1,264.34 kB
+apps/doctor-web build: dist/drug-import-ocr/v1/chi_sim.traineddata.gz    1,718.76 kB
+apps/doctor-web build: dist/drug-import-ocr/v1/eng.traineddata.gz        2,952.87 kB
+apps/doctor-web build: dist/assets/tesseract-core-lstm.wasm-DhgzXyTR.js  3,896.48 kB
+apps/doctor-web build: dist/assets/index-C9oq7CR3.css                      200.22 kB │ gzip:  29.51 kB
+apps/doctor-web build: dist/assets/src-e7vHevLj.js                          17.23 kB │ gzip:   7.30 kB
+apps/doctor-web build: dist/assets/pdf-BJIX64cJ.js                         430.88 kB │ gzip: 129.36 kB
+apps/doctor-web build: dist/assets/index-DBK2fpeK.js                     1,048.44 kB │ gzip: 326.82 kB
+apps/doctor-web build: [plugin builtin:vite-reporter] 
+apps/doctor-web build: (!) Some chunks are larger than 500 kB after minification. Consider:
+apps/doctor-web build: - Using dynamic import() to code-split the application
+apps/doctor-web build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+apps/doctor-web build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+apps/doctor-web build: ✓ built in 392ms
+apps/doctor-web build: Done

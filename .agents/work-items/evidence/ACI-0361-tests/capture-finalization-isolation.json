@@ -1,0 +1,17 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--config.verify-deps-before-run=false",
+    "--filter",
+    "@ai-clinic/doctor-web",
+    "exec",
+    "vitest",
+    "run",
+    "src/ClinicalScribeCapturePage.test.tsx",
+    "src/ClinicalScribeCapturePage.connection.test.tsx"
+  ],
+  "exit_code": 1,
+  "seconds": 64.03,
+  "log": "repo://.agents/work-items/evidence/ACI-0361-tests/capture-finalization-isolation.txt"
+}

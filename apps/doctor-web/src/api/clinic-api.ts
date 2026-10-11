@@ -2475,6 +2475,7 @@ export async function getClinicalScribeCaptureRun(
 
 export async function heartbeatClinicalScribeCaptureDevice(input: {
   deviceId: string;
+  signal?: AbortSignal;
   microphoneReady?: boolean;
   acknowledgement?: {
     sessionId?: string;
@@ -2496,6 +2497,7 @@ export async function heartbeatClinicalScribeCaptureDevice(input: {
     `/v1/clinical-scribe/capture-devices/${encodeURIComponent(input.deviceId)}/heartbeat`,
     {
       method: "POST",
+      ...(input.signal ? { signal: input.signal } : {}),
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         microphoneReady: input.microphoneReady === true,
@@ -2919,6 +2921,107 @@ export async function confirmEncounterNote(
     body: JSON.stringify({}),
   });
   return response.data.note;
+}
+
+export interface NoteCorrectionInput {
+  subjective?: string;
+  objective?: string;
+  assessment?: string;
+  plan?: string;
+  reasonCode: "SUPPLEMENTARY_INFO" | "CLINICAL_CORRECTION" | "TYPO_FIX";
+  reasonDetail: string;
+  expectedRevisionNo: number;
+}
+export interface EncounterNoteRevisionView {
+  id: string;
+  noteId: string;
+  encounterId: string;
+  patientId: string;
+  revisionNo: number;
+  createdAt: string;
+}
+export async function correctEncounterNote(
+  encounterId: string,
+  input: NoteCorrectionInput,
+  idempotencyKey: string,
+): Promise<EncounterNoteDraft> {
+  const controller = new AbortController();
+  let deadline: ReturnType<typeof setTimeout> | undefined;
+  let response: { data: { note: EncounterNoteDraft } };
+  try {
+    response = await Promise.race([
+      apiRequest<{ data: { note: EncounterNoteDraft } }>(
+        `/v1/encounters/${encodeURIComponent(encounterId)}/note-corrections`,
+        {
+          method: "POST",
+          signal: controller.signal,
+          headers: {
+            "Content-Type": "application/json",
+            "Idempotency-Key": idempotencyKey,
+          },
+          body: JSON.stringify(input),
+        },
+      ),
+      new Promise<never>((_, reject) => {
+        deadline = setTimeout(() => {
+          controller.abort();
+          reject(
+            new ClinicApiError(
+              "CLINICAL_WRITE_OUTCOME_UNKNOWN",
+              "补正回执超时，请保留原操作编号并核对结果。",
+              503,
+            ),
+          );
+        }, 30_000);
+      }),
+    ]);
+  } finally {
+    clearTimeout(deadline);
+  }
+  const note = response?.data?.note;
+  if (
+    !note ||
+    note.encounterId !== encounterId ||
+    typeof note.id !== "string" ||
+    typeof note.patientId !== "string" ||
+    !Number.isInteger(note.version) ||
+    note.version < 1 ||
+    note.formalState !== "confirmed" ||
+    !Number.isInteger(note.confirmation?.currentRevisionNo) ||
+    (note.confirmation?.currentRevisionNo ?? -1) <= input.expectedRevisionNo ||
+    [note.subjective, note.objective, note.assessment, note.plan].some(
+      (field) => field !== undefined && typeof field !== "string",
+    )
+  )
+    throw new ClinicApiError(
+      "INVALID_CORRECTION_RESPONSE",
+      "补正回执不能核实，请保留原操作编号。",
+      502,
+    );
+  return note;
+}
+export async function getEncounterNoteRevisions(
+  encounterId: string,
+): Promise<EncounterNoteRevisionView[]> {
+  const response = await apiRequest<{
+    data: { revisions: EncounterNoteRevisionView[] };
+  }>(`/v1/encounters/${encodeURIComponent(encounterId)}/note-revisions`);
+  if (
+    !Array.isArray(response?.data?.revisions) ||
+    response.data.revisions.some(
+      (r) =>
+        !r ||
+        r.encounterId !== encounterId ||
+        !Number.isInteger(r.revisionNo) ||
+        r.revisionNo < 0,
+    )
+  )
+    throw new ClinicApiError(
+      "INVALID_CORRECTION_RESPONSE",
+      "正式修订回执不能核实。",
+      502,
+    );
+  return response.data.revisions;
 }
 
 export async function generateAiDraft(

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--config.verify-deps-before-run=false",
+    "--filter",
+    "@ai-clinic/doctor-web",
+    "exec",
+    "vitest",
+    "run",
+    "src/clinical-note/EncounterNoteCorrectionPanel.test.tsx",
+    "src/clinical-note/clinic-note-api.test.ts"
+  ],
+  "exit_code": 0,
+  "seconds": 5.57,
+  "log": "repo://.agents/work-items/evidence/ACI-0361-tests/correction-final-status.txt"
+}

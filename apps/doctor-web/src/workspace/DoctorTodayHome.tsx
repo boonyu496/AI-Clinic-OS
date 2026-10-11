@@ -26,7 +26,7 @@ import {
 } from "./today-board-visit-headers";
 
 const stageCopy = {
-  waitingIntake: "候诊",
+  waitingIntake: "待接诊/未完接诊",
   noteUnsigned: "待确认病历",
   rxUnsigned: "待签方",
   chargePending: "待收费",
@@ -117,7 +117,7 @@ function tableRows(state: TodayBoardViewState): Array<{
                 tone: "danger",
               }
             : bucket === "waitingIntake"
-              ? { label: "待身份确认", tone: "warning" }
+              ? { label: "请核对当前接诊阶段", tone: "warning" }
               : bucket === "noteUnsigned" || bucket === "rxUnsigned"
                 ? { label: "需医生签署", tone: "warning" }
                 : bucket === "followUp"
@@ -350,7 +350,7 @@ export function DoctorTodayHome({
             </strong>
             {todayBoard.status === "ready" ? (
               <em className="kpi-chip kpi-chip--success">
-                {waiting > 0 ? "待身份确认" : "暂无待处理"}
+                {waiting > 0 ? "请核对当前接诊阶段" : "暂无待处理"}
               </em>
             ) : todayBoard.status === "error" ? (
               <em className="kpi-chip kpi-chip--warning">暂不可用</em>
@@ -371,7 +371,7 @@ export function DoctorTodayHome({
           </div>
         </article>
         <article className="kpi-card">
-          <span>候诊中</span>
+          <span>待处理接诊</span>
           <div>
             <strong className={kpiValueClass(todayBoard)}>
               {formatCount(todayBoard, "waitingIntake", "人")}
@@ -512,11 +512,23 @@ export function DoctorTodayHome({
                               row.item,
                             ),
                           );
+                    const openedDate = new Date(
+                      row.item.openedAt,
+                    ).toLocaleDateString("en-CA", {
+                      timeZone: "Asia/Shanghai",
+                    });
+                    const isCarried =
+                      todayBoard.status === "ready" &&
+                      openedDate < todayBoard.board.businessDate;
+                    const stage =
+                      row.bucket === "waitingIntake" && isCarried
+                        ? "历史未完接诊"
+                        : row.stage;
                     return (
                       <tr key={row.item.id}>
                         <td>{patientName}</td>
                         <td>
-                          {row.stage}
+                          {stage}
                           {(taskCountsByEncounter.get(row.item.encounterId) ??
                             0) > 1 ? (
                             <small>同次就诊</small>
@@ -533,7 +545,7 @@ export function DoctorTodayHome({
                             aria-label={
                               row.item.exceptionCode === "RECONCILIATION_FAILED"
                                 ? "核对日结对账单"
-                                : `继续接诊 ${patientName} · ${row.stage}`
+                                : `继续接诊 ${patientName} · ${stage}`
                             }
                             className="table-link"
                             disabled={resumingId === row.item.id}
@@ -573,7 +585,7 @@ export function DoctorTodayHome({
             <h2>✦ AI 交班摘要 · 仅供参考</h2>
             <p>
               {todayBoard.status === "ready"
-                ? `${String(notes)} 份病历草稿待确认；${String(exceptions)} 项阻断风险；${String(waiting)} 位候诊。`
+                ? `${String(notes)} 份病历草稿待确认；${String(exceptions)} 项阻断风险；${String(waiting)} 条待处理接诊（可能包含历史未完接诊）。`
                 : "当前没有可安全聚合的交班摘要。AI 不能代替医生确认。"}
             </p>
             <div className="ai-summary-card__evidence">

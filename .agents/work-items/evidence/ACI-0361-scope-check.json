@@ -1,0 +1,30 @@
+{
+  "work_item_id": "ACI-0361",
+  "schema_self_hash_raw_reference_errors": [],
+  "protected_shared_files": 7657,
+  "protected_file_mismatches": [],
+  "shared_head_unchanged": true,
+  "shared_index_unchanged": true,
+  "scope_mismatches": [],
+  "exact_coverage": {
+    "exit_code": 0,
+    "output": "EXACT_DIFF_COVERAGE=PASS paths=135\n"
+  },
+  "business_paths": [
+    "apps/doctor-web/src/ClinicalScribeCapturePage.connection.test.tsx",
+    "apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
+    "apps/doctor-web/src/ClinicalScribeCapturePage.tsx",
+    "apps/doctor-web/src/RemoteClinicalScribeCard.field-flow.test.tsx",
+    "apps/doctor-web/src/RemoteClinicalScribeCard.tsx",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/clinical-note/EncounterNoteCorrectionPanel.test.tsx",
+    "apps/doctor-web/src/clinical-note/EncounterNoteCorrectionPanel.tsx",
+    "apps/doctor-web/src/clinical-note/clinic-note-api.test.ts",
+    "apps/doctor-web/src/pages/DoctorWorkspacePanel.tsx",
+    "apps/doctor-web/src/workspace/DoctorTodayHome.test.tsx",
+    "apps/doctor-web/src/workspace/DoctorTodayHome.tsx",
+    "services/integration/src/database/clinical-note-correction.postgres.test.ts"
+  ],
+  "independent_acceptance": false,
+  "integrity_sha256": "05832a89a19f66551dc3bb05f3dd02fd92df93a062d25b16f5a19886777c29b7"
+}

@@ -1,0 +1,20 @@
+{
+  "work_item_id": "ACI-0361",
+  "old_receipts_vr_ap_unchanged": true,
+  "moves": [
+    {
+      "original_path": "apps/doctor-web/src/workspace/DoctorTodayHome.tsx",
+      "original_sha256": "6fe8d87480da41158e91783f915f8a917928abbea18545ceb52078ed86390cf8",
+      "custody_path": ".agents/work-items/evidence/ACI-0361-REQ-W07-custody/apps/doctor-web/src/workspace/DoctorTodayHome.tsx",
+      "source_commit": "805cf2839488a6cf50305d3d3c6deb006c89a7d8"
+    },
+    {
+      "original_path": "apps/doctor-web/src/workspace/DoctorTodayHome.test.tsx",
+      "original_sha256": "00d6d0443c77e64ab8894c7b81a0eec89688be67e648f2e3efaa2a81db5cfa6e",
+      "custody_path": ".agents/work-items/evidence/ACI-0361-REQ-W07-custody/apps/doctor-web/src/workspace/DoctorTodayHome.test.tsx",
+      "source_commit": "805cf2839488a6cf50305d3d3c6deb006c89a7d8"
+    }
+  ],
+  "new_candidate_accepted": false,
+  "integrity_sha256": "5a801571b6ff8bce901a6a73f50c4d68433973df1964ba8067c4bed35e66b505"
+}

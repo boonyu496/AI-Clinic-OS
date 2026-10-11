@@ -590,7 +590,7 @@ it(
       timeout: HB_TIMEOUT,
     });
     switchToNext();
-    await waitFor(() => expect(screen.getByText("待命")).toBeTruthy(), {
+    await waitFor(() => expect(FakeMediaRecorder.starts).toBe(2), {
       timeout: HB_TIMEOUT,
     });
     release({ blob: new Blob([new Uint8Array(200)]), durationMs: 500 });
@@ -620,7 +620,7 @@ it(
       { encounterId: "encounter-001", sessionId: "session-001", sequence: 0 },
     );
     switchToNext();
-    await waitFor(() => expect(screen.getByText("待命")).toBeTruthy(), {
+    await waitFor(() => expect(FakeMediaRecorder.starts).toBe(2), {
       timeout: HB_TIMEOUT,
     });
     release();
@@ -650,14 +650,36 @@ it(
       timeout: HB_TIMEOUT,
     });
     switchToNext();
-    await waitFor(() => expect(screen.getByText("待命")).toBeTruthy(), {
-      timeout: HB_TIMEOUT,
-    });
-    release(captureRun());
+    try {
+      await waitFor(() => expect(FakeMediaRecorder.starts).toBe(2), {
+        timeout: HB_TIMEOUT,
+      });
+    } finally {
+      release(captureRun());
+    }
     await waitFor(() => expect(FakeMediaRecorder.starts).toBe(2), {
       timeout: HB_TIMEOUT,
     });
     expect(screen.queryByText(/本次录音已处理完成/)).toBeNull();
+  },
+);
+
+it(
+  "does not replace a live microphone stream through reconnect while capture is still active",
+  { timeout: 10000 },
+  async () => {
+    await startBoundCapture();
+    api.heartbeatClinicalScribeCaptureDevice.mockRejectedValueOnce(
+      new Error("controlled connection failure"),
+    );
+    await waitFor(
+      () =>
+        expect(
+          screen.getByRole("button", { name: "启用麦克风并待命" }),
+        ).toBeDisabled(),
+      { timeout: HB_TIMEOUT },
+    );
+    expect(FakeMediaRecorder.starts).toBe(1);
   },
 );
 it(

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--config.verify-deps-before-run=false",
+    "format:check"
+  ],
+  "exit_code": 0,
+  "seconds": 37.58,
+  "log": "repo://.agents/work-items/evidence/ACI-0361-tests/format-verified.txt"
+}

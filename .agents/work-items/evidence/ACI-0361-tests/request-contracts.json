@@ -1,0 +1,11 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--config.verify-deps-before-run=false",
+    "test:request-fulfillment"
+  ],
+  "exit_code": 0,
+  "seconds": 4.74,
+  "log": "repo://.agents/work-items/evidence/ACI-0361-tests/request-contracts.txt"
+}

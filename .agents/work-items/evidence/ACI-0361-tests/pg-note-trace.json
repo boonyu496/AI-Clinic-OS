@@ -1,0 +1,16 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--config.verify-deps-before-run=false",
+    "--filter",
+    "@ai-clinic/integration",
+    "exec",
+    "vitest",
+    "run",
+    "src/database/clinical-note-correction.postgres.test.ts"
+  ],
+  "exit_code": 0,
+  "seconds": 6.89,
+  "log": "repo://.agents/work-items/evidence/ACI-0361-tests/pg-note-trace.txt"
+}

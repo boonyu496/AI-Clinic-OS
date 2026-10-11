@@ -2,10 +2,8 @@
 
 - 状态：FREE
 - 在岗主体：FREE
-- 上岗/最后活动时间：2026-10-10T23:22:39.704452+08:00
-- 当前主线任务：无（ACI-0360分段续问诊/持久来源/麦克风准备候选待不同AI独立复核，未发布）
+- 上岗/最后活动时间：2026-10-11T09:29:43.366654+08:00
+- 当前主线任务：无（ACI-0361软件候选待新exact独立复核）
 - 允许修改路径：AI-ONDUTY.md, AI-HANDOFF.md, .agents/work-items/*
-- 起始/review_base SHA：c828832cab9eadf5b077232693922db51ffdb417
-- 结果指针：.agents/work-items/handoffs/ACI-0360.md；docs/governance/ACI-0360-SCRIBE-SIMPLE-FLOW.md；共享0360-candidate pin
-- 下一步明确动作：不同AI复核新exact与前驱，具体发布授权后现场人员实体多段复验；实施者不自终验。
-- 保留边界：GO_LIVE_WITHHELD；共享脏树/历史候选/VR/AP保全，合成不等于生产。
+- 起始/review_base SHA：805cf2839488a6cf50305d3d3c6deb006c89a7d8
+- 下一步：独立复核通过后按owner授权更新测试站供实机测试；不自终验，不改旧正式病历/迁移/Provider，GO_LIVE_WITHHELD。

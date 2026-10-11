@@ -1,0 +1,5 @@
+$ node .agents/scripts/check-request-fulfillment.mjs
+REQUEST_FULFILLMENT=FAIL
+REQ-W07 implementation artifacts: evidence raw hash mismatch: apps/doctor-web/src/workspace/DoctorTodayHome.tsx
+REQ-W11: incomplete implementation evidence
+[ELIFECYCLE] Command failed with exit code 1.

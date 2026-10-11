@@ -51,6 +51,12 @@ function captureLabel(
   if (Date.now() - Date.parse(device.lastHeartbeatAt) >= 5_000) {
     return "手机连接不稳定";
   }
+  if (
+    device.microphoneReady !== true &&
+    (!capture ||
+      ["DRAFT_READY", "FAILED", "CONSENT_WITHDRAWN"].includes(capture.state))
+  )
+    return "手机在线 · 请启用麦克风";
   if (!capture)
     return device.microphoneReady !== true
       ? "手机在线 · 请启用麦克风"
@@ -81,9 +87,15 @@ export function RemoteClinicalScribeCard({
   encounterId,
   patientCheckLabel,
   onConfirmAdopt,
+  adoptionBlockReason,
+  encounterStartedAt,
+  onOpenNewEncounter,
 }: {
   encounterId: string;
   patientCheckLabel: string;
+  adoptionBlockReason?: string;
+  encounterStartedAt?: string;
+  onOpenNewEncounter?: () => void;
   onConfirmAdopt: (
     facts: ScribeWorkingNoteFacts,
     options?: ScribeWorkingNoteAdoptionOptions,
@@ -104,6 +116,8 @@ export function RemoteClinicalScribeCard({
   const [error, setError] = useState<string>();
   const [adoptedDraftKey, setAdoptedDraftKey] = useState<string>();
   const [continuation, setContinuation] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const sessionStartedHereRef = useRef<string | undefined>(undefined);
   const [segments, setSegments] = useState<ClinicalScribeSession[]>([]);
   const [reviewSessionId, setReviewSessionId] = useState<string>();
   const [historyError, setHistoryError] = useState<string>();
@@ -187,6 +201,8 @@ export function RemoteClinicalScribeCard({
     setBusy(false);
     setAdoptedDraftKey(undefined);
     setContinuation(false);
+    setPreviewOpen(false);
+    sessionStartedHereRef.current = undefined;
     setSegments([]);
     setReviewSessionId(undefined);
     setHistoryError(undefined);
@@ -262,6 +278,7 @@ export function RemoteClinicalScribeCard({
       )
         return;
       setDraft(nextDraft);
+      setPreviewOpen(true);
       setError(undefined);
     } catch (requestError) {
       if (
@@ -325,6 +342,9 @@ export function RemoteClinicalScribeCard({
           );
           if (cancelled) return;
           setDraft(nextDraft);
+          setPreviewOpen(
+            nextDraft?.sessionId === sessionStartedHereRef.current,
+          );
         }
 
         const live = nextDevice && deviceIsLive(nextDevice) ? nextDevice : null;
@@ -436,6 +456,8 @@ export function RemoteClinicalScribeCard({
         },
       });
       if (requestEpoch.current !== epoch) return;
+      sessionStartedHereRef.current = next.id;
+      setPreviewOpen(false);
       setContinuation(continuation || capture?.state === "DRAFT_READY");
       setDraft(null);
       setReviewSessionId(undefined);
@@ -502,6 +524,10 @@ export function RemoteClinicalScribeCard({
   }
 
   function adopt(mode: "FILL_EMPTY" | "APPEND" = "FILL_EMPTY") {
+    if (adoptionBlockReason) {
+      setError(adoptionBlockReason);
+      return;
+    }
     if (!workingFacts || !hasWorkingFacts || busy) return;
     const result = draftKey
       ? onConfirmAdopt(workingFacts, { mode, sourceKey: draftKey })
@@ -512,6 +538,7 @@ export function RemoteClinicalScribeCard({
     }
     setError(undefined);
     setAdoptedDraftKey(draftKey);
+    setPreviewOpen(false);
   }
 
   async function retryProcessing() {
@@ -559,6 +586,12 @@ export function RemoteClinicalScribeCard({
     (!session || ["STOPPED", "CONSENT_WITHDRAWN"].includes(session.status));
   const state = capture?.state;
   const isRecording = state === "RECORDING";
+  const isHistoricalEncounter =
+    encounterStartedAt !== undefined &&
+    new Date(encounterStartedAt).toLocaleDateString("en-CA", {
+      timeZone: "Asia/Shanghai",
+    }) !==
+      new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Shanghai" });
   const canPause = isRecording;
   const canResume =
     (session?.status === "PAUSED" ||
@@ -674,7 +707,9 @@ export function RemoteClinicalScribeCard({
             aria-hidden="true"
           />
           <span>{captureLabel(capture, device)}</span>
-          {(!device || device.state !== "READY") && (
+          {(!deviceIsLive(device) ||
+            device?.state !== "READY" ||
+            device.microphoneReady !== true) && (
             <button
               className="v4-btn-qr-trigger"
               onClick={() => setShowQrModal(true)}
@@ -688,6 +723,27 @@ export function RemoteClinicalScribeCard({
       </div>
 
       <div className="v4-companion-card-body">
+        {encounterStartedAt && (
+          <p>
+            当前接诊开始于{" "}
+            {new Date(encounterStartedAt).toLocaleString("zh-CN", {
+              timeZone: "Asia/Shanghai",
+            })}
+            。本卡只控制这次接诊，不会自动新建就诊。
+          </p>
+        )}
+        {onOpenNewEncounter &&
+          isHistoricalEncounter &&
+          (!session ||
+            ["STOPPED", "CONSENT_WITHDRAWN"].includes(session.status)) && (
+            <button
+              type="button"
+              className="v4-scribe-btn"
+              onClick={onOpenNewEncounter}
+            >
+              本次是新就诊：重新接诊
+            </button>
+          )}
         {!session ||
         ["STOPPED", "CONSENT_WITHDRAWN"].includes(session.status) ? (
           <div className="remote-scribe-consent">
@@ -761,7 +817,9 @@ export function RemoteClinicalScribeCard({
                       ? "续问诊录音"
                       : "开始问诊录音"}
                   </button>
-                  {(!device || device.state !== "READY") && (
+                  {(!deviceIsLive(device) ||
+                    device?.state !== "READY" ||
+                    device.microphoneReady !== true) && (
                     <button
                       className="v4-scribe-btn v4-scribe-btn--connect"
                       onClick={() => setShowQrModal(true)}
@@ -862,44 +920,56 @@ export function RemoteClinicalScribeCard({
           </button>
         )}
 
-        <div className="v4-scribe-preview-box">
-          <div className="v4-scribe-preview-title">【AI 结构化提炼提要】</div>
-          <div className="v4-scribe-preview-content">
-            {currentDraft ? (
-              !hasWorkingFacts ? (
-                <p role="status">
-                  未提取到可采纳的病历内容，请手动输入或补充录音。
-                </p>
+        <details
+          open={previewOpen}
+          onToggle={(event) => setPreviewOpen(event.currentTarget.open)}
+        >
+          <summary>
+            本段提炼
+            {adopted ? "（已填入草稿，核对保存状态）" : "（待医生核对）"}
+            {currentDraft
+              ? ` · ${new Date(currentDraft.createdAt).toLocaleString("zh-CN", { timeZone: "Asia/Shanghai" })}`
+              : ""}
+          </summary>
+          <div className="v4-scribe-preview-box">
+            <div className="v4-scribe-preview-title">【AI 结构化提炼提要】</div>
+            <div className="v4-scribe-preview-content">
+              {currentDraft ? (
+                !hasWorkingFacts ? (
+                  <p role="status">
+                    未提取到可采纳的病历内容，请手动输入或补充录音。
+                  </p>
+                ) : (
+                  currentDraft.fields
+                    .filter((field) => field.text.trim())
+                    .map((field) => (
+                      <div
+                        className="remote-scribe-field"
+                        key={`${field.field}:${field.sourceSpanIds.join(",")}`}
+                      >
+                        <p>
+                          · {scribeFieldLabel(field.field)}：{field.text}
+                        </p>
+                        {(field.sourceSpanIds.length > 0 ||
+                          field.uncertaintyPreserved) && (
+                          <small>
+                            {field.sourceSpanIds.length > 0
+                              ? `来源片段 ${field.sourceSpanIds.join("、")}`
+                              : ""}
+                            {field.uncertaintyPreserved
+                              ? `${field.sourceSpanIds.length > 0 ? " · " : ""}已保留不确定性`
+                              : ""}
+                          </small>
+                        )}
+                      </div>
+                    ))
+                )
               ) : (
-                currentDraft.fields
-                  .filter((field) => field.text.trim())
-                  .map((field) => (
-                    <div
-                      className="remote-scribe-field"
-                      key={`${field.field}:${field.sourceSpanIds.join(",")}`}
-                    >
-                      <p>
-                        · {scribeFieldLabel(field.field)}：{field.text}
-                      </p>
-                      {(field.sourceSpanIds.length > 0 ||
-                        field.uncertaintyPreserved) && (
-                        <small>
-                          {field.sourceSpanIds.length > 0
-                            ? `来源片段 ${field.sourceSpanIds.join("、")}`
-                            : ""}
-                          {field.uncertaintyPreserved
-                            ? `${field.sourceSpanIds.length > 0 ? " · " : ""}已保留不确定性`
-                            : ""}
-                        </small>
-                      )}
-                    </div>
-                  ))
-              )
-            ) : (
-              <p>完成录音和提炼后在此显示。不会生成诊断、处方或治疗方案。</p>
-            )}
+                <p>完成录音和提炼后在此显示。不会生成诊断、处方或治疗方案。</p>
+              )}
+            </div>
           </div>
-        </div>
+        </details>
 
         {capture &&
           capture.activeRecordingMs >= 29 * 60 * 1_000 &&
@@ -915,7 +985,9 @@ export function RemoteClinicalScribeCard({
               ? "v4-btn-adopt-purple v4-btn-adopt-purple--active"
               : "v4-btn-adopt-purple"
           }
-          disabled={!hasWorkingFacts || adopted || busy}
+          disabled={
+            !hasWorkingFacts || adopted || busy || Boolean(adoptionBlockReason)
+          }
           onClick={() => adopt("APPEND")}
           type="button"
         >
@@ -926,6 +998,7 @@ export function RemoteClinicalScribeCard({
               : "✓ 采纳至病历草稿"}
         </button>
 
+        {adoptionBlockReason && <p role="status">{adoptionBlockReason}</p>}
         {currentDraft && (
           <p>本段提炼仅供核对，追加保留原文；医生确认病历前仍为草稿。</p>
         )}

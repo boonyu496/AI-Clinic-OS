@@ -20756,3 +20756,11 @@ AP035001精确接受0eec72752d06df103b157b75fe4eabb4ea4f893f/Parentc604cb29/revi
 - 数据/权限/审计/临床安全：Medplum临床事实、Integration工作层、ERP经营归属保持；显式同意/合格医生/tenant/clinic/患者绑定/来源精确版本/审计原子与正式确认保护保持，无外部Provider、真实患者或云库写入。
 - 下一步：其他AI按新Candidate+review_base累计前驱与29业务文件fresh独立复核；有具体发布授权再协调PC/H5/Integration/0076，授权现场人员实机复验。实体Android/iOS、真实Provider/OIDC/FHIR/ERP及全P0闭环未验，实施者自检不等于最终验收，不保证绝无故障，GO_LIVE_WITHHELD。
 - 建议技能：diagnosing-bugs、karpathy-guidelines、playwright，发布授权后clinic-production-qa。
+
+## codex@host | 2026-10-11T09:29:43.366654+08:00 | ACI-0361七项现场统一返修待独立复核
+
+- 目标/结果：按owner“七项一起修复后上线”授权完成F01–F07受控软件后继；Parent/review_base805cf283。见docs/governance/ACI-0361-FIELD-FLOW-REPAIR.md和0361实施/浏览器证据。
+- 变更：采音有界心跳/租约/旧命令隔离与活跃stream重连保护；设备/mic状态和离线扫码；旧接诊标识、显式Quick Visit、历史提炼折叠；正式回填预阻断与既有补正入口/原key未知恢复。后端仅新增真实PG测试，无实现/迁移/依赖/Provider变更。
+- 检查：前端448及新增反例、后端125、真实PG52+6，实际浏览器合成3段/原文保护/离线/扫码/恢复不自动录音/新接诊清核对同意/正式只读和补正已执行；最终完整回执/类型/构建/lint/治理/raw refs/范围以0361证据为准。原FAIL/夹具缺审计/网络桥接诊断保留，无删或弱化。
+- 数据/安全：Medplum/Integration/ERP归属、医生资格/同意/人工匹配/正式确认/审计保持；没有真实患者/Provider或现场数据写入，不消解整体门禁。
+- 下一步：新exact另一独立AI复核，通过后按owner授权创建测试站静态后继，绑定原未改Integration镜像/回滚，再由owner实体复验；不得实施者自终验。GO_LIVE_WITHHELD。建议诊断/前端测试/clinic-production-qa。

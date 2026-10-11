@@ -147,6 +147,7 @@ export function ClinicalScribeCapturePage({
   const handledCommandRef = useRef(0);
   const failuresRef = useRef(0);
   const heartbeatBusyRef = useRef(false);
+  const lastSuccessfulHeartbeatRef = useRef<number | undefined>(undefined);
   const presenceReadyRef = useRef(false);
   const presenceFlightRef = useRef<Promise<void> | undefined>(undefined);
   const mountedRef = useRef(false);
@@ -443,6 +444,8 @@ export function ClinicalScribeCapturePage({
 
   async function resetCapture() {
     captureEpochRef.current += 1;
+    // Old finalization retains its original identity/epoch, but cannot hold the next explicit START hostage.
+    commandChainRef.current = Promise.resolve();
     // Invalidate first; in-flight uploads/finalize keep their original identity and cannot mutate the next run.
     runRef.current = undefined;
     pendingAckRef.current = undefined;
@@ -497,20 +500,32 @@ export function ClinicalScribeCapturePage({
             activeRecordingMs: liveActiveMs,
           }
         : undefined);
+    const controller = new AbortController();
+    let deadline: number | undefined;
     try {
-      const result = await heartbeatClinicalScribeCaptureDevice({
-        deviceId: deviceIdRef.current,
-        microphoneReady:
-          document.visibilityState === "visible" &&
-          Boolean(
-            streamRef.current
-              ?.getAudioTracks()
-              .some((track) => track.readyState === "live" && track.enabled),
-          ),
-        ...(acknowledgement ? { acknowledgement } : {}),
-      });
+      const result = await Promise.race([
+        heartbeatClinicalScribeCaptureDevice({
+          signal: controller.signal,
+          deviceId: deviceIdRef.current,
+          microphoneReady:
+            document.visibilityState === "visible" &&
+            Boolean(
+              streamRef.current
+                ?.getAudioTracks()
+                .some((track) => track.readyState === "live" && track.enabled),
+            ),
+          ...(acknowledgement ? { acknowledgement } : {}),
+        }),
+        new Promise<never>((_, reject) => {
+          deadline = window.setTimeout(() => {
+            controller.abort();
+            reject(new Error("手机心跳超时，请重新连接并核对麦克风。"));
+          }, 5_000);
+        }),
+      ]);
       if (!mountedRef.current) return;
       failuresRef.current = 0;
+      lastSuccessfulHeartbeatRef.current = performance.now();
       setHeartbeatHealthy(true);
       if (pendingAckRef.current === acknowledgement)
         pendingAckRef.current = undefined;
@@ -524,6 +539,16 @@ export function ClinicalScribeCapturePage({
       if (bindingChanged || sessionChanged) await resetCapture();
       if (!result.run && runRef.current) await resetCapture();
       if (!result.run && result.device.state === "READY") {
+        setState("ready");
+        setMessage(undefined);
+      }
+      if (
+        result.device.state === "READY" &&
+        result.run &&
+        ["DRAFT_READY", "CONSENT_WITHDRAWN"].includes(result.run.state) &&
+        ["interrupted", "processing", "uploading"].includes(stateRef.current)
+      ) {
+        await resetCapture();
         setState("ready");
         setMessage(undefined);
       }
@@ -628,6 +653,7 @@ export function ClinicalScribeCapturePage({
       failuresRef.current += 1;
       if (failuresRef.current >= 3) await interruptFromError(error);
     } finally {
+      window.clearTimeout(deadline);
       heartbeatBusyRef.current = false;
     }
   }
@@ -661,6 +687,16 @@ export function ClinicalScribeCapturePage({
   }
 
   async function enable() {
+    if (
+      ["recording", "paused", "uploading", "processing"].includes(
+        stateRef.current,
+      )
+    ) {
+      setMessage(
+        "当前采音尚未结束，请在电脑端停止或等待安全中断后再重新连接。",
+      );
+      return;
+    }
     setMessage(undefined);
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
@@ -671,10 +707,13 @@ export function ClinicalScribeCapturePage({
           autoGainControl: true,
         },
       });
+      const previousStream = streamRef.current;
       streamRef.current = stream;
+      previousStream?.getTracks().forEach((track) => track.stop());
       setMicrophoneEnabled(true);
       for (const track of stream.getAudioTracks()) {
         track.addEventListener("ended", () => {
+          if (streamRef.current !== stream) return;
           setMicrophoneEnabled(false);
           void interruptFromError(new Error("麦克风采音能力已失效。"));
         });
@@ -758,7 +797,20 @@ export function ClinicalScribeCapturePage({
   }, []);
 
   useEffect(() => {
-    const timer = window.setInterval(() => void heartbeatOnce(), 1_000);
+    const timer = window.setInterval(() => {
+      const lastSuccess = lastSuccessfulHeartbeatRef.current;
+      if (
+        lastSuccess !== undefined &&
+        performance.now() - lastSuccess >= 10_000
+      ) {
+        setHeartbeatHealthy(false);
+        if (["ready", "recording", "paused"].includes(stateRef.current))
+          void interruptFromError(
+            new Error("手机连接已过期，请重新连接；录音不会自动恢复。"),
+          );
+      }
+      void heartbeatOnce();
+    }, 1_000);
     const onVisibility = () => {
       if (document.visibilityState === "hidden") setWakeLockActive(false);
       if (
@@ -795,7 +847,12 @@ export function ClinicalScribeCapturePage({
   }, []);
 
   const copy = statusCopy(pageState);
-  if (pageState === "ready" && !microphoneEnabled)
+  if (pageState === "ready" && !heartbeatHealthy) {
+    copy.label = "连接中断";
+    copy.detail = "尚未取得有效设备心跳，请重新连接；不会自动录音。";
+    copy.tone = "danger";
+  }
+  if (pageState === "ready" && heartbeatHealthy && !microphoneEnabled)
     copy.detail = "设备已在线。首次使用请启用麦克风；录音由电脑端明确开始。";
   const minutes = String(Math.floor(activeMs / 60_000)).padStart(2, "0");
   const seconds = String(Math.floor((activeMs % 60_000) / 1_000)).padStart(
@@ -932,14 +989,20 @@ export function ClinicalScribeCapturePage({
         )}
 
         {/* 操作按钮区 */}
-        {!microphoneEnabled || pageState === "failed" ? (
+        {!microphoneEnabled || pageState === "failed" || !heartbeatHealthy ? (
           <button
             aria-label="启用麦克风并待命"
+            disabled={[
+              "recording",
+              "paused",
+              "uploading",
+              "processing",
+            ].includes(pageState)}
             className="h5-btn-action h5-btn-action--primary"
             onClick={() => void enable()}
             type="button"
           >
-            🎙️ 启用麦克风并待命
+            {heartbeatHealthy ? "🎙️ 启用麦克风并待命" : "重新连接并启用麦克风"}
           </button>
         ) : (
           <div style={{ display: "flex", gap: 10, width: "100%" }}>

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--config.verify-deps-before-run=false",
+    "scan:sensitive-logs"
+  ],
+  "exit_code": 0,
+  "seconds": 1.24,
+  "log": "repo://.agents/work-items/evidence/ACI-0361-tests/sensitive-complete.txt"
+}

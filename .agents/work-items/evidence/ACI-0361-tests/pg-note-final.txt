@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0361-field-flow-repair/Clinic Management System/services/integration
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  08:21:43
+   Duration  6.08s (transform 57ms, setup 0ms, import 127ms, tests 5.75s, environment 0ms)
+

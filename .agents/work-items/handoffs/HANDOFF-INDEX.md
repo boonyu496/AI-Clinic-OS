@@ -386,3 +386,5 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 | ACI-0359 | AWAITING_VALIDATION | codex@host | W11停止409/计时/续问诊追加后继 | [交接](ACI-0359.md) |
 
 | ACI-0360 | AWAITING_VALIDATION | codex@host | W11分段来源/单按钮追加/麦克风准备/多轮合成复验 | [交接](ACI-0360.md) |
+
+| ACI-0361 | AWAITING_VALIDATION | codex@host | W11七项现场返修与授权测试站复验 | [交接](ACI-0361.md) |

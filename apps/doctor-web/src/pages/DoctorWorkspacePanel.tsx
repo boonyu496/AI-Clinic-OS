@@ -11,6 +11,8 @@ import {
 import { Button, Card, StatusBadge } from "@ai-clinic/ui";
 import { BillingPanel } from "../AppBillingPanel";
 import { DispensePanel, PrescriptionPanel } from "../AppPrescriptionPanel";
+import { EncounterNoteCorrectionPanel } from "../clinical-note/EncounterNoteCorrectionPanel";
+import type { EncounterNoteDraft } from "../api/clinic-api";
 import { RemoteClinicalScribeCard } from "../RemoteClinicalScribeCard";
 import {
   AcupunctureRecordUnavailableCard,
@@ -135,6 +137,7 @@ function ManualNoteDraft({
   encounter,
   onWorkflowState,
   onFormalState,
+  onAdoptionAvailability,
   onDirtyChange,
   scribeAdoptionRef,
   diagnosisSlot,
@@ -142,6 +145,7 @@ function ManualNoteDraft({
   encounter: EncounterSummary;
   onWorkflowState: (state: DraftWorkflowState) => void;
   onFormalState: (state: NoteFormalDisplayState) => void;
+  onAdoptionAvailability: (reason: string | undefined) => void;
   onDirtyChange?: (dirty: boolean) => void;
   scribeAdoptionRef: Ref<ScribeNoteEditor>;
   diagnosisSlot?: ReactNode;
@@ -154,6 +158,7 @@ function ManualNoteDraft({
   const [workingKind, setWorkingKind] = useState<"save" | "confirm">();
   const [error, setError] = useState<string>();
   const [savedVersion, setSavedVersion] = useState<number>();
+  const [confirmedNote, setConfirmedNote] = useState<EncounterNoteDraft>();
   const [dirty, setDirty] = useState(false);
   const [formalState, setFormalState] =
     useState<NoteFormalDisplayState>("none");
@@ -171,12 +176,26 @@ function ManualNoteDraft({
   const working = workingKind !== undefined;
   const readOnly =
     formalState === "confirmed" || formalState === "entered_in_error";
+  useEffect(() => {
+    onAdoptionAvailability(
+      formalState === "confirmed"
+        ? "已确认病历不能回填；请使用病历补正入口，或显式新建本次接诊。"
+        : formalState === "entered_in_error"
+          ? "本病历已作废，不能回填或补正。"
+          : draftLoadState !== "ready"
+            ? "正在核对当前病历，暂不能回填。"
+            : working
+              ? "病历正在保存或确认，暂不能回填。"
+              : undefined,
+    );
+  }, [formalState, draftLoadState, working, onAdoptionAvailability]);
 
   useEffect(() => {
     let active = true;
     setDraftLoadState("loading");
     setError(undefined);
     setSavedVersion(undefined);
+    setConfirmedNote(undefined);
     setDirty(false);
     setFormalState("none");
     setScribeFilled(false);
@@ -200,6 +219,9 @@ function ManualNoteDraft({
         setAssessment(draft?.assessment ?? "");
         setPlan(draft?.plan ?? "");
         setSavedVersion(draft?.version);
+        setConfirmedNote(
+          draft?.formalState === "confirmed" ? draft : undefined,
+        );
         for (const source of draft?.scribeSources ?? [])
           appendedSources.current.add(
             JSON.stringify([
@@ -471,6 +493,7 @@ function ManualNoteDraft({
         note.formalState ?? "confirmed",
         true,
       );
+      setConfirmedNote(note);
       setSubjective(note.subjective ?? subjective);
       setObjective(note.objective ?? objective);
       setAssessment(note.assessment ?? assessment);
@@ -725,6 +748,25 @@ function ManualNoteDraft({
             </div>
           )}
         </form>
+        {confirmedNote && formalState === "confirmed" && (
+          <EncounterNoteCorrectionPanel
+            key={encounter.id}
+            note={confirmedNote}
+            onCorrected={(note) => {
+              setConfirmedNote(note);
+              setSavedVersion(note.version);
+              setSubjective(note.subjective ?? "");
+              setObjective(note.objective ?? "");
+              setAssessment(note.assessment ?? "");
+              setPlan(note.plan ?? "");
+              setFormalState("confirmed");
+              setDirty(false);
+              onDirtyChange?.(false);
+              onWorkflowState("saved");
+              onFormalState("confirmed");
+            }}
+          />
+        )}
         <div className="v4-soap-micro-actions visit-action-bar">
           {!readOnly ? (
             <div className="v4-soap-actions-cluster">
@@ -845,6 +887,9 @@ export function DoctorWorkspacePanel({
     useState<DraftWorkflowState>("loading");
   const [noteFormalState, setNoteFormalState] =
     useState<NoteFormalDisplayState>("none");
+  const [scribeAdoptionBlockReason, setScribeAdoptionBlockReason] = useState<
+    string | undefined
+  >("正在核对当前病历，暂不能回填。");
   const [prescriptionWorkflowState, setPrescriptionWorkflowState] =
     useState<PrescriptionWorkflowDisplayState>("none");
   const [billingWorkflowState, setBillingWorkflowState] =
@@ -963,6 +1008,17 @@ export function DoctorWorkspacePanel({
       return;
     }
     onLeaveVisit?.();
+  }
+
+  function requestNewVisit() {
+    if (
+      (noteDirty || prescriptionDirty) &&
+      !window.confirm(
+        "有未保存的病历或处方草稿。请先保存；是否离开并进入新的接诊入口？",
+      )
+    )
+      return;
+    onOpenQuickVisit?.();
   }
 
   function requestOpenQuickVisit() {
@@ -1696,6 +1752,7 @@ export function DoctorWorkspacePanel({
               encounter={encounter}
               onDirtyChange={setNoteDirty}
               onFormalState={setNoteFormalState}
+              onAdoptionAvailability={setScribeAdoptionBlockReason}
               onWorkflowState={setDraftWorkflowState}
             />
           </div>
@@ -2077,6 +2134,13 @@ export function DoctorWorkspacePanel({
           {workspaceState === "ready" && workspace ? (
             <RemoteClinicalScribeCard
               encounterId={workspace.currentEncounter.id}
+              {...(scribeAdoptionBlockReason
+                ? { adoptionBlockReason: scribeAdoptionBlockReason }
+                : {})}
+              encounterStartedAt={workspace.currentEncounter.startedAt}
+              {...(onOpenQuickVisit
+                ? { onOpenNewEncounter: requestNewVisit }
+                : {})}
               onConfirmAdopt={(facts, options) =>
                 scribeNoteEditor.current?.adopt(
                   facts,

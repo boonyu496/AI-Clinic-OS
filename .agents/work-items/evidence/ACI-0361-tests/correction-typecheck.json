@@ -1,0 +1,13 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--config.verify-deps-before-run=false",
+    "--filter",
+    "@ai-clinic/doctor-web",
+    "typecheck"
+  ],
+  "exit_code": 0,
+  "seconds": 15.52,
+  "log": "repo://.agents/work-items/evidence/ACI-0361-tests/correction-typecheck.txt"
+}

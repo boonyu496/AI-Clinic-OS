@@ -1,0 +1,19 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--config.verify-deps-before-run=false",
+    "--filter",
+    "@ai-clinic/doctor-web",
+    "exec",
+    "vitest",
+    "run",
+    "src/RemoteClinicalScribeCard.field-flow.test.tsx",
+    "src/ClinicalScribeCapturePage.connection.test.tsx",
+    "src/clinical-note/EncounterNoteCorrectionPanel.test.tsx",
+    "src/clinical-note/clinic-note-api.test.ts"
+  ],
+  "exit_code": 0,
+  "seconds": 9.02,
+  "log": "repo://.agents/work-items/evidence/ACI-0361-tests/extra-field-and-correction.txt"
+}

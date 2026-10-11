@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0361-field-flow-repair/Clinic Management System/apps/doctor-web
+
+
+ Test Files  2 passed (2)
+      Tests  16 passed (16)
+   Start at  09:14:31
+   Duration  4.37s (transform 546ms, setup 1.52s, import 686ms, tests 702ms, environment 4.54s)
+

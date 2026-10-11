@@ -1,0 +1,1067 @@
+{
+  "work_item_id": "ACI-0361",
+  "requirement_id": "REQ-W11",
+  "implementation_principal": "codex@host",
+  "result": "PASS",
+  "scope": "F01-F07 implementer software regressions; not independent acceptance, physical device or production verification",
+  "commands": [
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "exec",
+        "vitest",
+        "run",
+        "src/ClinicalScribeCapturePage.test.tsx",
+        "-t",
+        "does not replace a live"
+      ],
+      "exit_code": 0,
+      "seconds": 4.42,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/active-reconnect-green.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/active-reconnect-green.json",
+        "integrity_sha256": "20e37c37fc19fc0e3f75e95596749b2a31c4cdd43e6930f28e11b170291d5779"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/active-reconnect-green.txt",
+        "integrity_sha256": "7e0201fc04ab46a5289017797435142394c649aede59eb5b13af796af358c4b2"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "exec",
+        "vitest",
+        "run",
+        "src/ClinicalScribeCapturePage.test.tsx",
+        "-t",
+        "does not replace a live"
+      ],
+      "exit_code": 1,
+      "seconds": 9.28,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/active-reconnect-red.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/active-reconnect-red.json",
+        "integrity_sha256": "a2689302e9459c557c75c14e7aa50d294468b90f4a2705487dffc45fbb12f6bf"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/active-reconnect-red.txt",
+        "integrity_sha256": "aeeb8ecb75694d22a43881ab53135e0214566139946865b402f407e7c7084f03"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "seconds": 20.96,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/all-typecheck-final.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/all-typecheck-final.json",
+        "integrity_sha256": "af5fc447f07d734866355fd5551f67297b3c26f4c7e11f63beae16d3dfbe9a1e"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/all-typecheck-final.txt",
+        "integrity_sha256": "5ea21f4cc35e2039a03f340979fc836f68639c1e41e39fb1d75a33e516c561e8"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "typecheck"
+      ],
+      "exit_code": 1,
+      "seconds": 1.05,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/all-typecheck.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/all-typecheck.json",
+        "integrity_sha256": "84b9f304a219089f9c1ffde63d2ac3aff081c23ad07d9a15352c34478962fe26"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/all-typecheck.txt",
+        "integrity_sha256": "895a4aed8135c23289a02c7134ff8942547aaadb6d04bcb74c84da145dabca57"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/integration",
+        "exec",
+        "vitest",
+        "run",
+        "src/routes/clinical-notes.test.ts",
+        "src/database/encounter-note-repository.test.ts",
+        "src/routes/clinical-scribe.test.ts",
+        "src/routes/clinical-scribe-capture.test.ts",
+        "src/database/clinical-scribe-repository.test.ts",
+        "src/database/clinical-scribe-capture-repository.test.ts",
+        "src/application/clinical-scribe-application-service.test.ts",
+        "src/application/clinical-scribe-capture-coordinator.test.ts",
+        "src/application/clinical-scribe-binding-safety.test.ts",
+        "src/domain/clinical-scribe-capture.test.ts"
+      ],
+      "exit_code": 0,
+      "seconds": 7.66,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/backend-contract-final.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/backend-contract-final.json",
+        "integrity_sha256": "21e30ba0220f8861332dddc8122ce7f979060f29beeb159d4d8e0917be118d4c"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/backend-contract-final.txt",
+        "integrity_sha256": "2911d5435ba8cf086dc37255e324a5c5c9ca2a63060a12627a4682fd5d63aac3"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "build"
+      ],
+      "exit_code": 0,
+      "seconds": 25.06,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/build-complete.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/build-complete.json",
+        "integrity_sha256": "e455b2928f108afa364fc26b2fea6c7b055b79b4ea7c6e18a3e370c8e935b2ff"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/build-complete.txt",
+        "integrity_sha256": "f843a336bd6b978fb92e16293e9f79fa9a4e288bb8831f9f281931e2e1abe103"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "build"
+      ],
+      "exit_code": 0,
+      "seconds": 48.34,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/build-precommit.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/build-precommit.json",
+        "integrity_sha256": "5c4875853441c8cf468a3f8ec950e0b94fafcb585689cd17204f14c485ef7edf"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/build-precommit.txt",
+        "integrity_sha256": "6a412a32a01975e8a8bdc9eddccf5424d177820cb2e07748ee09846bdc4b6ccc"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "exec",
+        "vitest",
+        "run",
+        "src/ClinicalScribeCapturePage.test.tsx",
+        "src/ClinicalScribeCapturePage.connection.test.tsx"
+      ],
+      "exit_code": 0,
+      "seconds": 56.27,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/capture-final-with-queue-reset.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/capture-final-with-queue-reset.json",
+        "integrity_sha256": "bacbbfac9f2ead55965ded71fd97959a8fbc1d07249e8016895e4e4fb30008a5"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/capture-final-with-queue-reset.txt",
+        "integrity_sha256": "0c9560ef3f39176c20d2422cbcbdc0e9a51118f090e271dceba3a85e1ffadf0a"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "exec",
+        "vitest",
+        "run",
+        "src/ClinicalScribeCapturePage.test.tsx",
+        "src/ClinicalScribeCapturePage.connection.test.tsx"
+      ],
+      "exit_code": 1,
+      "seconds": 64.03,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/capture-finalization-isolation.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/capture-finalization-isolation.json",
+        "integrity_sha256": "8a16e08b49a6f1cd98f4ff68c283fc4d6fd2082f0d0968c69c3cda8857ece999"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/capture-finalization-isolation.txt",
+        "integrity_sha256": "8918aa28ebfaccd262e30711a7eb603e419eb89d6a0878971c1ab46b7fda3e32"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "exec",
+        "vitest",
+        "run",
+        "src/ClinicalScribeCapturePage.test.tsx",
+        "-t",
+        "late finalization cannot reset"
+      ],
+      "exit_code": 1,
+      "seconds": 9.41,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/command-chain-red.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/command-chain-red.json",
+        "integrity_sha256": "d534242730c5771edb4def3658ad747ccfdc5eeb6613db71084ed1f69332d0d1"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/command-chain-red.txt",
+        "integrity_sha256": "52db4877c498b305eeebaa190fe53c9ae758c1dc7c62a94005ed327e45cf8ffe"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "seconds": 14.4,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/compile-final.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/compile-final.json",
+        "integrity_sha256": "a21ea30480909db78cc416f37bcdd1ff67bbb0df8b54496533cd1914a54c9d51"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/compile-final.txt",
+        "integrity_sha256": "b31f08980cd7d3c517dc2c4ace935243f45ba500356cf1bdbc8268c971992587"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "exec",
+        "vitest",
+        "run",
+        "src/clinical-note/EncounterNoteCorrectionPanel.test.tsx",
+        "src/clinical-note/clinic-note-api.test.ts"
+      ],
+      "exit_code": 0,
+      "seconds": 5.57,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/correction-final-status.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/correction-final-status.json",
+        "integrity_sha256": "0d0764b1cd951f3d75923c546d9fc21f5a2fe6a419767e3ac6fcd23ec526ee71"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/correction-final-status.txt",
+        "integrity_sha256": "67dae3b055c73b18472d41495a7806ffc933c4e9d34f3fc39d0fa4633e85c34d"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "exec",
+        "vitest",
+        "run",
+        "src/clinical-note/EncounterNoteCorrectionPanel.test.tsx"
+      ],
+      "exit_code": 0,
+      "seconds": 3.64,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/correction-regressions.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/correction-regressions.json",
+        "integrity_sha256": "f734719a4af74f9086bd9e4417358c0fa7414c59f3d69004d153e9fc7ec19cc1"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/correction-regressions.txt",
+        "integrity_sha256": "8869132530911bb541afd91816e386bc8121f8aba9cc9ab6638c3556ae9b3feb"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "seconds": 15.52,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/correction-typecheck.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/correction-typecheck.json",
+        "integrity_sha256": "89df78d61e9c214ac52ad2df101298f6766ae2d1de7ce72afa1d5a9e696cfb57"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/correction-typecheck.txt",
+        "integrity_sha256": "8366207267355d3e3d5bf3bf6e8c94c5f93f6078c34f08973fa2b38cdda6cc92"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "exec",
+        "vitest",
+        "run",
+        "src/RemoteClinicalScribeCard.field-flow.test.tsx",
+        "src/ClinicalScribeCapturePage.connection.test.tsx",
+        "src/clinical-note/EncounterNoteCorrectionPanel.test.tsx",
+        "src/clinical-note/clinic-note-api.test.ts"
+      ],
+      "exit_code": 0,
+      "seconds": 9.02,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/extra-field-and-correction.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/extra-field-and-correction.json",
+        "integrity_sha256": "1c8f174130a1dc3c011135ddcdf0ac5f62179f7d0b4c7c3697c804510de85f43"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/extra-field-and-correction.txt",
+        "integrity_sha256": "f45359029ba8084b25b5e5979d167631b1913f0e40d962f114b44534776723ea"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "build"
+      ],
+      "exit_code": 0,
+      "seconds": 28.23,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/final-check-build.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/final-check-build.json",
+        "integrity_sha256": "4943907575c7d871f172c8223589ecbc8bca11ed2ec1122963cd724bbc5ece8f"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/final-check-build.txt",
+        "integrity_sha256": "9f7877601e0f1d0c566afc67192acdcf3b370bfabdf80ff07123463a81f97b47"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "exec",
+        "vitest",
+        "run",
+        "src/clinical-note/clinic-note-api.test.ts",
+        "src/clinical-note/EncounterNoteCorrectionPanel.test.tsx"
+      ],
+      "exit_code": 0,
+      "seconds": 3.89,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/final-correction-client.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/final-correction-client.json",
+        "integrity_sha256": "abb828f78cc0ad950ae286d686adf5a9d3c55702b8944371c4a7106c62e45dab"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/final-correction-client.txt",
+        "integrity_sha256": "7b7e54fa451cb1cdd7d9128fb80b7cc9817401f7c508b09404ed45d61bd6035a"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "exec",
+        "vitest",
+        "run",
+        "src/RemoteClinicalScribeCard.field-flow.test.tsx",
+        "src/ClinicalScribeCapturePage.connection.test.tsx",
+        "src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx",
+        "src/workspace/DoctorTodayHome.test.tsx"
+      ],
+      "exit_code": 0,
+      "seconds": 8.08,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/final-ui-contract.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/final-ui-contract.json",
+        "integrity_sha256": "5ee1ff3db298555a820a15b90730138d8033d7688f62cf89db7ea4f3831bc31c"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/final-ui-contract.txt",
+        "integrity_sha256": "b6dcb31d20330ea37f9e9060f9b740fd05970ee019ff175a67bfab1961997404"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "format:check"
+      ],
+      "exit_code": 1,
+      "seconds": 33.88,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/format-final.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/format-final.json",
+        "integrity_sha256": "f3468ce39e408f5d4279562ebcc1bde91abd0f3b64ab841300c494c15d3c7939"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/format-final.txt",
+        "integrity_sha256": "e83baaaf0d5356779b31973deb5d29e27ffd2339aae388d8b5764471b6d1aa25"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "format:check"
+      ],
+      "exit_code": 0,
+      "seconds": 37.58,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/format-verified.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/format-verified.json",
+        "integrity_sha256": "4ac5a55fce3f6805e3421fcebc496442af447da88266ac58fd6e540520da3582"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/format-verified.txt",
+        "integrity_sha256": "1d66faad74f5e8709353f7288592866bd3a9095da1174a916e7aa632949971e2"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "test"
+      ],
+      "exit_code": 0,
+      "seconds": 128.18,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/frontend-accepted-source-final.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/frontend-accepted-source-final.json",
+        "integrity_sha256": "2f3cf6dc1db0678094e6e1ee82002b7da1cc97e784e57b9881a66566e6666436"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/frontend-accepted-source-final.txt",
+        "integrity_sha256": "217ccd632f15122dae69b27c0ef4d6f38275aef9ecfcf032d240283f68fb004c"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "test"
+      ],
+      "exit_code": 0,
+      "seconds": 133.68,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/frontend-final.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/frontend-final.json",
+        "integrity_sha256": "d2f440d99392817bf0a36f29ba4b81592c1d82ee80f67d771349523ab31bad5d"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/frontend-final.txt",
+        "integrity_sha256": "41e19a4b956f3d6b97bf310b64722a704c820cdfa112505f63abd60411104ca9"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "test"
+      ],
+      "exit_code": 0,
+      "seconds": 158.45,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/frontend-source-final.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/frontend-source-final.json",
+        "integrity_sha256": "1d8f27af506a2d6e23ed5b14d853d9e97031b68d708948146e8db16f5cff5851"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/frontend-source-final.txt",
+        "integrity_sha256": "7087315233e1ce4be3f0f8b77d9b0c3a220f7582d79f9720fbe86d895d6b7672"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "test"
+      ],
+      "exit_code": 0,
+      "seconds": 166.43,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/full-doctor-web.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/full-doctor-web.json",
+        "integrity_sha256": "289c4e9d7750e4594a4879041d809d45ecceec0bf019d56c3d21f262d4606add"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/full-doctor-web.txt",
+        "integrity_sha256": "99058accb7546ad0ab24535e71643ee1a968efccbd1a96a00c12136ac9fe9454"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "test"
+      ],
+      "exit_code": 0,
+      "seconds": 130.47,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/full-final-no-code-changes.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/full-final-no-code-changes.json",
+        "integrity_sha256": "4aa0f0b5b2d5d0a3393252ae4d6465378c24dffe3ed6057ad303289fe73b1bfb"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/full-final-no-code-changes.txt",
+        "integrity_sha256": "36b6af9b1428b268aec7480ff07c32e5486183fd25649bcb615c8c5a713ff66e"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "validate:agent-governance"
+      ],
+      "exit_code": 0,
+      "seconds": 0.64,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/governance-final.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/governance-final.json",
+        "integrity_sha256": "b1af18009a4faf9f27cd7def74150aeecb336d0ac9f6b6f5117832f412bc3d3b"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/governance-final.txt",
+        "integrity_sha256": "da900b334fa92b93746a1f071a8cc22e8ce05772a429e9eceaeec63c49e5deb2"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "validate:handoffs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.95,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/handoffs-final.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/handoffs-final.json",
+        "integrity_sha256": "0fe7f58a14decc0b3101cdc8f36a4e25e7682e27ce16388fdb19ea5093e7d3e5"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/handoffs-final.txt",
+        "integrity_sha256": "e2777e91a6067c2e8e69f5db84a97305db134eb0c13728d194c31cc49c038ec0"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "exec",
+        "vitest",
+        "run",
+        "src/RemoteClinicalScribeCard.field-flow.test.tsx",
+        "src/workspace/DoctorTodayHome.test.tsx"
+      ],
+      "exit_code": 1,
+      "seconds": 7.07,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/history-and-stage.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/history-and-stage.json",
+        "integrity_sha256": "bc3bc8c7852d76933fb10e5de40fa131eb7e34a1a2f72726edaea44fabad5a3d"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/history-and-stage.txt",
+        "integrity_sha256": "46e6f952299316bf298d445b1329109a44beb6e57a6058d2012faa6553fd1b2d"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "validate:request-fulfillment"
+      ],
+      "exit_code": 0,
+      "seconds": 1.14,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/ledger-after-custody.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/ledger-after-custody.json",
+        "integrity_sha256": "3d15cc9a1aa8792a1b7b4f19a2fcc7ab04bf65cc79d5683bea951c3913b95b73"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/ledger-after-custody.txt",
+        "integrity_sha256": "769291397f2137c31130361ef7078605452b65a6cc49ed3d454f0bdde228d31f"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "validate:request-fulfillment"
+      ],
+      "exit_code": 1,
+      "seconds": 1.25,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/ledger-first.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/ledger-first.json",
+        "integrity_sha256": "cb6c88ea82bad632811238c7573e88bcff86be35a6e96782d04fe757513ba0d1"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/ledger-first.txt",
+        "integrity_sha256": "f1ea05ad522767b706562a4d1e52ff46540d5a2fd556a005e72c0fa0829be2ed"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "validate:request-fulfillment"
+      ],
+      "exit_code": 0,
+      "seconds": 1.18,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/ledger-verified.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/ledger-verified.json",
+        "integrity_sha256": "7c007576ea644eb277d63599066c01b0c832769537e443739af9c9dfa3b3e388"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/ledger-verified.txt",
+        "integrity_sha256": "769291397f2137c31130361ef7078605452b65a6cc49ed3d454f0bdde228d31f"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "lint"
+      ],
+      "exit_code": 0,
+      "seconds": 30.35,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/lint-complete.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/lint-complete.json",
+        "integrity_sha256": "b4fac2b4fb4b1c772497eb46e8a3ffbb8af9c88acd4f172f2505cf4c3cd5001f"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/lint-complete.txt",
+        "integrity_sha256": "e00e990d65439da4aea8c0c786d07c547c1de0cbd94c45b9f463fa7cc7c20ee8"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "lint"
+      ],
+      "exit_code": 0,
+      "seconds": 72.36,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/lint-final.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/lint-final.json",
+        "integrity_sha256": "a98e8fd9ce9065442ae4202d94e9144275910409e9b3e2dbcf8429fd53fb553c"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/lint-final.txt",
+        "integrity_sha256": "87b8478139f827be41d86ccfbb8151dd2e3e88bb8817168e2857139ceda385ec"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "exec",
+        "vitest",
+        "run",
+        "src/clinical-note/EncounterNoteCorrectionPanel.test.tsx",
+        "src/clinical-note/clinic-note-api.test.ts"
+      ],
+      "exit_code": 0,
+      "seconds": 3.97,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/metadata-validation-final.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/metadata-validation-final.json",
+        "integrity_sha256": "f82d5120b8206e14572eaffa1c54dd112c59da025eb92bd49304f5cec37a9bf2"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/metadata-validation-final.txt",
+        "integrity_sha256": "d33cd4f1f07153ed426cea04125fe3c3ba73123fd9369c40fd68f4ef973c99b6"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/integration",
+        "exec",
+        "vitest",
+        "run",
+        "src/database/clinical-scribe-capture-binding.postgres.test.ts",
+        "src/database/clinical-scribe-retention.postgres.test.ts"
+      ],
+      "exit_code": 1,
+      "seconds": 2.49,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/pg-existing-scribe.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/pg-existing-scribe.json",
+        "integrity_sha256": "aa574017494071c1cb793ccd7ecb90c677a6fd2d74f3edf5869a215dc200a2fc"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/pg-existing-scribe.txt",
+        "integrity_sha256": "4e321ed5e8250ee50d17333aa45424e4a3f74b0be8f2b6f9ecc3139e1687c6a1"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/integration",
+        "exec",
+        "vitest",
+        "run",
+        "src/database/clinical-note-correction.postgres.test.ts"
+      ],
+      "exit_code": 0,
+      "seconds": 7.05,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/pg-note-correction.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/pg-note-correction.json",
+        "integrity_sha256": "51cae152147a21f59660ee41f779d265d595291a707eb89bade3002d41c3d9bc"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/pg-note-correction.txt",
+        "integrity_sha256": "55c0f6f89d5674c5e6d6fcb4e5c4f6d38c39025a4f5638cd52415c6b25383e0e"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/integration",
+        "exec",
+        "vitest",
+        "run",
+        "src/database/clinical-note-correction.postgres.test.ts"
+      ],
+      "exit_code": 0,
+      "seconds": 7.04,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/pg-note-final.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/pg-note-final.json",
+        "integrity_sha256": "4a9fd0c40d960cda993deee85939f62023fc6af126bdc6461cd9bfb314d890c5"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/pg-note-final.txt",
+        "integrity_sha256": "02d476e08a9db96689fd9a4ebf3c2ae52b29b450e39911fc3ceeaaf2f22a8a3c"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/integration",
+        "exec",
+        "vitest",
+        "run",
+        "src/database/clinical-note-correction.postgres.test.ts"
+      ],
+      "exit_code": 0,
+      "seconds": 6.89,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/pg-note-trace.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/pg-note-trace.json",
+        "integrity_sha256": "e800695b94bf60b9ff52319a7531e25f6006d190c79ced12ad7c9ff8e37278a9"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/pg-note-trace.txt",
+        "integrity_sha256": "c73b045ab82ffe1df1baff18de2c755c5f3a9af00c1b0c8e7eb8ee758bdcbdec"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/integration",
+        "exec",
+        "vitest",
+        "run",
+        "src/database/clinical-scribe-capture-binding.postgres.test.ts",
+        "src/database/clinical-scribe-retention.postgres.test.ts"
+      ],
+      "exit_code": 0,
+      "seconds": 29.22,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/pg-scribe-unix-stream.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/pg-scribe-unix-stream.json",
+        "integrity_sha256": "d2df94027b2b1349267d6b19f07455d30ee2e7cc556a5b4be4795b3bb584cfb1"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/pg-scribe-unix-stream.txt",
+        "integrity_sha256": "d9c44eac3ec4c983f8ce3cb2a2978a3349846c952e7cf02fd757d83d2fe75b2c"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "test:request-fulfillment"
+      ],
+      "exit_code": 0,
+      "seconds": 4.74,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/request-contracts.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/request-contracts.json",
+        "integrity_sha256": "784bc45e98ff0a7befb9624af9ccbc9310c0086ce2bbf4ae9ae1f9fa44125610"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/request-contracts.txt",
+        "integrity_sha256": "480ff5d9aa1a2af7d689856d86a5e89af7d6e38de9c1394c1f4fa93e132671c5"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "validate:work-items"
+      ],
+      "exit_code": 0,
+      "seconds": 0.73,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/scope-governance-verified.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/scope-governance-verified.json",
+        "integrity_sha256": "64cec9a9a30d9ad2722d0e9294b2bf691fb98914bf43789784b023d985a090bc"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/scope-governance-verified.txt",
+        "integrity_sha256": "881f6a186d8f19566e30756611e5e8bab5ffdef1891b63f20aa59dc0e3081382"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "scan:sensitive-logs"
+      ],
+      "exit_code": 0,
+      "seconds": 1.24,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/sensitive-complete.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/sensitive-complete.json",
+        "integrity_sha256": "6665c7c88009a2f23ce6341643dcad668a6602e2db6d9d111e9eee424643e22a"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/sensitive-complete.txt",
+        "integrity_sha256": "f11105a1288e71d3e3fc64dd4a158bb67cb7b59575b8de976996196255c7198a"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "scan:sensitive-logs"
+      ],
+      "exit_code": 0,
+      "seconds": 1.64,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/sensitive-final.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/sensitive-final.json",
+        "integrity_sha256": "be598f1b6b192c50d2948e5ab53940c52e40cfbf36489861a74c1848cce48b41"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/sensitive-final.txt",
+        "integrity_sha256": "f11105a1288e71d3e3fc64dd4a158bb67cb7b59575b8de976996196255c7198a"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "--filter",
+        "@ai-clinic/doctor-web",
+        "exec",
+        "vitest",
+        "run",
+        "src/RemoteClinicalScribeCard.field-flow.test.tsx",
+        "src/ClinicalScribeCapturePage.connection.test.tsx",
+        "src/pages/DoctorWorkspacePanel.scribe-adoption.test.tsx",
+        "src/workspace/DoctorTodayHome.test.tsx"
+      ],
+      "exit_code": 0,
+      "seconds": 47.69,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/slice-before-correction-tests.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/slice-before-correction-tests.json",
+        "integrity_sha256": "2bc8557ebd766347f8eb44b17b1663fce800c774ddf5c8c18fc75542d69da196"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/slice-before-correction-tests.txt",
+        "integrity_sha256": "3dd5fede30dd5e7c3f0383f855db8bb0569616b7cca7c8a615c517ff1226263c"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "seconds": 21.31,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/typecheck-complete.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/typecheck-complete.json",
+        "integrity_sha256": "58411b1994abea6a7c7b850d8289d51b9fd18a5517462eae5dde897c016347f8"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/typecheck-complete.txt",
+        "integrity_sha256": "5ea21f4cc35e2039a03f340979fc836f68639c1e41e39fb1d75a33e516c561e8"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "validate:work-items"
+      ],
+      "exit_code": 0,
+      "seconds": 0.77,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/work-item-first.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/work-item-first.json",
+        "integrity_sha256": "d3140967928459254253930f8661a1023bae3877d210d24af96e8a2b8525be25"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/work-item-first.txt",
+        "integrity_sha256": "881f6a186d8f19566e30756611e5e8bab5ffdef1891b63f20aa59dc0e3081382"
+      }
+    },
+    {
+      "command": [
+        "corepack",
+        "pnpm",
+        "--config.verify-deps-before-run=false",
+        "validate:work-items"
+      ],
+      "exit_code": 0,
+      "seconds": 0.81,
+      "log": "repo://.agents/work-items/evidence/ACI-0361-tests/work-items-final.txt",
+      "metadata_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/work-items-final.json",
+        "integrity_sha256": "181f23c241a9709242f37c9b29839ea3ad8b8bfa57ba26cf034eb423060cee22"
+      },
+      "log_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-tests/work-items-final.txt",
+        "integrity_sha256": "881f6a186d8f19566e30756611e5e8bab5ffdef1891b63f20aa59dc0e3081382"
+      }
+    }
+  ],
+  "browser_evidence_refs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0361-browser-run1.json",
+      "integrity_sha256": "7e76f70d018221964752fcdfbba3c90ddef87df645ec5dccaa73249ffa116b21"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0361-browser-run2.json",
+      "integrity_sha256": "8533d7dbde93e816f2fdead7a311f1ece032c8d22e751fd63c69671b8831d30f"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0361-browser-final.json",
+      "integrity_sha256": "a0f736336eb1f6bc4c67d0af6874a52243aa28819a3df821fe7ae05a7f61076f"
+    }
+  ],
+  "artifacts": [
+    {
+      "uri": "repo://docs/governance/ACI-0361-FIELD-FLOW-REPAIR.md",
+      "integrity_sha256": "c730b5d5f9648b65d8e04e2cad5926afcf1814b93b148961dd5ba9b4033e6063"
+    }
+  ],
+  "real_postgresql": "52 scribe/retention and 6 correction passed in isolated cluster",
+  "external_fhir_asr_llm_and_physical_device_verified": false,
+  "deployment_performed": false,
+  "independent_acceptance": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "b01840406f25a72c250a8ac2241239f5ab6e98549a1e6fab7301f201b11e869e"
+}

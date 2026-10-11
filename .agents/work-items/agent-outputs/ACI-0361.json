@@ -1,0 +1,134 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0361",
+  "correlation_id": "0361a001-2026-4316-a316-000000000002",
+  "causation_id": "0361a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0361-owner-request.md",
+        "integrity_sha256": "f89148864eaf70c7ab2960602d92688db411b044232e0d51fff047ada33f42c4",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Direct human authorization for all seven repairs and controlled test-site deployment after review; no formal production gate."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-17T16:00:00Z",
+      "scope_hash": "ca699d042aedb37de050fefbcdcbe55cb71a7b494ba05a2ae1286c6d8ba78f81"
+    }
+  },
+  "message_id": "0361a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "ai-copilot",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0361-implementation-tests.json",
+      "integrity_sha256": "9e3f5802b4de038ec13cf5a263cb56a6d4c32338107eeaa31dc0bfe33f28dfc4",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer tests, actual browser with synthetic media/FHIR/providers and real isolated PostgreSQL; independent gate pending."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0361-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0361-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "七项现场缺陷统一返修：有界心跳/租约/旧命令隔离，mic就绪/离线扫码，旧接诊标签及显式新接诊，历史提炼折叠、正式回填预阻断和既有病历补正入口；真实PG与受控浏览器已执行，新exact待独立复核后授权测试站发布。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0361-implementation-tests.json",
+      "integrity_sha256": "9e3f5802b4de038ec13cf5a263cb56a6d4c32338107eeaa31dc0bfe33f28dfc4",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer tests, actual browser with synthetic media/FHIR/providers and real isolated PostgreSQL; independent gate pending."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0361-FIELD-FLOW-REPAIR.md",
+      "integrity_sha256": "c730b5d5f9648b65d8e04e2cad5926afcf1814b93b148961dd5ba9b4033e6063",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "F01-F07 contract mapping, clinical boundaries, uncertainty and controlled publication/rollback."
+    }
+  ],
+  "contracts_produced": [
+    "ScribeFieldFlow@ACI-0361"
+  ],
+  "risk_and_fallback": "保持原文/正式记录/同意/租户/授权/审计/Provider边界，无依赖/迁移/后端业务变化；仅新增真实PG测试。补正未知结果保留原key/payload与session-only非正文元数据；无硬件/真实Provider/E2E或生产验收。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "三个原始失败反例全部转绿，手机请求永不返回可超时/租约降级/显式恢复，晚响应不影响新上下文",
+      "离线及mic不可用始终有扫码/恢复动作；同Encounter连续多段及跨患者新Encounter明确且无自动动作",
+      "旧跨日未完接诊不误称新候诊，当前/历史提炼分开，正式/作废病历不能回填、既有补正理由/版本/审计保持",
+      "相称测试/类型/构建/治理与新exact独立复核后授权测试站发布，前后端工件/回滚精确绑定，实体由所有者验"
+    ],
+    "blocked_by": [
+      "Fresh exact-SHA non-implementer review before owner-authorized field-test publication",
+      "Physical Android/iOS and real provider workflow remain owner field tests"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0361-implementation-tests.json",
+      "integrity_sha256": "9e3f5802b4de038ec13cf5a263cb56a6d4c32338107eeaa31dc0bfe33f28dfc4",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer tests, actual browser with synthetic media/FHIR/providers and real isolated PostgreSQL; independent gate pending."
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0361-FIELD-FLOW-REPAIR.md",
+      "integrity_sha256": "c730b5d5f9648b65d8e04e2cad5926afcf1814b93b148961dd5ba9b4033e6063",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "F01-F07 contract mapping, clinical boundaries, uncertainty and controlled publication/rollback."
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0361-owner-request.md",
+      "integrity_sha256": "f89148864eaf70c7ab2960602d92688db411b044232e0d51fff047ada33f42c4",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Direct human authorization for all seven repairs and controlled test-site deployment after review; no formal production gate."
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "a7b42e67dca08210bce7ce7355ad3f5df49ee025f37c0b9cc93a7f5e0db55299"
+}

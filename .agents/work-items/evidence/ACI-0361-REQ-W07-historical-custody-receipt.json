@@ -1,0 +1,225 @@
+{
+  "schema_version": "1.0.0",
+  "requirement_id": "REQ-W07",
+  "work_item_id": "ACI-0319",
+  "result": "PASS",
+  "implementation_principal": "codex@host",
+  "validation_principal": "antigravity@host",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "recorded_at": "2026-10-08T06:02:25.841Z",
+  "evidence_grade": "REAL_ISOLATED_POSTGRES_IDENTITY_MAPPER_PLUS_CONTROLLED_SESSION_AND_BROWSER_FIXTURES_NOT_REAL_DEX_FHIR_E2E",
+  "source_base": "94db7a0986b83654c1fba0fb53736980ad18a292",
+  "commands": [
+    {
+      "command": "Original accepted mapper regression",
+      "result": "EXPECTED_FAIL",
+      "failed": 3,
+      "passed": 6
+    },
+    {
+      "command": "W07 frontend targeted contract regressions",
+      "result": "PASS",
+      "passed": 23
+    },
+    {
+      "command": "ACI0319_TEST_DATABASE_URL real PostgreSQL identity-display-name.postgres.test.ts",
+      "result": "PASS",
+      "passed": 3,
+      "skipped": 0
+    },
+    {
+      "command": "Accepted W03/W05 and identity/clinical boundaries ten suites --maxWorkers=2",
+      "result": "PASS",
+      "passed": 198
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run (initial simultaneous default concurrency)",
+      "result": "FAIL",
+      "reason": "One unchanged operational logger test exceeded default 5000ms; original log retained."
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run (initial simultaneous default concurrency)",
+      "result": "FAIL",
+      "reason": "Five unchanged tests timed out; original log retained."
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/integration exec vitest run --maxWorkers=2",
+      "result": "PASS",
+      "passed": 1834,
+      "skipped": 43
+    },
+    {
+      "command": "corepack pnpm --filter @ai-clinic/doctor-web exec vitest run --maxWorkers=2",
+      "result": "PASS",
+      "passed": 347,
+      "skipped": 0
+    },
+    {
+      "command": "Both module typecheck/build; changed paths ESLint and Prettier",
+      "result": "PASS"
+    },
+    {
+      "command": "Real Chrome via playwright-cli with controlled API fixtures, 145 tasks, retry and refresh, storage check",
+      "result": "PASS"
+    },
+    {
+      "command": "Accepted business W03 six/W05 three exact byte custody",
+      "result": "PASS",
+      "paths": 9
+    }
+  ],
+  "artifacts": [
+    {
+      "uri": "repo://services/integration/src/database/identity-domain-repository.ts",
+      "integrity_sha256": "bed70c7051e9fac82b7f39ea514bb547effef76f3800f8969327d235edf2dcaa"
+    },
+    {
+      "uri": "repo://services/integration/src/database/identity-domain-repository.test.ts",
+      "integrity_sha256": "8c810cef8a1fea929e8c6cfdb6ef8eeda6dac661958af71f9ac792c92f6477aa"
+    },
+    {
+      "uri": "repo://services/integration/migrations/0077_identity_user_reviewed_display_name.sql",
+      "integrity_sha256": "670babd4c4ce2a69574e6ec59b06a7b7678a7c834ba3b2c63aa55515981c9b3e"
+    },
+    {
+      "uri": "repo://services/integration/src/database/identity-display-name.postgres.test.ts",
+      "integrity_sha256": "05faf7b250763da13a23dd719a0a7c40c4ff9ed0bd3fb0b557c3b969612a4609"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/workspace/today-board-visit-headers.ts",
+      "integrity_sha256": "16af07288265c74516ca32c65a2d4148b51d82f66311f050e1a1d5649f2baf91"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/workspace/today-board-visit-headers.test.tsx",
+      "integrity_sha256": "c4b71ebe21e575970bd1a9a46df3b3c424bd399f3c87771cabddf7e5f7d9854b"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0361-REQ-W07-custody/apps/doctor-web/src/workspace/DoctorTodayHome.tsx",
+      "integrity_sha256": "6fe8d87480da41158e91783f915f8a917928abbea18545ceb52078ed86390cf8"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0361-REQ-W07-custody/apps/doctor-web/src/workspace/DoctorTodayHome.test.tsx",
+      "integrity_sha256": "00d6d0443c77e64ab8894c7b81a0eec89688be67e648f2e3efaa2a81db5cfa6e"
+    },
+    {
+      "uri": "repo://apps/doctor-web/src/auth/StaffAuthShell.test.tsx",
+      "integrity_sha256": "6d7267f1444e3aba4bcd83ed8048ea38febcbf6247cdbd684e43c4d566bd41a4"
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0319-STAFF-DISPLAY-AND-TODAY-BOARD.md",
+      "integrity_sha256": "0db4d86adc2cd1a7999e4e07870012494700660006050445b9ccc6864227f638"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-accepted-component-inclusion.json",
+      "integrity_sha256": "284ee771143de9d625d39ee27fba980f0ab4db447e727bf12660f5a42803dd43"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-W04-preflight.json",
+      "integrity_sha256": "6f749b9a4190895fead1b72e6d80b9c6eaaeb3f6f462aa251a7a1684fae9c0dc"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-tests/backend-build.txt",
+      "integrity_sha256": "d31e22cfca7ccf692f66708b845678eec0bf686ac677bab9a25139f57a3da9b6"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-tests/backend-full-bounded.txt",
+      "integrity_sha256": "145e87f6793387ef11e691ac81282f23df8d324f7f5cf48d4b8adf5e63e9ab61"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-tests/backend-full.txt",
+      "integrity_sha256": "e98300ff8e4fb34dfee7dffe59b44cda0ca267c545985bf21855a98b960fd7b3"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-tests/backend-typecheck.txt",
+      "integrity_sha256": "5a3973f79ed9becd5f23c4feff467513814de7ea381d75a4d2e339aa8b8edca9"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-tests/browser-controlled.txt",
+      "integrity_sha256": "cc881a60abe0dd15dc12c8a565154e6ce7f475f5ada0b3ebf54c2101f537ea0e"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-tests/browser-setup.js",
+      "integrity_sha256": "6668010e852babe240d5b44b0bf3eb3b970f9063de03b2029891b8f707222708"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-tests/browser-verify.js",
+      "integrity_sha256": "87da65ec41edee71af811d04f341564ae605dd27e03fe0035e571b182e54e555"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-tests/frontend-build.txt",
+      "integrity_sha256": "ec088f058a998a7aa67b40fd716ea1931fe95c0e10f1edfb884c8489e055b615"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-tests/frontend-full-bounded.txt",
+      "integrity_sha256": "0d09ce7ac612bd1f5cb4400ccb22f9849dd9cb5fa45c016f5c81a6e031ad01d8"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-tests/frontend-initial-timeouts.txt",
+      "integrity_sha256": "3f19fc25ba0df8e696072c031eeb14791f27207d91d3d82b5dd6d2d0a43602d2"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-tests/frontend-targeted.txt",
+      "integrity_sha256": "1b9449ba0875b608cb619dfc9185d16293e7b194d1caef929fb68bff676a93e3"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-tests/frontend-typecheck.txt",
+      "integrity_sha256": "5a3973f79ed9becd5f23c4feff467513814de7ea381d75a4d2e339aa8b8edca9"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-tests/inclusion-and-boundaries.txt",
+      "integrity_sha256": "e0bcd30482b03a7c6e10af3199326b68df8583554763ab0534493bc2933abb42"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-tests/lint.txt",
+      "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-tests/mapper-before-fix.txt",
+      "integrity_sha256": "94013769f822b02f1d1818684d3b87aaafdd97147b01ac7fa9849c1103a7bbda"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-tests/postgres-real.txt",
+      "integrity_sha256": "363704bb44513efdce3881be2ff2527095f93adfa9cbe2c99ad1ff0b0e0dbfdf"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-tests/format-check.txt",
+      "integrity_sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-tests/before-retry.png",
+      "integrity_sha256": "6331978fae19d8fff45e3796c6abbb353e121d77acde8f7ff40fc6af57f00472"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0319-tests/after-retry.png",
+      "integrity_sha256": "3dd9f46a22d02dc20aea3be74be7b2915b38c99b80befb50921ac0b7d49e0240"
+    }
+  ],
+  "not_run": [
+    "Independent other-AI review and new W07 owner acceptance",
+    "Real Dex same-actor MFA/cookie session persistence and live FHIR PractitionerRole identity readback",
+    "Real Medplum/clinic field E2E, Docker/Compose and remote CI/deployment",
+    "W04 implementation needs governed approved full catalog; W06 dependent not run"
+  ],
+  "policy": "Names are presentation only. Required tenant/clinic/member/qualification/authentication/audit and formal-record confirmation controls unchanged.",
+  "custody_successor": {
+    "work_item": "ACI-0361",
+    "previous_receipt_path": ".agents/work-items/evidence/ACI-0319-implementation-tests.json",
+    "previous_raw_sha256": "074aa4a799eaf28563d709a34a4122df636d37eca268525c55992a312fcc4b73",
+    "moves": [
+      {
+        "original_path": "apps/doctor-web/src/workspace/DoctorTodayHome.tsx",
+        "original_sha256": "6fe8d87480da41158e91783f915f8a917928abbea18545ceb52078ed86390cf8",
+        "custody_path": ".agents/work-items/evidence/ACI-0361-REQ-W07-custody/apps/doctor-web/src/workspace/DoctorTodayHome.tsx",
+        "source_commit": "805cf2839488a6cf50305d3d3c6deb006c89a7d8"
+      },
+      {
+        "original_path": "apps/doctor-web/src/workspace/DoctorTodayHome.test.tsx",
+        "original_sha256": "00d6d0443c77e64ab8894c7b81a0eec89688be67e648f2e3efaa2a81db5cfa6e",
+        "custody_path": ".agents/work-items/evidence/ACI-0361-REQ-W07-custody/apps/doctor-web/src/workspace/DoctorTodayHome.test.tsx",
+        "source_commit": "805cf2839488a6cf50305d3d3c6deb006c89a7d8"
+      }
+    ],
+    "new_code_accepted": false
+  },
+  "integrity_sha256": "080fec440fbac32c3b3a84d6e0db27522ee4893279cb45ee127a183fa43f5e58"
+}

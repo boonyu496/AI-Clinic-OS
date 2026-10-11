@@ -85,6 +85,23 @@ function singleTaskBoard(): TodayTaskBoard {
   };
 }
 
+it("marks a carried encounter as historical unfinished work instead of today's waiting patient", () => {
+  const board = singleTaskBoard();
+  board.buckets.waitingIntake[0]!.openedAt = "2026-09-21T08:00:00Z";
+  render(
+    <DoctorTodayHome
+      todayBoard={{ status: "ready", board }}
+      onOpenQuickVisit={vi.fn()}
+      onResumeVisit={vi.fn()}
+    />,
+  );
+  expect(screen.getByText("历史未完接诊")).toBeInTheDocument();
+  expect(screen.queryByText("待身份确认")).toBeNull();
+  expect(
+    screen.getByRole("button", { name: /继续接诊.*历史未完接诊/ }),
+  ).toBeEnabled();
+});
+
 describe("doctor today home", () => {
   it("never displays or opens a cached patient that differs from the task", async () => {
     const patient = {
@@ -251,7 +268,9 @@ describe("doctor today home", () => {
       />,
     );
     fireEvent.click(
-      screen.getByRole("button", { name: /继续接诊 当前患者 · 候诊/ }),
+      screen.getByRole("button", {
+        name: /继续接诊 当前患者 · 待接诊\/未完接诊/,
+      }),
     );
     expect(onResumeVisit).toHaveBeenCalledWith(patient, encounter);
   });

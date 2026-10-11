@@ -1,0 +1,221 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0361-field-flow-repair/Clinic Management System/services/integration
+
+ ❯ src/database/clinical-scribe-retention.postgres.test.ts (17 tests | 17 failed) 27ms
+     × deletes expired encrypted containers and chunks, stops capture, preserves original audit and safely replays 8ms
+     × leaves future-expiry recordings and their encrypted data untouched 1ms
+     × includes the exact expiry boundary 1ms
+     × does not alter another tenant's future-expiry recording 1ms
+     × rejects a mismatched tenant deletion scope without deleting chunks 2ms
+     × rejects a mismatched clinic deletion scope without deleting chunks 1ms
+     × rejects a mismatched encounter deletion scope without deleting chunks 1ms
+     × rejects a mismatched doctor deletion scope without deleting chunks 1ms
+     × refuses unclaimed deletion 1ms
+     × executes active capture cleanup with real PostgreSQL parameter inference 1ms
+     × rolls back the expiry claim when its required audit fails 1ms
+     × rolls back capture, device and chunk deletion together on audit failure 1ms
+     × keeps failed storage deletion pending and retries only after the existing lease 1ms
+     × reconciles deleted bytes after final audit failure without falsely marking success 1ms
+     × preserves terminal and previously switched runs during retention 1ms
+     × claims disjoint recordings across concurrent workers 1ms
+     × blocks a late chunk upload after retention has terminated capture 1ms
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts (35 tests | 35 failed) 48ms
+     × migrates legacy switched runs while preserving original audit and schema 10ms
+     × executes varchar binding, no-op replay and null clear without parameter inference failure 2ms
+     × allows exactly one concurrent CAS winner and one audited binding 1ms
+     × denies cross-tenant, cross-clinic, cross-doctor and unsafe labels without writes 1ms
+     × rolls back switched runs and device binding when the interruption audit fails 3ms
+     × keeps superseded START and late acknowledgements away from the new encounter 1ms
+     × preserves the active binding projection when the same recording device is rearmed 1ms
+     × persists START PAUSE RESUME STOP and replays each original command key once 1ms
+     × keeps encrypted synthetic chunks in the original scope and rejects old-patient tail uploads 1ms
+     × returns the committed READY device after consent withdrawal acknowledgement 1ms
+     × ACI0358 heals orphan BUSY on phone heartbeat while keeping binding 1ms
+     × ACI0358 fences an expired unacknowledged empty START and closes its session 1ms
+     × ACI0358 preserves occupied RECORDING 1ms
+     × ACI0358 preserves occupied PAUSED 1ms
+     × ACI0358 preserves occupied UPLOADING 1ms
+     × ACI0358 preserves occupied TRANSCRIBING 1ms
+     × ACI0358 preserves occupied DRAFTING 1ms
+     × ACI0358 does not abandon interrupted audio or replay its timed out START 1ms
+     × ACI0358 recovery audit failure rolls back device, run and session 1ms
+     × ACI0358 retains encrypted chunks and fences expired commands 1ms
+     × ACI0358 late physical recording acknowledgement retains progress without restarting 2ms
+     × ACI0359 delivers STOP despite an in-flight previous RECORDING acknowledgement 1ms
+     × ACI0358 rejects cross-scope recovery 1ms
+     × ACI0358 serializes repeated recovery and stale timeout observers without resurrection 1ms
+     × ACI0360 refuses online-only microphone START, reports fresh readiness and expires it 1ms
+     × ACI0360 timed-out withdrawal recovery only releases a durably withdrawn session: RECORDING 1ms
+     × ACI0360 timed-out withdrawal recovery only releases a durably withdrawn session: CONSENT_WITHDRAWN 1ms
+     × ACI0360 withdrawal timeout recovery rolls back when its recovery audit fails 1ms
+     × ACI0360 atomically persists source with the note and replays an ambiguous successful save 1ms
+     × ACI0360 source other-tenant fails closed without saving content or provenance 1ms
+     × ACI0360 source other-encounter fails closed without saving content or provenance 1ms
+     × ACI0360 source withdrawn fails closed without saving content or provenance 1ms
+     × ACI0360 source wrong-version fails closed without saving content or provenance 1ms
+     × ACI0360 audit failure rolls back both note and source, then retry succeeds 1ms
+     × ACI0360 session history remains encounter and tenant scoped with read audit 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 52 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > migrates legacy switched runs while preserving original audit and schema
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > executes varchar binding, no-op replay and null clear without parameter inference failure
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > allows exactly one concurrent CAS winner and one audited binding
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > denies cross-tenant, cross-clinic, cross-doctor and unsafe labels without writes
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > rolls back switched runs and device binding when the interruption audit fails
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > keeps superseded START and late acknowledgements away from the new encounter
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > preserves the active binding projection when the same recording device is rearmed
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > persists START PAUSE RESUME STOP and replays each original command key once
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > keeps encrypted synthetic chunks in the original scope and rejects old-patient tail uploads
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > returns the committed READY device after consent withdrawal acknowledgement
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 heals orphan BUSY on phone heartbeat while keeping binding
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 fences an expired unacknowledged empty START and closes its session
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 preserves occupied RECORDING
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 preserves occupied PAUSED
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 preserves occupied UPLOADING
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 preserves occupied TRANSCRIBING
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 preserves occupied DRAFTING
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 does not abandon interrupted audio or replay its timed out START
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 recovery audit failure rolls back device, run and session
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 retains encrypted chunks and fences expired commands
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 late physical recording acknowledgement retains progress without restarting
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0359 delivers STOP despite an in-flight previous RECORDING acknowledgement
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 rejects cross-scope recovery
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 serializes repeated recovery and stale timeout observers without resurrection
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 refuses online-only microphone START, reports fresh readiness and expires it
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 timed-out withdrawal recovery only releases a durably withdrawn session: RECORDING
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 timed-out withdrawal recovery only releases a durably withdrawn session: CONSENT_WITHDRAWN
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 withdrawal timeout recovery rolls back when its recovery audit fails
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 atomically persists source with the note and replays an ambiguous successful save
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 source other-tenant fails closed without saving content or provenance
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 source other-encounter fails closed without saving content or provenance
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 source withdrawn fails closed without saving content or provenance
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 source wrong-version fails closed without saving content or provenance
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 audit failure rolls back both note and source, then retry succeeds
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 session history remains encounter and tenant scoped with read audit
+Error: connect ECONNREFUSED 127.0.0.1:55472
+ ❯ ../../../../aci0360-scribe-simple-flow/Clinic Management System/node_modules/.pnpm/pg-pool@3.14.0_pg@8.23.0/node_modules/pg-pool/index.js:45:11
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts:53:7
+     51|     beforeEach(async () => {
+     52|       schema = `aci0320_${randomUUID().replaceAll("-", "")}`;
+     53|       await pool.query(`CREATE SCHEMA ${schema}`);
+       |       ^
+     54|       scopedPool = new Pool({
+     55|         connectionString: databaseUrl,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/104]⎯
+
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > migrates legacy switched runs while preserving original audit and schema
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > executes varchar binding, no-op replay and null clear without parameter inference failure
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > allows exactly one concurrent CAS winner and one audited binding
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > denies cross-tenant, cross-clinic, cross-doctor and unsafe labels without writes
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > rolls back switched runs and device binding when the interruption audit fails
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > keeps superseded START and late acknowledgements away from the new encounter
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > preserves the active binding projection when the same recording device is rearmed
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > persists START PAUSE RESUME STOP and replays each original command key once
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > keeps encrypted synthetic chunks in the original scope and rejects old-patient tail uploads
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > returns the committed READY device after consent withdrawal acknowledgement
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 heals orphan BUSY on phone heartbeat while keeping binding
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 fences an expired unacknowledged empty START and closes its session
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 preserves occupied RECORDING
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 preserves occupied PAUSED
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 preserves occupied UPLOADING
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 preserves occupied TRANSCRIBING
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 preserves occupied DRAFTING
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 does not abandon interrupted audio or replay its timed out START
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 recovery audit failure rolls back device, run and session
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 retains encrypted chunks and fences expired commands
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 late physical recording acknowledgement retains progress without restarting
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0359 delivers STOP despite an in-flight previous RECORDING acknowledgement
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 rejects cross-scope recovery
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0358 serializes repeated recovery and stale timeout observers without resurrection
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 refuses online-only microphone START, reports fresh readiness and expires it
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 timed-out withdrawal recovery only releases a durably withdrawn session: RECORDING
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 timed-out withdrawal recovery only releases a durably withdrawn session: CONSENT_WITHDRAWN
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 withdrawal timeout recovery rolls back when its recovery audit fails
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 atomically persists source with the note and replays an ambiguous successful save
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 source other-tenant fails closed without saving content or provenance
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 source other-encounter fails closed without saving content or provenance
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 source withdrawn fails closed without saving content or provenance
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 source wrong-version fails closed without saving content or provenance
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 audit failure rolls back both note and source, then retry succeeds
+ FAIL  src/database/clinical-scribe-capture-binding.postgres.test.ts > W11 real PostgreSQL capture binding and device projections > ACI0360 session history remains encounter and tenant scoped with read audit
+Error: connect ECONNREFUSED 127.0.0.1:55472
+ ❯ ../../../../aci0360-scribe-simple-flow/Clinic Management System/node_modules/.pnpm/pg-pool@3.14.0_pg@8.23.0/node_modules/pg-pool/index.js:45:11
+ ❯ src/database/clinical-scribe-capture-binding.postgres.test.ts:84:7
+     82|         throw new Error("Unsafe fixture schema");
+     83|       await scopedPool?.end();
+     84|       await pool.query(`DROP SCHEMA ${schema} CASCADE`);
+       |       ^
+     85|     });
+     86|     afterAll(async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/104]⎯
+
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > deletes expired encrypted containers and chunks, stops capture, preserves original audit and safely replays
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > leaves future-expiry recordings and their encrypted data untouched
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > includes the exact expiry boundary
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > does not alter another tenant's future-expiry recording
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > rejects a mismatched tenant deletion scope without deleting chunks
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > rejects a mismatched clinic deletion scope without deleting chunks
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > rejects a mismatched encounter deletion scope without deleting chunks
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > rejects a mismatched doctor deletion scope without deleting chunks
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > refuses unclaimed deletion
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > executes active capture cleanup with real PostgreSQL parameter inference
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > rolls back the expiry claim when its required audit fails
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > rolls back capture, device and chunk deletion together on audit failure
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > keeps failed storage deletion pending and retries only after the existing lease
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > reconciles deleted bytes after final audit failure without falsely marking success
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > preserves terminal and previously switched runs during retention
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > claims disjoint recordings across concurrent workers
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > blocks a late chunk upload after retention has terminated capture
+Error: connect ECONNREFUSED 127.0.0.1:55472
+ ❯ ../../../../aci0360-scribe-simple-flow/Clinic Management System/node_modules/.pnpm/pg-pool@3.14.0_pg@8.23.0/node_modules/pg-pool/index.js:45:11
+ ❯ src/database/clinical-scribe-retention.postgres.test.ts:44:5
+     42|   beforeEach(async () => {
+     43|     schema = `aci0347_${randomUUID().replaceAll("-", "")}`;
+     44|     await pool.query(`CREATE SCHEMA ${schema}`);
+       |     ^
+     45|     scopedPool = new Pool({
+     46|       connectionString: databaseUrl,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/104]⎯
+
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > deletes expired encrypted containers and chunks, stops capture, preserves original audit and safely replays
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > leaves future-expiry recordings and their encrypted data untouched
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > includes the exact expiry boundary
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > does not alter another tenant's future-expiry recording
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > rejects a mismatched tenant deletion scope without deleting chunks
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > rejects a mismatched clinic deletion scope without deleting chunks
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > rejects a mismatched encounter deletion scope without deleting chunks
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > rejects a mismatched doctor deletion scope without deleting chunks
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > refuses unclaimed deletion
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > executes active capture cleanup with real PostgreSQL parameter inference
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > rolls back the expiry claim when its required audit fails
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > rolls back capture, device and chunk deletion together on audit failure
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > keeps failed storage deletion pending and retries only after the existing lease
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > reconciles deleted bytes after final audit failure without falsely marking success
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > preserves terminal and previously switched runs during retention
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > claims disjoint recordings across concurrent workers
+ FAIL  src/database/clinical-scribe-retention.postgres.test.ts > W11 real PostgreSQL recording retention and recovery > blocks a late chunk upload after retention has terminated capture
+Error: connect ECONNREFUSED 127.0.0.1:55472
+ ❯ ../../../../aci0360-scribe-simple-flow/Clinic Management System/node_modules/.pnpm/pg-pool@3.14.0_pg@8.23.0/node_modules/pg-pool/index.js:45:11
+ ❯ src/database/clinical-scribe-retention.postgres.test.ts:99:5
+     97|       throw new Error("Unsafe fixture schema");
+     98|     await scopedPool?.end();
+     99|     await pool.query(`DROP SCHEMA ${schema} CASCADE`);
+       |     ^
+    100|   });
+    101|   afterAll(async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/104]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  52 failed (52)
+   Start at  08:16:49
+   Duration  1.28s (transform 247ms, setup 0ms, import 1.78s, tests 75ms, environment 0ms)
+
+undefined
+C:\Users\陈雨\.codex\worktrees\aci0361-field-flow-repair\Clinic Management System\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/database/clinical-scribe-capture-binding.postgres.test.ts src/database/clinical-scribe-retention.postgres.test.ts

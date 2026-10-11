@@ -1,0 +1,10 @@
+$ vitest run
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0361-field-flow-repair/Clinic Management System/apps/doctor-web
+
+
+ Test Files  67 passed (67)
+      Tests  448 passed (448)
+   Start at  09:03:51
+   Duration  157.35s (transform 8.47s, setup 30.39s, import 16.42s, tests 117.05s, environment 129.62s)
+

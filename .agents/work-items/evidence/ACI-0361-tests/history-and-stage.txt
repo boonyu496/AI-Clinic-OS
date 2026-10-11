@@ -1,0 +1,40 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0361-field-flow-repair/Clinic Management System/apps/doctor-web
+
+ ❯ src/workspace/DoctorTodayHome.test.tsx (5 tests | 1 failed) 1197ms
+   × marks a carried encounter as historical unfinished work instead of today's waiting patient 220ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/workspace/DoctorTodayHome.test.tsx > marks a carried encounter as historical unfinished work instead of today's waiting patient
+AssertionError: expected <em …(1)></em> to be null
+
+- Expected:
+null
+
++ Received:
+<em
+  class="kpi-chip kpi-chip--success"
+>
+  待身份确认
+</em>
+
+ ❯ src/workspace/DoctorTodayHome.test.tsx:93:39
+     91|   render(<DoctorTodayHome todayBoard={{status:"ready",board}} onOpenQu…
+     92|   expect(screen.getByText("历史未完接诊")).toBeInTheDocument();
+     93|   expect(screen.queryByText("待身份确认")).toBeNull();
+       |                                       ^
+     94|   expect(screen.getByRole("button",{name:/继续接诊.*历史未完接诊/})).toBeEnabled…
+     95| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 11 passed (12)
+   Start at  08:16:08
+   Duration  5.08s (transform 1.49s, setup 1.09s, import 2.03s, tests 2.72s, environment 3.61s)
+
+undefined
+C:\Users\陈雨\.codex\worktrees\aci0361-field-flow-repair\Clinic Management System\apps\doctor-web:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/RemoteClinicalScribeCard.field-flow.test.tsx src/workspace/DoctorTodayHome.test.tsx
