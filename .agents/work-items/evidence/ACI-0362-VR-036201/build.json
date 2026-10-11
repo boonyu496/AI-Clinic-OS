@@ -1,0 +1,14 @@
+{
+  "reviewer": "Codex isolated non-implementer /root/aci0362_independent_review",
+  "candidate": "329145cee937aa376cd8dc653a949e3b78ac3e7e",
+  "command": [
+    "corepack",
+    "pnpm",
+    "build"
+  ],
+  "exit_code": 0,
+  "seconds": 26.5,
+  "log": "repo://.agents/work-items/evidence/ACI-0362-VR-036201/build.txt",
+  "raw_sha256": "3d88dda98320be99ba6b7869eca677b144b6c15efc6d994aeebd1cde244d453c",
+  "infrastructure": "isolated local"
+}

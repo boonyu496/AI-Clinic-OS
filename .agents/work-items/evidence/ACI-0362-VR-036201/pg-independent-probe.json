@@ -1,0 +1,21 @@
+{
+  "reviewer": "Codex isolated non-implementer /root/aci0362_independent_review",
+  "candidate": "329145cee937aa376cd8dc653a949e3b78ac3e7e",
+  "command": [
+    "corepack",
+    "pnpm",
+    "--filter",
+    "@ai-clinic/integration",
+    "exec",
+    "vitest",
+    "run",
+    "src/database/clinical-scribe-transcript.independent-probe.postgres.test.ts",
+    "-t",
+    "INDEPENDENT"
+  ],
+  "exit_code": 1,
+  "seconds": 2.55,
+  "log": "repo://.agents/work-items/evidence/ACI-0362-VR-036201/pg-independent-probe.txt",
+  "raw_sha256": "26f0c138b9db8d2acde74cda0a275c7d3e770e75196a18eb50e899eeb56f02a5",
+  "infrastructure": "fresh private real PostgreSQL16 wire stream; synthetic providers/gateway"
+}

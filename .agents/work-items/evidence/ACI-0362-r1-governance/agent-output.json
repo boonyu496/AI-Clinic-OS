@@ -1,0 +1,134 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0362",
+  "correlation_id": "0362a001-2026-4316-a316-000000000002",
+  "causation_id": "0362a001-2026-4316-a316-000000000001",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0362-owner-request.md",
+        "integrity_sha256": "405216d5be3d15180fcd15ed1839709bfe039c76fd8005676e2588305dde993d",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Owner authorizes metadata diagnosis and successor repair; release and live reprocessing not inferred."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-17T16:00:00Z",
+      "scope_hash": "01e5a8bb5566325ede2e93ebb4af47787b70f2afaa2e2f3579d73fc02187de6c"
+    }
+  },
+  "message_id": "0362a001-2026-4316-a316-000000000004",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "ai-copilot",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-implementation-tests.json",
+      "integrity_sha256": "b4acfb6c30f7658309f3f7fef7d40016bd366a15db575b2f03f3c59603d8d4c5",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer controlled tests and real private PostgreSQL; no actual provider reprocessing or independent acceptance."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0361-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0361-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "拒绝空/畸形提炼并保留转写和明确重试阶段；UNKNOWN来源不遗漏；电脑端可显式读取本段原始转写，历史空草稿不再误称就绪。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-implementation-tests.json",
+      "integrity_sha256": "b4acfb6c30f7658309f3f7fef7d40016bd366a15db575b2f03f3c59603d8d4c5",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer controlled tests and real private PostgreSQL; no actual provider reprocessing or independent acceptance."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0362-EMPTY-SCRIBE-DRAFT-REPAIR.md",
+      "integrity_sha256": "eb04b119e25bc90c3df8b18fd3327a385f6e49d14299af219f07c563495f9eaa",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Bounded W11 successor contract and limits."
+    }
+  ],
+  "contracts_produced": [
+    "ScribeEmptyDraftRecovery@ACI-0362"
+  ],
+  "risk_and_fallback": "Integration工作层；无迁移/新端点/依赖/Provider提示词变更；历史草稿原样保留，原文显式读取，不自动回填；真实模型与实体质量另验。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "新生成空/畸形输出不得persist或DRAFT_READY；保留转写，DRAFTING失败标记持久化且audit FAILED；显式重试不重复ASR，成功清除失败标记。历史空草稿不可改写。",
+      "有效草稿必须非空且引用当前有效来源；UNKNOWN保持未识别且不丢不确定性。",
+      "历史空草稿显示未提炼到可用内容；显式审计读取当前/历史对应原文，晚响应/切换/撤回不得串患者或会话。",
+      "相称合同/前端/PG回归、类型构建与exact候选独立复核；真实Provider语义与用户实体复验另列。"
+    ],
+    "blocked_by": [
+      "Fresh exact-SHA independent review and owner acceptance",
+      "Successor publication not authorized; actual provider quality and physical recording remain owner field verification"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-implementation-tests.json",
+      "integrity_sha256": "b4acfb6c30f7658309f3f7fef7d40016bd366a15db575b2f03f3c59603d8d4c5",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Implementer controlled tests and real private PostgreSQL; no actual provider reprocessing or independent acceptance."
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0362-EMPTY-SCRIBE-DRAFT-REPAIR.md",
+      "integrity_sha256": "eb04b119e25bc90c3df8b18fd3327a385f6e49d14299af219f07c563495f9eaa",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Bounded W11 successor contract and limits."
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-owner-request.md",
+      "integrity_sha256": "405216d5be3d15180fcd15ed1839709bfe039c76fd8005676e2588305dde993d",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner authorizes metadata diagnosis and successor repair; release and live reprocessing not inferred."
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "84f7a047cf99916fee43c235fe01b2ff5789bbc4fd651919ad950830c8250b6c"
+}

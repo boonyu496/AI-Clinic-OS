@@ -1,0 +1,326 @@
+{
+  "work_item_id": "ACI-0362",
+  "candidate_sha": "329145cee937aa376cd8dc653a949e3b78ac3e7e",
+  "parent_sha": "84cee52bd390f713829673bd0a32a24d5a4a5055",
+  "review_base": "84cee52bd390f713829673bd0a32a24d5a4a5055",
+  "tree_sha": "74408501886160984e29eedfb225bb6e6ddd4a07",
+  "worktree": "C:\\Users\\陈雨\\.codex\\worktrees\\aci0362-empty-scribe-draft\\Clinic Management System",
+  "branch": "codex/aci0362-empty-scribe-draft",
+  "changed_path_count": 77,
+  "paths": [
+    {
+      "path": ".agents/work-items/ACI-0362.json",
+      "sha256": "5d8fc4b69c3c52178248ba6fcac17074cc45f8cedcb1bf911601df5c3a423fe1"
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0362.json",
+      "sha256": "4c06a2f5ddbbdb9b1ae42d201c58905991c0a862d53166e50532f5f6d62b7f87"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-field-content-metadata.json",
+      "sha256": "5431c9b7e1846c24f8ae7444953e6c8dd9235332faff9a39d964eebfd6c4a782"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-field-inventory.jsonl",
+      "sha256": "67beb862c6c2a489cbbbdb9c0b00ec03a5d1c3fbb232029f062cddd9de991d5e"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-field-request-chain.json",
+      "sha256": "7185a023acecc9331b33435422da8d312367b4da5adda2aff0f602f320047232"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-field-state.jsonl",
+      "sha256": "ba7d31f602367cd803d746bf902de82fcc86f6c73eb76c966dc68f612aab3b82"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-historical-custody.json",
+      "sha256": "acff045dd6f3090415a0ff9c9dfba89382b9d7eb6a73a2831d63860a4812f3dc"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-implementation-tests.json",
+      "sha256": "b4acfb6c30f7658309f3f7fef7d40016bd366a15db575b2f03f3c59603d8d4c5"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-owner-request.md",
+      "sha256": "405216d5be3d15180fcd15ed1839709bfe039c76fd8005676e2588305dde993d"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-scope-check.json",
+      "sha256": "8b7a6c3e148fc72a86f4b08862e4d439ff73bc8948fa790b59717db02d409497"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-test-infrastructure.json",
+      "sha256": "fed0d2459aa40fdd2fc67a188cb190485043acae11bfa79f94d0d20bae60b2ed"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/backend-final.json",
+      "sha256": "1c45008fd71fcd208bba25a0032973459bf902e3e5a0492fed593ef340a4f7fc"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/backend-final.txt",
+      "sha256": "6fef47c6f0e2f9a326eadf4917e0c87376d5781dbf4793e525cec56e4c5bd413"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/build-final.json",
+      "sha256": "667706b3d8c4c5d46be84fbf06625cc90f7e9150df0ed8180bcf5168cab57425"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/build-final.txt",
+      "sha256": "a3c823f8394f16df619ad1ca36e954126ebcf19c38c8ff770a2169acbd772421"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/build-latest.json",
+      "sha256": "5004b3a95605071e2f9000b08e97584c221f119ce74cba2532f95e96549966ba"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/build-latest.txt",
+      "sha256": "26ff8726f19bd82369947757b9fad55e23d82a6ecb19ed00e48d74b27bf0e1f1"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/build.json",
+      "sha256": "2bf1971a80ad7d3bfa4f26cdd7317bf50436b83b175aa8551a3f2d73951cf391"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/build.txt",
+      "sha256": "1c11a8cf1b17b2c023245cfe4e4d8d0a7e677604f22c68be27a89ceb399c09e3"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/empty-red.json",
+      "sha256": "15f8261c59bc3f3a0a35e2bc9df5bb85dc662297b4300f73632a040ac30c0185"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/empty-red.txt",
+      "sha256": "9cb7cc108b8c33a8ecba42e36335080293d8780599abc7a86e965a3344e1b2d7"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/final-component.json",
+      "sha256": "817d3ac94074cc2048dda11f8aed1c10cdf0e9644e039c661504edf2eb229b00"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/final-component.txt",
+      "sha256": "51435ca766d2a3956b864840442fe8d2dd39629d04f69c11f970a22d4eb12f7c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/format-corrected.json",
+      "sha256": "740669c6d12adf8ce7b96ba5080b81f89bae8c31adc35e10cb8e0f64379bc5f1"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/format-corrected.txt",
+      "sha256": "1d66faad74f5e8709353f7288592866bd3a9095da1174a916e7aa632949971e2"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/format-final.json",
+      "sha256": "d98dc7d706db1023565699cf0abe15689047a3d6d55664581c06af4bdae22850"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/format-final.txt",
+      "sha256": "cb3d9d8c8646667d39b96722a04ac6d1d8271d1af19e3d3ef815acb5aa55e2ec"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/frontend-final.json",
+      "sha256": "d864a5c6719de41b19d4d7fafc4d456973db3d78169a322ed25717e29b8b175a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/frontend-final.txt",
+      "sha256": "a8881370105e9e8e250697afac666be4e3907549d65b599cbcbe4ac98554e882"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/governance-final.json",
+      "sha256": "aaa48228a4ca4af5c26e1130485437a91d741cd2f698de0e57bafe165ac7844b"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/governance-final.txt",
+      "sha256": "da900b334fa92b93746a1f071a8cc22e8ce05772a429e9eceaeec63c49e5deb2"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/handoffs-final.json",
+      "sha256": "367b68a8ff461e09933115623c760a81f5462210b9f998fe4f05a528f1652120"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/handoffs-final.txt",
+      "sha256": "347883ac170c424e8a096e041a0bf370399bf68f39eb82d6254e5b4effd48e9a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/ledger-final.json",
+      "sha256": "a90d8a5f7a954f74d4de46b65946e3e8968a0c14e07c7238e4cfccd15750739c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/ledger-final.txt",
+      "sha256": "769291397f2137c31130361ef7078605452b65a6cc49ed3d454f0bdde228d31f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/lint-final.json",
+      "sha256": "fb40a1b53129659f99d735d7202ab344d77a026d1d3b01a6ff71ad3f3f847039"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/lint-final.txt",
+      "sha256": "ab7e6b5476e67d3ee79273783670d82bc4a7e1f0d53468d3999303fba0c6a2d6"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/pg-empty-final.json",
+      "sha256": "e5e91bc64aa20f587be610bc74a0748e1674c4e370eae95dfb404122170f8935"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/pg-empty-final.txt",
+      "sha256": "e4a64a36550e3676a0ddc8255a46dc7413a10d83a4c5348e70cc588d433f5825"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/pg-empty.json",
+      "sha256": "c0a19158dd918f713bf726fc05b82150fc2b8600b0520a716267cf0164ad1548"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/pg-empty.txt",
+      "sha256": "9e25c98babfe6eb8b5873c23a212e53b94a58b9c51133e3fc7acdb1bc5523be2"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/request-contracts.json",
+      "sha256": "55bbde76709e926cef2a6d93d2acf1db20f43bdcf1e74087bf2197a3c9252bcf"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/request-contracts.txt",
+      "sha256": "73e1fe648b6ae3c5eb41fbfc693d3730eb3561b7d4a47633f4c58dbff02866f6"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/sensitive-final.json",
+      "sha256": "0493ff478f89cf05a9c3fb976c5cf50cdc03e6caba167d1155f328e9de69df6d"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/sensitive-final.txt",
+      "sha256": "f11105a1288e71d3e3fc64dd4a158bb67cb7b59575b8de976996196255c7198a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/typecheck-final.json",
+      "sha256": "dc4bb7263f73b0f596700b652b8297b8fd06183d79c9c4e7888982ce46611bf3"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/typecheck-final.txt",
+      "sha256": "5ea21f4cc35e2039a03f340979fc836f68639c1e41e39fb1d75a33e516c561e8"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/typecheck.json",
+      "sha256": "acd0f0f7b8cec6271189814fc9c95cf8e17528eed946f21e798b49c69a6b221f"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/typecheck.txt",
+      "sha256": "69f2bcedfe791b374707bf42d233cbb2c12ade5928830049f112ead39fc7d009"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/work-items-final.json",
+      "sha256": "00cb98bb70d3d4ee0c53a491d8e5785ee37dbbf175093e2883fe87b640abaf4c"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-tests/work-items-final.txt",
+      "sha256": "881f6a186d8f19566e30756611e5e8bab5ffdef1891b63f20aa59dc0e3081382"
+    },
+    {
+      "path": ".agents/work-items/handoffs/ACI-0362.md",
+      "sha256": "1be67b06d9ac6466d7b0055a71b172c7ff7347cf8847c754c4899d33ab95fb22"
+    },
+    {
+      "path": ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+      "sha256": "96bbe7e90acf4818bb2a3199b3f82f8e698b154aa1cccf93e428f36cd41f7273"
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0362.json",
+      "sha256": "cedfa0885bd32a6a286ba9465ad35a593f4a42078c4b62134734ace52d4d9e6b"
+    },
+    {
+      "path": ".gitattributes",
+      "sha256": "ae85c8a2541585e54147d625a04db23bcbc4397fe15d9fecaef706db22442c6e"
+    },
+    {
+      "path": "AI-HANDOFF.md",
+      "sha256": "1a7143e44b7b2012d18bbedde51c388601bf66306d0677d7898b539590f05803"
+    },
+    {
+      "path": "AI-ONDUTY.md",
+      "sha256": "004a7618602a8edb959d9a8949a67556762e423e8797706e8826f2e3ff4a69fb"
+    },
+    {
+      "path": "apps/doctor-web/src/RemoteClinicalScribeCard.field-flow.test.tsx",
+      "sha256": "129b945cb3e1a6e7a849f29cedd31a8b78bcc394ead0e1d856765ae73af81039"
+    },
+    {
+      "path": "apps/doctor-web/src/RemoteClinicalScribeCard.transcript-preview.test.tsx",
+      "sha256": "35058ac5ff68658c118367b846d5f1fa1e4787cece75c885a91158ea39abffa4"
+    },
+    {
+      "path": "apps/doctor-web/src/RemoteClinicalScribeCard.transcript-preview.tsx",
+      "sha256": "ad4902c458348216efe73183080cb2f7d8d5a2abd6c309a6db7f4efed721cf61"
+    },
+    {
+      "path": "apps/doctor-web/src/RemoteClinicalScribeCard.tsx",
+      "sha256": "27ead20c8aff3169e4f6383f0754e587b8157c44788026ce9c046dae03f760aa"
+    },
+    {
+      "path": "apps/doctor-web/src/api/clinic-api.ts",
+      "sha256": "90e61ae4c9c018e61f528233ae05f8c2867687d1abf7bb2145090e694ee547fc"
+    },
+    {
+      "path": "docs/05-INTEGRATION-CONTRACT.md",
+      "sha256": "b877a4c0adad624f20c1e0e50d21ea863cb49e21c579066b4e56d731c4bff0b1"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "24ab457152830263c506f93e10242777606010828be3519206527ca7580abc01"
+    },
+    {
+      "path": "docs/governance/ACI-0362-EMPTY-SCRIBE-DRAFT-REPAIR.md",
+      "sha256": "eb04b119e25bc90c3df8b18fd3327a385f6e49d14299af219f07c563495f9eaa"
+    },
+    {
+      "path": "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+      "sha256": "0767aa319a92089758a71358c3d7f0be7c5ade00bd47adcd3f16ba886050ae0f"
+    },
+    {
+      "path": "services/integration/src/adapters/construction/in-memory-clinical-scribe-capture-repository.ts",
+      "sha256": "68afed26365689f4be61db3ec5bacf2a69ea213062036f904dc957e1628dfebe"
+    },
+    {
+      "path": "services/integration/src/adapters/scribe/openai-compatible-note-draft-generator.empty.test.ts",
+      "sha256": "121bbb2844d72e42f3e56d1422854cee18d7927aa8b05f62f1296a5f8be171ce"
+    },
+    {
+      "path": "services/integration/src/adapters/scribe/openai-compatible-note-draft-generator.ts",
+      "sha256": "7d8af290f8eb180e36376d2ecac7ea42c143e984fc6c77ecfb4d8d8e061a0862"
+    },
+    {
+      "path": "services/integration/src/application/clinical-scribe-capture-coordinator.ts",
+      "sha256": "43f8e805f33b0b6977e0a010a13deee9070955e1b8754214a7e6c6e1bb5fbaca"
+    },
+    {
+      "path": "services/integration/src/application/clinical-scribe-transcript-application-service.ts",
+      "sha256": "cf9d68146f8c5d61a01a152a8f70f1891a5c5359881ad75a9655f032f2e1dd81"
+    },
+    {
+      "path": "services/integration/src/database/clinical-scribe-capture-repository.ts",
+      "sha256": "d660a26f982615de373c0103b3965739b1398879926da60e2a8117ddb02ca5c8"
+    },
+    {
+      "path": "services/integration/src/database/clinical-scribe-transcript.postgres.test.ts",
+      "sha256": "8ff00925263844892033824aafac50904526129c925bc1f62612f3aa252f67f6"
+    },
+    {
+      "path": "services/integration/src/domain/clinical-scribe-capture.ts",
+      "sha256": "cb3b809ccf153e80e47aba87daffd4ded9ae95509697d20fad0500c9178a8224"
+    },
+    {
+      "path": "services/integration/src/domain/clinical-scribe-transcript.empty.test.ts",
+      "sha256": "1d2ac224985d5de39805d9fc43a61894f7e9249ba09953c370d5e18f2dbd10d4"
+    },
+    {
+      "path": "services/integration/src/domain/clinical-scribe-transcript.ts",
+      "sha256": "4f59f6cd04b0887a1b70588939bd341f8b92cb1409c5864d7feb687eea92c861"
+    },
+    {
+      "path": "services/integration/src/routes/clinical-scribe-capture.test.ts",
+      "sha256": "de71cf7b21f1546cc7c875099a407130f646638f61607dc2e71f673d45c86481"
+    }
+  ],
+  "worktree_git_blob_bytes_match": true,
+  "implementation_principal": "codex@host",
+  "independent_acceptance": false,
+  "deployed": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "36ae69c5eed9e120cc46148d283cd36904f60e727373aeb300c444a619041618"
+}

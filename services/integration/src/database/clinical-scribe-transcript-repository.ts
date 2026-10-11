@@ -340,6 +340,27 @@ export class PostgresClinicalScribeTranscriptRepository implements ClinicalScrib
   ): Promise<{ draft: ScribeWorkingNoteDraft; replayed: boolean }> {
     const keyHash = idempotencyHash(input, "DRAFT", input.idempotencyKey);
     return this.database.transaction(async (transaction) => {
+      // Serialize competing saves of the same original transcript. Both
+      // requests may have generated a candidate, but only one draft/audit
+      // is committed and the other returns its existing idempotent result.
+      const session = await transaction.query<{ status: string }>(
+        `SELECT status FROM clinical_scribe_session
+         WHERE tenant_id=$1 AND clinic_id=$2 AND encounter_id=$3 AND id=$4
+         FOR UPDATE`,
+        [
+          input.context.tenantId,
+          input.context.clinicId,
+          input.encounterId,
+          input.sessionId,
+        ],
+      );
+      if (!session.rows[0] || session.rows[0].status === "CONSENT_WITHDRAWN")
+        throw new AppError(
+          409,
+          "CLINICAL_SCRIBE_CONSENT_WITHDRAWN",
+          "会话不可使用或同意已撤回，未保存提炼草稿。",
+          false,
+        );
       const replay = await transaction.query<DraftRow>(
         `SELECT id, tenant_id, clinic_id, encounter_id, session_id, transcript_id,
                 formal_state, draft_only, fields_json, generator_provider,

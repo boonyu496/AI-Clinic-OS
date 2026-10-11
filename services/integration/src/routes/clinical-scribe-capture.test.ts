@@ -127,7 +127,7 @@ function testApp(
 }
 
 describe("ACI-0226 remote clinical scribe capture", () => {
-  it("ACI-0362: second segment empty extraction retains transcript, stays DRAFTING and retries without ASR", async ({
+  it("ACI-0362: second segment empty extraction retains transcript, releases device and retries without ASR", async ({
     onTestFinished,
   }) => {
     let generationCount = 0;
@@ -257,7 +257,7 @@ describe("ACI-0226 remote clinical scribe capture", () => {
       url: `${second.url}/capture`,
       headers,
     });
-    expect(state.json().data.capture.state).toBe("DRAFTING");
+    expect(state.json().data.capture.state).toBe("FAILED");
     expect(state.json().data.capture.failureCode).toBe("CAPTURE_DRAFT_EMPTY");
     const transcript = await app.inject({
       method: "GET",

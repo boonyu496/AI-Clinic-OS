@@ -1,0 +1,97 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0362-empty-scribe-draft/Clinic Management System/services/integration
+
+ ❯ src/database/clinical-scribe-transcript.postgres.test.ts (8 tests | 8 failed) 984ms
+     × does not persist empty output, commits failed audit/stage, then recovers with original transcript intact 28ms
+     × repeated empty output releases BUSY and permits the next segment; old retry cannot release its device 22ms
+     × old successful retry keeps a newer same-encounter run BUSY and commits one draft on concurrent retries 22ms
+     × does not resurrect a non-draft failure CAPTURE_AUDIO_INCOMPLETE 15ms
+     × does not resurrect a non-draft failure CAPTURE_COMMAND_TIMEOUT 20ms
+     × does not resurrect a non-draft failure CAPTURE_ENCOUNTER_CHANGED 20ms
+     × does not resurrect a non-draft failure CAPTURE_AUDIO_DELETED 13ms
+     × fails closed on draft audit failure without saving a draft or returning READY 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/database/clinical-scribe-transcript.postgres.test.ts > ACI-0362 PostgreSQL empty extraction and audited original reading > does not persist empty output, commits failed audit/stage, then recovers with original transcript intact
+AppError: 患者标签必须脱敏。
+ ❯ PostgresClinicalScribeCaptureRepository.setActiveEncounter src/database/clinical-scribe-capture-repository.ts:349:13
+    347|   ): Promise<CaptureDeviceView | undefined> {
+    348|     if (input.patientLabel && !isSafeCapturePatientLabel(input.patient…
+    349|       throw new AppError(
+       |             ^
+    350|         400,
+    351|         "CAPTURE_LABEL_INVALID",
+ ❯ fixture src/database/clinical-scribe-transcript.postgres.test.ts:98:21
+ ❯ src/database/clinical-scribe-transcript.postgres.test.ts:217:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/database/clinical-scribe-transcript.postgres.test.ts > ACI-0362 PostgreSQL empty extraction and audited original reading > repeated empty output releases BUSY and permits the next segment; old retry cannot release its device
+AppError: 患者标签必须脱敏。
+ ❯ PostgresClinicalScribeCaptureRepository.setActiveEncounter src/database/clinical-scribe-capture-repository.ts:349:13
+    347|   ): Promise<CaptureDeviceView | undefined> {
+    348|     if (input.patientLabel && !isSafeCapturePatientLabel(input.patient…
+    349|       throw new AppError(
+       |             ^
+    350|         400,
+    351|         "CAPTURE_LABEL_INVALID",
+ ❯ fixture src/database/clinical-scribe-transcript.postgres.test.ts:98:21
+ ❯ src/database/clinical-scribe-transcript.postgres.test.ts:261:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/database/clinical-scribe-transcript.postgres.test.ts > ACI-0362 PostgreSQL empty extraction and audited original reading > old successful retry keeps a newer same-encounter run BUSY and commits one draft on concurrent retries
+AppError: 患者标签必须脱敏。
+ ❯ PostgresClinicalScribeCaptureRepository.setActiveEncounter src/database/clinical-scribe-capture-repository.ts:349:13
+    347|   ): Promise<CaptureDeviceView | undefined> {
+    348|     if (input.patientLabel && !isSafeCapturePatientLabel(input.patient…
+    349|       throw new AppError(
+       |             ^
+    350|         400,
+    351|         "CAPTURE_LABEL_INVALID",
+ ❯ fixture src/database/clinical-scribe-transcript.postgres.test.ts:98:21
+ ❯ src/database/clinical-scribe-transcript.postgres.test.ts:293:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/database/clinical-scribe-transcript.postgres.test.ts > ACI-0362 PostgreSQL empty extraction and audited original reading > does not resurrect a non-draft failure CAPTURE_AUDIO_INCOMPLETE
+ FAIL  src/database/clinical-scribe-transcript.postgres.test.ts > ACI-0362 PostgreSQL empty extraction and audited original reading > does not resurrect a non-draft failure CAPTURE_COMMAND_TIMEOUT
+ FAIL  src/database/clinical-scribe-transcript.postgres.test.ts > ACI-0362 PostgreSQL empty extraction and audited original reading > does not resurrect a non-draft failure CAPTURE_ENCOUNTER_CHANGED
+ FAIL  src/database/clinical-scribe-transcript.postgres.test.ts > ACI-0362 PostgreSQL empty extraction and audited original reading > does not resurrect a non-draft failure CAPTURE_AUDIO_DELETED
+AppError: 患者标签必须脱敏。
+ ❯ PostgresClinicalScribeCaptureRepository.setActiveEncounter src/database/clinical-scribe-capture-repository.ts:349:13
+    347|   ): Promise<CaptureDeviceView | undefined> {
+    348|     if (input.patientLabel && !isSafeCapturePatientLabel(input.patient…
+    349|       throw new AppError(
+       |             ^
+    350|         400,
+    351|         "CAPTURE_LABEL_INVALID",
+ ❯ fixture src/database/clinical-scribe-transcript.postgres.test.ts:98:21
+ ❯ src/database/clinical-scribe-transcript.postgres.test.ts:359:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  src/database/clinical-scribe-transcript.postgres.test.ts > ACI-0362 PostgreSQL empty extraction and audited original reading > fails closed on draft audit failure without saving a draft or returning READY
+AppError: 患者标签必须脱敏。
+ ❯ PostgresClinicalScribeCaptureRepository.setActiveEncounter src/database/clinical-scribe-capture-repository.ts:349:13
+    347|   ): Promise<CaptureDeviceView | undefined> {
+    348|     if (input.patientLabel && !isSafeCapturePatientLabel(input.patient…
+    349|       throw new AppError(
+       |             ^
+    350|         400,
+    351|         "CAPTURE_LABEL_INVALID",
+ ❯ fixture src/database/clinical-scribe-transcript.postgres.test.ts:98:21
+ ❯ src/database/clinical-scribe-transcript.postgres.test.ts:382:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  8 failed | 52 passed (60)
+   Start at  14:47:15
+   Duration  28.62s (transform 382ms, setup 0ms, import 818ms, tests 50.20s, environment 0ms)
+
+undefined
+C:\Users\陈雨\.codex\worktrees\aci0362-empty-scribe-draft\Clinic Management System\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/database/clinical-scribe-transcript.postgres.test.ts src/database/clinical-scribe-capture-binding.postgres.test.ts src/database/clinical-scribe-retention.postgres.test.ts src/database/encounter-note-correction.postgres.test.ts

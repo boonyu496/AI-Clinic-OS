@@ -1,0 +1,15 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "exec",
+    "node",
+    ".agents/scripts/check-request-fulfillment.mjs",
+    "--base",
+    "84cee52bd390f713829673bd0a32a24d5a4a5055"
+  ],
+  "exit_code": 0,
+  "seconds": 2.02,
+  "log": "repo://.agents/work-items/evidence/ACI-0362-tests/ledger-r2.txt",
+  "infrastructure": "local"
+}

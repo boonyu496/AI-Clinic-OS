@@ -218,6 +218,7 @@ export class ClinicalScribeCaptureCoordinator {
       );
     }
     let processingState: CaptureRunState = "UPLOADING";
+    let processingStarted = false;
     try {
       const run = await this.dependencies.repository.readRun(identity);
       if (!run || run.deviceId !== input.deviceId) {
@@ -229,7 +230,17 @@ export class ClinicalScribeCaptureCoordinator {
         );
       }
       if (run.state === "DRAFT_READY") return { run, replayed: true };
-      if (!["UPLOADING", "TRANSCRIBING", "DRAFTING"].includes(run.state)) {
+      const retryDraft =
+        run.state === "FAILED" &&
+        [
+          "CAPTURE_DRAFT_EMPTY",
+          "CAPTURE_DRAFT_INVALID",
+          "CAPTURE_DRAFT_UNAVAILABLE",
+        ].includes(run.failureCode ?? "");
+      if (
+        !retryDraft &&
+        !["UPLOADING", "TRANSCRIBING", "DRAFTING"].includes(run.state)
+      ) {
         throw new AppError(
           409,
           "CAPTURE_NOT_READY_TO_FINALIZE",
@@ -237,7 +248,10 @@ export class ClinicalScribeCaptureCoordinator {
           false,
         );
       }
-      processingState = run.state;
+      // A finished recording must not reclaim the active recording slot when
+      // explicitly retrying extraction from its retained transcript.
+      processingState = retryDraft ? "DRAFTING" : run.state;
+      processingStarted = true;
       const sessionRepository = this.dependencies.sessionRepository;
       const audioStorage = this.dependencies.audioStorage;
       const transcriptService = this.dependencies.transcriptService;
@@ -320,6 +334,10 @@ export class ClinicalScribeCaptureCoordinator {
       return { run: ready, replayed: false };
     } catch (error) {
       const mapped = captureError(error);
+      if (!processingStarted) throw mapped;
+      const completed = await this.dependencies.repository.readRun(identity);
+      if (completed?.state === "DRAFT_READY")
+        return { run: completed, replayed: true };
       const fatalFailure =
         mapped.code === "CAPTURE_AUDIO_INCOMPLETE" ||
         mapped.code === "CAPTURE_LIMIT_REACHED";
@@ -336,12 +354,14 @@ export class ClinicalScribeCaptureCoordinator {
               : "CAPTURE_DRAFT_UNAVAILABLE"
           : undefined;
       try {
-        await this.dependencies.repository.updateRunState({
+        const failed = await this.dependencies.repository.updateRunState({
           ...identity,
-          state: fatalFailure ? "FAILED" : processingState,
+          state: fatalFailure || failureCode ? "FAILED" : processingState,
           ...(failureCode ? { failureCode } : {}),
           auditEvent: "CAPTURE_FAILED",
         });
+        if (failed.state === "DRAFT_READY")
+          return { run: failed, replayed: true };
       } catch {
         // Preserve the original processing failure; audit-backed state update is best effort here.
       }

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "lint"
+  ],
+  "exit_code": 0,
+  "seconds": 45.44,
+  "log": "repo://.agents/work-items/evidence/ACI-0362-tests/lint-r2.txt",
+  "infrastructure": "local"
+}

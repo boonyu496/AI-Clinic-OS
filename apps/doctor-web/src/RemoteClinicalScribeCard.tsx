@@ -75,7 +75,9 @@ function captureLabel(
       : "正在结构化提炼",
     DRAFT_READY: "提炼草稿就绪",
     INTERRUPTED: "采音已中断",
-    FAILED: "处理失败",
+    FAILED: capture.failureCode?.startsWith("CAPTURE_DRAFT_")
+      ? "提炼未完成 · 可核对转写或重试"
+      : "处理失败",
     CONSENT_WITHDRAWN: "同意已撤回",
   }[capture.state];
 }
@@ -133,6 +135,8 @@ export function RemoteClinicalScribeCard({
   const recoverableErrorRef = useRef<string | undefined>(undefined);
   const actionKeys = useRef(new Map<string, string>());
   const requestEpoch = useRef(0);
+  const currentCaptureSessionRef = useRef(capture?.sessionId);
+  currentCaptureSessionRef.current = capture?.sessionId;
   const selectedSession = reviewSessionId
     ? session?.id === reviewSessionId
       ? session
@@ -550,6 +554,7 @@ export function RemoteClinicalScribeCard({
     if (!capture || actionFlightRef.current) return;
     actionFlightRef.current = true;
     const epoch = requestEpoch.current;
+    const retrySessionId = capture.sessionId;
     setBusy(true);
     setError(undefined);
     try {
@@ -558,9 +563,17 @@ export function RemoteClinicalScribeCard({
         sessionId: capture.sessionId,
         deviceId: capture.deviceId,
       });
-      if (requestEpoch.current === epoch) setCapture(next);
+      if (
+        requestEpoch.current === epoch &&
+        currentCaptureSessionRef.current === retrySessionId
+      )
+        setCapture(next);
     } catch (requestError) {
-      if (requestEpoch.current === epoch) recordError(requestError);
+      if (
+        requestEpoch.current === epoch &&
+        currentCaptureSessionRef.current === retrySessionId
+      )
+        recordError(requestError);
     } finally {
       if (requestEpoch.current === epoch) {
         actionFlightRef.current = false;
@@ -1029,7 +1042,10 @@ export function RemoteClinicalScribeCard({
           <p>本段提炼仅供核对，追加保留原文；医生确认病历前仍为草稿。</p>
         )}
 
-        {(state === "TRANSCRIBING" || state === "DRAFTING") && (
+        {(state === "TRANSCRIBING" ||
+          state === "DRAFTING" ||
+          (state === "FAILED" &&
+            capture?.failureCode?.startsWith("CAPTURE_DRAFT_"))) && (
           <button
             className="v4-scribe-btn"
             disabled={busy}
@@ -1095,7 +1111,9 @@ export function RemoteClinicalScribeCard({
           capture?.failureCode &&
           !recoveredEmptyStart && (
             <div className="form-error" role="alert">
-              失败码：{capture.failureCode}。未使用不完整音频生成提要。
+              {capture.failureCode.startsWith("CAPTURE_DRAFT_")
+                ? "提炼未完成，原转写仍可核对。可继续手工病历、明确重试提炼，或核对同意后开始下一段录音。"
+                : `失败码：${capture.failureCode}。未使用不完整音频生成提要。`}
             </div>
           )
         )}

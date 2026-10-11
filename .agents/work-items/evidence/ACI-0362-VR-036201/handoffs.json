@@ -1,0 +1,14 @@
+{
+  "reviewer": "Codex isolated non-implementer /root/aci0362_independent_review",
+  "candidate": "329145cee937aa376cd8dc653a949e3b78ac3e7e",
+  "command": [
+    "corepack",
+    "pnpm",
+    "validate:handoffs"
+  ],
+  "exit_code": 0,
+  "seconds": 0.88,
+  "log": "repo://.agents/work-items/evidence/ACI-0362-VR-036201/handoffs.txt",
+  "raw_sha256": "347883ac170c424e8a096e041a0bf370399bf68f39eb82d6254e5b4effd48e9a",
+  "infrastructure": "isolated local"
+}

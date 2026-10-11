@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0362-empty-scribe-draft/Clinic Management System/apps/doctor-web
+
+
+ Test Files  3 passed (3)
+      Tests  42 passed (42)
+   Start at  14:52:45
+   Duration  7.41s (transform 297ms, setup 1.11s, import 539ms, tests 5.55s, environment 4.72s)
+

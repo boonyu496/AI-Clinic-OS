@@ -1,0 +1,14 @@
+{
+  "reviewer": "Codex isolated non-implementer /root/aci0362_independent_review",
+  "candidate": "329145cee937aa376cd8dc653a949e3b78ac3e7e",
+  "command": [
+    "corepack",
+    "pnpm",
+    "test:request-fulfillment"
+  ],
+  "exit_code": 0,
+  "seconds": 5.8,
+  "log": "repo://.agents/work-items/evidence/ACI-0362-VR-036201/request-contracts.txt",
+  "raw_sha256": "6ba1861eb8075fffe573ff56239534e2913295f4ea1c1ec571c3655f23fc8dce",
+  "infrastructure": "isolated local"
+}

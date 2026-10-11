@@ -1,0 +1,10 @@
+$ vitest run
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0362-empty-scribe-draft/Clinic Management System/apps/doctor-web
+
+
+ Test Files  68 passed (68)
+      Tests  468 passed (468)
+   Start at  14:52:54
+   Duration  131.05s (transform 2.50s, setup 26.28s, import 6.66s, tests 93.72s, environment 117.87s)
+

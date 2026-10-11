@@ -20788,3 +20788,7 @@ AP035001精确接受0eec72752d06df103b157b75fe4eabb4ea4f893f/Parentc604cb29/revi
 - 检查：完整前端467/68文件、最终组件41、相关后端125、真实PG60，类型与构建通过。固定红12和早期fixture/类型失败保留；lint/格式/敏感扫描/治理/raw refs/范围以最终回执为准。共享7898保护文件、HEAD与index未改。
 - 数据/安全：Integration工作草稿与Medplum正式记录、ERP归属保持；服务端医师资格/tenant/clinic/Encounter/审计与显式医生确认保持。没有现场Provider调用或临床正文/音频采集。
 - 剩余/下一步：新clean exact另一AI独立复核；owner签收/新测试站发布单独决定。历史空结果不静默覆盖，现有一会话一草稿下可核对原文手工继续；实际中文Provider语义及实体复验未完成，GO_LIVE_WITHHELD。建议clinic-production-qa、diagnosing-bugs、karpathy-guidelines。
+
+### codex@host | ACI-0362 R2返修后继
+
+原329145ce/VR-036201 FAIL保留；BUSY占位反例已修复，空提炼FAILED释放录音、原转写显式重试与新段隔离、并发幂等和撤回晚响应回归。新exact冻结后仍由其他AI独立复核，未部署。详情见工单交接与0362返修合同。

@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0362-empty-scribe-draft/Clinic Management System/services/integration
+
+
+ Test Files  4 passed (4)
+      Tests  68 passed (68)
+   Start at  14:49:37
+   Duration  29.01s (transform 419ms, setup 0ms, import 985ms, tests 60.59s, environment 0ms)
+

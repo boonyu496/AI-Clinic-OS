@@ -6,6 +6,7 @@ import { ClinicalScribeTranscriptApplicationService } from "../application/clini
 import { ClinicalScribeCaptureCoordinator } from "../application/clinical-scribe-capture-coordinator.js";
 import { InMemoryEncryptedClinicalScribeStorage } from "../adapters/construction/in-memory-encrypted-clinical-scribe-storage.js";
 import { createTranscriptFromAsrResult } from "../domain/clinical-scribe-transcript.js";
+import type { ScribeNoteDraftGeneratorResult } from "../ports/scribe-note-draft-generator.js";
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
 import { PostgresClinicalScribeTranscriptRepository } from "./clinical-scribe-transcript-repository.js";
 import { PostgresClinicalScribeRepository } from "./clinical-scribe-repository.js";
@@ -94,17 +95,18 @@ withPostgres(
           digest(identity.sessionId),
         ],
       );
+      await capture.heartbeat({ ...identity, microphoneReady: true });
+      await capture.setActiveEncounter({
+        ...identity,
+        expectedBindingVersion: 0,
+        patientLabel: "合* · 门诊",
+      });
+      await capture.bindRun(identity);
+      expect((await capture.readDevice(identity))?.state).toBe("BUSY");
+      // Advance the naturally-bound run to the already-transcribed stage.
       await db.query(
-        `INSERT INTO clinical_scribe_capture_run (session_id,tenant_id,clinic_id,doctor_id,encounter_id,device_id,state,command_action,command_version,acknowledged_command_version,command_issued_at,last_heartbeat_at) VALUES($1,$2,$3,$4,$5,$6,'DRAFTING','STOP',2,2,$7,$7)`,
-        [
-          identity.sessionId,
-          identity.context.tenantId,
-          identity.context.clinicId,
-          identity.actor.id,
-          identity.encounterId,
-          identity.deviceId,
-          identity.occurredAt,
-        ],
+        "UPDATE clinical_scribe_capture_run SET state='DRAFTING', command_action='STOP', command_version=2, acknowledged_command_version=2 WHERE session_id=$1",
+        [identity.sessionId],
       );
       const transcript = createTranscriptFromAsrResult({
         id: randomUUID(),
@@ -140,6 +142,26 @@ withPostgres(
         classification: "SYNTHETIC_TEST_ONLY" as const,
         transcribeBatch: vi.fn(),
       };
+      const generate = vi.fn(
+        async (): Promise<ScribeNoteDraftGeneratorResult> => ({
+          formalState: "DRAFT_AI_GENERATED",
+          draftOnly: true,
+          provider: "SYNTHETIC_TEST_ONLY",
+          model: "fixed-output",
+          modelVersion: "1",
+          fields:
+            ++count === 1 && emptyFirst
+              ? []
+              : [
+                  {
+                    field: "CHIEF_COMPLAINT",
+                    text: "合成原始待核对事实",
+                    sourceSpanIds: [transcript.spans[0]!.id],
+                    uncertaintyPreserved: false,
+                  },
+                ],
+        }),
+      );
       const service = new ClinicalScribeTranscriptApplicationService({
         sessionRepository: sessions,
         transcriptRepository: transcripts,
@@ -153,24 +175,7 @@ withPostgres(
         asrProvider: asr,
         noteDraftGenerator: {
           classification: "SYNTHETIC_TEST_ONLY",
-          generate: async () => ({
-            formalState: "DRAFT_AI_GENERATED",
-            draftOnly: true,
-            provider: "SYNTHETIC_TEST_ONLY",
-            model: "fixed-output",
-            modelVersion: "1",
-            fields:
-              ++count === 1 && emptyFirst
-                ? []
-                : [
-                    {
-                      field: "CHIEF_COMPLAINT",
-                      text: "合成原始待核对事实",
-                      sourceSpanIds: [transcript.spans[0]!.id],
-                      uncertaintyPreserved: false,
-                    },
-                  ],
-          }),
+          generate,
         },
       });
       const coordinator = new ClinicalScribeCaptureCoordinator({
@@ -179,7 +184,37 @@ withPostgres(
         audioStorage: new InMemoryEncryptedClinicalScribeStorage(),
         transcriptService: service,
       });
-      return { identity, service, coordinator, capture, transcript, asr };
+      const startNext = async (encounterId = identity.encounterId) => {
+        const next = {
+          ...identity,
+          sessionId: randomUUID(),
+          encounterId,
+          occurredAt: new Date().toISOString(),
+        };
+        await db.query(
+          `INSERT INTO clinical_scribe_session
+          (id,tenant_id,clinic_id,encounter_id,patient_id,actor_id,actor_role,status,storage_state,storage_object_ref,consent_material_version,consent_material_hash,consent_subject,consent_method,consent_confirmed_at,start_idempotency_key_hash,started_at,updated_at,expires_at)
+          SELECT $1,tenant_id,clinic_id,$3,patient_id,actor_id,actor_role,'RECORDING',storage_state,storage_object_ref,consent_material_version,consent_material_hash,consent_subject,consent_method,consent_confirmed_at,$2,started_at,updated_at,expires_at FROM clinical_scribe_session WHERE id=$4`,
+          [
+            next.sessionId,
+            digest(next.sessionId),
+            encounterId,
+            identity.sessionId,
+          ],
+        );
+        await capture.bindRun(next);
+        return next;
+      };
+      return {
+        identity,
+        service,
+        coordinator,
+        capture,
+        transcript,
+        asr,
+        generate,
+        startNext,
+      };
     };
     it("does not persist empty output, commits failed audit/stage, then recovers with original transcript intact", async () => {
       const f = await fixture(true);
@@ -187,9 +222,10 @@ withPostgres(
         code: "SCRIBE_NOTE_DRAFT_EMPTY",
       });
       expect(await f.capture.readRun(f.identity)).toMatchObject({
-        state: "DRAFTING",
+        state: "FAILED",
         failureCode: "CAPTURE_DRAFT_EMPTY",
       });
+      expect((await f.capture.readDevice(f.identity))?.state).toBe("READY");
       expect(await f.service.readNoteDraft(f.identity)).toBeUndefined();
       expect((await f.service.readTranscript(f.identity))?.spans).toEqual(
         f.transcript.spans,
@@ -224,6 +260,197 @@ withPostgres(
         }),
       ).rejects.toMatchObject({ code: "CLINICAL_SCRIBE_SESSION_NOT_FOUND" });
     }, 60000);
+    it("repeated empty output releases BUSY and permits the next segment; old retry cannot release its device", async () => {
+      const f = await fixture(true);
+      f.generate.mockImplementation(async () => ({
+        formalState: "DRAFT_AI_GENERATED",
+        draftOnly: true,
+        provider: "SYNTHETIC_TEST_ONLY",
+        model: "empty",
+        modelVersion: "1",
+        fields: [],
+      }));
+      await expect(f.coordinator.finalize(f.identity)).rejects.toMatchObject({
+        code: "SCRIBE_NOTE_DRAFT_EMPTY",
+      });
+      expect((await f.capture.readDevice(f.identity))?.state).toBe("READY");
+      const next = await f.startNext();
+      const snapshot = await f.capture.readRun(next);
+      await expect(f.coordinator.finalize(f.identity)).rejects.toMatchObject({
+        code: "SCRIBE_NOTE_DRAFT_EMPTY",
+      });
+      expect(await f.capture.readRun(next)).toEqual(snapshot);
+      expect((await f.capture.readDevice(next))?.state).toBe("BUSY");
+      expect((await f.capture.readRun(f.identity))?.state).toBe("FAILED");
+      expect((await f.service.readTranscript(f.identity))?.spans).toEqual(
+        f.transcript.spans,
+      );
+      const slots = await db.query(
+        "SELECT count(*)::int AS n FROM clinical_scribe_capture_run WHERE doctor_id=$1 AND state NOT IN ('FAILED','DRAFT_READY','CONSENT_WITHDRAWN')",
+        [f.identity.actor.id],
+      );
+      expect(slots.rows[0]).toEqual({ n: 1 });
+      expect(f.asr.transcribeBatch).not.toHaveBeenCalled();
+    }, 60000);
+    it("old successful retry keeps a newer same-encounter run BUSY and commits one draft on concurrent retries", async () => {
+      const f = await fixture(true);
+      await expect(f.coordinator.finalize(f.identity)).rejects.toMatchObject({
+        code: "SCRIBE_NOTE_DRAFT_EMPTY",
+      });
+      const next = await f.startNext();
+      const snapshot = await f.capture.readRun(next);
+      let release!: () => void;
+      let started!: () => void;
+      const barrier = new Promise<void>((resolve) => {
+        release = resolve;
+      });
+      const bothStarted = new Promise<void>((resolve) => {
+        started = resolve;
+      });
+      let arrivals = 0;
+      f.generate.mockImplementation(async () => {
+        if (++arrivals === 2) started();
+        await barrier;
+        return {
+          formalState: "DRAFT_AI_GENERATED",
+          draftOnly: true,
+          provider: "SYNTHETIC_TEST_ONLY",
+          model: "controlled",
+          modelVersion: "1",
+          fields: [
+            {
+              field: "CHIEF_COMPLAINT",
+              text: "合成原始待核对事实",
+              sourceSpanIds: [f.transcript.spans[0]!.id],
+              uncertaintyPreserved: true,
+            },
+          ],
+        };
+      });
+      const a = f.coordinator.finalize(f.identity);
+      const b = f.coordinator.finalize(f.identity);
+      await bothStarted;
+      release();
+      const results = await Promise.all([a, b]);
+      expect(results.every((r) => r.run.state === "DRAFT_READY")).toBe(true);
+      expect((await f.capture.readDevice(next))?.state).toBe("BUSY");
+      expect(await f.capture.readRun(next)).toEqual(snapshot);
+      const rows = await db.query(
+        "SELECT count(*)::int AS n FROM clinical_scribe_working_note_draft WHERE session_id=$1",
+        [f.identity.sessionId],
+      );
+      expect(rows.rows[0]).toEqual({ n: 1 });
+      const audit = await db.query(
+        "SELECT count(*)::int AS n FROM clinical_scribe_audit_event WHERE session_id=$1 AND event_type='NOTE_DRAFT_GENERATED'",
+        [f.identity.sessionId],
+      );
+      expect(audit.rows[0]).toEqual({ n: 1 });
+      expect(await f.coordinator.finalize(f.identity)).toMatchObject({
+        replayed: true,
+      });
+      expect(arrivals).toBe(2);
+      expect(f.asr.transcribeBatch).not.toHaveBeenCalled();
+    }, 60000);
+    it("old retry after docking a new encounter cannot release or modify that recording", async () => {
+      const f = await fixture(true);
+      await expect(f.coordinator.finalize(f.identity)).rejects.toMatchObject({
+        code: "SCRIBE_NOTE_DRAFT_EMPTY",
+      });
+      const device = await f.capture.readDevice(f.identity);
+      const encounterId = randomUUID();
+      await f.capture.setActiveEncounter({
+        ...f.identity,
+        encounterId,
+        expectedBindingVersion: device!.bindingVersion!,
+        patientLabel: "另* · 门诊",
+      });
+      const next = await f.startNext(encounterId);
+      const snapshot = await f.capture.readRun(next);
+      const result = await f.coordinator.finalize(f.identity);
+      expect(result.run.sessionId).toBe(f.identity.sessionId);
+      expect(result.run.encounterId).toBe(f.identity.encounterId);
+      expect(await f.capture.readRun(next)).toEqual(snapshot);
+      expect(await f.capture.readDevice(next)).toMatchObject({
+        state: "BUSY",
+        activeEncounterId: encounterId,
+      });
+      expect(f.asr.transcribeBatch).not.toHaveBeenCalled();
+    }, 60000);
+    it("does not commit a late extraction after consent is withdrawn", async () => {
+      const f = await fixture();
+      const original = f.generate.getMockImplementation()!;
+      f.generate.mockImplementation(async () => {
+        await db.query(
+          "UPDATE clinical_scribe_session SET status='CONSENT_WITHDRAWN' WHERE id=$1",
+          [f.identity.sessionId],
+        );
+        await f.capture.updateRunState({
+          ...f.identity,
+          state: "CONSENT_WITHDRAWN",
+          auditEvent: "CAPTURE_INTERRUPTED",
+        });
+        return original();
+      });
+      await expect(f.coordinator.finalize(f.identity)).rejects.toMatchObject({
+        code: "CLINICAL_SCRIBE_CONSENT_WITHDRAWN",
+      });
+      expect((await f.capture.readRun(f.identity))?.state).toBe(
+        "CONSENT_WITHDRAWN",
+      );
+      const rows = await db.query(
+        "SELECT count(*)::int AS n FROM clinical_scribe_working_note_draft WHERE session_id=$1",
+        [f.identity.sessionId],
+      );
+      expect(rows.rows[0]).toEqual({ n: 0 });
+    }, 60000);
+    it("preserves qualified same-scope doctor access without restricting draft generation to the recording creator", async () => {
+      const f = await fixture();
+      const other = {
+        ...f.identity,
+        actor: {
+          id: "synthetic-second-qualified-doctor",
+          role: "DOCTOR" as const,
+        },
+        idempotencyKey: "same-scope-second-doctor",
+      };
+      const result = await f.service.generateNoteDraft(other);
+      expect(result.draft.sessionId).toBe(f.identity.sessionId);
+      const audit = await db.query(
+        "SELECT actor_id FROM clinical_scribe_audit_event WHERE session_id=$1 AND event_type='NOTE_DRAFT_GENERATED'",
+        [f.identity.sessionId],
+      );
+      expect(audit.rows).toEqual([{ actor_id: other.actor.id }]);
+    }, 60000);
+    it.each([
+      "CAPTURE_AUDIO_INCOMPLETE",
+      "CAPTURE_COMMAND_TIMEOUT",
+      "CAPTURE_ENCOUNTER_CHANGED",
+      "CAPTURE_AUDIO_DELETED",
+    ])(
+      "does not resurrect a non-draft failure %s",
+      async (failureCode) => {
+        const f = await fixture();
+        await f.capture.updateRunState({
+          ...f.identity,
+          state: "FAILED",
+          failureCode: failureCode as "CAPTURE_AUDIO_INCOMPLETE",
+          auditEvent: "CAPTURE_FAILED",
+        });
+        await expect(f.coordinator.finalize(f.identity)).rejects.toMatchObject({
+          code:
+            failureCode === "CAPTURE_ENCOUNTER_CHANGED"
+              ? failureCode
+              : "CAPTURE_NOT_READY_TO_FINALIZE",
+        });
+        expect(await f.capture.readRun(f.identity)).toMatchObject({
+          state: "FAILED",
+          failureCode,
+        });
+        expect(f.generate).not.toHaveBeenCalled();
+        expect(f.asr.transcribeBatch).not.toHaveBeenCalled();
+      },
+      60000,
+    );
     it("fails closed on draft audit failure without saving a draft or returning READY", async () => {
       const f = await fixture();
       await db.query(
@@ -235,7 +462,7 @@ withPostgres(
           code: "CLINICAL_SCRIBE_DEPENDENCY_UNAVAILABLE",
         });
         expect(await f.capture.readRun(f.identity)).toMatchObject({
-          state: "DRAFTING",
+          state: "FAILED",
           failureCode: "CAPTURE_DRAFT_UNAVAILABLE",
         });
         const rows = await db.query(

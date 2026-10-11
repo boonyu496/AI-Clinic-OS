@@ -1,0 +1,429 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0362-empty-scribe-draft/Clinic Management System/apps/doctor-web
+
+ ❯ src/RemoteClinicalScribeCard.field-flow.test.tsx (10 tests | 1 failed) 1417ms
+   × offers explicit extraction retry and a fresh consent-checked segment after empty output 1052ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/RemoteClinicalScribeCard.field-flow.test.tsx > offers explicit extraction retry and a fresh consent-checked segment after empty output
+TestingLibraryElementError: Unable to find role="button" and name `/开始|下一段|继续录音/`
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"v4-companion-card v4-companion-card--purple"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v4-companion-card-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-companion-header-left"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"v4-header-dot v4-header-dot--purple"[39m
+          [36m/>[39m
+          [36m<h3[39m
+            [33maria-label[39m=[32m"AI 辅助病历"[39m
+          [36m>[39m
+            [0mAI 问诊录音[0m
+          [36m</h3>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-live[39m=[32m"polite"[39m
+          [33mclass[39m=[32m"v4-recording-indicator"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"v4-status-dot--green"[39m
+          [36m/>[39m
+          [36m<span>[39m
+            [0m提炼未完成 · 可核对转写或重试[0m
+          [36m</span>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v4-companion-card-body"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"remote-scribe-consent"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"v4-consent-material-text"[39m
+          [36m>[39m
+            [0mSYNTHETIC_TEST_ONLY[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-consent-checks"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"v4-consent-checkbox-label"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mtype[39m=[32m"checkbox"[39m
+              [36m/>[39m
+              [36m<span>[39m
+                [0m已核对当前患者（[0m
+                [0mSYNTHETIC_TEST_ONLY[0m
+                [0m）[0m
+              [36m</span>[39m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"v4-consent-checkbox-label"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mtype[39m=[32m"checkbox"[39m
+              [36m/>[39m
+              [36m<span>[39m
+                [0m已完成告知并取得本次明确同意[0m
+              [36m</span>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"remote-scribe-consent__choices"[39m
+          [36m>[39m
+            [36m<label>[39m
+              [0m同意人[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"PATIENT"[39m
+                [36m>[39m
+                  [0m患者本人[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"LEGAL_REPRESENTATIVE"[39m
+                [36m>[39m
+                  [0m法定代理人[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+            [36m<label>[39m
+              [0m方式[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"VERBAL"[39m
+                [36m>[39m
+                  [0m口头[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"WRITTEN"[39m
+                [36m>[39m
+                  [0m书面[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mrole[39m=[32m"status"[39m
+          [36m>[39m
+            [0m本段已结束，就诊仍在进行。可以继续问诊，提炼记录会保留供稍后核对。[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-action-cluster"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"v4-scribe-btn v4-scribe-btn--primary"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m续问诊录音[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<details>[39m
+          [36m<summary>[39m
+            [0m本次问诊记录（最近 [0m
+            [0m1[0m
+            [0m 段）[0m
+          [36m</summary>[39m
+          [36m<div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"v4-scribe-btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m核对第 [0m
+              [0m1[0m
+              [0m 段提炼[0m
+            [36m</button>[39m
+            [36m<span>[39m
+              [0m录音已结束 · 可核对本段结果[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</details>[39m
+        [36m<details>[39m
+          [36m<summary>[39m
+            [0m本段提炼[0m
+            [0m（待医生核对）[0m
+          [36m</summary>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-preview-box"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"v4-scribe-preview-title"[39m
+            [36m>[39m
+              [0m【AI 结构化提炼提要】[0m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"v4-scribe-preview-content"[39m
+            [36m>[39m
+              [36m<p>[39m
+                [0m完成录音和提炼后在此显示。不会生成诊断、处方或治疗方案。[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</details>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-scribe-preview-box"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"v4-scribe-btn"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m查看本段转写原文[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"v4-btn-adopt-purple"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m✓ 采纳至病历草稿[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"v4-scribe-btn"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m重试当前处理阶段[0m
+        [36m</button>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"form-error"[39m
+          [33mrole[39m=[32m"alert"[39m
+        [36m>[39m
+          [0m提炼未完成，原转写仍可核对。可继续手工病历、明确重试提炼，或核对同意后开始下一段录音。[0m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v4-companion-card v4-companion-card--purple"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-companion-card-header"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-companion-header-left"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"v4-header-dot v4-header-dot--purple"[39m
+            [36m/>[39m
+            [36m<h3[39m
+              [33maria-label[39m=[32m"AI 辅助病历"[39m
+            [36m>[39m
+              [0mAI 问诊录音[0m
+            [36m</h3>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-live[39m=[32m"polite"[39m
+            [33mclass[39m=[32m"v4-recording-indicator"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"v4-status-dot--green"[39m
+            [36m/>[39m
+            [36m<span>[39m
+              [0m提炼未完成 · 可核对转写或重试[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-companion-card-body"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"remote-scribe-consent"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"v4-consent-material-text"[39m
+            [36m>[39m
+              [0mSYNTHETIC_TEST_ONLY[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"v4-consent-checks"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"v4-consent-checkbox-label"[39m
+              [36m>[39m
+                [36m<input[39m
+                  [33mtype[39m=[32m"checkbox"[39m
+                [36m/>[39m
+                [36m<span>[39m
+                  [0m已核对当前患者（[0m
+                  [0mSYNTHETIC_TEST_ONLY[0m
+                  [0m）[0m
+                [36m</span>[39m
+              [36m</label>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"v4-consent-checkbox-label"[39m
+              [36m>[39m
+                [36m<input[39m
+                  [33mtype[39m=[32m"checkbox"[39m
+                [36m/>[39m
+                [36m<span>[39m
+                  [0m已完成告知并取得本次明确同意[0m
+                [36m</span>[39m
+              [36m</label>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"remote-scribe-consent__choices"[39m
+            [36m>[39m
+              [36m<label>[39m
+                [0m同意人[0m
+                [36m<select>[39m
+                  [36m<option[39m
+                    [33mvalue[39m=[32m"PATIENT"[39m
+                  [36m>[39m
+                    [0m患者本人[0m
+                  [36m</option>[39m
+                  [36m<option[39m
+                    [33mvalue[39m=[32m"LEGAL_REPRESENTATIVE"[39m
+                  [36m>[39m
+                    [0m法定代理人[0m
+                  [36m</option>[39m
+                [36m</select>[39m
+              [36m</label>[39m
+              [36m<label>[39m
+                [0m方式[0m
+                [36m<select>[39m
+                  [36m<option[39m
+                    [33mvalue[39m=[32m"VERBAL"[39m
+                  [36m>[39m
+                    [0m口头[0m
+                  [36m</option>[39m
+                  [36m<option[39m
+                    [33mvalue[39m=[32m"WRITTEN"[39m
+                  [36m>[39m
+                    [0m书面[0m
+                  [36m</option>[39m
+                [36m</select>[39m
+              [36m</label>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m>[39m
+              [0m本段已结束，就诊仍在进行。可以继续问诊，提炼记录会保留供稍后核对。[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"v4-scribe-action-cluster"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"v4-scribe-btn v4-scribe-btn--primary"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0m续问诊录音[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<details>[39m
+            [36m<summary>[39m
+              [0m本次问诊记录（最近 [0m
+              [0m1[0m
+              [0m 段）[0m
+            [36m</summary>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"v4-scribe-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0m核对第 [0m
+                [0m1[0m
+                [0m 段提炼[0m
+              [36m</button>[39m
+              [36m<span>[39m
+                [0m录音已结束 · 可核对本段结果[0m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</details>[39m
+          [36m<details>[39m
+            [36m<summary>[39m
+              [0m本段提炼[0m
+              [0m（待医生核对）[0m
+            [36m</summary>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"v4-scribe-preview-box"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"v4-scribe-preview-title"[39m
+              [36m>[39m
+                [0m【AI 结构化提炼提要】[0m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"v4-scribe-preview-content"[39m
+              [36m>[39m
+                [36m<p>[39m
+                  [0m完成录音和提炼后在此显示。不会生成诊断、处方或治疗方案。[0m
+                [36m</p>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</details>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-preview-box"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"v4-scribe-btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m查看本段转写原文[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"v4-btn-adopt-purple"[39m
+            [33mdisabled[39m=[32m""[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m✓ 采纳至病历草稿[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"v4-scribe-btn"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m重试当前处理阶段[0m
+          [36m</button>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"form-error"[39m
+            [33mrole[39m=[32m"alert"[39m
+          [36m>[39m
+            [0m提炼未完成，原转写仍可核对。可继续手工病历、明确重试提炼，或核对同意后开始下一段录音。[0m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ Proxy.waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ src/RemoteClinicalScribeCard.field-flow.test.tsx:364:9
+    362|   const checks = screen.getAllByRole("checkbox");
+    363|   checks.forEach((box) => fireEvent.click(box));
+    364|   await waitFor(() =>
+       |         ^
+    365|     expect(
+    366|       screen.getByRole("button", { name: /开始|下一段|继续录音/ }),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 41 passed (42)
+   Start at  14:49:12
+   Duration  7.85s (transform 316ms, setup 1.08s, import 568ms, tests 6.98s, environment 4.68s)
+
+undefined
+C:\Users\陈雨\.codex\worktrees\aci0362-empty-scribe-draft\Clinic Management System\apps\doctor-web:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/RemoteClinicalScribeCard.field-flow.test.tsx src/RemoteClinicalScribeCard.transcript-preview.test.tsx src/RemoteClinicalScribeCard.test.tsx

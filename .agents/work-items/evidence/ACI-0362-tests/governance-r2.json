@@ -1,0 +1,11 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "validate:agent-governance"
+  ],
+  "exit_code": 0,
+  "seconds": 0.61,
+  "log": "repo://.agents/work-items/evidence/ACI-0362-tests/governance-r2.txt",
+  "infrastructure": "local"
+}

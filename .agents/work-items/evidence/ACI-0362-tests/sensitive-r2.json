@@ -1,0 +1,11 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "scan:sensitive-logs"
+  ],
+  "exit_code": 0,
+  "seconds": 1.59,
+  "log": "repo://.agents/work-items/evidence/ACI-0362-tests/sensitive-r2.txt",
+  "infrastructure": "local"
+}

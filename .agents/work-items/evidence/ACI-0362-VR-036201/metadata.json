@@ -1,0 +1,97 @@
+{
+  "reviewer": "Codex non-implementer /root/aci0362_independent_review",
+  "candidate": "329145cee937aa376cd8dc653a949e3b78ac3e7e",
+  "parent": "84cee52bd390f713829673bd0a32a24d5a4a5055",
+  "tree": "74408501886160984e29eedfb225bb6e6ddd4a07",
+  "changed_path_count": 77,
+  "business_test_path_count": 16,
+  "candidate_pin_raw_sha256": "dfffe9a467752c75e669be6e1c5dd5e0803b793aea458862b1b4ec33bc0bd3cb",
+  "schemas": [
+    {
+      "path": ".agents/work-items/ACI-0362.json",
+      "valid": true
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0362.json",
+      "valid": true
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0362.json",
+      "valid": true
+    }
+  ],
+  "self_hashes": [
+    {
+      "path": ".agents/work-items/ACI-0362.json",
+      "matches": true
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0362.json",
+      "matches": true
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0362.json",
+      "matches": true
+    }
+  ],
+  "raw_references": [
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-owner-request.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/work-items/task-requests/ACI-0362.json",
+      "matches": true
+    },
+    {
+      "path": ".agents/work-items/agent-outputs/ACI-0362.json",
+      "matches": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-owner-request.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-owner-request.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-owner-request.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-owner-request.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-implementation-tests.json",
+      "matches": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-implementation-tests.json",
+      "matches": true
+    },
+    {
+      "path": "docs/governance/ACI-0362-EMPTY-SCRIBE-DRAFT-REPAIR.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-implementation-tests.json",
+      "matches": true
+    },
+    {
+      "path": "docs/governance/ACI-0362-EMPTY-SCRIBE-DRAFT-REPAIR.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0362-owner-request.md",
+      "matches": true
+    }
+  ],
+  "allowed_scope_and_pin_match": true,
+  "errors": [],
+  "advisory": [
+    "TaskRequest/AgentOutput gate_id labels still mention ACI0361; actual WorkItem/scope/principals/owner ref remain0362. Correct labels in a successor, preserve this candidate."
+  ],
+  "review_boundary": "No live provider call, no clinical/body/audio read, no deployment. Synthetic provider/gateway is not live model quality."
+}

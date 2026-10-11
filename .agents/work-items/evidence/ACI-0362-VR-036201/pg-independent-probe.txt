@@ -1,0 +1,55 @@
+
+ RUN  v4.1.10 C:/Temp/clinic-aci0362-review-329145c/services/integration
+
+ ❯ src/database/clinical-scribe-transcript.independent-probe.postgres.test.ts (4 tests | 2 failed | 2 skipped) 915ms
+     × INDEPENDENT R1: empty drafting must not trap the natural BUSY device 53ms
+     × INDEPENDENT R1: empty drafting must leave a controlled route to the next segment 39ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/database/clinical-scribe-transcript.independent-probe.postgres.test.ts > ACI-0362 PostgreSQL empty extraction and audited original reading > INDEPENDENT R1: empty drafting must not trap the natural BUSY device
+AssertionError: expected { state: 'BUSY' } to deeply equal { state: 'READY' }
+
+- Expected
++ Received
+
+  {
+-   "state": "READY",
++   "state": "BUSY",
+  }
+
+ ❯ src/database/clinical-scribe-transcript.independent-probe.postgres.test.ts:259:30
+    257|       await expect(f.coordinator.finalize(f.identity)).rejects.toMatch…
+    258|       const device = await db.query("SELECT state FROM clinical_scribe…
+    259|       expect(device.rows[0]).toEqual({ state: "READY" });
+       |                              ^
+    260|     }, 60000);
+    261|     it("INDEPENDENT R1: empty drafting must leave a controlled route t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/database/clinical-scribe-transcript.independent-probe.postgres.test.ts > ACI-0362 PostgreSQL empty extraction and audited original reading > INDEPENDENT R1: empty drafting must leave a controlled route to the next segment
+AssertionError: expected { count: 1 } to deeply equal { count: +0 }
+
+- Expected
++ Received
+
+  {
+-   "count": 0,
++   "count": 1,
+  }
+
+ ❯ src/database/clinical-scribe-transcript.independent-probe.postgres.test.ts:266:30
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 skipped (4)
+   Start at  14:40:07
+   Duration  1.46s (transform 168ms, setup 0ms, import 322ms, tests 915ms, environment 0ms)
+
+undefined
+C:\Temp\clinic-aci0362-review-329145c\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/database/clinical-scribe-transcript.independent-probe.postgres.test.ts -t INDEPENDENT

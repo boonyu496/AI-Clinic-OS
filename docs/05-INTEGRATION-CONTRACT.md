@@ -330,4 +330,4 @@ KnowledgeReleaseProvenance及说明书原件/厂家/审核元数据为加法字�
 
 ### ACI-0362 空提炼失败与原文核对（候选）
 
-现有note-draft/finalize接口保存前拒绝空/空白字段、无有效来源及畸形Provider结果；未知说话人保持UNKNOWN和不确定性。提炼失败保留DRAFTING并附CAPTURE_DRAFT_EMPTY/INVALID/UNAVAILABLE，CAPTURE_FAILED审计结果FAILED；显式finalize重试只重跑提炼，成功清除失败码。既有GET transcript复用医师资格、scope与读取审计，电脑端仅显式显示原文/修订，切换/撤回/关闭清除，不自动采纳。历史空草稿不覆盖或伪造新版本；无迁移、无新端点，无同意/保留/正式确认政策变化。
+现有note-draft/finalize接口保存前拒绝空/空白字段、无有效来源及畸形Provider结果；未知说话人保持UNKNOWN和不确定性。提炼失败进入FAILED并附CAPTURE_DRAFT_EMPTY/INVALID/UNAVAILABLE，CAPTURE_FAILED审计结果FAILED，并释放录音占位；只允许这些失败显式finalize从原转写重试，不重新ASR或抢占新的活跃槽。旧段完成/失败的设备释放必须确认无其他活跃run，不得释放新段BUSY；并发重试只保存一份草稿和生成审计，撤回同意后的晚草稿拒绝，成功清除失败码。既有GET transcript复用医师资格、scope与读取审计，电脑端仅显式显示原文/修订，切换/撤回/关闭清除，不自动采纳。历史空草稿不覆盖或伪造新版本；无迁移、无新端点，无同意/保留/正式确认政策变化。

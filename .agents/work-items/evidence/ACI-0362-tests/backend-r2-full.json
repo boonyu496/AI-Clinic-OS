@@ -1,0 +1,22 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--filter",
+    "@ai-clinic/integration",
+    "exec",
+    "vitest",
+    "run",
+    "src/routes/clinical-scribe-capture.test.ts",
+    "src/routes/clinical-scribe-transcript.test.ts",
+    "src/domain/clinical-scribe-capture.test.ts",
+    "src/domain/clinical-scribe-transcript.test.ts",
+    "src/domain/clinical-scribe-transcript.empty.test.ts",
+    "src/adapters/scribe/openai-compatible-note-draft-generator.empty.test.ts",
+    "src/adapters/scribe/openai-compatible-note-draft-generator.test.ts"
+  ],
+  "exit_code": 0,
+  "seconds": 3.45,
+  "log": "repo://.agents/work-items/evidence/ACI-0362-tests/backend-r2-full.txt",
+  "infrastructure": "local"
+}

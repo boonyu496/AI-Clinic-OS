@@ -324,3 +324,46 @@ it("keeps a restored completed segment folded until the physician chooses to rev
     ).toHaveAttribute("open"),
   );
 });
+
+it("offers explicit extraction retry and a fresh consent-checked segment after empty output", async () => {
+  const failed = {
+    ...capture,
+    state: "FAILED",
+    failureCode: "CAPTURE_DRAFT_EMPTY",
+  };
+  api.getClinicalScribeCaptureRun.mockResolvedValue(failed);
+  api.getClinicalScribeSessionState.mockResolvedValue({
+    session,
+    capture: failed,
+  });
+  api.getCurrentClinicalScribeCaptureDevice.mockResolvedValue({
+    id: capture.deviceId,
+    state: "READY",
+    microphoneReady: true,
+    activeEncounterId: session.encounterId,
+    lastHeartbeatAt: new Date().toISOString(),
+  });
+  api.finalizeClinicalScribeCapture.mockResolvedValue(failed);
+  mount();
+  await screen.findByText("提炼未完成 · 可核对转写或重试");
+  expect(api.finalizeClinicalScribeCapture).not.toHaveBeenCalled();
+  const retry = screen.getByRole("button", { name: "重试当前处理阶段" });
+  fireEvent.click(retry);
+  await waitFor(() =>
+    expect(api.finalizeClinicalScribeCapture).toHaveBeenCalledWith({
+      encounterId: session.encounterId,
+      sessionId: session.id,
+      deviceId: capture.deviceId,
+    }),
+  );
+  expect(
+    screen.getByRole("button", { name: "查看本段转写原文" }),
+  ).toBeEnabled();
+  const checks = screen.getAllByRole("checkbox");
+  checks.forEach((box) => fireEvent.click(box));
+  await waitFor(() =>
+    expect(
+      screen.getByRole("button", { name: /开始问诊录音|续问诊录音/ }),
+    ).toBeEnabled(),
+  );
+});

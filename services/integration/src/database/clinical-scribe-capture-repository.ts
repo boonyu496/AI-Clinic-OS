@@ -1190,6 +1190,8 @@ export class PostgresClinicalScribeCaptureRepository implements ClinicalScribeCa
          WHERE tenant_id = $1 AND clinic_id = $2 AND doctor_id = $3
            AND encounter_id = $4 AND session_id = $5
            AND failure_code IS DISTINCT FROM 'CAPTURE_ENCOUNTER_CHANGED'
+           AND state <> 'CONSENT_WITHDRAWN'
+           AND NOT (state='DRAFT_READY' AND $6='FAILED' AND $7 IN ('CAPTURE_DRAFT_EMPTY','CAPTURE_DRAFT_INVALID','CAPTURE_DRAFT_UNAVAILABLE'))
            AND NOT (state='FAILED' AND failure_code='CAPTURE_COMMAND_TIMEOUT') RETURNING ${RUN_COLUMNS}`,
         [
           input.context.tenantId,
@@ -1203,7 +1205,24 @@ export class PostgresClinicalScribeCaptureRepository implements ClinicalScribeCa
         ],
       );
       if (!updated.rows[0]) {
-        const existing = await this.readRun(input);
+        const current = await transaction.query<RunRow>(
+          `SELECT ${RUN_COLUMNS} FROM clinical_scribe_capture_run
+           WHERE tenant_id=$1 AND clinic_id=$2 AND doctor_id=$3 AND encounter_id=$4 AND session_id=$5`,
+          [
+            input.context.tenantId,
+            input.context.clinicId,
+            input.actor.id,
+            input.encounterId,
+            input.sessionId,
+          ],
+        );
+        const existing = current.rows[0] ? toRun(current.rows[0]) : undefined;
+        if (
+          existing?.state === "DRAFT_READY" &&
+          input.state === "FAILED" &&
+          input.failureCode?.startsWith("CAPTURE_DRAFT_")
+        )
+          return existing;
         if (
           existing?.state === "FAILED" &&
           existing.failureCode === "CAPTURE_COMMAND_TIMEOUT"
@@ -1220,7 +1239,13 @@ export class PostgresClinicalScribeCaptureRepository implements ClinicalScribeCa
         ["DRAFT_READY", "FAILED", "CONSENT_WITHDRAWN"].includes(input.state)
       ) {
         await transaction.query(
-          `UPDATE clinical_scribe_capture_device SET state = 'READY', updated_at = $2::timestamptz WHERE id = $1 AND state = 'BUSY'`,
+          `UPDATE clinical_scribe_capture_device AS device SET state = 'READY', updated_at = $2::timestamptz
+           WHERE device.id = $1 AND device.state = 'BUSY'
+             AND NOT EXISTS (
+               SELECT 1 FROM clinical_scribe_capture_run AS active
+               WHERE active.device_id = device.id
+                 AND active.state NOT IN ('DRAFT_READY','FAILED','CONSENT_WITHDRAWN')
+             )`,
           [updated.rows[0].device_id, input.occurredAt],
         );
       }

@@ -1,0 +1,10 @@
+{
+  "candidate": "329145cee937aa376cd8dc653a949e3b78ac3e7e",
+  "conclusion": "FAIL/REQUEST_CHANGES",
+  "report_raw_sha256": "56912b501d094fdfd1df1966f6fac01198aeaf4844b36a18169de911a294d2e3",
+  "report_self_sha256": "8954ac142b5ff3af5ce5d5822ace73a08e170c66865d465070eb21721019db55",
+  "markdown_raw_sha256": "58b26a3294bf5450c9e2c4d6e1fa2f3ba5849d1ed901154cbea782761719db81",
+  "schema": "Draft202012 PASS",
+  "refs_verified": 30,
+  "blocker": "R1 natural BUSY device/active run cannot continue after persistent empty extraction"
+}

@@ -556,6 +556,19 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
         "旧采音会话已中断。",
         false,
       );
+    if (run.state === "CONSENT_WITHDRAWN")
+      throw new AppError(
+        409,
+        "CLINICAL_SCRIBE_CONSENT_WITHDRAWN",
+        "同意已撤回。",
+        false,
+      );
+    if (
+      run.state === "DRAFT_READY" &&
+      input.state === "FAILED" &&
+      input.failureCode?.startsWith("CAPTURE_DRAFT_")
+    )
+      return structuredClone(run);
     this.audit(input.auditEvent);
     const next = {
       ...run,
@@ -566,7 +579,13 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
     this.runs.set(input.sessionId, next);
     if (["DRAFT_READY", "FAILED", "CONSENT_WITHDRAWN"].includes(input.state)) {
       const device = this.devices.get(run.deviceId);
-      if (device) this.devices.set(run.deviceId, { ...device, state: "READY" });
+      const active = [...this.runs.values()].some(
+        (other) =>
+          other.deviceId === run.deviceId &&
+          !["DRAFT_READY", "FAILED", "CONSENT_WITHDRAWN"].includes(other.state),
+      );
+      if (device?.state === "BUSY" && !active)
+        this.devices.set(run.deviceId, { ...device, state: "READY" });
     }
     return structuredClone(next);
   }

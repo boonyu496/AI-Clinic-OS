@@ -8,7 +8,7 @@
   "scope_mismatches": [],
   "exact_coverage": {
     "exit_code": 0,
-    "output": "EXACT_DIFF_COVERAGE=PASS paths=77\n"
+    "output": "EXACT_DIFF_COVERAGE=PASS paths=166\n"
   },
   "business_paths": [
     "apps/doctor-web/src/RemoteClinicalScribeCard.field-flow.test.tsx",
@@ -22,6 +22,7 @@
     "services/integration/src/application/clinical-scribe-capture-coordinator.ts",
     "services/integration/src/application/clinical-scribe-transcript-application-service.ts",
     "services/integration/src/database/clinical-scribe-capture-repository.ts",
+    "services/integration/src/database/clinical-scribe-transcript-repository.ts",
     "services/integration/src/database/clinical-scribe-transcript.postgres.test.ts",
     "services/integration/src/domain/clinical-scribe-capture.ts",
     "services/integration/src/domain/clinical-scribe-transcript.empty.test.ts",
@@ -29,5 +30,5 @@
     "services/integration/src/routes/clinical-scribe-capture.test.ts"
   ],
   "independent_acceptance": false,
-  "integrity_sha256": "7e8d881a9fe4a55bbafe61e59f35cb786ca670f08942d63bb8a8b85968ab1b20"
+  "integrity_sha256": "0c05dcdd2cd5c5695266fd3a51b0b26015f606716d802af7510d9a84cbe300ed"
 }

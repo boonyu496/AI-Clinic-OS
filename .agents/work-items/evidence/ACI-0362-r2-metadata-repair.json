@@ -1,0 +1,46 @@
+{
+  "work_item_id": "ACI-0362",
+  "predecessor_candidate": "329145cee937aa376cd8dc653a949e3b78ac3e7e",
+  "review_base": "84cee52bd390f713829673bd0a32a24d5a4a5055",
+  "reason": "R1 independent FAIL: sustained empty draft kept BUSY/active slot; controlled successor releases it using FAILED, isolates explicit old retry, serializes draft save and rejects withdrawn late save. Also fixes copied gate_id.",
+  "changes": [
+    "R1 BUSY slot and next recording recovery",
+    "old retry/new active isolation and no non-draft resurrection",
+    "concurrent single draft/audit and withdrawal guard",
+    "control gate identities and raw binding successor"
+  ],
+  "old_candidate_preserved": true,
+  "original_controls": [
+    {
+      "source_commit": "329145cee937aa376cd8dc653a949e3b78ac3e7e",
+      "original_path": ".agents/work-items/ACI-0362.json",
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-r1-governance/work-item.json",
+      "integrity_sha256": "5d8fc4b69c3c52178248ba6fcac17074cc45f8cedcb1bf911601df5c3a423fe1"
+    },
+    {
+      "source_commit": "329145cee937aa376cd8dc653a949e3b78ac3e7e",
+      "original_path": ".agents/work-items/task-requests/ACI-0362.json",
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-r1-governance/task-request.json",
+      "integrity_sha256": "cedfa0885bd32a6a286ba9465ad35a593f4a42078c4b62134734ace52d4d9e6b"
+    },
+    {
+      "source_commit": "329145cee937aa376cd8dc653a949e3b78ac3e7e",
+      "original_path": ".agents/work-items/agent-outputs/ACI-0362.json",
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-r1-governance/agent-output.json",
+      "integrity_sha256": "4c06a2f5ddbbdb9b1ae42d201c58905991c0a862d53166e50532f5f6d62b7f87"
+    },
+    {
+      "source_commit": "329145cee937aa376cd8dc653a949e3b78ac3e7e",
+      "original_path": ".agents/work-items/evidence/ACI-0362-scope-check.json",
+      "uri": "repo://.agents/work-items/evidence/ACI-0362-r1-governance/scope-check.json",
+      "integrity_sha256": "8b7a6c3e148fc72a86f4b08862e4d439ff73bc8948fa790b59717db02d409497"
+    }
+  ],
+  "approval_state": "AWAITING",
+  "go_live": "WITHHELD",
+  "prior_review": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0362-VR-036201.json",
+    "integrity_sha256": "56912b501d094fdfd1df1966f6fac01198aeaf4844b36a18169de911a294d2e3"
+  },
+  "integrity_sha256": "47c979f27e569701bf97c353369eacf2c151d412e8996e6aea34e2d05b9503b3"
+}

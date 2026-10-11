@@ -1,0 +1,31 @@
+{
+  "reviewer": "Codex isolated non-implementer /root/aci0362_independent_review",
+  "candidate": "329145cee937aa376cd8dc653a949e3b78ac3e7e",
+  "command": [
+    "corepack",
+    "pnpm",
+    "--filter",
+    "@ai-clinic/integration",
+    "exec",
+    "vitest",
+    "run",
+    "src/domain/clinical-scribe.test.ts",
+    "src/domain/clinical-scribe-capture.test.ts",
+    "src/domain/clinical-scribe-transcript.test.ts",
+    "src/domain/clinical-scribe-transcript.empty.test.ts",
+    "src/routes/clinical-scribe.test.ts",
+    "src/routes/clinical-scribe-capture.test.ts",
+    "src/application/clinical-scribe-application-service.test.ts",
+    "src/application/clinical-scribe-capture-coordinator.test.ts",
+    "src/application/clinical-scribe-binding-safety.test.ts",
+    "src/database/clinical-scribe-repository.test.ts",
+    "src/database/clinical-scribe-capture-repository.test.ts",
+    "src/adapters/scribe/openai-compatible-note-draft-generator.test.ts",
+    "src/adapters/scribe/openai-compatible-note-draft-generator.empty.test.ts"
+  ],
+  "exit_code": 0,
+  "seconds": 3.72,
+  "log": "repo://.agents/work-items/evidence/ACI-0362-VR-036201/backend.txt",
+  "raw_sha256": "f68af7e440b56313ae05ab3d8a29b489b531cd42fd06a8ab42757f72598cc994",
+  "infrastructure": "isolated local"
+}

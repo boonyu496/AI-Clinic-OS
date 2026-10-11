@@ -1,0 +1,19 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--filter",
+    "@ai-clinic/integration",
+    "exec",
+    "vitest",
+    "run",
+    "src/database/clinical-scribe-transcript.postgres.test.ts",
+    "src/database/clinical-scribe-capture-binding.postgres.test.ts",
+    "src/database/clinical-scribe-retention.postgres.test.ts",
+    "src/database/clinical-note-correction.postgres.test.ts"
+  ],
+  "exit_code": 0,
+  "seconds": 25.11,
+  "log": "repo://.agents/work-items/evidence/ACI-0362-tests/pg-r2-compat.txt",
+  "infrastructure": "private real PostgreSQL wire stream"
+}
