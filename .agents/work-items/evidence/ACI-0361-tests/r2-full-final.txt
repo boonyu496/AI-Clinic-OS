@@ -1,0 +1,330 @@
+$ vitest run
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0361-field-flow-repair/Clinic Management System/apps/doctor-web
+
+ ❯ src/RemoteClinicalScribeCard.field-flow.test.tsx (7 tests | 1 failed) 371ms
+   × keeps a restored completed segment folded until the physician chooses to review it 63ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/RemoteClinicalScribeCard.field-flow.test.tsx > keeps a restored completed segment folded until the physician chooses to review it
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "核对第 1 段提炼"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "AI 辅助病历":
+  [36m<h3[39m
+    [33maria-label[39m=[32m"AI 辅助病历"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "📱 扫码":
+  [36m<button[39m
+    [33mclass[39m=[32m"v4-btn-qr-trigger"[39m
+    [33mtitle[39m=[32m"查看手机连接二维码与链接"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "续问诊录音":
+  [36m<button[39m
+    [33mclass[39m=[32m"v4-scribe-btn v4-scribe-btn--primary"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "📱 扫码连接手机麦克风":
+  [36m<button[39m
+    [33mclass[39m=[32m"v4-scribe-btn v4-scribe-btn--connect"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "✓ 采纳至病历草稿":
+  [36m<button[39m
+    [33mclass[39m=[32m"v4-btn-adopt-purple"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"v4-consent-material-text"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "已核对当前患者（受控患者）":
+  [36m<input[39m
+    [33mtype[39m=[32m"checkbox"[39m
+  [36m/>[39m
+
+  Name "已完成告知并取得本次明确同意":
+  [36m<input[39m
+    [33mtype[39m=[32m"checkbox"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  combobox:
+
+  Name "同意人":
+  [36m<select />[39m
+
+  Name "方式":
+  [36m<select />[39m
+
+  --------------------------------------------------
+  option:
+
+  Name "患者本人":
+  [36m<option[39m
+    [33mvalue[39m=[32m"PATIENT"[39m
+  [36m/>[39m
+
+  Name "法定代理人":
+  [36m<option[39m
+    [33mvalue[39m=[32m"LEGAL_REPRESENTATIVE"[39m
+  [36m/>[39m
+
+  Name "口头":
+  [36m<option[39m
+    [33mvalue[39m=[32m"VERBAL"[39m
+  [36m/>[39m
+
+  Name "书面":
+  [36m<option[39m
+    [33mvalue[39m=[32m"WRITTEN"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  status:
+
+  Name "":
+  [36m<p[39m
+    [33mrole[39m=[32m"status"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  [36m<details />[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"v4-companion-card v4-companion-card--purple"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v4-companion-card-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"v4-companion-header-left"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"v4-header-dot v4-header-dot--purple"[39m
+          [36m/>[39m
+          [36m<h3[39m
+            [33maria-label[39m=[32m"AI 辅助病历"[39m
+          [36m>[39m
+            [0mAI 问诊录音[0m
+          [36m</h3>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-live[39m=[32m"polite"[39m
+          [33mclass[39m=[32m"v4-recording-indicator"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"v4-status-dot--green"[39m
+          [36m/>[39m
+          [36m<span>[39m
+            [0m手机在线 · 请启用麦克风[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"v4-btn-qr-trigger"[39m
+            [33mtitle[39m=[32m"查看手机连接二维码与链接"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m📱 扫码[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"v4-companion-card-body"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"remote-scribe-consent"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"v4-consent-material-text"[39m
+          [36m>[39m
+            [0mSYNTHETIC_TEST_ONLY[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-consent-checks"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"v4-consent-checkbox-label"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mtype[39m=[32m"checkbox"[39m
+              [36m/>[39m
+              [36m<span>[39m
+                [0m已核对当前患者（[0m
+                [0m受控患者[0m
+                [0m）[0m
+              [36m</span>[39m
+            [36m</label>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"v4-consent-checkbox-label"[39m
+            [36m>[39m
+              [36m<input[39m
+                [33mtype[39m=[32m"checkbox"[39m
+              [36m/>[39m
+              [36m<span>[39m
+                [0m已完成告知并取得本次明确同意[0m
+              [36m</span>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"remote-scribe-consent__choices"[39m
+          [36m>[39m
+            [36m<label>[39m
+              [0m同意人[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"PATIENT"[39m
+                [36m>[39m
+                  [0m患者本人[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"LEGAL_REPRESENTATIVE"[39m
+                [36m>[39m
+                  [0m法定代理人[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+            [36m<label>[39m
+              [0m方式[0m
+              [36m<select>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"VERBAL"[39m
+                [36m>[39m
+                  [0m口头[0m
+                [36m</option>[39m
+                [36m<option[39m
+                  [33mvalue[39m=[32m"WRITTEN"[39m
+                [36m>[39m
+                  [0m书面[0m
+                [36m</option>[39m
+              [36m</select>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mrole[39m=[32m"status"[39m
+          [36m>[39m
+            [0m本段已结束，就诊仍在进行。可以继续问诊，提炼记录会保留供稍后核对。[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-action-cluster"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"v4-scribe-btn v4-scribe-btn--primary"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m续问诊录音[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"v4-scribe-btn v4-scribe-btn--connect"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m📱 扫码连接手机麦克风[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<details>[39m
+          [36m<summary>[39m
+            [0m本段提炼[0m
+            [0m（待医生核对）[0m
+            [0m · 2026/9/21 08:01:00[0m
+          [36m</summary>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"v4-scribe-preview-box"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"v4-scribe-preview-title"[39m
+            [36m>[39m
+              [0m【AI 结构化提炼提要】[0m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"v4-scribe-preview-content"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"remote-scribe-field"[39m
+              [36m>[39m
+                [36m<p>[39m
+                  [0m· [0m
+                  [0m主诉[0m
+                  [0m：[0m
+                  [0m历史提炼受控内容[0m
+                [36m</p>[39m
+                [36m<small>[39m
+                  [0m已保留不确定性[0m
+                [36m</small>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</details>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"v4-btn-adopt-purple"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m✓ 采纳至病历草稿[0m
+        [36m</button>[39m
+        [36m<p>[39m
+          [0m本段提炼仅供核对，追加保留原文；医生确认病历前仍为草稿。[0m
+        [36m</p>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../../../aci0360-scribe-simple-flow/Clinic Management System/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../../../aci0360-scribe-simple-flow/Clinic Management System/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../../../aci0360-scribe-simple-flow/Clinic Management System/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../../../aci0360-scribe-simple-flow/Clinic Management System/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/RemoteClinicalScribeCard.field-flow.test.tsx:229:26
+    227|     screen.getByText(/本段提炼（待医生核对）/).closest("details"),
+    228|   ).not.toHaveAttribute("open");
+    229|   fireEvent.click(screen.getByRole("button", { name: "核对第 1 段提炼" }));
+       |                          ^
+    230|   await waitFor(() =>
+    231|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 66 passed (67)
+      Tests  1 failed | 459 passed (460)
+   Start at  10:07:07
+   Duration  148.69s (transform 8.82s, setup 28.87s, import 13.90s, tests 119.97s, environment 116.64s)
+
+C:\Users\陈雨\.codex\worktrees\aci0361-field-flow-repair\Clinic Management System\apps\doctor-web:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @ai-clinic/doctor-web@0.2.0 test: `vitest run`
+Exit status 1

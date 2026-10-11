@@ -14,6 +14,7 @@
  *  6. 录音中页面隐藏 → state = interrupted
  */
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -192,6 +193,9 @@ const HB_TIMEOUT = 5_000;
  * Setup / Teardown
  * ------------------------------------------------------------------ */
 beforeEach(() => {
+  vi.mocked(navigator.mediaDevices.getUserMedia)
+    .mockReset()
+    .mockResolvedValue(fakeStream);
   FakeMediaRecorder.dataSize = 100;
   // 确保每个测试有独立的 device-id
   localStorage.clear();
@@ -1249,5 +1253,300 @@ it(
       { timeout: HB_TIMEOUT },
     );
     expect(api.uploadClinicalScribeAudioChunk).not.toHaveBeenCalled();
+  },
+);
+
+// ACI-0361 R1 regressions derived verbatim from VR-036101 independent probes.
+it(
+  "R1 microphone lifecycle: delayed reconnect must not stop the stream after START becomes active",
+  { timeout: 15000 },
+  async () => {
+    const oldStop = vi.fn();
+    const oldTrack = {
+      readyState: "live",
+      enabled: true,
+      addEventListener: vi.fn(),
+      stop: oldStop,
+    };
+    const oldStream = {
+      getAudioTracks: () => [oldTrack],
+      getTracks: () => [oldTrack],
+    } as unknown as MediaStream;
+    const replacementStop = vi.fn();
+    const replacementTrack = {
+      readyState: "live",
+      enabled: true,
+      addEventListener: vi.fn(),
+      stop: replacementStop,
+    };
+    const replacement = {
+      getAudioTracks: () => [replacementTrack],
+      getTracks: () => [replacementTrack],
+    } as unknown as MediaStream;
+    vi.mocked(navigator.mediaDevices.getUserMedia).mockResolvedValueOnce(
+      oldStream,
+    );
+    render(<ClinicalScribeCapturePage />);
+    fireEvent.click(screen.getByRole("button", { name: /启用麦克风/ }));
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("button", { name: "启用麦克风并待命" }),
+      ).toBeNull(),
+    );
+    api.heartbeatClinicalScribeCaptureDevice.mockRejectedValueOnce(
+      new Error("controlled transient failure"),
+    );
+    await screen.findByRole(
+      "button",
+      { name: "启用麦克风并待命" },
+      { timeout: 5000 },
+    );
+    let resolve!: (value: MediaStream) => void;
+    vi.mocked(navigator.mediaDevices.getUserMedia).mockReturnValueOnce(
+      new Promise((r) => (resolve = r)),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "启用麦克风并待命" }));
+    api.heartbeatClinicalScribeCaptureDevice.mockResolvedValue({
+      device: {
+        ...readyDevice(),
+        activeEncounterId: "encounter-001",
+        bindingVersion: 1,
+      },
+      run: captureRun(START_CMD),
+    });
+    await screen.findByText("录音中", {}, { timeout: 5000 });
+    expect(FakeMediaRecorder.starts).toBe(1);
+    await act(async () => resolve(replacement));
+    console.log("INDEPENDENT_RECONNECT_RACE", {
+      starts: FakeMediaRecorder.starts,
+      oldTrackStops: oldStop.mock.calls.length,
+    });
+    expect(oldStop).not.toHaveBeenCalled();
+    expect(replacementStop).toHaveBeenCalledTimes(1);
+    expect(screen.getByText("录音中")).toBeInTheDocument();
+  },
+);
+
+it("R1 microphone lifecycle: late microphone permission after unmount releases its new stream", async () => {
+  let resolve!: (value: MediaStream) => void;
+  const stop = vi.fn();
+  const track = {
+    readyState: "live",
+    enabled: true,
+    addEventListener: vi.fn(),
+    stop,
+  };
+  const stream = {
+    getAudioTracks: () => [track],
+    getTracks: () => [track],
+  } as unknown as MediaStream;
+  vi.mocked(navigator.mediaDevices.getUserMedia).mockReturnValueOnce(
+    new Promise((r) => (resolve = r)),
+  );
+  const view = render(<ClinicalScribeCapturePage />);
+  fireEvent.click(screen.getByRole("button", { name: /启用麦克风/ }));
+  view.unmount();
+  await act(async () => resolve(stream));
+  console.log("INDEPENDENT_UNMOUNT_LATE_STREAM", {
+    trackStops: stop.mock.calls.length,
+  });
+  expect(stop).toHaveBeenCalledTimes(1);
+});
+
+it(
+  "R1 microphone lifecycle: late permission rejection must not hide active recording",
+  { timeout: 15000 },
+  async () => {
+    const oldStop = vi.fn();
+    const oldTrack = {
+      readyState: "live",
+      enabled: true,
+      addEventListener: vi.fn(),
+      stop: oldStop,
+    };
+    const oldStream = {
+      getAudioTracks: () => [oldTrack],
+      getTracks: () => [oldTrack],
+    } as unknown as MediaStream;
+    vi.mocked(navigator.mediaDevices.getUserMedia).mockResolvedValueOnce(
+      oldStream,
+    );
+    render(<ClinicalScribeCapturePage />);
+    fireEvent.click(screen.getByRole("button", { name: /启用麦克风/ }));
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("button", { name: "启用麦克风并待命" }),
+      ).toBeNull(),
+    );
+    api.heartbeatClinicalScribeCaptureDevice.mockRejectedValueOnce(
+      new Error("controlled transient failure"),
+    );
+    await screen.findByRole(
+      "button",
+      { name: "启用麦克风并待命" },
+      { timeout: 5000 },
+    );
+    let reject!: (error: Error) => void;
+    vi.mocked(navigator.mediaDevices.getUserMedia).mockReturnValueOnce(
+      new Promise((_, j) => (reject = j)),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "启用麦克风并待命" }));
+    api.heartbeatClinicalScribeCaptureDevice.mockResolvedValue({
+      device: {
+        ...readyDevice(),
+        activeEncounterId: "encounter-001",
+        bindingVersion: 1,
+      },
+      run: captureRun(START_CMD),
+    });
+    await screen.findByText("录音中", {}, { timeout: 5000 });
+    expect(FakeMediaRecorder.starts).toBe(1);
+    await act(async () =>
+      reject(new Error("controlled late permission denial")),
+    );
+    console.log("INDEPENDENT_RECONNECT_RACE", {
+      starts: FakeMediaRecorder.starts,
+      oldTrackStops: oldStop.mock.calls.length,
+    });
+    expect(screen.getByText("录音中")).toBeInTheDocument();
+  },
+);
+
+it("R1 microphone lifecycle: overlapping microphone acquisitions are single flight", async () => {
+  vi.mocked(navigator.mediaDevices.getUserMedia).mockImplementation(
+    () => new Promise(() => {}),
+  );
+  render(<ClinicalScribeCapturePage />);
+  const button = screen.getByRole("button", { name: /启用麦克风/ });
+  fireEvent.click(button);
+  fireEvent.click(button);
+  console.log("INDEPENDENT_MIC_CONCURRENT_REQUESTS", {
+    calls: vi.mocked(navigator.mediaDevices.getUserMedia).mock.calls.length,
+  });
+  expect(navigator.mediaDevices.getUserMedia).toHaveBeenCalledTimes(1);
+});
+
+function trackedMicrophone() {
+  const track = new EventTarget();
+  const stop = vi.fn();
+  Object.assign(track, { readyState: "live", enabled: true, stop });
+  const stream = {
+    getAudioTracks: () => [track],
+    getTracks: () => [track],
+  } as unknown as MediaStream;
+  return { track, stream, stop };
+}
+it(
+  "R1 microphone compatibility: initial permission can finish after idle Encounter binding changes",
+  { timeout: 10000 },
+  async () => {
+    let resolve!: (stream: MediaStream) => void;
+    const microphone = trackedMicrophone();
+    vi.mocked(navigator.mediaDevices.getUserMedia).mockReturnValueOnce(
+      new Promise((r) => (resolve = r)),
+    );
+    render(<ClinicalScribeCapturePage />);
+    fireEvent.click(screen.getByRole("button", { name: /启用麦克风/ }));
+    api.heartbeatClinicalScribeCaptureDevice.mockResolvedValue({
+      device: boundDevice("encounter-002"),
+    });
+    await screen.findByText("张*", {}, { timeout: 5000 });
+    await act(async () => resolve(microphone.stream));
+    await waitFor(() =>
+      expect(screen.queryByRole("button", { name: /启用麦克风/ })).toBeNull(),
+    );
+    expect(microphone.stop).not.toHaveBeenCalled();
+    expect(FakeMediaRecorder.starts).toBe(0);
+    api.heartbeatClinicalScribeCaptureDevice.mockResolvedValue({
+      device: boundDevice("encounter-002"),
+      run: nextRun(),
+    });
+    await screen.findByText("录音中", {}, { timeout: 5000 });
+    expect(FakeMediaRecorder.starts).toBe(1);
+  },
+);
+it("R1 microphone compatibility: current permission denial remains visible and can be retried", async () => {
+  vi.mocked(navigator.mediaDevices.getUserMedia).mockRejectedValueOnce(
+    new Error("controlled current permission denial"),
+  );
+  render(<ClinicalScribeCapturePage />);
+  fireEvent.click(screen.getByRole("button", { name: /启用麦克风/ }));
+  await screen.findByText("controlled current permission denial");
+  expect(screen.getByText("采音失败")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: /启用麦克风/ }));
+  await waitFor(() =>
+    expect(screen.queryByRole("button", { name: /启用麦克风/ })).toBeNull(),
+  );
+  expect(navigator.mediaDevices.getUserMedia).toHaveBeenCalledTimes(2);
+  expect(FakeMediaRecorder.starts).toBe(0);
+});
+it(
+  "R1 microphone compatibility: an idle replacement ignores the former track ended event",
+  { timeout: 10000 },
+  async () => {
+    const old = trackedMicrophone();
+    const current = trackedMicrophone();
+    vi.mocked(navigator.mediaDevices.getUserMedia).mockResolvedValueOnce(
+      old.stream,
+    );
+    render(<ClinicalScribeCapturePage />);
+    fireEvent.click(screen.getByRole("button", { name: /启用麦克风/ }));
+    await waitFor(() =>
+      expect(screen.queryByRole("button", { name: /启用麦克风/ })).toBeNull(),
+    );
+    api.heartbeatClinicalScribeCaptureDevice.mockRejectedValueOnce(
+      new Error("controlled transient failure"),
+    );
+    await screen.findByRole(
+      "button",
+      { name: /启用麦克风/ },
+      { timeout: 5000 },
+    );
+    vi.mocked(navigator.mediaDevices.getUserMedia).mockResolvedValueOnce(
+      current.stream,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /启用麦克风/ }));
+    await waitFor(() => expect(old.stop).toHaveBeenCalledTimes(1));
+    await act(async () => old.track.dispatchEvent(new Event("ended")));
+    expect(current.stop).not.toHaveBeenCalled();
+    expect(screen.getByText("待命")).toBeInTheDocument();
+    expect(screen.queryByText("麦克风采音能力已失效。")).toBeNull();
+  },
+);
+it(
+  "R1 microphone compatibility: double click keeps the first acquisition and a later idle reconnect can proceed",
+  { timeout: 10000 },
+  async () => {
+    let resolve!: (stream: MediaStream) => void;
+    const first = trackedMicrophone();
+    const second = trackedMicrophone();
+    vi.mocked(navigator.mediaDevices.getUserMedia).mockReturnValueOnce(
+      new Promise((r) => (resolve = r)),
+    );
+    render(<ClinicalScribeCapturePage />);
+    const button = screen.getByRole("button", { name: /启用麦克风/ });
+    fireEvent.click(button);
+    fireEvent.click(button);
+    expect(navigator.mediaDevices.getUserMedia).toHaveBeenCalledTimes(1);
+    await act(async () => resolve(first.stream));
+    await waitFor(() =>
+      expect(screen.queryByRole("button", { name: /启用麦克风/ })).toBeNull(),
+    );
+    expect(first.stop).not.toHaveBeenCalled();
+    api.heartbeatClinicalScribeCaptureDevice.mockRejectedValueOnce(
+      new Error("controlled transient failure"),
+    );
+    await screen.findByRole(
+      "button",
+      { name: /启用麦克风/ },
+      { timeout: 5000 },
+    );
+    vi.mocked(navigator.mediaDevices.getUserMedia).mockResolvedValueOnce(
+      second.stream,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /启用麦克风/ }));
+    await waitFor(() => expect(first.stop).toHaveBeenCalledTimes(1));
+    expect(navigator.mediaDevices.getUserMedia).toHaveBeenCalledTimes(2);
+    expect(second.stop).not.toHaveBeenCalled();
   },
 );

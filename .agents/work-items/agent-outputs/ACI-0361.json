@@ -32,7 +32,7 @@
   "evidence": [
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0361-implementation-tests.json",
-      "integrity_sha256": "9e3f5802b4de038ec13cf5a263cb56a6d4c32338107eeaa31dc0bfe33f28dfc4",
+      "integrity_sha256": "fb8253fda1ccd01af268598dad0bf7f7d3c9769e07da9519822f255a444cebdb",
       "kind": "test",
       "classification": "NO_PATIENT_DATA",
       "note": "Implementer tests, actual browser with synthetic media/FHIR/providers and real isolated PostgreSQL; independent gate pending."
@@ -65,18 +65,18 @@
     ]
   },
   "claim_status": "DRAFT",
-  "summary": "七项现场缺陷统一返修：有界心跳/租约/旧命令隔离，mic就绪/离线扫码，旧接诊标签及显式新接诊，历史提炼折叠、正式回填预阻断和既有病历补正入口；真实PG与受控浏览器已执行，新exact待独立复核后授权测试站发布。",
+  "summary": "七项现场统一返修及VR-036101 R1四种mic生命周期后继；原FAIL保留，新exact再复核。有界心跳/租约/旧命令隔离，mic就绪/离线扫码，旧接诊标签及显式新接诊，历史提炼折叠、正式回填预阻断和既有病历补正入口；真实PG与受控浏览器已执行，新exact待独立复核后授权测试站发布。",
   "artifacts": [
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0361-implementation-tests.json",
-      "integrity_sha256": "9e3f5802b4de038ec13cf5a263cb56a6d4c32338107eeaa31dc0bfe33f28dfc4",
+      "integrity_sha256": "fb8253fda1ccd01af268598dad0bf7f7d3c9769e07da9519822f255a444cebdb",
       "kind": "test",
       "classification": "NO_PATIENT_DATA",
       "note": "Implementer tests, actual browser with synthetic media/FHIR/providers and real isolated PostgreSQL; independent gate pending."
     },
     {
       "uri": "repo://docs/governance/ACI-0361-FIELD-FLOW-REPAIR.md",
-      "integrity_sha256": "c730b5d5f9648b65d8e04e2cad5926afcf1814b93b148961dd5ba9b4033e6063",
+      "integrity_sha256": "3c6b469b4dcc51fd78a522540770a4ed7cf6cf51db6e4a17c302427b7165d831",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA",
       "note": "F01-F07 contract mapping, clinical boundaries, uncertainty and controlled publication/rollback."
@@ -109,14 +109,14 @@
   "segregation_attestation": {
     "implementation_principal_ref": {
       "uri": "repo://.agents/work-items/evidence/ACI-0361-implementation-tests.json",
-      "integrity_sha256": "9e3f5802b4de038ec13cf5a263cb56a6d4c32338107eeaa31dc0bfe33f28dfc4",
+      "integrity_sha256": "fb8253fda1ccd01af268598dad0bf7f7d3c9769e07da9519822f255a444cebdb",
       "kind": "test",
       "classification": "NO_PATIENT_DATA",
       "note": "Implementer tests, actual browser with synthetic media/FHIR/providers and real isolated PostgreSQL; independent gate pending."
     },
     "validation_principal_ref": {
       "uri": "repo://docs/governance/ACI-0361-FIELD-FLOW-REPAIR.md",
-      "integrity_sha256": "c730b5d5f9648b65d8e04e2cad5926afcf1814b93b148961dd5ba9b4033e6063",
+      "integrity_sha256": "3c6b469b4dcc51fd78a522540770a4ed7cf6cf51db6e4a17c302427b7165d831",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA",
       "note": "F01-F07 contract mapping, clinical boundaries, uncertainty and controlled publication/rollback."
@@ -130,5 +130,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "a7b42e67dca08210bce7ce7355ad3f5df49ee025f37c0b9cc93a7f5e0db55299"
+  "integrity_sha256": "137f70ccdfe3ee1404ea2fa6645d4c7abf2552bc2c68d111933761d60d0e1790"
 }

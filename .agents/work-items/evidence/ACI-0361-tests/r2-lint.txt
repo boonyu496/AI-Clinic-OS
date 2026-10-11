@@ -1,0 +1,3 @@
+$ node .agents/scripts/check-source-lint.mjs
+SOURCE_LINT=FAIL LINT_NEW_DIAGNOSTIC:.agents/work-items/evidence/ACI-0361-VR-036101/ClinicalScribeCapturePage.independent-probe.test.tsx
+[ELIFECYCLE] Command failed with exit code 1.

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--config.verify-deps-before-run=false",
+    "validate:handoffs"
+  ],
+  "exit_code": 0,
+  "seconds": 1.12,
+  "log": "repo://.agents/work-items/evidence/ACI-0361-tests/r2-handoffs-final.txt"
+}

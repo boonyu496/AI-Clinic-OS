@@ -8,7 +8,7 @@
   "scope_mismatches": [],
   "exact_coverage": {
     "exit_code": 0,
-    "output": "EXACT_DIFF_COVERAGE=PASS paths=135\n"
+    "output": "EXACT_DIFF_COVERAGE=PASS paths=176\n"
   },
   "business_paths": [
     "apps/doctor-web/src/ClinicalScribeCapturePage.connection.test.tsx",
@@ -26,5 +26,5 @@
     "services/integration/src/database/clinical-note-correction.postgres.test.ts"
   ],
   "independent_acceptance": false,
-  "integrity_sha256": "05832a89a19f66551dc3bb05f3dd02fd92df93a062d25b16f5a19886777c29b7"
+  "integrity_sha256": "d8d16bfcee76968b553f0ce1c66604de500113e0dcff7cd6d91b839bb388c349"
 }

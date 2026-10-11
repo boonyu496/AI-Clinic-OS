@@ -128,6 +128,8 @@ export function ClinicalScribeCapturePage({
   const activePatientLabelRef = useRef<string | undefined>(undefined);
   const deviceIdRef = useRef(deviceId());
   const streamRef = useRef<MediaStream | undefined>(undefined);
+  const microphoneRequestRef = useRef(0);
+  const microphoneFlightRef = useRef<number | undefined>(undefined);
   const audioContextRef = useRef<AudioContext | undefined>(undefined);
   const analyserRef = useRef<AnalyserNode | undefined>(undefined);
   const wakeLockRef = useRef<{ release(): Promise<void> } | undefined>(
@@ -538,7 +540,11 @@ export function ClinicalScribeCapturePage({
         result.run && result.run.sessionId !== runRef.current?.sessionId;
       if (bindingChanged || sessionChanged) await resetCapture();
       if (!result.run && runRef.current) await resetCapture();
-      if (!result.run && result.device.state === "READY") {
+      if (
+        !result.run &&
+        result.device.state === "READY" &&
+        stateRef.current !== "failed"
+      ) {
         setState("ready");
         setMessage(undefined);
       }
@@ -686,7 +692,15 @@ export function ClinicalScribeCapturePage({
     );
   }
 
+  function captureIsActive(): boolean {
+    return ["recording", "paused", "uploading", "processing"].includes(
+      stateRef.current,
+    );
+  }
+
   async function enable() {
+    if (!mountedRef.current || microphoneFlightRef.current !== undefined)
+      return;
     if (
       ["recording", "paused", "uploading", "processing"].includes(
         stateRef.current,
@@ -697,6 +711,11 @@ export function ClinicalScribeCapturePage({
       );
       return;
     }
+    const request = ++microphoneRequestRef.current;
+    microphoneFlightRef.current = request;
+    const previousStream = streamRef.current;
+    const isCurrentRequest = () =>
+      mountedRef.current && request === microphoneRequestRef.current;
     setMessage(undefined);
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
@@ -707,10 +726,26 @@ export function ClinicalScribeCapturePage({
           autoGainControl: true,
         },
       });
-      const previousStream = streamRef.current;
+      // Permission can resolve after START or navigation. Device readiness is
+      // independent of an idle Encounter binding; protect the current capture.
+      if (
+        !isCurrentRequest() ||
+        streamRef.current !== previousStream ||
+        captureIsActive()
+      ) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
       streamRef.current = stream;
-      previousStream?.getTracks().forEach((track) => track.stop());
+      if (previousStream !== stream)
+        previousStream?.getTracks().forEach((track) => track.stop());
+      const previousAudioContext = audioContextRef.current;
+      audioContextRef.current = undefined;
+      analyserRef.current = undefined;
+      if (previousAudioContext && previousAudioContext.state !== "closed")
+        void previousAudioContext.close().catch(() => {});
       setMicrophoneEnabled(true);
+      setState("ready");
       for (const track of stream.getAudioTracks()) {
         track.addEventListener("ended", () => {
           if (streamRef.current !== stream) return;
@@ -742,8 +777,12 @@ export function ClinicalScribeCapturePage({
       await registerPresence();
       await heartbeatOnce();
     } catch (error) {
+      if (!isCurrentRequest() || captureIsActive()) return;
       setState("failed");
       setMessage(error instanceof Error ? error.message : "无法启用麦克风。");
+    } finally {
+      if (microphoneFlightRef.current === request)
+        microphoneFlightRef.current = undefined;
     }
   }
 
@@ -829,6 +868,8 @@ export function ClinicalScribeCapturePage({
     document.addEventListener("visibilitychange", onVisibility);
     return () => {
       mountedRef.current = false;
+      microphoneRequestRef.current += 1;
+      microphoneFlightRef.current = undefined;
       captureEpochRef.current += 1;
       window.clearInterval(timer);
       window.clearTimeout(segmentTimerRef.current);

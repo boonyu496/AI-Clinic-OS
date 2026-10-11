@@ -1,0 +1,13 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--config.verify-deps-before-run=false",
+    "--filter",
+    "@ai-clinic/doctor-web",
+    "test"
+  ],
+  "exit_code": 0,
+  "seconds": 132.2,
+  "log": "repo://.agents/work-items/evidence/ACI-0361-tests/r2-full-stable.txt"
+}

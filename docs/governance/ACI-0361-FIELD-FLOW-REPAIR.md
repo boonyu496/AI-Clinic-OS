@@ -35,3 +35,15 @@
 独立exact复核后，按本轮owner授权创建新静态release，绑定Candidate/tree、完整静态工件hash、现有Integration镜像digest与旧版回滚目录。业务后端代码未变，现有805cf283后端必须与新候选的后端字节/编译模块核对；不得把旧镜像revision标签伪称新镜像。无需新迁移、无需改云env/Provider/DNS/经营机或重启业务容器。只切换明确新静态目录；保留原release/后端及现场记录。
 
 正式release/全V1仍受accepted-scope及owner签收约束，本轮只授权现场测试候选，不消解GO_LIVE_WITHHELD。更新后医生电脑和手机采音页都必须刷新，尚未结束的真实录音需由现场人员先停；Agent不代做真实临床动作。
+
+## R2：保留初次 FAIL 的麦克风生命周期后继
+
+初次候选 `51e1117eb3d7577e39493b9f68cee810d45ebf6c` 的独立 VR-036101 为 FAIL / REQUEST_CHANGES，不能部署。四项同根因负例原报告、源码和原日志保留在共享 `.agents/work-items/validation-reports/ACI-0361-VR-036101.*` 及对应 evidence，原 pin 以 `evidence/ACI-0361-candidate-r1.json` 保留；这是外置独立证据，不把归档探针纳入产品编译或 ESLint。新后继通过原报告/证据内容hash绑定，原独立报告没有被改写。
+
+本次仅增量修复采音页面：麦克风授权单飞和独立申请代次；await返回后重新核验挂载、请求、原stream身份及活动状态，拒绝替换活动音轨并释放晚到新stream；迟到拒绝不得隐藏活动录音；卸载使申请失效。成功的正常闲置替换释放旧音轨及可视化context，旧track ended不能中断新stream。当前有效授权失败保持可见，正常成功重试显式回到待命；服务端READY空闲心跳不能抹掉尚未重试的权限失败。
+
+原四探针纳入既有组件回归并先4 FAIL后4 PASS；补充初次idle等待时换Encounter可正常ready但不自动录音、当前拒绝可重试、旧track ended隔离、双击等待后可顺序正常重连，另保留迟到新track必须释放断言。原8测试绿及完整回归以R2回执为准。首次自测把独立reject探针整段setup误裁后出现夹具失败，已恢复完整render/连接/START步骤；旧日志保留，不用夹具错误冒充产品问题。运行代码仅采音页面；两个测试文件补充/稳定异步回归，后端、依赖、迁移、QR、ASR、提炼、同意和正式病历规则没有变化。
+
+后继仍须不同AI在新exact复核（VR-036102），再按既有所有者授权更新测试站；原51e及FAIL不发布、不覆盖。实体手机、真实Provider及总体生产门禁保持待验。
+
+完整回归另暴露历史段测试先于异步history加载点击按钮：只将点击前改为findByRole等待，原折叠和展开断言均保留；不是产品能力变化，不删/跳过用例。原失败回执保留，最终460项以r2-full-stable为准。

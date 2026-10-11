@@ -1,0 +1,44 @@
+{
+  "work_item_id": "ACI-0361",
+  "repair_round": 2,
+  "predecessor_candidate": "51e1117eb3d7577e39493b9f68cee810d45ebf6c",
+  "review_base": "805cf2839488a6cf50305d3d3c6deb006c89a7d8",
+  "prior_review": "VR-036101 FAIL / REQUEST_CHANGES",
+  "prior_review_originals": [
+    {
+      "shared_original_path": ".agents/work-items/validation-reports/ACI-0361-VR-036101.md",
+      "sha256": "2e43841fc304d7846ceb6bccf4929e0d7becba81b08c32c61ad69e4b5bb1d0fb",
+      "candidate_binding": "51e1117eb3d7577e39493b9f68cee810d45ebf6c",
+      "read_from_shared_root": true
+    },
+    {
+      "shared_original_path": ".agents/work-items/validation-reports/ACI-0361-VR-036101.json",
+      "sha256": "cc7e82ad648012f9372325a81d965d7e4e8779fb2fbcd37141507223c27390b1",
+      "candidate_binding": "51e1117eb3d7577e39493b9f68cee810d45ebf6c",
+      "read_from_shared_root": true
+    },
+    {
+      "shared_original_path": ".agents/work-items/evidence/ACI-0361-VR-036101/stream-lifecycle-all-probes.tsx",
+      "sha256": "6ce239988e98c435c18515dc9e4f6f127adb29f02cd80cb5a1d6ca44f2607643",
+      "candidate_binding": "51e1117eb3d7577e39493b9f68cee810d45ebf6c",
+      "read_from_shared_root": true
+    },
+    {
+      "shared_original_path": ".agents/work-items/evidence/ACI-0361-VR-036101/stream-lifecycle-all.log",
+      "sha256": "6483fda7130c9fa06d9d873f4ea0023a930b3da6d6f61bc45f15e2aad8a92ae6",
+      "candidate_binding": "51e1117eb3d7577e39493b9f68cee810d45ebf6c",
+      "read_from_shared_root": true
+    }
+  ],
+  "fixed_root_cause": "R1 microphone acquisition single-flight, validity after await, active stream and mounted lifetime",
+  "business_delta_paths": [
+    "apps/doctor-web/src/ClinicalScribeCapturePage.tsx",
+    "apps/doctor-web/src/ClinicalScribeCapturePage.test.tsx",
+    "apps/doctor-web/src/RemoteClinicalScribeCard.field-flow.test.tsx"
+  ],
+  "independent_re_review": "VR-036102 pending exact successor",
+  "deployed": false,
+  "owner_acceptance": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "e70b5004f7448a7b3f05a321c8467bf28204e6f08a640c303624004c7752e95f"
+}

@@ -1,0 +1,463 @@
+
+ RUN  v4.1.10 C:/Users/陈雨/.codex/worktrees/aci0361-field-flow-repair/Clinic Management System/apps/doctor-web
+
+ ❯ src/ClinicalScribeCapturePage.test.tsx (40 tests | 2 failed | 32 skipped) 6335ms
+   × R1 microphone lifecycle: late permission rejection must not hide active recording 10ms
+   × R1 microphone compatibility: current permission denial remains visible and can be retried 1038ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/ClinicalScribeCapturePage.test.tsx > R1 microphone lifecycle: late permission rejection must not hide active recording
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "启用麦克风并待命"
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+[36m<body />[39m
+ ❯ Object.getElementError ../../../../aci0360-scribe-simple-flow/Clinic Management System/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../../../aci0360-scribe-simple-flow/Clinic Management System/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../../../aci0360-scribe-simple-flow/Clinic Management System/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../../../aci0360-scribe-simple-flow/Clinic Management System/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/ClinicalScribeCapturePage.test.tsx:1373:28
+    1371|       new Promise((_, j) => (reject = j)),
+    1372|     );
+    1373|     fireEvent.click(screen.getByRole("button", { name: "启用麦克风并待命" }));
+       |                            ^
+    1374|     api.heartbeatClinicalScribeCaptureDevice.mockResolvedValue({
+    1375|       device: {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/ClinicalScribeCapturePage.test.tsx > R1 microphone compatibility: current permission denial remains visible and can be retried
+TestingLibraryElementError: Unable to find an element with the text: controlled current permission denial. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"h5-scribe-page"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"h5-scribe-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"h5-header-brand"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-brand-logo"[39m
+          [36m>[39m
+            [0mAI[0m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-brand-titles"[39m
+          [36m>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"h5-brand-title"[39m
+            [36m>[39m
+              [0m手机采音端[0m
+            [36m</h1>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"h5-brand-sub"[39m
+            [36m>[39m
+              [0mClinic OS · 无线高灵敏度医患对谈麦克风[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"当前对接患者信息"[39m
+        [33mclass[39m=[32m"h5-patient-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"h5-patient-avatar h5-patient-avatar--waiting"[39m
+        [36m>[39m
+          [0m👤[0m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"h5-patient-info"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-patient-name-row"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"h5-patient-name"[39m
+            [36m>[39m
+              [0m等待电脑工作台对接…[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-patient-meta"[39m
+          [36m>[39m
+            [0m请在医生电脑工作台打开任意患者即可自动对接[0m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"h5-visualizer-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"h5-status-pill h5-status-pill--ready"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"h5-status-dot"[39m
+          [36m/>[39m
+          [36m<span>[39m
+            [0m待命[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"活动录音时长 00 分 00 秒"[39m
+          [33mclass[39m=[32m"h5-timer-display"[39m
+        [36m>[39m
+          [0m00[0m
+          [0m:[0m
+          [0m00[0m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"h5-audio-visualizer"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"h5-guidance-box"[39m
+        [36m>[39m
+          [36m<strong>[39m
+            [0m设备已在线。首次使用请启用麦克风；录音由电脑端明确开始。[0m
+          [36m</strong>[39m
+          [36m<span>[39m
+            [0m开始采音、暂停、继续和生成病历草稿均由电脑工作台控制。[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"启用麦克风并待命"[39m
+          [33mclass[39m=[32m"h5-btn-action h5-btn-action--primary"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m🎙️ 启用麦克风并待命[0m
+        [36m</button>[39m
+      [36m</section>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"h5-info-footer"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"h5-pills-row"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"h5-pill-stat h5-pill-stat--green"[39m
+          [36m>[39m
+            [0m💡 [0m
+            [0m请保持屏幕常亮[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"h5-pill-stat"[39m
+          [36m>[39m
+            [0m🔒 加密已上传: [0m
+            [0m0[0m
+            [0m 分片[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"h5-pill-stat h5-pill-stat--green"[39m
+          [36m>[39m
+            [0m⚡ [0m
+            [0m设备连接已确认[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"h5-safety-notice"[39m
+        [36m>[39m
+          [0m音频仅在工作层短期分片缓存 · 按批准的保留策略到期删除 · 绝不自动生成处方或正式医疗签署[0m
+        [36m</p>[39m
+      [36m</footer>[39m
+    [36m</main>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"h5-scribe-page"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"h5-scribe-header"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"h5-header-brand"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-brand-logo"[39m
+          [36m>[39m
+            [0mAI[0m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-brand-titles"[39m
+          [36m>[39m
+            [36m<h1[39m
+              [33mclass[39m=[32m"h5-brand-title"[39m
+            [36m>[39m
+              [0m手机采音端[0m
+            [36m</h1>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"h5-brand-sub"[39m
+            [36m>[39m
+              [0mClinic OS · 无线高灵敏度医患对谈麦克风[0m
+            [36m</span>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"当前对接患者信息"[39m
+        [33mclass[39m=[32m"h5-patient-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"h5-patient-avatar h5-patient-avatar--waiting"[39m
+        [36m>[39m
+          [0m👤[0m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"h5-patient-info"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-patient-name-row"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"h5-patient-name"[39m
+            [36m>[39m
+              [0m等待电脑工作台对接…[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-patient-meta"[39m
+          [36m>[39m
+            [0m请在医生电脑工作台打开任意患者即可自动对接[0m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"h5-visualizer-card"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"h5-status-pill h5-status-pill--ready"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"h5-status-dot"[39m
+          [36m/>[39m
+          [36m<span>[39m
+            [0m待命[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"活动录音时长 00 分 00 秒"[39m
+          [33mclass[39m=[32m"h5-timer-display"[39m
+        [36m>[39m
+          [0m00[0m
+          [0m:[0m
+          [0m00[0m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"h5-audio-visualizer"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"h5-wave-bar"[39m
+            [33mstyle[39m=[32m"height: 6px;"[39m
+          [36m/>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"h5-guidance-box"[39m
+        [36m>[39m
+          [36m<strong>[39m
+            [0m设备已在线。首次使用请启用麦克风；录音由电脑端明确开始。[0m
+          [36m</strong>[39m
+          [36m<span>[39m
+            [0m开始采音、暂停、继续和生成病历草稿均由电脑工作台控制。[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"启用麦克风并待命"[39m
+          [33mclass[39m=[32m"h5-btn-action h5-btn-action--primary"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m🎙️ 启用麦克风并待命[0m
+        [36m</button>[39m
+      [36m</section>[39m
+      [36m<footer[39m
+        [33mclass[39m=[32m"h5-info-footer"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"h5-pills-row"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"h5-pill-stat h5-pill-stat--green"[39m
+          [36m>[39m
+            [0m💡 [0m
+            [0m请保持屏幕常亮[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"h5-pill-stat"[39m
+          [36m>[39m
+            [0m🔒 加密已上传: [0m
+            [0m0[0m
+            [0m 分片[0m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"h5-pill-stat h5-pill-stat--green"[39m
+          [36m>[39m
+            [0m⚡ [0m
+            [0m设备连接已确认[0m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"h5-safety-notice"[39m
+        [36m>[39m
+          [0m音频仅在工作层短期分片缓存 · 按批准的保留策略到期删除 · 绝不自动生成处方或正式医疗签署[0m
+        [36m</p>[39m
+      [36m</footer>[39m
+    [36m</main>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../../../aci0360-scribe-simple-flow/Clinic Management System/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../../../aci0360-scribe-simple-flow/Clinic Management System/node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/ClinicalScribeCapturePage.test.tsx:1454:16
+    1452|   render(<ClinicalScribeCapturePage />);
+    1453|   fireEvent.click(screen.getByRole("button", { name: /启用麦克风/ }));
+    1454|   await screen.findByText("controlled current permission denial");
+       |                ^
+    1455|   expect(screen.getByText("采音失败")).toBeInTheDocument();
+    1456|   fireEvent.click(screen.getByRole("button", { name: /启用麦克风/ }));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed | 32 skipped (40)
+   Start at  10:03:41
+   Duration  8.71s (transform 129ms, setup 368ms, import 164ms, tests 6.33s, environment 1.62s)
+
+undefined
+C:\Users\陈雨\.codex\worktrees\aci0361-field-flow-repair\Clinic Management System\apps\doctor-web:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/ClinicalScribeCapturePage.test.tsx -t "R1 microphone"

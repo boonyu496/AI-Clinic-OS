@@ -161,7 +161,48 @@
     ".agents/work-items/evidence/ACI-0361-tests/sensitive-complete.json",
     ".agents/work-items/evidence/ACI-0361-tests/sensitive-complete.txt",
     ".agents/work-items/evidence/ACI-0361-tests/typecheck-complete.json",
-    ".agents/work-items/evidence/ACI-0361-tests/typecheck-complete.txt"
+    ".agents/work-items/evidence/ACI-0361-tests/typecheck-complete.txt",
+    ".agents/work-items/evidence/ACI-0361-candidate-r1.json",
+    ".agents/work-items/evidence/ACI-0361-r2-repair.json",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-build-final.json",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-build-final.txt",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-build.json",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-build.txt",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-full-final.txt",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-full-frontend.json",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-full-frontend.txt",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-lint-final.json",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-lint-final.txt",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-lint.json",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-lint.txt",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-mic-all-fixed.json",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-mic-all-fixed.txt",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-mic-all.json",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-mic-all.txt",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-mic-green.json",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-mic-green.txt",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-mic-red.json",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-mic-red.txt",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-typecheck-final.json",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-typecheck-final.txt",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-typecheck.json",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-typecheck.txt",
+    ".agents/work-items/evidence/ACI-0361-backend-byte-preflight.json",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-format-final.json",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-format-final.txt",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-full-final.json",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-full-stable.json",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-full-stable.txt",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-governance-final.json",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-governance-final.txt",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-handoffs-final.json",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-handoffs-final.txt",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-ledger-final.json",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-ledger-final.txt",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-sensitive-final.json",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-sensitive-final.txt",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-work-items-final.json",
+    ".agents/work-items/evidence/ACI-0361-tests/r2-work-items-final.txt"
   ],
   "forbidden_actions": [
     "不push/merge，不改现场临床数据，不改经营机，不改既有接受版本或删除历史，不以自测代替独立复核。"
@@ -182,11 +223,11 @@
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0361.json",
-    "integrity_sha256": "f073348e3f3bdd1ab666c8a4ad91ca12a1e4b1064f7a4e95fbf4e474504f593f"
+    "integrity_sha256": "a9d0843c8043b0062224e6471a0c86fd6557ced058bdfd6d84aa1c4a4bc7d05e"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0361.json",
-    "integrity_sha256": "af0d24f4735f5c5eeb778c0a3a6b0782d58e8b70f492b7bf9f62a3e83b796347"
+    "integrity_sha256": "2e59d2cd0d1df98c5615fc71fe26dd0b4484302ffb872d1f2d878ac623a373c5"
   },
-  "integrity_sha256": "fbdd59681cf6d35c97352b95f583be2516e61b81dd7f08313dc3c1d822312914"
+  "integrity_sha256": "d864c23d7e23976dd27c74d8df32044ff2f20684ebaa2ce6b7fec4f05aa9d58d"
 }

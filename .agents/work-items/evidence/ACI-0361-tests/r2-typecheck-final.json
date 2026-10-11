@@ -1,0 +1,11 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--config.verify-deps-before-run=false",
+    "typecheck"
+  ],
+  "exit_code": 0,
+  "seconds": 35.45,
+  "log": "repo://.agents/work-items/evidence/ACI-0361-tests/r2-typecheck-final.txt"
+}

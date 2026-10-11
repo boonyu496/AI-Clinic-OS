@@ -19304,7 +19304,8 @@ epo:// 原始哈希/自哈希复算 PASS；四份治理 JSON Schema PASS；git d
 - 任务目标：按所有者要求复核 ACI-0303，先核对锁、工单、合同与当前工作树。
 - 完成结果：工作树候选未提交，只有基线 d3094251617c88abea9cb2931ba9aa4a2bd295fb，无 Candidate/Parent SHA 与隔离 detached 工作树，不能按独立复核协议签发 ValidationReport。静态预检发现：①处方安全快照调用未传 clinicalNoteText，WP-02 运行时未接通；②草稿 PUT 未执行用量总量校验，WP-01 保存门禁缺失；③签方姓名检查仅在传入非 undefined 时生效，身份快照可缺 displayName；④剂量强度单位与发药单位无受控换算，按剂次数代替药量可能放过总量不足；⑤工单 WP-04～09 中除按钮文案外未见实施差异，TOTP 30 秒倒计时只是静态说明。
 - 变更文件：仅本交接记录、AI-ONDUTY.md、C:\Temp\ai-clinic-os-handoff.md；未修改被审业务代码。
-- 实际执行的检查及结果：git status、git rev-parse HEAD、git diff、g 调用链和 BASELINE 合同只读检查；未运行测试/构建/真库/浏览器 E2E，因候选未固化且不符合隔离复核前提。
+- 实际执行的检查及结果：git status、git rev-parse HEAD、git diff、
+g 调用链和 BASELINE 合同只读检查；未运行测试/构建/真库/浏览器 E2E，因候选未固化且不符合隔离复核前提。
 - 数据归属/权限/审计/临床安全影响：本次无业务写入；发现的缺口涉及处方签署、过敏事实与医师身份门禁，维持 GO_LIVE_WITHHELD。
 - 阻塞或剩余风险：ACI-0303 不具备正式独立验证条件，现有自测 PASS 不能代替复核；上述问题应返修。
 - 下一步明确动作：实施者按缺口补齐路由接线、保存门禁、身份 fail-closed、受控单位换算与剩余工作包，补对抗测试；提交仅含 ACI-0303 的 exact Candidate/Parent SHA 和 changed paths 后由非实施主体在干净隔离目录复验。
@@ -20764,3 +20765,18 @@ AP035001精确接受0eec72752d06df103b157b75fe4eabb4ea4f893f/Parentc604cb29/revi
 - 检查：前端448及新增反例、后端125、真实PG52+6，实际浏览器合成3段/原文保护/离线/扫码/恢复不自动录音/新接诊清核对同意/正式只读和补正已执行；最终完整回执/类型/构建/lint/治理/raw refs/范围以0361证据为准。原FAIL/夹具缺审计/网络桥接诊断保留，无删或弱化。
 - 数据/安全：Medplum/Integration/ERP归属、医生资格/同意/人工匹配/正式确认/审计保持；没有真实患者/Provider或现场数据写入，不消解整体门禁。
 - 下一步：新exact另一独立AI复核，通过后按owner授权创建测试站静态后继，绑定原未改Integration镜像/回滚，再由owner实体复验；不得实施者自终验。GO_LIVE_WITHHELD。建议诊断/前端测试/clinic-production-qa。
+
+## verification-release@independent | 2026-10-11T10:02:16.1869138+08:00 | ACI-0361 独立 exact 复核 FAIL / REQUEST_CHANGES
+
+- 实际执行：Codex 独立子代理 /root/aci0361_independent_review；非 Cursor/Antigravity，不是 owner 签收。Candidate 51e1117eb3d7577e39493b9f68cee810d45ebf6c，Parent 805cf2839488a6cf50305d3d3c6deb006c89a7d8，tree f20a748743fe0853f683ac87ca3481eb6d3b522d；135路径 raw/Git/pin 一致，独立隔离 frozen install，无候选修改。
+- 结果：VR-036101 FAIL，F01 await后麦克风申请生命周期缺保护；延迟成功停止活动旧音轨、延迟拒绝隐藏活动录音、卸载晚成功不释放新stream、双击产生并发申请4负例FAIL。定位/最小修复/必补测试与原源码、日志见 .agents/work-items/validation-reports/ACI-0361-VR-036101.md/.json 及 evidence/ACI-0361-VR-036101/stream-lifecycle-all-probes.tsx、stream-lifecycle-all.log。
+- 独立检查：Doctor Web67文件452PASS、后端12文件140PASS、fresh PG16 35+17+6=58PASS无SKIP；typecheck/build/source lint/治理/工单/交接/敏感/135路径需求门禁及25合同PASS。format首次含未格式化探针FAIL，移出后candidate PASS。2.1 Draft202012 schema/self-hash/全部raw refs PASS；首探针文案夹具错误保留。lint保留38冻结文件129历史诊断。
+- 变更文件：仅新VR-036101 md/json、对应独立evidence、AI-ONDUTY.md、AI-HANDOFF.md与C:/Temp/ai-clinic-os-handoff.md。自身PG随机schema残留0已停止，干净临时review worktree已移除；旧候选/VR/AP、业务/依赖/迁移不改。
+- 归属/安全：Medplum临床、Integration工作层、ERP经营归属保持，无云/Provider/真实患者/现场数据写入。独立浏览器夹具/实体Android-iOS/真实OIDC-FHIR-ERP-ASR-LLM/完整P0 NOT_RUN；无实体E2E/生产就绪，GO_LIVE_WITHHELD。
+- 下一步：51e发布暂停，工单保持AWAITING_VALIDATION。实施者按R1新建受控后继，保留FAIL与历史；四原probe及idle切Encounter/正常拒绝/旧track ended转绿后由其他AI新exact复核。锁释放FREE；建议独立复核协议、诊断和前端测试技能。
+## codex@host | 2026-10-11T02:08:03.040814+00:00 | ACI-0361 R2麦克风生命周期后继待复核
+
+- 目标/结果：保留51e1117及VR-036101 FAIL，按R1四种同根因异步授权缺口返修；只增量改采音页面/原测试，不发布原失败候选。单飞申请、晚结果有效性/原stream/活动状态核验、晚新stream释放、迟到拒绝不覆盖录音、卸载失效，保留idle换Encounter兼容与显式START。
+- 证据/文件：docs/governance/ACI-0361-FIELD-FLOW-REPAIR.md R2；evidence/ACI-0361-r2-repair.json绑定共享原VR/四探针及日志hash；原4 FAIL后4 PASS，新增兼容共8 PASS。第一次复制探针setup误裁导致夹具失败已修复，日志保留；完整R2回归/类型/构建/治理以最终回执为准。
+- 归属/安全：无后端实现/依赖/迁移/QR/Provider/正式病历/同意政策变更；无真实患者或现场数据动作。实施者自测不等于独立终验/生产就绪，GO_LIVE_WITHHELD。
+- 下一步：冻结新后继exact，独立VR-036102复核通过后按既有owner授权新测试站静态release；原51e和FAIL不改。实体手机/真实Provider留所有者复验。建议诊断/前端测试/clinic-production-qa。

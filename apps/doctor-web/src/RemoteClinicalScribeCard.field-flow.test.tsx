@@ -226,7 +226,9 @@ it("keeps a restored completed segment folded until the physician chooses to rev
   expect(
     screen.getByText(/本段提炼（待医生核对）/).closest("details"),
   ).not.toHaveAttribute("open");
-  fireEvent.click(screen.getByRole("button", { name: "核对第 1 段提炼" }));
+  fireEvent.click(
+    await screen.findByRole("button", { name: "核对第 1 段提炼" }),
+  );
   await waitFor(() =>
     expect(
       screen.getByText(/本段提炼（待医生核对）/).closest("details"),

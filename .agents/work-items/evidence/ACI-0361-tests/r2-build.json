@@ -1,0 +1,11 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--config.verify-deps-before-run=false",
+    "build"
+  ],
+  "exit_code": 0,
+  "seconds": 57.74,
+  "log": "repo://.agents/work-items/evidence/ACI-0361-tests/r2-build.txt"
+}

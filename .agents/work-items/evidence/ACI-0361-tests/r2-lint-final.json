@@ -1,0 +1,11 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--config.verify-deps-before-run=false",
+    "lint"
+  ],
+  "exit_code": 0,
+  "seconds": 44.77,
+  "log": "repo://.agents/work-items/evidence/ACI-0361-tests/r2-lint-final.txt"
+}
