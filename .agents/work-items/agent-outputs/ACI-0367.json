@@ -35,13 +35,13 @@
     },
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0367/new-tests.txt",
-      "integrity_sha256": "7aa45fa5d5a46b0abbb1e681c969a8f8a22653516b882074ddf87e1c8befd990",
+      "integrity_sha256": "5389d75304076dcf9c59a8a920b91730f9e54139a397b50226a6e288d7a7ee01",
       "kind": "test",
       "classification": "NO_PATIENT_DATA"
     },
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0367/regressions.txt",
-      "integrity_sha256": "0f96631d9cde3cacdea52a876f78e27a56857d8a8281c198ba1d8dbea474f0c9",
+      "integrity_sha256": "9e22d1a71523690e242a82e2799c7c550257fd3ecc60c9e5ca12cf569a3414fd",
       "kind": "test",
       "classification": "NO_PATIENT_DATA"
     },
@@ -92,13 +92,13 @@
     },
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0367/new-tests.txt",
-      "integrity_sha256": "7aa45fa5d5a46b0abbb1e681c969a8f8a22653516b882074ddf87e1c8befd990",
+      "integrity_sha256": "5389d75304076dcf9c59a8a920b91730f9e54139a397b50226a6e288d7a7ee01",
       "kind": "test",
       "classification": "NO_PATIENT_DATA"
     },
     {
       "uri": "repo://.agents/work-items/evidence/ACI-0367/regressions.txt",
-      "integrity_sha256": "0f96631d9cde3cacdea52a876f78e27a56857d8a8281c198ba1d8dbea474f0c9",
+      "integrity_sha256": "9e22d1a71523690e242a82e2799c7c550257fd3ecc60c9e5ca12cf569a3414fd",
       "kind": "test",
       "classification": "NO_PATIENT_DATA"
     },
@@ -140,7 +140,7 @@
   "segregation_attestation": {
     "implementation_principal_ref": {
       "uri": "repo://.agents/work-items/evidence/ACI-0367/new-tests.txt",
-      "integrity_sha256": "7aa45fa5d5a46b0abbb1e681c969a8f8a22653516b882074ddf87e1c8befd990",
+      "integrity_sha256": "5389d75304076dcf9c59a8a920b91730f9e54139a397b50226a6e288d7a7ee01",
       "kind": "test",
       "classification": "NO_PATIENT_DATA"
     },
@@ -158,5 +158,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "d5825cea62884667ae4cd6bbb66160373ee2a23330aae76177bd9c8fce0b5a18"
+  "integrity_sha256": "7b810e6f393b1fe68ffa102743f18a72b060066d60aa4e7f0ccd3f1e55a1088f"
 }

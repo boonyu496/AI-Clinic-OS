@@ -1,3 +1,4 @@
 首次新测试：Windows localhost至WSL不通ECONNREFUSED，PG初始化suite失败导致10项未执行；复用既有test-only wire桥并选择本工单Unix socket后35项全部执行。两个API测试暴露/修正：health地址应为既有/health/live；review严格body校验提前到可用性检查之前。首次回归：authorization action全量登记列表缺新三项而失败；补登记新action保持精确列表，未弱化测试。原件未设变量时29项跳过，最后配置2021/2022原件变量后146项全部执行。初次失败不是通过证据。
 交接治理首次FAIL：人类可读状态段缺少机器约定的状态/最后更新行；补明确字段，未改变候选或验收状态。
 需求门禁首次FAIL：W01历史实现收据仍用live server.ts raw绑定，本后继新增runtime wiring后不再匹配。保留原收据/AP/VR，按既有custody机制从baseline Git固定原字节，新增0367 W01保全收据并转向该快照；不把新软件称作W01旧候选已接受。
+首次封存提交519a8b8030d8da2b0d0eb34d1c411673a061d076：Windows日志CRLF在Git被转换为LF，raw/Git字节核验拒绝，未复制共享资料或离岗。保留该提交历史；工作副本日志统一LF并重算raw引用后新提交修正证据，产品代码/测试结果不变。
