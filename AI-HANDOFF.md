@@ -22224,3 +22224,15 @@ VR-036901缺陷CONFIRMED，原76路径/14raw引用/selfhash核验见.agents/work
 其他AI按新pin完整exact复验，重点异角色检索/确认及FHIR前二次核验、未来/过期和原347无跳过；PASS后owner。未签收前不启用、不写真实FHIR/ERP、不merge/push/deploy。
 ## 更新日志
 - 2026-10-11T16:01:53.823Z codex@host完成用户授权返修自测，原独立FAIL保留；建议karpathy-guidelines及独立复核协议。
+
+## codex@host | 2026-10-11T16:35:33.714Z | ACI-0371工作台目录选择软件后继
+
+AP037001签收前驱角色返修，14独立raw/51path/selfhash核验，旧FAIL保留。复用既有工作台/API接正式版本检索/主动选择/同版Condition与响应核验，7业务路径。详见docs/governance/ACI-0371-W04-WORKSPACE-CATALOG.md与checks/browser.json。
+## 尚未完成与阻塞
+本后继其他AI独立exact复核及owner；实际目录用途/医师注册/本人会签/真实FHIR/browser临床边界未齐，不配置启用。
+## 验证状态
+408/27文件0skip（64前端/344后端），类型/7文件ESLint/source-lint；本地实际组件与typed client+合成HTTP桌面/手机PASS。新PG/全仓verify/build未跑：无SQL/后端变化、不作发布；旧11PG不冒充本次实测。首轮夹具错误与修正保留，不削弱测试。
+## 下一位 Agent 的安全下一步
+其他AI新exact核7路径/全部治理/冻结链，重跑64+344和本地受控浏览器；PASS交owner，再满足实际材料/真实FHIR与发布门禁。
+## 更新日志
+- 2026-10-11T16:35:33.714Z codex@host完成授权UI后继软件自测；建议react-best-practices、frontend-testing-debugging及独立复核协议。

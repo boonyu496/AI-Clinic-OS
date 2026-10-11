@@ -1,4 +1,12 @@
 import {
+  isDiagnosisCatalogVersion,
+  isFormalDiagnosisSearch,
+  sameDiagnosisCatalogSelection,
+  type DiagnosisCatalogSelection,
+  type DiagnosisCatalogVersion,
+  type FormalDiagnosisSearch,
+} from "./diagnosis-catalog-contract";
+import {
   beginEncounterDraftWrite,
   blockedDraftWriteReason,
   confirmEncounterDraftWriteOutcome,
@@ -2216,6 +2224,44 @@ export async function getClinicalHistory(
 export interface ConfirmConditionInput {
   code: Array<{ system: string; code: string; display?: string }>;
   note?: string;
+  catalogSelection?: DiagnosisCatalogSelection;
+}
+
+export async function listDiagnosisCatalogVersions(): Promise<
+  DiagnosisCatalogVersion[]
+> {
+  const response = await apiRequest<{
+    releases: unknown;
+    usableForFormalDiagnosis: boolean;
+  }>("/v1/diagnosis-catalog/releases");
+  if (
+    !response ||
+    response.usableForFormalDiagnosis !== false ||
+    !Array.isArray(response.releases) ||
+    !response.releases.every(isDiagnosisCatalogVersion)
+  )
+    throw new ClinicApiError(
+      "DIAGNOSIS_CATALOG_RESPONSE_UNVERIFIED",
+      "目录版本响应无法核实，请刷新目录。",
+      503,
+    );
+  return response.releases;
+}
+
+export async function searchFormalDiagnosisCatalog(
+  release: DiagnosisCatalogVersion,
+  query: string,
+): Promise<FormalDiagnosisSearch> {
+  const response = await apiRequest<unknown>(
+    `/v1/diagnosis-catalog/releases/${encodeURIComponent(release.id)}/formal-codes?${new URLSearchParams({ q: query })}`,
+  );
+  if (!isFormalDiagnosisSearch(response, release))
+    throw new ClinicApiError(
+      "DIAGNOSIS_CATALOG_RESPONSE_UNVERIFIED",
+      "诊断检索响应与目录版本不一致，请刷新目录后重新检索。",
+      503,
+    );
+  return response;
 }
 
 export async function confirmEncounterCondition(
@@ -2233,7 +2279,13 @@ export async function confirmEncounterCondition(
         encounterId?: string;
         verificationStatus: string;
         clinicalStatus?: string;
-        code: Array<{ system: string; code: string; display?: string }>;
+        code: Array<{
+          system: string;
+          code: string;
+          display?: string;
+          version?: string;
+        }>;
+        catalogSelection?: unknown;
         recordedDate?: string;
       };
     };
@@ -2249,6 +2301,9 @@ export async function confirmEncounterCondition(
       clinicalStatus: "active",
       verificationStatus: "confirmed",
       ...(input.note ? { note: input.note } : {}),
+      ...(input.catalogSelection
+        ? { catalogSelection: input.catalogSelection }
+        : {}),
     }),
   });
   const item = response.data.item;
@@ -2268,7 +2323,15 @@ export async function confirmEncounterCondition(
       (c) => c && typeof c.system === "string" && typeof c.code === "string",
     ) ||
     JSON.stringify(codingKeys(item.code)) !==
-      JSON.stringify(codingKeys(input.code))
+      JSON.stringify(codingKeys(input.code)) ||
+    (input.catalogSelection &&
+      (!sameDiagnosisCatalogSelection(
+        input.catalogSelection,
+        item.catalogSelection,
+      ) ||
+        item.code.length !== 1 ||
+        item.code[0]?.display !== input.code[0]?.display ||
+        item.code[0]?.version !== input.catalogSelection.datasetVersion))
   )
     throw new ClinicApiError(
       "CLINICAL_CONFIRMATION_RESPONSE_UNVERIFIED",

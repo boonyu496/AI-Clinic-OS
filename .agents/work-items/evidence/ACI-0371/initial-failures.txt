@@ -1,0 +1,1593 @@
+
+ RUN  v4.1.10 C:/Temp/c371/apps/doctor-web
+
+ ❯ src/workspace/EncounterDiagnosisPanel.test.tsx (11 tests | 5 failed) 5308ms
+     × does not confirm on choice; explicit signature carries exact selection and unknown retry keeps it 387ms
+     × shows a definite wrong-version refusal, clears the choice and allows a new search 1173ms
+     × a profile loading transition invalidates a pending success and retains original recovery 1073ms
+   × W04 an uncertain confirmation blocks a new signature and retries the original payload/key 1036ms
+   × a pre-write rejection during original recovery cannot clear an earlier uncertain result 1093ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/workspace/EncounterDiagnosisPanel.test.tsx > official catalog choice and original confirmation recovery > does not confirm on choice; explicit signature carries exact selection and unknown retry keeps it
+TestingLibraryElementError: Found multiple elements with the role "button" and name `/^合成完整目录诊断/`
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+<button
+  class="clinic-button clinic-button--secondary"
+  type="button"
+>
+  合成完整目录诊断
+   (
+  K04.000
+  )
+</button>
+
+Ignored nodes: comments, script, style
+<button
+  class="v4-dx-golden-pill"
+  title="点击签署确认为当前接诊诊断"
+  type="button"
+>
+  <span
+    aria-hidden="true"
+    class="v4-dx-pill-check"
+  >
+    ✓
+  </span>
+  <strong>
+    合成完整目录诊断 (K04.000)
+  </strong>
+</button>
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="v4-dx-inline"
+      id="visit-section-diagnosis"
+    >
+      <div
+        class="v4-field-header-row"
+      >
+        <h3
+          class="v4-dx-title"
+        >
+          本次就诊临床诊断 (ICD-10)
+          <span
+            class="visually-hidden"
+          >
+            接诊临床诊断签署
+          </span>
+        </h3>
+        <span
+          class="visually-hidden"
+        >
+          <span
+            class="clinic-status clinic-status--warning"
+          >
+            待确认
+          </span>
+        </span>
+      </div>
+      <label
+        class="v4-dx-search"
+      >
+        选择常用诊断
+        <select>
+          <option
+            value=""
+          >
+            请医生主动选择诊断
+          </option>
+          <option
+            value="J06.9"
+          >
+            急性上呼吸道感染 (ICD-10: J06.9)
+          </option>
+          <option
+            value="I10"
+          >
+            原发性高血压 (ICD-10: I10)
+          </option>
+          <option
+            value="E11.9"
+          >
+            2型糖尿病 (ICD-10: E11.9)
+          </option>
+          <option
+            value="M10.9"
+          >
+            痛风 (ICD-10: M10.9)
+          </option>
+          <option
+            value="K29.7"
+          >
+            胃炎 (ICD-10: K29.7)
+          </option>
+          <option
+            value="J20.9"
+          >
+            急性支气管炎 (ICD-10: J20.9)
+          </option>
+        </select>
+      </label>
+      <details>
+        <summary>
+          从完整诊断目录选择
+        </summary>
+        <p>
+          请选择已审核版本并检索。选中后仍需医生明确确认签署。
+        </p>
+        <div
+          class="v4-dx-custom"
+        >
+          <label>
+            诊断目录版本
+            <select>
+              <option
+                value=""
+              >
+                请选择目录版本
+              </option>
+              <option
+                value="fixture-release"
+              >
+                SYNTHETIC-2022
+                 · 修订 
+                2
+              </option>
+            </select>
+          </label>
+          <label>
+            完整目录名称或编码
+            <input
+              maxlength="100"
+              type="search"
+              value="K04"
+            />
+          </label>
+        </div>
+        <button
+          class="clinic-button clinic-button--secondary"
+          type="button"
+        >
+          检索目录
+        </button>
+        <button
+          class="clinic-button clinic-button--secondary"
+          type="button"
+        >
+          刷新目录
+        </button>
+        <p
+          role="status"
+        >
+          检索到 1 项，请主动选择。
+        </p>
+        <ul
+          class="v4-dx-chips"
+        >
+          <li>
+            <button
+              class="clinic-button clinic-button--secondary"
+              type="button"
+            >
+              合成完整目录诊断
+               (
+              K04.000
+              )
+            </button>
+          </li>
+        </ul>
+      </details>
+      <div
+        class="v4-dx-golden-row"
+      >
+        <div
+          class="v4-dx-golden-search"
+        >
+          <span
+            aria-hidden="true"
+            class="v4-search-icon"
+          >
+            🔍
+          </span>
+          <input
+            class="v4-dx-search-input"
+            placeholder="输入诊断名称或编码（手工连续性，不代替正式签署）"
+            type="search"
+            value=""
+          />
+        </div>
+        <button
+          class="v4-dx-golden-pill"
+          title="点击签署确认为当前接诊诊断"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="v4-dx-pill-check"
+          >
+            ✓
+          </span>
+          <strong>
+            合成完整目录诊断 (K04.000)
+          </strong>
+        </button>
+      </div>
+      <details>
+        <summary>
+          手动输入诊断编码
+        </summary>
+        <div
+          class="v4-dx-mode"
+        >
+          <button
+            class="clinic-button clinic-button--primary"
+            type="button"
+          >
+            常见门诊诊断
+          </button>
+          <button
+            class="clinic-button clinic-button--secondary"
+            type="button"
+          >
+            自定义诊断录入
+          </button>
+        </div>
+        <button
+          class="clinic-button clinic-button--secondary"
+          type="button"
+        >
+          确认签署当前诊断
+        </button>
+      </details>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getElementError ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:20:35
+ ❯ getMultipleElementsFoundError ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:23:10
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:55:13
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/workspace/EncounterDiagnosisPanel.test.tsx:109:10
+    107|     fireEvent.click(
+    108|       screen
+    109|         .getByRole("button", { name: /^合成完整目录诊断/, exact: false })
+       |          ^
+    110|         .closest(".v4-dx-golden-pill") ??
+    111|         screen
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/workspace/EncounterDiagnosisPanel.test.tsx > official catalog choice and original confirmation recovery > shows a definite wrong-version refusal, clears the choice and allows a new search
+TestingLibraryElementError: Unable to find an element with the text: 目录版本已变更. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="v4-dx-inline"
+      id="visit-section-diagnosis"
+    >
+      <div
+        class="v4-field-header-row"
+      >
+        <h3
+          class="v4-dx-title"
+        >
+          本次就诊临床诊断 (ICD-10)
+          <span
+            class="visually-hidden"
+          >
+            接诊临床诊断签署
+          </span>
+        </h3>
+        <span
+          class="visually-hidden"
+        >
+          <span
+            class="clinic-status clinic-status--warning"
+          >
+            待确认
+          </span>
+        </span>
+      </div>
+      <label
+        class="v4-dx-search"
+      >
+        选择常用诊断
+        <select
+          disabled=""
+        >
+          <option
+            value=""
+          >
+            请医生主动选择诊断
+          </option>
+          <option
+            value="J06.9"
+          >
+            急性上呼吸道感染 (ICD-10: J06.9)
+          </option>
+          <option
+            value="I10"
+          >
+            原发性高血压 (ICD-10: I10)
+          </option>
+          <option
+            value="E11.9"
+          >
+            2型糖尿病 (ICD-10: E11.9)
+          </option>
+          <option
+            value="M10.9"
+          >
+            痛风 (ICD-10: M10.9)
+          </option>
+          <option
+            value="K29.7"
+          >
+            胃炎 (ICD-10: K29.7)
+          </option>
+          <option
+            value="J20.9"
+          >
+            急性支气管炎 (ICD-10: J20.9)
+          </option>
+        </select>
+      </label>
+      <details>
+        <summary>
+          从完整诊断目录选择
+        </summary>
+        <p>
+          请选择已审核版本并检索。选中后仍需医生明确确认签署。
+        </p>
+        <div
+          class="v4-dx-custom"
+        >
+          <label>
+            诊断目录版本
+            <select
+              disabled=""
+            >
+              <option
+                value=""
+              >
+                请选择目录版本
+              </option>
+              <option
+                value="fixture-release"
+              >
+                SYNTHETIC-2022
+                 · 修订 
+                2
+              </option>
+            </select>
+          </label>
+          <label>
+            完整目录名称或编码
+            <input
+              disabled=""
+              maxlength="100"
+              type="search"
+              value="K04"
+            />
+          </label>
+        </div>
+        <button
+          class="clinic-button clinic-button--secondary"
+          disabled=""
+          type="button"
+        >
+          检索目录
+        </button>
+        <button
+          class="clinic-button clinic-button--secondary"
+          disabled=""
+          type="button"
+        >
+          刷新目录
+        </button>
+        <p
+          role="status"
+        >
+          检索到 1 项，请主动选择。
+        </p>
+        <ul
+          class="v4-dx-chips"
+        >
+          <li>
+            <button
+              class="clinic-button clinic-button--secondary"
+              disabled=""
+              type="button"
+            >
+              合成完整目录诊断
+               (
+              K04.000
+              )
+            </button>
+          </li>
+        </ul>
+      </details>
+      <div
+        class="v4-dx-golden-row"
+      >
+        <div
+          class="v4-dx-golden-search"
+        >
+          <span
+            aria-hidden="true"
+            class="v4-search-icon"
+          >
+            🔍
+          </span>
+          <input
+            class="v4-dx-search-input"
+            disabled=""
+            placeholder="输入诊断名称或编码（手工连续性，不代替正式签署）"
+            type="search"
+            value=""
+          />
+        </div>
+        <button
+          class="v4-dx-golden-pill"
+          disabled=""
+          title="点击签署确认为当前接诊诊断"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="v4-dx-pill-check"
+          >
+            ✓
+          </span>
+          <strong>
+            合成完整目录诊断 (K04.000)
+          </strong>
+        </button>
+      </div>
+      <details>
+        <summary>
+          手动输入诊断编码
+        </summary>
+        <div
+          class="v4-dx-mode"
+        >
+          <button
+            class="clinic-button clinic-button--primary"
+            type="button"
+          >
+            常见门诊诊断
+          </button>
+          <button
+            class="clinic-button clinic-button--secondary"
+            type="button"
+          >
+            自定义诊断录入
+          </button>
+        </div>
+        <button
+          class="clinic-button clinic-button--secondary"
+          disabled=""
+          type="button"
+        >
+          确认签署当前诊断
+        </button>
+      </details>
+      <div
+        class="form-error"
+        role="alert"
+      >
+        unknown outcome
+      </div>
+      <div
+        role="status"
+      >
+        <p>
+          原诊断确认结果待核实。请保留原操作，不要新建签署；手工病历仍可继续。
+        </p>
+        <details>
+          <summary>
+            查看原操作核对编号
+          </summary>
+          <code>
+            cond-8bd01a99-aa0e-44f8-b379-eacc450a16a3
+          </code>
+        </details>
+        <button
+          class="clinic-button clinic-button--secondary"
+          type="button"
+        >
+          重新核对原确认
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="v4-dx-inline"
+      id="visit-section-diagnosis"
+    >
+      <div
+        class="v4-field-header-row"
+      >
+        <h3
+          class="v4-dx-title"
+        >
+          本次就诊临床诊断 (ICD-10)
+          <span
+            class="visually-hidden"
+          >
+            接诊临床诊断签署
+          </span>
+        </h3>
+        <span
+          class="visually-hidden"
+        >
+          <span
+            class="clinic-status clinic-status--warning"
+          >
+            待确认
+          </span>
+        </span>
+      </div>
+      <label
+        class="v4-dx-search"
+      >
+        选择常用诊断
+        <select
+          disabled=""
+        >
+          <option
+            value=""
+          >
+            请医生主动选择诊断
+          </option>
+          <option
+            value="J06.9"
+          >
+            急性上呼吸道感染 (ICD-10: J06.9)
+          </option>
+          <option
+            value="I10"
+          >
+            原发性高血压 (ICD-10: I10)
+          </option>
+          <option
+            value="E11.9"
+          >
+            2型糖尿病 (ICD-10: E11.9)
+          </option>
+          <option
+            value="M10.9"
+          >
+            痛风 (ICD-10: M10.9)
+          </option>
+          <option
+            value="K29.7"
+          >
+            胃炎 (ICD-10: K29.7)
+          </option>
+          <option
+            value="J20.9"
+          >
+            急性支气管炎 (ICD-10: J20.9)
+          </option>
+        </select>
+      </label>
+      <details>
+        <summary>
+          从完整诊断目录选择
+        </summary>
+        <p>
+          请选择已审核版本并检索。选中后仍需医生明确确认签署。
+        </p>
+        <div
+          class="v4-dx-custom"
+        >
+          <label>
+            诊断目录版本
+            <select
+              disabled=""
+            >
+              <option
+                value=""
+              >
+                请选择目录版本
+              </option>
+              <option
+                value="fixture-release"
+              >
+                SYNTHETIC-2022
+                 · 修订 
+                2
+              </option>
+            </select>
+          </label>
+          <label>
+            完整目录名称或编码
+            <input
+              disabled=""
+              maxlength="100"
+              type="search"
+              value="K04"
+            />
+          </label>
+        </div>
+        <button
+          class="clinic-button clinic-button--secondary"
+          disabled=""
+          type="button"
+        >
+          检索目录
+        </button>
+        <button
+          class="clinic-button clinic-button--secondary"
+          disabled=""
+          type="button"
+        >
+          刷新目录
+        </button>
+        <p
+          role="status"
+        >
+          检索到 1 项，请主动选择。
+        </p>
+        <ul
+          class="v4-dx-chips"
+        >
+          <li>
+            <button
+              class="clinic-button clinic-button--secondary"
+              disabled=""
+              type="button"
+            >
+              合成完整目录诊断
+               (
+              K04.000
+              )
+            </button>
+          </li>
+        </ul>
+      </details>
+      <div
+        class="v4-dx-golden-row"
+      >
+        <div
+          class="v4-dx-golden-search"
+        >
+          <span
+            aria-hidden="true"
+            class="v4-search-icon"
+          >
+            🔍
+          </span>
+          <input
+            class="v4-dx-search-input"
+            disabled=""
+            placeholder="输入诊断名称或编码（手工连续性，不代替正式签署）"
+            type="search"
+            value=""
+          />
+        </div>
+        <button
+          class="v4-dx-golden-pill"
+          disabled=""
+          title="点击签署确认为当前接诊诊断"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="v4-dx-pill-check"
+          >
+            ✓
+          </span>
+          <strong>
+            合成完整目录诊断 (K04.000)
+          </strong>
+        </button>
+      </div>
+      <details>
+        <summary>
+          手动输入诊断编码
+        </summary>
+        <div
+          class="v4-dx-mode"
+        >
+          <button
+            class="clinic-button clinic-button--primary"
+            type="button"
+          >
+            常见门诊诊断
+          </button>
+          <button
+            class="clinic-button clinic-button--secondary"
+            type="button"
+          >
+            自定义诊断录入
+          </button>
+        </div>
+        <button
+          class="clinic-button clinic-button--secondary"
+          disabled=""
+          type="button"
+        >
+          确认签署当前诊断
+        </button>
+      </details>
+      <div
+        class="form-error"
+        role="alert"
+      >
+        unknown outcome
+      </div>
+      <div
+        role="status"
+      >
+        <p>
+          原诊断确认结果待核实。请保留原操作，不要新建签署；手工病历仍可继续。
+        </p>
+        <details>
+          <summary>
+            查看原操作核对编号
+          </summary>
+          <code>
+            cond-8bd01a99-aa0e-44f8-b379-eacc450a16a3
+          </code>
+        </details>
+        <button
+          class="clinic-button clinic-button--secondary"
+          type="button"
+        >
+          重新核对原确认
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/workspace/EncounterDiagnosisPanel.test.tsx:156:18
+    154|         .find((b) => b.classList.contains("v4-dx-golden-pill"))!,
+    155|     );
+    156|     await screen.findByText("目录版本已变更");
+       |                  ^
+    157|     expect(screen.queryByText(/原诊断确认结果待核实/)).toBeNull();
+    158|     expect(screen.getByRole("button", { name: "请先选择诊断" })).toBeDisable…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/workspace/EncounterDiagnosisPanel.test.tsx > W04 diagnosis confirmation context isolation > a profile loading transition invalidates a pending success and retains original recovery
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <div
+        class="v4-dx-inline"
+        id="visit-section-diagnosis"
+      >
+        <div
+          class="v4-field-header-row"
+        >
+          <h3
+            class="v4-dx-title"
+          >
+            本次就诊临床诊断 (ICD-10)
+            <span
+              class="visually-hidden"
+            >
+              接诊临床诊断签署
+            </span>
+          </h3>
+          <span
+            class="visually-hidden"
+          >
+            <span
+              class="clinic-status clinic-status--warning"
+            >
+              待确认
+            </span>
+          </span>
+        </div>
+        <label
+          class="v4-dx-search"
+        >
+          选择常用诊断
+          <select
+            disabled=""
+          >
+            <option
+              value=""
+            >
+              请医生主动选择诊断
+            </option>
+            <option
+              value="J06.9"
+            >
+              急性上呼吸道感染 (ICD-10: J06.9)
+            </option>
+            <option
+              value="I10"
+            >
+              原发性高血压 (ICD-10: I10)
+            </option>
+            <option
+              value="E11.9"
+            >
+              2型糖尿病 (ICD-10: E11.9)
+            </option>
+            <option
+              value="M10.9"
+            >
+              痛风 (ICD-10: M10.9)
+            </option>
+            <option
+              value="K29.7"
+            >
+              胃炎 (ICD-10: K29.7)
+            </option>
+            <option
+              value="J20.9"
+            >
+              急性支气管炎 (ICD-10: J20.9)
+            </option>
+          </select>
+        </label>
+        <div
+          class="v4-dx-golden-row"
+        >
+          <div
+            class="v4-dx-golden-search"
+          >
+            <span
+              aria-hidden="true"
+              class="v4-search-icon"
+            >
+              🔍
+            </span>
+            <input
+              class="v4-dx-search-input"
+              disabled=""
+              placeholder="输入诊断名称或编码（手工连续性，不代替正式签署）"
+              type="search"
+              value=""
+            />
+          </div>
+          <button
+            class="v4-dx-golden-pill"
+            disabled=""
+            title="点击签署确认为当前接诊诊断"
+            type="button"
+          >
+            <strong>
+              请先选择诊断
+            </strong>
+          </button>
+        </div>
+        <details>
+          <summary>
+            手动输入诊断编码
+          </summary>
+          <div
+            class="v4-dx-mode"
+          >
+            <button
+              class="clinic-button clinic-button--primary"
+              type="button"
+            >
+              常见门诊诊断
+            </button>
+            <button
+              class="clinic-button clinic-button--secondary"
+              type="button"
+            >
+              自定义诊断录入
+            </button>
+          </div>
+          <button
+            class="clinic-button clinic-button--secondary"
+            disabled=""
+            type="button"
+          >
+            确认签署当前诊断
+          </button>
+        </details>
+        <div
+          class="form-error"
+          role="alert"
+        >
+          old encounter readback failed
+        </div>
+        <div
+          role="status"
+        >
+          <p>
+            原诊断确认结果待核实。请保留原操作，不要新建签署；手工病历仍可继续。
+          </p>
+          <details>
+            <summary>
+              查看原操作核对编号
+            </summary>
+            <code>
+              cond-2ca9e102-619a-4d08-8282-92c08f351503
+            </code>
+          </details>
+          <button
+            class="clinic-button clinic-button--secondary"
+            type="button"
+          >
+            重新核对原确认
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+ ❯ src/workspace/EncounterDiagnosisPanel.test.tsx:272:44
+    270|     confirmEncounterCondition.mockResolvedValueOnce({});
+    271|     fireEvent.click(screen.getByRole("button", { name: "重新核对原确认" }));
+    272|     await waitFor(() => expect(onReadback).toHaveBeenCalledTimes(1));
+       |                                            ^
+    273|     expect(confirmEncounterCondition.mock.calls[1]).toEqual(
+    274|       confirmEncounterCondition.mock.calls[0],
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/workspace/EncounterDiagnosisPanel.test.tsx > W04 an uncertain confirmation blocks a new signature and retries the original payload/key
+TestingLibraryElementError: Unable to find an element with the text: /原诊断确认结果待核实/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="v4-dx-inline"
+      id="visit-section-diagnosis"
+    >
+      <div
+        class="v4-field-header-row"
+      >
+        <h3
+          class="v4-dx-title"
+        >
+          本次就诊临床诊断 (ICD-10)
+          <span
+            class="visually-hidden"
+          >
+            接诊临床诊断签署
+          </span>
+        </h3>
+        <span
+          class="visually-hidden"
+        >
+          <span
+            class="clinic-status clinic-status--warning"
+          >
+            待确认
+          </span>
+        </span>
+      </div>
+      <label
+        class="v4-dx-search"
+      >
+        选择常用诊断
+        <select>
+          <option
+            value=""
+          >
+            请医生主动选择诊断
+          </option>
+          <option
+            value="J06.9"
+          >
+            急性上呼吸道感染 (ICD-10: J06.9)
+          </option>
+          <option
+            value="I10"
+          >
+            原发性高血压 (ICD-10: I10)
+          </option>
+          <option
+            value="E11.9"
+          >
+            2型糖尿病 (ICD-10: E11.9)
+          </option>
+          <option
+            value="M10.9"
+          >
+            痛风 (ICD-10: M10.9)
+          </option>
+          <option
+            value="K29.7"
+          >
+            胃炎 (ICD-10: K29.7)
+          </option>
+          <option
+            value="J20.9"
+          >
+            急性支气管炎 (ICD-10: J20.9)
+          </option>
+        </select>
+      </label>
+      <div
+        class="v4-dx-golden-row"
+      >
+        <div
+          class="v4-dx-golden-search"
+        >
+          <span
+            aria-hidden="true"
+            class="v4-search-icon"
+          >
+            🔍
+          </span>
+          <input
+            class="v4-dx-search-input"
+            placeholder="输入诊断名称或编码（手工连续性，不代替正式签署）"
+            type="search"
+            value=""
+          />
+        </div>
+        <button
+          class="v4-dx-golden-pill"
+          title="点击签署确认为当前接诊诊断"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="v4-dx-pill-check"
+          >
+            ✓
+          </span>
+          <strong>
+            急性上呼吸道感染 (J06.9)
+          </strong>
+        </button>
+      </div>
+      <details>
+        <summary>
+          手动输入诊断编码
+        </summary>
+        <div
+          class="v4-dx-mode"
+        >
+          <button
+            class="clinic-button clinic-button--primary"
+            type="button"
+          >
+            常见门诊诊断
+          </button>
+          <button
+            class="clinic-button clinic-button--secondary"
+            type="button"
+          >
+            自定义诊断录入
+          </button>
+        </div>
+        <button
+          class="clinic-button clinic-button--secondary"
+          type="button"
+        >
+          确认签署当前诊断
+        </button>
+      </details>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="v4-dx-inline"
+      id="visit-section-diagnosis"
+    >
+      <div
+        class="v4-field-header-row"
+      >
+        <h3
+          class="v4-dx-title"
+        >
+          本次就诊临床诊断 (ICD-10)
+          <span
+            class="visually-hidden"
+          >
+            接诊临床诊断签署
+          </span>
+        </h3>
+        <span
+          class="visually-hidden"
+        >
+          <span
+            class="clinic-status clinic-status--warning"
+          >
+            待确认
+          </span>
+        </span>
+      </div>
+      <label
+        class="v4-dx-search"
+      >
+        选择常用诊断
+        <select>
+          <option
+            value=""
+          >
+            请医生主动选择诊断
+          </option>
+          <option
+            value="J06.9"
+          >
+            急性上呼吸道感染 (ICD-10: J06.9)
+          </option>
+          <option
+            value="I10"
+          >
+            原发性高血压 (ICD-10: I10)
+          </option>
+          <option
+            value="E11.9"
+          >
+            2型糖尿病 (ICD-10: E11.9)
+          </option>
+          <option
+            value="M10.9"
+          >
+            痛风 (ICD-10: M10.9)
+          </option>
+          <option
+            value="K29.7"
+          >
+            胃炎 (ICD-10: K29.7)
+          </option>
+          <option
+            value="J20.9"
+          >
+            急性支气管炎 (ICD-10: J20.9)
+          </option>
+        </select>
+      </label>
+      <div
+        class="v4-dx-golden-row"
+      >
+        <div
+          class="v4-dx-golden-search"
+        >
+          <span
+            aria-hidden="true"
+            class="v4-search-icon"
+          >
+            🔍
+          </span>
+          <input
+            class="v4-dx-search-input"
+            placeholder="输入诊断名称或编码（手工连续性，不代替正式签署）"
+            type="search"
+            value=""
+          />
+        </div>
+        <button
+          class="v4-dx-golden-pill"
+          title="点击签署确认为当前接诊诊断"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="v4-dx-pill-check"
+          >
+            ✓
+          </span>
+          <strong>
+            急性上呼吸道感染 (J06.9)
+          </strong>
+        </button>
+      </div>
+      <details>
+        <summary>
+          手动输入诊断编码
+        </summary>
+        <div
+          class="v4-dx-mode"
+        >
+          <button
+            class="clinic-button clinic-button--primary"
+            type="button"
+          >
+            常见门诊诊断
+          </button>
+          <button
+            class="clinic-button clinic-button--secondary"
+            type="button"
+          >
+            自定义诊断录入
+          </button>
+        </div>
+        <button
+          class="clinic-button clinic-button--secondary"
+          type="button"
+        >
+          确认签署当前诊断
+        </button>
+      </details>
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/workspace/EncounterDiagnosisPanel.test.tsx:416:38
+    414|   });
+    415|   fireEvent.click(screen.getByRole("button", { name: /急性上呼吸道感染/ }));
+    416|   const blockedNotice = await screen.findByText(/原诊断确认结果待核实/);
+       |                                      ^
+    417|   expect(blockedNotice.closest("details")).toBeNull();
+    418|   expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/workspace/EncounterDiagnosisPanel.test.tsx > a pre-write rejection during original recovery cannot clear an earlier uncertain result
+TestingLibraryElementError: Unable to find an element with the text: catalog temporarily unavailable. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="v4-dx-inline"
+      id="visit-section-diagnosis"
+    >
+      <div
+        class="v4-field-header-row"
+      >
+        <h3
+          class="v4-dx-title"
+        >
+          本次就诊临床诊断 (ICD-10)
+          <span
+            class="visually-hidden"
+          >
+            接诊临床诊断签署
+          </span>
+        </h3>
+        <span
+          class="visually-hidden"
+        >
+          <span
+            class="clinic-status clinic-status--warning"
+          >
+            待确认
+          </span>
+        </span>
+      </div>
+      <label
+        class="v4-dx-search"
+      >
+        选择常用诊断
+        <select>
+          <option
+            value=""
+          >
+            请医生主动选择诊断
+          </option>
+          <option
+            value="J06.9"
+          >
+            急性上呼吸道感染 (ICD-10: J06.9)
+          </option>
+          <option
+            value="I10"
+          >
+            原发性高血压 (ICD-10: I10)
+          </option>
+          <option
+            value="E11.9"
+          >
+            2型糖尿病 (ICD-10: E11.9)
+          </option>
+          <option
+            value="M10.9"
+          >
+            痛风 (ICD-10: M10.9)
+          </option>
+          <option
+            value="K29.7"
+          >
+            胃炎 (ICD-10: K29.7)
+          </option>
+          <option
+            value="J20.9"
+          >
+            急性支气管炎 (ICD-10: J20.9)
+          </option>
+        </select>
+      </label>
+      <div
+        class="v4-dx-golden-row"
+      >
+        <div
+          class="v4-dx-golden-search"
+        >
+          <span
+            aria-hidden="true"
+            class="v4-search-icon"
+          >
+            🔍
+          </span>
+          <input
+            class="v4-dx-search-input"
+            placeholder="输入诊断名称或编码（手工连续性，不代替正式签署）"
+            type="search"
+            value=""
+          />
+        </div>
+        <button
+          class="v4-dx-golden-pill"
+          title="点击签署确认为当前接诊诊断"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="v4-dx-pill-check"
+          >
+            ✓
+          </span>
+          <strong>
+            急性上呼吸道感染 (J06.9)
+          </strong>
+        </button>
+      </div>
+      <details>
+        <summary>
+          手动输入诊断编码
+        </summary>
+        <div
+          class="v4-dx-mode"
+        >
+          <button
+            class="clinic-button clinic-button--primary"
+            type="button"
+          >
+            常见门诊诊断
+          </button>
+          <button
+            class="clinic-button clinic-button--secondary"
+            type="button"
+          >
+            自定义诊断录入
+          </button>
+        </div>
+        <button
+          class="clinic-button clinic-button--secondary"
+          type="button"
+        >
+          确认签署当前诊断
+        </button>
+      </details>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="v4-dx-inline"
+      id="visit-section-diagnosis"
+    >
+      <div
+        class="v4-field-header-row"
+      >
+        <h3
+          class="v4-dx-title"
+        >
+          本次就诊临床诊断 (ICD-10)
+          <span
+            class="visually-hidden"
+          >
+            接诊临床诊断签署
+          </span>
+        </h3>
+        <span
+          class="visually-hidden"
+        >
+          <span
+            class="clinic-status clinic-status--warning"
+          >
+            待确认
+          </span>
+        </span>
+      </div>
+      <label
+        class="v4-dx-search"
+      >
+        选择常用诊断
+        <select>
+          <option
+            value=""
+          >
+            请医生主动选择诊断
+          </option>
+          <option
+            value="J06.9"
+          >
+            急性上呼吸道感染 (ICD-10: J06.9)
+          </option>
+          <option
+            value="I10"
+          >
+            原发性高血压 (ICD-10: I10)
+          </option>
+          <option
+            value="E11.9"
+          >
+            2型糖尿病 (ICD-10: E11.9)
+          </option>
+          <option
+            value="M10.9"
+          >
+            痛风 (ICD-10: M10.9)
+          </option>
+          <option
+            value="K29.7"
+          >
+            胃炎 (ICD-10: K29.7)
+          </option>
+          <option
+            value="J20.9"
+          >
+            急性支气管炎 (ICD-10: J20.9)
+          </option>
+        </select>
+      </label>
+      <div
+        class="v4-dx-golden-row"
+      >
+        <div
+          class="v4-dx-golden-search"
+        >
+          <span
+            aria-hidden="true"
+            class="v4-search-icon"
+          >
+            🔍
+          </span>
+          <input
+            class="v4-dx-search-input"
+            placeholder="输入诊断名称或编码（手工连续性，不代替正式签署）"
+            type="search"
+            value=""
+          />
+        </div>
+        <button
+          class="v4-dx-golden-pill"
+          title="点击签署确认为当前接诊诊断"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="v4-dx-pill-check"
+          >
+            ✓
+          </span>
+          <strong>
+            急性上呼吸道感染 (J06.9)
+          </strong>
+        </button>
+      </div>
+      <details>
+        <summary>
+          手动输入诊断编码
+        </summary>
+        <div
+          class="v4-dx-mode"
+        >
+          <button
+            class="clinic-button clinic-button--primary"
+            type="button"
+          >
+            常见门诊诊断
+          </button>
+          <button
+            class="clinic-button clinic-button--secondary"
+            type="button"
+          >
+            自定义诊断录入
+          </button>
+        </div>
+        <button
+          class="clinic-button clinic-button--secondary"
+          type="button"
+        >
+          确认签署当前诊断
+        </button>
+      </details>
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/workspace/EncounterDiagnosisPanel.test.tsx:455:16
+    453|   await screen.findByText(/原诊断确认结果待核实/);
+    454|   fireEvent.click(screen.getByRole("button", { name: "重新核对原确认" }));
+    455|   await screen.findByText("catalog temporarily unavailable");
+       |                ^
+    456|   expect(screen.getByLabelText("选择常用诊断")).toBeDisabled();
+    457|   expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  5 failed | 56 passed (61)
+   Start at  00:24:16
+   Duration  9.44s (transform 787ms, setup 1.88s, import 1.07s, tests 5.74s, environment 8.43s)
+
+undefined
+C:\Temp\c371\apps\doctor-web:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/api/diagnosis-catalog-api.test.ts src/workspace/FormalDiagnosisCatalogPicker.test.tsx src/workspace/EncounterDiagnosisPanel.test.tsx src/api/clinic-api.test.ts src/workspace/clinic-medical-profile.test.ts
+
+ RUN  v4.1.10 C:/Temp/c371/apps/doctor-web
+
+ ❯ src/workspace/FormalDiagnosisCatalogPicker.test.tsx (7 tests | 1 failed) 401ms
+   × clears the selected row when its server validity window expires 152ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/workspace/FormalDiagnosisCatalogPicker.test.tsx > clears the selected row when its server validity window expires
+AssertionError: expected last "vi.fn()" call to have been called with [ undefined ]
+
+- Expected
++ Received
+
+  [
+-   undefined,
++   {
++     "catalogSelection": {
++       "medicalProfileVersion": 3,
++       "sourceRow": 120,
++     },
++     "code": "K04.000",
++     "display": "合成测试诊断",
++     "system": "urn:ai-clinic:nhc-icd10-clinical:2.0",
++   },
+  ]
+
+ ❯ src/workspace/FormalDiagnosisCatalogPicker.test.tsx:69:22
+     67|     vi.advanceTimersByTime(1000);
+     68|   });
+     69|   expect(f.onSelect).toHaveBeenLastCalledWith(undefined);
+       |                      ^
+     70|   expect(screen.queryByRole("button", { name: /合成测试诊断/ })).toBeNull();
+     71|   expect(screen.getByText(/目录核验已到期/)).toBeInTheDocument();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 63 passed (64)
+   Start at  00:26:12
+   Duration  6.49s (transform 305ms, setup 1.61s, import 434ms, tests 1.18s, environment 7.24s)
+
+undefined
+C:\Temp\c371\apps\doctor-web:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/api/diagnosis-catalog-api.test.ts src/workspace/FormalDiagnosisCatalogPicker.test.tsx src/workspace/EncounterDiagnosisPanel.test.tsx src/api/clinic-api.test.ts src/workspace/clinic-medical-profile.test.ts
+
+
+Tool/fixture notes: acceptance pre-work-item Buffer serialized by helper was corrected to its original raw UTF-8 before successor use. Browser initial styling/HMR and duplicate native-dialog handler resolved by fresh session plus real tokens/UI styles; final evidence read from window result and raw screenshot hashes. No production code gates or assertions weakened.
+封存工具首轮：PowerShell内嵌node生成脚本的引号解析失败，未创建提交；随后的--base输出0路径只检查旧HEAD，非新候选证据。改用独立mjs工具，实际61路径封存后重新核需求。

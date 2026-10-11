@@ -1,0 +1,2 @@
+prettier 4 TS paths and ACI-0370 governance doc
+PRETTIER_EXIT=0

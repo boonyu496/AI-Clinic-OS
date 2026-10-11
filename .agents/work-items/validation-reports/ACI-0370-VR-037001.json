@@ -1,0 +1,126 @@
+{
+  "schema_version": "2.1.0",
+  "report_id": "VR-037001",
+  "work_item_id": "ACI-0370",
+  "risk_level": "HIGH",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL"
+  },
+  "implementation_principal": "codex@host",
+  "validation_principal": "verification-release@independent",
+  "approval_principal": "project_owner@ai-clinic-os",
+  "validation_mode": "MIXED",
+  "commit_or_tree_ref": "3879847cc0545f626b802b8841f406da545f1d23",
+  "commands": [
+    "FRESH detached review of 3879847c against parent 2774cc17; 51 pin paths raw/blob match",
+    "FRESH vitest 22 files 344 passed 0 skipped; isolated PostgreSQL 16.15 11 passed 0 skipped",
+    "FRESH tsc, eslint 4 paths, source lint, prettier, schema, governance, request fulfillment 30/51"
+  ],
+  "results": [
+    {
+      "command": "exact SHA and 51 path binding",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/scope.txt",
+        "integrity_sha256": "29bc77278e32dba005ceb41db26820f044091cef21f81fa8a479e9ec15056b74"
+      }
+    },
+    {
+      "command": "344 tests including different-role, future, expiry, and pre-FHIR role change",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/tests.txt",
+        "integrity_sha256": "9413729883cb7b78e2b54ee482ec33bb5334982fe426dc10e760129d79e483b0"
+      }
+    },
+    {
+      "command": "11 isolated PostgreSQL tests",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/pg-tests.txt",
+        "integrity_sha256": "835bf2c969a88e96a0671563e82525e9da7c0034a746aad4f983a7e948f3267e"
+      }
+    },
+    {
+      "command": "typecheck lint format schema governance ledger",
+      "status": "PASS",
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/typecheck.txt",
+        "integrity_sha256": "b433b11d2537104a166a46014381a3523c794a05de30a5780a8734285d7db051"
+      }
+    }
+  ],
+  "coverage": [
+    "Shared admitted rejects a cosign whose PractitionerRole differs from the current physician qualification",
+    "Search and confirmation fail before createCondition; a role change after intent I/O records FAILED and does not call FHIR",
+    "Matching role still confirms; future reviewedAt and expiry stay strict"
+  ],
+  "unverified_items": [
+    "No real physician qualification, personal catalog cosign, or source-use approval is configured",
+    "No doctor workspace selection UI, real FHIR writeback, or browser E2E",
+    "Shared ledger dependency and missing-evidence items remain outside this repair",
+    "Full W04 remains PARTIAL and go-live remains withheld; VR-036901 stays FAIL"
+  ],
+  "conclusion": "PASS",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/scope.txt",
+      "integrity_sha256": "29bc77278e32dba005ceb41db26820f044091cef21f81fa8a479e9ec15056b74"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/tests.txt",
+      "integrity_sha256": "9413729883cb7b78e2b54ee482ec33bb5334982fe426dc10e760129d79e483b0"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/pg-tests.txt",
+      "integrity_sha256": "835bf2c969a88e96a0671563e82525e9da7c0034a746aad4f983a7e948f3267e"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/pg-identity.txt",
+      "integrity_sha256": "02f84109a01305bd96f6862c6ac5dea1a8f582e67dd23dceba8a1b0f4fb85536"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/typecheck.txt",
+      "integrity_sha256": "b433b11d2537104a166a46014381a3523c794a05de30a5780a8734285d7db051"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/lint.txt",
+      "integrity_sha256": "e2249b6d5f0c67595f8f1420670cc6e8ca120469128580337a7318fe8d7f80fa"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/source-lint.txt",
+      "integrity_sha256": "13353c18c5d5942873473d7e9b45563848952e033059d6f7468cd5c98432566a"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/format.txt",
+      "integrity_sha256": "02ffd970bba4a1b73f6136adf845f5789ad2f25e177f6fc2140ce8ea4824a96d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/schema.txt",
+      "integrity_sha256": "fca0d18d4774e536629202c267eeca66bbf685ab8ec70fd91c97231c6332c371"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/governance.txt",
+      "integrity_sha256": "a25c3c44ec12eeb164d8165c960ff86c54dca69ac2aaf5bc6058f72a01be59da"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/work-items.txt",
+      "integrity_sha256": "c5c439ebfc077dea29483346e5a0d655d353fd83da4e0756aafccc2ecc27893d"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/handoffs.txt",
+      "integrity_sha256": "6b92cd0aa766b62c7aa96bb715f29cdc3d74639873bdcde52c5e4d1ac2471b65"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/sensitive.txt",
+      "integrity_sha256": "c294133eb6e9dbbe5963634768fb599c5ca1f77f6284eba48530e643f37b869f"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0370-VR-037001/ledger.txt",
+      "integrity_sha256": "ce1dd6c2b000f75e15db63cbbdc39770085f9a847283a96ee807125ed491fcb7"
+    }
+  ],
+  "integrity_sha256": "aeef6173532ca9a609f11bdc2737dbe1dd1d795a086c3d11c4ef25eca5914d9e"
+}

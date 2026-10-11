@@ -1,0 +1,3 @@
+$ node .agents/scripts/check-handoffs.mjs
+HANDOFF_CONTINUITY=PASS
+tasks=239

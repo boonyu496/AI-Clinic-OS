@@ -1,0 +1,66 @@
+{
+  "result": "PASS",
+  "url": "http://127.0.0.1:5191/",
+  "viewports": [
+    "1280x900",
+    "390x844"
+  ],
+  "page_identity": true,
+  "not_blank": true,
+  "framework_overlay": false,
+  "warnings": [],
+  "explicit_choice_no_write": true,
+  "exact_selection_transmitted": true,
+  "original_key_and_payload_retained": true,
+  "original_writes": 1,
+  "refresh_clears_selection": true,
+  "missing_cosign_blocked": true,
+  "wrong_version_blocked": true,
+  "late_search_isolated": true,
+  "late_confirm_isolated": true,
+  "mobile_overflow": false,
+  "evidence_level": "ACTUAL_COMPONENT_AND_TYPED_CLIENT_WITH_SYNTHETIC_HTTP_NOT_REAL_FHIR",
+  "browser_availability": "Browser plugin not available; existing Playwright CLI",
+  "expected_http_console_events": [
+    "503 original unknown outcome",
+    "409 missing cosign",
+    "409 wrong version"
+  ],
+  "runtime_errors": [],
+  "checked_screenshots": [
+    {
+      "path": "C:/Temp/aci0371/desktop-selected.png",
+      "sha256": "487940f93704bfe3040404eb4b7fe6fb59a5c73ae62c49dd225f87570124beb2"
+    },
+    {
+      "path": "C:/Temp/aci0371/unknown-blocked.png",
+      "sha256": "4386719d0a60f6567900efb141d48ffd9c6471e113ceb81cb7eb899d99cd6bc2"
+    },
+    {
+      "path": "C:/Temp/aci0371/mobile-materials-unavailable.png",
+      "sha256": "1b72a5750b76002ccefa83df2a09c015cc6db9c13f8d20d60e999f591b877d57"
+    },
+    {
+      "path": "C:/Temp/aci0371/mobile-late-response-isolated.png",
+      "sha256": "728eb1899c25345e7046a59de8f3e46f75c0da928e563c748e11ccf7d6c5caea"
+    }
+  ],
+  "harness_files": [
+    {
+      "path": "C:/Temp/aci0371-browser/index.html",
+      "sha256": "5d41f25369f70ea9d4596826066ffb960ec1861ab1c60c0a6d0e65ea1b9510b5"
+    },
+    {
+      "path": "C:/Temp/aci0371-browser/main.tsx",
+      "sha256": "c90a50570080e180a0d21b28594ee8f8442e0406d051dd804e0faf410cec412f"
+    },
+    {
+      "path": "C:/Temp/aci0371-browser/server.mjs",
+      "sha256": "5914d03da184099a73e21d5bc2bdf8d58c6aef1b0e92bee1a7fd423de3b8da62"
+    },
+    {
+      "path": "C:/Temp/aci0371-browser/driver.js",
+      "sha256": "786c64e30373884285fa0138fc05a7d3988a7ba864012e7c35b2c59269caa32f"
+    }
+  ]
+}

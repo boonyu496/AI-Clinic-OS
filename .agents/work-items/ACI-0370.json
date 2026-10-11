@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0370",
   "title": "W04目录会签当前医师角色绑定返修",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -91,12 +91,16 @@
     "integrity_sha256": "3fedfa1e974d4ac2a55712d03a64a07338e6014be4f353b16cb68ac831088068"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0370/owner-authorization.md",
-    "integrity_sha256": "12e1cb97b6f76306ccd31f68b4f6c7261d0fde13cf58a43fb5231dfe4ca431d0"
+    "uri": "repo://.agents/work-items/approvals/ACI-0370-owner-final-acceptance.json",
+    "integrity_sha256": "14863bfd63f623c8a19f0e5c8b7752ec52f1a9928a5252cb89ffe94bbeed35c2"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0370.json",
     "integrity_sha256": "038d9a07ecadb734bb7d4938b33bfc736afdaba1322ef4c6608ca1d29c21beed"
   },
-  "integrity_sha256": "463462bff7ffb0886631b796ef617e8749e3de5fb7c1cc1ebeba284a08a523e9"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0370-VR-037001.json",
+    "integrity_sha256": "5195c35f09864d94bd02b779d916461154142f807d2fd805d66e800cf45313d5"
+  },
+  "integrity_sha256": "968507bc016c8ca94a20c4db34cb965ea0efad8c3c88f6aca5f062d97b8d8147"
 }

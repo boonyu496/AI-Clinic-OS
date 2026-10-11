@@ -10,15 +10,182 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { EncounterDiagnosisPanel } from "./EncounterDiagnosisPanel";
 
 const confirmEncounterCondition = vi.fn();
+const listDiagnosisCatalogVersions = vi.fn();
+const searchFormalDiagnosisCatalog = vi.fn();
 
 vi.mock("../api/clinic-api", () => ({
   confirmEncounterCondition: (...args: unknown[]) =>
     confirmEncounterCondition(...args),
+  listDiagnosisCatalogVersions: (...args: unknown[]) =>
+    listDiagnosisCatalogVersions(...args),
+  searchFormalDiagnosisCatalog: (...args: unknown[]) =>
+    searchFormalDiagnosisCatalog(...args),
 }));
 
 afterEach(() => {
   cleanup();
-  vi.clearAllMocks();
+  vi.resetAllMocks();
+});
+
+describe("official catalog choice and original confirmation recovery", () => {
+  const release = {
+    id: "fixture-release",
+    version: 2,
+    datasetVersion: "SYNTHETIC-2022",
+    reviewStatus: "APPROVED",
+  };
+  const selection = {
+    releaseId: release.id,
+    releaseVersion: 2,
+    sourceSha256: "a".repeat(64),
+    previewSha256: "b".repeat(64),
+    datasetVersion: release.datasetVersion,
+    medicalProfileVersion: 3,
+    sourceRow: 120,
+    cosignId: "fixture-cosign",
+  };
+  const entry = {
+    system: "urn:ai-clinic:nhc-icd10-clinical:2.0",
+    code: "K04.000",
+    display: "合成完整目录诊断",
+    catalogSelection: selection,
+  };
+  const profile = {
+    configured: true,
+    medicineType: "WESTERN" as const,
+    rxModes: [],
+    knowledgeDomains: [],
+    safetyRulePacks: [],
+    knowledgeProfileId: "fixture",
+    diagnosisSystems: [entry.system],
+    unconfiguredBanner: null,
+    version: 3,
+    updatedAt: "2026-10-12T00:00:00Z",
+    updatedBy: "fixture-doctor",
+  };
+  async function choose() {
+    await screen.findByRole("option", { name: /SYNTHETIC-2022/ });
+    fireEvent.change(screen.getByLabelText("诊断目录版本"), {
+      target: { value: release.id },
+    });
+    fireEvent.change(screen.getByLabelText("完整目录名称或编码"), {
+      target: { value: "K04" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "检索目录" }));
+    fireEvent.click(
+      await screen.findByRole("button", { name: /合成完整目录诊断/ }),
+    );
+  }
+  function setup() {
+    window.confirm = vi.fn(() => true);
+    listDiagnosisCatalogVersions.mockResolvedValue([release]);
+    searchFormalDiagnosisCatalog.mockResolvedValue({
+      entries: [entry],
+      validUntil: "2099-01-01T00:00:00Z",
+    });
+    const onReadback = vi.fn();
+    const props = {
+      currentConfirmedConditions: [],
+      onConditionConfirmed: onReadback,
+      medicalProfile: profile,
+    };
+    const view = render(
+      <EncounterDiagnosisPanel {...props} encounterId="enc-a" />,
+    );
+    return { props, view, onReadback };
+  }
+  it("does not confirm on choice; explicit signature carries exact selection and unknown retry keeps it", async () => {
+    confirmEncounterCondition
+      .mockRejectedValueOnce(Error("unknown outcome"))
+      .mockResolvedValueOnce({});
+    const f = setup();
+    await choose();
+    expect(confirmEncounterCondition).not.toHaveBeenCalled();
+    fireEvent.click(
+      screen
+        .getAllByRole("button", { name: /合成完整目录诊断/ })
+        .find((b) => b.classList.contains("v4-dx-golden-pill"))!,
+    );
+    await screen.findByText(/原诊断确认结果待核实/);
+    expect(confirmEncounterCondition.mock.calls[0]?.[1]).toEqual({
+      code: [
+        { system: entry.system, code: entry.code, display: entry.display },
+      ],
+      catalogSelection: selection,
+    });
+    fireEvent.click(screen.getByRole("button", { name: "重新核对原确认" }));
+    await waitFor(() => expect(f.onReadback).toHaveBeenCalledOnce());
+    expect(confirmEncounterCondition.mock.calls[1]).toEqual(
+      confirmEncounterCondition.mock.calls[0],
+    );
+  });
+  it("refresh or encounter switch clears the selected complete-catalog row", async () => {
+    const f = setup();
+    await choose();
+    fireEvent.click(screen.getByRole("button", { name: "刷新目录" }));
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: "请先选择诊断" }),
+      ).toBeDisabled(),
+    );
+    await choose();
+    f.view.rerender(
+      <EncounterDiagnosisPanel {...f.props} encounterId="enc-b" />,
+    );
+    expect(screen.getByRole("button", { name: "请先选择诊断" })).toBeDisabled();
+  });
+  it("medical profile revision clears the complete-catalog selection", async () => {
+    const f = setup();
+    await choose();
+    f.view.rerender(
+      <EncounterDiagnosisPanel
+        {...f.props}
+        encounterId="enc-a"
+        medicalProfile={{ ...profile, version: 4 }}
+      />,
+    );
+    expect(screen.getByRole("button", { name: "请先选择诊断" })).toBeDisabled();
+  });
+  it("drops a late catalog confirmation after changing encounters", async () => {
+    let complete!: () => void;
+    confirmEncounterCondition.mockImplementationOnce(
+      () =>
+        new Promise<void>((resolve) => {
+          complete = resolve;
+        }),
+    );
+    const f = setup();
+    await choose();
+    fireEvent.click(
+      screen
+        .getAllByRole("button", { name: /合成完整目录诊断/ })
+        .find((b) => b.classList.contains("v4-dx-golden-pill"))!,
+    );
+    f.view.rerender(
+      <EncounterDiagnosisPanel {...f.props} encounterId="enc-b" />,
+    );
+    await act(async () => complete());
+    expect(f.onReadback).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: "请先选择诊断" })).toBeDisabled();
+  });
+  it("shows a definite wrong-version refusal, clears the choice and allows a new search", async () => {
+    confirmEncounterCondition.mockRejectedValueOnce(
+      Object.assign(Error("目录版本已变更"), {
+        code: "DIAGNOSIS_CATALOG_SELECTION_CONFLICT",
+      }),
+    );
+    setup();
+    await choose();
+    fireEvent.click(
+      screen
+        .getAllByRole("button", { name: /合成完整目录诊断/ })
+        .find((b) => b.classList.contains("v4-dx-golden-pill"))!,
+    );
+    await screen.findByText("目录版本已变更");
+    expect(screen.queryByText(/原诊断确认结果待核实/)).toBeNull();
+    expect(screen.getByRole("button", { name: "请先选择诊断" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "刷新目录" })).not.toBeDisabled();
+  });
 });
 
 describe("W04 diagnosis confirmation context isolation", () => {

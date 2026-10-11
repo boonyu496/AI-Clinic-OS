@@ -274,3 +274,5 @@ ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PRO
 [ACI-0369 W04受控同版目录检索与诊断确认](./governance/ACI-0369-W04-FORMAL-CATALOG-BINDING.md)：DRAFT软件后继；复用0365/0367/0368，真实启用/完整W04仍待。
 
 [ACI-0370目录会签角色返修](governance/ACI-0370-W04-COSIGN-ROLE-REPAIR.md)：DRAFT，VR036901 FAIL返修，新后继待独立复验。
+
+[ACI-0371医生工作台目录选择](governance/ACI-0371-W04-WORKSPACE-CATALOG.md)：DRAFT/IN_PROGRESS；前驱AP037001已接受，新UI独立复核另行。
