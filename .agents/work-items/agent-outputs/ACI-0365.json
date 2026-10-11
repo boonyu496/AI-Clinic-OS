@@ -20,7 +20,7 @@
       "issuer": "project_owner@ai-clinic-os",
       "policy_version": "1.0.0",
       "expires_at": "2026-10-18T16:00:00Z",
-      "scope_hash": "67fd68f8fffd274143e21eca75aba1fb2f0c2350c51d9ddd0cfae6a718998c84"
+      "scope_hash": "f4b770bdaf5d8fb998fe44caefedaafe8fc33238dabdacec92a0cd91701a561c"
     }
   },
   "message_id": "bf4c405b-1158-4529-809f-9adffecccf36",
@@ -39,7 +39,7 @@
     },
     {
       "uri": "repo://docs/governance/ACI-0365-W04-2022-SOURCE-SUCCESSOR.md",
-      "integrity_sha256": "94635640293c20c0ac82dd4e739332a5474fdeb7357815f70604136eee90f506",
+      "integrity_sha256": "b8d88054b19a64cf123058170e7f9e10ab441ebbe365cbbae75e93b824d3d07a",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA",
       "note": "W04 source successor only; no clinical activation."
@@ -83,7 +83,7 @@
     },
     {
       "uri": "repo://docs/governance/ACI-0365-W04-2022-SOURCE-SUCCESSOR.md",
-      "integrity_sha256": "94635640293c20c0ac82dd4e739332a5474fdeb7357815f70604136eee90f506",
+      "integrity_sha256": "b8d88054b19a64cf123058170e7f9e10ab441ebbe365cbbae75e93b824d3d07a",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA",
       "note": "W04 source successor only; no clinical activation."
@@ -130,7 +130,7 @@
     },
     "validation_principal_ref": {
       "uri": "repo://docs/governance/ACI-0365-W04-2022-SOURCE-SUCCESSOR.md",
-      "integrity_sha256": "94635640293c20c0ac82dd4e739332a5474fdeb7357815f70604136eee90f506",
+      "integrity_sha256": "b8d88054b19a64cf123058170e7f9e10ab441ebbe365cbbae75e93b824d3d07a",
       "kind": "spec",
       "classification": "NO_PATIENT_DATA",
       "note": "W04 source successor only; no clinical activation."
@@ -144,5 +144,5 @@
     },
     "separation_status": "NOT_RUNTIME_VERIFIED"
   },
-  "integrity_sha256": "8d78709109438e5b671240be729ec8547891eb5fa01bc60d66c9c0e81543d7b2"
+  "integrity_sha256": "d2b7121c1fe2278bb02c5147587dc4be14e06c417cd05592b2c0a7061c2596cc"
 }

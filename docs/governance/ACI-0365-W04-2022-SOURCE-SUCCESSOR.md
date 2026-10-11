@@ -1,6 +1,6 @@
 # ACI-0365 W04完整2022目录后继
 
-执行者codex@host；DRAFT / AWAITING_VALIDATION。V1 W04 / CLIN-01 / G1-02-D / B1。review_base为`d573da3acdcd586b3fbd930318e3a057755e2ddb`；末次提交Parent为`0433773090a2521fc062ec320fb56b1c3abe9dc7`。前驱W11 AP-036201及原0363/0364候选和报告保持。
+执行者codex@host；DRAFT / AWAITING_VALIDATION。V1 W04 / CLIN-01 / G1-02-D / B1。review_base为`d573da3acdcd586b3fbd930318e3a057755e2ddb`；末次提交Parent为`5ea6167b1cfb79298c0b26feba999852c53a0d33`。前驱W11 AP-036201及原0363/0364候选和报告保持。
 
 用户直接授权强制接管、继续任务，要求找到文件并复用旧代码。已保存原0364锁和共享状态；仅在独立工作树实施，共享业务/HEAD/index未改。2022原件已找回，本后继证据解除“未取得原件”条件，原0363 NOT_ACQUIRED是当时有限查找的历史记录，不能继续当作当前状态。
 
