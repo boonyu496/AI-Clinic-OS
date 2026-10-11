@@ -403,3 +403,6 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 - 2026-10-11T12:50:40.925Z | codex@host | ACI-0366 | W04接线准备AWAITING_VALIDATION；AP-036501来源接受，完整W04 PARTIAL | .agents/work-items/handoffs/ACI-0366.md
 
 - 2026-10-11T13:27:39.824Z | codex@host | ACI-0367 | W04范围暂存/医师审核/审计软件AWAITING_VALIDATION | .agents/work-items/handoffs/ACI-0367.md
+
+
+ACI-0368 | IN_PROGRESS | codex@host | W04正式确认来源字段拒绝前置 | .agents/work-items/handoffs/ACI-0368.md

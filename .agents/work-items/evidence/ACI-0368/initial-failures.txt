@@ -1,0 +1,2 @@
+Managed worktree creation failed due to Windows filename length; candidate untouched. Used short C:/Temp/c368 with command-scoped core.longpaths=true; no global setting change.
+Initial schema verifier rejected enriched WorkItem EvidenceRef fields; narrowed metadata references to declared uri/integrity_sha256 and resealed. No AP/VR/candidate source changed. First RED fixture lacked successful provider replies; fixture corrected without weakening assertions; both RED runs retained. Initial GREEN omitted local source paths:29 skipped; final explicit paths174/0skip.

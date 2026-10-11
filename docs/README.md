@@ -266,3 +266,6 @@ AP-036501接受ee2b5029完整2022 DRAFT预览；[W04运行接线差异准备](go
 ## ACI-0367 W04范围暂存与审核软件后继
 
 [诊所范围STAGED/显式医师审核/事务审计](governance/ACI-0367-W04-SCOPED-STAGING.md)（DRAFT/AWAITING_VALIDATION）已实施自测，复用已签收来源与现有代码。正式目录不可用、Condition后继及真实医师/使用依据待证，完整W04 PARTIAL。
+
+
+ACI-0368 W04正式确认来源字段拒绝与医师材料核查：DRAFT / IN_PROGRESS；见governance/ACI-0368-W04-CONDITION-SOURCE-GUARD.md。

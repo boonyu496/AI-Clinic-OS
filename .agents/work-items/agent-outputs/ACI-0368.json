@@ -1,0 +1,170 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0368",
+  "correlation_id": "930513cd-1c30-4002-9a99-9f11e92b302f",
+  "causation_id": "eaf90a1f-f605-4b16-ac86-d5c2087b83a1",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0368/owner-authorization.md",
+        "integrity_sha256": "86a9c119df4a20de5aeeebaa8e9a7b99d46c2a7ba16bc214b4d79c0270eb17d7",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-18T16:00:00Z",
+      "scope_hash": "a77ad43a9feaba022bda6af991fd620fc8d75f2ad39495d1e1c389a571d6a6c6"
+    }
+  },
+  "message_id": "d4853458-0363-4a68-a8a9-6f24ceb7bb2a",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://docs/governance/ACI-0368-W04-CONDITION-SOURCE-GUARD.md",
+      "integrity_sha256": "a2fcf427d8852482ba6a2ccaad5ef837c54756f66b8115494e7e096fdabeb9d4",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0368/tests.txt",
+      "integrity_sha256": "ae5f6102544ff0f35c32f974c403e99f14058af6a072fbb9995fc6647a92fc7d",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0368/red-tests.txt",
+      "integrity_sha256": "fd23534a119e3ca54da50a059e1c48ebf7f9745bc0fb3978b613ba9d6fe3a3ae",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0368/typecheck.txt",
+      "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0368/material-status.json",
+      "integrity_sha256": "7e49f407b06c3da5492ea2cdd0f7bb041acf07a06d74297618232950284cffb7",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0368-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0368-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "Condition/coding未知来源字段strict拒绝并在应用直调复验；12新反例/162现行回归（含原件）全部174通过0skip，typecheck通过。新医师私人提名与凭证收讫不自动授资格/会签；后继未激活目录。",
+  "artifacts": [
+    {
+      "uri": "repo://docs/governance/ACI-0368-W04-CONDITION-SOURCE-GUARD.md",
+      "integrity_sha256": "a2fcf427d8852482ba6a2ccaad5ef837c54756f66b8115494e7e096fdabeb9d4",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0368/tests.txt",
+      "integrity_sha256": "ae5f6102544ff0f35c32f974c403e99f14058af6a072fbb9995fc6647a92fc7d",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0368/red-tests.txt",
+      "integrity_sha256": "fd23534a119e3ca54da50a059e1c48ebf7f9745bc0fb3978b613ba9d6fe3a3ae",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0368/typecheck.txt",
+      "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0368/material-status.json",
+      "integrity_sha256": "7e49f407b06c3da5492ea2cdd0f7bb041acf07a06d74297618232950284cffb7",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ConditionSourceFieldRejection@ACI-0368"
+  ],
+  "risk_and_fallback": "IMPLEMENTED/TESTED自测，待独立复核；正式纳入/同release检索/Condition/FHIR/浏览器未做，完整W04 PARTIAL，GO_LIVE_WITHHELD。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "两类未知字段在HTTP和应用入口拒绝且不开意图/不调用FHIR；旧合法Condition/成功回读合同保持",
+      "复用原件/解析/STAGED版本和临床schema，无重复获取/第二套目录",
+      "新医师提名及两凭证收讫采用私人受控引用，不伪称当前诊所注册/本人会签",
+      "前驱AP036701/VR036701与候选冻结保全，后继自身须不同AI复核",
+      "相称临床/目录/授权/恢复回归、类型/治理/实际路径覆盖通过，真实FHIR/生产未验证明确保留"
+    ],
+    "blocked_by": [
+      "Independent successor review",
+      "Current clinic registration, physician cosign, source-use review and formal integration"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0368/tests.txt",
+      "integrity_sha256": "ae5f6102544ff0f35c32f974c403e99f14058af6a072fbb9995fc6647a92fc7d",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0368-W04-CONDITION-SOURCE-GUARD.md",
+      "integrity_sha256": "a2fcf427d8852482ba6a2ccaad5ef837c54756f66b8115494e7e096fdabeb9d4",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0368/owner-authorization.md",
+      "integrity_sha256": "86a9c119df4a20de5aeeebaa8e9a7b99d46c2a7ba16bc214b4d79c0270eb17d7",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "90767e8b1722ece335c47ef9b576ffbca745e6fe4cf1944962ff3f5dfa4d0079"
+}

@@ -548,3 +548,6 @@ AP-036501仅接受来源预览。ACI-0366完成现有代码差异与资料复用
 ## ACI-0367 W04范围暂存/审核软件候选
 
 复用0365已接受解析/pin和历史版本事务，完成scoped STAGED/显式医师审核/使用依据/审计与实际API/runtime，等待不同AI exact独立复核及所有者签收。完整W04 PARTIAL。人按ACI0367文档核资格、目录适用性和实际使用依据；软件后继才接同approved scoped release正式检索/Condition，真实FHIR/浏览器复验。现有来源不得重新获取/另造；无activate，不推进W06/发布。
+
+
+AP036701接受f23d3544的STAGED软件。0368先关闭Condition未知来源字段静默strip缺口，真实纳入和同release正式路径仍后继；不造资格/许可、不激活、不越W06。

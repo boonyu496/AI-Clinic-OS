@@ -92,3 +92,6 @@ NHC临床2.0来源DRAFT预览与WHO ICD-10正式目录分开；主码/附加码/
 ## ACI-0325 W04原确认结果回读软件后继
 
 原成功Condition仅按原意图幂等引用与resource ID/version、精确scope/Patient/Encounter及完整system+code恢复；失败不再写，敏感读取必需审计失败关闭。页面保留原键/请求，普通路径显示阻断与恢复，切就诊/配置丢弃旧响应。受控组件/HTTP和固定安全回归不代表真实FHIR/E2E。详见[ACI-0325](./governance/ACI-0325-W04-DIAGNOSIS-READBACK.md)。
+
+
+ACI-0368后继：Condition input的system/code/display及顶层闭集执行strict校验；未知来源字段拒绝且不建立写意图/调用FHIR。旧确认事实/精确回读与幂等合同不变，STAGED不可转正式。

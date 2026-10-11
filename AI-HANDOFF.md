@@ -22195,3 +22195,8 @@ Candidate 5ae261d429391dd603a10faf1c7e49f29300b2f7；Parent 5c71110d8aaf75b65c67
 - 35项新测试（10私有PG）和146项目录/临床/授权回归全通过无跳过，typecheck通过；原件35867行往返、跨诊所/租户、并发重试、审计失败回滚/读取阻断、真实PG未知提交回读及实际app端点。首轮环境/登记/校验失败保留，最终日志见evidence/ACI-0367。高风险后继待其他AI exact独立复核，实施自测非最终验收。
 - 变更只在隔离后继工作树；共享脏树业务/HEAD/index和已接受来源保全。Integration知识工作层/Medplum临床/ERP经营归属不变，无患者/FHIR/ERP/Provider操作、真实资料许可/医师签名或merge/push/deploy。
 - 完整W04 PARTIAL、GO_LIVE_WITHHELD；APPROVED仍STAGED、usableForFormalDiagnosis=false，无activate。人按治理文档3步骤核具资格医师、exact目录适用范围和来源实际用途依据；工程由AI整理接线，后继才接同approved scoped release的正式检索/Condition并做真实FHIR/浏览器验证。建议karpathy-guidelines与独立复核协议。
+
+
+## codex@host | 2026-10-11T14:38:33.351Z | ACI-0368 Condition来源字段拒绝软件自测
+
+AP036701接受前驱f23d3544；新候选strict schema与应用入口复验，4业务路径，无新依赖/API/迁移/数据库/患者操作。12反例RED到GREEN，最终174项/11文件全执行无skip与typecheck PASS；前驱冻结/凭证私人保全，真实资格/会签/用途/正式同版目录/FHIR/浏览器仍待。新后继待另一AI独立复核，完整W04 PARTIAL、GO_LIVE_WITHHELD。建议独立复核协议。

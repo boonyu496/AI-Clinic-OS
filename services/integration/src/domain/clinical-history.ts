@@ -22,19 +22,23 @@ export type ConditionVerificationStatus =
 export type ConditionClinicalStatus =
   "active" | "recurrence" | "relapse" | "inactive" | "remission" | "resolved";
 
-export const conditionCodingSchema = z.object({
-  system: z.string().trim().min(1),
-  code: z.string().trim().min(1),
-  display: z.string().trim().min(1).optional(),
-});
+export const conditionCodingSchema = z
+  .object({
+    system: z.string().trim().min(1),
+    code: z.string().trim().min(1),
+    display: z.string().trim().min(1).optional(),
+  })
+  .strict();
 
-export const conditionRecordInputSchema = z.object({
-  encounterId: z.string().trim().min(1),
-  code: z.array(conditionCodingSchema).min(1),
-  clinicalStatus: z.literal("active").default("active"),
-  verificationStatus: z.literal("confirmed").default("confirmed"),
-  note: z.string().trim().max(1000).optional(),
-});
+export const conditionRecordInputSchema = z
+  .object({
+    encounterId: z.string().trim().min(1),
+    code: z.array(conditionCodingSchema).min(1),
+    clinicalStatus: z.literal("active").default("active"),
+    verificationStatus: z.literal("confirmed").default("confirmed"),
+    note: z.string().trim().max(1000).optional(),
+  })
+  .strict();
 
 export type ConditionRecordInput = z.infer<typeof conditionRecordInputSchema>;
 

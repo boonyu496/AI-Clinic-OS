@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import {
   clinicalHistoryResourceIds,
+  conditionRecordInputSchema,
   projectClinicalHistory,
   type ClinicalHistoryView,
   type ConditionRecordInput,
@@ -311,6 +312,8 @@ export class ClinicalRecordApplicationService {
         false,
       );
     }
+    // Unsupported catalog provenance must fail, never fall back to legacy coding.
+    const condition = conditionRecordInputSchema.parse(input.condition);
     const medicalProfile = this.dependencies.clinicMedicalProfileRepository
       ? toClinicMedicalProfileView(
           await this.dependencies.clinicMedicalProfileRepository.find(
@@ -318,7 +321,7 @@ export class ClinicalRecordApplicationService {
           ),
         )
       : unconfiguredClinicMedicalProfileView;
-    for (const coding of input.condition.code) {
+    for (const coding of condition.code) {
       assertDiagnosisCodingAllowed({
         view: medicalProfile,
         system: coding.system,
@@ -334,7 +337,7 @@ export class ClinicalRecordApplicationService {
       ...input,
       operation,
       patientId: encounter.patientId,
-      payload: input.condition,
+      payload: condition,
     });
     if (intent.status === "SUCCEEDED") {
       return this.readSuccessfulConditionReplay(
@@ -355,7 +358,7 @@ export class ClinicalRecordApplicationService {
           patientId: encounter.patientId,
           actor: input.actor,
           condition: {
-            ...input.condition,
+            ...condition,
             encounterId: input.encounterId,
           },
           idempotencyReference: intent.idempotencyReference,

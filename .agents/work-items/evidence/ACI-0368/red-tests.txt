@@ -1,0 +1,198 @@
+
+ RUN  v4.1.10 C:/Temp/c368/services/integration
+
+ ❯ src/application/clinical-record-application-service.test.ts (34 tests | 2 failed | 32 skipped) 14ms
+     × rejects root metadata even when an internal caller bypasses HTTP 12ms
+     × rejects coding metadata even when an internal caller bypasses HTTP 2ms
+ ❯ src/routes/clinical-records.test.ts (32 tests | 10 failed | 22 skipped) 391ms
+     × rejects unsupported root field releaseId before any clinical write 248ms
+     × rejects unsupported root field catalogReference before any clinical write 28ms
+     × rejects unsupported root field sourceUseReceipt before any clinical write 21ms
+     × rejects unsupported root field usableForFormalDiagnosis before any clinical write 17ms
+     × rejects unsupported root field status before any clinical write 14ms
+     × rejects unsupported coding field catalogId before any clinical write 15ms
+     × rejects unsupported coding field catalogVersion before any clinical write 12ms
+     × rejects unsupported coding field current before any clinical write 10ms
+     × rejects unsupported coding field sourceRow before any clinical write 14ms
+     × rejects source metadata on a later coding instead of accepting the first legacy code 10ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/application/clinical-record-application-service.test.ts > ACI-0368 direct Condition source metadata rejection > rejects root metadata even when an internal caller bypasses HTTP
+ FAIL  src/application/clinical-record-application-service.test.ts > ACI-0368 direct Condition source metadata rejection > rejects coding metadata even when an internal caller bypasses HTTP
+AssertionError: expected AppError: 临床写入结果暂时无法确认。请保留并继续使用原 Idempote… { …(3) } to match object { name: 'ZodError' }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "name": "ZodError",
++ AppError {
++   "name": "AppError",
+  }
+
+ ❯ src/application/clinical-record-application-service.test.ts:1057:8
+    1055|       context, actor, encounterId: "encounter-1", correlationId: "corr…
+    1056|       idempotencyKey: "source-guard-key", condition: condition as neve…
+    1057|     })).rejects.toMatchObject({ name: "ZodError" });
+       |        ^
+    1058|     expect(clinicalGateway.assertEncounterScope).not.toHaveBeenCalled(…
+    1059|     expect(repository.begin).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  src/routes/clinical-records.test.ts > ACI-0368 Condition source metadata rejection > rejects unsupported root field releaseId before any clinical write
+ FAIL  src/routes/clinical-records.test.ts > ACI-0368 Condition source metadata rejection > rejects unsupported root field catalogReference before any clinical write
+ FAIL  src/routes/clinical-records.test.ts > ACI-0368 Condition source metadata rejection > rejects unsupported root field sourceUseReceipt before any clinical write
+ FAIL  src/routes/clinical-records.test.ts > ACI-0368 Condition source metadata rejection > rejects unsupported root field usableForFormalDiagnosis before any clinical write
+ FAIL  src/routes/clinical-records.test.ts > ACI-0368 Condition source metadata rejection > rejects unsupported root field status before any clinical write
+ FAIL  src/routes/clinical-records.test.ts > ACI-0368 Condition source metadata rejection > rejects unsupported coding field catalogId before any clinical write
+ FAIL  src/routes/clinical-records.test.ts > ACI-0368 Condition source metadata rejection > rejects unsupported coding field catalogVersion before any clinical write
+ FAIL  src/routes/clinical-records.test.ts > ACI-0368 Condition source metadata rejection > rejects unsupported coding field current before any clinical write
+ FAIL  src/routes/clinical-records.test.ts > ACI-0368 Condition source metadata rejection > rejects unsupported coding field sourceRow before any clinical write
+AssertionError: expected 500 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 500
+
+ ❯ src/routes/clinical-records.test.ts:706:35
+    704|     try {
+    705|       const response = await app.inject({ method: "POST", url: "/v1/en…
+    706|       expect(response.statusCode).toBe(400);
+       |                                   ^
+    707|       expect(response.json().error.code).toBe("VALIDATION_ERROR");
+    708|       expect(assertEncounterScope).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  src/routes/clinical-records.test.ts > ACI-0368 Condition source metadata rejection > rejects source metadata on a later coding instead of accepting the first legacy code
+AssertionError: expected 503 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 503
+
+ ❯ src/routes/clinical-records.test.ts:724:35
+    722|         ] },
+    723|       });
+    724|       expect(response.statusCode).toBe(400);
+       |                                   ^
+    725|       expect(response.json().error.code).toBe("VALIDATION_ERROR");
+    726|       expect(createCondition).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  12 failed | 54 skipped (66)
+   Start at  22:34:19
+   Duration  2.39s (transform 1.36s, setup 0ms, import 2.05s, tests 406ms, environment 0ms)
+
+undefined
+C:\Temp\c368\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/application/clinical-record-application-service.test.ts src/routes/clinical-records.test.ts -t ACI-0368
+
+ RUN  v4.1.10 C:/Temp/c368/services/integration
+
+ ❯ src/application/clinical-record-application-service.test.ts (34 tests | 2 failed | 32 skipped) 12ms
+     × rejects root metadata even when an internal caller bypasses HTTP 10ms
+     × rejects coding metadata even when an internal caller bypasses HTTP 1ms
+ ❯ src/routes/clinical-records.test.ts (32 tests | 10 failed | 22 skipped) 325ms
+     × rejects unsupported root field releaseId before any clinical write 184ms
+     × rejects unsupported root field catalogReference before any clinical write 24ms
+     × rejects unsupported root field sourceUseReceipt before any clinical write 20ms
+     × rejects unsupported root field usableForFormalDiagnosis before any clinical write 20ms
+     × rejects unsupported root field status before any clinical write 14ms
+     × rejects unsupported coding field catalogId before any clinical write 15ms
+     × rejects unsupported coding field catalogVersion before any clinical write 13ms
+     × rejects unsupported coding field current before any clinical write 10ms
+     × rejects unsupported coding field sourceRow before any clinical write 14ms
+     × rejects source metadata on a later coding instead of accepting the first legacy code 9ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/application/clinical-record-application-service.test.ts > ACI-0368 direct Condition source metadata rejection > rejects root metadata even when an internal caller bypasses HTTP
+ FAIL  src/application/clinical-record-application-service.test.ts > ACI-0368 direct Condition source metadata rejection > rejects coding metadata even when an internal caller bypasses HTTP
+AssertionError: promise resolved "{ id: 'condition-source-guard', …(1) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "id": "condition-source-guard",
++   "version": "1",
+  }
+
+ ❯ src/application/clinical-record-application-service.test.ts:1057:8
+    1055|       context, actor, encounterId: "encounter-1", correlationId: "corr…
+    1056|       idempotencyKey: "source-guard-key", condition: condition as neve…
+    1057|     })).rejects.toMatchObject({ name: "ZodError" });
+       |        ^
+    1058|     expect(clinicalGateway.assertEncounterScope).not.toHaveBeenCalled(…
+    1059|     expect(repository.begin).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  src/routes/clinical-records.test.ts > ACI-0368 Condition source metadata rejection > rejects unsupported root field releaseId before any clinical write
+ FAIL  src/routes/clinical-records.test.ts > ACI-0368 Condition source metadata rejection > rejects unsupported root field catalogReference before any clinical write
+ FAIL  src/routes/clinical-records.test.ts > ACI-0368 Condition source metadata rejection > rejects unsupported root field sourceUseReceipt before any clinical write
+ FAIL  src/routes/clinical-records.test.ts > ACI-0368 Condition source metadata rejection > rejects unsupported root field usableForFormalDiagnosis before any clinical write
+ FAIL  src/routes/clinical-records.test.ts > ACI-0368 Condition source metadata rejection > rejects unsupported root field status before any clinical write
+ FAIL  src/routes/clinical-records.test.ts > ACI-0368 Condition source metadata rejection > rejects unsupported coding field catalogId before any clinical write
+ FAIL  src/routes/clinical-records.test.ts > ACI-0368 Condition source metadata rejection > rejects unsupported coding field catalogVersion before any clinical write
+ FAIL  src/routes/clinical-records.test.ts > ACI-0368 Condition source metadata rejection > rejects unsupported coding field current before any clinical write
+ FAIL  src/routes/clinical-records.test.ts > ACI-0368 Condition source metadata rejection > rejects unsupported coding field sourceRow before any clinical write
+AssertionError: expected 200 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 200
+
+ ❯ src/routes/clinical-records.test.ts:706:35
+    704|     try {
+    705|       const response = await app.inject({ method: "POST", url: "/v1/en…
+    706|       expect(response.statusCode).toBe(400);
+       |                                   ^
+    707|       expect(response.json().error.code).toBe("VALIDATION_ERROR");
+    708|       expect(assertEncounterScope).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  src/routes/clinical-records.test.ts > ACI-0368 Condition source metadata rejection > rejects source metadata on a later coding instead of accepting the first legacy code
+AssertionError: expected 200 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 200
+
+ ❯ src/routes/clinical-records.test.ts:724:35
+    722|         ] },
+    723|       });
+    724|       expect(response.statusCode).toBe(400);
+       |                                   ^
+    725|       expect(response.json().error.code).toBe("VALIDATION_ERROR");
+    726|       expect(createCondition).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  12 failed | 54 skipped (66)
+   Start at  22:35:10
+   Duration  2.09s (transform 1.20s, setup 0ms, import 1.77s, tests 337ms, environment 0ms)
+
+undefined
+C:\Temp\c368\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/application/clinical-record-application-service.test.ts src/routes/clinical-records.test.ts -t ACI-0368
