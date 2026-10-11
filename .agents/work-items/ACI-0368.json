@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0368",
   "title": "W04正式诊断来源字段静默丢弃拒绝与医师材料核查",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -97,12 +97,16 @@
     "integrity_sha256": "350c1701ad502b36e75057b8e0cf822f7ded87651bf4dabc1b0119ad3ff6391e"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0368/owner-authorization.md",
-    "integrity_sha256": "86a9c119df4a20de5aeeebaa8e9a7b99d46c2a7ba16bc214b4d79c0270eb17d7"
+    "uri": "repo://.agents/work-items/approvals/ACI-0368-owner-final-acceptance.json",
+    "integrity_sha256": "6ec8b438adaf6479aeb88dadd4de347fceb4a0592d45fd39ad35cf1c9e5ae809"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0368.json",
     "integrity_sha256": "383bb972ac82a5759fa491e76f24162f235d8354697e580cce47d6a20c79fb90"
   },
-  "integrity_sha256": "7ca24b3b00cf74fa77a8699496a3fddc83e5ad888e791964ad67fb74d9dc4904"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0368-VR-036801.json",
+    "integrity_sha256": "91420b32fb4d1774949a4e37715402ebfb788fc0a112c455663b920d2bbe93e6"
+  },
+  "integrity_sha256": "c6c35fac58fa5e7ef83a591e302480208ea4fdeec8ca13015f5fad29fc5716e9"
 }

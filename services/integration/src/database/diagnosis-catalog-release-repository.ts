@@ -37,6 +37,7 @@ type Row = {
   imported_at: Date;
   reviewed_by: string | null;
   reviewed_at: Date | null;
+  source_use_receipt: SourceUseReceipt | null;
 };
 function release(row: Row): DiagnosisCatalogRelease {
   return {
@@ -278,7 +279,11 @@ export class PostgresDiagnosisCatalogReleaseRepository implements DiagnosisCatal
         await this.audit(sql, actor, "READ_PREVIEW", id, {
           previewSha256: row.preview_sha256,
         });
-        return { release: release(row), preview: row.preview };
+        return {
+          release: release(row),
+          preview: row.preview,
+          sourceUseReceipt: row.source_use_receipt,
+        };
       });
     } catch (error) {
       if (error instanceof AppError) throw error;

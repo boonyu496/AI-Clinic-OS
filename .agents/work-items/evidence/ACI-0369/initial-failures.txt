@@ -1,0 +1,129 @@
+Initial tsc exit2: Condition mapping type guard omitted Coding.version and exactOptionalPropertyTypes required display?:string|undefined. Corrected without changing tests.
+
+ RUN  v4.1.10 C:/Temp/c369/services/integration
+
+ ❯ src/adapters/medplum/medplum-clinical-catalog.test.ts (7 tests | 6 failed) 23ms
+   × FHIR contract preserves exact catalog provenance: missingVersion 7ms
+   × FHIR contract preserves exact catalog provenance: wrongVersion 2ms
+   × FHIR contract preserves exact catalog provenance: missingSelection 2ms
+   × FHIR contract preserves exact catalog provenance: wrongSelection 1ms
+   × FHIR contract preserves exact catalog provenance: wrongDisplay 1ms
+   × FHIR contract preserves exact catalog provenance: duplicateSelection 1ms
+ ❯ src/application/diagnosis-catalog-formal-service.test.ts (19 tests | 1 failed) 2051ms
+   × does not split compound/additional coding into a formal candidate 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/application/diagnosis-catalog-formal-service.test.ts > does not split compound/additional coding into a formal candidate
+TypeError: Cannot read properties of undefined (reading 'sourceRow')
+ ❯ src/application/diagnosis-catalog-formal-service.test.ts:39:103
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/adapters/medplum/medplum-clinical-catalog.test.ts > FHIR contract preserves exact catalog provenance: missingVersion
+ FAIL  src/adapters/medplum/medplum-clinical-catalog.test.ts > FHIR contract preserves exact catalog provenance: wrongVersion
+ FAIL  src/adapters/medplum/medplum-clinical-catalog.test.ts > FHIR contract preserves exact catalog provenance: missingSelection
+ FAIL  src/adapters/medplum/medplum-clinical-catalog.test.ts > FHIR contract preserves exact catalog provenance: wrongSelection
+ FAIL  src/adapters/medplum/medplum-clinical-catalog.test.ts > FHIR contract preserves exact catalog provenance: wrongDisplay
+ FAIL  src/adapters/medplum/medplum-clinical-catalog.test.ts > FHIR contract preserves exact catalog provenance: duplicateSelection
+AssertionError: expected AppError: 临床数据平台返回了不符合已批准契约的资源。 { …(3) } to match object { Object (code) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "CLINICAL_PLATFORM_RESPONSE_INVALID",
++ AppError {
++   "code": "CLINICAL_PLATFORM_INVALID_RESPONSE",
+  }
+
+ ❯ src/adapters/medplum/medplum-clinical-catalog.test.ts:26:29
+     24|     expect(submitted!.extension![0]!.url).toBe(CONDITION_CATALOG_SELEC…
+     25|     expect(conditionalCreateCondition).toHaveBeenCalledOnce();
+     26|   }else await expect(result).rejects.toMatchObject({code:"CLINICAL_PLA…
+       |                             ^
+     27| });
+     28|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  7 failed | 63 passed (70)
+   Start at  23:14:19
+   Duration  3.56s (transform 2.03s, setup 0ms, import 5.42s, tests 4.81s, environment 0ms)
+
+undefined
+C:\Temp\c369\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/domain/diagnosis-catalog-admission.test.ts src/application/diagnosis-catalog-formal-service.test.ts src/application/clinical-record-catalog.test.ts src/routes/diagnosis-catalog-formal.test.ts src/adapters/diagnosis-code-catalog/physician-cosign-file.test.ts src/adapters/medplum/medplum-clinical-catalog.test.ts
+Fixture correction: official2022 rows all PRIMARY, compound is raw +/* code; select actual complex row. FHIR failure code matches existing CLINICAL_PLATFORM_INVALID_RESPONSE. Exported mock fixture return type made explicit for declaration portability.
+
+ RUN  v4.1.10 C:/Temp/c369/services/integration
+
+ ❯ src/database/diagnosis-catalog-release-repository.pg.test.ts (11 tests | 11 skipped) 2043ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/database/diagnosis-catalog-release-repository.pg.test.ts [ src/database/diagnosis-catalog-release-repository.pg.test.ts ]
+Error: Connection terminated unexpectedly
+ ❯ ../../node_modules/.pnpm/pg-pool@3.14.0_pg@8.23.0/node_modules/pg-pool/index.js:45:11
+ ❯ src/database/diagnosis-catalog-release-repository.pg.test.ts:44:5
+     42|   const admin = new Pool({ connectionString: url });
+     43|   try {
+     44|     await admin.query(`CREATE SCHEMA ${schema}`);
+       |     ^
+     45|   } finally {
+     46|     await admin.end();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  11 skipped (11)
+   Start at  23:22:02
+   Duration  4.35s (transform 1.19s, setup 0ms, import 2.08s, tests 2.04s, environment 0ms)
+
+undefined
+C:\Temp\c369\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/database/diagnosis-catalog-release-repository.pg.test.ts
+Test infra: WSL localhost forwarding refused; private bridge initially refused because pg_ctl restart preserved command-line -h127.0.0.1 overriding config. Restart only owned empty cluster with explicit loopback+WSL-IP bind, gateway-only hba, loopback Windows bridge. No production service touched. First restart lacked log file and capture timed out; fixed explicit -l. Node spawnSync corepack.cmd EINVAL corrected to PowerShell corepack invocation.
+
+ RUN  v4.1.10 C:/Temp/c369/services/integration
+
+ ❯ src/database/diagnosis-catalog-release-repository.pg.test.ts (11 tests | 1 failed) 27582ms
+   × ACI0369 reads actual stored use receipt and binds formal search/selection to immutable approved PG release 2539ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/database/diagnosis-catalog-release-repository.pg.test.ts > ACI0369 reads actual stored use receipt and binds formal search/selection to immutable approved PG release
+AppError: 请完成本诊所此目录版本的医师会签与现行资格核验。
+ ❯ DiagnosisCatalogFormalService.admitted src/application/diagnosis-catalog-formal-service.ts:143:13
+    141|     );
+    142|     if (!cosign)
+    143|       throw new AppError(
+       |             ^
+    144|         409,
+    145|         "DIAGNOSIS_PHYSICIAN_COSIGN_REQUIRED",
+ ❯ DiagnosisCatalogFormalService.search src/application/diagnosis-catalog-formal-service.ts:187:18
+ ❯ src/database/diagnosis-catalog-release-repository.pg.test.ts:166:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  23:23:01
+   Duration  29.82s (transform 1.16s, setup 0ms, import 2.03s, tests 27.58s, environment 0ms)
+
+undefined
+C:\Temp\c369\services\integration:
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command failed with exit code 1: vitest run src/database/diagnosis-catalog-release-repository.pg.test.ts
+PG functional test identified WSL DB clock 164ms ahead of Windows. The strict temporal production gate correctly rejected an instant synthetic cosign preceding DB review. Fixture now uses an explicit controlled clock based on persisted review time; production checks unchanged, no sleep/tolerance added.
+Checking formatting...
+[warn] services/integration/src/routes/diagnosis-catalog-formal.test.ts
+[warn] services/integration/src/application/clinical-record-catalog.test.ts
+[warn] services/integration/src/application/diagnosis-catalog-formal.test-fixtures.ts
+[warn] Code style issues found in 3 files. Run Prettier with --write to fix.
+Three new fixture files required final Prettier pass; corrected style only. Private bridge stdin unavailable in non-PTY; stopped only process with exact owned script command line; test DB stopped and audit schema retained.

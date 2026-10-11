@@ -339,3 +339,6 @@ KnowledgeReleaseProvenance及说明书原件/厂家/审核元数据为加法字�
 
 
 ACI-0368后继：Condition确认仅接受既有顶层及coding闭集字段，未知目录/来源/授权字段返回400 VALIDATION_ERROR，不能静默剥离后按旧6码写入；HTTP/应用共用schema，正式2022同版接线仍待准入。
+
+
+ACI-0369 DRAFT后继：GET /v1/diagnosis-catalog/releases/:releaseId/formal-codes?q=返回获准单一PRIMARY码及catalogSelection；现有Condition POST可携此strict选择，服务端用同一正式准入解析复核。请求不能传使用/会签授权；缺材料/错版/过期/跨clinic拒绝，原成功精确回读及unknown原键恢复保留。新收据配置只经受控发布，正式接口候选未启用。

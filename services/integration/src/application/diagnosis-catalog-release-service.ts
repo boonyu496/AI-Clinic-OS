@@ -27,12 +27,12 @@ import { AppError } from "../errors.js";
 
 export class DiagnosisCatalogReleaseService {
   constructor(
-    private readonly repository: DiagnosisCatalogReleaseRepository,
-    private readonly sourceUse?: SourceUseReceiptProvider,
-    private readonly now = () => new Date(),
+    protected readonly repository: DiagnosisCatalogReleaseRepository,
+    protected readonly sourceUse?: SourceUseReceiptProvider,
+    protected readonly now = () => new Date(),
   ) {}
 
-  private actor(
+  protected actor(
     principal: AuthenticatedPrincipal,
     input: ResourceScope,
     correlationId: string,

@@ -202,3 +202,6 @@ ACI0347_TEST_DATABASE_URL只指定独立本地合成PG；未设置时17项明确
 
 
 ACI-0368后继：12个未知来源字段反例覆盖顶层、coding和后续coding及应用直调；最终174项含真实原件解析全通过0skip。mock gateway的HTTP/应用证据不是FHIR E2E，PG历史证据不冒充本次新测试。
+
+
+ACI-0369 DRAFT后继：实际buildApp检索到Condition合同及Medplum transport反例验证同版和来源，合成资格/会签/用途仅测试fixture。原件复用不再下载；私有真PG证明目录存储/审核/用途回执和读审计边界，不能当真实医师/许可或FHIR/browser临床验收。

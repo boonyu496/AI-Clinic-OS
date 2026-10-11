@@ -1,4 +1,8 @@
 import { z } from "zod";
+import {
+  diagnosisCatalogSelectionSchema,
+  type DiagnosisCatalogSelection,
+} from "./diagnosis-catalog-admission.js";
 import type { AllergyDto, VitalSignDto } from "./clinical-records.js";
 
 export const clinicalHistoryAvailabilities = [
@@ -37,6 +41,7 @@ export const conditionRecordInputSchema = z
     clinicalStatus: z.literal("active").default("active"),
     verificationStatus: z.literal("confirmed").default("confirmed"),
     note: z.string().trim().max(1000).optional(),
+    catalogSelection: diagnosisCatalogSelectionSchema.optional(),
   })
   .strict();
 
@@ -48,7 +53,13 @@ export interface ConditionDto {
   encounterId?: string;
   clinicalStatus?: ConditionClinicalStatus;
   verificationStatus: ConditionVerificationStatus;
-  code: Array<{ system: string; code: string; display?: string }>;
+  code: Array<{
+    system: string;
+    code: string;
+    display?: string;
+    version?: string;
+  }>;
+  catalogSelection?: DiagnosisCatalogSelection;
   recordedDate?: string;
 }
 

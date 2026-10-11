@@ -95,3 +95,6 @@ NHC临床2.0来源DRAFT预览与WHO ICD-10正式目录分开；主码/附加码/
 
 
 ACI-0368后继：Condition input的system/code/display及顶层闭集执行strict校验；未知来源字段拒绝且不建立写意图/调用FHIR。旧确认事实/精确回读与幂等合同不变，STAGED不可转正式。
+
+
+ACI-0369 DRAFT后继：正式2022选择须exact catalogSelection；Integration服务端核版本/来源/行/代码/名称和两种实际材料门禁后显式确认，FHIR Condition保留Coding.version和受控来源extension。旧无选择的六码路径保持，临床事实不写目录库；未启用真实新目录，UI/真实FHIR仍待。

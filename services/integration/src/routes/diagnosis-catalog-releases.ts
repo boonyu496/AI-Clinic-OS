@@ -1,5 +1,6 @@
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
+import type { DiagnosisCatalogFormalService } from "../application/diagnosis-catalog-formal-service.js";
 import { DiagnosisCatalogReleaseService } from "../application/diagnosis-catalog-release-service.js";
 import {
   authorizationActionIds,
@@ -19,6 +20,7 @@ import {
 export interface DiagnosisCatalogReleaseRouteOptions extends AuthorizationGuardOptions {
   diagnosisCatalogReleaseRepository?: DiagnosisCatalogReleaseRepository;
   diagnosisSourceUseReceiptProvider?: SourceUseReceiptProvider;
+  diagnosisCatalogFormalService?: DiagnosisCatalogFormalService;
 }
 export function registerDiagnosisCatalogReleaseRoutes(
   app: FastifyInstance,
@@ -108,6 +110,33 @@ export function registerDiagnosisCatalogReleaseRoutes(
         .strict()
         .parse(request.query);
       return service().preview(principal, scope, request.id, releaseId, q);
+    },
+  );
+  app.get(
+    "/v1/diagnosis-catalog/releases/:releaseId/formal-codes",
+    async (request) => {
+      const { principal, scope } = await authorize(
+        request,
+        authorizationActionIds.CONDITION_CONFIRM,
+      );
+      const { releaseId } = params.parse(request.params);
+      const { q } = z
+        .object({ q: z.string().trim().min(1).max(100) })
+        .strict()
+        .parse(request.query);
+      if (!options.diagnosisCatalogFormalService)
+        throw new AppError(
+          503,
+          "DIAGNOSIS_CATALOG_UNCONFIGURED",
+          "正式诊断目录尚未配置。",
+        );
+      return options.diagnosisCatalogFormalService.search(
+        principal,
+        scope,
+        request.id,
+        releaseId,
+        q,
+      );
     },
   );
   app.post(

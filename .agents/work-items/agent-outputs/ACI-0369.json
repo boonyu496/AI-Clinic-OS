@@ -1,0 +1,218 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0369",
+  "correlation_id": "d5d6fba4-f88b-4f9b-b849-d5d2da2e6dc1",
+  "causation_id": "4b57714d-4801-47ac-b51f-36a3a7e956cc",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0369/owner-authorization.md",
+        "integrity_sha256": "9616a1f71dba71d41a9fb2c4dd717d956bcca7697cc8678de1a9bd42f5546200",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-18T16:00:00Z",
+      "scope_hash": "a77ad43a9feaba022bda6af991fd620fc8d75f2ad39495d1e1c389a571d6a6c6"
+    }
+  },
+  "message_id": "40fcde0a-2972-4761-a39a-0de56f534ff4",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://docs/governance/ACI-0369-W04-FORMAL-CATALOG-BINDING.md",
+      "integrity_sha256": "c85baf294fff19229acb7c4865a5cabfd42aeccaa63b1124f9e6da902c5a7113",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369/tests.txt",
+      "integrity_sha256": "fe73668eedb4850d810d56deab94ec69e1226eba2845e7fbf3c0f20f626f4631",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369/recovery-regressions.txt",
+      "integrity_sha256": "c26d880adc8bcb07a4b781c4c57ce36a6fc4a83ec7c707db5cbd6b296523e8a8",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369/pg-tests.txt",
+      "integrity_sha256": "6b78b5ddc9cc3590372439b04f45660acdc1a2e616b7a2b65ffaa5527d65e407",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369/pg-identity.json",
+      "integrity_sha256": "10483112fd71e17def0a07cad1484e4d932c2a563592851c0af20ae940ef176d",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369/typecheck.txt",
+      "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369/lint.txt",
+      "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369/checks.json",
+      "integrity_sha256": "4fe8fd5fce56bb25e80b5edc4895b6e791c2cb9adcabe282bf905dcde2b24006",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369/reuse-inventory.json",
+      "integrity_sha256": "211cfbd33075d3a34da43ac2de86e767b1c871928bdaf9764bc27da9e6a5e5e1",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0369-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0369-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "受控正式codes/Condition同版绑定后端已实施自测：347项/23文件0skip含11真PG，75新测试；前端/UI及真实FHIR/browser与材料未齐，不配置实际启用。",
+  "artifacts": [
+    {
+      "uri": "repo://docs/governance/ACI-0369-W04-FORMAL-CATALOG-BINDING.md",
+      "integrity_sha256": "c85baf294fff19229acb7c4865a5cabfd42aeccaa63b1124f9e6da902c5a7113",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369/tests.txt",
+      "integrity_sha256": "fe73668eedb4850d810d56deab94ec69e1226eba2845e7fbf3c0f20f626f4631",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369/recovery-regressions.txt",
+      "integrity_sha256": "c26d880adc8bcb07a4b781c4c57ce36a6fc4a83ec7c707db5cbd6b296523e8a8",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369/pg-tests.txt",
+      "integrity_sha256": "6b78b5ddc9cc3590372439b04f45660acdc1a2e616b7a2b65ffaa5527d65e407",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369/pg-identity.json",
+      "integrity_sha256": "10483112fd71e17def0a07cad1484e4d932c2a563592851c0af20ae940ef176d",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369/typecheck.txt",
+      "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369/lint.txt",
+      "integrity_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369/checks.json",
+      "integrity_sha256": "4fe8fd5fce56bb25e80b5edc4895b6e791c2cb9adcabe282bf905dcde2b24006",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369/reuse-inventory.json",
+      "integrity_sha256": "211cfbd33075d3a34da43ac2de86e767b1c871928bdaf9764bc27da9e6a5e5e1",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "contracts_produced": [
+    "ScopedFormalDiagnosisSelection@ACI-0369"
+  ],
+  "risk_and_fallback": "IMPLEMENTED/TESTED；只证明后端合同与真实隔离PG目录边界。本人会签/实际用途/现行资格、UI/真实FHIR/browser与发布仍待；旧手工路径保持。完整W04 PARTIAL、GO_LIVE_WITHHELD。",
+  "handoff": {
+    "next_agents": [
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "可信scope/具资格医师/medical profile与APPROVED release、用途和本人exact会签缺失或错版过期时拒绝",
+      "正式检索与Condition用同一版本/原始行/code/display，复合/伪造/混版拒绝；FHIR provenance与精确回读覆盖",
+      "已接受暂存/preview/旧六码及strict未知字段、临床写意图和原键恢复保持",
+      "复用原件与已有实现，不重复下载或导库；合成合同证据不升格真实临床",
+      "相称测试/类型/治理/路径覆盖通过，新候选交非实施者复核"
+    ],
+    "blocked_by": [
+      "Independent review",
+      "Actual physician cosign and source-use receipt; FHIR/browser"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369/checks.json",
+      "integrity_sha256": "4fe8fd5fce56bb25e80b5edc4895b6e791c2cb9adcabe282bf905dcde2b24006",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0369-W04-FORMAL-CATALOG-BINDING.md",
+      "integrity_sha256": "c85baf294fff19229acb7c4865a5cabfd42aeccaa63b1124f9e6da902c5a7113",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0369/owner-authorization.md",
+      "integrity_sha256": "9616a1f71dba71d41a9fb2c4dd717d956bcca7697cc8678de1a9bd42f5546200",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "70505d11fae938cea3ebdd956923cc7cfc903528949e4f877d98a56b114e05aa"
+}

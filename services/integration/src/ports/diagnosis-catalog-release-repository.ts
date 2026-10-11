@@ -27,6 +27,7 @@ export interface DiagnosisCatalogReleaseRepository {
   ): Promise<{
     release: DiagnosisCatalogRelease;
     preview: DiagnosisCatalogPreview;
+    sourceUseReceipt?: SourceUseReceipt | null;
   }>;
   review(
     operation: CatalogOperation,
@@ -34,4 +35,8 @@ export interface DiagnosisCatalogReleaseRepository {
     review: CatalogReview,
     sourceUse: SourceUseReceipt | null,
   ): Promise<CatalogOperationResult>;
+}
+
+export interface PhysicianCatalogCosignProvider {
+  read(scope: ResourceScope, releaseId: string): Promise<unknown>;
 }

@@ -1,0 +1,28 @@
+services/integration/src/domain/diagnosis-catalog-admission.ts 79ms
+services/integration/src/domain/diagnosis-catalog-admission.test.ts 7ms
+services/integration/src/ports/diagnosis-catalog-release-repository.ts 6ms (unchanged)
+services/integration/src/application/diagnosis-catalog-release-service.ts 26ms (unchanged)
+services/integration/src/application/diagnosis-catalog-formal-service.ts 19ms
+services/integration/src/application/diagnosis-catalog-formal-service.test.ts 17ms
+services/integration/src/database/diagnosis-catalog-release-repository.ts 24ms
+services/integration/src/routes/diagnosis-catalog-releases.ts 11ms
+services/integration/src/routes/diagnosis-catalog-formal.test.ts 14ms
+services/integration/src/domain/clinical-history.ts 11ms
+services/integration/src/application/clinical-record-application-service.ts 46ms
+services/integration/src/application/clinical-record-catalog.test.ts 9ms
+services/integration/src/routes/clinical-records.ts 26ms
+services/integration/src/app.ts 46ms
+services/integration/src/server.ts 22ms
+services/integration/src/adapters/diagnosis-code-catalog/physician-cosign-file.ts 3ms (unchanged)
+services/integration/src/adapters/diagnosis-code-catalog/physician-cosign-file.test.ts 4ms
+services/integration/src/adapters/diagnosis-code-catalog/README.md 40ms
+services/integration/src/adapters/medplum/medplum-clinical-gateway.ts 166ms
+services/integration/src/adapters/medplum/medplum-clinical-catalog.test.ts 5ms
+services/integration/src/application/diagnosis-catalog-formal.test-fixtures.ts 6ms
+services/integration/src/database/diagnosis-catalog-release-repository.pg.test.ts 27ms
+docs/governance/ACI-0369-W04-FORMAL-CATALOG-BINDING.md 46ms (unchanged)
+docs/governance/REQUEST-FULFILLMENT-LEDGER.json 110ms
+Checking formatting...
+All matched files use Prettier code style!
+Checking formatting...
+All matched files use Prettier code style!

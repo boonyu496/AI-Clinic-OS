@@ -406,3 +406,6 @@ ACI-0112～0119、ACI-0125～0132、ACI-0134、ACI-0139、ACI-0140、ACI-0142。
 
 
 ACI-0368 | IN_PROGRESS | codex@host | W04正式确认来源字段拒绝前置 | .agents/work-items/handoffs/ACI-0368.md
+
+
+ACI-0369 | IN_PROGRESS | codex@host | W04受控正式目录同版确认后端 | .agents/work-items/handoffs/ACI-0369.md

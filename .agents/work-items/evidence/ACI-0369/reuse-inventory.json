@@ -1,0 +1,13 @@
+{
+  "historical_commit": "8a5333bc4d2c3edbfc97c3e68c3d0d9022a8449c",
+  "historical_route_read": true,
+  "reused": [
+    "0365 pinned2022 original/preview/rank",
+    "0367 scoped immutable reviewed release and transaction/read audit",
+    "0368 strict schema",
+    "existing clinical intents/Medplum gateway/success exact read/recovery"
+  ],
+  "not_reused": "global active code path without scoped repository",
+  "source_redownloaded": false,
+  "real_receipts_generated": false
+}

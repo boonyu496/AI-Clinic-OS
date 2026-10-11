@@ -22200,3 +22200,15 @@ Candidate 5ae261d429391dd603a10faf1c7e49f29300b2f7；Parent 5c71110d8aaf75b65c67
 ## codex@host | 2026-10-11T14:38:33.351Z | ACI-0368 Condition来源字段拒绝软件自测
 
 AP036701接受前驱f23d3544；新候选strict schema与应用入口复验，4业务路径，无新依赖/API/迁移/数据库/患者操作。12反例RED到GREEN，最终174项/11文件全执行无skip与typecheck PASS；前驱冻结/凭证私人保全，真实资格/会签/用途/正式同版目录/FHIR/浏览器仍待。新后继待另一AI独立复核，完整W04 PARTIAL、GO_LIVE_WITHHELD。建议独立复核协议。
+
+## codex@host | 2026-10-11T15:29:23.328Z | ACI-0369正式同版目录后端自测
+
+- 状态：IMPLEMENTED/TESTED，自身AWAITING_VALIDATION；0368 AP036801已接受/冻结，未改旧候选。
+- 范围：复用原件/源码，新增服务端医师exact会签门禁、正式codes和Condition selection绑定，FHIR version/provenance/精确回读；scoped审核/用途/不可变/读取审计和临床写意图沿用。22业务文件，无SQL/依赖/迁移变更。患者事实唯一归Medplum，目录不存患者，无ERP边界变更。
+- 验证：345项/23文件全部PASS、0skip（73新增，272回归；11真PG含1新同版检索测试），typecheck/lint通过，治理/候选封存随后核。PG新空集群已停止，保留审计；初轮连接/fixture/严格时钟问题保留证据，不篡改失败测试。
+- 剩余：本人exact会签/实际用途与当前诊所资格均未核；软件未配置实际启用、UI选择接线/真实FHIR/browser待。新exact需不同AI独立复核，再owner；完整W04 PARTIAL、GO_LIVE_WITHHELD，无merge/push/deploy。建议独立复核制度与karpathy-guidelines。
+
+
+## codex@host | 2026-10-11T15:35:55.109Z | ACI-0369 FHIR边界最后复验
+
+新加FHIR调用前第二次同版准入检查，覆盖遇诊/写意图I/O之后会签撤回和用途到期；无FHIR写的失败记FAILED，不确定审计保留原键恢复。最终18文件300、恢复4文件36、私有PG1文件11，共347/23文件0skip（75新+272回归），typecheck/lint再次通过。未改SQL、实际配置、UI或旧候选；新后继仍待独立复核。

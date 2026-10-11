@@ -18,6 +18,9 @@ import type {
 } from "../domain/authorization.js";
 import { buildApp } from "../app.js";
 import { resolveClinicalWriteRuntime } from "../clinical-write-runtime.js";
+import { DiagnosisCatalogFormalService } from "../application/diagnosis-catalog-formal-service.js";
+import { formalFixture } from "../application/diagnosis-catalog-formal.test-fixtures.js";
+import { hashCanonicalJson } from "../domain/canonical-json-hash.js";
 
 // Explicit opt-in test cluster and stored public source; absence is an error for this suite.
 let pool: Pool,
@@ -105,6 +108,102 @@ const review = {
   reason: "SYNTHETIC SOFTWARE TEST ONLY",
   expectedVersion: 1,
 } as const;
+it("ACI0369 reads actual stored use receipt and binds formal search/selection to immutable approved PG release", async () => {
+  const f = fixture(),
+    test = formalFixture(),
+    uses = { read: async () => receiptValue };
+  const receiptValue = receipt(f.scope);
+  const staged = await f.stage();
+  const reviewed = await new DiagnosisCatalogReleaseService(
+    f.repository,
+    uses,
+  ).review(
+    f.principal,
+    f.scope,
+    "fixture-review-0369",
+    "review-key-0369",
+    staged.release.id,
+    review,
+  );
+  const stored = await f.repository.read(
+    {
+      id: f.principal.id,
+      role: "DOCTOR",
+      scope: f.scope,
+      correlationId: "fixture-read-0369",
+    },
+    staged.release.id,
+  );
+  expect(stored.sourceUseReceipt).toEqual(receiptValue);
+  const profile = { ...test.profile, ...f.scope };
+  const principal = {
+    ...f.principal,
+    clinicalQualifications: [
+      {
+        ...f.scope,
+        type: "PHYSICIAN" as const,
+        active: true,
+        practitionerReference: "PractitionerRole/SYNTHETIC-role",
+      },
+    ],
+  };
+  const cosign = {
+    ...test.cosign,
+    scope: f.scope,
+    releaseId: staged.release.id,
+    releaseVersion: reviewed.release.version,
+    reviewedBy: principal.id,
+    reviewedAt: new Date(
+      Math.max(Date.now(), Date.parse(reviewed.release.reviewedAt!)) + 1000,
+    ).toISOString(),
+    sourceUseReceiptSha256: hashCanonicalJson(receiptValue),
+  };
+  test.profiles.find.mockResolvedValue(profile);
+  const service = new DiagnosisCatalogFormalService(
+    f.repository,
+    uses,
+    { read: async () => cosign },
+    test.profiles,
+    () => new Date(cosign.reviewedAt),
+  );
+  const result = await service.search(
+    principal,
+    f.scope,
+    "fixture-formal-search-0369",
+    staged.release.id,
+    test.row.mainCode,
+  );
+  const selected = result.entries.find((e) => e.code === test.row.mainCode)!;
+  expect(selected.catalogSelection).toMatchObject({
+    releaseId: staged.release.id,
+    releaseVersion: 2,
+    sourceRow: test.row.sourceRow,
+    cosignId: cosign.id,
+  });
+  await expect(
+    service.assertSelection(
+      principal,
+      f.scope,
+      "fixture-formal-confirm-0369",
+      selected.catalogSelection,
+      [
+        {
+          system: selected.system,
+          code: selected.code,
+          display: selected.display,
+        },
+      ],
+      "PractitionerRole/SYNTHETIC-role",
+    ),
+  ).resolves.toBeUndefined();
+  const audits = await pool.query(
+    "SELECT action FROM scoped_diagnosis_catalog_audit WHERE tenant_id=$1 AND clinic_id=$2 AND release_id=$3",
+    [f.scope.tenantId, f.scope.clinicId, staged.release.id],
+  );
+  expect(audits.rows.filter((e) => e.action === "READ_PREVIEW")).toHaveLength(
+    4,
+  );
+}, 30000);
 it("stages every source row and preserves raw codes, version and warnings", async () => {
   const f = fixture();
   const staged = await f.stage();
