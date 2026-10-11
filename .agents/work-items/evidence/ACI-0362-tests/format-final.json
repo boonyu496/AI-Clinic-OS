@@ -1,0 +1,11 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "format:check"
+  ],
+  "exit_code": 1,
+  "seconds": 37.83,
+  "log": "repo://.agents/work-items/evidence/ACI-0362-tests/format-final.txt",
+  "infrastructure": "local"
+}

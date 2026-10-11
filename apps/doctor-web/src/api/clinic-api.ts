@@ -180,6 +180,9 @@ export interface CaptureRunView {
   commandIssuedAt: string;
   command?: CaptureCommandView;
   failureCode?:
+    | "CAPTURE_DRAFT_EMPTY"
+    | "CAPTURE_DRAFT_INVALID"
+    | "CAPTURE_DRAFT_UNAVAILABLE"
     | "CAPTURE_DEVICE_OFFLINE"
     | "CAPTURE_COMMAND_TIMEOUT"
     | "CAPTURE_ENCOUNTER_CHANGED"

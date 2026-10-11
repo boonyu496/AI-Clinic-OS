@@ -11,6 +11,7 @@ import { buildApp } from "../app.js";
 import { consentMaterialContentHash } from "../domain/clinical-scribe.js";
 import type { AuthenticatedPrincipal } from "../domain/authorization.js";
 import type { ClinicalGateway } from "../ports/clinical-gateway.js";
+import type { ScribeNoteDraftGenerator } from "../ports/scribe-note-draft-generator.js";
 
 const consentText =
   "合成测试：已告知本次问诊录音用途并可随时暂停、停止或撤回。";
@@ -68,12 +69,14 @@ function testApp(
   capture = new InMemoryClinicalScribeCaptureRepository(),
   clinicalGateway = gateway(),
   authenticatedPrincipal = principal(),
+  noteDraftGenerator?: ScribeNoteDraftGenerator,
 ) {
   const sessions = new InMemoryClinicalScribeRepository();
   const storage = new InMemoryEncryptedClinicalScribeStorage();
   const transcripts = new InMemoryClinicalScribeTranscriptRepository();
   return {
     capture,
+    transcripts,
     app: buildApp({
       clinicalGateway,
       principalResolver: {
@@ -101,7 +104,7 @@ function testApp(
             },
           ],
         }),
-      scribeNoteDraftGenerator: {
+      scribeNoteDraftGenerator: noteDraftGenerator ?? {
         classification: "SYNTHETIC_TEST_ONLY",
         generate: vi.fn().mockImplementation(async (input) => ({
           formalState: "DRAFT_AI_GENERATED",
@@ -124,6 +127,159 @@ function testApp(
 }
 
 describe("ACI-0226 remote clinical scribe capture", () => {
+  it("ACI-0362: second segment empty extraction retains transcript, stays DRAFTING and retries without ASR", async ({
+    onTestFinished,
+  }) => {
+    let generationCount = 0;
+    const generator: ScribeNoteDraftGenerator = {
+      classification: "SYNTHETIC_TEST_ONLY",
+      generate: vi.fn(async (input) => ({
+        formalState: "DRAFT_AI_GENERATED",
+        draftOnly: true,
+        provider: "SYNTHETIC_TEST_ONLY",
+        model: "empty-recovery-fixture",
+        modelVersion: "1",
+        fields:
+          ++generationCount === 2
+            ? []
+            : [
+                {
+                  field: "CHIEF_COMPLAINT",
+                  text: "合成待核对事实",
+                  sourceSpanIds: [input.spans[0]!.id],
+                  uncertaintyPreserved: false,
+                },
+              ],
+      })),
+    };
+    const asr = vi.spyOn(
+      SyntheticFakeAsrBatchTranscriptionProvider.prototype,
+      "transcribeBatch",
+    );
+    const { app } = testApp(undefined, undefined, undefined, generator);
+    onTestFinished(async () => {
+      asr.mockRestore();
+      await app.close();
+    });
+    const deviceId = randomUUID();
+    await app.inject({
+      method: "POST",
+      url: "/v1/clinical-scribe/capture-devices/arm",
+      headers,
+      payload: { deviceId },
+    });
+    await app.inject({
+      method: "POST",
+      url: `/v1/clinical-scribe/capture-devices/${deviceId}/heartbeat`,
+      headers,
+      payload: { microphoneReady: true },
+    });
+    const record = async (segment: number) => {
+      const started = await app.inject({
+        method: "POST",
+        url: "/v1/encounters/encounter-1/clinical-scribe/sessions",
+        headers: { ...headers, "idempotency-key": `segment-${segment}` },
+        payload: {
+          captureDeviceId: deviceId,
+          consent: {
+            materialVersion: material.version,
+            materialContentSha256: material.contentSha256,
+            subject: "PATIENT",
+            method: "VERBAL",
+            confirmedAt: new Date().toISOString(),
+            explicitlyConfirmed: true,
+          },
+        },
+      });
+      expect(started.statusCode).toBe(200);
+      const session = started.json().data.session;
+      const heartbeat = (state: string, commandVersion: number) =>
+        app.inject({
+          method: "POST",
+          url: `/v1/clinical-scribe/capture-devices/${deviceId}/heartbeat`,
+          headers,
+          payload: {
+            microphoneReady: true,
+            acknowledgement: { commandVersion, state, activeRecordingMs: 1000 },
+          },
+        });
+      expect((await heartbeat("RECORDING", 1)).statusCode).toBe(200);
+      const wav = encodePcm16MonoWav(new Float32Array(16000), 16000);
+      expect(
+        (
+          await app.inject({
+            method: "PUT",
+            url: `/v1/encounters/encounter-1/clinical-scribe/sessions/${session.id}/audio-chunks/0`,
+            headers,
+            payload: {
+              deviceId,
+              durationMs: 1000,
+              contentSha256: createHash("sha256").update(wav).digest("hex"),
+              base64: Buffer.from(wav).toString("base64"),
+            },
+          })
+        ).statusCode,
+      ).toBe(200);
+      expect(
+        (
+          await app.inject({
+            method: "POST",
+            url: `/v1/encounters/encounter-1/clinical-scribe/sessions/${session.id}/actions`,
+            headers: {
+              ...headers,
+              "idempotency-key": `stop-segment-${segment}`,
+            },
+            payload: { action: "STOP", expectedVersion: session.version },
+          })
+        ).statusCode,
+      ).toBe(200);
+      expect((await heartbeat("UPLOADING", 2)).statusCode).toBe(200);
+      const url = `/v1/encounters/encounter-1/clinical-scribe/sessions/${session.id}`;
+      const finalize = () =>
+        app.inject({
+          method: "POST",
+          url: `${url}/audio/finalize`,
+          headers,
+          payload: { deviceId },
+        });
+      return { url, finalize };
+    };
+    const first = await record(1);
+    expect((await first.finalize()).json().data.capture.state).toBe(
+      "DRAFT_READY",
+    );
+    const second = await record(2);
+    const failed = await second.finalize();
+    expect(failed.statusCode).toBe(422);
+    expect(failed.json().error.code).toBe("SCRIBE_NOTE_DRAFT_EMPTY");
+    const state = await app.inject({
+      method: "GET",
+      url: `${second.url}/capture`,
+      headers,
+    });
+    expect(state.json().data.capture.state).toBe("DRAFTING");
+    expect(state.json().data.capture.failureCode).toBe("CAPTURE_DRAFT_EMPTY");
+    const transcript = await app.inject({
+      method: "GET",
+      url: `${second.url}/transcript`,
+      headers,
+    });
+    expect(transcript.json().data.transcript.spans).toHaveLength(1);
+    const noDraft = await app.inject({
+      method: "GET",
+      url: `${second.url}/note-draft`,
+      headers,
+    });
+    expect(noDraft.json().data.noteDraft).toBeNull();
+    const recovered = (await second.finalize()).json().data.capture;
+    expect(recovered.state).toBe("DRAFT_READY");
+    expect(recovered.failureCode).toBeUndefined();
+    expect(asr).toHaveBeenCalledTimes(2);
+    expect(generator.generate).toHaveBeenCalledTimes(3);
+    const replay = await second.finalize();
+    expect(replay.json().data.replayed).toBe(true);
+    expect(generator.generate).toHaveBeenCalledTimes(3);
+  });
   it("arms, records, uploads contiguous WAV, finalizes once, and exposes only a draft", async () => {
     const { app } = testApp();
     const deviceId = randomUUID();

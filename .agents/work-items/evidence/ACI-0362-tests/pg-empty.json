@@ -1,0 +1,16 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--filter",
+    "@ai-clinic/integration",
+    "exec",
+    "vitest",
+    "run",
+    "src/database/clinical-scribe-transcript.postgres.test.ts"
+  ],
+  "exit_code": 1,
+  "seconds": 2.84,
+  "log": "repo://.agents/work-items/evidence/ACI-0362-tests/pg-empty.txt",
+  "infrastructure": "private real PostgreSQL wire stream"
+}

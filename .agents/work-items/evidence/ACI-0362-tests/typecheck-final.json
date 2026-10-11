@@ -1,0 +1,11 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "typecheck"
+  ],
+  "exit_code": 0,
+  "seconds": 21.2,
+  "log": "repo://.agents/work-items/evidence/ACI-0362-tests/typecheck-final.txt",
+  "infrastructure": "local"
+}

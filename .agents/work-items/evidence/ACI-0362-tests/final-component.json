@@ -1,0 +1,16 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--filter",
+    "@ai-clinic/doctor-web",
+    "exec",
+    "vitest",
+    "run",
+    "RemoteClinicalScribeCard"
+  ],
+  "exit_code": 0,
+  "seconds": 9.02,
+  "log": "repo://.agents/work-items/evidence/ACI-0362-tests/final-component.txt",
+  "infrastructure": "local"
+}

@@ -86,13 +86,21 @@ function domainError(error: unknown): AppError {
     });
   }
   if (error instanceof ScribeNoteDraftGeneratorError) {
-    return new AppError(503, error.code, error.message, error.retryable, {
-      cause: error.detailCode
-        ? Object.assign(new Error(error.detailCode), {
-            code: error.detailCode,
-          })
-        : error,
-    });
+    return new AppError(
+      503,
+      error.code,
+      error.detailCode === "LLM_NO_EXTRACTABLE_FACTS"
+        ? "未提炼到可用病历事实。转写仍可核对，请继续手工病历或明确重试提炼。"
+        : error.message,
+      error.retryable,
+      {
+        cause: error.detailCode
+          ? Object.assign(new Error(error.detailCode), {
+              code: error.detailCode,
+            })
+          : error,
+      },
+    );
   }
   return error instanceof AppError
     ? error

@@ -76,6 +76,7 @@ export class ClinicalScribeTranscriptDomainError extends Error {
       | "TRANSCRIPT_REVISION_INVALID"
       | "SCRIBE_NOTE_DRAFT_NOT_WORKING_LAYER"
       | "SCRIBE_NOTE_DRAFT_FIELD_FORBIDDEN"
+      | "SCRIBE_NOTE_DRAFT_EMPTY"
       | "SCRIBE_NOTE_DRAFT_SOURCE_INVALID",
     message: string,
   ) {
@@ -234,7 +235,20 @@ export function validateScribeNoteDraftCandidate(
       "AI 病历只能作为 DRAFT_AI_GENERATED 工作层草稿。",
     );
   }
-  const spanIds = new Set(transcript.spans.map((span) => span.id));
+  if (!Array.isArray(candidate.fields) || !candidate.fields.length) {
+    throw new ClinicalScribeTranscriptDomainError(
+      "SCRIBE_NOTE_DRAFT_EMPTY",
+      "未提炼到可用病历事实。转写仍可核对，请继续手工病历或明确重试提炼。",
+    );
+  }
+  const spanIds = new Set(
+    transcript.spans
+      .filter(
+        (span) =>
+          span.uncertainty !== "UNRECOGNIZED" && span.revisedText.trim(),
+      )
+      .map((span) => span.id),
+  );
   const fields: ScribeNoteDraftField[] = candidate.fields.map((field) => {
     if (prohibitedDraftFields.has(field.field)) {
       throw new ClinicalScribeTranscriptDomainError(
@@ -250,7 +264,16 @@ export function validateScribeNoteDraftCandidate(
         "AI 草稿字段不在允许的工作层范围内。",
       );
     }
-    if (field.sourceSpanIds.some((id) => !spanIds.has(id))) {
+    if (!field.text.trim()) {
+      throw new ClinicalScribeTranscriptDomainError(
+        "SCRIBE_NOTE_DRAFT_EMPTY",
+        "提炼字段为空，请核对转写后继续手工病历。",
+      );
+    }
+    if (
+      !field.sourceSpanIds.length ||
+      field.sourceSpanIds.some((id) => !spanIds.has(id))
+    ) {
       throw new ClinicalScribeTranscriptDomainError(
         "SCRIBE_NOTE_DRAFT_SOURCE_INVALID",
         "AI 草稿必须引用当前转写中的原文片段。",
@@ -260,7 +283,13 @@ export function validateScribeNoteDraftCandidate(
       field: field.field as ScribeNoteDraftFieldName,
       text: field.text,
       sourceSpanIds: field.sourceSpanIds,
-      uncertaintyPreserved: field.uncertaintyPreserved,
+      uncertaintyPreserved:
+        field.uncertaintyPreserved ||
+        transcript.spans.some(
+          (span) =>
+            field.sourceSpanIds.includes(span.id) &&
+            (span.speaker === "UNKNOWN" || span.uncertainty !== "NONE"),
+        ),
     };
   });
   return {

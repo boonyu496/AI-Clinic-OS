@@ -26,6 +26,7 @@ import {
   type ScribeWorkingNoteAdoptionOptions,
 } from "./clinical-scribe/working-note-facts";
 import { generateQrSvg } from "./clinical-scribe/qr-code-svg";
+import { RemoteClinicalScribeTranscriptPreview } from "./RemoteClinicalScribeCard.transcript-preview";
 
 function requestKey(prefix: string): string {
   return `${prefix}:${crypto.randomUUID()}`;
@@ -69,7 +70,9 @@ function captureLabel(
     PAUSED: `已暂停 ${formatDuration(capture.activeRecordingMs)}`,
     UPLOADING: "上传尾片",
     TRANSCRIBING: "正在转写",
-    DRAFTING: "正在结构化提炼",
+    DRAFTING: capture.failureCode?.startsWith("CAPTURE_DRAFT_")
+      ? "提炼未完成 · 可核对转写或重试"
+      : "正在结构化提炼",
     DRAFT_READY: "提炼草稿就绪",
     INTERRUPTED: "采音已中断",
     FAILED: "处理失败",
@@ -131,7 +134,9 @@ export function RemoteClinicalScribeCard({
   const actionKeys = useRef(new Map<string, string>());
   const requestEpoch = useRef(0);
   const selectedSession = reviewSessionId
-    ? segments.find((segment) => segment.id === reviewSessionId)
+    ? session?.id === reviewSessionId
+      ? session
+      : segments.find((segment) => segment.id === reviewSessionId)
     : session;
   const currentDraft =
     draft &&
@@ -706,7 +711,16 @@ export function RemoteClinicalScribeCard({
             }
             aria-hidden="true"
           />
-          <span>{captureLabel(capture, device)}</span>
+          <span>
+            {capture?.state === "DRAFT_READY" &&
+            deviceIsLive(device) &&
+            device?.microphoneReady === true &&
+            !hasWorkingFacts
+              ? currentDraft
+                ? "未提炼到可用内容"
+                : "提炼结果待核对"
+              : captureLabel(capture, device)}
+          </span>
           {(!deviceIsLive(device) ||
             device?.state !== "READY" ||
             device.microphoneReady !== true) && (
@@ -900,7 +914,7 @@ export function RemoteClinicalScribeCard({
                     ? "同意已撤回"
                     : ["RECORDING", "PAUSED"].includes(segment.status)
                       ? "录音未结束"
-                      : "录音已结束 · 提炼保留"}
+                      : "录音已结束 · 可核对本段结果"}
                 </span>
               </div>
             ))}
@@ -936,9 +950,12 @@ export function RemoteClinicalScribeCard({
             <div className="v4-scribe-preview-content">
               {currentDraft ? (
                 !hasWorkingFacts ? (
-                  <p role="status">
-                    未提取到可采纳的病历内容，请手动输入或补充录音。
-                  </p>
+                  <div>
+                    <p role="status">
+                      未提取到可采纳的病历内容，请手动输入或补充录音。
+                    </p>
+                    <p>可查看本段转写原文核对后手工记录；本段未采纳。</p>
+                  </div>
                 ) : (
                   currentDraft.fields
                     .filter((field) => field.text.trim())
@@ -970,6 +987,15 @@ export function RemoteClinicalScribeCard({
             </div>
           </div>
         </details>
+
+        {selectedSession?.status === "STOPPED" &&
+          selectedSession.encounterId === encounterId && (
+            <RemoteClinicalScribeTranscriptPreview
+              key={`${encounterId}:${selectedSession.id}`}
+              encounterId={encounterId}
+              sessionId={selectedSession.id}
+            />
+          )}
 
         {capture &&
           capture.activeRecordingMs >= 29 * 60 * 1_000 &&

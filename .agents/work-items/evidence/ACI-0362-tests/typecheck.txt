@@ -1,0 +1,19 @@
+$ corepack pnpm -r --if-present run typecheck
+Scope: 5 of 6 workspace projects
+packages/prescription-safety typecheck$ node ../../services/integration/node_modules/typescript/bin/tsc --noEmit
+services/integration typecheck$ tsc --noEmit
+packages/ui typecheck$ tsc --noEmit
+packages/prescription-safety typecheck: Done
+packages/ui typecheck: Done
+services/integration typecheck: Done
+apps/doctor-web typecheck$ tsc --noEmit
+apps/doctor-web typecheck: src/RemoteClinicalScribeCard.transcript-preview.test.tsx(15,29): error TS2532: Object is possibly 'undefined'.
+apps/doctor-web typecheck: src/RemoteClinicalScribeCard.transcript-preview.test.tsx(18,57): error TS2532: Object is possibly 'undefined'.
+apps/doctor-web typecheck: src/RemoteClinicalScribeCard.transcript-preview.test.tsx(20,31): error TS2532: Object is possibly 'undefined'.
+apps/doctor-web typecheck: src/RemoteClinicalScribeCard.transcript-preview.test.tsx(30,31): error TS2532: Object is possibly 'undefined'.
+apps/doctor-web typecheck: src/RemoteClinicalScribeCard.transcript-preview.test.tsx(37,31): error TS2532: Object is possibly 'undefined'.
+apps/doctor-web typecheck: Failed
+C:\Users\陈雨\.codex\worktrees\aci0362-empty-scribe-draft\Clinic Management System\apps\doctor-web:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @ai-clinic/doctor-web@0.2.0 typecheck: `tsc --noEmit`
+Exit status 2
+[ELIFECYCLE] Command failed with exit code 2.

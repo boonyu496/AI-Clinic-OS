@@ -562,6 +562,7 @@ export class InMemoryClinicalScribeCaptureRepository implements ClinicalScribeCa
       state: input.state,
       ...(input.failureCode ? { failureCode: input.failureCode } : {}),
     };
+    if (!input.failureCode) delete next.failureCode;
     this.runs.set(input.sessionId, next);
     if (["DRAFT_READY", "FAILED", "CONSENT_WITHDRAWN"].includes(input.state)) {
       const device = this.devices.get(run.deviceId);

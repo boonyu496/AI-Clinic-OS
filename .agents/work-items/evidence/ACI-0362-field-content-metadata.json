@@ -1,0 +1,100 @@
+[
+  {
+    "started_at": "2026-10-11T05:57:10.984+00:00",
+    "created_at": "2026-10-11T05:57:35.287+00:00",
+    "fields_type": "array",
+    "field_count": 1,
+    "fields": [
+      {
+        "field": "CHIEF_COMPLAINT",
+        "text_length": 22,
+        "source_count": 0
+      }
+    ],
+    "spans": [
+      {
+        "speaker": "UNKNOWN",
+        "uncertainty": "AMBIGUOUS",
+        "text_length": 25
+      },
+      {
+        "speaker": "UNKNOWN",
+        "uncertainty": "AMBIGUOUS",
+        "text_length": 5
+      },
+      {
+        "speaker": "UNKNOWN",
+        "uncertainty": "AMBIGUOUS",
+        "text_length": 7
+      },
+      {
+        "speaker": "UNKNOWN",
+        "uncertainty": "AMBIGUOUS",
+        "text_length": 14
+      }
+    ]
+  },
+  {
+    "started_at": "2026-10-11T05:57:48.729+00:00",
+    "created_at": "2026-10-11T05:58:04.943+00:00",
+    "fields_type": "array",
+    "field_count": 0,
+    "fields": null,
+    "spans": [
+      {
+        "speaker": "UNKNOWN",
+        "uncertainty": "AMBIGUOUS",
+        "text_length": 29
+      },
+      {
+        "speaker": "UNKNOWN",
+        "uncertainty": "NONE",
+        "text_length": 9
+      },
+      {
+        "speaker": "UNKNOWN",
+        "uncertainty": "AMBIGUOUS",
+        "text_length": 8
+      }
+    ]
+  },
+  {
+    "started_at": "2026-10-11T06:00:44.294+00:00",
+    "created_at": "2026-10-11T06:01:06.596+00:00",
+    "fields_type": "array",
+    "field_count": 0,
+    "fields": null,
+    "spans": [
+      {
+        "speaker": "UNKNOWN",
+        "uncertainty": "AMBIGUOUS",
+        "text_length": 22
+      },
+      {
+        "speaker": "UNKNOWN",
+        "uncertainty": "AMBIGUOUS",
+        "text_length": 4
+      },
+      {
+        "speaker": "UNKNOWN",
+        "uncertainty": "AMBIGUOUS",
+        "text_length": 3
+      },
+      {
+        "speaker": "UNKNOWN",
+        "uncertainty": "AMBIGUOUS",
+        "text_length": 5
+      },
+      {
+        "speaker": "UNKNOWN",
+        "uncertainty": "AMBIGUOUS",
+        "text_length": 7
+      },
+      {
+        "speaker": "UNKNOWN",
+        "uncertainty": "AMBIGUOUS",
+        "text_length": 7
+      }
+    ]
+  }
+]

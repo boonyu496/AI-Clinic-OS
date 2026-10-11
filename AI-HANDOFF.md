@@ -20780,3 +20780,11 @@ AP035001精确接受0eec72752d06df103b157b75fe4eabb4ea4f893f/Parentc604cb29/revi
 - 证据/文件：docs/governance/ACI-0361-FIELD-FLOW-REPAIR.md R2；evidence/ACI-0361-r2-repair.json绑定共享原VR/四探针及日志hash；原4 FAIL后4 PASS，新增兼容共8 PASS。第一次复制探针setup误裁导致夹具失败已修复，日志保留；完整R2回归/类型/构建/治理以最终回执为准。
 - 归属/安全：无后端实现/依赖/迁移/QR/Provider/正式病历/同意政策变更；无真实患者或现场数据动作。实施者自测不等于独立终验/生产就绪，GO_LIVE_WITHHELD。
 - 下一步：冻结新后继exact，独立VR-036102复核通过后按既有owner授权新测试站静态release；原51e和FAIL不改。实体手机/真实Provider留所有者复验。建议诊断/前端测试/clinic-production-qa。
+
+## codex@host | 2026-10-11T14:31:25.392695+08:00 | ACI-0362 空提炼后继待独立复核
+
+- 目标/结果：owner要求采集第二段无提炼文字日志并修复优化。现场第二/第三段ASR完成，fields空仍DRAFT_READY，第一段来源空；仅脱敏元数据读取。见docs/governance/ACI-0362-EMPTY-SCRIBE-DRAFT-REPAIR.md。
+- 变更：隔离后继拒绝空/畸形/无来源输出，UNKNOWN保持未识别及不确定性；提炼失败保留DRAFTING及失败码，失败审计结果FAILED、成功恢复清码。电脑端显式审计原文核对及上下文隔离，历史空草稿显示真实结果。无历史覆盖、迁移/依赖/模型/提示词/同意/保留变化。
+- 检查：完整前端467/68文件、最终组件41、相关后端125、真实PG60，类型与构建通过。固定红12和早期fixture/类型失败保留；lint/格式/敏感扫描/治理/raw refs/范围以最终回执为准。共享7898保护文件、HEAD与index未改。
+- 数据/安全：Integration工作草稿与Medplum正式记录、ERP归属保持；服务端医师资格/tenant/clinic/Encounter/审计与显式医生确认保持。没有现场Provider调用或临床正文/音频采集。
+- 剩余/下一步：新clean exact另一AI独立复核；owner签收/新测试站发布单独决定。历史空结果不静默覆盖，现有一会话一草稿下可核对原文手工继续；实际中文Provider语义及实体复验未完成，GO_LIVE_WITHHELD。建议clinic-production-qa、diagnosing-bugs、karpathy-guidelines。

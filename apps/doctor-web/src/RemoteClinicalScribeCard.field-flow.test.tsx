@@ -11,6 +11,7 @@ const api = vi.hoisted(() => ({
   getClinicalScribeCapability: vi.fn(),
   getClinicalScribeCaptureRun: vi.fn(),
   getClinicalScribeNoteDraft: vi.fn(),
+  getClinicalScribeTranscript: vi.fn(),
   getClinicalScribeSessionState: vi.fn(),
   getClinicalScribeSessionHistory: vi.fn(),
   getCurrentClinicalScribeCaptureDevice: vi.fn(),
@@ -63,6 +64,7 @@ beforeEach(() => {
   api.getClinicalScribeSessionHistory.mockResolvedValue([session]);
   api.getClinicalScribeCaptureRun.mockResolvedValue(capture);
   api.getClinicalScribeNoteDraft.mockResolvedValue(null);
+  api.getClinicalScribeTranscript.mockResolvedValue(null);
   api.getCurrentClinicalScribeCaptureDevice.mockResolvedValue({
     id: capture.deviceId,
     state: "READY",
@@ -71,6 +73,93 @@ beforeEach(() => {
   });
 });
 afterEach(cleanup);
+it("shows legacy empty extraction honestly and permits only explicit transcript reading", async () => {
+  api.getClinicalScribeNoteDraft.mockResolvedValue({
+    id: "empty-draft",
+    sessionId: session.id,
+    encounterId: session.encounterId,
+    formalState: "DRAFT_AI_GENERATED",
+    draftOnly: true,
+    version: 1,
+    createdAt: session.updatedAt,
+    fields: [],
+  });
+  api.getCurrentClinicalScribeCaptureDevice.mockResolvedValue({
+    id: capture.deviceId,
+    state: "READY",
+    microphoneReady: true,
+    lastHeartbeatAt: new Date().toISOString(),
+  });
+  api.getClinicalScribeTranscript.mockResolvedValue({
+    id: "transcript-2",
+    sessionId: session.id,
+    encounterId: session.encounterId,
+    version: 1,
+    language: "zh-CN",
+    spans: [
+      {
+        id: "source-2",
+        startMs: 0,
+        endMs: 1000,
+        originalText: "第二段合成原文",
+        revisedText: "第二段合成原文",
+        speaker: "UNKNOWN",
+        speakerLabeledByClinician: false,
+        asrConfidence: 0.6,
+        uncertainty: "AMBIGUOUS",
+        reviewStatus: "UNREVIEWED",
+      },
+    ],
+  });
+  mount();
+  await screen.findByText("未提炼到可用内容");
+  expect(screen.queryByText("提炼草稿就绪")).toBeNull();
+  expect(
+    screen.getByRole("button", { name: "✓ 采纳至病历草稿" }),
+  ).toBeDisabled();
+  expect(api.getClinicalScribeTranscript).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole("button", { name: "查看本段转写原文" }));
+  await screen.findByText("第二段合成原文");
+  expect(api.getClinicalScribeTranscript).toHaveBeenCalledWith(
+    session.encounterId,
+    session.id,
+  );
+  expect(api.finalizeClinicalScribeCapture).not.toHaveBeenCalled();
+});
+it("withdrawal removes original text and blocks a late read", async () => {
+  let resolve!: (value: unknown) => void;
+  api.getClinicalScribeTranscript.mockReturnValue(
+    new Promise((done) => {
+      resolve = done;
+    }),
+  );
+  mount();
+  fireEvent.click(
+    await screen.findByRole("button", { name: "查看本段转写原文" }),
+  );
+  api.getClinicalScribeSessionState.mockResolvedValue({
+    session: { ...session, status: "CONSENT_WITHDRAWN" },
+    capture: { ...capture, state: "CONSENT_WITHDRAWN" },
+  });
+  api.getClinicalScribeCaptureRun.mockResolvedValue({
+    ...capture,
+    state: "CONSENT_WITHDRAWN",
+  });
+  await waitFor(
+    () =>
+      expect(
+        screen.queryByRole("button", { name: "查看本段转写原文" }),
+      ).toBeNull(),
+    { timeout: 4500 },
+  );
+  resolve({
+    id: "late",
+    sessionId: session.id,
+    encounterId: session.encounterId,
+    spans: [{ id: "span-1", originalText: "撤回后不可显示" }],
+  });
+  await waitFor(() => expect(screen.queryByText("撤回后不可显示")).toBeNull());
+});
 function mount() {
   render(
     <RemoteClinicalScribeCard

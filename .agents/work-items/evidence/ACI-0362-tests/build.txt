@@ -1,0 +1,15 @@
+$ corepack pnpm -r --if-present run build
+Scope: 5 of 6 workspace projects
+services/integration build$ node -e "fs.rmSync('dist', { recursive: true, force: true })" && tsc -p tsconfig.json
+services/integration build: Done
+apps/doctor-web build$ tsc --noEmit && vite build
+apps/doctor-web build: src/RemoteClinicalScribeCard.transcript-preview.test.tsx(15,29): error TS2532: Object is possibly 'undefined'.
+apps/doctor-web build: src/RemoteClinicalScribeCard.transcript-preview.test.tsx(18,57): error TS2532: Object is possibly 'undefined'.
+apps/doctor-web build: src/RemoteClinicalScribeCard.transcript-preview.test.tsx(20,31): error TS2532: Object is possibly 'undefined'.
+apps/doctor-web build: src/RemoteClinicalScribeCard.transcript-preview.test.tsx(30,31): error TS2532: Object is possibly 'undefined'.
+apps/doctor-web build: src/RemoteClinicalScribeCard.transcript-preview.test.tsx(37,31): error TS2532: Object is possibly 'undefined'.
+apps/doctor-web build: Failed
+C:\Users\陈雨\.codex\worktrees\aci0362-empty-scribe-draft\Clinic Management System\apps\doctor-web:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @ai-clinic/doctor-web@0.2.0 build: `tsc --noEmit && vite build`
+Exit status 2
+[ELIFECYCLE] Command failed with exit code 2.

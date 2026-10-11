@@ -320,15 +320,25 @@ export class ClinicalScribeCaptureCoordinator {
       return { run: ready, replayed: false };
     } catch (error) {
       const mapped = captureError(error);
-      const failureCode: CaptureFailureCode | undefined =
+      const fatalFailure =
         mapped.code === "CAPTURE_AUDIO_INCOMPLETE" ||
-        mapped.code === "CAPTURE_LIMIT_REACHED"
-          ? mapped.code
+        mapped.code === "CAPTURE_LIMIT_REACHED";
+      const failureCode: CaptureFailureCode | undefined = fatalFailure
+        ? (mapped.code as CaptureFailureCode)
+        : processingState === "DRAFTING"
+          ? mapped.code === "SCRIBE_NOTE_DRAFT_EMPTY" ||
+            (mapped.cause instanceof Error &&
+              mapped.cause.message === "LLM_NO_EXTRACTABLE_FACTS")
+            ? "CAPTURE_DRAFT_EMPTY"
+            : mapped.code === "NOTE_DRAFT_GENERATOR_INVALID_OUTPUT" ||
+                mapped.code.startsWith("SCRIBE_NOTE_DRAFT_")
+              ? "CAPTURE_DRAFT_INVALID"
+              : "CAPTURE_DRAFT_UNAVAILABLE"
           : undefined;
       try {
         await this.dependencies.repository.updateRunState({
           ...identity,
-          state: failureCode ? "FAILED" : processingState,
+          state: fatalFailure ? "FAILED" : processingState,
           ...(failureCode ? { failureCode } : {}),
           auditEvent: "CAPTURE_FAILED",
         });

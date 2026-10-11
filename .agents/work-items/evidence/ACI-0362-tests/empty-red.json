@@ -1,0 +1,17 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--filter",
+    "@ai-clinic/integration",
+    "exec",
+    "vitest",
+    "run",
+    "src/adapters/scribe/openai-compatible-note-draft-generator.empty.test.ts",
+    "src/domain/clinical-scribe-transcript.empty.test.ts"
+  ],
+  "exit_code": 1,
+  "expected_red": true,
+  "failed": 12,
+  "log": "repo://.agents/work-items/evidence/ACI-0362-tests/empty-red.txt"
+}

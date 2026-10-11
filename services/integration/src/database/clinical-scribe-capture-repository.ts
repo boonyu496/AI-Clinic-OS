@@ -1230,7 +1230,10 @@ export class PostgresClinicalScribeCaptureRepository implements ClinicalScribeCa
         encounterId: input.encounterId,
         sessionId: input.sessionId,
         eventType: input.auditEvent,
-        outcome: input.state === "FAILED" ? "FAILED" : "SUCCEEDED",
+        outcome:
+          input.state === "FAILED" || input.auditEvent === "CAPTURE_FAILED"
+            ? "FAILED"
+            : "SUCCEEDED",
         actorId: input.actor.id,
         actorRole: input.actor.role,
         correlationId: input.correlationId,

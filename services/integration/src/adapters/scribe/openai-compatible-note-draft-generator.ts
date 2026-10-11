@@ -284,13 +284,31 @@ export function mapLlmFields(
   payload: unknown,
   input: ScribeNoteDraftGeneratorInput,
 ): ScribeNoteDraftGeneratorField[] {
-  if (!payload || typeof payload !== "object") {
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
     throw new ScribeNoteDraftGeneratorError(
       "NOTE_DRAFT_GENERATOR_INVALID_OUTPUT",
       false,
     );
   }
   const record = payload as Record<string, unknown>;
+  if (
+    Object.keys(record).some(
+      (key) => !["chiefComplaint", "exam", "limitations"].includes(key),
+    ) ||
+    [record.chiefComplaint, record.exam].some(
+      (value) =>
+        value !== undefined && value !== null && typeof value !== "string",
+    ) ||
+    (record.limitations !== undefined &&
+      (!Array.isArray(record.limitations) ||
+        record.limitations.some((value) => typeof value !== "string")))
+  ) {
+    throw new ScribeNoteDraftGeneratorError(
+      "NOTE_DRAFT_GENERATOR_INVALID_OUTPUT",
+      false,
+      "LLM_FIELD_SCHEMA_INVALID",
+    );
+  }
   if (PROHIBITED.test(JSON.stringify(record))) {
     throw new ScribeNoteDraftGeneratorError(
       "NOTE_DRAFT_GENERATOR_INVALID_OUTPUT",
@@ -303,13 +321,17 @@ export function mapLlmFields(
   const patientIds = input.spans
     .filter(
       (span) =>
-        span.speaker === "PATIENT" && span.uncertainty !== "UNRECOGNIZED",
+        ["PATIENT", "UNKNOWN"].includes(span.speaker) &&
+        span.uncertainty !== "UNRECOGNIZED" &&
+        Boolean(span.text.trim()),
     )
     .map((span) => span.id);
   const doctorIds = input.spans
     .filter(
       (span) =>
-        span.speaker === "DOCTOR" && span.uncertainty !== "UNRECOGNIZED",
+        ["DOCTOR", "UNKNOWN"].includes(span.speaker) &&
+        span.uncertainty !== "UNRECOGNIZED" &&
+        Boolean(span.text.trim()),
     )
     .map((span) => span.id);
   if (complaint) {
@@ -318,7 +340,9 @@ export function mapLlmFields(
       text: complaint,
       sourceSpanIds: patientIds,
       uncertaintyPreserved: input.spans.some(
-        (span) => span.speaker === "PATIENT" && span.uncertainty !== "NONE",
+        (span) =>
+          patientIds.includes(span.id) &&
+          (span.speaker === "UNKNOWN" || span.uncertainty !== "NONE"),
       ),
     });
   }
@@ -328,9 +352,25 @@ export function mapLlmFields(
       text: exam,
       sourceSpanIds: doctorIds,
       uncertaintyPreserved: input.spans.some(
-        (span) => span.speaker === "DOCTOR" && span.uncertainty !== "NONE",
+        (span) =>
+          doctorIds.includes(span.id) &&
+          (span.speaker === "UNKNOWN" || span.uncertainty !== "NONE"),
       ),
     });
+  }
+  if (!fields.length) {
+    throw new ScribeNoteDraftGeneratorError(
+      "NOTE_DRAFT_GENERATOR_INVALID_OUTPUT",
+      true,
+      "LLM_NO_EXTRACTABLE_FACTS",
+    );
+  }
+  if (fields.some((field) => !field.sourceSpanIds.length)) {
+    throw new ScribeNoteDraftGeneratorError(
+      "NOTE_DRAFT_GENERATOR_INVALID_OUTPUT",
+      false,
+      "LLM_NO_USABLE_SOURCE",
+    );
   }
   return fields;
 }

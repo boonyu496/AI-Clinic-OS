@@ -1,0 +1,11 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "test:request-fulfillment"
+  ],
+  "exit_code": 0,
+  "seconds": 4.75,
+  "log": "repo://.agents/work-items/evidence/ACI-0362-tests/request-contracts.txt",
+  "infrastructure": "local"
+}

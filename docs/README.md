@@ -247,3 +247,5 @@ AP035301接受exact12b9；[受控激活与完整本地构建工件验证](./gove
 - [ACI-0360 分段续问诊短流程与多轮合成走查](governance/ACI-0360-SCRIBE-SIMPLE-FLOW.md) — DRAFT；持久分段来源、单按钮追加、麦克风准备与故障恢复；待独立复核/实机，未发布。
 
 - [ACI-0361 七项现场录音与接诊流程返修](governance/ACI-0361-FIELD-FLOW-REPAIR.md) — DRAFT；心跳/命令隔离、状态/扫码、旧接诊与历史提炼、只读回填/既有补正入口；待新exact独立复核后按owner授权更新测试站。
+
+- [ACI-0362 空提炼与原文核对返修](governance/ACI-0362-EMPTY-SCRIBE-DRAFT-REPAIR.md) — DRAFT；空结果失败关闭、UNKNOWN来源、显式转写核对与提炼重试；新exact独立复核及owner门禁待完成。

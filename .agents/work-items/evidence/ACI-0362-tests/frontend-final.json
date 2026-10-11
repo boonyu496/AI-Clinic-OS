@@ -1,0 +1,13 @@
+{
+  "command": [
+    "corepack",
+    "pnpm",
+    "--filter",
+    "@ai-clinic/doctor-web",
+    "test"
+  ],
+  "exit_code": 0,
+  "seconds": 137.34,
+  "log": "repo://.agents/work-items/evidence/ACI-0362-tests/frontend-final.txt",
+  "infrastructure": "local"
+}
