@@ -1,0 +1,22 @@
+{
+  "candidate": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+  "parent": "329145cee937aa376cd8dc653a949e3b78ac3e7e",
+  "review_base": "84cee52bd390f713829673bd0a32a24d5a4a5055",
+  "tree": "3f0ccc0389ea9f36e10f5ac95c15882d91d09975",
+  "conclusion": "PASS/AWAITING_HUMAN_GATE",
+  "report_raw_sha256": "dfbbc84f577317809f2cad13c91ae1a9de2419a75e4b8e0540380124473b9b6f",
+  "report_self_sha256": "13f2b5c1ec62faa50ca72846a76c285fedb15a58b4b02d981e9804e5873a6383",
+  "markdown_raw_sha256": "49a9d2381e004bbcf9651a0e5d66c75b5e40e0a7255657bf33d28584bb6f3ec9",
+  "schema": "Draft202012 PASS",
+  "refs_verified": 36,
+  "fresh_counts": {
+    "frontend": 468,
+    "backend": 125,
+    "real_pg_contract": 69,
+    "independent_real_pg_probes": 5,
+    "request_contracts": 25
+  },
+  "old_fail_retained": true,
+  "deployed": false,
+  "go_live": "WITHHELD"
+}

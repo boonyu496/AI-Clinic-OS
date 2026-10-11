@@ -1,0 +1,13 @@
+{
+  "work_item_id": "ACI-0363",
+  "protected_shared_files": 8117,
+  "shared_file_mismatches": [],
+  "append_prefix_mismatches": [],
+  "old_tag_mismatches": [],
+  "shared_head_unchanged": true,
+  "shared_index_unchanged": true,
+  "original_accepted_scribe_worktree_clean": true,
+  "shared_request_gate_fail_retained": true,
+  "business_or_runtime_changed": false,
+  "integrity_sha256": "9360e4d96c7f6e731ecc96dd295d3784318aa7afd447d56a5482383c4524b7ae"
+}

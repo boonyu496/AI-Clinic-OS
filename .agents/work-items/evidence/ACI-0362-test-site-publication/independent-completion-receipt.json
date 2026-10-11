@@ -1,0 +1,30 @@
+{
+  "kind": "INDEPENDENT_PUBLICATION_COMPLETION_RECEIPT",
+  "conclusion": "PASS",
+  "candidate_sha": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+  "final_json": "independent-publication-final-r2.json",
+  "final_json_raw_sha256": "5d27c3c3112215bfccf9574304f265b80c57885c46b82198ca82f4d663a01866",
+  "final_json_self_sha256": "9bb7b48808ffe4d9869166755053b17113bd18ff4e77daee33e4f1e47c43d8f1",
+  "final_MD": "independent-publication-review-r2.md",
+  "final_MD_raw_sha256": "1e3c04e75cfa1468b69c98f9e27f21242e5c2156f8e458548a2613aba9bfcb73",
+  "checks": 44,
+  "source_file_count": 895,
+  "source_archive_member_count": 956,
+  "commands": [
+    "python C:/Temp/aci0362-independent-publication-review.py",
+    "python C:/Temp/aci0362-independent-publication-supplement.py",
+    "python C:/Temp/aci0362-independent-publication-final.py"
+  ],
+  "final_collector_script_hashes": {
+    "aci0362-independent-publication-review.py": "a8c55d9b97ddd1022b23fb82084d1b2578465d8ec94aabaf7a8f4964d7af21e0",
+    "aci0362-independent-publication-supplement.py": "c200c7e93d5d84288d042ff7c9846efaa2bb09c2fb4c58c1bcae3f068f3e9267",
+    "aci0362-independent-publication-final.py": "911f7f6a91ac6f0f8cac7a1a08a0942b63575c18976dffe8efcff59101871e7e"
+  },
+  "preserved_checker_failures_explained_in_final_report": true,
+  "frozen_VR_036202_unchanged": true,
+  "cloud_mutations_by_reviewer": false,
+  "rollback_execution": false,
+  "go_live": "WITHHELD",
+  "created_at": "2026-10-11T07:32:19.019165+00:00",
+  "integrity_sha256": "e1a9d93092dcff1a60a97c8ba07e48322d9d8cf0ccfdfcc6630298a0f497eabd"
+}

@@ -1,0 +1,18 @@
+{
+  "result": "PASS",
+  "candidate_sha": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+  "parent_sha": "329145cee937aa376cd8dc653a949e3b78ac3e7e",
+  "tree_sha": "3f0ccc0389ea9f36e10f5ac95c15882d91d09975",
+  "changed_paths": 166,
+  "all_candidate_raw_git_pin_bytes_equal": true,
+  "vr_nested_raw_refs_verified": true,
+  "original_fail_and_corrected_pass_preserved": true,
+  "acceptance_id": "AP-036201",
+  "tag": "freeze/aci-0362-scribe-owner-accepted-20261011",
+  "new_field_tests_run": false,
+  "owner_field_review_attestation_ref": {
+    "uri": "repo://.agents/work-items/evidence/ACI-0362-owner-acceptance-and-next-request.md",
+    "integrity_sha256": "55a5d5c79a2a46cc525b067e38c606198dbeb485bf430256ef57bc969e9fb24f"
+  },
+  "integrity_sha256": "51eb4c668c0ac334558f458f26d091477c1fd01b1841a222f47aae33fc4b285a"
+}

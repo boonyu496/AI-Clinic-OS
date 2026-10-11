@@ -1,0 +1,195 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0363",
+  "correlation_id": "41d2d8f0-67e3-47eb-a76f-b05aeb916b8a",
+  "causation_id": "da95d8cb-7a56-41de-9f67-2c459cedefab",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0363-owner-execution-request.md",
+        "integrity_sha256": "55a5d5c79a2a46cc525b067e38c606198dbeb485bf430256ef57bc969e9fb24f",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Direct owner accepts current W11 candidate and authorizes next V1 prerequisite slice W04."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-18T16:00:00Z",
+      "scope_hash": "78d9b2d33381f6ee7369b349b00e6f97cdd636120aa6a74c86d9803bc2563b57"
+    }
+  },
+  "message_id": "0f5539cc-c810-4355-9b1b-e74aaaa3841e",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0363-owner-execution-request.md",
+      "integrity_sha256": "55a5d5c79a2a46cc525b067e38c606198dbeb485bf430256ef57bc969e9fb24f",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Direct owner accepts current W11 candidate and authorizes next V1 prerequisite slice W04."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0363-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0363-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "objective": "按V1 W04/CLIN-01/G1-02-D接续0355，取得现行完整官方诊断目录原件，核来源URL、版本、文件完整性与全量差异；无原件或使用依据/医师纳入时保留阻断，不改接受来源pin或临床代码。",
+  "non_goals": [
+    "不改已接受业务/迁移/来源registry及旧候选/VR/AP；不手工拼凑2022差异或截短补零编码",
+    "不登录机构账户/绕验证码/购付费来源，不造版权许可/医师纳入/临床签名",
+    "不merge/push/deploy/SSH/Provider/患者/FHIR/ERP写入，不越W06/W13/W16前置"
+  ],
+  "allowed_paths": [
+    ".agents/work-items/ACI-0362.json",
+    ".agents/work-items/handoffs/ACI-0362.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-ONDUTY.md",
+    "AI-HANDOFF.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    ".agents/work-items/approvals/ACI-0362-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0362-owner-acceptance-and-next-request.md",
+    ".agents/work-items/evidence/ACI-0362-pre-acceptance-work-item.json",
+    ".agents/work-items/evidence/ACI-0362-pre-acceptance-W11-ledger.json",
+    ".agents/work-items/evidence/ACI-0362-accepted-freeze.json",
+    ".agents/work-items/evidence/ACI-0362-owner-acceptance-check.json",
+    ".agents/work-items/ACI-0363.json",
+    ".agents/work-items/task-requests/ACI-0363.json",
+    ".agents/work-items/agent-outputs/ACI-0363.json",
+    ".agents/work-items/evidence/ACI-0363-*",
+    ".agents/work-items/handoffs/ACI-0363.md",
+    "docs/governance/ACI-0363-W04-OFFICIAL-CATALOG-SOURCE.md",
+    ".agents/work-items/validation-reports/ACI-0362-VR-036202.json",
+    ".agents/work-items/validation-reports/ACI-0362-VR-036202.md",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/backend.json",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/backend.txt",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/build.json",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/build.txt",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/clinical-scribe-transcript.independent-r2-corrected.postgres.test.ts",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/clinical-scribe-transcript.independent-r2.postgres.test.ts",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/final-receipt.json",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/format.json",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/format.txt",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/frontend.json",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/frontend.txt",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/governance.json",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/governance.txt",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/handoffs.json",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/handoffs.txt",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/ledger.json",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/ledger.txt",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/lint.json",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/lint.txt",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/metadata.json",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/pg-contract.json",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/pg-contract.txt",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/pg-independent-probes-corrected.json",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/pg-independent-probes-corrected.txt",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/pg-independent-probes.json",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/pg-independent-probes.txt",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/pg-postcheck.json",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/request-contracts.json",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/request-contracts.txt",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/sensitive.json",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/sensitive.txt",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/typecheck.json",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/typecheck.txt",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/work-items.json",
+    ".agents/work-items/evidence/ACI-0362-VR-036202/work-items.txt",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/aci0362-independent-publication-final.py",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/aci0362-independent-publication-review.py",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/aci0362-independent-publication-supplement.py",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/cutover-journal.json",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/effective-config-baseline.json",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/image-build-failure.txt",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/image-build.json",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/independent-completion-receipt.json",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/independent-prepublication.json",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/independent-publication-final-r2.json",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/independent-publication-final.json",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/independent-publication-review-r2.md",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/independent-publication-review.json",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/independent-publication-review.md",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/independent-publication-supplement.json",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/migration-compatibility-image.json",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/old-runtime-migrations.json",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/owner-authorization.json",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/packages.json",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/post-handoff-checks.json",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/preflight.json",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/publication-checks.json",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/publication-completion.json",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/README.md",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/release-manifest.json",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/rollback-guard.json",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/rollback-guarded.py",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/runtime-artifact-raw-bindings.json",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/verification.json",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/operator-scripts/aci0362-publication-build.py",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/operator-scripts/aci0362-publication-compat-image.py",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/operator-scripts/aci0362-publication-cutover.py",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/operator-scripts/aci0362-publication-finish.py",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/operator-scripts/aci0362-publication-manifest.py",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/operator-scripts/aci0362-publication-package.py",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/operator-scripts/aci0362-publication-preflight.py",
+    ".agents/work-items/evidence/ACI-0362-test-site-publication/operator-scripts/aci0362-publication-rollback-guard.py"
+  ],
+  "forbidden_actions": [
+    "不改已接受业务/迁移/来源registry及旧候选/VR/AP；不手工拼凑2022差异或截短补零编码",
+    "不登录机构账户/绕验证码/购付费来源，不造版权许可/医师纳入/临床签名",
+    "不merge/push/deploy/SSH/Provider/患者/FHIR/ERP写入，不越W06/W13/W16前置"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0363-owner-execution-request.md",
+      "integrity_sha256": "55a5d5c79a2a46cc525b067e38c606198dbeb485bf430256ef57bc969e9fb24f",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Direct owner accepts current W11 candidate and authorizes next V1 prerequisite slice W04."
+    }
+  ],
+  "expected_outputs": [
+    "公开官方来源真实取得记录、完整文件raw hash/格式/行数/工作表与版本依据可回查；失败明确记载",
+    "新原件与既有2021全量逐行比较、停用/附加码保留；不能把文件名或发布日期当版本证明",
+    "无来源/使用依据/具资格医师纳入保持DRAFT；真实Condition与W06依赖不放行",
+    "旧候选/VR/AP/tag和共享业务/index/HEAD保全；来源与治理相称检查通过，未知后继不自验收"
+  ],
+  "acceptance_criteria": [
+    "公开官方来源真实取得记录、完整文件raw hash/格式/行数/工作表与版本依据可回查；失败明确记载",
+    "新原件与既有2021全量逐行比较、停用/附加码保留；不能把文件名或发布日期当版本证明",
+    "无来源/使用依据/具资格医师纳入保持DRAFT；真实Condition与W06依赖不放行",
+    "旧候选/VR/AP/tag和共享业务/index/HEAD保全；来源与治理相称检查通过，未知后继不自验收"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "65707b302d1bd6a8d69ccd4bf82eb5a84fb2c50b68a1c52e49b41510bfcc6293"
+}

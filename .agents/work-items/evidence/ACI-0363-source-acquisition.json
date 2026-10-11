@@ -1,0 +1,116 @@
+{
+  "work_item_id": "ACI-0363",
+  "checked_at": "2026-10-11T17:06:54.362194+08:00",
+  "evidence_grade": "PUBLIC_SOURCE_DISCOVERY_AND_LIVE_HTTP_NO_FORMAL_CATALOG",
+  "sources": [
+    {
+      "name": "nhc-2026-original",
+      "url": "https://www.nhc.gov.cn/yzygj/c100067/202607/187aedfbb1d84fdab54f6ee7961d5fde.shtml",
+      "retrieved_at": "2026-10-11T17:06:54.362194+08:00",
+      "official_full_catalog_acquired": false,
+      "http_status": 412,
+      "error": "HTTP_ACCESS_REJECTED",
+      "error_body_sha256": "e625d2cc236ea5868fdb82c27d5f95cece07bfbb1a98060db297a4beeee75ef6",
+      "error_body_bytes": 3633
+    },
+    {
+      "name": "hunan-2024-downloads",
+      "url": "https://tcm.hunan.gov.cn/tcm/bsfw/ggfw/xzfq/202401/t20240104_32618733.html",
+      "retrieved_at": "2026-10-11T17:06:54.362194+08:00",
+      "official_full_catalog_acquired": false,
+      "http_status": null,
+      "error": "URLError",
+      "error_reason_type": "SSLError"
+    },
+    {
+      "name": "suzhou-2025-notice",
+      "url": "https://www.ahsz.gov.cn/public/2655613/195308351.html",
+      "retrieved_at": "2026-10-11T17:06:54.362194+08:00",
+      "official_full_catalog_acquired": false,
+      "http_status": 200,
+      "bytes": 62832,
+      "raw_sha256": "11b0805ed8099ccb3c5bbfd9a54295ae5b5147f09236d84b44132188b7c77b4c",
+      "redirect_url": "https://www.ahsz.gov.cn/public/2655613/195308351.html",
+      "content_type": "text/html",
+      "relevant_links": [],
+      "login_controls": false,
+      "mentions_platform_download": true,
+      "raw_body_persisted_only_outside_repo": true
+    },
+    {
+      "name": "fcgs-official-notice",
+      "url": "https://www.fcgs.gov.cn/wjw/tzgg/t17373997.shtml",
+      "retrieved_at": "2026-10-11T17:06:54.362194+08:00",
+      "official_full_catalog_acquired": false,
+      "http_status": 200,
+      "bytes": 71043,
+      "raw_sha256": "f1ad6b8e4b6b3032ddfe16addbb01ac38d7e42eb2a20c99eed842f11da746745",
+      "redirect_url": "https://www.fcgs.gov.cn/wjw/tzgg/t17373997.shtml",
+      "content_type": "text/html",
+      "relevant_links": [],
+      "login_controls": false,
+      "mentions_platform_download": true,
+      "raw_body_persisted_only_outside_repo": true
+    },
+    {
+      "name": "hqms-public-entry",
+      "url": "https://www.hqms.org.cn/",
+      "retrieved_at": "2026-10-11T17:06:54.362194+08:00",
+      "official_full_catalog_acquired": false,
+      "http_status": 200,
+      "bytes": 31588,
+      "raw_sha256": "2a425549d1307f1471343fecdff5ad12086cb65bb6c3cfcb12e39d78cd848026",
+      "redirect_url": "https://www.hqms.org.cn/",
+      "content_type": "text/html;charset=utf-8",
+      "relevant_links": [],
+      "login_controls": true,
+      "mentions_platform_download": false,
+      "raw_body_persisted_only_outside_repo": true
+    },
+    {
+      "name": "chima-2026-discovery",
+      "url": "https://www.chima.org.cn/Html/News/Articles/17933.html",
+      "retrieved_at": "2026-10-11T17:06:54.362194+08:00",
+      "official_full_catalog_acquired": false,
+      "http_status": 200,
+      "bytes": 35790,
+      "raw_sha256": "28d51e0a1562e1a34f3891f746669357e4798a4f1dcb3d719957fc613e9ec85b",
+      "redirect_url": "https://www.chima.org.cn/Html/News/Articles/17933.html",
+      "content_type": "text/html",
+      "relevant_links": [],
+      "login_controls": false,
+      "mentions_platform_download": true,
+      "raw_body_persisted_only_outside_repo": true
+    }
+  ],
+  "official_original_acquired": false,
+  "use_rights_verified": false,
+  "qualified_clinician_adoption_received": false,
+  "bounded_search_conclusion": "No complete verifiable 2022-summarized national clinical diagnosis workbook obtained. This is a bounded result, not a claim that no public copy exists.",
+  "web_tool_observations": [
+    {
+      "url": "https://tcm.hunan.gov.cn/tcm/bsfw/ggfw/xzfq/202401/t20240104_32618733.html",
+      "status": "WEB_READ_SUCCESS_THEN_TIMEOUT",
+      "finding": "2024 official download list provides operation catalog and upload template, not a named full national diagnosis workbook."
+    },
+    {
+      "url": "https://www.nhc.gov.cn/yzygj/c100067/202607/187aedfbb1d84fdab54f6ee7961d5fde.shtml",
+      "status": "WEB_FETCH_HTTP_412",
+      "finding": "NHC original link discovered from CHIMA 2026-07-29 page; original content unavailable, not verified as current authority."
+    },
+    {
+      "url": "https://www.ahsz.gov.cn/public/2655613/195308351.html",
+      "status": "WEB_FETCH_HTTP_405",
+      "finding": "No full workbook obtained."
+    }
+  ],
+  "accepted_registry_changed": false,
+  "clinical_catalog_enabled": false,
+  "not_performed": [
+    "No institutional login, credentials, captcha bypass or paid purchase",
+    "No manual reconstruction of 2022 additions/name changes",
+    "No FHIR/ERP/clinical/Provider/SSH/deployment actions"
+  ],
+  "next_action": "有权资料提供方从官方绩效监测资料渠道导出完整原件及取得渠道/版本说明，不交账户或验证码；核原件、使用依据与具资格医师纳入后才执行W04最小接线。",
+  "integrity_sha256": "f2843b684a11f7f030e749e3105a8bb4bf39c92ea6c0c655abc45c0fab00803e"
+}

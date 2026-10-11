@@ -249,3 +249,7 @@ AP035301接受exact12b9；[受控激活与完整本地构建工件验证](./gove
 - [ACI-0361 七项现场录音与接诊流程返修](governance/ACI-0361-FIELD-FLOW-REPAIR.md) — DRAFT；心跳/命令隔离、状态/扫码、旧接诊与历史提炼、只读回填/既有补正入口；待新exact独立复核后按owner授权更新测试站。
 
 - [ACI-0362 空提炼与原文核对返修](governance/ACI-0362-EMPTY-SCRIBE-DRAFT-REPAIR.md) — DRAFT；空结果失败关闭、UNKNOWN来源、显式转写核对与提炼重试；新exact独立复核及owner门禁待完成。
+
+## ACI-0362签收与ACI-0363来源前置
+
+AP-036201已签收ad377a6c/VR-036202当前W11软件与测试站版本，owner直接确认现场复核；[W04官方完整目录来源核验](governance/ACI-0363-W04-OFFICIAL-CATALOG-SOURCE.md)为DRAFT/BLOCKED_SOURCE_ORIGINAL，未接临床目录或越W06，GO_LIVE_WITHHELD。

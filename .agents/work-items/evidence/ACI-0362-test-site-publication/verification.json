@@ -1,0 +1,95 @@
+{
+  "candidate_sha": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+  "image_id": "sha256:a77eab587534f29395aed4d8e38518ffd08bf52ce74e69c3f3d24d9186bd863a",
+  "remote_journal_sha256": "6d4cd4e897a0dda98f5b5e1b30a9d3f937580975fa5f5314fff8015da551f01c",
+  "public_checks": [
+    {
+      "path": "assets/index-C9oq7CR3.css",
+      "status": 200,
+      "sha256": "8a38e3af19c04893c7cd5209de5e9ef0f2eb56e88557a74bbf78c0598fe22084",
+      "bytes": 200221
+    },
+    {
+      "path": "assets/index-DOAu08mM.js",
+      "status": 200,
+      "sha256": "bdd19b59afb574332725f01bfd11b370825dbe23bb025eb5f4501d3236d0e300",
+      "bytes": 1051860
+    },
+    {
+      "path": "assets/pdf-o_Khx_fI.js",
+      "status": 200,
+      "sha256": "a2f5bf500c00032270b73677b4fbacd883c688f127e80b8f235045771a51e4bc",
+      "bytes": 430880
+    },
+    {
+      "path": "assets/pdf.worker.min-CjEcRF4W.mjs",
+      "status": 200,
+      "sha256": "9536359f1b8367850d485731ca1d5e45c159a7b7a0912325e539937aa21ceb18",
+      "bytes": 1264342
+    },
+    {
+      "path": "assets/src-BBSku5Bv.js",
+      "status": 200,
+      "sha256": "b75e9f6d177252ae83bd4c6165c9aa8d7cc337ea858db37f015e88f956cb71e0",
+      "bytes": 17238
+    },
+    {
+      "path": "assets/tesseract-core-lstm.wasm-DhgzXyTR.js",
+      "status": 200,
+      "sha256": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680",
+      "bytes": 3896484
+    },
+    {
+      "path": "assets/worker.min-32WLk7pY.js",
+      "status": 200,
+      "sha256": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d",
+      "bytes": 111307
+    },
+    {
+      "path": "drug-import-ocr/v1/chi_sim.traineddata.gz",
+      "status": 200,
+      "sha256": "b8a23f10c7de500891eb458a8adc9cc58ab7f242f08b7d149f5e9aea4ad5db7c",
+      "bytes": 1718768
+    },
+    {
+      "path": "drug-import-ocr/v1/eng.traineddata.gz",
+      "status": 200,
+      "sha256": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+      "bytes": 2952873
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "sha256": "bedd4f6be4064fa64e79435a64d19ba1393598c034e907b31f57a74bca10cbaf",
+      "bytes": 450
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "sha256": "bedd4f6be4064fa64e79435a64d19ba1393598c034e907b31f57a74bca10cbaf",
+      "cache_control": "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0"
+    },
+    {
+      "path": "/scribe-capture",
+      "status": 200,
+      "sha256": "bedd4f6be4064fa64e79435a64d19ba1393598c034e907b31f57a74bca10cbaf",
+      "cache_control": "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0"
+    },
+    {
+      "path": "/api/health/live",
+      "status": 200,
+      "response_sha256": "5fdf5da28c9dfa499a915e949c37a2d4cfbe0994da8ef917adb86c15f92ceca9"
+    },
+    {
+      "path": "/api/health/ready",
+      "status": 200,
+      "response_sha256": "cc273292def7919677f0a73ce6e68808a30cffb87e3c854b02d650f0e9e74ae8"
+    }
+  ],
+  "verified_at": "2026-10-11T07:25:44.730947+00:00",
+  "rollback_retained": true,
+  "source_compiled_exact": true,
+  "migration_ledger_unchanged": true,
+  "real_recording_model_quality": "PENDING_OWNER",
+  "production_gate": "GO_LIVE_WITHHELD"
+}

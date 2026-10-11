@@ -1,0 +1,654 @@
+{
+  "operation": "ACI0362-AD377A6C-FRONTEND-BACKEND-TEST-PUBLICATION",
+  "candidate_sha": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+  "started_at": "2026-10-11T07:25:04.278623+00:00",
+  "stage": "FRONTEND_BACKEND_SWITCHED_REMOTE_VERIFIED",
+  "old_image": "sha256:8ac833e2b014adce8d6bbdc78acde5d9b5e4e348f89233aa1b0e575bbd417748",
+  "new_image": "sha256:a77eab587534f29395aed4d8e38518ffd08bf52ce74e69c3f3d24d9186bd863a",
+  "old_release": "/opt/clinic-os/releases/candidate-84cee52b-20261011-aci0361",
+  "new_release": "/opt/clinic-os/releases/candidate-ad377a6c-20261011-aci0362",
+  "go_live": "WITHHELD",
+  "other_containers_before": {
+    "e82bb0103d1c756772a1735d11f91536fccf72f1fada3b4b9ccd3ffce140b7cf": "2026-10-04T09:15:55.863760046Z",
+    "b4c5293630eedb6a01c2a02d379feb4b31f8dd764c18e5a2b6003515989f2b4e": "2026-10-04T03:33:04.313903253Z",
+    "8f817a3b0ed60adfa44980189f31eacbb5e2d694b92b8b835e5b856620a778fa": "2026-09-20T05:01:29.349973325Z",
+    "c0c084a7dfd4cbff93db21a1d81ecd01de3b4ac2a6a3876017c496226ad13aa3": "2026-09-20T05:01:23.641032159Z",
+    "271b6c6fc25b17600f64bdfe3be6ba3e217a482821ca45959cc39e736d43dbde": "2026-09-20T04:56:33.403977596Z"
+  },
+  "override_sha256": "9ffa30294af83db82ab89f993a14a2bfcc9380d6201342b2ddf3a6686a0cecfc",
+  "manifest_sha256": "c98c45143c8af8d071d1a63776ff19798bd3af6c6c10981d44f234eaa3e88a55",
+  "preflight": {
+    "active_recordings": 0,
+    "active_runs": [
+      {
+        "state": "INTERRUPTED",
+        "count": 1
+      }
+    ],
+    "migrations": [
+      {
+        "name": "0001_create_integration_id_mapping.sql",
+        "checksum": "2d57f89df90ef358a9b5f42319e14d5688ba6df911e9b21d9245174eeb472df7"
+      },
+      {
+        "name": "0002_create_encounter_note_draft.sql",
+        "checksum": "b1af347dec15d87fcd5cce3b3c565e68f5cc0d127a983af2eb5ceb3be5fcc367"
+      },
+      {
+        "name": "0003_create_workspace_access_audit_event.sql",
+        "checksum": "cc03af76e5c2da6cb8a646f49d0d75b231b76c0516c91c173f4daecf1d55d7c8"
+      },
+      {
+        "name": "0004_create_drug_catalog_item.sql",
+        "checksum": "fdc1890a93cca7cc118e133c53bcd832dfcd866e536cf5d6cb1ca7b9f8efae51"
+      },
+      {
+        "name": "0005_create_inventory_status_snapshot.sql",
+        "checksum": "7d383725c706acb49392dc993689f99662ffe0a92991ebcd223bbcff0feac9e0"
+      },
+      {
+        "name": "0006_create_ai_draft_working_layer.sql",
+        "checksum": "f95d98b5d9de273c004c0d47ba3a0bbb1a6651dd82ebc48121a20669fef0e8c8"
+      },
+      {
+        "name": "0007_create_authentication_audit_event.sql",
+        "checksum": "0d46026bf79146fd9f30d42c65d843c93b045a0ef597d16ea9b6363002e0b263"
+      },
+      {
+        "name": "0008_create_patient_confirmation_audit_event.sql",
+        "checksum": "1fab4882bc2aa85fb272c014d36ddf2551ab733b9d1a7f61c9fa7ca820333d0f"
+      },
+      {
+        "name": "0009_create_clinical_record_audit_intent.sql",
+        "checksum": "d07a38e9c96f162b5a3f8a4a9af4031f668e6ee8ec01bfa95ff3e182381607d8"
+      },
+      {
+        "name": "0010_add_care_relationship_and_correction_audit.sql",
+        "checksum": "5b82980288414ab55e1591ddbae88a6349f4a646f51de432491bdd45d4e0d402"
+      },
+      {
+        "name": "0011_create_note_confirmation_correction.sql",
+        "checksum": "8ad9ef7663fcd56d9e229652d52f3d207ad15e0acad8092ced1540ac97178d15"
+      },
+      {
+        "name": "0012_create_clinical_scribe_session.sql",
+        "checksum": "3f3da7965174a63e5fd14870da8dbfa79213f3248d15bb69cbcb3f19f584f69e"
+      },
+      {
+        "name": "0013_create_clinical_scribe_transcript.sql",
+        "checksum": "59a3182bf40c36981df5b2f84a9a15aa34974fa813e18caacd97f42fb854834b"
+      },
+      {
+        "name": "0014_create_drug_dose_profile.sql",
+        "checksum": "03c602a4e961cb8329efce180c409022fde9e444ed77d942acf44f9ecad72af2"
+      },
+      {
+        "name": "0015_create_prescription_safety_evaluation_audit.sql",
+        "checksum": "159365bd17fb9a0c4066d45bfa8dae31550e97f0ccdb6aa2a78914bf40dc3127"
+      },
+      {
+        "name": "0016_create_prescription_draft.sql",
+        "checksum": "17840cf8c9f3a5b832ccaeb86e94603ccd9a2d6d0d25bdd52c2bd7a99896e546"
+      },
+      {
+        "name": "0017_create_ops_today_task_projection.sql",
+        "checksum": "cbbcdead9181ac31fe7aa1e237f93d4bc048c88f248ab4eddf1e1f137e03c047"
+      },
+      {
+        "name": "0018_create_ops_device_print_scan.sql",
+        "checksum": "76e8e2e92f302039d8709878f1c8c3f75a2250177138e6c5f347dda04d2f08df"
+      },
+      {
+        "name": "0019_create_staff_identity_lifecycle.sql",
+        "checksum": "150eeec41c9da0c3c529b10f81dae4529e8e7e4e3bd849be0051d714e2768773"
+      },
+      {
+        "name": "0020_enforce_identity_child_scope.sql",
+        "checksum": "cc2cc3c2480fb801cd1c9bff0ad8af01fbc43af84abe0d033ba28aacecec1e39"
+      },
+      {
+        "name": "0021_create_display_preference.sql",
+        "checksum": "c223e432db530d0794e7d91406088efd446daa78580a5d86c08742a13af85aa4"
+      },
+      {
+        "name": "0022_create_billing_charge_and_stock_posting.sql",
+        "checksum": "7e25e5223046e6e2e5d4589b123205f119236804b2c38c7c50550072f752ac1a"
+      },
+      {
+        "name": "0023_create_dispense_verification.sql",
+        "checksum": "ffb02fbdf364e651cffcdcd57e2a9d0165f1441d76fc39abdce9357693c03b68"
+      },
+      {
+        "name": "0024_create_patient_confirmation_receipt.sql",
+        "checksum": "873660de20651e964aa6690c8c3d489bfc85bda837b68c2e15dfadd07975d501"
+      },
+      {
+        "name": "0025_create_ops_today_task_board_audit.sql",
+        "checksum": "1d9d4ca735dee4ec0cb850540a8a98d7e1954d3f00d789348e84a222a7c408d6"
+      },
+      {
+        "name": "0026_add_patient_confirmation_encounter_id.sql",
+        "checksum": "e49981533c5c3fe46a3bfbd22621ae812e92130ba1799c4b904c9181bdba19d0"
+      },
+      {
+        "name": "0027_create_appointment_workflow_audit.sql",
+        "checksum": "6ecdb9e488d75fb90c0feaf6495f7cda668fddc16b55195a6da61b8c95000613"
+      },
+      {
+        "name": "0028_create_follow_up_audit.sql",
+        "checksum": "440fa8a50613707ea4602ba823e38cdaedaf684156365e7709e1c06c507baa59"
+      },
+      {
+        "name": "0029_create_ops_inventory_reminder_audit.sql",
+        "checksum": "fee639db9f9ffa1fe74caf83345c9271a699690f38c36216da29002f8f82793f"
+      },
+      {
+        "name": "0030_identity_qualification_and_credential_rotation.sql",
+        "checksum": "6f6b3e01cc89be003b668cbcf070bce8797a3f1fee19fb65ce6a8b0ab58525df"
+      },
+      {
+        "name": "0031_clinic_scribe_runtime_custody.sql",
+        "checksum": "d83683c1c823fadcdd718b2087f4a14d9582e3a8cbc21f434ea009d01410d105"
+      },
+      {
+        "name": "0032_platform_provider_secret_and_clinic_capability.sql",
+        "checksum": "e7ab5f6d85a676f543f1bace5d139795f91443edfdcec7895802a2237813b4c1"
+      },
+      {
+        "name": "0033_staff_session_resume_token.sql",
+        "checksum": "5d702c8abb10ae492a8fa28091db5bc6cd7daaf471292bf3f314d4eb74e4973d"
+      },
+      {
+        "name": "0034_prescription_safety_fact_snapshot.sql",
+        "checksum": "205eb7e99351cd9ab3bd9ec14c83013cf582ca57e414191f82cb5dfd3a1fe31f"
+      },
+      {
+        "name": "0035_drug_catalog_clinical_code.sql",
+        "checksum": "3ba02a169fa79820a89d54dd1ad133fb500f34000199dcebfd35ce319c03a282"
+      },
+      {
+        "name": "0036_clinical_drug_erp_item_mapping.sql",
+        "checksum": "57db8f26f7dbff0dfa080d91cb8ac07bfe777c16d59b2565ce08215b809bf678"
+      },
+      {
+        "name": "0037_knowledge_source_catalog.sql",
+        "checksum": "0aff1aba0281479b385272e85c3501e34d02dddcf0ba85725d99f5b3cf403488"
+      },
+      {
+        "name": "0038_platform_tenant_clinic_lifecycle.sql",
+        "checksum": "098a46aef11f4258e23ffae268064747c0e3ac93c1da8a94631c221e5500780d"
+      },
+      {
+        "name": "0039_platform_scribe_security_remediation.sql",
+        "checksum": "bcf2b0f31b18529216b7e57a98cd8a44e6090baa243839f9d508a033c18ae6c1"
+      },
+      {
+        "name": "0040_clinical_scribe_repeat_sessions.sql",
+        "checksum": "669748e3f7208329e9a817ef5f2b294a0c6f7b184b3cb8c3e5e341bea6ea7cf7"
+      },
+      {
+        "name": "0041_prescription_draft_copied_from.sql",
+        "checksum": "3350145be646fb4f02a3dbfdc87d1100cd87c14d5078238f4d41cfd228230edf"
+      },
+      {
+        "name": "0042_clinical_scribe_remote_capture.sql",
+        "checksum": "a08ee5308fdc123af2359083231dbc4b9092b8f1e7e43b12ad97509cf3ec482f"
+      },
+      {
+        "name": "0048_knowledge_reference_catalog.sql",
+        "checksum": "f6d3735aa9c2b61afd51383b0c20349eee3741f770a448f7d74e1ac078aafbf7"
+      },
+      {
+        "name": "0049_knowledge_release_review_audit.sql",
+        "checksum": "59f2ab4ee5b4b16812fb92797ad497f1906567ee7f9c4f7dbcdea807eb59b5c9"
+      },
+      {
+        "name": "0050_knowledge_release_review_decision_audit.sql",
+        "checksum": "dbd45a53d6eaebc0360bebad21827b396a94f1fd547c878d168c7ad135af24c1"
+      },
+      {
+        "name": "0051_knowledge_retrieval_chunk.sql",
+        "checksum": "bdd98676146ca00f12298eb6bcbc2c0b355b0762ce890bb37e2bdc47bed5ca15"
+      },
+      {
+        "name": "0052_clinic_medical_profile.sql",
+        "checksum": "053b42a9d39c81cb6f0f91e102c1aa9dbfbde55cb4a8f250fc2656e2168afb7f"
+      },
+      {
+        "name": "0053_clinic_medical_profile_operation_receipt.sql",
+        "checksum": "43caea7f49916736c1776bf0ae7efece7023945f5dcec98f283fbdf695a6209c"
+      },
+      {
+        "name": "0054_clinic_medical_profile_write_intent.sql",
+        "checksum": "79adf70ce0a4fb720861bfdba2c372d0ce130fde42f73175929bf4006b8b6ecb"
+      },
+      {
+        "name": "0055_knowledge_clinic_formula_author_audit.sql",
+        "checksum": "bccc8c6b217fd12e3672e34fa84fe0b24a29000f980a9fdc812f32c3121ae492"
+      },
+      {
+        "name": "0056_knowledge_clinic_formula_operation.sql",
+        "checksum": "d7d167c064893fa93dded4fe1807dfaf51380349e7d5462a883ed04030364d8e"
+      },
+      {
+        "name": "0057_knowledge_clinic_formula_catalog_lock.sql",
+        "checksum": "fea37dba6ef4c7264f208722d1f762841ad4621f345509f934200b6210c120c1"
+      },
+      {
+        "name": "0058_knowledge_official_public_notice_license.sql",
+        "checksum": "9c831fe8634091cf3c6eb343ceeba0f76e3a77f9eee7789a2f98c247b9243bd4"
+      },
+      {
+        "name": "0059_knowledge_reference_drug_instruction.sql",
+        "checksum": "42667ff9b09168fa64aa2d427221a2adcd80815e8334d24a26a83cc72076213d"
+      },
+      {
+        "name": "0060_medication_candidate_run_audit_receipt.sql",
+        "checksum": "723a890df8d0c8b4b0ecad2fa53ca0d7e3a1156e598283c40c53d9c029ec9e91"
+      },
+      {
+        "name": "0061_knowledge_release_revoke_audit.sql",
+        "checksum": "48e10f4720850c0cad46da19b2c6039c436be8864fd4f7692bb964a412564e9e"
+      },
+      {
+        "name": "0062_prescription_sign_intent.sql",
+        "checksum": "b3bd0638a7917661e90e5fe6f2abc42a885d515a8df0f5f877d36516e278914d"
+      },
+      {
+        "name": "0063_prescription_audit_failed_retries.sql",
+        "checksum": "f1000958732093f4ea459920c8864fdbea4e84e54959bd88e5c15b43921cb555"
+      },
+      {
+        "name": "0064_create_billing_expense.sql",
+        "checksum": "9aef113f8048e27b6597d29ecadd48c180d2462457ce094446fee5d2851d826b"
+      },
+      {
+        "name": "0065_stop_write_latch_and_reconciliation.sql",
+        "checksum": "3ebe5574455203417348ea97697972b667b00286b07792ae7a6f0589d53d103c"
+      },
+      {
+        "name": "0066_paper_reconciliation_official_receipt.sql",
+        "checksum": "a0e8bdaae46230998cea959f671c6041709a3e9ed1229db02db04e320186f0c5"
+      },
+      {
+        "name": "0067_paper_reconciliation_business_details.sql",
+        "checksum": "7aa73cde6a154d95745de6c17b4c2fb5120e2e4c8d07569a538e164f6e487fcd"
+      },
+      {
+        "name": "0068_drug_intake_shelf_location_and_ocr_draft.sql",
+        "checksum": "ee20eeda9f658d6e34147127faad8722e5d364a89a0ed8da7dfd84cd63cc0b85"
+      },
+      {
+        "name": "0068_identity_user_display_name.sql",
+        "checksum": "ef457a26df9d17d36cba7da4818e575c8590fd798e08836c47befacc5a8f4e1e"
+      },
+      {
+        "name": "0069_drug_purchase_receipt_intent.sql",
+        "checksum": "268a1b0864635d81714d1e57e0af7b72e7efd2b231c79139ff7e41d02f303148"
+      },
+      {
+        "name": "0070_drug_intake_draft_review.sql",
+        "checksum": "84525338246920c27da267b8d85aec36492d43aded9ae5c8901e0552b9271cfb"
+      },
+      {
+        "name": "0071_drug_supplier_import_audit.sql",
+        "checksum": "eaa66c2da24a352598917902a1e57ec3a49b5a8e8d4821f541857969aea30d30"
+      },
+      {
+        "name": "0072_drug_import_scoped_references.sql",
+        "checksum": "0fe53451abdd0ab2f64e8b9dc4f47add64dda5ab41b356a83465a26cfbb47f6e"
+      },
+      {
+        "name": "0073_drug_receipt_revision.sql",
+        "checksum": "7f941b0bffdcbcd42485e07d06014348004376dfef839026b7a4cb71d2a2f6c9"
+      },
+      {
+        "name": "0074_clinical_scribe_device_active_encounter.sql",
+        "checksum": "ec161026710f364f03de59acc25b857623bda1d70e538ff17ca0cdb96e2f1331"
+      },
+      {
+        "name": "0075_clinical_scribe_binding_safety.sql",
+        "checksum": "ce12136abfa4a86f71911782ec19d8d38c5c7bb76d131625bea917fea34b36d0"
+      },
+      {
+        "name": "0076_clinical_scribe_visit_segments.sql",
+        "checksum": "c2f841845ca380699475b539755b8eda489c775f2a3e7ed9cad30b4d27b4461d"
+      },
+      {
+        "name": "0076_knowledge_tcm_clinical_evidence.sql",
+        "checksum": "0d7c2add3ebd5f3c530497052a0a81ac790f90737392fdcb5c9c27940d4f07d6"
+      },
+      {
+        "name": "0077_identity_user_reviewed_display_name.sql",
+        "checksum": "670babd4c4ce2a69574e6ec59b06a7b7678a7c834ba3b2c63aa55515981c9b3e"
+      },
+      {
+        "name": "0078_knowledge_release_provenance.sql",
+        "checksum": "d8f24a33eed2e6865f93d0829dfba63aa6f04cc5d9ba814dc43df6f494a06b99"
+      }
+    ]
+  },
+  "updated_at": "2026-10-11T07:25:21.185223+00:00",
+  "postflight": {
+    "active_recordings": 0,
+    "active_runs": [
+      {
+        "state": "INTERRUPTED",
+        "count": 1
+      }
+    ],
+    "migrations": [
+      {
+        "name": "0001_create_integration_id_mapping.sql",
+        "checksum": "2d57f89df90ef358a9b5f42319e14d5688ba6df911e9b21d9245174eeb472df7"
+      },
+      {
+        "name": "0002_create_encounter_note_draft.sql",
+        "checksum": "b1af347dec15d87fcd5cce3b3c565e68f5cc0d127a983af2eb5ceb3be5fcc367"
+      },
+      {
+        "name": "0003_create_workspace_access_audit_event.sql",
+        "checksum": "cc03af76e5c2da6cb8a646f49d0d75b231b76c0516c91c173f4daecf1d55d7c8"
+      },
+      {
+        "name": "0004_create_drug_catalog_item.sql",
+        "checksum": "fdc1890a93cca7cc118e133c53bcd832dfcd866e536cf5d6cb1ca7b9f8efae51"
+      },
+      {
+        "name": "0005_create_inventory_status_snapshot.sql",
+        "checksum": "7d383725c706acb49392dc993689f99662ffe0a92991ebcd223bbcff0feac9e0"
+      },
+      {
+        "name": "0006_create_ai_draft_working_layer.sql",
+        "checksum": "f95d98b5d9de273c004c0d47ba3a0bbb1a6651dd82ebc48121a20669fef0e8c8"
+      },
+      {
+        "name": "0007_create_authentication_audit_event.sql",
+        "checksum": "0d46026bf79146fd9f30d42c65d843c93b045a0ef597d16ea9b6363002e0b263"
+      },
+      {
+        "name": "0008_create_patient_confirmation_audit_event.sql",
+        "checksum": "1fab4882bc2aa85fb272c014d36ddf2551ab733b9d1a7f61c9fa7ca820333d0f"
+      },
+      {
+        "name": "0009_create_clinical_record_audit_intent.sql",
+        "checksum": "d07a38e9c96f162b5a3f8a4a9af4031f668e6ee8ec01bfa95ff3e182381607d8"
+      },
+      {
+        "name": "0010_add_care_relationship_and_correction_audit.sql",
+        "checksum": "5b82980288414ab55e1591ddbae88a6349f4a646f51de432491bdd45d4e0d402"
+      },
+      {
+        "name": "0011_create_note_confirmation_correction.sql",
+        "checksum": "8ad9ef7663fcd56d9e229652d52f3d207ad15e0acad8092ced1540ac97178d15"
+      },
+      {
+        "name": "0012_create_clinical_scribe_session.sql",
+        "checksum": "3f3da7965174a63e5fd14870da8dbfa79213f3248d15bb69cbcb3f19f584f69e"
+      },
+      {
+        "name": "0013_create_clinical_scribe_transcript.sql",
+        "checksum": "59a3182bf40c36981df5b2f84a9a15aa34974fa813e18caacd97f42fb854834b"
+      },
+      {
+        "name": "0014_create_drug_dose_profile.sql",
+        "checksum": "03c602a4e961cb8329efce180c409022fde9e444ed77d942acf44f9ecad72af2"
+      },
+      {
+        "name": "0015_create_prescription_safety_evaluation_audit.sql",
+        "checksum": "159365bd17fb9a0c4066d45bfa8dae31550e97f0ccdb6aa2a78914bf40dc3127"
+      },
+      {
+        "name": "0016_create_prescription_draft.sql",
+        "checksum": "17840cf8c9f3a5b832ccaeb86e94603ccd9a2d6d0d25bdd52c2bd7a99896e546"
+      },
+      {
+        "name": "0017_create_ops_today_task_projection.sql",
+        "checksum": "cbbcdead9181ac31fe7aa1e237f93d4bc048c88f248ab4eddf1e1f137e03c047"
+      },
+      {
+        "name": "0018_create_ops_device_print_scan.sql",
+        "checksum": "76e8e2e92f302039d8709878f1c8c3f75a2250177138e6c5f347dda04d2f08df"
+      },
+      {
+        "name": "0019_create_staff_identity_lifecycle.sql",
+        "checksum": "150eeec41c9da0c3c529b10f81dae4529e8e7e4e3bd849be0051d714e2768773"
+      },
+      {
+        "name": "0020_enforce_identity_child_scope.sql",
+        "checksum": "cc2cc3c2480fb801cd1c9bff0ad8af01fbc43af84abe0d033ba28aacecec1e39"
+      },
+      {
+        "name": "0021_create_display_preference.sql",
+        "checksum": "c223e432db530d0794e7d91406088efd446daa78580a5d86c08742a13af85aa4"
+      },
+      {
+        "name": "0022_create_billing_charge_and_stock_posting.sql",
+        "checksum": "7e25e5223046e6e2e5d4589b123205f119236804b2c38c7c50550072f752ac1a"
+      },
+      {
+        "name": "0023_create_dispense_verification.sql",
+        "checksum": "ffb02fbdf364e651cffcdcd57e2a9d0165f1441d76fc39abdce9357693c03b68"
+      },
+      {
+        "name": "0024_create_patient_confirmation_receipt.sql",
+        "checksum": "873660de20651e964aa6690c8c3d489bfc85bda837b68c2e15dfadd07975d501"
+      },
+      {
+        "name": "0025_create_ops_today_task_board_audit.sql",
+        "checksum": "1d9d4ca735dee4ec0cb850540a8a98d7e1954d3f00d789348e84a222a7c408d6"
+      },
+      {
+        "name": "0026_add_patient_confirmation_encounter_id.sql",
+        "checksum": "e49981533c5c3fe46a3bfbd22621ae812e92130ba1799c4b904c9181bdba19d0"
+      },
+      {
+        "name": "0027_create_appointment_workflow_audit.sql",
+        "checksum": "6ecdb9e488d75fb90c0feaf6495f7cda668fddc16b55195a6da61b8c95000613"
+      },
+      {
+        "name": "0028_create_follow_up_audit.sql",
+        "checksum": "440fa8a50613707ea4602ba823e38cdaedaf684156365e7709e1c06c507baa59"
+      },
+      {
+        "name": "0029_create_ops_inventory_reminder_audit.sql",
+        "checksum": "fee639db9f9ffa1fe74caf83345c9271a699690f38c36216da29002f8f82793f"
+      },
+      {
+        "name": "0030_identity_qualification_and_credential_rotation.sql",
+        "checksum": "6f6b3e01cc89be003b668cbcf070bce8797a3f1fee19fb65ce6a8b0ab58525df"
+      },
+      {
+        "name": "0031_clinic_scribe_runtime_custody.sql",
+        "checksum": "d83683c1c823fadcdd718b2087f4a14d9582e3a8cbc21f434ea009d01410d105"
+      },
+      {
+        "name": "0032_platform_provider_secret_and_clinic_capability.sql",
+        "checksum": "e7ab5f6d85a676f543f1bace5d139795f91443edfdcec7895802a2237813b4c1"
+      },
+      {
+        "name": "0033_staff_session_resume_token.sql",
+        "checksum": "5d702c8abb10ae492a8fa28091db5bc6cd7daaf471292bf3f314d4eb74e4973d"
+      },
+      {
+        "name": "0034_prescription_safety_fact_snapshot.sql",
+        "checksum": "205eb7e99351cd9ab3bd9ec14c83013cf582ca57e414191f82cb5dfd3a1fe31f"
+      },
+      {
+        "name": "0035_drug_catalog_clinical_code.sql",
+        "checksum": "3ba02a169fa79820a89d54dd1ad133fb500f34000199dcebfd35ce319c03a282"
+      },
+      {
+        "name": "0036_clinical_drug_erp_item_mapping.sql",
+        "checksum": "57db8f26f7dbff0dfa080d91cb8ac07bfe777c16d59b2565ce08215b809bf678"
+      },
+      {
+        "name": "0037_knowledge_source_catalog.sql",
+        "checksum": "0aff1aba0281479b385272e85c3501e34d02dddcf0ba85725d99f5b3cf403488"
+      },
+      {
+        "name": "0038_platform_tenant_clinic_lifecycle.sql",
+        "checksum": "098a46aef11f4258e23ffae268064747c0e3ac93c1da8a94631c221e5500780d"
+      },
+      {
+        "name": "0039_platform_scribe_security_remediation.sql",
+        "checksum": "bcf2b0f31b18529216b7e57a98cd8a44e6090baa243839f9d508a033c18ae6c1"
+      },
+      {
+        "name": "0040_clinical_scribe_repeat_sessions.sql",
+        "checksum": "669748e3f7208329e9a817ef5f2b294a0c6f7b184b3cb8c3e5e341bea6ea7cf7"
+      },
+      {
+        "name": "0041_prescription_draft_copied_from.sql",
+        "checksum": "3350145be646fb4f02a3dbfdc87d1100cd87c14d5078238f4d41cfd228230edf"
+      },
+      {
+        "name": "0042_clinical_scribe_remote_capture.sql",
+        "checksum": "a08ee5308fdc123af2359083231dbc4b9092b8f1e7e43b12ad97509cf3ec482f"
+      },
+      {
+        "name": "0048_knowledge_reference_catalog.sql",
+        "checksum": "f6d3735aa9c2b61afd51383b0c20349eee3741f770a448f7d74e1ac078aafbf7"
+      },
+      {
+        "name": "0049_knowledge_release_review_audit.sql",
+        "checksum": "59f2ab4ee5b4b16812fb92797ad497f1906567ee7f9c4f7dbcdea807eb59b5c9"
+      },
+      {
+        "name": "0050_knowledge_release_review_decision_audit.sql",
+        "checksum": "dbd45a53d6eaebc0360bebad21827b396a94f1fd547c878d168c7ad135af24c1"
+      },
+      {
+        "name": "0051_knowledge_retrieval_chunk.sql",
+        "checksum": "bdd98676146ca00f12298eb6bcbc2c0b355b0762ce890bb37e2bdc47bed5ca15"
+      },
+      {
+        "name": "0052_clinic_medical_profile.sql",
+        "checksum": "053b42a9d39c81cb6f0f91e102c1aa9dbfbde55cb4a8f250fc2656e2168afb7f"
+      },
+      {
+        "name": "0053_clinic_medical_profile_operation_receipt.sql",
+        "checksum": "43caea7f49916736c1776bf0ae7efece7023945f5dcec98f283fbdf695a6209c"
+      },
+      {
+        "name": "0054_clinic_medical_profile_write_intent.sql",
+        "checksum": "79adf70ce0a4fb720861bfdba2c372d0ce130fde42f73175929bf4006b8b6ecb"
+      },
+      {
+        "name": "0055_knowledge_clinic_formula_author_audit.sql",
+        "checksum": "bccc8c6b217fd12e3672e34fa84fe0b24a29000f980a9fdc812f32c3121ae492"
+      },
+      {
+        "name": "0056_knowledge_clinic_formula_operation.sql",
+        "checksum": "d7d167c064893fa93dded4fe1807dfaf51380349e7d5462a883ed04030364d8e"
+      },
+      {
+        "name": "0057_knowledge_clinic_formula_catalog_lock.sql",
+        "checksum": "fea37dba6ef4c7264f208722d1f762841ad4621f345509f934200b6210c120c1"
+      },
+      {
+        "name": "0058_knowledge_official_public_notice_license.sql",
+        "checksum": "9c831fe8634091cf3c6eb343ceeba0f76e3a77f9eee7789a2f98c247b9243bd4"
+      },
+      {
+        "name": "0059_knowledge_reference_drug_instruction.sql",
+        "checksum": "42667ff9b09168fa64aa2d427221a2adcd80815e8334d24a26a83cc72076213d"
+      },
+      {
+        "name": "0060_medication_candidate_run_audit_receipt.sql",
+        "checksum": "723a890df8d0c8b4b0ecad2fa53ca0d7e3a1156e598283c40c53d9c029ec9e91"
+      },
+      {
+        "name": "0061_knowledge_release_revoke_audit.sql",
+        "checksum": "48e10f4720850c0cad46da19b2c6039c436be8864fd4f7692bb964a412564e9e"
+      },
+      {
+        "name": "0062_prescription_sign_intent.sql",
+        "checksum": "b3bd0638a7917661e90e5fe6f2abc42a885d515a8df0f5f877d36516e278914d"
+      },
+      {
+        "name": "0063_prescription_audit_failed_retries.sql",
+        "checksum": "f1000958732093f4ea459920c8864fdbea4e84e54959bd88e5c15b43921cb555"
+      },
+      {
+        "name": "0064_create_billing_expense.sql",
+        "checksum": "9aef113f8048e27b6597d29ecadd48c180d2462457ce094446fee5d2851d826b"
+      },
+      {
+        "name": "0065_stop_write_latch_and_reconciliation.sql",
+        "checksum": "3ebe5574455203417348ea97697972b667b00286b07792ae7a6f0589d53d103c"
+      },
+      {
+        "name": "0066_paper_reconciliation_official_receipt.sql",
+        "checksum": "a0e8bdaae46230998cea959f671c6041709a3e9ed1229db02db04e320186f0c5"
+      },
+      {
+        "name": "0067_paper_reconciliation_business_details.sql",
+        "checksum": "7aa73cde6a154d95745de6c17b4c2fb5120e2e4c8d07569a538e164f6e487fcd"
+      },
+      {
+        "name": "0068_drug_intake_shelf_location_and_ocr_draft.sql",
+        "checksum": "ee20eeda9f658d6e34147127faad8722e5d364a89a0ed8da7dfd84cd63cc0b85"
+      },
+      {
+        "name": "0068_identity_user_display_name.sql",
+        "checksum": "ef457a26df9d17d36cba7da4818e575c8590fd798e08836c47befacc5a8f4e1e"
+      },
+      {
+        "name": "0069_drug_purchase_receipt_intent.sql",
+        "checksum": "268a1b0864635d81714d1e57e0af7b72e7efd2b231c79139ff7e41d02f303148"
+      },
+      {
+        "name": "0070_drug_intake_draft_review.sql",
+        "checksum": "84525338246920c27da267b8d85aec36492d43aded9ae5c8901e0552b9271cfb"
+      },
+      {
+        "name": "0071_drug_supplier_import_audit.sql",
+        "checksum": "eaa66c2da24a352598917902a1e57ec3a49b5a8e8d4821f541857969aea30d30"
+      },
+      {
+        "name": "0072_drug_import_scoped_references.sql",
+        "checksum": "0fe53451abdd0ab2f64e8b9dc4f47add64dda5ab41b356a83465a26cfbb47f6e"
+      },
+      {
+        "name": "0073_drug_receipt_revision.sql",
+        "checksum": "7f941b0bffdcbcd42485e07d06014348004376dfef839026b7a4cb71d2a2f6c9"
+      },
+      {
+        "name": "0074_clinical_scribe_device_active_encounter.sql",
+        "checksum": "ec161026710f364f03de59acc25b857623bda1d70e538ff17ca0cdb96e2f1331"
+      },
+      {
+        "name": "0075_clinical_scribe_binding_safety.sql",
+        "checksum": "ce12136abfa4a86f71911782ec19d8d38c5c7bb76d131625bea917fea34b36d0"
+      },
+      {
+        "name": "0076_clinical_scribe_visit_segments.sql",
+        "checksum": "c2f841845ca380699475b539755b8eda489c775f2a3e7ed9cad30b4d27b4461d"
+      },
+      {
+        "name": "0076_knowledge_tcm_clinical_evidence.sql",
+        "checksum": "0d7c2add3ebd5f3c530497052a0a81ac790f90737392fdcb5c9c27940d4f07d6"
+      },
+      {
+        "name": "0077_identity_user_reviewed_display_name.sql",
+        "checksum": "670babd4c4ce2a69574e6ec59b06a7b7678a7c834ba3b2c63aa55515981c9b3e"
+      },
+      {
+        "name": "0078_knowledge_release_provenance.sql",
+        "checksum": "d8f24a33eed2e6865f93d0829dfba63aa6f04cc5d9ba814dc43df6f494a06b99"
+      }
+    ]
+  },
+  "runtime": {
+    "image_id": "sha256:a77eab587534f29395aed4d8e38518ffd08bf52ce74e69c3f3d24d9186bd863a",
+    "revision": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+    "container_id": "374a692ba2f29c56db317104aa32a6dd52dd1d0bb2bd62594820722b25d87506",
+    "config_files": "/etc/clinic-os/production/compose.clinical.yml,/etc/clinic-os/production/compose.aci0362-ad377a6c.override.yml",
+    "compiled_files_verified": 1054,
+    "runtime_migrations_verified": 74,
+    "environment_unchanged": true,
+    "other_containers_unchanged": true,
+    "current_release": "/opt/clinic-os/releases/candidate-ad377a6c-20261011-aci0362"
+  }
+}

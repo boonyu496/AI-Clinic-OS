@@ -1,0 +1,60 @@
+{
+  "kind": "INDEPENDENT_PUBLICATION_SUPPLEMENT",
+  "candidate_sha": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+  "observed_at": "2026-10-11T07:29:43.447815+00:00",
+  "checks": {
+    "other_5_container_ID_started_unchanged": true,
+    "override_bound_to_journal": true,
+    "journal_manifest_raw": false,
+    "public_health_declared_ok": true,
+    "guard_local_hash_bound": true,
+    "guard_default_no_execute_reviewed": true,
+    "compat_config_exact_base": true,
+    "compat_rootfs_base_prefix": true,
+    "base_tag_matches_exact_ID": true,
+    "actual_compat_Dockerfile_bound": true,
+    "single_added_SQL_file_only": true,
+    "guard_remote_hash_bound": true,
+    "guard_default_preflight_PASS_without_execute": true
+  },
+  "conclusion": "FAIL",
+  "runtime_metadata": {
+    "base_config_equal": true,
+    "base_layer_prefix": true,
+    "compat_dockerfile_sha256": "3521bacecc3a3a025bbc10332fbd56f655b01e43e39b70dad0d1c00f450e0d36",
+    "base_tag_id": "sha256:0daa3e93896c871bde469e21096ef892c835ba4865e80a60784311fa56643551",
+    "guard_hash": "e9c204def4d32f57f16f98a6ebadad3101b6c55bf14e88d708ae6418b84398b8",
+    "guard_default_preflight": {
+      "mode": "SAFE_PREFLIGHT_ONLY",
+      "active_recordings": 0,
+      "rollback_static": "/opt/clinic-os/releases/candidate-84cee52b-20261011-aci0361",
+      "rollback_image": "sha256:8ac833e2b014adce8d6bbdc78acde5d9b5e4e348f89233aa1b0e575bbd417748"
+    },
+    "added_layer_diff_id": "sha256:474bd89ba848d5afd70b0f469469a38d421b544fceadb0c8f819f6f4c413e35a",
+    "added_layer_entries": [
+      {
+        "path": "app",
+        "type": "5",
+        "bytes": 0,
+        "sha256": null
+      },
+      {
+        "path": "app/migrations",
+        "type": "5",
+        "bytes": 0,
+        "sha256": null
+      },
+      {
+        "path": "app/migrations/0075_clinical_scribe_binding_safety.sql",
+        "type": "0",
+        "bytes": 1684,
+        "sha256": "ce12136abfa4a86f71911782ec19d8d38c5c7bb76d131625bea917fea34b36d0"
+      }
+    ]
+  },
+  "base_report_raw_sha256": "fe3d21a525f8cfec094161404b09404bd462d2f82620dc10a45e6b414fb36f3b",
+  "initial_prepublication_path_check_explanation": "Initial archive comparison retained as false because archive paths include site/ prefix; final independent report normalizes this packaging prefix and all 10 content hashes pass. Candidate artifact bytes unchanged.",
+  "rollback_rehearsed": false,
+  "go_live": "WITHHELD",
+  "integrity_sha256": "15c418555a35a8379ac470e1ff2c2761dc4a093d70aceee8b640e342ff606c33"
+}

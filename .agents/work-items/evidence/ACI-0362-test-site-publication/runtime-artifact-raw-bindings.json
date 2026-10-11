@@ -1,0 +1,12 @@
+{
+  "local_manifest_raw_sha256": "fa1a307bfef52428746db455b70c68ea5c9081aa8828ff5e30cc027f000ddd2e",
+  "remote_manifest_raw_sha256": "c98c45143c8af8d071d1a63776ff19798bd3af6c6c10981d44f234eaa3e88a55",
+  "manifest_transport_transform": "Windows read_text universal-newline normalized CRLF to LF before remote write; semantic JSON/self-hash unchanged; both raw hashes separately bound",
+  "manifest_lf_sha256": "c98c45143c8af8d071d1a63776ff19798bd3af6c6c10981d44f234eaa3e88a55",
+  "remote_artifact_raw_sha256": {
+    "/opt/clinic-os/releases/candidate-ad377a6c-20261011-aci0362/release-manifest.json": "c98c45143c8af8d071d1a63776ff19798bd3af6c6c10981d44f234eaa3e88a55",
+    "/opt/clinic-os/releases/candidate-ad377a6c-20261011-aci0362/publication-journal.json": "38d77e8757face1418c71271dbe24d96316defe7e1ba5def8abe61c5f6156961",
+    "/opt/clinic-os/releases/candidate-ad377a6c-20261011-aci0362/rollback-guarded.py": "e9c204def4d32f57f16f98a6ebadad3101b6c55bf14e88d708ae6418b84398b8",
+    "/etc/clinic-os/production/compose.aci0362-ad377a6c.override.yml": "9ffa30294af83db82ab89f993a14a2bfcc9380d6201342b2ddf3a6686a0cecfc"
+  }
+}

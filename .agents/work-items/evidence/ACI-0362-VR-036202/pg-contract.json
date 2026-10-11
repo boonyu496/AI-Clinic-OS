@@ -1,0 +1,22 @@
+{
+  "reviewer": "Codex isolated non-implementer /root/aci0362_independent_review",
+  "candidate": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+  "command": [
+    "corepack",
+    "pnpm",
+    "--filter",
+    "@ai-clinic/integration",
+    "exec",
+    "vitest",
+    "run",
+    "src/database/clinical-scribe-transcript.postgres.test.ts",
+    "src/database/clinical-scribe-capture-binding.postgres.test.ts",
+    "src/database/clinical-scribe-retention.postgres.test.ts",
+    "src/database/clinical-note-correction.postgres.test.ts"
+  ],
+  "exit_code": 0,
+  "seconds": 27.13,
+  "log": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/pg-contract.txt",
+  "raw_sha256": "94d86a8ad255a78b8c5d294f5f8f256cef4f6080b930c9fc0d7325be41a74030",
+  "infrastructure": "fresh private real PostgreSQL16 wire stream; synthetic providers/gateway"
+}

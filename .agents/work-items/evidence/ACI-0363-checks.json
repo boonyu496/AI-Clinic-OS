@@ -1,0 +1,132 @@
+{
+  "work_item_id": "ACI-0363",
+  "checked_at": "2026-10-11T17:14:47.363732+08:00",
+  "evidence_grade": "LOCAL_GOVERNANCE_SOURCE_PREFLIGHT_ONLY",
+  "isolated_source_base": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+  "checks": [
+    {
+      "name": "governance",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        ".agents/scripts/check-governance.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.074374,
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0363-checks/governance.txt",
+        "integrity_sha256": "77c1018139079b0fa49bc78ef251832c4fcb3e5c906147ddd768dab7376318a1"
+      }
+    },
+    {
+      "name": "work-items",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        ".agents/scripts/check-work-items.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.209886,
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0363-checks/work-items.txt",
+        "integrity_sha256": "59be8ddd6ec923355232ac93eb3f9a2742e820ac0f7d0f192e6aba988dc60b2a"
+      }
+    },
+    {
+      "name": "handoffs",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        ".agents/scripts/check-handoffs.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.36744,
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0363-checks/handoffs.txt",
+        "integrity_sha256": "4ebab8420ee1d18a913c7bcb820d7f2471187e31b51f7e6e7ad89d9d77d9b7f9"
+      }
+    },
+    {
+      "name": "ledger",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        ".agents/scripts/check-request-fulfillment.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.805772,
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0363-checks/ledger.txt",
+        "integrity_sha256": "47e1d57c9cf53ec03b0a5d1d364e8da43de67a7ae8943a3db6918bafc89bd856"
+      }
+    },
+    {
+      "name": "request-contracts",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "--test",
+        ".agents/scripts/request-fulfillment.test.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 3.843086,
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0363-checks/request-contracts.txt",
+        "integrity_sha256": "bd397d9db1a10aec684065022ce1a4a2655aa37293fbb42285d792d7a4e078b4"
+      }
+    },
+    {
+      "name": "sensitive",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        ".agents/scripts/check-sensitive-logs.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.608887,
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0363-checks/sensitive.txt",
+        "integrity_sha256": "7c57e67fce3104fa951d86fe6766cbe90b0cb05e2438593c4e90ce0e0bc7143c"
+      }
+    },
+    {
+      "name": "format",
+      "command": [
+        "C:\\Program Files\\nodejs\\corepack.cmd",
+        "pnpm",
+        "exec",
+        "prettier",
+        "--check",
+        ".agents/work-items/ACI-0362.json",
+        ".agents/work-items/ACI-0363.json",
+        ".agents/work-items/agent-outputs/ACI-0363.json",
+        ".agents/work-items/approvals/ACI-0362-owner-final-acceptance.json",
+        ".agents/work-items/evidence/ACI-0362-accepted-freeze.json",
+        ".agents/work-items/evidence/ACI-0362-owner-acceptance-and-next-request.md",
+        ".agents/work-items/evidence/ACI-0362-owner-acceptance-check.json",
+        ".agents/work-items/evidence/ACI-0363-implementation-tests.json",
+        ".agents/work-items/evidence/ACI-0363-owner-execution-request.md",
+        ".agents/work-items/evidence/ACI-0363-source-acquisition.json",
+        ".agents/work-items/evidence/ACI-0363-source-provider-checklist.md",
+        ".agents/work-items/handoffs/ACI-0362.md",
+        ".agents/work-items/handoffs/ACI-0363.md",
+        ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+        ".agents/work-items/task-requests/ACI-0363.json",
+        "docs/README.md",
+        "docs/governance/ACI-0363-W04-OFFICIAL-CATALOG-SOURCE.md",
+        "docs/governance/NEXT-TASK-ROADMAP.md",
+        "docs/governance/REQUEST-FULFILLMENT-LEDGER.json"
+      ],
+      "exit_code": 0,
+      "seconds": 1.054389,
+      "evidence_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0363-checks/format.txt",
+        "integrity_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      }
+    }
+  ],
+  "schema_errors": [],
+  "source_original_obtained": false,
+  "business_code_changed": false,
+  "migrations_executed": false,
+  "runtime_or_clinical_tests_run": false,
+  "shared_request_gate": "FAIL_RETAINED_OLD_DIRTY_TREE_AND_STALE_DEPENDENCIES",
+  "owner_acceptance_id": "AP-036201",
+  "source_work_item_state": "BLOCKED",
+  "whole_plan_complete": false,
+  "integrity_sha256": "503a745e5583e816d4b49bc6d3235f578f6238237a0cbac26dbc17889adad52c"
+}

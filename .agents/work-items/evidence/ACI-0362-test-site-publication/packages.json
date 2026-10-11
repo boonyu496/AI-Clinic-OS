@@ -1,0 +1,14 @@
+{
+  "candidate_sha": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+  "tree_sha": "3f0ccc0389ea9f36e10f5ac95c15882d91d09975",
+  "source_package": "C:\\Temp\\aci0362-ad377a6c-source.tar",
+  "source_sha256": "c80082a1108bd0bf67268d5dd4bb69107133ffd56a84cbdc10d59cbe2ac27f35",
+  "source_members": 956,
+  "source_bytes": 8919040,
+  "static_package": "C:\\Temp\\aci0362-ad377a6c-static.tar.gz",
+  "static_sha256": "c6fb9aa276cef06a6fc5d205087493214820b2efc4f535c08aaa44bdaa8109b5",
+  "static_bytes": 7012402,
+  "build_receipt_sha256": "6e44afbb1b8b9ef6440b5dd43aa1e9f59873fe30ece75cca2756d69b00c9be7a",
+  "vr_raw_sha256": "dfbbc84f577317809f2cad13c91ae1a9de2419a75e4b8e0540380124473b9b6f",
+  "created_at": "2026-10-11T07:17:43.640911+00:00"
+}

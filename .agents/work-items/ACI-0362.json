@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0362",
   "title": "W11转写后空提炼与来源核对受控返修",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -189,7 +189,13 @@
     ".agents/work-items/evidence/ACI-0362-tests/pg-r2-compat.json",
     ".agents/work-items/evidence/ACI-0362-tests/pg-r2-compat.txt",
     ".agents/work-items/evidence/ACI-0362-tests/typecheck-r2-compat.json",
-    ".agents/work-items/evidence/ACI-0362-tests/typecheck-r2-compat.txt"
+    ".agents/work-items/evidence/ACI-0362-tests/typecheck-r2-compat.txt",
+    ".agents/work-items/approvals/ACI-0362-owner-final-acceptance.json",
+    ".agents/work-items/evidence/ACI-0362-owner-acceptance-and-next-request.md",
+    ".agents/work-items/evidence/ACI-0362-pre-acceptance-work-item.json",
+    ".agents/work-items/evidence/ACI-0362-pre-acceptance-W11-ledger.json",
+    ".agents/work-items/evidence/ACI-0362-accepted-freeze.json",
+    ".agents/work-items/evidence/ACI-0362-owner-acceptance-check.json"
   ],
   "forbidden_actions": [
     "不push/merge/deploy，不修改共享业务树，不以模拟测试替代真实模型或实体录音验收。"
@@ -205,8 +211,8 @@
   "validation_principal": "verification-release@independent",
   "approval_principal": "project_owner@ai-clinic-os",
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0362-owner-request.md",
-    "integrity_sha256": "405216d5be3d15180fcd15ed1839709bfe039c76fd8005676e2588305dde993d"
+    "uri": "repo://.agents/work-items/approvals/ACI-0362-owner-final-acceptance.json",
+    "integrity_sha256": "285f84f67d2de6b1093c1388903c5d07ab30a14ee5e71b58778e796cc1cb8cd8"
   },
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0362.json",
@@ -216,5 +222,9 @@
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0362.json",
     "integrity_sha256": "df676337b086b84988ce5d9d566215a90dc60e92bb1c2eaa74f70ba93769ec81"
   },
-  "integrity_sha256": "4619110b6662923ac312cbd789982700672a8160b11f4d0f36231e5959b0a764"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0362-VR-036202.json",
+    "integrity_sha256": "dfbbc84f577317809f2cad13c91ae1a9de2419a75e4b8e0540380124473b9b6f"
+  },
+  "integrity_sha256": "60ddd56ae9408397431f4caa26eae9a2438574e971ac49502ca3aa0e49733661"
 }

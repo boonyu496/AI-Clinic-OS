@@ -1,0 +1,18 @@
+{
+  "reviewer": "Codex isolated non-implementer /root/aci0362_independent_review",
+  "candidate": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+  "command": [
+    "corepack",
+    "pnpm",
+    "exec",
+    "node",
+    ".agents/scripts/check-request-fulfillment.mjs",
+    "--base",
+    "84cee52bd390f713829673bd0a32a24d5a4a5055"
+  ],
+  "exit_code": 0,
+  "seconds": 2.28,
+  "log": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/ledger.txt",
+  "raw_sha256": "90a7768dc3ff4188bf2ff4c06a621dd95a33b969ab1711981e2084bdb8360216",
+  "infrastructure": "isolated local"
+}

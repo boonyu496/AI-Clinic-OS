@@ -1,0 +1,135 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0363",
+  "correlation_id": "41d2d8f0-67e3-47eb-a76f-b05aeb916b8a",
+  "causation_id": "0f5539cc-c810-4355-9b1b-e74aaaa3841e",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0363-owner-execution-request.md",
+        "integrity_sha256": "55a5d5c79a2a46cc525b067e38c606198dbeb485bf430256ef57bc969e9fb24f",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA",
+        "note": "Direct owner accepts current W11 candidate and authorizes next V1 prerequisite slice W04."
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-18T16:00:00Z",
+      "scope_hash": "78d9b2d33381f6ee7369b349b00e6f97cdd636120aa6a74c86d9803bc2563b57"
+    }
+  },
+  "message_id": "83f155d1-2f71-4263-8690-b7d3feafd39a",
+  "message_type": "AGENT_OUTPUT",
+  "producer": "clinical-domain-data",
+  "consumer": [
+    "orchestrator"
+  ],
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0363-implementation-tests.json",
+      "integrity_sha256": "3a731f11c82d1c09723bb16100f7635bd5110495bc6375e0c202b50682fe7cfc",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "No runtime or clinical completion claim."
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0363-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0363-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "independent_review",
+          "final_implementation_plan"
+        ]
+      }
+    ]
+  },
+  "claim_status": "DRAFT",
+  "summary": "已记录AP-036201 exact W11软件与测试站版本签收；ACI-0363实际公开来源取得仍缺完整现行官方目录，来源/临床纳入门禁保留。",
+  "artifacts": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0363-implementation-tests.json",
+      "integrity_sha256": "3a731f11c82d1c09723bb16100f7635bd5110495bc6375e0c202b50682fe7cfc",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Exact acceptance/source precheck only; full original not obtained."
+    },
+    {
+      "uri": "repo://docs/governance/ACI-0363-W04-OFFICIAL-CATALOG-SOURCE.md",
+      "integrity_sha256": "dd3956640cd4c2a36d2f23ded369da046c74ec172bb0bd2f0b2b8e3da9bf4a11",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Bounded official-source findings and next intake conditions."
+    }
+  ],
+  "contracts_produced": [
+    "DiagnosisCatalogSourcePreflight@ACI-0363"
+  ],
+  "risk_and_fallback": "缺完整原件/使用依据/医师纳入保持DRAFT，不修改已接受来源pin、不越W06，不伪造临床会签或最终复核。",
+  "handoff": {
+    "next_agents": [
+      "clinical-domain-data",
+      "verification-release"
+    ],
+    "acceptance_conditions": [
+      "公开官方来源真实取得记录、完整文件raw hash/格式/行数/工作表与版本依据可回查；失败明确记载",
+      "新原件与既有2021全量逐行比较、停用/附加码保留；不能把文件名或发布日期当版本证明",
+      "无来源/使用依据/具资格医师纳入保持DRAFT；真实Condition与W06依赖不放行",
+      "旧候选/VR/AP/tag和共享业务/index/HEAD保全；来源与治理相称检查通过，未知后继不自验收"
+    ],
+    "blocked_by": [
+      "完整现行官方原件未取得",
+      "来源使用依据与具资格医师纳入未完成"
+    ]
+  },
+  "approval_status": {
+    "state": "AWAITING",
+    "safe_default_active": true,
+    "gate_receipts": []
+  },
+  "segregation_attestation": {
+    "implementation_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0363-implementation-tests.json",
+      "integrity_sha256": "3a731f11c82d1c09723bb16100f7635bd5110495bc6375e0c202b50682fe7cfc",
+      "kind": "test",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Exact acceptance/source precheck only; full original not obtained."
+    },
+    "validation_principal_ref": {
+      "uri": "repo://docs/governance/ACI-0363-W04-OFFICIAL-CATALOG-SOURCE.md",
+      "integrity_sha256": "dd3956640cd4c2a36d2f23ded369da046c74ec172bb0bd2f0b2b8e3da9bf4a11",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Bounded official-source findings and next intake conditions."
+    },
+    "approval_principal_ref": {
+      "uri": "repo://.agents/work-items/evidence/ACI-0363-owner-execution-request.md",
+      "integrity_sha256": "55a5d5c79a2a46cc525b067e38c606198dbeb485bf430256ef57bc969e9fb24f",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA",
+      "note": "Owner authorization to perform source preflight; not acceptance of unknown successor."
+    },
+    "separation_status": "NOT_RUNTIME_VERIFIED"
+  },
+  "integrity_sha256": "bc82e30ba19ef38412fce0fdd5cf631eab1a3e68838b60276ebffd99dd5e948f"
+}

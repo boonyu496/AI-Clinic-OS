@@ -1,0 +1,28 @@
+{
+  "services": [
+    "dex",
+    "integration",
+    "integration-postgres",
+    "medplum-postgres",
+    "medplum-redis",
+    "medplum-server"
+  ],
+  "image": "clinic-os/production-integration@sha256:8ac833e2b014adce8d6bbdc78acde5d9b5e4e348f89233aa1b0e575bbd417748",
+  "pull_policy": "never",
+  "command": null,
+  "mount_destinations": [
+    "/etc/ssl/certs/clinic-postgres-ca.crt",
+    "/etc/ssl/certs/clinic-node-extra-cas.crt"
+  ],
+  "ports": [
+    {
+      "mode": "ingress",
+      "host_ip": "127.0.0.1",
+      "target": 3001,
+      "published": "3001",
+      "protocol": "tcp"
+    }
+  ],
+  "env_count": 36,
+  "env_sha256": "04903e9306413dae366fb261e4ff047342b57ada93262cdb709cbb02e145f314"
+}

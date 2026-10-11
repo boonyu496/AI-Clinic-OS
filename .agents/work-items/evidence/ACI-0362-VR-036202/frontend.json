@@ -1,0 +1,16 @@
+{
+  "reviewer": "Codex isolated non-implementer /root/aci0362_independent_review",
+  "candidate": "ad377a6c576dd7372c3894008d0fad63ae0c96ce",
+  "command": [
+    "corepack",
+    "pnpm",
+    "--filter",
+    "@ai-clinic/doctor-web",
+    "test"
+  ],
+  "exit_code": 0,
+  "seconds": 138.93,
+  "log": "repo://.agents/work-items/evidence/ACI-0362-VR-036202/frontend.txt",
+  "raw_sha256": "8462df91ac123f2dcda712a4e97783004a4abd95f59c332fc6e65d5079f5eece",
+  "infrastructure": "isolated local"
+}
