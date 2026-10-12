@@ -209,3 +209,5 @@ ACI-0369 DRAFT后继：实际buildApp检索到Condition合同及Medplum transpor
 ACI-0371：64前端+344相关后端=408项/27文件0skip，实际本地组件typed-client/合成HTTP浏览器桌面手机PASS；本次不是PG/真实FHIR/临床E2E，前驱PG证据不复用为本次实测。
 
 ACI-0372准备：现有准入/HTTP合同3文件52/0skip，仅准备与只读观察；Medplum/PG/真实浏览器NOT_RUN，旧ACI0139 live app未接新版catalogSelection，不能冒充同版目录真实验证。
+
+ACI0373新软件自测：465/33files/0skip含22本次真PG，材料浏览器实际PG/buildApp+合成身份，临床浏览器mock非FHIR；三档字号/桌面手机/状态/键盘，源Doc只读及真实签署未验证不升格。

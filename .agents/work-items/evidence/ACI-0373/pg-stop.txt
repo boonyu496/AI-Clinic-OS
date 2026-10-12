@@ -1,0 +1,3 @@
+{"classification": "PRIVATE_TEST_CLUSTER_ONLY", "test_schemas_retained": 9, "data": "/tmp/aci0373-pg-dec87dfb/data"}
+waiting for server to shut down.... done
+server stopped

@@ -1,0 +1,24 @@
+{
+  "direction": "Existing Clinic Calm, no global replacement direction",
+  "concept_path": "C:/Users/陈雨/.codex/generated_images/01a12baa-c214-7240-868c-322f780784e7/exec-80d01498-8327-4655-ba42-1c5610d1bf1b.png",
+  "concept_sha256": "0456c7c2515edd5589c3d04c0cd32fb2ffa8c11af265ab18a3ce5ba51e4075ec",
+  "scope": "Native main form + right status rail + history; reuse existing shell, do not implement generated invented brand or sidebar nav",
+  "no_real_material_or_patient_in_concept": true,
+  "doctor_visual_fixes": [
+    "Remove unintended flex-basis height gap",
+    "Align catalog version/search/results/explicit confirmation",
+    "Use text status for selected draft; do not use green success for not-yet-confirmed",
+    "Keyboard and font-scale/reflow"
+  ],
+  "material_page_sections": [
+    "Source/account context",
+    "Three draft kinds",
+    "Scope/limitations/evidence location/recheck date",
+    "Draft submission and unknown recovery",
+    "Pending verification rail",
+    "Audited submitted draft history"
+  ],
+  "tokens": "packages/design-tokens/tokens.css",
+  "shared_styles": "packages/ui/src/styles.css",
+  "runtime_gate": "DRAFT_ONLY_NEVER_CLINICAL_APPROVAL"
+}

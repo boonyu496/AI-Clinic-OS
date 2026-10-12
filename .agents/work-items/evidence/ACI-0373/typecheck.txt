@@ -1,0 +1,4 @@
+$ tsc --noEmit
+
+Doctor Web
+$ tsc --noEmit

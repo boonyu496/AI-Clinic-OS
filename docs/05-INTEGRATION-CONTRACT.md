@@ -344,3 +344,5 @@ ACI-0368后继：Condition确认仅接受既有顶层及coding闭集字段，未
 ACI-0369 DRAFT后继：GET /v1/diagnosis-catalog/releases/:releaseId/formal-codes?q=返回获准单一PRIMARY码及catalogSelection；现有Condition POST可携此strict选择，服务端用同一正式准入解析复核。请求不能传使用/会签授权；缺材料/错版/过期/跨clinic拒绝，原成功精确回读及unknown原键恢复保留。新收据配置只经受控发布，正式接口候选未启用。
 
 ACI-0371 DRAFT客户端：只调用scoped releases/formal-codes，保留完整catalogSelection确认；Coding.version、exact selection/原始display回读核验失败保留原键。不改变服务端API/权限或材料准入，工作台选中不自动签署；刷新/切人清选择。
+
+ACI0373 DRAFT加法端点GET/POST /v1/diagnosis-catalog/material-drafts：GET给当前actor/scope/source/allowedKinds及本人DRAFT历史，POST严格五字段和Idempotency-Key，预期actor/tenant/clinic头必须匹配可信请求主体。只持久化草稿，state=DRAFT_ONLY、usableForFormalDiagnosis=false；权限/冲突/未配置/审计失败/unknown typed拒绝，无临床或ERP写入。

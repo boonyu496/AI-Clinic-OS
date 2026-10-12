@@ -1,0 +1,173 @@
+{
+  "schema_version": "2.0.0",
+  "work_item_id": "ACI-0373",
+  "correlation_id": "4c4d4cb2-b8cc-4156-8a30-256bcb1d12d9",
+  "causation_id": "e013a84e-3d6b-4670-a42f-b95be515ebb1",
+  "risk_level": "HIGH",
+  "classification": "NO_PATIENT_DATA",
+  "scope": {
+    "scope_type": "PROJECT",
+    "tenant_id": "GLOBAL",
+    "clinic_id": "GLOBAL",
+    "authorization_proof": {
+      "proof_ref": {
+        "uri": "repo://.agents/work-items/evidence/ACI-0373/owner-authorization.md",
+        "integrity_sha256": "7a64446ce1a2def33328da9f6c435413a3cfd71c5bdf3c06b71f2c5fe38f3d79",
+        "kind": "decision",
+        "classification": "NO_PATIENT_DATA"
+      },
+      "issuer": "project_owner@ai-clinic-os",
+      "policy_version": "1.0.0",
+      "expires_at": "2026-10-19T16:00:00Z",
+      "scope_hash": "78358f1d6a51d4cbde281d3c092100f7b67dd824bdec73a400c11c02666d783c"
+    }
+  },
+  "message_id": "d3d87395-1d9f-4b9d-b533-0486834bc0cb",
+  "message_type": "TASK_REQUEST",
+  "producer": "orchestrator",
+  "consumer": "clinical-domain-data",
+  "evidence": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/owner-authorization.md",
+      "integrity_sha256": "7a64446ce1a2def33328da9f6c435413a3cfd71c5bdf3c06b71f2c5fe38f3d79",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/design-scope.json",
+      "integrity_sha256": "33c14de09515a71fd9d0c7815736bf92fb89e5e2ab44c6fa96e68b8b3759f717",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "approval_plan": {
+    "requirement": "REQUIRED_BEFORE_ACCEPTANCE",
+    "safe_default": "STOP_NO_WRITE",
+    "gates": [
+      {
+        "gate_id": "GATE-ACI0373-INDEPENDENT-GOVERNANCE-REVIEW",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "INDEPENDENT_AGENT",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": [
+          "source_and_runtime_receipts",
+          "plan_scope_and_dependency_contract"
+        ]
+      },
+      {
+        "gate_id": "GATE-ACI0373-OWNER-PLAN-ACCEPTANCE",
+        "when": "BEFORE_ACCEPTANCE",
+        "approver_role": "PROJECT_OWNER",
+        "decision": "APPROVE_REJECT_OR_REQUEST_CHANGES",
+        "evidence_kinds": ["independent_review", "final_implementation_plan"]
+      }
+    ]
+  },
+  "objective": "只读收讫用户资料；新增绑定真实登录账户/可信诊所范围且可审计的材料草稿填写提交，改进已有诊断选择视觉，不以填写或上传自动产生资格/用途/会签批准。",
+  "non_goals": [
+    "不将用户doc/证件/姓名签名提交Git或ImageGen，不自动批准真实资格/用途/会签",
+    "不改临床确认/患者匹配/审计/隔离/正式准入规则，不实际临床启用或FHIR/ERP写入",
+    "不merge/push/deploy；0372未独立接受，不据此解禁，不重写旧AP/VR/冻结"
+  ],
+  "allowed_paths": [
+    "services/integration/src/domain/diagnosis-material-draft.ts",
+    "services/integration/src/ports/diagnosis-material-draft-repository.ts",
+    "services/integration/src/application/diagnosis-material-draft-service.ts",
+    "services/integration/src/application/diagnosis-material-draft-service.test.ts",
+    "services/integration/src/database/diagnosis-material-draft-repository.ts",
+    "services/integration/src/database/diagnosis-material-draft-repository.pg.test.ts",
+    "services/integration/src/routes/diagnosis-material-drafts.ts",
+    "services/integration/src/routes/diagnosis-material-drafts.test.ts",
+    "services/integration/src/app.ts",
+    "services/integration/src/server.ts",
+    "services/integration/migrations/0080_diagnosis_material_drafts.sql",
+    "services/integration/migrations/rollback/0080_diagnosis_material_drafts.sql",
+    "apps/doctor-web/src/api/clinic-api.ts",
+    "apps/doctor-web/src/api/diagnosis-material-api.test.ts",
+    "apps/doctor-web/src/workspace/DiagnosisMaterialDraftPanel.tsx",
+    "apps/doctor-web/src/workspace/DiagnosisMaterialDraftPanel.test.tsx",
+    "apps/doctor-web/src/workspace/FormalDiagnosisCatalogPicker.tsx",
+    "apps/doctor-web/src/workspace/EncounterDiagnosisPanel.tsx",
+    "apps/doctor-web/src/workspace/EncounterDiagnosisPanel.test.tsx",
+    "apps/doctor-web/src/pages/ClinicAdminPage.tsx",
+    "packages/ui/src/styles.css",
+    ".agents/work-items/evidence/ACI-0373/owner-authorization.md",
+    ".agents/work-items/evidence/ACI-0373/material-receipt.json",
+    ".agents/work-items/evidence/ACI-0373/design-scope.json",
+    ".agents/work-items/evidence/ACI-0373/before-after-browser.json",
+    ".agents/work-items/evidence/ACI-0373/tests.txt",
+    ".agents/work-items/evidence/ACI-0373/pg-tests.txt",
+    ".agents/work-items/evidence/ACI-0373/pg-identity.json",
+    ".agents/work-items/evidence/ACI-0373/pg-stop.txt",
+    ".agents/work-items/evidence/ACI-0373/typecheck.txt",
+    ".agents/work-items/evidence/ACI-0373/lint.txt",
+    ".agents/work-items/evidence/ACI-0373/source-lint.txt",
+    ".agents/work-items/evidence/ACI-0373/format.txt",
+    ".agents/work-items/evidence/ACI-0373/schema.txt",
+    ".agents/work-items/evidence/ACI-0373/governance.txt",
+    ".agents/work-items/evidence/ACI-0373/work-items.txt",
+    ".agents/work-items/evidence/ACI-0373/handoffs.txt",
+    ".agents/work-items/evidence/ACI-0373/sensitive.txt",
+    ".agents/work-items/evidence/ACI-0373/ledger.txt",
+    ".agents/work-items/evidence/ACI-0373/checks.json",
+    ".agents/work-items/evidence/ACI-0373/initial-failures.txt",
+    "docs/governance/ACI-0373-MATERIAL-DRAFTS-AND-UI.md",
+    "docs/adr/ADR-049-DIAGNOSIS-MATERIAL-DRAFT-INTAKE.md",
+    ".gitattributes",
+    ".agents/work-items/ACI-0373.json",
+    ".agents/work-items/task-requests/ACI-0373.json",
+    ".agents/work-items/agent-outputs/ACI-0373.json",
+    ".agents/work-items/handoffs/ACI-0373.md",
+    ".agents/work-items/handoffs/HANDOFF-INDEX.md",
+    "AI-HANDOFF.md",
+    "AI-ONDUTY.md",
+    "docs/README.md",
+    "docs/governance/NEXT-TASK-ROADMAP.md",
+    "docs/governance/REQUEST-FULFILLMENT-LEDGER.json",
+    "docs/05-INTEGRATION-CONTRACT.md",
+    "docs/09-PERMISSION-MATRIX.md",
+    "docs/10-AUDIT-PRIVACY.md",
+    "docs/16-TEST-STRATEGY.md",
+    "docs/09-RBAC-PERMISSIONS.md",
+    "docs/10-AUDIT-SPEC.md",
+    "docs/adr/ADR-INDEX.md",
+    "docs/adr/README.md"
+  ],
+  "forbidden_actions": [
+    "不将用户doc/证件/姓名签名提交Git或ImageGen，不自动批准真实资格/用途/会签",
+    "不改临床确认/患者匹配/审计/隔离/正式准入规则，不实际临床启用或FHIR/ERP写入",
+    "不merge/push/deploy；0372未独立接受，不据此解禁，不重写旧AP/VR/冻结"
+  ],
+  "inputs": [
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/owner-authorization.md",
+      "integrity_sha256": "7a64446ce1a2def33328da9f6c435413a3cfd71c5bdf3c06b71f2c5fe38f3d79",
+      "kind": "decision",
+      "classification": "NO_PATIENT_DATA"
+    },
+    {
+      "uri": "repo://.agents/work-items/evidence/ACI-0373/design-scope.json",
+      "integrity_sha256": "33c14de09515a71fd9d0c7815736bf92fb89e5e2ab44c6fa96e68b8b3759f717",
+      "kind": "spec",
+      "classification": "NO_PATIENT_DATA"
+    }
+  ],
+  "expected_outputs": [
+    "Doc只读原件保全/私人收据，复选框与可信本人确认缺证不提升",
+    "材料DRAFT_ONLY、服务端actor/scope/source pin，医师说明须当前有效PHYSICIAN/PractitionerRole；护士跨域/伪造actor/status拒绝",
+    "真正PG持久化与append-only审计/幂等/unknown回读和失败关闭；无APPROVED或临床写入消费者",
+    "真实账户路径接入医生目录资料及诊所设置，API缺失/无权/错误显式，不出现假的提交成功；未知结果保留原键",
+    "沿用Clinic Calm/tokens/shared UI、before/after实际截图、桌面/手机与三档字号/键盘/状态/原签署恢复回归通过",
+    "新exact候选独立复核/owner另行；材料提交不替代真实审核或0372门禁"
+  ],
+  "acceptance_criteria": [
+    "Doc只读原件保全/私人收据，复选框与可信本人确认缺证不提升",
+    "材料DRAFT_ONLY、服务端actor/scope/source pin，医师说明须当前有效PHYSICIAN/PractitionerRole；护士跨域/伪造actor/status拒绝",
+    "真正PG持久化与append-only审计/幂等/unknown回读和失败关闭；无APPROVED或临床写入消费者",
+    "真实账户路径接入医生目录资料及诊所设置，API缺失/无权/错误显式，不出现假的提交成功；未知结果保留原键",
+    "沿用Clinic Calm/tokens/shared UI、before/after实际截图、桌面/手机与三档字号/键盘/状态/原签署恢复回归通过",
+    "新exact候选独立复核/owner另行；材料提交不替代真实审核或0372门禁"
+  ],
+  "fallback": "未登记/证据缺失/结果不明均失败关闭，不写生产、不伪造完成或审批。",
+  "integrity_sha256": "fe7187be98e160c25dcce6702594c9966cfa4b2266a691bc4b1892ac70e7d846"
+}

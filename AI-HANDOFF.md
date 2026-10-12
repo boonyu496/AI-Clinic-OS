@@ -22254,3 +22254,15 @@ AP037101签收0371 UI exact/61path/5raw/selfhash核验；原FAIL/冻结保全。
 其他AI新exact复核准备范围/原件/脱敏状态/只读环境和矩阵，PASS交owner；人补受控真实记录/隔离环境，满足前置后续实际同版FHIR与完整浏览器联调，不把旧live或mock升格。
 ## 更新日志
 - 2026-10-12T00:58:55.143Z codex@host完成授权签收及准备，自测非独立终验；建议独立复核制度。
+
+## codex@host | 2026-10-12T04:06:55.093Z | ACI0373账号草稿与UI
+
+私人Doc只读/原件保全、用户确认声明收讫；可信签署/现行资格/用途仍未核。新增账户与诊所绑定DRAFT材料持久化/API/UI/append审计/幂等恢复及0080加法迁移、空表限定回滚；Clinic Calm共享样式与诊断视觉改进。详见本项doc/checks/browser。
+## 尚未完成与阻塞
+累积0372+0373其他AI独立复核/owner；实际材料/角色/本人可信会签、临床准入、真实FHIR/OIDC/发布未验。草稿不产生APPROVED或资格/配置。
+## 验证状态
+465/33files/0skip含22本次PG；类型/17路径ESLint/source-lint、格式/schema/治理另见raw。材料浏览器真实PG/buildApp+合成身份；临床mock非FHIR。三字号/桌面手机/键盘/拒绝/unknown原键PASS；server/browser/PG/桥已停，保留9schema。未全仓verify/build：相称新范围验证，无发布。
+## 下一位 Agent 的安全下一步
+其他AI从最近接受295b14e5按完整pin/累积差异复核，重点DRAFT不解禁/权限actor-scope/审计unknown/迁移回退/视觉原恢复；PASS交owner。真人材料和正式准入/真实FHIR另行。
+## 更新日志
+- 2026-10-12T04:06:55.093Z codex@host完成用户授权切片，自测非最终验收。建议clinic-visual-ui-designer/react-best-practices/frontend-testing-debugging及独立复核制度。

@@ -61,3 +61,5 @@
 ## Gate 0 Relationship
 
 建立 ADR 索引并不自动放行 WP-01。Gate 0 还需要关闭 Release Freeze、验证环境和不可变工件治理的未决项；详细状态见 [Gate 0 Closure Report](../../AI_CLINIC_OS_STAGE02_GATE0_CLOSURE_REPORT.md)。
+
+[ADR-049账号材料草稿](ADR-049-DIAGNOSIS-MATERIAL-DRAFT-INTAKE.md) | DRAFT / ACI0373 | 账户绑定DRAFT_ONLY收集，不替代正式准入或真实会签

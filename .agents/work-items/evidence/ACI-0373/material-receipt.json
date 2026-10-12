@@ -1,0 +1,21 @@
+{
+  "classification": "NO_PATIENT_DATA_REDACTED_PRIVATE_INTAKE_RECEIPT",
+  "input_ref": "secure://local/ACI-0373/source-material-document",
+  "reader": "legacy OLE Word CLX piece table",
+  "original_bytes": 14336,
+  "original_unchanged": true,
+  "readable": true,
+  "medical_scope_declared": "内科",
+  "declared_signed_date": "2026-10-12",
+  "declared_valid_until": "2027-10-12",
+  "three_decision_checkboxes_checked": false,
+  "typed_name_is_not_verified_signer": true,
+  "actual_account_and_clinic_role_binding": "NOT_VERIFIED",
+  "source_use_decision": "NOT_VERIFIED",
+  "qualification_proofs_referenced": "PRIVATE_REFERENCES_RECEIVED_NOT_CURRENT_SCOPE_VERIFICATION",
+  "approval_generated": false,
+  "private_extraction_and_original_hash_not_in_git": true,
+  "owner_reports_physician_confirmed": true,
+  "trusted_signed_record_verification": "PENDING",
+  "owner_statement_source": "DIRECT_USER_REPLY"
+}

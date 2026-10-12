@@ -248,3 +248,6 @@ output/playwright/aci0361*/** -text -whitespace
 .agents/work-items/evidence/ACI-0372/** -text -whitespace
 .agents/work-items/evidence/ACI-0371-VR-037101/** -text -whitespace
 .agents/work-items/validation-reports/ACI-0371-VR-037101.* -text -whitespace
+
+# ACI-0373 raw governed evidence.
+.agents/work-items/evidence/ACI-0373/** -text -whitespace

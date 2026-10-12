@@ -120,3 +120,327 @@
   border-color: var(--clinic-pill-border-info, rgba(186, 230, 253, 0.8));
   color: var(--clinic-pill-text-info, #0369a1);
 }
+/* Account-bound catalogue material drafts and the clinical picker share Clinic Calm tokens. */
+.clinic-materials {
+  color: var(--clinic-color-text-primary);
+  font-size: var(--clinic-font-size-body);
+  margin-block: var(--clinic-space-6);
+}
+.clinic-materials__heading,
+.clinic-materials__section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--clinic-space-4);
+}
+.clinic-materials__heading h2,
+.clinic-materials__section-heading h3 {
+  margin: 0;
+  font-size: var(--clinic-font-size-section);
+  line-height: var(--clinic-line-height-body-large);
+}
+.clinic-materials__heading h2 {
+  font-size: var(--clinic-font-size-title);
+}
+.clinic-materials__heading p,
+.clinic-materials__hint {
+  color: var(--clinic-color-text-muted);
+  line-height: var(--clinic-line-height-body);
+}
+.clinic-materials__heading p {
+  margin-block: var(--clinic-space-2) 0;
+}
+.clinic-materials__account {
+  display: flex;
+  gap: var(--clinic-space-4);
+  flex-wrap: wrap;
+  color: var(--clinic-color-text-secondary);
+}
+.clinic-materials__account span {
+  color: var(--clinic-color-text-muted);
+}
+.clinic-materials__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+  gap: var(--clinic-space-4);
+  align-items: start;
+}
+.clinic-materials__form,
+.clinic-materials__rail,
+.clinic-materials__history {
+  background: var(--clinic-color-surface);
+  border: 1px solid var(--clinic-color-border);
+  border-radius: var(--clinic-radius-panel);
+  min-width: 0;
+  overflow: hidden;
+}
+.clinic-materials__section-heading {
+  border-bottom: 1px solid var(--clinic-color-border);
+  padding: var(--clinic-space-4) var(--clinic-space-5);
+  flex-wrap: wrap;
+}
+.clinic-materials__section-heading span {
+  color: var(--clinic-color-text-muted);
+  font-size: var(--clinic-font-size-caption);
+}
+.clinic-materials__body {
+  display: grid;
+  gap: var(--clinic-space-4);
+  padding: var(--clinic-space-5);
+}
+.clinic-materials__body p {
+  margin: 0;
+}
+.clinic-materials__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  padding: var(--clinic-space-1);
+  gap: var(--clinic-space-1);
+  border: 1px solid var(--clinic-color-border);
+  background: var(--clinic-color-background);
+  border-radius: var(--clinic-radius-control);
+}
+.clinic-materials__tabs button {
+  flex: 1 1 auto;
+  min-height: var(--clinic-touch-min);
+  padding: var(--clinic-space-2) var(--clinic-space-3);
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--clinic-color-text-secondary);
+  border-radius: var(--clinic-radius-control);
+  cursor: pointer;
+}
+.clinic-materials__tabs button[aria-pressed="true"] {
+  border-color: var(--clinic-color-primary-700);
+  background: var(--clinic-color-primary-50);
+  color: var(--clinic-color-primary-700);
+}
+.clinic-materials__tabs button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.clinic-materials__field {
+  display: grid;
+  gap: var(--clinic-space-2);
+  font-weight: 600;
+  min-width: 0;
+}
+.clinic-materials__field input,
+.clinic-materials__field textarea,
+.clinic-catalog__controls input,
+.clinic-catalog__controls select {
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--clinic-touch-min);
+  padding: var(--clinic-space-3);
+  background: var(--clinic-color-surface);
+  border: 1px solid var(--clinic-color-border);
+  border-radius: var(--clinic-radius-control);
+  color: var(--clinic-color-text-primary);
+  font: inherit;
+  font-weight: 400;
+}
+.clinic-materials__field textarea {
+  resize: vertical;
+  line-height: var(--clinic-line-height-body);
+}
+.clinic-materials__field input::placeholder,
+.clinic-materials__field textarea::placeholder {
+  color: var(--clinic-color-text-muted);
+}
+.clinic-materials__field input:focus-visible,
+.clinic-materials__field textarea:focus-visible,
+.clinic-materials__tabs button:focus-visible,
+.clinic-catalog__controls input:focus-visible,
+.clinic-catalog__controls select:focus-visible {
+  outline: 2px solid var(--clinic-color-primary-700);
+  outline-offset: 2px;
+}
+.clinic-materials__date {
+  max-width: 100%;
+  width: max-content;
+}
+.clinic-materials__actions,
+.clinic-catalog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--clinic-space-2);
+}
+.clinic-materials__rail ol {
+  list-style: none;
+  margin: 0;
+  padding: var(--clinic-space-5);
+  display: grid;
+  gap: var(--clinic-space-6);
+}
+.clinic-materials__rail li {
+  display: flex;
+  align-items: start;
+  gap: var(--clinic-space-3);
+}
+.clinic-materials__rail li p {
+  margin: var(--clinic-space-2) 0 0;
+  color: var(--clinic-color-text-muted);
+  font-size: var(--clinic-font-size-caption);
+}
+.clinic-materials__step {
+  display: grid;
+  place-items: center;
+  width: var(--clinic-touch-min);
+  height: var(--clinic-touch-min);
+  flex: 0 0 var(--clinic-touch-min);
+  border-radius: var(--clinic-radius-pill);
+  border: 1px solid var(--clinic-color-border);
+  background: var(--clinic-color-background);
+  color: var(--clinic-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.clinic-materials__notice,
+.clinic-materials__recovery {
+  padding: var(--clinic-space-4);
+  margin-block: var(--clinic-space-4);
+  border: 1px solid var(--clinic-color-warning);
+  background: var(--clinic-color-warning-soft);
+  border-radius: var(--clinic-radius-control);
+  color: var(--clinic-color-text-primary);
+  line-height: var(--clinic-line-height-body);
+}
+.clinic-materials__notice p {
+  margin-bottom: 0;
+}
+.clinic-materials__rail .clinic-materials__notice {
+  margin: 0 var(--clinic-space-5) var(--clinic-space-4);
+}
+.clinic-materials__template {
+  margin: var(--clinic-space-5);
+  line-height: var(--clinic-line-height-body);
+}
+.clinic-materials__history {
+  margin-top: var(--clinic-space-4);
+}
+.clinic-materials__history ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.clinic-materials__history li {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--clinic-space-4);
+  padding: var(--clinic-space-5);
+  border-top: 1px solid var(--clinic-color-border);
+  overflow-wrap: anywhere;
+}
+.clinic-materials__history li p {
+  margin: var(--clinic-space-2) 0;
+}
+.clinic-materials__history li span {
+  color: var(--clinic-color-text-muted);
+  font-size: var(--clinic-font-size-caption);
+  font-variant-numeric: tabular-nums;
+}
+.clinic-materials__history details {
+  flex: 0 1 35%;
+  min-width: 0;
+}
+.clinic-materials__empty {
+  padding: var(--clinic-space-6);
+  color: var(--clinic-color-text-muted);
+  text-align: center;
+}
+.clinic-diagnosis > .v4-dx-search {
+  flex: 0 0 auto;
+}
+.clinic-diagnosis .v4-dx-title {
+  color: var(--clinic-color-text-primary);
+}
+.clinic-diagnosis .v4-dx-golden-pill {
+  background: var(--clinic-color-primary-50) !important;
+  color: var(--clinic-color-primary-700) !important;
+  border-color: var(--clinic-color-primary-700) !important;
+}
+.clinic-diagnosis > [role="status"] {
+  color: var(--clinic-color-text-secondary);
+  margin: 0;
+}
+.clinic-catalog {
+  padding-block: var(--clinic-space-3);
+  border-block: 1px solid var(--clinic-color-border);
+}
+.clinic-catalog > summary {
+  font-weight: 600;
+  color: var(--clinic-color-primary-700);
+  cursor: pointer;
+  min-height: var(--clinic-touch-min);
+  display: list-item;
+  align-content: center;
+}
+.clinic-catalog > p {
+  color: var(--clinic-color-text-secondary);
+  font-size: var(--clinic-font-size-caption);
+  line-height: var(--clinic-line-height-body);
+}
+.clinic-catalog__controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  gap: var(--clinic-space-3);
+  margin-block: var(--clinic-space-3);
+}
+.clinic-catalog__controls label {
+  display: grid;
+  gap: var(--clinic-space-2);
+  font-size: var(--clinic-font-size-caption);
+  color: var(--clinic-color-text-secondary);
+}
+.clinic-catalog__results {
+  list-style: none;
+  padding: 0;
+  margin: var(--clinic-space-3) 0;
+  display: grid;
+  gap: var(--clinic-space-2);
+}
+.clinic-catalog__results li {
+  border: 1px solid var(--clinic-color-border);
+  border-radius: var(--clinic-radius-control);
+  background: var(--clinic-color-surface);
+}
+.clinic-catalog__results button {
+  width: 100%;
+  justify-content: space-between;
+  gap: var(--clinic-space-3);
+  padding: var(--clinic-space-3);
+  text-align: start;
+}
+.clinic-catalog__results button span:first-child {
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+.clinic-catalog__results button span:last-child {
+  flex-shrink: 0;
+  color: var(--clinic-color-primary-700);
+  font-size: var(--clinic-font-size-caption);
+}
+.clinic-catalog__materials {
+  border-top: 1px solid var(--clinic-color-border);
+  margin-top: var(--clinic-space-4);
+}
+@media (max-width: 760px) {
+  .clinic-materials__grid,
+  .clinic-catalog__controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .clinic-materials__history li {
+    flex-direction: column;
+  }
+  .clinic-materials__history details {
+    flex-basis: auto;
+    width: 100%;
+  }
+  .clinic-materials__heading {
+    align-items: start;
+  }
+}

@@ -193,3 +193,5 @@ W03 bootstrap用原操作UUID绑定同事务authentication_audit_event；响应�
 ## ACI-0367 W04范围暂存与审核后继（DRAFT）
 
 新增scoped_diagnosis_catalog_audit记录actor/role/tenant/clinic/correlation及hash/version结果，审计append-only；stage/review同事务失败关闭，读审计成功才返回。原key收据用于unknown提交核对，replayed是原结果不是当前状态。 完整合同见[ACI-0367](governance/ACI-0367-W04-SCOPED-STAGING.md)。批准仍STAGED/不可正式诊断，无患者或FHIR/ERP写入；独立验收、真实资料和医师会签、正式启用/E2E待证，GO_LIVE_WITHHELD。
+
+ACI0373 DRAFT：0080材料工作层与append-only审计；SUBMITTED/READ/REPLAYED同事务，读写审计失败关闭。保护本账户历史，记录actor/role/scope/correlation/time/source与payload fingerprint，普通日志不含材料正文/证件。原成功按原key/body审计回读，unknown无确证保留原操作。

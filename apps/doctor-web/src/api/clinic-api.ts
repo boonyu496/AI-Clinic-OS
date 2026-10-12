@@ -2227,6 +2227,146 @@ export interface ConfirmConditionInput {
   catalogSelection?: DiagnosisCatalogSelection;
 }
 
+export type DiagnosisMaterialKind =
+  "QUALIFICATION" | "PHYSICIAN_SUITABILITY" | "SOURCE_USE";
+export interface DiagnosisMaterialInput {
+  kind: DiagnosisMaterialKind;
+  statement: string;
+  limitations: string;
+  evidenceLocation: string;
+  recheckAt: string;
+}
+export interface DiagnosisMaterialRecord {
+  id: string;
+  scope: { tenantId: string; clinicId: string };
+  actorId: string;
+  actorRole: "DOCTOR" | "CLINIC_ADMIN";
+  source: {
+    registryId: string;
+    datasetVersion: string;
+    sourceSha256: string;
+    previewSha256: string;
+  };
+  input: DiagnosisMaterialInput;
+  state: "DRAFT_ONLY";
+  usableForFormalDiagnosis: false;
+  submittedAt: string;
+}
+export interface DiagnosisMaterialContext {
+  actorId: string;
+  actorDisplayName: string;
+  actorRole: "DOCTOR" | "CLINIC_ADMIN";
+  scope: DiagnosisMaterialRecord["scope"];
+  source: DiagnosisMaterialRecord["source"];
+  allowedKinds: DiagnosisMaterialKind[];
+  drafts: DiagnosisMaterialRecord[];
+  state: "DRAFT_ONLY";
+  usableForFormalDiagnosis: false;
+}
+const materialKinds = ["QUALIFICATION", "PHYSICIAN_SUITABILITY", "SOURCE_USE"];
+function materialRecordMatches(
+  record: DiagnosisMaterialRecord,
+  context: DiagnosisMaterialContext,
+): boolean {
+  return (
+    !!record &&
+    record.state === "DRAFT_ONLY" &&
+    record.usableForFormalDiagnosis === false &&
+    typeof record.id === "string" &&
+    !!record.id &&
+    ["DOCTOR", "CLINIC_ADMIN"].includes(record.actorRole) &&
+    record.actorId === context.actorId &&
+    record.scope?.tenantId === context.scope.tenantId &&
+    record.scope?.clinicId === context.scope.clinicId &&
+    record.source?.registryId === context.source.registryId &&
+    record.source.datasetVersion === context.source.datasetVersion &&
+    record.source.sourceSha256 === context.source.sourceSha256 &&
+    record.source.previewSha256 === context.source.previewSha256 &&
+    !!record.input &&
+    materialKinds.includes(record.input.kind) &&
+    [
+      record.input.statement,
+      record.input.limitations,
+      record.input.evidenceLocation,
+      record.input.recheckAt,
+    ].every((v) => typeof v === "string") &&
+    Number.isFinite(Date.parse(record.input.recheckAt)) &&
+    Number.isFinite(Date.parse(record.submittedAt))
+  );
+}
+export async function getDiagnosisMaterialContext(): Promise<DiagnosisMaterialContext> {
+  const c = await apiRequest<DiagnosisMaterialContext>(
+    "/v1/diagnosis-catalog/material-drafts",
+  );
+  if (
+    !c ||
+    c.state !== "DRAFT_ONLY" ||
+    c.usableForFormalDiagnosis !== false ||
+    typeof c.actorId !== "string" ||
+    !c.actorId ||
+    typeof c.actorDisplayName !== "string" ||
+    !["DOCTOR", "CLINIC_ADMIN"].includes(c.actorRole) ||
+    !c.scope?.tenantId ||
+    !c.scope.clinicId ||
+    !c.source?.registryId ||
+    !c.source.datasetVersion ||
+    !/^[a-f0-9]{64}$/.test(c.source.sourceSha256) ||
+    !/^[a-f0-9]{64}$/.test(c.source.previewSha256) ||
+    !Array.isArray(c.allowedKinds) ||
+    !c.allowedKinds.every((k) => materialKinds.includes(k)) ||
+    !Array.isArray(c.drafts) ||
+    !c.drafts.every((d) => materialRecordMatches(d, c))
+  )
+    throw new ClinicApiError(
+      "DIAGNOSIS_MATERIAL_RESPONSE_UNVERIFIED",
+      "资料读取结果无法核实，请重新读取。",
+      503,
+    );
+  return c;
+}
+export async function submitDiagnosisMaterialDraft(
+  context: DiagnosisMaterialContext,
+  input: DiagnosisMaterialInput,
+  key: string,
+) {
+  const result = await apiRequest<{
+    draft: DiagnosisMaterialRecord;
+    replayed: boolean;
+  }>("/v1/diagnosis-catalog/material-drafts", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": key,
+      "x-expected-actor-id": context.actorId,
+      "x-expected-tenant-id": context.scope.tenantId,
+      "x-expected-clinic-id": context.scope.clinicId,
+    },
+    body: JSON.stringify(input),
+  });
+  if (
+    !result ||
+    typeof result.replayed !== "boolean" ||
+    !materialRecordMatches(result.draft, context) ||
+    ![
+      "kind",
+      "statement",
+      "limitations",
+      "evidenceLocation",
+      "recheckAt",
+    ].every(
+      (k) =>
+        result.draft.input[k as keyof DiagnosisMaterialInput] ===
+        input[k as keyof DiagnosisMaterialInput],
+    )
+  )
+    throw new ClinicApiError(
+      "DIAGNOSIS_MATERIAL_RESPONSE_UNVERIFIED",
+      "原资料提交响应无法核实，请保留原编号核对。",
+      503,
+    );
+  return result;
+}
+
 export async function listDiagnosisCatalogVersions(): Promise<
   DiagnosisCatalogVersion[]
 > {
