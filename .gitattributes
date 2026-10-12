@@ -279,3 +279,9 @@ output/playwright/aci0361*/** -text -whitespace
 
 # ACI0379 owner-authorized encrypted fixed test fixture
 .agents/private-test-fixtures/** -text -whitespace
+
+# ACI0379 independent review original byte custody
+.agents/work-items/validation-reports/ACI-0379-VR-037901.* -text -whitespace
+.agents/work-items/evidence/ACI-0379-VR-037901/** -text -whitespace
+.agents/work-items/evidence/ACI-0373-0379-owner-closeout/** -text -whitespace
+.agents/work-items/evidence/ACI-0379/encrypted-*.json -text -whitespace

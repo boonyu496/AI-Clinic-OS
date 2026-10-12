@@ -3,7 +3,7 @@
   "work_item_id": "ACI-0379",
   "title": "CI环境与接受范围格式修复",
   "construction_phase": "INTEGRATION",
-  "status": "AWAITING_VALIDATION",
+  "status": "ACCEPTED",
   "risk_level": "HIGH",
   "scope": {
     "scope_type": "PROJECT",
@@ -101,7 +101,13 @@
     "services/integration/src/routes/clinical-records.ts",
     "services/integration/src/routes/clinical-scribe.test.ts",
     "services/integration/src/routes/clinical-scribe.ts",
-    "services/integration/src/routes/diagnosis-catalog-releases.ts"
+    "services/integration/src/routes/diagnosis-catalog-releases.ts",
+    ".agents/work-items/approvals/ACI-0379-owner-final-acceptance.json",
+    ".agents/work-items/validation-reports/ACI-0379-VR-037901.json",
+    ".agents/work-items/validation-reports/ACI-0379-VR-037901.md",
+    ".agents/work-items/evidence/ACI-0379-VR-037901/conclusion.md",
+    ".agents/work-items/evidence/ACI-0373-0379-owner-closeout/ACI-0379-owner-acceptance-check.json",
+    ".agents/work-items/evidence/ACI-0373-0379-owner-closeout/ACI-0379-source-work-item-before-acceptance.json"
   ],
   "forbidden_actions": [
     "不改生产业务/迁移/AP/VR/tag；仅补App.test.tsx夹具并保留全部原断言和测试",
@@ -116,19 +122,23 @@
   ],
   "safe_default": "STOP_NO_WRITE",
   "implementation_principal": "codex@host",
-  "validation_principal": "museai@reviewer",
+  "validation_principal": "cursor@host",
   "approval_principal": "project_owner@ai-clinic-os",
   "task_request_ref": {
     "uri": "repo://.agents/work-items/task-requests/ACI-0379.json",
     "integrity_sha256": "5e43edeb00368abea4e89d03500b0c4a291126a89bce34a57ea40bcdc67cc9d5"
   },
   "human_gate_record": {
-    "uri": "repo://.agents/work-items/evidence/ACI-0379/owner-ci-custody-authorization.md",
-    "integrity_sha256": "a15e039756283956fd2b3d0b7f880889b364caacb39662e6d35118b69799bd45"
+    "uri": "repo://.agents/work-items/approvals/ACI-0379-owner-final-acceptance.json",
+    "integrity_sha256": "6210697a9845a55062653a36b09128dec62ab577169bdf5d959e266ba05ffb06"
   },
   "agent_output_ref": {
     "uri": "repo://.agents/work-items/agent-outputs/ACI-0379.json",
     "integrity_sha256": "b25aa846c11e1a2365497ffbfc4ebaecb3d57af520c025a1646e22882ca83bf5"
   },
-  "integrity_sha256": "458aba55c166ab22d9ac62a55fbb30e300d8429404db5f96b0c23369b5d40518"
+  "validation_report_ref": {
+    "uri": "repo://.agents/work-items/validation-reports/ACI-0379-VR-037901.json",
+    "integrity_sha256": "c5363a22b6e4deeba7419f255e11d51737342d78fd4aec92159a0315b8b5fb2a"
+  },
+  "integrity_sha256": "b00b36b0bc12e6e90fdec6ca7f81f004305fda70ea0e49382ae774259744efc4"
 }

@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-10-12T15:40:36.215208+00:00",
+  "governance": "PASS",
+  "work_items": "PASS",
+  "handoffs": "PASS tasks=245",
+  "sensitive_logs": "PASS",
+  "request_fulfillment_local": "PASS requirements=31; changed paths checked after commit",
+  "format": "PASS 3 changed formatted documents",
+  "strict_schema": "2/2 PASS",
+  "self_and_raw": "PASS",
+  "original_custody": "13/13 PASS",
+  "byte_witness": "50/50 PASS",
+  "new_business_tests": "NOT_RUN metadata-only owner acceptance; Cursor independent results preserved",
+  "new_independent_review_claim": false,
+  "merge_performed": false,
+  "initial_failure_retained": "git diff --cached --check rejected CRLF in newly appended handoff tail; corrected only tail and preserved original source prefix bytes",
+  "staged_diff_check": "PASS after tail repair"
+}

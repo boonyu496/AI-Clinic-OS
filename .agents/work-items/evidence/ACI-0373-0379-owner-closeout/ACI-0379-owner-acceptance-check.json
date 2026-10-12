@@ -1,0 +1,69 @@
+{
+  "record_type": "OWNER_ACCEPTANCE_EVIDENCE_CHECK",
+  "work_item_id": "ACI-0379",
+  "checked_at": "2026-10-12T15:37:08.734384+00:00",
+  "report_schema": "PASS",
+  "report_self_hash": "PASS",
+  "report_raw_refs": "PASS",
+  "candidate_parent_tree": "PASS",
+  "review_base_ancestor": true,
+  "byte_witness": "50/50 PASS",
+  "new_software_paths": 33,
+  "original_report_bytes": [
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0379-VR-037901.json",
+      "sha256": "c5363a22b6e4deeba7419f255e11d51737342d78fd4aec92159a0315b8b5fb2a"
+    },
+    {
+      "path": ".agents/work-items/validation-reports/ACI-0379-VR-037901.md",
+      "sha256": "78276c648d40eee17bff0ec6946fad94c03807f6084e205a005ac0d8c43a804a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0379-VR-037901/conclusion.md",
+      "sha256": "f3170159a632e014c227a7d15cd52b9e36a0a685df72f20bc2f6b75797c6094a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0373-0379-owner-closeout/ACI-0376-nine-ref-owner-acceptance.json",
+      "sha256": "9e90da99f2fc59ad639e929888fe0e70207b3d158fe7ae83a73d9e752e1199ef"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0373-0379-owner-closeout/ACI-0376-Pax-original-review-5487383239.md",
+      "sha256": "510a21daa8c5fbdf7741e4a1b608a92cc0275ada232b9a24f672750eb240cc6e"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0373-0379-owner-closeout/ACI-0379-owner-exact-confirmation.json",
+      "sha256": "c7d7825985b1cadcad15c4a7af5824395079df55b413cf6de29de9a83fba8050"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0373-0379-owner-closeout/owner-authorization.md",
+      "sha256": "22751e9a37e850f7c0c588b202b621c9cab1544d987c06b869e489f66739f90a"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0373-0379-owner-closeout/preflight.json",
+      "sha256": "8ef16e7990e52aea2f6281b44c235a8cfe0e89c9ac43c6329ada33602753b54d"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0379/encrypted-ci-completion.json",
+      "sha256": "1983a9c85aeaed3c9ee96317c93e62c06e72edfdccfd40692d2c95f777e0c8c2"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0379/encrypted-ci-readback.json",
+      "sha256": "1cad72d0ed4976c98204e500a06de09ef6cbc05a5d227757d5c80dfd84cef6b2"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0379/encrypted-ci-log-receipts.json",
+      "sha256": "f93d38cd497ddac2c6415e33dc17300f5843b55469ac5ded5bc28aa51059c4bc"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0379/encrypted-successor-candidate.json",
+      "sha256": "e7e9bb457614071e2893cd92428e2a068ec5a615d4241f9232ce7d5c12f8e223"
+    },
+    {
+      "path": ".agents/work-items/evidence/ACI-0379/encrypted-successor-remote-receipt.json",
+      "sha256": "2fd6b67eeb6737c855bda174503e301e3e62f89472566199826afbb14be51912"
+    }
+  ],
+  "independent_review": "Cursor VR-037901; no new implementer validation verdict",
+  "release": "SCOPE_UNKNOWN_BEHAVIOR_PATH RETAINED",
+  "go_live": "WITHHELD"
+}

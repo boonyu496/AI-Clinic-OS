@@ -1,0 +1,19 @@
+{
+  "work_item_id": "ACI-0379",
+  "acceptance_id": "AP-037901",
+  "candidate_sha": "dfb487ebc5aafcec5bc5c26736b72d2a4682df89",
+  "parent_sha": "6afc4ce85e4afd03f4fdbd39a1f66423a5ae62eb",
+  "review_base_sha": "d5602ac147d8fcd6692afc98da4363ba9f11718c",
+  "tree_sha": "f9642160ea411e02083eeed5c37093c08805f81a",
+  "review": "VR-037901",
+  "acceptance_ref": {
+    "uri": "repo://.agents/work-items/approvals/ACI-0379-owner-final-acceptance.json",
+    "integrity_sha256": "6210697a9845a55062653a36b09128dec62ab577169bdf5d959e266ba05ffb06"
+  },
+  "frozen_source": "C:/Temp/aci0379",
+  "local_tag_created": false,
+  "original_candidate_unchanged": true,
+  "release": "PENDING",
+  "go_live": "WITHHELD",
+  "scope": "0379软件及字节见证；无50路径行为接受、registry激活或临床部署"
+}
